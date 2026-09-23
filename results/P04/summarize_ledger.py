@@ -343,12 +343,12 @@ def t1_scan(repo):
 
 
 def log_seconds(path, pat=re.compile(r"secs=([0-9.]+)")):
+    """Sum every 'secs=' field (a line of min_two_hit_cap.txt carries two: t<=2 and t<=3)."""
     tot = 0.0
     try:
         for line in open(path):
-            m = pat.search(line)
-            if m:
-                tot += float(m.group(1))
+            for s in pat.findall(line):
+                tot += float(s)
     except OSError:
         pass
     return tot
