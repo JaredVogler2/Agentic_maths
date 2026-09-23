@@ -20,6 +20,10 @@
  *               mod(class of 1) <= mod(class of n) are searched.  Sound for
  *               existence (reflection x -> n+1-x maps covers to covers with the
  *               same moduli and swaps the two quantities), NOT for counting.
+ *   -S          lazy reflection symmetry breaking: same condition as -s, but the
+ *               search keeps its MRV order and a branch is cut only when the
+ *               classes of 1 and n are both fixed and mod(1) > mod(n).  Much
+ *               cheaper than -s, which forces branching on 1 and n at the root.
  *   -x          exclude moduli 2 and 3 (H >= 3 only).  Sound only when every
  *               lane length floor/ceil(n/2), floor/ceil(n/3) is already known
  *               to have no cover (lane lemma, see src/p04/README.md).
@@ -62,7 +66,8 @@ typedef struct { uint64_t w[W]; } bs_t;
 static int n, H = 3, opt_sym = 0, opt_x = 0, opt_count = 0;
 static unsigned long long node_limit = 0, nodes = 0, found = 0;
 static int aborted = 0;
-static int scan_order[MAXN + 1]; static int opt_order = 0; /* -o 0 ascending, 1 alternate ends, 2 descending, 3 middle-out */
+static int scan_order[MAXN + 1]; static int opt_order = 0;
+static int opt_lazy = 0, mod_of_1 = 0, mod_of_n = 0; /* -S: lazy reflection symmetry breaking */ /* -o 0 ascending, 1 alternate ends, 2 descending, 3 middle-out */
 static int min_mod = 2; /* -m M: only moduli >= M (restricted search: UNSAT is NOT a proof for the full problem) */
 static int cap_T = -1, cap_L = 0, nshort = 0; /* -t T -L L: at most T classes with fewer than L hits */
 static int cls_short[MAXN * MAXN / 2];
@@ -126,6 +131,12 @@ static void search(const bs_t *covered, bs_t *used, int ncovered, int depth) {
     for (int j = 0; j < pt_ncls[x]; j++) {
         int k = pt_cls[x][j];
         if (!usable(k, covered, used)) continue;
+        int save1 = mod_of_1, saven = mod_of_n;
+        if (opt_lazy) {
+            if (bs_get(&cls_bs[k], 1)) mod_of_1 = cls_m[k];
+            if (bs_get(&cls_bs[k], n)) mod_of_n = cls_m[k];
+            if (mod_of_1 && mod_of_n && mod_of_1 > mod_of_n) { mod_of_1 = save1; mod_of_n = saven; continue; }
+        }
         bs_t cov2 = *covered;
         bs_or(&cov2, &cls_bs[k]);
         bs_set(used, cls_m[k]);
@@ -133,6 +144,7 @@ static void search(const bs_t *covered, bs_t *used, int ncovered, int depth) {
         nshort += cls_short[k];
         search(&cov2, used, ncovered + popc(&cls_bs[k]), depth + 1);
         nshort -= cls_short[k];
+        mod_of_1 = save1; mod_of_n = saven;
         nchosen--;
         used->w[cls_m[k] >> 6] &= ~(1ULL << (cls_m[k] & 63));
         if (aborted) return;
@@ -180,6 +192,7 @@ int main(int argc, char **argv) {
         if (!strcmp(argv[i], "-H")) H = atoi(argv[++i]);
         else if (!strcmp(argv[i], "-s")) opt_sym = 1;
         else if (!strcmp(argv[i], "-x")) opt_x = 1;
+        else if (!strcmp(argv[i], "-S")) opt_lazy = 1;
         else if (!strcmp(argv[i], "-c")) opt_count = 1;
         else if (!strcmp(argv[i], "-N")) node_limit = strtoull(argv[++i], 0, 10);
         else if (!strcmp(argv[i], "-p")) { if (sscanf(argv[++i], "%d/%d", &split_k, &split_K) != 2 || split_K < 1 || split_k < 0 || split_k >= split_K) { fprintf(stderr, "bad -p\n"); return 2; } }
@@ -193,6 +206,8 @@ int main(int argc, char **argv) {
     }
     if (!hi) hi = lo;
     if (lo < 1 || hi >= MAXN || hi >= 64 * W || H < 2) { fprintf(stderr, "usage: endsearch [-H h] [-s] [-x] [-c] [-N lim] nlo [nhi]\n"); return 2; }
+    if (opt_lazy && opt_sym) { fprintf(stderr, "use either -s or -S\n"); return 2; }
+    if (opt_lazy && opt_count) { fprintf(stderr, "-S is not valid with -c\n"); return 2; }
     if (opt_sym && opt_count) { fprintf(stderr, "-s is not valid with -c\n"); return 2; }
     for (n = lo; n <= hi; n++) {
         ncls = 0;
@@ -218,7 +233,7 @@ int main(int argc, char **argv) {
             else if (opt_order == 3) scan_order[i] = (i % 2 == 0) ? (n + 1) / 2 - i / 2 : (n + 1) / 2 + 1 + i / 2;
             else scan_order[i] = 1 + i;
         }
-        nodes = found = 0; aborted = 0; nchosen = 0; split_counter = 0; nshort = 0;
+        nodes = found = 0; aborted = 0; nchosen = 0; split_counter = 0; nshort = 0; mod_of_1 = mod_of_n = 0;
         clock_t t0 = clock();
         root();
         double secs = (double)(clock() - t0) / CLOCKS_PER_SEC;

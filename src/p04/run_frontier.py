@@ -64,7 +64,7 @@ def run_n(n, H, K, D, sym, extra):
     procs = []
     t0 = time.time()
     for k in range(K):
-        cmd = [BIN, "-H", str(H)] + (["-s"] if sym else []) + ["-p", f"{k}/{K}", "-d", str(D)] + extra + [str(n)]
+        cmd = [BIN, "-H", str(H)] + (["-S"] if sym else []) + ["-p", f"{k}/{K}", "-d", str(D)] + extra + [str(n)]
         procs.append((cmd, subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)))
     parts = []
     for cmd, p in procs:
@@ -89,10 +89,13 @@ def main():
     ap.add_argument("--H", type=int, default=3)
     ap.add_argument("--parts", type=int, default=3)
     ap.add_argument("--depth", type=int, default=4)
-    ap.add_argument("--sym", action="store_true", help="reflection symmetry breaking (sound for existence)")
+    ap.add_argument("--sym", action="store_true", help="lazy reflection symmetry breaking -S (sound for existence)")
     args = ap.parse_args()
+    global BIN
+    if args.hi < 128:
+        BIN = BIN + "_w2"
     if not os.path.exists(BIN) or os.path.getmtime(BIN) < os.path.getmtime(SRC):
-        subprocess.run(["gcc", "-O3", "-march=native", "-o", BIN, SRC], check=True)
+        subprocess.run(["gcc", "-O3", "-march=native"] + (["-DW=2"] if args.hi < 128 else []) + ["-o", BIN, SRC], check=True)
     src_sha = hashlib.sha256(open(SRC, "rb").read()).hexdigest()
     for n in range(args.lo, args.hi + 1):
         statuses, nodes, certs, wall, parts = run_n(n, args.H, args.parts, args.depth, args.sym, [])
@@ -110,7 +113,7 @@ def main():
                        "utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                        "cpu": platform.processor() or platform.machine(), "cpus": os.cpu_count()},
             "note": ("exhaustive MRV backtracking split into %d parts%s; UNSAT means every part completed"
-                     % (args.parts, ", reflection symmetry breaking mod(1)<=mod(n) (sound for existence)" if args.sym else "")),
+                     % (args.parts, ", lazy reflection symmetry breaking mod(1)<=mod(n) (endsearch -S; sound for existence)" if args.sym else "")),
         }
         if certs:
             os.makedirs(CAND, exist_ok=True)
