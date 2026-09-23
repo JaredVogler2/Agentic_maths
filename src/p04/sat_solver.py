@@ -26,6 +26,9 @@ Clauses
         -- "exactly one" over {x_c : x in S(c)}, encoding selectable (--eo);
     (M) at most one selected class per modulus m (--amo);
     (S) optional reflection symmetry breaking (--sym-depth d), see README.
+Cube-and-conquer (--cnc DEPTH): the exact-cover branching tree to DEPTH is
+solved cube by cube under assumptions on one incremental CaDiCaL instance;
+the cube negations and the inner-node lemmas are stitched into its DRAT proof.
 
 See src/p04/SAT_README.md for the soundness arguments and measured timings.
 
@@ -36,6 +39,10 @@ appended to results/P04/ledger.jsonl unless --no-ledger):
             [--eo pairwise] [--amo pairwise] [--sym-depth 0] [--proof]
             [--check-proof] [--dimacs out.cnf] [--time-limit 600]
     python3 src/p04/sat_solver.py sweep --H 3 --from 5 --to 70 [--time-limit 600]
+    python3 src/p04/sat_solver.py solve --n 82 --H 3 --cnc 3 --sym-depth 200 --check-proof
+            (incremental cube-and-conquer; about 1.6-2x faster than a plain solve)
+    python3 src/p04/sat_solver.py solve --n 76 --H 3 --cubes --jobs 2
+            (independent cubes on the class covering 1, child processes)
     python3 src/p04/sat_solver.py compare --H 3 --n 60 70 --eo pairwise seqcounter ladder
     python3 src/p04/sat_solver.py count --n 22 --H 2 [--sym-depth 0]
     python3 src/p04/sat_solver.py dimacs --n 60 --H 3 -o /tmp/p04_sat/n60.cnf
@@ -672,6 +679,8 @@ def solve_cubes(n: int, H: int, jobs: int = 1, time_limit: Optional[float] = Non
     with ThreadPoolExecutor(max_workers=max(1, int(jobs))) as ex:
         futs = {ex.submit(solve_with_limit, time_limit, True, n=n, H=H, units=[v], **kw): v for v in lits}
         for fut in as_completed(futs):
+            if fut.cancelled():
+                continue
             v = futs[fut]
             r = fut.result()
             a, m, _ = inst.classes[v - 1]
@@ -701,6 +710,7 @@ def solve_cubes(n: int, H: int, jobs: int = 1, time_limit: Optional[float] = Non
             res["status"] = "ERROR"
             res["error"] = "cube error"
         elif len(cubes) == len(lits) and all(s_ == "UNSAT" for s_ in statuses):
+            # every cube literal was solved and refuted
             res["status"] = "UNSAT"
         else:
             res["status"] = "UNKNOWN"

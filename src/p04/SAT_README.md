@@ -122,8 +122,71 @@ below uses **no** symmetry breaking.
   the ledger note says "RESTRICTED/CONDITIONAL". This component does not
   check the prerequisites itself.
 * `--min-modulus k > 2` makes the search **RESTRICTED**.
-* `--cubes [--jobs J]` splits the instance on the class that covers point 1
-  (see the cube-split section).
+
+## Cube-and-conquer (`--cnc DEPTH`) and the point-1 cube split (`--cubes`)
+
+### `--cnc DEPTH`: incremental cube-and-conquer
+
+This mode needs the pairwise encodings and a CaDiCaL back end when proofs
+are logged. It runs in three steps.
+
+1. **Build the cube tree.** `cube_tree(inst, DEPTH)` builds the exact-cover
+   branching tree to depth `DEPTH`, in the style of DLX. At each node it
+   branches on the uncovered point that has the fewest compatible classes.
+   Each child selects one of those classes. A class is compatible if it is
+   disjoint from the classes already chosen and has an unused modulus.
+2. **Solve every leaf.** The leaves are solved in DFS order, as assumptions,
+   on one incremental CaDiCaL instance. Variable elimination is turned off
+   because later cubes assume class variables. Learnt clauses are shared
+   between cubes.
+3. **Complete the proof.** The solver's DRAT proof is completed by inserting
+   these lemmas:
+   * after each UNSAT cube, the lemma `-cube`, at the byte offset where the
+     solver's proof stood at that moment (the C streams are flushed first);
+   * at the end, `-cube` for each "dead" cube, meaning a cube after which
+     some point has no compatible class;
+   * at the end, `-P` for each inner node `P` in post-order. The root comes
+     last, and its lemma is the empty clause.
+
+Why each inserted lemma is RUP. Take an inner node `P` that branches on point
+`x`. Every class that covers `x` is one of the following:
+
+* a child option, whose lemma `-(P + [o])` is already present;
+* a class that meets a class of `P`, which a binary clause of (P) refutes;
+* a class that repeats a modulus of `P`, which a clause of (M) refutes.
+
+The CNF also contains the at-least-one clause of `x`. So unit propagation
+from `P` reaches a conflict.
+
+A dead cube is refuted by the CNF alone. A leaf lemma is RUP with respect to
+the solver's clause database at the moment it returned UNSAT under those
+assumptions.
+
+None of this needs to be trusted: the DRAT checker verifies the stitched proof.
+
+Glucose writes an empty clause `0` every time a solve under assumptions
+returns UNSAT. That makes its incremental proofs invalid, so `--cnc` with
+proofs refuses Glucose.
+
+The tests check that:
+
+* the tree partitions the covers: every cover contains exactly one leaf
+  cube and no dead cube;
+* `--cnc` agrees with a plain solve for H=2 n=3..30 and for H=3;
+* the stitched proofs verify;
+* removing the stitched tail makes the proof `NOT VERIFIED`.
+
+### `--cubes [--jobs J]`: independent cubes on the class covering point 1
+
+There is one child process for each class `(1, m)`, and each child solves
+the CNF plus the unit clause `(x_(1,m))`. These cubes are exhaustive because
+their literals are exactly the literals of the at-least-one clause of point 1,
+which is in the CNF. Each cube has its own proof, which is checked against
+that cube's own CNF (the CNF plus the unit).
+
+This mode wastes CPU. At n=76 the cubes used 41.6 s of CPU in total, against
+11.2 s for a single solve; with the symmetry breaking the figures were 15.3 s
+against 7.0–10.4 s. It is only worth using when idle cores are available.
 
 ## DRAT proofs and the embedded checker
 
@@ -203,7 +266,12 @@ is covered by `test_real_proofs_verify`. Glucose proofs were not affected.
 
 Run from the repository root. Every run is appended to
 `results/P04/ledger.jsonl` unless `--no-ledger` is given. The solver name is
-`sat_cnf_v1/<backend>`, or `sat_cnf_v1_cubes/<backend>` with `--cubes`.
+`sat_cnf_v1/<backend>`, `sat_cnf_v1_cnc/<backend>` with `--cnc`, or
+`sat_cnf_v1_cubes/<backend>` with `--cubes`.
+
+    # recommended settings for long confirmation sweeps: one core, about 2x faster than a plain solve, DRAT-checked
+    python3 src/p04/sat_solver.py sweep --H 3 --from 85 --to 90 --cnc 3 --sym-depth 200 \
+            --check-proof --delete-proof --time-limit 3600 --check-timeout 7200
 
     # one or several n
     python3 src/p04/sat_solver.py solve --n 70 --H 3 --check-proof --time-limit 600
