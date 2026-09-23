@@ -237,7 +237,11 @@ So the exact finite check is needed only for 10 ≤ n ≤ 55, and it was done in
   * This is consistent with Theorem B but weak, since no H=3 cover of any kind is known for these n.
 * **Refutation searches for Corollary B3.** B3 says an IRDCS whose moduli all exceed n/5 has
   ≥ ⌈(A−B)/2⌉ two-hit classes. I searched (`es2 -H 2 -m ⌊n/5⌋+1 -t T -L 3`) for such IRDCS with only
-  T = ⌈(A−B)/2⌉ − 1 two-hit classes. Results: (B3 SEARCH RESULTS)
+  T = ⌈(A−B)/2⌉ − 1 two-hit classes. Any hit would refute B3.
+  * **UNSAT** at n = 40 (T = 2) and at n = 50 (T = 3).
+  * Timed out at 100 s, with no counterexample, at n = 57, 60, 70, 80, 90 and 100 (T = 2, 3, 4, 4, 5, 5).
+  * Tightness at n = 40 (moduli ≥ 9): the true minimum is **7** two-hit classes. UNSAT for T ≤ 6; SAT at
+    T = 7. B3 only guarantees 3, so it is valid but weak at small n.
 * **Does the statement fail at a larger threshold?** The integral statement cannot be tested, because no H=3
   covers are known. For the LP relaxation, which is what the method actually proves:
   * infeasibility holds at n/5 and n/6 (exact certificates, §5);
