@@ -327,6 +327,14 @@ def _solver_class(name: str):
     return getattr(ps, SOLVERS[name])
 
 
+def _libc_fflush_all() -> None:
+    import ctypes
+    try:
+        ctypes.CDLL(None).fflush(None)
+    except Exception:  # pragma: no cover - non-glibc platforms
+        pass
+
+
 def run_sat(inst: CNFInstance, solver: str = "cadical153", proof_path: Optional[Path] = None,
             conflict_limit: Optional[int] = None) -> dict:
     """Run one pysat back end on inst (in this process).
@@ -359,6 +367,13 @@ def run_sat(inst: CNFInstance, solver: str = "cadical153", proof_path: Optional[
         st = dict(s.accum_stats() or {})
     except Exception:
         st = {}
+    if proof_fd is not None:
+        # pysat hands CaDiCaL a C stdio stream on the proof file and never
+        # flushes it: without this the tail of every CaDiCaL proof is lost
+        # (observed with pysat 1.9.dev15: all CaDiCaL proofs were truncated).
+        # fflush(NULL) flushes every open C output stream of this process; it
+        # must run while pysat's file (and hence the stream's fd) is still open.
+        _libc_fflush_all()
     s.delete()
     res = {"status": "SAT" if r is True else ("UNSAT" if r is False else "UNKNOWN"),
            "seconds": round(t_load + t_solve, 3), "solve_seconds": round(t_solve, 3),
