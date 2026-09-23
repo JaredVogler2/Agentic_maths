@@ -42,7 +42,7 @@ No non-existence (INFEASIBLE) result is used anywhere in the proof.
 
 ## 1. Definitions and conventions
 
-Throughout, [n] = {1, 2, …, n}. All letters denote integers.
+Throughout, [n] = {1, 2, …, n}. All lower-case letters denote integers.
 
 **Classes.** A *class* is a pair (a, m) with m ≥ 2 and 1 ≤ a ≤ m. It stands for the congruence
 x ≡ a (mod m). Every congruence with modulus m ≥ 2 has exactly one such representative a.
@@ -115,7 +115,8 @@ from (a).
 (c) Write n = qk + s with 0 ≤ s < q. For r ≤ s we have (n − r)/q = k + (s − r)/q with
 0 ≤ (s − r)/q < 1, so ℓ_r = k + 1. For s < r ≤ q we have (n − r)/q = k − (r − s)/q with
 0 < (r − s)/q ≤ 1, so ℓ_r = k. In both cases k ≤ ℓ_r ≤ k + 1, and ℓ_r = k + 1 exactly when
-r ≤ s. If s = 0 then all ℓ_r equal k = n/q. If s > 0 then ⌈n/q⌉ = k + 1. ∎
+r ≤ s. So ℓ_r is non-increasing in r. Also ⌊n/q⌋ = k. If s = 0 then all ℓ_r equal k = n/q.
+If s > 0 then ⌈n/q⌉ = k + 1. ∎
 
 **Lemma 2.2 (the lane lengths used below).** The proof of 2.1(c) with q = 2 and q = 3 gives:
 
@@ -137,7 +138,7 @@ satisfy d ≥ 1 and 1 ≤ c ≤ d. Put
 
 Then:
 
-* (a) 1 ≤ A ≤ M, so (A, M) is a normalised class whenever M ≥ 2;
+* (a) 1 ≤ A ≤ M, so (A, M) is a normalised class (note M = qd ≥ 2);
 * (b) **S_n(A, M) = φ_r(S_ℓ(c, d))**. In particular, the full congruence class x ≡ A (mod M)
   meets [n] only inside the lane Λ_r;
 * (c) h_n(A, M) = h_ℓ(c, d).
@@ -268,10 +269,12 @@ F_{r_v} = lift_{3,r_v}(C_M).
 
 Every modulus is divisible by 3 by Lemma 3.2. ∎
 
-*Remark 4.3.* The only property of the three modulus sets used in Proposition 4.2 is that
-{1}, mod(C_N) and mod(C_M) are pairwise disjoint. Two lanes carrying arbitrary covers (modulus 2
-allowed) with disjoint modulus sets, plus a single class on the third lane, therefore also give an
-M3 cover. This is how the structured "lane-split" base search in `src/p05/base_search.py`
+*Remark 4.3.* What the proof of Proposition 4.2 really needs is weaker: mod(C_N) and mod(C_M)
+must be disjoint. The value 1 lies in neither set, because all moduli are ≥ 2. Then
+{3} ∪ 3·mod(C_N) ∪ 3·mod(C_M) has no repeated element. The 3-adic families N3 and M3 are one way
+to guarantee this disjointness *recursively*. So two lanes carrying arbitrary covers (modulus 2
+allowed) with disjoint modulus sets, plus a single class on the third lane, also give an M3
+cover. This is how the structured "lane-split" base search in `src/p05/base_search.py`
 (`--method lanesplit`) finds some M3 base certificates. The proof never relies on how a
 certificate was found: every base certificate is checked directly against the definition (§11).
 
@@ -329,9 +332,22 @@ In both cases 41 ≤ ℓ_2 < a, so the induction hypothesis gives C ∈ N3(ℓ_2
 Proposition 4.1 gives {(1, 2)} ∪ 2·C ∈ N3(a). ∎
 
 *Sharpness of the case split.* ℓ_2(a, 2) = ⌊a/2⌋ ≥ 41 holds exactly when a ≥ 82, and
-ℓ_2(81, 2) = 40. So 81 is the largest length that must be a base. This is one less than the
-range [41, 82] originally proposed. The certificate `n0082.json` exists but is not used, because
-a = 82 is obtained from N3(41).
+ℓ_2(81, 2) = 40. So 81 is the largest length that must be a base.
+
+**Adaptation (stated explicitly).** The candidate proof asked for N3 bases on [41, 82]; this proof
+uses only [41, 81]. The certificate `n0082.json` exists, but it is not used, because a = 82 is
+obtained from N3(41).
+
+The lower end 41 is forced by the data, not by the argument. Suppose the single-solver reports
+N3(a) = ∅ for 11 ≤ a ≤ 33, a = 35 and a = 40 (§10.2) are correct. Then every range [L, 2L] with
+1 ≤ L ≤ 40 contains a length with no N3 cover:
+
+* for L ≤ 10, L itself: no cover of length ≤ 10 exists at all. This is trivial for n ≤ 2 and a
+  `VERIFIED_FINITE_RESULT` for 3 ≤ n ≤ 10, see `verifiers/P05_VERIFIERS.md`;
+* for 11 ≤ L ≤ 33, L itself;
+* for 34 ≤ L ≤ 40, the length 40.
+
+So L = 41 would be the smallest possible choice for this form of induction.
 
 ---
 
@@ -367,10 +383,19 @@ Proposition 4.2 then gives
 
 *Sharpness of the case split.* ⌊n/3⌋ ≥ 109 holds exactly when n ≥ 327, and n = 326 has lane
 lengths (109, 109, 108). So 326 is the largest length at which a uniform "every lane ≥ 109"
-argument can fail, and the base range [109, 326] is exactly [K, 3K − 1] with K = 109. The lower
-end is forced by the data, not by the argument. M3(108) is reported INFEASIBLE by CP-SAT
-(single-solver, not used), so no M3 base can start below 109 unless it includes 108. The M3
-certificates for 98 ≤ n ≤ 107 are true but play no role in Theorem B.
+argument can fail, and the base range [109, 326] is exactly [K, 3K − 1] with K = 109.
+
+The lower end is again forced by the data. Suppose the single-solver reports M3(n) = ∅ for
+17 ≤ n ≤ 97 and for n = 108 are correct (§10.2). Then every [K, 3K − 1] with 1 ≤ K ≤ 108
+contains a length with no M3 cover:
+
+* for K ≤ 10, K itself, since no cover of length ≤ 10 exists;
+* for 11 ≤ K ≤ 16, the length 17, which lies in the range because 3K − 1 ≥ 32;
+* for 17 ≤ K ≤ 97, K itself;
+* for 98 ≤ K ≤ 108, the length 108.
+
+So K = 109 is the smallest possible choice for this form of induction. The M3 certificates for
+98 ≤ n ≤ 107 are valid (§10.1), but they play no role in Theorem B.
 
 ---
 
@@ -391,9 +416,9 @@ table for n ≤ 24 in `verifiers/P05_VERIFIERS.md`. Then a cover of length n wit
 
 The table is labelled `VERIFIED_FINITE_RESULT` there: two independent complete enumerations, a
 brute force and CP-SAT solution enumeration, agree that no such cover exists for 3 ≤ n ≤ 10 or
-12 ≤ n ≤ 16. For n ≤ 2 no cover exists at all, since n = 1 cannot be hit twice, and n = 2 would
-need a single class covering both points, i.e. modulus 1. The certificate
-`results/P05/base/P/n0011.json` gives n = 11.
+12 ≤ n ≤ 16. For n ≤ 2 no cover exists at all: a class (a, m) with m ≥ 2 and a ≥ 1 has
+a + m ≥ 3 > n, so it has at most one hit in [n]. The certificate `results/P05/base/P/n0011.json`
+gives n = 11.
 
 ---
 
@@ -426,7 +451,7 @@ classes of the covers built above. Then:
 * (b) c_M(n) ≤ β_M + log_3((n − 1)/108) · (1 + β_N + log_2(n/41)) for all n ≥ 109.
 
 In particular, the constructed covers have O(log² n) classes. With the current certificates,
-β_N = __BETA_N__ and β_M = __BETA_M__.
+β_N = 29 (at a = 78) and β_M = 58 (at n = 322).
 
 *Proof.*
 
@@ -451,10 +476,19 @@ Next we show c_M(n) ≤ β_M + J(n)·(1 + β_N + log_2(n/41)), again by inductio
   ≤ 1 + β_N + log_2(n/41) + β_M + J(ℓ_1)(1 + β_N + log_2(n/41)). This equals the bound, since
   J(ℓ_1) + 1 = J(n). ∎
 
-Measured maximum sizes: __SIZE_TABLE__
+Measured maximum sizes: the table below comes from `sizes.py` (§11.3), which also checks the bounds
+of Proposition 9.1 for every 41 ≤ a < 2·10^5 and every 109 ≤ n < 2·10^5.
+
+| n | 10^3 | 10^4 | 10^5 | 10^6 | 10^9 | 10^18 | 10^100 |
+|---|---|---|---|---|---|---|---|
+| classes of M3(n), c_M(n) | 61 | 122 | 184 | 255 | 495 | 1599 | 37722 |
+| bound of 9.1(b) | 128.1 | 214.3 | 314.5 | 428.6 | 854.4 | 2883.6 | 73326.4 |
+
+Over 17 ≤ n ≤ 10^5, the largest constructed P cover has 193 classes (n = 75816). The direct P
+certificates for 17 ≤ n ≤ 108 have at most 42 classes.
 
 The covers are therefore tiny compared with n. A certificate for n = 10^100 can be written down
-with a few thousand classes, although it cannot be checked by stepping through [n]. For such n,
+with about 3.8·10^4 classes, although it cannot be checked by stepping through [n]. For such n,
 correctness rests on the proof, not on a direct check.
 
 ---
@@ -492,13 +526,22 @@ and it is used only in Corollary 8.1, not in the Main Theorem.
 ### 10.3 Redundancy and alternative case splits
 
 * The repository contains P certificates for every n in 17 … 330 and N3 certificates for
-  34, 36–39 and 41–100. It also contains M3 certificates for 98–107 and 109–__M3_MAX__. Only the
+  34, 36–39 and 41–100. It also contains M3 certificates for 98–107 and 109–340. Only the
   351 files of (H) are used.
 * The direct P certificates for 109 ≤ n ≤ 330 give a second, independent route for those n.
-* The M3 base range can be shrunk by using other lane assignments of Proposition 4.2. For
-  n ≤ 326, every lane length is ≤ 109, so the M3 lane would need a certificate of length in
-  [98, 107] ∪ {109}. __M3_RECURSION_REMARK__ We did not optimise the base set, because a
-  contiguous range [K, 3K − 1] gives the simplest induction.
+* The M3 base range can be shrunk by using other lane assignments of Proposition 4.2.
+  * For n ≤ 326, every lane length is ≤ 109. So the M3 lane would need a certificate of length
+    in [98, 107] ∪ {109}.
+  * For 109 ≤ n ≤ 291, every lane mod 3 has length ≤ ⌈291/3⌉ = 97. A base certificate is
+    therefore unavoidable there with this recursion.
+  * For 292 ≤ n ≤ 326, every n except n = 324 (lanes 108, 108, 108) has a lane of admissible
+    length for the M3 recursion.
+
+  So the M3 base set {98, …, 107} ∪ [109, 291] ∪ {324}, together with Theorem A, would also
+  suffice. The scratch script `alt_bases.py` checks this: with that set, Proposition 4.2 with
+  some lane assignment reaches every n ∈ [109, 2000). Once [109, 326] is reached, the uniform
+  step of Theorem B applies. We did not optimise the base set, because a contiguous range
+  [K, 3K − 1] gives the simplest induction.
 
 ### 10.4 Why a naive lift of P covers does not work
 
@@ -526,7 +569,54 @@ No INFEASIBLE or UNKNOWN solver outcome is used. How a certificate was found is 
 
 ### 11.2 How the certificates of (H) were checked
 
-__H_VERIFICATION__
+**Production (build agent).** Every file in (H) was written by `src/p05/base_search.py`. It was
+written only after four checks accepted it:
+
+* `families.definition_check`, a literal check that includes the family predicate;
+* `families.fast_check`;
+* `verifiers/p04_verify.py --min-hits 2`, run as a subprocess;
+* `p04_verify.verify(min_modulus = 2 or 3)`.
+
+For **each** of the 351 files, `results/P05/ledger.jsonl` has a `SAT` line whose `cert_sha256`
+equals the file's current SHA-256. The proof writer re-checked this. The files were found as
+follows (this is irrelevant to validity):
+
+* N3: 41 by exact CP-SAT, 40 of them with a solution hint;
+* M3: 172 by exact CP-SAT (92 hinted) and 46 by the lane-split search of Remark 4.3;
+* P: 92 by exact CP-SAT.
+
+**Re-check by the proof writer (2026-09-23, about 23:13 UTC; scratch script `verify_H.py`).** Each
+of the 351 files was run through three separate paths:
+
+1. an own literal check. It checks that the `n` and `family` fields match the file name, that
+   every m ≥ 2, that the moduli are distinct, and the family predicate (m mod 3 ≠ 0 for N3,
+   m mod 3 = 0 for M3, m ≥ 3 for P). It then tests every x ∈ [n] against every class by
+   (x − a) mod m, and requires exactly one hit per x and at least two hits per class;
+2. the independent C verifier `verifiers/p05_verify.c` (built with `gcc -O2 -Wall -Wextra`),
+   with `--min-hits 2` and `--min-modulus 2` for N3 or 3 for M3 and P;
+3. the independent Python verifier `verifiers/p05_verify.py` in its definition-only mode, with
+   the same options.
+
+Result: **351/351 files accepted by all three paths**. The largest class counts are 29 for N3
+(a = 78), 58 for M3 (n = 322) and 42 for P (n = 105).
+
+The same three checks, run by `verify_all_certs.py` on **all 622** certificate files then in
+`results/P05/base/`, also accept every file. These are:
+
+* P: 11 and 17–330;
+* N3: 34, 36–39 and 41–100;
+* M3: 98–107 and 109–340.
+
+This includes the files used only in the remarks: M3 98–107 in §10.1, and the redundant P and N3
+files in §10.3.
+
+The verifiers in `verifiers/` check a *minimum* modulus, not divisibility by 3. The family
+predicates of N3 and M3 are therefore checked by two code paths: path 1 and
+`families.definition_check`. These predicates matter, because Lemma 3.2 needs them.
+
+Manifest SHA-256 of the checked set: `f0768e6c739066810df7dfeeb2f1e5414a2fc51288d3840a66ba86ebccee6f8b`.
+It is the SHA-256 of the lines `FAM/nNNNN.json:<sha256 of file>\n`, in the order N3 41..81,
+M3 109..326, P 17..108. If any file of (H) is regenerated later, (H) must be re-checked.
 
 ### 11.3 Independent sanity checks by the proof writer
 
@@ -536,7 +626,8 @@ import `src/p05`, and the directory is not part of the repository.
 
 * `lanes_check.py` re-derives every lane-length statement in this document by brute force:
   * Lemma 2.1 and Lemma 2.2 for q ∈ {2, 3, 4, 5, 9} and n < 1500, point by point;
-  * the q = 2 and q = 3 closed forms for all lengths < 20000;
+  * the q = 2 closed forms for a < 20000, and the q = 3 closed forms for n = 3k, 3k + 1, 3k + 2
+    with k < 20000;
   * the Theorem A step inequalities for 82 ≤ a < 20000, and the failure at a = 81;
   * the Theorem B step inequalities for 327 ≤ n < 20000, and the lane lengths (109, 109, 108) at
     n = 326;
@@ -550,7 +641,19 @@ import `src/p05`, and the directory is not part of the repository.
   §6–§8. It has fixed lane choices, fixed base ranges, and its own literal checker, which tests
   (x − a) mod m for every x and every class and checks the family predicate.
 
-  Results: __CONSTRUCT_RESULTS__
+  Results:
+  * the literal check passes for the constructed cover of **every** n ∈ [17, 4000], with M3
+    membership asserted for n ≥ 109: 0 failures;
+  * the numpy slice-count check (exactness, at least two hits, distinct moduli, family
+    predicate) passes for every n ∈ [4001, 60000]: 0 failures;
+  * spot checks pass at n = 99991, 10^5, 2^17, 2^17 + 1, 3^11 − 1, 3^11, 3^11 + 1, 2·3^11 + 1,
+    10^6, 3^13, 10^7 and 10^7 + 1;
+  * the covers for n = 10^6, 3^13 = 1594323 and 10^7 were written out as JSON. They have 255, 264
+    and 328 classes, all with moduli divisible by 3. `verifiers/p05_verify.c` accepts them, and
+    `p05_verify.py --fast` accepts the one for 10^6;
+  * the closed forms of §9 agree with the recursion for 82 ≤ a < 20000 and 327 ≤ n < 5000;
+  * a mutation self-test passes: a shifted residue or a dropped class is rejected at
+    n ∈ {17, 108, 109, 500, 3000, 12345}.
 
 The repository's own implementation (`src/p05/construct.py`, `tests/p05/test_construct.py`) is a
 separate code path that uses a slightly more flexible rule (it prefers any available base
@@ -571,8 +674,10 @@ code and these scratch scripts share no code.
   * nothing equivalent appears in the literature: Myerson–Poon–Simpson, *Incongruent restricted
     disjoint covering systems*, Discrete Math. 309 (2009) 4428–4434, and the papers citing it.
 * **Known ingredients.**
-  * Lane lifting (p ≡ a (mod d) ↦ N ≡ qa + r + 1 (mod qd)) is exactly the method of the public
-    Q3 construction (`research/P04_SOURCE_DOSSIER.md`, `research/P04_SOLVED_NEIGHBOR_Q3.md`).
+  * Lane lifting is exactly the method of the public Q3 construction. In the dossier's 0-based
+    notation N = 4p + r + 1, the lane congruence p ≡ a (mod d) lifts to N ≡ 4a + r + 1
+    (mod 4d); our φ_r is the same map with 1-based t and r. See `research/P04_SOURCE_DOSSIER.md`
+    and `research/P04_SOLVED_NEIGHBOR_Q3.md`.
   * The doubling {(1, 2)} ∪ 2·C is the standard way to extend ordinary covers. We expect,
     without having checked offline, that it or something close to it is how the 2009 paper
     obtains covers for all large n.
@@ -585,7 +690,7 @@ code and these scratch scripts share no code.
 * **Scope of the certificates.** (H) was checked by programs, not by hand. The checks are
   independent of each other (§11.2), and each is a direct evaluation of the finite definition. A
   referee who wants no trust in software at all would have to check 351 finite covers, with n up
-  to 326 and at most __BETA_MAX__ classes each. That is tedious but elementary.
+  to 326 and at most 58 classes each. That is tedious but elementary.
 * **No formalisation.** Nothing here is formalised in Lean. The written proof is short and
   conventional, but it has not had independent human review.
 * **Labels.**
