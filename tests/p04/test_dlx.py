@@ -408,6 +408,10 @@ def run_parts(n, h, args, jobs, split_depth):
                 parts.append(json.loads(line[7:]))
             elif line.startswith("CERT "):
                 certs.append(json.loads(line[5:]))
+    # review F3: exactly one result per part, labelled 0/K..K-1/K, all splitting the same level-D node set
+    assert len(parts) == jobs, f"expected {jobs} part results, got {len(parts)}"
+    assert sorted(p["part"] for p in parts) == sorted(f"{k}/{jobs}" for k in range(jobs)), [p["part"] for p in parts]
+    assert len({p["split_nodes"] for p in parts}) == 1, [p["split_nodes"] for p in parts]
     res = dict(parts[0])
     res["count"] = sum(p["count"] for p in parts)
     res["nodes"] = sum(p["nodes"] for p in parts)

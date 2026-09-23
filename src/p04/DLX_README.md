@@ -196,7 +196,7 @@ which is consistent with 1770.
 ## H = 3 results and timings
 
 **Finite result (`VERIFIED_FINITE_RESULT` candidate, pending review): for
-`H = 3`, no cover of `[1,n]` exists for any `n <= 105`.**
+`H = 3`, no cover of `[1,n]` exists for any `n <= 113` (fast mode; see the ledger).**
 
 Each `n` below was settled by a complete exhaustive search, and each has a
 ledger line (`results/P04/ledger.jsonl`, solvers `dlx.c/inc` and `dlx.c/dlx`):
@@ -313,3 +313,14 @@ two parts at n=101 took 198.8 s and 197.4 s. Example:
 ```
 python3 tests/p04/test_dlx.py --sweep 101 110 --jobs 4 --ledger --time-limit 3600 -- --engine inc --sym --probe 99 --probe-len 2 --order 2
 ```
+
+
+## Review notes (2026-09-23)
+
+An adversarial review (research/P04_DLX_REVIEW.md) found no soundness bug in --sym, --probe, --part or
+the sweep driver. Notes from it: (F2) the early plain-engine ledger line for n=100 (330,536,873 nodes,
+no source hash) came from an uncommitted revision and is not reproducible; the committed plain engine
+visits 287,129,178 nodes at n=100 (UNSAT) and matches endsearch exactly at n=97. (F4) With
+`--engine inc --probe`, the probe runs before the root branching, so the column actually branched on can
+differ from "the column MRV picks at the root"; this does not affect soundness. (F1) the ledger's
+`git_commit` field is HEAD at run time; the source that was run is identified by `dlx_c_sha256`.
