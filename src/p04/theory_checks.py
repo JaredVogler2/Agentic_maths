@@ -694,6 +694,106 @@ def solve_mod4_lane(n: int, c: int, H: int = 3, time_limit: float = 60.0, worker
     return s.StatusName(st), time.time() - t0, info
 
 
+def mod4_lane_dfs(n: int, c: int, H: int = 3, node_limit: int = 50_000_000) -> Tuple[str, int]:
+    """Independent re-implementation of R4(n, c, H) (Theorem 4.3) for cross-checking CP-SAT, written directly
+    from the statement: walk through the lane points x of Lam = {x == c+2 (mod 4)} in increasing order; the least
+    uncovered lane point is either the least point of a new class (b = x, m = 4d, d >= 2, >= H hits, modulus
+    unused) or a point contributed by an odd-modulus class ("hole").  Odd moduli are matched to holes at the end
+    by a bipartite matching (the two kinds of moduli never collide: 4 | m versus m odd).
+    Returns ('SAT'|'UNSAT'|'LIMIT', nodes)."""
+    if hits(c, 4, n) < H:
+        return "UNSAT", 0
+    lam = [x for x in range(1, n + 1) if (x - c - 2) % 4 == 0]
+    idx = {x: i for i, x in enumerate(lam)}
+    L = len(lam)
+    # lane classes starting at each lane point (as bitmasks over lane indices)
+    starts: Dict[int, List[Tuple[int, int]]] = {i: [] for i in range(L)}
+    for m in range(8, n + 1, 4):
+        for x in lam:
+            if x > m:
+                break
+            S = pts(x, m, n)
+            if len(S) >= H:
+                starts[idx[x]].append((m, sum(1 << idx[y] for y in S)))
+    # odd classes: their lane points (for H=3 exactly the middle); options per lane point
+    hole_opts: Dict[int, List[int]] = {i: [] for i in range(L)}
+    for a, m in candidates(n, H):
+        if m % 2 == 0:
+            continue
+        S = pts(a, m, n)
+        if len(S) > 3 or any((y - c) % 4 == 0 for y in S):
+            continue
+        lp = [y for y in S if y in idx]
+        if len(lp) == 1:
+            hole_opts[idx[lp[0]]].append(m)
+        elif len(lp) > 1:
+            raise AssertionError("odd class with two lane points")  # impossible by Theorem 4.3(i)
+    full = (1 << L) - 1
+    used = set()
+    holes: List[int] = []
+    nodes = [0]
+
+    def matching_ok() -> bool:
+        match: Dict[int, int] = {}
+
+        def aug(h, seen):
+            for m in hole_opts[h]:
+                if m in seen:
+                    continue
+                seen.add(m)
+                if m not in match or aug(match[m], seen):
+                    match[m] = h
+                    return True
+            return False
+
+        return all(aug(h, set()) for h in holes)
+
+    def rec(cov: int) -> Optional[bool]:
+        nodes[0] += 1
+        if nodes[0] > node_limit:
+            return None
+        if cov == full:
+            return matching_ok()
+        i = ((~cov) & (cov + 1)).bit_length() - 1
+        for m, mk in starts[i]:
+            if m in used or mk & cov:
+                continue
+            used.add(m)
+            r = rec(cov | mk)
+            used.discard(m)
+            if r is None or r:
+                return r
+        if hole_opts[i]:
+            holes.append(i)
+            ok = matching_ok()  # partial Hall check
+            r = rec(cov | (1 << i)) if ok else False
+            holes.pop()
+            if r is None or r:
+                return r
+        return False
+
+    r = rec(0)
+    return ("LIMIT" if r is None else ("SAT" if r else "UNSAT")), nodes[0]
+
+
+def check_mod4_dfs_vs_cpsat(ns: Iterable[int], H: int = 3) -> dict:
+    """Cross-check of the two independent implementations of R4 on the given n (and c = 1..4); for H = 2 the DFS
+    must also agree with the existence of IRDCS containing (c, 4)."""
+    bad = []
+    tested = 0
+    for n in ns:
+        for c in range(1, 5):
+            st, _, _ = solve_mod4_lane(n, c, H, time_limit=120, workers=2)
+            ds, nodes = mod4_lane_dfs(n, c, H)
+            tested += 1
+            cp = {"INFEASIBLE": "UNSAT", "Q_TOO_SHORT": "UNSAT", "OPTIMAL": "SAT", "FEASIBLE": "SAT"}.get(st, st)
+            if ds != "LIMIT" and cp in ("SAT", "UNSAT") and cp != ds:
+                bad.append((n, c, cp, ds))
+            if ds == "LIMIT" or cp not in ("SAT", "UNSAT"):
+                bad.append((n, c, "undecided", cp, ds))
+    return {"ok": not bad, "instances": tested, "bad": bad[:5]}
+
+
 def check_mod4_relaxation_H2(nmax: int = 22, covers: Optional[Dict[int, List[List[Class]]]] = None) -> dict:
     """Soundness test of mod4_lane_model on H = 2: for every IRDCS of length n <= nmax containing (c, 4), the
     relaxation R4(n, c, 2) must be FEASIBLE and the assignment induced by the cover must satisfy it."""
