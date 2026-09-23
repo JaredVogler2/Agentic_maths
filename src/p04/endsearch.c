@@ -31,6 +31,8 @@
  *               k = 0..K-1 together explore exactly the full tree, so n is UNSAT
  *               iff every part reports UNSAT (a part's UNSAT alone proves nothing).
  *   -d D        split depth for -p
+ *   -m M        restrict to moduli >= M (a heuristic sub-search for existence;
+ *               its UNSAT says nothing about the full problem)
  *   -t T -L L   allow at most T classes with fewer than L hits (e.g. -H 2 -t 2 -L 3:
  *               ordinary IRDCS with at most two 2-hit classes; -t 0 -L 3 with -H 2
  *               is equivalent to -H 3)
@@ -54,6 +56,7 @@ typedef struct { uint64_t w[W]; } bs_t;
 static int n, H = 3, opt_sym = 0, opt_x = 0, opt_count = 0;
 static unsigned long long node_limit = 0, nodes = 0, found = 0;
 static int aborted = 0;
+static int min_mod = 2; /* -m M: only moduli >= M (restricted search: UNSAT is NOT a proof for the full problem) */
 static int cap_T = -1, cap_L = 0, nshort = 0; /* -t T -L L: at most T classes with fewer than L hits */
 static int cls_short[MAXN * MAXN / 2];
 static int split_depth = 0, split_k = 0, split_K = 1; /* -p k/K: at depth split_depth keep only subtrees with id % K == k */
@@ -174,6 +177,7 @@ int main(int argc, char **argv) {
         else if (!strcmp(argv[i], "-p")) { if (sscanf(argv[++i], "%d/%d", &split_k, &split_K) != 2 || split_K < 1 || split_k < 0 || split_k >= split_K) { fprintf(stderr, "bad -p\n"); return 2; } }
         else if (!strcmp(argv[i], "-d")) split_depth = atoi(argv[++i]);
         else if (!strcmp(argv[i], "-t")) cap_T = atoi(argv[++i]);
+        else if (!strcmp(argv[i], "-m")) min_mod = atoi(argv[++i]);
         else if (!strcmp(argv[i], "-L")) cap_L = atoi(argv[++i]);
         else if (!lo) lo = atoi(argv[i]);
         else hi = atoi(argv[i]);
@@ -185,6 +189,7 @@ int main(int argc, char **argv) {
         ncls = 0;
         for (int m = 2; m <= n; m++) {
             if (opt_x && (m == 2 || m == 3)) continue;
+            if (m < min_mod) continue;
             for (int a = 1; a <= m; a++) {
                 if (a + (long)(H - 1) * m > n) continue;
                 cls_a[ncls] = a; cls_m[ncls] = m;
@@ -204,7 +209,7 @@ int main(int argc, char **argv) {
         double secs = (double)(clock() - t0) / CLOCKS_PER_SEC;
         const char *st = aborted ? "UNKNOWN" : (found ? "SAT" : "UNSAT");
         if (opt_count && !aborted) st = found ? "SAT" : "UNSAT";
-        printf("n=%d H=%d status=%s count=%llu nodes=%llu secs=%.3f sym=%d x=%d part=%d/%d depth=%d cap=%d/%d\n", n, H, st, found, nodes, secs, opt_sym, opt_x, split_k, split_K, split_depth, cap_T, cap_L);
+        printf("n=%d H=%d status=%s count=%llu nodes=%llu secs=%.3f sym=%d x=%d part=%d/%d depth=%d cap=%d/%d minmod=%d\n", n, H, st, found, nodes, secs, opt_sym, opt_x, split_k, split_K, split_depth, cap_T, cap_L, min_mod);
         if (found) {
             printf("CERT {\"n\": %d, \"classes\": [", n);
             for (int i = 0; i < best_n; i++) printf("%s[%d, %d]", i ? ", " : "", cls_a[best_cert[i]], cls_m[best_cert[i]]);

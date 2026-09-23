@@ -45,6 +45,7 @@ static int opt_order = 0;     /* column-list order (MRV tie break)      */
 static int opt_modbranch = 0; /* allow branching on modulus columns     */
 static int opt_quiet = 0;
 static int opt_all_certs = 0; /* print every solution found            */
+static int opt_engine = 0;    /* 0 = dancing links, 1 = bitsets         */
 static double time_limit = 0; /* seconds, 0 = none                      */
 static int part_k = 0, part_K = 1, split_depth = 4;
 
@@ -62,6 +63,7 @@ static int *row_a, *row_m, *row_size, *row_first; /* per row          */
 static int *col_mod;          /* for secondary column c: its modulus    */
 static int *mod_col;          /* modulus m -> column index or 0         */
 static int nmods;
+static int *col_order;        /* primary columns in list order          */
 /* list of active secondary columns (only used with --mod-branch)     */
 static int *ML, *MR;          /* doubly linked, head = ncol+1 sentinel  */
 static int mhead;
@@ -78,9 +80,13 @@ static int found = 0, aborted = 0;
 static int *first_cert_rows = NULL; static int first_cert_len = 0;
 static struct timespec t0;
 static uint64_t next_check = 1u << 16;
-static int p1_has_n = 0;       /* class through point 1 also contains n */
-static int point1_row = -1;    /* row chosen for point 1 (-1: none yet) */
-static int pointn_row = -1;    /* row chosen for point n (-1: none yet) */
+/* reflection symmetry breaking on the pair (sym_p, sym_q = n+1-sym_p):
+   only covers with mod(class through p) < mod(class through q), or with one
+   class through both p and q, are enumerated (see DLX_README.md)          */
+static int sym_p = 0, sym_q = 0;
+static int p_has_q = 0;        /* class through p also contains q        */
+static int p_row = -1;         /* row chosen for point p (-1: none yet)  */
+static int q_row = -1;         /* row chosen for point q (-1: none yet)  */
 /* stack of hidden row ids for symmetry breaking                        */
 static int *hide_stack; static int hide_top = 0;
 /* node statistics per depth                                           */
@@ -154,7 +160,7 @@ static void build(void) {
         int prev = 0;
         for (k = 0; k < n; k++) { R[prev] = ord[k]; L[ord[k]] = prev; prev = ord[k]; }
         R[prev] = 0; L[0] = prev;
-        free(ord);
+        col_order = ord;                 /* kept for the bitset engine  */
     }
     /* secondary columns: horizontally self-linked (not in root list) */
     for (int c = n + 1; c <= ncol; c++) { L[c] = R[c] = c; }
@@ -245,24 +251,24 @@ static inline int row_has_point(int r, int x) {
 /* through 1 with modulus > m(r).  Returns the number of rows hidden.   */
 /* ------------------------------------------------------------------ */
 static int sym_apply(int r) {
-    int has1 = row_has_point(r, 1), hasn = row_has_point(r, n);
+    int hasp = row_has_point(r, sym_p), hasq = row_has_point(r, sym_q);
     int cnt = 0;
-    if (has1) { point1_row = r; p1_has_n = hasn; }
-    if (hasn) pointn_row = r;
-    if (has1 == hasn) return 0;              /* neither, or both          */
-    /* If the other end is already covered, the condition was enforced
-       when its row was chosen (the rows through this end that would
+    if (hasp) { p_row = r; p_has_q = hasq; }
+    if (hasq) q_row = r;
+    if (hasp == hasq) return 0;              /* neither, or both          */
+    /* If the other point is already covered, the condition was enforced
+       when its row was chosen (the rows through this point that would
        violate it were hidden then), so there is nothing to do.  The
        column of a covered point must not be walked: its rows are still
        linked to it but already removed from all other columns.         */
-    if (has1 && pointn_row >= 0) return 0;
-    if (hasn && point1_row >= 0) return 0;
+    if (hasp && q_row >= 0) return 0;
+    if (hasq && p_row >= 0) return 0;
     int m = row_m[r];
-    int c = has1 ? n : 1;                    /* the other (active) end    */
+    int c = hasp ? sym_q : sym_p;            /* the other (active) point  */
     for (int i = D[c]; i != c; ) {
         int nxt = D[i];
         int mm = row_m[ROW[i]];
-        if ((has1 && mm < m) || (!has1 && mm > m)) {
+        if ((hasp && mm < m) || (!hasp && mm > m)) {
             hide_row(ROW[i]);
             hide_stack[hide_top++] = ROW[i];
             cnt++;
@@ -273,8 +279,75 @@ static int sym_apply(int r) {
 }
 static void sym_undo(int r, int cnt) {
     while (cnt-- > 0) unhide_row(hide_stack[--hide_top]);
-    if (row_has_point(r, 1)) { point1_row = -1; p1_has_n = 0; }
-    if (row_has_point(r, n)) pointn_row = -1;
+    if (row_has_point(r, sym_p)) { p_row = -1; p_has_q = 0; }
+    if (row_has_point(r, sym_q)) q_row = -1;
+}
+
+/* ------------------------------------------------------------------ */
+/* optional pruning: remove every available row r that conflicts with  */
+/* all remaining rows of some uncovered column c not containing r      */
+/* (choosing r would leave c uncoverable).  Sound: such an r lies in no */
+/* exact cover extending the current partial one.  Iterated to a        */
+/* fixpoint.  Returns -1 if some column becomes empty, else the number  */
+/* of rows hidden (pushed on hide_stack).                               */
+/* ------------------------------------------------------------------ */
+static int opt_probe = 0;          /* probe at levels < opt_probe      */
+static int opt_probe_len = 1 << 30;/* only columns with LEN <= this    */
+static int W = 0;                  /* words per row bitset             */
+static uint64_t *KB = NULL;        /* KB[r*W..]: rows conflicting with r */
+static uint64_t *pbuf = NULL;      /* scratch: A (W) + X (W)            */
+static uint64_t probe_removed = 0, probe_fail = 0;
+
+static void build_conflicts(void) {
+    W = (nrows + 63) / 64;
+    KB = xcalloc((size_t)nrows * (size_t)W, sizeof(uint64_t));
+    pbuf = xcalloc((size_t)(2 * W + 2), sizeof(uint64_t));
+    /* rows sharing a point: walk each point column; rows sharing modulus:
+       walk each modulus column.  Done on the initial (full) matrix.     */
+    for (int c = 1; c <= ncol; c++) {
+        for (int i = D[c]; i != c; i = D[i])
+            for (int j = D[c]; j != c; j = D[j]) {
+                int a = ROW[i], b = ROW[j];
+                KB[(size_t)a * W + (b >> 6)] |= 1ull << (b & 63);
+            }
+    }
+}
+
+static int probe(void) {
+    uint64_t *A = pbuf, *X = pbuf + W;
+    int hidden = 0, changed = 1;
+    while (changed) {
+        changed = 0;
+        memset(A, 0, sizeof(uint64_t) * (size_t)W);
+        for (int c = R[0]; c != 0; c = R[c]) {
+            if (LEN[c] == 0) return -1 - hidden;
+            for (int i = D[c]; i != c; i = D[i]) { int r = ROW[i]; A[r >> 6] |= 1ull << (r & 63); }
+        }
+        for (int c = R[0]; c != 0; c = R[c]) {
+            if (LEN[c] > opt_probe_len) continue;
+            if (LEN[c] == 0) return -1 - hidden;
+            int nz = 0;
+            memcpy(X, A, sizeof(uint64_t) * (size_t)W);
+            for (int i = D[c]; i != c; i = D[i]) {
+                const uint64_t *k = KB + (size_t)ROW[i] * W;
+                nz = 0;
+                for (int w = 0; w < W; w++) { X[w] &= k[w]; nz |= (X[w] != 0); }
+                if (!nz) break;
+            }
+            if (!nz) continue;
+            for (int i = D[c]; i != c; i = D[i]) { int r = ROW[i]; X[r >> 6] &= ~(1ull << (r & 63)); }
+            for (int w = 0; w < W; w++) {
+                uint64_t b = X[w];
+                while (b) {
+                    int r = (w << 6) + __builtin_ctzll(b); b &= b - 1;
+                    hide_row(r); hide_stack[hide_top++] = r; hidden++;
+                    A[r >> 6] &= ~(1ull << (r & 63));
+                    changed = 1; probe_removed++;
+                }
+            }
+        }
+    }
+    return hidden;
 }
 
 /* ------------------------------------------------------------------ */
@@ -298,7 +371,7 @@ static void print_cert(FILE *f, const int *rows, int len) {
 
 static void record_solution(int depth) {
     uint64_t w = 1;
-    if (opt_sym) w = p1_has_n ? 1 : 2;
+    if (opt_sym) w = p_has_q ? 1 : 2;
     count += w;
     raw_solutions++;
     if (!first_cert_rows) {
@@ -329,13 +402,22 @@ static void search(int depth, int level) {
         next_check = nodes + (1u << 16);
         if (time_limit > 0 && elapsed() > time_limit) { aborted = 1; return; }
     }
+    int phid = 0;
+    if (level < opt_probe) {
+        phid = probe();
+        if (phid < 0) {
+            probe_fail++;
+            for (int k = -1 - phid; k > 0; k--) unhide_row(hide_stack[--hide_top]);
+            return;
+        }
+    }
     /* MRV over primary columns */
     int best = 1 << 30, bc = 0;
     for (int c = R[0]; c != 0; c = R[c]) {
         int l = LEN[c];
         if (l < best) { best = l; bc = c; if (l == 0) break; }
     }
-    if (best == 0) return;
+    if (best == 0) { while (phid-- > 0) unhide_row(hide_stack[--hide_top]); return; }
     int modcol = 0;
     if (opt_modbranch && best > 2) {
         /* a modulus column with k rows has k+1 branches (k rows, or unused) */
@@ -364,6 +446,176 @@ static void search(int depth, int level) {
         search(depth, level + 1);
     }
     uncover(c);
+    while (phid-- > 0) unhide_row(hide_stack[--hide_top]);
+}
+
+
+/* ================================================================== */
+/* Bitset engine (--engine bits).                                       */
+/* Same model and the same MRV rule as the DLX engine (fewest remaining */
+/* rows, ties -> first in --order), but the state is a bitset A of the  */
+/* available rows plus a bitset of uncovered points.  Choosing row r is */
+/* A &= ~K[r] (K[r] = rows sharing a point or the modulus with r) and   */
+/* U &= ~P[r].  Without --probe it visits exactly the same search tree  */
+/* as the DLX engine (identical node counts; used as a cross-check).    */
+/* The --probe rule is the same as for DLX, but much cheaper here.      */
+/* ================================================================== */
+static int WP = 0;                 /* words per point bitset             */
+static uint64_t *BK = NULL;        /* BK[r*W]: conflict rows of r (incl r) */
+static uint64_t *BCOL = NULL;      /* BCOL[x*W]: rows containing point x  */
+static uint64_t *BP = NULL;        /* BP[r*WP]: points of row r           */
+static uint64_t *BLT = NULL;       /* BLT[m*W]: rows with modulus < m     */
+static uint64_t *BGT = NULL;       /* BGT[m*W]: rows with modulus > m     */
+static uint64_t *AS = NULL, *US = NULL; /* per-level state stacks        */
+static uint64_t *XS = NULL;        /* per-level scratch                   */
+static int *cntbuf = NULL;         /* per-level point counts (n+1 each)   */
+
+static inline int bit_get(const uint64_t *b, int i) { return (int)((b[i >> 6] >> (i & 63)) & 1); }
+static inline void bit_set(uint64_t *b, int i) { b[i >> 6] |= 1ull << (i & 63); }
+
+static void bs_build(void) {
+    W = (nrows + 63) / 64;
+    WP = (n + 1 + 63) / 64;
+    BK = xcalloc((size_t)nrows * W, sizeof(uint64_t));
+    BCOL = xcalloc((size_t)(n + 1) * W, sizeof(uint64_t));
+    BP = xcalloc((size_t)nrows * WP, sizeof(uint64_t));
+    BLT = xcalloc((size_t)(n + 2) * W, sizeof(uint64_t));
+    BGT = xcalloc((size_t)(n + 2) * W, sizeof(uint64_t));
+    for (int r = 0; r < nrows; r++) {
+        for (int x = row_a[r]; x <= n; x += row_m[r]) { bit_set(BP + (size_t)r * WP, x); bit_set(BCOL + (size_t)x * W, r); }
+    }
+    for (int r = 0; r < nrows; r++) {
+        uint64_t *k = BK + (size_t)r * W;
+        for (int s2 = 0; s2 < nrows; s2++) {
+            int conf = (row_m[s2] == row_m[r]);
+            if (!conf) for (int w = 0; w < WP; w++) if (BP[(size_t)r * WP + w] & BP[(size_t)s2 * WP + w]) { conf = 1; break; }
+            if (conf) bit_set(k, s2);
+        }
+    }
+    for (int m = 0; m <= n + 1; m++)
+        for (int r = 0; r < nrows; r++) {
+            if (row_m[r] < m) bit_set(BLT + (size_t)m * W, r);
+            if (row_m[r] > m) bit_set(BGT + (size_t)m * W, r);
+        }
+    int maxlev = n + 2;
+    AS = xcalloc((size_t)(maxlev + 1) * W, sizeof(uint64_t));
+    US = xcalloc((size_t)(maxlev + 1) * WP, sizeof(uint64_t));
+    XS = xcalloc((size_t)(W + 1), sizeof(uint64_t));
+    cntbuf = xcalloc((size_t)(n + 2), sizeof(int));
+    /* initial state: all rows available, all points uncovered */
+    for (int r = 0; r < nrows; r++) bit_set(AS, r);
+    for (int x = 1; x <= n; x++) bit_set(US, x);
+}
+
+static inline int popc_and(const uint64_t *a, const uint64_t *b, int limit) {
+    int c = 0;
+    for (int w = 0; w < W; w++) { c += __builtin_popcountll(a[w] & b[w]); if (c >= limit) return c; }
+    return c;
+}
+
+/* probe on state A (in place); returns 0 if a point became uncoverable */
+static int bs_probe(uint64_t *A, const uint64_t *Up) {
+    uint64_t *X = XS;
+    for (;;) {
+        int changed = 0;
+        for (int k = 0; k < n; k++) {
+            int x = col_order[k];
+            if (!bit_get(Up, x)) continue;
+            const uint64_t *col = BCOL + (size_t)x * W;
+            int cnt = popc_and(col, A, opt_probe_len + 1);
+            if (cnt == 0) { probe_fail++; return 0; }
+            if (cnt > opt_probe_len) continue;
+            /* X = A & (intersection of K[s] over available s through x) & ~col */
+            int nz = 1, first = 1;
+            for (int w = 0; w < W && nz; w++) {
+                uint64_t b = col[w] & A[w];
+                while (b) {
+                    int sidx = (w << 6) + __builtin_ctzll(b); b &= b - 1;
+                    const uint64_t *kk = BK + (size_t)sidx * W;
+                    nz = 0;
+                    if (first) { for (int v = 0; v < W; v++) { X[v] = A[v] & kk[v] & ~col[v]; nz |= (X[v] != 0); } first = 0; }
+                    else { for (int v = 0; v < W; v++) { X[v] &= kk[v]; nz |= (X[v] != 0); } }
+                    if (!nz) break;
+                }
+            }
+            if (!nz) continue;
+            for (int v = 0; v < W; v++) {
+                if (X[v]) { probe_removed += (uint64_t)__builtin_popcountll(X[v]); A[v] &= ~X[v]; changed = 1; }
+            }
+        }
+        if (!changed) return 1;
+    }
+}
+
+static int bs_p_has_q = 0, bs_p_row = -1, bs_q_row = -1;
+
+static void bs_search(int depth, int level) {
+    if (part_K > 1 && level == split_depth) {
+        uint64_t idx = split_counter++;
+        if ((int)(idx % (uint64_t)part_K) != part_k) return;
+    }
+    uint64_t *A = AS + (size_t)level * W, *Up = US + (size_t)level * WP;
+    int empty = 1;
+    for (int w = 0; w < WP; w++) if (Up[w]) { empty = 0; break; }
+    if (empty) {
+        if (part_K > 1 && level < split_depth && part_k != 0) return;
+        uint64_t wgt = opt_sym ? (bs_p_has_q ? 1 : 2) : 1;
+        count += wgt; raw_solutions++;
+        if (!first_cert_rows) {
+            first_cert_rows = xcalloc((size_t)depth + 1, sizeof(int));
+            memcpy(first_cert_rows, path, sizeof(int) * (size_t)depth);
+            first_cert_len = depth;
+        }
+        if (opt_all_certs) { fputs("CERT ", stdout); print_cert(stdout, path, depth); }
+        found = 1;
+        return;
+    }
+    if (nodes >= next_check) {
+        next_check = nodes + (1u << 16);
+        if (time_limit > 0 && elapsed() > time_limit) { aborted = 1; return; }
+    }
+    if (level < opt_probe && !bs_probe(A, Up)) return;
+    /* MRV */
+    int best = 1 << 30, bx = -1;
+    for (int k = 0; k < n; k++) {
+        int x = col_order[k];
+        if (!bit_get(Up, x)) continue;
+        int cnt = popc_and(BCOL + (size_t)x * W, A, best);
+        if (cnt < best) { best = cnt; bx = x; if (cnt == 0) break; }
+    }
+    if (best == 0) return;
+    if (level > max_depth_seen) max_depth_seen = level;
+    const uint64_t *col = BCOL + (size_t)bx * W;
+    uint64_t *A2 = A + W, *U2 = Up + WP;
+    for (int w = 0; w < W; w++) {
+        uint64_t b = col[w] & A[w];
+        while (b) {
+            int r = (w << 6) + __builtin_ctzll(b); b &= b - 1;
+            nodes++; depth_nodes[level]++;
+            path[depth] = r;
+            const uint64_t *kk = BK + (size_t)r * W;
+            for (int v = 0; v < W; v++) A2[v] = A[v] & ~kk[v];
+            const uint64_t *pp = BP + (size_t)r * WP;
+            for (int v = 0; v < WP; v++) U2[v] = Up[v] & ~pp[v];
+            int save_phq = bs_p_has_q, save_pr = bs_p_row, save_qr = bs_q_row;
+            if (opt_sym) {
+                int hasp = bit_get(pp, sym_p), hasq = bit_get(pp, sym_q);
+                if (hasp) { bs_p_row = r; bs_p_has_q = hasq; }
+                if (hasq) bs_q_row = r;
+                if (hasp && !hasq && save_qr < 0) {
+                    /* q still uncovered: forbid rows through q with modulus < m */
+                    const uint64_t *cq = BCOL + (size_t)sym_q * W, *lt = BLT + (size_t)row_m[r] * W;
+                    for (int v = 0; v < W; v++) A2[v] &= ~(cq[v] & lt[v]);
+                } else if (hasq && !hasp && save_pr < 0) {
+                    const uint64_t *cp = BCOL + (size_t)sym_p * W, *gt = BGT + (size_t)row_m[r] * W;
+                    for (int v = 0; v < W; v++) A2[v] &= ~(cp[v] & gt[v]);
+                }
+            }
+            bs_search(depth + 1, level + 1);
+            bs_p_has_q = save_phq; bs_p_row = save_pr; bs_q_row = save_qr;
+            if (aborted || (opt_first && found)) return;
+        }
+    }
 }
 
 /* ------------------------------------------------------------------ */
@@ -414,6 +666,14 @@ int main(int argc, char **argv) {
         else if (!strcmp(a, "--sym")) opt_sym = 1;
         else if (!strcmp(a, "--order")) opt_order = (int)parse_long(NEXT());
         else if (!strcmp(a, "--mod-branch")) opt_modbranch = 1;
+        else if (!strcmp(a, "--probe")) opt_probe = (int)parse_long(NEXT());
+        else if (!strcmp(a, "--engine")) {
+            const char *e = NEXT();
+            if (!strcmp(e, "dlx")) opt_engine = 0; else if (!strcmp(e, "bits")) opt_engine = 1;
+            else die("bad --engine (dlx|bits)");
+        }
+        else if (!strcmp(a, "--probe-len")) opt_probe_len = (int)parse_long(NEXT());
+        else if (!strcmp(a, "--sym-point")) sym_p = (int)parse_long(NEXT());
         else if (!strcmp(a, "--time-limit")) time_limit = strtod(NEXT(), NULL);
         else if (!strcmp(a, "--part")) {
             const char *s = NEXT();
@@ -443,10 +703,27 @@ int main(int argc, char **argv) {
     }
     clock_gettime(CLOCK_MONOTONIC, &t0);
     build();
+    if (opt_engine == 0 && opt_probe > 0) build_conflicts();
+    if (opt_engine == 1) {
+        if (opt_modbranch) die("--mod-branch is only implemented for --engine dlx");
+        bs_build();
+    }
+    if (opt_sym) {
+        if (sym_p == 0) {
+            /* default: the column MRV picks at the root (fewest rows,
+               first in list order), unless it is its own mirror image  */
+            int best = 1 << 30;
+            for (int c = R[0]; c != 0; c = R[c])
+                if (LEN[c] < best && 2 * c != n + 1) { best = LEN[c]; sym_p = c; }
+            if (sym_p == 0) sym_p = 1;
+        }
+        if (sym_p < 1 || sym_p > n || 2 * sym_p == n + 1) die("bad --sym-point (need 1 <= p <= n, p != n+1-p)");
+        sym_q = n + 1 - sym_p;
+    }
     if (n == 1) {
         /* no admissible modulus can hit [1,1] H >= 2 times */
     }
-    search(0, 0);
+    if (opt_engine == 1) bs_search(0, 0); else search(0, 0);
     double secs = elapsed();
     const char *status;
     if (count > 0 || found) status = "SAT";
@@ -465,10 +742,14 @@ int main(int argc, char **argv) {
     }
     printf("], \"sym\": %s, \"order\": %d, \"mod_branch\": %s, \"first\": %s, "
            "\"part\": \"%d/%d\", \"split_depth\": %d, \"split_nodes\": %llu, \"time_limit\": %g, "
-           "\"max_depth\": %d, \"solver\": \"dlx.c\"}\n",
+           "\"max_depth\": %d, \"sym_point\": %d, \"probe\": %d, \"probe_len\": %d, "
+           "\"probe_removed\": %llu, \"probe_fail\": %llu, \"engine\": \"%s\", \"solver\": \"dlx.c\"}\n",
            opt_sym ? "true" : "false", opt_order, opt_modbranch ? "true" : "false",
            opt_first ? "true" : "false", part_k, part_K, split_depth,
-           (unsigned long long)split_counter, time_limit, max_depth_seen);
+           (unsigned long long)split_counter, time_limit, max_depth_seen,
+           sym_p, opt_probe, opt_probe_len == (1 << 30) ? -1 : opt_probe_len,
+           (unsigned long long)probe_removed, (unsigned long long)probe_fail,
+           opt_engine ? "bits" : "dlx");
     if (first_cert_rows) { fputs("CERT ", stdout); print_cert(stdout, first_cert_rows, first_cert_len); }
     if (depth_stats) {
         for (int d = 0; d <= max_depth_seen; d++)

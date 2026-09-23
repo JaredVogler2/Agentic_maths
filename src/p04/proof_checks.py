@@ -178,3 +178,124 @@ if __name__ == "__main__" and sys.argv[1] == "minmod":
         mmin = int(n / c) + 1
         st, sol, wt = h3_minmod(n, mmin, float(sys.argv[5]) if len(sys.argv) > 5 else 60)
         print(f"c={c} n={n} mmin={mmin} {st} {wt:.2f}s {sol}", flush=True)
+
+
+def mt_cover(n: int, time_limit=120.0, lo_frac=(1, 3), hi_frac=(2, 3)):
+    """H=2 cover in which every start a satisfies 3a <= n and every end e satisfies
+    3e >= 2n+2 (the middle third contains no start and no end).  Relaxation of H=3."""
+    cands = [c for c in candidates(n, 2)
+             if 3 * c[0] <= n and 3 * c[2][-1] >= 2 * n + 2]
+    md = cp_model.CpModel()
+    y = [md.NewBoolVar("") for _ in cands]
+    cover = {x: [] for x in range(1, n + 1)}
+    bymod = {}
+    for i, (a, m, S) in enumerate(cands):
+        for x in S:
+            cover[x].append(i)
+        bymod.setdefault(m, []).append(i)
+    for x in range(1, n + 1):
+        md.AddExactlyOne([y[i] for i in cover[x]])
+    for m, idx in bymod.items():
+        md.AddAtMostOne([y[i] for i in idx])
+    s, st = solve(md, time_limit)
+    sol = None
+    if st in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+        sol = [(a, m) for i, (a, m, S) in enumerate(cands) if s.Value(y[i])]
+        assert verify(n, sol, 2)
+    return s.StatusName(st), sol, s.WallTime()
+
+
+if __name__ == "__main__" and sys.argv[1] == "mt":
+    for n in range(int(sys.argv[2]), int(sys.argv[3]) + 1):
+        st, sol, wt = mt_cover(n, float(sys.argv[4]) if len(sys.argv) > 4 else 120)
+        short = None if sol is None else [(a, m) for a, m in sol if len(cls(a, m, n)) == 2]
+        print(f"n={n} {st} {wt:.2f}s short={short} cover={sol}", flush=True)
+
+
+def window_relax(n: int, exact_pts, H: int = 3, mmin: int = 2, time_limit=60.0, mmax=None):
+    """Classes with >= H hits and moduli in [mmin, mmax], distinct moduli, pairwise disjoint
+    on [1,n]; exact cover required only on the points in exact_pts."""
+    hi = mmax if mmax is not None else n
+    cands = candidates(n, H, range(max(2, mmin), hi + 1))
+    md = cp_model.CpModel()
+    y = [md.NewBoolVar("") for _ in cands]
+    cover = {x: [] for x in range(1, n + 1)}
+    bymod = {}
+    for i, (a, m, S) in enumerate(cands):
+        for x in S:
+            cover[x].append(i)
+        bymod.setdefault(m, []).append(i)
+    ex = set(exact_pts)
+    for x in range(1, n + 1):
+        lits = [y[i] for i in cover[x]]
+        if x in ex:
+            if not lits:
+                return "INFEASIBLE"
+            md.AddExactlyOne(lits)
+        elif len(lits) > 1:
+            md.AddAtMostOne(lits)
+    for m, idx in bymod.items():
+        md.AddAtMostOne([y[i] for i in idx])
+    s, st = solve(md, time_limit)
+    return s.StatusName(st)
+
+
+def shrink_core(n, pts, test):
+    """Deletion-based minimal infeasible subset of pts (test(pts) -> True if infeasible)."""
+    core = list(pts)
+    i = 0
+    while i < len(core):
+        trial = core[:i] + core[i + 1:]
+        if test(trial):
+            core = trial
+        else:
+            i += 1
+    return core
+
+
+if __name__ == "__main__" and sys.argv[1] == "core":
+    # minimal infeasible exact-point set for H=3 with moduli > n/c
+    c = float(sys.argv[2])
+    for n in range(int(sys.argv[3]), int(sys.argv[4]) + 1):
+        mmin = int(n / c) + 1
+        test = lambda P: window_relax(n, P, 3, mmin) == "INFEASIBLE"
+        if not test(range(1, n + 1)):
+            print(n, "feasible/unknown"); continue
+        core = shrink_core(n, range(1, n + 1), test)
+        print(f"c={c} n={n} mmin={mmin} core={core}  (n/3={n/3:.1f}, 2n/3={2*n/3:.1f})", flush=True)
+
+
+def lp_feasible(n: int, H: int = 3, mmin: int = 2, exact_pts=None, mmax=None):
+    """LP relaxation (GLOP) of the exact-cover model: y in [0,1], exact rows on exact_pts
+    (default all points), <= 1 elsewhere, sum_a y_(a,m) <= 1.  Returns (feasible, duals)."""
+    from ortools.linear_solver import pywraplp
+    hi = mmax if mmax is not None else n
+    cands = candidates(n, H, range(max(2, mmin), hi + 1))
+    lp = pywraplp.Solver.CreateSolver("GLOP")
+    y = [lp.NumVar(0, 1, "") for _ in cands]
+    ex = set(range(1, n + 1)) if exact_pts is None else set(exact_pts)
+    rows = {}
+    for x in range(1, n + 1):
+        terms = [y[i] for i, c in enumerate(cands) if x in c[2]]
+        if x in ex:
+            rows[x] = lp.Add(sum(terms) == 1) if terms else None
+            if not terms:
+                return False, None
+        elif terms:
+            rows[x] = lp.Add(sum(terms) <= 1)
+    mrows = {}
+    for m in sorted(set(c[1] for c in cands)):
+        mrows[m] = lp.Add(sum(y[i] for i, c in enumerate(cands) if c[1] == m) <= 1)
+    lp.Minimize(0)
+    st = lp.Solve()
+    return st == pywraplp.Solver.OPTIMAL, None
+
+
+if __name__ == "__main__" and sys.argv[1] == "lp":
+    c = float(sys.argv[2])
+    out = []
+    for n in range(int(sys.argv[3]), int(sys.argv[4]) + 1):
+        mmin = int(n / c) + 1 if c > 0 else 2
+        f, _ = lp_feasible(n, 3, mmin)
+        out.append(f"{n}:{'F' if f else 'I'}")
+    print(f"c={c}", " ".join(out), flush=True)

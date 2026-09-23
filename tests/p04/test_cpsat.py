@@ -329,6 +329,79 @@ class TestSolver(unittest.TestCase):
         self.assertIn("PARTIAL", r["note"])
 
 
+class TestDriver(unittest.TestCase):
+    def setUp(self):
+        self.tmp = TmpDirs()
+
+    def tearDown(self):
+        self.tmp.close()
+
+    def test_split_agrees_with_reference(self):
+        so = S.SolverOptions(threads=1)
+        for n in range(8, 25):
+            r = S.solve_n_split(n, S.ModelOptions(min_hits=2), so, jobs=1, ledger=self.tmp.ledger,
+                                cand_dir=self.tmp.cands)
+            self.assertEqual(r["status"], "SAT" if dfs_covers(n, 2, limit=1) else "UNSAT", n)
+            if r["status"] == "SAT":
+                self.assertTrue(r["verifier_output"].startswith("ACCEPT"))
+        r = S.solve_n_split(45, S.ModelOptions(min_hits=3), so, jobs=2, ledger=self.tmp.ledger,
+                            cand_dir=self.tmp.cands)
+        self.assertEqual(r["status"], "UNSAT")
+        self.assertEqual(r["stats"]["cubes"], len(S.first_modulus_cubes(45, S.ModelOptions(min_hits=3))))
+        # a time-limited split that cannot finish is UNKNOWN, never UNSAT
+        r = S.solve_n_split(60, S.ModelOptions(min_hits=3), S.SolverOptions(threads=1, time_limit=1e-4),
+                            jobs=1, ledger=self.tmp.ledger, cand_dir=self.tmp.cands)
+        self.assertIn(r["status"], ("UNKNOWN", "UNSAT"))
+        last = json.loads(self.tmp.ledger.read_text().splitlines()[-1])
+        self.assertEqual(last["solver"], "cpsat_v1_split")
+
+    def test_restricted_runs_are_marked_and_not_trusted(self):
+        so = S.SolverOptions(threads=1)
+        S.solve_n(20, S.ModelOptions(min_hits=2, min_modulus=4), so, ledger=self.tmp.ledger,
+                  cand_dir=self.tmp.cands)
+        S.solve_n(12, S.ModelOptions(min_hits=2), so, ledger=self.tmp.ledger, cand_dir=self.tmp.cands)
+        S.solve_n(30, S.ModelOptions(min_hits=3, first_modulus=4), so, ledger=self.tmp.ledger,
+                  cand_dir=self.tmp.cands)
+        S.enumerate_n(13, S.ModelOptions(min_hits=2), so, ledger=self.tmp.ledger, cand_dir=self.tmp.cands)
+        S.enumerate_n(14, S.ModelOptions(min_hits=2, max_modulus=5), so, ledger=self.tmp.ledger,
+                      cand_dir=self.tmp.cands)
+        S.solve_n(31, S.ModelOptions(min_hits=3), so, ledger=self.tmp.ledger, cand_dir=self.tmp.cands)
+        recs = [json.loads(l) for l in self.tmp.ledger.read_text().splitlines()]
+        self.assertEqual(recs[0]["solver"], "cpsat_v1_restricted")
+        self.assertIn("RESTRICTED", recs[0]["note"])
+        self.assertEqual(recs[4]["solver"], "cpsat_v1_enumerate_restricted")
+        with open(self.tmp.ledger, "a") as fh:  # foreign solver lines are ignored
+            fh.write(json.dumps({"n": 99, "min_hits": 2, "solver": "other", "status": "UNSAT"}) + "\n")
+            fh.write("not json\n")
+        self.assertEqual(S.ledger_unsat_set(self.tmp.ledger, 2), {12, 13})
+        self.assertEqual(S.ledger_unsat_set(self.tmp.ledger, 3), {31})
+
+    def test_resume_sweep(self):
+        so = S.SolverOptions(threads=1)
+        mo = S.ModelOptions(min_hits=3, exclude_small_lanes=True)
+        S.sweep(1, 20, S.ModelOptions(min_hits=3), so, ledger=self.tmp.ledger, cand_dir=self.tmp.cands,
+                printer=lambda r: None)
+        res = S.sweep(15, 35, mo, so, ledger=self.tmp.ledger, cand_dir=self.tmp.cands, printer=lambda r: None,
+                      resume=True)
+        self.assertEqual([r["n"] for r in res], list(range(21, 36)))
+        self.assertTrue(all(r["status"] == "UNSAT" for r in res))
+        recs = [json.loads(l) for l in self.tmp.ledger.read_text().splitlines()]
+        self.assertTrue(all(r["params"]["model"]["exclude_small_lanes"] for r in recs[-15:]))
+
+    def test_param_merge(self):
+        so = S.SolverOptions(threads=1, cpsat_params={"linearization_level": "2", "subsolvers": "no_lp",
+                                                      "search_branching": "FIXED_SEARCH"})
+        p = S.configure_solver(so, S.ModelOptions()).parameters
+        self.assertEqual(p.linearization_level, 2)
+        self.assertEqual(list(p.subsolvers), ["no_lp"])
+        with self.assertRaises(ValueError):
+            S.configure_solver(S.SolverOptions(cpsat_params={"no_such_param": "1"}), S.ModelOptions())
+        # enumeration forces the completeness-preserving settings
+        p = S.configure_solver(S.SolverOptions(threads=4), S.ModelOptions(), enumerate_all=True).parameters
+        self.assertTrue(p.enumerate_all_solutions and p.keep_all_feasible_solutions_in_presolve)
+        self.assertEqual((p.num_workers, p.symmetry_level), (1, 0))
+
+
 def load_bruteforce_counts(path):
     """Tolerant loader for data/p04/bruteforce_counts.json -> {(H, n): count}."""
     data = json.loads(Path(path).read_text())
