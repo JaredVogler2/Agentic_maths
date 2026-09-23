@@ -42,6 +42,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 import ortools
 from ortools.sat.python import cp_model
+from google.protobuf import text_format
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -95,9 +96,10 @@ def _load_p04_verifier():
 # ----------------------------------------------------------------------------
 # model
 # ----------------------------------------------------------------------------
-def candidate_classes(n: int, family: str, min_hits: int = MIN_HITS) -> List[Class]:
-    """All (a, m), 1 <= a <= m, m allowed in ``family``, with >= min_hits elements in [1, n]."""
-    pred = allowed(family)
+def candidate_classes(n: int, family, min_hits: int = MIN_HITS) -> List[Class]:
+    """All (a, m), 1 <= a <= m, m allowed in ``family`` (a family name or a predicate on m),
+    with >= min_hits elements in [1, n]."""
+    pred = allowed(family) if isinstance(family, str) else family
     out: List[Class] = []
     for m in range(2, n):
         if not pred(m):
@@ -108,8 +110,8 @@ def candidate_classes(n: int, family: str, min_hits: int = MIN_HITS) -> List[Cla
     return out
 
 
-def build_model(n: int, family: str):
-    """Return (model, {class: var}, uncoverable_points)."""
+def build_model(n: int, family):
+    """Return (model, {class: var}, uncoverable_points).  ``family``: name or predicate on m."""
     cands = candidate_classes(n, family)
     model = cp_model.CpModel()
     y: Dict[Class, cp_model.IntVar] = {}
@@ -133,12 +135,16 @@ def build_model(n: int, family: str):
     return model, y, uncoverable
 
 
-def solve(n: int, family: str, time_limit: float = 120.0, workers: int = 2, seed: int = 0,
-          hint: Optional[Sequence[Sequence[int]]] = None):
-    """Return (status, classes or None, seconds, info)."""
+def solve(n: int, family, time_limit: float = 120.0, workers: int = 2, seed: int = 0,
+          hint: Optional[Sequence[Sequence[int]]] = None, cpsat_params: Sequence[str] = (),
+          minimize_classes: bool = False):
+    """Return (status, classes or None, seconds, info).  ``family``: name or predicate on m.
+    With minimize_classes the number of classes is minimized (status SAT = best found)."""
     t0 = time.time()
     model, y, uncoverable = build_model(n, family)
     info = {"num_candidates": len(y)}
+    if minimize_classes and y:
+        model.Minimize(sum(y.values()))
     if uncoverable:
         info["uncoverable_points"] = uncoverable[:10]
         return "INFEASIBLE", None, time.time() - t0, info
@@ -150,6 +156,13 @@ def solve(n: int, family: str, time_limit: float = 120.0, workers: int = 2, seed
     solver.parameters.max_time_in_seconds = float(time_limit)
     solver.parameters.num_workers = int(workers)
     solver.parameters.random_seed = int(seed)
+    for p in cpsat_params:  # extra CP-SAT parameters in text format, e.g. "subsolvers:'no_lp'"
+        prm = solver.parameters
+        if hasattr(prm, "merge_text_format"):  # OR-Tools >= 9.12 (pybind parameters)
+            if prm.merge_text_format(p) is False:
+                raise ValueError(f"bad CP-SAT parameter text {p!r}")
+        else:
+            text_format.Merge(p, prm)
     st = solver.Solve(model)
     secs = time.time() - t0
     info["cpsat_status"] = solver.StatusName(st)
@@ -162,6 +175,53 @@ def solve(n: int, family: str, time_limit: float = 120.0, workers: int = 2, seed
     if st == cp_model.MODEL_INVALID:
         return "ERROR", None, secs, info
     return "UNKNOWN", None, secs, info
+
+
+def solve_lanesplit_M3(n: int, time_limit: float = 120.0, workers: int = 2, seed: int = 0,
+                       cpsat_params: Sequence[str] = (), stage1_limit: float = 10.0,
+                       stage2_limit: float = 20.0):
+    """Incomplete structured search for an M3 cover of length n (never reports INFEASIBLE).
+
+    Lanes mod 3 have lengths ℓ_1 >= ℓ_2 >= ℓ_3.  Try r_s = 3, 2, 1 for the single class
+    (r_s, 3); for the other two lanes (A, B) in both orders:
+      stage 1: a cover C_A of length ℓ_A (moduli >= 2) with as few classes as CP-SAT finds
+               within stage1_limit seconds;
+      stage 2: a cover C_B of length ℓ_B whose moduli (>= 2) avoid the moduli of C_A.
+    Then {(r_s, 3)} ∪ lift_{3,A}(C_A) ∪ lift_{3,B}(C_B) is an M3 cover (lane lemma): moduli
+    3, 3·D_A, 3·D_B are pairwise distinct because D_A ∩ D_B = ∅ and 1 ∉ D_A ∪ D_B.
+    Returns (status SAT/UNKNOWN, classes or None, seconds, info)."""
+    t0 = time.time()
+    L = {r: (n - r) // 3 + 1 for r in (1, 2, 3)}
+    tried = []
+    for rs in (3, 2, 1):
+        if L[rs] < 2:
+            continue
+        others = [r for r in (1, 2, 3) if r != rs]
+        for A, B in ((others[0], others[1]), (others[1], others[0])):
+            left = time_limit - (time.time() - t0)
+            if left <= 1:
+                break
+            st1, CA, _, _ = solve(L[A], "ANY", min(stage1_limit, left), workers, seed, None,
+                                  cpsat_params, minimize_classes=True)
+            if st1 != "SAT":
+                tried.append([rs, A, B, "stage1 " + st1])
+                continue
+            DA = {m for _, m in CA}
+            left = time_limit - (time.time() - t0)
+            if left <= 1:
+                break
+            st2, CB, _, _ = solve(L[B], lambda m, DA=DA: m >= 2 and m not in DA, min(stage2_limit, left),
+                                  workers, seed, None, cpsat_params)
+            tried.append([rs, A, B, f"|C_A|={len(CA)} stage2 {st2}"])
+            if st2 == "SAT":
+                classes = [(rs, 3)] + [(A + 3 * (c - 1), 3 * d) for c, d in CA] \
+                          + [(B + 3 * (c - 1), 3 * d) for c, d in CB]
+                classes.sort(key=lambda c: (c[1], c[0]))
+                info = {"method": "lanesplit", "lanesplit": {"r_s": rs, "A": A, "B": B,
+                                                             "size_A": len(CA), "size_B": len(CB)},
+                        "lanesplit_tried": tried}
+                return "SAT", [list(c) for c in classes], time.time() - t0, info
+    return "UNKNOWN", None, time.time() - t0, {"method": "lanesplit", "lanesplit_tried": tried}
 
 
 # ----------------------------------------------------------------------------
@@ -237,7 +297,8 @@ def load_hints(paths: Sequence[str]) -> Dict[int, List[List[int]]]:
 # ----------------------------------------------------------------------------
 def run(family: str, ns: Sequence[int], time_limit: float, workers: int, seed: int,
         ledger: Path, base_dir: Path, hints: Dict[int, List[List[int]]], hint_sources: Sequence[str],
-        skip_existing: bool, command: str, quiet: bool = False) -> List[dict]:
+        skip_existing: bool, command: str, quiet: bool = False,
+        cpsat_params: Sequence[str] = (), method: str = "exact") -> List[dict]:
     head, dirty = git_commit()
     code_sha = file_sha256(Path(__file__))
     p04 = _load_p04_verifier()
@@ -258,7 +319,15 @@ def run(family: str, ns: Sequence[int], time_limit: float, workers: int, seed: i
             h = hints[n]
             if definition_check(n, h, family, MIN_HITS)[0]:
                 hint, hint_used = h, ",".join(hint_sources)
-        status, classes, secs, info = solve(n, family, time_limit, workers, seed, hint)
+        if method == "lanesplit":
+            hint, hint_used = None, None  # the lane-split search takes no hints
+        if method == "lanesplit":
+            if family != "M3":
+                raise ValueError("--method lanesplit is only implemented for family M3")
+            status, classes, secs, info = solve_lanesplit_M3(n, time_limit, workers, seed, cpsat_params)
+        else:
+            status, classes, secs, info = solve(n, family, time_limit, workers, seed, hint, cpsat_params)
+            info["method"] = "exact"
         row = {
             "problem": "P05", "n": n, "family": family, "status": status, "seconds": round(secs, 3),
             "solver": "ortools-cpsat", "solver_version": ortools.__version__, "workers": workers,
@@ -266,10 +335,14 @@ def run(family: str, ns: Sequence[int], time_limit: float, workers: int, seed: i
             "git_commit": head, "src_p05_dirty": dirty, "code_sha256": code_sha,
             "utc": utc_now(), "command": command, "hint": hint_used,
         }
+        if cpsat_params:
+            row["cpsat_params"] = list(cpsat_params)
         row.update(info)
         if status == "SAT":
             note = (f"CP-SAT {ortools.__version__} ({workers} workers, seed {seed}"
-                    + (", solution hint from seed file" if hint_used else "")
+                    + (", solution hint from seed file" if hint_used and method != "lanesplit" else "")
+                    + (", lane-split structured search: single class (r_s,3) + two lifted lane covers "
+                       f"with disjoint moduli {info.get('lanesplit')}" if method == "lanesplit" else "")
                     + f"); family {family}: {FAMILY_DESCRIPTIONS[family]}; accepted by "
                     "families.definition_check, families.fast_check, verifiers/p04_verify.py "
                     f"--min-hits 2 (subprocess) and p04_verify.verify(min_modulus="
@@ -287,7 +360,8 @@ def run(family: str, ns: Sequence[int], time_limit: float, workers: int, seed: i
         elif status == "INFEASIBLE":
             row["note"] = INFEASIBLE_NOTE + (" (a point has no candidate class)" if info.get("uncoverable_points") else "")
         elif status == "UNKNOWN":
-            row["note"] = f"time limit {time_limit}s reached without an answer"
+            row["note"] = (f"time limit {time_limit}s reached without an answer" if method == "exact" else
+                           "incomplete lane-split search found nothing (says nothing about existence)")
         append_ledger(ledger, row)
         rows.append(row)
         if not quiet:
@@ -312,13 +386,20 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--base-dir", default=str(DEFAULT_BASE_DIR))
     ap.add_argument("--skip-existing", action="store_true",
                     help="skip n whose certificate file already exists and verifies")
+    ap.add_argument("--cpsat-param", action="append", default=[],
+                    help="extra CP-SAT parameter in protobuf text format (repeatable), e.g. "
+                         "\"subsolvers:'no_lp'\"; recorded in the ledger")
+    ap.add_argument("--method", default="exact", choices=("exact", "lanesplit"),
+                    help="exact: the full exact-cover model (default); lanesplit: incomplete structured "
+                         "M3 search (see solve_lanesplit_M3), never reports INFEASIBLE")
     ap.add_argument("--quiet", action="store_true")
     args = ap.parse_args(argv)
     ns = list(range(args.range[0], args.range[1] + 1)) if args.range else args.n
     hints = load_hints(args.hint_json)
     command = shlex.join(["python3", "-m", "src.p05.base_search"] + argv)
     rows = run(args.family, ns, args.time_limit, args.workers, args.seed, Path(args.ledger),
-               Path(args.base_dir), hints, args.hint_json, args.skip_existing, command, args.quiet)
+               Path(args.base_dir), hints, args.hint_json, args.skip_existing, command, args.quiet,
+               args.cpsat_param, args.method)
     bad = [r for r in rows if r["status"] in ("REJECTED", "ERROR")]
     return 1 if bad else 0
 

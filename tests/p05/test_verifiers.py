@@ -365,7 +365,10 @@ def regenerate():
     add("neg_n17_overlap_only.json", cert_bytes(17, TASK_N17 + [[1, 16]]))
     add("neg_n17_gap_only.json", cert_bytes(17, TASK_N17[:-1]))
     add("neg_n6_duplicate_modulus_only.json", cert_bytes(6, [(1, 3), (2, 3), (0, 3)]))
-    add("neg_n17_extended_n18.json", cert_bytes(18, TASK_N17))
+    add("neg_n17_extended_n18.json", cert_bytes(18, TASK_N17))            # gap at x = n only
+    # n = 18 cover with (1, 6) = {1, 7, 13} replaced by {7}, {13}: with H = 1 the only defect is x = 1
+    add("neg_gap_only_at_1.json", cert_bytes(18, [(4, 4), (5, 5), (7, 100), (13, 101), (3, 8), (9, 9),
+                                                  (6, 11), (2, 12)]))
     add("neg_n17_shrunk_n16.json", cert_bytes(16, TASK_N17))
     add("neg_modulus1.json", cert_bytes(17, TASK_N17 + [[0, 1]]))
     add("neg_modulus0.json", cert_bytes(17, TASK_N17 + [[0, 0]]))

@@ -64,6 +64,24 @@ python3 -m src.p05.base_search --family N3 --range 11 100 --time-limit 120 --wor
 python3 -m src.p05.base_search --family M3 --range 17 340 --time-limit 120 --workers 2 --hint-json SCRATCH/V_17_200.json
 ```
 
+**`--method lanesplit`** is for M3 only. It is an incomplete structured search: it can find
+SAT, and otherwise reports UNKNOWN, never INFEASIBLE. It was added because the exact model
+started to time out at 120 s for some `n` in `[279, 286]`. For each choice of lane `r_s = 3, 2, 1`
+for the single class `(r_s, 3)`, and each order `(A, B)` of the two remaining lanes, it runs two
+stages:
+
+1. CP-SAT finds a cover `C_A` of length `ℓ_A`, minimizing the number of classes, with a 10 s limit.
+   The best cover found is kept.
+2. CP-SAT finds a cover `C_B` of length `ℓ_B` whose moduli avoid those of `C_A`, with a 20 s limit.
+
+The result is `{(r_s,3)} ∪ lift_{3,A}(C_A) ∪ lift_{3,B}(C_B)`, an M3 cover by the lane lemma.
+The certificate goes through the same four checks before it is written. The ledger records
+`method`, the lane choice and the sizes of `C_A` and `C_B`.
+
+```sh
+python3 -m src.p05.base_search --family M3 --n 279 280 281 282 284 286 $(seq 287 340) --method lanesplit --time-limit 120 --workers 2
+```
+
 `--hint-json` loads the orchestrator's preliminary scratch solutions
 (`{"n": [status, [[a,m],...]]}`). A hint is used only if it passes `definition_check`, and it
 is passed to CP-SAT only as a *solution hint*. Every certificate is still found by CP-SAT in this
