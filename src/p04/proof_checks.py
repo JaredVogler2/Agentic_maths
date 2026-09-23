@@ -329,3 +329,47 @@ if __name__ == "__main__" and sys.argv[1] == "dual":
         print(f"n={n} mmin={mmin} phase1={val:.4f}")
         print("  w:", " ".join(f"{x}:{w[x]:.3g}" for x in range(1, n + 1)))
         print("  u:", " ".join(f"{m}:{u[m]:.3g}" for m in sorted(u)))
+
+
+def left_end_pure(n: int, L: int, mmin: int, H: int = 3, time_limit=60.0, mmax=None, disjoint_outside=False):
+    """Pure left-end problem: exact cover of [1,L] by the traces S(a,m) ∩ [1,L] of classes
+    with >= H points in [1,n] (a + (H-1) m <= n), distinct moduli in [mmin, mmax].
+    Overlaps outside [1,L] are allowed unless disjoint_outside."""
+    hi = mmax if mmax is not None else n
+    cands = [c for c in candidates(n, H, range(max(2, mmin), hi + 1)) if c[0] <= L]
+    md = cp_model.CpModel()
+    y = [md.NewBoolVar("") for _ in cands]
+    cover = {x: [] for x in range(1, n + 1)}
+    bymod = {}
+    for i, (a, m, S) in enumerate(cands):
+        for x in S:
+            cover[x].append(i)
+        bymod.setdefault(m, []).append(i)
+    for x in range(1, L + 1):
+        if not cover[x]:
+            return "INFEASIBLE"
+        md.AddExactlyOne([y[i] for i in cover[x]])
+    if disjoint_outside:
+        for x in range(L + 1, n + 1):
+            if len(cover[x]) > 1:
+                md.AddAtMostOne([y[i] for i in cover[x]])
+    for m, idx in bymod.items():
+        md.AddAtMostOne([y[i] for i in idx])
+    s, st = solve(md, time_limit)
+    return s.StatusName(st)
+
+
+if __name__ == "__main__" and sys.argv[1] == "leftend":
+    c = float(sys.argv[2]); dis = len(sys.argv) > 5 and sys.argv[5] == "dis"
+    for n in range(int(sys.argv[3]), int(sys.argv[4]) + 1):
+        mmin = int(n / c) + 1
+        lo, hi = 0, n // 2   # find minimal L with infeasible
+        if left_end_pure(n, hi, mmin, disjoint_outside=dis) != "INFEASIBLE":
+            print(f"n={n} mmin={mmin} feasible even at L={hi}", flush=True); continue
+        while hi - lo > 1:
+            mid = (lo + hi) // 2
+            if left_end_pure(n, mid, mmin, disjoint_outside=dis) == "INFEASIBLE":
+                hi = mid
+            else:
+                lo = mid
+        print(f"c={c} n={n} mmin={mmin} Lmin={hi} ({hi/n:.3f}n)", flush=True)

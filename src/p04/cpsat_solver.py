@@ -54,7 +54,7 @@ DEFAULT_LEDGER = REPO_ROOT / "results" / "P04" / "ledger.jsonl"
 DEFAULT_CAND_DIR = REPO_ROOT / "results" / "P04" / "candidates"
 SOLVER_NAME = "cpsat_v1"
 
-REDUNDANT_KINDS = ("hits", "count", "prefix", "suffix")
+REDUNDANT_KINDS = ("hits", "count", "prefix", "suffix", "used", "starts")
 
 
 # ----------------------------------------------------------------------------
@@ -183,6 +183,20 @@ def build_model(n: int, mo: ModelOptions) -> BuiltModel:
             terms = [(sum(1 for e in c.elems if e > lo), y[i]) for i, c in enumerate(cands) if c.end > lo]
             if terms:
                 model.Add(sum(w * v for w, v in terms) == k)
+
+    if "used" in mo.redundant:
+        # u_m <-> (modulus m is used): ExactlyOne(~u_m, y_(1,m), ..., y_(m,m)); functionally determined aux
+        for m, idx in sorted(groups.items()):
+            u = model.NewBoolVar(f"used_{m}")
+            model.AddExactlyOne([u.Not()] + [y[i] for i in idx])
+    if "starts" in mo.redundant:
+        # s_x <-> (x is the least element of its class): ExactlyOne(~s_x, y_(x,m) for all m)
+        by_start: Dict[int, List[int]] = {}
+        for i, c in enumerate(cands):
+            by_start.setdefault(c.a, []).append(i)
+        for x, idx in sorted(by_start.items()):
+            sx = model.NewBoolVar(f"start_{x}")
+            model.AddExactlyOne([sx.Not()] + [y[i] for i in idx])
 
     # cube: modulus of the class containing 1
     if mo.first_modulus is not None:
