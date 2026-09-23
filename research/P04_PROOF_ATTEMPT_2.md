@@ -34,19 +34,21 @@ then it says so. **CHECKED** means computational, with the exact range stated. *
     * n = 55: 1;
     * n = 56: none;
     * n = 57: 3;
-    * n = 58: see §1.1.
+    * n = 58: 1.
   * Complete enumeration of all IRDCS for n ≤ 36 (new totals for n = 31..36), with the distribution of the number
     t of 2-hit classes.
-  * The fractional (LP) minimum of t is 0 for every n. With all moduli > n/6 it is only 0.40–1.83 for n = 40..80.
-    So **t_min = 2 (n = 53..68) is a purely integral phenomenon**, and no LP explains it.
+  * The fractional (LP) minimum of t is 0 whenever the H=3 LP is feasible, which holds for all tested n ≥ 11
+    ([A1], [REF], and §1.3 for n = 40..80). With all moduli > n/6 it is only 0.40–1.83 for n = 40..80.
+    So **the observed t_min ≥ 2 (n ≤ 68) is a purely integral phenomenon**, and no LP explains it.
 * **Killed conjectures (CHECKED counterexamples):**
   * "every IRDCS has a 2-hit class of crossing type (start ≤ n/3, end ≥ (2n+3)/3)" fails at n = 20, 23, 29, 32,
     34, 35 and 44;
-  * "t_min(n) = 2 for odd n and 3 for even n" (true for 53..57) fails at n = 60 ([A1] §4.1);
+  * "t_min(n) = 2 for odd n and 3 for even n" (true for 53..57) fails at n = 58 (§1.1);
   * "fixing the minimum-modulus class makes the LP infeasible" fails at n = 60 for q = 4, 6, 8 and 9.
 * **CHECKED (two-ended obstruction, target (3)).**
   * The two-sided relaxation of [A1] §4.4 requires exact cover only on [1,Q] ∪ [n−Q+1,n]. Its least infeasible
-    Q stays at about **0.26n–0.31n** for n = 50, 60, 70 (and n ≤ 40 in [A1]).
+    Q stays at about **0.26n–0.31n** for n = 50, 60, 70 (and n ≤ 40 in [A1]). At n = 80, Q = 0.35n is already
+    infeasible.
   * **CONJECTURE (would settle P04 negatively):** for every n ≥ 18, the two-sided relaxation with
     Q = ⌈0.35n⌉ is infeasible.
 * **Assessment.** A proof of target (1) for all n is out of reach with present tools. Every obstruction found so
@@ -85,7 +87,7 @@ reflection are listed. Every listed cover was accepted by **both** `verifiers/p0
 | 55 | 2 | 1 | 1.1e8 | 154 |
 | 56 | 0 | 0 | 1.7e8 | 236 |
 | 57 | 6 | 3 | 2.8e8 | 387 |
-| 58 | PENDING58 |
+| 58 | 2 | 1 | 4.5e8 | 618 |
 
 The covers, one per reflection pair, as (a,m;k), with the 2-hit classes in bold:
 
@@ -100,20 +102,23 @@ The covers, one per reflection pair, as (a,m;k), with the 2-hit classes in bold:
   (3,19;3) (17,20;3) (12,22;3) (8,23;3) **(21,24;2)** (1,27;3) **(9,39;2)**.
 * **n = 57, cover (iii):** (4,8;7) (6,9;6) (9,10;5) (2,12;5) (8,13;4) (3,14;4) (10,15;4) (16,16;3) (5,18;3)
   (18,19;3) (1,21;3) (13,22;3) (7,23;3) **(27,27;2)** **(11,35;2)**.
+* **n = 58:** (9,9;6) (10,10;5) (5,12;5) (8,13;4) (7,15;4) (12,16;3) (15,17;3) (6,18;3) (19,19;3) (3,20;3)
+  (14,21;3) (11,22;3) (2,23;3) (1,25;3) **(13,26;2)** (4,27;3) **(16,30;2)**.
 
 **Observations** (types as in [A1]: *cross* means start ≤ n/3 and end ≥ (2n+3)/3, *startmid* means a start in
 the middle third, *endmid* means an end in the middle third):
 
 1. Every t = 2 cover has **at least one** 2-hit class of cross type. The other 2-hit class is endmid (n = 53, 55),
-   cross (57 i) or startmid (57 ii, iii). (The analogous law for all IRDCS is false; see §3.)
-2. All moduli lie in a band from about n/8 to n/2 (minimum modulus 9, 9, 7, 9, 8).
+   cross (57 i, 58) or startmid (57 ii, iii). (The analogous law for all IRDCS is false; see §3.)
+2. All moduli lie in a band from about n/8 to n/2 (minimum modulus 9, 9, 7, 9, 8, 9).
    * n = 53 and n = 55 have minimum modulus 9 > n/6.2, so every class has ≤ 6 hits.
    * The heft Σ1/m is 1.0008–1.011.
    * Pairs with lcm ≤ n (which must be ℤ-disjoint) occur only between moduli with a large common factor, such as
      (9,18), (10,15) and (13,26). So these near-misses live in the "geometric" band that the LP of §2.4 allows,
      with essentially no arithmetic interaction.
-3. In every cover listed, h(0), h(n+1) ∈ {0, 2}, where h(x) counts the classes whose residue contains x. So none
-   of them extends by even one point on either side: all are already maximal in the sense of [A1] Lemma 1.4.
+3. In every cover listed, h(0), h(n+1) ∈ {0, 2, 3}, where h(x) counts the classes whose residue contains x.
+   Neither value is ever 1. So none of them extends by even one point on either side: all are already maximal in
+   the sense of [A1] Lemma 1.4.
 
 ### 1.2 All IRDCS for n ≤ 36 and the distribution of t (CHECKED)
 
@@ -143,9 +148,15 @@ The lower tail grows far more slowly than the total. The total grows by about ×
 | 53, 55, 57 | 2 |
 | 54 | 3 |
 | 56 | ≥ 3 |
-| 58 | PENDINGT58 |
+| 58 | 2 |
 | 60, 61 | ≤ 2 ([A1] §4.1, positional table) |
+| 61, 68, 77, 81, 82, 84, 85, 86, 88, 90 | ≤ 2 (see below) |
 | everything ≤ 68 | ≥ 2 (t ≤ 1 sweep) |
+
+The "≤ 2" entries for n ≥ 61 come from t = 2 covers found by the construction agent's tabu search
+(`results/P04/construct/tabu_T1hunt_58_120.log.a/.b`). I re-verified all of them at the definition level, and the
+n = 88 and 90 ones also with both verifiers (`/tmp/p04_proof2/tabu_*.json`). That search found **no** t ≤ 1 cover
+for 58 ≤ n ≤ 120. It is heuristic, so this says nothing definite.
 
 ### 1.3 No linear mechanism for t ≥ 2 (CHECKED)
 
@@ -169,22 +180,27 @@ extension to all IRDCS would need a genuinely integral argument for covers that 
 
 **What the data suggest** (CONJECTURE / heuristic).
 
-* The t = 2 near-misses have exactly the shape that the LP allows: dense moduli from about n/6.3 to n/2, spread
-  residues, and no arithmetic interaction.
+* The t = 2 near-misses have exactly the shape that the LP allows: a dense band of moduli from about n/8 (about
+  n/6 for n = 53, 55, 58) to n/2, and essentially no arithmetic interaction.
 * In that band, fractional H=3 covers exist with all y ≤ 0.057 (§2.4). So nothing local distinguishes integral
   from fractional solutions.
-* The number of t ≤ 2 covers grows with n (1, 0, 1, 0, 3 up to reflection for n = 53..57).
+* t ≤ 2 covers occur at 4 of the 6 lengths 53..58 (1, 0, 1, 0, 3, 1 up to reflection), so they are no longer
+  sporadic.
 
 Two readings of t_min(n) fit the data:
 
-* **(a)** Plateaus of roughly constant length. The "4" plateau lasts from 17 to 36 and the "3" plateau from 37 to
-  52. This predicts the first t = 1 cover at n ≈ 70–80 and the first H=3 cover at n ≈ 90–110. The second part
-  is already contradicted: there is no H=3 cover for n ≤ 112.
+* **(a)** Plateaus of roughly constant length. The "4" plateau lasts from 17 to 36, the "3" plateau from 37 to
+  52, and the "2" plateau has already lasted from 53 to at least 68. This reading predicts t = 1 at n ≈ 69–75 and
+  H=3 at n ≈ 85–95.
+  * The second prediction is contradicted by the exhaustive search: there is no H=3 cover for n ≤ 113.
+  * The tabu search keeps finding t = 2 but never t ≤ 1 up to n = 90–120, which is weak evidence against the
+    first prediction too.
 * **(b)** Geometrically growing onsets (t ≤ 4 at 11, t ≤ 3 at 24, t ≤ 2 at 53, ratio ≈ 2.2). This predicts
-  t = 1 at n ≈ 115 and t = 0 at n ≈ 250.
+  t = 1 at n ≈ 115 and t = 0 at n ≈ 250, both beyond every exhaustive computation so far.
 
-Neither reading supports "t ≥ 2 forever". **I do not recommend investing further in a proof of target (1) unless
-the t ≤ 1 sweep reaches n ≈ 90 without a hit.**
+**Conclusion.** The data do not discriminate between "t ≥ 2 forever" and reading (b). Given that no LP mechanism
+exists (§1.3) and the fractional solutions are spread (§2.4), I do not recommend investing further in a proof of
+target (1) until the t ≤ 1 sweep has passed n ≈ 90.
 
 ---
 
@@ -211,8 +227,8 @@ the t ≤ 1 sweep reaches n ≈ 90 without a hit.**
 * **Exact constants.**
   * ∫₀¹ w = 14189/40000 and ∫_{1/6}^{1/2} U = 54533/160000, so the margin is δ := 2223/160000 ≈ 0.013894.
   * Lip(w) = 12, Lip(U) = 3267/200 and max U = 2167/1000.
-* **Provenance.** Found by maximising ∫w − ∫U in the exact vertex LP of §2.1 below (GLOP, with a Lipschitz cap of
-  12 on w). The LP output was rounded to 1/4000 and then re-checked **exactly**. The rounded certificate needed
+* **Provenance.** Found by maximising ∫w − ∫U in the continuum vertex LP of §2.4 (GLOP, grid Q = 60 and R = 20,
+  |w| ≤ 1, Lipschitz cap 12 on w). The LP output was rounded to 1/4000 and then re-checked **exactly**. The rounded certificate needed
   a uniform lift of U by 1/4000, which is already included above.
 * **Reproduction.** The certificate is embedded in `proof2_checks.py` (`B6_W`, `B6_U`), and
   `python3 src/p04/proof2_checks.py verifyB6 900` re-checks it without any LP (15 s).
@@ -303,8 +319,8 @@ Sample values of A−B:
 
 The hit bound follows from (k+1)m ≥ n+1 ([A1] (0.1)): k+1 ≥ 6(n+1)/n > 6. ∎
 
-(Independently, there is no H=3 cover at all for n ≤ 112 (CHECKED, `results/P04/ledger.jsonl`). So the
-theorem only has content for n ≥ 113, where the analytic certificate applies.)
+(Independently, there is no H=3 cover at all for n ≤ 113 (CHECKED, `results/P04/ledger.jsonl`). So the
+theorem only has content for n ≥ 114, where the analytic certificate applies.)
 
 **Corollary B6.4. PROVED.** In an H=3 cover of length n ≥ 54, the classes with modulus ≤ n/6 contain at least
 A(n) − B(n) > 0 points. For n ≥ 686 this is ≥ 0.013894·n − 9.53.
@@ -339,10 +355,11 @@ P = 0 are incompatible. ∎
 
 *Sharpness remarks* (CHECKED).
 
-* The n = 53 and 55 near-misses have all moduli > n/6 and t = 2. They are consistent with Theorem C, since
-  A − B < 0 there.
-* The fractional minima in §1.3 show that no LP certificate gives t ≥ 2 uniformly for n < ~150. For example the
-  LP minimum is 0.91 at n = 76. So the constant 192 cannot be improved much by this method.
+* The n = 53 and 55 near-misses have all moduli > n/6 and t = 2. This is consistent with Theorem C:
+  A(53) − B(53) = −0.003 and A(55) − B(55) = 1.45 < 4 = 2t.
+* At n = 76 the fractional minimum of t with moduli > n/6 is 0.91 (§1.3). So no LP certificate gives t ≥ 2 there,
+  and the constant 192 cannot drop below 77 by any argument of this kind. The certificate used here is optimised
+  for H=3, not for t; a t-optimised certificate would lower 192 somewhat.
 
 ### 2.4 The limit of weighting/LP arguments (CHECKED)
 
@@ -398,23 +415,27 @@ So small-modulus lane structure alone does not close the LP either.
   3a ≤ n and 3(a+m) ≥ 2n+3. It is true for all near-misses in §1.1, but the following IRDCS have **no** such class:
   * 2 at n = 20, 4 at n = 23, 6 at n = 29, 12 at n = 32, 2 at n = 34 and 50 at n = 35 (out of all IRDCS);
   * 2 of the 14 IRDCS with t ≤ 3 at n = 44.
-* **Parity of t_min: FALSE.** It holds for 53..57 (2, 3, 2, 3, 2), but [A1] §4.1 found t = 2 at n = 60 under the
-  positional constraints.
+* **Parity of t_min: FALSE.** It holds for 53..57 (2, 3, 2, ≥3, 2), but t_min(58) = 2 (§1.1). [A1] §4.1 also
+  found t = 2 at n = 60 under the positional constraints.
 * **Two-ended obstruction (CHECKED, with a CONJECTURE).** The relaxation of [A1] §4.4 keeps all classes ≥ 3 hits,
   distinct moduli and disjointness, but requires exact cover only on [1,Q] ∪ [n−Q+1,n]. Least infeasible Q
   (CP-SAT, 1 worker, 60–150 s per probe):
 
   | n | 40 [A1] | 50 | 60 | 70 | 80 | 90 |
   |---|---|---|---|---|---|---|
-  | Q_min | 12 | 13 | 17 | 20–22 (Q = 20 UNKNOWN) | PENDING80 | PENDING90 |
-  | Q_min/n | 0.30 | 0.26 | 0.28 | 0.29–0.31 | | |
+  | Q_min | 12 | 13 | 17 | 20–22 (Q = 20 UNKNOWN) | ≤ 28 (Q = 28 INFEASIBLE, Q = 22 UNKNOWN) | Q = 32: UNKNOWN (300 s) |
+  | Q_min/n | 0.30 | 0.26 | 0.28 | 0.29–0.31 | ≤ 0.35 | |
 
   * Q_min/n is stable at about 0.3, well below 1/2.
   * With Q ≥ n/3 the two exact windows contain every start and every end of every class (Lemma 1.1 of [A1]). So
     the relaxation is "two coupled boundary layers".
-  * **CONJECTURE T.** For every n ≥ 18 the two-sided relaxation with Q = ⌈0.35n⌉ is infeasible. It would imply
-    P04 negatively. It is sharp (falsifiable at each n) and cheaper to test than P04 itself, since it discards
-    the middle 30% of the constraints.
+  * **CONJECTURE T.** For every n ≥ 18 the two-sided relaxation with Q = ⌈0.35n⌉ is infeasible.
+    * It would imply P04 negatively, since an H=3 cover is feasible for every relaxation.
+    * It is falsifiable at each n by one solver run.
+    * Status: CHECKED for n = 18..40 (from the [A1] table, since Q_min ≤ ⌈0.35n⌉ at every such n, and
+      infeasibility is monotone in Q) and for n = 50, 60, 70, 80 here. At n = 90, Q = 32 was UNKNOWN after
+      300 s of CP-SAT.
+    * It is not cheaper to decide than P04 itself: the n = 80 probe needed about 150 s of CP-SAT.
   * A proof would still need an integral argument: the LP of the two-sided relaxation is feasible whenever the
     full LP is, i.e. for n ≥ 11.
 
@@ -446,5 +467,7 @@ So small-modulus lane structure alone does not close the LP either.
   * Certificates `cert_t2_n*.json`, accepted by both verifiers at `--min-hits 2`.
   * `lpmin_t.py` (§1.3), `primal.py` and `lpq.py` (§2.4), `twosided_scan.py` and `twosided*.txt` (§3),
     `contlp.py`, `cross_stats.py`, `analyze.py`.
-* **Compute used.** About 45 CPU-minutes in total, at most 2 cores, with no run over 15 minutes. The t ≤ 2
-  enumeration took 16 minutes. The n = 58 enumeration and the two-sided scans took most of the rest.
+* **Compute used.** About 55 CPU-minutes in total, at most 2 cores, with no single run over 11 minutes:
+  * t ≤ 2 enumeration for n = 53..58: 26 min;
+  * two-sided / Conjecture T probes: 13 min;
+  * everything else (LPs, certificate checks, n ≤ 45 enumerations, CP-SAT calibration): about 16 min.

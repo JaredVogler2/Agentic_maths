@@ -39,7 +39,8 @@ reliability as the plain engine at n <= 100.
 2. **The code implements the rules.** I wrote an independent Python replica of
    the fast-mode search. It gives exactly the same results as the C `inc`
    engine for:
-   * every whole H = 3 tree with n <= 84 and H = 2 tree with n <= 24;
+   * every whole H = 3 tree with n = 1..55, 60 and 64..84, and every H = 2
+     tree with n <= 24;
    * **at the frontier sizes n = 101, 104, 107, 110, 112: the whole upper tree
      (levels < 4) and 43-44 random level-4 subtrees per n.**
 
@@ -65,9 +66,12 @@ reliability as the plain engine at n <= 100.
      mirror point.
 
 **The finite result "no H = 3 cover for n <= 112" is trustworthy as far as
-`dlx.c` is concerned.** At n >= 98 it rests on this one program, not on two
-independent ones. Only n = 100 was also run with a different `dlx.c` code path
-(the plain engine).
+`dlx.c` is concerned.** The n = 113 line that the running sweep added during
+this review passes the same provenance checks.
+
+At n >= 98 the result rests on this one program, not on two independent ones.
+Only n = 100 was also run with a different `dlx.c` code path: the plain
+engine, which I re-ran (§5, F2).
 
 The minor findings in §6 are about documentation, provenance hygiene and
 driver hardening. None of them changes a recorded result.
@@ -309,8 +313,8 @@ python3 tests/p04/test_dlx_review.py --mutants --kill-matrix --mutant-names ...
 | replica_tree | Python replica = C inc: H=2 n=1..24 (7 configs), H=3 n=1..55,60,64; sym-point variants; parts | PASS |
 | engines_tree | dlx = bits = inc (nodes, per-level nodes, leaves, max depth), fast mode and 3 other configs, H=2 n=17..26, H=3 n=45..78 | PASS |
 | parts | as in §2.4 | PASS |
-| trace_soundness | every probe/sym deletion (H=2, n ∈ {11,17..25}, every p, probe-len 1/2/3/inf) avoids every R\*-cover that extends the node | PASS |
-| relaxed_probe | same, and exact counts, for H=3 n=3..40, H=4 n=4..48, H=2 n=2..18 with repeated moduli allowed (instrumented copy: equal moduli do not conflict, probe code unchanged), so that H>=3 instances have covers | PASS |
+| trace_soundness | 147,635 deletion events (H=2, n ∈ {11,17..25}, every p, probe-len 1/2/3/inf): no deleted row lies in an R\*-cover that extends the node | PASS |
+| relaxed_probe | same check, 23,625 events, and exact counts (9,120 covers, 4,444 of them H=3), for H=3 n=3..40, H=4 n=4..48, H=2 n=2..18 with repeated moduli allowed (instrumented copy: equal moduli do not conflict; probe code unchanged), so H>=3 instances have covers | PASS |
 | h3_invariants | node invariants recomputed from the path (H=3 n=1..70,75,80; H=2; parts) | PASS |
 | endsearch_nodes | plain dlx and plain inc nodes = endsearch − 1, n=71..80 | PASS |
 | replica_h3_large (full) | whole fast-mode tree, H=3, n=65..84 | PASS (56 s) |
@@ -357,7 +361,42 @@ first failure. Each mutation is an exact text substitution; the target's number
 of occurrences is asserted, so a changed source fails loudly instead of testing
 nothing.
 
-MUTATION_TABLE_PLACEHOLDER
+Class U means the mutant is **unsound**: it can lose covers or give wrong
+counts. Class D means it is sound but **deviates** from the specified tree or
+counters. A D mutant cannot fake an UNSAT, but the tests must still notice it.
+
+| # | mutant | what it breaks | class | first killing test |
+|---|---|---|---|---|
+| 1 | probe_union | probe uses union instead of intersection of conflict sets | U | h2_counts |
+| 2 | probe_keep_col | probe does not exclude the rows through x | U | h2_counts |
+| 3 | probe_one_extra | probe deletes one row too many (an option of x) | U | h2_counts |
+| 4 | probe_seen_not_reset | `probe_seen` not reset per call | D | replica_tree |
+| 5 | probe_counters_stale | probe deletes rows without updating counters | D, and U through F5 (stale counters can reach the stale-`X` path) | replica_tree |
+| 6 | probe_fail_ignored | a point with 0 rows does not end the probe | D | replica_tree |
+| 7 | probe_one_pass | no fixpoint iteration | D | replica_tree |
+| 8 | sym_pair_off_by_one | mirror pair (p, n-p) | U | h2_counts |
+| 9 | sym_wrong_side | p-side restriction deletes modulus > m | U | h2_counts |
+| 10 | sym_restore_q | q row not restored on backtrack | U (over-enumerates) | h2_counts |
+| 11 | sym_restore_p | p row not restored on backtrack | U (over-enumerates) | h2_counts |
+| 12 | sym_weight | weights 1/2 swapped | U (count) | h2_counts |
+| 13 | sym_p_has_q_lost | `p_has_q` never set | U (count) | h2_counts |
+| 14 | sym_skip_mod4 | p-side restriction skipped for modulus 4 | U (over-enumerates) | replica_tree |
+| 15 | sym_q_side_skip_mod5 | q-side restriction skipped for modulus 5 | U (over-enumerates) | h2_counts |
+| 16 | cnt_copy_short | counter array copied without point n (restore bug) | U | replica_tree |
+| 17 | split_le | leaves at the split level counted by part 0 only | U | replica_tree |
+| 18 | split_ge | round-robin at every level >= D | U | replica_tree |
+| 19 | split_after_probe | split test after the leaf test and the probe | U (count) | replica_tree |
+| 20 | bound_H3_only | rows with a + (H-1)m = n dropped, only for H >= 3 | U | rows_formula |
+| 21 | bound_a_lt_m | rows with a = m dropped | U | rows_formula |
+| 22 | maxmod_off | largest modulus (n-2)/(H-1) | U | rows_formula |
+| 23 | conflict_no_modulus | bitset conflicts ignore equal moduli >= 5 | U | h2_counts |
+| 24 | mrv_last_tie | MRV ties to the last point | D | replica_tree |
+| 25 | order2_mid | `--order 2` middle wrong for even n | D | replica_tree |
+| 26 | dlx_probe_unhide | dlx engine: one probe-hidden row never restored | U | h2_counts |
+| 27 | dlx_sym_undo | dlx engine: `p_row` not reset by `sym_undo` | U (over-enumerates) | h2_counts |
+
+**Result: 27/27 killed.** The run takes 2 min 18 s. Command:
+`python3 tests/p04/test_dlx_review.py --mutants`.
 
 **Equivalent mutants found (and replaced).**
 
@@ -372,7 +411,25 @@ These two do not reveal a weakness in the tests. They show that the restriction
 is vacuous for those moduli. I replaced them with modulus 4 (p side) and
 modulus 5 (q side), and both are killed.
 
-KILL_MATRIX_PLACEHOLDER
+**Kill matrix.** Several independent tests catch each of the most dangerous
+mutants. Command:
+`--mutants --kill-matrix --mutant-names probe_union,probe_one_extra,sym_wrong_side,sym_skip_mod4,split_le,bound_H3_only,cnt_copy_short`.
+
+| mutant | killed by |
+|---|---|
+| probe_union | h2_counts, sym_every_point, replica_tree, engines_tree, trace_soundness, relaxed_probe |
+| probe_one_extra | h2_counts, sym_every_point, replica_tree, engines_tree, trace_soundness, relaxed_probe |
+| sym_wrong_side | h2_counts, sym_every_point, replica_tree, engines_tree, trace_soundness, h3_invariants |
+| sym_skip_mod4 | replica_tree, engines_tree, trace_soundness, h3_invariants |
+| cnt_copy_short | replica_tree, engines_tree, trace_soundness, h3_invariants, endsearch_nodes |
+| split_le | replica_tree, parts |
+| bound_H3_only | rows_formula, replica_tree, relaxed_probe, endsearch_nodes |
+
+`sym_skip_mod4` is not caught by the H = 2 counts. It over-enumerates only
+covers in which p's class has modulus 4 and q's class has modulus 2 or 3, and no
+tested n has such a cover. It is caught by the tree replica, the deletion trace
+and the invariant checker. This is why those structural tests are part of the
+kill suite and not just the counts.
 
 ## 5. Binary and ledger provenance
 
@@ -381,7 +438,7 @@ KILL_MATRIX_PLACEHOLDER
   `22cc5f9a28f4c823…`.
   * It is **byte-identical** (`cmp`) to `/tmp/p04_dlx_test_6pt4budu/dlx`, the
     binary running the n = 113/114 frontier.
-  * It equals the `binary_sha256` of every ledger line from n = 96 to 112.
+  * It equals the `binary_sha256` of every ledger line from n = 96 to 113.
 * **Source.** Every n >= 96 ledger line of `dlx.c` records `dlx_c_sha256 =
   b242b9d6…`, which is the file at HEAD.
 * **Every n >= 101 UNSAT line** (test `ledger_provenance`) satisfies all of these:
@@ -413,11 +470,27 @@ KILL_MATRIX_PLACEHOLDER
 | 110 | 1,007 | 37 | 41,712 | 3 | 620,342,377 | none |
 | 111 | 1,026 | 74 | 47,697 | 3 | 1,027,251,087 | none |
 | 112 | 1,044 | 38 | 49,263 | 3 | 1,235,303,022 | none |
+| 113 | 1,063 | 76 | 48,285 | 3 | 1,904,150,777 | none (added during this review) |
 
   The n = 106 `UNKNOWN` line with `"--part", "k/2"` is a manually aborted run.
   Its note says so, and it is superseded by the complete 3-part line.
 
-PLAIN100_PLACEHOLDER
+**Plain engine at n = 97 and n = 100.** I re-ran both with the committed
+binary. Each run used 2 parts with split depth 4. The unsplit count is
+Σ parts − E_up(4), where E_up(4) is the number of edges above level 4 (§2.4).
+
+| n | part nodes | E_up(4) | unsplit nodes (committed plain dlx) | comparison |
+|---|---|---|---|---|
+| 97 | 57,365,614 + 56,857,479 = 114,223,093 | 40,973 | **114,182,120** | endsearch frontier record: 114,192,587 total over 3 parts, minus 2 × 5,233 upper nodes = 114,182,121 (endsearch counts the root): **equal** |
+| 100 | 143,082,583 + 144,095,952 | 49,357 | **287,129,178** | ledger line `dlx.c/dlx` n = 100 says **330,536,873** |
+
+Both parts were UNSAT at both n.
+
+* At n = 97 the committed plain engine and endsearch (two independent
+  programs) still visit the identical tree.
+* At n = 100 the committed plain engine re-proves UNSAT. But the recorded
+  plain-engine line **cannot be reproduced**: it came from an unrecorded early
+  revision whose tree was different (see F2).
 
 ## 6. Findings
 
@@ -433,11 +506,23 @@ None of these can change a recorded UNSAT.
     commit.
   * Suggestion: record `git hash-object src/p04/dlx.c` or refuse to sweep with
     a dirty `dlx.c`.
-* **F2 (provenance).** The plain-engine n = 100 line (`dlx.c/dlx`, 330,536,873
-  nodes) has `dlx_c_sha256: null`. It was produced by an uncommitted early
-  revision, whose source is not in git.
-  * Its note claims that the dlx search path is unchanged.
-  * The only way to check that is to re-run, as reported in §5.
+* **F2 (provenance, the most substantive finding; no effect on the truth of
+  any claim).** The plain-engine n = 100 line (`dlx.c/dlx`, 330,536,873 nodes,
+  `dlx_c_sha256: null`) was written by an uncommitted early revision. Its
+  `revision_note`, and DLX_README.md, say that "the dlx-engine search path used
+  by this run is unchanged in the committed file". **That is false.**
+  * The committed plain engine visits 287,129,178 nodes at n = 100 (§5).
+  * The committed plain engine agrees exactly with endsearch at n = 71..97.
+  * So the early revision searched a different tree. Its source is lost, so the
+    line cannot be audited.
+  * n = 100 is still settled: my re-run with the committed plain engine is
+    UNSAT, and so is the fast mode.
+  * Proposed ledger fix (for the orchestrator; the ledger is not in my paths):
+    add a `dlx.c/dlx` n = 100 line from the committed source. Run
+    `python3 tests/p04/test_dlx.py --sweep 100 100 --jobs 2 --ledger -- --engine dlx`;
+    it should report 287,178,535 total nodes over the two parts. Also mark the
+    old line as "unreproducible revision, superseded", and correct the README
+    sentence.
 * **F3 (driver hardening).** `run_parts` combines whatever RESULT lines it
   receives. It does not assert that it received exactly `jobs` of them with
   the labels `0/K..K-1/K`, or that their `split_nodes` agree.
@@ -458,9 +543,9 @@ None of these can change a recorded UNSAT.
     `--engine inc --probe`, the probe runs before the root MRV. The branching
     column can then differ from `sym_point`, which is computed on the full
     matrix. This does not affect soundness or counts (§2.2).
-* **F5 (latent, not reachable).** In `inc_probe` and `bs_probe`, if `cnt[x] > 0`
-  but no row of `A` passes through `x`, `X` keeps its previous contents and
-  would be deleted.
+* **F5 (latent, not reachable).** In `inc_probe` (not `bs_probe`, which counts
+  from `A` directly), if `cnt[x] > 0` but no row of `A` passes through `x`,
+  `X` keeps its previous contents and would be deleted.
   * This requires the counter invariant to be broken.
   * The invariant is verified at every node of the H = 3 runs above.
   * A defensive `if (first) continue;` after the inner loop would remove the
@@ -468,5 +553,6 @@ None of these can change a recorded UNSAT.
 
 ## 7. Resources used
 
-About CPU_PLACEHOLDER CPU-minutes, all at normal priority with at most 2 of my
+About 30 CPU-minutes, of which about 12 went to the two plain-engine re-runs
+(n = 97, 100). Everything ran at normal priority, with at most 2 of my
 processes at a time. No running sweep was touched.
