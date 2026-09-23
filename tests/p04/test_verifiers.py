@@ -817,20 +817,20 @@ def test_c_stdin_and_cli():
     cert = json.dumps({"n": 11, "classes": N11_EXAMPLE}).encode()
     assert run_c("-", 2, stdin_bytes=cert)[0] == 0
     assert run_c("-", 3, stdin_bytes=cert)[0] == 1
-    res = subprocess.run([C_BINARY, "--min-hits=2", "-"], input=cert, capture_output=True)
+    res = subprocess.run(C_RUN + ["--min-hits=2", "-"], input=cert, capture_output=True)
     assert res.returncode == 0
-    res = subprocess.run([C_BINARY, "-"], input=cert, capture_output=True)
+    res = subprocess.run(C_RUN + ["-"], input=cert, capture_output=True)
     assert res.returncode == 1, "default --min-hits must be 3"
     for bad in (["--min-hits"], ["--min-hits", "x", "-"], ["--min-hits", "-1", "-"],
                 ["--nope", "-"], [], ["-", "-"]):
-        res = subprocess.run([C_BINARY] + bad, input=cert, capture_output=True)
+        res = subprocess.run(C_RUN + bad, input=cert, capture_output=True)
         assert res.returncode == 2, bad
-    res = subprocess.run([C_BINARY, "--max-n", "10", "-"], input=cert, capture_output=True)
+    res = subprocess.run(C_RUN + ["--max-n", "10", "-"], input=cert, capture_output=True)
     assert res.returncode == 2, "n above --max-n must be 'cannot verify'"
     # large n (speed / memory smoke test): multiples of 16 stay uncovered -> REJECT
     big_n = 2 * 10 ** 6
     big = {"n": big_n, "classes": [[1, 2], [2, 4], [4, 8], [8, 16]]}
-    res = subprocess.run([C_BINARY, "--min-hits", "2", "-"], input=json.dumps(big).encode(),
+    res = subprocess.run(C_RUN + ["--min-hits", "2", "-"], input=json.dumps(big).encode(),
                          capture_output=True)
     assert res.returncode == 1 and b"not covered" in res.stdout
 
