@@ -32,6 +32,10 @@ Sweep driver (appends one line per n to results/P04/ledger.jsonl with
 
     python3 tests/p04/test_dlx.py --sweep 3 95 -- --engine inc --sym --probe 99 --probe-len 2 --order 2
     python3 tests/p04/test_dlx.py --sweep 96 100 --ledger --time-limit 600 -- --engine dlx --sym
+    python3 tests/p04/test_dlx.py --sweep 101 110 --jobs 4 --split-depth 4 --ledger -- --engine inc --sym --probe 99 --probe-len 2 --order 2
+
+With --jobs K every n is run as K concurrent --part k/K processes whose
+results are combined (UNSAT only if every part finished with UNSAT).
 """
 
 import argparse
@@ -383,17 +387,62 @@ def git_commit():
         return None
 
 
-def sweep(lo, hi, solver_args, h, time_limit, ledger, out):
+def run_parts(n, h, args, jobs, split_depth):
+    """Run --part k/jobs for k = 0..jobs-1 concurrently; combine the results.
+
+    The combined run is a complete search iff every part completed; it is
+    reported with "part": "0/1" semantics (all parts together).
+    """
+    procs = []
+    for k in range(jobs):
+        cmd = [binary(), "-n", str(n), "--min-hits", str(h), *map(str, args),
+               "--part", f"{k}/{jobs}", "--split-depth", str(split_depth)]
+        procs.append(subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True))
+    parts, certs = [], []
+    for pr in procs:
+        so, se = pr.communicate()
+        if pr.returncode != 0:
+            raise RuntimeError(f"part exited {pr.returncode}: {se}")
+        for line in so.splitlines():
+            if line.startswith("RESULT "):
+                parts.append(json.loads(line[7:]))
+            elif line.startswith("CERT "):
+                certs.append(json.loads(line[5:]))
+    res = dict(parts[0])
+    res["count"] = sum(p["count"] for p in parts)
+    res["nodes"] = sum(p["nodes"] for p in parts)
+    res["leaves"] = sum(p["leaves"] for p in parts)
+    res["probe_removed"] = sum(p["probe_removed"] for p in parts)
+    res["seconds"] = max(p["seconds"] for p in parts)
+    res["cpu_seconds"] = round(sum(p["seconds"] for p in parts), 3)
+    res["count_complete"] = all(p["count_complete"] for p in parts)
+    if any(p["status"] == "SAT" for p in parts):
+        res["status"] = "SAT"
+    elif all(p["status"] == "UNSAT" for p in parts):
+        res["status"] = "UNSAT"
+    else:
+        res["status"] = "UNKNOWN"
+    res["part"] = "0/1"
+    res["parts"] = [{k: p[k] for k in ("part", "status", "count", "nodes", "seconds", "split_nodes",
+                                         "count_complete")} for p in parts]
+    res["jobs"] = jobs
+    return res, certs
+
+
+def sweep(lo, hi, solver_args, h, time_limit, ledger, out, jobs=1, split_depth=4, step=1):
     src_sha = hashlib.sha256(open(SRC, "rb").read()).hexdigest()
     bin_path = binary()
     bin_sha = hashlib.sha256(open(bin_path, "rb").read()).hexdigest()
     commit = git_commit()
-    for n in range(lo, hi + 1):
+    for n in range(lo, hi + 1, step):
         args = list(solver_args)
         if time_limit:
             args += ["--time-limit", str(time_limit)]
         t = time.time()
-        res, certs = run(n, h, *args)
+        if jobs > 1:
+            res, certs = run_parts(n, h, args, jobs, split_depth)
+        else:
+            res, certs = run(n, h, *args)
         wall = time.time() - t
         status = res["status"]
         if certs:
@@ -407,13 +456,17 @@ def sweep(lo, hi, solver_args, h, time_limit, ledger, out):
         note = (f"dlx.c engine={res['engine']} full exhaustive search; nodes={res['nodes']}"
                 if status == "UNSAT" else
                 f"dlx.c engine={res['engine']} {res['status']}; nodes={res['nodes']}")
+        if jobs > 1:
+            note += f"; {jobs} parallel parts (--part k/{jobs} --split-depth {split_depth}), all combined"
         if res["sym"]:
             note += f"; reflection symmetry breaking on pair ({res['sym_point']},{n + 1 - res['sym_point']})"
         if res["probe"]:
             note += f"; probe levels<{res['probe']} len<={res['probe_len']} removed={res['probe_removed']}"
+        if status == "UNKNOWN" and not res["count_complete"]:
+            note += f"; stopped by time limit {time_limit}s"
         entry = {
             "n": n, "min_hits": h, "solver": "dlx.c/" + res["engine"], "status": status,
-            "seconds": res["seconds"], "threads": 1,
+            "seconds": res["seconds"], "threads": jobs,
             "params": {"argv": [str(a) for a in args], "result": res, "wall_seconds": round(wall, 3),
                        "dlx_c_sha256": src_sha, "binary_sha256": bin_sha, "cflags": CFLAGS,
                        "git_commit": commit, "host": platform.node(), "machine": platform.machine(),
@@ -446,11 +499,15 @@ def main():
     ap.add_argument("--time-limit", type=float, default=0)
     ap.add_argument("--ledger", action="store_true", help="append sweep results to results/P04/ledger.jsonl")
     ap.add_argument("--out", help="also append sweep ledger lines to this file")
+    ap.add_argument("--jobs", type=int, default=1, help="sweep: run K parts of each n in parallel")
+    ap.add_argument("--split-depth", type=int, default=4, help="sweep: split level for --jobs")
+    ap.add_argument("--step", type=int, default=1, help="sweep: n step")
     ap.add_argument("solver_args", nargs="*", help="extra dlx arguments (after --)")
     a = ap.parse_args()
     QUICK = a.quick
     if a.sweep:
-        sweep(a.sweep[0], a.sweep[1], a.solver_args, a.min_hits, a.time_limit, a.ledger, a.out)
+        sweep(a.sweep[0], a.sweep[1], a.solver_args, a.min_hits, a.time_limit, a.ledger, a.out,
+              jobs=a.jobs, split_depth=a.split_depth, step=a.step)
         return 0
     tests = [(k, v) for k, v in globals().items() if k.startswith("test_") and callable(v)]
     if a.only:
