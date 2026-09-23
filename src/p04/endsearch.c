@@ -31,6 +31,9 @@
  *               k = 0..K-1 together explore exactly the full tree, so n is UNSAT
  *               iff every part reports UNSAT (a part's UNSAT alone proves nothing).
  *   -d D        split depth for -p
+ *   -o K        tie-break order for the MRV point scan: 0 ascending (default),
+ *               1 alternating ends, 2 descending, 3 middle-out (search order only;
+ *               completeness is unaffected)
  *   -m M        restrict to moduli >= M (a heuristic sub-search for existence;
  *               its UNSAT says nothing about the full problem)
  *   -t T -L L   allow at most T classes with fewer than L hits (e.g. -H 2 -t 2 -L 3:
@@ -41,6 +44,7 @@
  * followed, for SAT, by a certificate line: CERT {"n":..,"classes":[[a,m],..]}
  *
  * Build: gcc -O3 -march=native -o src/p04/endsearch src/p04/endsearch.c
+ *        (add -DW=2 for n <= 127: bitsets of two words, about 1.5x faster)
  */
 #include <stdint.h>
 #include <stdio.h>
@@ -48,7 +52,9 @@
 #include <string.h>
 #include <time.h>
 
-#define W 4 /* 4 x 64 bits: n <= 256 */
+#ifndef W
+#define W 4 /* words per bitset: n <= 64*W - 1 (compile with -DW=2 for n <= 127: faster) */
+#endif
 #define MAXN 256
 
 typedef struct { uint64_t w[W]; } bs_t;
@@ -56,6 +62,7 @@ typedef struct { uint64_t w[W]; } bs_t;
 static int n, H = 3, opt_sym = 0, opt_x = 0, opt_count = 0;
 static unsigned long long node_limit = 0, nodes = 0, found = 0;
 static int aborted = 0;
+static int scan_order[MAXN + 1]; static int opt_order = 0; /* -o 0 ascending, 1 alternate ends, 2 descending, 3 middle-out */
 static int min_mod = 2; /* -m M: only moduli >= M (restricted search: UNSAT is NOT a proof for the full problem) */
 static int cap_T = -1, cap_L = 0, nshort = 0; /* -t T -L L: at most T classes with fewer than L hits */
 static int cls_short[MAXN * MAXN / 2];
@@ -106,7 +113,8 @@ static void search(const bs_t *covered, bs_t *used, int ncovered, int depth) {
         return;
     }
     int best_x = -1, best_c = 1 << 30;
-    for (int x = 1; x <= n; x++) {
+    for (int ix = 0; ix < n; ix++) {
+        int x = scan_order[ix];
         if (bs_get(covered, x)) continue;
         int c = 0;
         for (int j = 0; j < pt_ncls[x] && c < best_c; j++)
@@ -178,12 +186,13 @@ int main(int argc, char **argv) {
         else if (!strcmp(argv[i], "-d")) split_depth = atoi(argv[++i]);
         else if (!strcmp(argv[i], "-t")) cap_T = atoi(argv[++i]);
         else if (!strcmp(argv[i], "-m")) min_mod = atoi(argv[++i]);
+        else if (!strcmp(argv[i], "-o")) opt_order = atoi(argv[++i]);
         else if (!strcmp(argv[i], "-L")) cap_L = atoi(argv[++i]);
         else if (!lo) lo = atoi(argv[i]);
         else hi = atoi(argv[i]);
     }
     if (!hi) hi = lo;
-    if (lo < 1 || hi >= MAXN || H < 2) { fprintf(stderr, "usage: endsearch [-H h] [-s] [-x] [-c] [-N lim] nlo [nhi]\n"); return 2; }
+    if (lo < 1 || hi >= MAXN || hi >= 64 * W || H < 2) { fprintf(stderr, "usage: endsearch [-H h] [-s] [-x] [-c] [-N lim] nlo [nhi]\n"); return 2; }
     if (opt_sym && opt_count) { fprintf(stderr, "-s is not valid with -c\n"); return 2; }
     for (n = lo; n <= hi; n++) {
         ncls = 0;
@@ -203,6 +212,12 @@ int main(int argc, char **argv) {
         /* order: larger moduli first tends to fail faster at the ends */
         for (int k = ncls - 1; k >= 0; k--)
             for (int x = cls_a[k]; x <= n; x += cls_m[k]) pt_cls[x][pt_ncls[x]++] = k;
+        for (int i = 0; i < n; i++) {
+            if (opt_order == 1) scan_order[i] = (i % 2 == 0) ? 1 + i / 2 : n - i / 2;
+            else if (opt_order == 2) scan_order[i] = n - i;
+            else if (opt_order == 3) scan_order[i] = (i % 2 == 0) ? (n + 1) / 2 - i / 2 : (n + 1) / 2 + 1 + i / 2;
+            else scan_order[i] = 1 + i;
+        }
         nodes = found = 0; aborted = 0; nchosen = 0; split_counter = 0; nshort = 0;
         clock_t t0 = clock();
         root();

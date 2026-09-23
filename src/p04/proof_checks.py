@@ -299,3 +299,33 @@ if __name__ == "__main__" and sys.argv[1] == "lp":
         f, _ = lp_feasible(n, 3, mmin)
         out.append(f"{n}:{'F' if f else 'I'}")
     print(f"c={c}", " ".join(out), flush=True)
+
+
+def lp_phase1_dual(n: int, H: int = 3, mmin: int = 2, mmax=None):
+    """Phase-1 LP: min sum_x s_x s.t. cover(x) + s_x = 1, sum_a y_(a,m) <= 1.
+    Returns (optimal value, w (dict x->dual), u (dict m->dual))."""
+    from ortools.linear_solver import pywraplp
+    hi = mmax if mmax is not None else n
+    cands = candidates(n, H, range(max(2, mmin), hi + 1))
+    lp = pywraplp.Solver.CreateSolver("GLOP")
+    y = [lp.NumVar(0, lp.infinity(), "") for _ in cands]
+    s = {x: lp.NumVar(0, lp.infinity(), "") for x in range(1, n + 1)}
+    rows = {}
+    for x in range(1, n + 1):
+        rows[x] = lp.Add(sum(y[i] for i, c in enumerate(cands) if x in c[2]) + s[x] == 1)
+    mrows = {}
+    for m in sorted(set(c[1] for c in cands)):
+        mrows[m] = lp.Add(sum(y[i] for i, c in enumerate(cands) if c[1] == m) <= 1)
+    lp.Minimize(sum(s.values()))
+    lp.Solve()
+    return lp.Objective().Value(), {x: rows[x].dual_value() for x in rows}, {m: mrows[m].dual_value() for m in mrows}
+
+
+if __name__ == "__main__" and sys.argv[1] == "dual":
+    c = float(sys.argv[2])
+    for n in [int(v) for v in sys.argv[3:]]:
+        mmin = int(n / c) + 1
+        val, w, u = lp_phase1_dual(n, 3, mmin)
+        print(f"n={n} mmin={mmin} phase1={val:.4f}")
+        print("  w:", " ".join(f"{x}:{w[x]:.3g}" for x in range(1, n + 1)))
+        print("  u:", " ".join(f"{m}:{u[m]:.3g}" for m in sorted(u)))
