@@ -373,3 +373,40 @@ if __name__ == "__main__" and sys.argv[1] == "leftend":
             else:
                 lo = mid
         print(f"c={c} n={n} mmin={mmin} Lmin={hi} ({hi/n:.3f}n)", flush=True)
+
+
+def lp_with_pair_cliques(n: int, H: int = 3, mmin: int = 2):
+    """LP relaxation plus clique cuts: for moduli m != m', let B = {m'-classes meeting
+    every valid m-class}; then sum_a y_(a,m) + sum_{b in B} y_(b,m') <= 1 (valid for 0/1
+    points since all these classes pairwise conflict).  Returns True if LP feasible."""
+    from ortools.linear_solver import pywraplp
+    cands = candidates(n, H, range(max(2, mmin), n + 1))
+    lp = pywraplp.Solver.CreateSolver("GLOP")
+    y = [lp.NumVar(0, 1, "") for _ in cands]
+    for x in range(1, n + 1):
+        lp.Add(sum(y[i] for i, c in enumerate(cands) if x in c[2]) == 1)
+    bymod = {}
+    for i, c in enumerate(cands):
+        bymod.setdefault(c[1], []).append(i)
+    ncuts = 0
+    for m, idx in bymod.items():
+        lp.Add(sum(y[i] for i in idx) <= 1)
+        res_m = {cands[i][0] % m for i in idx}   # residues of valid m-classes
+        for m2, idx2 in bymod.items():
+            if m2 == m:
+                continue
+            B = [j for j in idx2 if res_m <= {x % m for x in cands[j][2]}]
+            if B:
+                lp.Add(sum(y[i] for i in idx) + sum(y[j] for j in B) <= 1)
+                ncuts += 1
+    lp.Minimize(0)
+    st = lp.Solve()
+    return st == pywraplp.Solver.OPTIMAL, ncuts
+
+
+if __name__ == "__main__" and sys.argv[1] == "lpclique":
+    out = []
+    for n in range(int(sys.argv[2]), int(sys.argv[3]) + 1):
+        f, k = lp_with_pair_cliques(n)
+        out.append(f"{n}:{'F' if f else 'I'}({k})")
+        print(out[-1], flush=True)
