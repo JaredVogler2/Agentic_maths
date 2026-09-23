@@ -18,12 +18,15 @@ then it says so. **CHECKED** means computational, with the exact range stated. *
   * So "≥ 2 two-hit classes" holds for every IRDCS of length n ≥ 192 whose moduli all exceed n/6.
   * If all moduli exceed n/6, then t ≥ 0.0069·n − 4.8, so t → ∞.
 * **CHECKED: the weighting/LP method stops here.**
+  * The LP relaxation using only classes with ≤ 6 hits is **feasible** for n = 43, 50, 60, …, 150. With ≤ 5 hits
+    it is infeasible. So "≥ 6 hits" is exactly the reach of LP duality.
   * The continuum dual LP has positive margin at θ = 1/6 (0.0148) and θ = 1/6.25 (0.0020). The margin is 0
     (numerically) at θ = 8/51 ≈ 1/6.375.
   * At n = 120, a fractional H=3 cover with all moduli ≥ 18 (> n/6.67) exists in which **every class has weight
     ≤ 0.057**.
-  * So per-modulus weightings cannot prove "some class has ≥ 7 hits". Clique, odd-set or other cuts with small
-    support cannot help in the band (n/6.7, n/2) either, because the fractional solution is spread thin.
+  * So per-modulus weightings cannot prove "some class has ≥ 7 hits". Clique-type cuts on ≤ 17 classes cannot
+    help in the band (n/6.7, n/2) either, because the fractional solution is spread thin.
+    Chvátal–Gomory/odd-set cuts were not tested.
 * **CHECKED (target (1) data).**
   * Complete enumeration of IRDCS with ≤ 2 two-hit classes:
     * n = 53: 1 cover up to reflection;
@@ -96,20 +99,21 @@ The covers, one per reflection pair, as (a,m;k), with the 2-hit classes in bold:
 * **n = 57, cover (ii):** (6,9;6) (10,10;5) (5,11;5) (11,12;4) (13,13;4) (4,14;4) (14,15;3) (2,17;4) (7,18;3)
   (3,19;3) (17,20;3) (12,22;3) (8,23;3) **(21,24;2)** (1,27;3) **(9,39;2)**.
 * **n = 57, cover (iii):** (4,8;7) (6,9;6) (9,10;5) (2,12;5) (8,13;4) (3,14;4) (10,15;4) (16,16;3) (5,18;3)
-  (18,19;3) (1,21;3) (13,22;3) (7,23;3) **(27,27;2)** (11,35;2)**.
+  (18,19;3) (1,21;3) (13,22;3) (7,23;3) **(27,27;2)** **(11,35;2)**.
 
 **Observations** (types as in [A1]: *cross* means start ≤ n/3 and end ≥ (2n+3)/3, *startmid* means a start in
 the middle third, *endmid* means an end in the middle third):
 
-1. Every t = 2 cover has exactly one 2-hit class of cross type. The other 2-hit class is endmid (n = 53, 55),
-   cross (57 i) or startmid (57 ii, iii).
-2. All moduli lie in a band from about n/8 to n/2.
+1. Every t = 2 cover has **at least one** 2-hit class of cross type. The other 2-hit class is endmid (n = 53, 55),
+   cross (57 i) or startmid (57 ii, iii). (The analogous law for all IRDCS is false; see §3.)
+2. All moduli lie in a band from about n/8 to n/2 (minimum modulus 9, 9, 7, 9, 8).
    * n = 53 and n = 55 have minimum modulus 9 > n/6.2, so every class has ≤ 6 hits.
    * The heft Σ1/m is 1.0008–1.011.
-   * The only pairs with lcm ≤ n are pairs like (9,18), (10,20) and (11,22). So these near-misses live entirely
-     in the "geometric" regime, where arithmetic plays no role (compare §2.4).
-3. h(0) and h(n+1) (the number of classes whose next point would be 0 or n+1) are never both 1. So no near-miss
-   extends to a t ≤ 1 cover of length n+1 or n+2 by maximal extension.
+   * Pairs with lcm ≤ n (which must be ℤ-disjoint) occur only between moduli with a large common factor, such as
+     (9,18), (10,15) and (13,26). So these near-misses live in the "geometric" band that the LP of §2.4 allows,
+     with essentially no arithmetic interaction.
+3. In every cover listed, h(0), h(n+1) ∈ {0, 2}, where h(x) counts the classes whose residue contains x. So none
+   of them extends by even one point on either side: all are already maximal in the sense of [A1] Lemma 1.4.
 
 ### 1.2 All IRDCS for n ≤ 36 and the distribution of t (CHECKED)
 
@@ -126,11 +130,22 @@ Table 4.1 and [REF] §5.
 For comparison, #{t ≤ 3} is 2, 14, 12, 0, 6, 4, 10, 14, 30 for n = 37..45 (`enum_all -t 3 -L 3`).
 
 The lower tail grows far more slowly than the total. The total grows by about ×1.7 per step, #{t ≤ 5} by about
-×1.2, and #{t ≤ 4} is almost flat. The staircase of t_min is:
+×1.2, and #{t ≤ 4} is almost flat. The known values of t_min(n), combining this file,
+`results/P04/sweeps/min_two_hit_cap.txt` and [A1], are:
 
-* 4 for n = 17..36, except 3 at n = 24, 25, 26, 30;
-* 3 for n = 37..52, except n = 40, where it is 4;
-* 2 from n = 53 on, except 3 at n = 54 and 56.
+| n | t_min |
+|---|---|
+| 17, 19 | 5 |
+| 18, 20–23, 27–29, 31–36 | 4 |
+| 24–26, 30, 37–39, 41–50 | 3 |
+| 40 | ≥ 4 |
+| 51, 52 | ≥ 3 (t ≤ 3 search timed out) |
+| 53, 55, 57 | 2 |
+| 54 | 3 |
+| 56 | ≥ 3 |
+| 58 | PENDINGT58 |
+| 60, 61 | ≤ 2 ([A1] §4.1, positional table) |
+| everything ≤ 68 | ≥ 2 (t ≤ 1 sweep) |
 
 ### 1.3 No linear mechanism for t ≥ 2 (CHECKED)
 
@@ -144,8 +159,8 @@ constraints (exact point rows, and at most one class per modulus).
 | moduli > n/5 | 5.60 | 3.15 | 4.17 | 5.24 | | | 6.27 | | | 7.32 | | | 4.85 | | | 5.89 | | 6.93 | 8.00 | 9.06 |
 
 Even inside the regime of the n = 53 and 55 near-misses (moduli > n/6), the LP only forces t > 0.4. The
-observed t_min = 2 is therefore an integrality effect. By Theorem C (§2.3), the LP bound grows like 0.007n, but it
-does not exceed 1 uniformly before n ≈ 190.
+observed t_min = 2 is therefore an integrality effect. With moduli > n/6 the LP minimum is still below 1 at n = 76
+(0.91). Theorem C (§2.3) shows that it exceeds 1 for every n ≥ 192 and grows at least like 0.0069n.
 
 ### 1.4 Assessment of target (1)
 
@@ -341,23 +356,30 @@ analogue of the LP Farkas dual.
 | margin | 0.1000 | 0.0141 | 0.0148 | 0.0045 | 0.0020 | 0.0000 | 0.0000 |
 
 * At θ = 1/5 the LP reproduces exactly Theorem B's weight and bound, which is a good sanity check.
-* The threshold of the method is θ* ∈ (1/6.4, 1/6.25).
+* The threshold of the method is θ* ∈ [8/51, 4/25) ≈ [1/6.375, 1/6.25). This is a numerical grid-LP value (a
+  finer grid could move the lower end slightly).
 * The discrete primal LP with moduli > n/6.5 is feasible for many n ([REF] §3.6). With moduli > n/7 it is
   feasible for all 43 ≤ n ≤ 70 ([REF]).
-* Since m ≤ n/7 would be needed to force k ≥ 7, **no argument of this per-modulus weighting type can prove that
-  some class has ≥ 7 hits.** Theorem B6 is its natural endpoint.
+* **Sharp form (CHECKED, `/tmp/p04_proof2/lp_kmax.py`).** Take the LP relaxation using only classes with
+  3 ≤ k ≤ K hits (exact point rows, ≤ 1 class per modulus):
+  * with K = 5 it is infeasible;
+  * with K = 6 it is feasible, for every n ∈ {43, 50, 60, 70, 80, 90, 100, 120, 150}.
+
+  So "some class has ≥ 6 hits" (Theorem B6) is exactly what LP duality can give. **No Farkas/weighting argument
+  over this relaxation can prove that some class has ≥ 7 hits.**
 
 **Spread fractional covers** (`/tmp/p04_proof2/primal.py`). At n = 120 with all moduli ≥ 18 (i.e. > n/6.67), the
 fractional H=3 cover LP is feasible. After minimising max_S y_S, **every class has y_S ≤ 0.0568**. The support has
-601 classes on 32 of the 42 moduli. With moduli ≥ 20 (= n/6) it is infeasible, as Theorem B6 requires.
+601 classes on 32 of the 42 moduli. With moduli ≥ 20 (= n/6) it is infeasible (consistent with Theorem B6).
 
 Consequences:
 
-* Any valid inequality of the form Σ_{S∈K} y_S ≤ 1 with |K| ≤ 17 is satisfied automatically. Examples are
-  cliques of pairwise-intersecting classes and short odd cycles.
-* More generally, rank-1 cuts of small support are satisfied.
-* So in the band (n/6.7, n/2) the integrality gap cannot be closed by local polyhedral cuts. Any proof must use
-  a global integral property (for example exact rigidity at the ends; see §3).
+* Any valid inequality of the form Σ_{S∈K} y_S ≤ 1 with |K| ≤ 17 is satisfied automatically. This covers every
+  clique of pairwise-intersecting classes of that size, including clique cuts that are not point or modulus
+  cliques.
+* So in the band (n/6.7, n/2) small clique-type cuts cannot close the integrality gap. A proof must use a more
+  global integral property (for example exact rigidity at the two ends; see §3). Chvátal–Gomory/odd-set cuts
+  were not tested.
 
 **Minimum-modulus LPs** (`/tmp/p04_proof2/lpq.py`). Fix the class (c,q) of the minimum modulus and allow only
 moduli > q, so that the lane structure of [A1] Lemma 1.5 is built in automatically. At n = 60:
@@ -402,8 +424,8 @@ So small-modulus lane structure alone does not close the LP either.
 
 1. **Proving t ≥ 2 by LP duality.** This is impossible. The unrestricted fractional t_min is 0 for every n
    tested (§1.3).
-2. **Proving "some class has ≥ 7 hits" by weights.** This is impossible, because the continuum margin vanishes
-   below n/6.3 (§2.4).
+2. **Proving "some class has ≥ 7 hits" by weights.** This is impossible. The LP restricted to classes with
+   ≤ 6 hits is feasible (n = 43..150 tested), and the continuum margin vanishes below about n/6.3 (§2.4).
 3. **Clique, odd-set or local cuts in the band (n/6.7, n/2).** These are defeated by spread fractional solutions
    with y ≤ 0.057 (§2.4).
 4. **Fixing the smallest modulus (lane structure) in the LP.** This is still feasible for composite q (§2.4).

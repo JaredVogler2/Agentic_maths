@@ -349,7 +349,7 @@ answer backed by a DRAT proof that `drat_fwd` verified:
   the section on symmetry breaking above.
 
 No run ended SAT, UNKNOWN or ERROR, so no candidate was found. The DLX
-component has independently reached n ≤ 105, and this component agrees
+component has independently reached n ≤ 113 (fast mode; see the ledger), and this component agrees
 wherever the two overlap.
 
 ### Timings (seconds, 1 thread)

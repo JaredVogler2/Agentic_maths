@@ -621,7 +621,8 @@ def solve_instance(n: int, H: int, solver: str = "cadical153", eo: str = "pairwi
     proof_path = None
     if proof or check_proof:
         pd = Path(proof_dir) if proof_dir else SCRATCH / "proofs"
-        tag = f"n{n}_H{H}_{solver}_{cnf_sha[:12]}"
+        # review M1: include the mode and the pid so concurrent or plain/--cnc runs never share scratch paths
+        tag = f"n{n}_H{H}_{solver}_{cnf_sha[:12]}_{'cnc' + str(int(cnc_depth)) if cnc_depth else 'plain'}_{os.getpid()}"
         proof_path = pd / (tag + (".drat" if solver.startswith("cadical") else ".drup.txt"))
         if cnf_path is None:
             cnf_path = pd / (tag + ".cnf")
@@ -645,6 +646,9 @@ def solve_instance(n: int, H: int, solver: str = "cadical153", eo: str = "pairwi
             proof_path.unlink()
     if r["status"] == "UNSAT" and check_proof and proof_path is not None:
         res["proof_check"] = check_drat(cnf_path, proof_path, timeout=check_timeout)
+        if res["proof_check"].get("result") != "VERIFIED":
+            # review M2: an UNSAT whose proof did not verify must not be counted as a checked UNSAT
+            res["status"] = "UNSAT_UNVERIFIED"
         if not keep_proof and res["proof_check"].get("result") == "VERIFIED":
             proof_path.unlink()
             res["proof"]["deleted_after_check"] = True
@@ -723,6 +727,8 @@ def solve_cubes(n: int, H: int, jobs: int = 1, time_limit: Optional[float] = Non
     res["num_cubes"] = len(lits)
     if kw.get("check_proof") and res["status"] == "UNSAT":
         ok = all(c.get("proof_check") == "VERIFIED" for c in cubes)
+        if not ok:
+            res["status"] = "UNSAT_UNVERIFIED"  # review M2
         res["proof_check"] = {"result": "VERIFIED" if ok else "NOT ALL VERIFIED",
                               "per_cube": "see params.cubes",
                               "exhaustiveness": f"F contains the at-least-one clause of point {point}, whose "
