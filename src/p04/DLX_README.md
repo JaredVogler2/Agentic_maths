@@ -219,7 +219,15 @@ binary. For each `n` it appends one line to `results/P04/ledger.jsonl` with:
 Any certificate is re-checked with `verifiers/p04_verify.py`, and a rejected
 one is written as `ERROR`.
 
-For multi-core runs, start `--part k/K` processes (for example
-`--split-depth 4`) and treat `n` as settled only when all `K` parts report
-`UNSAT`. A few thousand nodes sit at level 4 for n around 100, so the parts
-balance reasonably well.
+For multi-core runs, use `--jobs K`. The driver then starts `K` concurrent
+`--part k/K --split-depth D` processes per `n` (default `D = 4`) and combines
+them. The combined line is `UNSAT` only if every part finished with `UNSAT`.
+The ledger line keeps each part's status and node count in `params.result.parts`,
+records `threads = K`, and `seconds` is the wall time of the slowest part.
+
+Level 4 holds about 8,000 nodes at n=85 with the production options, and more
+for larger `n`, so the round-robin parts balance well. Example:
+
+```
+python3 tests/p04/test_dlx.py --sweep 101 110 --jobs 4 --ledger --time-limit 3600 -- --engine inc --sym --probe 99 --probe-len 2 --order 2
+```
