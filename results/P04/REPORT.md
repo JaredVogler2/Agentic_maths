@@ -15,7 +15,7 @@ Four adversarial code reviews found no soundness bug. The following are proved a
 
 Over the LP relaxation used, Farkas certificates reach no further than "some class has >= 6 hits" at every tested n. This is a float-LP computation, not a theorem, and stronger relaxations are not excluded. On the construction side:
 * there are 36 IRDCS with exactly two 2-hit classes, at 29 lengths between 53 and 107 (plus 3 with exactly three, at n = 54, 55, 56); each is accepted by both verifiers at H = 2 and rejected at H = 3;
-* an exhaustive scan (one code base) shows that **no IRDCS with at most one 2-hit class exists for any n <= 69**;
+* an exhaustive scan (one code base) shows that **no IRDCS with at most one 2-hit class exists for any n <= 70**;
 * heuristic searches (restricted to moduli >= 4) found nothing better than two 2-hit classes up to n = 200. A heuristic "not found" says nothing about existence.
 
 The data do not decide the question either way. The openness status comes from an offline dossier dated 2026-09-23; a web-enabled novelty and prior-art check is still required before any public claim.
@@ -144,13 +144,13 @@ The PROVED rows are labelled **PROOF_DRAFT**. Each PROVED row except the last tw
 * All 39 were re-checked in the fact-check with both verifiers: ACCEPT at H = 2, REJECT at H = 3.
 * Label: VERIFIED_FINITE_RESULT for "these IRDCS exist". They are not P04 candidates.
 
-**No IRDCS with t <= 1 for n <= 69.**
+**No IRDCS with t <= 1 for n <= 70.**
 * **n <= 16:** H = 2 brute-force counts, plus the n = 11 cover (t = 4) and its mirror image.
 * **n = 17..52:** endsearch `-t 2 -L 3` UNSAT.
 * **n = 53:** exhaustive count of t <= 2 covers = 2, which are the stored certificate and its mirror image.
-* **n = 54..69:** endsearch `-t 1 -L 3` UNSAT, with sound reflection symmetry breaking.
+* **n = 54..70:** endsearch `-t 1 -L 3` UNSAT (n = 70: 4,186,245,682 nodes, 6,877 s, added about 23:44 UTC), with sound reflection symmetry breaking.
 * **Scope.** For n >= 17 this rests on one code base; the proof referee validated its cap logic against dlx for n = 20..36 (R8).
-* **Status of the scan.** n = 70 is running; each n costs about 1.5–1.7× the previous one (1.46–1.67 over n = 65..69).
+* **Status of the scan.** n = 71 is running; each n costs about 1.5–1.7× the previous one (1.46–1.67 over n = 65..70).
 
 **t_min(n)** (exact values):
 
@@ -166,6 +166,7 @@ Notes: the values at 40 (t <= 4 SAT) and 51, 52 (t <= 3 SAT) come from the const
 
 Only bounds are known elsewhere:
 * 59, 62–64, 67: >= 2 (the construction checker's tabu runs found t = 3 covers there; not stored);
+* 70: >= 2 (t <= 1 scan; no t = 2 certificate known at n = 70);
 * the other certified lengths 72..107: ∈ {1, 2};
 * all other n <= 114: >= 1.
 
@@ -255,7 +256,7 @@ Every review found **no soundness bug**.
 6. Provenance quirks: `git_commit` records HEAD at run time; one dlx plain n = 100 line is superseded; the n = 114 line was not provenance-checked by the review; the endsearch n = 103 run was paused for about 11 minutes (ledger NOTE, 23:13 UTC), so its recorded wall seconds will include the pause.
 7. A heuristic "not found" is weak evidence, and the heuristics were restricted to moduli >= 4.
 8. Exhaustive cost grows about ×1.3–1.5 per unit n. Heuristic extrapolations of t_min (CONJECTURE, based on three data points) would put a first cover, if one exists, near n ≈ 130–250. **The finite range excludes only covers of length <= 114. It is not an argument for or against existence.**
-9. Live runs not included: endsearch n = 104 (confirmation `run_frontier.py 101 112`) and the t <= 1 scan at n = 70.
+9. Live runs not included: endsearch n = 104 (confirmation `run_frontier.py 101 112`) and the t <= 1 scan at n = 71.
 
 ## 9. Next experiments
 
@@ -373,3 +374,5 @@ I made the following minimal corrections.
   includes the 11-minute pause noted in caveat 6). Two code bases now cover every n <= 103, and the single-code-base
   range is n = 104..114 (ledger 1,340 lines, sha256 `a4d63a66dc2e2ab7…`). The report text above was updated to match;
   the Fact-check and Audit logs are left as written.
+* Update at about 23:44 UTC: the t <= 1 scan at n = 70 is UNSAT (4,186,245,682 nodes, 6,877 s), so no IRDCS with at
+  most one 2-hit class exists for any n <= 70; the scan continues at n = 71.
