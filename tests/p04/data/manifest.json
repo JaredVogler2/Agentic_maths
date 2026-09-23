@@ -1,0 +1,679 @@
+{
+ "description": "P04 verifier test corpus. expect[H] is the expected category of verifiers/p04_verify.c with --min-hits H (ACCEPT=exit 0, REJECT=1, MALFORMED=2). The Python verifier must exit 0 exactly when the category is ACCEPT. known_differences lists intentional, documented differences (c/py = expected category of each verifier).",
+ "generated_by": "python3 tests/p04/test_verifiers.py --regenerate",
+ "seed": 20260923,
+ "files": [
+  {
+   "file": "pos_h2_n011.json",
+   "expect": {
+    "1": "ACCEPT",
+    "2": "ACCEPT",
+    "3": "REJECT"
+   },
+   "note": "H=2 cover quoted in the P04 task statement",
+   "sha256": "46b48c8c38a5ee0796b0dacbaeb1d47b673a7958ec681922f225204a0b907f28"
+  },
+  {
+   "file": "pos_h2_n011_rewritten.json",
+   "expect": {
+    "1": "ACCEPT",
+    "2": "ACCEPT",
+    "3": "REJECT"
+   },
+   "note": "n=11 cover with residues written as a+k*m and shuffled order",
+   "sha256": "c8328204017087434a5452933fd358144112aa705a0c7738349cb974538ffc50"
+  },
+  {
+   "file": "pos_h2_n017_task.json",
+   "expect": {
+    "1": "ACCEPT",
+    "2": "ACCEPT",
+    "3": "REJECT"
+   },
+   "note": "H=2 cover quoted in the task",
+   "sha256": "3007cd738be0720e9777946dcdab1df6bd346b24bc7663b1df833899d6cb89fb"
+  },
+  {
+   "file": "pos_h2_n017.json",
+   "expect": {
+    "1": "ACCEPT",
+    "2": "ACCEPT",
+    "3": "REJECT"
+   },
+   "note": "first H=2 cover found by tests/p04/bruteforce_count.py",
+   "sha256": "c6525035493a220252a8e5de47d7ea6b3544c91e5713df519c0b1ae1d9ffb878"
+  },
+  {
+   "file": "pos_h2_n018.json",
+   "expect": {
+    "1": "ACCEPT",
+    "2": "ACCEPT",
+    "3": "REJECT"
+   },
+   "note": "first H=2 cover found by tests/p04/bruteforce_count.py",
+   "sha256": "8952a5b06e024502c2568fc4c78c14b9dafc36668a4676942657ea6b61da2542"
+  },
+  {
+   "file": "pos_h2_n019.json",
+   "expect": {
+    "1": "ACCEPT",
+    "2": "ACCEPT",
+    "3": "REJECT"
+   },
+   "note": "first H=2 cover found by tests/p04/bruteforce_count.py",
+   "sha256": "3c00c37f05a40bfe0654670cff439fafc9a65317363340543f886ffcf1b06055"
+  },
+  {
+   "file": "pos_h2_n020.json",
+   "expect": {
+    "1": "ACCEPT",
+    "2": "ACCEPT",
+    "3": "REJECT"
+   },
+   "note": "first H=2 cover found by tests/p04/bruteforce_count.py",
+   "sha256": "68425cff13acc5be76dd9151c8be458078bb58eb30b67c8bb2f8d02c24a1edca"
+  },
+  {
+   "file": "pos_h2_n021.json",
+   "expect": {
+    "1": "ACCEPT",
+    "2": "ACCEPT",
+    "3": "REJECT"
+   },
+   "note": "first H=2 cover found by tests/p04/bruteforce_count.py",
+   "sha256": "fca4a6cf22826785d7e0483ff262e1c58f05318d2872a76d998ed5e94bbd533f"
+  },
+  {
+   "file": "pos_h2_n022.json",
+   "expect": {
+    "1": "ACCEPT",
+    "2": "ACCEPT",
+    "3": "REJECT"
+   },
+   "note": "first H=2 cover found by tests/p04/bruteforce_count.py",
+   "sha256": "a0b1f5920490b1097d057e7bfbb189f3c81426fc7c3b67e462e731c59895e9e4"
+  },
+  {
+   "file": "pos_h2_n023.json",
+   "expect": {
+    "1": "ACCEPT",
+    "2": "ACCEPT",
+    "3": "REJECT"
+   },
+   "note": "first H=2 cover found by tests/p04/bruteforce_count.py",
+   "sha256": "4984d915c21270537d75973a33e3dfbc383ca7a00e06da848d33df6a7963b5b7"
+  },
+  {
+   "file": "pos_h2_n024.json",
+   "expect": {
+    "1": "ACCEPT",
+    "2": "ACCEPT",
+    "3": "REJECT"
+   },
+   "note": "first H=2 cover found by tests/p04/bruteforce_count.py",
+   "sha256": "e7cfab0abdc375de6a6151266ad2a95449755d659b70e2652b3fab312d5e8f7c"
+  },
+  {
+   "file": "pos_h2_n025.json",
+   "expect": {
+    "1": "ACCEPT",
+    "2": "ACCEPT",
+    "3": "REJECT"
+   },
+   "note": "first H=2 cover found by tests/p04/bruteforce_count.py",
+   "sha256": "b99806f24465b1fe4f861a75bcb5595a7bfe9aa8c6a80fe888604c9482456024"
+  },
+  {
+   "file": "pos_h2_n026.json",
+   "expect": {
+    "1": "ACCEPT",
+    "2": "ACCEPT",
+    "3": "REJECT"
+   },
+   "note": "first H=2 cover found by tests/p04/bruteforce_count.py",
+   "sha256": "a31bc88c7769adc8da86936c36b7e0738c7753361e7a88c77ae7622100c245d3"
+  },
+  {
+   "file": "pos_h2_n027.json",
+   "expect": {
+    "1": "ACCEPT",
+    "2": "ACCEPT",
+    "3": "REJECT"
+   },
+   "note": "first H=2 cover found by tests/p04/bruteforce_count.py",
+   "sha256": "ac80efdb17bcb4428ff4002c4e1e8d9dccb5463af71da5dfd38271b2140647ba"
+  },
+  {
+   "file": "pos_h2_n028.json",
+   "expect": {
+    "1": "ACCEPT",
+    "2": "ACCEPT",
+    "3": "REJECT"
+   },
+   "note": "first H=2 cover found by tests/p04/bruteforce_count.py",
+   "sha256": "922b953d1e130d870d69bd7af3748bb56ebb1e54f9d7fa86bf17574168740eb1"
+  },
+  {
+   "file": "pos_h2_n029.json",
+   "expect": {
+    "1": "ACCEPT",
+    "2": "ACCEPT",
+    "3": "REJECT"
+   },
+   "note": "first H=2 cover found by tests/p04/bruteforce_count.py",
+   "sha256": "f24155309f65e255c50871072e93efb834fa00240965b79ff51bef12b360c076"
+  },
+  {
+   "file": "pos_h2_n030.json",
+   "expect": {
+    "1": "ACCEPT",
+    "2": "ACCEPT",
+    "3": "REJECT"
+   },
+   "note": "first H=2 cover found by tests/p04/bruteforce_count.py",
+   "sha256": "f747dca371cdb75b397c68f826bc32d0f04ff41927c961bc354dbe3fd2a9c384"
+  },
+  {
+   "file": "pos_h2_q3_n344.json",
+   "expect": {
+    "1": "ACCEPT",
+    "2": "ACCEPT",
+    "3": "REJECT"
+   },
+   "note": "Q3 certificate (every modulus divisible by 4), decoded per research/P04_SOLVED_NEIGHBOR_Q3.md; H=2 positive, H=3 negative",
+   "sha256": "23e26d7496876442e989311f745304f04a28a2a525c8cc3d74d78e9c84db291d"
+  },
+  {
+   "file": "neg_overlap.json",
+   "expect": {
+    "1": "REJECT",
+    "2": "REJECT",
+    "3": "REJECT"
+   },
+   "note": "overlap only: [1,10] hits {1,11}, already covered by [1,9] and [5,6]",
+   "sha256": "05ec7bdeaf829b05f1004a6b968909253f958b9265129b6ef359886b476ad738"
+  },
+  {
+   "file": "neg_uncovered.json",
+   "expect": {
+    "1": "REJECT",
+    "2": "REJECT",
+    "3": "REJECT"
+   },
+   "note": "uncovered only: class [1,9] dropped, so 1 and 10 are uncovered",
+   "sha256": "3b585bf377e74bf87b340500245950fba74e8b664b294c39a61f643875874cf9"
+  },
+  {
+   "file": "neg_dup_modulus.json",
+   "expect": {
+    "1": "REJECT",
+    "2": "REJECT",
+    "3": "REJECT"
+   },
+   "note": "duplicate modulus only: exact cover of [1,4], 2 hits each",
+   "sha256": "436ffe2f8abcc54406b5e95a5dc379fb84eff70d21aba3fbd4b5bc117a7515e9"
+  },
+  {
+   "file": "neg_dup_modulus_h3.json",
+   "expect": {
+    "1": "REJECT",
+    "2": "REJECT",
+    "3": "REJECT"
+   },
+   "note": "duplicate modulus only (residue 0 form): exact cover of [1,6], 3 hits each",
+   "sha256": "c1149d3a2b0e4429bd62ac6cd4d7b06af60bcbc8bc2ab756a30d06687497c4ae"
+  },
+  {
+   "file": "neg_m1.json",
+   "expect": {
+    "1": "REJECT",
+    "2": "REJECT",
+    "3": "REJECT"
+   },
+   "note": "modulus 1 only: the trivial one-class system, 3 hits, excluded by m>=2",
+   "sha256": "33762f04e05698b4de3bf415f90ae557fccc7837f5caba5e501af9d2976b4065"
+  },
+  {
+   "file": "neg_m1_residue0.json",
+   "expect": {
+    "1": "REJECT",
+    "2": "REJECT",
+    "3": "REJECT"
+   },
+   "note": "modulus 1 with residue 0",
+   "sha256": "777f86e5afd4566245427ea4ffd727d11114967bb56c23f93b634ea938854544"
+  },
+  {
+   "file": "neg_m0.json",
+   "expect": {
+    "1": "REJECT",
+    "2": "REJECT",
+    "3": "REJECT"
+   },
+   "note": "modulus 0",
+   "sha256": "d6ac7adc48789b69893b805c3ef57665fdec21ad4fcca6d36969b5431abdae7b"
+  },
+  {
+   "file": "neg_negative_modulus.json",
+   "expect": {
+    "1": "REJECT",
+    "2": "REJECT",
+    "3": "REJECT"
+   },
+   "note": "negative modulus -3",
+   "sha256": "2446999ffe175f3e136969661fbac265f3e50ae87c8506653585b4d2123307f1"
+  },
+  {
+   "file": "neg_empty_classes.json",
+   "expect": {
+    "1": "REJECT",
+    "2": "REJECT",
+    "3": "REJECT"
+   },
+   "note": "empty class list",
+   "sha256": "62e9f367dc4155c9de32635a9b971c965678964f9322222b0270e2bf57ac06b5"
+  },
+  {
+   "file": "neg_n0.json",
+   "expect": {
+    "1": "REJECT",
+    "2": "REJECT",
+    "3": "REJECT"
+   },
+   "note": "n = 0",
+   "sha256": "a42a893fb32480a76101a80a7e7d86258b3be5107915d4af1bd81cb1b53fc770"
+  },
+  {
+   "file": "neg_n_negative.json",
+   "expect": {
+    "1": "REJECT",
+    "2": "REJECT",
+    "3": "REJECT"
+   },
+   "note": "negative n",
+   "sha256": "7a7d3fb2a0b1b0a1a4f91cf23fd1b2625a94cb0deaf2e405e9c0c7bf16348702"
+  },
+  {
+   "file": "neg_huge_modulus.json",
+   "expect": {
+    "1": "REJECT",
+    "2": "REJECT",
+    "3": "REJECT"
+   },
+   "note": "huge modulus 2^63-1: one hit, and 10 uncovered",
+   "sha256": "6ddb97c58435e8334697f8abaa89b20416247375489a49ff4b880adfcbe2496c"
+  },
+  {
+   "file": "neg_int64_min_residue.json",
+   "expect": {
+    "1": "REJECT",
+    "2": "REJECT",
+    "3": "REJECT"
+   },
+   "note": "residue -2^63 == 1 (mod 3): overlaps and uncovered",
+   "sha256": "327c0974b86fff54e36d65372832b841f571e63085abc27cf57657f277099b7f"
+  },
+  {
+   "file": "neg_h3_two_hit_classes_n024.json",
+   "expect": {
+    "1": "ACCEPT",
+    "2": "ACCEPT",
+    "3": "REJECT"
+   },
+   "note": "H=2 cover of [1,24] with the fewest exactly-2-hit classes (3) among all H=2 covers with n<=24; H=3 negative for that reason only",
+   "sha256": "e47741bc4be4510f9f451eb4565829556bffcfa0fd697d2a1d6277e262350036"
+  },
+  {
+   "file": "neg_h3_uncovered_only.json",
+   "expect": {
+    "1": "REJECT",
+    "2": "REJECT",
+    "3": "REJECT"
+   },
+   "note": "single class with 4 hits: only violation is uncovered 2,4,6",
+   "sha256": "6246a5e4bf8657ff455aa2bab7503af1a517f1e906bce5a8463033e51d4f122c"
+  },
+  {
+   "file": "neg_multiple_violations.json",
+   "expect": {
+    "1": "REJECT",
+    "2": "REJECT",
+    "3": "REJECT"
+   },
+   "note": "overlap + duplicate modulus + 2-hit classes (several violations at once)",
+   "sha256": "5fd41f104a5a7437e3b54fcd3f7222626ac77f9df42611e9ad68a401c0abc9b3"
+  },
+  {
+   "file": "bad_truncated.json",
+   "expect": {
+    "1": "MALFORMED",
+    "2": "MALFORMED",
+    "3": "MALFORMED"
+   },
+   "note": "truncated JSON",
+   "sha256": "50c2e202e6c4e25b7e1b6a7c3f3f05155eab792cfe32ce56cb0370cec196bafc"
+  },
+  {
+   "file": "bad_trailing_comma.json",
+   "expect": {
+    "1": "MALFORMED",
+    "2": "MALFORMED",
+    "3": "MALFORMED"
+   },
+   "note": "trailing comma in array",
+   "sha256": "e8e07c55bfa2e38355e78c941ab1f4215475498f4fbb1c7ccff50be064c0b327"
+  },
+  {
+   "file": "bad_empty_file.json",
+   "expect": {
+    "1": "MALFORMED",
+    "2": "MALFORMED",
+    "3": "MALFORMED"
+   },
+   "note": "empty file",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "file": "bad_not_json.json",
+   "expect": {
+    "1": "MALFORMED",
+    "2": "MALFORMED",
+    "3": "MALFORMED"
+   },
+   "note": "not JSON at all",
+   "sha256": "817b8931fed1b77ed93068c69bf835f72e85747b2e100a6c0bcdad9d16b4a15e"
+  },
+  {
+   "file": "bad_trailing_garbage.json",
+   "expect": {
+    "1": "MALFORMED",
+    "2": "MALFORMED",
+    "3": "MALFORMED"
+   },
+   "note": "valid certificate followed by garbage",
+   "sha256": "d218b796281274c0eaf906f9c69f4e20af40ee803cdde4aba9648f461ac8ccba"
+  },
+  {
+   "file": "bad_top_array.json",
+   "expect": {
+    "1": "MALFORMED",
+    "2": "MALFORMED",
+    "3": "MALFORMED"
+   },
+   "note": "top-level array instead of object",
+   "sha256": "9bbea69900d175972f078863d33f4ab982e56f6a3317f85c743eba29c56f9ec9"
+  },
+  {
+   "file": "bad_missing_n.json",
+   "expect": {
+    "1": "MALFORMED",
+    "2": "MALFORMED",
+    "3": "MALFORMED"
+   },
+   "note": "missing n",
+   "sha256": "16d027a36be7c085912e5d6485e794b3040f9afb2587e8ef556ed8f436640c3d"
+  },
+  {
+   "file": "bad_missing_classes.json",
+   "expect": {
+    "1": "MALFORMED",
+    "2": "MALFORMED",
+    "3": "MALFORMED"
+   },
+   "note": "missing classes",
+   "sha256": "428860a40c3eff02f77e6f6e7080bae5858df8a17e6fe4b31da64f9ad279f4a8"
+  },
+  {
+   "file": "bad_float_n.json",
+   "expect": {
+    "1": "MALFORMED",
+    "2": "MALFORMED",
+    "3": "MALFORMED"
+   },
+   "note": "n written as 11.0 (non-integer syntax)",
+   "sha256": "81cb00ab7964864929517361fad31a1e537bf0a1df861284a6e6b1fb3ae2f24a"
+  },
+  {
+   "file": "bad_exponent_n.json",
+   "expect": {
+    "1": "MALFORMED",
+    "2": "MALFORMED",
+    "3": "MALFORMED"
+   },
+   "note": "n written with an exponent",
+   "sha256": "e7aa0462fc4a3f073319b8b4283a9648f8854b5cb78fbf1aedbcdfd6261d0749"
+  },
+  {
+   "file": "bad_float_residue.json",
+   "expect": {
+    "1": "MALFORMED",
+    "2": "MALFORMED",
+    "3": "MALFORMED"
+   },
+   "note": "non-integer residue",
+   "sha256": "b0fda2c69d00619a1aec0112208d41e850430691553fcf54efcdda85949e9551"
+  },
+  {
+   "file": "bad_float_modulus.json",
+   "expect": {
+    "1": "MALFORMED",
+    "2": "MALFORMED",
+    "3": "MALFORMED"
+   },
+   "note": "modulus written as 3.0",
+   "sha256": "e7fcff144240aa68d104ac16e4cdcd14fdc24adb7f926692411f0819e2134f63"
+  },
+  {
+   "file": "bad_string_modulus.json",
+   "expect": {
+    "1": "MALFORMED",
+    "2": "MALFORMED",
+    "3": "MALFORMED"
+   },
+   "note": "modulus as a string",
+   "sha256": "b12404ff7f6d76a7e2cbc3b2b515460fbc929bb44c9d0ebffdfce64ec743497c"
+  },
+  {
+   "file": "bad_bool_modulus.json",
+   "expect": {
+    "1": "MALFORMED",
+    "2": "MALFORMED",
+    "3": "MALFORMED"
+   },
+   "note": "modulus true (booleans are not integers)",
+   "sha256": "74cebe1cba8190a32fffc58b7b2a33365b3e44823177892f44f1453898737cd1"
+  },
+  {
+   "file": "bad_bool_n.json",
+   "expect": {
+    "1": "MALFORMED",
+    "2": "MALFORMED",
+    "3": "MALFORMED"
+   },
+   "note": "n = true",
+   "sha256": "6d21f47470f9e974680ebab36b14ccf9a0cf602bcb47f766ca30238ce1935e1f"
+  },
+  {
+   "file": "bad_null_n.json",
+   "expect": {
+    "1": "MALFORMED",
+    "2": "MALFORMED",
+    "3": "MALFORMED"
+   },
+   "note": "n = null",
+   "sha256": "15b9d7fc2ceb983f6b2efe0250c581f20299bc63547c23bea0cf1d1c628b45b8"
+  },
+  {
+   "file": "bad_string_n.json",
+   "expect": {
+    "1": "MALFORMED",
+    "2": "MALFORMED",
+    "3": "MALFORMED"
+   },
+   "note": "n as a string",
+   "sha256": "0863b2467f3bd6457cebef6dff19bd95f6ace68631678d1942cceb84bcb78fc8"
+  },
+  {
+   "file": "bad_triple.json",
+   "expect": {
+    "1": "MALFORMED",
+    "2": "MALFORMED",
+    "3": "MALFORMED"
+   },
+   "note": "class with three entries",
+   "sha256": "883bbe488023037509207b67763153e6a2a4def027c11eca684f189da08950b5"
+  },
+  {
+   "file": "bad_single.json",
+   "expect": {
+    "1": "MALFORMED",
+    "2": "MALFORMED",
+    "3": "MALFORMED"
+   },
+   "note": "class with one entry",
+   "sha256": "b0a4fbfabb2b707449194e41e12d574b4420a3576db8574288eb875e159fab23"
+  },
+  {
+   "file": "bad_class_object.json",
+   "expect": {
+    "1": "MALFORMED",
+    "2": "MALFORMED",
+    "3": "MALFORMED"
+   },
+   "note": "class given as an object",
+   "sha256": "3f65574d7b25481c029180f2300999690ffb4a1449d0ddeb9ea7c21262c05cb6"
+  },
+  {
+   "file": "bad_classes_object.json",
+   "expect": {
+    "1": "MALFORMED",
+    "2": "MALFORMED",
+    "3": "MALFORMED"
+   },
+   "note": "classes is an object, not an array",
+   "sha256": "32c225a3d1bec4b3a7e06fa80b6c57c5062254962fb32e31337758cfa4405d4d"
+  },
+  {
+   "file": "bad_modulus_overflow.json",
+   "expect": {
+    "1": "MALFORMED",
+    "2": "MALFORMED",
+    "3": "MALFORMED"
+   },
+   "note": "modulus beyond 64 bits (C: cannot represent; Python: rejects, 1 hit)",
+   "sha256": "0a8708387a8f8f5329d081b434e8cc1d55bb720ca51d38049291fc46c8ea80c4"
+  },
+  {
+   "file": "bad_n_overflow.json",
+   "expect": {
+    "1": "MALFORMED",
+    "2": "MALFORMED",
+    "3": "MALFORMED"
+   },
+   "note": "n beyond 64 bits (C: malformed; the Python verifier is NOT run on this file: it would try to loop to 2^64)",
+   "sha256": "644e59754bbe223371b9220cc04c6d04250a9584795010c67021683bfc2320bf"
+  },
+  {
+   "file": "bad_duplicate_key.json",
+   "expect": {
+    "1": "MALFORMED",
+    "2": "MALFORMED",
+    "3": "MALFORMED"
+   },
+   "note": "duplicate key n (C: malformed; Python keeps the last value, 12 -> REJECT)",
+   "sha256": "6f3d521b634e7ead828a005339f10373ef0b2742ad4558e17f49ca0cabbd5b60"
+  },
+  {
+   "file": "bad_nan.json",
+   "expect": {
+    "1": "MALFORMED",
+    "2": "MALFORMED",
+    "3": "MALFORMED"
+   },
+   "note": "NaN is not JSON",
+   "sha256": "cf6024f0b0ce019441b6d559a6cf6514ec597b549a452185f04a07e204e92254"
+  },
+  {
+   "file": "bad_bom.json",
+   "expect": {
+    "1": "MALFORMED",
+    "2": "MALFORMED",
+    "3": "MALFORMED"
+   },
+   "note": "UTF-8 byte order mark",
+   "sha256": "20aadbef8ee86cd61533b5115f28c7836588c72d52f147d93fb05e3e1ad0c760"
+  },
+  {
+   "file": "bad_invalid_utf8.json",
+   "expect": {
+    "1": "MALFORMED",
+    "2": "MALFORMED",
+    "3": "MALFORMED"
+   },
+   "note": "invalid UTF-8 inside an ignored string",
+   "sha256": "9142202c05527a531286a8a15aae98f0d0183db05916e8ff67d572ba6ec11f66"
+  },
+  {
+   "file": "bad_leading_zero.json",
+   "expect": {
+    "1": "MALFORMED",
+    "2": "MALFORMED",
+    "3": "MALFORMED"
+   },
+   "note": "leading zero in a number",
+   "sha256": "414d07d2f8add446722f367967a1071daa3ec9edcd279e88d34dac23bd4233eb"
+  },
+  {
+   "file": "bad_single_quotes.json",
+   "expect": {
+    "1": "MALFORMED",
+    "2": "MALFORMED",
+    "3": "MALFORMED"
+   },
+   "note": "single-quoted keys",
+   "sha256": "e4b9aee3434b1001d01cb65a38fa6bd17654e5c6077024f84e428bd2dc50b76d"
+  }
+ ],
+ "known_differences": [
+  {
+   "file": "diff_nan_in_extra_field.json",
+   "expect": {
+    "c": "MALFORMED",
+    "py": "ACCEPT",
+    "H": 2
+   },
+   "note": "NaN is not valid JSON; Python's json module accepts it in an ignored field",
+   "sha256": "e4a79905f389fa59907fceb57790bad458fe8f6f09e45ef75adc470d5c3548e6"
+  },
+  {
+   "file": "diff_duplicate_key_last_valid.json",
+   "expect": {
+    "c": "MALFORMED",
+    "py": "ACCEPT",
+    "H": 2
+   },
+   "note": "duplicate key: C rejects the ambiguous certificate, Python uses the last value",
+   "sha256": "27cf23a3f79f04a1918396dd97d2fd0042c28c28757d1cf48a432a2494814ddc"
+  },
+  {
+   "file": "diff_residue_beyond_int64.json",
+   "expect": {
+    "c": "MALFORMED",
+    "py": "ACCEPT",
+    "H": 2
+   },
+   "note": "residue 3*2^64+3 == 0 (mod 3): a valid cover, but C only handles 64-bit integers and reports 'cannot verify' (exit 2) instead of guessing",
+   "sha256": "9543ffb3759d387b8aa9a44a142d7562f7e019efb42b21ee85ee4472461b3e26"
+  },
+  {
+   "file": "diff_deep_nesting.json",
+   "expect": {
+    "c": "MALFORMED",
+    "py": "ACCEPT",
+    "H": 2
+   },
+   "note": "ignored field nested 300 deep: C caps JSON nesting at 256",
+   "sha256": "3f38996a80b66e008e02e245d9ee58b4962772e2b66ad6b3bf90dcd136ea225f"
+  }
+ ]
+}
