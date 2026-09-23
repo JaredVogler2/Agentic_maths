@@ -6,8 +6,9 @@ Run:  python3 tests/p04/test_cpsat.py            (unittest; pytest also works if
 
 All solver runs here write to a temporary ledger / candidate directory, never to
 results/P04/.  The cross-check uses an independent definition-level DFS counter
-(`dfs_count` below) that shares no code with the solver or candidates module.
+(`dfs_covers` below) that shares no code with the solver or candidates module.
 """
+import functools
 import json
 import os
 import sys
@@ -28,6 +29,11 @@ from src.p04 import cpsat_solver as S  # noqa: E402
 # independent reference: definition-level DFS
 # ---------------------------------------------------------------------------
 def dfs_covers(n, H, limit=None):
+    return [list(s) for s in _dfs_covers_cached(n, H, limit)]
+
+
+@functools.lru_cache(maxsize=None)
+def _dfs_covers_cached(n, H, limit=None):
     """All H-covers of [1, n], as sorted lists of (a, m) with a = least element in [1, n].
 
     Definition-level: the smallest uncovered x must be covered by some congruence
@@ -63,7 +69,7 @@ def dfs_covers(n, H, limit=None):
                 covered[p] = False
 
     rec()
-    return out
+    return tuple(tuple(s) for s in out)
 
 
 def mod_vector(n, sol):
@@ -218,9 +224,12 @@ class TestSolver(unittest.TestCase):
         bf = REPO / "data" / "p04" / "bruteforce_counts.json"
         if bf.exists():
             table = load_bruteforce_counts(bf)
+            compared = 0
             for (H, n), cnt in table.items():
                 if H == 2 and n in counts:
                     self.assertEqual(counts[n], cnt, f"bruteforce_counts.json disagrees at n={n}")
+                    compared += 1
+            self.assertGreater(compared, 0, "bruteforce_counts.json present but no H=2 rows parsed")
 
     def test_enumerate_H3_small_is_empty(self):
         for n in range(1, 31):
@@ -237,6 +246,7 @@ class TestSolver(unittest.TestCase):
             dict(redundant=("prefix", "suffix")),
             dict(redundant=("hits", "count", "prefix", "suffix"), cover_encoding="linear"),
             dict(strategy="start_order"),
+            dict(redundant=("used", "starts")),
         ]
         for n in (11, 17, 19, 21):
             ref = {tuple(s) for s in dfs_covers(n, 2)}
@@ -313,6 +323,35 @@ class TestSolver(unittest.TestCase):
         # enumeration refuses restricted models
         with self.assertRaises(ValueError):
             S.enumerate_n(20, S.ModelOptions(min_hits=2, symmetry=True), self.so(), ledger=self.tmp.ledger)
+
+    def test_lane_lemma_on_known_covers(self):
+        """Empirical check of the lemma behind --exclude-small-lanes on all H=2 covers, n<=22:
+        (i) |B| >= m/g  =>  a != b (mod g);  (ii) if modulus 2 is used (and H >= 2 = p), all other
+        moduli are even and the other parity lane restricts to an H-cover of the lane length."""
+        from math import gcd
+        ver = S.verifier_module()
+        seen_mod2 = 0
+        for n in range(3, 23):
+            for sol in dfs_covers(n, 2):
+                for (a, m) in sol:
+                    for (b, m2) in sol:
+                        if (a, m) == (b, m2):
+                            continue
+                        g = gcd(m, m2)
+                        size_b = len(range(b, n + 1, m2))
+                        if size_b >= m // g:
+                            self.assertNotEqual(a % g, b % g, (n, sol, (a, m), (b, m2)))
+                if any(m == 2 for _, m in sol):
+                    seen_mod2 += 1
+                    a2 = next(a for a, m in sol if m == 2)
+                    others = [(b, m2) for b, m2 in sol if m2 != 2]
+                    self.assertTrue(all(m2 % 2 == 0 for _, m2 in others))
+                    r = 3 - a2  # the other lane: {r, r+2, ...}
+                    L = len(range(r, n + 1, 2))
+                    lane = [((b - r) // 2 + 1, m2 // 2) for b, m2 in others]
+                    ok, reasons = ver.verify(L, [list(t) for t in lane], 2)
+                    self.assertTrue(ok, (n, sol, lane, reasons[:3]))
+        self.assertGreater(seen_mod2, 0)
 
     def test_cubes_partition_solutions(self):
         for n in (17, 20, 22):
@@ -413,10 +452,21 @@ def load_bruteforce_counts(path):
         except (TypeError, ValueError):
             pass
 
-    if isinstance(data, list):
+    def add_rec(rec, H_default=2):
+        if not (isinstance(rec, dict) and "n" in rec and rec.get("count") is not None):
+            return
+        if rec.get("finished") is False or rec.get("complete") is False:
+            return  # partial counts are not comparable
+        add(rec.get("min_hits", rec.get("H", H_default)), rec["n"], rec["count"])
+
+    if isinstance(data, dict) and isinstance(data.get("tables"), dict):
+        # format written by tests/p04/bruteforce_count.py: {"tables": {"2": [{n, H, count, finished}, ...]}}
+        for hk, recs in data["tables"].items():
+            for rec in recs if isinstance(recs, list) else []:
+                add_rec(rec, hk)
+    elif isinstance(data, list):
         for rec in data:
-            if isinstance(rec, dict) and "n" in rec and "count" in rec:
-                add(rec.get("min_hits", rec.get("H", 2)), rec["n"], rec["count"])
+            add_rec(rec)
     elif isinstance(data, dict):
         recs = data.get("records") or data.get("counts") or data
         if isinstance(recs, list):

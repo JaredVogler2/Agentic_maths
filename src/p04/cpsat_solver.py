@@ -13,16 +13,19 @@ Optional constraints (all documented and justified in src/p04/README.md):
     --symmetry              reflection lex-leader (x -> n + 1 - x);
     --exclude-small-lanes   forbid moduli 2 and 3 (H >= 3; CONDITIONAL on all
                             relevant smaller n being infeasible);
-    --redundant ...         implied linear constraints (hits, count, prefix, suffix).
+    --redundant ...         implied constraints (hits, count, prefix, suffix, used, starts);
+    --split-jobs J          cube-and-conquer on the modulus of the class containing 1.
+Benchmarks (README): the plain model with CP-SAT defaults is the fastest variant
+measured; recommended sweep: --threads 1 [--exclude-small-lanes] --resume.
 
 Every SAT answer is written to results/P04/candidates/ and checked with
 verifiers/p04_verify.py in a subprocess before it is reported as SAT.  Every run
 that says something about a specific n is appended to results/P04/ledger.jsonl.
 
 Examples:
-    python3 -m src.p04.cpsat_solver --n 60 --min-hits 3 --threads 2
-    python3 -m src.p04.cpsat_solver --range 5 70 --min-hits 3 --symmetry
-    python3 -m src.p04.cpsat_solver --n 17 --min-hits 2 --enumerate
+    python3 -m src.p04.cpsat_solver --n 60 --min-hits 3 --threads 1
+    python3 -m src.p04.cpsat_solver --range 81 100 --step 2 --min-hits 3 --threads 1 --exclude-small-lanes --resume
+    python3 -m src.p04.cpsat_solver --range 3 22 --min-hits 2 --enumerate
 """
 from __future__ import annotations
 
@@ -82,7 +85,7 @@ class ModelOptions:
 
 @dataclass
 class SolverOptions:
-    threads: int = 2
+    threads: int = 1
     time_limit: Optional[float] = None
     seed: int = 0
     cpsat_params: Dict[str, str] = field(default_factory=dict)  # extra "name: value" CP-SAT params
@@ -427,15 +430,19 @@ def _certify(n: int, classes, mo: ModelOptions, cand_dir: Path, solver_name: str
 
 def _conditions_note(mo: ModelOptions, prereq: List[int]) -> str:
     cond = []
-    if is_restricted(mo):
-        cond.append(f"RESTRICTED search: moduli in [{mo.min_modulus}, {mo.max_modulus or 'max'}] only "
-                    f"(NOT a refutation of n)")
     if mo.symmetry:
         cond.append(f"reflection lex-leader depth {mo.symmetry_depth} (sound, see README)")
     if mo.exclude_small_lanes:
         cond.append(f"moduli {small_lane_moduli(mo.min_hits)} excluded; CONDITIONAL on H={mo.min_hits} "
                     f"infeasibility of lane lengths {prereq}")
     return "CP-SAT INFEASIBLE" + (" with " + "; ".join(cond) if cond else "")
+
+
+def _restricted_note(mo: ModelOptions) -> List[str]:
+    if not is_restricted(mo):
+        return []
+    return [f"RESTRICTED search: moduli in [{mo.min_modulus}, {mo.max_modulus or 'max'}] only "
+            f"(an UNSAT here is NOT a refutation of n)"]
 
 
 def _rel(path: str) -> str:
@@ -459,7 +466,7 @@ def solve_n(n: int, mo: ModelOptions, so: SolverOptions, ledger: Optional[Path] 
     res = {"n": n, "min_hits": mo.min_hits, "status": core["status"], "seconds": core["seconds"],
            "cpsat_status": core["cpsat_status"], "classes": core["classes"], "certificate": None,
            "verifier_output": None, "stats": core["stats"]}
-    notes = []
+    notes = _restricted_note(mo)
     if core["status"] == "SAT":
         ok, cert, out = _certify(n, core["classes"], mo, cand_dir, SOLVER_NAME)
         res["certificate"], res["verifier_output"] = cert, out
@@ -546,7 +553,7 @@ def solve_n_split(n: int, mo: ModelOptions, so: SolverOptions, jobs: int = 1,
                         break
     wall = round(time.perf_counter() - t0, 3)
     statuses = [c["status"] for c in per_cube]
-    notes = []
+    notes = _restricted_note(mo)
     res = {"n": n, "min_hits": mo.min_hits, "seconds": wall, "classes": None, "certificate": None,
            "verifier_output": None}
     if sat_core is not None:
@@ -713,7 +720,7 @@ def is_restricted(mo: ModelOptions) -> bool:
 
 def sweep(lo: int, hi: int, mo: ModelOptions, so: SolverOptions, ledger: Optional[Path] = DEFAULT_LEDGER,
           cand_dir: Path = DEFAULT_CAND_DIR, assume_unsat_upto: int = 0, stop_on_sat: bool = True,
-          printer=print, split_jobs: int = 0, resume: bool = False) -> List[dict]:
+          printer=print, split_jobs: int = 0, resume: bool = False, step: int = 1) -> List[dict]:
     """Upward sweep lo..hi.
 
     Tracks which n were proven UNSAT (for --exclude-small-lanes prerequisites).  With
@@ -730,7 +737,7 @@ def sweep(lo: int, hi: int, mo: ModelOptions, so: SolverOptions, ledger: Optiona
         from_ledger = ledger_unsat_set(ledger, mo.min_hits)
         known_unsat |= from_ledger
     results = []
-    for n in range(lo, hi + 1):
+    for n in range(lo, hi + 1, max(1, step)):
         if n in from_ledger:
             printer(f"n={n:4d} H={mo.min_hits} skipped (UNSAT already in ledger)")
             continue
@@ -788,7 +795,9 @@ def parse_args(argv=None):
     ap.add_argument("--min-hits", type=int, default=3, help="H (default 3 = P04)")
     ap.add_argument("--min-modulus", type=int, default=2)
     ap.add_argument("--max-modulus", type=int, default=None)
-    ap.add_argument("--threads", type=int, default=2, help="CP-SAT workers (default 2; keep <= 2 on shared box)")
+    ap.add_argument("--threads", type=int, default=1,
+                    help="CP-SAT workers per n (default 1: with 2 workers CP-SAT still runs a single full "
+                         "search plus LNS helpers that cannot help on infeasible n; see README)")
     ap.add_argument("--time-limit", type=float, default=None, help="seconds per n (default: none)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--enumerate", action="store_true", help="enumerate/count ALL solutions (1 worker)")
@@ -815,6 +824,8 @@ def parse_args(argv=None):
     ap.add_argument("--resume", action="store_true",
                     help="skip n already UNSAT in the ledger (cpsat_v1 family, unrestricted) and use them as "
                          "known UNSAT for --exclude-small-lanes prerequisites")
+    ap.add_argument("--step", type=int, default=1,
+                    help="sweep LO, LO+STEP, ... (e.g. two processes with --step 2 on odd/even n)")
     ap.add_argument("--no-stop-on-sat", action="store_true", help="continue a sweep after a SAT n")
     ap.add_argument("--ledger", type=str, default=str(DEFAULT_LEDGER), help="ledger path ('none' to disable)")
     ap.add_argument("--cand-dir", type=str, default=str(DEFAULT_CAND_DIR))
@@ -879,7 +890,7 @@ def main(argv=None) -> int:
     else:
         results = sweep(lo, hi, mo, so, ledger=ledger, cand_dir=cand_dir,
                         assume_unsat_upto=args.assume_unsat_upto, stop_on_sat=not args.no_stop_on_sat,
-                        printer=printer, split_jobs=args.split_jobs, resume=args.resume)
+                        printer=printer, split_jobs=args.split_jobs, resume=args.resume, step=args.step)
     if args.json:
         for r in results:
             print(json.dumps({k: r.get(k) for k in ("n", "min_hits", "status", "seconds", "classes",

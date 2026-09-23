@@ -182,9 +182,9 @@ if __name__ == "__main__" and sys.argv[1] == "minmod":
 
 def mt_cover(n: int, time_limit=120.0, lo_frac=(1, 3), hi_frac=(2, 3)):
     """H=2 cover in which every start a satisfies 3a <= n and every end e satisfies
-    3e >= 2n+2 (the middle third contains no start and no end).  Relaxation of H=3."""
+    3e >= 2n+3 (the positional consequences of H=3, Lemma 1.2).  Relaxation of H=3."""
     cands = [c for c in candidates(n, 2)
-             if 3 * c[0] <= n and 3 * c[2][-1] >= 2 * n + 2]
+             if 3 * c[0] <= n and 3 * c[2][-1] >= 2 * n + 3]
     md = cp_model.CpModel()
     y = [md.NewBoolVar("") for _ in cands]
     cover = {x: [] for x in range(1, n + 1)}
@@ -410,3 +410,128 @@ if __name__ == "__main__" and sys.argv[1] == "lpclique":
         f, k = lp_with_pair_cliques(n)
         out.append(f"{n}:{'F' if f else 'I'}({k})")
         print(out[-1], flush=True)
+
+
+# ---------------------------------------------------------------------------
+# Theorem B (P04_PROOF_ATTEMPT.md): no (even fractional) H=3 cover with all moduli > n/5.
+# Certificate: w(xi) = min(1, 5 dist(xi, {0, 1/2, 1})),  Ubar(mu) piecewise linear.
+# ---------------------------------------------------------------------------
+from fractions import Fraction as Fr
+
+
+def wB(xi: Fr) -> Fr:
+    d = min(abs(xi), abs(xi - Fr(1, 2)), abs(1 - xi))
+    return min(Fr(1), 5 * d)
+
+
+def UbarB(mu: Fr) -> Fr:
+    if mu <= Fr(3, 10):
+        return 5 - 10 * mu
+    if mu <= Fr(2, 5):
+        return Fr(7, 2) - 5 * mu
+    return Fr(15, 2) - 15 * mu
+
+
+def check_theorem_B(nmax: int, full_class_check_upto: int = 0):
+    """For n = 1..nmax: A(n) = sum_x w(x/n) > B(n) = sum_{n/5 < m <= (n-1)/2} Ubar(m/n)
+    (exact rationals).  For n <= full_class_check_upto also verify the class bound
+    W(a,m) <= Ubar(m/n) for every valid class directly.  Returns min over n of A-B."""
+    worst = None
+    bad = []
+    for n in range(1, nmax + 1):
+        A = sum(wB(Fr(x, n)) for x in range(1, n + 1))
+        m0 = max(2, n // 5 + 1)
+        B = sum(UbarB(Fr(m, n)) for m in range(m0, (n - 1) // 2 + 1))
+        if n <= full_class_check_upto:
+            for m in range(m0, (n - 1) // 2 + 1):
+                ub = UbarB(Fr(m, n))
+                for a in range(1, m + 1):
+                    if a + 2 * m > n:
+                        break
+                    Wc = sum(wB(Fr(x, n)) for x in range(a, n + 1, m))
+                    assert Wc <= ub, (n, a, m, Wc, ub)
+        if m0 > (n - 1) // 2:
+            continue  # no class with >= 3 hits and modulus > n/5 exists: statement vacuous
+        diff = A - B
+        if diff <= 0:
+            bad.append(n)
+            continue
+        if worst is None or diff / n < worst[1]:
+            worst = (n, diff / n)
+    return worst, bad
+
+
+def vertex_check_B():
+    """Exact check of F(alpha,mu) <= Ubar(mu) on the closed domain
+    1/5 <= mu <= 1/2, 0 <= alpha <= 1 - 2 mu, via all vertices of the line arrangement
+    (F - Ubar is affine on each cell; F is continuous since w(0) = w(1) = 0)."""
+    bps = [Fr(0), Fr(1, 5), Fr(3, 10), Fr(1, 2), Fr(7, 10), Fr(4, 5), Fr(1)]
+    lines = []  # (p, q, r): p*alpha + q*mu = r
+    for j in range(0, 6):
+        for b in bps:
+            lines.append((Fr(1), Fr(j), b))
+    for mu in [Fr(1, 5), Fr(3, 10), Fr(2, 5), Fr(1, 2)]:
+        lines.append((Fr(0), Fr(1), mu))
+    lines.append((Fr(1), Fr(2), Fr(1)))   # alpha + 2 mu = 1
+    lines.append((Fr(1), Fr(0), Fr(0)))   # alpha = 0
+    pts = set()
+    for i in range(len(lines)):
+        for j in range(i + 1, len(lines)):
+            p1, q1, r1 = lines[i]; p2, q2, r2 = lines[j]
+            det = p1 * q2 - p2 * q1
+            if det == 0:
+                continue
+            al = (r1 * q2 - r2 * q1) / det
+            mu = (p1 * r2 - p2 * r1) / det
+            if Fr(1, 5) <= mu <= Fr(1, 2) and 0 <= al <= 1 - 2 * mu:
+                pts.add((al, mu))
+    worst = None
+    for al, mu in pts:
+        F = sum(wB(al + j * mu) for j in range(0, 6) if al + j * mu <= 1)
+        gap = UbarB(mu) - F
+        assert gap >= 0, (al, mu, F, UbarB(mu))
+        if worst is None or gap < worst[0]:
+            worst = (gap, al, mu)
+    return len(pts), worst
+
+
+if __name__ == "__main__" and sys.argv[1] == "thmB":
+    print("vertex check (#vertices, min gap):", vertex_check_B(), flush=True)
+    print("A(n)-B(n)>0 for n<=%s; worst (n,(A-B)/n) =" % sys.argv[2],
+          check_theorem_B(int(sys.argv[2]), int(sys.argv[3])), flush=True)
+
+
+def mt_min_short(n: int, time_limit=60.0, cap=None):
+    """Among IRDCS satisfying the positional H=3 constraints (3a <= n, 3e >= 2n+3 for
+    every class), minimise the number of 2-hit classes (or, with cap, find one with <= cap)."""
+    cands = [c for c in candidates(n, 2) if 3 * c[0] <= n and 3 * c[2][-1] >= 2 * n + 3]
+    md = cp_model.CpModel()
+    y = [md.NewBoolVar("") for _ in cands]
+    cover = {x: [] for x in range(1, n + 1)}
+    bymod = {}
+    for i, (a, m, S) in enumerate(cands):
+        for x in S:
+            cover[x].append(i)
+        bymod.setdefault(m, []).append(i)
+    for x in range(1, n + 1):
+        md.AddExactlyOne([y[i] for i in cover[x]])
+    for m, idx in bymod.items():
+        md.AddAtMostOne([y[i] for i in idx])
+    short = sum(y[i] for i, c in enumerate(cands) if len(c[2]) == 2)
+    if cap is None:
+        md.Minimize(short)
+    else:
+        md.Add(short <= cap)
+    s, st = solve(md, time_limit)
+    sol = None
+    if st in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+        sol = [(a, m) for i, (a, m, S) in enumerate(cands) if s.Value(y[i])]
+        assert verify(n, sol, 2)
+    val = None if sol is None else sum(1 for a, m in sol if len(cls(a, m, n)) == 2)
+    return s.StatusName(st), val, sol
+
+
+if __name__ == "__main__" and sys.argv[1] == "mtmin":
+    for n in range(int(sys.argv[2]), int(sys.argv[3]) + 1):
+        st, val, sol = mt_min_short(n, float(sys.argv[4]))
+        print(f"n={n} {st} min_short={val} cover={sol}", flush=True)
