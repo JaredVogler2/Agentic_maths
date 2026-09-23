@@ -65,9 +65,9 @@ fixpoint and so give the same tree too (see below).
 Node counts also agree with a different program. For `H = 3` and `--order 0`
 without `--sym` or `--probe`, the `dlx` node counts match those that
 `src/p04/endsearch` (another agent's MRV backtracker) reports in
-`results/P04/sweeps/endsearch_H3_count_71_160.txt`, with an offset of exactly
+`results/P04/sweeps/live/endsearch_H3_count_71_160.txt`, with an offset of exactly
 +1 (their count includes the root). Examples: n=80 gives 995,859 here and
-995,860 there; n=90 gives 17,517,618 and 17,517,619; every n = 80..84 matches
+995,860 there; n=90 gives 17,517,618 and 17,517,619; every n = 71..95 matches
 the same way. The two codes were written separately, so matching trees are a
 strong consistency check.
 
@@ -192,10 +192,84 @@ which is consistent with 1770.
 
 ## H = 3 results and timings
 
-This section is filled in from the sweeps below; the ledger lines are in
-`results/P04/ledger.jsonl` (solver `dlx.c/inc` and `dlx.c/dlx`).
+**Finite result (`VERIFIED_FINITE_RESULT` candidate, pending review): for
+`H = 3`, no cover of `[1,n]` exists for any `n <= 105`.**
 
-PERF_TABLE_PLACEHOLDER
+Each `n` below was settled by a complete exhaustive search, and each has a
+ledger line (`results/P04/ledger.jsonl`, solvers `dlx.c/inc` and `dlx.c/dlx`):
+
+* n = 1..100: production setting `--engine inc --sym --probe 99 --probe-len 2 --order 2`, one thread.
+* n = 101..105: the same setting, as 2 parallel parts (`--jobs 2 --split-depth 4`).
+* n = 1..95: again with the plain dancing-links engine (`--engine dlx`),
+  without symmetry breaking or pruning. This is the most transparent code
+  path. n = 100 was also run this way, with an earlier revision of `dlx.c`
+  whose `dlx` search path is unchanged: 330,536,873 nodes, 523 s.
+
+All searches ran on the shared 4-CPU box, with load average 5-7 from other
+agents. Seconds are wall time; on an idle core they are about 1.5-2x smaller
+(for example, `inc` at n=90 takes 4.3 s on a quieter machine and 11.6 s in the
+sweep).
+
+| n | `dlx` plain: nodes | s | `inc --sym --probe 99 --probe-len 2 --order 2`: nodes | s | endsearch nodes (their file) |
+|---|---|---|---|---|---|
+| 60 | 8,114 | 0.01 | 1,185 | 0.00 |  |
+| 65 | 20,034 | 0.04 | 3,131 | 0.01 |  |
+| 70 | 79,939 | 0.18 | 10,232 | 0.04 |  |
+| 75 | 268,817 | 0.55 | 36,365 | 0.23 | 268,818 |
+| 80 | 995,859 | 2.2 | 126,155 | 0.55 | 995,860 |
+| 85 | 3,562,739 | 8.0 | 491,091 | 1.6 | 3,562,740 |
+| 90 | 17,517,618 | 28.3 | 1,931,821 | 11.6 | 17,517,619 |
+| 91 | 21,262,768 | 42.3 | 2,682,937 | 13.0 | 21,262,769 |
+| 92 | 27,987,344 | 52.7 | 3,081,881 | 12.4 | 27,987,345 |
+| 93 | 40,646,489 | 74.5 | 4,869,477 | 22.0 | 40,646,490 |
+| 94 | 51,095,759 | 94.6 | 5,878,507 | 30.1 | 51,095,760 |
+| 95 | 67,449,241 | 125.4 | 8,725,476 | 50.5 | 67,449,242 |
+| 96 |  |  | 9,989,819 | 56.5 | 90,219,478 |
+| 97 |  |  | 13,853,867 | 80.7 |  |
+| 98 |  |  | 17,324,981 | 97.2 |  |
+| 99 |  |  | 25,948,777 | 126.3 |  |
+| 100 | 330,536,873 | 523.0 | 31,764,582 | 102.9 |  |
+| 101 |  |  | 49,387,463 | 198.8 (2 parts, wall) |  |
+| 102 |  |  | 61,972,708 | 161.8 (2 parts, wall) |  |
+| 103 |  |  | 87,608,560 | 233.0 (2 parts, wall) |  |
+| 104 |  |  | 102,785,744 | 270.5 (2 parts, wall) |  |
+
+The endsearch column is the node count reported by the other agent's
+backtracker (`results/P04/sweeps/live/endsearch_H3_count_71_160.txt`, runs
+without symmetry breaking). It equals the plain `dlx` count + 1 for every n
+from 71 to 95. So two separately written programs visit the identical MRV
+search tree.
+
+**Comparisons**
+
+* CP-SAT: the task context quotes about 27 s at n=80 on 4 threads. The ledger
+  has `cpsat_v1` at 87.6 s for n=79 (2 threads, with symmetry and lanes) and
+  44 s for n=76. Here plain `dlx` takes 2.2 s at n=80 and `inc` 0.55 s, each on
+  one thread.
+* Growth: nodes grow by about x1.25-1.32 per unit of n for every setting. The
+  production setting visits about 8x fewer nodes than plain `dlx` (2x from
+  `--sym`, 3.5-4.5x from `--probe`) and runs about 3-5x faster in wall time.
+* Rough budget: at this growth, n = 110 needs about 1.5 CPU-hours on this
+  (loaded) machine and n = 120 about 15-20 CPU-hours. Use `--jobs 4`.
+
+**Tried and not adopted** (each measured at n = 70..90; all are sound):
+
+* `--mod-branch` (also branching on modulus columns): 15x more nodes at n=80.
+* Failed-literal probing: try every available row, run the probe, and delete
+  rows that fail. It gives 15x fewer nodes at n=80..90 but costs 8x more time,
+  and the growth rate is unchanged.
+* "Naked pairs" on moduli: two incompatible points with the same two options
+  {m1, m2} reserve both moduli. It removed fewer than 1% of nodes.
+* Counting bound: uncovered points vs. the sum over available moduli of the
+  largest available class. It pruned 2 nodes at n=80.
+* Relaxing the middle points to "at most once" (exact cover only on
+  `[1,t] ∪ [n-t+1,n]`): with `t = n/3` there are 3x more nodes at n=80, and
+  with `t <= 22` the relaxation is satisfiable, so it proves nothing.
+* End-preferring branching (score = rows + λ·distance to the nearest end):
+  worse than pure MRV for every λ tried. Among the MRV tie-breaks, middle-outward
+  (`--order 2`) is best, at 0.8-0.9x the nodes of `--order 0`.
+* Excluding moduli 2 and 3 (sound by the lane induction): 1% fewer nodes. Not
+  used.
 
 ## Sweeps and the ledger
 

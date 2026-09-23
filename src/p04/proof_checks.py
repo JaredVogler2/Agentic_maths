@@ -499,3 +499,39 @@ if __name__ == "__main__" and sys.argv[1] == "thmB":
     print("vertex check (#vertices, min gap):", vertex_check_B(), flush=True)
     print("A(n)-B(n)>0 for n<=%s; worst (n,(A-B)/n) =" % sys.argv[2],
           check_theorem_B(int(sys.argv[2]), int(sys.argv[3])), flush=True)
+
+
+def mt_min_short(n: int, time_limit=60.0, cap=None):
+    """Among IRDCS satisfying the positional H=3 constraints (3a <= n, 3e >= 2n+3 for
+    every class), minimise the number of 2-hit classes (or, with cap, find one with <= cap)."""
+    cands = [c for c in candidates(n, 2) if 3 * c[0] <= n and 3 * c[2][-1] >= 2 * n + 3]
+    md = cp_model.CpModel()
+    y = [md.NewBoolVar("") for _ in cands]
+    cover = {x: [] for x in range(1, n + 1)}
+    bymod = {}
+    for i, (a, m, S) in enumerate(cands):
+        for x in S:
+            cover[x].append(i)
+        bymod.setdefault(m, []).append(i)
+    for x in range(1, n + 1):
+        md.AddExactlyOne([y[i] for i in cover[x]])
+    for m, idx in bymod.items():
+        md.AddAtMostOne([y[i] for i in idx])
+    short = sum(y[i] for i, c in enumerate(cands) if len(c[2]) == 2)
+    if cap is None:
+        md.Minimize(short)
+    else:
+        md.Add(short <= cap)
+    s, st = solve(md, time_limit)
+    sol = None
+    if st in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+        sol = [(a, m) for i, (a, m, S) in enumerate(cands) if s.Value(y[i])]
+        assert verify(n, sol, 2)
+    val = None if sol is None else sum(1 for a, m in sol if len(cls(a, m, n)) == 2)
+    return s.StatusName(st), val, sol
+
+
+if __name__ == "__main__" and sys.argv[1] == "mtmin":
+    for n in range(int(sys.argv[2]), int(sys.argv[3]) + 1):
+        st, val, sol = mt_min_short(n, float(sys.argv[4]))
+        print(f"n={n} {st} min_short={val} cover={sol}", flush=True)
