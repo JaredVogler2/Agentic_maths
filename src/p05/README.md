@@ -1,0 +1,184 @@
+# P05: exact congruence covers with minimum modulus >= 3
+
+**Question** (`research/P04_SOURCE_DOSSIER.md`, Q2; `prompts/P05_EXACT_CONGRUENCE_COVER_MIN_MODULUS.md`).
+A *cover of length n* is a finite set of congruences `x ≡ a_i (mod m_i)` with pairwise distinct
+moduli `m_i >= 2` such that every `x` in `{1..n}` satisfies exactly one congruence and every
+congruence is satisfied by at least two elements of `{1..n}`. Is there, for **every** `n >= 17`,
+a cover of length `n` whose minimum modulus is `>= 3`? The dossier records this as open on
+MathOverflow as of 2026-09-23. This package was built offline, so a web-enabled prior-art check is
+still required before anything is claimed publicly.
+
+**Normalization.** A class is `(a, m)` with `1 <= a <= m`. Inside `[1, n]` it is
+`S(a, m) = {a, a+m, ...} ∩ [1, n]`, so `a` is its least element.
+
+__RESULTS_SUMMARY__
+
+## Files
+
+| path | what it is |
+|---|---|
+| `src/p05/families.py` | families `P` (m >= 3), `N3` (3 ∤ m, so 2 is allowed), `M3` (3 \| m), `ANY`; `definition_check` (literal, O(n·k)) and `fast_check` (byte-array walk, O(n + k)) |
+| `src/p05/base_search.py` | CP-SAT exact-cover search; writes the ledger and the base certificates |
+| `src/p05/construct.py` | lane lemma, N3/M3 recursions, domain closure, `build_P(n)`, CLI |
+| `tests/p05/test_construct.py` | unittest suite (see [Tests](#tests)) |
+| `results/P05/ledger.jsonl` | append-only, one line per (family, n) search |
+| `results/P05/base/{P,N3,M3}/nNNNN.json` | base certificates `{"n", "family", "classes": [[a,m],...], "min_hits": 2, "note"}` |
+
+## Families
+
+* **P(n)**: a cover of length n whose moduli are all `>= 3`. This is the target.
+* **N3(n)**: a cover of length n with no modulus divisible by 3. Modulus 2 is allowed.
+* **M3(n)**: a cover of length n whose moduli are all divisible by 3. Every modulus is then
+  `>= 3`, so **every M3 cover is a P cover**.
+
+## Base search (`base_search.py`)
+
+For fixed `n` and family `F`, the model has one Boolean `y_(a,m)` for each class `(a, m)` with
+`1 <= a <= m`, `m` allowed in `F`, and `a + m <= n` (at least 2 hits). The constraints are:
+
+* for each `x` in `[1, n]`: `ExactlyOne(y_(a,m) : x ∈ S(a,m))`;
+* for each modulus `m`: `AtMostOne(y_(a,1..m))`.
+
+This is exactly the definition, so a SAT answer is a cover. An INFEASIBLE answer shows
+non-existence only as far as CP-SAT is trusted: it is a **single-solver side result** and is
+labelled so in the ledger.
+
+Before a certificate is written, it must be accepted by all of these:
+
+1. `families.definition_check`: loops over every x and every class, and checks the family predicate and normalization.
+2. `families.fast_check`.
+3. `verifiers/p04_verify.py CERT --min-hits 2`, run as a subprocess on the file.
+4. `p04_verify.verify(n, classes, min_hits=2, min_modulus=3 for P/M3, 2 for N3)`, called in-process.
+
+A certificate that fails any check is not written, and its ledger status is `REJECTED`. None was.
+
+Each ledger line records: `n`, `family`, `status` (SAT / INFEASIBLE / UNKNOWN / REJECTED), `seconds`,
+`solver_version` (ortools 9.15.6755), `workers`, `time_limit`, `random_seed`, `git_commit`,
+`src_p05_dirty`, `code_sha256` (of `base_search.py`), `utc`, the exact `command`, `hint` (the
+seed file, if a solution hint was used), `num_candidates`, and, for SAT, `cert`, `cert_sha256`
+and `num_classes`.
+
+```sh
+python3 -m src.p05.base_search --family P  --range 11 330 --time-limit 120 --workers 2
+python3 -m src.p05.base_search --family N3 --range 11 100 --time-limit 120 --workers 2 --hint-json SCRATCH/B3_11_80.json
+python3 -m src.p05.base_search --family M3 --range 17 340 --time-limit 120 --workers 2 --hint-json SCRATCH/V_17_200.json
+```
+
+`--hint-json` loads the orchestrator's preliminary scratch solutions
+(`{"n": [status, [[a,m],...]]}`). A hint is used only if it passes `definition_check`, and it
+is passed to CP-SAT only as a *solution hint*. Every certificate is still found by CP-SAT in this
+package and goes through the four checks above. The ledger `hint` field shows which n used a
+hint. Other options: `--n N ...`, `--seed`, `--skip-existing`, `--ledger`, `--base-dir`.
+
+## Construction (`construct.py`) — PROOF_DRAFT
+
+**Lanes.** For `q >= 2` and `r ∈ {1..q}`, let `Λ_r = {x ∈ [1,n] : x ≡ r (mod q)} = {r + q(t-1) : t = 1..ℓ_r}`,
+where `ℓ_r = floor((n-r)/q) + 1`. Then `ℓ_1 >= ℓ_2 >= ... >= ℓ_q`.
+
+**Lane lemma.** Let `C` be a cover of length `ℓ_r`. Then
+`lift_{q,r}(C) = {(r + q(c-1), q·d) : (c,d) ∈ C}` partitions `Λ_r` exactly, class by class, with
+the same hit counts. Normalization is preserved: `1 <= r + q(c-1) <= qd`. The single class
+`(r, q)` covers `Λ_r` with `ℓ_r` hits.
+
+*Proof.* Let `A = r + q(c-1)`. If `t ∈ [1, ℓ_r]` and `t ≡ c (mod d)`, then
+`x = r + q(t-1)` lies in `[1, n]` and `x - A = q(t-c) ≡ 0 (mod qd)`. Conversely, suppose
+`x ∈ [1,n]` and `x ≡ A (mod qd)`. Then `x ≡ r (mod q)`, so `x = r + q(t-1)` with
+`1 <= t <= ℓ_r`, and `q(t-c) ≡ 0 (mod qd)` gives `t ≡ c (mod d)`. The map `t ↦ r + q(t-1)` is a
+bijection from `[1, ℓ_r]` onto `Λ_r`, so the partition of `[1, ℓ_r]` given by `C` becomes a
+partition of `Λ_r` with the same class sizes. Finally, `c <= d` and `r <= q` give `A <= qd`. ∎
+
+**Recursions.** They separate moduli by 3-adic valuation, so moduli never collide.
+
+* `N3(a) = {(r_s, 2)} ∪ lift_{2,r}(N3(ℓ_r))` with `{r_s, r} = {1, 2}`. This needs `ℓ_{r_s} >= 2`
+  and `ℓ_r ∈ dom(N3)`. The moduli are 2 and `2d` for d in `N3(ℓ_r)`. Since `d >= 2`, `2d >= 4`,
+  and `3 ∤ 2d`, so the moduli are distinct and none is a multiple of 3.
+* `M3(n) = {(r_s, 3)} ∪ lift_{3,r_i}(N3(ℓ_{r_i})) ∪ lift_{3,r_v}(M3(ℓ_{r_v}))` with
+  `{r_s, r_i, r_v} = {1,2,3}`. This needs `ℓ_{r_s} >= 2`, `ℓ_{r_i} ∈ dom(N3)` and
+  `ℓ_{r_v} ∈ dom(M3)`. The moduli fall into three groups:
+  * `3`, with `v3 = 1`;
+  * `3d` for d in the N3 cover: `v3 = 1` and the value is `>= 6`;
+  * `3d'` for d' in the M3 cover: `v3 >= 2`.
+
+  The groups are pairwise disjoint and every modulus is divisible by 3.
+
+The lanes of `[1,a]` mod 2 (or of `[1,n]` mod 3) partition the interval, so by the lane lemma
+each recursion yields a cover with at least 2 hits per class.
+
+**Deterministic rule** (fixed in code as `N3_ORDER`, `M3_ORDER`):
+
+* `prefer="base"` (the default). If a base certificate exists for `(family, n)`, use it.
+  Otherwise use the *first* admissible lane assignment in this order:
+  * N3: `(r, r_s) = (2,1), (1,2)`. The recursion goes into the shorter lane 2 first.
+  * M3: `(r_v, r_i, r_s) = (1,2,3), (1,3,2), (2,1,3), (2,3,1), (3,1,2), (3,2,1)`. In words: M3 on the
+    longest lane, N3 on the middle lane, and the single class `(r_s, 3)` on the shortest lane.
+* `prefer="recursion"` uses the same order, but falls back to a base certificate only when no
+  assignment is admissible. This shows which base certificates the proof actually needs.
+* `build_P(n)` returns `M3(n)` if `n ∈ dom(M3)`. Otherwise it returns the direct P base
+  certificate. If neither exists it raises `NotInDomain`.
+
+**Domain closure for all n (the induction).** `infinite_thresholds()` computes two numbers:
+
+* `L`, the least `L` with `[L, 2L] ⊆ dom(N3)`. For `a >= 2L+1`, both lanes mod 2 have length
+  `>= floor(a/2) >= L` and `< a`. By strong induction, `dom(N3) ⊇ [L, ∞)`.
+* `K`, the least `K >= L` with `[K, 3K-1] ⊆ dom(M3)`. For `n >= 3K`, every lane mod 3 has length
+  `>= floor(n/3) >= K >= L` and `< n`, so M3 on one lane, N3 on a second and the single class on
+  the third is admissible. By strong induction, `dom(M3) ⊇ [K, ∞)`.
+
+The P question for `n >= K` then follows from `M3 ⊂ P`. The remaining finite range `[17, K-1]` is
+checked value by value against `dom(M3)` and the direct P certificates.
+
+```sh
+python3 -m src.p05.construct --n 1000                      # certificate JSON (note: derivation + fast_check)
+python3 -m src.p05.construct --n 500 --family N3
+python3 -m src.p05.construct --range 17 100000 --check     # build + fast_check every n
+python3 -m src.p05.construct --range 17 3000 --check --definition   # O(n·k) literal check instead
+python3 -m src.p05.construct --domain --bound 3000         # coverage, closure, thresholds, gaps
+python3 -m src.p05.construct --domain --prefer recursion   # minimal base set actually used
+```
+
+__RESULTS_TABLE__
+
+## Tests
+
+```sh
+python3 tests/p05/test_construct.py
+```
+
+The checks in the suite are independent of `families.py`. They use their own brute-force
+definition check, which loops over every `x` and evaluates `(x - a) % m == 0` for every class,
+plus `verifiers/p04_verify.py`. The suite covers:
+
+* **Lane lemma:**
+  * lane lengths and points against brute force;
+  * 3000 random single classes, checked pointwise;
+  * 1500 random exact partitions (random residue splitting) lifted into random lanes;
+  * 400 random full lane decompositions of `[1, n]`;
+  * lifts of 60 real base certificates.
+* **Base certificates:** every certificate in `results/P05/base`, checked with brute force and
+  `p04_verify.verify`.
+* **Recursions:**
+  * `build_P(n)` for **every** `n ∈ [17, 3000]`, brute-force checked, with the M3 family asserted
+    where `n ∈ dom(M3)`;
+  * the recursion-first rule on a stride-7 sample plus boundary values;
+  * N3/M3 for `a, n < 1200`;
+  * boundary `n`: 108, 109, 326, 327, 328, `3^k ± 1` and `3^k` for `k = 3..10`, and `2^k ± 1` and
+    `2^k` for `k = 5..16`, under both rules;
+  * `n = 10^5`, 99991 and `2·3^10 + 1`, brute-force checked.
+* **Domain:** thresholds `L` and `K` exist, there is no P gap in `[17, 5000]`, and
+  `10^5, 10^6, 10^9 ∈ dom(M3)`.
+* **Checkers:** mutated covers are rejected by `fast_check` and `definition_check` exactly when
+  brute force rejects them.
+* **base_search end to end** on n = 11, 12, 16, 17 (P) and 33, 34 (N3), using a temporary ledger.
+
+__TEST_RUNTIME__
+
+## Status labels
+
+* Base certificates: `VERIFIED_FINITE_RESULT`. Each one is a verified cover, accepted by four
+  checkers, two of them independent of this package: the Python and C verifiers in `verifiers/`.
+* INFEASIBLE entries: single-solver side results from CP-SAT, not independently reproduced.
+* The lane lemma, the recursions and the threshold induction: `PROOF_DRAFT`. The argument is
+  short and conventional, but it has not had independent mathematical review.
+* The "every n >= 17" statement is `PROOF_DRAFT` plus `VERIFIED_FINITE_RESULT` (the base
+  certificates). It must not be called `SOLVED` until it has had independent review **and** a
+  current prior-art check. This session had no web access.
