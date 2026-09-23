@@ -96,3 +96,85 @@ if __name__ == "__main__":
             short = [(a, m, cls(a, m, n)) for a, m in sol if len(cls(a, m, n)) == 2]
             print(n, v, st, f"{time.time()-t:.1f}s", "short:", short, flush=True)
             print("   cover:", sorted(sol, key=lambda c: c[1]), flush=True)
+
+
+def exact_cover_maxmod(n: int, M: int, time_limit=240.0, H: int = 1, extra=None):
+    """Is there an exact cover of [1,n] by classes (a,m), 1<=a<=m<=M, distinct m>=2,
+    each with >= H points in [1,n]?  (Conjecture L(M) <= 2M in P04_PROOF_ATTEMPT.md.)"""
+    md, y, cands = build(n, H, extra=extra, moduli=range(2, M + 1))
+    s, st = solve(md, time_limit)
+    sol = None
+    if st in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+        sol = [(a, m) for i, (a, m, S) in enumerate(cands) if s.Value(y[i])]
+        assert verify(n, sol, H)
+    return s.StatusName(st), sol, s.WallTime()
+
+
+if __name__ == "__main__" and sys.argv[1] == "qprime":
+    # n = 2M+1, moduli <= M
+    for M in range(int(sys.argv[2]), int(sys.argv[3]) + 1):
+        n = 2 * M + 1
+        st, sol, wt = exact_cover_maxmod(n, M, float(sys.argv[4]) if len(sys.argv) > 4 else 240)
+        print(f"M={M} n={n} {st} {wt:.1f}s {sol}", flush=True)
+
+
+def two_sided(n: int, Q1: int, Q2: int, H: int = 3, time_limit=120.0):
+    """Relaxation: classes with >= H hits, distinct moduli, pairwise disjoint on [1,n];
+    exact cover required only on [1,Q1] and [n-Q2+1, n]."""
+    cands = candidates(n, H)
+    md = cp_model.CpModel()
+    y = [md.NewBoolVar("") for _ in cands]
+    cover = {x: [] for x in range(1, n + 1)}
+    bymod = {}
+    for i, (a, m, S) in enumerate(cands):
+        for x in S:
+            cover[x].append(i)
+        bymod.setdefault(m, []).append(i)
+    for x in range(1, n + 1):
+        lits = [y[i] for i in cover[x]]
+        if x <= Q1 or x > n - Q2:
+            md.AddExactlyOne(lits)
+        else:
+            md.AddAtMostOne(lits)
+    for m, idx in bymod.items():
+        md.AddAtMostOne([y[i] for i in idx])
+    s, st = solve(md, time_limit)
+    return s.StatusName(st)
+
+
+if __name__ == "__main__" and sys.argv[1] == "twosided":
+    # minimal symmetric Q with two_sided(n, Q, Q) infeasible
+    for n in range(int(sys.argv[2]), int(sys.argv[3]) + 1):
+        lo, hi = 0, n // 2 + 1   # two_sided(n, hi, hi) = full problem (infeasible, known for n<=81)
+        res = {}
+        while hi - lo > 1:
+            mid = (lo + hi) // 2
+            st = two_sided(n, mid, mid)
+            res[mid] = st
+            if st == "INFEASIBLE":
+                hi = mid
+            elif st in ("OPTIMAL", "FEASIBLE"):
+                lo = mid
+            else:
+                print(n, "UNKNOWN at", mid, flush=True); break
+        print(f"n={n} Qmin={hi} ({hi/n:.3f} n)  probes={res}", flush=True)
+
+
+def h3_minmod(n: int, mmin: int, time_limit=120.0, H: int = 3):
+    """H-cover of [1,n] using only moduli >= mmin."""
+    md, y, cands = build(n, H, moduli=range(max(2, mmin), n + 1))
+    s, st = solve(md, time_limit)
+    sol = None
+    if st in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+        sol = [(a, m) for i, (a, m, S) in enumerate(cands) if s.Value(y[i])]
+        assert verify(n, sol, H)
+    return s.StatusName(st), sol, s.WallTime()
+
+
+if __name__ == "__main__" and sys.argv[1] == "minmod":
+    # all moduli > n/c  (i.e. every class has at most c-1 hits)
+    c = float(sys.argv[2])
+    for n in range(int(sys.argv[3]), int(sys.argv[4]) + 1):
+        mmin = int(n / c) + 1
+        st, sol, wt = h3_minmod(n, mmin, float(sys.argv[5]) if len(sys.argv) > 5 else 60)
+        print(f"c={c} n={n} mmin={mmin} {st} {wt:.2f}s {sol}", flush=True)

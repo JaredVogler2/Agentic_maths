@@ -31,6 +31,9 @@
  *               k = 0..K-1 together explore exactly the full tree, so n is UNSAT
  *               iff every part reports UNSAT (a part's UNSAT alone proves nothing).
  *   -d D        split depth for -p
+ *   -t T -L L   allow at most T classes with fewer than L hits (e.g. -H 2 -t 2 -L 3:
+ *               ordinary IRDCS with at most two 2-hit classes; -t 0 -L 3 with -H 2
+ *               is equivalent to -H 3)
  *
  * Output: one line "n=<n> H=<h> status=<SAT|UNSAT|UNKNOWN> count=<c> nodes=<k> secs=<t>"
  * followed, for SAT, by a certificate line: CERT {"n":..,"classes":[[a,m],..]}
@@ -51,6 +54,8 @@ typedef struct { uint64_t w[W]; } bs_t;
 static int n, H = 3, opt_sym = 0, opt_x = 0, opt_count = 0;
 static unsigned long long node_limit = 0, nodes = 0, found = 0;
 static int aborted = 0;
+static int cap_T = -1, cap_L = 0, nshort = 0; /* -t T -L L: at most T classes with fewer than L hits */
+static int cls_short[MAXN * MAXN / 2];
 static int split_depth = 0, split_k = 0, split_K = 1; /* -p k/K: at depth split_depth keep only subtrees with id % K == k */
 static unsigned long long split_counter = 0;
 
@@ -78,6 +83,7 @@ static inline void bs_set(bs_t *a, int x) { a->w[x >> 6] |= 1ULL << (x & 63); }
 static int popc(const bs_t *a) { int c = 0; for (int i = 0; i < W; i++) c += __builtin_popcountll(a->w[i]); return c; }
 
 static inline int usable(int k, const bs_t *covered, const bs_t *used) {
+    if (cap_T >= 0 && cls_short[k] && nshort >= cap_T) return 0;
     return !bs_get(used, cls_m[k]) && bs_disjoint(&cls_bs[k], covered);
 }
 
@@ -113,7 +119,9 @@ static void search(const bs_t *covered, bs_t *used, int ncovered, int depth) {
         bs_or(&cov2, &cls_bs[k]);
         bs_set(used, cls_m[k]);
         chosen[nchosen++] = k;
+        nshort += cls_short[k];
         search(&cov2, used, ncovered + popc(&cls_bs[k]), depth + 1);
+        nshort -= cls_short[k];
         nchosen--;
         used->w[cls_m[k] >> 6] &= ~(1ULL << (cls_m[k] & 63));
         if (aborted) return;
@@ -133,6 +141,8 @@ static void root(void) {
         bs_t c1 = covered; bs_or(&c1, &cls_bs[k1]);
         bs_t u1 = used; bs_set(&u1, cls_m[k1]);
         chosen[0] = k1; nchosen = 1;
+        if (cap_T >= 0 && cls_short[k1] && cap_T < 1) continue;
+        nshort = cls_short[k1];
         if (bs_get(&cls_bs[k1], n)) {            /* same class covers 1 and n */
             search(&c1, &u1, popc(&cls_bs[k1]), 1);
         } else {
@@ -143,7 +153,9 @@ static void root(void) {
                 bs_t c2 = c1; bs_or(&c2, &cls_bs[kn]);
                 bs_t u2 = u1; bs_set(&u2, cls_m[kn]);
                 chosen[1] = kn; nchosen = 2;
+                nshort += cls_short[kn];
                 search(&c2, &u2, popc(&c2), 2);
+                nshort -= cls_short[kn];
                 if (aborted || found) return;
             }
         }
@@ -161,6 +173,8 @@ int main(int argc, char **argv) {
         else if (!strcmp(argv[i], "-N")) node_limit = strtoull(argv[++i], 0, 10);
         else if (!strcmp(argv[i], "-p")) { if (sscanf(argv[++i], "%d/%d", &split_k, &split_K) != 2 || split_K < 1 || split_k < 0 || split_k >= split_K) { fprintf(stderr, "bad -p\n"); return 2; } }
         else if (!strcmp(argv[i], "-d")) split_depth = atoi(argv[++i]);
+        else if (!strcmp(argv[i], "-t")) cap_T = atoi(argv[++i]);
+        else if (!strcmp(argv[i], "-L")) cap_L = atoi(argv[++i]);
         else if (!lo) lo = atoi(argv[i]);
         else hi = atoi(argv[i]);
     }
@@ -174,6 +188,7 @@ int main(int argc, char **argv) {
             for (int a = 1; a <= m; a++) {
                 if (a + (long)(H - 1) * m > n) continue;
                 cls_a[ncls] = a; cls_m[ncls] = m;
+                cls_short[ncls] = ((n - a) / m + 1) < cap_L;
                 memset(&cls_bs[ncls], 0, sizeof(bs_t));
                 for (int x = a; x <= n; x += m) bs_set(&cls_bs[ncls], x);
                 ncls++;
@@ -183,13 +198,13 @@ int main(int argc, char **argv) {
         /* order: larger moduli first tends to fail faster at the ends */
         for (int k = ncls - 1; k >= 0; k--)
             for (int x = cls_a[k]; x <= n; x += cls_m[k]) pt_cls[x][pt_ncls[x]++] = k;
-        nodes = found = 0; aborted = 0; nchosen = 0; split_counter = 0;
+        nodes = found = 0; aborted = 0; nchosen = 0; split_counter = 0; nshort = 0;
         clock_t t0 = clock();
         root();
         double secs = (double)(clock() - t0) / CLOCKS_PER_SEC;
         const char *st = aborted ? "UNKNOWN" : (found ? "SAT" : "UNSAT");
         if (opt_count && !aborted) st = found ? "SAT" : "UNSAT";
-        printf("n=%d H=%d status=%s count=%llu nodes=%llu secs=%.3f sym=%d x=%d part=%d/%d depth=%d\n", n, H, st, found, nodes, secs, opt_sym, opt_x, split_k, split_K, split_depth);
+        printf("n=%d H=%d status=%s count=%llu nodes=%llu secs=%.3f sym=%d x=%d part=%d/%d depth=%d cap=%d/%d\n", n, H, st, found, nodes, secs, opt_sym, opt_x, split_k, split_K, split_depth, cap_T, cap_L);
         if (found) {
             printf("CERT {\"n\": %d, \"classes\": [", n);
             for (int i = 0; i < best_n; i++) printf("%s[%d, %d]", i ? ", " : "", cls_a[best_cert[i]], cls_m[best_cert[i]]);

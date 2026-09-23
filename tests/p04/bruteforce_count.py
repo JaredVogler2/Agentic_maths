@@ -241,8 +241,17 @@ def main(argv):
                           "finished": finished, "nodes": nodes,
                           "seconds": round(dt, 3), "examples": ex}))
         if args.ledger:
-            run_table(args.H, args.n, args.n, args.method, None, args.per_n_limit,
-                      True, verbose=False)
+            status = ("SAT" if cnt > 0 else "UNSAT") if finished else \
+                     ("SAT" if cnt > 0 else "UNKNOWN")
+            append_ledger({
+                "n": args.n, "min_hits": args.H, "solver": "bruteforce_count.py",
+                "status": status, "seconds": round(dt, 3), "threads": 1,
+                "params": {"method": args.method, "exhaustive": True,
+                           "per_n_time_limit": args.per_n_limit},
+                "note": (f"exhaustive count of covers = {cnt}" if finished else
+                         f"TIMEOUT after {nodes} nodes; covers found so far = {cnt}")
+                        + "; independent plain backtracking (tests/p04/bruteforce_count.py)",
+            })
         return 0
 
     if args.range is not None:

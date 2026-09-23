@@ -170,7 +170,7 @@ algorithm. The independent check is CP-SAT enumeration (see above).
 | 2 | 11 | 2 |
 | 2 | 12..16 | 0 |
 | 2 | 17..28 | 4, 6, 18, 14, 26, 84, 88, 46, 176, 380, 812, 844 |
-| 2 | 29..32 | 1770, 2164, 5554, 9244 (CP-SAT enumeration only; the brute force takes about 8 min for n=29) |
+| 2 | 29..32 | 1770, 2164, 5554, 9244 (CP-SAT enumeration only; the brute force stopped at its 590 s limit for n=29 after finding 1752 covers, a consistent lower bound) |
 | 3 | 3..61 | **0** (exhaustive brute force, 213 s for n=61) |
 | 3 | 3..50 | 0 (CP-SAT enumeration, independent) |
 
