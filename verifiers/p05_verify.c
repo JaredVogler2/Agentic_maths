@@ -739,6 +739,16 @@ static int read_all(FILE *f, unsigned char **buf, size_t *len)
     return 0;
 }
 
+static void release(Parser *P, Work *W, FILE *f)
+{
+    free(P->arena);
+    free(P->keys);
+    free(P->cls);
+    free(W->once);
+    free(W->twice);
+    if (f && f != stdin) fclose(f);
+}
+
 static int verify_one(Parser *P, const Opts *o, Work *W, const unsigned char *s, size_t len, Reasons *R)
 {
     R->count = 0;
@@ -797,7 +807,7 @@ int main(int argc, char **argv)
         unsigned char *buf;
         size_t len, j;
         int cat;
-        if (read_all(f, &buf, &len)) { printf("CANNOT_VERIFY: read error\n"); return 2; }
+        if (read_all(f, &buf, &len)) { printf("CANNOT_VERIFY: read error\n"); release(&P, &W, f); return 2; }
         cat = verify_one(&P, &o, &W, buf, len, &R);
         if (cat == CAT_ACCEPT) {
             printf("ACCEPT n=%" PRId64 " r=%zu min_hits=%" PRId64 " min_modulus=%" PRId64 " mode=c\n",
@@ -810,6 +820,8 @@ int main(int argc, char **argv)
         } else {
             printf("%s: %s\n", CAT_NAME[cat], R.stored ? R.item[0] : "");
         }
+        free(buf);
+        release(&P, &W, f);
         return exit_of(cat);
     } else {
         char *line = NULL;
@@ -842,6 +854,7 @@ int main(int argc, char **argv)
                "min_hits=%" PRId64 " min_modulus=%" PRId64 " mode=c\n",
                total, cnt[0], cnt[1], cnt[2], cnt[3], o.min_hits, o.min_modulus);
         free(line);
+        release(&P, &W, f);
         return worst;
     }
 }
