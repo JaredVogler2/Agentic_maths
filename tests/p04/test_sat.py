@@ -270,6 +270,65 @@ class TestProofs(unittest.TestCase):
         self.assertEqual(S.check_drat(f, p)["result"], "NOT VERIFIED")
 
 
+class TestCubes(unittest.TestCase):
+    def test_cube_tree_partitions_solutions(self):
+        # every cover contains exactly one leaf cube and no dead cube
+        for n in (17, 19, 22):
+            inst = S.build_cnf(n, 2)
+            _, sols = S.count_solutions(n, 2)
+            var = {(a, m): i + 1 for i, (a, m, _) in enumerate(inst.classes)}
+            for depth in (1, 2, 3, 5):
+                leaves, dead, internal = S.cube_tree(inst, depth)
+                self.assertEqual(internal[-1], [])  # root last (post-order)
+                for sol in sols:
+                    vs = {var[c] for c in sol}
+                    self.assertEqual(sum(1 for c in leaves if set(c) <= vs), 1, (n, depth, sol))
+                    self.assertFalse(any(set(c) <= vs for c in dead))
+
+    def test_cnc_agrees_with_plain(self):
+        for n in range(3, 31):
+            for d in (1, 3):
+                r = S.solve_instance(n, 2, cnc_depth=d)
+                self.assertEqual(r["status"], "UNSAT" if n in H2_UNSAT else "SAT", (n, d))
+                if r["status"] == "SAT":
+                    self.assertTrue(r["verified"])
+        for n in range(5, 51, 5):
+            self.assertEqual(S.solve_instance(n, 3, cnc_depth=3)["status"], "UNSAT", n)
+
+    def test_cnc_proofs_verify(self):
+        with tempfile.TemporaryDirectory() as d:
+            for n, sym in ((12, 0), (16, 8), (48, 0), (60, 30)):
+                H = 2 if n < 20 else 3
+                r = S.solve_instance(n, H, sym_depth=sym, cnc_depth=3, check_proof=True, proof_dir=Path(d))
+                self.assertEqual(r["status"], "UNSAT")
+                self.assertEqual(r["proof_check"]["result"], "VERIFIED", (n, r["proof_check"]))
+                self.assertGreater(r["proof"]["inserted_lemmas"], 0)
+            # a proof with the stitched lemmas removed must not verify
+            r = S.solve_instance(48, 3, cnc_depth=3, proof=True, proof_dir=Path(d))
+            leaves, dead, internal = S.cube_tree(S.build_cnf(48, 3), 3)
+            tail = sum(len(S._binary_drat_add([-v for v in c])) for c in dead + internal)
+            data = Path(r["proof"]["path"]).read_bytes()
+            bad = Path(d) / "no_tail.drat"
+            bad.write_bytes(data[: len(data) - tail])  # drop the dead-cube and inner-node lemmas
+            self.assertEqual(S.check_drat(r["cnf"]["path"], bad)["result"], "NOT VERIFIED")
+            good = Path(d) / "tail_only.drat"
+            good.write_bytes(data)
+            self.assertEqual(S.check_drat(r["cnf"]["path"], good)["result"], "VERIFIED")
+        with self.assertRaises(ValueError):
+            S.solve_instance(30, 3, solver="glucose4", cnc_depth=2, proof=True)
+        with self.assertRaises(ValueError):
+            S.solve_instance(30, 3, eo="seqcounter", cnc_depth=2)
+
+    def test_point1_cubes(self):
+        r = S.solve_cubes(40, 3, jobs=1, check_proof=True, proof_dir=None, keep_proof=False)
+        self.assertEqual(r["status"], "UNSAT")
+        self.assertEqual(r["num_cubes"], len(r["cubes"]))
+        self.assertEqual(r["proof_check"]["result"], "VERIFIED")
+        r = S.solve_cubes(17, 2, jobs=1)
+        self.assertEqual(r["status"], "SAT")
+        self.assertTrue(r["verified"])
+
+
 class TestCLI(unittest.TestCase):
     def test_cli_solve_and_ledger(self):
         with tempfile.TemporaryDirectory() as d:
