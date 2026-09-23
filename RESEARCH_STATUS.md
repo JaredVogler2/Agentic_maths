@@ -20,8 +20,9 @@ here.
 ## Exact current objective
 There are three objectives, in order:
 1. Done at about 23:12 UTC: the unconditional endsearch run at n = 100 (and the confirmation at n = 102) raised the
-   range backed by two independent code bases from n <= 99 to n <= 102.
-2. Keep the endsearch confirmation (n = 103..114) and the "IRDCS with <= 1 two-hit class" scan (n >= 70) running.
+   range backed by two independent code bases from n <= 99 to n <= 102; the confirmation at n = 103 (about
+   23:32 UTC) raised it to n <= 103.
+2. Keep the endsearch confirmation (n = 104..114) and the "IRDCS with <= 1 two-hit class" scan (n >= 70) running.
 3. Hand over a verification package: a web-enabled novelty and openness check, an external DRAT re-check, and a
    human or Lean review of Theorems B6 and C.
 
@@ -59,11 +60,11 @@ Details are in `results/P04/README.md` and `research/P04_*.md`.
 
 ## Strongest result
 **Finite (exhaustive).** No H = 3 cover exists:
-* for every n <= 102, from at least 2 independent code bases (label VERIFIED_FINITE_RESULT). Both lines are
-  unconditional only for n <= 95 and n = 100. For n = 96..99, 101 and 102 the second (`dlx.c`) line uses reviewed
-  reflection breaking and probe pruning; the endsearch line is unconditional for every n <= 102;
+* for every n <= 103, from at least 2 independent code bases (label VERIFIED_FINITE_RESULT). Both lines are
+  unconditional only for n <= 95 and n = 100. For n = 96..99 and 101..103 the second (`dlx.c`) line uses reviewed
+  reflection breaking and probe pruning; the endsearch line is unconditional for every n <= 103;
 * for every n <= 84, from at least 3, with DRAT/DRUP-checked SAT proofs (unconditional for n <= 80);
-* for n = 103..114, from `dlx.c` only (label EXPERIMENTAL_SIGNAL), using only its fast mode with reflection breaking
+* for n = 104..114, from `dlx.c` only (label EXPERIMENTAL_SIGNAL), using only its fast mode with reflection breaking
   and probe pruning.
 
 The DLX frontier was stopped after n = 114. No accepted UNSAT line exists for n > 114.
@@ -103,7 +104,7 @@ applied to `research/P04_PROOF_ATTEMPT.md` in commit `4ef1deb` (Lemma 1.1 now re
 "no Farkas certificate" to that LP relaxation).
 
 **Remaining trust gaps:**
-* n = 103..114 rest on a single code base (`dlx.c` fast mode);
+* n = 104..114 rest on a single code base (`dlx.c` fast mode);
 * the SAT proofs were checked only by the repository's own checker (`drat-trim` was not run);
 * CP-SAT, DLX and endsearch UNSAT results have no checkable certificates;
 * endsearch and the plain dlx engine visit the identical MRV tree (in the ledger their node counts differ by exactly
@@ -121,15 +122,15 @@ applied to `research/P04_PROOF_ATTEMPT.md` in commit `4ef1deb` (Lemma 1.1 now re
   added at about 23:00–23:13 UTC). These are wall times on a shared, oversubscribed 4-CPU VM, so the figure
   overstates CPU time for loaded runs; for example, DLX n = 114 alone accounts for 4.7 hours;
 * the two-hit-class scans took 3.7 hours (sum of every `secs=` field in their logs);
-* runs still in progress account for about 1.5 hours (the t <= 1 scan at n = 70, endsearch at n = 103);
+* runs still in progress account for about 1.5 hours (the t <= 1 scan at n = 70, endsearch at n = 104);
 * agent-reported proof, review and construction work was about 2.5 hours, plus about 1–3 hours that was not
   reported.
 
 This covers about 6 hours of wall-clock time.
 
 ## Next three experiments
-1. **endsearch confirmation.** n = 100 is done (641 s wall on 3 parts; two-code-base range now n <= 102). Let the
-   running `run_frontier.py 101 112` confirmation continue from n = 103; each n costs about 1.3–1.5× the previous
+1. **endsearch confirmation.** n = 100 is done (641 s wall on 3 parts; two-code-base range now n <= 103 after n = 103). Let the
+   running `run_frontier.py 101 112` confirmation continue from n = 104; each n costs about 1.3–1.5× the previous
    one.
 2. **t <= 1 scan.** Let it continue from n = 70 (about 1.5–1.7× per n), and spot-check n = 55..60 with a second code
    base (CP-SAT or SAT with a cardinality constraint on 2-hit classes). A t <= 1 cover would be the most informative
