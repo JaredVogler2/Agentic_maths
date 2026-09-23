@@ -332,6 +332,10 @@ class TestBaseSearchSmall(unittest.TestCase):
             self.assertEqual([r["status"] for r in rows], ["INFEASIBLE", "SAT"])
             lines = [json.loads(x) for x in ledger.read_text().splitlines()]
             self.assertEqual(len(lines), 6)
+            st, cl, _, info = B.solve_lanesplit_M3(130, time_limit=40, workers=1, stage1_limit=2,
+                                                   stage2_limit=10)
+            self.assertEqual(st, "SAT", info)
+            self.assertIsNone(brute_check(130, cl, divisible_by_3=True))
             for f in ("P/n0011.json", "P/n0017.json", "N3/n0034.json"):
                 cert = json.loads((bdir / f).read_text())
                 fam = cert["family"]

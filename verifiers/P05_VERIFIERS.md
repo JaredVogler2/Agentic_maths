@@ -100,8 +100,9 @@ Measured speed on the shared 4-CPU Xeon at 2.8 GHz:
 |---|---|
 | C, one certificate with `n = 10^8` | 0.2 s |
 | C, 10^5 certificates (n ≤ 56) in one `--stream` process | 0.35 s |
-| Python `--fast`, `n = 10^7` | about 1 s |
-| Python definition-only, `n = 10^5` and r = 20 | about 1 s |
+| Python `--fast`, `n = 10^7` | 0.1 s |
+| Python `--fast`, `n = 10^8` | 0.6 s (100 MB byte array) |
+| Python definition-only, `n = 10^5` and r = 20 | 0.15 s |
 
 ## Tests: `tests/p05/test_verifiers.py`
 
@@ -133,7 +134,8 @@ temporary directory. It then checks the following.
       deep.
   * 2 positives outside P05: a cover with `m = 2`, and the trivial class
     `[0, 1]`.
-  * 22 negatives: overlap only, gap only, duplicate modulus only, `n ± 1`,
+  * 23 negatives: overlap only, gap only, a gap at `x = 1` only (with H = 1)
+    or at `x = n` only, duplicate modulus only, `n ± 1`,
     `m ∈ {1, 0, <0, -2^63, -2^70}`, an empty class list, `n ≤ 0`, one-hit and
     zero-hit classes, `m = 2^70`, multiple violations at once.
   * 4 `CANNOT_VERIFY` cases.
@@ -199,11 +201,34 @@ temporary directory. It then checks the following.
 ### Results (commit e040691 + this change; Python 3.11.15, gcc 13.3.0, clang 18.1.3, ortools 9.15.6755)
 
 * `python3 tests/p05/test_verifiers.py`: all 23 tests pass, about 26 s (seed 20260923).
-* `--slow` and `--big` also pass.
+* `--slow --big` also passes, in 62 s.
 * **Disagreements found: none** between C, Python, Python `--fast`,
   `reference()` and `p04_verify.verify`, on any corpus file, mutant, random
   input or fuzz line, apart from the one documented difference above.
-* Bug injection: see the table below.
+* Bug injection: each of 18 deliberately broken copies (12 of the C
+  verifier, 6 of the Python one) was run through the suite with
+  `P05_VERIFY_C` or `P05_VERIFY_PY`, and every one was caught (the number of
+  failing tests is in brackets):
+  * C:
+    * hits `<` weakened (7);
+    * no duplicate-modulus check (5);
+    * wrong least member for residue 0 (12);
+    * overlaps ignored (6);
+    * `x = 1` never reported uncovered (2, after adding `neg_gap_only_at_1.json`);
+    * `m >= M - 1` accepted (6);
+    * sign of negative residues dropped (9);
+    * floats accepted as integers (3);
+    * duplicate JSON keys accepted (4);
+    * `x = n` never reported uncovered (5);
+    * no UTF-8 validation (4);
+    * huge moduli treated as fine (4).
+  * Python:
+    * hits `<` weakened (7);
+    * wrong least member in `--fast` (3);
+    * duplicate moduli only caught when used three times (4);
+    * double coverage allowed (3);
+    * `true` accepted as an integer (3);
+    * `--fast` saturating counter broken (6).
 
 ### Cover counts, H = 2 (sets of classes)
 
