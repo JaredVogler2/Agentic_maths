@@ -183,9 +183,12 @@ CERT {"n": .., "min_hits": .., "classes": [[a, m], ...]}      (first cover found
 H=2 counts past the finished brute-force rows (computed here; plain `dlx`
 and `inc --sym --probe` agree):
 
-| n | 29 | 30 | 31 | 32 | 33 | 34 | 35 | 36 |
-|---|---|---|---|---|---|---|---|---|
-| covers (H=2) | 1770 | 2164 | 5554 | 9244 | 25384 | 62092 | 68176 | 85762 |
+| n | 29 | 30 | 31 | 32 | 33 | 34 | 35 | 36 | 37 | 38 | 39 | 40 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| covers (H=2) | 1770 | 2164 | 5554 | 9244 | 25384 | 62092 | 68176 | 85762 | 304892 | 855072 | 1229050 | 1805096 |
+
+(n = 1..40 are in the ledger from the `inc` setting, and n = 37..40 also from
+plain `dlx`.)
 
 For n=29 the brute-force counter timed out with a partial count of 1752,
 which is consistent with 1770.
@@ -233,6 +236,7 @@ sweep).
 | 102 |  |  | 61,972,708 | 161.8 (2 parts, wall) |  |
 | 103 |  |  | 87,608,560 | 233.0 (2 parts, wall) |  |
 | 104 |  |  | 102,785,744 | 270.5 (2 parts, wall) |  |
+| 105 |  |  | 161,413,638 | 348.8 (2 parts, wall) |  |
 
 The endsearch column is the node count reported by the other agent's
 backtracker (`results/P04/sweeps/live/endsearch_H3_count_71_160.txt`, runs
@@ -248,9 +252,11 @@ search tree.
   one thread.
 * Growth: nodes grow by about x1.25-1.32 per unit of n for every setting. The
   production setting visits about 8x fewer nodes than plain `dlx` (2x from
-  `--sym`, 3.5-4.5x from `--probe`) and runs about 3-5x faster in wall time.
-* Rough budget: at this growth, n = 110 needs about 1.5 CPU-hours on this
-  (loaded) machine and n = 120 about 15-20 CPU-hours. Use `--jobs 4`.
+  `--sym`, 3.5-4.5x from `--probe`) and runs about 2.5-5x faster in wall time.
+* Rough budget: at n=105 the production setting runs at about 4.3 µs per node
+  on this loaded machine (161M nodes, about 700 CPU-s). Extrapolating x1.3 per
+  n, that is about 0.7 CPU-hours for n=110, 3 for n=115 and 10 for n=120, and
+  roughly half that on idle cores. Use `--jobs 4`.
 
 **Tried and not adopted** (each measured at n = 70..90; all are sound):
 
@@ -288,8 +294,9 @@ binary. For each `n` it appends one line to `results/P04/ledger.jsonl` with:
 * in `params`: the full RESULT, argv, the SHA-256 of `dlx.c` and of the
   binary, CFLAGS, the git commit and a timestamp.
 
-`UNSAT` is written only for a complete, unrestricted, unsplit run. A run with
-`--part`, excluded moduli or `--min-modulus > 2` is downgraded to `UNKNOWN`.
+`UNSAT` is written only for a complete, unrestricted run: a single process,
+or all `--jobs` parts combined. A run with a lone `--part`, excluded moduli,
+`--min-modulus > 2` or a reduced `--max-modulus` is downgraded to `UNKNOWN`.
 Any certificate is re-checked with `verifiers/p04_verify.py`, and a rejected
 one is written as `ERROR`.
 
@@ -299,8 +306,9 @@ them. The combined line is `UNSAT` only if every part finished with `UNSAT`.
 The ledger line keeps each part's status and node count in `params.result.parts`,
 records `threads = K`, and `seconds` is the wall time of the slowest part.
 
-Level 4 holds about 8,000 nodes at n=85 with the production options, and more
-for larger `n`, so the round-robin parts balance well. Example:
+Level 4 holds about 8,000 nodes at n=85 with the production options, and
+about 24,000-29,000 at n=101-102, so the round-robin parts balance well: the
+two parts at n=101 took 198.8 s and 197.4 s. Example:
 
 ```
 python3 tests/p04/test_dlx.py --sweep 101 110 --jobs 4 --ledger --time-limit 3600 -- --engine inc --sym --probe 99 --probe-len 2 --order 2

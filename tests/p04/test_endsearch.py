@@ -368,7 +368,7 @@ def t_counts(B, Q):
 
 
 def t_replica(B, Q):
-    hi3 = 48 if Q else 60
+    hi3 = 48 if Q else 66   # 66 > 64: crosses the bitset word boundary
     got, rc, err = es_range(B["w4"], ["-H", 3, "-c"], 1, hi3)
     for n in range(1, hi3 + 1):
         ref = replica(n, 3)
@@ -487,6 +487,31 @@ def t_split(B, Q):
             shallow = replica(n, 3, part=(0, K), depth=D)["shallow"]
             check(f"split H=3 n={n} K={K} D={D} node identity", nodes == full["nodes"] + (K - 1) * shallow,
                   f"sum {nodes} unsplit {full['nodes']} shallow {shallow}")
+    # multi-n runs: every n must be searched exactly as in a single-n run (state reset between n;
+    # in existence mode a part that stops early must not shift the split numbering of the next n)
+    lo, hi = (11, 24) if Q else (11, 30)
+    for flags in (["-H", 2], ["-H", 2, "-S"], ["-H", 2, "-c"]):
+        for K, D in ((3, 2), (2, 4)):
+            anysat = {n: False for n in range(lo, hi + 1)}
+            for k in range(K):
+                rng, rc, err = es_range(B["w4"], flags + ["-p", f"{k}/{K}", "-d", D], lo, hi)
+                if not check(f"range split {flags} {k}/{K} D={D} ran", rng is not None, f"rc={rc}"):
+                    continue
+                for n in range(lo, hi + 1):
+                    single = es1(B["w4"], flags + ["-p", f"{k}/{K}", "-d", D, n])
+                    check(f"range run == single run {flags} n={n} {k}/{K} D={D}",
+                          (rng[n]["status"], rng[n]["count"], rng[n]["nodes"]) ==
+                          (single["status"], single["count"], single["nodes"]),
+                          f"range {rng[n]['line']} single {single.get('line')}")
+                    anysat[n] |= rng[n]["status"] == "SAT"
+            for n in range(lo, hi + 1):
+                check(f"range split {flags} K={K} D={D} n={n}: SAT iff a cover exists",
+                      anysat[n] == (n == 11 or n >= 17), "")
+    # -s (root reflection) combined with the split (existence)
+    for n in ([11, 17, 21] if Q else [11] + list(range(17, 31))):
+        for K, D in ((3, 3), (2, 1)):
+            sat = any(es1(B["w4"], ["-H", 2, "-s", "-p", f"{k}/{K}", "-d", D, n])["status"] == "SAT" for k in range(K))
+            check(f"-s split H=2 n={n} K={K} D={D}: some part SAT", sat, "")
     # -S combined with the split (existence)
     for n in ([11, 17, 20, 23] if Q else [11] + list(range(17, 31))):
         for K, D in ((3, 2), (4, 4)):
