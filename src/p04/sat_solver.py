@@ -672,6 +672,8 @@ def solve_cubes(n: int, H: int, jobs: int = 1, time_limit: Optional[float] = Non
     with ThreadPoolExecutor(max_workers=max(1, int(jobs))) as ex:
         futs = {ex.submit(solve_with_limit, time_limit, True, n=n, H=H, units=[v], **kw): v for v in lits}
         for fut in as_completed(futs):
+            if fut.cancelled():
+                continue
             v = futs[fut]
             r = fut.result()
             a, m, _ = inst.classes[v - 1]
@@ -701,6 +703,7 @@ def solve_cubes(n: int, H: int, jobs: int = 1, time_limit: Optional[float] = Non
             res["status"] = "ERROR"
             res["error"] = "cube error"
         elif len(cubes) == len(lits) and all(s_ == "UNSAT" for s_ in statuses):
+            # every cube literal was solved and refuted
             res["status"] = "UNSAT"
         else:
             res["status"] = "UNKNOWN"
