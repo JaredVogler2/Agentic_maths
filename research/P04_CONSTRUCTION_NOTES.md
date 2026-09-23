@@ -138,6 +138,36 @@ the best #2-hit classes over covers of [1,n], and ("ext") over the maximal exten
   So a heuristic "not found" is weak evidence: T=2 covers at lengths where they exist are missed about half the time
   with 5–8 s per n.
 
+**Exact counts of low-defect IRDCS (CHECKED).** Computed with `endsearch -H 2 -t T -L 3 -c` (no symmetry
+breaking, so a cover and its mirror image are counted separately). Log:
+`results/P04/construct/counts_lowdefect.txt`.
+
+N≤3(n) = number of IRDCS of length n with ≤ 3 two-hit classes:
+
+| n | 31–36 | 37 | 38 | 39 | 40 | 41 | 42 | 43 | 44 | 45 | 46 | 47 | 48 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| N≤3 | 0 | 2 | 14 | 12 | 0 | 6 | 4 | 10 | 14 | 30 | 22 | 22 | 24 |
+
+* **N≤2(53) = 2 and N≤2(55) = 2.** So the T = 2 covers at 53 and 55 are unique up to reflection.
+* From Table 4.1 of the proof attempt (n ≤ 30):
+  * the total number of IRDCS grows by about ×1.5 per unit of n (84 → 2164 over n = 22..30);
+  * the mean number of 2-hit classes grows by about 0.27 per unit of n (7.6 at n = 30);
+  * N≤4 grows only about ×1.2 per unit of n (4 at n = 18–20, 20–26 at n = 29–30).
+* N≤3 grows only about ×1.1 per unit of n over 37..48.
+
+So low-defect covers are an extremely thin, slowly growing tail. At n = 48 only 12 covers (up to reflection) have
+≤ 3 two-hit classes.
+
+**Threshold spacing.** Let n_T be the first n with a cover having ≤ T two-hit classes, beyond which such covers
+occur for most n.
+
+| T | 4 | 3 | 2 |
+|---|---|---|---|
+| n_T (first; robust from) | 11 (18–20) | 37 (41) | 53 (≈ 68) |
+
+The spacing is about 16–19 per defect level. A linear continuation gives n_1 ≈ 70–75 and n_0 ≈ 88–95. The second is
+already **ruled out** (no H = 3 cover for n ≤ 112).
+
 **Assessment (CONJECTURE).** T = 2 covers appear to exist for most n in 53..110 (found at 25 values with a few
 seconds each). The failure to find T = 1 anywhere in 58..120 is consistent with two readings. (i) T = 1 covers are
 much rarer needles, perhaps with a threshold beyond 120. (ii) The minimum is ≥ 2 for all n. The data cannot separate
@@ -243,7 +273,25 @@ two-hit class.
 
 ## 7. H = 3 packings with holes (experiment (c))
 
-PLACEHOLDER_DEFICIT
+**Set-up.** Only classes with ≥ 3 hits are allowed, moduli 2, 3, 4 are excluded, and points may stay uncovered.
+The tabu search (`tabu -H 3 -x 2,3,4`, 5 CPU-s per n) minimises the number U of uncovered points.
+Log: `results/P04/construct/h3_deficit_tabu.txt`.
+
+**Soundness of the exclusions.**
+* Moduli 2 and 3 are unusable in any H = 3 cover with n ≤ 224, by the lane lemma and "no cover ≤ 112".
+* Modulus 4 is unusable for n ≤ 260, by the restricted mod-4 lane computation in the ledger.
+* At n = 250 and 300 the exclusions are heuristic only.
+
+| n | 60 | 80 | 100 | 113 | 130 | 150 | 200 | 250 | 300 |
+|---|---|---|---|---|---|---|---|---|---|
+| best U found | 4 | 5 | 6 | 5 | 6 | 5 | 7 | 12 | 14 |
+
+**Reading.** Dropping the two 2-hit classes of a T = 2 IRDCS gives an H = 3 packing with U = 4. So the deficit
+measure is at most 2·(min T) and carries no more information than §3. The tabu search did not beat that bound, and
+its growth at n ≥ 200 mostly reflects fewer moves per point.
+
+The dyadic trap (moduli 2, 4, 8, … with one repeated modulus) is excluded by the modulus exclusions. No packing with
+U ≤ 2 was found at any n.
 
 ## 8. What was tried and failed
 
