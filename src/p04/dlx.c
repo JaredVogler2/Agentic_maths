@@ -43,7 +43,8 @@ static int opt_first = 0;     /* stop at the first solution             */
 static int opt_sym = 0;       /* reflection symmetry breaking           */
 static int opt_order = 0;     /* column-list order (MRV tie break)      */
 static int opt_modbranch = 0; /* allow branching on modulus columns     */
-static int opt_quiet = 0;
+static double opt_progress = 0; /* seconds between progress lines (0: off) */
+static double last_progress = 0;
 static int opt_all_certs = 0; /* print every solution found            */
 static int opt_engine = 0;    /* 0 = dancing links, 1 = bitsets         */
 static double time_limit = 0; /* seconds, 0 = none                      */
@@ -107,6 +108,26 @@ static void *xcalloc(size_t k, size_t s) {
     void *p = calloc(k ? k : 1, s ? s : 1);
     if (!p) die("out of memory");
     return p;
+}
+
+
+/* root-level progress: branch index / number of branches at levels 0,1 */
+static int prog_i[2] = {0, 0}, prog_k[2] = {0, 0};
+static inline void prog_note(int level, int i, int k) {
+    if (level < 2) { prog_i[level] = i; prog_k[level] = k; if (level == 0) { prog_i[1] = prog_k[1] = 0; } }
+}
+/* called every 2^16 nodes: time limit and progress; returns 1 to abort */
+static int periodic_check(void) {
+    next_check = nodes + (1u << 16);
+    double t = (time_limit > 0 || opt_progress > 0) ? elapsed() : 0;
+    if (time_limit > 0 && t > time_limit) { aborted = 1; return 1; }
+    if (opt_progress > 0 && t - last_progress >= opt_progress) {
+        last_progress = t;
+        fprintf(stderr, "PROGRESS n=%d t=%.1f nodes=%llu root=%d/%d level1=%d/%d\n", n, t,
+                (unsigned long long)nodes, prog_i[0], prog_k[0], prog_i[1], prog_k[1]);
+        fflush(stderr);
+    }
+    return 0;
 }
 
 /* ------------------------------------------------------------------ */
@@ -398,10 +419,7 @@ static void search(int depth, int level) {
         record_solution(depth);
         return;
     }
-    if (nodes >= next_check) {
-        next_check = nodes + (1u << 16);
-        if (time_limit > 0 && elapsed() > time_limit) { aborted = 1; return; }
-    }
+    if (nodes >= next_check && periodic_check()) return;
     int phid = 0;
     if (level < opt_probe) {
         phid = probe();
@@ -428,8 +446,10 @@ static void search(int depth, int level) {
     }
     if (level > max_depth_seen) max_depth_seen = level;
     int c = modcol ? modcol : bc;
+    int bi = 0, bk = LEN[c] + (modcol ? 1 : 0);
     cover(c);
     for (int r = D[c]; r != c; r = D[r]) {
+        prog_note(level, ++bi, bk);
         nodes++; depth_nodes[level]++;
         path[depth] = ROW[r];
         for (int j = R[r]; j != r; j = R[j]) cover(C[j]);
@@ -570,10 +590,7 @@ static void bs_search(int depth, int level) {
         found = 1;
         return;
     }
-    if (nodes >= next_check) {
-        next_check = nodes + (1u << 16);
-        if (time_limit > 0 && elapsed() > time_limit) { aborted = 1; return; }
-    }
+    if (nodes >= next_check && periodic_check()) return;
     if (level < opt_probe && !bs_probe(A, Up)) return;
     /* MRV */
     int best = 1 << 30, bx = -1;
@@ -587,10 +604,12 @@ static void bs_search(int depth, int level) {
     if (level > max_depth_seen) max_depth_seen = level;
     const uint64_t *col = BCOL + (size_t)bx * W;
     uint64_t *A2 = A + W, *U2 = Up + WP;
+    int bi = 0;
     for (int w = 0; w < W; w++) {
         uint64_t b = col[w] & A[w];
         while (b) {
             int r = (w << 6) + __builtin_ctzll(b); b &= b - 1;
+            prog_note(level, ++bi, best);
             nodes++; depth_nodes[level]++;
             path[depth] = r;
             const uint64_t *kk = BK + (size_t)r * W;
@@ -714,10 +733,7 @@ static void inc_search(int depth, int level) {
         found = 1;
         return;
     }
-    if (nodes >= next_check) {
-        next_check = nodes + (1u << 16);
-        if (time_limit > 0 && elapsed() > time_limit) { aborted = 1; return; }
-    }
+    if (nodes >= next_check && periodic_check()) return;
     if (level < opt_probe && !inc_probe(A, cnt, Up)) return;
     int best = 1 << 30, bx = -1;
     for (int k = 0; k < n; k++) {
@@ -731,10 +747,12 @@ static void inc_search(int depth, int level) {
     const uint64_t *col = BCOL + (size_t)bx * W;
     uint64_t *A2 = A + W, *U2 = Up + WP, *Dl = XS2;
     int *cnt2 = cnt + (n + 1);
+    int bi = 0;
     for (int w = 0; w < W; w++) {
         uint64_t b = col[w] & A[w];
         while (b) {
             int r = (w << 6) + __builtin_ctzll(b); b &= b - 1;
+            prog_note(level, ++bi, best);
             nodes++; depth_nodes[level]++;
             path[depth] = r;
             const uint64_t *kk = BK + (size_t)r * W;
@@ -773,22 +791,32 @@ static void usage(void) {
     fprintf(stderr,
 "usage: dlx -n N [options]\n"
 "  -n N                 interval length (required)\n"
-"  --min-hits H         minimum hits per class (default 3; H >= 2)\n"
+"  --min-hits H, -H H   minimum hits per class (default 3; H >= 2)\n"
 "  --min-modulus M      smallest admissible modulus (default 2)\n"
 "  --max-modulus M      largest admissible modulus (default (n-1)/(H-1))\n"
 "  --exclude-moduli L   comma separated moduli to exclude, e.g. 2,3\n"
+"                       (changes the problem: see DLX_README.md)\n"
 "  --first              stop at the first cover (default: count all)\n"
+"  --engine E           dlx (default: dancing links), bits (row bitsets),\n"
+"                       inc (row bitsets + incremental counters); same tree\n"
 "  --sym                reflection symmetry breaking (sound; counts stay exact)\n"
-"  --order K            column list order for MRV ties: 0=1..n (default),\n"
+"  --sym-point P        the point p of the mirror pair (p, n+1-p) used by --sym\n"
+"                       (default: the column MRV picks at the root)\n"
+"  --probe D            at tree levels < D, delete every row that conflicts\n"
+"                       with all remaining rows of some uncovered point\n"
+"                       (sound; iterated to a fixpoint)\n"
+"  --probe-len K        --probe only looks at points with <= K rows left\n"
+"  --order K            column order for MRV ties: 0=1..n (default),\n"
 "                       1=ends inward, 2=middle outward, 3=n..1\n"
-"  --mod-branch         also branch on modulus columns (k rows -> k+1 branches)\n"
+"  --mod-branch         dlx engine only: also branch on modulus columns\n"
+"                       (k rows -> k+1 branches; experimental, slower)\n"
 "  --time-limit S       give up after S seconds (status UNKNOWN)\n"
-"  --part k/K           explore only part k (0-based) of K of the subtrees at\n"
-"                       the split depth (deterministic)\n"
-"  --split-depth D      split depth for --part (default 4)\n"
+"  --part k/K           explore only part k (0-based) of K: the nodes at tree\n"
+"                       level --split-depth are dealt round-robin (deterministic)\n"
+"  --split-depth D      split level for --part (default 4)\n"
 "  --all-certs          print every cover found as a CERT line\n"
-"  --depth-stats        print nodes per depth\n"
-"  --quiet              only the RESULT line (and CERT line)\n"
+"  --depth-stats        print nodes per tree level\n"
+"  --progress S         progress line on stderr every S seconds\n"
 "output: 'RESULT {json}' and, if a cover was found, 'CERT {json}' (first cover)\n");
     exit(2);
 }
@@ -832,7 +860,7 @@ int main(int argc, char **argv) {
         else if (!strcmp(a, "--split-depth")) split_depth = (int)parse_long(NEXT());
         else if (!strcmp(a, "--all-certs")) opt_all_certs = 1;
         else if (!strcmp(a, "--depth-stats")) depth_stats = 1;
-        else if (!strcmp(a, "--quiet")) opt_quiet = 1;
+        else if (!strcmp(a, "--progress")) opt_progress = strtod(NEXT(), NULL);
         else if (!strcmp(a, "-h") || !strcmp(a, "--help")) usage();
         else { fprintf(stderr, "dlx: unknown option '%s'\n", a); usage(); }
 #undef NEXT
@@ -868,9 +896,6 @@ int main(int argc, char **argv) {
         if (sym_p < 1 || sym_p > n || 2 * sym_p == n + 1) die("bad --sym-point (need 1 <= p <= n, p != n+1-p)");
         sym_q = n + 1 - sym_p;
     }
-    if (n == 1) {
-        /* no admissible modulus can hit [1,1] H >= 2 times */
-    }
     if (opt_engine == 1) bs_search(0, 0);
     else if (opt_engine == 2) inc_search(0, 0);
     else search(0, 0);
@@ -905,6 +930,5 @@ int main(int argc, char **argv) {
         for (int d = 0; d <= max_depth_seen; d++)
             printf("DEPTH %d %llu\n", d, (unsigned long long)depth_nodes[d]);
     }
-    (void)opt_quiet;
     return 0;
 }
