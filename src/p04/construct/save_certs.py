@@ -7,6 +7,7 @@ Usage: save_certs.py MAXTWO OUTDIR CANDDIR LOG..."""
 import hashlib, json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from postproc import check
+from extend import extension
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
@@ -36,12 +37,24 @@ def main():
             hits = check(n, cls)
             if hits is None:
                 print("INVALID", fn, line[:60]); continue
+            u, v, _, _, _ = extension(n, cls, 1)
+            variants = [(n, cls, hits)]
+            if (u, v) != (1, n):   # also keep the maximal extension, shifted to [1, v-u+1]
+                N2 = v - u + 1
+                cls2 = [[(a - u) % m + 1, m] for a, m in cls]
+                variants.append((N2, cls2, check(N2, cls2)))
+            for n, cls, hits in variants:
+                save_one(n, cls, hits, maxtwo, outdir, canddir, seen)
+
+def save_one(n, cls, hits, maxtwo, outdir, canddir, seen):
+    if True:
+        if True:
             t = sum(1 for k in hits if k == 2)
             if t > maxtwo:
-                continue
+                return
             key = (n, tuple(canon(n, cls)))
             if key in seen:
-                continue
+                return
             seen.add(key)
             h = hashlib.sha256(json.dumps(key).encode()).hexdigest()[:10]
             target = canddir if t == 0 else outdir

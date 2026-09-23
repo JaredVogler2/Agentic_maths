@@ -15,7 +15,7 @@ import time
 from ortools.sat.python import cp_model
 
 
-def build(n, Hmin=2, L=3, minmod=2, maxmod=None, exclude=(), holes=False, fix=(), forbid_short=False):
+def build(n, Hmin=2, L=3, minmod=2, maxmod=None, exclude=(), holes=False, fix=(), forbid_short=False, band=None):
     maxmod = maxmod or n
     mdl = cp_model.CpModel()
     x, cost_terms = {}, []
@@ -47,6 +47,12 @@ def build(n, Hmin=2, L=3, minmod=2, maxmod=None, exclude=(), holes=False, fix=()
         mdl.AddExactlyOne(cov[e])
     for m, vs in bym.items():
         mdl.AddAtMostOne(vs)
+    if band:   # every modulus in [lo, hi] is used exactly once (structural restriction)
+        lo, hi = band
+        for m in range(lo, hi + 1):
+            if m in exclude:
+                continue
+            mdl.AddExactlyOne(bym.get(m, []))
     for (a, m) in fix:
         mdl.Add(x[(a, m)][0] == 1)
     obj = sum(cost_terms)
@@ -80,6 +86,7 @@ def main():
     ap.add_argument("--holes", action="store_true")
     ap.add_argument("--fix", type=str, default="", help="a:m,a:m,... classes forced in")
     ap.add_argument("--hint", type=str, default=None, help="cert json to use as solution hint")
+    ap.add_argument("--band", type=str, default=None, help="lo:hi -- force every modulus in [lo,hi] to be used")
     ap.add_argument("--time", type=float, default=60)
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--seed", type=int, default=0)
@@ -87,7 +94,8 @@ def main():
     n = args.n
     exclude = {int(t) for t in args.exclude.split(",") if t}
     fix = [tuple(int(u) for u in t.split(":")) for t in args.fix.split(",") if t]
-    mdl, x, hv = build(n, args.Hmin, args.L, args.minmod, args.maxmod, exclude, args.holes, fix)
+    band = tuple(int(t) for t in args.band.split(":")) if args.band else None
+    mdl, x, hv = build(n, args.Hmin, args.L, args.minmod, args.maxmod, exclude, args.holes, fix, band=band)
     if args.hint:
         cert = json.load(open(args.hint))
         chosen = {((a - 1) % m + 1, m) for a, m in cert["classes"]}
@@ -103,7 +111,7 @@ def main():
     out = {"event": "final", "n": n, "status": s.StatusName(st), "secs": round(time.time() - t0, 2),
            "best_cost": cb.best[0] if cb.best else None, "bound": s.BestObjectiveBound(),
            "workers": args.workers, "minmod": args.minmod, "maxmod": args.maxmod, "exclude": sorted(exclude),
-           "holes": args.holes, "fix": fix}
+           "holes": args.holes, "fix": fix, "band": band, "Hmin": args.Hmin}
     if cb.best:
         out["cert"] = {"n": n, "classes": cb.best[1], "holes": cb.best[2]}
     print(json.dumps(out), flush=True)
