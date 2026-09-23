@@ -250,20 +250,20 @@ class TestRecursions(unittest.TestCase):
             self.assertTrue(ok, (n, why[:3]))
 
     def test_recursion_structure(self):
-        """M3(n) off the base range: one modulus 3, the N3 part has v3 = 1, the M3 part v3 >= 2."""
-        for n in (327, 1000, 5000, 30001):
-            cov = self.cr.build(n, "M3")
-            if n in self.bases["M3"] and self.cr.m3_choice(n) is None:
-                continue
-            v3 = []
-            for _, m in cov:
-                k = 0
-                while m % 3 == 0:
-                    m //= 3
-                    k += 1
-                v3.append(k)
-            self.assertEqual(sum(1 for _, m in cov if m == 3), 1)
-            self.assertTrue(all(k >= 1 for k in v3))
+        """M3(n) built by the recursion: lane r_s holds exactly (r_s, 3); lane r_i holds the lifted
+        N3 part (v3(m) = 1, m >= 6); lane r_v holds the lifted M3 part (v3(m) >= 2)."""
+        for c in (self.cr, self.cb):
+            for n in (292, 325, 327, 1000, 5000, 30001, 99999):
+                ch = c.m3_choice(n)
+                if ch is None or (c.prefer == "base" and n in self.bases["M3"]):
+                    continue
+                rv, ri, rs = ch
+                cov = c.build(n, "M3")
+                lane = {r: [(a, m) for a, m in cov if (a - r) % 3 == 0] for r in (1, 2, 3)}
+                self.assertEqual(lane[rs], [(rs, 3)])
+                self.assertTrue(all(m % 3 == 0 and m % 9 != 0 and m >= 6 for _, m in lane[ri]), n)
+                self.assertTrue(all(m % 9 == 0 for _, m in lane[rv]), n)
+                self.assertEqual(len(lane[ri]), len(c.build(C.lane_length(n, 3, ri), "N3")))
 
     def test_domain_has_no_gap(self):
         L, K = C.infinite_thresholds(self.cb, 3000)
