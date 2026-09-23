@@ -5,7 +5,7 @@ Plain python3, no pytest.  Every solver run is sequential (one core).
 
     python3 tests/p04/test_endsearch.py                 # default suite (~2-4 min on a loaded box)
     python3 tests/p04/test_endsearch.py --quick         # smaller ranges (used for the mutants)
-    python3 tests/p04/test_endsearch.py --slow          # + reproduce logged H=3 node counts n=71..80
+    python3 tests/p04/test_endsearch.py --slow          # + logged H=3 node counts n=71..80, frontier split n=80..84
     python3 tests/p04/test_endsearch.py --src FILE.c    # test another source file (e.g. a mutant)
     python3 tests/p04/test_endsearch.py --mutation      # build mutants in /tmp/p04_es_review, check each is killed
 
@@ -182,8 +182,9 @@ def scan_order(n, order):
 
 
 def replica(n, H, count=True, order=0, min_mod=2, excl=(), cap=(-1, 0), part=(0, 1), depth=0, lazy=False,
-            node_limit=0):
-    """Returns dict(status, count, nodes, cert, shallow) exactly as endsearch should."""
+            node_limit=0, stop_at=None):
+    """Returns dict(status, count, nodes, cert, shallow) exactly as endsearch should.
+    stop_at=D: explore only the nodes of depth < D (nodes then = #nodes above depth D)."""
     classes = cand_classes(n, H, min_mod, excl)
     T, L = cap
     short = [1 if h < L else 0 for (_, _, _, h) in classes]
@@ -200,7 +201,7 @@ def replica(n, H, count=True, order=0, min_mod=2, excl=(), cap=(-1, 0), part=(0,
         return classes[k][1] not in used and not (classes[k][2] & cov)
 
     def search(cov, ncov, d):
-        if st["aborted"]:
+        if st["aborted"] or (stop_at is not None and d >= stop_at):
             return
         if sK > 1 and d == depth:
             i = st["ctr"]
@@ -609,7 +610,7 @@ def t_symmetry(B, Q):
         return
     if B.get("ss") is None:
         warn("-s count", "could not build the -s -c test binary (patterns not found)")
-    hi = 20 if Q else 24
+    hi = 23 if Q else 24   # covers with 1 and n in one class first occur at n = 22
     for label, args, kw in (("", [], {}), ("-m 3", ["-m", 3], dict(min_mod=3)),
                             ("-t 1 -L 3", ["-t", 1, "-L", 3], dict(cap=(1, 3)))):
         got = {}
@@ -709,6 +710,19 @@ def t_dlx(B, Q):
         check(f"DLX H=2 n={n}: count equal, nodes(endsearch) == nodes(dlx)+1",
               got and d and got[n]["count"] == d["count"] and got[n]["nodes"] == d["nodes"] + 1,
               f"endsearch {got and got[n]['line']} dlx {d.get('count')}/{d.get('nodes')}")
+
+
+def t_production_split(B, Q):
+    """The frontier configuration (-p k/3 -d 4, W=2 build) on n = 80..84: the three parts partition
+    the nodes at depth >= 4 (node identity with the replica's count of nodes above depth 4)."""
+    for n in range(80, 85):
+        full = es1(B["w2"], ["-H", 3, n])
+        parts = [es1(B["w2"], ["-H", 3, "-p", f"{k}/3", "-d", 4, n]) for k in range(3)]
+        S = replica(n, 3, stop_at=4)["nodes"]
+        check(f"production split n={n}: all parts UNSAT", all(p["status"] == "UNSAT" for p in parts), str(parts))
+        check(f"production split n={n}: sum(nodes) == unsplit + 2 * above-depth-4",
+              sum(p["nodes"] for p in parts) == full["nodes"] + 2 * S,
+              f"parts {[p['nodes'] for p in parts]} unsplit {full['nodes']} S {S}")
 
 
 def t_log(B, Q):
@@ -937,6 +951,7 @@ def main():
             groups.append(("frontier", t_frontier))
         if args.slow:
             groups.append(("log", t_log))
+            groups.append(("production_split", t_production_split))
         only = set(filter(None, args.only.split(",")))
         for name, fn in groups:
             if only and name not in only:
