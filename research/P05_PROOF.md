@@ -476,7 +476,7 @@ Next we show c_M(n) ≤ β_M + J(n)·(1 + β_N + log_2(n/41)), again by inductio
   ≤ 1 + β_N + log_2(n/41) + β_M + J(ℓ_1)(1 + β_N + log_2(n/41)). This equals the bound, since
   J(ℓ_1) + 1 = J(n). ∎
 
-Measured maximum sizes: the table below comes from `sizes.py` (§11.3), which also checks the bounds
+Measured sizes: the table below comes from `sizes.py` (§11.3), which also checks the bounds
 of Proposition 9.1 for every 41 ≤ a < 2·10^5 and every 109 ≤ n < 2·10^5.
 
 | n | 10^3 | 10^4 | 10^5 | 10^6 | 10^9 | 10^18 | 10^100 |
@@ -521,7 +521,8 @@ the base ranges start where they do.
 
 The P non-existence for 12 ≤ n ≤ 16, and for 3 ≤ n ≤ 10, is different. It is a
 `VERIFIED_FINITE_RESULT` (two independent complete enumerations, see `verifiers/P05_VERIFIERS.md`),
-and it is used only in Corollary 8.1, not in the Main Theorem.
+and it is used only in Corollary 8.1 and in the sharpness remarks of §6–§7, not in the Main
+Theorem.
 
 ### 10.3 Redundancy and alternative case splits
 
@@ -622,7 +623,10 @@ M3 109..326, P 17..108. If any file of (H) is regenerated later, (H) must be re-
 
 These are scratch scripts in
 `/tmp/claude-0/-home-user/0379b1f0-8050-5818-9e5d-05f3c6b3b765/scratchpad/p05-proof/`. They do not
-import `src/p05`, and the directory is not part of the repository.
+import `src/p05`. The scratch directory is not part of the repository, so the scripts are
+reproduced verbatim in the Appendix. The environment was Python 3.11.15, numpy 2.4.6 and
+gcc 13.3.0, at repository commit `56226f5` plus the certificate files present at about
+23:13 UTC on 2026-09-23.
 
 * `lanes_check.py` re-derives every lane-length statement in this document by brute force:
   * Lemma 2.1 and Lemma 2.2 for q ∈ {2, 3, 4, 5, 9} and n < 1500, point by point;
@@ -700,3 +704,263 @@ code and these scratch scripts share no code.
   * The single-solver non-existence results of §10.2: `EXPERIMENTAL_SIGNAL`.
   * Corollary 8.1: `PROOF_DRAFT` plus a `VERIFIED_FINITE_RESULT` for n ≤ 24.
   * Nothing here is `SOLVED`.
+
+---
+
+## Appendix: the proof writer's scratch scripts (verbatim)
+
+Run them from any directory. They read `results/P05/base/` from `/home/user/Agentic_maths`
+(the `REPO` constant); `verify_H.py` expects the compiled C verifier `./p05_verify` next to it
+(`gcc -O2 -Wall -Wextra -o p05_verify verifiers/p05_verify.c`).
+`verify_all_certs.py` is `verify_H.py` with the list `H` replaced by every `results/P05/base/*/n*.json`.
+Commands used: `python3 lanes_check.py`, `python3 lane_lemma_check.py`, `python3 verify_H.py`,
+`python3 proof_construct.py 17 4000 def`, `python3 proof_construct.py 4001 60000 fast`,
+`python3 sizes.py`, `python3 alt_bases.py`.
+
+### `lanes_check.py`
+
+```python
+# Independent sanity checks of every lane-length identity / inequality stated in research/P05_PROOF.md.
+import random
+def ell(n,q,r): return (n-r)//q+1
+def ell_bf(n,q,r): return sum(1 for x in range(1,n+1) if x%q==r%q)
+N=20000
+# (L1) formula = brute count, lanes partition [n], phi_r bijection
+for q in (2,3,4,5,9):
+    for n in range(q,1500):
+        assert sum(ell(n,q,r) for r in range(1,q+1))==n
+        for r in range(1,q+1):
+            assert ell(n,q,r)==ell_bf(n,q,r)
+            pts=[r+q*(t-1) for t in range(1,ell(n,q,r)+1)]
+            assert pts==[x for x in range(1,n+1) if x%q==r%q]
+        L=[ell(n,q,r) for r in range(1,q+1)]
+        assert all(L[i]>=L[i+1] for i in range(q-1)) and L[0]-L[-1]<=1
+# (L2) q=2: l1=ceil(a/2), l2=floor(a/2); q=3 explicit forms
+for a in range(2,N):
+    assert ell(a,2,1)==(a+1)//2 and ell(a,2,2)==a//2
+for k in range(1,N):
+    assert [ell(3*k,3,r) for r in (1,2,3)]==[k,k,k]
+    assert [ell(3*k+1,3,r) for r in (1,2,3)]==[k+1,k,k]
+    assert [ell(3*k+2,3,r) for r in (1,2,3)]==[k+1,k+1,k]
+# (N) N3 induction: for a>=82 (r=2 recursion lane, r_s=1 single lane): 41<=l2<a, l1>=2 ; a=81 fails
+for a in range(82,N):
+    l1,l2=ell(a,2,1),ell(a,2,2)
+    assert 41<=l2<a and l1>=2 and l1>=41 and (a<83 or l1>=42)
+assert ell(81,2,2)==40 and ell(81,2,1)==41
+# a=2k (k>=42) and a=2k+1 (k>=41) forms for a>=83
+for k in range(42,N): assert (ell(2*k,2,1),ell(2*k,2,2))==(k,k)
+for k in range(41,N): assert (ell(2*k+1,2,1),ell(2*k+1,2,2))==(k+1,k)
+# (M) M3 induction: n>=327, r_v=1, r_i=2, r_s=3: 109<=l1<n, l2>=109>=41, l3>=2 ; n=326 fails
+for n in range(327,N):
+    l1,l2,l3=(ell(n,3,r) for r in (1,2,3))
+    assert 109<=l1<n and l2>=109 and l3>=109 and l3>=2 and l1<=(n+2)//3
+assert [ell(326,3,r) for r in (1,2,3)]==[109,109,108]
+# every lane >= floor(n/3) and <= ceil(n/3)
+for n in range(3,N):
+    for r in (1,2,3):
+        assert n//3<=ell(n,3,r)<=-(-n//3)
+# floor(n/3)>=109 iff n>=327 ; floor(a/2)>=41 iff a>=82
+assert min(n for n in range(1,N) if n//3>=109)==327 and min(a for a in range(1,N) if a//2>=41)==82
+# ceil(ceil(n/3)/3)=ceil(n/9), floor(floor(a/2)/2)=floor(a/4) iteration identities
+for n in range(1,N):
+    assert -(-(-(-n//3))//3)==-(-n//9) and (n//2)//2==n//4
+# ceil(n/3)<n for n>=2, floor(a/2)<a for a>=1
+print("lane arithmetic: all checks passed")
+```
+
+### `lane_lemma_check.py`
+
+```python
+# brute-force check of the lane lemma (b): S_n(r+q(c-1), qd) == phi_r(S_l(c,d)), plus normalization
+import random
+rng=random.Random(12345)
+def S(n,a,m): return {x for x in range(1,n+1) if (x-a)%m==0}
+cnt=0
+for _ in range(20000):
+    q=rng.randint(2,12); r=rng.randint(1,q); n=rng.randint(r,400)
+    l=(n-r)//q+1
+    d=rng.randint(1,60); c=rng.randint(1,d)
+    A,M=r+q*(c-1),q*d
+    assert 1<=A<=M
+    img={r+q*(t-1) for t in S(l,c,d)}
+    assert S(n,A,M)==img
+    assert all(x%q==r%q for x in S(n,A,M))
+    cnt+=1
+# single class (r,q) is the whole lane
+for q in range(2,10):
+    for r in range(1,q+1):
+        for n in range(r,200):
+            assert S(n,r,q)=={x for x in range(1,n+1) if x%q==r%q}
+print("lane lemma brute force OK on",cnt,"random classes")
+```
+
+### `verify_H.py`
+
+```python
+# Check hypothesis (H) of research/P05_PROOF.md: 351 named files, each a valid cover of its family.
+# Three paths: (1) own literal check here, (2) verifiers/p05_verify.c, (3) verifiers/p05_verify.py (definition-only).
+# Family predicates (3 | m or 3 ∤ m) are checked here, since the verifiers only check a min modulus.
+import hashlib, json, os, subprocess, sys
+REPO="/home/user/Agentic_maths"; HERE=os.path.dirname(os.path.abspath(__file__))
+H=[("N3",n) for n in range(41,82)]+[("M3",n) for n in range(109,327)]+[("P",n) for n in range(17,109)]
+assert len(H)==351
+def pred(fam,m): return {"N3":m%3!=0,"M3":m%3==0,"P":m>=3}[fam]
+man=hashlib.sha256(); bad=[]; maxcls={}; n_ok=0
+for fam,n in H:
+    p=f"{REPO}/results/P05/base/{fam}/n{n:04d}.json"
+    if not os.path.exists(p): bad.append((fam,n,"missing")); continue
+    raw=open(p,"rb").read(); man.update(f"{fam}/n{n:04d}.json:{hashlib.sha256(raw).hexdigest()}\n".encode())
+    c=json.loads(raw); C=c["classes"]
+    probs=[]
+    if c["n"]!=n: probs.append("n mismatch")
+    if c.get("family")!=fam: probs.append("family field mismatch")
+    ms=[m for _,m in C]
+    if any((not isinstance(m,int)) or m<2 for m in ms): probs.append("m<2")
+    if len(set(ms))!=len(ms): probs.append("dup moduli")
+    if not all(pred(fam,m) for m in ms): probs.append("family predicate")
+    cnt=[0]*(n+1)
+    for a,m in C:
+        h=0
+        for x in range(1,n+1):
+            if (x-a)%m==0: cnt[x]+=1; h+=1
+        if h<2: probs.append(f"class {(a,m)} hits {h}")
+    if any(cnt[x]!=1 for x in range(1,n+1)): probs.append("not exact")
+    # path 2: C verifier; path 3: python verifier (definition-only)
+    mm="2" if fam=="N3" else "3"
+    rc=subprocess.run([f"{HERE}/p05_verify","--min-hits","2","--min-modulus",mm,p],capture_output=True,text=True)
+    if rc.returncode!=0 or not rc.stdout.startswith("ACCEPT"): probs.append("C verifier: "+rc.stdout[:80])
+    rp=subprocess.run([sys.executable,f"{REPO}/verifiers/p05_verify.py","--min-hits","2","--min-modulus",mm,p],capture_output=True,text=True)
+    if rp.returncode!=0 or not rp.stdout.startswith("ACCEPT"): probs.append("py verifier: "+rp.stdout[:80])
+    if probs: bad.append((fam,n,probs))
+    else: n_ok+=1
+    maxcls[fam]=max(maxcls.get(fam,(0,0)),(len(C),n))
+print(json.dumps({"files":len(H),"ok":n_ok,"bad":bad[:20],"max_classes":maxcls,"manifest_sha256":man.hexdigest()}))
+```
+
+### `proof_construct.py`
+
+```python
+# Independent re-implementation of the construction EXACTLY as written in research/P05_PROOF.md
+# (fixed lane choices, fixed base ranges), with its own checker.  Does not import src/p05.
+import json, math, os, random, sys
+REPO="/home/user/Agentic_maths"
+NB=(41,81); MB=(109,326); PB=(17,108)
+import functools
+@functools.lru_cache(None)
+def load(fam,n):
+    p=f"{REPO}/results/P05/base/{fam}/n{n:04d}.json"
+    if not os.path.exists(p): return None
+    c=json.load(open(p)); assert c["n"]==n
+    return tuple(tuple(x) for x in c["classes"])
+def pred(fam,m):
+    return {"N3":m>=2 and m%3!=0,"M3":m%3==0 and m>=3,"P":m>=3}[fam]
+def check(n,C,fam):
+    """literal definition check; returns list of problems"""
+    bad=[]
+    ms=[m for _,m in C]
+    if len(set(ms))!=len(ms): bad.append("dup moduli")
+    for a,m in C:
+        if not (1<=a<=m): bad.append(f"not normalized {(a,m)}")
+        if not pred(fam,m): bad.append(f"family {fam} violated by m={m}")
+    cnt=[0]*(n+1); hits={}
+    for a,m in C:
+        h=0
+        for x in range(1,n+1):
+            if (x-a)%m==0: cnt[x]+=1; h+=1
+        if h<2: bad.append(f"class {(a,m)} has {h} hits")
+    if any(cnt[x]!=1 for x in range(1,n+1)): bad.append("not exact")
+    return bad
+def check_fast(n,C,fam):
+    bad=[]
+    ms=[m for _,m in C]
+    if len(set(ms))!=len(ms): bad.append("dup moduli")
+    import numpy as np
+    cnt=np.zeros(n+1,dtype=np.int64)
+    for a,m in C:
+        if not (1<=a<=m) or not pred(fam,m): bad.append(f"bad class {(a,m)}")
+        if len(range(a,n+1,m))<2: bad.append("hits")
+        cnt[a::m]+=1
+    if not (cnt[1:]==1).all(): bad.append("not exact")
+    return bad
+def ell(n,q,r): return (n-r)//q+1
+def lift(C,q,r): return [(r+q*(c-1),q*d) for c,d in C]
+missing=set()
+def N3(a):
+    if a<NB[0]: raise ValueError(a)
+    if a<=NB[1]:
+        C=load("N3",a)
+        if C is None: missing.add(("N3",a)); raise KeyError(("N3",a))
+        return list(C)
+    # a>=82: recursion on lane r=2 (length floor(a/2)), single class (1,2) on lane 1
+    return [(1,2)]+lift(N3(ell(a,2,2)),2,2)
+def M3(n):
+    if n<MB[0]: raise ValueError(n)
+    if n<=MB[1]:
+        C=load("M3",n)
+        if C is None: missing.add(("M3",n)); raise KeyError(("M3",n))
+        return list(C)
+    # n>=327: r_v=1 (M3), r_i=2 (N3), r_s=3 (single class (3,3))
+    return [(3,3)]+lift(N3(ell(n,3,2)),3,2)+lift(M3(ell(n,3,1)),3,1)
+def P(n):
+    if n>=MB[0]: return M3(n)
+    C=load("P",n)
+    if C is None: missing.add(("P",n)); raise KeyError(("P",n))
+    return list(C)
+if __name__=="__main__":
+    lo,hi=int(sys.argv[1]),int(sys.argv[2]); mode=sys.argv[3] if len(sys.argv)>3 else "fast"
+    fails=0; skipped=0; maxc=(0,0)
+    for n in range(lo,hi+1):
+        try: C=P(n)
+        except KeyError: skipped+=1; continue
+        fam="M3" if n>=MB[0] else "P"
+        b=(check if mode=="def" else check_fast)(n,C,fam)
+        if b: fails+=1; print("FAIL",n,b[:3])
+        maxc=max(maxc,(len(C),n))
+    print(json.dumps({"range":[lo,hi],"mode":mode,"fails":fails,"skipped_missing_base":skipped,
+                      "missing":sorted(missing)[:50],"max_classes":maxc}))
+```
+
+### `sizes.py`
+
+```python
+# class counts of the construction of §6-§8 (count only, recursion on lengths; no cover materialised)
+import functools, json, math, sys
+sys.setrecursionlimit(10000)
+REPO="/home/user/Agentic_maths"
+@functools.lru_cache(None)
+def base(fam,n): return len(json.load(open(f"{REPO}/results/P05/base/{fam}/n{n:04d}.json"))["classes"])
+@functools.lru_cache(None)
+def cN(a): return base("N3",a) if a<=81 else 1+cN(a//2)
+@functools.lru_cache(None)
+def cM(n): return base("M3",n) if n<=326 else 1+cN((n+1)//3)+cM(-(-n//3))
+bN=max(base("N3",a) for a in range(41,82)); bM=max(base("M3",n) for n in range(109,327)); bP=max(base("P",n) for n in range(17,109))
+def bound(n): return bM+math.log((n-1)/108,3)*(1+bN+math.log2(n/41))
+# check Prop 9.1 bounds
+for a in range(41,200000): assert cN(a)<=bN+math.log2(a/41)+1e-9
+for n in range(109,200000): assert cM(n)<=bound(n)+1e-9, n
+out={"beta_N":bN,"beta_M":bM,"beta_P":bP}
+for e in (3,4,5,6,9,12,18,30,100):
+    N=10**e
+    out[f"1e{e}"]={"cM":cM(N),"bound":round(bound(N),1)}
+out["max_c_P_17_1000"]=max(((base("P",n) if n<=108 else cM(n)),n) for n in range(17,1001))
+out["max_c_P_17_1e5"]=max(((base("P",n) if n<=108 else cM(n)),n) for n in range(17,100001))
+print(json.dumps(out))
+```
+
+### `alt_bases.py`
+
+```python
+# Which n in [109,326] are obtainable by Prop 4.2 (ANY lane assignment) if M3 bases are only 98..107 and [109,X]?
+from itertools import permutations
+def ell(n,q,r): return (n-r)//q+1
+inN3=lambda a: a>=41 or a in (34,36,37,38,39)
+Mb=set(range(98,108))|set(range(109,292))|{324}
+dom=set(Mb)
+for n in range(109,2000):
+    if n in dom: continue
+    L={r:ell(n,3,r) for r in (1,2,3)}
+    if any(L[rs]>=2 and inN3(L[ri]) and L[rv]<n and L[rv] in dom for rv,ri,rs in permutations((1,2,3))):
+        dom.add(n)
+print("missing from dom in [109,2000):",[n for n in range(109,2000) if n not in dom])
+print("derivable in [292,326]:",sorted(n for n in dom if 292<=n<=326 and n not in Mb))
+```
