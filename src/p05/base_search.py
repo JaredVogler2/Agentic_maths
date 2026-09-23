@@ -20,6 +20,10 @@ A certificate that fails any check is not written; the ledger line gets status R
 
 INFEASIBLE lines are single-solver results (CP-SAT only) and are labelled as such.
 
+--method lanesplit (family M3 only) is an incomplete structured search (solve_lanesplit_M3): the
+single class (r_s, 3) on one lane mod 3, a min-size cover on a second lane, and a cover avoiding
+its moduli on the third, all lifted by the lane lemma.  It reports SAT or UNKNOWN, never INFEASIBLE.
+
 Examples:
     python3 -m src.p05.base_search --family N3 --range 11 100 --time-limit 120 --workers 2
     python3 -m src.p05.base_search --family M3 --n 109 --hint-json SCRATCH/V_17_200.json

@@ -1,0 +1,104 @@
+== environment
+  date_utc=2026-09-23T23:34:19Z commit=f9d2e394135b1c6b745b61d9eb006b6cbcc89de9 branch=claude/optimistic-euler-em45dv
+  dirty:  M src/p05/README.md; M src/p05/base_search.py;?? results/P05/verification/;?? tests/p05/cleanroom_construct.py;
+  Python 3.11.15 | gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 | ortools 9.15.6755
+  sha256 0ea30a3a7de572ba9ca481fe86429b5dfe7fd9bed653f1b0c6df8d881a0db5fa  verifiers/p05_verify.c
+  sha256 73c22ab2a56b47bf9fb6ac25c205179649d359abe388cf071401c0b82b24b2fc  verifiers/p05_verify.py
+  sha256 c386dbfd56c98922adb641cee1f2529c26f8e58e621c0e1886655ac500cb393c  src/p05/construct.py
+  sha256 4e9e474c467f3c10395f623ef9df0732e4439aba3d1ccd60ba1c0fe28a31988f  src/p05/families.py
+  sha256 9b622254812895b78ad2cdaadc3c40eca58ab020a58d3615a9693b050dc9c547  results/P05/verification/verify_bases.py
+  sha256 30953300e60e1a671c0bc96a28e4012b312541ddec259689557094420701838e  results/P05/verification/index_check.py
+  sha256 bef99ef0ee116c42a405b476afa74e6e64fbab3e41a705ee8e1b2a3697cae3a6  results/P05/verification/negative_controls.py
+== build C verifier
+  [wall 0.380s]
+  ok (gcc -O2 -Wall -Wextra -Werror)
+== 1. base certificates: manifest + both verifiers + family predicate
+  ok (sha256sum -c base_manifest.sha256)
+{"total_files": 622, "counts": {"M3": {"files": 242, "pass": 242, "fail": 0}, "N3": {"files": 65, "pass": 65, "fail": 0}, "P": {"files": 315, "pass": 315, "fail": 0}}, "num_failures": 0, "first_failure": null, "n3_using_mod2": 1, "seconds": 39.3}
+  [wall 39.312s]
+  ok (verify_bases.py)
+== 2a. build P covers for every n in [17, 100000]
+  [wall 23.219s]
+  ok (construct --range 17 100000)
+  lines=99984 sha256=c4fc6e6430b93bc02b915832837de096f84415f5e134f9264801569c9d04e46b
+{"file": "/tmp/claude-0/-home-user/0379b1f0-8050-5818-9e5d-05f3c6b3b765/scratchpad/mass/run/sweep_17_100000.jsonl", "range": [17, 100000], "lines": 99984, "expected_lines": 99984, "problems": [], "num_problems": 0, "all_moduli_div_by_3": 99902, "n_not_all_moduli_div_by_3": "17-97, 108", "min_modulus_seen": 3, "max_classes": 224, "max_classes_at_n": 75655}
+  [wall 4.248s]
+  ok (index_check 17..100000 (one certificate per n, in order, no error lines))
+== 2b. C verifier, stream mode, --min-modulus 3 --min-hits 2
+SUMMARY certificates=99984 accept=99984 reject=0 malformed=0 cannot_verify=0 min_hits=2 min_modulus=3 mode=c
+  [wall 9.144s]
+  ok (C --stream 17..100000)
+== 2c. Python verifier, definition mode (not --fast), n in [17, 1500]
+  [wall 0.166s]
+  ok (construct --range 17 1500)
+  ok (17..1500 stream identical to the first 1484 lines of the 17..100000 stream)
+  ok (index_check 17..1500)
+SUMMARY certificates=1484 accept=1484 reject=0 malformed=0 cannot_verify=0 min_hits=2 min_modulus=3 mode=definition
+  [wall 4.601s]
+  ok (Python definition --stream 17..1500)
+== 3. single large instances (C verifier; Python --fast as an extra)
+  [wall 0.096s]
+  ok (construct --n 1000000 (includes its own fast_check))
+  sha256 52144554e63c7b337dd9ea92aaeaa4965138bb232a0ae4288729b85570220e30  classes=281 min_mod 3 all_div3 True
+ACCEPT n=1000000 r=281 min_hits=2 min_modulus=3 mode=c
+  [wall 0.003s]
+  ok (C n=1000000)
+ACCEPT n=1000000 r=281 min_hits=2 min_modulus=3 mode=fast
+  [wall 0.032s]
+  ok (Python --fast n=1000000 (extra))
+  [wall 0.188s]
+  ok (construct --n 10000000 (includes its own fast_check))
+  sha256 289969a90a50f6d612dced9c3852446e491056dd097574bd59d50eda71985156  classes=363 min_mod 3 all_div3 True
+ACCEPT n=10000000 r=363 min_hits=2 min_modulus=3 mode=c
+  [wall 0.017s]
+  ok (C n=10000000)
+ACCEPT n=10000000 r=363 min_hits=2 min_modulus=3 mode=fast
+  [wall 0.079s]
+  ok (Python --fast n=10000000 (extra))
+  [wall 0.561s]
+  ok (construct --n 50000000 (includes its own fast_check))
+  sha256 aa2882f79548bc1ab0ae655c6008bd3a54d2ed43aca0b3db9dd68319b990d641  classes=428 min_mod 3 all_div3 True
+ACCEPT n=50000000 r=428 min_hits=2 min_modulus=3 mode=c
+  [wall 0.079s]
+  ok (C n=50000000)
+ACCEPT n=50000000 r=428 min_hits=2 min_modulus=3 mode=fast
+  [wall 0.351s]
+  ok (Python --fast n=50000000 (extra))
+== negative controls (every line must be REJECTED; a dropped line must fail index_check)
+n=1000 modulus of class 5 increased by 3: brute-force valid=False
+n=60 class 0 duplicated: brute-force valid=False
+n=20 class (1, 2) added: brute-force valid=False
+  ok (negative_controls.py (brute force confirms the small mutants are invalid))
+line 1: REJECT: x = 3 satisfies no congruence (+41 more)
+line 2: REJECT: x = 15310 satisfies no congruence (+2 more)
+line 3: REJECT: x = 383 satisfies no congruence (+8 more)
+line 4: REJECT: modulus 8 is used by 2 classes (first: class 0) (+8 more)
+line 5: REJECT: modulus 12 is used by 2 classes (first: class 1) (+21 more)
+line 6: REJECT: class 0 [1, 2]: modulus < 3
+SUMMARY certificates=6 accept=0 reject=6 malformed=0 cannot_verify=0 min_hits=2 min_modulus=3 mode=c
+  ok (/tmp/claude-0/-home-user/0379b1f0-8050-5818-9e5d-05f3c6b3b765/scratchpad/mass/run/p05_verify rejects all 6 mutants (exit 1))
+line 1: REJECT: x = 1 satisfies 2 congruences (+41 more)
+line 2: REJECT: x = 15310 satisfies no congruence (+2 more)
+line 3: REJECT: x = 383 satisfies no congruence (+8 more)
+line 4: REJECT: modulus 8 is used by classes [0, 21] (+8 more)
+line 5: REJECT: modulus 12 is used by classes [1, 2] (+21 more)
+line 6: REJECT: class 0 [1, 2]: modulus 2 < 3
+SUMMARY certificates=6 accept=0 reject=6 malformed=0 cannot_verify=0 min_hits=2 min_modulus=3 mode=definition
+  ok (python3 verifiers/p05_verify.py rejects all 6 mutants (exit 1))
+line 1: REJECT: x = 3 satisfies no congruence (+41 more)
+line 2: REJECT: x = 15310 satisfies no congruence (+2 more)
+line 3: REJECT: x = 383 satisfies no congruence (+8 more)
+line 4: REJECT: modulus 8 is used by classes [0, 21] (+8 more)
+line 5: REJECT: modulus 12 is used by classes [1, 2] (+21 more)
+line 6: REJECT: class 0 [1, 2]: modulus 2 < 3
+SUMMARY certificates=6 accept=0 reject=6 malformed=0 cannot_verify=0 min_hits=2 min_modulus=3 mode=fast
+  ok (python3 verifiers/p05_verify.py --fast rejects all 6 mutants (exit 1))
+  ok (index_check detects a missing n (line 100 removed))
+== extras
+SUMMARY certificates=99984 accept=99984 reject=0 malformed=0 cannot_verify=0 min_hits=2 min_modulus=3 mode=fast
+  [wall 54.384s]
+  ok (extra: Python --fast --stream 17..100000)
+SUMMARY certificates=4984 accept=4984 reject=0 malformed=0 cannot_verify=0 min_hits=2 min_modulus=3 mode=definition
+  [wall 77.376s]
+  ok (extra: Python definition --stream 17..5000)
+== RESULT: ALL CHECKS PASSED
