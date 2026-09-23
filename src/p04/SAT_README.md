@@ -10,7 +10,7 @@ every class is hit at least `H` times. `H = 3` is the open question and
 |---|---|
 | `src/p04/sat_solver.py` | candidate enumeration, CNF builder, pysat drivers, embedded forward DRAT checker (C source in `CHECKER_C`), ledger writer, CLI |
 | `src/p04/SAT_README.md` | this file |
-| `tests/p04/test_sat.py` | unit tests (plain `unittest`, about 25 s): `python3 tests/p04/test_sat.py` |
+| `tests/p04/test_sat.py` | unit tests (plain `unittest`, 23 tests, about 30 s): `python3 tests/p04/test_sat.py` |
 
 The component is independent of the other solvers:
 
@@ -299,4 +299,143 @@ child processes.
 
 ## Results
 
-RESULTS_PLACEHOLDER
+All the numbers below are in `results/P04/ledger.jsonl` (solver prefix
+`sat_cnf_v1`) and were measured on 2026-09-23. The box has 4 cores, and
+about 6 other agents were running at the same time (load average 6–7), so
+the times are wall-clock, single-thread and noisy. Status labels follow
+`prompts/00_VERIFICATION_PROTOCOL.md`.
+
+### H = 2 cross-check (n = 3..40)
+
+VERIFIED_FINITE_RESULT: CaDiCaL 1.5.3 and Glucose 4 were each run on every
+n from 3 to 40.
+
+* Both give UNSAT exactly for n = 3..10 and 12..16, and SAT for n = 11 and
+  17..40. This matches Myerson–Poon–Simpson and the other components.
+* `verifiers/p04_verify.py` accepted all 26 + 26 SAT models.
+* Every UNSAT answer has a proof that `drat_fwd` verified (DRAT from
+  CaDiCaL, DRUP from Glucose).
+
+Counting by blocking clauses (`tests/p04/test_sat.py`) gives these numbers of
+covers:
+
+| n | 11 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 |
+|---|---|---|---|---|---|---|---|---|---|
+| covers | 2 | 4 | 6 | 18 | 14 | 26 | 84 | 88 | 46 |
+
+They are equal to the counts from `bruteforce_count.py`,
+`cpsat_v1_enumerate` and `dlx.c/inc` in the ledger. The counts agree across
+three encodings and two back ends. No palindromic cover occurs for these n.
+
+### H = 3 (P04)
+
+VERIFIED_FINITE_RESULT, with two caveats. First, it depends on the encoding
+being correct (see the tests). Second, the checker is our own: `drat-trim`
+was not available.
+
+There is **no H = 3 cover for any n ≤ 84.** Every n in 1..84 has an UNSAT
+answer backed by a DRAT proof that `drat_fwd` verified:
+
+* **n = 1..4.** There is no candidate class, so the CNF is trivially UNSAT.
+* **n = 5..80.** CaDiCaL 1.5.3 was run with pairwise encodings and **no
+  symmetry breaking and no lane restriction**, so the result is
+  unconditional. The proofs needed no RAT lemmas. The total was 166 s of
+  solving and 222 s of proof checking.
+* **n = 5..72.** Glucose 4 was run as well, and every run gave UNSAT with a
+  verified DRUP proof. This is a second opinion from a different back end.
+* **n = 81..84.** These runs used `--cnc 3 --sym-depth 200`: incremental
+  cube-and-conquer with the full reflection lex-leader. The stitched proofs
+  were VERIFIED. These four results also rely on the reflection argument in
+  the section on symmetry breaking above.
+
+No run ended SAT, UNKNOWN or ERROR, so no candidate was found. The DLX
+component has independently reached n ≤ 105, and this component agrees
+wherever the two overlap.
+
+### Timings (seconds, 1 thread)
+
+"plain" is CaDiCaL 1.5.3 with pairwise encodings and no symmetry breaking.
+
+| n | plain | DRAT check | proof size | cnc3 | cnc3 + full sym | CP-SAT (ledger) | DLX inc (ledger) |
+|---|---|---|---|---|---|---|---|
+| 60 | 0.18 | 0.14 | 0.55 MB | | | | 0.002 |
+| 70 | 2.5 | 3.0 | 10 MB | | | | 0.05 |
+| 72 | 3.4 | 3.0 | 10 MB | | | 6.5 | 0.10 |
+| 74 | 6.8 | 7.9 | 21 MB | | | | 0.14 |
+| 76 | 11.2 | 14.6 | 37 MB | 6.8 | 5.8 | 19.1 | 0.25 |
+| 78 | 22.8 | 32.3 | 59 MB | | | | 0.41 |
+| 80 | 48.7 | 67.1 | 109 MB | 23.4 | 19.5 | 49.6 (27 on 4 threads) | 0.55 |
+| 81 | | | | | 19.8 (check 19.6, 27 MB) | | 1.1 |
+| 82 | | | | | 26.9 (check 28.3, 39 MB) | | 1.3 |
+| 83 | | | | | 32.4 (check 38.9, 50 MB) | | 1.5 |
+| 84 | | | | | 45.6 (check 64.1, 66 MB) | | 2.1 |
+
+The CP-SAT times are single-thread `cpsat_v1` runs without symmetry
+breaking; the task context also reported about 27 s on 4 threads at n=80.
+
+From these timings:
+
+* Plain CaDiCaL takes about the same time as single-thread CP-SAT: faster at
+  n=72..76 and about equal at n=80.
+* `--cnc 3` is about 2x faster than plain, and adding the symmetry breaking
+  gives about 2.5x.
+* The DLX solver with probing is 50–100x faster than any CDCL setup here. The
+  SAT component is therefore a **confirmation tool, not a frontier tool**.
+* From n=66 to 80, the number of conflicts grows by about 1.26x per unit of
+  n, so it doubles roughly every 3 n.
+* A forward DRAT check costs 1–1.5x the solve time.
+
+Extrapolating, `--cnc 3` with full symmetry breaking should need about 1–2
+min per n around n=86 and about 10 min around n=93, plus the proof check.
+
+**Encodings.** Tested at n=68 with CaDiCaL 1.5.3 and pairwise `--amo`.
+Pairwise `--eo` was the fastest:
+
+| `--eo` | seconds |
+|---|---|
+| pairwise | 1.28 |
+| bitwise | 1.56 |
+| totalizer | 1.91 |
+| mtotalizer | 1.91 |
+| ladder | 1.98 |
+| seqcounter | 2.01 |
+| cardnetwrk | 2.38 |
+
+**Back ends.** Tested at n=74, without symmetry breaking and with
+`--sym-depth 2`:
+
+| back end | sym 0 | sym 2 |
+|---|---|---|
+| CaDiCaL 1.9.5 | 5.6 | 3.8 |
+| CaDiCaL 1.5.3 | 6.1 | 3.8 |
+| Glucose 4 | 8.5 | 6.6 |
+| Kissat 4.0.4 | 11.4 | 8.3 |
+
+**Symmetry depth.** Tested at n=76 with CaDiCaL 1.5.3:
+
+| `--sym-depth` | 0 | 1 | 3 | 6 | 38 (full) |
+|---|---|---|---|---|---|
+| seconds | 11.2 | 9.5 | 8.0 | 7.2 | 7.0 |
+
+**Cube-and-conquer depth.** At n=82 with full symmetry breaking, depths 2,
+3 and 4 took 26.3, 26.9 and 26.0 s.
+
+## Known limitations
+
+* The proof checker is our own, about 320 lines of C. It is tested on
+  genuine and corrupted proofs, but it is not a certified checker such as
+  `cake_lpr`. For a publication-grade claim, re-check the proofs with
+  `drat-trim` (backward mode, core extraction) on a machine that has it.
+  The CNFs can be rebuilt with `sat_solver.py dimacs`, and the SHA-256 of
+  every CNF and proof is in the ledger.
+* The encoding is trusted as follows:
+  * candidate enumeration is compared with a brute force over residues;
+  * H=2 and H=3 statuses are compared with a definition-level DFS for small n;
+  * H=2 counts are compared with three other solvers;
+  * the reflection symmetry is tested by enumeration.
+
+  The CNF is not formally verified.
+* `--sym-depth` and `--cnc` answer SAT/UNSAT only, not counts.
+* `--exclude-moduli` results are conditional.
+* The Glucose back end cannot give checked proofs together with `--cnc`.
+* Finite search cannot decide P04: these results say nothing about n > 84.
