@@ -78,7 +78,7 @@ Remaining risks:
 Plain python3. Every solver run is sequential. The script builds its own binaries in a temporary directory and writes nothing into the repository.
 
 ```
-python3 tests/p04/test_endsearch.py            # default suite: 4,300+ checks, ~2-4 min single core
+python3 tests/p04/test_endsearch.py            # default suite: 4,233 checks, ~2.5 min single core (loaded box)
 python3 tests/p04/test_endsearch.py --quick    # ~2,800 checks, ~30-40 s (used for the mutants)
 python3 tests/p04/test_endsearch.py --slow --only log,production_split   # logged n=71..80; frontier config n=80..84
 python3 tests/p04/test_endsearch.py --src X.c  # test another source file
@@ -133,7 +133,7 @@ Groups:
 
 Results on the current source:
 
-* Default suite: 0 failures, 2 WARN (F3, F4).
+* Default suite: 4,233 checks, 0 failures, 2 WARN (F3, F4).
 * `--slow` groups: 0 failures (reproduced n = 71..80 and the frontier configuration on n = 80..84).
 
 ## 4. Mutation testing (mutant sources in `/tmp/p04_es_review/mut_*.c`)
