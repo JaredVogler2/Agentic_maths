@@ -122,6 +122,41 @@ static int find_row(int a, int m) {
     return -1;
 }
 
+
+/* maximal extension of the current full cover: largest [u,v] containing [1,n] on which every integer lies in
+   exactly one chosen class; returns #short classes (hits < Lshort) on [u,v] and sets *pu,*pv. */
+static int hcount(long long x) {
+    int c = 0;
+    for (int m = 2; m <= n; m++) if (modrow[m] >= 0) { long long a = r_a[modrow[m]]; if (((x - a) % m + m) % m == 0) c++; }
+    return c;
+}
+static int ext_short(int *pu, int *pv) {
+    int u = 1, v = n;
+    while (u > 1 - n && hcount(u - 1) == 1) u--;
+    while (v < 2 * n && hcount(v + 1) == 1) v++;
+    int s = 0;
+    for (int m = 2; m <= n; m++) if (modrow[m] >= 0) {
+        long long a = r_a[modrow[m]];
+        long long first = u + (((a - u) % m) + m) % m;       /* least element >= u */
+        int k = first > v ? 0 : (int)((v - first) / m + 1);
+        if (k < Lshort) s++;
+    }
+    *pu = u; *pv = v;
+    return s;
+}
+static void print_ext(int u, int v, int s) {
+    int N = v - u + 1;
+    printf("XCOVER n=%d t=%.2f base_n=%d shift=%d S=%d CERT {\"n\": %d, \"classes\": [", N, cpu(), n, 1 - u, s, N);
+    int first = 1;
+    for (int m = 2; m <= n; m++) if (modrow[m] >= 0) {
+        int a = r_a[modrow[m]];
+        int a2 = (((a - u) % m) + m) % m + 1;
+        printf("%s[%d, %d]", first ? "" : ", ", a2, m); first = 0;
+    }
+    printf("], \"holes\": []}\n");
+    fflush(stdout);
+}
+
 #define NEXT() (i + 1 < argc ? argv[++i] : (fprintf(stderr, "missing value for %s\n", argv[i]), exit(2), (char *)0))
 int main(int argc, char **argv) {
     uint64_t seed = 1;
@@ -163,6 +198,7 @@ int main(int argc, char **argv) {
     }
     int bestU = nunc + 1, bestS = 1 << 30;   /* best by (U, S) lexicographic */
     int bestS_U0 = 1 << 30;                  /* best S among full covers */
+    int bestXS = 1 << 30;                    /* best S among proper maximal extensions */
     long long it = 0;
     double t0 = cpu();
     int conf[MAXN + 2];
@@ -172,6 +208,8 @@ int main(int argc, char **argv) {
         if (nunc == 0) {
             /* full cover: record, then kick: remove a random short row (or random row) */
             if (nshort < bestS_U0) { bestS_U0 = nshort; print_state("COVER"); if (nshort <= target_S) break; }
+            { int u, v, xs = ext_short(&u, &v);
+              if ((u < 1 || v > n) && xs < bestXS) { bestXS = xs; print_ext(u, v, xs); if (xs <= target_S) break; } }
             /* bump short weights */
             for (int m = 2; m <= n; m++) if (modrow[m] >= 0 && r_short[modrow[m]]) wsr[modrow[m]]++;
             int cand[MAXN + 2], nc = 0;
@@ -224,6 +262,6 @@ int main(int argc, char **argv) {
             if (nunc <= 2) print_state("BEST");
         }
     }
-    printf("FINAL n=%d iters=%lld secs=%.2f bestU=%d bestS=%d bestS_cover=%d\n", n, it, cpu() - t0, bestU, bestS, bestS_U0 == (1 << 30) ? -1 : bestS_U0);
+    printf("FINAL n=%d iters=%lld secs=%.2f bestU=%d bestS=%d bestS_cover=%d bestS_ext=%d\n", n, it, cpu() - t0, bestU, bestS, bestS_U0 == (1 << 30) ? -1 : bestS_U0, bestXS == (1 << 30) ? -1 : bestXS);
     return 0;
 }

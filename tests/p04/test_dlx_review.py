@@ -9,12 +9,18 @@ so these tests attack exactly that code path.  Nothing here is imported from
 tests/p04/test_dlx.py or from any solver; the model below is rebuilt from the
 problem statement.
 
-    python3 tests/p04/test_dlx_review.py              # kill suite (~1 min)
-    python3 tests/p04/test_dlx_review.py --full       # + H=3 n<=90 fast/plain, ledger
-                                                      #   provenance, sanitizer build
-    python3 tests/p04/test_dlx_review.py --mutants    # mutation testing: every mutant
-                                                      #   of dlx.c must be killed
+    python3 tests/p04/test_dlx_review.py              # kill suite (~2 min)
+    python3 tests/p04/test_dlx_review.py --quick      # kill suite, smaller ranges (~30 s)
+    python3 tests/p04/test_dlx_review.py --full       # + frontier samples n=101..112, H=3
+                                                      #   n<=90 fast/plain, ledger provenance,
+                                                      #   sanitizer build (~8 min)
+    python3 tests/p04/test_dlx_review.py --mutants    # mutation testing (quick kill suite):
+                                                      #   every mutant of dlx.c must be killed
+    python3 tests/p04/test_dlx_review.py --mutants --kill-matrix   # every test on every mutant
     python3 tests/p04/test_dlx_review.py --only rows_formula,parts
+
+Scratch files (compiled binaries, mutants) go to /tmp/p04_dlx_review
+(override with P04_DLX_REVIEW_TMP).  Needs gcc and Python >= 3.10.
 
 What is tested (kill suite)
   rows_formula      RESULT "rows" equals an independent count of the classes
@@ -40,6 +46,10 @@ What is tested (kill suite)
   trace_soundness   an instrumented copy of dlx.c prints every row deleted by
                     --probe and by --sym; no deleted row belongs to any cover
                     with R*(p) that extends the node's partial cover.
+  relaxed_probe     the same check for H = 3 / H = 4 instances that do have
+                    covers (instrumented copy in which equal moduli do not
+                    conflict; the probe code itself is unchanged), plus exact
+                    counts against an independent enumeration.
   h3_invariants     the instrumented copy checks, at every node of H = 3 runs,
                     that the incremental counters, the available-row bitset,
                     the uncovered-point set and the sym restriction agree with
@@ -47,6 +57,10 @@ What is tested (kill suite)
   endsearch_nodes   plain dlx / inc node counts (H = 3, n = 71..) equal the
                     independent endsearch counts minus 1.
 Full mode adds
+  replica_h3_large  replica == C on the whole fast-mode tree, H = 3, n = 65..84.
+  frontier_samples  n = 101, 104, 107, 110, 112: the upper tree (levels < 4) and
+                    ~44 random level-4 subtrees per n are identical in C and in
+                    the replica (edges, probe deletions, probe failures).
   h3_fast_vs_plain  H = 3, n = 1..90: fast mode and plain dlx both UNSAT;
                     fast-mode node counts equal those in the ledger.
   ledger_provenance ledger lines n >= 101: source/binary hashes, flags, parts.
@@ -58,7 +72,6 @@ import hashlib
 import json
 import os
 import re
-import shutil
 import subprocess
 import sys
 import tempfile
