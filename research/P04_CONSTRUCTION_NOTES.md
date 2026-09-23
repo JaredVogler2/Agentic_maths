@@ -28,8 +28,10 @@ The 32 files are in `results/P04/construct/near_miss/` (§2). Consequences:
 
 ### Exact counts (CHECKED, §3)
 
-* N≤3(n), the number of IRDCS with ≤ 3 two-hit classes: 0 for n ≤ 36, then 2, 14, 12, 0, 6, 4, 10, 14, 30, 22, 22,
-  24 for n = 37..48.
+* N≤3(n), the number of IRDCS with ≤ 3 two-hit classes: 0 for n = 31..36, then 2, 14, 12, 0, 6, 4, 10, 14, 30, 22,
+  22, 24 for n = 37..48. *[Audit correction: the original said "0 for n ≤ 36". That is false: N≤3 is nonzero at
+  n = 24–26 and 30 (first appearance of T = 3 is n = 24, below; `P04_PROOF_ATTEMPT.md` Table 4.1).
+  `results/P04/construct/counts_lowdefect.txt` covers only n = 31..48.]*
 * N≤2(53) = N≤2(55) = 2, i.e. unique up to reflection.
 * Low-defect covers grow about ×1.1 per unit of n, against about ×1.5 for all IRDCS.
   *[Checker: the ×1.1 figure depends on the fit. A least-squares fit of log N≤3 over the nonzero values for
@@ -40,6 +42,9 @@ The 32 files are in `results/P04/construct/near_miss/` (§2). Consequences:
   and 56, 58–60, 62–67 are open).
   *[Checker correction, §11.3: the T = 2 threshold is **≥ 57**. n = 56 is infeasible (endsearch, UNSAT). n = 60,
   65 and 66 have T = 2 covers (certificates in §11.3). Only 58, 59, 62, 63, 64 and 67 remain open in 53..69.]*
+  *[Audit correction: n = 58 is not open either. `P04_PROOF_ATTEMPT_2.md` §1.1 has a verified T = 2 cover at
+  n = 58, now saved as `near_miss/irdcs_n58_t2_8282f5fff8.json`, so min = 2 at 58. Open in 53..69: 59, 62, 63, 64
+  and 67.]*
 * A crude continuation with growing gaps (CONJECTURE, weak) puts the first T = 1 cover around 80–110 and the first
   H = 3 cover beyond 120.
 
@@ -579,10 +584,13 @@ from earlier data):
 
 | n | 37–39 | 40 | 41–52 | 53 | 54 | 55 | 56 | 57 | 58 | 59 | 60 | 61 | 62–64 | 65 | 66 | 67 | 68 | 69 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| min | 3 | 4 | 3 | 2 | 3 | 2 | 3 | 2 | 2–3 | 2–3 | 2 | 2 | 2–3 | 2 | 2 | 2–3 | 2 | 2 |
+| min | 3 | 4 | 3 | 2 | 3 | 2 | 3 | 2 | 2 *(audit)* | 2–3 | 2 | 2 | 2–3 | 2 | 2 | 2–3 | 2 | 2 |
 
 * The T = 2 "robust-from" threshold is therefore **≥ 57**, not ≥ 55.
-* Open in 53..69: n = 58, 59, 62, 63, 64 and 67.
+* Open in 53..69: n = 59, 62, 63, 64 and 67. *[Audit correction: the checker listed 58 as open, but
+  `P04_PROOF_ATTEMPT_2.md` §1.1 has a verified T = 2 cover at n = 58 (saved as
+  `near_miss/irdcs_n58_t2_8282f5fff8.json`), so min = 2 there. The §11.3 certificates at n = 54, 56, 60, 65 and
+  66 are now also saved as JSON in `near_miss/`; both verifiers ACCEPT each at H = 2 and REJECT it at H = 3.]*
 * At these n, CP-SAT (1 worker, 60 s each) reports the positional model with ≤ 2 two-hit classes INFEASIBLE, and
   also at n = 56. This is a **restricted** model and a single solver, so it says nothing about the full problem.
 * 4 further tabu runs of 15 s at each open n (seeds 11–14; heuristic): the best cover of length exactly n had 3

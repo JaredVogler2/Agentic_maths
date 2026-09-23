@@ -64,7 +64,9 @@ Consequences:
 * The number of classes r is at most ⌊n/3⌋.
 * If q is the smallest modulus, then every x ≤ q is a start and every x ≥ n+1−q is an end.
 * A class with k hits has (n+1)/(k+1) ≤ m ≤ (n−1)/(k−1).
-* If m ≤ n/c then k ≥ c: by (0.1), k+1 ≥ (n+1)/m > c.
+* If m ≤ n/c then k > c−1: by (0.1), k+1 ≥ (n+1)/m > c. *[Referee correction (P04_PROOF_REFEREE.md §6.1): the
+  original "k ≥ c" is false for non-integer c (n = 45, class (10,10), c = 4.5). It is used only with c = 5, where
+  both forms agree.]*
 
 **Lemma 1.2 (Z-disjointness).** Let (a,m) and (a',m') be classes of a cover, with g = gcd(m,m') and L = lcm(m,m').
 
@@ -273,8 +275,12 @@ Sample values of A−B: 2.5 (n=10), 6.5 (n=56), 11.5 (n=100), 41.5 (n=400). ∎
   once), the LP with moduli > n/5 is still infeasible at n = 40, 60, 80, 100.
 * For unrestricted moduli the LP is feasible for all n ≥ 15. It stays feasible after adding the clique cuts
   "all m-classes plus all m'-classes that meet every m-class" (feasible for n = 21..40).
-  **So no linear or weighting argument can reach small moduli.** There the obstruction, if any, is integral
-  (of Mirsky–Newman type).
+  **So no Farkas certificate for this LP relaxation reaches small moduli.** *[Referee correction
+  (P04_PROOF_REFEREE.md §6.5): the original said "no linear or weighting argument", which is overstated. Linear
+  certificates for stronger relaxations (lane or Mirsky–Newman-type valid inequalities, larger cliques,
+  Chvátal–Gomory cuts) are not excluded, and for any fixed n with no cover the integer hull is empty, so some
+  linear certificate exists. Also, the unrestricted LP is feasible already from n = 11 (§6.7).]* The obstruction
+  at small moduli, if any, is integral or needs stronger valid inequalities (of Mirsky–Newman type).
 
 ## 4. Computational findings (CHECKED)
 
@@ -404,8 +410,10 @@ Example for n = 53: (9,9), (10,10), (2,11), (7,12), (8,13), (11,15), (16,16), (5
    * Evaluations at roots of unity are linear in the class-indicator vector, so they cannot contradict the feasible
      LP. They must be combined with "one class per modulus" in a non-linear way, as in Newman's pole argument.
      That has no finite analogue here, because the poles are cancelled by boundary terms.
-2. **Weights, moments, parity-type linear identities.** These are defeated by LP feasibility (n ≥ 15). They work
-   exactly in the large-moduli regime (Theorem B), and the threshold is about n/6.3.
+2. **Weights, moments, parity-type linear identities.** Over the LP relaxation of §3 these are defeated by LP
+   feasibility (n ≥ 15; in fact n ≥ 11). They work exactly in the large-moduli regime (Theorem B), and the
+   threshold is about n/6.3 (unverified remark). *[Referee correction (P04_PROOF_REFEREE.md §6.5–6.6): this
+   applies only to that relaxation; stronger relaxations are not excluded.]*
 3. **"Top of the middle third" rigidity (Theorem A).** It extends only when points near 2n/3 are forced to be
    2nd points of 3-hit classes. Small-modulus classes cover them in general.
 4. **Structural "laws" suggested by small n.** Each turned out false for larger n:
