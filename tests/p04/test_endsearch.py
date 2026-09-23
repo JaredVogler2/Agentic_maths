@@ -44,6 +44,7 @@ import io
 import json
 import os
 import re
+import resource
 import shutil
 import signal
 import subprocess
@@ -278,18 +279,38 @@ def build(src, outdir, name, W=None, sanitize=False, opt="-O2"):
     return out
 
 
-def run_es(binary, args, timeout=600):
+RUN_TIMEOUT = [600]
+
+
+def run_cmd(cmd, timeout, env=None):
+    """subprocess.run in its own session; on timeout the whole process group is killed."""
+    def limit_cpu():   # the kernel kills the child even if this (parent) process dies first
+        resource.setrlimit(resource.RLIMIT_CPU, (int(timeout) + 5, int(timeout) + 10))
+
+    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env,
+                         start_new_session=True, preexec_fn=limit_cpu)
+    try:
+        out, err = p.communicate(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(p.pid, signal.SIGKILL)
+        except OSError:
+            pass
+        p.communicate()
+        return None, "", "TIMEOUT"
+    return p.returncode, out, err
+
+
+def run_es(binary, args, timeout=None):
     """Run endsearch; returns (records, rc, stderr).  records: list of dicts per n."""
     env = dict(os.environ)
     env["ASAN_OPTIONS"] = "detect_leaks=0:abort_on_error=0"
     env["UBSAN_OPTIONS"] = "print_stacktrace=1:halt_on_error=1"
-    try:
-        p = subprocess.run([binary] + [str(a) for a in args], capture_output=True, text=True, timeout=timeout,
-                           env=env)
-    except subprocess.TimeoutExpired:
-        return [], "TIMEOUT", ""
+    rc, out, err = run_cmd([binary] + [str(a) for a in args], timeout or RUN_TIMEOUT[0], env)
+    if rc is None:
+        return [], "TIMEOUT", err
     recs = []
-    for line in p.stdout.splitlines():
+    for line in out.splitlines():
         m = LINE.match(line)
         if m:
             recs.append(dict(n=int(m[1]), H=int(m[2]), status=m[3], count=int(m[4]), nodes=int(m[5]), cert=None,
@@ -298,17 +319,17 @@ def run_es(binary, args, timeout=600):
             c = json.loads(line[5:])
             recs[-1]["cert"] = [tuple(x) for x in c["classes"]]
             recs[-1]["cert_n"] = c["n"]
-    return recs, p.returncode, p.stderr
+    return recs, rc, err
 
 
-def es1(binary, args, timeout=600):
+def es1(binary, args, timeout=None):
     recs, rc, err = run_es(binary, args, timeout)
     if rc != 0 or len(recs) != 1:
         return dict(status="ERROR", count=-1, nodes=-1, cert=None, rc=rc, err=err[-400:])
     return recs[0]
 
 
-def es_range(binary, args, lo, hi, timeout=600):
+def es_range(binary, args, lo, hi, timeout=None):
     recs, rc, err = run_es(binary, list(args) + [lo, hi], timeout)
     ok = rc == 0 and [r["n"] for r in recs] == list(range(lo, hi + 1))
     return ({r["n"]: r for r in recs} if ok else None), rc, err
@@ -650,7 +671,7 @@ def t_sanitize(B, Q):
         (B["s4"], ["-H", 2, "-N", 1000, 1, 5]),
     ]
     for binary, args in cases:
-        recs, rc, err = run_es(binary, args, timeout=600)
+        recs, rc, err = run_es(binary, args)
         bad = rc != 0 or "runtime error" in err or "AddressSanitizer" in err or "Sanitizer" in err
         check(f"sanitizer {os.path.basename(binary)} {' '.join(map(str, args))}", not bad and recs,
               f"rc={rc} {err[-600:]}")
@@ -843,12 +864,12 @@ def run_mutation(args):
         t0 = time.time()
         cmd = [sys.executable, os.path.abspath(__file__), "--quick", "--fail-fast", "--src", path, "--no-frontier",
                "--no-dlx"]
-        try:
-            p = subprocess.run(cmd, capture_output=True, text=True, timeout=args.mutant_timeout)
-            killed = p.returncode != 0
-            first = next((l for l in p.stdout.splitlines() if l.startswith("FAIL")), p.stderr.strip()[-200:])
-        except subprocess.TimeoutExpired:
+        rc, out, err = run_cmd(cmd, args.mutant_timeout)
+        if rc is None:
             killed, first = True, "timeout"
+        else:
+            killed = rc != 0
+            first = next((l for l in out.splitlines() if l.startswith("FAIL")), err.strip()[-200:])
         results.append((name, "KILLED" if killed else "SURVIVED", first[:200]))
         print(f"mutant {name}: {'KILLED' if killed else 'SURVIVED'} ({time.time() - t0:.0f}s) {first[:160]}",
               flush=True)
@@ -875,6 +896,8 @@ def main():
         return run_mutation(args)
     FAIL_FAST[0] = args.fail_fast
     Q = args.quick
+    if Q:
+        RUN_TIMEOUT[0] = 60   # every quick-mode solver run takes well under a second on the pristine source
     bdir = tempfile.mkdtemp(prefix="es_build_")
     t_start = time.time()
     try:

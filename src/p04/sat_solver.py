@@ -425,12 +425,18 @@ def solve_instance(n: int, H: int, solver: str = "cadical153", eo: str = "pairwi
                    exclude_moduli: Iterable[int] = (), proof: bool = False,
                    check_proof: bool = False, dimacs: Optional[str] = None,
                    conflict_limit: Optional[int] = None, proof_dir: Optional[Path] = None,
-                   check_timeout: Optional[float] = None, keep_proof: bool = True) -> dict:
+                   check_timeout: Optional[float] = None, keep_proof: bool = True,
+                   units: Sequence[int] = ()) -> dict:
     """Build, solve and (for SAT) verify one instance, in this process.
 
+    ``units``: extra unit clauses (cube literals) appended to the CNF; they are
+    part of the CNF that is hashed, written and proof-checked.
     Returns a JSON-serialisable result dict (no ledger side effects)."""
     t0 = time.perf_counter()
     inst = build_cnf(n, H, eo, amo, sym_depth, min_modulus, exclude_moduli)
+    if units:
+        inst.clauses = inst.clauses + [[int(u)] for u in units]
+        inst.options = dict(inst.options, units=[int(u) for u in units])
     t_build = time.perf_counter() - t0
     cnf_sha = inst.sha256()
     res = {"n": n, "H": H, "solver": solver, "options": inst.options,
@@ -470,6 +476,82 @@ def solve_instance(n: int, H: int, solver: str = "cadical153", eo: str = "pairwi
     return res
 
 
+def cube_literals(inst: CNFInstance, point: int = 1) -> List[int]:
+    """Class variables whose class contains ``point``.  The CNF contains the
+    clause OR(these variables) (the at-least-one half of the exactly-one
+    constraint of that point; for the pysat encodings the equivalent
+    CardEnc.equals clauses), so every model sets one of them: the cubes
+    F & (x_c) for these c are exhaustive."""
+    return [i + 1 for i, (a, m, el) in enumerate(inst.classes) if point in el]
+
+
+def solve_cubes(n: int, H: int, jobs: int = 1, time_limit: Optional[float] = None, point: int = 1,
+                printer=None, **kw) -> dict:
+    """Split on the class covering ``point`` and solve every cube (in child processes).
+
+    UNSAT iff every cube is UNSAT; SAT as soon as one cube is SAT (the model
+    is verified like any other).  With check_proof every cube's DRAT proof is
+    checked against its own CNF (= F plus the cube's unit clause)."""
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    kw = dict(kw)
+    kw.pop("units", None)
+    inst = build_cnf(n, H, kw.get("eo", "pairwise"), kw.get("amo", "pairwise"), kw.get("sym_depth", 0),
+                     kw.get("min_modulus", 2), kw.get("exclude_moduli", ()))
+    lits = cube_literals(inst, point)
+    t0 = time.perf_counter()
+    cubes = []
+    found = None
+    with ThreadPoolExecutor(max_workers=max(1, int(jobs))) as ex:
+        futs = {ex.submit(solve_with_limit, time_limit, True, n=n, H=H, units=[v], **kw): v for v in lits}
+        for fut in as_completed(futs):
+            v = futs[fut]
+            r = fut.result()
+            a, m, _ = inst.classes[v - 1]
+            row = {"cube": [a, m], "status": r.get("status"), "seconds": r.get("seconds"),
+                   "conflicts": (r.get("solver_stats") or {}).get("conflicts")}
+            if "proof_check" in r:
+                row["proof_check"] = r["proof_check"].get("result")
+                row["proof_bytes"] = r.get("proof", {}).get("bytes")
+                row["proof_sha256"] = r.get("proof", {}).get("sha256")
+                row["cnf_sha256"] = r.get("cnf", {}).get("sha256")
+            if r.get("error"):
+                row["error"] = r["error"]
+            cubes.append(row)
+            if printer:
+                printer(f"   cube x==({a} mod {m}) covers {point}: {row['status']} {row['seconds']}s"
+                        + (f" proof={row.get('proof_check')}" if 'proof_check' in row else ""))
+            if r.get("status") == "SAT" and found is None:
+                found = r
+                for f in futs:
+                    f.cancel()
+    statuses = [c["status"] for c in cubes]
+    if found is not None:
+        res = dict(found)
+    else:
+        res = {"n": n, "H": H, "solver": kw.get("solver", "cadical153")}
+        if any(s_ == "ERROR" for s_ in statuses):
+            res["status"] = "ERROR"
+            res["error"] = "cube error"
+        elif len(cubes) == len(lits) and all(s_ == "UNSAT" for s_ in statuses):
+            res["status"] = "UNSAT"
+        else:
+            res["status"] = "UNKNOWN"
+            res["note_extra"] = f"{statuses.count('UNSAT')}/{len(lits)} cubes UNSAT, rest undecided"
+    res["options"] = dict(inst.options, cubes=f"class covering point {point}", jobs=int(jobs))
+    res["cnf"] = {"vars": inst.nvars, "clauses": len(inst.clauses), "sha256": inst.sha256(), **inst.stats}
+    res["seconds"] = round(time.perf_counter() - t0, 3)
+    res["cpu_seconds_sum"] = round(sum(c.get("seconds") or 0 for c in cubes), 3)
+    res["cubes"] = sorted(cubes, key=lambda c: c["cube"][1])
+    res["num_cubes"] = len(lits)
+    if kw.get("check_proof") and res["status"] == "UNSAT":
+        ok = all(c.get("proof_check") == "VERIFIED" for c in cubes)
+        res["proof_check"] = {"result": "VERIFIED" if ok else "NOT ALL VERIFIED",
+                              "per_cube": "see params.cubes",
+                              "exhaustiveness": f"F contains the at-least-one clause of point {point}, whose "
+                                                f"literals are exactly the {len(lits)} cube literals"}
+    return res
+
+
 def _worker_main(argv):
     """Internal: run solve_instance with JSON kwargs, print JSON result."""
     kwargs = json.loads(argv[0])
@@ -482,10 +564,12 @@ def _worker_main(argv):
     return 0
 
 
-def solve_with_limit(time_limit: Optional[float], **kwargs) -> dict:
-    """solve_instance in a child process, killed after time_limit seconds (UNKNOWN)."""
-    if not time_limit:
+def solve_with_limit(time_limit: Optional[float], force_subprocess: bool = False, **kwargs) -> dict:
+    """solve_instance in a child process, killed after time_limit seconds (UNKNOWN).
+    Without a limit the instance runs in this process unless force_subprocess."""
+    if not time_limit and not force_subprocess:
         return solve_instance(**kwargs)
+    time_limit = time_limit or None
     cmd = [sys.executable, str(Path(__file__).resolve()), "_worker", json.dumps(kwargs)]
     t0 = time.perf_counter()
     try:
@@ -530,6 +614,10 @@ def ledger_record(res: dict, extra_note: str = "", time_limit: Optional[float] =
         params["proof"] = res["proof"]
     if "proof_check" in res:
         params["proof_check"] = res["proof_check"]
+    if "cubes" in res:
+        params["cubes"] = res["cubes"]
+        params["num_cubes"] = res.get("num_cubes")
+        params["cpu_seconds_sum"] = res.get("cpu_seconds_sum")
     if "certificate" in res:
         params["certificate"] = res["certificate"]
         params["verified_by"] = "verifiers/p04_verify.py verify()"
@@ -554,8 +642,10 @@ def ledger_record(res: dict, extra_note: str = "", time_limit: Optional[float] =
         notes.append(f"RESTRICTED: min modulus {opts['min_modulus']}")
     if extra_note:
         notes.append(extra_note)
-    return {"n": n, "min_hits": H, "solver": f"{FAMILY}/{solver}", "status": status,
-            "seconds": res.get("seconds"), "threads": 1, "params": params, "note": "; ".join(notes)}
+    fam = FAMILY + ("_cubes" if "cubes" in res else "")
+    threads = int(opts.get("jobs", 1)) if "cubes" in res else 1
+    return {"n": n, "min_hits": H, "solver": f"{fam}/{solver}", "status": status,
+            "seconds": res.get("seconds"), "threads": threads, "params": params, "note": "; ".join(notes)}
 
 
 def write_candidate(res: dict, cand_dir: Path = DEFAULT_CAND_DIR) -> Tuple[Path, bool, str]:
@@ -1004,6 +1094,9 @@ def _add_model_args(ap):
     ap.add_argument("--no-ledger", action="store_true")
     ap.add_argument("--note", default="")
     ap.add_argument("--cand-dir", default=str(DEFAULT_CAND_DIR))
+    ap.add_argument("--cubes", action="store_true",
+                    help="split on the class covering point 1 (one child process per cube)")
+    ap.add_argument("--jobs", type=int, default=1, help="parallel cubes (keep <= 2 on the shared box)")
 
 
 def _kwargs_from(args, n) -> dict:
@@ -1017,7 +1110,11 @@ def _kwargs_from(args, n) -> dict:
 
 def _run_and_record(args, n, printer=print) -> dict:
     kw = _kwargs_from(args, n)
-    res = solve_with_limit(args.time_limit, **kw)
+    if getattr(args, "cubes", False):
+        kw.pop("dimacs", None)
+        res = solve_cubes(time_limit=args.time_limit, jobs=args.jobs, printer=printer, **kw)
+    else:
+        res = solve_with_limit(args.time_limit, **kw)
     res.setdefault("options", {"eo": args.eo, "amo": args.amo, "sym_depth": args.sym_depth,
                                "min_modulus": args.min_modulus, "exclude_moduli": kw["exclude_moduli"]})
     res.setdefault("solver", args.solver)
@@ -1038,10 +1135,14 @@ def _run_and_record(args, n, printer=print) -> dict:
            f"solver={args.solver} eo={args.eo} amo={args.amo} sym={args.sym_depth} "
            f"vars={res.get('cnf', {}).get('vars', '?')} clauses={res.get('cnf', {}).get('clauses', '?')} "
            f"conflicts={st.get('conflicts', '?')}")
-    if pc:
+    if pc and not res.get("cubes"):
         msg += f" proof={pc.get('result')} ({pc.get('seconds')}s, {res.get('proof', {}).get('bytes')} B)"
+    elif pc:
+        msg += f" proof={pc.get('result')} (all cubes)"
     if res.get("certificate"):
         msg += f" cert={res['certificate']['classes']} verified={res.get('verified')}"
+    if res.get("cubes"):
+        msg += f" cubes={res.get('num_cubes')} jobs={args.jobs} cpu_sum={res.get('cpu_seconds_sum')}s"
     if res.get("error"):
         msg += f" error={res['error']}"
     printer(msg)
