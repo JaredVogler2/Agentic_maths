@@ -262,8 +262,12 @@ class TestProofs(unittest.TestCase):
         p = self.dir / "xor2.drat"
         p.write_bytes(data)
         self.assertEqual(S.check_drat(g, p)["result"], "VERIFIED")
-        p.write_bytes(b"a" + enc(-2) + b"\x00" + b"a\x00")  # (-2) is not RUP
-        self.assertEqual(S.check_drat(g, p)["result"], "FAILED")
+        # on the satisfiable formula (1 v 2) the lemma (-1) is neither RUP nor RAT
+        f = self._write("one.cnf", "p cnf 2 1\n1 2 0\n")
+        p.write_bytes(b"a" + enc(-1) + b"\x00" + b"a\x00")
+        self.assertEqual(S.check_drat(f, p)["result"], "FAILED")
+        p.write_bytes(b"a" + enc(1) + enc(2) + b"\x00")  # a copy of the clause: valid, no refutation
+        self.assertEqual(S.check_drat(f, p)["result"], "NOT VERIFIED")
 
 
 class TestCLI(unittest.TestCase):

@@ -29,9 +29,10 @@ What is compared against what
     sum(nodes of parts) = nodes(unsplit) + (K-1) * (#nodes above depth D),
     i.e. every node at depth >= D is explored by exactly one part.
   * -S / -s (reflection symmetry): SAT iff a cover exists, on the full and on
-    restricted instances (including instances where EVERY cover has 1 and n
-    in the same class, which a `>=` instead of `>` cut would lose); certificates
-    are checked by verifiers/p04_verify.py.
+    restricted instances; certificates are checked by verifiers/p04_verify.py.
+    A test build with only the "-S is not valid with -c" refusal removed must
+    count exactly the covers with mod(1) <= mod(n) (= (#covers + #covers with 1
+    and n in one class) / 2), which pins down the lazy cut itself.
   * -DW=2 and -DW=4 builds give identical output (word boundary at 64).
   * AddressSanitizer + UBSan builds on many small cases and at the n limits.
   * run_frontier.py driven with fake part binaries (crash, kill, silence,
@@ -524,20 +525,6 @@ def t_split(B, Q):
             check(f"-S split H=2 n={n} K={K} D={D}: some part SAT", sat, "")
 
 
-def find_same_class_instances(max_n):
-    """Restricted H=2 instances (-m M / -t T -L 3) that have covers, all of which put
-    1 and n in the same class.  -S (and -s) must still answer SAT on them."""
-    out = []
-    for n in range(5, max_n + 1):
-        for label, args, kw in [(f"-m {M}", ["-m", M], dict(min_mod=M)) for M in (2, 3, 4, 5, 6)] + \
-                               [(f"-t {T} -L 3", ["-t", T, "-L", 3], dict(cap=(T, 3))) for T in (0, 1, 2)]:
-            covs = enumerate_covers(n, 2, **kw)
-            if covs and all(mod_through(sorted(c), 1) == mod_through(sorted(c), n) and
-                            any((1 - a) % m == 0 and (n - a) % m == 0 for a, m in c) for c in covs):
-                out.append((n, label, args, len(covs)))
-    return out
-
-
 def t_symmetry(B, Q):
     hi = 34 if Q else 45
     certs = []
@@ -594,12 +581,23 @@ def t_symmetry(B, Q):
                 e = es1(B["w4"], ["-H", 2, flag, "-t", T, "-L", 3, n])
                 check(f"{flag} -t {T} -L 3 n={n} SAT iff cover", (e["status"] == "SAT") == has,
                       f"{e.get('line')} ref {has}")
-    same = find_same_class_instances(16 if Q else 20)
-    check("found instances whose covers all put 1 and n in one class", len(same) > 0, "none found")
-    for n, label, args, nc in same:
-        for flag in ("-S", "-s"):
-            e = es1(B["w4"], ["-H", 2, flag] + args + [n])
-            check(f"{flag} same-class instance n={n} {label} ({nc} covers) SAT", e["status"] == "SAT", str(e))
+    # -S in COUNT mode (test build with only the "-S is not valid with -c" refusal removed): the lazy cut
+    # must keep exactly the covers with mod(1) <= mod(n), i.e. (#covers + #covers with 1 and n in one class)/2
+    if B.get("sc") is None:
+        warn("-S count", "could not build the -S -c test binary (refusal line not found)")
+        return
+    hi = 20 if Q else 24
+    for label, args, kw in (("", [], {}), ("-m 3", ["-m", 3], dict(min_mod=3)),
+                            ("-t 1 -L 3", ["-t", 1, "-L", 3], dict(cap=(1, 3)))):
+        got, rc, err = es_range(B["sc"], ["-H", 2, "-S", "-c"] + args, 3, hi)
+        for n in range(3, hi + 1):
+            covs = enumerate_covers(n, 2, **kw)
+            keep = [c for c in covs if mod_through(sorted(c), 1) <= mod_through(sorted(c), n)]
+            same = sum(1 for c in covs if any((1 - a) % m == 0 and (n - a) % m == 0 for a, m in c))
+            check(f"-S {label} n={n}: kept covers == (all + same-class)/2",
+                  len(keep) * 2 == len(covs) + same, f"{len(keep)} {len(covs)} {same}")
+            check(f"-S -c {label} n={n} count == #covers with mod(1) <= mod(n)",
+                  got and got[n]["count"] == len(keep), f"endsearch {got and got[n]['line']} ref {len(keep)}")
 
 
 def t_w2_w4(B, Q):
@@ -667,12 +665,23 @@ def t_dlx(B, Q):
         return
     got, rc, err = es_range(B["w4"], ["-H", 3, "-c"], 30, 60 if Q else 68)
     for n in range(30, (60 if Q else 68) + 1):
-        r = subprocess.run([DLX_BIN, "-n", str(n), "--min-hits", "3"], capture_output=True, text=True, timeout=300)
+        r = subprocess.run([DLX_BIN, "-n", str(n), "--min-hits", "3", "--engine", "dlx"], capture_output=True,
+                           text=True, timeout=300)
         m = re.search(r'^RESULT (\{.*\})$', r.stdout, re.M)
         d = json.loads(m[1]) if m else {}
         check(f"DLX H=3 n={n}: nodes(endsearch) == nodes(dlx)+1, status equal",
               got and d and got[n]["nodes"] == d["nodes"] + 1 and got[n]["status"] == d["status"],
               f"endsearch {got and got[n]['line']} dlx {d.get('nodes')} {d.get('status')}")
+    hi = 26 if Q else 30
+    got, rc, err = es_range(B["w4"], ["-H", 2, "-c"], 3, hi)
+    for n in range(3, hi + 1):
+        r = subprocess.run([DLX_BIN, "-n", str(n), "--min-hits", "2", "--engine", "dlx"], capture_output=True,
+                           text=True, timeout=300)
+        m = re.search(r'^RESULT (\{.*\})$', r.stdout, re.M)
+        d = json.loads(m[1]) if m else {}
+        check(f"DLX H=2 n={n}: count equal, nodes(endsearch) == nodes(dlx)+1",
+              got and d and got[n]["count"] == d["count"] and got[n]["nodes"] == d["nodes"] + 1,
+              f"endsearch {got and got[n]['line']} dlx {d.get('count')}/{d.get('nodes')}")
 
 
 def t_log(B, Q):
@@ -820,7 +829,10 @@ def run_mutation(args):
     os.makedirs(MUT_DIR, exist_ok=True)
     src = open(SRC_DEFAULT).read()
     results = []
+    only = set(filter(None, args.mutants.split(",")))
     for name, old, new in MUTANTS:
+        if only and name not in only:
+            continue
         if src.count(old) != 1:
             results.append((name, "NOT-APPLIED", f"pattern occurs {src.count(old)} times"))
             print(f"mutant {name}: NOT APPLIED", flush=True)
@@ -856,7 +868,8 @@ def main():
     ap.add_argument("--no-dlx", action="store_true")
     ap.add_argument("--only", default="", help="comma-separated group names")
     ap.add_argument("--mutation", action="store_true")
-    ap.add_argument("--mutant-timeout", type=int, default=900)
+    ap.add_argument("--mutants", default="", help="with --mutation: comma-separated subset of mutant names")
+    ap.add_argument("--mutant-timeout", type=int, default=290)
     args = ap.parse_args()
     if args.mutation:
         return run_mutation(args)
@@ -866,7 +879,14 @@ def main():
     t_start = time.time()
     try:
         try:
-            B = dict(w4=build(args.src, bdir, "es_w4", W=4), w2=build(args.src, bdir, "es_w2", W=2),
+            txt = open(args.src).read()
+            refusal = 'if (opt_lazy && opt_count) { fprintf(stderr, "-S is not valid with -c\\n"); return 2; }'
+            sc = None
+            if refusal in txt:
+                scsrc = os.path.join(bdir, "es_Sc.c")
+                open(scsrc, "w").write(txt.replace(refusal, ""))
+                sc = build(scsrc, bdir, "es_Sc", W=4)
+            B = dict(sc=sc, w4=build(args.src, bdir, "es_w4", W=4), w2=build(args.src, bdir, "es_w2", W=2),
                      s4=build(args.src, bdir, "es_s4", W=4, sanitize=True),
                      s2=build(args.src, bdir, "es_s2", W=2, sanitize=True))
         except RuntimeError as ex:
