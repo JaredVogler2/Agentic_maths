@@ -544,7 +544,8 @@ def main(argv=None):
     w("")
     w(f"Not in the ledger: the two-hit-class scans (log `secs` fields: {scan_secs / 3600:.2f} h so far, "
       f"single thread, plus any n still running) and the low-defect counts ({lowdef_secs / 3600:.2f} h). "
-      "Agent-reported compute for proofs, reviews and the construction line is listed in `results/P04/REPORT.md`.")
+      "Agent-reported compute for proofs, reviews and the construction line is not in the ledger; see "
+      "`RESEARCH_STATUS.md` (Compute spent) and the P04 report.")
     w("")
     md = "\n".join(L) + "\n"
 
