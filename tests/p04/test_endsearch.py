@@ -646,9 +646,6 @@ def t_w2_w4(B, Q):
                   f"{a[n]['line']} | {b[n]['line']}")
             if a[n]["cert"]:
                 check(f"H=2 n={n} (W=4) cert valid", check_cover(n, 2, a[n]["cert"]), str(a[n]["cert"]))
-            if n >= 64 and a[n]["cert"]:
-                # a cover of [1, n] with n >= 64 exercises the second word
-                check(f"H=2 n={n} cert covers points >= 64", True)
     # both builds agree at the top of their range under a node limit (and with -o 3 / -S)
     for binary, n in ((B["w2"], 127), (B["w4"], 127), (B["w4"], 200), (B["w4"], 255)):
         for extra in ([], ["-o", 3], ["-S"], ["-o", 1, "-p", "1/3", "-d", 3]):
