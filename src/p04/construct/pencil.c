@@ -117,12 +117,10 @@ int main(int argc, char **argv) {
     for (int i = 0; i < Wd; i++) { pt[i] = n + 1 + i; pt[Wd + i] = -i; }
     long long inst = 0, withc = 0;
     clock_t t0 = clock();
-    int idx[3];
-    for (idx[0] = 0; idx[0] < P; idx[0]++)
-        for (idx[1] = (K >= 2 ? idx[0] + 1 : P); K < 2 ? idx[1] == P : idx[1] < P; idx[1]++)
-            for (idx[2] = (K >= 3 ? idx[1] + 1 : P); K < 3 ? idx[2] == P : idx[2] < P; idx[2]++) {
-                int pts[3];
-                for (int t = 0; t < K; t++) pts[t] = pt[idx[t]];
+    for (int i0 = 0; i0 < P; i0++)
+        for (int i1 = (K >= 2 ? i0 + 1 : 0); i1 < (K >= 2 ? P : 1); i1++)
+            for (int i2 = (K >= 3 ? i1 + 1 : 0); i2 < (K >= 3 ? P : 1); i2++) {
+                int pts[3] = {pt[i0], pt[i1], pt[i2]};
                 inst++;
                 if (instance(pts, K)) {
                     withc++;
@@ -134,7 +132,6 @@ int main(int argc, char **argv) {
                     printf("]}\n");
                     fflush(stdout);
                 }
-                if (K < 3) break;
             }
     printf("SUMMARY n=%d H=%d T=%d k=%d W=%d instances=%lld with_cover=%lld nodes=%lld secs=%.2f\n", n, Hmin, T, K, Wd, inst, withc, nodes, (double)(clock() - t0) / CLOCKS_PER_SEC);
     return 0;

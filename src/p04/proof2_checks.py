@@ -2,12 +2,15 @@
 """P04 proof attempt 2: exact checks (see research/P04_PROOF_ATTEMPT_2.md).
 
 Subcommands
+  verifyB6 [NMAX]    LP-free exact verification of the embedded Theorem B6 certificate
+                     (vertex check of the class bound; A(n)-B(n) exactly for 7<=n<=NMAX)
+  smallB6            exact per-n Farkas certificates for 6<=n<=53 (moduli > n/6), brute force at n=11
+  stressB6 [JSON]    random-point and all-discrete-class stress test of the class bound
   thmB6 [Q R]        build, rationalize and EXACTLY verify the continuum certificate for
                      "every H=3 cover has a modulus <= n/6" (Theorem B6), then check
                      A(n) > B(n) exactly for all n below the analytic tail bound.
   scan TH Q R        float continuum LP margin for threshold TH (e.g. 10/63)
   certs              verify the IRDCS certificates quoted in the write-up (definition level)
-  bands FILE...      structural statistics of enumerated covers (lines 'SOL a,m a,m ...')
 
 Everything marked 'exact' uses fractions.Fraction only; the LP (OR-Tools GLOP) is used
 solely to *find* candidate weights, which are then rationalized and re-checked exactly.
@@ -269,7 +272,9 @@ def hits(n, a, m):
     return (n - a) // m + 1
 
 
-def load_cert(path):
+def load_cert(path=None):
+    if path is None or path == 'embedded':
+        return PL(0, 1, [Fr(x) for x in B6_W]), PL(Fr(1, 6), HALF, [Fr(x) for x in B6_U]), None
     import json
     d = json.load(open(path))
     w = PL(0, 1, [Fr(x) for x in d['w']])
@@ -305,6 +310,122 @@ def stressB6(path, samples=100000, seed=1):
         print(f"n={n}: {cnt} admissible classes with m>n/6, max(W-U) = {float(mx):.6f}")
 
 
+def farkas_n(n, mmin, D=840):
+    """exact Farkas certificate that no fractional H=3 cover of [1,n] uses only moduli >= mmin:
+    point weights w_x (rationalized LP optimum), u_m = max(0, max_a W(a,m)) computed exactly,
+    success iff sum_x w_x - sum_m u_m > 0 (independent re-implementation of the referee's check)"""
+    from ortools.linear_solver import pywraplp
+    C = [(a, m, list(range(a, n + 1, m))) for m in range(max(2, mmin), (n - 1) // 2 + 1)
+         for a in range(1, min(m, n - 2 * m) + 1)]
+    if not C:
+        return True, None
+    lp = pywraplp.Solver.CreateSolver('GLOP')
+    w = {x: lp.NumVar(-1, 1, '') for x in range(1, n + 1)}
+    ms = sorted({m for _, m, _ in C})
+    u = {m: lp.NumVar(0, lp.infinity(), '') for m in ms}
+    for a, m, S in C:
+        lp.Add(sum(w[x] for x in S) <= u[m])
+    lp.Maximize(sum(w.values()) - sum(u.values()))
+    lp.Solve()
+    wr = {x: Fr(round(w[x].solution_value() * D), D) for x in w}
+    ur = {m: Fr(0) for m in ms}
+    for a, m, S in C:
+        ur[m] = max(ur[m], sum(wr[x] for x in S))
+    gap = sum(wr.values()) - sum(ur.values())
+    return gap > 0, gap
+
+
+def h3_exists_bruteforce(n):
+    """plain leftmost-point backtracking for an H=3 cover of [1,n] (tiny n only)"""
+    cls = {}
+    for m in range(2, n):
+        for a in range(1, m + 1):
+            if a + 2 * m <= n:
+                cls.setdefault(a, []).append((m, frozenset(range(a, n + 1, m))))
+    def rec(covered, used):
+        x = next((y for y in range(1, n + 1) if y not in covered), None)
+        if x is None:
+            return True
+        for m in range(2, n):
+            if m in used:
+                continue
+            a = (x - 1) % m + 1
+            if a != x and a not in covered:
+                continue
+            S = frozenset(range(a, n + 1, m))
+            if len(S) < 3 or (S & covered):
+                continue
+            if rec(covered | S, used | {m}):
+                return True
+        return False
+    return rec(frozenset(), frozenset())
+
+
+def smallB6(lo=6, hi=53):
+    bad = []
+    for n in range(lo, hi + 1):
+        ok, gap = farkas_n(n, n // 6 + 1)
+        if not ok:
+            bad.append(n)
+    print(f"exact per-n Farkas certificates (moduli > n/6), n={lo}..{hi}: missing at {bad}")
+    for n in bad:
+        print(f"  n={n}: brute-force H=3 cover exists? {h3_exists_bruteforce(n)}")
+
+
+CERTS = {
+    53: [(6, 9), (9, 10), (10, 11), (4, 12), (5, 13), (8, 14), (11, 15), (14, 16), (3, 17), (17, 18), (7, 20),
+         (13, 21), (1, 22), (2, 23), (12, 26)],
+    55: [(4, 9), (7, 10), (8, 11), (12, 13), (6, 14), (14, 15), (10, 16), (16, 17), (3, 18), (5, 19), (15, 20),
+         (11, 21), (1, 22), (2, 26), (9, 27), (18, 28)],
+    57: [(6, 9), (10, 10), (5, 11), (11, 12), (13, 13), (4, 14), (14, 15), (2, 17), (7, 18), (3, 19), (17, 20),
+         (12, 22), (8, 23), (21, 24), (1, 27), (9, 39)],
+    570: [(4, 8), (6, 9), (9, 10), (2, 12), (8, 13), (3, 14), (10, 15), (16, 16), (5, 18), (18, 19), (1, 21),
+          (13, 22), (7, 23), (27, 27), (11, 35)],
+}
+
+
+def certs():
+    for key, cl in CERTS.items():
+        n = 57 if key == 570 else key
+        verify_cover(n, cl, H=2)
+        two = [(a, a + m) for a, m in cl if hits(n, a, m) == 2]
+        print(f"n={n}: valid IRDCS, {len(cl)} classes, 2-hit classes {two}")
+
+
+# Theorem B6 certificate (exact; found by thmB6 with Q=60, R=20, den=4000, lipw=12)
+B6_W = ['0', '67/500', '457/2000', '311/1000', '1551/4000', '473/1000', '2253/4000', '1297/2000', '367/500', '3253/4000', '3571/4000', '377/400', '3969/4000', '249/250', '1', '1941/2000', '114/125', '1667/2000', '2949/4000', '491/800', '1907/4000', '617/2000', '217/2000', '-73/1000', '-873/4000', '-1481/4000', '-387/800', '-2253/4000', '-2579/4000', '-2857/4000', '-1473/2000', '-2857/4000', '-2579/4000', '-2253/4000', '-387/800', '-1481/4000', '-873/4000', '-73/1000', '217/2000', '617/2000', '1907/4000', '491/800', '2949/4000', '1667/2000', '114/125', '1941/2000', '1', '249/250', '3969/4000', '377/400', '3571/4000', '3253/4000', '367/500', '1297/2000', '2253/4000', '473/1000', '1551/4000', '311/1000', '457/2000', '67/500', '0']  # w(i/60), i=0..60
+B6_U = ['2167/1000', '246/125', '7511/4000', '277/160', '1239/800', '591/400', '2761/2000', '5113/4000', '4993/4000', '1171/1000', '4327/4000', '539/500', '4199/4000', '3709/4000', '3097/4000', '2091/4000', '501/2000', '1/4000', '1/4000', '1/4000', '1/4000']  # U(1/6 + j/60), j=0..20
+
+
+def verifyB6(nmax_exact=None):
+    """LP-free exact verification of the embedded Theorem B6 certificate."""
+    th = Fr(1, 6)
+    w = PL(0, 1, [Fr(x) for x in B6_W])
+    U = PL(th, HALF, [Fr(x) for x in B6_U])
+    assert w.v[0] == 0 and w.v[-1] == 0 and min(U.v) >= 0 and max(w.v) == 1
+    nverts, worst = class_bound_check(w, U, th, 60)
+    print(f"class bound: {nverts} vertices of the arrangement in D, max(F-U) = {worst[0]}  -> {'OK' if worst[0] <= 0 else 'FAIL'}")
+    margin = w.integral() - U.integral()
+    Lw, LU, Umax = w.lip(), U.lip(), U.vmax()
+    const = Lw / 2 + Umax + LU / 12
+    N0 = floor(const / margin) + 1
+    print(f"int w = {w.integral()}, int U = {U.integral()}, margin = {margin} = {float(margin):.6f}")
+    print(f"Lip w = {Lw}, Lip U = {LU}, max U = {Umax}; tail constant = {const} = {float(const):.4f}; tail valid for n >= {N0}")
+    hi = nmax_exact or N0
+    bad, bad2 = [], []
+    for n in range(7, hi + 1):
+        if (n - 1) // 2 < n // 6 + 1:
+            continue
+        dlt = A_of(w, n) - B_of(U, th, n)
+        if dlt <= 0:
+            bad.append(n)
+        if dlt <= 2:
+            bad2.append(n)
+    print(f"exact A(n)-B(n) for 7<=n<={hi}: A<=B exactly at n in {bad}")
+    print(f"exact: A(n)-B(n) <= 2 at n in [..] with max n = {max(bad2)}; tail gives A-B>2 for n >= {floor((const + 2) / margin) + 1}")
+    return worst[0] <= 0
+
+
 def main(argv):
     cmd = argv[1] if len(argv) > 1 else 'thmB6'
     if cmd == 'thmB6':
@@ -314,7 +435,13 @@ def main(argv):
         if len(argv) > 4:
             dump_cert(res, argv[4])
     elif cmd == 'stressB6':
-        stressB6(argv[2] if len(argv) > 2 else '/tmp/p04_proof2/certB6.json')
+        stressB6(argv[2] if len(argv) > 2 else 'embedded')
+    elif cmd == 'verifyB6':
+        verifyB6(int(argv[2]) if len(argv) > 2 else 900)
+    elif cmd == 'smallB6':
+        smallB6()
+    elif cmd == 'certs':
+        certs()
     elif cmd == 'scan':
         th = Fr(argv[2])
         Q, R = int(argv[3]), int(argv[4])
