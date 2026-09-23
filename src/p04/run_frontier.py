@@ -65,17 +65,21 @@ def run_n(n, H, K, D, sym, extra):
     t0 = time.time()
     for k in range(K):
         cmd = [BIN, "-H", str(H)] + (["-S"] if sym else []) + ["-p", f"{k}/{K}", "-d", str(D)] + extra + [str(n)]
-        procs.append((cmd, subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)))
+        procs.append((k, cmd, subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)))
     parts = []
-    for cmd, p in procs:
+    for k, cmd, p in procs:
         out, err = p.communicate()
-        parts.append({"cmd": " ".join(cmd), "rc": p.returncode, "out": out.strip(), "err": err.strip()[-500:]})
+        parts.append({"k": k, "cmd": " ".join(cmd), "rc": p.returncode, "out": out.strip(), "err": err.strip()[-500:]})
     wall = time.time() - t0
     statuses, nodes, certs = [], 0, []
     for pt in parts:
         line = next((l for l in pt["out"].splitlines() if l.startswith("n=")), "")
         st = next((f.split("=")[1] for f in line.split() if f.startswith("status=")), "ERROR")
         nd = next((int(f.split("=")[1]) for f in line.split() if f.startswith("nodes=")), 0)
+        # review F4: the status line must echo exactly the n, H, part and depth that were run
+        f = dict(t.split("=", 1) for t in line.split() if "=" in t)
+        if (f.get("n"), f.get("H"), f.get("part"), f.get("depth")) != (str(n), str(H), f"{pt['k']}/{K}", str(D)):
+            st = "ERROR"
         statuses.append(st if pt["rc"] == 0 else "ERROR")
         nodes += nd
         certs += [l[5:] for l in pt["out"].splitlines() if l.startswith("CERT ")]
@@ -97,6 +101,7 @@ def main():
     if not os.path.exists(BIN) or os.path.getmtime(BIN) < os.path.getmtime(SRC):
         subprocess.run(["gcc", "-O3", "-march=native"] + (["-DW=2"] if args.hi < 128 else []) + ["-o", BIN, SRC], check=True)
     src_sha = hashlib.sha256(open(SRC, "rb").read()).hexdigest()
+    bin_sha = hashlib.sha256(open(BIN, "rb").read()).hexdigest()  # review F3: identify the binary actually run
     for n in range(args.lo, args.hi + 1):
         statuses, nodes, certs, wall, parts = run_n(n, args.H, args.parts, args.depth, args.sym, [])
         if certs:
@@ -109,7 +114,7 @@ def main():
             "n": n, "min_hits": args.H, "solver": "endsearch_v1", "status": status, "seconds": round(wall, 3),
             "threads": args.parts,
             "params": {"parts": args.parts, "split_depth": args.depth, "symmetry": args.sym, "part_statuses": statuses,
-                       "nodes_total": nodes, "endsearch_c_sha256": src_sha, "git_commit": git_commit(),
+                       "nodes_total": nodes, "endsearch_c_sha256": src_sha, "endsearch_bin_sha256": bin_sha, "git_commit": git_commit(),
                        "utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                        "cpu": platform.processor() or platform.machine(), "cpus": os.cpu_count()},
             "note": ("exhaustive MRV backtracking split into %d parts%s; UNSAT means every part completed"

@@ -186,25 +186,29 @@ static void root(void) {
     }
 }
 
+/* value of an option: refuse a missing value instead of reading argv[argc] (review F2) */
+#define NEXT() (i + 1 < argc ? argv[++i] : (fprintf(stderr, "missing value for %s\n", argv[i]), exit(2), (char *)0))
+
 int main(int argc, char **argv) {
     int lo = 0, hi = 0;
     for (int i = 1; i < argc; i++) {
-        if (!strcmp(argv[i], "-H")) H = atoi(argv[++i]);
+        if (!strcmp(argv[i], "-H")) H = atoi(NEXT());
         else if (!strcmp(argv[i], "-s")) opt_sym = 1;
         else if (!strcmp(argv[i], "-x")) opt_x = 1;
         else if (!strcmp(argv[i], "-S")) opt_lazy = 1;
         else if (!strcmp(argv[i], "-c")) opt_count = 1;
-        else if (!strcmp(argv[i], "-N")) node_limit = strtoull(argv[++i], 0, 10);
-        else if (!strcmp(argv[i], "-p")) { if (sscanf(argv[++i], "%d/%d", &split_k, &split_K) != 2 || split_K < 1 || split_k < 0 || split_k >= split_K) { fprintf(stderr, "bad -p\n"); return 2; } }
-        else if (!strcmp(argv[i], "-d")) split_depth = atoi(argv[++i]);
-        else if (!strcmp(argv[i], "-t")) cap_T = atoi(argv[++i]);
-        else if (!strcmp(argv[i], "-m")) min_mod = atoi(argv[++i]);
-        else if (!strcmp(argv[i], "-o")) opt_order = atoi(argv[++i]);
-        else if (!strcmp(argv[i], "-L")) cap_L = atoi(argv[++i]);
+        else if (!strcmp(argv[i], "-N")) node_limit = strtoull(NEXT(), 0, 10);
+        else if (!strcmp(argv[i], "-p")) { if (sscanf(NEXT(), "%d/%d", &split_k, &split_K) != 2 || split_K < 1 || split_k < 0 || split_k >= split_K) { fprintf(stderr, "bad -p\n"); return 2; } }
+        else if (!strcmp(argv[i], "-d")) split_depth = atoi(NEXT());
+        else if (!strcmp(argv[i], "-t")) cap_T = atoi(NEXT());
+        else if (!strcmp(argv[i], "-m")) min_mod = atoi(NEXT());
+        else if (!strcmp(argv[i], "-o")) opt_order = atoi(NEXT());
+        else if (!strcmp(argv[i], "-L")) cap_L = atoi(NEXT());
         else if (!lo) lo = atoi(argv[i]);
         else hi = atoi(argv[i]);
     }
     if (!hi) hi = lo;
+    if (split_depth < 0) { fprintf(stderr, "-d must be >= 0\n"); return 2; }   /* review F1 */
     if (lo < 1 || hi >= MAXN || hi >= 64 * W || H < 2) { fprintf(stderr, "usage: endsearch [-H h] [-s] [-x] [-c] [-N lim] nlo [nhi]\n"); return 2; }
     if (opt_lazy && opt_sym) { fprintf(stderr, "use either -s or -S\n"); return 2; }
     if (opt_lazy && opt_count) { fprintf(stderr, "-S is not valid with -c\n"); return 2; }
