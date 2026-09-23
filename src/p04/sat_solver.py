@@ -398,6 +398,170 @@ def run_sat(inst: CNFInstance, solver: str = "cadical153", proof_path: Optional[
     return res
 
 
+def cube_tree(inst: CNFInstance, depth: int):
+    """Exact-cover branching tree of the given depth (DLX-style, point with the
+    fewest compatible classes first).
+
+    Returns (leaves, dead, internal):
+      leaves   -- cubes (lists of class variables, all true) to hand to the SAT
+                  solver as assumptions, in DFS order; a cube that is already a
+                  complete cover is included (the solver then returns SAT);
+      dead     -- cubes after which some uncovered point has no compatible class
+                  (their negation is RUP w.r.t. the CNF alone);
+      internal -- inner nodes in post-order (children before parents; the root
+                  [] comes last).
+    Exhaustiveness: at a node with cube P and branching point x, every class
+    covering x is either a child option or incompatible with P (it meets a
+    class of P, or repeats a modulus of P), and the CNF has the binary clause
+    refuting each incompatible pair plus the at-least-one clause of x; so
+    -P is RUP once -(P + [o]) is known for every option o.  (This argument
+    needs the pairwise encodings; run_cnc refuses the others.)
+    """
+    n = inst.n
+    masks = []
+    cov = [[] for _ in range(n + 1)]
+    for i, (a, m, el) in enumerate(inst.classes):
+        mk = 0
+        for x in el:
+            mk |= 1 << x
+            cov[x].append(i)
+        masks.append(mk)
+    mods = [m for (a, m, el) in inst.classes]
+    full = ((1 << (n + 1)) - 1) & ~1
+    leaves, dead, internal = [], [], []
+
+    def rec(covmask, used, cube, d):
+        rem = full & ~covmask
+        best = None
+        while rem:
+            low = rem & -rem
+            x = low.bit_length() - 1
+            rem ^= low
+            opts = [i for i in cov[x] if mods[i] not in used and not (masks[i] & covmask)]
+            if not opts:
+                dead.append(cube)
+                return
+            if best is None or len(opts) < len(best[1]):
+                best = (x, opts)
+                if len(opts) == 1:
+                    break
+        if best is None or d == 0:
+            leaves.append(cube)
+            return
+        for i in best[1]:
+            rec(covmask | masks[i], used | {mods[i]}, cube + [i + 1], d - 1)
+        internal.append(cube)
+
+    rec(0, frozenset(), [], depth)
+    return leaves, dead, internal
+
+
+def _binary_drat_add(lits) -> bytes:
+    out = bytearray(b"a")
+    for l in lits:
+        u = 2 * abs(l) + (1 if l < 0 else 0)
+        while True:
+            b = u & 0x7F
+            u >>= 7
+            if u:
+                out.append(b | 0x80)
+            else:
+                out.append(b)
+                break
+    out.append(0)
+    return bytes(out)
+
+
+def run_cnc(inst: CNFInstance, depth: int, solver: str = "cadical153",
+            proof_path: Optional[Path] = None) -> dict:
+    """Incremental cube-and-conquer: one solver, every cube of cube_tree(depth)
+    solved under assumptions, learnt clauses shared between cubes.
+
+    With a proof: after each UNSAT cube the C streams are flushed and the lemma
+    -cube is recorded at the current end of the solver's proof; the final proof
+    is the solver's proof with these lemmas inserted at those offsets, followed
+    by the lemmas of the dead cubes and of the inner nodes in post-order, ending
+    with the empty clause.  Each inserted lemma is expected to be RUP; the
+    DRAT checker decides (nothing here is trusted)."""
+    if inst.options.get("eo") != "pairwise" or inst.options.get("amo") != "pairwise":
+        raise ValueError("cube-and-conquer needs --eo pairwise --amo pairwise")
+    if proof_path is not None and not solver.startswith("cadical"):
+        # Glucose logs an empty clause "0" whenever a solve under assumptions
+        # returns UNSAT, which makes its incremental proofs invalid.
+        raise ValueError("cube-and-conquer proofs are only supported for the CaDiCaL back ends")
+    t0 = time.perf_counter()
+    leaves, dead, internal = cube_tree(inst, depth)
+    t_cubes = time.perf_counter() - t0
+    cls = _solver_class(solver)
+    kw = {"with_proof": True} if proof_path is not None else {}
+    s = cls(**kw)
+    if solver.startswith("cadical"):
+        # no variable elimination: class variables are assumptions of later cubes
+        s.configure({"elim": 0})
+    for cl in inst.clauses:
+        s.add_clause(cl)
+    proof_fd = os.dup(s.prfile.fileno()) if proof_path is not None else None
+    inserts = []   # (offset, lemma)
+    status, model, solved = "UNSAT", None, 0
+    t1 = time.perf_counter()
+    for cube in leaves:
+        r = s.solve(assumptions=cube)
+        solved += 1
+        if r:
+            status, model = "SAT", s.get_model()
+            break
+        if proof_fd is not None:
+            _libc_fflush_all()
+            inserts.append((os.fstat(proof_fd).st_size, [-v for v in cube]))
+    t_solve = time.perf_counter() - t1
+    try:
+        st = dict(s.accum_stats() or {})
+    except Exception:
+        st = {}
+    if proof_fd is not None:
+        _libc_fflush_all()
+    s.delete()
+    res = {"status": status, "seconds": round(time.perf_counter() - t0, 3), "solve_seconds": round(t_solve, 3),
+           "model": model, "solver_stats": st,
+           "cnc": {"depth": depth, "leaves": len(leaves), "dead": len(dead), "internal": len(internal),
+                   "solved_cubes": solved, "cube_seconds": round(t_cubes, 3)}}
+    if proof_fd is not None:
+        binary = solver.startswith("cadical")
+        enc = _binary_drat_add if binary else (lambda lits: (" ".join(map(str, lits)) + " 0\n").encode())
+        tail = []
+        if status == "UNSAT":
+            tail = [[-v for v in c] for c in dead] + [[-v for v in c] for c in internal]
+        proof_path = Path(proof_path)
+        proof_path.parent.mkdir(parents=True, exist_ok=True)
+        h = hashlib.sha256()
+        size = 0
+        pos = 0
+        os.lseek(proof_fd, 0, os.SEEK_SET)
+        with open(proof_path, "wb") as out:
+            def emit(b):
+                nonlocal size
+                h.update(b)
+                out.write(b)
+                size += len(b)
+            for off, lemma in inserts + [(None, None)]:
+                while off is None or pos < off:
+                    want = (1 << 20) if off is None else min(1 << 20, off - pos)
+                    chunk = os.read(proof_fd, want)
+                    if not chunk:
+                        break
+                    emit(chunk)
+                    pos += len(chunk)
+                if lemma is not None:
+                    emit(enc(lemma))
+            for lemma in tail:
+                emit(enc(lemma))
+        os.close(proof_fd)
+        res["proof"] = {"path": str(proof_path), "bytes": size, "sha256": h.hexdigest(),
+                        "format": "binary-DRAT" if binary else "text-DRAT",
+                        "inserted_lemmas": len(inserts) + len(tail)}
+    return res
+
+
 def _git_commit() -> str:
     try:
         return subprocess.run(["git", "-C", str(REPO_ROOT), "rev-parse", "HEAD"], capture_output=True,
@@ -426,7 +590,7 @@ def solve_instance(n: int, H: int, solver: str = "cadical153", eo: str = "pairwi
                    check_proof: bool = False, dimacs: Optional[str] = None,
                    conflict_limit: Optional[int] = None, proof_dir: Optional[Path] = None,
                    check_timeout: Optional[float] = None, keep_proof: bool = True,
-                   units: Sequence[int] = ()) -> dict:
+                   units: Sequence[int] = (), cnc_depth: int = 0) -> dict:
     """Build, solve and (for SAT) verify one instance, in this process.
 
     ``units``: extra unit clauses (cube literals) appended to the CNF; they are
@@ -456,7 +620,11 @@ def solve_instance(n: int, H: int, solver: str = "cadical153", eo: str = "pairwi
             cnf_path = pd / (tag + ".cnf")
             inst.write_dimacs(cnf_path)
             res["cnf"]["path"] = str(cnf_path)
-    r = run_sat(inst, solver, proof_path, conflict_limit)
+    if cnc_depth and cnc_depth > 0:
+        r = run_cnc(inst, int(cnc_depth), solver, proof_path)
+        res["options"] = dict(res["options"], cnc_depth=int(cnc_depth))
+    else:
+        r = run_sat(inst, solver, proof_path, conflict_limit)
     res.update({k: v for k, v in r.items() if k != "model"})
     if r["status"] == "SAT":
         classes = inst.decode(r["model"])
@@ -614,6 +782,8 @@ def ledger_record(res: dict, extra_note: str = "", time_limit: Optional[float] =
         params["proof"] = res["proof"]
     if "proof_check" in res:
         params["proof_check"] = res["proof_check"]
+    if "cnc" in res:
+        params["cnc"] = res["cnc"]
     if "cubes" in res:
         params["cubes"] = res["cubes"]
         params["num_cubes"] = res.get("num_cubes")
@@ -642,7 +812,7 @@ def ledger_record(res: dict, extra_note: str = "", time_limit: Optional[float] =
         notes.append(f"RESTRICTED: min modulus {opts['min_modulus']}")
     if extra_note:
         notes.append(extra_note)
-    fam = FAMILY + ("_cubes" if "cubes" in res else "")
+    fam = FAMILY + ("_cubes" if "cubes" in res else "") + ("_cnc" if opts.get("cnc_depth") else "")
     threads = int(opts.get("jobs", 1)) if "cubes" in res else 1
     return {"n": n, "min_hits": H, "solver": f"{fam}/{solver}", "status": status,
             "seconds": res.get("seconds"), "threads": threads, "params": params, "note": "; ".join(notes)}
@@ -1097,6 +1267,8 @@ def _add_model_args(ap):
     ap.add_argument("--cubes", action="store_true",
                     help="split on the class covering point 1 (one child process per cube)")
     ap.add_argument("--jobs", type=int, default=1, help="parallel cubes (keep <= 2 on the shared box)")
+    ap.add_argument("--cnc", type=int, default=0, metavar="DEPTH",
+                    help="incremental cube-and-conquer with an exact-cover cube tree of this depth (e.g. 3)")
 
 
 def _kwargs_from(args, n) -> dict:
@@ -1105,7 +1277,7 @@ def _kwargs_from(args, n) -> dict:
                 exclude_moduli=[int(x) for x in args.exclude_moduli.split(",") if x.strip()],
                 proof=args.proof, check_proof=args.check_proof, dimacs=getattr(args, "dimacs", None),
                 conflict_limit=args.conflict_limit, check_timeout=args.check_timeout,
-                keep_proof=not args.delete_proof)
+                keep_proof=not args.delete_proof, cnc_depth=getattr(args, "cnc", 0))
 
 
 def _run_and_record(args, n, printer=print) -> dict:
