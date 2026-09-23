@@ -502,3 +502,232 @@ So small-modulus lane structure alone does not close the LP either.
   * t ≤ 2 enumeration for n = 53..58: 26 min;
   * two-sided / Conjecture T probes: 13 min;
   * everything else (LPs, certificate checks, n ≤ 45 enumerations, CP-SAT calibration): about 16 min.
+
+---
+
+## Referee notes (adversarial referee, 2026-09-23)
+
+**Role.** I tried to break every statement marked PROVED, re-ran the cheap CHECKED statements with independent
+code, and corrected errors in place. Every in-place change is marked *[Referee …]*.
+
+**Code.**
+* `python3 src/p04/proof2_checks.py referee 2000 400` is a self-contained re-check of Theorem B6. It shares no
+  function with the author's code: it parses the certificate from **this markdown file**, checks that it equals
+  `B6_W`/`B6_U`, rebuilds the arrangement, uses scaled-integer arithmetic for all n-loops, and re-derives the
+  small-n Farkas certificates. It takes about 15 s.
+* Further referee scripts, all exact or integer unless marked float, are in the session scratchpad
+  (`…/scratchpad/ref2/`):
+  * `ref_b6.py`: vertex check, constants, A−B to 2000, all classes to n = 1000;
+  * `ref_farkas.py`: Farkas certificates for 5 ≤ n ≤ 60;
+  * `ref_enum.py`: dlx re-enumeration and a Theorem C test on every cover;
+  * `ref_t2.py`: the t ≤ 2 / t ≤ 3 files and the tabu certificates, with both verifiers;
+  * `ref_lp.py`: own LP / CP-SAT models (float).
+
+**Labels.**
+* **VERIFIED**: re-derived independently, no gap found.
+* **GAP**: the argument is incomplete.
+* **FALSE**: a counterexample exists.
+* **CORRECTED**: a factual error, fixed in place.
+* **NOT RE-RUN**: not repeated.
+
+### Verdict summary
+
+| Statement | Verdict |
+|---|---|
+| **Lemma B6.1** (class bound F ≤ U on D) | **VERIFIED** (R1) |
+| **Lemma B6.2** (tail A − B ≥ δn − 38113/4000) | **VERIFIED** (R2) |
+| **Lemma B6.3** (exact A(n) > B(n), 54 ≤ n ≤ 900; A − B > 2 for 192 ≤ n ≤ 900) | **VERIFIED** (R2) |
+| **Theorem B6** (every H=3 cover has a modulus ≤ n/6, hence a class with ≥ 6 hits) | **VERIFIED** (R3) |
+| **Corollary B6.4** | **VERIFIED**, with a **CORRECTED** constant (R4) |
+| **Theorem C** (2t + P ≥ A(n) − B(n) for every IRDCS) and its consequences | **VERIFIED** (R6) |
+| "LP with classes of ≤ 5 hits is infeasible" (stated as CHECKED) | **Upgraded to PROVED** for every n (R5) |
+| CHECKED data of §1.1–§1.3, §2.4, §3 | Everything I re-ran reproduces, with four small factual errors **CORRECTED** (R8, R9) |
+| "no linear / LP argument can give t ≥ 1" (summary, §1.3, §4) | Overstated. It holds **for this LP relaxation only** (R7) |
+
+**Nothing in the attempt claims a resolution of P04 or of target (1), and nothing should.**
+* P04 remains open.
+* "Every IRDCS has ≥ 2 two-hit classes" remains open. It is known only for n ≤ 68 (exhaustive t ≤ 1 sweep) and,
+  by Theorem C, for IRDCS of length n ≥ 192 whose moduli all exceed n/6.
+
+### R1. Lemma B6.1: VERIFIED
+
+* **Logic.** Re-derived.
+  * F is continuous because w(1) = 0.
+  * For j ≥ 7, α + jμ ≥ 7/6 on D.
+  * All five edges of D (μ = 1/6, μ = 1/2, α = 0, α = μ, α + 2μ = 1) lie on lines of 𝓛.
+  * On each open cell the index set {j : α + jμ ≤ 1} is constant, each α + jμ stays inside one w-cell, and μ stays
+    inside one U-cell. So F − U is affine on each closed cell, and its maximum is attained at a vertex.
+  * No gap.
+* **Independent vertex check** (own line list and own evaluation of F and U). There are 510 lines and **1167**
+  vertices in D, and max(F − U) = **0**. It is attained at 4 vertices, for example (α, μ) = (1/20, 41/180).
+* **Refined arrangement.** Lines α + jμ = i/120 (j ≤ 8), μ = i/120, α = μ and α = μ/2: 1132 lines, **4577**
+  vertices, max(F − U) = 0. A missing line in the original family would show up here as a positive value.
+* **Discrete check with no arrangement assumption.** Every admissible class (1 ≤ a ≤ m, a + 2m ≤ n) with
+  m > n/6, for **every 7 ≤ n ≤ 1000**, in scaled-integer arithmetic: **23,175,920 classes**, and
+  max(W(a,m) − U(m/n)) = 0. There is no violation, and the bound is tight (at n = 60, for example).
+* **Certificate text.** The W_i and U_j printed in §2.1 are identical to `B6_W`/`B6_U` in the code.
+  * w(0) = w(1) = 0, max w = 1, min U = 1/4000 > 0.
+  * ∫w = 14189/40000, ∫U = 54533/160000, δ = 2223/160000.
+  * Lip(w) = 12, Lip(U) = 3267/200, max U = 2167/1000. All exact.
+
+### R2. Lemmas B6.2 and B6.3: VERIFIED
+
+* **B6.2, re-derived.**
+  * The midpoint-cell estimate gives |A(n) − n∫w| ≤ Lip(w)/2 = 6.
+  * The intervals I_m (m ≥ ⌊n/6⌋+2) are disjoint and lie in [1/6, 1/2]. Each term errs by ≤ Lip(U)/(4n), there
+    are fewer than n/3 terms, and U ≥ 0, so B(n) ≤ max U + n∫U + Lip(U)/12.
+  * The constant 6 + 2167/1000 + 3267/2400 = 38113/4000 is correct, and the lemma holds for **every** n ≥ 1.
+  * The thresholds are right: δn > 38113/4000 iff n ≥ 686, and δn − 38113/4000 > 2 iff n ≥ 830.
+  * As a sanity check, the inequality A − B ≥ δn − 38113/4000 holds exactly for every n ≤ 2000.
+* **B6.3, independent integer computation for 1 ≤ n ≤ 2000.**
+  * A ≤ B exactly at n ∈ {10, 11, 16, 17, 22, 23, 28, 29, 35, 41, 47, 53}, the same list as the author's.
+  * A − B > 0 for all n ≥ 54. The minimum over n ≥ 54 is **0.0849, at n = 59**: thin but exact.
+  * The largest n with A − B ≤ 2 is **191**.
+  * The sample values in the §2.2 table and A(53) − B(53) = −0.0027, A(55) − B(55) = 1.4455 reproduce.
+
+### R3. Theorem B6: VERIFIED
+
+* **Farkas logic.** The classes partition [1,n]. Every class with ≥ 3 hits has m ≤ (n−1)/2. "All moduli > n/6"
+  puts every class in the summed range, and U ≥ 0 lets the unused moduli be added. The same argument works for
+  fractional covers.
+* **n ≥ 54.** By R2.
+* **Small n.** I recomputed the Farkas certificates with my own LP formulation, rationalised them to (1/5040)ℤ,
+  and checked them in integer arithmetic.
+  * An exact certificate exists for **every 5 ≤ n ≤ 60 except n = 11**. So the per-n certificates also cover
+    every n where A ≤ B other than 11.
+  * `smallB6` (the author's code) also reports "missing only at 11".
+  * n = 11 (and n = 5, 6): my own exhaustive search finds no H=3 cover with moduli > n/6. For n = 11 that means no
+    H=3 cover at all, consistent with [REF].
+  * n ≤ 4 has no admissible class.
+* **Hit bound.** k + 1 ≥ (n+1)/m > 6, as stated.
+* No gap.
+
+### R4. Corollary B6.4: VERIFIED, constant CORRECTED
+
+* The splitting argument is correct, since w ≤ 1.
+* The stated "≥ 0.013894·n − 9.53" rounded δ = 0.01389375 *up*. Lemma B6.2 does not imply that bound for
+  n > 7000. It is replaced in place by (2223/160000)n − 38113/4000 ≥ 0.01389n − 9.53.
+* The summary's "0.01389·n − 9.53" was already correct.
+
+### R5. Upgrade: "the LP over classes with ≤ 5 hits is infeasible" is PROVED for every n
+
+* A class with k ≤ 5 hits has (k+1)m ≥ n+1, so m > n/6. The LP over such classes is therefore a restriction of the
+  LP "all moduli > n/6". That LP is infeasible for every n ≥ 5 with n ≠ 11, by R2 and R3: the certificates of
+  Theorem B6 are fractional Farkas certificates.
+* For n = 11 there is an exact certificate: point weights (1260, −3780, 5040, 5040, 5040, −2520, 5040, 5040,
+  5040, −3780, 1260)/5040 over the classes with 3 ≤ k ≤ 5 give gap 3780/5040 > 0.
+* For n ≤ 4 there is no admissible class.
+* "K = 6 feasible" is a float-LP result. I reproduced it at n = 60, 100, 150 (residuals ≤ 1e−14), and also at
+  n = 11.
+
+### R6. Theorem C: VERIFIED
+
+* **Proof re-derived.** The three kinds of classes are exhaustive and disjoint: a 2-hit class has m ≥ (n+1)/3 and
+  a class with m ≤ n/6 has k ≥ 6. The (≥ 3 hits, m > n/6) classes satisfy (a/n, m/n) ∈ D and have distinct
+  moduli in (n/6, (n−1)/2].
+* **Consequences.**
+  * For n ≥ 192: A − B > 2 by R2, so t ≤ 1 and P = 0 are incompatible. So every IRDCS of length n ≥ 192 with
+    all moduli > n/6 has t ≥ 2.
+  * t ≥ (A − B)/2 ≥ 0.006946n − 4.764 holds for all n, so "0.00694n − 4.77" is correctly rounded.
+* **Tested on every IRDCS for n = 11..36** (262,646 covers from the dlx enumeration), on the 6 near-misses of §1.1,
+  and on the 13 tabu covers. There is no violation of 2t + P ≥ A − B, and no violation of W ≤ U on any class with
+  ≥ 3 hits and m > n/6.
+* **Scope.** Theorem C proves target (1) **only** for IRDCS whose moduli all exceed n/6, and only for n ≥ 192. It
+  does not bear on the near-misses, which have P > 0 except at n = 53.
+
+### R7. Overstatement: LP scope (same issue as [REF] §6.5 for [A1])
+
+* The summary said "no linear or weighting argument can give t ≥ 1". §1.3 was titled "No linear mechanism". §4
+  item 1 said "This is impossible".
+* What is shown is narrower: **the LP relaxation with exact point rows and at most one class per modulus has
+  fractional t_min = 0** at every tested n. So no Farkas certificate *over this relaxation* gives t ≥ 1.
+* Linear certificates over stronger relaxations are not excluded. Examples are lane or Mirsky–Newman-type valid
+  inequalities, Chvátal–Gomory or odd-set cuts, and larger cliques. Also, for any fixed n at which t ≤ 1 is
+  integrally infeasible, the integer hull is empty, so some linear certificate exists by definition.
+* The text is rephrased in place. "No Farkas/weighting argument over this relaxation can prove ≥ 7 hits" (§2.4)
+  was already correctly scoped.
+
+### R8. CHECKED data re-run
+
+* **§1.2 (all IRDCS, n = 11..36).** I re-enumerated with `dlx --min-hits 2 --all-certs`, a separately written
+  solver.
+  * The **cover sets are identical** to `all_{n}.txt` for every n = 11..36: 262,646 covers in total.
+  * The totals, histograms, means, #{t ≤ 4} and #{t ≤ 5} agree with the §1.2 table and with [A1] Table 4.1 for
+    n ≤ 30.
+* **endsearch 2-hit cap (`-t T -L 3`).** Validated against the dlx histograms for every n = 20..36 and T = 2..6:
+  85 cases, 0 mismatches.
+* **§1.1 (t ≤ 2, n = 53..58).** Re-checked, with one limit:
+  * All 12 listed covers (6 up to reflection) pass my verifier and both repository verifiers at `--min-hits 2`,
+    and are rejected at `--min-hits 3`.
+  * The counts agree with the status lines (2, 0, 2, 0, 6, 2).
+  * h(0), h(n+1) ∈ {0, 2, 3} and never 1. Every cover has a cross 2-hit class. The minimum moduli are 9, 9, 7, 9,
+    8, 9.
+  * The complete enumeration itself was **NOT independently re-run**. It rests on one code base (`endsearch`; the
+    `enum_all.c` diff is a single `printf`), whose cap logic is validated as above.
+  * t_min(58) = 2 is solid: a verified certificate plus the t ≤ 1 sweep.
+* **§1.2 t ≤ 3, n = 37..45.** Counts 2, 14, 12, 0, 6, 4, 10, 14, 30 reproduce from the files, and 2 of the 14
+  covers at n = 44 lack a cross 2-hit class.
+* **§3 crossing-law counterexamples.** Reproduced from the *independent* dlx enumeration: 2, 4, 6, 12, 2, 50 IRDCS
+  without a cross 2-hit class at n = 20, 23, 29, 32, 34, 35.
+* **t_min table.**
+  * It is consistent with `results/P04/sweeps/min_two_hit_cap.txt`: t ≤ 3 is UNSAT at 27–29, 31–36 and 40, and
+    SAT at 24–26, 30, 37–39 and 41–50.
+  * It is also consistent with the live t ≤ 1 sweep, which is UNSAT to n = 68.
+  * N60_PLACEHOLDER
+* **Tabu certificates.** **All 13** `/tmp/p04_proof2/tabu_*.json` (n = 61, 68, 68, 77, 81, 82, 84, 85, 85, 86,
+  88, 88, 90) are accepted by both verifiers at `--min-hits 2` and have t = 2. The text had said "n = 88 and 90
+  with both verifiers". This is a heuristic search, so it says nothing about t ≤ 1.
+* **LP values (own formulation, float, GLOP).**
+  * lpmin t: 0 with all moduli at n = 53, 60, 76, 80. With moduli > n/6: 0.4049 (53), 1.6718 (60), 0.9107 (76),
+    1.4301 (80). All match §1.3.
+  * Spread LP at n = 120: moduli ≥ 18 gives min max y = 0.0568, with 601 classes on 32 of 42 moduli (matches).
+    Moduli ≥ 19 gives 0.1775. Moduli ≥ 20 is infeasible, and ≥ 21 is infeasible by Theorem B6.
+  * The spread result is a single-n observation about the *restricted* LP (moduli ≥ 18). Its extension to "the
+    band (n/6.7, n/2)" in general is heuristic.
+* **Continuum margins.** Reproduced: 0.1000 (1/5), 0.0141 (1/6, Q = 60), 0.0020 (4/25), 0.0000 (8/51). With the
+  grid doubled (Q = 240, R = 60), the margin is still 0 at 8/51 and at 5/32. These remain float values (see the
+  note in §2.4).
+* **Two-sided relaxation (own CP-SAT model, 1 worker).**
+  * n = 50: Q = 12 feasible (witness verified), Q = 13 INFEASIBLE.
+  * n = 60: Q = 16 feasible (witness verified), Q = 17 INFEASIBLE. Both match.
+  * CP-SAT INFEASIBLE carries no checked proof.
+  * n = 70, 80, 90 and the [A1] table for n ≤ 40 (which underlies "Conjecture T CHECKED for 18..40") were NOT
+    RE-RUN here, and [REF] did not re-run that table either.
+* **"No H=3 cover for n ≤ 113."** The ledger has at least two independent solvers only for n ≤ 98 and n = 100.
+  n = 99 and 101..113 rest on `dlx` fast mode alone. The wording is qualified in place.
+
+### R9. Factual errors CORRECTED in place (none affects a PROVED result)
+
+1. **§1.1 Observation 1.** The n = 58 cover's second 2-hit class {13,39} is **endmid**, not cross
+   (3·39 = 117 < 119).
+2. **§1.1 Observation 2.** "minimum modulus 9 > n/6.2, so every class has ≤ 6 hits" is a non-sequitur at n = 55,
+   where modulus 9 permits 7 hits. The bound ≤ 6 holds there only by inspection.
+3. **§1.3 and §2.3 sharpness remark.** "the n = 53 and 55 near-misses have all moduli > n/6" is **false for
+   n = 55**, since 9 < 55/6 ≈ 9.17 and P = 6. Only the n = 53 near-miss is in the moduli > n/6 regime. So among
+   the known near-misses, only n = 53 tests Theorem C with P = 0, and there A − B < 0.
+4. **Corollary B6.4.** The constant was rounded the wrong way (R4).
+5. **Minor.**
+   * The "large common factor" remark on lcm ≤ n pairs is forced by [A1] Lemma 1.2 in every cover. (8,10) and
+     (8,14) have gcd 2.
+   * "Full LP feasible for n ≥ 11" is CHECKED on finite ranges only.
+   * "A t-optimised certificate would lower 192" is untested and is now labelled CONJECTURE.
+
+### R10. Downgrades and labels
+
+* Nothing marked PROVED needed downgrading. The five PROVED items (B6.1–B6.3, Theorem B6, Theorem C) and
+  Corollary B6.4 (after correcting its constant) stand.
+* **Remain CONJECTURE / heuristic.**
+  * Conjecture T.
+  * Readings (a) and (b) of t_min and the extrapolations "t = 1 near n ≈ 115, H=3 near n ≈ 250".
+  * "a t-optimised certificate would lower 192".
+  * The general-band reading of the n = 120 spread LP.
+* **Remain CHECKED, numerical only.** The continuum threshold interval [8/51, 4/25), and every CP-SAT
+  "INFEASIBLE".
+
+### R11. Referee compute
+
+About 15 CPU-minutes in total, niced, on at most 2 cores:
+* the integer and exact checks took about 1 min;
+* the dlx re-enumeration and the endsearch cap validation took about 2 min;
+* the LPs, CP-SAT probes and continuum scans took about 3 min;
+* the node-capped endsearch run at n = 60 took ≤ 8 min.
