@@ -182,9 +182,9 @@ if __name__ == "__main__" and sys.argv[1] == "minmod":
 
 def mt_cover(n: int, time_limit=120.0, lo_frac=(1, 3), hi_frac=(2, 3)):
     """H=2 cover in which every start a satisfies 3a <= n and every end e satisfies
-    3e >= 2n+2 (the middle third contains no start and no end).  Relaxation of H=3."""
+    3e >= 2n+3 (the positional consequences of H=3, Lemma 1.2).  Relaxation of H=3."""
     cands = [c for c in candidates(n, 2)
-             if 3 * c[0] <= n and 3 * c[2][-1] >= 2 * n + 2]
+             if 3 * c[0] <= n and 3 * c[2][-1] >= 2 * n + 3]
     md = cp_model.CpModel()
     y = [md.NewBoolVar("") for _ in cands]
     cover = {x: [] for x in range(1, n + 1)}

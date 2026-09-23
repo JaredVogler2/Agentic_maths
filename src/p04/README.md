@@ -12,7 +12,7 @@ Files
 | `src/p04/cpsat_solver.py` | CP-SAT model, library API (`solve_n`, `solve_n_split`, `enumerate_n`, `sweep`, `ledger_unsat_set`) and CLI |
 | `tests/p04/test_cpsat.py` | unit tests incl. cross-check against an independent definition-level DFS |
 
-Run the tests (no pytest on the box; plain unittest, ~2.5 min, single-threaded; they
+Run the tests (no pytest on the box; plain unittest, 20 tests, ~1 min, single-threaded; they
 write only to a temporary ledger/candidate dir):
 
     python3 tests/p04/test_cpsat.py

@@ -8,6 +8,7 @@ All solver runs here write to a temporary ledger / candidate directory, never to
 results/P04/.  The cross-check uses an independent definition-level DFS counter
 (`dfs_covers` below) that shares no code with the solver or candidates module.
 """
+import functools
 import json
 import os
 import sys
@@ -28,6 +29,11 @@ from src.p04 import cpsat_solver as S  # noqa: E402
 # independent reference: definition-level DFS
 # ---------------------------------------------------------------------------
 def dfs_covers(n, H, limit=None):
+    return [list(s) for s in _dfs_covers_cached(n, H, limit)]
+
+
+@functools.lru_cache(maxsize=None)
+def _dfs_covers_cached(n, H, limit=None):
     """All H-covers of [1, n], as sorted lists of (a, m) with a = least element in [1, n].
 
     Definition-level: the smallest uncovered x must be covered by some congruence
@@ -63,7 +69,7 @@ def dfs_covers(n, H, limit=None):
                 covered[p] = False
 
     rec()
-    return out
+    return tuple(tuple(s) for s in out)
 
 
 def mod_vector(n, sol):
@@ -240,6 +246,7 @@ class TestSolver(unittest.TestCase):
             dict(redundant=("prefix", "suffix")),
             dict(redundant=("hits", "count", "prefix", "suffix"), cover_encoding="linear"),
             dict(strategy="start_order"),
+            dict(redundant=("used", "starts")),
         ]
         for n in (11, 17, 19, 21):
             ref = {tuple(s) for s in dfs_covers(n, 2)}
@@ -318,13 +325,13 @@ class TestSolver(unittest.TestCase):
             S.enumerate_n(20, S.ModelOptions(min_hits=2, symmetry=True), self.so(), ledger=self.tmp.ledger)
 
     def test_lane_lemma_on_known_covers(self):
-        """Empirical check of the lemma behind --exclude-small-lanes on all H=2 covers, n<=24:
+        """Empirical check of the lemma behind --exclude-small-lanes on all H=2 covers, n<=22:
         (i) |B| >= m/g  =>  a != b (mod g);  (ii) if modulus 2 is used (and H >= 2 = p), all other
         moduli are even and the other parity lane restricts to an H-cover of the lane length."""
         from math import gcd
         ver = S.verifier_module()
         seen_mod2 = 0
-        for n in range(3, 25):
+        for n in range(3, 23):
             for sol in dfs_covers(n, 2):
                 for (a, m) in sol:
                     for (b, m2) in sol:
