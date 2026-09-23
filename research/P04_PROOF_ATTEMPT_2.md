@@ -161,14 +161,15 @@ The lower tail grows far more slowly than the total. The total grows by about ×
 | 54 | 3 |
 | 56 | ≥ 3 |
 | 58 | 2 |
-| 60, 61 | ≤ 2 ([A1] §4.1, positional table) |
+| 60, 61 | ≤ 2 ([A1] §4.1, positional table; *[Referee: n = 61 is certified by a tabu cover, but no certificate for n = 60 is stored, so that entry is UNVERIFIED]*) |
 | 61, 68, 77, 81, 82, 84, 85, 86, 88, 90 | ≤ 2 (see below) |
 | everything ≤ 68 | ≥ 2 (t ≤ 1 sweep) |
 
 The "≤ 2" entries for n ≥ 61 come from t = 2 covers found by the construction agent's tabu search
 (`results/P04/construct/tabu_T1hunt_58_120.log.a/.b`). I re-verified all of them at the definition level, and the
 n = 88 and 90 ones also with both verifiers (`/tmp/p04_proof2/tabu_*.json`). That search found **no** t ≤ 1 cover
-for 58 ≤ n ≤ 120. It is heuristic, so this says nothing definite.
+for 58 ≤ n ≤ 120. It is heuristic, so this says nothing definite. *[Referee: all 13 `tabu_*.json` covers are now
+accepted by both verifiers at `--min-hits 2`, each with t = 2.]*
 
 ### 1.3 No certificate for t ≥ 2 from this LP relaxation (CHECKED)
 
@@ -541,13 +542,14 @@ code, and corrected errors in place. Every in-place change is marked *[Referee �
 | **Corollary B6.4** | **VERIFIED**, with a **CORRECTED** constant (R4) |
 | **Theorem C** (2t + P ≥ A(n) − B(n) for every IRDCS) and its consequences | **VERIFIED** (R6) |
 | "LP with classes of ≤ 5 hits is infeasible" (stated as CHECKED) | **Upgraded to PROVED** for every n (R5) |
-| CHECKED data of §1.1–§1.3, §2.4, §3 | Everything I re-ran reproduces, with four small factual errors **CORRECTED** (R8, R9) |
+| CHECKED data of §1.1–§1.3, §2.4, §3 | Everything I re-ran reproduces. Four small factual errors are **CORRECTED** (R8, R9), and one t_min table entry (n = 60) is marked UNVERIFIED (R8) |
 | "no linear / LP argument can give t ≥ 1" (summary, §1.3, §4) | Overstated. It holds **for this LP relaxation only** (R7) |
 
 **Nothing in the attempt claims a resolution of P04 or of target (1), and nothing should.**
 * P04 remains open.
-* "Every IRDCS has ≥ 2 two-hit classes" remains open. It is known only for n ≤ 68 (exhaustive t ≤ 1 sweep) and,
-  by Theorem C, for IRDCS of length n ≥ 192 whose moduli all exceed n/6.
+* "Every IRDCS has ≥ 2 two-hit classes" remains open. It is known only for n ≤ 69 (exhaustive t ≤ 1 sweep;
+  n = 69 finished UNSAT during this review) and, by Theorem C, for IRDCS of length n ≥ 192 whose moduli all
+  exceed n/6.
 
 ### R1. Lemma B6.1: VERIFIED
 
@@ -672,8 +674,13 @@ code, and corrected errors in place. Every in-place change is marked *[Referee �
 * **t_min table.**
   * It is consistent with `results/P04/sweeps/min_two_hit_cap.txt`: t ≤ 3 is UNSAT at 27–29, 31–36 and 40, and
     SAT at 24–26, 30, 37–39 and 41–50.
-  * It is also consistent with the live t ≤ 1 sweep, which is UNSAT to n = 68.
-  * N60_PLACEHOLDER
+  * It is also consistent with the live t ≤ 1 sweep, which is UNSAT to n = 68, and to n = 69 as of this review
+    (`results/P04/sweeps/live/min_two_hit_t1_55_100.txt`).
+  * The entry "t_min(60) ≤ 2" rests on the [A1] CP-SAT positional run. No certificate is stored anywhere in the
+    repository or in `/tmp`. My attempt to reproduce it (`endsearch -H 2 -S -t 2 -L 3 60`, node cap 2.5e8, 8 min
+    wall at nice 15 on a loaded machine) was killed by the timeout without output. That is **inconclusive**, and
+    the entry is marked UNVERIFIED in the table. Nothing depends on it: the parity conjecture is already killed by
+    the verified n = 58 cover.
 * **Tabu certificates.** **All 13** `/tmp/p04_proof2/tabu_*.json` (n = 61, 68, 68, 77, 81, 82, 84, 85, 85, 86,
   88, 88, 90) are accepted by both verifiers at `--min-hits 2` and have t = 2. The text had said "n = 88 and 90
   with both verifiers". This is a heuristic search, so it says nothing about t ≤ 1.
