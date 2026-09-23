@@ -7,30 +7,76 @@ find something, that is **not** a proof of non-existence and is reported as "not
 
 ## 0. Summary
 
-* **No H = 3 cover was found.** Nothing was written to `results/P04/candidates/` because no search produced a
-  cover without 2-hit classes (the saving pipeline routes any such cover there and runs both verifiers on it).
-* **New near-miss certificates (CHECKED, both verifiers accept at H = 2).** IRDCS with exactly two 2-hit classes at
-  n = 53, 55, 57 (known), and new at **n = 68, 69, 72, 79, 86, 87, 88, 91** and more (full list in §2, files in
-  `results/P04/construct/near_miss/`). Combined with the exhaustive "≤ 1 two-hit class is infeasible for n ≤ 68"
-  scan, **the minimum number of 2-hit classes is exactly 2 at n = 68** (and at 53, 55, 57).
-* **No IRDCS with ≤ 1 two-hit class was found** at any n in 58..120 (heuristic; see §3). The best value reached by
-  every heuristic at every n in 58..200 is 2, 3 or 4 (and 5 at n = 190). There is no sign of the
-  "number of 2-hit classes" going down with n. The heuristic effort per n was constant, and the problem gets harder
-  with n, so this is weak evidence only.
-* **Structure of near-misses (CHECKED on all certificates found).**
-  * heft Σ1/m ∈ [0.999, 1.012];
-  * a *run of 9–15 consecutive moduli, all used*, located around [0.22n, 0.38n];
-  * a backbone of 2–6 classes with m ≤ n/5 carrying 11–49 points;
-  * the two 2-hit classes have large moduli (≈ 0.4n–0.5n or even ≈ 0.9n), and their missing third point would lie
-    3–46 beyond n;
-  * large *pencils* (many classes through one external point) occur (e.g. 7 classes through 60 = n+3 at n = 57).
-* **Maximal extension is a free improvement (CHECKED).** About half of the covers found at length n are exact on a
-  longer interval (Lemma 1.4). This produced T = 2 covers at 72, 79, 86, 88 and 91. The tabu search now scores every
-  cover on its maximal extension.
-* **Pure pencil covers essentially do not exist (CHECKED).** No IRDCS at all consists of two pencils (n ≤ 57). Among
-  3-pencil configurations only 4 instances at n = 40 have one. So pencils can be a backbone but not the whole cover.
-* **H = 3 packings (only ≥3-hit classes, moduli ≥ 5, holes allowed):** the best number of uncovered points found is
-  about 4–6 for n = 60..300 (§4).
+### No H = 3 cover found
+
+No search produced a cover without 2-hit classes. `save_certs.py` would have routed such a cover to
+`results/P04/candidates/` and run both verifiers on it. No H = 3 certificate exists, so nothing was written there.
+
+### Near-miss certificates (CHECKED; both verifiers accept at `--min-hits 2`, both reject at 3)
+
+IRDCS with exactly **two** 2-hit classes exist at:
+* the known lengths n = 53, 55, 57;
+* **22 new lengths**: 61, 68, 69, 72, 77, 79, 81, 82, 84, 85, 86, 87, 88, 89, 90, 91, 94, 97, 100, 101, 106, 107.
+
+The 32 files are in `results/P04/construct/near_miss/` (§2). Consequences:
+* Combined with the exhaustive "≤ 1 two-hit class infeasible for n ≤ 68" scan, **min #2-hit = 2 exactly at
+  n = 61 and 68** (new) as well as at 53, 55, 57.
+* For 69 ≤ n ≤ 107 in the list, the minimum is 1 or 2.
+
+### Exact counts (CHECKED, §3)
+
+* N≤3(n), the number of IRDCS with ≤ 3 two-hit classes: 0 for n ≤ 36, then 2, 14, 12, 0, 6, 4, 10, 14, 30, 22, 22,
+  24 for n = 37..48.
+* N≤2(53) = N≤2(55) = 2, i.e. unique up to reflection.
+* Low-defect covers grow about ×1.1 per unit of n, against about ×1.5 for all IRDCS.
+* First appearances of ≤ T defects are at n = 11 (T=4), 24 (T=3), 53 (T=2), so the gaps are 13, then 29.
+* The "robust from" thresholds are 20, 41, and ≥ 55 (the T = 2 value is still undetermined: n = 54 is infeasible,
+  and 56, 58–60, 62–67 are open).
+* A crude continuation with growing gaps (CONJECTURE, weak) puts the first T = 1 cover around 80–110 and the first
+  H = 3 cover beyond 120.
+
+### No IRDCS with ≤ 1 two-hit class found (heuristic; §3, §8)
+
+Searched with:
+* tabu with extension scoring at every n = 58..120;
+* soft tabu at n = 58..100 and 110..200 (step 10);
+* 10 exact-repair LNS runs started from T = 2 covers at n = 86..107. Here 5,442 improving repairs were exhaustively
+  refuted inside their neighbourhoods.
+
+Best values found stay at 2–4 up to n = 200 (5 once), with **no downward trend**. The effort per n was constant, so
+this is weak evidence (CONJECTURE level).
+
+*Calibration:* 20-s tabu runs at n = 53, 55, 57 all stopped at 3, although T = 2 covers exist there (unique up to
+reflection at 53 and 55). So the heuristics routinely miss rare low-defect covers.
+
+### Structure of the near-misses (CHECKED on all 32 certificates, §4)
+
+* heft ∈ [0.999, 1.013]. This is explained by the PROVED identity (n−1)(heft−1) = 1 + Σ(σ_i − 1), §6.1.
+* A run of 3–15 consecutive moduli, all used (median 7, typically inside [0.2n, 0.3n]).
+* A backbone (m ≤ n/5) carrying 0.2n–0.5n points: much more than Theorem B's n/10 − 5.5.
+* Mostly 3- and 4-hit classes.
+* No 2-hit class has the shape an H = 3 cover's restriction would produce (a = m, or third point exactly n+1).
+  * The third points miss by 2..75.
+  * 17 of 32 covers contain a 2-hit class with modulus > 0.55n.
+
+### Pencils (§5)
+
+* **PROVED (Lemma 5.1):** classes through a common external point c are disjoint on [1,n] iff their pairwise lcms
+  are ≥ c (right side), resp. ≥ n+1−c (left side).
+* **CHECKED:** covers made only of 2 pencils do not exist (n = 20, 30, 40, 57). Covers made of 3 pencils exist only
+  for 4 of 9,880 configurations at n = 40, and not at n = 20, 30, 50, 57.
+* The n = 57 near-miss has 7 classes through 60 = n+3. Pencils are a partial backbone, not a construction.
+
+### Maximal extension (Lemma 1.4) is a free improvement (CHECKED)
+
+* 44 of the 53 covers recorded in sweep A (83%) are exact on a longer interval, by 1–6 points.
+* This yielded T = 2 at 72, 79, 86, 88 and 91.
+* `tabu.c` scores every visited cover on its maximal extension.
+
+### H = 3 packings with holes (moduli ≥ 5; §7)
+
+The best number of uncovered points found is 4–7 for n = 60..200 and 12–14 at 250–300. This is never better than
+2·(best T), so the measure adds nothing beyond §3.
 
 ## 1. Tools written (all in `src/p04/construct/`)
 
@@ -135,8 +181,8 @@ the best #2-hit classes over covers of [1,n], and ("ext") over the maximal exten
   * CP-SAT with one worker is much weaker at this size: best 11 at n = 80 in 60 s, 3 at n = 57 in 60 s, 6 at n = 69
     in 30 s even with the known band of consecutive moduli forced.
 
-  So a heuristic "not found" is weak evidence: T=2 covers at lengths where they exist are missed about half the time
-  with 5–8 s per n.
+  So a heuristic "not found" is weak evidence. The T = 2 covers at 53 and 55 are unique up to reflection (exact
+  counts below), and 20-s tabu runs missed them.
 
 **Exact counts of low-defect IRDCS (CHECKED).** Computed with `endsearch -H 2 -t T -L 3 -c` (no symmetry
 breaking, so a cover and its mirror image are counted separately). Log:
@@ -163,17 +209,30 @@ occur for most n.
 
 | T | 4 | 3 | 2 |
 |---|---|---|---|
-| n_T (first; robust from) | 11 (18–20) | 37 (41) | 53 (≈ 68) |
+| first n with a cover with ≤ T two-hit classes | 11 | 24 | 53 |
+| "robust from" (such covers exist for every n from here on, as far as checked) | 20 | 41 (exact to 48) | ≥ 55, undetermined (54 infeasible; T = 2 certified at 25 of the n in 53..107) |
 
-The spacing is about 16–19 per defect level. A linear continuation gives n_1 ≈ 70–75 and n_0 ≈ 88–95. The second is
-already **ruled out** (no H = 3 cover for n ≤ 112).
+Details:
+* The T = 4 row is exact for n ≤ 30 (Table 4.1). It fails at n = 19.
+* For T = 3, N≤3 = 0 at n = 27–29, 31–36 and 40.
+* The spacing of first appearances is 13, then 29.
+* The spacing of "robust" thresholds is 21, then ≥ 14.
 
-**Assessment (CONJECTURE).** T = 2 covers appear to exist for most n in 53..110 (found at 25 values with a few
-seconds each). The failure to find T = 1 anywhere in 58..120 is consistent with two readings. (i) T = 1 covers are
-much rarer needles, perhaps with a threshold beyond 120. (ii) The minimum is ≥ 2 for all n. The data cannot separate
-them. The sequence of first-appearance thresholds 4 → 3 → 2 (n ≈ 11–18, 24–37, 53) would, extrapolated linearly,
-put T = 1 near 70–90 and T = 0 near 90–110. The latter is already excluded (no H=3 cover for n ≤ 112). So the
-thresholds grow **faster than linearly**, or T ≤ 1 has an obstruction.
+The spacing of first appearances grows. That fits the fact that T = 0 is absent up to at least 112, whereas the
+first gap (13) repeated would have put it near 90. The evidence is thin: only three data points.
+
+**Assessment (CONJECTURE).** T = 2 covers seem to exist for many n in 53..110: 25 lengths certified with a few
+seconds per n, and missed elsewhere by a heuristic that also misses known ones. The failure to find T = 1 anywhere
+in 58..120 fits two readings, and the data cannot separate them:
+* (i) T = 1 covers are much rarer needles, with a threshold beyond about 70–90;
+* (ii) the minimum is ≥ 2 for all n.
+
+If the threshold spacings keep growing (13, 29, …), a crude guess is:
+* first T = 1 cover somewhere in 80–110;
+* first H = 3 cover (T = 0) well beyond 120, perhaps 130–200.
+
+Such a cover would be a needle among IRDCS, whose low-defect tail grows only by about ×1.1 per unit of n. It would
+not be found by the heuristic effort spent here.
 
 ## 4. Structure of the near-misses (CHECKED on the certificates of §2)
 
@@ -202,10 +261,16 @@ thresholds grow **faster than linearly**, or T ≤ 1 has an obstruction.
 * **Pencils.** Every class (a,m) passes through the external points a − m ≤ 0 and e + m > n. The largest pencil
   (classes sharing an external point) carries 9–36 points. The standout is n = 57: 7 classes (moduli 7, 10, 11, 12,
   13, 17, 19) all contain 60 = n + 3, covering 32 of the 57 points.
-* **Relation to H = 3.** Restricting an H=3 cover of length N to [2, N−1] gives a T ≤ 2 cover of length N − 2. Its
-  2-hit classes have a − m = 0 (from the class of 1) and a + 2m = N − 1 (from the class of N), and its maximal
-  extension contains [0, N − 1]. None of the near-misses has this shape. Their "long pair" class is 23–75 points away
-  from a third hit.
+* **Relation to H = 3.** Restrict an H=3 cover of length N to [2, N−1] and shift by one, to get a T ≤ 2 cover of
+  length L = N − 2.
+  * Its 2-hit classes (if any) are exactly of two shapes: a = m (from the class of 1, when it had 3 hits) and
+    a + 2m = L + 1 (from the class of N).
+  * Its maximal extension contains [0, L+1].
+  * **None of the 32 near-misses has a 2-hit class of either shape.**
+    * Over all certificates, the 2-hit classes have a + 2m − n between 2 and 75, never 1.
+    * No 2-hit class has a = m.
+    * The smallest gap per certificate is 2, 2, 3, 3, 3, 3, 5, 6, … (median about 14).
+    * In 17 of the 32 certificates one 2-hit class has modulus > 0.55n (a "long pair").
 
 ## 5. Pencil structure (restricted exhaustive searches, CHECKED)
 
@@ -263,7 +328,8 @@ the identity. ∎
 ### 6.2 Maximal extension (Lemma 1.4) as a search device
 
 **Observation (CHECKED).**
-* In sweep A, 14 of the 27 best covers were exact on a strictly longer interval, lengthening them by 1 to 5 points.
+* In sweep A, 44 of the 53 recorded (improving) covers were exact on a strictly longer interval: 18 by one point,
+  14 by two, and 12 by three to six. h(0) = 1 or h(n+1) = 1 is common because heft ≈ 1.
 * Extensions produced T = 2 covers at lengths 72, 79, 86, 88 and 91 from base lengths 69, 74, 80, 86/87 and 89.
 * An H = 3 cover of length N is exactly a cover of length N−2 whose maximal extension contains [0, N−1] and has all
   hits ≥ 3 there.
@@ -321,16 +387,20 @@ U ≤ 2 was found at any n.
   * *Positive:* near-misses with two defects are common from n ≈ 68 onward (25 lengths certified). The structure of
     the best covers (heft ≈ 1, dense modulus band, large backbone) looks "generic" rather than rigid.
   * *Negative (CONJECTURE-level):* no single-defect cover was found anywhere up to 120, and the best value found does
-    not improve as n grows to 200. Every T = 2 cover found has one "long pair" class, which is structurally far from an
-    H = 3 cover (its third point is 23–75 beyond n).
+    not improve as n grows to 200.
+    * No T = 2 cover found is close to the H = 3 precursor shape: every 2-hit class misses its third point by ≥ 2, and
+      in 17 of the 32 covers one 2-hit class has modulus > 0.55n.
+    * The exact counts show that low-defect covers form a very thin tail. N≤3(48) = 24, and N≤2 = 2 at 53 and 55.
 * **The most informative next computations.**
   1. Let the exhaustive T ≤ 1 scan finish n = 69, 70, … If it becomes SAT at some n ≤ 112, the certificate will be
      far more instructive than anything heuristic.
-  2. Run the tabu search much longer, many seeds, at n = 100..130 with target T ≤ 1. The detection rate for T = 2 at
-     5 s per n was about 1/3, so needles one level deeper need orders of magnitude more time.
-  3. **Exact counts** N_T(n) of IRDCS with ≤ T two-hit classes (endsearch `-c -t T -L 3`), for T = 3 at
-     n ≈ 37..60 and T = 2 at n ≈ 53..66. Their growth rates would give a quantitative extrapolation of the thresholds
-     for T = 1 and T = 0. That is the best available "trend" statistic, and it is exact rather than heuristic.
+  2. Run the tabu search much longer, many seeds, at n = 100..130 with target T ≤ 1. With 5 s per n, only 16 of the
+     63 base lengths in 58..120 produced a T = 2 cover or extension. Needles one level deeper need orders of
+     magnitude more time.
+  3. **Extend the exact counts** N≤T(n) (endsearch `-c -t T -L 3`): T = 3 from 49 to about 60, and T = 2 at
+     n = 56..66. Done here: T = 3 for n ≤ 48, and T = 2 at 53 and 55. The growth rate of N≤2 is the best available
+     exact "trend" statistic for extrapolating the T = 1 and T = 0 thresholds. The cost is about ×1.5 per n
+     (152 s at n = 55 for T = 2).
 
      A targeted search for the H = 3 *precursor shape* gives nothing new. That shape is a T = 2 cover of length N−2
      whose maximal extension contains [0, N−1] and makes every class ≥ 3-hit. Searching for it is equivalent to
@@ -361,4 +431,4 @@ $S/rs -n 86 -mode lns -init results/P04/construct/near_miss/irdcs_n86_t2_b36b221
 
 All runs used CPU-time limits (`clock()`), so results are reproducible up to the time cut-off for a fixed seed. The
 machine was heavily oversubscribed, so wall times were 2–4× the CPU times. Total heavy compute of this thread is about
-45 CPU-minutes.
+50 CPU-minutes, at most 2 processes at a time.
