@@ -1,7 +1,9 @@
 # Research Status
 
 **Initialized:** 2026-09-23. **Last updated:** 2026-09-23, about 22:45 UTC (P04 writer pass); claims audit about
-22:56 UTC (wording scoped; newer t_min certificates re-verified; see the Audit log of `results/P04/REPORT.md`).
+22:56 UTC (wording scoped; newer t_min certificates re-verified; see the Audit log of `results/P04/REPORT.md`);
+numeric fact-check about 23:20 UTC (endsearch n = 100 and 102 added; near-miss counts updated; see the Fact-check log
+of `results/P04/REPORT.md`).
 
 No mathematical discovery is claimed. **P04 is open and NOT solved.**
 
@@ -17,9 +19,9 @@ here.
 
 ## Exact current objective
 There are three objectives, in order:
-1. Raise the range backed by two independent code bases from n <= 99 to n <= 101. This needs an unconditional
-   endsearch run at n = 100, which is the only n <= 101 that rests on `dlx.c` alone.
-2. Keep the endsearch confirmation (n = 102..114) and the "IRDCS with <= 1 two-hit class" scan (n >= 70) running.
+1. Done at about 23:12 UTC: the unconditional endsearch run at n = 100 (and the confirmation at n = 102) raised the
+   range backed by two independent code bases from n <= 99 to n <= 102.
+2. Keep the endsearch confirmation (n = 103..114) and the "IRDCS with <= 1 two-hit class" scan (n >= 70) running.
 3. Hand over a verification package: a web-enabled novelty and openness check, an external DRAT re-check, and a
    human or Lean review of Theorems B6 and C.
 
@@ -57,12 +59,12 @@ Details are in `results/P04/README.md` and `research/P04_*.md`.
 
 ## Strongest result
 **Finite (exhaustive).** No H = 3 cover exists:
-* for every n <= 99 and for n = 101, from at least 2 independent code bases (label VERIFIED_FINITE_RESULT). Both
-  lines are unconditional only for n <= 95. For n = 96..99 and 101 the second (`dlx.c`) line uses reviewed
-  reflection breaking and probe pruning;
+* for every n <= 102, from at least 2 independent code bases (label VERIFIED_FINITE_RESULT). Both lines are
+  unconditional only for n <= 95 and n = 100. For n = 96..99, 101 and 102 the second (`dlx.c`) line uses reviewed
+  reflection breaking and probe pruning; the endsearch line is unconditional for every n <= 102;
 * for every n <= 84, from at least 3, with DRAT/DRUP-checked SAT proofs (unconditional for n <= 80);
-* for n = 100 and 102..114, from `dlx.c` only (label EXPERIMENTAL_SIGNAL). n = 102..114 used only its fast mode with
-  reflection breaking and probe pruning.
+* for n = 103..114, from `dlx.c` only (label EXPERIMENTAL_SIGNAL), using only its fast mode with reflection breaking
+  and probe pruning.
 
 The DLX frontier was stopped after n = 114. No accepted UNSAT line exists for n > 114.
 
@@ -78,15 +80,16 @@ expert:
 * the LP over classes with <= 5 hits is infeasible for every n.
 
 **Near-misses.**
-* 32 IRDCS with exactly two 2-hit classes, at 25 lengths from 53 to 107, each verified by both verifiers. A
-  further length, n = 58, has a certificate that exists only as text so far.
+* 36 IRDCS with exactly two 2-hit classes, at 29 lengths from 53 to 107, plus 3 with exactly three (n = 54, 55,
+  56), all in `results/P04/construct/near_miss/` (39 files). Each is accepted by both verifiers at H = 2 and
+  rejected at H = 3 (all 39 re-checked in the fact-check, about 23:10 UTC). The n = 58 cover of
+  `research/P04_PROOF_ATTEMPT_2.md` §1.1 and the construction checker's covers (`research/P04_CONSTRUCTION_NOTES.md`
+  §11.3: t = 2 at n = 60, 65, 66; t = 3 at n = 54, 56) were saved as JSON in commit `4ef1deb`.
 * No IRDCS with at most one 2-hit class exists for any n <= 69. This is exhaustive but uses one code base for
   n >= 17.
-* t_min = 2 exactly at n = 53, 55, 57, 58, 61, 68 and 69.
-* Newer certificates exist as text only, in `research/P04_CONSTRUCTION_NOTES.md` §11.3 (construction checker,
-  added about 22:56 UTC): t = 2 at n = 60, 65 and 66, and t = 3 at n = 54 and 56. The audit re-verified all five
-  with both verifiers (ACCEPT at H = 2, REJECT at H = 3). With the t <= 1 scan they give t_min = 2 also at n = 60, 65
-  and 66. With N_{<=2}(56) = 0 they give t_min(56) = 3. These are not yet JSON files; save them, and the n = 58 one.
+* t_min = 2 exactly at n = 53, 55, 57, 58, 60, 61, 65, 66, 68 and 69 (certificate plus the t <= 1 scan).
+  t_min(54) = t_min(56) = 3 (certificate plus N_{<=2} = 0; for n = 56 this rests on endsearch alone, with and
+  without its symmetry cut).
 
 ## Verification status
 **Solver and verifier reviews.** Four adversarial reviews (endsearch, DLX, SAT, CP-SAT with the verifiers) found
@@ -95,17 +98,17 @@ expert:
 * the verifier corpus additions and the Python MALFORMED handling are still to do.
 
 **Proof referees.** Two independent proof referees found no false or gapped PROVED claim. The second referee's
-corrections were made in place in `research/P04_PROOF_ATTEMPT_2.md`. The first referee's minor corrections are
-**not yet applied** to `research/P04_PROOF_ATTEMPT.md`. Its Lemma 1.1 still reads "m ≤ n/c ⇒ k ≥ c", which is valid
-only for integer c; the fix is k > c−1. Its §3 and §5.2 still say "no linear or weighting argument can reach small
-moduli"; this is true only for that LP relaxation.
+corrections were made in place in `research/P04_PROOF_ATTEMPT_2.md`. The first referee's minor corrections were
+applied to `research/P04_PROOF_ATTEMPT.md` in commit `4ef1deb` (Lemma 1.1 now reads k > c−1; §3 and §5.2 now scope
+"no Farkas certificate" to that LP relaxation).
 
 **Remaining trust gaps:**
-* n = 100 and 102..114 rest on a single code base;
+* n = 103..114 rest on a single code base (`dlx.c` fast mode);
 * the SAT proofs were checked only by the repository's own checker (`drat-trim` was not run);
 * CP-SAT, DLX and endsearch UNSAT results have no checkable certificates;
-* endsearch and the plain dlx engine visit the identical MRV tree (node counts differ by exactly 1 for n = 71..95),
-  so for n = 85..95 the two code bases are independent code but share one algorithm;
+* endsearch and the plain dlx engine visit the identical MRV tree (in the ledger their node counts differ by exactly
+  1 at every n = 1..95), so for n = 85..95 the two code bases are independent code but share one algorithm (at
+  n = 100 as well, where both lines are unconditional);
 * the "t <= 1" scan rests on one code base (endsearch) for n >= 17;
 * provenance: one plain-dlx n = 100 line (unreproducible source revision) is superseded by a committed-source re-run,
   and the DLX n = 114 line postdates the DLX review's provenance check (n <= 113);
@@ -113,25 +116,26 @@ moduli"; this is true only for that LP relaxation.
   restricted mod-4 result (n = 9..260) is therefore conditional on an unrefereed relaxation.
 
 ## Compute spent
-**About 25–30 CPU-hours** in total. This is an estimate:
-* the ledger records 19.3 CPU-hours (Σ seconds × threads). These are wall times on a shared, oversubscribed 4-CPU VM,
-  so the figure overstates CPU time for loaded runs; for example, DLX n = 114 alone accounts for 4.7 hours;
-* the two-hit-class scans took 3.6 hours;
-* runs still in progress account for about 1.5 hours (the t <= 1 scan at n = 70, endsearch at n = 102);
+**About 28–32 CPU-hours** in total. This is an estimate:
+* the ledger records 21.4 CPU-hours (Σ seconds × threads; 19.3 before the endsearch n = 100 and 102 lines were
+  added at about 23:00–23:13 UTC). These are wall times on a shared, oversubscribed 4-CPU VM, so the figure
+  overstates CPU time for loaded runs; for example, DLX n = 114 alone accounts for 4.7 hours;
+* the two-hit-class scans took 3.7 hours (sum of every `secs=` field in their logs);
+* runs still in progress account for about 1.5 hours (the t <= 1 scan at n = 70, endsearch at n = 103);
 * agent-reported proof, review and construction work was about 2.5 hours, plus about 1–3 hours that was not
   reported.
 
 This covers about 6 hours of wall-clock time.
 
 ## Next three experiments
-1. **endsearch n = 100.** Run `python3 src/p04/run_frontier.py 100 100 --parts 3 --depth 4`, about 20 minutes on 3
-   cores. It raises the two-code-base range to n <= 101. Then let the running `run_frontier.py 101 112` confirmation
-   continue; each n costs about 1.35× the previous one.
-2. **t <= 1 scan.** Let it continue from n = 70 (about 1.65× per n), and spot-check n = 55..60 with a second code
+1. **endsearch confirmation.** n = 100 is done (641 s wall on 3 parts; two-code-base range now n <= 102). Let the
+   running `run_frontier.py 101 112` confirmation continue from n = 103; each n costs about 1.3–1.5× the previous
+   one.
+2. **t <= 1 scan.** Let it continue from n = 70 (about 1.5–1.7× per n), and spot-check n = 55..60 with a second code
    base (CP-SAT or SAT with a cardinality constraint on 2-hit classes). A t <= 1 cover would be the most informative
    object short of an H = 3 cover.
 3. **Needle search.** Run tabu/LNS for t <= 1 and H = 3 at n = 110..200, with 10–100× the previous budget, seeded
-   with the near-miss structure: a dense run of consecutive moduli, a backbone carrying 0.2n–0.5n points, and
+   with the near-miss structure: a dense run of consecutive moduli, a backbone carrying about 0.19n–0.54n points, and
    heft ≈ 1.
 
 ## Blockers
@@ -148,7 +152,8 @@ This covers about 6 hours of wall-clock time.
   have not been excluded, or an integral idea.
 
 ## Recommendation for the next agent
-1. Do objective 1 (endsearch at n = 100). It is cheap.
+1. Objective 1 (endsearch at n = 100) is done. Re-run `python3 results/P04/summarize_ledger.py` whenever a
+   background run finishes.
 2. Keep the background runs alive: the endsearch confirmation and the t <= 1 scan. **Never kill running
    processes.** The DLX frontier has already stopped after n = 114.
 3. With network access, run the novelty/openness gate on P04 **before** any statement leaves the repository. Include
