@@ -1,6 +1,7 @@
 # Research Status
 
-**Initialized:** 2026-09-23. **Last updated:** 2026-09-23, about 22:45 UTC (P04 writer pass).
+**Initialized:** 2026-09-23. **Last updated:** 2026-09-23, about 22:45 UTC (P04 writer pass); claims audit about
+22:56 UTC (wording scoped; newer t_min certificates re-verified; see the Audit log of `results/P04/REPORT.md`).
 
 No mathematical discovery is claimed. **P04 is open and NOT solved.**
 
@@ -56,7 +57,9 @@ Details are in `results/P04/README.md` and `research/P04_*.md`.
 
 ## Strongest result
 **Finite (exhaustive).** No H = 3 cover exists:
-* for every n <= 99 and for n = 101, from at least 2 independent code bases (label VERIFIED_FINITE_RESULT);
+* for every n <= 99 and for n = 101, from at least 2 independent code bases (label VERIFIED_FINITE_RESULT). Both
+  lines are unconditional only for n <= 95. For n = 96..99 and 101 the second (`dlx.c`) line uses reviewed
+  reflection breaking and probe pruning;
 * for every n <= 84, from at least 3, with DRAT/DRUP-checked SAT proofs (unconditional for n <= 80);
 * for n = 100 and 102..114, from `dlx.c` only (label EXPERIMENTAL_SIGNAL). n = 102..114 used only its fast mode with
   reflection breaking and probe pruning.
@@ -80,6 +83,10 @@ expert:
 * No IRDCS with at most one 2-hit class exists for any n <= 69. This is exhaustive but uses one code base for
   n >= 17.
 * t_min = 2 exactly at n = 53, 55, 57, 58, 61, 68 and 69.
+* Newer certificates exist as text only, in `research/P04_CONSTRUCTION_NOTES.md` §11.3 (construction checker,
+  added about 22:56 UTC): t = 2 at n = 60, 65 and 66, and t = 3 at n = 54 and 56. The audit re-verified all five
+  with both verifiers (ACCEPT at H = 2, REJECT at H = 3). With the t <= 1 scan they give t_min = 2 also at n = 60, 65
+  and 66. With N_{<=2}(56) = 0 they give t_min(56) = 3. These are not yet JSON files; save them, and the n = 58 one.
 
 ## Verification status
 **Solver and verifier reviews.** Four adversarial reviews (endsearch, DLX, SAT, CP-SAT with the verifiers) found
@@ -87,14 +94,23 @@ expert:
 * DLX F5 (latent) is deferred;
 * the verifier corpus additions and the Python MALFORMED handling are still to do.
 
-**Proof referees.** Two independent proof referees found no false or gapped PROVED claim; their corrections were
-made in place.
+**Proof referees.** Two independent proof referees found no false or gapped PROVED claim. The second referee's
+corrections were made in place in `research/P04_PROOF_ATTEMPT_2.md`. The first referee's minor corrections are
+**not yet applied** to `research/P04_PROOF_ATTEMPT.md`. Its Lemma 1.1 still reads "m ≤ n/c ⇒ k ≥ c", which is valid
+only for integer c; the fix is k > c−1. Its §3 and §5.2 still say "no linear or weighting argument can reach small
+moduli"; this is true only for that LP relaxation.
 
 **Remaining trust gaps:**
 * n = 100 and 102..114 rest on a single code base;
 * the SAT proofs were checked only by the repository's own checker (`drat-trim` was not run);
 * CP-SAT, DLX and endsearch UNSAT results have no checkable certificates;
-* `research/P04_THEORY.md`, cited by the mod-4 lines and `theory_checks.py`, is missing from the repository.
+* endsearch and the plain dlx engine visit the identical MRV tree (node counts differ by exactly 1 for n = 71..95),
+  so for n = 85..95 the two code bases are independent code but share one algorithm;
+* the "t <= 1" scan rests on one code base (endsearch) for n >= 17;
+* provenance: one plain-dlx n = 100 line (unreproducible source revision) is superseded by a committed-source re-run,
+  and the DLX n = 114 line postdates the DLX review's provenance check (n <= 113);
+* `research/P04_THEORY.md`, cited by the mod-4 lines and `theory_checks.py`, is missing from the repository. The
+  restricted mod-4 result (n = 9..260) is therefore conditional on an unrefereed relaxation.
 
 ## Compute spent
 **About 25–30 CPU-hours** in total. This is an estimate:
@@ -123,9 +139,13 @@ This covers about 6 hours of wall-clock time.
   the proofs.
 * **Hardware.** The 4-CPU VM is shared and oversubscribed (load 5–7).
 * **Exponential cost.** Exhaustive search grows about ×1.3–1.5 per unit n in every solver, so n beyond about 120 is
-  out of reach with present methods. Weak extrapolations put a first H = 3 cover, if one exists, near n ≈ 130–250.
-* **Limit of the LP method.** Linear/Farkas certificates over the current relaxation cannot go beyond "some class has
-  >= 6 hits", so a non-existence proof needs a new, integral idea.
+  out of reach with present methods. Weak extrapolations of t_min (CONJECTURE, three data points) would put a first
+  H = 3 cover, if one exists, near n ≈ 130–250. The finite range excludes only covers of length <= 114. It is not an
+  argument for or against existence.
+* **Limit of the LP method.** Farkas certificates over the current LP relaxation (exact point rows, one class per
+  modulus) cannot go beyond "some class has >= 6 hits". This is a float-LP finding at the tested n, not a theorem. A
+  non-existence proof needs either stronger valid inequalities (lane, Mirsky–Newman or Chvátal–Gomory cuts), which
+  have not been excluded, or an integral idea.
 
 ## Recommendation for the next agent
 1. Do objective 1 (endsearch at n = 100). It is cheap.
