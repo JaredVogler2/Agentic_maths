@@ -512,7 +512,7 @@ class TestEnumerateReview(unittest.TestCase):
 # known defects (no effect on any recorded claim; see the review)
 # =============================================================================
 class TestKnownDefects(unittest.TestCase):
-    @known_defect
+    # D1 was fixed (ledger_unsat_set now skips ASSUMPTION lines): this is now an ordinary regression test.
     def test_resume_does_not_launder_assume_unsat_upto(self):
         """D1: an UNSAT obtained with --exclude-small-lanes on top of an unchecked
         --assume-unsat-upto K is later returned by ledger_unsat_set() (and so used by --resume

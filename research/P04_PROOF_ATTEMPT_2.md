@@ -19,7 +19,8 @@ then it says so. **CHECKED** means computational, with the exact range stated. *
   * If all moduli exceed n/6, then t ≥ 0.0069·n − 4.8, so t → ∞.
 * **CHECKED: the weighting/LP method stops here.**
   * The LP relaxation using only classes with ≤ 6 hits is **feasible** for n = 43, 50, 60, …, 150. With ≤ 5 hits
-    it is infeasible. So "≥ 6 hits" is exactly the reach of LP duality.
+    it is infeasible. *[Referee: the ≤ 5 part is in fact PROVED for every n; see Referee notes R5.]* So "≥ 6 hits"
+    is exactly the reach of LP duality over this relaxation.
   * The continuum dual LP has positive margin at θ = 1/6 (0.0148) and θ = 1/6.25 (0.0020). The margin is 0
     (numerically) at θ = 8/51 ≈ 1/6.375.
   * At n = 120, a fractional H=3 cover with all moduli ≥ 18 (> n/6.67) exists in which **every class has weight
@@ -111,14 +112,22 @@ The covers, one per reflection pair, as (a,m;k), with the 2-hit classes in bold:
 **Observations** (types as in [A1]: *cross* means start ≤ n/3 and end ≥ (2n+3)/3, *startmid* means a start in
 the middle third, *endmid* means an end in the middle third):
 
-1. Every t = 2 cover has **at least one** 2-hit class of cross type. The other 2-hit class is endmid (n = 53, 55),
-   cross (57 i, 58) or startmid (57 ii, iii). (The analogous law for all IRDCS is false; see §3.)
+1. Every t = 2 cover has **at least one** 2-hit class of cross type. The other 2-hit class is endmid (n = 53, 55,
+   58), cross (57 i) or startmid (57 ii, iii). (The analogous law for all IRDCS is false; see §3.)
+   *[Referee correction: the n = 58 cover's second 2-hit class {13,39} is endmid, not cross, since
+   3·39 = 117 < 2·58+3 = 119. All types refer to the orientation listed above; reflection swaps endmid and
+   startmid.]*
 2. All moduli lie in a band from about n/8 to n/2 (minimum modulus 9, 9, 7, 9, 8, 9).
-   * n = 53 and n = 55 have minimum modulus 9 > n/6.2, so every class has ≤ 6 hits.
+   * n = 53 has minimum modulus 9 > n/6, so every class has ≤ 6 hits. n = 55 has minimum modulus
+     9 > n/6.2 but 9 < n/6 ≈ 9.17. There, modulus 9 would allow 7 hits ((1,9) = {1,10,…,55}), and the maximum of
+     6 hits holds only by inspection. *[Referee correction: the original text inferred "≤ 6 hits" from
+     "9 > n/6.2" for both n.]*
    * The heft Σ1/m is 1.0008–1.011.
-   * Pairs with lcm ≤ n (which must be ℤ-disjoint) occur only between moduli with a large common factor, such as
+   * Pairs with lcm ≤ n (which must be ℤ-disjoint) occur only between moduli with a common factor, such as
      (9,18), (10,15) and (13,26). So these near-misses live in the "geometric" band that the LP of §2.4 allows,
-     with essentially no arithmetic interaction.
+     with essentially no arithmetic interaction. *[Referee: a common factor is forced in every cover by [A1]
+     Lemma 1.2, since coprime moduli with lcm ≤ n always collide in [1,n]. The factor need not be large:
+     (8,10) and (8,14) in 57 (iii) have gcd 2.]*
 3. In every cover listed, h(0), h(n+1) ∈ {0, 2, 3}, where h(x) counts the classes whose residue contains x.
    Neither value is ever 1. So none of them extends by even one point on either side: all are already maximal in
    the sense of [A1] Lemma 1.4.
@@ -161,7 +170,7 @@ The "≤ 2" entries for n ≥ 61 come from t = 2 covers found by the constructio
 n = 88 and 90 ones also with both verifiers (`/tmp/p04_proof2/tabu_*.json`). That search found **no** t ≤ 1 cover
 for 58 ≤ n ≤ 120. It is heuristic, so this says nothing definite.
 
-### 1.3 No linear mechanism for t ≥ 2 (CHECKED)
+### 1.3 No certificate for t ≥ 2 from this LP relaxation (CHECKED)
 
 `/tmp/p04_proof2/lpmin_t.py` computes the LP minimum of Σ y over 2-hit classes, subject to the fractional IRDCS
 constraints (exact point rows, and at most one class per modulus).
@@ -172,8 +181,9 @@ constraints (exact point rows, and at most one class per modulus).
 | moduli > n/6 | 0.42 | 0.94 | 1.54 | 0.60 | 0.41 | 1.34 | 1.12 | 0.88 | 0.47 | 1.67 | 1.43 | 0.94 | 0.75 | 0.58 | 1.51 | 1.27 | 1.02 | 1.83 | 0.91 | 1.43 |
 | moduli > n/5 | 5.60 | 3.15 | 4.17 | 5.24 | | | 6.27 | | | 7.32 | | | 4.85 | | | 5.89 | | 6.93 | 8.00 | 9.06 |
 
-Even inside the regime of the n = 53 and 55 near-misses (moduli > n/6), the LP only forces t > 0.4. The
-observed t_min = 2 is therefore an integrality effect. With moduli > n/6 the LP minimum is still below 1 at n = 76
+Even inside the regime of the n = 53 near-miss (moduli > n/6), the LP only forces t > 0.4. The observed
+t_min = 2 is therefore an integrality effect relative to this relaxation. *[Referee correction: the original said
+"the n = 53 and 55 near-misses". The n = 55 near-miss has the modulus 9 < 55/6 and is not in this regime.]* With moduli > n/6 the LP minimum is still below 1 at n = 76
 (0.91). Theorem C (§2.3) shows that it exceeds 1 for every n ≥ 192 and grows at least like 0.0069n.
 
 ### 1.4 Assessment of target (1)
@@ -196,6 +206,8 @@ Two readings of t_min(n) fit the data:
   52, and the "2" plateau has already lasted from 53 to at least 68. This reading predicts t = 1 at n ≈ 69–75 and
   H=3 at n ≈ 85–95.
   * The second prediction is contradicted by the exhaustive search: there is no H=3 cover for n ≤ 113.
+    *[Referee: CHECKED. It rests on at least two independent solvers only for n ≤ 98 and n = 100; n = 99 and
+    101..113 rest on `dlx` fast mode alone (`results/P04/ledger.jsonl`).]*
   * The tabu search keeps finding t = 2 but never t ≤ 1 up to n = 90–120, which is weak evidence against the
     first prediction too.
 * **(b)** Geometrically growing onsets (t ≤ 4 at 11, t ≤ 3 at 24, t ≤ 2 at 53, ratio ≈ 2.2). This predicts
@@ -323,10 +335,13 @@ Sample values of A−B:
 The hit bound follows from (k+1)m ≥ n+1 ([A1] (0.1)): k+1 ≥ 6(n+1)/n > 6. ∎
 
 (Independently, there is no H=3 cover at all for n ≤ 113 (CHECKED, `results/P04/ledger.jsonl`). So the
-theorem only has content for n ≥ 114, where the analytic certificate applies.)
+theorem only has content for n ≥ 114, where the analytic certificate applies. *[Referee: for n = 99 and
+101..113 that finite result rests on `dlx` fast mode alone.]*)
 
 **Corollary B6.4. PROVED.** In an H=3 cover of length n ≥ 54, the classes with modulus ≤ n/6 contain at least
-A(n) − B(n) > 0 points. For n ≥ 686 this is ≥ 0.013894·n − 9.53.
+A(n) − B(n) > 0 points. For n ≥ 686 this is ≥ (2223/160000)·n − 38113/4000 ≥ 0.01389·n − 9.53.
+*[Referee correction: the original "0.013894·n − 9.53" rounded δ = 0.01389375 **up**. Lemma B6.2 does not imply
+that bound for n > 7000.]*
 
 *Proof.* Σ_S W(S) = A(n). Classes with m > n/6 contribute ≤ B(n), as above. A class with m ≤ n/6 contributes
 W(S) ≤ |S|·max w = |S|. ∎
@@ -358,11 +373,14 @@ P = 0 are incompatible. ∎
 
 *Sharpness remarks* (CHECKED).
 
-* The n = 53 and 55 near-misses have all moduli > n/6 and t = 2. This is consistent with Theorem C:
-  A(53) − B(53) = −0.003 and A(55) − B(55) = 1.45 < 4 = 2t.
-* At n = 76 the fractional minimum of t with moduli > n/6 is 0.91 (§1.3). So no LP certificate gives t ≥ 2 there,
-  and the constant 192 cannot drop below 77 by any argument of this kind. The certificate used here is optimised
-  for H=3, not for t; a t-optimised certificate would lower 192 somewhat.
+* The n = 53 near-miss has all moduli > n/6 and t = 2. This is consistent with Theorem C, since
+  A(53) − B(53) = −0.003 < 4 = 2t. *[Referee correction: the original also listed n = 55. That cover has the
+  modulus 9 < 55/6 (the class (4,9) with 6 points), so P = 6 and Theorem C reads 2t + P = 10 ≥ A(55) − B(55) =
+  1.45.]*
+* At n = 76 the fractional minimum of t with moduli > n/6 is 0.91 (§1.3). So no certificate over this LP
+  relaxation gives t ≥ 2 there, and the constant 192 cannot drop below 77 by any argument of this kind. The
+  certificate used here is optimised for H=3, not for t. **CONJECTURE** (not tested): a t-optimised certificate
+  would lower 192 somewhat.
 
 ### 2.4 The limit of weighting/LP arguments (CHECKED)
 
@@ -377,7 +395,10 @@ analogue of the LP Farkas dual.
 
 * At θ = 1/5 the LP reproduces exactly Theorem B's weight and bound, which is a good sanity check.
 * The threshold of the method is θ* ∈ [8/51, 4/25) ≈ [1/6.375, 1/6.25). This is a numerical grid-LP value (a
-  finer grid could move the lower end slightly).
+  finer grid could move the lower end slightly). *[Referee: reproduced. With the grid doubled (Q = 240, R = 60)
+  the margin is still 0 at 8/51 and at 5/32. Both ends remain float-LP values with no exact certificate. The grid
+  LP only gives a lower bound on the true continuum margin, so "margin 0 at 8/51" is numerical evidence, not
+  proof. The positive margin at 4/25 was not rationalised.]*
 * The discrete primal LP with moduli > n/6.5 is feasible for many n ([REF] §3.6). With moduli > n/7 it is
   feasible for all 43 ≤ n ≤ 70 ([REF]).
 * **Sharp form (CHECKED, `/tmp/p04_proof2/lp_kmax.py`).** Take the LP relaxation using only classes with
@@ -387,6 +408,10 @@ analogue of the LP Farkas dual.
 
   So "some class has ≥ 6 hits" (Theorem B6) is exactly what LP duality can give. **No Farkas/weighting argument
   over this relaxation can prove that some class has ≥ 7 hits.**
+  *[Referee: "K = 5 infeasible" is PROVED for every n, not just the tested ones. A class with k ≤ 5 hits has
+  m ≥ (n+1)/6 > n/6, so this LP is a restriction of the "moduli > n/6" LP, which Theorem B6's certificates exclude
+  for every n ≠ 11. For n = 11 there is an exact Farkas certificate (Referee notes R5). "K = 6 feasible" is a
+  float-LP result.]*
 
 **Spread fractional covers** (`/tmp/p04_proof2/primal.py`). At n = 120 with all moduli ≥ 18 (i.e. > n/6.67), the
 fractional H=3 cover LP is feasible. After minimising max_S y_S, **every class has y_S ≤ 0.0568**. The support has
@@ -440,14 +465,15 @@ So small-modulus lane structure alone does not close the LP either.
       300 s of CP-SAT.
     * It is not cheaper to decide than P04 itself: the n = 80 probe needed about 150 s of CP-SAT.
   * A proof would still need an integral argument: the LP of the two-sided relaxation is feasible whenever the
-    full LP is, i.e. for n ≥ 11.
+    full LP is, i.e. for n ≥ 11. *[Referee: full-LP feasibility is CHECKED only on finite ranges (11 ≤ n ≤ 30 in
+    [REF], plus the n of §1.3), not proved for all n ≥ 11.]*
 
 ---
 
 ## 4. What failed, and why
 
-1. **Proving t ≥ 2 by LP duality.** This is impossible. The unrestricted fractional t_min is 0 for every n
-   tested (§1.3).
+1. **Proving t ≥ 2 by LP duality.** This is impossible over this relaxation (exact point rows, one class per
+   modulus). The unrestricted fractional t_min is 0 for every n tested (§1.3). *[Referee: scope as in R7.]*
 2. **Proving "some class has ≥ 7 hits" by weights.** This is impossible. The LP restricted to classes with
    ≤ 6 hits is feasible (n = 43..150 tested), and the continuum margin vanishes below about n/6.3 (§2.4).
 3. **Clique, odd-set or local cuts in the band (n/6.7, n/2).** These are defeated by spread fractional solutions
@@ -464,6 +490,8 @@ So small-modulus lane structure alone does not close the LP either.
   * `thmB6 Q R` — re-derives a certificate from the LP.
   * `scan θ Q R` — continuum margins.
   * `certs` — definition-level check of the §1.1 covers.
+  * `referee 2000 400` — the referee's independent re-check of Theorem B6 (added by the referee; see the Referee
+    notes; about 15 s).
 * **`/tmp/p04_proof2/`**
   * `enum_all.c` — endsearch that prints all covers.
   * Raw outputs: `t2_5{3..8}.txt`, `t3_{37..45}.txt` and `all_{11..36}.txt`.
