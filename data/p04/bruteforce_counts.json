@@ -631,6 +631,110 @@
       15
      ]
     ]
+   },
+   {
+    "n": 28,
+    "H": 2,
+    "count": 844,
+    "partial_count": null,
+    "finished": true,
+    "nodes": 128685814,
+    "seconds": 189.294,
+    "method": "left",
+    "example": [
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      9
+     ],
+     [
+      3,
+      15
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      6,
+      10
+     ],
+     [
+      7,
+      8
+     ],
+     [
+      8,
+      11
+     ],
+     [
+      10,
+      17
+     ],
+     [
+      12,
+      12
+     ],
+     [
+      14,
+      14
+     ]
+    ]
+   },
+   {
+    "n": 29,
+    "H": 2,
+    "count": null,
+    "partial_count": 1752,
+    "finished": false,
+    "nodes": 304676864,
+    "seconds": 590.127,
+    "method": "left",
+    "example": [
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      10
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      15
+     ],
+     [
+      5,
+      20
+     ],
+     [
+      7,
+      8
+     ],
+     [
+      8,
+      12
+     ],
+     [
+      9,
+      9
+     ],
+     [
+      13,
+      16
+     ],
+     [
+      14,
+      14
+     ]
+    ]
    }
   ],
   "3": [
@@ -2315,6 +2419,18 @@
    "python": "3.11.15",
    "machine": "x86_64",
    "command": "python3 tests/p04/bruteforce_count.py --table --tables 3 --h3-max 48 --method right --per-n-limit 120 --budget 240 --ledger"
+  },
+  {
+   "generated_utc": "2026-09-23T17:12:34Z",
+   "python": "3.11.15",
+   "machine": "x86_64",
+   "command": "python3 tests/p04/bruteforce_count.py --table --tables 2 --start 28 --h2-max 28 --per-n-limit 540 --budget 540 --ledger"
+  },
+  {
+   "generated_utc": "2026-09-23T17:17:52Z",
+   "python": "3.11.15",
+   "machine": "x86_64",
+   "command": "python3 tests/p04/bruteforce_count.py --table --tables 2 --start 29 --h2-max 29 --per-n-limit 590 --budget 590 --ledger"
   }
  ]
 }

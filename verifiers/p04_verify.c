@@ -695,6 +695,12 @@ int main(int argc, char **argv)
     nbytes = ((uint64_t)n >> 3) + 1u;
     if (nbytes > (uint64_t)SIZE_MAX) die_malformed("n too large for this platform");
     bits = (unsigned char *)calloc((size_t)nbytes, 1);
+    if (!bits && g_reject) {
+        /* a definite violation was already found: the verdict does not need the bitset */
+        reason("(coverage not checked: cannot allocate %llu bytes)", (unsigned long long)nbytes);
+        if (g_quiet) printf("REJECT\n");
+        return EXIT_REJECT;
+    }
     if (!bits) die_malformed("cannot allocate %llu bytes for the coverage bitset (n = %lld)",
                              (unsigned long long)nbytes, (long long)n);
 

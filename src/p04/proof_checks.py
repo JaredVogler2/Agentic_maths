@@ -1,0 +1,331 @@
+#!/usr/bin/env python3
+"""Computational checks supporting research/P04_PROOF_ATTEMPT.md.
+
+Independent of the production solver: own class generator, own CP-SAT model
+(num_workers = 1), own plain verifier.  Every function documents which claim of
+P04_PROOF_ATTEMPT.md it tests.
+
+A cover of length n: pairs (a, m), 1 <= a <= m, distinct m >= 2, whose classes
+S(a, m) = {a, a+m, ...} ∩ [1, n] partition [1, n]; H-cover: every |S| >= H.
+"""
+from __future__ import annotations
+
+import itertools
+import sys
+import time
+from typing import Dict, Iterable, List, Optional, Sequence, Tuple
+
+from ortools.sat.python import cp_model
+
+
+def cls(a: int, m: int, n: int) -> Tuple[int, ...]:
+    return tuple(range(a, n + 1, m))
+
+
+def candidates(n: int, H: int, moduli: Optional[Iterable[int]] = None):
+    out = []
+    ms = range(2, n + 1) if moduli is None else moduli
+    for m in ms:
+        for a in range(1, m + 1):
+            S = cls(a, m, n)
+            if len(S) >= H:
+                out.append((a, m, S))
+    return out
+
+
+def verify(n: int, classes: Sequence[Tuple[int, int]], H: int) -> bool:
+    """Plain definition-level verifier."""
+    ms = [m for _, m in classes]
+    if len(set(ms)) != len(ms) or min(ms) < 2:
+        return False
+    cnt = [0] * (n + 1)
+    for a, m in classes:
+        hit = [x for x in range(1, n + 1) if (x - a) % m == 0]
+        if len(hit) < H:
+            return False
+        for x in hit:
+            cnt[x] += 1
+    return all(cnt[x] == 1 for x in range(1, n + 1))
+
+
+def build(n: int, H: int, extra=None, moduli=None):
+    cands = candidates(n, H, moduli)
+    md = cp_model.CpModel()
+    y = [md.NewBoolVar(f"y{a}_{m}") for a, m, _ in cands]
+    cover: Dict[int, list] = {x: [] for x in range(1, n + 1)}
+    bymod: Dict[int, list] = {}
+    for i, (a, m, S) in enumerate(cands):
+        for x in S:
+            cover[x].append(i)
+        bymod.setdefault(m, []).append(i)
+    for x in range(1, n + 1):
+        md.AddExactlyOne([y[i] for i in cover[x]])
+    for m, idx in bymod.items():
+        md.AddAtMostOne([y[i] for i in idx])
+    if extra is not None:
+        extra(md, y, cands)
+    return md, y, cands
+
+
+def solve(md, time_limit=240.0):
+    s = cp_model.CpSolver()
+    s.parameters.num_workers = 1
+    s.parameters.max_time_in_seconds = time_limit
+    st = s.Solve(md)
+    return s, st
+
+
+def min_short_classes(n: int, time_limit=240.0):
+    """Minimum number of 2-hit classes over all H=2 covers of length n."""
+    md, y, cands = build(n, 2)
+    md.Minimize(sum(y[i] for i, (a, m, S) in enumerate(cands) if len(S) == 2))
+    s, st = solve(md, time_limit)
+    if st not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+        return None, s.StatusName(st), []
+    sol = [(a, m) for i, (a, m, S) in enumerate(cands) if s.Value(y[i])]
+    assert verify(n, sol, 2)
+    return int(s.ObjectiveValue()), s.StatusName(st), sol
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1]
+    if cmd == "minshort":
+        for n in range(int(sys.argv[2]), int(sys.argv[3]) + 1):
+            t = time.time()
+            v, st, sol = min_short_classes(n, float(sys.argv[4]) if len(sys.argv) > 4 else 240)
+            short = [(a, m, cls(a, m, n)) for a, m in sol if len(cls(a, m, n)) == 2]
+            print(n, v, st, f"{time.time()-t:.1f}s", "short:", short, flush=True)
+            print("   cover:", sorted(sol, key=lambda c: c[1]), flush=True)
+
+
+def exact_cover_maxmod(n: int, M: int, time_limit=240.0, H: int = 1, extra=None):
+    """Is there an exact cover of [1,n] by classes (a,m), 1<=a<=m<=M, distinct m>=2,
+    each with >= H points in [1,n]?  (Conjecture L(M) <= 2M in P04_PROOF_ATTEMPT.md.)"""
+    md, y, cands = build(n, H, extra=extra, moduli=range(2, M + 1))
+    s, st = solve(md, time_limit)
+    sol = None
+    if st in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+        sol = [(a, m) for i, (a, m, S) in enumerate(cands) if s.Value(y[i])]
+        assert verify(n, sol, H)
+    return s.StatusName(st), sol, s.WallTime()
+
+
+if __name__ == "__main__" and sys.argv[1] == "qprime":
+    # n = 2M+1, moduli <= M
+    for M in range(int(sys.argv[2]), int(sys.argv[3]) + 1):
+        n = 2 * M + 1
+        st, sol, wt = exact_cover_maxmod(n, M, float(sys.argv[4]) if len(sys.argv) > 4 else 240)
+        print(f"M={M} n={n} {st} {wt:.1f}s {sol}", flush=True)
+
+
+def two_sided(n: int, Q1: int, Q2: int, H: int = 3, time_limit=120.0):
+    """Relaxation: classes with >= H hits, distinct moduli, pairwise disjoint on [1,n];
+    exact cover required only on [1,Q1] and [n-Q2+1, n]."""
+    cands = candidates(n, H)
+    md = cp_model.CpModel()
+    y = [md.NewBoolVar("") for _ in cands]
+    cover = {x: [] for x in range(1, n + 1)}
+    bymod = {}
+    for i, (a, m, S) in enumerate(cands):
+        for x in S:
+            cover[x].append(i)
+        bymod.setdefault(m, []).append(i)
+    for x in range(1, n + 1):
+        lits = [y[i] for i in cover[x]]
+        if x <= Q1 or x > n - Q2:
+            md.AddExactlyOne(lits)
+        else:
+            md.AddAtMostOne(lits)
+    for m, idx in bymod.items():
+        md.AddAtMostOne([y[i] for i in idx])
+    s, st = solve(md, time_limit)
+    return s.StatusName(st)
+
+
+if __name__ == "__main__" and sys.argv[1] == "twosided":
+    # minimal symmetric Q with two_sided(n, Q, Q) infeasible
+    for n in range(int(sys.argv[2]), int(sys.argv[3]) + 1):
+        lo, hi = 0, n // 2 + 1   # two_sided(n, hi, hi) = full problem (infeasible, known for n<=81)
+        res = {}
+        while hi - lo > 1:
+            mid = (lo + hi) // 2
+            st = two_sided(n, mid, mid)
+            res[mid] = st
+            if st == "INFEASIBLE":
+                hi = mid
+            elif st in ("OPTIMAL", "FEASIBLE"):
+                lo = mid
+            else:
+                print(n, "UNKNOWN at", mid, flush=True); break
+        print(f"n={n} Qmin={hi} ({hi/n:.3f} n)  probes={res}", flush=True)
+
+
+def h3_minmod(n: int, mmin: int, time_limit=120.0, H: int = 3):
+    """H-cover of [1,n] using only moduli >= mmin."""
+    md, y, cands = build(n, H, moduli=range(max(2, mmin), n + 1))
+    s, st = solve(md, time_limit)
+    sol = None
+    if st in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+        sol = [(a, m) for i, (a, m, S) in enumerate(cands) if s.Value(y[i])]
+        assert verify(n, sol, H)
+    return s.StatusName(st), sol, s.WallTime()
+
+
+if __name__ == "__main__" and sys.argv[1] == "minmod":
+    # all moduli > n/c  (i.e. every class has at most c-1 hits)
+    c = float(sys.argv[2])
+    for n in range(int(sys.argv[3]), int(sys.argv[4]) + 1):
+        mmin = int(n / c) + 1
+        st, sol, wt = h3_minmod(n, mmin, float(sys.argv[5]) if len(sys.argv) > 5 else 60)
+        print(f"c={c} n={n} mmin={mmin} {st} {wt:.2f}s {sol}", flush=True)
+
+
+def mt_cover(n: int, time_limit=120.0, lo_frac=(1, 3), hi_frac=(2, 3)):
+    """H=2 cover in which every start a satisfies 3a <= n and every end e satisfies
+    3e >= 2n+2 (the middle third contains no start and no end).  Relaxation of H=3."""
+    cands = [c for c in candidates(n, 2)
+             if 3 * c[0] <= n and 3 * c[2][-1] >= 2 * n + 2]
+    md = cp_model.CpModel()
+    y = [md.NewBoolVar("") for _ in cands]
+    cover = {x: [] for x in range(1, n + 1)}
+    bymod = {}
+    for i, (a, m, S) in enumerate(cands):
+        for x in S:
+            cover[x].append(i)
+        bymod.setdefault(m, []).append(i)
+    for x in range(1, n + 1):
+        md.AddExactlyOne([y[i] for i in cover[x]])
+    for m, idx in bymod.items():
+        md.AddAtMostOne([y[i] for i in idx])
+    s, st = solve(md, time_limit)
+    sol = None
+    if st in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+        sol = [(a, m) for i, (a, m, S) in enumerate(cands) if s.Value(y[i])]
+        assert verify(n, sol, 2)
+    return s.StatusName(st), sol, s.WallTime()
+
+
+if __name__ == "__main__" and sys.argv[1] == "mt":
+    for n in range(int(sys.argv[2]), int(sys.argv[3]) + 1):
+        st, sol, wt = mt_cover(n, float(sys.argv[4]) if len(sys.argv) > 4 else 120)
+        short = None if sol is None else [(a, m) for a, m in sol if len(cls(a, m, n)) == 2]
+        print(f"n={n} {st} {wt:.2f}s short={short} cover={sol}", flush=True)
+
+
+def window_relax(n: int, exact_pts, H: int = 3, mmin: int = 2, time_limit=60.0, mmax=None):
+    """Classes with >= H hits and moduli in [mmin, mmax], distinct moduli, pairwise disjoint
+    on [1,n]; exact cover required only on the points in exact_pts."""
+    hi = mmax if mmax is not None else n
+    cands = candidates(n, H, range(max(2, mmin), hi + 1))
+    md = cp_model.CpModel()
+    y = [md.NewBoolVar("") for _ in cands]
+    cover = {x: [] for x in range(1, n + 1)}
+    bymod = {}
+    for i, (a, m, S) in enumerate(cands):
+        for x in S:
+            cover[x].append(i)
+        bymod.setdefault(m, []).append(i)
+    ex = set(exact_pts)
+    for x in range(1, n + 1):
+        lits = [y[i] for i in cover[x]]
+        if x in ex:
+            if not lits:
+                return "INFEASIBLE"
+            md.AddExactlyOne(lits)
+        elif len(lits) > 1:
+            md.AddAtMostOne(lits)
+    for m, idx in bymod.items():
+        md.AddAtMostOne([y[i] for i in idx])
+    s, st = solve(md, time_limit)
+    return s.StatusName(st)
+
+
+def shrink_core(n, pts, test):
+    """Deletion-based minimal infeasible subset of pts (test(pts) -> True if infeasible)."""
+    core = list(pts)
+    i = 0
+    while i < len(core):
+        trial = core[:i] + core[i + 1:]
+        if test(trial):
+            core = trial
+        else:
+            i += 1
+    return core
+
+
+if __name__ == "__main__" and sys.argv[1] == "core":
+    # minimal infeasible exact-point set for H=3 with moduli > n/c
+    c = float(sys.argv[2])
+    for n in range(int(sys.argv[3]), int(sys.argv[4]) + 1):
+        mmin = int(n / c) + 1
+        test = lambda P: window_relax(n, P, 3, mmin) == "INFEASIBLE"
+        if not test(range(1, n + 1)):
+            print(n, "feasible/unknown"); continue
+        core = shrink_core(n, range(1, n + 1), test)
+        print(f"c={c} n={n} mmin={mmin} core={core}  (n/3={n/3:.1f}, 2n/3={2*n/3:.1f})", flush=True)
+
+
+def lp_feasible(n: int, H: int = 3, mmin: int = 2, exact_pts=None, mmax=None):
+    """LP relaxation (GLOP) of the exact-cover model: y in [0,1], exact rows on exact_pts
+    (default all points), <= 1 elsewhere, sum_a y_(a,m) <= 1.  Returns (feasible, duals)."""
+    from ortools.linear_solver import pywraplp
+    hi = mmax if mmax is not None else n
+    cands = candidates(n, H, range(max(2, mmin), hi + 1))
+    lp = pywraplp.Solver.CreateSolver("GLOP")
+    y = [lp.NumVar(0, 1, "") for _ in cands]
+    ex = set(range(1, n + 1)) if exact_pts is None else set(exact_pts)
+    rows = {}
+    for x in range(1, n + 1):
+        terms = [y[i] for i, c in enumerate(cands) if x in c[2]]
+        if x in ex:
+            rows[x] = lp.Add(sum(terms) == 1) if terms else None
+            if not terms:
+                return False, None
+        elif terms:
+            rows[x] = lp.Add(sum(terms) <= 1)
+    mrows = {}
+    for m in sorted(set(c[1] for c in cands)):
+        mrows[m] = lp.Add(sum(y[i] for i, c in enumerate(cands) if c[1] == m) <= 1)
+    lp.Minimize(0)
+    st = lp.Solve()
+    return st == pywraplp.Solver.OPTIMAL, None
+
+
+if __name__ == "__main__" and sys.argv[1] == "lp":
+    c = float(sys.argv[2])
+    out = []
+    for n in range(int(sys.argv[3]), int(sys.argv[4]) + 1):
+        mmin = int(n / c) + 1 if c > 0 else 2
+        f, _ = lp_feasible(n, 3, mmin)
+        out.append(f"{n}:{'F' if f else 'I'}")
+    print(f"c={c}", " ".join(out), flush=True)
+
+
+def lp_phase1_dual(n: int, H: int = 3, mmin: int = 2, mmax=None):
+    """Phase-1 LP: min sum_x s_x s.t. cover(x) + s_x = 1, sum_a y_(a,m) <= 1.
+    Returns (optimal value, w (dict x->dual), u (dict m->dual))."""
+    from ortools.linear_solver import pywraplp
+    hi = mmax if mmax is not None else n
+    cands = candidates(n, H, range(max(2, mmin), hi + 1))
+    lp = pywraplp.Solver.CreateSolver("GLOP")
+    y = [lp.NumVar(0, lp.infinity(), "") for _ in cands]
+    s = {x: lp.NumVar(0, lp.infinity(), "") for x in range(1, n + 1)}
+    rows = {}
+    for x in range(1, n + 1):
+        rows[x] = lp.Add(sum(y[i] for i, c in enumerate(cands) if x in c[2]) + s[x] == 1)
+    mrows = {}
+    for m in sorted(set(c[1] for c in cands)):
+        mrows[m] = lp.Add(sum(y[i] for i, c in enumerate(cands) if c[1] == m) <= 1)
+    lp.Minimize(sum(s.values()))
+    lp.Solve()
+    return lp.Objective().Value(), {x: rows[x].dual_value() for x in rows}, {m: mrows[m].dual_value() for m in mrows}
+
+
+if __name__ == "__main__" and sys.argv[1] == "dual":
+    c = float(sys.argv[2])
+    for n in [int(v) for v in sys.argv[3:]]:
+        mmin = int(n / c) + 1
+        val, w, u = lp_phase1_dual(n, 3, mmin)
+        print(f"n={n} mmin={mmin} phase1={val:.4f}")
+        print("  w:", " ".join(f"{x}:{w[x]:.3g}" for x in range(1, n + 1)))
+        print("  u:", " ".join(f"{m}:{u[m]:.3g}" for m in sorted(u)))

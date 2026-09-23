@@ -35,7 +35,7 @@ import os
 import subprocess
 import sys
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
@@ -227,6 +227,26 @@ def build_model(n: int, mo: ModelOptions) -> BuiltModel:
     return BuiltModel(n, model, y, cands, info)
 
 
+def _merge_param(p, key: str, value: str) -> None:
+    """Merge one 'key: value' CP-SAT parameter (text format); string values may be given unquoted."""
+    texts = [f"{key}: {value}"]
+    if not (value.startswith('"') or value.startswith("'")):
+        texts.append(f'{key}: "{value}"')
+    last = None
+    for t in texts:
+        try:
+            if hasattr(p, "merge_text_format"):      # OR-Tools >= 9.12 pybind parameters
+                ok = p.merge_text_format(t)
+                if ok is False:
+                    raise ValueError(f"cannot parse CP-SAT parameter {t!r}")
+            else:                                     # protobuf message
+                text_format.Merge(t, p)
+            return
+        except Exception as exc:  # try the quoted form next
+            last = exc
+    raise ValueError(f"bad CP-SAT parameter {key}={value}: {last}")
+
+
 def configure_solver(so: SolverOptions, mo: ModelOptions, enumerate_all: bool = False) -> cp_model.CpSolver:
     solver = cp_model.CpSolver()
     p = solver.parameters
@@ -238,7 +258,7 @@ def configure_solver(so: SolverOptions, mo: ModelOptions, enumerate_all: bool = 
     if mo.strategy == "start_order":
         p.search_branching = cp_model.FIXED_SEARCH if p.num_workers == 1 else p.search_branching
     for k, v in so.cpsat_params.items():
-        text_format.Merge(f"{k}: {v}", p)
+        _merge_param(p, k, v)
     if enumerate_all:
         # Complete enumeration: single worker, no solution-removing presolve, no symmetry breaking.
         p.enumerate_all_solutions = True
@@ -349,6 +369,69 @@ def _ortools_version() -> str:
         return "unknown"
 
 
+def _check_prereq(n: int, mo: ModelOptions, known_unsat: Optional[Set[int]]) -> List[int]:
+    if not mo.exclude_small_lanes:
+        return []
+    prereq = small_lane_prerequisites(n, mo.min_hits)
+    missing = [L for L in prereq if not (known_unsat and L in known_unsat)]
+    if missing:
+        raise RuntimeError(
+            f"--exclude-small-lanes at n={n} needs H={mo.min_hits} infeasibility of lane lengths "
+            f"{prereq}; not established: {missing}.  Sweep upward from small n, or pass "
+            f"--assume-unsat-upto K (recorded in the ledger as an assumption).")
+    return prereq
+
+
+def _solve_core(n: int, mo: ModelOptions, so: SolverOptions) -> dict:
+    """Build + solve one model.  No side effects (safe to run in a worker process)."""
+    t0 = time.perf_counter()
+    bm = build_model(n, mo)
+    build_s = time.perf_counter() - t0
+    solver = configure_solver(so, mo)
+    code = solver.Solve(bm.model)
+    wall = time.perf_counter() - t0
+    status = STATUS_MAP.get(code, "ERROR")
+    classes = None
+    if status == "SAT":
+        classes = [(c.a, c.m) for c, v in zip(bm.cands, bm.y) if solver.Value(v)]
+    return {"status": status, "cpsat_status": solver.StatusName(code), "seconds": round(wall, 3),
+            "classes": classes, "threads": solver.parameters.num_workers, "first_modulus": mo.first_modulus,
+            "stats": {"build_seconds": round(build_s, 3), "wall_time": round(solver.WallTime(), 3),
+                      "branches": solver.NumBranches(), "conflicts": solver.NumConflicts(),
+                      "deterministic_time": round(solver.ResponseProto().deterministic_time, 3),
+                      "num_candidates": bm.info["num_candidates"]}}
+
+
+def _certify(n: int, classes, mo: ModelOptions, cand_dir: Path, solver_name: str) -> Tuple[bool, str, str]:
+    """Write the certificate and check it with the verifier subprocess.  Returns (ok, path, output)."""
+    cert = write_certificate(n, classes, mo.min_hits,
+                             note=f"{solver_name} n={n} H={mo.min_hits} opts={json.dumps(mo.to_params())}",
+                             cand_dir=cand_dir)
+    ok, out = verify_certificate_subprocess(cert, mo.min_hits)
+    return ok, str(cert), out
+
+
+def _conditions_note(mo: ModelOptions, prereq: List[int]) -> str:
+    cond = []
+    if is_restricted(mo):
+        cond.append(f"RESTRICTED search: moduli in [{mo.min_modulus}, {mo.max_modulus or 'max'}] only "
+                    f"(NOT a refutation of n)")
+    if mo.symmetry:
+        cond.append(f"reflection lex-leader depth {mo.symmetry_depth} (sound, see README)")
+    if mo.exclude_small_lanes:
+        cond.append(f"moduli {small_lane_moduli(mo.min_hits)} excluded; CONDITIONAL on H={mo.min_hits} "
+                    f"infeasibility of lane lengths {prereq}")
+    return "CP-SAT INFEASIBLE" + (" with " + "; ".join(cond) if cond else "")
+
+
+def _rel(path: str) -> str:
+    p = Path(path)
+    try:
+        return str(p.relative_to(REPO_ROOT))
+    except ValueError:
+        return str(p)
+
+
 def solve_n(n: int, mo: ModelOptions, so: SolverOptions, ledger: Optional[Path] = DEFAULT_LEDGER,
             cand_dir: Path = DEFAULT_CAND_DIR, known_unsat: Optional[Set[int]] = None,
             assumption_note: str = "") -> dict:
@@ -357,42 +440,17 @@ def solve_n(n: int, mo: ModelOptions, so: SolverOptions, ledger: Optional[Path] 
     Returns a dict with keys n, status (SAT/UNSAT/UNKNOWN/ERROR), seconds, classes,
     certificate, verifier_output, stats.  Appends one ledger line.
     """
-    prereq: List[int] = []
-    if mo.exclude_small_lanes:
-        prereq = small_lane_prerequisites(n, mo.min_hits)
-        missing = [L for L in prereq if not (known_unsat and L in known_unsat)]
-        if missing:
-            raise RuntimeError(
-                f"--exclude-small-lanes at n={n} needs H={mo.min_hits} infeasibility of lane lengths "
-                f"{prereq}; not established: {missing}.  Sweep upward from small n, or pass "
-                f"--assume-unsat-upto K (recorded in the ledger as an assumption).")
-    t0 = time.perf_counter()
-    bm = build_model(n, mo)
-    build_s = time.perf_counter() - t0
-    solver = configure_solver(so, mo)
-    code = solver.Solve(bm.model)
-    wall = time.perf_counter() - t0
-    status = STATUS_MAP.get(code, "ERROR")
-    res = {"n": n, "min_hits": mo.min_hits, "status": status, "seconds": round(wall, 3),
-           "cpsat_status": solver.StatusName(code), "classes": None, "certificate": None,
-           "verifier_output": None,
-           "stats": {"build_seconds": round(build_s, 3), "wall_time": round(solver.WallTime(), 3),
-                     "branches": solver.NumBranches(), "conflicts": solver.NumConflicts(),
-                     "deterministic_time": round(solver.ResponseProto().deterministic_time, 3),
-                     "num_candidates": bm.info["num_candidates"]}}
+    prereq = _check_prereq(n, mo, known_unsat)
+    core = _solve_core(n, mo, so)
+    res = {"n": n, "min_hits": mo.min_hits, "status": core["status"], "seconds": core["seconds"],
+           "cpsat_status": core["cpsat_status"], "classes": core["classes"], "certificate": None,
+           "verifier_output": None, "stats": core["stats"]}
     notes = []
-    if status == "SAT":
-        classes = [(c.a, c.m) for c, v in zip(bm.cands, bm.y) if solver.Value(v)]
-        res["classes"] = classes
-        cert = write_certificate(n, classes, mo.min_hits,
-                                 note=f"{SOLVER_NAME} n={n} H={mo.min_hits} opts={json.dumps(mo.to_params())}",
-                                 cand_dir=cand_dir)
-        ok, out = verify_certificate_subprocess(cert, mo.min_hits)
-        res["certificate"] = str(cert)
-        res["verifier_output"] = out
+    if core["status"] == "SAT":
+        ok, cert, out = _certify(n, core["classes"], mo, cand_dir, SOLVER_NAME)
+        res["certificate"], res["verifier_output"] = cert, out
         if ok:
-            notes.append(f"certificate {cert.relative_to(REPO_ROOT) if cert.is_relative_to(REPO_ROOT) else cert} "
-                         f"ACCEPTED by verifiers/p04_verify.py")
+            notes.append(f"certificate {_rel(cert)} ACCEPTED by verifiers/p04_verify.py")
         else:
             res["status"] = "ERROR"
             notes.append(f"SOLVER BUG: certificate {cert} REJECTED by verifier: {out[:300]}")
@@ -401,27 +459,118 @@ def solve_n(n: int, mo: ModelOptions, so: SolverOptions, ledger: Optional[Path] 
         res["status"] = "UNKNOWN"
         notes.append(f"PARTIAL: cube first_modulus={mo.first_modulus} is INFEASIBLE (other cubes not covered by this line)")
     if res["status"] == "UNSAT":
-        cond = []
-        if mo.symmetry:
-            cond.append("reflection lex-leader (sound, see README)")
-        if mo.exclude_small_lanes:
-            cond.append(f"moduli {small_lane_moduli(mo.min_hits)} excluded; CONDITIONAL on H={mo.min_hits} "
-                        f"infeasibility of lane lengths {prereq}")
-        notes.append("CP-SAT INFEASIBLE" + (" with " + "; ".join(cond) if cond else ""))
+        notes.append(_conditions_note(mo, prereq))
     if res["status"] == "UNKNOWN" and mo.first_modulus is None:
-        notes.append(f"CP-SAT {solver.StatusName(code)} (time limit {so.time_limit})")
+        notes.append(f"CP-SAT {core['cpsat_status']} (time limit {so.time_limit})")
     if assumption_note:
         notes.append(assumption_note)
-    notes.append(f"branches={solver.NumBranches()} conflicts={solver.NumConflicts()} "
-                 f"cands={bm.info['num_candidates']}")
+    st = core["stats"]
+    notes.append(f"branches={st['branches']} conflicts={st['conflicts']} cands={st['num_candidates']}")
     res["note"] = "; ".join(notes)
-    extra = {"stats": res["stats"]}
+    extra = {"stats": st}
     if mo.exclude_small_lanes:
         extra["small_lane_prerequisites"] = prereq
     if res["certificate"]:
-        extra["certificate"] = res["certificate"]
-    append_ledger({"n": n, "min_hits": mo.min_hits, "solver": SOLVER_NAME, "status": res["status"],
-                   "seconds": res["seconds"], "threads": solver.parameters.num_workers,
+        extra["certificate"] = _rel(res["certificate"])
+    append_ledger({"n": n, "min_hits": mo.min_hits,
+                   "solver": SOLVER_NAME + ("_restricted" if is_restricted(mo) else ""), "status": res["status"],
+                   "seconds": res["seconds"], "threads": core["threads"],
+                   "params": _run_params(mo, so, extra), "note": res["note"]}, ledger)
+    return res
+
+
+def first_modulus_cubes(n: int, mo: ModelOptions) -> List[int]:
+    """Moduli available to the class containing 1 (the cube split of solve_n_split)."""
+    forbidden = small_lane_moduli(mo.min_hits) if mo.exclude_small_lanes else None
+    cands = generate_candidates(n, mo.min_hits, mo.min_modulus, mo.max_modulus, forbidden_moduli=forbidden)
+    return sorted({c.m for c in cands if c.a == 1})
+
+
+def solve_n_split(n: int, mo: ModelOptions, so: SolverOptions, jobs: int = 1,
+                  ledger: Optional[Path] = DEFAULT_LEDGER, cand_dir: Path = DEFAULT_CAND_DIR,
+                  known_unsat: Optional[Set[int]] = None, assumption_note: str = "",
+                  printer=None) -> dict:
+    """Cube-and-conquer on the modulus M of the class containing 1.
+
+    The cubes M in first_modulus_cubes(n) partition the solution space (the class
+    containing 1 is (1, M) for exactly one M), so n is UNSAT iff every cube is
+    INFEASIBLE.  Cubes run in `jobs` worker processes (each with so.threads workers).
+    One aggregated ledger line (solver cpsat_v1_split) with per-cube statistics.
+    """
+    if mo.first_modulus is not None:
+        raise ValueError("solve_n_split: do not combine with first_modulus")
+    prereq = _check_prereq(n, mo, known_unsat)
+    cubes = first_modulus_cubes(n, mo)
+    t0 = time.perf_counter()
+    per_cube: List[dict] = []
+    sat_core = None
+    if cubes:
+        todo = [(n, replace(mo, first_modulus=M), so) for M in cubes]
+        if jobs <= 1:
+            for args in todo:
+                c = _solve_core(*args)
+                per_cube.append(c)
+                if printer:
+                    printer(f"  cube M={c['first_modulus']}: {c['status']} {c['seconds']}s")
+                if c["status"] in ("SAT", "ERROR"):
+                    sat_core = c if c["status"] == "SAT" else sat_core
+                    break
+        else:
+            import concurrent.futures as cf
+            import multiprocessing as mp
+            with cf.ProcessPoolExecutor(max_workers=jobs, mp_context=mp.get_context("spawn")) as ex:
+                futs = {ex.submit(_solve_core, *args): args[1].first_modulus for args in todo}
+                for fut in cf.as_completed(futs):
+                    c = fut.result()
+                    per_cube.append(c)
+                    if printer:
+                        printer(f"  cube M={c['first_modulus']}: {c['status']} {c['seconds']}s")
+                    if c["status"] == "SAT":
+                        sat_core = c
+                        for f in futs:
+                            f.cancel()
+                        break
+    wall = round(time.perf_counter() - t0, 3)
+    statuses = [c["status"] for c in per_cube]
+    notes = []
+    res = {"n": n, "min_hits": mo.min_hits, "seconds": wall, "classes": None, "certificate": None,
+           "verifier_output": None}
+    if sat_core is not None:
+        ok, cert, out = _certify(n, sat_core["classes"], mo, cand_dir, SOLVER_NAME + "_split")
+        res.update(status="SAT" if ok else "ERROR", classes=sat_core["classes"], certificate=cert,
+                   verifier_output=out)
+        notes.append(f"cube M={sat_core['first_modulus']} SAT; certificate {_rel(cert)} "
+                     + ("ACCEPTED by verifiers/p04_verify.py" if ok else f"REJECTED (SOLVER BUG): {out[:300]}"))
+    elif "ERROR" in statuses:
+        res["status"] = "ERROR"
+        notes.append("a cube returned MODEL_INVALID/ERROR")
+    elif len(per_cube) == len(cubes) and all(st == "UNSAT" for st in statuses):
+        res["status"] = "UNSAT"
+        notes.append(_conditions_note(mo, prereq) + f"; all {len(cubes)} first-modulus cubes INFEASIBLE")
+    else:
+        res["status"] = "UNKNOWN"
+        open_cubes = sorted(c["first_modulus"] for c in per_cube if c["status"] != "UNSAT")
+        notes.append(f"cubes not refuted: {open_cubes} (time limit {so.time_limit} per cube)")
+    if assumption_note:
+        notes.append(assumption_note)
+    tot_conf = sum(c["stats"]["conflicts"] for c in per_cube)
+    cube_secs = round(sum(c["seconds"] for c in per_cube), 3)
+    notes.append(f"cubes={len(cubes)} jobs={jobs} sum_cube_seconds={cube_secs} conflicts={tot_conf}")
+    res["note"] = "; ".join(notes)
+    res["stats"] = {"cubes": len(cubes), "sum_cube_seconds": cube_secs, "conflicts": tot_conf,
+                    "branches": sum(c["stats"]["branches"] for c in per_cube),
+                    "num_candidates": per_cube[0]["stats"]["num_candidates"] if per_cube else 0}
+    extra = {"stats": res["stats"], "split": "first_modulus", "jobs": jobs,
+             "per_cube": [[c["first_modulus"], c["status"], c["seconds"], c["stats"]["conflicts"]]
+                          for c in sorted(per_cube, key=lambda c: c["first_modulus"])]}
+    if mo.exclude_small_lanes:
+        extra["small_lane_prerequisites"] = prereq
+    if res["certificate"]:
+        extra["certificate"] = _rel(res["certificate"])
+    append_ledger({"n": n, "min_hits": mo.min_hits,
+                   "solver": SOLVER_NAME + "_split" + ("_restricted" if is_restricted(mo) else ""),
+                   "status": res["status"],
+                   "seconds": wall, "threads": max(1, jobs) * max(1, so.threads),
                    "params": _run_params(mo, so, extra), "note": res["note"]}, ledger)
     return res
 
@@ -444,7 +593,7 @@ class _Collector(cp_model.CpSolverSolutionCallback):
 def enumerate_n(n: int, mo: ModelOptions, so: SolverOptions, ledger: Optional[Path] = DEFAULT_LEDGER,
                 cand_dir: Path = DEFAULT_CAND_DIR, out_path: Optional[Path] = None,
                 max_solutions: Optional[int] = None) -> dict:
-    """Enumerate ALL covers of length n (no symmetry breaking, no lane exclusion).
+    """Enumerate ALL covers of length n (no symmetry breaking, no lane exclusion, no cubes).
 
     Every solution is checked with the definition-only verifier (imported from
     verifiers/p04_verify.py).  For H >= 3 every solution is additionally written as a
@@ -470,9 +619,8 @@ def enumerate_n(n: int, mo: ModelOptions, so: SolverOptions, ledger: Optional[Pa
     certs = []
     if mo.min_hits >= 3:
         for s in col.solutions:
-            cert = write_certificate(n, s, mo.min_hits, note=f"{SOLVER_NAME} enumerate n={n}", cand_dir=cand_dir)
-            ok, out = verify_certificate_subprocess(cert, mo.min_hits)
-            certs.append((str(cert), ok))
+            ok, cert, out = _certify(n, s, mo, cand_dir, SOLVER_NAME + "_enumerate")
+            certs.append((_rel(cert), ok))
             if not ok:
                 bad.append((s, [out[:200]]))
     count = len(col.solutions)
@@ -489,6 +637,8 @@ def enumerate_n(n: int, mo: ModelOptions, so: SolverOptions, ledger: Optional[Pa
             if not bad else f"enumerate: {len(bad)} solutions REJECTED by verifier (solver bug)")
     if len(uniq) != count:
         note += f"; DUPLICATE solutions reported ({count} vs {len(uniq)} unique)"
+    if is_restricted(mo):
+        note += f"; RESTRICTED: moduli in [{mo.min_modulus}, {mo.max_modulus or 'max'}] only"
     if out_path is not None:
         out_path = Path(out_path)
         out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -499,36 +649,97 @@ def enumerate_n(n: int, mo: ModelOptions, so: SolverOptions, ledger: Optional[Pa
     res = {"n": n, "min_hits": mo.min_hits, "status": status, "count": count, "complete": complete,
            "seconds": round(wall, 3), "solutions": col.solutions, "certificates": certs, "note": note,
            "cpsat_status": solver.StatusName(code)}
-    append_ledger({"n": n, "min_hits": mo.min_hits, "solver": SOLVER_NAME + "_enumerate", "status": status,
-                   "seconds": res["seconds"], "threads": 1,
+    append_ledger({"n": n, "min_hits": mo.min_hits,
+                   "solver": SOLVER_NAME + "_enumerate" + ("_restricted" if is_restricted(mo) else ""),
+                   "status": status, "seconds": res["seconds"], "threads": 1,
                    "params": _run_params(mo, so, {"count": count, "complete": complete,
                                                   "certificates": certs or None}),
                    "note": note}, ledger)
     return res
 
 
+def ledger_unsat_set(ledger: Optional[Path], min_hits: int) -> Set[int]:
+    """n values recorded UNSAT for the WHOLE (unrestricted, non-cube) problem by this solver
+    family (cpsat_v1, cpsat_v1_split, complete cpsat_v1_enumerate) in the ledger."""
+    out: Set[int] = set()
+    if ledger is None or not Path(ledger).exists():
+        return out
+    ok_solvers = {SOLVER_NAME, SOLVER_NAME + "_split", SOLVER_NAME + "_enumerate"}
+    with open(ledger) as fh:
+        for line in fh:
+            try:
+                rec = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if not isinstance(rec, dict):
+                continue
+            solver = str(rec.get("solver", ""))
+            params = rec.get("params") or {}
+            model = params.get("model") or {}
+            if solver not in ok_solvers or rec.get("status") != "UNSAT" or rec.get("min_hits") != min_hits:
+                continue
+            if "PARTIAL" in str(rec.get("note", "")) or "RESTRICTED" in str(rec.get("note", "")):
+                continue
+            if model.get("first_modulus") is not None or model.get("max_modulus") is not None \
+                    or model.get("min_modulus", 2) > 2:
+                continue
+            if solver.endswith("_enumerate") and params.get("complete") is not True:
+                continue
+            try:
+                out.add(int(rec["n"]))
+            except (KeyError, TypeError, ValueError):
+                continue
+    return out
+
+
+def is_restricted(mo: ModelOptions) -> bool:
+    """True if the model searches only part of the P04 space (then UNSAT is not a refutation of n)."""
+    return mo.min_modulus > 2 or mo.max_modulus is not None
+
+
 def sweep(lo: int, hi: int, mo: ModelOptions, so: SolverOptions, ledger: Optional[Path] = DEFAULT_LEDGER,
           cand_dir: Path = DEFAULT_CAND_DIR, assume_unsat_upto: int = 0, stop_on_sat: bool = True,
-          printer=print) -> List[dict]:
-    """Upward sweep lo..hi.  Tracks which n were proven UNSAT (for --exclude-small-lanes)."""
+          printer=print, split_jobs: int = 0, resume: bool = False) -> List[dict]:
+    """Upward sweep lo..hi.
+
+    Tracks which n were proven UNSAT (for --exclude-small-lanes prerequisites).  With
+    resume=True, n already recorded UNSAT in the ledger by this solver family (full,
+    unrestricted, non-cube runs) are skipped and count as known UNSAT.  split_jobs > 0
+    solves each n by first-modulus cubes in that many processes (solve_n_split).
+    """
     known_unsat: Set[int] = set(range(1, assume_unsat_upto + 1))
-    assumption = (f"ASSUMPTION: no H={mo.min_hits} cover for n<={assume_unsat_upto} (--assume-unsat-upto)"
-                  if assume_unsat_upto and mo.exclude_small_lanes else "")
+    notes0 = []
+    if assume_unsat_upto and mo.exclude_small_lanes:
+        notes0.append(f"ASSUMPTION: no H={mo.min_hits} cover for n<={assume_unsat_upto} (--assume-unsat-upto)")
+    from_ledger: Set[int] = set()
+    if resume and not is_restricted(mo):
+        from_ledger = ledger_unsat_set(ledger, mo.min_hits)
+        known_unsat |= from_ledger
     results = []
     for n in range(lo, hi + 1):
-        mo_n, note_n = mo, assumption
+        if n in from_ledger:
+            printer(f"n={n:4d} H={mo.min_hits} skipped (UNSAT already in ledger)")
+            continue
+        mo_n, notes = mo, list(notes0)
         if mo.exclude_small_lanes:
-            missing = [L for L in small_lane_prerequisites(n, mo.min_hits) if L not in known_unsat]
+            need = small_lane_prerequisites(n, mo.min_hits)
+            missing = [L for L in need if L not in known_unsat]
             if missing:
                 # never exclude without the prerequisites: fall back to the unconditional model
-                mo_n = ModelOptions(**{**mo.__dict__, "exclude_small_lanes": False})
-                note_n = (assumption + "; " if assumption else "") + \
-                    f"exclude-small-lanes DROPPED at this n (prerequisites {missing} not established)"
-        r = solve_n(n, mo_n, so, ledger=ledger, cand_dir=cand_dir, known_unsat=known_unsat,
-                    assumption_note=note_n)
+                mo_n = replace(mo, exclude_small_lanes=False)
+                notes.append(f"exclude-small-lanes DROPPED at this n (prerequisites {missing} not established)")
+            elif any(L in from_ledger for L in need):
+                notes.append(f"lane prerequisites {sorted(L for L in need if L in from_ledger)} taken from "
+                             f"earlier {SOLVER_NAME} UNSAT ledger lines (--resume)")
+        if split_jobs:
+            r = solve_n_split(n, mo_n, so, jobs=split_jobs, ledger=ledger, cand_dir=cand_dir,
+                              known_unsat=known_unsat, assumption_note="; ".join(notes))
+        else:
+            r = solve_n(n, mo_n, so, ledger=ledger, cand_dir=cand_dir, known_unsat=known_unsat,
+                        assumption_note="; ".join(notes))
         results.append(r)
         printer(format_result(r))
-        if r["status"] == "UNSAT":
+        if r["status"] == "UNSAT" and not is_restricted(mo_n):
             known_unsat.add(n)
         if r["status"] == "SAT" and stop_on_sat:
             break
@@ -539,8 +750,11 @@ def sweep(lo: int, hi: int, mo: ModelOptions, so: SolverOptions, ledger: Optiona
 
 def format_result(r: dict) -> str:
     s = f"n={r['n']:4d} H={r['min_hits']} {r['status']:7s} {r['seconds']:9.2f}s"
-    if "stats" in r:
-        s += f"  branches={r['stats']['branches']} conflicts={r['stats']['conflicts']} cands={r['stats']['num_candidates']}"
+    st = r.get("stats") or {}
+    if st:
+        s += f"  branches={st.get('branches')} conflicts={st.get('conflicts')} cands={st.get('num_candidates')}"
+        if "cubes" in st:
+            s += f" cubes={st['cubes']} sum_cube_seconds={st['sum_cube_seconds']}"
     if r.get("classes"):
         s += f"  classes={r['classes']}"
     if r.get("certificate"):
@@ -582,6 +796,11 @@ def parse_args(argv=None):
                     help="cube: fix the modulus of the class containing 1 (UNSAT recorded as partial/UNKNOWN)")
     ap.add_argument("--param", action="append", default=[], metavar="NAME=VALUE",
                     help="extra CP-SAT parameter, e.g. --param linearization_level=2 (repeatable)")
+    ap.add_argument("--split-jobs", type=int, default=0,
+                    help="solve each n by first-modulus cubes in J processes (each with --threads workers); 0 = off")
+    ap.add_argument("--resume", action="store_true",
+                    help="skip n already UNSAT in the ledger (cpsat_v1 family, unrestricted) and use them as "
+                         "known UNSAT for --exclude-small-lanes prerequisites")
     ap.add_argument("--no-stop-on-sat", action="store_true", help="continue a sweep after a SAT n")
     ap.add_argument("--ledger", type=str, default=str(DEFAULT_LEDGER), help="ledger path ('none' to disable)")
     ap.add_argument("--cand-dir", type=str, default=str(DEFAULT_CAND_DIR))
@@ -622,17 +841,31 @@ def main(argv=None) -> int:
             any_sat |= r["status"] == "SAT"
         return 0
     printer = (lambda r: None) if args.json else print
+    if args.split_jobs and args.first_modulus is not None:
+        raise SystemExit("--split-jobs and --first-modulus are mutually exclusive")
     if args.n is not None:
         known = set(range(1, args.assume_unsat_upto + 1))
-        note = (f"ASSUMPTION: no H={mo.min_hits} cover for n<={args.assume_unsat_upto} (--assume-unsat-upto)"
-                if args.assume_unsat_upto and mo.exclude_small_lanes else "")
-        results = [solve_n(args.n, mo, so, ledger=ledger, cand_dir=cand_dir, known_unsat=known,
-                           assumption_note=note)]
+        notes = []
+        if args.assume_unsat_upto and mo.exclude_small_lanes:
+            notes.append(f"ASSUMPTION: no H={mo.min_hits} cover for n<={args.assume_unsat_upto} (--assume-unsat-upto)")
+        if args.resume and mo.exclude_small_lanes:
+            led = ledger_unsat_set(ledger, mo.min_hits)
+            used = [L for L in small_lane_prerequisites(args.n, mo.min_hits) if L in led and L not in known]
+            known |= led
+            if used:
+                notes.append(f"lane prerequisites {used} taken from earlier {SOLVER_NAME} UNSAT ledger lines (--resume)")
+        if args.split_jobs:
+            results = [solve_n_split(args.n, mo, so, jobs=args.split_jobs, ledger=ledger, cand_dir=cand_dir,
+                                     known_unsat=known, assumption_note="; ".join(notes),
+                                     printer=None if args.json else print)]
+        else:
+            results = [solve_n(args.n, mo, so, ledger=ledger, cand_dir=cand_dir, known_unsat=known,
+                               assumption_note="; ".join(notes))]
         printer(format_result(results[0]))
     else:
         results = sweep(lo, hi, mo, so, ledger=ledger, cand_dir=cand_dir,
                         assume_unsat_upto=args.assume_unsat_upto, stop_on_sat=not args.no_stop_on_sat,
-                        printer=printer)
+                        printer=printer, split_jobs=args.split_jobs, resume=args.resume)
     if args.json:
         for r in results:
             print(json.dumps({k: r.get(k) for k in ("n", "min_hits", "status", "seconds", "classes",
