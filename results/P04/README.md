@@ -25,7 +25,7 @@ exists. The numbers live in `COVERAGE.md`, which is generated.
 | `research/P04_DLX_REVIEW.md` | Adversarial review of the dlx.c fast mode, splitting, driver and ledger provenance (no soundness bug; F1–F5) |
 | `research/P04_SAT_REVIEW.md` | Adversarial review of the SAT encoding and DRAT checker (no soundness bug; M1–M5) |
 | `research/P04_CPSAT_VERIFIER_REVIEW.md` | Adversarial review of the CP-SAT model and both verifiers (no soundness bug; D1, O1–O5) |
-| `research/P04_CONSTRUCTION_NOTES.md` | Existence attack: tabu/LNS/pencils, 32 near-miss certificates, heft identity, pencil lemma |
+| `research/P04_CONSTRUCTION_NOTES.md` | Existence attack: tabu/LNS/pencils, 32 near-miss certificates (§2) plus the checker's new t = 2 / t = 3 covers (§11.3), heft identity, pencil lemma |
 | `research/P04_THEORY.md` | **Missing.** Cited by `src/p04/theory_checks.py` and by the mod-4 ledger lines, but never committed |
 
 ## Verifiers (`verifiers/`)
@@ -84,7 +84,7 @@ exists. The numbers live in `COVERAGE.md`, which is generated.
 | `results/P04/construct/tabu_T1hunt_58_120.log` | Tabu sweep B: t ≤ 1 hunt for n = 58..120 (none found) |
 | `results/P04/construct/lns_T1_from_T2.log` | LNS from t = 2 covers towards t = 1 (none found) |
 | `results/P04/construct/h3_deficit_tabu.txt` | H = 3 packings with holes (best 4–7 uncovered for n = 60..200) |
-| `results/P04/sweeps/frontier.jsonl` | run_frontier records: endsearch n = 40, 41, 60–62, 97–99, 101 |
+| `results/P04/sweeps/frontier.jsonl` | run_frontier records: endsearch n = 17 (H = 2 test), 40, 41, 60–62, 97–102 |
 | `results/P04/sweeps/min_two_hit_cap.txt` | endsearch t ≤ 2 / t ≤ 3 scan, n = 17..53 |
 | `results/P04/sweeps/min_two_hit_t12_54_90.txt` | t ≤ 1 and t ≤ 2 at n = 54, t ≤ 1 at n = 55 |
 | `results/P04/sweeps/min_two_hit_t1_55_100.txt.snapshot` | Committed snapshot of the t ≤ 1 scan (n = 55..69) |
@@ -94,20 +94,24 @@ exists. The numbers live in `COVERAGE.md`, which is generated.
 | `results/P04/sweeps/run_min_two_hit_t1.sh` | Driver for the t ≤ 1 scan |
 | `results/P04/sweeps/cpsat_uncond_rerun.sh` | Unconditional CP-SAT re-runs for n = 71, 73–75, 77–79 |
 | `results/P04/sweeps/stop_dlx_after_114.sh` | Watcher that stops the DLX sweep after n = 114 (it fired on 2026-09-23) |
-| `results/P04/sweeps/live/` | Untracked live logs: t ≤ 1 scan (running at n = 70), endsearch confirmation (n = 99, 101 done; n = 102 running; n = 100 not scheduled), DLX frontier n = 106..114, CP-SAT re-runs, dlx plain n = 100 re-run |
+| `results/P04/sweeps/live/` | Untracked live logs: t ≤ 1 scan (running at n = 70), endsearch confirmation (n = 99, 101, 102 done, n = 103 running; n = 100 done in its own run, `endsearch_n100.log`), DLX frontier n = 106..114, CP-SAT re-runs, dlx plain n = 100 re-run |
 | `results/P04/exploratory/` | Early unreviewed orchestrator probes (see its README): quick CP-SAT, LP, cores, symmetric covers, deficit, min-2-hit |
 
 ## Near-miss certificates (`results/P04/construct/near_miss/`)
-Each file is an IRDCS with **exactly two** 2-hit classes. It is accepted by both verifiers at `--min-hits 2` and
-rejected at `--min-hits 3`; all 32 were re-checked 2026-09-23. The 2-hit classes are given as (least element,
-modulus).
+39 files: 36 IRDCS with **exactly two** 2-hit classes (29 lengths) and 3 with exactly three (n = 54, 55, 56).
+Each is accepted by both verifiers at `--min-hits 2` and rejected at `--min-hits 3`; all 39 were re-checked
+2026-09-23 (fact-check, about 23:10 UTC). The 2-hit classes are given as (least element, modulus).
 
 | n | file | classes | moduli | 2-hit classes | sha256 (16) |
 |---|---|---|---|---|---|
 | 53 | `irdcs_n53_t2_6c67aa0e22.json` | 15 | 9..26 | (20,21), (16,26) | `325a2f54f7a37b48` |
 | 55 | `irdcs_n55_t2_716fcde9dc.json` | 16 | 9..28 | (20,27), (10,28) | `2e0bf7a0c446a4b5` |
 | 57 | `irdcs_n57_t2_86ac4cd761.json` | 16 | 7..29 | (19,25), (13,29) | `d2adb9a058c9fd0f` |
+| 58 | `irdcs_n58_t2_8282f5fff8.json` | 17 | 9..30 | (13,26), (16,30) | `2365d1ec2f2b4058` |
+| 60 | `irdcs_n60_t2_2906b2b371.json` | 17 | 8..35 | (20,28), (9,35) | `c34e681ef8fabfaa` |
 | 61 | `irdcs_n61_t2_84a04b1253.json` | 16 | 8..32 | (19,26), (14,32) | `f4a69b9e08e42fc0` |
+| 65 | `irdcs_n65_t2_b9969ef766.json` | 18 | 9..41 | (24,40), (5,41) | `bccc028acd0cd7cb` |
+| 66 | `irdcs_n66_t2_e1139225a4.json` | 18 | 9..31 | (23,27), (17,31) | `8ca14d0ab74a0785` |
 | 68 | `irdcs_n68_t2_a44a729e27.json` | 17 | 9..39 | (23,36), (8,39) | `733c0636deed767f` |
 | 68 | `irdcs_n68_t2_efb2b51e05.json` | 17 | 9..51 | (23,24), (8,51) | `1aa4a67d65153969` |
 | 69 | `irdcs_n69_t2_afb65f6c0f.json` | 19 | 8..48 | (7,44), (19,48) | `b9415238e81de3e1` |
@@ -137,5 +141,15 @@ modulus).
 | 106 | `irdcs_n106_t2_be722b98b5.json` | 22 | 6..58 | (31,50), (19,58) | `5be1078cb0085696` |
 | 107 | `irdcs_n107_t2_663c66bcce.json` | 22 | 6..56 | (38,50), (18,56) | `64bf1fa4c455e0f3` |
 
-A 26th length, **n = 58**, has a t = 2 cover. It exists only as text in `research/P04_PROOF_ATTEMPT_2.md` §1.1 and
-was re-verified with both verifiers on 2026-09-23. It still needs to be saved as a file here.
+Files with exactly **three** 2-hit classes (same checks):
+
+| n | file | classes | moduli | 2-hit classes | sha256 (16) |
+|---|---|---|---|---|---|
+| 54 | `irdcs_n54_t3_6c947239f8.json` | 15 | 6..27 | (13,21), (11,26), (16,27) | `93e23bdcb77bf95d` |
+| 55 | `irdcs_n55_t3_9bc8317190.json` | 15 | 6..27 | (14,21), (12,26), (17,27) | `e477c3203330e98a` |
+| 56 | `irdcs_n56_t3_4483119070.json` | 15 | 6..32 | (19,20), (15,22), (13,32) | `8421eb047a16a420` |
+
+The n = 58 cover is the one printed in `research/P04_PROOF_ATTEMPT_2.md` §1.1. The n = 54, 56 (t = 3) and
+n = 60, 65, 66 (t = 2) covers are those of `research/P04_CONSTRUCTION_NOTES.md` §11.3. The n = 55 (t = 3) file is
+the n = 54 cover extended by one point on the left (every class shifted by 1; the modulus-6 class also takes the new
+point). All were saved as JSON in commit `4ef1deb`.
