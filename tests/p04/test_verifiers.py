@@ -985,8 +985,99 @@ def test_parser_fuzz(seed=2024, count=1500, checker=None, report=None):
     return stats
 
 
+# --------------------------------------------------------------------------
+# cross-check of data/p04/bruteforce_counts.json with CP-SAT enumeration
+# --------------------------------------------------------------------------
+
+COUNTS_JSON = os.path.join(REPO, "data", "p04", "bruteforce_counts.json")
+
+
+def cpsat_count(n, H, workers=1):
+    """Count covers with OR-tools CP-SAT solution enumeration (a different
+    library and algorithm from bruteforce_count.py).  Returns (count, status)."""
+    from ortools.sat.python import cp_model
+    model = cp_model.CpModel()
+    by_x = {x: [] for x in range(1, n + 1)}
+    by_m = {}
+    for m in range(2, n + 1):
+        for a in range(1, m + 1):
+            members = range(a, n + 1, m)
+            if len(members) >= H:
+                v = model.NewBoolVar(f"y_{a}_{m}")
+                by_m.setdefault(m, []).append(v)
+                for x in members:
+                    by_x[x].append(v)
+    for x in range(1, n + 1):
+        model.AddExactlyOne(by_x[x])
+    for vs in by_m.values():
+        model.AddAtMostOne(vs)
+    solver = cp_model.CpSolver()
+    solver.parameters.enumerate_all_solutions = True
+    solver.parameters.num_workers = workers
+
+    class Counter(cp_model.CpSolverSolutionCallback):
+        def __init__(self):
+            super().__init__()
+            self.k = 0
+
+        def on_solution_callback(self):
+            self.k += 1
+
+    cb = Counter()
+    status = solver.Solve(model, cb)
+    return cb.k, solver.StatusName(status)
+
+
+def test_counts_vs_cpsat(max_n={2: 26, 3: 48}, ledger=False, extra=None, report=None):
+    """Brute-force counts (left and mirrored runs) must agree with each other
+    and with CP-SAT enumeration.  Skipped if ortools is not importable."""
+    try:
+        import ortools  # noqa: F401
+    except ImportError:
+        print("skip test_counts_vs_cpsat (ortools not installed)")
+        return None
+    with open(COUNTS_JSON) as fh:
+        tables = json.load(fh)["tables"]
+    ref = {}
+    failures = []
+    for key, rows in tables.items():
+        for row in rows:
+            if not row["finished"]:
+                continue
+            k = (row["H"], row["n"])
+            if k in ref and ref[k] != row["count"]:
+                failures.append(f"table {key}: H={k[0]} n={k[1]} count {row['count']} != {ref[k]}")
+            ref[k] = row["count"]
+    checked = 0
+    todo = sorted(k for k in ref if k[1] <= max_n.get(k[0], 0))
+    todo += [k for k in (extra or []) if k not in todo]
+    results = {}
+    for H, n in todo:
+        t0 = time.monotonic()
+        cnt, status = cpsat_count(n, H)
+        dt = time.monotonic() - t0
+        results[(H, n)] = cnt
+        if (H, n) in ref and cnt != ref[(H, n)]:
+            failures.append(f"H={H} n={n}: CP-SAT enumeration {cnt} != brute force {ref[(H, n)]}")
+        checked += 1
+        if ledger:
+            bruteforce_count.append_ledger({
+                "n": n, "min_hits": H, "solver": "cpsat_enumerate_count (tests/p04/test_verifiers.py)",
+                "status": "SAT" if cnt > 0 else ("UNSAT" if status in ("INFEASIBLE", "OPTIMAL") else "UNKNOWN"),
+                "seconds": round(dt, 3), "threads": 1,
+                "params": {"enumerate_all_solutions": True, "num_workers": 1, "cp_status": status},
+                "note": f"CP-SAT solution enumeration count = {cnt}"
+                        + (f"; brute-force count = {ref[(H, n)]}" if (H, n) in ref else
+                           "; no brute-force count available")})
+    if report is not None:
+        report["cpsat_counts"] = {f"H{H}_n{n}": c for (H, n), c in sorted(results.items())}
+    assert failures == [], "\n".join(failures)
+    return checked
+
+
 ALL_TESTS = [test_c_stdin_and_cli, test_corpus, test_mutations,
-             test_random_class_lists, test_enumerated_covers, test_parser_fuzz]
+             test_random_class_lists, test_enumerated_covers, test_parser_fuzz,
+             test_counts_vs_cpsat]
 
 
 def main(argv):
@@ -1004,10 +1095,25 @@ def main(argv):
     ap.add_argument("--asan", action="store_true",
                     help="run every C check with an address/UB-sanitizer build")
     ap.add_argument("--verbose", action="store_true")
+    ap.add_argument("--cpsat-counts", nargs=2, type=int, metavar=("H2MAX", "H3MAX"),
+                    help="only run the CP-SAT count cross-check for H=2 n<=H2MAX and "
+                         "H=3 n<=H3MAX (also beyond the brute-force table), then exit")
+    ap.add_argument("--ledger", action="store_true",
+                    help="with --cpsat-counts: append one line per n to the P04 ledger")
     ap.add_argument("--near-miss", nargs=3, metavar=("KIND", "NMAX", "SECONDS"),
                     help="exploration only: for n = 6..NMAX search H=3 near misses of "
                          "KIND (short|dup|uncovered|double), SECONDS per n, then exit")
     args = ap.parse_args(argv)
+
+    if args.cpsat_counts:
+        h2, h3 = args.cpsat_counts
+        extra = [(2, n) for n in range(3, h2 + 1)] + [(3, n) for n in range(3, h3 + 1)]
+        rep = {}
+        k = test_counts_vs_cpsat(max_n={2: h2, 3: h3}, ledger=args.ledger, extra=extra,
+                                 report=rep)
+        print(json.dumps(rep.get("cpsat_counts", {})))
+        print(f"ok  test_counts_vs_cpsat ({k} (H, n) pairs)")
+        return 0
 
     if args.near_miss:
         kind, nmax, secs = args.near_miss[0], int(args.near_miss[1]), float(args.near_miss[2])
@@ -1049,6 +1155,9 @@ def main(argv):
     f = test_parser_fuzz(seed=args.seed + 3, count=args.fuzz, report=report)
     print(f"ok  test_parser_fuzz ({f['fuzz_cases']} mutated files: {f['fuzz_malformed']} "
           f"malformed, {f['fuzz_wellformed']} well-formed of which {f['fuzz_accepted']} valid)")
+    k = test_counts_vs_cpsat()
+    if k is not None:
+        print(f"ok  test_counts_vs_cpsat ({k} (H, n) count pairs agree with CP-SAT enumeration)")
     print(f"ALL PASSED in {time.monotonic() - t0:.1f}s "
           f"({checker.calls} randomized certificates through both verifiers)")
     return 0
