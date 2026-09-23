@@ -135,9 +135,25 @@ def build_c(force=False):
     return C_BINARY
 
 
+C_RUN = [C_BINARY]      # replaced by the sanitizer build with --asan
+
+
+def build_c_asan():
+    """Address/UB-sanitizer build in the scratch directory (for --asan)."""
+    os.makedirs(SCRATCH, exist_ok=True)
+    out = os.path.join(SCRATCH, "p04_verify_asan")
+    cmd = ["gcc", "-O1", "-g", "-std=c99", "-Wall", "-Wextra", "-fsanitize=address,undefined",
+           "-fno-sanitize-recover=all", "-o", out, C_SOURCE]
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    assert res.returncode == 0, "sanitizer build failed:\n" + res.stderr
+    os.environ["ASAN_OPTIONS"] = "detect_leaks=0:exitcode=99"
+    os.environ["UBSAN_OPTIONS"] = "halt_on_error=1:exitcode=98"
+    return out
+
+
 def run_c(path, H, stdin_bytes=None):
     """Returns (exit code, stdout). path may be '-' with stdin_bytes."""
-    res = subprocess.run([C_BINARY, "--min-hits", str(H), path], input=stdin_bytes,
+    res = subprocess.run(C_RUN + ["--min-hits", str(H), path], input=stdin_bytes,
                          capture_output=True, timeout=120)
     return res.returncode, res.stdout.decode("utf-8", "replace")
 
@@ -819,8 +835,158 @@ def test_c_stdin_and_cli():
     assert res.returncode == 1 and b"not covered" in res.stdout
 
 
+# --------------------------------------------------------------------------
+# differential fuzzing of the C JSON parser against Python's strict json
+# --------------------------------------------------------------------------
+
+_INVALID = object()
+
+
+def strict_json(data):
+    """Parse bytes as strict RFC 8259 JSON with Python's json module: UTF-8
+    only, no BOM, no NaN/Infinity, no duplicate keys, no lone surrogates.
+    Returns the value or _INVALID."""
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError:
+        return _INVALID
+    if text.startswith("\ufeff"):
+        return _INVALID
+
+    def no_constants(tok):
+        raise ValueError(tok)
+
+    def pairs(ps):
+        keys = [k for k, _ in ps]
+        if len(set(keys)) != len(keys):
+            raise ValueError("duplicate key")
+        return dict(ps)
+
+    try:
+        val = json.loads(text, parse_constant=no_constants, object_pairs_hook=pairs)
+    except (ValueError, RecursionError):
+        return _INVALID
+
+    def ok_strings(v):
+        if isinstance(v, str):
+            return not any(0xD800 <= ord(ch) <= 0xDFFF for ch in v)
+        if isinstance(v, list):
+            return all(ok_strings(x) for x in v)
+        if isinstance(v, dict):
+            return all(ok_strings(k) and ok_strings(x) for k, x in v.items())
+        return True
+
+    return val if ok_strings(val) else _INVALID
+
+
+def schema_ok(v):
+    """Well-formed certificate in the C verifier's sense (64-bit integers)."""
+    if not isinstance(v, dict) or "n" not in v or "classes" not in v:
+        return False
+    if not (_is_int(v["n"]) and INT64_MIN <= v["n"] <= INT64_MAX):
+        return False
+    if not isinstance(v["classes"], list):
+        return False
+    for c in v["classes"]:
+        if not (isinstance(c, list) and len(c) == 2 and all(_is_int(x) for x in c)):
+            return False
+        if not all(INT64_MIN <= x <= INT64_MAX for x in c):
+            return False
+    return True
+
+
+_FUZZ_ALPHABET = list(b'{}[]",:0123456789-+.eE ntrufalsu\\\n\t') + [0x00, 0x7F, 0xC3, 0xA9, 0xFF]
+
+
+def _mutate_bytes(data, rng):
+    b = bytearray(data)
+    for _ in range(rng.randrange(1, 4)):
+        op = rng.randrange(6)
+        i = rng.randrange(len(b) + 1)
+        if op == 0 and b:                       # replace
+            b[min(i, len(b) - 1)] = rng.choice(_FUZZ_ALPHABET)
+        elif op == 1:                           # insert
+            b.insert(i, rng.choice(_FUZZ_ALPHABET))
+        elif op == 2 and b:                     # delete
+            del b[min(i, len(b) - 1)]
+        elif op == 3 and b:                     # duplicate a slice
+            j = rng.randrange(len(b) + 1)
+            lo, hi = min(i, j), max(i, j)
+            b[lo:lo] = b[lo:hi][:64]
+        elif op == 4:                           # digit edit inside a number
+            digits = [k for k, ch in enumerate(b) if 48 <= ch <= 57]
+            if digits:
+                b[rng.choice(digits)] = rng.choice(b"0123456789")
+        else:                                   # truncate
+            del b[i:]
+    return bytes(b)
+
+
+def test_parser_fuzz(seed=2024, count=1500, checker=None, report=None):
+    """Random byte-level mutations of corpus files.  The C verifier must never
+    crash; it must report MALFORMED exactly when strict JSON parsing or the
+    schema fails; otherwise both verifiers must match the inline reference."""
+    build_c()
+    rng = random.Random(seed)
+    man = _load_manifest()
+    seeds = []
+    for e in man["files"]:
+        if e["file"] in PY_SKIP:
+            continue
+        with open(os.path.join(DATA, e["file"]), "rb") as fh:
+            data = fh.read()
+        if 0 < len(data) <= 4000:
+            seeds.append(data)
+    os.makedirs(SCRATCH, exist_ok=True)
+    path = os.path.join(tempfile.mkdtemp(prefix="fz_", dir=SCRATCH), "fuzz.json")
+    failures = []
+    stats = {"fuzz_cases": 0, "fuzz_malformed": 0, "fuzz_wellformed": 0,
+             "fuzz_accepted": 0, "fuzz_skipped_large_n": 0}
+    for _ in range(count):
+        data = _mutate_bytes(rng.choice(seeds), rng)
+        with open(path, "wb") as fh:
+            fh.write(data)
+        H = rng.randrange(1, 4)
+        c_rc, c_out = run_c(path, H)
+        stats["fuzz_cases"] += 1
+        if c_rc not in (0, 1, 2):
+            failures.append({"why": f"C crashed / bad exit {c_rc}", "data": data.decode("latin-1"),
+                             "out": c_out[:300]})
+            continue
+        val = strict_json(data)
+        if val is _INVALID or not schema_ok(val):
+            stats["fuzz_malformed"] += 1
+            if c_rc != 2:
+                failures.append({"why": f"C exit {c_rc} but input is malformed",
+                                 "data": data.decode("latin-1"), "out": c_out[:300]})
+            continue
+        n = val["n"]
+        if n > 10 ** 9:
+            if c_rc != 2:
+                failures.append({"why": "n above --max-n not reported as cannot-verify",
+                                 "data": data.decode("latin-1")})
+            continue
+        if n > 10 ** 6:
+            stats["fuzz_skipped_large_n"] += 1
+            continue
+        stats["fuzz_wellformed"] += 1
+        ref = reference_accepts(val, H)
+        stats["fuzz_accepted"] += int(ref)
+        if c_rc != (0 if ref else 1):
+            failures.append({"why": f"C exit {c_rc}, reference accept={ref}", "H": H,
+                             "data": data.decode("latin-1"), "out": c_out[:300]})
+        p_rc, p_out = run_py_inprocess(path, H)
+        if (p_rc == 0) != ref:
+            failures.append({"why": f"Python exit {p_rc}, reference accept={ref}", "H": H,
+                             "data": data.decode("latin-1"), "out": p_out[:300]})
+    if report is not None:
+        report.update(stats)
+    assert failures == [], json.dumps(failures[:5], indent=1)
+    return stats
+
+
 ALL_TESTS = [test_c_stdin_and_cli, test_corpus, test_mutations,
-             test_random_class_lists, test_enumerated_covers]
+             test_random_class_lists, test_enumerated_covers, test_parser_fuzz]
 
 
 def main(argv):
@@ -834,6 +1000,9 @@ def main(argv):
     ap.add_argument("--py-subprocess", action="store_true",
                     help="run the Python verifier as a subprocess in the randomized "
                          "tests too (slower, fully black-box)")
+    ap.add_argument("--fuzz", type=int, default=1500, help="parser fuzz cases")
+    ap.add_argument("--asan", action="store_true",
+                    help="run every C check with an address/UB-sanitizer build")
     ap.add_argument("--verbose", action="store_true")
     ap.add_argument("--near-miss", nargs=3, metavar=("KIND", "NMAX", "SECONDS"),
                     help="exploration only: for n = 6..NMAX search H=3 near misses of "
@@ -855,10 +1024,13 @@ def main(argv):
     if args.regenerate:
         regenerate_corpus()
     if args.quick:
-        args.mutants, args.random = 6, 300
+        args.mutants, args.random, args.fuzz = 6, 300, 300
 
     t0 = time.monotonic()
     build_c()
+    if args.asan:
+        C_RUN[:] = [build_c_asan()]
+        print("using sanitizer build", C_RUN[0])
     checker = Checker(py_subprocess=args.py_subprocess)
     report = {}
     test_c_stdin_and_cli()
@@ -874,6 +1046,9 @@ def main(argv):
     ns = (11, 17, 18, 19, 20) if args.quick else (11, 17, 18, 19, 20, 21, 22)
     e = test_enumerated_covers(seed=args.seed + 2, ns=ns, checker=checker, report=report)
     print(f"ok  test_enumerated_covers ({e} covers)")
+    f = test_parser_fuzz(seed=args.seed + 3, count=args.fuzz, report=report)
+    print(f"ok  test_parser_fuzz ({f['fuzz_cases']} mutated files: {f['fuzz_malformed']} "
+          f"malformed, {f['fuzz_wellformed']} well-formed of which {f['fuzz_accepted']} valid)")
     print(f"ALL PASSED in {time.monotonic() - t0:.1f}s "
           f"({checker.calls} randomized certificates through both verifiers)")
     return 0
