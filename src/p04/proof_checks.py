@@ -329,3 +329,84 @@ if __name__ == "__main__" and sys.argv[1] == "dual":
         print(f"n={n} mmin={mmin} phase1={val:.4f}")
         print("  w:", " ".join(f"{x}:{w[x]:.3g}" for x in range(1, n + 1)))
         print("  u:", " ".join(f"{m}:{u[m]:.3g}" for m in sorted(u)))
+
+
+def left_end_pure(n: int, L: int, mmin: int, H: int = 3, time_limit=60.0, mmax=None, disjoint_outside=False):
+    """Pure left-end problem: exact cover of [1,L] by the traces S(a,m) ∩ [1,L] of classes
+    with >= H points in [1,n] (a + (H-1) m <= n), distinct moduli in [mmin, mmax].
+    Overlaps outside [1,L] are allowed unless disjoint_outside."""
+    hi = mmax if mmax is not None else n
+    cands = [c for c in candidates(n, H, range(max(2, mmin), hi + 1)) if c[0] <= L]
+    md = cp_model.CpModel()
+    y = [md.NewBoolVar("") for _ in cands]
+    cover = {x: [] for x in range(1, n + 1)}
+    bymod = {}
+    for i, (a, m, S) in enumerate(cands):
+        for x in S:
+            cover[x].append(i)
+        bymod.setdefault(m, []).append(i)
+    for x in range(1, L + 1):
+        if not cover[x]:
+            return "INFEASIBLE"
+        md.AddExactlyOne([y[i] for i in cover[x]])
+    if disjoint_outside:
+        for x in range(L + 1, n + 1):
+            if len(cover[x]) > 1:
+                md.AddAtMostOne([y[i] for i in cover[x]])
+    for m, idx in bymod.items():
+        md.AddAtMostOne([y[i] for i in idx])
+    s, st = solve(md, time_limit)
+    return s.StatusName(st)
+
+
+if __name__ == "__main__" and sys.argv[1] == "leftend":
+    c = float(sys.argv[2]); dis = len(sys.argv) > 5 and sys.argv[5] == "dis"
+    for n in range(int(sys.argv[3]), int(sys.argv[4]) + 1):
+        mmin = int(n / c) + 1
+        lo, hi = 0, n // 2   # find minimal L with infeasible
+        if left_end_pure(n, hi, mmin, disjoint_outside=dis) != "INFEASIBLE":
+            print(f"n={n} mmin={mmin} feasible even at L={hi}", flush=True); continue
+        while hi - lo > 1:
+            mid = (lo + hi) // 2
+            if left_end_pure(n, mid, mmin, disjoint_outside=dis) == "INFEASIBLE":
+                hi = mid
+            else:
+                lo = mid
+        print(f"c={c} n={n} mmin={mmin} Lmin={hi} ({hi/n:.3f}n)", flush=True)
+
+
+def lp_with_pair_cliques(n: int, H: int = 3, mmin: int = 2):
+    """LP relaxation plus clique cuts: for moduli m != m', let B = {m'-classes meeting
+    every valid m-class}; then sum_a y_(a,m) + sum_{b in B} y_(b,m') <= 1 (valid for 0/1
+    points since all these classes pairwise conflict).  Returns True if LP feasible."""
+    from ortools.linear_solver import pywraplp
+    cands = candidates(n, H, range(max(2, mmin), n + 1))
+    lp = pywraplp.Solver.CreateSolver("GLOP")
+    y = [lp.NumVar(0, 1, "") for _ in cands]
+    for x in range(1, n + 1):
+        lp.Add(sum(y[i] for i, c in enumerate(cands) if x in c[2]) == 1)
+    bymod = {}
+    for i, c in enumerate(cands):
+        bymod.setdefault(c[1], []).append(i)
+    ncuts = 0
+    for m, idx in bymod.items():
+        lp.Add(sum(y[i] for i in idx) <= 1)
+        res_m = {cands[i][0] % m for i in idx}   # residues of valid m-classes
+        for m2, idx2 in bymod.items():
+            if m2 == m:
+                continue
+            B = [j for j in idx2 if res_m <= {x % m for x in cands[j][2]}]
+            if B:
+                lp.Add(sum(y[i] for i in idx) + sum(y[j] for j in B) <= 1)
+                ncuts += 1
+    lp.Minimize(0)
+    st = lp.Solve()
+    return st == pywraplp.Solver.OPTIMAL, ncuts
+
+
+if __name__ == "__main__" and sys.argv[1] == "lpclique":
+    out = []
+    for n in range(int(sys.argv[2]), int(sys.argv[3]) + 1):
+        f, k = lp_with_pair_cliques(n)
+        out.append(f"{n}:{'F' if f else 'I'}({k})")
+        print(out[-1], flush=True)

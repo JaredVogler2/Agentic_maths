@@ -224,7 +224,9 @@ static void build(void) {
     }
     hide_stack = xcalloc((size_t)nrows + 1, sizeof(int));
     path = xcalloc((size_t)n + 2, sizeof(int));
-    depth_nodes = xcalloc((size_t)n + 2, sizeof(uint64_t));
+    /* tree levels: chosen rows (< n) plus, with --mod-branch, "modulus
+       unused" branches (<= number of moduli <= n)                        */
+    depth_nodes = xcalloc((size_t)2 * n + 4, sizeof(uint64_t));
 }
 
 /* ------------------------------------------------------------------ */
@@ -267,9 +269,10 @@ static inline int row_has_point(int r, int x) {
 
 /* ------------------------------------------------------------------ */
 /* symmetry breaking bookkeeping (see DLX_README.md, "Reflection")      */
-/* After choosing row r: if r covers point 1 but not n, hide the rows    */
-/* through n with modulus < m(r); if r covers n but not 1, hide the rows */
-/* through 1 with modulus > m(r).  Returns the number of rows hidden.   */
+/* After choosing row r: if r covers point p but not q = n+1-p (and q is */
+/* still uncovered), hide the rows through q with modulus < m(r); if r  */
+/* covers q but not p (p uncovered), hide the rows through p with        */
+/* modulus > m(r).  Returns the number of rows hidden.                   */
 /* ------------------------------------------------------------------ */
 static int sym_apply(int r) {
     int hasp = row_has_point(r, sym_p), hasq = row_has_point(r, sym_q);
@@ -487,8 +490,7 @@ static uint64_t *BP = NULL;        /* BP[r*WP]: points of row r           */
 static uint64_t *BLT = NULL;       /* BLT[m*W]: rows with modulus < m     */
 static uint64_t *BGT = NULL;       /* BGT[m*W]: rows with modulus > m     */
 static uint64_t *AS = NULL, *US = NULL; /* per-level state stacks        */
-static uint64_t *XS = NULL;        /* per-level scratch                   */
-static int *cntbuf = NULL;         /* per-level point counts (n+1 each)   */
+static uint64_t *XS = NULL;        /* scratch for bs_probe                */
 
 static inline int bit_get(const uint64_t *b, int i) { return (int)((b[i >> 6] >> (i & 63)) & 1); }
 static inline void bit_set(uint64_t *b, int i) { b[i >> 6] |= 1ull << (i & 63); }
@@ -521,7 +523,6 @@ static void bs_build(void) {
     AS = xcalloc((size_t)(maxlev + 1) * W, sizeof(uint64_t));
     US = xcalloc((size_t)(maxlev + 1) * WP, sizeof(uint64_t));
     XS = xcalloc((size_t)(W + 1), sizeof(uint64_t));
-    cntbuf = xcalloc((size_t)(n + 2), sizeof(int));
     /* initial state: all rows available, all points uncovered */
     for (int r = 0; r < nrows; r++) bit_set(AS, r);
     for (int x = 1; x <= n; x++) bit_set(US, x);
@@ -648,6 +649,7 @@ static void bs_search(int depth, int level) {
 static int *row_pts = NULL, *row_pts_off = NULL; /* points of each row  */
 static int *CS = NULL;             /* per-level counters, (n+1) each     */
 static uint64_t *XS2 = NULL;
+static int *probe_seen = NULL;     /* count of x when its X was last computed */
 
 static void inc_build(void) {
     bs_build();
@@ -664,6 +666,7 @@ static void inc_build(void) {
     for (int r = 0; r < nrows; r++)
         for (int k = row_pts_off[r]; k < row_pts_off[r + 1]; k++) CS[row_pts[k]]++;
     XS2 = xcalloc((size_t)W + 1, sizeof(uint64_t));
+    probe_seen = xcalloc((size_t)n + 2, sizeof(int));
 }
 
 /* remove the rows of D (a subset of A) from A, updating the counters */
@@ -681,6 +684,10 @@ static inline void inc_remove(uint64_t *A, int *cnt, const uint64_t *Dl) {
 
 static int inc_probe(uint64_t *A, int *cnt, const uint64_t *Up) {
     uint64_t *X = XS2;
+    /* X(x) = A & (intersection of K[s], s through x) & ~col(x) only depends
+       on A through the final "& A", so once the rows of X(x) are removed it
+       stays empty until the option set of x itself shrinks (cnt[x] drops). */
+    for (int x = 0; x <= n; x++) probe_seen[x] = -1;
     for (;;) {
         int changed = 0;
         for (int k = 0; k < n; k++) {
@@ -688,7 +695,8 @@ static int inc_probe(uint64_t *A, int *cnt, const uint64_t *Up) {
             if (!bit_get(Up, x)) continue;
             int c = cnt[x];
             if (c == 0) { probe_fail++; return 0; }
-            if (c > opt_probe_len) continue;
+            if (c > opt_probe_len || probe_seen[x] == c) continue;
+            probe_seen[x] = c;
             const uint64_t *col = BCOL + (size_t)x * W;
             int nz = 1, first = 1;
             for (int w = 0; w < W && nz; w++) {
@@ -884,6 +892,7 @@ int main(int argc, char **argv) {
     if (opt_engine != 0 && opt_modbranch) die("--mod-branch is only implemented for --engine dlx");
     if (opt_engine == 1) bs_build();
     if (opt_engine == 2) inc_build();
+    if (opt_sym && n < 2 && sym_p == 0) opt_sym = 0;   /* n = 1: no mirror pair */
     if (opt_sym) {
         if (sym_p == 0) {
             /* default: the column MRV picks at the root (fewest rows,
@@ -925,7 +934,7 @@ int main(int argc, char **argv) {
            sym_p, opt_probe, opt_probe_len == (1 << 30) ? -1 : opt_probe_len,
            (unsigned long long)probe_removed, (unsigned long long)probe_fail,
            opt_engine == 2 ? "inc" : opt_engine == 1 ? "bits" : "dlx");
-    if (first_cert_rows) { fputs("CERT ", stdout); print_cert(stdout, first_cert_rows, first_cert_len); }
+    if (first_cert_rows && !opt_all_certs) { fputs("CERT ", stdout); print_cert(stdout, first_cert_rows, first_cert_len); }
     if (depth_stats) {
         for (int d = 0; d <= max_depth_seen; d++)
             printf("DEPTH %d %llu\n", d, (unsigned long long)depth_nodes[d]);
