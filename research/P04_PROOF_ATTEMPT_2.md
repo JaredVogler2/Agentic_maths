@@ -39,7 +39,10 @@ then it says so. **CHECKED** means computational, with the exact range stated. *
     t of 2-hit classes.
   * The fractional (LP) minimum of t is 0 whenever the H=3 LP is feasible, which holds for all tested n ≥ 11
     ([A1], [REF], and §1.3 for n = 40..80). With all moduli > n/6 it is only 0.40–1.83 for n = 40..80.
-    So **the observed t_min ≥ 2 (n ≤ 68) is a purely integral phenomenon**, and no LP explains it.
+    So **the observed t_min ≥ 2 (n ≤ 68) is a purely integral phenomenon**: no Farkas certificate over *this*
+    LP relaxation (exact point rows, at most one class per modulus) explains it. *[Referee: scope narrowed. Linear
+    certificates over stronger relaxations, with lane, Mirsky–Newman or Chvátal–Gomory cuts, are not excluded.
+    See Referee notes R7.]*
 * **Killed conjectures (CHECKED counterexamples):**
   * "every IRDCS has a 2-hit class of crossing type (start ≤ n/3, end ≥ (2n+3)/3)" fails at n = 20, 23, 29, 32,
     34, 35 and 44;

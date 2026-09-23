@@ -699,7 +699,8 @@ def ledger_unsat_set(ledger: Optional[Path], min_hits: int) -> Set[int]:
             model = params.get("model") or {}
             if solver not in ok_solvers or rec.get("status") != "UNSAT" or rec.get("min_hits") != min_hits:
                 continue
-            if "PARTIAL" in str(rec.get("note", "")) or "RESTRICTED" in str(rec.get("note", "")):
+            # review D1: conditional lines (built on an --assume-unsat-upto ASSUMPTION) are not established results
+            if any(tag in str(rec.get("note", "")) for tag in ("PARTIAL", "RESTRICTED", "ASSUMPTION")):
                 continue
             if model.get("first_modulus") is not None or model.get("max_modulus") is not None \
                     or model.get("min_modulus", 2) > 2:

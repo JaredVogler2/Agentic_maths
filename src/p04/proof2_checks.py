@@ -11,6 +11,8 @@ Subcommands
                      A(n) > B(n) exactly for all n below the analytic tail bound.
   scan TH Q R        float continuum LP margin for threshold TH (e.g. 10/63)
   certs              verify the IRDCS certificates quoted in the write-up (definition level)
+  referee [NA ND]    REFEREE: independent re-check of Theorem B6 (refined arrangement, all classes
+                     m>n/6 for n<=ND, exact A(n)-B(n) for n<=NA, fresh small-n Farkas certificates)
 
 Everything marked 'exact' uses fractions.Fraction only; the LP (OR-Tools GLOP) is used
 solely to *find* candidate weights, which are then rationalized and re-checked exactly.
@@ -432,8 +434,139 @@ def verifyB6(nmax_exact=None):
     return worst[0] <= 0
 
 
+# ----------------------------------------------------------------------------------------
+# REFEREE (independent) checks of Theorem B6 / Theorem C -- added by the referee of attempt 2.
+# Shares no function with the code above (no PL, F, domain_vertices, A_of, B_of, farkas_n):
+# the certificate is read from the markdown write-up AND from B6_W/B6_U and compared, the
+# arrangement is rebuilt independently, n-loops use scaled integers, and small-n Farkas
+# certificates are re-derived and checked in integer arithmetic.
+# ----------------------------------------------------------------------------------------
+def referee(nmax_amb=2000, nmax_disc=400):
+    import os, re
+    doc = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'research', 'P04_PROOF_ATTEMPT_2.md')
+    txt = open(doc).read()
+    blk = txt[txt.index('W_0 … W_30 are:'):]
+    blk = blk[blk.index(':') + 1:blk.index('So w(0)')]
+    W31 = [Fr(s.replace('−', '-')) for s in re.findall(r'[−-]?\d+(?:/\d+)?', blk)]
+    blk = txt[txt.index('values U_0 … U_20:') + len('values U_0 … U_20:'):]
+    U21 = [Fr(s) for s in re.findall(r'\d+(?:/\d+)?', blk[:blk.index('All U_j')])]
+    Wn = W31 + W31[-2::-1]
+    assert len(Wn) == 61 and len(U21) == 21
+    assert Wn == [Fr(x) for x in B6_W] and U21 == [Fr(x) for x in B6_U], 'markdown and code certificates differ'
+    assert Wn[0] == Wn[60] == 0 and max(Wn) == 1 and min(U21) > 0
+    Wi, Ui = [int(v * 4000) for v in Wn], [int(v * 4000) for v in U21]
+    assert [Fr(v, 4000) for v in Wi] == Wn and [Fr(v, 4000) for v in Ui] == U21
+
+    def wq(x):                                   # exact w at a rational x in [0,1]
+        t = 60 * x
+        i = t.numerator // t.denominator
+        return Wn[60] if i == 60 else Wn[i] + (t - i) * (Wn[i + 1] - Wn[i])
+
+    def uq(mu):                                  # exact U at a rational mu in [1/6,1/2]
+        t = 60 * mu - 10
+        j = t.numerator // t.denominator
+        return U21[20] if j == 20 else U21[j] + (t - j) * (U21[j + 1] - U21[j])
+
+    def ws(x, n):                                # 4000*n*w(x/n), integer
+        i, r = divmod(60 * x, n)
+        return Wi[60] * n if i == 60 else Wi[i] * (n - r) + Wi[i + 1] * r
+
+    def us(m, n):                                # 4000*n*U(m/n), integer
+        j, r = divmod(60 * m - 10 * n, n)
+        return Ui[20] * n if j == 20 else Ui[j] * (n - r) + Ui[j + 1] * r
+
+    # (1) class bound on a REFINED arrangement: alpha + j mu = i/120 (j<=8), mu = i/120, alpha = mu, alpha = mu/2
+    L = {(Fr(1), Fr(j), Fr(i, 120)) for j in range(9) for i in range(121)}
+    L |= {(Fr(0), Fr(1), Fr(i, 120)) for i in range(20, 61)} | {(Fr(1), Fr(-1), Fr(0)), (Fr(2), Fr(-1), Fr(0))}
+    L = list(L)
+    best, nv = None, 0
+    seen = set()
+    for p in range(len(L)):
+        a1, b1, c1 = L[p]
+        for q in range(p + 1, len(L)):
+            a2, b2, c2 = L[q]
+            det = a1 * b2 - a2 * b1
+            if det == 0:
+                continue
+            al, mu = (c1 * b2 - c2 * b1) / det, (a1 * c2 - a2 * c1) / det
+            if not (Fr(1, 6) <= mu <= HALF and 0 <= al <= mu and al + 2 * mu <= 1) or (al, mu) in seen:
+                continue
+            seen.add((al, mu))
+            s, x = Fr(0), al
+            while x <= 1:
+                s += wq(x)
+                x += mu
+            g = s - uq(mu)
+            if best is None or g > best:
+                best = g
+    print(f"[referee] refined arrangement: {len(L)} lines, {len(seen)} vertices in D, max(F-U) = {best} -> {'OK' if best <= 0 else 'FAIL'}")
+    # (2) every admissible class with m > n/6, 7 <= n <= nmax_disc
+    worst, cnt = None, 0
+    for n in range(7, nmax_disc + 1):
+        wv = [0] + [ws(x, n) for x in range(1, n + 1)]
+        for m in range(n // 6 + 1, (n - 1) // 2 + 1):
+            u = us(m, n)
+            for a in range(1, min(m, n - 2 * m) + 1):
+                g = sum(wv[a::m]) - u
+                cnt += 1
+                if worst is None or g > worst:
+                    worst = g
+    print(f"[referee] discrete class bound: {cnt} classes (7<=n<={nmax_disc}), max 4000n(W-U) = {worst} -> {'OK' if worst <= 0 else 'FAIL'}")
+    # (3) exact A(n)-B(n), 1 <= n <= nmax_amb, and the tail inequality
+    h = Fr(1, 60)
+    delta = h * (sum(Wn) - (Wn[0] + Wn[-1]) / 2) - h * (sum(U21) - (U21[0] + U21[-1]) / 2)
+    c = Fr(12, 2) + max(U21) + (max(abs(U21[j + 1] - U21[j]) for j in range(20)) / h) / 12
+    assert max(abs(Wn[i + 1] - Wn[i]) for i in range(60)) / h == 12
+    bad, le2, tail = [], [], []
+    for n in range(1, nmax_amb + 1):
+        if (n - 1) // 2 < max(2, n // 6 + 1):
+            continue
+        d = Fr(sum(ws(x, n) for x in range(1, n + 1)) - sum(us(m, n) for m in range(max(2, n // 6 + 1), (n - 1) // 2 + 1)), 4000 * n)
+        if d <= 0: bad.append(n)
+        if d <= 2: le2.append(n)
+        if d < delta * n - c: tail.append(n)
+    print(f"[referee] delta = {delta}, tail constant = {c}; A<=B at {bad}; max n with A-B<=2: {max(le2)}; tail inequality violated at {tail}")
+    # (4) small n: fresh exact Farkas certificates (moduli > n/6) for every n where A(n) <= B(n), and n=11 by search
+    from ortools.linear_solver import pywraplp
+    for n in bad:
+        C = [(m, list(range(a, n + 1, m))) for m in range(n // 6 + 1, (n - 1) // 2 + 1) for a in range(1, min(m, n - 2 * m) + 1)]
+        s = pywraplp.Solver.CreateSolver('GLOP')
+        wv = [None] + [s.NumVar(-1, 1, '') for _ in range(n)]
+        ms = sorted({m for m, _ in C})
+        uv = {m: s.NumVar(0, s.infinity(), '') for m in ms}
+        for m, S in C:
+            s.Add(sum(wv[x] for x in S) <= uv[m])
+        s.Maximize(sum(wv[1:]) - sum(uv.values()))
+        s.Solve()
+        ci = [0] + [round(wv[x].solution_value() * 5040) for x in range(1, n + 1)]
+        gap = sum(ci) - sum(max([0] + [sum(ci[x] for x in S) for mm, S in C if mm == m]) for m in ms)
+        if gap > 0:
+            print(f"[referee] n={n}: exact Farkas certificate, gap = {Fr(gap, 5040)}")
+        else:
+            cov, used = [False] * (n + 1), set()
+            def rec():
+                x = next((y for y in range(1, n + 1) if not cov[y]), None)
+                if x is None:
+                    return True
+                for m in range(max(2, x, n // 6 + 1), n):
+                    S = range(x, n + 1, m)
+                    if m in used or len(S) < 3 or any(cov[y] for y in S):
+                        continue
+                    for y in S: cov[y] = True
+                    used.add(m)
+                    if rec():
+                        return True
+                    used.discard(m)
+                    for y in S: cov[y] = False
+                return False
+            print(f"[referee] n={n}: no Farkas certificate; exhaustive search finds an H=3 cover with moduli > n/6: {rec()}")
+
+
 def main(argv):
     cmd = argv[1] if len(argv) > 1 else 'thmB6'
+    if cmd == 'referee':
+        referee(*(int(a) for a in argv[2:4]))
+        return
     if cmd == 'thmB6':
         Q = int(argv[2]) if len(argv) > 2 else 60
         R = int(argv[3]) if len(argv) > 3 else 20
