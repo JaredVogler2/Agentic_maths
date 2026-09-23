@@ -607,18 +607,24 @@ def t_symmetry(B, Q):
     if B.get("sc") is None:
         warn("-S count", "could not build the -S -c test binary (refusal line not found)")
         return
+    if B.get("ss") is None:
+        warn("-s count", "could not build the -s -c test binary (patterns not found)")
     hi = 20 if Q else 24
     for label, args, kw in (("", [], {}), ("-m 3", ["-m", 3], dict(min_mod=3)),
                             ("-t 1 -L 3", ["-t", 1, "-L", 3], dict(cap=(1, 3)))):
-        got, rc, err = es_range(B["sc"], ["-H", 2, "-S", "-c"] + args, 3, hi)
+        got = {}
+        for flag in ("-S", "-s"):
+            if B.get("sc" if flag == "-S" else "ss"):
+                got[flag], rc, err = es_range(B["sc" if flag == "-S" else "ss"], ["-H", 2, flag, "-c"] + args, 3, hi)
         for n in range(3, hi + 1):
             covs = enumerate_covers(n, 2, **kw)
             keep = [c for c in covs if mod_through(sorted(c), 1) <= mod_through(sorted(c), n)]
             same = sum(1 for c in covs if any((1 - a) % m == 0 and (n - a) % m == 0 for a, m in c))
             check(f"-S {label} n={n}: kept covers == (all + same-class)/2",
                   len(keep) * 2 == len(covs) + same, f"{len(keep)} {len(covs)} {same}")
-            check(f"-S -c {label} n={n} count == #covers with mod(1) <= mod(n)",
-                  got and got[n]["count"] == len(keep), f"endsearch {got and got[n]['line']} ref {len(keep)}")
+            for flag, g in got.items():
+                check(f"{flag} -c {label} n={n} count == #covers with mod(1) <= mod(n)",
+                      g and g[n]["count"] == len(keep), f"endsearch {g and g[n]['line']} ref {len(keep)}")
 
 
 def t_w2_w4(B, Q):
@@ -909,7 +915,15 @@ def main():
                 scsrc = os.path.join(bdir, "es_Sc.c")
                 open(scsrc, "w").write(txt.replace(refusal, ""))
                 sc = build(scsrc, bdir, "es_Sc", W=4)
-            B = dict(sc=sc, w4=build(args.src, bdir, "es_w4", W=4), w2=build(args.src, bdir, "es_w2", W=2),
+            # -s in count mode: drop the refusal and let root() continue after a cover (2 early exits)
+            refusal_s = 'if (opt_sym && opt_count) { fprintf(stderr, "-s is not valid with -c\\n"); return 2; }'
+            ss = None
+            if refusal_s in txt and txt.count("if (aborted || found) return;") == 2:
+                sssrc = os.path.join(bdir, "es_sc2.c")
+                open(sssrc, "w").write(txt.replace(refusal_s, "").replace(
+                    "if (aborted || found) return;", "if (aborted || (found && !opt_count)) return;"))
+                ss = build(sssrc, bdir, "es_sc2", W=4)
+            B = dict(sc=sc, ss=ss, w4=build(args.src, bdir, "es_w4", W=4), w2=build(args.src, bdir, "es_w2", W=2),
                      s4=build(args.src, bdir, "es_s4", W=4, sanitize=True),
                      s2=build(args.src, bdir, "es_s2", W=2, sanitize=True))
         except RuntimeError as ex:
