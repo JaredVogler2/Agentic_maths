@@ -1,13 +1,31 @@
 # Research Status
 
-**Initialized:** 2026-09-23. **Last updated:** 2026-09-23, about 22:45 UTC (P04 writer pass); claims audit about
-22:56 UTC (wording scoped; newer t_min certificates re-verified; see the Audit log of `results/P04/REPORT.md`);
-numeric fact-check about 23:20 UTC (endsearch n = 100 and 102 added; near-miss counts updated; see the Fact-check log
-of `results/P04/REPORT.md`).
+**Initialized:** 2026-09-23. **Last updated:** 2026-09-24, about 05:00 UTC (the active target switched to P02 after
+the P01/P02/P03/P06 triage). The P04 sections below date from 2026-09-23 22:45 to 2026-09-24 04:20 UTC; see the Audit
+and Fact-check logs of `results/P04/REPORT.md`.
 
-No mathematical discovery is claimed. **P04 is open and NOT solved.**
+No mathematical discovery is claimed. **P02 and P04 are both open and NOT solved.**
 
-## Active target
+## Active target: P02, rational Diophantine septuple (since 2026-09-24)
+* **Question:** find seven pairwise-distinct nonzero rationals a1..a7 with a_i·a_j + 1 a rational square for all 21
+  pairs.
+* **Claim and plan:** `research/P02_STATUS.md`. Frozen statement: `research/P02_FROZEN_STATEMENT.md`.
+* **Why P02:** `research/TRIAGE_2026-09-24.md`. That file holds the triage of P01, P02, P03 and P06: a deep assessor
+  per problem, then a three-lens judge panel. P06 was the runner-up.
+* **Open-status check:** `OPEN_CONFIRMED_AS_OF_2026-09-23`, from the offline dossier (Dujella's open-problems list,
+  2026-03-28). Web-search snippets on 2026-09-24 show no newer claim.
+* **Current objective:** phase 1.
+  * Two independent exact verifiers.
+  * Reproduction of the known objects: Euler, Gibbs 1999, the Gibbs 2016 almost-septuples, regular extensions.
+  * A certified Mordell–Weil extension engine.
+* **Next:**
+  * a height-certified census of the known almost-septuples;
+  * almost-septuple mining through shared-quintuple extensions;
+  * one-parameter families of almost-septuples;
+  * a clique search over the corpus.
+
+## Previous target (work complete, background runs only): P04
+### P04 target
 **P04: exact congruence cover with every class hit at least three times.**
 * Question: does [1,n] have, for some n, an exact cover by congruence classes with pairwise distinct moduli m >= 2 in
   which every class contains at least 3 points?
