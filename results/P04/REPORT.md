@@ -150,7 +150,7 @@ The PROVED rows are labelled **PROOF_DRAFT**. Each PROVED row except the last tw
 * **n = 53:** exhaustive count of t <= 2 covers = 2, which are the stored certificate and its mirror image.
 * **n = 54..71:** endsearch `-t 1 -L 3` UNSAT (n = 70: 4,186,245,682 nodes, 6,877 s; n = 71: 6,885,341,695 nodes, 11,317 s), with sound reflection symmetry breaking.
 * **Scope.** For n >= 17 this rests on one code base; the proof referee validated its cap logic against dlx for n = 20..36 (R8).
-* **Status of the scan.** n = 72 is running; each n costs about 1.5–1.7× the previous one (1.46–1.67 over n = 65..71).
+* **Status of the scan.** Stopped at n = 72 (the run was killed by a container restart before finishing); each n costs about 1.5–1.7× the previous one (1.46–1.67 over n = 65..71).
 
 **t_min(n)** (exact values):
 
@@ -256,7 +256,7 @@ Every review found **no soundness bug**.
 6. Provenance quirks: `git_commit` records HEAD at run time; one dlx plain n = 100 line is superseded; the n = 114 line was not provenance-checked by the review; the endsearch n = 103 run was paused for about 11 minutes (ledger NOTE, 23:13 UTC), so its recorded wall seconds will include the pause.
 7. A heuristic "not found" is weak evidence, and the heuristics were restricted to moduli >= 4.
 8. Exhaustive cost grows about ×1.3–1.5 per unit n. Heuristic extrapolations of t_min (CONJECTURE, based on three data points) would put a first cover, if one exists, near n ≈ 130–250. **The finite range excludes only covers of length <= 114. It is not an argument for or against existence.**
-9. Live runs not included: endsearch n = 109 (confirmation `run_frontier.py 101 112`) and the t <= 1 scan at n = 72.
+9. No runs are live. The endsearch confirmation at n = 109 and the t <= 1 scan at n = 72 were stopped: container restarts at about 12:12 and 18:12 UTC on 2026-09-24 killed the n = 109 confirmation and the n = 72 scan before they finished (the runs restarted at 12:14 were killed at 18:12), and they were not restarted again.
 
 ## 9. Next experiments
 
@@ -266,7 +266,7 @@ Every review found **no soundness bug**.
 4. **Needle search at n = 110..200** with 10–100× the previous budget.
 5. **Structural work:** Conjecture T at n = 90..114; a t-optimised Farkas certificate; integral arguments.
 
-**Recommendation.** Keep the background runs going, and do not push DLX further by brute force. Move the main effort to a structural idea or to the next portfolio target.
+**Recommendation.** Do not push DLX further by brute force. Move the main effort to a structural idea or to the next portfolio target.
 
 ---
 
@@ -382,3 +382,4 @@ I made the following minimal corrections.
 * Update at about 04:20 UTC (2026-09-24): endsearch confirmations at n = 105..108 are UNSAT (node counts in §3(a));
   two code bases now cover every n <= 108, and the single-code-base range is n = 109..114. The t <= 1 scan is UNSAT
   at n = 71 (6,885,341,695 nodes). Ledger 1,345 lines, sha256 `e026b70d63fd77b9…`.
+* Update at about 18:20 UTC (2026-09-24): the background runs were stopped: container restarts at about 12:12 and 18:12 UTC on 2026-09-24 killed the n = 109 confirmation and the n = 72 scan before they finished (the runs restarted at 12:14 were killed at 18:12), and they were not restarted again. The P04 record therefore ends at n <= 108 (two code bases), n <= 114 (one code base) and n <= 71 (t <= 1 scan).
