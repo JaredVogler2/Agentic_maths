@@ -24,6 +24,41 @@ No mathematical discovery is claimed. **P02 and P04 are both open and NOT solved
   * one-parameter families of almost-septuples;
   * a clique search over the corpus.
 
+## Parallel target (session `claude/practical-noether-655iz3`): P03, Earth–Moon small order
+*Last updated 2026-09-24, about 23:40 UTC.* Claim file: `research/P03_STATUS.md`. Notes: `research/P03_SMALL_ORDER_NOTES.md`.
+* **Active target:** SG-B, i.e. every biplanar graph on 19 vertices is 9-colourable, so N10 >= 20.
+  * This is conditional on EpsilonPhoenix's unrefereed <= 18 result (2026-09-18) and on Szeider's α <= 2 theorem
+    (arXiv:2609.28102).
+* **Open-status check (2026-09-24):**
+  * Web search and the offline dossier show no claim of N10 >= 20.
+  * The dossier's "n <= 13" baseline is stale: EpsilonPhoenix claims <= 18 and Szeider proves α <= 2.
+  * A final prior-art check is required before any claim.
+* **Current objective:** close the two remaining α >= 3 leaves at n = 19, namely t = 11 (H = K6 ∨ C5) and t = 16
+  (G = K1 ∨ J). Then referee all four leaves.
+* **Methods:**
+  * the Gallai independent-triple reduction;
+  * hand proofs by counting, singleton colourings, the diamond lemma and no dominated non-neighbour;
+  * exact, structure-specific SAT encodings (pysat/CaDiCaL), with DRAT via drat-trim where feasible;
+  * SMS and nauty base enumerations.
+* **Strongest result so far (PROOF_DRAFT, not yet audited):**
+  * Leaves t = 12 and t = 15 closed by hand; see `research/P03_N19_T12_T15_PROOF_DRAFT.md`.
+  * Leaf 16, sub-case α(F+) = 2: 1522 candidate graphs all refuted by SAT.
+  * Independent check of the <= 18 claim: the (16,3) Gallai case is empty by SMS.
+* **Verification status:**
+  * Adversarial referee agents are auditing t = 12/15 now and will audit t = 11/16 when those drafts exist.
+  * The certificate checker `src/p03/check_cuts.py` is work in progress (14 self-test failures, unresolved).
+* **Negative results:** the lazy colour-cut CEGAR engines (`src/p03/attach_fast.cpp`, `static_attach.py`) do not
+  converge in practical time on these leaves.
+* **Compute:** 4-core container. Multi-hour runs are killed by container restarts, so runs must be resumable.
+* **Next three experiments:**
+  1. A written hand proof of leaf 11 plus an independent exact SAT closure on K6 ∨ C5.
+  2. For leaf 16, α(F+) >= 3: enumerate F+ = K7 ∪ T ∪ W5 and refute each attachment.
+  3. A computational closure of t = 15 over all 10 bases, with a DRAT certificate.
+* **Blockers:**
+  * none technical;
+  * subagent session limits interrupted two theorist runs (reasoning lost; scripts preserved), and the runs were
+    relaunched with proofs written to disk as they go.
+
 ## Previous target (work complete, background runs only): P04
 ### P04 target
 **P04: exact congruence cover with every class hit at least three times.**

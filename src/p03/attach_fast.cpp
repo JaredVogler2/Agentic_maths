@@ -28,7 +28,7 @@ using namespace std;
 
 static const int N = 19;
 int t, s_, U = -1, fmin_ = 0, fdeg = 0, hmin = 0, hmax = 1000, EMAX = 102, MINDEG = 9;
-bool alpha3 = false, gallai = false, fixedBase = false, counting = true; long stopAfterSurvivors = -1;
+bool alpha3 = false, gallai = false, fixedBase = false, counting = true; long stopAfterSurvivors = -1; int multiCut = 0; bool liftI = false;
 int nvars = 0;
 int var_[N][N];            // edge variable or 0 (fixed)
 bool fixedEdge[N][N];      // fixed present
@@ -37,7 +37,7 @@ vector<vector<int>> baseClauses;
 FILE *logf = nullptr;
 bool lazyGallai = false, lazyNosub = false;
 int hiLit[N];   // literal <-> deg(v) >= 10 (0 if constant)
-int hiConst[N]; // 1: always >=10, -1: never, 0: literal
+int hiConst[N] = {-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1}; // 1: always >=10, -1: never, 0: literal
 
 int newVar() { return ++nvars; }
 void addClause(const vector<int> &c) { for (int l : c) S->add(l); S->add(0); baseClauses.push_back(c); }
@@ -154,6 +154,7 @@ int countingObstruction(unsigned &Aout, unsigned &Bout) {
 
 
 long nns = 0, ngal = 0;
+double tSolve = 0, tColour = 0;
 // literal meaning "edge uv present" in the CURRENT solver sense; returns 0 for constants (and sets cval)
 static bool isEdge(int u, int v) { return adj[u] >> v & 1; }
 // no dominated non-neighbour: x !~ y and N(x) subset of N(y) is impossible in a vertex-critical graph
@@ -201,7 +202,7 @@ bool gallaiViolation(vector<int> &cut, string &wit) {
 }
 
 int main(int argc, char **argv) {
-    string baseFile, logFile; long maxIter = 1L << 40;
+    string baseFile, logFile, resumeFile; long maxIter = 1L << 40;
     for (int i = 1; i < argc; i++) {
         string a = argv[i];
         if (a == "--t") t = atoi(argv[++i]);
@@ -215,6 +216,9 @@ int main(int argc, char **argv) {
         else if (a == "--alpha3") alpha3 = true;
         else if (a == "--gallai") gallai = true;
         else if (a == "--log") logFile = argv[++i];
+        else if (a == "--resume") resumeFile = argv[++i];
+        else if (a == "--multi-cut") multiCut = atoi(argv[++i]);
+        else if (a == "--lift") liftI = true;
         else if (a == "--no-counting") counting = false;
         else if (a == "--lazy-gallai") lazyGallai = true;
         else if (a == "--lazy-nosub") lazyNosub = true;
@@ -310,11 +314,44 @@ int main(int argc, char **argv) {
         bool first = true; for (int u = 0; u < N; u++) for (int v = u + 1; v < N; v++) if (fixedEdge[u][v]) { fprintf(logf, "%s[%d,%d]", first ? "" : ",", u, v); first = false; }
         fprintf(logf, "]}\n"); }
     fprintf(stderr, "vars %d (edge vars %d) clauses %zu\n", nvars, nEdgeVars, baseClauses.size());
+    long resumed = 0;
+    if (!resumeFile.empty()) {
+        FILE *rf = fopen(resumeFile.c_str(), "r");
+        if (!rf) { fprintf(stderr, "cannot open resume file\n"); return 2; }
+        static char line[1 << 20];
+        while (fgets(line, sizeof line, rf)) {
+            size_t L = strlen(line); if (L == 0 || line[L - 1] != '\n') break;   // truncated last line: ignore
+            char *p = strstr(line, "\"clause\":[");
+            if (!p) continue;
+            if (!strstr(line, "]}")) continue;
+            p += strlen("\"clause\":[");
+            vector<int> cl; bool ok = true;
+            while (*p == '[') {
+                int sg, u, v, n2 = 0;
+                if (sscanf(p, "[%d,%d,%d]%n", &sg, &u, &v, &n2) != 3) { ok = false; break; }
+                p += n2; if (*p == ',') p++;
+                int lit;
+                if (sg == 1 || sg == -1) { if (u < 0 || v < 0 || u >= N || v >= N || !var_[u][v]) { ok = false; break; } lit = sg * var_[u][v]; }
+                else if (sg == 2 || sg == -2) { if (!(lazyGallai && hiConst[u] == 0)) { ok = false; break; } lit = (sg > 0 ? 1 : -1) * hiLit[u]; }
+                else { ok = false; break; }
+                cl.push_back(lit);
+            }
+            if (!ok) { fprintf(stderr, "resume: unparsable or incompatible clause line skipped\n"); continue; }
+            for (int l : cl) S->add(l); S->add(0);
+            if (logf) { fputs(line, logf); }
+            resumed++;
+        }
+        fclose(rf);
+        fprintf(stderr, "resumed %ld clauses from %s\n", resumed, resumeFile.c_str());
+    }
+
     long it = 0, nc = 0, nk = 0, nd = 0, nb = 0, nsurv = 0; nns = 0; ngal = 0;
     auto t0 = chrono::steady_clock::now();
     while (it < maxIter) {
         it++;
+        auto tS0 = chrono::steady_clock::now();
         int res = S->solve();
+        tSolve += chrono::duration<double>(chrono::steady_clock::now() - tS0).count();
         if (res == 20) break;
         if (res != 10) { fprintf(stderr, "solver error %d\n", res); return 3; }
         for (int v = 0; v < N; v++) adj[v] = 0;
@@ -323,7 +360,28 @@ int main(int argc, char **argv) {
             if (p) { adj[u] |= 1u << v; adj[v] |= 1u << u; }
         }
         vector<int> cut; string kind; string wit;
-        if (colourable(9)) {
+        auto tC0 = chrono::steady_clock::now();
+        bool isCol = colourable(9);
+        tColour += chrono::duration<double>(chrono::steady_clock::now() - tC0).count();
+        if (isCol && liftI) {
+            // lifted cut: psi = colouring restricted to V \ I (vertices 0..15). Constraint:
+            //   OR_{u<v<16, psi(u)=psi(v), var} e(u,v)  OR  y_16 OR y_17 OR y_18,
+            //   y_i -> OR_{v<16, psi(v)=c} e(i,v)   for every colour c (i sees all 9 colours of psi).
+            int y[3];
+            for (int k = 0; k < 3; k++) {
+                y[k] = newVar(); int i = 16 + k;
+                for (int c = 0; c < 9; c++) {
+                    vector<int> cl = {-y[k]}; bool sat = false;
+                    for (int v = 0; v < 16; v++) if (colour_[v] == c) { int l = E(i, v); if (l == TRUE_) sat = true; else if (l != FALSE_) cl.push_back(l); }
+                    if (!sat) { for (int l : cl) S->add(l); S->add(0); }
+                }
+            }
+            for (int u = 0; u < 16; u++) for (int v = u + 1; v < 16; v++) if (var_[u][v] && colour_[u] == colour_[v]) cut.push_back(var_[u][v]);
+            for (int k = 0; k < 3; k++) cut.push_back(y[k]);
+            kind = "lift"; nc++;
+            wit = "\"psi\":["; for (int v = 0; v < 16; v++) wit += to_string(colour_[v]) + (v + 1 < 16 ? "," : "]");
+            wit += ",\"y\":[" + to_string(y[0]) + "," + to_string(y[1]) + "," + to_string(y[2]) + "]";
+        } else if (isCol) {
             for (int u = 0; u < N; u++) for (int v = u + 1; v < N; v++) if (var_[u][v] && colour_[u] == colour_[v]) cut.push_back(var_[u][v]);
             kind = "colour"; nc++;
             wit = "\"colouring\":["; for (int v = 0; v < N; v++) wit += to_string(colour_[v]) + (v + 1 < N ? "," : "]");
@@ -354,16 +412,47 @@ int main(int argc, char **argv) {
             }
         }
         for (int l : cut) S->add(l); S->add(0);
+        vector<vector<int>> extraCuts; vector<vector<int>> extraCols;
+        if (kind == "colour" && multiCut > 0) {
+            int base[N]; for (int v = 0; v < N; v++) base[v] = colour_[v];
+            for (int x = 0; x < N && (int)extraCuts.size() < multiCut; x++) {
+                unsigned nbrCols = 0; for (int u = 0; u < N; u++) if (adj[x] >> u & 1) nbrCols |= 1u << base[u];
+                for (int j = 0; j < 9 && (int)extraCuts.size() < multiCut; j++) {
+                    if (j == base[x] || (nbrCols >> j & 1)) continue;
+                    int c2[N]; for (int v = 0; v < N; v++) c2[v] = base[v]; c2[x] = j;   // still proper on the current graph
+                    vector<int> cl;
+                    for (int u = 0; u < N; u++) for (int v = u + 1; v < N; v++) if (var_[u][v] && c2[u] == c2[v]) cl.push_back(var_[u][v]);
+                    for (int l : cl) S->add(l); S->add(0);
+                    extraCuts.push_back(cl); extraCols.push_back(vector<int>(c2, c2 + N));
+                }
+            }
+            nc += extraCuts.size();
+        }
+        if (logf) for (size_t e = 0; e < extraCuts.size(); e++) {
+            fprintf(logf, "{\"kind\":\"colour\",\"colouring\":[");
+            for (int v = 0; v < N; v++) fprintf(logf, "%d%s", extraCols[e][v], v + 1 < N ? "," : "]");
+            fprintf(logf, ",\"clause\":[");
+            for (size_t x = 0; x < extraCuts[e].size(); x++) {
+                int l = extraCuts[e][x], v = abs(l), uu = -1, vv = -1;
+                for (int a = 0; a < N && uu < 0; a++) for (int b = a + 1; b < N; b++) if (var_[a][b] == v) { uu = a; vv = b; break; }
+                fprintf(logf, "%s[1,%d,%d]", x ? "," : "", uu, vv);
+            }
+            fprintf(logf, "]}\n");
+        }
         if (logf) {
             fprintf(logf, "{\"kind\":\"%s\"%s%s,\"clause\":[", kind.c_str(), wit.empty() ? "" : ",", wit.c_str());
             for (size_t x = 0; x < cut.size(); x++) {
-                int l = cut[x], v = abs(l), uu = -1, vv = -1;
+                int l = cut[x], v = abs(l), uu = -1, vv = -1, kindLit = 1;
                 for (int a = 0; a < N && uu < 0; a++) for (int b = a + 1; b < N; b++) if (var_[a][b] == v) { uu = a; vv = b; break; }
-                fprintf(logf, "%s[%d,%d,%d]", x ? "," : "", l > 0 ? 1 : -1, uu, vv);
+                if (uu < 0) for (int a = 0; a < N; a++) if (hiConst[a] == 0 && hiLit[a] == v) { uu = a; vv = 10; kindLit = 2; break; }
+                if (uu < 0 && kind == "lift") { uu = 16 + (int)(x - (cut.size() - 3)); vv = 0; kindLit = 3; }
+                if (uu < 0) { fprintf(stderr, "internal error: unknown literal %d in cut\n", l); return 4; }
+                fprintf(logf, "%s[%d,%d,%d]", x ? "," : "", l > 0 ? kindLit : -kindLit, uu, vv);
             }
             fprintf(logf, "]}\n");
         }
         if (stopAfterSurvivors > 0 && nsurv >= stopAfterSurvivors) break;
+        if (logf && it % 1000 == 0) fflush(logf);
         if (it % 20000 == 0) {
             double el = chrono::duration<double>(chrono::steady_clock::now() - t0).count();
             fprintf(stderr, "it %ld colour %ld k9 %ld dens %ld bip %ld nosub %ld gallai %ld surv %ld  %.1fs\n", it, nc, nk, nd, nb, nns, ngal, nsurv, el);
@@ -372,6 +461,7 @@ int main(int argc, char **argv) {
     }
     double el = chrono::duration<double>(chrono::steady_clock::now() - t0).count();
     const char *status = (stopAfterSurvivors > 0 && nsurv >= stopAfterSurvivors) ? "STOPPED" : (it < maxIter ? "UNSAT" : "LIMIT");
+    fprintf(stderr, "timing: solve %.2fs colour %.2fs\n", tSolve, tColour);
     printf("RESULT %s iters %ld colour %ld k9 %ld dens %ld bip %ld nosub %ld gallai %ld survivors %ld time %.1f\n", status, it, nc, nk, nd, nb, nns, ngal, nsurv, el);
     if (logf) { fprintf(logf, "{\"kind\":\"result\",\"status\":\"%s\",\"iters\":%ld,\"survivors\":%ld,\"time\":%.1f}\n", status, it, nsurv, el); fclose(logf); }
     return 0;
