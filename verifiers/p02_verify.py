@@ -13,21 +13,45 @@ is printed for every square pair. Verifier B (``verifiers/p02_verify.c``, C
 and GMP) is independent: it has its own JSON parser and tests squares by
 cross-multiplication. The two share no code.
 
-Certificate format (full spec: ``verifiers/P02_VERIFIERS.md``)::
+Certificate format (complete; ``verifiers/P02_VERIFIERS.md`` states the same
+rules, and verifier B follows them too)::
 
     {"elements": ["243/560", "1147/5040", 3, "-6/-4", "+7/-2"], "note": "optional"}
 
-An element is a JSON integer, or a JSON string matching
-``[+-]?[0-9]+(/[+-]?[0-9]+)?``. Leading zeros and negative denominators are
-allowed. The denominator must be nonzero. Only the top-level key "elements"
-is read; other keys (including an "elements" key inside a nested object) are
-ignored, but the whole input must be strict JSON (RFC 8259) in UTF-8: no
-BOM, no NaN/Infinity, no duplicate key in any object, and nesting of at most
-128 levels. A JSON number with a fraction or exponent (``3.0``, ``3e0``) is
-not an element. There must be at least 2 elements. The JSON layer is
-CPython's ``json`` module with its C scanner (``_json``). If that scanner is
-not in use, A refuses to run (INTERNAL_ERROR, exit 2), because the
-pure-Python fallback is less strict (it accepts ``"\\u1_23"``).
+  * The input is one strict JSON document (RFC 8259) in UTF-8 whose top level
+    is an object. MALFORMED: a BOM; invalid UTF-8 (overlong forms, encoded
+    surrogates, code points above U+10FFFF, truncated sequences); NaN,
+    Infinity and -Infinity; comments; trailing commas; trailing data; a
+    ``\\u`` escape without exactly four hex digits (``"\\u1_23"``,
+    ``"\\u12"``); a duplicate key in any object, with keys compared after
+    escapes are decoded (``"elements"`` and ``"\\u0065lements"`` clash, and
+    so do ``"/"`` and ``"\\/"``, or ``"\\u00E9"`` and ``"\\u00e9"``); nesting
+    deeper than 128 levels, counting arrays and objects alike (the top-level
+    object is level 1). Whitespace is only space, tab, LF and CR.
+  * The top-level key "elements" is required and must be an array of at
+    least 2 elements. Only this key is read. Every other key, including an
+    "elements" key inside a nested object, is ignored but must be valid JSON.
+  * An element is either a JSON integer ``-?(0|[1-9][0-9]*)`` of any size
+    (``-0`` is 0), or a JSON string whose decoded text matches
+    ``[+-]?[0-9]+(/[+-]?[0-9]+)?`` with ASCII digits and nothing before or
+    after it. Escapes are decoded first: ``"\\u0031/2"`` is 1/2, while
+    ``"1\\n"`` and ``"\\t1"`` are MALFORMED. Leading zeros, a ``+`` sign and a
+    negative denominator are allowed: ``"0003/-0004"`` is -3/4. The
+    denominator must be nonzero: ``"1/0"``, ``"0/0"``, ``"1/-0"`` and
+    ``"5/000"`` are MALFORMED.
+  * Anything else is not an element (MALFORMED): JSON numbers with a fraction
+    or exponent (``1.0``, ``1e0``, ``-0.0``), true, false, null, arrays,
+    objects, and strings with spaces, decimals, exponents, hex, underscores,
+    non-ASCII digits, a missing numerator or denominator, or two slashes.
+  * Fractions need not be reduced. Every comparison is by value: ``"2/4"``,
+    ``"-1/-2"`` and ``"0001/2"`` are the same element.
+  * ``--stream`` input has one certificate in this format per line (lines end
+    at LF). A line of only spaces, tabs and CRs is skipped; any other line,
+    even one of only VT or FF, is a certificate.
+
+The JSON layer is CPython's ``json`` module with its C scanner (``_json``).
+If that scanner is not in use, A refuses to run (INTERNAL_ERROR, exit 2),
+because the pure-Python fallback is less strict (it accepts ``"\\u1_23"``).
 
 A certificate passes iff all of the following hold:
   * m == --size (default 7; ``--size any`` allows any m >= 2);
@@ -438,12 +462,14 @@ def _main(argv):
         return EXIT_MALFORMED
     try:
         if path == "-":
+            if sys.stdin is None:  # file descriptor 0 was closed
+                raise OSError("standard input is closed")
             data = sys.stdin.buffer.read()
         else:
             with open(path, "rb") as handle:
                 data = handle.read()
     except OSError as exc:
-        print(f"CANNOT_READ {path}: {exc.strerror}", file=sys.stderr)
+        print(f"CANNOT_READ {path}: {exc.strerror or exc}", file=sys.stderr)
         return EXIT_MALFORMED
     code, lines = render(data, size, strict, positive, quiet, stream)
     _write_all(("\n".join(lines) + "\n").encode())
@@ -459,6 +485,8 @@ def _write_all(data):
     checked: the next write raises instead. Nothing stays buffered after a
     failure, so the interpreter's final flush cannot fail again (exit 120).
     """
+    if sys.stdout is None:  # file descriptor 1 was closed
+        raise OSError("standard output is closed")
     sys.stdout.flush()
     out = sys.stdout.buffer
     out = getattr(out, "raw", out)  # the FileIO under a BufferedWriter, if there is one

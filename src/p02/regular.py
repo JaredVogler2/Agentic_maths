@@ -426,6 +426,15 @@ def symbolic_checks() -> dict:
         - 2 * (B_ + C_ * x) - 6 * A_ * x - 3
     fam.append(sp.simplify(Gd - ((C_ + 3 * A_) * x - 1) ** 2) == 0)
     fam.append(all(sp.simplify(e.subs(t, -t) + e) == 0 for e in (fa, fb, fc)))  # T(-t) = -T(t)
+    # d = -1/a (= x(3S), which extends T(t) with the zero square a d + 1 = 0): abcd != 1,
+    # and both e_+ + e_- and e_+ e_- vanish identically, so e_+ = e_- = 0 for every t
+    f4 = (fa, fb, fc, -1 / fa)
+    fp = fa * fb * fc * f4[3]
+    fs2 = sum(u * v for u, v in combinations(f4, 2))
+    fs3 = sum(u * v * w for u, v, w in combinations(f4, 3))
+    fam.append(sp.simplify(fp - 1) != 0)
+    fam.append(sp.simplify(sum(f4) * (fp + 1) + 2 * fs3) == 0)                  # (e_+ + e_-)(p-1)^2/2
+    fam.append(sp.simplify(sum(u * u for u in f4) - 2 * fs2 - 4 * fp - 4) == 0)  # e_+ e_- (p-1)^2
     out["family_identities"] = all(fam)
 
     # Classification: on the regular triples {a, (r^2-1)/a, a + b + 2r}, the numerator of

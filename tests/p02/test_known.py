@@ -47,7 +47,7 @@ import tempfile
 import unittest
 from dataclasses import replace
 from fractions import Fraction as Fr
-from itertools import combinations, permutations
+from itertools import combinations, permutations, product
 from math import isqrt
 from pathlib import Path
 
@@ -94,6 +94,19 @@ SEED2 = S("7657/420", "480/91", "441/260", "425/1092", "191840/273")
 SEED2_X = S("13/105", "43953/39605")
 SEED3 = S("518/45", "7344/185", "4004/1665", "25900/690561", "216/185")
 SEED3_X = S("100/333", "166600/37")
+
+# Triples whose curve y^2 = (ax+1)(bx+1)(cx+1) has torsion Z/2 x Z/2k (PARI elltors), all
+# genuine Diophantine triples (no product -1):
+#   Z/2 x Z/4: from the random search of tests/p02/test_extend.py (rank 1);
+#   Z/2 x Z/8: derived here (2026-09-24).  On the monic model X(2S) + bc = (a-b-c)^2/4, so
+#   2S halves T1 = (-bc, 0), i.e. S has order 8, iff (a-b-c)^4 = 16 bc (a-b)(a-c).  With c = 1
+#   this quartic is rational (u = a-b-1 = w^2-1, b = (w^2-1)(w-1)^2/(4w)); scaling (a, b, 1) by
+#   lam with lam^2 a + 1 a square (conic) and testing the other two products gave, at
+#   w = -4/3, m = -5/12, the triple below (rank 0; S has order 8 and 4S = (-1/a, 0)).
+T_Z2Z4 = S("-49/32", "57/224", "2/7")
+T_Z2Z8 = S("-85/84", "49/60", "-36/35")
+TORSION_TRIPLES = [(tuple(SEED1[:3]), 4), (tuple(T_Z2Z4), 8), (tuple(S("-7/6", "-15/14", "16/21")), 12),
+                   (tuple(T_Z2Z8), 16)]            # (triple, |E(Q)_tors|); the third is T(3/2)
 
 
 class TestIndependentChecker(unittest.TestCase):
@@ -752,6 +765,81 @@ class TestPariReproductions(unittest.TestCase):
         # the whole example sextuple of the statement, through its first three elements
         res = K.coset_extensions(S("-7/6", "-15/14", "16/21", "-624/847", "910/1083", "1680/3481"), 1, pari=pari)
         self.assertEqual(res["extensions"], {})       # box 1 finds no seventh element
+
+    def test_torsion_points_every_structure(self):
+        """Review F1: torsion_points returns the WHOLE group for Z/2 x Z/2k, k = 1..4.
+
+        Compared with the group generated in exact arithmetic (R.InducedCurve) from PARI's
+        elltors generators mapped back to y^2 = (ax+1)(bx+1)(cx+1).  For Z/2 x Z/6 and
+        Z/2 x Z/8 the reference group is also built without PARI, from S (order 6 or 8)
+        and a 2-torsion point outside <S>.
+        """
+        pari = K.new_pari()
+        for (a, b, c), n in TORSION_TRIPLES:
+            ainvs, _, to_m, from_m = R.monic_model(a, b, c)
+            E = pari.ellinit([str(v) for v in ainvs])
+            pts = K.torsion_points(pari, E)
+            self.assertEqual(len(pts), n)
+            got = {from_m((Fr(str(P[0])), Fr(str(P[1])))) if len(P) == 2 else None for P in pts}
+            self.assertEqual(len(got), n)
+            Ec = R.InducedCurve(a, b, c)
+            gens = [from_m((Fr(str(g[0])), Fr(str(g[1])))) for g in pari.elltors(E)[2]]
+            orders = [int(v) for v in pari.elltors(E)[1]]
+            ref = {None}
+            for g, d in zip(gens, orders):
+                ref = {Ec.add(P, Ec.mul(k, g)) for P in ref for k in range(d)}
+            self.assertEqual(got, ref, (a, b, c))
+            self.assertEqual(len({Ec.mul(2, P) for P in got}), n // 4)       # |2 E(Q)_tors|
+            for P in got:                                                   # a group of exponent n/2
+                self.assertIsNone(Ec.mul(n // 2, P))
+                self.assertTrue(all(Ec.add(P, Qp) in got for Qp in got))
+            order_S = next((k for k in range(1, 13) if Ec.mul(k, Ec.S) is None), None)
+            if order_S in (6, 8):                                          # PARI-free reference
+                T = next((v, Fr(0)) for v in (-1 / a, -1 / b, -1 / c)
+                         if (v, Fr(0)) != Ec.mul(order_S // 2, Ec.S))
+                self.assertEqual(got, {Ec.add(Ec.mul(k, Ec.S), Ec.mul(j, T))
+                                       for k in range(order_S) for j in range(2)})
+
+    def test_coset_extensions_z2z4_z2z8(self):
+        """Review F1: the coset search on curves with torsion Z/2 x Z/4 and Z/2 x Z/8.
+
+        n_bases must be |E(Q)_tors|/4 (2 and 4; the pre-fix code used only the torsion
+        generators, which gives 2 base points on Z/2 x Z/8).  The extension sets are compared
+        with an exact enumeration of {S + 2T + 2 m G : T torsion, |m| <= box}.  On the
+        Z/2 x Z/8 triple S itself has order 8 and the rank is 0, so the coset is
+        {S, 3S, 5S, 7S} and the only extension is x(3S) = 20/21.
+        """
+        pari = K.new_pari()
+        for (a, b, c), n in [tn for tn in TORSION_TRIPLES if tn[1] in (8, 16)]:
+            ainvs, _, to_m, from_m = R.monic_model(a, b, c)
+            E = pari.ellinit([str(v) for v in ainvs])
+            Ec = R.InducedCurve(a, b, c)
+            tors = {from_m((Fr(str(P[0])), Fr(str(P[1])))) if len(P) == 2 else None
+                    for P in K.torsion_points(pari, E)}
+            for box in (1, 2):
+                res = K.coset_extensions([a, b, c], box, pari=pari)
+                self.assertEqual((res["torsion_size"], res["n_bases"]), (n, n // 4))
+                self.assertTrue(res["rank_certified"])
+                r = res["rank_bounds"][0]
+                self.assertEqual(res["n_generators"], r)
+                self.assertEqual(res["points"], (n // 4) * (2 * box + 1) ** r)
+                Gs = [from_m(G) for G in res["generators"]]
+                mine = set()
+                for T in tors:
+                    for ms in product(range(-box, box + 1), repeat=r):
+                        P = Ec.add(Ec.S, Ec.mul(2, T))
+                        for m, G in zip(ms, Gs):
+                            P = Ec.add(P, Ec.mul(2 * m, G))
+                        if P is not None and P[0] != 0 and P[0] not in (a, b, c):
+                            self.assertTrue(Ec.extends_triple(P[0]))
+                            mine.add(P[0])
+                self.assertEqual(set(res["extensions"]), mine, (a, b, c, box))
+                for x in res["extensions"]:
+                    self.assertTrue(check([a, b, c, x]))       # 0 counts as a square in check()
+        res = K.coset_extensions(T_Z2Z8, 3, pari=pari)
+        self.assertEqual((res["torsion"], res["rank_bounds"]), ([8, 2], (0, 0)))
+        self.assertEqual(res["extensions"], {Fr(20, 21): 0})
+        self.assertTrue(check(T_Z2Z8 + [Fr(20, 21)]))
 
     def test_family_ranks(self):
         ranks = K.family_ranks()

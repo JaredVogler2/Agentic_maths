@@ -1225,6 +1225,9 @@ class TestCorpus(unittest.TestCase):
                 ref = run_c(args, path=DATA / name)
                 self.assertEqual(err, "", name)
                 self.assertEqual((code, out), ref[:2], name)
+        for data, want, desc in JSON_EDGE_CASES:
+            code, _, err = run_c(["--size", "any"], data, binary=asan)
+            self.assertEqual((code, err), (want, ""), desc)
         blob = fuzz_blob(random.Random(SEED + 77), 2000)
         path = _tmpdir() / "fuzz_asan.jsonl"
         path.write_bytes(blob)
@@ -1398,7 +1401,108 @@ def fuzz_blob(rng, count):
                       for _ in range(count)) + b"\n"
 
 
+_E = b'{"elements":[1,3]'  # 1*3+1 = 2^2: ACCEPT once the object is closed validly
+# Hand-made strict-JSON and element edge cases (from the adversarial review of 2026-09-24).
+# (input, exit code under --size any, what it tests). The codes follow from RFC 8259 and the
+# certificate format: 0 ACCEPT, 1 REJECT, 2 MALFORMED, 3 ACCEPT_ZERO_SQUARE.
+JSON_EDGE_CASES = [
+    # escapes and keys
+    (_E + b',"n":"\\b\\f\\n\\r\\t\\"\\\\\\/"}', 0, "every short escape in an ignored string"),
+    (_E + b',"n":"\\u00E9\\uD83D\\uDE00\\uABCD"}', 0, "uppercase hex in \\u escapes"),
+    (b'{"elements":["\\u002B1","\\u002d3/\\u002D1"]}', 0, "escaped signs: +1 and -3/-1"),
+    (b'{"\\u0065\\u006C\\u0065\\u006D\\u0065\\u006E\\u0074\\u0073":[1,3]}', 0, "fully escaped key"),
+    (_E + b',"n":"\\a"}', 2, "escape \\a"),
+    (_E + b',"n":"\\\'"}', 2, "escape \\'"),
+    (_E + b',"n":"\\u00g0"}', 2, "non-hex digit in \\u"),
+    (_E + b',"n":"\\ud800\\u0041"}', 0, "high surrogate, then a non-surrogate escape"),
+    (_E + b',"n":"\\udc00\\ud800"}', 0, "reversed surrogates"),
+    (_E + b',"\\ud800":1,"\\ud800":2}', 2, "duplicate lone-surrogate keys"),
+    (_E + b',"\\ud800\\u0041":1,"\\ud800A":2}', 2, "duplicate keys: escaped A vs raw A after a surrogate"),
+    (_E + b',"\\ud800\\udc00":1,"\\ud800\\uDC00":2}', 2, "duplicate keys: hex case in a surrogate pair"),
+    (_E + b',"a\\u0000":1,"a":2}', 0, "keys differing by a trailing NUL"),
+    (_E + b',"a\\u0000":1,"a\\u0000":2}', 2, "duplicate NUL-suffixed keys"),
+    # UTF-8
+    (_E + b',"n":"\x7f"}', 0, "raw DEL"),
+    (_E + b',"n":"\xe2\x80\xa8\xe2\x80\xa9"}', 0, "raw U+2028 U+2029"),
+    (_E + b',"n":"\xef\xbf\xbf\xef\xbf\xbe"}', 0, "noncharacters U+FFFF U+FFFE"),
+    (_E + b',"n":"\xf4\x8f\xbf\xbf"}', 0, "U+10FFFF"),
+    (_E + b',"n":"\xed\x9f\xbf\xee\x80\x80"}', 0, "U+D7FF U+E000"),
+    (_E + b',"n":"\xe0\xa0\x80\xc2\x80"}', 0, "U+0800 U+0080"),
+    (_E + b',"n":"\xe0\x9f\xbf"}', 2, "overlong 3-byte form"),
+    (_E + b',"n":"\xf0\x8f\xbf\xbf"}', 2, "overlong 4-byte form"),
+    (_E + b',"n":"\xf8\x88\x80\x80\x80"}', 2, "5-byte sequence"),
+    (_E + b',"n":"\x80"}', 2, "lone continuation byte"),
+    (_E + b',"n":"\xc3("}', 2, "lead byte followed by ASCII"),
+    # whitespace
+    (_E + b'}\x0c', 2, "form feed is not JSON whitespace"),
+    (_E + b'}\x0b', 2, "vertical tab is not JSON whitespace"),
+    (_E + b'}\xc2\xa0', 2, "trailing NBSP"),
+    (b'\xc2\xa0' + _E + b'}', 2, "leading NBSP"),
+    (_E + b'}\n\n\r\n\t ', 0, "trailing whitespace"),
+    (b' \r\n\t' + _E + b'}', 0, "leading whitespace"),
+    (b'{"elements":[ 1 , 3 ]  }', 0, "spaces around the elements"),
+    # numbers and literals in ignored fields
+    (_E + b',"n":1.}', 2, "1."), (_E + b',"n":.5}', 2, ".5"), (_E + b',"n":1.e5}', 2, "1.e5"),
+    (_E + b',"n":1e}', 2, "1e"), (_E + b',"n":1e+}', 2, "1e+"), (_E + b',"n":-01}', 2, "-01"),
+    (_E + b',"n":-}', 2, "lone minus"), (_E + b',"n":0x1}', 2, "hex number"),
+    (_E + b',"n":1E+05}', 0, "1E+05"), (_E + b',"n":-0.0e-0}', 0, "-0.0e-0"),
+    (_E + b',"n":tru}', 2, "tru"), (_E + b',"n":True}', 2, "True"), (_E + b',"n":nulll}', 2, "nulll"),
+    (_E + b',"x":' + b"1" * 20000 + b"}", 0, "20000-digit ignored integer"),
+    # structure
+    (b'{,' + _E[1:] + b'}', 2, "leading comma in the object"),
+    (b'{"elements":[,1,3]}', 2, "leading comma in the array"),
+    (b'{"elements":[1,,3]}', 2, "double comma"),
+    (b'{"elements" [1,3]}', 2, "missing colon"),
+    (b'{"elements"::[1,3]}', 2, "double colon"),
+    (_E + b',"e":{},"f":[],"g":[[],{}],"h":""}', 0, "empty containers"),
+    (_E + b',"":{"":{"":[]}}}', 0, "nested empty keys"),
+    # elements
+    (b'{"elements":["+1","+3/+1"]}', 0, "plus signs"),
+    (b'{"elements":["-1/-1","3/1"]}', 0, "double negative"),
+    (b'{"elements":["1/2","-1/2"]}', 1, "-1/4+1 = 3/4 is not a square"),
+    (b'{"elements":["1\\/2",3]}', 1, "escaped slash: 1/2*3+1 = 5/2"),
+    (b'{"elements":["\\u0031\\u002f\\u0032","\\u0033"]}', 1, "fully escaped 1/2 and 3"),
+    (b'{"elements":["1/+0",3]}', 2, "denominator +0"),
+    (b'{"elements":["+/1",3]}', 2, "sign without digits"),
+    (b'{"elements":["1/2/",3]}', 2, "trailing slash"),
+    (b'{"elements":["1//2",3]}', 2, "adjacent slashes"),
+    (b'{"elements":["1\\\\2",3]}', 2, "backslash in an element"),
+    (b'{"elements":[' + b"1" * 5000 + b",3]}", 1, "5000-digit JSON integer element (3r+1 is not a square)"),
+    (b'{"elements":[-0,3]}', 1, "JSON -0 is the element 0"),
+    (b'{"elements":[1,-3]}', 1, "1*(-3)+1 = -2"),
+    (b'{"elements":["1","-1"]}', 3, "1*(-1)+1 = 0: zero square"),
+    # trailing data and truncation at every parser state
+    (_E + b'}\x00', 2, "trailing NUL"), (b'\x00' + _E + b'}', 2, "leading NUL"),
+    (_E + b'}{', 2, "trailing brace"), (_E + b'}]', 2, "trailing bracket"), (_E + b'}"', 2, "trailing quote"),
+    (_E, 2, "unterminated object"), (_E + b',"n":"', 2, "unterminated string"),
+    (_E + b',"n":"\\', 2, "backslash at the end"), (_E + b',"n":"\\u12', 2, "short \\u escape at the end"),
+    (_E + b',"n":"\\ud800\\u', 2, "surrogate, then a truncated escape"),
+    (_E + b',"n":"\\ud800\\ud', 2, "surrogate, then a truncated escape (2)"),
+    (_E + b',"n":"\\ud800\\udc0', 2, "surrogate, then a truncated low surrogate"),
+    (_E + b',"n":"\\ud800\\udc0"}', 2, "surrogate, then a 3-digit escape and a quote"),
+    (_E + b',"n":"\\ud800\\udc00', 2, "surrogate pair, then the end"),
+    (_E + b',"n":"\\ud800"', 2, "lone surrogate string, then the end"),
+    (_E + b',"n":t', 2, "t at the end"), (_E + b',"n":-', 2, "- at the end"),
+    (_E + b',"n":1e', 2, "1e at the end"), (_E + b',"n":1.', 2, "1. at the end"),
+    (_E + b',"n":[', 2, "[ at the end"), (_E + b',"n":{', 2, "{ at the end"),
+    (_E + b',"n":{"', 2, '{" at the end'), (_E + b',"n":{"a"', 2, '{"a" at the end'),
+    (_E + b',"n":{"a":', 2, '{"a": at the end'),
+    (b'{"elements":[1', 2, "integer element at the end"), (b'{"elements":["1', 2, "string element at the end"),
+    (b'{"elements":["1"', 2, "string element, then the end"), (b'{"elements":', 2, "key and colon, then the end"),
+    (b'{"elements"', 2, "key, then the end"), (b'{"elem', 2, "truncated key"), (b"{", 2, "lone brace"),
+]
+
+
 class TestFuzzAndCli(unittest.TestCase):
+    def test_json_edge_cases(self):
+        self.assertEqual(len({data for data, _, _ in JSON_EDGE_CASES}), len(JSON_EDGE_CASES))
+        for data, want, desc in JSON_EDGE_CASES:
+            with self.subTest(case=desc):
+                ca, la = run_a(["--size", "any"], data)
+                cb, lb, err = run_c(["--size", "any"], data)
+                self.assertEqual((ca, cb, err), (want, want, ""))
+                self.assertEqual(normalize(la), normalize(lb))
+
     def test_json_fuzz_agreement(self):
         blob = fuzz_blob(random.Random(SEED + 5), N_FUZZ)
         path = _tmpdir() / "fuzz.jsonl"
@@ -1533,6 +1637,17 @@ class TestFuzzAndCli(unittest.TestCase):
                     proc = subprocess.run(cmd + args, stdout=full, stderr=subprocess.PIPE, env=env, timeout=60)
                 self.assertEqual(proc.returncode, 2, (name, args))
                 self.assertIn(b"OUTPUT_ERROR", proc.stderr, (name, args))
+        # file descriptor 1 closed (stdout), or 0 closed with input "-" (stdin): also no verdict
+        for (name, cmd), args in itertools.product(commands.items(), (["--size", "any", str(cert)], ["--help"])):
+            proc = subprocess.run(cmd + args, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60,
+                                  preexec_fn=lambda: os.close(1))
+            self.assertEqual((proc.returncode, proc.stdout), (2, b""), (name, args))
+            self.assertIn(b"OUTPUT_ERROR", proc.stderr, (name, args))
+        for name, cmd in commands.items():
+            proc = subprocess.run(cmd + ["--size", "any", "-"], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                  stderr=subprocess.PIPE, timeout=60, preexec_fn=lambda: os.close(0))
+            self.assertEqual((proc.returncode, proc.stdout), (2, b""), name)
+            self.assertIn(b"CANNOT_READ", proc.stderr, name)
         line = json.dumps({"elements": SEED1_Q + SEED1_EXT})
         path = _tmpdir() / "closed_pipe.jsonl"
         path.write_text((line + "\n") * 3000)  # about 4 MB of output
@@ -1665,6 +1780,13 @@ MUTANTS = [
      "objects do not count toward the nesting limit"),
     ("B_element_tail_unchecked", "c", [("if (i == start || i != n)", "if (i == start)")],
      "text after the denominator is ignored"),
+    ("B_overlong_utf8_accepted", "c", [("if (cp < min ||", "if (cp < min / 2 ||")],
+     "overlong 3- and 4-byte UTF-8 forms are accepted"),
+    ("B_formfeed_whitespace", "c", [("|| c == '\\n' || c == '\\r'; }", "|| c == '\\n' || c == '\\r' || c == '\\f'; }")],
+     "form feed counts as JSON whitespace"),
+    ("B_escape_a_accepted", "c", [("        case 't': buf_put(out, 0x09); break;\n",
+                                   "        case 't': buf_put(out, 0x09); break;\n"
+                                   "        case 'a': buf_put(out, 0x07); break;\n")], "the escape \\a is accepted"),
     ("B_cr_not_blank", "c", [("&& input.b[k2] != '\\r') {", ") {")], "--stream treats a CR-only line as a certificate"),
     ("B_vt_ff_blank", "c", [("&& input.b[k2] != '\\r') {",
                              "&& input.b[k2] != '\\r' && input.b[k2] != '\\v' && input.b[k2] != '\\f') {")],
@@ -1707,8 +1829,11 @@ def _run_one_mutant(mutant, work):
             return "INVALID", f"syntax error: {exc}"
     env = dict(os.environ, P02_QUICK="1")
     env["P02_VERIFY_PY" if target == "py" else "P02_VERIFY_C"] = str(source)
-    proc = subprocess.run([sys.executable, str(Path(__file__).resolve()), "-f"], env=env, cwd=str(REPO),
-                          capture_output=True, text=True, timeout=1800)
+    try:
+        proc = subprocess.run([sys.executable, str(Path(__file__).resolve()), "-f"], env=env, cwd=str(REPO),
+                              capture_output=True, text=True, timeout=1800)
+    except subprocess.TimeoutExpired:  # a hang is a failure of the suite too
+        return "KILLED", "timeout: the quick suite did not finish within 1800 s"
     if proc.returncode == 0:
         return "SURVIVED", "the quick suite passed"
     # unittest prints e.g. "FAIL: test_x (__main__.TestCorpus.test_x) (file='a.json', options='any')"
@@ -1751,6 +1876,93 @@ class TestMutantCatalogue(unittest.TestCase):
             with self.subTest(mutant=mid):
                 original = (REPO / "verifiers" / f"p02_verify.{target}").read_text()
                 self.assertNotEqual(mutant_source(target, edits), original)
+
+
+# ------------------------------------------------------------------ documentation
+
+DOC = REPO / "verifiers" / "P02_VERIFIERS.md"
+
+# Examples quoted in the format section of verifiers/P02_VERIFIERS.md and of A's docstring
+# (research/P02_FROZEN_STATEMENT.md cites that docstring for the full format).
+# Element examples: (JSON token as quoted, canonical value, or None for MALFORMED).
+DOC_ELEMENT_EXAMPLES = [
+    ('"\\u0031/2"', "1/2"), ('"0003/-0004"', "-3/4"), ("-0", "0"),
+    ('"2/4"', "1/2"), ('"-1/-2"', "1/2"), ('"0001/2"', "1/2"),
+    ('"1\\n"', None), ('"\\t1"', None), ('"1/0"', None), ('"0/0"', None), ('"1/-0"', None),
+    ('"5/000"', None), ("1.0", None), ("1e0", None), ("-0.0", None),
+]
+# Keys that are the same after escapes are decoded, so an object with both is MALFORMED.
+DOC_KEY_CLASHES = [('"elements"', '"\\u0065lements"'), ('"/"', '"\\/"'), ('"\\u00E9"', '"\\u00e9"')]
+# Strings that are not valid JSON (a \u escape without four hex digits).
+DOC_BAD_STRINGS = ['"\\u1_23"', '"\\u12"']
+
+
+class TestDocumentation(unittest.TestCase):
+    """Documented claims that the code can check (review findings F4, F9)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.doc = " ".join(DOC.read_text().split())
+        cls.docstring = " ".join(ast.get_docstring(ast.parse(PY_VERIFIER.read_text())).split())
+
+    def verdict_code(self, text):
+        """Exit code of A (in process) and B on a --size any certificate; they must agree."""
+        data = text.encode()
+        ca, la = run_a(["--size", "any"], data)
+        cb, lb, err = run_c(["--size", "any"], data)
+        self.assertEqual((err, normalize(la)), ("", normalize(lb)), text)
+        return ca, lb
+
+    def assert_quoted(self, token):
+        # assertTrue, not assertIn: a failure should not print the whole document
+        self.assertTrue(f"`{token}`" in self.doc, f"`{token}` is missing from verifiers/P02_VERIFIERS.md")
+        self.assertTrue(f"``{token}``" in self.docstring,
+                        f"``{token}`` is missing from the docstring of verifiers/p02_verify.py")
+
+    def test_quoted_examples_behave_as_documented(self):
+        for token, value in DOC_ELEMENT_EXAMPLES:
+            with self.subTest(element=token):
+                self.assert_quoted(token)
+                code, lines = self.verdict_code('{"elements": [' + token + ', 7]}')
+                if value is None:
+                    self.assertEqual(code, 2)
+                else:
+                    self.assertNotEqual(code, 2)
+                    self.assertIn(f"a1 = {value}", lines)
+        for first, second in DOC_KEY_CLASHES:
+            with self.subTest(keys=(first, second)):
+                self.assert_quoted(first)
+                self.assert_quoted(second)
+                clash = '{"elements": [1, 3], "k": {' + first + ": 1, " + second + ": 2}}"
+                control = '{"elements": [1, 3], "k": {' + first + ': 1, "other": 2}}'
+                self.assertEqual(self.verdict_code(clash)[0], 2)
+                self.assertEqual(self.verdict_code(control)[0], 0)
+        self.assertEqual(self.verdict_code('{"\\u0065lements": [1, 3], "elements": [1, 3]}')[0], 2)
+        for token in DOC_BAD_STRINGS:
+            with self.subTest(string=token):
+                self.assert_quoted(token)
+                self.assertEqual(self.verdict_code('{"elements": [1, 3], "note": ' + token + "}")[0], 2)
+        self.assertEqual(self.verdict_code('{"elements": [1, 3], "note": "\\u1234"}')[0], 0)
+
+    def test_mutant_table_matches_catalogue(self):
+        rows = re.findall(r"^\| `([AB]_\w+)` \|", DOC.read_text(), re.M)
+        self.assertEqual(rows, [m[0] for m in MUTANTS])
+        in_a = sum(m[1] == "py" for m in MUTANTS)
+        claim = f"lists {len(MUTANTS)} planted single bugs ({in_a} in A, {len(MUTANTS) - in_a} in B)"
+        self.assertTrue(claim in self.doc, claim)
+
+    def test_counts_in_doc(self):
+        files = json.loads((DATA / "manifest.json").read_text())["files"]
+        kinds = [info["kind"] for info in files.values()]
+        n, k = len(files), len(OPTION_SETS)
+        claim = (f"{n} files in `tests/p02/data/` ({kinds.count('positive')} positive, "
+                 f"{kinds.count('negative')} negative, {kinds.count('malformed')} malformed), "
+                 f"each run under {k} option sets ({n * k} runs per verifier)")
+        self.assertTrue(claim in self.doc, claim)
+        # every "<number> ... edge cases" in the doc must be the size of JSON_EDGE_CASES
+        stated = re.findall(r"(\d+) (?:hand-made )?(?:strict-JSON |JSON )?edge cases", self.doc)
+        self.assertTrue(stated)
+        self.assertEqual(set(stated), {str(len(JSON_EDGE_CASES))})
 
 
 if __name__ == "__main__":
