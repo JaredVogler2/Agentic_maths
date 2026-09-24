@@ -139,8 +139,8 @@ def h_manifest(disk):
     for fam in ("N3", "M3", "P"):
         lo, hi = H_RANGES[fam]
         for n in range(lo, hi + 1):
-            raw = disk[fam][n].read_bytes()
-            h.update(f"{fam}/n{n:04d}.json:{hashlib.sha256(raw).hexdigest()}\n".encode())
+            digest = hashlib.sha256(disk[fam][n].read_bytes()).hexdigest() if n in disk[fam] else "MISSING"
+            h.update(f"{fam}/n{n:04d}.json:{digest}\n".encode())
     return h.hexdigest()
 
 
@@ -381,7 +381,10 @@ def closure_ref(seeds, X, rule):
 
 
 def closure_np(seeds, X, rule, prefix=4000, chunk=1 << 20):
-    """Same closure, vectorised in blocks whose recursive lanes all lie below the block."""
+    """Same closure, vectorised in blocks whose recursive lanes all lie below the block.
+    Lengths <= prefix come from closure_ref; prefix >= 327 keeps the literal rule exact."""
+    if prefix < N_STEP:
+        raise ValueError("prefix must be >= 327")
     X0 = min(X, prefix)
     ref = closure_ref(seeds, X0, rule)
     arr = {}
@@ -458,6 +461,58 @@ def literal_usage(X):
     return used
 
 
+def descend_literal(n, seeds):
+    """Third code path for part 2: follow the literal recursion for P(n) depth-first on
+    lengths only (no closure arrays), asserting the step inequalities at every node.
+    Returns the set of (family, length) leaves; raises KeyError on a missing base."""
+    leaves = set()
+    stack = [("P", n)]
+    while stack:
+        fam, m = stack.pop()
+        if fam == "P":
+            if m < K_M3:
+                if m not in seeds["P"]:
+                    raise KeyError(("P", m))
+                leaves.add(("P", m))
+            else:
+                stack.append(("M3", m))
+        elif fam == "M3":
+            if m < N_STEP:
+                if m not in seeds["M3"]:
+                    raise KeyError(("M3", m))
+                leaves.add(("M3", m))
+            else:
+                l1, l2, l3 = ell(m, 3, 1), ell(m, 3, 2), ell(m, 3, 3)
+                if not (K_M3 <= l1 < m and l2 >= L_N3 and l3 >= 2):
+                    raise AssertionError(("M3 step", m))
+                stack.append(("M3", l1))
+                stack.append(("N3", l2))
+        else:
+            if m < A_STEP:
+                if m not in seeds["N3"]:
+                    raise KeyError(("N3", m))
+                leaves.add(("N3", m))
+            else:
+                l1, l2 = ell(m, 2, 1), ell(m, 2, 2)
+                if not (L_N3 <= l2 < m and l1 >= 2):
+                    raise AssertionError(("N3 step", m))
+                stack.append(("N3", l2))
+    return leaves
+
+
+def boundary_lengths(X):
+    pts = {17, 108, 109, 324, 325, 326, 327, 328, 329, 978, 979, 980, X - 1, X}
+    for k in range(2, 40):
+        for base in (2, 3):
+            for d in (-2, -1, 0, 1, 2):
+                pts.add(base ** k + d)
+    for j in range(0, 12):
+        for d in range(-3, 4):
+            pts.add(327 * 3 ** j + d)
+            pts.add(82 * 2 ** j * 3 + d)
+    return sorted(p for p in pts if P_LO <= p <= X)
+
+
 def part2(audit, disk, X, xcheck):
     out = {}
     seeds = h_seeds_on_disk(disk)
@@ -487,6 +542,21 @@ def part2(audit, disk, X, xcheck):
         audit.check(res["P"] == [[P_LO, X]], f"part2: {rule} rule covers every n in [17, {X}] and nothing below 17")
         audit.check(res["M3"] == [[K_M3, X]], f"part2: {rule} rule: M3 domain is exactly [109, {X}]")
         audit.check(res["N3"] == [[L_N3, X]], f"part2: {rule} rule: N3 domain is exactly [41, {X}]")
+
+    # third code path: depth-first descent for boundary lengths and random lengths
+    import random
+    rng = random.Random(20260924)
+    sample = boundary_lengths(X) + [rng.randint(P_LO, X) for _ in range(20000)]
+    leaves, bad = set(), []
+    for n in sample:
+        try:
+            leaves |= descend_literal(n, seeds)
+        except (KeyError, AssertionError) as e:
+            bad.append((n, str(e)))
+    audit.check(not bad, f"part2: literal descent reaches only (H) files for {len(sample)} boundary/random n <= {X}",
+                bad[:5] or None)
+    out["descent sample size"] = len(sample)
+    out["descent: distinct (H) leaves reached"] = len(leaves)
 
     used = literal_usage(min(X, 10 ** 6))
     out["literal rule: (H) lengths requested for n in [17, min(X,1e6)]"] = {
@@ -804,6 +874,59 @@ def forced_bases_contiguous(audit):
     return out
 
 
+def literal_check(n, classes, family):
+    """Definition check of a cover of length n (used only in part 4 for the three covers that
+    replace M3/325, M3/326 and N3/81): moduli >= 2 and distinct, the family predicate,
+    every x in [1, n] in exactly one class, every class with >= 2 hits in [1, n]."""
+    ms = [m for _, m in classes]
+    if any(m < 2 for m in ms) or len(set(ms)) != len(ms):
+        return False
+    if family == "N3" and any(m % 3 == 0 for m in ms):
+        return False
+    if family == "M3" and any(m % 3 for m in ms):
+        return False
+    hits = [0] * (n + 1)
+    for a, m in classes:
+        h = 0
+        for x in range(1, n + 1):
+            if (x - a) % m == 0:
+                hits[x] += 1
+                h += 1
+        if h < 2:
+            return False
+    return all(hits[x] == 1 for x in range(1, n + 1))
+
+
+def concrete_replacements(audit, disk):
+    """Build, with residues, the covers that make M3/325, M3/326 (Theorem B's own lanes) and
+    N3/81 (Proposition 4.1 with r = 1, r_s = 2) redundant, from retained (H) bases only,
+    and check them against the definition."""
+    def load(fam, n):
+        return [tuple(c) for c in json.loads(disk[fam][n].read_text())["classes"]]
+
+    def lift(C, q, r):
+        return [(r + q * (c - 1), q * d) for c, d in C]
+
+    def n3_literal(a):                    # Theorem A's rule
+        return load("N3", a) if a < A_STEP else [(1, 2)] + lift(n3_literal(ell(a, 2, 2)), 2, 2)
+    built = {}
+    for n in (325, 326):
+        l1, l2, l3 = ell(n, 3, 1), ell(n, 3, 2), ell(n, 3, 3)
+        built[f"M3/{n} from M3/{l1} + N3({l2}), lanes {(l1, l2, l3)}"] = (
+            n, [(3, 3)] + lift(n3_literal(l2), 3, 2) + lift(load("M3", l1), 3, 1), "M3")
+    built["N3/81 from N3/41 on lane 1, single class (2,2) on lane 2"] = (
+        81, [(2, 2)] + lift(load("N3", 41), 2, 1), "N3")
+    out = {}
+    for name, (n, C, fam) in built.items():
+        ok = literal_check(n, C, fam)
+        out[name] = {"classes": len(C), "valid": ok}
+        audit.check(ok, f"part4: concrete replacement {name} is a valid {fam} cover")
+    # control: the checker rejects a broken variant (drop the single class)
+    n, C, fam = built[next(iter(built))]
+    audit.check(not literal_check(n, C[1:], fam), "part4: literal checker rejects the cover without its single class")
+    return out
+
+
 def section_10_3(audit, disk, X):
     """Section 10.3: M3 bases {98..107} u [109,291] u {324} (plus (H) N3 and P) suffice
     with some lane assignment.  Also: what the fixed lanes need with those files."""
@@ -821,6 +944,7 @@ def section_10_3(audit, disk, X):
     cl = closure_ref(s, 1200, "fixed")
     missing = [n for n in range(109, 1201) if not cl["M3"][n]]
     out["fixed lanes: M3 lengths in [109,1200] not reached"] = missing[:20]
+    audit.check(missing[:2] == [322, 323], "part4: with the fixed lanes the section 10.3 set misses M3(322), M3(323)")
     s2 = {"N3": seeds["N3"], "M3": alt | {322, 323}, "P": seeds["P"]}
     cl2 = closure_np(s2, X, "fixed")
     audit.check(intervals(cl2["P"]) == [[P_LO, X]], "part4: with the fixed lanes the section 10.3 set needs 322, 323 added")
@@ -908,6 +1032,7 @@ def part4(audit, disk, X, minimal_X, do_disk_min):
                 "part4: fixed lanes: exactly M3/325 and M3/326 are removable (349 files remain)")
     audit.check(anyr["removable"] == ["N3/81", "M3/325", "M3/326"] and anyr["minimal size"] == 348,
                 "part4: any lane: exactly N3/81, M3/325, M3/326 are removable (348 files remain)")
+    out["concrete replacements for the removable files"] = concrete_replacements(audit, disk)
     out["lower-end remarks (sections 6, 7)"] = forced_bases_contiguous(audit)
     out["section 10.3 alternative"] = section_10_3(audit, disk, min(X, 10 ** 6))
     if do_disk_min:
