@@ -1,10 +1,62 @@
 # Research Status
 
-**Initialized:** 2026-09-23. **Last updated:** 2026-09-24, about 05:00 UTC (the active target switched to P02 after
-the P01/P02/P03/P06 triage). The P04 sections below date from 2026-09-23 22:45 to 2026-09-24 04:20 UTC; see the Audit
-and Fact-check logs of `results/P04/REPORT.md`.
+**Initialized:** 2026-09-23. **Last updated:** 2026-09-24, about 23:25 UTC: a review of the whole repository added
+the portfolio overview and the P05 summary below. The P02 section was last changed at about 05:00 UTC, when the active
+target switched to P02 after the P01/P02/P03/P06 triage. The P04 sections below date from 2026-09-23 22:45 to
+2026-09-24 04:20 UTC; see the Audit and Fact-check logs of `results/P04/REPORT.md`.
 
-No mathematical discovery is claimed. **P02 and P04 are both open and NOT solved.**
+No problem is claimed `SOLVED`, and no result has had human expert review. **P05 has a candidate solution:** a
+`PROOF_DRAFT` resting on 351 `VERIFIED_FINITE_RESULT` certificates, with prior-art status
+`APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW` (see "Candidate result: P05"). **P02, P03 and P04 are open
+and NOT solved.**
+
+## Portfolio overview (2026-09-24, about 23:25 UTC)
+| problem | state | strongest result | details |
+|---|---|---|---|
+| P01 Baillie–PSW pseudoprime | triaged 2026-09-24; not pursued | three independent BPSW verifiers (`src/p01/`); the Pomerance / Chen–Greene route was judged infeasible (expected number of solutions 2^-24 to 2^-265) | `research/TRIAGE_2026-09-24.md` |
+| P02 rational Diophantine septuple | **active** (branch `claude/optimistic-babbage-asvdof`); phase 1 in progress (an extension-engine fix was left partial at a session limit, about 23:13 UTC); septuple search not started | no septuple. Gibbs 2016 seeds 1 and 2 have no sextuple extension beyond the two known ones up to canonical height 4000 (`src/p02/EXTEND_README.md`: rank certified, saturation checked at primes < 1000). Structure census of all five known almost-septuples (`research/P02_STRUCTURE.md`) | below; `research/P02_STATUS.md` |
+| P03 Earth–Moon | claimed 2026-09-24 (branch `claude/practical-noether-655iz3`); in progress, last commit 13:38 UTC | sub-goal N10 >= 20: the independence-number >= 3 case of n = 19 reduced to t ∈ {11, 12, 15, 16}; bases t = 11 (only K6 ∨ C5) and t = 12 (4 graphs) classified. No results committed (`results/P03/` does not exist) | `research/P03_STATUS.md`, `research/P03_SMALL_ORDER_NOTES.md` |
+| P04 IRDCS with >= 3 hits | work complete, background runs stopped; open | no H = 3 cover for n <= 108 (two independent code bases); Theorems A, B, B6, C | below; `results/P04/REPORT.md` |
+| **P05 IRDCS with minimum modulus >= 3** | **candidate solution** (branch `claude/optimistic-euler-em45dv`); awaiting expert review | Main Theorem (`PROOF_DRAFT`): such a cover exists for every n >= 17 | next section; `research/P05_PROOF.md` |
+| P06 Gog–Magog bijection | triaged 2026-09-24 (runner-up); not pursued | generators reproduce the known counts for n <= 10; at (7,3) the target is heavily underdetermined (76,505 objects). Probe code not committed | `research/TRIAGE_2026-09-24.md` |
+| P07–P12 discovery engines | not started | – | source guides in `research/P07_*/` … `research/P12_*/` |
+
+## Candidate result: P05 (summarised here; claimed by another session)
+* **Question** (MathOverflow Q2, G. Myerson; `research/P04_SOURCE_DOSSIER.md`): for every n >= 17, is there an IRDCS
+  of [1, n] (distinct moduli, exact partition, every class hit at least twice) whose moduli are all >= 3?
+* **Main Theorem** (`research/P05_PROOF.md`, `PROOF_DRAFT`): yes. It is conditional only on hypothesis (H): 351
+  explicit certificates (P for 17 <= n <= 108, N3 for 41 <= a <= 81, M3 for 109 <= n <= 326), each
+  `VERIFIED_FINITE_RESULT`.
+  * Corollary 8.1: for n >= 1, a cover with minimum modulus >= 3 exists iff n = 11 or n >= 17. The non-existence for
+    3 <= n <= 10 and 12 <= n <= 16 is a two-method `VERIFIED_FINITE_RESULT` (`verifiers/P05_VERIFIERS.md`); n <= 2 is
+    trivial.
+  * Theorem M3 (`research/P05_M3_THEOREM.md`): for 98 <= n <= 107 and every n >= 109 there is a cover with every
+    modulus divisible by 3. The converse (none for n <= 97 or n = 108) is a `TWO_SOLVER_FINITE_RESULT` without
+    certified UNSAT proofs, so the characterisation "iff n ∈ [98, 107] or n >= 109" is a candidate.
+* **Method.** Lane lifting with 3-adic separation. N3 (no modulus divisible by 3) is closed under
+  N3(a) = {(1,2)} ∪ 2·N3(⌊a/2⌋). M3 (every modulus divisible by 3) is closed under
+  M3(n) = {(3,3)} ∪ lift_{3,2}(N3(⌊(n+1)/3⌋)) ∪ lift_{3,1}(M3(⌈n/3⌉)). The covers have O(log² n) classes (255 at
+  n = 10^6).
+* **Verification.**
+  * The 351 (H) files are accepted by four independent checkers (`verifiers/p05_verify.c`, `verifiers/p05_verify.py`,
+    `verifiers/p05_verify_rs/` and a fresh checker). All 351 were regenerated from scratch in a clean clone
+    (`results/P05/reproduction/README.md`).
+  * The constructed covers pass the C verifier for every 17 <= n <= 100000 and at n = 10^6, 10^7, 5·10^7 and 10^8
+    (`results/P05/verification/README.md`).
+  * Audits A1–A5 (`research/P05_AUDIT_LEMMAS.md`, `research/P05_AUDIT_THRESHOLDS.md`, the reproduction README,
+    `research/P05_M3_THEOREM.md`, `research/P05_AUDIT_HIDDEN_ASSUMPTIONS.md`) found no mathematical error. Their
+    findings correct wording and side remarks, e.g. adding n >= 1 to two side statements (A5, finding H1). They are
+    not yet applied: `research/P05_PROOF.md` is unchanged since the audits (SHA-256 `64cd04aa…`).
+* **Prior art.** `NO_MATCH_FOUND_IN_TARGETED_WEB_AUDIT_2026-09-23` (`research/P05_WEB_PRIOR_ART_AUDIT_2026-09-23.md`;
+  snippet-only follow-ups in `research/P05_PRIOR_ART_WEBSEARCH_2026-09-24.md` and `research/P05_M3_THEOREM.md` §8).
+  Novelty label: `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`.
+* **Required before any public claim:**
+  * a human expert review of `research/P05_PROOF.md`;
+  * a full reading of Emanuel's thesis (*Covering systems*, Macquarie University, 2011), which has a chapter on large
+    minimum moduli;
+  * a re-read of the MathOverflow page after 2026-09-23;
+  * a citation search on Myerson–Poon–Simpson (2009) and Emanuel (2012).
+* `research/P05_STATUS.md` still records the 2026-09-23 claim ("in progress"); the files above are current.
 
 ## Active target: P02, rational Diophantine septuple (since 2026-09-24)
 * **Question:** find seven pairwise-distinct nonzero rationals a1..a7 with a_i·a_j + 1 a rational square for all 21
@@ -32,8 +84,8 @@ No mathematical discovery is claimed. **P02 and P04 are both open and NOT solved
 * The H = 2 case is the ordinary IRDCS (Myerson–Poon–Simpson 2009).
 * The frozen statement is in `research/P04_SOURCE_DOSSIER.md`. The artifact index is `results/P04/README.md`.
 
-P05 (the min-modulus >= 3 variant) is claimed by another session; see `research/P05_STATUS.md`. It is not summarised
-here.
+P05 (the min-modulus >= 3 variant) is claimed by another session; see `research/P05_STATUS.md`. Its candidate result
+is summarised in "Candidate result: P05" above.
 
 ## Exact current objective
 There are three objectives, in order:
@@ -193,11 +245,13 @@ P05) after its August 2026 update. That update solved a separate third question 
 discussion also suggested Gog/Magog bijection discovery as a computational target.
 
 **Execution order (initial triage; current state in brackets):**
-1. P04: exact congruence cover with >= 3 hits [active; open; see above].
+1. P04: exact congruence cover with >= 3 hits [work complete, background runs stopped; open; see above].
 2. P02: rational Diophantine septuple. Strong graph/clique plus arithmetic structure; verification is ultra-cheap
-   [not started].
-3. P01: BPSW pseudoprime. An extremely valuable certificate, but the search may be enormous [not started].
-4. P03: Earth–Moon. A good SAT/graph-optimisation target once the current record is frozen [not started].
-5. P05: congruence-cover family [claimed by another session; see `research/P05_STATUS.md`].
-6. P06: Gog/Magog. Program synthesis / bijection discovery [not started].
+   [active since 2026-09-24; see above].
+3. P01: BPSW pseudoprime. An extremely valuable certificate, but the search may be enormous [triaged 2026-09-24; not
+   pursued].
+4. P03: Earth–Moon. A good SAT/graph-optimisation target once the current record is frozen [claimed 2026-09-24 by
+   another session; see `research/P03_STATUS.md`].
+5. P05: congruence-cover family [claimed by another session; candidate solution, see "Candidate result: P05" above].
+6. P06: Gog/Magog. Program synthesis / bijection discovery [triaged 2026-09-24 as the runner-up; not pursued].
 7. P07–P12: continuously feed and improve the portfolio [not started].
