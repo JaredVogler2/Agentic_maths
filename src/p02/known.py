@@ -33,9 +33,9 @@ Contents
   them exactly), plus one sextuple over it (compatibility checked here).
 * Dujella-Kazalicki-Petricevic 2018: a quadruple with three sextuple extensions
   (WEB_SNIPPET; first RECONSTRUCTED_HERE, then confirmed exactly by a snippet).
-* a one-parameter family of triples T(t), each with infinitely many sextuples when
-  E_T(t) has positive rank (DERIVED_HERE, of DKMS type), with instances for
-  t = 3/2, 4/3, 3, 5/2, 4.
+* a one-parameter family of triples T(t) (DERIVED_HERE, of DKMS type) with infinitely
+  many sextuples over each rank-1 instance t = 3/2, 4/3, 3, 5/2, 4, and over every
+  positive-rank t outside a finite set (research/P02_FROZEN_STATEMENT.md, section 4).
 * coset_extensions / reconstruct / family_ranks: PARI reproductions of the coset
   searches and of the rank claims (optional; need cypari2).
 * septuples_from_sextuples: two known sextuples that share five elements and whose
@@ -52,7 +52,8 @@ two regular extensions e_+- satisfy e_+ e_- + 1 = G/(abcd-1)^2, where
 G = (A^2+1)d^2 - 2(C+3A)d + (C^2-4B-3).  On T(t), G = ((C + 3A)d - 1)^2.  Hence
 {a, b, c, d, e_+, e_-} is a rational Diophantine sextuple for EVERY d extending T(t)
 (d = x(T), T in S + 2E(Q)), whenever the six numbers are distinct and nonzero (and,
-under the strict convention, d != 1/(C + 3A), which would make e_+ e_- = -1).
+under the strict convention, no product of two of them is -1: e.g. d = 1/(C + 3A) makes
+e_+ e_- = -1).  The torsion value d = x(3S) = -1/a gives e_+ = e_- = 0 (family_sextuple).
 Proved (symbolic_checks in regular.py): on the curve of ANY regular triple,
 y(3S) = (C+3A)^2 - (A^2+1), so S = (0,1) has exact order 6 on E_T(t) and the torsion
 is Z/2 x Z/6 (Mazur; PARI agrees).  On T(t), 3S = (-1/a, 0): a 2-torsion point of the

@@ -102,8 +102,9 @@ SEED3_X = S("100/333", "166600/37")
 # Triples whose curve y^2 = (ax+1)(bx+1)(cx+1) has torsion Z/2 x Z/2k (PARI elltors), all
 # genuine Diophantine triples (no product -1):
 #   Z/2 x Z/4: from the random search of tests/p02/test_extend.py (rank 1);
-#   Z/2 x Z/8: derived here (2026-09-24).  On the monic model X(2S) + bc = (a-b-c)^2/4, so
-#   2S halves T1 = (-bc, 0), i.e. S has order 8, iff (a-b-c)^4 = 16 bc (a-b)(a-c).  With c = 1
+#   Z/2 x Z/8: derived here (2026-09-24).  On the monic model X(2S) + bc = (a-b-c)^2/4, and the
+#   halves of T1 = (-bc, 0) are the points with X = -bc +- sqrt(bc (a-b)(a-c)).  So 2S halves T1
+#   (S has order 8 and 4S = T1, i.e. x(4S) = -1/a) iff (a-b-c)^4 = 16 bc (a-b)(a-c).  With c = 1
 #   this quartic is rational (u = a-b-1 = w^2-1, b = (w^2-1)(w-1)^2/(4w)); scaling (a, b, 1) by
 #   lam with lam^2 a + 1 a square (conic) and testing the other two products gave, at
 #   w = -4/3, m = -5/12, the triple below (rank 0; S has order 8 and 4S = (-1/a, 0)).
@@ -311,6 +312,31 @@ class TestRegular(unittest.TestCase):
             order6 = E.mul(6, E.S) is None
             self.assertEqual(order6, (C + 3 * A) ** 2 == A * A + 1)
             n += 1
+
+    def test_order8_condition(self):
+        """The derivation behind T_Z2Z8 (exact group law, any triple): X(2S) + bc = (a-b-c)^2/4
+        on the monic model (X = abc x), and 4S = (-1/a, 0) iff (a-b-c)^4 = 16 bc (a-b)(a-c)."""
+        rng = random.Random(RNG_SEED + 8)
+        trips = [tuple(T_Z2Z8), tuple(SEED1[:3]), tuple(GIBBS[:3])]
+        while len(trips) < 40:
+            a, b = random_pair(rng)
+            c = R.pair_ext(a, b)[rng.randint(0, 1)]
+            if c not in (0, a, b):
+                trips.append((a, b, c))
+        hits = 0
+        for a, b, c in trips:
+            E = R.InducedCurve(a, b, c)
+            S2 = E.mul(2, E.S)
+            self.assertEqual(a * b * c * S2[0] + b * c, (a - b - c) ** 2 / 4)
+            S4 = E.mul(4, E.S)
+            cond = (a - b - c) ** 4 == 16 * b * c * (a - b) * (a - c)
+            self.assertEqual(S4 == (-1 / a, Fr(0)), cond, (a, b, c))
+            hits += cond
+        self.assertEqual(hits, 1)                                  # only T_Z2Z8
+        E = R.InducedCurve(*T_Z2Z8)
+        self.assertIsNone(E.mul(8, E.S))
+        self.assertEqual([E.mul(k, E.S)[0] for k in (1, 2, 3, 4)], S("0", "20/17", "20/21", "84/85"))
+        self.assertTrue(check(T_Z2Z8 + [Fr(20, 21)]))              # x(3S) extends the triple
 
 
 class TestDescent(unittest.TestCase):

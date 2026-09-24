@@ -264,6 +264,17 @@ class Census:
             by.setdefault(Q, {})[sign] = m
         return sorted((Q, d["+"], d["-"]) for Q, d in by.items() if "+" in d and "-" in d)
 
+    @property
+    def twin_d_triples(self) -> List[Tuple[Idx, int, int]]:
+        """(T, m+, m-): sub-triples both of whose regular extensions d_+, d_- are elements.
+
+        Then T + {d_+, d_-} is a Diophantine quintuple, i.e. d_+ d_- + 1 = F_3(T) + 1 is a
+        square (two regular quadruples sharing the triple T)."""
+        by: Dict[Idx, Dict[str, int]] = {}
+        for T, m, sign in self.triple_extensions:
+            by.setdefault(T, {})[sign] = m
+        return sorted((T, d["+"], d["-"]) for T, d in by.items() if "+" in d and "-" in d)
+
     def lab(self, idx: Iterable[int], sep: str = ",") -> str:
         return sep.join(self.labels[i] for i in idx)
 
@@ -599,6 +610,7 @@ def heuristic_dimension(c: Census, base: Optional[Sequence[int]] = None,
     required = [p for p in combinations(range(c.n), 2) if p not in miss]
     cost_opt, order_opt = min_accidental_squares(c.n, rels, required)
     out = {"n": c.n, "relations": len(rels), "rank": rank, "dimV": c.n - rank,
+           "free_classes": free_square_classes(c),
            "cost_opt": cost_opt, "delta_opt": c.n - rank - cost_opt,
            "order_opt": [(c.labels[z], how, cost) for z, how, cost in order_opt]}
     if base is not None:
@@ -893,9 +905,10 @@ def pattern_dimension(pattern: Sequence[Idx]) -> dict:
             if z in h and 11 - z not in h:
                 covered |= set(h) - {z}
         cov[z] = len(covered & set(range(5)))
+    free = len(required) - f2_rank([idn for h in pattern for idn in square_identities(tuple(h))])
     return {"relations": r, "cost_opt": cost_opt, "delta_opt": PATTERN_VERTICES - r - cost_opt,
             "cost_Q": cost_q, "delta_Q": PATTERN_VERTICES - r - cost_q,
-            "cover_x": cov[5], "cover_y": cov[6]}
+            "cover_x": cov[5], "cover_y": cov[6], "free": free}
 
 
 def enumerate_patterns(max_relations: int, sizes: Sequence[int] = (4, 5),
@@ -1209,11 +1222,20 @@ def run_report(args) -> dict:
             print("   " + "  ".join("%s=%s" % (l, fmt(v) if len(fmt(v)) <= 30 else fmt(v)[:27] + "...")
                                     for l, v in zip(c.labels, c.elements)))
             print("   relations: %s" % (", ".join(rec["relations"]) or "none"))
+            extra = []
+            if c.twin_d_triples:
+                extra.append("twin-d: " + ", ".join("{%s}+{%s,%s}" % (c.lab(T), c.labels[a], c.labels[b])
+                                                     for T, a, b in c.twin_d_triples))
+            if c.double_extensions:
+                extra.append("double e: " + ", ".join("{%s}+{%s,%s}" % (c.lab(Q), c.labels[a], c.labels[b])
+                                                       for Q, a, b in c.double_extensions))
+            if extra:
+                print("   " + "; ".join(extra))
             if args.verbose:
                 for line in rec["table"]:
                     print("      " + line)
-            print("   dimV = %d (rank %d of %d relations), cost_opt %d -> delta_opt %d%s"
-                  % (dim["dimV"], dim["rank"], dim["relations"], dim["cost_opt"], dim["delta_opt"],
+            print("   dimV = %d (rank %d of %d relations), free square classes %d, cost_opt %d -> delta_opt %d%s"
+                  % (dim["dimV"], dim["rank"], dim["relations"], dim["free_classes"], dim["cost_opt"], dim["delta_opt"],
                      ", cost_Q %d -> delta_Q %d" % (dim["cost_Q"], dim["delta_Q"]) if "cost_Q" in dim else ""))
             if kind == "almost_septuple":
                 mech = mechanism(c)
@@ -1313,7 +1335,23 @@ def summarize_patterns(pats: Dict[Tuple[Idx, ...], dict], known: Dict[Tuple[Idx,
         lines.append("  %-78s rels=%d %s" % (pattern_text(pat), d["relations"],
                                              "SEEN: %s" % "/".join(seen) if seen else "UNSEEN"))
         rows.append({"pattern": pattern_text(pat), "relations": d["relations"], "seen": seen or []})
-    return {"lines": lines, "counts": {str(k): v for k, v in by.items()}, "optimal": rows}
+    selfsq = sorted([(pat, d) for pat, d in pats.items() if d["free"] == 0],
+                    key=lambda t: (t[1]["relations"], t[0]))
+    rmin = selfsq[0][1]["relations"] if selfsq else None
+    top_ss = [(pat, d) for pat, d in selfsq if d["relations"] == rmin]
+    lines.append("self-squaring classes (free square classes = 0): %d; fewest relations %s "
+                 "(dimV = %s): %d classes" % (len(selfsq), rmin, 7 - rmin if rmin else None, len(top_ss)))
+    ss_rows = []
+    for pat, d in top_ss:
+        seen = known.get(pat)
+        lines.append("  %-78s %s" % (pattern_text(pat), "SEEN: %s" % "/".join(seen) if seen else "UNSEEN"))
+        ss_rows.append({"pattern": pattern_text(pat), "seen": seen or []})
+    min_free = {}
+    for d in pats.values():
+        min_free[d["relations"]] = min(min_free.get(d["relations"], 99), d["free"])
+    lines.append("minimum free square classes by number of relations: %s" % dict(sorted(min_free.items())))
+    return {"lines": lines, "counts": {str(k): v for k, v in by.items()}, "optimal": rows,
+            "self_squaring": ss_rows, "self_squaring_total": len(selfsq), "min_free": min_free}
 
 
 def known_patterns(objs: Sequence[Census]) -> Dict[Tuple[Idx, ...], List[str]]:

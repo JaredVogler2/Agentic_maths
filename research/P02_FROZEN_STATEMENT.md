@@ -3,15 +3,19 @@
 Frozen 2026-09-24 on branch `claude/optimistic-babbage-asvdof`; revised the same day (about 12:30 UTC) after a
 harness restart, and again (about 13:40 UTC) after an adversarial review of `known.py` (findings F1–F10: a
 coset-search completeness bug on curves with torsion larger than Z/2×Z/2, two self-check holes, provenance and
-citation corrections). Sources:
+citation corrections). A second fix pass (about 19:10 UTC) reproduced all ten findings on the pre-fix code
+(commit `5581be0`), confirmed each fix, checked that every regression test fails when its bug is re-introduced,
+and completed F7 in §5 and F8 in §4. Sources:
 - the offline dossier `research/P02_DIOPHANTINE_SEPTUPLE/README.md`, dated 2026-09-23;
 - the prompt `prompts/P02_RATIONAL_DIOPHANTINE_SEPTUPLE.md`;
 - the protocol `prompts/00_VERIFICATION_PROTOCOL.md`;
 - the triage record `research/TRIAGE_2026-09-24.md`, and the workflow task brief of 2026-09-24 (tag `BRIEF`, §3);
 - the prompt's first seed reference, the FrontierMath open-problem page
   <https://samaritan-research.org/frontiermath/open-problems/diophantine-septuple>. **Not read**: WebFetch of it,
-  and of `epoch.ai/frontiermath/open-problems`, returned EGRESS_BLOCKED on 2026-09-24 (the reviewer's attempt and
-  again at about 13:30 UTC). Search summaries mentioning the page give only the generic definition (§1);
+  and of `epoch.ai/frontiermath/open-problems`, returned EGRESS_BLOCKED on 2026-09-24 (the reviewer's attempt, again
+  at about 13:30 UTC, and again at about 19:00 UTC together with `dujella.github.io/ratio.html` and
+  `web.math.pmf.unizg.hr/~duje/ratio.html`). Search summaries mentioning the page give only the generic definition
+  (§1), and a search at about 19:00 UTC for the FrontierMath statement returned no snippet of it;
 - web-search snippets of 2026-09-24 (§3). No primary page could be fetched.
 
 Reproduction code: `src/p02/regular.py` and `src/p02/known.py`. Tests: `tests/p02/test_known.py`. Commands: §7.
@@ -115,7 +119,7 @@ exactly: `tests/p02/test_known.py` checks it with its own checker and with both 
 | 7 | Dujella–Kazalicki–Petričević, "Rational Diophantine sextuples containing two regular quadruples and one regular quintuple", arXiv 1904.00348 (infinitely many such sextuples) | WEB | M–H | the Gibbs 1999 sextuple has exactly this structure (test `test_gibbs_structure`) |
 | 8 | Dujella–Kazalicki–Petričević, rational sextuples with square denominators (arXiv 1903.02805; snippets also show a ScienceDirect/JNT 2019 page titled "Rational Diophantine sextuples with square denominators") | WEB | M | not reproduced |
 | 9 | Dujella, "Rational Diophantine sextuples with mixed signs", Proc. Japan Acad. Ser. A 85 (2009) 27–30 | MEMORY + WEB (title, venue) | H | not reproduced (the family in §4 has mixed signs) |
-| 10 | "Almost septuples": rational quintuples that extend to a sextuple in two ways, so that only x·y + 1 fails. Seed 1 (Gibbs 2016): {243/560, 1147/5040, 1100/63, 7820/567, 95/112} + 38269/6480 or 196/45. Seed 2 (Gibbs 2016): {7657/420, 480/91, 441/260, 425/1092, 191840/273} + 13/105 or 43953/39605. A snippet adds that they are septuples over the quadratic field Q(√(xy+1)), which is trivially true | DOSSIER + WEB | H (numbers), M–H (seed 1 attribution) | verified: exactly 20/21, and the failing pair is (x, y). Earlier ratio.html snippets credited Gibbs 2016 explicitly only with seeds 2 and 3; a search summary of 2026-09-24 (about 13:30 UTC; sources ratio.html and Dujella's 2019 Sabancı slides) reads "In 2016, Gibbs found examples of 'almost' septuples … One such quintuple is {243/560, …, 95/112}". The page itself was not read. Structure: see `known.py` |
+| 10 | "Almost septuples": rational quintuples that extend to a sextuple in two ways, so that only x·y + 1 fails. Seed 1 (Gibbs 2016): {243/560, 1147/5040, 1100/63, 7820/567, 95/112} + 38269/6480 or 196/45. Seed 2 (Gibbs 2016): {7657/420, 480/91, 441/260, 425/1092, 191840/273} + 13/105 or 43953/39605. A snippet adds that they are septuples over the quadratic field Q(√(xy+1)), which is trivially true | DOSSIER + WEB | H (numbers), M–H (seed 1 attribution) | verified: exactly 20/21, and the failing pair is (x, y). Earlier ratio.html snippets credited Gibbs 2016 explicitly only with seeds 2 and 3; a search summary of 2026-09-24 (about 13:30 UTC; sources ratio.html and Dujella's 2019 Sabancı slides) reads "In 2016, Gibbs found examples of 'almost' septuples … One such quintuple is {243/560, …, 95/112}". A second summary (about 19:00 UTC) reads "Gibbs (2016) found examples of 'almost' septuples … A specific example is {243/560, 1147/5040, 1100/63, 7820/567, 95/112} which can be extended with 38269/6480 or 196/45". The page itself was not read, so the attribution stays M–H. Structure: see `known.py` |
 | 11 | Seed 3 (Gibbs 2016): {518/45, 7344/185, 4004/1665, 25900/690561, 216/185} + 100/333 or 166600/37 | WEB (two snippets of ratio.html) | M–H | verified, 20/21 |
 | 12 | Gibbs (2016): the quadruple {81/1400, 5696/4725, 2875/168, 4928/3} extends to a quintuple in **six** ways: 98/27, 104/525, 96849/350, 1549429/1376646, 3714303488/6103383075, 7694337252154322/1857424629984075 | WEB | H | **reconstructed here, then confirmed.** Before we saw the full list, a coset search on E_{a1a2a3} (ellrank [5,5], torsion Z/2×Z/2, box \|m_i\| ≤ 4) found exactly these six **in its box** (complete for the box only if PARI's saturated basis generates E(Q) mod torsion, i.e. its index has no prime factor above the saturation bound 100; not checked). The later snippet (12:30 UTC) lists the same six values. Box 6 (371,293 coset points) also finds exactly six. Two are the regular extensions of the quadruple, and 96849/350 = d_−(a1,a3,a4). The quadruple plus {98/27, 104/525} is a sextuple (checked here); no other pair of the six is compatible |
 | 13 | Dujella–Kazalicki–Petričević (2018): the quadruple {11825/2016, 51200/693, 9163/92160, 497/990} extends to a sextuple in **three** ways, with {10989/280, 551/3080}, {10989/280, 19035/9856} or {551/3080, 17577/1760} | WEB (pairs: snippet at 12:30 UTC; attribution: earlier snippet) | H (numbers), M–H (attribution) | **reconstructed here, then confirmed.** The coset search (ellrank [4,4], torsion Z/2×Z/2, box \|m_i\| ≤ 5; box 8 = 83,521 points gives the same) finds five quintuple extensions and exactly these three compatible pairs **in its box** (same saturation-index condition as item 12, not checked). The fifth extension is the regular extension 40014926235/38308421536. The pairs chain, which gives two almost-septuples: Q+551/3080 (with 17577/1760 or 10989/280) and Q+10989/280 (with 551/3080 or 19035/9856). We noticed this chaining here; that it is published is plausible but unverified |
@@ -156,9 +160,21 @@ exactly: `tests/p02/test_known.py` checks it with its own checker and with both 
 - **Torsion** (sympy-checked, `family_order6_equivalence`). On the curve y² = (ax+1)(bx+1)(cx+1) of any regular
   triple, x(2S) = 1/A, x(3S) = 4A + 2C and y(3S) = (C+3A)² − (A²+1). So the double-root condition holds exactly
   when S = (0,1) has order 6. Then the torsion is Z/2×Z/6 (Mazur); PARI agrees for nine values of t.
-- **Consequence.** Every d that extends T(t) gives a sextuple {a,b,c,d,e₊,e₋}. Such d are the x-coordinates of the
-  coset S + 2E(Q). So each t for which E_T(t) has positive rank gives infinitely many sextuples. PARI's `ellrank`
-  gives rank bounds [1,1] for t = 3/2, 4/3, 3, 5/2 and 4, and [0,0] for t = 2, 5/3, 5/4 and 7/2
+- **Consequence.** Let d extend T(t), i.e. d = x(P) for a point P of the coset S + 2E(Q). Then {a,b,c,d,e₊,e₋}
+  is a sextuple provided the six numbers are nonzero and pairwise distinct (and, under the strict convention, no
+  product of two of them is −1). `family_sextuple` checks all of this exactly.
+  - The proviso fails at the torsion points of the coset, S, 3S and 5S. Here x(S) = x(5S) = 0, and d = x(3S) = −1/a
+    extends T(t) with the zero square ad + 1 = 0 but gives e₊ = e₋ = 0 for every t (e₊ + e₋ = e₊e₋ = 0
+    identically; sympy-checked in `family_identities`, and tested exactly).
+  - Otherwise it fails for only finitely many d, for every t at which some d satisfies it. The sum e₊ + e₋ and the
+    product e₊e₋ are rational functions of d, so each failure (e.g. e₊ = e₋, e₊ = a, or e₊·d = −1) is a rational
+    equation in d. At such a t none of these equations holds identically in d. The tests exhibit such d for the
+    five rank-1 values of t below (four values of d each). As polynomials in (t, d) the equations are therefore
+    nonzero, so they can hold identically in d for at most finitely many t.
+
+  So each of the five rank-1 values of t gives infinitely many sextuples, since E_T(t)(Q) is infinite and each
+  sextuple comes from at most three d. The same holds for every positive-rank t outside a finite set. PARI's
+  `ellrank` gives rank bounds [1,1] for t = 3/2, 4/3, 3, 5/2 and 4, and [0,0] for t = 2, 5/3, 5/4 and 7/2
   (`python3 -m src.p02.known --reconstruct`; test `test_family_ranks`). Example:
   {−7/6, −15/14, 16/21, −624/847, 910/1083, 1680/3481}.
 - **Structure** (exact group law, tested). S′ = 2S has order 3. The three extra elements are
@@ -176,27 +192,33 @@ exactly: `tests/p02/test_known.py` checks it with its own checker and with both 
     S5-symmetric on regular quintuples (tested);
   - `regular_substructure`.
 - **2-descent criterion.** The proof is in the `regular.py` docstring. It is tested in both directions on the seed
-  curves.
-  - Take E_abc: y² = (ax+1)(bx+1)(cx+1) with S = (0,1). For x ∉ {−1/a, −1/b, −1/c}, the numbers ax+1, bx+1, cx+1
-    are all squares iff (x, y) ∈ S + 2E(Q).
+  curves, and against an independent implementation of the descent map at every 2-torsion point.
+  - Take E_abc: y² = (ax+1)(bx+1)(cx+1) with S = (0,1). For **every** affine point (x, y), with 0 = 0² counted as a
+    square, the numbers ax+1, bx+1, cx+1 are all squares iff (x, y) ∈ S + 2E(Q). This includes the 2-torsion
+    points x ∈ {−1/a, −1/b, −1/c}. There one factor is 0 (a zero square, §2), and the point is in the coset iff the
+    other two factors are squares (review F7; e.g. 3S = (−1/a, 0) on every §4 family curve).
   - The triage's integral form is `regular.monic_model`: Y² = (X + D²bc)(X + D²ac)(X + D²ab), with
     X = D²abc·x, Y = D³abc·y and S ↦ (0, D³abc). Here D is the lcm of the denominators of ab, ac and bc. The model
     is cross-checked against PARI.
 - **Coset box search** (`known.coset_extensions`, needs cypari2). It enumerates S + 2T + 2Σm_iG_i with
   |m_i| ≤ box, T running over **every** torsion point (base points S + 2T for the distinct 2T: |E(Q)_tors|/4 of
-  them, asserted; 1 for Z/2×Z/2, 3 for Z/2×Z/6). The G_i come from `ellrank` and `ellsaturation(·, 100)`. The
-  criterion is asserted at every point. The search is complete only for its box, and only if the G_i generate E(Q)
-  modulo torsion: this needs equal rank bounds (recorded as `rank_certified`) and a saturation index with no prime
-  above the recorded `saturation` bound (not checked: no index bound is computed). Extensions with a zero square
-  (v·x = −1 for an element v) are kept, as under the primary convention, and listed in `zero_square`. Box
-  coordinates refer to PARI 2.15.4's basis. Given the first three elements of seed 1, box 1 recovers both sextuple
-  extensions (tested). This is a small reproduction tool. The certified extension engine of the plan is a separate
-  component.
+  them, asserted; 1, 2, 3, 4 for Z/2×Z/2, Z/2×Z/4, Z/2×Z/6, Z/2×Z/8). The G_i come from `ellrank` and
+  `ellsaturation(·, 100)`. The criterion is asserted at every point. The search is complete only for its box,
+  and only if the G_i generate E(Q) modulo torsion: this needs equal rank bounds (recorded as `rank_certified`)
+  and a saturation index with no prime above the recorded `saturation` bound (not checked: no index bound is
+  computed). Extensions with a zero square (v·x = −1 for an element v) are kept, as under the primary convention,
+  and listed in `zero_square`. Box coordinates refer to PARI 2.15.4's basis. Given the first three elements of
+  seed 1, box 1 recovers both sextuple extensions (tested). This is a small reproduction tool. The certified
+  extension engine of the plan is a separate component.
   - *Fixed after review F1:* the first version used only PARI's torsion **generators** (`elltors(E)[2]`) as T. On
     Z/2×Z/2 curves this is harmless (2·E_tors = {O}), so items 12 and 13 are unaffected (the reviewer also
     re-derived both sets independently on all four triples). On Z/2×Z/6 curves, which include every §4 family
-    curve, it skipped the coset of 3S and missed, e.g., 910/1083 on E_T(3/2). Regression test:
-    `test_coset_extensions_all_torsion_points`, which compares with an exact enumeration without PARI.
+    curve, it skipped the coset of 3S and missed, e.g., 910/1083 on E_T(3/2). On Z/2×Z/8 curves it used 2 of the 4
+    base points. Regression tests: `test_coset_extensions_all_torsion_points` (E_T(t), compared with an exact
+    enumeration without PARI), and `test_torsion_points_every_structure` and `test_coset_extensions_z2z4_z2z8`.
+    The last two cover torsion Z/2×Z/2k for k = 1..4. For Z/2×Z/8 they use the Diophantine triple
+    {−85/84, 49/60, −36/35}, derived here: S has order 8 with 4S = (−1/a, 0) exactly when
+    (a−b−c)⁴ = 16bc(a−b)(a−c). Its curve has rank 0, and its coset gives the single extension 20/21.
 - **Almost-septuples.** `known.known_almost_septuples()` returns the five known to the repository: three listed
   and two implied by the DKP sextuples. Each fails exactly at the pair (x, y); both verifiers REJECT each one on
   exactly the pair (6, 7). The x·y + 1 values:
@@ -261,7 +283,7 @@ python3 -m src.p02.regular --symbolic   # regular-extension reproduction table +
 python3 -m src.p02.known --list         # all known objects, verified: 21 sextuples, 5 almost-septuples,
                                         # 0 septuple candidates (exit 0; 1 = a check failed; 2 = septuple candidate)
 python3 -m src.p02.known --reconstruct  # PARI: coset searches (boxes 4 and 5) + family ranks (~10 s)
-python3 tests/p02/test_known.py -v      # 40 tests (~5 s); sympy, PARI and verifier tests skip if unavailable
+python3 tests/p02/test_known.py -v      # 43 tests (~5 s); sympy, PARI and verifier tests skip if unavailable
 ```
 The larger boxes of items 12 and 13 (6 and 8) were a one-off run, about 90 s, of
 `known.reconstruct({<Gibbs name>: 6, <DKP name>: 8})`.
