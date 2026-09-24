@@ -84,17 +84,17 @@ exists. The numbers live in `COVERAGE.md`, which is generated.
 | `results/P04/construct/tabu_T1hunt_58_120.log` | Tabu sweep B: t ≤ 1 hunt for n = 58..120 (none found) |
 | `results/P04/construct/lns_T1_from_T2.log` | LNS from t = 2 covers towards t = 1 (none found) |
 | `results/P04/construct/h3_deficit_tabu.txt` | H = 3 packings with holes (best 4–7 uncovered for n = 60..200) |
-| `results/P04/sweeps/frontier.jsonl` | run_frontier records: endsearch n = 17 (H = 2 test), 40, 41, 60–62, 97–104 |
+| `results/P04/sweeps/frontier.jsonl` | run_frontier records: endsearch n = 17 (H = 2 test), 40, 41, 60–62, 97–108 |
 | `results/P04/sweeps/min_two_hit_cap.txt` | endsearch t ≤ 2 / t ≤ 3 scan, n = 17..53 |
 | `results/P04/sweeps/min_two_hit_t12_54_90.txt` | t ≤ 1 and t ≤ 2 at n = 54, t ≤ 1 at n = 55 |
-| `results/P04/sweeps/min_two_hit_t1_55_100.txt.snapshot` | Committed snapshot of the t ≤ 1 scan (n = 55..70) |
+| `results/P04/sweeps/min_two_hit_t1_55_100.txt.snapshot` | Committed snapshot of the t ≤ 1 scan (n = 55..71) |
 | `results/P04/sweeps/endsearch_H3_count_71_160.txt.snapshot` | Unconditional endsearch count log for n = 71..96 (backfilled into the ledger) |
 | `results/P04/sweeps/frontier_97_127.log.snapshot`, `frontier_100_140.log.snapshot` | Early frontier logs (the second is empty: that run was aborted) |
 | `results/P04/sweeps/dlx_frontier_106_114.log.snapshot` | DLX fast-mode frontier log for n = 106..114, all UNSAT (n = 114: 2.39e9 nodes, 5,642 s wall on 3 parts); the sweep was stopped after n = 114 |
 | `results/P04/sweeps/run_min_two_hit_t1.sh` | Driver for the t ≤ 1 scan |
 | `results/P04/sweeps/cpsat_uncond_rerun.sh` | Unconditional CP-SAT re-runs for n = 71, 73–75, 77–79 |
 | `results/P04/sweeps/stop_dlx_after_114.sh` | Watcher that stops the DLX sweep after n = 114 (it fired on 2026-09-23) |
-| `results/P04/sweeps/live/` | Untracked live logs: t ≤ 1 scan (running at n = 71), endsearch confirmation (n = 99, 101–104 done, n = 105 running; n = 100 done in its own run, `endsearch_n100.log`), DLX frontier n = 106..114, CP-SAT re-runs, dlx plain n = 100 re-run |
+| `results/P04/sweeps/live/` | Untracked live logs: t ≤ 1 scan (running at n = 72), endsearch confirmation (n = 99, 101–108 done, n = 109 running; n = 100 done in its own run, `endsearch_n100.log`), DLX frontier n = 106..114, CP-SAT re-runs, dlx plain n = 100 re-run |
 | `results/P04/exploratory/` | Early unreviewed orchestrator probes (see its README): quick CP-SAT, LP, cores, symmetric covers, deficit, min-2-hit |
 
 ## Near-miss certificates (`results/P04/construct/near_miss/`)
