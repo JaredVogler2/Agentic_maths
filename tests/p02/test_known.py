@@ -18,7 +18,12 @@ What is tested:
     and the sympy derivations, including the classification of the family's triples
     (skipped if sympy is missing);
   * the 2-descent criterion (x extends {a,b,c} iff the point lies in S + 2E), checked in
-    both directions on the seed curves;
+    both directions on the seed curves, and against an independent implementation of
+    the descent map at every 2-torsion point (0 counted as a square);
+  * regressions for the adversarial review of 2026-09-24 (findings F1-F10): coset
+    search over ALL torsion points (E_T(3/2), torsion Z/2 x Z/6), zero-square flag,
+    recorded saturation bound, septuple candidates from pairs of sextuples, degenerate
+    almost-septuples, DOSSIER provenance against the dossier file, strict Q() parsing;
   * the DERIVED_HERE sextuple family T(t): its identities at many t, the order-6 point
     S, the 3-cycle of regular extensions, and sextuples generated from stored points;
   * PARI (skipped without cypari2): the integral monic model; the coset searches behind
@@ -29,14 +34,18 @@ What is tested:
     known sextuple is ACCEPTed under --strict, every almost-septuple is REJECTed on
     exactly the pair (6, 7), and mutated sextuples are REJECTed.
 """
+import contextlib
 import importlib.util
+import io
 import json
 import random
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from dataclasses import replace
 from fractions import Fraction as Fr
 from itertools import combinations, permutations
 from math import isqrt
@@ -327,6 +336,55 @@ class TestDescent(unittest.TestCase):
                 if T2 is not None:
                     self.assertTrue(E.extends_triple(T2[0]))
 
+    def test_descent_map_two_torsion(self):
+        """Review F7: the criterion also holds at the 2-torsion x = -1/a, -1/b, -1/c (0 is a square).
+
+        Independent check: the full 2-descent map phi on the monic model
+        Y^2 = (X - e1)(X - e2)(X - e3), e = (-bc, -ac, -ab), X = abc x, with the usual
+        rule at X = e_i (component i := product of the other two).  phi is injective on
+        E(Q)/2E(Q) (Silverman X.1.4), so P in S + 2E iff phi(P) phi(S) is a square in
+        every component.  This must agree with extends_triple(x(P)).
+        """
+        def same_class(u, v):
+            return is_rat_square(Fr(u) * Fr(v))
+
+        def phi(e, X):
+            comps = []
+            for i in range(3):
+                if X == e[i]:
+                    j, k = [m for m in range(3) if m != i]
+                    comps.append((X - e[j]) * (X - e[k]))
+                else:
+                    comps.append(X - e[i])
+            return comps
+
+        triples = [K.family_triple(t) for t in (Fr(3, 2), Fr(4, 3), Fr(3), Fr(2), Fr(5, 7))]
+        rng = random.Random(RNG_SEED + 7)
+        while len(triples) < 40:
+            a, b = random_pair(rng)
+            c = R.pair_ext(a, b)[rng.randint(0, 1)]
+            if c not in (0, a, b) and a * b != -1 and a * c != -1 and b * c != -1:
+                triples.append((a, b, c))
+        for s in K.known_sextuples()[:6]:
+            triples += list(combinations(s.elements, 3))
+        in_coset = 0
+        for a, b, c in triples:
+            A = a * b * c
+            e = (-b * c, -a * c, -a * b)
+            phiS = phi(e, Fr(0))
+            E = R.InducedCurve(a, b, c)
+            for v in (a, b, c):
+                x = -1 / v
+                self.assertEqual(E.f(x), 0)
+                in_S2E = all(same_class(u, w) for u, w in zip(phi(e, A * x), phiS))
+                self.assertEqual(in_S2E, E.extends_triple(x), (a, b, c, x))
+                in_coset += in_S2E
+            for x in (Fr(0),) + tuple(R.triple_ext(a, b, c)):     # non-torsion checks too
+                if E.f(x) != 0 and E.point(x) is not None:
+                    in_S2E = all(same_class(u, w) for u, w in zip(phi(e, A * x), phiS))
+                    self.assertEqual(in_S2E, E.extends_triple(x))
+        self.assertGreaterEqual(in_coset, 5)      # e.g. 3S = (-1/a, 0) on every family curve
+
     def test_monic_model_exact(self):
         a, b, c = SEED1[:3]
         ainvs, D, to_m, from_m = R.monic_model(a, b, c)
@@ -445,13 +503,115 @@ class TestKnown(unittest.TestCase):
         self.assertEqual(list(K.FERMAT_QUADRUPLE.elements), R.euler_quadruple(1, 3))
         self.assertEqual(list(K.EULER_QUINTUPLE.elements), R.euler_quintuple(1, 3))
 
+    def test_dossier_provenance(self):
+        """Review F4: every number of a DOSSIER-tagged object occurs in the dossier file."""
+        text = (REPO / K.DOSSIER_PATH).read_text(encoding="utf-8")
+
+        def occurs(x):
+            return re.search(r"(?<![0-9/])%s(?![0-9/])" % re.escape(K.fmt(x)), text) is not None
+
+        tagged = 0
+        for o in K.KNOWN:
+            nums = list(o.elements) if o.provenance == K.DOSSIER else []
+            nums += [x for x in o.extensions             # an extension's own tag, else the object's
+                     if o.extension_provenance.get(K.fmt(x), o.provenance) == K.DOSSIER]
+            for x in nums:
+                self.assertTrue(occurs(x), "%s tagged DOSSIER but %s is not in %s" % (o.name, K.fmt(x), K.DOSSIER_PATH))
+                tagged += 1
+        self.assertEqual(tagged, 14)                         # seeds 1 and 2: 5 + 2 numbers each
+        self.assertFalse(occurs(Fr(777480, 8288641)))        # the Euler quintuple is not in the dossier
+        self.assertEqual(K.EULER_QUINTUPLE.provenance, K.BRIEF)
+
+    def test_q_parser_strict(self):
+        """Review F10(a): Q() accepts only ASCII [+-]?[0-9]+(/[0-9]+)? with a nonzero denominator."""
+        self.assertEqual(K.Q("3/4"), Fr(3, 4))
+        self.assertEqual(K.Q(" -6/8 "), Fr(-3, 4))
+        self.assertEqual(K.Q("+7"), Fr(7))
+        self.assertEqual(K.Q(5), Fr(5))
+        self.assertEqual(K.Q(Fr(2, 4)), Fr(1, 2))
+        for bad in ["٣/4", "3_000/4", "1.5", "0x10", "1/2/3", "+3/-4", "1/0", "", "/3", "3/",
+                    "1e3", "３/4", "3 /4"]:
+            with self.assertRaises(ValueError, msg=repr(bad)):
+                K.Q(bad)
+        with self.assertRaises(ValueError):
+            K.Q(True)
+
+    def test_verify_object_rejects_degenerate_almost_septuples(self):
+        """Review F3: x == y (any spelling), x in the base, x = 0 and wrong sizes are rejected."""
+        o = K.GIBBS_2016_SEED1
+        x, y = o.extensions
+        self.assertEqual(K.verify_object(o), [])
+        for ext in [(x, x), (y, Fr(392, 90)), (x, o.elements[0]), (Fr(0), y), (x,), (x, y, y)]:
+            probs = K.verify_object(replace(o, extensions=tuple(Fr(v) for v in ext)))
+            self.assertNotEqual(probs, [], ext)
+        probs = K.verify_object(replace(o, extensions=(x, x)))
+        self.assertTrue(any("x == y" in p for p in probs), probs)
+        self.assertNotEqual(K.almost_septuple_problems(o.elements[:4], x, y), [])   # 4-element base
+        self.assertEqual(K.almost_septuple_problems(o.elements, y, x), [])
+        # main()'s count of verified almost-septuples uses the same test
+        a = K.AlmostSeptuple(tuple(sorted(o.elements)), x, x, "degenerate", K.DOSSIER)
+        self.assertNotEqual(K.almost_septuple_problems(a.quintuple, a.x, a.y), [])
+        # multi_extension objects: repeated extension, pair (x, x), pair outside the list
+        m = K.GIBBS_2016_QUADRUPLE_SIX
+        e0 = m.extensions[0]
+        self.assertNotEqual(K.verify_object(replace(m, sextuple_pairs=((e0, e0),))), [])
+        self.assertNotEqual(K.verify_object(replace(m, extensions=m.extensions + (e0,))), [])
+        self.assertNotEqual(K.verify_object(replace(m, sextuple_pairs=((e0, Fr(1, 7)),))), [])
+
+    def test_septuple_candidates_from_sextuples(self):
+        """Review F2: a compatible pair of sextuples is reported, not silently dropped.
+
+        The two 'sextuples' below are synthetic (not Diophantine); only the pairing
+        logic is tested: they share {10,...,14} and 8*3 + 1 = 25 is a square.
+        """
+        s1 = K.Sextuple(tuple(map(Fr, (8, 10, 11, 12, 13, 14))), "fake1", "TEST")
+        s2 = K.Sextuple(tuple(map(Fr, (3, 10, 11, 12, 13, 14))), "fake2", "TEST")
+        s3 = K.Sextuple(tuple(map(Fr, (5, 10, 11, 12, 13, 14))), "fake3", "TEST")  # 5*8+1 = 41, 5*3+1 = 16
+        self.assertEqual(K.almost_septuples_from_sextuples([s1, s2]), [])
+        sep = K.septuples_from_sextuples([s1, s2])
+        self.assertEqual(len(sep), 1)
+        self.assertEqual((sep[0].x, sep[0].y), (3, 8))
+        self.assertEqual(sorted(sep[0].seven()), [3, 8, 10, 11, 12, 13, 14])
+        self.assertEqual(len(K.sextuple_pairs([s1, s2, s3])), 3)
+        self.assertEqual({(p.x, p.y) for p in K.septuples_from_sextuples([s1, s2, s3])}, {(3, 8), (3, 5)})
+        self.assertEqual({(p.x, p.y) for p in K.almost_septuples_from_sextuples([s1, s2, s3])}, {(5, 8)})
+        # the real corpus: every pair is an almost-septuple, none is a septuple
+        sx = K.known_sextuples()
+        self.assertEqual(K.septuples_from_sextuples(sx), [])
+        self.assertEqual(len(K.sextuple_pairs(sx)), len(K.almost_septuples_from_sextuples(sx)))
+
+    def test_main_exit_codes(self):
+        """main() returns 0 on the real data, and 2 with a SEPTUPLE CANDIDATE line when two
+        sextuples of the corpus form a septuple (simulated: the corpus and the tuple checker
+        are patched, since no real septuple is known)."""
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            self.assertEqual(K.main([]), 0)
+        self.assertIn("septuple candidates (pairs of known sextuples sharing five elements, "
+                      "x*y+1 a square): 0", buf.getvalue())
+        fake = [K.Sextuple(tuple(map(Fr, (8, 10, 11, 12, 13, 14))), "fake1", "TEST"),
+                K.Sextuple(tuple(map(Fr, (3, 10, 11, 12, 13, 14))), "fake2", "TEST")]
+        saved = (K.known_sextuples, K.is_diophantine_tuple)
+        real_check = K.is_diophantine_tuple
+        fake_sets = {frozenset(s.elements) for s in fake} | {frozenset((3, 8, 10, 11, 12, 13, 14))}
+        K.known_sextuples = lambda *args, **kw: list(fake)
+        K.is_diophantine_tuple = lambda xs: frozenset(Fr(v) for v in xs) in fake_sets or real_check(xs)
+        try:
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = K.main([])
+        finally:
+            K.known_sextuples, K.is_diophantine_tuple = saved
+        self.assertEqual(rc, 2, buf.getvalue())
+        self.assertIn("SEPTUPLE CANDIDATE {10, 11, 12, 13, 14, 3, 8}", buf.getvalue())
+
 
 class TestFamily(unittest.TestCase):
     def test_identities_many_t(self):
         ts = [Fr(p, q) for p in range(-12, 13) for q in range(1, 9)]
         n = 0
         for t in ts:
-            if t in K.FAMILY_EXCLUDED_T or 2 * t * t == 1:
+            if t in K.FAMILY_EXCLUDED_T:
                 continue
             a, b, c = K.family_triple(t)
             self.assertTrue(check([a, b, c]), t)
@@ -464,10 +624,15 @@ class TestFamily(unittest.TestCase):
             mult = [E.mul(k, E.S) for k in range(1, 7)]
             self.assertIsNone(mult[5])                          # 6S = O
             self.assertTrue(all(P is not None for P in mult[:5]))  # exact order 6
-            self.assertEqual(mult[2][1], 0)                     # 3S is 2-torsion
+            self.assertEqual(mult[2], (-1 / a, 0))              # 3S = (-1/a, 0) is 2-torsion
+            self.assertTrue(E.extends_triple(-1 / a))           # ... in S + 2E: zero square a*x+1 = 0
             # G(d) = ((C+3A)d - 1)^2 for arbitrary d (identity in d)
             for d in (Fr(1, 3), Fr(-7, 5), Fr(11, 2)):
                 self.assertEqual(R.sextuple_discriminant(a, b, c, d), ((C + 3 * A) * d - 1) ** 2)
+            # e_+ e_- = -1 exactly at d = 1/(C+3A) (closed form; no square roots needed)
+            d0 = 1 / (C + 3 * A)
+            if a * b * c * d0 != 1:
+                self.assertEqual(R.quad_ext_sum_product(a, b, c, d0)[1], -1)
             n += 1
         self.assertGreater(n, 100)
 
@@ -502,6 +667,12 @@ class TestFamily(unittest.TestCase):
 
     def test_family_rejects_bad_d(self):
         self.assertIsNone(K.family_sextuple(Fr(3, 2), Fr(1, 2)))   # 1/2 does not extend T(3/2)
+        # Review F8: d = x(3S) = -1/a = 6/7 extends T(3/2) (zero square a*d = -1) but is rejected
+        a, b, c = K.family_triple(Fr(3, 2))
+        self.assertEqual(a * Fr(6, 7), -1)
+        self.assertTrue(R.InducedCurve(a, b, c).extends_triple(Fr(6, 7)))
+        self.assertNotEqual(Fr(6, 7), 1 / (a + b + c + 3 * a * b * c))
+        self.assertIsNone(K.family_sextuple(Fr(3, 2), Fr(6, 7)))
         with self.assertRaises(ValueError):
             K.family_triple(Fr(1, 2))
 
@@ -518,7 +689,13 @@ class TestPariReproductions(unittest.TestCase):
             res = K.coset_extensions(o.elements, 2, pari=pari)
             self.assertEqual(set(res["extensions"]), set(o.extensions), o.name)
             self.assertEqual(res["rank_bounds"][0], res["rank_bounds"][1])
+            self.assertTrue(res["rank_certified"])
             self.assertEqual(res["torsion"], [2, 2])
+            self.assertEqual((res["torsion_size"], res["n_bases"]), (4, 1))     # 2*E_tors = {O}
+            self.assertEqual(res["n_generators"], res["rank_bounds"][0])      # review F6
+            self.assertEqual(res["saturation"], 100)
+            self.assertEqual(res["points"], 5 ** res["n_generators"])
+            self.assertEqual(res["zero_square"], [])
             for x in res["extensions"]:
                 self.assertTrue(check(list(o.elements) + [x]))
         self.assertEqual(K.coset_extensions(K.GIBBS_2016_QUADRUPLE_SIX.elements, 1, pari=pari)["rank_bounds"], (5, 5))
@@ -531,6 +708,50 @@ class TestPariReproductions(unittest.TestCase):
             self.assertIn(x, res["extensions"])
         for x in res["extensions"]:
             self.assertTrue(check(SEED1 + [x]))
+
+    def test_coset_extensions_all_torsion_points(self):
+        """Review F1/F7: on E_T(t) (torsion Z/2 x Z/6) the box uses S, 3S and 5S as bases.
+
+        The old code used only PARI's torsion GENERATORS and missed the coset of 3S, e.g.
+        910/1083 (an element of the section-4 example sextuple) on E_T(3/2).  The result
+        is compared with an independent enumeration in exact arithmetic (R.InducedCurve):
+        the torsion is {k S + j T2} with T2 = (-1/b, 0), and the box is
+        {S + 2T + 2 m G : |m| <= 1} for the stored generator G.  PARI's generator is +-G
+        up to torsion (rank 1), which the sum over T absorbs, so the x-sets must agree.
+        """
+        pari = K.new_pari()
+        for t in (Fr(3, 2), Fr(4, 3), Fr(3)):
+            a, b, c = K.family_triple(t)
+            res = K.coset_extensions([a, b, c], 1, pari=pari)
+            self.assertEqual(res["torsion"], [6, 2])
+            self.assertEqual((res["torsion_size"], res["n_bases"]), (12, 3))
+            self.assertEqual(res["rank_bounds"], (1, 1))
+            self.assertEqual(res["points"], 3 * 3)
+            E = R.InducedCurve(a, b, c)
+            T2 = (-1 / b, Fr(0))
+            tors = [E.add(E.mul(k, E.S), E.mul(j, T2)) for k in range(6) for j in range(2)]
+            self.assertEqual(len({P for P in tors}), 12)
+            G = K.FAMILY_GENERATORS[t]
+            mine = set()
+            for T in tors:
+                for m in (-1, 0, 1):
+                    P = E.add(E.add(E.S, E.mul(2, T)), E.mul(2 * m, G))
+                    if P is not None and P[0] != 0 and P[0] not in (a, b, c):
+                        self.assertTrue(E.extends_triple(P[0]))
+                        mine.add(P[0])
+            self.assertEqual(set(res["extensions"]), mine, t)
+            self.assertIn(-1 / a, res["extensions"])                 # x(3S): 2-torsion, in the coset
+            self.assertEqual(res["zero_square"], [-1 / a])           # ... flagged ZERO_SQUARE
+            d_cycle = set(res["extensions"]) - {-1 / a}              # {d, e_+, e_-} of one sextuple
+            self.assertEqual(len(d_cycle), 3)
+            d = sorted(d_cycle)[0]
+            self.assertEqual(set(K.family_sextuple(t, d)[3:]), d_cycle)
+        a, b, c = K.family_triple(Fr(3, 2))
+        res = K.coset_extensions([a, b, c], 1, pari=pari)
+        self.assertEqual(sorted(res["extensions"]), S("-624/847", "1680/3481", "910/1083", "6/7"))
+        # the whole example sextuple of the statement, through its first three elements
+        res = K.coset_extensions(S("-7/6", "-15/14", "16/21", "-624/847", "910/1083", "1680/3481"), 1, pari=pari)
+        self.assertEqual(res["extensions"], {})       # box 1 finds no seventh element
 
     def test_family_ranks(self):
         ranks = K.family_ranks()

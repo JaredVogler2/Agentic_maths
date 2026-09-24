@@ -5,7 +5,11 @@ Every object here is re-verified exactly by tests/p02/test_known.py (``Fraction`
 ``isqrt`` only).  An object is kept only if it verifies.  Provenance tags say where OUR
 copy of the numbers came from.  They make no claim about the published source:
 
-    DOSSIER             research/P02_DIOPHANTINE_SEPTUPLE/README.md (dated 2026-09-23)
+    DOSSIER             research/P02_DIOPHANTINE_SEPTUPLE/README.md (dated 2026-09-23).  Every
+                        number of a DOSSIER object occurs in that file (tested)
+    BRIEF               the workflow task brief of 2026-09-24 (triage output).  Its numbers
+                        were recalled by an agent and verified exactly during triage; they
+                        were not copied from a source document
     WEB_SNIPPET         a search-engine snippet of a published page (2026-09-24);
                         the page itself could not be fetched (egress blocked).
                         Snippets are summaries by the search engine, not quotations
@@ -34,6 +38,9 @@ Contents
   t = 3/2, 4/3, 3, 5/2, 4.
 * coset_extensions / reconstruct / family_ranks: PARI reproductions of the coset
   searches and of the rank claims (optional; need cypari2).
+* septuples_from_sextuples: two known sextuples that share five elements and whose
+  other elements x, y have x*y+1 a square would form a septuple.  main() reports such
+  a pair as a SEPTUPLE CANDIDATE and exits with status 2 (none is known).
 
 The family T(t) (DERIVED_HERE)
 ------------------------------
@@ -48,9 +55,11 @@ G = (A^2+1)d^2 - 2(C+3A)d + (C^2-4B-3).  On T(t), G = ((C + 3A)d - 1)^2.  Hence
 under the strict convention, d != 1/(C + 3A), which would make e_+ e_- = -1).
 Proved (symbolic_checks in regular.py): on the curve of ANY regular triple,
 y(3S) = (C+3A)^2 - (A^2+1), so S = (0,1) has exact order 6 on E_T(t) and the torsion
-is Z/2 x Z/6 (Mazur; PARI agrees).  Conversely every regular triple with
-(C+3A)^2 = A^2 + 1 is T(t) as a set, apart from finitely many degenerate points (the
-condition factors into three rational curves, each parametrized by t).  S' = 2S has order 3, and {d, e_+, e_-} =
+is Z/2 x Z/6 (Mazur; PARI agrees).  On T(t), 3S = (-1/a, 0): a 2-torsion point of the
+coset S + 2E(Q) whose x gives the zero square a*x + 1 = 0 (tested).  Conversely every
+regular triple with (C+3A)^2 = A^2 + 1 is T(t) as a set, apart from finitely many
+degenerate points (the condition factors into three rational curves, each parametrized
+by t).  S' = 2S has order 3, and {d, e_+, e_-} =
 {x(T), x(T+S'), x(T+2S')}.  So the regular extensions of {a,b,c,e_+} are d and e_-.  This
 "natural" 3-cycle cannot give a seventh element.  That matches the dossier's remark
 on the 2026 paper (the point S' must have order 3).  From memory, DKMS 2017 used
@@ -63,9 +72,12 @@ Usage (from the repository root):
     python3 -m src.p02.known --reconstruct   # also re-run the PARI coset searches behind the
                                              # RECONSTRUCTED_HERE extension lists and the family
                                              # rank claims (needs cypari2; ~10 s)
+Exit status: 0 = everything verifies and no septuple candidate; 1 = some check failed;
+2 = everything verifies and a SEPTUPLE CANDIDATE was found (check it with both verifiers).
 """
 from __future__ import annotations
 
+import re
 import sys
 from dataclasses import dataclass, field
 from fractions import Fraction
@@ -78,22 +90,36 @@ except ImportError:  # executed as a plain script from src/p02
     from regular import InducedCurve, is_diophantine_tuple, monic_model, quad_ext, rational_sqrt
 
 DOSSIER = "DOSSIER"
+BRIEF = "BRIEF"
 WEB_SNIPPET = "WEB_SNIPPET"
 MEMORY = "MEMORY"
 RECONSTRUCTED_HERE = "RECONSTRUCTED_HERE"
 DERIVED_HERE = "DERIVED_HERE"
-PROVENANCES = (DOSSIER, WEB_SNIPPET, MEMORY, RECONSTRUCTED_HERE, DERIVED_HERE)
+PROVENANCES = (DOSSIER, BRIEF, WEB_SNIPPET, MEMORY, RECONSTRUCTED_HERE, DERIVED_HERE)
+
+DOSSIER_PATH = "research/P02_DIOPHANTINE_SEPTUPLE/README.md"  # relative to the repository root
+
+_Q_RE = re.compile(r"[+-]?[0-9]+(?:/[0-9]+)?")
 
 
 def Q(s) -> Fraction:
-    """Parse 'p/q' or 'p' (or an int / Fraction) into a reduced Fraction."""
+    """Parse 'p/q' or 'p' (or an int / Fraction) into a reduced Fraction.
+
+    Strings must match the ASCII pattern [+-]?[0-9]+(/[0-9]+)? after stripping
+    surrounding whitespace, and q must be nonzero.  Anything else (other Unicode digits,
+    underscores, '1.5', '3/-4', '0x10') raises ValueError.
+    """
+    if isinstance(s, bool):
+        raise ValueError("not a rational: %r" % (s,))
     if isinstance(s, (int, Fraction)):
         return Fraction(s)
-    s = s.strip()
-    if "/" in s:
-        n, d = s.split("/")
-        return Fraction(int(n), int(d))
-    return Fraction(int(s))
+    t = s.strip()
+    if not _Q_RE.fullmatch(t):
+        raise ValueError("not a rational of the form p or p/q: %r" % (s,))
+    n, _, d = t.partition("/")
+    if d and int(d) == 0:
+        raise ValueError("zero denominator: %r" % (s,))
+    return Fraction(int(n), int(d) if d else 1)
 
 
 def fmt(x: Fraction) -> str:
@@ -147,14 +173,17 @@ FERMAT_QUADRUPLE = KnownObject(
 EULER_QUINTUPLE = KnownObject(
     name="Euler quintuple", kind="quintuple",
     elements=_q(1, 3, 8, 120, "777480/8288641"),
-    attribution="Euler; 777480/8288641 is the nonzero regular extension of {1,3,8,120}",
-    provenance=DOSSIER, confidence="high (dossier brief + verifies exactly)")
+    attribution="Euler (attribution from memory); 777480/8288641 is the nonzero regular "
+                "extension of {1,3,8,120}",
+    provenance=BRIEF,
+    confidence="high: workflow task brief + memory; reproduced HERE by "
+               "regular.euler_quintuple(1, 3); verifies exactly.  (It is NOT in the dossier.)")
 
 GIBBS_1999_SEXTUPLE = KnownObject(
     name="Gibbs 1999 sextuple", kind="sextuple",
     elements=_q("11/192", "35/192", "155/27", "512/27", "1235/48", "180873/16"),
     attribution="P. Gibbs 1999, first rational Diophantine sextuple",
-    provenance=MEMORY, confidence="high (triage brief + memory; verifies exactly)",
+    provenance=BRIEF, confidence="high (workflow task brief + memory; verifies exactly)",
     notes="Contains the regular quintuple {a1,a2,a3,a4,a6} and two regular quadruples "
           "{a1,a2,a4,a5}, {a3,a4,a6,a5} (the DKP 'two regular quadruples + one regular "
           "quintuple' type).")
@@ -163,11 +192,15 @@ GIBBS_2016_SEED1 = KnownObject(
     name="Gibbs 2016 almost-septuple (seed 1)", kind="almost_septuple",
     elements=_q("243/560", "1147/5040", "1100/63", "7820/567", "95/112"),
     extensions=_q("38269/6480", "196/45"),
-    attribution="listed on Dujella's rational m-tuple page (ratio.html) as an 'almost "
-                "septuple'.  The snippet of 2026-09-24 credits Gibbs 2016 explicitly with "
-                "seeds 2 and 3 only; seed 1 is presumably Gibbs 2016 as well",
+    attribution="P. Gibbs 2016 (listed on Dujella's rational m-tuple page ratio.html as an "
+                "'almost septuple').  Early snippets credited Gibbs explicitly only with "
+                "seeds 2 and 3; a search summary of 2026-09-24 (about 13:30 UTC; sources "
+                "dujella.github.io/ratio.html and sabanci-diophantine2019.pdf) reads 'In 2016, "
+                "Gibbs found examples of \"almost\" septuples ... One such quintuple is "
+                "{243/560, 1147/5040, 1100/63, 7820/567, 95/112}'",
     provenance=DOSSIER, confidence="high for the numbers (dossier + web snippet agree; "
-                                   "verifies exactly); medium for the attribution",
+                                   "verifies exactly); medium-high for the attribution "
+                                   "(search summary only; the page itself was not read)",
     notes="196/45 is the regular extension of {a1..a4}; 38269/6480 = d(a1,a2,a4) = "
           "d(a2,a3,a5).  x*y+1 = 1948081/72900.")
 
@@ -284,9 +317,12 @@ def family_triple(t) -> Tuple[Fraction, Fraction, Fraction]:
 def family_sextuple(t, d) -> Optional[Tuple[Fraction, ...]]:
     """(a, b, c, d, e_+, e_-) if d extends T(t), else None.
 
-    Also None unless the six numbers are distinct and nonzero and no product is -1.  A
-    product of -1 gives a zero square, which the strict convention rejects; this happens
-    iff d = 1/(C + 3A), because then e_+ e_- = -1.
+    Also None unless the six numbers are distinct and nonzero and no product of two of
+    them is -1.  A product of -1 gives a zero square, which the strict convention rejects.
+    For the pair (e_+, e_-): e_+ e_- = -1 iff d = 1/(C + 3A), because
+    e_+ e_- + 1 = G/(abcd-1)^2 and G = ((C+3A)d - 1)^2 on T(t).  Other products of -1 are
+    possible too (e.g. d = x(3S) = -1/a gives a*d = -1, and then e_+ = e_- = 0); no
+    characterization of them is claimed.  All are rejected by the explicit pair check.
     """
     a, b, c = family_triple(t)
     d = Fraction(d)
@@ -346,6 +382,22 @@ def new_pari(max_stack: int = 10 ** 9):
     return pari
 
 
+def torsion_points(pari, E) -> list:
+    """Every point of E(Q)_tors (PARI points; [0] is O), from elltors(E) = [n, [d_1, ...], [g_1, ...]].
+
+    elltors lists the GENERATORS g_i of orders d_i; the group is the direct sum of the
+    <g_i>, so the points are sum k_i g_i with 0 <= k_i < d_i.  Returns n points.
+    """
+    tors = pari.elltors(E)
+    orders = [int(v) for v in tors[1]]
+    pts = [pari("[0]")]
+    for g, d in zip(tors[2], orders):
+        pts = [pari.elladd(E, P, pari.ellmul(E, g, kk)) for P in pts for kk in range(d)]
+    if len(pts) != int(tors[0]) or len({str(P) for P in pts}) != len(pts):
+        raise AssertionError("torsion enumeration failed: %s" % tors)
+    return pts
+
+
 def coset_extensions(elements: Sequence, box: int, triple: Tuple[int, int, int] = (0, 1, 2),
                      saturation: int = 100, pari=None) -> dict:
     """All x in a box of the coset S + 2E(Q) on E_abc that extend the whole tuple.
@@ -357,18 +409,34 @@ def coset_extensions(elements: Sequence, box: int, triple: Tuple[int, int, int] 
 
         { S + 2T + 2 sum m_i G_i :  |m_i| <= box,  T in E(Q)_tors }.
 
-    By the 2-descent criterion, x(P) extends {a, b, c} for every P in the box (asserted
-    for every point).  A value x is kept iff x != 0, x is not an element, and e*x + 1 is
-    a rational square for every other element e.
+    T runs over EVERY torsion point (torsion_points), not only over PARI's torsion
+    generators.  Only 2T matters, so the base points are S + 2T for the distinct 2T.
+    E_abc has full rational 2-torsion, so there are |E(Q)_tors|/4 of them (asserted):
+    1 for Z/2 x Z/2, 3 for Z/2 x Z/6 (S, 3S, 5S = -S), 4 for Z/2 x Z/8.
 
-    The search is COMPLETE ONLY FOR THE BOX, and only if G_1..G_r generate E(Q) modulo
-    torsion.  That needs rank_bounds[0] == rank_bounds[1] and the index of <G_i> to have
-    no prime factor above ``saturation``.  The function records both facts.  It makes
+    By the 2-descent criterion, x(P) extends {a, b, c} for every P in the box, with 0
+    counted as a square (asserted for every point).  This includes the 2-torsion point
+    x = -1/a when it lies in the coset, e.g. 3S on the family curves of section 4.  A
+    value x is kept iff x != 0, x is not an element, and v*x + 1 is a rational square
+    (0 included) for every other element v.
+
+    Zero squares.  Every kept x with v*x = -1 for some element v is also listed in
+    "zero_square".  Such x extend the tuple under the literal convention only (ZERO_SQUARE
+    flag, as in the verifiers); the strict convention rejects them.
+
+    Completeness.  The search is COMPLETE ONLY FOR THE BOX, and only if G_1..G_r
+    generate E(Q) modulo torsion.  That needs (i) rank_bounds[0] == rank_bounds[1]
+    (recorded as "rank_certified"), and (ii) the index of <G_1..G_r> in E(Q)/E(Q)_tors
+    to have no prime factor above ``saturation`` (the bound is recorded as "saturation").
+    Condition (ii) is NOT checked here: no index bound is computed.  The function makes
     no claim about x outside the box.
 
-    Returns {"rank_bounds": (r, R), "torsion": [orders], "generators": [(X, Y) on the
-    monic model], "D": D, "box": box, "points": number of coset points examined,
-    "extensions": {x: smallest max|m_i| at which x occurs}}.  Deterministic.
+    Returns {"rank_bounds": (r, R), "rank_certified": r == R, "saturation": saturation,
+    "torsion": [orders], "torsion_size": |E(Q)_tors|, "n_bases": number of base points
+    S + 2T, "generators": [(X, Y) on the monic model], "n_generators": r, "D": D,
+    "box": box, "points": number of coset points examined, "extensions": {x: smallest
+    max|m_i| at which x occurs}, "zero_square": sorted list of the x in "extensions"
+    with v*x = -1 for some element v}.  Deterministic.
     Command: python3 -m src.p02.known --reconstruct
     """
     if pari is None:
@@ -381,16 +449,20 @@ def coset_extensions(elements: Sequence, box: int, triple: Tuple[int, int, int] 
     k = D * D * a * b * c                      # x = X / k
     rk = pari.ellrank(E)
     gens = list(pari.ellsaturation(E, rk[3], saturation)) if len(rk[3]) else []
+    if len(gens) != int(rk[0]):
+        raise AssertionError("ellrank returned %d points for rank lower bound %d" % (len(gens), int(rk[0])))
     tors = pari.elltors(E)
     Sm = to_m((Fraction(0), Fraction(1)))
     S = pari("[%s, %s]" % (Sm[0], Sm[1]))
     bases, seen_b = [], set()
-    for T in tors[2]:
+    for T in torsion_points(pari, E):
         B = pari.elladd(E, S, pari.ellmul(E, T, 2))
         key = str(B)
         if key not in seen_b:
             seen_b.add(key)
             bases.append(B)
+    if 4 * len(bases) != int(tors[0]):
+        raise AssertionError("expected |E(Q)_tors|/4 base points, got %d for torsion %s" % (len(bases), tors[1]))
     mults = [[pari.ellmul(E, G, 2 * m) for m in range(-box, box + 1)] for G in gens]
     found: Dict[Fraction, int] = {}
     count = 0
@@ -420,16 +492,24 @@ def coset_extensions(elements: Sequence, box: int, triple: Tuple[int, int, int] 
 
     rec(0, [0], 0)
     return {"rank_bounds": (int(rk[0]), int(rk[1])),
+            "rank_certified": int(rk[0]) == int(rk[1]),
+            "saturation": saturation,
             "torsion": [int(v) for v in tors[1]],
+            "torsion_size": int(tors[0]),
+            "n_bases": len(bases),
             "generators": [(Fraction(str(G[0])), Fraction(str(G[1]))) for G in gens],
-            "D": D, "box": box, "points": count, "extensions": found}
+            "n_generators": len(gens),
+            "D": D, "box": box, "points": count, "extensions": found,
+            "zero_square": sorted(x for x in found if any(v * x == -1 for v in xs))}
 
 
 def reconstruct(boxes: Optional[Dict[str, int]] = None) -> List[Tuple[KnownObject, dict, bool]]:
     """Re-run the coset searches behind the RECONSTRUCTED_HERE extension lists.
 
     Returns (object, coset_extensions result, matches) triples.  ``matches`` is True
-    iff the set found equals the stored ``extensions``.
+    iff the set found equals the stored ``extensions`` and the rank bounds are equal.
+    Completeness for the box is still conditional on the saturation index (see
+    coset_extensions).
     """
     pari = new_pari()
     boxes = dict(RECONSTRUCTION_BOXES if boxes is None else boxes)
@@ -438,7 +518,7 @@ def reconstruct(boxes: Optional[Dict[str, int]] = None) -> List[Tuple[KnownObjec
         if o.name not in boxes:
             continue
         res = coset_extensions(o.elements, boxes[o.name], pari=pari)
-        out.append((o, res, set(res["extensions"]) == set(o.extensions)))
+        out.append((o, res, set(res["extensions"]) == set(o.extensions) and res["rank_certified"]))
     return out
 
 
@@ -512,8 +592,13 @@ def _family_t_of(s) -> str:
     return "?"
 
 
-def almost_septuples_from_sextuples(sextuples: Sequence[Sextuple]) -> List[AlmostSeptuple]:
-    """Pairs of sextuples that share five elements.  Only pairs where x*y+1 is not a square are kept."""
+def sextuple_pairs(sextuples: Sequence[Sextuple]) -> List[AlmostSeptuple]:
+    """Every pair of sextuples that share exactly five elements, as (quintuple, x, y).
+
+    x and y are the elements outside the shared quintuple (x < y).  The pair is an
+    almost-septuple if x*y+1 is not a square, and a SEPTUPLE if it is (0 included).
+    The AlmostSeptuple record is used for both.
+    """
     by_quint: Dict[FrozenSet[Fraction], List[Tuple[Fraction, Sextuple]]] = {}
     for s in sextuples:
         for x in s.elements:
@@ -521,13 +606,31 @@ def almost_septuples_from_sextuples(sextuples: Sequence[Sextuple]) -> List[Almos
     out = []
     for quint, lst in by_quint.items():
         for (x, s1), (y, s2) in combinations(lst, 2):
-            if x != y and rational_sqrt(x * y + 1) is None:
+            if x != y:
                 x0, y0 = sorted((x, y))
                 out.append(AlmostSeptuple(tuple(sorted(quint)), x0, y0,
                                           "derived from sextuples [%s] and [%s]" % (s1.source, s2.source),
                                           s1.provenance if s1.provenance == s2.provenance
                                           else s1.provenance + "+" + s2.provenance))
     return out
+
+
+def almost_septuples_from_sextuples(sextuples: Sequence[Sextuple]) -> List[AlmostSeptuple]:
+    """Pairs of sextuples that share five elements with x*y+1 NOT a square.
+
+    Pairs with x*y+1 a square are septuples; they are returned by
+    septuples_from_sextuples, never dropped silently.
+    """
+    return [p for p in sextuple_pairs(sextuples) if rational_sqrt(p.x * p.y + 1) is None]
+
+
+def septuples_from_sextuples(sextuples: Sequence[Sextuple]) -> List[AlmostSeptuple]:
+    """Pairs of sextuples that share five elements with x*y+1 a square: SEPTUPLE CANDIDATES.
+
+    Each returned 7-set (``.seven()``) is re-checked with is_diophantine_tuple by main();
+    any hit must then be checked with both repository verifiers.  Empty for the known data.
+    """
+    return [p for p in sextuple_pairs(sextuples) if rational_sqrt(p.x * p.y + 1) is not None]
 
 
 def known_almost_septuples() -> List[AlmostSeptuple]:
@@ -551,6 +654,33 @@ def pair_failures(elems) -> List[Tuple[int, int]]:
             if rational_sqrt(xs[i] * xs[j] + 1) is None]
 
 
+def almost_septuple_problems(quintuple: Sequence, x, y) -> List[str]:
+    """Problems with (quintuple, x, y) as an almost-septuple; empty iff it is one.
+
+    Requires: a quintuple of 5 values; x, y nonzero, distinct from each other and from
+    the quintuple (so the 7 values are pairwise distinct); quintuple + {x} and
+    quintuple + {y} sextuples; and x*y+1 NOT a square, which is then the only failing
+    pair of the seven.
+    """
+    base = [Fraction(v) for v in quintuple]
+    x, y = Fraction(x), Fraction(y)
+    probs = []
+    if len(base) != 5:
+        probs.append("base has %d elements, not 5" % len(base))
+    if x == y:
+        probs.append("x == y == %s: not two different extensions" % fmt(x))
+    for z in (x, y):
+        if z == 0 or z in base or not is_diophantine_tuple(base + [z]):
+            probs.append("extension %s fails" % fmt(z))
+    if len(set(base + [x, y])) != len(base) + 2:
+        probs.append("the seven values are not pairwise distinct")
+    if rational_sqrt(x * y + 1) is not None:
+        probs.append("x*y+1 IS a square: this would be a septuple!")
+    if pair_failures(base + [x, y]) != [(len(base), len(base) + 1)]:
+        probs.append("seven-set does not fail exactly on (x, y)")
+    return probs
+
+
 def verify_object(o: KnownObject) -> List[str]:
     """Return a list of problems (empty iff the object verifies exactly)."""
     probs = []
@@ -558,19 +688,21 @@ def verify_object(o: KnownObject) -> List[str]:
     if not is_diophantine_tuple(base):
         probs.append("base tuple fails")
     if o.kind == "almost_septuple":
-        x, y = o.extensions
-        for z in (x, y):
-            if z in base or not is_diophantine_tuple(base + [z]):
-                probs.append("extension %s fails" % fmt(z))
-        if rational_sqrt(x * y + 1) is not None:
-            probs.append("x*y+1 IS a square: this would be a septuple!")
-        if pair_failures(base + [x, y]) != [(5, 6)]:
-            probs.append("seven-set does not fail exactly on (x, y)")
+        if len(o.extensions) != 2:
+            probs.append("an almost-septuple needs exactly 2 extensions, got %d" % len(o.extensions))
+        else:
+            probs += almost_septuple_problems(base, *o.extensions)
     elif o.kind == "multi_extension":
+        if len(base) != 4:
+            probs.append("base has %d elements, not 4" % len(base))
+        if len(set(o.extensions)) != len(o.extensions):
+            probs.append("repeated extension")
         for z in o.extensions:
             if not is_diophantine_tuple(base + [z]):
                 probs.append("extension %s fails" % fmt(z))
         for x, y in o.sextuple_pairs:
+            if x not in o.extensions or y not in o.extensions:
+                probs.append("sextuple pair %s, %s is not a pair of listed extensions" % (fmt(x), fmt(y)))
             if not is_diophantine_tuple(base + [x, y]):
                 probs.append("sextuple pair %s, %s fails" % (fmt(x), fmt(y)))
     else:
@@ -589,12 +721,18 @@ def main(argv: Sequence[str]) -> int:
     sx = known_sextuples()
     ok_sx = sum(is_diophantine_tuple(s.elements) for s in sx)
     ass = known_almost_septuples()
-    ok_as = sum(is_diophantine_tuple(a.quintuple + (a.x,)) and is_diophantine_tuple(a.quintuple + (a.y,))
-                and rational_sqrt(a.x * a.y + 1) is None for a in ass)
+    ok_as = sum(not almost_septuple_problems(a.quintuple, a.x, a.y) for a in ass)
     print("sextuples known to the repository: %d (verified %d)" % (len(sx), ok_sx))
     print("almost-septuples known to the repository: %d (verified %d)" % (len(ass), ok_as))
-    septs = [a for a in ass if rational_sqrt(a.x * a.y + 1) is not None]
-    print("septuples: %d" % len(septs))
+    # A septuple hidden in the corpus would show up as two known sextuples sharing five
+    # elements with x*y+1 a square.  This is a real check, not a filter of `ass`.
+    septs = septuples_from_sextuples(sx)
+    print("septuple candidates (pairs of known sextuples sharing five elements, x*y+1 a square): %d"
+          % len(septs))
+    for a in septs:
+        print("SEPTUPLE CANDIDATE {%s}  is_diophantine_tuple: %s  (check with both verifiers)"
+              % (", ".join(fmt(v) for v in a.seven()), is_diophantine_tuple(a.seven())))
+        print("         from %s" % a.source)
     if "--list" in argv:
         for s in sx:
             print("SEXTUPLE [%s] {%s}" % (s.provenance, ", ".join(fmt(x) for x in s.elements)))
@@ -609,8 +747,10 @@ def main(argv: Sequence[str]) -> int:
         for o, res, match in reconstruct():
             ok_rec &= match
             print("%-4s coset search: %s" % ("OK" if match else "FAIL", o.name))
-            print("     rank bounds %s, torsion %s, box |m_i| <= %d, %d coset points, %d extensions:"
-                  % (res["rank_bounds"], res["torsion"], res["box"], res["points"], len(res["extensions"])))
+            print("     rank bounds %s, torsion %s (%d base point(s) S+2T), saturated at primes <= %d,"
+                  % (res["rank_bounds"], res["torsion"], res["n_bases"], res["saturation"]))
+            print("     box |m_i| <= %d, %d coset points, %d extensions (%d with a zero square):"
+                  % (res["box"], res["points"], len(res["extensions"]), len(res["zero_square"])))
             for x, norm in sorted(res["extensions"].items()):
                 print("       %s   (first at max|m_i| = %d)" % (fmt(x), norm))
         for t, (lo, hi, tors) in family_ranks().items():
@@ -619,7 +759,9 @@ def main(argv: Sequence[str]) -> int:
             ok_rec &= ok
             print("%-4s family T(%s): ellrank bounds [%d, %d], torsion %s"
                   % ("OK" if ok else "FAIL", fmt(t), lo, hi, tors))
-    return 0 if (bad == 0 and ok_sx == len(sx) and ok_as == len(ass) and ok_rec) else 1
+    if not (bad == 0 and ok_sx == len(sx) and ok_as == len(ass) and ok_rec):
+        return 1
+    return 2 if septs else 0
 
 
 if __name__ == "__main__":

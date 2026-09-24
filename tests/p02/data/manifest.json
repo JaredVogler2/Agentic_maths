@@ -1148,7 +1148,7 @@
    "sha256": "e67a2927d83851279b4cd5d15844634ab2a181c4ff8ca589057af9ced4b73ccb",
    "bytes": 63,
    "kind": "positive",
-   "description": "every short escape \\\" \\\\ \\/ \\b \\f \\n \\r \\t in an ignored string",
+   "description": "every short escape `\\\"` `\\\\` `\\/` `\\b` `\\f` `\\n` `\\r` `\\t` in an ignored string",
    "elements": [
     "1",
     "3"
@@ -2708,7 +2708,7 @@
    "sha256": "65052ff00449b320aac0c6a3b401f5b7e50776d74b7b7dac001dbb35001bed39",
    "bytes": 49,
    "kind": "malformed",
-   "description": "keys \\b and \\u0008 are the same",
+   "description": "keys `\\b` and `\\u0008` are the same",
    "elements": null,
    "expected": {
     "default": "MALFORMED",
@@ -2723,7 +2723,7 @@
    "sha256": "3608eac4bdd8b9fa2882727e180e24cca929f639d4d3237471883ad5055f055b",
    "bytes": 49,
    "kind": "malformed",
-   "description": "keys \\f and \\u000C are the same",
+   "description": "keys `\\f` and `\\u000C` are the same",
    "elements": null,
    "expected": {
     "default": "MALFORMED",
@@ -2738,7 +2738,7 @@
    "sha256": "1b6651e619c22b865c326994e337b3a4046746a4690ef6474e8a6615c11df637",
    "bytes": 49,
    "kind": "malformed",
-   "description": "keys \\n and \\u000a are the same",
+   "description": "keys `\\n` and `\\u000a` are the same",
    "elements": null,
    "expected": {
     "default": "MALFORMED",
@@ -2753,7 +2753,7 @@
    "sha256": "da55b7200b7a4267055498cbd48f82ecba02c81471c0fa9956a20296643e5a40",
    "bytes": 49,
    "kind": "malformed",
-   "description": "keys \\r and \\u000D are the same",
+   "description": "keys `\\r` and `\\u000D` are the same",
    "elements": null,
    "expected": {
     "default": "MALFORMED",
@@ -2768,7 +2768,7 @@
    "sha256": "30c353bf05e35c0893a15087d432daca07694f1a4477100a66c1fdedd0aa6b99",
    "bytes": 49,
    "kind": "malformed",
-   "description": "keys \\t and \\u0009 are the same",
+   "description": "keys `\\t` and `\\u0009` are the same",
    "elements": null,
    "expected": {
     "default": "MALFORMED",
@@ -2783,7 +2783,7 @@
    "sha256": "076a877fa4cd849bb4a28b9e44b98fd0a94652df6d29ba241b969fa26fb620d6",
    "bytes": 49,
    "kind": "malformed",
-   "description": "keys \\\" and \\u0022 are the same",
+   "description": "keys `\\\"` and `\\u0022` are the same",
    "elements": null,
    "expected": {
     "default": "MALFORMED",
@@ -2798,7 +2798,7 @@
    "sha256": "f7877c3f699e506395170602caa363633415a8d8bf832b104c50b2ffe7537d31",
    "bytes": 49,
    "kind": "malformed",
-   "description": "keys \\\\ and \\u005C are the same",
+   "description": "keys `\\\\` and `\\u005C` are the same",
    "elements": null,
    "expected": {
     "default": "MALFORMED",
@@ -2813,7 +2813,7 @@
    "sha256": "0d40d4be6bd6aa49a395b69baa8b60a29c463ee132240b18a65bd4f14c4f000d",
    "bytes": 49,
    "kind": "malformed",
-   "description": "keys \\/ and \\u002f are the same",
+   "description": "keys `\\/` and `\\u002f` are the same",
    "elements": null,
    "expected": {
     "default": "MALFORMED",

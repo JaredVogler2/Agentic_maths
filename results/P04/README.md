@@ -94,7 +94,7 @@ exists. The numbers live in `COVERAGE.md`, which is generated.
 | `results/P04/sweeps/run_min_two_hit_t1.sh` | Driver for the t ≤ 1 scan |
 | `results/P04/sweeps/cpsat_uncond_rerun.sh` | Unconditional CP-SAT re-runs for n = 71, 73–75, 77–79 |
 | `results/P04/sweeps/stop_dlx_after_114.sh` | Watcher that stops the DLX sweep after n = 114 (it fired on 2026-09-23) |
-| `results/P04/sweeps/live/` | Untracked live logs: t ≤ 1 scan (running at n = 72), endsearch confirmation (n = 99, 101–108 done, n = 109 running; n = 100 done in its own run, `endsearch_n100.log`), DLX frontier n = 106..114, CP-SAT re-runs, dlx plain n = 100 re-run |
+| `results/P04/sweeps/live/` | Untracked live logs: t ≤ 1 scan (done to n = 71; n = 72 killed by a container restart), endsearch confirmation (n = 99, 101–108 done; n = 109 killed by a container restart; n = 100 done in its own run, `endsearch_n100.log`), DLX frontier n = 106..114, CP-SAT re-runs, dlx plain n = 100 re-run |
 | `results/P04/exploratory/` | Early unreviewed orchestrator probes (see its README): quick CP-SAT, LP, cores, symmetric covers, deficit, min-2-hit |
 
 ## Near-miss certificates (`results/P04/construct/near_miss/`)

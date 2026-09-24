@@ -22,11 +22,16 @@ Commands (run from the repository root)::
     python3 -m pytest -q tests/p02/test_verifiers.py      # the same tests under pytest
     python3 tests/p02/test_verifiers.py --quick           # fewer random cases (also P02_QUICK=1)
     python3 tests/p02/test_verifiers.py --regenerate      # rebuild tests/p02/data/ (deterministic)
+    python3 tests/p02/test_verifiers.py --mutants         # bug injection: every MUTANTS entry must fail
     P02_VERIFY_C=/path/bug.c P02_VERIFY_PY=/path/bug.py python3 tests/p02/test_verifiers.py --quick
 
-The last line is for bug injection: the suite runs against other verifier
-sources. The C source is compiled into a temporary directory with
+The last two lines are for bug injection: the suite runs against other
+verifier sources (``--mutants`` builds them from the ``MUTANTS`` catalogue,
+2 at a time). The C source is compiled into a temporary directory with
 ``gcc -O2 -std=c99 -Wall -Wextra -Werror ... -lgmp``, which needs libgmp-dev.
+
+Verdicts and exit codes: ACCEPT 0, REJECT 1, MALFORMED 2, ACCEPT_ZERO_SQUARE 3
+(valid only if some a_i*a_j + 1 = 0 counts as 0^2; see verifiers/P02_VERIFIERS.md).
 """
 
 import ast
@@ -593,7 +598,8 @@ def corpus_entries():
     # ---- review finding F2: JSON string escapes, uppercase hex and object nesting.
     add("pos_all_short_escapes.json",
         r'{"elements": [1, 3], "note": "q\" b\\ s\/ \b \f \n \r \t end"}' + "\n", "positive",
-        'every short escape \\" \\\\ \\/ \\b \\f \\n \\r \\t in an ignored string', [Q(1), Q(3)], "ACCEPT")
+        'every short escape `\\"` `\\\\` `\\/` `\\b` `\\f` `\\n` `\\r` `\\t` in an ignored string',
+        [Q(1), Q(3)], "ACCEPT")
     add("pos_short_escape_keys.json",
         r'{"elements": [1, 3], "k": {"\b": 1, "\f": 2, "\n": 3, "\r": 4, "\t": 5, "\"": 6, "\\": 7, '
         r'"\/": 8, "b": 9, "f": 10, "n": 11, "r": 12, "t": 13, "u": 14, "\u005C\u005c": 15}}' + "\n",
@@ -735,7 +741,7 @@ def corpus_entries():
                              ("slash", "/", "002f")):
         bad.append((f"bad_duplicate_key_escape_{label}.json",
                     ('{"elements": [1, 3], "k": {"\\' + esc + '": 1, "\\u' + uhex + '": 2}}').encode(),
-                    f"keys \\{esc} and \\u{uhex} are the same"))
+                    f"keys `\\{esc}` and `\\u{uhex}` are the same"))
     for name, data, desc in bad:
         add(name, data, "malformed", desc, None, "MALFORMED")
     return E
@@ -760,6 +766,9 @@ def manifest_md(entries, manifest):
         "line, and the verdict must equal the column below. For well-formed files the verdict "
         "comes from the gmpy2 oracle in the test file. Each file also carries a hand-stated "
         "verdict under `--size any`, which is checked too.",
+        "",
+        "Verdicts: ACCEPT (exit 0); ACCEPT_ZERO_SQUARE (exit 3: valid only if some a_i*a_j+1 = 0 "
+        "counts as 0^2); REJECT (exit 1); MALFORMED (exit 2).",
         "",
         "| option set | flags |",
         "|---|---|",
@@ -791,9 +800,11 @@ def manifest_md(entries, manifest):
         f"{FULL_N_CONSTRUCTED} constructed Diophantine tuples, {FULL_N_NEAR} near-tuples "
         f"({FULL_N_RANDOM + FULL_N_CONSTRUCTED + FULL_N_NEAR} sets), each under the option sets "
         "`--size any`, `--size any --strict --positive` and the default; "
-        f"{FULL_N_FUZZ} byte-level JSON mutants of this corpus plus 200 constructed certificates, "
-        "under two option sets.",
+        f"{FULL_N_FUZZ} byte-level JSON mutants (40% of this corpus, 60% of 200 constructed "
+        "certificates), under two option sets.",
         "* mutation test: every element of each of the 5 known sextuples under 12 perturbations.",
+        f"* bug injection (not part of the normal run): {len(MUTANTS)} planted bugs in the two verifiers, "
+        "`python3 tests/p02/test_verifiers.py --mutants`; every one must make the quick suite fail.",
         "",
         "## Commands (from the repository root)",
         "",
@@ -801,6 +812,7 @@ def manifest_md(entries, manifest):
         "python3 tests/p02/test_verifiers.py               # full suite (plain unittest)",
         "python3 -m pytest -q tests/p02/test_verifiers.py  # the same under pytest",
         "python3 tests/p02/test_verifiers.py --regenerate  # rebuild this directory",
+        "python3 tests/p02/test_verifiers.py --mutants     # bug injection, 2 mutants at a time",
         "sha256sum tests/p02/data/*.json                   # compare with the table above",
         "```",
         "",
@@ -1619,7 +1631,7 @@ MUTANTS = [
                                     "if False:")], "the pure-Python JSON scanner is allowed"),
     ("A_failure_exit_1", "py", [("    return EXIT_MALFORMED\n\n\ndef _report_failure",
                                  "    return EXIT_REJECT\n\n\ndef _report_failure")],
-     "an output error exits 1, the REJECT code"),
+     "an output or internal error exits 1, the REJECT code"),
     ("A_short_write_dropped", "py", [("        view = view[written:]\n", "        view = view[len(view):]\n")],
      "the rest of a short write to stdout is dropped"),
     # verifier B: arithmetic and verdict logic
@@ -1650,7 +1662,7 @@ MUTANTS = [
      "\\f decodes to the letter f"),
     ("B_object_depth_unchecked", "c", [("    int ok = 0;\n    if (level > MAX_DEPTH)",
                                         "    int ok = 0;\n    if (level > MAX_DEPTH + 1000)")],
-     "the nesting limit counts arrays only"),
+     "objects do not count toward the nesting limit"),
     ("B_element_tail_unchecked", "c", [("if (i == start || i != n)", "if (i == start)")],
      "text after the denominator is ignored"),
     ("B_cr_not_blank", "c", [("&& input.b[k2] != '\\r') {", ") {")], "--stream treats a CR-only line as a certificate"),

@@ -40,7 +40,7 @@ There are three objectives, in order:
 1. Done at about 23:12 UTC: the unconditional endsearch run at n = 100 (and the confirmation at n = 102) raised the
    range backed by two independent code bases from n <= 99 to n <= 102; the confirmations at n = 103..108 (by
    2026-09-24 04:15 UTC) raised it to n <= 108.
-2. Keep the endsearch confirmation (n = 109..114) and the "IRDCS with <= 1 two-hit class" scan (n >= 72) running.
+2. The endsearch confirmation (n = 109..114) and the "IRDCS with <= 1 two-hit class" scan (n >= 72) are stopped: container restarts at about 12:12 and 18:12 UTC on 2026-09-24 killed the n = 109 confirmation and the n = 72 scan before they finished (the runs restarted at 12:14 were killed at 18:12), and they were not restarted again. The last completed results are n <= 108 and n <= 71.
 3. Hand over a verification package: a web-enabled novelty and openness check, an external DRAT re-check, and a
    human or Lean review of Theorems B6 and C.
 
@@ -140,7 +140,7 @@ applied to `research/P04_PROOF_ATTEMPT.md` in commit `4ef1deb` (Lemma 1.1 now re
   added at about 23:00–23:13 UTC). These are wall times on a shared, oversubscribed 4-CPU VM, so the figure
   overstates CPU time for loaded runs; for example, DLX n = 114 alone accounts for 4.7 hours;
 * the two-hit-class scans took 3.7 hours (sum of every `secs=` field in their logs);
-* runs still in progress account for about 1.5 hours (the t <= 1 scan at n = 72, endsearch at n = 109);
+* the killed runs (the t <= 1 scan at n = 72 and endsearch at n = 109) used several more CPU-hours without a result;
 * agent-reported proof, review and construction work was about 2.5 hours, plus about 1–3 hours that was not
   reported.
 
@@ -173,7 +173,8 @@ This covers about 6 hours of wall-clock time.
 ## Recommendation for the next agent
 1. Objective 1 (endsearch at n = 100) is done. Re-run `python3 results/P04/summarize_ledger.py` whenever a
    background run finishes.
-2. Keep the background runs alive: the endsearch confirmation and the t <= 1 scan. **Never kill running
+2. The background runs (the endsearch confirmation and the t <= 1 scan) are stopped; restart them only in an environment
+   without frequent container restarts. **Never kill running
    processes.** The DLX frontier has already stopped after n = 114.
 3. With network access, run the novelty/openness gate on P04 **before** any statement leaves the repository. Include
    the finite range, Theorems B6 and C, and the near-miss certificates.

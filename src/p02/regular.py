@@ -46,12 +46,19 @@ Dujella's regularity relation for a quintuple is
 quadratic in e, with roots e_{+-}.
 
 Induced curve.  For a triple {a,b,c} put E_abc: y^2 = (ax+1)(bx+1)(cx+1) and
-S = (0, 1).  x(T) extends {a,b,c} to a quadruple iff T lies in S + 2E(Q).  The exception
-is x in {-1/a, -1/b, -1/c}, where some factor is 0.  Proof: X = abc x gives the monic
-model Y^2 = (X+bc)(X+ac)(X+ab), and X + bc = bc(ax+1).  The 2-descent map
+S = (0, 1).  For every affine point T: ax+1, bx+1 and cx+1 are all rational squares,
+with 0 = 0^2 counted as a square, iff T lies in S + 2E(Q).  Proof: X = abc x gives the
+monic model Y^2 = (X+bc)(X+ac)(X+ab), and X + bc = bc(ax+1).  The 2-descent map
 T -> (X+bc, X+ac, X+ab) mod squares is an injective homomorphism on E(Q)/2E(Q).  It sends
 S to (bc, ac, ab) and T to (bc(ax+1), ac(bx+1), ab(cx+1)), so the two images agree iff
-ax+1, bx+1 and cx+1 are all squares.  Scaling X by D^2 does not change square classes.
+ax+1, bx+1 and cx+1 are all squares.  At the 2-torsion point x = -1/a (X = -bc) the
+first factor is 0, and the map's first component is defined as (X+ac)(X+ab) =
+a^2 bc (bx+1)(cx+1) instead; the images then agree iff bx+1 and cx+1 are squares, i.e.
+iff all three are squares with ax+1 = 0 = 0^2.  Likewise at -1/b and -1/c.  Such x give a
+zero square (a*x = -1), which the strict convention rejects.  Example: on the family
+curves of known.py, 3S is 2-torsion, lies in S + 2E, and x(3S) = -1/a.  (Tested with an
+independent descent-map implementation in tests/p02/test_known.py.)
+Scaling X by D^2 does not change square classes.
 With D the lcm of the denominators of ab, ac, bc, the model
 Y^2 = (X + D^2 bc)(X + D^2 ac)(X + D^2 ab) is integral, X = D^2 abc x, Y = D^3 abc y, and
 S = (0, D^3 abc).  This is the triage claim, re-derived here; see monic_model().

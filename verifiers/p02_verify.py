@@ -29,26 +29,29 @@ CPython's ``json`` module with its C scanner (``_json``). If that scanner is
 not in use, A refuses to run (INTERNAL_ERROR, exit 2), because the
 pure-Python fallback is less strict (it accepts ``"\\u1_23"``).
 
-A certificate is ACCEPTED iff all of the following hold:
+A certificate passes iff all of the following hold:
   * m == --size (default 7; ``--size any`` allows any m >= 2);
   * no element is 0;
   * the elements are pairwise distinct by value (``"2/4"`` equals ``"1/2"``);
   * every a_i*a_j + 1 is a rational square;
   * with ``--positive``: every element is > 0.
-a_i*a_j + 1 = 0 is literally 0 = 0^2, but whether P02 allows it is not settled
-(research/P02_FROZEN_STATEMENT.md section 2). By default such a certificate
-gets its own verdict, ACCEPT_ZERO_SQUARE, with exit code 3, a
-``WARNING ZERO_SQUARE`` line and the flag ZERO_SQUARE in the summary. So exit
-0 always means that the strict definition holds. ``--strict`` REJECTS it.
+a_i*a_j + 1 = 0 is literally 0 = 0^2, but whether P02 allows it is not
+settled (research/P02_FROZEN_STATEMENT.md section 2). A certificate that
+passes only because of such a pair gets its own verdict, ACCEPT_ZERO_SQUARE
+(exit 3), with a ``WARNING ZERO_SQUARE`` line and the flag ZERO_SQUARE in the
+summary. So exit 0 (ACCEPT) always means that the strict definition holds.
+``--strict`` REJECTS such a pair.
 
 Exit codes: 0 ACCEPT, 1 REJECT, 2 MALFORMED or no verdict (usage error,
 unreadable input, output error, out of memory, internal error; these print
 USAGE_ERROR, CANNOT_READ, OUTPUT_ERROR, OUT_OF_MEMORY or INTERNAL_ERROR on
-stderr), 3 ACCEPT_ZERO_SQUARE. The last line of each certificate's output is
-the machine-readable summary ``P02_SUMMARY {json}``. Verifier B prints the same text, apart from
-the first line (``P02_VERIFIER ...``), the "verifier" field, and the free-text
-detail of a MALFORMED verdict (the ``MALFORMED ...`` line and the "error"
-field).
+stderr, and stdout then carries no verdict), 3 ACCEPT_ZERO_SQUARE. With
+``--stream`` the exit code is the worst verdict, in the order ACCEPT <
+ACCEPT_ZERO_SQUARE < REJECT < MALFORMED. The last line of each certificate's
+output is the machine-readable summary ``P02_SUMMARY {json}``. Verifier B
+prints the same text, apart from the first line (``P02_VERIFIER ...``), the
+"verifier" field, and the free-text detail of a MALFORMED verdict (the
+``MALFORMED ...`` line and the "error" field).
 
 Commands (run from the repository root)::
 
