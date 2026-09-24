@@ -21,9 +21,13 @@ What is tested:
     both directions on the seed curves, and against an independent implementation of
     the descent map at every 2-torsion point (0 counted as a square);
   * regressions for the adversarial review of 2026-09-24 (findings F1-F10): coset
-    search over ALL torsion points (E_T(3/2), torsion Z/2 x Z/6), zero-square flag,
-    recorded saturation bound, septuple candidates from pairs of sextuples, degenerate
-    almost-septuples, DOSSIER provenance against the dossier file, strict Q() parsing;
+    search over ALL torsion points (torsion_points and coset_extensions on curves with
+    torsion Z/2 x Z/2k, k = 1..4, compared with exact enumerations; E_T(3/2) with
+    910/1083), zero-square flag, e_+ = e_- = 0 at d = -1/a on T(t), recorded saturation
+    bound, septuple candidates from pairs of sextuples, degenerate almost-septuples and
+    unknown kinds, DOSSIER provenance against the dossier file, strict Q() parsing.
+    Each of these tests was checked to fail when its bug is re-introduced (mutation run
+    of 2026-09-24, not part of this file);
   * the DERIVED_HERE sextuple family T(t): its identities at many t, the order-6 point
     S, the 3-cycle of regular extensions, and sextuples generated from stored points;
   * PARI (skipped without cypari2): the integral monic model; the coset searches behind
@@ -546,8 +550,9 @@ class TestKnown(unittest.TestCase):
                     "1e3", "３/4", "3 /4"]:
             with self.assertRaises(ValueError, msg=repr(bad)):
                 K.Q(bad)
-        with self.assertRaises(ValueError):
-            K.Q(True)
+        for bad in [True, 1.5, None, b"3/4", [3, 4]]:
+            with self.assertRaises(ValueError, msg=repr(bad)):
+                K.Q(bad)
 
     def test_verify_object_rejects_degenerate_almost_septuples(self):
         """Review F3: x == y (any spelling), x in the base, x = 0 and wrong sizes are rejected."""
@@ -570,6 +575,9 @@ class TestKnown(unittest.TestCase):
         self.assertNotEqual(K.verify_object(replace(m, sextuple_pairs=((e0, e0),))), [])
         self.assertNotEqual(K.verify_object(replace(m, extensions=m.extensions + (e0,))), [])
         self.assertNotEqual(K.verify_object(replace(m, sextuple_pairs=((e0, Fr(1, 7)),))), [])
+        # unknown kind or provenance tag: a reported problem, not an exception
+        self.assertIn("unknown kind 'septuple'", K.verify_object(replace(K.FERMAT_QUADRUPLE, kind="septuple")))
+        self.assertIn("unknown provenance tag 'PAPER'", K.verify_object(replace(K.FERMAT_QUADRUPLE, provenance="PAPER")))
 
     def test_septuple_candidates_from_sextuples(self):
         """Review F2: a compatible pair of sextuples is reported, not silently dropped.
@@ -639,6 +647,7 @@ class TestFamily(unittest.TestCase):
             self.assertTrue(all(P is not None for P in mult[:5]))  # exact order 6
             self.assertEqual(mult[2], (-1 / a, 0))              # 3S = (-1/a, 0) is 2-torsion
             self.assertTrue(E.extends_triple(-1 / a))           # ... in S + 2E: zero square a*x+1 = 0
+            self.assertEqual(R.quad_ext(a, b, c, -1 / a), [0, 0])  # review F8: then e_+ = e_- = 0
             # G(d) = ((C+3A)d - 1)^2 for arbitrary d (identity in d)
             for d in (Fr(1, 3), Fr(-7, 5), Fr(11, 2)):
                 self.assertEqual(R.sextuple_discriminant(a, b, c, d), ((C + 3 * A) * d - 1) ** 2)
