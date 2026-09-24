@@ -3,9 +3,9 @@
 **Status (2026-09-23, about 23:15 UTC): OPEN. No H = 3 cover was found, and there is no proof that none exists. P04 is NOT solved.** This is the negative-result version of the discovery package. Every result below carries a label from `prompts/00_VERIFICATION_PROTOCOL.md`. The label `SOLVED` is not used anywhere.
 
 **Abstract.** P04 asks whether some n admits an exact cover of [1,n] by congruence classes with pairwise distinct moduli m >= 2 in which every class contains at least three points of [1,n]. The case H = 2 is the ordinary IRDCS of Myerson–Poon–Simpson (2009). Five independently written exhaustive solvers found no H = 3 cover:
-* at least two independent code bases agree for **every n <= 103**;
+* at least two independent code bases agree for **every n <= 104**;
 * for every n <= 84 there are at least three, including DRAT/DRUP proofs checked by the repository's own proof checker;
-* **n = 104..114** rest on one reviewed code base (`dlx.c`).
+* **n = 105..114** rest on one reviewed code base (`dlx.c`).
 
 Four adversarial code reviews found no soundness bug. The following are proved and refereed by independent agents (not yet by human experts):
 * structural lemmas: positions, restriction, lanes, maximal extension;
@@ -15,7 +15,7 @@ Four adversarial code reviews found no soundness bug. The following are proved a
 
 Over the LP relaxation used, Farkas certificates reach no further than "some class has >= 6 hits" at every tested n. This is a float-LP computation, not a theorem, and stronger relaxations are not excluded. On the construction side:
 * there are 36 IRDCS with exactly two 2-hit classes, at 29 lengths between 53 and 107 (plus 3 with exactly three, at n = 54, 55, 56); each is accepted by both verifiers at H = 2 and rejected at H = 3;
-* an exhaustive scan (one code base) shows that **no IRDCS with at most one 2-hit class exists for any n <= 69**;
+* an exhaustive scan (one code base) shows that **no IRDCS with at most one 2-hit class exists for any n <= 70**;
 * heuristic searches (restricted to moduli >= 4) found nothing better than two 2-hit classes up to n = 200. A heuristic "not found" says nothing about existence.
 
 The data do not decide the question either way. The openness status comes from an offline dossier dated 2026-09-23; a web-enabled novelty and prior-art check is still required before any public claim.
@@ -54,8 +54,8 @@ Coverage table, produced by `results/P04/summarize_ledger.py` (per-n matrix in `
 
 | statement (for every n <= N) | all accepted UNSAT lines | UNCONDITIONAL lines only |
 |---|---|---|
-| no H = 3 cover, >= 1 code base | **N = 114** | N = 103 |
-| no H = 3 cover, >= 2 independent code bases | **N = 103** | N = 95 (n = 100 also has two) |
+| no H = 3 cover, >= 1 code base | **N = 114** | N = 104 |
+| no H = 3 cover, >= 2 independent code bases | **N = 104** | N = 95 (n = 100 also has two) |
 | no H = 3 cover, >= 3 independent code bases | N = 84 | N = 80 |
 
 Definitions:
@@ -75,8 +75,8 @@ Which solvers back which n (U = unconditional, S = symmetry/pruning):
 | 85–95 | endsearch U (count mode), dlx U (plain dancing links) | VERIFIED_FINITE_RESULT |
 | 96–99 | endsearch U; dlx S (fast mode `--engine inc --sym --probe 99 --probe-len 2 --order 2`) | VERIFIED_FINITE_RESULT |
 | 100 | endsearch U (3-part split, 287,141,017 nodes, 641.6 s wall, added about 23:12 UTC); dlx U (plain engine, re-run with the committed source) and S (fast mode) | VERIFIED_FINITE_RESULT |
-| 101–103 | endsearch U (3-part split; n = 103: 760,951,097 nodes, added about 23:32 UTC), dlx S | VERIFIED_FINITE_RESULT |
-| **104–114** | **dlx S only** (fast mode, 2–3 parts; n = 114 has 2.39e9 nodes; the DLX frontier stopped after 114) | EXPERIMENTAL_SIGNAL (exhaustive, one reviewed code base) |
+| 101–104 | endsearch U (3-part split; n = 103: 760,951,097 nodes, added about 23:32 UTC; n = 104: 1,039,303,053 nodes, added about 23:59 UTC), dlx S | VERIFIED_FINITE_RESULT |
+| **105–114** | **dlx S only** (fast mode, 2–3 parts; n = 114 has 2.39e9 nodes; the DLX frontier stopped after 114) | EXPERIMENTAL_SIGNAL (exhaustive, one reviewed code base) |
 
 **Correction to earlier wording (now resolved).** Commit `cdce1d5` said "every n <= 100 now has two independent solvers", and Referee note R8 in `research/P04_PROOF_ATTEMPT_2.md` listed n = 100 among the two-solver n. Both counted dlx's plain and fast engines as two solvers; under the code-base definition above n = 100 then had one code base. The unconditional endsearch run at n = 100 (ledger, about 23:12 UTC) closed this gap, so every n <= 102 now has two code bases.
 
@@ -87,7 +87,7 @@ Which solvers back which n (U = unconditional, S = symmetry/pruning):
   * The reviewer reproduced the logged n = 71..82 exactly.
   * In the ledger, its count-mode node counts equal dlx plain + 1 at every n = 1..95 (every n where both exist). The two programs visit the identical MRV tree, so the code is independent but the algorithm is shared.
   * The split driver was proved and tested sound.
-  * The source was later patched for review findings F1–F4 (option parsing and driver only). The review's `--quick` suite on the current source (sha `ca694f65…`, the source behind the n = 99..103 confirmations) passes: **2,829 checks, 0 failures, 0 warnings** (re-run twice this session, the second time in the fact-check).
+  * The source was later patched for review findings F1–F4 (option parsing and driver only). The review's `--quick` suite on the current source (sha `ca694f65…`, the source behind the n = 99..104 confirmations) passes: **2,829 checks, 0 failures, 0 warnings** (re-run twice this session, the second time in the fact-check).
 * **dlx.c** (`research/P04_DLX_REVIEW.md`).
   * `--sym`, `--probe` and `--part` were re-derived and found sound.
   * An independent Python replica reproduces the C fast-mode tree exactly: whole H = 3 trees for n = 1..55, 60 and 64..84, and upper trees plus random level-4 subtrees at n = 101, 104, 107, 110 and 112.
@@ -144,13 +144,13 @@ The PROVED rows are labelled **PROOF_DRAFT**. Each PROVED row except the last tw
 * All 39 were re-checked in the fact-check with both verifiers: ACCEPT at H = 2, REJECT at H = 3.
 * Label: VERIFIED_FINITE_RESULT for "these IRDCS exist". They are not P04 candidates.
 
-**No IRDCS with t <= 1 for n <= 69.**
+**No IRDCS with t <= 1 for n <= 70.**
 * **n <= 16:** H = 2 brute-force counts, plus the n = 11 cover (t = 4) and its mirror image.
 * **n = 17..52:** endsearch `-t 2 -L 3` UNSAT.
 * **n = 53:** exhaustive count of t <= 2 covers = 2, which are the stored certificate and its mirror image.
-* **n = 54..69:** endsearch `-t 1 -L 3` UNSAT, with sound reflection symmetry breaking.
+* **n = 54..70:** endsearch `-t 1 -L 3` UNSAT (n = 70: 4,186,245,682 nodes, 6,877 s, added about 23:44 UTC), with sound reflection symmetry breaking.
 * **Scope.** For n >= 17 this rests on one code base; the proof referee validated its cap logic against dlx for n = 20..36 (R8).
-* **Status of the scan.** n = 70 is running; each n costs about 1.5–1.7× the previous one (1.46–1.67 over n = 65..69).
+* **Status of the scan.** n = 71 is running; each n costs about 1.5–1.7× the previous one (1.46–1.67 over n = 65..70).
 
 **t_min(n)** (exact values):
 
@@ -166,6 +166,7 @@ Notes: the values at 40 (t <= 4 SAT) and 51, 52 (t <= 3 SAT) come from the const
 
 Only bounds are known elsewhere:
 * 59, 62–64, 67: >= 2 (the construction checker's tabu runs found t = 3 covers there; not stored);
+* 70: >= 2 (t <= 1 scan; no t = 2 certificate known at n = 70);
 * the other certified lengths 72..107: ∈ {1, 2};
 * all other n <= 114: >= 1.
 
@@ -207,7 +208,7 @@ Negative results about methods:
 * **Two verifiers:** Python and C.
 * **CP-SAT:** UNSAT for n <= 80.
 * **Dancing links (dlx.c):** plain engine n <= 95 and n = 100; fast mode n <= 114.
-* **endsearch MRV:** UNSAT for n <= 103; it also drives the scans.
+* **endsearch MRV:** UNSAT for n <= 104; it also drives the scans.
 * **SAT with DRAT/DRUP proofs:** n <= 84.
 * **Brute force:** n = 3..61 (n = 1, 2 are trivial).
 * **LP/Farkas:** Theorems B, B6, C.
@@ -248,18 +249,18 @@ Every review found **no soundness bug**.
 ## 8. Caveats
 
 1. Openness and novelty are unchecked online.
-2. n = 104..114 rest on a single code base, and so does the t <= 1 scan for n >= 17.
+2. n = 105..114 rest on a single code base, and so does the t <= 1 scan for n >= 17.
 3. Only the SAT proofs are checkable, and only by the repository's own checker. endsearch and plain dlx share the MRV algorithm.
 4. The theorems are agent-refereed only.
 5. `research/P04_THEORY.md` is missing.
 6. Provenance quirks: `git_commit` records HEAD at run time; one dlx plain n = 100 line is superseded; the n = 114 line was not provenance-checked by the review; the endsearch n = 103 run was paused for about 11 minutes (ledger NOTE, 23:13 UTC), so its recorded wall seconds will include the pause.
 7. A heuristic "not found" is weak evidence, and the heuristics were restricted to moduli >= 4.
 8. Exhaustive cost grows about ×1.3–1.5 per unit n. Heuristic extrapolations of t_min (CONJECTURE, based on three data points) would put a first cover, if one exists, near n ≈ 130–250. **The finite range excludes only covers of length <= 114. It is not an argument for or against existence.**
-9. Live runs not included: endsearch n = 104 (confirmation `run_frontier.py 101 112`) and the t <= 1 scan at n = 70.
+9. Live runs not included: endsearch n = 105 (confirmation `run_frontier.py 101 112`) and the t <= 1 scan at n = 71.
 
 ## 9. Next experiments
 
-1. **Let the endsearch confirmation continue through n = 104..114** (each n about 1.3–1.5× the previous one). The n = 100 gap is closed.
+1. **Let the endsearch confirmation continue through n = 105..114** (each n about 1.3–1.5× the previous one). The n = 100 gap is closed.
 2. **Web novelty check, off-box `drat-trim` re-check, and a human or Lean review of B6 and C.**
 3. **Continue the t <= 1 scan**, and spot-check it with a second code base.
 4. **Needle search at n = 110..200** with 10–100× the previous budget.
@@ -373,3 +374,8 @@ I made the following minimal corrections.
   includes the 11-minute pause noted in caveat 6). Two code bases now cover every n <= 103, and the single-code-base
   range is n = 104..114 (ledger 1,340 lines, sha256 `a4d63a66dc2e2ab7…`). The report text above was updated to match;
   the Fact-check and Audit logs are left as written.
+* Update at about 23:44 UTC: the t <= 1 scan at n = 70 is UNSAT (4,186,245,682 nodes, 6,877 s), so no IRDCS with at
+  most one 2-hit class exists for any n <= 70; the scan continues at n = 71.
+* Update at about 23:59 UTC: the endsearch confirmation at n = 104 is UNSAT (1,039,303,053 nodes, 1,620 s). Two
+  code bases now cover every n <= 104; the single-code-base range is n = 105..114 (ledger 1,341 lines, sha256
+  `7fcc38574833d047…`).
