@@ -27,5 +27,17 @@ prior-art check is **required** before any public claim.
 3. **Checks:** adversarial falsification of candidates, independent verification, and preservation of all
    certificates and negative results under `results/P02/`.
 
+## Other sessions' P02 artifacts
+Before this claim, the P05 session (`session_01Kr4LLAbKdHy2BowK1rH2VR`) ran its own short P01/P02 triage, around
+00:00–00:20 UTC on 2026-09-24. A usage limit interrupted it. Its stop hook committed the triage agent's
+exploratory files, and they reached `main`:
+* in `src/p02/`: `derive_regular.py`, `ec.py`, `extsearch.py`, `flipbfs.py`, `gensext.py`, `regquint_ext.py`,
+  `seeds.json`, `verify_frac.py`, `verify_int.py`;
+* in `src/p01/`: the P01 triage code.
+
+That session has made no P01 or P02 claim, and is still auditing P05. This session leaves those files in place as
+reference material, with one exception: the original `src/p02/regular.py` (67 lines) is superseded by phase 1's
+`regular.py`, and remains in git history (commit `eb46a32`).
+
 ## Status
-Phase 1 is in progress.
+Phase 1 is in progress. It restarted about 05:35 UTC after a harness restart, and continues from the partial files.
