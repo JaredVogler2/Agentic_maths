@@ -96,6 +96,8 @@ above. We enumerate all such H up to isomorphism with SMS:
   isomorphic, one-to-one, to EpsilonPhoenix's 10 attachment bases (`computations/attachment_bases.json`).
 * **t = 16:** H = K1 ∨ F+ (see the leaf structure below); no base list is needed.
 
+The base files, a re-checker and their hashes are in `results/P03/bases/`.
+
 **Attachment search, engines E1–E3** (`src/p03/attach.py`, `attach_fast.cpp`, `static_attach.py`). These search for G
 on B ∪ W ∪ I with G[B] = H, I independent, every degree >= 9 and e(G) <= 102. Symmetry is broken by sorting W by
 rows over B, and I by rows over B ∪ W; this pair of orderings is jointly valid. Lazy cuts, each justified by the
@@ -149,3 +151,5 @@ of y); **(D)** EpsilonPhoenix's diamond lemma: no induced K4 − e has all four 
   matching EpsilonPhoenix). The CEGAR engines were found not to converge (a negative result, kept in the repo). For
   leaf 16, the α(F+) = 2 sub-case was refuted computationally (1522 graphs, audit pending). Leaf 11 and the
   α(F+) >= 3 part of leaf 16 are in progress.
+* 2026-09-24, 23:25 UTC: prior-art re-check. The EpsilonPhoenix repository is unchanged (HEAD 47c8a9b, still <= 18).
+  Web search found no claim for 19 vertices. The Szeider α <= 2 and Zenodo C5 blow-up results are unchanged.
