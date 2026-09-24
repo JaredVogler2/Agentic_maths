@@ -53,6 +53,7 @@ if args.base:
     lines = [l for l in open(args.base) if l.startswith('[')]
     H = set(tuple(sorted(e)) for e in ast.literal_eval(lines[args.line].strip()))
     assert max(max(e) for e in H) < t
+    assert args.hmin <= len(H) <= args.hmax, f'base has {len(H)} edges, outside [{args.hmin},{args.hmax}]'
     for u, v in pairs(B):
         g.append([E(u, v)] if (u, v) in H else [-E(u, v)])
     partition = ['1'] * t

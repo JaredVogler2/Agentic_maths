@@ -30,7 +30,7 @@ given), and must be re-read by a web-enabled reviewer before any claim is made.
 | <= 13 | every biplanar graph is 9-colourable | Kirchweger–Scheucher–Szeider, SAT 2023 (SMS). We reproduced n = 12 with SMS v1.0.0: UNSAT in 259 s. |
 | <= 15 | immediate from (F6) and (F1): f_10(n) > 6n−12 for n = 12..15 | noted in EpsilonPhoenix §2. |
 | <= 18 | claimed, not refereed | EpsilonPhoenix/earth_moon_small_order, commit 47c8a9b, 2026-09-18. It uses counting (F1–F3), Gallai theory, an independent-triple lemma, a diamond lemma and finite classifications. Planarity enters **only** through (F1)–(F3). |
-| any n, alpha <= 2 | 9-colourable | Szeider, arXiv:2609.28102 (2026-09-23): SMS enumeration of complements, SAT refutation, Lean-checked. Known to us only from search snippets. |
+| any n, alpha <= 2 | 9-colourable | Szeider, arXiv:2609.28102 (2026-09-23), "Biplanar graphs with independence number two are 9-colorable". The abstract (confirmed by web search, 2026-09-24) states: "every biplanar graph with independence number at most 2 is 9-colorable". The method embeds a counterexample in the union of two sphere triangulations, enumerates the 3271 complements that pass a necessary filter with SMS, and refutes them by SAT. The full text was not readable here. |
 
 ## 2. Independent cross-check of the <= 18 claim (Gallai join reduction)
 Let H be a 10-critical biplanar graph on n <= 18 vertices. By (F5), H is a join. Iterating gives

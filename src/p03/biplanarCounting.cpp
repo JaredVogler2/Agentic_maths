@@ -1,8 +1,10 @@
 #include "biplanarCounting.hpp"
+#include <cstdio>
+#include <cstdlib>
 void BiplanarCountingChecker::checkProperty(const adjacency_matrix_t &matrix)
 {
     int n = (int)matrix.size();
-    if (n > 31) return;
+    if (n > 31) { fprintf(stderr, "BiplanarCountingChecker: n > 31 not supported\n"); exit(1); }
     std::vector<unsigned> adj(n, 0);
     for (int i = 0; i < n; i++)
         for (int j = 0; j < n; j++)

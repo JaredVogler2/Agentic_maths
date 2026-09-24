@@ -166,6 +166,7 @@ class Attach:
             if verbose and st['iters'] % verbose == 0:
                 print('   ', st, '%.0fs' % (time.time() - t0), flush=True)
         st['time'] = round(time.time() - t0, 1)
+        st['status'] = 'UNSAT' if st['iters'] < max_iter else 'CAP'
         return st, survivors
 
 
