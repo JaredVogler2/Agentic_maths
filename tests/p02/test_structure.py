@@ -570,6 +570,97 @@ class TestDimensions(unittest.TestCase):
         self.assertEqual(dq([(0, 2, 4, 5), (1, 3, 4, 5), (0, 1, 3, 6), (1, 2, 4, 6)]), (2, 3))   # double E4E4
 
 
+def own_identities(rel):
+    """Square-class identities of section 1.1, written independently of structure.square_identities."""
+    rel = sorted(rel)
+    pairs = lambda vs: [tuple(sorted(p)) for p in combinations(vs, 2)]  # noqa: E731
+    if len(rel) == 3:
+        return [[p] for p in pairs(rel)]
+    if len(rel) == 4:
+        a, b, c, d = rel
+        return [pairs(T) for T in combinations(rel, 3)] + [[(a, b), (c, d)], [(a, c), (b, d)], [(a, d), (b, c)]]
+    return [pairs(T) + [tuple(sorted(set(rel) - set(T)))] for T in combinations(rel, 3)]
+
+
+def own_free_classes(c):
+    required = [p for p in combinations(range(c.n), 2) if p not in set(c.missing)]
+    index = {p: i for i, p in enumerate(required)}
+    rows = []
+    for r in c.relations:
+        for idn in own_identities(r):
+            v = [0] * len(required)
+            for p in idn:
+                v[index[p]] ^= 1
+            rows.append(v)
+    rank, col = 0, 0
+    for col in range(len(required)):
+        piv = next((i for i in range(rank, len(rows)) if rows[i][col]), None)
+        if piv is None:
+            continue
+        rows[rank], rows[piv] = rows[piv], rows[rank]
+        for i in range(len(rows)):
+            if i != rank and rows[i][col]:
+                rows[i] = [x ^ y for x, y in zip(rows[i], rows[rank])]
+        rank += 1
+    return len(required) - rank
+
+
+class TestSquareClasses(unittest.TestCase):
+    """k = number of free square classes on the relation variety (section 1.1)."""
+
+    WANT = {"seed 1": 0, "seed 2": 1, "seed 3": 4, "DKP a": 0, "DKP b": 0, "DKP-5": 0, "Gibbs-6": 7,
+            "Gibbs 1999": 3, "seed 1 + x (196/45)": 1, "seed 1 + y (38269/6480)": 7, "seed 2 + x (13/105)": 1,
+            "seed 2 + y (43953/39605)": 6, "seed 3 + x (100/333)": 8, "seed 3 + y (166600/37)": 6,
+            "Gibbs-6 + {e1, e2}": 3, "DKP + {e3, e4}": 3, "DKP + {e2, e3}": 6, "DKP + {e1, e2}": 3}
+
+    def test_free_classes(self):
+        for c in ALL:
+            want = 2 if c.name.startswith("T(") else self.WANT[c.name]
+            self.assertEqual(S.free_square_classes(c), want, c.name)
+            self.assertEqual(own_free_classes(c), want, c.name)
+
+    def test_identities_hold_on_objects(self):
+        """Each identity is a product of values uv+1 that is a rational square at the object."""
+        for c in ALL:
+            for r in c.relations:
+                for idn in own_identities(r):
+                    prod = Fr(1)
+                    for i, j in idn:
+                        prod *= c.elements[i] * c.elements[j] + 1
+                    self.assertTrue(is_sq(prod), (c.name, r))
+
+    def test_twin_d_and_double_extensions(self):
+        want = {"seed 1": [("a1 a5 x", "a3", "a2"), ("a2 a5 x", "a4", "a1")],
+                "seed 2": [("a1 a2 a3", "a5", "x"), ("a2 a3 x", "a1", "a4")],
+                "seed 3": [("a1 a5 x", "a2", "a3")],
+                "DKP a": [("b1 e3 x", "b2", "b3")],
+                "DKP b": [("b1 b4 y", "e2", "b3")]}
+        for name, tw in want.items():
+            c = BY_NAME[name]
+            got = [(" ".join(c.labels[i] for i in T), c.labels[p], c.labels[m]) for T, p, m in c.twin_d_triples]
+            self.assertEqual(got, tw, name)
+            for T, p, m in c.twin_d_triples:          # re-derive: both d's are elements, d+ d- + 1 a square
+                self.assertEqual(d_pm(*(c.elements[i] for i in T)), {c.elements[p], c.elements[m]})
+                self.assertTrue(is_sq(c.elements[p] * c.elements[m] + 1))
+        g6 = BY_NAME["Gibbs-6 + {e1, e2}"]
+        self.assertEqual([(g6.lab(Q), g6.labels[p], g6.labels[m]) for Q, p, m in g6.double_extensions],
+                         [("b1,b3,e1,e2", "b4", "b2")])
+        for c in OBJS["sextuple"]:
+            if c.name.startswith("T("):
+                self.assertEqual(len(c.double_extensions), 3, c.name)       # the 3-cycle
+
+    def test_self_squaring_enumeration(self):
+        pats = S.enumerate_patterns(5)
+        min_free = {}
+        for d in pats.values():
+            min_free[d["relations"]] = min(min_free.get(d["relations"], 99), d["free"])
+        self.assertEqual(min_free, {0: 20, 1: 15, 2: 10, 3: 6, 4: 2, 5: 0})
+        ss = [p for p, d in pats.items() if d["free"] == 0]
+        self.assertEqual(len(ss), 54)
+        known = S.known_patterns(OBJS["almost_septuple"])
+        self.assertEqual(sorted(n for p in ss for n in known.get(p, [])), ["DKP a (full)", "DKP b (full)"])
+
+
 class TestPatterns(unittest.TestCase):
     def test_enumeration_counts_and_completeness(self):
         pats = S.enumerate_patterns(3)
