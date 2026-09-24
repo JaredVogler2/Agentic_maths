@@ -11,8 +11,16 @@ Modules of the foundation layer (standard library only, exact arithmetic):
     known   -- the known boundary objects (Gibbs 1999 sextuple, almost-septuples, ...)
                as exact data with provenance, plus a DKMS-type sextuple family re-derived
                here; known_sextuples() / known_almost_septuples() list everything the
-               repository knows.
+               repository knows.  Optional PARI reproductions (need cypari2):
+               coset_extensions(), reconstruct(), family_ranks().
 
-Tests: python3 tests/p02/test_known.py.  Nothing is imported here on purpose (the
-package also holds CLI scripts that are run directly).
+Commands (repository root):
+    python3 -m src.p02.regular --symbolic
+    python3 -m src.p02.known --list
+    python3 -m src.p02.known --reconstruct
+    python3 tests/p02/test_known.py -v
+
+Nothing is imported here on purpose (the package also holds CLI scripts that are run
+directly, including exploratory triage files from another session that this package
+does not use).
 """

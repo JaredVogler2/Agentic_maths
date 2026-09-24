@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tests for src/p02/regular.py and src/p02/known.py (plain unittest; no pytest needed).
 
-    python3 tests/p02/test_known.py            # full run (~2 s)
+    python3 tests/p02/test_known.py            # full run (~5 s)
     python3 tests/p02/test_known.py -v         # verbose
 
 What is tested:
@@ -10,24 +10,32 @@ What is tested:
   * every object in src/p02/known.py: every sextuple, every almost-septuple (exactly
     20 of 21 conditions, with the failing pair being (x, y)), every quadruple with
     multiple extensions, and the classical tuples.  Each is checked by this file's
-    checker, by known.verify_object and, if it exists, by verifiers/p02_verify.py (run
-    in a subprocess);
+    checker and by known.verify_object;
   * regular.py: {1,3,8} -> 120; {1,3,8,120} -> 777480/8288641 (and 0); Euler
     quintuples; seed 1's 196/45; the regular quintuples of seeds 2 and 3; the structure
     of Gibbs's sextuple; the square identities behind d_+- and e_+-; the closed forms
     for e_+ + e_- and e_+ e_-; the quintuple regularity relation and its S5 symmetry;
-    and the sympy derivations (skipped if sympy is missing);
+    and the sympy derivations, including the classification of the family's triples
+    (skipped if sympy is missing);
   * the 2-descent criterion (x extends {a,b,c} iff the point lies in S + 2E), checked in
     both directions on the seed curves;
   * the DERIVED_HERE sextuple family T(t): its identities at many t, the order-6 point
-    S, the 3-cycle of regular extensions, and sextuples generated from stored points.
-  * PARI cross-checks of the integral monic model (skipped without cypari2).
+    S, the 3-cycle of regular extensions, and sextuples generated from stored points;
+  * PARI (skipped without cypari2): the integral monic model; the coset searches behind
+    the RECONSTRUCTED_HERE extension lists (small box); the family's ellrank claims;
+  * the repository verifiers, if present: verifiers/p02_verify.py (A) in a subprocess and
+    verifiers/p02_verify.c (B), compiled into a temporary directory with
+    ``gcc -O2 -std=c99 ... -lgmp`` (B is skipped if it does not compile).  Every
+    known sextuple is ACCEPTed under --strict, every almost-septuple is REJECTed on
+    exactly the pair (6, 7), and mutated sextuples are REJECTed.
 """
 import importlib.util
 import json
 import random
+import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
 from fractions import Fraction as Fr
 from itertools import combinations, permutations
@@ -257,7 +265,26 @@ class TestRegular(unittest.TestCase):
     def test_symbolic(self):
         res = R.symbolic_checks()
         self.assertTrue(all(res.values()), res)
-        self.assertEqual(len(res), 6)
+        self.assertEqual(len(res), 8)
+
+    def test_order_of_S_on_regular_triples(self):
+        """y(3S) = (C+3A)^2 - (A^2+1) on E_abc for random regular triples (exact group law)."""
+        rng = random.Random(RNG_SEED + 3)
+        n = 0
+        while n < 60:
+            a, b = random_pair(rng)
+            c = R.pair_ext(a, b)[rng.randint(0, 1)]
+            if c in (0, a, b):
+                continue
+            E = R.InducedCurve(a, b, c)
+            A, C = a * b * c, a + b + c
+            S2 = E.mul(2, E.S)
+            S3 = E.mul(3, E.S)
+            self.assertEqual(S2[0], 1 / A)
+            self.assertEqual(S3, (4 * A + 2 * C, (C + 3 * A) ** 2 - (A * A + 1)))
+            order6 = E.mul(6, E.S) is None
+            self.assertEqual(order6, (C + 3 * A) ** 2 == A * A + 1)
+            n += 1
 
 
 class TestDescent(unittest.TestCase):
@@ -341,6 +368,12 @@ class TestKnown(unittest.TestCase):
             self.assertIn(o.provenance, K.PROVENANCES)
             for v in o.extension_provenance.values():
                 self.assertIn(v, K.PROVENANCES)
+            if o.extension_provenance:     # one tag per extension, keyed by its reduced spelling
+                self.assertEqual(set(o.extension_provenance), {K.fmt(x) for x in o.extensions}, o.name)
+            if o.sextuple_pair_provenance:
+                self.assertEqual(len(o.sextuple_pair_provenance), len(o.sextuple_pairs), o.name)
+                for v in o.sextuple_pair_provenance:
+                    self.assertIn(v, K.PROVENANCES)
             self.assertTrue(check(o.elements), o.name)
             everything = list(o.elements) + list(o.extensions)
             self.assertFalse(any(x * y == -1 for x, y in combinations(everything, 2)),
@@ -425,6 +458,7 @@ class TestFamily(unittest.TestCase):
             self.assertEqual(a * b + 1, t * t)
             self.assertEqual(c, a + b + 2 * t)
             A, B, C = a * b * c, a * b + a * c + b * c, a + b + c
+            self.assertEqual(C * C - 4 * B, 4)                  # regular triple
             self.assertEqual((C + 3 * A) ** 2, A * A + 1)
             E = R.InducedCurve(a, b, c)
             mult = [E.mul(k, E.S) for k in range(1, 7)]
@@ -449,8 +483,10 @@ class TestFamily(unittest.TestCase):
                 self.assertIsNotNone(s)
                 self.assertTrue(check(s), (t, d))
                 _, _, _, d_, e, f = s
-                # 3-cycle: the regular extensions of {a,b,c,e} are {d, f}
+                # 3-cycle: for z in {d, e, f}, the regular extensions of {a,b,c,z} are the other two
+                self.assertEqual(set(R.quad_ext(a, b, c, d_)), {e, f})
                 self.assertEqual(set(R.quad_ext(a, b, c, e)), {d_, f})
+                self.assertEqual(set(R.quad_ext(a, b, c, f)), {d_, e})
                 # e = x(T_d + S') with S' = 2S of order 3 (for one sign of T_d)
                 S3 = E.mul(2, E.S)
                 self.assertIsNone(E.mul(3, S3))
@@ -471,31 +507,126 @@ class TestFamily(unittest.TestCase):
 
 
 # ----------------------------------------------------------------------------
-# optional: the repository verifier (written concurrently by another agent)
+# optional: PARI reproductions (skipped without cypari2)
 # ----------------------------------------------------------------------------
+@unittest.skipUnless(importlib.util.find_spec("cypari2"), "cypari2 missing")
+class TestPariReproductions(unittest.TestCase):
+    def test_coset_extensions_small_box(self):
+        """Box |m_i| <= 2 already finds exactly the stored extensions (the CLI uses 4 and 5)."""
+        pari = K.new_pari()
+        for o in K.MULTI_EXTENSIONS:
+            res = K.coset_extensions(o.elements, 2, pari=pari)
+            self.assertEqual(set(res["extensions"]), set(o.extensions), o.name)
+            self.assertEqual(res["rank_bounds"][0], res["rank_bounds"][1])
+            self.assertEqual(res["torsion"], [2, 2])
+            for x in res["extensions"]:
+                self.assertTrue(check(list(o.elements) + [x]))
+        self.assertEqual(K.coset_extensions(K.GIBBS_2016_QUADRUPLE_SIX.elements, 1, pari=pari)["rank_bounds"], (5, 5))
+        self.assertEqual(K.coset_extensions(K.DKP_2018_QUADRUPLE.elements, 1, pari=pari)["rank_bounds"], (4, 4))
+
+    def test_coset_extensions_seed_quintuple(self):
+        """Seed 1 through its first three elements: the box recovers both sextuple extensions."""
+        res = K.coset_extensions(SEED1, 1, pari=K.new_pari())
+        for x in SEED1_X:
+            self.assertIn(x, res["extensions"])
+        for x in res["extensions"]:
+            self.assertTrue(check(SEED1 + [x]))
+
+    def test_family_ranks(self):
+        ranks = K.family_ranks()
+        for t, (lo, hi, tors) in ranks.items():
+            self.assertEqual(tors, [6, 2], t)
+            self.assertEqual((lo, hi), (1, 1) if t in K.FAMILY_GENERATORS else (0, 0), t)
+        self.assertEqual(len(ranks), len(K.FAMILY_GENERATORS) + len(K.FAMILY_RANK0_EXAMPLES))
+
+
+# ----------------------------------------------------------------------------
+# optional: the repository verifiers (written by another agent), via subprocess
+# ----------------------------------------------------------------------------
+C_VERIFIER = REPO / "verifiers" / "p02_verify.c"
+
+
+def _compile_c_verifier(tmpdir):
+    """gcc -O2 -std=c99 -o TMP/p02_verify verifiers/p02_verify.c -lgmp; None if that fails."""
+    if not C_VERIFIER.exists() or shutil.which("gcc") is None:
+        return None
+    out = Path(tmpdir) / "p02_verify"
+    proc = subprocess.run(["gcc", "-O2", "-std=c99", "-o", str(out), str(C_VERIFIER), "-lgmp"],
+                          capture_output=True)
+    return out if proc.returncode == 0 else None
+
+
 @unittest.skipUnless(VERIFIER.exists(), "verifiers/p02_verify.py not present")
-class TestRepositoryVerifier(unittest.TestCase):
-    def run_stream(self, tuples, size, extra=()):
-        lines = "\n".join(json.dumps({"elements": [K.fmt(x) for x in t]}) for t in tuples) + "\n"
-        proc = subprocess.run([sys.executable, str(VERIFIER), "--stream", "--quiet", "--size", str(size),
-                               *extra, "-"], input=lines.encode(), capture_output=True, cwd=str(REPO),
-                              timeout=300)
+class TestRepositoryVerifiers(unittest.TestCase):
+    """Every known object through verifier A (Python) and, if it compiles, verifier B (C+GMP).
+
+    Only the documented interface is used: ``--stream --quiet --size N [--strict] -`` and
+    the per-certificate ``P02_SUMMARY {json}`` lines (fields verdict, nonsquare_list,
+    zero_square_pairs).
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.mkdtemp(prefix="p02_test_known_")
+        cls.commands = {"A": [sys.executable, str(VERIFIER)]}
+        c_bin = _compile_c_verifier(cls.tmp)
+        if c_bin is not None:
+            cls.commands["B"] = [str(c_bin)]
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    def summaries(self, name, tuples, size, extra=()):
+        lines = "".join(json.dumps({"elements": [K.fmt(x) for x in t]}) + "\n" for t in tuples)
+        proc = subprocess.run(self.commands[name] + ["--stream", "--quiet", "--size", str(size), *extra, "-"],
+                              input=lines.encode(), capture_output=True, cwd=str(REPO), timeout=600)
         out = proc.stdout.decode()
-        summ = [ln for ln in out.splitlines() if ln.startswith("P02_STREAM_SUMMARY ")]
-        self.assertEqual(len(summ), 1, out[-2000:] + proc.stderr.decode())
-        return proc.returncode, json.loads(summ[0].split(" ", 1)[1])
+        summ = [json.loads(ln.split(" ", 1)[1]) for ln in out.splitlines() if ln.startswith("P02_SUMMARY ")]
+        self.assertEqual(len(summ), len(tuples), name + ": " + out[-2000:] + proc.stderr.decode())
+        return proc.returncode, summ
 
-    def test_sextuples_accepted(self):
+    def test_both_verifiers_available(self):
+        if "B" not in self.commands:
+            self.skipTest("C verifier did not compile (gcc or libgmp-dev missing)")
+        self.assertEqual(sorted(self.commands), ["A", "B"])
+
+    def test_sextuples_accepted_strict(self):
         sx = [s.elements for s in K.known_sextuples()]
-        code, summ = self.run_stream(sx, 6, ("--strict",))
-        self.assertEqual(code, 0)
-        self.assertEqual(summ["accept"], len(sx))
+        for name in self.commands:
+            code, summ = self.summaries(name, sx, 6, ("--strict",))
+            self.assertEqual(code, 0, name)
+            for s in summ:
+                self.assertEqual((s["verdict"], s["zero_square_pairs"]), ("ACCEPT", 0), name)
 
-    def test_almost_septuples_rejected(self):
+    def test_smaller_objects_accepted_strict(self):
+        objs = [o.elements for o in K.CLASSICAL]
+        objs += [o.elements + (x,) for o in K.ALMOST_SEPTUPLES + K.MULTI_EXTENSIONS for x in o.extensions]
+        objs += [o.elements for o in K.ALMOST_SEPTUPLES + K.MULTI_EXTENSIONS]
+        for name in self.commands:
+            code, summ = self.summaries(name, objs, "any", ("--strict",))
+            self.assertEqual(code, 0, name)
+            self.assertTrue(all(s["verdict"] == "ACCEPT" for s in summ), name)
+
+    def test_almost_septuples_rejected_on_one_pair(self):
         ass = [a.seven() for a in K.known_almost_septuples()]
-        code, summ = self.run_stream(ass, 7)
-        self.assertEqual(code, 1)
-        self.assertEqual(summ["reject"], len(ass))
+        for name in self.commands:
+            code, summ = self.summaries(name, ass, 7)
+            self.assertEqual(code, 1, name)
+            for s in summ:
+                self.assertEqual(s["verdict"], "REJECT", name)
+                self.assertEqual(s["nonsquare_list"], [[6, 7]], name)   # 1-based: exactly (x, y)
+
+    def test_mutated_sextuples_rejected(self):
+        muts = []
+        for s in K.known_sextuples():
+            e = list(s.elements)
+            e[5] = e[5] + Fr(1, 10 ** 6)
+            muts.append(e)
+        for name in self.commands:
+            code, summ = self.summaries(name, muts, 6)
+            self.assertEqual(code, 1, name)
+            self.assertTrue(all(s["verdict"] == "REJECT" for s in summ), name)
 
 
 if __name__ == "__main__":

@@ -56,9 +56,16 @@ With D the lcm of the denominators of ab, ac, bc, the model
 Y^2 = (X + D^2 bc)(X + D^2 ac)(X + D^2 ab) is integral, X = D^2 abc x, Y = D^3 abc y, and
 S = (0, D^3 abc).  This is the triage claim, re-derived here; see monic_model().
 
+Order of S on a regular triple's curve (symbolic_checks, "family_order6_equivalence").
+If c = a + b + 2r then C^2 - 4B = 4, x(2S) = 1/A, x(3S) = 4A + 2C and
+y(3S) = (C + 3A)^2 - (A^2 + 1).  So S has exact order 6 (3S is 2-torsion) iff
+(C + 3A)^2 = A^2 + 1, which is also the condition for G(d) to be a perfect square in d
+(see known.py).  All such regular triples are T(t) of known.py as sets, apart from
+finitely many degenerate points ("family_classification").
+
 Usage:
     python3 -m src.p02.regular             # print the reproduction table
-    python3 -m src.p02.regular --symbolic  # also run the sympy derivations (~1 s)
+    python3 -m src.p02.regular --symbolic  # also run the 8 sympy derivations (~2 s)
 """
 from __future__ import annotations
 
@@ -411,7 +418,57 @@ def symbolic_checks() -> dict:
     Gd = (A_ * x) ** 2 + (fa ** 2 + fb ** 2 + fc ** 2 + x ** 2) \
         - 2 * (B_ + C_ * x) - 6 * A_ * x - 3
     fam.append(sp.simplify(Gd - ((C_ + 3 * A_) * x - 1) ** 2) == 0)
+    fam.append(all(sp.simplify(e.subs(t, -t) + e) == 0 for e in (fa, fb, fc)))  # T(-t) = -T(t)
     out["family_identities"] = all(fam)
+
+    # Classification: on the regular triples {a, (r^2-1)/a, a + b + 2r}, the numerator of
+    # (C+3A)^2 - (A^2+1) is the product of three irreducible factors.  Each factor is a
+    # rational curve parametrized by t with a rational inverse psi.  So every such triple
+    # is T(t) as a set, up to finitely many degenerate points.
+    b2 = (r ** 2 - 1) / a
+    c2 = a + b2 + 2 * r
+    A2, B2, C2 = a * b2 * c2, a * b2 + a * c2 + b2 * c2, a + b2 + c2
+    num, den = sp.fraction(sp.together(sp.expand((C2 + 3 * A2) ** 2 - (A2 ** 2 + 1))))
+    comps = [2 * a * r + 2 * r ** 2 - 1,
+             (2 * r ** 2 - 1) * a + 2 * r ** 3 - 2 * r,
+             2 * r * a ** 2 + (4 * r ** 2 - 1) * a + 2 * r ** 3 - 2 * r]
+    cls = [sp.expand(den - a ** 2) == 0,
+           sp.expand(num - comps[0] * comps[1] * comps[2]) == 0]
+    for f in comps:
+        fl = sp.factor_list(f)[1]
+        cls.append(len(fl) == 1 and fl[0][1] == 1)  # irreducible over Q
+    params = [(fa, t), (fb, t), (fb, t / (1 - 2 * t ** 2))]  # phi(t) = (a, r) on each factor
+    inverses = [r, r, -(a + r)]                              # psi(a, r) = t
+    for f, (pa, pr), psi in zip(comps, params, inverses):
+        cls.append(sp.simplify(f.subs({a: pa, r: pr})) == 0)            # phi(t) lies on f
+        cls.append(sp.simplify(psi.subs({a: pa, r: pr}) - t) == 0)     # psi(phi(t)) = t
+        for e in (pa.subs(t, psi) - a, pr.subs(t, psi) - r):            # phi(psi) = id on f
+            cls.append(sp.rem(sp.expand(sp.fraction(sp.together(e))[0]), f, a) == 0)
+        trip = [pa, (pr ** 2 - 1) / pa, pa + (pr ** 2 - 1) / pa + 2 * pr]
+        for sym_fn in (lambda u, v, w: u + v + w, lambda u, v, w: u * v + u * w + v * w,
+                       lambda u, v, w: u * v * w):                      # same set as T(t)
+            cls.append(sp.simplify(sym_fn(*trip) - sym_fn(fa, fb, fc)) == 0)
+    out["family_classification"] = all(cls)
+
+    # On a regular triple's curve, y(3S) = (C+3A)^2 - (A^2+1): so the double-root condition
+    # holds iff 3S is 2-torsion, i.e. iff S = (0, 1) has exact order 6 (S is not 2-torsion
+    # because y(S) = 1, and 2S, 3S are affine because x(S) = 0 != x(2S) = 1/A).
+    def _add(P, Q_):
+        (x1, y1), (x2, y2) = P, Q_
+        if sp.simplify(x1 - x2) == 0:
+            lam = (3 * A2 * x1 ** 2 + 2 * B2 * x1 + C2) / (2 * y1)
+        else:
+            lam = (y2 - y1) / (x2 - x1)
+        x3 = (lam ** 2 - B2) / A2 - x1 - x2
+        return (sp.simplify(x3), sp.simplify(-(y1 + lam * (x3 - x1))))
+
+    S1 = (sp.Integer(0), sp.Integer(1))
+    S2 = _add(S1, S1)
+    S3 = _add(S2, S1)
+    out["family_order6_equivalence"] = bool(
+        sp.simplify(S2[0] - 1 / A2) == 0
+        and sp.simplify(S3[0] - (4 * A2 + 2 * C2)) == 0
+        and sp.simplify(S3[1] - ((C2 + 3 * A2) ** 2 - (A2 ** 2 + 1))) == 0)
     return out
 
 
