@@ -11,8 +11,10 @@ Modules of the foundation layer (standard library only, exact arithmetic):
     known   -- the known boundary objects (Gibbs 1999 sextuple, almost-septuples, ...)
                as exact data with provenance, plus a DKMS-type sextuple family re-derived
                here; known_sextuples() / known_almost_septuples() list everything the
-               repository knows.  Optional PARI reproductions (need cypari2):
-               coset_extensions(), reconstruct(), family_ranks().
+               repository knows, and septuples_from_sextuples() reports any pair of
+               known sextuples that would form a septuple.  Optional PARI reproductions
+               (need cypari2): coset_extensions() (over every torsion point, with a
+               zero-square flag), reconstruct(), family_ranks().
 
 Commands (repository root):
     python3 -m src.p02.regular --symbolic
