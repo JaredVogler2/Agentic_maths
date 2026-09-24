@@ -1,0 +1,13 @@
+[package]
+name = "p05_verify_rs"
+version = "0.1.0"
+edition = "2021"
+description = "Independent (third-author) exact verifier for P05 congruence-cover certificates"
+publish = false
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+debug = false
+overflow-checks = true
