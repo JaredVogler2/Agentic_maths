@@ -312,7 +312,7 @@
    "sha256": "4eb289cae4dd81bb190f7981092edc40ba0b46512d0623ffc16009f4ae9ac09c",
    "bytes": 31,
    "kind": "positive",
-   "description": "1*(-1)+1 = 0 = 0^2: ACCEPT with ZERO_SQUARE flag by default, REJECT under --strict",
+   "description": "1*(-1)+1 = 0 = 0^2: ACCEPT_ZERO_SQUARE (exit 3) by default, REJECT under --strict",
    "elements": [
     "1",
     "-1",
@@ -320,11 +320,11 @@
    ],
    "expected": {
     "default": "REJECT",
-    "any": "ACCEPT",
+    "any": "ACCEPT_ZERO_SQUARE",
     "any_strict": "REJECT",
     "any_positive": "REJECT"
    },
-   "expect_any_by_hand": "ACCEPT",
+   "expect_any_by_hand": "ACCEPT_ZERO_SQUARE",
    "check_any_by_hand": {
     "flags": [
      "ZERO_SQUARE"
@@ -334,7 +334,8 @@
       1,
       2
      ]
-    ]
+    ],
+    "exit": 3
    }
   },
   "pos_zero_square_2.json": {
@@ -349,11 +350,11 @@
    ],
    "expected": {
     "default": "REJECT",
-    "any": "ACCEPT",
+    "any": "ACCEPT_ZERO_SQUARE",
     "any_strict": "REJECT",
     "any_positive": "REJECT"
    },
-   "expect_any_by_hand": "ACCEPT",
+   "expect_any_by_hand": "ACCEPT_ZERO_SQUARE",
    "check_any_by_hand": {
     "zero_square_list": [
      [
@@ -1009,6 +1010,228 @@
     "any_positive": "REJECT"
    },
    "expect_any_by_hand": "REJECT",
+   "check_any_by_hand": {}
+  },
+  "pos_nested_elements_after.json": {
+   "sha256": "70cdfef71017b1ef2fe1230652c90146ec2823c8fcf9bc863b135aa17d286555",
+   "bytes": 48,
+   "kind": "positive",
+   "description": "nested \"elements\" [1, 2] after the top-level key is ignored",
+   "elements": [
+    "1",
+    "3"
+   ],
+   "expected": {
+    "default": "REJECT",
+    "any": "ACCEPT",
+    "any_strict": "ACCEPT",
+    "any_positive": "ACCEPT"
+   },
+   "expect_any_by_hand": "ACCEPT",
+   "check_any_by_hand": {
+    "m": 2
+   }
+  },
+  "pos_nested_elements_before.json": {
+   "sha256": "a2bae731bdc05801538df174ad5aa23569c8f93e263362e4da3d1ba71c0243f0",
+   "bytes": 51,
+   "kind": "positive",
+   "description": "nested \"elements\" [5, 7, 9] before the top-level key is ignored",
+   "elements": [
+    "1",
+    "3"
+   ],
+   "expected": {
+    "default": "REJECT",
+    "any": "ACCEPT",
+    "any_strict": "ACCEPT",
+    "any_positive": "ACCEPT"
+   },
+   "expect_any_by_hand": "ACCEPT",
+   "check_any_by_hand": {
+    "m": 2
+   }
+  },
+  "pos_nested_elements_in_array.json": {
+   "sha256": "5a47a95dd118a1fa422d608e35377564f2e376eb149b887b402e7c05cd142402",
+   "bytes": 89,
+   "kind": "positive",
+   "description": "nested \"elements\" keys in an array of objects are ignored",
+   "elements": [
+    "1",
+    "3"
+   ],
+   "expected": {
+    "default": "REJECT",
+    "any": "ACCEPT",
+    "any_strict": "ACCEPT",
+    "any_positive": "ACCEPT"
+   },
+   "expect_any_by_hand": "ACCEPT",
+   "check_any_by_hand": {
+    "m": 2
+   }
+  },
+  "pos_nested_elements_wrong_types.json": {
+   "sha256": "bfe04b9100f80c1be948e452d2727292af6bac0c77366434f63eed9635d7e079",
+   "bytes": 155,
+   "kind": "positive",
+   "description": "nested \"elements\" values of the wrong type (string, float, bad items, escaped key) are ignored",
+   "elements": [
+    "1",
+    "3"
+   ],
+   "expected": {
+    "default": "REJECT",
+    "any": "ACCEPT",
+    "any_strict": "ACCEPT",
+    "any_positive": "ACCEPT"
+   },
+   "expect_any_by_hand": "ACCEPT",
+   "check_any_by_hand": {
+    "m": 2
+   }
+  },
+  "neg_nested_valid_under_invalid_top.json": {
+   "sha256": "dc9fdd8235cc42a12c56847b8295917f2106e2d7ead7c665cf21567d93dabeb5",
+   "bytes": 48,
+   "kind": "negative",
+   "description": "top-level {1, 2} fails (1*2+1 = 3); the valid nested {1, 3} does not count",
+   "elements": [
+    "1",
+    "2"
+   ],
+   "expected": {
+    "default": "REJECT",
+    "any": "REJECT",
+    "any_strict": "REJECT",
+    "any_positive": "REJECT"
+   },
+   "expect_any_by_hand": "REJECT",
+   "check_any_by_hand": {
+    "m": 2,
+    "nonsquare_list": [
+     [
+      1,
+      2
+     ]
+    ]
+   }
+  },
+  "neg_nested_valid_before_invalid_top.json": {
+   "sha256": "46513e0b1cb8fa0b3e4ca8cf48e641701821c146e6af8ae50153ce158a0f715e",
+   "bytes": 85,
+   "kind": "negative",
+   "description": "top-level {1, 2} fails; valid nested tuples before and after it do not count",
+   "elements": [
+    "1",
+    "2"
+   ],
+   "expected": {
+    "default": "REJECT",
+    "any": "REJECT",
+    "any_strict": "REJECT",
+    "any_positive": "REJECT"
+   },
+   "expect_any_by_hand": "REJECT",
+   "check_any_by_hand": {
+    "m": 2,
+    "nonsquare_list": [
+     [
+      1,
+      2
+     ]
+    ]
+   }
+  },
+  "pos_all_short_escapes.json": {
+   "sha256": "e67a2927d83851279b4cd5d15844634ab2a181c4ff8ca589057af9ced4b73ccb",
+   "bytes": 63,
+   "kind": "positive",
+   "description": "every short escape \\\" \\\\ \\/ \\b \\f \\n \\r \\t in an ignored string",
+   "elements": [
+    "1",
+    "3"
+   ],
+   "expected": {
+    "default": "REJECT",
+    "any": "ACCEPT",
+    "any_strict": "ACCEPT",
+    "any_positive": "ACCEPT"
+   },
+   "expect_any_by_hand": "ACCEPT",
+   "check_any_by_hand": {}
+  },
+  "pos_short_escape_keys.json": {
+   "sha256": "cb5df621a14a3bf81db1db0f07342fc4c845c18aa97aa2f5e4dcfb4bf70a55fb",
+   "bytes": 173,
+   "kind": "positive",
+   "description": "keys that are distinct only if every short escape is decoded to its own character",
+   "elements": [
+    "1",
+    "3"
+   ],
+   "expected": {
+    "default": "REJECT",
+    "any": "ACCEPT",
+    "any_strict": "ACCEPT",
+    "any_positive": "ACCEPT"
+   },
+   "expect_any_by_hand": "ACCEPT",
+   "check_any_by_hand": {}
+  },
+  "pos_uppercase_hex_escapes.json": {
+   "sha256": "59a7c9264a095757822c3d8ca7a7777b79abc9c3fa544b5291df54edf223838f",
+   "bytes": 95,
+   "kind": "positive",
+   "description": "uppercase \\u hex: '/' written as \\u002F in an element; A-F in an ignored string",
+   "elements": [
+    "1",
+    "3"
+   ],
+   "expected": {
+    "default": "REJECT",
+    "any": "ACCEPT",
+    "any_strict": "ACCEPT",
+    "any_positive": "ACCEPT"
+   },
+   "expect_any_by_hand": "ACCEPT",
+   "check_any_by_hand": {}
+  },
+  "pos_object_nesting_128.json": {
+   "sha256": "1b3261d00263f6d6ff366a6f2533d8c340443f719d32db14a4df47c09d8e4247",
+   "bytes": 918,
+   "kind": "positive",
+   "description": "object-only nesting depth exactly 128 (the limit)",
+   "elements": [
+    "1",
+    "3"
+   ],
+   "expected": {
+    "default": "REJECT",
+    "any": "ACCEPT",
+    "any_strict": "ACCEPT",
+    "any_positive": "ACCEPT"
+   },
+   "expect_any_by_hand": "ACCEPT",
+   "check_any_by_hand": {}
+  },
+  "pos_mixed_nesting_128.json": {
+   "sha256": "5a4857d9a235cf4156c23232319f8803462106e4e5cee0d18ef66b5f712f399b",
+   "bytes": 598,
+   "kind": "positive",
+   "description": "alternating array/object nesting depth exactly 128",
+   "elements": [
+    "1",
+    "3"
+   ],
+   "expected": {
+    "default": "REJECT",
+    "any": "ACCEPT",
+    "any_strict": "ACCEPT",
+    "any_positive": "ACCEPT"
+   },
+   "expect_any_by_hand": "ACCEPT",
    "check_any_by_hand": {}
   },
   "bad_empty.json": {
@@ -2216,6 +2439,381 @@
    "bytes": 10030,
    "kind": "malformed",
    "description": "nesting depth 5001 (beyond Python's recursion limit)",
+   "elements": null,
+   "expected": {
+    "default": "MALFORMED",
+    "any": "MALFORMED",
+    "any_strict": "MALFORMED",
+    "any_positive": "MALFORMED"
+   },
+   "expect_any_by_hand": "MALFORMED",
+   "check_any_by_hand": {}
+  },
+  "bad_nested_elements_only.json": {
+   "sha256": "7627230ebbdad57a127e967b65a7f2228b2d43a4a55859dc9b0ab3bcfe4fbe7a",
+   "bytes": 27,
+   "kind": "malformed",
+   "description": "only a nested \"elements\" key",
+   "elements": null,
+   "expected": {
+    "default": "MALFORMED",
+    "any": "MALFORMED",
+    "any_strict": "MALFORMED",
+    "any_positive": "MALFORMED"
+   },
+   "expect_any_by_hand": "MALFORMED",
+   "check_any_by_hand": {}
+  },
+  "bad_nested_elements_in_array_only.json": {
+   "sha256": "8d9b10b755a0e6434e554ac7cc308b8078d330bf83125f175cd754ab2bb8f0bb",
+   "bytes": 29,
+   "kind": "malformed",
+   "description": "only an \"elements\" key in an array of objects",
+   "elements": null,
+   "expected": {
+    "default": "MALFORMED",
+    "any": "MALFORMED",
+    "any_strict": "MALFORMED",
+    "any_positive": "MALFORMED"
+   },
+   "expect_any_by_hand": "MALFORMED",
+   "check_any_by_hand": {}
+  },
+  "bad_nested_valid_under_string_top.json": {
+   "sha256": "e86f7e5d1ae3db5ce017ec24219905f4f3e085ee2047018319e21a7654874789",
+   "bytes": 46,
+   "kind": "malformed",
+   "description": "top-level \"elements\" is a string; a valid nested one does not help",
+   "elements": null,
+   "expected": {
+    "default": "MALFORMED",
+    "any": "MALFORMED",
+    "any_strict": "MALFORMED",
+    "any_positive": "MALFORMED"
+   },
+   "expect_any_by_hand": "MALFORMED",
+   "check_any_by_hand": {}
+  },
+  "bad_nested_valid_under_float_top.json": {
+   "sha256": "639743365a94b6adab4422658f4b3e2c33a65f4a3beaa6da32fd4aa34f5cef10",
+   "bytes": 49,
+   "kind": "malformed",
+   "description": "top-level element 1.5; a valid nested list does not help",
+   "elements": null,
+   "expected": {
+    "default": "MALFORMED",
+    "any": "MALFORMED",
+    "any_strict": "MALFORMED",
+    "any_positive": "MALFORMED"
+   },
+   "expect_any_by_hand": "MALFORMED",
+   "check_any_by_hand": {}
+  },
+  "bad_nested_valid_under_short_top.json": {
+   "sha256": "6059ae6f2d69faef0ad362607ff0bb6621420865762ce502e162bd85a11a5bec",
+   "bytes": 44,
+   "kind": "malformed",
+   "description": "top-level list has one element; a valid nested list does not help",
+   "elements": null,
+   "expected": {
+    "default": "MALFORMED",
+    "any": "MALFORMED",
+    "any_strict": "MALFORMED",
+    "any_positive": "MALFORMED"
+   },
+   "expect_any_by_hand": "MALFORMED",
+   "check_any_by_hand": {}
+  },
+  "bad_nested_elements_duplicate.json": {
+   "sha256": "0fa34ed1caadc2af2cd4c35e6aee9135271f7366f0738693381aed9406b9730e",
+   "bytes": 67,
+   "kind": "malformed",
+   "description": "duplicate \"elements\" key inside a nested object",
+   "elements": null,
+   "expected": {
+    "default": "MALFORMED",
+    "any": "MALFORMED",
+    "any_strict": "MALFORMED",
+    "any_positive": "MALFORMED"
+   },
+   "expect_any_by_hand": "MALFORMED",
+   "check_any_by_hand": {}
+  },
+  "bad_duplicate_key_raw_vs_escaped_slash.json": {
+   "sha256": "8ab0fd7545be52d88121ce07eb8d89f75522ef2d5268c1c18c0776dee7311550",
+   "bytes": 44,
+   "kind": "malformed",
+   "description": "\"/\" and \"\\/\" are the same key",
+   "elements": null,
+   "expected": {
+    "default": "MALFORMED",
+    "any": "MALFORMED",
+    "any_strict": "MALFORMED",
+    "any_positive": "MALFORMED"
+   },
+   "expect_any_by_hand": "MALFORMED",
+   "check_any_by_hand": {}
+  },
+  "bad_duplicate_key_hex_case.json": {
+   "sha256": "264d866c0d8cdc53b54008f53a8babb0f42c06e116cbc822883f1e87f1b0623a",
+   "bytes": 53,
+   "kind": "malformed",
+   "description": "the same key written with upper- and lowercase \\u hex",
+   "elements": null,
+   "expected": {
+    "default": "MALFORMED",
+    "any": "MALFORMED",
+    "any_strict": "MALFORMED",
+    "any_positive": "MALFORMED"
+   },
+   "expect_any_by_hand": "MALFORMED",
+   "check_any_by_hand": {}
+  },
+  "bad_object_nesting_129.json": {
+   "sha256": "f7dfb35cd9b51b0e0812d078fa1fced55a2461f27c8b87dee8d96ccf1ecce7f1",
+   "bytes": 924,
+   "kind": "malformed",
+   "description": "object-only nesting depth 129",
+   "elements": null,
+   "expected": {
+    "default": "MALFORMED",
+    "any": "MALFORMED",
+    "any_strict": "MALFORMED",
+    "any_positive": "MALFORMED"
+   },
+   "expect_any_by_hand": "MALFORMED",
+   "check_any_by_hand": {}
+  },
+  "bad_mixed_nesting_129.json": {
+   "sha256": "d6c6df454aa22c29c8b6ff85558dde8edabf5127dea0e10e1486fb218c7cac50",
+   "bytes": 604,
+   "kind": "malformed",
+   "description": "alternating array/object nesting depth 129",
+   "elements": null,
+   "expected": {
+    "default": "MALFORMED",
+    "any": "MALFORMED",
+    "any_strict": "MALFORMED",
+    "any_positive": "MALFORMED"
+   },
+   "expect_any_by_hand": "MALFORMED",
+   "check_any_by_hand": {}
+  },
+  "bad_object_nesting_deep.json": {
+   "sha256": "71fd0678f8145831ed2a9d279225716b54a3baff67010618892b4053b237af26",
+   "bytes": 35028,
+   "kind": "malformed",
+   "description": "object-only nesting depth 5001",
+   "elements": null,
+   "expected": {
+    "default": "MALFORMED",
+    "any": "MALFORMED",
+    "any_strict": "MALFORMED",
+    "any_positive": "MALFORMED"
+   },
+   "expect_any_by_hand": "MALFORMED",
+   "check_any_by_hand": {}
+  },
+  "bad_escaped_newline_element.json": {
+   "sha256": "ed2082caf31b46b2dccdd5cdf6e04eb0b6f6a146447dbef8198bd8d200ad1bf1",
+   "bytes": 24,
+   "kind": "malformed",
+   "description": "escaped newline after the digits",
+   "elements": null,
+   "expected": {
+    "default": "MALFORMED",
+    "any": "MALFORMED",
+    "any_strict": "MALFORMED",
+    "any_positive": "MALFORMED"
+   },
+   "expect_any_by_hand": "MALFORMED",
+   "check_any_by_hand": {}
+  },
+  "bad_escaped_newline_denominator.json": {
+   "sha256": "d075b46337c2075ad8807fef120192b034a3ad3f2a6d58e8b608ab9df62501bc",
+   "bytes": 26,
+   "kind": "malformed",
+   "description": "escaped newline after the denominator",
+   "elements": null,
+   "expected": {
+    "default": "MALFORMED",
+    "any": "MALFORMED",
+    "any_strict": "MALFORMED",
+    "any_positive": "MALFORMED"
+   },
+   "expect_any_by_hand": "MALFORMED",
+   "check_any_by_hand": {}
+  },
+  "bad_escaped_tab_element.json": {
+   "sha256": "c2edc08b8f829eceadfd684562f6bd22b0126af74dc0424278948f7d0bbe5ddf",
+   "bytes": 24,
+   "kind": "malformed",
+   "description": "escaped tab before the digits",
+   "elements": null,
+   "expected": {
+    "default": "MALFORMED",
+    "any": "MALFORMED",
+    "any_strict": "MALFORMED",
+    "any_positive": "MALFORMED"
+   },
+   "expect_any_by_hand": "MALFORMED",
+   "check_any_by_hand": {}
+  },
+  "bad_escaped_cr_element.json": {
+   "sha256": "af13dcf7540342be5daf8800e1d2fd05a1bcb37464494f0f61915b772f9d8388",
+   "bytes": 24,
+   "kind": "malformed",
+   "description": "escaped carriage return",
+   "elements": null,
+   "expected": {
+    "default": "MALFORMED",
+    "any": "MALFORMED",
+    "any_strict": "MALFORMED",
+    "any_positive": "MALFORMED"
+   },
+   "expect_any_by_hand": "MALFORMED",
+   "check_any_by_hand": {}
+  },
+  "bad_escaped_formfeed_element.json": {
+   "sha256": "7a5def51cef05a97fba673c0f348c3fc2403f1e192d865ba0f8770cc05295ee8",
+   "bytes": 26,
+   "kind": "malformed",
+   "description": "escaped form feed",
+   "elements": null,
+   "expected": {
+    "default": "MALFORMED",
+    "any": "MALFORMED",
+    "any_strict": "MALFORMED",
+    "any_positive": "MALFORMED"
+   },
+   "expect_any_by_hand": "MALFORMED",
+   "check_any_by_hand": {}
+  },
+  "bad_escaped_u000a_element.json": {
+   "sha256": "74223812c4454a5857692be5416348fe5427cd4058769498f23ff7994c4d0506",
+   "bytes": 28,
+   "kind": "malformed",
+   "description": "newline written as \\u000A",
+   "elements": null,
+   "expected": {
+    "default": "MALFORMED",
+    "any": "MALFORMED",
+    "any_strict": "MALFORMED",
+    "any_positive": "MALFORMED"
+   },
+   "expect_any_by_hand": "MALFORMED",
+   "check_any_by_hand": {}
+  },
+  "bad_duplicate_key_escape_b.json": {
+   "sha256": "65052ff00449b320aac0c6a3b401f5b7e50776d74b7b7dac001dbb35001bed39",
+   "bytes": 49,
+   "kind": "malformed",
+   "description": "keys \\b and \\u0008 are the same",
+   "elements": null,
+   "expected": {
+    "default": "MALFORMED",
+    "any": "MALFORMED",
+    "any_strict": "MALFORMED",
+    "any_positive": "MALFORMED"
+   },
+   "expect_any_by_hand": "MALFORMED",
+   "check_any_by_hand": {}
+  },
+  "bad_duplicate_key_escape_f.json": {
+   "sha256": "3608eac4bdd8b9fa2882727e180e24cca929f639d4d3237471883ad5055f055b",
+   "bytes": 49,
+   "kind": "malformed",
+   "description": "keys \\f and \\u000C are the same",
+   "elements": null,
+   "expected": {
+    "default": "MALFORMED",
+    "any": "MALFORMED",
+    "any_strict": "MALFORMED",
+    "any_positive": "MALFORMED"
+   },
+   "expect_any_by_hand": "MALFORMED",
+   "check_any_by_hand": {}
+  },
+  "bad_duplicate_key_escape_n.json": {
+   "sha256": "1b6651e619c22b865c326994e337b3a4046746a4690ef6474e8a6615c11df637",
+   "bytes": 49,
+   "kind": "malformed",
+   "description": "keys \\n and \\u000a are the same",
+   "elements": null,
+   "expected": {
+    "default": "MALFORMED",
+    "any": "MALFORMED",
+    "any_strict": "MALFORMED",
+    "any_positive": "MALFORMED"
+   },
+   "expect_any_by_hand": "MALFORMED",
+   "check_any_by_hand": {}
+  },
+  "bad_duplicate_key_escape_r.json": {
+   "sha256": "da55b7200b7a4267055498cbd48f82ecba02c81471c0fa9956a20296643e5a40",
+   "bytes": 49,
+   "kind": "malformed",
+   "description": "keys \\r and \\u000D are the same",
+   "elements": null,
+   "expected": {
+    "default": "MALFORMED",
+    "any": "MALFORMED",
+    "any_strict": "MALFORMED",
+    "any_positive": "MALFORMED"
+   },
+   "expect_any_by_hand": "MALFORMED",
+   "check_any_by_hand": {}
+  },
+  "bad_duplicate_key_escape_t.json": {
+   "sha256": "30c353bf05e35c0893a15087d432daca07694f1a4477100a66c1fdedd0aa6b99",
+   "bytes": 49,
+   "kind": "malformed",
+   "description": "keys \\t and \\u0009 are the same",
+   "elements": null,
+   "expected": {
+    "default": "MALFORMED",
+    "any": "MALFORMED",
+    "any_strict": "MALFORMED",
+    "any_positive": "MALFORMED"
+   },
+   "expect_any_by_hand": "MALFORMED",
+   "check_any_by_hand": {}
+  },
+  "bad_duplicate_key_escape_quote.json": {
+   "sha256": "076a877fa4cd849bb4a28b9e44b98fd0a94652df6d29ba241b969fa26fb620d6",
+   "bytes": 49,
+   "kind": "malformed",
+   "description": "keys \\\" and \\u0022 are the same",
+   "elements": null,
+   "expected": {
+    "default": "MALFORMED",
+    "any": "MALFORMED",
+    "any_strict": "MALFORMED",
+    "any_positive": "MALFORMED"
+   },
+   "expect_any_by_hand": "MALFORMED",
+   "check_any_by_hand": {}
+  },
+  "bad_duplicate_key_escape_backslash.json": {
+   "sha256": "f7877c3f699e506395170602caa363633415a8d8bf832b104c50b2ffe7537d31",
+   "bytes": 49,
+   "kind": "malformed",
+   "description": "keys \\\\ and \\u005C are the same",
+   "elements": null,
+   "expected": {
+    "default": "MALFORMED",
+    "any": "MALFORMED",
+    "any_strict": "MALFORMED",
+    "any_positive": "MALFORMED"
+   },
+   "expect_any_by_hand": "MALFORMED",
+   "check_any_by_hand": {}
+  },
+  "bad_duplicate_key_escape_slash.json": {
+   "sha256": "0d40d4be6bd6aa49a395b69baa8b60a29c463ee132240b18a65bd4f14c4f000d",
+   "bytes": 49,
+   "kind": "malformed",
+   "description": "keys \\/ and \\u002f are the same",
    "elements": null,
    "expected": {
     "default": "MALFORMED",

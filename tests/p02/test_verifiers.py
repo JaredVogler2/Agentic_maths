@@ -39,6 +39,7 @@ import os
 import random
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -65,6 +66,15 @@ C_SOURCE = Path(os.environ.get("P02_VERIFY_C", REPO / "verifiers" / "p02_verify.
 QUICK = os.environ.get("P02_QUICK", "") == "1"
 SEED = 20260924
 CFLAGS = ["-O2", "-std=c99", "-Wall", "-Wextra", "-Werror"]
+# Further builds of B that must compile without any error or warning: (binary name, compiler, flags).
+EXTRA_BUILDS = [
+    ("p02_pedantic", "gcc", CFLAGS + ["-pedantic"]),
+    ("p02_O0", "gcc", ["-O0", "-g", "-std=c99", "-Wall", "-Wextra", "-Werror", "-Wshadow", "-Wconversion",
+                       "-Wno-sign-conversion"]),
+    ("p02_clang", "clang", CFLAGS + ["-pedantic"]),
+]
+SANITIZER_FLAGS = ["-O1", "-g", "-std=c99", "-Wall", "-Wextra", "-Werror", "-fsanitize=address,undefined",
+                   "-fno-sanitize-recover=all", "-fno-omit-frame-pointer"]
 
 # Option sets under which every corpus file is checked.
 OPTION_SETS = {
@@ -73,6 +83,9 @@ OPTION_SETS = {
     "any_strict": ["--size", "any", "--strict"],
     "any_positive": ["--size", "any", "--positive"],
 }
+
+# Verdict -> exit code. ACCEPT_ZERO_SQUARE: valid only if a_i*a_j + 1 = 0 counts as a square.
+VERDICT_CODE = {"ACCEPT": 0, "REJECT": 1, "MALFORMED": 2, "ACCEPT_ZERO_SQUARE": 3}
 
 # Random test sizes: full run (quick run in brackets).
 FULL_N_RANDOM = 8000        # unstructured small-height sets (1500)
@@ -169,9 +182,9 @@ def oracle(values, size=7, strict=False, positive=False):
         reasons.append("NOT_SQUARE")
     if strict and zsq:
         reasons.append("ZERO_SQUARE_STRICT")
-    code = 1 if reasons else 0
+    verdict = "REJECT" if reasons else "ACCEPT_ZERO_SQUARE" if zsq else "ACCEPT"
     return {
-        "verdict": "REJECT" if code else "ACCEPT", "exit": code, "m": m,
+        "verdict": verdict, "exit": VERDICT_CODE[verdict], "m": m,
         "size_required": size, "strict": bool(strict), "positive": bool(positive),
         "pairs": m * (m - 1) // 2, "square_pairs": squares,
         "zero_square_pairs": len(zsq), "nonsquare_pairs": len(nonsq),
@@ -463,10 +476,11 @@ def corpus_entries():
         "{-1/3, 5/3, 8/3}: valid; rejected only with --positive",
         [Q(-1, 3), Q(5, 3), Q(8, 3)], "ACCEPT")
     add("pos_zero_square_triple.json", cert_bytes([1, -1, "24/25"]), "positive",
-        "1*(-1)+1 = 0 = 0^2: ACCEPT with ZERO_SQUARE flag by default, REJECT under --strict",
-        [Q(1), Q(-1), Q(24, 25)], "ACCEPT", {"flags": ["ZERO_SQUARE"], "zero_square_list": [[1, 2]]})
+        "1*(-1)+1 = 0 = 0^2: ACCEPT_ZERO_SQUARE (exit 3) by default, REJECT under --strict",
+        [Q(1), Q(-1), Q(24, 25)], "ACCEPT_ZERO_SQUARE",
+        {"flags": ["ZERO_SQUARE"], "zero_square_list": [[1, 2]], "exit": 3})
     add("pos_zero_square_2.json", cert_bytes([2, "-1/2", "3/2"]), "positive",
-        "{a, -1/a, a-1/a} with a = 2: one zero square", [Q(2), Q(-1, 2), Q(3, 2)], "ACCEPT",
+        "{a, -1/a, a-1/a} with a = 2: one zero square", [Q(2), Q(-1, 2), Q(3, 2)], "ACCEPT_ZERO_SQUARE",
         {"zero_square_list": [[1, 2]]})
     int_quad, rat_triple, quint = huge_examples()
     add("pos_huge_integer_quadruple.json",
@@ -552,6 +566,47 @@ def corpus_entries():
             many.append(v)
     add("neg_m40_random.json", cert_bytes([canon(v) for v in many]), "negative",
         "40 random rationals (780 pairs)", many, "REJECT")
+
+    # ---- review finding F1: only the top-level "elements" key counts. An "elements" key in a
+    # nested object is ignored JSON, wherever it is and whatever its value.
+    top = {"m": 2}
+    add("pos_nested_elements_after.json", '{"elements": [1, 3], "x": {"elements": [1, 2]}}\n', "positive",
+        'nested "elements" [1, 2] after the top-level key is ignored', [Q(1), Q(3)], "ACCEPT", top)
+    add("pos_nested_elements_before.json", '{"x": {"elements": [5, 7, 9]}, "elements": [1, 3]}\n', "positive",
+        'nested "elements" [5, 7, 9] before the top-level key is ignored', [Q(1), Q(3)], "ACCEPT", top)
+    add("pos_nested_elements_in_array.json",
+        '{"elements": [1, 3], "x": [{"elements": [2, 4]}, {"elements": [8]}, [{"elements": []}]]}\n',
+        "positive", 'nested "elements" keys in an array of objects are ignored', [Q(1), Q(3)], "ACCEPT", top)
+    add("pos_nested_elements_wrong_types.json",
+        '{"elements": [1, 3], "a": {"elements": "1,3"}, "b": {"elements": 2.5}, '
+        '"c": {"elements": [1.5, null, true, "x", {}]}, "d": {"\\u0065lements": [1e3, -0.0]}}\n', "positive",
+        'nested "elements" values of the wrong type (string, float, bad items, escaped key) are ignored',
+        [Q(1), Q(3)], "ACCEPT", top)
+    add("neg_nested_valid_under_invalid_top.json", '{"elements": [1, 2], "x": {"elements": [1, 3]}}\n',
+        "negative", "top-level {1, 2} fails (1*2+1 = 3); the valid nested {1, 3} does not count",
+        [Q(1), Q(2)], "REJECT", {"m": 2, "nonsquare_list": [[1, 2]]})
+    add("neg_nested_valid_before_invalid_top.json",
+        '{"x": {"elements": [1, 3, 8, 120]}, "elements": [1, 2], "y": [{"elements": [1, 3]}]}\n', "negative",
+        "top-level {1, 2} fails; valid nested tuples before and after it do not count",
+        [Q(1), Q(2)], "REJECT", {"m": 2, "nonsquare_list": [[1, 2]]})
+
+    # ---- review finding F2: JSON string escapes, uppercase hex and object nesting.
+    add("pos_all_short_escapes.json",
+        r'{"elements": [1, 3], "note": "q\" b\\ s\/ \b \f \n \r \t end"}' + "\n", "positive",
+        'every short escape \\" \\\\ \\/ \\b \\f \\n \\r \\t in an ignored string', [Q(1), Q(3)], "ACCEPT")
+    add("pos_short_escape_keys.json",
+        r'{"elements": [1, 3], "k": {"\b": 1, "\f": 2, "\n": 3, "\r": 4, "\t": 5, "\"": 6, "\\": 7, '
+        r'"\/": 8, "b": 9, "f": 10, "n": 11, "r": 12, "t": 13, "u": 14, "\u005C\u005c": 15}}' + "\n",
+        "positive", "keys that are distinct only if every short escape is decoded to its own character",
+        [Q(1), Q(3)], "ACCEPT")
+    add("pos_uppercase_hex_escapes.json",
+        r'{"elements": ["\u0031", "\u0033\u002F\u0031"], "note": "\u00E9\u00C9\uABCD\uFFFF\uD83D\uDE00"}'
+        + "\n", "positive", "uppercase \\u hex: '/' written as \\u002F in an element; A-F in an ignored string",
+        [Q(1), Q(3)], "ACCEPT")
+    add("pos_object_nesting_128.json", '{"elements": [1, 3], "n": ' + '{"a": ' * 127 + "0" + "}" * 127 + "}\n",
+        "positive", "object-only nesting depth exactly 128 (the limit)", [Q(1), Q(3)], "ACCEPT")
+    add("pos_mixed_nesting_128.json", '{"elements": [1, 3], "n": ' + '[{"a": ' * 63 + "[0]" + "}]" * 63 + "}\n",
+        "positive", "alternating array/object nesting depth exactly 128", [Q(1), Q(3)], "ACCEPT")
 
     # ---- malformed
     bad = [
@@ -643,7 +698,44 @@ def corpus_entries():
          "nesting depth 129"),
         ("bad_nesting_deep.json", ('{"elements": [1, 3], "note": ' + "[" * 5000 + "]" * 5000 + "}").encode(),
          "nesting depth 5001 (beyond Python's recursion limit)"),
+        # review finding F1: a nested "elements" key never stands in for the top-level one
+        ("bad_nested_elements_only.json", b'{"x": {"elements": [1, 3]}}', 'only a nested "elements" key'),
+        ("bad_nested_elements_in_array_only.json", b'{"x": [{"elements": [1, 3]}]}',
+         'only an "elements" key in an array of objects'),
+        ("bad_nested_valid_under_string_top.json", b'{"elements": "1,3", "x": {"elements": [1, 3]}}',
+         'top-level "elements" is a string; a valid nested one does not help'),
+        ("bad_nested_valid_under_float_top.json", b'{"elements": [1.5, 3], "x": {"elements": [1, 3]}}',
+         "top-level element 1.5; a valid nested list does not help"),
+        ("bad_nested_valid_under_short_top.json", b'{"x": {"elements": [1, 3]}, "elements": [3]}',
+         "top-level list has one element; a valid nested list does not help"),
+        ("bad_nested_elements_duplicate.json", b'{"elements": [1, 3], "x": {"elements": [1, 2], "elements": [1, 3]}}',
+         'duplicate "elements" key inside a nested object'),
+        # review finding F2: escapes and nesting
+        ("bad_duplicate_key_raw_vs_escaped_slash.json", b'{"elements": [1, 3], "k": {"/": 1, "\\/": 2}}',
+         '"/" and "\\/" are the same key'),
+        ("bad_duplicate_key_hex_case.json", b'{"elements": [1, 3], "k": {"\\u00E9": 1, "\\u00e9": 2}}',
+         "the same key written with upper- and lowercase \\u hex"),
+        ("bad_object_nesting_129.json", ('{"elements": [1, 3], "n": ' + '{"a": ' * 128 + "0" + "}" * 128 + "}")
+         .encode(), "object-only nesting depth 129"),
+        ("bad_mixed_nesting_129.json", ('{"elements": [1, 3], "n": ' + '[{"a": ' * 64 + "0" + "}]" * 64 + "}")
+         .encode(), "alternating array/object nesting depth 129"),
+        ("bad_object_nesting_deep.json", ('{"elements": [1, 3], "n": ' + '{"a": ' * 5000 + "0" + "}" * 5000 + "}")
+         .encode(), "object-only nesting depth 5001"),
+        ("bad_escaped_newline_element.json", b'{"elements": ["1\\n", 3]}', "escaped newline after the digits"),
+        ("bad_escaped_newline_denominator.json", b'{"elements": [1, "3/1\\n"]}',
+         "escaped newline after the denominator"),
+        ("bad_escaped_tab_element.json", b'{"elements": ["\\t1", 3]}', "escaped tab before the digits"),
+        ("bad_escaped_cr_element.json", b'{"elements": ["1\\r", 3]}', "escaped carriage return"),
+        ("bad_escaped_formfeed_element.json", b'{"elements": [1, "3/1\\f"]}', "escaped form feed"),
+        ("bad_escaped_u000a_element.json", b'{"elements": ["1\\u000A", 3]}', "newline written as \\u000A"),
     ]
+    # each short escape clashes with the \u escape of the same character (hex partly uppercase)
+    for label, esc, uhex in (("b", "b", "0008"), ("f", "f", "000C"), ("n", "n", "000a"), ("r", "r", "000D"),
+                             ("t", "t", "0009"), ("quote", '"', "0022"), ("backslash", "\\", "005C"),
+                             ("slash", "/", "002f")):
+        bad.append((f"bad_duplicate_key_escape_{label}.json",
+                    ('{"elements": [1, 3], "k": {"\\' + esc + '": 1, "\\u' + uhex + '": 2}}').encode(),
+                    f"keys \\{esc} and \\u{uhex} are the same"))
     for name, data, desc in bad:
         add(name, data, "malformed", desc, None, "MALFORMED")
     return E
@@ -703,6 +795,17 @@ def manifest_md(entries, manifest):
         "under two option sets.",
         "* mutation test: every element of each of the 5 known sextuples under 12 perturbations.",
         "",
+        "## Commands (from the repository root)",
+        "",
+        "```sh",
+        "python3 tests/p02/test_verifiers.py               # full suite (plain unittest)",
+        "python3 -m pytest -q tests/p02/test_verifiers.py  # the same under pytest",
+        "python3 tests/p02/test_verifiers.py --regenerate  # rebuild this directory",
+        "sha256sum tests/p02/data/*.json                   # compare with the table above",
+        "```",
+        "",
+        "Formats, verdict rules and recorded results: `verifiers/P02_VERIFIERS.md`.",
+        "",
     ]
     return "\n".join(lines)
 
@@ -751,10 +854,10 @@ def _tmpdir():
     return Path(_STATE["tmp"])
 
 
-def compile_c(out_name, extra_flags=(), compiler="gcc", flags=None):
-    out = _tmpdir() / out_name
+def compile_c(out_name, extra_flags=(), compiler="gcc", flags=None, source=None, out_dir=None):
+    out = (out_dir or _tmpdir()) / out_name
     cmd = [compiler] + list(flags if flags is not None else CFLAGS) + list(extra_flags) + \
-          ["-o", str(out), str(C_SOURCE), "-lgmp"]
+          ["-o", str(out), str(source or C_SOURCE), "-lgmp"]
     proc = subprocess.run(cmd, capture_output=True, text=True)
     if proc.returncode != 0 or proc.stderr.strip():
         raise AssertionError(f"compile failed: {' '.join(cmd)}\n{proc.stderr}")
@@ -863,11 +966,9 @@ def tearDownModule():
 
 class TestBuildAndIndependence(unittest.TestCase):
     def test_builds_without_warnings(self):
-        compile_c("p02_pedantic", ["-pedantic"])
-        compile_c("p02_O0", flags=["-O0", "-g", "-std=c99", "-Wall", "-Wextra", "-Werror", "-Wshadow",
-                                   "-Wconversion", "-Wno-sign-conversion"])
-        if shutil.which("clang"):
-            compile_c("p02_clang", ["-pedantic"], compiler="clang")
+        for name, compiler, flags in EXTRA_BUILDS:
+            if shutil.which(compiler):
+                compile_c(name, compiler=compiler, flags=flags)
 
     def test_python_uses_only_fraction_and_isqrt(self):
         tree = ast.parse(PY_VERIFIER.read_text())
@@ -877,7 +978,7 @@ class TestBuildAndIndependence(unittest.TestCase):
                 imported |= {a.name for a in node.names}
             elif isinstance(node, ast.ImportFrom):
                 imported |= {f"{node.module}.{a.name}" for a in node.names}
-        self.assertEqual(imported, {"json", "re", "sys", "fractions.Fraction", "math.isqrt"})
+        self.assertEqual(imported, {"json", "json.scanner", "re", "sys", "fractions.Fraction", "math.isqrt"})
         self.assertNotIn("float(", PY_VERIFIER.read_text())
 
     def test_c_uses_integer_arithmetic_only(self):
@@ -1005,10 +1106,16 @@ class TestDegenerate(unittest.TestCase):
         self.assertEqual((code, s["square_pairs"]), (0, 1))  # (b^2-1)/3 * 3 + 1 = b^2
 
     def test_product_minus_one_conventions(self):
+        # Review finding F3: a certificate valid only because some a_i*a_j + 1 = 0 counts as
+        # 0^2 must not exit 0. It gets its own verdict ACCEPT_ZERO_SQUARE and exit code 3.
         for toks in ([1, -1, "24/25"], [2, "-1/2", "3/2"], ["-7/3", "3/7"], ["-1/-1", "1/-1"]):
             data = cert_bytes(toks)
             code, s = self.verdicts(data, ["--size", "any"])
-            self.assertEqual(code, 0, toks)
+            self.assertEqual(code, 3, toks)
+            self.assertEqual((s["verdict"], s["exit"], s["reasons"]), ("ACCEPT_ZERO_SQUARE", 3, []))
+            for runner in (run_a_cli, run_c):
+                code, lines, _ = runner(["--size", "any"], data)
+                self.assertEqual((code, lines[-2]), (3, "VERDICT ACCEPT_ZERO_SQUARE"), toks)
             self.assertEqual(s["flags"], ["ZERO_SQUARE"])
             self.assertEqual(s["zero_square_pairs"], 1)
             _, lines = run_a(["--size", "any"], data)
@@ -1017,8 +1124,15 @@ class TestDegenerate(unittest.TestCase):
             self.assertEqual(code, 1)
             self.assertEqual(s["reasons"], ["ZERO_SQUARE_STRICT"])
             self.assertEqual(s["flags"], ["ZERO_SQUARE"])
-            code, _ = self.verdicts(data, ["--size", "any", "--positive"])
+            code, s = self.verdicts(data, ["--size", "any", "--positive"])
             self.assertEqual(code, 1)  # a*b = -1 forces a negative element
+            self.assertEqual(s["flags"], ["ZERO_SQUARE"])
+        # a zero square next to a real failure is a plain REJECT (exit 1), still flagged
+        code, s = self.verdicts(cert_bytes([1, -1, 5]), ["--size", "any"])
+        self.assertEqual((code, s["reasons"], s["flags"]), (1, ["NOT_SQUARE"], ["ZERO_SQUARE"]))
+        # the clean accept keeps exit 0
+        code, s = self.verdicts(cert_bytes([1, 3]), ["--size", "any"])
+        self.assertEqual((code, s["verdict"], s["flags"]), (0, "ACCEPT", []))
 
     def test_size_option(self):
         data = cert_bytes([1, 3, 8])
@@ -1065,7 +1179,7 @@ class TestCorpus(unittest.TestCase):
                     cb, lb, err = run_c(args, path=path)
                     self.assertEqual(err, "")
                     self.assertEqual(normalize(la), normalize(lb))
-                    code = {"ACCEPT": 0, "REJECT": 1, "MALFORMED": 2}[expected]
+                    code = VERDICT_CODE[expected]
                     self.assertEqual((ca, cb), (code, code))
                     self.assertEqual(lb[-1].split()[0], "P02_SUMMARY")
                     if values is not None:
@@ -1083,11 +1197,16 @@ class TestCorpus(unittest.TestCase):
             self.assertEqual(la, run_a([], data)[1])
 
     def test_sanitizers(self):
-        try:
-            asan = compile_c("p02_asan", flags=["-O1", "-g", "-std=c99", "-fsanitize=address,undefined",
-                                                "-fno-sanitize-recover=all", "-fno-omit-frame-pointer"])
-        except AssertionError as exc:  # pragma: no cover - toolchain without sanitizers
-            self.skipTest(str(exc))
+        # Skipped only if the toolchain cannot build and run a trivial program with the
+        # sanitizers. Otherwise any compile error or warning in B's ASan/UBSan build fails.
+        flags = SANITIZER_FLAGS
+        probe = _tmpdir() / "asan_probe.c"
+        probe.write_text("int main(void) { return 0; }\n")
+        built = subprocess.run(["gcc"] + flags + ["-o", str(probe.with_suffix("")), str(probe)],
+                               capture_output=True, text=True)
+        if built.returncode != 0 or subprocess.run([str(probe.with_suffix(""))]).returncode != 0:
+            self.skipTest("toolchain cannot build and run -fsanitize=address,undefined: " + built.stderr)
+        asan = compile_c("p02_asan", flags=flags)
         for name in sorted(self.manifest["files"]):
             for args in ([], ["--size", "any", "--strict"], ["--size", "any", "--quiet"]):
                 code, out, err = run_c(args, path=DATA / name, binary=asan)
@@ -1214,10 +1333,15 @@ class TestRandomAgreement(unittest.TestCase):
                 stats[key] = stats.get(key, 0) + 1
                 if args == ["--size", "any"] and (summary["verdict"] == "ACCEPT" or number % 7 == 0):
                     check_block_against_values(self, blocks[number], values)
-        accepted = sum(n for (a, _, v), n in stats.items() if a == "--size any" and v == "ACCEPT")
+        def count(verdict):
+            return sum(n for (a, _, v), n in stats.items() if a == "--size any" and v == verdict)
+
+        accepted = count("ACCEPT") + count("ACCEPT_ZERO_SQUARE")
         zero_sq = sum(1 for _, v in sets if oracle(v, size=None)["zero_square_pairs"])
         # the corpus of random sets must be meaningful: many positives, negatives and zero squares
         self.assertGreater(accepted, len(sets) // 4)
+        self.assertGreater(count("ACCEPT"), len(sets) // 10)
+        self.assertGreater(count("ACCEPT_ZERO_SQUARE"), 100 if not QUICK else 20)
         self.assertGreater(len(sets) - accepted, len(sets) // 4)
         self.assertGreater(zero_sq, 100 if not QUICK else 20)
         if os.environ.get("P02_TEST_VERBOSE"):
@@ -1254,11 +1378,12 @@ def mutate_bytes(rng, data):
 
 
 def fuzz_blob(rng, count):
-    bases = [p.read_bytes().replace(b"\n", b" ") for p in sorted(DATA.glob("*.json"))
+    """count byte-level mutants, one per line: 40% of a corpus file, 60% of a constructed certificate."""
+    files = [p.read_bytes().replace(b"\n", b" ") for p in sorted(DATA.glob("*.json"))
              if p.name != "manifest.json" and p.stat().st_size < 20000]
-    for _ in range(200):
-        bases.append(random_cert_line(rng, constructed_tuple(rng)).encode())
-    return b"\n".join(mutate_bytes(rng, rng.choice(bases)) for _ in range(count)) + b"\n"
+    constructed = [random_cert_line(rng, constructed_tuple(rng)).encode() for _ in range(200)]
+    return b"\n".join(mutate_bytes(rng, rng.choice(files if rng.random() < 0.4 else constructed))
+                      for _ in range(count)) + b"\n"
 
 
 class TestFuzzAndCli(unittest.TestCase):
@@ -1283,7 +1408,8 @@ class TestFuzzAndCli(unittest.TestCase):
                 print("fuzz", args, counts, file=sys.stderr)
             if args == ["--size", "any"]:
                 self.assertGreater(counts["malformed"], N_FUZZ // 5)
-                self.assertGreater(counts["accept"] + counts["reject"], N_FUZZ // 20)
+                self.assertGreater(counts["accept"] + counts["accept_zero_square"] + counts["reject"],
+                                   N_FUZZ // 20)
 
     def test_stream_details(self):
         data = b'\n{"elements":[1,3]}\r\n  \n{"elements":[1,2]}\n{bad\n\t\n'
@@ -1295,14 +1421,122 @@ class TestFuzzAndCli(unittest.TestCase):
             self.assertEqual(code, 2)
             self.assertEqual(sorted(split_stream(lines)), [2, 4, 5])
             tail = json.loads(lines[-1].split(" ", 1)[1])
-            self.assertEqual((tail["certificates"], tail["accept"], tail["reject"], tail["malformed"]),
-                             (3, 1, 1, 1))
+            self.assertEqual((tail["certificates"], tail["accept"], tail["accept_zero_square"],
+                              tail["reject"], tail["malformed"]), (3, 1, 0, 1, 1))
         for data in (b"", b"\n \n"):
             code_a, la = run_a([], data, stream=True)
             code_b, lb, _ = run_c(["--stream"], data)
             self.assertEqual((code_a, code_b), (2, 2))
             self.assertIn("NO_CERTIFICATES", la)
             self.assertEqual(normalize(la), normalize(lb))
+
+    def test_stream_blank_is_space_tab_cr_only(self):
+        # Review finding F2: a line of only VT (\x0b) or FF (\x0c) is not blank. It is a
+        # certificate, and a MALFORMED one (VT and FF are not JSON whitespace).
+        data = (b'{"elements":[1,3]}\n\x0b\n\x0c\n \x0c \n\r\n\t \r\n'
+                b'{"elements":[1,3]}\x0b\n\x0b{"elements":[1,3]}\n')
+        for runner in ("A", "B"):
+            if runner == "A":
+                code, lines = run_a(["--size", "any"], data, stream=True)
+            else:
+                code, lines, _ = run_c(["--stream", "--size", "any"], data)
+            blocks = split_stream(lines)
+            self.assertEqual(sorted(blocks), [1, 2, 3, 4, 7, 8], runner)
+            self.assertEqual([b[-2] for _, b in sorted(blocks.items())],
+                             ["VERDICT ACCEPT"] + ["VERDICT MALFORMED"] * 5, runner)
+            tail = json.loads(lines[-1].split(" ", 1)[1])
+            self.assertEqual((code, tail["certificates"], tail["accept"], tail["malformed"]), (2, 6, 1, 5))
+        self.assertEqual(normalize(run_a(["--size", "any"], data, stream=True)[1]),
+                         normalize(run_c(["--stream", "--size", "any"], data)[1]))
+
+    def test_stream_exit_is_worst_verdict(self):
+        # ACCEPT (0) < ACCEPT_ZERO_SQUARE (3) < REJECT (1) < MALFORMED (2), not numeric order.
+        ok, zsq, rej, bad = '{"elements":[1,3]}', '{"elements":[1,-1]}', '{"elements":[1,2]}', "{bad"
+        cases = [([ok], 0), ([ok, zsq], 3), ([zsq, ok], 3), ([zsq, rej], 1), ([rej, zsq], 1),
+                 ([zsq, bad], 2), ([bad, zsq], 2), ([ok, rej, zsq, bad, ok], 2), ([zsq, zsq], 3)]
+        for lines, want in cases:
+            data = ("\n".join(lines) + "\n").encode()
+            with self.subTest(lines=lines):
+                ca, la, _ = run_a_cli(["--stream", "--size", "any"], data)
+                cb, lb, _ = run_c(["--stream", "--size", "any"], data)
+                self.assertEqual((ca, cb), (want, want))
+                self.assertEqual(normalize(la), normalize(lb))
+                tail = json.loads(lb[-1].split(" ", 1)[1])
+                self.assertEqual(tail["exit"], want)
+                self.assertEqual(tail["accept_zero_square"], lines.count(zsq))
+        data = (zsq + "\n").encode()
+        self.assertEqual(run_c(["--stream", "--size", "any", "--strict"], data)[0], 1)
+        self.assertEqual(run_a_cli(["--stream", "--size", "any", "--strict"], data)[0], 1)
+
+    def test_only_top_level_elements_key(self):
+        # Review finding F1: m and the element lines come from the top-level key only.
+        cases = [('{"elements":[1,2],"x":{"elements":[1,3]}}', ["1", "2"], 1),
+                 ('{"x":{"elements":[5,7]},"elements":[1,3]}', ["1", "3"], 0),
+                 ('{"x":[{"elements":[1,3]}],"elements":[1,3,8],"y":{"z":{"elements":[2]}}}', ["1", "3", "8"], 0)]
+        for text, elems, want in cases:
+            for runner in (run_a_cli, run_c):
+                code, lines, _ = runner(["--size", "any"], text.encode())
+                self.assertEqual(code, want, text)
+                self.assertIn(f"m={len(elems)}", lines)
+                self.assertEqual([ln for ln in lines if re.match(r"a\d+ = ", ln)],
+                                 [f"a{i} = {e}" for i, e in enumerate(elems, 1)])
+        for text in ('{"x":{"elements":[1,3]}}', '{"elements":{"elements":[1,3]}}'):
+            self.assertEqual(run_a_cli(["--size", "any"], text.encode())[0], 2)
+            self.assertEqual(run_c(["--size", "any"], text.encode())[0], 2)
+
+    def test_a_refuses_pure_python_json_scanner(self):
+        # Review finding F6: CPython's pure-Python JSON scanner accepts "\u1_23" and non-ASCII
+        # digits after an ASCII one. A must refuse to give a verdict if that scanner is in use.
+        cases = ['{"elements":[1,3],"n":"\\u1_23"}', '{"elements":["1","3"],"n":"\\u\u0661\u0662\u0663\u0664"}',
+                 '{"elements":["\\u0_31","3"]}', '{"elements":[1\u0661,3]}', '{"elements":[1,3]}']
+        prelude = ("import json.scanner, runpy, sys\n"
+                   "json.scanner.make_scanner = json.scanner.py_make_scanner\n")
+        tail = ("path = sys.argv[1]\n"
+                "sys.argv = [path, '--size', 'any', '-']\n"
+                "runpy.run_path(path, run_name='__main__')\n")
+        for extra in ("", "json.scanner.c_make_scanner = None\n"):
+            for text in cases:
+                with self.subTest(extra=extra, text=text):
+                    proc = subprocess.run([sys.executable, "-c", prelude + extra + tail, str(PY_VERIFIER)],
+                                          input=text.encode(), capture_output=True, timeout=60)
+                    self.assertEqual(proc.returncode, 2)
+                    self.assertIn(b"INTERNAL_ERROR", proc.stderr)
+                    self.assertNotIn(b"VERDICT", proc.stdout)
+        # with the C scanner (normal use) the first four are MALFORMED, the last is ACCEPT
+        for text, want in zip(cases, (2, 2, 2, 2, 0)):
+            self.assertEqual(run_a_cli(["--size", "any"], text.encode())[0], want, text)
+            self.assertEqual(run_c(["--size", "any"], text.encode())[0], want, text)
+
+    def test_output_errors_are_not_verdicts(self):
+        # Review finding F7: a failed write is never exit 0, 1 or 3. A exits 2 with OUTPUT_ERROR,
+        # also with PYTHONUNBUFFERED=1, where a short write used to be dropped silently.
+        cert = DATA / "pos_pair_1_3.json"
+        commands = {"A": [sys.executable, str(PY_VERIFIER)], "B": [str(c_binary())]}
+        envs = {"buffered": {k: v for k, v in os.environ.items() if k != "PYTHONUNBUFFERED"},
+                "unbuffered": dict(os.environ, PYTHONUNBUFFERED="1")}
+        if Path("/dev/full").exists():
+            for (name, cmd), env, args in itertools.product(
+                    commands.items(), envs.values(), (["--size", "any", str(cert)], ["--help"])):
+                with open("/dev/full", "wb") as full:
+                    proc = subprocess.run(cmd + args, stdout=full, stderr=subprocess.PIPE, env=env, timeout=60)
+                self.assertEqual(proc.returncode, 2, (name, args))
+                self.assertIn(b"OUTPUT_ERROR", proc.stderr, (name, args))
+        line = json.dumps({"elements": SEED1_Q + SEED1_EXT})
+        path = _tmpdir() / "closed_pipe.jsonl"
+        path.write_text((line + "\n") * 3000)  # about 4 MB of output
+        for (name, cmd), env in itertools.product(commands.items(), envs.values()):
+            proc = subprocess.Popen(cmd + ["--stream", str(path)], stdout=subprocess.PIPE,
+                                    stderr=subprocess.PIPE, env=env)
+            proc.stdout.read(10)
+            proc.stdout.close()
+            err = proc.stderr.read()
+            proc.stderr.close()
+            code = proc.wait(timeout=120)
+            if name == "A":
+                self.assertEqual(code, 2, err)
+                self.assertIn(b"OUTPUT_ERROR", err)
+            else:  # B is killed by SIGPIPE (the Unix default) or exits 2
+                self.assertIn(code, (2, -signal.SIGPIPE))
 
     def test_quiet(self):
         data = cert_bytes(SEED1_Q + SEED1_EXT)
@@ -1342,12 +1576,179 @@ class TestFuzzAndCli(unittest.TestCase):
         self.assertTrue(lines[0].startswith("P02_VERIFIER A"))
 
 
+# ------------------------------------------------------------------ bug injection
+
+# Planted single bugs: (id, target, [(old, new), ...], what breaks). Target "py" patches
+# verifiers/p02_verify.py and "c" patches verifiers/p02_verify.c. Each `old` text must occur
+# exactly once in the repository source (TestMutantCatalogue checks this on every run).
+#
+#   python3 tests/p02/test_verifiers.py --mutants          # all mutants, 2 at a time
+#   python3 tests/p02/test_verifiers.py --mutants B_no_sign A_regex_dollar
+#
+# runs the quick suite (P02_QUICK=1, failfast) against each mutant, through P02_VERIFY_PY /
+# P02_VERIFY_C. Every mutant must be KILLED, i.e. some test must fail. A C mutant must first
+# compile without warnings under every build the suite uses, so no mutant is killed by -Werror
+# alone (such a mutant is reported INVALID).
+MUTANTS = [
+    # verifier A: arithmetic and verdict logic
+    ("A_num_only", "py", [("if rn * rn == num and rd * rd == den:", "if rn * rn == num:")],
+     "a square numerator is enough"),
+    ("A_no_sign", "py", [("    if v < 0:\n        return None\n    num, den", "    v = abs(v)\n    num, den")],
+     "abs(v) is tested instead of v"),
+    ("A_no_duplicate", "py", [("            if a == b:\n", "            if str(a) == str(b) and False:\n")],
+     "the value-equality test is removed"),
+    ("A_zero_allowed", "py", [("zero_elements = [i for i, a in enumerate(elements, 1) if a == 0]",
+                               "zero_elements = []")], "the zero-element test is removed"),
+    ("A_strict_ignored", "py", [("        if strict:\n", "        if False:\n")], "--strict has no effect"),
+    ("A_zero_square_exit_0", "py", [("        code = EXIT_ACCEPT_ZERO_SQUARE\n", "        code = EXIT_ACCEPT\n")],
+     "an accept that needs a_i*a_j+1 = 0 exits 0"),
+    # verifier A: parsing, streams, failures
+    ("A_floats_accepted", "py", [('raise Malformed(f"element {index} is a JSON number with a fraction or exponent")',
+                                  "return Fraction(x.text)")], "1.0 and 1e0 become elements"),
+    ("A_depth_lists_only", "py", [("        if isinstance(item, dict):\n            children = item.values()\n"
+                                   "        elif isinstance(item, list):", "        if isinstance(item, list):")],
+     "the nesting limit counts arrays only"),
+    ("A_regex_dollar", "py", [('(?:/([+-]?)([0-9]+))?")', '(?:/([+-]?)([0-9]+))?$")'),
+                              ("_ELEMENT_RE.fullmatch(x)", "_ELEMENT_RE.match(x)")],
+     "an element regex with '$' accepts a trailing newline"),
+    ("A_stream_strip_all_ws", "py", [('if not line.strip(b" \\t\\r"):', "if not line.strip():")],
+     "--stream skips VT- or FF-only lines as blank"),
+    ("A_stream_numeric_max", "py", [("worst = max(worst, code, key=SEVERITY.__getitem__)",
+                                     "worst = max(worst, code)")], "--stream exits with the largest code"),
+    ("A_scanner_unchecked", "py", [("if c_scanner is None or not isinstance(decoder.scan_once, c_scanner):",
+                                    "if False:")], "the pure-Python JSON scanner is allowed"),
+    ("A_failure_exit_1", "py", [("    return EXIT_MALFORMED\n\n\ndef _report_failure",
+                                 "    return EXIT_REJECT\n\n\ndef _report_failure")],
+     "an output error exits 1, the REJECT code"),
+    ("A_short_write_dropped", "py", [("        view = view[written:]\n", "        view = view[len(view):]\n")],
+     "the rest of a short write to stdout is dropped"),
+    # verifier B: arithmetic and verdict logic
+    ("B_raw_numerator", "c", [("mpz_mul(T, N, D);", "mpz_set(T, N);")], "T = N instead of T = N*D"),
+    ("B_zero_not_special", "c", [("} else if (sign == 0) {", "} else if (sign == 0 && 0) {")],
+     "T == 0 goes to the sqrtrem branch"),
+    ("B_no_sign", "c", [("sign = mpz_sgn(T);", "mpz_abs(T, T); sign = mpz_sgn(T);")], "abs(T) is tested"),
+    ("B_dup_by_token", "c", [("if (mpz_cmp(t1, t2) == 0) {",
+                              "if (mpz_cmp(t1, t2) == 0 && mpz_cmp(P[i], P[j]) == 0) {")],
+     "equal values count as duplicates only if the numerators are equal as written"),
+    ("B_den_sign_lost", "c", [("    if (negative)\n        mpz_neg(den, den);", "    (void)negative;")],
+     "a '-' in the denominator is ignored"),
+    ("B_zero_square_exit_0", "c", [("        code = EXIT_ACCEPT_ZERO_SQUARE;\n", "        code = EXIT_ACCEPT;\n")],
+     "an accept that needs a_i*a_j+1 = 0 exits 0"),
+    # verifier B: parsing, streams, failures
+    ("B_dupkey_ok", "c", [("if (key_cmp(&keys[k - 1], &keys[k]) == 0) {", "if (0) {")],
+     "the duplicate-key test is removed"),
+    ("B_nested_elements_appended", "c", [("if (is_top && key.n == 8", "if ((is_top || level > 0) && key.n == 8")],
+     'nested "elements" arrays are appended to the top-level one'),
+    ("B_nested_elements_replace", "c", [("    p->have_elements++;\n", "    p->have_elements++;\n"
+                                         "    while (p->nel > 0)\n        buf_free(&p->el[--p->nel].text);\n"),
+                                        ("if (is_top && key.n == 8", "if ((is_top || level > 0) && key.n == 8")],
+     'the last "elements" array at any depth wins'),
+    ("B_upper_hex_rejected", "c", [("        else if (c >= 'A' && c <= 'F') d = c - 'A' + 10;\n", "")],
+     "uppercase \\u hex digits are rejected"),
+    ("B_no_formfeed_escape", "c", [("        case 'f': buf_put(out, 0x0C); break;\n", "")], "\\f is rejected"),
+    ("B_formfeed_as_letter", "c", [("case 'f': buf_put(out, 0x0C); break;", "case 'f': buf_put(out, 'f'); break;")],
+     "\\f decodes to the letter f"),
+    ("B_object_depth_unchecked", "c", [("    int ok = 0;\n    if (level > MAX_DEPTH)",
+                                        "    int ok = 0;\n    if (level > MAX_DEPTH + 1000)")],
+     "the nesting limit counts arrays only"),
+    ("B_element_tail_unchecked", "c", [("if (i == start || i != n)", "if (i == start)")],
+     "text after the denominator is ignored"),
+    ("B_cr_not_blank", "c", [("&& input.b[k2] != '\\r') {", ") {")], "--stream treats a CR-only line as a certificate"),
+    ("B_vt_ff_blank", "c", [("&& input.b[k2] != '\\r') {",
+                             "&& input.b[k2] != '\\r' && input.b[k2] != '\\v' && input.b[k2] != '\\f') {")],
+     "--stream skips VT- or FF-only lines as blank"),
+    ("B_stream_numeric_max", "c", [("if (severity(c) > severity(code))",
+                                    "if (severity(c) > severity(code) || c > code)")],
+     "--stream exits with the largest code"),
+    ("B_output_error_ignored", "c", [("if (fflush(stdout) != 0 || ferror(stdout)) {", "if (0) {")],
+     "a failed write to stdout keeps the verdict's exit code"),
+]
+
+
+def mutant_source(target, edits):
+    """The repository source of verifier A ("py") or B ("c") with the edits applied."""
+    text = (REPO / "verifiers" / f"p02_verify.{target}").read_text()
+    for old, new in edits:
+        if text.count(old) != 1:
+            raise ValueError(f"mutant text occurs {text.count(old)} times, not once: {old!r}")
+        text = text.replace(old, new)
+    return text
+
+
+def _run_one_mutant(mutant, work):
+    """-> (status, detail) with status KILLED, SURVIVED or INVALID."""
+    mid, target, edits, _ = mutant
+    source = work / f"{mid}.{target}"
+    source.write_text(mutant_source(target, edits))
+    if target == "c":
+        builds = [("default", "gcc", CFLAGS)] + EXTRA_BUILDS + [("asan", "gcc", SANITIZER_FLAGS)]
+        for name, compiler, flags in builds:
+            if shutil.which(compiler):
+                try:
+                    compile_c(f"{mid}_{name}", compiler=compiler, flags=flags, source=source, out_dir=work)
+                except AssertionError as exc:
+                    return "INVALID", f"{name} build: {str(exc).splitlines()[-1][:150]}"
+    else:
+        try:
+            ast.parse(source.read_text())
+        except SyntaxError as exc:
+            return "INVALID", f"syntax error: {exc}"
+    env = dict(os.environ, P02_QUICK="1")
+    env["P02_VERIFY_PY" if target == "py" else "P02_VERIFY_C"] = str(source)
+    proc = subprocess.run([sys.executable, str(Path(__file__).resolve()), "-f"], env=env, cwd=str(REPO),
+                          capture_output=True, text=True, timeout=1800)
+    if proc.returncode == 0:
+        return "SURVIVED", "the quick suite passed"
+    # unittest prints e.g. "FAIL: test_x (__main__.TestCorpus.test_x) (file='a.json', options='any')"
+    first = re.search(r"^(?:FAIL|ERROR): (\S+) \(([^)]*)\)(?: \((.*)\))?$", proc.stderr, re.M)
+    if not first:
+        return "KILLED", proc.stderr.strip().splitlines()[-1][:150]
+    where = f"{first.group(2).split('.')[-2]}.{first.group(1)}"
+    return "KILLED", where + (f" ({first.group(3)})" if first.group(3) else "")
+
+
+def run_mutants(ids=None, jobs=2):
+    """Run the quick suite against each planted bug (at most `jobs` at a time); exit 1 if any
+    mutant survives or is invalid."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    chosen = [m for m in MUTANTS if not ids or m[0] in ids]
+    unknown = set(ids or ()) - {m[0] for m in MUTANTS}
+    if unknown:
+        print("unknown mutant ids:", " ".join(sorted(unknown)))
+        return 2
+    work = Path(tempfile.mkdtemp(prefix="p02_mutants_"))
+    try:
+        with ThreadPoolExecutor(max_workers=jobs) as pool:
+            results = list(pool.map(lambda m: _run_one_mutant(m, work), chosen))
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+    for (mid, _, _, what), (status, detail) in zip(chosen, results):
+        print(f"{status:8} {mid:28} {what}  [{detail}]")
+    bad = sum(status != "KILLED" for status, _ in results)
+    print(f"{len(chosen) - bad} of {len(chosen)} mutants killed")
+    return 1 if bad else 0
+
+
+class TestMutantCatalogue(unittest.TestCase):
+    def test_every_mutant_applies_to_the_repository_sources(self):
+        # Reads the repository sources, never P02_VERIFY_*, so it cannot kill a mutant itself.
+        ids = [m[0] for m in MUTANTS]
+        self.assertEqual(len(ids), len(set(ids)))
+        for mid, target, edits, _ in MUTANTS:
+            with self.subTest(mutant=mid):
+                original = (REPO / "verifiers" / f"p02_verify.{target}").read_text()
+                self.assertNotEqual(mutant_source(target, edits), original)
+
+
 if __name__ == "__main__":
     argv = [a for a in sys.argv[1:]]
     if "--regenerate" in argv:
         entries, manifest = build_corpus(DATA)
         print(f"wrote {len(entries)} files + manifest.json + MANIFEST.md to {DATA}")
         sys.exit(0)
+    if "--mutants" in argv:
+        sys.exit(run_mutants([a for a in argv if a != "--mutants"]))
     if "--quick" in argv:
         argv.remove("--quick")
         os.environ["P02_QUICK"] = "1"

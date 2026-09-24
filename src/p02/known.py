@@ -7,7 +7,8 @@ copy of the numbers came from.  They make no claim about the published source:
 
     DOSSIER             research/P02_DIOPHANTINE_SEPTUPLE/README.md (dated 2026-09-23)
     WEB_SNIPPET         a search-engine snippet of a published page (2026-09-24);
-                        the page itself could not be fetched (egress blocked)
+                        the page itself could not be fetched (egress blocked).
+                        Snippets are summaries by the search engine, not quotations
     MEMORY              recalled by an agent; exact data trusted only because it verifies
     RECONSTRUCTED_HERE  a partial published description (e.g. "this quadruple extends in
                         three ways") completed by our own exact search in this repository
@@ -20,15 +21,19 @@ Contents
 * Gibbs 1999, the first rational sextuple.
 * almost-septuples (a quintuple with two sextuple extensions x, y; only x*y+1 fails, so
   20 of the 21 conditions hold): Gibbs 2016 seeds 1 and 2 (DOSSIER), seed 3
-  (WEB_SNIPPET), and two from the Dujella-Kazalicki-Petricevic quadruple
-  (RECONSTRUCTED_HERE).
-* Gibbs 2016's quadruple with six quintuple extensions (three values WEB_SNIPPET, three
-  RECONSTRUCTED_HERE), plus one sextuple over it.
+  (WEB_SNIPPET), and two implied by the three sextuples over the
+  Dujella-Kazalicki-Petricevic quadruple (the sextuples are WEB_SNIPPET; that they chain
+  into two almost-septuples was noticed here).
+* Gibbs 2016's quadruple with six quintuple extensions (all six WEB_SNIPPET; three of
+  them were first RECONSTRUCTED_HERE by a coset search, and the snippet later confirmed
+  them exactly), plus one sextuple over it (compatibility checked here).
 * Dujella-Kazalicki-Petricevic 2018: a quadruple with three sextuple extensions
-  (quadruple WEB_SNIPPET, extensions RECONSTRUCTED_HERE).
+  (WEB_SNIPPET; first RECONSTRUCTED_HERE, then confirmed exactly by a snippet).
 * a one-parameter family of triples T(t), each with infinitely many sextuples when
   E_T(t) has positive rank (DERIVED_HERE, of DKMS type), with instances for
   t = 3/2, 4/3, 3, 5/2, 4.
+* coset_extensions / reconstruct / family_ranks: PARI reproductions of the coset
+  searches and of the rank claims (optional; need cypari2).
 
 The family T(t) (DERIVED_HERE)
 ------------------------------
@@ -41,17 +46,23 @@ G = (A^2+1)d^2 - 2(C+3A)d + (C^2-4B-3).  On T(t), G = ((C + 3A)d - 1)^2.  Hence
 {a, b, c, d, e_+, e_-} is a rational Diophantine sextuple for EVERY d extending T(t)
 (d = x(T), T in S + 2E(Q)), whenever the six numbers are distinct and nonzero (and,
 under the strict convention, d != 1/(C + 3A), which would make e_+ e_- = -1).
-Observed (PARI, and exact group law in the tests): S = (0,1) has exact order 6 on E_T(t),
-so the torsion is Z/2 x Z/6.  S' = 2S has order 3, and {d, e_+, e_-} =
+Proved (symbolic_checks in regular.py): on the curve of ANY regular triple,
+y(3S) = (C+3A)^2 - (A^2+1), so S = (0,1) has exact order 6 on E_T(t) and the torsion
+is Z/2 x Z/6 (Mazur; PARI agrees).  Conversely every regular triple with
+(C+3A)^2 = A^2 + 1 is T(t) as a set, apart from finitely many degenerate points (the
+condition factors into three rational curves, each parametrized by t).  S' = 2S has order 3, and {d, e_+, e_-} =
 {x(T), x(T+S'), x(T+2S')}.  So the regular extensions of {a,b,c,e_+} are d and e_-.  This
 "natural" 3-cycle cannot give a seventh element.  That matches the dossier's remark
 on the 2026 paper (the point S' must have order 3).  From memory, DKMS 2017 used
 triples with torsion Z/2 x Z/6.  This family is a reconstruction of that mechanism and
 is NOT claimed to be new.
 
-Usage:
-    python3 -m src.p02.known            # verify everything, print a summary
-    python3 -m src.p02.known --list     # also print every sextuple / almost-septuple
+Usage (from the repository root):
+    python3 -m src.p02.known                 # verify everything, print a summary (~0.1 s)
+    python3 -m src.p02.known --list          # also print every sextuple / almost-septuple
+    python3 -m src.p02.known --reconstruct   # also re-run the PARI coset searches behind the
+                                             # RECONSTRUCTED_HERE extension lists and the family
+                                             # rank claims (needs cypari2; ~10 s)
 """
 from __future__ import annotations
 
@@ -62,9 +73,9 @@ from itertools import combinations
 from typing import Dict, FrozenSet, List, Optional, Sequence, Tuple
 
 try:
-    from .regular import InducedCurve, is_diophantine_tuple, quad_ext, rational_sqrt
+    from .regular import InducedCurve, is_diophantine_tuple, monic_model, quad_ext, rational_sqrt
 except ImportError:  # executed as a plain script from src/p02
-    from regular import InducedCurve, is_diophantine_tuple, quad_ext, rational_sqrt
+    from regular import InducedCurve, is_diophantine_tuple, monic_model, quad_ext, rational_sqrt
 
 DOSSIER = "DOSSIER"
 WEB_SNIPPET = "WEB_SNIPPET"
@@ -111,6 +122,7 @@ class KnownObject:
     extensions: Tuple[Fraction, ...] = ()
     sextuple_pairs: Tuple[Tuple[Fraction, Fraction], ...] = ()
     extension_provenance: Dict[str, str] = field(default_factory=dict, compare=False, hash=False)
+    sextuple_pair_provenance: Tuple[str, ...] = ()  # parallel to sextuple_pairs
     notes: str = ""
 
 
@@ -151,8 +163,11 @@ GIBBS_2016_SEED1 = KnownObject(
     name="Gibbs 2016 almost-septuple (seed 1)", kind="almost_septuple",
     elements=_q("243/560", "1147/5040", "1100/63", "7820/567", "95/112"),
     extensions=_q("38269/6480", "196/45"),
-    attribution="P. Gibbs 2016 (listed on Dujella's rational m-tuple page)",
-    provenance=DOSSIER, confidence="high (dossier + web snippet agree; verifies exactly)",
+    attribution="listed on Dujella's rational m-tuple page (ratio.html) as an 'almost "
+                "septuple'.  The snippet of 2026-09-24 credits Gibbs 2016 explicitly with "
+                "seeds 2 and 3 only; seed 1 is presumably Gibbs 2016 as well",
+    provenance=DOSSIER, confidence="high for the numbers (dossier + web snippet agree; "
+                                   "verifies exactly); medium for the attribution",
     notes="196/45 is the regular extension of {a1..a4}; 38269/6480 = d(a1,a2,a4) = "
           "d(a2,a3,a5).  x*y+1 = 1948081/72900.")
 
@@ -161,19 +176,20 @@ GIBBS_2016_SEED2 = KnownObject(
     elements=_q("7657/420", "480/91", "441/260", "425/1092", "191840/273"),
     extensions=_q("13/105", "43953/39605"),
     attribution="P. Gibbs 2016 (listed on Dujella's rational m-tuple page)",
-    provenance=DOSSIER, confidence="high (dossier; verifies exactly)",
+    provenance=DOSSIER, confidence="high (dossier + web snippet agree; verifies exactly)",
     notes="43953/39605 is regular over {a1,a2,a3,a4}; 13/105 is regular over "
           "{a1,a3,a4,a5}.  x*y+1 = 225234/198025.")
 
 GIBBS_2016_SEED3 = KnownObject(
-    name="almost-septuple (seed 3, web snippet)", kind="almost_septuple",
+    name="Gibbs 2016 almost-septuple (seed 3)", kind="almost_septuple",
     elements=_q("518/45", "7344/185", "4004/1665", "25900/690561", "216/185"),
     extensions=_q("100/333", "166600/37"),
-    attribution="listed on Dujella's rational m-tuple page (Gibbs 2016 or DKP 2018; "
-                "the attribution is not visible in the snippet)",
+    attribution="P. Gibbs 2016 (listed on Dujella's rational m-tuple page; the snippet "
+                "says 'In 2016, Gibbs found examples of almost septuples' and lists this "
+                "one together with seed 2)",
     provenance=WEB_SNIPPET,
-    confidence="medium (snippet of dujella.github.io/ratio.html seen by the triage agent "
-               "2026-09-24; verifies exactly)",
+    confidence="high for the numbers (two snippets of ratio.html, 2026-09-24, agree; "
+               "verifies exactly); medium-high for the attribution",
     notes="166600/37 is regular over {a1,a3,a4,a5}; 100/333 = d(a1,a2,a5) = d(a1,a3,a5).")
 
 GIBBS_2016_QUADRUPLE_SIX = KnownObject(
@@ -182,21 +198,24 @@ GIBBS_2016_QUADRUPLE_SIX = KnownObject(
     extensions=_q("98/27", "104/525", "96849/350", "1549429/1376646",
                   "3714303488/6103383075", "7694337252154322/1857424629984075"),
     sextuple_pairs=((Q("98/27"), Q("104/525")),),
-    attribution="P. Gibbs 2016 (quadruple extendable to a quintuple in six ways)",
+    sextuple_pair_provenance=(RECONSTRUCTED_HERE,),
+    attribution="P. Gibbs 2016 (quadruple extendable to a quintuple in six ways; "
+                "probably from Gibbs, 'A survey of rational Diophantine sextuples of low "
+                "height', viXra 1610.0016)",
     provenance=WEB_SNIPPET,
-    extension_provenance={"98/27": WEB_SNIPPET, "104/525": WEB_SNIPPET,
-                          "96849/350": WEB_SNIPPET,
-                          "1549429/1376646": RECONSTRUCTED_HERE,
-                          "3714303488/6103383075": RECONSTRUCTED_HERE,
-                          "7694337252154322/1857424629984075": RECONSTRUCTED_HERE},
-    confidence="quadruple and three extensions from a web snippet (2026-09-24); the "
-               "other three found here and exactly verified.  They are presumably "
-               "Gibbs's six but this cannot be checked offline",
-    notes="Reconstruction: coset P + 2*sum m_i G_i on the monic model of E_{a1a2a3} "
-          "(rank 5 by ellrank, saturated at 100), |m_i| <= 4, keep x with a4*x+1 "
-          "square.  Exactly 6 x found.  Two are the regular extensions of the "
-          "quadruple and 96849/350 = d_-(a1,a3,a4).  The quadruple plus {98/27, 104/525} "
-          "is a sextuple (found here); no other pair of the six is compatible.")
+    extension_provenance={fmt(x): WEB_SNIPPET for x in _q(
+        "98/27", "104/525", "96849/350", "1549429/1376646", "3714303488/6103383075",
+        "7694337252154322/1857424629984075")},
+    confidence="high: the quadruple and all six extensions appear in a web snippet of "
+               "2026-09-24 (12:30 UTC).  Before that snippet was seen, the last three "
+               "had been RECONSTRUCTED_HERE by the coset search below; the match is exact",
+    notes="Reconstruction (python3 -m src.p02.known --reconstruct): the coset "
+          "S + 2*sum m_i G_i on the monic model of E_{a1a2a3} (ellrank [5,5], "
+          "ellsaturation at 100), |m_i| <= 4, keeping x with a4*x+1 a square.  Exactly 6 "
+          "x are found, all already at max|m_i| = 1 (box 6, 371293 points: still 6).  Two "
+          "are the regular extensions of the quadruple, and 96849/350 = d_-(a1,a3,a4).  "
+          "The quadruple plus {98/27, 104/525} is a sextuple (compatibility checked "
+          "here); no other pair of the six is compatible.")
 
 DKP_2018_QUADRUPLE = KnownObject(
     name="Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions",
@@ -207,18 +226,24 @@ DKP_2018_QUADRUPLE = KnownObject(
     sextuple_pairs=((Q("17577/1760"), Q("551/3080")),
                     (Q("551/3080"), Q("10989/280")),
                     (Q("19035/9856"), Q("10989/280"))),
+    sextuple_pair_provenance=(WEB_SNIPPET, WEB_SNIPPET, WEB_SNIPPET),
     attribution="Dujella, Kazalicki, Petricevic 2018 (quadruple extendable to a sextuple "
-                "in three different ways)",
+                "in three different ways; attribution from an earlier snippet)",
     provenance=WEB_SNIPPET,
-    extension_provenance={fmt(x): RECONSTRUCTED_HERE for x in _q(
-        "19035/9856", "10989/280", "551/3080", "17577/1760", "40014926235/38308421536")},
-    confidence="quadruple from a web snippet (2026-09-24); the five quintuple extensions "
-               "and three sextuples were found here and verified exactly; the count of "
-               "three matches the snippet",
-    notes="Coset box |m_i| <= 5 on E_{a1a2a3} (rank 4).  17577/1760 and "
-          "40014926235/38308421536 are the regular extensions.  The sextuples chain as "
-          "{17577/1760, 551/3080}, {551/3080, 10989/280}, {10989/280, 19035/9856}, so "
-          "the quintuples Q+551/3080 and Q+10989/280 are almost-septuples.")
+    extension_provenance={"19035/9856": WEB_SNIPPET, "10989/280": WEB_SNIPPET,
+                          "551/3080": WEB_SNIPPET, "17577/1760": WEB_SNIPPET,
+                          "40014926235/38308421536": RECONSTRUCTED_HERE},
+    confidence="high: a web snippet of 2026-09-24 (12:30 UTC) lists this quadruple with "
+               "exactly the three pairs {10989/280, 551/3080}, {10989/280, 19035/9856}, "
+               "{551/3080, 17577/1760}.  Before that snippet was seen, all five quintuple "
+               "extensions and the three pairs had been RECONSTRUCTED_HERE by the coset "
+               "search below; the match is exact",
+    notes="Reconstruction (python3 -m src.p02.known --reconstruct): coset box "
+          "|m_i| <= 5 on E_{a1a2a3} (ellrank [4,4]), all five found at max|m_i| = 1 (box "
+          "8, 83521 points: still 5).  17577/1760 and 40014926235/38308421536 are the "
+          "regular extensions.  The sextuples chain as {17577/1760, 551/3080}, "
+          "{551/3080, 10989/280}, {10989/280, 19035/9856}, so the quintuples Q+551/3080 "
+          "and Q+10989/280 are almost-septuples.")
 
 # t -> generator (x, y) of E_T(t)(Q) in the original coordinates y^2 = (ax+1)(bx+1)(cx+1).
 # From PARI 2.15.4: ellrank gives rank bounds [1, 1]; ellsaturation(., 100).  Sextuple
@@ -302,6 +327,139 @@ def family_sextuples(ks: Sequence[int] = (1, 2)) -> List[Tuple[Fraction, ...]]:
 
 
 # ----------------------------------------------------------------------------
+# PARI reproduction of the RECONSTRUCTED_HERE extension lists (needs cypari2)
+# ----------------------------------------------------------------------------
+# The box half-widths used for the claims in research/P02_FROZEN_STATEMENT.md.
+RECONSTRUCTION_BOXES = {"Gibbs 2016 quadruple with six quintuple extensions": 4,
+                        "Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions": 5}
+
+
+def new_pari(max_stack: int = 10 ** 9):
+    """A cypari2.Pari() whose stack may grow on demand up to ``max_stack`` bytes.
+
+    PARI prints one "new maximum stack size" warning to stderr.
+    """
+    import cypari2
+
+    pari = cypari2.Pari()
+    pari.default("parisizemax", str(max_stack))
+    return pari
+
+
+def coset_extensions(elements: Sequence, box: int, triple: Tuple[int, int, int] = (0, 1, 2),
+                     saturation: int = 100, pari=None) -> dict:
+    """All x in a box of the coset S + 2E(Q) on E_abc that extend the whole tuple.
+
+    {a, b, c} = the elements at the indices ``triple``.  E_abc is the integral monic
+    model of regular.monic_model.  ``ellrank`` gives independent points, and
+    ``ellsaturation(., saturation)`` saturates them at every prime <= ``saturation``.
+    Call the result G_1..G_r.  The box is
+
+        { S + 2T + 2 sum m_i G_i :  |m_i| <= box,  T in E(Q)_tors }.
+
+    By the 2-descent criterion, x(P) extends {a, b, c} for every P in the box (asserted
+    for every point).  A value x is kept iff x != 0, x is not an element, and e*x + 1 is
+    a rational square for every other element e.
+
+    The search is COMPLETE ONLY FOR THE BOX, and only if G_1..G_r generate E(Q) modulo
+    torsion.  That needs rank_bounds[0] == rank_bounds[1] and the index of <G_i> to have
+    no prime factor above ``saturation``.  The function records both facts.  It makes
+    no claim about x outside the box.
+
+    Returns {"rank_bounds": (r, R), "torsion": [orders], "generators": [(X, Y) on the
+    monic model], "D": D, "box": box, "points": number of coset points examined,
+    "extensions": {x: smallest max|m_i| at which x occurs}}.  Deterministic.
+    Command: python3 -m src.p02.known --reconstruct
+    """
+    if pari is None:
+        pari = new_pari()
+    xs = [Fraction(v) for v in elements]
+    a, b, c = (xs[i] for i in triple)
+    others = [v for i, v in enumerate(xs) if i not in triple]
+    ainvs, D, to_m, _ = monic_model(a, b, c)
+    E = pari.ellinit([str(v) for v in ainvs])
+    k = D * D * a * b * c                      # x = X / k
+    rk = pari.ellrank(E)
+    gens = list(pari.ellsaturation(E, rk[3], saturation)) if len(rk[3]) else []
+    tors = pari.elltors(E)
+    Sm = to_m((Fraction(0), Fraction(1)))
+    S = pari("[%s, %s]" % (Sm[0], Sm[1]))
+    bases, seen_b = [], set()
+    for T in tors[2]:
+        B = pari.elladd(E, S, pari.ellmul(E, T, 2))
+        key = str(B)
+        if key not in seen_b:
+            seen_b.add(key)
+            bases.append(B)
+    mults = [[pari.ellmul(E, G, 2 * m) for m in range(-box, box + 1)] for G in gens]
+    found: Dict[Fraction, int] = {}
+    count = 0
+
+    def leaf(P, norm):
+        nonlocal count
+        for B in bases:
+            Q_ = pari.elladd(E, B, P)
+            count += 1
+            if len(Q_) != 2:                    # point at infinity
+                continue
+            x = Fraction(str(Q_[0])) / k
+            if not all(rational_sqrt(v * x + 1) is not None for v in (a, b, c)):
+                raise AssertionError("2-descent criterion violated at x = %s" % x)
+            if x == 0 or x in xs:
+                continue
+            if all(rational_sqrt(v * x + 1) is not None for v in others):
+                if x not in found or norm < found[x]:
+                    found[x] = norm
+
+    def rec(j, P, norm):
+        if j == len(gens):
+            leaf(P, norm)
+            return
+        for idx, m in enumerate(range(-box, box + 1)):
+            rec(j + 1, pari.elladd(E, P, mults[j][idx]), max(norm, abs(m)))
+
+    rec(0, [0], 0)
+    return {"rank_bounds": (int(rk[0]), int(rk[1])),
+            "torsion": [int(v) for v in tors[1]],
+            "generators": [(Fraction(str(G[0])), Fraction(str(G[1]))) for G in gens],
+            "D": D, "box": box, "points": count, "extensions": found}
+
+
+def reconstruct(boxes: Optional[Dict[str, int]] = None) -> List[Tuple[KnownObject, dict, bool]]:
+    """Re-run the coset searches behind the RECONSTRUCTED_HERE extension lists.
+
+    Returns (object, coset_extensions result, matches) triples.  ``matches`` is True
+    iff the set found equals the stored ``extensions``.
+    """
+    pari = new_pari()
+    boxes = dict(RECONSTRUCTION_BOXES if boxes is None else boxes)
+    out = []
+    for o in MULTI_EXTENSIONS:
+        if o.name not in boxes:
+            continue
+        res = coset_extensions(o.elements, boxes[o.name], pari=pari)
+        out.append((o, res, set(res["extensions"]) == set(o.extensions)))
+    return out
+
+
+def family_ranks(ts: Optional[Sequence] = None) -> Dict[Fraction, Tuple[int, int, List[int]]]:
+    """{t: (lower, upper, torsion orders)} for E_T(t) from PARI's ellrank / elltors (needs cypari2).
+
+    Defaults to the t of FAMILY_GENERATORS (claimed rank 1) and FAMILY_RANK0_EXAMPLES
+    (claimed rank 0).  The torsion should be [6, 2] (Z/2 x Z/6) for every t.
+    """
+    pari = new_pari()
+    ts = list(FAMILY_GENERATORS) + list(FAMILY_RANK0_EXAMPLES) if ts is None else [Fraction(t) for t in ts]
+    out = {}
+    for t in ts:
+        ainvs, _, _, _ = monic_model(*family_triple(t))
+        E = pari.ellinit([str(v) for v in ainvs])
+        rk = pari.ellrank(E)
+        out[t] = (int(rk[0]), int(rk[1]), [int(v) for v in pari.elltors(E)[1]])
+    return out
+
+
+# ----------------------------------------------------------------------------
 # listing functions
 # ----------------------------------------------------------------------------
 @dataclass(frozen=True)
@@ -338,9 +496,10 @@ def known_sextuples(family_ks: Sequence[int] = (1, 2)) -> List[Sextuple]:
         for x in o.extensions:
             add(o.elements + (x,), o.name + " + " + fmt(x), o.provenance)
     for o in MULTI_EXTENSIONS:
-        for x, y in o.sextuple_pairs:
-            add(o.elements + (x, y), "%s + {%s, %s}" % (o.name, fmt(x), fmt(y)),
-                RECONSTRUCTED_HERE)
+        for k, (x, y) in enumerate(o.sextuple_pairs):
+            prov = o.sextuple_pair_provenance[k] if k < len(o.sextuple_pair_provenance) \
+                else RECONSTRUCTED_HERE
+            add(o.elements + (x, y), "%s + {%s, %s}" % (o.name, fmt(x), fmt(y)), prov)
     for s in family_sextuples(family_ks):
         add(s, "family T(t=%s), d=%s" % (_family_t_of(s), fmt(s[3])), DERIVED_HERE)
     return list(seen.values())
@@ -445,7 +604,22 @@ def main(argv: Sequence[str]) -> int:
                 a.provenance, ", ".join(fmt(x) for x in a.quintuple), fmt(a.x), fmt(a.y),
                 fmt(a.x * a.y + 1)))
             print("         from %s" % a.source)
-    return 0 if (bad == 0 and ok_sx == len(sx) and ok_as == len(ass)) else 1
+    ok_rec = True
+    if "--reconstruct" in argv:
+        for o, res, match in reconstruct():
+            ok_rec &= match
+            print("%-4s coset search: %s" % ("OK" if match else "FAIL", o.name))
+            print("     rank bounds %s, torsion %s, box |m_i| <= %d, %d coset points, %d extensions:"
+                  % (res["rank_bounds"], res["torsion"], res["box"], res["points"], len(res["extensions"])))
+            for x, norm in sorted(res["extensions"].items()):
+                print("       %s   (first at max|m_i| = %d)" % (fmt(x), norm))
+        for t, (lo, hi, tors) in family_ranks().items():
+            want = 1 if t in FAMILY_GENERATORS else 0
+            ok = lo == hi == want and tors == [6, 2]
+            ok_rec &= ok
+            print("%-4s family T(%s): ellrank bounds [%d, %d], torsion %s"
+                  % ("OK" if ok else "FAIL", fmt(t), lo, hi, tors))
+    return 0 if (bad == 0 and ok_sx == len(sx) and ok_as == len(ass) and ok_rec) else 1
 
 
 if __name__ == "__main__":

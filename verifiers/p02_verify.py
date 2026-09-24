@@ -19,11 +19,15 @@ Certificate format (full spec: ``verifiers/P02_VERIFIERS.md``)::
 
 An element is a JSON integer, or a JSON string matching
 ``[+-]?[0-9]+(/[+-]?[0-9]+)?``. Leading zeros and negative denominators are
-allowed. The denominator must be nonzero. Other top-level keys are ignored,
-but the whole input must be strict JSON (RFC 8259) in UTF-8: no BOM, no
-NaN/Infinity, no duplicate key in any object, and nesting of at most 128
-levels. A JSON number with a fraction or exponent (``3.0``, ``3e0``) is not
-an element. There must be at least 2 elements.
+allowed. The denominator must be nonzero. Only the top-level key "elements"
+is read; other keys (including an "elements" key inside a nested object) are
+ignored, but the whole input must be strict JSON (RFC 8259) in UTF-8: no
+BOM, no NaN/Infinity, no duplicate key in any object, and nesting of at most
+128 levels. A JSON number with a fraction or exponent (``3.0``, ``3e0``) is
+not an element. There must be at least 2 elements. The JSON layer is
+CPython's ``json`` module with its C scanner (``_json``). If that scanner is
+not in use, A refuses to run (INTERNAL_ERROR, exit 2), because the
+pure-Python fallback is less strict (it accepts ``"\\u1_23"``).
 
 A certificate is ACCEPTED iff all of the following hold:
   * m == --size (default 7; ``--size any`` allows any m >= 2);
@@ -31,14 +35,20 @@ A certificate is ACCEPTED iff all of the following hold:
   * the elements are pairwise distinct by value (``"2/4"`` equals ``"1/2"``);
   * every a_i*a_j + 1 is a rational square;
   * with ``--positive``: every element is > 0.
-a_i*a_j + 1 = 0 is literally 0 = 0^2. By default it is ACCEPTED, with a
-``WARNING ZERO_SQUARE`` line and the flag ZERO_SQUARE in the summary.
-``--strict`` REJECTS it.
+a_i*a_j + 1 = 0 is literally 0 = 0^2, but whether P02 allows it is not settled
+(research/P02_FROZEN_STATEMENT.md section 2). By default such a certificate
+gets its own verdict, ACCEPT_ZERO_SQUARE, with exit code 3, a
+``WARNING ZERO_SQUARE`` line and the flag ZERO_SQUARE in the summary. So exit
+0 always means that the strict definition holds. ``--strict`` REJECTS it.
 
-Exit codes: 0 ACCEPT, 1 REJECT, 2 MALFORMED (also usage errors and unreadable
-input). The last line of each certificate's output is the machine-readable
-summary ``P02_SUMMARY {json}``. Verifier B prints the same text, apart from
-the first line and the "verifier" field.
+Exit codes: 0 ACCEPT, 1 REJECT, 2 MALFORMED or no verdict (usage error,
+unreadable input, output error, out of memory, internal error; these print
+USAGE_ERROR, CANNOT_READ, OUTPUT_ERROR, OUT_OF_MEMORY or INTERNAL_ERROR on
+stderr), 3 ACCEPT_ZERO_SQUARE. The last line of each certificate's output is
+the machine-readable summary ``P02_SUMMARY {json}``. Verifier B prints the same text, apart from
+the first line (``P02_VERIFIER ...``), the "verifier" field, and the free-text
+detail of a MALFORMED verdict (the ``MALFORMED ...`` line and the "error"
+field).
 
 Commands (run from the repository root)::
 
@@ -58,6 +68,7 @@ In-process use (the tests do this)::
 """
 
 import json
+import json.scanner
 import re
 import sys
 from fractions import Fraction
@@ -65,8 +76,11 @@ from math import isqrt
 
 VERIFIER_ID = "A-python"
 HEADER = "P02_VERIFIER A python3 fractions.Fraction+math.isqrt"
-EXIT_ACCEPT, EXIT_REJECT, EXIT_MALFORMED = 0, 1, 2
-VERDICT_NAME = {EXIT_ACCEPT: "ACCEPT", EXIT_REJECT: "REJECT", EXIT_MALFORMED: "MALFORMED"}
+EXIT_ACCEPT, EXIT_REJECT, EXIT_MALFORMED, EXIT_ACCEPT_ZERO_SQUARE = 0, 1, 2, 3
+VERDICT_NAME = {EXIT_ACCEPT: "ACCEPT", EXIT_REJECT: "REJECT", EXIT_MALFORMED: "MALFORMED",
+                EXIT_ACCEPT_ZERO_SQUARE: "ACCEPT_ZERO_SQUARE"}
+# --stream exits with the worst verdict: ACCEPT < ACCEPT_ZERO_SQUARE < REJECT < MALFORMED.
+SEVERITY = {EXIT_ACCEPT: 0, EXIT_ACCEPT_ZERO_SQUARE: 1, EXIT_REJECT: 2, EXIT_MALFORMED: 3}
 MAX_DEPTH = 128
 DEFAULT_SIZE = 7
 MAX_SIZE_OPTION = 1000000
@@ -81,6 +95,10 @@ _ELEMENT_RE = re.compile(r"([+-]?)([0-9]+)(?:/([+-]?)([0-9]+))?")
 
 class Malformed(ValueError):
     """The input is not a well-formed certificate."""
+
+
+class InternalError(RuntimeError):
+    """A cannot give a trustworthy verdict (not a property of the input)."""
 
 
 class _JsonFloat:
@@ -152,9 +170,14 @@ def parse_certificate(data):
         text = data.decode("utf-8")  # strict: no overlongs, surrogates or > U+10FFFF
     except UnicodeDecodeError as exc:
         raise Malformed(f"input is not valid UTF-8 (byte {exc.start})") from None
+    decoder = json.JSONDecoder(object_pairs_hook=_object_pairs,
+                               parse_constant=_reject_constant, parse_float=_JsonFloat)
+    c_scanner = json.scanner.c_make_scanner
+    if c_scanner is None or not isinstance(decoder.scan_once, c_scanner):
+        # The pure-Python scanner accepts "\u1_23" and non-ASCII digits after an ASCII one.
+        raise InternalError("CPython's C JSON scanner (_json) is not in use; A would not be strict")
     try:
-        doc = json.loads(text, object_pairs_hook=_object_pairs,
-                         parse_constant=_reject_constant, parse_float=_JsonFloat)
+        doc = decoder.decode(text)
     except Malformed:
         raise
     except RecursionError:
@@ -243,8 +266,14 @@ def check(elements, size=DEFAULT_SIZE, strict=False, positive=False, quiet=False
                       for i, j in zero_square]
         else:
             lines += [f"WARNING ZERO_SQUARE pair {i} {j}: a{i}*a{j}+1 = 0 = 0^2, "
-                      f"accepted by default (--strict rejects it)" for i, j in zero_square]
-    code = EXIT_REJECT if reasons else EXIT_ACCEPT
+                      f"accepted only under the literal convention (--strict rejects it)"
+                      for i, j in zero_square]
+    if reasons:
+        code = EXIT_REJECT
+    elif zero_square:
+        code = EXIT_ACCEPT_ZERO_SQUARE
+    else:
+        code = EXIT_ACCEPT
     summary = {
         "verifier": VERIFIER_ID,
         "verdict": VERDICT_NAME[code],
@@ -271,7 +300,10 @@ def check(elements, size=DEFAULT_SIZE, strict=False, positive=False, quiet=False
 
 
 def verify_bytes(data, size=DEFAULT_SIZE, strict=False, positive=False, quiet=False):
-    """One certificate (bytes) -> (exit_code, lines). Never raises on bad input."""
+    """One certificate (bytes) -> (exit_code, lines). Never raises on bad input.
+
+    Raises InternalError when no trustworthy verdict is possible (see parse_certificate).
+    """
     try:
         elements = parse_certificate(data)
     except Malformed as exc:
@@ -291,14 +323,14 @@ def render(data, size=DEFAULT_SIZE, strict=False, positive=False, quiet=False, s
     if not stream:
         code, block = verify_bytes(data, size, strict, positive, quiet)
         return code, lines + block
-    counts = {EXIT_ACCEPT: 0, EXIT_REJECT: 0, EXIT_MALFORMED: 0}
+    counts = {EXIT_ACCEPT: 0, EXIT_ACCEPT_ZERO_SQUARE: 0, EXIT_REJECT: 0, EXIT_MALFORMED: 0}
     worst = EXIT_ACCEPT
     for number, line in enumerate(data.split(b"\n"), 1):
-        if not line.strip(b" \t\r"):
+        if not line.strip(b" \t\r"):  # blank: only space, tab, CR (not VT or FF)
             continue
         code, block = verify_bytes(line, size, strict, positive, quiet)
         counts[code] += 1
-        worst = max(worst, code)
+        worst = max(worst, code, key=SEVERITY.__getitem__)
         lines.append(f"=== certificate {number}")
         lines += block
     total = sum(counts.values())
@@ -306,19 +338,22 @@ def render(data, size=DEFAULT_SIZE, strict=False, positive=False, quiet=False, s
         lines.append("NO_CERTIFICATES")
         worst = EXIT_MALFORMED
     stream_summary = {"verifier": VERIFIER_ID, "certificates": total,
-                      "accept": counts[EXIT_ACCEPT], "reject": counts[EXIT_REJECT],
-                      "malformed": counts[EXIT_MALFORMED], "exit": worst}
+                      "accept": counts[EXIT_ACCEPT],
+                      "accept_zero_square": counts[EXIT_ACCEPT_ZERO_SQUARE],
+                      "reject": counts[EXIT_REJECT], "malformed": counts[EXIT_MALFORMED],
+                      "exit": worst}
     lines.append("P02_STREAM_SUMMARY " + json.dumps(stream_summary, separators=(",", ":")))
     return worst, lines
 
 
 USAGE = """usage: p02_verify.py [--size N|any] [--strict] [--positive] [--quiet] [--stream] CERT.json|-
   --size N    require exactly N elements (default 7); --size any allows any m >= 2
-  --strict    reject a pair with a_i*a_j+1 = 0 (default: accept it, flag ZERO_SQUARE)
+  --strict    reject a pair with a_i*a_j+1 = 0 (default: verdict ACCEPT_ZERO_SQUARE, exit 3)
   --positive  also require every element > 0
   --quiet     omit the per-element and per-pair lines
   --stream    one certificate per line; blank lines are skipped
-exit: 0 ACCEPT, 1 REJECT, 2 MALFORMED / usage error / unreadable input"""
+exit: 0 ACCEPT, 1 REJECT, 2 MALFORMED / usage error / unreadable input / output or
+internal error (no verdict), 3 ACCEPT_ZERO_SQUARE (valid only if a_i*a_j+1 = 0 counts)"""
 
 
 def _parse_size(text):
@@ -333,7 +368,34 @@ def _parse_size(text):
 
 
 def main(argv=None):
-    argv = sys.argv[1:] if argv is None else argv
+    """Command line entry point; returns the exit code.
+
+    Any failure that is not a verdict (an output error such as a full disk or a
+    closed pipe, out of memory, an internal error) returns 2 with a message on
+    stderr, never 1: exit 1 always means REJECT.
+    """
+    try:
+        return _main(sys.argv[1:] if argv is None else argv)
+    except MemoryError:
+        _report_failure("OUT_OF_MEMORY")
+    except InternalError as exc:
+        _report_failure(f"INTERNAL_ERROR {exc}")
+    except OSError as exc:  # writing stdout failed (ENOSPC, EPIPE, ...)
+        _report_failure(f"OUTPUT_ERROR {exc.strerror or exc}")
+    except Exception as exc:  # a bug in A: no verdict, and not the REJECT code
+        _report_failure(f"INTERNAL_ERROR {type(exc).__name__}: {exc}")
+    return EXIT_MALFORMED
+
+
+def _report_failure(message):
+    try:
+        sys.stderr.write(message + "\n")
+        sys.stderr.flush()
+    except Exception:
+        pass
+
+
+def _main(argv):
     size, strict, positive, quiet, stream, path = DEFAULT_SIZE, False, False, False, False, None
     k = 0
     try:
@@ -348,7 +410,7 @@ def main(argv=None):
             elif arg == "--stream":
                 stream = True
             elif arg in ("-h", "--help"):
-                print(USAGE)
+                _write_all((USAGE + "\n").encode())
                 return 0
             elif arg == "--size" or arg.startswith("--size="):
                 if arg == "--size":
@@ -381,9 +443,28 @@ def main(argv=None):
         print(f"CANNOT_READ {path}: {exc.strerror}", file=sys.stderr)
         return EXIT_MALFORMED
     code, lines = render(data, size, strict, positive, quiet, stream)
-    sys.stdout.write("\n".join(lines) + "\n")
-    sys.stdout.flush()
+    _write_all(("\n".join(lines) + "\n").encode())
     return code
+
+
+def _write_all(data):
+    """Write bytes to stdout completely, or raise OSError.
+
+    With PYTHONUNBUFFERED=1 (or -u), sys.stdout.write() can return after a short
+    write (for example when the reader closes a pipe) and drop the rest without an
+    error. So the bytes go to the unbuffered file object, and every count is
+    checked: the next write raises instead. Nothing stays buffered after a
+    failure, so the interpreter's final flush cannot fail again (exit 120).
+    """
+    sys.stdout.flush()
+    out = sys.stdout.buffer
+    out = getattr(out, "raw", out)  # the FileIO under a BufferedWriter, if there is one
+    view = memoryview(data)
+    while view:
+        written = out.write(view)
+        if not written:  # None (would block) or 0: no progress
+            raise OSError("standard output accepts no more data")
+        view = view[written:]
 
 
 if __name__ == "__main__":

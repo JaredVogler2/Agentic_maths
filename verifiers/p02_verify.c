@@ -22,11 +22,17 @@
  *
  * Certificate format, verdict rules and output lines are documented in
  * verifiers/P02_VERIFIERS.md. Default: exactly 7 elements (--size N or
- * --size any to change). a_i*a_j + 1 = 0 is ACCEPTED as 0 = 0^2 with a
- * WARNING ZERO_SQUARE line, and --strict rejects it.
+ * --size any to change). Only the top-level key "elements" is read; an
+ * "elements" key inside a nested object is ignored JSON. a_i*a_j + 1 = 0 is
+ * 0 = 0^2, but whether P02 allows it is not settled: by default such a
+ * certificate gets its own verdict ACCEPT_ZERO_SQUARE (exit 3) with a
+ * WARNING ZERO_SQUARE line, so exit 0 always means the strict definition
+ * holds. --strict rejects it.
  *
- * Exit codes: 0 ACCEPT, 1 REJECT, 2 MALFORMED (also usage errors, unreadable
- * input, out of memory).
+ * Exit codes: 0 ACCEPT, 1 REJECT, 2 MALFORMED or no verdict (usage error,
+ * unreadable input, output error, out of memory; stderr then has
+ * USAGE_ERROR, CANNOT_READ, OUTPUT_ERROR or OUT_OF_MEMORY), 3
+ * ACCEPT_ZERO_SQUARE. A closed output pipe kills the program with SIGPIPE.
  *
  * Build (needs GMP headers: apt-get install -y libgmp-dev):
  *   gcc -O2 -std=c99 -Wall -Wextra -o /tmp/p02_verify verifiers/p02_verify.c -lgmp
@@ -53,7 +59,28 @@
 #define VERIFIER_ID "B-c-gmp"
 #define HEADER "P02_VERIFIER B C+GMP cross-multiplication"
 
-enum { EXIT_ACCEPT = 0, EXIT_REJECT = 1, EXIT_MALFORMED = 2 };
+enum { EXIT_ACCEPT = 0, EXIT_REJECT = 1, EXIT_MALFORMED = 2, EXIT_ACCEPT_ZERO_SQUARE = 3 };
+
+static const char *verdict_name(int code)
+{
+    switch (code) {
+    case EXIT_ACCEPT: return "ACCEPT";
+    case EXIT_REJECT: return "REJECT";
+    case EXIT_ACCEPT_ZERO_SQUARE: return "ACCEPT_ZERO_SQUARE";
+    default: return "MALFORMED";
+    }
+}
+
+/* --stream exits with the worst verdict: ACCEPT < ACCEPT_ZERO_SQUARE < REJECT < MALFORMED. */
+static int severity(int code)
+{
+    switch (code) {
+    case EXIT_ACCEPT: return 0;
+    case EXIT_ACCEPT_ZERO_SQUARE: return 1;
+    case EXIT_REJECT: return 2;
+    default: return 3;
+    }
+}
 
 /* ------------------------------------------------------------------ memory */
 
@@ -821,15 +848,20 @@ static int verify_one(const unsigned char *s, size_t n, const Options *o)
             printf("ZERO_SQUARE pair %lu %lu: a%lu*a%lu+1 = 0, rejected under --strict\n", a, b, a, b);
         else
             printf("WARNING ZERO_SQUARE pair %lu %lu: a%lu*a%lu+1 = 0 = 0^2, "
-                   "accepted by default (--strict rejects it)\n", a, b, a, b);
+                   "accepted only under the literal convention (--strict rejects it)\n", a, b, a, b);
     }
     if (o->strict && zsq.n)
         reasons[nreasons++] = "ZERO_SQUARE_STRICT";
-    code = nreasons ? EXIT_REJECT : EXIT_ACCEPT;
+    if (nreasons)
+        code = EXIT_REJECT;
+    else if (zsq.n)
+        code = EXIT_ACCEPT_ZERO_SQUARE;
+    else
+        code = EXIT_ACCEPT;
 
-    printf("VERDICT %s\n", code ? "REJECT" : "ACCEPT");
+    printf("VERDICT %s\n", verdict_name(code));
     printf("P02_SUMMARY {\"verifier\":\"%s\",\"verdict\":\"%s\",\"exit\":%d,\"m\":%lu,",
-           VERIFIER_ID, code ? "REJECT" : "ACCEPT", code, (unsigned long)m);
+           VERIFIER_ID, verdict_name(code), code, (unsigned long)m);
     if (o->size)
         printf("\"size_required\":%lu,", o->size);
     else
@@ -863,11 +895,22 @@ static void usage(FILE *f)
 {
     fputs("usage: p02_verify [--size N|any] [--strict] [--positive] [--quiet] [--stream] CERT.json|-\n"
           "  --size N    require exactly N elements (default 7); --size any allows any m >= 2\n"
-          "  --strict    reject a pair with a_i*a_j+1 = 0 (default: accept it, flag ZERO_SQUARE)\n"
+          "  --strict    reject a pair with a_i*a_j+1 = 0 (default: verdict ACCEPT_ZERO_SQUARE, exit 3)\n"
           "  --positive  also require every element > 0\n"
           "  --quiet     omit the per-element and per-pair lines\n"
           "  --stream    one certificate per line; blank lines are skipped\n"
-          "exit: 0 ACCEPT, 1 REJECT, 2 MALFORMED / usage error / unreadable input\n", f);
+          "exit: 0 ACCEPT, 1 REJECT, 2 MALFORMED / usage error / unreadable input / output or\n"
+          "internal error (no verdict), 3 ACCEPT_ZERO_SQUARE (valid only if a_i*a_j+1 = 0 counts)\n", f);
+}
+
+/* Flush stdout. A failed write is never a verdict: exit 2 with OUTPUT_ERROR. */
+static int finish_output(int code)
+{
+    if (fflush(stdout) != 0 || ferror(stdout)) {
+        fputs("OUTPUT_ERROR cannot write standard output\n", stderr);
+        return EXIT_MALFORMED;
+    }
+    return code;
 }
 
 static int usage_error(const char *what)
@@ -943,7 +986,7 @@ int main(int argc, char **argv)
             o.stream = 1;
         } else if (strcmp(a, "-h") == 0 || strcmp(a, "--help") == 0) {
             usage(stdout);
-            return 0;
+            return finish_output(0);
         } else if (strcmp(a, "--size") == 0 || strncmp(a, "--size=", 7) == 0) {
             const char *value = a[6] == '=' ? a + 7 : (k + 1 < argc ? argv[++k] : NULL);
             if (!value)
@@ -975,7 +1018,7 @@ int main(int argc, char **argv)
     if (!o.stream) {
         code = verify_one(input.b ? input.b : (const unsigned char *)"", input.n, &o);
     } else {
-        size_t start = 0, line_no = 0, counts[3] = {0, 0, 0};
+        size_t start = 0, line_no = 0, counts[4] = {0, 0, 0, 0}, total;
         code = EXIT_ACCEPT;
         while (start <= input.n) {
             size_t end = start, k2;
@@ -983,7 +1026,7 @@ int main(int argc, char **argv)
             while (end < input.n && input.b[end] != '\n')
                 end++;
             line_no++;
-            for (k2 = start; k2 < end; k2++)
+            for (k2 = start; k2 < end; k2++) /* blank: only space, tab, CR (not VT or FF) */
                 if (input.b[k2] != ' ' && input.b[k2] != '\t' && input.b[k2] != '\r') {
                     blank = 0;
                     break;
@@ -992,24 +1035,24 @@ int main(int argc, char **argv)
                 printf("=== certificate %lu\n", (unsigned long)line_no);
                 c = verify_one(input.b + start, end - start, &o);
                 counts[c]++;
-                if (c > code)
+                if (severity(c) > severity(code))
                     code = c;
             }
             if (end >= input.n)
                 break;
             start = end + 1;
         }
-        if (counts[0] + counts[1] + counts[2] == 0) {
+        total = counts[0] + counts[1] + counts[2] + counts[3];
+        if (total == 0) {
             printf("NO_CERTIFICATES\n");
             code = EXIT_MALFORMED;
         }
         printf("P02_STREAM_SUMMARY {\"verifier\":\"%s\",\"certificates\":%lu,\"accept\":%lu,"
-               "\"reject\":%lu,\"malformed\":%lu,\"exit\":%d}\n",
-               VERIFIER_ID, (unsigned long)(counts[0] + counts[1] + counts[2]),
-               (unsigned long)counts[0], (unsigned long)counts[1], (unsigned long)counts[2], code);
+               "\"accept_zero_square\":%lu,\"reject\":%lu,\"malformed\":%lu,\"exit\":%d}\n",
+               VERIFIER_ID, (unsigned long)total, (unsigned long)counts[EXIT_ACCEPT],
+               (unsigned long)counts[EXIT_ACCEPT_ZERO_SQUARE], (unsigned long)counts[EXIT_REJECT],
+               (unsigned long)counts[EXIT_MALFORMED], code);
     }
     buf_free(&input);
-    if (fflush(stdout) != 0)
-        return EXIT_MALFORMED;
-    return code;
+    return finish_output(code);
 }

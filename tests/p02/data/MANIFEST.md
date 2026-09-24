@@ -11,7 +11,7 @@ Each file is run through verifier A (`verifiers/p02_verify.py`) and verifier B (
 | any_strict | `--size any --strict` |
 | any_positive | `--size any --positive` |
 
-Files: 125 (28 positive, 16 negative, 81 malformed). Machine-readable copy: `manifest.json`.
+Files: 161 (37 positive, 18 negative, 106 malformed). Machine-readable copy: `manifest.json`.
 
 | file | sha256 | m | default | any | any_strict | any_positive | description |
 |---|---|---|---|---|---|---|---|
@@ -29,8 +29,8 @@ Files: 125 (28 positive, 16 negative, 81 malformed). Machine-readable copy: `man
 | `pos_unreduced_raw_nonsquare.json` | `42be477bc8acd19e0a1305d1a6ae933bcd1cf54152caede6a15c4c269b01b546` | 2 | REJECT | ACCEPT | ACCEPT | ACCEPT | 3*1+1 = 4; unreduced cross product is 8/2, whose raw parts are not squares |
 | `pos_negative_denominators.json` | `39e1c58f4a17128c0895ecaf6a1ee7355fa1fcecd42315a19365d5920f049bef` | 3 | REJECT | ACCEPT | ACCEPT | REJECT | {-3, -1, -8} written with negative denominators; all pairs squares (4, 25, 9) |
 | `pos_negative_elements.json` | `29c2bbcb6aa9e74fa626e02ef9744d4c550be56fc3d8d3afdd9b6e08be3d5038` | 3 | REJECT | ACCEPT | ACCEPT | REJECT | {-1/3, 5/3, 8/3}: valid; rejected only with --positive |
-| `pos_zero_square_triple.json` | `4eb289cae4dd81bb190f7981092edc40ba0b46512d0623ffc16009f4ae9ac09c` | 3 | REJECT | ACCEPT | REJECT | REJECT | 1*(-1)+1 = 0 = 0^2: ACCEPT with ZERO_SQUARE flag by default, REJECT under --strict |
-| `pos_zero_square_2.json` | `40b752b464bef06b1fb26ad0b4a3455b6f7d57c83e018ed7f74397172499c0a3` | 3 | REJECT | ACCEPT | REJECT | REJECT | {a, -1/a, a-1/a} with a = 2: one zero square |
+| `pos_zero_square_triple.json` | `4eb289cae4dd81bb190f7981092edc40ba0b46512d0623ffc16009f4ae9ac09c` | 3 | REJECT | ACCEPT_ZERO_SQUARE | REJECT | REJECT | 1*(-1)+1 = 0 = 0^2: ACCEPT_ZERO_SQUARE (exit 3) by default, REJECT under --strict |
+| `pos_zero_square_2.json` | `40b752b464bef06b1fb26ad0b4a3455b6f7d57c83e018ed7f74397172499c0a3` | 3 | REJECT | ACCEPT_ZERO_SQUARE | REJECT | REJECT | {a, -1/a, a-1/a} with a = 2: one zero square |
 | `pos_huge_integer_quadruple.json` | `e6abe84d2c30aed1731e9acbe0e8f404740814d069ad6feee7d1a1da20d2dc70` | 4 | REJECT | ACCEPT | ACCEPT | ACCEPT | 300-digit {k-1, k+1, 4k, 16k^3-4k} as JSON integers (up to 901 digits) |
 | `pos_huge_rational_triple.json` | `0c3d370986bb0bfe7480e6c8950705ea5be45f96861837d5f2fbf56dbb60faf7` | 3 | REJECT | ACCEPT | ACCEPT | REJECT | {a, (r^2-1)/a, a+b+2r} with 300-digit numerators and denominators |
 | `pos_huge_quintuple.json` | `cba06bf8d6d3355a50e38933eed5398cc5e25518743a04ac308084c05e8bb96b` | 5 | REJECT | ACCEPT | ACCEPT | ACCEPT | Dujella extension of the 300-digit quadruple (element 5 has thousands of digits) |
@@ -59,6 +59,17 @@ Files: 125 (28 positive, 16 negative, 81 malformed). Machine-readable copy: `man
 | `neg_gibbs1999_eps.json` | `4dd4f8003141a7f2e8b4743da6c07a0182353f84c7d6acfd1f7a7a71f99cccdb` | 6 | REJECT | REJECT | REJECT | REJECT | Gibbs sextuple with a1 + 1/192^2 |
 | `neg_many_violations.json` | `2ef7dbbcde3510d3ff0760170cc51f9d4af27029054e70cdc82e615bfd92bd15` | 6 | REJECT | REJECT | REJECT | REJECT | zero, duplicate, zero square and non-squares at once |
 | `neg_m40_random.json` | `db4434f858c8e3fc4dbf1d32c261a20e64f2b2174e73870b6bdd61da1d990e31` | 40 | REJECT | REJECT | REJECT | REJECT | 40 random rationals (780 pairs) |
+| `pos_nested_elements_after.json` | `70cdfef71017b1ef2fe1230652c90146ec2823c8fcf9bc863b135aa17d286555` | 2 | REJECT | ACCEPT | ACCEPT | ACCEPT | nested "elements" [1, 2] after the top-level key is ignored |
+| `pos_nested_elements_before.json` | `a2bae731bdc05801538df174ad5aa23569c8f93e263362e4da3d1ba71c0243f0` | 2 | REJECT | ACCEPT | ACCEPT | ACCEPT | nested "elements" [5, 7, 9] before the top-level key is ignored |
+| `pos_nested_elements_in_array.json` | `5a47a95dd118a1fa422d608e35377564f2e376eb149b887b402e7c05cd142402` | 2 | REJECT | ACCEPT | ACCEPT | ACCEPT | nested "elements" keys in an array of objects are ignored |
+| `pos_nested_elements_wrong_types.json` | `bfe04b9100f80c1be948e452d2727292af6bac0c77366434f63eed9635d7e079` | 2 | REJECT | ACCEPT | ACCEPT | ACCEPT | nested "elements" values of the wrong type (string, float, bad items, escaped key) are ignored |
+| `neg_nested_valid_under_invalid_top.json` | `dc9fdd8235cc42a12c56847b8295917f2106e2d7ead7c665cf21567d93dabeb5` | 2 | REJECT | REJECT | REJECT | REJECT | top-level {1, 2} fails (1*2+1 = 3); the valid nested {1, 3} does not count |
+| `neg_nested_valid_before_invalid_top.json` | `46513e0b1cb8fa0b3e4ca8cf48e641701821c146e6af8ae50153ce158a0f715e` | 2 | REJECT | REJECT | REJECT | REJECT | top-level {1, 2} fails; valid nested tuples before and after it do not count |
+| `pos_all_short_escapes.json` | `e67a2927d83851279b4cd5d15844634ab2a181c4ff8ca589057af9ced4b73ccb` | 2 | REJECT | ACCEPT | ACCEPT | ACCEPT | every short escape \" \\ \/ \b \f \n \r \t in an ignored string |
+| `pos_short_escape_keys.json` | `cb5df621a14a3bf81db1db0f07342fc4c845c18aa97aa2f5e4dcfb4bf70a55fb` | 2 | REJECT | ACCEPT | ACCEPT | ACCEPT | keys that are distinct only if every short escape is decoded to its own character |
+| `pos_uppercase_hex_escapes.json` | `59a7c9264a095757822c3d8ca7a7777b79abc9c3fa544b5291df54edf223838f` | 2 | REJECT | ACCEPT | ACCEPT | ACCEPT | uppercase \u hex: '/' written as \u002F in an element; A-F in an ignored string |
+| `pos_object_nesting_128.json` | `1b3261d00263f6d6ff366a6f2533d8c340443f719d32db14a4df47c09d8e4247` | 2 | REJECT | ACCEPT | ACCEPT | ACCEPT | object-only nesting depth exactly 128 (the limit) |
+| `pos_mixed_nesting_128.json` | `5a4857d9a235cf4156c23232319f8803462106e4e5cee0d18ef66b5f712f399b` | 2 | REJECT | ACCEPT | ACCEPT | ACCEPT | alternating array/object nesting depth exactly 128 |
 | `bad_empty.json` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | - | MALFORMED | MALFORMED | MALFORMED | MALFORMED | empty input |
 | `bad_whitespace_only.json` | `9247c4e67aa623db26799dcb1023c0fb9ffbbb2d85a93c1ef3f50f00f0fc4136` | - | MALFORMED | MALFORMED | MALFORMED | MALFORMED | whitespace only |
 | `bad_bom.json` | `3d23855919d9f1ee0931b0d4a8e2942957bfdf65974b93c9ccf04d3c2f52f8f6` | - | MALFORMED | MALFORMED | MALFORMED | MALFORMED | UTF-8 byte order mark |
@@ -140,8 +151,44 @@ Files: 125 (28 positive, 16 negative, 81 malformed). Machine-readable copy: `man
 | `bad_duplicate_key_surrogate_pair.json` | `0cc6f9b821ef72b9b762c0608d12bfbfbae0c8506d0b7487459b8ba0ede2144b` | - | MALFORMED | MALFORMED | MALFORMED | MALFORMED | escaped surrogate pair equals the raw character |
 | `bad_nesting_129.json` | `d64f6ff5ac726fe00e6a5c3b773eafa5ebc81ded1b0c4b3a234ff28af4bc7e9b` | - | MALFORMED | MALFORMED | MALFORMED | MALFORMED | nesting depth 129 |
 | `bad_nesting_deep.json` | `caf47823a45db25825f00d0971ca45499d966dd27a78bb910e11bb11794d5bbb` | - | MALFORMED | MALFORMED | MALFORMED | MALFORMED | nesting depth 5001 (beyond Python's recursion limit) |
+| `bad_nested_elements_only.json` | `7627230ebbdad57a127e967b65a7f2228b2d43a4a55859dc9b0ab3bcfe4fbe7a` | - | MALFORMED | MALFORMED | MALFORMED | MALFORMED | only a nested "elements" key |
+| `bad_nested_elements_in_array_only.json` | `8d9b10b755a0e6434e554ac7cc308b8078d330bf83125f175cd754ab2bb8f0bb` | - | MALFORMED | MALFORMED | MALFORMED | MALFORMED | only an "elements" key in an array of objects |
+| `bad_nested_valid_under_string_top.json` | `e86f7e5d1ae3db5ce017ec24219905f4f3e085ee2047018319e21a7654874789` | - | MALFORMED | MALFORMED | MALFORMED | MALFORMED | top-level "elements" is a string; a valid nested one does not help |
+| `bad_nested_valid_under_float_top.json` | `639743365a94b6adab4422658f4b3e2c33a65f4a3beaa6da32fd4aa34f5cef10` | - | MALFORMED | MALFORMED | MALFORMED | MALFORMED | top-level element 1.5; a valid nested list does not help |
+| `bad_nested_valid_under_short_top.json` | `6059ae6f2d69faef0ad362607ff0bb6621420865762ce502e162bd85a11a5bec` | - | MALFORMED | MALFORMED | MALFORMED | MALFORMED | top-level list has one element; a valid nested list does not help |
+| `bad_nested_elements_duplicate.json` | `0fa34ed1caadc2af2cd4c35e6aee9135271f7366f0738693381aed9406b9730e` | - | MALFORMED | MALFORMED | MALFORMED | MALFORMED | duplicate "elements" key inside a nested object |
+| `bad_duplicate_key_raw_vs_escaped_slash.json` | `8ab0fd7545be52d88121ce07eb8d89f75522ef2d5268c1c18c0776dee7311550` | - | MALFORMED | MALFORMED | MALFORMED | MALFORMED | "/" and "\/" are the same key |
+| `bad_duplicate_key_hex_case.json` | `264d866c0d8cdc53b54008f53a8babb0f42c06e116cbc822883f1e87f1b0623a` | - | MALFORMED | MALFORMED | MALFORMED | MALFORMED | the same key written with upper- and lowercase \u hex |
+| `bad_object_nesting_129.json` | `f7dfb35cd9b51b0e0812d078fa1fced55a2461f27c8b87dee8d96ccf1ecce7f1` | - | MALFORMED | MALFORMED | MALFORMED | MALFORMED | object-only nesting depth 129 |
+| `bad_mixed_nesting_129.json` | `d6c6df454aa22c29c8b6ff85558dde8edabf5127dea0e10e1486fb218c7cac50` | - | MALFORMED | MALFORMED | MALFORMED | MALFORMED | alternating array/object nesting depth 129 |
+| `bad_object_nesting_deep.json` | `71fd0678f8145831ed2a9d279225716b54a3baff67010618892b4053b237af26` | - | MALFORMED | MALFORMED | MALFORMED | MALFORMED | object-only nesting depth 5001 |
+| `bad_escaped_newline_element.json` | `ed2082caf31b46b2dccdd5cdf6e04eb0b6f6a146447dbef8198bd8d200ad1bf1` | - | MALFORMED | MALFORMED | MALFORMED | MALFORMED | escaped newline after the digits |
+| `bad_escaped_newline_denominator.json` | `d075b46337c2075ad8807fef120192b034a3ad3f2a6d58e8b608ab9df62501bc` | - | MALFORMED | MALFORMED | MALFORMED | MALFORMED | escaped newline after the denominator |
+| `bad_escaped_tab_element.json` | `c2edc08b8f829eceadfd684562f6bd22b0126af74dc0424278948f7d0bbe5ddf` | - | MALFORMED | MALFORMED | MALFORMED | MALFORMED | escaped tab before the digits |
+| `bad_escaped_cr_element.json` | `af13dcf7540342be5daf8800e1d2fd05a1bcb37464494f0f61915b772f9d8388` | - | MALFORMED | MALFORMED | MALFORMED | MALFORMED | escaped carriage return |
+| `bad_escaped_formfeed_element.json` | `7a5def51cef05a97fba673c0f348c3fc2403f1e192d865ba0f8770cc05295ee8` | - | MALFORMED | MALFORMED | MALFORMED | MALFORMED | escaped form feed |
+| `bad_escaped_u000a_element.json` | `74223812c4454a5857692be5416348fe5427cd4058769498f23ff7994c4d0506` | - | MALFORMED | MALFORMED | MALFORMED | MALFORMED | newline written as \u000A |
+| `bad_duplicate_key_escape_b.json` | `65052ff00449b320aac0c6a3b401f5b7e50776d74b7b7dac001dbb35001bed39` | - | MALFORMED | MALFORMED | MALFORMED | MALFORMED | keys \b and \u0008 are the same |
+| `bad_duplicate_key_escape_f.json` | `3608eac4bdd8b9fa2882727e180e24cca929f639d4d3237471883ad5055f055b` | - | MALFORMED | MALFORMED | MALFORMED | MALFORMED | keys \f and \u000C are the same |
+| `bad_duplicate_key_escape_n.json` | `1b6651e619c22b865c326994e337b3a4046746a4690ef6474e8a6615c11df637` | - | MALFORMED | MALFORMED | MALFORMED | MALFORMED | keys \n and \u000a are the same |
+| `bad_duplicate_key_escape_r.json` | `da55b7200b7a4267055498cbd48f82ecba02c81471c0fa9956a20296643e5a40` | - | MALFORMED | MALFORMED | MALFORMED | MALFORMED | keys \r and \u000D are the same |
+| `bad_duplicate_key_escape_t.json` | `30c353bf05e35c0893a15087d432daca07694f1a4477100a66c1fdedd0aa6b99` | - | MALFORMED | MALFORMED | MALFORMED | MALFORMED | keys \t and \u0009 are the same |
+| `bad_duplicate_key_escape_quote.json` | `076a877fa4cd849bb4a28b9e44b98fd0a94652df6d29ba241b969fa26fb620d6` | - | MALFORMED | MALFORMED | MALFORMED | MALFORMED | keys \" and \u0022 are the same |
+| `bad_duplicate_key_escape_backslash.json` | `f7877c3f699e506395170602caa363633415a8d8bf832b104c50b2ffe7537d31` | - | MALFORMED | MALFORMED | MALFORMED | MALFORMED | keys \\ and \u005C are the same |
+| `bad_duplicate_key_escape_slash.json` | `0d40d4be6bd6aa49a395b69baa8b60a29c463ee132240b18a65bd4f14c4f000d` | - | MALFORMED | MALFORMED | MALFORMED | MALFORMED | keys \/ and \u002f are the same |
 
 ## Randomized tests (not stored; regenerated from the seed on every run)
 
 * seed `20260924`; full run: 8000 unstructured small-height sets, 8000 constructed Diophantine tuples, 8000 near-tuples (24000 sets), each under the option sets `--size any`, `--size any --strict --positive` and the default; 20000 byte-level JSON mutants of this corpus plus 200 constructed certificates, under two option sets.
 * mutation test: every element of each of the 5 known sextuples under 12 perturbations.
+
+## Commands (from the repository root)
+
+```sh
+python3 tests/p02/test_verifiers.py               # full suite (plain unittest)
+python3 -m pytest -q tests/p02/test_verifiers.py  # the same under pytest
+python3 tests/p02/test_verifiers.py --regenerate  # rebuild this directory
+sha256sum tests/p02/data/*.json                   # compare with the table above
+```
+
+Formats, verdict rules and recorded results: `verifiers/P02_VERIFIERS.md`.
