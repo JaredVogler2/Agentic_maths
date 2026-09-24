@@ -33,9 +33,9 @@ Contents
   them exactly), plus one sextuple over it (compatibility checked here).
 * Dujella-Kazalicki-Petricevic 2018: a quadruple with three sextuple extensions
   (WEB_SNIPPET; first RECONSTRUCTED_HERE, then confirmed exactly by a snippet).
-* a one-parameter family of triples T(t), each with infinitely many sextuples when
-  E_T(t) has positive rank (DERIVED_HERE, of DKMS type), with instances for
-  t = 3/2, 4/3, 3, 5/2, 4.
+* a one-parameter family of triples T(t) (DERIVED_HERE, of DKMS type) with infinitely
+  many sextuples over each rank-1 instance t = 3/2, 4/3, 3, 5/2, 4, and over every
+  positive-rank t outside a finite set (research/P02_FROZEN_STATEMENT.md, section 4).
 * coset_extensions / reconstruct / family_ranks: PARI reproductions of the coset
   searches and of the rank claims (optional; need cypari2).
 * septuples_from_sextuples: two known sextuples that share five elements and whose
@@ -52,7 +52,8 @@ two regular extensions e_+- satisfy e_+ e_- + 1 = G/(abcd-1)^2, where
 G = (A^2+1)d^2 - 2(C+3A)d + (C^2-4B-3).  On T(t), G = ((C + 3A)d - 1)^2.  Hence
 {a, b, c, d, e_+, e_-} is a rational Diophantine sextuple for EVERY d extending T(t)
 (d = x(T), T in S + 2E(Q)), whenever the six numbers are distinct and nonzero (and,
-under the strict convention, d != 1/(C + 3A), which would make e_+ e_- = -1).
+under the strict convention, no product of two of them is -1: e.g. d = 1/(C + 3A) makes
+e_+ e_- = -1).  The torsion value d = x(3S) = -1/a gives e_+ = e_- = 0 (family_sextuple).
 Proved (symbolic_checks in regular.py): on the curve of ANY regular triple,
 y(3S) = (C+3A)^2 - (A^2+1), so S = (0,1) has exact order 6 on E_T(t) and the torsion
 is Z/2 x Z/6 (Mazur; PARI agrees).  On T(t), 3S = (-1/a, 0): a 2-torsion point of the
@@ -107,12 +108,14 @@ def Q(s) -> Fraction:
 
     Strings must match the ASCII pattern [+-]?[0-9]+(/[0-9]+)? after stripping
     surrounding whitespace, and q must be nonzero.  Anything else (other Unicode digits,
-    underscores, '1.5', '3/-4', '0x10') raises ValueError.
+    underscores, '1.5', '3/-4', '0x10'; bools, floats, None) raises ValueError.
     """
     if isinstance(s, bool):
         raise ValueError("not a rational: %r" % (s,))
     if isinstance(s, (int, Fraction)):
         return Fraction(s)
+    if not isinstance(s, str):
+        raise ValueError("not a rational (only int, Fraction or str accepted): %r" % (s,))
     t = s.strip()
     if not _Q_RE.fullmatch(t):
         raise ValueError("not a rational of the form p or p/q: %r" % (s,))
@@ -197,10 +200,14 @@ GIBBS_2016_SEED1 = KnownObject(
                 "seeds 2 and 3; a search summary of 2026-09-24 (about 13:30 UTC; sources "
                 "dujella.github.io/ratio.html and sabanci-diophantine2019.pdf) reads 'In 2016, "
                 "Gibbs found examples of \"almost\" septuples ... One such quintuple is "
-                "{243/560, 1147/5040, 1100/63, 7820/567, 95/112}'",
+                "{243/560, 1147/5040, 1100/63, 7820/567, 95/112}', and a second one (about "
+                "19:00 UTC; sources include ratio.html and bilecik2026.pdf) reads 'Gibbs (2016) "
+                "found examples of \"almost\" septuples ... A specific example is {243/560, "
+                "1147/5040, 1100/63, 7820/567, 95/112} which can be extended with 38269/6480 or "
+                "196/45'",
     provenance=DOSSIER, confidence="high for the numbers (dossier + web snippet agree; "
                                    "verifies exactly); medium-high for the attribution "
-                                   "(search summary only; the page itself was not read)",
+                                   "(search summaries only; the page itself was not read)",
     notes="196/45 is the regular extension of {a1..a4}; 38269/6480 = d(a1,a2,a4) = "
           "d(a2,a3,a5).  x*y+1 = 1948081/72900.")
 
@@ -244,7 +251,8 @@ GIBBS_2016_QUADRUPLE_SIX = KnownObject(
                "had been RECONSTRUCTED_HERE by the coset search below; the match is exact",
     notes="Reconstruction (python3 -m src.p02.known --reconstruct): the coset "
           "S + 2*sum m_i G_i on the monic model of E_{a1a2a3} (ellrank [5,5], "
-          "ellsaturation at 100), |m_i| <= 4, keeping x with a4*x+1 a square.  Exactly 6 "
+          "ellsaturation at 100; torsion Z/2 x Z/2, so 2T = O for every torsion T), "
+          "|m_i| <= 4, keeping x with a4*x+1 a square.  Exactly 6 "
           "x are found, all already at max|m_i| = 1 (box 6, 371293 points: still 6).  Two "
           "are the regular extensions of the quadruple, and 96849/350 = d_-(a1,a3,a4).  "
           "The quadruple plus {98/27, 104/525} is a sextuple (compatibility checked "
@@ -321,8 +329,10 @@ def family_sextuple(t, d) -> Optional[Tuple[Fraction, ...]]:
     them is -1.  A product of -1 gives a zero square, which the strict convention rejects.
     For the pair (e_+, e_-): e_+ e_- = -1 iff d = 1/(C + 3A), because
     e_+ e_- + 1 = G/(abcd-1)^2 and G = ((C+3A)d - 1)^2 on T(t).  Other products of -1 are
-    possible too (e.g. d = x(3S) = -1/a gives a*d = -1, and then e_+ = e_- = 0); no
-    characterization of them is claimed.  All are rejected by the explicit pair check.
+    possible too (e.g. d = x(3S) = -1/a extends T(t) with a*d = -1, and then
+    e_+ = e_- = 0 for every t: e_+ + e_- = e_+ e_- = 0 is an identity in t, checked in
+    regular.symbolic_checks ("family_identities") and exactly for many t by the tests); no
+    characterization of them is claimed.  All are rejected by the explicit checks below.
     """
     a, b, c = family_triple(t)
     d = Fraction(d)
@@ -705,10 +715,14 @@ def verify_object(o: KnownObject) -> List[str]:
                 probs.append("sextuple pair %s, %s is not a pair of listed extensions" % (fmt(x), fmt(y)))
             if not is_diophantine_tuple(base + [x, y]):
                 probs.append("sextuple pair %s, %s fails" % (fmt(x), fmt(y)))
-    else:
+    elif o.kind in ("quadruple", "quintuple", "sextuple"):
         want = {"quadruple": 4, "quintuple": 5, "sextuple": 6}[o.kind]
         if len(base) != want:
             probs.append("wrong size")
+    else:
+        probs.append("unknown kind %r" % (o.kind,))
+    if o.provenance not in PROVENANCES:
+        probs.append("unknown provenance tag %r" % (o.provenance,))
     return probs
 
 

@@ -50,14 +50,12 @@ T = +-P.
 
 2. Parametrising the coset
 --------------------------
-Assume (A1) the rank is certified: ``ellrank`` found r independent points and its upper
-bound is r (so rank = r; this module then sets ``rank_certified``), and (A2)
-G_1..G_r together with E(Q)_tors generate E(Q), i.e. E(Q) = (+)_i Z G_i (+) E(Q)_tors.
-(When ellrank finds fewer points than its upper bound, the known points P and T_y for
-y in ``extra_x`` are added if numerically independent, before saturation; the rank is
-certified exactly when the number of independent points reaches the upper bound.)
-Write P = sum p_i G_i + t_P with p in Z^r and t_P torsion (computed and verified exactly by
-:meth:`TripleMW.coords`).  Then 2E(Q) = { sum 2 m_i G_i + 2s : m in Z^r, s in E_tors }, and
+Assume (A1) the rank is certified: independent points G_1..G_r were found and some proven
+upper bound for the rank equals r (this module then sets ``rank_certified``; section 2a),
+and (A2) G_1..G_r together with E(Q)_tors generate E(Q), i.e.
+E(Q) = (+)_i Z G_i (+) E(Q)_tors.  Write P = sum p_i G_i + t_P with p in Z^r and t_P torsion
+(computed and verified exactly by :meth:`TripleMW.coords`).  Then
+2E(Q) = { sum 2 m_i G_i + 2s : m in Z^r, s in E_tors }, and
 
     P + 2E(Q) = { T(v, t) = sum v_i G_i + t :  v in Z^r,  v = p (mod 2),
                                                t in t_P + 2 E(Q)_tors }.
@@ -68,6 +66,32 @@ t_P + 2E_tors form a set with |2 E_tors| elements: 1 for Z/2 x Z/2, 2 for Z/2 x 
 enumerator only visits v that are lexicographically positive in the enumeration order
 (the first nonzero of v_r, v_{r-1}, ..., v_1 is > 0), plus v = 0 with every t.
 
+Without (A1)/(A2) the same formula describes the sub-coset P + 2<G, E_tors> of the
+subgroup that was found, and everything below is a statement about that sub-coset only.
+
+2a. Finding the generators (rank certification)
+-----------------------------------------------
+``ellrank(E, effort)`` returns [r, R, s, L]: r <= rank <= R and a list L of independent
+points.  The effort is raised (up to ``max_effort``, passing the points found) until
+#L = R.  If #L < R after that, the known coset points P and T_y (y in ``extra_x``, e.g. the
+other elements of the tuple) are added when numerically independent.  If there are still
+too few, and ``isogeny_search`` is on, ``ellisomat(E)`` lists the curves E' isogenous to E,
+and ``ellrank(E', effort)`` is run on each (efforts ``effort``..``max_effort``, cheapest
+first):
+  * rank E'(Q) = rank E(Q) (isogenous curves have the same rank), so every upper bound R'
+    is also an upper bound for rank E(Q), and ``rank_upper`` is the minimum over the
+    class (the 2-Selmer bounds of isogenous curves can differ);
+  * a point Q in E'(Q) is mapped to E by an isogeny psi: E' -> C (``ellisomat(E')``,
+    ``ellisogenyapply``) followed by the isomorphism C -> E, which is computed here
+    exactly in short Weierstrass form (x, y) -> (x/u^2, y/u^3) with A_C = u^4 A_E,
+    B_C = u^6 B_E.  The image is checked to lie on E (exact).  psi has finite kernel,
+    so Q of infinite order gives psi(Q) of infinite order; ellsaturation (below) removes
+    any index introduced by psi at primes < Bsat.
+The rank is certified (A1) exactly when the number of independent points equals the
+minimum upper bound.  PARI's ellrank upper bounds (2-descent) are trusted.  ``setrand``
+is called with ``rand_seed`` before every ellrank call, so the whole construction is
+deterministic for a fixed PARI version and input.
+
 3. Heights and coverage
 -----------------------
 PARI normalisation: hhat(T) = ellheight(E, T), roughly log max(|num X|, |den X|) + O(1),
@@ -75,26 +99,58 @@ with bilinear form <S, T> = ellheight(E, S, T) and <T, T> = hhat(T).  Torsion do
 change heights, so hhat(T(v, t)) = v^T H v with H = (<G_i, G_j>), the height pairing
 matrix, which is positive definite.
 
-Exact inequality used for a box |v_i| <= L (every i):
+Exact inequality used for a box |v_i| <= L_i:
     |v_i| = |<H^{-1} e_i, v>_H| <= sqrt((H^{-1})_ii) * sqrt(v^T H v)       (Cauchy-Schwarz),
-so hhat(T) < (L+1)^2 / max_i (H^{-1})_ii implies |v_i| < L+1, i.e. T is in the box.  Since
-(H^{-1})_ii <= 1/lambda_min(H), the (weaker) eigenvalue form
-    hhat(T) < lambda_min(H) (L+1)^2   =>   |v|_inf <= |v|_2 < L+1
-also holds.  Both radii are reported (``radius`` is the sharp one and ``radius_eig`` the
-eigenvalue one).  An ellipsoid region {v : v^T H v <= B} is also supported; it is
-enumerated with the Fincke-Pohst decomposition v^T H v = sum_i R_ii (v_i + sum_{j>i} R_ij v_j)^2
-(computed here at 256 bits).  That region covers every coset point of height <= B directly.  It
-visits fewer points than the box: a fraction pi^{r/2} / (Gamma(r/2+1) 2^r) of the box
-volume, 0.31 for r=4, 0.16 for r=5 and 0.08 for r=6.
+so hhat(T) < (L_i+1)^2 / (H^{-1})_ii for every i implies |v_i| < L_i + 1 for every i, i.e.
+T is in the box.  Since (H^{-1})_ii <= 1/lambda_min(H), the (weaker) eigenvalue form
+    hhat(T) < lambda_min(H) (min_i L_i + 1)^2   =>   |v|_inf <= |v|_2 < min_i L_i + 1
+also holds.  Both radii are available (``box_radius``: the sharp one and the eigenvalue
+one).  An ellipsoid region {v : v^T H v <= B} is also supported; it is enumerated with the
+Fincke-Pohst decomposition v^T H v = sum_i R_ii (v_i + sum_{j>i} R_ij v_j)^2 (computed here
+at 256 bits), and covers every coset point of height <= B directly.  It visits fewer
+points than a box.  The smallest box containing the ellipsoid has L_i = sqrt(B (H^{-1})_ii),
+and the volume ratio ellipsoid / box is exactly
 
-Coverage statement (both regions): every T in P + 2E(Q), T != O, with hhat(T) <= radius
+    V_r / (2^r sqrt(det H * prod_i (H^{-1})_ii))  <=  V_r / 2^r,     V_r = pi^{r/2}/Gamma(r/2+1),
+
+with equality iff H is diagonal (Hadamard: det H^{-1} <= prod_i (H^{-1})_ii).  The upper
+bound V_r / 2^r is 0.31 for r = 4, 0.16 for r = 5 and 0.08 for r = 6; on the seed curves of
+the benchmark (uniform boxes |v_i| <= L against the ellipsoid of the same certified radius)
+the measured ratios are about 0.16, 0.05 and 0.02 (EXTEND_README.md, Performance).
+
+Lattice statement vs coverage claim.  "Every point of P + 2<G, E_tors> with hhat <= rho is
+visited" (the *lattice* or *region* radius rho) is always true of the enumeration.  It is a
+coverage claim for the whole coset P + 2E(Q) only under (A1) and (A2) (and (A3) below):
+if the rank is not certified, E(Q) may contain points of infinite order outside
+<G, E_tors>, at any height, and nothing beyond the torsion points is covered.  So
+``box_radius`` returns (0, 0) for an uncertified rank unless ``lattice_only`` is set, and
+extend.py reports a coverage radius only for certified, complete runs.  For r = 0 the
+sub-coset is finite and is visited completely: the lattice radius is +inf, and it is a
+coverage claim only when rank 0 is certified.
+
+Coverage statement (certified runs): every T in P + 2E(Q), T != O, with hhat(T) <= radius
 is visited up to sign.  Assumptions: (A1), (A2), and (A3), that PARI's heights are
 accurate to the working precision (256 bits).  The margins below absorb any error far
 above that level.  (A2) is only partly certified: ``ellsaturation(E, V, Bsat)`` guarantees
 that the index [E(Q) : <G, E_tors>] has no prime factor < Bsat, and Bsat is recorded.
 An index divisible only by primes >= Bsat is not excluded (no index bound is computed
-here).  If the rank is not certified, the enumeration still covers the coset of the
-subgroup found, but no completeness claim is made, and ``rank_certified`` is False.
+here).
+
+4. Independent 2-saturation check (phi-rank)
+--------------------------------------------
+phi (section 1) is injective on E(Q)/2E(Q), and E_tors = Z/2 x Z/2m has E_tors/2E_tors of
+F_2-dimension 2 (E_abc has full rational 2-torsion).  For the subgroup
+Lambda = <G_1..G_r, E_tors> this gives
+
+    dim_F2 phi(Lambda) = dim Lambda/(Lambda cap 2E(Q)) = r + 2   <=>   Lambda is 2-saturated
+                                                                        (2Q in Lambda => Q in Lambda).
+
+``phi_rank`` computes dim phi(Lambda) exactly: a set of vectors of (Q*/Q*^2)^3 is dependent
+iff some nonempty subset product is a square in all three entries, which is tested with
+integer square tests on the incrementally built subset products (no factorisation).  This
+re-proves ellsaturation's claim at p = 2, the most likely index, with different code; the
+constructor raises AssertionError if the two disagree.  With (A1) it proves
+Lambda + 2E(Q) = E(Q), i.e. the index [E(Q) : Lambda] is odd.
 
 Numerics.  H, H^{-1}, lambda_min and the Fincke-Pohst form are computed at 256 bits
 and then rounded to Python floats.  Radii are multiplied by (1 - 1e-9).  Ellipsoid
@@ -103,13 +159,15 @@ contains the true region.
 
 Usage (smoke test; prints the MW data of the curve of {1, 3, 8}):
     python3 -m src.p02.mw 1 3 8
+    python3 -m src.p02.mw 521/92 -2100/11983 11799/2084     # rank 1, generator via the isogeny class
 """
 from __future__ import annotations
 
 import math
+import numbers
 import sys
 from fractions import Fraction
-from math import lcm
+from math import gcd, lcm
 from typing import Dict, Iterator, List, Optional, Sequence, Tuple
 
 import gmpy2
@@ -157,6 +215,18 @@ def is_rational_square(q: Fraction) -> bool:
     return q.numerator >= 0 and gmpy2.is_square(q.numerator) and gmpy2.is_square(q.denominator)
 
 
+def json_float(v):
+    """Float for JSON: None stays None, +-inf becomes the string "inf"/"-inf" (strict JSON)."""
+    if v is None:
+        return None
+    v = float(v)
+    if math.isinf(v):
+        return "inf" if v > 0 else "-inf"
+    if math.isnan(v):
+        return "nan"
+    return v
+
+
 def triple_model(a, b, c) -> Tuple[List[int], int, Fraction]:
     """(ainvs, D, k) of the integral monic model Y^2 = (X + D^2 bc)(X + D^2 ac)(X + D^2 ab).
 
@@ -176,23 +246,74 @@ def triple_model(a, b, c) -> Tuple[List[int], int, Fraction]:
     return [0, a2, 0, a4, a6], D, D * D * a * b * c
 
 
+# ---------------------------------------------------------------------------- isogeny helpers
+def _short_form(ell) -> Optional[Tuple[Fraction, Fraction, Fraction]]:
+    """(a2, A, B) for a curve y^2 = x^3 + a2 x^2 + a4 x + a6 (a1 = a3 = 0), with
+    y^2 = x_s^3 + A x_s + B for x_s = x + a2/3; None if a1 or a3 is nonzero."""
+    a1, a2, a3, a4, a6 = (gen_to_fraction(ell[i]) for i in range(5))
+    if a1 != 0 or a3 != 0:
+        return None
+    A = a4 - a2 * a2 / 3
+    B = a6 - a2 * a4 / 3 + 2 * a2 ** 3 / 27
+    return a2, A, B
+
+
+def _rational_sqrt(q: Fraction) -> Optional[Fraction]:
+    q = Fraction(q)
+    if q <= 0 or not (gmpy2.is_square(q.numerator) and gmpy2.is_square(q.denominator)):
+        return None
+    return Fraction(int(gmpy2.isqrt(q.numerator)), int(gmpy2.isqrt(q.denominator)))
+
+
+def _isomorphism_scale(target, other) -> Optional[Fraction]:
+    """u in Q* with A_other = u^4 A_target and B_other = u^6 B_target (short forms), or None.
+
+    Only j != 0, 1728 is handled (A, B nonzero); ellisomat assumes no CM anyway.
+    """
+    _, A1, B1 = target
+    _, A2, B2 = other
+    if 0 in (A1, B1, A2, B2):
+        return None
+    u2 = (B2 / B1) / (A2 / A1)
+    if u2 <= 0 or u2 * u2 != A2 / A1 or u2 ** 3 != B2 / B1:
+        return None
+    return _rational_sqrt(u2)
+
+
+def _sq_mul(a: int, b: int) -> int:
+    """a*b divided by gcd(a, b)^2: the same class in Q*/Q*^2, smaller integers."""
+    g = gcd(a, b)
+    return (a // g) * (b // g)
+
+
+def _is_square_class_trivial(v: Sequence[int]) -> bool:
+    return all(c > 0 and gmpy2.is_square(c) for c in v)
+
+
 class TripleMW:
     """Mordell-Weil data of E_abc (module docstring, section 1) and coset enumeration.
 
-    Attributes (all deterministic for fixed input and PARI version):
+    Attributes (all deterministic for fixed input, parameters and PARI version):
       a, b, c, D, k, ainvs, E (PARI ell), P (PARI point (0, D k))
-      rank_lower, rank_upper, rank_certified, rank_effort, sha_info (ellrank's s),
-      points_added  names of known points (P, extra_x) added when ellrank found too few
-      gens          LLL-reduced saturated generators (PARI points)
+      rank_lower, rank_upper  bounds on rank E(Q): max / min over ellrank on E and, if the
+                    isogeny search ran, on the curves isogenous to E (section 2a)
+      rank_certified  r == rank_upper (A1);  rank_effort, sha_info (ellrank's s on E)
+      points_added  names of points added to ellrank's own points on E (P, extra_x,
+                    "isogenous curve i (degree d)")
+      isogeny_info  None, or a dict describing the isogeny-class search
+      gens          LLL-reduced saturated generators (PARI points); r = len(gens)
       saturation_bound  Bsat: index [E(Q) : <gens, tors>] has no prime factor < Bsat
-      torsion_structure, torsion (list of PARI points, torsion[0] = O)
+      phi_rank      dim_F2 phi(<gens, tors>) (section 4); always r + 2 (else AssertionError)
+      torsion_structure, torsion (list of PARI points, torsion[0] = O), torsion_gens
       H (float matrix), Hinv_diag, lambda_min, regulator
       p_coords, tP_index    P = sum p_i G_i + torsion[tP_index]
       coset_torsion        indices of t_P + 2 E_tors (sorted, deduplicated)
+      rand_seed, effort, max_effort, extra_x, isogeny_search   (the parameters)
     """
 
     def __init__(self, a, b, c, pari=None, saturation_bound: int = 1000, effort: int = 0,
-                 max_effort: int = 3, extra_x: Sequence = (), rand_seed: int = 1):
+                 max_effort: int = 3, extra_x: Sequence = (), rand_seed: int = 1,
+                 isogeny_search: bool = True):
         self.pari = pari = pari if pari is not None else default_pari()
         self.a, self.b, self.c = Fraction(a), Fraction(b), Fraction(c)
         self.ainvs, self.D, self.k = triple_model(self.a, self.b, self.c)
@@ -200,6 +321,12 @@ class TripleMW:
         self.P = pari([0, self.D * self.k])
         if not pari.ellisoncurve(E, self.P):
             raise AssertionError("P = (0, D^3 abc) not on the curve")
+        self.rand_seed, self.effort, self.max_effort = int(rand_seed), int(effort), int(max_effort)
+        self.extra_x = [Fraction(x) for x in extra_x]
+        self.isogeny_search = bool(isogeny_search)
+        D2 = self.D * self.D
+        self._roots = [int(-D2 * self.b * self.c), int(-D2 * self.a * self.c),
+                       int(-D2 * self.a * self.b)]            # e1, e2, e3
 
         # --- rank (2-descent) ---------------------------------------------------------
         # ellrank returns [r, R, s, L]: r <= rank <= R, and L independent points.  r may
@@ -207,10 +334,10 @@ class TripleMW:
         # points), so we raise the effort, passing the points found, until #L = R.
         # PARI's ellrank is randomised; reset the generator so that the output (points,
         # hence the metadata) does not depend on earlier calls in this process.
-        pari.setrand(int(rand_seed))
-        eff = effort
+        pari.setrand(self.rand_seed)
+        eff = self.effort
         rk = pari.ellrank(E, eff)
-        while len(rk[3]) < int(rk[1]) and eff < max_effort:
+        while len(rk[3]) < int(rk[1]) and eff < self.max_effort:
             eff += 1
             rk = pari.ellrank(E, eff, rk[3])
         self.rank_lower, self.rank_upper = int(rk[0]), int(rk[1])
@@ -222,23 +349,31 @@ class TripleMW:
         self.points_added: List[str] = []
         if len(pts) < self.rank_upper:
             cands = [("P", self.P)]
-            for x in extra_x:
+            for x in self.extra_x:
                 Tx = self.point_from_x(x)
                 if Tx is not None:
-                    cands.append((str(Fraction(x)), Tx))
+                    cands.append((str(x), Tx))
             for name, Q in cands:
                 if len(pts) >= self.rank_upper:
                     break
                 if self._independent(pts + [Q]):
                     pts.append(Q)
                     self.points_added.append(name)
+        # Still too few: the isogeny class (module docstring, section 2a).
+        self.isogeny_info: Optional[dict] = None
+        if len(pts) < self.rank_upper and self.isogeny_search:
+            pts = self._isogeny_class_search(pts)
         self.r = r = len(pts)
-        # certified: r independent points and upper bound r, so rank = r
+        if self.rank_lower > self.rank_upper or r > self.rank_upper:
+            raise AssertionError("inconsistent rank data: bounds [%d, %d], %d independent points"
+                                 % (self.rank_lower, self.rank_upper, r))
+        # certified: r independent points and an upper bound r, so rank = r
         self.rank_certified = r == self.rank_upper
 
         # --- torsion --------------------------------------------------------------------
         tors = pari.elltors(E)
         self.torsion_structure = [int(v) for v in tors[1]]
+        self.torsion_gens = list(tors[2])
         self.torsion = self._all_torsion(tors)
         self._tkey = {self._key(T): i for i, T in enumerate(self.torsion)}
         if len(self._tkey) != int(tors[0]):
@@ -252,6 +387,13 @@ class TripleMW:
             U = pari.qflllgram(H0)
             gens = [self._lincomb(gens, [int(U[i, j]) for i in range(r)]) for j in range(r)]
         self.gens = gens
+
+        # --- independent 2-saturation check (section 4) ----------------------------------
+        self.phi_rank = self.phi_rank_of(self.gens)
+        self.phi_rank_expected = r + sum(1 for n in self.torsion_structure if n % 2 == 0)
+        if self.phi_rank != self.phi_rank_expected:
+            raise AssertionError("2-saturation check failed: dim phi(<G, tors>) = %d, expected %d"
+                                 % (self.phi_rank, self.phi_rank_expected))
 
         # --- heights ---------------------------------------------------------------------
         if r:
@@ -318,6 +460,86 @@ class TripleMW:
             diag *= float(H[i, i])
         return diag > 1e-20 and float(self.pari.matdet(H)) > 1e-40 * diag
 
+    def _isogeny_class_search(self, pts: list) -> list:
+        """Rank bounds and points from the curves isogenous to E (module docstring, 2a).
+
+        Mutates rank_lower / rank_upper / points_added, fills isogeny_info, returns the
+        enlarged list of independent points on E.
+        """
+        pari, E = self.pari, self.E
+        info: dict = {"status": "ok", "class_size": None, "curves": []}
+        self.isogeny_info = info
+        try:
+            iso = pari.ellisomat(E)
+            L, M = iso[0], iso[1]
+        except Exception as ex:  # e.g. CM (ellisomat assumes no CM), PARI errors
+            info["status"] = "ellisomat failed: %s" % str(ex)[:200]
+            return pts
+        info["class_size"] = len(L)
+        target = _short_form(E)
+        curves = [{"index": i, "degree": int(M[0, i]), "E": pari.ellinit(L[i][0]), "rk": None,
+                   "effort": None, "back": None, "added": 0} for i in range(1, len(L))]
+        for eff in range(self.effort, self.max_effort + 1):
+            for cv in curves:
+                if len(pts) >= self.rank_upper:
+                    break
+                prev = cv["rk"]
+                if prev is not None and len(prev[3]) >= int(prev[1]):
+                    continue                          # all of this curve's points found
+                pari.setrand(self.rand_seed)
+                rk = pari.ellrank(cv["E"], eff) if prev is None else pari.ellrank(cv["E"], eff, prev[3])
+                cv["rk"], cv["effort"] = rk, eff
+                self.rank_upper = min(self.rank_upper, int(rk[1]))
+                self.rank_lower = max(self.rank_lower, int(rk[0]))
+                for Q in rk[3]:
+                    if len(pts) >= self.rank_upper:
+                        break
+                    T = self._from_isogenous(cv, Q, target)
+                    if T is not None and self._independent(pts + [T]):
+                        pts.append(T)
+                        cv["added"] += 1
+                        self.points_added.append("isogenous curve %d (degree %d)"
+                                                 % (cv["index"], cv["degree"]))
+            if len(pts) >= self.rank_upper:
+                break
+        info["curves"] = [{"index": cv["index"], "degree": cv["degree"],
+                           "ellrank": None if cv["rk"] is None else [int(cv["rk"][0]), int(cv["rk"][1])],
+                           "points_found": 0 if cv["rk"] is None else len(cv["rk"][3]),
+                           "effort": cv["effort"], "points_added": cv["added"]} for cv in curves]
+        return pts
+
+    def _from_isogenous(self, cv: dict, Q, target) -> Optional[object]:
+        """Image on E of a point Q of the isogenous curve cv["E"], or None (exact, verified)."""
+        pari, E = self.pari, self.E
+        if cv["back"] is None:
+            back = []
+            try:
+                for ent in pari.ellisomat(cv["E"])[0]:
+                    sf = _short_form(pari.ellinit(ent[0]))
+                    if sf is None:
+                        continue
+                    u = _isomorphism_scale(target, sf)
+                    if u is not None:
+                        back.append((ent[1], sf[0], u))
+            except Exception:
+                back = []
+            cv["back"] = back
+        for f, a2C, u in cv["back"]:
+            try:
+                R = pari.ellisogenyapply(f, Q)
+            except Exception:
+                continue
+            if len(R) == 1:
+                continue
+            xs = gen_to_fraction(R[0]) + a2C / 3            # short model of C
+            ys = gen_to_fraction(R[1])
+            X = xs / (u * u) - target[0] / 3                   # short model of E, then E
+            Y = ys / (u * u * u)
+            T = pari([fraction_to_gen(pari, X), fraction_to_gen(pari, Y)])
+            if pari.ellisoncurve(E, T):
+                return T
+        return None
+
     def _all_torsion(self, tors) -> list:
         pari, E = self.pari, self.E
         cyc = [int(v) for v in tors[1]]
@@ -360,6 +582,41 @@ class TripleMW:
         R = self._lincomb(self.gens, v)
         return self.pari.elladd(self.E, R, self.torsion[t_index])
 
+    # ------------------------------------------------------------------ 2-descent map
+    def phi(self, T) -> Tuple[int, int, int]:
+        """phi(T) (module docstring, section 1) as three nonzero integers, each in the same
+        class of Q*/Q*^2 as the corresponding entry (n/d is represented by n*d)."""
+        if len(T) == 1:
+            return (1, 1, 1)
+        X = gen_to_fraction(T[0])
+        e = self._roots
+        out = []
+        for i in range(3):
+            d = X - e[i]
+            if d == 0:                                # T = (e_i, 0): product of the other two
+                j, l = [m for m in range(3) if m != i]
+                d = Fraction((e[i] - e[j]) * (e[i] - e[l]))
+            out.append(d.numerator * d.denominator)
+        return tuple(out)
+
+    def phi_rank_of(self, points: Sequence) -> int:
+        """dim_F2 of the span of phi(points) and phi(torsion generators) (section 4).
+
+        A new vector is independent of the current ones iff no product of it with a subset
+        product of the current basis is a square in all three entries; the list of all
+        subset products (2^rank entries) is kept, reduced by gcd^2 (exact, no factoring).
+        """
+        vecs = [self.phi(T) for T in points] + [self.phi(T) for T in self.torsion_gens]
+        products: List[Tuple[int, int, int]] = [(1, 1, 1)]
+        rank = 0
+        for v in vecs:
+            if any(_is_square_class_trivial([_sq_mul(p[i], v[i]) for i in range(3)])
+                   for p in products):
+                continue
+            products = products + [tuple(_sq_mul(p[i], v[i]) for i in range(3)) for p in products]
+            rank += 1
+        return rank
+
     # ------------------------------------------------------------------ x <-> points
     def point_from_x(self, x, sign: int = 1):
         """The point (k x, +-D k y) with y^2 = (ax+1)(bx+1)(cx+1), or None if y is irrational."""
@@ -370,7 +627,8 @@ class TripleMW:
         y = Fraction(int(gmpy2.isqrt(f.numerator)), int(gmpy2.isqrt(f.denominator)))
         X, Y = self.k * x, self.D * self.k * y * (1 if sign >= 0 else -1)
         T = self.pari([fraction_to_gen(self.pari, X), fraction_to_gen(self.pari, Y)])
-        assert self.pari.ellisoncurve(self.E, T)
+        if not self.pari.ellisoncurve(self.E, T):
+            raise AssertionError("point_from_x: (kx, Dky) not on the curve")
         return T
 
     def x_of(self, T) -> Optional[Fraction]:
@@ -423,16 +681,33 @@ class TripleMW:
         return v, idx
 
     # ------------------------------------------------------------------ coverage
-    def box_radius(self, L) -> Tuple[float, float]:
-        """(sharp, eigenvalue) height radii of the box |v_i| <= L_i (L int or per-coordinate list).
+    def _box_bounds(self, L) -> List[int]:
+        Ls = [int(L)] * self.r if isinstance(L, numbers.Integral) else [int(v) for v in L]
+        if len(Ls) != self.r:
+            raise ValueError("box needs %d bounds" % self.r)
+        return Ls
 
-        sharp: min_i (L_i+1)^2 / (H^{-1})_ii ; eigenvalue: lambda_min * (min_i L_i + 1)^2.
-        Both are multiplied by (1 - 1e-9).  Every coset point with hhat <= radius has
-        |v_i| <= L_i for all i (module docstring, section 3).
+    def box_radius(self, L, lattice_only: bool = False) -> Tuple[float, float]:
+        """(sharp, eigenvalue) height radii of the box |v_i| <= L_i (L an integer or a list).
+
+        Lattice statement (always true; module docstring, section 3): every point of the
+        enumerated sub-coset P + 2<G, E_tors> with hhat <= sharp has |v_i| <= L_i for all i,
+        and likewise for hhat <= eigenvalue radius.  sharp = min_i (L_i+1)^2 / (H^{-1})_ii,
+        eigenvalue = lambda_min (min_i L_i + 1)^2, both times (1 - 1e-9).  For r = 0 the
+        sub-coset is finite and inside every box: (inf, inf).
+
+        These are coverage radii for the whole coset P + 2E(Q) only when the rank is
+        certified (A1) (and under (A2), (A3)).  With ``lattice_only=False`` (the default) an
+        uncertified rank therefore gives (0.0, 0.0): points of infinite order outside
+        <G, E_tors> may have any height, and only the torsion points of the coset
+        (hhat = 0) are known to be visited.  ``lattice_only=True`` returns the lattice radii
+        regardless.
         """
+        if not (self.rank_certified or lattice_only):
+            return 0.0, 0.0
         if self.r == 0:
             return float("inf"), float("inf")
-        Ls = [L] * self.r if isinstance(L, int) else list(L)
+        Ls = self._box_bounds(L)
         sharp = min((Li + 1) ** 2 / h for Li, h in zip(Ls, self.Hinv_diag))
         eig = self.lambda_min * (min(Ls) + 1) ** 2
         s = 1 - RADIUS_SAFETY
@@ -450,7 +725,7 @@ class TripleMW:
                         ) -> Iterator[Tuple[object, Tuple[int, ...], int]]:
         """Yield (T, v, t_index) for the coset points T = sum v_i G_i + t in a region.
 
-        region = "box": bound is L (int) or a list L_i; visits |v_i| <= L_i.
+        region = "box": bound is L (an integer) or a list L_i; visits |v_i| <= L_i.
         region = "ellipsoid": bound is B; visits a superset of {v : v^T H v <= B}.
         Only v = p (mod 2), t in coset_torsion; only lexicographically positive v in the
         order (v_r, ..., v_1), plus v = 0 (every t).  T = O is yielded as well; callers
@@ -467,9 +742,7 @@ class TripleMW:
         counter.setdefault("points", 0)
 
         if region == "box":
-            Ls = [bound] * r if isinstance(bound, int) else list(bound)
-            if len(Ls) != r:
-                raise ValueError("box needs %d bounds" % r)
+            Ls = self._box_bounds(bound)
         elif region == "ellipsoid":
             B = float(bound) * (1 + RADIUS_SAFETY) + RADIUS_SAFETY
             R = self._gauss
@@ -544,6 +817,7 @@ class TripleMW:
 
     # ------------------------------------------------------------------ metadata
     def metadata(self) -> dict:
+        """JSON-safe description of the curve and the MW data (strict JSON: no inf/nan)."""
         def pt(T):
             return None if len(T) == 1 else [str(T[0]), str(T[1])]
         return {
@@ -556,16 +830,24 @@ class TripleMW:
             "rank_certified": self.rank_certified, "rank_effort": self.rank_effort,
             "independent_points_found": self.r, "points_added_to_ellrank": self.points_added,
             "ellrank_s": self.sha_info,
+            "rand_seed": self.rand_seed, "effort": self.effort, "max_effort": self.max_effort,
+            "extra_x": [str(x) for x in self.extra_x],
+            "isogeny_search": self.isogeny_search,
+            "isogeny_info": self.isogeny_info,
             "generators": [pt(g) for g in self.gens],
             "generator_heights": [self.H[i][i] for i in range(self.r)],
             "height_matrix": self.H,
-            "lambda_min": self.lambda_min,
+            "lambda_min": json_float(self.lambda_min),
             "Hinv_diag": self.Hinv_diag,
             "regulator": self.regulator,
             "torsion_structure": self.torsion_structure,
             "torsion_points": [pt(T) for T in self.torsion],
             "saturation_bound": self.saturation_bound,
             "saturation_meaning": "index [E(Q):<G,E_tors>] has no prime factor < saturation_bound",
+            "phi_rank": self.phi_rank, "phi_rank_expected": self.phi_rank_expected,
+            "phi_rank_meaning": "dim_F2 phi(<G,E_tors>) = r + 2: <G,E_tors> is 2-saturated "
+                                "(independent of ellsaturation); with a certified rank the "
+                                "index [E(Q):<G,E_tors>] is odd",
             "P_coords": self.p_coords, "P_torsion_index": self.tP_index,
             "coset_torsion_indices": self.coset_torsion,
             "pari_version": str(self.pari("version()")),
@@ -576,10 +858,10 @@ def main(argv: Sequence[str]) -> int:
     xs = [Fraction(s) for s in argv[:3]] if len(argv) >= 3 else [Fraction(1), Fraction(3), Fraction(8)]
     mw = TripleMW(*xs)
     md = mw.metadata()
-    for key in ("triple", "ainvs", "rank_lower", "rank_upper", "rank_certified", "torsion_structure",
-                "generators", "generator_heights", "lambda_min", "regulator", "P_coords",
-                "P_torsion_index", "coset_torsion_indices", "saturation_bound"):
-        print("%-22s %s" % (key, md[key]))
+    for key in ("triple", "ainvs", "rank_lower", "rank_upper", "rank_certified", "points_added_to_ellrank",
+                "torsion_structure", "generators", "generator_heights", "lambda_min", "regulator",
+                "phi_rank", "P_coords", "P_torsion_index", "coset_torsion_indices", "saturation_bound"):
+        print("%-24s %s" % (key, md[key]))
     return 0
 
 

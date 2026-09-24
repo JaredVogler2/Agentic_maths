@@ -183,7 +183,7 @@ Files: 161 (37 positive, 18 negative, 106 malformed). Machine-readable copy: `ma
 
 * seed `20260924`; full run: 8000 unstructured small-height sets, 8000 constructed Diophantine tuples, 8000 near-tuples (24000 sets), each under the option sets `--size any`, `--size any --strict --positive` and the default; 20000 byte-level JSON mutants (40% of this corpus, 60% of 200 constructed certificates), under two option sets.
 * mutation test: every element of each of the 5 known sextuples under 12 perturbations.
-* bug injection (not part of the normal run): 32 planted bugs in the two verifiers, `python3 tests/p02/test_verifiers.py --mutants`; every one must make the quick suite fail.
+* bug injection (not part of the normal run): 35 planted bugs in the two verifiers, `python3 tests/p02/test_verifiers.py --mutants`; every one must make the quick suite fail.
 
 ## Commands (from the repository root)
 
