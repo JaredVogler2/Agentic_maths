@@ -11,7 +11,23 @@ still required before anything is claimed publicly.
 **Normalization.** A class is `(a, m)` with `1 <= a <= m`. Inside `[1, n]` it is
 `S(a, m) = {a, a+m, ...} ∩ [1, n]`, so `a` is its least element.
 
-__RESULTS_SUMMARY__
+## Summary (2026-09-23)
+
+| claim | label |
+|---|---|
+| Base certificates for P at n = 11, 17–330; for N3 at n = 34, 36–39, 41–100; for M3 at n = 98–107, 109–340 (622 files). Each is accepted by 4 checkers here and also by the C verifier `verifiers/p04_verify.c` | `VERIFIED_FINITE_RESULT` |
+| No P cover for n = 12–16; no N3 cover for n = 11–33, 35, 40; no M3 cover for n = 17–97, 108 | CP-SAT INFEASIBLE, single solver: side results only |
+| Lane lemma + N3/M3 recursions + threshold induction: dom(N3) ⊇ [41, ∞), dom(M3) ⊇ [109, ∞) | `PROOF_DRAFT` |
+| Together: **a cover of length n with minimum modulus >= 3 exists for every n >= 17** (M3 covers, from a base certificate or the recursion, for n = 98–107 and every n >= 109; direct P certificates for n = 17–97 and n = 108) | `PROOF_DRAFT` + `VERIFIED_FINITE_RESULT`. Not `SOLVED`: it needs independent review and a web prior-art check |
+| `build_P(n)` passes the internal O(n + k) checker for **every n in [17, 100000]**: 99,984 covers, 0 failures, about 73 s. It also passes with the recursion-first rule (about 64 s) and with the literal O(n·k) check for n ≤ 3000 (about 45 s) | `VERIFIED_FINITE_RESULT` for those n (it does not replace the proof) |
+
+The intended base ranges were all achieved: N3 on [41, 82], M3 on [109, 326], and P on [17, 108].
+The case split did **not** need to change. There was one deviation in *how* certificates were
+found. The exact M3 model returned UNKNOWN (120 s limit) for n = 279, 280, 281, 282, 284 and 286.
+Those values, and every n in [287, 340] (which the exact model never ran), were found by the
+incomplete lane-split search (`--method lanesplit`, below). Their certificates were verified
+exactly like all the others.
+
 
 ## Files
 
@@ -51,6 +67,16 @@ Before a certificate is written, it must be accepted by all of these:
 4. `p04_verify.verify(n, classes, min_hits=2, min_modulus=3 for P/M3, 2 for N3)`, called in-process.
 
 A certificate that fails any check is not written, and its ledger status is `REJECTED`. None was.
+As an extra check after the runs, all 622 certificates were also accepted by the independent C
+verifier:
+
+```sh
+gcc -O2 -std=c99 -o /tmp/p04_verify_c verifiers/p04_verify.c
+for f in results/P05/base/*/n*.json; do /tmp/p04_verify_c --min-hits 2 "$f" >/dev/null || echo BAD "$f"; done
+```
+
+The C verifier checks only the plain definition. It does not check `min_modulus` or the family
+predicate; checks 1, 2 and 4 cover those.
 
 Each ledger line records: `n`, `family`, `status` (SAT / INFEASIBLE / UNKNOWN / REJECTED), `seconds`,
 `solver_version` (ortools 9.15.6755), `workers`, `time_limit`, `random_seed`, `git_commit`,
@@ -154,7 +180,51 @@ python3 -m src.p05.construct --domain --bound 3000         # coverage, closure, 
 python3 -m src.p05.construct --domain --prefer recursion   # minimal base set actually used
 ```
 
-__RESULTS_TABLE__
+## Results
+
+### Base searches
+
+These are all in `results/P05/ledger.jsonl` (741 lines). The machine has 4 shared CPUs; CP-SAT
+ran with 2 workers, seed 0 and ortools 9.15.6755.
+
+| family | n searched | SAT (certificate written) | INFEASIBLE (single solver) | UNKNOWN | wall time |
+|---|---|---|---|---|---|
+| P  | 11–330 | 11, 17–330 (315) | 12–16 | none | 313 s total, max 8.5 s |
+| N3 | 11–100 | 34, 36–39, 41–100 (65) | 11–33, 35, 40 | none | 20 s total |
+| M3 (exact) | 17–286 | 98–107, 109–278, 283, 285 | 17–97, 108 | 279–282, 284, 286 (120 s each; 279 also UNKNOWN with `subsolvers: no_lp, quick_restart_no_lp`) | 3,393 s total (the 102 hinted n took 9 s) |
+| M3 (lanesplit) | 279–282, 284, 286–340 | all 60 | none (the method is incomplete) | none | 629 s total, 10–13 s each |
+
+* Solution hints from the scratch seed files were used for N3 at n = 34–80 and for M3 at
+  n = 98–200. The ledger field `hint` records this. All other n were solved from scratch.
+* The P certificates for n >= 109 are side data: `build_P` uses the M3 recursion there.
+* Largest certificates: P n=328 has 133 classes; N3 n=98 has 34; M3 n=322 has 58.
+
+### Domain closure (`python3 -m src.p05.construct --domain --bound 5000`)
+
+* The N3 threshold is L = 41, because [41, 82] ⊆ dom(N3). So dom(N3) = {34, 36–39} ∪ [41, ∞).
+* The M3 threshold is K = 109, because [109, 326] ⊆ dom(M3). So dom(M3) = [98, 107] ∪ [109, ∞).
+* dom(P) = {11} ∪ [17, ∞), and there is **no gap** in [17, ∞).
+* The base certificates that are actually needed, from `--prefer recursion`, a smaller set than
+  the one computed:
+  * P: 17–97 and 108;
+  * N3: 34, 36–39, 41–66, 70, 80;
+  * M3: 98–107, 109–291 and 324.
+
+  M3 at 324 = 3·108 has to be a base because M3(108) does not exist: all three lanes of 324 mod 3
+  have length 108. With `--prefer base` the build uses N3 bases 50–100 and M3 bases 98–107 and
+  109–340.
+
+### Construction sweeps
+
+| command | result | time |
+|---|---|---|
+| `python3 -m src.p05.construct --range 17 100000 --check` | 99,984 checked, 0 failures, 0 outside the domain; at most 224 classes (n = 75655) | 73 s |
+| `... --range 17 100000 --check --prefer recursion` | 99,984 checked, 0 failures | 64 s |
+| `... --range 17 3000 --check --definition` (literal O(n·k) check) | 2,984 checked, 0 failures | 45 s |
+| `... --range 41 100000 --check --family N3` | 99,960 checked, 0 failures | 18 s |
+
+`--check` also applies the M3 family check (every modulus ≡ 0 mod 3) whenever n ∈ dom(M3).
+
 
 ## Tests
 
@@ -181,14 +251,17 @@ plus `verifiers/p04_verify.py`. The suite covers:
   * N3/M3 for `a, n < 1200`;
   * boundary `n`: 108, 109, 326, 327, 328, `3^k ± 1` and `3^k` for `k = 3..10`, and `2^k ± 1` and
     `2^k` for `k = 5..16`, under both rules;
-  * `n = 10^5`, 99991 and `2·3^10 + 1`, brute-force checked.
+  * `n = 10^5`, 99991 and `2·3^10 + 1`, brute-force checked;
+  * the lane structure of recursively built M3 covers: lane `r_s` is exactly `{(r_s,3)}`, the
+    moduli in lane `r_i` have `v3 = 1`, and the moduli in lane `r_v` have `v3 >= 2`.
 * **Domain:** thresholds `L` and `K` exist, there is no P gap in `[17, 5000]`, and
   `10^5, 10^6, 10^9 ∈ dom(M3)`.
 * **Checkers:** mutated covers are rejected by `fast_check` and `definition_check` exactly when
   brute force rejects them.
-* **base_search end to end** on n = 11, 12, 16, 17 (P) and 33, 34 (N3), using a temporary ledger.
+* **base_search end to end** on n = 11, 12, 16, 17 (P) and 33, 34 (N3), using a temporary ledger,
+  plus a lane-split M3 search at n = 130.
 
-__TEST_RUNTIME__
+Runtime is about 65 s single-threaded, 16 tests, all passing on 2026-09-23.
 
 ## Status labels
 
