@@ -633,12 +633,16 @@ class Miner:
             # an earlier process died (or failed) before its "init" checkpoint: nothing but
             # the parameters was committed, so the initialisation is simply done again
             use_stored = resume and stored is not None
+            stored_seeds = self.state.get("seeds") if use_stored else None
             self.log("[miner] search %r: the initialisation of an earlier process did not finish; "
-                     "initialising again with the %s parameters"
-                     % (search_id, "stored" if use_stored else "given"))
+                     "initialising again with the %s parameters%s"
+                     % (search_id, "stored" if use_stored else "given",
+                        " and the stored seed files" if stored_seeds and not seeds else ""))
             self.state.reset()
             if use_stored:
                 config = stored
+                if not seeds and stored_seeds:
+                    seeds = stored_seeds
             resume = False
         added: List[str] = []
         if resume:
@@ -700,6 +704,7 @@ class Miner:
             self.state.put("config", self.config)
             self.state.put("created_utc", C.utc_now())
             self.state.put("search_id", search_id)
+            self.state.put("seeds", [os.path.abspath(x) for x in self.seeds])   # for redoing the init
             self.state.put("init_complete", False)
             self.state.commit()                  # the search exists from here on (F1 of the review)
             self._init_seeds()

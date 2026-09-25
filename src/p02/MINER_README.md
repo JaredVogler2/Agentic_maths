@@ -42,7 +42,8 @@ was created gets its default, which is logged and stored. Only the run bounds (`
 `--nice`, `--mw-cache`, `--unit-timeout`) apply per process. Use a new `--search-id` for different
 search parameters. A search whose initialisation was interrupted (killed, Ctrl-C, or an error while
 it read its seeds) is initialised again by the next start, with or without `--resume`: with `--resume`
-it uses the stored parameters, without it the parameters of the command.
+it uses the stored parameters (and the stored seed files, if the command gives none), without it the
+parameters of the command.
 
 Miner options: `--r5 150 --r4 120` (level-0 radii), `--growth 2 --max-level 3` (iterative
 deepening), `--triple-rule effort0-first|engine`, `--q4-bias 0`, `--no-q4`, `--no-q5`, `--no-join4`,

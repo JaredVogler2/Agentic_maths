@@ -860,8 +860,8 @@ class TestReviewInit(unittest.TestCase):
     def test_resume_redoes_an_interrupted_initialisation(self):
         root = self.base / "a"
         self._interrupted(root)
-        m = M.Miner(root, "i", engine=M.MockEngine({}), resume=True, seeds=[str(self.seeds)], log=quiet,
-                    unit_timeout=None)
+        # no seeds given: the redone initialisation reads the seed files of the original command
+        m = M.Miner(root, "i", engine=M.MockEngine({}), resume=True, log=quiet, unit_timeout=None)
         self.assertEqual(m.config["max_level"], 0)                   # the stored parameters
         self.assertTrue(m.state.get("init_complete"))
         m.close()
