@@ -222,6 +222,26 @@ VERDICT ACCEPT
 P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":3,"size_required":3,"strict":true,"positive":false,"pairs":3,"square_pairs":3,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
 === certificate 23
 m=3
+a1 = 2050938361/83598480
+a2 = 2855037375/119575792
+a3 = 583440256/1019441295
+pair 1 2: a1*a2+1 = 7360369/12544 = (2713/112)^2
+pair 1 3: a1*a3+1 = 890604649/59213025 = (29843/7695)^2
+pair 2 3: a2*a3+1 = 890604649/60730849 = (29843/7793)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":3,"size_required":3,"strict":true,"positive":false,"pairs":3,"square_pairs":3,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 24
+m=3
+a1 = -1021633/978120
+a2 = -7177599/6871160
+a3 = 10974400/11635767
+pair 1 2: a1*a2+1 = 1207801/577600 = (1099/760)^2
+pair 1 3: a1*a3+1 = 24649/1656369 = (157/1287)^2
+pair 2 3: a2*a3+1 = 1207801/81739681 = (1099/9041)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":3,"size_required":3,"strict":true,"positive":false,"pairs":3,"square_pairs":3,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,2],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 25
+m=3
 a1 = -26228724385679/82153503191760
 a2 = 65762514329281/131461354199760
 a3 = -102629866809600/105232629814081
@@ -230,4 +250,4 @@ pair 1 3: a1*a3+1 = 86238877947121/65762514329281 = (9286489/8109409)^2
 pair 2 3: a2*a3+1 = 86238877947121/168392381138881 = (9286489/12976609)^2
 VERDICT ACCEPT
 P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":3,"size_required":3,"strict":true,"positive":false,"pairs":3,"square_pairs":3,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
-P02_STREAM_SUMMARY {"verifier":"B-c-gmp","certificates":23,"accept":23,"accept_zero_square":0,"reject":0,"malformed":0,"exit":0}
+P02_STREAM_SUMMARY {"verifier":"B-c-gmp","certificates":25,"accept":25,"accept_zero_square":0,"reject":0,"malformed":0,"exit":0}

@@ -32,14 +32,37 @@ skipped if cypari2 is missing.  Checks:
     recorded and retried with --retry-failed, a missing per-hub file is redone;
   * corpus append into a temporary root (provenance source "hub", both verifiers, dedupe),
     and a fake K4 that the verifiers reject is never reported as a septuple.
+Regression tests of the review findings (F1-F12, see HUB_README.md section 9):
+  * F1: an unsaturated basis (G_0 -> 3 G_0, an index-3 sublattice that the phi-rank cannot
+    see) makes R a rational point outside <G, E_tors>; the hub records the (A2) violation and
+    makes NO coverage claim (before the fix: "skipped" and a false certified statement).  The
+    R-check is skipped only for a zero square inside T, and says so;
+  * F2: kill -9 of the driver kills its hub process (parent-death signal); without that
+    signal the orphan keeps the per-hub lock and a resumed driver waits for it instead of
+    running the same hub next to it; a lock that stays held stops the driver;
+  * F5/F6/F8: novelty and appends use process_hub's corpus_root; objects appended by an
+    earlier attempt of the same hub run (same run id) still count as new; K4 are saved as
+    septuple candidates under --no-corpus too;
+  * F7: --strict never loses a septuple with a zero square (hub_graphs; the K4 expectation
+    accepts ACCEPT_ZERO_SQUARE); zero-square points are kept;
+  * F9: the sieve binary is built without -march=native, keyed by source + flags + machine;
+  * F10: collect_points never reports a radius it did not enumerate;
+  * F11/F3: analyze_runs.py counts edges and distinct quintuples separately and reports
+    truncated non-R edge lists.
 """
+import fcntl
+import hashlib
 import json
 import os
+import platform
 import random
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
+import threading
+import time
 import unittest
 from fractions import Fraction as Fr
 from itertools import combinations
@@ -112,6 +135,18 @@ def xset(res):
     return {res.pts.x(i) for i in range(len(res.pts))}
 
 
+def hub_process_alive(pid) -> bool:
+    """True iff pid is a live (not zombie) `python3 -m src.p02.hub ...` process."""
+    try:
+        with open("/proc/%d/cmdline" % pid, "rb") as fh:
+            cmd = fh.read()
+        with open("/proc/%d/stat" % pid) as fh:
+            state = fh.read().rsplit(")", 1)[1].split()[0]
+    except (OSError, IndexError):
+        return False
+    return b"src.p02.hub" in cmd and state != "Z"
+
+
 def edge_values(res):
     return {frozenset((res.pts.x(i), res.pts.x(j))) for i, j, _ in res.edges}
 
@@ -123,6 +158,20 @@ class TestSieve(unittest.TestCase):
         p = subprocess.run([H.sieve_binary(), "--selftest"], capture_output=True, text=True, timeout=300)
         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
         self.assertIn('"failures": 0', p.stdout)
+
+    @unittest.skipIf(os.environ.get("P02_HUBSIEVE"), "P02_HUBSIEVE overrides the build")
+    def test_binary_portable_and_keyed(self):
+        """F9: no -march=native (a cached binary must run on any CPU of the architecture), and
+        the cache name is keyed by the source, the flags and the machine."""
+        self.assertNotIn("-march=native", H.SIEVE_CFLAGS)
+        path = H.sieve_binary()
+        tag = hashlib.sha256(H.SIEVE_SRC.read_bytes() + b"\0" + " ".join(H.SIEVE_CFLAGS).encode()
+                             + b"\0" + platform.machine().encode()).hexdigest()[:16]
+        self.assertEqual(os.path.basename(path), "p02_hubsieve_" + tag)
+        if platform.machine() in ("x86_64", "AMD64") and shutil.which("objdump"):
+            dis = subprocess.run(["objdump", "-d", path], capture_output=True, text=True, timeout=120).stdout
+            self.assertNotIn("%zmm", dis)             # no AVX-512 (the old cached build had 27 uses)
+            self.assertNotIn("%ymm", dis)             # no AVX either: baseline x86-64
 
     def _sample_points(self, T, B, n, seed):
         """n random coset points of E_T (heights <= B), with many R-neighbours included."""
@@ -404,11 +453,86 @@ class TestKnownObjects(unittest.TestCase):
         self.assertTrue(res.certified)
         self.assertEqual(res.radius, float("inf"))
         self.assertEqual(xset(res), {Fr(20, 21)})
-        self.assertIn("rank", res.coverage_statement())
+        st = res.coverage_statement()
+        self.assertIn("rank", st)
+        # F4: the scope is stated exactly (an almost-septuple meeting T in x or y is no K4-e)
+        self.assertIn("every almost-septuple (Q; x, y) with T inside Q", st)
+        self.assertNotIn("every sextuple, almost-septuple and septuple containing T", st)
 
 
 def C_fracs(ss):
     return [Fr(s) for s in ss]
+
+
+def index3_basis(mw):
+    """Fault injection: replace G_0 by 3 G_0, an index-3 sublattice of E(Q) that saturation
+    missed (as an index prime >= Bsat would be).  Everything derived from the generators is
+    recomputed as TripleMW does.  The phi-rank (2-saturation) cannot see an odd index."""
+    from src.p02.mw import HEIGHT_BITS
+    pari, E, r = mw.pari, mw.E, mw.r
+    mw.gens = [pari.ellmul(E, mw.gens[0], 3)] + list(mw.gens[1:])
+    Hp = pari.ellheightmatrix(E, mw.gens, precision=HEIGHT_BITS)
+    mw._Hpari = Hp
+    mw.H = [[float(Hp[i, j]) for j in range(r)] for i in range(r)]
+    Hinv = Hp ** -1
+    mw.Hinv_diag = [float(Hinv[i, i]) for i in range(r)]
+    eig = pari.qfjacobi(Hp, precision=HEIGHT_BITS)[0]
+    mw.lambda_min = float(min(eig[i] for i in range(r)))
+    mw.regulator = float(pari.matdet(Hp))
+    mw._gauss = mw._fincke_pohst_form(Hp, r)
+    mw._mult_cache = {}
+    mw.p_coords, mw.tP_index = mw.coords(mw.P)
+    tP = mw.torsion[mw.tP_index]
+    mw.coset_torsion = sorted({mw._tkey[mw._key(pari.elladd(E, tP, pari.ellmul(E, s, 2)))]
+                               for s in mw.torsion})
+    mw.phi_rank = mw.phi_rank_of(mw.gens)
+    return mw
+
+
+# ============================================================================ R-check / (A2)  (F1)
+@unittest.skipUnless(HAVE_PARI, "needs cypari2, gmpy2, numpy")
+class TestRCheck(unittest.TestCase):
+    SEED1_HUB = Q("243/560", "1147/5040", "7820/567")      # P = G_1 - G_3 (p_0 = 0), R = -2 G_0
+
+    def test_unsaturated_basis_is_an_a2_violation(self):
+        T = self.SEED1_HUB
+        good = H.build_mw(T)
+        rg = run_quiet(T, height=60.0, mw=good, verify=False)
+        self.assertTrue(rg.certified)
+        self.assertIsNone(rg.a2_violation)
+        self.assertTrue(rg.checks["R_pairs"]["R_in_lattice"])
+        self.assertNotIn("skipped", rg.checks["R_pairs"])
+        self.assertTrue(any("consistency witness" in a for a in rg.assumptions()))
+
+        bad = index3_basis(H.build_mw(T))
+        self.assertTrue(bad.rank_certified)
+        self.assertEqual(bad.phi_rank, bad.phi_rank_expected)      # 2-saturation cannot see index 3
+        with self.assertRaises(H.A2Violation):
+            H.r_pairs(bad, rg.pts)
+        rb = run_quiet(T, height=60.0, mw=bad, verify=False)
+        self.assertLess(len(rb.pts), len(rg.pts))                   # only a sub-coset was visited
+        self.assertIsNotNone(rb.a2_violation)
+        self.assertFalse(rb.certified)
+        self.assertIsNone(rb.radius)
+        st = rb.coverage_statement()
+        self.assertTrue(st.startswith("NO COVERAGE CLAIM"), st)
+        self.assertIn("(A2) violated", st)
+        self.assertNotIn("skipped", rb.checks["R_pairs"])
+        self.assertIn("A2_violation", rb.checks["R_pairs"])
+        self.assertTrue(any(a.startswith("(A2) VIOLATED") for a in rb.assumptions()))
+        rec = json.loads(json.dumps(rb.as_json(), allow_nan=False))
+        self.assertFalse(rec["certified"])
+        self.assertIsNone(rec["coverage_radius"])
+        self.assertTrue(rec["a2_violation"])
+
+    def test_zero_square_hub_skips_r_check_explicitly(self):
+        T = Q("1", "-1", "24/25")          # 1 * (-1) + 1 = 0: a zero square inside T
+        mw = H.build_mw(T)
+        self.assertIsNone(H.r_point(mw))
+        res = run_quiet(T, height=20.0, mw=mw)
+        self.assertEqual(res.checks["R_pairs"]["skipped"], H.R_SKIP_ZERO_SQUARE)
+        self.assertIsNone(res.a2_violation)
+        self.assertEqual(res.certified, bool(mw.rank_certified))
 
 
 # ============================================================================ coverage metadata
@@ -441,6 +565,48 @@ class TestCoverage(unittest.TestCase):
         self.assertIsNone(res.radius)
         self.assertIn("enumeration incomplete", res.coverage_statement())
         self.assertTrue(any("ENUMERATION INCOMPLETE" in a for a in res.assumptions()))
+        # F10: an incomplete enumeration covers no radius, not even in the metadata
+        self.assertIsNone(res.enum["radius_region"])
+        self.assertEqual(res.enum["B_enumerated"], 400.0)
+        rec = json.loads(json.dumps(res.as_json(), allow_nan=False))
+        self.assertIsNone(rec["region_radius"])
+        self.assertIsNone(rec["estimated_count_at_radius"])
+
+    def test_point_budget_cap_below_budget(self):
+        """F10: max_points < overshoot * N: B must never grow, and the reported radius is one
+        that was enumerated completely."""
+        mw = H.build_mw(Q("243/560", "1147/5040", "7820/567"))
+        pts, info = H.collect_points(mw, points=1000, max_points=500)
+        Bs = [a["B"] for a in info["attempts"]]
+        self.assertEqual(Bs, sorted(Bs, reverse=True))
+        self.assertEqual(info["B_enumerated"], Bs[-1])
+        self.assertTrue(info["complete"])
+        self.assertLessEqual(len(pts), 500)
+        self.assertLessEqual(info["radius_region"], info["B_enumerated"])
+        with self.assertRaises(ValueError):
+            H.collect_points(mw, points=10, max_points=0)
+
+    def test_point_budget_never_complete(self):
+        """F10: after 4 incomplete enumerations the metadata names the last B enumerated and
+        claims no radius (fault injection: every enumeration reports the cap as hit)."""
+        mw = H.build_mw(Q("243/560", "1147/5040", "7820/567"))
+        real = H.enumerate_points
+
+        def capped(*a, **kw):
+            pts, info = real(*a, **kw)
+            info["complete"] = False
+            return pts, info
+        H.enumerate_points = capped
+        try:
+            pts, info = H.collect_points(mw, points=200)
+        finally:
+            H.enumerate_points = real
+        Bs = [a["B"] for a in info["attempts"]]
+        self.assertEqual(len(Bs), 4)
+        self.assertTrue(all(b2 < b1 for b1, b2 in zip(Bs, Bs[1:])))
+        self.assertEqual(info["B_enumerated"], Bs[-1])
+        self.assertFalse(info["complete"])
+        self.assertIsNone(info["radius_region"])
 
     def test_point_budget_truncation(self):
         T = Q("243/560", "1147/5040", "7820/567")
@@ -480,6 +646,69 @@ class TestCoverage(unittest.TestCase):
         self.assertEqual(rec2["coverage_radius"], 16.0)
         self.assertEqual(rec2["counts"], {"K3": 2, "K4_minus_edge": 1, "K4": 0, "quintuple_multi": 0})
         self.assertIn("(A4)", " ".join(rec2["assumptions"]))
+
+
+# ============================================================================ --strict  (F7)
+@unittest.skipUnless(HAVE_PARI, "needs cypari2, gmpy2, numpy")
+class TestStrict(unittest.TestCase):
+    K4 = [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
+
+    def graphs(self, zs_edges=(), zs_points=(), extra=()):
+        edges = [(i, j, (i, j) in zs_edges) for i, j in self.K4 + list(extra)]
+        return (H.hub_graphs(6, edges, zs_points, strict=False),
+                H.hub_graphs(6, edges, zs_points, strict=True))
+
+    def test_zero_square_edge_k4_is_a_septuple_in_strict_mode(self):
+        # the review's case: a K4 whose one zero-square edge --strict removes used to become a
+        # K4-e (REJECT expected, ACCEPT_ZERO_SQUARE found: silently not stored)
+        d, s = self.graphs(zs_edges={(2, 3)})
+        self.assertEqual(d["k4"], [(0, 1, 2, 3)])
+        self.assertEqual(s["k4"], [(0, 1, 2, 3)])
+        self.assertEqual(s["k4_minus_edge"], [])
+        self.assertEqual(s["strict"]["K4_minus_edge_that_are_zero_square_K4"], 1)
+        self.assertEqual(s["strict"]["K4_strict_graph"], 0)
+        # sextuples with the zero-square edge are not strict sextuples
+        self.assertEqual(sorted(s["triangles"]), [(0, 1, 2), (0, 1, 3)])
+
+    def test_zero_square_point_and_two_zero_square_edges(self):
+        d, s = self.graphs(zs_points={3})              # t * x_3 = -1 for some t in T
+        self.assertEqual(s["k4"], [(0, 1, 2, 3)])
+        self.assertEqual(s["triangles"], [(0, 1, 2)])
+        self.assertEqual(s["k4_minus_edge"], [])
+        d, s = self.graphs(zs_edges={(0, 1), (2, 3)})  # K4 minus a matching of zero squares
+        self.assertEqual(s["k4"], [(0, 1, 2, 3)])
+        self.assertEqual(s["k4_minus_edge"], [])
+
+    def test_genuine_almost_septuple_kept(self):
+        edges = [(i, j, False) for i, j in self.K4 if (i, j) != (2, 3)]
+        for strict in (False, True):
+            g = H.hub_graphs(4, edges, (), strict=strict)
+            self.assertEqual(g["k4_minus_edge"], [{"spine": (0, 1), "missing": (2, 3)}])
+            self.assertEqual(g["k4"], [])
+
+    def test_zero_square_septuple_expectation(self):
+        # the smallest analogue: a literal Diophantine triple whose last pair is a zero square;
+        # both verifiers accept it (ACCEPT_ZERO_SQUARE), which meets the K4 expectation "accept"
+        from src.p02 import corpus as C
+        S = Q("3/2", "2", "-1/2")
+        sa, sb = C.verify_py(S), C.verify_c_batch([S])[0]
+        for s in (sa, sb):
+            self.assertEqual(s["verdict"], "ACCEPT_ZERO_SQUARE")
+            self.assertTrue(C.meets(s, H._expect_accept(3)))
+            self.assertFalse(C.meets(s, H._expect_reject(3, [[2, 3]])))
+
+    def test_strict_mode_keeps_zero_square_points(self):
+        T = K.family_triple(Fr(3, 2))                  # 3S = (-1/a, 0): x = -1/a is a coset point
+        rd = run_quiet(T, height=40.0)
+        rs = run_quiet(T, height=40.0, strict=True)
+        self.assertEqual(xset(rd), xset(rs))
+        self.assertEqual(len({x for x in xset(rs) if any(x * t == -1 for t in T)}), 1)
+        self.assertEqual(rs.enum["zero_square_points"], 1)
+        rec = rs.as_json()
+        self.assertEqual(rec["strict_search"]["zero_square_points"], 1)
+        self.assertEqual(rec["counts"], rd.as_json()["counts"])
+        self.assertTrue(rs.certified)
+        self.assertIn("--strict", rs.coverage_statement())
 
 
 # ============================================================================ driver
@@ -566,6 +795,124 @@ class TestDriver(unittest.TestCase):
         self.assertEqual(d.status()["by_status"], {"timeout": 1, "done": 2})
         d.run(retry_failed=True, install_signals=False)
         self.assertEqual(d.status()["by_status"], {"done": 3})
+
+    # ---------------------------------------------------------------- F2: kill -9 of the driver
+    DRIVER_CODE = r'''
+import sys
+sys.path.insert(0, %(repo)r)
+from pathlib import Path
+from src.p02 import hub as H
+if %(no_pdeathsig)r:
+    H.die_with_parent_preexec = lambda: None     # as on a platform without parent-death signals
+d = H.Driver(%(run)r, root=Path(%(root)r))
+d.load()
+d.run(install_signals=True)
+'''
+
+    def start_driver(self, run, no_pdeathsig=False):
+        code = self.DRIVER_CODE % {"repo": str(REPO), "run": run, "root": str(self.tmp),
+                                   "no_pdeathsig": no_pdeathsig}
+        return subprocess.Popen([sys.executable, "-c", code], cwd=str(REPO),
+                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    def wait_running(self, d, timeout=180):
+        t_end = time.time() + timeout
+        while time.time() < t_end:
+            try:
+                run = json.loads(d.state_path.read_text()).get("running")
+            except (OSError, ValueError):
+                run = None
+            if run:
+                return run
+            time.sleep(0.05)
+        self.fail("the driver started no hub process")
+
+    @staticmethod
+    def cleanup(drv, pid):
+        """Kill what this test started (the driver subprocess, and its hub process group)."""
+        if drv.poll() is None:
+            drv.kill()
+            drv.wait()
+        if pid is not None and hub_process_alive(pid):
+            try:
+                os.killpg(pid, signal.SIGKILL)
+            except (ProcessLookupError, PermissionError):
+                pass
+
+    @unittest.skipUnless(sys.platform.startswith("linux"), "prctl(PR_SET_PDEATHSIG) is Linux-only")
+    def test_kill9_driver_kills_its_hub_process(self):
+        d = H.Driver("k9", root=self.tmp)
+        d.create(self.hubfile, self.params(height=None, points=8000))
+        drv, pid = self.start_driver("k9"), None
+        try:
+            run = self.wait_running(d)
+            pid = run["pid"]
+            time.sleep(0.3)
+            self.assertTrue(hub_process_alive(pid))
+            os.kill(drv.pid, signal.SIGKILL)                 # kill -9 of the driver only
+            drv.wait()
+            t_end = time.time() + 20
+            while hub_process_alive(pid) and time.time() < t_end:
+                time.sleep(0.05)
+            self.assertFalse(hub_process_alive(pid), "the hub process outlived its driver")
+        finally:
+            self.cleanup(drv, pid)
+        # the resumed driver repeats the interrupted hub (alone)
+        d2 = H.Driver("k9", root=self.tmp)
+        d2.load()
+        self.assertEqual(d2.run(max_hubs=1, install_signals=False), 0)
+        self.assertEqual(d2.status()["by_status"], {"done": 1})
+        self.assertIn("previous session ended while hub %s was running" % run["hub_id"],
+                      (d2.dir / "driver.log").read_text())
+        self.assertNotIn("running", json.loads(d2.state_path.read_text()))
+
+    @unittest.skipUnless(sys.platform.startswith("linux"), "uses /proc")
+    def test_orphaned_hub_process_keeps_the_hub_lock(self):
+        """Without parent-death signals the hub process outlives a kill -9 of its driver; it
+        still holds the per-hub lock (inherited), so the resumed driver waits for it instead
+        of running the same hub next to it (the review's reproduction: two processes)."""
+        d = H.Driver("orph", root=self.tmp)
+        d.create(self.hubfile, self.params(height=None, points=8000))
+        drv, pid = self.start_driver("orph", no_pdeathsig=True), None
+        try:
+            run = self.wait_running(d)
+            pid, hid = run["pid"], run["hub_id"]
+            time.sleep(0.3)
+            os.kill(drv.pid, signal.SIGKILL)
+            drv.wait()
+            time.sleep(0.2)
+            self.assertTrue(hub_process_alive(pid))          # an orphan
+            with open(d.hubs_dir / ("%s.lock" % hid), "a") as fh:
+                with self.assertRaises(OSError):
+                    fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            d2 = H.Driver("orph", root=self.tmp)
+            d2.load()
+            self.assertEqual(d2.run(max_hubs=1, install_signals=False), 0)
+            self.assertFalse(hub_process_alive(pid))
+        finally:
+            self.cleanup(drv, pid)
+        log = (d2.dir / "driver.log").read_text()
+        i_wait = log.index("hub %s: locked by another process" % hid)
+        i_free = log.index("hub %s: lock free after" % hid)
+        i_start = log.rindex("hub %s ['" % hid)             # the resumed driver's start line
+        self.assertLess(i_wait, i_free)
+        self.assertLess(i_free, i_start)
+        self.assertEqual(d2.status()["by_status"], {"done": 1})
+
+    def test_hub_lock_held_stops_driver(self):
+        d = H.Driver("busy", root=self.tmp)
+        d.create(self.hubfile, self.params(hub_seconds=2.0))
+        hid = H.hub_id(self.HUBS[0])
+        d.hubs_dir.mkdir(parents=True, exist_ok=True)
+        with open(d.hubs_dir / ("%s.lock" % hid), "a") as fh:
+            fcntl.flock(fh, fcntl.LOCK_EX)                   # another process holds the hub
+            t0 = time.time()
+            rc = d.run(install_signals=False)
+            self.assertGreaterEqual(time.time() - t0, 1.5)
+        self.assertEqual(rc, H.EXIT_ERROR)
+        self.assertEqual(d.state["status"], {})              # the hub stays pending
+        self.assertFalse((d.dir / "hub_logs" / ("%s.log" % hid)).exists())
+        self.assertIn("still held by another process", (d.dir / "driver.log").read_text())
 
     def test_cli_one_json_and_graph(self):
         out = self.tmp / "one.json"
@@ -655,6 +1002,146 @@ class TestCorpusAppend(unittest.TestCase):
         files = os.listdir(self.tmp / "candidates")
         self.assertTrue(any(f.startswith("FLAGGED_REJECTED_") for f in files))
         self.assertFalse(any(f.startswith("SEPTUPLE_CANDIDATE_") for f in files))
+
+    SEED1_HUB = Q("243/560", "1147/5040", "7820/567")       # at B = 16: 2 sextuples + 1 almost-septuple
+
+    def objs(self, rec):
+        return [o for k in ("sextuples", "almost_septuples") for o in rec["objects"][k]]
+
+    def test_process_hub_uses_its_corpus_root(self):
+        """F5: novelty and appends against the same root (they used to read the default root,
+        where these objects exist, and so appended nothing to the root given)."""
+        res, rec = H.process_hub(self.SEED1_HUB, out_json=self.tmp / "one.json", corpus_root=self.tmp,
+                                 log=lambda s: None, height=16.0)
+        self.assertEqual(len(self.objs(rec)), 3)
+        self.assertTrue(all(o["in_corpus"] is False for o in self.objs(rec)))
+        self.assertEqual(rec["corpus"]["appended"], 3)
+        self.assertEqual(rec["corpus"]["written"], 3)
+        self.assertEqual(rec["novelty"]["corpus_root"], str(self.tmp))
+        n = [len((self.tmp / "corpus" / f).read_text().splitlines())
+             for f in ("sextuples.jsonl", "almost_septuples.jsonl")]
+        self.assertEqual(n, [2, 1])
+
+    def test_restart_after_corpus_append_counts_objects_as_new(self):
+        """F6: an attempt killed after its corpus append and before its per-hub JSON; the
+        repeated attempt (same run id) must still report the objects as new and appended."""
+        T = self.SEED1_HUB
+        run_id = "tier01:%s" % H.hub_id(T)
+        r1 = run_quiet(T, height=16.0, corpus_root=self.tmp, own_run_id=run_id)
+        o1 = H.append_to_corpus(r1, run_id, "tier01", root=self.tmp)
+        self.assertEqual(o1["written"], 3)                   # ... then killed: no per-hub JSON
+        res, rec = H.process_hub(T, run_id=run_id, search_id="tier01", corpus_root=self.tmp,
+                                 log=lambda s: None, height=16.0)
+        self.assertTrue(all(o["in_corpus"] is False and o["appended_earlier_attempt"] for o in self.objs(rec)))
+        self.assertEqual((rec["corpus"]["appended"], rec["corpus"]["written"],
+                          rec["corpus"]["appended_earlier_attempt"]), (3, 0, 3))
+        recs = [json.loads(l) for f in ("sextuples.jsonl", "almost_septuples.jsonl")
+                for l in (self.tmp / "corpus" / f).read_text().splitlines()]
+        self.assertEqual(len(recs), 3)                       # stored once
+        self.assertTrue(all(r["provenance"]["run_id"] == run_id for r in recs))
+        # another hub run finds them in the corpus
+        res3, rec3 = H.process_hub(T, run_id="other:%s" % H.hub_id(T), corpus_root=self.tmp,
+                                   log=lambda s: None, height=16.0)
+        self.assertTrue(all(o["in_corpus"] is True for o in self.objs(rec3)))
+        self.assertEqual(rec3["corpus"]["appended"], 0)
+
+    def test_no_corpus_still_saves_septuple_candidates(self):
+        """F8: a K4 is saved to <root>/candidates/ with both verifiers' output under --no-corpus
+        too (fault injection: a fake K4; the verifiers reject it, so FLAGGED_REJECTED_)."""
+        real = H.run_hub
+
+        def with_fake_k4(*a, **kw):
+            res = real(*a, **kw)
+            elems = list(res.T) + [res.pts.x(i) for i in range(4)]
+            res.objects["septuples"].append({"elements": [str(e) for e in elems], "key": "fake",
+                                             "vertices": [], "zero_square": False,
+                                             "_certs": [(elems, H._expect_accept(7))]})
+            H.verify_objects(res.objects["septuples"])
+            return res
+        H.run_hub = with_fake_k4
+        try:
+            res, rec = H.process_hub(self.SEED1_HUB, corpus_append=False, corpus_root=self.tmp,
+                                     log=lambda s: None, height=16.0)
+        finally:
+            H.run_hub = real
+        self.assertTrue(rec["corpus"]["disabled"])
+        cands = rec["corpus"]["septuple_candidates"]
+        self.assertEqual(len(cands), 1)
+        self.assertFalse(cands[0]["accepted_by_both"])
+        files = os.listdir(self.tmp / "candidates")
+        self.assertTrue(any(f.startswith("FLAGGED_REJECTED_") for f in files))
+        self.assertFalse((self.tmp / "corpus" / "sextuples.jsonl").exists())   # no corpus append
+
+
+# ============================================================================ analyze_runs.py  (F3, F11)
+def _load_analyze():
+    import importlib.util as ilu
+    spec = ilu.spec_from_file_location("p02_hub_analyze_runs", str(REPO / "results" / "P02" / "hub" / "analyze_runs.py"))
+    mod = ilu.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+@unittest.skipUnless(HAVE_PARI, "needs cypari2, gmpy2, numpy")
+class TestAnalyzeRuns(unittest.TestCase):
+    W = ["2/3", "5/7", "11/13", "17/19", "23/29"]           # a made-up quintuple (records only)
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="p02hubanalyze_"))
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    @staticmethod
+    def record(hub, other, truncated=False):
+        pj = lambda x: {"x": x, "height": 1.0}                # noqa: E731
+        return {"hub_id": H.hub_id(C_fracs(hub)), "hub": hub, "certified": True, "rank": 4, "n_points": 10,
+                "coverage_radius": 16.0, "sieve": {"pairs_total": 45, "survivors": 5},
+                "edges": {"n": 5, "R_edges": 5 - len(other), "other": len(other) + (7 if truncated else 0),
+                          "zero_square": 0, "other_list_truncated": truncated,
+                          "other_list": [{"i": 0, "j": 1, "zero_square": False, "u": pj(u), "v": pj(v)}
+                                         for u, v in other]},
+                "counts": {"K3": 0, "K4_minus_edge": 0, "K4": 0, "quintuple_multi": 0},
+                "checks": {"R_pairs": {"predicted": 3, "confirmed": 3},
+                           "random_sample": {"pairs": 10, "true": 0, "dropped_by_sieve": 0}},
+                "timing": {"total_seconds": 1.0}, "degree_histogram": {"0": 5, "1": 5},
+                "objects": {"sextuples": [], "almost_septuples": [], "septuples": [], "quintuples_multi": []}}
+
+    def test_edges_vs_distinct_quintuples_and_truncation(self):
+        w = self.W
+        d = self.tmp / "hub" / "runs" / "r"
+        (d / "hubs").mkdir(parents=True)
+        (d / "state.json").write_text(json.dumps({"status": {}, "params": {}}))
+        # one quintuple W seen from two of its sub-triples (2 edges, 1 quintuple); the second
+        # record lists only part of its non-R edges
+        for rec in (self.record(w[:3], [(w[3], w[4])]), self.record([w[0], w[1], w[3]], [(w[2], w[4])], True)):
+            (d / "hubs" / ("%s.json" % rec["hub_id"])).write_text(json.dumps(rec))
+        # a corpus quadruple graph that holds W as Q4 + [x]
+        croot = self.tmp / "corpus_root"
+        (croot / "corpus").mkdir(parents=True)
+        (croot / "corpus" / "quadruple_graphs.jsonl").write_text(json.dumps(
+            {"type": "quadruple_graph", "key": "k", "quadruple": w[:4], "extensions": [w[4]],
+             "verification": {"ok": True}}) + "\n")
+        mod = _load_analyze()
+        logs = []
+        out = mod.analyze(self.tmp / "hub", ["r"], corpus_root=croot, log=logs.append)
+        r = out["runs"]["r"]
+        self.assertEqual((r["other_edges"], r["other_edges_distinct_quintuples"]), (2, 1))
+        self.assertEqual(r["other_edges_isolated_distinct_quintuples"], 1)
+        self.assertFalse(r["other_edges_analysis_complete"])
+        self.assertEqual(len(r["other_list_truncated_hubs"]), 1)
+        a = out["all_runs"]
+        self.assertEqual(a["other_edges_isolated"], {"edges": 2, "distinct_quintuples": 1})
+        self.assertEqual(a["isolated_in_a_corpus_store"], {"edges": 2, "distinct_quintuples": 1})
+        self.assertEqual(a["isolated_distinct_quintuples_by_store"], {"quadruple_graphs": 1})
+        self.assertEqual(a["isolated_stored_nowhere_else"], {"edges": 0, "distinct_quintuples": 0})
+        self.assertFalse(a["other_edges_analysis_complete"])
+        self.assertTrue(any(l.startswith("WARNING") for l in logs))
+        # without the corpus record the quintuple is stored nowhere else
+        out = mod.analyze(self.tmp / "hub", ["r"], corpus_root=self.tmp / "empty", log=lambda s: None)
+        self.assertEqual(out["all_runs"]["isolated_stored_nowhere_else"], {"edges": 2, "distinct_quintuples": 1})
+        self.assertEqual(out["all_runs"]["isolated_stored_nowhere_else_keys"],
+                         [H.hub_key(C_fracs(w))])
 
 
 if __name__ == "__main__":

@@ -1,7 +1,6 @@
 # P02 referee report: `P02_STRUCTURE.md` / `structure.py` and `P02_FAMILIES.md` / `families.py`
 
-**STATUS: DRAFT, being filled in (resumed referee run, 2026-09-25 about 17:40 UTC). Items marked [pending] are
-still running.**
+Written 2026-09-25, about 17:35–18:20 UTC (resumed referee run). All computations quoted here finished.
 
 Referee: an independent workflow step, resumed after a usage limit. The first referee run left scratch scripts and
 logs but no report. This run re-read every log of that run, re-ran every check whose output was lost, and added new
@@ -61,10 +60,11 @@ The findings that change what the notes say:
    translates that were never classified. "The P4 sextuples form an explicit surface" (FAMILIES §0 item 1) holds for
    the B-type component only; the A-type components carry non-degenerate P4 configurations too and were not searched.
 
-What the referee added beyond re-derivation (all `VERIFIED_FINITE_RESULT` for their boxes, none of them finding
-anything new): an independent re-search of 1,530 of the 4,402 P4 fibres on the other model w² = h₂ (identical
-hits); the V_a search extended from Markov height 19 to 22 [V_b: pending]; the seed-1 curve searched in the
-p-projection up to p-height 1000; the seed-1 relation germ; the rational-build search with two equations.
+What the referee added beyond re-derivation: an independent re-search of 1,530 of the 4,402 P4 fibres on the other
+model w² = h₂ (identical hits); both DKP surface searches extended from Markov height 19 to 22; the seed-1 curve
+searched in the p-projection up to p-height 1000 (these searches are `VERIFIED_FINITE_RESULT` for their boxes, and
+none found anything new); the seed-1 relation germ (modular evidence, §5.2); the rational-build search with two
+equations (§5.1).
 
 ## 1. Method
 
@@ -166,7 +166,7 @@ pq = −3/4, and none is a regular quintuple. Outputs: `REF/v2/*.out`.
 | F10 | §3.4 census: every ρ of height ≤ 60 (4,402 fibres), u-height ≤ 10⁵ on w² = h₁: 60 hits = 30 up to sign, ρ-heights 9–55, seeds among them, each with its negative; no two share an element | `p4_check.py`: 4,402 fibres recorded; all 60 records satisfy own P4 checks (ρ² = pq+1, p = p(ρ,u), three R4, R5 with hub q, h₁, h₂ squares, recurrence); 60 distinct sets, all negatives present, no shared element. **Independent re-search** on w² = h₂ with own model and own build (`p4_research.py`): the 58 fibres carrying hits plus 60 random fibres give exactly the 60 census sextuples; every third fibre of the box (1,467 fibres, 25 of them with hits) gives exactly the 26 census sextuples on those fibres, nothing missed and nothing new (`b7_p4_research_*.log`, 1061 s) | CONFIRMED (`VERIFIED_FINITE_RESULT` for the box) |
 | F11 | §4 seed 1: C₁ has genus ≥ 16; g irreducible of bidegree (24, 10); 49 simple branch points of the projection to ρ (g ≥ 16), 70 of the projection to p (g ≥ 12); g divides Res_θ(B, Rm) (certificate with 5,106 values); C₁ maps onto {g = 0} | independent: irreducibility over Q from an irreducible specialisation (ρ = 3) with trivial content; absolute irreducibility from the smooth rational point (13/6, 95/112); Riemann–Hurwitz from PARI's poldisc: 49 simple branch points ⇒ g ≥ 16, and 70 ⇒ g ≥ 12 (`seed1_genus.log`). A power-series germ of the relation curve at seed 1, computed from the six relations in the seven original coordinates (no walk or θ coordinates, no Singular), satisfies g(ρ(t), p(t)) = O(t⁸¹⁹²) modulo 10⁹+7 and modulo 998244353, while the controls g(−ρ, p), g(ρ, −p), g(−ρ, −p) have valuation 0 (checked modulo the first prime; the second run was stopped after the main check) (`germ8192_*.log`). Re-run of the authors' exact certificate: 5,106 values, 0 failures, B divides N5, Rm divides the resultant (`b2_seed1_cert_rerun.log`, 292 s) | CONFIRMED (`PROOF_DRAFT`). **CORRECTED (terminology)**: the printed "disc_p g" is Res_p(g, ∂_p g) = ±lc_p(g)·disc_p(g). The true discriminant has (ρ−1)⁴², ρ¹², (2ρ+1)²³ and no factor ρ²+2ρ−1; only lc-factors change, so the count 49 is unaffected |
 | F12 | §4 "no one-parameter family of seed-1 type exists" (§0 item 2, §11, the report) | see F11 | **CORRECTED (scope)**: proved for the component through seed 1 (and its negation image). Not covered: the two (32, 14) components (genus ≥ 20 only mod p and only if absolutely irreducible), the small factors of Res, the A-type P4 components. Correct wording: "no one-parameter family through seed 1" |
-| F13 | §4.4 the rational points of {g = 0} with ρ-height ≤ 1000 are the 10 listed; all but seed 1 are degenerate | own `nfroots` search: ρ-height ≤ 300 gives the same 10 points; **p-height ≤ 1000** (the other projection) gives the same 10 (`seed1_points_*.log`). For each of the 10 points all common rational roots θ of B and Rm were rebuilt with own walk code: 7 points have p = 0 or pq = 0, and (−3/2, −5/4), (1/2, 3/4), (3/4, 7/4) give only configurations with zero or repeated values (`p4_factor_spec.py`) | CONFIRMED (`VERIFIED_FINITE_RESULT` for the boxes) |
+| F13 | §4.4 the rational points of {g = 0} with ρ-height ≤ 1000 are the 10 listed; all but seed 1 are degenerate | own `nfroots` search: ρ-height ≤ 300 gives the same 10 points; **p-height ≤ 1000** (the other projection) gives the same 10 (`seed1_points_*.log`). For each of the 10 points all common rational roots θ of B and Rm were rebuilt with own walk code: 6 points have p = 0, and (−3/2, −5/4), (1/2, 3/4), (3/4, 7/4) give only configurations with zero or repeated values (`p4_factor_spec.py`) | CONFIRMED (`VERIFIED_FINITE_RESULT` for the boxes) |
 | F14 | §5 seed 2: y = e±(v₀, p, q, v₂) automatically compatible; almost-septuple iff h₃ = □, septuple iff also h₄ = □; Y′ has ρ-fibres of genus ≥ 9, so no family along the fibration | logic re-read; genus: an irreducible double cover of a genus-5 curve has genus ≥ 9, and irreducibility holds because h₃ is not a square at most census points | CONFIRMED (`PROOF_DRAFT`) |
 | F15 | §5 closure of the 60 census sextuples: only the seed-1 and seed-2 seventh elements (and negatives), no septuple | own candidate generator (every pair, triple and quadruple extension; `p4_closure_ref.py`): exactly 4 candidates miss ≤ 1 square, namely ±38269/6480 (missing ±196/45) and ±43953/39605 (missing ±13/105); none misses 0 | CONFIRMED |
 | F16 | §6 odd sections of X₁ (coefficients of height ≤ 3): −ρ, −ρ³, −2ρ³+ρ, −4ρ³+3ρ, (1−2ρ²)/ρ, −4ρ³+4ρ−1/ρ, all degenerate | own enumeration of the three shapes (`odd_sections_ref.py`, 15 coefficient values each): exactly the first five; −4ρ³+4ρ−1/ρ needs the coefficient −4 in the first or third shape, so it lies outside the stated box. All six make h₁ and h₂ squares, and all six give degenerate configurations (checked at 1 or 3 values of ρ) | CONFIRMED (`EXPERIMENTAL_SIGNAL`); the box statement is slightly off |
@@ -210,8 +210,9 @@ equation R5{b2, b3, b4, e2, y}; x = d(b2, b4, e2); equation R5{b1, b2, b3, e2, x
 out by two equations in a rational 4-fold, with no square root to adjoin: the roots used after equation 1 are
 rational functions on the 4-fold that agree with true square roots on the first hypersurface. The twin-d model of
 §8.1 (a rational 3-fold, one square root, one equation) is correct; it is simply not the only description, and the
-claim that every description needs a square root is false. The correct statement of §10 is: "no class has a rational build with at most one equation apart from
-the 20; 146 classes, DKP a and DKP b among them, have one with two equations; 15 have none with at most two".
+claim that every description needs a square root is false. The correct statement of §10 is: "no class has a
+rational build with at most one equation apart from the 20; 146 classes, DKP a and DKP b among them, have one with
+two equations; 15 have none with at most two".
 
 ### 5.2 Scope of the seed-1 result (F12)
 
@@ -274,8 +275,9 @@ rational points at all" is too strong.
   1000. The DKP surfaces have no non-degenerate point in the box other than the known ones, whose Markov heights (481,
   247) lie far outside it. These are the notes' own conclusions, and the referee's searches agree. The referee also
   extended the V_a search to Markov height 22 (the 32,100 pairs of height 20–22, `dkp_ext.py`, 576 s): 0 zero
-  polynomials, 250 rational roots, no point with nonzero distinct values (`VERIFIED_FINITE_RESULT`, new box)
-  [V_b height 20–22: pending].
+  polynomials, 250 rational roots, no point with nonzero distinct values; and the V_b search likewise (32,100 pairs in
+  two slices, 808 s and 774 s): 0 zero polynomials, 540 rational roots, no such point. Both are
+  `VERIFIED_FINITE_RESULT` for the new box (Markov height ≤ 22), with the same caveat as F22.
 * **Overclaimed novelty.** The notes claim no novelty for any object. Two items should be flagged before any external
   use. (1) The infinitude of Diophantine triples whose induced curve has torsion Z/2×Z/8 is, from memory (MEMORY,
   unverified), in Dujella's work on the torsion of curves induced by Diophantine triples (JTNB 2001 and later papers);
@@ -292,10 +294,9 @@ rational points at all" is too strong.
 * **The (32, 14) components** of the same elimination (genus ≥ 20 if absolutely irreducible, mod p), and all
   seed-1-type components over the A-type P4 components.
 * **B-type census completeness beyond the tested fibres.** The independent re-search covered the 58 fibres with hits,
-  60 random fibres and every third fibre of the box (1,530 distinct fibres in all, about a third of the 4,402);
-  the other fibres rest on the authors' run. The census's own bound (u-height ≤ 10⁵ on the fibre
-  X₁,ρ, which has infinitely many points when its rank is positive) is inherent: it is complete for the box, not for
-  the fibres.
+  60 random fibres and every third fibre of the box (1,530 distinct fibres in all, about a third of the 4,402); the
+  other fibres rest on the authors' run. The census's own bound (u-height ≤ 10⁵ on the fibre X₁,ρ, which has
+  infinitely many points when its rank is positive) is inherent: it is complete for the box, not for the fibres.
 * **The A-type P4 configurations** (never searched, as the notes say).
 * **DKP**: the "generic" fibre factor degrees (checked at 2–3 random points and 4–6 more mod p); the ρ-slice bound 38
   of V_a (walk coordinates; not recomputed); the absolute irreducibility of the mod-p slice factors (needed for the
@@ -332,7 +333,7 @@ first referee run keep their names; this run's logs are `b1_*`–`b9_*`.
 | odd sections | `python3 odd_sections_ref.py` | `b4_odd_sections_ref.log` |
 | seed-1 genus | `python3 seed1_genus.py` | `seed1_genus.log` |
 | seed-1 germ | `python3 germ2_run.py 8192 1000000007`, `… 998244353` | `germ8192_a.log`, `germ8192_b.log` |
-| seed-1 points | `python3 seed1_points_ref.py` | `seed1_points_ref.log`, `seed1_points_pbox.log` |
+| seed-1 points | `python3 seed1_points_ref.py 300 100`, `python3 seed1_points_ref.py 0 1000` (ρ-box, p-box) | `seed1_points_ref.log`, `seed1_points_pbox.log` |
 | seed-1 certificate (authors' code) | `python3 seed1_cert_rerun.py` | `b2_seed1_cert_rerun.log` |
 | DKP rebuild, searches, diagnostics | `python3 dkp_rebuild.py`; `python3 dkp_sample.py "DKP a" 0 1`; `python3 dkp_slice.py "DKP b" -k 1` (k = 1, 2, 3); `python3 dkp_diag.py a 6000 1` | `dkp_a_full.log`, `dkp_b_s{1,2,3}.log`, `b6_dkp_diag_*.log` |
 | DKP fibre polynomials | `python3 dkp_factor_check.py`; `python3 dkp_ref_modp.py a 6 5 1000003`, `… b 6 6 1000003` | `b1_dkp_factor_check.log`, `b5_dkp_ref_modp_*.log` |

@@ -36,7 +36,7 @@ def load():
         with open(OUT) as fh:
             for line in fh:
                 rec = json.loads(line)
-                seen.add(tuple(rec["key"]))
+                seen.add(tuple(Fr(v) for v in rec["key"]))
     st = {"p_done": 0}
     if os.path.exists(STATE):
         st = json.load(open(STATE))

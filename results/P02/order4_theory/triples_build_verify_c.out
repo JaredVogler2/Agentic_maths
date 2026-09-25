@@ -1,0 +1,73 @@
+P02_VERIFIER B C+GMP cross-multiplication
+options size=3 strict=1 positive=0
+=== certificate 1
+m=3
+a1 = -19614413/16703280
+a2 = -828245/206739
+a3 = 23808/502645
+pair 1 2: a1*a2+1 = 24019801/4210704 = (4901/2052)^2
+pair 1 3: a1*a3+1 = 12706474729/13454840025 = (112723/115995)^2
+pair 2 3: a2*a3+1 = 444889/549081 = (667/741)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":3,"size_required":3,"strict":true,"positive":false,"pairs":3,"square_pairs":3,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,2],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 2
+m=3
+a1 = -1734519/10111192
+a2 = -6870690624/323198707
+a3 = 9061949/1081861368
+pair 1 2: a1*a2+1 = 1452025/312481 = (1205/559)^2
+pair 1 3: a1*a3+1 = 326705625/327175744 = (18075/18088)^2
+pair 2 3: a2*a3+1 = 326705625/397483969 = (18075/19937)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":3,"size_required":3,"strict":true,"positive":false,"pairs":3,"square_pairs":3,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,2],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 3
+m=3
+a1 = -37357568969/4529519280
+a2 = -950856192/127419185
+a3 = -225464125/441348336
+pair 1 2: a1*a2+1 = 2210598289/35343025 = (47017/5945)^2
+pair 1 3: a1*a3+1 = 2210598289/424030464 = (47017/20592)^2
+pair 2 3: a2*a3+1 = 2210598289/459373489 = (47017/21433)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":3,"size_required":3,"strict":true,"positive":false,"pairs":3,"square_pairs":3,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,2,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 4
+m=3
+a1 = -11652010579/438094020
+a2 = -191549473375/8854473936
+a3 = -65783596032/13456996865
+pair 1 2: a1*a2+1 = 5872616689/10188864 = (76633/3192)^2
+pair 1 3: a1*a3+1 = 5872616689/44823025 = (76633/6695)^2
+pair 2 3: a2*a3+1 = 5872616689/55011889 = (76633/7417)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":3,"size_required":3,"strict":true,"positive":false,"pairs":3,"square_pairs":3,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,2,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 5
+m=3
+a1 = 3092469731/11963412720
+a2 = -135260245575/36925309136
+a3 = 129316986112/498943591965
+pair 1 2: a1*a2+1 = 46689889/879003904 = (6833/29648)^2
+pair 1 3: a1*a3+1 = 46689889/43758225 = (6833/6615)^2
+pair 2 3: a2*a3+1 = 46689889/922762129 = (6833/30377)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":3,"size_required":3,"strict":true,"positive":false,"pairs":3,"square_pairs":3,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 6
+m=3
+a1 = -145325524039/34564428360
+a2 = -988427880/415176769
+a3 = -52445891729/41316915960
+pair 1 2: a1*a2+1 = 2762763844/250937281 = (52562/15841)^2
+pair 1 3: a1*a3+1 = 690690961/108993600 = (26281/10440)^2
+pair 2 3: a2*a3+1 = 2762763844/686911681 = (52562/26209)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":3,"size_required":3,"strict":true,"positive":false,"pairs":3,"square_pairs":3,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,2,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 7
+m=3
+a1 = -15168739243/4410665610
+a2 = -434359830528/125537202865
+a3 = 52495513375/239289244896
+pair 1 2: a1*a2+1 = 765794929/59367025 = (27673/7705)^2
+pair 1 3: a1*a3+1 = 765794929/3118999104 = (27673/55848)^2
+pair 2 3: a2*a3+1 = 765794929/3178366129 = (27673/56377)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":3,"size_required":3,"strict":true,"positive":false,"pairs":3,"square_pairs":3,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,2],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+P02_STREAM_SUMMARY {"verifier":"B-c-gmp","certificates":7,"accept":7,"accept_zero_square":0,"reject":0,"malformed":0,"exit":0}

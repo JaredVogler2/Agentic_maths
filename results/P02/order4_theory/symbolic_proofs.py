@@ -417,6 +417,11 @@ def part_E():
            and sp.simplify(b * c + 1 - n2 / H ** 2) == 0)
     record("E1b on T(X1,X2) the order-4 criterion (1+bc)^2 = bc(a-b)(a-c) holds identically (X1^2+X2^2 = H^2)",
            sp.simplify((1 + b * c) ** 2 - b * c * (a - b) * (a - c)) == 0)
+    kap = a * b * c + a - b - c
+    record("E1c on T(X1,X2): disc_x N = kappa^2 + 4b^2c^2 = (2 n^2/H^2)^2, so the zeros of the diagonal d0 d2 + 1 are rational on the Gamma-family",
+           sp.simplify(kap ** 2 + 4 * b ** 2 * c ** 2 - (2 * n2 / H ** 2) ** 2) == 0)
+    record("E1d on T(X1,X2): a^2 + 1 = (n^2/(X1 X2))^2 (so a extends T, and x(S + T_a) = a)",
+           sp.simplify(a ** 2 + 1 - (n2 / (X1 * X2)) ** 2) == 0)
     mu, w = sp.symbols("mu w")
     cc, ss = (1 - mu ** 2) / (1 + mu ** 2), 2 * mu / (1 + mu ** 2)
     beta2, gamma2 = 1 / cc ** 2, 1 / ss ** 2
@@ -533,6 +538,29 @@ def part_H():
            uR ** 2 - k == (num / ((w ** 2 - 1) * den)) ** 2 or uR ** 2 - k == (num / ((w ** 2 - 1) * den)) ** 2 * 1)
 
 
+def part_I():
+    """Branch curve of the surface of all order-4 triples: six graphs n = +-X1, +-X2, +-H over P^1_(p:q)."""
+    import itertools
+    p_, q_ = sp.symbols("p q")
+    F = {"X1": p_ ** 2 - q_ ** 2, "X2": 2 * p_ * q_, "H": p_ ** 2 + q_ ** 2}
+    curves = [(e, k) for k in F for e in (1, -1)]
+    kinds = {}
+    for (e1, k1), (e2, k2) in itertools.combinations(curves, 2):
+        g = sp.Poly(sp.expand(e1 * F[k1] - e2 * F[k2]), p_, q_)
+        a, b, c = g.coeff_monomial(p_ ** 2), g.coeff_monomial(p_ * q_), g.coeff_monomial(q_ ** 2)
+        kinds[(e1, k1, e2, k2)] = "tacnode" if b * b - 4 * a * c == 0 else "2 nodes"
+    triple = []
+    for (e1, k1), (e2, k2), (e3, k3) in itertools.combinations(curves, 3):
+        g1 = sp.expand(e1 * F[k1] - e2 * F[k2])
+        g2 = sp.expand(e1 * F[k1] - e3 * F[k3])
+        if sp.resultant(g1.subs(q_, 1), g2.subs(q_, 1), p_) == 0 or (
+                g1.subs({p_: 1, q_: 0}) == 0 and g2.subs({p_: 1, q_: 0}) == 0):
+            triple.append((k1, k2, k3))
+    ntac = sum(1 for v in kinds.values() if v == "tacnode")
+    record("I1 the branch curve (n^2-X1^2)(n^2-X2^2)(n^2-H^2) = 0 of the order-4 surface has only nodes and tacnodes (%d tangent pairs, no triple points): its double cover has only A1/A3 singularities" % ntac,
+           not triple and ntac == 8)
+
+
 if __name__ == "__main__":
     part_A()
     part_A_uline()
@@ -544,6 +572,7 @@ if __name__ == "__main__":
     part_F()
     part_G()
     part_H()
+    part_I()
     OUT["_seconds"] = round(time.time() - T0, 1)
     here = os.path.dirname(os.path.abspath(__file__))
     with open(os.path.join(here, "symbolic_proofs.json"), "w") as fh:
