@@ -1744,7 +1744,7 @@ def run_report(args) -> dict:
                 report["object_curves"][c.name] = {k: v for k, v in summ.items() if k != "rows"}
                 print("  [%s] %s: min rank %s%s at %s%s; ranks %s; max naive height %.2f" % (
                     kind, c.name, summ["min_rank"], "" if summ["min_rank_determined"] else " (NOT determined)",
-                    summ["argmin"], "" if summ["argmin_complete"] else
+                    summ["argmin"], "" if not summ["argmin_undecided"] else
                     " (possibly also at %s: lower bound = min, rank not exact)" % summ["argmin_undecided"],
                     summ["rank_histogram"], summ["naive_height_max"]))
                 if args.verbose or kind == "multi_extension":

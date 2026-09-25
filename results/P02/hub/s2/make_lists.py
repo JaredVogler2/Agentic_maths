@@ -177,6 +177,27 @@ def main():
     write("o4k", o4, "order-4 triples (R of order 4, Z/2 x Z/8), certified rank 2, generators found "
                      "(copied from results/P02/order4/hubs_order4k.jsonl)")
     plan["lists"]["o4k"] = {"hubs": len(o4)}
+    # the rank-1 order-4 triples whose generator was found (stage-2 TripleMW of the order-4 search:
+    # rank certified, one generator), in the same format
+    o4dir = REPO / "results" / "P02" / "order4"
+    seen1, o41 = set(), []
+    for tr in load_jsonl(o4dir / "triples.jsonl"):
+        if tr.get("type") not in (None, "triple") or tr["id"] in seen1:
+            continue
+        seen1.add(tr["id"])
+        sp = o4dir / "search" / ("%s.json" % tr["id"])
+        if not sp.exists():
+            continue
+        mwd = (json.load(open(sp)).get("mw") or {})
+        if mwd.get("rank_certified") and mwd.get("rank_upper") == 1 and len(mwd.get("generators") or []) == 1:
+            o41.append({"hub": tr["triple"], "key": tr["key"], "hub_id": tr["id"], "tier": 3,
+                        "sources": ["order4k: n=%s, m=%s, W=%s" % (tr.get("n"), tr.get("m"), tr.get("W"))],
+                        "rank": 1, "rank_certified": True, "regulator": mwd.get("regulator"),
+                        "torsion": [8, 2], "torsion_translates": 4, "extra_x_order4": tr.get("extra_x")})
+    o41.sort(key=lambda h: h["regulator"])
+    write("o4k1", o41, "order-4 triples (R of order 4, Z/2 x Z/8), certified rank 1 with the generator found by "
+                       "the order-4 search (results/P02/order4/search/<id>.json)")
+    plan["lists"]["o4k1"] = {"hubs": len(o41)}
     C.atomic_write(OUT / "plan.json", (json.dumps(plan, indent=1) + "\n").encode())
     print(json.dumps(plan, indent=1))
 
