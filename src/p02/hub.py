@@ -503,13 +503,44 @@ def choose_primes(res_pool: np.ndarray, pool: Sequence[int], nprimes: int = DEFA
     return order[:nprimes], rates
 
 
+# ============================================================================ child processes
+def die_with_parent_preexec():
+    """A ``preexec_fn`` that makes the child get SIGKILL when its parent dies (Linux
+    prctl(PR_SET_PDEATHSIG)), or None where that is unavailable.  The child exits at once if
+    the parent is already gone when the request takes effect (no race).  Used for the hub
+    processes of the driver and for hubsieve: no helper outlives the process that waits for it
+    (driver killed with SIGKILL, OOM), so the per-hub timeout and the process budget hold.
+    The parent must be single-threaded (true for the driver and for a hub process)."""
+    if not sys.platform.startswith("linux"):
+        return None
+    try:
+        import ctypes
+        prctl = ctypes.CDLL(None, use_errno=True).prctl
+    except (OSError, AttributeError):  # pragma: no cover - no libc / no prctl
+        return None
+    parent = os.getpid()
+    sigkill = int(signal.SIGKILL)
+
+    def preexec():
+        prctl(1, sigkill, 0, 0, 0)          # 1 = PR_SET_PDEATHSIG
+        if os.getppid() != parent:          # the parent died before the request took effect
+            os._exit(1)
+    return preexec
+
+
 # ============================================================================ the C sieve
 _SIEVE_BIN: Optional[str] = None
+# Portable flags: no -march=native, so a cached binary runs on every CPU of the architecture
+# (a VM restored on another host type must not die with SIGILL).  -march=native was measured
+# to give no speed-up: the scan is bound by memory and by the early exit, not by the ISA.
+SIEVE_CFLAGS = ("-O2", "-std=gnu99", "-pthread")
 
 
 def sieve_binary() -> str:
-    """Path of the compiled hubsieve, built on first use into $TMPDIR (name keyed by the
-    SHA-256 of hubsieve.c).  P02_HUBSIEVE overrides the path."""
+    """Path of the compiled hubsieve, built on first use into $TMPDIR as
+    p02_hubsieve_<sha16>, where sha16 is the SHA-256 prefix of (hubsieve.c, the compiler
+    flags SIEVE_CFLAGS, the machine architecture).  A new build must pass ``--selftest``
+    before it is used.  P02_HUBSIEVE overrides the path."""
     global _SIEVE_BIN
     if _SIEVE_BIN is not None and os.access(_SIEVE_BIN, os.X_OK):
         return _SIEVE_BIN
@@ -519,22 +550,24 @@ def sieve_binary() -> str:
             raise RuntimeError("P02_HUBSIEVE=%s is not executable" % env)
         _SIEVE_BIN = env
         return env
-    sha = sha256_file(SIEVE_SRC)
-    if sha is None:
-        raise RuntimeError("cannot read %s" % SIEVE_SRC)
-    path = os.path.join(tempfile.gettempdir(), "p02_hubsieve_%s" % sha[:16])
+    try:
+        src = SIEVE_SRC.read_bytes()
+    except OSError:
+        raise RuntimeError("cannot read %s" % SIEVE_SRC) from None
+    tag = hashlib.sha256(src + b"\0" + " ".join(SIEVE_CFLAGS).encode() + b"\0"
+                         + platform.machine().encode()).hexdigest()[:16]
+    path = os.path.join(tempfile.gettempdir(), "p02_hubsieve_%s" % tag)
     if not os.access(path, os.X_OK):
         tmp = "%s.build.%d" % (path, os.getpid())
-        cmds = [["gcc", "-O3", "-march=native", "-std=gnu99", "-pthread", "-o", tmp, str(SIEVE_SRC)],
-                ["gcc", "-O2", "-std=gnu99", "-pthread", "-o", tmp, str(SIEVE_SRC)]]
-        err = ""
-        for cmd in cmds:
-            p = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
-            if p.returncode == 0:
-                break
-            err = p.stderr[-2000:]
-        else:
-            raise RuntimeError("building hubsieve failed: %s" % err)
+        p = subprocess.run(["gcc", *SIEVE_CFLAGS, "-o", tmp, str(SIEVE_SRC)],
+                           capture_output=True, text=True, timeout=300)
+        if p.returncode != 0:
+            raise RuntimeError("building hubsieve failed: %s" % p.stderr[-2000:])
+        st = subprocess.run([tmp, "--selftest"], capture_output=True, text=True, timeout=600)
+        if st.returncode != 0 or '"failures": 0' not in st.stdout:
+            os.unlink(tmp)
+            raise RuntimeError("the new hubsieve build failed its self-test (exit %d): %s"
+                               % (st.returncode, (st.stdout + st.stderr)[-2000:]))
         os.replace(tmp, path)
     _SIEVE_BIN = path
     return path
@@ -561,7 +594,7 @@ def run_sieve(res: np.ndarray, primes: Sequence[int], threads: int = 1,
         if block_words:
             cmd += ["--block-words", str(int(block_words))]
         t0 = time.time()
-        p = subprocess.run(cmd, capture_output=True, text=True)
+        p = subprocess.run(cmd, capture_output=True, text=True, preexec_fn=die_with_parent_preexec())
         wall = time.time() - t0
         if p.returncode != 0:
             raise RuntimeError("hubsieve failed (exit %d): %s" % (p.returncode, p.stderr[-2000:]))
