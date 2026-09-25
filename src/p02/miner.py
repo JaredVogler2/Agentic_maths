@@ -35,31 +35,45 @@ gives the sextuple Q4 + {x, y} ("miner:join4"), which is registered in turn.
 
 Engine and caching.  The triple is chosen from the effort-0 ellrank data (lower, upper
 bound R, number of points found) of all triples of the tuple.  triple_rule
-"effort0-first" (default) ranks by ("effort 0 found R points" first, R, indices); "engine"
-ranks exactly as extend.choose_triple_mw (R first).  In both, the first candidate whose
-TripleMW certifies the rank is used.  The default avoids the expensive certification
-attempts (ellrank up to effort 3 plus the isogeny class, up to ~50 s per curve) on
-curves where effort 0 already fails; heights on different curves are not comparable
-anyway, so the rule is a work heuristic and every outcome records its triple.  The
-effort-0 data and the TripleMW objects are cached per curve: {a,b,c} and {-a,-b,-c} have
-the same curve, so the key is the canonical triple, and a unit whose triple is in the
-other orientation is run on the negated tuple and its extensions negated back.  The
-effort-0 data are also kept on disk (results/P02/miner_state/rank0_cache.jsonl, keyed by
-curve, rand_seed and PARI version; they are deterministic functions of the curve).
-TripleMW objects are built with extra_x = () so that they do not depend on which unit
-built them; only if no triple certifies that way are the tuple's other elements tried as
-extra coset points, candidate by candidate.  The search is therefore history-free: a
-resumed run repeats an uninterrupted one exactly.
+"effort0-first" (default) ranks by ("effort 0 found R points" first, R, indices) and
+builds TripleMW with extra_x = () first (pass 0), then, only if no triple certifies that
+way, with the tuple's other elements as extra coset points (pass 1).  triple_rule
+"engine" is exactly extend.choose_triple_mw: ranked by R first, every TripleMW built with
+the other elements as extra points.  In both, the first candidate whose TripleMW
+certifies the rank is used.  The default avoids the expensive certification attempts
+(ellrank up to effort 3 plus the isogeny class, up to ~50 s per curve) on curves where
+effort 0 already fails; heights on different curves are not comparable anyway, so the
+rule is a work heuristic and every outcome records its triple.  The effort-0 data and
+the TripleMW objects are cached per curve: {a,b,c} and {-a,-b,-c} have the same curve, so
+the key is the canonical triple (plus the extra points, for TripleMW), and a unit whose
+triple is in the other orientation is run on the negated tuple and its extensions negated
+back.  The effort-0 data are also kept on disk (results/P02/miner_state/rank0_cache.jsonl,
+keyed by curve, rand_seed and PARI version; they are deterministic functions of the
+curve).  A cached object depends only on its key, never on the unit that built it, so
+the caches are history-free.
+
+Seed files are polled only at deterministic points: at the initialisation, every
+seed_poll_units units done (a search parameter, default 200) and when the queue is
+empty.  A poll is: checkpoint, COMMIT the byte ranges to be read, read them.  A resumed
+search replays the last committed poll exactly, however much the files have grown since.
+So a resumed search repeats exactly what the interrupted process did, and no unit index
+ever describes two different units.  With static seed files it also repeats an
+uninterrupted run exactly; with seed files that other processes are writing, what a poll
+reads depends on when it happens (recorded in the state's polls table).
 
 State.  One SQLite database per search, results/P02/miner_state/<search_id>/state.sqlite
 (WAL, synchronous=FULL): units (queue, levels, done set), sextuples seen, ext5 / ext4
-indexes, almost-septuples seen, flagged 7-sets, counters, seed-file offsets, and an
-outbox of ledger lines.  A checkpoint (every --checkpoint-seconds, default 60, on
-SIGTERM/SIGINT, and at the end) is: flush the corpus (verifier B on the buffered
-records), COMMIT, then move the outbox to results/P02/ledger.jsonl (skipping lines
-already there, so a crash between the two steps never duplicates a ledger line).  A
-crash loses at most the units since the last commit; --resume redoes them identically.
-The budget (--budget-seconds) also interrupts a running unit, which then stays queued.
+indexes, almost-septuples seen, flagged 7-sets, counters, seed-file offsets, seed polls,
+and an outbox of ledger lines.  A new search commits its parameters (init_complete =
+false) before seeding; an interrupted initialisation is redone by the next start.  A
+checkpoint (every --checkpoint-seconds, default 60, at every seed poll, on SIGTERM/SIGINT,
+and at the end) is: flush the corpus (verifier B on the buffered records), COMMIT, then
+move the outbox to results/P02/ledger.jsonl (skipping lines already there, so a crash
+between the two steps never duplicates a ledger line).  A crash loses at most the units
+since the last commit; --resume redoes them identically.  The unit timeout and the budget
+(--budget-seconds) interrupt a running unit, also in the pure-Python part of the engine
+(the SIGINT handler of run() passes cysignals' alarm on); a unit stopped by the budget
+stays queued.
 
 Usage:
     nice -n 5 python3 -m src.p02.miner --search-id main --budget-seconds 36000
@@ -1379,7 +1393,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--resume", action="store_true", help="continue an existing search")
     ap.add_argument("--status", action="store_true", help="print the last status of the search and exit")
     ap.add_argument("--seeds", nargs="*", default=[], help="seed JSONL files, directories or globs "
-                    "(re-read for new lines every --seed-poll-seconds)")
+                    "(re-read for new lines at the seed polls: every --seed-poll-units units and when the "
+                    "queue is empty)")
     ap.add_argument("--no-known-seeds", action="store_true", help="do not seed from src/p02/known.py")
     g = ap.add_argument_group("search parameters (fixed at creation; ignored with --resume)")
     g.add_argument("--r5", type=float, help="quintuple radius (default 150)")
