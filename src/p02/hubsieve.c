@@ -1,9 +1,12 @@
 /*
  * hubsieve.c -- quadratic-residue pair sieve for the P02 hub search (src/p02/hub.py).
  *
- * Build (hub.py does this on first use, into $TMPDIR, keyed by the SHA-256 of this file):
- *     gcc -O3 -march=native -std=gnu99 -pthread -o hubsieve src/p02/hubsieve.c
- * (plain "gcc -O2 -std=gnu99 -pthread" works too; the code has no intrinsics).
+ * Build (hub.py does this on first use, into $TMPDIR/p02_hubsieve_<sha16>, keyed by the SHA-256
+ * of this file, the flags and the machine; a new build must pass --selftest before use):
+ *     gcc -O2 -std=gnu99 -pthread -o hubsieve src/p02/hubsieve.c
+ * No -march=native: a cached binary must run on every CPU of the architecture (a VM may be
+ * restored on another host type), and -march=native was measured to give no speed-up (the
+ * scan is bound by memory and by the early exit; the code has no intrinsics).
  *
  * Problem.  N rationals u_i = p_i/q_i (lowest terms, q_i > 0) are given through their
  * residues modulo K odd primes l_1..l_K < 256.  List every pair i < j that passes

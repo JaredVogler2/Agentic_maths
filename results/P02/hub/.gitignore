@@ -1,3 +1,6 @@
 # Per-hub compatibility graphs are large (~3.4 MB each) and regenerable from src/p02/hub.py + the per-hub JSON
 # summaries (which record the exact parameters). Only the summaries are committed from 2026-09-25 17:00 UTC on.
 *.graph.json.gz
+# Per-hub lock files of the driver (runs/<run>/hubs/<hub_id>.lock, empty; held by the driver and the hub
+# process while a hub runs: HUB_README.md section 5, Driver).
+*.lock

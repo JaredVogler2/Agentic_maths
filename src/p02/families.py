@@ -54,10 +54,13 @@ uv = m^2 + n^2 - 1 - a^2; with s = (u - v)/2 and lambda = s - a it is the double
 t^2 = ((m-n)^2 - a^2)((m+n)^2 - a^2) + a^2 of the rational (m, n, lambda)-space.  DKP a and DKP b add
 two regular extensions and one relation each (dkpa_configurations, dkpb_configurations); their
 fibre polynomials over the (m, n)-plane (dkp_fibre_polynomial) drive an exact search (dkp_search).
+This model is not the only rational description: both surfaces also have rational builds with two
+equations in a rational 4-fold and no square root (section 12, rational_builds).
 
 10.-12. R-chains c_k = x(S + kR) on a triple curve; period-3 pair walks (pq = -3/4), a rational
 two-parameter family of quintuples; DKMS sextuples with regular extensions; relation classes
-(common apexes, rational builds).  13.-14. Certificates, both verifiers, command line.
+(common apexes, rational builds with at most two equations).  13.-14. Certificates, both verifiers,
+command line.
 
 Usage:
     python3 -m src.p02.families                      # seeds in P4 coordinates, DKP a/b in Markov coordinates
@@ -566,8 +569,10 @@ def seed1_curve_checks(pari=None, n_certificate: int = 0) -> Dict[str, object]:
     """Exact checks behind section 4 of the note.
 
     B_divides_F5, Rm_divides_resultant: the stored factors divide the P4 relation and the y-resultant;
-    seed_on_curve: seed 1 lies on g; g_irreducible; genus_lower_bound: from the simple roots of
-    disc_p(g) coprime to lc_p(g) (Riemann-Hurwitz for the degree-10 projection to the rho-line);
+    seed_on_curve: seed 1 lies on g; g_irreducible; genus_lower_bound: from the simple roots, coprime
+    to lc_p(g), of Res_p(g, d g/d p) = -lc_p(g) disc_p(g) (Riemann-Hurwitz for the degree-10 projection to
+    the rho-line; the resultant and the discriminant differ only at the factors of lc_p(g), which are
+    not counted, so both give 49 simple branch points);
     certificate (if n_certificate > 5048): g(x, .) divides Res_th(B, Rm)(x, .) for n distinct x, which
     proves g | Res_th(B, Rm) in Q[rho, p] (pseudo-remainder degree bound 5048).
     """
@@ -598,14 +603,24 @@ def seed1_curve_checks(pari=None, n_certificate: int = 0) -> Dict[str, object]:
     out["seed_on_curve"] = pari.substvec(g, ["r", "p"], [pari(seed["r"]), pari(seed["p"])]) == 0
     out["g_irreducible"] = bool(pari.polisirreducible(g))
     out["g_degrees"] = (int(pari.poldegree(g, "r")), int(pari.poldegree(g, "p")))
+    # Res_p(g, g_p) = -lc_p(g) disc_p(g): the printed "disc_p g" of the first version of the note was this
+    # resultant (referee F11); both give the same simple roots coprime to lc_p(g).
     D = pari.polresultant(g, pari.deriv(g, "p"), "p")
     lc = pari.pollead(g, "p")
-    fac = pari.factor(D)
-    simple = 0
-    for i in range(len(fac[0])):
-        f, m = fac[0][i], int(fac[1][i])
-        if m == 1 and pari.poldegree(pari.gcd(f, lc), "r") == 0:
-            simple += int(pari.poldegree(f, "r"))
+    Dtrue = pari.poldisc(g, "p")
+    out["resultant_is_minus_lc_times_disc"] = D == -lc * Dtrue
+
+    def _simple(poly):
+        fac = pari.factor(poly)
+        cnt = 0
+        for i in range(len(fac[0])):
+            f, m = fac[0][i], int(fac[1][i])
+            if m == 1 and pari.poldegree(f, "r") > 0 and pari.poldegree(pari.gcd(f, lc), "r") == 0:
+                cnt += int(pari.poldegree(f, "r"))
+        return cnt
+
+    simple = _simple(D)
+    out["simple_branch_points_from_disc"] = _simple(Dtrue)
     n = int(pari.poldegree(g, "p"))
     out["simple_branch_points"] = simple
     # 2g - 2 = -2n + R, R >= simple
@@ -784,6 +799,10 @@ def dkpa_configurations(a, m, n, s) -> List[dict]:
 
     Returns dicts {"Q": [a, b, c, b4, e], "x": f, "y": y, "fails": [...]} (7-sets with nonzero,
     distinct values only); fails lists the non-square pairs (indices into Q + [x, y]).
+    Degenerate 7-sets (a zero or repeated value) are dropped: e.g. the V_a point (m, n, lambda) =
+    (17/12, 17/7, -50/21) satisfies all five relations but has b1 = b4 = y = 13/84.  Caveat (referee
+    F22): a base with abce = 1 or abcf = 1 (one regular extension at infinity, the other finite) is
+    skipped, because regular.quad_ext raises ValueError there.
     """
     a, m, n, s = map(Fraction, (a, m, n, s))
     out = []
@@ -811,7 +830,9 @@ def dkpa_configurations(a, m, n, s) -> List[dict]:
 def dkpb_configurations(a, m, n, s) -> List[dict]:
     """Every DKP-b configuration over the twin-d point (a, m, n, s), checked exactly.
 
-    Returns dicts {"Q": [a, b, c, f, z], "x": x, "y": e, "fails": [...]}.
+    Returns dicts {"Q": [a, b, c, f, z], "x": x, "y": e, "fails": [...]} (7-sets with nonzero,
+    distinct values only).  Caveat (referee F22): a base with abce = 1 is skipped (regular.quad_ext
+    raises ValueError there).
     """
     a, m, n, s = map(Fraction, (a, m, n, s))
     out = []
@@ -992,12 +1013,15 @@ def _positive_rationals(h: int) -> List[Fraction]:
 
 def dkp_search(kind: str, height: int, checkpoint: Optional[str] = None, budget: Optional[float] = None,
                log=None) -> dict:
-    """Every point of the DKP surface with Markov coordinates 0 < m, n, m != n, of height <= height.
+    """Every point with nonzero, pairwise distinct values of the DKP surface with Markov coordinates
+    0 < m, n, m != n, of height <= height.
 
     The pairs (m, n) are taken by increasing max height; the state records the last complete
     height ("done_height").  m, n > 0 loses nothing: (m, n, s) and (-m, -n, s) give the same
     configurations, and (-m, n) exchanges b and c.  Hits are 7-sets with nonzero distinct values
-    (fails = [(5, 6)] for an almost-septuple, [] for a septuple).
+    (fails = [(5, 6)] for an almost-septuple, [] for a septuple).  Rational points of the surface
+    with a zero or repeated value are not hits (the fibre polynomials do have such roots, e.g. the
+    V_a point (17/12, 17/7, -50/21)); see also the abce = 1 / abcf = 1 caveat of dkpa_configurations.
     """
     import time
     t0 = time.time()
@@ -1296,7 +1320,15 @@ def dkms_candidate_census(ks: Sequence[int] = tuple(range(-5, 6))) -> Dict[str, 
 # squares propagate through the square-class identities of the active relations (F_k = 0 makes them
 # identities of functions).  A class has a *rational build with e equations* if some build uses no
 # double cover, no elliptic step, and 2 + e free vertices.
+#
+# Scope (corrected after the referee report research/P02_FAMILIES_REFEREE.md, F31).  Only the minimum
+# number of equations is meaningful: every class has the trivial build in which all seven vertices
+# are free and the five relations are equations (e = 5).  An empty result of rational_builds(pattern,
+# max_free) therefore means "no rational build with at most max_free - 2 equations", never "no
+# rational build".  With max_free = 3 (the cap of the first version) DKP a and DKP b had none; with the
+# default max_free = 4 both have one with two equations (4 free vertices, no square root adjoined).
 PATTERN_MISSING = (5, 6)
+BUILD_MAX_FREE = 4   # default cap on free vertices: builds with at most two equations
 
 
 def _closure(known: FrozenSet, active: Iterable) -> FrozenSet:
@@ -1314,8 +1346,13 @@ def _closure(known: FrozenSet, active: Iterable) -> FrozenSet:
     return frozenset(K)
 
 
-def rational_builds(pattern: Sequence[Sequence[int]], max_free: int = 3) -> Dict[int, list]:
-    """{number of free vertices: one build} over builds with no double cover and no elliptic step."""
+def rational_builds(pattern: Sequence[Sequence[int]], max_free: int = BUILD_MAX_FREE) -> Dict[int, list]:
+    """{number of free vertices: one build} over builds with no double cover and no elliptic step.
+
+    Only builds with at most ``max_free`` free vertices (at most max_free - 2 equations) are
+    searched; ``{}`` means "none with at most max_free - 2 equations", not "no rational build"
+    (with max_free = 7 every self-squaring class has the trivial build with five equations).
+    """
     rels = [tuple(sorted(h)) for h in pattern]
     best: Dict[int, list] = {}
     memo: Dict[tuple, int] = {}
@@ -1374,11 +1411,14 @@ def common_apexes(pattern: Sequence[Sequence[int]]) -> List[int]:
 CLASSES_FILE = os.path.join(RESULTS_DIR, "self_squaring_classes.json")
 
 
-def self_squaring_class_table(patterns: Optional[Sequence] = None) -> List[dict]:
+def self_squaring_class_table(patterns: Optional[Sequence] = None, max_free: int = BUILD_MAX_FREE) -> List[dict]:
     """The self-squaring classes (5 relations, k = 0) with their apexes and rational builds.
 
     ``patterns``: iterable of (pattern, dims) as produced by structure.enumerate_patterns(5,
-    sizes=(3, 4, 5)) (about 2 minutes); by default that enumeration is run.
+    sizes=(3, 4, 5)) (about 2 minutes); by default that enumeration is run.  Each row records the
+    least number of free vertices of a rational build found with at most ``max_free`` free vertices
+    ("rational_build_free"; None = none with at most max_free - 2 equations) and the cap itself
+    ("rational_build_max_free").
     """
     if patterns is None:
         from .structure import enumerate_patterns
@@ -1388,13 +1428,24 @@ def self_squaring_class_table(patterns: Optional[Sequence] = None) -> List[dict]
     for rep, dd in patterns:
         if len(rep) != 5 or dd["free"] != 0:
             continue
-        builds = rational_builds(rep)
+        builds = rational_builds(rep, max_free=max_free)
         nfree = min(builds) if builds else None
         out.append({"pattern": [list(h) for h in rep], "r3": dd["r3"], "apexes": common_apexes(rep),
-                    "rational_build_free": nfree,
+                    "rational_build_free": nfree, "rational_build_max_free": max_free,
                     "rational_build": [[st[0]] + [list(x) if isinstance(x, (tuple, list)) else x for x in st[1:]]
                                        for st in builds[nfree]] if nfree else None})
     return out
+
+
+def build_summary(table: Sequence[dict]) -> Dict[str, int]:
+    """Counts of a class table by the least number of equations of a rational build."""
+    out: Dict[str, int] = {}
+    for t in table:
+        nf = t["rational_build_free"]
+        key = "none with <= %d equations" % (t.get("rational_build_max_free", 3) - 2) if nf is None \
+            else "%d equation%s" % (nf - 2, "" if nf == 3 else "s")
+        out[key] = out.get(key, 0) + 1
+    return dict(sorted(out.items()))
 
 
 # ============================================================================
@@ -1548,7 +1599,8 @@ def main(argv: Sequence[str]) -> int:
     ap.add_argument("--chain-search", type=int, default=0, metavar="H",
                     help="test T u {c1..c4} for every triple with parameters of height <= H")
     ap.add_argument("--classes", action="store_true",
-                    help="enumerate the self-squaring classes and their rational builds (~3 min; writes the results file)")
+                    help="enumerate the self-squaring classes and their rational builds with <= 4 free vertices, "
+                         "i.e. <= 2 equations (~5 min; writes the results file)")
     ap.add_argument("--checkpoint", default=None)
     ap.add_argument("--budget", type=float, default=None, help="seconds per resumable run")
     ap.add_argument("--verify", action="store_true", help="write certificates and run both verifiers")
@@ -1626,9 +1678,9 @@ def main(argv: Sequence[str]) -> int:
     if args.classes:
         table = self_squaring_class_table()
         _atomic_json(CLASSES_FILE, table)
-        print("# self-squaring classes: %d; with a common apex: %d; with a rational build (1 equation): %d"
-              % (len(table), sum(1 for t in table if t["apexes"]),
-                 sum(1 for t in table if t["rational_build_free"] == 3)))
+        print("# self-squaring classes: %d; with a common apex: %d; least number of equations of a rational "
+              "build (builds with <= %d free vertices searched): %s"
+              % (len(table), sum(1 for t in table if t["apexes"]), BUILD_MAX_FREE, build_summary(table)))
     if args.verify:
         certs = build_certificates()
         for size, lst in certs.items():

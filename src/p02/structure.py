@@ -42,7 +42,10 @@ of ab+1, ac+1, bc+1.  R is a rational point for every triple, and R lies in 2E(Q
 as unordered pairs.  So on E_abc a regular quadruple {a,b,c,d} is an "R-edge" between
 P_d and S (x = 0), and a regular quintuple {a,b,c,d,e} is an R-edge between P_d and P_e.
 For regular triples R = +-2S.  psi_3(x(R)) is proportional to disc_d G(a,b,c,d) (G of
-regular.sextuple_discriminant), so R has order 3 iff (C+3A)^2 = (A^2+1)(C^2-4B-3): one
+regular.sextuple_discriminant): with psi_3 = 2 f f'' - f'^2 for f(x) = (ax+1)(bx+1)(cx+1),
+psi_3(1/A) = [(C+3A)^2 - (A^2+1)(C^2-4B-3)] / A^2, the bracket being the reduced discriminant of
+G = (A^2+1) d^2 - 2(C+3A) d + (C^2-4B-3), a quarter of the full one (A = abc, B = ab+ac+bc,
+C = a+b+c; only its vanishing is used).  So R has order 3 iff (C+3A)^2 = (A^2+1)(C^2-4B-3): one
 condition on the triple, regular or not; then the R-edges close into 3-cycles
 {d, e_+, e_-} (the DKMS / order-3 mechanism of research/P02_FROZEN_STATEMENT.md section 4).
 R has order 4 with 2R = (-1/a, 0) iff a^2 bc - a b^2 c - a b c^2 - 2bc - 1 = 0.  On a regular
@@ -294,7 +297,9 @@ def order4_regular_triple(X, Y) -> Optional[Tuple[Fraction, Fraction, Fraction]]
 # The first members of the family: order4_regular_triple(nG) for G = (0, 1), n = 2..5.  Each
 # is a regular Diophantine triple with R of order 4, S of order 8 and no zero square
 # (tested).  PARI 2.15.4 ellrank bounds of E_T: [0,0], [0,2], [1,1], [1,1] (research note,
-# section 6.3).  The first is the Z/2 x Z/8 triple of tests/p02/test_known.py.
+# section 6.3).  For n = 4, 5 (and n = 8) no point of infinite order was found, so the lower bound
+# 1 rests on PARI's parity step (no divisible 2-primary part in Sha): "rank 1" is conditional
+# there (referee item S15).  The first is the Z/2 x Z/8 triple of tests/p02/test_known.py.
 ORDER4_TRIPLES = (
     ("-36/35", "49/60", "-85/84"),
     ("9600/8897", "-6727/9840", "-32759/52080"),
@@ -946,6 +951,20 @@ def explanatory_cores(c: Census, base: Optional[Sequence[int]] = None) -> dict:
             "extra_coincidences": len(rels) - (len(good[0]) if good else 0), "cores": out}
 
 
+def unexplained_squares(c: Census) -> List[Tuple[int, int]]:
+    """Square pairs (i, j) (not in c.missing) that no regular structure explains: the pair lies in no
+    relation (R3, R4, R5), and {i, j} is not {e_+, e_-} of a sub-quadruple (the G = square case).
+
+    For an almost-septuple these are its accidental squares, including those inside Q (seed 3 has
+    a2*a4 + 1 = (437/277)^2 besides a4*x + 1; research note section 0, referee item S4).
+    """
+    miss = set(c.missing)
+    doubles = {(min(p, m), max(p, m)) for _, p, m in c.double_extensions}
+    return [(i, j) for i, j in combinations(range(c.n), 2)
+            if (i, j) not in miss and (i, j) not in doubles
+            and not any(i in r and j in r for r in c.relations)]
+
+
 def mechanism(c: Census) -> dict:
     """Mechanism record of an almost-septuple census (base = a1..a5, x, y)."""
     base, x, y = list(range(5)), 5, 6
@@ -954,6 +973,7 @@ def mechanism(c: Census) -> dict:
     best = max(h["extension_edges"] for h in hubs)
     return {"internal": internal, "x": explain_extension(c, x, base),
             "y": explain_extension(c, y, base),
+            "accidental": [c.lab(p, "·") for p in unexplained_squares(c)],
             "best_hubs": [h for h in hubs if h["extension_edges"] == best and best > 0],
             "all_hubs": [h for h in hubs if h["edges"]],
             "cores": explanatory_cores(c, base),
@@ -1333,7 +1353,12 @@ def object_curve_summary(c: Census, data: dict) -> dict:
         k = ("%d" % r["rank"][0]) if r["exact"] else (">=%d" % r["lower"] if not r["rank"]
                                                         else "[%d,%d]" % tuple(r["rank"]))
         hist[k] = hist.get(k, 0) + 1
+    # argmin lists the exact rows only; a row that is not exact but has lower bound m may attain the
+    # minimum too, so "attained only at argmin" needs argmin_complete (referee item S20)
+    undecided = [r["T"] for r in rows if not r["exact"] and m is not None and r["lower"] <= m
+                 and (not r["rank"] or r["rank"][1] >= m)]
     out = {"rows": rows, "min_rank": m, "argmin": [r["T"] for r in exact if r["rank"][0] == m],
+           "argmin_undecided": undecided, "argmin_complete": m is not None and not undecided,
            "min_rank_determined": m is not None and all(r["lower"] >= m for r in rows),
            "rank_histogram": dict(sorted(hist.items())), "not_exact": [r["T"] for r in rows if not r["exact"]],
            "naive_height_max": max(naive_height(v) for v in c.elements)}
@@ -1560,6 +1585,9 @@ def markdown_object(c: Census) -> List[str]:
     lines.append("- non-regular sub-quadruples with e₊e₋+1 = □ (G a square; regular ones always have G = (p-1)²): "
                  + _md_join(["{%s}%s" % (c.lab(Q), " (both e± are elements)" if Q in both else "")
                              for Q in c.dkms_quadruples if Q not in regq]))
+    lines.append("- square pairs in no relation (no R3, R4, R5 contains the pair, and it is not {e₊, e₋} of a "
+                 "sub-quadruple): " + _md_join(["%s·%s" % (c.labels[i], c.labels[j])
+                                               for i, j in unexplained_squares(c)]))
     base = list(range(5)) if c.kind == "almost_septuple" else None
     dim = heuristic_dimension(c, base=base)
     lines.append("- dimV = %d (Jacobian rank %d of %d relations), free square classes k = %d, "
@@ -1651,6 +1679,8 @@ def run_report(args) -> dict:
                     e = mech[z]
                     print("   %s = %s: %s; uncovered %s" % (z, c.meta[z], "; ".join(e["text"]) or "irregular",
                                                             e["uncovered"] or "none"))
+                print("   accidental squares (pairs in no relation, inside Q too): %s"
+                      % (", ".join(mech["accidental"]) or "none"))
                 for h in mech["best_hubs"]:
                     print("   hub {%s}: R-edges %s" % (h["hub"], h["edges"]))
                 co = mech["cores"]
@@ -1712,9 +1742,11 @@ def run_report(args) -> dict:
             for c in objs[kind]:
                 summ = object_curve_summary(c, data)
                 report["object_curves"][c.name] = {k: v for k, v in summ.items() if k != "rows"}
-                print("  [%s] %s: min rank %s%s at %s; ranks %s; max naive height %.2f" % (
+                print("  [%s] %s: min rank %s%s at %s%s; ranks %s; max naive height %.2f" % (
                     kind, c.name, summ["min_rank"], "" if summ["min_rank_determined"] else " (NOT determined)",
-                    summ["argmin"], summ["rank_histogram"], summ["naive_height_max"]))
+                    summ["argmin"], "" if summ["argmin_complete"] else
+                    " (possibly also at %s: lower bound = min, rank not exact)" % summ["argmin_undecided"],
+                    summ["rank_histogram"], summ["naive_height_max"]))
                 if args.verbose or kind == "multi_extension":
                     for r in summ["rows"]:
                         if kind != "multi_extension" and r["T"] not in summ["argmin"]:
