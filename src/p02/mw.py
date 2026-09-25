@@ -80,7 +80,10 @@ and ``ellrank(E', effort)`` is run on each (efforts ``effort``..``max_effort``, 
 first):
   * rank E'(Q) = rank E(Q) (isogenous curves have the same rank), so every upper bound R'
     is also an upper bound for rank E(Q), and ``rank_upper`` is the minimum over the
-    class (the 2-Selmer bounds of isogenous curves can differ);
+    class (the 2-Selmer bounds of isogenous curves can differ).  Before its bound is used,
+    each E' must pass a sanity check of ellisomat's output: a_p(E') = a_p(E) at the first
+    30 odd primes of good reduction (``_same_ap``; isogenous curves have equal a_p).  A
+    curve that fails is not used and is reported in ``isogeny_info``;
   * a point Q in E'(Q) is mapped to E by an isogeny psi: E' -> C (``ellisomat(E')``,
     ``ellisogenyapply``) followed by the isomorphism C -> E, which is computed here
     exactly in short Weierstrass form (x, y) -> (x/u^2, y/u^3) with A_C = u^4 A_E,
@@ -478,9 +481,19 @@ class TripleMW:
         info["class_size"] = len(L)
         target = _short_form(E)
         curves = [{"index": i, "degree": int(M[0, i]), "E": pari.ellinit(L[i][0]), "rk": None,
-                   "effort": None, "back": None, "added": 0} for i in range(1, len(L))]
+                   "effort": None, "back": None, "added": 0, "ap_check": None}
+                  for i in range(1, len(L))]
+        # Sanity check of ellisomat's output before any upper bound of E' is used: isogenous
+        # curves have the same a_p at every prime of good reduction.  A curve that fails is
+        # not used at all (neither its bound nor its points) and is reported.
+        for cv in curves:
+            cv["ap_check"] = self._same_ap(cv["E"])
+        bad = [cv["index"] for cv in curves if not cv["ap_check"]]
+        if bad:
+            info["status"] = "ok, except a_p mismatch (curves not used): %s" % bad
+        usable = [cv for cv in curves if cv["ap_check"]]
         for eff in range(self.effort, self.max_effort + 1):
-            for cv in curves:
+            for cv in usable:
                 if len(pts) >= self.rank_upper:
                     break
                 prev = cv["rk"]
@@ -505,8 +518,29 @@ class TripleMW:
         info["curves"] = [{"index": cv["index"], "degree": cv["degree"],
                            "ellrank": None if cv["rk"] is None else [int(cv["rk"][0]), int(cv["rk"][1])],
                            "points_found": 0 if cv["rk"] is None else len(cv["rk"][3]),
-                           "effort": cv["effort"], "points_added": cv["added"]} for cv in curves]
+                           "effort": cv["effort"], "points_added": cv["added"],
+                           "ap_check": cv["ap_check"]} for cv in curves]
         return pts
+
+    def _same_ap(self, E2, nprimes: int = 30) -> bool:
+        """a_p(E2) == a_p(E) for the first ``nprimes`` odd primes of good reduction of both.
+
+        Isogenous curves over Q have equal a_p at every prime of good reduction, so a
+        mismatch proves E2 is not isogenous to E.  (Agreement at finitely many primes is a
+        sanity check of ellisomat's output, not a proof of isogeny; PARI is trusted, as for
+        ellrank.)
+        """
+        pari = self.pari
+        disc = abs(int(self.E[11])) * abs(int(E2[11]))
+        p, n = 2, 0
+        while n < nprimes:
+            p = int(pari.nextprime(p + 1))
+            if disc % p == 0:
+                continue
+            if int(pari.ellap(self.E, p)) != int(pari.ellap(E2, p)):
+                return False
+            n += 1
+        return True
 
     def _from_isogenous(self, cv: dict, Q, target) -> Optional[object]:
         """Image on E of a point Q of the isogenous curve cv["E"], or None (exact, verified)."""

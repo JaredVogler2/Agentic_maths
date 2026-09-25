@@ -293,8 +293,9 @@ class ExtensionResult:
         kind = " (no zero squares)" if self.strict else " (0 accepted as a square)"
         if self.radius == INF:
             return ("Every x != 0, x not in S, with S u {x} Diophantine%s is in the extension set: "
-                    "rank %s(Q) = 0 is certified, so the coset P + 2E(Q) is finite, and all of "
-                    "its points were visited." % (kind, curve))
+                    "rank %s(Q) = 0 is certified (A1: PARI's 2-descent upper bound 0 is trusted), "
+                    "so the coset P + 2E(Q) is finite (torsion points only), and all of its "
+                    "points were visited." % (kind, curve))
         return ("Every x != 0, x not in S, with S u {x} Diophantine%s, whose point T_x on "
                 "%s has canonical height hhat(T_x) <= %.6f, is in the extension set "
                 "(%s region, %s), under assumptions (A1)-(A3)." %
@@ -906,6 +907,7 @@ def main(argv: Sequence[str]) -> int:
     ap.add_argument("--json", help="write the result (and checks) as strict JSON")
     ap.add_argument("--bench", action="store_true", help="points/second table")
     args = ap.parse_args(argv)
+    wall0, wall0_utc = time.time(), _utc_now()
     if args.bench:
         print("rank  L   box points   seconds   pts/s  radius(sharp)  radius(eig) | "
               "ellipsoid points  seconds   pts/s | extensions")
@@ -950,7 +952,8 @@ def main(argv: Sequence[str]) -> int:
         out["regular_check"] = rc
         mismatch |= rc["mismatch"]
     if t2 is not None:
-        r2 = extend(xs, triple=t2, height=args.cross_height or args.height or 30.0, **common)
+        r2 = extend(xs, triple=t2, height=args.cross_height or args.height or 30.0,
+                    check_triple=args.check_triple, max_points=args.max_points, **common)
         rep = compare_results(res, r2)
         print("cross check     triple %s radius %s: agree=%s common=%s missing1=%s missing2=%s"
               % (t2, _fmt_radius(r2.radius), rep["agree"], rep["common"], rep["missing_in_1"],
@@ -963,9 +966,14 @@ def main(argv: Sequence[str]) -> int:
         print("brute check     N=%d brute=%s agree=%s" % (args.brute, rep["brute"], rep["agree"]))
         out["brute_check"] = rep
         mismatch |= rep["mismatch"]
+    out["mismatch"] = mismatch
+    out["wall_clock"] = {"start_utc": wall0_utc, "end_utc": _utc_now(),
+                         "seconds": round(time.time() - wall0, 3)}
     if args.json:
-        with open(args.json, "w") as fh:
+        tmp = args.json + ".tmp"             # atomic: a crash never leaves a truncated file
+        with open(tmp, "w") as fh:
             json.dump(out, fh, indent=1, allow_nan=False, default=str)
+        os.replace(tmp, args.json)
     if mismatch:
         print("MISMATCH in a cross-check (see above)", file=sys.stderr)
         return 1
