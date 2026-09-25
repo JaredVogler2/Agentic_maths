@@ -1,0 +1,130 @@
+  ***   Warning: new maximum stack size = 2000003072 (1907.352 Mbytes).
+  ***   Warning: increasing stack size to 16000000.
+hub ['243/560', '7820/567', '95/112']: rank 6 [6,6] certified=True torsion [2, 2] translates 1 regulator 584.9 (MW 0.0s)
+  10000 points (visited 10775, radius 181.84184702508796, complete True) in 0.4s
+  sieve: 49995000 pairs -> 7606 survivors -> 7606 edges (0.03s sieve, 0.01s exact)
+  objects: 2 K3, 1 K4-e, 0 K4, 0 multi; 0.7s total
+bench N=10000: enum 19783.5 pts/s, sieve 2.37e+09 pairs/s (scan), total 0.7s
+hub ['243/560', '7820/567', '95/112']: rank 6 [6,6] certified=True torsion [2, 2] translates 1 regulator 584.9 (MW 0.0s)
+  50000 points (visited 53944, radius 310.57847625208393, complete True) in 3.2s
+  sieve: 1249975000 pairs -> 40717 survivors -> 40716 edges (0.49s sieve, 0.07s exact)
+  objects: 2 K3, 1 K4-e, 0 K4, 0 multi; 4.3s total
+bench N=50000: enum 14589.2 pts/s, sieve 2.79e+09 pairs/s (scan), total 4.3s
+hub ['243/560', '7820/567', '95/112']: rank 6 [6,6] certified=True torsion [2, 2] translates 1 regulator 584.9 (MW 0.0s)
+  100000 points (visited 108001, radius 391.2625733538192, complete True) in 7.6s
+  sieve: 4999950000 pairs -> 83466 survivors -> 83462 edges (1.91s sieve, 0.20s exact)
+  objects: 2 K3, 1 K4-e, 0 K4, 0 multi; 10.9s total
+bench N=100000: enum 12433.4 pts/s, sieve 2.81e+09 pairs/s (scan), total 10.9s
+[
+ {
+  "N": 10000,
+  "N_target": 10000,
+  "radius": 181.84184702508796,
+  "rank": 6,
+  "regulator": 584.8852114192741,
+  "enumeration_seconds": 0.44971299171447754,
+  "points_visited": 10775,
+  "points_per_second_enumeration": 25280.940852155,
+  "residue_seconds": 0.055757999420166016,
+  "points_per_second_end_to_end": 19783.52897671288,
+  "pairs_total": 49995000,
+  "sieve_seconds": 0.03191685676574707,
+  "sieve_scan_seconds": 0.021069,
+  "sieve_build_seconds": 0.006337,
+  "pairs_per_second_scan": 2372917556.5997434,
+  "pairs_per_second_wall": 1566413646.774085,
+  "survivors": 7606,
+  "edges": 7606,
+  "confirm_seconds": 0.008281707763671875,
+  "checks_seconds": 0.06182217597961426,
+  "graph_seconds": 0.007456779479980469,
+  "total_seconds": 0.6898453235626221,
+  "counts": {
+   "K3": 2,
+   "K4_minus_edge": 1,
+   "K4": 0,
+   "quintuple_multi": 0
+  },
+  "max_digits": 79,
+  "threads": 1,
+  "loadavg": [
+   3.48046875,
+   3.55029296875,
+   3.6552734375
+  ]
+ },
+ {
+  "N": 50000,
+  "N_target": 50000,
+  "radius": 310.57847625208393,
+  "rank": 6,
+  "regulator": 584.8852114192741,
+  "enumeration_seconds": 3.2157177925109863,
+  "points_visited": 53944,
+  "points_per_second_enumeration": 17263.2561541554,
+  "residue_seconds": 0.2114713191986084,
+  "points_per_second_end_to_end": 14589.215351194423,
+  "pairs_total": 1249975000,
+  "sieve_seconds": 0.49149155616760254,
+  "sieve_scan_seconds": 0.447302,
+  "sieve_build_seconds": 0.036718,
+  "pairs_per_second_scan": 2794476662.299744,
+  "pairs_per_second_wall": 2543227822.155603,
+  "survivors": 40717,
+  "edges": 40716,
+  "confirm_seconds": 0.06873154640197754,
+  "checks_seconds": 0.2479865550994873,
+  "graph_seconds": 0.08285832405090332,
+  "total_seconds": 4.321444272994995,
+  "counts": {
+   "K3": 2,
+   "K4_minus_edge": 1,
+   "K4": 0,
+   "quintuple_multi": 0
+  },
+  "max_digits": 135,
+  "threads": 1,
+  "loadavg": [
+   3.5224609375,
+   3.55810546875,
+   3.6572265625
+  ]
+ },
+ {
+  "N": 100000,
+  "N_target": 100000,
+  "radius": 391.2625733538192,
+  "rank": 6,
+  "regulator": 584.8852114192741,
+  "enumeration_seconds": 7.593950510025024,
+  "points_visited": 108001,
+  "points_per_second_enumeration": 14610.610737485056,
+  "residue_seconds": 0.4488697052001953,
+  "points_per_second_end_to_end": 12433.449626375832,
+  "pairs_total": 4999950000,
+  "sieve_seconds": 1.9071733951568604,
+  "sieve_scan_seconds": 1.782437,
+  "sieve_build_seconds": 0.101037,
+  "pairs_per_second_scan": 2805120180.9657226,
+  "pairs_per_second_wall": 2621654650.12098,
+  "survivors": 83466,
+  "edges": 83462,
+  "confirm_seconds": 0.20180273056030273,
+  "checks_seconds": 0.5129940509796143,
+  "graph_seconds": 0.18558430671691895,
+  "total_seconds": 10.855718851089478,
+  "counts": {
+   "K3": 2,
+   "K4_minus_edge": 1,
+   "K4": 0,
+   "quintuple_multi": 0
+  },
+  "max_digits": 170,
+  "threads": 1,
+  "loadavg": [
+   3.2880859375,
+   3.50634765625,
+   3.638671875
+  ]
+ }
+]

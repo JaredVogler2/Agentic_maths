@@ -2,8 +2,8 @@
 
 Written 2026-09-25 on branch `claude/optimistic-babbage-asvdof` (workflow step SG3). This version completes the
 run that a usage limit interrupted: §1–§6 are that run's results (the P4 census is now finished), §7–§10 are new,
-and §11–§13 are updated.
-Code: `src/p02/families.py`. Tests: `tests/p02/test_families.py` (30 tests, about 30 s; `P02_SLOW=1` adds the 3.5-minute divisibility certificate of §4.3). Data and certificates:
+and §11–§13 are updated. Code: `src/p02/families.py`. Tests: `tests/p02/test_families.py` (31 tests, about 50 s on
+an idle machine; `P02_SLOW=1` adds the 3.5-minute divisibility certificate of §4.3). Data and certificates:
 `results/P02/families/`. Conventions follow `research/P02_FROZEN_STATEMENT.md` and `research/P02_STRUCTURE.md`,
 whose notation is used throughout (R3/R4/R5 for regular triples, quadruples and quintuples; d±, e±; hub curve E_T with
 the points S and R; k for the free square classes; dimV). Labels: `PROOF_DRAFT` (a derivation with a symbolic or exact
@@ -52,10 +52,10 @@ condition x(t)y(t) + 1 = □ to an explicit curve. What was found:
    (the twin-d square). DKP a sits at (m, n, λ) = (481/336, 247/32, 126635/32256), and DKP b at
    (247/176, 143/72, −143491/63360). Over the (m, n)-plane the DKP-a surface V_a has components of degree 20 (four
    up to negation), and the DKP-b surface V_b components of degrees 22 and 24. Every rational point of either
-   surface is an almost-septuple, and a septuple iff one more square holds. A complete search of all Markov points
-   with 0 < m, n and max height ≤ 19 finds **no rational point on either surface** (the known points have Markov
-   height 481 and 247, far outside the box). The curves through DKP a and DKP b cut out by fixing one Markov
-   coordinate have genus ≥ 29 to 43 (bounds modulo a prime, `EXPERIMENTAL_SIGNAL`).
+   surface with nonzero, distinct values is an almost-septuple, and a septuple iff one more square holds. A complete
+   search of all Markov points with 0 < m, n and max height ≤ 19 finds **no rational point on either surface** (the
+   known points have Markov height 481 and 247, far outside the box). The curves through DKP a and DKP b cut out by
+   fixing one Markov coordinate have genus ≥ 29 to 43 (bounds modulo a prime, `EXPERIMENTAL_SIGNAL`).
 6. **Single-hub obstruction** (`PROOF_DRAFT`; §9.1). On a fixed triple curve E_T, a fixed rational w with w·x(P) + 1 = □
    for infinitely many coset points P must lie in T (Faltings, via a genus-2 double cover). So on one hub with one
    moving point, the only automatic partners of the moving point are T itself and its translates with an even divisor
@@ -70,8 +70,8 @@ condition x(t)y(t) + 1 = □ to an explicit curve. What was found:
    sextuples).
 8. **Relation classes** (§10): of the 181 self-squaring classes, 64 have a vertex that lies in every relation (so
    they are polynomial in apex roots), 20 have a rational build with one equation (the surface is a hypersurface in
-   the rational 3-fold of triples), and none is rational by construction. DKP a and b have no rational build: the
-   twin-d square is unavoidable.
+   the rational 3-fold of triples), and none is rational by construction. DKP a and b have no rational build: every
+   build needs a double cover (such as the twin-d square) or an elliptic step.
 
 So for the two mechanisms the task named, no parametric family exists (seed 1: proof modulo the computations of §4) or
 none was found (seed 2). For the top-ranked DKP mechanism the surfaces are now explicit, but they have no rational
@@ -388,11 +388,11 @@ tested, and every configuration with nonzero, distinct values is rebuilt and che
 | V_a | H = 19 | 56,406 | **none** | the known DKP a is found at its own (m, n) |
 | V_b | H = 19 | 56,406 | **none** | the known DKP b is found at its own (m, n) |
 
-Each box was searched twice, with independently written code. V_a: by `dkp_search` (resultant form of the fibre
-polynomial; `results/P02/families/dkpa_search.json`) and by the scratch script `dkp/dkpa_search.py`
+Each box was searched twice. V_a: by `dkp_search` (resultant form of the fibre polynomial;
+`results/P02/families/dkpa_search.json`) and by the independently written scratch script `dkp/dkpa_search.py`
 (explicit root formulas for y and b4 and the norm over t; about 35 minutes). V_b: by the scratch script
-`dkp/dkpb_search.py` (resultant form, its own reconstruction code; about 45 minutes) and by `dkp_search`
-(«DKPBREPO»). All found nothing.
+`dkp/dkpb_search.py` (the same resultant polynomial, separate reconstruction code; about 45 minutes) and by
+`dkp_search` (`results/P02/families/dkpb_search.json`). All found nothing.
 
 A point with fails = [] would be a septuple (and a zero square xy = −1 would appear as a septuple with the
 ZERO_SQUARE flag). None occurred.
@@ -573,8 +573,9 @@ Answers to the task's four requests:
   b8ecc1f893d08685650b10d6cda0d5a9f7f4969f4c4f6d553c039e4a34cbb238. The verifiers are unchanged from
   `P02_STRUCTURE.md` §8 (`p02_verify.py` 4d0c6c5efd1e3fc81b88bf545036d78fa4b1b4eae2138558bc83d151c5d8ccf0,
   `p02_verify.c` ce279b794fa602e611bf643e948ad23861661150b6087a27aee7b2d1c2030352).
-* `python3 tests/p02/test_families.py`: 30 tests OK (1 skipped) in 27 s on 2026-09-25, with PARI, sympy and both
-  verifiers available; with `P02_SLOW=1` the divisibility-certificate test also passes (214 s). The tests re-derive
+* `python3 tests/p02/test_families.py`: 31 tests OK (1 skipped) on 2026-09-25, in 182 s on the loaded VM (about 50 s
+  when idle), with PARI, sympy, Singular and both verifiers available; with `P02_SLOW=1` the divisibility-certificate
+  test also passes (214 s). The tests re-derive
   the walk, P4, apex-root, twin-d, chain and period-3 identities with their own F_k, square test and group law; rebuild
   the seeds and the DKP objects from their coordinates; re-verify every stored census and search record; and run both
   verifiers on every certificate.

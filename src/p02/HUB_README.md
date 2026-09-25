@@ -9,7 +9,7 @@ and the enumeration is complete, with the same semantics as `extend.py`.
 |---|---|
 | `src/p02/hub.py` | the hub search (`run_hub`), per-hub records and corpus append (`process_hub`), the hub-selection helper (`select_hubs`), the resumable driver (`Driver`), the benchmark (`bench`) and the CLI |
 | `src/p02/hubsieve.c` | the pair sieve in C: all pairs whose test integer is 0 or a quadratic residue modulo 48 primes; bitsets, early exit, 1 or 2 threads, a built-in self-test |
-| `tests/p02/test_hub.py` | 24 tests (`python3 tests/p02/test_hub.py`, about 65 s) |
+| `tests/p02/test_hub.py` | 26 tests (`python3 tests/p02/test_hub.py`, about 70 s) |
 | `results/P02/hub/` | hub lists, driver runs (state, per-hub JSON, logs), benchmarks, code archive |
 
 Reused and not reimplemented: `mw.TripleMW` (the curve and its model, rank certification with ellrank, the isogeny class and
@@ -151,7 +151,9 @@ python3 tests/p02/test_hub.py -v
 ```
 
 Options of `one`/`run`: `--threads 1|2` (sieve), `--nprimes` (48), `--saturation` (Bsat, 1000), `--max-effort` (ellrank, 3),
-`--no-isogeny`, `--strict` (drop zero squares), `--no-corpus`, `--sieve c|python|none` (`one` only; the last two are for small N).
+`--no-isogeny`, `--strict` (drop zero squares), `--no-corpus`, and `--save-graph`. The last writes `<hub>.graph.json.gz` with
+every point as lattice coordinates [v, t, ĥ] and every edge as [i, j, zero_square, R-edge]. `one` also takes
+`--sieve c|python|none` (the last two are for small N) and `--archive-root DIR`.
 
 **Hub selection** (`select`). The candidates are:
 
@@ -167,7 +169,8 @@ at most 20 s per curve and elements of at most 40 digits. The score is **B_ref**
 more low-height points. The list order is: certified rank in [4, 7] first, then tier, then B_ref. It is written as JSONL (one hub
 per line, after a meta line).
 
-**Driver** (`run`). It runs one subprocess per hub (`hub one … --json`), in its own process group, so a timeout
+**Driver** (`run`). A lock file allows one driver per run. It runs one subprocess per hub (`hub one … --json`), in its own
+process group, so a timeout
 (`--hub-seconds`) kills the hub together with its hubsieve and verifier children. There is one checkpoint per hub:
 `results/P02/hub/runs/<run>/state.json` (atomic), `hubs/<hub_id>.json` (atomic), `hub_logs/<hub_id>.log` and `driver.log`.
 With `--resume`, done hubs are skipped. The hub that was interrupted by a restart, the budget or a signal is repeated. A
@@ -187,8 +190,16 @@ Hub {243/560, 1147/5040, 7820/567}: seed 1's {a1, a2, a4}, rank 4, regulator 84.
 | 50,000 | 1,725.3 | 749 | 4,127 | 3,711 | 1.25·10⁹ | 2.77·10⁹ | 46,502 | 46,501 | 14.9 |
 | 100,000 | 2,440.3 | 1,059 | 2,841 | 2,568 | 5.0·10⁹ | 2.87·10⁹ | 94,107 | 94,100 | 43.3 |
 
-RANK6_BENCH_TABLE
+Hub {243/560, 7820/567, 95/112}: seed 1's {a1, a4, a5}, rank 6, regulator 584.9, torsion Z/2×Z/2
+(`results/P02/hub/bench/bench_rank6_seed1_a1a4a5.json`):
 
+| N | radius B | largest numerator (digits) | enumeration points/s | end-to-end points/s | pairs | sieve scan pairs/s | survivors | edges | total s |
+|---|---|---|---|---|---|---|---|---|---|
+| 10,000 | 181.8 | 79 | 25,281 | 19,784 | 5.0·10⁷ | 2.37·10⁹ | 7,606 | 7,606 | 0.7 |
+| 50,000 | 310.6 | 135 | 17,263 | 14,589 | 1.25·10⁹ | 2.79·10⁹ | 40,717 | 40,716 | 4.3 |
+| 100,000 | 391.3 | 170 | 14,611 | 12,433 | 5.0·10⁹ | 2.81·10⁹ | 83,466 | 83,462 | 10.9 |
+
+* Columns: "enumeration points/s" counts the coset points visited by the enumerator per second; "end-to-end" counts the points kept per second of enumeration plus residue computation; "sieve scan" is the C scan alone (the bitset build adds 1–4%); the total includes the MW data, the exact confirmation, the run-time checks, the graph search and both verifiers.
 * The time goes into exact point arithmetic (one PARI `elladd` per point on ~ĥ/2.3-digit rationals; ~90%) and grows with
   the height. The sieve is not a bottleneck: at N = 10⁵ it takes 1.8 s, and the exact confirmation of the survivors 1.5 s.
 * The sieve's false positives are almost nil (7 of 5·10⁹ pairs at N = 10⁵), because the primes are ordered by

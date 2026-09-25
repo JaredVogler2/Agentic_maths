@@ -1,0 +1,15 @@
+  ***   Warning: new maximum stack size = 2000003072 (1907.352 Mbytes).
+  ***   Warning: increasing stack size to 16000000.
+hub ['-41154360/37613689', '-23/24', '70750680/85939247']: rank 4 [4,4] certified=True torsion [2, 2] translates 1 regulator 3007 (MW 0.3s)
+  25270 points (visited 25271, radius 3000.0, complete True) in 6.1s
+  sieve: 319273815 pairs -> 23129 survivors -> 23129 edges (0.13s sieve, 0.45s exact)
+  objects: 1 K3, 0 K4-e, 0 K4, 0 multi; 7.7s total
+hub             ['-41154360/37613689', '-23/24', '70750680/85939247']  (id a0985bb550612a11)
+rank            4 [4,4] certified=True torsion [2, 2] translates 1 regulator 3006.57 saturation < 1000
+points          25270 kept (25271 visited) region radius 3000.0 complete=True certified=True
+sieve           319273815 pairs -> 23129 survivors -> 23129 edges (23127 R-edges, 2 other, 0 zero-square)
+checks          R-pairs 23127/23127 confirmed; random sample 20000 pairs (3 true)
+objects         {'K3': 1, 'K4_minus_edge': 0, 'K4': 0, 'quintuple_multi': 0}
+  sextuple         ['-41154360/37613689', '-23/24', '70750680/85939247', '-56/69', '165/184', '2490026/2724627']  [verifiers ok=True] known: family T(t=4/3), d=2490026/2724627
+coverage        Every x != 0, x not in T, with T u {x} Diophantine (0 accepted as a square), whose point on E_{-41154360/37613689,-23/24,70750680/85939247} has canonical height hhat <= 3000.000000, is among the 25270 hub points. Hence every sextuple T u {u,v,w}, almost-septuple (T u {u,v}; x, y) and septuple T u {u1,..,u4} whose non-hub elements all have hhat <= 3000.000000 on E_{-41154360/37613689,-23/24,70750680/85939247} is listed (as a K3, a K4 minus an edge, a K4), under assumptions (A1)-(A4).
+timing          {'mw_seconds': 0.334, 'enumeration_seconds': 6.071, 'points_per_second': 4162.527, 'residue_seconds': 0.188, 'sieve_seconds': 0.131, 'confirm_seconds': 0.451, 'checks_seconds': 0.392, 'graph_seconds': 0.036, 'verify_seconds': 0.072, 'total_seconds': 7.677}

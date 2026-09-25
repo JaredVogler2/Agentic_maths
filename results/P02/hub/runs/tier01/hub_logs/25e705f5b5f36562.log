@@ -1,0 +1,15 @@
+  ***   Warning: new maximum stack size = 2000003072 (1907.352 Mbytes).
+  ***   Warning: increasing stack size to 16000000.
+hub ['-98/27', '-104/525', '-81/1400']: rank 4 [4,4] certified=True torsion [2, 2] translates 1 regulator 34.46 (MW 0.3s)
+  50000 points (visited 54004, radius 1379.945048157549, complete True) in 5.6s
+  sieve: 1249975000 pairs -> 47086 survivors -> 47086 edges (0.47s sieve, 0.34s exact)
+  objects: 1 K3, 0 K4-e, 0 K4, 0 multi; 7.6s total
+hub             ['-98/27', '-104/525', '-81/1400']  (id 25e705f5b5f36562)
+rank            4 [4,4] certified=True torsion [2, 2] translates 1 regulator 34.4588 saturation < 1000
+points          50000 kept (54004 visited) region radius 1379.945048157549 complete=True certified=True
+sieve           1249975000 pairs -> 47086 survivors -> 47086 edges (47085 R-edges, 1 other, 0 zero-square)
+checks          R-pairs 47085/47085 confirmed; random sample 20000 pairs (1 true)
+objects         {'K3': 1, 'K4_minus_edge': 0, 'K4': 0, 'quintuple_multi': 0}
+  sextuple         ['-98/27', '-104/525', '-81/1400', '-4928/3', '-2875/168', '-5696/4725']  [verifiers ok=True] known: Gibbs 2016 quadruple with six quintuple extensions + {98/27, 104/525}
+coverage        Every x != 0, x not in T, with T u {x} Diophantine (0 accepted as a square), whose point on E_{-98/27,-104/525,-81/1400} has canonical height hhat <= 1379.945048, is among the 50000 hub points. Hence every sextuple T u {u,v,w}, almost-septuple (T u {u,v}; x, y) and septuple T u {u1,..,u4} whose non-hub elements all have hhat <= 1379.945048 on E_{-98/27,-104/525,-81/1400} is listed (as a K3, a K4 minus an edge, a K4), under assumptions (A1)-(A4).
+timing          {'mw_seconds': 0.291, 'enumeration_seconds': 5.606, 'points_per_second': 9785.581, 'residue_seconds': 0.328, 'sieve_seconds': 0.466, 'confirm_seconds': 0.338, 'checks_seconds': 0.346, 'graph_seconds': 0.119, 'verify_seconds': 0.074, 'total_seconds': 7.569}

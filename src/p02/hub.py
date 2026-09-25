@@ -1276,7 +1276,7 @@ def append_to_corpus(res: HubResult, run_id: str, search_id: Optional[str], root
 def process_hub(T, out_json: Optional[Path] = None, run_id: Optional[str] = None,
                 search_id: Optional[str] = None, corpus_append: bool = True,
                 corpus_root: Path = CORPUS_ROOT, archive_root: Optional[Path] = None, log=print,
-                **kw) -> Tuple[HubResult, dict]:
+                save_graph: bool = False, **kw) -> Tuple[HubResult, dict]:
     """run_hub + corpus append + per-hub JSON (atomic).  Returns (result, record).
     ``archive_root``: copy the code as imported to <archive_root>/code_archive/ first."""
     archived = archive_code(Path(archive_root)) if archive_root is not None else None
@@ -1290,9 +1290,28 @@ def process_hub(T, out_json: Optional[Path] = None, run_id: Optional[str] = None
     rec["run_id"] = run_id
     rec["search_id"] = search_id
     rec["code_archive"] = archived
+    if save_graph and out_json is not None:
+        gpath = Path(out_json).with_suffix(".graph.json.gz")
+        rec["graph_file"] = gpath.name
+        write_graph(res, gpath)
     if out_json is not None:
         atomic_write_json(Path(out_json), rec)
     return res, rec
+
+
+def write_graph(res: HubResult, path: Path) -> None:
+    """The whole hub graph as gzip'd JSON: every point as [v_1..v_r, t, height] (x(P) is
+    reproducible from the generators and torsion points in the per-hub record's "curve"), and
+    every edge as [i, j, zero_square, is_R_edge]."""
+    rset = res.checks.get("_rset", set())
+    g = {"hub": [fmt(z) for z in res.T], "hub_id": hub_id(res.T),
+         "point_format": "[v_1, .., v_r, torsion index, hhat]; P = sum v_i G_i + torsion[t] on the "
+                         "model of the record's curve.ainvs; x = X(P)/k",
+         "points": [list(res.pts.v[i]) + [res.pts.t[i], res.pts.h[i]] for i in range(len(res.pts))],
+         "edge_format": "[i, j, zero_square, R_edge]",
+         "edges": [[i, j, bool(zs), (i, j) in rset] for i, j, zs in res.edges]}
+    data = gzip.compress(json.dumps(json_safe(g), separators=(",", ":")).encode())
+    C.atomic_write(Path(path), data)
 
 
 def septuple_found(res: HubResult) -> bool:
@@ -1664,6 +1683,8 @@ class Driver:
             cmd.append("--no-isogeny")
         if not p.get("corpus_append", True):
             cmd.append("--no-corpus")
+        if p.get("save_graph"):
+            cmd.append("--save-graph")
         self.hubs_dir.mkdir(parents=True, exist_ok=True)
         logf = self.dir / "hub_logs" / ("%s.log" % h["hub_id"])
         logf.parent.mkdir(parents=True, exist_ok=True)
@@ -1826,6 +1847,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     one.add_argument("--sieve", default="c", choices=("c", "python", "none"))
     one.add_argument("--quiet", action="store_true")
     one.add_argument("--archive-root", help="copy the code (as imported) to DIR/code_archive/")
+    one.add_argument("--save-graph", action="store_true",
+                     help="also write <json stem>.graph.json.gz: every point (lattice coordinates) and edge")
     common(one)
 
     sel = sub.add_parser("select", help="hub-selection helper: write a ranked hub list")
@@ -1853,6 +1876,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     run.add_argument("--max-hubs", type=int)
     run.add_argument("--retry-failed", action="store_true")
     run.add_argument("--no-corpus", action="store_true")
+    run.add_argument("--save-graph", action="store_true", help="per-hub graph sidecar (points, edges)")
     common(run)
 
     stt = sub.add_parser("status", help="status of a driver run")
@@ -1881,6 +1905,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             res, rec = process_hub(T, out_json=Path(args.json) if args.json else None, run_id=args.run_id,
                                    search_id=args.search_id, corpus_append=not args.no_corpus, log=log,
                                    archive_root=Path(args.archive_root) if args.archive_root else None,
+                                   save_graph=args.save_graph,
                                    height=args.height, points=args.points, height_cap=args.height_cap,
                                    strict=args.strict, threads=args.threads, nprimes=args.nprimes,
                                    saturation_bound=args.saturation, max_effort=args.max_effort,
@@ -1920,7 +1945,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                       "hub_seconds": args.hub_seconds, "threads": args.threads, "strict": args.strict,
                       "nprimes": args.nprimes, "saturation_bound": args.saturation,
                       "max_effort": args.max_effort, "isogeny_search": not args.no_isogeny,
-                      "corpus_append": not args.no_corpus}
+                      "corpus_append": not args.no_corpus, "save_graph": args.save_graph}
             try:
                 d.create(Path(args.hubs), params)
             except FileExistsError as ex:

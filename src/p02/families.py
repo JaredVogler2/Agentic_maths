@@ -1607,6 +1607,10 @@ def main(argv: Sequence[str]) -> int:
             print("!!! SEPTUPLE CANDIDATE: check with both verifiers")
             status |= 2
         if st["done_height"] == H:
+            R = _positive_rationals(H)
+            st["pairs"] = len(R) * (len(R) - 1)
+            st["note"] = ("families.dkp_search: every Markov pair 0 < m, n, m != n, of height <= %d; all rational "
+                          "roots lambda of the fibre polynomial; every configuration rebuilt and checked exactly" % H)
             _atomic_json(DKP_SEARCH_FILES[kind], st)
     if args.dkp_slices:
         for kind in ("DKP a", "DKP b"):
