@@ -4,3 +4,12 @@ hub ['-1100/63', '-38269/6480', '-1147/5040']: rank 4 [4,4] certified=True torsi
   100000 points (visited 107996, radius 2767.901861827918, complete True) in 24.8s
   sieve: 4999950000 pairs -> 93921 survivors -> 93920 edges (1.87s sieve, 1.96s exact)
   objects: 1 K3, 0 K4-e, 0 K4, 0 multi; 30.9s total
+hub             ['-1100/63', '-38269/6480', '-1147/5040']  (id 568cb64b7bcb70d5)
+rank            4 [4,4] certified=True torsion [2, 2] translates 1 regulator 139.455 saturation < 1000
+points          100000 kept (107996 visited) region radius 2767.901861827918 complete=True certified=True
+sieve           4999950000 pairs -> 93921 survivors -> 93920 edges (93917 R-edges, 3 other, 0 zero-square)
+checks          R-pairs 93917/93917 confirmed (R in <G, E_tors>); random sample 20000 pairs (1 true)
+objects         {'K3': 1, 'K4_minus_edge': 0, 'K4': 0, 'quintuple_multi': 0}
+  sextuple         ['-1100/63', '-38269/6480', '-1147/5040', '-243/560', '-95/112', '-7820/567']  [verifiers ok=True] known: Gibbs 2016 almost-septuple (seed 1) + 38269/6480
+coverage        Every x != 0, x not in T, with T u {x} Diophantine (0 accepted as a square), whose point on E_{-1100/63,-38269/6480,-1147/5040} has canonical height hhat <= 2767.901862, is among the 100000 hub points. Hence every sextuple T u {u,v,w}, almost-septuple (T u {u,v}; x, y) and septuple T u {u1,..,u4} whose non-hub elements all have hhat <= 2767.901862 on E_{-1100/63,-38269/6480,-1147/5040} is listed (as a K3, a K4 minus an edge, a K4), under assumptions (A1)-(A4).
+timing          {'mw_seconds': 0.297, 'enumeration_seconds': 24.813, 'points_per_second': 4391.989, 'residue_seconds': 0.779, 'sieve_seconds': 1.865, 'confirm_seconds': 1.956, 'checks_seconds': 0.945, 'graph_seconds': 0.191, 'verify_seconds': 0.079, 'total_seconds': 30.927}
