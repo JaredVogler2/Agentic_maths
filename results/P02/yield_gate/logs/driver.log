@@ -1,0 +1,6 @@
+[gate 2026-09-25T10:30:20Z] started gen_dkms_fast (pid 13750, budget 600 s): nice -n 5 /usr/local/bin/python3 -u -m src.p02.generators run dkms --name dkms_fast --max-effort 1 --no-isogeny-search --budget-seconds 600 --unit-timeout 120
+[gate 2026-09-25T10:30:20Z] started gen_order3 (pid 13751, budget 600 s): nice -n 5 /usr/local/bin/python3 -u -m src.p02.generators run order3 --budget-seconds 600 --unit-timeout 120
+[gate 2026-09-25T10:40:30Z] gen_dkms_fast exited with status 0 after 610 s
+[gate 2026-09-25T10:40:30Z] gen_order3 exited with status 0 after 610 s
+[gate 2026-09-25T10:40:30Z] started miner_main (pid 13567, budget 2700 s): nice -n 5 /usr/local/bin/python3 -u -m src.p02.miner --search-id main --resume --seeds results/P02/seeds results/P02/clique/new_sextuples.jsonl --budget-seconds 2700
+[gate 2026-09-25T10:40:30Z] started gen_gibbs_irr (pid 13568, budget 600 s): nice -n 5 /usr/local/bin/python3 -u -m src.p02.generators run gibbs --name gibbs_irr --quad-mode coset_irregular --budget-seconds 600 --unit-timeout 120

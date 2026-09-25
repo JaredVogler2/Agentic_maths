@@ -1,0 +1,419 @@
+#!/usr/bin/env python3
+"""Tests for src/p02/families.py: every claim of research/P02_FAMILIES.md, re-derived where feasible.
+
+    python3 tests/p02/test_families.py        # ~40 s (PARI, sympy and verifier tests skip if missing)
+    python3 tests/p02/test_families.py -v
+    P02_SLOW=1 python3 tests/p02/test_families.py   # + the 5100-value divisibility certificate (~3 min)
+
+Independence.  The P4 relations, the walk and the seed-1 relations are re-checked here with this
+file's own square test, its own d/e formulas and its own symmetric-function form of F_4 and F_5 (no
+call into regular.py or families.py for the check itself).  The P4 identities are checked in exact
+arithmetic at random rational points (independently of the sympy proofs in families.py), the
+genus bound is recomputed from the stored curve with PARI, and both repository verifiers are run
+on every certificate of results/P02/families/.
+"""
+import json
+import os
+import random
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from fractions import Fraction as Fr
+from itertools import combinations
+from math import isqrt
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO))
+
+from src.p02 import families as FM  # noqa: E402
+
+RNG_SEED = 20260925
+RESULTS = REPO / "results" / "P02" / "families"
+VERIFIER_A = REPO / "verifiers" / "p02_verify.py"
+VERIFIER_B_SRC = REPO / "verifiers" / "p02_verify.c"
+
+try:
+    import cypari2  # noqa: F401
+    HAVE_PARI = True
+except ImportError:  # pragma: no cover
+    HAVE_PARI = False
+try:
+    import sympy  # noqa: F401
+    HAVE_SYMPY = True
+except ImportError:  # pragma: no cover
+    HAVE_SYMPY = False
+
+
+# ----------------------------------------------------------------------------
+# independent helpers (definitions only)
+# ----------------------------------------------------------------------------
+def sqrt_or_none(v):
+    v = Fr(v)
+    if v < 0:
+        return None
+    n, d = v.numerator, v.denominator
+    rn, rd = isqrt(n), isqrt(d)
+    return Fr(rn, rd) if rn * rn == n and rd * rd == d else None
+
+
+def is_sq(v):
+    return sqrt_or_none(v) is not None
+
+
+def dioph(xs):
+    xs = [Fr(x) for x in xs]
+    return (all(x != 0 for x in xs) and len(set(xs)) == len(xs)
+            and all(is_sq(u * w + 1) for u, w in combinations(xs, 2)))
+
+
+def esym(vals):
+    e = [Fr(1)] + [Fr(0)] * len(vals)
+    for v in vals:
+        for k in range(len(vals), 0, -1):
+            e[k] += e[k - 1] * v
+    return e + [Fr(0)] * 6
+
+
+def Fk(vals):
+    """(s1 - s5)^2 - 4(s2 + s4 + 1): zero iff the 3/4/5-set is a regular triple/quadruple/quintuple."""
+    e = esym([Fr(v) for v in vals])
+    return (e[1] - e[5]) ** 2 - 4 * (e[2] + e[4] + 1)
+
+
+def d_pm(a, b, c):
+    r, s, t = sqrt_or_none(a * b + 1), sqrt_or_none(a * c + 1), sqrt_or_none(b * c + 1)
+    base = a + b + c + 2 * a * b * c
+    return {base + 2 * r * s * t, base - 2 * r * s * t}
+
+
+def e_pm(a, b, c, d):
+    p = a * b * c * d
+    rt = Fr(1)
+    for u, w in combinations((a, b, c, d), 2):
+        rt *= sqrt_or_none(u * w + 1)
+    num = (a + b + c + d) * (p + 1) + 2 * (a * b * c + a * b * d + a * c * d + b * c * d)
+    return {(num + 2 * rt) / (p - 1) ** 2, (num - 2 * rt) / (p - 1) ** 2}
+
+
+def p4_ok(els):
+    p, q, vm1, v0, v1, v2 = els
+    return (dioph(els) and Fk([p, q, vm1, v0]) == 0 and Fk([p, q, v0, v1]) == 0
+            and Fk([p, q, v1, v2]) == 0 and Fk([q, vm1, v0, v1, v2]) == 0)
+
+
+def load_census():
+    path = RESULTS / "p4_census.json"
+    if not path.exists():
+        return None
+    with open(path) as fh:
+        return json.load(fh)
+
+
+# ----------------------------------------------------------------------------
+class TestWalk(unittest.TestCase):
+    def test_walk_is_d_chain(self):
+        rng = random.Random(RNG_SEED)
+        done = 0
+        while done < 25:
+            p = Fr(rng.randint(-40, 40), rng.randint(1, 30))
+            rho = Fr(rng.randint(-40, 40), rng.randint(1, 30))
+            if p == 0 or rho * rho == 1:
+                continue
+            q = (rho * rho - 1) / p
+            if q == p:
+                continue
+            m = Fr(rng.randint(-20, 20), rng.randint(1, 15))
+            # conic q a^2 - p b^2 = q - p through (1,1): a = 1 + t, b = 1 + m t
+            den = q - p * m * m
+            if den == 0:
+                continue
+            t = 2 * (p * m - q) / den
+            a0, b0 = 1 + t, 1 + m * t
+            w = FM.walk(p, rho, a0, b0, -2, 2)
+            for n in range(-2, 2):
+                u, v = w[n], w[n + 1]
+                if 0 in (u, v) or u == v:
+                    continue
+                self.assertTrue(is_sq(p * u + 1) and is_sq(q * u + 1))
+                self.assertIn(v, d_pm(p, q, u))
+                self.assertTrue(is_sq(u * v + 1))
+                self.assertEqual(Fk([p, q, u, v]), 0)
+            for n in (-1, 0, 1):
+                self.assertEqual(w[n - 1] + w[n + 1], 2 * (p + q) + (4 * rho * rho - 2) * w[n])
+            done += 1
+
+    def test_period_three_at_rho_half(self):
+        # rho = -1/2: M has order 3 up to sign, so v2 = v-1 (the degenerate fibre of the note)
+        p, rho = Fr(2, 9), Fr(-1, 2)
+        q = (rho * rho - 1) / p
+        res = FM.walk_from_elements(Fr(2, 9), q, Fr(-35, 72), Fr(-11, 8))
+        self.assertIsNotNone(res)
+        r, a0, b0 = res
+        w = FM.walk(p, r, a0, b0, -1, 2)
+        self.assertEqual(w[2], w[-1])
+
+
+class TestP4(unittest.TestCase):
+    SEEDS = {
+        "seed1": ((Fr(95, 112), Fr(196, 45)), (Fr(1100, 63), Fr(243, 560), Fr(1147, 5040), Fr(7820, 567))),
+        "seed2": ((Fr(480, 91), Fr(441, 260)), (Fr(191840, 273), Fr(7657, 420), Fr(13, 105), Fr(425, 1092))),
+    }
+
+    def test_seeds_contain_p4(self):
+        for name, ((p, q), walk_) in self.SEEDS.items():
+            self.assertTrue(p4_ok((p, q) + walk_), name)
+            # and R5 with p instead of q fails (the hub of the R5 is q)
+            self.assertNotEqual(Fk([p] + list(walk_)), 0)
+
+    def test_seed_coordinates(self):
+        for name, (r, u) in FM.SEED_POINTS.items():
+            d = FM.p4_from_ru(r, u)
+            (p, q), walk_ = self.SEEDS[name]
+            self.assertEqual(set(d.elements), {p, q} | set(walk_))
+            self.assertTrue(p4_ok(d.elements))
+            self.assertTrue(is_sq(d.h1) and is_sq(d.h2))
+
+    def test_identities_at_random_points(self):
+        rng = random.Random(RNG_SEED + 1)
+        for _ in range(60):
+            r = Fr(rng.randint(-30, 30), rng.randint(1, 20))
+            u = Fr(rng.randint(-30, 30), rng.randint(1, 20))
+            if u == 0 or r * r == 1 or r == 0 or r + u == 0 or 2 * r ** 3 - r + u == 0:
+                continue
+            p = FM.p4_p(r, u)
+            if p == 0:
+                continue
+            S = FM.p4_S(r, u)
+            c2, c1, c0 = FM.p4_coeffs(p, r)
+            self.assertEqual(c2 * S * S + c1 * S + c0, 0)
+            q = (r * r - 1) / p
+            P01 = (S - p - q) ** 2 / (4 * r * r) - 1
+            D2 = S * S - 4 * P01
+            den = 4 * u * u * (r * r - 1) ** 2 * (r + u) ** 2 * (2 * r ** 3 - r + u) ** 2
+            self.assertEqual(D2 * den, FM.p4_h1(r, u) * FM.p4_h2(r, u))
+            # disc_S f = 16 p^2 r^2 (r^2-1)(r^2+pr-1)^2 [(r^2-1)p^2 + 2 r^3 p + r^2 (r^2-1)] and the conic
+            disc = c1 * c1 - 4 * c2 * c0
+            quart = (r * r - 1) * p * p + 2 * r ** 3 * p + r * r * (r * r - 1)
+            self.assertEqual(disc, 16 * p * p * r * r * (r * r - 1) * (r * r + p * r - 1) ** 2 * quart)
+            w1 = (u + r * r * (1 - 2 * r * r) / u) / 2
+            self.assertEqual(w1 * w1, (r * r - 1) * quart)
+            # the octic: F5(q, v-1, v0, v1, v2) = 0 once v0 + v1 = S (checked in Q(sqrt(D2)) via S, P01)
+            L = 4 * r * r - 2
+            sumE = 4 * (p + q) + (4 * r * r - 3) * S
+            prodE = 4 * (p + q) ** 2 + 2 * (p + q) * (L - 1) * S + (L + 1) ** 2 * P01 - L * S * S
+            abc = q * P01
+            lhs = abc * prodE + 2 * abc + q + S - sumE
+            rhs = 4 * (q * q * P01 + q * S + 1) * (P01 + 1) * (prodE + 1)
+            self.assertEqual(lhs * lhs, rhs)
+
+    def test_census_points(self):
+        cen = load_census()
+        if cen is None:
+            self.skipTest("no census file")
+        els_all = FM.distinct_p4_sextuples(cen)
+        self.assertGreaterEqual(len(els_all), 20)
+        for h in cen["hits"]:
+            r, u = Fr(h["rho"]), Fr(h["u"])
+            els = tuple(Fr(x) for x in h["elements"])
+            self.assertTrue(p4_ok(els))
+            self.assertTrue(is_sq(FM.p4_h1(r, u)) and is_sq(FM.p4_h2(r, u)))
+            self.assertEqual(FM.p4_from_ru(r, u).elements, els)
+            # (p v0 + 1) h2 is a square (the gamma identity)
+            self.assertTrue(is_sq((els[0] * els[3] + 1) * FM.p4_h2(r, u)))
+        # negation symmetry (rho, u) -> (-rho, -u) maps the census to itself
+        pts = {(Fr(h["rho"]), Fr(h["u"])) for h in cen["hits"]}
+        for (r, u) in pts:
+            self.assertIn((-r, -u), pts)
+
+    def test_mutation_breaks_p4(self):
+        (p, q), walk_ = self.SEEDS["seed1"]
+        els = [p, q] + list(walk_)
+        for i in range(6):
+            bad = list(els)
+            bad[i] += Fr(1, 7)
+            self.assertFalse(p4_ok(tuple(bad)))
+            self.assertFalse(FM.is_p4_sextuple(bad))
+
+    @unittest.skipUnless(HAVE_SYMPY, "sympy missing")
+    def test_symbolic(self):
+        res = FM.p4_symbolic_checks()
+        self.assertTrue(all(res.values()), res)
+
+    @unittest.skipUnless(HAVE_PARI, "cypari2 missing")
+    def test_k3_invariants(self):
+        pari = cypari2.Pari()
+        pari("fh1 = 16*r^10 - 16*r^9 - 12*r^8 + (48*u + 16)*r^7 + (16*u^2 - 40*u)*r^6 + (-16*u^2 - 40*u - 4)*r^5"
+             " + (12*u^2 + 36*u + 1)*r^4 + (8*u^3 + 4*u^2 + 8*u)*r^3 + (-4*u^3 - 14*u^2 - 8*u)*r^2 + (u^4 + 4*u^2)")
+        rr = Fr(7, 3)
+        for k in range(5):
+            self.assertEqual(Fr(str(pari("polcoef(subst(fh1, r, 7/3), %d, u)" % k))), FM.p4_h1_coeff(rr, k))
+        pari("qa = polcoef(fh1,3,u); qb = polcoef(fh1,2,u); qc = polcoef(fh1,1,u); qd = polcoef(fh1,0,u)")
+        pari("a2 = qb; a4 = qa*qc - 4*qd; a6 = qc^2 + qa^2*qd - 4*qb*qd")
+        pari("b2 = 4*a2; b4 = 2*a4; b6 = 4*a6; b8 = 4*a2*a6 - a4^2")
+        pari("c4 = b2^2 - 24*b4; c6 = -b2^3 + 36*b2*b4 - 216*b6")
+        pari("D = -b2^2*b8 - 8*b4^3 - 27*b6^2 + 9*b2*b4*b6")
+        v = lambda name, f: int(pari("valuation(%s, %s)" % (name, f)))
+        # non-minimal at rho = 1 (4, 6, 12), after reduction degrees 8, 12, 20 -> chi = 2 (K3), I4 at infinity
+        self.assertEqual((v("c4", "r-1"), v("c6", "r-1"), v("D", "r-1")), (4, 6, 12))
+        self.assertEqual(int(pari("poldegree(c4)")) - 4, 8)
+        self.assertEqual(int(pari("poldegree(c6)")) - 6, 12)
+        self.assertEqual(int(pari("poldegree(D)")) - 12, 20)
+        self.assertEqual((v("D", "r"), v("c4", "r")), (4, 0))          # I4
+        self.assertEqual((v("D", "r+1"), v("c4", "r+1"), v("c6", "r+1")), (4, 2, 2))   # IV
+        self.assertEqual((v("D", "2*r+1"), v("c4", "2*r+1"), v("c6", "2*r+1")), (4, 2, 2))  # IV
+        self.assertEqual((v("D", "2*r^2-1"), v("c4", "2*r^2-1")), (2, 0))   # 2 x I2
+        self.assertEqual(v("D", "12*r^4 - 8*r^3 - 4*r + 3"), 1)            # 4 x I1
+
+
+class TestSeed1(unittest.TestCase):
+    def test_seed1_config(self):
+        c = FM.seed1_config(Fr(13, 6), Fr(95, 112), Fr(-655, 952))
+        p, q, vm1, v0, v1, v2, y = c
+        self.assertEqual(set(c), {Fr(95, 112), Fr(196, 45), Fr(1100, 63), Fr(243, 560), Fr(1147, 5040),
+                                  Fr(7820, 567), Fr(38269, 6480)})
+        # the six relations, independently
+        self.assertEqual(Fk([p, q, vm1, v0]), 0)
+        self.assertEqual(Fk([p, q, v0, v1]), 0)
+        self.assertEqual(Fk([p, q, v1, v2]), 0)
+        self.assertEqual(Fk([q, vm1, v0, v1, v2]), 0)
+        self.assertEqual(Fk([v0, v1, v2, y]), 0)
+        self.assertEqual(Fk([v1, vm1, p, y]), 0)
+        self.assertTrue(FM.seed1_relations_hold(c))
+        st = FM.almost_septuple_status([p, vm1, v0, v1, v2], q, y)
+        self.assertEqual(st["kind"], "almost")
+        self.assertEqual(st["fails"], [(5, 6)])
+
+    def test_points_file(self):
+        path = RESULTS / "seed1_curve_points.json"
+        if not path.exists():
+            self.skipTest("no seed-1 points file")
+        with open(path) as fh:
+            d = json.load(fh)
+        self.assertGreaterEqual(d["height"], 300)
+        almost = []
+        for pt in d["points"]:
+            for c in pt.get("configs", []):
+                els = [Fr(x) for x in c["elements"]]
+                if c["status"] == "almost":
+                    almost.append(els)
+                    self.assertTrue(dioph(els[:1] + els[2:]))        # everything but q with y
+                    self.assertTrue(FM.seed1_relations_hold(els))
+                else:
+                    self.assertFalse(dioph(els))                     # degenerate: repeated / zero
+        # only seed 1 in the box
+        self.assertEqual(len(almost), 1)
+        self.assertIn(Fr(38269, 6480), almost[0])
+
+    @unittest.skipUnless(HAVE_PARI, "cypari2 missing")
+    def test_curve_checks_and_genus_bound(self):
+        res = FM.seed1_curve_checks()
+        for k in ("B_divides_F5", "Rm_divides_resultant", "seed_on_B", "seed_on_Rm", "seed_on_curve",
+                  "g_irreducible"):
+            self.assertTrue(res[k], k)
+        self.assertEqual(res["g_degrees"], (24, 10))
+        self.assertEqual(res["simple_branch_points"], 49)
+        self.assertEqual(res["genus_lower_bound"], 16)
+
+    @unittest.skipUnless(HAVE_PARI, "cypari2 missing")
+    def test_small_points_independently(self):
+        pari = cypari2.Pari()
+        with open(FM.SEED1_G_FILE) as fh:
+            g = pari(fh.read())
+        found = set()
+        for d in range(1, 13):
+            for n in range(-12, 13):
+                from math import gcd
+                if gcd(n, d) != 1:
+                    continue
+                for pr in pari.nfroots(None, pari.subst(g, "r", pari("%d/%d" % (n, d)))):
+                    found.add((Fr(n, d), Fr(str(pr))))
+        self.assertEqual(found, {(Fr(0), Fr(0)), (Fr(1), Fr(0)), (Fr(-1), Fr(0)), (Fr(1, 4), Fr(0)),
+                                 (Fr(1, 2), Fr(0)), (Fr(-1, 2), Fr(0)), (Fr(3, 4), Fr(7, 4)),
+                                 (Fr(1, 2), Fr(3, 4)), (Fr(-3, 2), Fr(-5, 4))})
+
+    @unittest.skipUnless(HAVE_PARI and os.environ.get("P02_SLOW"), "set P02_SLOW=1 (about 3 min)")
+    def test_divisibility_certificate(self):
+        res = FM.seed1_curve_checks(n_certificate=5100)
+        self.assertTrue(res["certificate_proves_divisibility"], res)
+
+
+class TestSeed2(unittest.TestCase):
+    def test_seed2_extension(self):
+        K = FM.p4_from_ru(*FM.SEED_POINTS["seed2"]).elements
+        ext = FM.seed2_extensions(K)
+        good = [e for e in ext if e["almost"]]
+        self.assertEqual([e["y"] for e in good], ["43953/39605"])
+        self.assertFalse(good[0]["septuple"])
+        p, q, vm1, v0, v1, v2 = K
+        y = Fr(43953, 39605)
+        self.assertIn(y, e_pm(v0, p, q, v2))
+        self.assertTrue(is_sq(y * vm1 + 1))
+        self.assertFalse(is_sq(y * v1 + 1))
+
+    def test_census_closure(self):
+        cen = load_census()
+        if cen is None:
+            self.skipTest("no census file")
+        hits = []
+        for K in FM.distinct_p4_sextuples(cen):
+            for z, bad, why in FM.closure_extensions(K, 1):
+                hits.append((K, z, bad))
+                self.assertEqual(len(bad), 1)          # never a septuple
+        found = {z for _, z, _ in hits}
+        # only the two seeds (and their negatives) appear
+        self.assertTrue(found <= {Fr(38269, 6480), Fr(-38269, 6480), Fr(43953, 39605), Fr(-43953, 39605)}, found)
+
+
+class TestVerifiers(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.mkdtemp(prefix="p02fam_")
+        cls.cbin = None
+        if shutil.which("gcc"):
+            out = os.path.join(cls.tmp, "p02_verify")
+            r = subprocess.run(["gcc", "-O2", "-std=c99", "-o", out, str(VERIFIER_B_SRC), "-lgmp"],
+                               capture_output=True)
+            if r.returncode == 0:
+                cls.cbin = out
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    def _run(self, cert_path, size, strict):
+        cmds = [[sys.executable, str(VERIFIER_A)]]
+        if self.cbin:
+            cmds.append([self.cbin])
+        outs = []
+        for cmd in cmds:
+            args = cmd + ["--stream", "--size", str(size)] + (["--strict"] if strict else []) + [cert_path]
+            pr = subprocess.run(args, capture_output=True, text=True)
+            outs.append([json.loads(l[len("P02_SUMMARY "):]) for l in pr.stdout.splitlines()
+                         if l.startswith("P02_SUMMARY ")])
+        return outs
+
+    def test_all_certificates(self):
+        certs = FM.build_certificates(load_census())
+        for size, lst in certs.items():
+            path = os.path.join(self.tmp, "c%s.jsonl" % size)
+            with open(path, "w") as fh:
+                for c in lst:
+                    fh.write(json.dumps(c) + "\n")
+            outs = self._run(path, int(size), strict=True)
+            for o in outs:
+                self.assertEqual(len(o), len(lst))
+                for v in o:
+                    if size == "6":
+                        self.assertEqual(v["verdict"], "ACCEPT")
+                    else:
+                        self.assertEqual(v["verdict"], "REJECT")
+                        self.assertEqual(v["nonsquare_list"], [[6, 7]])
+            if len(outs) == 2:
+                self.assertEqual([v["verdict"] for v in outs[0]], [v["verdict"] for v in outs[1]])
+
+
+if __name__ == "__main__":
+    unittest.main()

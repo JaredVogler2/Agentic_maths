@@ -1,0 +1,170 @@
+{
+ "utc": "2026-09-25T10:30:15Z",
+ "git_head": "8684dafa1ce3f02e91b80f73a490324f79c32913",
+ "files": {
+  "results/P02/clique/edges.jsonl": {
+   "bytes": 2504728,
+   "lines": 31659
+  },
+  "results/P02/clique/reports.jsonl": {
+   "bytes": 3189,
+   "lines": 4
+  },
+  "results/P02/corpus/almost_septuples.jsonl": {
+   "bytes": 8729,
+   "lines": 5
+  },
+  "results/P02/corpus/quadruple_graphs.jsonl": {
+   "bytes": 2711530,
+   "lines": 1603
+  },
+  "results/P02/corpus/sextuples.jsonl": {
+   "bytes": 3981404,
+   "lines": 1626
+  },
+  "results/P02/ledger.jsonl": {
+   "bytes": 3211054,
+   "lines": 3018
+  },
+  "results/P02/runs.jsonl": {
+   "bytes": 7571,
+   "lines": 7
+  },
+  "results/P02/seeds/dkms.jsonl": {
+   "bytes": 313553,
+   "lines": 201
+  },
+  "results/P02/seeds/dkms.runs.jsonl": {
+   "bytes": 1460,
+   "lines": 1
+  },
+  "results/P02/seeds/dkms.units.jsonl": {
+   "bytes": 254807,
+   "lines": 460
+  },
+  "results/P02/seeds/dkms_fast.jsonl": {
+   "bytes": 465179,
+   "lines": 304
+  },
+  "results/P02/seeds/dkms_fast.runs.jsonl": {
+   "bytes": 1530,
+   "lines": 1
+  },
+  "results/P02/seeds/dkms_fast.units.jsonl": {
+   "bytes": 518202,
+   "lines": 1009
+  },
+  "results/P02/seeds/gibbs.jsonl": {
+   "bytes": 0,
+   "lines": 0
+  },
+  "results/P02/seeds/gibbs.runs.jsonl": {
+   "bytes": 1541,
+   "lines": 1
+  },
+  "results/P02/seeds/gibbs.units.jsonl": {
+   "bytes": 366284,
+   "lines": 530
+  },
+  "results/P02/seeds/gibbs_coset.jsonl": {
+   "bytes": 0,
+   "lines": 0
+  },
+  "results/P02/seeds/gibbs_coset.runs.jsonl": {
+   "bytes": 1588,
+   "lines": 1
+  },
+  "results/P02/seeds/gibbs_coset.units.jsonl": {
+   "bytes": 64835,
+   "lines": 46
+  },
+  "results/P02/seeds/order3.jsonl": {
+   "bytes": 1823793,
+   "lines": 1294
+  },
+  "results/P02/seeds/order3.runs.jsonl": {
+   "bytes": 1543,
+   "lines": 1
+  },
+  "results/P02/seeds/order3.units.jsonl": {
+   "bytes": 2647487,
+   "lines": 5230
+  }
+ },
+ "miner_status_counters": {
+  "almost_new": 5,
+  "certified_Q4": 2106,
+  "certified_Q5": 912,
+  "corpus_anomalies": 0,
+  "enqueued_Q4": 24366,
+  "enqueued_Q5": 11780,
+  "outcome_ok": 3018,
+  "points": 358918,
+  "quadruple_graphs": 1603,
+  "queued": 36146,
+  "seeds_read": 1799,
+  "sextuples_from_known.py": 21,
+  "sextuples_from_miner:Q4": 1,
+  "sextuples_from_seedfile": 1604,
+  "sextuples_new": 1626,
+  "sextuples_novel": 1605,
+  "units_Q4": 2106,
+  "units_Q4_L0": 2106,
+  "units_Q5": 912,
+  "units_Q5_L0": 912,
+  "units_done": 3018,
+  "seed_polls": 4,
+  "seeds_ignored": 5
+ },
+ "miner_queue": 36146,
+ "clique_report": {
+  "vertices_abs": 9347,
+  "vertices_signed": 18694,
+  "new_vertices": 1136,
+  "edges_same_sign": 17489,
+  "edges_cross_sign": 14170,
+  "zero_square_edges": 18,
+  "signed_edges": 63318,
+  "maximal_cliques_ge6": {
+   "6": 3252
+  },
+  "clique_seconds": 1.009,
+  "pair_stats": {
+   "cached_vertices": 8211,
+   "cached_edges": 27817,
+   "prefilter_ops": 76533,
+   "exact_tests": 3842,
+   "rows_tested": 1136,
+   "pair_seconds_ms": 1961
+  },
+  "cache_notes": {},
+  "utc": "2026-09-25T09:34:15+00:00",
+  "root": "/home/user/Agentic_maths/results/P02",
+  "extra_files": [],
+  "corpus_used": true,
+  "K6_count": 1626,
+  "K6_in_corpus": 1626,
+  "K6_new": [],
+  "K6_rejected": [],
+  "K6_new_verification": "both verifiers (corpus flush: {\"written\": 0, \"duplicates\": 0, \"anomalies\": 0})",
+  "K7_count": 0,
+  "K7": [],
+  "K7_rejected": [],
+  "candidates": [],
+  "exit_status": 0,
+  "seconds": 3.981,
+  "run_id": "corpus-20260925T093415Z-6321-9fc485"
+ },
+ "code_sha256": {
+  "src/p02/miner.py": "f0d9f6d2bbda5f743332b300d3f9a1bf60213bb5faaab19de82796c142e3fae9",
+  "src/p02/corpus.py": "dd81ba573c9074836fca755bddbfb6ecd06429e2d99cf12c6f20a828bb35268b",
+  "src/p02/clique.py": "9ef3695d709336e547f37216e23da1754aae11f5e469a58f02fd5bf1897f5a16",
+  "src/p02/generators.py": "694e1677e730aec5d3357913ad5ff1382def02b966e9484f467a1e1862861d61",
+  "src/p02/extend.py": "c395c228d2813ed2dddb6a9bd47f9102a5c6af491c37e227cd1c8975a324825d",
+  "src/p02/mw.py": "e081738a4b32ca9f68f943bc2c697d62c03ed88ab2972a6451be4f2f9c36db14",
+  "src/p02/known.py": "e90538bbfea27a143dd475995d4f1ac8b010eda20a1541953539fa83cf364ee6",
+  "src/p02/regular.py": "b8ecb55f73b4c66cd60c88bedddcb6b5af1a495860935fb09e3939163267dfe1",
+  "verifiers/p02_verify.py": "4d0c6c5efd1e3fc81b88bf545036d78fa4b1b4eae2138558bc83d151c5d8ccf0",
+  "verifiers/p02_verify.c": "ce279b794fa602e611bf643e948ad23861661150b6087a27aee7b2d1c2030352"
+ }
+}

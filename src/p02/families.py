@@ -413,3 +413,366 @@ def _atomic_json(path: str, obj) -> None:
     with open(tmp, "w") as fh:
         json.dump(obj, fh, indent=1)
     os.replace(tmp, path)
+
+
+# ============================================================================
+# 6. the seed-1 curve C1 (derived here; see research/P02_FAMILIES.md section 4)
+# ============================================================================
+RESULTS_DIR = os.path.join(REPO, "results", "P02", "families")
+P4_B_FILE = os.path.join(RESULTS_DIR, "p4_component_B.txt")          # B(th, r, p): the P4 component
+SEED1_RM_FILE = os.path.join(RESULTS_DIR, "seed1_resultant_factor_Rm.txt")  # Rm(th, r, p)
+SEED1_G_FILE = os.path.join(RESULTS_DIR, "seed1_curve_g.txt")        # g(r, p): image of C1
+
+
+def _read_text(path: str) -> str:
+    with open(path) as fh:
+        return fh.read().strip()
+
+
+def seed1_config(rho, p, theta) -> Optional[Tuple[Fraction, ...]]:
+    """(p, q, v-1, v0, v1, v2, y) for the walk (rho, p, theta), y = the d(v0,v1,v2) regular with {v1, v-1, p}.
+
+    Returns None if beta0 is irrational, the walk is degenerate, or no such y exists.
+    """
+    r, p, th = Fraction(rho), Fraction(p), Fraction(theta)
+    q = (r * r - 1) / p
+    if q * th * th == p or p == 0:
+        return None
+    b0 = rational_sqrt((q - p) / (q * th * th - p))
+    if b0 is None:
+        return None
+    w = walk(p, r, th * b0, b0, -1, 2)
+    vm1, v0, v1, v2 = w[-1], w[0], w[1], w[2]
+    try:
+        ys = triple_ext(v0, v1, v2)
+    except ValueError:
+        return None
+    for y in ys:
+        if is_regular_quadruple(v1, vm1, p, y):
+            return (p, q, vm1, v0, v1, v2, y)
+    return None
+
+
+def seed1_relations_hold(els: Sequence) -> bool:
+    """The six relations of the seed-1 type on (p, q, v-1, v0, v1, v2, y) (research/P02_STRUCTURE.md)."""
+    p, q, vm1, v0, v1, v2, y = map(Fraction, els)
+    return (is_regular_quadruple(p, q, vm1, v0) and is_regular_quadruple(p, q, v0, v1)
+            and is_regular_quadruple(p, q, v1, v2) and regular_quintuple_relation(q, vm1, v0, v1, v2)
+            and is_regular_quadruple(v0, v1, v2, y) and is_regular_quadruple(v1, vm1, p, y))
+
+
+def almost_septuple_status(Q: Sequence, x, y) -> dict:
+    """Exact status of Q + {x, y}: 'septuple', 'almost' (only x*y fails), or 'other' (with the failures)."""
+    els = [Fraction(v) for v in list(Q) + [x, y]]
+    fails = [(i, j) for i, j in combinations(range(7), 2) if not is_square(els[i] * els[j] + 1)]
+    nonzero = all(v != 0 for v in els) and len(set(els)) == 7
+    if not nonzero:
+        kind = "degenerate"
+    elif not fails:
+        kind = "septuple"
+    elif fails == [(5, 6)]:
+        kind = "almost"
+    else:
+        kind = "other"
+    return {"kind": kind, "fails": fails, "elements": [fmt(v) for v in els]}
+
+
+def seed1_curve_points(height: int, pari=None) -> List[dict]:
+    """All rational points (rho, p) of g(rho, p) = 0 with rho = n/d, |n|, d <= height, and their configurations.
+
+    For each rho the rational roots p of g(rho, p) are exact (nfroots), so the list is complete for the box.
+    """
+    if pari is None:
+        import cypari2
+        pari = cypari2.Pari()
+    g = pari(_read_text(SEED1_G_FILE))
+    B = pari(_read_text(P4_B_FILE))
+    out = []
+    from math import gcd
+    for d in range(1, height + 1):
+        for n in range(-height, height + 1):
+            if gcd(n, d) != 1:
+                continue
+            r0 = pari("%d/%d" % (n, d))
+            f = pari.subst(g, "r", r0)
+            if f == 0:
+                out.append({"rho": fmt(Fraction(n, d)), "p": None, "note": "whole fibre"})
+                continue
+            for pr in pari.nfroots(None, f):
+                p0 = Fraction(str(pr))
+                rec = {"rho": fmt(Fraction(n, d)), "p": fmt(p0), "configs": []}
+                if p0 != 0:
+                    bt = pari.substvec(B, ["r", "p"], [r0, pari(fmt(p0))])
+                    if bt != 0:
+                        for t in pari.nfroots(None, bt):
+                            c = seed1_config(Fraction(n, d), p0, Fraction(str(t)))
+                            if c is None:
+                                continue
+                            st = almost_septuple_status([c[0], c[2], c[3], c[4], c[5]], c[1], c[6])
+                            rec["configs"].append({"theta": str(t), "status": st["kind"],
+                                                   "elements": [fmt(v) for v in c]})
+                out.append(rec)
+    return out
+
+
+def seed1_curve_checks(pari=None, n_certificate: int = 0) -> Dict[str, object]:
+    """Exact checks behind section 4 of the note.
+
+    B_divides_F5, Rm_divides_resultant: the stored factors divide the P4 relation and the y-resultant;
+    seed_on_curve: seed 1 lies on g; g_irreducible; genus_lower_bound: from the simple roots of
+    disc_p(g) coprime to lc_p(g) (Riemann-Hurwitz for the degree-10 projection to the rho-line);
+    certificate (if n_certificate > 5048): g(x, .) divides Res_th(B, Rm)(x, .) for n distinct x, which
+    proves g | Res_th(B, Rm) in Q[rho, p] (pseudo-remainder degree bound 5048).
+    """
+    if pari is None:
+        import cypari2
+        pari = cypari2.Pari()
+        try:
+            pari.allocatemem(2 * 10 ** 9)
+        except Exception:  # pragma: no cover
+            pass
+    out: Dict[str, object] = {}
+    pari("q = (r^2-1)/p; M = [r, p; q, r]; b0sq = (q-p)/(q*th^2-p)")
+    pari("fam_vv(n) = my(ab = (M^n) * [th; 1]); (b0sq*ab[1,1]^2 - 1)/p")
+    pari("fam_es(L,k) = polcoef(prod(i=1,#L,1+L[i]*'T), k, 'T)")
+    pari("fam_F5(L) = (fam_es(L,1)-fam_es(L,5))^2 - 4*(fam_es(L,2)+fam_es(L,4)+1)")
+    pari("fam_F4(L) = (fam_es(L,1))^2 - 4*(fam_es(L,2)+fam_es(L,4)+1)")
+    B = pari(_read_text(P4_B_FILE))
+    Rm = pari(_read_text(SEED1_RM_FILE))
+    g = pari(_read_text(SEED1_G_FILE))
+    N5 = pari("numerator(fam_F5([q, fam_vv(-1), fam_vv(0), fam_vv(1), fam_vv(2)]))")
+    out["B_divides_F5"] = pari.divrem(N5, B, "th")[1] == 0
+    Rs = pari("numerator(polresultant(numerator(fam_F4([fam_vv(0), fam_vv(1), fam_vv(2), 'Y])),"
+              " numerator(fam_F4([fam_vv(1), fam_vv(-1), p, 'Y])), 'Y))")
+    out["Rm_divides_resultant"] = pari.divrem(Rs, Rm, "th")[1] == 0
+    seed = {"th": "-655/952", "r": "13/6", "p": "95/112"}
+    out["seed_on_B"] = pari.substvec(B, ["th", "r", "p"], [pari(seed["th"]), pari(seed["r"]), pari(seed["p"])]) == 0
+    out["seed_on_Rm"] = pari.substvec(Rm, ["th", "r", "p"], [pari(seed["th"]), pari(seed["r"]), pari(seed["p"])]) == 0
+    out["seed_on_curve"] = pari.substvec(g, ["r", "p"], [pari(seed["r"]), pari(seed["p"])]) == 0
+    out["g_irreducible"] = bool(pari.polisirreducible(g))
+    out["g_degrees"] = (int(pari.poldegree(g, "r")), int(pari.poldegree(g, "p")))
+    D = pari.polresultant(g, pari.deriv(g, "p"), "p")
+    lc = pari.pollead(g, "p")
+    fac = pari.factor(D)
+    simple = 0
+    for i in range(len(fac[0])):
+        f, m = fac[0][i], int(fac[1][i])
+        if m == 1 and pari.poldegree(pari.gcd(f, lc), "r") == 0:
+            simple += int(pari.poldegree(f, "r"))
+    n = int(pari.poldegree(g, "p"))
+    out["simple_branch_points"] = simple
+    # 2g - 2 = -2n + R, R >= simple
+    out["genus_lower_bound"] = (simple - 2 * n + 2 + 1) // 2
+    if n_certificate:
+        pari("fam_B = %s; fam_R = %s; fam_g = %s; fam_lc = pollead(fam_g, p)" % (B, Rm, g))
+        res = pari("""my(S = Map(), cnt = 0, bad = 0, k = 0, rs, gr);
+            while (cnt < %d, k++;
+              foreach([k, -k, 1/k, -1/k, k + 1/2, -k - 1/2, 1/(k + 1/2)], x,
+                if (mapisdefined(S, x), next); mapput(S, x, 1);
+                if (subst(fam_lc, r, x) == 0, next);
+                rs = polresultant(subst(fam_B, r, x), subst(fam_R, r, x), th);
+                gr = subst(fam_g, r, x);
+                if (rs %% gr != 0, bad++);
+                cnt++));
+            [cnt, bad]""" % n_certificate)
+        out["certificate_values"] = int(res[0])
+        out["certificate_failures"] = int(res[1])
+        out["certificate_proves_divisibility"] = int(res[0]) > 5048 and int(res[1]) == 0
+    return out
+
+
+# ============================================================================
+# 7. seed 2 on the P4 surface, and the known seeds in these coordinates
+# ============================================================================
+SEED_POINTS = {
+    # name: (rho, u, theta) with p4_from_ru(rho, u).elements = (p, q, v-1, v0, v1, v2)
+    "seed1": (F(13, 6), F(-676, 27)),
+    "seed2": (F(-41, 13), F(-52111, 2197)),
+}
+
+
+def seed2_extensions(K: Sequence) -> List[dict]:
+    """Seed-2-type seventh elements of a P4 sextuple K = (p, q, v-1, v0, v1, v2).
+
+    y = e_+-(v0, p, q, v2) (and the mirror y = e_+-(v1, p, q, v-1)) is compatible with p, q, v0, v2
+    (resp. v1, v-1) automatically; the 7-set K + {y} is an almost-septuple iff y*v-1 + 1 (resp. y*v2 + 1)
+    is a square, with missing pair (y, v1) (resp. (y, v0)), and a septuple iff also y*v1 + 1 (resp. y*v0 + 1)
+    is a square.
+    """
+    p, q, vm1, v0, v1, v2 = map(Fraction, K)
+    out = []
+    for base, other, x in (((v0, p, q, v2), vm1, v1), ((v1, p, q, vm1), v2, v0)):
+        try:
+            ys = quad_ext(*base)
+        except ValueError:
+            continue
+        for y in ys:
+            if y == 0 or y in (p, q, vm1, v0, v1, v2):
+                continue
+            out.append({"y": fmt(y), "base": [fmt(b) for b in base],
+                        "almost": is_square(y * other + 1), "septuple": is_square(y * other + 1) and is_square(y * x + 1)})
+    return out
+
+
+# ============================================================================
+# 8. certificates and the two repository verifiers
+# ============================================================================
+def certificate(elements: Sequence, note: str = "") -> dict:
+    return {"elements": [fmt(Fraction(x)) for x in elements], "note": note}
+
+
+def run_verifiers(cert_path: str, size: int, strict: bool = True, c_binary: Optional[str] = None) -> Dict[str, dict]:
+    """Run verifiers/p02_verify.py and the C verifier (built on demand) in --stream mode.
+
+    Returns {verifier: {"exit": code, "verdicts": [...], "raw": stdout}}.
+    """
+    out: Dict[str, dict] = {}
+    if c_binary is None:
+        c_binary = os.path.join(RESULTS_DIR, ".p02_verify_bin")
+        src = os.path.join(REPO, "verifiers", "p02_verify.c")
+        if not os.path.exists(c_binary) or os.path.getmtime(c_binary) < os.path.getmtime(src):
+            subprocess.run(["gcc", "-O2", "-std=c99", "-o", c_binary, src, "-lgmp"], check=True)
+    cmds = {"python": [sys.executable, os.path.join(REPO, "verifiers", "p02_verify.py")],
+            "c": [c_binary]}
+    for name, cmd in cmds.items():
+        args = cmd + ["--stream", "--size", str(size)] + (["--strict"] if strict else []) + [cert_path]
+        pr = subprocess.run(args, capture_output=True, text=True)
+        verdicts = []
+        for line in pr.stdout.splitlines():
+            if line.startswith("P02_SUMMARY "):
+                verdicts.append(json.loads(line[len("P02_SUMMARY "):]))
+        out[name] = {"exit": pr.returncode, "verdicts": verdicts, "raw": pr.stdout}
+    return out
+
+
+def summarize_verdicts(res: Dict[str, dict]) -> List[Tuple[str, str]]:
+    """[(python verdict, C verdict)] per certificate."""
+    py = [v.get("verdict") for v in res["python"]["verdicts"]]
+    cc = [v.get("verdict") for v in res["c"]["verdicts"]]
+    return list(zip(py, cc))
+
+
+# ============================================================================
+# 9. command line
+# ============================================================================
+P4_CENSUS_FILE = os.path.join(RESULTS_DIR, "p4_census.json")
+SEED1_POINTS_FILE = os.path.join(RESULTS_DIR, "seed1_curve_points.json")
+
+
+def distinct_p4_sextuples(census: dict) -> List[Tuple[Fraction, ...]]:
+    """Distinct P4 sextuples of a census (as ordered (p, q, v-1, v0, v1, v2)), first occurrence kept."""
+    seen, out = set(), []
+    for h in census["hits"]:
+        els = tuple(Fraction(x) for x in h["elements"])
+        key = frozenset(els)
+        if key not in seen:
+            seen.add(key)
+            out.append(els)
+    return out
+
+
+def build_certificates(census: Optional[dict] = None) -> Dict[str, List[dict]]:
+    """Certificates of every numerical object of research/P02_FAMILIES.md, grouped by size."""
+    certs: Dict[str, List[dict]] = {"6": [], "7": []}
+    if census is None and os.path.exists(P4_CENSUS_FILE):
+        with open(P4_CENSUS_FILE) as fh:
+            census = json.load(fh)
+    if census:
+        for els in distinct_p4_sextuples(census):
+            certs["6"].append(certificate(els, "P4 sextuple (p, q, v-1, v0, v1, v2); families.p4_census"))
+    for name, (r, u) in SEED_POINTS.items():
+        K = p4_from_ru(r, u).elements
+        if name == "seed1":
+            c = seed1_config(r, K[0], _theta_of(K))
+            Q = [c[0], c[2], c[3], c[4], c[5]]
+            certs["7"].append(certificate(Q + [c[1], c[6]], "seed 1 rebuilt from (rho, u) = (13/6, -676/27) "
+                                          "via the P4 walk and y = d(v0,v1,v2) = d(v1,v-1,p); Q + x + y"))
+        else:
+            ys = [e for e in seed2_extensions(K) if e["almost"]]
+            y = Fraction(ys[0]["y"])
+            p, q, vm1, v0, v1, v2 = K
+            certs["7"].append(certificate([v0, p, q, v2, vm1, v1, y], "seed 2 rebuilt from (rho, u) = "
+                                          "(-41/13, -52111/2197) via the P4 walk and y = e(v0,p,q,v2); Q + x + y"))
+    return certs
+
+
+def _theta_of(K: Sequence) -> Fraction:
+    p, q, vm1, v0, v1, v2 = map(Fraction, K)
+    res = walk_from_elements(p, q, v0, v1)
+    if res is None:
+        raise ValueError("not a walk")
+    r, a0, b0 = res
+    return a0 / b0
+
+
+def main(argv: Sequence[str]) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--symbolic", action="store_true", help="sympy checks of the P4 reduction (~3 s)")
+    ap.add_argument("--seed1-checks", action="store_true", help="PARI checks of the seed-1 curve (~5 s)")
+    ap.add_argument("--seed1-certificate", type=int, default=0, metavar="N",
+                    help="also check g(x,.) | Res(x,.) at N > 5048 values (~3 min)")
+    ap.add_argument("--seed1-points", type=int, default=0, metavar="H",
+                    help="rational points of the seed-1 curve with rho-height <= H (writes the results file)")
+    ap.add_argument("--p4-census", nargs=2, type=int, metavar=("H", "B"),
+                    help="P4 census over rho-height <= H, fibre point height <= B (resumable)")
+    ap.add_argument("--checkpoint", default=None)
+    ap.add_argument("--verify", action="store_true", help="write certificates and run both verifiers")
+    args = ap.parse_args(list(argv))
+    status = 0
+    print("# P4 coordinates of the seeds")
+    for name, (r, u) in SEED_POINTS.items():
+        d = p4_from_ru(r, u)
+        ok = d.elements is not None and is_p4_sextuple(d.elements)
+        print("%s: (rho, u) = (%s, %s)  P4 sextuple %s  h1, h2 squares: %s, %s" % (
+            name, fmt(r), fmt(u), [fmt(x) for x in d.elements] if d.elements else d.reason,
+            is_square(d.h1), is_square(d.h2)))
+        status |= 0 if ok else 1
+    if args.symbolic:
+        res = p4_symbolic_checks()
+        print("# sympy:", res)
+        status |= 0 if all(res.values()) else 1
+    if args.seed1_checks or args.seed1_certificate:
+        res = seed1_curve_checks(n_certificate=args.seed1_certificate)
+        print("# seed-1 curve:", res)
+        keys = [k for k in res if k.startswith(("B_", "Rm_", "seed_", "g_irr", "certificate_proves"))]
+        status |= 0 if all(res[k] for k in keys) else 1
+    if args.seed1_points:
+        pts = seed1_curve_points(args.seed1_points)
+        new = [c for p_ in pts for c in p_.get("configs", []) if c["status"] in ("almost", "septuple")]
+        print("# seed-1 curve: %d rational points with rho-height <= %d; non-degenerate almost-septuples: %s"
+              % (len(pts), args.seed1_points, [c["elements"] for c in new]))
+        if any(c["status"] == "septuple" for c in new):
+            print("!!! SEPTUPLE CANDIDATE: check with both verifiers")
+            status |= 2
+        _atomic_json(SEED1_POINTS_FILE, {"height": args.seed1_points, "points": pts})
+    if args.p4_census:
+        H, B = args.p4_census
+        st = p4_census(H, B, checkpoint=args.checkpoint, log=sys.stdout)
+        print("# P4 census: %d rho values, %d hits" % (len(st["done"]), len(st["hits"])))
+    if args.verify:
+        certs = build_certificates()
+        for size, lst in certs.items():
+            path = os.path.join(RESULTS_DIR, "certs_%s.jsonl" % size)
+            with open(path, "w") as fh:
+                for c in lst:
+                    fh.write(json.dumps(c) + "\n")
+            res = run_verifiers(path, int(size), strict=True)
+            pairs = summarize_verdicts(res)
+            agree = all(a == b for a, b in pairs) and len(pairs) == len(lst)
+            print("# size %s: %d certificates, verdicts (python, C): %s; agree: %s" % (
+                size, len(lst), sorted(set(pairs)), agree))
+            with open(os.path.join(RESULTS_DIR, "verify_%s_python.out" % size), "w") as fh:
+                fh.write(res["python"]["raw"])
+            with open(os.path.join(RESULTS_DIR, "verify_%s_c.out" % size), "w") as fh:
+                fh.write(res["c"]["raw"])
+            if size == "7":
+                for v in res["python"]["verdicts"]:
+                    if v.get("verdict") in ("ACCEPT", "ACCEPT_ZERO_SQUARE"):
+                        print("!!! SEVEN ELEMENTS ACCEPTED: stop and report")
+                        status |= 2
+            status |= 0 if agree else 1
+    return status
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
