@@ -76,10 +76,11 @@ It adds exactly one square condition: δ − 1 heuristically, and a double cover
   y = q4 + q5 ± 2√(q4q5+1). **127 more self-squaring classes** of dimension 2 contain an R3.
 * **Group-law mechanisms**: the R-path, a DKMS quintuple plus one more extension, and the order-4 R-cycle.
   **Correction to the first version of this note**, which said that no triple with R of order 4 had been found. Such
-  triples form an infinite family (presumably known; section 6.3). The regular triples with R of order 4 are exactly the triples that come from the
-  rational points of C8: s² = −4r⁴+4r²+1, an elliptic curve of rank 1 (`PROOF_DRAFT` + PARI). Its first member is the
-  Z/2×Z/8 triple that `tests/p02/test_known.py` already uses. On such a triple, a non-torsion point gives a
-  "4-cycle" 7-set with 19 of 21 squares, and an almost-septuple once G(T ∪ {d₀}) = □. The members n = 4, 5, 8 have
+  triples form an infinite family (presumably known; section 6.3). The regular triples with R of order 4 are exactly
+  the triples that come from the rational points of C8: s² = −4r⁴+4r²+1, an elliptic curve of rank 1 (`PROOF_DRAFT`
+  + PARI). Its first member is the Z/2×Z/8 triple that `tests/p02/test_known.py` already uses. On such a triple, a
+  non-torsion point gives a "4-cycle" 7-set with 19 of 21 squares, and an almost-septuple once G(T ∪ {d₀}) = □. The
+  members n = 4, 5, 8 have
   ellrank bounds [1,1], but no generator was found, so their rank 1 rests on PARI's parity step and is conditional.
   So no explicit non-degenerate 4-cycle on a member of C8 is known (`CANDIDATE_CONSTRUCTION`). **Update:** the
   order-4 R-cycle is now pursued on *non-regular* Z/2×Z/8 triples of small height, on which S itself has infinite
