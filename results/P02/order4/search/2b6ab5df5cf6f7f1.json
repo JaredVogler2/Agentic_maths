@@ -1,0 +1,201 @@
+{
+ "type": "order4_search",
+ "key": "-8193152/258315,-120547/7590,255/2050312",
+ "id": "2b6ab5df5cf6f7f1",
+ "triple": [
+  "-8193152/258315",
+  "-120547/7590",
+  "255/2050312"
+ ],
+ "params": {
+  "height1": 5000.0,
+  "points": 10000,
+  "height_cap": 12000.0,
+  "saturation_bound": 1000,
+  "max_effort": 3,
+  "mw_timeout": 300.0,
+  "quotient_timeout": 60.0,
+  "sample_full": 64
+ },
+ "started_utc": "2026-09-25T18:17:47+00:00",
+ "checks": {
+  "diophantine": true,
+  "zero_square": false,
+  "labellings": 1,
+  "A": "-120547/7590",
+  "order_R": 4,
+  "twoR_is_minus_inv_A": true,
+  "ok": true
+ },
+ "labelling": {
+  "A": "-120547/7590",
+  "B": "-8193152/258315",
+  "C": "255/2050312"
+ },
+ "mw": {
+  "rank_lower": 1,
+  "rank_upper": 1,
+  "rank_certified": true,
+  "rank_effort": 0,
+  "points_added_to_ellrank": [],
+  "generators": [
+   [
+    "2967181462653709784115695282668800/305809",
+    "8561209370144406173133230113422354881293669190784000/169112377"
+   ]
+  ],
+  "generator_heights": [
+   7.817096351294394
+  ],
+  "regulator": 7.817096351294394,
+  "torsion_structure": [
+   8,
+   2
+  ],
+  "saturation_bound": 1000,
+  "phi_rank": 3,
+  "P_coords": [
+   1
+  ],
+  "coset_torsion_indices": [
+   1,
+   5,
+   9,
+   13
+  ],
+  "lambda_min": 7.817096351294394,
+  "isogeny_status": null
+ },
+ "mw_seconds": 0.171,
+ "enumeration": {
+  "B": 5000.0,
+  "attempts": [
+   {
+    "B": 5000.0,
+    "visited": 52,
+    "stopped_by_cap": false,
+    "seconds": 0.052
+   }
+  ],
+  "complete": true,
+  "seconds": 0.052,
+  "cycles_visited": 13
+ },
+ "coverage_radius": 4999.999995,
+ "coverage_statement": "every 4-cycle of coset points with canonical height <= 4999.999995 is tested (both diagonals); assumptions (A1)-(A3) of mw.py, saturation at primes < 1000",
+ "stats": {
+  "cycles": 13,
+  "tested": 12,
+  "degenerate": {
+   "zero": 1
+  },
+  "zero_square_cycles": 0,
+  "diagonals_tested": 24,
+  "diag_square": {
+   "02": 0,
+   "13": 0
+  },
+  "sample_full_checked": 12,
+  "sample_closed_form": 12,
+  "translate_set_checks": 13,
+  "depth_hist": {
+   "1": 8,
+   "3": 3,
+   "0": 6,
+   "5": 3,
+   "13": 2,
+   "2": 1,
+   "15": 1
+  },
+  "max_height": 4885.685219558995,
+  "max_digits": 4253
+ },
+ "hits": [],
+ "near_misses": [],
+ "s_cycle": {
+  "values": [
+   "-139837815/1515448",
+   "-2209945605/550528",
+   "-42369591/15843320"
+  ],
+  "diagonal_square": false,
+  "sextuple": false,
+  "v": [
+   1
+  ],
+  "height": 7.817096351294394
+ },
+ "quotients": {
+  "C": {
+   "status": "ok",
+   "cubic": [
+    "3853696/15592637955",
+    "235987198426801/236930133726225",
+    "-16689255814/265074845235",
+    "16386304/1053022816561"
+   ],
+   "lower": 4,
+   "upper": 4,
+   "points_found": 4,
+   "torsion_structure": [
+    2
+   ],
+   "S_image_order": 0,
+   "seconds": 0.029
+  },
+  "D": {
+   "status": "ok",
+   "cubic": [
+    "2338845930546288543368055/37589598013510151357150336",
+    "141445592244607122150705217/71107849659275512631687700",
+    "201549970308544/272011588859954715",
+    "66331758592/1080579370647584809"
+   ],
+   "lower": 1,
+   "upper": 3,
+   "points_found": 1,
+   "torsion_structure": [
+    2
+   ],
+   "S_image_order": 0,
+   "A_point_order": 0,
+   "seconds": 0.095
+  },
+  "k": "32853247/2066520"
+ },
+ "rigorous": null,
+ "quotient_seconds": 0.124,
+ "status": "done",
+ "seconds": 0.348,
+ "finished_utc": "2026-09-25T18:17:47+00:00",
+ "triple_record": {
+  "m": "1/11",
+  "t": "990/967",
+  "curve_key": "45540,45585,1025156",
+  "n": [
+   1025156,
+   45540,
+   45585
+  ],
+  "W": "15377340/337",
+  "sources": [
+   "D_reduced_height",
+   "lattice_S"
+  ],
+  "S_height": 7.817096351294394,
+  "rank_bounds": [
+   1,
+   1
+  ],
+  "regular": false
+ },
+ "code_sha256": {
+  "src/p02/order4.py": "1a3e917f48fea1e1",
+  "src/p02/mw.py": "e081738a4b32ca9f",
+  "src/p02/corpus.py": "dd81ba573c907483",
+  "src/p02/hub.py": "e5f175defff4748d",
+  "src/p02/regular.py": "b8ecb55f73b4c66c",
+  "verifiers/p02_verify.py": "4d0c6c5efd1e3fc8",
+  "verifiers/p02_verify.c": "ce279b794fa602e6"
+ }
+}

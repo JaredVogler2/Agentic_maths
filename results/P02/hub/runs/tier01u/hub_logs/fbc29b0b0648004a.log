@@ -1,3 +1,16 @@
   ***   Warning: new maximum stack size = 2000003072 (1907.352 Mbytes).
   ***   Warning: increasing stack size to 16000000.
   ***   Warning: increasing stack size to 32000000.
+hub ['-105/46', '-297767649408/155526071875', '53098525309830/124026153710209']: rank 4 [5,5] certified=False torsion [2, 2] translates 1 regulator 2.354e+04 (MW 94.9s)
+  9029 points (visited 9030, radius 3000.0, complete True) in 4.2s
+  sieve: 40756906 pairs -> 7984 survivors -> 7984 edges (0.03s sieve, 0.16s exact)
+  objects: 1 K3, 0 K4-e, 0 K4, 0 multi; 99.7s total
+hub             ['-105/46', '-297767649408/155526071875', '53098525309830/124026153710209']  (id fbc29b0b0648004a)
+rank            4 [5,5] certified=False torsion [2, 2] translates 1 regulator 23543.4 saturation < 1000
+points          9029 kept (9030 visited) region radius 3000.0 complete=True certified=False
+sieve           40756906 pairs -> 7984 survivors -> 7984 edges (7982 R-edges, 2 other, 0 zero-square)
+checks          R-pairs 7982/7982 confirmed; random sample 20000 pairs (3 true)
+objects         {'K3': 1, 'K4_minus_edge': 0, 'K4': 0, 'quintuple_multi': 0}
+  sextuple         ['-105/46', '-297767649408/155526071875', '53098525309830/124026153710209', '48/115', '-23/10', '27098461470080/69619782759409']  [verifiers ok=True] known: family T(t=5/2), d=53098525309830/124026153710209
+coverage        NO COVERAGE CLAIM (rank not certified: 4 independent points, rank bounds [5, 5]). The 9029 points and 7984 edges listed are verified exactly, but other coset points of E_{-105/46,-297767649408/155526071875,53098525309830/124026153710209} may exist at any height, so objects through the hub may be missing.
+timing          {'mw_seconds': 94.857, 'enumeration_seconds': 4.192, 'points_per_second': 2154.018, 'residue_seconds': 0.088, 'sieve_seconds': 0.026, 'confirm_seconds': 0.158, 'checks_seconds': 0.31, 'graph_seconds': 0.008, 'verify_seconds': 0.074, 'total_seconds': 99.714}

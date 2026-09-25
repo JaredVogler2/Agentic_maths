@@ -1,0 +1,529 @@
+# P02: order-4 R-cycles — theory of the 19/21 sets on Z/2×Z/8 triples
+
+Written 2026-09-25 (about 18:10 UTC) on branch `claude/optimistic-babbage-asvdof` by the THEORY agent of the workflow
+`p02-order4-cycles`. Scripts and outputs: `results/P02/order4_theory/` (§8). Conventions and notation follow
+`research/P02_FROZEN_STATEMENT.md` and `research/P02_STRUCTURE.md` (R3/R4/R5, d±, e±, hub curve E_T, S, R).
+Labels: `PROOF_DRAFT` (derivation plus a symbolic or exact computer check, not refereed), `VERIFIED_FINITE_RESULT`
+(an exact finite computation), `EXPERIMENTAL_SIGNAL` (heuristic or incomplete search), `CONJECTURE`. Nothing here is
+`SOLVED`. Rank statements use PARI 2.15.4 `ellrank` upper bounds (2-descent), trusted as in `src/p02/mw.py` (A1).
+
+**No septuple and no almost-septuple was found. Nothing was saved under `results/P02/candidates/`.** All 25
+order-4 triples below are accepted by both verifiers (`--size 3 --strict`), and 20 sample 4-cycle 7-sets are
+rejected by both with exactly the two diagonal pairs failing (§1.7).
+
+## 0. Summary
+
+1. **Items (1)–(4) of the probe are proved** (`PROOF_DRAFT`; 59 sympy identities in all, every one true). Two corrections:
+   * the criterion has a symmetric form: R has order 4 with 2R = T_A iff **1/(1+AB) + 1/(1+AC) = 1/(1+BC)**,
+     i.e. iff √(1+AB), √(1+AC), √(1+BC) are proportional to 1/X₂, 1/X₁, 1/H for a Pythagorean triple
+     X₁² + X₂² = H²;
+   * item (3) mislabels the almost-septuple: Q = T ∪ {d₁, d₃} with x = d₀, y = d₂ needs **d₁d₃ + 1** = □ (Q must be a
+     quintuple); with d₀d₂ + 1 = □ the almost-septuple is T ∪ {d₀, d₂} + [d₁, d₃]. The 7-set is 20/21 iff exactly one
+     diagonal is a square and 21/21 iff both are.
+   Both diagonals are explicit: u₀ = d₀d₂ + 1 = f(d₀) (the probe's closed form) and **u₁ = d₁d₃ + 1 = ρ(u₀)** for an
+   explicit Möbius involution ρ (§1.6).
+2. **All order-4 triples** (`PROOF_DRAFT`, §2). Every one comes from a Pythagorean triple (X₁, X₂, H) and a rational n
+   with (n² − X₁²)(n² − X₂²)(n² − H²) = Y² ≠ 0 (a genus-2 curve D per Pythagorean triple); the probe's Kubert recipe
+   is the same family (m = 4μ/(1 − μ)). E_T ≅ y² = x(x + X₁⁴)(x + X₂⁴). Torsion S gives exactly the regular triples
+   (the curve C8) and nothing else. J(D) ~ E_T × E″ with E″ : y² = (U − 1)(U − c²)(U − s²), torsion Z/2×Z/4, not
+   isogenous to E_T for the six values of μ tested.
+3. **Infinitely many non-regular order-4 triples, all of positive rank** (`PROOF_DRAFT`, §2.6; not in the repository
+   before, prior-art status UNKNOWN). If X₁² + X₂² = H²
+   and X₁² − X₁X₂ + X₂² = n², then
+   **T(X₁, X₂) = { H(X₁−X₂)/(X₁X₂), X₁²/(HX₂), −X₂²/(HX₁) }** is a Diophantine triple with R of order 4
+   (1+ab = n²/X₂², 1+ac = n²/X₁², 1+bc = n²/H²). These (X₁ : X₂) form an elliptic curve Γ of conductor 192 and rank 1,
+   no member is regular, so S has infinite order and **rank E_T(Q) ≥ 1 for every member**. First members: the probe's
+   {−64/255, 119/120, 225/136}, then triples of height 1.3·10⁷ and 1.3·10¹⁴. These come from the order-4 torsion of E″.
+4. **The surface of all order-4 triples is of general type** (`PROOF_DRAFT` sketch, §2.7), so by Bombieri–Lang
+   (`CONJECTURE`) its rational points lie on finitely many curves of genus ≤ 1 (two are known: C8 and Γ) plus finitely
+   many sporadic points. A search over 1 ≤ q < p ≤ 100 (n-height ≤ 3·10⁴) finds 22 triples: 2 regular, 2 Γ,
+   18 sporadic (20 of them already with p ≤ 60).
+5. **The diagonal curve X_T** (`PROOF_DRAFT` + `VERIFIED_FINITE_RESULT`, §3): genus 3 for every order-4 triple;
+   (Z/2)³ acts; σ and τσ are fixed-point free, Y_T, Z_T have genus 2; **J(X_T) ~ E_T × F_Y × F_Z** with the explicit
+   F_Z : z² = uΔ(u), F_Y : z² = −u L(u) Δ(u) (formulas in §3.3), and J(Y_T) ~ E′ × F_Y, J(Z_T) ~ E′ × F_Z. Checked by
+   direct point counts of X_T, Y_T, Z_T over F_p (5 triples, 78–83 primes each: all agree).
+6. **The rank-0 route of the probe's item (6) never applies** (`VERIFIED_FINITE_RESULT` for 24 triples, §4): F_Y and F_Z
+   always carry *natural points* (from the degenerate cycle through S and from the order-8 torsion) of infinite order;
+   ranks are 1–6. The twelve finer "coset curves" also have rank ≥ 1 (8 triples, 96 curves). A search of X_T(Q) through
+   Y_T and Z_T up to height 5·10⁴ finds only natural points: **no 4-cycle almost-septuple** through any of the 24 triples.
+7. **Septuples** (§5). Both diagonals are squares iff (√u₀, √ρ(u₀)) is a point of the genus-1 curve
+   **G_T : Z² = (w² − u_R)(u_R w² − u_R² + k)**. G_T always has 8 rational points (above the fixed points of ρ, coming
+   from the order-8 torsion of E_T). **Theorem** (`PROOF_DRAFT`): if rank Jac(G_T)(Q) = 0 and #Jac(G_T)(Q)_tors = 8,
+   there is no septuple T ∪ {4-cycle}. It applies (certified rank 0) to **11 of the 24 triples** of §4.1 and to 2 of the 7
+   further triples found by the BUILD agent (13 of 31 in all), among them the regular
+   C8 members n = 2 (rank 0) and n = 4 (rank 1, no generator known) and the probe triples {−1189/280, −567/290, −3200/1827}
+   and {−12800/38181, −979/3120, 16731/7120}. G_T degenerates to genus 0 exactly on the Γ-family. The septuple curve
+   W_T = X_T ×_{E_T} τ_R*X_T has genus 9 (genus 5 on the Γ-family).
+8. **Literature** (§6): whether the 19/21 4-cycle family, the Γ-family or the criterion is published is **UNKNOWN**;
+   a web check is required.
+
+## 1. The mechanism: proofs of items (1)–(4)
+
+### 1.1 Setup
+
+T = {a, b, c}, r² = ab+1, s² = ac+1, t² = bc+1 (r, s, t ≠ 0). E_T : y² = h(x) = (ax+1)(bx+1)(cx+1) (the "E_abc
+model"); the monic model is X = abc·x, Y = abc·y, Y² = (X+bc)(X+ac)(X+ab). S = (0, 1), R = (1/abc, rst/abc),
+T_v = (−1/v, 0) for v ∈ T. By the 2-descent criterion (`src/p02/mw.py` §1), x ≠ 0 extends T iff x = x(P) with
+P ∈ S + 2E_T(Q) ("coset points").
+
+The identities below are proved with sympy in `symbolic_proofs.py` (ids in brackets). A generic triple is
+parametrised rationally by (a, r, λ): b = (r²−1)/a, K = b/a, u = 2(λ−K)/(K−λ²), s = 1+u, t = 1+λu, c = (s²−1)/a
+[A1]; a generic point P = (x, y) lives in Q(a, r, λ, x)[y]/(y² − h(x)). So each identity is proved for all triples
+and all points of E_T.
+
+### 1.2 R ∈ 2E_T(Q) explicitly (`PROOF_DRAFT` [A2a–c])
+
+R′ = ((1 + st + rt + rs)/abc, (r+s)(s+t)(r+t)/abc) lies on E_T and 2R′ = R. (In the monic model X(R′) = X(R) +
+α₁α₂ + α₁α₃ + α₂α₃ with α = (t, s, r), the halving formula.)
+
+### 1.3 R-edges (`PROOF_DRAFT` [A3a, A3b, A4a, A4b])
+
+For every point P = (x, y) of E_T:
+* {x(P+R), x(P−R)} = {e₊, e₋}(T ∪ {x}): their sum is 2[(a+b+c+x)(abcx+1) + 2(abc+abx+acx+bcx)]/(abcx−1)² and their
+  product F₄(a,b,c,x)/(abcx−1)², Dujella's formulas [A3];
+* **x(P)·x(P ± R) + 1 = ((rst·x(P) ∓ y(P)) / (abc·x(P) − 1))²** [A4].
+
+Since R ∈ 2E, P ± R is a coset point iff P is. So for every coset point P, T ∪ {x(P), x(P±R)} is a Diophantine
+quintuple whenever its entries are distinct and nonzero: the probe's item (1). A4 gives the compatibility square with
+its exact root and sign. Its zero set: x(P)x(P+R) = −1 iff y(P) = rst·x(P). The line y = rst·x meets E_T in R and in two
+points Z₁, Z₂ with **x² − (a+b+c+abc)x − 1 = 0** [A5], so x(Z₁)x(Z₂) = −1. These are rational iff
+(a+b+c+abc)² + 4 is a square.
+
+### 1.4 Order-4 criterion and torsion (`PROOF_DRAFT` [A8a–c, B4])
+
+Monic model, e_A = −BC: **X(2R) − e_A = ((1+BC)² − BC(A−B)(A−C))² / (4r²s²t²)** [A8a]. R is not 2-torsion (rst ≠ 0),
+so R has order 4 iff 2R ∈ E[2] iff 2R = T_A for some labelling (A, B, C) iff
+
+  (1+BC)² = BC(A−B)(A−C)  ⟺  A²BC − AB²C − ABC² − 2BC − 1 = 0  ⟺  **1/(1+AB) + 1/(1+AC) = 1/(1+BC)**   [A8b, A8c].
+
+At most one labelling holds (2R is one point). Then R = 2R′ with R′ of order 8 (§1.2), E_T(Q)_tors ⊇ Z/2×Z/8, hence
+= Z/2×Z/8 by Mazur (MEMORY), and 2E(Q)_tors = ⟨2G₈⟩ = {O, ±R, T_A}, so R = ±2G₈ for any G₈ of order 8 in the cyclic
+factor. All four halves of ±R are rational [B4].
+
+### 1.5 The 4-cycle lemma with all degeneracies (`PROOF_DRAFT`)
+
+Let 2R = T_A, P ∈ S + 2E_T(Q), and d_i = x(P + iR), i ∈ Z/4 (P + 4R = P). Then:
+
+1. **T-pairs** (12 pairs): v·d_i + 1 = □ for v ∈ T (coset). It is 0 iff P + iR = T_v, a 2-torsion point.
+2. **Adjacent pairs** (d_i, d_{i+1}), 4 pairs: squares by A4. d_i·d_{i+1} + 1 = 0 iff P + iR ∈ {Z₁, Z₂} (§1.3), so at
+   most the two cycles through Z₁ and Z₂ contain a zero adjacent square.
+3. **Diagonals**: u₀ = d₀d₂ + 1 = f(d₀) and u₁ = d₁d₃ + 1 = ρ(u₀) (§1.6); they are not squares in general.
+4. **Values**: d_i = ∞ iff P + iR = O. d_i = d_j (i ≠ j) iff P + iR = ±(P + jR) iff (i−j)R = O (impossible) or
+   2P = −(i+j)R, so only if 2P ∈ ⟨R⟩, i.e. P is torsion. d_i = 0 iff P + iR = ±S. d_i = v ∈ T iff P + iR = ±P_v with
+   x(P_v) = v, which needs v² + 1 = □ (then P_v is a coset point). Inside T nothing is zero or repeated (1+BC =
+   n²/H² ≠ 0 etc., §2.1).
+
+**Lemma.** For P ∈ S + 2E_T(Q) of infinite order with P + iR ∉ {±S} ∪ {±P_v} (finitely many exceptions), the 7-set
+T ∪ {d₀, d₁, d₂, d₃} has seven distinct nonzero elements, and all 21 values uv + 1 are squares except possibly u₀
+and u₁. Zero squares can only occur on the cycles through Z₁, Z₂ (item 2) and where u₀ = 0 or u₁ = 0. **It is 20/21 iff
+exactly one of u₀, u₁ is a square, and 21/21 iff both are.** The almost-septuple is T ∪ {d₀, d₂} + [d₁, d₃] when u₀ = □,
+and T ∪ {d₁, d₃} + [d₀, d₂] when u₁ = □ (this corrects the labelling in item (3) of the probe).
+
+For torsion P (possible only if S ∈ E_tors + 2E(Q), e.g. regular T) the cycle is degenerate. For the order-8 points P
+(halves of ±R) one gets d₁ = d₂ (2P = R) or d₀ = d₁ (2P = −R).
+
+### 1.6 The two diagonals in closed form (`PROOF_DRAFT` [A6a, A6b, A7, C1, C2])
+
+Translation by T_A: x(P + T_A) = φ(x) = −1/A + (A−B)(A−C)/(ABC(Ax+1)) and y(P + T_A) = −(A−B)(A−C)·y/(BC(Ax+1)²).
+When 2R = T_A, d₂ = φ(d₀), and
+
+  **u₀ = d₀d₂ + 1 = f(d₀) = N(d₀) / (BC(A d₀ + 1)),  N(x) = BC + κx − BCx²,  κ = ABC + A − B − C**   [A7].
+
+This is the probe's item (4), now proved symbolically. Since A d₀ + 1 is a square for coset points, u₀ = □ iff
+BC·N(d₀) = □. Also u₁ = d₁d₃ + 1 = e₊e₋ + 1 = G(d₀)/(ABC·d₀ − 1)², G(d) = (p²+1)d² − 2(s₁+3p)d + (s₁² − 4s₂ − 3)
+(p = ABC, s₁ = ΣA, s₂ = ΣAB; the frozen statement §4), and [C1, C2]
+
+  **u₁ = ρ(u₀),  ρ(u) = u_R + k/(u − u_R),  u_R = 1 + 1/(ABC)²,  u_L = 1 + 1/(BC),  k = (u_R − u_R′)(u_R − u_L),**
+
+where u_R, u_R′ are the roots of Δ(u) = (ABC·u − κ)² − 4B²C²(u − 1) (u_R = 1 + x(R)² is a root on order-4 triples
+[A10]). ρ is the involution of the u-line induced by translation by R (§5.1).
+
+### 1.7 Verification record (`VERIFIED_FINITE_RESULT`)
+
+* `symbolic_proofs.py`: 59 identities, all true (about 20 s).
+* `cycle_check.py 2`: on the 20 triples of §4 for which PARI finds points of E_T (all generators, except one of two for
+  #23, #24), coset points P = S + 2ΣmᵢGᵢ + iR (|mᵢ| ≤ 2): every nondegenerate cycle misses exactly the
+  two diagonals (720 cycles counted with rotation), and
+  u₀ = f(d₀), u₁ = G(d₀)/(ABCd₀−1)², (u₁ − u_R)(u₀ − u_R) = k hold exactly.
+* Both verifiers on one nondegenerate cycle per triple (20 7-sets, `cycles_certs.jsonl`): REJECT, nonsquare pairs
+  exactly [[4,6],[5,7]] (1-based: (d₀, d₂) and (d₁, d₃)), no zero square, for A and B alike. The 25 triples (the 24 of
+  §4.1 and the third Γ-member of §2.6; `triples_certs.jsonl`):
+  ACCEPT, `--size 3 --strict`, no zero square, for A and B alike.
+
+## 2. All order-4 triples (item (5) of the probe)
+
+### 2.1 Parametrisation and completeness (`PROOF_DRAFT` [B1–B3, B6])
+
+Let μ ∈ Q∖{0, ±1}, β = (1+μ²)/(1−μ²), γ = (1+μ²)/(2μ), so that (1/β)² + (1/γ)² = 1, i.e. (β²−1)(γ²−1) = 1. Let
+w, y ∈ Q* with
+
+  **D_μ : y² = (1 − w²)(β² − w²)(γ² − w²)**   (genus 2).
+
+Then A = y/(w(1−w²)), B = y/(w(β²−w²)), C = y/(w(γ²−w²)) is a Diophantine triple with 1+BC = 1/w², 1+AC = β²/w²,
+1+AB = γ²/w², ABC = y/w³, and 2R = T_A [B2a–e]. E_T ≅ E_μ : Y² = (X+1)(X+β²)(X+γ²) via X_T = (X_μ + w²)/w²; there
+R = (0, βγ), T_A = (−1, 0), S = (−w², y) and X(P + T_A) = −X/(X+1) [B3, B6].
+
+**Completeness.** Let T be any order-4 triple, labelled so that 2R = T_A. Put w = 1/√(1+BC), β = √(1+AC)·w,
+γ = √(1+AB)·w (any signs). The criterion gives (β²−1)(γ²−1) = 1, so (1/β, 1/γ) is a rational point of the unit circle
+other than (±1, 0), hence equals ((1−μ²)/(1+μ²), 2μ/(1+μ²)) for μ = (1/γ)/(1 + 1/β). With y = ABC·w³ the formulas
+above return (A, B, C): e.g. 1 − w² = BC/(1+BC), so y/(w(1−w²)) = ABC·w²·(1+BC)/BC = A, and likewise for B, C
+(checked on all 25 triples by `o4lib.mu_data`).
+
+**Pythagorean form.** With μ = q/p, X₁ = p² − q², X₂ = 2pq, H = p² + q² (or any rational multiple) and n = H/w:
+
+  **1 + BC = (n/H)², 1 + AC = (n/X₁)², 1 + AB = (n/X₂)²,  (n² − X₁²)(n² − X₂²)(n² − H²) = Y²,**
+  A = ±H·Y/(X₁X₂(n² − H²)), B = (n²/X₂² − 1)/A, C = (n²/X₁² − 1)/A.
+
+**The curve** [G2]: E_T ≅ y² = x(x + X₁⁴)(x + X₂⁴) over Q.
+
+### 2.2 The probe's Kubert recipe is the same family (`PROOF_DRAFT` [B7a, B7b, G1])
+
+Kubert's Z/8 curve E_t (b = (2t−1)(t−1), c = b/t) has 2-division cubic (x − t² + t)·q_t(x) with
+disc q_t = (2t−1)⁴(8t²−8t+1) [G1], so full 2-torsion iff 8t²−8t+1 = □, i.e. t = 2(m+4)/(8−m²). Then the roots e₁, e₂,
+e₃ are explicit, R = 2·(0, 0) has (X_R − e₂)² = (e₂−e₁)(e₂−e₃) (2R = T₂), and α₁²/α₂² = β², α₃²/α₂² = γ² with
+β, γ of **μ = m/(m+4)** [B7b]. So E_{t(m)} ≅ E_μ with R ↦ R, and the probe's D_t is D_μ after w ↦ α_A·w. Every
+Z/2×Z/8 curve is some E_μ (§2.1 completeness does not need Kubert or Mazur).
+Probe triples: t = −5/7 ↔ m = 6 ↔ μ = 3/5; t = −14 ↔ μ = 2/5; t = −24/41 ↔ μ = 3/13 (up to the symmetries
+μ ↦ −μ, 1/μ, (1−μ)/(1+μ), which fix {β², γ²}).
+
+### 2.3 Torsion S gives exactly the regular triples (C8) (`PROOF_DRAFT` [B5a, B5b, B8])
+
+S is not 2-torsion (y ≠ 0) and S ≠ ±R (w ≠ 0). Let S be torsion, so S ∈ Z/2×Z/8.
+* S of order 4, S ≠ ±R: S = ±R + T_B or ±R + T_C, and X_R − X_S = **2** (normalised model), not a square [B5a]:
+  no triple.
+* S of order 8: 2S = ±R, so R = ±2S and x(S ∓ R) = x(S) = 0 is a regular extension: T is **regular**. The four halves
+  give X_R − X_S = (μ²+1)/(μ(μ−1)), (μ²+1)/(μ+1), (μ²+1)/(1−μ), (μ²+1)/(μ(μ+1)) [B5b]; each is a square iff μ, up to
+  μ ↦ ±μ^{±1}, is on z² = μ³ + μ² + μ + 1, which is STRUCTURE's C8 (Y² = X³+X²+X+1, conductor 128, rank 1) [B8].
+Conversely a regular triple has R = ±2S (STRUCTURE §1.2), so S is torsion when R is. Hence **S torsion ⟺ T regular ⟺
+μ ∈ C8**, and a non-regular order-4 triple has S of infinite order, so **rank E_T(Q) ≥ 1**. The probe's "torsion S
+gave only {−36/35, 49/60, −85/84}" is the first member of the infinite C8 family (μ = 1/7).
+
+### 2.4 D_μ and its Jacobian (`PROOF_DRAFT` + `VERIFIED_FINITE_RESULT`)
+
+w ↦ −w is an involution of D_μ. Its quotients are E_μ (v = w², X = −v) and E″_μ : Y″² = v(1−v)(β²−v)(γ²−v) (genus 1,
+v = 0 rational), which is **E″_μ : y² = (U − 1)(U − c²)(U − s²)**, c = 1/β, s = 1/γ, c² + s² = 1 (v = 1/U). So
+**J(D_μ) ~ E_μ × E″_μ**. E″_μ has torsion ⊇ Z/2×Z/4: the halves of (1, 0) exist since 1 − c² = s², 1 − s² = c²,
+at U = 1 ± sc [E4]. j(E″_μ) has degree 24 in μ and j(E_μ) degree 48 [D1]; for μ ∈ {3/5, 2/5, 5/8, 1/4, 4/15, 7/11}
+the conductors differ (e.g. 82110 and 4830 for μ = 3/5), so E″ is **not** isogenous to E_μ there
+(`frobenius_D.py`: #D_μ(F_p) = p+1 − a_p(E_μ) − a_p(E″_μ) at 71–74 primes each). A rational point of D_μ is a v that is
+at once −X of a point of E_μ(Q) and the v of a point of E″_μ(Q). If rank E″_μ = 0, D_μ(Q) is finite and explicit.
+Example (`VERIFIED_FINITE_RESULT`, with PARI's rank bound [0,0] for E″_{3/5}, conductor 4830): E″_{3/5}(Q) is its
+torsion Z/2×Z/4; the four points with Y = 0 give w ∈ {0, ±1, ±β, ±γ} (degenerate), and of the order-4 points only
+U = 1 − sc = 169/289 has v = 1/U a square. So **the curve E_{3/5} (t = −5/7) carries exactly one order-4 triple up to
+sign, {−64/255, 119/120, 225/136}** (the μ-orbit and B ↔ C give nothing new, since ±R and T_A are determined by E).
+
+### 2.5 Symmetries
+
+(w, y) ↦ (−w, y) or (w, −y) gives −T, and (−w, −y) gives T. μ ↦ −μ, 1/μ, −1/μ (signs of β, γ) and
+μ ↦ (1−μ)/(1+μ) (B ↔ C) preserve the family. So each triple (up to sign) corresponds to finitely many (μ, w, y).
+
+### 2.6 Theorem: infinitely many order-4 triples of positive rank (`PROOF_DRAFT` [E1a, E1b, E2, E3a–c, G3])
+
+**Theorem.** Let X₁² + X₂² = H² and X₁² − X₁X₂ + X₂² = n² with X₁X₂(X₁ − X₂) ≠ 0. Then
+
+  T(X₁, X₂) = { a, b, c } = { H(X₁−X₂)/(X₁X₂),  X₁²/(HX₂),  −X₂²/(HX₁) }
+
+is a rational Diophantine triple with ab+1 = n²/X₂², ac+1 = n²/X₁², bc+1 = n²/H², R of order 4 and 2R = T_a [E1a, E1b].
+It is never regular [G3: s₁² − 4s₂ − 4 = −(p²−2pq+3q²)(3p²+2pq+q²)/(…) has no real zero], so S has infinite order
+and rank E_T(Q) ≥ 1 (§2.3). The pairs (X₁ : X₂) form the genus-1 curve Γ : z² = μ⁴ + 2μ³ + 2μ² − 2μ + 1
+(μ = q/p) [E3a, E3b], birational via μ = (1+T±W)/(1−2T), X = −2T, Y = 2W to **Y² = X³ + 2X² − 8X** [E3c]: conductor 192,
+minimal model [0,−1,0,−9,9], torsion Z/2×Z/2 (#E(F₅) = 8, #E(F₇) = 12), generator (−2, 4) of infinite order. So
+Γ(Q) is infinite, and **there are infinitely many non-regular order-4 triples, each with rank E_T(Q) ≥ 1**. (A triple
+determines (X₁ : X₂) up to finitely many choices, so the triples are distinct.) Also a² + 1 = (n²/(X₁X₂))² [E1d]
+((X₁²+X₂²)(X₁−X₂)² + X₁²X₂² = (X₁² − X₁X₂ + X₂²)²), so a itself extends T; in fact x(S + T_a) = a, because
+x(S + T_a) = φ(0) = (1 + 2bc)/(ab²c²) on order-4 triples and (abc)² = (X₁−X₂)²/H² = 1 + 2bc here. The zeros of
+d₀d₂ + 1 are rational on Γ [E1c].
+
+Origin: on D_μ, w² = 1/(1 − sc) makes D(w) = ((s−c)w³)² [E2], and U = 1/w² = 1 − sc is an order-4 torsion point of E″_μ
+(§2.4). 1 − sc is a square iff μ ∈ Γ [E3a]; the sign change X₂ ↦ −X₂ (μ ↦ −μ) turns X₁² − X₁X₂ + X₂² into
+X₁² + X₁X₂ + X₂² (1 + sc), which is why the D search also meets the "120°" form. The members from the points kG + t
+of E_Γ with |k| ≤ 3 (t ∈ E_Γ[2]), up to sign:
+
+| (X₁, X₂) in T(X₁, X₂), n | labelled triple (a first) | height |
+|---|---|---|
+| (15, 8), n = 13 | {119/120, 225/136, −64/255} (the probe's triple, Kubert t = −5/7) | 255 |
+| (2415, −1768), n = 3637 | {12519719/4269720, 5832225/5291624, 3125824/7228095} (times −1) | 1.3·10⁷ |
+| (8109409, 10130640), n = 9286489 | {−26228724385679/82153503191760, 65762514329281/131461354199760, −102629866809600/105232629814081} | 1.3·10¹⁴ |
+
+This supersedes STRUCTURE §1.3's remark (written before the probe) that only regular order-4 triples were known here,
+and gives an infinite supply of order-4 hubs of positive rank with an explicit point S. (Their E_T generators may still
+be large.)
+
+### 2.7 The surface of all order-4 triples
+
+**Sketch** (`PROOF_DRAFT`; the singularities are machine-checked [I1], the adjunction step is by hand). The order-4 triples are, up to finite ambiguity, the
+rational points of 𝒟 : Y² = (n² − X₁²)(n² − X₂²)(n² − H²) with (X₁, X₂, H) = (p²−q², 2pq, p²+q²), a double cover of
+the weighted plane P(1,1,2)_{p,q,n} branched along six conics n = ±X₁, ±X₂, ±H (weighted degree 12). The branch curve
+has only nodes (e.g. n = ±X₁ at p = ±q) and tacnodes (n = X₁ and n = H at q = 0; n = X₂ and n = H at p = q; eight
+tangent pairs in all with the sign variants), no triple points [I1], and avoids the vertex (0:0:1). So 𝒟 has only A₁ and A₃ singularities plus two
+½(1,1) points, all canonical, and K_𝒟 = π*(K_P + O(6)) = π*O(2) is ample: **𝒟 is of general type** with p_g = 4,
+K² = 4 (a Horikawa surface).
+
+**Conjecture** (`CONJECTURE`, Bombieri–Lang for 𝒟). The order-4 triples lie on finitely many curves of genus 0 or 1 of
+𝒟 plus finitely many sporadic points. Known curves: the torsion curve C8 (regular triples) and Γ (§2.6).
+
+**Search** (`VERIFIED_FINITE_RESULT` for the box; `d_search.py 100 30000`). PARI `hyperellratpoints` on D for every
+coprime 1 ≤ q < p ≤ 100 with n-height ≤ 3·10⁴ (about 2 minutes) finds 22 triples up to sign: 2 regular (C8 n = 2, 3),
+2 on Γ, and 18 sporadic (only two of them, at p = 88 and 95, have p > 60), among them the probe's {−1189/280, −567/290, −3200/1827} (μ = 2/5) and the two triples on
+μ = 3/13 (the curve (80, 39, 89) carries two: n = 41 and n = 73). Full list in §4.1. Whether the sporadic ones lie on
+further genus ≤ 1 curves is open. A partial hand argument: among curves n² = Q(X₁, X₂) with Q a binary quadratic form,
+the only ones on which (Q − X₁²)(Q − X₂²)(Q − H²) is a square *as a form in (X₁, X₂)* are Q = X₁² ∓ X₁X₂ + X₂² (Γ);
+we did not treat forms that become squares only in (p, q), nor curves of higher degree (`EXPERIMENTAL_SIGNAL`).
+
+## 3. The diagonal curve X_T (item (6) of the probe)
+
+X_T = {(P, w) : P ∈ E_T, w² = f(P)}, f(P) = d(P)·d(P + 2R) + 1 = x(P)φ(x(P)) + 1, for an order-4 triple labelled
+with 2R = T_A.
+
+### 3.1 Genus 3, always (`PROOF_DRAFT` [A9a, A9b, A11])
+
+f is invariant under [−1] and under P ↦ P + T_A [A9b]. Its divisor is (P₁) + (−P₁) + (P₂) + (−P₂) − 2(O) − 2(T_A),
+where x(P₁), x(P₂) are the roots of N (P₂ = ±P₁ + T_A). The branch points are the four simple zeros:
+* disc_x N = κ² + 4B²C² > 0, so the roots are distinct (real);
+* N(−1/A) = −(A−B)(A−C)/A², N(−1/B) = −(A−B)(1+BC)/B, N(−1/C) = −(A−C)(1+BC)/C, all nonzero, so no zero is
+  2-torsion [A11]; the leading coefficient −BC ≠ 0.
+So X_T has genus 3 (Riemann–Hurwitz, 4 branch points) for **every** order-4 triple without zero squares. The two points
+above O (and above T_A) are rational iff −BC is a square (f·t² → −1/(A²BC)).
+
+### 3.2 The group action and fixed points (`PROOF_DRAFT`)
+
+The lifts of ⟨[−1], τ_{T_A}⟩ and w ↦ −w generate G = ⟨ι₁, s, τ⟩ ≅ (Z/2)³ with ι₁ = ([−1], w ↦ w),
+s = (τ_{T_A}, w ↦ w), τ = (id, w ↦ −w); the probe's σ = (P + 2R, −w) is sτ, and τσ = s. τ_{T_A} has no fixed points
+on E_T, so s and σ = sτ have none on X_T. Riemann–Hurwitz: X_T/σ =: Z_T and X_T/s = X_T/(τσ) =: Y_T have genus 2,
+and both are double covers of X_T/⟨s,τ⟩ = E_T/⟨T_A⟩ =: E′. X_T/G = P¹_u with **u = f(x)** (u is invariant under all of G).
+So the probe's claims about the genus and the fixed points are correct.
+
+### 3.3 Explicit models and the decomposition (`PROOF_DRAFT` [A9c–f, F1, F2])
+
+Over Q(u) the function field Q(x, y, w) of X_T is generated by three square roots:
+* x and φ(x) are the roots of BC·X² + (ABC·u − κ)X + BC(u − 1) = 0, so Q(x) = Q(u, √Δ) with
+  **Δ(u) = (ABC·u − κ)² − 4B²C²(u − 1)** and √Δ = 2BCx + ABCu − κ [A9c, A9d];
+* η := y(1 + ψ(x)) (ψ(x) = −(A−B)(A−C)/(BC(Ax+1)²)) is s-invariant, and **η² = −(A²/(B²C²))·L(u)·Δ(u)** with
+  **L(u) = BC(u − 1) − 1** [A9e];
+* w = √u.
+
+The seven quadratic subfields Q(u, √D) of this (Z/2)³ extension, and their genera:
+
+| D | quotient | genus |
+|---|---|---|
+| u | X_T/⟨ι₁, s⟩ | 0 |
+| Δ | X_T/⟨ι₁, τ⟩ = the x-line | 0 |
+| −L | X_T/⟨τ, sι₁⟩ | 0 |
+| −uL | X_T/⟨σ, ι₁τ⟩ | 0 |
+| −LΔ | X_T/⟨s, τ⟩ = **E′** ≅ E_T/⟨T_A⟩ | 1 |
+| uΔ | X_T/⟨σ, ι₁⟩ : **F_Z** | 1 |
+| −uLΔ | X_T/⟨s, ι₁τ⟩ : **F_Y** | 1 |
+
+Kani–Rosen for (Z/2)³ with rational quotient gives **J(X_T) ~ E′ × F_Z × F_Y ~ E_T × F_Y × F_Z**. Explicitly:
+
+* **F_Z : z² = u·Δ(u)**, Weierstrass Y² = X³ − 2BC(Aκ + 2BC)X² + A²B²C²(κ² + 4B²C²)X (X = A²B²C²u). It has full rational
+  2-torsion on order-4 triples: disc Δ = 16B³C³(A−B)(A−C) = 16B²C²(1+BC)² [A9f]. F_Z is 2-isogenous to
+  F1 = X_T/ι₁ : W² = BC(Ax+1)N(x).
+* **F_Y : z² = −u·L(u)·Δ(u)** (quartic with the rational roots u = 0 and u = 1 + 1/BC), 2-isogenous to
+  F2 = X_T/ι₁τ : Z² = BC(Bx+1)(Cx+1)N(x).
+* **E′ : η² = −L(u)Δ(u)**.
+* **Y_T = X_T/s : η² = −L(w²)·Δ(w²)** (an even sextic in w; w² = u = d₀d₂ + 1). J(Y_T) ~ E′ × F_Y.
+* **Z_T = X_T/σ : z² = (1+BC)(τ² + BC)·[(ABC(1+BC) − κ(τ²+BC))² − 4B²C²(1 − τ²)(τ² + BC)]**, with
+  u = (1+BC)/(τ²+BC) parametrising the conic −uL(u) = □ [F1, F2]. J(Z_T) ~ E′ × F_Z.
+
+So F_Y and F_Z are the probe's "complementary elliptic quotients" of Y_T and Z_T, and the probe's decomposition is
+right. The Möbius involution ρ of §1.6 is the map induced on the u-line (= x-line of E′ modulo ±) by translation by R̄,
+the image of R, which is 2-torsion on E′ with u(R̄) = u_R.
+
+### 3.4 Numerical confirmation (`VERIFIED_FINITE_RESULT`; `frobenius_check.py`)
+
+For T1 = {−64/255, 119/120, 225/136}, T2 = {−1189/280, −567/290, −3200/1827}, T3 = {−2560/1157, −10591/9360, 1053/7120},
+T4 = {−12800/38181, −979/3120, 16731/7120} and the C8 triple {−36/35, 49/60, −85/84}, at every prime 11 ≤ p ≤ 463 of good
+reduction (78–83 per triple):
+* #X_T(F_p) counted **directly from the definition** (2R by doubling R over F_p; each affine P ≠ T_A contributes
+  1 + χ(f(P)), each of the double poles O, T_A contributes 1 + χ(−BC)) equals p + 1 − a_p(E_T) − a_p(F_Y) − a_p(F_Z);
+* #Y_T(F_p) = p + 1 − a_p(E′) − a_p(F_Y) and #Z_T(F_p) = p + 1 − a_p(E′) − a_p(F_Z) on the sextic models;
+* a_p(E′) = a_p(E_T), a_p(F1) = a_p(F_Z), a_p(F2) = a_p(F_Y).
+All hold, with no exception.
+
+## 4. Ranks, natural points and searches (item (4) of the probe)
+
+### 4.1 The rank table (`VERIFIED_FINITE_RESULT` for the bounds; `xt_ranks.py`, about 30 s)
+
+ellrank (effort 1, seeded) lower and upper bounds. Jac(G_T) is the septuple curve of §5.
+
+| # | source | kind | labelled triple (A first) | (X₁, X₂, H), n | E_T | F_Y | F_Z | Jac(G_T) |
+|---|---|---|---|---|---|---|---|---|
+| 1 | p=4 | Γ | {−119/120, −225/136, 64/255} | (15, 8, 17), 13 | [1,1] | [2,2] | [2,2] | genus 0 |
+| 2 | p=4 | regular | {−85/84, 49/60, −36/35} | (7, 24, 25), 10 | [0,0] | [2,2] | [3,3] | [0,0], 4×2: **excluded** |
+| 3 | p=5 | sporadic | {1189/280, 567/290, 3200/1827} | (21, 20, 29), 61 | [1,1] | [3,3] | [4,4] | [0,0], 4×2: **excluded** |
+| 4 | p=8 | sporadic | {−979/3120, 16731/7120, −12800/38181} | (39, 80, 89), 41 | [2,2] | [3,3] | [4,4] | [0,0], 4×2: **excluded** |
+| 5 | p=8 | sporadic | {−10591/9360, 1053/7120, −2560/1157} | (39, 80, 89), 73 | [2,2] | [2,2] | [3,3] | [1,1] |
+| 6 | p=9 | sporadic | {−2639/2448, 3757/4176, −6912/6409} | (17, 144, 145), 25 | [2,2] | [2,2] | [4,4] | [1,1] |
+| 7 | p=15 | sporadic | {278837/87780, 305767/187980, 16380/50369} | (209, 120, 241), 298 | [2,2] | [3,3] | [6,6] | [0,0], 4×2: **excluded** |
+| 8 | p=19 | sporadic | {−121481/2018940, −56925/910252, 937156/70035} | (345, 152, 377), 1066/7 | [1,1] | [2,2] | [3,3] | [0,0], 4×2: **excluded** |
+| 9 | p=19 | sporadic | {8626277/829920, 839475/4126496, 26430976/2656185} | (105, 608, 617), 1073 | [1,1] | [2,2] | [5,5] | [1,1] |
+| 10 | p=23 | sporadic | {−120547/7590, 255/2050312, −8193152/258315} | (45, 1012, 1013), 1011 | [1,1] | [3,3] | [4,4] | [1,1] |
+| 11 | p=24 | sporadic | {−12975/78064, 247107/47056, −628864/3723825} | (287, 816, 865), 291 | [2,2] | [2,2] | [5,5] | [1,1] |
+| 12 | p=26 | sporadic | {−35751/155155, −517979/2187120, 549120/152117} | (651, 260, 701), 267 | [1,1] | [3,3] | [5,5] | [1,1] |
+| 13 | p=33 | sporadic | {−13724627/40469880, −705157/1569480, 1687950/1175921} | (989, 660, 1189), 1417/2 | [1,1] | [5,5] | [6,6] | [0,0], 4×2: **excluded** |
+| 14 | p=35 | sporadic | {23213347/4564560, 491283/657965, 83480320/21528273} | (741, 1540, 1709), 3373 | [1,1] | [3,3] | [4,4] | [1,1] |
+| 15 | p=40 | sporadic | {−34890593/2174640, −39225069/2433520, 2067200/94719963} | (1599, 80, 1601), 1289 | [2,2] | [4,4] | [4,4] | [0,2] |
+| 16 | p=40 | regular (C8 n=3) | {−32759/52080, −6727/9840, 9600/8897} | (1519, 720, 1681), 861 | [0,2] | [2,2] | [3,3] | [1,1], no point found |
+| 17 | p=41 | sporadic | {−38591/1869600, −534375/7233056, 1553408/212325} | (1425, 1312, 1937), 1313 | [2,2] | [3,3] | [4,4] | [0,0], 4×2: **excluded** |
+| 18 | p=43 | sporadic | {−13877305/19049172, 1144427/3253380, −25094628/19139555} | (1273, 2064, 2425), 1780 | [1,1] | [3,3] | [5,5] | [0,0], 4×2: **excluded** |
+| 19 | p=48 | sporadic | {68965447/20364960, 607145/1751136, 155013120/76378841} | (1463, 2784, 3145), 4105 | [2,2] | [3,3] | [4,4] | [0,0], 4×2: **excluded** |
+| 20 | p=52 | Γ | {12519719/4269720, 5832225/5291624, 3125824/7228095} | (2415, 1768, 2993), 3637 | [1,1] | [2,2] | [3,3] | genus 0 |
+| 21 | C8 n=4 | regular | {−202620431/111998040, −12588840/3438799, 803551/15461160} | — | [1,1]* | [1,3] | [3,3] | [0,0], 4×2: **excluded** |
+| 22 | C8 n=5 | regular | {116417548327079/20562616147920, 443606486400/78353251967, −110805013463/632190765360} | — | [1,1]* | [1,3] | [2,2] | [0,2] |
+| 23 | p=88 | sporadic | {2050938361/83598480, 2855037375/119575792, 583440256/1019441295} | (7695, 1232, 7793), 29843 | [2,2]† | [3,3]† | [4,4]† | [0,0], 4×2: **excluded** |
+| 24 | p=95 | sporadic | {−1021633/978120, −7177599/6871160, 10974400/11635767} | (9009, 760, 9041), 1099 | [2,2]† | [3,3]† | [4,4] | [1,1] |
+
+\* no generator found (STRUCTURE §6.3). † one point fewer than the lower bound was found. "excluded" = no 4-cycle septuple
+through T (Theorem 5.3). An upper bound 0 is a 2-Selmer bound (unconditional, modulo PARI); a lower bound exceeding the
+number of points found relies on PARI's parity deduction. For F_Y and F_Z the bound rank ≥ 1 is witnessed by the natural
+points of §4.2 in every row.
+
+### 4.2 Why F_Y, F_Z never have rank 0 here: natural points (`PROOF_DRAFT` + `VERIFIED_FINITE_RESULT`)
+
+X_T always has rational points that give nothing:
+* **the degenerate cycle through S**: f(S) = f(S + T_A) = 1 (d₀ = 0), so (S, ±1), (S + T_A, ±1) ∈ X_T(Q); on the u-line
+  u = 1, giving (1, B + C − A) on F_Z (Δ(1) = (B + C − A)²) and a point on F_Y;
+* **the order-8 torsion**: for R″ with 2R″ = ±R, f(R″) = x(R″)x(R″ ± R) + 1 is a square by A4 (the cycle through R″ has
+  d₁ = d₂ or d₀ = d₁), giving the u-values u± = u_R ± √k (§5.2) on F_Y and F_Z.
+On all 24 triples these natural points have **infinite order** on both F_Y and F_Z (PARI `ellorder`), hence rank F_Y,
+rank F_Z ≥ 1; the observed ranks are 1–6. So the rank-0 route of the probe's item (6) is structurally blocked: rank 0
+could only happen at special triples where these points become torsion.
+
+**Coset curves** (`coset_curves.py 8`). Coset points satisfy more: Ax+1, Bx+1, Cx+1 and BC·N(x) are all squares
+(u₀ = □) — a (Z/2)⁴-cover of the x-line of genus 9 whose elliptic quotients are the six curves W² = BC·N(x)·(vx+1) and
+W² = BC·N(x)·(vx+1)(v′x+1) (v, v′ ∈ T), plus E_T and a genus-2 curve; likewise with G(x) for u₁. On the first 8 triples
+all 96 of these curves have rank ≥ 1 (lower bounds 1–6), and their natural points (x = 0, φ(0) for N; x = d₊, d₋ for
+G, all from the cycle through S) have infinite order. So finer quotients do not help either.
+
+### 4.3 Search of X_T(Q) (`VERIFIED_FINITE_RESULT` for the box; `xt_search.py 50000`, about 4 minutes)
+
+Every rational point of X_T gives a rational point of Y_T (w, η) and of Z_T (τ, z). `hyperellratpoints` on both sextic
+models with height bound 5·10⁴, for all 24 triples, finds 1–3 u-values per triple: u = 1 (the cycle through S; its
+coset x is φ(0), a degenerate cycle containing 0), u = u± (order-8 torsion; x not in the coset except for regular T,
+where the cycle is degenerate), and u = 0 on the two Γ-triples (x = roots of N, not in the coset). **No other point, so no
+4-cycle almost-septuple with w (on Y_T) or τ (on Z_T) of height ≤ 5·10⁴ through any of the 24 triples.** This is not
+a height bound on E_T; the direct coset enumeration is the BUILD agent's job.
+
+### 4.4 What a complete determination of X_T(Q) would need
+
+rank J(X_T) = rank E_T + rank F_Y + rank F_Z ≥ 1 + 1 + 1 = 3 = genus, so Chabauty on X_T fails; on Y_T and Z_T,
+rank J ≥ 2 = genus, so it fails there too. Elliptic Chabauty over the quadratic fields of the natural covers, or a
+Mordell–Weil sieve using both F_Y and F_Z, would be the next tools (not attempted).
+
+## 5. The septuple condition (item 5 of the task)
+
+### 5.1 Structure
+
+Both diagonals are squares iff (P, w₀, w₁) lies on W_T : w₀² = f(P), w₁² = f(P + R), the fibre product of X_T and its
+translate by R over E_T. Translation by R maps the fibre of E_T → P¹_u over u to the fibre over ρ(u) (τ_R normalises
+⟨[−1], τ_{T_A}⟩, and τ_R² = τ_{T_A} acts trivially on P¹_u). So the zero set of f∘τ_R is the fibre over ρ(0): either
+disjoint from that of f (8 branch points; by Accola–Kani–Rosen, g(W_T) = 3 + 3 + 5 − 2 = **9**) or equal to it when
+ρ(0) = 0 (then W_T → E_T has an unramified intermediate cover and **g(W_T) = 5**). By [H2], ρ(0) = 0 (u_R² = k)
+**exactly on the Γ-family**. W_T maps onto the u-line curve
+
+  **G_T : w₀² = u, w₁² = ρ(u),  i.e.  Z² = (w₀² − u_R)(u_R w₀² − u_R² + k),  Z = w₁(w₀² − u_R),**
+
+of genus 1 off the Γ-family (k ≠ 0 always, so the four roots are distinct) and genus 0 on it. J(W_T) ~ E_T × F_Y² × F_Z² × P,
+where P (dimension 4, dimension 0 on the Γ-family) is the Prym of the w₀w₁-cover of E_T; W_T(Q) is finite for every T
+(Faltings).
+
+### 5.2 The eight points of G_T (`PROOF_DRAFT` [H1])
+
+k is a square on the whole family [H1]: √k = 4μw²(μ²−1)(μ²+1)²/((1+μ²−2μw)(1+μ²+2μw)(1+μ²−w+wμ²)(1+μ²+w−wμ²)).
+The fixed points u± = u_R ± √k of ρ are the u-values of the order-8 points R″ (2R̄″ = R̄ in E′ ⟺ 2R″ = ±R), and they
+are squares because f(R″) is an adjacent-pair value (§4.2). So G_T has the 8 rational points (±√u±, ±√u±·(u± − u_R))
+(distinct since k ≠ 0 and u± ≠ 0 off Γ). All 24 triples confirm k = □ and u± = □.
+
+### 5.3 Theorem (septuple exclusion) (`PROOF_DRAFT`; its hypotheses `VERIFIED_FINITE_RESULT` per triple)
+
+**Theorem.** Let T be an order-4 triple not in the Γ-family, with rank Jac(G_T)(Q) = 0 and #Jac(G_T)(Q)_tors = 8.
+Then there is no P ∈ S + 2E_T(Q) for which T ∪ {x(P), x(P+R), x(P+2R), x(P+3R)} is a rational Diophantine septuple
+(not even with zero squares on the diagonals).
+
+*Proof.* A septuple gives a point of G_T(Q). G_T has a rational point, so G_T(Q) is in bijection with Jac(G_T)(Q), which
+has 8 elements; hence G_T(Q) is the set of the 8 points of §5.2 and u₀ ∈ {u₊, u₋}. The fibre of the degree-4 map
+E_T → P¹_u over u± consists of order-8 points, whose cycles repeat an element (§1.5). ∎
+
+Assumptions: PARI's 2-descent upper bound 0 for Jac(G_T) (computed on a Weierstrass model obtained from G_T by Connell's
+map with base point one of the 8 points, re-verified symbolically [Q1]) and `elltors`. It does **not** assume anything
+about E_T: it holds for C8 n = 4 although no generator of its E_T (rank 1) is known. Hypotheses hold for **11 triples**:
+#2 (C8 n=2), #3 (= T2), #4 (= T4), #7, #8, #13, #17, #18, #19, #21 (C8 n=4), #23. In every case the images of the torsion points of the
+Weierstrass model add no point to the 8 known ones (`torsion_images` = 8).
+
+**BUILD triples** (`screen_build.py`, reading `results/P02/order4/triples.jsonl` at about 18:05 UTC: 27 distinct triples,
+20 of them in §4.1). The 7 others (all accepted by both verifiers, `triples_certs_build.jsonl`) were screened the same way
+(`xt_ranks_build.jsonl`): Jac(G_T) has certified rank 0 and torsion Z/2×Z/4 for 2 of them, which are therefore excluded:
+{−19614413/16703280, −828245/206739, 23808/502645} and {−145325524039/34564428360, −988427880/415176769,
+−52445891729/41316915960} (labelled, A first). For one, Jac(G_T) has rank 2 (the box |kᵢ| ≤ 5 gives rational x only at
+the 8 torsion points); the other 4 are undetermined ([0,2], or [1,1] without a point). On all 7 the natural points have
+infinite order and u± are squares, as in §4.2 and §5.2.
+
+### 5.4 Positive-rank G_T (`VERIFIED_FINITE_RESULT` for the box)
+
+For the 8 triples with Jac(G_T) of rank 1 and a generator (#5 = T3, #6, #9, #10, #11, #12, #14, #24), the points kG + t,
+|k| ≤ 15, t torsion, were mapped to u₀ and tested: x is rational (Δ(u₀) = □) only for the 8 torsion points. No septuple.
+Undetermined: #15, #16 (C8 n=3, rank [1,1] without a point), #22 (C8 n=5).
+
+### 5.5 Families
+
+* **Γ-family**: G_T has genus 0, so the u-line gives no obstruction, and the zero set of f is one R-orbit: if
+  x = a root of N (always rational on Γ [E1c], x(P₁)x(P₂) = −1) were a coset point, its cycle would have **both diagonals
+  equal to −1** (u₀ = u₁ = 0), a 7-set with 19 nonzero squares and two ZERO_SQUARE pairs. For the three smallest
+  members the roots are not coset points (checked), and such a coincidence needs three more squares on the rank-1
+  curve Γ (expected finitely many). The septuple curve W_T has genus 5 there, with the genus-1 quotient
+  {u₀ = □, ρ(u₀) = □, Δ(u₀) = □} ~ F_Z (rank ≥ 1).
+* **Regular C8 triples** (for comparison): n = 2 (E_T rank 0) and n = 4 (rank 1, no generator) are excluded by Theorem 5.3;
+  n = 3 and n = 5 are undetermined.
+* **Over all order-4 triples** the 19/21 objects form a 3-fold (a point of 𝒟 and a point of E_T), but 𝒟(Q) is thin
+  (§2.7), so counting parameters is misleading. Per T, both almost-septuples (genus 3) and septuples (genus 9) are
+  finite. A family with infinitely many septuples would need a curve of genus ≤ 1 inside the surface fibred over a
+  genus ≤ 1 curve of 𝒟 (C8 or Γ) whose fibres are W_T (genus 9, resp. 5), or infinitely many sporadic points. Nothing
+  like it is known; the question is open on both C8 and Γ.
+
+## 6. Literature (item 6)
+
+What we are fairly sure of (MEMORY, as in `research/P02_FROZEN_STATEMENT.md` §3 and STRUCTURE §1.2): the description of
+regular quadruples and quintuples by the point R is standard in Dujella's work; DKMS (IMRN 2017) build infinitely many
+rational sextuples from triples whose curves have torsion Z/2×Z/6 (R of order 3). Titles we recall, whose content we
+cannot state reliably and which may overlap with §2 (torsion of the curves E_T): A. Dujella, "On Mordell–Weil groups of
+elliptic curves induced by Diophantine triples" (Glas. Mat., 2007?), and A. Dujella, J. C. Peral, "Elliptic curves
+induced by Diophantine triples" (RACSAM, 2019?). **UNKNOWN**: whether the criterion 1/(1+AB) + 1/(1+AC) = 1/(1+BC), the Γ-family T(X₁, X₂),
+the 4-cycle 19/21 sets, the curves X_T and G_T, or Theorem 5.3 appear in the literature. A web prior-art check is
+required before any novelty claim.
+
+## 7. Open items and recommendation
+
+* Almost-septuples: X_T is genus 3 with rank J ≥ 3, so only searches are available (§4.3, and the BUILD agent's coset
+  enumeration). A complete determination per T needs elliptic Chabauty or a Mordell–Weil sieve (§4.4).
+* Septuples: Theorem 5.3 excludes 11 of the 24 triples of §4.1 and 2 of the 7 further BUILD triples. Next cheap steps: (i) Jac(G_T) for more order-4 triples (the
+  D search at larger p): every new rank-0 case is excluded at once; (ii) deeper G_T searches (|k| ≫ 15) on rank-1 cases,
+  where the Δ(u₀) = □ filter is very strong.
+* The Γ-family deserves a dedicated look (G_T of genus 0; both diagonals vanish together; a² + 1 = □).
+* Is 𝒟(Q) contained in C8 ∪ Γ ∪ finite? The 18 sporadic triples say either there are more genus ≤ 1 curves or many
+  sporadic points (though only 2 of the 18 have 60 < p ≤ 100).
+* Recommendation: **continue** only the cheap parts (Jac(G_T) screening of new order-4 triples; the BUILD search);
+  **stop** pursuing the rank-0 F_Y/F_Z route, which cannot work (§4.2).
+
+## 8. Reproduction
+
+All scripts are in `results/P02/order4_theory/` and run from the repository root with `nice -n 5`; they use sympy 1.14
+and PARI 2.15.4 through cypari2 (one process each).
+
+```
+python3 results/P02/order4_theory/symbolic_proofs.py   # 59 identities -> symbolic_proofs.json/.out (~20 s)
+python3 results/P02/order4_theory/frobenius_check.py   # section 3.4 -> frobenius_check.json (~2 min)
+python3 results/P02/order4_theory/frobenius_D.py       # section 2.4 -> frobenius_D.json (~1 min)
+python3 results/P02/order4_theory/d_search.py 100 30000  # section 2.7 -> d_search.jsonl (resumable, ~2 min)
+python3 results/P02/order4_theory/xt_ranks.py --no-coset-curves   # sections 4.1, 5 -> xt_ranks.jsonl (~40 s)
+python3 results/P02/order4_theory/coset_curves.py 8    # section 4.2 -> coset_curves.jsonl (~5 min)
+python3 results/P02/order4_theory/xt_search.py 50000   # section 4.3 -> xt_search.jsonl (~4 min)
+python3 results/P02/order4_theory/cycle_check.py 2     # section 1.7 -> cycle_check.json (~1 min)
+python3 results/P02/order4_theory/screen_build.py      # section 5.3, BUILD triples -> xt_ranks_build.jsonl (~15 s)
+python3 verifiers/p02_verify.py --stream --size 3 --strict results/P02/order4_theory/triples_certs.jsonl
+python3 verifiers/p02_verify.py --stream --size 7 --strict results/P02/order4_theory/cycles_certs.jsonl   # REJECT expected
+```
+
+`o4lib.py` holds the exact helpers (group law on E_abc, the μ-parametrisation, the Γ-family, u-line data, the PARI
+models of E_T, F_Y, F_Z, E′, F1, F2, G_T, and Connell's quartic-to-Weierstrass map). The verifier outputs are in
+`triples_verify_{py,c}.out`, `triples_build_verify_{py,c}.out` and `cycles_verify_{py,c}.out`.
