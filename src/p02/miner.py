@@ -103,7 +103,7 @@ SEARCH_DEFAULTS = {
     "saturation_bound": 1000, "rand_seed": 1, "max_effort": 3, "isogeny_search": True,
     "check_triple": "sample", "max_points": 2_000_000, "known_seeds": True,
     "graph_min_x": 3, "triple_rule": "effort0-first", "growth": 2.0, "max_level": 3,
-    "expand_q4": True,
+    "expand_q4": True, "seed_poll_units": 200,
 }
 TRIPLE_RULES = ("effort0-first", "engine")
 
@@ -148,12 +148,19 @@ class EngineOutcome:
 class Engine:
     """extend.extend() with cached effort-0 ellrank data and TripleMW objects per curve.
 
-    Triple choice = extend.CHOICE_RULE: triples ranked by (effort-0 ellrank upper bound R,
-    'effort 0 found R points' first, indices); the first whose TripleMW certifies the rank
-    is used.  Pass 0 builds TripleMW with extra_x = () (cacheable, history-free); if no
-    candidate certifies, pass 1 retries the candidates with the tuple's other elements as
-    extra coset points; if still none certifies, the first candidate is used and the
-    outcome is uncertified (no coverage claim).
+    The triples of the tuple are ranked from their effort-0 ellrank data (lower bound, upper
+    bound R, number of points found):
+      * triple_rule "effort0-first" (the default): by ('effort 0 found R points' first, R,
+        indices).  Pass 0 builds TripleMW with extra_x = () (cacheable across units); if no
+        candidate certifies, pass 1 retries the candidates with the tuple's other elements
+        as extra coset points.
+      * triple_rule "engine": exactly extend.choose_triple_mw (extend.CHOICE_RULE): by (R,
+        'found R points' first, indices), every TripleMW built with the tuple's other
+        elements as extra coset points (one pass, recorded as choice_pass 1).
+    The first candidate whose TripleMW certifies the rank is used; if none does, the first
+    candidate is used and the outcome is uncertified (no coverage claim).  TripleMW objects
+    are cached per (canonical triple, extra points), so a cached object depends only on its
+    key, never on the unit that built it.
     """
 
     def __init__(self, saturation_bound: int = 1000, rand_seed: int = 1, max_effort: int = 3,
@@ -282,7 +289,9 @@ class Engine:
         cands.sort(key=lambda c: c[0])
         tried: List[list] = []
         chosen = first = None
-        for pass_ in (0, 1):
+        # "engine" = choose_triple_mw, which always passes the other elements as extra_x
+        passes = (1,) if self.triple_rule == "engine" else (0, 1)
+        for pass_ in passes:
             for _, idx, rk0 in cands:
                 T = [xs[i] for i in idx]
                 s = C.canonical_sign(T)
@@ -388,7 +397,26 @@ CREATE TABLE IF NOT EXISTS ext4(qkey TEXT NOT NULL, x TEXT NOT NULL, PRIMARY KEY
 CREATE TABLE IF NOT EXISTS almost(key TEXT PRIMARY KEY, source TEXT NOT NULL) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS flagged(key TEXT PRIMARY KEY, accepted INTEGER NOT NULL, file TEXT);
 CREATE TABLE IF NOT EXISTS outbox(id INTEGER PRIMARY KEY, uid TEXT UNIQUE NOT NULL, line TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS polls(id INTEGER PRIMARY KEY, units_done INTEGER NOT NULL, why TEXT NOT NULL,
+    ranges TEXT NOT NULL, utc TEXT NOT NULL);
 """
+_TABLES = ("meta", "units", "sextuples", "ext5", "ext4", "almost", "flagged", "outbox", "polls")
+
+
+def read_meta(db_path: Path, key: str):
+    """One meta value of a search database, read-only (no schema change, no write lock);
+    None if the database, the table or the key is missing."""
+    try:
+        db = sqlite3.connect("file:%s?mode=ro" % Path(db_path), uri=True)
+    except sqlite3.Error:
+        return None
+    try:
+        row = db.execute("SELECT v FROM meta WHERE k=?", (key,)).fetchone()
+        return None if row is None else json.loads(row[0])
+    except sqlite3.Error:
+        return None
+    finally:
+        db.close()
 
 
 class State:
@@ -417,6 +445,12 @@ class State:
     def close(self) -> None:
         self.rollback()
         self.db.close()
+
+    def reset(self) -> None:
+        """Delete every row (in the open transaction): used to redo an initialisation that
+        an earlier process did not finish."""
+        for t in _TABLES:
+            self.db.execute("DELETE FROM %s" % t)
 
     # meta
     def get(self, k: str, default=None):
@@ -492,6 +526,12 @@ class State:
     def outbox_clear(self) -> None:
         self.db.execute("DELETE FROM outbox")
 
+    # seed polls
+    def add_poll(self, units_done: int, why: str, ranges: List[list]) -> int:
+        cur = self.db.execute("INSERT INTO polls(units_done, why, ranges, utc) VALUES(?, ?, ?, ?)",
+                              (units_done, why, json.dumps(ranges), C.utc_now()))
+        return int(cur.lastrowid)
+
     # reporting
     def count(self, sql: str, args=()) -> int:
         return int(self.db.execute(sql, args).fetchone()[0])
@@ -516,15 +556,21 @@ class Miner:
     """The resumable best-first search (module docstring).
 
     ``engine`` needs a method extensions(base, radius) -> EngineOutcome (Engine, or
-    MockEngine in tests).  All decisions depend only on the state and the engine's
-    outcomes, never on timing, so an interrupted and resumed search repeats an
-    uninterrupted one exactly (tests/p02/test_miner.py).
+    MockEngine in tests).  All decisions depend only on the state, the engine's outcomes
+    and the seed-file bytes read at the (deterministic, committed) seed polls, never on
+    timing (except the unit timeout), so a resumed search repeats exactly what the
+    interrupted one did (tests/p02/test_miner.py).
+
+    A new search commits its parameters with init_complete = false before it reads any
+    seed, and sets init_complete = true in the "init" checkpoint.  A search whose
+    initialisation did not finish (the process was killed, or seeding raised) is
+    initialised again by the next start, with or without --resume.
     """
 
     def __init__(self, root=C.DEFAULT_ROOT, search_id: str = "main", engine=None, resume: bool = False,
                  config: Optional[dict] = None, seeds: Sequence[str] = (), log: Callable = print,
                  checkpoint_seconds: float = 60.0, checkpoint_units: int = 0, stats_seconds: float = 60.0,
-                 seed_poll_seconds: float = 60.0, unit_timeout: Optional[float] = 900.0,
+                 unit_timeout: Optional[float] = 900.0,
                  verify_c: bool = True, ledger_path=None, corpus: Optional[C.Corpus] = None):
         self.root = Path(root)
         self.search_id = search_id
@@ -534,9 +580,6 @@ class Miner:
         self.ledger_path = Path(ledger_path) if ledger_path else self.root / "ledger.jsonl"
         self.curves_path = self.root / "miner_state" / "curves.jsonl"
         exists = self.db_path.exists()
-        if exists and not resume:
-            raise FileExistsError("search %r already exists at %s: use --resume (or another --search-id)"
-                                  % (search_id, self.db_path))
         if resume and not exists:
             raise FileNotFoundError("no search %r to resume at %s" % (search_id, self.db_path))
         # one process per search: an exclusive lock, released when the process dies
@@ -549,10 +592,48 @@ class Miner:
             self._lock_fh.close()
             raise SearchBusy("search %r is being run by another process (lock %s)"
                              % (search_id, self.dir / "lock")) from None
+        self.checkpoint_seconds = checkpoint_seconds
+        self.checkpoint_units = checkpoint_units
+        self.stats_seconds = stats_seconds
+        self.unit_timeout = unit_timeout
+        self.state: Optional[State] = None
+        try:
+            self._open(exists, resume, config, engine, seeds, verify_c, corpus)
+        except BaseException:
+            # nothing half-done stays open: the next start sees the committed state only
+            if self.state is not None:
+                self.state.close()
+            self._lock_fh.close()
+            raise
+
+    def _open(self, exists: bool, resume: bool, config: Optional[dict], engine, seeds, verify_c: bool,
+              corpus) -> None:
+        search_id = self.search_id
         self.state = State(self.db_path)
+        stored = self.state.get("config") if exists else None
+        unfinished = exists and (stored is None or self.state.get("init_complete", True) is False)
+        if exists and not unfinished and not resume:
+            raise FileExistsError("search %r already exists at %s: use --resume (or another --search-id)"
+                                  % (search_id, self.db_path))
+        if unfinished:
+            # an earlier process died (or failed) before its "init" checkpoint: nothing but
+            # the parameters was committed, so the initialisation is simply done again
+            use_stored = resume and stored is not None
+            self.log("[miner] search %r: the initialisation of an earlier process did not finish; "
+                     "initialising again with the %s parameters"
+                     % (search_id, "stored" if use_stored else "given"))
+            self.state.reset()
+            if use_stored:
+                config = stored
+            resume = False
+        added: List[str] = []
         if resume:
-            stored = self.state.get("config")
-            self.config = dict(stored)
+            self.config = dict(SEARCH_DEFAULTS)
+            self.config.update(stored)
+            added = sorted(k for k in SEARCH_DEFAULTS if k not in stored)
+            if added:
+                self.log("[miner] resume: parameters introduced after this search was created get their "
+                         "defaults: %s" % {k: self.config[k] for k in added})
             if config:
                 diff = {k: (stored.get(k), v) for k, v in config.items() if k in stored and stored.get(k) != v}
                 if diff:
@@ -562,6 +643,7 @@ class Miner:
                          for t in (Q5, Q4)}
             self.seed_offsets = dict(self.state.get("seed_offsets", {}))
             self.seq = int(self.state.get("seq", 0))
+            self._last_poll_units = int(self.state.get("last_poll_units", 0))
         else:
             self.config = dict(SEARCH_DEFAULTS)
             if config:
@@ -570,38 +652,44 @@ class Miner:
             self.hist = {Q5: Counter(), Q4: Counter()}
             self.seed_offsets = {}
             self.seq = 0
+            self._last_poll_units = 0
         self.engine = engine if engine is not None else engine_from_config(self.config)
         self.engine.load_rank0(self.root / "miner_state" / "rank0_cache.jsonl")
         self.run_id = C.new_run_id("miner")
         self.corpus = corpus if corpus is not None else C.Corpus(
             self.root, run_id=self.run_id, verify_c=verify_c,
             run_info={"tool": "miner", "search_id": search_id, "config": self.config,
-                      "engine": self.engine.params()})
+                      "engine": self.engine.params(), "pari": getattr(self.engine, "pari_version", None),
+                      "resume": resume})
         self.seeds = list(seeds)
-        self.checkpoint_seconds = checkpoint_seconds
-        self.checkpoint_units = checkpoint_units
-        self.stats_seconds = stats_seconds
-        self.seed_poll_seconds = seed_poll_seconds
-        self.unit_timeout = unit_timeout
         self.stop_reason: Optional[str] = None
         self.accepted_candidates: List[dict] = []
         self._signal: Optional[int] = None
+        self._chained_sigint = None
+        self._alarm_armed = False
         self._work: deque = deque()
         self._ctx: dict = {}
         self._t_start = time.time()
         self._interval = {"t": time.time(), "units": Counter(), "sext": 0, "almost": 0}
         self.timing: Counter = Counter()
         if resume:
+            if added:
+                self.state.put("config", self.config)    # committed at the next checkpoint
             if self.state.outbox_rows():
                 self._flush_outbox()
-            self.log("[miner] resumed search %r: %d units done, %d queued, %d sextuples"
+            n = self._replay_poll()
+            self.log("[miner] resumed search %r: %d units done, %d queued, %d sextuples%s"
                      % (search_id, self.counters["units_done"], self.counters["queued"],
-                        self.counters["sextuples_new"]))
+                        self.counters["sextuples_new"],
+                        "; replayed the committed seed poll (%d seed lines)" % n if n else ""))
         else:
             self.state.put("config", self.config)
             self.state.put("created_utc", C.utc_now())
             self.state.put("search_id", search_id)
+            self.state.put("init_complete", False)
+            self.state.commit()                  # the search exists from here on (F1 of the review)
             self._init_seeds()
+            self.state.put("init_complete", True)
             self.checkpoint("init")
 
     # ------------------------------------------------------------------ seeds
@@ -623,7 +711,10 @@ class Miner:
                 elif len(o.elements) == 4:
                     self._enqueue(Q4, o.elements, None, 0)
             self._drain()
-        self.poll_seeds()
+        # the first seed poll; the "init" checkpoint commits it with everything else
+        ranges = self._seed_ranges()
+        self._record_poll("init", ranges)
+        self._ingest_ranges(ranges)
 
     def _seed_files(self) -> List[str]:
         out = []
@@ -637,13 +728,18 @@ class Miner:
                 out.append(spec)
         return list(dict.fromkeys(out))
 
-    def poll_seeds(self) -> int:
-        """Read the complete lines appended to the seed files since the last poll."""
-        n = 0
+    @staticmethod
+    def _seed_rel(path: str) -> str:
+        return os.path.relpath(os.path.abspath(path), str(C.REPO))
+
+    def _seed_ranges(self) -> List[list]:
+        """[[file (relative to the repository), end], ...]: for every seed file, the end offset
+        of its complete lines now (in the order of --seeds)."""
+        out = []
         for path in self._seed_files():
             if not os.path.isfile(path):
                 continue
-            rel = os.path.relpath(os.path.abspath(path), str(C.REPO))
+            rel = self._seed_rel(path)
             off = int(self.seed_offsets.get(rel, 0))
             size = os.path.getsize(path)
             if size < off:
@@ -651,8 +747,30 @@ class Miner:
                 continue
             with open(path, "rb") as fh:
                 fh.seek(off)
-                data = fh.read()
+                data = fh.read(size - off)
+            out.append([rel, off + data.rfind(b"\n") + 1])
+        return out
+
+    def _ingest_ranges(self, ranges: Sequence[Sequence]) -> int:
+        """Read each seed file from its stored offset up to the given end (complete lines)."""
+        n = 0
+        for rel, end in ranges:
+            off = int(self.seed_offsets.get(rel, 0))
+            end = int(end)
+            if end <= off:
+                continue
+            path = os.path.join(str(C.REPO), rel)
+            try:
+                with open(path, "rb") as fh:
+                    fh.seek(off)
+                    data = fh.read(end - off)
+            except OSError as ex:
+                self.log("[miner] seed file %s cannot be read (%s): skipped" % (rel, ex))
+                continue
             cut = data.rfind(b"\n") + 1
+            if off + cut != end:
+                self.log("[miner] seed file %s changed below the recorded end %d: read up to %d"
+                         % (rel, end, off + cut))
             pos = off
             for line in data[:cut].split(b"\n")[:-1]:
                 here = pos
@@ -664,6 +782,37 @@ class Miner:
         if n:
             self._drain()
         return n
+
+    def poll_seeds(self) -> int:
+        """Read the complete lines appended to the seed files since the last poll (no
+        checkpoint; the search itself polls through _seed_poll_point)."""
+        return self._ingest_ranges(self._seed_ranges())
+
+    def _record_poll(self, why: str, ranges: List[list]) -> None:
+        self._last_poll_units = self.counters["units_done"]
+        self.counters["seed_polls"] += 1
+        self.state.put("poll_ranges", ranges)
+        self.state.put("last_poll_units", self._last_poll_units)
+        self.state.add_poll(self._last_poll_units, why, ranges)
+
+    def _seed_poll_point(self, why: str) -> int:
+        """A seed poll at a deterministic point of the search (every seed_poll_units units,
+        and when the queue is empty).  Checkpoint (all work so far is durable), then COMMIT
+        the byte ranges to be read, then read them.  After a crash, _replay_poll reads
+        exactly the committed ranges again, however much the files have grown since, so no
+        unit index ever describes two different units."""
+        self.checkpoint("seed poll (%s)" % why)
+        ranges = self._seed_ranges()
+        self._record_poll(why, ranges)
+        self.state.commit()
+        return self._ingest_ranges(ranges)
+
+    def _replay_poll(self) -> int:
+        """On resume: read the ranges of the last committed poll that were not read yet."""
+        ranges = self.state.get("poll_ranges") or []
+        if any(int(end) > int(self.seed_offsets.get(rel, 0)) for rel, end in ranges):
+            return self._ingest_ranges(ranges)
+        return 0
 
     def _ingest_seed_line(self, line: bytes, rel: str, offset: int) -> int:
         try:
@@ -843,6 +992,7 @@ class Miner:
             if limit is None or left < limit:
                 limit, by_deadline = max(left, 1e-3), True
         try:
+            self._alarm_armed = True
             alarm(float(limit))
             return self.engine.extensions(base, radius)
         except KeyboardInterrupt as ex:  # cysignals.AlarmInterrupt derives from KeyboardInterrupt
@@ -851,6 +1001,7 @@ class Miner:
             raise
         finally:
             cancel_alarm()
+            self._alarm_armed = False
 
     def process_unit(self, row, deadline: Optional[float] = None) -> dict:
         key, type_, prio, seq, depth, parent, level = row
@@ -896,6 +1047,7 @@ class Miner:
                 "run_id": self.run_id, "unit_index": uidx, "type": type_, "key": key, "level": level,
                 "priority": prio, "seq": seq, "depth": depth, "parent": parent,
                 "outcome": STATUS_NAMES[status] if err is None else "%s: %s" % (STATUS_NAMES[status], err),
+                "seed_polls": self.counters["seed_polls"],
                 "requeued_at_level": level + 1 if requeue else None,
                 "seconds": round(secs, 4), "utc": C.utc_now()}
         if outcome is not None:
@@ -1046,6 +1198,8 @@ class Miner:
                 "queue": self.counters["queued"], "timing_this_process": dict(self.timing),
                 "engine_cache": dict(eng), "stop_reason": self.stop_reason,
                 "accepted_candidates": [r.get("key") for r in self.accepted_candidates],
+                "seed_polls": {"count": self.counters["seed_polls"], "last_at_units": self._last_poll_units,
+                               "last_ranges": self.state.get("poll_ranges")},
                 "state_db": str(self.db_path), "ledger": str(self.ledger_path)}
 
     # ------------------------------------------------------------------ stats
@@ -1094,20 +1248,46 @@ class Miner:
         return d
 
     # ------------------------------------------------------------------ main loop
-    def _on_signal(self, signum, frame) -> None:  # pragma: no cover - exercised via subprocess
+    def _on_signal(self, signum, frame) -> None:
+        """SIGTERM / SIGINT handler of run(): the search stops after the current unit.
+
+        cysignals delivers an alarm that fires outside PARI (the unit timeout or the budget,
+        armed in _run_engine, running out in the pure-Python part of the engine) as a
+        simulated SIGINT (PyErr_SetInterrupt), i.e. by calling the Python SIGINT handler.
+        So the handler that run() replaced (cysignals' python_check_interrupt) is called
+        first: it raises the pending AlarmInterrupt if there is one, which is re-raised
+        into the unit (-> timeout / budget) instead of being taken for Ctrl-C.  A real SIGINT
+        leaves no cysignals interrupt pending, so the chained handler returns (or raises a
+        plain KeyboardInterrupt) and the signal is recorded."""
+        chained = self._chained_sigint
+        if signum == signal.SIGINT and callable(chained):
+            try:
+                chained(signum, frame)
+            except KeyboardInterrupt as ex:
+                if type(ex).__name__ == "AlarmInterrupt":
+                    if self._alarm_armed:
+                        raise
+                    return   # a stale alarm: its unit had finished already
         self._signal = signum
+
+    def _poll_due(self) -> bool:
+        every = int(self.config.get("seed_poll_units") or 0)
+        return bool(self.seeds) and every > 0 and self.counters["units_done"] - self._last_poll_units >= every
 
     def run(self, budget_seconds: Optional[float] = None, max_units: Optional[int] = None,
             max_total_units: Optional[int] = None, install_signals: bool = True) -> int:
-        """Process units until a bound is hit; returns 2 if a septuple candidate was accepted."""
+        """Process units until a bound is hit; returns 2 if a septuple candidate was accepted.
+
+        Seed files are polled at deterministic points only: every seed_poll_units units
+        done (a search parameter) and when the queue is empty (_seed_poll_point)."""
         old = {}
         if install_signals:
             for sig in (signal.SIGTERM, signal.SIGINT):
                 old[sig] = signal.signal(sig, self._on_signal)
+            self._chained_sigint = old[signal.SIGINT]
         crash_after = int(os.environ.get("P02_MINER_CRASH_AFTER_UNITS", "0") or 0)
         t_start = time.time()
         last_ckpt = last_stats = time.time()
-        last_poll = 0.0          # poll the seed files at once (seeds written while the miner was down)
         since_ckpt = 0
         n = 0
         reason = "?"
@@ -1128,10 +1308,10 @@ class Miner:
                 if max_total_units is not None and self.counters["units_done"] >= max_total_units:
                     reason = "max_total_units"
                     break
+                if self._poll_due():
+                    self._seed_poll_point("every %d units" % int(self.config["seed_poll_units"]))
+                    last_ckpt, since_ckpt = time.time(), 0
                 now = time.time()
-                if self.seeds and now - last_poll >= self.seed_poll_seconds:
-                    self.poll_seeds()
-                    last_poll = now
                 if now - last_ckpt >= self.checkpoint_seconds or \
                         (self.checkpoint_units and since_ckpt >= self.checkpoint_units):
                     self.checkpoint("periodic")
@@ -1140,6 +1320,10 @@ class Miner:
                     self.log_stats()
                     last_stats = now
                 row = self.state.next_unit()
+                if row is None and self.seeds:
+                    self._seed_poll_point("queue empty")
+                    last_ckpt, since_ckpt = time.time(), 0
+                    row = self.state.next_unit()
                 if row is None:
                     reason = "queue_empty"
                     break
@@ -1160,6 +1344,7 @@ class Miner:
         finally:
             for sig, h in old.items():
                 signal.signal(sig, h)
+            self._chained_sigint = None
         self.checkpoint("stop: " + reason)
         self.log_stats(final=True)
         self.log("[miner] stopped (%s) after %d units in this process; %d done in total, %d queued"
@@ -1216,6 +1401,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     g.add_argument("--max-level", type=int, help="deepening levels after level 0 (default 3; 0: none)")
     g.add_argument("--no-expand-q4", action="store_true", help="do not enqueue the quintuples Q4 + x "
                    "found by quadruple units as Q5 units")
+    g.add_argument("--seed-poll-units", type=int, help="poll the seed files every N units done, and when "
+                   "the queue is empty (default 200; 0: only when the queue is empty)")
     r = ap.add_argument_group("run bounds and bookkeeping")
     r.add_argument("--budget-seconds", type=float, help="stop after this wall time")
     r.add_argument("--max-units", type=int, help="stop after this many units in this process")
@@ -1223,12 +1410,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     r.add_argument("--checkpoint-seconds", type=float, default=60.0)
     r.add_argument("--checkpoint-units", type=int, default=0, help="also checkpoint every N units (0: off)")
     r.add_argument("--stats-seconds", type=float, default=60.0)
-    r.add_argument("--seed-poll-seconds", type=float, default=60.0)
     r.add_argument("--unit-timeout", type=float, default=900.0, help="seconds per unit (0: none)")
     r.add_argument("--mw-cache", type=int, default=1500, help="TripleMW objects kept (LRU)")
     r.add_argument("--nice", type=int, default=0, help="add this to the process niceness")
-    r.add_argument("--no-verify-c", action="store_true", help="skip verifier B (testing only; "
-                   "records are then not stored as verified)")
+    r.add_argument("--no-verify-c", action="store_true", help="skip verifier B (testing only): records "
+                   "go to <root>/corpus_unverified/, never to the verified stores")
     try:
         args = ap.parse_args(argv)
     except SystemExit as ex:
@@ -1245,27 +1431,25 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
               "isogeny_search": False if args.no_isogeny else None, "check_triple": args.check_triple,
               "max_points": args.max_points, "known_seeds": False if args.no_known_seeds else None,
               "graph_min_x": args.graph_min_x, "triple_rule": args.triple_rule, "growth": args.growth,
-              "max_level": args.max_level, "expand_q4": False if args.no_expand_q4 else None}
+              "max_level": args.max_level, "expand_q4": False if args.no_expand_q4 else None,
+              "seed_poll_units": args.seed_poll_units}
     config = {k: v for k, v in config.items() if v is not None}
 
     def log(msg: str) -> None:
         print(msg, flush=True)
 
     try:
+        # the engine gets the parameters the Miner will use: the stored ones on --resume (a
+        # read-only look: no write lock on a search another process may be running), the
+        # given ones for a new search or for redoing an unfinished initialisation
         eng_cfg = dict(SEARCH_DEFAULTS)
-        if args.resume:
-            st = State(root / "miner_state" / args.search_id / "state.sqlite") \
-                if (root / "miner_state" / args.search_id / "state.sqlite").exists() else None
-            if st is not None:
-                eng_cfg.update(st.get("config", {}))
-                st.close()
-        else:
-            eng_cfg.update(config)
+        stored = read_meta(root / "miner_state" / args.search_id / "state.sqlite", "config") \
+            if args.resume else None
+        eng_cfg.update(stored if isinstance(stored, dict) else config)
         engine = engine_from_config(eng_cfg, mw_cache_size=args.mw_cache)
         miner = Miner(root, args.search_id, engine=engine, resume=args.resume, config=config,
                       seeds=args.seeds, log=log, checkpoint_seconds=args.checkpoint_seconds,
                       checkpoint_units=args.checkpoint_units, stats_seconds=args.stats_seconds,
-                      seed_poll_seconds=args.seed_poll_seconds,
                       unit_timeout=args.unit_timeout or None, verify_c=not args.no_verify_c)
     except (FileExistsError, FileNotFoundError, SearchBusy) as ex:
         print("error: %s" % ex, file=sys.stderr)

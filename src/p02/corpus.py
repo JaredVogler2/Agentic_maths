@@ -34,6 +34,11 @@ so the key index deduplicates across processes):
     quadruple_graphs.jsonl   type "quadruple_graph"  (quadruple, extension set, compatibility edges)
     anomalies.jsonl          records that failed verification (never expected: each is a bug report)
 
+Only records verified by both verifiers go to ``<root>/corpus/``.  A Corpus made with
+verify_c=False (testing only) writes to ``<root>/corpus_unverified/`` instead, and a record in
+the verified stores without an ok verification is not taken as present (it is verified
+and stored again); ``--summary`` counts such records as "unverified".
+
 Septuple candidates go to ``<root>/candidates/``: ``candidates.jsonl`` (one line each) and,
 per candidate, ``SEPTUPLE_CANDIDATE_<id>.json`` (the full output of both verifiers, under the
 default options and under --strict) with the certificate ``SEPTUPLE_CANDIDATE_<id>.cert.json``.
@@ -69,7 +74,10 @@ Provenance (field "provenance" of every record): source ("miner:Q5", "miner:Q4",
 "known.py", "seedfile", "clique", ...), parent object (type and key), search_id, run_id,
 unit_index, git commit, command line, and for engine-derived objects the triple used,
 its rank bounds, certified flag and radius (requested and certified).  run_id refers to
-a line of ``<root>/runs.jsonl`` with the full code hashes and library versions.
+a line of ``<root>/runs.jsonl`` with the code hashes, the code files modified since the
+commit, library versions (the miner adds PARI's own version), and "code_archive": each
+modified code file is copied to ``<root>/code_archive/<sha16>/<path>`` (once per content
+hash), so the code of every run stays recoverable.
 
 Ledger (``<root>/ledger.jsonl``): one line per miner work unit; see miner.py.
 
@@ -116,6 +124,8 @@ STORE_FILES = {
     "quadruple_graph": "quadruple_graphs.jsonl",
 }
 ANOMALIES_FILE = "anomalies.jsonl"
+CORPUS_DIR = "corpus"                  # the verified stores
+UNVERIFIED_DIR = "corpus_unverified"   # records written with verifier B skipped (testing only)
 CANDIDATES_FILE = "candidates.jsonl"
 ACCEPTS = ("ACCEPT", "ACCEPT_ZERO_SQUARE")
 
@@ -440,11 +450,52 @@ def utc_now() -> str:
 
 
 def _git(*args) -> Optional[str]:
+    """stdout of a git command in the repository, unmodified (None on failure).  Callers strip
+    what they need: the porcelain status format starts with a significant space."""
     try:
         p = subprocess.run(["git", *args], cwd=str(REPO), capture_output=True, text=True, timeout=30)
-        return p.stdout.strip() if p.returncode == 0 else None
+        return p.stdout if p.returncode == 0 else None
     except Exception:  # pragma: no cover
         return None
+
+
+def porcelain_z_paths(out: str) -> List[str]:
+    """The paths in the output of ``git status --porcelain -z``: NUL-separated entries
+    "XY path" (X, Y status letters or spaces); a rename or copy entry is followed by an
+    entry holding its source path, which is skipped."""
+    paths = []
+    parts = out.split("\0")
+    i = 0
+    while i < len(parts):
+        entry = parts[i]
+        i += 1
+        if len(entry) < 4:
+            continue
+        xy, path = entry[:2], entry[3:]
+        paths.append(path)
+        if "R" in xy or "C" in xy:
+            i += 1
+    return sorted(set(paths))
+
+
+def archive_code(root, files: Sequence[str]) -> Dict[str, str]:
+    """Copy each repository file to <root>/code_archive/<sha16>/<path>, once per content hash
+    (sha16 = the SHA-256 prefix recorded in the runs registry).  Used for code files that
+    differ from the git commit, so that every run's code stays recoverable.  Returns
+    {path: archived path relative to root}; unreadable files are skipped."""
+    out = {}
+    root = Path(root)
+    for f in files:
+        try:
+            data = (REPO / f).read_bytes()
+        except OSError:
+            continue
+        sha = hashlib.sha256(data).hexdigest()[:16]
+        dest = root / "code_archive" / sha / f
+        if not dest.exists():
+            _atomic_write(dest, data)
+        out[f] = str(dest.relative_to(root))
+    return out
 
 
 _BASE: Optional[dict] = None
@@ -456,11 +507,11 @@ def base_provenance() -> dict:
     the runs registry (<root>/runs.jsonl)."""
     global _BASE
     if _BASE is None:
-        status = _git("status", "--porcelain", "--", *CODE_FILES)
+        status = _git("status", "--porcelain", "-z", "--", *CODE_FILES)
+        head = _git("rev-parse", "HEAD")
         _BASE = {
-            "git_commit": _git("rev-parse", "HEAD"),
-            "code_files_modified_since_commit": None if status is None else
-            sorted(line[3:] for line in status.splitlines() if line.strip()),
+            "git_commit": None if head is None else head.strip(),
+            "code_files_modified_since_commit": None if status is None else porcelain_z_paths(status),
             "code_sha256": {f: (_sha256_file(REPO / f) or "")[:16] for f in CODE_FILES},
             "command": shlex.join(sys.argv),
             "cwd": os.getcwd(),
@@ -530,15 +581,28 @@ def read_jsonl(path: Path, start: int = 0) -> Iterator[Tuple[int, dict]]:
                 continue
 
 
-class Store:
-    """One append-only JSONL store with an in-memory key index (refreshed under the lock)."""
+def verified_ok(rec: dict) -> bool:
+    """Did both verifiers give every certificate of the record its expected verdict?"""
+    v = rec.get("verification") if isinstance(rec, dict) else None
+    return isinstance(v, dict) and v.get("ok") is True
 
-    def __init__(self, path: Path):
+
+class Store:
+    """One append-only JSONL store with an in-memory key index (refreshed under the lock).
+
+    With ``verified_only`` (the verified stores) a record counts as present only if its
+    verification is ok: a record without both verdicts (e.g. written by old code with
+    verifier B skipped) is counted in ``unverified`` and does not stop the object from
+    being verified and stored again."""
+
+    def __init__(self, path: Path, verified_only: bool = False):
         self.path = Path(path)
+        self.verified_only = verified_only
         self.keys: set = set()
         self.offset = 0
         self.bad_lines = 0
         self.records = 0
+        self.unverified = 0
         self.refresh()
 
     def refresh(self) -> None:
@@ -556,7 +620,11 @@ class Store:
                 continue
             try:
                 rec = json.loads(line)
-                self.keys.add(rec["key"])
+                key = rec["key"]
+                if self.verified_only and not verified_ok(rec):
+                    self.unverified += 1
+                else:
+                    self.keys.add(key)
                 self.records += 1
             except (ValueError, KeyError, TypeError):
                 self.bad_lines += 1
@@ -692,15 +760,19 @@ class Corpus:
     add_*() verify with verifier A at once and buffer the record; flush() verifies the
     buffered records with verifier B (one --stream call) and appends them (or diverts
     them to anomalies.jsonl).  Deduplication is by canonical key, across processes.
+
+    With verify_c=False (testing only: verifier B is skipped) the records go to separate
+    stores under <root>/corpus_unverified/ and never to the verified stores, so an
+    unverified record can never stand in for a verified one.
     """
 
     def __init__(self, root=DEFAULT_ROOT, run_id: Optional[str] = None, verify_c: bool = True,
                  register_run: bool = True, run_info: Optional[dict] = None):
         self.root = Path(root)
-        self.dir = self.root / "corpus"
+        self.dir = self.root / (CORPUS_DIR if verify_c else UNVERIFIED_DIR)
         self.cand_dir = self.root / "candidates"
         self.dir.mkdir(parents=True, exist_ok=True)
-        self.stores = {t: Store(self.dir / f) for t, f in STORE_FILES.items()}
+        self.stores = {t: Store(self.dir / f, verified_only=verify_c) for t, f in STORE_FILES.items()}
         self.anomalies_path = self.dir / ANOMALIES_FILE
         self.verify_c = verify_c
         self.pending: List[Tuple[str, dict, List[Tuple[list, dict, dict]]]] = []
@@ -712,7 +784,8 @@ class Corpus:
         self.written = {t: 0 for t in STORE_FILES}
         if register_run:
             info = dict(self.base)
-            info.update({"run_id": self.run_id, "registered_utc": utc_now()})
+            info.update({"run_id": self.run_id, "registered_utc": utc_now(),
+                         "stores": str(self.dir.relative_to(self.root)), "verify_c": verify_c})
             if run_info:
                 info.update(run_info)
             try:
@@ -720,6 +793,9 @@ class Corpus:
                 info["cypari2"] = version("cypari2")
             except Exception:  # pragma: no cover - cypari2 absent
                 info["cypari2"] = None
+            # code that differs from the commit is archived, so the run stays reproducible
+            mod = self.base.get("code_files_modified_since_commit")
+            info["code_archive"] = archive_code(self.root, CODE_FILES if mod is None else mod)
             append_lines_locked(self.root / "runs.jsonl", [json.dumps(info, separators=(",", ":")).encode()])
 
     # ------------------------------------------------------------------ helpers
@@ -949,19 +1025,28 @@ class Corpus:
         yield from self.stores[type_]
 
     def summary(self) -> dict:
+        """Counts per store: records, novel, zero-square, unverified (verification not ok:
+        never expected in the verified stores), bad lines; the unverified stores
+        (<root>/corpus_unverified/, --no-verify-c) are counted separately."""
         out = {}
         for t, st in self.stores.items():
             st.refresh()
-            n = novel = zs = 0
+            n = novel = zs = unver = 0
             for rec in st:
                 n += 1
                 novel += bool(rec.get("novel"))
                 zs += bool(rec.get("verification", {}).get("zero_square"))
-            out[t] = {"records": n, "novel": novel, "zero_square": zs, "bad_lines": st.bad_lines}
+                unver += not verified_ok(rec)
+            out[t] = {"records": n, "novel": novel, "zero_square": zs, "unverified": unver,
+                      "bad_lines": st.bad_lines}
         cands = list(read_jsonl(self.cand_dir / CANDIDATES_FILE))
         out["septuple_candidates"] = {"flagged": len(cands),
                                       "accepted_by_both": sum(1 for _, r in cands if r.get("accepted_by_both"))}
         out["anomalies"] = sum(1 for _ in read_jsonl(self.anomalies_path))
+        other = self.root / (UNVERIFIED_DIR if self.verify_c else CORPUS_DIR)
+        if other.is_dir():
+            out["other_stores"] = {"dir": other.name, "records": {
+                t: sum(1 for _ in read_jsonl(other / f)) for t, f in STORE_FILES.items()}}
         return out
 
 
@@ -1030,10 +1115,13 @@ def audit(root=DEFAULT_ROOT) -> dict:
     root = Path(root)
     certs, owners = [], []
     counts = {}
+    unverified = []
     for t, f in STORE_FILES.items():
         n = 0
-        for _, rec in read_jsonl(root / "corpus" / f):
+        for _, rec in read_jsonl(root / CORPUS_DIR / f):
             n += 1
+            if not verified_ok(rec):
+                unverified.append((t, rec.get("key")))
             for elems, exp in _record_certs(rec):
                 certs.append((elems, exp))
                 owners.append((t, rec["key"]))
@@ -1046,7 +1134,8 @@ def audit(root=DEFAULT_ROOT) -> dict:
             bad.append({"owner": own, "elements": [fmt(x) for x in elems], "expect": exp,
                         "A": sa, "B": sb})
     return {"records": counts, "certificates": len(certs), "failures": len(bad),
-            "failed": bad[:20]}
+            "failed": bad[:20], "records_without_ok_verification": len(unverified),
+            "unverified": unverified[:20]}
 
 
 def _record_certs(rec: dict) -> List[Tuple[list, dict]]:
@@ -1081,7 +1170,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         rep = audit(args.root)
         rep["seconds"] = round(time.time() - t, 2)
         print(json.dumps(rep, indent=1))
-        rc = 1 if rep["failures"] else 0
+        rc = 1 if rep["failures"] or rep["records_without_ok_verification"] else 0
     return rc
 
 

@@ -1,0 +1,236 @@
+{
+ "runs": {
+  "dkms": {
+   "generator": "dkms",
+   "params": {
+    "t_max_height": null,
+    "per_hub": 2,
+    "height0": 50.0,
+    "height_max": 300.0,
+    "max_points": 20000,
+    "saturation_bound": 1000,
+    "rand_seed": 1,
+    "max_effort": 3,
+    "isogeny_search": true,
+    "t_list": null
+   },
+   "units": 460,
+   "unit_status": {
+    "degenerate t": 2,
+    "ok": 307,
+    "hub already processed": 151
+   },
+   "records": 201,
+   "distinct_keys": 201,
+   "zero_square": 0,
+   "known_overlap": [
+    "family T(t=3), d=-1878887199945948931385919647196561792/2771184687222262117544135971323743281",
+    "family T(t=3), d=1017311680/2883303411",
+    "family T(t=3/2), d=1680/3481",
+    "family T(t=3/2), d=288918935136/401994662167",
+    "family T(t=4), d=-159590472187248812038657394691226300263719450254558600/122235347352200157920337163706043517797509063002208161",
+    "family T(t=4), d=49690421989800/192604233936679",
+    "family T(t=4/3), d=2214367933972557911986883835/2136176432220383407446064712",
+    "family T(t=4/3), d=2490026/2724627",
+    "family T(t=5/2), d=2818114424423266746885303526912884239868848440392960/6530687012218883774495417685299422144408962484388183",
+    "family T(t=5/2), d=53098525309830/124026153710209"
+   ],
+   "cpu_minutes": 9.853,
+   "sextuples_per_cpu_minute": 20.4,
+   "almost_septuples": 0,
+   "verifier_verdicts": [
+    [
+     "ACCEPT",
+     "ACCEPT"
+    ]
+   ],
+   "max_digits": 264,
+   "distinct_hubs": 125
+  },
+  "dkms_fast": {
+   "generator": "dkms",
+   "params": {
+    "t_max_height": null,
+    "per_hub": 2,
+    "height0": 50.0,
+    "height_max": 300.0,
+    "max_points": 20000,
+    "saturation_bound": 1000,
+    "rand_seed": 1,
+    "max_effort": 1,
+    "isogeny_search": false,
+    "t_list": null
+   },
+   "units": 1009,
+   "unit_status": {
+    "degenerate t": 2,
+    "ok": 677,
+    "hub already processed": 330
+   },
+   "records": 304,
+   "distinct_keys": 304,
+   "zero_square": 0,
+   "known_overlap": [
+    "family T(t=3), d=-1878887199945948931385919647196561792/2771184687222262117544135971323743281",
+    "family T(t=3), d=1017311680/2883303411",
+    "family T(t=3/2), d=1680/3481",
+    "family T(t=3/2), d=288918935136/401994662167",
+    "family T(t=4), d=-159590472187248812038657394691226300263719450254558600/122235347352200157920337163706043517797509063002208161",
+    "family T(t=4), d=49690421989800/192604233936679",
+    "family T(t=4/3), d=2214367933972557911986883835/2136176432220383407446064712",
+    "family T(t=4/3), d=2490026/2724627",
+    "family T(t=5/2), d=2818114424423266746885303526912884239868848440392960/6530687012218883774495417685299422144408962484388183",
+    "family T(t=5/2), d=53098525309830/124026153710209"
+   ],
+   "cpu_minutes": 2.286,
+   "sextuples_per_cpu_minute": 132.954,
+   "almost_septuples": 0,
+   "verifier_verdicts": [
+    [
+     "ACCEPT",
+     "ACCEPT"
+    ]
+   ],
+   "max_digits": 266,
+   "distinct_hubs": 190
+  },
+  "gibbs": {
+   "generator": "gibbs",
+   "params": {
+    "triple_height": 40,
+    "height": 100.0,
+    "skip_regular_triples": false,
+    "quad_mode": "regular",
+    "quad_height": 30.0,
+    "quad_per_triple": 4,
+    "closure": true,
+    "saturation_bound": 1000,
+    "rand_seed": 1,
+    "max_effort": 3,
+    "isogeny_search": true,
+    "max_engine_points": 200000,
+    "triples": null
+   },
+   "units": 530,
+   "unit_status": {
+    "ok": 530
+   },
+   "records": 0,
+   "distinct_keys": 0,
+   "zero_square": 0,
+   "known_overlap": [],
+   "cpu_minutes": 7.598,
+   "sextuples_per_cpu_minute": 0.0,
+   "almost_septuples": 0,
+   "verifier_verdicts": [],
+   "max_digits": 0,
+   "base_quintuples": 529,
+   "certified_quintuples": 529,
+   "f_irregular": 0
+  },
+  "gibbs_coset": {
+   "generator": "gibbs",
+   "params": {
+    "triple_height": 40,
+    "height": 100.0,
+    "skip_regular_triples": false,
+    "quad_mode": "coset",
+    "quad_height": 30.0,
+    "quad_per_triple": 4,
+    "closure": true,
+    "saturation_bound": 1000,
+    "rand_seed": 1,
+    "max_effort": 3,
+    "isogeny_search": true,
+    "max_engine_points": 200000,
+    "triples": null
+   },
+   "units": 46,
+   "unit_status": {
+    "ok": 46
+   },
+   "records": 0,
+   "distinct_keys": 0,
+   "zero_square": 0,
+   "known_overlap": [],
+   "cpu_minutes": 3.4,
+   "sextuples_per_cpu_minute": 0.0,
+   "almost_septuples": 0,
+   "verifier_verdicts": [],
+   "max_digits": 0,
+   "base_quintuples": 101,
+   "certified_quintuples": 101,
+   "f_irregular": 0
+  },
+  "order3": {
+   "generator": "order3",
+   "params": {
+    "u_max_height": null,
+    "s_box": 2,
+    "rank_effort": 1,
+    "max_hubs_per_curve": 4,
+    "include_regular": false,
+    "per_hub": 2,
+    "height0": 50.0,
+    "height_max": 300.0,
+    "max_points": 20000,
+    "saturation_bound": 1000,
+    "rand_seed": 1,
+    "max_effort": 3,
+    "isogeny_search": true,
+    "u_list": null
+   },
+   "units": 5230,
+   "unit_status": {
+    "degenerate u": 4,
+    "ok": 5225,
+    "singular curve": 1
+   },
+   "records": 1294,
+   "distinct_keys": 1294,
+   "zero_square": 0,
+   "known_overlap": [],
+   "cpu_minutes": 9.686,
+   "sextuples_per_cpu_minute": 133.593,
+   "almost_septuples": 0,
+   "verifier_verdicts": [
+    [
+     "ACCEPT",
+     "ACCEPT"
+    ]
+   ],
+   "max_digits": 257,
+   "distinct_hubs": 647
+  }
+ },
+ "pairwise_overlap": {
+  "dkms & dkms_fast": 185,
+  "dkms & gibbs": 0,
+  "dkms & gibbs_coset": 0,
+  "dkms & order3": 0,
+  "dkms_fast & gibbs": 0,
+  "dkms_fast & gibbs_coset": 0,
+  "dkms_fast & order3": 0,
+  "gibbs & gibbs_coset": 0,
+  "gibbs & order3": 0,
+  "gibbs_coset & order3": 0
+ },
+ "distinct_total": 1614,
+ "known_total_overlap": [
+  "family T(t=3), d=-1878887199945948931385919647196561792/2771184687222262117544135971323743281",
+  "family T(t=3), d=1017311680/2883303411",
+  "family T(t=3/2), d=1680/3481",
+  "family T(t=3/2), d=288918935136/401994662167",
+  "family T(t=4), d=-159590472187248812038657394691226300263719450254558600/122235347352200157920337163706043517797509063002208161",
+  "family T(t=4), d=49690421989800/192604233936679",
+  "family T(t=4/3), d=2214367933972557911986883835/2136176432220383407446064712",
+  "family T(t=4/3), d=2490026/2724627",
+  "family T(t=5/2), d=2818114424423266746885303526912884239868848440392960/6530687012218883774495417685299422144408962484388183",
+  "family T(t=5/2), d=53098525309830/124026153710209"
+ ],
+ "cross_scan": {
+  "sextuples_scanned": 1799,
+  "almost_septuples": [],
+  "septuple_candidates": []
+ }
+}
