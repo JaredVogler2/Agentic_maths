@@ -39,5 +39,36 @@ That session has made no P01 or P02 claim, and is still auditing P05. This sessi
 reference material, with one exception: the original `src/p02/regular.py` (67 lines) is superseded by phase 1's
 `regular.py`, and remains in git history (commit `eb46a32`).
 
-## Status
-Phase 1 is in progress. It restarted about 05:35 UTC after a harness restart, and continues from the partial files.
+## Status (2026-09-25, about 14:10 UTC)
+No septuple candidate. The only almost-septuples in the corpus are the 5 in `known.py`. No mathematical discovery is
+claimed.
+
+**Phase 1 (done).** Every component was built, then adversarially reviewed and fixed.
+* Two independent verifiers, `verifiers/p02_verify.py` and `.c`, with 34 tests and a mutation corpus.
+* The frozen statement and known objects: `research/P02_FROZEN_STATEMENT.md` and `src/p02/known.py`. That is 21
+  sextuples and 5 almost-septuples. The file also covers the Gibbs six-extension quadruple and the DKP quadruple.
+* The certified extension engine, `src/p02/extend.py` and `mw.py`, with 41 tests and 16 mutants caught. Its stored
+  censuses (`results/P02/censuses/`) show that Gibbs seeds 1 and 2 have only their two known extensions up to
+  canonical height 4000 on two triples each. That is a `VERIFIED_FINITE_RESULT`, conditional on rank certification,
+  saturation below 5000 and PARI's heights.
+
+**Phase 2, track A: structure** (`research/P02_STRUCTURE.md`).
+* Two exact mechanisms produce two sextuple extensions of one quintuple: type A (seed 2, DKP a/b) and type B
+  (seed 1, seed 3).
+* On the seed-1 curve and on the DKP a/b surfaces, every rational point is an almost-septuple.
+* The census also classifies unseen dimensionally plausible patterns.
+* It finds an infinite family of order-4 triples (`PROOF_DRAFT`).
+* Parametric families (`research/P02_FAMILIES.md`) and an independent referee are in progress.
+
+**Phase 2, track B: mining.** The pieces are a resumable certified miner (`src/p02/miner.py`), a corpus and clique
+search (`src/p02/corpus.py`, `clique.py`) and seed generators (`src/p02/generators.py`); all were reviewed and fixed.
+The yield gate (`research/P02_YIELD_GATE.md`) used 1.51 CPU-h.
+* 6,672 certified miner units, including a search targeted at the type-A/B configurations.
+* 574 new sextuples, of DKMS/order-3 type. The corpus now has 2,224 verified sextuples.
+* 0 new almost-septuples and 0 seven-cliques.
+* Radii 4–8× larger found no new extensions.
+* Recommendation: stop broad mining.
+
+**Next.** A dedicated hub search, running now. It fixes a triple T, enumerates many coset points of E_T at once and
+looks for K4, K4 minus an edge, and K3 in their compatibility graph. The families route on the DKP a/b surfaces,
+the seed-1 curve and the seed-3 3-fold continues in parallel.
