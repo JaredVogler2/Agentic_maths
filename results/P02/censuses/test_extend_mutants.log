@@ -1,0 +1,20 @@
+# 2026-09-25T00:08:39Z nice -n 5 python3 tests/p02/test_extend.py --mutants
+unmutated copy: 16 tests, exit 0, failing []
+F1_certified_if_r0               KILLED (exit 1; failing 1 of 1: ['TestCoverageMetadata.test_uncertified_rank0_makes_no_claim'])
+F1_box_radius_inf_before_gate    KILLED (exit 1; failing 1 of 1: ['TestEnumeration.test_box_radius_gated_by_rank_certification'])
+F2a_certified_ignores_complete   KILLED (exit 1; failing 1 of 1: ['TestCoverageMetadata.test_incomplete_run_makes_no_claim'])
+F2b_certified_ignores_rank       KILLED (exit 1; failing 4 of 4: ['TestCoverageMetadata.test_uncertified_positive_rank_makes_no_claim', 'TestCoverageMetadata.test_uncertified_rank0_makes_no_claim', 'TestKnownExtensions.test_rank_uncertified_path', 'TestTripleChoice.test_fallback_when_nothing_certifies'])
+F2_statement_unconditional       KILLED (exit 1; failing 2 of 2: ['TestCoverageMetadata.test_uncertified_positive_rank_makes_no_claim', 'TestCoverageMetadata.test_incomplete_run_makes_no_claim'])
+F3_key_on_lower_bound            KILLED (exit 1; failing 1 of 1: ['TestTripleChoice.test_prefers_triple_whose_points_were_found'])
+F3_first_candidate               KILLED (exit 1; failing 1 of 1: ['TestTripleChoice.test_moves_past_an_uncertifiable_candidate'])
+F6_strict_input_unchecked        KILLED (exit 1; failing 1 of 1: ['TestRobustness.test_strict_needs_a_strict_input'])
+F9a_int_only                     KILLED (exit 1; failing 1 of 1: ['TestRobustness.test_numpy_integer_box'])
+F9b_json_infinity                KILLED (exit 1; failing 2 of 2: ['TestCoverageMetadata.test_certified_rank0_is_finite_and_strict_json', 'TestCoverageMetadata.test_uncertified_rank0_makes_no_claim'])
+F9c_cli_traceback                KILLED (exit 1; failing 1 of 1: ['TestRobustness.test_cli_usage_errors'])
+F9d_identical_triples            KILLED (exit 1; failing 1 of 1: ['TestRobustness.test_identical_triples_rejected'])
+isogeny_search_off               KILLED (exit 1; failing 1 of 1: ['TestRankCertification.test_isogeny_search_certifies_rank1'])
+isogeny_search_off_in_extend     KILLED (exit 1; failing 1 of 1: ['TestTripleChoice.test_moves_past_an_uncertifiable_candidate'])
+ap_check_always_true             KILLED (exit 1; failing 1 of 1: ['TestRankCertification.test_same_ap_sanity_check'])
+phi_2torsion_convention          KILLED (exit 1; failing 1 of 1: ['TestRankCertification.test_phi_rank_and_mutation'])
+ALL MUTANTS KILLED
+# exit status 0 2026-09-25T00:09:26Z

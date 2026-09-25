@@ -1,0 +1,130 @@
+  ***   Warning: new maximum stack size = 2000003072 (1907.352 Mbytes).
+== gibbs1999_five_subsets_B200 (2026-09-24T23:31:28+00:00)
+  ***   Warning: increasing stack size to 16000000.
+Gibbs 1999 minus 11/192    triple [1, 3, 4] rank 3 points  124 certified True ext ['11/192']
+Gibbs 1999 minus 35/192    triple [1, 3, 4] rank 3 points  124 certified True ext ['35/192']
+Gibbs 1999 minus 155/27    triple [0, 1, 2] rank 3 points  191 certified True ext ['155/27']
+Gibbs 1999 minus 512/27    triple [2, 3, 4] rank 3 points  124 certified True ext ['512/27']
+Gibbs 1999 minus 1235/48   triple [0, 1, 3] rank 3 points  191 certified True ext ['1235/48']
+Gibbs 1999 minus 180873/16 triple [0, 1, 3] rank 3 points  191 certified True ext ['180873/16']
+== fermat_B200 (2026-09-24T23:31:31+00:00)
+{1,3,8,120} triple [0, 1, 2] rank 1 points 9 certified True ext [('777480/8288641', 16.7639)] regular {'regular': ['777480/8288641', '0'], 'in_coverage': [('777480/8288641', 16.763890127941988)], 'missing': [], 'excluded': ['0'], 'agree': True}
+{1,3,8} triple [0, 1, 2] rank 1 points 9 certified True ext [('120', 6.035), ('777480/8288641', 16.7639), ('-6439215311760/107555131232641', 32.8572), ('106948013120363970806160/8287784426909083374721', 54.315), ('14741791850255649126036486733238760/60859399998990854376168635699694721', 81.1372), ('-1004636451563717673939706661292085294775216736360/10354511042109070936442840097121503588657024579841', 113.3239), ('84746251664159806195299282998740731563689936650141361785712570080/19518601831775725680989926053034148869356931916215945507708995841', 150.875), ('190430551954668596403256390203720777413614262930492273669567125824451542747517151520/391884546688990182862677784706076531256009406072941834425705229867989005025609158401', 193.7906)] regular {'regular': ['120', '0'], 'in_coverage': [('120', 6.035000446059115)], 'missing': [], 'excluded': ['0'], 'agree': True}
+== multi_extension_quadruples_B80 (2026-09-24T23:31:31+00:00)
+Gibbs 2016 quadruple with six quintuple exten (0, 1, 2) rank 5 points 416 certified True exactly known.py True max hhat 39.76
+Gibbs 2016 quadruple with six quintuple exten (1, 2, 3) rank 7 points 786 certified True exactly known.py True max hhat 45.44
+Dujella-Kazalicki-Petricevic quadruple with t (0, 1, 2) rank 4 points 172 certified True exactly known.py True max hhat 29.75
+Dujella-Kazalicki-Petricevic quadruple with t (1, 2, 3) rank 5 points 467 certified True exactly known.py True max hhat 28.61
+== brute_force_B40 (2026-09-24T23:31:32+00:00)
+brute ['1', '3', '8']                          N= 2000 brute ['120'] agree True outside [] engine ['-6439215311760/107555131232641', '120', '777480/8288641']
+brute ['3', '8', '120']                        N= 3000 brute ['429/2809', '1'] agree True outside [] engine ['-37717106670771/5773118895367849', '1', '11781', '148598974720/9648543529', '157080/273529', '418212804009/31723895965609', '429/2809', '501400/5555449', '771045753952089/736637517898489', '777480/8288641', '808394536720/1151195973459841', '874667187289/72769549677049']
+brute ['-49/32', '57/224', '2/7']              N= 2500 brute ['-24/7', '-2175/896'] agree True outside [] engine ['-200928/76729', '-2175/896', '-220115167272/756484197121', '-24/7', '-2658370329600/784529478103']
+brute ['-16/21', '15/14', '7/6']               N= 1200 brute ['-6/7', '-910/1083', '624/847'] agree True outside [] engine ['-1680/3481', '-288918935136/401994662167', '-2925534221610/3772144724401', '-6/7', '-910/1083', '269287270560/208966922641', '624/847']
+brute ['2', '4', '12']                         N= 1000 brute ['420'] agree True outside [] engine ['35455980/1625621761', '420']
+brute ['-16/21', '15/14', '7/6', '-910/1083']  N= 3500 brute ['-1680/3481', '624/847'] agree True outside [] engine ['-1680/3481', '624/847']
+== bench (2026-09-24T23:31:37+00:00)
+bench rank 4 L  2 box      18 pts   0.00s ( 25767/s) radius    17.87 eig    11.24 | ell      6 pts  0.00s ( 15534/s) | ['196/45', '38269/6480']
+bench rank 4 L  4 box     200 pts   0.00s ( 43023/s) radius    49.65 eig    31.22 | ell     41 pts  0.00s ( 42035/s) | ['196/45', '38269/6480']
+bench rank 4 L  6 box     882 pts   0.03s ( 27317/s) radius    97.31 eig    61.20 | ell    162 pts  0.00s ( 50481/s) | ['196/45', '38269/6480']
+bench rank 4 L  8 box    2592 pts   0.15s ( 17295/s) radius   160.86 eig   101.16 | ell    439 pts  0.01s ( 40988/s) | ['196/45', '38269/6480']
+bench rank 4 L 10 box    6050 pts   0.52s ( 11622/s) radius   240.29 eig   151.12 | ell    961 pts  0.03s ( 32232/s) | ['196/45', '38269/6480']
+bench rank 5 L  2 box      81 pts   0.00s ( 67262/s) radius    14.14 eig    10.00 | ell      7 pts  0.00s ( 17230/s) | ['196/45', '38269/6480']
+bench rank 5 L  4 box    1250 pts   0.02s ( 69126/s) radius    39.27 eig    27.77 | ell     75 pts  0.00s ( 56335/s) | ['196/45', '38269/6480']
+bench rank 5 L  6 box    7203 pts   0.16s ( 43823/s) radius    76.96 eig    54.43 | ell    401 pts  0.01s ( 77906/s) | ['196/45', '38269/6480']
+bench rank 5 L  8 box   26244 pts   0.90s ( 29082/s) radius   127.22 eig    89.98 | ell   1388 pts  0.02s ( 70645/s) | ['196/45', '38269/6480']
+bench rank 5 L 10 box   73205 pts   3.60s ( 20331/s) radius   190.05 eig   134.41 | ell   3801 pts  0.07s ( 58443/s) | ['196/45', '38269/6480']
+bench rank 6 L  2 box     108 pts   0.00s ( 53735/s) radius    14.96 eig     7.04 | ell      5 pts  0.00s ( 11269/s) | ['196/45', '38269/6480']
+bench rank 6 L  4 box    4000 pts   0.11s ( 36164/s) radius    41.56 eig    19.56 | ell    122 pts  0.00s ( 46557/s) | ['196/45', '38269/6480']
+bench rank 6 L  6 box   37044 pts   1.85s ( 20045/s) radius    81.46 eig    38.34 | ell    906 pts  0.02s ( 54905/s) | ['196/45', '38269/6480']
+bench rank 6 L  8 box  186624 pts  15.34s ( 12166/s) radius   134.66 eig    63.38 | ell   4072 pts  0.09s ( 43106/s) | ['196/45', '38269/6480']
+== rank6_B800 (2026-09-24T23:32:01+00:00)
+rank-6 curve seed1 (0,3,4) B=800: rank 6 points 854922 in 83.0s, ext ['196/45', '38269/6480']
+== saturation_timing (2026-09-24T23:33:24+00:00)
+ellsaturation rank-6 curve Bsat  1000: 0.30s, regulator ratio 1.000000000000
+  ***   Warning: increasing stack size to 32000000.
+ellsaturation rank-6 curve Bsat  3000: 1.08s, regulator ratio 1.000000000000
+ellsaturation rank-6 curve Bsat  5000: 2.14s, regulator ratio 1.000000000000
+  ***   Warning: increasing stack size to 64000000.
+ellsaturation rank-6 curve Bsat 10000: 6.56s, regulator ratio 1.000000000000
+== height_gap (2026-09-24T23:33:34+00:00)
+G0 n= 1 hhat    2.944  log max(|num X|, den X): engine model   38.883 (gap  35.94), minimal model   19.376 (gap  16.43)
+G0 n= 7 hhat  144.279  log max(|num X|, den X): engine model  181.930 (gap  37.65), minimal model  162.018 (gap  17.74)
+G0 n=20 hhat 1177.786  log max(|num X|, den X): engine model 1201.783 (gap  24.00), minimal model 1184.567 (gap   6.78)
+G1 n= 1 hhat    3.295  log max(|num X|, den X): engine model   40.128 (gap  36.83), minimal model   18.576 (gap  15.28)
+G1 n= 7 hhat  161.458  log max(|num X|, den X): engine model  197.810 (gap  36.35), minimal model  176.308 (gap  14.85)
+G1 n=20 hhat 1318.028  log max(|num X|, den X): engine model 1343.714 (gap  25.69), minimal model 1323.722 (gap   5.69)
+== growth_formula (2026-09-24T23:33:34+00:00)
+growth seed1 (0, 1, 3) rank 4 B=4000: V_r|C|B^(r/2)/(2^(r+1) sqrt Reg) = 268756 (old README formula without V_r|C|: 54461)
+growth seed1 (0, 3, 4) rank 6 B=800: V_r|C|B^(r/2)/(2^(r+1) sqrt Reg) = 854718 (old README formula without V_r|C|: 165396)
+== all sections done (2026-09-24T23:33:35+00:00)
+# exit status 0
+== gibbs1999_five_subsets_B200: done earlier, skipped
+== fermat_B200: done earlier, skipped
+== multi_extension_quadruples_B80: done earlier, skipped
+== brute_force_B40: done earlier, skipped
+== bench: done earlier, skipped
+== rank6_B800: done earlier, skipped
+== saturation_timing: done earlier, skipped
+== height_gap: done earlier, skipped
+== growth_formula: done earlier, skipped
+== family_T2_23 (2026-09-24T23:44:09+00:00)
+  ***   Warning: new maximum stack size = 2000003072 (1907.352 Mbytes).
+  ***   Warning: increasing stack size to 16000000.
+T(2/23) ['521/92', '-2100/11983', '11799/2084']: without isogeny search bounds [1, 1] r=0 certified=False radius=None ext=['-92/521']
+  with isogeny search (2.2s): r=1 certified=True added=['isogenous curve 7 (degree 6)'] hhat(G)=227.7266
+  B=1000: certified=True points=6 extensions 4, heights [0.0, 910.907, 910.907, 910.907]
+  B=4000: certified=True points=9 extensions 7, heights [0.0, 910.907, 910.907, 910.907, 3643.626, 3643.626, 3643.626]
+== ellheegner_T2_23 (2026-09-24T23:44:12+00:00)
+  *** ellheegner: Warning: increasing stack size to 32000000.
+  *** ellheegner: Warning: increasing stack size to 64000000.
+Traceback (most recent call last):
+  File "/home/user/Agentic_maths/results/P02/censuses/readme_audit.py", line 276, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/user/Agentic_maths/results/P02/censuses/readme_audit.py", line 266, in main
+    d["sections"][name] = {"result": fn(d), "seconds": round(time.time() - t0, 2),
+                                     ^^^^^
+  File "/home/user/Agentic_maths/results/P02/censuses/readme_audit.py", line 241, in sec_heegner
+    res = f(mw.E)
+          ^^^^^^^
+  File "cypari2/gen.pyx", line 4110, in cypari2.gen.Gen.__call__
+cysignals.signals.AlarmInterrupt
+# exit status 1
+== gibbs1999_five_subsets_B200: done earlier, skipped
+== fermat_B200: done earlier, skipped
+== multi_extension_quadruples_B80: done earlier, skipped
+== brute_force_B40: done earlier, skipped
+== bench: done earlier, skipped
+== rank6_B800: done earlier, skipped
+== saturation_timing: done earlier, skipped
+== height_gap: done earlier, skipped
+== growth_formula: done earlier, skipped
+== family_T2_23: done earlier, skipped
+== ellheegner_T2_23 (2026-09-24T23:55:11+00:00)
+  ***   Warning: new maximum stack size = 2000003072 (1907.352 Mbytes).
+  *** ellheegner: Warning: increasing stack size to 16000000.
+  *** ellheegner: Warning: increasing stack size to 32000000.
+  *** ellheegner: Warning: increasing stack size to 64000000.
+ellheegner on T(2/23) (conductor 11 digits): stopped by alarm(300): AlarmInterrupt:  after 300s
+== all sections done (2026-09-25T00:00:12+00:00)
+# exit status 0
+== gibbs1999_five_subsets_B200: done earlier, skipped
+== fermat_B200: done earlier, skipped
+== multi_extension_quadruples_B80: done earlier, skipped
+== brute_force_B40: done earlier, skipped
+== bench: done earlier, skipped
+== rank6_B800: done earlier, skipped
+== saturation_timing: done earlier, skipped
+== height_gap: done earlier, skipped
+== growth_formula: done earlier, skipped
+== family_T2_23: done earlier, skipped
+== ellheegner_T2_23: done earlier, skipped
+== reviewer_uncertified_cases (2026-09-25T00:10:11+00:00)
+  ***   Warning: new maximum stack size = 2000003072 (1907.352 Mbytes).
+  ***   Warning: increasing stack size to 16000000.
+uncertified case (2, 3, 4): bounds [4, 4] r=3 isogenous [[1, [4, 4], 3, True], [2, [4, 4], 3, True], [3, [4, 4], 3, True]] -> certified False; default triple [0, 1, 2] certified True (rank 2), extensions []
+uncertified case (1, 2, 4): bounds [4, 4] r=3 isogenous [[1, [2, 6], 1, True], [2, [4, 6], 3, True], [3, [2, 6], 1, True]] -> certified False; default triple [0, 1, 4] certified True (rank 3), extensions []
+  ***   Warning: increasing stack size to 32000000.
+uncertified case (0, 2, 4): bounds [4, 4] r=3 isogenous [[1, [4, 4], 3, True], [2, [4, 4], 3, True], [3, [4, 4], 3, True]] -> certified False; default triple [0, 2, 3] certified True (rank 2), extensions []
+== all sections done (2026-09-25T00:11:50+00:00)
+# exit status 0

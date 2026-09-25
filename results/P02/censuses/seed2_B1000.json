@@ -1,0 +1,500 @@
+{
+ "command_line": "python3 -m src.p02.extend 7657/420 480/91 441/260 425/1092 191840/273 --triple 1,2,3 --cross 0,1,2 --height 1000 --saturation 5000 --check-triple all --json results/P02/censuses/seed2_B1000.json",
+ "result": {
+  "elements": [
+   "7657/420",
+   "480/91",
+   "441/260",
+   "425/1092",
+   "191840/273"
+  ],
+  "triple_indices": [
+   1,
+   2,
+   3
+  ],
+  "triple_choice": {
+   "method": "given",
+   "triple": [
+    1,
+    2,
+    3
+   ]
+  },
+  "curve": {
+   "triple": [
+    "480/91",
+    "441/260",
+    "425/1092"
+   ],
+   "model": "Y^2 = (X + D^2 bc)(X + D^2 ac)(X + D^2 ab), X = D^2 abc x",
+   "ainvs": [
+    "0",
+    "204689493008",
+    "0",
+    "7898135580569727467520",
+    "65596302543241965525522186240000"
+   ],
+   "D": 132496,
+   "k": "61127539200",
+   "P": [
+    "0",
+    "8099154433843200"
+   ],
+   "rank_lower": 4,
+   "rank_upper": 4,
+   "rank_certified": true,
+   "rank_effort": 0,
+   "independent_points_found": 4,
+   "points_added_to_ellrank": [],
+   "ellrank_s": 0,
+   "rand_seed": 1,
+   "effort": 0,
+   "max_effort": 3,
+   "extra_x": [
+    "7657/420",
+    "191840/273"
+   ],
+   "isogeny_search": true,
+   "isogeny_info": null,
+   "generators": [
+    [
+     "-47367849984",
+     "6668076950126592"
+    ],
+    [
+     "-36149148672",
+     "572158753001472"
+    ],
+    [
+     "20605777920",
+     "18000096405258240"
+    ],
+    [
+     "3811865401344/25",
+     "12230465504159465472/125"
+    ]
+   ],
+   "generator_heights": [
+    2.0660261333619685,
+    2.7476155851573627,
+    3.177100401381979,
+    4.164804239771793
+   ],
+   "height_matrix": [
+    [
+     2.0660261333619685,
+     0.5250998785757824,
+     0.8293823558579237,
+     -1.0454524764697326
+    ],
+    [
+     0.5250998785757824,
+     2.7476155851573627,
+     1.4165770871801222,
+     -0.08166190024900767
+    ],
+    [
+     0.8293823558579237,
+     1.4165770871801222,
+     3.177100401381979,
+     -0.5169999868911296
+    ],
+    [
+     -1.0454524764697326,
+     -0.08166190024900767,
+     -0.5169999868911296,
+     4.164804239771793
+    ]
+   ],
+   "lambda_min": 1.4171088421283815,
+   "Hinv_diag": [
+    0.613674918587299,
+    0.47870036694760526,
+    0.4388231142244493,
+    0.27713767507445336
+   ],
+   "regulator": 44.588751063274046,
+   "torsion_structure": [
+    2,
+    2
+   ],
+   "torsion_points": [
+    null,
+    [
+     "-11588762640",
+     "0"
+    ],
+    [
+     "-157061818368",
+     "0"
+    ],
+    [
+     "-36038912000",
+     "0"
+    ]
+   ],
+   "saturation_bound": 5000,
+   "saturation_meaning": "index [E(Q):<G,E_tors>] has no prime factor < saturation_bound",
+   "phi_rank": 6,
+   "phi_rank_expected": 6,
+   "phi_rank_meaning": "dim_F2 phi(<G,E_tors>) = r + 2: <G,E_tors> is 2-saturated (independent of ellsaturation); with a certified rank the index [E(Q):<G,E_tors>] is odd",
+   "P_coords": [
+    -1,
+    1,
+    0,
+    0
+   ],
+   "P_torsion_index": 1,
+   "coset_torsion_indices": [
+    1
+   ],
+   "pari_version": "[2, 15, 4]"
+  },
+  "region": "ellipsoid",
+  "requested_bound": 1000.0,
+  "region_radius": 1000.0,
+  "region_radius_eig": null,
+  "region_radius_meaning": "every point of the sub-coset P + 2<G,E_tors> with hhat <= region_radius lies in the requested region (always true; a coverage claim only if certified)",
+  "certified": true,
+  "certified_radius": 1000.0,
+  "certified_radius_eig": null,
+  "radius_inequality": "box: hhat(T) < (L_i+1)^2/(H^-1)_ii for all i => |v_i| <= L_i (Cauchy-Schwarz in the H inner product); eigenvalue form hhat(T) < lambda_min (L+1)^2 => |v|_inf <= L; ellipsoid: direct (v^T H v <= B enumerated by Fincke-Pohst with margin)",
+  "complete": true,
+  "strict": false,
+  "check_triple": "all",
+  "max_points": null,
+  "points_examined": 23093,
+  "seconds": 2.562204599380493,
+  "mw_seconds": 1.678440809249878,
+  "points_per_second": 9012.941435505805,
+  "assumptions": [
+   "(A1) rank certified: 4 independent points, rank upper bound 4",
+   "(A2) generators + torsion generate E(Q): proven at primes < 5000 by ellsaturation (and at p = 2 by the phi-rank 6 = r + 2); primes >= 5000 dividing the index are not excluded",
+   "(A3) PARI canonical heights accurate at 256 bits; radii shrunk by 1e-9"
+  ],
+  "coverage_statement": "Every x != 0, x not in S, with S u {x} Diophantine (0 accepted as a square), whose point T_x on E_{480/91,441/260,425/1092} has canonical height hhat(T_x) <= 1000.000000, is in the extension set (ellipsoid region, B=1000.0), under assumptions (A1)-(A3).",
+  "triple_condition_rechecks": 23093,
+  "x_zero_points": 1,
+  "tuple_elements_met": [],
+  "extensions": [
+   {
+    "x": "13/105",
+    "v": [
+     1,
+     1,
+     0,
+     0
+    ],
+    "t_index": 1,
+    "height": 5.863841475670896,
+    "zero_square": false
+   },
+   {
+    "x": "43953/39605",
+    "v": [
+     1,
+     -1,
+     2,
+     0
+    ],
+    "t_index": 1,
+    "height": 14.12306464160689,
+    "zero_square": false
+   }
+  ],
+  "provenance": {
+   "source_commit": "f404fd0d37b78e376a1bbf1ff7fb8969d2ca5688",
+   "engine_files_modified_since_commit": true,
+   "engine_source_sha256": {
+    "extend.py": "c395c228d2813ed2dddb6a9bd47f9102a5c6af491c37e227cd1c8975a324825d",
+    "mw.py": "e081738a4b32ca9f68f943bc2c697d62c03ed88ab2972a6451be4f2f9c36db14"
+   },
+   "argv": [
+    "/home/user/Agentic_maths/src/p02/extend.py",
+    "7657/420",
+    "480/91",
+    "441/260",
+    "425/1092",
+    "191840/273",
+    "--triple",
+    "1,2,3",
+    "--cross",
+    "0,1,2",
+    "--height",
+    "1000",
+    "--saturation",
+    "5000",
+    "--check-triple",
+    "all",
+    "--json",
+    "results/P02/censuses/seed2_B1000.json"
+   ],
+   "executable": "/usr/local/bin/python3",
+   "cwd": "/home/user/Agentic_maths",
+   "versions": {
+    "python": "3.11.15",
+    "pari": "[2, 15, 4]",
+    "cypari2": "2.2.0",
+    "gmpy2": "2.3.1",
+    "numpy": "2.4.6"
+   },
+   "host": {
+    "node": "vm",
+    "platform": "Linux-6.18.44-fc-v37-x86_64-with-glibc2.39",
+    "cpu_count": 4,
+    "cpu_model": "Intel(R) Xeon(R) Processor @ 2.80GHz",
+    "loadavg_at_report": [
+     2.24,
+     1.41,
+     0.7
+    ]
+   },
+   "start_time_utc": "2026-09-24T23:26:55+00:00"
+  }
+ },
+ "cross_check": {
+  "triple1": [
+   1,
+   2,
+   3
+  ],
+  "triple2": [
+   0,
+   1,
+   2
+  ],
+  "radius1": 1000.0,
+  "radius2": 1000.0,
+  "certified1": true,
+  "certified2": true,
+  "found1": [
+   "13/105",
+   "43953/39605"
+  ],
+  "found2": [
+   "13/105",
+   "43953/39605"
+  ],
+  "missing_in_2": [],
+  "missing_in_1": [],
+  "common": [
+   "13/105",
+   "43953/39605"
+  ],
+  "only_1_outside_2": [],
+  "only_2_outside_1": [],
+  "mismatch": false,
+  "agree": true
+ },
+ "cross_result": {
+  "elements": [
+   "7657/420",
+   "480/91",
+   "441/260",
+   "425/1092",
+   "191840/273"
+  ],
+  "triple_indices": [
+   0,
+   1,
+   2
+  ],
+  "triple_choice": {
+   "method": "given",
+   "triple": [
+    0,
+    1,
+    2
+   ]
+  },
+  "curve": {
+   "triple": [
+    "7657/420",
+    "480/91",
+    "441/260"
+   ],
+   "model": "Y^2 = (X + D^2 bc)(X + D^2 ac)(X + D^2 ab), X = D^2 abc x",
+   "ainvs": [
+    "0",
+    "1492547860403600",
+    "0",
+    "494854644464889211216896000000",
+    "35140306269115817235105850359152640000000000"
+   ],
+   "D": 3312400,
+   "k": "1789616582208000",
+   "P": [
+    "0",
+    "5927925966905779200000"
+   ],
+   "rank_lower": 4,
+   "rank_upper": 4,
+   "rank_certified": true,
+   "rank_effort": 0,
+   "independent_points_found": 4,
+   "points_added_to_ellrank": [],
+   "ellrank_s": 0,
+   "rand_seed": 1,
+   "effort": 0,
+   "max_effort": 3,
+   "extra_x": [
+    "425/1092",
+    "191840/273"
+   ],
+   "isogeny_search": true,
+   "isogeny_info": null,
+   "generators": [
+    [
+     "-454505798656000",
+     "4965891723122570240000"
+    ],
+    [
+     "0",
+     "5927925966905779200000"
+    ],
+    [
+     "680263613120000",
+     "37111441281955040000000"
+    ],
+    [
+     "-974842052730000",
+     "6687288932300340000000"
+    ]
+   ],
+   "generator_heights": [
+    2.07825609941959,
+    3.363812359963351,
+    3.147158366305942,
+    5.412602167305151
+   ],
+   "height_matrix": [
+    [
+     2.07825609941959,
+     -1.0180517844793984,
+     0.24130263070840752,
+     -0.0010606651339515705
+    ],
+    [
+     -1.0180517844793984,
+     3.363812359963351,
+     -1.421044301318731,
+     -1.4240210539157971
+    ],
+    [
+     0.24130263070840752,
+     -1.421044301318731,
+     3.147158366305942,
+     1.26274219442188
+    ],
+    [
+     -0.0010606651339515705,
+     -1.4240210539157971,
+     1.26274219442188,
+     5.412602167305151
+    ]
+   ],
+   "lambda_min": 1.2672257646310692,
+   "Hinv_diag": [
+    0.5798713740681941,
+    0.4636619787506775,
+    0.40878345720236753,
+    0.21955913490892853
+   ],
+   "regulator": 68.52415607900524,
+   "torsion_structure": [
+    2,
+    2
+   ],
+   "torsion_points": [
+    null,
+    [
+     "-98163636480000",
+     "0"
+    ],
+    [
+     "-1055102746880000",
+     "0"
+    ],
+    [
+     "-339281477043600",
+     "0"
+    ]
+   ],
+   "saturation_bound": 5000,
+   "saturation_meaning": "index [E(Q):<G,E_tors>] has no prime factor < saturation_bound",
+   "phi_rank": 6,
+   "phi_rank_expected": 6,
+   "phi_rank_meaning": "dim_F2 phi(<G,E_tors>) = r + 2: <G,E_tors> is 2-saturated (independent of ellsaturation); with a certified rank the index [E(Q):<G,E_tors>] is odd",
+   "P_coords": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "P_torsion_index": 0,
+   "coset_torsion_indices": [
+    0
+   ],
+   "pari_version": "[2, 15, 4]"
+  },
+  "region": "ellipsoid",
+  "requested_bound": 1000.0,
+  "region_radius": 1000.0,
+  "region_radius_eig": null,
+  "region_radius_meaning": "every point of the sub-coset P + 2<G,E_tors> with hhat <= region_radius lies in the requested region (always true; a coverage claim only if certified)",
+  "certified": true,
+  "certified_radius": 1000.0,
+  "certified_radius_eig": null,
+  "radius_inequality": "box: hhat(T) < (L_i+1)^2/(H^-1)_ii for all i => |v_i| <= L_i (Cauchy-Schwarz in the H inner product); eigenvalue form hhat(T) < lambda_min (L+1)^2 => |v|_inf <= L; ellipsoid: direct (v^T H v <= B enumerated by Fincke-Pohst with margin)",
+  "complete": true,
+  "strict": false,
+  "check_triple": "all",
+  "max_points": null,
+  "points_examined": 18628,
+  "seconds": 1.2025694847106934,
+  "mw_seconds": 1.6458399295806885,
+  "points_per_second": 15490.165214429508,
+  "assumptions": [
+   "(A1) rank certified: 4 independent points, rank upper bound 4",
+   "(A2) generators + torsion generate E(Q): proven at primes < 5000 by ellsaturation (and at p = 2 by the phi-rank 6 = r + 2); primes >= 5000 dividing the index are not excluded",
+   "(A3) PARI canonical heights accurate at 256 bits; radii shrunk by 1e-9"
+  ],
+  "coverage_statement": "Every x != 0, x not in S, with S u {x} Diophantine (0 accepted as a square), whose point T_x on E_{7657/420,480/91,441/260} has canonical height hhat(T_x) <= 1000.000000, is in the extension set (ellipsoid region, B=1000.0), under assumptions (A1)-(A3).",
+  "triple_condition_rechecks": 18628,
+  "x_zero_points": 1,
+  "tuple_elements_met": [],
+  "extensions": [
+   {
+    "x": "13/105",
+    "v": [
+     2,
+     1,
+     0,
+     0
+    ],
+    "t_index": 0,
+    "height": 7.6046296197241166,
+    "zero_square": false
+   },
+   {
+    "x": "43953/39605",
+    "v": [
+     2,
+     1,
+     2,
+     0
+    ],
+    "t_index": 0,
+    "height": 16.439506925340222,
+    "zero_square": false
+   }
+  ]
+ },
+ "mismatch": false,
+ "wall_clock": {
+  "start_utc": "2026-09-24T23:26:55+00:00",
+  "end_utc": "2026-09-24T23:27:02+00:00",
+  "seconds": 7.114
+ }
+}

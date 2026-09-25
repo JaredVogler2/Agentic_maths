@@ -3,6 +3,8 @@
 
     python3 tests/p02/test_extend.py          # full run (~45 s on a loaded 4-CPU VM)
     python3 tests/p02/test_extend.py -v       # verbose
+    python3 tests/p02/test_extend.py --mutants   # re-introduce each review-r2 bug in a temporary
+                                                 # copy of src/p02: its tests must fail (~1 min)
 
 Everything that needs PARI is skipped if cypari2 is missing.  Checks:
   * the 2-descent claim of mw.py, in both directions, on every point of a small box
@@ -23,9 +25,10 @@ Everything that needs PARI is skipped if cypari2 is missing.  Checks:
   * coverage metadata (review r2, F1-F3, F6, F9): no coverage claim (radius None,
     "NO COVERAGE CLAIM") for rank-uncertified runs, including r = 0, and for incomplete
     runs; the default triple is one whose rank certifies; the isogeny-class search
-    certifies rank 1 on a curve where ellrank on E finds no point; the phi-rank
-    2-saturation check (with a mutation test); strict JSON; input validation and CLI
-    usage errors;
+    certifies rank 1 on a curve where ellrank on E finds no point, and its a_p sanity
+    check rejects non-isogenous curves; the phi-rank 2-saturation check (with a mutation
+    test); strict JSON; input validation and CLI usage errors; the CLI's JSON file
+    (cross run at the same check level, wall clock, atomic write);
   * the zero-square flag and strict mode, deterministic MW data, JSON metadata and
     provenance, the CLI and the benchmark.
 Every extension the engine reports is re-verified here with this file's checker, which
@@ -327,6 +330,9 @@ class TestRankCertification(unittest.TestCase):
         self.assertEqual(mw.isogeny_info["class_size"], 8)
         self.assertAlmostEqual(mw.H[0][0], 227.7266, places=3)
         self.assertEqual(mw.torsion_structure, [6, 2])
+        # every curve of the class passed the a_p sanity check before its bound was used
+        self.assertEqual(len(mw.isogeny_info["curves"]), 7)
+        self.assertTrue(all(c["ap_check"] for c in mw.isogeny_info["curves"]))
         strict_json(mw.metadata())
         res = X.extend(T_FAM, height=1000, mw=mw)
         check_result(self, res)
@@ -338,6 +344,18 @@ class TestRankCertification(unittest.TestCase):
             self.assertAlmostEqual(e.height, T_FAM_EXT_H, places=2)
             self.assertTrue(is_dioph(T_FAM + [e.x]))
             self.assertGreater(len(str(e.x.numerator)), 300)
+
+    def test_same_ap_sanity_check(self):
+        """_same_ap accepts E itself and the curves of ellisomat(E), and rejects a curve of
+        another triple (a different isogeny class) and a quadratic twist of E."""
+        mw = get_mw(T_FAM)
+        pari = mw.pari
+        self.assertTrue(mw._same_ap(mw.E))
+        L = pari.ellisomat(mw.E)[0]
+        for i in range(len(L)):
+            self.assertTrue(mw._same_ap(pari.ellinit(L[i][0])), i)
+        self.assertFalse(mw._same_ap(get_mw(T_Z2Z6).E))
+        self.assertFalse(mw._same_ap(pari.ellinit(pari.elltwist(mw.E, 5))))
 
     def test_phi_rank_and_mutation(self):
         """phi-rank r + 2 on every test curve; it detects a basis of index 2 (not 3)."""
@@ -745,7 +763,7 @@ class TestCLIAndBench(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             out = Path(td) / "r.json"
             args = ["1", "3", "8", "120", "--height", "20", "--brute", "200", "--cross", "1,2,3",
-                    "--json", str(out)]
+                    "--check-triple", "all", "--json", str(out)]
             p = subprocess.run([sys.executable, "-m", "src.p02.extend"] + args,
                                cwd=str(REPO), capture_output=True, text=True, timeout=300)
             self.assertEqual(p.returncode, 0, p.stderr)
@@ -760,6 +778,15 @@ class TestCLIAndBench(unittest.TestCase):
             self.assertTrue(d["regular_check"]["agree"])
             self.assertTrue(d["cross_check"]["agree"])
             self.assertIn("provenance", d["result"])
+            # the cross run uses the same check level; the file records wall-clock and verdict
+            self.assertEqual(d["cross_result"]["check_triple"], "all")
+            self.assertTrue(d["cross_result"]["certified"])
+            for r in (d["result"], d["cross_result"]):      # every point except O re-tested
+                self.assertGreater(r["triple_condition_rechecks"], 0)
+                self.assertGreaterEqual(r["triple_condition_rechecks"], r["points_examined"] - 1)
+            self.assertIs(d["mismatch"], False)
+            self.assertGreater(d["wall_clock"]["seconds"], 0)
+            self.assertFalse(Path(str(out) + ".tmp").exists())
 
     def test_bench_smoke(self):
         rows = X.bench(Ls=(2,), ranks=(4,))
@@ -771,5 +798,144 @@ class TestCLIAndBench(unittest.TestCase):
         self.assertGreaterEqual(rows[0]["radius"], rows[0]["radius_eig"])
 
 
+# ================================================================= mutation check (--mutants)
+# Each entry re-introduces one bug of review r2 (or disables one safeguard) in a temporary copy
+# of src/p02: (name, file, old text, new text, tests that must fail[, (old, new) ...]).
+MUTANTS = [
+    ("F1_certified_if_r0", "extend.py",
+     "        return self.mw.rank_certified and self.complete",
+     "        return (self.mw.rank_certified or self.mw.r == 0) and self.complete",
+     ["TestCoverageMetadata.test_uncertified_rank0_makes_no_claim"]),
+    ("F1_box_radius_inf_before_gate", "mw.py",
+     "        if not (self.rank_certified or lattice_only):\n            return 0.0, 0.0\n"
+     "        if self.r == 0:\n            return float(\"inf\"), float(\"inf\")\n",
+     "        if self.r == 0:\n            return float(\"inf\"), float(\"inf\")\n"
+     "        if not (self.rank_certified or lattice_only):\n            return 0.0, 0.0\n",
+     ["TestEnumeration.test_box_radius_gated_by_rank_certification"]),
+    ("F2a_certified_ignores_complete", "extend.py",
+     "        return self.mw.rank_certified and self.complete",
+     "        return self.mw.rank_certified",
+     ["TestCoverageMetadata.test_incomplete_run_makes_no_claim"]),
+    ("F2b_certified_ignores_rank", "extend.py",
+     "        return self.mw.rank_certified and self.complete",
+     "        return self.complete",
+     ["TestCoverageMetadata.test_uncertified_positive_rank_makes_no_claim",
+      "TestCoverageMetadata.test_uncertified_rank0_makes_no_claim",
+      "TestKnownExtensions.test_rank_uncertified_path",
+      "TestTripleChoice.test_fallback_when_nothing_certifies"]),
+    ("F2_statement_unconditional", "extend.py",
+     "        if not self.certified:\n            why = []",
+     "        if False:\n            why = []",
+     ["TestCoverageMetadata.test_uncertified_positive_rank_makes_no_claim",
+      "TestCoverageMetadata.test_incomplete_run_makes_no_claim"]),
+    ("F3_key_on_lower_bound", "extend.py",
+     '"key": (R, 0 if npts >= R else 1, idx)',
+     '"key": (R, 0 if int(rk[0]) >= R else 1, idx)',
+     ["TestTripleChoice.test_prefers_triple_whose_points_were_found"]),
+    ("F3_first_candidate", "extend.py",
+     "        if mw.rank_certified:\n            return idx, mw,",
+     "        if True:\n            return idx, mw,",
+     ["TestTripleChoice.test_moves_past_an_uncertifiable_candidate"]),
+    ("F6_strict_input_unchecked", "extend.py",
+     "    if strict and not _is_diophantine(xs, strict=True):",
+     "    if False and strict and not _is_diophantine(xs, strict=True):",
+     ["TestRobustness.test_strict_needs_a_strict_input"]),
+    ("F9a_int_only", "extend.py",
+     "        if not isinstance(L, numbers.Integral):\n            L = list(L)",
+     "        if not isinstance(L, int):\n            L = list(L)",
+     ["TestRobustness.test_numpy_integer_box"]),
+    ("F9b_json_infinity", "mw.py",
+     '        return "inf" if v > 0 else "-inf"',
+     "        return v",
+     ["TestCoverageMetadata.test_certified_rank0_is_finite_and_strict_json",
+      "TestCoverageMetadata.test_uncertified_rank0_makes_no_claim"]),
+    ("F9c_cli_traceback", "extend.py",
+     "    if len(args.elements) < 3:\n"
+     "        ap.error(\"need a Diophantine tuple of at least 3 elements (or --bench)\")\n",
+     "",
+     ["TestRobustness.test_cli_usage_errors"],
+     ("    except ValueError as ex:\n        ap.error(str(ex))\n",
+      "    except ValueError as ex:\n        raise\n")),
+    ("F9d_identical_triples", "extend.py",
+     "    if sorted(r1.triple) == sorted(r2.triple):",
+     "    if False:",
+     ["TestRobustness.test_identical_triples_rejected"],
+     ("    if sorted(int(i) for i in triple1) == sorted(int(i) for i in triple2):",
+      "    if False:")),
+    ("isogeny_search_off", "mw.py",
+     "                 isogeny_search: bool = True):",
+     "                 isogeny_search: bool = False):",
+     ["TestRankCertification.test_isogeny_search_certifies_rank1"]),
+    ("isogeny_search_off_in_extend", "extend.py",
+     "           mw: Optional[TripleMW] = None, rand_seed: int = 1, max_effort: int = 3,\n"
+     "           isogeny_search: bool = True) -> ExtensionResult:",
+     "           mw: Optional[TripleMW] = None, rand_seed: int = 1, max_effort: int = 3,\n"
+     "           isogeny_search: bool = False) -> ExtensionResult:",
+     ["TestTripleChoice.test_moves_past_an_uncertifiable_candidate"],
+     ("rand_seed: int = 1, max_effort: int = 3, isogeny_search: bool = True\n",
+      "rand_seed: int = 1, max_effort: int = 3, isogeny_search: bool = False\n")),
+    ("ap_check_always_true", "mw.py",
+     "        pari = self.pari\n        disc = abs(int(self.E[11])) * abs(int(E2[11]))",
+     "        return True\n        pari = self.pari\n        disc = abs(int(self.E[11])) * abs(int(E2[11]))",
+     ["TestRankCertification.test_same_ap_sanity_check"]),
+    ("phi_2torsion_convention", "mw.py",
+     "                d = Fraction((e[i] - e[j]) * (e[i] - e[l]))",
+     "                d = Fraction(1)",
+     ["TestRankCertification.test_phi_rank_and_mutation"]),
+]
+
+
+def run_mutants(only=()) -> int:
+    """Copy src/p02 and this file to a temporary tree, apply each mutant, and check that its
+    tests fail there; the same tests must pass on an unmutated copy.  Exit status 0 iff every
+    mutant is killed.  A mutant whose text no longer occurs in the source is reported as
+    NOT APPLICABLE (the source changed; update MUTANTS) and counts as a failure."""
+    import shutil
+    mutants = [m for m in MUTANTS if not only or m[0] in only]
+
+    def tree(tmp, name):
+        root = Path(tmp) / name
+        shutil.copytree(REPO / "src" / "p02", root / "src" / "p02",
+                        ignore=shutil.ignore_patterns("__pycache__"))
+        (root / "tests" / "p02").mkdir(parents=True)
+        shutil.copy(Path(__file__).resolve(), root / "tests" / "p02" / "test_extend.py")
+        return root
+
+    def run(root, tests):
+        p = subprocess.run([sys.executable, "tests/p02/test_extend.py"] + tests, cwd=str(root),
+                           capture_output=True, text=True, timeout=3600)
+        failed = [t for t in tests if ("FAIL: %s " % t.split(".")[1]) in p.stderr
+                  or ("ERROR: %s " % t.split(".")[1]) in p.stderr]
+        return p.returncode, failed
+
+    ok = True
+    with tempfile.TemporaryDirectory() as tmp:
+        tests = sorted({t for m in mutants for t in m[4]})
+        rc, failed = run(tree(tmp, "unmutated"), tests)
+        print("unmutated copy: %d tests, exit %d, failing %s" % (len(tests), rc, failed), flush=True)
+        ok &= rc == 0 and not failed
+        for m in mutants:
+            name, fname, old, new, tests = m[:5]
+            root = tree(tmp, name)
+            path = root / "src" / "p02" / fname
+            s = path.read_text()
+            if any(s.count(o) != 1 for o, _ in [(old, new)] + list(m[5:])):
+                print("%-32s NOT APPLICABLE (source text changed)" % name, flush=True)
+                ok = False
+                continue
+            for o, n in [(old, new)] + list(m[5:]):
+                s = s.replace(o, n)
+            path.write_text(s)
+            rc, failed = run(root, tests)
+            killed = rc != 0 and set(failed) == set(tests)
+            ok &= killed
+            print("%-32s %s (exit %d; failing %d of %d: %s)" % (
+                name, "KILLED" if killed else "SURVIVED", rc, len(failed), len(tests), failed), flush=True)
+    print("ALL MUTANTS KILLED" if ok else "NOT ALL MUTANTS KILLED", flush=True)
+    return 0 if ok else 1
+
+
 if __name__ == "__main__":
+    if "--mutants" in sys.argv[1:]:        # python3 tests/p02/test_extend.py --mutants [NAME ...]
+        sys.exit(run_mutants([a for a in sys.argv[1:] if a != "--mutants"]))
     unittest.main()
