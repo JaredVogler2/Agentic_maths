@@ -1,66 +1,84 @@
-# P02 SG3: parametric families behind seeds 1 and 2
+# P02 SG3: parametric families behind the known almost-septuples
 
-Written 2026-09-25 on branch `claude/optimistic-babbage-asvdof` (workflow step SG3). Code: `src/p02/families.py`.
-Tests: `tests/p02/test_families.py` (17 tests, about 10 s; `P02_SLOW=1` adds the 3-minute divisibility
-certificate of §4.3). Data and certificates: `results/P02/families/`. Conventions follow
-`research/P02_FROZEN_STATEMENT.md` and `research/P02_STRUCTURE.md` (whose notation R3/R4/R5, d±, e±, k, dimV and
-δ is used throughout). Labels: `PROOF_DRAFT` (derivation with a symbolic or exact computer check, not refereed),
-`VERIFIED_FINITE_RESULT` (exact finite computation), `EXPERIMENTAL_SIGNAL` (heuristic or incomplete search),
-`CANDIDATE_CONSTRUCTION`. Nothing here is `SOLVED`. **No septuple was found, and no new almost-septuple.**
+Written 2026-09-25 on branch `claude/optimistic-babbage-asvdof` (workflow step SG3). This version completes the
+run that a usage limit interrupted: §1–§6 are that run's results (the P4 census is now finished), §7–§10 are new,
+and §11–§13 are updated.
+Code: `src/p02/families.py`. Tests: `tests/p02/test_families.py` (30 tests, about 30 s; `P02_SLOW=1` adds the 3.5-minute divisibility certificate of §4.3). Data and certificates:
+`results/P02/families/`. Conventions follow `research/P02_FROZEN_STATEMENT.md` and `research/P02_STRUCTURE.md`,
+whose notation is used throughout (R3/R4/R5 for regular triples, quadruples and quintuples; d±, e±; hub curve E_T with
+the points S and R; k for the free square classes; dimV). Labels: `PROOF_DRAFT` (a derivation with a symbolic or exact
+computer check, not refereed), `VERIFIED_FINITE_RESULT` (an exact finite computation), `EXPERIMENTAL_SIGNAL` (a
+heuristic or an incomplete search), `CANDIDATE_CONSTRUCTION`. Nothing here is `SOLVED`.
+
+**No septuple was found, no new almost-septuple was found, and no one-parameter family of almost-septuples was
+constructed.** Nothing was saved under `results/P02/candidates/`.
 
 ```
-python3 -m src.p02.families                          # seeds in the new coordinates (instant)
-python3 -m src.p02.families --symbolic --seed1-checks # sympy proofs of §2-3, PARI checks of §4 (~7 s)
-python3 -m src.p02.families --seed1-certificate 5100  # + the divisibility certificate of §4.3 (~3 min)
-python3 -m src.p02.families --seed1-points 1000       # rational points of the seed-1 curve (~4 min)
-python3 -m src.p02.families --p4-census 45 100000 --checkpoint C.json   # the P4 census of §3.4 (resumable)
-python3 -m src.p02.families --verify                  # certificates + both verifiers
-python3 tests/p02/test_families.py -v
+python3 -m src.p02.families                            # seeds 1, 2 in P4 coordinates, DKP a, b in Markov coordinates
+python3 -m src.p02.families --symbolic --seed1-checks   # sympy (P4, apex-root, twin-d identities) + seed-1 curve (~15 s)
+python3 -m src.p02.families --chain --dkp-slices        # R-chain facts; genus bounds of DKP slices mod p (~40 s)
+python3 -m src.p02.families --seed1-certificate 5100    # + the divisibility certificate of section 4.3 (~3 min)
+python3 -m src.p02.families --seed1-points 1000         # rational points of the seed-1 curve (~4 min)
+python3 -m src.p02.families --p4-census 60 100000 --checkpoint C.json --budget 1500     # the P4 census (resumable)
+python3 -m src.p02.families --dkp-search a 19 --checkpoint A.json --budget 1500        # DKP-a surface search (resumable)
+python3 -m src.p02.families --chain-search 7            # R-chain squares on small triples (~47 s)
+python3 -m src.p02.families --classes                   # self-squaring classes: apexes and rational builds (~5 min)
+python3 -m src.p02.families --verify                    # certificates + both verifiers
+python3 tests/p02/test_families.py -v                   # P02_SLOW=1 adds the 3-minute certificate
 ```
 
 ## 0. Summary
 
-The task asked for explicit one- or two-parameter families of quintuples with two sextuple extensions, starting
-with the mechanisms behind seed 2 (type A) and seed 1 (type B), and for the septuple condition on each family.
-What was found:
+The task: for the top-ranked almost-septuple mechanisms, starting with the ones behind seed 2 (type A) and seed 1
+(type B), build explicit families of quintuples Q(t) with two sextuple extensions x(t), y(t), and reduce the septuple
+condition x(t)y(t) + 1 = □ to an explicit curve. What was found:
 
-1. **Seeds 1 and 2 have the same six-element core** (`PROOF_DRAFT`, exact check). Both contain a *P4 sextuple*:
-   a Diophantine pair {p, q}, four consecutive regular partners v₋₁, v₀, v₁, v₂ of it ("a walk around the pair"),
-   and the regular quintuple {q, v₋₁, v₀, v₁, v₂}. Seed 1 is P4 + y with two R4 relations; seed 2 is P4 + y with
-   one R5 relation and one accidental square. Type A (seed 2) and type B (seed 1) are two ways of adding a
-   seventh element to the same surface.
-2. **Walk coordinates** (`PROOF_DRAFT`). The regular quadruples {p, q, u, v} are exactly the steps of a linear map
-   M = [[ρ, p], [q, ρ]] (ρ² = pq + 1) acting on the conic q α² − p β² = q − p. This linearises the three R4
-   relations of the core.
-3. **The P4 surface is explicit** (`PROOF_DRAFT`, sympy). Writing S = v₀ + v₁, the R5 relation becomes an octic in S
-   that factors; the component through the seeds is a quadratic in S whose discriminant is a conic in p. The
-   resulting surface is **rational**, with coordinates (ρ, u), and the P4 sextuples are exactly the rational points
-   (ρ, u) at which two explicit polynomials h₁(ρ, u) and h₂(ρ, u) = h₁(−ρ, −u) are both squares. Each w² = hᵢ is an
-   elliptic K3 surface over the ρ-line, so the P4 sextuples are the rational points of a fibre product of two K3
-   surfaces, fibred over the ρ-line in curves of genus 5.
-4. **Census of P4 sextuples** (`VERIFIED_FINITE_RESULT` for the searched box). The fibration gives an efficient
-   search: 26 P4 sextuples up to sign, among them seeds 1 and 2, all accepted by both verifiers. The only
-   almost-septuples obtained from them by regular extensions are seeds 1 and 2 themselves.
-5. **Seed 1 is sporadic** (`PROOF_DRAFT`). The seed-1 relation curve C₁ (a curve, since dimV = 1) maps onto an explicit
-   irreducible plane curve g(ρ, p) = 0 of bidegree (24, 10). Its discriminant has 49 simple roots, so Riemann–Hurwitz
-   gives **geometric genus ≥ 16**. Hence (Faltings) there are only finitely many seed-1-type almost-septuples on this
-   component, and **no one-parameter family of seed-1 type exists**. The other components of the same resultant have
-   genus ≥ 16 and (mod p) ≥ 20. A complete search of the ρ-box |num|, den ≤ 1000 finds only seed 1 and
-   nine degenerate points.
-6. **Seed 2**: its almost-septuples are the rational points of a double cover Y′ of the P4 surface. Y′ is fibred over
-   the ρ-line in curves of genus ≥ 9 (`PROOF_DRAFT`), so it has no family along that fibration. No other curve of low
-   genus was found on it (`EXPERIMENTAL_SIGNAL`: searches in §6).
-7. **Rational curves on the P4 surface**: every rational curve found (odd sections of the K3 fibration, lines,
-   conics in (ρ, u)) is a degenerate locus (a zero or repeated element). No non-degenerate family of P4 sextuples was
-   found (`EXPERIMENTAL_SIGNAL`).
-8. **DKP a/b** (self-squaring surfaces): reduced to one equation on the twin-d 3-fold (§7). Their geometry, and hence
-   the existence of families, is **open**.
+1. **Seeds 1 and 2 share a six-element core** (`PROOF_DRAFT`, exact; §2). Both contain a *P4 sextuple*: a pair {p, q},
+   four consecutive regular partners of it ("a walk"), and one regular quintuple. The P4 sextuples form an explicit
+   surface: a rational (ρ, u)-plane with two square conditions h₁ = □ and h₂ = □, the fibre product of two elliptic
+   K3 surfaces (§3). The census of that surface is now complete to ρ-height 60: **30 P4 sextuples up to sign**, all
+   accepted by both verifiers (`VERIFIED_FINITE_RESULT` for the box).
+2. **Seed 1 is sporadic** (`PROOF_DRAFT`; §4). Its relation curve has geometric genus ≥ 16, so it has finitely many
+   rational points (Faltings). No one-parameter family of seed-1 type exists. Up to ρ-height 1000 its only
+   non-degenerate point is seed 1.
+3. **Seed 2**: its almost-septuples are the rational points of a double cover of the P4 surface, fibred in curves of
+   genus ≥ 9 over the ρ-line (`PROOF_DRAFT`; §5). No family along that fibration; none found otherwise.
+4. **Apex-root coordinates** (`PROOF_DRAFT`, sympy; §7). Write every partner x of a fixed element a as x = (X² − 1)/a.
+   Then each regular relation through a factors into polynomials in the roots: a regular triple is a translation
+   Y = ±X ± a, a regular quadruple is a point of the Markov-type cubic X² + Y² + Z² − 2XYZ = 1 + a², and a regular
+   quintuple is a point of (X²−1)(Y²−1)(Z²−1)(W²−1) = a²(X² + Y² + Z² + W² − 2XYZW − a² − 2).
+5. **The DKP surfaces are now explicit** (`PROOF_DRAFT` for the models, `VERIFIED_FINITE_RESULT` for the searches;
+   §8). In apex-root coordinates a twin-d quintuple is a point (m, n, λ) of a rational 3-space plus one square root
+   (the twin-d square). DKP a sits at (m, n, λ) = (481/336, 247/32, 126635/32256), and DKP b at
+   (247/176, 143/72, −143491/63360). Over the (m, n)-plane the DKP-a surface V_a has components of degree 20 (four
+   up to negation), and the DKP-b surface V_b components of degrees 22 and 24. Every rational point of either
+   surface is an almost-septuple, and a septuple iff one more square holds. A complete search of all Markov points
+   with 0 < m, n and max height ≤ 19 finds **no rational point on either surface** (the known points have Markov
+   height 481 and 247, far outside the box). The curves through DKP a and DKP b cut out by fixing one Markov
+   coordinate have genus ≥ 29 to 43 (bounds modulo a prime, `EXPERIMENTAL_SIGNAL`).
+6. **Single-hub obstruction** (`PROOF_DRAFT`; §9.1). On a fixed triple curve E_T, a fixed rational w with w·x(P) + 1 = □
+   for infinitely many coset points P must lie in T (Faltings, via a genus-2 double cover). So on one hub with one
+   moving point, the only automatic partners of the moving point are T itself and its translates with an even divisor
+   (D = ±R is the one known); any other square holds at finitely many P. The largest automatic configurations known
+   are the DKMS sextuple (R of order 3) and the 4-cycle with 19/21 squares (R of order 4). An almost-septuple family
+   needs relations on at least two hubs, which is what the self-squaring classes provide.
+7. **Other natural families tried** (§9): R-chains T ∪ {x(S + kR)} (18/21 squares for every triple; the chain-sextuple
+   condition is an irreducible polynomial of degrees (10, 6, 6) in (abc, a+b+c, rst); no chain square among 153,020
+   small triples); period-3 pair walks (pq = −3/4: an explicit rational two-parameter family of Diophantine
+   quintuples, verified by both verifiers at 133 specialisations, whose sextuple condition has fibres of genus 7); DKMS
+   sextuples plus regular extensions (15 structural candidates with 4 of 6 squares, none with 5 of 6, in 150
+   sextuples).
+8. **Relation classes** (§10): of the 181 self-squaring classes, 64 have a vertex that lies in every relation (so
+   they are polynomial in apex roots), 20 have a rational build with one equation (the surface is a hypersurface in
+   the rational 3-fold of triples), and none is rational by construction. DKP a and b have no rational build: the
+   twin-d square is unavoidable.
 
-So, for the two mechanisms the task singled out, no parametric family exists (seed 1, proved modulo the stated
-computations) or none was found (seed 2), and the septuple condition cannot become a single curve through either
-seed. The septuple question for seed-1 type is a question about the finitely many rational points of a curve of
-genus ≥ 16. The heuristic count of `research/P02_STRUCTURE.md` §5 already predicted this: seeds 1 and 2 have δ_Q = 0.
-The mechanisms with δ_Q = 1 (DKP a/b and seed 3) remain the candidates for SG3.
+So for the two mechanisms the task named, no parametric family exists (seed 1: proof modulo the computations of §4) or
+none was found (seed 2). For the top-ranked DKP mechanism the surfaces are now explicit, but they have no rational
+points of small height and no fibration of genus ≤ 1 is known. The septuple question for each mechanism is now a
+question about explicit varieties: the finite set C₁(Q) (seed 1), a double cover of V_a or V_b (DKP), and the double
+cover Y′ of the P4 surface (seed 2). None of them has been reduced to a curve of genus ≤ 1, which is what the task
+hoped for.
 
 ## 1. Walk coordinates (`PROOF_DRAFT`; `families.walk`, `p4_symbolic_checks()["walk_step"]`)
 
@@ -85,9 +103,8 @@ The tests check all of this on 25 random walks. The eigenvector coordinate ζ of
 closed form v = [(q−p)(ζ + ζ⁻¹) − 2(p+q)]/(4pq), with M acting as ζ ↦ (ρ + √(pq))² ζ. This is the classical
 Chebyshev description of regular chains, and is not used below.
 
-On the three degenerate fibres ρ ∈ {0, ±1/2}, M has finite order up to sign (pq = −1: period 2; pq = −3/4: period 3,
-so v₂ = v₋₁), and ρ = ±1 means pq = 0. These fibres are excluded throughout; the test `test_period_three_at_rho_half`
-checks the period-3 collapse.
+On the degenerate fibres ρ ∈ {0, ±1/2}, M has finite order up to sign (pq = −1: period 2; pq = −3/4: period 3, so
+v₂ = v₋₁), and ρ = ±1 means pq = 0. These fibres are excluded from §2–§6. §9.3 uses the period-3 fibre on purpose.
 
 ## 2. The common core of seeds 1 and 2 (`PROOF_DRAFT`, exact)
 
@@ -128,10 +145,10 @@ with
 
 (`families.p4_coeffs`.) At the level of θ = α₀/β₀ the same relation is a polynomial of degrees (16, 32, 24) in
 (θ, ρ, p) that factors over Q into two components B, B′ = B(ρ → −ρ) of degrees (4, 9, 6) and two components A, A′ of
-degrees (4, 7, 6) (Singular 4.3.2 `factorize`; the exact division by B is re-checked in `seed1_curve_checks`). The
-seeds lie on B (seed 1) and on B′ (seed 2), and B, B′ map onto f(S; p, ±ρ) = 0 under θ ↦ S. The components A, A′ map to
-g₄. They also carry non-degenerate P4 configurations (numerically checked), but they are not analysed here; §3–§6
-concern the B-type only.
+degrees (4, 7, 6) (Singular 4.3.2 `factorize`, interrupted run; the exact division by B is re-checked in
+`seed1_curve_checks`). The seeds lie on B (seed 1) and on B′ (seed 2), and B, B′ map onto f(S; p, ±ρ) = 0 under
+θ ↦ S. The components A, A′ map to g₄. They also carry non-degenerate P4 configurations (numerically checked in the
+interrupted run), but they are not analysed here; §3–§6 concern the B-type only.
 
 The discriminant of f in S is
 
@@ -160,9 +177,8 @@ Here
 
 **Theorem (`PROOF_DRAFT`).** Apart from the degenerate loci (a zero or repeated element; the fibres ρ ∈ {0, ±1, ±1/2};
 u = 0; ρ + u = 0; 2ρ³ − ρ + u = 0; p = 0), the B-type P4 sextuples are exactly `p4_from_ru(ρ, u)` for the rational
-points with h₁(ρ, u) = □ and h₂(ρ, u) = □. The map (ρ, u) ↦ (a_i) is `families.p4_from_ru`. The seeds are at
-(ρ, u) = (13/6, −676/27) (seed 1) and (−41/13, −52111/2197) (seed 2). The involution (ρ, u) ↦ (−ρ, −u) swaps h₁ and h₂
-and maps a sextuple to its negative {−a_i}.
+points with h₁(ρ, u) = □ and h₂(ρ, u) = □. The seeds are at (ρ, u) = (13/6, −676/27) (seed 1) and
+(−41/13, −52111/2197) (seed 2). The involution (ρ, u) ↦ (−ρ, −u) swaps h₁ and h₂ and maps a sextuple to its negative.
 
 ### 3.3 Geometry (`PROOF_DRAFT`; PARI, `test_k3_invariants`)
 
@@ -183,13 +199,15 @@ and maps a sextuple to its negative {−a_i}.
 
 ### 3.4 Census (`VERIFIED_FINITE_RESULT` for the box; `families.p4_census`, `results/P02/families/p4_census.json`)
 
-For every ρ = n/d with max(|n|, d) ≤ H (except the degenerate fibres), `hyperellratpoints` lists the rational points
-of w² = h₁(ρ, u) with u of naive height ≤ B. Those with h₂(ρ, u) = □ are then built into sextuples and checked
-exactly (Diophantine, three R4, one R5). CENSUS_LINE
-
-Each sextuple is listed with its (ρ, u), and each appears together with its negative. Both verifiers accept all of
-them under `--strict` (§9). This box is not complete for the surface: Y_ρ has genus 5, so the points of each fibre
-are finite, but the search only lists u of height ≤ B on the elliptic fibre X₁,ρ.
+For every ρ = n/d with max(|n|, d) ≤ 60, except the degenerate fibres (4,402 values of ρ), `hyperellratpoints`
+lists the rational points of w² = h₁(ρ, u) with u of naive height ≤ 10⁵. Those with h₂(ρ, u) = □ are built into
+sextuples and checked exactly (Diophantine, three R4, one R5). The result: **60 hits, i.e. 30 P4 sextuples up to
+sign**, each listed with its (ρ, u) and each present together with its negative. Both verifiers accept all 60 under
+`--strict` (§11). The first 2,450 values of ρ were searched by the interrupted run and the rest in this session, with
+the same code; the complete height (every ρ of height ≤ 60 done) is recorded in the file. The 30 sextuples up to sign
+have ρ-heights between 9 and 55; seed 1 (ρ = 13/6) and seed 2 (ρ = −41/13) are among them. The box is not complete for
+the surface: Y_ρ has genus 5, so each fibre has finitely many points, but the search only lists u of height ≤ 10⁵ on
+the elliptic fibre X₁,ρ.
 
 ## 4. Seed 1: a curve of genus ≥ 16 (`PROOF_DRAFT`)
 
@@ -251,8 +269,8 @@ seed-1 relations on the A-type P4 surface are not treated here.
 ### 4.4 Rational points of C₁ (`VERIFIED_FINITE_RESULT`; `seed1_curve_points`, `results/P02/families/seed1_curve_points.json`)
 
 For every ρ = n/d with |n|, d ≤ 1000, all rational roots p of g(ρ, p) are computed (PARI `nfroots`, 249 s). There
-are exactly 10 rational points in this box. Besides seed 1, every point is degenerate: (0,0), (±1,0), (1/4,0), (±1/2,0), (3/4, 7/4), (1/2, 3/4) and (−3/2, −5/4). The last three give
-configurations with a zero or repeated element.
+are exactly 10 rational points in this box. Besides seed 1, every point is degenerate: (0, 0), (±1, 0), (1/4, 0),
+(±1/2, 0), (3/4, 7/4), (1/2, 3/4) and (−3/2, −5/4). The last three give configurations with a zero or repeated element.
 
 ## 5. Seed 2 (type A) on the P4 surface
 
@@ -266,10 +284,11 @@ rational functions on Y (every square root involved is a rational function on Y,
 almost-septuples are the rational points of a double cover Y′ → Y. Over each ρ it is a double cover of the genus-5
 curve Y_ρ, so of genus ≥ 2·5 − 1 = 9: **Y′ has no family along the ρ-fibration** (`PROOF_DRAFT`). Other curves on Y′
 would have to come from rational or elliptic curves on Y, and none was found (§6). On the census of §3.4,
-`closure_extensions` tests every regular extension (pair, triple and quadruple) of every sub-tuple. It finds exactly
-the seed-1 and seed-2 seventh elements (and their negatives), and no septuple (`test_census_closure`).
+`closure_extensions` tests every regular extension (pair, triple and quadruple) of every sub-tuple of all 60
+sextuples. It finds exactly the seed-1 and seed-2 seventh elements (and their negatives), and no septuple
+(`test_census_closure`).
 
-## 6. Searching for curves on the P4 surface (`EXPERIMENTAL_SIGNAL`)
+## 6. Searching for curves on the P4 surface (`EXPERIMENTAL_SIGNAL`; interrupted run, not repeated here)
 
 * **Lines and conics in (ρ, u)** through the census points: none contains three points except the trivial
   centrally symmetric conics forced by the ± pairing.
@@ -280,63 +299,310 @@ the seed-1 and seed-2 seventh elements (and their negatives), and no septuple (`
   (aρ³ + bρ)/(cρ² + e) and aρ³ + bρ + c/ρ + e/ρ³ (a, b, c, e of height ≤ 3) were enumerated: −ρ, −ρ³, −2ρ³ + ρ,
   −4ρ³ + 3ρ, (1 − 2ρ²)/ρ and −4ρ³ + 4ρ − 1/ρ. **Every one is degenerate**: p = 0 on −ρ and −2ρ³ + ρ, and a repeated or
   zero element on the others.
-* **Common points.** No two census sextuples share four or more elements.
+* **Common points.** No two census sextuples share an element (re-checked on the 60 sextuples of the finished
+  census; the interrupted run had checked "four or more").
 
 The surface Y has many small rational points but, as far as these searches go, no rational or elliptic curve of
 non-degenerate P4 sextuples.
 
-## 7. The DKP a/b surfaces (status: open)
+## 7. Apex-root coordinates (`PROOF_DRAFT`; `families.apex_symbolic_checks`, exact random checks in the tests)
 
-In walk coordinates, DKP a is a twin-d quintuple W = {p, q, v₋₁, v₀, v₁} (pair {e3, x}, walk (b2, b1, b3)), plus
-b₄ = e(q, v₋₁, v₀, v₁) and y = e(p, v₋₁, v₀, v₁), plus one equation F₄(v₋₁, b₄, p, y) = 0. DKP b is the same shape with
-pair {b1, y}, walk (b3, b4, e2), b₂ = e(y, walk), and x the common root of R5{b1, b2, b3, e2, x} and R4{b2, b4, e2, x}.
-Both are k = 0 surfaces: every rational point is an almost-septuple.
+Fix a ≠ 0, the *apex*, and write each partner x of a (a·x + 1 a square) through its root X = √(ax + 1), so
+x = (X² − 1)/a. With F_k the regularity form of `P02_STRUCTURE.md` §1.1, three polynomial identities hold (sympy, and
+exactly at 60 random rational points):
 
-The obstacle is the parametrisation of W. Over a fixed pair its fibre is a genus-3 curve (a (Z/2)³ cover of the
-θ²-line branched at 0, ∞, p/q and the two roots of the twin-d quadric). Over a fixed (v₀, p) it is a genus-1 curve.
-The extra equation is not symmetric under the walk reversal, so the S-trick of §3.1 does not apply. An exact symbolic
-elimination in (θ, ρ, p) (with the product β₀·w of the two square roots as one quadratic irrationality) was attempted
-in PARI and abandoned after 15 minutes. The previous run's scan (`dkp_scan`, fixing b1 and ρ) searched a
-zero-dimensional slice, so its null result is expected. Recommended next step: compute the slices ρ = const or
-p = const modulo primes, bound their genera by the discriminant method of §4.2, and look for a genus-0 or genus-1
-fibration.
+  a² F₃(a, x, y)       = (Y² − (X + a)²)(Y² − (X − a)²),
+  a² F₄(a, x, y, z)    = M₊ M₋,  M± = X² + Y² + Z² ∓ 2XYZ − 1 − a²,
+  a⁶ F₅(a, x, y, z, w) = P₊ P₋,  P± = (X²−1)(Y²−1)(Z²−1)(W²−1) + a²(a² + 2 − X² − Y² − Z² − W² ∓ 2XYZW).
 
-## 8. Obstructions and answers to the task
+Since X ↦ −X swaps the two factors, a relation through a holds iff the "+" factor vanishes for some choice of the root
+signs. So:
+* a regular triple {a, x, y} is a translation of roots, Y = ±X ± a. For example Euler's a + x + 2X has root X + a;
+* the regular quadruples through a are the rational points of the Markov-type cubic surface X² + Y² + Z² − 2XYZ = 1 + a².
+  Its Vieta involutions Z ↦ 2XY − Z are the swaps d₊ ↔ d₋;
+* the regular quintuples through a are the points of P₊ = 0, which is quadratic in each root. Its Vieta involutions are
+  the swaps e₊ ↔ e₋.
+
+In particular a relation class in which one vertex lies in every relation is a system of multiquadratic polynomial
+equations in the apex roots (64 self-squaring classes, §10). The Vieta involution of one root preserves the relation
+variety only if that element lies in exactly one relation, and in a self-squaring class every element lies in at least
+two. (If an element lay in one relation only, its pairs with the vertices outside that relation would give free square
+classes.) So these varieties do not inherit infinite Vieta orbits. We have not checked the identities against the
+literature; the Markov-type form of regular quadruples is probably known.
+
+## 8. The DKP surfaces
+
+### 8.1 Twin-d quintuples (`PROOF_DRAFT`; `twind_symbolic_checks`)
+
+A twin-d quintuple is {a; b, c; e, f} with R4{a, b, e, f} and R4{a, c, e, f}, i.e. {b, c} = d±(a, e, f). Let u, v, m, n
+be the apex roots of b, c, e, f. Subtracting the two Markov relations of §7 gives (u − v)(u + v − 2mn) = 0, so for
+b ≠ c (after a choice of signs):
+
+  u + v = 2mn,  uv = m² + n² − 1 − a²,  s := (u − v)/2,  s² = (m² − 1)(n² − 1) + a² = a²(ef + 1),
+  t² := a²(bc + 1) = (uv + 1)² − (u + v)² + a² = ((m − n)² − a²)((m + n)² − a²) + a².
+
+The conic s² − a² = K := (m² − 1)(n² − 1) is rational: with λ = s − a, a = (K/λ − λ)/2 and s = (K/λ + λ)/2. So **the
+twin-d quintuples are the double cover t² = ((m−n)² − a²)((m+n)² − a²) + a² of the rational 3-space (m, n, λ)**; t
+(the twin-d square bc + 1) is the only square root. The group {λ, −λ, K/λ, −K/λ} acts on it. λ ↦ K/λ is (a, s) ↦
+(−a, s), which negates every element; λ ↦ −K/λ is (a, s) ↦ (a, −s), which exchanges b and c (and λ ↦ −λ does both).
+
+### 8.2 The surfaces V_a and V_b (`PROOF_DRAFT`; exact checks; `dkpa_configurations`, `dkpb_configurations`)
+
+* **DKP a** (apex b1): {b, c} = {b2, b3}, e = e3, f = x = e4; y = e2 = e(a, b, c, e), b4 = e(a, b, c, f), and the one
+  extra relation R4{b, b4, e, y}. Q = {a, b, c, b4, e}.
+* **DKP b** (apex b4): {b, c} = {b3, e2}, e = y = e1, f = b1; z = b2 = e(a, b, c, e), x = e3 = d(a, z, c), and the one
+  extra relation R5{f, z, b, c, x}. Q = {a, b, c, f, z}.
+
+Both surfaces are self-squaring (`P02_STRUCTURE.md` §5), so every rational point with nonzero, distinct values is an
+almost-septuple with missing pair (x, y). Four of the five DKP-a relations pass through the apex and are therefore
+polynomial in the apex roots (§7); only R4{b, b4, e, y} is not. The known objects sit at
+
+| object | apex a | (m, n, λ) | max height of (m, n) |
+|---|---|---|---|
+| DKP a | 11825/2016 | (481/336, 247/32, 126635/32256) | 481 |
+| DKP b | 497/990 | (247/176, 143/72, −143491/63360) | 247 |
+
+(`DKP_MARKOV`; the tests rebuild both 7-sets exactly from these coordinates.)
+
+**Fibre polynomials** (`dkp_fibre_polynomial`; PARI, exact). Eliminating the added elements by resultants gives, for
+fixed (m, n), a polynomial in λ whose rational roots, together with t ∈ Q, are the points of the surface over (m, n):
+* V_a: degree 160. At five random (m, n) it factors over Q as 8 × (degree 20), and the negation λ ↦ K/λ pairs the
+  eight factors (λ ↦ −λ and λ ↦ −K/λ exchange b and c and map V_a to its mirror image, so they do not act). So
+  **over the (m, n)-plane V_a has eight components of degree 20, four up to negation** (Hilbert irreducibility makes
+  this the generic picture; it is exact only at the sampled points). At the DKP point one degree-20 factor splits off
+  the linear factor of DKP a, and its negation partner splits off −DKP a;
+* V_b: degree 212 = λ¹² · (quadratic)⁸ (spurious) · 4 × (degree 22) · 4 × (degree 24) at five random (m, n), again
+  paired by negation. DKP b lies on a degree-24 factor.
+
+A second, independent derivation of the V_a polynomial (explicit root formulas and norms instead of resultants, used
+by the scratch search below) gives the same factors: 4 × 20 for each of the two sign patterns of (y, b4) modulo t ↦ −t.
+
+### 8.3 Searches (`VERIFIED_FINITE_RESULT` for the box; `dkp_search`, `results/P02/families/dkp{a,b}_search.json`)
+
+For every pair 0 < m, n, m ≠ n, of positive rationals of height ≤ H (m, n > 0 loses nothing: (−m, −n) gives the same
+configurations and (−m, n) exchanges b and c), all rational roots λ of the fibre polynomial are found (`nfroots`), t is
+tested, and every configuration with nonzero, distinct values is rebuilt and checked exactly.
+
+| surface | box | pairs (m, n) | points found | cross-check |
+|---|---|---|---|---|
+| V_a | H = 19 | 56,406 | **none** | the known DKP a is found at its own (m, n) |
+| V_b | H = 19 | 56,406 | **none** | the known DKP b is found at its own (m, n) |
+
+Each box was searched twice, with independently written code. V_a: by `dkp_search` (resultant form of the fibre
+polynomial; `results/P02/families/dkpa_search.json`) and by the scratch script `dkp/dkpa_search.py`
+(explicit root formulas for y and b4 and the norm over t; about 35 minutes). V_b: by the scratch script
+`dkp/dkpb_search.py` (resultant form, its own reconstruction code; about 45 minutes) and by `dkp_search`
+(«DKPBREPO»). All found nothing.
+
+A point with fails = [] would be a septuple (and a zero square xy = −1 would appear as a septuple with the
+ZERO_SQUARE flag). None occurred.
+
+### 8.4 The septuple condition
+
+On V_a the septuple condition is f·y + 1 = □, i.e. (n² − 1)(η² − 1) + a² = □ where η is the apex root of y: by §7 this
+says that the triple {a, x, y} has a rational regular extension d(a, x, y). On V_b it is e·x + 1 = □. Since both
+surfaces are self-squaring, **the DKP-type septuples are exactly the rational points of an explicit double cover of V_a
+or V_b** (`PROOF_DRAFT`). The locus xy = −1 is a curve on each surface whose points would be ZERO_SQUARE septuples;
+the searches of §8.3 cover it within their boxes and found nothing.
+
+### 8.5 Status
+
+The DKP surfaces are explicit, with an effective point search. We did not compute their Kodaira dimension. The curves
+through the known points cut out by fixing one coordinate were bounded modulo a prime (`dkp_slice_genus_bound`,
+`--dkp-slices`). The slice polynomial is computed over F_ℓ, Singular factors it, and Riemann–Hurwitz is applied to the
+simple roots (coprime to the leading coefficient) of the two discriminants of the factor through the known point:
+
+| surface | fixed coordinate | factor through the known point, bidegree | genus ≥ (both projections) |
+|---|---|---|---|
+| V_a | m = 481/336 | (20, 22) in (λ, n) | 28, 29 |
+| V_a | n = 247/32 | (20, 22) in (λ, m) | 29, 30 |
+| V_a | ρ² = e3·x + 1 = (1469/880)² (walk coordinates, interrupted run) | (28, 40) in (θ, p) | 38, 38 |
+| V_b | m = 247/176 | (24, 26) in (λ, n) | 32, 36 |
+| V_b | n = 143/72 | (24, 28) in (λ, m) | 41, 43 |
+
+ℓ = 1000003, and the first four rows give the same numbers modulo 1000033. The genus of a reduction can only be
+smaller than the genus of the rational curve, so these are lower bounds for the rational component through the known
+point *provided* that component reduces to the factor found (not checked). Label: `EXPERIMENTAL_SIGNAL` (a mod-p
+computation), `PROOF_DRAFT` modulo that bookkeeping. In the ρ-slice the interrupted run wrote V_a in walk coordinates
+around the pair {e3, x} (θ = α₀/β₀ for v₀ = b1, p = e3), and its bound was recomputed here (scratch
+`fam/dkpa_genus_r.py`). So none of these five curves through DKP a or DKP b has genus ≤ 1. No curve of genus ≤ 1 on
+V_a or V_b is known, and no rational point other than the DKP objects and their negatives. This is `EXPERIMENTAL_SIGNAL`
+that the DKP mechanism is sporadic like seed 1; it is not a proof, since other curves on the surfaces are not
+excluded.
+
+## 9. Other natural families, and why they stop short
+
+### 9.1 A single hub gives at most the DKMS sextuple automatically (`PROOF_DRAFT`)
+
+**Lemma.** Let T = {a, b, c} be a Diophantine triple, E = E_T, and w a nonzero rational. If w·x(P) + 1 is a rational
+square for infinitely many points P ∈ S + 2E(Q), then w ∈ {a, b, c}.
+
+*Proof.* On E the function w·x + 1 has divisor (P₀) + (−P₀) − 2(O), where x(P₀) = −1/w. If P₀ is not a 2-torsion point,
+the curve z² = w·x(P) + 1 is a double cover of E branched at two points, so it has genus 2 and finitely many rational
+points (Faltings). Hence P₀ is 2-torsion, x(P₀) ∈ {−1/a, −1/b, −1/c}, and w ∈ {a, b, c}. ∎
+
+The same argument applies to x(P)·x(P + D) + 1 for a fixed D ∈ E(Q): it is a square for infinitely many P only if its
+divisor on E is even. By Dujella's identity this holds for D = ±R, which is why T ∪ {x(P), x(P ± R)} are regular
+quintuples. We did not classify all such D; no other automatic translate is known to us (`EXPERIMENTAL_SIGNAL`).
+
+**Consequence.** Take one hub T and one moving coset point P, and suppose every other element is either fixed or a
+translate x(P + D) by a fixed point D. By the lemma the fixed elements lie in T. Two translates are compatible for
+infinitely many P only if their difference D has an even divisor in the sense above; with the known case D = ±R, and
+D = ±2R exactly when R has order 3 (then 2R = −R; the frozen statement §4), the largest configurations are the DKMS
+sextuple T ∪ {x(P), x(P + R), x(P + 2R)} (R of order 3) and the 4-cycle with 19/21 squares (R of order 4,
+`P02_STRUCTURE.md` §6.3). An almost-septuple needs one more square, and on a fixed hub that square holds for finitely
+many P; the genus-3 obstruction of the frozen statement §4 is the special case of the square G(T ∪ x(P)). A
+one-parameter family of almost-septuples therefore needs either an unknown automatic translate or relations on at least
+two hubs, as in the self-squaring classes (§8, §10).
+
+### 9.2 R-chains (`PROOF_DRAFT`; `families.chain`, `chain_symbolic`, `chain_search`)
+
+On E_T put c_k = x(S + kR) (or x(S − kR); the sign of y(R) decides, tested against the group law). Then c₀ = 0,
+c±₁ = d±(T), every c_k extends T, T ∪ {c_k, c_{k+1}} is a regular quintuple, and the translation by R acts through the
+recurrence
+
+  c_{k+1} + c_{k−1} = σ_T(c_k) := 2[(C + c)(Ac + 1) + 2(A + Bc)]/(Ac − 1)²,  c_{k−1}c_{k+1} + 1 = G(T ∪ c_k)/(Ac_k − 1)²
+
+(A = abc, B = ab + ac + bc, C = a + b + c, G = `sextuple_discriminant`). So the chain depends only on (A, C, ρ) with
+ρ = rst and B = ρ² − A² − AC − 1, and c₂ = 4ρ(2ρ² + (4A + C)ρ + 2A² + AC − 1)/(2Aρ + 2A² + AC − 1)².
+
+The 7-set T ∪ {c₁, c₂, c₃, c₄} has 18 of its 21 squares for every triple. The other three are c₁c₃ + 1 (then
+T ∪ {c₁, c₂, c₃} is a "chain sextuple"), c₂c₄ + 1 and c₁c₄ + 1. So chain almost-septuples are the rational points of a
+(Z/2)²-cover of the rational 3-fold of triples, and chain septuples those of a (Z/2)³-cover. The polynomials involved
+are large:
+* the numerator of G(c₂) (the chain-sextuple condition) is **irreducible of degrees (10, 6, 6) in (A, C, ρ)** (PARI);
+* on regular triples (a, r) the three conditions have odd parts of bidegree (16, 32), (28, 56)·(4, 8) and (28, 56)
+  (scratch `chain/chain_regular.py`);
+* the self-squaring class 175 of §10 (index in `self_squaring_classes.json`) is a chain class. There the relation R5{t₀, t₁, c₁, c₂, c₄} explains c₂c₄ and
+  c₁c₄, so every rational point of that surface in triple space is an almost-septuple with missing pair (c₁, c₃), and it
+  is a septuple iff T ∪ {c₁, c₂, c₃} is a chain sextuple. Over one sample pair (t₀, t₁) = (3/2, 32/27) the surface has
+  degree 168 = 4 × (17 + 25) in the conic parameter of t₂ (scratch `chain/sigma175.py`).
+
+`chain_search(7)` tests the 153,020 non-degenerate triples {a, (r² − 1)/a, c(m)} with a, r, m of height ≤ 7 (47 s;
+height 5 gives 22,345). **None has any of the three chain squares** (`VERIFIED_FINITE_RESULT` for this box).
+
+### 9.3 Period-3 pair walks: a rational family of quintuples (`PROOF_DRAFT`; `period3_quintuple`)
+
+For pq = −3/4 (ρ = 1/2) the walk matrix satisfies M³ = −I, so the walk closes after three steps. Hence
+**W₃(p, m) = {p, −3/(4p), v₀, v₁, v₂} is a Diophantine quintuple for every p and every conic slope m**, with all ten
+squares automatic and the three regular quadruples {p, q, v_i, v_{i+1}}. This is an explicit rational two-parameter
+family (derived here; presumably known). Both verifiers accept it under `--strict` at 133 specialisations
+(`certs_5.jsonl`: p ∈ {2, 3/2, 5/3, −7/4, 9/5, −11/3}, slopes k/7 with 0 < |k| ≤ 12, minus degenerate ones). W₃ is not a
+regular quintuple (at 190 tested points). Its regular candidates are e*(p, q, v_i, v_{i+1}) (missing v_{i+2}) and
+e±(p, v₀, v₁, v₂), e±(q, v₀, v₁, v₂) (missing q, resp. p), each compatible with exactly 4 of the 5 elements at the
+point tested (scratch `per3/`). The
+sextuple condition for e*(p, q, v₀, v₁) has a single odd factor, of bidegree **(20, 16)** in (p, m)
+(`period3_sextuple_condition`). So over each p it is a hyperelliptic curve of genus 7: this family does not give a
+family of sextuples, let alone almost-septuples.
+
+### 9.4 DKMS sextuples plus one regular extension (`VERIFIED_FINITE_RESULT`; `dkms_candidate_census`)
+
+The DKMS family T(t) ∪ {d, e₊, e₋} is a two-dimensional family of sextuples: an elliptic surface over the t-line. On 150 of its sextuples (the five rank-one t, coset points B + 2kG with |k| ≤ 5 and three coset bases), each
+regular candidate (every d± and e± of every sub-triple and sub-quadruple) misses 2, 3 or 4 elements. The counts are
+2,250, 5,856 and 4,044, i.e. exactly 15 structural candidates with 4 of 6 squares per sextuple and **none with 5 of 6**.
+The fifth square would be one more condition on the elliptic surface, and by §9.1 it is not automatic.
+
+## 10. Relation classes: apexes and rational builds (`VERIFIED_FINITE_RESULT` for the enumeration; `--classes`)
+
+A *build* adds the seven vertices of a relation class one at a time (vertices 0–4 = Q, 5 = x, 6 = y):
+* a free vertex constrained by at most two squares with built vertices is a rational parameter (a conic through 0);
+* a vertex that is the last vertex of a relation is *determined*, and rational if its determining set is already known
+  to be Diophantine;
+* relations whose vertices are all built are equations;
+* known squares propagate through the square-class identities of the active relations.
+
+A class has a *rational build with e equations* if some build needs no double cover and no elliptic step and has 2 + e
+free vertices (`rational_builds`). For the 181 self-squaring classes of `P02_STRUCTURE.md` §6 (5 relations,
+dimV = 2, k = 0), `results/P02/families/self_squaring_classes.json` records:
+* **64 classes have a common apex** (a vertex in all five relations), 9 of them two. For these the whole
+  relation variety is a system of multiquadratic equations in apex roots (§7). Neither DKP a nor DKP b is among them:
+  R4{b2, b4, e3, e2} misses the apex b1;
+* **20 classes have a rational build with one equation** (8 of them also have a common apex). There the surface is a
+  hypersurface in the rational 3-fold of triples. Examples (indices in the JSON file): the chain class 175 of §9.2, and
+  class 131, whose relation R5{t₀, t₁, c₋₁, c₁, c₃} makes T ∪ {c₋₁, c₁, c₂, c₃} an almost-septuple with missing pair
+  (c₋₁, c₂). In both, every relation contains the pair {t₀, t₁};
+* **no class has a build with two free vertices**, so no self-squaring class is rational by construction;
+* **the other 161 classes, DKP a and DKP b among them, need a double cover or an elliptic step**. For DKP a it is the
+  twin-d square of §8.1.
+
+Whether any of the unseen classes has non-degenerate rational points is not decided here. For the rational-build
+classes the fibre over a pair (t₀, t₁) is a univariate polynomial in the conic parameter of t₂ (degree 168 for class
+175 at the sample of §9.2), so the search method of §8.3 applies; it was not run beyond that sample.
+
+## 11. Obstructions and answers to the task
 
 | mechanism | variety | result | label |
 |---|---|---|---|
-| walk + R5 (P4 core) | surface Y = X₁ ×_{A²} X₂, rational S-level model | explicit; 26 sextuples ± in the census box | `PROOF_DRAFT` / `VERIFIED_FINITE_RESULT` |
-| seed 1 (P4 + two R4) | curve C₁, genus ≥ 16 | finitely many; no family; only seed 1 up to ρ-height 1000 | `PROOF_DRAFT` / `VERIFIED_FINITE_RESULT` |
-| seed 2 (P4 + R5 + square) | double cover Y′ of Y, ρ-fibres of genus ≥ 9 | no family along the fibration; none found otherwise | `PROOF_DRAFT` / `EXPERIMENTAL_SIGNAL` |
-| order-3 (DKMS) | — | the natural type-A extension collapses (x = y or y = v; frozen statement §4) | `PROOF_DRAFT` (known) |
-| DKP a/b (self-squaring) | surfaces V_a, V_b | open | — |
+| walk + R5 (P4 core) | surface Y = X₁ ×_{A²} X₂ over a rational (ρ, u)-plane | explicit; 30 sextuples up to sign with ρ-height ≤ 60 | `PROOF_DRAFT` / `VERIFIED_FINITE_RESULT` |
+| seed 1 (P4 + two R4) | curve C₁, genus ≥ 16 | finitely many points; no family; only seed 1 up to ρ-height 1000 | `PROOF_DRAFT` / `VERIFIED_FINITE_RESULT` |
+| seed 2 (P4 + R5 + one square) | double cover Y′ of Y, ρ-fibres of genus ≥ 9 | no family along the fibration; none found otherwise | `PROOF_DRAFT` / `EXPERIMENTAL_SIGNAL` |
+| DKP a (self-squaring) | V_a: components of degree 20 over the Markov (m, n)-plane | explicit; no rational point with (m, n)-height ≤ 19; the m-, n- and ρ-slices through DKP a have genus ≥ 29, 30, 38 mod p; no family found | `PROOF_DRAFT` / `VERIFIED_FINITE_RESULT` |
+| DKP b (self-squaring) | V_b: degree 22 and 24 over the Markov plane | explicit; no rational point with (m, n)-height ≤ 19; the m- and n-slices through DKP b have genus ≥ 36, 43 mod p; no family found | `PROOF_DRAFT` / `VERIFIED_FINITE_RESULT` |
+| one hub, one moving point | E_T | only T and R-translates are automatic partners; beyond DKMS and the 4-cycle every square is a genus ≥ 2 condition | `PROOF_DRAFT` (lemma) / `EXPERIMENTAL_SIGNAL` (translates) |
+| R-chains, class 175 | (Z/2)²-cover of triple space | chain-sextuple condition irreducible of degrees (10, 6, 6); no chain square up to parameter height 7 | `PROOF_DRAFT` / `VERIFIED_FINITE_RESULT` |
+| period-3 walks | rational quintuple family | sextuple condition: genus-7 fibres | `PROOF_DRAFT` |
+| DKMS + regular extension | elliptic surface | 15 candidates with 4/6 per sextuple, none with 5/6 in 150 | `VERIFIED_FINITE_RESULT` |
+| order 3 (DKMS 3-cycle) | — | the natural type-A extension collapses (x = y or y = v; frozen statement §4) | `PROOF_DRAFT` (known) |
 
-* **"Construct Q(t) with x(t), y(t)"**: not possible for seed-1 type (finiteness), and not achieved for seed-2 type.
-* **"Show that the family passes through a known seed (or explain why not)"**: the seed-1 relation curve through seed 1
-  has genus ≥ 16; seed 2 lies on the P4 surface Y, whose fibration through seed 2 has genus-5 fibres, and on the double
-  cover Y′, whose fibres have genus ≥ 9.
-* **Septuple condition**: for seed-1 type it is a question about the finite set C₁(Q). For seed-2 type it is the fourth
-  square h₄ on Y′, i.e. a (Z/2)⁴ cover of the (ρ, u)-plane given by h₁, h₂, h₃, h₄.
+Answers to the task's four requests:
+* **Families Q(t) with x(t), y(t).** None was constructed. For seed 1 none exists (finiteness, §4). For seed 2 and
+  DKP a/b none was found, and §9.1 explains why constructions on one hub cannot give one. The only explicit rational
+  families produced are building blocks: the P4 plane (sextuples after two squares), the twin-d 3-space (one square),
+  R-chains (rational in the triple), and the period-3 quintuples, which are verified at 133 specialisations.
+* **Passing through a known seed.** Seed 1 lies on a curve of genus ≥ 16. Seed 2 lies on Y′, whose ρ-fibres have
+  genus ≥ 9. DKP a and DKP b lie on the explicit surfaces V_a and V_b, and the coordinate slices through them have
+  genus ≥ 29 (mod-p bounds); no curve of genus ≤ 1 through them is known.
+* **The septuple condition.** Seed 1: a question about the finite set C₁(Q). Seed 2: the fourth square h₄ on Y′.
+  DKP: an explicit double cover of V_a or V_b (§8.4). None has been reduced to a curve of genus ≤ 1, so no
+  squarefree-part/genus/rank computation of a family curve F(t) was possible.
+* **Obstructions.** The order-3 collapse (known), the genus bound for seed 1, the ρ-fibration bound for seed 2, and
+  the single-hub lemma of §9.1.
 
-## 9. Verification record
+## 12. Verification record
 
-* `python3 -m src.p02.families --verify` writes `results/P02/families/certs_6.jsonl` (the census sextuples) and
-  `certs_7.jsonl` (seeds 1 and 2 rebuilt from their (ρ, u)). It runs `verifiers/p02_verify.py` and `verifiers/p02_verify.c`
-  (gcc -O2 -std=c99, -lgmp) in `--stream --strict` mode. VERIFY_LINE Their outputs are stored next to the
-  certificates (`verify_{6,7}_{python,c}.out`).
-* `python3 tests/p02/test_families.py`: TEST_LINE
-* Tools: PARI 2.15.4 (cypari2), sympy 1.14.0, Python 3.11, Singular 4.3.2 (Ubuntu package `singular`,
-  1:4.3.2-p10+ds-1.1build1, installed by apt during the interrupted first run of this step; recorded here), gcc 13.3,
-  GMP 6.
-* Scratch computations (resultants, CRT, the census runs):
+* `python3 -m src.p02.families --verify` writes `results/P02/families/certs_{5,6,7}.jsonl` and runs
+  `verifiers/p02_verify.py` and `verifiers/p02_verify.c` (gcc -O2 -std=c99, -lgmp) in `--stream --size k --strict`
+  mode. Their outputs are stored next to the certificates (`verify_{5,6,7}_{python,c}.out`). Verdicts (Python, C):
+  * size 5: the 133 period-3 quintuples: ACCEPT, ACCEPT;
+  * size 6: the 60 P4 sextuples of the census (30 up to sign): ACCEPT, ACCEPT;
+  * size 7: seeds 1 and 2 rebuilt from their P4 coordinates, and DKP a and DKP b rebuilt from their Markov coordinates:
+    REJECT, REJECT, each with nonsquare_list = [[6, 7]] exactly and no zero square.
+
+  SHA-256 of the certificate files: `certs_5.jsonl` a0bb546f6c4f8a0632db2a4cc04382e779b77ae64ece359b4971131008644575,
+  `certs_6.jsonl` cd21759ceadd0928b666857252e47712cd8e01fc2bc7048885a0c9839abbf6ad, `certs_7.jsonl`
+  b8ecc1f893d08685650b10d6cda0d5a9f7f4969f4c4f6d553c039e4a34cbb238. The verifiers are unchanged from
+  `P02_STRUCTURE.md` §8 (`p02_verify.py` 4d0c6c5efd1e3fc81b88bf545036d78fa4b1b4eae2138558bc83d151c5d8ccf0,
+  `p02_verify.c` ce279b794fa602e611bf643e948ad23861661150b6087a27aee7b2d1c2030352).
+* `python3 tests/p02/test_families.py`: 30 tests OK (1 skipped) in 27 s on 2026-09-25, with PARI, sympy and both
+  verifiers available; with `P02_SLOW=1` the divisibility-certificate test also passes (214 s). The tests re-derive
+  the walk, P4, apex-root, twin-d, chain and period-3 identities with their own F_k, square test and group law; rebuild
+  the seeds and the DKP objects from their coordinates; re-verify every stored census and search record; and run both
+  verifiers on every certificate.
+* Tools: PARI 2.15.4 (cypari2), sympy 1.14.0, Python 3.11, gcc 13.3, GMP 6. Singular 4.3.2 (Ubuntu package `singular`,
+  1:4.3.2-p10+ds-1.1build1) was installed by apt in the interrupted first run of this step and used for the
+  factorisations of §3.1 and §4.1; nothing was installed in this session.
+* Scratch (census checkpoints, search logs, exploratory scripts):
   `/tmp/claude-0/-home-user-Agentic-maths/6d094af6-1599-512e-8419-5ec7224c083d/scratchpad/p02_families/`.
 
-## 10. Caveats
+## 13. Caveats
 
-* The genus bound of §4 rests on the factorisations of §4.1 (Singular) and on the certificate of §4.3. The
-  component bookkeeping (which factor the seed lies on) was done modulo 1000003 and confirmed exactly over Q for g.
-* The census of §3.4 is complete for its ρ-box only up to the height bound B on each elliptic fibre. It covers the
+* The genus bound of §4 rests on the factorisations of §4.1 (Singular) and on the certificate of §4.3. The component
+  bookkeeping (which factor the seed lies on) was done modulo 1000003 and confirmed exactly over Q for g.
+* The census of §3.4 is complete for its ρ-box only up to the height bound 10⁵ on each elliptic fibre. It covers the
   B-type component only; the A-type P4 configurations (§3.1) were not searched.
 * "No family" for seed 2 is proved only for the ρ-fibration. Other curves on Y′ are ruled out only by the searches
   of §6.
-* Nothing here addresses seed 3, DKP a/b, or the unseen classes of `P02_STRUCTURE.md` §6, beyond §7.
+* The degree statements of §8.2 for "generic" (m, n) are exact at the sampled points only. The DKP searches are complete
+  for their boxes, which are far below the heights of the known points.
+* §9.1 classifies the automatic fixed partners rigorously, but automatic translates only as far as Dujella's identity
+  (D = ±R) goes.
+* Nothing here addresses seed 3 (dimV = 3, k = 4) beyond the general remarks of §9.1, and the unseen classes of §10
+  were classified but not searched.
+* Computations that exploded and were replaced (scratch logs in `dkp/` and `chain/`):
+  * the full DKP-a relation as one polynomial in (m, n, a, s) (PARI, stopped after a few minutes). It was replaced by the
+    fibre polynomials over fixed (m, n) of §8.2, which take 0.02–0.1 s each;
+  * the bivariate m-slice of V_a through DKP a over Q (PARI, stopped after about 10 minutes). Modulo a prime it takes
+    under a second, which is how §8.5 bounds it;
+  * the class-175 fibre over a pair: 132 s for one pair (degree 168). So no search of that surface was run;
+  * the first build analysis of the 3-relation classes with elliptic steps (stopped after 15 minutes). It was
+    replaced by the rational-build analysis of the self-squaring classes (§10).

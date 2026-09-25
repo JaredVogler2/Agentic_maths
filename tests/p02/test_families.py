@@ -397,7 +397,11 @@ class TestVerifiers(unittest.TestCase):
 
     def test_all_certificates(self):
         certs = FM.build_certificates(load_census())
+        self.assertGreaterEqual(len(certs["5"]), 100)       # the period-3 family at >= 100 specialisations
+        self.assertGreaterEqual(len(certs["7"]), 4)         # seeds 1, 2 and DKP a, b rebuilt
         for size, lst in certs.items():
+            if not lst:
+                continue
             path = os.path.join(self.tmp, "c%s.jsonl" % size)
             with open(path, "w") as fh:
                 for c in lst:
@@ -406,13 +410,253 @@ class TestVerifiers(unittest.TestCase):
             for o in outs:
                 self.assertEqual(len(o), len(lst))
                 for v in o:
-                    if size == "6":
+                    if size in ("5", "6"):
                         self.assertEqual(v["verdict"], "ACCEPT")
                     else:
                         self.assertEqual(v["verdict"], "REJECT")
                         self.assertEqual(v["nonsquare_list"], [[6, 7]])
+                        self.assertEqual(v["zero_square_pairs"], 0)
             if len(outs) == 2:
                 self.assertEqual([v["verdict"] for v in outs[0]], [v["verdict"] for v in outs[1]])
+
+
+# ----------------------------------------------------------------------------
+# apex-root coordinates, twin-d quintuples, the DKP surfaces
+# ----------------------------------------------------------------------------
+def rand_q(rng, lo=-30, hi=30, dmax=20):
+    while True:
+        v = Fr(rng.randint(lo, hi), rng.randint(1, dmax))
+        if v != 0:
+            return v
+
+
+class TestApexRoots(unittest.TestCase):
+    def test_identities_exact(self):
+        # a^2 F3, a^2 F4, a^6 F5 of apex partners x = (X^2-1)/a are the stated products (exact, random)
+        rng = random.Random(RNG_SEED + 10)
+        for _ in range(60):
+            a, X, Y, Z, W = (rand_q(rng) for _ in range(5))
+            x, y, z, w = ((T * T - 1) / a for T in (X, Y, Z, W))
+            self.assertEqual(a * a * Fk([a, x, y]), (Y * Y - (X + a) ** 2) * (Y * Y - (X - a) ** 2))
+            m = lambda sg: X * X + Y * Y + Z * Z - 2 * sg * X * Y * Z - 1 - a * a
+            self.assertEqual(a * a * Fk([a, x, y, z]), m(1) * m(-1))
+            P = (X * X - 1) * (Y * Y - 1) * (Z * Z - 1) * (W * W - 1)
+            q = lambda sg: P + a * a * (a * a + 2 - X * X - Y * Y - Z * Z - W * W - 2 * sg * X * Y * Z * W)
+            self.assertEqual(a ** 6 * Fk([a, x, y, z, w]), q(1) * q(-1))
+            self.assertEqual(FM.apex_r4(a, X, Y, Z), m(1))
+            self.assertEqual(FM.apex_r5(a, X, Y, Z, W, -1), q(-1))
+
+    @unittest.skipUnless(HAVE_SYMPY, "sympy missing")
+    def test_symbolic(self):
+        self.assertTrue(all(FM.apex_symbolic_checks().values()))
+        self.assertTrue(all(FM.twind_symbolic_checks().values()))
+
+
+KNOWN_DKP = {
+    "DKP a": ([Fr(11825, 2016), Fr(51200, 693), Fr(9163, 92160), Fr(497, 990), Fr(551, 3080)],
+              Fr(17577, 1760), Fr(10989, 280)),
+    "DKP b": ([Fr(11825, 2016), Fr(51200, 693), Fr(9163, 92160), Fr(497, 990), Fr(10989, 280)],
+              Fr(551, 3080), Fr(19035, 9856)),
+}
+
+
+class TestTwinD(unittest.TestCase):
+    def test_random_points(self):
+        # (m, n, lambda) -> twin-d quintuple: R4{a,b,e,f} and R4{a,c,e,f}; ef+1 and bc+1 formulas
+        rng = random.Random(RNG_SEED + 11)
+        done = 0
+        while done < 40:
+            m, n, lam = rand_q(rng, 2, 40, 17), rand_q(rng, 2, 40, 17), rand_q(rng)
+            if m * m == 1 or n * n == 1 or m == n:
+                continue
+            a, s = FM.twind_point(m, n, lam)
+            if a == 0:
+                continue
+            a_, b, c, e, f = FM.twind_quintuple(a, m, n, s)
+            if 0 in (b, c, e, f):
+                continue
+            self.assertEqual(Fk([a, b, e, f]), 0)
+            self.assertEqual(Fk([a, c, e, f]), 0)
+            self.assertEqual(a * a * (e * f + 1), s * s)
+            self.assertEqual(a * a * (b * c + 1), FM.twind_t2(a, m, n))
+            self.assertEqual(set(d_pm_nonsq(a, e, f)), {b, c})
+            done += 1
+
+    def test_dkp_markov_points(self):
+        for kind, (m, n, lam) in FM.DKP_MARKOV.items():
+            a, s = FM.twind_point(m, n, lam)
+            build = FM.dkpa_configurations if kind == "DKP a" else FM.dkpb_configurations
+            recs = build(a, m, n, s)
+            self.assertEqual(len(recs), 1)
+            Q, x, y = KNOWN_DKP[kind]
+            self.assertEqual(set(recs[0]["Q"]), set(Q))
+            self.assertEqual((recs[0]["x"], recs[0]["y"]), (x, y))
+            self.assertEqual(recs[0]["fails"], [(5, 6)])
+            self.assertTrue(dioph(Q + [x]) and dioph(Q + [y]) and not is_sq(x * y + 1))
+            # the Markov coordinates are the apex roots of e and f: DKP a (apex b1): e = e3, f = x;
+            # DKP b (apex b4): e = y = e1, f = b1
+            e, f = (Fr(551, 3080), x) if kind == "DKP a" else (y, Fr(11825, 2016))
+            self.assertEqual((sqrt_or_none(a * e + 1), sqrt_or_none(a * f + 1)), (m, n))
+
+    def test_dkp_relations_independent(self):
+        # the five relations of each DKP type, with this file's own F_k
+        b1, b2, b3, b4 = Fr(11825, 2016), Fr(51200, 693), Fr(9163, 92160), Fr(497, 990)
+        e1, e2, e3, e4 = Fr(19035, 9856), Fr(10989, 280), Fr(551, 3080), Fr(17577, 1760)
+        rel_a = [[b1, b2, b3, b4, e4], [b1, b2, e3, e4], [b1, b3, e3, e4], [b1, b2, b3, e3, e2], [b2, b4, e3, e2]]
+        rel_b = [[b1, b2, b3, e2, e3], [b2, b4, e2, e3], [b2, b3, b4, e2, e1], [b1, b3, b4, e1], [b1, b4, e2, e1]]
+        for rel in rel_a + rel_b:
+            self.assertEqual(Fk(rel), 0)
+
+    @unittest.skipUnless(HAVE_PARI, "cypari2 missing")
+    def test_fibre_polynomials(self):
+        pari = FM.dkp_pari()
+        for kind, (m, n, lam) in FM.DKP_MARKOV.items():
+            N = FM.dkp_fibre_polynomial(kind, m, n, pari)
+            self.assertEqual(pari.subst(N, "L", pari(FM.fmt(lam))), 0)
+            recs = FM.dkp_fibre_configurations(kind, m, n, pari)
+            self.assertEqual(sorted(r["fails"] for r in recs), [[(5, 6)], [(5, 6)]])   # the object and its negative
+        # generic factorisation: DKP a 8 x 20; DKP b 4 x 22 + 4 x 24 (+ spurious lambda^12 and a square^8)
+        N = FM.dkp_fibre_polynomial("DKP a", Fr(22, 10), Fr(27, 4), pari)
+        f = pari.factor(N)
+        self.assertEqual(sorted(int(pari.poldegree(f[0][i])) for i in range(len(f[0]))), [20] * 8)
+        N = FM.dkp_fibre_polynomial("DKP b", Fr(22, 10), Fr(27, 4), pari)
+        f = pari.factor(N)
+        degs = sorted((int(pari.poldegree(f[0][i])), int(f[1][i])) for i in range(len(f[0])))
+        self.assertEqual(degs, sorted([(1, 12), (2, 8)] + [(22, 1)] * 4 + [(24, 1)] * 4))
+
+    @unittest.skipUnless(HAVE_PARI and shutil.which("Singular"), "cypari2 or Singular missing")
+    def test_slice_genus_bounds(self):
+        # the curves cut out by fixing m (resp. n) at the value of DKP a / DKP b: the factor through the
+        # known point has these bidegrees and genus bounds modulo 1000003 (section 8.5 of the note)
+        expect = {("DKP a", "m"): ((20, 22), 29), ("DKP a", "n"): ((20, 22), 30),
+                  ("DKP b", "m"): ((24, 26), 36), ("DKP b", "n"): ((24, 28), 43)}
+        for (kind, fixed), (bideg, g) in expect.items():
+            r = FM.dkp_slice_genus_bound(kind, fixed)
+            self.assertEqual([v for k, v in r.items() if k.startswith("bidegree")][0], bideg)
+            self.assertEqual(max(v["genus_at_least"] for k, v in r.items() if k.startswith("projection")), g)
+
+    def test_search_files(self):
+        for kind, path in FM.DKP_SEARCH_FILES.items():
+            if not os.path.exists(path):
+                continue
+            with open(path) as fh:
+                st = json.load(fh)
+            self.assertEqual(st["kind"], kind)
+            self.assertGreaterEqual(st["done_height"], 10)
+            for h in st["hits"]:
+                els = [Fr(z) for z in h["Q"]] + [Fr(h["x"]), Fr(h["y"])]
+                fails = [[i, j] for i, j in combinations(range(7), 2) if not is_sq(els[i] * els[j] + 1)]
+                self.assertEqual(fails, [list(p) for p in h["fails"]])
+
+
+def d_pm_nonsq(a, b, c):
+    """d+- of a triple, computed from the sum and product (no square roots needed)."""
+    s = 2 * (a + b + c + 2 * a * b * c)
+    p = (a + b + c) ** 2 - 4 * (a * b + a * c + b * c + 1)
+    r = sqrt_or_none(s * s - 4 * p)
+    return [(s + r) / 2, (s - r) / 2]
+
+
+# ----------------------------------------------------------------------------
+# R-chains and period-3 walks
+# ----------------------------------------------------------------------------
+def group_add(T, P, Q):
+    """Chord-tangent law on y^2 = (ax+1)(bx+1)(cx+1) (independent implementation)."""
+    a, b, c = T
+    A, B, C = a * b * c, a * b + a * c + b * c, a + b + c
+    if P is None:
+        return Q
+    if Q is None:
+        return P
+    (x1, y1), (x2, y2) = P, Q
+    if x1 == x2:
+        if y1 + y2 == 0:
+            return None
+        lam = (3 * A * x1 * x1 + 2 * B * x1 + C) / (2 * y1)
+    else:
+        lam = (y2 - y1) / (x2 - x1)
+    x3 = (lam * lam - B) / A - x1 - x2
+    return (x3, -(y1 + lam * (x3 - x1)))
+
+
+class TestChain(unittest.TestCase):
+    TRIPLES = [(Fr(1), Fr(3), Fr(8)), (Fr(11825, 2016), Fr(51200, 693), Fr(9163, 92160)),
+               (Fr(518, 45), Fr(7344, 185), Fr(4004, 1665)), (Fr(243, 560), Fr(1147, 5040), Fr(1100, 63))]
+
+    def test_recurrence_and_group_law(self):
+        from src.p02.regular import sextuple_discriminant
+        for T in self.TRIPLES:
+            ch = FM.chain(T, -3, 4)
+            a, b, c = T
+            r, s, t = (sqrt_or_none(u * v + 1) for u, v in ((a, b), (a, c), (b, c)))
+            R = (1 / (a * b * c), r * s * t / (a * b * c))
+            P, xs = (Fr(0), Fr(1)), []
+            for k in range(1, 4):
+                P = group_add(T, P, R)
+                xs.append(P[0] if P else None)
+            self.assertTrue(xs == [ch[1], ch[2], ch[3]] or xs == [ch[-1], ch[-2], ch[-3]])
+            A = a * b * c
+            for k in range(-2, 4):
+                if ch[k] == 0:
+                    continue
+                self.assertEqual(ch[k - 1] * ch[k + 1] + 1, sextuple_discriminant(a, b, c, ch[k]) / (A * ch[k] - 1) ** 2)
+                if ch[k + 1] != 0:
+                    # consecutive chain elements extend T to a regular quintuple
+                    self.assertEqual(Fk([a, b, c, ch[k], ch[k + 1]]), 0)
+
+    @unittest.skipUnless(HAVE_PARI, "cypari2 missing")
+    def test_chain_symbolic(self):
+        res = FM.chain_symbolic()
+        self.assertTrue(res["c2_closed_form"] and res["c1c3_identity"])
+        self.assertEqual(res["G_c2_numerator_degrees"], (10, 6, 6))
+        self.assertTrue(res["G_c2_numerator_irreducible"])
+
+    def test_small_chain_search(self):
+        res = FM.chain_search(3)
+        self.assertGreater(res["tested"], 500)
+        self.assertEqual(res["hits"], [])
+
+
+class TestPeriod3(unittest.TestCase):
+    def test_family(self):
+        rng = random.Random(RNG_SEED + 12)
+        done = 0
+        while done < 30:
+            p, mm = rand_q(rng), rand_q(rng)
+            try:
+                els = FM.period3_quintuple(p, mm)
+            except (ValueError, ZeroDivisionError):
+                continue
+            if len(set(els)) < 5 or 0 in els:
+                continue
+            p_, q, v0, v1, v2 = els
+            self.assertEqual(p_ * q, Fr(-3, 4))
+            self.assertTrue(dioph(els))
+            for u, v in ((v0, v1), (v1, v2), (v2, v0)):
+                self.assertEqual(Fk([p_, q, u, v]), 0)
+            done += 1
+
+
+class TestClasses(unittest.TestCase):
+    def test_builds_of_known_patterns(self):
+        # class 175 (the chain class) has a rational build with one equation; DKP a needs a double cover
+        chain_class = [(0, 1, 2, 3, 5), (0, 1, 2, 3, 6), (0, 1, 2, 4, 5), (0, 1, 2, 6), (0, 1, 3, 4, 6)]
+        b = FM.rational_builds(chain_class)
+        self.assertEqual(min(b), 3)
+        self.assertEqual(FM.common_apexes(chain_class), [0, 1])
+        dkpa = [(0, 1, 2, 3, 5), (0, 1, 2, 4, 6), (0, 1, 3, 6), (0, 2, 3, 6), (1, 3, 4, 5)]
+        self.assertEqual(FM.rational_builds(dkpa), {})
+        self.assertEqual(FM.common_apexes(dkpa), [])
+
+    def test_class_table_file(self):
+        if not os.path.exists(FM.CLASSES_FILE):
+            self.skipTest("no class table")
+        with open(FM.CLASSES_FILE) as fh:
+            table = json.load(fh)
+        self.assertEqual(len(table), 181)
+        self.assertEqual(sum(1 for t in table if t["apexes"]), 64)
+        self.assertEqual(sum(1 for t in table if t["rational_build_free"] == 3), 20)
+        self.assertEqual(sum(1 for t in table if t["rational_build_free"] is not None and t["rational_build_free"] < 3), 0)
 
 
 if __name__ == "__main__":

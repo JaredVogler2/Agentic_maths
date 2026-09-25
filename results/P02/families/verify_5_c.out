@@ -1,0 +1,2530 @@
+P02_VERIFIER B C+GMP cross-multiplication
+options size=5 strict=1 positive=0
+=== certificate 1
+m=5
+a1 = 2
+a2 = -3/8
+a3 = 2688/1849
+a4 = -6435/14792
+a5 = 33005/14792
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 7225/1849 = (85/43)^2
+pair 1 4: a1*a4+1 = 961/7396 = (31/86)^2
+pair 1 5: a1*a5+1 = 40401/7396 = (201/86)^2
+pair 2 3: a2*a3+1 = 841/1849 = (29/43)^2
+pair 2 4: a2*a4+1 = 137641/118336 = (371/344)^2
+pair 2 5: a2*a5+1 = 19321/118336 = (139/344)^2
+pair 3 4: a3*a4+1 = 1256641/3418801 = (1121/1849)^2
+pair 3 5: a3*a5+1 = 14508481/3418801 = (3809/1849)^2
+pair 4 5: a4*a5+1 = 6416089/218803264 = (2533/14792)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 2
+m=5
+a1 = 2
+a2 = -3/8
+a3 = 6874560/4338889
+a4 = -16242531/34711112
+a5 = 74057165/34711112
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 18088009/4338889 = (4253/2083)^2
+pair 1 4: a1*a4+1 = 1113025/17355556 = (1055/4166)^2
+pair 1 5: a1*a5+1 = 91412721/17355556 = (9561/4166)^2
+pair 2 3: a2*a3+1 = 1760929/4338889 = (1327/2083)^2
+pair 2 4: a2*a4+1 = 326416489/277688896 = (18067/16664)^2
+pair 2 5: a2*a5+1 = 55517401/277688896 = (7451/16664)^2
+pair 3 4: a3*a4+1 = 4868426015401/18825957754321 = (2206451/4338889)^2
+pair 3 5: a3*a5+1 = 82464760782121/18825957754321 = (9081011/4338889)^2
+pair 4 5: a4*a5+1 = 1985497991929/1204861296276544 = (1409077/34711112)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 3
+m=5
+a1 = 2
+a2 = -3/8
+a3 = 5293120/3052009
+a4 = -12015315/24416072
+a5 = 49022589/24416072
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 13638249/3052009 = (3693/1747)^2
+pair 1 4: a1*a4+1 = 192721/12208036 = (439/3494)^2
+pair 1 5: a1*a5+1 = 61230625/12208036 = (7825/3494)^2
+pair 2 3: a2*a3+1 = 1067089/3052009 = (1033/1747)^2
+pair 2 4: a2*a4+1 = 231374521/195328576 = (15211/13976)^2
+pair 2 5: a2*a5+1 = 48260809/195328576 = (6947/13976)^2
+pair 3 4: a3*a4+1 = 1364945919481/9314758936081 = (1168309/3052009)^2
+pair 3 5: a3*a5+1 = 41750064722041/9314758936081 = (6461429/3052009)^2
+pair 4 5: a4*a5+1 = 7122722958649/596144571909184 = (2668843/24416072)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 4
+m=5
+a1 = 2
+a2 = -3/8
+a3 = 440832/231361
+a4 = -924715/1850888
+a5 = 3413445/1850888
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 1113025/231361 = (1055/481)^2
+pair 1 4: a1*a4+1 = 729/925444 = (27/962)^2
+pair 1 5: a1*a5+1 = 4338889/925444 = (2083/962)^2
+pair 2 3: a2*a3+1 = 66049/231361 = (257/481)^2
+pair 2 4: a2*a4+1 = 17581249/14807104 = (4193/3848)^2
+pair 2 5: a2*a5+1 = 4566769/14807104 = (2137/3848)^2
+pair 3 4: a3*a4+1 = 2572416961/53527912321 = (50719/231361)^2
+pair 3 5: a3*a5+1 = 241622385601/53527912321 = (491551/231361)^2
+pair 4 5: a4*a5+1 = 269322595369/3425786388544 = (518963/1850888)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 5
+m=5
+a1 = 2
+a2 = -3/8
+a3 = 2876160/1371241
+a4 = -5229939/10969928
+a5 = 17872925/10969928
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 7123561/1371241 = (2669/1171)^2
+pair 1 4: a1*a4+1 = 255025/5484964 = (505/2342)^2
+pair 1 5: a1*a5+1 = 23357889/5484964 = (4833/2342)^2
+pair 2 3: a2*a3+1 = 292681/1371241 = (541/1171)^2
+pair 2 4: a2*a4+1 = 103449241/87759424 = (10171/9368)^2
+pair 2 5: a2*a5+1 = 34140649/87759424 = (5843/9368)^2
+pair 3 4: a3*a4+1 = 34210801/1880301880081 = (5849/1371241)^2
+pair 3 5: a3*a5+1 = 8305975876081/1880301880081 = (2882009/1371241)^2
+pair 4 5: a4*a5+1 = 26865012823609/120339320325184 = (5183147/10969928)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 6
+m=5
+a1 = 2
+a2 = -3/8
+a3 = 832/361
+a4 = -1155/2888
+a5 = 3885/2888
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 2025/361 = (45/19)^2
+pair 1 4: a1*a4+1 = 289/1444 = (17/38)^2
+pair 1 5: a1*a5+1 = 5329/1444 = (73/38)^2
+pair 2 3: a2*a3+1 = 49/361 = (7/19)^2
+pair 2 4: a2*a4+1 = 26569/23104 = (163/152)^2
+pair 2 5: a2*a5+1 = 11449/23104 = (107/152)^2
+pair 3 4: a3*a4+1 = 10201/130321 = (101/361)^2
+pair 3 5: a3*a5+1 = 534361/130321 = (731/361)^2
+pair 4 5: a4*a5+1 = 3853369/8340544 = (1963/2888)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 7
+m=5
+a1 = 2
+a2 = -3/8
+a3 = 145600/58081
+a4 = -106299/464648
+a5 = 451605/464648
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 349281/58081 = (591/241)^2
+pair 1 4: a1*a4+1 = 126025/232324 = (355/482)^2
+pair 1 5: a1*a5+1 = 683929/232324 = (827/482)^2
+pair 2 3: a2*a3+1 = 3481/58081 = (59/241)^2
+pair 2 4: a2*a4+1 = 4036081/3717184 = (2009/1928)^2
+pair 2 5: a2*a5+1 = 2362369/3717184 = (1537/1928)^2
+pair 3 4: a3*a4+1 = 1438760761/3373402561 = (37931/58081)^2
+pair 3 5: a3*a5+1 = 11592613561/3373402561 = (107669/58081)^2
+pair 4 5: a4*a5+1 = 167892604009/215897763904 = (409747/464648)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 8
+m=5
+a1 = 2
+a2 = -3/8
+a3 = 792960/299209
+a4 = 245565/2393672
+a5 = 1190189/2393672
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 1885129/299209 = (1373/547)^2
+pair 1 4: a1*a4+1 = 1442401/1196836 = (1201/1094)^2
+pair 1 5: a1*a5+1 = 2387025/1196836 = (1545/1094)^2
+pair 2 3: a2*a3+1 = 1849/299209 = (43/547)^2
+pair 2 4: a2*a4+1 = 18412681/19149376 = (4291/4376)^2
+pair 2 5: a2*a5+1 = 15578809/19149376 = (3947/4376)^2
+pair 3 4: a3*a4+1 = 113866428481/89526025681 = (337441/299209)^2
+pair 3 5: a3*a5+1 = 207497559361/89526025681 = (455519/299209)^2
+pair 4 5: a4*a5+1 = 6021934405369/5729665643584 = (2453963/2393672)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 9
+m=5
+a1 = 2
+a2 = -3/8
+a3 = 423808/162409
+a4 = 890445/1299272
+a5 = -58275/1299272
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 1010025/162409 = (1005/403)^2
+pair 1 4: a1*a4+1 = 1540081/649636 = (1241/806)^2
+pair 1 5: a1*a5+1 = 591361/649636 = (769/806)^2
+pair 2 3: a2*a3+1 = 3481/162409 = (59/403)^2
+pair 2 4: a2*a4+1 = 7722841/10394176 = (2779/3224)^2
+pair 2 5: a2*a5+1 = 10569001/10394176 = (3251/3224)^2
+pair 3 4: a3*a4+1 = 73548897601/26376683281 = (271199/162409)^2
+pair 3 5: a3*a5+1 = 23289506881/26376683281 = (152609/162409)^2
+pair 4 5: a4*a5+1 = 1636217047609/1688107729984 = (1279147/1299272)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 10
+m=5
+a1 = 2
+a2 = -3/8
+a3 = 20160/9409
+a4 = 118389/75272
+a5 = -35035/75272
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 49729/9409 = (223/97)^2
+pair 1 4: a1*a4+1 = 156025/37636 = (395/194)^2
+pair 1 5: a1*a5+1 = 2601/37636 = (51/194)^2
+pair 2 3: a2*a3+1 = 1849/9409 = (43/97)^2
+pair 2 4: a2*a4+1 = 247009/602176 = (497/776)^2
+pair 2 5: a2*a5+1 = 707281/602176 = (841/776)^2
+pair 3 4: a3*a4+1 = 386869561/88529281 = (19669/9409)^2
+pair 3 5: a3*a5+1 = 241081/88529281 = (491/9409)^2
+pair 4 5: a4*a5+1 = 1518115369/5665873984 = (38963/75272)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 11
+m=5
+a1 = 2
+a2 = -3/8
+a3 = 44352/44521
+a4 = 889005/356168
+a5 = -86275/356168
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 133225/44521 = (365/211)^2
+pair 1 4: a1*a4+1 = 1067089/178084 = (1033/422)^2
+pair 1 5: a1*a5+1 = 91809/178084 = (303/422)^2
+pair 2 3: a2*a3+1 = 27889/44521 = (167/211)^2
+pair 2 4: a2*a4+1 = 182329/2849344 = (427/1688)^2
+pair 2 5: a2*a5+1 = 3108169/2849344 = (1763/1688)^2
+pair 3 4: a3*a4+1 = 6910763161/1982119441 = (83131/44521)^2
+pair 3 5: a3*a5+1 = 1503810841/1982119441 = (38779/44521)^2
+pair 4 5: a4*a5+1 = 50156737849/126855644224 = (223957/356168)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 12
+m=5
+a1 = 2
+a2 = -3/8
+a3 = -8960/26569
+a4 = 509949/212552
+a5 = 252525/212552
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 8649/26569 = (93/163)^2
+pair 1 4: a1*a4+1 = 616225/106276 = (785/326)^2
+pair 1 5: a1*a5+1 = 358801/106276 = (599/326)^2
+pair 2 3: a2*a3+1 = 29929/26569 = (173/163)^2
+pair 2 4: a2*a4+1 = 170569/1700416 = (413/1304)^2
+pair 2 5: a2*a5+1 = 942841/1700416 = (971/1304)^2
+pair 3 4: a3*a4+1 = 134768881/705911761 = (11609/26569)^2
+pair 3 5: a3*a5+1 = 423083761/705911761 = (20569/26569)^2
+pair 4 5: a4*a5+1 = 173953223929/45178352704 = (417077/212552)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 13
+m=5
+a1 = 2
+a2 = -3/8
+a3 = 49728/26569
+a4 = -106275/212552
+a5 = 399245/212552
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 126025/26569 = (355/163)^2
+pair 1 4: a1*a4+1 = 1/106276 = (1/326)^2
+pair 1 5: a1*a5+1 = 505521/106276 = (711/326)^2
+pair 2 3: a2*a3+1 = 7921/26569 = (89/163)^2
+pair 2 4: a2*a4+1 = 2019241/1700416 = (1421/1304)^2
+pair 2 5: a2*a5+1 = 502681/1700416 = (709/1304)^2
+pair 3 4: a3*a4+1 = 45306361/705911761 = (6731/26569)^2
+pair 3 5: a3*a5+1 = 3187618681/705911761 = (56459/26569)^2
+pair 4 5: a4*a5+1 = 2748590329/45178352704 = (52427/212552)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 14
+m=5
+a1 = 2
+a2 = -3/8
+a3 = 118720/44521
+a4 = 108141/356168
+a5 = 99645/356168
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 281961/44521 = (531/211)^2
+pair 1 4: a1*a4+1 = 286225/178084 = (535/422)^2
+pair 1 5: a1*a5+1 = 277729/178084 = (527/422)^2
+pair 2 3: a2*a3+1 = 1/44521 = (1/211)^2
+pair 2 4: a2*a4+1 = 2524921/2849344 = (1589/1688)^2
+pair 2 5: a2*a5+1 = 2550409/2849344 = (1597/1688)^2
+pair 3 4: a3*a4+1 = 3586931881/1982119441 = (59891/44521)^2
+pair 3 5: a3*a5+1 = 3460851241/1982119441 = (58829/44521)^2
+pair 4 5: a4*a5+1 = 137631354169/126855644224 = (370987/356168)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 15
+m=5
+a1 = 2
+a2 = -3/8
+a3 = 20608/9409
+a4 = 113685/75272
+a5 = -33915/75272
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 50625/9409 = (225/97)^2
+pair 1 4: a1*a4+1 = 151321/37636 = (389/194)^2
+pair 1 5: a1*a5+1 = 3721/37636 = (61/194)^2
+pair 2 3: a2*a3+1 = 1681/9409 = (41/97)^2
+pair 2 4: a2*a4+1 = 261121/602176 = (511/776)^2
+pair 2 5: a2*a5+1 = 703921/602176 = (839/776)^2
+pair 3 4: a3*a4+1 = 381381841/88529281 = (19529/9409)^2
+pair 3 5: a3*a5+1 = 1164241/88529281 = (1079/9409)^2
+pair 4 5: a4*a5+1 = 1810247209/5665873984 = (42547/75272)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 16
+m=5
+a1 = 2
+a2 = -3/8
+a3 = 228480/162409
+a4 = 2941389/1299272
+a5 = -546595/1299272
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 619369/162409 = (787/403)^2
+pair 1 4: a1*a4+1 = 3591025/649636 = (1895/806)^2
+pair 1 5: a1*a5+1 = 103041/649636 = (321/806)^2
+pair 2 3: a2*a3+1 = 76729/162409 = (277/403)^2
+pair 2 4: a2*a4+1 = 1570009/10394176 = (1253/3224)^2
+pair 2 5: a2*a5+1 = 12033961/10394176 = (3469/3224)^2
+pair 3 4: a3*a4+1 = 110382753121/26376683281 = (332239/162409)^2
+pair 3 5: a3*a5+1 = 10765930081/26376683281 = (103759/162409)^2
+pair 4 5: a4*a5+1 = 80359209529/1688107729984 = (283477/1299272)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 17
+m=5
+a1 = 2
+a2 = -3/8
+a3 = 226240/299209
+a4 = 6196125/2393672
+a5 = -226611/2393672
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 751689/299209 = (867/547)^2
+pair 1 4: a1*a4+1 = 7392961/1196836 = (2719/1094)^2
+pair 1 5: a1*a5+1 = 970225/1196836 = (985/1094)^2
+pair 2 3: a2*a3+1 = 214369/299209 = (463/547)^2
+pair 2 4: a2*a4+1 = 561001/19149376 = (749/4376)^2
+pair 2 5: a2*a5+1 = 19829209/19149376 = (4453/4376)^2
+pair 3 4: a3*a4+1 = 264752440681/89526025681 = (514541/299209)^2
+pair 3 5: a3*a5+1 = 83117466601/89526025681 = (288301/299209)^2
+pair 4 5: a4*a5+1 = 4325555561209/5729665643584 = (2079797/2393672)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 18
+m=5
+a1 = 2
+a2 = -3/8
+a3 = 17472/58081
+a4 = 1239045/464648
+a5 = 131285/464648
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 93025/58081 = (305/241)^2
+pair 1 4: a1*a4+1 = 1471369/232324 = (1213/482)^2
+pair 1 5: a1*a5+1 = 363609/232324 = (603/482)^2
+pair 2 3: a2*a3+1 = 51529/58081 = (227/241)^2
+pair 2 4: a2*a4+1 = 49/3717184 = (7/1928)^2
+pair 2 5: a2*a5+1 = 3323329/3717184 = (1823/1928)^2
+pair 3 4: a3*a4+1 = 6079476841/3373402561 = (77971/58081)^2
+pair 3 5: a3*a5+1 = 3660129001/3373402561 = (60499/58081)^2
+pair 4 5: a4*a5+1 = 378565786729/215897763904 = (615277/464648)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 19
+m=5
+a1 = 2
+a2 = -3/8
+a3 = -267008/1371241
+a4 = 27773325/10969928
+a5 = 10015005/10969928
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 837225/1371241 = (915/1171)^2
+pair 1 4: a1*a4+1 = 33258289/5484964 = (5767/2342)^2
+pair 1 5: a1*a5+1 = 15499969/5484964 = (3937/2342)^2
+pair 2 3: a2*a3+1 = 1471369/1371241 = (1213/1171)^2
+pair 2 4: a2*a4+1 = 4439449/87759424 = (2107/9368)^2
+pair 2 5: a2*a5+1 = 57714409/87759424 = (7597/9368)^2
+pair 3 4: a3*a4+1 = 953339384881/1880301880081 = (976391/1371241)^2
+pair 3 5: a3*a5+1 = 1546041073201/1880301880081 = (1243399/1371241)^2
+pair 4 5: a4*a5+1 = 398489309066809/120339320325184 = (19962197/10969928)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 20
+m=5
+a1 = 2
+a2 = -3/8
+a3 = -73920/231361
+a4 = 4480181/1850888
+a5 = 2126565/1850888
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 83521/231361 = (289/481)^2
+pair 1 4: a1*a4+1 = 5405625/925444 = (2325/962)^2
+pair 1 5: a1*a5+1 = 3052009/925444 = (1747/962)^2
+pair 2 3: a2*a3+1 = 259081/231361 = (509/481)^2
+pair 2 4: a2*a4+1 = 1366561/14807104 = (1169/3848)^2
+pair 2 5: a2*a5+1 = 8427409/14807104 = (2903/3848)^2
+pair 3 4: a3*a4+1 = 12131039881/53527912321 = (110141/231361)^2
+pair 3 5: a3*a5+1 = 33878451721/53527912321 = (184061/231361)^2
+pair 4 5: a4*a5+1 = 12953182496809/3425786388544 = (3599053/1850888)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 21
+m=5
+a1 = 2
+a2 = -3/8
+a3 = -1216320/3052009
+a4 = 56333805/24416072
+a5 = 32748989/24416072
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 619369/3052009 = (787/1747)^2
+pair 1 4: a1*a4+1 = 68541841/12208036 = (8279/3494)^2
+pair 1 5: a1*a5+1 = 44957025/12208036 = (6705/3494)^2
+pair 2 3: a2*a3+1 = 3508129/3052009 = (1873/1747)^2
+pair 2 4: a2*a4+1 = 26327161/195328576 = (5131/13976)^2
+pair 2 5: a2*a5+1 = 97081609/195328576 = (9853/13976)^2
+pair 3 4: a3*a4+1 = 749767223881/9314758936081 = (865891/3052009)^2
+pair 3 5: a3*a5+1 = 4335602648521/9314758936081 = (2082211/3052009)^2
+pair 4 5: a4*a5+1 = 2441019732182329/596144571909184 = (49406677/24416072)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 22
+m=5
+a1 = 2
+a2 = -3/8
+a3 = -1941632/4338889
+a4 = 76327485/34711112
+a5 = 52016685/34711112
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 455625/4338889 = (675/2083)^2
+pair 1 4: a1*a4+1 = 93683041/17355556 = (9679/4166)^2
+pair 1 5: a1*a5+1 = 69372241/17355556 = (8329/4166)^2
+pair 2 3: a2*a3+1 = 5067001/4338889 = (2251/2083)^2
+pair 2 4: a2*a4+1 = 48706441/277688896 = (6979/16664)^2
+pair 2 5: a2*a5+1 = 121638841/277688896 = (11029/16664)^2
+pair 3 4: a3*a4+1 = 300971834881/18825957754321 = (548609/4338889)^2
+pair 3 5: a3*a5+1 = 6201300238081/18825957754321 = (2490241/4338889)^2
+pair 4 5: a4*a5+1 = 5175164040363769/1204861296276544 = (71938613/34711112)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 23
+m=5
+a1 = 2
+a2 = -3/8
+a3 = -318080/667489
+a4 = 11205669/5339912
+a5 = 8693685/5339912
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 31329/667489 = (177/817)^2
+pair 1 4: a1*a4+1 = 13875625/2669956 = (3725/1634)^2
+pair 1 5: a1*a5+1 = 11363641/2669956 = (3371/1634)^2
+pair 2 3: a2*a3+1 = 786769/667489 = (887/817)^2
+pair 2 4: a2*a4+1 = 9102289/42719296 = (3017/6536)^2
+pair 2 5: a2*a5+1 = 16638241/42719296 = (4079/6536)^2
+pair 3 4: a3*a4+1 = 4165681/445541565121 = (2041/667489)^2
+pair 3 5: a3*a5+1 = 99880649521/445541565121 = (316039/667489)^2
+pair 4 5: a4*a5+1 = 125933216668009/28514660167744 = (11221997/5339912)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 24
+m=5
+a1 = 3/2
+a2 = -1/2
+a3 = 370272/231361
+a4 = -144480/231361
+a5 = 236930/231361
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 786769/231361 = (887/481)^2
+pair 1 4: a1*a4+1 = 14641/231361 = (121/481)^2
+pair 1 5: a1*a5+1 = 586756/231361 = (766/481)^2
+pair 2 3: a2*a3+1 = 46225/231361 = (215/481)^2
+pair 2 4: a2*a4+1 = 303601/231361 = (551/481)^2
+pair 2 5: a2*a5+1 = 112896/231361 = (336/481)^2
+pair 3 4: a3*a4+1 = 31013761/53527912321 = (5569/231361)^2
+pair 3 5: a3*a5+1 = 141256457281/53527912321 = (375841/231361)^2
+pair 4 5: a4*a5+1 = 19296265921/53527912321 = (138911/231361)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 25
+m=5
+a1 = 3/2
+a2 = -1/2
+a3 = 18018/10609
+a4 = -6160/10609
+a5 = 9360/10609
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 37636/10609 = (194/103)^2
+pair 1 4: a1*a4+1 = 1369/10609 = (37/103)^2
+pair 1 5: a1*a5+1 = 24649/10609 = (157/103)^2
+pair 2 3: a2*a3+1 = 1600/10609 = (40/103)^2
+pair 2 4: a2*a4+1 = 13689/10609 = (117/103)^2
+pair 2 5: a2*a5+1 = 5929/10609 = (77/103)^2
+pair 3 4: a3*a4+1 = 1560001/112550881 = (1249/10609)^2
+pair 3 5: a3*a5+1 = 281199361/112550881 = (16769/10609)^2
+pair 4 5: a4*a5+1 = 54893281/112550881 = (7409/10609)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 26
+m=5
+a1 = 3/2
+a2 = -1/2
+a3 = 218960/121801
+a4 = -62160/121801
+a5 = 86802/121801
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 450241/121801 = (671/349)^2
+pair 1 4: a1*a4+1 = 28561/121801 = (169/349)^2
+pair 1 5: a1*a5+1 = 252004/121801 = (502/349)^2
+pair 2 3: a2*a3+1 = 12321/121801 = (111/349)^2
+pair 2 4: a2*a4+1 = 152881/121801 = (391/349)^2
+pair 2 5: a2*a5+1 = 78400/121801 = (280/349)^2
+pair 3 4: a3*a4+1 = 1224930001/14835483601 = (34999/121801)^2
+pair 3 5: a3*a5+1 = 33841649521/14835483601 = (183961/121801)^2
+pair 4 5: a4*a5+1 = 9439871281/14835483601 = (97159/121801)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 27
+m=5
+a1 = 3/2
+a2 = -1/2
+a3 = 10080/5329
+a4 = -2142/5329
+a5 = 2720/5329
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 20449/5329 = (143/73)^2
+pair 1 4: a1*a4+1 = 2116/5329 = (46/73)^2
+pair 1 5: a1*a5+1 = 9409/5329 = (97/73)^2
+pair 2 3: a2*a3+1 = 289/5329 = (17/73)^2
+pair 2 4: a2*a4+1 = 6400/5329 = (80/73)^2
+pair 2 5: a2*a5+1 = 3969/5329 = (63/73)^2
+pair 3 4: a3*a4+1 = 6806881/28398241 = (2609/5329)^2
+pair 3 5: a3*a5+1 = 55815841/28398241 = (7471/5329)^2
+pair 4 5: a4*a5+1 = 22572001/28398241 = (4751/5329)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 28
+m=5
+a1 = 3/2
+a2 = -1/2
+a3 = 114240/58081
+a4 = -13888/58081
+a5 = 15810/58081
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 229441/58081 = (479/241)^2
+pair 1 4: a1*a4+1 = 37249/58081 = (193/241)^2
+pair 1 5: a1*a5+1 = 81796/58081 = (286/241)^2
+pair 2 3: a2*a3+1 = 961/58081 = (31/241)^2
+pair 2 4: a2*a4+1 = 65025/58081 = (255/241)^2
+pair 2 5: a2*a5+1 = 50176/58081 = (224/241)^2
+pair 3 4: a3*a4+1 = 1786837441/3373402561 = (42271/58081)^2
+pair 3 5: a3*a5+1 = 5179536961/3373402561 = (71969/58081)^2
+pair 4 5: a4*a5+1 = 3153833281/3373402561 = (56159/58081)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 29
+m=5
+a1 = 3/2
+a2 = -1/2
+a3 = 48048/24649
+a4 = 8400/24649
+a5 = -7150/24649
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 96721/24649 = (311/157)^2
+pair 1 4: a1*a4+1 = 37249/24649 = (193/157)^2
+pair 1 5: a1*a5+1 = 13924/24649 = (118/157)^2
+pair 2 3: a2*a3+1 = 625/24649 = (25/157)^2
+pair 2 4: a2*a4+1 = 20449/24649 = (143/157)^2
+pair 2 5: a2*a5+1 = 28224/24649 = (168/157)^2
+pair 3 4: a3*a4+1 = 1011176401/607573201 = (31799/24649)^2
+pair 3 5: a3*a5+1 = 264030001/607573201 = (16249/24649)^2
+pair 4 5: a4*a5+1 = 547513201/607573201 = (23399/24649)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 30
+m=5
+a1 = 3/2
+a2 = -1/2
+a3 = 1680/961
+a4 = 770/961
+a5 = -528/961
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 3481/961 = (59/31)^2
+pair 1 4: a1*a4+1 = 2116/961 = (46/31)^2
+pair 1 5: a1*a5+1 = 169/961 = (13/31)^2
+pair 2 3: a2*a3+1 = 121/961 = (11/31)^2
+pair 2 4: a2*a4+1 = 576/961 = (24/31)^2
+pair 2 5: a2*a5+1 = 1225/961 = (35/31)^2
+pair 3 4: a3*a4+1 = 2217121/923521 = (1489/961)^2
+pair 3 5: a3*a5+1 = 36481/923521 = (191/961)^2
+pair 4 5: a4*a5+1 = 516961/923521 = (719/961)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 31
+m=5
+a1 = 3/2
+a2 = -1/2
+a3 = 12320/9409
+a4 = 12768/9409
+a5 = -6270/9409
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 27889/9409 = (167/97)^2
+pair 1 4: a1*a4+1 = 28561/9409 = (169/97)^2
+pair 1 5: a1*a5+1 = 4/9409 = (2/97)^2
+pair 2 3: a2*a3+1 = 3249/9409 = (57/97)^2
+pair 2 4: a2*a4+1 = 3025/9409 = (55/97)^2
+pair 2 5: a2*a5+1 = 12544/9409 = (112/97)^2
+pair 3 4: a3*a4+1 = 245831041/88529281 = (15679/9409)^2
+pair 3 5: a3*a5+1 = 11282881/88529281 = (3359/9409)^2
+pair 4 5: a4*a5+1 = 8473921/88529281 = (2911/9409)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 32
+m=5
+a1 = 3/2
+a2 = -1/2
+a3 = 210/361
+a4 = 672/361
+a5 = -160/361
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 676/361 = (26/19)^2
+pair 1 4: a1*a4+1 = 1369/361 = (37/19)^2
+pair 1 5: a1*a5+1 = 121/361 = (11/19)^2
+pair 2 3: a2*a3+1 = 256/361 = (16/19)^2
+pair 2 4: a2*a4+1 = 25/361 = (5/19)^2
+pair 2 5: a2*a5+1 = 441/361 = (21/19)^2
+pair 3 4: a3*a4+1 = 271441/130321 = (521/361)^2
+pair 3 5: a3*a5+1 = 96721/130321 = (311/361)^2
+pair 4 5: a4*a5+1 = 22801/130321 = (151/361)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 33
+m=5
+a1 = 3/2
+a2 = -1/2
+a3 = -1008/3721
+a4 = 7280/3721
+a5 = 1170/3721
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 2209/3721 = (47/61)^2
+pair 1 4: a1*a4+1 = 14641/3721 = (121/61)^2
+pair 1 5: a1*a5+1 = 5476/3721 = (74/61)^2
+pair 2 3: a2*a3+1 = 4225/3721 = (65/61)^2
+pair 2 4: a2*a4+1 = 81/3721 = (9/61)^2
+pair 2 5: a2*a5+1 = 3136/3721 = (56/61)^2
+pair 3 4: a3*a4+1 = 6507601/13845841 = (2551/3721)^2
+pair 3 5: a3*a5+1 = 12666481/13845841 = (3559/3721)^2
+pair 4 5: a4*a5+1 = 22363441/13845841 = (4729/3721)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 34
+m=5
+a1 = 3/2
+a2 = -1/2
+a3 = -112/169
+a4 = 210/169
+a5 = 240/169
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 1/169 = (1/13)^2
+pair 1 4: a1*a4+1 = 484/169 = (22/13)^2
+pair 1 5: a1*a5+1 = 529/169 = (23/13)^2
+pair 2 3: a2*a3+1 = 225/169 = (15/13)^2
+pair 2 4: a2*a4+1 = 64/169 = (8/13)^2
+pair 2 5: a2*a5+1 = 49/169 = (7/13)^2
+pair 3 4: a3*a4+1 = 5041/28561 = (71/169)^2
+pair 3 5: a3*a5+1 = 1681/28561 = (41/169)^2
+pair 4 5: a4*a5+1 = 78961/28561 = (281/169)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 35
+m=5
+a1 = 3/2
+a2 = -1/2
+a3 = 210/169
+a4 = -112/169
+a5 = 240/169
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 484/169 = (22/13)^2
+pair 1 4: a1*a4+1 = 1/169 = (1/13)^2
+pair 1 5: a1*a5+1 = 529/169 = (23/13)^2
+pair 2 3: a2*a3+1 = 64/169 = (8/13)^2
+pair 2 4: a2*a4+1 = 225/169 = (15/13)^2
+pair 2 5: a2*a5+1 = 49/169 = (7/13)^2
+pair 3 4: a3*a4+1 = 5041/28561 = (71/169)^2
+pair 3 5: a3*a5+1 = 78961/28561 = (281/169)^2
+pair 4 5: a4*a5+1 = 1681/28561 = (41/169)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 36
+m=5
+a1 = 3/2
+a2 = -1/2
+a3 = 7280/3721
+a4 = -1008/3721
+a5 = 1170/3721
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 14641/3721 = (121/61)^2
+pair 1 4: a1*a4+1 = 2209/3721 = (47/61)^2
+pair 1 5: a1*a5+1 = 5476/3721 = (74/61)^2
+pair 2 3: a2*a3+1 = 81/3721 = (9/61)^2
+pair 2 4: a2*a4+1 = 4225/3721 = (65/61)^2
+pair 2 5: a2*a5+1 = 3136/3721 = (56/61)^2
+pair 3 4: a3*a4+1 = 6507601/13845841 = (2551/3721)^2
+pair 3 5: a3*a5+1 = 22363441/13845841 = (4729/3721)^2
+pair 4 5: a4*a5+1 = 12666481/13845841 = (3559/3721)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 37
+m=5
+a1 = 3/2
+a2 = -1/2
+a3 = 672/361
+a4 = 210/361
+a5 = -160/361
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 1369/361 = (37/19)^2
+pair 1 4: a1*a4+1 = 676/361 = (26/19)^2
+pair 1 5: a1*a5+1 = 121/361 = (11/19)^2
+pair 2 3: a2*a3+1 = 25/361 = (5/19)^2
+pair 2 4: a2*a4+1 = 256/361 = (16/19)^2
+pair 2 5: a2*a5+1 = 441/361 = (21/19)^2
+pair 3 4: a3*a4+1 = 271441/130321 = (521/361)^2
+pair 3 5: a3*a5+1 = 22801/130321 = (151/361)^2
+pair 4 5: a4*a5+1 = 96721/130321 = (311/361)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 38
+m=5
+a1 = 3/2
+a2 = -1/2
+a3 = 12768/9409
+a4 = 12320/9409
+a5 = -6270/9409
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 28561/9409 = (169/97)^2
+pair 1 4: a1*a4+1 = 27889/9409 = (167/97)^2
+pair 1 5: a1*a5+1 = 4/9409 = (2/97)^2
+pair 2 3: a2*a3+1 = 3025/9409 = (55/97)^2
+pair 2 4: a2*a4+1 = 3249/9409 = (57/97)^2
+pair 2 5: a2*a5+1 = 12544/9409 = (112/97)^2
+pair 3 4: a3*a4+1 = 245831041/88529281 = (15679/9409)^2
+pair 3 5: a3*a5+1 = 8473921/88529281 = (2911/9409)^2
+pair 4 5: a4*a5+1 = 11282881/88529281 = (3359/9409)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 39
+m=5
+a1 = 3/2
+a2 = -1/2
+a3 = 770/961
+a4 = 1680/961
+a5 = -528/961
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 2116/961 = (46/31)^2
+pair 1 4: a1*a4+1 = 3481/961 = (59/31)^2
+pair 1 5: a1*a5+1 = 169/961 = (13/31)^2
+pair 2 3: a2*a3+1 = 576/961 = (24/31)^2
+pair 2 4: a2*a4+1 = 121/961 = (11/31)^2
+pair 2 5: a2*a5+1 = 1225/961 = (35/31)^2
+pair 3 4: a3*a4+1 = 2217121/923521 = (1489/961)^2
+pair 3 5: a3*a5+1 = 516961/923521 = (719/961)^2
+pair 4 5: a4*a5+1 = 36481/923521 = (191/961)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 40
+m=5
+a1 = 3/2
+a2 = -1/2
+a3 = 8400/24649
+a4 = 48048/24649
+a5 = -7150/24649
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 37249/24649 = (193/157)^2
+pair 1 4: a1*a4+1 = 96721/24649 = (311/157)^2
+pair 1 5: a1*a5+1 = 13924/24649 = (118/157)^2
+pair 2 3: a2*a3+1 = 20449/24649 = (143/157)^2
+pair 2 4: a2*a4+1 = 625/24649 = (25/157)^2
+pair 2 5: a2*a5+1 = 28224/24649 = (168/157)^2
+pair 3 4: a3*a4+1 = 1011176401/607573201 = (31799/24649)^2
+pair 3 5: a3*a5+1 = 547513201/607573201 = (23399/24649)^2
+pair 4 5: a4*a5+1 = 264030001/607573201 = (16249/24649)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 41
+m=5
+a1 = 3/2
+a2 = -1/2
+a3 = -13888/58081
+a4 = 114240/58081
+a5 = 15810/58081
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 37249/58081 = (193/241)^2
+pair 1 4: a1*a4+1 = 229441/58081 = (479/241)^2
+pair 1 5: a1*a5+1 = 81796/58081 = (286/241)^2
+pair 2 3: a2*a3+1 = 65025/58081 = (255/241)^2
+pair 2 4: a2*a4+1 = 961/58081 = (31/241)^2
+pair 2 5: a2*a5+1 = 50176/58081 = (224/241)^2
+pair 3 4: a3*a4+1 = 1786837441/3373402561 = (42271/58081)^2
+pair 3 5: a3*a5+1 = 3153833281/3373402561 = (56159/58081)^2
+pair 4 5: a4*a5+1 = 5179536961/3373402561 = (71969/58081)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 42
+m=5
+a1 = 3/2
+a2 = -1/2
+a3 = -2142/5329
+a4 = 10080/5329
+a5 = 2720/5329
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 2116/5329 = (46/73)^2
+pair 1 4: a1*a4+1 = 20449/5329 = (143/73)^2
+pair 1 5: a1*a5+1 = 9409/5329 = (97/73)^2
+pair 2 3: a2*a3+1 = 6400/5329 = (80/73)^2
+pair 2 4: a2*a4+1 = 289/5329 = (17/73)^2
+pair 2 5: a2*a5+1 = 3969/5329 = (63/73)^2
+pair 3 4: a3*a4+1 = 6806881/28398241 = (2609/5329)^2
+pair 3 5: a3*a5+1 = 22572001/28398241 = (4751/5329)^2
+pair 4 5: a4*a5+1 = 55815841/28398241 = (7471/5329)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 43
+m=5
+a1 = 3/2
+a2 = -1/2
+a3 = -62160/121801
+a4 = 218960/121801
+a5 = 86802/121801
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 28561/121801 = (169/349)^2
+pair 1 4: a1*a4+1 = 450241/121801 = (671/349)^2
+pair 1 5: a1*a5+1 = 252004/121801 = (502/349)^2
+pair 2 3: a2*a3+1 = 152881/121801 = (391/349)^2
+pair 2 4: a2*a4+1 = 12321/121801 = (111/349)^2
+pair 2 5: a2*a5+1 = 78400/121801 = (280/349)^2
+pair 3 4: a3*a4+1 = 1224930001/14835483601 = (34999/121801)^2
+pair 3 5: a3*a5+1 = 9439871281/14835483601 = (97159/121801)^2
+pair 4 5: a4*a5+1 = 33841649521/14835483601 = (183961/121801)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 44
+m=5
+a1 = 3/2
+a2 = -1/2
+a3 = -6160/10609
+a4 = 18018/10609
+a5 = 9360/10609
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 1369/10609 = (37/103)^2
+pair 1 4: a1*a4+1 = 37636/10609 = (194/103)^2
+pair 1 5: a1*a5+1 = 24649/10609 = (157/103)^2
+pair 2 3: a2*a3+1 = 13689/10609 = (117/103)^2
+pair 2 4: a2*a4+1 = 1600/10609 = (40/103)^2
+pair 2 5: a2*a5+1 = 5929/10609 = (77/103)^2
+pair 3 4: a3*a4+1 = 1560001/112550881 = (1249/10609)^2
+pair 3 5: a3*a5+1 = 54893281/112550881 = (7409/10609)^2
+pair 4 5: a4*a5+1 = 281199361/112550881 = (16769/10609)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 45
+m=5
+a1 = 3/2
+a2 = -1/2
+a3 = -144480/231361
+a4 = 370272/231361
+a5 = 236930/231361
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 14641/231361 = (121/481)^2
+pair 1 4: a1*a4+1 = 786769/231361 = (887/481)^2
+pair 1 5: a1*a5+1 = 586756/231361 = (766/481)^2
+pair 2 3: a2*a3+1 = 303601/231361 = (551/481)^2
+pair 2 4: a2*a4+1 = 46225/231361 = (215/481)^2
+pair 2 5: a2*a5+1 = 112896/231361 = (336/481)^2
+pair 3 4: a3*a4+1 = 31013761/53527912321 = (5569/231361)^2
+pair 3 5: a3*a5+1 = 19296265921/53527912321 = (138911/231361)^2
+pair 4 5: a4*a5+1 = 141256457281/53527912321 = (375841/231361)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 46
+m=5
+a1 = 5/3
+a2 = -9/20
+a3 = 14342720/9156027
+a4 = -109652363/183120540
+a5 = 89463759/61040180
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 99181681/27468081 = (9959/5241)^2
+pair 1 4: a1*a4+1 = 219961/109872324 = (469/10482)^2
+pair 1 5: a1*a5+1 = 42029289/12208036 = (6483/3494)^2
+pair 2 3: a2*a3+1 = 900601/3052009 = (949/1747)^2
+pair 2 4: a2*a4+1 = 1549760689/1220803600 = (39367/34940)^2
+pair 2 5: a2*a5+1 = 415629769/1220803600 = (20387/34940)^2
+pair 3 4: a3*a4+1 = 5197173432361/83832830424729 = (2279731/9156027)^2
+pair 3 5: a3*a5+1 = 30700653027489/9314758936081 = (5540817/3052009)^2
+pair 4 5: a4*a5+1 = 455932715361561/3725903574432400 = (21352581/61040180)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 47
+m=5
+a1 = 5/3
+a2 = -9/20
+a3 = 303035040/180176929
+a4 = -6334069163/10810615740
+a5 = 14457798397/10810615740
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 685235329/180176929 = (26177/13423)^2
+pair 1 4: a1*a4+1 = 152300281/6486369444 = (12341/80538)^2
+pair 1 5: a1*a5+1 = 20944167841/6486369444 = (144721/80538)^2
+pair 2 3: a2*a3+1 = 43811161/180176929 = (6619/13423)^2
+pair 2 4: a2*a4+1 = 91072979089/72070771600 = (301783/268460)^2
+pair 2 5: a2*a5+1 = 28697376409/72070771600 = (169403/268460)^2
+pair 3 4: a3*a4+1 = 472977374329849/32463725743871041 = (21748043/180176929)^2
+pair 3 5: a3*a5+1 = 105484051002984889/32463725743871041 = (324783083/180176929)^2
+pair 4 5: a4*a5+1 = 25292717686627215889/116869412677935747600 = (5029186583/10810615740)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 48
+m=5
+a1 = 5/3
+a2 = -9/20
+a3 = 231621600/128210329
+a4 = -4252250123/7692619740
+a5 = 9073662157/7692619740
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 514246329/128210329 = (22677/11323)^2
+pair 1 4: a1*a4+1 = 363321721/4615571844 = (19061/67938)^2
+pair 1 5: a1*a5+1 = 13689234001/4615571844 = (117001/67938)^2
+pair 2 3: a2*a3+1 = 23980609/128210329 = (4897/11323)^2
+pair 2 4: a2*a4+1 = 64040881969/51284131600 = (253063/226460)^2
+pair 2 5: a2*a5+1 = 24063145129/51284131600 = (155123/226460)^2
+pair 3 4: a3*a4+1 = 22672177463961/16437888462288241 = (4761531/128210329)^2
+pair 3 5: a3*a5+1 = 51465490906684761/16437888462288241 = (226860069/128210329)^2
+pair 4 5: a4*a5+1 = 20592917441073972289/59176398464237667600 = (4537941983/7692619740)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 49
+m=5
+a1 = 5/3
+a2 = -9/20
+a3 = 707840/365403
+a4 = -1189809/2436020
+a5 = 7195573/7308060
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 4635409/1096209 = (2153/1047)^2
+pair 1 4: a1*a4+1 = 90601/487204 = (301/698)^2
+pair 1 5: a1*a5+1 = 11580409/4384836 = (3403/2094)^2
+pair 2 3: a2*a3+1 = 15625/121801 = (125/349)^2
+pair 2 4: a2*a4+1 = 59428681/48720400 = (7709/6980)^2
+pair 2 5: a2*a5+1 = 27133681/48720400 = (5209/6980)^2
+pair 3 4: a3*a4+1 = 798910225/14835483601 = (28265/121801)^2
+pair 3 5: a3*a5+1 = 388185072025/133519352409 = (623045/365403)^2
+pair 4 5: a4*a5+1 = 3080407601881/5934193440400 = (1755109/2436020)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 50
+m=5
+a1 = 5/3
+a2 = -9/20
+a3 = 123177600/59644729
+a4 = -1346263643/3578683740
+a5 = 2663738077/3578683740
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 264940729/59644729 = (16277/7723)^2
+pair 1 4: a1*a4+1 = 800946601/2147210244 = (28301/46338)^2
+pair 1 5: a1*a5+1 = 4810948321/2147210244 = (69361/46338)^2
+pair 2 3: a2*a3+1 = 4214809/59644729 = (2053/7723)^2
+pair 2 4: a2*a4+1 = 27896682529/23857891600 = (167023/154460)^2
+pair 2 5: a2*a5+1 = 15866677369/23857891600 = (125963/154460)^2
+pair 3 4: a3*a4+1 = 793668288950161/3557493697483441 = (28172119/59644729)^2
+pair 3 5: a3*a5+1 = 9026041420041361/3557493697483441 = (95005481/59644729)^2
+pair 4 5: a4*a5+1 = 9220883583400553089/12806977310940387600 = (3036590783/3578683740)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 51
+m=5
+a1 = 5/3
+a2 = -9/20
+a3 = 35040/16129
+a4 = -185003/967740
+a5 = 437437/967740
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 74529/16129 = (273/127)^2
+pair 1 4: a1*a4+1 = 395641/580644 = (629/762)^2
+pair 1 5: a1*a5+1 = 1018081/580644 = (1009/762)^2
+pair 2 3: a2*a3+1 = 361/16129 = (19/127)^2
+pair 2 4: a2*a4+1 = 7006609/6451600 = (2647/2540)^2
+pair 2 5: a2*a5+1 = 5139289/6451600 = (2267/2540)^2
+pair 3 4: a3*a4+1 = 152102889/260144641 = (12333/16129)^2
+pair 3 5: a3*a5+1 = 515607849/260144641 = (22707/16129)^2
+pair 4 5: a4*a5+1 = 855593550289/936520707600 = (924983/967740)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 52
+m=5
+a1 = 5/3
+a2 = -9/20
+a3 = 1994720/897627
+a4 = 607959/5984180
+a5 = 1966237/17952540
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 12666481/2692881 = (3559/1641)^2
+pair 1 4: a1*a4+1 = 1399489/1196836 = (1183/1094)^2
+pair 1 5: a1*a5+1 = 12737761/10771524 = (3569/3282)^2
+pair 2 3: a2*a3+1 = 1/299209 = (1/547)^2
+pair 2 4: a2*a4+1 = 114211969/119683600 = (10687/10940)^2
+pair 2 5: a2*a5+1 = 113784889/119683600 = (10667/10940)^2
+pair 3 4: a3*a4+1 = 109737825289/89526025681 = (331267/299209)^2
+pair 3 5: a3*a5+1 = 1001838844561/805734231129 = (1000919/897627)^2
+pair 4 5: a4*a5+1 = 36208874099161/35810410272400 = (6017381/5984180)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 53
+m=5
+a1 = 5/3
+a2 = -9/20
+a3 = 31348800/14615329
+a4 = 476267077/876919740
+a5 = -223357043/876919740
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 66863329/14615329 = (8177/3823)^2
+pair 1 4: a1*a4+1 = 1002418921/526151844 = (31661/22938)^2
+pair 1 5: a1*a5+1 = 302794801/526151844 = (17401/22938)^2
+pair 2 3: a2*a3+1 = 508369/14615329 = (713/3823)^2
+pair 2 4: a2*a4+1 = 4417330369/5846131600 = (66463/76460)^2
+pair 2 5: a2*a5+1 = 6516202729/5846131600 = (80723/76460)^2
+pair 3 4: a3*a4+1 = 462447864169201/213607841778241 = (21504601/14615329)^2
+pair 3 5: a3*a5+1 = 96908253951601/213607841778241 = (9844199/14615329)^2
+pair 4 5: a4*a5+1 = 662610624404694289/768988230401667600 = (814008983/876919740)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 54
+m=5
+a1 = 5/3
+a2 = -9/20
+a3 = 15597120/8543929
+a4 = 591278917/512635740
+a5 = -279692483/512635740
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 34539129/8543929 = (5877/2923)^2
+pair 1 4: a1*a4+1 = 898860361/307581444 = (29981/17538)^2
+pair 1 5: a1*a5+1 = 27888961/307581444 = (5281/17538)^2
+pair 2 3: a2*a3+1 = 1525225/8543929 = (1235/2923)^2
+pair 2 4: a2*a4+1 = 1643734849/3417571600 = (40543/58460)^2
+pair 2 5: a2*a5+1 = 4256649049/3417571600 = (65243/58460)^2
+pair 3 4: a3*a4+1 = 226702859789025/72998722757041 = (15056655/8543929)^2
+pair 3 5: a3*a5+1 = 292102416225/72998722757041 = (540465/8543929)^2
+pair 4 5: a4*a5+1 = 97419133484066689/262795401925347600 = (312120383/512635740)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 55
+m=5
+a1 = 5/3
+a2 = -9/20
+a3 = 207200/183027
+a4 = 6737797/3660540
+a5 = -658161/1220180
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 1585081/549081 = (1259/741)^2
+pair 1 4: a1*a4+1 = 8934121/2196324 = (2989/1482)^2
+pair 1 5: a1*a5+1 = 24649/244036 = (157/494)^2
+pair 2 3: a2*a3+1 = 29929/61009 = (173/247)^2
+pair 2 4: a2*a4+1 = 4190209/24403600 = (2047/4940)^2
+pair 2 5: a2*a5+1 = 30327049/24403600 = (5507/4940)^2
+pair 3 4: a3*a4+1 = 103302459649/33498882729 = (321407/183027)^2
+pair 3 5: a3*a5+1 = 1449248761/3722098081 = (38069/61009)^2
+pair 4 5: a4*a5+1 = 10654161961/1488839232400 = (103219/1220180)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 56
+m=5
+a1 = 5/3
+a2 = -9/20
+a3 = 332640/2968729
+a4 = 395826997/178123740
+a5 = 17649037/178123740
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 3523129/2968729 = (1877/1723)^2
+pair 1 4: a1*a4+1 = 502701241/106874244 = (22421/10338)^2
+pair 1 5: a1*a5+1 = 124523281/106874244 = (11159/10338)^2
+pair 2 3: a2*a3+1 = 2819041/2968729 = (1679/1723)^2
+pair 2 4: a2*a4+1 = 10609/1187491600 = (103/34460)^2
+pair 2 5: a2*a5+1 = 1134544489/1187491600 = (33683/34460)^2
+pair 3 4: a3*a4+1 = 11007816746809/8813351875441 = (3317803/2968729)^2
+pair 3 5: a3*a5+1 = 8911198136569/8813351875441 = (2985163/2968729)^2
+pair 4 5: a4*a5+1 = 38714032067239489/31728066751587600 = (196758817/178123740)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 57
+m=5
+a1 = 5/3
+a2 = -9/20
+a3 = -1196160/2024929
+a4 = 200707237/121495740
+a5 = 166701997/121495740
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 31329/2024929 = (177/1423)^2
+pair 1 4: a1*a4+1 = 273604681/72897444 = (16541/8538)^2
+pair 1 5: a1*a5+1 = 239599441/72897444 = (15479/8538)^2
+pair 2 3: a2*a3+1 = 2563201/2024929 = (1601/1423)^2
+pair 2 4: a2*a4+1 = 207849889/809971600 = (14417/28460)^2
+pair 2 5: a2*a5+1 = 309865609/809971600 = (17603/28460)^2
+pair 3 4: a3*a4+1 = 99037978209/4100337455041 = (314703/2024929)^2
+pair 3 5: a3*a5+1 = 776966442849/4100337455041 = (881457/2024929)^2
+pair 4 5: a4*a5+1 = 48219512058399889/14761214838147600 = (219589417/121495740)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 58
+m=5
+a1 = 5/3
+a2 = -9/20
+a3 = 2913120/2024929
+a4 = -72559883/121495740
+a5 = 193412317/121495740
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 6880129/2024929 = (2623/1423)^2
+pair 1 4: a1*a4+1 = 337561/72897444 = (581/8538)^2
+pair 1 5: a1*a5+1 = 266309761/72897444 = (16319/8538)^2
+pair 2 3: a2*a3+1 = 714025/2024929 = (845/1423)^2
+pair 2 4: a2*a4+1 = 1027651249/809971600 = (32057/28460)^2
+pair 2 5: a2*a5+1 = 229734649/809971600 = (15157/28460)^2
+pair 3 4: a3*a4+1 = 577410015625/4100337455041 = (759875/2024929)^2
+pair 3 5: a3*a5+1 = 13490892270025/4100337455041 = (3672995/2024929)^2
+pair 4 5: a4*a5+1 = 727239745868689/14761214838147600 = (26967383/121495740)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 59
+m=5
+a1 = 5/3
+a2 = -9/20
+a3 = 6535200/2968729
+a4 = -16643243/178123740
+a5 = 57965677/178123740
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 13860729/2968729 = (3723/1723)^2
+pair 1 4: a1*a4+1 = 90231001/106874244 = (9499/10338)^2
+pair 1 5: a1*a5+1 = 164839921/106874244 = (12839/10338)^2
+pair 2 3: a2*a3+1 = 27889/2968729 = (167/1723)^2
+pair 2 4: a2*a4+1 = 1237421329/1187491600 = (35177/34460)^2
+pair 2 5: a2*a5+1 = 1013594569/1187491600 = (31837/34460)^2
+pair 3 4: a3*a4+1 = 7000569847881/8813351875441 = (2645859/2968729)^2
+pair 3 5: a3*a5+1 = 15126973414281/8813351875441 = (3889341/2968729)^2
+pair 4 5: a4*a5+1 = 30763329903617089/31728066751587600 = (175394783/178123740)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 60
+m=5
+a1 = 5/3
+a2 = -9/20
+a3 = 365120/183027
+a4 = 1079079/1220180
+a5 = -1632323/3660540
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 2374681/549081 = (1541/741)^2
+pair 1 4: a1*a4+1 = 603729/244036 = (777/494)^2
+pair 1 5: a1*a5+1 = 564001/2196324 = (751/1482)^2
+pair 2 3: a2*a3+1 = 6241/61009 = (79/247)^2
+pair 2 4: a2*a4+1 = 14691889/24403600 = (3833/4940)^2
+pair 2 5: a2*a5+1 = 29300569/24403600 = (5413/4940)^2
+pair 3 4: a3*a4+1 = 10288653489/3722098081 = (101433/61009)^2
+pair 3 5: a3*a5+1 = 3699194041/33498882729 = (60821/183027)^2
+pair 4 5: a4*a5+1 = 901704075561/1488839232400 = (949581/1220180)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 61
+m=5
+a1 = 5/3
+a2 = -9/20
+a3 = 11874240/8543929
+a4 = 838850437/512635740
+a5 = -303891203/512635740
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 28334329/8543929 = (5323/2923)^2
+pair 1 4: a1*a4+1 = 1146431881/307581444 = (33859/17538)^2
+pair 1 5: a1*a5+1 = 3690241/307581444 = (1921/17538)^2
+pair 2 3: a2*a3+1 = 3200521/8543929 = (1789/2923)^2
+pair 2 4: a2*a4+1 = 901020289/3417571600 = (30017/58460)^2
+pair 2 5: a2*a5+1 = 4329245209/3417571600 = (65797/58460)^2
+pair 3 4: a3*a4+1 = 239010579641089/72998722757041 = (15459967/8543929)^2
+pair 3 5: a3*a5+1 = 12857438118529/72998722757041 = (3585727/8543929)^2
+pair 4 5: a4*a5+1 = 7876133488341889/262795401925347600 = (88747583/512635740)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 62
+m=5
+a1 = 5/3
+a2 = -9/20
+a3 = 11575200/14615329
+a4 = 1791211477/876919740
+a5 = -351885443/876919740
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 33907329/14615329 = (5823/3823)^2
+pair 1 4: a1*a4+1 = 2317363321/526151844 = (48139/22938)^2
+pair 1 5: a1*a5+1 = 174266401/526151844 = (13201/22938)^2
+pair 2 3: a2*a3+1 = 9406489/14615329 = (3067/3823)^2
+pair 2 4: a2*a4+1 = 472497169/5846131600 = (21737/76460)^2
+pair 2 5: a2*a5+1 = 6901787929/5846131600 = (83077/76460)^2
+pair 3 4: a3*a4+1 = 559168359921081/213607841778241 = (23646741/14615329)^2
+pair 3 5: a3*a5+1 = 145722102114681/213607841778241 = (12071541/14615329)^2
+pair 4 5: a4*a5+1 = 138686986310838289/768988230401667600 = (372407017/876919740)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 63
+m=5
+a1 = 5/3
+a2 = -9/20
+a3 = 294560/897627
+a4 = 39510757/17952540
+a5 = -572481/5984180
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 4165681/2692881 = (2041/1641)^2
+pair 1 4: a1*a4+1 = 50282281/10771524 = (7091/3282)^2
+pair 1 5: a1*a5+1 = 1006009/1196836 = (1003/1094)^2
+pair 2 3: a2*a3+1 = 255025/299209 = (505/547)^2
+pair 2 4: a2*a4+1 = 1151329/119683600 = (1073/10940)^2
+pair 2 5: a2*a5+1 = 124835929/119683600 = (11173/10940)^2
+pair 3 4: a3*a4+1 = 1387648660225/805734231129 = (1177985/897627)^2
+pair 3 5: a3*a5+1 = 86715525625/89526025681 = (294475/299209)^2
+pair 4 5: a4*a5+1 = 28270691046361/35810410272400 = (5317019/5984180)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 64
+m=5
+a1 = 5/3
+a2 = -9/20
+a3 = -13292160/59644729
+a4 = 7728975397/3578683740
+a5 = 1776684637/3578683740
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 37491129/59644729 = (6123/7723)^2
+pair 1 4: a1*a4+1 = 9876185641/2147210244 = (99379/46338)^2
+pair 1 5: a1*a5+1 = 3923894881/2147210244 = (62641/46338)^2
+pair 2 3: a2*a3+1 = 65626201/59644729 = (8101/7723)^2
+pair 2 4: a2*a4+1 = 670965409/23857891600 = (25903/154460)^2
+pair 2 5: a2*a5+1 = 18527837689/23857891600 = (136117/154460)^2
+pair 3 4: a3*a4+1 = 1845247403933649/3557493697483441 = (42956343/59644729)^2
+pair 3 5: a3*a5+1 = 3163894089741009/3557493697483441 = (56248503/59644729)^2
+pair 4 5: a4*a5+1 = 26538929158541263489/12806977310940387600 = (5151594817/3578683740)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 65
+m=5
+a1 = 5/3
+a2 = -9/20
+a3 = -135520/365403
+a4 = 15125053/7308060
+a5 = 1789431/2436020
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 418609/1096209 = (647/1047)^2
+pair 1 4: a1*a4+1 = 19509889/4384836 = (4417/2094)^2
+pair 1 5: a1*a5+1 = 1083681/487204 = (1041/698)^2
+pair 2 3: a2*a3+1 = 142129/121801 = (377/349)^2
+pair 2 4: a2*a4+1 = 3345241/48720400 = (1829/6980)^2
+pair 2 5: a2*a5+1 = 32615521/48720400 = (5711/6980)^2
+pair 3 4: a3*a4+1 = 31031993281/133519352409 = (176159/365403)^2
+pair 3 5: a3*a5+1 = 10793755449/14835483601 = (103893/121801)^2
+pair 4 5: a4*a5+1 = 14955939678681/5934193440400 = (3867291/2436020)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 66
+m=5
+a1 = 5/3
+a2 = -9/20
+a3 = -59925600/128210329
+a4 = 15135638677/7692619740
+a5 = 7178605357/7692619740
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 28334329/128210329 = (5323/11323)^2
+pair 1 4: a1*a4+1 = 19751210521/4615571844 = (140539/67938)^2
+pair 1 5: a1*a5+1 = 11794177201/4615571844 = (108601/67938)^2
+pair 2 3: a2*a3+1 = 155176849/128210329 = (12457/11323)^2
+pair 2 4: a2*a4+1 = 5877215569/51284131600 = (76663/226460)^2
+pair 2 5: a2*a5+1 = 29748315529/51284131600 = (172477/226460)^2
+pair 3 4: a3*a4+1 = 1321017977247721/16437888462288241 = (36345811/128210329)^2
+pair 3 5: a3*a5+1 = 9268184575930921/16437888462288241 = (96271411/128210329)^2
+pair 4 5: a4*a5+1 = 167829175352566260289/59176398464237667600 = (12954890017/7692619740)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 67
+m=5
+a1 = 5/3
+a2 = -9/20
+a3 = -95282880/180176929
+a4 = 20154072517/10810615740
+a5 = 11868731917/10810615740
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 21372129/180176929 = (4623/13423)^2
+pair 1 4: a1*a4+1 = 26640441961/6486369444 = (163219/80538)^2
+pair 1 5: a1*a5+1 = 18355101361/6486369444 = (135481/80538)^2
+pair 2 3: a2*a3+1 = 223054225/180176929 = (14935/13423)^2
+pair 2 4: a2*a4+1 = 11608554049/72070771600 = (107743/268460)^2
+pair 2 5: a2*a5+1 = 36464575849/72070771600 = (190957/268460)^2
+pair 3 4: a3*a4+1 = 458091191394225/32463725743871041 = (21403065/180176929)^2
+pair 3 5: a3*a5+1 = 13615609760543025/32463725743871041 = (116685945/180176929)^2
+pair 4 5: a4*a5+1 = 356072696417986172689/116869412677935747600 = (18869888617/10810615740)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 68
+m=5
+a1 = 5/3
+a2 = -9/20
+a3 = -5185600/9156027
+a4 = 107741799/61040180
+a5 = 226079917/183120540
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 1540081/27468081 = (1241/5241)^2
+pair 1 4: a1*a4+1 = 48121969/12208036 = (6937/3494)^2
+pair 1 5: a1*a5+1 = 335952241/109872324 = (18329/10482)^2
+pair 2 3: a2*a3+1 = 3829849/3052009 = (1957/1747)^2
+pair 2 4: a2*a4+1 = 251127409/1220803600 = (15847/34940)^2
+pair 2 5: a2*a5+1 = 542563849/1220803600 = (23293/34940)^2
+pair 3 4: a3*a4+1 = 2994387841/9314758936081 = (54721/3052009)^2
+pair 3 5: a3*a5+1 = 25214829544969/83832830424729 = (5021437/9156027)^2
+pair 4 5: a4*a5+1 = 11845322566215961/3725903574432400 = (108836219/61040180)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 69
+m=5
+a1 = -7/4
+a2 = 3/7
+a3 = -1824/1183
+a4 = -7905/4732
+a5 = 385/676
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 625/169 = (25/13)^2
+pair 1 4: a1*a4+1 = 10609/2704 = (103/52)^2
+pair 1 5: a1*a5+1 = 9/2704 = (3/52)^2
+pair 2 3: a2*a3+1 = 2809/8281 = (53/91)^2
+pair 2 4: a2*a4+1 = 9409/33124 = (97/182)^2
+pair 2 5: a2*a5+1 = 841/676 = (29/26)^2
+pair 3 4: a3*a4+1 = 5004169/1399489 = (2237/1183)^2
+pair 3 5: a3*a5+1 = 3481/28561 = (59/169)^2
+pair 4 5: a4*a5+1 = 22201/456976 = (149/676)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 70
+m=5
+a1 = -7/4
+a2 = 3/7
+a3 = -205920/123823
+a4 = -767601/495292
+a5 = 282295/495292
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 69169/17689 = (263/133)^2
+pair 1 4: a1*a4+1 = 1050625/283024 = (1025/532)^2
+pair 1 5: a1*a5+1 = 729/283024 = (27/532)^2
+pair 2 3: a2*a3+1 = 249001/866761 = (499/931)^2
+pair 2 4: a2*a4+1 = 1164241/3467044 = (1079/1862)^2
+pair 2 5: a2*a5+1 = 4313929/3467044 = (2077/1862)^2
+pair 3 4: a3*a4+1 = 54848234809/15332135329 = (234197/123823)^2
+pair 3 5: a3*a5+1 = 799588729/15332135329 = (28277/123823)^2
+pair 4 5: a4*a5+1 = 28624240969/245314165264 = (169187/495292)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 71
+m=5
+a1 = -7/4
+a2 = 3/7
+a3 = -2465/1372
+a4 = -480/343
+a5 = 759/1372
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 3249/784 = (57/28)^2
+pair 1 4: a1*a4+1 = 169/49 = (13/7)^2
+pair 1 5: a1*a5+1 = 25/784 = (5/28)^2
+pair 2 3: a2*a3+1 = 2209/9604 = (47/98)^2
+pair 2 4: a2*a4+1 = 961/2401 = (31/49)^2
+pair 2 5: a2*a5+1 = 11881/9604 = (109/98)^2
+pair 3 4: a3*a4+1 = 413449/117649 = (643/343)^2
+pair 3 5: a3*a5+1 = 11449/1882384 = (107/1372)^2
+pair 4 5: a4*a5+1 = 26569/117649 = (163/343)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 72
+m=5
+a1 = -7/4
+a2 = 3/7
+a3 = -13056/6727
+a4 = -4655/3844
+a5 = 13695/26908
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 4225/961 = (65/31)^2
+pair 1 4: a1*a4+1 = 47961/15376 = (219/124)^2
+pair 1 5: a1*a5+1 = 1681/15376 = (41/124)^2
+pair 2 3: a2*a3+1 = 7921/47089 = (89/217)^2
+pair 2 4: a2*a4+1 = 1849/3844 = (43/62)^2
+pair 2 5: a2*a5+1 = 229441/188356 = (479/434)^2
+pair 3 4: a3*a4+1 = 3094081/923521 = (1759/961)^2
+pair 3 5: a3*a5+1 = 552049/45252529 = (743/6727)^2
+pair 4 5: a4*a5+1 = 5669161/14776336 = (2381/3844)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 73
+m=5
+a1 = -7/4
+a2 = 3/7
+a3 = -5280/2527
+a4 = -1407/1444
+a5 = 4255/10108
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 1681/361 = (41/19)^2
+pair 1 4: a1*a4+1 = 15625/5776 = (125/76)^2
+pair 1 5: a1*a5+1 = 1521/5776 = (39/76)^2
+pair 2 3: a2*a3+1 = 1849/17689 = (43/133)^2
+pair 2 4: a2*a4+1 = 841/1444 = (29/38)^2
+pair 2 5: a2*a5+1 = 83521/70756 = (289/266)^2
+pair 3 4: a3*a4+1 = 395641/130321 = (629/361)^2
+pair 3 5: a3*a5+1 = 769129/6385729 = (877/2527)^2
+pair 4 5: a4*a5+1 = 1229881/2085136 = (1109/1444)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 74
+m=5
+a1 = -7/4
+a2 = 3/7
+a3 = -8288/3721
+a4 = -70785/104188
+a5 = 27495/104188
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 18225/3721 = (135/61)^2
+pair 1 4: a1*a4+1 = 130321/59536 = (361/244)^2
+pair 1 5: a1*a5+1 = 32041/59536 = (179/244)^2
+pair 2 3: a2*a3+1 = 169/3721 = (13/61)^2
+pair 2 4: a2*a4+1 = 516961/729316 = (719/854)^2
+pair 2 5: a2*a5+1 = 811801/729316 = (901/854)^2
+pair 3 4: a3*a4+1 = 34798201/13845841 = (5899/3721)^2
+pair 3 5: a3*a5+1 = 5707321/13845841 = (2389/3721)^2
+pair 4 5: a4*a5+1 = 8908905769/10855139344 = (94387/104188)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 75
+m=5
+a1 = -7/4
+a2 = 3/7
+a3 = -22080/9583
+a4 = 3135/38332
+a5 = -2303/5476
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 6889/1369 = (83/37)^2
+pair 1 4: a1*a4+1 = 18769/21904 = (137/148)^2
+pair 1 5: a1*a5+1 = 38025/21904 = (195/148)^2
+pair 2 3: a2*a3+1 = 841/67081 = (29/259)^2
+pair 2 4: a2*a4+1 = 277729/268324 = (527/518)^2
+pair 2 5: a2*a5+1 = 4489/5476 = (67/74)^2
+pair 3 4: a3*a4+1 = 74528689/91833889 = (8633/9583)^2
+pair 3 5: a3*a5+1 = 3690241/1874161 = (1921/1369)^2
+pair 4 5: a4*a5+1 = 28955161/29986576 = (5381/5476)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 76
+m=5
+a1 = -7/4
+a2 = 3/7
+a3 = -704/343
+a4 = 615/1372
+a5 = -1425/1372
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 225/49 = (15/7)^2
+pair 1 4: a1*a4+1 = 169/784 = (13/28)^2
+pair 1 5: a1*a5+1 = 2209/784 = (47/28)^2
+pair 2 3: a2*a3+1 = 289/2401 = (17/49)^2
+pair 2 4: a2*a4+1 = 11449/9604 = (107/98)^2
+pair 2 5: a2*a5+1 = 5329/9604 = (73/98)^2
+pair 3 4: a3*a4+1 = 9409/117649 = (97/343)^2
+pair 3 5: a3*a5+1 = 368449/117649 = (607/343)^2
+pair 4 5: a4*a5+1 = 1006009/1882384 = (1003/1372)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 77
+m=5
+a1 = -7/4
+a2 = 3/7
+a3 = -480/343
+a4 = 759/1372
+a5 = -2465/1372
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 169/49 = (13/7)^2
+pair 1 4: a1*a4+1 = 25/784 = (5/28)^2
+pair 1 5: a1*a5+1 = 3249/784 = (57/28)^2
+pair 2 3: a2*a3+1 = 961/2401 = (31/49)^2
+pair 2 4: a2*a4+1 = 11881/9604 = (109/98)^2
+pair 2 5: a2*a5+1 = 2209/9604 = (47/98)^2
+pair 3 4: a3*a4+1 = 26569/117649 = (163/343)^2
+pair 3 5: a3*a5+1 = 413449/117649 = (643/343)^2
+pair 4 5: a4*a5+1 = 11449/1882384 = (107/1372)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 78
+m=5
+a1 = -7/4
+a2 = 3/7
+a3 = 640/1183
+a4 = -903/676
+a5 = -8745/4732
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 9/169 = (3/13)^2
+pair 1 4: a1*a4+1 = 9025/2704 = (95/52)^2
+pair 1 5: a1*a5+1 = 11449/2704 = (107/52)^2
+pair 2 3: a2*a3+1 = 10201/8281 = (101/91)^2
+pair 2 4: a2*a4+1 = 289/676 = (17/26)^2
+pair 2 5: a2*a5+1 = 6889/33124 = (83/182)^2
+pair 3 4: a3*a4+1 = 7921/28561 = (89/169)^2
+pair 3 5: a3*a5+1 = 289/1399489 = (17/1183)^2
+pair 4 5: a4*a5+1 = 1585081/456976 = (1259/676)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,4,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 79
+m=5
+a1 = -7/4
+a2 = 3/7
+a3 = -1824/1183
+a4 = -7905/4732
+a5 = 385/676
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 625/169 = (25/13)^2
+pair 1 4: a1*a4+1 = 10609/2704 = (103/52)^2
+pair 1 5: a1*a5+1 = 9/2704 = (3/52)^2
+pair 2 3: a2*a3+1 = 2809/8281 = (53/91)^2
+pair 2 4: a2*a4+1 = 9409/33124 = (97/182)^2
+pair 2 5: a2*a5+1 = 841/676 = (29/26)^2
+pair 3 4: a3*a4+1 = 5004169/1399489 = (2237/1183)^2
+pair 3 5: a3*a5+1 = 3481/28561 = (59/169)^2
+pair 4 5: a4*a5+1 = 22201/456976 = (149/676)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 80
+m=5
+a1 = -7/4
+a2 = 3/7
+a3 = -704/343
+a4 = 615/1372
+a5 = -1425/1372
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 225/49 = (15/7)^2
+pair 1 4: a1*a4+1 = 169/784 = (13/28)^2
+pair 1 5: a1*a5+1 = 2209/784 = (47/28)^2
+pair 2 3: a2*a3+1 = 289/2401 = (17/49)^2
+pair 2 4: a2*a4+1 = 11449/9604 = (107/98)^2
+pair 2 5: a2*a5+1 = 5329/9604 = (73/98)^2
+pair 3 4: a3*a4+1 = 9409/117649 = (97/343)^2
+pair 3 5: a3*a5+1 = 368449/117649 = (607/343)^2
+pair 4 5: a4*a5+1 = 1006009/1882384 = (1003/1372)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 81
+m=5
+a1 = -7/4
+a2 = 3/7
+a3 = -480/343
+a4 = 759/1372
+a5 = -2465/1372
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 169/49 = (13/7)^2
+pair 1 4: a1*a4+1 = 25/784 = (5/28)^2
+pair 1 5: a1*a5+1 = 3249/784 = (57/28)^2
+pair 2 3: a2*a3+1 = 961/2401 = (31/49)^2
+pair 2 4: a2*a4+1 = 11881/9604 = (109/98)^2
+pair 2 5: a2*a5+1 = 2209/9604 = (47/98)^2
+pair 3 4: a3*a4+1 = 26569/117649 = (163/343)^2
+pair 3 5: a3*a5+1 = 413449/117649 = (643/343)^2
+pair 4 5: a4*a5+1 = 11449/1882384 = (107/1372)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 82
+m=5
+a1 = -7/4
+a2 = 3/7
+a3 = -7520/9583
+a4 = 1785/5476
+a5 = -83721/38332
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 3249/1369 = (57/37)^2
+pair 1 4: a1*a4+1 = 9409/21904 = (97/148)^2
+pair 1 5: a1*a5+1 = 105625/21904 = (325/148)^2
+pair 2 3: a2*a3+1 = 44521/67081 = (211/259)^2
+pair 2 4: a2*a4+1 = 6241/5476 = (79/74)^2
+pair 2 5: a2*a5+1 = 17161/268324 = (131/518)^2
+pair 3 4: a3*a4+1 = 1394761/1874161 = (1181/1369)^2
+pair 3 5: a3*a5+1 = 249229369/91833889 = (15787/9583)^2
+pair 4 5: a4*a5+1 = 8637721/29986576 = (2939/5476)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 83
+m=5
+a1 = -7/4
+a2 = 3/7
+a3 = 544/2527
+a4 = -6105/10108
+a5 = -3255/1444
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 225/361 = (15/19)^2
+pair 1 4: a1*a4+1 = 11881/5776 = (109/76)^2
+pair 1 5: a1*a5+1 = 28561/5776 = (169/76)^2
+pair 2 3: a2*a3+1 = 19321/17689 = (139/133)^2
+pair 2 4: a2*a4+1 = 52441/70756 = (229/266)^2
+pair 2 5: a2*a5+1 = 49/1444 = (7/38)^2
+pair 3 4: a3*a4+1 = 5555449/6385729 = (2357/2527)^2
+pair 3 5: a3*a5+1 = 67081/130321 = (259/361)^2
+pair 4 5: a4*a5+1 = 4923961/2085136 = (2219/1444)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,4,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 84
+m=5
+a1 = -7/4
+a2 = 3/7
+a3 = 2400/6727
+a4 = -22649/26908
+a5 = -8295/3844
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 361/961 = (19/31)^2
+pair 1 4: a1*a4+1 = 38025/15376 = (195/124)^2
+pair 1 5: a1*a5+1 = 73441/15376 = (271/124)^2
+pair 2 3: a2*a3+1 = 54289/47089 = (233/217)^2
+pair 2 4: a2*a4+1 = 120409/188356 = (347/434)^2
+pair 2 5: a2*a5+1 = 289/3844 = (17/62)^2
+pair 3 4: a3*a4+1 = 31663129/45252529 = (5627/6727)^2
+pair 3 5: a3*a5+1 = 212521/923521 = (461/961)^2
+pair 4 5: a4*a5+1 = 41615401/14776336 = (6451/3844)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,4,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 85
+m=5
+a1 = -7/4
+a2 = 3/7
+a3 = 615/1372
+a4 = -1425/1372
+a5 = -704/343
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 169/784 = (13/28)^2
+pair 1 4: a1*a4+1 = 2209/784 = (47/28)^2
+pair 1 5: a1*a5+1 = 225/49 = (15/7)^2
+pair 2 3: a2*a3+1 = 11449/9604 = (107/98)^2
+pair 2 4: a2*a4+1 = 5329/9604 = (73/98)^2
+pair 2 5: a2*a5+1 = 289/2401 = (17/49)^2
+pair 3 4: a3*a4+1 = 1006009/1882384 = (1003/1372)^2
+pair 3 5: a3*a5+1 = 9409/117649 = (97/343)^2
+pair 4 5: a4*a5+1 = 368449/117649 = (607/343)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,4,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 86
+m=5
+a1 = -7/4
+a2 = 3/7
+a3 = 62656/123823
+a4 = -594945/495292
+a5 = -964665/495292
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 2025/17689 = (45/133)^2
+pair 1 4: a1*a4+1 = 877969/283024 = (937/532)^2
+pair 1 5: a1*a5+1 = 1247689/283024 = (1117/532)^2
+pair 2 3: a2*a3+1 = 1054729/866761 = (1027/931)^2
+pair 2 4: a2*a4+1 = 1682209/3467044 = (1297/1862)^2
+pair 2 5: a2*a5+1 = 573049/3467044 = (757/1862)^2
+pair 3 4: a3*a4+1 = 6012916849/15332135329 = (77543/123823)^2
+pair 3 5: a3*a5+1 = 221622769/15332135329 = (14887/123823)^2
+pair 4 5: a4*a5+1 = 819236783689/245314165264 = (905117/495292)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,4,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 87
+m=5
+a1 = -7/4
+a2 = 3/7
+a3 = 640/1183
+a4 = -903/676
+a5 = -8745/4732
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 9/169 = (3/13)^2
+pair 1 4: a1*a4+1 = 9025/2704 = (95/52)^2
+pair 1 5: a1*a5+1 = 11449/2704 = (107/52)^2
+pair 2 3: a2*a3+1 = 10201/8281 = (101/91)^2
+pair 2 4: a2*a4+1 = 289/676 = (17/26)^2
+pair 2 5: a2*a5+1 = 6889/33124 = (83/182)^2
+pair 3 4: a3*a4+1 = 7921/28561 = (89/169)^2
+pair 3 5: a3*a5+1 = 289/1399489 = (17/1183)^2
+pair 4 5: a4*a5+1 = 1585081/456976 = (1259/676)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,4,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 88
+m=5
+a1 = 9/5
+a2 = -5/12
+a3 = 1189440/779689
+a4 = -25622833/46781340
+a5 = 83684807/46781340
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 2920681/779689 = (1709/883)^2
+pair 1 4: a1*a4+1 = 1100401/77968900 = (1049/8830)^2
+pair 1 5: a1*a5+1 = 329023321/77968900 = (18139/8830)^2
+pair 2 3: a2*a3+1 = 284089/779689 = (533/883)^2
+pair 2 4: a2*a4+1 = 137898049/112275216 = (11743/10596)^2
+pair 2 5: a2*a5+1 = 28590409/112275216 = (5347/10596)^2
+pair 3 4: a3*a4+1 = 99967895329/607914936721 = (316177/779689)^2
+pair 3 5: a3*a5+1 = 2266882550689/607914936721 = (1505617/779689)^2
+pair 4 5: a4*a5+1 = 44251937797369/2188493772195600 = (6652213/46781340)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 89
+m=5
+a1 = 9/5
+a2 = -5/12
+a3 = 336964320/204289849
+a4 = -6808912633/12257390940
+a5 = 20503168367/12257390940
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 810825625/204289849 = (28475/14293)^2
+pair 1 4: a1*a4+1 = 2247001/20428984900 = (1499/142930)^2
+pair 1 5: a1*a5+1 = 81938490001/20428984900 = (286249/142930)^2
+pair 2 3: a2*a3+1 = 63888049/204289849 = (7993/14293)^2
+pair 2 4: a2*a4+1 = 36226650889/29417738256 = (190333/171516)^2
+pair 2 5: a2*a5+1 = 8914569889/29417738256 = (94417/171516)^2
+pair 3 4: a3*a4+1 = 3494998815805225/41734342404442801 = (59118515/204289849)^2
+pair 3 5: a3*a5+1 = 156881612181637225/41734342404442801 = (396082835/204289849)^2
+pair 4 5: a4*a5+1 = 10639350545401803289/150243632655994083600 = (3261801733/12257390940)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 90
+m=5
+a1 = 9/5
+a2 = -5/12
+a3 = 2067744/1156805
+a4 = -1521125/2776332
+a5 = 21198623/13881660
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 24393721/5784025 = (4939/2405)^2
+pair 1 4: a1*a4+1 = 12769/925444 = (113/962)^2
+pair 1 5: a1*a5+1 = 86731969/23136100 = (9313/4810)^2
+pair 2 3: a2*a3+1 = 59049/231361 = (243/481)^2
+pair 2 4: a2*a4+1 = 40921609/33315984 = (6397/5772)^2
+pair 2 5: a2*a5+1 = 12117361/33315984 = (3481/5772)^2
+pair 3 4: a3*a4+1 = 1106294121/53527912321 = (33261/231361)^2
+pair 3 5: a3*a5+1 = 4990974934401/1338197808025 = (2234049/1156805)^2
+pair 4 5: a4*a5+1 = 1258868292049/7708019374224 = (1121993/2776332)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 91
+m=5
+a1 = 9/5
+a2 = -5/12
+a3 = 192810240/99460729
+a4 = -3073418473/5967643740
+a5 = 8015285087/5967643740
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 446519161/99460729 = (21131/9973)^2
+pair 1 4: a1*a4+1 = 725817481/9946072900 = (26941/99730)^2
+pair 1 5: a1*a5+1 = 33991928161/9946072900 = (184369/99730)^2
+pair 2 3: a2*a3+1 = 19123129/99460729 = (4373/9973)^2
+pair 2 4: a2*a4+1 = 17395763449/14322344976 = (131893/119676)^2
+pair 2 5: a2*a5+1 = 6307059889/14322344976 = (79417/119676)^2
+pair 3 4: a3*a4+1 = 15994056552049/9892436613211441 = (3999257/99460729)^2
+pair 3 5: a3*a5+1 = 35649587301426289/9892436613211441 = (188810983/99460729)^2
+pair 4 5: a4*a5+1 = 10978446554813975449/35612771807561187600 = (3313373893/5967643740)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 92
+m=5
+a1 = 9/5
+a2 = -5/12
+a3 = 138902400/66210769
+a4 = -1751949433/3972646140
+a5 = 4408793087/3972646140
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 316235089/66210769 = (17783/8137)^2
+pair 1 4: a1*a4+1 = 1365228601/6621076900 = (36949/81370)^2
+pair 1 5: a1*a5+1 = 19847456161/6621076900 = (140881/81370)^2
+pair 2 3: a2*a3+1 = 8334769/66210769 = (2887/8137)^2
+pair 2 4: a2*a4+1 = 11286300169/9534350736 = (106237/97644)^2
+pair 2 5: a2*a5+1 = 5125557649/9534350736 = (71593/97644)^2
+pair 3 4: a3*a4+1 = 328032916199041/4383865931571361 = (18111679/66210769)^2
+pair 3 5: a3*a5+1 = 14590398279699841/4383865931571361 = (120790721/66210769)^2
+pair 4 5: a4*a5+1 = 8057934804672929929/15781917353656899600 = (2838650173/3972646140)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 93
+m=5
+a1 = 9/5
+a2 = -5/12
+a3 = 39840/17689
+a4 = -319033/1061340
+a5 = 865007/1061340
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 89401/17689 = (299/133)^2
+pair 1 4: a1*a4+1 = 811801/1768900 = (901/1330)^2
+pair 1 5: a1*a5+1 = 4363921/1768900 = (2089/1330)^2
+pair 2 3: a2*a3+1 = 1089/17689 = (33/133)^2
+pair 2 4: a2*a4+1 = 2866249/2547216 = (1693/1596)^2
+pair 2 5: a2*a5+1 = 1682209/2547216 = (1297/1596)^2
+pair 3 4: a3*a4+1 = 101062809/312900721 = (10053/17689)^2
+pair 3 5: a3*a5+1 = 887265369/312900721 = (29787/17689)^2
+pair 4 5: a4*a5+1 = 850476817369/1126442595600 = (922213/1061340)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 94
+m=5
+a1 = 9/5
+a2 = -5/12
+a3 = 61981920/26142769
+a4 = -86016073/1568566140
+a5 = 706800527/1568566140
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 137710225/26142769 = (11735/5113)^2
+pair 1 4: a1*a4+1 = 2356228681/2614276900 = (48541/51130)^2
+pair 1 5: a1*a5+1 = 4734678481/2614276900 = (68809/51130)^2
+pair 2 3: a2*a3+1 = 316969/26142769 = (563/5113)^2
+pair 2 4: a2*a4+1 = 3850574809/3764558736 = (62053/61356)^2
+pair 2 5: a2*a5+1 = 3057758209/3764558736 = (55297/61356)^2
+pair 3 4: a3*a4+1 = 594587015064025/683444370987361 = (24384155/26142769)^2
+pair 3 5: a3*a5+1 = 1413591932995225/683444370987361 = (37597765/26142769)^2
+pair 4 5: a4*a5+1 = 2399603529827629129/2460399735554499600 = (1549065373/1568566140)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 95
+m=5
+a1 = 9/5
+a2 = -5/12
+a3 = 294336/123245
+a4 = 103675/295788
+a5 = 41327/1478940
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 3265249/616225 = (1807/785)^2
+pair 1 4: a1*a4+1 = 160801/98596 = (401/314)^2
+pair 1 5: a1*a5+1 = 2588881/2464900 = (1609/1570)^2
+pair 2 3: a2*a3+1 = 121/24649 = (11/157)^2
+pair 2 4: a2*a4+1 = 3031081/3549456 = (1741/1884)^2
+pair 2 5: a2*a5+1 = 3508129/3549456 = (1873/1884)^2
+pair 3 4: a3*a4+1 = 1116161281/607573201 = (33409/24649)^2
+pair 3 5: a3*a5+1 = 16202998681/15189330025 = (127291/123245)^2
+pair 4 5: a4*a5+1 = 88347456289/87490540944 = (297233/295788)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 96
+m=5
+a1 = 9/5
+a2 = -5/12
+a3 = 18997440/8720209
+a4 = 506428967/523212540
+a5 = -198720673/523212540
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 42915601/8720209 = (6551/2953)^2
+pair 1 4: a1*a4+1 = 2391307801/872020900 = (48901/29530)^2
+pair 1 5: a1*a5+1 = 275858881/872020900 = (16609/29530)^2
+pair 2 3: a2*a3+1 = 804609/8720209 = (897/2953)^2
+pair 2 4: a2*a4+1 = 749281129/1255710096 = (27373/35436)^2
+pair 2 5: a2*a5+1 = 1454430769/1255710096 = (38137/35436)^2
+pair 3 4: a3*a4+1 = 236389610251089/76042045003681 = (15374967/8720209)^2
+pair 3 5: a3*a5+1 = 13122310635729/76042045003681 = (3622473/8720209)^2
+pair 4 5: a4*a5+1 = 173113456864316809/273751362013251600 = (416069053/523212540)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 97
+m=5
+a1 = 9/5
+a2 = -5/12
+a3 = 7509600/4826809
+a4 = 510182087/289608540
+a5 = -159507793/289608540
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 18344089/4826809 = (4283/2197)^2
+pair 1 4: a1*a4+1 = 2013227161/482680900 = (44869/21970)^2
+pair 1 5: a1*a5+1 = 4157521/482680900 = (2039/21970)^2
+pair 2 3: a2*a3+1 = 1697809/4826809 = (1303/2197)^2
+pair 2 4: a2*a4+1 = 184878409/695060496 = (13597/26364)^2
+pair 2 5: a2*a5+1 = 854568289/695060496 = (29233/26364)^2
+pair 3 4: a3*a4+1 = 87152475131401/23298085122481 = (9335549/4826809)^2
+pair 3 5: a3*a5+1 = 3334089750601/23298085122481 = (1825949/4826809)^2
+pair 4 5: a4*a5+1 = 2495087715427609/83873106440931600 = (49950853/289608540)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 98
+m=5
+a1 = 9/5
+a2 = -5/12
+a3 = 1239840/2745649
+a4 = 390546647/164738940
+a5 = -9159313/164738940
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 4977361/2745649 = (2231/1657)^2
+pair 1 4: a1*a4+1 = 1446204841/274564900 = (38029/16570)^2
+pair 1 5: a1*a5+1 = 247086961/274564900 = (15719/16570)^2
+pair 2 3: a2*a3+1 = 2229049/2745649 = (1493/1657)^2
+pair 2 4: a2*a4+1 = 4826809/395373456 = (2197/19884)^2
+pair 2 5: a2*a5+1 = 404532769/395373456 = (20113/19884)^2
+pair 3 4: a3*a4+1 = 15608844344809/7538588431201 = (3950803/2745649)^2
+pair 3 5: a3*a5+1 = 7349320387369/7538588431201 = (2710963/2745649)^2
+pair 4 5: a4*a5+1 = 23561779371350089/27138918352323600 = (153498467/164738940)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 99
+m=5
+a1 = 9/5
+a2 = -5/12
+a3 = -900480/1776889
+a4 = 209264087/106613340
+a5 = 139728287/106613340
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 156025/1776889 = (395/1333)^2
+pair 1 4: a1*a4+1 = 805481161/177688900 = (28381/13330)^2
+pair 1 5: a1*a5+1 = 596873761/177688900 = (24431/13330)^2
+pair 2 3: a2*a3+1 = 2152089/1776889 = (1467/1333)^2
+pair 2 4: a2*a4+1 = 46607929/255872016 = (6827/15996)^2
+pair 2 5: a2*a5+1 = 116143729/255872016 = (10777/15996)^2
+pair 3 4: a3*a4+1 = 16699100625/3157334518321 = (129225/1776889)^2
+pair 3 5: a3*a5+1 = 1060292387025/3157334518321 = (1029705/1776889)^2
+pair 4 5: a4*a5+1 = 40606516673084569/11366404265955600 = (201510587/106613340)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 100
+m=5
+a1 = 9/5
+a2 = -5/12
+a3 = 2852640/1776889
+a4 = -59083993/106613340
+a5 = 182889167/106613340
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 6911641/1776889 = (2629/1333)^2
+pair 1 4: a1*a4+1 = 436921/177688900 = (661/13330)^2
+pair 1 5: a1*a5+1 = 726356401/177688900 = (26951/13330)^2
+pair 2 3: a2*a3+1 = 588289/1776889 = (767/1333)^2
+pair 2 4: a2*a4+1 = 314956009/255872016 = (17747/15996)^2
+pair 2 5: a2*a5+1 = 72982849/255872016 = (8543/15996)^2
+pair 3 4: a3*a4+1 = 348245155129/3157334518321 = (590123/1776889)^2
+pair 3 5: a3*a5+1 = 11852617074169/3157334518321 = (3442763/1776889)^2
+pair 4 5: a4*a5+1 = 560582003151769/11366404265955600 = (23676613/106613340)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 101
+m=5
+a1 = 9/5
+a2 = -5/12
+a3 = 6568800/2745649
+a4 = 9526007/164738940
+a5 = 52123727/164738940
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 14569489/2745649 = (3817/1657)^2
+pair 1 4: a1*a4+1 = 303142921/274564900 = (17411/16570)^2
+pair 1 5: a1*a5+1 = 430936081/274564900 = (20759/16570)^2
+pair 2 3: a2*a3+1 = 8649/2745649 = (93/1657)^2
+pair 2 4: a2*a4+1 = 385847449/395373456 = (19643/19884)^2
+pair 2 5: a2*a5+1 = 343249729/395373456 = (18527/19884)^2
+pair 3 4: a3*a4+1 = 8581495677561/7538588431201 = (2929419/2745649)^2
+pair 3 5: a3*a5+1 = 13245094063161/7538588431201 = (3639381/2745649)^2
+pair 4 5: a4*a5+1 = 27635449340591689/27138918352323600 = (166239133/164738940)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 102
+m=5
+a1 = 9/5
+a2 = -5/12
+a3 = 10059840/4826809
+a4 = 327839927/289608540
+a5 = -130180033/289608540
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 22934521/4826809 = (4789/2197)^2
+pair 1 4: a1*a4+1 = 1466200681/482680900 = (38291/21970)^2
+pair 1 5: a1*a5+1 = 92140801/482680900 = (9599/21970)^2
+pair 2 3: a2*a3+1 = 635209/4826809 = (797/2197)^2
+pair 2 4: a2*a4+1 = 367220569/695060496 = (19163/26364)^2
+pair 2 5: a2*a5+1 = 825240529/695060496 = (28727/26364)^2
+pair 3 4: a3*a4+1 = 78265038643009/23298085122481 = (8846753/4826809)^2
+pair 3 5: a3*a5+1 = 1471580069569/23298085122481 = (1213087/4826809)^2
+pair 4 5: a4*a5+1 = 41194893925354009/83873106440931600 = (202965253/289608540)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 103
+m=5
+a1 = 9/5
+a2 = -5/12
+a3 = 12237120/8720209
+a4 = 989791847/523212540
+a5 = -276464353/523212540
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 30747025/8720209 = (5545/2953)^2
+pair 1 4: a1*a4+1 = 3841396441/872020900 = (61979/29530)^2
+pair 1 5: a1*a5+1 = 42627841/872020900 = (6529/29530)^2
+pair 2 3: a2*a3+1 = 3621409/8720209 = (1903/2953)^2
+pair 2 4: a2*a4+1 = 265918249/1255710096 = (16307/35436)^2
+pair 2 5: a2*a5+1 = 1532174449/1255710096 = (39143/35436)^2
+pair 3 4: a3*a4+1 = 277912071783025/76042045003681 = (16670695/8720209)^2
+pair 3 5: a3*a5+1 = 19656587280625/76042045003681 = (4433575/8720209)^2
+pair 4 5: a4*a5+1 = 109199427721609/273751362013251600 = (10449853/523212540)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 104
+m=5
+a1 = 9/5
+a2 = -5/12
+a3 = 96096/123245
+a4 = 3353207/1478940
+a5 = -82925/295788
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 1481089/616225 = (1217/785)^2
+pair 1 4: a1*a4+1 = 12524521/2464900 = (3539/1570)^2
+pair 1 5: a1*a5+1 = 48841/98596 = (221/314)^2
+pair 2 3: a2*a3+1 = 16641/24649 = (129/157)^2
+pair 2 4: a2*a4+1 = 196249/3549456 = (443/1884)^2
+pair 2 5: a2*a5+1 = 3964081/3549456 = (1991/1884)^2
+pair 3 4: a3*a4+1 = 42041811681/15189330025 = (205041/123245)^2
+pair 3 5: a3*a5+1 = 474760521/607573201 = (21789/24649)^2
+pair 4 5: a4*a5+1 = 31877602849/87490540944 = (178543/295788)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 105
+m=5
+a1 = 9/5
+a2 = -5/12
+a3 = 8295840/26142769
+a4 = 3752538647/1568566140
+a5 = 89410607/1568566140
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 41075281/26142769 = (6409/5113)^2
+pair 1 4: a1*a4+1 = 13871892841/2614276900 = (117779/51130)^2
+pair 1 5: a1*a5+1 = 2882508721/2614276900 = (53689/51130)^2
+pair 2 3: a2*a3+1 = 22686169/26142769 = (4763/5113)^2
+pair 2 4: a2*a4+1 = 12020089/3764558736 = (3467/61356)^2
+pair 2 5: a2*a5+1 = 3675148129/3764558736 = (60623/61356)^2
+pair 3 4: a3*a4+1 = 1202285374476169/683444370987361 = (34673987/26142769)^2
+pair 3 5: a3*a5+1 = 695806639153609/683444370987361 = (26378147/26142769)^2
+pair 4 5: a4*a5+1 = 2795916493773728329/2460399735554499600 = (1672099427/1568566140)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 106
+m=5
+a1 = 9/5
+a2 = -5/12
+a3 = -13964160/66210769
+a4 = 9178009607/3972646140
+a5 = 2650827647/3972646140
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 41075281/66210769 = (6409/8137)^2
+pair 1 4: a1*a4+1 = 34155105721/6621076900 = (184811/81370)^2
+pair 1 5: a1*a5+1 = 14573559841/6621076900 = (120721/81370)^2
+pair 2 3: a2*a3+1 = 72029169/66210769 = (8487/8137)^2
+pair 2 4: a2*a4+1 = 356341129/9534350736 = (18877/97644)^2
+pair 2 5: a2*a5+1 = 6883523089/9534350736 = (82967/97644)^2
+pair 3 4: a3*a4+1 = 2247812687676609/4383865931571361 = (47411103/66210769)^2
+pair 3 5: a3*a5+1 = 3766922908319169/4383865931571361 = (61375263/66210769)^2
+pair 4 5: a4*a5+1 = 40111238964324104329/15781917353656899600 = (6333343427/3972646140)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 107
+m=5
+a1 = 9/5
+a2 = -5/12
+a3 = -34685280/99460729
+a4 = 13192511207/5967643740
+a5 = 5399086607/5967643740
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 37027225/99460729 = (6085/9973)^2
+pair 1 4: a1*a4+1 = 49523606521/9946072900 = (222539/99730)^2
+pair 1 5: a1*a5+1 = 26143332721/9946072900 = (161689/99730)^2
+pair 2 3: a2*a3+1 = 113912929/99460729 = (10673/9973)^2
+pair 2 4: a2*a4+1 = 1129833769/14322344976 = (33613/119676)^2
+pair 2 5: a2*a5+1 = 8923258369/14322344976 = (94463/119676)^2
+pair 3 4: a3*a4+1 = 2266004194579225/9892436613211441 = (47602565/99460729)^2
+pair 3 5: a3*a5+1 = 6771289434744025/9892436613211441 = (82287845/99460729)^2
+pair 4 5: a4*a5+1 = 106840282377972292249/35612771807561187600 = (10336357307/5967643740)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 108
+m=5
+a1 = 9/5
+a2 = -5/12
+a3 = -506016/1156805
+a4 = 29199143/13881660
+a5 = 3055795/2776332
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 1229881/5784025 = (1109/2405)^2
+pair 1 4: a1*a4+1 = 110733529/23136100 = (10523/4810)^2
+pair 1 5: a1*a5+1 = 2758921/925444 = (1661/962)^2
+pair 2 3: a2*a3+1 = 273529/231361 = (523/481)^2
+pair 2 4: a2*a4+1 = 4116841/33315984 = (2029/5772)^2
+pair 2 5: a2*a5+1 = 18037009/33315984 = (4247/5772)^2
+pair 3 4: a3*a4+1 = 106928346001/1338197808025 = (326999/1156805)^2
+pair 3 5: a3*a5+1 = 27756559609/53527912321 = (166603/231361)^2
+pair 4 5: a4*a5+1 = 25553338410961/7708019374224 = (5055031/2776332)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 109
+m=5
+a1 = 9/5
+a2 = -5/12
+a3 = -100752960/204289849
+a4 = 24487872887/12257390940
+a5 = 15469419647/12257390940
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 22934521/204289849 = (4789/14293)^2
+pair 1 4: a1*a4+1 = 93892603561/20428984900 = (306419/142930)^2
+pair 1 5: a1*a5+1 = 66837243841/20428984900 = (258529/142930)^2
+pair 2 3: a2*a3+1 = 246270249/204289849 = (15693/14293)^2
+pair 2 4: a2*a4+1 = 4929865369/29417738256 = (70213/171516)^2
+pair 2 5: a2*a5+1 = 13948318609/29417738256 = (118103/171516)^2
+pair 3 4: a3*a4+1 = 613914446626209/41734342404442801 = (24777297/204289849)^2
+pair 3 5: a3*a5+1 = 15757845422486049/41734342404442801 = (125530257/204289849)^2
+pair 4 5: a4*a5+1 = 529056814607390494489/150243632655994083600 = (23001235067/12257390940)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 110
+m=5
+a1 = 9/5
+a2 = -5/12
+a3 = -148276800/281467729
+a4 = 32053179047/16888063740
+a5 = 23567071967/16888063740
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 14569489/281467729 = (3817/16777)^2
+pair 1 4: a1*a4+1 = 124306310041/28146772900 = (352571/167770)^2
+pair 1 5: a1*a5+1 = 98847988801/28146772900 = (314401/167770)^2
+pair 2 3: a2*a3+1 = 343249729/281467729 = (18527/16777)^2
+pair 2 4: a2*a4+1 = 8478173929/40531352976 = (92077/201324)^2
+pair 2 5: a2*a5+1 = 16964281009/40531352976 = (130247/201324)^2
+pair 3 4: a3*a4+1 = 11702153147281/79224082468417441 = (3420841/281467729)^2
+pair 3 5: a3*a5+1 = 20983248857809681/79224082468417441 = (144855959/281467729)^2
+pair 4 5: a4*a5+1 = 1040606274258088263049/285206696886302787600 = (32258429507/16888063740)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[2,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 111
+m=5
+a1 = -11/3
+a2 = 9/44
+a3 = -175372736/186803643
+a4 = -13390017255/2739786764
+a5 = -9026391085/8219360292
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 2489511025/560410929 = (49895/23673)^2
+pair 1 4: a1*a4+1 = 4712410609/249071524 = (68647/15782)^2
+pair 1 5: a1*a5+1 = 11268034801/2241643716 = (106151/47346)^2
+pair 2 3: a2*a3+1 = 50310649/62267881 = (7093/7891)^2
+pair 2 4: a2*a4+1 = 40462321/120550617616 = (6361/347204)^2
+pair 2 5: a2*a5+1 = 93471444361/120550617616 = (305731/347204)^2
+pair 3 4: a3*a4+1 = 21667015982234401/3877289004230161 = (147197201/62267881)^2
+pair 3 5: a3*a5+1 = 70872485146763689/34895601038071449 = (266218867/186803643)^2
+pair 4 5: a4*a5+1 = 47794275638365648921/7506431512189591696 = (6913340411/2739786764)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3,4,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 112
+m=5
+a1 = -11/3
+a2 = 9/44
+a3 = -3757834080/3586452769
+a4 = -2314347506965/473411765508
+a5 = -467636225341/473411765508
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 17365177729/3586452769 = (131777/59887)^2
+pair 1 4: a1*a4+1 = 2443459806649/129112299684 = (1563157/359322)^2
+pair 1 5: a1*a5+1 = 596748525025/129112299684 = (772495/359322)^2
+pair 2 3: a2*a3+1 = 2817804889/3586452769 = (53083/59887)^2
+pair 2 4: a2*a4+1 = 330039889/6943372560784 = (18167/2635028)^2
+pair 2 5: a2*a5+1 = 5540463884761/6943372560784 = (2353819/2635028)^2
+pair 3 4: a3*a4+1 = 78748506605450451961/12862643464267767361 = (8874035531/3586452769)^2
+pair 3 5: a3*a5+1 = 26175517287214505401/12862643464267767361 = (5116201451/3586452769)^2
+pair 4 5: a4*a5+1 = 1306391432005867885498129/224118699721401578498064 = (1142974816873/473411765508)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3,4,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 113
+m=5
+a1 = -11/3
+a2 = 9/44
+a3 = -2922316320/2472376729
+a4 = -1593320169781/326353728228
+a5 = -280686406285/326353728228
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 13187536569/2472376729 = (114837/49723)^2
+pair 1 4: a1*a4+1 = 1682325732025/89005562244 = (1297045/298338)^2
+pair 1 5: a1*a5+1 = 369691968529/89005562244 = (608023/298338)^2
+pair 2 3: a2*a3+1 = 1874630209/2472376729 = (43297/49723)^2
+pair 2 4: a2*a4+1 = 6560838001/4786521347344 = (80999/2187812)^2
+pair 2 5: a2*a5+1 = 3944462128489/4786521347344 = (1986067/2187812)^2
+pair 3 4: a3*a4+1 = 41386779532041551001/6112646690100739441 = (6433255749/2472376729)^2
+pair 3 5: a3*a5+1 = 12326695674106846041/6112646690100739441 = (3510939429/2472376729)^2
+pair 4 5: a4*a5+1 = 553730068445550229493569/106506755928315284019984 = (744130410913/326353728228)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3,4,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 114
+m=5
+a1 = -11/3
+a2 = 9/44
+a3 = -9126656/6759003
+a4 = -1446060205/297396132
+a5 = -70536615/99132044
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 120670225/20277009 = (10985/4503)^2
+pair 1 4: a1*a4+1 = 1527168241/81108036 = (39079/9006)^2
+pair 1 5: a1*a5+1 = 32524209/9012004 = (5703/3002)^2
+pair 2 3: a2*a3+1 = 1630729/2253001 = (1277/1501)^2
+pair 2 4: a2*a4+1 = 23629321/4361809936 = (4861/66044)^2
+pair 2 5: a2*a5+1 = 3726980401/4361809936 = (61049/66044)^2
+pair 3 4: a3*a4+1 = 345631713515929/45684121554009 = (18591173/6759003)^2
+pair 3 5: a3*a5+1 = 9953009115921/5076013506001 = (3154839/2253001)^2
+pair 4 5: a4*a5+1 = 43827226129919961/9827162147617936 = (209349531/99132044)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3,4,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 115
+m=5
+a1 = -11/3
+a2 = 9/44
+a3 = -1633484160/1043225401
+a4 = -663717816805/137705752932
+a5 = -74170290589/137705752932
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 7032667321/1043225401 = (83861/32299)^2
+pair 1 4: a1*a4+1 = 701273931241/37556114436 = (837421/193794)^2
+pair 1 5: a1*a5+1 = 111726405025/37556114436 = (334255/193794)^2
+pair 2 3: a2*a3+1 = 709103641/1043225401 = (26629/32299)^2
+pair 2 4: a2*a4+1 = 28530925921/2019684376336 = (168911/1421156)^2
+pair 2 5: a2*a5+1 = 1797173504569/2019684376336 = (1340587/1421156)^2
+pair 3 4: a3*a4+1 = 9301747574115469201/1088319237291610801 = (3049876649/1043225401)^2
+pair 3 5: a3*a5+1 = 2006167682895615121/1088319237291610801 = (1416392489/1043225401)^2
+pair 4 5: a4*a5+1 = 68191017732092544144769/18962874390569026596624 = (261134099137/137705752932)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3,4,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 116
+m=5
+a1 = -11/3
+a2 = 9/44
+a3 = -482592/261121
+a4 = -163285525/34467972
+a5 = -11676925/34467972
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 2030625/261121 = (1425/511)^2
+pair 1 4: a1*a4+1 = 172685881/9400356 = (13141/3066)^2
+pair 1 5: a1*a5+1 = 21077281/9400356 = (4591/3066)^2
+pair 2 3: a2*a3+1 = 162409/261121 = (403/511)^2
+pair 2 4: a2*a4+1 = 15673681/505530256 = (3959/22484)^2
+pair 2 5: a2*a5+1 = 470499481/505530256 = (21691/22484)^2
+pair 3 4: a3*a4+1 = 665156056041/68184176641 = (815571/261121)^2
+pair 3 5: a3*a5+1 = 110875014441/68184176641 = (332979/261121)^2
+pair 4 5: a4*a5+1 = 3094713922803409/1188041093792784 = (55630153/34467972)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3,4,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 117
+m=5
+a1 = -11/3
+a2 = 9/44
+a3 = -28988960/13016667
+a4 = -2624569285/572733348
+a5 = -21887007/190911116
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 357928561/39050001 = (18919/6249)^2
+pair 1 4: a1*a4+1 = 2780769289/156200004 = (52733/12498)^2
+pair 1 5: a1*a5+1 = 24651225/17355556 = (4965/4166)^2
+pair 2 3: a2*a3+1 = 2362369/4338889 = (1537/2083)^2
+pair 2 4: a2*a4+1 = 526381249/8400089104 = (22943/91652)^2
+pair 2 5: a2*a5+1 = 8203106041/8400089104 = (90571/91652)^2
+pair 3 4: a3*a4+1 = 1898604847518289/169433619788889 = (43572983/13016667)^2
+pair 3 5: a3*a5+1 = 23632636318281/18825957754321 = (4861341/4338889)^2
+pair 4 5: a4*a5+1 = 55595042983292121/36447054212365456 = (235786011/190911116)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3,4,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 118
+m=5
+a1 = -11/3
+a2 = 9/44
+a3 = -494746560/180176929
+a4 = -102073995781/23783354628
+a5 = 2698828595/23783354628
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 1994247649/180176929 = (44657/13423)^2
+pair 1 4: a1*a4+1 = 108560365225/6486369444 = (329485/80538)^2
+pair 1 5: a1*a5+1 = 3787540849/6486369444 = (61543/80538)^2
+pair 2 3: a2*a3+1 = 78978769/180176929 = (8887/13423)^2
+pair 2 4: a2*a4+1 = 42600547201/348822534544 = (206399/590612)^2
+pair 2 5: a2*a5+1 = 356919020329/348822534544 = (597427/590612)^2
+pair 3 4: a3*a4+1 = 415045227850721521/32463725743871041 = (644240039/180176929)^2
+pair 3 5: a3*a5+1 = 22348300263523441/32463725743871041 = (149493479/180176929)^2
+pair 4 5: a4*a5+1 = 290167738741536860689/565647957361209018384 = (17034310633/23783354628)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 119
+m=5
+a1 = -11/3
+a2 = 9/44
+a3 = -284104128/82210489
+a4 = -40543118725/10851784548
+a5 = 2904476675/10851784548
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 1123925625/82210489 = (33525/9067)^2
+pair 1 4: a1*a4+1 = 43502696329/2959577604 = (208573/54402)^2
+pair 1 5: a1*a5+1 = 55100929/2959577604 = (7423/54402)^2
+pair 2 3: a2*a3+1 = 24098281/82210489 = (4909/9067)^2
+pair 2 4: a2*a4+1 = 37530150529/159159506704 = (193727/398948)^2
+pair 2 5: a2*a5+1 = 167872936729/159159506704 = (409723/398948)^2
+pair 3 4: a3*a4+1 = 94019681105911521/6758564501619121 = (306626289/82210489)^2
+pair 3 5: a3*a5+1 = 507247736109921/6758564501619121 = (22522161/82210489)^2
+pair 4 5: a4*a5+1 = 4685207693324929/117761227876211564304 = (68448577/10851784548)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 120
+m=5
+a1 = -11/3
+a2 = 9/44
+a3 = -5186720/1194483
+a4 = -46715415/17519084
+a5 = 4442771/52557252
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 60637369/3583449 = (7787/1893)^2
+pair 1 4: a1*a4+1 = 17164449/1592644 = (4143/1262)^2
+pair 1 5: a1*a5+1 = 9891025/14333796 = (3145/3786)^2
+pair 2 3: a2*a3+1 = 44521/398161 = (211/631)^2
+pair 2 4: a2*a4+1 = 350400961/770839696 = (18719/27764)^2
+pair 2 5: a2*a5+1 = 784168009/770839696 = (28003/27764)^2
+pair 3 4: a3*a4+1 = 1994136555321/158532181921 = (1412139/398161)^2
+pair 3 5: a3*a5+1 = 903075791809/1426789637289 = (950303/1194483)^2
+pair 4 5: a4*a5+1 = 237736340527401/306918304199056 = (15418701/17519084)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 121
+m=5
+a1 = -11/3
+a2 = 9/44
+a3 = -51825312/10621081
+a4 = -1165984885/1401982692
+a5 = -1700741965/1401982692
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 200647225/10621081 = (14165/3259)^2
+pair 1 4: a1*a4+1 = 1548343801/382358916 = (39349/19554)^2
+pair 1 5: a1*a5+1 = 2083100881/382358916 = (45641/19554)^2
+pair 2 3: a2*a3+1 = 20449/10621081 = (143/3259)^2
+pair 2 4: a2*a4+1 = 17064458161/20562412816 = (130631/143396)^2
+pair 2 5: a2*a5+1 = 15460186921/20562412816 = (124339/143396)^2
+pair 3 4: a3*a4+1 = 570591683217721/112807361608561 = (23887061/10621081)^2
+pair 3 5: a3*a5+1 = 780545868939001/112807361608561 = (27938251/10621081)^2
+pair 4 5: a4*a5+1 = 3948594893142765889/1965555468667566864 = (1987107167/1401982692)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3,4,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 122
+m=5
+a1 = -11/3
+a2 = 9/44
+a3 = -8722560/3265249
+a4 = 37213595/431012868
+a5 = -1870273261/431012868
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 35247969/3265249 = (5937/1807)^2
+pair 1 4: a1*a4+1 = 80335369/117548964 = (8963/10842)^2
+pair 1 5: a1*a5+1 = 1987822225/117548964 = (44585/10842)^2
+pair 2 3: a2*a3+1 = 1481089/3265249 = (1217/1807)^2
+pair 2 4: a2*a4+1 = 6433162849/6321522064 = (80207/79508)^2
+pair 2 5: a2*a5+1 = 710702281/6321522064 = (26659/79508)^2
+pair 3 4: a3*a4+1 = 8202776674401/10661851032001 = (2864049/3265249)^2
+pair 3 5: a3*a5+1 = 134249508118881/10661851032001 = (11586609/3265249)^2
+pair 4 5: a4*a5+1 = 116172500707402129/185772092381585424 = (340840873/431012868)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 123
+m=5
+a1 = -11/3
+a2 = 9/44
+a3 = -14924448/3265249
+a4 = -970593205/431012868
+a5 = -43817245/431012868
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 57988225/3265249 = (7615/1807)^2
+pair 1 4: a1*a4+1 = 1088142169/117548964 = (32987/10842)^2
+pair 1 5: a1*a5+1 = 161366209/117548964 = (12703/10842)^2
+pair 2 3: a2*a3+1 = 212521/3265249 = (461/1807)^2
+pair 2 4: a2*a4+1 = 3409742449/6321522064 = (58393/79508)^2
+pair 2 5: a2*a5+1 = 6190070329/6321522064 = (78677/79508)^2
+pair 3 4: a3*a4+1 = 120401001162121/10661851032001 = (10972739/3265249)^2
+pair 3 5: a3*a5+1 = 15616004020681/10661851032001 = (3951709/3265249)^2
+pair 4 5: a4*a5+1 = 228300812640405649/185772092381585424 = (477808343/431012868)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3,4,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 124
+m=5
+a1 = -11/3
+a2 = 9/44
+a3 = -42762720/10621081
+a4 = 306686315/1401982692
+a5 = -4369675309/1401982692
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 167417721/10621081 = (12939/3259)^2
+pair 1 4: a1*a4+1 = 75672601/382358916 = (8699/19554)^2
+pair 1 5: a1*a5+1 = 4752034225/382358916 = (68935/19554)^2
+pair 2 3: a2*a3+1 = 1874161/10621081 = (1369/3259)^2
+pair 2 4: a2*a4+1 = 21482471761/20562412816 = (146569/143396)^2
+pair 2 5: a2*a5+1 = 7453386889/20562412816 = (86333/143396)^2
+pair 3 4: a3*a4+1 = 13453263001161/112807361608561 = (3667869/10621081)^2
+pair 3 5: a3*a5+1 = 1528407374712201/112807361608561 = (39094851/10621081)^2
+pair 4 5: a4*a5+1 = 625435850403870529/1965555468667566864 = (790845023/1401982692)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 125
+m=5
+a1 = -11/3
+a2 = 9/44
+a3 = -2695616/1194483
+a4 = -5211445/52557252
+a5 = -80033535/17519084
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 33235225/3583449 = (5765/1893)^2
+pair 1 4: a1*a4+1 = 19545241/14333796 = (4421/3786)^2
+pair 1 5: a1*a5+1 = 28270489/1592644 = (5317/1262)^2
+pair 2 3: a2*a3+1 = 214369/398161 = (463/631)^2
+pair 2 4: a2*a4+1 = 755205361/770839696 = (27481/27764)^2
+pair 2 5: a2*a5+1 = 50537881/770839696 = (7109/27764)^2
+pair 3 4: a3*a4+1 = 1746063603769/1426789637289 = (1321387/1194483)^2
+pair 3 5: a3*a5+1 = 1792923678001/158532181921 = (1339001/398161)^2
+pair 4 5: a4*a5+1 = 445948426135081/306918304199056 = (21117491/17519084)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3,4,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 126
+m=5
+a1 = -11/3
+a2 = 9/44
+a3 = -94248000/82210489
+a4 = -9691497925/10851784548
+a5 = -53008153021/10851784548
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 427786489/82210489 = (20683/9067)^2
+pair 1 4: a1*a4+1 = 12651075529/2959577604 = (112477/54402)^2
+pair 1 5: a1*a5+1 = 55967730625/2959577604 = (236575/54402)^2
+pair 2 3: a2*a3+1 = 62932489/82210489 = (7933/9067)^2
+pair 2 4: a2*a4+1 = 130085012929/159159506704 = (360673/398948)^2
+pair 2 5: a2*a5+1 = 135047641/159159506704 = (11621/398948)^2
+pair 3 4: a3*a4+1 = 13678294020069121/6758564501619121 = (116954239/82210489)^2
+pair 3 5: a3*a5+1 = 44606385758613121/6758564501619121 = (211202239/82210489)^2
+pair 4 5: a4*a5+1 = 631489632887315545729/117761227876211564304 = (25129457473/10851784548)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3,4,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 127
+m=5
+a1 = -11/3
+a2 = 9/44
+a3 = -96428640/180176929
+a4 = -37347333781/23783354628
+a5 = -114605798845/23783354628
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 533748609/180176929 = (23103/13423)^2
+pair 1 4: a1*a4+1 = 43833703225/6486369444 = (209365/80538)^2
+pair 1 5: a1*a5+1 = 121092168289/6486369444 = (347983/80538)^2
+pair 2 3: a2*a3+1 = 160452889/180176929 = (12667/13423)^2
+pair 2 4: a2*a4+1 = 236780533201/348822534544 = (486601/590612)^2
+pair 2 5: a2*a5+1 = 5005138009/348822534544 = (70747/590612)^2
+pair 3 4: a3*a4+1 = 59746700017567161/32463725743871041 = (244431381/180176929)^2
+pair 3 5: a3*a5+1 = 116185553916120441/32463725743871041 = (340860021/180176929)^2
+pair 4 5: a4*a5+1 = 4845868980063568301329/565647957361209018384 = (69612276073/23783354628)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3,4,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 128
+m=5
+a1 = -11/3
+a2 = 9/44
+a3 = -2540384/13016667
+a4 = -397312695/190911116
+a5 = -2662029565/572733348
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 66994225/39050001 = (8185/6249)^2
+pair 1 4: a1*a4+1 = 149793121/17355556 = (12239/4166)^2
+pair 1 5: a1*a5+1 = 2818229569/156200004 = (53087/12498)^2
+pair 2 3: a2*a3+1 = 4165681/4338889 = (2041/2083)^2
+pair 2 4: a2*a4+1 = 4824274849/8400089104 = (69457/91652)^2
+pair 2 5: a2*a5+1 = 414000409/8400089104 = (20347/91652)^2
+pair 3 4: a3*a4+1 = 26472373007161/18825957754321 = (5145131/4338889)^2
+pair 3 5: a3*a5+1 = 323128558753729/169433619788889 = (17975777/13016667)^2
+pair 4 5: a4*a5+1 = 388999767758974681/36447054212365456 = (623698459/190911116)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3,4,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 129
+m=5
+a1 = -11/3
+a2 = 9/44
+a3 = 120075648/1043225401
+a4 = -378764348005/137705752932
+a5 = -590593654045/137705752932
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 602948025/1043225401 = (24555/32299)^2
+pair 1 4: a1*a4+1 = 416320462441/37556114436 = (645229/193794)^2
+pair 1 5: a1*a5+1 = 628149768481/37556114436 = (792559/193794)^2
+pair 2 3: a2*a3+1 = 1067786329/1043225401 = (32677/32299)^2
+pair 2 4: a2*a4+1 = 883391332321/2019684376336 = (939889/1421156)^2
+pair 2 5: a2*a5+1 = 247903414201/2019684376336 = (497899/1421156)^2
+pair 3 4: a3*a4+1 = 743770945427990481/1088319237291610801 = (862421559/1043225401)^2
+pair 3 5: a3*a5+1 = 551077451578419921/1088319237291610801 = (742345911/1043225401)^2
+pair 4 5: a4*a5+1 = 242658694700813982526849/18962874390569026596624 = (492603993793/137705752932)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,4,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 130
+m=5
+a1 = -11/3
+a2 = 9/44
+a3 = 1244320/6759003
+a4 = -294766335/99132044
+a5 = -1229693989/297396132
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 6589489/20277009 = (2567/4503)^2
+pair 1 4: a1*a4+1 = 107267449/9012004 = (10357/3002)^2
+pair 1 5: a1*a5+1 = 1310802025/81108036 = (36205/9006)^2
+pair 2 3: a2*a3+1 = 2337841/2253001 = (1529/1501)^2
+pair 2 4: a2*a4+1 = 1708912921/4361809936 = (41339/66044)^2
+pair 2 5: a2*a5+1 = 672727969/4361809936 = (25937/66044)^2
+pair 3 4: a3*a4+1 = 2297349521401/5076013506001 = (1515701/2253001)^2
+pair 3 5: a3*a5+1 = 10908375545089/45684121554009 = (3302783/6759003)^2
+pair 4 5: a4*a5+1 = 130651292250638041/9827162147617936 = (361457179/99132044)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,4,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 131
+m=5
+a1 = -11/3
+a2 = 9/44
+a3 = 557615520/2472376729
+a4 = -1027831245781/326353728228
+a5 = -1305526333165/326353728228
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 427786489/2472376729 = (20683/49723)^2
+pair 1 4: a1*a4+1 = 1116836808025/89005562244 = (1056805/298338)^2
+pair 1 5: a1*a5+1 = 1394531895409/89005562244 = (1180903/298338)^2
+pair 2 3: a2*a3+1 = 2586434449/2472376729 = (50857/49723)^2
+pair 2 4: a2*a4+1 = 1703027610001/4786521347344 = (1305001/2187812)^2
+pair 2 5: a2*a5+1 = 869942347849/4786521347344 = (932707/2187812)^2
+pair 3 4: a3*a4+1 = 1770717488673314281/6112646690100739441 = (1330683091/2472376729)^2
+pair 3 5: a3*a5+1 = 597633469331840041/6112646690100739441 = (773067571/2472376729)^2
+pair 4 5: a4*a5+1 = 1448367513345198090646849/106506755928315284019984 = (1203481413793/326353728228)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,4,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 132
+m=5
+a1 = -11/3
+a2 = 9/44
+a3 = 896546112/3586452769
+a4 = -1558010725765/473411765508
+a5 = -1838351191885/473411765508
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 299117025/3586452769 = (17295/59887)^2
+pair 1 4: a1*a4+1 = 1687123025449/129112299684 = (1298893/359322)^2
+pair 1 5: a1*a5+1 = 1967463491569/129112299684 = (1402663/359322)^2
+pair 2 3: a2*a3+1 = 3769837201/3586452769 = (61399/59887)^2
+pair 2 4: a2*a4+1 = 2269340383489/6943372560784 = (1506433/2635028)^2
+pair 2 5: a2*a5+1 = 1428318985129/6943372560784 = (1195123/2635028)^2
+pair 3 4: a3*a4+1 = 2280609686700275121/12862643464267767361 = (1510168761/3586452769)^2
+pair 3 5: a3*a5+1 = 376532755365777201/12862643464267767361 = (613622649/3586452769)^2
+pair 4 5: a4*a5+1 = 3088289574401103206915089/224118699721401578498064 = (1757353002217/473411765508)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,4,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 133
+m=5
+a1 = -11/3
+a2 = 9/44
+a3 = 49255360/186803643
+a4 = -28002696565/8219360292
+a5 = -10359127503/2739786764
+pair 1 2: a1*a2+1 = 1/4 = (1/2)^2
+pair 1 3: a1*a3+1 = 18601969/560410929 = (4313/23673)^2
+pair 1 4: a1*a4+1 = 30244340281/2241643716 = (173909/47346)^2
+pair 1 5: a1*a5+1 = 3702114025/249071524 = (60845/15782)^2
+pair 2 3: a2*a3+1 = 65626201/62267881 = (8101/7891)^2
+pair 2 4: a2*a4+1 = 36542527921/120550617616 = (191161/347204)^2
+pair 2 5: a2*a5+1 = 27318470089/120550617616 = (165283/347204)^2
+pair 3 4: a3*a4+1 = 3548262395347849/34895601038071449 = (59567293/186803643)^2
+pair 3 5: a3*a5+1 = 11815106910721/3877289004230161 = (3437311/62267881)^2
+pair 4 5: a4*a5+1 = 104200932893741300761/7506431512189591696 = (10207885819/2739786764)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":5,"size_required":5,"strict":true,"positive":false,"pairs":10,"square_pairs":10,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,4,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+P02_STREAM_SUMMARY {"verifier":"B-c-gmp","certificates":133,"accept":133,"accept_zero_square":0,"reject":0,"malformed":0,"exit":0}
