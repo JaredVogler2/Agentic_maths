@@ -1,5 +1,12 @@
 # P05 Web-Enabled Prior-Art Audit — 2026-09-23
 
+> **Update, 2026-09-25.** The primary-source audit `research/PRIOR_ART_AUDIT_2026-09-25.md` supersedes this file on one
+> point. Myerson–Poon–Simpson 2009 (Open Problem (3)), and their IWOCA 2007 paper (Open Problem (5)), already construct
+> an IRDCS of length 129 with every modulus divisible by 3, and ask the question for general k; this audit did not
+> report it. Emanuel's thesis, of which this audit saw only metadata, gives one of length 99. So the divisible-by-3
+> statement is `PARTIAL_PRIOR_ART`. The conclusion for the P05 Main Theorem stands: no prior statement was found. The
+> rest of this file is kept as written on 2026-09-23.
+
 ## Scope
 
 This audit was performed after the repository produced `research/P05_PROOF.md`. It asks a narrow question:

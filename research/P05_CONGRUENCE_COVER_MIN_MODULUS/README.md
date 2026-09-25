@@ -1,5 +1,7 @@
 # P05 Research Dossier — exact congruence covers with minimum modulus >=3
 Status checked 2026-09-23: the current MathOverflow answer still presents this as its second unresolved question.
+Re-checked 2026-09-25 (`research/PRIOR_ART_AUDIT_2026-09-25.md`): still unresolved on MathOverflow, whose answer was last
+edited 2026-08-17. The primary sources (MPS 2007/2009, Emanuel 2011) contain no statement of it.
 
 ## Exact question
 Using the same IRDCS definition as P04 (distinct increasing moduli; exact partition of [1,n]; every congruence hits at least two interval elements), is it true that for EVERY n>=17 there is a cover with smallest modulus m1>=3?

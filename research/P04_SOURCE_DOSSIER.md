@@ -3,6 +3,16 @@
 **Prepared:** 2026-09-23  
 **Purpose:** local research packet for coding environments that cannot directly reach MathOverflow/arXiv/etc.
 
+> **Update, 2026-09-25** (`research/PRIOR_ART_AUDIT_2026-09-25.md`, a web-enabled audit of the primary sources):
+> * **Q1 and Q2 are still open.** The MathOverflow answer was last edited 2026-08-17.
+> * **Q1's origin.** Q1 goes back to Myerson–Poon–Simpson (2009 Open Problem (4); IWOCA 2007 Open Problem (6)).
+> * **Prior art for P04.** Emanuel's 2011 PhD thesis (Macquarie University, Ch. 4) reports that an exhaustive search
+>   finds no IRDCS with minhits ≥ 3 for n ≤ 105.
+> * **Prior art for P05's divisible-by-3 statement.** MPS 2009 (Open Problem (3)) gives an IRDCS of length 129 with
+>   every modulus divisible by 3, and Emanuel's thesis gives one of length 99.
+>
+> The rest of this dossier is kept as prepared on 2026-09-23.
+
 ## Exact current MathOverflow statement
 
 Gerry Myerson defines a cover of length n as a finite collection of congruences

@@ -2,7 +2,9 @@
 
 **Owner:** the session on branch `claude/optimistic-euler-em45dv` (claimed 2026-09-23, about 21:45 UTC).
 Other sessions work on P02 and P04; do not duplicate this work.
-**Last updated:** 2026-09-24, about 23:45 UTC (fix-and-package pass after audits A1–A5).
+**Last updated:** 2026-09-24, about 23:45 UTC (fix-and-package pass after audits A1–A5). The prior-art labels were
+updated on 2026-09-25, about 09:35 UTC, by the repository-review session, after the primary-source audit
+`research/PRIOR_ART_AUDIT_2026-09-25.md`.
 
 **Target (MathOverflow Q2; `research/P04_SOURCE_DOSSIER.md`).** For every n ≥ 17, is there an IRDCS of length n whose
 minimum modulus is ≥ 3? An IRDCS of length n is a finite set of congruences x ≡ a_i (mod m_i) with pairwise distinct
@@ -16,11 +18,11 @@ unconditional novelty is claimed.
 |---|---|
 | **Main Theorem:** for every n ≥ 17 there is an IRDCS of length n with minimum modulus ≥ 3 (`research/P05_PROOF.md` §8) | candidate theorem: `PROOF_DRAFT`, conditional on (H) |
 | **(H):** 351 certificate files: N3 for 41 ≤ a ≤ 81, M3 for 109 ≤ n ≤ 326, P for 17 ≤ n ≤ 108 (manifest SHA-256 `f0768e6c739066810df7dfeeb2f1e5414a2fc51288d3840a66ba86ebccee6f8b`) | `VERIFIED_FINITE_RESULT` |
-| **Stronger candidate:** an IRDCS with every modulus divisible by 3 exists for 98 ≤ n ≤ 107 and for every n ≥ 109 (`research/P05_M3_THEOREM.md`; 269 certificate files, manifest `a4a2362c1460f59481a94cc3bf7988a0545cdc4f12e080a1cdeafd1524f9b664`) | candidate theorem: `PROOF_DRAFT`, conditional on its certificates |
+| **Stronger candidate:** an IRDCS with every modulus divisible by 3 exists for 98 ≤ n ≤ 107 and for every n ≥ 109 (`research/P05_M3_THEOREM.md`; 269 certificate files, manifest `a4a2362c1460f59481a94cc3bf7988a0545cdc4f12e080a1cdeafd1524f9b664`) | candidate theorem: `PROOF_DRAFT`, conditional on its certificates; `PARTIAL_PRIOR_ART` (existence at n = 99 and n = 129 was known) |
 | **Candidate characterisation:** for n ≥ 1, such an all-divisible-by-3 IRDCS exists exactly when n ≥ 98 and n ≠ 108 | candidate characterisation; the non-existence side (n ≤ 97 and n = 108) is a `TWO_SOLVER_FINITE_RESULT` |
 | No IRDCS of any kind for 1 ≤ n ≤ 10 and 12 ≤ n ≤ 16 (so none with minimum modulus ≥ 3) | `VERIFIED_FINITE_RESULT` (not used in the Main Theorem) |
 | No N3 cover (no modulus divisible by 3) for 11 ≤ a ≤ 33, a = 35, a = 40 | `TWO_SOLVER_FINITE_RESULT` (not used in the Main Theorem) |
-| Novelty | `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`, with a caveat: a third-party note says (secondhand) that Myerson–Poon–Simpson 2009 "records the cases k = 2 and k = 3" of the question whether an IRDCS with all moduli divisible by k exists (`P05_PROOF.md` §10.1, §12) |
+| Novelty (updated 2026-09-25) | Main Theorem: `NO_PRIOR_STATEMENT_FOUND_2026-09-25`, hence `APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW`. Stronger candidate: `PARTIAL_PRIOR_ART`, because Myerson–Poon–Simpson (2009 Open Problem (3), 2007 Open Problem (5)) give an IRDCS of length 129 with every modulus divisible by 3, and Emanuel's 2011 thesis one of length 99; the all-n form and the characterisation appear in no source read. The secondhand note was accurate (`research/PRIOR_ART_AUDIT_2026-09-25.md`; `P05_PROOF.md` §10.1, §12) |
 | Publication status | `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM` |
 
 **Which moduli are divisible by 3 (correcting the earlier version of this file).** The earlier text said that every
@@ -47,7 +49,8 @@ already work from a = 81 (with the other lane) and n = 325.
 | `research/P05_AUDIT_LEMMAS.md`, `research/P05_AUDIT_THRESHOLDS.md`, `research/P05_AUDIT_HIDDEN_ASSUMPTIONS.md` | audits A1, A2, A5 |
 | `results/P05/reproduction/` | audit A3: clean-clone regeneration of all 351 (H) certificates, no hints |
 | `results/P05/verification/` | mass verification of `src/p05` output for every n ≤ 10^5 and at 10^6 … 10^8 |
-| `research/P05_WEB_PRIOR_ART_AUDIT_2026-09-23.md`, `research/P05_PRIOR_ART_WEBSEARCH_2026-09-24.md` | prior-art audits |
+| `research/P05_WEB_PRIOR_ART_AUDIT_2026-09-23.md`, `research/P05_PRIOR_ART_WEBSEARCH_2026-09-24.md`, `research/PRIOR_ART_AUDIT_2026-09-25.md` | prior-art audits (the last one read the primary sources in full) |
+| `research/P05_PAPER_DRAFT.md` | draft paper (prior-art sections revised 2026-09-25) |
 | `src/p05/`, `results/P05/base/`, `results/P05/ledger.jsonl` | code, 622 certificate files, append-only search ledger |
 | `verifiers/p05_verify.{py,c}`, `verifiers/p05_verify_rs/`, `verifiers/P05_VERIFIERS.md` | three verifiers (the Rust one by a third author, same-LLM caveat) |
 
@@ -59,9 +62,12 @@ fixes; see `research/P05_PROOF.md` §13.
 
 ## Open items
 
-1. **Prior art.** Re-read MPS 2009 for its divisibility-by-k question (what exactly it records for k = 3); read the
-   MathOverflow answer (question 462981) near Q2 and Q3; read Emanuel's 2011 thesis; run a citation search on MPS 2009
-   and Emanuel 2012; contact a subject expert before any priority claim.
+1. **Prior art: done on 2026-09-25** (`research/PRIOR_ART_AUDIT_2026-09-25.md`). The audit read MPS 2009 (preprint),
+   MPS 2007, Emanuel's 2011 thesis and the MathOverflow page, and queried Semantic Scholar, OpenCitations and OpenAlex.
+   * The Main Theorem appears in none of them, and Q2 is still open on MathOverflow.
+   * The divisible-by-3 statement is `PARTIAL_PRIOR_ART`.
+
+   Remaining: optionally query MathSciNet and zbMATH, and contact a subject expert before any priority claim.
 2. **Human expert review** of `research/P05_PROOF.md` (short, elementary) and of the 351-certificate hypothesis.
 3. **Non-existence side.** Review and archive the DRAT proofs (checked by drat-trim) that an unmerged re-run of audit A4
    reports for M3(n) = ∅ at n = 3..97 and n = 108 (scratch `a4/run3/`); until then the label stays

@@ -1,10 +1,11 @@
 # Exact covers of [1, n] by congruences with distinct moduli, all at least 3, for every n ≥ 17
 
-*A candidate theorem. P05 working note, 2026-09-24.*
+*A candidate theorem. P05 working note, 2026-09-24; prior-art status updated 2026-09-25.*
 
 **Status.** Candidate theorem: `PROOF_DRAFT`, conditional on a finite hypothesis (H) of 351 explicit certificates,
-which is a `VERIFIED_FINITE_RESULT`. Novelty: `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`. Publication
-status: `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM`. The note was written by AI agents. Five agent audits found no
+which is a `VERIFIED_FINITE_RESULT`. Novelty: `NO_PRIOR_STATEMENT_FOUND_2026-09-25` for the Main Theorem (hence
+`APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW`); `PARTIAL_PRIOR_ART` for the stronger divisible-by-3 statement (§8).
+Publication status: `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM`. The note was written by AI agents. Five agent audits found no
 mathematical error, but no human expert has reviewed it. It is not a claim that the problem is solved, and it claims
 neither priority nor unconditional novelty.
 
@@ -145,16 +146,20 @@ O(log² n) classes: 61 classes at n = 10^3, 255 at n = 10^6, 495 at n = 10^9 and
 * **Prior art.** MPS 2009 defined IRDCS, proved existence for n = 11 and all n ≥ 17, and asked whether the smallest
   modulus can be arbitrarily large and whether all moduli can be odd. Emanuel (2012) found odd IRDCS for
   83 ≤ n ≤ 101. A 2026 construction answered the "every modulus divisible by 4" question with one IRDCS of length 344,
-  by lane lifting mod 4. Web audits on 2026-09-23 and 2026-09-24 found no statement of the Main Theorem. A third-party
-  note (the divisible-by-4 repository) says that MPS asked, for every k, whether an IRDCS with all moduli divisible by k
-  exists, and that their paper "records the cases k = 2 and k = 3". This is secondhand and has not been checked
-  against MPS 2009. If it is accurate, the existence of *some* IRDCS with all moduli divisible by 3 is not new. Before
-  any public claim, someone must still read MPS 2009, Emanuel's 2011 thesis and the MathOverflow page, run a citation
-  search, and obtain expert review.
-* The ingredients, lane lifting and doubling, are standard. An expert may regard the 3-adic separation as routine.
+  by lane lifting mod 4. A reading of the primary sources on 2026-09-25 (`research/PRIOR_ART_AUDIT_2026-09-25.md`)
+  covered MPS 2009, MPS's IWOCA 2007 paper, Emanuel's 2011 thesis and the MathOverflow page. It found no statement of
+  the Main Theorem, and Q2 is still open on MathOverflow. It confirmed that MPS already record the case "every modulus
+  divisible by 3": two IRDCS of length 43 with disjoint modulus sets, lifted to lanes mod 3 with S(3, 0), give one of
+  length 129 (2009 Open Problem (3), 2007 Open Problem (5)). Emanuel's thesis gives one of length 99. So the
+  existence of *some* such IRDCS, and the one-step three-lane construction, are not new. What appears to be new is
+  making that step recursive, via the families N3 and M3, at every length. Expert review is the remaining step before
+  any public claim.
+* The ingredients, lane lifting (for q = 3 already in MPS) and doubling (MPS 2009 §2), are standard. An expert may
+  regard the 3-adic separation as routine.
 
 **References.** G. Myerson, J. Poon, J. Simpson, *Incongruent restricted disjoint covering systems*, Discrete Math.
-309 (2009) 4428–4434. P. R. Emanuel, *Covering systems*, PhD thesis, Macquarie University, 2011.
+309 (2009) 4428–4434. G. Myerson, J. Poon, J. Simpson, *Computing incongruent restricted disjoint covering systems*,
+Proc. IWOCA 2007, pp. 137–142. P. R. Emanuel, *Covering systems*, PhD thesis, Macquarie University, 2011.
 P. R. Emanuel, *Odd incongruent restricted disjoint covering systems*, Integers 12 (2012). OEIS A123298.
 MathOverflow question 462981 (G. Myerson's list of computational open problems).
 `github.com/Aperturesurvivor/irdcs-divisible-by-4`. Repository documents: `research/P05_PROOF.md` (full proof draft,

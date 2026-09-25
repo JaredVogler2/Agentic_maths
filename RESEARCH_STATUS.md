@@ -1,18 +1,19 @@
 # Research Status
 
-**Initialized:** 2026-09-23. **Last updated:** 2026-09-25, about 09:40 UTC. A web-enabled prior-art audit
+**Initialized:** 2026-09-23. **Last updated:** 2026-09-25, about 09:35 UTC. A web-enabled prior-art audit
 (`research/PRIOR_ART_AUDIT_2026-09-25.md`) updated the portfolio overview and the P05 and P04 openness and novelty
-entries. The P05 section was otherwise written by the P05 session (2026-09-25). The P03 section dates from about
-23:40 UTC on 2026-09-24. The P02 section was last changed at about 05:00 UTC on 2026-09-24, when the active target
-switched to P02 after the P01/P02/P03/P06 triage. The P04 sections date from 2026-09-23 22:45 to 2026-09-24 04:20 UTC;
-see the Audit and Fact-check logs of `results/P04/REPORT.md`.
+entries. Its citations and labels were then carried into the P05 and P04 documents. The P05 section was otherwise
+written by the P05 session (2026-09-25). The P03 section dates from about 23:40 UTC on 2026-09-24. The P02 section was
+last changed at about 05:00 UTC on 2026-09-24, when the active target switched to P02 after the P01/P02/P03/P06 triage.
+The P04 sections date from 2026-09-23 22:45 to 2026-09-24 04:20 UTC; see the Audit and Fact-check logs of
+`results/P04/REPORT.md`.
 
 No problem is claimed `SOLVED`, and no result has had human expert review. **P05 has a candidate solution:** a
 `PROOF_DRAFT` resting on 351 `VERIFIED_FINITE_RESULT` certificates. After reading the primary sources, its prior-art
 status is `NO_PRIOR_STATEMENT_FOUND_2026-09-25` for the Main Theorem, and `PARTIAL_PRIOR_ART` for the
 "every modulus divisible by 3" statement (see the P05 section). **P02, P03 and P04 are open and NOT solved.**
 
-## Portfolio overview (2026-09-25, about 09:40 UTC)
+## Portfolio overview (2026-09-25, about 09:35 UTC)
 | problem | state | strongest result | details |
 |---|---|---|---|
 | P01 Baillie–PSW pseudoprime | triaged 2026-09-24; not pursued | three independent BPSW verifiers (`src/p01/`); the Pomerance / Chen–Greene route was judged infeasible (expected number of solutions 2^-24 to 2^-265) | `research/TRIAGE_2026-09-24.md` |
@@ -43,9 +44,13 @@ status is `NO_PRIOR_STATEMENT_FOUND_2026-09-25` for the Main Theorem, and `PARTI
   conditional on (H), 351 certificates (N3 41–81, M3 109–326, P 17–108), a `VERIFIED_FINITE_RESULT`. Stronger
   candidate (`research/P05_M3_THEOREM.md`): all moduli divisible by 3 for 98 <= n <= 107 and every n >= 109; candidate
   characterisation "exactly n >= 98 except 108", whose non-existence side is a `TWO_SOLVER_FINITE_RESULT`. Novelty
-  `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`; publication `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM`. After the
-  2026-09-25 audit: the Main Theorem is `NO_PRIOR_STATEMENT_FOUND_2026-09-25` (only expert review is pending), and the
-  divisible-by-3 statement is `PARTIAL_PRIOR_ART`, since existence at n = 99 and n = 129 is known.
+  (since 2026-09-25):
+  * the Main Theorem is `NO_PRIOR_STATEMENT_FOUND_2026-09-25`, hence `APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW`; only
+    expert review is pending;
+  * the divisible-by-3 statement is `PARTIAL_PRIOR_ART`, since existence at n = 99 and n = 129 was known.
+
+  The earlier label was `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`. Publication status:
+  `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM`.
 * **Verification status:** five agent audits (A1–A5) found no mathematical error; their minor findings were applied
   (`research/P05_PROOF.md` §13). All 351 (H) files were regenerated from scratch in a clean clone and accepted by four
   checkers (A3). Constructed covers were verified for every n <= 10^5 and at sizes up to 10^8. No human expert review
@@ -66,7 +71,14 @@ status is `NO_PRIOR_STATEMENT_FOUND_2026-09-25` for the Main Theorem, and `PARTI
     `NO_PRIOR_STATEMENT_FOUND_2026-09-25`. Q2 is still open on MathOverflow (answer last edited 2026-08-17);
   * side result (`PROOF_DRAFT`): for every n >= 327 the construction contains the consecutive moduli 9, 6, 3. This
     answers an open question of Emanuel's thesis (§2.4.0.2);
-  * `research/P05_PAPER_DRAFT.md` §3.5 should replace its secondhand caveat by these citations (audit §5).
+  * done 2026-09-25: these citations and labels are now in the P05 documents:
+    * `research/P05_PAPER_DRAFT.md` (§3, §9.1, §9.3, Remark 9.7, §12, References);
+    * `research/P05_PROOF.md` (§10.1, §12, §13);
+    * `research/P05_M3_THEOREM.md` (§8.4);
+    * `research/P05_STATUS.md`;
+    * `src/p05/README.md`;
+    * the package `results/P05/2026-09-24_candidate/` (README §9, `note.md`, `candidate.json` labels, with the old
+      labels kept in `label_history`).
 
 ## Active target: P02, rational Diophantine septuple (since 2026-09-24)
 * **Question:** find seven pairwise-distinct nonzero rationals a1..a7 with a_i·a_j + 1 a rational square for all 21
@@ -149,11 +161,12 @@ There are three objectives, in order:
   * Q1 is still open on MathOverflow (answer last edited 2026-08-17): `OPEN_CONFIRMED_AS_OF_2026-09-25`. It was first
     asked in MPS 2007/2009;
   * **prior art for the finite range.** Emanuel's 2011 thesis (Ch. 4) reports an exhaustive search with "no IRDCS with
-    minhits ≥3 for lengths up to and including 105". It also gives a primary-position constraint close to our
-    positional lemma, and order bounds. Our finite result is therefore new only for n = 106..108 (two code bases) and
-    109..114 (one code base); for n <= 105 it is an independent multi-solver re-verification;
+    minhits ≥3 for lengths up to and including 105". It also gives a primary-position constraint close to our positional
+    lemma, and order bounds. Our finite result therefore goes beyond the thesis only for n = 106..108 (two code bases)
+    and 109..114 (one code base); for n <= 105 it is an independent multi-solver re-verification;
   * Theorems A, B, B6 and C were not found in the sources read.
-* `results/P04/REPORT.md` §2 and §3(a) should cite the thesis before any public statement.
+* Done 2026-09-25: `results/P04/REPORT.md` cites the thesis in its abstract, §2, §3(a), the positional-lemma row of
+  §3(b), and §8 and §9. `results/P04/README.md` indexes the audit.
 
 ## Methods attempted
 **Verifiers.** Two independent verifiers: Python, and C with its own JSON parser.

@@ -5,12 +5,14 @@
 | Main Theorem (§8), Theorems A and B | **candidate theorem**: `PROOF_DRAFT`, conditional on the finite hypothesis (H) |
 | (H): the 351 certificate files of §5 | `VERIFIED_FINITE_RESULT` |
 | Non-existence results (§10.2) | not used in the proof; P: `VERIFIED_FINITE_RESULT`; M3 and N3: `TWO_SOLVER_FINITE_RESULT` |
-| Novelty (§12) | `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW` |
+| Novelty (§12) | Main Theorem: `NO_PRIOR_STATEMENT_FOUND_2026-09-25`, hence `APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW`; the divisible-by-3 statement of §10.1: `PARTIAL_PRIOR_ART` |
 | Publication status | `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM` |
 
 The argument has **not** had independent human expert review. Five agent audits (A1–A5, §13) found no
-mathematical error; this revision (2026-09-24) applies their sentence-level fixes and changes no mathematical
-content. Do not call the result `SOLVED`, and do not claim priority or unconditional novelty.
+mathematical error; the revision of 2026-09-24 applies their sentence-level fixes and changes no mathematical
+content. The prior-art review was completed from the primary sources on 2026-09-25
+(`research/PRIOR_ART_AUDIT_2026-09-25.md`; §10.1, §12). Do not call the result `SOLVED`, and do not claim priority or
+unconditional novelty.
 
 Problem source: `research/P04_SOURCE_DOSSIER.md` (question Q2) and
 `prompts/P05_EXACT_CONGRUENCE_COVER_MIN_MODULUS.md`. Code: `src/p05/`. Certificates:
@@ -626,17 +628,33 @@ gives the **candidate characterisation**: for n ≥ 1, a cover of length n with 
 by 3 exists if and only if n ≥ 98 and n ≠ 108. The "if" half is a `PROOF_DRAFT` conditional on those
 certificates; the "only if" half is a `TWO_SOLVER_FINITE_RESULT`.
 
-*Prior-art caveat for this statement.* A third-party note, the note of the divisible-by-4 repository
-`github.com/Aperturesurvivor/irdcs-divisible-by-4` (generated with OpenAI Codex; the sentence is in its
-generator `build_note.py`, and the repository's `PROVENANCE.md` says the same), states that Myerson,
-Poon and Simpson (2009) asked whether, for every positive integer k, an IRDCS exists whose moduli are
-all divisible by k, and that "their paper records the cases k = 2 and k = 3". If that is accurate, the existence of **some** cover with every modulus divisible by 3 is
-prior art. The claim is secondhand: MPS 2009 has not been re-read for it (§12). No source seen states
-the all-n form, the thresholds 98 and 108, or the characterisation.
+*Prior art for this statement (`PARTIAL_PRIOR_ART`; resolved 2026-09-25 from the primary sources,
+`research/PRIOR_ART_AUDIT_2026-09-25.md`).* A third-party note, from the divisible-by-4 repository
+`github.com/Aperturesurvivor/irdcs-divisible-by-4`, said that Myerson, Poon and Simpson (2009) "records the cases
+k = 2 and k = 3" of the question whether an IRDCS with every modulus divisible by k exists. That is accurate:
+* Open Problem (3) of MPS 2009 (= Open Problem (5) of their IWOCA 2007 paper) takes two IRDCS of length 43 with
+  disjoint modulus sets. It lifts them to two lanes mod 3 and adds S(3, 0). This gives an IRDCS of length 129 with
+  every modulus divisible by 3; doubling gives k = 2;
+* Emanuel's thesis (2011, §2.4.0.1) reports that the smallest such pair of equal-length covers has length 33, which
+  gives n = 99.
+
+So the existence of **some** cover with every modulus divisible by 3 is prior art, and so is the one-step three-lane
+construction. No source read states the all-n form, the thresholds 98 and 108, or the characterisation. The families N3
+and M3 of §3–§7 are what turn the one-step construction into a statement about every length.
 
 *Observation (audit A2, finding A2-6).* Every M3 certificate of (H), and each of M3/98–107,
 contains the modulus 3, and no N3 certificate of (H) contains the modulus 2. The proof uses neither
 fact.
+
+*Consequence (`PROOF_DRAFT`, conditional on (H); `research/PRIOR_ART_AUDIT_2026-09-25.md` §4).* Because every M3 base
+certificate contains a modulus-3 class, for n ≥ 327 the cover M3(n) of §9 contains:
+* (3, 3);
+* (2, 6), the lift of (1, 2) ∈ N3(⌊(n+1)/3⌋);
+* a class (a, 9) with a ∈ {1, 4, 7}.
+
+So it has the moduli 9, 6, 3 at three consecutive positions. This answers the question of Emanuel's thesis
+(§2.4.0.2) whether there is an N such that every n ≥ N has an IRDCS containing the run 9, 6, 3: N ≤ 327. The proof
+uses nothing of this.
 
 The mod-3 lanes admit exactly the valuation trick used here: the unique class of modulus 3, the
 v_3 = 1 moduli 3·(non-multiples of 3), and the v_3 ≥ 2 moduli. We have not examined whether a
@@ -848,7 +866,7 @@ of the lengths in [330, 3000], but each slip fails somewhere in that range, so f
 ## 12. Caveats and novelty
 
 * **Prior art: status and what is still required.** The draft was written offline. The openness
-  claim rests on the dossier's reading of the MathOverflow page (Gerry Myerson's answer to "Open
+  claim first rested on the dossier's reading of the MathOverflow page (Gerry Myerson's answer to "Open
   problems which might benefit from computational experiments", edited 2026-08-17, observed
   2026-09-23). Since then:
   * `research/P05_WEB_PRIOR_ART_AUDIT_2026-09-23.md`, a web-enabled audit, read an accessible copy
@@ -858,38 +876,43 @@ of the lengths in [330, 3000], but each slip fails somewhere in that range, so f
   * `research/P05_PRIOR_ART_WEBSEARCH_2026-09-24.md` (search snippets only) and audit A4
     (`research/P05_M3_THEOREM.md` §8, 18 queries, snippets only) found nothing matching either the
     Main Theorem or the all-n divisible-by-3 statement;
-  * a third-party note (§10.1) reports that MPS asked, for every k, whether an IRDCS with all moduli
-    divisible by k exists, and "records the cases k = 2 and k = 3". This is secondhand; the
-    2026-09-23 audit, which read an accessible copy of MPS 2009, does not mention such a question. It
-    bears directly on the stronger M3 statement and possibly on the n ≥ 109 half of the Main Theorem.
+  * `research/PRIOR_ART_AUDIT_2026-09-25.md` read the primary sources: MPS 2009 (authors' preprint) and
+    MPS, IWOCA 2007, in full; the relevant chapters of Emanuel's 2011 thesis; and the current
+    MathOverflow page. It also queried citation indexes. Findings:
+    * **the Main Theorem appears in none of them**: `NO_PRIOR_STATEMENT_FOUND_2026-09-25`. MPS reach every n ≥ 17 only
+      through doubling, which uses modulus 2. Q2 is still open on MathOverflow (answer last edited 2026-08-17);
+    * the secondhand note of §10.1 is **confirmed**. Some IRDCS with every modulus divisible by 3 were known (n = 129,
+      MPS; n = 99, Emanuel), so the §10.1 statement is `PARTIAL_PRIOR_ART`;
+    * MPS define IRDCS exactly as §1 does: distinct moduli, every integer of [1, n] in exactly one class, and every
+      class with at least two members;
+    * MathOverflow Q3 asks for k = 4 without comment (audit A4, finding A4-2). Presumably this is because MPS already
+      record k = 2 and k = 3 (inference, not stated on the page);
+    * citations: Semantic Scholar lists one citation of MPS 2009 (Emanuel 2012), and OpenCitations and OpenAlex list
+      none. MathSciNet, zbMATH and Google Scholar were not queried.
 
-  Label: `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`. Publication status:
+  Labels: Main Theorem `NO_PRIOR_STATEMENT_FOUND_2026-09-25`, hence
+  `APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW`; the §10.1 statement `PARTIAL_PRIOR_ART`. Publication status:
   `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM`. Still required before any public claim:
-  * re-read MPS 2009 for its divisibility-by-k question: what exactly it records for k = 3 (which
-    lengths, whether all large n), and whether it bears on minimum modulus ≥ 3 for all n ≥ 17;
-  * read the MathOverflow answer (question 462981) near Q2 and Q3, including any remark on why k = 2
-    and k = 3 were not asked (audit A4, finding A4-2), and confirm that Q2 was not answered after
-    2026-09-23;
-  * read Emanuel's 2011 thesis, *Covering systems*, which has chapters on IRDCS with large minimum
-    modulus and on restricted families; no audit has read it;
-  * run a citation search (MathSciNet, zbMATH, Google Scholar) on MPS 2009 and Emanuel 2012;
-  * obtain expert review, and contact a subject expert before any priority claim;
-  * confirm that the exact definitions match ours (distinct moduli, exactly one congruence per x in
-    [1, n], at least two hits per congruence, and minimum modulus ≥ 3 meaning every modulus ≥ 3; §1).
+  * obtain expert review, and contact a subject expert before any priority claim. G. Myerson, who posed Q2 and
+    supervised Emanuel's thesis, is the natural first reader;
+  * optionally, query MathSciNet or zbMATH for later citations of MPS 2009 and Emanuel 2012.
 * **Known ingredients.**
   * Lane lifting is exactly the method of the public Q3 construction. In the dossier's 0-based
     notation N = 4p + r + 1, the lane congruence p ≡ a (mod d) lifts to N ≡ 4a + r + 1
     (mod 4d); our φ_r is the same map with 1-based t and r. See `research/P04_SOURCE_DOSSIER.md`
     and `research/P04_SOLVED_NEIGHBOR_Q3.md`.
-  * The doubling {(1, 2)} ∪ 2·C is the standard way to extend ordinary covers. We expect,
-    without having checked offline, that it or something close to it is how the 2009 paper
-    obtains covers for all large n.
+  * For q = 3, the lane lifting is also in MPS 2009 (§3, the "good IRDCS" family; Open Problem (3))
+    and MPS 2007 (Open Problem (5)). Their three-lane step, S(3, 0) plus two lifted covers with
+    disjoint modulus sets, is the step of Proposition 4.2 in the weaker form of Remark 4.3, used once.
+  * The doubling {(1, 2)} ∪ 2·C is how MPS 2009 obtain covers of every length ≥ 17 (their §2 and
+    Theorem 2.1; confirmed 2026-09-25).
 
-  The part that may be new is the **3-adic separation**. Putting N3 on one lane mod 3, M3 on
-  another, and the single class (r_s, 3) on the third turns lane lifting into a recursion whose
-  output never uses modulus 2, while keeping all moduli distinct. It is simple enough that an
-  expert may regard it as routine, or it may already be known. The novelty question stays open
-  until the items above are done.
+  The part that appears to be new is the **3-adic separation**. Putting N3 on one lane mod 3, M3 on another,
+  and the single class (r_s, 3) on the third makes the disjointness automatic: MPS exhibit one suitable pair
+  of covers, while here it holds at every step. That turns their one-step construction into a recursion whose
+  output never uses modulus 2, while keeping all moduli distinct. It is simple enough that an expert may
+  regard it as routine. The bibliographic checks found no earlier use of it (2026-09-25), and expert review
+  remains.
 * **Scope of the certificates.** (H) was checked by programs, not by hand. The checks are
   independent of each other (§11.2), and each is a direct evaluation of the finite definition. All
   of the programs were written by instances of the same LLM (§11.2). A referee who wants no trust in
@@ -908,8 +931,10 @@ of the lengths in [330, 3000], but each slip fails somewhere in that range, so f
   * Corollary 8.1: `PROOF_DRAFT` plus a `VERIFIED_FINITE_RESULT` for n ≤ 24.
   * The characterisation of §10.1: **candidate characterisation**, conditional on the M3
     certificates and on the `TWO_SOLVER_FINITE_RESULT` above.
-  * Novelty: `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`, with the secondhand MPS
-    caveat of §10.1. Publication status: `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM`.
+  * Novelty: Main Theorem `NO_PRIOR_STATEMENT_FOUND_2026-09-25`, hence
+    `APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW`; the statement of §10.1 `PARTIAL_PRIOR_ART` (existence at
+    n = 99 and n = 129 was known). The consequence in §10.1 (runs 9, 6, 3): `PROOF_DRAFT`. Publication status:
+    `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM`.
   * Nothing here is `SOLVED`, and no priority or unconditional novelty is claimed.
 
 ---
@@ -952,6 +977,16 @@ certificate changed.
   (§11.2).
 * New since the audits: the secondhand MPS divisibility caveat (§10.1, §12), found by an unmerged
   re-run of audit A4 and re-read by the fixer on 2026-09-24 from the divisible-by-4 repository.
+
+**Revision of 2026-09-25 (prior art).** This was made by the repository-review session, following
+`research/PRIOR_ART_AUDIT_2026-09-25.md`. It changed:
+* the novelty row of the label table;
+* the prior-art paragraph of §10.1, where the secondhand caveat is now confirmed: `PARTIAL_PRIOR_ART` for the
+  divisible-by-3 statement;
+* a new consequence in §10.1: runs 9, 6, 3 for n ≥ 327, answering a question of Emanuel's thesis;
+* §12 (prior-art status, known ingredients, labels).
+
+No statement, proof step, base range or certificate changed.
 
 ---
 
