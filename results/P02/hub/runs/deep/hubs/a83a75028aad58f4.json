@@ -1,0 +1,643 @@
+{
+ "type": "hub_result",
+ "version": "1.0",
+ "hub": [
+  "480/91",
+  "441/260",
+  "13/105"
+ ],
+ "hub_key": "-480/91,-441/260,-13/105",
+ "hub_id": "a83a75028aad58f4",
+ "params": {
+  "height": null,
+  "points": 200000,
+  "height_cap": 6000.0,
+  "strict": false,
+  "threads": 1,
+  "nprimes": 48,
+  "sample_pairs": 20000,
+  "saturation_bound": 1000,
+  "rand_seed": 1,
+  "max_effort": 3,
+  "isogeny_search": true,
+  "extra_x": [],
+  "max_points": null,
+  "sieve": "c",
+  "max_list": 200,
+  "high_degree": 4,
+  "max_objects": 2000
+ },
+ "curve": {
+  "triple": [
+   "480/91",
+   "441/260",
+   "13/105"
+  ],
+  "model": "Y^2 = (X + D^2 bc)(X + D^2 ac)(X + D^2 ab), X = D^2 abc x",
+  "ainvs": [
+   "0",
+   "6727071178100",
+   "0",
+   "3695588604340452456000000",
+   "395671698639556732151216640000000000"
+  ],
+  "D": 828100,
+  "k": "759599568000",
+  "P": [
+   "0",
+   "629024402260800000"
+  ],
+  "rank_lower": 3,
+  "rank_upper": 3,
+  "rank_certified": true,
+  "rank_effort": 0,
+  "independent_points_found": 3,
+  "points_added_to_ellrank": [],
+  "ellrank_s": 0,
+  "rand_seed": 1,
+  "effort": 0,
+  "max_effort": 3,
+  "extra_x": [],
+  "isogeny_search": true,
+  "isogeny_info": null,
+  "generators": [
+   [
+    "-685749610000",
+    "838075170869300000"
+   ],
+   [
+    "385828352000",
+    "1697169938784320000"
+   ],
+   [
+    "0",
+    "629024402260800000"
+   ]
+  ],
+  "generator_heights": [
+   1.3394648147514177,
+   3.4795646473128437,
+   3.6884171673416417
+  ],
+  "height_matrix": [
+   [
+    1.3394648147514177,
+    0.20760496401099587,
+    -0.10281088013631892
+   ],
+   [
+    0.20760496401099587,
+    3.4795646473128437,
+    -0.8419717473478638
+   ],
+   [
+    -0.10281088013631892,
+    -0.8419717473478638,
+    3.6884171673416417
+   ]
+  ],
+  "lambda_min": 1.3192789114809076,
+  "Hinv_diag": [
+   0.7539857443308214,
+   0.3065607163999137,
+   0.28714202472209377
+  ],
+  "regulator": 16.081430780170905,
+  "torsion_structure": [
+   2,
+   2
+  ],
+  "torsion_points": [
+   null,
+   [
+    "-144007418100",
+    "0"
+   ],
+   [
+    "-6135227280000",
+    "0"
+   ],
+   [
+    "-447836480000",
+    "0"
+   ]
+  ],
+  "saturation_bound": 1000,
+  "saturation_meaning": "index [E(Q):<G,E_tors>] has no prime factor < saturation_bound",
+  "phi_rank": 5,
+  "phi_rank_expected": 5,
+  "phi_rank_meaning": "dim_F2 phi(<G,E_tors>) = r + 2: <G,E_tors> is 2-saturated (independent of ellsaturation); with a certified rank the index [E(Q):<G,E_tors>] is odd",
+  "P_coords": [
+   0,
+   0,
+   1
+  ],
+  "P_torsion_index": 0,
+  "coset_torsion_indices": [
+   0
+  ],
+  "pari_version": "[2, 15, 4]"
+ },
+ "rank": 3,
+ "rank_bounds": [
+  3,
+  3
+ ],
+ "rank_certified": true,
+ "regulator": 16.081430780170905,
+ "torsion_structure": [
+  2,
+  2
+ ],
+ "torsion_translates": 1,
+ "saturation_bound": 1000,
+ "phi_rank": 5,
+ "enumeration": {
+  "B": 6000.0,
+  "visited": 30356,
+  "origin": 0,
+  "x_zero": 1,
+  "x_in_T": [],
+  "duplicates": 0,
+  "strict_dropped": 0,
+  "zero_square_points": 0,
+  "triple_checks": 475,
+  "complete": true,
+  "max_points": 601000,
+  "seconds": 13.92527174949646,
+  "kept": 30355,
+  "attempts": [
+   {
+    "B": 6000.0,
+    "visited": 30356,
+    "kept": 30355,
+    "complete": true,
+    "seconds": 13.92527174949646
+   }
+  ],
+  "mode": "points",
+  "N_target": 200000,
+  "height_capped": true,
+  "radius_region": 6000.0,
+  "B_enumerated": 6000.0,
+  "seconds_total": 13.92533564567566
+ },
+ "n_points": 30355,
+ "max_point_height": 5999.902909534702,
+ "estimated_count_at_radius": 30341.22837449829,
+ "complete": true,
+ "certified": true,
+ "coverage_radius": 6000.0,
+ "region_radius": 6000.0,
+ "coverage_statement": "Every x != 0, x not in T, with T u {x} Diophantine (0 accepted as a square), whose point on E_{480/91,441/260,13/105} has canonical height hhat <= 6000.000000, is among the 30355 hub points. Hence every sextuple T u {u,v,w}, almost-septuple (T u {u,v}; x, y) and septuple T u {u1,..,u4} whose non-hub elements all have hhat <= 6000.000000 on E_{480/91,441/260,13/105} is listed (as a K3, a K4 minus an edge, a K4), under assumptions (A1)-(A4).",
+ "assumptions": [
+  "(A1) rank certified: 3 independent points, rank upper bound 3",
+  "(A2) generators + torsion generate E(Q): proven at primes < 1000 by ellsaturation (and at p = 2 by the phi-rank 5 = r + 2); primes >= 1000 dividing the index are not excluded",
+  "(A3) PARI canonical heights accurate at 256 bits; radii shrunk by 1e-9",
+  "(A4) pair sieve: a necessary condition (a perfect square is 0 or a QR modulo every prime; l | q_u q_v passes), so it drops no compatible pair; the implementation is checked at run time on every R-pair and on a random sample of pairs (this record's 'checks'), and every kept pair is decided exactly (gmpy2.is_square)"
+ ],
+ "sieve": {
+  "N": 30355,
+  "K": 48,
+  "threads": 1,
+  "block_words": 256,
+  "bitsets": 758,
+  "bitset_bytes": 2880400,
+  "pairs_total": 460697835,
+  "survivors": 29674,
+  "word_ands": 53531049,
+  "seconds_build": 0.023851,
+  "seconds_scan": 0.171259,
+  "pairs_per_second": 2690061912.8,
+  "wall_seconds": 0.1987917423248291,
+  "primes": [
+   251,
+   181,
+   83,
+   107,
+   197,
+   191,
+   233,
+   227,
+   229,
+   193,
+   239,
+   223,
+   199,
+   67,
+   89,
+   167,
+   139,
+   241,
+   151,
+   137,
+   157,
+   127,
+   173,
+   211,
+   149,
+   113,
+   163,
+   179,
+   79,
+   97,
+   131,
+   73,
+   103,
+   109,
+   31,
+   101,
+   71,
+   29,
+   59,
+   53,
+   37,
+   61,
+   43,
+   47,
+   41,
+   17,
+   23,
+   3
+  ],
+  "pass_rates": {
+   "251": 0.52073,
+   "181": 0.53193,
+   "83": 0.53313,
+   "107": 0.53663,
+   "197": 0.53788,
+   "191": 0.54453,
+   "233": 0.55503,
+   "227": 0.55713,
+   "229": 0.56213,
+   "193": 0.56623,
+   "239": 0.56678,
+   "223": 0.57073,
+   "199": 0.58133,
+   "67": 0.58138,
+   "89": 0.58438,
+   "167": 0.58738,
+   "139": 0.58908,
+   "241": 0.59058,
+   "151": 0.59843,
+   "137": 0.60273,
+   "157": 0.60943,
+   "127": 0.61033,
+   "173": 0.61093,
+   "211": 0.61173,
+   "149": 0.61428,
+   "113": 0.61823,
+   "163": 0.62933,
+   "179": 0.63143,
+   "79": 0.63983,
+   "97": 0.64073,
+   "131": 0.66273,
+   "73": 0.66593,
+   "103": 0.66898,
+   "109": 0.67388,
+   "31": 0.72794,
+   "101": 0.73179,
+   "71": 0.73409,
+   "29": 0.75184,
+   "59": 0.76624,
+   "53": 0.78544,
+   "37": 0.78604,
+   "61": 0.79319,
+   "43": 0.90325,
+   "47": 0.91,
+   "41": 0.91765,
+   "17": 0.94795,
+   "23": 0.9601,
+   "3": 1.0
+  },
+  "confirmed": 29674,
+  "false_positives": 0,
+  "pairs_per_second_scan": 2690064960.089689
+ },
+ "edges": {
+  "n": 29674,
+  "zero_square": 0,
+  "R_edges": 29671,
+  "other": 3,
+  "other_list": [
+   {
+    "i": 1085,
+    "j": 1086,
+    "zero_square": false,
+    "u": {
+     "i": 1085,
+     "x": "7657/420",
+     "v": [
+      -2,
+      0,
+      1
+     ],
+     "t": 0,
+     "height": 9.457519946892587
+    },
+    "v": {
+     "i": 1086,
+     "x": "425/1092",
+     "v": [
+      2,
+      0,
+      1
+     ],
+     "t": 0,
+     "height": 8.635032905802037
+    }
+   },
+   {
+    "i": 1085,
+    "j": 1152,
+    "zero_square": false,
+    "u": {
+     "i": 1085,
+     "x": "7657/420",
+     "v": [
+      -2,
+      0,
+      1
+     ],
+     "t": 0,
+     "height": 9.457519946892587
+    },
+    "v": {
+     "i": 1152,
+     "x": "191840/273",
+     "v": [
+      0,
+      2,
+      1
+     ],
+     "t": 0,
+     "height": 14.238788767201562
+    }
+   },
+   {
+    "i": 1086,
+    "j": 1152,
+    "zero_square": false,
+    "u": {
+     "i": 1086,
+     "x": "425/1092",
+     "v": [
+      2,
+      0,
+      1
+     ],
+     "t": 0,
+     "height": 8.635032905802037
+    },
+    "v": {
+     "i": 1152,
+     "x": "191840/273",
+     "v": [
+      0,
+      2,
+      1
+     ],
+     "t": 0,
+     "height": 14.238788767201562
+    }
+   }
+  ],
+  "other_list_truncated": false
+ },
+ "degree_histogram": {
+  "1": 1366,
+  "2": 28986,
+  "3": 2,
+  "4": 1
+ },
+ "high_degree_vertices": [
+  {
+   "point": {
+    "i": 1152,
+    "x": "191840/273",
+    "v": [
+     0,
+     2,
+     1
+    ],
+    "t": 0,
+    "height": 14.238788767201562
+   },
+   "degree": 4,
+   "neighbours": [
+    "7657/420",
+    "425/1092",
+    "6515145/5299204",
+    "57826899/89376140"
+   ]
+  }
+ ],
+ "counts": {
+  "K3": 1,
+  "K4_minus_edge": 0,
+  "K4": 0,
+  "quintuple_multi": 0
+ },
+ "objects": {
+  "sextuples": [
+   {
+    "elements": [
+     "480/91",
+     "441/260",
+     "13/105",
+     "7657/420",
+     "425/1092",
+     "191840/273"
+    ],
+    "key": "-191840/273,-7657/420,-480/91,-441/260,-425/1092,-13/105",
+    "vertices": [
+     {
+      "x": "7657/420",
+      "height": 9.457519946892587,
+      "v": [
+       -2,
+       0,
+       1
+      ],
+      "t": 0
+     },
+     {
+      "x": "425/1092",
+      "height": 8.635032905802037,
+      "v": [
+       2,
+       0,
+       1
+      ],
+      "t": 0
+     },
+     {
+      "x": "191840/273",
+      "height": 14.238788767201562,
+      "v": [
+       0,
+       2,
+       1
+      ],
+      "t": 0
+     }
+    ],
+    "max_height": 14.238788767201562,
+    "R_edges": 0,
+    "order3_R_cycle": false,
+    "known_as": "Gibbs 2016 almost-septuple (seed 2) + 13/105",
+    "in_corpus": true,
+    "novel_vs_known": false,
+    "verification": {
+     "certificates": 1,
+     "A_ok": 1,
+     "B_ok": 1,
+     "A_verdicts": {
+      "ACCEPT": 1
+     },
+     "B_verdicts": {
+      "ACCEPT": 1
+     },
+     "zero_square": false,
+     "A_summary": {
+      "verifier": "A-python",
+      "verdict": "ACCEPT",
+      "exit": 0,
+      "m": 6,
+      "flags": [],
+      "reasons": [],
+      "nonsquare_list": [],
+      "zero_square_list": []
+     },
+     "B_summary": {
+      "verifier": "B-c-gmp",
+      "verdict": "ACCEPT",
+      "exit": 0,
+      "m": 6,
+      "flags": [],
+      "reasons": [],
+      "nonsquare_list": [],
+      "zero_square_list": []
+     },
+     "ok": true
+    }
+   }
+  ],
+  "almost_septuples": [],
+  "septuples": [],
+  "quintuples_multi": []
+ },
+ "checks": {
+  "R_pairs": {
+   "predicted": 29671,
+   "confirmed": 29671,
+   "missing": [],
+   "strict_zero_square_dropped": 0,
+   "R_coords": [
+    2,
+    0,
+    0
+   ],
+   "R_torsion_index": 0,
+   "R_height": 5.357859259005671
+  },
+  "random_sample": {
+   "pairs": 20000,
+   "true": 1,
+   "dropped_by_sieve": 0,
+   "skipped": false
+  },
+  "R_order_3": false,
+  "objects_omitted": {
+   "sextuples": 0,
+   "almost_septuples": 0,
+   "quintuples_multi": 0
+  }
+ },
+ "corpus": {
+  "appended": 0,
+  "duplicates": 0,
+  "anomalies": 0,
+  "septuple_candidates": [],
+  "corpus_run_id": null,
+  "not_appended_too_large": 0,
+  "max_digits": 300,
+  "skipped_unverified": 0
+ },
+ "timing": {
+  "mw_seconds": 0.29952073097229004,
+  "enumeration_seconds": 13.92533564567566,
+  "points_per_second": 2179.9215516995337,
+  "residue_seconds": 0.31131815910339355,
+  "sieve_seconds": 0.20101475715637207,
+  "confirm_seconds": 1.4393255710601807,
+  "checks_seconds": 0.8765757083892822,
+  "graph_seconds": 0.04963326454162598,
+  "verify_seconds": 0.07846236228942871,
+  "total_seconds": 17.181663513183594
+ },
+ "started_utc": "2026-09-25T15:34:07+00:00",
+ "finished_utc": "2026-09-25T15:34:10+00:00",
+ "provenance": {
+  "git_commit": "9839434bf77448e5434162097c44418caf077666",
+  "code_files_modified_since_commit": [
+   "src/p02/hub.py"
+  ],
+  "code_sha256": {
+   "src/p02/hub.py": "9ceb7efcc81a49f8",
+   "src/p02/hubsieve.c": "31a38191adeca53d",
+   "src/p02/mw.py": "e081738a4b32ca9f",
+   "src/p02/corpus.py": "dd81ba573c907483",
+   "src/p02/known.py": "e90538bbfea27a14",
+   "verifiers/p02_verify.py": "4d0c6c5efd1e3fc8",
+   "verifiers/p02_verify.c": "ce279b794fa602e6"
+  },
+  "argv": [
+   "/home/user/Agentic_maths/src/p02/hub.py",
+   "one",
+   "480/91",
+   "441/260",
+   "13/105",
+   "--json",
+   "/home/user/Agentic_maths/results/P02/hub/runs/deep/hubs/a83a75028aad58f4.json",
+   "--run-id",
+   "deep:a83a75028aad58f4",
+   "--search-id",
+   "deep",
+   "--threads",
+   "1",
+   "--nprimes",
+   "48",
+   "--saturation",
+   "1000",
+   "--max-effort",
+   "3",
+   "--archive-root",
+   "/home/user/Agentic_maths/results/P02/hub",
+   "--points",
+   "200000",
+   "--height-cap",
+   "6000.0",
+   "--save-graph"
+  ],
+  "python": "3.11.15",
+  "pari": "[2, 15, 4]",
+  "cypari2": "2.2.0",
+  "gmpy2": "2.3.1",
+  "numpy": "2.4.6",
+  "host": "vm",
+  "pid": 9943
+ },
+ "run_id": "deep:a83a75028aad58f4",
+ "search_id": "deep",
+ "code_archive": {
+  "src/p02/hub.py": "code_archive/9ceb7efcc81a49f8/src/p02/hub.py",
+  "src/p02/hubsieve.c": "code_archive/31a38191adeca53d/src/p02/hubsieve.c",
+  "src/p02/mw.py": "code_archive/e081738a4b32ca9f/src/p02/mw.py",
+  "src/p02/corpus.py": "code_archive/dd81ba573c907483/src/p02/corpus.py",
+  "src/p02/known.py": "code_archive/e90538bbfea27a14/src/p02/known.py",
+  "verifiers/p02_verify.py": "code_archive/4d0c6c5efd1e3fc8/verifiers/p02_verify.py",
+  "verifiers/p02_verify.c": "code_archive/ce279b794fa602e6/verifiers/p02_verify.c"
+ },
+ "graph_file": "a83a75028aad58f4.graph.json.gz"
+}

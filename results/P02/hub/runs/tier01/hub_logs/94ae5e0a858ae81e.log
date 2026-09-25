@@ -1,0 +1,15 @@
+  ***   Warning: new maximum stack size = 2000003072 (1907.352 Mbytes).
+  ***   Warning: increasing stack size to 16000000.
+hub ['-23/10', '-297767649408/155526071875', '27098461470080/69619782759409']: rank 4 [4,4] certified=True torsion [2, 2] translates 1 regulator 2.57e+04 (MW 0.4s)
+  8642 points (visited 8643, radius 3000.0, complete True) in 3.7s
+  sieve: 37337761 pairs -> 7653 survivors -> 7653 edges (0.02s sieve, 0.15s exact)
+  objects: 1 K3, 0 K4-e, 0 K4, 0 multi; 4.8s total
+hub             ['-23/10', '-297767649408/155526071875', '27098461470080/69619782759409']  (id 94ae5e0a858ae81e)
+rank            4 [4,4] certified=True torsion [2, 2] translates 1 regulator 25698.2 saturation < 1000
+points          8642 kept (8643 visited) region radius 3000.0 complete=True certified=True
+sieve           37337761 pairs -> 7653 survivors -> 7653 edges (7651 R-edges, 2 other, 0 zero-square)
+checks          R-pairs 7651/7651 confirmed; random sample 20000 pairs (2 true)
+objects         {'K3': 1, 'K4_minus_edge': 0, 'K4': 0, 'quintuple_multi': 0}
+  sextuple         ['-23/10', '-297767649408/155526071875', '27098461470080/69619782759409', '48/115', '-105/46', '53098525309830/124026153710209']  [verifiers ok=True] known: family T(t=5/2), d=53098525309830/124026153710209
+coverage        Every x != 0, x not in T, with T u {x} Diophantine (0 accepted as a square), whose point on E_{-23/10,-297767649408/155526071875,27098461470080/69619782759409} has canonical height hhat <= 3000.000000, is among the 8642 hub points. Hence every sextuple T u {u,v,w}, almost-septuple (T u {u,v}; x, y) and septuple T u {u1,..,u4} whose non-hub elements all have hhat <= 3000.000000 on E_{-23/10,-297767649408/155526071875,27098461470080/69619782759409} is listed (as a K3, a K4 minus an edge, a K4), under assumptions (A1)-(A4).
+timing          {'mw_seconds': 0.42, 'enumeration_seconds': 3.717, 'points_per_second': 2325.476, 'residue_seconds': 0.073, 'sieve_seconds': 0.024, 'confirm_seconds': 0.145, 'checks_seconds': 0.303, 'graph_seconds': 0.007, 'verify_seconds': 0.073, 'total_seconds': 4.762}

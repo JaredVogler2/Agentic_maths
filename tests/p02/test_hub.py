@@ -567,6 +567,22 @@ class TestDriver(unittest.TestCase):
         d.run(retry_failed=True, install_signals=False)
         self.assertEqual(d.status()["by_status"], {"done": 3})
 
+    def test_cli_one_json_and_graph(self):
+        out = self.tmp / "one.json"
+        p = subprocess.run([sys.executable, "-m", "src.p02.hub", "one", "-243/560", "-1147/5040", "-7820/567",
+                            "--height", "40", "--json", str(out), "--save-graph", "--no-corpus", "--quiet"],
+                           cwd=str(REPO), capture_output=True, text=True, timeout=300)
+        self.assertEqual(p.returncode, 0, p.stderr[-2000:])
+        rec = json.loads(out.read_text())
+        self.assertEqual(rec["hub"], ["-243/560", "-1147/5040", "-7820/567"])
+        self.assertTrue(rec["certified"])
+        self.assertEqual(rec["counts"]["K4_minus_edge"], 1)
+        import gzip
+        g = json.loads(gzip.decompress((self.tmp / rec["graph_file"]).read_bytes()))
+        self.assertEqual(len(g["points"]), rec["n_points"])
+        self.assertEqual(len(g["edges"]), rec["edges"]["n"])
+        self.assertEqual(sum(1 for e in g["edges"] if not e[3]), rec["edges"]["other"])
+
     def test_cli_status_and_select(self):
         p = subprocess.run([sys.executable, "-m", "src.p02.hub", "status", "--run-id", "nope"],
                            cwd=str(REPO), capture_output=True, text=True, timeout=120)
