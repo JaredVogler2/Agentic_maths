@@ -3,3 +3,13 @@
 hub ['-403481001/302066480', '-713/560', '399/620']: rank 6 [6,6] certified=True torsion [2, 2] translates 1 regulator 1.46e+04 (MW 0.5s)
   50000 points (visited 53984, radius 531.0264016805628, complete True) in 5.0s
   sieve: 1249975000 pairs -> 40415 survivors -> 40415 edges (0.49s sieve, 0.11s exact)
+  objects: 1 K3, 0 K4-e, 0 K4, 0 multi; 6.8s total
+hub             ['-403481001/302066480', '-713/560', '399/620']  (id 1f71cb23f05bb3f7)
+rank            6 [6,6] certified=True torsion [2, 2] translates 1 regulator 14603.7 saturation < 1000
+points          50000 kept (53984 visited) region radius 531.0264016805628 complete=True certified=True
+sieve           1249975000 pairs -> 40415 survivors -> 40415 edges (40414 R-edges, 1 other, 0 zero-square)
+checks          R-pairs 40414/40414 confirmed; random sample 20000 pairs (0 true)
+objects         {'K3': 1, 'K4_minus_edge': 0, 'K4': 0, 'quintuple_multi': 0}
+  sextuple         ['-403481001/302066480', '-713/560', '399/620', '23226491925/34496375824', '768/1085', '-194729600/168962983']  [verifiers ok=True] in corpus
+coverage        Every x != 0, x not in T, with T u {x} Diophantine (0 accepted as a square), whose point on E_{-403481001/302066480,-713/560,399/620} has canonical height hhat <= 531.026402, is among the 50000 hub points. Hence every sextuple T u {u,v,w}, almost-septuple (T u {u,v}; x, y) and septuple T u {u1,..,u4} whose non-hub elements all have hhat <= 531.026402 on E_{-403481001/302066480,-713/560,399/620} is listed (as a K3, a K4 minus an edge, a K4), under assumptions (A1)-(A4).
+timing          {'mw_seconds': 0.502, 'enumeration_seconds': 5.011, 'points_per_second': 10964.893, 'residue_seconds': 0.205, 'sieve_seconds': 0.495, 'confirm_seconds': 0.112, 'checks_seconds': 0.351, 'graph_seconds': 0.085, 'verify_seconds': 0.075, 'total_seconds': 6.838}
