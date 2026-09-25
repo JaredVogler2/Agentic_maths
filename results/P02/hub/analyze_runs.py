@@ -111,7 +111,8 @@ def main(argv):
         }
         t = out["runs"][run]
         print("run %s: status %s; %d records, %d certified; points %d; pairs %.3g; edges %d (%d R, %d other,"
-              " %d isolated); K3 %d, K4-e %d, K4 %d, multi %d; R-pairs %d/%d; new objects %s"
+              " %d isolated); K3 %d, K4-e %d, K4 %d, multi %d; R-pairs %d/%d; objects not in known.py or not in"
+              " the corpus before: %s"
               % (run, t["status"], agg["hubs"], agg["certified"], agg["points"], agg["pairs"], agg["edges"],
                  agg["R_edges"], agg["other_edges"], len(iso), agg["K3"], agg["K4_minus_edge"], agg["K4"],
                  agg["quintuple_multi"], rchecks[1], rchecks[0], t["new_objects_by_kind"]))
