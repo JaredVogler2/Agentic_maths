@@ -703,6 +703,8 @@ class Miner:
             self.state.put("init_complete", False)
             self.state.commit()                  # the search exists from here on (F1 of the review)
             self._init_seeds()
+            if os.environ.get("P02_MINER_CRASH_IN_INIT"):
+                os._exit(97)  # test hook: die after seeding, before the init checkpoint
             self.state.put("init_complete", True)
             self.checkpoint("init")
 
@@ -818,6 +820,7 @@ class Miner:
         self.checkpoint("seed poll (%s)" % why)
         ranges = self._seed_ranges()
         self._record_poll(why, ranges)
+        self._save_meta()
         self.state.commit()
         return self._ingest_ranges(ranges)
 
@@ -1185,6 +1188,7 @@ class Miner:
         for t in (Q5, Q4):
             self.state.put("hist_" + t, {str(k): v for k, v in self.hist[t].items()})
         self.state.put("seed_offsets", self.seed_offsets)
+        self.state.put("last_poll_units", self._last_poll_units)
         self.state.put("seq", self.seq)
         self.state.put("ledger_scan_from", self._ledger_size())
         self.state.put("last_checkpoint_utc", C.utc_now())

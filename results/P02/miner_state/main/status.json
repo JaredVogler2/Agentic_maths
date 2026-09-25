@@ -1,27 +1,28 @@
 {
  "search_id": "main",
- "utc": "2026-09-25T08:35:18+00:00",
- "reason": "stop: max_units",
- "run_id": "miner-20260925T083511Z-6181-2142c0",
+ "utc": "2026-09-25T09:33:12+00:00",
+ "reason": "stop: budget (a unit was interrupted and left queued)",
+ "run_id": "miner-20260925T092812Z-11912-9902c9",
  "config": {
-  "check_triple": "sample",
-  "do_q4": true,
-  "do_q5": true,
-  "expand_q4": true,
-  "graph_min_x": 3,
-  "growth": 2.0,
-  "isogeny_search": true,
-  "join4": true,
-  "known_seeds": true,
-  "max_effort": 3,
-  "max_level": 3,
-  "max_points": 2000000,
-  "q4_bias": 0.0,
-  "r4": 120.0,
   "r5": 150.0,
-  "rand_seed": 1,
+  "r4": 120.0,
+  "q4_bias": 0.0,
+  "do_q5": true,
+  "do_q4": true,
+  "join4": true,
   "saturation_bound": 1000,
-  "triple_rule": "effort0-first"
+  "rand_seed": 1,
+  "max_effort": 3,
+  "isogeny_search": true,
+  "check_triple": "sample",
+  "max_points": 2000000,
+  "known_seeds": true,
+  "graph_min_x": 3,
+  "triple_rule": "effort0-first",
+  "growth": 2.0,
+  "max_level": 3,
+  "expand_q4": true,
+  "seed_poll_units": 200
  },
  "engine": {
   "saturation_bound": 1000,
@@ -34,63 +35,111 @@
  },
  "counters": {
   "almost_new": 5,
-  "certified_Q4": 1551,
-  "certified_Q5": 669,
+  "certified_Q4": 2106,
+  "certified_Q5": 912,
   "corpus_anomalies": 0,
-  "enqueued_Q4": 22491,
-  "enqueued_Q5": 10511,
-  "outcome_ok": 2220,
-  "points": 286136,
-  "quadruple_graphs": 1174,
-  "queued": 33002,
-  "seeds_read": 1489,
+  "enqueued_Q4": 24366,
+  "enqueued_Q5": 11780,
+  "outcome_ok": 3018,
+  "points": 358918,
+  "quadruple_graphs": 1603,
+  "queued": 36146,
+  "seeds_read": 1799,
   "sextuples_from_known.py": 21,
   "sextuples_from_miner:Q4": 1,
-  "sextuples_from_seedfile": 1479,
-  "sextuples_new": 1501,
-  "sextuples_novel": 1480,
-  "units_Q4": 1551,
-  "units_Q4_L0": 1551,
-  "units_Q5": 669,
-  "units_Q5_L0": 669,
-  "units_done": 2220
+  "sextuples_from_seedfile": 1604,
+  "sextuples_new": 1626,
+  "sextuples_novel": 1605,
+  "units_Q4": 2106,
+  "units_Q4_L0": 2106,
+  "units_Q5": 912,
+  "units_Q5_L0": 912,
+  "units_done": 3018,
+  "seed_polls": 4,
+  "seeds_ignored": 5
  },
  "x_histogram": {
   "Q5": {
-   "0": 108,
-   "1": 556,
+   "0": 147,
+   "1": 760,
    "2": 5
   },
   "Q4": {
    "1": 1,
-   "2": 376,
-   "3": 837,
-   "4": 317,
+   "2": 502,
+   "3": 1176,
+   "4": 407,
    "5": 17,
    "6": 3
   }
  },
- "queue": 33002,
+ "queue": 36146,
  "timing_this_process": {
-  "unit_seconds_Q5": 3.0051894187927246,
-  "units_run_Q5": 5,
-  "unit_seconds_Q4": 3.8579154014587402,
-  "units_run_Q4": 15,
-  "checkpoints": 1,
-  "checkpoint_seconds": 0.03192448616027832
+  "checkpoints": 9,
+  "checkpoint_seconds": 0.33313417434692383,
+  "unit_seconds_Q5": 179.27934169769287,
+  "units_run_Q5": 243,
+  "unit_seconds_Q4": 118.8560745716095,
+  "units_run_Q4": 555
  },
  "engine_cache": {
-  "rank0_loaded": 2992,
-  "rank0_hit": 96,
-  "rank0_miss": 14,
-  "rank0_seconds_ms": 2158,
-  "mw_miss": 14,
-  "mw_seconds_ms": 4581,
-  "points": 3047,
-  "mw_hit": 6
+  "rank0_loaded": 3006,
+  "rank0_miss": 1024,
+  "rank0_seconds_ms": 151565,
+  "rank0_hit": 3634,
+  "mw_miss": 496,
+  "mw_seconds_ms": 142618,
+  "points": 72782,
+  "mw_hit": 302
  },
  "stop_reason": null,
  "accepted_candidates": [],
+ "seed_polls": {
+  "count": 4,
+  "last_at_units": 2820,
+  "last_ranges": [
+   [
+    "results/P02/seeds/dkms.jsonl",
+    313553
+   ],
+   [
+    "results/P02/seeds/dkms.runs.jsonl",
+    1460
+   ],
+   [
+    "results/P02/seeds/dkms_fast.jsonl",
+    465179
+   ],
+   [
+    "results/P02/seeds/dkms_fast.runs.jsonl",
+    1530
+   ],
+   [
+    "results/P02/seeds/gibbs.jsonl",
+    0
+   ],
+   [
+    "results/P02/seeds/gibbs.runs.jsonl",
+    1541
+   ],
+   [
+    "results/P02/seeds/gibbs_coset.jsonl",
+    0
+   ],
+   [
+    "results/P02/seeds/gibbs_coset.runs.jsonl",
+    1588
+   ],
+   [
+    "results/P02/seeds/order3.jsonl",
+    1823793
+   ],
+   [
+    "results/P02/seeds/order3.runs.jsonl",
+    1543
+   ]
+  ]
+ },
  "state_db": "/home/user/Agentic_maths/results/P02/miner_state/main/state.sqlite",
  "ledger": "/home/user/Agentic_maths/results/P02/ledger.jsonl"
 }
