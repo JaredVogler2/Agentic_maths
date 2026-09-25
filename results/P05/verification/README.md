@@ -13,7 +13,18 @@ itself, so the finite results below do not depend on `construct.py` or `families
 | `VERIFIED_FINITE_RESULT` | All 622 base certificates are accepted by both verifiers with the family-specific options. Each also satisfies its family predicate (P: every modulus ≥ 3; N3: no modulus divisible by 3; M3: every modulus divisible by 3). |
 | `VERIFIED_FINITE_RESULT` | For **every n in [17, 100000]** (99,984 values), `construct.py` outputs a cover of [1, n]. Every modulus is ≥ 3 and every class has ≥ 2 hits. The C verifier accepts all of them in stream mode. The Python verifier in definition mode also accepts every one for n in [17, 1500], and as an extra for n in [17, 5000]. |
 | `VERIFIED_FINITE_RESULT` | The same holds for n = 10^6, 10^7 and 5·10^7 (C verifier), and for n = 10^8 as an extra. |
-| unchanged: `PROOF_DRAFT` | The statement "for every n ≥ 17" still depends on the lane lemma, the recursions and the threshold induction in `src/p05/README.md`. This check covers only finitely many n. It is not independent mathematical review, and no web prior-art check was done because the session had no web access. |
+| unchanged: `PROOF_DRAFT` | The statement "for every n ≥ 17" is a **candidate theorem**: `PROOF_DRAFT` conditional on the finite hypothesis (H) of `research/P05_PROOF.md` §5 (351 certificates, a `VERIFIED_FINITE_RESULT`). It depends on the lane lemma, the recursions and the threshold induction. This check covers only finitely many n and is not mathematical review. Novelty: `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW` (prior-art audits: `research/P05_WEB_PRIOR_ART_AUDIT_2026-09-23.md`, `research/P05_PRIOR_ART_WEBSEARCH_2026-09-24.md`); publication status `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM`. Not `SOLVED`. |
+
+**Which construction is checked here (added 2026-09-24).** This directory checks the output of
+`src/p05/construct.py`, whose default **base-first** rule uses any verified base certificate on disk
+(N3 up to 100, M3 98–107 and 109–340) before recursing. That is a valid instance of the recursion of
+`research/P05_PROOF.md`, but it is **not** the proof's canonical **fixed rule** (bases exactly (H),
+fixed lanes), and its covers differ (for example 281 classes at n = 10^6, against 255 under the
+fixed rule; the maxima over 17 ≤ n ≤ 10^5 are 224 and 193). The fixed rule was checked separately:
+by the proof writer's `proof_construct.py` (every n ∈ [17, 60000]; `research/P05_PROOF.md` §11.3),
+by `tests/p05/cleanroom_construct.py` (every n ∈ [17, 30000], with the C verifier and, in reviewer
+R3's run, the Rust verifier), by audit A4 (`research/P05_M3_THEOREM.md` §5) and by audit A5
+(`research/P05_AUDIT_HIDDEN_ASSUMPTIONS.md`).
 
 ## Environment
 
@@ -161,6 +172,11 @@ used "n := n+1" was therefore correctly ACCEPTed and was replaced.
 * It says nothing about any n outside the listed ranges. The claim for all n ≥ 17 is still
   `PROOF_DRAFT`, as in `src/p05/README.md`.
 * The CP-SAT INFEASIBLE entries in the ledger (for example no P cover for n = 12–16) were not
-  re-checked here.
+  re-checked here. They have since been re-checked elsewhere: no P cover for n = 12–16 is a
+  `VERIFIED_FINITE_RESULT`, and the N3 and M3 entries are `TWO_SOLVER_FINITE_RESULT`
+  (`research/P05_PROOF.md` §10.2; ledger lines appended on 2026-09-24). None is used in the proof.
 * That the two verifiers were written independently is what `verifiers/P05_VERIFIERS.md` states.
-  It was not re-audited here. Both verifiers agree on every input above.
+  It was not re-audited here. Both verifiers agree on every input above. A third verifier by a
+  different author, `verifiers/p05_verify_rs` (Rust; written by another instance of the same LLM),
+  later accepted all 622 base files and the `construct.py` output for every n ∈ [17, 30000]
+  (reviewer R3, `verifiers/p05_verify_rs/README.md`).

@@ -5,8 +5,25 @@ A *cover of length n* is a finite set of congruences `x ≡ a_i (mod m_i)` with 
 moduli `m_i >= 2` such that every `x` in `{1..n}` satisfies exactly one congruence and every
 congruence is satisfied by at least two elements of `{1..n}`. Is there, for **every** `n >= 17`,
 a cover of length `n` whose minimum modulus is `>= 3`? The dossier records this as open on
-MathOverflow as of 2026-09-23. This package was built offline, so a web-enabled prior-art check is
-still required before anything is claimed publicly.
+MathOverflow as of 2026-09-23.
+
+**Current status (2026-09-24).** Candidate theorem: yes, for every `n >= 17` (and for every
+`n >= 109` with every modulus divisible by 3). Labels: `PROOF_DRAFT` conditional on the finite
+hypothesis (H) of `research/P05_PROOF.md` §5 (351 certificates: N3 41–81, M3 109–326, P 17–108),
+which is a `VERIFIED_FINITE_RESULT`; novelty `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`
+(with a secondhand prior-art caveat for the divisible-by-3 statement, `research/P05_PROOF.md` §10.1
+and §12); publication status `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM`. Not `SOLVED`. The stronger candidate (every
+modulus divisible by 3 for 98 ≤ n ≤ 107 and every n ≥ 109; candidate characterisation: exactly
+n ≥ 98, n ≠ 108) is in `research/P05_M3_THEOREM.md`. Five audits (A1–A5) found no mathematical
+error; see `research/P05_PROOF.md` §13 and the package `results/P05/2026-09-24_candidate/`. Prior-art
+audits: `research/P05_WEB_PRIOR_ART_AUDIT_2026-09-23.md`, `research/P05_PRIOR_ART_WEBSEARCH_2026-09-24.md`.
+
+**Which construction.** The proof's canonical construction is its **fixed rule**: bases exactly
+(H), fixed lanes (`research/P05_PROOF.md` §9; re-implemented in `tests/p05/cleanroom_construct.py`).
+This package's `construct.py` uses a different, **base-first** rule (below): it uses any verified
+base certificate on disk before recursing. Both are valid instances of the same recursion, but they
+output different covers (for example 281 classes at n = 10^6 here, 255 under the fixed rule). The
+sweeps and tests in this file check the base-first rule.
 
 **Normalization.** A class is `(a, m)` with `1 <= a <= m`. Inside `[1, n]` it is
 `S(a, m) = {a, a+m, ...} ∩ [1, n]`, so `a` is its least element.
@@ -16,16 +33,21 @@ still required before anything is claimed publicly.
 | claim | label |
 |---|---|
 | Base certificates for P at n = 11, 17–330; for N3 at n = 34, 36–39, 41–100; for M3 at n = 98–107, 109–340 (622 files). Each is accepted by 4 checkers here and also by the C verifier `verifiers/p04_verify.c` | `VERIFIED_FINITE_RESULT` |
-| No P cover for n = 12–16; no N3 cover for n = 11–33, 35, 40; no M3 cover for n = 17–97, 108 | CP-SAT INFEASIBLE, single solver: side results only |
+| No P cover for n = 12–16 | `VERIFIED_FINITE_RESULT` (updated 2026-09-24): two complete enumerations (`tests/p05/test_verifiers.py`), R2's C enumerator and a CaDiCaL model count; ledger lines appended. Not used in the proof |
+| No N3 cover for n = 11–33, 35, 40; no M3 cover for n = 17–97, 108 (and, by R2/A4, n = 3–16) | `TWO_SOLVER_FINITE_RESULT` (updated 2026-09-24): CP-SAT and CaDiCaL agree (ledger lines appended), plus a complete enumeration for N3 and a SAT-free method for M3 n ≤ 97 (`research/P05_M3_THEOREM.md` §6). Not used in the proof |
 | Lane lemma + N3/M3 recursions + threshold induction: dom(N3) ⊇ [41, ∞), dom(M3) ⊇ [109, ∞) | `PROOF_DRAFT` |
-| Together: **a cover of length n with minimum modulus >= 3 exists for every n >= 17** (M3 covers, from a base certificate or the recursion, for n = 98–107 and every n >= 109; direct P certificates for n = 17–97 and n = 108) | `PROOF_DRAFT` + `VERIFIED_FINITE_RESULT`. Not `SOLVED`: it needs independent review and a web prior-art check |
+| Together: **a cover of length n with minimum modulus >= 3 exists for every n >= 17** (in this package's base-first rule: M3 covers, from a base certificate or the recursion, for n = 98–107 and every n >= 109; direct P certificates for n = 17–97 and n = 108. The proof's fixed rule uses the direct P certificates for all of 17–108) | candidate theorem: `PROOF_DRAFT` conditional on (H), a `VERIFIED_FINITE_RESULT`. Novelty `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`. Not `SOLVED`: it needs independent human review and the remaining bibliographic checks |
 | `build_P(n)` passes the internal O(n + k) checker for **every n in [17, 100000]**: 99,984 covers, 0 failures, about 73 s. It also passes with the recursion-first rule (about 64 s) and with the literal O(n·k) check for n ≤ 3000 (about 45 s) | `VERIFIED_FINITE_RESULT` for those n (it does not replace the proof) |
 
 The intended base ranges were all achieved: N3 on [41, 82], M3 on [109, 326], and P on [17, 108].
-The case split did **not** need to change. There was one deviation in *how* certificates were
-found. The exact M3 model returned UNKNOWN (120 s limit) for n = 279, 280, 281, 282, 284 and 286.
-Those values, and every n in [287, 340] (which the exact model never ran), were found by the
-incomplete lane-split search (`--method lanesplit`, below). Their certificates were verified
+The case split did **not** need to change. The proof's hypothesis (H) uses N3 on [41, 81] only
+(a = 82 follows from N3(41)). These ranges are sufficient, not minimal: the steps already work from
+a = 81 (with the other lane) and from n = 325, so M3/325 and M3/326 (and N3/81, if the lane may be
+chosen) are redundant (audit A2; `research/P05_PROOF.md` §6, §7, §10.3).
+
+There was one deviation in *how* certificates were found. The exact M3 model returned UNKNOWN
+(120 s limit) for n = 279, 280, 281, 282, 284 and 286. Those values, and every n in [287, 340]
+(which the exact model never ran), were found by the incomplete lane-split search (`--method lanesplit`, below). Their certificates were verified
 exactly like all the others.
 
 
@@ -56,8 +78,10 @@ For fixed `n` and family `F`, the model has one Boolean `y_(a,m)` for each class
 * for each modulus `m`: `AtMostOne(y_(a,1..m))`.
 
 This is exactly the definition, so a SAT answer is a cover. An INFEASIBLE answer shows
-non-existence only as far as CP-SAT is trusted: it is a **single-solver side result** and is
-labelled so in the ledger.
+non-existence only as far as CP-SAT is trusted: it was a **single-solver side result** and is
+labelled so in its ledger line. All 112 INFEASIBLE lines (P 12–16, N3, M3) were later reproduced
+with CaDiCaL and, for P and N3, a complete C enumeration; the ledger has one appended line per
+(family, n) with the new label (2026-09-24). No INFEASIBLE result is used in the proof.
 
 Before a certificate is written, it must be accepted by all of these:
 
@@ -157,10 +181,16 @@ each recursion yields a cover with at least 2 hits per class.
     longest lane, N3 on the middle lane, and the single class `(r_s, 3)` on the shortest lane.
 * `prefer="recursion"` uses the same order, but falls back to a base certificate only when no
   assignment is admissible. This shows which base certificates the proof actually needs.
+* Neither mode is the proof's fixed rule (bases exactly (H), lanes `r = 2` for N3 and
+  `(r_v, r_i, r_s) = (1, 2, 3)` for M3). All three are valid instances of Propositions 4.1–4.2 of
+  `research/P05_PROOF.md`; the proof's rule is the canonical one, and it is re-implemented in
+  `tests/p05/cleanroom_construct.py`.
 * `build_P(n)` returns `M3(n)` if `n ∈ dom(M3)`. Otherwise it returns the direct P base
   certificate. If neither exists it raises `NotInDomain`.
 
-**Domain closure for all n (the induction).** `infinite_thresholds()` computes two numbers:
+**Domain closure for all n (the induction).** `infinite_thresholds()` computes two numbers. Its
+criteria, `[L, 2L]` and `[K, 3K-1]`, are conservative; the proof's sharper forms are `[L, 2L-1]`
+(fixed lane) and `[K, 3K-3]` (`research/P05_PROOF.md` §6–§7).
 
 * `L`, the least `L` with `[L, 2L] ⊆ dom(N3)`. For `a >= 2L+1`, both lanes mod 2 have length
   `>= floor(a/2) >= L` and `< a`. By strong induction, `dom(N3) ⊇ [L, ∞)`.
@@ -184,10 +214,11 @@ python3 -m src.p05.construct --domain --prefer recursion   # minimal base set ac
 
 ### Base searches
 
-These are all in `results/P05/ledger.jsonl` (741 lines). The machine has 4 shared CPUs; CP-SAT
-ran with 2 workers, seed 0 and ortools 9.15.6755.
+These are all in `results/P05/ledger.jsonl` (741 search lines; 112 relabel lines were appended on
+2026-09-24, one per INFEASIBLE (family, n)). The machine has 4 shared CPUs; CP-SAT ran with 2
+workers, seed 0 and ortools 9.15.6755.
 
-| family | n searched | SAT (certificate written) | INFEASIBLE (single solver) | UNKNOWN | wall time |
+| family | n searched | SAT (certificate written) | INFEASIBLE (CP-SAT; reproduced 2026-09-24, see above) | UNKNOWN | wall time |
 |---|---|---|---|---|---|
 | P  | 11–330 | 11, 17–330 (315) | 12–16 | none | 313 s total, max 8.5 s |
 | N3 | 11–100 | 34, 36–39, 41–100 (65) | 11–33, 35, 40 | none | 20 s total |
@@ -267,9 +298,16 @@ Runtime is about 65 s single-threaded, 16 tests, all passing on 2026-09-23.
 
 * Base certificates: `VERIFIED_FINITE_RESULT`. Each one is a verified cover, accepted by four
   checkers, two of them independent of this package: the Python and C verifiers in `verifiers/`.
-* INFEASIBLE entries: single-solver side results from CP-SAT, not independently reproduced.
+  All 622 were later also accepted by the Rust verifier `verifiers/p05_verify_rs` (a third author;
+  same-LLM caveat), and the 351 files of (H) were regenerated from scratch in a clean clone (audit
+  A3, `results/P05/reproduction/`).
+* INFEASIBLE entries: no P cover for n = 12–16 is a `VERIFIED_FINITE_RESULT`; the N3 and M3
+  entries are `TWO_SOLVER_FINITE_RESULT` (CP-SAT and CaDiCaL agree). None is used in the proof.
 * The lane lemma, the recursions and the threshold induction: `PROOF_DRAFT`. The argument is
-  short and conventional, but it has not had independent mathematical review.
-* The "every n >= 17" statement is `PROOF_DRAFT` plus `VERIFIED_FINITE_RESULT` (the base
-  certificates). It must not be called `SOLVED` until it has had independent review **and** a
-  current prior-art check. This session had no web access.
+  short and conventional. Five agent audits found no mathematical error, but it has not had
+  independent human review.
+* The "every n >= 17" statement is a **candidate theorem**: `PROOF_DRAFT` conditional on (H), a
+  `VERIFIED_FINITE_RESULT`. Novelty: `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`;
+  publication status: `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM`. It must not be called `SOLVED`, and no
+  priority or unconditional novelty is claimed. Open prior-art items are listed in
+  `research/P05_PROOF.md` §12.

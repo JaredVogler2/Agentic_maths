@@ -4,7 +4,9 @@
 the P01/P02/P03/P06 triage). The P04 sections below date from 2026-09-23 22:45 to 2026-09-24 04:20 UTC; see the Audit
 and Fact-check logs of `results/P04/REPORT.md`.
 
-No mathematical discovery is claimed. **P02 and P04 are both open and NOT solved.**
+No mathematical discovery is claimed. **P02 and P04 are both open and NOT solved.** P05 has a **candidate theorem**
+(`PROOF_DRAFT` conditional on a verified finite hypothesis; not `SOLVED`); see the P05 section below (updated
+2026-09-24, about 23:55 UTC).
 
 ## Active target: P02, rational Diophantine septuple (since 2026-09-24)
 * **Question:** find seven pairwise-distinct nonzero rationals a1..a7 with a_i·a_j + 1 a rational square for all 21
@@ -32,8 +34,8 @@ No mathematical discovery is claimed. **P02 and P04 are both open and NOT solved
 * The H = 2 case is the ordinary IRDCS (Myerson–Poon–Simpson 2009).
 * The frozen statement is in `research/P04_SOURCE_DOSSIER.md`. The artifact index is `results/P04/README.md`.
 
-P05 (the min-modulus >= 3 variant) is claimed by another session; see `research/P05_STATUS.md`. It is not summarised
-here.
+P05 (the min-modulus >= 3 variant) is worked on by another session. It is summarised in the P05 section below and in
+`research/P05_STATUS.md`.
 
 ## Exact current objective
 There are three objectives, in order:
@@ -182,6 +184,39 @@ This covers about 6 hours of wall-clock time.
    integral arguments in the band (n/6.4, n/2), or a t-optimised certificate), move the main effort to the next
    portfolio target.
 
+## P05 (branch `claude/optimistic-euler-em45dv`): candidate theorem, phase complete
+* **Active target:** P05 = MathOverflow Q2. Is there, for every n >= 17, an IRDCS of length n (distinct moduli
+  m_i >= 2; every x in [1,n] satisfies exactly one congruence; every congruence has >= 2 solutions in [1,n]) whose
+  minimum modulus is >= 3?
+* **Exact current objective:** done for this phase: fix the audit findings and package the candidate
+  (`results/P05/2026-09-24_candidate/`). Next: human expert review and the remaining bibliographic checks.
+* **Open-status check date:** 2026-09-23 (dossier: Q2 open on MathOverflow, answer edited 2026-08-17). Web prior-art
+  audits on 2026-09-23 and 2026-09-24 (`research/P05_WEB_PRIOR_ART_AUDIT_2026-09-23.md`,
+  `research/P05_PRIOR_ART_WEBSEARCH_2026-09-24.md`, `research/P05_M3_THEOREM.md` §8) found no statement of the theorem.
+* **Methods:** CP-SAT base searches and a lane-split search; lane lifting with a 3-adic separation (N3 covers closed
+  under doubling, M3 covers under a three-lane step); two strong inductions from finite bases; three verifiers
+  (Python, C, Rust); CaDiCaL/Kissat and exhaustive enumeration for the non-existence side.
+* **Strongest result:** candidate theorem (`research/P05_PROOF.md`): for every n >= 17 an IRDCS of length n with
+  minimum modulus >= 3 exists, and for every n >= 109 one with every modulus divisible by 3. `PROOF_DRAFT`,
+  conditional on (H), 351 certificates (N3 41–81, M3 109–326, P 17–108), a `VERIFIED_FINITE_RESULT`. Stronger
+  candidate (`research/P05_M3_THEOREM.md`): all moduli divisible by 3 for 98 <= n <= 107 and every n >= 109; candidate
+  characterisation "exactly n >= 98 except 108", whose non-existence side is a `TWO_SOLVER_FINITE_RESULT`. Novelty
+  `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`; publication `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM`.
+* **Verification status:** five agent audits (A1–A5) found no mathematical error; their minor findings were applied
+  (`research/P05_PROOF.md` §13). All 351 (H) files were regenerated from scratch in a clean clone and accepted by four
+  checkers (A3). Constructed covers were verified for every n <= 10^5 and at sizes up to 10^8. No human expert review
+  yet.
+* **Compute spent (estimate):** about 8–10 CPU-hours in total: 2.5 CPU-hours of ledgered base searches, about
+  2.7 for A3's regeneration, and the rest in audits, SAT runs and enumerations.
+* **Next three experiments:** (1) review and archive the DRAT proofs of M3 non-existence (n = 3..97 and 108) reported
+  by an unmerged re-run of audit A4, and add DRAT proofs for the N3 non-existence (a <= 40); (2) a Lean formalisation
+  of the lane lemma, the two recursion steps and the inductions (the finite part stays with the verifiers);
+  (3) exploratory: MPS question (1), large minimum modulus for all large n, by the same lane-lifting method.
+* **Blockers:** Emanuel's thesis and the MathOverflow page have not been read in full. A third-party note says
+  (secondhand) that MPS 2009 "records the cases k = 2 and k = 3" of an "all moduli divisible by k" question; the
+  2026-09-23 audit read an accessible copy of MPS 2009 but does not mention this, so MPS 2009 must be re-read before any
+  claim about the divisible-by-3 statement. Human expert review is pending.
+
 ## Portfolio notes (from initialization; still accurate)
 **Seed status review.** At initialization, FrontierMath/Open Problems publicly reported a large set of
 computationally verifiable open research problems, and listed Baillie–PSW pseudoprime, rational Diophantine
@@ -198,6 +233,7 @@ discussion also suggested Gog/Magog bijection discovery as a computational targe
    [not started].
 3. P01: BPSW pseudoprime. An extremely valuable certificate, but the search may be enormous [not started].
 4. P03: Earth–Moon. A good SAT/graph-optimisation target once the current record is frozen [not started].
-5. P05: congruence-cover family [claimed by another session; see `research/P05_STATUS.md`].
+5. P05: congruence-cover family [candidate theorem, phase complete; see the P05 section above and
+   `research/P05_STATUS.md`].
 6. P06: Gog/Magog. Program synthesis / bijection discovery [not started].
 7. P07–P12: continuously feed and improve the portfolio [not started].
