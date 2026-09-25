@@ -45,7 +45,15 @@ For regular triples R = +-2S.  psi_3(x(R)) is proportional to disc_d G(a,b,c,d) 
 regular.sextuple_discriminant), so R has order 3 iff (C+3A)^2 = (A^2+1)(C^2-4B-3): one
 condition on the triple, regular or not; then the R-edges close into 3-cycles
 {d, e_+, e_-} (the DKMS / order-3 mechanism of research/P02_FROZEN_STATEMENT.md section 4).
-R has order 4 with 2R = (-1/a, 0) iff a^2 bc - a b^2 c - a b c^2 - 2bc - 1 = 0.
+R has order 4 with 2R = (-1/a, 0) iff a^2 bc - a b^2 c - a b c^2 - 2bc - 1 = 0.  On a regular
+triple R = +-2S, so R has order 4 iff S has order 8 (torsion Z/2 x Z/8); these triples are
+parametrised by the rational points of C8: s^2 = -4r^4 + 4r^2 + 1, an elliptic curve of rank 1
+(order4_regular_triple, order4_family): infinitely many, e.g. {-36/35, 49/60, -85/84}.  On such
+a triple the R-orbit of a point P closes after 4 steps (r_orbit): a "4-cycle" of regular
+quintuples.  Conversely (triple_from_points), a curve with full 2-torsion, a point S and a
+point R in 2E(Q) with X(R) - X(S) a nonzero square give a Diophantine triple; so triples with
+R of finite order n = 3, 4 come from curves with torsion Z/2 x Z/2n, and on each such curve the
+admissible S lie on the genus-2 curve w^2 = X(R) - X(S).
 
 3. The census (census())
 ------------------------
@@ -89,11 +97,21 @@ gets delta = 4, 4, 3, 1 for m = 4, 5, 6, 7 and a generic almost-septuple 2.  The
 condition x*y + 1 = square lies in no relation, so it costs exactly 1 more.  These are
 HEURISTIC counts (EXPERIMENTAL_SIGNAL); only dimV is rigorous.
 
+6. Relation patterns (enumerate_patterns())
+------------------------------------------
+Hypothetical almost-septuple patterns: sets of relations (R4 and R5, optionally R3) on the
+vertices q1..q5, x, y, none containing both x and y, up to S5 x S2, filtered by necessary
+consistency conditions (pattern_consistent), with the counts of section 5 for each class.
+
 Usage:
     python3 -m src.p02.structure                 # full census, types, mechanisms, dimensions
-    python3 -m src.p02.structure --pari          # + triple-curve ranks and heights (cached)
-    python3 -m src.p02.structure --patterns 6    # + hypothetical relation patterns (<= 6)
-    python3 -m src.p02.structure --symbolic      # + sympy proofs of sections 1 and 2
+    python3 -m src.p02.structure --pari --cache C.json   # + triple-curve ranks and heights of
+                                                 #   every object (cached, resumable)
+    python3 -m src.p02.structure --patterns 6    # + hypothetical relation patterns (R4, R5; <= 6)
+    python3 -m src.p02.structure --patterns 5 --pattern-sizes 345 --pattern-checkpoint P.json
+                                                 # + patterns with regular triples R3 (~2 min)
+    python3 -m src.p02.structure --symbolic      # + sympy proofs of sections 1 and 2 (16 identities)
+    python3 -m src.p02.structure --markdown      # Appendix A of research/P02_STRUCTURE.md
     python3 -m src.p02.structure --json OUT.json --certs OUT.jsonl
 """
 from __future__ import annotations
@@ -220,6 +238,128 @@ def group_law_check(xs: Sequence[Fraction], relation: Idx) -> Tuple[int, int]:
                 checks += 1
                 fails += xs[z] not in vals
     return checks, fails
+
+
+def r_orbit(T: Sequence, P, max_len: int = 12) -> Optional[List[Fraction]]:
+    """x(P), x(P + R), x(P + 2R), ... on E_T until the orbit closes (None if longer than max_len).
+
+    Consecutive values are R-neighbours, so T + {x(P + iR), x(P + (i+1)R)} is a regular
+    quintuple whenever P lies in S + 2E(Q) (section 2).  For R of order n the orbit has n
+    points: n = 3 is the DKMS 3-cycle, n = 4 the 4-cycle of section 6.3 of the research note.
+    """
+    E = InducedCurve(*T)
+    Rp = r_point(*T)
+    out, Q = [], P
+    for _ in range(max_len):
+        if Q is None:
+            return None
+        out.append(Q[0])
+        Q = E.add(Q, Rp)
+        if Q == P:
+            return out
+    return None
+
+
+# Regular triples with R of order 4 (derived here; research note section 6.3).  Write a
+# regular triple as {a, b, c} with b = (r^2 - 1)/a and c = a + b + 2r.  Let
+# w_c = c^2 ab - c a b^2 - c a^2 b - 2ab - 1 be the order-4 form of section 2 with a and c
+# exchanged (w_c = 0 iff 2R = (-1/c, 0)).  On these triples
+#     a w_c = 2r(r^2 - 1) a^2 + (4r^4 - 6r^2 + 1) a + 2r(r^2 - 1)^2,
+# a quadratic in a with discriminant -4r^4 + 4r^2 + 1.  Every element of a regular triple
+# can play the role of c, so the regular triples with R of order 4 (equivalently S of
+# order 8, torsion Z/2 x Z/8) come from the rational points of the genus-1 curve
+#     C8 :  s^2 = -4r^4 + 4r^2 + 1,
+# which is Y^2 = X^3 + X^2 + X + 1 via r = Y/(1 + X^2), s = (X^2 + 2X - 1)/(1 + X^2)
+# (conductor 128; PARI: rank 1, generator (0, 1), torsion Z/2).  sympy: symbolic_checks.
+ORDER4_FAMILY_AINVS = [0, 1, 0, 1, 1]
+
+
+def order4_regular_triple(X, Y) -> Optional[Tuple[Fraction, Fraction, Fraction]]:
+    """The regular triple with R of order 4 attached to the point (X, Y) of
+    Y^2 = X^3 + X^2 + X + 1 (None at the degenerate points r in {0, 1, -1} or a = 0)."""
+    X, Y = Fraction(X), Fraction(Y)
+    if Y * Y != X ** 3 + X ** 2 + X + 1:
+        raise ValueError("(X, Y) is not on Y^2 = X^3 + X^2 + X + 1")
+    r = Y / (1 + X * X)
+    s = (X * X + 2 * X - 1) / (1 + X * X)
+    if r in (0, 1, -1):
+        return None
+    a = (s - (4 * r ** 4 - 6 * r * r + 1)) / (4 * r * (r * r - 1))
+    if a == 0:
+        return None
+    b = (r * r - 1) / a
+    return (a, b, a + b + 2 * r)
+
+
+# The first members of the family: order4_regular_triple(nG) for G = (0, 1), n = 2..5.  Each
+# is a regular Diophantine triple with R of order 4, S of order 8 and no zero square
+# (tested).  PARI 2.15.4 ellrank bounds of E_T: [0,0], [0,2], [1,1], [1,1] (research note,
+# section 6.3).  The first is the Z/2 x Z/8 triple of tests/p02/test_known.py.
+ORDER4_TRIPLES = (
+    ("-36/35", "49/60", "-85/84"),
+    ("9600/8897", "-6727/9840", "-32759/52080"),
+    ("-12588840/3438799", "803551/15461160", "-202620431/111998040"),
+    ("443606486400/78353251967", "-110805013463/632190765360", "116417548327079/20562616147920"),
+)
+
+
+def order4_family(n_max: int = 8) -> List[dict]:
+    """The regular order-4 triples attached to nG, G = (0, 1) on Y^2 = X^3 + X^2 + X + 1,
+    for n = 2..n_max (exact chord-tangent arithmetic; n = 1 is degenerate: r = 1).
+
+    Each record: n, the point, the triple, and the exact checks (Diophantine, regular,
+    no zero square, order of R and of S by the group law on E_T)."""
+    def add(P, Q):
+        if P is None:
+            return Q
+        (x1, y1), (x2, y2) = P, Q
+        if x1 == x2:
+            if y1 + y2 == 0:
+                return None
+            lam = (3 * x1 * x1 + 2 * x1 + 1) / (2 * y1)
+        else:
+            lam = (y2 - y1) / (x2 - x1)
+        x3 = lam * lam - 1 - x1 - x2
+        return (x3, -(y1 + lam * (x3 - x1)))
+
+    G = (Fraction(0), Fraction(1))
+    P, out = None, []
+    for n in range(1, n_max + 1):
+        P = add(P, G)
+        if P is None:
+            break
+        T = order4_regular_triple(*P)
+        if T is None:
+            continue
+        E = InducedCurve(*T)
+        out.append({"n": n, "X": P[0], "Y": P[1], "triple": T,
+                    "diophantine": is_diophantine_tuple(T), "regular": regularity_form(list(T)) == 0,
+                    "zero_square": any(u * v == -1 for u, v in combinations(T, 2)),
+                    "order_R": point_order(E, r_point(*T)), "order_S": point_order(E, E.S, 20)})
+    return out
+
+
+def triple_from_points(e: Sequence, S: Tuple, R: Tuple) -> Tuple[Fraction, Fraction, Fraction]:
+    """Inverse construction (section 2 of the research note): a curve Y^2 = prod (X - e_i),
+    a rational point S (not 2-torsion) and a point R in 2E(Q) with X(R) - X(S) a nonzero
+    square give the Diophantine triple {a, b, c} with bc, ac, ab = (X(S) - e_i)/(X(R) - X(S)).
+
+    Translating X(S) to 0 and scaling by lam^2 = 1/(X(R) - X(S)) turns the curve into
+    Y^2 = (X + bc)(X + ac)(X + ab) with S = (0, +-abc) and R = (1, ...); then
+    ab + 1 = X(R) - e_3 (scaled) is a square because R is in 2E(Q), and likewise for ac, bc.
+    The sign of abc = Y(S) lam^3 is a choice ({a,b,c} and {-a,-b,-c} induce the same curve).
+    """
+    e = [Fraction(v) for v in e]
+    xs, ys = Fraction(S[0]), Fraction(S[1])
+    xr = Fraction(R[0])
+    lam = rational_sqrt(1 / (xr - xs))
+    if lam is None:
+        raise ValueError("X(R) - X(S) is not a nonzero rational square")
+    bc, ac, ab = ((xs - ei) * lam * lam for ei in e)
+    abc = ys * lam ** 3
+    if abc * abc != ab * ac * bc or abc == 0:
+        raise ValueError("S is not a rational point of the curve (or is 2-torsion)")
+    return (abc / bc, abc / ac, abc / ab)
 
 
 # ============================================================================
@@ -848,7 +988,11 @@ PATTERN_VERTICES = 7   # 0..4 = the quintuple, 5 = x, 6 = y
 
 
 def pattern_candidates(sizes: Sequence[int] = (4, 5)) -> List[Idx]:
-    """Hyperedges on {0..6} of the given sizes that do not contain both x = 5 and y = 6."""
+    """Hyperedges on {0..6} of the given sizes that do not contain both x = 5 and y = 6.
+
+    A relation containing both x and y would force x*y + 1 to be a square (every relation
+    forces all its pairs to be squares, section 1), so it cannot occur in an almost-septuple.
+    """
     return [h for k in sizes for h in combinations(range(PATTERN_VERTICES), k)
             if not (5 in h and 6 in h)]
 
@@ -861,34 +1005,67 @@ def _pattern_perms() -> List[Tuple[int, ...]]:
     return perms
 
 
-_PERMS = None
+_PERMS: Optional[List[Tuple[int, ...]]] = None
+_EDGES: List[Idx] = []                 # every nonempty subset of {0..6}, in Python tuple order
+_EDGE_RANK: Dict[Idx, int] = {}
+_EDGE_IMG: List[List[int]] = []        # _EDGE_IMG[k][rank] = rank of the image under _PERMS[k]
+
+
+def _pattern_tables() -> None:
+    """Rank every subset of {0..6} in tuple order and tabulate its image under the 240
+    permutations, so that pattern_canonical works on integers (same result as comparing
+    the tuples, because the ranking is order-preserving)."""
+    global _PERMS, _EDGES, _EDGE_RANK, _EDGE_IMG
+    if _PERMS is not None:
+        return
+    perms = _pattern_perms()
+    edges = sorted(h for k in range(1, PATTERN_VERTICES + 1) for h in combinations(range(PATTERN_VERTICES), k))
+    rank = {h: i for i, h in enumerate(edges)}
+    _EDGE_IMG = [[rank[tuple(sorted(p[v] for v in h))] for h in edges] for p in perms]
+    _EDGES, _EDGE_RANK, _PERMS = edges, rank, perms
 
 
 def pattern_canonical(pattern: Sequence[Idx]) -> Tuple[Idx, ...]:
-    """Minimum relabelling under S5 (on the quintuple) x S2 (x <-> y)."""
-    global _PERMS
-    if _PERMS is None:
-        _PERMS = _pattern_perms()
+    """Minimum relabelling under S5 (on the quintuple) x S2 (x <-> y).
+
+    Returns min over the 240 permutations p of sorted(p(h) for h in pattern), comparing
+    tuples of sorted index tuples (computed on integer ranks, see _pattern_tables).
+    """
+    _pattern_tables()
+    ids = [_EDGE_RANK[tuple(sorted(h))] for h in pattern]
+    if not ids:
+        return ()
     best = None
-    for p in _PERMS:
-        enc = tuple(sorted(tuple(sorted(p[v] for v in h)) for h in pattern))
+    for img in _EDGE_IMG:
+        enc = sorted(img[i] for i in ids)
         if best is None or enc < best:
             best = enc
-    return best
+    return tuple(_EDGES[i] for i in best)
 
 
 def pattern_consistent(pattern: Sequence[Idx]) -> bool:
-    """Necessary conditions: <= 2 regular quadruples through a triple (d_+, d_-), <= 2
-    regular quintuples through a 4-set (e_+, e_-), and <= 1 through a 4-set that is itself
-    a regular quadruple (then e_- = 0)."""
-    quads = {tuple(h) for h in pattern if len(h) == 4}
+    """Necessary conditions for a pattern of relations to be realisable:
+      * <= 2 regular quintuples through a 4-set (e_+, e_-), and <= 1 through a 4-set that
+        is itself a regular quadruple (then the other regular extension is 0);
+      * <= 2 regular quadruples through a triple (d_+, d_-), and <= 1 through a triple that
+        is itself a regular triple (then d_- = 0; F_4(a,b,c,0) = F_3);
+      * <= 2 regular triples through a pair {u, v} (the third element is u + v +- 2r).
+    Patterns without R3 are tested exactly as before (the R3 clauses are then vacuous).
+    """
+    trips = {tuple(sorted(h)) for h in pattern if len(h) == 3}
+    quads = {tuple(sorted(h)) for h in pattern if len(h) == 4}
     for T in combinations(range(PATTERN_VERTICES), 3):
-        if sum(1 for h in pattern if len(h) == 4 and set(T) <= set(h)) > 2:
+        k = sum(1 for h in quads if set(T) <= set(h))
+        if k > 2 or (k > 1 and T in trips):
             return False
     for Q in combinations(range(PATTERN_VERTICES), 4):
         k = sum(1 for h in pattern if len(h) == 5 and set(Q) <= set(h))
         if k > 2 or (k > 1 and Q in quads):
             return False
+    if trips:
+        for P in combinations(range(PATTERN_VERTICES), 2):
+            if sum(1 for h in trips if set(P) <= set(h)) > 2:
+                return False
     return True
 
 
@@ -908,43 +1085,63 @@ def pattern_dimension(pattern: Sequence[Idx]) -> dict:
     free = len(required) - f2_rank([idn for h in pattern for idn in square_identities(tuple(h))])
     return {"relations": r, "cost_opt": cost_opt, "delta_opt": PATTERN_VERTICES - r - cost_opt,
             "cost_Q": cost_q, "delta_Q": PATTERN_VERTICES - r - cost_q,
-            "cover_x": cov[5], "cover_y": cov[6], "free": free}
+            "cover_x": cov[5], "cover_y": cov[6], "free": free,
+            "r3": sum(1 for h in pattern if len(h) == 3)}
 
 
 def enumerate_patterns(max_relations: int, sizes: Sequence[int] = (4, 5),
-                       progress: bool = False) -> Dict[Tuple[Idx, ...], dict]:
+                       progress: bool = False, checkpoint: Optional[str] = None) -> Dict[Tuple[Idx, ...], dict]:
     """All relation patterns up to S5 x S2 with <= max_relations hyperedges (orderly growth).
 
     Every consistent pattern is reached by adding hyperedges one at a time to a smaller
-    consistent pattern, and pattern_consistent is hereditary, so growing canonical
-    representatives only is complete.
+    consistent pattern, and pattern_consistent is hereditary and invariant under the
+    group, so growing canonical representatives only is complete.  ``checkpoint``: a JSON
+    file; each finished level is saved there and an interrupted run resumes from it.
     """
     cands = pattern_candidates(sizes)
-    level = {(): ()}
-    out: Dict[Tuple[Idx, ...], dict] = {(): pattern_dimension(())}
+    out: Dict[Tuple[Idx, ...], dict] = {}
+    levels: Dict[int, List[Tuple[Idx, ...]]] = {0: [()]}
+    if checkpoint and os.path.exists(checkpoint):
+        with open(checkpoint) as fh:
+            saved = json.load(fh)
+        if saved.get("sizes") == list(sizes):
+            for k, reps in saved["levels"].items():
+                levels[int(k)] = [tuple(tuple(h) for h in rep) for rep in reps]
+            for rep, d in saved["dims"]:
+                out[tuple(tuple(h) for h in rep)] = d
+    if () not in out:
+        out[()] = pattern_dimension(())
     for k in range(1, max_relations + 1):
-        nxt = {}
-        for rep in level:
+        if k in levels:
+            if progress:
+                print("  patterns with %d relations: %d classes (checkpoint)" % (k, len(levels[k])), flush=True)
+            continue
+        nxt: Dict[Tuple[Idx, ...], None] = {}
+        for rep in levels[k - 1]:
             for h in cands:
                 if h in rep:
                     continue
-                pat = rep + (h,)
-                if not pattern_consistent(pat):
+                can = pattern_canonical(rep + (h,))
+                if can in nxt or not pattern_consistent(can):
                     continue
-                can = pattern_canonical(pat)
-                if can not in nxt:
-                    nxt[can] = can
-        for can in nxt:
+                nxt[can] = None
+        levels[k] = list(nxt)
+        for can in levels[k]:
             out[can] = pattern_dimension(can)
-        level = nxt
         if progress:
             print("  patterns with %d relations: %d classes" % (k, len(nxt)), flush=True)
-    return out
+        if checkpoint:
+            tmp = checkpoint + ".tmp"
+            with open(tmp, "w") as fh:
+                json.dump({"sizes": list(sizes), "levels": {str(j): v for j, v in levels.items()},
+                           "dims": [[rep, d] for rep, d in out.items()]}, fh)
+            os.replace(tmp, checkpoint)
+    return {rep: d for rep, d in out.items() if len(rep) <= max_relations}
 
 
-def census_pattern(c: Census) -> Tuple[Idx, ...]:
-    """The relation pattern of an almost-septuple census (R4/R5 only), canonicalised."""
-    return pattern_canonical([r for r in c.relations if len(r) in (4, 5)])
+def census_pattern(c: Census, sizes: Sequence[int] = (4, 5)) -> Tuple[Idx, ...]:
+    """The relation pattern of an almost-septuple census (relations of the given sizes), canonicalised."""
+    return pattern_canonical([r for r in c.relations if len(r) in sizes])
 
 
 # ============================================================================
@@ -954,25 +1151,78 @@ DEFAULT_CACHE = os.path.join(os.environ.get("P02_STRUCTURE_CACHE_DIR", "/tmp"),
                              "p02_structure_triple_curves.json")
 
 
-def _curve_worker(a: str, b: str, c: str, points: Sequence[str], saturation: int) -> dict:
-    from .mw import TripleMW, new_pari
+def _curve_worker(a: str, b: str, c: str, points: Sequence[str], saturation: int, mode: str = "mw") -> dict:
+    """Data of E_abc for triple_curve_data (run in a child process).
+
+    mode 'mw': mw.TripleMW (ellrank up to effort 3 with its points, the isogeny class,
+    saturation), as in the extension engine; 'light': one ellrank(E, 1); 'points': no rank
+    computation.  Every mode returns the torsion structure, the canonical heights of the
+    points with the given x (PARI normalisation, 256 bits) and whether one of them has
+    infinite order (then the rank is >= 1 whatever the mode).
+    """
+    from .mw import HEIGHT_BITS, TripleMW, fraction_to_gen, new_pari, triple_model
     pari = new_pari()
-    mw = TripleMW(Fraction(a), Fraction(b), Fraction(c), pari=pari, saturation_bound=saturation)
-    heights = {}
+    A, B, C = Fraction(a), Fraction(b), Fraction(c)
+    ainvs, D, k = triple_model(A, B, C)
+    E = pari.ellinit(ainvs)
+    out: dict = {"mode": mode, "saturation": saturation}
+    if mode == "mw":
+        mw = TripleMW(A, B, C, pari=pari, saturation_bound=saturation)
+        out.update({"rank": [mw.rank_lower, mw.rank_upper], "certified": mw.rank_certified})
+    elif mode == "light":
+        pari.setrand(1)
+        rk = pari.ellrank(E, 1)
+        out.update({"rank": [int(rk[0]), int(rk[1])], "certified": len(rk[3]) == int(rk[1])})
+    elif mode != "points":
+        raise ValueError("unknown mode %r" % mode)
+    out["torsion"] = [int(v) for v in pari.elltors(E)[1]]
+    heights, infinite = {}, False
     for x in points:
-        T = mw.point_from_x(Fraction(x))
-        heights[x] = None if T is None else mw.height(T)
-    return {"rank": [mw.rank_lower, mw.rank_upper], "certified": mw.rank_certified,
-            "torsion": mw.torsion_structure, "heights": heights, "saturation": saturation}
+        x = Fraction(x)
+        f = (A * x + 1) * (B * x + 1) * (C * x + 1)
+        y = rational_sqrt(f)
+        if y is None:
+            heights[fmt(x)] = None
+            continue
+        P = pari([fraction_to_gen(pari, k * x), fraction_to_gen(pari, D * k * y)])
+        if not pari.ellisoncurve(E, P):
+            raise AssertionError("point not on the curve")
+        heights[fmt(x)] = float(pari.ellheight(E, P, precision=HEIGHT_BITS))
+        infinite |= int(pari.ellorder(E, P)) == 0
+    out["heights"] = heights
+    out["infinite_order_point"] = infinite
+    return out
+
+
+def _run_worker(T, pts: Sequence[str], saturation: int, mode: str, timeout: float) -> dict:
+    cmd = [sys.executable, "-c",
+           "import json,sys; from src.p02.structure import _curve_worker as w; "
+           "print(json.dumps(w(%r, %r, %r, %r, %d, %r)))" % (fmt(T[0]), fmt(T[1]), fmt(T[2]), list(pts),
+                                                              saturation, mode)]
+    t0 = time.time()
+    try:
+        proc = subprocess.run(cmd, capture_output=True, timeout=timeout, cwd=_repo_root())
+        res = json.loads(proc.stdout.decode().strip().splitlines()[-1])
+    except subprocess.TimeoutExpired:
+        res = {"error": "timeout %gs (mode %s)" % (timeout, mode)}
+    except Exception as ex:  # pragma: no cover - PARI missing etc.
+        res = {"error": "failed (mode %s): %s" % (mode, ex)}
+    res["seconds"] = round(time.time() - t0, 2)
+    return res
 
 
 def triple_curve_data(triples: Sequence[Tuple[Fraction, Fraction, Fraction]],
                       points: Dict[Tuple[str, str, str], List[str]], cache: str = DEFAULT_CACHE,
-                      timeout: float = 120.0, saturation: int = 100, verbose: bool = False) -> dict:
-    """{(a,b,c) as strings: data} with ranks, torsion and canonical heights of given points.
+                      timeout: float = 120.0, saturation: int = 100, verbose: bool = False,
+                      mode: str = "mw", fallback_timeout: float = 60.0) -> dict:
+    """{(a,b,c) as strings: data} with rank bounds, torsion and canonical heights of given points.
 
-    Each curve is computed in a child process (time limit ``timeout`` s) and the result is
-    written to the JSON cache after every curve, so an interrupted run resumes.
+    Each curve is computed in a child process (time limit ``timeout`` s, mode as in
+    _curve_worker) and the JSON cache is rewritten after every curve, so an interrupted run
+    resumes.  A cached curve that lacks some requested heights only gets those heights
+    (mode 'points').  If the rank computation times out, the 'points' mode is run instead
+    (time limit ``fallback_timeout``): the entry then has no rank, only
+    "infinite_order_point" (rank >= 1 if true) and the error message.
     """
     data = {}
     if os.path.exists(cache):
@@ -982,20 +1232,27 @@ def triple_curve_data(triples: Sequence[Tuple[Fraction, Fraction, Fraction]],
         key = ",".join(fmt(v) for v in T)
         pts = sorted(set(points.get(tuple(fmt(v) for v in T), [])))
         have = data.get(key)
-        if have is not None and ("error" in have or set(pts) <= set(have.get("heights", {}))):
+        if have is not None and set(pts) <= set(have.get("heights", {})):
             continue
-        cmd = [sys.executable, "-c",
-               "import json,sys; from src.p02.structure import _curve_worker as w; "
-               "print(json.dumps(w(%r, %r, %r, %r, %d)))" % (fmt(T[0]), fmt(T[1]), fmt(T[2]), pts, saturation)]
-        t0 = time.time()
-        try:
-            proc = subprocess.run(cmd, capture_output=True, timeout=timeout, cwd=_repo_root())
-            res = json.loads(proc.stdout.decode().strip().splitlines()[-1])
-        except subprocess.TimeoutExpired:
-            res = {"error": "timeout %gs" % timeout}
-        except Exception as ex:  # pragma: no cover - PARI missing etc.
-            res = {"error": "failed: %s" % ex}
-        res["seconds"] = round(time.time() - t0, 2)
+        if have is not None and ("rank" in have or "error" in have):
+            missing = [x for x in pts if x not in have.get("heights", {})]
+            res = _run_worker(T, missing, saturation, "points", fallback_timeout)
+            if "error" not in res:
+                have.setdefault("heights", {}).update(res["heights"])
+                have["infinite_order_point"] = bool(have.get("infinite_order_point")) or res["infinite_order_point"]
+                have.setdefault("torsion", res["torsion"])
+            else:
+                have["heights_error"] = res["error"]
+                for x in missing:
+                    have.setdefault("heights", {})[x] = None
+            res = have
+        else:
+            res = _run_worker(T, pts, saturation, mode, timeout)
+            if "error" in res:
+                fb = _run_worker(T, pts, saturation, "points", fallback_timeout)
+                if "error" not in fb:
+                    fb["error"], fb["seconds"] = res["error"], res["seconds"] + fb["seconds"]
+                    res = fb
         data[key] = res
         with open(cache + ".tmp", "w") as fh:
             json.dump(data, fh, indent=0, sort_keys=True)
@@ -1022,6 +1279,69 @@ def almost_septuple_curves(c: Census, data: dict) -> dict:
     ranks = [r["rank"][1] for r in rows if r["rank"] and r["rank"][0] == r["rank"][1]]
     m = min(ranks) if ranks else None
     return {"rows": rows, "min_rank": m, "argmin": [r["T"] for r in rows if r["rank"] and r["rank"][1] == m]}
+
+
+def object_curve_requests(c: Census) -> List[Tuple[Idx, List[int]]]:
+    """(triple T, elements z whose points P_z on E_T get a canonical height) for an object.
+
+    sextuple: all 20 triples, z = the other three elements;
+    almost_septuple: the 30 triples not containing both x and y, z in {x, y} when z is
+        compatible with T (as in the table of the research note);
+    multi_extension: the 4 triples of the base quadruple, z = the fourth base element and
+        every extension.
+    """
+    out = []
+    miss = set(c.missing)
+    if c.kind == "multi_extension":
+        triples = list(combinations(range(4), 3))
+    else:
+        triples = [T for T in combinations(range(c.n), 3) if not any(p in miss for p in combinations(T, 2))]
+    for T in triples:
+        zs = [z for z in range(c.n) if z not in T
+              and not any((min(i, z), max(i, z)) in miss for i in T)]
+        if c.kind == "almost_septuple":
+            zs = [z for z in zs if z in (5, 6)]
+        out.append((T, zs))
+    return out
+
+
+def object_curve_summary(c: Census, data: dict) -> dict:
+    """Ranks of the triple curves of an object (see object_curve_requests) and heights.
+
+    A row's rank is 'exact' when ellrank's bounds agree.  A row without a rank computation
+    (timeout; see triple_curve_data) still has the lower bound 1 when one of its points has
+    infinite order.  min_rank is the least exact rank; it is 'determined' (the minimum over
+    all triples of the object) when no other row can go below it, i.e. every row has a
+    lower bound >= min_rank.  For almost-septuples the minimum over the 10 triples of Q is
+    also given.
+    """
+    rows = []
+    for T, zs in object_curve_requests(c):
+        key = ",".join(fmt(c.elements[i]) for i in T)
+        d = data.get(key, {})
+        h = d.get("heights", {})
+        rank = d.get("rank")
+        lower = max(rank[0] if rank else 0, 1 if d.get("infinite_order_point") else 0)
+        rows.append({"T": c.lab(T), "idx": T, "rank": rank, "lower": lower,
+                     "exact": bool(rank) and rank[0] == rank[1], "torsion": d.get("torsion"),
+                     "error": d.get("error"), "mode": d.get("mode", "mw") if d else None,
+                     "heights": {c.labels[z]: h.get(fmt(c.elements[z])) for z in zs}})
+    exact = [r for r in rows if r["exact"]]
+    m = min((r["rank"][0] for r in exact), default=None)
+    hist: Dict[str, int] = {}
+    for r in rows:
+        k = ("%d" % r["rank"][0]) if r["exact"] else (">=%d" % r["lower"] if not r["rank"]
+                                                        else "[%d,%d]" % tuple(r["rank"]))
+        hist[k] = hist.get(k, 0) + 1
+    out = {"rows": rows, "min_rank": m, "argmin": [r["T"] for r in exact if r["rank"][0] == m],
+           "min_rank_determined": m is not None and all(r["lower"] >= m for r in rows),
+           "rank_histogram": dict(sorted(hist.items())), "not_exact": [r["T"] for r in rows if not r["exact"]],
+           "naive_height_max": max(naive_height(v) for v in c.elements)}
+    if c.kind == "almost_septuple":
+        qrows = [r for r in exact if max(r["idx"]) < 5]
+        mq = min((r["rank"][0] for r in qrows), default=None)
+        out.update({"min_rank_Q": mq, "argmin_Q": [r["T"] for r in qrows if r["rank"][0] == mq]})
+    return out
 
 
 def order_r_search(n_values: int = 80, extra_pairs: Sequence[Tuple[Fraction, Fraction]] = (),
@@ -1115,7 +1435,8 @@ def symbolic_checks() -> Dict[str, bool]:
     p = a * b * c * d
     num = (a + b + c + d) * (p + 1) + 2 * (a * b * c + a * b * d + a * c * d + b * c * d)
     out["F3 = (c-a-b)^2 - 4(ab+1)"] = sp.expand(F3 - ((c - a - b) ** 2 - 4 * (a * b + 1))) == 0
-    out["F4 = (a+b-c-d)^2 - 4(ab+1)(cd+1)"] = sp.expand(F4 - ((a + b - c - d) ** 2 - 4 * (a * b + 1) * (c * d + 1))) == 0
+    out["F4 = (a+b-c-d)^2 - 4(ab+1)(cd+1)"] = sp.expand(
+        F4 - ((a + b - c - d) ** 2 - 4 * (a * b + 1) * (c * d + 1))) == 0
     out["F4 = (d-a-b-c-2abc)^2 - 4(ab+1)(ac+1)(bc+1)"] = sp.expand(
         F4 - ((d - a - b - c - 2 * a * b * c) ** 2 - 4 * (a * b + 1) * (a * c + 1) * (b * c + 1))) == 0
     out["F5 = Dujella split relation"] = sp.expand(
@@ -1161,6 +1482,25 @@ def symbolic_checks() -> Dict[str, bool]:
     w = a ** 2 * b * c - a * b ** 2 * c - a * b * c ** 2 - 2 * b * c - 1
     out["x(2R) + 1/a = w^2 / (4abc(ab+1)(ac+1)(bc+1))"] = sp.simplify(
         x2R + 1 / a - w ** 2 / (4 * a * b * c * (a * b + 1) * (a * c + 1) * (b * c + 1))) == 0
+    # order 4 on regular triples: b = (r^2-1)/a, c = a + b + 2r, and w_c (the order-4 form
+    # with the roles of a and c exchanged, i.e. 2R = (-1/c, 0)) satisfies
+    # a w_c = 2r(r^2-1) a^2 + (4r^4 - 6r^2 + 1) a + 2r(r^2-1)^2, of discriminant -4r^4+4r^2+1.
+    r = sp.Symbol("r")
+    bb = (r ** 2 - 1) / a
+    cc = a + bb + 2 * r
+    w_c = cc ** 2 * a * bb - cc * a * bb ** 2 - cc * a ** 2 * bb - 2 * a * bb - 1
+    quad = 2 * r * (r ** 2 - 1) * a ** 2 + (4 * r ** 4 - 6 * r ** 2 + 1) * a + 2 * r * (r ** 2 - 1) ** 2
+    out["regular triples: a w_c = 2r(r^2-1)a^2 + (4r^4-6r^2+1)a + 2r(r^2-1)^2"] = \
+        sp.simplify(a * w_c - quad) == 0
+    out["its discriminant in a is -4r^4 + 4r^2 + 1"] = sp.expand(
+        (4 * r ** 4 - 6 * r ** 2 + 1) ** 2 - 4 * 2 * r * (r ** 2 - 1) * 2 * r * (r ** 2 - 1) ** 2
+        - (-4 * r ** 4 + 4 * r ** 2 + 1)) == 0
+    # parametrisation of C8 by Y^2 = X^3 + X^2 + X + 1: r = Y/(1+X^2), so r^2 = (X+1)/(X^2+1)
+    X = sp.Symbol("X")
+    r2 = (X + 1) / (X ** 2 + 1)
+    s_ = (X ** 2 + 2 * X - 1) / (X ** 2 + 1)
+    out["C8: -4r^4 + 4r^2 + 1 = ((X^2+2X-1)/(X^2+1))^2 on Y^2 = X^3+X^2+X+1"] = sp.simplify(
+        -4 * r2 ** 2 + 4 * r2 + 1 - s_ ** 2) == 0
     return out
 
 
@@ -1182,6 +1522,69 @@ def relation_table(c: Census) -> List[str]:
     return lines
 
 
+MARKDOWN_BEGIN = "<!-- BEGIN GENERATED: python3 -m src.p02.structure --markdown -->"
+MARKDOWN_END = "<!-- END GENERATED -->"
+
+
+def _md_join(items: Sequence[str]) -> str:
+    return "; ".join(items) if items else "none"
+
+
+def markdown_object(c: Census) -> List[str]:
+    """The census record of one object as Markdown lines (exact; re-derived by the tests)."""
+    kind = {"sextuple": "sextuple", "almost_septuple": "almost-septuple (Q = first five; x, y)",
+            "multi_extension": "quadruple b1..b4 with its quintuple extensions e_i"}[c.kind]
+    lines = ["**%s** · `%s` · %s" % (c.name, type_signature(c), kind), ""]
+    lines.append("- elements: " + ", ".join("%s = %s" % (lab, fmt(v)) for lab, v in zip(c.labels, c.elements)))
+    lines.append("- non-square pairs: " + _md_join(["%s·%s" % (c.labels[i], c.labels[j]) for i, j in c.missing]))
+    lines.append("- d-extensions m = d±(T): " + _md_join(
+        ["d%s(%s) = %s" % (s, c.lab(T), c.labels[m]) for T, m, s in c.triple_extensions]))
+    trip = []
+    for T in c.regular_triples:
+        a, b, cc = (c.elements[i] for i in T)
+        for u, v, w in ((T[0], T[1], T[2]), (T[0], T[2], T[1]), (T[1], T[2], T[0])):
+            r = rational_sqrt(c.elements[u] * c.elements[v] + 1)
+            for sgn, name in ((1, "+"), (-1, "-")):
+                if c.elements[w] == c.elements[u] + c.elements[v] + 2 * sgn * r:
+                    trip.append("%s = %s + %s %s 2√(%s·%s+1)" % (c.labels[w], c.labels[u], c.labels[v], name,
+                                                               c.labels[u], c.labels[v]))
+    lines.append("- regular triples: " + _md_join(trip))
+    zero = {Q: s for Q, s in c.zero_extensions}
+    lines.append("- regular quadruples (the other regular extension is 0): " + _md_join(
+        ["{%s} (e%s = 0)" % (c.lab(Q), zero.get(Q, "?")) for Q in c.regular_quadruples]))
+    lines.append("- e-extensions m = e±(Q): " + _md_join(
+        ["e%s(%s) = %s" % (s, c.lab(Q), c.labels[m]) for Q, m, s in c.quadruple_extensions]))
+    lines.append("- regular quintuples: " + _md_join(["{%s}" % c.lab(P) for P in c.regular_quintuples]))
+    both = {Q for Q, _, _ in c.double_extensions}
+    regq = set(c.regular_quadruples)
+    lines.append("- non-regular sub-quadruples with e₊e₋+1 = □ (G a square; regular ones always have G = (p-1)²): "
+                 + _md_join(["{%s}%s" % (c.lab(Q), " (both e± are elements)" if Q in both else "")
+                             for Q in c.dkms_quadruples if Q not in regq]))
+    base = list(range(5)) if c.kind == "almost_septuple" else None
+    dim = heuristic_dimension(c, base=base)
+    lines.append("- dimV = %d (Jacobian rank %d of %d relations), free square classes k = %d, "
+                 "cost_opt %d → δ_opt %d%s" % (dim["dimV"], dim["rank"], dim["relations"], dim["free_classes"],
+                                              dim["cost_opt"], dim["delta_opt"],
+                                              ", cost_Q %d → δ_Q %d" % (dim["cost_Q"], dim["delta_Q"])
+                                              if "cost_Q" in dim else ""))
+    lines.append("")
+    return lines
+
+
+def markdown_appendix(objs: Optional[Dict[str, List[Census]]] = None) -> str:
+    """Appendix A of the research note: every object, in the order almost-septuples,
+    sextuples, multi-extension quadruples (between MARKDOWN_BEGIN and MARKDOWN_END)."""
+    objs = objs or all_objects()
+    lines = [MARKDOWN_BEGIN, ""]
+    for kind, title in (("almost_septuple", "A.1 The 5 almost-septuples"), ("sextuple", "A.2 The 21 sextuples"),
+                        ("multi_extension", "A.3 The two quadruples with several quintuple extensions")):
+        lines += ["### %s" % title, ""]
+        for c in objs[kind]:
+            lines += markdown_object(c)
+    lines.append(MARKDOWN_END)
+    return "\n".join(lines) + "\n"
+
+
 def certificates() -> List[dict]:
     """Every object of the census as a verifier certificate (with the expected verdict)."""
     out = []
@@ -1196,6 +1599,9 @@ def certificates() -> List[dict]:
         for z in range(4, c.n):
             out.append({"elements": [fmt(v) for v in c.elements[:4]] + [fmt(c.elements[z])],
                         "note": "%s base + %s" % (c.name, c.labels[z]), "size": 5, "expect": "ACCEPT"})
+    for rec in order4_family(8):
+        out.append({"elements": [fmt(v) for v in rec["triple"]],
+                    "note": "regular triple with R of order 4, n = %d" % rec["n"], "size": 3, "expect": "ACCEPT"})
     return out
 
 
@@ -1260,25 +1666,37 @@ def run_report(args) -> dict:
                 print("   almost-septuples (paths): %s ; septuples (triangles): %s"
                       % (comp["almost_septuples"], comp["septuples"]))
                 for lab, e in comp["per_extension"].items():
-                    print("   %s = %s: %s" % (lab, comp["extensions"][lab][:40], "; ".join(e["text"]) or "irregular (no relation with the base)"))
+                    print("   %s = %s: %s" % (lab, comp["extensions"][lab][:40],
+                                            "; ".join(e["text"]) or "irregular (no relation with the base)"))
+    print("\n== regular triples with R of order 4 (S of order 8), from nG on Y^2 = X^3+X^2+X+1 ==")
+    fam4 = order4_family(8)
+    report["order4_family"] = []
+    for rec in fam4:
+        ok4 = rec["diophantine"] and rec["regular"] and not rec["zero_square"] and rec["order_R"] == 4 \
+            and rec["order_S"] == 8
+        bad += not ok4
+        report["order4_family"].append({"n": rec["n"], "triple": [fmt(v) for v in rec["triple"]], "ok": ok4})
+        shown = ", ".join(fmt(v) if len(fmt(v)) < 40 else fmt(v)[:37] + "..." for v in rec["triple"])
+        print("  n=%d  %s  %s" % (rec["n"], "OK (Diophantine, regular, ord R = 4, ord S = 8)" if ok4 else "FAIL", shown))
     print("\n== types ==")
     for ts, names in sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0])):
         print("  %-40s %d: %s" % (ts, len(names), ", ".join(names)))
     report["types"] = groups
     if args.pari:
-        print("\n== triple curves of the almost-septuples (PARI, cached in %s) ==" % args.cache)
+        kinds = ("almost_septuple",) if args.pari_scope == "almost" else ("almost_septuple", "sextuple",
+                                                                          "multi_extension")
+        print("\n== triple curves (PARI, cached in %s; scope %s) ==" % (args.cache, args.pari_scope))
         triples, pts = [], {}
-        for c in objs["almost_septuple"]:
-            for T in combinations(range(7), 3):
-                if 5 in T and 6 in T:
-                    continue
-                key = tuple(fmt(c.elements[i]) for i in T)
-                triples.append(tuple(c.elements[i] for i in T))
-                pts.setdefault(key, [])
-                for z in (5, 6):
-                    if z not in T and not any((min(i, z), max(i, z)) in c.missing for i in T):
-                        pts[key].append(fmt(c.elements[z]))
-        data = triple_curve_data(triples, pts, cache=args.cache, timeout=args.timeout, verbose=args.verbose)
+        for kind in kinds:
+            for c in objs[kind]:
+                for T, zs in object_curve_requests(c):
+                    key = tuple(fmt(c.elements[i]) for i in T)
+                    if key not in pts:
+                        triples.append(tuple(c.elements[i] for i in T))
+                    pts.setdefault(key, [])
+                    pts[key] += [fmt(c.elements[z]) for z in zs]
+        data = triple_curve_data(triples, pts, cache=args.cache, timeout=args.timeout, verbose=args.verbose,
+                                 mode=args.pari_mode)
         report["curves"] = {}
         for c in objs["almost_septuple"]:
             cur = almost_septuple_curves(c, data)
@@ -1289,10 +1707,27 @@ def run_report(args) -> dict:
                     r["T"], r["rank"], r["torsion"],
                     "%.3f" % r["h_x"] if r["h_x"] is not None else "-",
                     "%.3f" % r["h_y"] if r["h_y"] is not None else "-"))
+        report["object_curves"] = {}
+        for kind in kinds:
+            for c in objs[kind]:
+                summ = object_curve_summary(c, data)
+                report["object_curves"][c.name] = {k: v for k, v in summ.items() if k != "rows"}
+                print("  [%s] %s: min rank %s%s at %s; ranks %s; max naive height %.2f" % (
+                    kind, c.name, summ["min_rank"], "" if summ["min_rank_determined"] else " (NOT determined)",
+                    summ["argmin"], summ["rank_histogram"], summ["naive_height_max"]))
+                if args.verbose or kind == "multi_extension":
+                    for r in summ["rows"]:
+                        if kind != "multi_extension" and r["T"] not in summ["argmin"]:
+                            continue
+                        print("     T={%s}: rank %s torsion %s  heights %s" % (
+                            r["T"], r["rank"], r["torsion"],
+                            {k: (round(v, 3) if v is not None else None) for k, v in r["heights"].items()}))
     if args.patterns:
         print("\n== hypothetical relation patterns on (Q; x, y), <= %d relations ==" % args.patterns)
-        pats = enumerate_patterns(args.patterns, progress=True)
-        report["patterns"] = summarize_patterns(pats, known_patterns(objs["almost_septuple"]))
+        sizes = tuple(int(ch) for ch in args.pattern_sizes)
+        print("   relation sizes %s" % (sizes,))
+        pats = enumerate_patterns(args.patterns, sizes=sizes, progress=True, checkpoint=args.pattern_checkpoint)
+        report["patterns"] = summarize_patterns(pats, known_patterns(objs["almost_septuple"], sizes))
         for line in report["patterns"]["lines"]:
             print("  " + line)
     if args.symbolic:
@@ -1311,14 +1746,28 @@ def pattern_text(pat: Sequence[Idx]) -> str:
     return " ".join("R%d{%s}" % (len(h), ",".join(names[v] for v in h)) for h in pat)
 
 
+def pattern_composition(pat: Sequence[Idx]) -> str:
+    """'aR3 bR4 cR5' plus ' +Qint' if some relation lies inside the quintuple Q = {0..4}."""
+    k = [sum(1 for h in pat if len(h) == s) for s in (3, 4, 5)]
+    qint = any(max(h) < 5 for h in pat)
+    return "%dR3 %dR4 %dR5%s" % (k[0], k[1], k[2], " +Qint" if qint else "")
+
+
 def summarize_patterns(pats: Dict[Tuple[Idx, ...], dict], known: Dict[Tuple[Idx, ...], List[str]]) -> dict:
     """Summary of an enumeration: counts by (delta_Q, delta_opt), the known patterns, and the
     optimal fully explained classes (x and y each covered on all of Q), marked SEEN (as the
-    full pattern or an explanatory core of a known almost-septuple) or UNSEEN."""
+    full pattern or an explanatory core of a known almost-septuple) or UNSEEN; the
+    self-squaring classes (free square classes = 0) with the fewest relations, by composition."""
     by: Dict[Tuple[int, int], int] = {}
     for d in pats.values():
         by[(d["delta_Q"], d["delta_opt"])] = by.get((d["delta_Q"], d["delta_opt"]), 0) + 1
-    lines = ["classes by (delta_Q, delta_opt): %s" % dict(sorted(by.items(), reverse=True))]
+    levels: Dict[int, int] = {}
+    for pat in pats:
+        levels[len(pat)] = levels.get(len(pat), 0) + 1
+    lines = ["classes by number of relations: %s" % dict(sorted(levels.items())),
+             "classes by (delta_Q, delta_opt): %s" % dict(sorted(by.items(), reverse=True)),
+             "max delta_Q %d, max delta_opt %d" % (max(d["delta_Q"] for d in pats.values()),
+                                                   max(d["delta_opt"] for d in pats.values()))]
     for pat, names in sorted(known.items(), key=lambda kv: kv[1]):
         d = pats.get(pat)
         lines.append("known %-26s %s -> %s" % ("/".join(names), pattern_text(pat),
@@ -1327,41 +1776,50 @@ def summarize_patterns(pats: Dict[Tuple[Idx, ...], dict], known: Dict[Tuple[Idx,
     full = [(pat, d) for pat, d in pats.items() if d["cover_x"] == 5 and d["cover_y"] == 5]
     top = max(((d["delta_Q"], d["delta_opt"]) for _, d in full), default=None)
     best = sorted([(pat, d) for pat, d in full if (d["delta_Q"], d["delta_opt"]) == top],
-                  key=lambda t: (t[1]["relations"], t[0]))
-    lines.append("optimal fully explained classes (dQ, dopt) = %s: %d" % (top, len(best)))
+                  key=lambda t: (t[1].get("r3", 0), t[1]["relations"], t[0]))
+    lines.append("optimal fully explained classes (dQ, dopt) = %s: %d (%d with a regular triple R3)"
+                 % (top, len(best), sum(1 for _, d in best if d.get("r3"))))
     rows = []
     for pat, d in best:
         seen = known.get(pat)
         lines.append("  %-78s rels=%d %s" % (pattern_text(pat), d["relations"],
                                              "SEEN: %s" % "/".join(seen) if seen else "UNSEEN"))
-        rows.append({"pattern": pattern_text(pat), "relations": d["relations"], "seen": seen or []})
+        rows.append({"pattern": pattern_text(pat), "relations": d["relations"], "seen": seen or [],
+                     "r3": d.get("r3", 0), "free": d["free"]})
     selfsq = sorted([(pat, d) for pat, d in pats.items() if d["free"] == 0],
                     key=lambda t: (t[1]["relations"], t[0]))
     rmin = selfsq[0][1]["relations"] if selfsq else None
     top_ss = [(pat, d) for pat, d in selfsq if d["relations"] == rmin]
+    comp: Dict[str, int] = {}
+    for pat, _ in top_ss:
+        comp[pattern_composition(pat)] = comp.get(pattern_composition(pat), 0) + 1
     lines.append("self-squaring classes (free square classes = 0): %d; fewest relations %s "
-                 "(dimV = %s): %d classes" % (len(selfsq), rmin, 7 - rmin if rmin else None, len(top_ss)))
+                 "(dimV = %s): %d classes; by composition %s" % (
+                     len(selfsq), rmin, 7 - rmin if rmin else None, len(top_ss), dict(sorted(comp.items()))))
     ss_rows = []
     for pat, d in top_ss:
         seen = known.get(pat)
         lines.append("  %-78s %s" % (pattern_text(pat), "SEEN: %s" % "/".join(seen) if seen else "UNSEEN"))
-        ss_rows.append({"pattern": pattern_text(pat), "seen": seen or []})
-    min_free = {}
+        ss_rows.append({"pattern": pattern_text(pat), "seen": seen or [], "composition": pattern_composition(pat),
+                        "delta_Q": d["delta_Q"], "delta_opt": d["delta_opt"]})
+    min_free: Dict[int, int] = {}
     for d in pats.values():
         min_free[d["relations"]] = min(min_free.get(d["relations"], 99), d["free"])
     lines.append("minimum free square classes by number of relations: %s" % dict(sorted(min_free.items())))
-    return {"lines": lines, "counts": {str(k): v for k, v in by.items()}, "optimal": rows,
-            "self_squaring": ss_rows, "self_squaring_total": len(selfsq), "min_free": min_free}
+    return {"lines": lines, "counts": {str(k): v for k, v in by.items()}, "levels": levels, "optimal": rows,
+            "self_squaring": ss_rows, "self_squaring_total": len(selfsq), "min_free": min_free,
+            "self_squaring_composition": comp}
 
 
-def known_patterns(objs: Sequence[Census]) -> Dict[Tuple[Idx, ...], List[str]]:
-    """Canonical R4/R5 patterns of the almost-septuples and of their explanatory cores."""
+def known_patterns(objs: Sequence[Census], sizes: Sequence[int] = (4, 5)) -> Dict[Tuple[Idx, ...], List[str]]:
+    """Canonical patterns (relations of the given sizes) of the almost-septuples and of their
+    explanatory cores."""
     out: Dict[Tuple[Idx, ...], List[str]] = {}
     for c in objs:
-        out.setdefault(census_pattern(c), []).append(c.name + " (full)")
+        out.setdefault(census_pattern(c, sizes), []).append(c.name + " (full)")
         rels = {c.relation_text(r): r for r in c.relations}
         for core in explanatory_cores(c, list(range(5)))["cores"]:
-            pat = pattern_canonical([rels[t] for t in core["relations"] if len(rels[t]) in (4, 5)])
+            pat = pattern_canonical([rels[t] for t in core["relations"] if len(rels[t]) in sizes])
             if c.name + " (core)" not in out.setdefault(pat, []):
                 out[pat].append(c.name + " (core)")
     return out
@@ -1371,13 +1829,24 @@ def main(argv: Sequence[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--pari", action="store_true", help="triple-curve ranks and heights (cypari2)")
     ap.add_argument("--cache", default=DEFAULT_CACHE, help="JSON cache for --pari")
+    ap.add_argument("--pari-scope", choices=("almost", "all"), default="all",
+                    help="--pari on the almost-septuples only, or on every object (default)")
     ap.add_argument("--timeout", type=float, default=120.0, help="seconds per curve for --pari")
+    ap.add_argument("--pari-mode", choices=("mw", "light"), default="light",
+                    help="rank computation for curves not in the cache: mw.TripleMW or one ellrank (default)")
     ap.add_argument("--patterns", type=int, default=0, help="enumerate relation patterns up to this size")
+    ap.add_argument("--pattern-sizes", default="45", help="relation sizes for --patterns: 45 (default) or 345")
+    ap.add_argument("--pattern-checkpoint", default=None, help="JSON checkpoint file for --patterns")
     ap.add_argument("--symbolic", action="store_true", help="sympy proofs of the identities")
     ap.add_argument("--json", help="write the report as JSON")
     ap.add_argument("--certs", help="write every object as a verifier certificate (JSON lines)")
+    ap.add_argument("--markdown", action="store_true",
+                    help="print Appendix A of research/P02_STRUCTURE.md (the per-object census) and exit")
     ap.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args(argv)
+    if args.markdown:
+        sys.stdout.write(markdown_appendix())
+        return 0
     report = run_report(args)
     if args.json:
         with open(args.json, "w") as fh:

@@ -1,0 +1,22 @@
+# attempt started 2026-09-24T23:27:02Z on vm: nice -n 5 python3 -m src.p02.extend 243/560 1147/5040 1100/63 7820/567 95/112 --triple 0,1,3 --cross 1,3,4 --height 4000 --saturation 5000 --check-triple all --json results/P02/censuses/seed1_B4000.json
+  ***   Warning: new maximum stack size = 2000003072 (1907.352 Mbytes).
+  ***   Warning: increasing stack size to 16000000.
+  ***   Warning: increasing stack size to 32000000.
+tuple           ['243/560', '1147/5040', '1100/63', '7820/567', '95/112']
+triple          (0, 1, 3) = ['243/560', '1147/5040', '7820/567']  (given)
+curve ainvs     ['0', '481993866614534400', '0', '53772351040344740010692050944000000', '264832413503419971904970236124363866767360000000000']
+rank            [4, 4] r=4 certified=True  torsion [2, 2]  saturation < 5000  phi-rank 6
+lambda_min      1.2489   max (H^-1)_ii 0.503550   regulator 84.2876
+P coords        [0, 1, 0, -1] (+ torsion #2); coset torsion [2]
+region          ellipsoid 4000.0  region radius 4000.0000
+points          268678 in 138.05s (1946/s; MW data 1.71s) complete=True certified=True
+coverage        certified radius 4000.0000
+extensions      2
+   196/45                                   hhat=   9.9446 v=[0, 1, 0, 1] t=2
+   38269/6480                               hhat=  15.6285 v=[2, -1, 0, 1] t=2
+assumption      (A1) rank certified: 4 independent points, rank upper bound 4
+assumption      (A2) generators + torsion generate E(Q): proven at primes < 5000 by ellsaturation (and at p = 2 by the phi-rank 6 = r + 2); primes >= 5000 dividing the index are not excluded
+assumption      (A3) PARI canonical heights accurate at 256 bits; radii shrunk by 1e-9
+Every x != 0, x not in S, with S u {x} Diophantine (0 accepted as a square), whose point T_x on E_{243/560,1147/5040,7820/567} has canonical height hhat(T_x) <= 4000.000000, is in the extension set (ellipsoid region, B=4000.0), under assumptions (A1)-(A3).
+cross check     triple (1, 3, 4) radius 4000.0000: agree=True common=['196/45', '38269/6480'] missing1=[] missing2=[]
+# attempt finished 2026-09-24T23:31:04Z with exit status 0

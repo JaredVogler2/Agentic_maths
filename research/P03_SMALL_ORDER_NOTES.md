@@ -88,26 +88,68 @@ and H = G[V(Q)]. Then (EpsilonPhoenix (5)):
 (`src/p03/arith19.py`.)
 
 **Base classification.** H has t vertices, chi(H) = 9, delta(H) >= 8, omega(H) <= 8, and e(H) is in the window
-above. We enumerate all such H up to isomorphism with SMS (`results/P03/bases/`):
+above. We enumerate all such H up to isomorphism with SMS:
 * **t = 11: exactly 1 graph, K6 ∨ C5.** Hand proof: the complement has max degree <= 2. The clique-cover saving of 2
-  forces one of {C3, C4, C5, P4, P5, 2P2, P2+P3, 2P3}, and every option except C5 contains K9.
-* t = 12: 4 graphs.
-* t = 15 and t = 16: running.
+  forces one of {C3, C4, C5, P4, P5, 2P2, P2+P3, 2P3}, and every option except C5 contains K9. SMS and nauty agree.
+* **t = 12: 4 graphs** (SMS and nauty agree).
+* **t = 15: 10 graphs** H = K2 ∨ R″ (R″ on 13 vertices, chi = 7, 41 <= e <= 42, delta >= 6, omega <= 6). They are
+  isomorphic, one-to-one, to EpsilonPhoenix's 10 attachment bases (`computations/attachment_bases.json`).
+* **t = 16:** H = K1 ∨ F+ (see the leaf structure below); no base list is needed.
 
-**Attachment search** (`src/p03/attach.py`). For each base H, we search for G on B ∪ W ∪ I with G[B] = H, I
-independent, every degree >= 9, and e(G) <= 102. Lazy cuts are added for:
-* 9-colourings;
-* (F1) density violations;
-* (F2) bipartite violations;
-* K9.
+The base files, a re-checker and their hashes are in `results/P03/bases/`.
 
-Symmetry is broken by sorting W and I by their rows (lex).
+**Attachment search, engines E1–E3** (`src/p03/attach.py`, `attach_fast.cpp`, `static_attach.py`). These search for G
+on B ∪ W ∪ I with G[B] = H, I independent, every degree >= 9 and e(G) <= 102. Symmetry is broken by sorting W by
+rows over B, and I by rows over B ∪ W; this pair of orderings is jointly valid. Lazy cuts, each justified by the
+witness graph that triggered it:
+* **colour cuts** are *positive* clauses. At least one pair that received the same colour in the witnessing
+  9-colouring must become an edge. Any graph in which that colouring stays proper is 9-colourable.
+* **K9, (F1) density and (F2) bipartite cuts** are *negative* clauses over the edges of the witnessing subgraph. Any
+  graph containing all of those edges violates (F3), (F1) or (F2).
+* **nosub cuts** encode fact (a) of §3.1 for the witnessing pair (x, y). **Gallai cuts** encode the Gallai-forest
+  property of the degree-9 vertices, using degree-indicator literals.
 
-Every cut is a monotone clause over edges present in the rejected graph. Such a clause excludes only graphs that
-contain all of those edges, and any such graph violates the same condition. So an UNSAT answer proves that no
-biplanar G exists for this base. A graph surviving every cut is written out and must be refuted by a genuine
-thickness-2 test, or it is a candidate counterexample.
+An UNSAT answer therefore proves that no counterexample exists for the base. A graph that survives every cut must be
+refuted by a genuine thickness-2 test, or else it is a candidate counterexample. **Negative result:** the lazy
+colour-cut CEGAR does not converge in practical time for these leaves (t = 15 free factor: >140k cuts; fixed bases:
+growing SAT times; multi-cut, lifted-cut and fully static variants: no result within 10–15 min). The leaves are
+therefore being closed by hand proofs combined with exact, structure-specific SAT encodings (below).
+
+### 3.1 Leaf structure and status (α(G) >= 3)
+Standard tools: **(a)** no dominated non-neighbour: x ≁ y implies N(x) ⊄ N(y) (else 9-colour G − x and copy the colour
+of y); **(D)** EpsilonPhoenix's diamond lemma: no induced K4 − e has all four vertices of degree 9.
+
+* **t = 13, 14:** excluded by counting (table above).
+* **t = 12: PROOF_DRAFT (hand proof, audit pending).** Put a = Σ_I (d(i) − 9), b = Σ_W (d_{G−I}(w) − 6),
+  c = e(H) − 56 and d = 6 − e(G[W]). Then e(G) = 101 + a + b + c + d <= 102. Hence at least three w ∈ W have
+  d_{G−I}(w) = 6, so they are adjacent to all of I and have degree 9. Two of these are adjacent, since G[W] misses at
+  most one edge. At least two i ∈ I have degree 9. These four vertices induce a diamond of degree-9 vertices,
+  contradicting (D). This holds for every 9-critical Q of order 12; no computation is used.
+* **t = 15: PROOF_DRAFT (hand proof, audit pending).** Gallai's join theorem plus the edge bounds leave only
+  Q = K2 ∨ R with R 7-critical on 13 vertices and e(R) ∈ {41, 42}; e(R) = 41 means R = DG(7)_m (Gallai's extremal
+  graphs). The counting gives (a, b, c) ∈ {(0,0,0), (1,0,0), (0,1,0), (0,0,1)}. The proof counts "singleton
+  colourings" φ_{s,M} (s gets its own colour, as do z1 and z2), with five finite facts about DG(7)_m that are
+  brute-force checked. An end-to-end exact SAT encoding (all 9-colourings of H enumerated, K9-freeness, (a), lex on I)
+  returned UNSAT for DG(7)_1,2,3 and for the c = 1 test instances. Full draft: `research/P03_N19_T12_T15_PROOF_DRAFT.md`
+  (scripts in `src/p03/leaves_t12_t15/`). It is being refereed, together with a computational closure over all 10 bases.
+* **Consequently**, for every independent triple I and every 9-critical Q ⊆ G − I, |Q| ∈ {11, 16}. Two leaves remain:
+  * **Leaf 11:** some (I, Q) has H = Q = K6 ∨ C5. Here a + b + d <= 5, with d the number of non-edges of G[W].
+  * **Leaf 16 (global-minimum convention):** for every independent triple T, every 9-critical subgraph of G − T spans
+    G − T. The apex z of Q = K1 ∨ F is universal in G by (a), so G = K1 ∨ J with J 9-critical on 18 vertices and
+    e(J) <= 84. F+ = J − I has 15 vertices, chi = 8, 55 <= e(F+) <= 60, delta >= 7, omega <= 7, and F+ − v is
+    7-colourable for every v.
+    * If α(F+) = 2, then the complement of F+ is a triangle-free, factor-critical graph with 45–50 edges and
+      Delta <= 7. `geng` yields 1522 candidates, and all 1522 were refuted by an exact attachment SAT (audit
+      pending).
+    * If α(F+) >= 3: in progress.
+  * Both leaves are being worked on (hand proof and independent computation), with adversarial referees.
 
 ## 4. Status log
 * 12:35 UTC: t = 11 attachment search running (2,500 iterations, 0 survivors). t = 12 queued; bases for t = 15 and
   t = 16 enumerating.
+* 2026-09-24 evening: t = 12 and t = 15 closed by hand (PROOF_DRAFT). The t = 15 bases were enumerated (10 graphs,
+  matching EpsilonPhoenix). The CEGAR engines were found not to converge (a negative result, kept in the repo). For
+  leaf 16, the α(F+) = 2 sub-case was refuted computationally (1522 graphs, audit pending). Leaf 11 and the
+  α(F+) >= 3 part of leaf 16 are in progress.
+* 2026-09-24, 23:25 UTC: prior-art re-check. The EpsilonPhoenix repository is unchanged (HEAD 47c8a9b, still <= 18).
+  Web search found no claim for 19 vertices. The Szeider α <= 2 and Zenodo C5 blow-up results are unchanged.

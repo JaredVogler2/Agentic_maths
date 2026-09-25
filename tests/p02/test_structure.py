@@ -1,18 +1,24 @@
 #!/usr/bin/env python3
 """Tests for src/p02/structure.py: every structural claim of research/P02_STRUCTURE.md, re-derived.
 
-    python3 tests/p02/test_structure.py        # ~40 s (PARI, sympy and verifier tests skip if missing)
+    python3 tests/p02/test_structure.py        # ~45 s (PARI, sympy and verifier tests skip if missing)
     python3 tests/p02/test_structure.py -v
+    P02_SLOW=1 python3 tests/p02/test_structure.py   # + the R3 self-squaring enumeration (~90 s more)
 
 Independence.  The relation lists are re-derived here from the definitions with this file's
 own square test and its own d_+-/e_+- formulas (no call into structure.py), and compared with
 structure.census() and with hard-coded tables (the tables of the research note).  The
 Jacobian ranks are recomputed with dual numbers on Dujella's split forms (not the symmetric
 form used by structure.py); the dynamic programme of min_accidental_squares is checked
-against an explicit search over all build orders; the group-law statements are checked with
-regular.InducedCurve on random triples; both repository verifiers are run on every object.
+against an explicit search over all build orders; the pattern canonical form against an
+independent implementation, and the pattern enumerations against brute force (up to 3
+relations); the group-law statements, the order-4 family and the 4-cycle diagonal are
+checked with regular.InducedCurve (exact arithmetic) on random and explicit triples; Appendix
+A of the research note is compared byte for byte with structure.markdown_appendix(); both
+repository verifiers are run on every object.
 """
 import json
+import os
 import random
 import shutil
 import subprocess
@@ -570,6 +576,97 @@ class TestDimensions(unittest.TestCase):
         self.assertEqual(dq([(0, 2, 4, 5), (1, 3, 4, 5), (0, 1, 3, 6), (1, 2, 4, 6)]), (2, 3))   # double E4E4
 
 
+def own_identities(rel):
+    """Square-class identities of section 1.1, written independently of structure.square_identities."""
+    rel = sorted(rel)
+    pairs = lambda vs: [tuple(sorted(p)) for p in combinations(vs, 2)]  # noqa: E731
+    if len(rel) == 3:
+        return [[p] for p in pairs(rel)]
+    if len(rel) == 4:
+        a, b, c, d = rel
+        return [pairs(T) for T in combinations(rel, 3)] + [[(a, b), (c, d)], [(a, c), (b, d)], [(a, d), (b, c)]]
+    return [pairs(T) + [tuple(sorted(set(rel) - set(T)))] for T in combinations(rel, 3)]
+
+
+def own_free_classes(c):
+    required = [p for p in combinations(range(c.n), 2) if p not in set(c.missing)]
+    index = {p: i for i, p in enumerate(required)}
+    rows = []
+    for r in c.relations:
+        for idn in own_identities(r):
+            v = [0] * len(required)
+            for p in idn:
+                v[index[p]] ^= 1
+            rows.append(v)
+    rank, col = 0, 0
+    for col in range(len(required)):
+        piv = next((i for i in range(rank, len(rows)) if rows[i][col]), None)
+        if piv is None:
+            continue
+        rows[rank], rows[piv] = rows[piv], rows[rank]
+        for i in range(len(rows)):
+            if i != rank and rows[i][col]:
+                rows[i] = [x ^ y for x, y in zip(rows[i], rows[rank])]
+        rank += 1
+    return len(required) - rank
+
+
+class TestSquareClasses(unittest.TestCase):
+    """k = number of free square classes on the relation variety (section 1.1)."""
+
+    WANT = {"seed 1": 0, "seed 2": 1, "seed 3": 4, "DKP a": 0, "DKP b": 0, "DKP-5": 0, "Gibbs-6": 7,
+            "Gibbs 1999": 3, "seed 1 + x (196/45)": 1, "seed 1 + y (38269/6480)": 7, "seed 2 + x (13/105)": 1,
+            "seed 2 + y (43953/39605)": 6, "seed 3 + x (100/333)": 8, "seed 3 + y (166600/37)": 6,
+            "Gibbs-6 + {e1, e2}": 3, "DKP + {e3, e4}": 3, "DKP + {e2, e3}": 6, "DKP + {e1, e2}": 3}
+
+    def test_free_classes(self):
+        for c in ALL:
+            want = 2 if c.name.startswith("T(") else self.WANT[c.name]
+            self.assertEqual(S.free_square_classes(c), want, c.name)
+            self.assertEqual(own_free_classes(c), want, c.name)
+
+    def test_identities_hold_on_objects(self):
+        """Each identity is a product of values uv+1 that is a rational square at the object."""
+        for c in ALL:
+            for r in c.relations:
+                for idn in own_identities(r):
+                    prod = Fr(1)
+                    for i, j in idn:
+                        prod *= c.elements[i] * c.elements[j] + 1
+                    self.assertTrue(is_sq(prod), (c.name, r))
+
+    def test_twin_d_and_double_extensions(self):
+        want = {"seed 1": [("a1 a5 x", "a3", "a2"), ("a2 a5 x", "a4", "a1")],
+                "seed 2": [("a1 a2 a3", "a5", "x"), ("a2 a3 x", "a1", "a4")],
+                "seed 3": [("a1 a5 x", "a2", "a3")],
+                "DKP a": [("b1 e3 x", "b2", "b3")],
+                "DKP b": [("b1 b4 y", "e2", "b3")]}
+        for name, tw in want.items():
+            c = BY_NAME[name]
+            got = [(" ".join(c.labels[i] for i in T), c.labels[p], c.labels[m]) for T, p, m in c.twin_d_triples]
+            self.assertEqual(got, tw, name)
+            for T, p, m in c.twin_d_triples:          # re-derive: both d's are elements, d+ d- + 1 a square
+                self.assertEqual(d_pm(*(c.elements[i] for i in T)), {c.elements[p], c.elements[m]})
+                self.assertTrue(is_sq(c.elements[p] * c.elements[m] + 1))
+        g6 = BY_NAME["Gibbs-6 + {e1, e2}"]
+        self.assertEqual([(g6.lab(Q), g6.labels[p], g6.labels[m]) for Q, p, m in g6.double_extensions],
+                         [("b1,b3,e1,e2", "b4", "b2")])
+        for c in OBJS["sextuple"]:
+            if c.name.startswith("T("):
+                self.assertEqual(len(c.double_extensions), 3, c.name)       # the 3-cycle
+
+    def test_self_squaring_enumeration(self):
+        pats = S.enumerate_patterns(5)
+        min_free = {}
+        for d in pats.values():
+            min_free[d["relations"]] = min(min_free.get(d["relations"], 99), d["free"])
+        self.assertEqual(min_free, {0: 20, 1: 15, 2: 10, 3: 6, 4: 2, 5: 0})
+        ss = [p for p, d in pats.items() if d["free"] == 0]
+        self.assertEqual(len(ss), 54)
+        known = S.known_patterns(OBJS["almost_septuple"])
+        self.assertEqual(sorted(n for p in ss for n in known.get(p, [])), ["DKP a (full)", "DKP b (full)"])
+
+
 class TestPatterns(unittest.TestCase):
     def test_enumeration_counts_and_completeness(self):
         pats = S.enumerate_patterns(3)
@@ -606,6 +703,303 @@ class TestPatterns(unittest.TestCase):
             self.assertEqual(S.pattern_canonical(pat), S.pattern_canonical(img))
 
 
+def old_style_canonical(pattern):
+    """Independent canonical form: min over S5 x S2 of the sorted relabelled hyperedges."""
+    best = None
+    for p in permutations(range(5)):
+        for sw in (False, True):
+            perm = tuple(p) + ((6, 5) if sw else (5, 6))
+            enc = tuple(sorted(tuple(sorted(perm[v] for v in h)) for h in pattern))
+            if best is None or enc < best:
+                best = enc
+    return best if best is not None else ()
+
+
+class TestPatternsR3(unittest.TestCase):
+    """Patterns with regular triples (R3) as well as R4 and R5 (research note section 6.2)."""
+
+    def test_canonical_matches_independent_implementation(self):
+        rng = random.Random(RNG_SEED + 5)
+        cands = S.pattern_candidates((3, 4, 5))
+        self.assertEqual(len(cands), 30 + 25 + 11)
+        for _ in range(150):
+            pat = rng.sample(cands, rng.randint(1, 5))
+            self.assertEqual(S.pattern_canonical(pat), old_style_canonical(pat))
+        self.assertEqual(S.pattern_canonical([]), ())
+
+    def test_r3_consistency_clauses(self):
+        self.assertTrue(S.pattern_consistent([(0, 1, 2), (0, 1, 2, 3)]))
+        self.assertFalse(S.pattern_consistent([(0, 1, 2), (0, 1, 2, 3), (0, 1, 2, 4)]))   # d- = 0
+        self.assertTrue(S.pattern_consistent([(0, 1, 2, 3), (0, 1, 2, 4)]))
+        self.assertFalse(S.pattern_consistent([(0, 1, 2, 3), (0, 1, 2, 4), (0, 1, 2, 5)]))
+        self.assertTrue(S.pattern_consistent([(0, 1, 2), (0, 1, 3)]))
+        self.assertFalse(S.pattern_consistent([(0, 1, 2), (0, 1, 3), (0, 1, 4)]))         # u + v +- 2r
+        # the regular-triple fact behind the d_- = 0 clause, on Euler's triple {1, 3, 8}
+        self.assertIn(Fr(0), d_pm(Fr(1), Fr(3), Fr(8)))
+
+    def test_r3_enumeration_complete_to_three_relations(self):
+        pats = S.enumerate_patterns(3, sizes=(3, 4, 5))
+        self.assertEqual(sorted({len(p) for p in pats}), [0, 1, 2, 3])
+        cands = S.pattern_candidates((3, 4, 5))
+        brute = {()}
+        for k in (1, 2, 3):
+            for sub in combinations(cands, k):
+                if S.pattern_consistent(sub):
+                    brute.add(S.pattern_canonical(sub))
+        self.assertEqual(set(pats), brute)
+        self.assertEqual(len(brute), 1 + 6 + 51 + 468)
+
+    def test_r3_optimal_classes(self):
+        pats = S.enumerate_patterns(4, sizes=(3, 4, 5))
+        levels = {}
+        for p in pats:
+            levels[len(p)] = levels.get(len(p), 0) + 1
+        self.assertEqual(levels, {0: 1, 1: 6, 2: 51, 3: 468, 4: 4630})
+        self.assertEqual(max(d["delta_Q"] for d in pats.values()), 2)      # the bound of section 5
+        self.assertEqual(max(d["delta_opt"] for d in pats.values()), 3)
+        known = S.known_patterns(OBJS["almost_septuple"], (3, 4, 5))
+        summ = S.summarize_patterns(pats, known)
+        self.assertEqual(len(summ["optimal"]), 33)
+        self.assertEqual(sum(1 for r in summ["optimal"] if r["r3"]), 18)
+        self.assertEqual(sum(1 for r in summ["optimal"] if r["seen"]), 4)
+        # without R3 the optimal classes are the 15 of the R4/R5 enumeration
+        base = S.summarize_patterns(S.enumerate_patterns(4), S.known_patterns(OBJS["almost_septuple"]))
+        self.assertEqual(sorted(r["pattern"] for r in base["optimal"]),
+                         sorted(r["pattern"] for r in summ["optimal"] if not r["r3"]))
+        # every optimal class: 4 relations, x and y each explained on all of Q
+        for pat, d in pats.items():
+            if (d["delta_Q"], d["delta_opt"]) == (2, 3) and d["cover_x"] == 5 and d["cover_y"] == 5:
+                self.assertEqual(len(pat), 4)
+        self.assertEqual(min(d["free"] for p, d in pats.items() if len(p) == 4), 2)   # k = 0 needs 5 relations
+
+    @unittest.skipUnless(os.environ.get("P02_SLOW"), "set P02_SLOW=1 (about 2 minutes)")
+    def test_r3_self_squaring_classes_slow(self):
+        pats = S.enumerate_patterns(5, sizes=(3, 4, 5))
+        self.assertEqual(sum(1 for p in pats if len(p) == 5), 43247)
+        ss = [(p, d) for p, d in pats.items() if d["free"] == 0]
+        self.assertEqual(len(ss), 181)
+        self.assertTrue(all(len(p) == 5 for p, _ in ss))
+        self.assertEqual(sum(1 for _, d in ss if d["r3"]), 127)
+        hub = [p for p, d in ss if any(len(h) == 3 and any(len(g) == 5 and set(h) <= set(g) for g in p) for h in p)]
+        hub_q = [p for p in hub if any(len(h) == 3 and max(h) < 5 and any(len(g) == 5 and set(h) <= set(g)
+                                                                           for g in p) for h in p)]
+        self.assertEqual((len(hub), len(hub_q)), (75, 29))
+        levels = {}
+        for p in pats:
+            levels[len(p)] = levels.get(len(p), 0) + 1
+        self.assertEqual(levels, {0: 1, 1: 6, 2: 51, 3: 468, 4: 4630, 5: 43247})
+
+
+def order_by_group_law(E, P, bound=20):
+    Q = P
+    for n in range(1, bound + 1):
+        if Q is None:
+            return n
+        Q = E.add(Q, P)
+    return None
+
+
+class TestOrder4(unittest.TestCase):
+    """Regular triples with R of order 4 (research note sections 1.2, 1.3 and 6.3)."""
+
+    def test_family_members(self):
+        fam = S.order4_family(8)
+        self.assertEqual([rec["n"] for rec in fam], [2, 3, 4, 5, 6, 7, 8])
+        for rec in fam:
+            T = rec["triple"]
+            a, b, c = T
+            self.assertTrue(dioph(T) and 0 not in T and len(set(T)) == 3)
+            self.assertFalse(any(u * v == -1 for u, v in combinations(T, 2)))
+            r = sqrt_or_none(a * b + 1)
+            self.assertTrue(c in (a + b + 2 * r, a + b - 2 * r) or a in (b + c + 2 * sqrt_or_none(b * c + 1),
+                                                                        b + c - 2 * sqrt_or_none(b * c + 1)))
+            E = R.InducedCurve(*T)
+            Rp = (1 / (a * b * c), sqrt_or_none(a * b + 1) * sqrt_or_none(a * c + 1) * sqrt_or_none(b * c + 1)
+                  / (a * b * c))
+            self.assertEqual(order_by_group_law(E, Rp), 4)
+            self.assertEqual(order_by_group_law(E, E.S), 8)
+            twoR = E.add(Rp, Rp)
+            self.assertEqual(twoR[1], 0)                                   # 2R is 2-torsion
+            self.assertIn(twoR[0], (-1 / a, -1 / b, -1 / c))
+            self.assertIn(Rp, (E.mul(2, E.S), E.mul(-2, E.S)))             # R = +-2S (regular triple)
+        got = [frozenset(rec["triple"]) for rec in fam[:4]]
+        self.assertEqual(got, [frozenset(Fr(v) for v in T) for T in S.ORDER4_TRIPLES])
+        # the first member is the Z/2 x Z/8 triple of tests/p02/test_known.py (T_Z2Z8 there)
+        self.assertEqual(got[0], frozenset(Fr(v) for v in ("-85/84", "49/60", "-36/35")))
+
+    def test_quadratic_in_a_independently(self):
+        """a w_c = 2r(r^2-1)a^2 + (4r^4-6r^2+1)a + 2r(r^2-1)^2 at random rationals; its
+        discriminant is -4r^4+4r^2+1; and the C8 points from nG satisfy s^2 = -4r^4+4r^2+1."""
+        rng = random.Random(RNG_SEED + 6)
+        for _ in range(40):
+            a = Fr(rng.randint(-30, 30) or 1, rng.randint(1, 20))
+            r = Fr(rng.randint(-30, 30), rng.randint(1, 20))
+            b = (r * r - 1) / a
+            c = a + b + 2 * r
+            w_c = c * c * a * b - c * a * b * b - c * a * a * b - 2 * a * b - 1
+            quad = 2 * r * (r * r - 1) * a * a + (4 * r ** 4 - 6 * r * r + 1) * a + 2 * r * (r * r - 1) ** 2
+            self.assertEqual(a * w_c, quad)
+            A2, A1, A0 = 2 * r * (r * r - 1), 4 * r ** 4 - 6 * r * r + 1, 2 * r * (r * r - 1) ** 2
+            self.assertEqual(A1 * A1 - 4 * A2 * A0, -4 * r ** 4 + 4 * r * r + 1)
+        for rec in S.order4_family(6):
+            X, Y = rec["X"], rec["Y"]
+            self.assertEqual(Y * Y, X ** 3 + X ** 2 + X + 1)
+            r = Y / (1 + X * X)
+            self.assertTrue(is_sq(-4 * r ** 4 + 4 * r * r + 1))
+
+    def test_triple_from_points_roundtrip(self):
+        rng = random.Random(RNG_SEED + 7)
+        done = 0
+        while done < 20:
+            a = Fr(rng.randint(-20, 20) or 1, rng.randint(1, 9))
+            r = Fr(rng.randint(-30, 30), rng.randint(1, 9))
+            b = (r * r - 1) / a
+            m = Fr(rng.randint(-9, 9), rng.randint(1, 9))
+            den = b * m * m - a
+            if b == 0 or den == 0:
+                continue
+            k = (2 * a - 2 * b * m) / den
+            c = ((1 + m * k) ** 2 - 1) / a
+            T = (a, b, c)
+            if 0 in T or len(set(T)) < 3 or not dioph(T) or any(u * w == -1 for u, w in combinations(T, 2)):
+                continue
+            # an isomorphic model X' = mu^2 X + v of Y^2 = (X + bc)(X + ac)(X + ab)
+            v = Fr(rng.randint(-9, 9), rng.randint(1, 9))
+            mu = Fr(rng.randint(1, 9), rng.randint(1, 9))
+            e = [-b * c * mu * mu + v, -a * c * mu * mu + v, -a * b * mu * mu + v]
+            Sp = (v, a * b * c * mu ** 3)
+            Rx = a * b * c * (1 / (a * b * c)) * mu * mu + v            # X(R) = abc * x(R) = 1 before scaling
+            got = S.triple_from_points(e, Sp, (Rx, None))
+            self.assertIn(frozenset(got), (frozenset(T), frozenset(-u for u in T)))
+            self.assertTrue(dioph(got))
+            done += 1
+        with self.assertRaises(ValueError):                              # X(R) - X(S) not a square
+            S.triple_from_points([Fr(-3), Fr(-8), Fr(-24)], (Fr(0), Fr(24)), (Fr(2), None))
+
+    def test_order4_other_torsion_candidates_fail(self):
+        """On the curves n = 2..5 of C8 the order-4 points S' = +-R + T (T 2-torsion, T != 2R)
+        have X(R) - X(S') = 2 r^2 (r the C8 parameter; X = abc x), never a square: they give no triple."""
+        for rec in S.order4_family(5):
+            T = rec["triple"]
+            a, b, c = T
+            r = rec["Y"] / (1 + rec["X"] ** 2)
+            E = R.InducedCurve(*T)
+            Rp = S.r_point(*T)
+            twoR = E.add(Rp, Rp)
+            for t2 in [(-1 / v, Fr(0)) for v in T]:
+                if t2 == twoR:
+                    continue
+                for Sp in (E.add(Rp, t2), E.add(E.neg(Rp), t2)):
+                    self.assertEqual(order_by_group_law(E, Sp), 4)
+                    diff = a * b * c * (Rp[0] - Sp[0])
+                    self.assertEqual(diff, 2 * r * r)
+                    self.assertFalse(is_sq(diff))
+
+    def test_r_orbits(self):
+        # DKMS: on T(t) the R-orbit of P_d is the 3-cycle {d, e+, e-}
+        for c in OBJS["sextuple"]:
+            if not c.name.startswith("T(") or len(S.fmt(c.elements[3])) > 30:
+                continue
+            T = c.elements[:3]
+            P = R.InducedCurve(*T).point(c.elements[3])
+            orb = S.r_orbit(T, P)
+            self.assertEqual(len(orb), 3, c.name)
+            self.assertEqual(set(orb), set(c.elements[3:]), c.name)
+        # order 4: on the rank-0 member (R = 2S or -2S) the orbit of S is S, 3S, 5S, 7S or
+        # S, -S, -3S, -5S: the x-values are 0, 0, d, d in cyclic order, with d = x(3S) = 20/21
+        for T in (tuple(Fr(v) for v in S.ORDER4_TRIPLES[0]), tuple(-Fr(v) for v in S.ORDER4_TRIPLES[0])):
+            E = R.InducedCurve(*T)
+            orb = S.r_orbit(T, E.S)
+            self.assertEqual(len(orb), 4)
+            self.assertEqual(orb.count(0), 2)
+            (dv,) = set(orb) - {0}
+            self.assertIn(dv, d_pm(*T))
+            self.assertEqual(abs(dv), Fr(20, 21))
+            self.assertTrue(any(orb[i] == orb[(i + 1) % 4] == 0 for i in range(4)))
+        # the diagonal of a 4-cycle: translation by the 2-torsion point (-1/a, 0) sends x to
+        # -1/a + (a-b)(a-c)/(abc(ax+1)), so x x' + 1 = (bc + (abc+a-b-c)x - bc x^2)/(bc(ax+1))
+        for T in [tuple(Fr(v) for v in S.ORDER4_TRIPLES[0]), (Fr(1), Fr(3), Fr(8)),
+                  tuple(BY_NAME["seed 1"].elements[:3])]:
+            a, b, cc = T
+            E = R.InducedCurve(*T)
+            P = E.add(E.S, S.r_point(*T))
+            for Q in (P, E.add(P, P), E.add(P, E.S)):
+                if Q is None or Q[1] == 0:
+                    continue
+                Q2 = E.add(Q, (-1 / a, Fr(0)))
+                x0 = Q[0]
+                self.assertEqual(Q2[0], -1 / a + (a - b) * (a - cc) / (a * b * cc * (a * x0 + 1)))
+                self.assertEqual(x0 * Q2[0] + 1, (b * cc + (a * b * cc + a - b - cc) * x0 - b * cc * x0 * x0)
+                                 / (b * cc * (a * x0 + 1)))
+        # on a regular order-4 triple 2R is one of the 2-torsion points, so the diagonal
+        # d_0 d_2 + 1 of a 4-cycle is this quantity for v = the element with 2R = (-1/v, 0)
+        T = tuple(Fr(v) for v in S.ORDER4_TRIPLES[0])
+        E = R.InducedCurve(*T)
+        twoR = E.add(S.r_point(*T), S.r_point(*T))
+        self.assertEqual(twoR[1], 0)
+        self.assertIn(twoR[0], [-1 / v for v in T])
+        # a hub of infinite-order R: no finite orbit
+        c = BY_NAME["seed 1"]
+        T = c.elements[:3]
+        self.assertIsNone(S.r_orbit(T, R.InducedCurve(*T).point(c.elements[3])))
+
+
+class TestNonRegularSquareQuadruples(unittest.TestCase):
+    def test_only_double_extensions(self):
+        """A non-regular sub-quadruple with e+ e- + 1 a square occurs only where both e+- are
+        elements and compatible (DKMS-type double extensions), and in no almost-septuple.
+        (Gibbs-6's base quadruple has both e+- = e4, e5 as elements, but e4 e5 + 1 is not a square.)"""
+        for c in ALL:
+            regq = set(c.regular_quadruples)
+            nonreg = sorted(Q for Q in c.dkms_quadruples if Q not in regq)
+            compatible_doubles = sorted(Q for Q, p, m in c.double_extensions
+                                        if Q not in regq and (min(p, m), max(p, m)) not in set(c.missing))
+            self.assertEqual(nonreg, compatible_doubles, c.name)
+            for Q in c.dkms_quadruples:                          # independent: G = p^2 + sum a^2 - ...
+                v = [c.elements[i] for i in Q]
+                p = v[0] * v[1] * v[2] * v[3]
+                G = p * p + sum(u * u for u in v) - 2 * sum(u * w for u, w in combinations(v, 2)) - 6 * p - 3
+                self.assertTrue(is_sq(G))
+            if c.kind == "almost_septuple":
+                self.assertEqual(nonreg, [], c.name)
+            for Q in regq:                                       # regular: G = (p - 1)^2
+                v = [c.elements[i] for i in Q]
+                p = v[0] * v[1] * v[2] * v[3]
+                self.assertEqual(R.sextuple_discriminant(*v), (p - 1) ** 2)
+
+
+class TestCurveSummary(unittest.TestCase):
+    def test_min_rank_logic_on_synthetic_data(self):
+        c = BY_NAME["Gibbs 1999"]
+        reqs = S.object_curve_requests(c)
+        self.assertEqual(len(reqs), 20)
+        self.assertTrue(all(len(zs) == 3 for _, zs in reqs))
+        key = lambda T: ",".join(S.fmt(c.elements[i]) for i in T)  # noqa: E731
+        data = {key(T): {"rank": [4, 4], "heights": {}} for T, _ in reqs}
+        data[key(reqs[0][0])] = {"rank": [2, 2], "heights": {}}
+        data[key(reqs[1][0])] = {"infinite_order_point": True, "heights": {}, "error": "timeout"}   # >= 1
+        summ = S.object_curve_summary(c, data)
+        self.assertEqual((summ["min_rank"], summ["min_rank_determined"]), (2, False))
+        data[key(reqs[1][0])] = {"rank": [2, 5], "heights": {}}                                  # >= 2
+        summ = S.object_curve_summary(c, data)
+        self.assertEqual((summ["min_rank"], summ["min_rank_determined"]), (2, True))
+        self.assertEqual(summ["argmin"], [c.lab(reqs[0][0])])
+        self.assertEqual(summ["rank_histogram"], {"2": 1, "4": 18, "[2,5]": 1})
+        a = BY_NAME["seed 1"]
+        reqs = S.object_curve_requests(a)
+        self.assertEqual(len(reqs), 30)                              # triples not containing both x and y
+        self.assertTrue(all(set(zs) <= {5, 6} for _, zs in reqs))
+        self.assertEqual(len(S.object_curve_requests(BY_NAME["DKP-5"])), 4)
+
+
+class TestResearchNote(unittest.TestCase):
+    def test_appendix_is_the_generated_census(self):
+        text = (REPO / "research" / "P02_STRUCTURE.md").read_text()
+        i, j = text.find(S.MARKDOWN_BEGIN), text.find(S.MARKDOWN_END)
+        self.assertTrue(i >= 0 and j > i, "generated block missing")
+        self.assertEqual(text[i:j + len(S.MARKDOWN_END)] + "\n", S.markdown_appendix())
+
+
 def _have(module):
     import importlib.util as u
     return u.find_spec(module) is not None
@@ -616,7 +1010,7 @@ class TestSymbolic(unittest.TestCase):
     def test_symbolic_identities(self):
         res = S.symbolic_checks()
         self.assertTrue(all(res.values()), [k for k, v in res.items() if not v])
-        self.assertEqual(len(res), 13)
+        self.assertEqual(len(res), 16)
 
 
 @unittest.skipUnless(_have("cypari2"), "cypari2 missing")
@@ -651,6 +1045,65 @@ class TestPari(unittest.TestCase):
         self.assertTrue(all(h[3] for h in res["order3"]))            # every order-3 hit is regular
         fams = {frozenset(K.family_triple(t)) for t in (Fr(3, 2), Fr(4, 3))}
         self.assertTrue(fams <= {frozenset(h[:3]) for h in res["order3"]})
+        # the grid misses the order-4 family only because of its range: given the pair
+        # (a, r) = (49/60, 2/5) of the first member, the same search finds it
+        res4 = S.order_r_search(0, extra_pairs=[(Fr(49, 60), Fr(2, 5))])
+        self.assertEqual([frozenset(h[:3]) for h in res4["order4"]],
+                         [frozenset(Fr(v) for v in ("49/60", "-36/35", "-85/84"))])
+        self.assertTrue(res4["order4"][0][3])                        # regular
+
+    def test_curve_worker_modes_agree_with_triplemw(self):
+        from src.p02.mw import TripleMW, new_pari
+        pari = new_pari()
+        c = BY_NAME["seed 1"]
+        cases = [((Fr(1), Fr(3), Fr(8)), [Fr(120)], 1),
+                 ((c.elements[0], c.elements[4], c.elements[5]), [c.elements[1], c.elements[2]], 3)]
+        for T, pts, rank in cases:
+            light = S._curve_worker(*(S.fmt(v) for v in T), [S.fmt(v) for v in pts], 100, "light")
+            only = S._curve_worker(*(S.fmt(v) for v in T), [S.fmt(v) for v in pts], 100, "points")
+            mw = TripleMW(*T, pari=pari, saturation_bound=100)
+            self.assertEqual(light["rank"], [rank, rank])
+            self.assertEqual((mw.rank_lower, mw.rank_upper), (rank, rank))
+            self.assertNotIn("rank", only)
+            self.assertTrue(light["infinite_order_point"] and only["infinite_order_point"])
+            for v in pts:
+                h = mw.height(mw.point_from_x(v))
+                self.assertAlmostEqual(light["heights"][S.fmt(v)], h, places=9)
+                self.assertAlmostEqual(only["heights"][S.fmt(v)], h, places=9)
+
+    def test_min_rank_spot_checks(self):
+        """Ranks quoted in sections 2.1 and 3.3 of the research note (ellrank, one call each)."""
+        from src.p02.mw import new_pari, triple_model
+        pari = new_pari()
+        cases = [("seed 1", "a1 a5 x", 3), ("seed 1", "a2 a5 x", 3), ("seed 2", "a2 a3 x", 3),
+                 ("seed 3", "a1 a5 x", 4), ("DKP a", "b1 e3 x", 3), ("DKP b", "b1 b4 y", 3),
+                 ("Gibbs 1999", "a1 a2 a4", 3), ("Gibbs 1999", "a3 a5 a6", 3),
+                 ("Gibbs-6", "b1 b2 b3", 5), ("Gibbs-6", "b2 b3 b4", 7), ("DKP-5", "b1 b2 b3", 4),
+                 ("T(3/2), d=1680/3481", "t1 t2 t3", 1)]
+        for name, labs, rank in cases:
+            c = BY_NAME[name]
+            val = dict(zip(c.labels, c.elements))
+            E = pari.ellinit(triple_model(*(val[v] for v in labs.split()))[0])
+            pari.setrand(1)
+            rk = pari.ellrank(E, 1)
+            self.assertEqual((int(rk[0]), int(rk[1])), (rank, rank), (name, labs))
+
+    def test_order4_family_ranks(self):
+        """C8 has rank 1 (so the regular order-4 family is infinite); E_T for n = 2..5."""
+        from src.p02.mw import TripleMW, new_pari
+        pari = new_pari()
+        EC = pari.ellinit(S.ORDER4_FAMILY_AINVS)
+        rk = pari.ellrank(EC)
+        self.assertEqual((int(rk[0]), int(rk[1])), (1, 1))
+        self.assertEqual([int(v) for v in pari.elltors(EC)[1]], [2])
+        self.assertEqual(int(pari.ellglobalred(EC)[0]), 128)
+        self.assertTrue(pari.ellisoncurve(EC, pari([0, 1])))
+        self.assertEqual(int(pari.ellorder(EC, pari([0, 1]))), 0)        # (0, 1) has infinite order
+        want = [(0, 0), (0, 2), (1, 1), (1, 1)]
+        for T, (lo, hi) in zip(S.ORDER4_TRIPLES, want):
+            mw = TripleMW(*(Fr(v) for v in T), pari=pari, saturation_bound=100, isogeny_search=False)
+            self.assertEqual((mw.rank_lower, mw.rank_upper), (lo, hi), T)
+            self.assertEqual(mw.torsion_structure, [8, 2], T)
 
 
 def _compile_c_verifier(tmpdir):
@@ -694,8 +1147,8 @@ class TestVerifiers(unittest.TestCase):
 
     def test_every_certificate(self):
         certs = S.certificates()
-        self.assertEqual(len(certs), 21 + 5 + 6 + 5)
-        for size in (5, 6, 7):
+        self.assertEqual(len(certs), 21 + 5 + 6 + 5 + 7)
+        for size in (3, 5, 6, 7):
             group = [c for c in certs if c["size"] == size]
             for name in self.commands:
                 strict = ("--strict",) if size != 7 else ()
