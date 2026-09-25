@@ -4,3 +4,14 @@ hub ['-51200/693', '-551/3080', '-9163/92160']: rank 5 [5,5] certified=True tors
   200000 points (visited 215906, radius 955.0100104982956, complete True) in 17.8s
   sieve: 19999900000 pairs -> 182151 survivors -> 182145 edges (6.98s sieve, 0.90s exact)
   objects: 2 K3, 1 K4-e, 0 K4, 0 multi; 28.8s total
+hub             ['-51200/693', '-551/3080', '-9163/92160']  (id 5fca07137c383526)
+rank            5 [5,5] certified=True torsion [2, 2] translates 1 regulator 134.384 saturation < 1000
+points          200000 kept (215906 visited) region radius 955.0100104982956 complete=True certified=True
+sieve           19999900000 pairs -> 182151 survivors -> 182145 edges (182140 R-edges, 5 other, 0 zero-square)
+checks          R-pairs 182140/182140 confirmed (R in <G, E_tors>); random sample 20000 pairs (0 true)
+objects         {'K3': 2, 'K4_minus_edge': 1, 'K4': 0, 'quintuple_multi': 0}
+  almost_septuple  Q=['-51200/693', '-551/3080', '-9163/92160', '-11825/2016', '-497/990'] x=-17577/1760 y=-10989/280  [verifiers ok=True] known: derived from sextuples [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {17577/1760, 551/3080}] and [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {551/3080, 10989/280}]
+  sextuple         ['-51200/693', '-551/3080', '-9163/92160', '-17577/1760', '-11825/2016', '-497/990']  [verifiers ok=True] known: Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {17577/1760, 551/3080}
+  sextuple         ['-51200/693', '-551/3080', '-9163/92160', '-11825/2016', '-10989/280', '-497/990']  [verifiers ok=True] known: Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {551/3080, 10989/280}
+coverage        Every x != 0, x not in T, with T u {x} Diophantine (0 accepted as a square), whose point on E_{-51200/693,-551/3080,-9163/92160} has canonical height hhat <= 955.010010, is among the 200000 hub points. Hence every sextuple T u {u,v,w}, almost-septuple (T u {u,v}; x, y) and septuple T u {u1,..,u4} whose non-hub elements all have hhat <= 955.010010 on E_{-51200/693,-551/3080,-9163/92160} is listed (as a K3, a K4 minus an edge, a K4), under assumptions (A1)-(A4).
+timing          {'mw_seconds': 0.348, 'enumeration_seconds': 17.771, 'points_per_second': 12448.052, 'residue_seconds': 1.071, 'sieve_seconds': 6.979, 'confirm_seconds': 0.897, 'checks_seconds': 1.193, 'graph_seconds': 0.434, 'verify_seconds': 0.082, 'total_seconds': 28.78}
