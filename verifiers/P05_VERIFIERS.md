@@ -5,14 +5,34 @@ classes with distinct moduli, where every class hits at least two elements of
 `[1, n]` and every modulus is at least 3. See
 `prompts/P05_EXACT_CONGRUENCE_COVER_MIN_MODULUS.md`.
 
-This directory has two P05 verifiers, written independently of each other and
-of every solver. A claimed P05 certificate should be accepted by **both**
-before anyone relies on it.
+This directory has three P05 verifiers. The first two below were written
+independently of each other and of every solver, and this file documents them.
+The third, `p05_verify_rs/`, was written later by a different author (reviewer
+R3) and is documented in `p05_verify_rs/README.md`. A claimed P05 certificate
+should be accepted by **all three** before anyone relies on it.
 
 | file | language | algorithm |
 |---|---|---|
 | `p05_verify.py` | Python 3, stdlib only | default: definition-only, tests `(x - a) % m == 0` for every `x` in `1..n` and every class, O(n·r). `--fast`: for each class, steps through its points `t, t+m, ... <= n` in a saturating byte array and counts the points stepped, O(n + r). |
 | `p05_verify.c` | C (C99 plus `getline` and `__builtin_popcountll`), no dependencies | its own strict JSON parser; integers kept as digit strings; residues of any size reduced exactly mod `m`; moduli sorted to find duplicates; each class walked over two bitsets ("hit once" and "hit twice"); hit count cross-checked against `(n-t)/m + 1`; `--stream` for many certificates in one process |
+| `p05_verify_rs/` | Rust, no external crates | third author (R3), who did not read the other verifiers, `src/p05` or `tests/p05`; own strict JSON parser and SHA-256; coverage decided by up to three algorithms (byte array, pairwise CRT, literal) that must agree; optional `--family-check`, `--path-check`, `--require-normalized` |
+
+**Same-LLM caveat.** All three verifiers, and every other checker of the P05
+certificates, were written by instances of the same LLM. What is independent is
+the code, the language and the algorithms, not the underlying model.
+
+**The verifiers as checkers of hypothesis (H).** (H) is the set of 351
+certificate files that `research/P05_PROOF.md` depends on (N3 41–81, M3
+109–326, P 17–108; manifest SHA-256
+`f0768e6c739066810df7dfeeb2f1e5414a2fc51288d3840a66ba86ebccee6f8b`).
+All three verifiers accept all 351 files: C and Python in the proof writer's
+re-check (`research/P05_PROOF.md` §11.2) and in `results/P05/verification/`;
+Rust with `--path-check --family-check --require-normalized` in reviewer R3's
+run; and all three again in a clean clone in audit A3
+(`results/P05/reproduction/`), which also regenerated all 351 certificates
+from scratch. Only the Rust verifier checks the family predicates (3 ∤ m for N3,
+3 | m for M3) itself; the C and Python verifiers check a minimum modulus, and
+the family predicates were checked by separate code (§11.2 of the proof).
 
 ## Independence
 
@@ -240,6 +260,12 @@ temporary directory. It then checks the following.
 Label: `VERIFIED_FINITE_RESULT` for `n <= 24` only. Two independent complete
 enumerations agree: the brute force (whose completeness argument is in the
 `enumerate_covers` docstring) and CP-SAT solution enumeration with 1 worker.
+The zeros for `n` in `3..10` and `12..16` (in both rows) were reproduced on
+2026-09-24 by two further methods, reviewer R2's C enumerator (`enum_x.c`) and
+a CaDiCaL 1.5.3 model count (`sat_count.py`), and recorded in
+`results/P05/ledger.jsonl` (one appended line for each of `n = 12..16`, family
+P). The CP-SAT INFEASIBLE lines for those `n` are therefore no longer
+single-solver results.
 The M = 2 row also matches the independently produced P04 table in
 `verifiers/README.md`. For P05 the table says: covers with every modulus
 `>= 3` exist for `n = 11` and for every `n` in `17..24`, and none exist for

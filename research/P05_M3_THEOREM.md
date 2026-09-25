@@ -6,9 +6,10 @@
 |---|---|
 | Theorem M3 (§5) and its lemmas (§2–§4) | `PROOF_DRAFT`. Conditional only on the finite hypothesis (H) of §4. No independent human expert review yet. |
 | The 269 certificate files of (H) | `VERIFIED_FINITE_RESULT`. This audit checked them with three programs, using six coverage-checking algorithms in total, and earlier reviewers checked them independently. The SHA-256 of every file is in Appendix A. |
-| Non-existence for n ≤ 97 and n = 108 (§6) | `TWO_SOLVER_FINITE_RESULT` (OR-Tools CP-SAT and CaDiCaL). This audit reproduced it with its own encoding and with Kissat, and for n ≤ 97 also by a third method that uses no SAT solver. No UNSAT proof certificate (DRAT/LRAT) exists, so this is **not** a certified proof. |
+| Non-existence for n ≤ 97 and n = 108 (§6) | `TWO_SOLVER_FINITE_RESULT` (OR-Tools CP-SAT and CaDiCaL). This audit reproduced it with its own encoding and with Kissat, and for n ≤ 97 also by a third method that uses no SAT solver. No UNSAT proof certificate (DRAT/LRAT) exists in the repository, so this is **not** a certified proof. (An unmerged re-run of this audit reports DRAT proofs checked by drat-trim for n = 3..97 and 108; they are not in the repository and have not been reviewed. See `research/P05_PROOF.md` §10.2.) |
 | Characterisation (§6.4) | **candidate characterisation**: conditional on (H) and on the finite non-existence result. |
-| Novelty (§8) | `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`. The search was snippet-only; see §8.3 for the open items. |
+| Novelty (§8) | `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`. The search was snippet-only; see §8.3 for the open items, and the addendum there: a third-party note reports (secondhand) that Myerson–Poon–Simpson 2009 record the case k = 3 of a "moduli all divisible by k" question, which would make the existence of *some* such IRDCS prior art. |
+| Publication status | `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM` (the same as for the P05 Main Theorem of `research/P05_PROOF.md`; see also the package `results/P05/2026-09-24_candidate/`) |
 
 Nothing in this document is `SOLVED`, and nothing is claimed to be novel unconditionally. We call the main statement a
 **candidate theorem**.
@@ -302,7 +303,9 @@ repository HEAD at the time of this audit is `cbe07b6`. Every file hash also equ
 * *Step, a ≥ 82.* Put b = ⌊a/2⌋. Then b ≥ 41 because a ≥ 82, and b ≤ a/2 < a. Also ⌈a/2⌉ ≥ b ≥ 2. By the induction
   hypothesis there is C ∈ N3(b), and Lemma 4 gives 𝔇(C) ∈ N3(a). ∎
 
-The base range is exact for this step: ⌊a/2⌋ ≥ 41 holds if and only if a ≥ 82, and ⌊81/2⌋ = 40.
+The base range is exact for this step: ⌊a/2⌋ ≥ 41 holds if and only if a ≥ 82, and ⌊81/2⌋ = 40. (This is exact for
+Lemma 4, which recurses on lane 2. With the other lane, N3(81) = {(2, 2)} ∪ λ_1(N3(41)) for q = 2, since the lanes of 81
+have lengths 41 and 40; so N3 bases on [41, 80] would also suffice. Audit A2, finding A2-1.)
 
 **Theorem M (all moduli divisible by 3, n ≥ 109).** Assume (H-N) and (H-M). Then M3(n) ≠ ∅ for every n ≥ 109.
 
@@ -316,8 +319,12 @@ The base range is exact for this step: ⌊a/2⌋ ≥ 41 holds if and only if a �
 
   Lemma 5 gives 𝔖(C_M, C_N) ∈ M3(n). ∎
 
-The base range is exact for this step: ⌊n/3⌋ ≥ 109 holds if and only if n ≥ 327, and n = 326 has lanes (109, 109, 108).
-So the base range is [K, 3K − 1] with K = 109.
+The step is stated for n ≥ 327 because ⌊n/3⌋ ≥ 109 holds if and only if n ≥ 327; then every lane has length ≥ 109.
+Lemma 5 itself needs less: ℓ_1 = ⌈n/3⌉ ≥ 109 (and ℓ_1 < n), ℓ_2 ≥ 41 and ℓ_3 ≥ 2. These hold for every n ≥ 325; the
+lanes are (109, 108, 108) at n = 325 and (109, 109, 108) at n = 326. So the base range [109, 326] = [K, 3K − 1] with
+K = 109 is **sufficient but not minimal**: [109, 324] = [K, 3K − 3] would do, and M3/325 and M3/326 are redundant.
+(Correction from audit A2, finding A2-2, which built M3(325) and M3(326) this way and checked them. An earlier version
+of this sentence called the range exact.)
 
 **Candidate Theorem M3 (restated).** Assume (H). Then M3(n) ≠ ∅ for n ∈ [98, 107] (by (H-M') directly) and for every
 n ≥ 109 (by Theorem M).
@@ -502,10 +509,13 @@ Status: the "⇐" direction is a `PROOF_DRAFT` conditional on the `VERIFIED_FINI
 
 **Minimality of the base ranges, given (F).**
 
-* An induction of the form of Theorem M, with base [K, 3K − 1], needs M3(n) ≠ ∅ for all n in [K, 3K − 1]. Under (F),
-  every K ≤ 108 fails:
+* In an induction of the form of Theorem M whose least length is K, every n ∈ [K, 3K − 3] must be a base, because
+  all three lanes of such an n are shorter than K; K itself always must be one. So the induction needs M3(n) ≠ ∅ for
+  all n in [K, 3K − 3]. Under (F), every K ≤ 108 fails:
   * for K ≤ 97, the length K itself is excluded;
-  * for 98 ≤ K ≤ 108, the length 108 lies in [K, 3K − 1].
+  * for 98 ≤ K ≤ 108, the length 108 lies in [K, 3K − 3].
+
+  (Audit A2, finding A2-4. An earlier version used the range [K, 3K − 1]; the conclusion is the same.)
 
   So **K = 109 is forced**.
 * For Theorem N, reviewer R2's CaDiCaL runs and the CP-SAT ledger both report N3(a) = ∅ for 11 ≤ a ≤ 33, a = 35 and a = 40
@@ -584,8 +594,9 @@ same base ranges. It differs in four places:
 
 No mathematical discrepancy with `P05_PROOF.md` was found.
 
-One point is out of date there. P05_PROOF §10.2 still calls the M3/N3 non-existence reports "single-solver … not
-independently reproduced". R2's CaDiCaL runs and this audit have since reproduced them.
+One point was out of date there. P05_PROOF §10.2 called the M3/N3 non-existence reports "single-solver … not
+independently reproduced". R2's CaDiCaL runs and this audit have since reproduced them. (Fixed in the 2026-09-24
+revision of `P05_PROOF.md`, which now labels them `TWO_SOLVER_FINITE_RESULT`.)
 
 ---
 
@@ -656,6 +667,20 @@ dossier rather than from search, the single divisible-by-4 certificate (n = 344)
    routine. Novelty of the *statement* and non-triviality of the *method* are separate questions, and neither has had
    expert review.
 
+**Addendum (2026-09-24, after this audit).** An unmerged re-run of this audit (scratch `a4/run3/`, not committed and not
+reviewed) read the divisible-by-4 repository `github.com/Aperturesurvivor/irdcs-divisible-by-4` in full. The fixer
+re-read its README, `PROVENANCE.md` and the note generator `build_note.py` on 2026-09-24. The note, generated with
+OpenAI Codex, says: *"Myerson, Poon, and Simpson asked whether, for every positive integer k, an IRDCS exists whose
+moduli are all divisible by k. Their paper records the cases k = 2 and k = 3."* `PROVENANCE.md` says: *"The 2009 paper
+records constructions for divisibility parameters 2 and 3 and asks about general parameters."* If this is accurate, the
+existence of **some** IRDCS with every modulus divisible by 3 is prior art, and §7.1 and §8.2 above, which say that no
+source seen states such an IRDCS for any n, are superseded on that point. The claim is secondhand. MPS 2009 could not be
+fetched in either A4 session, and the 2026-09-23 prior-art audit, which read an accessible copy, does not mention a
+divisibility question. No source seen states the all-n form (98 ≤ n ≤ 107 and n ≥ 109), the thresholds 98 and 108, or
+the characterisation. The unmerged re-run proposed the label `NOVELTY_UNRESOLVED_PARTIAL_PRIOR_ART` for this statement;
+this file keeps the label of the header table, with this caveat, until MPS 2009 has been read and it is known exactly
+what it records for k = 3 (which lengths, and whether all large n).
+
 ---
 
 ## 9. Reproduction
@@ -690,7 +715,8 @@ used a target directory in the scratch area, not `verifiers/p05_verify_rs/target
 * (F), non-existence for n ≤ 97 and n = 108: `TWO_SOLVER_FINITE_RESULT`, reproduced as described. For n ≤ 97 there is also
   a third method that uses no SAT solver. No certified UNSAT proofs.
 * The characterisation "M3(n) ≠ ∅ ⟺ n ∈ [98, 107] or n ≥ 109": **candidate characterisation**, conditional on (H) and (F).
-* Novelty: `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`. **Never `SOLVED`.**
+* Novelty: `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`, with the secondhand prior-art caveat of the §8.3
+  addendum (existence of *some* IRDCS with all moduli divisible by 3 may be recorded in MPS 2009). **Never `SOLVED`.**
 
 ---
 

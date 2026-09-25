@@ -1,12 +1,68 @@
-# P05 status (claimed)
+# P05 status
 
-**Claimed by:** session on branch `claude/optimistic-euler-em45dv`, 2026-09-23 ~21:45 UTC.
-**Do not duplicate:** another session (branch `claude/optimistic-babbage-asvdof`) works on P04 only; this session works on P05.
+**Owner:** the session on branch `claude/optimistic-euler-em45dv` (claimed 2026-09-23, about 21:45 UTC).
+Other sessions work on P02 and P04; do not duplicate this work.
+**Last updated:** 2026-09-24, about 23:45 UTC (fix-and-package pass after audits A1–A5).
 
-**Target (from `research/P04_SOURCE_DOSSIER.md`, Q2):** for every n >= 17, is there an exact cover of [1,n] by
-congruence classes with distinct moduli, each class hitting [1,n] at least twice, with minimum modulus >= 3?
-Openness: `OPEN_CONFIRMED_FROM_CURRENT_MATHOVERFLOW_AS_OF_2026-09-23` (dossier). This session runs offline;
-a web-enabled novelty/prior-art re-check is still REQUIRED before any public claim.
+**Target (MathOverflow Q2; `research/P04_SOURCE_DOSSIER.md`).** For every n ≥ 17, is there an IRDCS of length n whose
+minimum modulus is ≥ 3? An IRDCS of length n is a finite set of congruences x ≡ a_i (mod m_i) with pairwise distinct
+moduli m_i ≥ 2, such that every x in [1, n] satisfies exactly one congruence and every congruence is satisfied by at
+least two integers of [1, n].
 
-**Current line of attack:** a recursive lane-lifting construction that separates moduli by their 3-adic valuation.
-Every modulus in the cover is a multiple of 3. The recursion needs only finitely many computed base covers. Status: in progress.
+**Phase status: complete.** The result is a **candidate theorem**. It is **not** `SOLVED`, and no priority or
+unconditional novelty is claimed.
+
+| item | label |
+|---|---|
+| **Main Theorem:** for every n ≥ 17 there is an IRDCS of length n with minimum modulus ≥ 3 (`research/P05_PROOF.md` §8) | candidate theorem: `PROOF_DRAFT`, conditional on (H) |
+| **(H):** 351 certificate files: N3 for 41 ≤ a ≤ 81, M3 for 109 ≤ n ≤ 326, P for 17 ≤ n ≤ 108 (manifest SHA-256 `f0768e6c739066810df7dfeeb2f1e5414a2fc51288d3840a66ba86ebccee6f8b`) | `VERIFIED_FINITE_RESULT` |
+| **Stronger candidate:** an IRDCS with every modulus divisible by 3 exists for 98 ≤ n ≤ 107 and for every n ≥ 109 (`research/P05_M3_THEOREM.md`; 269 certificate files, manifest `a4a2362c1460f59481a94cc3bf7988a0545cdc4f12e080a1cdeafd1524f9b664`) | candidate theorem: `PROOF_DRAFT`, conditional on its certificates |
+| **Candidate characterisation:** for n ≥ 1, such an all-divisible-by-3 IRDCS exists exactly when n ≥ 98 and n ≠ 108 | candidate characterisation; the non-existence side (n ≤ 97 and n = 108) is a `TWO_SOLVER_FINITE_RESULT` |
+| No IRDCS of any kind for 1 ≤ n ≤ 10 and 12 ≤ n ≤ 16 (so none with minimum modulus ≥ 3) | `VERIFIED_FINITE_RESULT` (not used in the Main Theorem) |
+| No N3 cover (no modulus divisible by 3) for 11 ≤ a ≤ 33, a = 35, a = 40 | `TWO_SOLVER_FINITE_RESULT` (not used in the Main Theorem) |
+| Novelty | `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`, with a caveat: a third-party note says (secondhand) that Myerson–Poon–Simpson 2009 "records the cases k = 2 and k = 3" of the question whether an IRDCS with all moduli divisible by k exists (`P05_PROOF.md` §10.1, §12) |
+| Publication status | `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM` |
+
+**Which moduli are divisible by 3 (correcting the earlier version of this file).** The earlier text said that every
+modulus of the cover is a multiple of 3. That is true only for n ≥ 109, where the proof's cover is an M3 cover. For
+17 ≤ n ≤ 108 the proof uses direct P certificates, whose moduli are ≥ 3 but not all divisible by 3. For n ≤ 97 and for
+n = 108 no cover with all moduli divisible by 3 exists at all (two solvers, plus a method without SAT solvers for
+n ≤ 97). The repository's `src/p05/construct.py` uses the M3 certificates for 98 ≤ n ≤ 107, so its covers are
+all-divisible-by-3 exactly for n ∈ [98, 107] ∪ [109, ∞).
+
+**The method.** Lane lifting (a cover of a residue lane mod q lifts to classes of modulus qd) plus a 3-adic separation:
+N3 covers (no modulus divisible by 3; modulus 2 allowed) are closed under the doubling {(1, 2)} ∪ 2·C, and M3 covers
+(every modulus divisible by 3) are closed under {(3, 3)} ∪ lift_{3,2}(N3) ∪ lift_{3,1}(M3). Moduli from different lanes
+cannot collide because their 3-adic valuations differ. Two strong inductions from finite bases give every a ≥ 41 (N3)
+and every n ≥ 109 (M3); direct certificates cover 17 ≤ n ≤ 108. The base ranges are sufficient, not minimal: the steps
+already work from a = 81 (with the other lane) and n = 325.
+
+## Documents
+
+| file | contents |
+|---|---|
+| `results/P05/2026-09-24_candidate/` | discovery package: `README.md`, `note.md` (self-contained note), `candidate.json` |
+| `research/P05_PROOF.md` | the proof draft (revised 2026-09-24 after the audits; §13 is the audit trail) |
+| `research/P05_M3_THEOREM.md` | standalone write-up of the all-divisible-by-3 statement and its non-existence side (audit A4) |
+| `research/P05_AUDIT_LEMMAS.md`, `research/P05_AUDIT_THRESHOLDS.md`, `research/P05_AUDIT_HIDDEN_ASSUMPTIONS.md` | audits A1, A2, A5 |
+| `results/P05/reproduction/` | audit A3: clean-clone regeneration of all 351 (H) certificates, no hints |
+| `results/P05/verification/` | mass verification of `src/p05` output for every n ≤ 10^5 and at 10^6 … 10^8 |
+| `research/P05_WEB_PRIOR_ART_AUDIT_2026-09-23.md`, `research/P05_PRIOR_ART_WEBSEARCH_2026-09-24.md` | prior-art audits |
+| `src/p05/`, `results/P05/base/`, `results/P05/ledger.jsonl` | code, 622 certificate files, append-only search ledger |
+| `verifiers/p05_verify.{py,c}`, `verifiers/p05_verify_rs/`, `verifiers/P05_VERIFIERS.md` | three verifiers (the Rust one by a third author, same-LLM caveat) |
+
+## Audits (2026-09-24; all by agents, none a human expert review)
+
+A1 `MINOR_ISSUES`, A2 `MINOR_ISSUES`, A3 `NO_ERROR_FOUND`, A4 `NO_ERROR_FOUND`, A5 `MINOR_ISSUES`. None found a
+mathematical error. Their minor findings, and those of the earlier reviewers R2 and R3, were applied as sentence-level
+fixes; see `research/P05_PROOF.md` §13.
+
+## Open items
+
+1. **Prior art.** Re-read MPS 2009 for its divisibility-by-k question (what exactly it records for k = 3); read the
+   MathOverflow answer (question 462981) near Q2 and Q3; read Emanuel's 2011 thesis; run a citation search on MPS 2009
+   and Emanuel 2012; contact a subject expert before any priority claim.
+2. **Human expert review** of `research/P05_PROOF.md` (short, elementary) and of the 351-certificate hypothesis.
+3. **Non-existence side.** Review and archive the DRAT proofs (checked by drat-trim) that an unmerged re-run of audit A4
+   reports for M3(n) = ∅ at n = 3..97 and n = 108 (scratch `a4/run3/`); until then the label stays
+   `TWO_SOLVER_FINITE_RESULT`.

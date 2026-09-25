@@ -1,13 +1,23 @@
 # P05: covers of every length n ≥ 17 with minimum modulus ≥ 3
 
-**Label: `PROOF_DRAFT`**, resting on a finite set of certificates labelled `VERIFIED_FINITE_RESULT`.
-The argument has **not** had independent expert review. This session was **offline**, so the
-prior-art and openness check in §12 is still **required** before any public claim. Do not call
-the result `SOLVED` until both are done.
+| item | label |
+|---|---|
+| Main Theorem (§8), Theorems A and B | **candidate theorem**: `PROOF_DRAFT`, conditional on the finite hypothesis (H) |
+| (H): the 351 certificate files of §5 | `VERIFIED_FINITE_RESULT` |
+| Non-existence results (§10.2) | not used in the proof; P: `VERIFIED_FINITE_RESULT`; M3 and N3: `TWO_SOLVER_FINITE_RESULT` |
+| Novelty (§12) | `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW` |
+| Publication status | `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM` |
+
+The argument has **not** had independent human expert review. Five agent audits (A1–A5, §13) found no
+mathematical error; this revision (2026-09-24) applies their sentence-level fixes and changes no mathematical
+content. Do not call the result `SOLVED`, and do not claim priority or unconditional novelty.
 
 Problem source: `research/P04_SOURCE_DOSSIER.md` (question Q2) and
 `prompts/P05_EXACT_CONGRUENCE_COVER_MIN_MODULUS.md`. Code: `src/p05/`. Certificates:
-`results/P05/base/{P,N3,M3}/`. Independent verifiers: `verifiers/p05_verify.{py,c}`.
+`results/P05/base/{P,N3,M3}/`. Verifiers: `verifiers/p05_verify.{py,c}` and the Rust verifier
+`verifiers/p05_verify_rs` (a third author, with a same-LLM caveat; §11.2). Discovery package:
+`results/P05/2026-09-24_candidate/`. Standalone write-up of the stronger all-moduli-divisible-by-3
+statement: `research/P05_M3_THEOREM.md`.
 
 ---
 
@@ -16,9 +26,16 @@ Problem source: `research/P04_SOURCE_DOSSIER.md` (question Q2) and
 **Main Theorem.** For every integer n ≥ 17 there is a cover of length n (definition in §1) whose
 moduli are all ≥ 3. For every n ≥ 109 there is even such a cover whose moduli are all divisible by 3.
 
+**Stronger candidate (§10.1, `research/P05_M3_THEOREM.md`).** A cover whose moduli are all divisible
+by 3 exists for 98 ≤ n ≤ 107 and for every n ≥ 109. Together with the non-existence results of §10.2
+(a `TWO_SOLVER_FINITE_RESULT`) this gives the candidate characterisation: for n ≥ 1, such a cover exists
+exactly when n ≥ 98 and n ≠ 108.
+
 The theorem is conditional on hypothesis **(H)** of §5. (H) says that 351 explicit finite
-certificates are valid covers. Each certificate can be checked mechanically, and all of them have
-been checked by several independent programs (§11). The logic of the proof is:
+certificates are valid covers: N3 for 41 ≤ a ≤ 81, M3 for 109 ≤ n ≤ 326 and P for 17 ≤ n ≤ 108.
+Each certificate can be checked mechanically, and all of them have been checked by several
+independent programs and regenerated from scratch (§11). These base ranges are sufficient, not
+minimal (§6, §7, §10.3). The logic of the proof is:
 
 1. **Lane lemma (§2).** Take the residue class ("lane") Λ_r of [1, n] mod q. A cover of
    [1, |Λ_r|] can be copied onto Λ_r by x = r + q(t − 1). Each copied class is a *full*
@@ -42,7 +59,9 @@ No non-existence (INFEASIBLE) result is used anywhere in the proof.
 
 ## 1. Definitions and conventions
 
-Throughout, [n] = {1, 2, …, n}. All lower-case letters denote integers.
+Throughout, [n] = {1, 2, …, n}. All lower-case letters denote integers. Lengths of covers are
+positive: n ≥ 1. (For n ≤ 0, [n] = ∅ and the empty set of classes would satisfy (C1)–(C3) below
+vacuously; audit A5, finding H1.)
 
 **Classes.** A *class* is a pair (a, m) with m ≥ 2 and 1 ≤ a ≤ m. It stands for the congruence
 x ≡ a (mod m). Every congruence with modulus m ≥ 2 has exactly one such representative a.
@@ -51,9 +70,11 @@ Inside [n] the class is
   S_n(a, m) = {x ∈ [n] : x ≡ a (mod m)} = {a, a + m, a + 2m, …} ∩ [n].
 
 The equality holds because 1 ≤ a ≤ m: the least positive element of the residue class is a. The
-*hit count* is h_n(a, m) = |S_n(a, m)|, and h_n(a, m) = ⌊(n − a)/m⌋ + 1 when a ≤ n.
+*hit count* is h_n(a, m) = |S_n(a, m)|, and h_n(a, m) = ⌊(n − a)/m⌋ + 1 when a ≤ n. We use the
+notations S_n(a, m) and h_n(a, m) for every pair with m ≥ 1 and 1 ≤ a ≤ m; the case m = 1, where
+S_n(1, 1) = [n], occurs only in Lemma 2.3 with d = 1 (audit A1, finding F3). A class always has m ≥ 2.
 
-**Covers.** A *cover of length n* is a finite set C of classes such that:
+**Covers.** A *cover of length n* (n ≥ 1) is a finite set C of classes such that:
 
 * (C1) the moduli of the classes in C are pairwise distinct;
 * (C2) every x ∈ [n] lies in S_n(a, m) for exactly one (a, m) ∈ C, so the sets S_n(a, m),
@@ -84,6 +105,24 @@ Whether the original definition admits modulus 1 does not matter for Q2, because
 m_1 ≥ 3. In our auxiliary family N3 the requirement m ≥ 2 **is** used (Lemma 3.1), which is why
 it is part of the definition of a class.
 
+**How the question is read (the assumptions, stated explicitly).** The proof assumes the following
+reading of Q2 and of the term IRDCS ("incongruent restricted disjoint covering system") of
+Myerson–Poon–Simpson (MPS):
+
+* "minimum modulus ≥ 3" means that **every** modulus is ≥ 3;
+* exactness and the two-hit condition refer to [1, n] only ("restricted", "disjoint"): every
+  x ∈ [n] satisfies exactly one congruence. The classes need **not** be disjoint in ℤ. For example,
+  the cover {(1, 6), (2, 9), (3, 3), (4, 4), (5, 5)} of length 11 (moduli 6, 9, 3, 4, 5, 3, 6, 4, 3,
+  5, 9 at x = 1, …, 11, the OEIS A123298 example) has (3, 3) and (4, 4) meeting at 12, and three of
+  its classes are of the form 0 mod m;
+* "incongruent" is (C1), distinct moduli. A residue class of ℤ determines its modulus, and two
+  classes are translates or reflections of each other exactly when their moduli agree. Readings that
+  ask only that the congruences be distinct or not nested follow from (C2)+(C3).
+
+Audit A5 (finding H2) checked these readings. The two readings that are not automatic, residues
+pairwise distinct in [0, m − 1] and disjointness in ℤ, are refuted as MPS's definition by MPS's own
+existence claims (both covers of length 11 violate them).
+
 ---
 
 ## 2. Lanes and the lane lemma
@@ -98,7 +137,8 @@ Fix q ≥ 2 and r with 1 ≤ r ≤ q. For n ≥ r define
 
 * (a) φ_r is a bijection from [ℓ_r] onto Λ_r, so |Λ_r| = ℓ_r.
 * (b) Suppose n ≥ q. Then the q lanes Λ_1, …, Λ_q partition [n], and ℓ_1 + … + ℓ_q = n.
-* (c) Every lane length satisfies ⌊n/q⌋ ≤ ℓ_r ≤ ⌈n/q⌉. Also ℓ_1 ≥ ℓ_2 ≥ … ≥ ℓ_q.
+* (c) Suppose n ≥ q. Then every lane length satisfies ⌊n/q⌋ ≤ ℓ_r ≤ ⌈n/q⌉. Also
+  ℓ_1 ≥ ℓ_2 ≥ … ≥ ℓ_q.
 
 *Proof.*
 
@@ -110,7 +150,8 @@ t ≥ 1. Moreover t − 1 = (x − r)/q ≤ (n − r)/q, and t − 1 is an integ
 Hence t ≤ ℓ_r and x = φ_r(t).
 
 (b) Every x ∈ [n] is congruent mod q to exactly one r ∈ {1, …, q}. The count identity follows
-from (a).
+from (a). The hypothesis n ≥ q is what makes every ℓ_r (1 ≤ r ≤ q) defined, so that (a) applies to
+every lane; it also makes every lane non-empty, since r ∈ Λ_r.
 
 (c) Write n = qk + s with 0 ≤ s < q. For r ≤ s we have (n − r)/q = k + (s − r)/q with
 0 ≤ (s − r)/q < 1, so ℓ_r = k + 1. For s < r ≤ q we have (n − r)/q = k − (r − s)/q with
@@ -118,7 +159,8 @@ from (a).
 r ≤ s. So ℓ_r is non-increasing in r. Also ⌊n/q⌋ = k. If s = 0 then all ℓ_r equal k = n/q.
 If s > 0 then ⌈n/q⌉ = k + 1. ∎
 
-**Lemma 2.2 (the lane lengths used below).** The proof of 2.1(c) with q = 2 and q = 3 gives:
+**Lemma 2.2 (the lane lengths used below).** The proof of 2.1(c) with q = 2 (for a ≥ 2) and q = 3
+(for n ≥ 3), so that k ≥ 1 in every row, gives:
 
 | length | ℓ_1 | ℓ_2 | ℓ_3 |
 |---|---|---|---|
@@ -164,7 +206,14 @@ For a set C of classes, define the *lift*
 In particular lift_{2,2}(C) = {(2c, 2d)} = 2·C, lift_{3,1}(C) = {(3c − 2, 3d)} and
 lift_{3,2}(C) = {(3c − 1, 3d)}.
 
-**Corollary 2.4 (lifting a cover).** Let C be a cover of length ℓ = ℓ_r(n, q). Then:
+*Remark 2.3′ (representatives; audit A1, finding F4, and audit A5, finding H3).* The normalisation
+1 ≤ c ≤ d is used only in Lemma 2.3(a). Replacing c by c + jd replaces A by A + jM, which is the same
+congruence class of ℤ, so lift_{q,r} is compatible with congruence. Hence reducing a representative
+into [1, d] before lifting changes neither the sets S_n nor the moduli. All certificate files of (H)
+are already normalised (§5).
+
+**Corollary 2.4 (lifting a cover).** Let q ≥ 2, 1 ≤ r ≤ q and n ≥ r, and let C be a cover of length
+ℓ = ℓ_r(n, q). Then:
 
 * (i) lift_{q,r}(C) consists of normalised classes;
 * (ii) its moduli are q·mod(C), which are pairwise distinct, and (c, d) ↦ (r + q(c−1), qd) is a
@@ -175,32 +224,38 @@ lift_{3,2}(C) = {(3c − 1, 3d)}.
 
 *Proof.*
 
-(i) follows from Lemma 2.3(a), since qd ≥ 2q ≥ 4.
+(i) Every (c, d) ∈ C is a class, so d ≥ 2 and 1 ≤ c ≤ d, and Lemma 2.3(a) applies. (In addition
+M = qd ≥ 2q ≥ 4.)
 
 (ii) The moduli d of C are pairwise distinct by (C1), and m ↦ qm is injective. So the moduli qd
-are pairwise distinct, and hence the lifted classes are pairwise distinct.
+are pairwise distinct, and hence the lifted classes are pairwise distinct. This shows that the map
+(c, d) ↦ (r + q(c − 1), qd) is injective on C; it is onto lift_{q,r}(C) by the definition of the lift.
 
 (iii) By (C2), the sets S_ℓ(c, d) partition [ℓ]. The bijection φ_r carries this partition to a
 partition of Λ_r, and Lemma 2.3(b) identifies the image sets with the S_n(A, M).
 
 (iv) follows from Lemma 2.3(c) and (C3). ∎
 
-**Lemma 2.5 (single lane class).** For 1 ≤ r ≤ q ≤ n, the class (r, q) is normalised and
-S_n(r, q) = Λ_r, so h_n(r, q) = ℓ_r. ∎ (This is the definition of Λ_r.)
+**Lemma 2.5 (single lane class).** Let q ≥ 2, 1 ≤ r ≤ q and n ≥ r. The class (r, q) is
+normalised, S_n(r, q) = Λ_r by the definition of Λ_r, and so h_n(r, q) = |Λ_r| = ℓ_r by
+Lemma 2.1(a). ∎ (This is the case (c, d) = (1, 1) of Lemma 2.3.)
 
 **Lemma 2.6 (assembly).** Let n ≥ q. For each r ∈ [q], let F_r be a finite set of normalised
 classes such that:
 
-* (i) every S_n(A, M) with (A, M) ∈ F_r is contained in Λ_r, and these sets partition Λ_r;
+* (i) every S_n(A, M) with (A, M) ∈ F_r is contained in Λ_r; the sets S_n(A, M), (A, M) ∈ F_r,
+  are pairwise disjoint, and their union is Λ_r;
 * (ii) h_n(A, M) ≥ 2 for every (A, M) ∈ F_r;
 * (iii) all the moduli occurring in F_1 ∪ … ∪ F_q are pairwise distinct. This means distinct
   within each F_r and across different r.
 
 Then C = F_1 ∪ … ∪ F_q is a cover of length n.
 
-*Proof.* (C1) is (iii), and (C3) is (ii). For (C2), take x ∈ [n]. By Lemma 2.1(b), x lies in
-exactly one lane Λ_r. By (i) it lies in exactly one class of F_r. It lies in no class of F_{r'}
-for r' ≠ r, because every such class meets [n] only inside Λ_{r'}, and Λ_{r'} ∩ Λ_r = ∅. ∎
+*Proof.* (C1) is (iii), and (C3) is (ii). (Hypothesis (iii) also rules out a class lying in two
+different F_r, because its modulus would then repeat across r.) For (C2), take x ∈ [n]. By
+Lemma 2.1(b), x lies in exactly one lane Λ_r. By (i) it lies in exactly one class of F_r. It lies in
+no class of F_{r'} for r' ≠ r, because every such class meets [n] only inside Λ_{r'}, and
+Λ_{r'} ∩ Λ_r = ∅. ∎
 
 ---
 
@@ -240,7 +295,10 @@ and that C ∈ N3(ℓ_r(a, 2)). Then
 
   C' = {(r_s, 2)} ∪ lift_{2,r}(C) ∈ N3(a).
 
-*Proof.* Apply Lemma 2.6 with q = 2, F_{r_s} = {(r_s, 2)} and F_r = lift_{2,r}(C).
+*Proof.* Apply Lemma 2.6 with q = 2, F_{r_s} = {(r_s, 2)} and F_r = lift_{2,r}(C). It applies because
+n = a ≥ 2 = q, and because F_{r_s} and F_r are finite sets of normalised classes (Lemma 2.5 and
+Corollary 2.4(i)). (The hypothesis a ≥ 2 is in fact implied by ℓ_{r_s}(a, 2) ≥ 2; audit A1,
+finding F10.)
 
 * Condition (i): for F_{r_s} this is Lemma 2.5; for F_r it is Corollary 2.4(iii).
 * Condition (ii): h_a(r_s, 2) = ℓ_{r_s} ≥ 2, and the lifted classes satisfy Corollary 2.4(iv).
@@ -269,6 +327,11 @@ F_{r_v} = lift_{3,r_v}(C_M).
 
 Every modulus is divisible by 3 by Lemma 3.2. ∎
 
+As in Proposition 4.1, the hypothesis n ≥ 3 is implied by ℓ_{r_s}(n, 3) ≥ 2, and the proof works for
+all six lane assignments; audit A1 (finding F11) checked each. In the construction the single-class
+lane is long (ℓ_{r_s} ≥ 41 in Theorem A, ≥ 109 in Theorem B), so the hypothesis ℓ_{r_s} ≥ 2 is never
+binding there (audit A5, finding H4).
+
 *Remark 4.3.* What the proof of Proposition 4.2 really needs is weaker: mod(C_N) and mod(C_M)
 must be disjoint. The value 1 lies in neither set, because all moduli are ≥ 2. Then
 {3} ∪ 3·mod(C_N) ∪ 3·mod(C_M) has no repeated element. The 3-adic families N3 and M3 are one way
@@ -294,8 +357,14 @@ length and family:
 For a file with length n, family F and class list C, "valid" means that the following finitely
 many checks all hold:
 
-1. every pair (a, m) ∈ C has m ≥ 2. (Normalisation 1 ≤ a ≤ m is not required: a representative
-   outside [1, m] denotes the same congruence, and the verifiers reduce it mod m.)
+0. The JSON header matches the file: `n` equals the number NNNN in the file name, `family` equals
+   the directory name (`N3`, `M3` or `P`), and `min_hits` = 2.
+1. Every pair (a, m) ∈ C consists of integers with m ≥ 2 and 1 ≤ a ≤ m, so C is a set of classes in
+   the sense of §1. All 351 files satisfy this: the Rust verifier accepted them with
+   `--require-normalized` (§11.2), and audits A1 and A5 checked it independently for all 622 files
+   on disk. (A representative outside [1, m] would denote the same congruence; by Remark 2.3′,
+   reducing it into [1, m] changes neither S_n nor the moduli and commutes with lift_{q,r}, so
+   normalisation is a convenience, not a restriction.)
 2. The moduli are pairwise distinct.
 3. The family predicate holds for every modulus:
    * N3: m mod 3 ≠ 0;
@@ -305,7 +374,16 @@ many checks all hold:
 5. Every congruence is satisfied by at least two x ∈ [n].
 
 How (H) was checked, and by which programs, is in §11. The repository holds more certificates than
-(H) needs; the rest are redundant for the proof (§10.3).
+(H) needs; the rest are redundant for the proof (§10.3). Conversely, (H) itself is sufficient but not
+minimal: M3/325 and M3/326 are redundant, and so is N3/81 if the lane of Proposition 4.1 may be chosen
+at a = 81 (§6, §7, §10.3).
+
+*Which certificates.* The certificates are the ones the searches happened to return. No canonical
+certificate (for example the lexicographically least one) was produced for any length. A
+regeneration from scratch in a clean clone (audit A3, `results/P05/reproduction/`) found a valid
+certificate for each of the 351 lengths; 156 of them differ from the committed files (P 9, N3 33,
+M3 114). Any valid certificate serves the proof. (H) refers to the committed files, which are pinned
+by the manifest hash of §11.2.
 
 ---
 
@@ -331,23 +409,32 @@ Lemma 2.2 the lane lengths are:
 In both cases 41 ≤ ℓ_2 < a, so the induction hypothesis gives C ∈ N3(ℓ_2). Also ℓ_1 ≥ 2, so
 Proposition 4.1 gives {(1, 2)} ∪ 2·C ∈ N3(a). ∎
 
-*Sharpness of the case split.* ℓ_2(a, 2) = ⌊a/2⌋ ≥ 41 holds exactly when a ≥ 82, and
-ℓ_2(81, 2) = 40. So 81 is the largest length that must be a base.
+*Sharpness of the case split.* With Theorem A's lane choice r = 2, ℓ_2(a, 2) = ⌊a/2⌋ ≥ 41 holds
+exactly when a ≥ 82, and ℓ_2(81, 2) = 40. So, **for this lane choice**, 81 is the largest length that
+must be a base. The base range is sufficient but not minimal for Proposition 4.1 as stated: with the
+other lane choice r = 1, r_s = 2 at a = 81 (lanes ℓ_1 = 41, ℓ_2 = 40),
+N3(81) = {(2, 2)} ∪ lift_{2,1}(N3(41)), so N3 bases on [41, 80] = [L, 2L − 2] would suffice (audit A2,
+finding A2-1, built and checked this cover: 16 classes).
 
 **Adaptation (stated explicitly).** The candidate proof asked for N3 bases on [41, 82]; this proof
 uses only [41, 81]. The certificate `n0082.json` exists, but it is not used, because a = 82 is
 obtained from N3(41).
 
-The lower end 41 is forced by the data, not by the argument. Suppose the single-solver reports
-N3(a) = ∅ for 11 ≤ a ≤ 33, a = 35 and a = 40 (§10.2) are correct. Then every range [L, 2L] with
-1 ≤ L ≤ 40 contains a length with no N3 cover:
+The lower end 41 is forced by the data, not by the argument. In an induction of this form whose
+least length is L, a length a can come from the step only if its recursion lane has length in
+[L, a − 1]. So every a ∈ [L, 2L − 1] must be a base when the lane r = 2 is fixed (then ⌊a/2⌋ < L),
+every a ∈ [L, 2L − 2] must be one when either lane may be used (then ⌈a/2⌉ < L), and L itself always
+must. Suppose the non-existence results N3(a) = ∅ for 11 ≤ a ≤ 33, a = 35 and a = 40 (§10.2,
+`TWO_SOLVER_FINITE_RESULT`) are correct. Then for every 1 ≤ L ≤ 40 some forced base has no N3 cover:
 
-* for L ≤ 10, L itself: no cover of length ≤ 10 exists at all. This is trivial for n ≤ 2 and a
-  `VERIFIED_FINITE_RESULT` for 3 ≤ n ≤ 10, see `verifiers/P05_VERIFIERS.md`;
+* for L ≤ 10, L itself: no cover of length ≤ 10 exists at all. This is trivial for 1 ≤ n ≤ 2 and a
+  `VERIFIED_FINITE_RESULT` for 3 ≤ n ≤ 10 (§10.2);
 * for 11 ≤ L ≤ 33, L itself;
-* for 34 ≤ L ≤ 40, the length 40.
+* for 34 ≤ L ≤ 40, the length 40, which lies in [L, 2L − 2] ⊆ [L, 2L − 1].
 
-So L = 41 would be the smallest possible choice for this form of induction.
+So L = 41 is the smallest possible choice for this form of induction, with either lane rule. (Audit
+A2, finding A2-4, recomputed the forced bases for every L ≤ 41 under both rules. The earlier text of
+this remark used the range [L, 2L]; the conclusion is the same.)
 
 ---
 
@@ -381,21 +468,33 @@ Proposition 4.2 then gives
 
   {(3, 3)} ∪ {(3c − 1, 3d) : (c, d) ∈ C_N} ∪ {(3c − 2, 3d) : (c, d) ∈ C_M} ∈ M3(n). ∎
 
-*Sharpness of the case split.* ⌊n/3⌋ ≥ 109 holds exactly when n ≥ 327, and n = 326 has lane
-lengths (109, 109, 108). So 326 is the largest length at which a uniform "every lane ≥ 109"
-argument can fail, and the base range [109, 326] is exactly [K, 3K − 1] with K = 109.
+*Sharpness of the case split.* ⌊n/3⌋ ≥ 109 holds exactly when n ≥ 327. That is why the step is
+stated for n ≥ 327: then every lane has length ≥ 109, and the verification is uniform. The step itself
+needs less, namely 109 ≤ ℓ_1 < n on the M3 lane, ℓ_2 ≥ 41 on the N3 lane and ℓ_3 ≥ 2 on the
+single-class lane. With the lanes used above these hold for every n ≥ 325, because
+ℓ_1 = ⌈n/3⌉ ≥ 109 exactly when n ≥ 325; the lanes are (109, 108, 108) at n = 325 and (109, 109, 108) at
+n = 326. So the base range [109, 326] = [K, 3K − 1] is **sufficient but not minimal**: [109, 324] =
+[K, 3K − 3] would do, and the certificates M3/325 and M3/326 are redundant. Audit A2 (finding A2-2)
+built M3(325) and M3(326) by this step, from M3/109 and N3(108) or N3(109), and checked them (43
+classes each); no other lane assignment does better. We keep (H) as stated, with 351 files, because it
+was verified and hashed in that form. The minimal subsets of (H) are given in §10.3.
 
-The lower end is again forced by the data. Suppose the single-solver reports M3(n) = ∅ for
-17 ≤ n ≤ 97 and for n = 108 are correct (§10.2). Then every [K, 3K − 1] with 1 ≤ K ≤ 108
-contains a length with no M3 cover:
+The lower end is again forced by the data. In an induction of this form whose least length is K, a
+length n can come from the step only if its M3 lane has length in [K, n − 1]. Every lane of n has
+length ≤ ⌈n/3⌉, so every n ∈ [K, 3K − 3] must be a base, whatever the lane assignment, and K itself
+always must. Suppose the non-existence results M3(n) = ∅ for n ≤ 97 and for n = 108 (§10.2,
+`TWO_SOLVER_FINITE_RESULT`) are correct. Then for every 1 ≤ K ≤ 108 some forced base has no M3
+cover:
 
-* for K ≤ 10, K itself, since no cover of length ≤ 10 exists;
-* for 11 ≤ K ≤ 16, the length 17, which lies in the range because 3K − 1 ≥ 32;
+* for K ≤ 16, K itself. This uses only the complete enumerations (`VERIFIED_FINITE_RESULT`, §10.2):
+  no cover of length ≤ 10 or of length 12, …, 16 exists at all, and both covers of length 11 contain
+  the moduli 4 and 5, which are not multiples of 3;
 * for 17 ≤ K ≤ 97, K itself;
-* for 98 ≤ K ≤ 108, the length 108.
+* for 98 ≤ K ≤ 108, the length 108, which lies in [K, 3K − 3].
 
-So K = 109 is the smallest possible choice for this form of induction. The M3 certificates for
-98 ≤ n ≤ 107 are valid (§10.1), but they play no role in Theorem B.
+So K = 109 is the smallest possible choice for this form of induction (audit A2, finding A2-4; the
+earlier text of this remark used the range [K, 3K − 1], with the same conclusion). The M3 certificates
+for 98 ≤ n ≤ 107 are valid (§10.1), but they play no role in Theorem B.
 
 ---
 
@@ -411,14 +510,15 @@ is a cover of length n with minimum modulus ≥ 3.
   ≥ 3, so C ∈ P(n). ∎
 
 **Corollary 8.1 (complete answer to Q2, conditional).** Assume (H) and the finite non-existence
-table for n ≤ 24 in `verifiers/P05_VERIFIERS.md`. Then a cover of length n with minimum modulus
-≥ 3 exists **if and only if n = 11 or n ≥ 17**.
+table for n ≤ 24 in `verifiers/P05_VERIFIERS.md`. Then, for n ≥ 1, a cover of length n with minimum
+modulus ≥ 3 exists **if and only if n = 11 or n ≥ 17**.
 
 The table is labelled `VERIFIED_FINITE_RESULT` there: two independent complete enumerations, a
 brute force and CP-SAT solution enumeration, agree that no such cover exists for 3 ≤ n ≤ 10 or
-12 ≤ n ≤ 16. For n ≤ 2 no cover exists at all: a class (a, m) with m ≥ 2 and a ≥ 1 has
-a + m ≥ 3 > n, so it has at most one hit in [n]. The certificate `results/P05/base/P/n0011.json`
-gives n = 11.
+12 ≤ n ≤ 16. Two further methods agree: reviewer R2's C enumerator and a CaDiCaL model count, both
+re-run on 2026-09-24 and recorded in `results/P05/ledger.jsonl` (§10.2). For 1 ≤ n ≤ 2 no cover
+exists at all: a class (a, m) with m ≥ 2 and a ≥ 1 has a + m ≥ 3 > n, so it has at most one hit in
+[n]. The certificate `results/P05/base/P/n0011.json` gives n = 11.
 
 ---
 
@@ -426,6 +526,20 @@ gives n = 11.
 
 Unwinding the inductions gives an explicit algorithm (independently re-implemented in the
 scratch script `proof_construct.py`, §11.3).
+
+*Which construction.* This section, and every class count in this document, refers to the proof's
+**fixed rule**: bases exactly (H), lanes as in Theorems A and B, and the direct P certificates for
+17 ≤ n ≤ 108. This is the canonical construction of the candidate theorem. It was re-implemented
+separately in the scratch `proof_construct.py` (Appendix), in `tests/p05/cleanroom_construct.py`, in
+audit A4 (`m3_indep.py`, reproduced in `research/P05_M3_THEOREM.md`) and in audit A5
+(`tests/p05/audit_hidden.py`). The repository's `src/p05/construct.py` implements a different,
+**base-first** rule: it uses any verified base certificate on disk (N3 up to 100, M3 for 98–107 and
+109–340) before recursing, and otherwise the first admissible lane assignment in a fixed order. Every
+cover it outputs is another valid instance of Propositions 4.1–4.2, but its covers and class counts
+differ from those below (for example 281 classes at n = 10^6 against 255, and at most 224 classes over
+17 ≤ n ≤ 10^5 against 193). Its output was checked by the independent verifiers for every
+n ≤ 10^5 and at n = 10^6, 10^7, 5·10^7 and 10^8 (`results/P05/verification/`). Finite checks of
+either rule do not replace the proof.
 
 * **N3(a), a ≥ 82.** Let j ≥ 1 be least with a_j := ⌊a/2^j⌋ ≤ 81. The identity
   ⌊⌊a/2^i⌋/2⌋ = ⌊a/2^{i+1}⌋ shows that the iterated step has this closed form:
@@ -484,8 +598,9 @@ of Proposition 9.1 for every 41 ≤ a < 2·10^5 and every 109 ≤ n < 2·10^5.
 | classes of M3(n), c_M(n) | 61 | 122 | 184 | 255 | 495 | 1599 | 37722 |
 | bound of 9.1(b) | 128.1 | 214.3 | 314.5 | 428.6 | 854.4 | 2883.6 | 73326.4 |
 
-Over 17 ≤ n ≤ 10^5, the largest constructed P cover has 193 classes (n = 75816). The direct P
-certificates for 17 ≤ n ≤ 108 have at most 42 classes.
+Over 17 ≤ n ≤ 10^5, the largest constructed P cover has 193 classes; this maximum is attained at all
+162 lengths 75655 ≤ n ≤ 75816 (audit A5, finding H6). The direct P certificates for 17 ≤ n ≤ 108 have
+at most 42 classes.
 
 The covers are therefore tiny compared with n. A certificate for n = 10^100 can be written down
 with about 3.8·10^4 classes, although it cannot be checked by stepping through [n]. For such n,
@@ -504,25 +619,48 @@ n ≥ 109 and for 98 ≤ n ≤ 107**. This is the mod-3 analogue of the dossier'
 by one certificate with n = 344, built by lane lifting mod 4. Our statement is of a different kind
 (all large n, divisibility by 3), and we make no claim about divisibility by 4.
 
+This stronger statement is written up on its own, with its own proof, file hashes (269 files: N3
+41–81, M3 98–107 and M3 109–326; manifest `a4a2362c…f9b664`) and the non-existence side, in
+`research/P05_M3_THEOREM.md` (audit A4, no error found). With the non-existence results of §10.2 it
+gives the **candidate characterisation**: for n ≥ 1, a cover of length n with every modulus divisible
+by 3 exists if and only if n ≥ 98 and n ≠ 108. The "if" half is a `PROOF_DRAFT` conditional on those
+certificates; the "only if" half is a `TWO_SOLVER_FINITE_RESULT`.
+
+*Prior-art caveat for this statement.* A third-party note, the note of the divisible-by-4 repository
+`github.com/Aperturesurvivor/irdcs-divisible-by-4` (generated with OpenAI Codex; the sentence is in its
+generator `build_note.py`, and the repository's `PROVENANCE.md` says the same), states that Myerson,
+Poon and Simpson (2009) asked whether, for every positive integer k, an IRDCS exists whose moduli are
+all divisible by k, and that "their paper records the cases k = 2 and k = 3". If that is accurate, the existence of **some** cover with every modulus divisible by 3 is
+prior art. The claim is secondhand: MPS 2009 has not been re-read for it (§12). No source seen states
+the all-n form, the thresholds 98 and 108, or the characterisation.
+
+*Observation (audit A2, finding A2-6).* Every M3 certificate of (H), and each of M3/98–107,
+contains the modulus 3, and no N3 certificate of (H) contains the modulus 2. The proof uses neither
+fact.
+
 The mod-3 lanes admit exactly the valuation trick used here: the unique class of modulus 3, the
 v_3 = 1 moduli 3·(non-multiples of 3), and the v_3 ≥ 2 moduli. We have not examined whether a
 similar recursion gives "all moduli divisible by 4" for all large n.
 
-### 10.2 Non-existence statements are single-solver results, not proofs
+### 10.2 Non-existence statements: finite computations, not used in the proof
 
-These appear in the ledger `results/P05/ledger.jsonl` as CP-SAT `INFEASIBLE`. Each comes from one
-solver (OR-Tools 9.15, single model) and has **not** been independently reproduced:
+**None of these is used in the proof** of the Main Theorem or of Theorems A and B. They explain why the
+base ranges start where they do (§6, §7), and they give the "only if" halves of Corollary 8.1 and of
+the characterisation in §10.1. The earlier version of this section called the M3 and N3 results
+single-solver `EXPERIMENTAL_SIGNAL`; they have since been reproduced (audit A4, finding A4-1; reviewer
+R2; the re-runs of 2026-09-24).
 
-* M3(n) = ∅ for 17 ≤ n ≤ 97 and for n = 108 (for n < 17 the M3 question was not run);
-* N3(a) = ∅ for 11 ≤ a ≤ 33, a = 35 and a = 40.
+| statement | label | evidence |
+|---|---|---|
+| no cover at all (any moduli ≥ 2) for 1 ≤ n ≤ 10 and 12 ≤ n ≤ 16; in particular no P cover | `VERIFIED_FINITE_RESULT` | trivial for n ≤ 2. For 3 ≤ n ≤ 24: two independent complete enumerations, a brute force and CP-SAT solution enumeration (`tests/p05/test_verifiers.py`, table in `verifiers/P05_VERIFIERS.md`); reviewer R2's C enumerator `enum_x.c` and a CaDiCaL 1.5.3 model count `sat_count.py`, both re-run on 2026-09-24 (0 covers at 12–16 and at 3–10, 2 at n = 11) and recorded in the ledger; the enumerations of audits A1, A4 and A5 |
+| M3(n) = ∅ for n ≤ 97 and n = 108 | `TWO_SOLVER_FINITE_RESULT` | CP-SAT, OR-Tools 9.15 (ledger; 17 ≤ n ≤ 97 and 108). CaDiCaL 1.5.3 with R2's residue encoding (3 ≤ n ≤ 97 and 108; re-run on 2026-09-24 and recorded in the ledger, one appended line per n). Audit A4's own CNF with CaDiCaL 1.9.5 (3..97, 108) and Kissat 4.0.4 (108). For 3 ≤ n ≤ 97 also a method with no SAT solver (lane masks, `research/P05_M3_THEOREM.md` §6.3), and for n ≤ 49 a short proof by hand from two finite facts. For n ≤ 16 it follows from the first row, since both covers of length 11 contain the moduli 4 and 5 |
+| N3(a) = ∅ for 11 ≤ a ≤ 33, a = 35 and a = 40 | `TWO_SOLVER_FINITE_RESULT` | CP-SAT (ledger). CaDiCaL 1.5.3 with R2's residue encoding, and reviewer R1's complete C enumeration, both re-run on 2026-09-24 and recorded in the ledger; within 11 ≤ a ≤ 40 both find N3 non-empty exactly at a = 34 and 36–39 |
 
-They are `EXPERIMENTAL_SIGNAL` only. **None of them is used in the proof.** They only explain why
-the base ranges start where they do.
-
-The P non-existence for 12 ≤ n ≤ 16, and for 3 ≤ n ≤ 10, is different. It is a
-`VERIFIED_FINITE_RESULT` (two independent complete enumerations, see `verifiers/P05_VERIFIERS.md`),
-and it is used only in Corollary 8.1 and in the sharpness remarks of §6–§7, not in the Main
-Theorem.
+No UNSAT proof certificate (DRAT/LRAT) is part of the repository. An unmerged re-run of audit A4
+(scratch directory `a4/run3/`, 2026-09-24, about 18:26–18:42 UTC; not committed and not reviewed)
+reports DRAT proofs, checked by drat-trim, for M3(n) = ∅ at every n = 3, …, 97 and n = 108; its n = 108
+CNF has the SHA-256 `8837513649…fbe4a98` cited in `research/P05_M3_THEOREM.md` §6.2. Until that material
+is reviewed and archived, the labels above stay as they are.
 
 ### 10.3 Redundancy and alternative case splits
 
@@ -542,7 +680,18 @@ Theorem.
   suffice. The scratch script `alt_bases.py` checks this: with that set, Proposition 4.2 with
   some lane assignment reaches every n ∈ [109, 2000). Once [109, 326] is reached, the uniform
   step of Theorem B applies. We did not optimise the base set, because a contiguous range
-  [K, 3K − 1] gives the simplest induction.
+  gives the simplest induction.
+* Two corrections from audit A2 (findings A2-2 and A2-3):
+  * the first shrinking step does not need other lane assignments: with Theorem B's own lanes the
+    step already works for every n ≥ 325 (§7), so M3/325 and M3/326 are redundant;
+  * the set {98, …, 107} ∪ [109, 291] ∪ {324} needs "some lane assignment". With Theorem B's fixed
+    lanes it would also need M3/322 and M3/323.
+* Minimal subsets (audit A2, §4). Within (H), the unique minimal subset that still yields every
+  n ≥ 17 is (H) minus {M3/325, M3/326}, with 349 files, when the lanes are fixed as in Theorems A
+  and B; if the lane may be chosen at each step, it is (H) minus {M3/325, M3/326, N3/81}, with 348
+  files. Every retained file has a witness length n ≤ 648 that loses its cover without it. Over all
+  622 files on disk, the smallest sufficient subsets have 314 files (fixed lanes) and 309 files (any
+  lanes). We keep (H) with 351 files, since that is the set that was verified and hashed.
 
 ### 10.4 Why a naive lift of P covers does not work
 
@@ -611,9 +760,33 @@ The same three checks, run by `verify_all_certs.py` on **all 622** certificate f
 This includes the files used only in the remarks: M3 98–107 in §10.1, and the redundant P and N3
 files in §10.3.
 
-The verifiers in `verifiers/` check a *minimum* modulus, not divisibility by 3. The family
-predicates of N3 and M3 are therefore checked by two code paths: path 1 and
-`families.definition_check`. These predicates matter, because Lemma 3.2 needs them.
+The C and Python verifiers check a *minimum* modulus, not divisibility by 3. The family
+predicates of N3 and M3 are therefore checked by other code paths: path 1,
+`families.definition_check`, and (later) the Rust verifier's `--family-check`. These predicates
+matter, because Lemma 3.2 needs them.
+
+**Later checks of (H) by other agents (2026-09-24).**
+
+* **Rust verifier, third author.** Reviewer R3 wrote `verifiers/p05_verify_rs` from the definition,
+  without reading the other verifiers, `src/p05` or `tests/p05`. It is written in a different
+  language, has its own JSON parser, and decides coverage with up to three algorithms (array, pairwise
+  CRT, literal) that must agree. With `--path-check --family-check --require-normalized` it accepted
+  all 351 files of (H), and all 622 files on disk. **Caveat:** its author is another instance of the
+  same LLM, so what is independent is the code and the algorithms, not the underlying model. The
+  same caveat applies to every checker in this section.
+* **Clean-clone reproduction (audit A3, `results/P05/reproduction/`).** In a fresh `git clone`, the
+  committed 351 files were accepted by four checkers: the C, Python and Rust verifiers and a fresh
+  checker written by A3. All 351 certificates were then regenerated from scratch by
+  `src/p05/base_search.py` with no solution hints. Every length succeeded, every regenerated
+  certificate was accepted by all four checkers, and the regenerated set alone lets the construction
+  reach every n ∈ [17, 5000]. The regenerated manifest is `0667eee2…df0052b` (a different, equally valid
+  certificate set; see §5, "Which certificates").
+* **Re-hashing.** Audits A2, A4 and A5 recomputed the manifest below and found the same value. Audit A4
+  also accepted the 259 files of (H) that Theorems A and B use, together with M3/98–107, with two
+  algorithms of its own and with the Rust verifier.
+* **Packaging re-run (2026-09-24, about 23:40 UTC).** The C and Python verifiers accepted all 351
+  files again, and so did the Rust verifier with `--path-check --family-check --require-normalized`;
+  the commands are in `results/P05/2026-09-24_candidate/README.md` §4.
 
 Manifest SHA-256 of the checked set: `f0768e6c739066810df7dfeeb2f1e5414a2fc51288d3840a66ba86ebccee6f8b`.
 It is the SHA-256 of the lines `FAM/nNNNN.json:<sha256 of file>\n`, in the order N3 41..81,
@@ -661,22 +834,48 @@ gcc 13.3.0, at repository commit `56226f5` plus the certificate files present at
 
 The repository's own implementation (`src/p05/construct.py`, `tests/p05/test_construct.py`) is a
 separate code path that uses a slightly more flexible rule (it prefers any available base
-certificate). Its test suite checks `build_P(n)` for every n ≤ 3000, among other things. That
-code and these scratch scripts share no code.
+certificate). It is a different valid instance of the same recursion (§9, "Which construction").
+Its test suite checks `build_P(n)` for every n ≤ 3000, among other things, and its output was
+verified for every n ≤ 10^5 (`results/P05/verification/`). That code and these scratch scripts share
+no code.
+
+These checks ran over full ranges of n, not only at spot values. That matters: audit A5 (finding H5)
+showed that plausible slips in the lane arithmetic of one M3 step still give valid covers at 25–91 %
+of the lengths in [330, 3000], but each slip fails somewhere in that range, so full sweeps catch it.
 
 ---
 
 ## 12. Caveats and novelty
 
-* **Prior-art check still required.** This session had no web access. The openness claim rests on
-  the dossier's reading of the MathOverflow page (Gerry Myerson's answer to "Open problems which
-  might benefit from computational experiments", edited 2026-08-17, observed 2026-09-23). A
-  web-enabled check must confirm, before any public claim, that:
-  * Q2 is still open and was not answered after 2026-09-23;
-  * the exact definitions match ours (distinct moduli, exactly one congruence per x, at least two
-    hits per congruence, and minimum modulus ≥ 3 meaning every modulus ≥ 3);
-  * nothing equivalent appears in the literature: Myerson–Poon–Simpson, *Incongruent restricted
-    disjoint covering systems*, Discrete Math. 309 (2009) 4428–4434, and the papers citing it.
+* **Prior art: status and what is still required.** The draft was written offline. The openness
+  claim rests on the dossier's reading of the MathOverflow page (Gerry Myerson's answer to "Open
+  problems which might benefit from computational experiments", edited 2026-08-17, observed
+  2026-09-23). Since then:
+  * `research/P05_WEB_PRIOR_ART_AUDIT_2026-09-23.md`, a web-enabled audit, read an accessible copy
+    of Myerson–Poon–Simpson (MPS), *Incongruent restricted disjoint covering systems*, Discrete Math.
+    309 (2009) 4428–4434, and the full text of Emanuel's 2012 paper on odd IRDCS. It found no
+    statement of the Main Theorem;
+  * `research/P05_PRIOR_ART_WEBSEARCH_2026-09-24.md` (search snippets only) and audit A4
+    (`research/P05_M3_THEOREM.md` §8, 18 queries, snippets only) found nothing matching either the
+    Main Theorem or the all-n divisible-by-3 statement;
+  * a third-party note (§10.1) reports that MPS asked, for every k, whether an IRDCS with all moduli
+    divisible by k exists, and "records the cases k = 2 and k = 3". This is secondhand; the
+    2026-09-23 audit, which read an accessible copy of MPS 2009, does not mention such a question. It
+    bears directly on the stronger M3 statement and possibly on the n ≥ 109 half of the Main Theorem.
+
+  Label: `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`. Publication status:
+  `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM`. Still required before any public claim:
+  * re-read MPS 2009 for its divisibility-by-k question: what exactly it records for k = 3 (which
+    lengths, whether all large n), and whether it bears on minimum modulus ≥ 3 for all n ≥ 17;
+  * read the MathOverflow answer (question 462981) near Q2 and Q3, including any remark on why k = 2
+    and k = 3 were not asked (audit A4, finding A4-2), and confirm that Q2 was not answered after
+    2026-09-23;
+  * read Emanuel's 2011 thesis, *Covering systems*, which has chapters on IRDCS with large minimum
+    modulus and on restricted families; no audit has read it;
+  * run a citation search (MathSciNet, zbMATH, Google Scholar) on MPS 2009 and Emanuel 2012;
+  * obtain expert review, and contact a subject expert before any priority claim;
+  * confirm that the exact definitions match ours (distinct moduli, exactly one congruence per x in
+    [1, n], at least two hits per congruence, and minimum modulus ≥ 3 meaning every modulus ≥ 3; §1).
 * **Known ingredients.**
   * Lane lifting is exactly the method of the public Q3 construction. In the dossier's 0-based
     notation N = 4p + r + 1, the lane congruence p ≡ a (mod d) lifts to N ≡ 4a + r + 1
@@ -689,21 +888,70 @@ code and these scratch scripts share no code.
   The part that may be new is the **3-adic separation**. Putting N3 on one lane mod 3, M3 on
   another, and the single class (r_s, 3) on the third turns lane lifting into a recursion whose
   output never uses modulus 2, while keeping all moduli distinct. It is simple enough that an
-  expert may regard it as routine, or it may already be known. The novelty question is open until
-  the prior-art check is done.
+  expert may regard it as routine, or it may already be known. The novelty question stays open
+  until the items above are done.
 * **Scope of the certificates.** (H) was checked by programs, not by hand. The checks are
-  independent of each other (§11.2), and each is a direct evaluation of the finite definition. A
-  referee who wants no trust in software at all would have to check 351 finite covers, with n up
-  to 326 and at most 58 classes each. That is tedious but elementary.
+  independent of each other (§11.2), and each is a direct evaluation of the finite definition. All
+  of the programs were written by instances of the same LLM (§11.2). A referee who wants no trust in
+  software at all would have to check 351 finite covers, with n up to 326 and at most 58 classes
+  each. That is tedious but elementary.
 * **No formalisation.** Nothing here is formalised in Lean. The written proof is short and
-  conventional, but it has not had independent human review.
+  conventional. It has been audited by five independent agents (§13), but it has not had
+  independent human review.
 * **Labels.**
   * Lemmas 2.1–3.2, Propositions 4.1–4.2, Theorems A and B, the Main Theorem and Proposition 9.1:
-    `PROOF_DRAFT`.
+    `PROOF_DRAFT`. The Main Theorem is a **candidate theorem**, conditional on (H).
   * The certificates of (H): `VERIFIED_FINITE_RESULT`.
-  * The single-solver non-existence results of §10.2: `EXPERIMENTAL_SIGNAL`.
+  * Non-existence (§10.2): no P cover for 1 ≤ n ≤ 10 and 12 ≤ n ≤ 16: `VERIFIED_FINITE_RESULT`.
+    M3(n) = ∅ for n ≤ 97 and n = 108, and N3(a) = ∅ for 11 ≤ a ≤ 33, 35, 40:
+    `TWO_SOLVER_FINITE_RESULT`. None of these is used in the Main Theorem.
   * Corollary 8.1: `PROOF_DRAFT` plus a `VERIFIED_FINITE_RESULT` for n ≤ 24.
-  * Nothing here is `SOLVED`.
+  * The characterisation of §10.1: **candidate characterisation**, conditional on the M3
+    certificates and on the `TWO_SOLVER_FINITE_RESULT` above.
+  * Novelty: `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`, with the secondhand MPS
+    caveat of §10.1. Publication status: `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM`.
+  * Nothing here is `SOLVED`, and no priority or unconditional novelty is claimed.
+
+---
+
+## 13. Audit trail and revision log
+
+**Audits of this draft** (all by agents; none is a human expert review). A1, A2 and A5 audited the
+version with SHA-256 `64cd04aa0ad294ac4f78690f4307f781a4d2d63446ff4a7b4f8c8d40e085d344` (commit
+`23e84b4`). None found a mathematical error.
+
+| audit | report | verdict |
+|---|---|---|
+| A1: independent proofs of the lemmas of §1–§4 | `research/P05_AUDIT_LEMMAS.md`, `tests/p05/audit_lemmas.py` | `MINOR_ISSUES` (4 minor, 7 info) |
+| A2: induction thresholds and the 3-adic separation | `research/P05_AUDIT_THRESHOLDS.md`, `tests/p05/audit_thresholds.py` | `MINOR_ISSUES` (2 minor, 4 info) |
+| A3: clean-clone regeneration of all 351 (H) certificates | `results/P05/reproduction/` | `NO_ERROR_FOUND` |
+| A4: standalone write-up of the M3 statement | `research/P05_M3_THEOREM.md` | `NO_ERROR_FOUND` (1 minor, 2 info) |
+| A5: hidden assumptions, falsification | `research/P05_AUDIT_HIDDEN_ASSUMPTIONS.md`, `tests/p05/audit_hidden.py` | `MINOR_ISSUES` (1 minor, 5 info) |
+
+Earlier: reviewers R1–R3 (scratch; R3 wrote `verifiers/p05_verify_rs`), the mass verification
+`results/P05/verification/`, and the clean-room construction `tests/p05/cleanroom_construct.py`.
+
+**Revision of 2026-09-24.** Sentence-level fixes only; no statement, proof step, base range or
+certificate changed.
+
+* A1: F1 (domains in Lemmas 2.1(c) and 2.2), F2 (role of n ≥ q), F3 (S_n for m = 1, §1), F4 and A5 H3
+  (Remark 2.3′ and §5 item 1), F5 and F6 (Corollary 2.4), F7 (Lemma 2.5), F8 and F9 (Lemma 2.6), F10
+  (Proposition 4.1), F11 (after Proposition 4.2).
+* A2: A2-1 (§6), A2-2 (§7, §5, §10.3), A2-3 (§10.3), A2-4 (§6, §7), A2-6 (§10.1). A2-5 needs no
+  change: it concerns the audit request, not a claim here. The optional restatement of (H) with 349
+  or 348 files was not made (§10.3).
+* A4: A4-1 (§10.2, §6, §7). A4-2 is listed in §12 as an open item. A4-3 (a checked DRAT/LRAT proof
+  for n = 108) was not produced by this revision; see the note at the end of §10.2.
+* A5: H1 (§1, §8), H2 (§1), H3 (with F4), H4 (after Proposition 4.2), H5 (§11.3), H6 (§9).
+* Earlier review findings: the P non-existence for 12 ≤ n ≤ 16 is labelled `VERIFIED_FINITE_RESULT`
+  throughout, with ledger lines appended (§8, §10.2); the CP-SAT and CaDiCaL agreement on the M3 and
+  N3 non-existence results is recorded and kept out of the Main Theorem (§10.2); the sharpness
+  remarks say the bases are sufficient, not minimal (§6, §7, §10.3); the "which construction" notes
+  (§9, §11.3); normalised residues and matching JSON headers in (H) (§5); the reading of Q2 (§1);
+  canonical certificates were not produced (§5); the Rust verifier as a third-author checker of (H)
+  (§11.2).
+* New since the audits: the secondhand MPS divisibility caveat (§10.1, §12), found by an unmerged
+  re-run of audit A4 and re-read by the fixer on 2026-09-24 from the divisible-by-4 repository.
 
 ---
 

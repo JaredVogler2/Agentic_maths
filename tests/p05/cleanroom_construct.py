@@ -300,16 +300,27 @@ def text_claims():
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--lo", type=int, default=17)
-    ap.add_argument("--hi", type=int, default=20000)
-    ap.add_argument("--literal-max", type=int, default=1000)
-    ap.add_argument("--nrandom", type=int, default=200)
-    ap.add_argument("--seed", type=int, default=20260923)
-    ap.add_argument("--rand-lo", type=int, default=20000)
-    ap.add_argument("--rand-hi", type=int, default=10 ** 7)
-    ap.add_argument("--out", default=DEFAULT_OUT)
-    ap.add_argument("--cver", default=None, help="compiled verifiers/p05_verify.c (built if absent)")
+    ap = argparse.ArgumentParser(
+        description="Clean-room re-implementation of the P05 construction of research/P05_PROOF.md "
+                    "(fixed lanes, bases exactly (H)), checked by its own checkers and by the C verifier. "
+                    "Exit status 0 iff every check passes.")
+    ap.add_argument("--lo", type=int, default=17,
+                    help="first length of the P range to construct and check (>= 17; default 17)")
+    ap.add_argument("--hi", type=int, default=20000,
+                    help="last length of the P range, and of the N3 range [41, hi]; if hi < 41 the N3 "
+                         "range is empty and is reported as skipped (default 20000)")
+    ap.add_argument("--literal-max", type=int, default=1000,
+                    help="also run the literal O(n*r) check for n <= this value (default 1000)")
+    ap.add_argument("--nrandom", type=int, default=200,
+                    help="number of random large n checked in addition to 1e5, 1e6, 1e7 (default 200)")
+    ap.add_argument("--seed", type=int, default=20260923, help="seed for the random large n (default 20260923)")
+    ap.add_argument("--rand-lo", type=int, default=20000, help="lower end for the random large n (default 20000)")
+    ap.add_argument("--rand-hi", type=int, default=10 ** 7, help="upper end for the random large n (default 10^7)")
+    ap.add_argument("--out", default=DEFAULT_OUT,
+                    help="output directory for the JSONL certificate streams and summary.json "
+                         "(a scratch directory; default: the session scratchpad)")
+    ap.add_argument("--cver", default=None,
+                    help="path of a compiled verifiers/p05_verify.c; built into --out if absent")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     cver = args.cver or os.path.join(args.out, "p05_verify")
@@ -344,21 +355,28 @@ def main():
                     "first_literal_fails": lit_fails[:3]}
     res["range"]["c_verifier"] = run_c_verifier(cver, path_range, 3, args.hi - args.lo + 1)
 
-    # 2. the intermediate N3 covers for every a in [41, hi], and the section-9 closed form
+    # 2. the intermediate N3 covers for every a in [41, hi], and the section-9 closed form.
+    #    If --hi < 41 this range is empty: it is reported as skipped, not as a failure
+    #    (an empty stream would otherwise make the C verifier exit 2).
     n3fails = []
-    path_n3 = os.path.join(args.out, f"n3_41_{args.hi}.jsonl")
-    with open(path_n3, "w") as fh:
-        for a in range(N3_BASE[0], args.hi + 1):
-            C = N3(a)
-            p = check_cover(a, C, ("N3",))
-            if p:
-                n3fails.append((a, p[:3]))
-            if sorted(C) != sorted(N3_closed_form(a)):
-                closed_mismatch.append(a)
-            fh.write(cert_line(a, C) + "\n")
-    res["N3_range"] = {"count": args.hi - 40, "own_fail_count": len(n3fails),
-                       "first_fails": n3fails[:3], "closed_form_mismatch": closed_mismatch[:5],
-                       "c_verifier_min_modulus_2": run_c_verifier(cver, path_n3, 2, args.hi - 40)}
+    if args.hi < N3_BASE[0]:
+        res["N3_range"] = {"skipped": True, "count": 0,
+                           "reason": f"--hi {args.hi} < {N3_BASE[0]}: no N3 length in [{N3_BASE[0]}, hi]"}
+    else:
+        path_n3 = os.path.join(args.out, f"n3_41_{args.hi}.jsonl")
+        with open(path_n3, "w") as fh:
+            for a in range(N3_BASE[0], args.hi + 1):
+                C = N3(a)
+                p = check_cover(a, C, ("N3",))
+                if p:
+                    n3fails.append((a, p[:3]))
+                if sorted(C) != sorted(N3_closed_form(a)):
+                    closed_mismatch.append(a)
+                fh.write(cert_line(a, C) + "\n")
+        res["N3_range"] = {"skipped": False, "count": args.hi - 40, "own_fail_count": len(n3fails),
+                           "first_fails": n3fails[:3], "closed_form_mismatch": closed_mismatch[:5],
+                           "c_verifier_min_modulus_2": run_c_verifier(cver, path_n3, 2, args.hi - 40)}
+    n3_c_ok = res["N3_range"]["skipped"] or res["N3_range"]["c_verifier_min_modulus_2"]["ok"]
 
     # 3. single large instances and random n
     rng = random.Random(args.seed)
@@ -390,7 +408,7 @@ def main():
     res["ALL_OK"] = (not res["H"]["bad"] and res["H"]["manifest_matches_proof"]
                      and not fails and not lit_fails and res["range"]["c_verifier"]["ok"]
                      and not n3fails and not closed_mismatch
-                     and res["N3_range"]["c_verifier_min_modulus_2"]["ok"]
+                     and n3_c_ok
                      and not big_fails and res["big"]["c_verifier"]["ok"]
                      and not res["mutation"]["own_missed"] and res["mutation"]["c_all_rejected"])
     with open(os.path.join(args.out, "summary.json"), "w") as fh:

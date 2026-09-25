@@ -1,6 +1,6 @@
 # Research Status
 
-**Initialized:** 2026-09-23. **Last updated:** 2026-09-24, about 23:25 UTC: a review of the whole repository added
+**Initialized:** 2026-09-23. **Last updated:** 2026-09-25, after resolving PR #48's P05 status conflict: a review of the whole repository added
 the portfolio overview and the P05 summary below. The P02 section was last changed at about 05:00 UTC, when the active
 target switched to P02 after the P01/P02/P03/P06 triage. The P04 sections below date from 2026-09-23 22:45 to
 2026-09-24 04:20 UTC; see the Audit and Fact-check logs of `results/P04/REPORT.md`.
@@ -21,42 +21,38 @@ and NOT solved.**
 | P06 Gog–Magog bijection | triaged 2026-09-24 (runner-up); not pursued | generators reproduce the known counts for n <= 10; at (7,3) the target is heavily underdetermined (76,505 objects). Probe code not committed | `research/TRIAGE_2026-09-24.md` |
 | P07–P12 discovery engines | not started | – | source guides in `research/P07_*/` … `research/P12_*/` |
 
-## Candidate result: P05 (summarised here; claimed by another session)
-* **Question** (MathOverflow Q2, G. Myerson; `research/P04_SOURCE_DOSSIER.md`): for every n >= 17, is there an IRDCS
-  of [1, n] (distinct moduli, exact partition, every class hit at least twice) whose moduli are all >= 3?
-* **Main Theorem** (`research/P05_PROOF.md`, `PROOF_DRAFT`): yes. It is conditional only on hypothesis (H): 351
-  explicit certificates (P for 17 <= n <= 108, N3 for 41 <= a <= 81, M3 for 109 <= n <= 326), each
-  `VERIFIED_FINITE_RESULT`.
-  * Corollary 8.1: for n >= 1, a cover with minimum modulus >= 3 exists iff n = 11 or n >= 17. The non-existence for
-    3 <= n <= 10 and 12 <= n <= 16 is a two-method `VERIFIED_FINITE_RESULT` (`verifiers/P05_VERIFIERS.md`); n <= 2 is
-    trivial.
-  * Theorem M3 (`research/P05_M3_THEOREM.md`): for 98 <= n <= 107 and every n >= 109 there is a cover with every
-    modulus divisible by 3. The converse (none for n <= 97 or n = 108) is a `TWO_SOLVER_FINITE_RESULT` without
-    certified UNSAT proofs, so the characterisation "iff n ∈ [98, 107] or n >= 109" is a candidate.
-* **Method.** Lane lifting with 3-adic separation. N3 (no modulus divisible by 3) is closed under
-  N3(a) = {(1,2)} ∪ 2·N3(⌊a/2⌋). M3 (every modulus divisible by 3) is closed under
-  M3(n) = {(3,3)} ∪ lift_{3,2}(N3(⌊(n+1)/3⌋)) ∪ lift_{3,1}(M3(⌈n/3⌉)). The covers have O(log² n) classes (255 at
-  n = 10^6).
-* **Verification.**
-  * The 351 (H) files are accepted by four independent checkers (`verifiers/p05_verify.c`, `verifiers/p05_verify.py`,
-    `verifiers/p05_verify_rs/` and a fresh checker). All 351 were regenerated from scratch in a clean clone
-    (`results/P05/reproduction/README.md`).
-  * The constructed covers pass the C verifier for every 17 <= n <= 100000 and at n = 10^6, 10^7, 5·10^7 and 10^8
-    (`results/P05/verification/README.md`).
-  * Audits A1–A5 (`research/P05_AUDIT_LEMMAS.md`, `research/P05_AUDIT_THRESHOLDS.md`, the reproduction README,
-    `research/P05_M3_THEOREM.md`, `research/P05_AUDIT_HIDDEN_ASSUMPTIONS.md`) found no mathematical error. Their
-    findings correct wording and side remarks, e.g. adding n >= 1 to two side statements (A5, finding H1). They are
-    not yet applied: `research/P05_PROOF.md` is unchanged since the audits (SHA-256 `64cd04aa…`).
-* **Prior art.** `NO_MATCH_FOUND_IN_TARGETED_WEB_AUDIT_2026-09-23` (`research/P05_WEB_PRIOR_ART_AUDIT_2026-09-23.md`;
-  snippet-only follow-ups in `research/P05_PRIOR_ART_WEBSEARCH_2026-09-24.md` and `research/P05_M3_THEOREM.md` §8).
-  Novelty label: `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`.
-* **Required before any public claim:**
-  * a human expert review of `research/P05_PROOF.md`;
-  * a full reading of Emanuel's thesis (*Covering systems*, Macquarie University, 2011), which has a chapter on large
-    minimum moduli;
-  * a re-read of the MathOverflow page after 2026-09-23;
-  * a citation search on Myerson–Poon–Simpson (2009) and Emanuel (2012).
-* `research/P05_STATUS.md` still records the 2026-09-23 claim ("in progress"); the files above are current.
+## P05 (branch `claude/optimistic-euler-em45dv`): candidate theorem, phase complete
+* **Active target:** P05 = MathOverflow Q2. Is there, for every n >= 17, an IRDCS of length n (distinct moduli
+  m_i >= 2; every x in [1,n] satisfies exactly one congruence; every congruence has >= 2 solutions in [1,n]) whose
+  minimum modulus is >= 3?
+* **Exact current objective:** done for this phase: fix the audit findings and package the candidate
+  (`results/P05/2026-09-24_candidate/`). Next: human expert review and the remaining bibliographic checks.
+* **Open-status check date:** 2026-09-23 (dossier: Q2 open on MathOverflow, answer edited 2026-08-17). Web prior-art
+  audits on 2026-09-23 and 2026-09-24 (`research/P05_WEB_PRIOR_ART_AUDIT_2026-09-23.md`,
+  `research/P05_PRIOR_ART_WEBSEARCH_2026-09-24.md`, `research/P05_M3_THEOREM.md` §8) found no statement of the theorem.
+* **Methods:** CP-SAT base searches and a lane-split search; lane lifting with a 3-adic separation (N3 covers closed
+  under doubling, M3 covers under a three-lane step); two strong inductions from finite bases; three verifiers
+  (Python, C, Rust); CaDiCaL/Kissat and exhaustive enumeration for the non-existence side.
+* **Strongest result:** candidate theorem (`research/P05_PROOF.md`): for every n >= 17 an IRDCS of length n with
+  minimum modulus >= 3 exists, and for every n >= 109 one with every modulus divisible by 3. `PROOF_DRAFT`,
+  conditional on (H), 351 certificates (N3 41–81, M3 109–326, P 17–108), a `VERIFIED_FINITE_RESULT`. Stronger
+  candidate (`research/P05_M3_THEOREM.md`): all moduli divisible by 3 for 98 <= n <= 107 and every n >= 109; candidate
+  characterisation "exactly n >= 98 except 108", whose non-existence side is a `TWO_SOLVER_FINITE_RESULT`. Novelty
+  `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`; publication `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM`.
+* **Verification status:** five agent audits (A1–A5) found no mathematical error; their minor findings were applied
+  (`research/P05_PROOF.md` §13). All 351 (H) files were regenerated from scratch in a clean clone and accepted by four
+  checkers (A3). Constructed covers were verified for every n <= 10^5 and at sizes up to 10^8. No human expert review
+  yet.
+* **Compute spent (estimate):** about 8–10 CPU-hours in total: 2.5 CPU-hours of ledgered base searches, about
+  2.7 for A3's regeneration, and the rest in audits, SAT runs and enumerations.
+* **Next three experiments:** (1) review and archive the DRAT proofs of M3 non-existence (n = 3..97 and 108) reported
+  by an unmerged re-run of audit A4, and add DRAT proofs for the N3 non-existence (a <= 40); (2) a Lean formalisation
+  of the lane lemma, the two recursion steps and the inductions (the finite part stays with the verifiers);
+  (3) exploratory: MPS question (1), large minimum modulus for all large n, by the same lane-lifting method.
+* **Blockers:** Emanuel's thesis and the MathOverflow page have not been read in full. A third-party note says
+  (secondhand) that MPS 2009 "records the cases k = 2 and k = 3" of an "all moduli divisible by k" question; the
+  2026-09-23 audit read an accessible copy of MPS 2009 but does not mention this, so MPS 2009 must be re-read before any
+  claim about the divisible-by-3 statement. Human expert review is pending.
 
 ## Active target: P02, rational Diophantine septuple (since 2026-09-24)
 * **Question:** find seven pairwise-distinct nonzero rationals a1..a7 with a_i·a_j + 1 a rational square for all 21
@@ -119,8 +115,8 @@ and NOT solved.**
 * The H = 2 case is the ordinary IRDCS (Myerson–Poon–Simpson 2009).
 * The frozen statement is in `research/P04_SOURCE_DOSSIER.md`. The artifact index is `results/P04/README.md`.
 
-P05 (the min-modulus >= 3 variant) is claimed by another session; see `research/P05_STATUS.md`. Its candidate result
-is summarised in "Candidate result: P05" above.
+P05 (the min-modulus >= 3 variant) is worked on by another session; see `research/P05_STATUS.md`. Its candidate result
+is summarised in the P05 section above.
 
 ## Exact current objective
 There are three objectives, in order:
