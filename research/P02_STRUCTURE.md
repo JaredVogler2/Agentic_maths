@@ -733,8 +733,8 @@ for that reason, and because no generator of any rank-1 member is known.
 * **New numerical objects.** No new sextuple, almost-septuple or septuple is claimed. The only new numbers are the
   order-4 triples n = 2..8 of section 6.3 (verified above) and the curve C8.
 * **Tests.** `python3 tests/p02/test_structure.py` ran 51 tests OK (1 skipped: the slow one) in about 40 s on
-  2026-09-25, with PARI 2.15.4 (cypari2), sympy 1.14.0, Python 3.11.15, gcc 13.3.0 and GMP 6; `P02_SLOW=1` also ran
-  the slow R3 test (89 s, OK). The tests re-derive:
+  2026-09-25, with PARI 2.15.4 (cypari2), sympy 1.14.0, Python 3.11.15, gcc 13.3.0 and GMP 6. With `P02_SLOW=1`
+  all 51 ran OK, in 127 s. The tests re-derive:
   * every relation list, with independent code (their own square test and d±/e± formulas);
   * Appendix A, compared byte for byte with the generator;
   * every extension list, the S₅ symmetry and all 10 splits;
@@ -751,9 +751,10 @@ for that reason, and because no generator of any rank-1 member is known.
   * the ranks quoted in sections 2.1, 3.3 and 6.3 (spot checks), and the agreement of the curve worker with
     `mw.TripleMW`;
   * both verifiers.
-* **Source state.** Working tree on top of commit f404fd0; this workflow step does not commit. Other agents were
-  editing `src/p02/extend.py`, `src/p02/mw.py` and `tests/p02/test_extend.py` at the same time. The census depends
-  on `mw.py` only for PARI data (`TripleMW`, `triple_model`, `new_pari`).
+* **Source state.** Working tree on top of commit f404fd0; this workflow step does not commit. The working tree
+  also holds other agents' uncommitted changes to `src/p02/extend.py`, `src/p02/mw.py` and
+  `tests/p02/test_extend.py`. The census uses `mw.py` only for PARI data (`TripleMW`, `triple_model`, `new_pari`,
+  `fraction_to_gen`, `HEIGHT_BITS`).
 
 ## 9. Caveats
 
