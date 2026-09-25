@@ -89,7 +89,6 @@ import argparse
 import datetime
 import hashlib
 import json
-import math
 import os
 import platform
 import socket
@@ -101,7 +100,7 @@ from fractions import Fraction
 from itertools import combinations, product
 from math import gcd, isqrt
 from pathlib import Path
-from typing import Callable, Dict, Iterator, List, Optional, Sequence, Tuple
+from typing import Dict, Iterator, List, Optional, Sequence, Tuple
 
 if hasattr(sys, "set_int_max_str_digits"):
     sys.set_int_max_str_digits(0)
@@ -561,6 +560,7 @@ class SeedStore:
         self.state_path = self.out / (name + ".state.json")
         self.runs_path = self.out / (name + ".runs.jsonl")
         self.pair_scan = pair_scan
+        self.seeds_path.touch()            # the seed file exists (possibly empty) for every run
         self.repaired = {p.name: _repair_jsonl(p) for p in
                          (self.seeds_path, self.units_path, self.pairs_path, self.runs_path)}
         st = None

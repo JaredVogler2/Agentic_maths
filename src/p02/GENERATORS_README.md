@@ -34,7 +34,7 @@ Other files of a run `<name>`:
 | file | content |
 |---|---|
 | `<name>.units.jsonl` | one line per work unit (a t, a Kubert u, or a triple): status, rank data, the certified census (gibbs), the base keys used, and timings. Negative results are recorded here |
-| `<name>.pairs.jsonl` | almost-septuples found by pairing this run's sextuples with each other and with `known.py`'s. Each is checked by both verifiers, which must REJECT it at exactly the pair (6, 7). All four runs left it empty |
+| `<name>.pairs.jsonl` | almost-septuples found by pairing this run's sextuples with each other and with `known.py`'s. Each is checked by both verifiers, which must REJECT it at exactly the pair (6, 7). Every measured run left it empty (no such file was written) |
 | `<name>.state.json` | the state: generator, parameters, next unit, counters, cumulative CPU and wall time |
 | `<name>.runs.jsonl` | one line per invocation: argv, git commit, the SHA-256 of the 7 code files, library versions, host, start and end, CPU, units and stop reason |
 | `<name>.log` | console log of the measured run |
@@ -132,8 +132,9 @@ torsion Z/2×Z/6. It may therefore contain these hubs. This is not checked offli
   the unit line. The measured runs had 0 rejections and 0 zero squares.
 * **Determinism.** Units come in a fixed order, and `setrand(rand_seed)` precedes every
   randomised PARI call (in `TripleMW` and in the Kubert rank step). Seed lines contain no
-  timestamps. The test runs each generator twice and compares the seed files byte for byte and
-  the unit lines apart from their timings.
+  timestamps. The test runs dkms and order3 twice and compares the seed files byte for byte and
+  the unit lines apart from their timings. `results/P02/seeds/reproduce_prefix.py` re-runs a
+  prefix of every stored run with the current code and compares it the same way (section 5).
 * **Resume.** The writes of a unit happen in this order: seed lines (fsync), then the unit line
   (fsync), then the state (atomic rename).
   * On start, the store truncates any partial last line.
@@ -179,38 +180,71 @@ extends a run. Changing a parameter needs a new `--name`. Every generator parame
 ## 5. Measured yields (2026-09-25, shared 4-CPU VM, load 3–4, two runs at a time, nice 5)
 
 CPU time is process plus children, so verifier time is included. The source is
-`results/P02/seeds/REPORT.json` (`report`).
+`results/P02/seeds/REPORT.json` (written by `report`). Each generator stayed within 15 CPU-minutes:
+dkms 9.85 + 2.29, order3 9.69, gibbs 7.60 + 3.40.
 
-| run | CPU min | units | sextuples (all distinct) | per CPU-min | distinct hubs / bases | overlap with known.py | largest element |
+| run | CPU min | units | sextuples (all distinct) | per CPU-min | hubs / base quintuples | overlap with known.py | largest element |
 |---|---|---|---|---|---|---|---|
-| `dkms` | 9.85 | 460 t (h(t) ≤ 28) | 201 | 20.4 | 125 hubs | **all 10** family sextuples | 264 digits (median 78) |
+| `dkms` (spec defaults: max effort 3, isogeny search) | 9.85 | 460 t (h(t) ≤ 28) | 201 | 20.4 | 125 hubs | **all 10** family sextuples | 264 digits (median 78) |
+| `dkms_fast` (`--max-effort 1 --no-isogeny-search`) | 2.29 | 1,009 t (h(t) ≤ 41) | 304 | 133.0 | 190 hubs | **all 10** | 266 digits (median 78) |
 | `order3` | 9.69 | 5,230 u (h(u) ≤ 65) | 1,294 | 133.6 | 647 irregular hubs | 0 | 257 digits (median 43) |
-| `gibbs` | TBD | TBD | TBD | TBD | TBD | 0 | – |
-| `gibbs_coset` | TBD | TBD | TBD | TBD | TBD | 0 | – |
+| `gibbs` (regular quintuples, B = 100) | 7.60 | 530 triples (h ≤ 26 of the 40 list) | **0** | 0 | 529 quintuples, all certified | 0 | – |
+| `gibbs_coset` (coset variant, B = 100) | 3.40 | 46 triples (h ≤ 12) | **0** | 0 | 101 quintuples, all certified | 0 | – |
 
-Between the runs: dkms & order3 share no key. The union has 1,495 distinct sextuples. The
-cross-scan found no almost-septuple and no septuple candidate among the union plus `known.py`.
-`audit`: every line ACCEPT/ACCEPT under both verifiers (TBD).
+**Across the runs.**
+* dkms and dkms_fast share 185 keys. The 16 found only by dkms come from hubs whose rank needed
+  effort ≥ 2 or the isogeny search.
+* No other pair of runs shares a key. The union has **1,614 distinct sextuples**, 10 of them known.
+* The cross-scan covered 1,799 records plus `known.py`: **no almost-septuple and no septuple
+  candidate**.
+* `audit` (both verifiers on every line): 1,799 lines, all ACCEPT/ACCEPT, no zero squares.
+  `AUDIT.json` has the hashes of the files.
+* `reproduce_prefix.py` re-ran with the final `generators.py` the first 120 units of dkms, 300 of
+  dkms_fast, 1,500 of order3, 150 of gibbs and 12 of gibbs_coset. Every seed file was
+  byte-identical, and every unit line identical apart from timings (`reproduce_prefix.log`;
+  final `generators.py` SHA-256 `456408b97b10…`). So
+  the stored seeds match the final code, although the runs themselves recorded earlier SHA-256s
+  of `generators.py` in `*.runs.jsonl`. The changes since then are in provenance, reporting and
+  the septuple-candidate path, not in generation.
 
 **Where the time goes.**
 * `dkms`, 460 units:
   * 151 were repeated hubs and 2 were degenerate t.
   * 699 of the 838 s went to the 66 hubs whose rank stayed uncertified: rank bounds [0, 2] or
     [1, 1] with no point found. ellrank ran to effort 3 there, and then the isogeny-class search.
-  * The 135 positive-rank hubs took 156 s.
-  * The isogeny search certified 25 hubs, which gave generators of large height.
-  * With `--max-effort 1 --no-isogeny-search` the rate would be roughly 4× higher (estimate from
-    the unit ledger), at the cost of the large-generator hubs.
+  * The 137 hubs with a point of infinite order took 156 s.
+  * dkms_fast skips that work and is 6.5× faster per CPU-minute. It loses the hubs whose
+    generators need effort ≥ 2 or an isogenous curve: 16 of dkms's 201 sextuples.
+  * For seeding, dkms_fast is the better default. dkms is the certified-rank reference.
 * `order3`, 5,225 curves:
   * 2,834 had positive rank and a point found.
   * They gave 737 order-3 hubs (660 irregular, 77 regular).
-  * 647 hubs were used: 348 of rank 1, 287 of rank 2, 12 of rank 3, all certified. Each gave
-    its 2 sextuples.
-* `gibbs`: TBD
+  * 647 hubs were used: 348 of rank 1, 287 of rank 2, 12 of rank 3, all certified. Each gave its
+    2 sextuples.
+  * Per record: median ĥ(d) = 39.7, median largest element 43 digits.
+  * Every record has the three regular quintuples T ∪ {d, e₊}, T ∪ {d, e₋} and T ∪ {e₊, e₋}.
+    1,290 records have no other regular sub-structure, which is census type R3:0 R4:0 R5:3.
+  * Four records carry an extra relation, which gives them a different type:
+    * three contain a regular triple formed by two hub elements and one of d, e±;
+    * one contains a regular quadruple {t₁, t₂, d, e₋}.
 
-## 6. Tests (`python3 tests/p02/test_generators.py`)
+    The `structure` field flags these four for the miner.
+  * All 505 dkms/dkms_fast records have exactly the family type: R3 {t₁, t₂, t₃} and the three
+    R5.
+* `gibbs`: 529 regular quintuples T ∪ {d±(T), e}, each with a certified engine census at
+  B = 100. The engine used a curve of rank 1 (225 times), 2 (298) or 3 (6). It visited 10,372 coset
+  points in all, a median of 20 per quintuple, at a median of 0.73 s per quintuple.
+  * 335 of the 530 triples are regular (Euler-type).
+  * No census found an extension, and the regular closure found none.
+  * So, conditional on (A1)–(A3) of the engine, no quintuple T ∪ {d, e} built from a triple of
+    height ≤ 26 has a sixth element of canonical height ≤ 100 on the chosen curve. The censuses
+    are in `gibbs.units.jsonl`.
+  * The coset variant: 101 quintuples over irregular quadruples, with d among the 4 smallest coset
+    points of ĥ ≤ 30. Also no extension. Its median time was 1.1 s per quintuple, but up to 32 s.
 
-TBD tests. They cover:
+## 6. Tests (`python3 tests/p02/test_generators.py`, 21 tests, about 40 s)
+
+All 21 pass. They cover:
 * the helpers, checked with this file's own Fraction/isqrt code: the triple list against a
   brute force, the order-3 identity against the group law, the regular closure, and
   triple_from_points;
@@ -218,41 +252,58 @@ TBD tests. They cover:
   * dkms gives exactly the 10 known family sextuples for t ∈ {3/2, 4/3, 3, 5/2, 4}, and a
     certified rank 0 for t = 2;
   * gibbs builds Euler's quintuple from {1, 3, 8}, with an empty certified census up to 60;
-  * gibbs in the coset variant rebuilds Gibbs 1999;
+  * gibbs in the coset variant rebuilds the Gibbs 1999 sextuple from {a1, a2, a3};
   * order3 gives the known T(3/2) sextuple from the regular hub of u = −1/7, and the
-    hand-verified irregular hub of u = 2/3;
-* determinism, and resume after the three kinds of interruption;
-* the parameter-mismatch refusal, budget 0, and the CLI (run/report/audit, usage error);
-* the verification gate (bad, duplicate and repeated-element candidates);
+    hand-verified irregular hub {−39/2, −448/39, −3/104} of u = 2/3, with its roots and 3R = O
+    checked by the test's own group law;
+* determinism, and resume after the three kinds of interruption (for dkms and order3);
+* the parameter-mismatch refusal (through the state and through the unit-line hash), budget 0,
+  and the CLI (run/report/audit, usage error exit 2);
+* the verification gate: bad, duplicate-up-to-sign and repeated-element candidates;
 * the pair scan: it rebuilds the known seed-1 almost-septuple, verified REJECT at (6, 7);
-* the septuple path, with a patched candidate directory: both outputs are written and the run
-  stops;
+* the stop-and-save path, with a patched candidate directory and captured output. A 7-set the
+  verifiers reject is saved as FLAGGED_REJECTED. With the verifier verdict patched to ACCEPT it
+  is saved as SEPTUPLE_CANDIDATE, and the run stops in both cases;
 * the stored seed files: well-formed lines with canonical keys, and both verifiers accept every
   line.
 
 ## 7. Open issues
 
-* **gibbs (as specified) yields TBD.** Its base quintuples contain a regular quadruple. None of
-  the 21 known sextuples has that shape: their regular quintuples sit over irregular quadruples
-  (research/P02_STRUCTURE.md §3.1). The small triples are mostly regular triples, whose curves
-  have rank 1. At B = 100 the engine visits only 5–7 points on them. The engine's certified
-  censuses are still useful as negative results, and they are kept in `gibbs.units.jsonl`.
+* **gibbs (as specified) yields nothing at this scale.** Its base quintuples contain a regular
+  quadruple. None of the 21 known sextuples has that shape: their regular quintuples sit over
+  irregular quadruples (research/P02_STRUCTURE.md §3.1). The small triples are mostly regular
+  (Euler-type), and the engine's lowest-rank curves have rank 1–2, so B = 100 covers only about 20
+  coset points. The coset variant has the right shape, and the test shows that it rebuilds
+  Gibbs 1999. But the known sextuples come from triples of height of order 10²–10³ (Gibbs 1999:
+  {11/192, 35/192, 155/27}), and at about 1 s per quintuple an exhaustive height ordering cannot
+  get there. A useful gibbs needs a much larger B on rank-1 curves (cheap, but above the brief's
+  100) or a targeted choice of triples.
 * **Element sizes.** dkms and order3 seeds reach 250+ digits. That is ĥ up to 300 on the hub
   curve, because the heights of rank-1 multiples grow like v². `--height-max` and `--per-hub`
-  limit this. The miner may want to sort seeds by size.
-* **Uncertified dkms hubs** (rank bounds [1, 1] with no point found, or [0, 2]) are skipped. They
-  cost most of the dkms time. A Heegner point or a larger effort would recover some of them.
+  limit this. The miner may want to take seeds in order of size (the smallest order3 seed is
+  {−289/252, −108/119, 49/68, 17204/105903, 97812/114359, −455/612}).
+* **Uncertified dkms hubs** (rank bounds [1, 1] with no point found, or [0, 2]) produce nothing.
+  They cost 83 % of the dkms time. A Heegner point or a larger effort would recover some of them.
 * **order3 coverage.** For each curve, only S with |nᵢ| ≤ 2 in the LLL basis is tried. The hubs
   of one curve are the rational points of a genus-2 curve (§1.3 of the structure note), so they
-  are finite, and a larger box finds more. Kubert parameters u that give isomorphic curves are
-  deduplicated only through the hub keys.
+  are finite, and a larger `--s-box` finds more. Kubert parameters u that give isomorphic curves
+  are deduplicated only through the hub keys. The rank step uses ellrank's points saturated only
+  at primes ≤ 100. That affects which hubs are found, but not the correctness of any seed: every
+  hub and every sextuple is re-checked exactly and by both verifiers.
+* **The DKMS mechanism is self-limiting.** In a dkms or order3 seed, the natural next element of
+  {T, d, e₊} is e₋, which is already present (the order-3 obstruction, frozen statement §4).
+  These seeds reach the miner as quintuples of a new shape. An almost-septuple would still need a
+  second, accidental extension.
 * **Novelty is unverified.** The irregular order-3 hubs are probably part of DKMS 2017 (recalled
-  from memory). A web-enabled check is needed before calling any seed new, as the frozen
-  statement §6 requires.
-* **Not implemented:** the DKP 2019 matching type ({a,b,c,d} and {a,b,e,f} regular, {a,c,d,e,f}
-  a regular quintuple). In torus coordinates on the hub pair {a, b}, the condition
-  F₅(a, c, d, e, f) = 0 splits into four curves of bidegree (4, 4). The Gibbs 1999 point lies on
-  one of them, and a search over λ₁ of height ≤ 24 found no other rational point. The twin-d
-  quintuples (d₊d₋+1 = □, i.e. a²+b²+c²−2ab−2ac−2bc−3 = □) are plentiful (362 twin-d triples
-  with elements of height ≤ 100). But their certified extensions at B = 100, and their regular
-  closure, gave no sextuple on the first 30. Both are left for later.
+  from memory, with torsion Z/2×Z/6). A web-enabled check is needed before calling any seed new,
+  as the frozen statement §6 requires.
+* **Not implemented** (tried and left for later):
+  * The DKP 2019 matching type: {a,b,c,d} and {a,b,e,f} regular, {a,c,d,e,f} a regular
+    quintuple. In torus coordinates on the hub pair {a, b}, the regular-quadruple extension is
+    multiplication by (r, 1) on the norm-one torus x² − ab·y² = 1. The condition
+    F₅(a, c, d, e, f) = 0 then splits into four curves of bidegree (4, 4) in the torus parameters
+    (λ₁, λ₂). The Gibbs 1999 point lies on one of them, and a search over λ₁ of height ≤ 24 found
+    no other rational point on it.
+  * Twin-d quintuples: d₊d₋ + 1 = a²+b²+c²−2ab−2ac−2bc−3 = □. They are plentiful: 362 twin-d
+    triples have elements of height ≤ 100. But their certified extensions at B = 100, and their
+    regular closure, gave no sextuple on the first 30.

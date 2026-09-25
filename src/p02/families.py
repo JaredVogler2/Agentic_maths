@@ -252,3 +252,164 @@ def closure_extensions(K: Sequence, max_missing: int = 1) -> List[Tuple[Fraction
         if len(bad) <= max_missing:
             res.append((z, bad, why))
     return res
+
+
+# ============================================================================
+# 4. symbolic checks of the P4 reduction (sympy)
+# ============================================================================
+def p4_symbolic_checks() -> Dict[str, bool]:
+    """Sympy proofs of the identities of section 2 of the module docstring (about 3 s).
+
+    walk_step        d_+(p,q,u) is the x-value of M (alpha, beta) (conic relation used)
+    octic_factor     R5{q, v-1, v0, v1, v2} as an octic in S = v0 + v1 is divisible by f(S; p, rho)
+                     and by f(S; p, -rho) (quotient of degree 4)
+    disc             disc_S f = 16 p^2 rho^2 (rho^2-1)(rho^2+p rho-1)^2 [(rho^2-1)p^2 + 2 rho^3 p + rho^2(rho^2-1)]
+    conic_param      f(p4_S(rho,u); p4_p(rho,u), rho) = 0 identically
+    D2               D2 * 4u^2(rho^2-1)^2(rho+u)^2(2rho^3-rho+u)^2 = h1 h2
+    gamma            (p v0 + 1)(p v1 + 1) = c^2 with c explicit, and 2(a + c) = h2/(4u^2(rho^2-1)^2),
+                     2(a - c) = h1/(4u^2(rho^2-1)^2) with a = p S/2 + 1; hence (p v0 + 1) h2 is a square
+                     whenever v0 is rational: p v0 + 1 = a + (p/2) z and (a + c + (p/2) z)^2 = 2(a+c)(p v0 + 1).
+    """
+    import sympy as sp
+
+    out: Dict[str, bool] = {}
+    p, r, S, u, al, be = sp.symbols("p rho S u alpha beta")
+    q = (r ** 2 - 1) / p
+    # walk step: with u = (alpha^2 - 1)/p and q alpha^2 - p beta^2 = q - p
+    uu = (al ** 2 - 1) / p
+    a1 = r * al + p * be
+    dplus = p + q + uu + 2 * p * q * uu + 2 * r * al * be
+    expr = sp.together((a1 ** 2 - 1) / p - dplus)
+    num = sp.expand(sp.numer(expr))
+    num = sp.rem(sp.Poly(num, be), sp.Poly(be ** 2 - (q * al ** 2 - q + p) / p, be)).as_expr()
+    out["walk_step"] = sp.simplify(num) == 0
+    sg = p + q
+    L = 4 * r ** 2 - 2
+    P01 = (S - sg) ** 2 / (4 * r ** 2) - 1
+    sumE = 4 * sg + (4 * r ** 2 - 3) * S
+    prodE = 4 * sg ** 2 + 2 * sg * (L - 1) * S + (L + 1) ** 2 * P01 - L * S ** 2
+    abc = q * P01
+    LHS = abc * prodE + 2 * abc + q + S - sumE
+    RHS = 4 * (q ** 2 * P01 + q * S + 1) * (P01 + 1) * (prodE + 1)
+    N = sp.Poly(sp.expand(sp.numer(sp.together(LHS ** 2 - RHS))), S)
+    c2, c1, c0 = (sp.sympify(str(c)) for c in ("p**2*(rho**2 - 1)",
+        "-4*p*rho**6 - 8*p**2*rho**5 + (-4*p**3 + 6*p)*rho**4 + 12*p**2*rho**3 + 2*p**3*rho**2 - 4*p**2*rho + 2*p**3 - 2*p",
+        "4*rho**8 + (-8*p**2 - 11)*rho**6 - 4*p*rho**5 + (4*p**4 + 2*p**2 + 9)*rho**4 + (-12*p**3 + 8*p)*rho**3"
+        " + (-3*p**4 + 4*p**2 - 1)*rho**2 + (4*p**3 - 4*p)*rho - (p**2 - 1)**2"))
+    fS = c2 * S ** 2 + c1 * S + c0
+    Q1, R1 = sp.div(N, sp.Poly(fS, S))
+    Q2, R2 = sp.div(Q1, sp.Poly(fS.subs(r, -r), S))
+    out["octic_factor"] = R1.is_zero and R2.is_zero and Q2.degree() == 4
+    disc = sp.discriminant(fS, S)
+    target = 16 * p ** 2 * r ** 2 * (r ** 2 - 1) * (r ** 2 + p * r - 1) ** 2 * (
+        (r ** 2 - 1) * p ** 2 + 2 * r ** 3 * p + r ** 2 * (r ** 2 - 1))
+    out["disc"] = sp.expand(disc - target) == 0
+    pu = (2 * r ** 4 + 2 * u * r ** 3 - r ** 2 + u ** 2) / (2 * u * (1 - r ** 2))
+    Su = (-16 * r ** 10 + 12 * r ** 8 - 48 * u * r ** 7 - 16 * u ** 2 * r ** 6 + 40 * u * r ** 5
+          + (-4 * u ** 2 - 1) * r ** 4 + (-8 * u ** 3 - 8 * u) * r ** 3 - 2 * u ** 2 * r ** 2
+          + (-u ** 4 + 4 * u ** 2)) / (2 * u * (r ** 2 - 1) * (2 * r ** 4 + 2 * u * r ** 3 - r ** 2 + u ** 2))
+    out["conic_param"] = sp.expand(sp.numer(sp.together(fS.subs({p: pu, S: Su}, simultaneous=True)))) == 0
+    h1 = (16 * r ** 10 - 16 * r ** 9 - 12 * r ** 8 + (48 * u + 16) * r ** 7 + (16 * u ** 2 - 40 * u) * r ** 6
+          + (-16 * u ** 2 - 40 * u - 4) * r ** 5 + (12 * u ** 2 + 36 * u + 1) * r ** 4
+          + (8 * u ** 3 + 4 * u ** 2 + 8 * u) * r ** 3 + (-4 * u ** 3 - 14 * u ** 2 - 8 * u) * r ** 2
+          + (u ** 4 + 4 * u ** 2))
+    h2 = h1.subs({r: -r, u: -u}, simultaneous=True)
+    qu = (r ** 2 - 1) / pu
+    P01u = (Su - pu - qu) ** 2 / (4 * r ** 2) - 1
+    D2 = Su ** 2 - 4 * P01u
+    den = 4 * u ** 2 * (r ** 2 - 1) ** 2 * (r + u) ** 2 * (2 * r ** 3 - r + u) ** 2
+    out["D2"] = sp.expand(sp.numer(sp.together(D2 * den - h1 * h2))) == 0
+    Ng = pu ** 2 * P01u + pu * Su + 1
+    cc = r ** 2 * (4 * r ** 7 - 4 * r ** 5 + 10 * u * r ** 4 + (4 * u ** 2 + 1) * r ** 3 - 9 * u * r ** 2
+                   - u ** 2 * r + (u ** 3 + 2 * u)) / (2 * u ** 2 * (r ** 2 - 1) ** 2)
+    aa = pu * Su / 2 + 1
+    out["gamma"] = (sp.expand(sp.numer(sp.together(Ng - cc ** 2))) == 0
+                    and sp.expand(sp.numer(sp.together(2 * (aa + cc) - h2 / (4 * u ** 2 * (r ** 2 - 1) ** 2)))) == 0
+                    and sp.expand(sp.numer(sp.together(2 * (aa - cc) - h1 / (4 * u ** 2 * (r ** 2 - 1) ** 2)))) == 0)
+    return out
+
+
+# ============================================================================
+# 5. P4 census (PARI): points of w^2 = h1(rho, u) on each rho-fibre, filtered by h2 = square
+# ============================================================================
+def _rationals_by_height(h: int) -> List[Fraction]:
+    from math import gcd
+    s = set()
+    for d in range(1, h + 1):
+        for n in range(-h, h + 1):
+            if gcd(n, d) == 1:
+                s.add(Fraction(n, d))
+    return sorted(s, key=lambda t: (max(abs(t.numerator), t.denominator), t))
+
+
+def p4_fibre_points(rho, bound: int, pari=None) -> List[Fraction]:
+    """u with h1(rho, u) and h2(rho, u) both squares, h1-point of naive height <= bound (hyperellratpoints)."""
+    if pari is None:
+        import cypari2
+        pari = cypari2.Pari()
+    r = Fraction(rho)
+    # h1(rho, u) as an integral polynomial in u
+    coeffs = [p4_h1_coeff(r, k) for k in range(5)]
+    from math import lcm
+    D = 1
+    for c in coeffs:
+        D = lcm(D, c.denominator)
+    pol = pari("Pol([%s], 'u)" % ",".join(str(int(c * D)) for c in reversed(coeffs)))
+    pts = pari.hyperellratpoints(pol, bound)
+    out = set()
+    for P in pts:
+        u0 = Fraction(str(P[0]))
+        if is_square(p4_h2(r, u0)) and is_square(p4_h1(r, u0)):
+            out.add(u0)
+    return sorted(out)
+
+
+def p4_h1_coeff(rho, k: int) -> Fraction:
+    """Coefficient of u^k in h1(rho, u)."""
+    r = Fraction(rho)
+    c = {4: Fraction(1), 3: 8 * r ** 3 - 4 * r * r,
+         2: 16 * r ** 6 - 16 * r ** 5 + 12 * r ** 4 + 4 * r ** 3 - 14 * r * r + 4,
+         1: 48 * r ** 7 - 40 * r ** 6 - 40 * r ** 5 + 36 * r ** 4 + 8 * r ** 3 - 8 * r * r,
+         0: 16 * r ** 10 - 16 * r ** 9 - 12 * r ** 8 + 16 * r ** 7 - 4 * r ** 5 + r ** 4}
+    return c[k]
+
+
+def p4_census(height: int, bound: int, checkpoint: Optional[str] = None, log=None) -> dict:
+    """All P4 sextuples found on the fibres rho of height <= height with h1-points of height <= bound.
+
+    Resumable through ``checkpoint`` (JSON).  Skips rho in {0, +-1, +-1/2} (degenerate fibres:
+    pq = -1, 0, -3/4 give walks of period 2 or 3).  Returns {"height", "bound", "done", "hits"}.
+    """
+    import cypari2
+    pari = cypari2.Pari()
+    state = {"height": height, "bound": bound, "done": [], "hits": []}
+    if checkpoint and os.path.exists(checkpoint):
+        with open(checkpoint) as fh:
+            state = json.load(fh)
+    done = set(state["done"])
+    for k, r in enumerate(_rationals_by_height(height)):
+        if r in (0, 1, -1, Fraction(1, 2), Fraction(-1, 2)) or fmt(r) in done:
+            continue
+        for u0 in p4_fibre_points(r, bound, pari):
+            try:
+                d = p4_from_ru(r, u0)
+            except (ValueError, ZeroDivisionError):
+                continue
+            if d.elements is not None:
+                rec = {"rho": fmt(r), "u": fmt(u0), "elements": [fmt(x) for x in d.elements]}
+                state["hits"].append(rec)
+                if log:
+                    print("P4", rec, file=log, flush=True)
+        state["done"].append(fmt(r))
+        if checkpoint and len(state["done"]) % 25 == 0:
+            _atomic_json(checkpoint, state)
+    if checkpoint:
+        _atomic_json(checkpoint, state)
+    return state
+
+
+def _atomic_json(path: str, obj) -> None:
+    tmp = path + ".tmp"
+    with open(tmp, "w") as fh:
+        json.dump(obj, fh, indent=1)
+    os.replace(tmp, path)
