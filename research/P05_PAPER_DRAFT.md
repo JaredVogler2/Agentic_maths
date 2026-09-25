@@ -1,16 +1,18 @@
 # Incongruent restricted disjoint covering systems of every length n ≥ 17 with all moduli at least 3 (a candidate theorem)
 
-*Draft paper for P05 = MathOverflow question 462981, question Q2. File `research/P05_PAPER_DRAFT.md`, 2026-09-25.*
+*Draft paper for P05 = MathOverflow question 462981, question Q2. File `research/P05_PAPER_DRAFT.md`, 2026-09-25.
+Revised later on 2026-09-25 (about 09:35 UTC) with the results of the primary-source prior-art audit [PA3], in the
+label table, the Abstract, §1, §3, §9, §12 and the References.*
 
 | item | label |
 |---|---|
 | Main Theorem (§8) | **candidate theorem**: `PROOF_DRAFT`, conditional on (H) |
 | (H): the 351 certificate files of §7 | `VERIFIED_FINITE_RESULT` |
-| Theorem C (§9.1): every modulus divisible by 3, for 98 ≤ n ≤ 107 and every n ≥ 109 | candidate theorem: `PROOF_DRAFT`, conditional on 269 certificate files |
+| Theorem C (§9.1): every modulus divisible by 3, for 98 ≤ n ≤ 107 and every n ≥ 109 | candidate theorem: `PROOF_DRAFT`, conditional on 269 certificate files; `PARTIAL_PRIOR_ART`, since some such IRDCS were known (n = 129 [MPS07, MPS09], n = 99 [Ema11]; §3.5) |
 | Non-existence (§9.2): no cover at all for n ≤ 10 and 12 ≤ n ≤ 16 | `VERIFIED_FINITE_RESULT` |
 | Non-existence (§9.2): no all-divisible-by-3 cover for n ≤ 97 and n = 108; no cover without multiples of 3 for 11 ≤ a ≤ 33, a = 35, a = 40 | `TWO_SOLVER_FINITE_RESULT`; not used in the Main Theorem or in Theorems A–C |
 | Characterisation (§9.3): all moduli divisible by 3 is possible exactly for n ≥ 98, n ≠ 108 | **candidate characterisation**; its "only if" half is a `TWO_SOLVER_FINITE_RESULT` |
-| Novelty | `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`, with the secondhand prior-art caveat of §3.5 |
+| Novelty | Main Theorem: `NO_PRIOR_STATEMENT_FOUND_2026-09-25`, hence `APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW` (the bibliographic review is complete, [PA3]); Theorem C: `PARTIAL_PRIOR_ART` (§3.5) |
 | Publication status | `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM` |
 
 **Authorship and review.** This draft was written by an AI agent, another instance of the same LLM that wrote the
@@ -34,8 +36,9 @@ valuation. It uses two auxiliary families, "no modulus divisible by 3" and "ever
 closed under the two recursion steps. For n ≥ 109 the covers have every modulus divisible by 3. Ten further
 certificates extend this to 98 ≤ n ≤ 107, and two different solvers find no such cover for n ≤ 97 or n = 108, which
 gives a candidate characterisation. All results are candidate results. The argument has been audited only by AI
-agents, and the bibliographic review is incomplete; in particular, a secondhand report says that the 2009 paper
-records the case "all moduli divisible by 3". We make no priority claim.
+agents. A reading of the primary sources found no earlier statement of the Main Theorem. Some IRDCS with every modulus
+divisible by 3 were known before, of lengths 129 (Myerson, Poon and Simpson) and 99 (Emanuel). Both come from a
+one-step three-lane construction, which our recursion iterates. We make no priority claim.
 
 ---
 
@@ -54,8 +57,8 @@ lengths (§9.2). In his MathOverflow list of open problems that might benefit fr
 
 > Is it true that for every n ≥ 17 there is such a cover with minimum modulus m_1 ≥ 3?
 
-When the page was observed on 2026-09-23, the question was still listed without an answer (dossier). We have not
-re-read the page since.
+The page was re-read on 2026-09-25 [PA3]. The answer was last edited on 2026-08-17, and Q2 is still listed without an
+answer.
 
 **What we prove.** Our main result (§8) is the following.
 
@@ -75,19 +78,23 @@ results is used in the Main Theorem or in Theorems A–C.
 **Method.** The argument has three ingredients.
 
 1. *Lane lemma (§4).* A cover of [1, ℓ], placed on the residue lane {x ∈ [1, n] : x ≡ r (mod q)} by x = r + q(t − 1),
-   becomes a set of classes of [1, n] with moduli q·d that keep their hit counts. This is the lifting used in the 2026
-   construction of an IRDCS with every modulus divisible by 4 [Q3].
+   becomes a set of classes of [1, n] with moduli q·d that keep their hit counts. For q = 3 the lifting already appears
+   in Myerson, Poon and Simpson [MPS07, MPS09] and in Emanuel [Ema11]. For q = 4 it is used in the 2026 construction
+   of an IRDCS with every modulus divisible by 4 [Q3].
 2. *Two families closed under recursion (§5, §6).* N3, the covers with no modulus divisible by 3 (modulus 2 allowed),
    is closed under the doubling {(1, 2)} ∪ 2·C. M3, the covers with every modulus divisible by 3, is closed under a
    step mod 3: the class (3, 3) on one lane, a lifted N3 cover on a second lane and a lifted M3 cover on the third. The
    lifted moduli have 3-adic valuation 1 on the N3 lane and at least 2 on the M3 lane, so moduli from different lanes
-   never coincide.
+   never coincide. [MPS07, MPS09] use this step once, with two covers of equal length whose modulus sets happen to be
+   disjoint (§3.1). The families N3 and M3 make the disjointness automatic, so the step can be iterated at every
+   length.
 3. *Two strong inductions from finite bases (§5–§8).* The bases are N3 for 41 ≤ a ≤ 81 and M3 for 109 ≤ n ≤ 326,
    together with direct certificates for 17 ≤ n ≤ 108.
 
 **Status.** Apart from (H), the proof is short and elementary. Five agent audits found no mathematical error
-(§10.6). No human expert has reviewed it, nothing is formalised, and the bibliographic review is incomplete (§3.5,
-§12). We therefore call the Main Theorem a candidate theorem, and we make no priority claim.
+(§10.6). No human expert has reviewed it, and nothing is formalised (§12). The bibliographic review was completed from
+the primary sources on 2026-09-25 (§3, [PA3]). We therefore call the Main Theorem a candidate theorem, and we make no
+priority claim.
 
 **Organisation.** §2 fixes definitions and the reading of Q2. §3 reviews prior work and says what is and is not new.
 §4 proves the lane lemma, §5 and §6 the two recursion steps and inductions, §7 states (H), §8 proves the Main Theorem,
@@ -161,22 +168,54 @@ lift_{2,2}(K) = {(2c, 2d)} =: 2·K, lift_{3,1}(K) = {(3c − 2, 3d)} and lift_{3
 Sources and their access status are listed in the References. The prior-art audits of the repository are
 `research/P05_WEB_PRIOR_ART_AUDIT_2026-09-23.md` [PA1] (web-enabled; it read an accessible copy of [MPS09] and the full
 text of [Ema12]), `research/P05_PRIOR_ART_WEBSEARCH_2026-09-24.md` [PA2] (search snippets only), and the novelty search
-of audit A4, §8 of `research/P05_M3_THEOREM.md` [A4] (18 queries, snippets only).
+of audit A4, §8 of `research/P05_M3_THEOREM.md` [A4] (18 queries, snippets only). The audit
+`research/PRIOR_ART_AUDIT_2026-09-25.md` [PA3] read the primary sources on 2026-09-25: [MPS09] (the authors' preprint)
+and [MPS07] in full, the relevant chapters of [Ema11], and the current [MO] page. It also queried citation indexes.
+Where the earlier audits relied on snippets, this section follows [PA3].
 
-### 3.1 Myerson, Poon and Simpson (2009)
+### 3.1 Myerson, Poon and Simpson (2007, 2009)
 
-[MPS09] introduced IRDCS, with the definition of §1, and proved that IRDCS exist for length 11 and for every length
-≥ 17. According to [PA1], the paper discusses how large the least modulus can be. Search snippets [PA2] give two open
-questions from it: (1) can the smallest modulus of some IRDCS be arbitrarily large, and (2) are there IRDCS with all
-moduli odd? [PA1] found no statement of the Main Theorem in the paper. A third-party note [Q3] says that [MPS09] also
-asks about moduli all divisible by k; see §3.5.
+[MPS09] introduced IRDCS, with the definition of §1. The companion workshop paper [MPS07] describes their enumeration
+algorithms and repeats the open problems. According to [PA3], the two papers contain the following.
+
+* **Existence.** Doubling, {S(2m_i, 2a_i)} ∪ {S(2, 1)}, takes an IRDCS of length n to IRDCS of lengths 2n − 1, 2n and
+  2n + 1 ([MPS09] §2). With the complete lists for lengths up to 32, this gives IRDCS of every length ≥ 17 ([MPS09]
+  Theorem 2.1). Doubling uses the modulus 2, so it does not help with Q2.
+* **Least modulus.** Their best example has length 47 and least modulus 10. They ask whether the least modulus can be
+  arbitrarily large. They also ask whether an IRDCS can avoid even moduli, or moduli divisible by any of the first k
+  primes.
+* **Good IRDCS** ([MPS09] §3). A construction with lanes mod 3 takes a "good" IRDCS on [1, n] to one on [1, 3n]:
+  * S(3, 0) on one lane;
+  * a lifted copy of the original cover on another;
+  * moduli 3·2^i and two new classes on the third.
+
+  From their good IRDCS of length 27 it gives covers of lengths 81, 243, … with minimum modulus 3. Not every modulus in
+  them is divisible by 3.
+* **All moduli divisible by k** ([MPS09] Open Problem (3) = [MPS07] Open Problem (5)). Take two IRDCS on [1, n] with
+  disjoint modulus sets, lift them to two lanes mod 3, and add S(3, 0). The result is an IRDCS on [1, 3n] with every
+  modulus divisible by 3. They give two such covers of length 43, hence an IRDCS of length 129. They ask for which k an
+  IRDCS with every modulus divisible by k exists; doubling gives k = 2.
+* **Minimum hits** ([MPS09] Open Problem (4) = [MPS07] Open Problem (6)). Can every congruence be satisfied at least
+  k > 2 times? This is question Q1 of [MO].
+
+Neither paper considers minimum modulus ≥ 3 at every length. [PA3] checked their examples by computer. The 2009
+preprint has two typos: the class S(2, 1) should be S(19, 18), which [MPS07] prints correctly, and the length-47
+example omits the class S(31, 15). Its lift formula is written for 0-based lanes.
 
 ### 3.2 Emanuel (2011, 2012)
 
-*Thesis [Ema11]; only metadata and snippets have been seen.* According to its metadata, the thesis repeats that IRDCS
-exist at length 11 and every length ≥ 17, and it has chapters on IRDCS with minimum hits ≥ 3, on IRDCS with large
-minimal modulus (including an example with minimum modulus 50) and on IRDCS with only odd moduli. No audit has read its
-full text. Because its chapters concern restricted families of IRDCS, it is the most important unread source.
+*Thesis [Ema11], read by [PA3]:* the contents, §2, Chapters 4 and 5 and Appendix A.2, plus full-text searches.
+
+* §2.4.0.1 restates the divisibility question of [MPS09]. It reports that the smallest pair of IRDCS of equal length
+  with disjoint modulus sets has length 33. That gives an IRDCS of length 99 with every modulus divisible by 3.
+* §2.4.0.2 asks whether there is an N such that every n ≥ N has an IRDCS containing the consecutive moduli 9, 6, 3
+  (answered in Remark 9.7).
+* §2.4.0.3 shows that an IRDCS whose moduli are all even, without the modulus 2, splits into two IRDCS with disjoint
+  modulus sets (compare Remark 9.6).
+* Chapter 4: an exhaustive search finds no IRDCS in which every congruence is satisfied at least three times, for
+  n ≤ 105.
+* Chapter 5 studies the least length of an IRDCS with minimum modulus M (conjecturally 4M − 3), with examples up to
+  M = 50. Nothing in it concerns every length.
 
 *Odd IRDCS [Ema12]; full text read by [PA1].* This paper answers MPS question (2). An exhaustive search shows that the
 shortest odd IRDCS has length 83 (unique up to reversal, according to a snippet [PA2]), and it has minimum modulus 9.
@@ -209,47 +248,41 @@ about divisibility by 4.
 **Not new.**
 
 * The objects, and the existence set E = {11} ∪ [17, ∞) [MPS09].
-* Lane lifting and assembly, Lemmas 4.2–4.5 [Q3].
-* The doubling {(1, 2)} ∪ 2·C, which is a standard way to extend covers. We have not checked whether [MPS09] uses it.
-* All-even IRDCS. They exist exactly for n ∈ {21, 22, 23} and n ≥ 33 (Remark 9.6). This is an elementary consequence
-  of E, and we expect it to be folklore.
-* Possibly: the existence of *some* IRDCS with every modulus divisible by 3 (see the caveat below).
+* Lane lifting and assembly, Lemmas 4.2–4.5. For q = 3 they are in [MPS07, MPS09] and [Ema11]; for q = 4 in [Q3].
+* The doubling {(1, 2)} ∪ 2·C [MPS09 §2].
+* The existence of *some* IRDCS with every modulus divisible by 3: one of length 129 [MPS07, MPS09] and one of length
+  99 [Ema11]. Both come from the one-step three-lane construction that §6 iterates.
+* All-even IRDCS (Remark 9.6). The decomposition behind them is stated in [Ema11, §2.4.0.3].
 
-**Apparently new, pending expert and bibliographic review** (label
-`APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`).
+**Apparently new, pending expert review.** The bibliographic review is complete [PA3]. It found no prior statement of
+the Main Theorem (`NO_PRIOR_STATEMENT_FOUND_2026-09-25`), so the novelty label is
+`APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW`. The items are:
 
-* The Main Theorem (every n ≥ 17), which answers Q2 conditionally on (H).
-* The families N3 and M3, and the 3-adic separation that makes them closed under the two recursion steps.
-* Theorem C (every modulus divisible by 3, for 98 ≤ n ≤ 107 and every n ≥ 109) and the candidate characterisation.
-* The finite certificate set (H) and its verification.
+* the Main Theorem (every n ≥ 17), which answers Q2 conditionally on (H);
+* the families N3 and M3, with the 3-adic separation that keeps them closed under the two steps. This is what turns the
+  one-step construction of [MPS07, MPS09] into an induction over every length;
+* the all-n form of Theorem C (98 ≤ n ≤ 107 and every n ≥ 109), and the candidate characterisation with its thresholds
+  98 and 108. Theorem C as a whole is labelled `PARTIAL_PRIOR_ART`, because some such IRDCS were known;
+* the finite certificate set (H) and its verification;
+* Remark 9.7, which answers the question of [Ema11, §2.4.0.2] with N ≤ 327, conditional on (H).
 
-The evidence is negative evidence only. [PA1] found no statement of the Main Theorem in [MPS09], [Ema12], the metadata
-of [Ema11], [OEIS], or the later sources its searches returned. [PA2] and [A4] found no statement of the Main Theorem,
-of an all-n divisible-by-3 statement, or of a characterisation.
+The evidence is negative evidence:
+* [PA3] found no statement of the Main Theorem, of an all-n divisible-by-3 statement or of a characterisation in
+  [MPS07], [MPS09] or [Ema11]. [PA1] found none in [Ema12];
+* [MO] still lists Q2 as open (last edited 2026-08-17);
+* Semantic Scholar lists [Ema12] as the only citation of [MPS09], and OpenCitations and OpenAlex list none. Such
+  indexes miss theses and proceedings, which is why [PA3] read those directly.
 
-**Caveat (secondhand, unresolved).** The note of [Q3] says: "Myerson, Poon, and Simpson asked whether, for every
-positive integer k, an IRDCS exists whose moduli are all divisible by k. Their paper records the cases k = 2 and
-k = 3." The sentence is in the note's generator `build_note.py`, and the note was generated with OpenAI Codex. The
-repository's `PROVENANCE.md` says: "The 2009 paper records constructions for divisibility parameters 2 and 3 and asks
-about general parameters." We re-read both files for this draft; their SHA-256 values equal those recorded on
-2026-09-24 (§11.3).
+**The secondhand caveat of the earlier draft is resolved.** The note of [Q3] said that [MPS09] "records the cases
+k = 2 and k = 3" of the divisibility question. That is accurate (§3.1). [PA1] had read an accessible copy of [MPS09]
+but did not report its Open Problem (3).
 
-* *If this is accurate,* the existence of *some* IRDCS with every modulus divisible by 3 is prior art, and [MPS09] may
-  also bear on the n ≥ 109 half of the Main Theorem.
-* *Why it is unresolved.* The claim is secondhand. [PA1] read an accessible copy of [MPS09] and mentions no
-  divisibility question, and neither the snippets [PA2] nor the searches of [A4] show one. We could not check [MPS09]
-  ourselves: the A4 sessions could not fetch it, and in this session the accessible copy at core.ac.uk was refused by
-  the egress proxy (HTTP 403).
-* *What no source states.* No source seen states the all-n form (98 ≤ n ≤ 107 and n ≥ 109), the thresholds 98 and
-  108, or the characterisation.
-* *Label.* An unmerged re-run of audit A4 proposed the label `NOVELTY_UNRESOLVED_PARTIAL_PRIOR_ART` for Theorem C. This
-  draft keeps the prescribed label, with this caveat attached, until [MPS09] has been read.
-
-**Not addressed.** Nothing here bears on MPS question (1): the constructed covers have minimum modulus exactly 3 for
-every n ≥ 109 (Remark 6.3(d)). Nor does anything here bear on question Q1 of [MO] (every congruence satisfied by at
-least three integers). The novelty search of [A4] also surfaced work on covering systems of ℤ with restricted
-divisibility. That work concerns covers of all of ℤ, where overlaps are allowed, which is a different object; it is not
-discussed here.
+**Not addressed.**
+* MPS question (1): the constructed covers have minimum modulus exactly 3 for every n ≥ 109 (Remark 6.3(d)).
+* Question Q1 of [MO], every congruence satisfied by at least three integers. [Ema11] Chapter 4 excludes it for
+  n ≤ 105.
+* Covering systems of ℤ with restricted divisibility, which the novelty search of [A4] also surfaced. That work
+  concerns covers of all of ℤ, where overlaps are allowed, a different object.
 
 ---
 
@@ -613,7 +646,9 @@ length n in which every modulus is divisible by 3.
 *Proof.* For 98 ≤ n ≤ 107 use (H-M′). For n ≥ 109 use Theorem B. ∎
 
 A standalone write-up of Theorem C, with its own proofs, per-file hashes and the non-existence side, is
-`research/P05_M3_THEOREM.md` (audit A4, no error found). The novelty caveat of §3.5 applies to Theorem C in particular.
+`research/P05_M3_THEOREM.md` (audit A4, no error found). Some IRDCS with every modulus divisible by 3 were known before
+Theorem C: n = 129 [MPS07, MPS09] and n = 99 [Ema11]. What appears to be new is the statement for every n in the stated
+range (§3.5).
 
 *Example (n = 98).* The certificate M3/98 has 20 classes, with moduli 3, 6, 12, 18, 24, 27, 30, 33, 36, 39, 42, 45,
 48, 51, 54, 63, 66, 69, 72, 75. By Lemma 4.6 it splits into lanes of lengths 33, 33 and 32:
@@ -622,7 +657,9 @@ A standalone write-up of Theorem C, with its own proofs, per-file hashes and the
 * lane 2 (length 33) carries a cover with modulus set {4, 6, 9, 11, 13, 14, 15, 17, 21, 23, 25};
 * lane 3 (length 32) carries {(1, 1)}, which lifts to the class (3, 3).
 
-So it consists of two covers of length 33 with disjoint modulus sets, plus the class (3, 3).
+So it consists of two covers of length 33 with disjoint modulus sets, plus the class (3, 3). This is the three-lane
+construction of [MPS07, MPS09], with lanes of lengths 33, 33 and 32 instead of three equal lengths. [Ema11, §2.4.0.1]
+reports that 33 is the smallest length of two equal-length covers with disjoint modulus sets, which gives n = 99.
 
 ### 9.2 Non-existence statements
 
@@ -698,8 +735,8 @@ length n with every modulus divisible by 3 exists if and only if n ≥ 98 and n 
 *Proof.* "If" is Theorem C. "Only if" is (F). ∎
 
 Labels: the "if" half is a `PROOF_DRAFT`, conditional on 269 certificates (`VERIFIED_FINITE_RESULT`); the "only if"
-half is a `TWO_SOLVER_FINITE_RESULT`. The whole statement is a **candidate characterisation**, subject to the novelty
-caveat of §3.5.
+half is a `TWO_SOLVER_FINITE_RESULT`. The whole statement is a **candidate characterisation**. Of it, only existence at
+particular lengths (99 and 129) was known before (§3.5).
 
 *Remark 9.5 (N3).* The files N3/34 and N3/36–39 are on disk and verified. Together with (F_N) and Theorem A, they
 suggest that N3(a) ≠ ∅ exactly for a ∈ {34, 36, 37, 38, 39} and for a ≥ 41. This is conditional and is not used.
@@ -707,8 +744,23 @@ suggest that N3(a) ≠ ∅ exactly for a ∈ {34, 36, 37, 38, 39} and for a ≥ 
 *Remark 9.6 (all moduli even, for comparison).* By Lemmas 4.5 and 4.6 with q = 2, an IRDCS of length n ≥ 2 with every
 modulus even exists if and only if ⌈n/2⌉ ∈ E or ⌊n/2⌋ ∈ E. For "if", put the class (r′, 2) on the other lane, which
 then has length ≥ 10. Since E = {11} ∪ [17, ∞), this happens exactly for n ∈ {21, 22, 23} and n ≥ 33. Audit A4 checked
-this with lane masks for n ≤ 66 and with CaDiCaL for n ≤ 44. For q = 3, by contrast, two lanes must carry covers with
-disjoint modulus sets. That is why small n fail, and why the N3/M3 recursion is needed.
+this with lane masks for n ≤ 66 and with CaDiCaL for n ≤ 44. [Ema11, §2.4.0.3] states the underlying decomposition:
+an IRDCS with all moduli even and without the modulus 2 consists of two covers with disjoint modulus sets. For q = 3,
+by contrast, two lanes must carry covers with disjoint modulus sets. That is why small n fail, and why the N3/M3
+recursion is needed.
+
+*Remark 9.7 (a question of Emanuel; `PROOF_DRAFT`, conditional on (H); not used elsewhere).* [Ema11, §2.4.0.2] asks
+whether there is an N such that every length n ≥ N has an IRDCS whose alternate notation contains the consecutive
+moduli 9, 6, 3. The fixed-rule construction of §8.2 answers this with N ≤ 327. Let n ≥ 327. Then M(n) contains three
+classes:
+
+* the class (3, 3);
+* the lift (2, 6) of the class (1, 2) of N3(⌊(n+1)/3⌋), which exists because ⌊(n+1)/3⌋ ≥ 82;
+* a class (a, 9) with a ∈ {1, 4, 7}. It is the lift of the modulus-3 class of M3(⌈n/3⌉), which exists because every
+  M3 base certificate contains a modulus-3 class (all 218 checked).
+
+The positions x, x + 1, x + 2 then carry the moduli 9, 6, 3, with x = 1, 7 or 13 for a = 1, 7 or 4. [PA3] §4 gives the
+details and checks the constructed covers for every 327 ≤ n ≤ 20000.
 
 ---
 
@@ -1022,15 +1074,16 @@ The three [Q3] files were fetched from `raw.githubusercontent.com` on 2026-09-25
 
 1. **No external expert review.** The argument has been read only by AI agents (five audits and this draft), all of
    them instances of the same LLM. A human referee should read §4–§8. They are short and elementary.
-2. **Incomplete bibliographic search.** The following are still to be done:
-   * [MPS09] has not been re-read for the divisibility-by-k question of §3.5;
-   * Emanuel's thesis [Ema11] has not been read at all;
-   * the MathOverflow page [MO] has not been re-read since 2026-09-23, and it did not surface in the searches of
-     2026-09-24;
-   * no citation search (MathSciNet, zbMATH, Google Scholar) has been run;
-   * most of the evidence of 2026-09-24 comes from search snippets.
+2. **Bibliographic search (completed 2026-09-25, [PA3]).** [PA3] read:
+   * [MPS09] (authors' preprint) and [MPS07] in full;
+   * the relevant chapters of [Ema11];
+   * the current [MO] page.
 
-   The novelty label is therefore provisional, and the secondhand caveat of §3.5 is unresolved.
+   It also ran citation searches (Semantic Scholar, OpenCitations, OpenAlex) and an arXiv search. It found no
+   statement of the Main Theorem, and it confirmed the partial prior art for Theorem C (§3.5). Two gaps remain, and
+   neither is expected to change the result:
+   * MathSciNet, zbMATH and Google Scholar were not queried;
+   * the journal version of [MPS09] was not read. The preprint, [MPS07] and [Ema11] agree on the relevant content.
 3. **Non-existence results are not certified, and not needed.** (F) and (F_N) rest on solvers and enumerations, with no
    reviewed proof certificate in the repository. They are not used by the Main Theorem or by Theorems A–C. They matter
    only for the characterisation (Corollary 9.4) and for the remarks on why the base ranges start where they do.
@@ -1055,12 +1108,18 @@ cited.
 
 * **[MPS09]** G. Myerson, J. Poon, J. Simpson, *Incongruent restricted disjoint covering systems*, Discrete Mathematics
   309 (2009) 4428–4434. DOI 10.1016/j.disc.2009.02.002;
-  https://www.sciencedirect.com/science/article/pii/S0012365X09000399. Accessible copy:
-  https://files01.core.ac.uk/download/195642612.pdf. *Access:* read by [PA1] on 2026-09-23; open questions also seen
-  in snippets [PA2]; not re-read for the divisibility question, and the accessible copy was blocked in this session.
+  https://www.sciencedirect.com/science/article/pii/S0012365X09000399. Authors' preprint (TeX output 2007-05-22,
+  11 pp.): https://core.ac.uk/download/195642612.pdf. *Access:*
+  * read by [PA1] on 2026-09-23;
+  * the preprint was read in full by [PA3] on 2026-09-25 (SHA-256 `d79a8c02…aee8d7`);
+  * the journal version was not read. [Ema11] cites it for the same Open Problem (3).
+* **[MPS07]** G. Myerson, J. Poon, J. Simpson, *Computing incongruent restricted disjoint covering systems*,
+  Proceedings of the International Workshop on Combinatorial Algorithms (IWOCA 2007), pp. 137–142. Proceedings PDF:
+  https://www.mimuw.edu.pl/~rytter/MYPAPERS/IWOCA2007.pdf. *Access:* read in full by [PA3] on 2026-09-25.
 * **[Ema11]** P. R. Emanuel, *Covering systems*, PhD thesis, Macquarie University, 2011 (repository copy 2022).
-  DOI 10.25949/19441907; https://figshare.mq.edu.au/articles/thesis/Covering_systems/19441907. *Access:* metadata and
-  search snippets only.
+  DOI 10.25949/19441907; https://figshare.mq.edu.au/articles/thesis/Covering_systems/19441907. *Access:* the
+  figshare PDF (`02whole.pdf`, 229 pp.). [PA3] read its contents, §2, Chapters 4–5 and Appendix A.2 on 2026-09-25,
+  with full-text searches of the rest.
 * **[Ema12]** P. R. Emanuel, *Odd incongruent restricted disjoint covering systems*, Integers 12A (2012), A8; also
   Integers 12(6) (2012) 1239–1245. DOI 10.1515/integers-2012-0038;
   https://math.colgate.edu/~integers/a8self/a8self.pdf;
@@ -1070,8 +1129,10 @@ cited.
   https://oeis.org/A123298. *Access:* described by [PA1]; values from search snippets ([A4] §8.1).
 * **[MO]** G. Myerson, answer to "Open problems which might benefit from computational experiments", MathOverflow
   question 462981, https://mathoverflow.net/questions/462981/open-problems-which-might-benefit-from-computational-experiments.
-  *Access:* observed on 2026-09-23 (answer edited 2026-08-17) according to `research/P04_SOURCE_DOSSIER.md`; not
-  re-read since, and it did not surface in the 2026-09-24 searches.
+  *Access:*
+  * observed on 2026-09-23 (answer edited 2026-08-17), according to `research/P04_SOURCE_DOSSIER.md`;
+  * re-read by [PA3] on 2026-09-25. The answer (id 499017) was still last edited 2026-08-17, and Q1 and Q2 had no
+    answer.
 * **[Q3]** GitHub repository `Aperturesurvivor/irdcs-divisible-by-4`, *An IRDCS whose moduli are all divisible by 4*,
   https://github.com/Aperturesurvivor/irdcs-divisible-by-4. Its README says the construction was generated with OpenAI
   Codex. *Access:* README, `PROVENANCE.md` and `build_note.py` read on 2026-09-24 and again on 2026-09-25 (hashes in
@@ -1081,6 +1142,7 @@ Repository documents:
 
 * [PA1] `research/P05_WEB_PRIOR_ART_AUDIT_2026-09-23.md`;
 * [PA2] `research/P05_PRIOR_ART_WEBSEARCH_2026-09-24.md`;
+* [PA3] `research/PRIOR_ART_AUDIT_2026-09-25.md` (primary sources read in full, 2026-09-25);
 * the dossier, `research/P04_SOURCE_DOSSIER.md`;
 * the audits: [A1] `research/P05_AUDIT_LEMMAS.md`, [A2] `research/P05_AUDIT_THRESHOLDS.md`,
   [A3] `results/P05/reproduction/README.md`, [A4] `research/P05_M3_THEOREM.md`,

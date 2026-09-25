@@ -4,9 +4,9 @@
 |---|---|
 | **Main Theorem** (below) | **candidate theorem**: `PROOF_DRAFT`, conditional on (H) |
 | **(H)**: 351 certificate files | `VERIFIED_FINITE_RESULT` |
-| Stronger candidate (every modulus divisible by 3) | candidate theorem: `PROOF_DRAFT`, conditional on its 269 certificate files |
+| Stronger candidate (every modulus divisible by 3) | candidate theorem: `PROOF_DRAFT`, conditional on its 269 certificate files; `PARTIAL_PRIOR_ART` (§9) |
 | Candidate characterisation (exactly n ≥ 98, n ≠ 108) | candidate characterisation; the non-existence side is a `TWO_SOLVER_FINITE_RESULT` |
-| Novelty | `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW` (see the prior-art caveat below) |
+| Novelty (updated 2026-09-25, §9) | Main Theorem: `NO_PRIOR_STATEMENT_FOUND_2026-09-25`, hence `APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW`. Stronger candidate: `PARTIAL_PRIOR_ART` |
 | Publication status | `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM` |
 
 Nothing here is `SOLVED`. No priority and no unconditional novelty is claimed. The argument was written and audited
@@ -241,6 +241,18 @@ The SHA-256 of each file is in `candidate.json` (`base_set_manifest.H_files` and
 
 The SHA-256 of this README is not listed here, because it would change the README.
 
+**Revised after packaging (2026-09-25).** The prior-art labels were updated after the primary-source audit
+`research/PRIOR_ART_AUDIT_2026-09-25.md` (§9). The files changed were:
+* this README, `note.md`, and the `labels` and `documents` entries of `candidate.json`;
+* `research/P05_PROOF.md`, `research/P05_M3_THEOREM.md`, `research/P05_STATUS.md` and `research/P05_PAPER_DRAFT.md`;
+* `src/p05/README.md`;
+* a dated update note at the top of `research/P05_WEB_PRIOR_ART_AUDIT_2026-09-23.md` and of
+  `research/P05_PRIOR_ART_WEBSEARCH_2026-09-24.md`, a re-check line in
+  `research/P05_CONGRUENCE_COVER_MIN_MODULUS/README.md`, and a pointer to the current label in
+  `results/P05/verification/README.md` and `results/P05/reproduction/README.md`.
+
+No certificate, manifest or mathematical statement changed. The hashes in the table above are those at packaging time.
+
 ## 7. Test results (2026-09-24, this package)
 
 | command | result |
@@ -301,12 +313,22 @@ The SHA-256 of this README is not listed here, because it would change the READM
   any source. An unmerged re-run of audit A4 proposed the label `NOVELTY_UNRESOLVED_PARTIAL_PRIOR_ART` for the
   divisible-by-3 statement. This package keeps the label prescribed for the whole P05 package, with this caveat
   attached. The caveat is flagged for a decision.
-* **Required before any public claim:**
-  1. re-read MPS 2009 (what it records for k = 3);
-  2. read the MathOverflow answer (question 462981) near Q2 and Q3;
-  3. read Emanuel's thesis;
-  4. run a citation search (MathSciNet, zbMATH, Google Scholar);
-  5. obtain expert review and contact a subject expert.
+* **Resolution (2026-09-25; `research/PRIOR_ART_AUDIT_2026-09-25.md`).** With web access, the repository-review session
+  read MPS 2009 (authors' preprint) and MPS, IWOCA 2007, in full, the relevant chapters of Emanuel's 2011 thesis, and
+  the current MathOverflow page, and queried citation indexes. It found:
+  * **the caveat was accurate.** MPS 2009 Open Problem (3) (= MPS 2007 Open Problem (5)) lifts two IRDCS of length 43
+    with disjoint modulus sets to two lanes mod 3 and adds S(3, 0). This gives an IRDCS of length 129 with every modulus
+    divisible by 3. Emanuel's thesis (§2.4.0.1) gives one of length 99. The stronger candidate is therefore
+    **`PARTIAL_PRIOR_ART`**: existence at particular lengths and the one-step construction are known, while the all-n form,
+    the thresholds 98 and 108 and the characterisation appear in no source read;
+  * **the Main Theorem appears in no source read**: `NO_PRIOR_STATEMENT_FOUND_2026-09-25`. MPS reach every n ≥ 17 only by
+    doubling, which uses modulus 2. Q2 is still open on MathOverflow (answer last edited 2026-08-17);
+  * **a side result.** For every n ≥ 327 the fixed-rule cover contains the consecutive moduli 9, 6, 3. This answers a
+    question of Emanuel's thesis (§2.4.0.2); it is a `PROOF_DRAFT` conditional on (H).
+* **Required before any public claim** (updated 2026-09-25):
+  1. to 4. done (MPS 2009 and 2007, the MathOverflow answer, Emanuel's thesis, citation indexes). MathSciNet, zbMATH and
+     Google Scholar were not queried;
+  5. obtain expert review and contact a subject expert. **This is the remaining item.**
 
 ## 10. Open minor issues
 
@@ -320,7 +342,8 @@ The SHA-256 of this README is not listed here, because it would change the READM
   criteria [L, 2L] and [K, 3K − 1]. The code is unchanged; `src/p05/README.md` documents this.
 * **Scripts outside the repository.** The reviewer scripts used for the non-existence re-runs live in scratch; they
   are reproduced verbatim below.
-* **Novelty label for the divisible-by-3 statement.** It needs a decision (§9).
+* **Novelty label for the divisible-by-3 statement.** Decided on 2026-09-25 from the primary sources:
+  `PARTIAL_PRIOR_ART` (§9).
 
 ## Appendix: scripts of the 2026-09-24 non-existence re-runs (verbatim)
 

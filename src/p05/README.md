@@ -10,13 +10,16 @@ MathOverflow as of 2026-09-23.
 **Current status (2026-09-24).** Candidate theorem: yes, for every `n >= 17` (and for every
 `n >= 109` with every modulus divisible by 3). Labels: `PROOF_DRAFT` conditional on the finite
 hypothesis (H) of `research/P05_PROOF.md` §5 (351 certificates: N3 41–81, M3 109–326, P 17–108),
-which is a `VERIFIED_FINITE_RESULT`; novelty `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`
-(with a secondhand prior-art caveat for the divisible-by-3 statement, `research/P05_PROOF.md` §10.1
-and §12); publication status `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM`. Not `SOLVED`. The stronger candidate (every
+which is a `VERIFIED_FINITE_RESULT`. Novelty after the primary-source audit of 2026-09-25
+(`research/PRIOR_ART_AUDIT_2026-09-25.md`): the Main Theorem is `NO_PRIOR_STATEMENT_FOUND_2026-09-25`, hence
+`APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW`. The divisible-by-3 statement is `PARTIAL_PRIOR_ART`: Myerson–Poon–Simpson
+2009 and Emanuel 2011 give such IRDCS at n = 129 and n = 99 (`research/P05_PROOF.md` §10.1 and §12). Publication
+status `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM`. Not `SOLVED`. The stronger candidate (every
 modulus divisible by 3 for 98 ≤ n ≤ 107 and every n ≥ 109; candidate characterisation: exactly
 n ≥ 98, n ≠ 108) is in `research/P05_M3_THEOREM.md`. Five audits (A1–A5) found no mathematical
 error; see `research/P05_PROOF.md` §13 and the package `results/P05/2026-09-24_candidate/`. Prior-art
-audits: `research/P05_WEB_PRIOR_ART_AUDIT_2026-09-23.md`, `research/P05_PRIOR_ART_WEBSEARCH_2026-09-24.md`.
+audits: `research/P05_WEB_PRIOR_ART_AUDIT_2026-09-23.md`, `research/P05_PRIOR_ART_WEBSEARCH_2026-09-24.md`,
+`research/PRIOR_ART_AUDIT_2026-09-25.md` (primary sources).
 
 **Which construction.** The proof's canonical construction is its **fixed rule**: bases exactly
 (H), fixed lanes (`research/P05_PROOF.md` §9; re-implemented in `tests/p05/cleanroom_construct.py`).
@@ -36,7 +39,7 @@ sweeps and tests in this file check the base-first rule.
 | No P cover for n = 12–16 | `VERIFIED_FINITE_RESULT` (updated 2026-09-24): two complete enumerations (`tests/p05/test_verifiers.py`), R2's C enumerator and a CaDiCaL model count; ledger lines appended. Not used in the proof |
 | No N3 cover for n = 11–33, 35, 40; no M3 cover for n = 17–97, 108 (and, by R2/A4, n = 3–16) | `TWO_SOLVER_FINITE_RESULT` (updated 2026-09-24): CP-SAT and CaDiCaL agree (ledger lines appended), plus a complete enumeration for N3 and a SAT-free method for M3 n ≤ 97 (`research/P05_M3_THEOREM.md` §6). Not used in the proof |
 | Lane lemma + N3/M3 recursions + threshold induction: dom(N3) ⊇ [41, ∞), dom(M3) ⊇ [109, ∞) | `PROOF_DRAFT` |
-| Together: **a cover of length n with minimum modulus >= 3 exists for every n >= 17** (in this package's base-first rule: M3 covers, from a base certificate or the recursion, for n = 98–107 and every n >= 109; direct P certificates for n = 17–97 and n = 108. The proof's fixed rule uses the direct P certificates for all of 17–108) | candidate theorem: `PROOF_DRAFT` conditional on (H), a `VERIFIED_FINITE_RESULT`. Novelty `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`. Not `SOLVED`: it needs independent human review and the remaining bibliographic checks |
+| Together: **a cover of length n with minimum modulus >= 3 exists for every n >= 17** (in this package's base-first rule: M3 covers, from a base certificate or the recursion, for n = 98–107 and every n >= 109; direct P certificates for n = 17–97 and n = 108. The proof's fixed rule uses the direct P certificates for all of 17–108) | candidate theorem: `PROOF_DRAFT` conditional on (H), a `VERIFIED_FINITE_RESULT`. Novelty `NO_PRIOR_STATEMENT_FOUND_2026-09-25` (`APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW`). Not `SOLVED`: it needs independent human review (the bibliographic checks were done on 2026-09-25) |
 | `build_P(n)` passes the internal O(n + k) checker for **every n in [17, 100000]**: 99,984 covers, 0 failures, about 73 s. It also passes with the recursion-first rule (about 64 s) and with the literal O(n·k) check for n ≤ 3000 (about 45 s) | `VERIFIED_FINITE_RESULT` for those n (it does not replace the proof) |
 
 The intended base ranges were all achieved: N3 on [41, 82], M3 on [109, 326], and P on [17, 108].
@@ -307,7 +310,7 @@ Runtime is about 65 s single-threaded, 16 tests, all passing on 2026-09-23.
   short and conventional. Five agent audits found no mathematical error, but it has not had
   independent human review.
 * The "every n >= 17" statement is a **candidate theorem**: `PROOF_DRAFT` conditional on (H), a
-  `VERIFIED_FINITE_RESULT`. Novelty: `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`;
-  publication status: `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM`. It must not be called `SOLVED`, and no
-  priority or unconditional novelty is claimed. Open prior-art items are listed in
-  `research/P05_PROOF.md` §12.
+  `VERIFIED_FINITE_RESULT`. Novelty: `NO_PRIOR_STATEMENT_FOUND_2026-09-25`, hence
+  `APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW`; publication status: `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM`. It must not be
+  called `SOLVED`, and no priority or unconditional novelty is claimed. The prior-art status is in
+  `research/P05_PROOF.md` §12; the remaining item is expert review.

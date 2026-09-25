@@ -8,7 +8,7 @@
 | The 269 certificate files of (H) | `VERIFIED_FINITE_RESULT`. This audit checked them with three programs, using six coverage-checking algorithms in total, and earlier reviewers checked them independently. The SHA-256 of every file is in Appendix A. |
 | Non-existence for n ≤ 97 and n = 108 (§6) | `TWO_SOLVER_FINITE_RESULT` (OR-Tools CP-SAT and CaDiCaL). This audit reproduced it with its own encoding and with Kissat, and for n ≤ 97 also by a third method that uses no SAT solver. No UNSAT proof certificate (DRAT/LRAT) exists in the repository, so this is **not** a certified proof. (An unmerged re-run of this audit reports DRAT proofs checked by drat-trim for n = 3..97 and 108; they are not in the repository and have not been reviewed. See `research/P05_PROOF.md` §10.2.) |
 | Characterisation (§6.4) | **candidate characterisation**: conditional on (H) and on the finite non-existence result. |
-| Novelty (§8) | `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`. The search was snippet-only; see §8.3 for the open items, and the addendum there: a third-party note reports (secondhand) that Myerson–Poon–Simpson 2009 record the case k = 3 of a "moduli all divisible by k" question, which would make the existence of *some* such IRDCS prior art. |
+| Novelty (§8) | `PARTIAL_PRIOR_ART`, resolved on 2026-09-25 from the primary sources (§8.4; `research/PRIOR_ART_AUDIT_2026-09-25.md`). Some IRDCS with every modulus divisible by 3 were known: n = 129 (Myerson–Poon–Simpson 2007 and 2009) and n = 99 (Emanuel 2011). The all-n statement (98 ≤ n ≤ 107 and n ≥ 109) and the characterisation appear in no source read. |
 | Publication status | `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM` (the same as for the P05 Main Theorem of `research/P05_PROOF.md`; see also the package `results/P05/2026-09-24_candidate/`) |
 
 Nothing in this document is `SOLVED`, and nothing is claimed to be novel unconditionally. We call the main statement a
@@ -536,11 +536,15 @@ Status: the "⇐" direction is a `PROOF_DRAFT` conditional on the `VERIFIED_FINI
   minimum modulus is exactly 3 for every n. Every certificate of (H-M) and (H-M') contains modulus 3 (checked), and the
   step of Lemma 5 adds the class (3, 3). It is a
   different kind of divisibility restriction from (2): (2) forbids the prime 2 in every modulus, while M3 requires the
-  prime 3 in every modulus.
+  prime 3 in every modulus. *(Update, 2026-09-25: the sentence "Those audits found no statement about all moduli being
+  divisible by a fixed integer" is superseded. MPS 2009 Open Problem (3) builds an IRDCS of length 129 with every modulus
+  divisible by 3 and asks about general k; see §8.4.)*
 * **Emanuel's thesis** (*Covering systems*, Macquarie University 2011, repository copy 2022, DOI 10.25949/19441907) has
   chapters on IRDCS with minimum hits ≥ 3, on large minimum modulus (an example with minimum modulus 50) and on odd moduli.
   **Its full text has not been read by any audit.** Only the metadata and snippets have been seen. It is the most important
-  item for the bibliographic review (§8.3).
+  item for the bibliographic review (§8.3). *(Update, 2026-09-25: the relevant chapters have now been read. §2.4.0.1 gives
+  an IRDCS of length 99 with every modulus divisible by 3, and §2.4.0.3 states the q = 2 lane decomposition used in §7.2.
+  See §8.4.)*
 * **Emanuel 2012**, *Odd incongruent restricted disjoint covering systems*, Integers 12 (2012), A8 / 12(6) 1239–1245. It
   answers MPS question (2): the shortest odd IRDCS has length 83, unique up to reversal, and odd IRDCS exist for
   83 ≤ n ≤ 101. According to the 2026-09-23 audit, which read the full text, it states no result about moduli divisible by 3.
@@ -652,7 +656,8 @@ No source seen states or implies either of the following:
 The only divisibility-restricted IRDCS results found are the odd-moduli results of Emanuel and, from the repository
 dossier rather than from search, the single divisible-by-4 certificate (n = 344).
 
-**Label: `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`.**
+**Label: `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`** (as of 2026-09-24; superseded by §8.4, where the label
+is `PARTIAL_PRIOR_ART`).
 
 ### 8.3 Why this label is only provisional
 
@@ -680,6 +685,31 @@ divisibility question. No source seen states the all-n form (98 ≤ n ≤ 107 an
 the characterisation. The unmerged re-run proposed the label `NOVELTY_UNRESOLVED_PARTIAL_PRIOR_ART` for this statement;
 this file keeps the label of the header table, with this caveat, until MPS 2009 has been read and it is known exactly
 what it records for k = 3 (which lengths, and whether all large n).
+
+### 8.4 Resolution (2026-09-25, primary sources)
+
+`research/PRIOR_ART_AUDIT_2026-09-25.md` read the following, and checked every example below by computer:
+* MPS 2009 (the authors' preprint) and MPS, IWOCA 2007, in full;
+* the relevant chapters of Emanuel's 2011 thesis;
+* the current MathOverflow page.
+
+* **MPS 2009 Open Problem (3) = MPS 2007 Open Problem (5).** Two IRDCS of length 43 with disjoint modulus sets, lifted to
+  two lanes mod 3 together with S(3, 0), give an IRDCS of length 129 in which every modulus is divisible by 3. They ask
+  for which k this is possible, and note that doubling gives k = 2. This is the three-lane step of Lemma 5, used once,
+  with two particular covers whose modulus sets are disjoint.
+* **Emanuel 2011, §2.4.0.1.** The smallest pair of equal-length IRDCS with disjoint modulus sets has length 33, which
+  gives n = 99. This agrees with Proposition 6.2: (33, 33) is the only admissible pair of nearly equal lengths ≤ 33.
+* **Emanuel 2011, §2.4.0.3.** An IRDCS whose moduli are all even, without the modulus 2, splits into two IRDCS with
+  disjoint modulus sets. This is the q = 2 case of Lemma 3(c) that §7.2 expected to be folklore.
+* **Not found in any source read.** None of them gives an all-n statement for q = 3 (98 ≤ n ≤ 107 and every n ≥ 109), the
+  thresholds 98 and 108, the characterisation of §6.4, or a recursion that keeps the lanes' modulus sets disjoint at
+  every length.
+* **MathOverflow.** The answer (last edited 2026-08-17) asks Q3 for k = 4 without comment, which settles item 1 of §8.3
+  as far as the page goes. That k = 2 and k = 3 were already in MPS presumably explains the choice.
+
+**Label: `PARTIAL_PRIOR_ART`.** Existence at particular lengths (99, 129) and the one-step construction are prior art.
+The all-n form of Theorem M3 and the characterisation show `NO_PRIOR_STATEMENT_FOUND_2026-09-25`. Expert review is
+still pending.
 
 ---
 
@@ -715,8 +745,10 @@ used a target directory in the scratch area, not `verifiers/p05_verify_rs/target
 * (F), non-existence for n ≤ 97 and n = 108: `TWO_SOLVER_FINITE_RESULT`, reproduced as described. For n ≤ 97 there is also
   a third method that uses no SAT solver. No certified UNSAT proofs.
 * The characterisation "M3(n) ≠ ∅ ⟺ n ∈ [98, 107] or n ≥ 109": **candidate characterisation**, conditional on (H) and (F).
-* Novelty: `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`, with the secondhand prior-art caveat of the §8.3
-  addendum (existence of *some* IRDCS with all moduli divisible by 3 may be recorded in MPS 2009). **Never `SOLVED`.**
+* Novelty: `PARTIAL_PRIOR_ART` (§8.4, 2026-09-25). Existence of some IRDCS with all moduli divisible by 3 (n = 129,
+  MPS 2007/2009; n = 99, Emanuel 2011) and the one-step three-lane construction are prior art. For the all-n form and the
+  characterisation, no prior statement was found (`NO_PRIOR_STATEMENT_FOUND_2026-09-25`); expert review is pending.
+  **Never `SOLVED`.**
 
 ---
 

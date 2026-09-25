@@ -1,5 +1,14 @@
 # P05 prior-art notes from web search (2026-09-24)
 
+> **Update, 2026-09-25.** `research/PRIOR_ART_AUDIT_2026-09-25.md` read the primary sources behind these snippets. It
+> covered MPS 2009 (preprint), MPS's IWOCA 2007 paper, Emanuel's 2011 thesis and the MathOverflow page.
+> * The snippet facts below are confirmed.
+> * MPS 2009 also has an Open Problem (3) on moduli all divisible by k, with an example for k = 3 of length 129.
+> * Emanuel's thesis is the Macquarie thesis of item 3.
+> * The MathOverflow answer was last edited 2026-08-17, with Q2 still open.
+>
+> The rest of this file is kept as written on 2026-09-24.
+
 This session's egress proxy allows the WebSearch tool but blocks direct fetches of math.colgate.edu, zenodo.org and
 figshare.mq.edu.au. The facts below come from search-engine **result snippets only**. They have not been read in the
 primary sources, so re-check every one before citing it.
