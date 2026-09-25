@@ -1,0 +1,63 @@
+OK   A1 parametrisation: ab+1=r^2, ac+1=s^2, bc+1=t^2
+OK   A2a R = (1/abc, rst/abc) lies on E_abc
+OK   A2b R' = ((1+st+rt+rs)/abc, (r+s)(s+t)(r+t)/abc) lies on E_abc
+OK   A2c 2R' = R (so R is in 2E(Q), explicitly)
+OK   A3a x(P+R) + x(P-R) = e+ + e- = 2[(a+b+c+d)(abcd+1)+2(abc+abd+acd+bcd)]/(abcd-1)^2 (d = x(P))
+OK   A3b x(P+R) x(P-R) = e+ e- = F4(a,b,c,d)/(abcd-1)^2
+OK   A4a x(P) x(P+R) + 1 = ((rst x(P) - y(P)) / (abc x(P) - 1))^2
+OK   A4b x(P) x(P-R) + 1 = ((rst x(P) + y(P)) / (abc x(P) - 1))^2
+OK   A5 h(x) - (rst x)^2 = abc (x - 1/abc)(x^2 - (a+b+c+abc) x - 1): the zero-square R-edges are at the two points Z1, Z2 on y = rst x (other than R), x(Z1) x(Z2) = -1
+OK   A6a x(P + T_a) = phi(x) = -1/a + (a-b)(a-c)/(abc(ax+1))
+OK   A6b y(P + T_a) = psi(x) y, psi = -(a-b)(a-c)/(bc(ax+1)^2)
+OK   A7 x phi(x) + 1 = (bc + (abc+a-b-c) x - bc x^2) / (bc (ax+1))  [diagonal closed form]
+OK   A8a X(2R) - e_a = ((1+bc)^2 - bc(a-b)(a-c))^2 / (4 r^2 s^2 t^2)   (monic model)
+OK   A8b (1+bc)^2 - bc(a-b)(a-c) = -w, w = a^2bc - ab^2c - abc^2 - 2bc - 1 (STRUCTURE 1.2)
+OK   A8c (1+bc)^2 - bc(a-b)(a-c) = (1+ab)(1+ac)(1+bc) [1/(1+ab) + 1/(1+ac) - 1/(1+bc)]
+OK   A9a phi is an involution of the x-line
+OK   A9b f(phi(x)) = f(x)  (f = x phi(x) + 1 is T_a-invariant)
+OK   A9c x is a root of bc X^2 + (abc u - kappa) X + bc (u-1), u = f(x) (so Q(x) = Q(u, sqrt(Delta)))
+OK   A9d Delta(f(x)) = (2bc x + abc f(x) - kappa)^2
+OK   A9e eta = y(1+psi(x)) satisfies eta^2 = H(f(x)), H(u) = -(a^2/(b^2c^2)) L(u) Delta(u), L = bc(u-1)-1
+OK   A9f disc_u Delta = 16 b^3 c^3 (a-b)(a-c)
+OK   A10 A^2 Delta(1 + 1/A^2) = (1 - aA + (b+c)A - 2bc)(-w)  (A = abc): on order-4 triples u_R = 1 + x(R)^2 is a root of Delta
+INFO N(-1/a)*a^2 = -(a - b)*(a - c)
+INFO N(-1/b)*b^2 = -b*(a - b)*(b*c + 1)
+INFO N(-1/c)*c^2 = -c*(a - c)*(b*c + 1)
+INFO disc_x N = a**2*b**2*c**2 + 2*a**2*b*c + a**2 - 2*a*b**2*c - 2*a*b*c**2 - 2*a*b - 2*a*c + 4*b**2*c**2 + b**2 + 2*b*c + c**2
+OK   B1 (beta^2-1)(gamma^2-1) = 1
+OK   B2a 1 + bc = 1/w^2
+OK   B2b 1 + ac = beta^2/w^2
+OK   B2c 1 + ab = gamma^2/w^2
+OK   B2d (1+bc)^2 = bc(a-b)(a-c) on the family (R of order 4, 2R = T_a)
+OK   B2e abc = y/w^3
+OK   B3a R = (0, beta gamma) on E_mu
+OK   B3b 2R = T_A = (-1, 0) on E_mu
+OK   B3c X(P + T_A) = -X/(X+1) on E_mu
+OK   B4 the four halves R' of R (X = sigma_2(eps alpha)) are rational and 2R' = +-R; so R' has order 8 and torsion = Z/2 x Z/8
+OK   B5a X_R - X(R + T_B) = 2 (not a square): order-4 S other than +-R never give a triple
+OK   B5a X_R - X(R + T_C) = 2 (not a square): order-4 S other than +-R never give a triple
+OK   B5b X_R - X(R') for the 4 halves = (mu^2+1)/(mu(mu-1)), (mu^2+1)/(mu+1), (mu^2+1)/(1-mu), (mu^2+1)/(mu(mu+1))
+OK   B6 X_T = (X_mu + w^2)/w^2, Y_T = Y_mu/w^3 is an isomorphism E_mu -> E_T (monic) with e_i -> -bc,-ac,-ab, S=(-w^2,y) -> (0,abc), R -> (1, rst = beta gamma/w^3)
+OK   B7a Kubert Z/8 curve at t = 2(m+4)/(8-m^2): the 2-division cubic splits with roots e_1,e_2,e_3 (explicit)
+OK   B7b for R = 2(0,0): (X_R-e_2)^2 = (e_2-e_1)(e_2-e_3) (2R = T_2), alpha_1^2/alpha_2^2 = beta^2, alpha_3^2/alpha_2^2 = gamma^2 with beta, gamma of mu = m/(m+4)
+OK   B8 mu(mu-1)(mu^2+1) at mu = -1/X equals (X^3+X^2+X+1)/X^4: C8 (STRUCTURE 6.3, Y^2 = X^3+X^2+X+1)
+OK   C1 u1 = f(P+R) (the other diagonal d1 d3 + 1) is a function of X(P) only (no Y component)
+OK   C2 (u1 - u_R)(u0 - u_R) = (u_R - u_R')(u_R - u_L): u1 = rho(u0), rho(u) = u_R + (u_R-u_R')(u_R-u_L)/(u-u_R)
+INFO j(E_mu) = (mu**16 - 8*mu**14 + 12*mu**12 + 8*mu**10 + 230*mu**8 + 8*mu**6 + 12*mu**4 - 8*mu**2 + 1)**3/(mu**8*(mu - 1)**8*(mu + 1)**8*(mu**2 + 1)**4*(mu**2 - 2*mu - 1)**2*(mu**2 + 2*mu - 1)**2)
+INFO j(E''_mu) = 16*(mu**8 - 8*mu**6 + 30*mu**4 - 8*mu**2 + 1)**3/(mu**4*(mu - 1)**4*(mu + 1)**4*(mu**2 - 2*mu - 1)**2*(mu**2 + 2*mu - 1)**2)
+OK   E1a T(X1,X2) = {H(X1-X2)/(X1X2), X1^2/(HX2), -X2^2/(HX1)}: ab+1 = n^2/X2^2, ac+1 = n^2/X1^2, bc+1 = n^2/H^2 (n^2 = X1^2 - X1X2 + X2^2)
+OK   E1b on T(X1,X2) the order-4 criterion (1+bc)^2 = bc(a-b)(a-c) holds identically (X1^2+X2^2 = H^2)
+OK   E2 w^2 = 1/(1 - sc) (the X-coordinate of an order-4 point of E''_mu) gives D(w) = ((s-c) w^3)^2: a point of D_mu
+OK   E3a 1 - sc = (mu^4 + 2mu^3 + 2mu^2 - 2mu + 1)/(1+mu^2)^2  (so v is a square iff mu is on Gamma)
+OK   E3b mu^4 + 2mu^3 + 2mu^2 - 2mu + 1 = (X1^2 - X1X2 + X2^2)/p^4 at mu = q/p
+OK   E3c mu = (1+T+-W)/(1-2T), z = mu^2+mu+T with W^2 = -2T(T-2)(T+1) parametrise Gamma; X = -2T, Y = 2W gives Y^2 = X^3+2X^2-8X
+OK   E4 the order-4 torsion of E''_mu : y^2 = (U-1)(U-c^2)(U-s^2) is at U = 1 +- sc (halves of (1,0)): (1+-sc) - 1, (1+-sc) - c^2, (1+-sc) - s^2 = +-sc, s(s+-c), c(c+-s); the halves of (1,0) exist since 1-c^2 = s^2, 1-s^2 = c^2
+OK   F1 u = (1+bc)/(tau^2+bc) parametrises the conic -u L(u) = (tau u)^2
+OK   F2 Z_T : z^2 = (1+bc)(tau^2+bc)[(abc(1+bc) - kappa(tau^2+bc))^2 - 4b^2c^2(1-tau^2)(tau^2+bc)] equals (tau^2+bc)^4 u Delta(u)
+OK   G1 Kubert Z/8: the 2-division cubic = (x - t^2 + t)(quadratic) with disc (2t-1)^4 (8t^2-8t+1): full 2-torsion iff 8t^2-8t+1 is a square
+OK   G2 E_mu = E_T is isomorphic over Q to y^2 = x(x + X1^4)(x + X2^4) (X = x/(X1^2 X2^2) - 1, a square scaling)
+OK   G3 F3 = s1^2 - 4 s2 - 4 on T(X1,X2) has numerator -(p^2-2pq+3q^2)(3p^2+2pq+q^2), which has no real zero: no Gamma-family triple is regular, so S has infinite order and rank E_T >= 1 on every member
+OK   Q1 Connell's map (u,v) -> (X,Y) sends v^2 = Au^4+Bu^3+Cu^2+Du+Q^2 to Y^2 + (D/Q)XY + 2QB Y = X^3 + (C - D^2/4Q^2)X^2 - 4Q^2A X + a2 a4
+OK   H1 k = (uR - uR')(uR - uL) = (4 mu w^2 (mu^2-1)(mu^2+1)^2 / den)^2 on the order-4 family (den = the four linear-in-w factors of D): the fixed points uR +- sqrt(k) of rho are rational
+OK   H2 uR^2 - k = ((w^2 q+(mu) - (1+mu^2)^2)(w^2 q-(mu) - (1+mu^2)^2) / ((w^2-1) den))^2 up to sign: G_T degenerates (uR^2 = k) exactly on the Gamma-family w^2 = (1+mu^2)^2/q+-(mu)
+FAILED: none  (19.9 s)

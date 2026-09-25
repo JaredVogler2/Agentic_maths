@@ -39,7 +39,7 @@ gives one vertex). Join u and v when uv + 1 is a rational square. Then:
 
 **R-edges.** R = (1/abc, rst/abc) lies in 2E_T(Q) (r, s, t are the roots of ab+1, ac+1, bc+1), and for every coset point P,
 {x(P+R), x(P−R)} = {e₊, e₋}(T ∪ {x(P)}), the regular quintuple extensions (`research/P02_STRUCTURE.md` §1.2). So
-{x(P), x(P±R)} is always an edge, one regular quintuple T ∪ {x(P), x(P±R)} per edge. These are the *R-edges*. The hub predicts
+{x(P), x(P±R)} is an edge whenever both ends are vertices, one regular quintuple T ∪ {x(P), x(P±R)} per edge. These are the *R-edges*. The hub predicts
 them from the lattice coordinates of P and R alone, with no arithmetic on x, and reports every other edge as `other`. If R has
 order 3 (the DKMS curves with torsion Z/2×Z/6), every point lies on a K3 of R-edges, the DKMS 3-cycle, flagged
 `order3_R_cycle`.
@@ -102,7 +102,7 @@ overrides the path. By hand:
 
 * **R-pairs.** Every pair {x(P), x(P±R)} with both ends among the points is predicted from the lattice, and each one must be a
   confirmed edge. A missing one raises an error: it would mean either that the sieve dropped a true pair, or a wrong R. This
-  checks the sieve on about N true pairs per hub. In the production run all PRODUCTION_R_PAIRS predicted R-pairs were confirmed (§7).
+  checks the sieve on about N true pairs per hub. In the production run all 40,160,031 predicted R-pairs were confirmed (§7).
 * **Random sample.** 20,000 random pairs are decided exactly and compared with the sieve.
 * **2-descent.** Every 64th point is re-tested against the three triple conditions exactly, as `extend.py` does.
 * **Objects.** Every object is re-verified by both verifiers before it is stored (§4).
@@ -141,7 +141,8 @@ complete (`checks.objects_omitted`). Septuple candidates are never omitted.
 python3 -m src.p02.hub one 243/560 1147/5040 7820/567 --height 20 --no-corpus     # one hub, height bound B
 python3 -m src.p02.hub one -7/6 -15/14 16/21 --points 20000 --json OUT.json        # point budget N (negatives are fine)
 python3 -m src.p02.hub select --out results/P02/hub/hubs_tier01.jsonl --sources almost,known_sextuple
-python3 -m src.p02.hub select --out results/P02/hub/hubs_corpus.jsonl --sources corpus_sextuple --compute-budget 2400
+python3 -m src.p02.hub select --out results/P02/hub/hubs_corpus.jsonl --sources corpus_sextuple --compute-budget 2400 \
+      --per-curve-seconds 10     # 43,419 hubs, 19 MB: stored as hubs_corpus.jsonl.gz
 nice -n 5 python3 -m src.p02.hub run --run-id tier01 --hubs results/P02/hub/hubs_tier01_run.jsonl \
       --points 50000 --height-cap 3000 --hub-seconds 600 --budget-seconds 10800
 nice -n 5 python3 -m src.p02.hub run --run-id tier01 --resume --budget-seconds 3600      # after a VM restart
@@ -170,8 +171,7 @@ more low-height points. The list order is: certified rank in [4, 7] first, then 
 per line, after a meta line).
 
 **Driver** (`run`). A lock file allows one driver per run. It runs one subprocess per hub (`hub one … --json`), in its own
-process group, so a timeout
-(`--hub-seconds`) kills the hub together with its hubsieve and verifier children. There is one checkpoint per hub:
+process group, so a timeout (`--hub-seconds`) kills the hub together with its hubsieve and verifier children. There is one checkpoint per hub:
 `results/P02/hub/runs/<run>/state.json` (atomic), `hubs/<hub_id>.json` (atomic), `hub_logs/<hub_id>.log` and `driver.log`.
 With `--resume`, done hubs are skipped. The hub that was interrupted by a restart, the budget or a signal is repeated. A
 timed-out or failed hub is skipped unless `--retry-failed` is given, and a done hub whose file is missing is redone (tests:
@@ -209,7 +209,69 @@ Hub {243/560, 7820/567, 95/112}: seed 1's {a1, a4, a5}, rank 6, regulator 584.9,
 
 ## 7. Production run
 
-PRODUCTION_RUN_SECTION
+Run on 2026-09-25, 14:44–17:13 UTC, under `nice -n 5`, with at most two hub processes at a time. Two jobs of other agents
+were running as well (load 3–5). The runs used N = 5·10⁴ points per hub, a height cap of 3000, Bsat = 1000 and max ellrank
+effort 3 with the isogeny class. The deep run used N = 2·10⁵ and a cap of 6000. The per-hub records are in
+`results/P02/hub/runs/<run>/hubs/*.json`. `python3 results/P02/hub/analyze_runs.py` recomputes every number below
+(`summary_all.json`, `summary_<run>.json`).
+
+| run | hub list | hubs run | certified | points | pairs sieved | edges (R / other) | K3 | K4 − e | K4 | coverage radius min / median / max |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `tier01` | `hubs_tier01_run.jsonl`: the sub-triples of the 5 known almost-septuples (tier 0, 130 hubs) and of the 21 `known.py` sextuples (tier 1), with certified rank at effort 0 | 254 | 253 | 10,103,721 | 2.40·10¹¹ | 8,951,693 / 678 | 363 | 50 | **0** | tier 0: 223.7 / 839.6 / 3000; tier 1: 262.2 / 2130.5 / 3000 |
+| `corpus` | `hubs_corpus_run.jsonl`: 378 sub-triples of the P4-census (type A/B) corpus sextuples, then the best 322 others by B_ref; all of certified rank 4–7, none from `tier01` | 700 | 700 | 34,982,212 | 8.74·10¹¹ | 29,653,321 / 1,576 | 701 | 0 | **0** | 238.9 / 543.8 / 3000 |
+| `deep` | `hubs_deep.jsonl`: the type-A/B hubs and the twin-d hubs of the 5 almost-septuples (STRUCTURE §2–4), N = 2·10⁵, cap 6000 | 11 | 11 | 1,360,103 | 1.23·10¹¹ | 1,293,713 / 37 | 17 | 6 | **0** | 1136 / 3450 / 6000 |
+| `tier01u` | `hubs_tier01u.jsonl`: the 65 tier-1 hubs not certified at effort 0, hub limit 150 s, budget 40 min | 29 (9 timed out) | 8 | 299,022 | 4.2·10⁹ | 261,304 / 35 | 20 | 0 | **0** | 1859 / 3000 / 3000 |
+| `order4` | `hubs_order4.jsonl`: the order-4 triples n = 2..8, height 3000, max effort 5 + isogeny class, limit 900 s | 6 (3 timed out; n = 8 pending) | 1 | 3 | 0 | – | 0 | 0 | 0 | n = 2 only: ∞ (rank 0) |
+| **all** | | **988 records** | **973** | **46,745,061** | **1.24·10¹²** | **40,160,031 / 2,326** | **1,101** | **56** | **0** | |
+
+**Findings.**
+
+* **No septuple.** There is no K4 on any hub. On each of the 973 certified hubs, conditionally on (A1)–(A4), no rational
+  Diophantine septuple contains the hub T with its other four elements of canonical height ≤ the hub's coverage radius on
+  E_T. This includes all 130 sub-triples of the five known almost-septuples (radius ≥ 223.7). It also includes the 11 type-A/B
+  and twin-d hubs, at radius 1136–3450 for the rank-4/5 hubs and 6000 for the rank-3 twin-d hubs (`VERIFIED_FINITE_RESULT`,
+  per hub curve).
+* **No new almost-septuple.** The 56 K4 − e are the five known almost-septuples (seed 1, 2, 3, DKP a, DKP b), each found from
+  every hub T ⊂ Q. **No quintuple has ≥ 3 sextuple extensions** within a hub radius: `quintuple_multi` = 0.
+* **Sextuples.** There are 286 distinct K3.
+  * 21 are in `known.py`.
+  * 211 are corpus sextuples outside `known.py`: the parents of the `corpus` hubs, and P4/order-3 sextuples.
+  * 54 are new to the corpus. All 54 are **DKMS 3-cycles** on the rank-1 Z/2×Z/6 hubs T(t) of the family of the frozen
+    statement §4 (d, e₊, e₋ = x(P), x(P+R), x(P+2R) with R of order 3). They are family members with larger d, not new
+    mathematics. 11 of them, those with elements ≤ 300 characters, were appended to the corpus (source `hub`); 2224 → 2235
+    sextuples. The rest are in the per-hub JSON only.
+  * On every `corpus` hub the only sextuples through the hub up to its radius are its parent sextuple(s): 701 K3 on 700 hubs.
+* **The graphs are almost entirely regular.** 40,160,031 of the 40,162,357 edges are R-edges (regular quintuples). A non-R
+  edge {u, v} is an irregular quintuple T ∪ {u, v}: by the S₅ symmetry of the quintuple relation (STRUCTURE §1.1), a regular
+  one would have v = e±(T ∪ {u}). Of the 2,326 non-R edges, 2,183 lie inside a sextuple found on the same hub or inside a
+  `known.py` object. The remaining 143 are irregular quintuples with no sixth element in the ball:
+  * 87 are in the corpus quadruple graphs, for example with 1353429/59030480 and 588302393/4312440 of
+    `P02_YIELD_GATE.md` §7;
+  * 56 are stored nowhere else, for example {7657/420, 441/260, 13/105, 9675/364, 11776/1365} up to sign. They are listed in
+    `summary_tier01.json` and `summary_corpus.json` under `other_edges_isolated`.
+* **Degrees.** The largest vertex degree, i.e. the number of quintuple extensions of the quadruple T ∪ {u} within the ball, is
+  6, on 12 hubs. These are exactly the three known six-extension quadruples (Gibbs's, and the two of the yield gate), seen from
+  each of their 4 sub-triples.
+* **Soundness checks.** All 40,160,031 predicted R-pairs were confirmed. The 19,604,200 random pairs decided exactly (1,422
+  true) were all kept by the sieve. The sieve had 839 false positives in 1.24·10¹² pairs. All 1,101 sextuples got ACCEPT and
+  all 56 almost-septuples REJECT at (6, 7), from both verifiers. No object was omitted by the `max_objects` cap.
+* **Order-4 triples** (optional). No generator was found. n = 4 stays at bounds [1, 1] after ellrank effort ≤ 5 on E and its
+  8 isogenous curves. n = 3 stays at [0, 2]. n = 5, 6 and 7 did not finish within 900 s, and n = 8 was not reached. So only
+  n = 2 (rank 0, the single extension 20/21) has a coverage claim, as in `P02_STRUCTURE.md` §6.3. The uncertified hubs are
+  recorded with `NO COVERAGE CLAIM`.
+* **Cost.** 9,289 s of hub time in all (2.6 CPU-h). Enumeration took 6,215 s, the C sieve 490 s, and the rest (MW data,
+  confirmation, checks, verifiers) about 2,580 s. `tier01u` has 36 hubs pending: `run --run-id tier01u --resume`.
+
+Code versions. Every per-hub record lists the SHA-256 prefixes of the code files. `hub.py` was edited three times during
+`tier01`:
+* `2e2c3a81…` (29 records) was followed by `d8afdf5e…`, which added the driver lock (10 records, 14:47–14:48 UTC);
+* then `e88ad219…` added the import-time hashes and the code archive (101 records);
+* then `9ceb7efc…` added the graph sidecar (every later record, and all other runs).
+
+`run_hub`, the search itself, is identical in all four versions (compare the archived copies). All versions except
+`d8afdf5e…` are archived in `results/P02/hub/code_archive/`. The first two versions computed the recorded hash when the record
+was written, so a record from 14:47–14:48 may name the version after the one that actually ran. `hubsieve.c` (`31a38191…`)
+did not change.
 
 ## 8. Caveats
 
@@ -217,8 +279,9 @@ PRODUCTION_RUN_SECTION
   `EXTEND_README.md`). Heights on different curves are not comparable.
 * The hub search finds objects **containing the hub T**. A septuple that contains none of the hubs tried is not covered,
   whatever its height.
-* The selection's B_ref is a heuristic (the lattice-point count formula), and so is the claim that "low height is where
-  objects are": all known objects have ĥ ≤ 31 on their hub curves.
+* The selection's B_ref is a heuristic (the lattice-point count formula), and so is the idea that low height is where objects
+  are. The evidence for the idea is only that the non-hub elements of the five known almost-septuples have ĥ ≤ 21 on every
+  hub curve tried (§4 tests use B = 21.5). The DKMS family sextuples, by contrast, reach ĥ > 100.
 * Novelty is relative to `known.py` and the corpus only. A web-enabled prior-art check is required before any object is called
   new (frozen statement §6).
 * Hubs whose curve data cannot be computed in 20 s at effort 0 (ellrank needs the factorisation of the discriminant), or

@@ -1,0 +1,233 @@
+P02_VERIFIER B C+GMP cross-multiplication
+options size=3 strict=1 positive=0
+=== certificate 1
+m=3
+a1 = -119/120
+a2 = -225/136
+a3 = 64/255
+pair 1 2: a1*a2+1 = 169/64 = (13/8)^2
+pair 1 3: a1*a3+1 = 169/225 = (13/15)^2
+pair 2 3: a2*a3+1 = 169/289 = (13/17)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":3,"size_required":3,"strict":true,"positive":false,"pairs":3,"square_pairs":3,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,2],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 2
+m=3
+a1 = -85/84
+a2 = 49/60
+a3 = -36/35
+pair 1 2: a1*a2+1 = 25/144 = (5/12)^2
+pair 1 3: a1*a3+1 = 100/49 = (10/7)^2
+pair 2 3: a2*a3+1 = 4/25 = (2/5)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":3,"size_required":3,"strict":true,"positive":false,"pairs":3,"square_pairs":3,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 3
+m=3
+a1 = 1189/280
+a2 = 567/290
+a3 = 3200/1827
+pair 1 2: a1*a2+1 = 3721/400 = (61/20)^2
+pair 1 3: a1*a3+1 = 3721/441 = (61/21)^2
+pair 2 3: a2*a3+1 = 3721/841 = (61/29)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":3,"size_required":3,"strict":true,"positive":false,"pairs":3,"square_pairs":3,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 4
+m=3
+a1 = -979/3120
+a2 = 16731/7120
+a3 = -12800/38181
+pair 1 2: a1*a2+1 = 1681/6400 = (41/80)^2
+pair 1 3: a1*a3+1 = 1681/1521 = (41/39)^2
+pair 2 3: a2*a3+1 = 1681/7921 = (41/89)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":3,"size_required":3,"strict":true,"positive":false,"pairs":3,"square_pairs":3,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 5
+m=3
+a1 = -10591/9360
+a2 = 1053/7120
+a3 = -2560/1157
+pair 1 2: a1*a2+1 = 5329/6400 = (73/80)^2
+pair 1 3: a1*a3+1 = 5329/1521 = (73/39)^2
+pair 2 3: a2*a3+1 = 5329/7921 = (73/89)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":3,"size_required":3,"strict":true,"positive":false,"pairs":3,"square_pairs":3,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 6
+m=3
+a1 = -2639/2448
+a2 = 3757/4176
+a3 = -6912/6409
+pair 1 2: a1*a2+1 = 625/20736 = (25/144)^2
+pair 1 3: a1*a3+1 = 625/289 = (25/17)^2
+pair 2 3: a2*a3+1 = 25/841 = (5/29)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":3,"size_required":3,"strict":true,"positive":false,"pairs":3,"square_pairs":3,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 7
+m=3
+a1 = 278837/87780
+a2 = 305767/187980
+a3 = 16380/50369
+pair 1 2: a1*a2+1 = 22201/3600 = (149/60)^2
+pair 1 3: a1*a3+1 = 88804/43681 = (298/209)^2
+pair 2 3: a2*a3+1 = 88804/58081 = (298/241)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":3,"size_required":3,"strict":true,"positive":false,"pairs":3,"square_pairs":3,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 8
+m=3
+a1 = -121481/2018940
+a2 = -56925/910252
+a3 = 937156/70035
+pair 1 2: a1*a2+1 = 284089/283024 = (533/532)^2
+pair 1 3: a1*a3+1 = 1136356/5832225 = (1066/2415)^2
+pair 2 3: a2*a3+1 = 6724/41209 = (82/203)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":3,"size_required":3,"strict":true,"positive":false,"pairs":3,"square_pairs":3,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,2],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 9
+m=3
+a1 = 8626277/829920
+a2 = 839475/4126496
+a3 = 26430976/2656185
+pair 1 2: a1*a2+1 = 1151329/369664 = (1073/608)^2
+pair 1 3: a1*a3+1 = 1151329/11025 = (1073/105)^2
+pair 2 3: a2*a3+1 = 1151329/380689 = (1073/617)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":3,"size_required":3,"strict":true,"positive":false,"pairs":3,"square_pairs":3,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 10
+m=3
+a1 = -120547/7590
+a2 = 255/2050312
+a3 = -8193152/258315
+pair 1 2: a1*a2+1 = 1022121/1024144 = (1011/1012)^2
+pair 1 3: a1*a3+1 = 113569/225 = (337/15)^2
+pair 2 3: a2*a3+1 = 1022121/1026169 = (1011/1013)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":3,"size_required":3,"strict":true,"positive":false,"pairs":3,"square_pairs":3,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 11
+m=3
+a1 = -12975/78064
+a2 = 247107/47056
+a3 = -628864/3723825
+pair 1 2: a1*a2+1 = 9409/73984 = (97/272)^2
+pair 1 3: a1*a3+1 = 84681/82369 = (291/287)^2
+pair 2 3: a2*a3+1 = 84681/748225 = (291/865)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":3,"size_required":3,"strict":true,"positive":false,"pairs":3,"square_pairs":3,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 12
+m=3
+a1 = -35751/155155
+a2 = -517979/2187120
+a3 = 549120/152117
+pair 1 2: a1*a2+1 = 71289/67600 = (267/260)^2
+pair 1 3: a1*a3+1 = 7921/47089 = (89/217)^2
+pair 2 3: a2*a3+1 = 71289/491401 = (267/701)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":3,"size_required":3,"strict":true,"positive":false,"pairs":3,"square_pairs":3,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,2],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 13
+m=3
+a1 = -13724627/40469880
+a2 = -705157/1569480
+a3 = 1687950/1175921
+pair 1 2: a1*a2+1 = 2007889/1742400 = (1417/1320)^2
+pair 1 3: a1*a3+1 = 2007889/3912484 = (1417/1978)^2
+pair 2 3: a2*a3+1 = 2007889/5654884 = (1417/2378)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":3,"size_required":3,"strict":true,"positive":false,"pairs":3,"square_pairs":3,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,2],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 14
+m=3
+a1 = 23213347/4564560
+a2 = 491283/657965
+a3 = 83480320/21528273
+pair 1 2: a1*a2+1 = 11377129/2371600 = (3373/1540)^2
+pair 1 3: a1*a3+1 = 11377129/549081 = (3373/741)^2
+pair 2 3: a2*a3+1 = 11377129/2920681 = (3373/1709)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":3,"size_required":3,"strict":true,"positive":false,"pairs":3,"square_pairs":3,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 15
+m=3
+a1 = -34890593/2174640
+a2 = -39225069/2433520
+a3 = 2067200/94719963
+pair 1 2: a1*a2+1 = 1661521/6400 = (1289/80)^2
+pair 1 3: a1*a3+1 = 1661521/2556801 = (1289/1599)^2
+pair 2 3: a2*a3+1 = 1661521/2563201 = (1289/1601)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":3,"size_required":3,"strict":true,"positive":false,"pairs":3,"square_pairs":3,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,2],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 16
+m=3
+a1 = -32759/52080
+a2 = -6727/9840
+a3 = 9600/8897
+pair 1 2: a1*a2+1 = 82369/57600 = (287/240)^2
+pair 1 3: a1*a3+1 = 15129/47089 = (123/217)^2
+pair 2 3: a2*a3+1 = 441/1681 = (21/41)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":3,"size_required":3,"strict":true,"positive":false,"pairs":3,"square_pairs":3,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,2],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 17
+m=3
+a1 = -38591/1869600
+a2 = -534375/7233056
+a3 = 1553408/212325
+pair 1 2: a1*a2+1 = 1723969/1721344 = (1313/1312)^2
+pair 1 3: a1*a3+1 = 1723969/2030625 = (1313/1425)^2
+pair 2 3: a2*a3+1 = 10201/22201 = (101/149)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":3,"size_required":3,"strict":true,"positive":false,"pairs":3,"square_pairs":3,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,2],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 18
+m=3
+a1 = -13877305/19049172
+a2 = 1144427/3253380
+a3 = -25094628/19139555
+pair 1 2: a1*a2+1 = 198025/266256 = (445/516)^2
+pair 1 3: a1*a3+1 = 3168400/1620529 = (1780/1273)^2
+pair 2 3: a2*a3+1 = 126736/235225 = (356/485)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":3,"size_required":3,"strict":true,"positive":false,"pairs":3,"square_pairs":3,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 19
+m=3
+a1 = 68965447/20364960
+a2 = 607145/1751136
+a3 = 155013120/76378841
+pair 1 2: a1*a2+1 = 16851025/7750656 = (4105/2784)^2
+pair 1 3: a1*a3+1 = 16851025/2140369 = (4105/1463)^2
+pair 2 3: a2*a3+1 = 674041/395641 = (821/629)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":3,"size_required":3,"strict":true,"positive":false,"pairs":3,"square_pairs":3,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 20
+m=3
+a1 = 12519719/4269720
+a2 = 5832225/5291624
+a3 = 3125824/7228095
+pair 1 2: a1*a2+1 = 13227769/3125824 = (3637/1768)^2
+pair 1 3: a1*a3+1 = 13227769/5832225 = (3637/2415)^2
+pair 2 3: a2*a3+1 = 13227769/8958049 = (3637/2993)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":3,"size_required":3,"strict":true,"positive":false,"pairs":3,"square_pairs":3,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 21
+m=3
+a1 = -202620431/111998040
+a2 = -12588840/3438799
+a3 = 803551/15461160
+pair 1 2: a1*a2+1 = 189888400/24910081 = (13780/4991)^2
+pair 1 3: a1*a3+1 = 456206881/503553600 = (21359/22440)^2
+pair 2 3: a2*a3+1 = 384400/474721 = (620/689)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":3,"size_required":3,"strict":true,"positive":false,"pairs":3,"square_pairs":3,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,2],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 22
+m=3
+a1 = 116417548327079/20562616147920
+a2 = 443606486400/78353251967
+a3 = -110805013463/632190765360
+pair 1 2: a1*a2+1 = 84238382353609/2548515309649 = (9178147/1596407)^2
+pair 1 3: a1*a3+1 = 1274331672769/165908825913600 = (1128863/12880560)^2
+pair 2 3: a2*a3+1 = 18498601/2408944561 = (4301/49081)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":3,"size_required":3,"strict":true,"positive":false,"pairs":3,"square_pairs":3,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+=== certificate 23
+m=3
+a1 = -26228724385679/82153503191760
+a2 = 65762514329281/131461354199760
+a3 = -102629866809600/105232629814081
+pair 1 2: a1*a2+1 = 86238877947121/102629866809600 = (9286489/10130640)^2
+pair 1 3: a1*a3+1 = 86238877947121/65762514329281 = (9286489/8109409)^2
+pair 2 3: a2*a3+1 = 86238877947121/168392381138881 = (9286489/12976609)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":3,"size_required":3,"strict":true,"positive":false,"pairs":3,"square_pairs":3,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,3],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}
+P02_STREAM_SUMMARY {"verifier":"B-c-gmp","certificates":23,"accept":23,"accept_zero_square":0,"reject":0,"malformed":0,"exit":0}

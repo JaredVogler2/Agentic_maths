@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""P02 hub search: every sextuple, almost-septuple and septuple through one Diophantine triple.
+"""P02 hub search: the sextuples, almost-septuples and septuples through one Diophantine triple.
 
 Documentation: src/p02/HUB_README.md.  Tests: tests/p02/test_hub.py.  Pair sieve (C):
 src/p02/hubsieve.c.  Mordell-Weil machinery (reused, not reimplemented): src/p02/mw.py.
@@ -25,7 +25,11 @@ x-values of coset points (edge {u, v} iff uv + 1 is a square):
     * a K4                                  <=> a septuple T + {u_1, .., u_4};
     * an edge {u_k, u_l} with >= 3 common neighbours W <=> the quintuple T + {u_k, u_l} with the
       |W| sextuple extensions W (a "quintuple_multi" record).
-All four are read off one graph, for one Mordell-Weil computation.
+All four are read off one graph, for one Mordell-Weil computation.  Scope: this is every
+sextuple and every septuple containing T, and every almost-septuple (Q; x, y) with T inside
+Q.  An almost-septuple that meets T in x (or y) is NOT a K4 minus an edge of this hub: its
+other extension y does not extend T (xy + 1 is not a square), so it is not a vertex.  It
+shows up only as the sextuple Q + x (Q + y), a K3.
 
 Coverage.  The coset is enumerated by mw.TripleMW's ellipsoid enumerator (Fincke-Pohst on the
 height pairing matrix H, every torsion translate t_P + 2E_tors, one point of each pair +-P).
@@ -35,6 +39,9 @@ phi-rank) and (A3) PARI heights at 256 bits.  Then the hub lists EVERY object ab
 non-hub elements all have hhat <= B on E_T.  Otherwise (rank uncertified, or enumeration
 incomplete) the result makes NO coverage claim; it still lists only exactly verified objects.
 These are the semantics of extend.py (radius None and "NO COVERAGE CLAIM" when uncertified).
+(A2) is also tested on every hub: R (below) is a rational point, so R not in <G, E_tors>
+proves (A2) false, at any prime.  The hub then makes NO coverage claim and records why
+("a2_violation"); the enumeration covered only a sub-coset.
 With a point budget N the radius is chosen from the lattice-point count and then lowered, if
 needed, to the largest radius at which at most N points are kept (points of equal height are
 never split).
@@ -49,7 +56,11 @@ Z >= 0 and gmpy2.is_square(Z).  Run-time soundness checks on every hub:
     * R-pairs.  R = (1/abc, rst/abc) lies in 2E(Q), and {x(P+R), x(P-R)} = {e_+, e_-}(T + {x(P)})
       are the regular quintuple extensions (research/P02_STRUCTURE.md section 1.2).  So every
       coset point P gives true pairs {x(P), x(P +- R)}.  They are predicted from the lattice
-      coordinates alone (no sieve), and each must be a confirmed edge; the hub raises otherwise;
+      coordinates alone (no sieve), and each must be a confirmed edge; the hub raises otherwise.
+      The coordinates of R come from mw.coords (exact).  If they do not exist, R is not in
+      <G, E_tors>: (A2) is violated, recorded, and the hub makes no coverage claim.  The check
+      is skipped (and says so) only when T contains a zero square (a root r, s, t is 0: then R
+      is 2-torsion);
     * a random sample of pairs is decided exactly and compared with the sieve.
 Edges are reported as R-edges (the regular quintuples T + {x(P), x(P +- R)}) or "other".
 
@@ -58,7 +69,11 @@ BOTH repository verifiers (verifiers/p02_verify.py in process, verifiers/p02_ver
 batch), canonicalised with corpus.py, compared with known.py and with the corpus stores, stored
 in the per-hub JSON, and (unless --no-corpus) appended to the corpus stores with provenance
 (source "hub").  A K4 is a SEPTUPLE CANDIDATE: it is saved with both verifiers' full output by
-corpus.Corpus.save_septuple_candidate (results/P02/candidates/), and the run stops (exit 2).
+corpus.Corpus.save_septuple_candidate (results/P02/candidates/), also under --no-corpus, and
+the run stops (exit 2).  --strict removes the zero squares (points x = -1/t, t in T, and edges
+with uv = -1) from the graph in which K3, K4 minus an edge and quintuple_multi are sought, but
+K4 are always sought in the full graph (0 counts as a square: the primary, literal convention
+of the frozen statement), so a septuple with a zero square is never lost; it is flagged.
 
 Commands (repository root; see HUB_README.md):
     python3 -m src.p02.hub one 243/560 1147/5040 7820/567 --height 20         # one hub
@@ -273,26 +288,33 @@ def _xpq(X, kn, kd):
     return p, q
 
 
+def zero_square_values(T: Sequence) -> set:
+    """{(p, q)} (gmpy2, lowest terms) of the x = -1/t, t in T: t*x + 1 = 0, a zero square."""
+    out = set()
+    for z in T:
+        w = -1 / Fraction(z)
+        out.add((gmpy2.mpz(w.numerator), gmpy2.mpz(w.denominator)))
+    return out
+
+
 def enumerate_points(mw: TripleMW, B: float, max_points: Optional[int] = None,
-                     strict: bool = False, check_every: int = 64) -> Tuple[HubPoints, dict]:
+                     check_every: int = 64) -> Tuple[HubPoints, dict]:
     """Every coset point of E_T with hhat <= B (mw's ellipsoid enumerator), as HubPoints.
 
     ``max_points`` bounds the number of enumerated points (a safety cap): if it is hit the
     result is incomplete (info["complete"] = False) and carries no coverage claim.  Every
     ``check_every``-th kept point is re-tested exactly against the 2-descent claim
-    (ax+1, bx+1, cx+1 squares); a violation raises AssertionError.  ``strict`` drops x with
-    t*x = -1 for some t in T (zero squares).
+    (ax+1, bx+1, cx+1 squares); a violation raises AssertionError.  Points x with t*x = -1
+    for some t in T (zero squares) are kept and counted ("zero_square_points"); --strict
+    removes them later, from the graph of the strict search only (run_hub).
     """
     k = Fraction(mw.k)
     kn, kd = gmpy2.mpz(k.numerator), gmpy2.mpz(k.denominator)
     Tvals = {(gmpy2.mpz(z.numerator), gmpy2.mpz(z.denominator)) for z in (mw.a, mw.b, mw.c)}
-    zvals = set()                       # x = -1/z for z in T: z*x + 1 = 0 (zero square)
-    for z in (mw.a, mw.b, mw.c):
-        w = -1 / z
-        zvals.add((gmpy2.mpz(w.numerator), gmpy2.mpz(w.denominator)))
+    zvals = zero_square_values((mw.a, mw.b, mw.c))   # x = -1/z for z in T: z*x + 1 = 0
     pts = HubPoints()
     info = {"B": float(B), "visited": 0, "origin": 0, "x_zero": 0, "x_in_T": [], "duplicates": 0,
-            "strict_dropped": 0, "zero_square_points": 0, "triple_checks": 0, "complete": True,
+            "zero_square_points": 0, "triple_checks": 0, "complete": True,
             "max_points": max_points}
     counter = {"points": 0}
     t0 = time.time()
@@ -315,9 +337,6 @@ def enumerate_points(mw: TripleMW, B: float, max_points: Optional[int] = None,
             info["x_in_T"].append(fmt(frac(p, q)))
             continue
         if (p, q) in zvals:
-            if strict:
-                info["strict_dropped"] += 1
-                continue
             info["zero_square_points"] += 1
         if check_every and len(pts) % check_every == 0:
             info["triple_checks"] += 1
