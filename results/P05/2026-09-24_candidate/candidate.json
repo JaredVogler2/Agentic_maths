@@ -32,8 +32,16 @@
   "nonexistence_P_n_1_10_12_16": "VERIFIED_FINITE_RESULT (not used in the Main Theorem)",
   "nonexistence_M3_n_le_97_and_108": "TWO_SOLVER_FINITE_RESULT (not used in the Main Theorem)",
   "nonexistence_N3_11_33_35_40": "TWO_SOLVER_FINITE_RESULT (not used in the Main Theorem)",
-  "novelty": "APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW",
-  "novelty_caveat": "A third-party note (github.com/Aperturesurvivor/irdcs-divisible-by-4; README, PROVENANCE.md, build_note.py, Codex-generated) says Myerson-Poon-Simpson 2009 asked, for every k, whether an IRDCS with all moduli divisible by k exists and 'records the cases k = 2 and k = 3'. Secondhand, unchecked against MPS 2009. If accurate, existence of some IRDCS with all moduli divisible by 3 is prior art; the all-n statement, the thresholds and the characterisation were not seen in any source.",
+  "novelty": "Main Theorem: NO_PRIOR_STATEMENT_FOUND_2026-09-25, hence APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW. Stronger candidate (every modulus divisible by 3): PARTIAL_PRIOR_ART.",
+  "novelty_caveat": "Resolved 2026-09-25 from the primary sources (research/PRIOR_ART_AUDIT_2026-09-25.md): the third-party note was accurate. Myerson-Poon-Simpson 2009 Open Problem (3) (= IWOCA 2007 Open Problem (5)) lifts two IRDCS of length 43 with disjoint modulus sets to two lanes mod 3 and adds S(3,0), giving an IRDCS of length 129 with every modulus divisible by 3; Emanuel's 2011 thesis (Sec. 2.4.0.1) gives one of length 99. Existence at particular lengths and the one-step three-lane construction are prior art. The all-n statement (98 <= n <= 107 and n >= 109), the thresholds 98 and 108, the characterisation and the Main Theorem appear in no source read (MPS 2007, MPS 2009, Emanuel 2011, Emanuel 2012, MathOverflow 462981 as of 2026-09-25, citation indexes).",
+  "label_history": [
+   {
+    "date": "2026-09-24",
+    "novelty": "APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW",
+    "novelty_caveat": "A third-party note (github.com/Aperturesurvivor/irdcs-divisible-by-4; README, PROVENANCE.md, build_note.py, Codex-generated) says Myerson-Poon-Simpson 2009 asked, for every k, whether an IRDCS with all moduli divisible by k exists and 'records the cases k = 2 and k = 3'. Secondhand, unchecked against MPS 2009. If accurate, existence of some IRDCS with all moduli divisible by 3 is prior art; the all-n statement, the thresholds and the characterisation were not seen in any source.",
+    "superseded_by": "research/PRIOR_ART_AUDIT_2026-09-25.md (2026-09-25)"
+   }
+  ],
   "publication_status": "NOT_READY_FOR_PUBLIC_SOLVED_CLAIM",
   "never": [
    "SOLVED",
@@ -3444,7 +3452,8 @@
   ],
   "prior_art": [
    "research/P05_WEB_PRIOR_ART_AUDIT_2026-09-23.md",
-   "research/P05_PRIOR_ART_WEBSEARCH_2026-09-24.md"
+   "research/P05_PRIOR_ART_WEBSEARCH_2026-09-24.md",
+   "research/PRIOR_ART_AUDIT_2026-09-25.md"
   ],
   "note": "results/P05/2026-09-24_candidate/note.md"
  },

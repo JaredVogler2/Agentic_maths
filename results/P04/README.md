@@ -16,6 +16,7 @@ exists. The numbers live in `COVERAGE.md`, which is generated.
 |---|---|
 | `prompts/P04_EXACT_CONGRUENCE_COVER_3_HITS.md` | Original task prompt |
 | `research/P04_SOURCE_DOSSIER.md` | Frozen statement, offline openness evidence (2026-09-23), references |
+| `research/PRIOR_ART_AUDIT_2026-09-25.md` | Web-enabled openness and prior-art check (2026-09-25). Q1 is still open. The finite range n ≤ 105 was already reported by Emanuel's 2011 thesis (Ch. 4), so P04's range goes beyond it only for 106 ≤ n ≤ 114 (see `REPORT.md` §2, §3(a)) |
 | `research/P04_SOLVED_NEIGHBOR_Q3.md` | The solved "all moduli divisible by 4" neighbour (n = 344); not a P04 target |
 | `research/P04_AGENT_HANDOFF.md` | Instructions for offline agents |
 | `research/P04_PROOF_ATTEMPT.md` | Lemmas 1.1–1.6, Theorem A, Theorem B (modulus ≤ n/5), killed laws, near-miss data |

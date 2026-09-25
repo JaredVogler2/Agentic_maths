@@ -1,6 +1,6 @@
 # P04 research report: exact congruence covers in which every class is hit at least three times
 
-**Status (2026-09-23, about 23:15 UTC): OPEN. No H = 3 cover was found, and there is no proof that none exists. P04 is NOT solved.** This is the negative-result version of the discovery package. Every result below carries a label from `prompts/00_VERIFICATION_PROTOCOL.md`. The label `SOLVED` is not used anywhere.
+**Status (2026-09-23, about 23:15 UTC): OPEN. No H = 3 cover was found, and there is no proof that none exists. P04 is NOT solved.** (Openness and prior art were re-checked on 2026-09-25 from the primary sources; see §2 and §3(a).) This is the negative-result version of the discovery package. Every result below carries a label from `prompts/00_VERIFICATION_PROTOCOL.md`. The label `SOLVED` is not used anywhere.
 
 **Abstract.** P04 asks whether some n admits an exact cover of [1,n] by congruence classes with pairwise distinct moduli m >= 2 in which every class contains at least three points of [1,n]. The case H = 2 is the ordinary IRDCS of Myerson–Poon–Simpson (2009). Five independently written exhaustive solvers found no H = 3 cover:
 * at least two independent code bases agree for **every n <= 108**;
@@ -18,7 +18,9 @@ Over the LP relaxation used, Farkas certificates reach no further than "some cla
 * an exhaustive scan (one code base) shows that **no IRDCS with at most one 2-hit class exists for any n <= 71**;
 * heuristic searches (restricted to moduli >= 4) found nothing better than two 2-hit classes up to n = 200. A heuristic "not found" says nothing about existence.
 
-The data do not decide the question either way. The openness status comes from an offline dossier dated 2026-09-23; a web-enabled novelty and prior-art check is still required before any public claim.
+The data do not decide the question either way. Openness and prior art were re-checked on 2026-09-25 (`research/PRIOR_ART_AUDIT_2026-09-25.md`; §2):
+* Q1 is still open on MathOverflow;
+* **Emanuel's 2011 PhD thesis already reports an exhaustive search with no such cover for n <= 105.** For n <= 105 our coverage table is therefore an independent multi-solver re-verification of a known result. Beyond the thesis, our range adds 106 <= n <= 108 (two code bases) and 109 <= n <= 114 (one).
 
 Machine-generated numbers are in `results/P04/COVERAGE.md`; regenerate them with `python3 results/P04/summarize_ledger.py`. The numbers quoted here were derived from the ledger at about 2026-09-23T23:13Z (1,339 lines, sha256 `8333a8d2317a5e4f…`). Runs still in progress are listed in §8.
 
@@ -42,9 +44,17 @@ An **IRDCS** is an H = 2 cover. For an IRDCS, t denotes its number of 2-hit clas
 ## 2. Openness status
 
 * **Recorded classification:** `OPEN_CONFIRMED_FROM_CURRENT_MATHOVERFLOW_AS_OF_2026-09-23`. This comes from the offline dossier, prepared 2026-09-23. The dossier reports that the MathOverflow answer was last edited 2026-08-17 and states Q1 with no solution or update. The neighbouring "all moduli divisible by 4" question (Q3) was solved in August 2026 (n = 344) and was not targeted.
-* **Not re-checked.** Every P04 agent ran without network access; MathOverflow, arXiv and GitHub are blocked. No agent re-checked openness or searched for prior art.
-* **Novelty not checked.** None of our partial results (the finite ranges, Theorems A/B/B6/C, the near-miss certificates) has been compared with the literature. The MathOverflow thread and its comments, or later papers citing Myerson–Poon–Simpson (2009), may already contain larger computations or similar bounds.
-* **Required before any public claim:** a web-enabled novelty and prior-art check, following `prompts/00_NOVELTY_AND_OPENNESS_GATE.md`.
+* **Not re-checked (by the P04 agents).** Every P04 agent ran without network access; MathOverflow, arXiv and GitHub are blocked. No P04 agent re-checked openness or searched for prior art.
+* **Novelty not checked (by the P04 agents).** None of our partial results (the finite ranges, Theorems A/B/B6/C, the near-miss certificates) was compared with the literature during the P04 work.
+* **Re-checked on 2026-09-25** by a web-enabled review session (`research/PRIOR_ART_AUDIT_2026-09-25.md`, findings F5 and F7). It read, in full or by the relevant chapters, Myerson–Poon–Simpson 2009 (authors' preprint), their IWOCA 2007 paper, Emanuel's 2011 PhD thesis *Covering systems* (Macquarie University) and the current MathOverflow page.
+  * **Openness:** `OPEN_CONFIRMED_AS_OF_2026-09-25`. The MathOverflow answer was still last edited 2026-08-17, with Q1 unanswered. The question itself goes back to Myerson–Poon–Simpson: 2009 Open Problem (4), 2007 Open Problem (6).
+  * **Prior art for the finite range.** Emanuel 2011, Chapter 4: "An exhaustive search has thus far shown that there are no IRDCS with minhits ≥3 for lengths up to and including 105." One program was used, with no certificates published. So our range goes beyond the thesis only for 106 <= n <= 114; see §3(a).
+  * **Related structural results in the thesis.**
+    * A constraint on the "primary positions" of the author's backtracking search, (n+2)/3 <= x <= (2n+1)/3. It is close in spirit to our positional lemma (§3(b)).
+    * Order bounds t <= ⌊(31n+111)/100⌋ for minhits 3, and about 0.218n + 1.915 for minhits 4.
+    * Hit counting over the modulus ranges (n/(k+1), n/k], related to the counting behind Theorems B and B6.
+  * **Not found in any source read:** Theorems A, B, B6 and C, the near-miss certificates, and the t_min data.
+* **Required before any public claim:** cite Emanuel 2011 for n <= 105; a human or Lean review of the theorems; an external `drat-trim` check.
 
 ## 3. Main results
 
@@ -106,6 +116,8 @@ Which solvers back which n (U = unconditional, S = symmetry/pruning):
   * The seven n whose lines were conditional (71, 73–75, 77–79) were re-run on the plain model and are now ledgered as unconditional.
 * **bruteforce_count.py.** Plain backtracking. Its H = 2 counts (n <= 28) are reproduced by CP-SAT enumeration, DLX and SAT counting, and by the reviewers' enumerators.
 
+**Prior art for this range (added 2026-09-25).** Emanuel's 2011 PhD thesis, Chapter 4, reports an exhaustive search showing that no H = 3 cover exists for any n <= 105. It used one program and published no certificates. For n <= 105 the coverage table above is therefore an independent multi-solver re-verification, with DRAT/DRUP-checked SAT proofs for n <= 84, of a known result. Beyond the thesis, the table adds **106 <= n <= 108** (two code bases) and **109 <= n <= 114** (one code base). See §2 and `research/PRIOR_ART_AUDIT_2026-09-25.md`.
+
 **Auxiliary finite results** (not part of the coverage table):
 * *Restricted:* no H = 3 cover containing a modulus-4 class exists, for n = 9..260 (252 ledger lines, CP-SAT on a lane relaxation). This is EXPERIMENTAL_SIGNAL. The theory note it cites, `research/P04_THEORY.md`, **is not in the repository**, so the relaxation was never refereed. The result is conditional on that unrefereed relaxation ("Theorem 4.3" of the missing note).
 * *Consistency check:* no H = 3 cover with all moduli > n/5 for n = 10..108 and n = 110 (referee's endsearch runs). Theorem B already implies this.
@@ -116,7 +128,7 @@ The PROVED rows are labelled **PROOF_DRAFT**. Each PROVED row except the last tw
 
 | result | statement (one line) | status | pointer |
 |---|---|---|---|
-| Positional lemma | In an H = 3 cover every class has start a with 3a <= n and end e with 3e >= 2n+3. Hence r <= ⌊n/3⌋, every x <= q (the smallest modulus) is a start, and (n+1)/(k+1) <= m <= (n−1)/(k−1). | PROVED + REFEREED. One sub-bullet ("m <= n/c ⇒ k >= c") holds only for integer c. The referee's correction to k > c−1 is now applied in `P04_PROOF_ATTEMPT.md` (commit `4ef1deb`); the slip was harmless because only c = 5, 6 are used. | PROOF_ATTEMPT L1.1; REFEREE §1 |
+| Positional lemma | In an H = 3 cover every class has start a with 3a <= n and end e with 3e >= 2n+3. Hence r <= ⌊n/3⌋, every x <= q (the smallest modulus) is a start, and (n+1)/(k+1) <= m <= (n−1)/(k−1). | PROVED + REFEREED. One sub-bullet ("m <= n/c ⇒ k >= c") holds only for integer c. The referee's correction to k > c−1 is now applied in `P04_PROOF_ATTEMPT.md` (commit `4ef1deb`); the slip was harmless because only c = 5, 6 are used. Related prior work (2026-09-25): Emanuel 2011, Ch. 4, confines the "primary positions" of his backtracking search to (n+2)/3 <= x <= (2n+1)/3. | PROOF_ATTEMPT L1.1; REFEREE §1 |
 | ℤ-disjointness | If lcm(m,m') <= n, two classes of a cover are disjoint as residue classes of ℤ. | PROVED + REFEREED | L1.2 |
 | Restriction lemma | Traces on a sub-interval form a cover. Consequences: P04 ⇔ an IRDCS with t = 0; an H = 3 cover of length n gives an IRDCS of length n−j with t <= j for j <= q; in a minimal cover the classes of 1 and n have exactly 3 points. | PROVED + REFEREED | L1.3 |
 | Maximal extension | Via Mirsky–Newman / Davenport–Rado, every cover extends to a finite maximal interval with all hits non-decreasing. | PROVED + REFEREED | L1.4 |
@@ -248,7 +260,7 @@ Every review found **no soundness bug**.
 
 ## 8. Caveats
 
-1. Openness and novelty are unchecked online.
+1. Openness and novelty were not checked online during the P04 work. A check on 2026-09-25 (§2) found that Q1 is still open, and that the finite range n <= 105 is prior art (Emanuel 2011). Theorems A, B, B6 and C were not found in the sources read.
 2. n = 109..114 rest on a single code base, and so does the t <= 1 scan for n >= 17.
 3. Only the SAT proofs are checkable, and only by the repository's own checker. endsearch and plain dlx share the MRV algorithm.
 4. The theorems are agent-refereed only.
@@ -261,7 +273,7 @@ Every review found **no soundness bug**.
 ## 9. Next experiments
 
 1. **Let the endsearch confirmation continue through n = 109..114** (each n about 1.3–1.5× the previous one). The n = 100 gap is closed.
-2. **Web novelty check, off-box `drat-trim` re-check, and a human or Lean review of B6 and C.**
+2. **Web novelty check (done 2026-09-25, §2), off-box `drat-trim` re-check, and a human or Lean review of B6 and C.**
 3. **Continue the t <= 1 scan**, and spot-check it with a second code base.
 4. **Needle search at n = 110..200** with 10–100× the previous budget.
 5. **Structural work:** Conjecture T at n = 90..114; a t-optimised Farkas certificate; integral arguments.

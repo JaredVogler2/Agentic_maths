@@ -8,7 +8,9 @@
 
 **Label:** `VERIFIED_FINITE_RESULT`. This covers the finite hypothesis only. The Main Theorem remains a **candidate
 theorem** (`PROOF_DRAFT`, conditional on (H)), with prior-art status
-`APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`. Nothing here is `SOLVED`.
+`APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`. Nothing here is `SOLVED`. (Update, 2026-09-25: after the
+primary-source audit `research/PRIOR_ART_AUDIT_2026-09-25.md` the prior-art status is `NO_PRIOR_STATEMENT_FOUND_2026-09-25`,
+hence `APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW`; see `research/P05_STATUS.md`. The reproduction record is unchanged.)
 
 Machine-readable details, including every command, version, hash, timing and per-certificate record, are in
 `summary.json`. The regenerated set is in `regenerated_H.jsonl`, one JSON certificate per line. The helper scripts
