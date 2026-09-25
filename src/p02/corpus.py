@@ -716,10 +716,10 @@ class Corpus:
             if run_info:
                 info.update(run_info)
             try:
-                import cypari2  # noqa: F401
-                info["pari"] = None
-            except Exception:  # pragma: no cover
-                pass
+                from importlib.metadata import version
+                info["cypari2"] = version("cypari2")
+            except Exception:  # pragma: no cover - cypari2 absent
+                info["cypari2"] = None
             append_lines_locked(self.root / "runs.jsonl", [json.dumps(info, separators=(",", ":")).encode()])
 
     # ------------------------------------------------------------------ helpers

@@ -1,0 +1,96 @@
+{
+ "search_id": "main",
+ "utc": "2026-09-25T08:35:18+00:00",
+ "reason": "stop: max_units",
+ "run_id": "miner-20260925T083511Z-6181-2142c0",
+ "config": {
+  "check_triple": "sample",
+  "do_q4": true,
+  "do_q5": true,
+  "expand_q4": true,
+  "graph_min_x": 3,
+  "growth": 2.0,
+  "isogeny_search": true,
+  "join4": true,
+  "known_seeds": true,
+  "max_effort": 3,
+  "max_level": 3,
+  "max_points": 2000000,
+  "q4_bias": 0.0,
+  "r4": 120.0,
+  "r5": 150.0,
+  "rand_seed": 1,
+  "saturation_bound": 1000,
+  "triple_rule": "effort0-first"
+ },
+ "engine": {
+  "saturation_bound": 1000,
+  "rand_seed": 1,
+  "max_effort": 3,
+  "isogeny_search": true,
+  "check_triple": "sample",
+  "max_points": 2000000,
+  "triple_rule": "effort0-first"
+ },
+ "counters": {
+  "almost_new": 5,
+  "certified_Q4": 1551,
+  "certified_Q5": 669,
+  "corpus_anomalies": 0,
+  "enqueued_Q4": 22491,
+  "enqueued_Q5": 10511,
+  "outcome_ok": 2220,
+  "points": 286136,
+  "quadruple_graphs": 1174,
+  "queued": 33002,
+  "seeds_read": 1489,
+  "sextuples_from_known.py": 21,
+  "sextuples_from_miner:Q4": 1,
+  "sextuples_from_seedfile": 1479,
+  "sextuples_new": 1501,
+  "sextuples_novel": 1480,
+  "units_Q4": 1551,
+  "units_Q4_L0": 1551,
+  "units_Q5": 669,
+  "units_Q5_L0": 669,
+  "units_done": 2220
+ },
+ "x_histogram": {
+  "Q5": {
+   "0": 108,
+   "1": 556,
+   "2": 5
+  },
+  "Q4": {
+   "1": 1,
+   "2": 376,
+   "3": 837,
+   "4": 317,
+   "5": 17,
+   "6": 3
+  }
+ },
+ "queue": 33002,
+ "timing_this_process": {
+  "unit_seconds_Q5": 3.0051894187927246,
+  "units_run_Q5": 5,
+  "unit_seconds_Q4": 3.8579154014587402,
+  "units_run_Q4": 15,
+  "checkpoints": 1,
+  "checkpoint_seconds": 0.03192448616027832
+ },
+ "engine_cache": {
+  "rank0_loaded": 2992,
+  "rank0_hit": 96,
+  "rank0_miss": 14,
+  "rank0_seconds_ms": 2158,
+  "mw_miss": 14,
+  "mw_seconds_ms": 4581,
+  "points": 3047,
+  "mw_hit": 6
+ },
+ "stop_reason": null,
+ "accepted_candidates": [],
+ "state_db": "/home/user/Agentic_maths/results/P02/miner_state/main/state.sqlite",
+ "ledger": "/home/user/Agentic_maths/results/P02/ledger.jsonl"
+}
