@@ -277,6 +277,8 @@ def main():
                    "R_edges": r["edges"]["R_edges"], "other_edges": r["edges"]["other"],
                    "K3": r["counts"]["K3"], "K4e": r["counts"]["K4_minus_edge"], "K4": r["counts"]["K4"],
                    "multi": r["counts"]["quintuple_multi"], "max_degree": max(degs) if degs else 0,
+                   "max_nonR_edge_height": round(max([max(e["u"]["height"], e["v"]["height"])
+                                                      for e in r["edges"]["other_list"]] or [0.0]), 2),
                    "seconds": round(ts, 1), "mw_seconds": round(r["timing"].get("mw_seconds") or 0, 1)}
             gpath = path.with_suffix(".graph.json.gz")
             if gpath.exists():

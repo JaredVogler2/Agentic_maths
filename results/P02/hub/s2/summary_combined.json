@@ -20019,9 +20019,9 @@
   },
   "s2_o4k": {
    "status": {
-    "done": 3
+    "done": 10
    },
-   "hubs_with_record": 3,
+   "hubs_with_record": 10,
    "params": {
     "points": null,
     "height": 50000.0,
@@ -20037,13 +20037,13 @@
     "save_graph": true
    },
    "totals": {
-    "hubs": 3,
-    "certified": 3,
-    "points": 53401,
-    "pairs": 484215969,
-    "survivors": 53914,
-    "edges": 53398,
-    "R_edges": 53398,
+    "hubs": 10,
+    "certified": 10,
+    "points": 97922,
+    "pairs": 663297376,
+    "survivors": 98520,
+    "edges": 97912,
+    "R_edges": 97912,
     "other_edges": 0,
     "zero_square_edges": 0,
     "K3": 0,
@@ -20052,11 +20052,11 @@
     "quintuple_multi": 0
    },
    "ranks": {
-    "2": 3
+    "2": 10
    },
    "R_pairs_predicted_confirmed": [
-    53398,
-    53398
+    97912,
+    97912
    ],
    "coverage_radius_min_median_max": [
     50000.0,
@@ -20064,16 +20064,16 @@
     50000.0
    ],
    "timing_seconds": {
-    "mw_seconds": 0.8,
-    "enumeration_seconds": 391.4,
-    "points_per_second": 410.5,
-    "residue_seconds": 2.2,
-    "sieve_seconds": 0.3,
-    "confirm_seconds": 47.2,
-    "checks_seconds": 34.4,
-    "graph_seconds": 0.1,
-    "verify_seconds": 0.2,
-    "total_seconds": 476.6
+    "mw_seconds": 6.3,
+    "enumeration_seconds": 760.8,
+    "points_per_second": 1271.2,
+    "residue_seconds": 4.1,
+    "sieve_seconds": 0.4,
+    "confirm_seconds": 83.5,
+    "checks_seconds": 112.3,
+    "graph_seconds": 0.2,
+    "verify_seconds": 0.8,
+    "total_seconds": 968.4
    },
    "new_objects": [],
    "new_objects_by_kind": {},
@@ -20088,9 +20088,9 @@
   },
   "s2_t0_n100k": {
    "status": {
-    "done": 7
+    "done": 22
    },
-   "hubs_with_record": 7,
+   "hubs_with_record": 22,
    "params": {
     "points": 100000,
     "height": null,
@@ -20106,51 +20106,217 @@
     "save_graph": true
    },
    "totals": {
-    "hubs": 7,
-    "certified": 7,
-    "points": 700000,
-    "pairs": 34999650000,
-    "survivors": 650630,
-    "edges": 650608,
-    "R_edges": 650581,
-    "other_edges": 27,
+    "hubs": 22,
+    "certified": 22,
+    "points": 2200000,
+    "pairs": 109998900000,
+    "survivors": 2063812,
+    "edges": 2063726,
+    "R_edges": 2063657,
+    "other_edges": 69,
     "zero_square_edges": 0,
-    "K3": 12,
+    "K3": 27,
     "K4_minus_edge": 5,
     "K4": 0,
     "quintuple_multi": 0
    },
    "ranks": {
-    "4": 6,
+    "4": 21,
     "5": 1
    },
    "R_pairs_predicted_confirmed": [
-    650581,
-    650581
+    2063657,
+    2063657
    ],
    "coverage_radius_min_median_max": [
     1250.700691907254,
-    1846.8154230879177,
-    2316.0568334030017
+    1915.6869769439636,
+    2693.8406786948854
    ],
    "timing_seconds": {
-    "mw_seconds": 2.6,
-    "enumeration_seconds": 180.7,
-    "points_per_second": 30283.3,
-    "residue_seconds": 4.4,
-    "sieve_seconds": 13.3,
-    "confirm_seconds": 7.1,
-    "checks_seconds": 4.9,
-    "graph_seconds": 1.3,
-    "verify_seconds": 0.6,
-    "total_seconds": 214.8
+    "mw_seconds": 7.1,
+    "enumeration_seconds": 543.2,
+    "points_per_second": 98839.6,
+    "residue_seconds": 14.3,
+    "sieve_seconds": 40.4,
+    "confirm_seconds": 25.5,
+    "checks_seconds": 15.8,
+    "graph_seconds": 4.1,
+    "verify_seconds": 1.8,
+    "total_seconds": 652.1
    },
    "new_objects": [],
    "new_objects_by_kind": {},
-   "other_edges": 27,
-   "other_edges_distinct_quintuples": 22,
-   "other_edges_in_hub_sextuple": 27,
-   "other_edges_in_known_object": 27,
+   "other_edges": 69,
+   "other_edges_distinct_quintuples": 34,
+   "other_edges_in_hub_sextuple": 63,
+   "other_edges_in_known_object": 63,
+   "other_edges_isolated_distinct_quintuples": 5,
+   "other_list_truncated_hubs": [],
+   "other_edges_analysis_complete": true,
+   "other_edges_isolated": [
+    {
+     "hub": [
+      "-7657/420",
+      "-425/1092",
+      "-13/105"
+     ],
+     "u": "-13209/260",
+     "v": "-2016/65",
+     "heights": [
+      9.145932971450748,
+      8.131149135142621
+     ],
+     "quintuple_key": "-13209/260,-2016/65,-7657/420,-425/1092,-13/105",
+     "in_hub_sextuple": false,
+     "in_known_object": false
+    },
+    {
+     "hub": [
+      "-7657/420",
+      "-425/1092",
+      "-13/105"
+     ],
+     "u": "-445632/455",
+     "v": "-2016/65",
+     "heights": [
+      13.137136782543767,
+      8.131149135142621
+     ],
+     "quintuple_key": "-445632/455,-2016/65,-7657/420,-425/1092,-13/105",
+     "in_hub_sextuple": false,
+     "in_known_object": false
+    },
+    {
+     "hub": [
+      "-196/45",
+      "-243/560",
+      "-1147/5040"
+     ],
+     "u": "-122000/567",
+     "v": "-2821/80",
+     "heights": [
+      11.9533576150723,
+      14.245046726051255
+     ],
+     "quintuple_key": "-122000/567,-2821/80,-196/45,-243/560,-1147/5040",
+     "in_hub_sextuple": false,
+     "in_known_object": false
+    },
+    {
+     "hub": [
+      "-196/45",
+      "-243/560",
+      "-1147/5040"
+     ],
+     "u": "-1100/63",
+     "v": "-2821/80",
+     "heights": [
+      8.873621720322497,
+      14.245046726051255
+     ],
+     "quintuple_key": "-2821/80,-1100/63,-196/45,-243/560,-1147/5040",
+     "in_hub_sextuple": false,
+     "in_known_object": false
+    },
+    {
+     "hub": [
+      "-1100/63",
+      "-196/45",
+      "-243/560"
+     ],
+     "u": "-8225/1296",
+     "v": "-2821/80",
+     "heights": [
+      10.863069869623892,
+      11.33143759533407
+     ],
+     "quintuple_key": "-2821/80,-1100/63,-8225/1296,-196/45,-243/560",
+     "in_hub_sextuple": false,
+     "in_known_object": false
+    },
+    {
+     "hub": [
+      "-1100/63",
+      "-196/45",
+      "-243/560"
+     ],
+     "u": "-1147/5040",
+     "v": "-2821/80",
+     "heights": [
+      10.773874177145224,
+      11.33143759533407
+     ],
+     "quintuple_key": "-2821/80,-1100/63,-196/45,-243/560,-1147/5040",
+     "in_hub_sextuple": false,
+     "in_known_object": false
+    }
+   ]
+  },
+  "s2_t0_n200k": {
+   "status": {
+    "done": 2
+   },
+   "hubs_with_record": 2,
+   "params": {
+    "points": 200000,
+    "height": null,
+    "height_cap": 12000.0,
+    "hub_seconds": 300.0,
+    "threads": 1,
+    "strict": false,
+    "nprimes": 48,
+    "saturation_bound": 1000,
+    "max_effort": 3,
+    "isogeny_search": true,
+    "corpus_append": true,
+    "save_graph": true
+   },
+   "totals": {
+    "hubs": 2,
+    "certified": 2,
+    "points": 400000,
+    "pairs": 39999800000,
+    "survivors": 342992,
+    "edges": 342989,
+    "R_edges": 342980,
+    "other_edges": 9,
+    "zero_square_edges": 0,
+    "K3": 4,
+    "K4_minus_edge": 2,
+    "K4": 0,
+    "quintuple_multi": 0
+   },
+   "ranks": {
+    "6": 2
+   },
+   "R_pairs_predicted_confirmed": [
+    342980,
+    342980
+   ],
+   "coverage_radius_min_median_max": [
+    437.7717588663361,
+    462.62357010249707,
+    462.62357010249707
+   ],
+   "timing_seconds": {
+    "mw_seconds": 0.8,
+    "enumeration_seconds": 29.1,
+    "points_per_second": 31606.3,
+    "residue_seconds": 2.2,
+    "sieve_seconds": 15.0,
+    "confirm_seconds": 1.0,
+    "checks_seconds": 2.8,
+    "graph_seconds": 1.0,
+    "verify_seconds": 0.2,
+    "total_seconds": 52.1
+   },
+   "new_objects": [],
+   "new_objects_by_kind": {},
+   "other_edges": 9,
+   "other_edges_distinct_quintuples": 9,
+   "other_edges_in_hub_sextuple": 9,
+   "other_edges_in_known_object": 9,
    "other_edges_isolated_distinct_quintuples": 0,
    "other_list_truncated_hubs": [],
    "other_edges_analysis_complete": true,
@@ -20379,39 +20545,39 @@
    }
   ],
   "random_sample": {
-   "pairs": 20024200,
-   "true": 1443,
+   "pairs": 20504200,
+   "true": 1500,
    "dropped_by_sieve": 0
   },
   "other_edges": {
-   "edges": 2393,
+   "edges": 2444,
    "distinct_quintuples": 649
   },
   "other_edges_in_hub_sextuple": {
-   "edges": 2249,
+   "edges": 2294,
    "distinct_quintuples": 561
   },
   "other_edges_in_known_object": {
-   "edges": 704,
+   "edges": 749,
    "distinct_quintuples": 75
   },
   "other_edges_in_hub_sextuple_or_known_object": {
-   "edges": 2249,
+   "edges": 2294,
    "distinct_quintuples": 561
   },
   "other_edges_isolated": {
-   "edges": 144,
+   "edges": 150,
    "distinct_quintuples": 88
   },
   "isolated_in_a_corpus_store": {
-   "edges": 88,
+   "edges": 90,
    "distinct_quintuples": 32
   },
   "isolated_distinct_quintuples_by_store": {
    "quadruple_graphs": 32
   },
   "isolated_stored_nowhere_else": {
-   "edges": 56,
+   "edges": 60,
    "distinct_quintuples": 56
   },
   "isolated_stored_nowhere_else_keys": [

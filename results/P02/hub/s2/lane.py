@@ -44,7 +44,7 @@ STEPS = {
                                                             "--hub-seconds", "300", "--save-graph"], 900),
     # second phase: the rank-1 order-4 triples, then the deepening of the most productive hubs
     # (lists written by make_deep2.py after the first phase)
-    "o4k1":       ("s2_o4k1",       "hubs_o4k1.jsonl",     ["--height", "50000", "--hub-seconds", "600", "--save-graph"], 900),
+    "o4k1":       ("s2_o4k1",       "hubs_o4k1.jsonl",     ["--height", "100000", "--hub-seconds", "600", "--save-graph"], 900),
     "deep2_r4":   ("s2_deep2_r4",   "hubs_deep2_r4.jsonl", ["--points", "300000", "--height-cap", "12000",
                                                             "--hub-seconds", "900", "--save-graph"], 1200),
     "deep2_r5":   ("s2_deep2_r5",   "hubs_deep2_r5.jsonl", ["--points", "500000", "--height-cap", "12000",

@@ -408,7 +408,10 @@ P4_DEGENERATE_RHO = (Fraction(0), Fraction(1), Fraction(-1), Fraction(1, 2), Fra
 
 def p4_census(height: int, bound: int, checkpoint: Optional[str] = None, log=None,
               budget: Optional[float] = None) -> dict:
-    """All P4 sextuples found on the fibres rho of height <= height with h1-points of height <= bound.
+    """All B-type P4 sextuples found on the fibres rho of height <= height with h1-points of height <= bound.
+
+    (The A-type components of the P4 relation also carry non-degenerate P4 configurations; they are
+    not searched here.)
 
     Resumable through ``checkpoint`` (JSON; only the list ``done`` and the hits are reused, the
     requested height is always the argument).  ``budget``: stop after about that many seconds
