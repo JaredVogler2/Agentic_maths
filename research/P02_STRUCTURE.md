@@ -789,10 +789,13 @@ almost-septuple) and `results/P02/order4/` (the ongoing search). Nothing in this
   order-4 triples n = 2..8 of section 6.3 (verified above) and the curve C8.
 * **Tests.** `python3 tests/p02/test_structure.py` ran 51 tests OK (1 skipped: the slow one) in about 40 s on
   2026-09-25, with PARI 2.15.4 (cypari2), sympy 1.14.0, Python 3.11.15, gcc 13.3.0 and GMP 6. With `P02_SLOW=1`
-  all 51 ran OK, in 127 s. The tests re-derive:
+  all 51 ran OK, in 127 s. After the referee corrections (section 10) it ran 52 tests OK (1 skipped: the slow one)
+  in 37 s, on 2026-09-25 at about 18:45 UTC; the new test `test_unexplained_squares_rederived` and the extended
+  `test_mechanism_claims` and `test_min_rank_logic_on_synthetic_data` cover items S4 and S20. The tests re-derive:
   * every relation list, with independent code (their own square test and d±/e± formulas);
   * Appendix A, compared byte for byte with the generator;
   * every extension list, the S₅ symmetry and all 10 splits;
+  * the square pairs in no relation (the accidental squares), from their own relation lists and e± formulas;
   * the group-law statements on random triples and on the hubs, including the 4-cycle diagonal formula;
   * the type digests and groups, and their invariance under relabelling;
   * the Jacobian ranks, with dual numbers on Dujella's split forms;
@@ -809,7 +812,8 @@ almost-septuple) and `results/P02/order4/` (the ongoing search). Nothing in this
 * **Source state.** Working tree on top of commit f404fd0; this workflow step does not commit. The working tree
   also holds other agents' uncommitted changes to `src/p02/extend.py`, `src/p02/mw.py` and
   `tests/p02/test_extend.py`. The census uses `mw.py` only for PARI data (`TripleMW`, `triple_model`, `new_pari`,
-  `fraction_to_gen`, `HEIGHT_BITS`).
+  `fraction_to_gen`, `HEIGHT_BITS`). The referee corrections were applied on top of commit 86e560e (not committed by
+  that step either). They change no certificate: the four certificate files and their hashes above are unchanged.
 
 ## 9. Caveats
 

@@ -1,0 +1,183 @@
+{
+ "run_id": "s2_t0_n75k",
+ "created_utc": "2026-09-25T18:48:00+00:00",
+ "hub_list": "results/P02/hub/s2/hubs_t0_n75k.jsonl",
+ "hub_list_sha256": "d99a945b331af1d22d4f69a7f3b8efec0f7331bd1ae5e05aeeb2e836ae9fd6b6",
+ "params": {
+  "points": 75000,
+  "height": null,
+  "height_cap": 12000.0,
+  "hub_seconds": 300.0,
+  "threads": 1,
+  "strict": false,
+  "nprimes": 48,
+  "saturation_bound": 1000,
+  "max_effort": 3,
+  "isogeny_search": true,
+  "corpus_append": true,
+  "save_graph": true
+ },
+ "hubs": [
+  {
+   "hub": [
+    "-1100/63",
+    "-95/112",
+    "-243/560"
+   ],
+   "hub_id": "efcf3037e13756e2",
+   "tier": 0,
+   "rank": 4,
+   "B_ref": 640.2144789903358
+  },
+  {
+   "hub": [
+    "-480/91",
+    "-441/260",
+    "-425/1092"
+   ],
+   "hub_id": "7b7e75109a82be8d",
+   "tier": 0,
+   "rank": 4,
+   "B_ref": 658.0311325052867
+  },
+  {
+   "hub": [
+    "-51200/693",
+    "-11825/2016",
+    "-551/3080"
+   ],
+   "hub_id": "1807cad9366c8f0f",
+   "tier": 0,
+   "rank": 4,
+   "B_ref": 658.1898171896829
+  },
+  {
+   "hub": [
+    "-11825/2016",
+    "-497/990",
+    "-9163/92160"
+   ],
+   "hub_id": "4d9ae40f6c008d85",
+   "tier": 0,
+   "rank": 4,
+   "B_ref": 676.1561199470835
+  },
+  {
+   "hub": [
+    "-191840/273",
+    "-7657/420",
+    "-480/91"
+   ],
+   "hub_id": "6b99d7cc372efd91",
+   "tier": 0,
+   "rank": 4,
+   "B_ref": 756.0386329542473
+  },
+  {
+   "hub": [
+    "-51200/693",
+    "-11825/2016",
+    "-19035/9856"
+   ],
+   "hub_id": "cd3312752c17d5ab",
+   "tier": 0,
+   "rank": 4,
+   "B_ref": 623.3829394228824
+  },
+  {
+   "hub": [
+    "-10989/280",
+    "-19035/9856",
+    "-497/990"
+   ],
+   "hub_id": "e51b7b6521b3972e",
+   "tier": 0,
+   "rank": 4,
+   "B_ref": 838.4875444014768
+  },
+  {
+   "hub": [
+    "-7820/567",
+    "-38269/6480",
+    "-243/560"
+   ],
+   "hub_id": "e0488cb21f27c2db",
+   "tier": 0,
+   "rank": 4,
+   "B_ref": 859.639802160052
+  },
+  {
+   "hub": [
+    "-166600/37",
+    "-7344/185",
+    "-518/45"
+   ],
+   "hub_id": "ab45bdbad2504174",
+   "tier": 0,
+   "rank": 4,
+   "B_ref": 1026.4885140113893
+  },
+  {
+   "hub": [
+    "-166600/37",
+    "-4004/1665",
+    "-216/185"
+   ],
+   "hub_id": "3d39fcc1653c29fd",
+   "tier": 0,
+   "rank": 4,
+   "B_ref": 1077.1617394737302
+  },
+  {
+   "hub": [
+    "-166600/37",
+    "-4004/1665",
+    "-25900/690561"
+   ],
+   "hub_id": "20d5b36deadea502",
+   "tier": 0,
+   "rank": 4,
+   "B_ref": 1100.6434918398502
+  }
+ ],
+ "status": {},
+ "sessions": [
+  {
+   "started_utc": "2026-09-25T18:48:00+00:00",
+   "pid": 23593,
+   "budget_seconds": 700.0,
+   "hubs_done": 0,
+   "argv": [
+    "/home/user/Agentic_maths/src/p02/hub.py",
+    "run",
+    "--run-id",
+    "s2_t0_n75k",
+    "--hubs",
+    "results/P02/hub/s2/hubs_t0_n75k.jsonl",
+    "--points",
+    "75000",
+    "--height-cap",
+    "12000",
+    "--hub-seconds",
+    "300",
+    "--save-graph",
+    "--budget-seconds",
+    "700"
+   ]
+  }
+ ],
+ "code_archive": {
+  "src/p02/hub.py": "code_archive/db98d412934a9865/src/p02/hub.py",
+  "src/p02/hubsieve.c": "code_archive/15cf7a41455a8bdc/src/p02/hubsieve.c",
+  "src/p02/mw.py": "code_archive/e081738a4b32ca9f/src/p02/mw.py",
+  "src/p02/corpus.py": "code_archive/dd81ba573c907483/src/p02/corpus.py",
+  "src/p02/known.py": "code_archive/e90538bbfea27a14/src/p02/known.py",
+  "verifiers/p02_verify.py": "code_archive/4d0c6c5efd1e3fc8/verifiers/p02_verify.py",
+  "verifiers/p02_verify.c": "code_archive/ce279b794fa602e6/verifiers/p02_verify.c"
+ },
+ "running": {
+  "hub_id": "efcf3037e13756e2",
+  "pid": 23599,
+  "started_utc": "2026-09-25T18:48:00+00:00"
+ }
+}
