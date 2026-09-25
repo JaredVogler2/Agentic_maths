@@ -350,26 +350,31 @@ def enumerate_points(mw: TripleMW, B: float, max_points: Optional[int] = None,
 
 
 def collect_points(mw: TripleMW, height: Optional[float] = None, points: Optional[int] = None,
-                   height_cap: Optional[float] = None, strict: bool = False,
-                   max_points: Optional[int] = None, overshoot: float = 1.08) -> Tuple[HubPoints, dict]:
+                   height_cap: Optional[float] = None, max_points: Optional[int] = None,
+                   overshoot: float = 1.08) -> Tuple[HubPoints, dict]:
     """Hub points for a height bound ``height`` or a point budget ``points`` (exactly one).
 
-    Budget mode: B is estimated from the lattice-point count (radius_for_count, times an
-    overshoot), capped by ``height_cap``; the ellipsoid of that radius is enumerated completely
-    (safety cap max_points, default 3N + 1000; if hit, B is lowered and the enumeration
-    repeated, up to 3 times); if more than N points were kept, only the points of height
-    < h_(N+1) are kept (h_(N+1) = the (N+1)-th smallest height) and the claimed radius becomes
-    min(B, h_(N+1) (1 - 1e-9)).  The margin covers the float error of v^T H v (relative
-    ~1e-12 here): every coset point of true height <= the claimed radius is kept.
+    Budget mode: B is estimated from the lattice-point count (radius_for_count) for a target
+    of min(overshoot * N, 0.9 * cap) points, capped by ``height_cap``; the ellipsoid of that
+    radius is enumerated completely (safety cap = max_points, default 3N + 1000; if the cap
+    is hit, B is lowered (always by a factor <= 0.95) towards the target count and the
+    enumeration repeated, at most 4 enumerations in all); if more than N points were kept,
+    only the points of height < h_(N+1) are kept (h_(N+1) = the (N+1)-th smallest height)
+    and the claimed radius becomes min(B, h_(N+1) (1 - 1e-9)).  The margin covers the float
+    error of v^T H v (relative ~1e-12 here): every coset point of true height <= the claimed
+    radius is kept.
     Returns (points, info) with info["radius_region"] = the radius covered by the
     enumeration in the sub-coset P + 2<G, E_tors> (a lattice statement), and info["complete"].
+    An incomplete enumeration (cap hit) covers no radius: radius_region is None, and
+    info["B_enumerated"] is the B of the last (incomplete) enumeration.
     """
     if (height is None) == (points is None):
         raise ValueError("give exactly one of height (B) or points (N)")
+    if max_points is not None and max_points < 1:
+        raise ValueError("max_points must be >= 1")
     t0 = time.time()
     if mw.r == 0:
-        B = 0.0
-        pts, info = enumerate_points(mw, 0.0, strict=strict)
+        pts, info = enumerate_points(mw, 0.0)
         info["radius_region"] = INF
         info["mode"] = "rank0"
         info["seconds_total"] = time.time() - t0
@@ -378,33 +383,38 @@ def collect_points(mw: TripleMW, height: Optional[float] = None, points: Optiona
         B = float(height)
         if not (math.isfinite(B) and B >= 0):
             raise ValueError("height must be finite and >= 0")
-        pts, info = enumerate_points(mw, B, max_points=max_points, strict=strict)
-        info["radius_region"] = B
+        pts, info = enumerate_points(mw, B, max_points=max_points)
+        info["radius_region"] = B if info["complete"] else None
+        info["B_enumerated"] = B
         info["mode"] = "height"
         info["seconds_total"] = time.time() - t0
         return pts, info
     N = int(points)
     if N < 1:
         raise ValueError("points must be >= 1")
-    B = radius_for_count(mw.r, mw.regulator, len(mw.coset_torsion), overshoot * N)
+    cap = max_points if max_points is not None else 3 * N + 1000
+    target = min(overshoot * N, 0.9 * cap)
+    B = radius_for_count(mw.r, mw.regulator, len(mw.coset_torsion), target)
     capped = False
     if height_cap is not None and B > height_cap:
         B, capped = float(height_cap), True
-    cap = max_points if max_points is not None else 3 * N + 1000
     attempts = []
     for attempt in range(4):
-        pts, info = enumerate_points(mw, B, max_points=cap, strict=strict)
+        pts, info = enumerate_points(mw, B, max_points=cap)
         attempts.append({"B": B, "visited": info["visited"], "kept": info["kept"],
                          "complete": info["complete"], "seconds": info["seconds"]})
-        if info["complete"]:
+        if info["complete"] or attempt == 3:
             break
-        # the count at B exceeds the cap: shrink B towards overshoot*N points and retry
-        B *= (overshoot * N / max(info["visited"], 1)) ** (2.0 / mw.r) * 0.95
+        # the count at B exceeds the cap (> target): shrink B towards the target count and
+        # retry; the factor is < 0.95 by construction, clamped for safety
+        B *= min(0.95, (target / max(info["visited"], 1)) ** (2.0 / mw.r) * 0.95)
     info["attempts"] = attempts
     info["mode"] = "points"
     info["N_target"] = N
+    info["target_count"] = target
     info["height_capped"] = capped
-    radius = B
+    info["B_enumerated"] = B               # the B of the last enumeration (attempts[-1])
+    radius = B if info["complete"] else None
     if info["complete"] and len(pts) > N:
         order = sorted(range(len(pts)), key=lambda i: pts.h[i])
         hN1 = pts.h[order[N]]
@@ -415,7 +425,6 @@ def collect_points(mw: TripleMW, height: Optional[float] = None, points: Optiona
         radius = min(B, hN1 * (1 - 1e-9))
         info["kept"] = len(pts)
     info["radius_region"] = radius
-    info["B_enumerated"] = B
     info["seconds_total"] = time.time() - t0
     return pts, info
 
