@@ -1,23 +1,25 @@
 # Research Status
 
-**Initialized:** 2026-09-23. **Last updated:** 2026-09-25, after resolving PR #48's P05 status conflict: a review of the whole repository added
-the portfolio overview and the P05 summary below. The P02 section was last changed at about 05:00 UTC, when the active
-target switched to P02 after the P01/P02/P03/P06 triage. The P04 sections below date from 2026-09-23 22:45 to
-2026-09-24 04:20 UTC; see the Audit and Fact-check logs of `results/P04/REPORT.md`.
+**Initialized:** 2026-09-23. **Last updated:** 2026-09-25, about 09:40 UTC. A web-enabled prior-art audit
+(`research/PRIOR_ART_AUDIT_2026-09-25.md`) updated the portfolio overview and the P05 and P04 openness and novelty
+entries. The P05 section was otherwise written by the P05 session (2026-09-25). The P03 section dates from about
+23:40 UTC on 2026-09-24. The P02 section was last changed at about 05:00 UTC on 2026-09-24, when the active target
+switched to P02 after the P01/P02/P03/P06 triage. The P04 sections date from 2026-09-23 22:45 to 2026-09-24 04:20 UTC;
+see the Audit and Fact-check logs of `results/P04/REPORT.md`.
 
 No problem is claimed `SOLVED`, and no result has had human expert review. **P05 has a candidate solution:** a
-`PROOF_DRAFT` resting on 351 `VERIFIED_FINITE_RESULT` certificates, with prior-art status
-`APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW` (see "Candidate result: P05"). **P02, P03 and P04 are open
-and NOT solved.**
+`PROOF_DRAFT` resting on 351 `VERIFIED_FINITE_RESULT` certificates. After reading the primary sources, its prior-art
+status is `NO_PRIOR_STATEMENT_FOUND_2026-09-25` for the Main Theorem, and `PARTIAL_PRIOR_ART` for the
+"every modulus divisible by 3" statement (see the P05 section). **P02, P03 and P04 are open and NOT solved.**
 
-## Portfolio overview (2026-09-24, about 23:25 UTC)
+## Portfolio overview (2026-09-25, about 09:40 UTC)
 | problem | state | strongest result | details |
 |---|---|---|---|
 | P01 Baillie–PSW pseudoprime | triaged 2026-09-24; not pursued | three independent BPSW verifiers (`src/p01/`); the Pomerance / Chen–Greene route was judged infeasible (expected number of solutions 2^-24 to 2^-265) | `research/TRIAGE_2026-09-24.md` |
-| P02 rational Diophantine septuple | **active** (branch `claude/optimistic-babbage-asvdof`); phase 1 in progress (an extension-engine fix was left partial at a session limit, about 23:13 UTC); septuple search not started | no septuple. Gibbs 2016 seeds 1 and 2 have no sextuple extension beyond the two known ones up to canonical height 4000 (`src/p02/EXTEND_README.md`: rank certified, saturation checked at primes < 1000). Structure census of all five known almost-septuples (`research/P02_STRUCTURE.md`) | below; `research/P02_STATUS.md` |
-| P03 Earth–Moon | claimed 2026-09-24 (branch `claude/practical-noether-655iz3`); in progress, last commit 13:38 UTC | sub-goal N10 >= 20: the independence-number >= 3 case of n = 19 reduced to t ∈ {11, 12, 15, 16}; bases t = 11 (only K6 ∨ C5) and t = 12 (4 graphs) classified. No results committed (`results/P03/` does not exist) | `research/P03_STATUS.md`, `research/P03_SMALL_ORDER_NOTES.md` |
-| P04 IRDCS with >= 3 hits | work complete, background runs stopped; open | no H = 3 cover for n <= 108 (two independent code bases); Theorems A, B, B6, C | below; `results/P04/REPORT.md` |
-| **P05 IRDCS with minimum modulus >= 3** | **candidate solution** (branch `claude/optimistic-euler-em45dv`); awaiting expert review | Main Theorem (`PROOF_DRAFT`): such a cover exists for every n >= 17 | next section; `research/P05_PROOF.md` |
+| P02 rational Diophantine septuple | **active** (branch `claude/optimistic-babbage-asvdof`); phase 1: extension-engine review fixes F1–F12 done, censuses stored (`results/P02/censuses/`), structure-census report in progress; septuple search not started | no septuple. Gibbs 2016 seeds 1 and 2 have no sextuple extension beyond the two known ones up to canonical height 4000 (`src/p02/EXTEND_README.md`: rank certified, saturation checked at primes < 1000). Structure census of all five known almost-septuples (`research/P02_STRUCTURE.md`) | below; `research/P02_STATUS.md` |
+| P03 Earth–Moon | claimed 2026-09-24 (branch `claude/practical-noether-655iz3`); in progress | sub-goal N10 >= 20 (every biplanar graph on 19 vertices is 9-colourable). Leaves t = 12 and t = 15 closed by hand (`PROOF_DRAFT`, audit pending); leaf 16, sub-case α(F+) = 2, refuted by SAT (1522 graphs); leaf 11 and the rest of leaf 16 open | P03 section below; `research/P03_SMALL_ORDER_NOTES.md`, `results/P03/` |
+| P04 IRDCS with >= 3 hits | work complete, background runs stopped; open (MathOverflow Q1, checked 2026-09-25) | no H = 3 cover for n <= 108 (two independent code bases). n <= 105 was already reported by Emanuel's 2011 thesis (Ch. 4); P04 re-verifies it independently and extends it. Theorems A, B, B6, C | below; `results/P04/REPORT.md`; `research/PRIOR_ART_AUDIT_2026-09-25.md` F7 |
+| **P05 IRDCS with minimum modulus >= 3** | **candidate solution** (branch `claude/optimistic-euler-em45dv`); awaiting expert review; Q2 still open on MathOverflow (checked 2026-09-25) | Main Theorem (`PROOF_DRAFT`): such a cover exists for every n >= 17. No earlier statement found in MPS 2007/2009, Emanuel 2011/2012 or MathOverflow | next section; `research/P05_PROOF.md`; `research/PRIOR_ART_AUDIT_2026-09-25.md` |
 | P06 Gog–Magog bijection | triaged 2026-09-24 (runner-up); not pursued | generators reproduce the known counts for n <= 10; at (7,3) the target is heavily underdetermined (76,505 objects). Probe code not committed | `research/TRIAGE_2026-09-24.md` |
 | P07–P12 discovery engines | not started | – | source guides in `research/P07_*/` … `research/P12_*/` |
 
@@ -26,10 +28,13 @@ and NOT solved.**
   m_i >= 2; every x in [1,n] satisfies exactly one congruence; every congruence has >= 2 solutions in [1,n]) whose
   minimum modulus is >= 3?
 * **Exact current objective:** done for this phase: fix the audit findings and package the candidate
-  (`results/P05/2026-09-24_candidate/`). Next: human expert review and the remaining bibliographic checks.
+  (`results/P05/2026-09-24_candidate/`). Next: human expert review. The remaining bibliographic checks were done on
+  2026-09-25 (see Blockers).
 * **Open-status check date:** 2026-09-23 (dossier: Q2 open on MathOverflow, answer edited 2026-08-17). Web prior-art
   audits on 2026-09-23 and 2026-09-24 (`research/P05_WEB_PRIOR_ART_AUDIT_2026-09-23.md`,
   `research/P05_PRIOR_ART_WEBSEARCH_2026-09-24.md`, `research/P05_M3_THEOREM.md` §8) found no statement of the theorem.
+  Re-checked on **2026-09-25** from the primary sources (`research/PRIOR_ART_AUDIT_2026-09-25.md`): Q2 is still open on
+  MathOverflow (`OPEN_CONFIRMED_AS_OF_2026-09-25`).
 * **Methods:** CP-SAT base searches and a lane-split search; lane lifting with a 3-adic separation (N3 covers closed
   under doubling, M3 covers under a three-lane step); two strong inductions from finite bases; three verifiers
   (Python, C, Rust); CaDiCaL/Kissat and exhaustive enumeration for the non-existence side.
@@ -38,7 +43,9 @@ and NOT solved.**
   conditional on (H), 351 certificates (N3 41–81, M3 109–326, P 17–108), a `VERIFIED_FINITE_RESULT`. Stronger
   candidate (`research/P05_M3_THEOREM.md`): all moduli divisible by 3 for 98 <= n <= 107 and every n >= 109; candidate
   characterisation "exactly n >= 98 except 108", whose non-existence side is a `TWO_SOLVER_FINITE_RESULT`. Novelty
-  `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`; publication `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM`.
+  `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`; publication `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM`. After the
+  2026-09-25 audit: the Main Theorem is `NO_PRIOR_STATEMENT_FOUND_2026-09-25` (only expert review is pending), and the
+  divisible-by-3 statement is `PARTIAL_PRIOR_ART`, since existence at n = 99 and n = 129 is known.
 * **Verification status:** five agent audits (A1–A5) found no mathematical error; their minor findings were applied
   (`research/P05_PROOF.md` §13). All 351 (H) files were regenerated from scratch in a clean clone and accepted by four
   checkers (A3). Constructed covers were verified for every n <= 10^5 and at sizes up to 10^8. No human expert review
@@ -49,10 +56,17 @@ and NOT solved.**
   by an unmerged re-run of audit A4, and add DRAT proofs for the N3 non-existence (a <= 40); (2) a Lean formalisation
   of the lane lemma, the two recursion steps and the inductions (the finite part stays with the verifiers);
   (3) exploratory: MPS question (1), large minimum modulus for all large n, by the same lane-lifting method.
-* **Blockers:** Emanuel's thesis and the MathOverflow page have not been read in full. A third-party note says
-  (secondhand) that MPS 2009 "records the cases k = 2 and k = 3" of an "all moduli divisible by k" question; the
-  2026-09-23 audit read an accessible copy of MPS 2009 but does not mention this, so MPS 2009 must be re-read before any
-  claim about the divisible-by-3 statement. Human expert review is pending.
+* **Blockers:** human expert review is pending. The bibliographic blockers were resolved on 2026-09-25 by
+  `research/PRIOR_ART_AUDIT_2026-09-25.md`, which read MPS 2009 (preprint), MPS IWOCA 2007, Emanuel's thesis and the
+  current MathOverflow page:
+  * the secondhand note is **confirmed**. MPS 2009 Open Problem (3) (= MPS 2007 Open Problem (5)) gives an IRDCS of
+    length 129 with every modulus divisible by 3, built by the three-lane step. Emanuel 2011 §2.4.0.1 gives one of length
+    99. So the divisible-by-3 statement is `PARTIAL_PRIOR_ART`; its all-n form and the characterisation were not found;
+  * the Main Theorem (minimum modulus >= 3 for every n >= 17) appears in none of these sources:
+    `NO_PRIOR_STATEMENT_FOUND_2026-09-25`. Q2 is still open on MathOverflow (answer last edited 2026-08-17);
+  * side result (`PROOF_DRAFT`): for every n >= 327 the construction contains the consecutive moduli 9, 6, 3. This
+    answers an open question of Emanuel's thesis (§2.4.0.2);
+  * `research/P05_PAPER_DRAFT.md` §3.5 should replace its secondhand caveat by these citations (audit §5).
 
 ## Active target: P02, rational Diophantine septuple (since 2026-09-24)
 * **Question:** find seven pairwise-distinct nonzero rationals a1..a7 with a_i·a_j + 1 a rational square for all 21
@@ -130,8 +144,16 @@ There are three objectives, in order:
 ## Current open-status check date
 * **2026-09-23**, from the offline dossier: `OPEN_CONFIRMED_FROM_CURRENT_MATHOVERFLOW_AS_OF_2026-09-23`. The dossier
   reports that the MathOverflow answer was last edited 2026-08-17.
-* No P04 agent had network access, so neither openness nor the novelty of our partial results has been re-checked.
-* A web-enabled check is **required** before any public claim.
+* No P04 agent had network access. A web-enabled audit on **2026-09-25** (`research/PRIOR_ART_AUDIT_2026-09-25.md`, F5
+  and F7) found the following:
+  * Q1 is still open on MathOverflow (answer last edited 2026-08-17): `OPEN_CONFIRMED_AS_OF_2026-09-25`. It was first
+    asked in MPS 2007/2009;
+  * **prior art for the finite range.** Emanuel's 2011 thesis (Ch. 4) reports an exhaustive search with "no IRDCS with
+    minhits ≥3 for lengths up to and including 105". It also gives a primary-position constraint close to our
+    positional lemma, and order bounds. Our finite result is therefore new only for n = 106..108 (two code bases) and
+    109..114 (one code base); for n <= 105 it is an independent multi-solver re-verification;
+  * Theorems A, B, B6 and C were not found in the sources read.
+* `results/P04/REPORT.md` §2 and §3(a) should cite the thesis before any public statement.
 
 ## Methods attempted
 **Verifiers.** Two independent verifiers: Python, and C with its own JSON parser.
