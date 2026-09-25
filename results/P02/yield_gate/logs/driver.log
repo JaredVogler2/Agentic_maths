@@ -4,3 +4,12 @@
 [gate 2026-09-25T10:40:30Z] gen_order3 exited with status 0 after 610 s
 [gate 2026-09-25T10:40:30Z] started miner_main (pid 13567, budget 2700 s): nice -n 5 /usr/local/bin/python3 -u -m src.p02.miner --search-id main --resume --seeds results/P02/seeds results/P02/clique/new_sextuples.jsonl --budget-seconds 2700
 [gate 2026-09-25T10:40:30Z] started gen_gibbs_irr (pid 13568, budget 600 s): nice -n 5 /usr/local/bin/python3 -u -m src.p02.generators run gibbs --name gibbs_irr --quad-mode coset_irregular --budget-seconds 600 --unit-timeout 120
+[gate2 2026-09-25T13:02:59Z] started miner_main (pid 824, budget 2510 s): nice -n 5 /usr/local/bin/python3 -u -m src.p02.miner --search-id main --resume --seeds results/P02/seeds --budget-seconds 2510
+[gate2 2026-09-25T13:02:59Z] started gen_gibbs_irr (pid 825, budget 410 s): nice -n 5 /usr/local/bin/python3 -u -m src.p02.generators run gibbs --name gibbs_irr --quad-mode coset_irregular --budget-seconds 410 --unit-timeout 120
+[gate2 2026-09-25T13:09:59Z] gen_gibbs_irr exited with status 0 after 420 s (cpu 407.75 s)
+[gate2 2026-09-25T13:09:59Z] started miner_typeab (pid 25757, budget 2100 s): nice -n 5 /usr/local/bin/python3 -u -m src.p02.miner --search-id typeab --seeds results/P02/yield_gate/seeds_typeab.jsonl --no-known-seeds --r5 600 --r4 480 --growth 2 --max-level 3 --budget-seconds 2100
+[gate2 2026-09-25T13:45:00Z] miner_main exited with status 0 after 2521 s (cpu 2197.07 s)
+[gate2 2026-09-25T13:45:00Z] miner_typeab exited with status 0 after 2101 s (cpu 1758.77 s)
+[gate2 2026-09-25T13:45:00Z] started clique (pid 24065, budget none): nice -n 5 /usr/local/bin/python3 -u -m src.p02.clique
+[gate2 2026-09-25T13:45:30Z] clique exited with status 0 after 30 s (cpu 17.67 s)
+[gate2 2026-09-25T13:45:30Z] all steps finished

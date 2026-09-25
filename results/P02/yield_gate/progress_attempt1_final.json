@@ -1,0 +1,144 @@
+{
+ "created_utc": "2026-09-25T10:30:20Z",
+ "driver_starts": [
+  "2026-09-25T10:30:20Z"
+ ],
+ "septuple": null,
+ "steps": {
+  "gen_dkms_fast": {
+   "attempts": [
+    {
+     "argv": [
+      "nice",
+      "-n",
+      "5",
+      "/usr/local/bin/python3",
+      "-u",
+      "-m",
+      "src.p02.generators",
+      "run",
+      "dkms",
+      "--name",
+      "dkms_fast",
+      "--max-effort",
+      "1",
+      "--no-isogeny-search",
+      "--budget-seconds",
+      "600",
+      "--unit-timeout",
+      "120"
+     ],
+     "budget_given": 600.0,
+     "end_utc": "2026-09-25T10:40:30Z",
+     "log": "results/P02/yield_gate/logs/gen_dkms_fast_20260925T103020Z.log",
+     "pid": 13750,
+     "rc": 0,
+     "start_utc": "2026-09-25T10:30:20Z",
+     "wall": 610.2
+    }
+   ],
+   "budget": 600.0,
+   "done": true,
+   "done_reason": "exit 0",
+   "failures": 0,
+   "used": 610.1575891971588
+  },
+  "gen_gibbs_irr": {
+   "attempts": [
+    {
+     "argv": [
+      "nice",
+      "-n",
+      "5",
+      "/usr/local/bin/python3",
+      "-u",
+      "-m",
+      "src.p02.generators",
+      "run",
+      "gibbs",
+      "--name",
+      "gibbs_irr",
+      "--quad-mode",
+      "coset_irregular",
+      "--budget-seconds",
+      "600",
+      "--unit-timeout",
+      "120"
+     ],
+     "budget_given": 600.0,
+     "log": "results/P02/yield_gate/logs/gen_gibbs_irr_20260925T104030Z.log",
+     "pid": 13568,
+     "start_utc": "2026-09-25T10:40:30Z"
+    }
+   ],
+   "budget": 600.0,
+   "done": false,
+   "failures": 0,
+   "used": 190.04907393455505
+  },
+  "gen_order3": {
+   "attempts": [
+    {
+     "argv": [
+      "nice",
+      "-n",
+      "5",
+      "/usr/local/bin/python3",
+      "-u",
+      "-m",
+      "src.p02.generators",
+      "run",
+      "order3",
+      "--budget-seconds",
+      "600",
+      "--unit-timeout",
+      "120"
+     ],
+     "budget_given": 600.0,
+     "end_utc": "2026-09-25T10:40:30Z",
+     "log": "results/P02/yield_gate/logs/gen_order3_20260925T103020Z.log",
+     "pid": 13751,
+     "rc": 0,
+     "start_utc": "2026-09-25T10:30:20Z",
+     "wall": 610.2
+    }
+   ],
+   "budget": 600.0,
+   "done": true,
+   "done_reason": "exit 0",
+   "failures": 0,
+   "used": 610.1514422893524
+  },
+  "miner_main": {
+   "attempts": [
+    {
+     "argv": [
+      "nice",
+      "-n",
+      "5",
+      "/usr/local/bin/python3",
+      "-u",
+      "-m",
+      "src.p02.miner",
+      "--search-id",
+      "main",
+      "--resume",
+      "--seeds",
+      "results/P02/seeds",
+      "results/P02/clique/new_sextuples.jsonl",
+      "--budget-seconds",
+      "2700"
+     ],
+     "budget_given": 2700.0,
+     "log": "results/P02/yield_gate/logs/miner_main_20260925T104030Z.log",
+     "pid": 13567,
+     "start_utc": "2026-09-25T10:40:30Z"
+    }
+   ],
+   "budget": 2700.0,
+   "done": false,
+   "failures": 0,
+   "used": 190.05317616462708
+  }
+ }
+}

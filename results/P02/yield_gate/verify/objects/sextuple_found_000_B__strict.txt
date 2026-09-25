@@ -1,0 +1,26 @@
+P02_VERIFIER B C+GMP cross-multiplication
+options size=6 strict=1 positive=0
+m=6
+a1 = -33215/6624
+a2 = -322/65
+a3 = -339416/121095
+a4 = -43173/25760
+a5 = 17152/94185
+a6 = 46805/235872
+pair 1 2: a1*a2+1 = 3721/144 = (61/12)^2
+pair 1 3: a1*a3+1 = 23222761/1542564 = (4819/1242)^2
+pair 1 4: a1*a4+1 = 5094049/541696 = (2257/736)^2
+pair 1 5: a1*a5+1 = 3721/42849 = (61/207)^2
+pair 1 6: a1*a6+1 = 3721/746496 = (61/864)^2
+pair 2 3: a2*a3+1 = 5094049/342225 = (2257/585)^2
+pair 2 4: a2*a4+1 = 3721/400 = (61/20)^2
+pair 2 5: a2*a5+1 = 3721/38025 = (61/195)^2
+pair 2 6: a2*a6+1 = 3721/219024 = (61/468)^2
+pair 3 4: a3*a4+1 = 301401/52900 = (549/230)^2
+pair 3 5: a3*a5+1 = 797667049/1629333225 = (28243/40365)^2
+pair 3 6: a3*a6+1 = 1968409/4435236 = (1403/2106)^2
+pair 4 5: a4*a5+1 = 450241/648025 = (671/805)^2
+pair 4 6: a4*a6+1 = 33489/50176 = (183/224)^2
+pair 5 6: a5*a6+1 = 6255001/6036849 = (2501/2457)^2
+VERDICT ACCEPT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"ACCEPT","exit":0,"m":6,"size_required":6,"strict":true,"positive":false,"pairs":15,"square_pairs":15,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":[],"zero_elements":[],"negative_elements":[1,2,3,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}

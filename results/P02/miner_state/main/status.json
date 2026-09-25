@@ -1,8 +1,8 @@
 {
  "search_id": "main",
- "utc": "2026-09-25T10:43:17+00:00",
- "reason": "seed poll (every 200 units)",
- "run_id": "miner-20260925T104030Z-13567-18f140",
+ "utc": "2026-09-25T13:44:53+00:00",
+ "reason": "stop: budget (a unit was interrupted and left queued)",
+ "run_id": "miner-20260925T130303Z-824-0e531c",
  "config": {
   "r5": 150.0,
   "r4": 120.0,
@@ -35,68 +35,68 @@
  },
  "counters": {
   "almost_new": 5,
-  "certified_Q4": 2531,
-  "certified_Q5": 1089,
+  "certified_Q4": 5185,
+  "certified_Q5": 2304,
   "corpus_anomalies": 0,
   "enqueued_Q4": 32976,
-  "enqueued_Q5": 15629,
-  "outcome_ok": 3620,
-  "points": 420659,
-  "quadruple_graphs": 1930,
-  "queued": 48605,
-  "seed_polls": 7,
-  "seeds_ignored": 10,
+  "enqueued_Q5": 18197,
+  "outcome_ok": 7491,
+  "points": 678902,
+  "quadruple_graphs": 3981,
+  "queued": 51173,
+  "seed_polls": 27,
+  "seeds_ignored": 12,
   "seeds_read": 2373,
   "sextuples_from_known.py": 21,
   "sextuples_from_miner:Q4": 1,
   "sextuples_from_seedfile": 2178,
   "sextuples_new": 2200,
   "sextuples_novel": 2179,
-  "units_Q4": 2531,
-  "units_Q4_L0": 2531,
-  "units_Q5": 1089,
-  "units_Q5_L0": 1089,
-  "units_done": 3620
+  "units_Q4": 5187,
+  "units_Q4_L0": 5187,
+  "units_Q5": 2304,
+  "units_Q5_L0": 2304,
+  "units_done": 7491
  },
  "x_histogram": {
   "Q5": {
-   "0": 163,
-   "1": 921,
+   "0": 345,
+   "1": 1954,
    "2": 5
   },
   "Q4": {
    "1": 1,
-   "2": 600,
-   "3": 1425,
-   "4": 485,
-   "5": 17,
+   "2": 1205,
+   "3": 2959,
+   "4": 1001,
+   "5": 18,
    "6": 3
   }
  },
- "queue": 48605,
+ "queue": 51173,
  "timing_this_process": {
-  "unit_seconds_Q5": 77.35923457145691,
-  "units_run_Q5": 177,
-  "checkpoints": 5,
-  "checkpoint_seconds": 0.4373965263366699,
-  "unit_seconds_Q4": 83.88671588897705,
-  "units_run_Q4": 425
+  "unit_seconds_Q4": 1589.6484563350677,
+  "units_run_Q4": 2656,
+  "unit_seconds_Q5": 907.3872871398926,
+  "units_run_Q5": 1215,
+  "checkpoints": 41,
+  "checkpoint_seconds": 1.5331039428710938
  },
  "engine_cache": {
-  "rank0_loaded": 4029,
-  "rank0_hit": 2749,
-  "rank0_miss": 721,
-  "rank0_seconds_ms": 70336,
-  "mw_miss": 337,
-  "mw_seconds_ms": 87673,
-  "points": 61741,
-  "mw_hit": 265
+  "rank0_loaded": 4750,
+  "rank0_hit": 18033,
+  "mw_miss": 2091,
+  "mw_seconds_ms": 1650198,
+  "points": 258243,
+  "mw_hit": 1809,
+  "rank0_miss": 4745,
+  "rank0_seconds_ms": 826552
  },
  "stop_reason": null,
  "accepted_candidates": [],
  "seed_polls": {
-  "count": 7,
-  "last_at_units": 3420,
+  "count": 27,
+  "last_at_units": 7420,
   "last_ranges": [
    [
     "results/P02/seeds/dkms.jsonl",
@@ -136,7 +136,7 @@
    ],
    [
     "results/P02/seeds/gibbs_irr.runs.jsonl",
-    1791
+    5194
    ],
    [
     "results/P02/seeds/order3.jsonl",
