@@ -1,0 +1,14 @@
+  ***   Warning: new maximum stack size = 2000003072 (1907.352 Mbytes).
+[miner] resume: parameters introduced after this search was created get their defaults: {'seed_poll_units': 200}
+[miner] resumed search 'main': 2220 units done, 33002 queued, 1501 sextuples
+[miner] search 'main' run miner-20260925T092812Z-11912-9902c9: config {"r5": 150.0, "r4": 120.0, "q4_bias": 0.0, "do_q5": true, "do_q4": true, "join4": true, "saturation_bound": 1000, "rand_seed": 1, "max_effort": 3, "isogeny_search": true, "check_triple": "sample", "max_points": 2000000, "known_seeds": true, "graph_min_x": 3, "triple_rule": "effort0-first", "growth": 2.0, "max_level": 3, "expand_q4": true, "seed_poll_units": 200}
+  ***   Warning: increasing stack size to 16000000.
+[stats] 2026-09-25T09:29:12+00:00 units=2353 queue=35706 | units/h Q5 2517.0 Q4 5453.6 | sextuples 1626 (novel 1605, +125) | almost 5 (novel 0, +0) | flagged 0 | certified Q5 711/711 Q4 1642/1642 | |X| Q5 {'0': 119, '1': 587, '2': 5} Q4 {'1': 1, '2': 400, '3': 892, '4': 329, '5': 17, '6': 3} | cache rank0 0.731 mw 0.293 | s/unit Q5 0.888 Q4 0.238
+[stats] 2026-09-25T09:30:12+00:00 units=2531 queue=35816 | units/h Q5 2754.8 Q4 7905.1 | sextuples 1626 (novel 1605, +0) | almost 5 (novel 0, +0) | flagged 0 | certified Q5 757/757 Q4 1774/1774 | |X| Q5 {'0': 124, '1': 628, '2': 5} Q4 {'1': 1, '2': 437, '3': 972, '4': 344, '5': 17, '6': 3} | cache rank0 0.749 mw 0.334 | s/unit Q5 0.787 Q4 0.222
+[stats] 2026-09-25T09:31:13+00:00 units=2703 queue=35930 | units/h Q5 3405.6 Q4 6871.0 | sextuples 1626 (novel 1605, +0) | almost 5 (novel 0, +0) | flagged 0 | certified Q5 814/814 Q4 1889/1889 | |X| Q5 {'0': 134, '1': 675, '2': 5} Q4 {'1': 1, '2': 459, '3': 1044, '4': 365, '5': 17, '6': 3} | cache rank0 0.764 mw 0.346 | s/unit Q5 0.741 Q4 0.212
+[stats] 2026-09-25T09:32:13+00:00 units=2860 queue=36038 | units/h Q5 3051.1 Q4 6341.5 | sextuples 1626 (novel 1605, +0) | almost 5 (novel 0, +0) | flagged 0 | certified Q5 865/865 Q4 1995/1995 | |X| Q5 {'0': 144, '1': 716, '2': 5} Q4 {'1': 1, '2': 478, '3': 1110, '4': 386, '5': 17, '6': 3} | cache rank0 0.774 mw 0.366 | s/unit Q5 0.749 Q4 0.208
+/home/user/Agentic_maths/src/p02/miner.py:299: RuntimeWarning: cypari2 leaked 124256 bytes on the PARI stack
+  lo, R, npts = self.rank0(C.key_of(T), T)
+[stats] 2026-09-25T09:33:12+00:00 units=3018 queue=36146 | units/h Q5 2847.9 Q4 6725.8 | sextuples 1626 (novel 1605, +0) | almost 5 (novel 0, +0) | flagged 0 | certified Q5 912/912 Q4 2106/2106 | |X| Q5 {'0': 147, '1': 760, '2': 5} Q4 {'1': 1, '2': 502, '3': 1176, '4': 407, '5': 17, '6': 3} | cache rank0 0.78 mw 0.378 | s/unit Q5 0.738 Q4 0.214
+[miner] stopped (budget (a unit was interrupted and left queued)) after 798 units in this process; 3018 done in total, 36146 queued
+rc=0

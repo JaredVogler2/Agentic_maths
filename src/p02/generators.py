@@ -3,8 +3,9 @@
 
 Three generators, each deterministic, resumable and bounded by a wall-clock budget.  Every
 emitted sextuple passes BOTH repository verifiers (``verifiers/p02_verify.py`` and
-``verifiers/p02_verify.c``) before its line is written.  Documentation, measured yields and
-open issues: ``src/p02/GENERATORS_README.md``.  Tests: ``tests/p02/test_generators.py``.
+``verifiers/p02_verify.c``), run on the exact bytes of its line, before the line is written.
+Documentation, measured yields and open issues: ``src/p02/GENERATORS_README.md``.  Tests:
+``tests/p02/test_generators.py``.
 
 Generators
 ----------
@@ -24,20 +25,25 @@ Generators
             engine ``extend.extend(R, height=B)`` (B <= 100 by default) and from the "regular
             closure" of R (d_+- of its 10 sub-triples and e_+- of its 5 sub-quadruples, tested
             exactly).  Each record lists the regular sub-structures of R + f.
-``order3``  Irregular order-3 hubs (third mechanism, justified by research/P02_STRUCTURE.md
-            sections 1.2-1.3): the DKMS 3-cycle works for ANY triple whose point R has
-            order 3, not only for the regular triples T(t).  Such triples come from curves
-            E with torsion Z/2 x Z/6 (Kubert's family, parameter u), an order-3 point R of E
-            (automatically in 2E(Q)) and a rational point S of E with X(R) - X(S) a nonzero
-            square (the genus-2 cover of E): with lam^2 = 1/(X(R) - X(S)),
+            ``quad_mode`` chooses d: "regular" (d_+-(T), the spec), "coset" (the smallest
+            coset points of E_T, which may include d_+-(T)), "coset_irregular" (the same with
+            d_+-(T) left out as d and as e, so neither T + {d} nor T + {e} is a regular
+            quadruple) or "both".
+``order3``  Irregular order-3 hubs: the published DKMS order-3 mechanism (DKMS 2017, triples
+            whose induced curve has torsion Z/2 x Z/6) applied to irregular triples, found
+            as in research/P02_STRUCTURE.md sections 1.2-1.3.  The DKMS 3-cycle works for ANY
+            triple whose point R has order 3, not only for the regular triples T(t).  Such
+            triples come from curves E with torsion Z/2 x Z/6 (Kubert's family, parameter u),
+            an order-3 point R of E (automatically in 2E(Q)) and a rational point S of E with
+            X(R) - X(S) a nonzero square (the genus-2 cover of E): with lam^2 = 1/(X(R) - X(S)),
                 bc, ac, ab = lam^2 (X(S) - e_1), lam^2 (X(S) - e_2), lam^2 (X(S) - e_3),
                 abc = lam^3 Y(S)
             on Y^2 = (X - e_1)(X - e_2)(X - e_3).  S of order 6 gives the regular triples
-            T(t); S of infinite order gives irregular hubs, which the repository's grid
-            search had not found.  Every hub is re-checked exactly (Diophantine, R of order 3
-            by the group law, and (C+3A)^2 = (A^2+1)(C^2-4B-3)), and then produces sextuples
-            exactly as ``dkms`` does.  By default only irregular hubs are kept (regular ones
-            are ``dkms``'s domain; ``--include-regular`` keeps them, tagged).
+            T(t); S of infinite order gives irregular hubs.  Every hub is re-checked exactly
+            (Diophantine, R of order 3 by the group law, and (C+3A)^2 = (A^2+1)(C^2-4B-3)),
+            and then produces sextuples exactly as ``dkms`` does.  By default only irregular
+            hubs are kept (regular ones are ``dkms``'s domain; ``--include-regular`` keeps
+            them, tagged).
 
 Files (``<out>/<name>.*``, default out = results/P02/seeds, name = generator):
     <name>.jsonl         the seeds, one JSON object per line (the miner's interface):
@@ -49,32 +55,68 @@ Files (``<out>/<name>.*``, default out = results/P02/seeds, name = generator):
                          "elements" are in construction order (e.g. a, b, c, d, e_+, e_-);
                          "key" is the canonical form min(sorted(S), sorted(-S)) (the same
                          convention as src/p02/corpus.py).  The line is itself a verifier
-                         certificate (the verifiers read only "elements").
+                         certificate (the verifiers read only "elements"), and it is exactly
+                         the byte string both verifiers accepted.  The file is append-only
+                         (a partial last line left by a crash is truncated; nothing else is
+                         ever rewritten, except by the explicit ``repair`` command).
     <name>.units.jsonl   one line per work unit (t, triple, curve ...): status, rank data,
-                         certified coverage, the base keys it consumed, timings.  Negative
-                         results (e.g. "this quintuple has no extension with hhat <= B on
-                         E_T, certified") are recorded here.
+                         certified coverage, the base keys it consumed, "new_keys" (the
+                         records the unit accounts for), timings (process: seconds,
+                         cpu_seconds; verification and pair scan: commit_seconds,
+                         commit_cpu_seconds) and the run_id of the invocation that committed
+                         it.  Negative results (e.g. "this quintuple has no extension with
+                         hhat <= B on E_T, certified") are recorded here.
     <name>.pairs.jsonl   almost-septuples found by pairing emitted sextuples with each other
-                         and with known.py's sextuples (two sextuples sharing five elements);
-                         each verified (both verifiers REJECT at exactly the pair (6, 7)).
-    <name>.state.json    small state file: generator, version, parameters, next unit,
-                         counters, cumulative CPU and wall time.  Written atomically after
-                         every unit.
-    <name>.runs.jsonl    one line per invocation: argv, git commit, SHA-256 of the code,
-                         library versions, start/end, CPU and wall time, units, records.
+                         and with known.py's sextuples (two sextuples sharing five elements).
+                         Each is run through both verifiers; "as_expected" records whether
+                         both REJECT at exactly the pair (6, 7).  A line with as_expected
+                         false (a bug somewhere) is still written, flagged, and a WARNING is
+                         printed.
+    <name>.state.json    small state file: generator, version, parameters, counters,
+                         cumulative CPU and wall time.  A cache: the counters are rebuilt
+                         from the files on every start, and it is written at the start and
+                         end of every invocation and after every unit (atomic rename).
+    <name>.runs.jsonl    two lines per invocation, linked by run_id: {"event": "start", ...}
+                         (argv, git commit, SHA-256 of the code, library versions, host, the
+                         resume point) written and fsynced before any work, and
+                         {"event": "end", ...} (CPU and wall time, units, records, stop
+                         reason) at exit.  A killed invocation has only its start line.
+                         (Lines of runs made before the start/end scheme have no "event".)
+    <name>.lock          the run lock (fcntl.flock, held for the whole invocation): a second
+                         invocation on the same <out>/<name> is refused (RunLocked, exit 75).
 
 Determinism and resume.  Units are enumerated in a fixed order and every PARI call that is
 randomised is preceded by ``setrand(rand_seed)``.  Per unit the order of writes is: seed lines
-(fsync), unit line (fsync), state (atomic rename).  On start the files are repaired (a partial
-last line from a crash is truncated), the seen sextuple keys are rebuilt from <name>.jsonl and
-the consumed base keys from <name>.units.jsonl, and the run continues at
-max(state.next_unit, last unit + 1).  A unit interrupted before its unit line is redone; its
-sextuples are deduplicated by key.  So an interrupted and resumed run writes the same seed
-file as an uninterrupted one (tested), unless a unit hit its timeout (recorded).
+(fsync), pairs lines and septuple candidates, unit line (fsync), state (atomic rename).  On
+start the files are repaired (a partial last line from a crash is truncated), the seen
+sextuple keys are rebuilt from <name>.jsonl, the ledger is cut to its longest prefix of
+consecutive units whose records are all present, and the run continues at the length of that
+prefix (the state's next_unit is only a cache).  Records in the seed file that no kept unit
+lists in new_keys ("orphans": written by a unit that was interrupted before its unit line)
+are adopted by the redone unit that produces them again, so the ledger of an interrupted run
+equals that of an uninterrupted one apart from timings and run_id.  The pair scan is redone at every start for all records
+(any pair not yet in <name>.pairs.jsonl is verified and written, any septuple candidate saved
+again), so no almost-septuple or septuple is lost by a crash, and a run that found a septuple
+candidate stops again whenever it is restarted.  So an interrupted and resumed run writes the
+same seed and pairs files as an uninterrupted one, and the same ledger apart from timings and
+run_id (tested), unless a unit hit its
+timeout (recorded as status "timeout") or failed with --on-error record (status "error").
+By default (--on-error stop) a unit that raises is retried once in the same process; if it
+fails again the run stops without committing it (exit 1) and the next invocation retries it.
 
 Septuple rule.  If two sextuples (emitted or known) share five elements and x*y + 1 is a
 square, the 7-set is checked by both verifiers, saved to results/P02/candidates/ with both
-outputs, "SEPTUPLE CANDIDATE" is printed and the run stops (exit status 2).
+outputs, and the run stops.  It is a SEPTUPLE CANDIDATE only if both verifiers return the same
+verdict, ACCEPT or ACCEPT_ZERO_SQUARE: then "SEPTUPLE CANDIDATE" is printed and the exit status
+is 2.  Otherwise (only possible through a bug) it is saved as FLAGGED_REJECTED, the stop reason
+says FLAGGED_REJECTED, and the exit status is 1.  ``report`` repeats the scan across all seed
+files and known.py, and saves and verifies any septuple candidate it finds in the same way
+(exit 2).
+
+Exit status: 0 done (units exhausted, budget or max_units); 1 stopped on an error (a unit that
+kept failing, a FLAGGED_REJECTED 7-set, an audit failure); 2 SEPTUPLE CANDIDATE (and nothing
+else); 64 usage error (bad arguments, parameters that do not match the stored run); 75 the run
+is locked by another invocation.
 
 Usage (from the repository root):
     nice -n 5 python3 -m src.p02.generators run dkms   --budget-seconds 900
@@ -82,11 +124,13 @@ Usage (from the repository root):
     nice -n 5 python3 -m src.p02.generators run order3 --budget-seconds 900
     python3 -m src.p02.generators report              # yields of every run in the out dir
     python3 -m src.p02.generators audit               # re-verify every seed file (both verifiers)
+    python3 -m src.p02.generators repair --name NAME  # drop duplicate-key lines (see repair())
 """
 from __future__ import annotations
 
 import argparse
 import datetime
+import fcntl
 import hashlib
 import json
 import os
@@ -96,6 +140,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import uuid
 from fractions import Fraction
 from itertools import combinations, product
 from math import gcd, isqrt
@@ -122,9 +167,14 @@ DEFAULT_OUT = REPO / "results" / "P02" / "seeds"
 CANDIDATE_DIR = REPO / "results" / "P02" / "candidates"
 PY_VERIFIER = REPO / "verifiers" / "p02_verify.py"
 C_VERIFIER_SRC = REPO / "verifiers" / "p02_verify.c"
+# GENERATOR_VERSION is part of every seed line.  It changes exactly when the seed lines produced
+# for the same parameters change (so that a resumed run never mixes two versions silently);
+# changes of the code that leave the output unchanged are identified by the SHA-256 of the code
+# in the "start" line of <name>.runs.jsonl, which every unit line links to by run_id.
 GENERATOR_VERSION = "1.0"
 CODE_FILES = ("src/p02/generators.py", "src/p02/mw.py", "src/p02/extend.py", "src/p02/regular.py",
               "src/p02/known.py", "verifiers/p02_verify.py", "verifiers/p02_verify.c")
+EXIT_OK, EXIT_ERROR, EXIT_SEPTUPLE, EXIT_USAGE, EXIT_LOCKED = 0, 1, 2, 64, 75
 
 
 # ============================================================================
@@ -490,7 +540,55 @@ def known_sextuple_index() -> Dict[str, str]:
 # the store: seeds + unit ledger + pairs + state, resumable
 # ============================================================================
 class SeptupleCandidate(Exception):
-    pass
+    """Raised after a 7-set flagged by the pair scan was saved to CANDIDATE_DIR.
+
+    ``accepted`` is True iff both verifiers gave the same accepting verdict (a SEPTUPLE
+    CANDIDATE); False means FLAGGED_REJECTED (only possible through a bug)."""
+
+    def __init__(self, k7: str, accepted: bool = True, path=None, verdicts=None, others=()):
+        super().__init__(k7)
+        self.k7, self.accepted, self.path = k7, bool(accepted), path
+        self.verdicts = dict(verdicts or {})
+        self.others = list(others)          # further 7-sets flagged in the same scan (k7, accepted)
+
+
+class RunLocked(RuntimeError):
+    """Another live process holds the lock of this run (<out>/<name>.lock)."""
+
+
+class RunLock:
+    """Exclusive, non-blocking fcntl.flock on ``path`` (released on close and when the process
+    dies, including by SIGKILL or a VM restart).  The lock file is never deleted (deleting it
+    would let two processes lock two different inodes); it holds the pid for the message."""
+
+    def __init__(self, path: Path):
+        self.path = Path(path)
+        self.fh = None
+
+    def acquire(self) -> "RunLock":
+        fh = open(self.path, "a+")
+        try:
+            fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except (BlockingIOError, PermissionError):
+            fh.seek(0)
+            holder = fh.read().strip()
+            fh.close()
+            raise RunLocked("%s is held by another process (%s); a run directory takes one "
+                            "invocation at a time" % (self.path, holder or "pid unknown"))
+        fh.seek(0)
+        fh.truncate()
+        fh.write("pid %d host %s since %s\n" % (os.getpid(), socket.gethostname(), utc_now()))
+        fh.flush()
+        self.fh = fh
+        return self
+
+    def release(self) -> None:
+        if self.fh is not None:
+            try:
+                fcntl.flock(self.fh.fileno(), fcntl.LOCK_UN)
+            finally:
+                self.fh.close()
+                self.fh = None
 
 
 def _atomic_write(path: Path, data: bytes) -> None:
@@ -547,13 +645,112 @@ def _dumps(obj) -> bytes:
     return json.dumps(obj, separators=(",", ":"), allow_nan=False).encode()
 
 
+def ledger_cpu_seconds(units: Sequence[dict]) -> float:
+    """CPU of the committed units themselves: process + verification + pair scan (the last two
+    are recorded as commit_cpu_seconds since the fixes of review F4; older lines lack them)."""
+    return float(sum(float(u.get("cpu_seconds", 0.0)) + float(u.get("commit_cpu_seconds", 0.0))
+                     for u in units))
+
+
+def ledger_wall_seconds(units: Sequence[dict]) -> float:
+    return float(sum(float(u.get("seconds", 0.0)) + float(u.get("commit_seconds", 0.0))
+                     for u in units))
+
+
+EXIT_VERDICT = {0: "ACCEPT", 1: "REJECT", 2: "MALFORMED", 3: "ACCEPT_ZERO_SQUARE"}
+ACCEPTING = ("ACCEPT", "ACCEPT_ZERO_SQUARE")
+
+
+def full_output_verdict(out: dict) -> str:
+    """The verdict of one verifier run in ``verifier_full_output``: its P02_SUMMARY verdict,
+    which must agree with its exit status (otherwise 'INCONSISTENT(...)')."""
+    v = None
+    for line in str(out.get("stdout", "")).splitlines():
+        if line.startswith("P02_SUMMARY "):
+            try:
+                v = json.loads(line[len("P02_SUMMARY "):]).get("verdict")
+            except ValueError:
+                v = None
+    ev = EXIT_VERDICT.get(out.get("exit"))
+    if v is None or ev is None or v != ev:
+        return "INCONSISTENT(summary %s, exit %s)" % (v, out.get("exit"))
+    return v
+
+
+def save_septuple_candidate(seven: Sequence, sources: Sequence[str], context: Optional[dict] = None
+                            ) -> Tuple[bool, Path, str, str]:
+    """Run both verifiers (default and --strict, full output) on a flagged 7-set and save it to
+    CANDIDATE_DIR.  SEPTUPLE_CANDIDATE_generators_<hash>.json iff both verifiers give the SAME
+    verdict, ACCEPT or ACCEPT_ZERO_SQUARE (then zero_square is that verdict); otherwise
+    FLAGGED_REJECTED_generators_<hash>.json.  Prints one line starting with "SEPTUPLE
+    CANDIDATE" or "FLAGGED_REJECTED".  Returns (accepted, path, verdict A, verdict B)."""
+    seven = [Fraction(v) for v in seven]
+    CANDIDATE_DIR.mkdir(parents=True, exist_ok=True)
+    k7 = key_of(seven)
+    tag = hashlib.sha256(k7.encode()).hexdigest()[:12]
+    default = verifier_full_output(seven, 7, False)
+    strict = verifier_full_output(seven, 7, True)
+    va, vb = full_output_verdict(default["A"]), full_output_verdict(default["B"])
+    accepted = va == vb and va in ACCEPTING
+    fname = ("SEPTUPLE_CANDIDATE_generators_%s.json" if accepted else
+             "FLAGGED_REJECTED_generators_%s.json") % tag
+    path = CANDIDATE_DIR / fname
+    first = utc_now()
+    if path.exists():                       # found again (e.g. after a restart): keep the date
+        try:
+            first = json.loads(path.read_text()).get("first_found_utc", first)
+        except (OSError, ValueError):
+            pass
+    doc = {"type": "septuple_candidate" if accepted else "flagged_rejected",
+           "elements": [fmt(v) for v in seven], "key": k7,
+           "verdicts": {"A": va, "B": vb},
+           "strict_verdicts": {"A": full_output_verdict(strict["A"]),
+                               "B": full_output_verdict(strict["B"])},
+           "zero_square": accepted and va == "ACCEPT_ZERO_SQUARE",
+           "from_sextuples": list(sources), "first_found_utc": first, "found_utc": utc_now()}
+    doc.update(context or {})
+    doc.update({"verifier_default": default, "verifier_strict": strict,
+                "provenance": run_provenance()})
+    _atomic_write(path, json.dumps(doc, indent=1).encode())
+    if accepted:
+        print("SEPTUPLE CANDIDATE %s (verdicts A %s, B %s; saved to %s)" % (k7, va, vb, path),
+              flush=True)
+    else:
+        print("FLAGGED_REJECTED 7-set %s: x*y+1 is a square by the exact check but the verifiers "
+              "say A %s, B %s (a bug; saved to %s)" % (k7, va, vb, path), flush=True)
+    return accepted, path, va, vb
+
+
 class SeedStore:
-    """Files of one generator run (see the module docstring) and its resume logic."""
+    """Files of one generator run (see the module docstring) and its resume logic.
+
+    Holds the run lock from construction to ``close()`` (also a context manager)."""
 
     def __init__(self, out_dir, name: str, generator: str, params: dict, pair_scan: bool = True):
         self.out = Path(out_dir)
         self.out.mkdir(parents=True, exist_ok=True)
         self.name, self.generator, self.params = name, generator, params
+        self.run_id: Optional[str] = None
+        self.lock = RunLock(self.out / (name + ".lock")).acquire()
+        try:
+            self._load(pair_scan)
+        except BaseException:
+            self.close()
+            raise
+
+    def close(self) -> None:
+        if getattr(self, "lock", None) is not None:
+            self.lock.release()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self.close()
+        return False
+
+    def _load(self, pair_scan: bool) -> None:
+        name, generator, params = self.name, self.generator, self.params
         self.seeds_path = self.out / (name + ".jsonl")
         self.units_path = self.out / (name + ".units.jsonl")
         self.pairs_path = self.out / (name + ".pairs.jsonl")
@@ -572,13 +769,17 @@ class SeedStore:
                                      self.state_path, st.get("generator"), st.get("params"),
                                      generator, params))
         self.state = st or {"generator": generator, "generator_version": GENERATOR_VERSION,
-                            "params": params, "next_unit": 0, "units_done": 0, "records": 0,
-                            "rejected": 0, "almost_septuples": 0, "cpu_seconds": 0.0,
-                            "wall_seconds": 0.0, "created_utc": utc_now()}
-        # rebuild the indices from the files
+                            "params": params, "created_utc": utc_now()}
+        # the seeds: first occurrence of each key (a second line with a key already seen can
+        # only come from two concurrent invocations of a version without the run lock; it is
+        # ignored here and counted, and ``repair`` removes it)
         self.seen: Dict[str, int] = {}
         self.records: List[dict] = []
+        self.duplicate_lines = 0
         for rec in _read_jsonl(self.seeds_path):
+            if rec["key"] in self.seen:
+                self.duplicate_lines += 1
+                continue
             self.seen[rec["key"]] = len(self.records)
             self.records.append(rec)
         # The unit ledger is authoritative: keep its longest prefix of consecutive units whose
@@ -599,20 +800,39 @@ class SeedStore:
             self.repaired[self.units_path.name] = "kept %d of %d unit lines" % (good, len(units))
             _atomic_write(self.units_path, b"".join(_dumps(u) + b"\n" for u in units[:good]))
             units = units[:good]
+        claimed = set()
         for u in units:
             self.base_keys.update(u.get("base_keys", ()))
+            claimed.update(u.get("new_keys", ()))
+        # orphans: records that no kept unit accounts for (written by a unit interrupted before
+        # its unit line); the redone unit adopts them (commit_unit)
+        self.orphans: Dict[str, None] = {k: None for k in self.seen if k not in claimed}
         self.next_unit = len(units)
-        self.state["next_unit"] = self.next_unit
-        self.state["units_done"] = self.next_unit
-        self.pairs_seen = {p["key7"] for p in _read_jsonl(self.pairs_path)}
-        # 5-subset index for the septuple / almost-septuple scan (known + own records)
+        pairs = _read_jsonl(self.pairs_path)
+        self.pairs_seen = {p["key7"] for p in pairs}
+        # counters: rebuilt from the files (the state may be stale or lost)
+        self.state.update({"next_unit": self.next_unit, "units_done": self.next_unit,
+                           "records": len(self.records),
+                           "rejected": sum(len(u.get("rejected", ())) for u in units),
+                           "almost_septuples": len(self.pairs_seen),
+                           "pairs_unexpected": len({p["key7"] for p in pairs if not
+                                                    p.get("verification", {}).get("as_expected", True)}),
+                           "orphan_records": len(self.orphans),
+                           "duplicate_seed_lines": self.duplicate_lines})
+        if st is None:                     # lost state: the ledger's own CPU and wall time
+            self.state["cpu_seconds"] = ledger_cpu_seconds(units)
+            self.state["wall_seconds"] = ledger_wall_seconds(units)
+        self.state.setdefault("cpu_seconds", 0.0)
+        self.state.setdefault("wall_seconds", 0.0)
+        # 5-subset index for the septuple / almost-septuple scan (known + own records).  Every
+        # pair of this run's records (or of a record and a known sextuple) whose 7-set is not
+        # yet in the pairs file is pending: resume_pair_scan() handles it before any new work.
         self.quint_index: Dict[str, List[Tuple[Tuple[Fraction, ...], Fraction, str]]] = {}
+        self.pending_hits: List[tuple] = []
         if pair_scan:
-            for k, src in known_sextuple_index().items():
+            for k, src in known_sextuple_index().items():   # known-known pairs are not ours
                 self._index(canonical([parse_q(x) for x in k.split(",")]), "known:" + src)
-            for rec in self.records:
-                self._index([parse_q(x) for x in rec["elements"]], "seed:" + rec["key"])
-        self.state["records"] = len(self.records)
+            self.pending_hits = self._collect_hits(self.records)
 
     # ---------------------------------------------------------------- pairing
     def _index(self, elems: Sequence[Fraction], label: str) -> List[Tuple[str, Tuple, Fraction, Tuple, Fraction, str]]:
@@ -629,57 +849,162 @@ class SeedStore:
             self.quint_index.setdefault(qk, []).append((Q, x, label))
         return hits
 
+    def _collect_hits(self, recs: Sequence[dict]) -> List[tuple]:
+        """Index ``recs`` (in order); return their pairs (Q, x, y, key, label2, k7) with sextuples
+        indexed before them, one per 7-set, leaving out the 7-sets already in the pairs file."""
+        out, local = [], set()
+        for rec in recs:
+            for qk, Q, x, Q2, y, label2 in self._index([parse_q(v) for v in rec["elements"]],
+                                                       "seed:" + rec["key"]):
+                k7 = key_of(list(Q) + sorted((x, y)))
+                if k7 in self.pairs_seen or k7 in local:
+                    continue
+                local.add(k7)
+                out.append((Q, x, y, rec["key"], label2, k7))
+        return out
+
+    def _process_hits(self, hits: Sequence[tuple]) -> int:
+        """Verify and write the almost-septuples among ``hits`` (both verifiers, one --stream
+        call), then save every septuple candidate (x*y+1 a square) and raise SeptupleCandidate.
+        Returns the number of pairs lines written."""
+        almost, septs = [], []
+        for h in hits:
+            Q, x, y = h[0], h[1], h[2]
+            (septs if RG.rational_sqrt(x * y + 1) is not None else almost).append(h)
+        lines = []
+        if almost:
+            certs = [_dumps({"elements": [fmt(v) for v in list(Q) + [x, y]]})
+                     for Q, x, y, _k1, _l2, _k7 in almost]
+            ver = verify_lines(certs, size=7)
+            for (Q, x, y, k1, label2, k7), (sa, sb) in zip(almost, ver):
+                ok = all(s["verdict"] == "REJECT" and s["nonsquare_list"] == [[6, 7]] for s in (sa, sb))
+                if not ok:
+                    self.state["pairs_unexpected"] = int(self.state.get("pairs_unexpected", 0)) + 1
+                    print("WARNING almost-septuple %s: the verifiers do not REJECT it at exactly "
+                          "(6, 7) (A %s %s, B %s %s); written with as_expected false" % (
+                              k7, sa["verdict"], sa["nonsquare_list"], sb["verdict"],
+                              sb["nonsquare_list"]), flush=True)
+                lines.append(_dumps({"type": "almost_septuple", "quintuple": [fmt(v) for v in Q],
+                                     "x": fmt(x), "y": fmt(y), "xy_plus_1": fmt(x * y + 1),
+                                     "key7": k7, "sextuples": [k1, label2],
+                                     "verification": {"A": sa["verdict"], "B": sb["verdict"],
+                                                      "nonsquare_A": sa["nonsquare_list"],
+                                                      "nonsquare_B": sb["nonsquare_list"],
+                                                      "as_expected": ok}}))
+            _append_lines(self.pairs_path, lines)
+            self.pairs_seen.update(h[5] for h in almost)
+            self.state["almost_septuples"] = len(self.pairs_seen)
+        if septs:
+            saved = []
+            for Q, x, y, k1, label2, k7 in septs:
+                acc, path, va, vb = save_septuple_candidate(
+                    list(Q) + [x, y], [k1, label2],
+                    {"generator": self.generator, "run": self.name, "run_id": self.run_id})
+                saved.append((k7, acc, path, va, vb))
+            first = next((s for s in saved if s[1]), saved[0])   # an accepted one, if any
+            raise SeptupleCandidate(first[0], first[1], first[2], {"A": first[3], "B": first[4]},
+                                    others=[(s[0], s[1]) for s in saved if s is not first])
+        return len(lines)
+
+    def _septuple(self, seven: Sequence[Fraction], k1: str, label2: str) -> None:
+        """Save a flagged 7-set (save_septuple_candidate) and raise SeptupleCandidate."""
+        acc, path, va, vb = save_septuple_candidate(
+            seven, [k1, label2], {"generator": self.generator, "run": self.name, "run_id": self.run_id})
+        raise SeptupleCandidate(key_of(seven), acc, path, {"A": va, "B": vb})
+
+    def resume_pair_scan(self) -> int:
+        """Handle the pairs found when the files were loaded that are not in the pairs file yet
+        (a crash between the seed lines and the pairs lines, or a run that stopped on a septuple
+        candidate).  Raises SeptupleCandidate like the scan of a unit.  Returns lines written."""
+        hits, self.pending_hits = self.pending_hits, []
+        if not hits:
+            return 0
+        n = self._process_hits(hits)
+        self.save_state()
+        return n
+
     # ---------------------------------------------------------------- one unit
     def commit_unit(self, unit: int, unit_info: dict, candidates: Sequence[Tuple[Sequence, dict]],
                     base_keys: Sequence[str] = ()) -> dict:
-        """Verify and write the unit's sextuples, then the unit line, then the state.
+        """Verify and write the unit's sextuples, scan them for pairs, then write the unit line,
+        then the state.
 
-        candidates: (elements in construction order, params) pairs; deduplicated by key
-        (against the file and within the unit), pre-checked exactly, then verified by both
-        verifiers in one --stream call each.  Only ACCEPT / ACCEPT_ZERO_SQUARE from BOTH
-        verifiers is written.  Returns counters for the unit.
+        candidates: (elements in construction order, params) pairs.  A candidate whose key is
+        already accounted for (by an earlier unit, or earlier in this unit) is skipped; one
+        whose key is an orphan record (written by an interrupted attempt at this unit) is
+        adopted: listed in new_keys without being written again.  The others are pre-checked
+        exactly, their lines are built with the verdict the exact check predicts (ACCEPT, or
+        ACCEPT_ZERO_SQUARE if some product plus 1 is 0), and those exact line bytes go through
+        both verifiers in one --stream call each.  A line is written only if BOTH verifiers
+        return exactly the predicted verdict.  Returns counters for the unit.
         """
+        t0, c0 = time.time(), cpu_seconds()
+        order: List[str] = []
+        adopted = set()
         pending: List[dict] = []
         keys = set()
         rejected: List[dict] = []
         for elems, params in candidates:
             elems = [Fraction(x) for x in elems]
             k = key_of(elems)
-            if k in self.seen or k in keys:
+            if k in keys:
+                continue
+            if k in self.seen:
+                if k in self.orphans:
+                    keys.add(k)
+                    adopted.add(k)
+                    order.append(k)
                 continue
             if len(elems) != 6 or not is_diophantine(elems):
                 rejected.append({"elements": [fmt(x) for x in elems], "why": "exact pre-check"})
                 continue
             keys.add(k)
+            order.append(k)
+            zs = not is_diophantine(elems, strict=True)
+            expected = "ACCEPT_ZERO_SQUARE" if zs else "ACCEPT"
             pending.append({"type": "sextuple", "elements": [fmt(x) for x in elems], "key": k,
                             "provenance": {"generator": self.generator,
                                            "generator_version": GENERATOR_VERSION,
                                            "params": params},
-                            "structure": structure_of(elems)})
+                            "structure": structure_of(elems),
+                            "zero_square": zs, "known": None,
+                            "verification": {"A": expected, "B": expected,
+                                             "options": "--stream --size 6"}})
         written: List[dict] = []
+        lines: List[bytes] = []
         if pending:
-            certs = [_dumps({"elements": r["elements"]}) for r in pending]
-            ver = verify_lines(certs, size=6)
             known = known_sextuple_index()
-            for rec, (sa, sb) in zip(pending, ver):
+            for rec in pending:
+                rec["known"] = known.get(rec["key"])
+            cand_lines = [_dumps(r) for r in pending]
+            ver = verify_lines(cand_lines, size=6)          # the exact bytes that get written
+            for rec, line, (sa, sb) in zip(pending, cand_lines, ver):
                 va, vb = sa["verdict"], sb["verdict"]
-                if va == vb and va in ("ACCEPT", "ACCEPT_ZERO_SQUARE"):
-                    rec["zero_square"] = va == "ACCEPT_ZERO_SQUARE"
-                    rec["known"] = known.get(rec["key"])
-                    rec["verification"] = {"A": va, "B": vb, "options": "--stream --size 6"}
+                expected = rec["verification"]["A"]
+                if va == vb == expected:
                     written.append(rec)
+                    lines.append(line)
                 else:
-                    rejected.append({"elements": rec["elements"], "why": "verifiers", "A": va, "B": vb})
-        _append_lines(self.seeds_path, [_dumps(r) for r in written])
+                    rejected.append({"elements": rec["elements"], "why": "verifiers", "A": va,
+                                     "B": vb, "expected": expected})
+        _append_lines(self.seeds_path, lines)
         for rec in written:
             self.seen[rec["key"]] = len(self.records)
             self.records.append(rec)
-        n_pairs = self._scan_pairs(written)
+        wkeys = {r["key"] for r in written}
+        new_keys = [k for k in order if k in adopted or k in wkeys]
+        for k in adopted:
+            self.orphans.pop(k, None)
+        n_pairs = self._process_hits(self._collect_hits(written)) if self.pair_scan else 0
         info = dict(unit_info)
         info.update({"unit": unit, "generator": self.generator,
-                     "params_sha": params_sha(self.params), "written": len(written),
+                     "params_sha": params_sha(self.params), "written": len(new_keys),
                      "rejected": rejected, "base_keys": list(base_keys),
-                     "new_keys": [r["key"] for r in written]})
+                     "new_keys": new_keys,
+                     "commit_seconds": round(time.time() - t0, 3),
+                     "commit_cpu_seconds": round(cpu_seconds() - c0, 3)})
+        if self.run_id is not None:
+            info["run_id"] = self.run_id
         _append_lines(self.units_path, [_dumps(info)])
         self.base_keys.update(base_keys)
         self.next_unit = unit + 1
@@ -687,69 +1012,15 @@ class SeedStore:
                            "units_done": self.next_unit,
                            "records": len(self.records),
                            "rejected": int(self.state.get("rejected", 0)) + len(rejected),
-                           "almost_septuples": int(self.state.get("almost_septuples", 0)) + n_pairs})
+                           "almost_septuples": len(self.pairs_seen),
+                           "orphan_records": len(self.orphans)})
         self.save_state()
-        return {"written": len(written), "rejected": len(rejected), "pairs": n_pairs}
+        return {"written": len(new_keys), "new_lines": len(written), "adopted": len(adopted),
+                "rejected": len(rejected), "pairs": n_pairs}
 
     def save_state(self) -> None:
         self.state["updated_utc"] = utc_now()
         _atomic_write(self.state_path, json.dumps(self.state, indent=1, allow_nan=False).encode())
-
-    def _scan_pairs(self, written: Sequence[dict]) -> int:
-        if not self.pair_scan:
-            return 0
-        found = []
-        for rec in written:
-            for qk, Q, x, Q2, y, label2 in self._index([parse_q(v) for v in rec["elements"]],
-                                                        "seed:" + rec["key"]):
-                seven = list(Q) + sorted((x, y))
-                k7 = key_of(seven)
-                if k7 in self.pairs_seen:
-                    continue
-                self.pairs_seen.add(k7)
-                found.append((Q, x, y, rec["key"], label2, k7))
-        lines = []
-        for Q, x, y, k1, label2, k7 in found:
-            seven = list(Q) + [x, y]
-            if RG.rational_sqrt(x * y + 1) is not None:
-                self._septuple(seven, k1, label2)          # raises SeptupleCandidate
-            (sa, sb), = verify_lines([_dumps({"elements": [fmt(v) for v in seven]})], size=7)
-            ok = all(s["verdict"] == "REJECT" and s["nonsquare_list"] == [[6, 7]] for s in (sa, sb))
-            lines.append(_dumps({"type": "almost_septuple", "quintuple": [fmt(v) for v in Q],
-                                 "x": fmt(x), "y": fmt(y), "xy_plus_1": fmt(x * y + 1),
-                                 "key7": k7, "sextuples": [k1, label2],
-                                 "verification": {"A": sa["verdict"], "B": sb["verdict"],
-                                                  "nonsquare_A": sa["nonsquare_list"],
-                                                  "nonsquare_B": sb["nonsquare_list"],
-                                                  "as_expected": ok}}))
-        _append_lines(self.pairs_path, lines)
-        return len(lines)
-
-    def _septuple(self, seven: Sequence[Fraction], k1: str, label2: str) -> None:
-        """Save a 7-set flagged by the pair scan with both verifiers' full outputs, and stop.
-
-        It is a SEPTUPLE CANDIDATE iff both verifiers accept it under the default options
-        (exit 0 ACCEPT or 3 ACCEPT_ZERO_SQUARE); otherwise (only possible through a bug) it is
-        saved as FLAGGED_REJECTED.  Either way SeptupleCandidate is raised and the run stops."""
-        CANDIDATE_DIR.mkdir(parents=True, exist_ok=True)
-        k7 = key_of(seven)
-        tag = hashlib.sha256(k7.encode()).hexdigest()[:12]
-        default = verifier_full_output(seven, 7, False)
-        accepted = default["A"]["exit"] in (0, 3) and default["B"]["exit"] in (0, 3)
-        doc = {"type": "septuple_candidate" if accepted else "flagged_rejected",
-               "elements": [fmt(v) for v in seven], "key": k7,
-               "zero_square": default["A"]["exit"] == 3,
-               "from_sextuples": [k1, label2], "generator": self.generator, "found_utc": utc_now(),
-               "verifier_default": default,
-               "verifier_strict": verifier_full_output(seven, 7, True),
-               "provenance": run_provenance()}
-        fname = ("SEPTUPLE_CANDIDATE_generators_%s.json" if accepted else
-                 "FLAGGED_REJECTED_generators_%s.json") % tag
-        _atomic_write(CANDIDATE_DIR / fname, json.dumps(doc, indent=1).encode())
-        print("%s %s (saved to %s)" % ("SEPTUPLE CANDIDATE" if accepted else
-                                        "FLAGGED 7-set REJECTED by the verifiers (a bug)", k7,
-                                        CANDIDATE_DIR / fname), flush=True)
-        raise SeptupleCandidate(k7)
 
 
 # ============================================================================
@@ -900,8 +1171,16 @@ class GibbsGenerator(Generator):
                 "closure": True, "saturation_bound": 1000, "rand_seed": 1, "max_effort": 3,
                 "isogeny_search": True, "max_engine_points": 200000, "triples": None}
 
+    # "coset": the smallest coset points d of E_T, d_+-(T) included (the first gibbs_coset run);
+    # "coset_irregular": the same without d_+-(T), and without the quintuples whose e is in
+    # d_+-(T), so neither T + {d} nor T + {e} is a regular quadruple and no quintuple of the
+    # regular mode is repeated (review F6); "both": d_+-(T), then the other coset points.
+    QUAD_MODES = ("regular", "coset", "coset_irregular", "both")
+
     def __init__(self, params):
         super().__init__(params)
+        if self.params.get("quad_mode") not in self.QUAD_MODES:
+            raise ValueError("quad_mode must be one of %s" % (self.QUAD_MODES,))
         self._triples = None
 
     def triple_list(self):
@@ -937,8 +1216,11 @@ class GibbsGenerator(Generator):
         dlist: List[Tuple[str, Fraction]] = []
         if p["quad_mode"] in ("regular", "both"):
             dlist += [("d" + sg, d) for sg, d in zip("+-", ds)]
-        if p["quad_mode"] in ("coset", "both"):
+        if p["quad_mode"] not in self.QUAD_MODES:
+            raise ValueError("quad_mode must be one of %s" % (self.QUAD_MODES,))
+        if p["quad_mode"] in ("coset", "coset_irregular", "both"):
             # quadruple extensions d of T from the coset S + 2E(Q) of E_T (smallest heights)
+            skip = set(ds) if p["quad_mode"] == "coset_irregular" else set()
             mwT = TripleMW(a, b, c, pari=default_pari(), saturation_bound=p["saturation_bound"],
                            rand_seed=p["rand_seed"], max_effort=p["max_effort"],
                            isogeny_search=p["isogeny_search"])
@@ -947,14 +1229,12 @@ class GibbsGenerator(Generator):
             cos: List[Tuple[str, Fraction]] = []
             for Tp, v, ti, h in pts:
                 d = mwT.x_of(Tp)
-                if d is None or d == 0 or d in T or any(d == z for _, z in cos + dlist):
+                if d is None or d == 0 or d in T or d in skip or any(d == z for _, z in cos + dlist):
                     continue
                 cos.append(("coset v=%s t=%d hhat=%.4f" % (list(v), ti, h), d))
                 if len(cos) >= int(p["quad_per_triple"]):
                     break
             dlist += cos
-        if p["quad_mode"] not in ("regular", "coset", "both"):
-            raise ValueError("quad_mode must be regular, coset or both")
         for sgn_d, d in dlist:
             if d == 0 or d in T:
                 continue
@@ -964,8 +1244,8 @@ class GibbsGenerator(Generator):
             except ValueError:
                 continue
             for sgn_e, e in zip("+-", es):
-                if e == 0 or e in Q4:
-                    continue
+                if e == 0 or e in Q4 or (p["quad_mode"] == "coset_irregular" and e in ds):
+                    continue                # (T + {e} regular: the regular mode's quintuple)
                 P = Q4 + [e]
                 if not is_diophantine(P):
                     continue
@@ -1240,137 +1520,318 @@ def make_params(gen: str, overrides: Optional[dict] = None) -> dict:
 # ============================================================================
 # driver
 # ============================================================================
+def new_run_id() -> str:
+    return "%s-%d-%s" % (datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ"),
+                         os.getpid(), uuid.uuid4().hex[:8])
+
+
 def run(gen: str, out_dir=DEFAULT_OUT, name: Optional[str] = None, params: Optional[dict] = None,
         budget_seconds: float = 900.0, max_units: Optional[int] = None, unit_timeout: float = 300.0,
-        verbose: bool = True, pair_scan: bool = True) -> dict:
+        verbose: bool = True, pair_scan: bool = True, on_error: str = "stop",
+        unit_retries: int = 1) -> dict:
     """Run (or resume) generator ``gen``.  Stops when the wall-clock budget is used, after
-    ``max_units`` units in total (counting earlier invocations), or when the units run out.
-    Returns a summary of this invocation."""
+    ``max_units`` units in total (counting earlier invocations), when the units run out, on a
+    flagged 7-set (stop_reason "SEPTUPLE CANDIDATE <key>" or "FLAGGED_REJECTED <key>"), or, with
+    on_error="stop", on a unit that still raises after ``unit_retries`` retries (stop_reason
+    "error at unit ..."; the unit is not committed, so the next invocation retries it).  With
+    on_error="record" such a unit is committed with status "error" and never retried.
+    Raises RunLocked if another process holds the run, ValueError on a parameter mismatch.
+    Returns a summary of this invocation (also the "end" line of <name>.runs.jsonl)."""
     from cysignals.alarm import AlarmInterrupt, alarm, cancel_alarm
+    if on_error not in ("stop", "record"):
+        raise ValueError("on_error must be 'stop' or 'record'")
     params = make_params(gen, params)
     name = name or gen
-    store = SeedStore(out_dir, name, gen, params, pair_scan=pair_scan)
     g = GENERATORS[gen](params)
-    prov = run_provenance()                    # the code as it is when the run starts
-    started, t_wall, c0 = utc_now(), time.time(), cpu_seconds()
-    done = written = 0
-    stop_reason = "units exhausted"
-    if verbose:
-        print("[%s] %s: resume at unit %d (%d records)%s" % (
-            utc_now(), name, store.next_unit, len(store.records),
-            "; repaired %s" % store.repaired if any(store.repaired.values()) else ""), flush=True)
+    store = SeedStore(out_dir, name, gen, params, pair_scan=pair_scan)
     try:
-        for index, unit in g.units(store.next_unit):
-            if max_units is not None and index >= max_units:
-                stop_reason = "max_units"
-                break
-            if time.time() - t_wall >= budget_seconds:
-                stop_reason = "budget"
-                break
-            u0, uc0 = time.time(), cpu_seconds()
+        run_id = store.run_id = new_run_id()
+        prov = run_provenance()                # the code as it is when the run starts
+        started, t_wall, c0 = utc_now(), time.time(), cpu_seconds()
+        start = {"event": "start", "run_id": run_id, "name": name, "generator": gen,
+                 "generator_version": GENERATOR_VERSION, "started_utc": started,
+                 "pid": os.getpid(), "resume_at_unit": store.next_unit,
+                 "records_at_start": len(store.records), "orphan_records": len(store.orphans),
+                 "duplicate_seed_lines": store.duplicate_lines,
+                 "pending_pairs": len(store.pending_hits), "repaired": store.repaired,
+                 "budget_seconds": budget_seconds, "max_units": max_units,
+                 "unit_timeout": unit_timeout, "on_error": on_error, "params": params,
+                 "params_sha": params_sha(params), "provenance": prov}
+        _append_lines(store.runs_path, [_dumps(start)])     # before any work (review F2)
+        store.state["last_run_id"] = run_id
+        store.save_state()
+        done = written = 0
+        stop_reason = "units exhausted"
+        if verbose:
+            print("[%s] %s: run %s, resume at unit %d (%d records%s%s%s)%s" % (
+                utc_now(), name, run_id, store.next_unit, len(store.records),
+                ", %d orphan records" % len(store.orphans) if store.orphans else "",
+                ", %d pending pairs" % len(store.pending_hits) if store.pending_hits else "",
+                ", %d DUPLICATE seed lines (use repair)" % store.duplicate_lines
+                if store.duplicate_lines else "",
+                "; repaired %s" % store.repaired if any(store.repaired.values()) else ""), flush=True)
+        finished = False
+        try:
             try:
-                alarm(unit_timeout)
-                info, cands, bkeys = g.process(index, unit, store)
-                cancel_alarm()
-            except AlarmInterrupt:
-                info, cands, bkeys = {"unit_repr": str(unit), "status": "timeout",
-                                      "timeout_seconds": unit_timeout}, [], []
-            except SeptupleCandidate:
-                cancel_alarm()
-                raise
-            except Exception as ex:
-                cancel_alarm()
-                info, cands, bkeys = {"unit_repr": str(unit), "status": "error",
-                                      "error": "%s: %s" % (type(ex).__name__, ex)}, [], []
-            info["seconds"] = round(time.time() - u0, 3)
-            info["cpu_seconds"] = round(cpu_seconds() - uc0, 3)
-            res = store.commit_unit(index, info, cands, bkeys)
-            done += 1
-            written += res["written"]
-            store.state["cpu_seconds"] = float(store.state.get("cpu_seconds", 0.0)) + (cpu_seconds() - uc0)
-            store.state["wall_seconds"] = float(store.state.get("wall_seconds", 0.0)) + (time.time() - u0)
-            store.save_state()
-            if verbose:
-                print("[%s] %s unit %d %s: %s, +%d sextuples (total %d)%s, %.1fs" % (
-                    utc_now()[11:19], name, index, info.get("t") or info.get("u") or
-                    info.get("triple"), info.get("status"), res["written"], len(store.records),
-                    ", %d almost-septuples" % res["pairs"] if res["pairs"] else "",
-                    info["seconds"]), flush=True)
-    except SeptupleCandidate as ex:
-        stop_reason = "SEPTUPLE CANDIDATE %s" % ex
-    summary = {"name": name, "generator": gen, "started_utc": started, "ended_utc": utc_now(),
-               "wall_seconds": round(time.time() - t_wall, 3),
-               "cpu_seconds": round(cpu_seconds() - c0, 3), "units": done,
-               "records_written": written, "records_total": len(store.records),
-               "next_unit": store.next_unit, "stop_reason": stop_reason,
-               "budget_seconds": budget_seconds, "max_units": max_units,
-               "unit_timeout": unit_timeout, "params": params, "provenance": prov}
-    _append_lines(store.runs_path, [_dumps(summary)])
-    if verbose:
-        print("[%s] %s: stop (%s); %d units, %d new sextuples, %.1f CPU s" % (
-            utc_now(), name, stop_reason, done, written, summary["cpu_seconds"]), flush=True)
-    return summary
+                c1 = cpu_seconds()
+                n0 = store.resume_pair_scan()
+                store.state["cpu_seconds"] = float(store.state.get("cpu_seconds", 0.0)) + (cpu_seconds() - c1)
+                if n0 and verbose:
+                    print("[%s] %s: pair scan of earlier records wrote %d almost-septuple lines"
+                          % (utc_now(), name, n0), flush=True)
+                for index, unit in g.units(store.next_unit):
+                    if max_units is not None and index >= max_units:
+                        stop_reason = "max_units"
+                        break
+                    if time.time() - t_wall >= budget_seconds:
+                        stop_reason = "budget"
+                        break
+                    u0, uc0 = time.time(), cpu_seconds()
+                    errors: List[str] = []
+                    info = None
+                    for _attempt in range(max(0, int(unit_retries)) + 1):
+                        try:
+                            alarm(unit_timeout)
+                            info, cands, bkeys = g.process(index, unit, store)
+                            cancel_alarm()
+                            break
+                        except AlarmInterrupt:
+                            info, cands, bkeys = {"unit_repr": str(unit), "status": "timeout",
+                                                  "timeout_seconds": unit_timeout}, [], []
+                            break
+                        except SeptupleCandidate:
+                            cancel_alarm()
+                            raise
+                        except Exception as ex:
+                            cancel_alarm()
+                            errors.append("%s: %s" % (type(ex).__name__, ex))
+                    if info is None:
+                        if on_error == "stop":
+                            stop_reason = "error at unit %d (%s), not committed: %s" % (
+                                index, unit, errors[-1])
+                            store.state["cpu_seconds"] = float(store.state.get("cpu_seconds", 0.0)) + (cpu_seconds() - uc0)
+                            store.state["wall_seconds"] = float(store.state.get("wall_seconds", 0.0)) + (time.time() - u0)
+                            break
+                        info, cands, bkeys = {"unit_repr": str(unit), "status": "error",
+                                              "error": errors[-1], "attempts": len(errors)}, [], []
+                    info["seconds"] = round(time.time() - u0, 3)
+                    info["cpu_seconds"] = round(cpu_seconds() - uc0, 3)
+                    res = store.commit_unit(index, info, cands, bkeys)
+                    done += 1
+                    written += res["new_lines"]
+                    store.state["cpu_seconds"] = float(store.state.get("cpu_seconds", 0.0)) + (cpu_seconds() - uc0)
+                    store.state["wall_seconds"] = float(store.state.get("wall_seconds", 0.0)) + (time.time() - u0)
+                    store.save_state()
+                    if verbose:
+                        print("[%s] %s unit %d %s: %s, +%d sextuples%s (total %d)%s, %.1fs" % (
+                            utc_now()[11:19], name, index, info.get("t") or info.get("u") or
+                            info.get("triple"), info.get("status"), res["new_lines"],
+                            " (+%d adopted)" % res["adopted"] if res["adopted"] else "",
+                            len(store.records),
+                            ", %d almost-septuples" % res["pairs"] if res["pairs"] else "",
+                            info["seconds"]), flush=True)
+            except SeptupleCandidate as ex:
+                stop_reason = ("SEPTUPLE CANDIDATE %s" if ex.accepted else "FLAGGED_REJECTED %s") % ex.k7
+            finished = True
+        finally:
+            if not finished:
+                stop_reason = "interrupted (%s)" % (sys.exc_info()[0].__name__,)
+            summary = {"event": "end", "run_id": run_id, "name": name, "generator": gen,
+                       "started_utc": started, "ended_utc": utc_now(),
+                       "wall_seconds": round(time.time() - t_wall, 3),
+                       "cpu_seconds": round(cpu_seconds() - c0, 3), "units": done,
+                       "records_written": written, "records_total": len(store.records),
+                       "next_unit": store.next_unit, "stop_reason": stop_reason,
+                       "budget_seconds": budget_seconds, "max_units": max_units,
+                       "unit_timeout": unit_timeout, "params": params, "provenance": prov}
+            try:
+                _append_lines(store.runs_path, [_dumps(summary)])
+                store.save_state()
+            except Exception:  # pragma: no cover - never mask the original exception
+                if finished:
+                    raise
+        if verbose:
+            print("[%s] %s: stop (%s); %d units, %d new sextuples, %.1f CPU s" % (
+                utc_now(), name, stop_reason, done, written, summary["cpu_seconds"]), flush=True)
+        return summary
+    finally:
+        store.close()
+
+
+def exit_status_of(summary: dict) -> int:
+    """CLI exit status of a run summary (module docstring)."""
+    s = summary["stop_reason"]
+    if s.startswith("SEPTUPLE CANDIDATE"):
+        return EXIT_SEPTUPLE
+    if s.startswith(("FLAGGED_REJECTED", "error")):
+        return EXIT_ERROR
+    return EXIT_OK
+
+
+def repair(out_dir, name: str) -> dict:
+    """Rewrite <name>.jsonl without lines whose key occurred earlier, and <name>.pairs.jsonl
+    without lines whose key7 occurred earlier (first occurrence kept, order kept), holding the
+    run lock.  Such lines can only come from two concurrent invocations of a version without
+    the lock.  This is the only operation that rewrites a seed file: the miner reads seed files
+    from byte offsets it stores, so a miner that has already read this file must be pointed at
+    it again from offset 0 (it deduplicates by key).  Returns the number of lines removed."""
+    out = Path(out_dir)
+    lock = RunLock(out / (name + ".lock")).acquire()
+    try:
+        res = {}
+        for path, field in ((out / (name + ".jsonl"), "key"), (out / (name + ".pairs.jsonl"), "key7")):
+            if not path.exists():
+                continue
+            _repair_jsonl(path)
+            raw = [ln for ln in path.read_bytes().splitlines() if ln.strip()]
+            keep, seen = [], set()
+            for ln in raw:
+                k = json.loads(ln)[field]
+                if k in seen:
+                    continue
+                seen.add(k)
+                keep.append(ln)
+            if len(keep) != len(raw):
+                _atomic_write(path, b"".join(ln + b"\n" for ln in keep))
+            res[path.name] = {"lines": len(raw), "removed": len(raw) - len(keep)}
+        return res
+    finally:
+        lock.release()
 
 
 # ============================================================================
 # report and audit
 # ============================================================================
-def report(out_dir=DEFAULT_OUT) -> dict:
-    """Yields of every run in ``out_dir``: records, distinct keys, CPU, rates, overlaps."""
+def _run_names(out_dir: Path) -> List[str]:
+    names = set()
+    for suffix in (".state.json", ".units.jsonl", ".runs.jsonl"):
+        names.update(p.name[:-len(suffix)] for p in out_dir.glob("*" + suffix))
+    return sorted(names)
+
+
+def gibbs_quintuple_classes(units: Sequence[dict]) -> Dict[str, int]:
+    """Base quintuples T + {d, e} of a gibbs ledger, counted by two flags: "regular_over_T" if
+    d or e is in d_+-(T) (the quintuple contains the regular quadruple T + {d_+-}, so the
+    regular mode builds it too) else "irregular_over_T"; "zero_square" if some product plus 1
+    in it is 0 (then every sextuple containing it is ACCEPT_ZERO_SQUARE) else "strict"."""
+    out: Dict[str, int] = {}
+    for u in units:
+        if "triple" not in u:
+            continue
+        try:
+            ds = RG.triple_ext(*(parse_q(x) for x in u["triple"]))
+        except ValueError:
+            ds = ()
+        for q in u.get("quintuples", ()):
+            P = [parse_q(x) for x in q["quintuple"]]
+            c = "%s_over_T,%s" % ("regular" if (P[3] in ds or P[4] in ds) else "irregular",
+                                  "strict" if is_diophantine(P, strict=True) else "zero_square")
+            out[c] = out.get(c, 0) + 1
+    return dict(sorted(out.items()))
+
+
+def report(out_dir=DEFAULT_OUT, save_candidates: bool = True) -> dict:
+    """Yields of every run in ``out_dir``: records, distinct keys, CPU, rates, overlaps, and the
+    cross-scan of all seed files with known.py.  Every septuple candidate of the cross-scan is
+    verified and saved by save_septuple_candidate (unless save_candidates is False); the
+    result lists them under "septuple_candidates_saved".
+
+    cpu_minutes is the larger of the state's cumulative CPU (every invocation, including
+    redone units) and the ledger's own CPU (the committed units; this survives a lost state)."""
     out_dir = Path(out_dir)
     known = known_sextuple_index()
     runs = {}
     all_keys: Dict[str, set] = {}
-    for st_path in sorted(out_dir.glob("*.state.json")):
-        name = st_path.name[:-len(".state.json")]
-        st = json.loads(st_path.read_text())
+    quint_keys: Dict[str, set] = {}
+    all_pairs = set()
+    for name in _run_names(out_dir):
+        st_path = out_dir / (name + ".state.json")
+        st = json.loads(st_path.read_text()) if st_path.exists() else {}
         recs = _read_jsonl(out_dir / (name + ".jsonl"))
         units = _read_jsonl(out_dir / (name + ".units.jsonl"))
         pairs = _read_jsonl(out_dir / (name + ".pairs.jsonl"))
+        runl = _read_jsonl(out_dir / (name + ".runs.jsonl"))
+        generator = st.get("generator") or next((u.get("generator") for u in units), None) or \
+            next((r.get("generator") for r in runl if r.get("generator")), None)
+        params = st.get("params") or next((r.get("params") for r in reversed(runl) if r.get("params")), None)
         keys = {r["key"] for r in recs}
         all_keys[name] = keys
-        cpu = float(st.get("cpu_seconds", 0.0))
+        claimed = set()
+        for u in units:
+            claimed.update(u.get("new_keys", ()))
+        pk = {p["key7"] for p in pairs}
+        all_pairs |= pk
+        cpu_state = float(st.get("cpu_seconds", 0.0))
+        cpu_ledger = ledger_cpu_seconds(units)
+        cpu = max(cpu_state, cpu_ledger)
         status: Dict[str, int] = {}
         for u in units:
             s = str(u.get("status", "?")).split(" (")[0]
             status[s] = status.get(s, 0) + 1
+        starts = {r["run_id"] for r in runl if r.get("event") == "start"}
+        ends = {r["run_id"] for r in runl if r.get("event") == "end"}
         runs[name] = {
-            "generator": st.get("generator"), "params": st.get("params"),
+            "generator": generator, "params": params, "state_missing": not st_path.exists(),
             "units": len(units), "unit_status": status, "records": len(recs),
-            "distinct_keys": len(keys), "zero_square": sum(1 for r in recs if r.get("zero_square")),
+            "distinct_keys": len(keys), "duplicate_lines": len(recs) - len(keys),
+            "orphan_records": len(keys - claimed),
+            "zero_square": sum(1 for r in recs if r.get("zero_square")),
             "known_overlap": sorted({known[k] for k in keys if k in known}),
             "cpu_minutes": round(cpu / 60.0, 3),
+            "cpu_minutes_state": round(cpu_state / 60.0, 3),
+            "cpu_minutes_ledger": round(cpu_ledger / 60.0, 3),
             "sextuples_per_cpu_minute": round(len(keys) / (cpu / 60.0), 3) if cpu > 0 else None,
-            "almost_septuples": len(pairs),
+            "almost_septuples": len(pk),
+            "pairs_unexpected": sum(1 for p in pairs if not p.get("verification", {}).get("as_expected", True)),
             "verifier_verdicts": sorted({(r["verification"]["A"], r["verification"]["B"]) for r in recs}),
             "max_digits": max((len(x) for r in recs for x in r["elements"]), default=0),
+            "invocations": len(starts) + sum(1 for r in runl if "event" not in r),
+            "invocations_without_end_line": len(starts - ends),
         }
-        if st.get("generator") in ("dkms", "order3"):
+        if generator in ("dkms", "order3"):
             hubs = {",".join(r["provenance"]["params"]["hub"]) for r in recs}
             runs[name]["distinct_hubs"] = len(hubs)
-        if st.get("generator") == "gibbs":
+        if generator == "gibbs":
             runs[name]["base_quintuples"] = sum(len(u.get("quintuples", [])) for u in units)
             runs[name]["certified_quintuples"] = sum(
                 1 for u in units for q in u.get("quintuples", []) if q.get("engine", {}).get("certified"))
             runs[name]["f_irregular"] = sum(1 for r in recs if r["provenance"]["params"].get("f_irregular"))
+            runs[name]["quintuple_classes"] = gibbs_quintuple_classes(units)
+            quint_keys[name] = {key_of([parse_q(x) for x in q["quintuple"]])
+                                for u in units for q in u.get("quintuples", ())}
     names = sorted(all_keys)
     overlap = {"%s & %s" % (a, b): len(all_keys[a] & all_keys[b]) for a, b in combinations(names, 2)}
     union = set().union(*all_keys.values()) if all_keys else set()
-    return {"runs": runs, "pairwise_overlap": overlap, "distinct_total": len(union),
+    cs = cross_scan(out_dir)
+    saved = []
+    if save_candidates:
+        for d in cs["septuple_details"]:
+            acc, path, va, vb = save_septuple_candidate(
+                [parse_q(x) for x in d["elements"]], d["sources"],
+                {"found_by": "generators report (cross_scan of %s)" % out_dir})
+            saved.append({"key": d["key"], "accepted": acc, "verdicts": {"A": va, "B": vb},
+                          "path": str(path)})
+    cs["septuple_candidates_saved"] = saved
+    cs["almost_septuples_not_in_pairs_files"] = sorted(set(cs["almost_septuples"]) - all_pairs)
+    qn = sorted(quint_keys)
+    return {"runs": runs, "pairwise_overlap": overlap,
+            "gibbs_base_quintuple_overlap": {"%s & %s" % (a, b): len(quint_keys[a] & quint_keys[b])
+                                             for a, b in combinations(qn, 2)},
+            "distinct_total": len(union),
             "known_total_overlap": sorted({known[k] for k in union if k in known}),
-            "cross_scan": cross_scan(out_dir)}
+            "cross_scan": cs}
 
 
 def cross_scan(out_dir=DEFAULT_OUT) -> dict:
     """Pairs of sextuples sharing five elements across ALL seed files and known.py.
 
     Returns the almost-septuples (x*y+1 not a square) and the septuple candidates (x*y+1 a
-    square, 0 included) as 7-set keys.  Known-known pairs are left out.  A septuple
-    candidate must then be checked with both verifiers (``run`` does this automatically
-    within one run; this scan only reports)."""
+    square, 0 included) as 7-set keys, and for the latter the 7 elements and the two sources
+    ("septuple_details").  Known-known pairs are left out.  This scan only finds them; report()
+    verifies and saves the septuple candidates."""
     out_dir = Path(out_dir)
     index: Dict[str, List[Tuple[Tuple[Fraction, ...], Fraction, str]]] = {}
-    almost, septs = set(), set()
+    almost, septs = set(), {}
 
     def add(elems, label):
         elems = [Fraction(x) for x in elems]
@@ -1382,7 +1843,11 @@ def cross_scan(out_dir=DEFAULT_OUT) -> dict:
                 if y == x or (label.startswith("known:") and label2.startswith("known:")):
                     continue
                 k7 = key_of(list(Q) + [x, y])
-                (septs if RG.rational_sqrt(x * y + 1) is not None else almost).add(k7)
+                if RG.rational_sqrt(x * y + 1) is not None:
+                    septs.setdefault(k7, {"key": k7, "elements": [fmt(v) for v in list(Q) + [x, y]],
+                                          "sources": [label, label2]})
+                else:
+                    almost.add(k7)
             index.setdefault(qk, []).append((Q, x, label))
     for k, src in known_sextuple_index().items():
         add([parse_q(x) for x in k.split(",")], "known:" + src)
@@ -1394,7 +1859,8 @@ def cross_scan(out_dir=DEFAULT_OUT) -> dict:
             add([parse_q(x) for x in rec["elements"]], "%s:%s" % (path.name, rec["key"]))
             n += 1
     return {"sextuples_scanned": n, "almost_septuples": sorted(almost),
-            "septuple_candidates": sorted(septs)}
+            "septuple_candidates": sorted(septs),
+            "septuple_details": [septs[k] for k in sorted(septs)]}
 
 
 def audit(out_dir=DEFAULT_OUT) -> dict:
@@ -1421,6 +1887,14 @@ def audit(out_dir=DEFAULT_OUT) -> dict:
 # ============================================================================
 # CLI
 # ============================================================================
+class _Parser(argparse.ArgumentParser):
+    """argparse with usage errors at exit status 64, so that 2 means SEPTUPLE CANDIDATE only."""
+
+    def error(self, message):
+        self.print_usage(sys.stderr)
+        self.exit(EXIT_USAGE, "%s: error: %s\n" % (self.prog, message))
+
+
 def _add_gen_args(sp: argparse.ArgumentParser, gen: str) -> None:
     for k, v in GENERATORS[gen].DEFAULTS.items():
         flag = "--" + k.replace("_", "-")
@@ -1431,7 +1905,7 @@ def _add_gen_args(sp: argparse.ArgumentParser, gen: str) -> None:
         elif k == "triples":
             sp.add_argument(flag, dest=k, default=None, help="triples a,b,c;a,b,c;...")
         elif k == "quad_mode":
-            sp.add_argument(flag, dest=k, default=None, choices=("regular", "coset", "both"))
+            sp.add_argument(flag, dest=k, default=None, choices=GibbsGenerator.QUAD_MODES)
         elif isinstance(v, float):
             sp.add_argument(flag, dest=k, type=float, default=None)
         else:
@@ -1439,8 +1913,7 @@ def _add_gen_args(sp: argparse.ArgumentParser, gen: str) -> None:
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
-    ap = argparse.ArgumentParser(prog="python3 -m src.p02.generators",
-                                 description=__doc__.split("\n")[0])
+    ap = _Parser(prog="python3 -m src.p02.generators", description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     pr = sub.add_parser("run", help="run or resume a generator")
     gsub = pr.add_subparsers(dest="gen", required=True)
@@ -1451,13 +1924,19 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         sp.add_argument("--budget-seconds", type=float, default=900.0)
         sp.add_argument("--max-units", type=int, default=None)
         sp.add_argument("--unit-timeout", type=float, default=300.0)
+        sp.add_argument("--on-error", choices=("stop", "record"), default="stop",
+                        help="a unit that raises twice: stop without committing it (default; the "
+                             "next invocation retries it) or record it as status 'error'")
         sp.add_argument("--quiet", action="store_true")
         _add_gen_args(sp, gen)
-    rp = sub.add_parser("report", help="yields of every run in the out dir")
+    rp = sub.add_parser("report", help="yields of every run in the out dir; cross-scan")
     rp.add_argument("--out", default=str(DEFAULT_OUT))
     rp.add_argument("--json", default=None, help="also write the report to this file")
     au = sub.add_parser("audit", help="re-verify every seed file with both verifiers")
     au.add_argument("--out", default=str(DEFAULT_OUT))
+    rr = sub.add_parser("repair", help="drop duplicate-key lines of one run (see repair())")
+    rr.add_argument("--out", default=str(DEFAULT_OUT))
+    rr.add_argument("--name", required=True)
     a = ap.parse_args(argv)
     if a.cmd == "run":
         over = {}
@@ -1472,23 +1951,38 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             over[k] = v
         try:
             s = run(a.gen, out_dir=a.out, name=a.name, params=over, budget_seconds=a.budget_seconds,
-                    max_units=a.max_units, unit_timeout=a.unit_timeout, verbose=not a.quiet)
+                    max_units=a.max_units, unit_timeout=a.unit_timeout, verbose=not a.quiet,
+                    on_error=a.on_error)
+        except RunLocked as ex:
+            print("error: %s" % ex, file=sys.stderr)
+            return EXIT_LOCKED
         except ValueError as ex:
             print("error: %s" % ex, file=sys.stderr)
-            return 2
-        return 2 if s["stop_reason"].startswith("SEPTUPLE") else 0
+            return EXIT_USAGE
+        return exit_status_of(s)
     if a.cmd == "report":
         r = report(a.out)
         text = json.dumps(r, indent=1, default=str)
         print(text)
         if a.json:
             _atomic_write(Path(a.json), text.encode())
-        return 0
+        saved = r["cross_scan"]["septuple_candidates_saved"]
+        if any(c["accepted"] for c in saved):
+            return EXIT_SEPTUPLE
+        return EXIT_ERROR if saved else EXIT_OK
     if a.cmd == "audit":
         r = audit(a.out)
         print(json.dumps(r, indent=1))
-        return 0 if all(v["bad"] == 0 for v in r.values()) else 1
-    return 2
+        return EXIT_OK if all(v["bad"] == 0 for v in r.values()) else EXIT_ERROR
+    if a.cmd == "repair":
+        try:
+            r = repair(a.out, a.name)
+        except RunLocked as ex:
+            print("error: %s" % ex, file=sys.stderr)
+            return EXIT_LOCKED
+        print(json.dumps(r, indent=1))
+        return EXIT_OK
+    return EXIT_USAGE
 
 
 if __name__ == "__main__":

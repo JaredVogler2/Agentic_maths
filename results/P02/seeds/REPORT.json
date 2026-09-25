@@ -14,6 +14,7 @@
     "isogeny_search": true,
     "t_list": null
    },
+   "state_missing": false,
    "units": 460,
    "unit_status": {
     "degenerate t": 2,
@@ -22,6 +23,8 @@
    },
    "records": 201,
    "distinct_keys": 201,
+   "duplicate_lines": 0,
+   "orphan_records": 0,
    "zero_square": 0,
    "known_overlap": [
     "family T(t=3), d=-1878887199945948931385919647196561792/2771184687222262117544135971323743281",
@@ -36,8 +39,11 @@
     "family T(t=5/2), d=53098525309830/124026153710209"
    ],
    "cpu_minutes": 9.853,
+   "cpu_minutes_state": 9.853,
+   "cpu_minutes_ledger": 9.765,
    "sextuples_per_cpu_minute": 20.4,
    "almost_septuples": 0,
+   "pairs_unexpected": 0,
    "verifier_verdicts": [
     [
      "ACCEPT",
@@ -45,6 +51,8 @@
     ]
    ],
    "max_digits": 264,
+   "invocations": 1,
+   "invocations_without_end_line": 0,
    "distinct_hubs": 125
   },
   "dkms_fast": {
@@ -61,6 +69,7 @@
     "isogeny_search": false,
     "t_list": null
    },
+   "state_missing": false,
    "units": 1009,
    "unit_status": {
     "degenerate t": 2,
@@ -69,6 +78,8 @@
    },
    "records": 304,
    "distinct_keys": 304,
+   "duplicate_lines": 0,
+   "orphan_records": 0,
    "zero_square": 0,
    "known_overlap": [
     "family T(t=3), d=-1878887199945948931385919647196561792/2771184687222262117544135971323743281",
@@ -83,8 +94,11 @@
     "family T(t=5/2), d=53098525309830/124026153710209"
    ],
    "cpu_minutes": 2.286,
+   "cpu_minutes_state": 2.286,
+   "cpu_minutes_ledger": 2.149,
    "sextuples_per_cpu_minute": 132.954,
    "almost_septuples": 0,
+   "pairs_unexpected": 0,
    "verifier_verdicts": [
     [
      "ACCEPT",
@@ -92,6 +106,8 @@
     ]
    ],
    "max_digits": 266,
+   "invocations": 1,
+   "invocations_without_end_line": 0,
    "distinct_hubs": 190
   },
   "gibbs": {
@@ -111,22 +127,33 @@
     "max_engine_points": 200000,
     "triples": null
    },
+   "state_missing": false,
    "units": 530,
    "unit_status": {
     "ok": 530
    },
    "records": 0,
    "distinct_keys": 0,
+   "duplicate_lines": 0,
+   "orphan_records": 0,
    "zero_square": 0,
    "known_overlap": [],
    "cpu_minutes": 7.598,
+   "cpu_minutes_state": 7.598,
+   "cpu_minutes_ledger": 7.591,
    "sextuples_per_cpu_minute": 0.0,
    "almost_septuples": 0,
+   "pairs_unexpected": 0,
    "verifier_verdicts": [],
    "max_digits": 0,
+   "invocations": 1,
+   "invocations_without_end_line": 0,
    "base_quintuples": 529,
    "certified_quintuples": 529,
-   "f_irregular": 0
+   "f_irregular": 0,
+   "quintuple_classes": {
+    "regular_over_T,strict": 529
+   }
   },
   "gibbs_coset": {
    "generator": "gibbs",
@@ -145,22 +172,35 @@
     "max_engine_points": 200000,
     "triples": null
    },
+   "state_missing": false,
    "units": 46,
    "unit_status": {
     "ok": 46
    },
    "records": 0,
    "distinct_keys": 0,
+   "duplicate_lines": 0,
+   "orphan_records": 0,
    "zero_square": 0,
    "known_overlap": [],
    "cpu_minutes": 3.4,
+   "cpu_minutes_state": 3.4,
+   "cpu_minutes_ledger": 3.399,
    "sextuples_per_cpu_minute": 0.0,
    "almost_septuples": 0,
+   "pairs_unexpected": 0,
    "verifier_verdicts": [],
    "max_digits": 0,
+   "invocations": 1,
+   "invocations_without_end_line": 0,
    "base_quintuples": 101,
    "certified_quintuples": 101,
-   "f_irregular": 0
+   "f_irregular": 0,
+   "quintuple_classes": {
+    "irregular_over_T,strict": 56,
+    "irregular_over_T,zero_square": 9,
+    "regular_over_T,strict": 36
+   }
   },
   "order3": {
    "generator": "order3",
@@ -180,6 +220,7 @@
     "isogeny_search": true,
     "u_list": null
    },
+   "state_missing": false,
    "units": 5230,
    "unit_status": {
     "degenerate u": 4,
@@ -188,11 +229,16 @@
    },
    "records": 1294,
    "distinct_keys": 1294,
+   "duplicate_lines": 0,
+   "orphan_records": 0,
    "zero_square": 0,
    "known_overlap": [],
    "cpu_minutes": 9.686,
+   "cpu_minutes_state": 9.686,
+   "cpu_minutes_ledger": 9.263,
    "sextuples_per_cpu_minute": 133.593,
    "almost_septuples": 0,
+   "pairs_unexpected": 0,
    "verifier_verdicts": [
     [
      "ACCEPT",
@@ -200,6 +246,8 @@
     ]
    ],
    "max_digits": 257,
+   "invocations": 1,
+   "invocations_without_end_line": 0,
    "distinct_hubs": 647
   }
  },
@@ -214,6 +262,9 @@
   "gibbs & gibbs_coset": 0,
   "gibbs & order3": 0,
   "gibbs_coset & order3": 0
+ },
+ "gibbs_base_quintuple_overlap": {
+  "gibbs & gibbs_coset": 36
  },
  "distinct_total": 1614,
  "known_total_overlap": [
@@ -231,6 +282,9 @@
  "cross_scan": {
   "sextuples_scanned": 1799,
   "almost_septuples": [],
-  "septuple_candidates": []
+  "septuple_candidates": [],
+  "septuple_details": [],
+  "septuple_candidates_saved": [],
+  "almost_septuples_not_in_pairs_files": []
  }
 }

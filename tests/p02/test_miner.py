@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tests for src/p02/corpus.py, src/p02/miner.py and src/p02/clique.py (plain unittest).
 
-    python3 tests/p02/test_miner.py          # full run (~2-3 min on the shared 4-CPU VM)
+    python3 tests/p02/test_miner.py          # full run (~30 s on the shared 4-CPU VM)
     python3 tests/p02/test_miner.py -v
 
 Checks:
@@ -23,7 +23,12 @@ Checks:
   * the clique search: on the 21 known sextuples it finds exactly the known K6s and no
     K7; Bron-Kerbosch agrees with a direct k-clique listing; the modular prefilter is
     sound (agrees with exact tests on all pairs); the incremental pair cache gives the
-    same graph as a one-shot run; a planted K7 is found.
+    same graph as a one-shot run; a planted K7 is found;
+  * regression tests for the adversarial review of the miner (TestReview*, findings
+    F1-F9; each fails on the reviewed code of commit 11c602e): interrupted initialisation,
+    alarms in pure-Python engine code under run(), the clique cache lock and its
+    validation, rejected K6s, git porcelain paths, the 'engine' triple rule, unverified
+    records, seed polls with growing seed files, PARI version and code archive in runs.jsonl.
 """
 import json
 import os
@@ -718,6 +723,537 @@ class TestCLI(unittest.TestCase):
             m.poll_seeds()
             self.assertEqual(m.counters["seeds_rejected"], 2)   # a quadruple typed as sextuple
             m.close()
+
+
+# ================================================================ review fixes (F1-F9)
+class _Crash(BaseException):
+    """Stands for the death of the process (SIGKILL, VM restart): not caught by the code."""
+
+
+def _die(miner):
+    """What the death of the process leaves behind: the committed state, a free lock."""
+    try:
+        miner.state.db.close()
+    except Exception:
+        pass
+    miner._lock_fh.close()
+
+
+def _seed_line(S) -> str:
+    return json.dumps({"type": "sextuple", "elements": [C.fmt(x) for x in S]}) + "\n"
+
+
+def _state_snapshot(root, sid) -> dict:
+    db = sqlite3.connect(str(Path(root) / "miner_state" / sid / "state.sqlite"))
+    snap = {"units": list(db.execute("SELECT key, type, priority, seq, status, level, done_level, depth, "
+                                     "parent, unit_index FROM units ORDER BY key")),
+            "sextuples": list(db.execute("SELECT key, seq, source, depth FROM sextuples ORDER BY key")),
+            "ext5": list(db.execute("SELECT * FROM ext5 ORDER BY qkey, x")),
+            "ext4": list(db.execute("SELECT * FROM ext4 ORDER BY qkey, x"))}
+    meta = dict(db.execute("SELECT k, v FROM meta"))
+    db.close()
+    snap["counters"] = json.loads(meta.get("counters", "{}"))
+    snap["seed_offsets"] = {os.path.basename(k): v for k, v in json.loads(meta.get("seed_offsets", "{}")).items()}
+    drop = {"run_id", "utc", "seconds", "mw_seconds", "enum_seconds"}
+    snap["ledger"] = [json.dumps({k: v for k, v in r.items() if k not in drop}, sort_keys=True)
+                      for _, r in C.read_jsonl(Path(root) / "ledger.jsonl")]
+    snap["corpus_sextuples"] = sorted(r["key"] for _, r in C.read_jsonl(Path(root) / "corpus" / "sextuples.jsonl"))
+    return snap
+
+
+if HAVE_PARI:
+    class SpinEngine:
+        """An engine that is not a MockEngine (so _run_engine arms the alarm): on the listed
+        calls it spins in pure Python (no PARI) for the given seconds, optionally sending
+        itself a real SIGINT first."""
+
+        def __init__(self, spin=None, sigint_on=()):
+            self.spin, self.sigint_on, self.calls = dict(spin or {}), set(sigint_on), 0
+            self.stats = __import__("collections").Counter()
+
+        def params(self):
+            return {"spin": True}
+
+        def load_rank0(self, path):
+            return 0
+
+        def flush_caches(self, curves_path=None):
+            pass
+
+        def extensions(self, base, radius):
+            self.calls += 1
+            if self.calls in self.sigint_on:
+                os.kill(os.getpid(), signal.SIGINT)
+            t = time.time()
+            while time.time() - t < self.spin.get(self.calls, 0.0):
+                pass
+            return M.EngineOutcome({}, {"certified": False, "points": 0, "radius": radius})
+
+    class GrowingSeeds(M.MockEngine):
+        """A mock oracle; on call c it appends appends[c] to the seed file (a generator
+        writing while the search runs); on call crash_at it raises _Crash first."""
+
+        def __init__(self, seedfile, appends=None, crash_at=None):
+            super().__init__({})
+            self.seedfile, self.appends, self.crash_at, self.calls = seedfile, dict(appends or {}), crash_at, 0
+
+        def extensions(self, base, radius):
+            self.calls += 1
+            if self.calls == self.crash_at:
+                raise _Crash()
+            if self.calls in self.appends:
+                with open(self.seedfile, "a") as fh:
+                    fh.write(self.appends[self.calls])
+            return super().extensions(base, radius)
+
+
+@unittest.skipUnless(HAVE_PARI, "cypari2/gmpy2 missing")
+class TestReviewInit(unittest.TestCase):
+    """F1: a search whose initialisation was interrupted can be resumed and restarted."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.base = Path(self.tmp.name)
+        self.seeds = self.base / "seeds.jsonl"
+        ks = sorted(K.known_sextuples(), key=lambda s: C.key_of(s.elements))
+        self.seeds.write_text("".join(_seed_line(s.elements) for s in ks[:4]))
+        self.cfg = {"known_seeds": False, "max_level": 0}
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def _interrupted(self, root):
+        """Start a new search and interrupt it while it reads its second seed line."""
+        orig = M.Miner._ingest_seed_line
+        calls = [0]
+
+        def boom(miner, line, rel, off):
+            calls[0] += 1
+            if calls[0] == 2:
+                raise KeyboardInterrupt()      # Ctrl-C (or any exception) during seeding
+            return orig(miner, line, rel, off)
+
+        from unittest import mock
+        with mock.patch.object(M.Miner, "_ingest_seed_line", boom):
+            with self.assertRaises(KeyboardInterrupt):
+                M.Miner(root, "i", engine=M.MockEngine({}), config=self.cfg, seeds=[str(self.seeds)],
+                        log=quiet, unit_timeout=None)
+        db = root / "miner_state" / "i" / "state.sqlite"
+        self.assertEqual(M.read_meta(db, "init_complete"), False)      # the parameters are committed
+        self.assertEqual(M.read_meta(db, "config")["max_level"], 0)
+        c = sqlite3.connect(str(db))
+        self.assertEqual(c.execute("SELECT count(*) FROM units").fetchone()[0], 0)   # nothing else
+        c.close()
+
+    def _reference(self):
+        ref = self.base / "ref"
+        m = M.Miner(ref, "i", engine=M.MockEngine({}), config=self.cfg, seeds=[str(self.seeds)], log=quiet,
+                    unit_timeout=None)
+        m.close()
+        return _state_snapshot(ref, "i")
+
+    def _compare(self, root, ref):
+        snap = _state_snapshot(root, "i")
+        for k in ("units", "sextuples", "ext5", "ext4", "counters", "seed_offsets", "corpus_sextuples"):
+            self.assertEqual(snap[k], ref[k], k)
+
+    def test_resume_redoes_an_interrupted_initialisation(self):
+        root = self.base / "a"
+        self._interrupted(root)
+        # no seeds given: the redone initialisation reads the seed files of the original command
+        m = M.Miner(root, "i", engine=M.MockEngine({}), resume=True, log=quiet, unit_timeout=None)
+        self.assertEqual(m.config["max_level"], 0)                   # the stored parameters
+        self.assertTrue(m.state.get("init_complete"))
+        m.close()
+        self._compare(root, self._reference())
+
+    def test_fresh_start_redoes_an_interrupted_initialisation(self):
+        root = self.base / "b"
+        self._interrupted(root)
+        m = M.Miner(root, "i", engine=M.MockEngine({}), config=self.cfg, seeds=[str(self.seeds)], log=quiet,
+                    unit_timeout=None)
+        m.close()
+        self._compare(root, self._reference())
+        with self.assertRaises(FileExistsError):                     # now it exists for real
+            M.Miner(root, "i", engine=M.MockEngine({}), config=self.cfg, log=quiet, unit_timeout=None)
+
+    def test_state_without_parameters_from_older_code(self):
+        """A database with the schema but no meta rows (what the old code left after a kill
+        during seeding): --resume initialises it (exit 0), no TypeError."""
+        import contextlib
+        import io
+        root = self.base / "c"
+        st = M.State(root / "miner_state" / "x" / "state.sqlite")
+        st.commit()
+        st.close()
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            rc = M.main(["--root", str(root), "--search-id", "x", "--resume", "--no-known-seeds",
+                         "--max-units", "0", "--max-level", "0"])
+        self.assertEqual(rc, 0)
+        self.assertEqual(M.read_meta(root / "miner_state" / "x" / "state.sqlite", "config")["known_seeds"], False)
+
+    def test_process_killed_during_initialisation(self):
+        """The CLI, killed (os._exit) after seeding but before the init checkpoint, then
+        --resume: the same state as an uninterrupted initialisation."""
+        cmd = [sys.executable, "-m", "src.p02.miner", "--search-id", "i", "--no-known-seeds", "--max-level", "0",
+               "--seeds", str(self.seeds), "--max-units", "0", "--unit-timeout", "0"]
+        ref, root = self.base / "cref", self.base / "ckill"
+        p = subprocess.run(cmd + ["--root", str(ref)], cwd=str(REPO), capture_output=True, text=True, timeout=600)
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        p = subprocess.run(cmd + ["--root", str(root)], cwd=str(REPO), capture_output=True, text=True,
+                           timeout=600, env=dict(os.environ, P02_MINER_CRASH_IN_INIT="1"))
+        self.assertEqual(p.returncode, 97, p.stdout + p.stderr)
+        p = subprocess.run(cmd + ["--root", str(root), "--resume"], cwd=str(REPO), capture_output=True, text=True,
+                           timeout=600)
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertIn("did not finish", p.stdout)
+        a, b = _state_snapshot(ref, "i"), _state_snapshot(root, "i")
+        for k in ("units", "sextuples", "ext5", "ext4", "counters", "seed_offsets", "corpus_sextuples"):
+            self.assertEqual(a[k], b[k], k)
+
+
+@unittest.skipUnless(HAVE_PARI, "cypari2/gmpy2 missing")
+class TestReviewSignals(unittest.TestCase):
+    """F2: under run(), an alarm (unit timeout, budget) that fires in pure-Python engine code
+    interrupts the unit; it is not taken for Ctrl-C.  A real SIGINT still stops the search
+    gracefully after the current unit."""
+
+    def setUp(self):
+        import cypari2  # noqa: F401  (initialises cysignals, as the real Engine does)
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def _miner(self, engine_, timeout):
+        m = M.Miner(self.root, "s", engine=engine_, config={"known_seeds": False, "max_level": 0}, log=quiet,
+                    unit_timeout=timeout)
+        for q in (DKP.elements, K.FERMAT_QUADRUPLE.elements, K.DIOPHANTUS_QUADRUPLE.elements):
+            m._enqueue(M.Q4, q, None, 0)
+        return m
+
+    def _ledger(self):
+        return [r for _, r in C.read_jsonl(self.root / "ledger.jsonl")]
+
+    def test_unit_timeout_in_python_code(self):
+        m = self._miner(SpinEngine(spin={1: 4.0}), 0.5)
+        t = time.time()
+        self.assertEqual(m.run(), 0)
+        self.assertEqual(m.last_stop_reason, "queue_empty")            # not "signal 2"
+        self.assertLess(time.time() - t, 3.5)
+        led = self._ledger()
+        self.assertEqual(len(led), 3)
+        self.assertTrue(led[0]["outcome"].startswith("timeout"), led[0]["outcome"])
+        self.assertLess(led[0]["seconds"], 3.0)
+        self.assertEqual([r["outcome"] for r in led[1:]], ["ok", "ok"])
+        m.close()
+
+    def test_budget_in_python_code(self):
+        m = self._miner(SpinEngine(spin={1: 4.0}), 900.0)
+        t = time.time()
+        m.run(budget_seconds=0.5)
+        self.assertLess(time.time() - t, 3.5)
+        self.assertEqual(m.last_stop_reason, "budget (a unit was interrupted and left queued)")
+        self.assertEqual(m.counters["units_done"], 0)
+        self.assertEqual(self._ledger(), [])
+        m.close()
+
+    def test_real_sigint_stops_after_the_unit(self):
+        before = signal.getsignal(signal.SIGINT)
+        m = self._miner(SpinEngine(spin={1: 0.3}, sigint_on={1}), 900.0)
+        m.run()
+        self.assertEqual(m.last_stop_reason, "signal %d" % signal.SIGINT)
+        self.assertEqual([r["outcome"] for r in self._ledger()], ["ok"])
+        self.assertIs(signal.getsignal(signal.SIGINT), before)       # the handler is restored
+        m.close()
+
+
+@unittest.skipUnless(HAVE_PARI, "cypari2/gmpy2 missing")
+class TestReviewClique(unittest.TestCase):
+    """F3: one clique run at a time; a cache that is not consistent is rebuilt.
+    F4: only verified K6s are reported as new sextuples."""
+
+    @classmethod
+    def setUpClass(cls):
+        ks = K.known_sextuples()
+        cls.vals = [x for s in ks for x in s.elements]
+        cls.fresh = Q.search(cls.vals)
+        cls.fresh_edges = cls._edges(cls.fresh)
+
+    @staticmethod
+    def _edges(rep):
+        """The edges by value (independent of the vertex order)."""
+        g = rep["graph"]
+        return {(frozenset((g.U[i], g.U[j])), s, z) for i, j, s, z in g.edges}
+
+    def test_one_run_at_a_time(self):
+        import contextlib
+        import io
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "x.txt"
+            f.write_text("1 3 8 120\n")
+            g1 = Q.PairGraph(Path(d) / "clique")
+            with self.assertRaises(Q.CliqueBusy):
+                Q.PairGraph(Path(d) / "clique")
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(Q.main(["--root", d, "--no-corpus", "--extra", str(f)]), 3)
+            g1.release()
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(Q.main(["--root", d, "--no-corpus", "--extra", str(f)]), 0)
+
+    def _check_rebuilt(self, d):
+        r = Q.search(self.vals, cache_dir=d)
+        self.assertEqual(r["pair_stats"].get("cache_rebuilt"), 1, r["cache_notes"])
+        self.assertEqual(set(r["K6"]), set(self.fresh["K6"]))
+        self.assertEqual(self._edges(r), self.fresh_edges)
+        r2 = Q.search(self.vals, cache_dir=d)                          # consistent again: fully cached
+        self.assertNotIn("cache_rebuilt", r2["pair_stats"])
+        self.assertEqual(r2["pair_stats"]["cached_vertices"], r2["vertices_abs"])
+        self.assertEqual(set(r2["K6"]), set(self.fresh["K6"]))
+        self.assertEqual(self._edges(r2), self.fresh_edges)
+
+    def test_legacy_interleaved_cache_is_rebuilt(self):
+        """What two concurrent runs of the old code left: vertices from two orders, index
+        edges from each, no format stamp (the review's reproduction)."""
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            A, B = self.vals[:60], self.vals[60:]
+            ua, ub = sorted({abs(x) for x in A}), sorted({abs(x) for x in B} - {abs(x) for x in A})
+            gA, gB = Q.PairGraph(), Q.PairGraph()
+            gA.add(A)
+            gA.update()
+            gB.add(B)
+            gB.update()
+            (d / "vertices.txt").write_text("".join(C.fmt(u) + "\n" for u in ua + ub))
+            (d / "edges.jsonl").write_text("".join(json.dumps(list(e)) + "\n" for e in sorted(gA.edges | gB.edges)))
+            (d / "state.json").write_text(json.dumps({"tested": len(ub), "vertices": len(ua) + len(ub)}))
+            self._check_rebuilt(d)
+
+    def test_inconsistent_caches_are_rebuilt(self):
+        def false_edge(d):
+            with open(d / "edges.jsonl", "a") as fh:
+                u = (d / "vertices.txt").read_text().split()
+                fh.write(json.dumps([u[0], u[1], -1, 0]) + "\n")   # checked: not an edge below
+        def missing_edge(d):
+            lines = (d / "edges.jsonl").read_text().splitlines(True)
+            (d / "edges.jsonl").write_text("".join(lines[1:]))
+        def reordered(d):
+            v = (d / "vertices.txt").read_text().splitlines(True)
+            (d / "vertices.txt").write_text("".join([v[1], v[0]] + v[2:]))
+        def duplicated(d):
+            with open(d / "vertices.txt", "a") as fh:
+                fh.write((d / "vertices.txt").read_text().splitlines(True)[0])
+        def truncated(d):
+            v = (d / "vertices.txt").read_text().splitlines(True)
+            (d / "vertices.txt").write_text("".join(v[:-3]))
+        for corrupt in (false_edge, missing_edge, reordered, duplicated, truncated):
+            with tempfile.TemporaryDirectory() as d:
+                d = Path(d)
+                Q.search(self.vals[:60], cache_dir=d)
+                if corrupt is false_edge:
+                    u = (d / "vertices.txt").read_text().split()
+                    self.assertFalse(C.pair_ok(C.to_fraction(u[0]), -C.to_fraction(u[1])))
+                corrupt(d)
+                with self.subTest(corruption=corrupt.__name__):
+                    self._check_rebuilt(d)
+
+    def test_rejected_k6_is_not_reported_as_new(self):
+        """F4: a K6 of a wrong graph (here injected) that the verifiers reject is reported in
+        K6_rejected, not in K6_new or new_sextuples.jsonl, and the exit status is 1."""
+        from unittest import mock
+        bogus = F(1, 3, 8, 120, 2, 5)
+        orig = Q.search
+
+        def bad_search(values, cache_dir=None, log=None):
+            rep = orig(values, cache_dir=cache_dir, log=log)
+            rep["K6"][C.key_of(bogus)] = list(C.canonical(bogus))
+            return rep
+
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            S = SEED1.elements + (SEED1.extensions[0],)
+            f = root / "extra.txt"
+            f.write_text(" ".join(C.fmt(x) for x in S) + "\n")
+            with mock.patch.object(Q, "search", bad_search):
+                rep, rc = Q.run(root, [str(f)], use_corpus=True, log=quiet)
+                self.assertEqual(rc, 1)
+                self.assertEqual(rep["K6_new"], [C.key_of(S)])
+                self.assertEqual(rep["K6_rejected"], [C.key_of(bogus)])
+                seeds = [r for _, r in C.read_jsonl(root / "clique" / "new_sextuples.jsonl")]
+                self.assertEqual([C.key_of(r["elements"]) for r in seeds], [C.key_of(S)])
+                self.assertEqual(len(list(C.read_jsonl(root / "corpus" / "anomalies.jsonl"))), 1)
+                rep2, rc2 = Q.run(root, [str(f)], use_corpus=False, store=False, log=quiet)
+                self.assertEqual(rc2, 1)
+                self.assertEqual(rep2["K6_rejected"], [C.key_of(bogus)])
+                self.assertEqual(rep2["K6_new"], [C.key_of(S)])
+
+
+class TestReviewProvenance(unittest.TestCase):
+    """F5: modified code files are listed with their full paths.  F7: unverified records
+    never enter the verified stores.  F9: runs.jsonl carries the PARI version and an
+    archive of the modified code."""
+
+    def test_porcelain_parsing(self):
+        out = " M src/p02/corpus.py\0 M src/p02/clique.py\0?? src/p02/new.py\0R  src/p02/b.py\0src/p02/a.py\0"
+        self.assertEqual(C.porcelain_z_paths(out),
+                         ["src/p02/b.py", "src/p02/clique.py", "src/p02/corpus.py", "src/p02/new.py"])
+        self.assertEqual(C.porcelain_z_paths(""), [])
+        mod = C.base_provenance()["code_files_modified_since_commit"]
+        self.assertIsNotNone(mod)
+        for f in mod:
+            self.assertIn(f, C.CODE_FILES)          # e.g. never 'rc/p02/corpus.py'
+
+    def test_code_archive(self):
+        with tempfile.TemporaryDirectory() as d:
+            arch = C.archive_code(d, ["src/p02/corpus.py"])
+            path = Path(d) / arch["src/p02/corpus.py"]
+            self.assertEqual(path.read_bytes(), (REPO / "src/p02/corpus.py").read_bytes())
+            self.assertEqual(path.parts[-4], C.base_provenance()["code_sha256"]["src/p02/corpus.py"])
+            C.Corpus(d, run_info={"tool": "test"})
+            run = [r for _, r in C.read_jsonl(Path(d) / "runs.jsonl")][-1]
+            self.assertEqual(sorted(run["code_archive"]), sorted(run["code_files_modified_since_commit"]))
+            for f, rel in run["code_archive"].items():
+                self.assertEqual((Path(d) / rel).read_bytes(), (REPO / f).read_bytes())
+                self.assertIn(run["code_sha256"][f], rel)
+
+    def test_unverified_records_stay_out_of_the_verified_stores(self):
+        S = list(SEED1.elements) + [SEED1.extensions[0]]
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            c1 = C.Corpus(root, verify_c=False, register_run=False)
+            c1.add_sextuple(S)
+            self.assertEqual(c1.flush()["written"], 1)
+            self.assertEqual(store_records(root, "sextuple"), [])                   # not in corpus/
+            self.assertEqual(len(list(C.read_jsonl(root / "corpus_unverified" / "sextuples.jsonl"))), 1)
+            c2 = C.Corpus(root, register_run=False)                                    # production
+            self.assertTrue(c2.add_sextuple(S).new)
+            self.assertEqual(c2.flush()["written"], 1)
+            rec = store_records(root, "sextuple")
+            self.assertEqual(len(rec), 1)
+            self.assertTrue(rec[0]["verification"]["ok"])
+            self.assertEqual(rec[0]["verification"]["B_summary"]["verdict"], "ACCEPT")
+            summ = C.Corpus(root, register_run=False).summary()
+            self.assertEqual(summ["sextuple"]["unverified"], 0)
+            self.assertEqual(summ["other_stores"]["records"]["sextuple"], 1)
+
+    def test_unverified_line_in_a_verified_store_is_not_taken_as_present(self):
+        S = list(SEED1.elements) + [SEED1.extensions[0]]
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "corpus").mkdir()
+            legacy = {"type": "sextuple", "key": C.key_of(S), "elements": [C.fmt(x) for x in C.canonical(S)],
+                      "verification": {"A": {}, "B": "NOT RUN", "ok": False}}
+            (root / "corpus" / "sextuples.jsonl").write_text(json.dumps(legacy) + "\n")
+            c = C.Corpus(root, register_run=False)
+            self.assertTrue(c.add_sextuple(S).new)
+            c.flush()
+            recs = store_records(root, "sextuple")
+            self.assertEqual([r["verification"]["ok"] for r in recs], [False, True])
+            self.assertEqual(C.Corpus(root, register_run=False).summary()["sextuple"]["unverified"], 1)
+            self.assertEqual(C.audit(root)["records_without_ok_verification"], 1)
+
+    @unittest.skipUnless(HAVE_PARI, "cypari2/gmpy2 missing")
+    def test_runs_line_has_pari_version(self):
+        with tempfile.TemporaryDirectory() as d:
+            m = new_miner(d)
+            m.close()
+            run = [r for _, r in C.read_jsonl(Path(d) / "runs.jsonl")][-1]
+            self.assertEqual(run["pari"], engine().pari_version)      # PARI's version(), e.g. [2, 15, 4]
+            self.assertTrue(run["pari"])
+
+
+@unittest.skipUnless(HAVE_PARI, "cypari2/gmpy2 missing")
+class TestReviewEngineRule(unittest.TestCase):
+    """F6: triple_rule 'engine' reproduces extend.choose_triple_mw also when the top-ranked
+    triple certifies only with the other elements as extra points (review's example, under
+    --max-effort 0 --no-isogeny)."""
+
+    def test_engine_rule_with_extra_points(self):
+        from src.p02 import extend as X
+        from src.p02 import mw as MW
+        xs = list(C.parse_key("-89/88,-4840920/5217091,-627/712,840/979"))
+        idx, mw, rep = X.choose_triple_mw(xs, max_effort=0, isogeny_search=False)
+        self.assertTrue(rep["certified"])
+        # the case discriminates: the chosen triple certifies only with the extra points
+        bare = MW.TripleMW(*(xs[i] for i in idx), max_effort=0, isogeny_search=False)
+        self.assertFalse(bare.rank_certified)
+        e = M.Engine(triple_rule="engine", max_effort=0, isogeny_search=False)
+        o = e.extensions(xs, 1.0)
+        self.assertEqual(tuple(o.info["triple_indices"]), tuple(idx))
+        self.assertTrue(o.info["rank_certified"])
+
+
+@unittest.skipUnless(HAVE_PARI, "cypari2/gmpy2 missing")
+class TestReviewSeedPolls(unittest.TestCase):
+    """F8: seed files are polled at deterministic, committed points, so a search resumed
+    after a crash replays the committed poll exactly and equals the uninterrupted run,
+    even though the seed file kept growing (also while the search was down)."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.base = Path(self.tmp.name)
+        ks = sorted(K.known_sextuples(), key=lambda s: C.key_of(s.elements))
+        self.S = [ks[i].elements for i in (0, 5, 10, 15)]
+        self.kw = dict(log=quiet, unit_timeout=None)
+        self.cfg = {"known_seeds": False, "max_level": 0, "seed_poll_units": 3}
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def _start(self, root, eng):
+        f = root / "seeds.jsonl"
+        root.mkdir()
+        f.write_text(_seed_line(self.S[0]))
+        return f, M.Miner(root, "g", engine=eng(f), config=self.cfg, seeds=[str(f)], **self.kw)
+
+    def test_crash_and_resume_with_growing_seed_file(self):
+        S = self.S
+        # reference: S1 at 2 (read by the poll at 3), S2 at 5 and S3 at 6 (read by the poll at 6)
+        ref = self.base / "ref"
+        _, m = self._start(ref, lambda f: GrowingSeeds(f, {2: _seed_line(S[1]), 5: _seed_line(S[2]),
+                                                           6: _seed_line(S[3])}))
+        m.run(max_total_units=12, install_signals=False)
+        m.close()
+        # crash during unit 5 (after the poll at 3 was committed, S2 already in the file);
+        # S3 is written while the search is down
+        root = self.base / "crash"
+        f, m = self._start(root, lambda f: GrowingSeeds(f, {2: _seed_line(S[1]), 5: _seed_line(S[2])},
+                                                        crash_at=6))
+        with self.assertRaises(_Crash):
+            m.run(max_total_units=12, install_signals=False)
+        _die(m)
+        with open(f, "a") as fh:
+            fh.write(_seed_line(S[3]))
+        m = M.Miner(root, "g", engine=GrowingSeeds(f), resume=True, seeds=[str(f)], **self.kw)
+        m.run(max_total_units=12, install_signals=False)
+        m.close()
+        a, b = _state_snapshot(ref, "g"), _state_snapshot(root, "g")
+        for k in a:
+            self.assertEqual(b[k], a[k], k)
+        self.assertEqual(a["counters"]["seed_polls"], 4)               # init, 3, 6, 9
+        led = [json.loads(x) for x in a["ledger"]]
+        self.assertEqual(len(led), 12)
+        self.assertEqual([r["seed_polls"] for r in led], [1] * 3 + [2] * 3 + [3] * 3 + [4] * 3)
+
+    def test_stop_and_resume_with_growing_seed_file(self):
+        """The review's reproduction: a generator appends while the search runs; a stop after
+        5 units and a resume give the same units as an uninterrupted run."""
+        S = self.S
+        ref = self.base / "ref2"
+        _, m = self._start(ref, lambda f: GrowingSeeds(f, {3: _seed_line(S[1])}))
+        m.run(max_total_units=12, install_signals=False)
+        m.close()
+        root = self.base / "stop2"
+        f, m = self._start(root, lambda f: GrowingSeeds(f, {3: _seed_line(S[1])}))
+        m.run(max_total_units=5, install_signals=False)
+        m.close()
+        m = M.Miner(root, "g", engine=GrowingSeeds(f), resume=True, seeds=[str(f)], **self.kw)
+        m.run(max_total_units=12, install_signals=False)
+        m.close()
+        a, b = _state_snapshot(ref, "g"), _state_snapshot(root, "g")
+        self.assertEqual(b["ledger"], a["ledger"])
+        self.assertEqual(b["units"], a["units"])
 
 
 if __name__ == "__main__":

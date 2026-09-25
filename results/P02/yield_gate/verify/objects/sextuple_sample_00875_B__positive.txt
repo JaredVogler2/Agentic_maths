@@ -1,0 +1,31 @@
+P02_VERIFIER B C+GMP cross-multiplication
+options size=6 strict=0 positive=1
+m=6
+a1 = -2432/297
+a2 = -131560275/42328036
+a3 = -567/209
+a4 = -91775673/42864076
+a5 = -715/2052
+a6 = 4335040/35761473
+pair 1 2: a1*a2+1 = 2519136481/95238081 = (50191/9759)^2
+pair 1 3: a1*a3+1 = 2809/121 = (53/11)^2
+pair 1 4: a1*a4+1 = 10452289/564001 = (3233/751)^2
+pair 1 5: a1*a5+1 = 2809/729 = (53/27)^2
+pair 1 6: a1*a6+1 = 78340201/10621157481 = (8851/103059)^2
+pair 2 3: a2*a3+1 = 399240361/42328036 = (19981/6506)^2
+pair 2 4: a2*a4+1 = 730967627906569/95492218528144 = (27036413/9772012)^2
+pair 2 5: a2*a5+1 = 3174082921/1523809296 = (56339/39036)^2
+pair 2 6: a2*a6+1 = 7146923197129/11467522095129 = (2673373/3386373)^2
+pair 3 4: a3*a4+1 = 5545036225/814417444 = (74465/28538)^2
+pair 3 5: a3*a5+1 = 2809/1444 = (53/38)^2
+pair 3 6: a3*a6+1 = 9778129/14569489 = (3127/3817)^2
+pair 4 5: a4*a5+1 = 5688025561/3257669776 = (75419/57076)^2
+pair 4 6: a4*a6+1 = 50284923049/67910796409 = (224243/260597)^2
+pair 5 6: a5*a6+1 = 84070561/87778161 = (9169/9369)^2
+NEGATIVE_ELEMENT a1
+NEGATIVE_ELEMENT a2
+NEGATIVE_ELEMENT a3
+NEGATIVE_ELEMENT a4
+NEGATIVE_ELEMENT a5
+VERDICT REJECT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"REJECT","exit":1,"m":6,"size_required":6,"strict":false,"positive":true,"pairs":15,"square_pairs":15,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":["NEGATIVE_ELEMENT"],"zero_elements":[],"negative_elements":[1,2,3,4,5],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}

@@ -1,27 +1,28 @@
 {
  "search_id": "main",
- "utc": "2026-09-25T08:35:18+00:00",
- "reason": "stop: max_units",
- "run_id": "miner-20260925T083511Z-6181-2142c0",
+ "utc": "2026-09-25T13:44:53+00:00",
+ "reason": "stop: budget (a unit was interrupted and left queued)",
+ "run_id": "miner-20260925T130303Z-824-0e531c",
  "config": {
-  "check_triple": "sample",
-  "do_q4": true,
-  "do_q5": true,
-  "expand_q4": true,
-  "graph_min_x": 3,
-  "growth": 2.0,
-  "isogeny_search": true,
-  "join4": true,
-  "known_seeds": true,
-  "max_effort": 3,
-  "max_level": 3,
-  "max_points": 2000000,
-  "q4_bias": 0.0,
-  "r4": 120.0,
   "r5": 150.0,
-  "rand_seed": 1,
+  "r4": 120.0,
+  "q4_bias": 0.0,
+  "do_q5": true,
+  "do_q4": true,
+  "join4": true,
   "saturation_bound": 1000,
-  "triple_rule": "effort0-first"
+  "rand_seed": 1,
+  "max_effort": 3,
+  "isogeny_search": true,
+  "check_triple": "sample",
+  "max_points": 2000000,
+  "known_seeds": true,
+  "graph_min_x": 3,
+  "triple_rule": "effort0-first",
+  "growth": 2.0,
+  "max_level": 3,
+  "expand_q4": true,
+  "seed_poll_units": 200
  },
  "engine": {
   "saturation_bound": 1000,
@@ -34,63 +35,119 @@
  },
  "counters": {
   "almost_new": 5,
-  "certified_Q4": 1551,
-  "certified_Q5": 669,
+  "certified_Q4": 5185,
+  "certified_Q5": 2304,
   "corpus_anomalies": 0,
-  "enqueued_Q4": 22491,
-  "enqueued_Q5": 10511,
-  "outcome_ok": 2220,
-  "points": 286136,
-  "quadruple_graphs": 1174,
-  "queued": 33002,
-  "seeds_read": 1489,
+  "enqueued_Q4": 32976,
+  "enqueued_Q5": 18197,
+  "outcome_ok": 7491,
+  "points": 678902,
+  "quadruple_graphs": 3981,
+  "queued": 51173,
+  "seed_polls": 27,
+  "seeds_ignored": 12,
+  "seeds_read": 2373,
   "sextuples_from_known.py": 21,
   "sextuples_from_miner:Q4": 1,
-  "sextuples_from_seedfile": 1479,
-  "sextuples_new": 1501,
-  "sextuples_novel": 1480,
-  "units_Q4": 1551,
-  "units_Q4_L0": 1551,
-  "units_Q5": 669,
-  "units_Q5_L0": 669,
-  "units_done": 2220
+  "sextuples_from_seedfile": 2178,
+  "sextuples_new": 2200,
+  "sextuples_novel": 2179,
+  "units_Q4": 5187,
+  "units_Q4_L0": 5187,
+  "units_Q5": 2304,
+  "units_Q5_L0": 2304,
+  "units_done": 7491
  },
  "x_histogram": {
   "Q5": {
-   "0": 108,
-   "1": 556,
+   "0": 345,
+   "1": 1954,
    "2": 5
   },
   "Q4": {
    "1": 1,
-   "2": 376,
-   "3": 837,
-   "4": 317,
-   "5": 17,
+   "2": 1205,
+   "3": 2959,
+   "4": 1001,
+   "5": 18,
    "6": 3
   }
  },
- "queue": 33002,
+ "queue": 51173,
  "timing_this_process": {
-  "unit_seconds_Q5": 3.0051894187927246,
-  "units_run_Q5": 5,
-  "unit_seconds_Q4": 3.8579154014587402,
-  "units_run_Q4": 15,
-  "checkpoints": 1,
-  "checkpoint_seconds": 0.03192448616027832
+  "unit_seconds_Q4": 1589.6484563350677,
+  "units_run_Q4": 2656,
+  "unit_seconds_Q5": 907.3872871398926,
+  "units_run_Q5": 1215,
+  "checkpoints": 41,
+  "checkpoint_seconds": 1.5331039428710938
  },
  "engine_cache": {
-  "rank0_loaded": 2992,
-  "rank0_hit": 96,
-  "rank0_miss": 14,
-  "rank0_seconds_ms": 2158,
-  "mw_miss": 14,
-  "mw_seconds_ms": 4581,
-  "points": 3047,
-  "mw_hit": 6
+  "rank0_loaded": 4750,
+  "rank0_hit": 18033,
+  "mw_miss": 2091,
+  "mw_seconds_ms": 1650198,
+  "points": 258243,
+  "mw_hit": 1809,
+  "rank0_miss": 4745,
+  "rank0_seconds_ms": 826552
  },
  "stop_reason": null,
  "accepted_candidates": [],
+ "seed_polls": {
+  "count": 27,
+  "last_at_units": 7420,
+  "last_ranges": [
+   [
+    "results/P02/seeds/dkms.jsonl",
+    313553
+   ],
+   [
+    "results/P02/seeds/dkms.runs.jsonl",
+    1460
+   ],
+   [
+    "results/P02/seeds/dkms_fast.jsonl",
+    835222
+   ],
+   [
+    "results/P02/seeds/dkms_fast.runs.jsonl",
+    4830
+   ],
+   [
+    "results/P02/seeds/gibbs.jsonl",
+    0
+   ],
+   [
+    "results/P02/seeds/gibbs.runs.jsonl",
+    1541
+   ],
+   [
+    "results/P02/seeds/gibbs_coset.jsonl",
+    0
+   ],
+   [
+    "results/P02/seeds/gibbs_coset.runs.jsonl",
+    1588
+   ],
+   [
+    "results/P02/seeds/gibbs_irr.jsonl",
+    0
+   ],
+   [
+    "results/P02/seeds/gibbs_irr.runs.jsonl",
+    5194
+   ],
+   [
+    "results/P02/seeds/order3.jsonl",
+    2337432
+   ],
+   [
+    "results/P02/seeds/order3.runs.jsonl",
+    4855
+   ]
+  ]
+ },
  "state_db": "/home/user/Agentic_maths/results/P02/miner_state/main/state.sqlite",
  "ledger": "/home/user/Agentic_maths/results/P02/ledger.jsonl"
 }

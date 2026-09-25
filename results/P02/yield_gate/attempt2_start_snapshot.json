@@ -1,0 +1,154 @@
+{
+ "utc": "2026-09-25T13:02:54Z",
+ "note": "state at the start of gate attempt 2 (after the VM restart that killed attempt 1 at about 10:43:40 UTC)",
+ "git_head": "1ed22238a94d41de46069db2bff35e4d9486e989",
+ "files": {
+  "results/P02/ledger.jsonl": {
+   "bytes": 3878530,
+   "lines": 3620
+  },
+  "results/P02/runs.jsonl": {
+   "bytes": 8975,
+   "lines": 8
+  },
+  "results/P02/corpus/sextuples.jsonl": {
+   "bytes": 5476981,
+   "lines": 2200
+  },
+  "results/P02/corpus/almost_septuples.jsonl": {
+   "bytes": 8729,
+   "lines": 5
+  },
+  "results/P02/corpus/quadruple_graphs.jsonl": {
+   "bytes": 3293724,
+   "lines": 1930
+  },
+  "results/P02/clique/edges.jsonl": {
+   "bytes": 2504728,
+   "lines": 31659
+  },
+  "results/P02/clique/reports.jsonl": {
+   "bytes": 3189,
+   "lines": 4
+  },
+  "results/P02/miner_state/curves.jsonl": {
+   "bytes": 1058095,
+   "lines": 1923
+  },
+  "results/P02/miner_state/rank0_cache.jsonl": {
+   "bytes": 521807,
+   "lines": 4750
+  },
+  "results/P02/seeds/dkms.jsonl": {
+   "bytes": 313553,
+   "lines": 201
+  },
+  "results/P02/seeds/dkms.runs.jsonl": {
+   "bytes": 1460,
+   "lines": 1
+  },
+  "results/P02/seeds/dkms.units.jsonl": {
+   "bytes": 254807,
+   "lines": 460
+  },
+  "results/P02/seeds/dkms_fast.jsonl": {
+   "bytes": 835222,
+   "lines": 526
+  },
+  "results/P02/seeds/dkms_fast.runs.jsonl": {
+   "bytes": 4830,
+   "lines": 3
+  },
+  "results/P02/seeds/dkms_fast.units.jsonl": {
+   "bytes": 1708589,
+   "lines": 3139
+  },
+  "results/P02/seeds/gibbs.jsonl": {
+   "bytes": 0,
+   "lines": 0
+  },
+  "results/P02/seeds/gibbs.runs.jsonl": {
+   "bytes": 1541,
+   "lines": 1
+  },
+  "results/P02/seeds/gibbs.units.jsonl": {
+   "bytes": 366284,
+   "lines": 530
+  },
+  "results/P02/seeds/gibbs_coset.jsonl": {
+   "bytes": 0,
+   "lines": 0
+  },
+  "results/P02/seeds/gibbs_coset.runs.jsonl": {
+   "bytes": 1588,
+   "lines": 1
+  },
+  "results/P02/seeds/gibbs_coset.units.jsonl": {
+   "bytes": 64835,
+   "lines": 46
+  },
+  "results/P02/seeds/gibbs_irr.jsonl": {
+   "bytes": 0,
+   "lines": 0
+  },
+  "results/P02/seeds/gibbs_irr.runs.jsonl": {
+   "bytes": 1791,
+   "lines": 1
+  },
+  "results/P02/seeds/gibbs_irr.units.jsonl": {
+   "bytes": 40716,
+   "lines": 37
+  },
+  "results/P02/seeds/order3.jsonl": {
+   "bytes": 2337432,
+   "lines": 1646
+  },
+  "results/P02/seeds/order3.runs.jsonl": {
+   "bytes": 4855,
+   "lines": 3
+  },
+  "results/P02/seeds/order3.units.jsonl": {
+   "bytes": 4085932,
+   "lines": 7811
+  }
+ },
+ "miner_main_status_utc": "2026-09-25T10:43:17+00:00",
+ "miner_main_counters": {
+  "almost_new": 5,
+  "certified_Q4": 2531,
+  "certified_Q5": 1089,
+  "corpus_anomalies": 0,
+  "enqueued_Q4": 32976,
+  "enqueued_Q5": 15629,
+  "outcome_ok": 3620,
+  "points": 420659,
+  "quadruple_graphs": 1930,
+  "queued": 48605,
+  "seed_polls": 7,
+  "seeds_ignored": 10,
+  "seeds_read": 2373,
+  "sextuples_from_known.py": 21,
+  "sextuples_from_miner:Q4": 1,
+  "sextuples_from_seedfile": 2178,
+  "sextuples_new": 2200,
+  "sextuples_novel": 2179,
+  "units_Q4": 2531,
+  "units_Q4_L0": 2531,
+  "units_Q5": 1089,
+  "units_Q5_L0": 1089,
+  "units_done": 3620
+ },
+ "miner_main_queue": 48605,
+ "code_sha256": {
+  "src/p02/miner.py": "f0d9f6d2bbda5f743332b300d3f9a1bf60213bb5faaab19de82796c142e3fae9",
+  "src/p02/corpus.py": "dd81ba573c9074836fca755bddbfb6ecd06429e2d99cf12c6f20a828bb35268b",
+  "src/p02/clique.py": "9ef3695d709336e547f37216e23da1754aae11f5e469a58f02fd5bf1897f5a16",
+  "src/p02/generators.py": "694e1677e730aec5d3357913ad5ff1382def02b966e9484f467a1e1862861d61",
+  "src/p02/extend.py": "c395c228d2813ed2dddb6a9bd47f9102a5c6af491c37e227cd1c8975a324825d",
+  "src/p02/mw.py": "e081738a4b32ca9f68f943bc2c697d62c03ed88ab2972a6451be4f2f9c36db14",
+  "src/p02/known.py": "e90538bbfea27a143dd475995d4f1ac8b010eda20a1541953539fa83cf364ee6",
+  "src/p02/regular.py": "b8ecb55f73b4c66cd60c88bedddcb6b5af1a495860935fb09e3939163267dfe1",
+  "verifiers/p02_verify.py": "4d0c6c5efd1e3fc81b88bf545036d78fa4b1b4eae2138558bc83d151c5d8ccf0",
+  "verifiers/p02_verify.c": "ce279b794fa602e611bf643e948ad23861661150b6087a27aee7b2d1c2030352"
+ }
+}

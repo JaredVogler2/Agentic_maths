@@ -1,0 +1,4410 @@
+{
+ "gate_start_utc": "2026-09-25T10:30:20Z",
+ "driver_starts": [
+  "2026-09-25T10:30:20Z",
+  "2026-09-25T13:02:59Z (gate_driver2)"
+ ],
+ "finished_utc": "2026-09-25T13:45:30Z",
+ "septuple": null,
+ "steps": {
+  "clique": {
+   "budget": null,
+   "wall_used": 30.0,
+   "done": true,
+   "done_reason": "exit 0",
+   "cpu_s": 17.7,
+   "attempts": [
+    {
+     "start_utc": "2026-09-25T13:45:00Z",
+     "end_utc": "2026-09-25T13:45:30Z",
+     "rc": 0,
+     "wall": 30.0,
+     "killed": null,
+     "budget_given": null,
+     "pid": 24065,
+     "log": "results/P02/yield_gate/logs/clique_20260925T134500Z.log",
+     "cpu_s": 17.67,
+     "cpu_source": "rusage"
+    }
+   ]
+  },
+  "gen_dkms_fast": {
+   "budget": 600.0,
+   "wall_used": 610.2,
+   "done": true,
+   "done_reason": "exit 0",
+   "cpu_s": 339.0,
+   "attempts": [
+    {
+     "start_utc": "2026-09-25T10:30:20Z",
+     "end_utc": "2026-09-25T10:40:30Z",
+     "rc": 0,
+     "wall": 610.2,
+     "killed": null,
+     "budget_given": 600.0,
+     "pid": 13750,
+     "log": "results/P02/yield_gate/logs/gen_dkms_fast_20260925T103020Z.log",
+     "cpu_s": 339.04,
+     "cpu_source": "sampled (10 s, attempt-1 sampler)"
+    }
+   ]
+  },
+  "gen_gibbs_irr": {
+   "budget": 600.0,
+   "wall_used": 610.2,
+   "done": true,
+   "done_reason": "exit 0",
+   "cpu_s": 546.1,
+   "attempts": [
+    {
+     "start_utc": "2026-09-25T10:40:30Z",
+     "end_utc": null,
+     "rc": null,
+     "wall": null,
+     "killed": "VM restart (boot 2026-09-25T12:54:17Z)",
+     "budget_given": 600.0,
+     "pid": 13568,
+     "log": "results/P02/yield_gate/logs/gen_gibbs_irr_20260925T104030Z.log",
+     "cpu_s": 138.33,
+     "cpu_source": "sampled (10 s, attempt-1 sampler)"
+    },
+    {
+     "start_utc": "2026-09-25T13:02:59Z",
+     "end_utc": "2026-09-25T13:09:59Z",
+     "rc": 0,
+     "wall": 420.1,
+     "killed": null,
+     "budget_given": 409.95092606544495,
+     "pid": 825,
+     "log": "results/P02/yield_gate/logs/gen_gibbs_irr_20260925T130259Z.log",
+     "cpu_s": 407.75,
+     "cpu_source": "rusage"
+    }
+   ]
+  },
+  "gen_order3": {
+   "budget": 600.0,
+   "wall_used": 610.2,
+   "done": true,
+   "done_reason": "exit 0",
+   "cpu_s": 427.9,
+   "attempts": [
+    {
+     "start_utc": "2026-09-25T10:30:20Z",
+     "end_utc": "2026-09-25T10:40:30Z",
+     "rc": 0,
+     "wall": 610.2,
+     "killed": null,
+     "budget_given": 600.0,
+     "pid": 13751,
+     "log": "results/P02/yield_gate/logs/gen_order3_20260925T103020Z.log",
+     "cpu_s": 427.9,
+     "cpu_source": "sampled (10 s, attempt-1 sampler)"
+    }
+   ]
+  },
+  "miner_main": {
+   "budget": 2700.0,
+   "wall_used": 2710.9,
+   "done": true,
+   "done_reason": "exit 0",
+   "cpu_s": 2331.2,
+   "attempts": [
+    {
+     "start_utc": "2026-09-25T10:40:30Z",
+     "end_utc": null,
+     "rc": null,
+     "wall": null,
+     "killed": "VM restart (boot 2026-09-25T12:54:17Z)",
+     "budget_given": 2700.0,
+     "pid": 13567,
+     "log": "results/P02/yield_gate/logs/miner_main_20260925T104030Z.log",
+     "cpu_s": 134.16,
+     "cpu_source": "sampled (10 s, attempt-1 sampler)"
+    },
+    {
+     "start_utc": "2026-09-25T13:02:59Z",
+     "end_utc": "2026-09-25T13:45:00Z",
+     "rc": 0,
+     "wall": 2520.8,
+     "killed": null,
+     "budget_given": 2509.946823835373,
+     "pid": 824,
+     "log": "results/P02/yield_gate/logs/miner_main_20260925T130259Z.log",
+     "cpu_s": 2197.07,
+     "cpu_source": "rusage"
+    }
+   ]
+  },
+  "miner_typeab": {
+   "budget": 2100.0,
+   "wall_used": 2100.7,
+   "done": true,
+   "done_reason": "exit 0",
+   "cpu_s": 1758.8,
+   "attempts": [
+    {
+     "start_utc": "2026-09-25T13:09:59Z",
+     "end_utc": "2026-09-25T13:45:00Z",
+     "rc": 0,
+     "wall": 2100.7,
+     "killed": null,
+     "budget_given": 2100.0,
+     "pid": 25757,
+     "log": "results/P02/yield_gate/logs/miner_typeab_20260925T130959Z.log",
+     "cpu_s": 1758.77,
+     "cpu_source": "rusage"
+    }
+   ]
+  }
+ },
+ "cpu_total_s": 5420.7,
+ "load_samples": [
+  [
+   "2026-09-25T13:03:09Z",
+   0.57,
+   [
+    "gen_gibbs_irr",
+    "miner_main"
+   ]
+  ],
+  [
+   "2026-09-25T13:04:09Z",
+   1.76,
+   [
+    "gen_gibbs_irr",
+    "miner_main"
+   ]
+  ],
+  [
+   "2026-09-25T13:05:09Z",
+   2.09,
+   [
+    "gen_gibbs_irr",
+    "miner_main"
+   ]
+  ],
+  [
+   "2026-09-25T13:06:09Z",
+   2.43,
+   [
+    "gen_gibbs_irr",
+    "miner_main"
+   ]
+  ],
+  [
+   "2026-09-25T13:07:09Z",
+   3.55,
+   [
+    "gen_gibbs_irr",
+    "miner_main"
+   ]
+  ],
+  [
+   "2026-09-25T13:08:09Z",
+   4.19,
+   [
+    "gen_gibbs_irr",
+    "miner_main"
+   ]
+  ],
+  [
+   "2026-09-25T13:09:09Z",
+   3.71,
+   [
+    "gen_gibbs_irr",
+    "miner_main"
+   ]
+  ],
+  [
+   "2026-09-25T13:10:09Z",
+   3.56,
+   [
+    "miner_main",
+    "miner_typeab"
+   ]
+  ],
+  [
+   "2026-09-25T13:11:09Z",
+   4.29,
+   [
+    "miner_main",
+    "miner_typeab"
+   ]
+  ],
+  [
+   "2026-09-25T13:12:09Z",
+   4.15,
+   [
+    "miner_main",
+    "miner_typeab"
+   ]
+  ],
+  [
+   "2026-09-25T13:13:09Z",
+   3.98,
+   [
+    "miner_main",
+    "miner_typeab"
+   ]
+  ],
+  [
+   "2026-09-25T13:14:09Z",
+   3.55,
+   [
+    "miner_main",
+    "miner_typeab"
+   ]
+  ],
+  [
+   "2026-09-25T13:15:09Z",
+   3.73,
+   [
+    "miner_main",
+    "miner_typeab"
+   ]
+  ],
+  [
+   "2026-09-25T13:16:09Z",
+   3.79,
+   [
+    "miner_main",
+    "miner_typeab"
+   ]
+  ],
+  [
+   "2026-09-25T13:17:09Z",
+   3.66,
+   [
+    "miner_main",
+    "miner_typeab"
+   ]
+  ],
+  [
+   "2026-09-25T13:18:09Z",
+   3.72,
+   [
+    "miner_main",
+    "miner_typeab"
+   ]
+  ],
+  [
+   "2026-09-25T13:19:09Z",
+   4.72,
+   [
+    "miner_main",
+    "miner_typeab"
+   ]
+  ],
+  [
+   "2026-09-25T13:20:09Z",
+   4.82,
+   [
+    "miner_main",
+    "miner_typeab"
+   ]
+  ],
+  [
+   "2026-09-25T13:21:09Z",
+   4.59,
+   [
+    "miner_main",
+    "miner_typeab"
+   ]
+  ],
+  [
+   "2026-09-25T13:22:09Z",
+   4.57,
+   [
+    "miner_main",
+    "miner_typeab"
+   ]
+  ],
+  [
+   "2026-09-25T13:23:09Z",
+   4.84,
+   [
+    "miner_main",
+    "miner_typeab"
+   ]
+  ],
+  [
+   "2026-09-25T13:24:09Z",
+   5.31,
+   [
+    "miner_main",
+    "miner_typeab"
+   ]
+  ],
+  [
+   "2026-09-25T13:25:09Z",
+   5.72,
+   [
+    "miner_main",
+    "miner_typeab"
+   ]
+  ],
+  [
+   "2026-09-25T13:26:09Z",
+   5.49,
+   [
+    "miner_main",
+    "miner_typeab"
+   ]
+  ],
+  [
+   "2026-09-25T13:27:09Z",
+   5.01,
+   [
+    "miner_main",
+    "miner_typeab"
+   ]
+  ],
+  [
+   "2026-09-25T13:28:09Z",
+   4.57,
+   [
+    "miner_main",
+    "miner_typeab"
+   ]
+  ],
+  [
+   "2026-09-25T13:29:09Z",
+   4.22,
+   [
+    "miner_main",
+    "miner_typeab"
+   ]
+  ],
+  [
+   "2026-09-25T13:30:09Z",
+   4.7,
+   [
+    "miner_main",
+    "miner_typeab"
+   ]
+  ],
+  [
+   "2026-09-25T13:31:09Z",
+   3.95,
+   [
+    "miner_main",
+    "miner_typeab"
+   ]
+  ],
+  [
+   "2026-09-25T13:32:09Z",
+   3.92,
+   [
+    "miner_main",
+    "miner_typeab"
+   ]
+  ],
+  [
+   "2026-09-25T13:33:09Z",
+   3.83,
+   [
+    "miner_main",
+    "miner_typeab"
+   ]
+  ],
+  [
+   "2026-09-25T13:34:09Z",
+   4.03,
+   [
+    "miner_main",
+    "miner_typeab"
+   ]
+  ],
+  [
+   "2026-09-25T13:35:09Z",
+   3.48,
+   [
+    "miner_main",
+    "miner_typeab"
+   ]
+  ],
+  [
+   "2026-09-25T13:36:10Z",
+   3.17,
+   [
+    "miner_main",
+    "miner_typeab"
+   ]
+  ],
+  [
+   "2026-09-25T13:37:10Z",
+   3.17,
+   [
+    "miner_main",
+    "miner_typeab"
+   ]
+  ],
+  [
+   "2026-09-25T13:38:10Z",
+   3.44,
+   [
+    "miner_main",
+    "miner_typeab"
+   ]
+  ],
+  [
+   "2026-09-25T13:39:10Z",
+   3.97,
+   [
+    "miner_main",
+    "miner_typeab"
+   ]
+  ],
+  [
+   "2026-09-25T13:40:10Z",
+   3.71,
+   [
+    "miner_main",
+    "miner_typeab"
+   ]
+  ],
+  [
+   "2026-09-25T13:41:10Z",
+   3.42,
+   [
+    "miner_main",
+    "miner_typeab"
+   ]
+  ],
+  [
+   "2026-09-25T13:42:10Z",
+   3.52,
+   [
+    "miner_main",
+    "miner_typeab"
+   ]
+  ],
+  [
+   "2026-09-25T13:43:10Z",
+   3.2,
+   [
+    "miner_main",
+    "miner_typeab"
+   ]
+  ],
+  [
+   "2026-09-25T13:44:10Z",
+   3.07,
+   [
+    "miner_main",
+    "miner_typeab"
+   ]
+  ],
+  [
+   "2026-09-25T13:45:10Z",
+   2.46,
+   [
+    "clique"
+   ]
+  ]
+ ],
+ "load_1min_summary": {
+  "n": 43,
+  "min": 0.57,
+  "median": 3.79,
+  "max": 5.72
+ },
+ "gate_runs": [
+  {
+   "run_id": "miner-20260925T104030Z-13567-18f140",
+   "tool": "miner",
+   "search_id": "main",
+   "started_utc": "2026-09-25T10:40:30+00:00",
+   "command": "/home/user/Agentic_maths/src/p02/miner.py --search-id main --resume --seeds results/P02/seeds results/P02/clique/new_sextuples.jsonl --budget-seconds 2700",
+   "code_sha256": {
+    "src/p02/corpus.py": "dd81ba573c907483",
+    "src/p02/miner.py": "f0d9f6d2bbda5f74",
+    "src/p02/clique.py": "9ef3695d709336e5",
+    "src/p02/extend.py": "c395c228d2813ed2",
+    "src/p02/mw.py": "e081738a4b32ca9f",
+    "verifiers/p02_verify.py": "4d0c6c5efd1e3fc8",
+    "verifiers/p02_verify.c": "ce279b794fa602e6"
+   },
+   "pari": "[2, 15, 4]",
+   "git_commit": "8684dafa1ce3f02e91b80f73a490324f79c32913",
+   "code_archive": {}
+  },
+  {
+   "run_id": "miner-20260925T130303Z-824-0e531c",
+   "tool": "miner",
+   "search_id": "main",
+   "started_utc": "2026-09-25T13:03:03+00:00",
+   "command": "/home/user/Agentic_maths/src/p02/miner.py --search-id main --resume --seeds results/P02/seeds --budget-seconds 2510",
+   "code_sha256": {
+    "src/p02/corpus.py": "dd81ba573c907483",
+    "src/p02/miner.py": "f0d9f6d2bbda5f74",
+    "src/p02/clique.py": "9ef3695d709336e5",
+    "src/p02/extend.py": "c395c228d2813ed2",
+    "src/p02/mw.py": "e081738a4b32ca9f",
+    "verifiers/p02_verify.py": "4d0c6c5efd1e3fc8",
+    "verifiers/p02_verify.c": "ce279b794fa602e6"
+   },
+   "pari": "[2, 15, 4]",
+   "git_commit": "1ed22238a94d41de46069db2bff35e4d9486e989",
+   "code_archive": {}
+  },
+  {
+   "run_id": "miner-20260925T130959Z-25757-c98ddc",
+   "tool": "miner",
+   "search_id": "typeab",
+   "started_utc": "2026-09-25T13:09:59+00:00",
+   "command": "/home/user/Agentic_maths/src/p02/miner.py --search-id typeab --seeds results/P02/yield_gate/seeds_typeab.jsonl --no-known-seeds --r5 600 --r4 480 --growth 2 --max-level 3 --budget-seconds 2100",
+   "code_sha256": {
+    "src/p02/corpus.py": "dd81ba573c907483",
+    "src/p02/miner.py": "f0d9f6d2bbda5f74",
+    "src/p02/clique.py": "9ef3695d709336e5",
+    "src/p02/extend.py": "c395c228d2813ed2",
+    "src/p02/mw.py": "e081738a4b32ca9f",
+    "verifiers/p02_verify.py": "4d0c6c5efd1e3fc8",
+    "verifiers/p02_verify.c": "ce279b794fa602e6"
+   },
+   "pari": "[2, 15, 4]",
+   "git_commit": "1ed22238a94d41de46069db2bff35e4d9486e989",
+   "code_archive": {}
+  },
+  {
+   "run_id": "corpus-20260925T134520Z-24065-a730a0",
+   "tool": "clique",
+   "search_id": null,
+   "started_utc": "2026-09-25T13:45:20+00:00",
+   "command": "/home/user/Agentic_maths/src/p02/clique.py",
+   "code_sha256": {
+    "src/p02/corpus.py": "dd81ba573c907483",
+    "src/p02/miner.py": "f0d9f6d2bbda5f74",
+    "src/p02/clique.py": "9ef3695d709336e5",
+    "src/p02/extend.py": "c395c228d2813ed2",
+    "src/p02/mw.py": "e081738a4b32ca9f",
+    "verifiers/p02_verify.py": "4d0c6c5efd1e3fc8",
+    "verifiers/p02_verify.c": "ce279b794fa602e6"
+   },
+   "pari": null,
+   "git_commit": "1ed22238a94d41de46069db2bff35e4d9486e989",
+   "code_archive": {}
+  }
+ ],
+ "miner": {
+  "main": {
+   "run_ids": [
+    "miner-20260925T104030Z-13567-18f140",
+    "miner-20260925T130303Z-824-0e531c"
+   ],
+   "units": 4473,
+   "wall_seconds": 2710.9,
+   "cpu_seconds": 2331.2,
+   "unit_index_range": [
+    3018,
+    7490
+   ],
+   "utc_range": [
+    "2026-09-25T10:40:32+00:00",
+    "2026-09-25T13:44:42+00:00"
+   ],
+   "per_type": {
+    "Q4": {
+     "units": 3081,
+     "levels": {
+      "0": 3081
+     },
+     "outcomes": {
+      "ok": 3081
+     },
+     "certified": 3079,
+     "x_hist": {
+      "2": 703,
+      "3": 1783,
+      "4": 594,
+      "5": 1
+     },
+     "rank_hist": {
+      "1": 155,
+      "2": 465,
+      "3": 739,
+      "4": 1249,
+      "5": 425,
+      "6": 38,
+      "7": 8,
+      "8": 1,
+      "9": 1
+     },
+     "radius_hist": {
+      "120.0": 3081
+     },
+     "seconds_sum": 1673.5,
+     "seconds_mean": 0.543,
+     "seconds_median": 0.233,
+     "seconds_p90": 0.441,
+     "seconds_p99": 1.0041,
+     "seconds_max": 284.7441,
+     "mw_seconds_sum": 1659.3,
+     "enum_seconds_sum": 7.1,
+     "points": 216639,
+     "new_sextuples": 0,
+     "new_almost": 0,
+     "flagged": 0,
+     "known_outside_region_units": 0,
+     "depth_hist": {
+      "0": 3081
+     },
+     "certified_fraction": 0.9994,
+     "edges_hist": {
+      "1": 3081
+     },
+     "triangles": 0,
+     "units_per_wall_hour_in_mix": 4091.5,
+     "units_per_unit_hour": 6627.6
+    },
+    "Q5": {
+     "units": 1392,
+     "levels": {
+      "0": 1392
+     },
+     "outcomes": {
+      "ok": 1392
+     },
+     "certified": 1392,
+     "x_hist": {
+      "0": 198,
+      "1": 1194
+     },
+     "rank_hist": {
+      "1": 92,
+      "2": 450,
+      "3": 509,
+      "4": 326,
+      "5": 15
+     },
+     "radius_hist": {
+      "150.0": 1392
+     },
+     "seconds_sum": 984.7,
+     "seconds_mean": 0.707,
+     "seconds_median": 0.478,
+     "seconds_p90": 1.57,
+     "seconds_p99": 3.0328,
+     "seconds_max": 41.4316,
+     "mw_seconds_sum": 981.0,
+     "enum_seconds_sum": 2.7,
+     "points": 103345,
+     "new_sextuples": 0,
+     "new_almost": 0,
+     "flagged": 0,
+     "known_outside_region_units": 0,
+     "depth_hist": {
+      "0": 1194,
+      "1": 191,
+      "2": 7
+     },
+     "certified_fraction": 1.0,
+     "units_per_wall_hour_in_mix": 1848.5,
+     "units_per_unit_hour": 5088.8
+    }
+   },
+   "per_type_level": {
+    "Q4 L0": {
+     "units": 3081,
+     "certified": 3079,
+     "seconds_sum": 1673.5,
+     "x_hist": {
+      "2": 703,
+      "3": 1783,
+      "4": 594,
+      "5": 1
+     },
+     "new_sextuples": 0,
+     "new_almost": 0
+    },
+    "Q5 L0": {
+     "units": 1392,
+     "certified": 1392,
+     "seconds_sum": 984.7,
+     "x_hist": {
+      "0": 198,
+      "1": 1194
+     },
+     "new_sextuples": 0,
+     "new_almost": 0
+    }
+   },
+   "units_per_wall_hour": 5940.0,
+   "units_per_cpu_hour": 6907.5,
+   "certified_total": 4471,
+   "certified_fraction": 0.9996,
+   "units_with_new_sextuples": [],
+   "units_with_new_almost_or_flagged": [],
+   "q5_units_with_ge2_extensions": [],
+   "q5_units_with_ge3_extensions": [],
+   "q4_largest": [
+    {
+     "uid": "main:5477",
+     "level": 0,
+     "key": "-20470994649/166627240,-48811304/19075875,-1542632/2757375,-13692483/36163000",
+     "n_ext": 5,
+     "n_edges": 1,
+     "edges": [
+      [
+       "-1795625/137256",
+       "-73960/606879"
+      ]
+     ],
+     "triangles": 0,
+     "rank": 6,
+     "radius": 120.0,
+     "certified": true
+    },
+    {
+     "uid": "main:3028",
+     "level": 0,
+     "key": "-47025/46592,-5929/6240,21321/40040,2560/3003",
+     "n_ext": 4,
+     "n_edges": 1,
+     "edges": [
+      [
+       "-507/770",
+       "80535/84568"
+      ]
+     ],
+     "triangles": 0,
+     "rank": 3,
+     "radius": 120.0,
+     "certified": true
+    },
+    {
+     "uid": "main:3038",
+     "level": 0,
+     "key": "-47025/46592,-5929/6240,21321/40040,80535/84568",
+     "n_ext": 4,
+     "n_edges": 1,
+     "edges": [
+      [
+       "-507/770",
+       "2560/3003"
+      ]
+     ],
+     "triangles": 0,
+     "rank": 4,
+     "radius": 120.0,
+     "certified": true
+    },
+    {
+     "uid": "main:3040",
+     "level": 0,
+     "key": "-47025/46592,-507/770,21321/40040,80535/84568",
+     "n_ext": 4,
+     "n_edges": 1,
+     "edges": [
+      [
+       "-5929/6240",
+       "2560/3003"
+      ]
+     ],
+     "triangles": 0,
+     "rank": 4,
+     "radius": 120.0,
+     "certified": true
+    },
+    {
+     "uid": "main:3042",
+     "level": 0,
+     "key": "-47025/46592,21321/40040,2560/3003,80535/84568",
+     "n_ext": 4,
+     "n_edges": 1,
+     "edges": [
+      [
+       "-5929/6240",
+       "-507/770"
+      ]
+     ],
+     "triangles": 0,
+     "rank": 4,
+     "radius": 120.0,
+     "certified": true
+    },
+    {
+     "uid": "main:3065",
+     "level": 0,
+     "key": "-5776/495,-158576/41895,-112176/326095,64350/894691",
+     "n_ext": 4,
+     "n_edges": 1,
+     "edges": [
+      [
+       "-2205/418",
+       "-275/342"
+      ]
+     ],
+     "triangles": 0,
+     "rank": 4,
+     "radius": 120.0,
+     "certified": true
+    },
+    {
+     "uid": "main:3068",
+     "level": 0,
+     "key": "-2205/418,-158576/41895,-112176/326095,64350/894691",
+     "n_ext": 4,
+     "n_edges": 1,
+     "edges": [
+      [
+       "-5776/495",
+       "-275/342"
+      ]
+     ],
+     "triangles": 0,
+     "rank": 4,
+     "radius": 120.0,
+     "certified": true
+    },
+    {
+     "uid": "main:3070",
+     "level": 0,
+     "key": "-158576/41895,-275/342,-112176/326095,64350/894691",
+     "n_ext": 4,
+     "n_edges": 1,
+     "edges": [
+      [
+       "-5776/495",
+       "-2205/418"
+      ]
+     ],
+     "triangles": 0,
+     "rank": 4,
+     "radius": 120.0,
+     "certified": true
+    },
+    {
+     "uid": "main:3072",
+     "level": 0,
+     "key": "-2340/77,-10241/780,-1156036/362505,-36/5005",
+     "n_ext": 4,
+     "n_edges": 1,
+     "edges": [
+      [
+       "-281784731085/3093471388",
+       "670757945/377177310804"
+      ]
+     ],
+     "triangles": 0,
+     "rank": 3,
+     "radius": 120.0,
+     "certified": true
+    },
+    {
+     "uid": "main:3121",
+     "level": 0,
+     "key": "-10567557/4218190,-99275/46368,-3135475/2154888,557843/1957760",
+     "n_ext": 4,
+     "n_edges": 1,
+     "edges": [
+      [
+       "621/5320",
+       "7168/19665"
+      ]
+     ],
+     "triangles": 0,
+     "rank": 4,
+     "radius": 120.0,
+     "certified": true
+    }
+   ],
+   "non_ok_units": [],
+   "uncertified_units": [
+    {
+     "uid": "main:6162",
+     "type": "Q4",
+     "level": 0,
+     "rank_bounds": [
+      4,
+      4
+     ],
+     "complete": true,
+     "points": 20,
+     "outcome": "ok"
+    },
+    {
+     "uid": "main:7350",
+     "type": "Q4",
+     "level": 0,
+     "rank_bounds": [
+      4,
+      4
+     ],
+     "complete": true,
+     "points": 18,
+     "outcome": "ok"
+    }
+   ],
+   "status_after": {
+    "utc": "2026-09-25T13:44:53+00:00",
+    "reason": "stop: budget (a unit was interrupted and left queued)",
+    "counters": {
+     "almost_new": 5,
+     "certified_Q4": 5185,
+     "certified_Q5": 2304,
+     "corpus_anomalies": 0,
+     "enqueued_Q4": 32976,
+     "enqueued_Q5": 18197,
+     "outcome_ok": 7491,
+     "points": 678902,
+     "quadruple_graphs": 3981,
+     "queued": 51173,
+     "seed_polls": 27,
+     "seeds_ignored": 12,
+     "seeds_read": 2373,
+     "sextuples_from_known.py": 21,
+     "sextuples_from_miner:Q4": 1,
+     "sextuples_from_seedfile": 2178,
+     "sextuples_new": 2200,
+     "sextuples_novel": 2179,
+     "units_Q4": 5187,
+     "units_Q4_L0": 5187,
+     "units_Q5": 2304,
+     "units_Q5_L0": 2304,
+     "units_done": 7491
+    },
+    "queue": 51173,
+    "x_histogram": {
+     "Q5": {
+      "0": 345,
+      "1": 1954,
+      "2": 5
+     },
+     "Q4": {
+      "1": 1,
+      "2": 1205,
+      "3": 2959,
+      "4": 1001,
+      "5": 18,
+      "6": 3
+     }
+    },
+    "timing_this_process": {
+     "unit_seconds_Q4": 1589.6484563350677,
+     "units_run_Q4": 2656,
+     "unit_seconds_Q5": 907.3872871398926,
+     "units_run_Q5": 1215,
+     "checkpoints": 41,
+     "checkpoint_seconds": 1.5331039428710938
+    }
+   },
+   "status_before_gate": {
+    "counters": {
+     "almost_new": 5,
+     "certified_Q4": 2106,
+     "certified_Q5": 912,
+     "corpus_anomalies": 0,
+     "enqueued_Q4": 24366,
+     "enqueued_Q5": 11780,
+     "outcome_ok": 3018,
+     "points": 358918,
+     "quadruple_graphs": 1603,
+     "queued": 36146,
+     "seeds_read": 1799,
+     "sextuples_from_known.py": 21,
+     "sextuples_from_miner:Q4": 1,
+     "sextuples_from_seedfile": 1604,
+     "sextuples_new": 1626,
+     "sextuples_novel": 1605,
+     "units_Q4": 2106,
+     "units_Q4_L0": 2106,
+     "units_Q5": 912,
+     "units_Q5_L0": 912,
+     "units_done": 3018,
+     "seed_polls": 4,
+     "seeds_ignored": 5
+    },
+    "queue": 36146
+   },
+   "status_at_attempt2_start": {
+    "counters": {
+     "almost_new": 5,
+     "certified_Q4": 2531,
+     "certified_Q5": 1089,
+     "corpus_anomalies": 0,
+     "enqueued_Q4": 32976,
+     "enqueued_Q5": 15629,
+     "outcome_ok": 3620,
+     "points": 420659,
+     "quadruple_graphs": 1930,
+     "queued": 48605,
+     "seed_polls": 7,
+     "seeds_ignored": 10,
+     "seeds_read": 2373,
+     "sextuples_from_known.py": 21,
+     "sextuples_from_miner:Q4": 1,
+     "sextuples_from_seedfile": 2178,
+     "sextuples_new": 2200,
+     "sextuples_novel": 2179,
+     "units_Q4": 2531,
+     "units_Q4_L0": 2531,
+     "units_Q5": 1089,
+     "units_Q5_L0": 1089,
+     "units_done": 3620
+    },
+    "queue": 48605
+   }
+  },
+  "typeab": {
+   "run_ids": [
+    "miner-20260925T130959Z-25757-c98ddc"
+   ],
+   "units": 2199,
+   "wall_seconds": 2100.7,
+   "cpu_seconds": 1758.8,
+   "unit_index_range": [
+    0,
+    2198
+   ],
+   "utc_range": [
+    "2026-09-25T13:10:00+00:00",
+    "2026-09-25T13:44:58+00:00"
+   ],
+   "per_type": {
+    "Q4": {
+     "units": 876,
+     "levels": {
+      "0": 529,
+      "1": 347
+     },
+     "outcomes": {
+      "ok": 876
+     },
+     "certified": 876,
+     "x_hist": {
+      "2": 13,
+      "3": 432,
+      "4": 389,
+      "5": 36,
+      "6": 6
+     },
+     "rank_hist": {
+      "2": 10,
+      "3": 428,
+      "4": 394,
+      "5": 43,
+      "6": 1
+     },
+     "radius_hist": {
+      "480.0": 529,
+      "960.0": 347
+     },
+     "seconds_sum": 675.0,
+     "seconds_mean": 0.771,
+     "seconds_median": 0.291,
+     "seconds_p90": 1.7279,
+     "seconds_p99": 7.8818,
+     "seconds_max": 39.5826,
+     "mw_seconds_sum": 74.5,
+     "enum_seconds_sum": 599.2,
+     "points": 6861242,
+     "new_sextuples": 1,
+     "new_almost": 0,
+     "flagged": 0,
+     "known_outside_region_units": 0,
+     "depth_hist": {
+      "0": 862,
+      "1": 14
+     },
+     "certified_fraction": 1.0,
+     "edges_hist": {
+      "1": 835,
+      "2": 39,
+      "3": 2
+     },
+     "triangles": 0,
+     "units_per_wall_hour_in_mix": 1501.2,
+     "units_per_unit_hour": 4672.3
+    },
+    "Q5": {
+     "units": 1323,
+     "levels": {
+      "0": 1083,
+      "1": 240
+     },
+     "outcomes": {
+      "ok": 1323
+     },
+     "certified": 1323,
+     "x_hist": {
+      "0": 973,
+      "1": 342,
+      "2": 8
+     },
+     "rank_hist": {
+      "1": 4,
+      "2": 166,
+      "3": 963,
+      "4": 183,
+      "5": 7
+     },
+     "radius_hist": {
+      "1200.0": 240,
+      "600.0": 1083
+     },
+     "seconds_sum": 1422.4,
+     "seconds_mean": 1.075,
+     "seconds_median": 0.554,
+     "seconds_p90": 2.7054,
+     "seconds_p99": 5.2339,
+     "seconds_max": 10.4845,
+     "mw_seconds_sum": 1158.0,
+     "enum_seconds_sum": 263.9,
+     "points": 2981211,
+     "new_sextuples": 0,
+     "new_almost": 0,
+     "flagged": 0,
+     "known_outside_region_units": 0,
+     "depth_hist": {
+      "0": 506,
+      "1": 802,
+      "2": 15
+     },
+     "certified_fraction": 1.0,
+     "units_per_wall_hour_in_mix": 2267.2,
+     "units_per_unit_hour": 3348.3
+    }
+   },
+   "per_type_level": {
+    "Q4 L0": {
+     "units": 529,
+     "certified": 529,
+     "seconds_sum": 190.1,
+     "x_hist": {
+      "2": 8,
+      "3": 257,
+      "4": 240,
+      "5": 21,
+      "6": 3
+     },
+     "new_sextuples": 1,
+     "new_almost": 0
+    },
+    "Q4 L1": {
+     "units": 347,
+     "certified": 347,
+     "seconds_sum": 484.9,
+     "x_hist": {
+      "2": 5,
+      "3": 175,
+      "4": 149,
+      "5": 15,
+      "6": 3
+     },
+     "new_sextuples": 0,
+     "new_almost": 0
+    },
+    "Q5 L0": {
+     "units": 1083,
+     "certified": 1083,
+     "seconds_sum": 1265.5,
+     "x_hist": {
+      "0": 866,
+      "1": 212,
+      "2": 5
+     },
+     "new_sextuples": 0,
+     "new_almost": 0
+    },
+    "Q5 L1": {
+     "units": 240,
+     "certified": 240,
+     "seconds_sum": 157.0,
+     "x_hist": {
+      "0": 107,
+      "1": 130,
+      "2": 3
+     },
+     "new_sextuples": 0,
+     "new_almost": 0
+    }
+   },
+   "units_per_wall_hour": 3768.5,
+   "units_per_cpu_hour": 4501.0,
+   "certified_total": 2199,
+   "certified_fraction": 1.0,
+   "units_with_new_sextuples": [
+    {
+     "uid": "typeab:708",
+     "type": "Q4",
+     "level": 0,
+     "key": "-33215/6624,-322/65,-339416/121095,17152/94185",
+     "new_sextuples": 1,
+     "n_ext": 4,
+     "rank": 3,
+     "certified": true,
+     "radius": 480.0,
+     "extensions": [
+      [
+       "-43173/25760",
+       4.86008,
+       false
+      ],
+      [
+       "635385465/6917175776",
+       14.029917,
+       false
+      ],
+      [
+       "4148109225/21080505824",
+       14.029917,
+       false
+      ],
+      [
+       "46805/235872",
+       4.86008,
+       false
+      ]
+     ],
+     "edges": [
+      [
+       "-43173/25760",
+       "46805/235872"
+      ],
+      [
+       "635385465/6917175776",
+       "4148109225/21080505824"
+      ]
+     ]
+    }
+   ],
+   "units_with_new_almost_or_flagged": [],
+   "q5_units_with_ge2_extensions": [
+    {
+     "uid": "typeab:237",
+     "level": 0,
+     "key": "-1100/63,-7820/567,-95/112,-243/560,-1147/5040",
+     "n_ext": 2,
+     "extensions": [
+      [
+       "-38269/6480",
+       12.442952,
+       false
+      ],
+      [
+       "-196/45",
+       7.014054,
+       false
+      ]
+     ]
+    },
+    {
+     "uid": "typeab:498",
+     "level": 0,
+     "key": "-51200/693,-11825/2016,-497/990,-551/3080,-9163/92160",
+     "n_ext": 2,
+     "extensions": [
+      [
+       "-10989/280",
+       9.848801,
+       false
+      ],
+      [
+       "-17577/1760",
+       8.591159,
+       false
+      ]
+     ]
+    },
+    {
+     "uid": "typeab:509",
+     "level": 0,
+     "key": "-51200/693,-10989/280,-11825/2016,-497/990,-9163/92160",
+     "n_ext": 2,
+     "extensions": [
+      [
+       "-19035/9856",
+       11.897746,
+       false
+      ],
+      [
+       "-551/3080",
+       8.886447,
+       false
+      ]
+     ]
+    },
+    {
+     "uid": "typeab:649",
+     "level": 0,
+     "key": "-191840/273,-7657/420,-480/91,-441/260,-425/1092",
+     "n_ext": 2,
+     "extensions": [
+      [
+       "-43953/39605",
+       15.436466,
+       false
+      ],
+      [
+       "-13/105",
+       11.615854,
+       false
+      ]
+     ]
+    },
+    {
+     "uid": "typeab:748",
+     "level": 0,
+     "key": "-7344/185,-518/45,-4004/1665,-216/185,-25900/690561",
+     "n_ext": 2,
+     "extensions": [
+      [
+       "-166600/37",
+       18.520063,
+       false
+      ],
+      [
+       "-100/333",
+       4.996457,
+       false
+      ]
+     ]
+    },
+    {
+     "uid": "typeab:1849",
+     "level": 1,
+     "key": "-1100/63,-7820/567,-95/112,-243/560,-1147/5040",
+     "n_ext": 2,
+     "extensions": [
+      [
+       "-38269/6480",
+       12.442952,
+       false
+      ],
+      [
+       "-196/45",
+       7.014054,
+       false
+      ]
+     ]
+    },
+    {
+     "uid": "typeab:2110",
+     "level": 1,
+     "key": "-51200/693,-11825/2016,-497/990,-551/3080,-9163/92160",
+     "n_ext": 2,
+     "extensions": [
+      [
+       "-10989/280",
+       9.848801,
+       false
+      ],
+      [
+       "-17577/1760",
+       8.591159,
+       false
+      ]
+     ]
+    },
+    {
+     "uid": "typeab:2121",
+     "level": 1,
+     "key": "-51200/693,-10989/280,-11825/2016,-497/990,-9163/92160",
+     "n_ext": 2,
+     "extensions": [
+      [
+       "-19035/9856",
+       11.897746,
+       false
+      ],
+      [
+       "-551/3080",
+       8.886447,
+       false
+      ]
+     ]
+    }
+   ],
+   "q5_units_with_ge3_extensions": [],
+   "q4_largest": [
+    {
+     "uid": "typeab:1854",
+     "level": 1,
+     "key": "-1100/63,-7820/567,-95/112,-243/560",
+     "n_ext": 6,
+     "n_edges": 2,
+     "edges": [
+      [
+       "-38269/6480",
+       "-1147/5040"
+      ],
+      [
+       "-196/45",
+       "-1147/5040"
+      ]
+     ],
+     "triangles": 0,
+     "rank": 4,
+     "radius": 960.0,
+     "certified": true
+    },
+    {
+     "uid": "typeab:2116",
+     "level": 1,
+     "key": "-51200/693,-497/990,-551/3080,-9163/92160",
+     "n_ext": 6,
+     "n_edges": 2,
+     "edges": [
+      [
+       "-10989/280",
+       "-11825/2016"
+      ],
+      [
+       "-17577/1760",
+       "-11825/2016"
+      ]
+     ],
+     "triangles": 0,
+     "rank": 4,
+     "radius": 960.0,
+     "certified": true
+    },
+    {
+     "uid": "typeab:242",
+     "level": 0,
+     "key": "-1100/63,-7820/567,-95/112,-243/560",
+     "n_ext": 6,
+     "n_edges": 2,
+     "edges": [
+      [
+       "-38269/6480",
+       "-1147/5040"
+      ],
+      [
+       "-196/45",
+       "-1147/5040"
+      ]
+     ],
+     "triangles": 0,
+     "rank": 4,
+     "radius": 480.0,
+     "certified": true
+    },
+    {
+     "uid": "typeab:504",
+     "level": 0,
+     "key": "-51200/693,-497/990,-551/3080,-9163/92160",
+     "n_ext": 6,
+     "n_edges": 2,
+     "edges": [
+      [
+       "-10989/280",
+       "-11825/2016"
+      ],
+      [
+       "-17577/1760",
+       "-11825/2016"
+      ]
+     ],
+     "triangles": 0,
+     "rank": 4,
+     "radius": 480.0,
+     "certified": true
+    },
+    {
+     "uid": "typeab:1813",
+     "level": 1,
+     "key": "-4928/3,-2875/168,-5696/4725,-81/1400",
+     "n_ext": 6,
+     "n_edges": 1,
+     "edges": [
+      [
+       "-98/27",
+       "-104/525"
+      ]
+     ],
+     "triangles": 0,
+     "rank": 5,
+     "radius": 960.0,
+     "certified": true
+    },
+    {
+     "uid": "typeab:201",
+     "level": 0,
+     "key": "-4928/3,-2875/168,-5696/4725,-81/1400",
+     "n_ext": 6,
+     "n_edges": 1,
+     "edges": [
+      [
+       "-98/27",
+       "-104/525"
+      ]
+     ],
+     "triangles": 0,
+     "rank": 5,
+     "radius": 480.0,
+     "certified": true
+    },
+    {
+     "uid": "typeab:2106",
+     "level": 1,
+     "key": "-51200/693,-11825/2016,-497/990,-9163/92160",
+     "n_ext": 5,
+     "n_edges": 3,
+     "edges": [
+      [
+       "-10989/280",
+       "-19035/9856"
+      ],
+      [
+       "-10989/280",
+       "-551/3080"
+      ],
+      [
+       "-17577/1760",
+       "-551/3080"
+      ]
+     ],
+     "triangles": 0,
+     "rank": 4,
+     "radius": 960.0,
+     "certified": true
+    },
+    {
+     "uid": "typeab:494",
+     "level": 0,
+     "key": "-51200/693,-11825/2016,-497/990,-9163/92160",
+     "n_ext": 5,
+     "n_edges": 3,
+     "edges": [
+      [
+       "-10989/280",
+       "-19035/9856"
+      ],
+      [
+       "-10989/280",
+       "-551/3080"
+      ],
+      [
+       "-17577/1760",
+       "-551/3080"
+      ]
+     ],
+     "triangles": 0,
+     "rank": 4,
+     "radius": 480.0,
+     "certified": true
+    },
+    {
+     "uid": "typeab:166",
+     "level": 0,
+     "key": "-1100/63,-95/112,-243/560,-1147/5040",
+     "n_ext": 5,
+     "n_edges": 2,
+     "edges": [
+      [
+       "-7820/567",
+       "-38269/6480"
+      ],
+      [
+       "-7820/567",
+       "-196/45"
+      ]
+     ],
+     "triangles": 0,
+     "rank": 4,
+     "radius": 480.0,
+     "certified": true
+    },
+    {
+     "uid": "typeab:1778",
+     "level": 1,
+     "key": "-1100/63,-95/112,-243/560,-1147/5040",
+     "n_ext": 5,
+     "n_edges": 2,
+     "edges": [
+      [
+       "-7820/567",
+       "-38269/6480"
+      ],
+      [
+       "-7820/567",
+       "-196/45"
+      ]
+     ],
+     "triangles": 0,
+     "rank": 4,
+     "radius": 960.0,
+     "certified": true
+    }
+   ],
+   "non_ok_units": [],
+   "uncertified_units": [],
+   "status_after": {
+    "utc": "2026-09-25T13:44:59+00:00",
+    "reason": "stop: budget (a unit was interrupted and left queued)",
+    "counters": {
+     "seed_polls": 11,
+     "seeds_read": 118,
+     "queued": 1612,
+     "enqueued_Q4": 529,
+     "enqueued_Q5": 1083,
+     "sextuples_new": 37,
+     "sextuples_from_seedfile": 36,
+     "almost_new": 5,
+     "sextuples_novel": 26,
+     "corpus_anomalies": 0,
+     "units_done": 2199,
+     "units_Q5": 1323,
+     "units_Q5_L0": 1083,
+     "outcome_ok": 2199,
+     "certified_Q5": 1323,
+     "points": 9842453,
+     "quadruple_graphs": 863,
+     "units_Q4": 876,
+     "units_Q4_L0": 529,
+     "certified_Q4": 876,
+     "sextuples_from_miner:Q4": 1,
+     "units_Q5_L1": 240,
+     "units_Q4_L1": 347
+    },
+    "queue": 1612,
+    "x_histogram": {
+     "Q5": {
+      "0": 973,
+      "1": 342,
+      "2": 8
+     },
+     "Q4": {
+      "2": 13,
+      "3": 432,
+      "4": 389,
+      "5": 36,
+      "6": 6
+     }
+    },
+    "timing_this_process": {
+     "checkpoints": 41,
+     "checkpoint_seconds": 0.36841297149658203,
+     "unit_seconds_Q5": 1422.4406216144562,
+     "units_run_Q5": 1323,
+     "unit_seconds_Q4": 674.9598784446716,
+     "units_run_Q4": 876
+    }
+   }
+  }
+ },
+ "corpus": {
+  "sextuples_total": 2224,
+  "sextuples_before_gate": 1626,
+  "sextuples_stored_in_gate": 598,
+  "by_source": {
+   "seedfile": 598
+  },
+  "by_search": {
+   "main/seedfile": 574,
+   "typeab/seedfile": 24
+  },
+  "novel_in_gate": 598,
+  "novel_recheck_in_gate": 598,
+  "zero_square_in_gate": 0,
+  "unverified_in_gate": 0,
+  "seedfile_by_file": {
+   "dkms_fast.jsonl": 222,
+   "order3.jsonl": 352,
+   "seeds_typeab.jsonl": 24
+  },
+  "found_by_miner_in_gate": [],
+  "found_by_miner_ever": [
+   {
+    "key": "-33215/6624,-322/65,-339416/121095,-43173/25760,17152/94185,46805/235872",
+    "source": "miner:Q4",
+    "run_id": "miner-20260925T082116Z-18866-69a908",
+    "search_id": "main",
+    "stored_utc": "2026-09-25T08:29:27+00:00"
+   }
+  ],
+  "almost_total": 5,
+  "almost_before_gate": 5,
+  "almost_in_gate": [],
+  "almost_all": [
+   {
+    "key": "-1100/63,-7820/567,-38269/6480,-196/45,-95/112,-243/560,-1147/5040",
+    "novel": false,
+    "known_as": "Gibbs 2016 almost-septuple (seed 1)",
+    "stored_utc": "2026-09-25T08:21:16+00:00",
+    "source": "miner:join5",
+    "search_id": "main"
+   },
+   {
+    "key": "-191840/273,-7657/420,-480/91,-441/260,-43953/39605,-425/1092,-13/105",
+    "novel": false,
+    "known_as": "Gibbs 2016 almost-septuple (seed 2)",
+    "stored_utc": "2026-09-25T08:21:16+00:00",
+    "source": "miner:join5",
+    "search_id": "main"
+   },
+   {
+    "key": "-51200/693,-10989/280,-11825/2016,-19035/9856,-497/990,-551/3080,-9163/92160",
+    "novel": false,
+    "known_as": "derived from sextuples [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {551/3080, 10989/280}] and [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {19035/9856, 10989/280}]",
+    "stored_utc": "2026-09-25T08:21:16+00:00",
+    "source": "miner:join5",
+    "search_id": "main"
+   },
+   {
+    "key": "-51200/693,-10989/280,-17577/1760,-11825/2016,-497/990,-551/3080,-9163/92160",
+    "novel": false,
+    "known_as": "derived from sextuples [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {17577/1760, 551/3080}] and [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {551/3080, 10989/280}]",
+    "stored_utc": "2026-09-25T08:21:16+00:00",
+    "source": "miner:join5",
+    "search_id": "main"
+   },
+   {
+    "key": "-166600/37,-7344/185,-518/45,-4004/1665,-216/185,-100/333,-25900/690561",
+    "novel": false,
+    "known_as": "Gibbs 2016 almost-septuple (seed 3)",
+    "stored_utc": "2026-09-25T08:21:16+00:00",
+    "source": "miner:join5",
+    "search_id": "main"
+   }
+  ],
+  "quintuples_multi_total": 0,
+  "quintuples_multi": [],
+  "quadruple_graphs_total": 4338,
+  "quadruple_graphs_before_gate": 1603,
+  "quadruple_graphs_in_gate": 2735,
+  "qg_by_search_in_gate": {
+   "main": 2378,
+   "typeab": 357
+  },
+  "qg_n_ext_hist_all": {
+   "3": 3149,
+   "4": 1164,
+   "5": 22,
+   "6": 3
+  },
+  "qg_n_edges_hist_all": {
+   "1": 4313,
+   "2": 24,
+   "3": 1
+  },
+  "qg_n_ext_hist_gate": {
+   "3": 1973,
+   "4": 757,
+   "5": 5
+  },
+  "qg_n_edges_hist_gate": {
+   "1": 2735
+  },
+  "qg_max_edges_in_a_vertex_triple_hist_all": {
+   "1": 4314,
+   "2": 24
+  },
+  "qg_max_edges_in_a_vertex_triple_hist_gate": {
+   "1": 2735
+  },
+  "qg_2paths_summary": {
+   "graphs": 24,
+   "paths": 25,
+   "distinct_almost_septuples": 5,
+   "all_in_corpus_almost": true,
+   "in_known_py": {
+    "Gibbs 2016 almost-septuple (seed 1)": 5,
+    "Gibbs 2016 almost-septuple (seed 3)": 5,
+    "Gibbs 2016 almost-septuple (seed 2)": 5,
+    "derived from sextuples [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {551/3080, 10989/280}] and [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {19035/9856, 10989/280}]": 5,
+    "derived from sextuples [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {17577/1760, 551/3080}] and [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {551/3080, 10989/280}]": 5
+   }
+  },
+  "qg_with_2_edges_in_a_triple": [
+   {
+    "quadruple": [
+     "-1100/63",
+     "-95/112",
+     "-243/560",
+     "-1147/5040"
+    ],
+    "extensions": [
+     "-148332800/227529",
+     "-7820/567",
+     "-38269/6480",
+     "-196/45",
+     "-3992962176/2302014245"
+    ],
+    "edges": [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "paths": [
+     {
+      "triple": [
+       1,
+       2,
+       3
+      ],
+      "missing_pair": [
+       2,
+       3
+      ],
+      "missing_value_digits": 7,
+      "missing_value_sign": "+",
+      "square_mod_p": "23/57",
+      "almost_septuple_key": "-1100/63,-7820/567,-38269/6480,-196/45,-95/112,-243/560,-1147/5040",
+      "in_corpus_almost": true,
+      "in_known_py": "Gibbs 2016 almost-septuple (seed 1)"
+     }
+    ],
+    "search_id": "main",
+    "unit_index": 49,
+    "stored_utc": "2026-09-25T08:21:37+00:00",
+    "novel": true,
+    "quadruple_known_as": null
+   },
+   {
+    "quadruple": [
+     "-7344/185",
+     "-518/45",
+     "-4004/1665",
+     "-216/185"
+    ],
+    "extensions": [
+     "-166600/37",
+     "-100/333",
+     "-68335300/595018449",
+     "-25900/690561",
+     "453753200/18200438281"
+    ],
+    "edges": [
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "paths": [
+     {
+      "triple": [
+       0,
+       1,
+       3
+      ],
+      "missing_pair": [
+       0,
+       1
+      ],
+      "missing_value_digits": 8,
+      "missing_value_sign": "+",
+      "square_mod_p": "28/58",
+      "almost_septuple_key": "-166600/37,-7344/185,-518/45,-4004/1665,-216/185,-100/333,-25900/690561",
+      "in_corpus_almost": true,
+      "in_known_py": "Gibbs 2016 almost-septuple (seed 3)"
+     }
+    ],
+    "search_id": "main",
+    "unit_index": 78,
+    "stored_utc": "2026-09-25T08:21:44+00:00",
+    "novel": true,
+    "quadruple_known_as": null
+   },
+   {
+    "quadruple": [
+     "-7657/420",
+     "-480/91",
+     "-441/260",
+     "-425/1092"
+    ],
+    "extensions": [
+     "-191840/273",
+     "-43953/39605",
+     "-13/105",
+     "3323385/77249788"
+    ],
+    "edges": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ]
+    ],
+    "paths": [
+     {
+      "triple": [
+       0,
+       1,
+       2
+      ],
+      "missing_pair": [
+       1,
+       2
+      ],
+      "missing_value_digits": 6,
+      "missing_value_sign": "+",
+      "square_mod_p": "29/55",
+      "almost_septuple_key": "-191840/273,-7657/420,-480/91,-441/260,-43953/39605,-425/1092,-13/105",
+      "in_corpus_almost": true,
+      "in_known_py": "Gibbs 2016 almost-septuple (seed 2)"
+     }
+    ],
+    "search_id": "main",
+    "unit_index": 84,
+    "stored_utc": "2026-09-25T08:21:46+00:00",
+    "novel": true,
+    "quadruple_known_as": null
+   },
+   {
+    "quadruple": [
+     "-1100/63",
+     "-7820/567",
+     "-95/112",
+     "-243/560"
+    ],
+    "extensions": [
+     "-38269/6480",
+     "-196/45",
+     "-17182595584/17487106605",
+     "-1147/5040",
+     "-1353429/59030480",
+     "5987996/106306605"
+    ],
+    "edges": [
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "paths": [
+     {
+      "triple": [
+       0,
+       1,
+       3
+      ],
+      "missing_pair": [
+       0,
+       1
+      ],
+      "missing_value_digits": 7,
+      "missing_value_sign": "+",
+      "square_mod_p": "23/57",
+      "almost_septuple_key": "-1100/63,-7820/567,-38269/6480,-196/45,-95/112,-243/560,-1147/5040",
+      "in_corpus_almost": true,
+      "in_known_py": "Gibbs 2016 almost-septuple (seed 1)"
+     }
+    ],
+    "search_id": "main",
+    "unit_index": 96,
+    "stored_utc": "2026-09-25T08:21:47+00:00",
+    "novel": true,
+    "quadruple_known_as": null
+   },
+   {
+    "quadruple": [
+     "-1100/63",
+     "-7820/567",
+     "-95/112",
+     "-1147/5040"
+    ],
+    "extensions": [
+     "-38269/6480",
+     "-196/45",
+     "-192042700416/93506915045",
+     "-243/560",
+     "2012425884/35139859445"
+    ],
+    "edges": [
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "paths": [
+     {
+      "triple": [
+       0,
+       1,
+       3
+      ],
+      "missing_pair": [
+       0,
+       1
+      ],
+      "missing_value_digits": 7,
+      "missing_value_sign": "+",
+      "square_mod_p": "23/57",
+      "almost_septuple_key": "-1100/63,-7820/567,-38269/6480,-196/45,-95/112,-243/560,-1147/5040",
+      "in_corpus_almost": true,
+      "in_known_py": "Gibbs 2016 almost-septuple (seed 1)"
+     }
+    ],
+    "search_id": "main",
+    "unit_index": 97,
+    "stored_utc": "2026-09-25T08:21:48+00:00",
+    "novel": true,
+    "quadruple_known_as": null
+   },
+   {
+    "quadruple": [
+     "-1100/63",
+     "-7820/567",
+     "-243/560",
+     "-1147/5040"
+    ],
+    "extensions": [
+     "-38269/6480",
+     "-196/45",
+     "-95/112",
+     "31362532339600/558329782774009"
+    ],
+    "edges": [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "paths": [
+     {
+      "triple": [
+       0,
+       1,
+       2
+      ],
+      "missing_pair": [
+       0,
+       1
+      ],
+      "missing_value_digits": 7,
+      "missing_value_sign": "+",
+      "square_mod_p": "23/57",
+      "almost_septuple_key": "-1100/63,-7820/567,-38269/6480,-196/45,-95/112,-243/560,-1147/5040",
+      "in_corpus_almost": true,
+      "in_known_py": "Gibbs 2016 almost-septuple (seed 1)"
+     }
+    ],
+    "search_id": "main",
+    "unit_index": 98,
+    "stored_utc": "2026-09-25T08:21:48+00:00",
+    "novel": true,
+    "quadruple_known_as": null
+   },
+   {
+    "quadruple": [
+     "-7820/567",
+     "-95/112",
+     "-243/560",
+     "-1147/5040"
+    ],
+    "extensions": [
+     "-344960/81",
+     "-1100/63",
+     "-38269/6480",
+     "-196/45",
+     "-80244136139776/59015809191645"
+    ],
+    "edges": [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "paths": [
+     {
+      "triple": [
+       1,
+       2,
+       3
+      ],
+      "missing_pair": [
+       2,
+       3
+      ],
+      "missing_value_digits": 7,
+      "missing_value_sign": "+",
+      "square_mod_p": "23/57",
+      "almost_septuple_key": "-1100/63,-7820/567,-38269/6480,-196/45,-95/112,-243/560,-1147/5040",
+      "in_corpus_almost": true,
+      "in_known_py": "Gibbs 2016 almost-septuple (seed 1)"
+     }
+    ],
+    "search_id": "main",
+    "unit_index": 102,
+    "stored_utc": "2026-09-25T08:21:48+00:00",
+    "novel": true,
+    "quadruple_known_as": null
+   },
+   {
+    "quadruple": [
+     "-51200/693",
+     "-10989/280",
+     "-11825/2016",
+     "-497/990"
+    ],
+    "extensions": [
+     "-19035/9856",
+     "-551/3080",
+     "-9163/92160",
+     "-10045/247192",
+     "768663/66239360"
+    ],
+    "edges": [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "paths": [
+     {
+      "triple": [
+       0,
+       1,
+       2
+      ],
+      "missing_pair": [
+       0,
+       1
+      ],
+      "missing_value_digits": 7,
+      "missing_value_sign": "+",
+      "square_mod_p": "25/57",
+      "almost_septuple_key": "-51200/693,-10989/280,-11825/2016,-19035/9856,-497/990,-551/3080,-9163/92160",
+      "in_corpus_almost": true,
+      "in_known_py": "derived from sextuples [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {551/3080, 10989/280}] and [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {19035/9856, 10989/280}]"
+     }
+    ],
+    "search_id": "main",
+    "unit_index": 150,
+    "stored_utc": "2026-09-25T08:22:04+00:00",
+    "novel": true,
+    "quadruple_known_as": null
+   },
+   {
+    "quadruple": [
+     "-51200/693",
+     "-11825/2016",
+     "-497/990",
+     "-551/3080"
+    ],
+    "extensions": [
+     "-10989/280",
+     "-17577/1760",
+     "-237365667/50985640",
+     "-307436283/472243840",
+     "-9163/92160"
+    ],
+    "edges": [
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      4
+     ]
+    ],
+    "paths": [
+     {
+      "triple": [
+       0,
+       1,
+       4
+      ],
+      "missing_pair": [
+       0,
+       1
+      ],
+      "missing_value_digits": 7,
+      "missing_value_sign": "+",
+      "square_mod_p": "22/57",
+      "almost_septuple_key": "-51200/693,-10989/280,-17577/1760,-11825/2016,-497/990,-551/3080,-9163/92160",
+      "in_corpus_almost": true,
+      "in_known_py": "derived from sextuples [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {17577/1760, 551/3080}] and [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {551/3080, 10989/280}]"
+     }
+    ],
+    "search_id": "main",
+    "unit_index": 156,
+    "stored_utc": "2026-09-25T08:22:05+00:00",
+    "novel": true,
+    "quadruple_known_as": null
+   },
+   {
+    "quadruple": [
+     "-51200/693",
+     "-10989/280",
+     "-11825/2016",
+     "-9163/92160"
+    ],
+    "extensions": [
+     "-19035/9856",
+     "-497/990",
+     "-551/3080",
+     "277587848475/20600815657048"
+    ],
+    "edges": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "paths": [
+     {
+      "triple": [
+       0,
+       1,
+       2
+      ],
+      "missing_pair": [
+       0,
+       2
+      ],
+      "missing_value_digits": 7,
+      "missing_value_sign": "+",
+      "square_mod_p": "25/57",
+      "almost_septuple_key": "-51200/693,-10989/280,-11825/2016,-19035/9856,-497/990,-551/3080,-9163/92160",
+      "in_corpus_almost": true,
+      "in_known_py": "derived from sextuples [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {551/3080, 10989/280}] and [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {19035/9856, 10989/280}]"
+     }
+    ],
+    "search_id": "main",
+    "unit_index": 200,
+    "stored_utc": "2026-09-25T08:22:18+00:00",
+    "novel": true,
+    "quadruple_known_as": null
+   },
+   {
+    "quadruple": [
+     "-51200/693",
+     "-10989/280",
+     "-497/990",
+     "-9163/92160"
+    ],
+    "extensions": [
+     "-11825/2016",
+     "-19035/9856",
+     "-551/3080",
+     "-2003958599/166298760320"
+    ],
+    "edges": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ]
+    ],
+    "paths": [
+     {
+      "triple": [
+       0,
+       1,
+       2
+      ],
+      "missing_pair": [
+       1,
+       2
+      ],
+      "missing_value_digits": 7,
+      "missing_value_sign": "+",
+      "square_mod_p": "25/57",
+      "almost_septuple_key": "-51200/693,-10989/280,-11825/2016,-19035/9856,-497/990,-551/3080,-9163/92160",
+      "in_corpus_almost": true,
+      "in_known_py": "derived from sextuples [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {551/3080, 10989/280}] and [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {19035/9856, 10989/280}]"
+     }
+    ],
+    "search_id": "main",
+    "unit_index": 202,
+    "stored_utc": "2026-09-25T08:22:18+00:00",
+    "novel": true,
+    "quadruple_known_as": null
+   },
+   {
+    "quadruple": [
+     "-51200/693",
+     "-11825/2016",
+     "-497/990",
+     "-9163/92160"
+    ],
+    "extensions": [
+     "-10989/280",
+     "-17577/1760",
+     "-19035/9856",
+     "-40014926235/38308421536",
+     "-551/3080"
+    ],
+    "edges": [
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      4
+     ]
+    ],
+    "paths": [
+     {
+      "triple": [
+       0,
+       1,
+       4
+      ],
+      "missing_pair": [
+       0,
+       1
+      ],
+      "missing_value_digits": 7,
+      "missing_value_sign": "+",
+      "square_mod_p": "22/57",
+      "almost_septuple_key": "-51200/693,-10989/280,-17577/1760,-11825/2016,-497/990,-551/3080,-9163/92160",
+      "in_corpus_almost": true,
+      "in_known_py": "derived from sextuples [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {17577/1760, 551/3080}] and [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {551/3080, 10989/280}]"
+     },
+     {
+      "triple": [
+       0,
+       2,
+       4
+      ],
+      "missing_pair": [
+       2,
+       4
+      ],
+      "missing_value_digits": 7,
+      "missing_value_sign": "+",
+      "square_mod_p": "25/57",
+      "almost_septuple_key": "-51200/693,-10989/280,-11825/2016,-19035/9856,-497/990,-551/3080,-9163/92160",
+      "in_corpus_almost": true,
+      "in_known_py": "derived from sextuples [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {551/3080, 10989/280}] and [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {19035/9856, 10989/280}]"
+     }
+    ],
+    "search_id": "main",
+    "unit_index": 204,
+    "stored_utc": "2026-09-25T08:22:19+00:00",
+    "novel": false,
+    "quadruple_known_as": "Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions"
+   },
+   {
+    "quadruple": [
+     "-10989/280",
+     "-11825/2016",
+     "-497/990",
+     "-9163/92160"
+    ],
+    "extensions": [
+     "-51200/693",
+     "-44449280/2988293",
+     "-19035/9856",
+     "-2797106688/4532127985",
+     "-551/3080"
+    ],
+    "edges": [
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      4
+     ]
+    ],
+    "paths": [
+     {
+      "triple": [
+       0,
+       2,
+       4
+      ],
+      "missing_pair": [
+       2,
+       4
+      ],
+      "missing_value_digits": 7,
+      "missing_value_sign": "+",
+      "square_mod_p": "25/57",
+      "almost_septuple_key": "-51200/693,-10989/280,-11825/2016,-19035/9856,-497/990,-551/3080,-9163/92160",
+      "in_corpus_almost": true,
+      "in_known_py": "derived from sextuples [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {551/3080, 10989/280}] and [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {19035/9856, 10989/280}]"
+     }
+    ],
+    "search_id": "main",
+    "unit_index": 207,
+    "stored_utc": "2026-09-25T08:22:19+00:00",
+    "novel": true,
+    "quadruple_known_as": null
+   },
+   {
+    "quadruple": [
+     "-51200/693",
+     "-11825/2016",
+     "-551/3080",
+     "-9163/92160"
+    ],
+    "extensions": [
+     "-10989/280",
+     "-17577/1760",
+     "-3046018835097/1183042787960",
+     "-497/990"
+    ],
+    "edges": [
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "paths": [
+     {
+      "triple": [
+       0,
+       1,
+       3
+      ],
+      "missing_pair": [
+       0,
+       1
+      ],
+      "missing_value_digits": 7,
+      "missing_value_sign": "+",
+      "square_mod_p": "22/57",
+      "almost_septuple_key": "-51200/693,-10989/280,-17577/1760,-11825/2016,-497/990,-551/3080,-9163/92160",
+      "in_corpus_almost": true,
+      "in_known_py": "derived from sextuples [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {17577/1760, 551/3080}] and [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {551/3080, 10989/280}]"
+     }
+    ],
+    "search_id": "main",
+    "unit_index": 215,
+    "stored_utc": "2026-09-25T08:22:20+00:00",
+    "novel": true,
+    "quadruple_known_as": null
+   },
+   {
+    "quadruple": [
+     "-51200/693",
+     "-497/990",
+     "-551/3080",
+     "-9163/92160"
+    ],
+    "extensions": [
+     "-11308869/4480",
+     "-588302393/4312440",
+     "-10989/280",
+     "-2791733175/152915072",
+     "-17577/1760",
+     "-11825/2016"
+    ],
+    "edges": [
+     [
+      2,
+      5
+     ],
+     [
+      4,
+      5
+     ]
+    ],
+    "paths": [
+     {
+      "triple": [
+       2,
+       4,
+       5
+      ],
+      "missing_pair": [
+       2,
+       4
+      ],
+      "missing_value_digits": 7,
+      "missing_value_sign": "+",
+      "square_mod_p": "22/57",
+      "almost_septuple_key": "-51200/693,-10989/280,-17577/1760,-11825/2016,-497/990,-551/3080,-9163/92160",
+      "in_corpus_almost": true,
+      "in_known_py": "derived from sextuples [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {17577/1760, 551/3080}] and [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {551/3080, 10989/280}]"
+     }
+    ],
+    "search_id": "main",
+    "unit_index": 216,
+    "stored_utc": "2026-09-25T08:22:20+00:00",
+    "novel": true,
+    "quadruple_known_as": null
+   },
+   {
+    "quadruple": [
+     "-11825/2016",
+     "-497/990",
+     "-551/3080",
+     "-9163/92160"
+    ],
+    "extensions": [
+     "-51200/693",
+     "-10989/280",
+     "-5749747200/311397317",
+     "-17577/1760",
+     "-7918815744/6246440695"
+    ],
+    "edges": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      3
+     ]
+    ],
+    "paths": [
+     {
+      "triple": [
+       0,
+       1,
+       3
+      ],
+      "missing_pair": [
+       1,
+       3
+      ],
+      "missing_value_digits": 7,
+      "missing_value_sign": "+",
+      "square_mod_p": "22/57",
+      "almost_septuple_key": "-51200/693,-10989/280,-17577/1760,-11825/2016,-497/990,-551/3080,-9163/92160",
+      "in_corpus_almost": true,
+      "in_known_py": "derived from sextuples [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {17577/1760, 551/3080}] and [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {551/3080, 10989/280}]"
+     }
+    ],
+    "search_id": "main",
+    "unit_index": 219,
+    "stored_utc": "2026-09-25T08:22:20+00:00",
+    "novel": true,
+    "quadruple_known_as": null
+   },
+   {
+    "quadruple": [
+     "-191840/273",
+     "-7657/420",
+     "-480/91",
+     "-441/260"
+    ],
+    "extensions": [
+     "-43953/39605",
+     "-425/1092",
+     "-13/105",
+     "-8192136148643031/643475297499518435"
+    ],
+    "edges": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "paths": [
+     {
+      "triple": [
+       0,
+       1,
+       2
+      ],
+      "missing_pair": [
+       0,
+       2
+      ],
+      "missing_value_digits": 6,
+      "missing_value_sign": "+",
+      "square_mod_p": "29/55",
+      "almost_septuple_key": "-191840/273,-7657/420,-480/91,-441/260,-43953/39605,-425/1092,-13/105",
+      "in_corpus_almost": true,
+      "in_known_py": "Gibbs 2016 almost-septuple (seed 2)"
+     }
+    ],
+    "search_id": "main",
+    "unit_index": 315,
+    "stored_utc": "2026-09-25T08:22:47+00:00",
+    "novel": true,
+    "quadruple_known_as": null
+   },
+   {
+    "quadruple": [
+     "-191840/273",
+     "-7657/420",
+     "-480/91",
+     "-425/1092"
+    ],
+    "extensions": [
+     "-441/260",
+     "-43953/39605",
+     "-13/105",
+     "-267706257/6080630645",
+     "-442339995552/37923213422645"
+    ],
+    "edges": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ]
+    ],
+    "paths": [
+     {
+      "triple": [
+       0,
+       1,
+       2
+      ],
+      "missing_pair": [
+       1,
+       2
+      ],
+      "missing_value_digits": 6,
+      "missing_value_sign": "+",
+      "square_mod_p": "29/55",
+      "almost_septuple_key": "-191840/273,-7657/420,-480/91,-441/260,-43953/39605,-425/1092,-13/105",
+      "in_corpus_almost": true,
+      "in_known_py": "Gibbs 2016 almost-septuple (seed 2)"
+     }
+    ],
+    "search_id": "main",
+    "unit_index": 316,
+    "stored_utc": "2026-09-25T08:22:47+00:00",
+    "novel": true,
+    "quadruple_known_as": null
+   },
+   {
+    "quadruple": [
+     "-191840/273",
+     "-7657/420",
+     "-441/260",
+     "-425/1092"
+    ],
+    "extensions": [
+     "-480/91",
+     "-43953/39605",
+     "-13/105",
+     "-702643514878305/14410003496722276"
+    ],
+    "edges": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ]
+    ],
+    "paths": [
+     {
+      "triple": [
+       0,
+       1,
+       2
+      ],
+      "missing_pair": [
+       1,
+       2
+      ],
+      "missing_value_digits": 6,
+      "missing_value_sign": "+",
+      "square_mod_p": "29/55",
+      "almost_septuple_key": "-191840/273,-7657/420,-480/91,-441/260,-43953/39605,-425/1092,-13/105",
+      "in_corpus_almost": true,
+      "in_known_py": "Gibbs 2016 almost-septuple (seed 2)"
+     }
+    ],
+    "search_id": "main",
+    "unit_index": 318,
+    "stored_utc": "2026-09-25T08:22:47+00:00",
+    "novel": true,
+    "quadruple_known_as": null
+   },
+   {
+    "quadruple": [
+     "-191840/273",
+     "-480/91",
+     "-441/260",
+     "-425/1092"
+    ],
+    "extensions": [
+     "-7657/420",
+     "-43953/39605",
+     "-590932836/1571619035",
+     "-5606898297/26625293645",
+     "-13/105"
+    ],
+    "edges": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      4
+     ]
+    ],
+    "paths": [
+     {
+      "triple": [
+       0,
+       1,
+       4
+      ],
+      "missing_pair": [
+       1,
+       4
+      ],
+      "missing_value_digits": 6,
+      "missing_value_sign": "+",
+      "square_mod_p": "29/55",
+      "almost_septuple_key": "-191840/273,-7657/420,-480/91,-441/260,-43953/39605,-425/1092,-13/105",
+      "in_corpus_almost": true,
+      "in_known_py": "Gibbs 2016 almost-septuple (seed 2)"
+     }
+    ],
+    "search_id": "main",
+    "unit_index": 321,
+    "stored_utc": "2026-09-25T08:22:48+00:00",
+    "novel": true,
+    "quadruple_known_as": null
+   },
+   {
+    "quadruple": [
+     "-7344/185",
+     "-518/45",
+     "-4004/1665",
+     "-25900/690561"
+    ],
+    "extensions": [
+     "-166600/37",
+     "-370675928700/67029531853",
+     "-216/185",
+     "-100/333",
+     "-755043536/17720293265"
+    ],
+    "edges": [
+     [
+      0,
+      2
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "paths": [
+     {
+      "triple": [
+       0,
+       2,
+       3
+      ],
+      "missing_pair": [
+       0,
+       3
+      ],
+      "missing_value_digits": 8,
+      "missing_value_sign": "+",
+      "square_mod_p": "28/58",
+      "almost_septuple_key": "-166600/37,-7344/185,-518/45,-4004/1665,-216/185,-100/333,-25900/690561",
+      "in_corpus_almost": true,
+      "in_known_py": "Gibbs 2016 almost-septuple (seed 3)"
+     }
+    ],
+    "search_id": "main",
+    "unit_index": 602,
+    "stored_utc": "2026-09-25T08:23:58+00:00",
+    "novel": true,
+    "quadruple_known_as": null
+   },
+   {
+    "quadruple": [
+     "-7344/185",
+     "-518/45",
+     "-216/185",
+     "-25900/690561"
+    ],
+    "extensions": [
+     "-166600/37",
+     "-23029900/1906573",
+     "-4004/1665",
+     "-100/333",
+     "-1777256/13188465"
+    ],
+    "edges": [
+     [
+      0,
+      2
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "paths": [
+     {
+      "triple": [
+       0,
+       2,
+       3
+      ],
+      "missing_pair": [
+       0,
+       3
+      ],
+      "missing_value_digits": 8,
+      "missing_value_sign": "+",
+      "square_mod_p": "28/58",
+      "almost_septuple_key": "-166600/37,-7344/185,-518/45,-4004/1665,-216/185,-100/333,-25900/690561",
+      "in_corpus_almost": true,
+      "in_known_py": "Gibbs 2016 almost-septuple (seed 3)"
+     }
+    ],
+    "search_id": "main",
+    "unit_index": 603,
+    "stored_utc": "2026-09-25T08:23:58+00:00",
+    "novel": true,
+    "quadruple_known_as": null
+   },
+   {
+    "quadruple": [
+     "-7344/185",
+     "-4004/1665",
+     "-216/185",
+     "-25900/690561"
+    ],
+    "extensions": [
+     "-166600/37",
+     "-1597743842/17917245",
+     "-518/45",
+     "-75700150/53772889",
+     "-100/333"
+    ],
+    "edges": [
+     [
+      0,
+      2
+     ],
+     [
+      2,
+      4
+     ]
+    ],
+    "paths": [
+     {
+      "triple": [
+       0,
+       2,
+       4
+      ],
+      "missing_pair": [
+       0,
+       4
+      ],
+      "missing_value_digits": 8,
+      "missing_value_sign": "+",
+      "square_mod_p": "28/58",
+      "almost_septuple_key": "-166600/37,-7344/185,-518/45,-4004/1665,-216/185,-100/333,-25900/690561",
+      "in_corpus_almost": true,
+      "in_known_py": "Gibbs 2016 almost-septuple (seed 3)"
+     }
+    ],
+    "search_id": "main",
+    "unit_index": 604,
+    "stored_utc": "2026-09-25T08:23:58+00:00",
+    "novel": true,
+    "quadruple_known_as": null
+   },
+   {
+    "quadruple": [
+     "-518/45",
+     "-4004/1665",
+     "-216/185",
+     "-25900/690561"
+    ],
+    "extensions": [
+     "-166600/37",
+     "-7344/185",
+     "-100/333",
+     "-1414452996/6859045385"
+    ],
+    "edges": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "paths": [
+     {
+      "triple": [
+       0,
+       1,
+       2
+      ],
+      "missing_pair": [
+       0,
+       2
+      ],
+      "missing_value_digits": 8,
+      "missing_value_sign": "+",
+      "square_mod_p": "28/58",
+      "almost_septuple_key": "-166600/37,-7344/185,-518/45,-4004/1665,-216/185,-100/333,-25900/690561",
+      "in_corpus_almost": true,
+      "in_known_py": "Gibbs 2016 almost-septuple (seed 3)"
+     }
+    ],
+    "search_id": "main",
+    "unit_index": 605,
+    "stored_utc": "2026-09-25T08:23:59+00:00",
+    "novel": true,
+    "quadruple_known_as": null
+   }
+  ],
+  "qg_largest_all": [
+   {
+    "quadruple": [
+     "-1100/63",
+     "-7820/567",
+     "-95/112",
+     "-243/560"
+    ],
+    "n_ext": 6,
+    "extensions": [
+     "-38269/6480",
+     "-196/45",
+     "-17182595584/17487106605",
+     "-1147/5040",
+     "-1353429/59030480",
+     "5987996/106306605"
+    ],
+    "edges": [
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "degrees": [
+     1,
+     1,
+     0,
+     2,
+     0,
+     0
+    ],
+    "triangles": [],
+    "novel": true,
+    "quadruple_known_as": null,
+    "engine": {
+     "triple": [
+      "-1100/63",
+      "-95/112",
+      "-243/560"
+     ],
+     "rank": 4,
+     "rank_bounds": [
+      4,
+      4
+     ],
+     "rank_certified": true,
+     "certified": true,
+     "radius": 120.0,
+     "radius_certified": 120.0,
+     "points": 357,
+     "saturation_bound": 1000
+    },
+    "search_id": "main",
+    "unit_index": 96,
+    "stored_utc": "2026-09-25T08:21:47+00:00"
+   },
+   {
+    "quadruple": [
+     "-51200/693",
+     "-497/990",
+     "-551/3080",
+     "-9163/92160"
+    ],
+    "n_ext": 6,
+    "extensions": [
+     "-11308869/4480",
+     "-588302393/4312440",
+     "-10989/280",
+     "-2791733175/152915072",
+     "-17577/1760",
+     "-11825/2016"
+    ],
+    "edges": [
+     [
+      2,
+      5
+     ],
+     [
+      4,
+      5
+     ]
+    ],
+    "degrees": [
+     0,
+     0,
+     1,
+     0,
+     1,
+     2
+    ],
+    "triangles": [],
+    "novel": true,
+    "quadruple_known_as": null,
+    "engine": {
+     "triple": [
+      "-51200/693",
+      "-497/990",
+      "-551/3080"
+     ],
+     "rank": 4,
+     "rank_bounds": [
+      4,
+      4
+     ],
+     "rank_certified": true,
+     "certified": true,
+     "radius": 120.0,
+     "radius_certified": 120.0,
+     "points": 425,
+     "saturation_bound": 1000
+    },
+    "search_id": "main",
+    "unit_index": 216,
+    "stored_utc": "2026-09-25T08:22:20+00:00"
+   },
+   {
+    "quadruple": [
+     "-4928/3",
+     "-2875/168",
+     "-5696/4725",
+     "-81/1400"
+    ],
+    "n_ext": 6,
+    "extensions": [
+     "-96849/350",
+     "-7694337252154322/1857424629984075",
+     "-98/27",
+     "-1549429/1376646",
+     "-3714303488/6103383075",
+     "-104/525"
+    ],
+    "edges": [
+     [
+      2,
+      5
+     ]
+    ],
+    "degrees": [
+     0,
+     0,
+     1,
+     0,
+     0,
+     1
+    ],
+    "triangles": [],
+    "novel": false,
+    "quadruple_known_as": "Gibbs 2016 quadruple with six quintuple extensions",
+    "engine": {
+     "triple": [
+      "-4928/3",
+      "-2875/168",
+      "-81/1400"
+     ],
+     "rank": 5,
+     "rank_bounds": [
+      5,
+      5
+     ],
+     "rank_certified": true,
+     "certified": true,
+     "radius": 120.0,
+     "radius_certified": 120.0,
+     "points": 1343,
+     "saturation_bound": 1000
+    },
+    "search_id": "main",
+    "unit_index": 69,
+    "stored_utc": "2026-09-25T08:21:43+00:00"
+   },
+   {
+    "quadruple": [
+     "-51200/693",
+     "-11825/2016",
+     "-497/990",
+     "-9163/92160"
+    ],
+    "n_ext": 5,
+    "extensions": [
+     "-10989/280",
+     "-17577/1760",
+     "-19035/9856",
+     "-40014926235/38308421536",
+     "-551/3080"
+    ],
+    "edges": [
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      4
+     ]
+    ],
+    "degrees": [
+     2,
+     1,
+     1,
+     0,
+     2
+    ],
+    "triangles": [],
+    "novel": false,
+    "quadruple_known_as": "Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions",
+    "engine": {
+     "triple": [
+      "-51200/693",
+      "-11825/2016",
+      "-9163/92160"
+     ],
+     "rank": 4,
+     "rank_bounds": [
+      4,
+      4
+     ],
+     "rank_certified": true,
+     "certified": true,
+     "radius": 120.0,
+     "radius_certified": 120.0,
+     "points": 392,
+     "saturation_bound": 1000
+    },
+    "search_id": "main",
+    "unit_index": 204,
+    "stored_utc": "2026-09-25T08:22:19+00:00"
+   },
+   {
+    "quadruple": [
+     "-10989/280",
+     "-11825/2016",
+     "-497/990",
+     "-9163/92160"
+    ],
+    "n_ext": 5,
+    "extensions": [
+     "-51200/693",
+     "-44449280/2988293",
+     "-19035/9856",
+     "-2797106688/4532127985",
+     "-551/3080"
+    ],
+    "edges": [
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      4
+     ]
+    ],
+    "degrees": [
+     2,
+     0,
+     1,
+     0,
+     1
+    ],
+    "triangles": [],
+    "novel": true,
+    "quadruple_known_as": null,
+    "engine": {
+     "triple": [
+      "-11825/2016",
+      "-497/990",
+      "-9163/92160"
+     ],
+     "rank": 4,
+     "rank_bounds": [
+      4,
+      4
+     ],
+     "rank_certified": true,
+     "certified": true,
+     "radius": 120.0,
+     "radius_certified": 120.0,
+     "points": 321,
+     "saturation_bound": 1000
+    },
+    "search_id": "main",
+    "unit_index": 207,
+    "stored_utc": "2026-09-25T08:22:19+00:00"
+   },
+   {
+    "quadruple": [
+     "-1100/63",
+     "-7820/567",
+     "-95/112",
+     "-1147/5040"
+    ],
+    "n_ext": 5,
+    "extensions": [
+     "-38269/6480",
+     "-196/45",
+     "-192042700416/93506915045",
+     "-243/560",
+     "2012425884/35139859445"
+    ],
+    "edges": [
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "degrees": [
+     1,
+     1,
+     0,
+     2,
+     0
+    ],
+    "triangles": [],
+    "novel": true,
+    "quadruple_known_as": null,
+    "engine": {
+     "triple": [
+      "-7820/567",
+      "-95/112",
+      "-1147/5040"
+     ],
+     "rank": 4,
+     "rank_bounds": [
+      4,
+      4
+     ],
+     "rank_certified": true,
+     "certified": true,
+     "radius": 120.0,
+     "radius_certified": 120.0,
+     "points": 325,
+     "saturation_bound": 1000
+    },
+    "search_id": "main",
+    "unit_index": 97,
+    "stored_utc": "2026-09-25T08:21:48+00:00"
+   },
+   {
+    "quadruple": [
+     "-1100/63",
+     "-95/112",
+     "-243/560",
+     "-1147/5040"
+    ],
+    "n_ext": 5,
+    "extensions": [
+     "-148332800/227529",
+     "-7820/567",
+     "-38269/6480",
+     "-196/45",
+     "-3992962176/2302014245"
+    ],
+    "edges": [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "degrees": [
+     0,
+     2,
+     1,
+     1,
+     0
+    ],
+    "triangles": [],
+    "novel": true,
+    "quadruple_known_as": null,
+    "engine": {
+     "triple": [
+      "-1100/63",
+      "-95/112",
+      "-243/560"
+     ],
+     "rank": 4,
+     "rank_bounds": [
+      4,
+      4
+     ],
+     "rank_certified": true,
+     "certified": true,
+     "radius": 120.0,
+     "radius_certified": 120.0,
+     "points": 357,
+     "saturation_bound": 1000
+    },
+    "search_id": "main",
+    "unit_index": 49,
+    "stored_utc": "2026-09-25T08:21:37+00:00"
+   },
+   {
+    "quadruple": [
+     "-11825/2016",
+     "-497/990",
+     "-551/3080",
+     "-9163/92160"
+    ],
+    "n_ext": 5,
+    "extensions": [
+     "-51200/693",
+     "-10989/280",
+     "-5749747200/311397317",
+     "-17577/1760",
+     "-7918815744/6246440695"
+    ],
+    "edges": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      3
+     ]
+    ],
+    "degrees": [
+     2,
+     1,
+     0,
+     1,
+     0
+    ],
+    "triangles": [],
+    "novel": true,
+    "quadruple_known_as": null,
+    "engine": {
+     "triple": [
+      "-11825/2016",
+      "-497/990",
+      "-9163/92160"
+     ],
+     "rank": 4,
+     "rank_bounds": [
+      4,
+      4
+     ],
+     "rank_certified": true,
+     "certified": true,
+     "radius": 120.0,
+     "radius_certified": 120.0,
+     "points": 321,
+     "saturation_bound": 1000
+    },
+    "search_id": "main",
+    "unit_index": 219,
+    "stored_utc": "2026-09-25T08:22:20+00:00"
+   },
+   {
+    "quadruple": [
+     "-191840/273",
+     "-480/91",
+     "-441/260",
+     "-425/1092"
+    ],
+    "n_ext": 5,
+    "extensions": [
+     "-7657/420",
+     "-43953/39605",
+     "-590932836/1571619035",
+     "-5606898297/26625293645",
+     "-13/105"
+    ],
+    "edges": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      4
+     ]
+    ],
+    "degrees": [
+     2,
+     1,
+     0,
+     0,
+     1
+    ],
+    "triangles": [],
+    "novel": true,
+    "quadruple_known_as": null,
+    "engine": {
+     "triple": [
+      "-191840/273",
+      "-480/91",
+      "-425/1092"
+     ],
+     "rank": 4,
+     "rank_bounds": [
+      4,
+      4
+     ],
+     "rank_certified": true,
+     "certified": true,
+     "radius": 120.0,
+     "radius_certified": 120.0,
+     "points": 407,
+     "saturation_bound": 1000
+    },
+    "search_id": "main",
+    "unit_index": 321,
+    "stored_utc": "2026-09-25T08:22:48+00:00"
+   },
+   {
+    "quadruple": [
+     "-191840/273",
+     "-7657/420",
+     "-480/91",
+     "-425/1092"
+    ],
+    "n_ext": 5,
+    "extensions": [
+     "-441/260",
+     "-43953/39605",
+     "-13/105",
+     "-267706257/6080630645",
+     "-442339995552/37923213422645"
+    ],
+    "edges": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ]
+    ],
+    "degrees": [
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "triangles": [],
+    "novel": true,
+    "quadruple_known_as": null,
+    "engine": {
+     "triple": [
+      "-191840/273",
+      "-7657/420",
+      "-480/91"
+     ],
+     "rank": 4,
+     "rank_bounds": [
+      4,
+      4
+     ],
+     "rank_certified": true,
+     "certified": true,
+     "radius": 120.0,
+     "radius_certified": 120.0,
+     "points": 251,
+     "saturation_bound": 1000
+    },
+    "search_id": "main",
+    "unit_index": 316,
+    "stored_utc": "2026-09-25T08:22:47+00:00"
+   },
+   {
+    "quadruple": [
+     "-51200/693",
+     "-10989/280",
+     "-11825/2016",
+     "-497/990"
+    ],
+    "n_ext": 5,
+    "extensions": [
+     "-19035/9856",
+     "-551/3080",
+     "-9163/92160",
+     "-10045/247192",
+     "768663/66239360"
+    ],
+    "edges": [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "degrees": [
+     1,
+     1,
+     2,
+     0,
+     0
+    ],
+    "triangles": [],
+    "novel": true,
+    "quadruple_known_as": null,
+    "engine": {
+     "triple": [
+      "-51200/693",
+      "-10989/280",
+      "-11825/2016"
+     ],
+     "rank": 4,
+     "rank_bounds": [
+      4,
+      4
+     ],
+     "rank_certified": true,
+     "certified": true,
+     "radius": 120.0,
+     "radius_certified": 120.0,
+     "points": 386,
+     "saturation_bound": 1000
+    },
+    "search_id": "main",
+    "unit_index": 150,
+    "stored_utc": "2026-09-25T08:22:04+00:00"
+   },
+   {
+    "quadruple": [
+     "-51200/693",
+     "-11825/2016",
+     "-497/990",
+     "-551/3080"
+    ],
+    "n_ext": 5,
+    "extensions": [
+     "-10989/280",
+     "-17577/1760",
+     "-237365667/50985640",
+     "-307436283/472243840",
+     "-9163/92160"
+    ],
+    "edges": [
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      4
+     ]
+    ],
+    "degrees": [
+     1,
+     1,
+     0,
+     0,
+     2
+    ],
+    "triangles": [],
+    "novel": true,
+    "quadruple_known_as": null,
+    "engine": {
+     "triple": [
+      "-51200/693",
+      "-11825/2016",
+      "-551/3080"
+     ],
+     "rank": 4,
+     "rank_bounds": [
+      4,
+      4
+     ],
+     "rank_certified": true,
+     "certified": true,
+     "radius": 120.0,
+     "radius_certified": 120.0,
+     "points": 345,
+     "saturation_bound": 1000
+    },
+    "search_id": "main",
+    "unit_index": 156,
+    "stored_utc": "2026-09-25T08:22:05+00:00"
+   }
+  ],
+  "qg_largest_gate": [
+   {
+    "quadruple": [
+     "-10664/1365",
+     "-1274/465",
+     "-156/1085",
+     "360/2821"
+    ],
+    "n_ext": 5,
+    "n_edges": 1,
+    "edges": [
+     [
+      0,
+      1
+     ]
+    ],
+    "novel": true,
+    "quadruple_known_as": null,
+    "engine": {
+     "triple": [
+      "-10664/1365",
+      "-1274/465",
+      "-156/1085"
+     ],
+     "rank": 4,
+     "rank_bounds": [
+      4,
+      4
+     ],
+     "rank_certified": true,
+     "certified": true,
+     "radius": 480.0,
+     "radius_certified": 480.0,
+     "points": 5987,
+     "saturation_bound": 1000
+    },
+    "search_id": "typeab",
+    "unit_index": 307
+   },
+   {
+    "quadruple": [
+     "-1813/1536",
+     "-637/600",
+     "-512/525",
+     "4743/5600"
+    ],
+    "n_ext": 5,
+    "n_edges": 1,
+    "edges": [
+     [
+      0,
+      2
+     ]
+    ],
+    "novel": true,
+    "quadruple_known_as": null,
+    "engine": {
+     "triple": [
+      "-1813/1536",
+      "-637/600",
+      "-512/525"
+     ],
+     "rank": 4,
+     "rank_bounds": [
+      4,
+      4
+     ],
+     "rank_certified": true,
+     "certified": true,
+     "radius": 480.0,
+     "radius_certified": 480.0,
+     "points": 7313,
+     "saturation_bound": 1000
+    },
+    "search_id": "typeab",
+    "unit_index": 174
+   },
+   {
+    "quadruple": [
+     "-20470994649/166627240",
+     "-48811304/19075875",
+     "-1542632/2757375",
+     "-13692483/36163000"
+    ],
+    "n_ext": 5,
+    "n_edges": 1,
+    "edges": [
+     [
+      0,
+      4
+     ]
+    ],
+    "novel": true,
+    "quadruple_known_as": null,
+    "engine": {
+     "triple": [
+      "-20470994649/166627240",
+      "-1542632/2757375",
+      "-13692483/36163000"
+     ],
+     "rank": 6,
+     "rank_bounds": [
+      6,
+      6
+     ],
+     "rank_certified": true,
+     "certified": true,
+     "radius": 120.0,
+     "radius_certified": 120.0,
+     "points": 440,
+     "saturation_bound": 1000
+    },
+    "search_id": "main",
+    "unit_index": 5477
+   },
+   {
+    "quadruple": [
+     "-2750/819",
+     "-10948/3575",
+     "-308/117",
+     "-15808/17325"
+    ],
+    "n_ext": 5,
+    "n_edges": 1,
+    "edges": [
+     [
+      0,
+      3
+     ]
+    ],
+    "novel": true,
+    "quadruple_known_as": null,
+    "engine": {
+     "triple": [
+      "-2750/819",
+      "-10948/3575",
+      "-308/117"
+     ],
+     "rank": 5,
+     "rank_bounds": [
+      5,
+      5
+     ],
+     "rank_certified": true,
+     "certified": true,
+     "radius": 480.0,
+     "radius_certified": 480.0,
+     "points": 50984,
+     "saturation_bound": 1000
+    },
+    "search_id": "typeab",
+    "unit_index": 352
+   },
+   {
+    "quadruple": [
+     "-2750/819",
+     "-10948/3575",
+     "-308/117",
+     "1008/3575"
+    ],
+    "n_ext": 5,
+    "n_edges": 1,
+    "edges": [
+     [
+      0,
+      1
+     ]
+    ],
+    "novel": true,
+    "quadruple_known_as": null,
+    "engine": {
+     "triple": [
+      "-2750/819",
+      "-10948/3575",
+      "-308/117"
+     ],
+     "rank": 5,
+     "rank_bounds": [
+      5,
+      5
+     ],
+     "rank_certified": true,
+     "certified": true,
+     "radius": 480.0,
+     "radius_certified": 480.0,
+     "points": 50984,
+     "saturation_bound": 1000
+    },
+    "search_id": "typeab",
+    "unit_index": 310
+   },
+   {
+    "quadruple": [
+     "-10105691148/444545695",
+     "-27324/2135",
+     "-8901920/1705011",
+     "-1273182400/4478085579"
+    ],
+    "n_ext": 4,
+    "n_edges": 1,
+    "edges": [
+     [
+      0,
+      2
+     ]
+    ],
+    "novel": true,
+    "quadruple_known_as": null,
+    "engine": {
+     "triple": [
+      "-10105691148/444545695",
+      "-27324/2135",
+      "-1273182400/4478085579"
+     ],
+     "rank": 5,
+     "rank_bounds": [
+      5,
+      5
+     ],
+     "rank_certified": true,
+     "certified": true,
+     "radius": 120.0,
+     "radius_certified": 120.0,
+     "points": 76,
+     "saturation_bound": 1000
+    },
+    "search_id": "main",
+    "unit_index": 5090
+   },
+   {
+    "quadruple": [
+     "-10105691148/444545695",
+     "-8901920/1705011",
+     "-1273182400/4478085579",
+     "3721/106260"
+    ],
+    "n_ext": 4,
+    "n_edges": 1,
+    "edges": [
+     [
+      1,
+      3
+     ]
+    ],
+    "novel": true,
+    "quadruple_known_as": null,
+    "engine": {
+     "triple": [
+      "-8901920/1705011",
+      "-1273182400/4478085579",
+      "3721/106260"
+     ],
+     "rank": 4,
+     "rank_bounds": [
+      4,
+      4
+     ],
+     "rank_certified": true,
+     "certified": true,
+     "radius": 120.0,
+     "radius_certified": 120.0,
+     "points": 47,
+     "saturation_bound": 1000
+    },
+    "search_id": "main",
+    "unit_index": 5097
+   },
+   {
+    "quadruple": [
+     "-10105691148/444545695",
+     "-8901920/1705011",
+     "-3465/5612",
+     "-1273182400/4478085579"
+    ],
+    "n_ext": 4,
+    "n_edges": 1,
+    "edges": [
+     [
+      0,
+      3
+     ]
+    ],
+    "novel": true,
+    "quadruple_known_as": null,
+    "engine": {
+     "triple": [
+      "-10105691148/444545695",
+      "-8901920/1705011",
+      "-3465/5612"
+     ],
+     "rank": 4,
+     "rank_bounds": [
+      4,
+      4
+     ],
+     "rank_certified": true,
+     "certified": true,
+     "radius": 120.0,
+     "radius_certified": 120.0,
+     "points": 36,
+     "saturation_bound": 1000
+    },
+    "search_id": "main",
+    "unit_index": 5095
+   },
+   {
+    "quadruple": [
+     "-101707/47124",
+     "-354802140/187056083",
+     "-1380245292/1350221719",
+     "278663/616284"
+    ],
+    "n_ext": 4,
+    "n_edges": 1,
+    "edges": [
+     [
+      0,
+      2
+     ]
+    ],
+    "novel": true,
+    "quadruple_known_as": null,
+    "engine": {
+     "triple": [
+      "-101707/47124",
+      "-1380245292/1350221719",
+      "278663/616284"
+     ],
+     "rank": 5,
+     "rank_bounds": [
+      5,
+      5
+     ],
+     "rank_certified": true,
+     "certified": true,
+     "radius": 120.0,
+     "radius_certified": 120.0,
+     "points": 161,
+     "saturation_bound": 1000
+    },
+    "search_id": "main",
+    "unit_index": 3824
+   },
+   {
+    "quadruple": [
+     "-1017311680/2883303411",
+     "-35/102",
+     "-1024690368/6650565601",
+     "838767930/3216137521"
+    ],
+    "n_ext": 4,
+    "n_edges": 1,
+    "edges": [
+     [
+      2,
+      3
+     ]
+    ],
+    "novel": true,
+    "quadruple_known_as": null,
+    "engine": {
+     "triple": [
+      "-35/102",
+      "-1024690368/6650565601",
+      "838767930/3216137521"
+     ],
+     "rank": 5,
+     "rank_bounds": [
+      5,
+      5
+     ],
+     "rank_certified": true,
+     "certified": true,
+     "radius": 120.0,
+     "radius_certified": 120.0,
+     "points": 40,
+     "saturation_bound": 1000
+    },
+    "search_id": "main",
+    "unit_index": 4866
+   },
+   {
+    "quadruple": [
+     "-10200/1001",
+     "-2495554152/1029761095",
+     "-2841450150/1432977013",
+     "3474915488/53771281655"
+    ],
+    "n_ext": 4,
+    "n_edges": 1,
+    "edges": [
+     [
+      0,
+      3
+     ]
+    ],
+    "novel": true,
+    "quadruple_known_as": null,
+    "engine": {
+     "triple": [
+      "-10200/1001",
+      "-2495554152/1029761095",
+      "3474915488/53771281655"
+     ],
+     "rank": 5,
+     "rank_bounds": [
+      5,
+      5
+     ],
+     "rank_certified": true,
+     "certified": true,
+     "radius": 120.0,
+     "radius_certified": 120.0,
+     "points": 114,
+     "saturation_bound": 1000
+    },
+    "search_id": "main",
+    "unit_index": 5951
+   },
+   {
+    "quadruple": [
+     "-10340639232/3457576351",
+     "-2023/1364",
+     "-2818365/54380144",
+     "88042213679/269857482928"
+    ],
+    "n_ext": 4,
+    "n_edges": 1,
+    "edges": [
+     [
+      0,
+      3
+     ]
+    ],
+    "novel": true,
+    "quadruple_known_as": null,
+    "engine": {
+     "triple": [
+      "-2023/1364",
+      "-2818365/54380144",
+      "88042213679/269857482928"
+     ],
+     "rank": 6,
+     "rank_bounds": [
+      6,
+      6
+     ],
+     "rank_certified": true,
+     "certified": true,
+     "radius": 120.0,
+     "radius_certified": 120.0,
+     "points": 86,
+     "saturation_bound": 1000
+    },
+    "search_id": "main",
+    "unit_index": 7027
+   }
+  ],
+  "anomalies": 0
+ },
+ "generators": {
+  "dkms_fast": {
+   "run_ids": [
+    "20260925T103020Z-13750-55b472f1"
+   ],
+   "invocations": 1,
+   "units": 2130,
+   "resume_points": [
+    1009
+   ],
+   "unit_status": {
+    "ok": 1424,
+    "hub already processed (same set as an earlier t)": 706
+   },
+   "records_before": 304,
+   "records_after": 526,
+   "records_new": 222,
+   "unit_cpu_seconds": 342.7,
+   "unit_wall_seconds": 593.3,
+   "driver_cpu_seconds": 339.0,
+   "driver_wall_seconds": 610.2,
+   "end_events": [
+    {
+     "event": "end",
+     "run_id": "20260925T103020Z-13750-55b472f1",
+     "name": "dkms_fast",
+     "generator": "dkms",
+     "started_utc": "2026-09-25T10:30:20+00:00",
+     "ended_utc": "2026-09-25T10:40:20+00:00",
+     "wall_seconds": 600.288,
+     "cpu_seconds": 345.06,
+     "units": 2130,
+     "records_written": 222,
+     "records_total": 526,
+     "next_unit": 3139,
+     "stop_reason": "budget",
+     "budget_seconds": 600.0,
+     "max_units": null,
+     "unit_timeout": 120.0
+    }
+   ],
+   "first_unit": {
+    "unit": 1009,
+    "t": "41/31",
+    "height_t": 41
+   },
+   "last_unit": {
+    "unit": 3138,
+    "t": "72/35",
+    "height_t": 72
+   },
+   "new_max_digits": {
+    "min": 14,
+    "median": 49.0,
+    "max": 131
+   },
+   "new_in_known_py": 0,
+   "records_per_cpu_min": 39.29,
+   "pairs_lines": 0
+  },
+  "order3": {
+   "run_ids": [
+    "20260925T103020Z-13751-7443ce0f"
+   ],
+   "invocations": 1,
+   "units": 2581,
+   "resume_points": [
+    5230
+   ],
+   "unit_status": {
+    "ok": 2581
+   },
+   "records_before": 1294,
+   "records_after": 1646,
+   "records_new": 352,
+   "unit_cpu_seconds": 424.5,
+   "unit_wall_seconds": 590.5,
+   "driver_cpu_seconds": 427.9,
+   "driver_wall_seconds": 610.2,
+   "end_events": [
+    {
+     "event": "end",
+     "run_id": "20260925T103020Z-13751-7443ce0f",
+     "name": "order3",
+     "generator": "order3",
+     "started_utc": "2026-09-25T10:30:20+00:00",
+     "ended_utc": "2026-09-25T10:40:21+00:00",
+     "wall_seconds": 600.498,
+     "cpu_seconds": 427.84,
+     "units": 2581,
+     "records_written": 352,
+     "records_total": 1646,
+     "next_unit": 7811,
+     "stop_reason": "budget",
+     "budget_seconds": 600.0,
+     "max_units": null,
+     "unit_timeout": 120.0
+    }
+   ],
+   "first_unit": {
+    "unit": 5230,
+    "u": "66",
+    "height_u": 66
+   },
+   "last_unit": {
+    "unit": 7810,
+    "u": "17/80",
+    "height_u": 80
+   },
+   "new_max_digits": {
+    "min": 5,
+    "median": 22.0,
+    "max": 126
+   },
+   "new_in_known_py": 0,
+   "records_per_cpu_min": 49.36,
+   "pairs_lines": 0
+  },
+  "gibbs_irr": {
+   "run_ids": [
+    "20260925T104030Z-13568-904fc9bb",
+    "20260925T130301Z-825-d23e9fb2"
+   ],
+   "invocations": 2,
+   "units": 110,
+   "resume_points": [
+    0,
+    37
+   ],
+   "unit_status": {
+    "ok": 110
+   },
+   "records_before": 0,
+   "records_after": 0,
+   "records_new": 0,
+   "unit_cpu_seconds": 550.3,
+   "unit_wall_seconds": 598.8,
+   "driver_cpu_seconds": 546.1,
+   "driver_wall_seconds": 610.2,
+   "end_events": [
+    {
+     "event": "end",
+     "run_id": "20260925T130301Z-825-d23e9fb2",
+     "name": "gibbs_irr",
+     "generator": "gibbs",
+     "started_utc": "2026-09-25T13:03:03+00:00",
+     "ended_utc": "2026-09-25T13:09:53+00:00",
+     "wall_seconds": 410.256,
+     "cpu_seconds": 407.46,
+     "units": 73,
+     "records_written": 0,
+     "records_total": 0,
+     "next_unit": 110,
+     "stop_reason": "budget",
+     "budget_seconds": 410.0,
+     "max_units": null,
+     "unit_timeout": 120.0
+    }
+   ],
+   "first_unit": {
+    "unit": 0,
+    "triple": [
+     "-2",
+     "-3/2",
+     "1/2"
+    ],
+    "triple_height": 3
+   },
+   "last_unit": {
+    "unit": 109,
+    "triple": [
+     "-16/3",
+     "-3/2",
+     "-5/6"
+    ],
+    "triple_height": 16
+   },
+   "records_per_cpu_min": 0.0,
+   "pairs_lines": 0
+  }
+ },
+ "typeab_seed_manifest": {
+  "groups": {
+   "known_almost_septuple": 5,
+   "p4_sextuple": 26,
+   "known_pattern_sextuple": 2,
+   "known_multi_extension_quadruple": 2,
+   "miner_found_sextuple": 1,
+   "twin_d_quintuple": 82
+  },
+  "p4_sources": [
+   {
+    "file": "/tmp/claude-0/-home-user-Agentic-maths/6d094af6-1599-512e-8419-5ec7224c083d/scratchpad/p02_families/census/p4_H60_B100000.json",
+    "sha256": "331906106a814b1e76df9cd5ed29e3f4ac2d336d56f69532100260f22986a3b8",
+    "hits": 52
+   },
+   {
+    "file": "/tmp/claude-0/-home-user-Agentic-maths/6d094af6-1599-512e-8419-5ec7224c083d/scratchpad/p02_families/fam/p4_hyp_H90_B100000.json",
+    "sha256": "b0b55a2caa16083d3ce76e529d25e6be6db2fc56941d37d9c45ab71102733999",
+    "hits": 52
+   }
+  ],
+  "twin_d": {
+   "triple_height_max": 60,
+   "triples": 5065,
+   "twin_d_quintuples": 97
+  },
+  "file": "results/P02/yield_gate/seeds_typeab.jsonl",
+  "lines": 118,
+  "sha256": "7cc8b51dbd3ea7e4c75fcea745af08134c61b1eefa2e9905b40f38027f770ac5",
+  "utc": "2026-09-25T13:04:21Z",
+  "seconds": 1.6
+ },
+ "clique_report": {
+  "vertices_abs": 15679,
+  "vertices_signed": 31358,
+  "new_vertices": 6332,
+  "edges_same_sign": 30122,
+  "edges_cross_sign": 24435,
+  "zero_square_edges": 20,
+  "signed_edges": 109114,
+  "maximal_cliques_ge6": {
+   "6": 4448
+  },
+  "clique_seconds": 3.178,
+  "pair_stats": {
+   "cached_vertices": 9347,
+   "cached_edges": 31659,
+   "prefilter_ops": 423389,
+   "exact_tests": 22898,
+   "rows_tested": 6332,
+   "pair_seconds_ms": 12650
+  },
+  "cache_notes": {},
+  "utc": "2026-09-25T13:45:20+00:00",
+  "root": "/home/user/Agentic_maths/results/P02",
+  "extra_files": [],
+  "corpus_used": true,
+  "K6_count": 2224,
+  "K6_in_corpus": 2224,
+  "K6_new": [],
+  "K6_rejected": [],
+  "K6_new_verification": "both verifiers (corpus flush: {\"written\": 0, \"duplicates\": 0, \"anomalies\": 0})",
+  "K7_count": 0,
+  "K7": [],
+  "K7_rejected": [],
+  "candidates": [],
+  "exit_status": 0,
+  "seconds": 17.372,
+  "run_id": "corpus-20260925T134520Z-24065-a730a0"
+ },
+ "candidates_files": []
+}

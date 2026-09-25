@@ -1,0 +1,1958 @@
+#!/usr/bin/env python3
+"""P02 hub search: every sextuple, almost-septuple and septuple through one Diophantine triple.
+
+Documentation: src/p02/HUB_README.md.  Tests: tests/p02/test_hub.py.  Pair sieve (C):
+src/p02/hubsieve.c.  Mordell-Weil machinery (reused, not reimplemented): src/p02/mw.py.
+Storage, canonical forms, novelty and both verifiers: src/p02/corpus.py.
+
+Mathematics
+-----------
+Let T = {a, b, c} be a rational Diophantine triple and E_T : y^2 = (ax+1)(bx+1)(cx+1), with
+S = (0, 1) (integral model and proof in the docstring of mw.py).  The 2-descent criterion
+(mw.py, section 1; it includes the 2-torsion points, with 0 = 0^2 counted as a square):
+
+    x != 0 extends T  (ax+1, bx+1, cx+1 all squares)   <=>   x = x(P) for some P in S + 2E_T(Q).
+
+So a Diophantine set containing T is T together with coset points.  For 7 elements: T plus
+four distinct x-values u_1..u_4 of coset points, nonzero, not in T, with u_i u_j + 1 a square
+for all i < j.  (T's three pairs hold because T is a triple, the 12 pairs (t, u_i) because u_i
+is a coset point, the 6 pairs (u_i, u_j) by assumption.)  In the *compatibility graph* on the
+x-values of coset points (edge {u, v} iff uv + 1 is a square):
+    * a K3 {u, v, w}                       <=> the sextuple T + {u, v, w};
+    * a K4 minus the edge {u_i, u_j}        <=> the almost-septuple (Q = T + {u_k, u_l}; u_i, u_j):
+      Q is a quintuple, both u_i and u_j extend it, and u_i u_j + 1 is not a square
+      (exactly 20 of the 21 conditions hold);
+    * a K4                                  <=> a septuple T + {u_1, .., u_4};
+    * an edge {u_k, u_l} with >= 3 common neighbours W <=> the quintuple T + {u_k, u_l} with the
+      |W| sextuple extensions W (a "quintuple_multi" record).
+All four are read off one graph, for one Mordell-Weil computation.
+
+Coverage.  The coset is enumerated by mw.TripleMW's ellipsoid enumerator (Fincke-Pohst on the
+height pairing matrix H, every torsion translate t_P + 2E_tors, one point of each pair +-P).
+If the rank is certified (A1) and the enumeration complete, every coset point with canonical
+height hhat <= B on E_T is visited, under (A2) saturation (no index prime < Bsat; 2 by the
+phi-rank) and (A3) PARI heights at 256 bits.  Then the hub lists EVERY object above whose
+non-hub elements all have hhat <= B on E_T.  Otherwise (rank uncertified, or enumeration
+incomplete) the result makes NO coverage claim; it still lists only exactly verified objects.
+These are the semantics of extend.py (radius None and "NO COVERAGE CLAIM" when uncertified).
+With a point budget N the radius is chosen from the lattice-point count and then lowered, if
+needed, to the largest radius at which at most N points are kept (points of equal height are
+never split).
+
+Pair test.  u = p_u/q_u, v = p_v/q_v in lowest terms (q > 0).  uv + 1 = Z/(q_u q_v)^2 with
+Z = (p_u p_v + q_u q_v) q_u q_v, so uv + 1 is a rational square iff the integer Z is a perfect
+square.  Filter: a perfect square is 0 or a quadratic residue modulo every prime l.  The C
+sieve (hubsieve.c) keeps exactly the pairs with Z = 0 or a QR modulo each of ~48 odd primes
+< 256, from residues r = p q^{-1} mod l (r = "infinity" when l | q: then l | Z, which PASSES).
+It can only keep too much, never drop a true pair.  Every surviving pair is decided exactly:
+Z >= 0 and gmpy2.is_square(Z).  Run-time soundness checks on every hub:
+    * R-pairs.  R = (1/abc, rst/abc) lies in 2E(Q), and {x(P+R), x(P-R)} = {e_+, e_-}(T + {x(P)})
+      are the regular quintuple extensions (research/P02_STRUCTURE.md section 1.2).  So every
+      coset point P gives true pairs {x(P), x(P +- R)}.  They are predicted from the lattice
+      coordinates alone (no sieve), and each must be a confirmed edge; the hub raises otherwise;
+    * a random sample of pairs is decided exactly and compared with the sieve.
+Edges are reported as R-edges (the regular quintuples T + {x(P), x(P +- R)}) or "other".
+
+Objects.  Each K3 / K4-minus-edge / K4 / quintuple_multi is assembled with T, re-verified by
+BOTH repository verifiers (verifiers/p02_verify.py in process, verifiers/p02_verify.c in one
+batch), canonicalised with corpus.py, compared with known.py and with the corpus stores, stored
+in the per-hub JSON, and (unless --no-corpus) appended to the corpus stores with provenance
+(source "hub").  A K4 is a SEPTUPLE CANDIDATE: it is saved with both verifiers' full output by
+corpus.Corpus.save_septuple_candidate (results/P02/candidates/), and the run stops (exit 2).
+
+Commands (repository root; see HUB_README.md):
+    python3 -m src.p02.hub one 243/560 1147/5040 7820/567 --height 20         # one hub
+    python3 -m src.p02.hub one 243/560 1147/5040 7820/567 --points 50000 --json OUT.json
+    python3 -m src.p02.hub select --out results/P02/hub/hubs_main.jsonl       # hub list
+    nice -n 5 python3 -m src.p02.hub run --run-id main --hubs results/P02/hub/hubs_main.jsonl \\
+        --points 50000 --hub-seconds 900 --budget-seconds 7200               # resumable driver
+    python3 -m src.p02.hub run --run-id main --resume ...                     # after a restart
+    python3 -m src.p02.hub status --run-id main
+    python3 -m src.p02.hub bench --sizes 10000 50000 100000                   # throughput
+Exit status: 0 ok; 1 error; 2 SEPTUPLE CANDIDATE accepted by both verifiers (saved); 3 usage.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime
+import gzip
+import hashlib
+import json
+import math
+import os
+import platform
+import shlex
+import signal
+import struct
+import subprocess
+import sys
+import tempfile
+import time
+from fractions import Fraction
+from itertools import combinations
+from pathlib import Path
+from typing import Dict, Iterable, List, Optional, Sequence, Tuple
+
+import gmpy2
+import numpy as np
+
+try:  # package import (python3 -m src.p02.hub, tests)
+    from . import corpus as C
+    from .mw import TripleMW, default_pari, json_float
+except ImportError:  # pragma: no cover - direct script execution
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import corpus as C  # type: ignore
+    from mw import TripleMW, default_pari, json_float  # type: ignore
+
+if hasattr(sys, "set_int_max_str_digits"):
+    sys.set_int_max_str_digits(0)
+
+REPO = Path(__file__).resolve().parents[2]
+HUB_ROOT = REPO / "results" / "P02" / "hub"
+CORPUS_ROOT = REPO / "results" / "P02"
+SIEVE_SRC = REPO / "src" / "p02" / "hubsieve.c"
+MINER_STATE = REPO / "results" / "P02" / "miner_state"
+CODE_FILES = ("src/p02/hub.py", "src/p02/hubsieve.c", "src/p02/mw.py", "src/p02/corpus.py",
+              "src/p02/known.py", "verifiers/p02_verify.py", "verifiers/p02_verify.c")
+VERSION = "1.0"
+
+def _code_hashes() -> Dict[str, Optional[str]]:
+    out = {}
+    for f in CODE_FILES:
+        try:
+            with open(REPO / f, "rb") as fh:
+                out[f] = hashlib.sha256(fh.read()).hexdigest()
+        except OSError:  # pragma: no cover
+            out[f] = None
+    return out
+
+
+# SHA-256 of the code files as imported (= the code that runs, even if a file is edited later)
+CODE_SHA256_AT_IMPORT = _code_hashes()
+
+PRIME_POOL = tuple(p for p in range(3, 256) if all(p % d for d in range(2, int(p ** 0.5) + 1)))
+DEFAULT_NPRIMES = 48
+EXIT_OK, EXIT_ERROR, EXIT_SEPTUPLE, EXIT_USAGE = 0, 1, 2, 3
+INF = float("inf")
+
+
+# ============================================================================ small helpers
+def utc_now() -> str:
+    return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+
+
+def fmt(x) -> str:
+    return C.fmt(x)
+
+
+def frac(p, q) -> Fraction:
+    return Fraction(int(p), int(q))
+
+
+def sha256_file(path) -> Optional[str]:
+    try:
+        with open(path, "rb") as fh:
+            return hashlib.sha256(fh.read()).hexdigest()
+    except OSError:
+        return None
+
+
+def atomic_write_json(path: Path, obj, indent: Optional[int] = 1) -> None:
+    data = json.dumps(obj, indent=indent, allow_nan=False, default=str).encode() + b"\n"
+    C.atomic_write(Path(path), data)
+
+
+def json_safe(obj):
+    """Recursively replace +-inf / nan floats by strings ("inf", "-inf", "nan"): strict JSON."""
+    if isinstance(obj, float):
+        return json_float(obj)
+    if isinstance(obj, dict):
+        return {k: json_safe(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [json_safe(v) for v in obj]
+    return obj
+
+
+def hub_key(T: Sequence) -> str:
+    """Canonical key of a triple up to sign ({a,b,c} and {-a,-b,-c} have the same curve)."""
+    return C.key_of(T)
+
+
+def hub_id(T: Sequence) -> str:
+    return C.short_id(hub_key(T))
+
+
+def _is_sq_q(q: Fraction) -> bool:
+    return C.is_square_q(q)
+
+
+def check_triple(T: Sequence, strict: bool = False) -> Tuple[Fraction, Fraction, Fraction]:
+    xs = [C.to_fraction(v) if not isinstance(v, Fraction) else v for v in T]
+    if len(xs) != 3:
+        raise ValueError("a hub is a triple (3 rationals), got %d" % len(xs))
+    if not C.is_diophantine(xs):
+        raise ValueError("not a rational Diophantine triple: %s" % [fmt(x) for x in xs])
+    if strict and any(u * w == -1 for u, w in combinations(xs, 2)):
+        raise ValueError("strict mode needs a triple without zero squares")
+    return tuple(xs)  # type: ignore
+
+
+# ============================================================================ counting / radius
+def unit_ball_volume(r: int) -> float:
+    return math.pi ** (r / 2) / math.gamma(r / 2 + 1)
+
+
+def estimated_count(mw: TripleMW, B: float) -> float:
+    """Heuristic number of coset points (up to sign) with hhat <= B:
+    |C| V_r B^{r/2} / (2^{r+1} sqrt(Reg))  (lattice p + 2Z^r of covolume 2^r in the H metric,
+    |C| torsion translates, the sign symmetry halves the count; EXTEND_README.md)."""
+    r = mw.r
+    nC = len(mw.coset_torsion)
+    if r == 0:
+        return float(nC)
+    return nC * unit_ball_volume(r) * B ** (r / 2) / (2 ** (r + 1) * math.sqrt(mw.regulator))
+
+
+def radius_for_count(r: int, regulator: float, n_translates: int, N: float) -> float:
+    """B with estimated_count = N (inverse of estimated_count); +inf for r = 0."""
+    if r == 0:
+        return INF
+    return (N * 2 ** (r + 1) * math.sqrt(regulator) / (n_translates * unit_ball_volume(r))) ** (2.0 / r)
+
+
+# ============================================================================ hub points
+class HubPoints:
+    """The x-values of the coset points of E_T enumerated for a hub (parallel lists).
+
+    p[i]/q[i] (gmpy2 mpz, lowest terms, q > 0) is x(P_i) with P_i = sum v[i]_j G_j + torsion[t[i]]
+    on mw's integral model, and h[i] = v^T H v = hhat(P_i).  Points with x = 0 (P = +-S), x in T,
+    and repeated x (+-P at v = 0) are dropped and counted.
+    """
+
+    def __init__(self):
+        self.p: List = []
+        self.q: List = []
+        self.v: List[Tuple[int, ...]] = []
+        self.t: List[int] = []
+        self.h: List[float] = []
+        self.index: Dict[Tuple, int] = {}      # (p, q) -> i
+
+    def __len__(self) -> int:
+        return len(self.p)
+
+    def x(self, i: int) -> Fraction:
+        return frac(self.p[i], self.q[i])
+
+    def append(self, p, q, v, t, h) -> None:
+        self.index[(p, q)] = len(self.p)
+        self.p.append(p)
+        self.q.append(q)
+        self.v.append(tuple(int(c) for c in v))
+        self.t.append(int(t))
+        self.h.append(float(h))
+
+    def subset(self, keep: Sequence[int]) -> "HubPoints":
+        out = HubPoints()
+        for i in keep:
+            out.append(self.p[i], self.q[i], self.v[i], self.t[i], self.h[i])
+        return out
+
+
+def _xpq(X, kn, kd):
+    """x = X/k in lowest terms from a PARI t_INT/t_FRAC X and k = kn/kd (kn, kd coprime)."""
+    num = gmpy2.mpz(int(X.numerator()))
+    den = gmpy2.mpz(int(X.denominator()))
+    if num == 0:
+        return gmpy2.mpz(0), gmpy2.mpz(1)
+    g1 = gmpy2.gcd(num, kn)
+    g2 = gmpy2.gcd(den, kd)
+    p = (num // g1) * (kd // g2)
+    q = (den // g2) * (kn // g1)
+    if q < 0:
+        p, q = -p, -q
+    return p, q
+
+
+def enumerate_points(mw: TripleMW, B: float, max_points: Optional[int] = None,
+                     strict: bool = False, check_every: int = 64) -> Tuple[HubPoints, dict]:
+    """Every coset point of E_T with hhat <= B (mw's ellipsoid enumerator), as HubPoints.
+
+    ``max_points`` bounds the number of enumerated points (a safety cap): if it is hit the
+    result is incomplete (info["complete"] = False) and carries no coverage claim.  Every
+    ``check_every``-th kept point is re-tested exactly against the 2-descent claim
+    (ax+1, bx+1, cx+1 squares); a violation raises AssertionError.  ``strict`` drops x with
+    t*x = -1 for some t in T (zero squares).
+    """
+    k = Fraction(mw.k)
+    kn, kd = gmpy2.mpz(k.numerator), gmpy2.mpz(k.denominator)
+    Tvals = {(gmpy2.mpz(z.numerator), gmpy2.mpz(z.denominator)) for z in (mw.a, mw.b, mw.c)}
+    zvals = set()                       # x = -1/z for z in T: z*x + 1 = 0 (zero square)
+    for z in (mw.a, mw.b, mw.c):
+        w = -1 / z
+        zvals.add((gmpy2.mpz(w.numerator), gmpy2.mpz(w.denominator)))
+    pts = HubPoints()
+    info = {"B": float(B), "visited": 0, "origin": 0, "x_zero": 0, "x_in_T": [], "duplicates": 0,
+            "strict_dropped": 0, "zero_square_points": 0, "triple_checks": 0, "complete": True,
+            "max_points": max_points}
+    counter = {"points": 0}
+    t0 = time.time()
+    for T, v, ti in mw.enumerate_coset("ellipsoid", B, counter):
+        if max_points is not None and counter["points"] > max_points:
+            info["complete"] = False
+            counter["points"] -= 1
+            break
+        if len(T) == 1:
+            info["origin"] += 1
+            continue
+        p, q = _xpq(T[0], kn, kd)
+        if p == 0:
+            info["x_zero"] += 1
+            continue
+        if (p, q) in pts.index:
+            info["duplicates"] += 1
+            continue
+        if (p, q) in Tvals:
+            info["x_in_T"].append(fmt(frac(p, q)))
+            continue
+        if (p, q) in zvals:
+            if strict:
+                info["strict_dropped"] += 1
+                continue
+            info["zero_square_points"] += 1
+        if check_every and len(pts) % check_every == 0:
+            info["triple_checks"] += 1
+            if not mw.in_coset_by_squares(frac(p, q)):
+                raise AssertionError("2-descent claim violated at v=%s t=%d" % (v, ti))
+        pts.append(p, q, v, ti, mw.quad(v) if mw.r else 0.0)
+    info["visited"] = counter["points"]
+    info["seconds"] = time.time() - t0
+    info["kept"] = len(pts)
+    return pts, info
+
+
+def collect_points(mw: TripleMW, height: Optional[float] = None, points: Optional[int] = None,
+                   height_cap: Optional[float] = None, strict: bool = False,
+                   max_points: Optional[int] = None, overshoot: float = 1.08) -> Tuple[HubPoints, dict]:
+    """Hub points for a height bound ``height`` or a point budget ``points`` (exactly one).
+
+    Budget mode: B is estimated from the lattice-point count (radius_for_count, times an
+    overshoot), capped by ``height_cap``; the ellipsoid of that radius is enumerated completely
+    (safety cap max_points, default 3N + 1000; if hit, B is lowered and the enumeration
+    repeated, up to 3 times); if more than N points were kept, only the points of height
+    < h_(N+1) are kept (h_(N+1) = the (N+1)-th smallest height) and the claimed radius becomes
+    min(B, h_(N+1) (1 - 1e-9)).  The margin covers the float error of v^T H v (relative
+    ~1e-12 here): every coset point of true height <= the claimed radius is kept.
+    Returns (points, info) with info["radius_region"] = the radius covered by the
+    enumeration in the sub-coset P + 2<G, E_tors> (a lattice statement), and info["complete"].
+    """
+    if (height is None) == (points is None):
+        raise ValueError("give exactly one of height (B) or points (N)")
+    t0 = time.time()
+    if mw.r == 0:
+        B = 0.0
+        pts, info = enumerate_points(mw, 0.0, strict=strict)
+        info["radius_region"] = INF
+        info["mode"] = "rank0"
+        info["seconds_total"] = time.time() - t0
+        return pts, info
+    if height is not None:
+        B = float(height)
+        if not (math.isfinite(B) and B >= 0):
+            raise ValueError("height must be finite and >= 0")
+        pts, info = enumerate_points(mw, B, max_points=max_points, strict=strict)
+        info["radius_region"] = B
+        info["mode"] = "height"
+        info["seconds_total"] = time.time() - t0
+        return pts, info
+    N = int(points)
+    if N < 1:
+        raise ValueError("points must be >= 1")
+    B = radius_for_count(mw.r, mw.regulator, len(mw.coset_torsion), overshoot * N)
+    capped = False
+    if height_cap is not None and B > height_cap:
+        B, capped = float(height_cap), True
+    cap = max_points if max_points is not None else 3 * N + 1000
+    attempts = []
+    for attempt in range(4):
+        pts, info = enumerate_points(mw, B, max_points=cap, strict=strict)
+        attempts.append({"B": B, "visited": info["visited"], "kept": info["kept"],
+                         "complete": info["complete"], "seconds": info["seconds"]})
+        if info["complete"]:
+            break
+        # the count at B exceeds the cap: shrink B towards overshoot*N points and retry
+        B *= (overshoot * N / max(info["visited"], 1)) ** (2.0 / mw.r) * 0.95
+    info["attempts"] = attempts
+    info["mode"] = "points"
+    info["N_target"] = N
+    info["height_capped"] = capped
+    radius = B
+    if info["complete"] and len(pts) > N:
+        order = sorted(range(len(pts)), key=lambda i: pts.h[i])
+        hN1 = pts.h[order[N]]
+        keep = [i for i in order if pts.h[i] < hN1]
+        keep.sort()
+        info["truncated_from"] = len(pts)
+        pts = pts.subset(keep)
+        radius = min(B, hN1 * (1 - 1e-9))
+        info["kept"] = len(pts)
+    info["radius_region"] = radius
+    info["B_enumerated"] = B
+    info["seconds_total"] = time.time() - t0
+    return pts, info
+
+
+# ============================================================================ residues
+def _prime_chunks(primes: Sequence[int]) -> List[Tuple[int, List[int]]]:
+    out, cur, M = [], [], 1
+    for l in primes:
+        if M * l >= 2 ** 62:
+            out.append((M, cur))
+            cur, M = [], 1
+        cur.append(l)
+        M *= l
+    if cur:
+        out.append((M, cur))
+    return out
+
+
+def residue_table(ps: Sequence, qs: Sequence, primes: Sequence[int]) -> np.ndarray:
+    """uint8 array (N, K): r = p q^{-1} mod l in [0, l-1], or l when l | q ("infinity")."""
+    N, K = len(ps), len(primes)
+    res = np.zeros((N, K), dtype=np.uint8)
+    col = {l: k for k, l in enumerate(primes)}
+    for M, plist in _prime_chunks(primes):
+        Mz = gmpy2.mpz(M)
+        pm = np.fromiter((int(gmpy2.f_mod(p, Mz)) for p in ps), dtype=np.uint64, count=N)
+        qm = np.fromiter((int(gmpy2.f_mod(q, Mz)) for q in qs), dtype=np.uint64, count=N)
+        for l in plist:
+            rp = (pm % np.uint64(l)).astype(np.int64)
+            rq = (qm % np.uint64(l)).astype(np.int64)
+            inv = np.zeros(l, dtype=np.int64)
+            for z in range(1, l):
+                inv[z] = pow(z, -1, l)
+            r = (rp * inv[rq]) % l
+            r[rq == 0] = l
+            res[:, col[l]] = r.astype(np.uint8)
+    return res
+
+
+def qr_table(l: int) -> np.ndarray:
+    t = np.zeros(l, dtype=bool)
+    t[(np.arange(l, dtype=np.int64) ** 2) % l] = True
+    return t
+
+
+def pass_prime(ru: np.ndarray, rv: np.ndarray, l: int, qr: Optional[np.ndarray] = None) -> np.ndarray:
+    """The sieve's rule at one prime (vectorised): infinity passes; else r_u r_v + 1 QR or 0."""
+    qr = qr_table(l) if qr is None else qr
+    ru = ru.astype(np.int64)
+    rv = rv.astype(np.int64)
+    inf = (ru == l) | (rv == l)
+    z = (np.where(inf, 0, ru) * np.where(inf, 0, rv) + 1) % l
+    return inf | qr[z]
+
+
+def choose_primes(res_pool: np.ndarray, pool: Sequence[int], nprimes: int = DEFAULT_NPRIMES,
+                  sample: int = 20000, seed: int = 1) -> Tuple[List[int], Dict[int, float]]:
+    """The ``nprimes`` most selective primes of the pool, most selective first.
+
+    The pass rate of each prime is measured on ``sample`` random pairs of distinct points
+    (deterministic seed).  Ordering only changes speed: every prime is a sound filter.
+    """
+    N = res_pool.shape[0]
+    rates: Dict[int, float] = {}
+    if N >= 2:
+        rng = np.random.default_rng(seed)
+        i = rng.integers(0, N, size=sample)
+        j = rng.integers(0, N, size=sample)
+        m = i != j
+        i, j = i[m], j[m]
+        for k, l in enumerate(pool):
+            rates[l] = float(pass_prime(res_pool[i, k], res_pool[j, k], l).mean()) if len(i) else 1.0
+    else:
+        rates = {l: 1.0 for l in pool}
+    order = sorted(pool, key=lambda l: (rates[l], l))
+    return order[:nprimes], rates
+
+
+# ============================================================================ the C sieve
+_SIEVE_BIN: Optional[str] = None
+
+
+def sieve_binary() -> str:
+    """Path of the compiled hubsieve, built on first use into $TMPDIR (name keyed by the
+    SHA-256 of hubsieve.c).  P02_HUBSIEVE overrides the path."""
+    global _SIEVE_BIN
+    if _SIEVE_BIN is not None and os.access(_SIEVE_BIN, os.X_OK):
+        return _SIEVE_BIN
+    env = os.environ.get("P02_HUBSIEVE")
+    if env:
+        if not os.access(env, os.X_OK):
+            raise RuntimeError("P02_HUBSIEVE=%s is not executable" % env)
+        _SIEVE_BIN = env
+        return env
+    sha = sha256_file(SIEVE_SRC)
+    if sha is None:
+        raise RuntimeError("cannot read %s" % SIEVE_SRC)
+    path = os.path.join(tempfile.gettempdir(), "p02_hubsieve_%s" % sha[:16])
+    if not os.access(path, os.X_OK):
+        tmp = "%s.build.%d" % (path, os.getpid())
+        cmds = [["gcc", "-O3", "-march=native", "-std=gnu99", "-pthread", "-o", tmp, str(SIEVE_SRC)],
+                ["gcc", "-O2", "-std=gnu99", "-pthread", "-o", tmp, str(SIEVE_SRC)]]
+        err = ""
+        for cmd in cmds:
+            p = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
+            if p.returncode == 0:
+                break
+            err = p.stderr[-2000:]
+        else:
+            raise RuntimeError("building hubsieve failed: %s" % err)
+        os.replace(tmp, path)
+    _SIEVE_BIN = path
+    return path
+
+
+def run_sieve(res: np.ndarray, primes: Sequence[int], threads: int = 1,
+              binary: Optional[str] = None, block_words: Optional[int] = None) -> Tuple[np.ndarray, dict]:
+    """All pairs i < j passing the QR test at every prime (C sieve).  Returns (pairs (M, 2)
+    uint32 sorted, summary dict).  res is (N, K) uint8 with columns in the order of primes."""
+    N, K = res.shape
+    if K != len(primes):
+        raise ValueError("residue table has %d columns for %d primes" % (K, len(primes)))
+    if N < 2:
+        return np.zeros((0, 2), dtype=np.uint32), {"N": N, "K": K, "survivors": 0,
+                                                    "pairs_total": 0, "seconds_scan": 0.0,
+                                                    "seconds_build": 0.0}
+    binary = binary or sieve_binary()
+    with tempfile.TemporaryDirectory(prefix="p02hub_") as td:
+        fin, fout = os.path.join(td, "in.bin"), os.path.join(td, "out.bin")
+        with open(fin, "wb") as fh:
+            fh.write(b"P02HUBR1" + struct.pack("<II", N, K) + struct.pack("<%dI" % K, *[int(l) for l in primes]))
+            fh.write(np.ascontiguousarray(res, dtype=np.uint8).tobytes())
+        cmd = [binary, fin, fout, "--threads", str(int(threads))]
+        if block_words:
+            cmd += ["--block-words", str(int(block_words))]
+        t0 = time.time()
+        p = subprocess.run(cmd, capture_output=True, text=True)
+        wall = time.time() - t0
+        if p.returncode != 0:
+            raise RuntimeError("hubsieve failed (exit %d): %s" % (p.returncode, p.stderr[-2000:]))
+        summary = None
+        for line in p.stdout.splitlines():
+            if line.startswith("HUBSIEVE_SUMMARY "):
+                summary = json.loads(line[len("HUBSIEVE_SUMMARY "):])
+        if summary is None:
+            raise RuntimeError("hubsieve printed no summary")
+        with open(fout, "rb") as fh:
+            data = fh.read()
+    if data[:8] != b"P02HUBP1":
+        raise RuntimeError("hubsieve output: bad magic")
+    M = struct.unpack("<Q", data[8:16])[0]
+    if len(data) != 16 + 8 * M:
+        raise RuntimeError("hubsieve output: wrong length")
+    pairs = np.frombuffer(data, dtype="<u4", offset=16).reshape(M, 2).astype(np.uint32)
+    if M and not (np.all(pairs[:, 0] < pairs[:, 1]) and int(pairs[:, 1].max()) < N):
+        raise RuntimeError("hubsieve output: invalid pair")
+    summary["wall_seconds"] = wall
+    return pairs, summary
+
+
+def sieve_python(res: np.ndarray, primes: Sequence[int]) -> np.ndarray:
+    """Reference implementation of the sieve rule in numpy (O(N^2 K); tests and tiny hubs)."""
+    N = res.shape[0]
+    out = []
+    qrs = [qr_table(l) for l in primes]
+    for i in range(N - 1):
+        j = np.arange(i + 1, N)
+        ok = np.ones(len(j), dtype=bool)
+        for k, l in enumerate(primes):
+            ok &= pass_prime(np.full(len(j), res[i, k]), res[j, k], l, qrs[k])
+            if not ok.any():
+                break
+        for jj in j[ok]:
+            out.append((i, int(jj)))
+    return np.array(out, dtype=np.uint32).reshape(-1, 2)
+
+
+# ============================================================================ exact tests
+def pair_Z(pu, qu, pv, qv):
+    """(n, Z) with uv + 1 = n/(q_u q_v) and Z = n q_u q_v (uv+1 square <=> Z a perfect square)."""
+    n = pu * pv + qu * qv
+    return n, n * qu * qv
+
+
+def confirm_pairs(pairs: np.ndarray, pts: HubPoints) -> List[Tuple[int, int, bool]]:
+    """Exact decision of every candidate pair: (i, j, zero_square) for uv+1 a rational square."""
+    out = []
+    P, Qd = pts.p, pts.q
+    for i, j in pairs.tolist():
+        n, Z = pair_Z(P[i], Qd[i], P[j], Qd[j])
+        if n >= 0 and gmpy2.is_square(Z):
+            out.append((i, j, n == 0))
+    return out
+
+
+def exact_pair(pts: HubPoints, i: int, j: int) -> bool:
+    n, Z = pair_Z(pts.p[i], pts.q[i], pts.p[j], pts.q[j])
+    return n >= 0 and bool(gmpy2.is_square(Z))
+
+
+# ============================================================================ lattice structure
+def torsion_tables(mw: TripleMW) -> Tuple[List[List[int]], List[int]]:
+    """add[i][j], neg[i]: the torsion group law on mw.torsion indices (exact, PARI)."""
+    pari, E = mw.pari, mw.E
+    keys = {str(T): i for i, T in enumerate(mw.torsion)}
+    n = len(mw.torsion)
+    add = [[keys[str(pari.elladd(E, mw.torsion[i], mw.torsion[j]))] for j in range(n)] for i in range(n)]
+    neg = [keys[str(pari.ellneg(E, mw.torsion[i]))] for i in range(n)]
+    return add, neg
+
+
+def canon_key(v: Sequence[int], t: int, neg: Sequence[int]) -> Tuple[Tuple[int, ...], int]:
+    """Key of the pair {P, -P} for P = sum v_i G_i + torsion[t]: the representative the
+    enumerator visits (first nonzero of v_r, ..., v_1 positive), and min(t, -t) at v = 0."""
+    for c in reversed(v):
+        if c > 0:
+            return tuple(v), t
+        if c < 0:
+            return tuple(-x for x in v), neg[t]
+    return tuple(v), min(t, neg[t])
+
+
+def r_point(mw: TripleMW):
+    """R = (1/abc, rst/abc) on E_T, i.e. (X, Y) = (D^2, D^3 rst) on mw's model (r, s, t >= 0 the
+    roots of ab+1, ac+1, bc+1).  R lies in 2E(Q) (STRUCTURE.md section 1.2).  ValueError if a
+    root is 0 (a zero square inside T); the R-pair check is then skipped."""
+    a, b, c = mw.a, mw.b, mw.c
+    roots = []
+    for u, w in ((a, b), (a, c), (b, c)):
+        z = u * w + 1
+        if z < 0 or not _is_sq_q(z):
+            raise ValueError("hub is not a Diophantine triple")
+        roots.append(Fraction(math.isqrt(z.numerator), math.isqrt(z.denominator)))
+    if 0 in roots:
+        raise ValueError("zero square inside the hub: R is 2-torsion, no R-pair check")
+    D = mw.D
+    X = Fraction(D * D)
+    Y = Fraction(D ** 3) * roots[0] * roots[1] * roots[2]
+    if Y.denominator != 1:
+        raise AssertionError("R not integral on the model")
+    pari = mw.pari
+    R = pari([pari(int(X)), pari(int(Y))])
+    if not pari.ellisoncurve(mw.E, R):
+        raise AssertionError("R = (D^2, D^3 rst) is not on the curve")
+    return R
+
+
+def r_pairs(mw: TripleMW, pts: HubPoints) -> Tuple[set, dict]:
+    """Every pair {x(P), x(P +- R)} with both ends among the hub points, from the lattice
+    coordinates only (no arithmetic on x).  Returns (set of (i, j) with i < j, info)."""
+    info = {"R_coords": None, "R_torsion_index": None}
+    R = r_point(mw)
+    rho, tR = mw.coords(R)
+    info["R_coords"], info["R_torsion_index"] = list(rho), tR
+    info["R_height"] = mw.height(R)
+    add, neg = torsion_tables(mw)
+    idx = {canon_key(pts.v[i], pts.t[i], neg): i for i in range(len(pts))}
+    out = set()
+    for i in range(len(pts)):
+        v, t = pts.v[i], pts.t[i]
+        for sgn in (1, -1):
+            w = tuple(v[j] + sgn * rho[j] for j in range(len(v)))
+            tt = add[t][tR if sgn > 0 else neg[tR]]
+            j = idx.get(canon_key(w, tt, neg))
+            if j is not None and j != i:
+                out.add((min(i, j), max(i, j)))
+    return out, info
+
+
+# ============================================================================ graph search
+def graph_objects(n: int, edges: Iterable[Tuple[int, int]], max_common: int = 5000) -> dict:
+    """K3, K4 minus one edge, K4 and edges with >= 3 common neighbours (index form)."""
+    adj: List[set] = [set() for _ in range(n)]
+    E = []
+    for i, j in edges:
+        if i == j:
+            continue
+        i, j = min(i, j), max(i, j)
+        if j in adj[i]:
+            continue
+        adj[i].add(j)
+        adj[j].add(i)
+        E.append((i, j))
+    E.sort()
+    tri, k4e, k4, multi = [], [], set(), []
+    for k, l in E:
+        W = adj[k] & adj[l]
+        if not W:
+            continue
+        if len(W) > max_common:
+            raise RuntimeError("edge %s has %d common neighbours (> max_common)" % ((k, l), len(W)))
+        Ws = sorted(W)
+        for w in Ws:
+            if w > l:
+                tri.append((k, l, w))
+        for a, b in combinations(Ws, 2):
+            if b in adj[a]:
+                k4.add(tuple(sorted((a, b, k, l))))
+            else:
+                k4e.append({"spine": (k, l), "missing": (a, b)})
+        if len(Ws) >= 3:
+            multi.append({"edge": (k, l), "common": Ws})
+    deg = [len(s) for s in adj]
+    hist: Dict[int, int] = {}
+    for d in deg:
+        hist[d] = hist.get(d, 0) + 1
+    return {"triangles": tri, "k4_minus_edge": k4e, "k4": sorted(k4), "multi": multi,
+            "degree_histogram": {str(d): hist[d] for d in sorted(hist)}, "degrees": deg,
+            "n_edges": len(E), "adj": adj}
+
+
+# ============================================================================ verification
+def _expect_accept(m):
+    return {"kind": "accept", "m": m}
+
+
+def _expect_reject(m, pairs):
+    return {"kind": "reject_only", "m": m, "pairs": pairs}
+
+
+def verify_objects(objs: List[dict]) -> None:
+    """Run both verifiers on every certificate of every object (in place: obj["verification"])."""
+    certs, owners = [], []
+    for oi, o in enumerate(objs):
+        for elems, exp in o["_certs"]:
+            certs.append((elems, exp))
+            owners.append(oi)
+    if not certs:
+        return
+    b = C.verify_c_batch([c[0] for c in certs])
+    per: Dict[int, dict] = {}
+    for (elems, exp), sb, oi in zip(certs, b, owners):
+        sa = C.verify_py(elems)
+        d = per.setdefault(oi, {"certificates": 0, "A_ok": 0, "B_ok": 0, "A_verdicts": {},
+                                "B_verdicts": {}, "zero_square": False, "A_summary": None,
+                                "B_summary": None})
+        d["certificates"] += 1
+        d["A_ok"] += C.meets(sa, exp)
+        d["B_ok"] += C.meets(sb, exp)
+        d["A_verdicts"][sa.get("verdict")] = d["A_verdicts"].get(sa.get("verdict"), 0) + 1
+        d["B_verdicts"][sb.get("verdict")] = d["B_verdicts"].get(sb.get("verdict"), 0) + 1
+        d["zero_square"] |= bool(sa.get("zero_square_list") or sb.get("zero_square_list"))
+        if d["certificates"] == 1:
+            d["A_summary"], d["B_summary"] = sa, sb
+    for oi, o in enumerate(objs):
+        d = per[oi]
+        d["ok"] = d["A_ok"] == d["certificates"] and d["B_ok"] == d["certificates"]
+        o["verification"] = d
+
+
+# ============================================================================ one hub
+class HubResult:
+    """Everything a hub run produced; ``as_json()`` is the per-hub record."""
+
+    def __init__(self, T, mw, pts, enum_info, params):
+        self.T = T
+        self.mw = mw
+        self.pts = pts
+        self.enum = enum_info
+        self.params = params
+        self.sieve: dict = {}
+        self.edges: List[Tuple[int, int, bool]] = []
+        self.graph: dict = {}
+        self.objects: Dict[str, List[dict]] = {"sextuples": [], "almost_septuples": [],
+                                               "septuples": [], "quintuples_multi": []}
+        self.checks: dict = {}
+        self.timing: dict = {}
+        self.corpus: dict = {}
+        self.started_utc = utc_now()
+        self.septuple_candidates: List[dict] = []
+
+    # ---------------------------------------------------------------- coverage
+    @property
+    def complete(self) -> bool:
+        return bool(self.enum.get("complete"))
+
+    @property
+    def certified(self) -> bool:
+        return bool(self.mw.rank_certified and self.complete)
+
+    @property
+    def radius(self) -> Optional[float]:
+        return self.enum.get("radius_region") if self.certified else None
+
+    def assumptions(self) -> List[str]:
+        mw = self.mw
+        out = ["(A1) rank certified: %d independent points, rank upper bound %d%s"
+               % (mw.r, mw.rank_upper, "" if not mw.points_added else
+                  " (points added to ellrank's: %s)" % ", ".join(mw.points_added))
+               if mw.rank_certified else
+               "RANK UNCERTIFIED: %d independent points, rank bounds [%d, %d]; no completeness claim"
+               % (mw.r, mw.rank_lower, mw.rank_upper),
+               "(A2) generators + torsion generate E(Q): proven at primes < %d by ellsaturation (and at "
+               "p = 2 by the phi-rank %d = r + 2); primes >= %d dividing the index are not excluded"
+               % (mw.saturation_bound, mw.phi_rank, mw.saturation_bound),
+               "(A3) PARI canonical heights accurate at 256 bits; radii shrunk by 1e-9",
+               "(A4) pair sieve: a necessary condition (a perfect square is 0 or a QR modulo every "
+               "prime; l | q_u q_v passes), so it drops no compatible pair; the implementation is "
+               "checked at run time on every R-pair and on a random sample of pairs (this record's "
+               "'checks'), and every kept pair is decided exactly (gmpy2.is_square)"]
+        if not self.complete:
+            out.append("ENUMERATION INCOMPLETE (safety cap max_points=%s hit); no completeness claim"
+                       % self.enum.get("max_points"))
+        return out
+
+    def coverage_statement(self) -> str:
+        curve = "E_{%s,%s,%s}" % tuple(fmt(x) for x in self.T)
+        if not self.certified:
+            why = []
+            if not self.mw.rank_certified:
+                why.append("rank not certified: %d independent points, rank bounds [%d, %d]"
+                           % (self.mw.r, self.mw.rank_lower, self.mw.rank_upper))
+            if not self.complete:
+                why.append("enumeration incomplete")
+            return ("NO COVERAGE CLAIM (%s). The %d points and %d edges listed are verified exactly, "
+                    "but other coset points of %s may exist at any height, so objects through the hub "
+                    "may be missing." % ("; ".join(why), len(self.pts), len(self.edges), curve))
+        kind = " (no zero squares)" if self.params.get("strict") else " (0 accepted as a square)"
+        if self.radius == INF:
+            return ("Every x != 0, x not in T, with T u {x} Diophantine%s is among the %d hub points: "
+                    "rank %s(Q) = 0 is certified, so the coset is finite and was visited completely. "
+                    "Hence every sextuple, almost-septuple and septuple containing T is listed (K3, "
+                    "K4 minus an edge, K4)." % (kind, len(self.pts), curve))
+        return ("Every x != 0, x not in T, with T u {x} Diophantine%s, whose point on %s has "
+                "canonical height hhat <= %.6f, is among the %d hub points. Hence every sextuple "
+                "T u {u,v,w}, almost-septuple (T u {u,v}; x, y) and septuple T u {u1,..,u4} whose "
+                "non-hub elements all have hhat <= %.6f on %s is listed (as a K3, a K4 minus an "
+                "edge, a K4), under assumptions (A1)-(A4)."
+                % (kind, curve, self.radius, len(self.pts), self.radius, curve))
+
+    # ---------------------------------------------------------------- JSON
+    def point_json(self, i: int) -> dict:
+        return {"i": i, "x": fmt(self.pts.x(i)), "v": list(self.pts.v[i]), "t": self.pts.t[i],
+                "height": self.pts.h[i]}
+
+    def as_json(self) -> dict:
+        mw = self.mw
+        md = mw.metadata()
+        g = self.graph
+        other = [e for e in self.edges if (e[0], e[1]) not in self.checks.get("_rset", set())]
+        d = {
+            "type": "hub_result", "version": VERSION,
+            "hub": [fmt(x) for x in self.T], "hub_key": hub_key(self.T), "hub_id": hub_id(self.T),
+            "params": self.params,
+            "curve": md,
+            "rank": mw.r, "rank_bounds": [mw.rank_lower, mw.rank_upper],
+            "rank_certified": mw.rank_certified, "regulator": mw.regulator,
+            "torsion_structure": mw.torsion_structure,
+            "torsion_translates": len(mw.coset_torsion),
+            "saturation_bound": mw.saturation_bound, "phi_rank": mw.phi_rank,
+            "enumeration": {k: v for k, v in self.enum.items() if not k.startswith("_")},
+            "n_points": len(self.pts),
+            "max_point_height": max(self.pts.h) if len(self.pts) else 0.0,
+            "estimated_count_at_radius": (estimated_count(mw, self.enum["radius_region"])
+                                          if mw.r and math.isfinite(self.enum["radius_region"]) else None),
+            "complete": self.complete,
+            "certified": self.certified,
+            "coverage_radius": json_float(self.radius),
+            "region_radius": json_float(self.enum.get("radius_region")),
+            "coverage_statement": self.coverage_statement(),
+            "assumptions": self.assumptions(),
+            "sieve": self.sieve,
+            "edges": {
+                "n": len(self.edges),
+                "zero_square": sum(1 for e in self.edges if e[2]),
+                "R_edges": len(self.edges) - len(other),
+                "other": len(other),
+                "other_list": [{"i": i, "j": j, "zero_square": zs,
+                                "u": self.point_json(i), "v": self.point_json(j)}
+                               for i, j, zs in other[:self.params.get("max_list", 200)]],
+                "other_list_truncated": len(other) > self.params.get("max_list", 200),
+            },
+            "degree_histogram": g.get("degree_histogram"),
+            "high_degree_vertices": [
+                {"point": self.point_json(i), "degree": dg,
+                 "neighbours": [fmt(self.pts.x(j)) for j in sorted(g["adj"][i])]}
+                for i, dg in enumerate(g.get("degrees", [])) if dg >= self.params.get("high_degree", 4)
+            ][:self.params.get("max_list", 200)],
+            "counts": {"K3": len(g.get("triangles", [])), "K4_minus_edge": len(g.get("k4_minus_edge", [])),
+                       "K4": len(g.get("k4", [])), "quintuple_multi": len(g.get("multi", []))},
+            "objects": {k: [{kk: vv for kk, vv in o.items() if not kk.startswith("_")} for o in v]
+                        for k, v in self.objects.items()},
+            "checks": {k: v for k, v in self.checks.items() if not k.startswith("_")},
+            "corpus": self.corpus,
+            "timing": self.timing,
+            "started_utc": self.started_utc,
+            "finished_utc": utc_now(),
+            "provenance": provenance(),
+        }
+        return json_safe(d)
+
+
+_PROV: Optional[dict] = None
+
+
+def provenance() -> dict:
+    global _PROV
+    if _PROV is None:
+        head = C._git("rev-parse", "HEAD")
+        status = C._git("status", "--porcelain", "-z", "--", *CODE_FILES)
+        try:
+            from importlib.metadata import version
+            cyp = version("cypari2")
+        except Exception:  # pragma: no cover
+            cyp = None
+        try:
+            pv = str(default_pari()("version()"))
+        except Exception:  # pragma: no cover
+            pv = None
+        _PROV = {"git_commit": None if head is None else head.strip(),
+                 "code_files_modified_since_commit": None if status is None else C.porcelain_z_paths(status),
+                 "code_sha256": {f: (h or "")[:16] for f, h in CODE_SHA256_AT_IMPORT.items()},
+                 "argv": list(sys.argv), "python": sys.version.split()[0], "pari": pv, "cypari2": cyp,
+                 "gmpy2": str(gmpy2.version()), "numpy": np.__version__,
+                 "host": platform.node(), "pid": os.getpid()}
+    return dict(_PROV)
+
+
+def archive_code(root: Path = HUB_ROOT) -> Dict[str, str]:
+    """Copy this tool's code files to <root>/code_archive/<sha16>/<path> (once per hash).
+    A file whose content no longer matches its hash at import (edited since) is skipped."""
+    out = {}
+    for f in CODE_FILES:
+        try:
+            data = (REPO / f).read_bytes()
+        except OSError:
+            continue
+        sha = hashlib.sha256(data).hexdigest()
+        if CODE_SHA256_AT_IMPORT.get(f) not in (None, sha):
+            out[f] = "not archived: edited since import"
+            continue
+        sha = sha[:16]
+        dest = Path(root) / "code_archive" / sha / f
+        if not dest.exists():
+            C.atomic_write(dest, data)
+        out[f] = str(dest.relative_to(root))
+    return out
+
+
+def build_mw(T, pari=None, saturation_bound: int = 1000, rand_seed: int = 1, max_effort: int = 3,
+             isogeny_search: bool = True, extra_x: Sequence = ()) -> TripleMW:
+    """TripleMW of the hub (mw.py; the rank certification is mw.py's, not reimplemented)."""
+    a, b, c = T
+    return TripleMW(a, b, c, pari=pari if pari is not None else default_pari(),
+                    saturation_bound=saturation_bound, extra_x=extra_x, rand_seed=rand_seed,
+                    max_effort=max_effort, isogeny_search=isogeny_search)
+
+
+def run_hub(T: Sequence, height: Optional[float] = None, points: Optional[int] = None,
+            height_cap: Optional[float] = None, mw: Optional[TripleMW] = None, pari=None,
+            strict: bool = False, threads: int = 1, nprimes: int = DEFAULT_NPRIMES,
+            sample_pairs: int = 20000, saturation_bound: int = 1000, rand_seed: int = 1,
+            max_effort: int = 3, isogeny_search: bool = True, extra_x: Sequence = (),
+            max_points: Optional[int] = None, verify: bool = True, sieve: str = "c",
+            max_list: int = 200, max_objects: int = 2000, log=None) -> HubResult:
+    """The hub search on T (module docstring).  Exactly one of ``height`` (B) / ``points`` (N).
+
+    Nothing is written anywhere; see process_hub() for storage (per-hub JSON, corpus).
+    ``sieve``: "c" (hubsieve), "python" (numpy reference; small N only) or "none" (every pair
+    is tested exactly; small N only).  ``max_objects``: at most this many objects of each
+    kind are assembled, verified and stored, the ones of lowest height first (a curve on
+    which R has order 3 has a DKMS 3-cycle, i.e. a K3 of R-edges, through every point); the
+    counts in "counts" are always complete, and "objects_omitted" says how many were left out.
+    Septuple candidates (K4) are never omitted.
+    """
+    log = log or (lambda s: None)
+    T = check_triple(T, strict=strict)
+    t_all = time.time()
+    params = {"height": height, "points": points, "height_cap": height_cap, "strict": strict,
+              "threads": threads, "nprimes": nprimes, "sample_pairs": sample_pairs,
+              "saturation_bound": saturation_bound, "rand_seed": rand_seed, "max_effort": max_effort,
+              "isogeny_search": isogeny_search, "extra_x": [fmt(x) for x in extra_x],
+              "max_points": max_points, "sieve": sieve, "max_list": max_list, "high_degree": 4,
+              "max_objects": max_objects}
+    t0 = time.time()
+    if mw is None:
+        mw = build_mw(T, pari=pari, saturation_bound=saturation_bound, rand_seed=rand_seed,
+                      max_effort=max_effort, isogeny_search=isogeny_search, extra_x=extra_x)
+    elif {mw.a, mw.b, mw.c} != set(T):
+        raise ValueError("mw does not belong to the hub")
+    t_mw = time.time() - t0
+    log("hub %s: rank %d [%d,%d] certified=%s torsion %s translates %d regulator %.4g (MW %.1fs)"
+        % ([fmt(x) for x in T], mw.r, mw.rank_lower, mw.rank_upper, mw.rank_certified,
+           mw.torsion_structure, len(mw.coset_torsion), mw.regulator, t_mw))
+    pts, enum = collect_points(mw, height=height, points=points, height_cap=height_cap,
+                               strict=strict, max_points=max_points)
+    res = HubResult(T, mw, pts, enum, params)
+    res.timing["mw_seconds"] = t_mw
+    res.timing["enumeration_seconds"] = enum.get("seconds_total", 0.0)
+    res.timing["points_per_second"] = (enum["visited"] / enum["seconds"]) if enum.get("seconds") else None
+    log("  %d points (visited %d, radius %s, complete %s) in %.1fs"
+        % (len(pts), enum["visited"], enum.get("radius_region"), enum["complete"], enum.get("seconds_total", 0)))
+
+    # ------------------------------------------------ residues, primes, sieve
+    N = len(pts)
+    t0 = time.time()
+    res_pool = residue_table(pts.p, pts.q, PRIME_POOL) if N else np.zeros((0, len(PRIME_POOL)), np.uint8)
+    primes, rates = choose_primes(res_pool, PRIME_POOL, nprimes=nprimes,
+                                  seed=int(hub_id(T)[:8], 16))
+    cols = [PRIME_POOL.index(l) for l in primes]
+    resid = np.ascontiguousarray(res_pool[:, cols])
+    res.timing["residue_seconds"] = time.time() - t0
+    t0 = time.time()
+    if sieve == "c":
+        pairs, summ = run_sieve(resid, primes, threads=threads)
+    elif sieve == "python":
+        pairs = sieve_python(resid, primes)
+        summ = {"N": N, "K": len(primes), "survivors": int(len(pairs)), "implementation": "numpy"}
+    elif sieve == "none":
+        pairs = np.array([(i, j) for i in range(N) for j in range(i + 1, N)], dtype=np.uint32).reshape(-1, 2)
+        summ = {"N": N, "K": 0, "survivors": int(len(pairs)), "implementation": "none (all pairs)"}
+    else:
+        raise ValueError("sieve must be 'c', 'python' or 'none'")
+    res.timing["sieve_seconds"] = time.time() - t0
+    t0 = time.time()
+    edges = confirm_pairs(pairs, pts)
+    if strict:
+        edges = [e for e in edges if not e[2]]
+    res.timing["confirm_seconds"] = time.time() - t0
+    res.edges = edges
+    summ.update({"primes": list(primes), "pass_rates": {str(l): round(rates[l], 5) for l in primes},
+                 "pairs_total": N * (N - 1) // 2, "survivors": int(len(pairs)),
+                 "confirmed": len(edges), "false_positives": int(len(pairs)) - len(edges)})
+    if summ.get("seconds_scan"):
+        summ["pairs_per_second_scan"] = summ["pairs_total"] / summ["seconds_scan"]
+    res.sieve = summ
+    log("  sieve: %d pairs -> %d survivors -> %d edges (%.2fs sieve, %.2fs exact)"
+        % (summ["pairs_total"], len(pairs), len(edges), res.timing["sieve_seconds"],
+           res.timing["confirm_seconds"]))
+
+    # ------------------------------------------------ run-time soundness checks
+    t0 = time.time()
+    eset = {(i, j) for i, j, _ in edges}
+    pset = {(int(i), int(j)) for i, j in pairs.tolist()} if len(pairs) <= 5_000_000 else None
+    chk: dict = {}
+    try:
+        rset, rinfo = r_pairs(mw, pts)
+    except ValueError as ex:          # a zero square inside T: no R-check
+        rset, rinfo = set(), {"skipped": str(ex)}
+    bad, strict_zero = [], 0
+    for i, j in sorted(rset - eset):
+        n, Z = pair_Z(pts.p[i], pts.q[i], pts.p[j], pts.q[j])
+        exact = n >= 0 and bool(gmpy2.is_square(Z))
+        if exact and strict and n == 0:
+            strict_zero += 1            # a zero-square R-pair, dropped on purpose by --strict
+            continue
+        bad.append({"i": i, "j": j, "exact": exact,
+                    "reason": "SIEVE DROPPED A TRUE PAIR" if exact else "R-pair not compatible"})
+    chk["R_pairs"] = {"predicted": len(rset), "confirmed": len(rset & eset), "missing": bad[:20],
+                      "strict_zero_square_dropped": strict_zero, **{k: v for k, v in rinfo.items()}}
+    chk["_rset"] = rset
+    if bad:
+        raise AssertionError("R-pair check failed (a bug: see the docstring): %s" % bad[:5])
+    # random sample of pairs, decided exactly and compared with the sieve output
+    rng = np.random.default_rng(int(hub_id(T)[8:16], 16))
+    ns = min(sample_pairs, N * (N - 1) // 2) if N >= 2 else 0
+    sample_true, sample_bad = 0, []
+    if ns and pset is not None:
+        ii = rng.integers(0, N, size=ns)
+        jj = rng.integers(0, N, size=ns)
+        for i, j in zip(ii.tolist(), jj.tolist()):
+            if i == j:
+                continue
+            i, j = min(i, j), max(i, j)
+            if exact_pair(pts, i, j):
+                sample_true += 1
+                if (i, j) not in pset:
+                    sample_bad.append((i, j))
+        if sample_bad:
+            raise AssertionError("sieve dropped true pairs in the random sample: %s" % sample_bad[:5])
+    chk["random_sample"] = {"pairs": ns, "true": sample_true, "dropped_by_sieve": len(sample_bad),
+                            "skipped": pset is None}
+    res.checks = chk
+    res.timing["checks_seconds"] = time.time() - t0
+
+    # ------------------------------------------------ graph and objects
+    t0 = time.time()
+    g = graph_objects(N, [(i, j) for i, j, _ in edges])
+    res.graph = g
+    x = pts.x
+    Tl = list(T)
+    zs_edge = {(i, j): zs for i, j, zs in edges}
+
+    def vinfo(idx):
+        return [{"x": fmt(x(i)), "height": pts.h[i], "v": list(pts.v[i]), "t": pts.t[i]} for i in idx]
+
+    rc = chk["R_pairs"].get("R_coords")
+    r_order3 = False
+    if rc is not None and not any(rc):
+        R = r_point(mw)
+        r_order3 = len(mw.pari.ellmul(mw.E, R, 3)) == 1
+    chk["R_order_3"] = r_order3
+
+    def lowest(items, key):
+        items = sorted(items, key=key)
+        return items[:max_objects], max(0, len(items) - max_objects)
+
+    omitted = {}
+    tris, omitted["sextuples"] = lowest(g["triangles"], lambda t: (max(pts.h[i] for i in t), t))
+    k4es, omitted["almost_septuples"] = lowest(
+        g["k4_minus_edge"], lambda o: (max(pts.h[i] for i in o["spine"] + o["missing"]), o["spine"], o["missing"]))
+    multis, omitted["quintuples_multi"] = lowest(
+        g["multi"], lambda o: (max(pts.h[i] for i in o["edge"]), o["edge"]))
+    chk["objects_omitted"] = omitted
+
+    for (i, j, k) in tris:
+        elems = Tl + [x(i), x(j), x(k)]
+        res.objects["sextuples"].append({
+            "elements": [fmt(e) for e in elems], "key": C.key_of(elems), "vertices": vinfo((i, j, k)),
+            "max_height": max(pts.h[i], pts.h[j], pts.h[k]),
+            "R_edges": sum((a, b) in rset for a, b in ((i, j), (i, k), (j, k))),
+            "order3_R_cycle": r_order3 and all((a, b) in rset for a, b in ((i, j), (i, k), (j, k))),
+            "_certs": [(elems, _expect_accept(6))]})
+    for ob in k4es:
+        (k, l), (a, b) = ob["spine"], ob["missing"]
+        Q = Tl + [x(k), x(l)]
+        xx, yy = x(a), x(b)
+        Qc, x2, y2, key = C.canonical_almost(Q, xx, yy)
+        res.objects["almost_septuples"].append({
+            "quintuple": [fmt(e) for e in Q], "x": fmt(xx), "y": fmt(yy),
+            "xy_plus_1": fmt(xx * yy + 1), "key": key, "vertices": vinfo((k, l, a, b)),
+            "max_height": max(pts.h[i] for i in (k, l, a, b)),
+            "R_edges": sum((min(p_, q_), max(p_, q_)) in rset
+                           for p_, q_ in ((k, l), (k, a), (k, b), (l, a), (l, b))),
+            "_certs": [(Q + [xx, yy], _expect_reject(7, [[6, 7]]))]})
+    for quad in g["k4"]:
+        elems = Tl + [x(i) for i in quad]
+        res.objects["septuples"].append({
+            "elements": [fmt(e) for e in elems], "key": C.key_of(elems), "vertices": vinfo(quad),
+            "zero_square": any(zs_edge.get((min(p_, q_), max(p_, q_)), False)
+                               for p_, q_ in combinations(quad, 2)),
+            "_certs": [(elems, _expect_accept(7))]})
+    for ob in multis:
+        k, l = ob["edge"]
+        Q = Tl + [x(k), x(l)]
+        X = [x(w) for w in ob["common"]]
+        B5, X5, _, key = C.canonical_with_extensions(Q, X)
+        certs = [(Q, _expect_accept(5))] + [(Q + [z], _expect_accept(6)) for z in X]
+        for a, b in combinations(range(len(X)), 2):
+            ok = C.pair_ok(X[a], X[b])
+            certs.append(([X[a], X[b]], _expect_accept(2) if ok else _expect_reject(2, [[1, 2]])))
+        res.objects["quintuples_multi"].append({
+            "quintuple": [fmt(e) for e in Q], "extensions": [fmt(z) for z in X], "key": key,
+            "n_extensions": len(X), "vertices": vinfo((k, l) + tuple(ob["common"])), "_certs": certs})
+    res.timing["graph_seconds"] = time.time() - t0
+
+    # ------------------------------------------------ novelty and verification
+    t0 = time.time()
+    novelty_annotate(res)
+    if verify:
+        verify_objects([o for v in res.objects.values() for o in v])
+    res.timing["verify_seconds"] = time.time() - t0
+    res.timing["total_seconds"] = time.time() - t_all
+    log("  objects: %d K3, %d K4-e, %d K4, %d multi; %.1fs total"
+        % (len(g["triangles"]), len(g["k4_minus_edge"]), len(g["k4"]), len(g["multi"]),
+           res.timing["total_seconds"]))
+    return res
+
+
+# ============================================================================ novelty / corpus
+class CorpusIndex:
+    """Read-only key index of the verified corpus stores (no file is written)."""
+
+    def __init__(self, root: Path = CORPUS_ROOT):
+        d = Path(root) / C.CORPUS_DIR
+        self.stores = {t: C.Store(d / C.STORE_FILES[t], verified_only=True)
+                       for t in ("sextuple", "almost_septuple", "quintuple_multi")}
+
+    def refresh(self):
+        for s in self.stores.values():
+            s.refresh()
+
+    def has(self, type_: str, key: str) -> bool:
+        return key in self.stores[type_]
+
+
+_CINDEX: Optional[CorpusIndex] = None
+
+
+def corpus_index(root: Path = CORPUS_ROOT) -> CorpusIndex:
+    global _CINDEX
+    if _CINDEX is None or _CINDEX.stores["sextuple"].path.parent.parent != Path(root):
+        _CINDEX = CorpusIndex(root)
+    else:
+        _CINDEX.refresh()
+    return _CINDEX
+
+
+def novelty_annotate(res: HubResult, root: Path = CORPUS_ROOT) -> None:
+    """known_as (known.py) and in_corpus (corpus stores before this hub) for every object."""
+    K = C.known_index()
+    ci = corpus_index(root)
+    for o in res.objects["sextuples"]:
+        o["known_as"] = K.sextuples.get(o["key"])
+        o["in_corpus"] = ci.has("sextuple", o["key"])
+        o["novel_vs_known"] = o["known_as"] is None
+    for o in res.objects["almost_septuples"]:
+        o["known_as"] = K.almost.get(o["key"])
+        o["in_corpus"] = ci.has("almost_septuple", o["key"])
+        o["novel_vs_known"] = o["known_as"] is None
+    for o in res.objects["septuples"]:
+        o["known_as"] = None
+        o["in_corpus"] = False
+        o["novel_vs_known"] = True
+    for o in res.objects["quintuples_multi"]:
+        o["in_corpus"] = ci.has("quintuple_multi", o["key"])
+        o["quintuple_known_as"] = K.quintuples.get(C.key_of(C.fracs(o["quintuple"])))
+        o["novel_vs_known"] = True
+
+
+def _max_digits(o: dict) -> int:
+    vals = o.get("elements") or (o.get("quintuple", []) + [o.get("x", "1"), o.get("y", "1")]
+                                  + o.get("extensions", []))
+    return max(len(str(v)) for v in vals)
+
+
+def append_to_corpus(res: HubResult, run_id: str, search_id: Optional[str], root: Path = CORPUS_ROOT,
+                     corpus=None, max_digits: Optional[int] = 300) -> dict:
+    """Append the verified objects that the corpus stores do not hold yet (source "hub");
+    septuple candidates are saved with both verifiers' full output.  Returns a summary.
+    The Corpus (and its runs.jsonl line) is created only if something is to be written.
+    Objects whose longest element (as "p/q") has more than ``max_digits`` characters stay in
+    the per-hub JSON only (verified there by both verifiers): e.g. the DKMS 3-cycles of a
+    rank-1 Z/2 x Z/6 hub up to height 3000 have elements of ~1300 digits.  Septuple
+    candidates are always saved, whatever their size."""
+    todo, too_big = [], 0
+    for kind, type_ in (("sextuples", "sextuple"), ("almost_septuples", "almost_septuple"),
+                        ("quintuples_multi", "quintuple_multi")):
+        for o in res.objects[kind]:
+            if o["in_corpus"] or not o.get("verification", {}).get("ok"):
+                continue
+            if max_digits is not None and _max_digits(o) > max_digits:
+                o["corpus"] = "not appended: an element has more than %d characters" % max_digits
+                too_big += 1
+                continue
+            todo.append((type_, o))
+    septs = res.objects["septuples"]
+    out = {"appended": 0, "duplicates": 0, "anomalies": 0, "septuple_candidates": [],
+           "corpus_run_id": None, "not_appended_too_large": too_big, "max_digits": max_digits,
+           "skipped_unverified": sum(
+               1 for v in res.objects.values() for o in v if not o.get("verification", {}).get("ok"))}
+    if not todo and not septs:
+        return out
+    if corpus is None:
+        corpus = C.Corpus(root, run_id=run_id, register_run=True,
+                          run_info={"tool": "hub", "search_id": search_id, "hub_version": VERSION,
+                                    "hub_code_sha256": provenance()["code_sha256"]})
+    out["corpus_run_id"] = corpus.run_id
+    base = {"source": "hub", "search_id": search_id, "hub": [fmt(z) for z in res.T],
+            "hub_key": hub_key(res.T), "rank": res.mw.r, "rank_bounds": [res.mw.rank_lower, res.mw.rank_upper],
+            "rank_certified": res.mw.rank_certified, "certified": res.certified,
+            "coverage_radius": json_float(res.radius), "n_points": len(res.pts)}
+    for type_, o in todo:
+        prov = dict(base)
+        prov["vertices"] = [vv["x"] for vv in o["vertices"]]
+        if type_ == "sextuple":
+            prov["shape"] = "K3"
+            corpus.add_sextuple(C.fracs(o["elements"]), provenance=prov)
+        elif type_ == "almost_septuple":
+            prov["shape"] = "K4-minus-edge"
+            corpus.add_almost_septuple(C.fracs(o["quintuple"]), C.to_fraction(o["x"]),
+                                       C.to_fraction(o["y"]), provenance=prov)
+        else:
+            prov["shape"] = "edge with >= 3 common neighbours"
+            corpus.add_quintuple_multi(C.fracs(o["quintuple"]), C.fracs(o["extensions"]), provenance=prov)
+    fl = corpus.flush()
+    out["appended"], out["duplicates"], out["anomalies"] = fl["written"], fl["duplicates"], fl["anomalies"]
+    for o in septs:
+        prov = dict(base)
+        prov["shape"] = "K4"
+        rec = corpus.save_septuple_candidate(C.fracs(o["elements"]), provenance=prov, how="hub K4")
+        out["septuple_candidates"].append({k: rec.get(k) for k in ("id", "key", "accepted_by_both",
+                                                                     "accepted_by_both_strict", "file")})
+    return out
+
+
+def process_hub(T, out_json: Optional[Path] = None, run_id: Optional[str] = None,
+                search_id: Optional[str] = None, corpus_append: bool = True,
+                corpus_root: Path = CORPUS_ROOT, archive_root: Optional[Path] = None, log=print,
+                **kw) -> Tuple[HubResult, dict]:
+    """run_hub + corpus append + per-hub JSON (atomic).  Returns (result, record).
+    ``archive_root``: copy the code as imported to <archive_root>/code_archive/ first."""
+    archived = archive_code(Path(archive_root)) if archive_root is not None else None
+    res = run_hub(T, log=log, **kw)
+    run_id = run_id or C.new_run_id("hub")
+    if corpus_append:
+        res.corpus = append_to_corpus(res, run_id, search_id, root=corpus_root)
+    else:
+        res.corpus = {"appended": 0, "disabled": True}
+    rec = res.as_json()
+    rec["run_id"] = run_id
+    rec["search_id"] = search_id
+    rec["code_archive"] = archived
+    if out_json is not None:
+        atomic_write_json(Path(out_json), rec)
+    return res, rec
+
+
+def septuple_found(res: HubResult) -> bool:
+    return any(o.get("verification", {}).get("ok") for o in res.objects["septuples"])
+
+
+# ============================================================================ hub selection
+def _module(name: str):
+    """src.p02.<name> (package import), or <name> when this file runs as a script."""
+    import importlib
+    try:
+        return importlib.import_module("." + name, __package__) if __package__ else importlib.import_module(name)
+    except ImportError:  # pragma: no cover
+        return importlib.import_module(name)
+
+
+def _almost_hubs() -> List[Tuple[Tuple[Fraction, ...], str]]:
+    K = _module("known")
+    out = []
+    for a in K.known_almost_septuples():
+        seven = list(a.quintuple) + [a.x, a.y]
+        for T in combinations(seven, 3):
+            if a.x in T and a.y in T:
+                continue
+            where = "Q" if (a.x not in T and a.y not in T) else "Q+x/y"
+            out.append((T, "almost:%s:%s" % (a.source, where)))
+    return out
+
+
+def _known_sextuple_hubs() -> List[Tuple[Tuple[Fraction, ...], str]]:
+    K = _module("known")
+    out = []
+    for s in K.known_sextuples():
+        for T in combinations(s.elements, 3):
+            out.append((T, "known_sextuple:%s" % s.source))
+    return out
+
+
+def _corpus_sextuple_hubs(root: Path = CORPUS_ROOT) -> List[Tuple[Tuple[Fraction, ...], str]]:
+    out = []
+    for _, rec in C.read_jsonl(Path(root) / C.CORPUS_DIR / C.STORE_FILES["sextuple"]):
+        if not C.verified_ok(rec):
+            continue
+        xs = C.fracs(rec["elements"])
+        src = rec.get("provenance", {}).get("source", "?")
+        sf = rec.get("provenance", {}).get("seed_file")
+        tag = "corpus_sextuple:%s%s" % (src, (":" + os.path.basename(sf)) if sf else "")
+        for T in combinations(xs, 3):
+            out.append((T, tag))
+    return out
+
+
+def _order4_hubs(n_max: int = 8) -> List[Tuple[Tuple[Fraction, ...], str]]:
+    S = _module("structure")
+    out = []
+    for row in S.order4_family(n_max):
+        T = row.get("triple")
+        if T is None:
+            continue
+        out.append((tuple(Fraction(z) for z in T), "order4:n=%s" % row.get("n")))
+    return out
+
+
+def _miner_caches() -> Tuple[Dict[str, dict], Dict[str, list]]:
+    curves, rank0 = {}, {}
+    for _, rec in C.read_jsonl(MINER_STATE / "curves.jsonl"):
+        if rec.get("extra_x") == [] and rec.get("key"):
+            curves[rec["key"]] = rec
+    for _, rec in C.read_jsonl(MINER_STATE / "rank0_cache.jsonl"):
+        if rec.get("key") and rec.get("seed") == 1:
+            rank0[rec["key"]] = rec.get("rank0")
+    return curves, rank0
+
+
+TIER_ORDER = {"almost": 0, "known_sextuple": 1, "corpus_sextuple": 2, "order4": 3}
+
+
+def _timed_call(seconds: float, fn, *args, **kw):
+    """fn(*args, **kw) under a cysignals alarm (interrupts PARI too); raises TimeoutError."""
+    from cysignals.alarm import AlarmInterrupt, alarm, cancel_alarm
+    try:
+        alarm(float(seconds))
+        return fn(*args, **kw)
+    except AlarmInterrupt:
+        raise TimeoutError("no result within %s s" % seconds) from None
+    finally:
+        cancel_alarm()
+
+
+def select_hubs(out_path: Path, sources: Sequence[str] = ("almost", "known_sextuple", "corpus_sextuple"),
+                rank_min: int = 4, rank_max: int = 7, n_ref: float = 1e4, compute_budget: float = 1800.0,
+                max_hubs: Optional[int] = None, order4_n: int = 8, per_curve_seconds: float = 20.0,
+                max_digits: int = 40, log=print) -> List[dict]:
+    """Rank candidate hubs and write them as JSONL (one hub per line, best first).
+
+    Candidates: sub-triples of the known almost-septuples (30 per object: every triple not
+    containing both x and y), of the known.py sextuples, of the corpus sextuples, and
+    optionally the order-4 triples (structure.order4_family).  Deduplicated up to sign.
+    Rank data: the miner's caches (results/P02/miner_state/curves.jsonl: TripleMW data, read
+    only), else a TripleMW at ellrank effort 0 without the isogeny search (cheap; certified
+    only if effort 0 finds all points).  Score: B_ref = the canonical-height radius at which
+    the hub has about n_ref coset points, radius_for_count(r, Reg, |C|, n_ref): it combines the
+    rank and the regulator ("more low-height points" = smaller B_ref).  Order: hubs whose
+    rank is certified and in [rank_min, rank_max] first, then by (tier, B_ref); tiers:
+    almost-septuple sub-triples, known.py sextuples, corpus sextuples, order-4.  Candidates
+    that are not computed within ``compute_budget`` seconds are listed last ("pending"), and so
+    are hubs whose curve data take more than ``per_curve_seconds`` (ellrank needs the
+    factorisation of the discriminant) or whose elements have more than ``max_digits`` digits.
+    """
+    cands: Dict[str, dict] = {}
+
+    def add(T, tag):
+        T = tuple(Fraction(z) for z in T)
+        if not C.is_diophantine(T):
+            return
+        key = hub_key(T)
+        tier = TIER_ORDER[tag.split(":")[0]]
+        c = cands.get(key)
+        if c is None:
+            c = cands[key] = {"hub": [fmt(z) for z in C.canonical(T)], "key": key, "hub_id": C.short_id(key),
+                              "tier": tier, "sources": []}
+        c["tier"] = min(c["tier"], tier)
+        if tag not in c["sources"] and len(c["sources"]) < 12:
+            c["sources"].append(tag)
+
+    t0 = time.time()
+    if "almost" in sources:
+        for T, tag in _almost_hubs():
+            add(T, tag)
+    if "known_sextuple" in sources:
+        for T, tag in _known_sextuple_hubs():
+            add(T, tag)
+    if "corpus_sextuple" in sources:
+        for T, tag in _corpus_sextuple_hubs():
+            add(T, tag)
+    if "order4" in sources:
+        for T, tag in _order4_hubs(order4_n):
+            add(T, tag)
+    log("select: %d candidate hubs (%.1fs)" % (len(cands), time.time() - t0))
+    curves, rank0 = _miner_caches()
+    pari = default_pari()
+    deadline = time.time() + compute_budget
+    order = sorted(cands.values(), key=lambda c: (c["tier"], C.max_naive_height(C.fracs(c["hub"])), c["key"]))
+    computed = cached = 0
+    for c in order:
+        rec = curves.get(c["key"])
+        if rec is not None:
+            c.update({"rank": rec["r"], "rank_bounds": rec["rank_bounds"], "rank_certified": rec["rank_certified"],
+                      "regulator": rec["regulator"], "torsion": rec["torsion"], "rank_source": "miner_curves_cache"})
+            cached += 1
+        elif max(max(len(str(abs(z.numerator))), len(str(z.denominator)))
+                 for z in C.fracs(c["hub"])) > max_digits:
+            c.update({"rank": None, "rank_source": "skipped: more than %d digits" % max_digits})
+        elif time.time() < deadline:
+            t1 = time.time()
+            try:
+                mw = _timed_call(per_curve_seconds, TripleMW, *C.fracs(c["hub"]), pari=pari,
+                                 max_effort=0, isogeny_search=False)
+                c.update({"rank": mw.r, "rank_bounds": [mw.rank_lower, mw.rank_upper],
+                          "rank_certified": mw.rank_certified, "regulator": mw.regulator,
+                          "torsion": mw.torsion_structure, "rank_source": "TripleMW effort 0"})
+            except TimeoutError:
+                c.update({"rank": None, "rank_source": "timeout (%s s)" % per_curve_seconds})
+            except Exception as ex:  # pragma: no cover - PARI failure on a curve
+                c.update({"rank": None, "rank_source": "error: %s" % str(ex)[:200]})
+            c["rank_seconds"] = round(time.time() - t1, 3)
+            computed += 1
+        else:
+            r0 = rank0.get(c["key"])
+            c.update({"rank": None, "rank0_cache": r0, "rank_source": "pending"})
+        if c.get("rank") is not None and c.get("regulator"):
+            tors = c["torsion"]
+            n_tr = max(1, (tors[0] * (tors[1] if len(tors) > 1 else 1)) // 4)
+            c["torsion_translates"] = n_tr
+            c["B_ref"] = radius_for_count(c["rank"], c["regulator"], n_tr, n_ref) if c["rank"] else None
+    log("select: %d from the miner cache, %d computed (%.1fs)" % (cached, computed, time.time() - t0))
+
+    def okrank(c):
+        return c.get("rank") is not None and c.get("rank_certified") and rank_min <= c["rank"] <= rank_max
+
+    def key(c):
+        return (0 if okrank(c) else (1 if c.get("rank") is not None else 2), c["tier"],
+                c.get("B_ref") if c.get("B_ref") is not None else INF, c["key"])
+
+    rows = sorted(cands.values(), key=key)
+    if max_hubs:
+        rows = rows[:max_hubs]
+    meta = {"type": "hub_list_meta", "created_utc": utc_now(), "sources": list(sources),
+            "rank_min": rank_min, "rank_max": rank_max, "n_ref": n_ref, "candidates": len(cands),
+            "in_window": sum(1 for c in rows if okrank(c)), "rule": select_hubs.__doc__.split("\n\n")[1].strip()}
+    lines = [json.dumps(meta, separators=(",", ":"))] + \
+        [json.dumps(dict(c, rank_window=okrank(c)), separators=(",", ":"), default=str) for c in rows]
+    C.atomic_write(Path(out_path), ("\n".join(lines) + "\n").encode())
+    log("select: wrote %d hubs (%d with certified rank in [%d, %d]) to %s"
+        % (len(rows), meta["in_window"], rank_min, rank_max, out_path))
+    return rows
+
+
+def read_hub_list(path: Path) -> List[dict]:
+    out = []
+    for _, rec in C.read_jsonl(Path(path)):
+        if rec.get("type") == "hub_list_meta":
+            continue
+        if "hub" in rec:
+            out.append(rec)
+    return out
+
+
+# ============================================================================ resumable driver
+class Driver:
+    """Runs a hub list, one hub per subprocess (hard per-hub timeout), checkpoint per hub.
+
+    State: <root>/runs/<run_id>/state.json (atomic), per-hub JSON in <run>/hubs/<hub_id>.json,
+    a log in <run>/driver.log.  A hub whose JSON exists is done; after a VM restart
+    ``--resume`` skips the done hubs and repeats the interrupted one.
+    """
+
+    PARAM_KEYS = ("points", "height", "height_cap", "hub_seconds", "threads", "strict", "nprimes",
+                  "saturation_bound", "max_effort", "isogeny_search", "corpus_append")
+
+    def __init__(self, run_id: str, root: Path = HUB_ROOT):
+        self.run_id = run_id
+        self.root = Path(root)
+        self.dir = Path(root) / "runs" / run_id
+        self.state_path = self.dir / "state.json"
+        self.hubs_dir = self.dir / "hubs"
+        self.state: dict = {}
+        self._child: Optional[subprocess.Popen] = None
+        self._stop = False
+
+    def log(self, msg: str) -> None:
+        line = "%s %s" % (utc_now(), msg)
+        print(line, flush=True)
+        self.dir.mkdir(parents=True, exist_ok=True)
+        with open(self.dir / "driver.log", "a") as fh:
+            fh.write(line + "\n")
+
+    def create(self, hub_list: Path, params: dict) -> None:
+        if self.state_path.exists():
+            raise FileExistsError("run %s exists (use --resume)" % self.run_id)
+        hubs = read_hub_list(hub_list)
+        self.state = {"run_id": self.run_id, "created_utc": utc_now(), "hub_list": str(hub_list),
+                      "hub_list_sha256": sha256_file(hub_list), "params": params,
+                      "hubs": [{"hub": h["hub"], "hub_id": h.get("hub_id") or hub_id(C.fracs(h["hub"])),
+                                "tier": h.get("tier"), "rank": h.get("rank"), "B_ref": h.get("B_ref")}
+                               for h in hubs],
+                      "status": {}, "sessions": [], "code_archive": archive_code(self.root)}
+        self.save()
+
+    def load(self) -> None:
+        with open(self.state_path) as fh:
+            self.state = json.load(fh)
+
+    def save(self) -> None:
+        atomic_write_json(self.state_path, self.state)
+
+    def _kill_child(self, sig) -> None:
+        ch = self._child
+        if ch is None or ch.poll() is not None:
+            return
+        try:
+            os.killpg(ch.pid, sig)
+        except (ProcessLookupError, PermissionError):  # pragma: no cover
+            ch.kill()
+        try:
+            ch.wait(timeout=30)
+        except subprocess.TimeoutExpired:  # pragma: no cover
+            ch.kill()
+            ch.wait()
+
+    def _on_signal(self, signum, frame):
+        """SIGTERM/SIGINT: stop after the current hub is killed (the hub stays pending).
+        Only signals the child's process group; the main loop's wait() then returns."""
+        self._stop = True
+        ch = self._child
+        if ch is not None and ch.poll() is None:
+            try:
+                os.killpg(ch.pid, signal.SIGTERM)
+            except (ProcessLookupError, PermissionError):  # pragma: no cover
+                pass
+
+    def run(self, budget_seconds: Optional[float] = None, max_hubs: Optional[int] = None,
+            retry_failed: bool = False, install_signals: bool = True) -> int:
+        p = self.state["params"]
+        # one driver per run: an exclusive lock on <run>/lock (released when the process ends)
+        import fcntl
+        self.dir.mkdir(parents=True, exist_ok=True)
+        lockfh = open(self.dir / "lock", "w")
+        try:
+            fcntl.flock(lockfh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            lockfh.close()
+            raise RuntimeError("run %s is active in another process (lock held)" % self.run_id) from None
+        self._lockfh = lockfh
+        t_start = time.time()
+        sess = {"started_utc": utc_now(), "pid": os.getpid(), "budget_seconds": budget_seconds,
+                "hubs_done": 0, "argv": list(sys.argv)}
+        self.state["sessions"].append(sess)
+        self.save()
+        old = {}
+        if install_signals:
+            for sig in (signal.SIGTERM, signal.SIGINT):
+                old[sig] = signal.signal(sig, self._on_signal)
+        rc = EXIT_OK
+        try:
+            n = 0
+            for h in self.state["hubs"]:
+                if self._stop:
+                    self.log("stop requested")
+                    break
+                hid = h["hub_id"]
+                st = self.state["status"].get(hid)
+                out = self.hubs_dir / ("%s.json" % hid)
+                if st and st.get("status") == "done" and out.exists():
+                    continue
+                if st and st.get("status") in ("timeout", "error") and not retry_failed:
+                    continue
+                if max_hubs is not None and n >= max_hubs:
+                    break
+                left = None if budget_seconds is None else budget_seconds - (time.time() - t_start)
+                if left is not None and left <= 5:
+                    self.log("budget reached")
+                    break
+                limit = p.get("hub_seconds")
+                by_budget = False
+                if left is not None and (limit is None or left < limit):
+                    limit, by_budget = left, True
+                status, info = self._run_one(h, out, limit)
+                if status == "interrupted" or (status == "timeout" and by_budget):
+                    self.log("hub %s %s interrupted (budget/signal); left pending" % (hid, h["hub"]))
+                    break
+                n += 1
+                sess["hubs_done"] = n
+                self.state["status"][hid] = dict(info, status=status, utc=utc_now())
+                self.save()
+                if status == "septuple":
+                    rc = EXIT_SEPTUPLE
+                    self.log("SEPTUPLE CANDIDATE at hub %s: see %s" % (h["hub"], out))
+                    break
+        finally:
+            sess["ended_utc"] = utc_now()
+            sess["seconds"] = round(time.time() - t_start, 1)
+            self.save()
+            for sig, hd in old.items():
+                signal.signal(sig, hd)
+            try:
+                fcntl.flock(lockfh, fcntl.LOCK_UN)
+            finally:
+                lockfh.close()
+                self._lockfh = None
+        return rc
+
+    def _run_one(self, h: dict, out: Path, limit: Optional[float]) -> Tuple[str, dict]:
+        p = self.state["params"]
+        cmd = [sys.executable, "-u", "-m", "src.p02.hub", "one", *h["hub"], "--json", str(out),
+               "--run-id", "%s:%s" % (self.run_id, h["hub_id"]), "--search-id", self.run_id,
+               "--threads", str(p.get("threads", 1)), "--nprimes", str(p.get("nprimes", DEFAULT_NPRIMES)),
+               "--saturation", str(p.get("saturation_bound", 1000)),
+               "--max-effort", str(p.get("max_effort", 3)), "--archive-root", str(self.root)]
+        if p.get("points"):
+            cmd += ["--points", str(p["points"])]
+        else:
+            cmd += ["--height", str(p["height"])]
+        if p.get("height_cap"):
+            cmd += ["--height-cap", str(p["height_cap"])]
+        if p.get("strict"):
+            cmd.append("--strict")
+        if not p.get("isogeny_search", True):
+            cmd.append("--no-isogeny")
+        if not p.get("corpus_append", True):
+            cmd.append("--no-corpus")
+        self.hubs_dir.mkdir(parents=True, exist_ok=True)
+        logf = self.dir / "hub_logs" / ("%s.log" % h["hub_id"])
+        logf.parent.mkdir(parents=True, exist_ok=True)
+        t0 = time.time()
+        self.log("hub %s %s (tier %s, rank %s, B_ref %s): start, limit %s s"
+                 % (h["hub_id"], h["hub"], h.get("tier"), h.get("rank"), h.get("B_ref"),
+                    None if limit is None else round(limit)))
+        with open(logf, "ab") as lf:
+            # own process group: a timeout kills the hub process and its helpers (hubsieve,
+            # verifier B), all started by this driver
+            self._child = subprocess.Popen(cmd, cwd=str(REPO), stdout=lf, stderr=subprocess.STDOUT,
+                                           start_new_session=True)
+            try:
+                code = self._child.wait(timeout=limit)
+            except subprocess.TimeoutExpired:
+                self._kill_child(signal.SIGKILL)
+                self._child = None
+                self.log("hub %s: timeout after %.0f s" % (h["hub_id"], time.time() - t0))
+                return "timeout", {"seconds": round(time.time() - t0, 1)}
+            finally:
+                if self._child is not None and self._child.poll() is None:  # pragma: no cover
+                    self._kill_child(signal.SIGKILL)
+        self._child = None
+        secs = round(time.time() - t0, 1)
+        if self._stop and code != 0:
+            return "interrupted", {}
+        if code in (EXIT_OK, EXIT_SEPTUPLE) and out.exists():
+            with open(out) as fh:
+                rec = json.load(fh)
+            info = {"seconds": secs, "n_points": rec["n_points"], "certified": rec["certified"],
+                    "coverage_radius": rec["coverage_radius"], "rank": rec["rank"],
+                    "edges": rec["edges"]["n"], "other_edges": rec["edges"]["other"],
+                    "counts": rec["counts"],
+                    "new_vs_corpus": {k: sum(1 for o in v if not o.get("in_corpus", True))
+                                      for k, v in rec["objects"].items()},
+                    "appended": rec.get("corpus", {}).get("appended")}
+            self.log("hub %s: done in %.0f s: %d points, radius %s, %d edges (%d other), %s, new %s"
+                     % (h["hub_id"], secs, rec["n_points"], rec["coverage_radius"], rec["edges"]["n"],
+                        rec["edges"]["other"], rec["counts"], info["new_vs_corpus"]))
+            return ("septuple" if code == EXIT_SEPTUPLE else "done"), info
+        self.log("hub %s: error exit %s after %.0f s (log %s)" % (h["hub_id"], code, secs, logf))
+        return "error", {"seconds": secs, "exit": code, "log": str(logf.relative_to(self.dir))}
+
+    def status(self) -> dict:
+        st = self.state.get("status", {})
+        by = {}
+        for v in st.values():
+            by[v["status"]] = by.get(v["status"], 0) + 1
+        tot = {"K3": 0, "K4_minus_edge": 0, "K4": 0, "quintuple_multi": 0}
+        new = {}
+        pts = 0
+        for v in st.values():
+            for k in tot:
+                tot[k] += (v.get("counts") or {}).get(k, 0)
+            for k, n in (v.get("new_vs_corpus") or {}).items():
+                new[k] = new.get(k, 0) + n
+            pts += v.get("n_points") or 0
+        return {"run_id": self.run_id, "hubs": len(self.state.get("hubs", [])), "by_status": by,
+                "pending": len(self.state.get("hubs", [])) - len(st), "points": pts,
+                "objects": tot, "new_vs_corpus": new, "params": self.state.get("params"),
+                "sessions": len(self.state.get("sessions", []))}
+
+
+# ============================================================================ benchmark
+def bench(T: Sequence, sizes: Sequence[int] = (10000, 50000, 100000), threads: int = 1,
+          log=print) -> List[dict]:
+    """Throughput of the pipeline at point budgets N (points/s, pairs/s), one hub."""
+    T = check_triple(T)
+    mw = build_mw(T)
+    rows = []
+    for N in sizes:
+        res = run_hub(T, points=N, mw=mw, threads=threads, verify=True, log=log)
+        e = res.enum
+        s = res.sieve
+        row = {"N": len(res.pts), "N_target": N, "radius": res.enum.get("radius_region"),
+               "rank": mw.r, "regulator": mw.regulator,
+               "enumeration_seconds": res.timing["enumeration_seconds"],
+               "points_visited": e["visited"],
+               "points_per_second_enumeration": e["visited"] / e["seconds"] if e.get("seconds") else None,
+               "residue_seconds": res.timing["residue_seconds"],
+               "points_per_second_end_to_end": len(res.pts) / (res.timing["enumeration_seconds"] +
+                                                               res.timing["residue_seconds"]),
+               "pairs_total": s["pairs_total"], "sieve_seconds": res.timing["sieve_seconds"],
+               "sieve_scan_seconds": s.get("seconds_scan"), "sieve_build_seconds": s.get("seconds_build"),
+               "pairs_per_second_scan": s.get("pairs_per_second_scan"),
+               "pairs_per_second_wall": s["pairs_total"] / res.timing["sieve_seconds"]
+               if res.timing["sieve_seconds"] else None,
+               "survivors": s["survivors"], "edges": len(res.edges), "confirm_seconds": res.timing["confirm_seconds"],
+               "checks_seconds": res.timing["checks_seconds"], "graph_seconds": res.timing["graph_seconds"],
+               "total_seconds": res.timing["total_seconds"], "counts": res.as_json()["counts"],
+               "max_digits": max(len(str(abs(int(p)))) for p in res.pts.p) if len(res.pts) else 0,
+               "threads": threads, "loadavg": list(os.getloadavg())}
+        rows.append(row)
+        log("bench N=%d: enum %.1f pts/s, sieve %.3g pairs/s (scan), total %.1fs"
+            % (row["N"], row["points_per_second_end_to_end"], row["pairs_per_second_scan"] or 0,
+               row["total_seconds"]))
+    return rows
+
+
+# ============================================================================ CLI
+def _print_result(res: HubResult, rec: dict) -> None:
+    print("hub             %s  (id %s)" % (rec["hub"], rec["hub_id"]))
+    print("rank            %d [%d,%d] certified=%s torsion %s translates %d regulator %.6g saturation < %d"
+          % (rec["rank"], rec["rank_bounds"][0], rec["rank_bounds"][1], rec["rank_certified"],
+             rec["torsion_structure"], rec["torsion_translates"], rec["regulator"], rec["saturation_bound"]))
+    en = rec["enumeration"]
+    print("points          %d kept (%d visited) region radius %s complete=%s certified=%s"
+          % (rec["n_points"], en["visited"], rec["region_radius"], rec["complete"], rec["certified"]))
+    s = rec["sieve"]
+    print("sieve           %s pairs -> %s survivors -> %s edges (%d R-edges, %d other, %d zero-square)"
+          % (s.get("pairs_total"), s.get("survivors"), rec["edges"]["n"], rec["edges"]["R_edges"],
+             rec["edges"]["other"], rec["edges"]["zero_square"]))
+    print("checks          R-pairs %s/%s confirmed; random sample %s pairs (%s true)"
+          % (rec["checks"]["R_pairs"]["confirmed"], rec["checks"]["R_pairs"]["predicted"],
+             rec["checks"]["random_sample"]["pairs"], rec["checks"]["random_sample"]["true"]))
+    print("objects         %s" % rec["counts"])
+    for kind in ("septuples", "almost_septuples", "sextuples", "quintuples_multi"):
+        for o in rec["objects"][kind]:
+            ver = o.get("verification", {})
+            tag = "known: %s" % o.get("known_as") if o.get("known_as") else \
+                ("in corpus" if o.get("in_corpus") else "NEW (not in known.py / corpus)")
+            if kind == "almost_septuples":
+                desc = "Q=%s x=%s y=%s" % (o["quintuple"], o["x"], o["y"])
+            elif kind == "quintuples_multi":
+                desc = "Q=%s X=%s" % (o["quintuple"], o["extensions"])
+            else:
+                desc = str(o["elements"])
+            print("  %-16s %s  [verifiers ok=%s] %s" % (kind[:-1], desc, ver.get("ok"), tag))
+    print("coverage        %s" % rec["coverage_statement"])
+    print("timing          %s" % {k: round(v, 3) if isinstance(v, float) else v for k, v in rec["timing"].items()})
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    # negative rationals such as -7/6 are values, not options: a leading space keeps argparse
+    # from reading them as flags (C.to_fraction strips it)
+    import re as _re
+    argv = [" " + a if _re.fullmatch(r"-[0-9]+(/[0-9]+)?", a) else a for a in argv]
+    ap = argparse.ArgumentParser(prog="python3 -m src.p02.hub", description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd")
+
+    def common(sp):
+        sp.add_argument("--threads", type=int, default=1, choices=(1, 2))
+        sp.add_argument("--nprimes", type=int, default=DEFAULT_NPRIMES)
+        sp.add_argument("--saturation", type=int, default=1000)
+        sp.add_argument("--max-effort", type=int, default=3)
+        sp.add_argument("--no-isogeny", action="store_true")
+        sp.add_argument("--strict", action="store_true", help="reject zero squares")
+
+    one = sub.add_parser("one", help="run one hub")
+    one.add_argument("hub", nargs=3)
+    g = one.add_mutually_exclusive_group()
+    g.add_argument("--height", type=float, help="canonical-height bound B")
+    g.add_argument("--points", type=int, help="point budget N")
+    one.add_argument("--height-cap", type=float)
+    one.add_argument("--json", help="write the per-hub JSON here (atomic)")
+    one.add_argument("--run-id")
+    one.add_argument("--search-id")
+    one.add_argument("--no-corpus", action="store_true", help="do not append to the corpus stores")
+    one.add_argument("--sieve", default="c", choices=("c", "python", "none"))
+    one.add_argument("--quiet", action="store_true")
+    one.add_argument("--archive-root", help="copy the code (as imported) to DIR/code_archive/")
+    common(one)
+
+    sel = sub.add_parser("select", help="hub-selection helper: write a ranked hub list")
+    sel.add_argument("--out", required=True)
+    sel.add_argument("--sources", default="almost,known_sextuple,corpus_sextuple",
+                     help="comma list of almost, known_sextuple, corpus_sextuple, order4")
+    sel.add_argument("--rank-min", type=int, default=4)
+    sel.add_argument("--rank-max", type=int, default=7)
+    sel.add_argument("--n-ref", type=float, default=1e4)
+    sel.add_argument("--compute-budget", type=float, default=1800.0)
+    sel.add_argument("--max-hubs", type=int)
+    sel.add_argument("--per-curve-seconds", type=float, default=20.0)
+    sel.add_argument("--max-digits", type=int, default=40)
+
+    run = sub.add_parser("run", help="resumable driver over a hub list")
+    run.add_argument("--run-id", required=True)
+    run.add_argument("--hubs", help="hub list (JSONL; required for a new run)")
+    run.add_argument("--resume", action="store_true")
+    g2 = run.add_mutually_exclusive_group()
+    g2.add_argument("--height", type=float)
+    g2.add_argument("--points", type=int)
+    run.add_argument("--height-cap", type=float)
+    run.add_argument("--hub-seconds", type=float, default=1800.0)
+    run.add_argument("--budget-seconds", type=float)
+    run.add_argument("--max-hubs", type=int)
+    run.add_argument("--retry-failed", action="store_true")
+    run.add_argument("--no-corpus", action="store_true")
+    common(run)
+
+    stt = sub.add_parser("status", help="status of a driver run")
+    stt.add_argument("--run-id", required=True)
+
+    bn = sub.add_parser("bench", help="throughput at several point budgets")
+    bn.add_argument("--hub", nargs=3, default=["243/560", "1147/5040", "7820/567"])
+    bn.add_argument("--sizes", type=int, nargs="+", default=[10000, 50000, 100000])
+    bn.add_argument("--threads", type=int, default=1, choices=(1, 2))
+    bn.add_argument("--json")
+
+    args = ap.parse_args(argv)
+    if args.cmd is None:
+        ap.print_help()
+        return EXIT_USAGE
+
+    if args.cmd == "one":
+        try:
+            T = tuple(C.to_fraction(s) for s in args.hub)
+        except ValueError as ex:
+            ap.error(str(ex))
+        if args.height is None and args.points is None:
+            args.height = 30.0
+        log = (lambda s: None) if args.quiet else (lambda s: print(s, flush=True))
+        try:
+            res, rec = process_hub(T, out_json=Path(args.json) if args.json else None, run_id=args.run_id,
+                                   search_id=args.search_id, corpus_append=not args.no_corpus, log=log,
+                                   archive_root=Path(args.archive_root) if args.archive_root else None,
+                                   height=args.height, points=args.points, height_cap=args.height_cap,
+                                   strict=args.strict, threads=args.threads, nprimes=args.nprimes,
+                                   saturation_bound=args.saturation, max_effort=args.max_effort,
+                                   isogeny_search=not args.no_isogeny, sieve=args.sieve)
+        except ValueError as ex:
+            print("usage error: %s" % ex, file=sys.stderr)
+            return EXIT_USAGE
+        if not args.quiet:
+            _print_result(res, rec)
+        if septuple_found(res):
+            print("SEPTUPLE CANDIDATE: %s" % [o["elements"] for o in rec["objects"]["septuples"]])
+            return EXIT_SEPTUPLE
+        return EXIT_OK
+
+    if args.cmd == "select":
+        select_hubs(Path(args.out), sources=[s for s in args.sources.split(",") if s],
+                    rank_min=args.rank_min, rank_max=args.rank_max, n_ref=args.n_ref,
+                    compute_budget=args.compute_budget, max_hubs=args.max_hubs,
+                    per_curve_seconds=args.per_curve_seconds, max_digits=args.max_digits)
+        return EXIT_OK
+
+    if args.cmd == "run":
+        d = Driver(args.run_id)
+        if args.resume:
+            if not d.state_path.exists():
+                print("no run %s to resume" % args.run_id, file=sys.stderr)
+                return EXIT_USAGE
+            d.load()
+            d.log("resume run %s (%d hubs, %d with a status)" % (args.run_id, len(d.state["hubs"]),
+                                                                   len(d.state["status"])))
+        else:
+            if not args.hubs:
+                ap.error("--hubs is required for a new run")
+            if args.height is None and args.points is None:
+                args.points = 50000
+            params = {"points": args.points, "height": args.height, "height_cap": args.height_cap,
+                      "hub_seconds": args.hub_seconds, "threads": args.threads, "strict": args.strict,
+                      "nprimes": args.nprimes, "saturation_bound": args.saturation,
+                      "max_effort": args.max_effort, "isogeny_search": not args.no_isogeny,
+                      "corpus_append": not args.no_corpus}
+            try:
+                d.create(Path(args.hubs), params)
+            except FileExistsError as ex:
+                print(str(ex), file=sys.stderr)
+                return EXIT_USAGE
+            d.log("new run %s: %d hubs, params %s" % (args.run_id, len(d.state["hubs"]), params))
+        try:
+            rc = d.run(budget_seconds=args.budget_seconds, max_hubs=args.max_hubs, retry_failed=args.retry_failed)
+        except RuntimeError as ex:
+            print(str(ex), file=sys.stderr)
+            return EXIT_USAGE
+        d.log("status %s" % json.dumps(d.status()))
+        return rc
+
+    if args.cmd == "status":
+        d = Driver(args.run_id)
+        if not d.state_path.exists():
+            print("no run %s" % args.run_id, file=sys.stderr)
+            return EXIT_USAGE
+        d.load()
+        print(json.dumps(d.status(), indent=1))
+        return EXIT_OK
+
+    if args.cmd == "bench":
+        rows = bench(tuple(C.to_fraction(s) for s in args.hub), sizes=args.sizes, threads=args.threads)
+        out = {"hub": args.hub, "rows": rows, "provenance": provenance(), "utc": utc_now()}
+        if args.json:
+            atomic_write_json(Path(args.json), out)
+        print(json.dumps(rows, indent=1, default=str))
+        return EXIT_OK
+    return EXIT_USAGE
+
+
+if __name__ == "__main__":
+    sys.exit(main())

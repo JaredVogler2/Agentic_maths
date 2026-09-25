@@ -1,0 +1,34 @@
+P02_VERIFIER A python3 fractions.Fraction+math.isqrt
+options size=7 strict=1 positive=0
+m=7
+a1 = -7344/185
+a2 = -518/45
+a3 = -4004/1665
+a4 = -216/185
+a5 = -25900/690561
+a6 = -166600/37
+a7 = -100/333
+pair 1 2: a1*a2+1 = 11449/25 = (107/5)^2
+pair 1 3: a1*a3+1 = 3301489/34225 = (1817/185)^2
+pair 1 4: a1*a4+1 = 1620529/34225 = (1273/185)^2
+pair 1 5: a1*a5+1 = 190969/76729 = (437/277)^2
+pair 1 6: a1*a6+1 = 244703449/1369 = (15643/37)^2
+pair 1 7: a1*a7+1 = 17689/1369 = (133/37)^2
+pair 2 3: a2*a3+1 = 58081/2025 = (241/45)^2
+pair 2 4: a2*a4+1 = 361/25 = (19/5)^2
+pair 2 5: a2*a5+1 = 8898289/6215049 = (2983/2493)^2
+pair 2 6: a2*a6+1 = 466489/9 = (683/3)^2
+pair 2 7: a2*a7+1 = 361/81 = (19/9)^2
+pair 3 4: a3*a4+1 = 130321/34225 = (361/185)^2
+pair 3 5: a3*a5+1 = 6775609/6215049 = (2603/2493)^2
+pair 3 6: a3*a6+1 = 133425601/12321 = (11551/111)^2
+pair 3 7: a3*a7+1 = 190969/110889 = (437/333)^2
+pair 4 5: a4*a5+1 = 80089/76729 = (283/277)^2
+pair 4 6: a4*a6+1 = 7198489/1369 = (2683/37)^2
+pair 4 7: a4*a7+1 = 1849/1369 = (43/37)^2
+pair 5 6: a5*a6+1 = 117310561/690561 = (10831/831)^2
+pair 5 7: a5*a7+1 = 6285049/6215049 = (2507/2493)^2
+pair 6 7: a6*a7+1 = 16672321/12321 NOT_SQUARE
+NOT_SQUARE pair 6 7
+VERDICT REJECT
+P02_SUMMARY {"verifier":"A-python","verdict":"REJECT","exit":1,"m":7,"size_required":7,"strict":true,"positive":false,"pairs":21,"square_pairs":20,"zero_square_pairs":0,"nonsquare_pairs":1,"flags":[],"reasons":["NOT_SQUARE"],"zero_elements":[],"negative_elements":[1,2,3,4,5,6,7],"duplicate_pairs":[],"nonsquare_list":[[6,7]],"zero_square_list":[]}

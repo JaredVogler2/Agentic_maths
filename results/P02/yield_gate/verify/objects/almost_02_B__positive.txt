@@ -1,0 +1,41 @@
+P02_VERIFIER B C+GMP cross-multiplication
+options size=7 strict=0 positive=1
+m=7
+a1 = -51200/693
+a2 = -10989/280
+a3 = -11825/2016
+a4 = -497/990
+a5 = -9163/92160
+a6 = -19035/9856
+a7 = -551/3080
+pair 1 2: a1*a2+1 = 142129/49 = (377/7)^2
+pair 1 3: a1*a3+1 = 1723969/3969 = (1313/63)^2
+pair 1 4: a1*a4+1 = 373321/9801 = (611/99)^2
+pair 1 5: a1*a5+1 = 676/81 = (26/9)^2
+pair 1 6: a1*a6+1 = 851929/5929 = (923/77)^2
+pair 1 7: a1*a7+1 = 758641/53361 = (871/231)^2
+pair 2 3: a2*a3+1 = 2900209/12544 = (1703/112)^2
+pair 2 4: a2*a4+1 = 8281/400 = (91/20)^2
+pair 2 5: a2*a5+1 = 2007889/409600 = (1417/640)^2
+pair 2 6: a2*a6+1 = 3853369/50176 = (1963/224)^2
+pair 2 7: a2*a7+1 = 628849/78400 = (793/280)^2
+pair 3 4: a3*a4+1 = 20449/5184 = (143/72)^2
+pair 3 5: a3*a5+1 = 8404201/5308416 = (2899/2304)^2
+pair 3 6: a3*a6+1 = 2474329/200704 = (1573/448)^2
+pair 3 7: a3*a7+1 = 231361/112896 = (481/336)^2
+pair 4 5: a4*a5+1 = 8708401/8294400 = (2951/2880)^2
+pair 4 6: a4*a6+1 = 61009/30976 = (247/176)^2
+pair 4 7: a4*a7+1 = 474721/435600 = (689/660)^2
+pair 5 6: a5*a6+1 = 312481/262144 = (559/512)^2
+pair 5 7: a5*a7+1 = 3751969/3686400 = (1937/1920)^2
+pair 6 7: a6*a7+1 = 8168953/6071296 NOT_SQUARE
+NEGATIVE_ELEMENT a1
+NEGATIVE_ELEMENT a2
+NEGATIVE_ELEMENT a3
+NEGATIVE_ELEMENT a4
+NEGATIVE_ELEMENT a5
+NEGATIVE_ELEMENT a6
+NEGATIVE_ELEMENT a7
+NOT_SQUARE pair 6 7
+VERDICT REJECT
+P02_SUMMARY {"verifier":"B-c-gmp","verdict":"REJECT","exit":1,"m":7,"size_required":7,"strict":false,"positive":true,"pairs":21,"square_pairs":20,"zero_square_pairs":0,"nonsquare_pairs":1,"flags":[],"reasons":["NEGATIVE_ELEMENT","NOT_SQUARE"],"zero_elements":[],"negative_elements":[1,2,3,4,5,6,7],"duplicate_pairs":[],"nonsquare_list":[[6,7]],"zero_square_list":[]}

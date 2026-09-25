@@ -4,7 +4,8 @@
 For each run <name> in this directory, the first N units are re-run (same generator, same
 parameters from <name>.state.json) into a scratch directory, and the resulting seed file must be
 byte-identical to the stored records of units 0..N-1 (the prefix of <name>.jsonl), and the
-unit lines must agree apart from their timings.  This checks that the stored seeds are
+unit lines must agree apart from their timings and the invocation fields run_id,
+commit_seconds and commit_cpu_seconds.  This checks that the stored seeds are
 reproducible by the code as it is now (the runs recorded the SHA-256 of the code they ran in
 <name>.runs.jsonl).  Run from the repository root:
 
@@ -26,10 +27,16 @@ from src.p02 import generators as G  # noqa: E402
 
 DEFAULT = {"dkms": 120, "dkms_fast": 300, "order3": 1500, "gibbs": 150, "gibbs_coset": 12}
 TIMING = re.compile(r'"(seconds|cpu_seconds|mw_seconds)":[0-9.eE+-]+')
+# invocation metadata of a unit line, not results (added to unit lines by the review fixes of
+# 2026-09-25; the stored ledgers predate them): dropped before the comparison
+INVOCATION_FIELDS = ("run_id", "commit_seconds", "commit_cpu_seconds")
 
 
 def untimed(line: bytes) -> str:
-    return TIMING.sub('"t":0', line.decode())
+    obj = json.loads(line)
+    for k in INVOCATION_FIELDS:
+        obj.pop(k, None)
+    return TIMING.sub('"t":0', json.dumps(obj, separators=(",", ":"), allow_nan=False))
 
 
 def check(name: str, n: int) -> dict:

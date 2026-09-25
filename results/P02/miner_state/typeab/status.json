@@ -1,0 +1,108 @@
+{
+ "search_id": "typeab",
+ "utc": "2026-09-25T13:44:59+00:00",
+ "reason": "stop: budget (a unit was interrupted and left queued)",
+ "run_id": "miner-20260925T130959Z-25757-c98ddc",
+ "config": {
+  "r5": 600.0,
+  "r4": 480.0,
+  "q4_bias": 0.0,
+  "do_q5": true,
+  "do_q4": true,
+  "join4": true,
+  "saturation_bound": 1000,
+  "rand_seed": 1,
+  "max_effort": 3,
+  "isogeny_search": true,
+  "check_triple": "sample",
+  "max_points": 2000000,
+  "known_seeds": false,
+  "graph_min_x": 3,
+  "triple_rule": "effort0-first",
+  "growth": 2.0,
+  "max_level": 3,
+  "expand_q4": true,
+  "seed_poll_units": 200
+ },
+ "engine": {
+  "saturation_bound": 1000,
+  "rand_seed": 1,
+  "max_effort": 3,
+  "isogeny_search": true,
+  "check_triple": "sample",
+  "max_points": 2000000,
+  "triple_rule": "effort0-first"
+ },
+ "counters": {
+  "seed_polls": 11,
+  "seeds_read": 118,
+  "queued": 1612,
+  "enqueued_Q4": 529,
+  "enqueued_Q5": 1083,
+  "sextuples_new": 37,
+  "sextuples_from_seedfile": 36,
+  "almost_new": 5,
+  "sextuples_novel": 26,
+  "corpus_anomalies": 0,
+  "units_done": 2199,
+  "units_Q5": 1323,
+  "units_Q5_L0": 1083,
+  "outcome_ok": 2199,
+  "certified_Q5": 1323,
+  "points": 9842453,
+  "quadruple_graphs": 863,
+  "units_Q4": 876,
+  "units_Q4_L0": 529,
+  "certified_Q4": 876,
+  "sextuples_from_miner:Q4": 1,
+  "units_Q5_L1": 240,
+  "units_Q4_L1": 347
+ },
+ "x_histogram": {
+  "Q5": {
+   "0": 973,
+   "1": 342,
+   "2": 8
+  },
+  "Q4": {
+   "2": 13,
+   "3": 432,
+   "4": 389,
+   "5": 36,
+   "6": 6
+  }
+ },
+ "queue": 1612,
+ "timing_this_process": {
+  "checkpoints": 41,
+  "checkpoint_seconds": 0.36841297149658203,
+  "unit_seconds_Q5": 1422.4406216144562,
+  "units_run_Q5": 1323,
+  "unit_seconds_Q4": 674.9598784446716,
+  "units_run_Q4": 876
+ },
+ "engine_cache": {
+  "rank0_loaded": 6374,
+  "rank0_miss": 5278,
+  "rank0_seconds_ms": 980442,
+  "mw_miss": 897,
+  "mw_seconds_ms": 247730,
+  "points": 9842453,
+  "rank0_hit": 11460,
+  "mw_hit": 1303
+ },
+ "stop_reason": null,
+ "accepted_candidates": [],
+ "seed_polls": {
+  "count": 11,
+  "last_at_units": 2000,
+  "last_ranges": [
+   [
+    "results/P02/yield_gate/seeds_typeab.jsonl",
+    25858
+   ]
+  ]
+ },
+ "state_db": "/home/user/Agentic_maths/results/P02/miner_state/typeab/state.sqlite",
+ "ledger": "/home/user/Agentic_maths/results/P02/ledger.jsonl"
+}

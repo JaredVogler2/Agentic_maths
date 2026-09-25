@@ -633,12 +633,16 @@ class Miner:
             # an earlier process died (or failed) before its "init" checkpoint: nothing but
             # the parameters was committed, so the initialisation is simply done again
             use_stored = resume and stored is not None
+            stored_seeds = self.state.get("seeds") if use_stored else None
             self.log("[miner] search %r: the initialisation of an earlier process did not finish; "
-                     "initialising again with the %s parameters"
-                     % (search_id, "stored" if use_stored else "given"))
+                     "initialising again with the %s parameters%s"
+                     % (search_id, "stored" if use_stored else "given",
+                        " and the stored seed files" if stored_seeds and not seeds else ""))
             self.state.reset()
             if use_stored:
                 config = stored
+                if not seeds and stored_seeds:
+                    seeds = stored_seeds
             resume = False
         added: List[str] = []
         if resume:
@@ -700,9 +704,12 @@ class Miner:
             self.state.put("config", self.config)
             self.state.put("created_utc", C.utc_now())
             self.state.put("search_id", search_id)
+            self.state.put("seeds", [os.path.abspath(x) for x in self.seeds])   # for redoing the init
             self.state.put("init_complete", False)
             self.state.commit()                  # the search exists from here on (F1 of the review)
             self._init_seeds()
+            if os.environ.get("P02_MINER_CRASH_IN_INIT"):
+                os._exit(97)  # test hook: die after seeding, before the init checkpoint
             self.state.put("init_complete", True)
             self.checkpoint("init")
 
@@ -818,6 +825,7 @@ class Miner:
         self.checkpoint("seed poll (%s)" % why)
         ranges = self._seed_ranges()
         self._record_poll(why, ranges)
+        self._save_meta()
         self.state.commit()
         return self._ingest_ranges(ranges)
 
@@ -1185,6 +1193,7 @@ class Miner:
         for t in (Q5, Q4):
             self.state.put("hist_" + t, {str(k): v for k, v in self.hist[t].items()})
         self.state.put("seed_offsets", self.seed_offsets)
+        self.state.put("last_poll_units", self._last_poll_units)
         self.state.put("seq", self.seq)
         self.state.put("ledger_scan_from", self._ledger_size())
         self.state.put("last_checkpoint_utc", C.utc_now())

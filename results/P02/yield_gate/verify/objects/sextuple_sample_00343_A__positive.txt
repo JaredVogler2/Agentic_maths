@@ -1,0 +1,30 @@
+P02_VERIFIER A python3 fractions.Fraction+math.isqrt
+options size=6 strict=0 positive=1
+m=6
+a1 = -512/91
+a2 = -651416064/149346127
+a3 = -2499/832
+a4 = -2267133/856219
+a5 = 39/448
+a6 = 1593137/9120400
+pair 1 2: a1*a2+1 = 26701194025/1045422889 = (163405/32333)^2
+pair 1 3: a1*a3+1 = 3025/169 = (55/13)^2
+pair 1 4: a1*a4+1 = 1238688025/77915929 = (35195/8827)^2
+pair 1 5: a1*a5+1 = 25/49 = (5/7)^2
+pair 1 6: a1*a6+1 = 9801/570025 = (99/755)^2
+pair 2 3: a2*a3+1 = 300849025/21335161 = (17345/4619)^2
+pair 2 4: a2*a4+1 = 123439988226025/9836383962601 = (11110355/3136301)^2
+pair 2 5: a2*a5+1 = 648466225/1045422889 = (25465/32333)^2
+pair 2 6: a2*a6+1 = 2895548060161/12161575149025 = (1701631/3487345)^2
+pair 3 4: a3*a4+1 = 911134225/101767744 = (30185/10088)^2
+pair 3 5: a3*a5+1 = 3025/4096 = (55/64)^2
+pair 3 6: a3*a6+1 = 277455649/583705600 = (16657/24160)^2
+pair 4 5: a4*a5+1 = 22705225/29506624 = (4765/5432)^2
+pair 4 6: a4*a6+1 = 46123146169/85813843600 = (214763/292940)^2
+pair 5 6: a5*a6+1 = 592581649/583705600 = (24343/24160)^2
+NEGATIVE_ELEMENT a1
+NEGATIVE_ELEMENT a2
+NEGATIVE_ELEMENT a3
+NEGATIVE_ELEMENT a4
+VERDICT REJECT
+P02_SUMMARY {"verifier":"A-python","verdict":"REJECT","exit":1,"m":6,"size_required":6,"strict":false,"positive":true,"pairs":15,"square_pairs":15,"zero_square_pairs":0,"nonsquare_pairs":0,"flags":[],"reasons":["NEGATIVE_ELEMENT"],"zero_elements":[],"negative_elements":[1,2,3,4],"duplicate_pairs":[],"nonsquare_list":[],"zero_square_list":[]}

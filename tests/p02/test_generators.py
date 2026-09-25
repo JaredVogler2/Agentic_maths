@@ -28,7 +28,9 @@ and GMP (verifier B is built on first use).  Checks:
   * the stored seed files in results/P02/seeds/ (if present): every line is a well-formed
     record whose key is canonical, and both verifiers accept every line.
 """
+import contextlib
 import importlib.util
+import io
 import json
 import os
 import shutil
@@ -95,7 +97,7 @@ def lines_of(path):
 
 def strip_timing(unit):
     u = dict(unit)
-    for k in ("seconds", "cpu_seconds", "mw_seconds"):
+    for k in ("seconds", "cpu_seconds", "mw_seconds", "commit_seconds", "commit_cpu_seconds", "run_id"):
         u.pop(k, None)
     s = json.dumps(u, sort_keys=True)
     for k in ('"seconds": ', '"mw_seconds": '):
@@ -231,6 +233,36 @@ class TestReproduction(unittest.TestCase):
         self.assertTrue(any(s.startswith("regular_closure") for s in prm["found_by"]))
         self.assertEqual(hit[0]["known"], "Gibbs 1999 sextuple")
 
+    def test_gibbs_coset_irregular_mode(self):
+        """Review F6: quad_mode "coset" can take d = d_+-(T) (here d = -48 for the triple
+        {-6, -5/2, -1/2}, a quintuple the regular mode also builds); "coset_irregular" never
+        takes d or e in d_+-(T) (e = -48 also occurs here, from the next coset point), so it
+        repeats no quintuple of the regular mode.  The report classifies both."""
+        T = [Fr(-6), Fr(-5, 2), Fr(-1, 2)]
+        ds = G.RG.triple_ext(*T)
+        runs = {}
+        for mode in ("coset", "coset_irregular", "regular"):
+            d = tmpdir()
+            G.run("gibbs", out_dir=d, params={"triples": [[G.fmt(x) for x in T]], "quad_mode": mode,
+                                              "height": 5.0}, verbose=False)
+            units = lines_of(Path(d) / "gibbs.units.jsonl")
+            qs = [[Fr(x) for x in q["quintuple"]] for q in units[0]["quintuples"]]
+            self.assertTrue(qs, mode)
+            runs[mode] = {canon(P) for P in qs}
+            if mode == "coset":
+                self.assertIn(Fr(-48), [P[3] for P in qs])
+                self.assertIn("regular_over_T,strict", G.gibbs_quintuple_classes(units))
+            if mode == "coset_irregular":                    # neither d nor e is d_+-(T)
+                self.assertTrue(all(P[3] not in ds and P[4] not in ds for P in qs))
+                self.assertEqual([k for k in G.gibbs_quintuple_classes(units)
+                                  if k.startswith("regular")], [])
+            if mode == "regular":
+                self.assertTrue(all(P[3] in ds for P in qs))
+        self.assertTrue(runs["coset"] & runs["regular"])     # the duplication the reviewer found
+        self.assertFalse(runs["coset_irregular"] & runs["regular"])
+        with self.assertRaises(ValueError):                   # refused before any work
+            G.run("gibbs", out_dir=tmpdir(), params={"quad_mode": "no_such_mode"}, verbose=False)
+
     def test_order3_regular_hub_reproduces_family_sextuple(self):
         d = tmpdir()
         G.run("order3", out_dir=d, params={"u_list": ["-1/7"], "include_regular": True,
@@ -317,7 +349,8 @@ class TestDeterminismResume(unittest.TestCase):
             self.assertEqual((Path(d) / (gen + ".jsonl")).read_bytes(), want)
             st = json.loads((Path(d) / (gen + ".state.json")).read_text())
             self.assertEqual(st["next_unit"], 30)
-            self.assertEqual(len(G._read_jsonl(Path(d) / (gen + ".runs.jsonl"))), 3)
+            runl = G._read_jsonl(Path(d) / (gen + ".runs.jsonl"))
+            self.assertEqual([r["event"] for r in runl], ["start", "end"] * 3)
             # (2) crash in the middle of a seed line: partial last line, unit line present
             d = tmpdir()
             self.run_to(d, gen, 19)
@@ -376,8 +409,8 @@ class TestDeterminismResume(unittest.TestCase):
         p = subprocess.run([sys.executable, "-m", "src.p02.generators", "run", "dkms", "--out", d,
                             "--t-list", "3/2", "--quiet"], cwd=REPO, capture_output=True, text=True,
                            timeout=600)
-        self.assertEqual(p.returncode, 2)                # parameter mismatch: usage error
-        self.assertIn("error:", p.stderr)
+        self.assertEqual(p.returncode, 64)               # parameter mismatch: usage error (not 2,
+        self.assertIn("error:", p.stderr)                # which means SEPTUPLE CANDIDATE only)
 
 
 class _FakeGen(G.Generator if HAVE_PARI else object):
@@ -431,6 +464,27 @@ class TestGate(unittest.TestCase):
         self.assertEqual(p["verification"]["nonsquare_A"], [[6, 7]])
         self.assertEqual(p["verification"]["nonsquare_B"], [[6, 7]])
 
+    def test_pair_not_verified_as_expected_is_flagged(self):
+        """Review F10 (c): an almost-septuple that the verifiers do not REJECT at exactly (6, 7)
+        is written with as_expected false, a WARNING is printed, and it is counted."""
+        real = G.verify_lines
+
+        def fake(lines, size, strict=False):
+            if size == 7:
+                return [({"verdict": "ACCEPT", "nonsquare_list": []},
+                         {"verdict": "REJECT", "nonsquare_list": [[6, 7]]}) for _ in lines]
+            return real(lines, size, strict)
+        d = tmpdir()
+        buf = io.StringIO()
+        with patched(G, verify_lines=fake), contextlib.redirect_stdout(buf):
+            G.run("fake", out_dir=d, params={"items": [[str(v) for v in SEED1 + [X1]]]}, verbose=False)
+        self.assertIn("WARNING almost-septuple", buf.getvalue())
+        p = lines_of(Path(d) / "fake.pairs.jsonl")
+        self.assertEqual(len(p), 1)
+        self.assertFalse(p[0]["verification"]["as_expected"])
+        self.assertEqual(json.loads((Path(d) / "fake.state.json").read_text())["pairs_unexpected"], 1)
+        self.assertEqual(G.report(d, save_candidates=False)["runs"]["fake"]["pairs_unexpected"], 1)
+
     def test_verifiers_zero_square_verdict(self):
         certs = [G._dumps({"elements": ["1", "-1", "24/25"]}), G._dumps({"elements": ["1", "3", "8"]})]
         (a0, b0), (a1, b1) = G.verify_lines(certs, size=3)
@@ -439,42 +493,428 @@ class TestGate(unittest.TestCase):
 
     def test_septuple_path(self):
         """The stop-and-save path, exercised on the seed-1 almost-septuple (no septuple is known):
-        with the real verifiers it is saved as FLAGGED_REJECTED; with verifier_full_output
-        patched to report ACCEPT it is saved as SEPTUPLE_CANDIDATE.  Output is captured."""
-        import contextlib
-        import io
-        seed1 = [Fr(s) for s in ("243/560", "1147/5040", "1100/63", "7820/567", "95/112")]
-        seven = seed1 + [Fr(196, 45), Fr(38269, 6480)]
+        with the real verifiers it is saved as FLAGGED_REJECTED (review F9: labelled so, not
+        SEPTUPLE CANDIDATE); with verifier_full_output patched so that both verifiers ACCEPT
+        it is a SEPTUPLE_CANDIDATE; with A and B disagreeing (ACCEPT / ACCEPT_ZERO_SQUARE) it
+        is FLAGGED_REJECTED again.  Output is captured."""
+        seven = SEED1 + [X1, Y1]
         d = tmpdir()
-        old_dir, old_vfo = G.CANDIDATE_DIR, G.verifier_full_output
-        G.CANDIDATE_DIR = Path(d) / "candidates"
-        try:
-            store = G.SeedStore(d, "fake", "fake", {"items": []})
+        cand = Path(d) / "candidates"
+        with patched(G, CANDIDATE_DIR=cand), G.SeedStore(d, "fake", "fake", {"items": []}) as store:
             buf = io.StringIO()
-            with contextlib.redirect_stdout(buf), self.assertRaises(G.SeptupleCandidate):
+            with contextlib.redirect_stdout(buf), self.assertRaises(G.SeptupleCandidate) as cm:
                 store._septuple(seven, "k1", "k2")
-            self.assertIn("REJECTED", buf.getvalue())
-            files = list((Path(d) / "candidates").glob("FLAGGED_REJECTED_generators_*.json"))
+            self.assertFalse(cm.exception.accepted)
+            self.assertTrue(buf.getvalue().startswith("FLAGGED_REJECTED"))
+            self.assertNotIn("SEPTUPLE CANDIDATE", buf.getvalue())
+            files = list(cand.glob("FLAGGED_REJECTED_generators_*.json"))
             self.assertEqual(len(files), 1)
             doc = json.loads(files[0].read_text())
             self.assertEqual(doc["type"], "flagged_rejected")
+            self.assertEqual(doc["verdicts"], {"A": "REJECT", "B": "REJECT"})
             self.assertIn("P02_SUMMARY", doc["verifier_default"]["A"]["stdout"])
             self.assertIn("VERDICT REJECT", doc["verifier_strict"]["B"]["stdout"])
-
-            def fake_vfo(elements, size, strict):
-                out = old_vfo(elements, size, strict)
-                out["A"]["exit"] = out["B"]["exit"] = 0
-                return out
-            G.verifier_full_output = fake_vfo
-            buf = io.StringIO()
-            with contextlib.redirect_stdout(buf), self.assertRaises(G.SeptupleCandidate):
-                store._septuple(seven, "k1", "k2")
+            with patched(G, verifier_full_output=fake_full_output("ACCEPT", "ACCEPT")):
+                buf = io.StringIO()
+                with contextlib.redirect_stdout(buf), self.assertRaises(G.SeptupleCandidate) as cm:
+                    store._septuple(seven, "k1", "k2")
+            self.assertTrue(cm.exception.accepted)
             self.assertTrue(buf.getvalue().startswith("SEPTUPLE CANDIDATE"))
-            files = list((Path(d) / "candidates").glob("SEPTUPLE_CANDIDATE_generators_*.json"))
+            files = list(cand.glob("SEPTUPLE_CANDIDATE_generators_*.json"))
             self.assertEqual(len(files), 1)
-            self.assertEqual(json.loads(files[0].read_text())["type"], "septuple_candidate")
-        finally:
-            G.CANDIDATE_DIR, G.verifier_full_output = old_dir, old_vfo
+            doc = json.loads(files[0].read_text())
+            self.assertEqual((doc["type"], doc["zero_square"]), ("septuple_candidate", False))
+            for f in files:
+                f.unlink()
+            with patched(G, verifier_full_output=fake_full_output("ACCEPT", "ACCEPT_ZERO_SQUARE")):
+                buf = io.StringIO()
+                with contextlib.redirect_stdout(buf), self.assertRaises(G.SeptupleCandidate) as cm:
+                    store._septuple(seven, "k1", "k2")
+            self.assertFalse(cm.exception.accepted)       # A and B must agree
+            self.assertEqual(list(cand.glob("SEPTUPLE_CANDIDATE_*.json")), [])
+            self.assertEqual(cm.exception.verdicts, {"A": "ACCEPT", "B": "ACCEPT_ZERO_SQUARE"})
+
+    def test_verifier_gate_rejects_on_any_disagreement(self):
+        """Review F7: a candidate that passes the exact pre-check is written only if BOTH
+        verifiers return the verdict the exact check predicts.  verify_lines is patched to
+        return each wrong combination for the (valid, strict) T(3/2) sextuple."""
+        good = [str(x) for x in T32_SEXTUPLE]
+        real = G.verify_lines
+        for va, vb in (("ACCEPT", "REJECT"), ("REJECT", "ACCEPT"), ("REJECT", "REJECT"),
+                       ("ACCEPT", "ACCEPT_ZERO_SQUARE"), ("ACCEPT_ZERO_SQUARE", "ACCEPT"),
+                       ("ACCEPT_ZERO_SQUARE", "ACCEPT_ZERO_SQUARE"), ("MALFORMED", "ACCEPT"),
+                       ("ACCEPT", "MALFORMED")):
+            def fake(lines, size, strict=False, va=va, vb=vb):
+                if size != 6:
+                    return real(lines, size, strict)
+                return [({"verdict": va}, {"verdict": vb}) for _ in lines]
+            d = tmpdir()
+            with patched(G, verify_lines=fake):
+                G.run("fake", out_dir=d, params={"items": [good]}, verbose=False)
+            self.assertEqual((Path(d) / "fake.jsonl").read_bytes(), b"", (va, vb))
+            u = lines_of(Path(d) / "fake.units.jsonl")[0]
+            self.assertEqual((u["written"], u["new_keys"]), (0, []))
+            self.assertEqual(u["rejected"], [{"elements": good, "why": "verifiers", "A": va, "B": vb,
+                                              "expected": "ACCEPT"}])
+            self.assertEqual(json.loads((Path(d) / "fake.state.json").read_text())["rejected"], 1)
+        d = tmpdir()                                     # control: the real verifiers accept it
+        G.run("fake", out_dir=d, params={"items": [good]}, verbose=False)
+        self.assertEqual(len(lines_of(Path(d) / "fake.jsonl")), 1)
+
+    def test_verifiers_see_the_exact_written_bytes(self):
+        """Review F10(a): the bytes given to both verifiers are exactly the lines written."""
+        seen = []
+        real = G.verify_lines
+
+        def spy(lines, size, strict=False):
+            if size == 6:
+                seen.extend(lines)
+            return real(lines, size, strict)
+        d = tmpdir()
+        with patched(G, verify_lines=spy):
+            G.run("fake", out_dir=d, params={"items": [[str(x) for x in T32_SEXTUPLE],
+                                                       [str(v) for v in SEED1 + [X1]]]}, verbose=False)
+        self.assertEqual(b"".join(ln + b"\n" for ln in seen), (Path(d) / "fake.jsonl").read_bytes())
+        self.assertEqual(len(seen), 2)
+
+
+# ---------------------------------------------------------------- crash safety (review F1-F5, F10)
+SEED1 = [Fr(s) for s in ("243/560", "1147/5040", "1100/63", "7820/567", "95/112")]
+X1, Y1 = Fr(196, 45), Fr(38269, 6480)          # seed 1 + x and seed 1 + y are sextuples
+FAKE_ITEMS = [[str(v) for v in SEED1] + ["2"],                  # 0 rejected by the pre-check
+              [str(v) for v in SEED1 + [X1]],                   # 1 almost-septuple with known seed 1
+              [str(x) for x in T32_SEXTUPLE],                   # 2 known family sextuple
+              [str(-v) for v in SEED1 + [X1]],                  # 3 duplicate of 1 up to sign
+              [str(v) for v in SEED1] + ["3"]]                  # 4 rejected
+
+
+class _Crash(BaseException):
+    """Simulates the process dying at a chosen point (not caught by the run loop)."""
+
+
+@contextlib.contextmanager
+def patched(obj, **attrs):
+    old = {k: getattr(obj, k) for k in attrs}
+    for k, v in attrs.items():
+        setattr(obj, k, v)
+    try:
+        yield
+    finally:
+        for k, v in old.items():
+            setattr(obj, k, v)
+
+
+def fake_full_output(va, vb):
+    """A verifier_full_output replacement whose two verifiers give the verdicts va, vb."""
+    code = {"ACCEPT": 0, "REJECT": 1, "MALFORMED": 2, "ACCEPT_ZERO_SQUARE": 3}
+
+    def one(v):
+        return {"exit": code[v], "stdout": "VERDICT %s\nP02_SUMMARY %s\n" % (v, json.dumps({"verdict": v})),
+                "stderr": ""}
+
+    def vfo(elements, size, strict):
+        return {"certificate": "", "options": [], "A": one(va), "B": one(vb)}
+    return vfo
+
+
+def simulated_septuple_sqrt():
+    """rational_sqrt that also calls X1*Y1 + 1 a square: the seed-1 pair becomes a simulated
+    septuple (no real one is known)."""
+    real, target = G.RG.rational_sqrt, X1 * Y1 + 1
+
+    def f(q):
+        return Fr(1) if Fr(q) == target else real(q)
+    return f
+
+
+CHILD = r"""
+import os, signal, sys
+from fractions import Fraction as Fr
+from pathlib import Path
+sys.path.insert(0, %(repo)r)
+from src.p02 import generators as G
+
+class FakeGen(G.Generator):
+    name = "fake"
+    DEFAULTS = {"items": None}
+    def units(self, start):
+        for i, it in enumerate(self.params["items"]):
+            if i >= start:
+                yield i, it
+    def process(self, index, item, store):
+        return {"status": "ok"}, [([Fr(x) for x in item], {"i": index})], []
+
+G.GENERATORS["fake"] = FakeGen
+G.CANDIDATE_DIR = Path(%(cand)r)
+def die():
+    os.kill(os.getpid(), signal.SIGKILL)
+real_vl, real_ss = G.verify_lines, G.SeedStore.save_state
+def vl(lines, size, strict=False):
+    if size == %(kill_verify_size)r:
+        die()
+    return real_vl(lines, size, strict)
+def ss(self):
+    if self.state.get("next_unit") == %(kill_state_unit)r:
+        die()
+    return real_ss(self)
+G.verify_lines = vl
+G.SeedStore.save_state = ss
+G.run("fake", out_dir=%(out)r, params={"items": %(items)r}, verbose=False)
+"""
+
+
+@unittest.skipUnless(HAVE_PARI and HAVE_GCC, "cypari2/gmpy2 or gcc missing")
+class TestCrashSafety(unittest.TestCase):
+    def setUp(self):
+        G.GENERATORS["fake"] = _FakeGen
+        G.GENERATORS["flaky"] = _FlakyGen
+        self.cand = Path(tmpdir()) / "candidates"
+        self._p = patched(G, CANDIDATE_DIR=self.cand)
+        self._p.__enter__()
+
+    def tearDown(self):
+        self._p.__exit__(None, None, None)
+        G.GENERATORS.pop("fake", None)
+        G.GENERATORS.pop("flaky", None)
+        _FlakyGen.FAILS = {}
+
+    def files(self, d, name="fake"):
+        d = Path(d)
+        st = json.loads((d / (name + ".state.json")).read_text())
+        pairs = d / (name + ".pairs.jsonl")
+        return {"seeds": (d / (name + ".jsonl")).read_bytes(),
+                "units": [strip_timing(u) for u in lines_of(d / (name + ".units.jsonl"))],
+                "pairs": pairs.read_bytes() if pairs.exists() else b"",
+                "state": {k: st[k] for k in ("records", "rejected", "almost_septuples", "next_unit",
+                                             "orphan_records")}}
+
+    def reference(self, items=FAKE_ITEMS, name="fake"):
+        d = tmpdir()
+        G.run(name, out_dir=d, params={"items": items}, verbose=False)
+        return self.files(d, name)
+
+    def child(self, d, kill_verify_size=None, kill_state_unit=None, items=FAKE_ITEMS):
+        code = CHILD % {"repo": str(REPO), "cand": str(self.cand), "out": str(d), "items": items,
+                        "kill_verify_size": kill_verify_size, "kill_state_unit": kill_state_unit}
+        p = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=600)
+        self.assertEqual(p.returncode, -9, p.stderr[-2000:])     # it really died by SIGKILL
+
+    def assert_prefix_property(self, d):
+        """reproduce_prefix.py's check: the records claimed by the first n units' new_keys are
+        a prefix of the seed file, for every n (review F3)."""
+        units = lines_of(Path(d) / "fake.units.jsonl")
+        keys = [r["key"] for r in lines_of(Path(d) / "fake.jsonl")]
+        claimed = []
+        for u in units:
+            claimed += u["new_keys"]
+            self.assertEqual(claimed, keys[:len(claimed)])
+        self.assertEqual(claimed, keys)
+
+    def test_sigkill_in_pair_scan_then_resume(self):
+        """Review F1 (a), F2, F3: SIGKILL while the seed-1 almost-septuple is being verified
+        (the seed line is already fsynced, the pairs line and the unit line are not).  The
+        resumed run writes the pairs line, the redone unit accounts for the record, and every
+        file equals an uninterrupted run's.  The killed invocation left its start line."""
+        ref = self.reference()
+        self.assertEqual(len(ref["pairs"].splitlines()), 1)
+        d = tmpdir()
+        self.child(d, kill_verify_size=7)
+        self.assertEqual(len(lines_of(Path(d) / "fake.jsonl")), 1)        # the orphan record
+        self.assertFalse((Path(d) / "fake.pairs.jsonl").exists())
+        s = G.run("fake", out_dir=d, params={"items": FAKE_ITEMS}, verbose=False)
+        self.assertEqual(s["stop_reason"], "units exhausted")
+        self.assertEqual(self.files(d), ref)
+        self.assert_prefix_property(d)
+        runl = lines_of(Path(d) / "fake.runs.jsonl")
+        self.assertEqual([r["event"] for r in runl], ["start", "start", "end"])
+        killed, resumed = runl[0]["run_id"], runl[1]["run_id"]
+        self.assertNotEqual(killed, resumed)
+        for r in runl[:2]:
+            self.assertEqual(len(r["provenance"]["sha256"]["src/p02/generators.py"]), 64)
+        self.assertEqual((runl[1]["orphan_records"], runl[1]["pending_pairs"]), (1, 1))
+        units = lines_of(Path(d) / "fake.units.jsonl")
+        self.assertEqual(units[0]["run_id"], killed)                     # unit 0 committed first
+        self.assertTrue(all(u["run_id"] == resumed for u in units[1:]))
+        self.assertEqual(units[1]["new_keys"], [G.key_of(SEED1 + [X1])])  # adopted
+        rep = G.report(d, save_candidates=False)["runs"]["fake"]
+        self.assertEqual((rep["invocations"], rep["invocations_without_end_line"]), (2, 1))
+        self.assertEqual((rep["orphan_records"], rep["almost_septuples"]), (0, 1))
+
+    def test_sigkill_before_state_save_then_resume(self):
+        """Review F4 (1): SIGKILL after unit 0's line (a pre-check rejection) but before the
+        state is saved: the counters are rebuilt from the files on resume."""
+        ref = self.reference()
+        d = tmpdir()
+        self.child(d, kill_state_unit=1)
+        self.assertEqual(len(lines_of(Path(d) / "fake.units.jsonl")), 1)
+        G.run("fake", out_dir=d, params={"items": FAKE_ITEMS}, verbose=False)
+        self.assertEqual(self.files(d), ref)
+        self.assertEqual(ref["state"]["rejected"], 2)
+        self.assertEqual(ref["state"]["almost_septuples"], 1)
+
+    def test_lost_state_and_ledger(self):
+        """Review F4 (2), (3): a complete run whose state file is lost gets it back (with the
+        ledger's CPU) on the next invocation even though no unit runs, and report lists the
+        run; with the ledger partly lost as well, the CPU does not restart at 0."""
+        d = tmpdir()
+        G.run("fake", out_dir=d, params={"items": FAKE_ITEMS}, verbose=False)
+        want = self.files(d)
+        stp = Path(d) / "fake.state.json"
+        stp.unlink()
+        rep = G.report(d, save_candidates=False)
+        self.assertTrue(rep["runs"]["fake"]["state_missing"])            # still reported
+        self.assertEqual(rep["distinct_total"], 2)
+        s = G.run("fake", out_dir=d, params={"items": FAKE_ITEMS}, verbose=False)
+        self.assertEqual(s["units"], 0)
+        self.assertTrue(stp.exists())
+        self.assertEqual(self.files(d), want)
+        units = lines_of(Path(d) / "fake.units.jsonl")
+        st = json.loads(stp.read_text())
+        self.assertGreater(st["cpu_seconds"], 0.0)
+        self.assertAlmostEqual(st["cpu_seconds"], G.ledger_cpu_seconds(units), places=6)
+        rep = G.report(d, save_candidates=False)["runs"]["fake"]
+        self.assertFalse(rep["state_missing"])
+        self.assertEqual(rep["cpu_minutes"], round(max(st["cpu_seconds"], G.ledger_cpu_seconds(units)) / 60, 3))
+        # ledger cut to 2 lines and state lost: the CPU of the 2 kept units is kept
+        up = Path(d) / "fake.units.jsonl"
+        up.write_bytes(b"".join(up.read_bytes().splitlines(keepends=True)[:2]))
+        kept = G.ledger_cpu_seconds(lines_of(up))
+        stp.unlink()
+        G.run("fake", out_dir=d, params={"items": FAKE_ITEMS}, verbose=False)
+        self.assertEqual(self.files(d), want)
+        self.assertGreater(kept, 0.0)
+        self.assertGreaterEqual(json.loads(stp.read_text())["cpu_seconds"], kept)
+
+    def test_simulated_septuple_survives_crash_and_restart(self):
+        """Review F1 (b), F9: the stop-and-save rule survives a crash inside the candidate
+        saving, and a run that found a flagged 7-set stops again on every restart (it never
+        continues silently).  The 7-set is simulated (seed 1 + x, y with x*y+1 declared a
+        square); with the real verifiers it is FLAGGED_REJECTED (exit status 1), with both
+        verifiers patched to ACCEPT it is a SEPTUPLE CANDIDATE (exit status 2)."""
+        d = tmpdir()
+        items = FAKE_ITEMS[:3]
+        with patched(G.RG, rational_sqrt=simulated_septuple_sqrt()):
+            def crash(*a, **k):
+                raise _Crash()
+            with patched(G, verifier_full_output=crash), self.assertRaises(_Crash):
+                G.run("fake", out_dir=d, params={"items": items}, verbose=False)
+            self.assertFalse(self.cand.exists() and any(self.cand.iterdir()))
+            for _ in range(2):
+                buf = io.StringIO()
+                with contextlib.redirect_stdout(buf):
+                    s = G.run("fake", out_dir=d, params={"items": items}, verbose=False)
+                self.assertTrue(s["stop_reason"].startswith("FLAGGED_REJECTED "), s["stop_reason"])
+                self.assertNotIn("SEPTUPLE CANDIDATE", buf.getvalue())
+                self.assertEqual(G.exit_status_of(s), 1)
+                self.assertEqual(s["units"], 0)
+                self.assertEqual(len(list(self.cand.glob("FLAGGED_REJECTED_generators_*.json"))), 1)
+            with patched(G, verifier_full_output=fake_full_output("ACCEPT", "ACCEPT")):
+                buf = io.StringIO()
+                with contextlib.redirect_stdout(buf):
+                    s = G.run("fake", out_dir=d, params={"items": items}, verbose=False)
+            self.assertTrue(s["stop_reason"].startswith("SEPTUPLE CANDIDATE "))
+            self.assertTrue(buf.getvalue().startswith("SEPTUPLE CANDIDATE"))
+            self.assertEqual(G.exit_status_of(s), 2)
+            self.assertEqual(len(list(self.cand.glob("SEPTUPLE_CANDIDATE_generators_*.json"))), 1)
+            # unit 0 (pre-check rejection) is committed; unit 1, which found the 7-set, never is
+            self.assertEqual([u["unit"] for u in lines_of(Path(d) / "fake.units.jsonl")], [0])
+
+    def test_report_saves_cross_scan_septuple_candidates(self):
+        """Review F1 (d): report verifies and saves every septuple candidate of the cross-scan
+        and the CLI exits 2 (SEPTUPLE CANDIDATE first on stdout), or 1 if the verifiers reject
+        it; without one it exits 0.  Almost-septuples missing from the pairs files are listed."""
+        d = tmpdir()
+        G.run("fake", out_dir=d, params={"items": FAKE_ITEMS[1:3]}, verbose=False)
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(G.main(["report", "--out", d]), 0)
+        rep = G.report(d)
+        self.assertEqual(len(rep["cross_scan"]["almost_septuples"]), 1)
+        self.assertEqual(rep["cross_scan"]["almost_septuples_not_in_pairs_files"], [])
+        (Path(d) / "fake.pairs.jsonl").unlink()
+        self.assertEqual(len(G.report(d)["cross_scan"]["almost_septuples_not_in_pairs_files"]), 1)
+        with patched(G.RG, rational_sqrt=simulated_septuple_sqrt()):
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                self.assertEqual(G.main(["report", "--out", d]), 1)       # real verifiers: REJECT
+            self.assertTrue(buf.getvalue().startswith("FLAGGED_REJECTED"))
+            with patched(G, verifier_full_output=fake_full_output("ACCEPT", "ACCEPT")):
+                buf = io.StringIO()
+                with contextlib.redirect_stdout(buf):
+                    self.assertEqual(G.main(["report", "--out", d]), 2)
+            self.assertTrue(buf.getvalue().startswith("SEPTUPLE CANDIDATE"))
+            self.assertEqual(len(list(self.cand.glob("SEPTUPLE_CANDIDATE_generators_*.json"))), 1)
+
+    def test_run_lock_and_duplicate_lines(self):
+        """Review F5: a second invocation on a run that is in use is refused (RunLocked; CLI
+        exit 75), so concurrent runs cannot duplicate lines.  A seed file damaged that way
+        before the lock existed is loaded with the duplicates ignored and counted, and
+        ``repair`` removes them."""
+        d = tmpdir()
+        with G.SeedStore(d, "fake", "fake", G.make_params("fake", {"items": FAKE_ITEMS})):
+            with self.assertRaises(G.RunLocked):
+                G.run("fake", out_dir=d, params={"items": FAKE_ITEMS}, verbose=False)
+            p = subprocess.run([sys.executable, "-m", "src.p02.generators", "run", "dkms", "--out", d,
+                                "--name", "fake", "--t-list", "3/2", "--quiet"], cwd=REPO,
+                               capture_output=True, text=True, timeout=600)
+            self.assertEqual(p.returncode, 75, p.stderr)
+            self.assertIn("held by another process", p.stderr)
+        G.run("fake", out_dir=d, params={"items": FAKE_ITEMS}, verbose=False)   # lock released
+        want = self.files(d)
+        seeds, pairs = Path(d) / "fake.jsonl", Path(d) / "fake.pairs.jsonl"
+        good_seeds, good_pairs = seeds.read_bytes(), pairs.read_bytes()
+        lines = good_seeds.splitlines(keepends=True)
+        seeds.write_bytes(lines[0] + good_seeds + lines[1])        # as two interleaved writers
+        pairs.write_bytes(good_pairs * 2)
+        with G.SeedStore(d, "fake", "fake", G.make_params("fake", {"items": FAKE_ITEMS})) as st:
+            self.assertEqual((st.duplicate_lines, len(st.records), len(st.orphans)), (2, 2, 0))
+            self.assertEqual(len(st.pending_hits), 0)
+        s = G.run("fake", out_dir=d, params={"items": FAKE_ITEMS}, verbose=False)
+        self.assertEqual(s["units"], 0)
+        self.assertEqual(G.report(d, save_candidates=False)["runs"]["fake"]["duplicate_lines"], 2)
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(G.main(["repair", "--out", d, "--name", "fake"]), 0)
+        self.assertEqual(seeds.read_bytes(), good_seeds)
+        self.assertEqual(pairs.read_bytes(), good_pairs)
+        self.assertEqual(self.files(d), want)
+
+    def test_unit_errors_are_retried_not_skipped(self):
+        """Review F10 (d): a unit that raises is retried once in the process; if it raises again
+        the run stops without committing it (exit status 1) and the next invocation retries
+        it, so a transient failure cannot change the files.  on_error="record" keeps the old
+        behaviour (status "error", never retried)."""
+        ref = self.reference(name="flaky")
+        d = tmpdir()
+        _FlakyGen.FAILS = {1: 1, 3: 1}                     # transient: one failure each
+        G.run("flaky", out_dir=d, params={"items": FAKE_ITEMS}, verbose=False)
+        self.assertEqual(self.files(d, "flaky"), ref)
+        d = tmpdir()
+        _FlakyGen.FAILS = {2: 2}                           # fails twice: the run stops at unit 2
+        s = G.run("flaky", out_dir=d, params={"items": FAKE_ITEMS}, verbose=False)
+        self.assertTrue(s["stop_reason"].startswith("error at unit 2"), s["stop_reason"])
+        self.assertEqual(G.exit_status_of(s), 1)
+        self.assertEqual(len(lines_of(Path(d) / "flaky.units.jsonl")), 2)
+        s = G.run("flaky", out_dir=d, params={"items": FAKE_ITEMS}, verbose=False)
+        self.assertEqual(s["stop_reason"], "units exhausted")
+        self.assertEqual(self.files(d, "flaky"), ref)
+        d = tmpdir()
+        _FlakyGen.FAILS = {2: 5}
+        G.run("flaky", out_dir=d, params={"items": FAKE_ITEMS}, verbose=False, on_error="record")
+        u = lines_of(Path(d) / "flaky.units.jsonl")
+        self.assertEqual(len(u), 5)
+        self.assertEqual((u[2]["status"], u[2]["attempts"]), ("error", 2))
+        self.assertIn("RuntimeError", u[2]["error"])
+
+
+class _FlakyGen(_FakeGen):
+    """_FakeGen whose process() raises FAILS[index] times before it succeeds."""
+    name = "flaky"
+    FAILS: dict = {}
+
+    def process(self, index, item, store):
+        if self.FAILS.get(index, 0) > 0:
+            self.FAILS[index] -= 1
+            raise RuntimeError("simulated failure at unit %d" % index)
+        return super().process(index, item, store)
 
 
 @unittest.skipUnless(HAVE_PARI and HAVE_GCC, "cypari2/gmpy2 or gcc missing")
