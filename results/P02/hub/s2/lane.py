@@ -42,10 +42,19 @@ STEPS = {
                                                              "--hub-seconds", "300", "--save-graph"], 500),
     "p4r3":       ("s2_p4r3",       "hubs_p4r3.jsonl",     ["--points", "200000", "--height-cap", "2500",
                                                             "--hub-seconds", "300", "--save-graph"], 900),
+    # second phase: the rank-1 order-4 triples, then the deepening of the most productive hubs
+    # (lists written by make_deep2.py after the first phase)
+    "o4k1":       ("s2_o4k1",       "hubs_o4k1.jsonl",     ["--height", "50000", "--hub-seconds", "600", "--save-graph"], 900),
+    "deep2_r4":   ("s2_deep2_r4",   "hubs_deep2_r4.jsonl", ["--points", "300000", "--height-cap", "12000",
+                                                            "--hub-seconds", "900", "--save-graph"], 1200),
+    "deep2_r5":   ("s2_deep2_r5",   "hubs_deep2_r5.jsonl", ["--points", "500000", "--height-cap", "12000",
+                                                            "--hub-seconds", "900", "--save-graph"], 1500),
 }
 LANES = {
     "A": ["o4k", "t0_n200k", "t0_n150k", "miner_r4"],
     "B": ["t0_n75k", "t0_n100k", "t0_n125k", "t0_r3", "miner_r3", "p4r3"],
+    "C": ["o4k1", "deep2_r4"],
+    "D": ["deep2_r5"],
 }
 
 

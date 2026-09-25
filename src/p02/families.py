@@ -29,17 +29,20 @@ f(S; p, rho) f(S; p, -rho) g(S) (Singular; the seeds lie on f), f quadratic in S
 disc_S f = 16 p^2 rho^2 (rho^2 + p rho - 1)^2 (rho^2 - 1) [(rho^2 - 1) p^2 + 2 rho^3 p +
 rho^2 (rho^2 - 1)], a conic in (p, w) for fixed rho, parametrised by u:
     p = (2 rho^4 + 2 u rho^3 - rho^2 + u^2) / (2 u (1 - rho^2)).
-So the S-level surface is RATIONAL with coordinates (rho, u) (p4_S).  The P4 sextuples are the
+So the S-level surface is RATIONAL with coordinates (rho, u) (p4_S).  The B-type P4 sextuples (the
+factor f, which carries the seeds; the A-type configurations over g are not treated) are the
 points (rho, u) with h1(rho, u) and h2(rho, u) = h1(-rho, -u) both squares (p4_from_ru):
     v_0 - v_1 = sqrt(D2),   D2 = h1 h2 / (4 u^2 (rho^2-1)^2 (rho + u)^2 (2 rho^3 - rho + u)^2),
     (p v_0 + 1) h2 = square   (the Diophantine class of v_0 over the pair).
 h1 is monic quartic in u, so w^2 = h1(rho, u) is an elliptic surface over the rho-line (a K3
 surface: after minimalisation its singular fibres are I4, IV, IV, 2 I2, 4 I1, I4) and the
-P4 sextuples are the rational points of the fibre product of two such K3 surfaces over the
-(rho, u)-plane, fibred over the rho-line in genus-5 curves.
+B-type P4 sextuples are the rational points of the fibre product of two such K3 surfaces over the
+(rho, u)-plane, fibred over the rho-line in genus-5 curves.  In theta = alpha_0/beta_0 the second
+B-type factor of the P4 relation is B(-theta, -rho, p), not B(theta, -rho, p) (referee F5).
 
-3.-7. Regular closure, sympy checks of the P4 reduction, the P4 census, the seed-1 curve C1
-(genus >= 16) and seed 2 on the P4 surface (research note sections 3-6).
+3.-7. Regular closure, sympy checks of the P4 reduction, the P4 census (B-type component), the
+component C1 of the seed-1 curve through seed 1 (genus >= 16; other components not covered) and
+seed 2 on the P4 surface (research note sections 3-6).
 
 8. Apex-root coordinates (derived here; identities checked in sympy and exactly)
 -------------------------------------------------------------------------------
