@@ -12,7 +12,7 @@ rational points of genus-2 curves over Kubert's Z/2×Z/8 family). It then tests 
 |---|---|
 | `src/p02/order4.py` | the mathematics below as code: Kubert curves, the invariant model E_n, the genus-2 search, triple construction and checks (stage 1); the cycle search, diagonal quotients C_T and D_T, hit verification and storage (stage 2); resumable drivers, hub list, summary, CLI |
 | `tests/p02/test_order4.py` | 19 tests (`python3 tests/p02/test_order4.py`, about 10 s) |
-| `results/P02/order4/` | `curves.jsonl` (one line per m), `triples.jsonl`, `search/<id>.json` (one per triple), `hits.jsonl`, `summary.json`, `hubs_order4k.jsonl`, `state.json`, `logs/`, `code_archive/` |
+| `results/P02/order4/` | `curves.jsonl` (one line per m), `triples.jsonl`, `search/<id>.json` (one per triple), `hits.jsonl` (created at the first hit), `summary.json`, `triples_verification.json`, `hubs_order4k.jsonl`, `state.json`, `logs/`, `code_archive/` |
 
 Reused, not reimplemented: `mw.TripleMW` (rank certification with ellrank, the known coset points and the
 isogeny class, torsion, ellsaturation, the φ-rank 2-saturation check, heights, and the ellipsoid coset
@@ -77,8 +77,9 @@ explicit here. The shortcut is also correct: if C_T or D_T has rank 0, then X_T(
 practice**, for three reasons:
 * C_T and D_T always contain the rational point x = 0, the image of P = S (d(S)·d(S+2R) + 1 = 1);
 * D_T also contains x = A for every order-4 triple, because N(A) = (A−B)(A−C) and so BC·N(A) = (1+BC)² by (L1);
-* these points had infinite order on every triple searched. The ranks were high: C_T 1 to 6, D_T 1 to 5
-  (§7). So rank J(X_T)(Q) ≥ 3 = g, and Chabauty–Coleman is not available either.
+* these points had infinite order on all 27 triples searched. The ellrank upper bounds were high: 2–6 for
+  C_T and 2–5 for D_T (§7). So rank J(X_T)(Q) ≥ 3 = g whenever rank E_T ≥ 1, and Chabauty–Coleman is not
+  available either. (For rank E_T = 0 the coset is finite and is searched completely.)
 
 A rigorous determination of the 4-cycle objects through a fixed T would need a different method, such as
 elliptic Chabauty on a cover or a Mordell–Weil sieve.
@@ -204,7 +205,105 @@ until stage 1 records `finished` or the budget ends. Other options: `curves --d-
 (`CODE_SHA256_AT_IMPORT`) and copies the code to `results/P02/order4/code_archive/<sha16>/`. Every
 search file records the hashes too.
 
-RESULTS_SECTION
+## 6. Throughput (4 shared CPUs, load 3.5–5 from other jobs, `nice -n 5`)
+
+* **Stage 1:** mean 0.46 s per curve over the production run. Up to m-height 24 this was 0.16 s. The time
+  goes into ellrank on E_n (effort 1) and, on larger curves, into the genus-2 search, whose adaptive bound
+  reached 2.2·10⁶ (about 1 s at that bound). Effort 2 was tried on the first 4203 m (first pass) and
+  gave generators on only 27 more curves. The one triple on such a curve (m = −7/12) was also found by
+  the genus-2 search, so the production run used effort 1.
+* **Stage 2:** rank 0 takes 0.03 s. Rank 1 takes 0.4 s on average (radius 5000, 10–24 cycles, values up
+  to about 4·10³ digits). Rank 2 takes 7.4 s on average and 12.8 s at most (radius 12000, 170–1172
+  cycles, values up to about 10⁴ digits). The time goes into exact `elladd` on large rationals; the
+  square tests (gmpy2) are negligible.
+
+## 7. Results (production run of 2026-09-25, 17:40–18:18 UTC)
+
+**Stage 1.** It processed the first 7846 m: every m of height ≤ 79, plus part of height 80. That is
+4566 isomorphism classes of curves with torsion Z/2×Z/8 (915 m repeated a t, 2363 gave an isomorphic
+curve, and 2 were degenerate).
+
+| quantity | distribution |
+|---|---|
+| ellrank bounds of E_n (effort 1) | [0,0] 1534 · [1,1] 2227 · [2,2] 125 · [3,3] 4 · [0,2] 604 · [1,3] 70 · [0,4] 2 |
+| generators found / upper bound, positive-rank curves | all: 256 (1/1: 207, 2/2: 47, 3/3: 2); none: 2678; some: 98 |
+| ellrank bounds of E″_n | [0,0] 1545 · [1,1] 2224 · [2,2] 645 · [3,3] 70 · [0,2] 76 · [1,3] 5 · [4,4] 1 |
+| curves whose triple list is complete (rank E_n = 0 or rank E″_n = 0) | 2472 |
+
+**27 distinct triples with R of order 4**, all accepted by both verifiers as 3-element certificates
+(`triples_verification.json`; verifier A with `--strict`, and verifier B). They comprise:
+* 2 regular triples, both from torsion S: C8 n = 2 {−36/35, 49/60, −85/84} at m = −1/2, and C8 n = 3
+  {9600/8897, −6727/9840, −32759/52080} at m = −31/20, up to sign;
+* 25 non-regular triples, 4 of them the orchestrator's probe triples. They lie on curves with m-heights
+  3–78 (all 27 triples are on 26 curves; t = −24/41 carries two).
+
+By the certified rank of E_T (stage 2, `mw.TripleMW`):
+
+| rank of E_T | triples | log₁₀ of the largest height of an element | ĥ(S) |
+|---|---|---|---|
+| 0 (certified) | 1 (C8 n = 2) | 1.9 | 0 (torsion) |
+| 1 (certified) | 12 | 2.4–10.6 | 2.0–11.2 |
+| 2 (certified) | 10 | 3.8–11.3 | 3.6–16.4 |
+| uncertified, bounds [0, 2], no point known | 1 (C8 n = 3) | 4.7 | 0 (torsion) |
+| uncertified, bounds [1, 3], one point | 2 (m = −27/68, 23/78) | 11.6–11.7 | 15.0–15.1 |
+| uncertified, bounds [2, 4], one point | 1 (m = 73/36) | 11.2 | 11.7 |
+
+Histogram of log₁₀(max height) over all 27 triples: 1:1, 2:1, 3:2, 4:3, 5:1, 6:5, 7:6, 8:2, 9:1, 10:1, 11:4.
+The yield per curve falls with the height of m. The share of curves carrying a triple is 11% for m-height
+< 10 (7 of 65), 2.8% for 10–19, 1.1% for 20–29, 0.8% for 30–39, 0.3% for 40–49, and 0.2% for 50–80 (4 of 2803).
+
+How the triples were found (union over both stage-1 passes; `summary.json` counts the first record of each triple):
+* the genus-2 search and the lattice search both found 22;
+* the genus-2 search found 2 more together with the torsion S, and 1 more together with the E″ torsion
+  and the lattice search;
+* the lattice search alone found 1 (m = −37/23; m = 29/44 was lattice-only in the first pass, with the
+  fixed genus-2 bound);
+* the genus-2 search alone found 1 (m = 73/36, where no generator was known).
+
+A factor-300 genus-2 rescan of 120 random positive-rank curves of m-height ≤ 45 that have no triple found
+nothing new (107 s).
+
+For m = 73/36, efforts 2–5 on E_n and on all 8 curves of its isogeny class found no second point
+(conductor 6.7·10¹⁹).
+
+**Stage 2 on all 27 triples:** 6074 cycles, 6047 of them nondegenerate (155 on rank-1 triples, 5867 on
+rank-2 triples, 25 on uncertified ones). That is **12094 diagonals tested exactly, and none is a
+square: 0 hits, so no almost-septuple and no septuple.** The 27 degenerate cycles are the cycles of S,
+which contain 0; for none of them does the other diagonal give a sextuple. Coverage claims:
+* 23 triples carry one: the rank-0 triple completely (radius ∞), the 12 rank-1 triples to ĥ ≤ 5000, and
+  the 10 rank-2 triples to ĥ ≤ 12000;
+* the 4 uncertified triples carry none.
+
+An independent audit recomputed all 155 rank-1 cycles with the test file's own group law and Fractions,
+and got the same counts and no square diagonal (the script is in the session scratchpad, not in the
+repository).
+
+The diagonal quotients (L4), for all 27 triples:
+* ellrank upper bounds of C_T 2–6 and of D_T 2–5; the pairs (C, D) were (3,2) ×6, (4,3) ×8, (2,2),
+  (4,2) ×2, (5,2), (6,3), (5,4), (5,3) ×3, (6,5), (4,4) ×2, (3,4);
+* the images of S on C_T and D_T have infinite order for all 27, and so does x = A on D_T;
+* so the rank-0 shortcut never applied (0 rigorous determinations).
+
+Local-square depth of the 12094 diagonals (leading odd primes at which the value is an l-adic square):
+0: 4959, 1: 1929, 2: 570, 3: 812, 4: 1095, 5: 710, 6: 178, 7: 469, 8: 98, 9: 674, 10: 118, 11: 239,
+12: 129, 13–19: 72, 20–30: 42. One non-square is an l-adic square at the first 30 odd primes (a "near miss").
+This distribution is far from 2^−k (see §8), so it is a diagnostic only.
+
+**Known objects.** None of the 150 Diophantine sub-triples of the five known almost-septuples, the 420
+sub-triples of the 21 `known.py` sextuples, or the 44,700 sub-triples of the 2235 corpus sextuples has R
+of order 4. So no known object is an instance of this mechanism.
+
+**Hub list.** `hubs_order4k.jsonl` holds the 10 triples of certified rank 2 (tier 3, torsion Z/2×Z/8, 4
+torsion translates, B_ref 2.6·10⁴–1.8·10⁵), in the format of `hub.read_hub_list`. The uncertified m = 73/36
+triple (rank ≥ 2 by PARI's lower bound, one point known) is not included.
+
+Files: `results/P02/order4/{curves.jsonl, triples.jsonl, search/*.json, summary.json,
+triples_verification.json, hubs_order4k.jsonl, state.json, logs/, code_archive/}`. No hit, so
+`hits.jsonl` does not exist and nothing was written to the corpus. Code:
+* stage 1 ran `order4.py` `ff89e0ab1f6c226a`, which differs from the final file only outside the search
+  (summary, triple verification, the local-square statistic, CLI parsing, unused imports);
+* the final stage 2 ran `1a3e917f48fea1e1`, the final file;
+* both are in `code_archive/`, and every `search/<id>.json` records the hashes of all code files.
 
 ## 8. Caveats and open issues
 
@@ -217,8 +316,8 @@ RESULTS_SECTION
 * **Ranks.** They rest on PARI's ellrank upper bounds (2-descent). Saturation is proved at primes < 1000
   only, and no index bound is computed. Heights are PARI floats (256 bits). These are the assumptions
   (A1)–(A3) of `mw.py`.
-* **The (L4) shortcut never applied**, since C_T and D_T have positive rank. Nothing is proved about
-  the 4-cycles above the recorded radii. X_T has genus 3, so each triple has only finitely many diagonal
+* **The (L4) shortcut never applied**, since C_T and D_T have positive rank: the image of S has
+  infinite order on both. Nothing is proved about the 4-cycles above the recorded radii. X_T has genus 3, so each triple has only finitely many diagonal
   hits (Faltings), but no bound is known.
 * **Local-square depths are not probabilities.** A diagonal is a function on a fixed coset, so its
   residues modulo small primes are strongly biased (the histogram in §7 is far from 2^−k). They are a

@@ -113,7 +113,7 @@ def analyze(hub_root: Path = HUB, runs=None, corpus_root: Path = C.DEFAULT_ROOT,
         rchecks = [0, 0]
         timing = Counter()
         for f in sorted(glob.glob(str(d / "hubs" / "*.json"))):
-            r = json.loads(open(f).read())
+            r = json.loads(Path(f).read_text())
             hid = r.get("hub_id") or os.path.basename(f)[:-5]
             agg["hubs"] += 1
             agg["certified"] += bool(r["certified"])

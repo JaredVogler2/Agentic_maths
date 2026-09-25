@@ -510,7 +510,8 @@ def die_with_parent_preexec():
     the parent is already gone when the request takes effect (no race).  Used for the hub
     processes of the driver and for hubsieve: no helper outlives the process that waits for it
     (driver killed with SIGKILL, OOM), so the per-hub timeout and the process budget hold.
-    The parent must be single-threaded (true for the driver and for a hub process)."""
+    The function runs in the forked child before exec and makes two system calls only
+    (prctl, getppid), so the idle numpy/OpenBLAS threads of the parent cannot block it."""
     if not sys.platform.startswith("linux"):
         return None
     try:
@@ -1465,9 +1466,15 @@ def append_to_corpus(res: HubResult, run_id: str, search_id: Optional[str], root
     rank-1 Z/2 x Z/6 hub up to height 3000 have elements of ~1300 digits.  Septuple
     candidates are always saved, whatever their size."""
     todo, too_big, earlier = [], 0, 0
+    ci = corpus_index(root)
     for kind, type_ in (("sextuples", "sextuple"), ("almost_septuples", "almost_septuple"),
                         ("quintuples_multi", "quintuple_multi")):
         for o in res.objects[kind]:
+            if o.get("in_corpus") and ci.run_id_of(type_, o["key"]) == run_id:
+                # stored under this very run id before this call: by an earlier attempt of this
+                # hub run (also when novelty_annotate was not given the run id)
+                o["in_corpus"] = False
+                o["appended_earlier_attempt"] = True
             if o.get("appended_earlier_attempt"):
                 earlier += 1
                 continue
@@ -2010,8 +2017,9 @@ class Driver:
         """Open <run>/hubs/<hid>.lock and take an exclusive flock on it; returns the open file.
 
         If another process holds it (a hub process of an earlier driver session), wait for it,
-        polling once a second, at most ``limit`` seconds (None: no bound) and only while no
-        stop was requested.  Returns None if the lock is still held after that."""
+        polling 5 times a second, at most ``limit`` seconds (None: no bound) and only while no
+        stop was requested.  Returns None if the lock is still held after that.  (A killed hub
+        process releases the lock with its last thread, a few ms after its main thread.)"""
         import fcntl
         fh = open(self.hubs_dir / ("%s.lock" % hid), "a")
         t0 = time.time()
@@ -2023,7 +2031,7 @@ class Driver:
                 pass
             else:
                 if waited:
-                    self.log("hub %s: lock free after %.0f s" % (hid, time.time() - t0))
+                    self.log("hub %s: lock free after %.1f s" % (hid, time.time() - t0))
                 return fh
             if not waited:
                 self.log("hub %s: locked by another process (a hub process of an earlier driver session?); "
@@ -2032,7 +2040,7 @@ class Driver:
             if self._stop or (limit is not None and time.time() - t0 >= limit):
                 fh.close()
                 return None
-            time.sleep(1.0)
+            time.sleep(0.2)
 
     def status(self) -> dict:
         st = self.state.get("status", {})
@@ -2142,7 +2150,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         sp.add_argument("--saturation", type=int, default=1000)
         sp.add_argument("--max-effort", type=int, default=3)
         sp.add_argument("--no-isogeny", action="store_true")
-        sp.add_argument("--strict", action="store_true", help="reject zero squares")
+        sp.add_argument("--strict", action="store_true",
+                        help="no zero squares in sextuples, almost-septuples, quintuple_multi (septuples "
+                             "are always sought with 0 counted as a square, and flagged)")
 
     one = sub.add_parser("one", help="run one hub")
     one.add_argument("hub", nargs=3)

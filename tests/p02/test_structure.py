@@ -329,6 +329,14 @@ class TestRelationsRederived(unittest.TestCase):
         self.assertEqual(sorted(m["seed 3"]["y"]["relations"]), ["R4{a1,a2,a3,y}", "R5{a1,a3,a4,a5,y}"])
         for n in ("seed 1", "DKP a", "DKP b"):
             self.assertEqual((m[n]["x"]["uncovered"], m[n]["y"]["uncovered"]), ([], []), n)
+        # three accidental squares in all, one of them inside Q (referee item S4)
+        self.assertEqual({n: m[n]["accidental"] for n in m},
+                         {"seed 1": [], "seed 2": ["a5·y"], "seed 3": ["a2·a4", "a4·x"], "DKP a": [], "DKP b": []})
+        s3 = dict(zip(A["seed 3"].labels, A["seed 3"].elements))
+        self.assertEqual(sqrt_or_none(s3["a2"] * s3["a4"] + 1), Fr(437, 277))
+        self.assertEqual(sqrt_or_none(s3["a4"] * s3["x"] + 1), Fr(2507, 2493))
+        s2 = dict(zip(A["seed 2"].labels, A["seed 2"].elements))
+        self.assertEqual(sqrt_or_none(s2["a5"] * s2["y"] + 1), Fr(2487, 89))
         # seed 2: {a5, x} are the two regular extensions d_+-(a1, a2, a3)
         s2 = A["seed 2"].elements
         self.assertEqual(d_pm(s2[0], s2[1], s2[2]), {s2[4], s2[5]})
@@ -351,6 +359,28 @@ class TestRelationsRederived(unittest.TestCase):
         # the regular triple inside Gibbs-6 + {e1, e2}: e2 = b2 + e1 +- 2 sqrt(b2 e1 + 1)
         b2, e1, e2 = gb[1], gb[4], gb[5]
         self.assertIn(e2, (b2 + e1 + 2 * sqrt_or_none(b2 * e1 + 1), b2 + e1 - 2 * sqrt_or_none(b2 * e1 + 1)))
+
+    def test_unexplained_squares_rederived(self):
+        """Square pairs in no relation and not {e+, e-} of a sub-quadruple, from this file's own
+        relation lists and e+- formulas (the new line of Appendix A)."""
+        for c in ALL:
+            own = own_relations(list(c.elements))
+            miss = set(c.missing)
+            doubles = set()
+            for Q in combinations(range(c.n), 4):
+                if any(p in miss for p in combinations(Q, 2)):
+                    continue
+                ev = e_pm(*(c.elements[i] for i in Q))
+                hit = [m for m in range(c.n) if m not in Q and c.elements[m] in ev]
+                if len(hit) == 2:
+                    doubles.add(tuple(sorted(hit)))
+            want = [(i, j) for i, j in combinations(range(c.n), 2)
+                    if (i, j) not in miss and (i, j) not in doubles and not any(i in r and j in r for r in own)]
+            self.assertEqual(S.unexplained_squares(c), want, c.name)
+            for i, j in want:
+                self.assertTrue(is_sq(c.elements[i] * c.elements[j] + 1), c.name)
+        # the double-extension pair of Gibbs-6 + {e1, e2}: b2, b4 = e+-(b1, b3, e1, e2), explained by G = square
+        self.assertEqual(S.unexplained_squares(BY_NAME["Gibbs-6 + {e1, e2}"]), [])
 
     def test_hub_edges_by_group_law(self):
         """On the named hub triple T: x, y are R-neighbours (P' = +-P +- R) as claimed."""
@@ -980,11 +1010,18 @@ class TestCurveSummary(unittest.TestCase):
         data[key(reqs[1][0])] = {"infinite_order_point": True, "heights": {}, "error": "timeout"}   # >= 1
         summ = S.object_curve_summary(c, data)
         self.assertEqual((summ["min_rank"], summ["min_rank_determined"]), (2, False))
+        self.assertEqual(summ["argmin_undecided"], [c.lab(reqs[1][0])])
         data[key(reqs[1][0])] = {"rank": [2, 5], "heights": {}}                                  # >= 2
         summ = S.object_curve_summary(c, data)
         self.assertEqual((summ["min_rank"], summ["min_rank_determined"]), (2, True))
         self.assertEqual(summ["argmin"], [c.lab(reqs[0][0])])
         self.assertEqual(summ["rank_histogram"], {"2": 1, "4": 18, "[2,5]": 1})
+        # the minimum is determined, but a [2,5] row may attain it as well: "attained only at argmin"
+        # is not established (the situation of four family rows of section 3.3, referee item S20)
+        self.assertEqual((summ["argmin_complete"], summ["argmin_undecided"]), (False, [c.lab(reqs[1][0])]))
+        data[key(reqs[1][0])] = {"rank": [3, 5], "heights": {}}                                  # >= 3
+        summ = S.object_curve_summary(c, data)
+        self.assertEqual((summ["min_rank"], summ["argmin_complete"], summ["argmin_undecided"]), (2, True, []))
         a = BY_NAME["seed 1"]
         reqs = S.object_curve_requests(a)
         self.assertEqual(len(reqs), 30)                              # triples not containing both x and y
@@ -1089,7 +1126,9 @@ class TestPari(unittest.TestCase):
             self.assertEqual((int(rk[0]), int(rk[1])), (rank, rank), (name, labs))
 
     def test_order4_family_ranks(self):
-        """C8 has rank 1 (so the regular order-4 family is infinite); E_T for n = 2..5."""
+        """C8 has rank 1 (so the regular order-4 family is infinite); E_T for n = 2..5.  For n = 4, 5 the
+        bounds are [1, 1] but no point of infinite order is known: the lower bound rests on PARI's
+        parity step, so "rank 1" is conditional there (referee item S15)."""
         from src.p02.mw import TripleMW, new_pari
         pari = new_pari()
         EC = pari.ellinit(S.ORDER4_FAMILY_AINVS)

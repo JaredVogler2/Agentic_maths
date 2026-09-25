@@ -267,6 +267,38 @@ class TestP4(unittest.TestCase):
         self.assertEqual((v("D", "2*r^2-1"), v("c4", "2*r^2-1")), (2, 0))   # 2 x I2
         self.assertEqual(v("D", "12*r^4 - 8*r^3 - 4*r + 3"), 1)            # 4 x I1
 
+    @unittest.skipUnless(HAVE_PARI, "cypari2 missing")
+    def test_second_B_factor(self):
+        """B' = B(-theta, -rho, p), not B(theta, -rho, p) (referee F5): at random (rho, p) the P4 relation
+        N5 (this file's own walk and F_5 in GP) is divisible by B and by B(-theta, -rho, p) but not by
+        B(theta, -rho, p).  (theta, rho) -> (-theta, -rho) leaves the walk unchanged, so B and B' carry the
+        same configurations; seed 2 lies on B at (theta, rho) = (1380/791, -41/13)."""
+        pari = cypari2.Pari()
+        with open(FM.P4_B_FILE) as fh:
+            pari("tB = %s" % fh.read().strip())
+        pari("tF(L) = {my(P = prod(i = 1, #L, 1 + L[i]*'W)); my(e = vector(6, k, polcoef(P, k-1, 'W)));"
+             " (e[2] - e[6])^2 - 4*(e[3] + e[5] + 1);}")
+        pari("tN5(r0, p0) = {my(q0 = (r0^2-1)/p0, M = [r0, p0; q0, r0], Mi = [r0, -p0; -q0, r0],"
+             " b2 = (q0 - p0)/(q0*'th^2 - p0));"
+             " my(X(n) = my(v = [('th); 1]); if (n >= 0, v = M^n * v, v = Mi^(-n) * v); v[1,1]);"
+             " my(vv(n) = (X(n)^2 * b2 - 1)/p0);"
+             " numerator(tF([q0, vv(-1), vv(0), vv(1), vv(2)]));}")
+        for r0, p0 in (("-15/19", "4/5"), ("10/19", "-13/10"), ("7/3", "5/2")):
+            N = pari("tN5(%s, %s)" % (r0, p0))
+            self.assertEqual(int(pari.poldegree(N, "th")), 16)
+            for expr, divides in (("substvec(tB, [r, p], [%s, %s])", True),
+                                  ("substvec(tB, [th, r, p], [-th, -(%s), %s])", True),
+                                  ("substvec(tB, [r, p], [-(%s), %s])", False)):
+                cand = pari(expr % (r0, p0))
+                self.assertEqual(int(pari.poldegree(cand, "th")), 4)
+                self.assertEqual(pari.divrem(N, cand, "th")[1] == 0, divides, (r0, p0, expr))
+        on_B = lambda th, r, p: pari("substvec(tB, [th, r, p], [%s, %s, %s])" % (th, r, p)) == 0  # noqa: E731
+        self.assertTrue(on_B("-655/952", "13/6", "95/112"))          # seed 1
+        self.assertTrue(on_B("1380/791", "-41/13", "480/91"))        # seed 2, rho < 0
+        self.assertFalse(on_B("-1380/791", "41/13", "480/91"))       # rho > 0: seed 2 is on B' instead
+        self.assertEqual(FM.walk_from_elements(Fr(480, 91), Fr(441, 260), Fr(7657, 420), Fr(13, 105))[0],
+                         Fr(41, 13))                                   # the walk convention takes rho > 0
+
 
 class TestSeed1(unittest.TestCase):
     def test_seed1_config(self):
@@ -316,6 +348,26 @@ class TestSeed1(unittest.TestCase):
         self.assertEqual(res["g_degrees"], (24, 10))
         self.assertEqual(res["simple_branch_points"], 49)
         self.assertEqual(res["genus_lower_bound"], 16)
+        # the printed factorisation of the first version was Res_p(g, g_p) = -lc_p(g) disc_p(g)
+        # (referee F11); the true discriminant gives the same 49 simple branch points
+        self.assertTrue(res["resultant_is_minus_lc_times_disc"])
+        self.assertEqual(res["simple_branch_points_from_disc"], 49)
+
+    @unittest.skipUnless(HAVE_PARI, "cypari2 missing")
+    def test_discriminant_factorisation(self):
+        """disc_p g itself (not the resultant): the multiplicities quoted in the note, section 4.2."""
+        pari = cypari2.Pari()
+        with open(FM.SEED1_G_FILE) as fh:
+            g = pari(fh.read())
+        D = pari.poldisc(g, "p")
+        fa = pari.factor(D)
+        mult = {str(fa[0][i]): int(fa[1][i]) for i in range(len(fa[0])) if pari.poldegree(fa[0][i], "r") <= 3}
+        self.assertEqual(mult, {"r - 1": 42, "r": 12, "r + 1": 58, "2*r - 1": 4, "2*r + 1": 23,
+                                "4*r^2 + r - 1": 2, "16*r^2 - 4*r - 5": 2, "4*r^3 - 7*r - 5": 4,
+                                "16*r^3 - 24*r^2 - 3*r + 7": 2})
+        big = sorted((int(pari.poldegree(fa[0][i], "r")), int(fa[1][i])) for i in range(len(fa[0]))
+                     if pari.poldegree(fa[0][i], "r") > 3)
+        self.assertEqual(big, [(7, 2), (49, 1), (56, 2)])
 
     @unittest.skipUnless(HAVE_PARI, "cypari2 missing")
     def test_small_points_independently(self):
@@ -638,15 +690,91 @@ class TestPeriod3(unittest.TestCase):
 
 
 class TestClasses(unittest.TestCase):
+    # DKP a and DKP b in their own labels: vertices 0..4 = Q (b1, b2, b3, b4, e3 resp. e2), 5 = x, 6 = y
+    DKPA = [(0, 1, 2, 3, 5), (0, 1, 2, 4, 6), (0, 1, 4, 5), (0, 2, 4, 5), (1, 3, 4, 6)]
+    DKPB = [(0, 1, 2, 4, 5), (1, 2, 3, 4, 6), (0, 2, 3, 6), (0, 3, 4, 6), (1, 3, 4, 5)]
+
     def test_builds_of_known_patterns(self):
-        # class 175 (the chain class) has a rational build with one equation; DKP a needs a double cover
+        # class 175 (the chain class) has a rational build with one equation
         chain_class = [(0, 1, 2, 3, 5), (0, 1, 2, 3, 6), (0, 1, 2, 4, 5), (0, 1, 2, 6), (0, 1, 3, 4, 6)]
         b = FM.rational_builds(chain_class)
         self.assertEqual(min(b), 3)
         self.assertEqual(FM.common_apexes(chain_class), [0, 1])
+        # DKP a (canonical labels): no build with one equation (3 free vertices), but one with two
+        # equations (4 free vertices).  The first version said "no rational build" (cap 3); the
+        # referee refuted it (research/P02_FAMILIES_REFEREE.md, F31).
         dkpa = [(0, 1, 2, 3, 5), (0, 1, 2, 4, 6), (0, 1, 3, 6), (0, 2, 3, 6), (1, 3, 4, 5)]
-        self.assertEqual(FM.rational_builds(dkpa), {})
+        self.assertEqual(FM.rational_builds(dkpa, max_free=3), {})
+        self.assertEqual(min(FM.rational_builds(dkpa)), 4)
         self.assertEqual(FM.common_apexes(dkpa), [])
+
+    def _check_build(self, pattern, build, n_free):
+        """Replay a build with this file's own bookkeeping: every relation is used exactly once (as a
+        determination or an equation), determined vertices only use built vertices, and there are
+        n_free free vertices with at most two imposed squares each."""
+        built, used, free = set(), [], 0
+        for st in build:
+            if st[0] == "free":
+                self.assertNotIn(st[1], built)
+                self.assertLessEqual(len(st[2]), 2)                    # a conic through 0: rational
+                self.assertTrue(set(st[2]) <= built)
+                self.assertTrue(all({st[1], w} != {5, 6} for w in st[2]))   # never the missing pair
+                built.add(st[1])
+                free += 1
+            elif st[0] == "det":
+                z, h = st[1], tuple(st[2])
+                self.assertIn(z, h)
+                self.assertTrue(set(h) - {z} <= built)
+                built.add(z)
+                used.append(h)
+            else:
+                h = tuple(st[1])
+                self.assertTrue(set(h) <= built)
+                used.append(h)
+        self.assertEqual(built, set(range(7)))
+        self.assertEqual(sorted(used), sorted(tuple(sorted(h)) for h in pattern))
+        self.assertEqual(free, n_free)
+
+    def test_dkp_builds_with_two_equations(self):
+        """The builds of research/P02_FAMILIES.md section 10 for DKP a and DKP b (4 free vertices)."""
+        for pat in (self.DKPA, self.DKPB):
+            self.assertEqual(FM.rational_builds(pat, max_free=3), {})
+            b = FM.rational_builds(pat)
+            self.assertEqual(sorted(b), [4])
+            self._check_build(pat, b[4], 4)
+            self.assertEqual(sum(1 for st in b[4] if st[0] == "eq"), 2)
+        ba = FM.rational_builds(self.DKPA)[4]
+        # free b1, b2, b3, e3; x = d(b1, b3, e3); eq R4{b1,b2,e3,x}; b4, y = e(...); eq R4{b2,b4,e3,y}
+        self.assertEqual([st[1] for st in ba if st[0] == "free"], [0, 1, 2, 4])
+        self.assertEqual([tuple(st[1]) for st in ba if st[0] == "eq"], [(0, 1, 4, 5), (1, 3, 4, 6)])
+        bb = FM.rational_builds(self.DKPB)[4]
+        self.assertEqual([st[1] for st in bb if st[0] == "free"], [0, 1, 2, 3])
+        self.assertEqual([tuple(st[1]) for st in bb if st[0] == "eq"], [(1, 2, 3, 4, 6), (0, 1, 2, 4, 5)])
+
+    def test_dkp_a_build_is_rational_on_the_known_point(self):
+        """Along the DKP-a build, the determined vertices are the regular extensions of the free ones:
+        at DKP a, x = d(b1, b3, e3), b4 = e(b1, b2, b3, x), y = e(b1, b2, b3, e3), and the two equations
+        R4{b1,b2,e3,x}, R4{b2,b4,e3,y} hold (own d/e formulas)."""
+        b1, b2, b3, b4, e3 = (Fr(11825, 2016), Fr(51200, 693), Fr(9163, 92160), Fr(497, 990), Fr(551, 3080))
+        x, y = Fr(17577, 1760), Fr(10989, 280)
+        self.assertIn(x, d_pm(b1, b3, e3))
+        self.assertEqual(Fk([b1, b2, e3, x]), 0)
+        self.assertIn(b4, e_pm(b1, b2, b3, x))
+        self.assertIn(y, e_pm(b1, b2, b3, e3))
+        self.assertEqual(Fk([b2, b4, e3, y]), 0)
+
+    CLASS42 = [(0, 1, 2), (0, 1, 2, 3, 5), (0, 1, 2, 4, 6), (0, 1, 3, 4, 5), (0, 2, 3, 4, 6)]
+
+    def test_trivial_build(self):
+        """Every class has the trivial build with all seven vertices free (five equations), so only the
+        minimum number of equations is meaningful ("no rational build" is never true as such)."""
+        trivial = [("free", z, ()) for z in range(7)] + [("eq", h) for h in self.CLASS42]
+        self._check_build(self.CLASS42, trivial, 7)
+        self.assertEqual(FM.rational_builds(self.CLASS42), {})          # none with <= 2 equations
+
+    @unittest.skipUnless(os.environ.get("P02_SLOW"), "set P02_SLOW=1 (about 10 s)")
+    def test_three_equations_for_class_42(self):
+        self.assertEqual(min(FM.rational_builds(self.CLASS42, max_free=5)), 5)
 
     def test_class_table_file(self):
         if not os.path.exists(FM.CLASSES_FILE):
@@ -655,8 +783,21 @@ class TestClasses(unittest.TestCase):
             table = json.load(fh)
         self.assertEqual(len(table), 181)
         self.assertEqual(sum(1 for t in table if t["apexes"]), 64)
+        self.assertTrue(all(t["rational_build_max_free"] == 4 for t in table))
         self.assertEqual(sum(1 for t in table if t["rational_build_free"] == 3), 20)
+        self.assertEqual(sum(1 for t in table if t["rational_build_free"] == 4), 146)
         self.assertEqual(sum(1 for t in table if t["rational_build_free"] is not None and t["rational_build_free"] < 3), 0)
+        none = [i for i, t in enumerate(table) if t["rational_build_free"] is None]
+        self.assertEqual(none, [42, 109, 115, 116, 118, 120, 123, 125, 126, 168, 171, 174, 178, 179, 180])
+        self.assertEqual(FM.build_summary(table),
+                         {"1 equation": 20, "2 equations": 146, "none with <= 2 equations": 15})
+        # DKP a and DKP b are among the 146 (compared through the canonical form of structure.py)
+        from src.p02 import structure as S
+        canon = {tuple(tuple(h) for h in S.pattern_canonical(t["pattern"])): t for t in table}
+        for pat in (self.DKPA, self.DKPB):
+            row = canon[tuple(S.pattern_canonical(pat))]
+            self.assertEqual(row["rational_build_free"], 4)
+            self._check_build(row["pattern"], row["rational_build"], 4)
 
 
 if __name__ == "__main__":

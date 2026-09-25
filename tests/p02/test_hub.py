@@ -61,7 +61,6 @@ import signal
 import subprocess
 import sys
 import tempfile
-import threading
 import time
 import unittest
 from fractions import Fraction as Fr
@@ -135,16 +134,30 @@ def xset(res):
     return {res.pts.x(i) for i in range(len(res.pts))}
 
 
-def hub_process_alive(pid) -> bool:
-    """True iff pid is a live (not zombie) `python3 -m src.p02.hub ...` process."""
+def proc_state(pid):
+    """(state letter, cmdline) of a pid from /proc, or (None, b"") if there is no such process."""
     try:
-        with open("/proc/%d/cmdline" % pid, "rb") as fh:
-            cmd = fh.read()
         with open("/proc/%d/stat" % pid) as fh:
             state = fh.read().rsplit(")", 1)[1].split()[0]
     except (OSError, IndexError):
-        return False
-    return b"src.p02.hub" in cmd and state != "Z"
+        return None, b""
+    try:
+        with open("/proc/%d/cmdline" % pid, "rb") as fh:
+            cmd = fh.read()
+    except OSError:
+        cmd = b""
+    return state, cmd
+
+
+def hub_process_alive(pid) -> bool:
+    """True iff pid is a running (not exiting, not zombie) `python3 -m src.p02.hub ...` process."""
+    state, cmd = proc_state(pid)
+    return state not in (None, "Z", "X") and b"src.p02.hub" in cmd
+
+
+def process_gone(pid) -> bool:
+    """True iff pid has exited: no such process, or a zombie (its files, so its locks, are closed)."""
+    return proc_state(pid)[0] in (None, "Z", "X")
 
 
 def edge_values(res):
@@ -464,13 +477,15 @@ def C_fracs(ss):
     return [Fr(s) for s in ss]
 
 
-def index3_basis(mw):
-    """Fault injection: replace G_0 by 3 G_0, an index-3 sublattice of E(Q) that saturation
+def index3_basis(mw, j=0):
+    """Fault injection: replace G_j by 3 G_j, an index-3 sublattice of E(Q) that saturation
     missed (as an index prime >= Bsat would be).  Everything derived from the generators is
-    recomputed as TripleMW does.  The phi-rank (2-saturation) cannot see an odd index."""
+    recomputed as TripleMW does.  The phi-rank (2-saturation) cannot see an odd index.  P must
+    stay in the sublattice (p_j = 0 mod 3), else TripleMW itself would have failed."""
     from src.p02.mw import HEIGHT_BITS
     pari, E, r = mw.pari, mw.E, mw.r
-    mw.gens = [pari.ellmul(E, mw.gens[0], 3)] + list(mw.gens[1:])
+    mw.gens = list(mw.gens)
+    mw.gens[j] = pari.ellmul(E, mw.gens[j], 3)
     Hp = pari.ellheightmatrix(E, mw.gens, precision=HEIGHT_BITS)
     mw._Hpari = Hp
     mw.H = [[float(Hp[i, j]) for j in range(r)] for i in range(r)]
@@ -492,7 +507,7 @@ def index3_basis(mw):
 # ============================================================================ R-check / (A2)  (F1)
 @unittest.skipUnless(HAVE_PARI, "needs cypari2, gmpy2, numpy")
 class TestRCheck(unittest.TestCase):
-    SEED1_HUB = Q("243/560", "1147/5040", "7820/567")      # P = G_1 - G_3 (p_0 = 0), R = -2 G_0
+    SEED1_HUB = Q("243/560", "1147/5040", "7820/567")      # PARI 2.15: p = (0,1,0,-1), R = -2 G_0
 
     def test_unsaturated_basis_is_an_a2_violation(self):
         T = self.SEED1_HUB
@@ -503,8 +518,13 @@ class TestRCheck(unittest.TestCase):
         self.assertTrue(rg.checks["R_pairs"]["R_in_lattice"])
         self.assertNotIn("skipped", rg.checks["R_pairs"])
         self.assertTrue(any("consistency witness" in a for a in rg.assumptions()))
+        # a generator whose tripling keeps P but loses R
+        rho = rg.checks["R_pairs"]["R_coords"]
+        js = [j for j in range(good.r) if good.p_coords[j] % 3 == 0 and rho[j] % 3 != 0]
+        if not js:                                           # pragma: no cover - other PARI basis
+            self.skipTest("no generator with p_j = 0, rho_j != 0 (mod 3) in this basis")
 
-        bad = index3_basis(H.build_mw(T))
+        bad = index3_basis(H.build_mw(T), js[0])
         self.assertTrue(bad.rank_certified)
         self.assertEqual(bad.phi_rank, bad.phi_rank_expected)      # 2-saturation cannot see index 3
         with self.assertRaises(H.A2Violation):
@@ -852,18 +872,32 @@ d.run(install_signals=True)
             os.kill(drv.pid, signal.SIGKILL)                 # kill -9 of the driver only
             drv.wait()
             t_end = time.time() + 20
-            while hub_process_alive(pid) and time.time() < t_end:
-                time.sleep(0.05)
-            self.assertFalse(hub_process_alive(pid), "the hub process outlived its driver")
+            while not process_gone(pid) and time.time() < t_end:
+                time.sleep(0.02)
+            self.assertTrue(process_gone(pid), "the hub process outlived its driver")
+            # the leader is a zombie once its own thread has exited; the lock goes with the
+            # last thread (OpenBLAS workers), a few ms later
+            with open(d.hubs_dir / ("%s.lock" % run["hub_id"]), "a") as fh:
+                t_end = time.time() + 10
+                while True:
+                    try:
+                        fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                        break
+                    except OSError:
+                        self.assertLess(time.time(), t_end, "the hub lock outlived the hub process")
+                        time.sleep(0.02)
+            # killed, not finished: a hub process that ran on would have written its record
+            self.assertFalse((d.hubs_dir / ("%s.json" % run["hub_id"])).exists())
         finally:
             self.cleanup(drv, pid)
-        # the resumed driver repeats the interrupted hub (alone)
+        # the resumed driver repeats the interrupted hub, alone: the hub lock is free at once
         d2 = H.Driver("k9", root=self.tmp)
         d2.load()
         self.assertEqual(d2.run(max_hubs=1, install_signals=False), 0)
         self.assertEqual(d2.status()["by_status"], {"done": 1})
-        self.assertIn("previous session ended while hub %s was running" % run["hub_id"],
-                      (d2.dir / "driver.log").read_text())
+        log = (d2.dir / "driver.log").read_text()
+        self.assertIn("previous session ended while hub %s was running" % run["hub_id"], log)
+        self.assertNotIn("locked by another process", log)
         self.assertNotIn("running", json.loads(d2.state_path.read_text()))
 
     @unittest.skipUnless(sys.platform.startswith("linux"), "uses /proc")
@@ -934,6 +968,12 @@ d.run(install_signals=True)
         p = subprocess.run([sys.executable, "-m", "src.p02.hub", "status", "--run-id", "nope"],
                            cwd=str(REPO), capture_output=True, text=True, timeout=120)
         self.assertEqual(p.returncode, 3)
+        # usage errors are decided on the input alone (not a Diophantine triple; negative height)
+        for args in (["1", "2", "3", "--height", "5"], ["243/560", "1147/5040", "7820/567", "--height", "-1"]):
+            p = subprocess.run([sys.executable, "-m", "src.p02.hub", "one", *args, "--no-corpus", "--quiet"],
+                               cwd=str(REPO), capture_output=True, text=True, timeout=120)
+            self.assertEqual(p.returncode, 3, p.stderr[-500:])
+            self.assertIn("usage error", p.stderr)
         out = self.tmp / "sel.jsonl"
         rows = H.select_hubs(out, sources=("almost",), compute_budget=15, log=lambda s: None)
         self.assertGreater(len(rows), 100)
