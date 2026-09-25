@@ -1,0 +1,15 @@
+  ***   Warning: new maximum stack size = 2000003072 (1907.352 Mbytes).
+  ***   Warning: increasing stack size to 16000000.
+hub ['-7029/2380', '-253386717/716963660', '689222347/2071917260']: rank 7 [7,7] certified=True torsion [2, 2] translates 1 regulator 6.696e+04 (MW 0.5s)
+  50000 points (visited 53923, radius 336.9638085704737, complete True) in 3.3s
+  sieve: 1249975000 pairs -> 32836 survivors -> 32836 edges (0.62s sieve, 0.07s exact)
+  objects: 1 K3, 0 K4-e, 0 K4, 0 multi; 5.3s total
+hub             ['-7029/2380', '-253386717/716963660', '689222347/2071917260']  (id c6ae1d4e8839b407)
+rank            7 [7,7] certified=True torsion [2, 2] translates 1 regulator 66958.6 saturation < 1000
+points          50000 kept (53923 visited) region radius 336.9638085704737 complete=True certified=True
+sieve           1249975000 pairs -> 32836 survivors -> 32836 edges (32834 R-edges, 2 other, 0 zero-square)
+checks          R-pairs 32834/32834 confirmed; random sample 20000 pairs (2 true)
+objects         {'K3': 1, 'K4_minus_edge': 0, 'K4': 0, 'quintuple_multi': 0}
+  sextuple         ['-7029/2380', '-253386717/716963660', '689222347/2071917260', '-4804800/2666263', '-1275/497', '1568/6035']  [verifiers ok=True] in corpus
+coverage        Every x != 0, x not in T, with T u {x} Diophantine (0 accepted as a square), whose point on E_{-7029/2380,-253386717/716963660,689222347/2071917260} has canonical height hhat <= 336.963809, is among the 50000 hub points. Hence every sextuple T u {u,v,w}, almost-septuple (T u {u,v}; x, y) and septuple T u {u1,..,u4} whose non-hub elements all have hhat <= 336.963809 on E_{-7029/2380,-253386717/716963660,689222347/2071917260} is listed (as a K3, a K4 minus an edge, a K4), under assumptions (A1)-(A4).
+timing          {'mw_seconds': 0.534, 'enumeration_seconds': 3.298, 'points_per_second': 16994.987, 'residue_seconds': 0.293, 'sieve_seconds': 0.618, 'confirm_seconds': 0.073, 'checks_seconds': 0.304, 'graph_seconds': 0.103, 'verify_seconds': 0.085, 'total_seconds': 5.312}
