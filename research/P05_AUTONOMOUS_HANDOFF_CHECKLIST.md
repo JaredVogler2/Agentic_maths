@@ -1,36 +1,49 @@
 # P05 autonomous handoff checklist
 
 Goal: after all AUTONOMOUS items are PASS, the only substantive next step is independent human expert review.
+Every checked box cites its evidence. Revised 2026-09-26 for the expert-review freeze (`p05-expert-review-v1`); the
+earlier freeze at `bf3db4a` / run 36264678503 is superseded.
 
 ## AUTONOMOUS
-- [x] Freeze headline theorem: P(n) exists for every n>=17.
-- [x] Separate optional stronger M3 characterization from headline dependency.
-- [x] Identify exact finite dependency H: 351 certificates.
-- [x] Provide verifier-independent specification/pseudocode for H.
-- [x] SHA-256 manifest exists for base corpus; H is a documented subset.
-- [x] Multiple verifier implementations exist (Python/C/Rust).
-- [x] Clean-clone regeneration evidence exists.
-- [x] Adversarial proof audits exist for lemmas, thresholds and hidden assumptions.
-- [x] One-command publication verifier added.
-- [x] One-command publication verifier green in GitHub Actions after clean checkout (run 36264678503 on main @ bf3db4a01358e14ed13df10e2532f21326a21a08, 2026-09-26).
-- [x] Add a minimal H-only SHA-256 manifest (avoid requiring all 622 exploratory bases).
-- [x] Make CI check exactly H separately from the larger 622-base corpus.
-- [x] Final manuscript consistency pass for the headline theorem: remove stale candidate/conditional wording where H is verified; retain pending-human-review language.
-- [x] Final prior-art matrix with closest theorem/result and exact delta.
-- [x] Freeze repository commit/release identifier in expert packet (bf3db4a01358e14ed13df10e2532f21326a21a08; H351 manifest unchanged since).
-- [x] Update expert packet with one-command command and CI run ID.
-- [x] Final autonomous red-team: attempt to falsify proof from scratch without reading existing audits first.
-- [x] (Optional, beyond the handoff condition) Lean 4 formal proof of the Main Theorem including H351, kernel-checked, standard axioms only (`lean/P05/`, `research/P05_LEAN_FORMALISATION_2026-09-26.md`).
+
+### Theorem and dependency
+- [x] Headline theorem frozen: for every n ≥ 17 an IRDCS of [1, n] with every modulus ≥ 3 (`research/P05_EXPERT_REVIEW_PACKET.md` §1; paper §8).
+- [x] Optional M3 results separated from the headline: Theorem C is secondary; the characterisation is a candidate (paper front matter, §9).
+- [x] Exact finite dependency H351: 41 N3 + 218 M3 + 92 P = 351 files, frozen in `results/P05/verification/H351_manifest.sha256` (manifest SHA-256 `9624d6642eb75141b62d075bc7dd7fdcc52de0fd5b04245a263ea579d824ea92`; aggregate `f0768e6c…ee6f8b`).
+- [x] Verifier-independent specification with pseudocode: `research/P05_FINITE_LEMMA_SPEC.md`.
+
+### Verification
+- [x] Definition-level standard-library checker of exactly H351 (count, hashes, filename ↔ n, JSON, normalisation, distinct moduli, exact partition, ≥ 2 hits, family, ranges), with adversarial manifest/certificate mutations: `scripts/p05/check_h351.py`, `tests/p05/test_publication_gate.py` (gate step 2).
+- [x] Python, C and Rust implementations re-check all 351 files; corrupted covers are rejected by all three (gate step 3). Described as algorithmic cross-checks, not independent human verification.
+- [x] Structural lemma audit, threshold audit (N3 41/81/82, M3 109/326/327, lane sizes, strict decrease) and hidden-assumption audit run at full ranges; SymPy and Z3 are mandatory and pinned (gate steps 5–7).
+- [x] Large-construction evidence: every 17 ≤ n ≤ 100000 (C, Rust), n = 10^6 and 10^7 (Python, C, Rust), CRT-checked covers up to n = 10^15 (gate steps 3 and 10).
+- [x] Independent reconstruction from the definitions, with no repository imports: Z3 proofs of every step inequality for all n, H351-only reachability to 10^6, endpoint sensitivity, negative controls (`tests/p05/reconstruct_independent.py`, `research/P05_INDEPENDENT_RECONSTRUCTION_2026-09-26.md`; gate step 10).
+- [x] Reviewer-sized "two-minute" check made fail-closed and added to CI (`results/P05/verification/minimal_independent_check.py`; gate step 9).
+- [x] Clean-clone regeneration evidence for all 351 certificates (`results/P05/reproduction/`).
+- [x] One-command publication gate `bash scripts/p05/verify_publication.sh` with pinned dependencies (`scripts/p05/requirements-publication.txt`, Rust 1.85.1), enforced by `.github/workflows/p05-publication.yml` on a clean runner.
+- [x] Lean 4 formal proof of the Main Theorem, including a kernel check of H351, with standard axioms only (`lean/P05/`, `research/P05_LEAN_FORMALISATION_2026-09-26.md`; CI `.github/workflows/p05-lean.yml`; merged in PR #95 after green Lean and publication runs).
+
+### Proof review (autonomous; not a substitute for human review)
+- [x] Adversarial proof audits A1–A5 (`research/P05_AUDIT_*.md`, `research/P05_M3_THEOREM.md`).
+- [x] Final red-team from scratch (`research/P05_FINAL_AUTONOMOUS_REDTEAM_2026-09-26.md`).
+- [x] Independent reconstruction of the lane lifting, N3/M3 recursions, 3-adic separation and final induction (`research/P05_INDEPENDENT_RECONSTRUCTION_2026-09-26.md`).
+- [x] Pre-freeze six-lens adversarial red-team with skeptic verification (definition, proof, finite dependency, gate integrity, documentation consistency, prior art); confirmed findings fixed (`research/P05_PREFREEZE_REDTEAM_2026-09-26.md`).
+
+### Novelty and manuscript
+- [x] Fresh prior-art search by substance (`research/P05_PRIOR_ART_SEARCH_2026-09-26.md`) and a claim-by-claim novelty matrix (`research/P05_NOVELTY_MATRIX_EXPERT_2026-09-26.md`). Wording: apparently new; specialist bibliographic confirmation required.
+- [x] Manuscript consistency: no "candidate"/"conditional on (H)" wording for the headline; pending-human-review language kept; logical structure stated (`research/P05_PAPER_DRAFT.md` front matter, §1, §8).
+- [x] Expert packet complete: theorem, novelty, proof skeleton, exact dependency, reproduction, CI run, frozen commit, files to read, limitations, falsification request with the seven questions (`research/P05_EXPERT_REVIEW_PACKET.md`).
+
+### Freeze
+- [ ] The exact theorem-artifact commit passes the complete publication gate and the Lean build on a clean GitHub runner; commit SHA and run IDs recorded in the packet §6–§7.
+- [ ] Immutable tag `p05-expert-review-v1` created on a commit whose own CI is green.
 
 ## HUMAN / EXTERNAL ONLY
-- [ ] Covering-systems/IRDCS expert reads proof and tries to falsify it.
-- [ ] Expert checks MathSciNet/zbMATH or equivalent specialist bibliography for missed prior art.
-- [ ] Ideally one human independently implements/checks H or samples certificates.
+- [ ] Covering-systems/IRDCS expert reads the proof and tries to falsify it.
+- [ ] Expert checks MathSciNet/zbMATH (and the published MPS text) for missed prior art or folklore.
+- [ ] Ideally one human independently implements/checks H351 or samples certificates, and reads the Lean definitions.
 - [ ] Human decides authorship/AI disclosure, venue, and submission.
 
 ## Handoff condition
 When every AUTONOMOUS box is checked, repository status becomes:
-EXPERT_REVIEW_READY — not yet PUBLICLY ESTABLISHED and not yet priority-confirmed.
-
-## Status (2026-09-26 scheduled run)
-All AUTONOMOUS items are checked. Repository status: **EXPERT_REVIEW_READY** — not publicly established, not priority-confirmed. Only the HUMAN / EXTERNAL items remain.
+EXPERT_REVIEW_READY — not solved, not published, not peer reviewed, not priority-confirmed.
