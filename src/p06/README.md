@@ -75,6 +75,26 @@ Gelfand–Tsetlin triangle X_{i,j}, n ≥ i ≥ j ≥ 1, with the top row X_{n,j
 * The tests check, for n ≤ 6, that each completion is the entrywise minimum of its fibre of triangles. The BC
   example (7) → (11) is reproduced exactly.
 
+### Reconciliation with `research/P06_FROZEN_STATEMENT.md` (read 2026-09-26, about 02:35 UTC)
+
+* **Definitions and encoding (§1 there): identical.** Both use Zeilberger's conventions, the same canonical
+  tuples, and the same cell count k(2n−k+1)/2.
+* **The convention dictionary (§3 there) agrees with the section above.** It says the same about BC left/right, ρ
+  = `gog_left_to_right`, and the BC Magog map `magog_to_gt` (c_{r,s} = X_{s+r−1,s}), and it gives the same
+  Bettinelli dictionary.
+* **Count table (§6 there, n ≤ 11).** All 66 cells equal `count_gog_dp` / `count_magog_dp`.
+  `TestPublishedCounts.test_frozen_statement_table` checks this, and skips if the file or table is absent. The
+  frozen table came from separate scratch code (a Python row-DFS and a C memoised counter).
+* **Gog constant-term formula.** §6 there says Z96 (GogTotal) "was not transcribed". It is reconstructed here as
+  `count_gog_ct` (formula above) and agrees with the DPs for k ≤ 4 and n ≤ 20. The reconstructed (MagogTotal)
+  agrees with the m = 0 case of the Krattenthaler form quoted there, since Φ_k(0;x) = Δ_k.
+* **Not implemented here:**
+  * the refined statistics s, t, s′, t′ and β of §4.2–4.3 there;
+  * Krattenthaler's m-generalisation (§1a there);
+  * GOGAm and the Schützenberger involution.
+
+  These belong to the statistics and bijection phases.
+
 ## Encodings
 
 | name | form |

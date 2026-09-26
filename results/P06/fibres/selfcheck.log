@@ -1,0 +1,144 @@
+PASS counts+validity (1,1): 1 1 expected 1
+PASS counts+validity (2,1): 2 2 expected 2
+PASS counts+validity (2,2): 2 2 expected 2
+PASS counts+validity (3,1): 5 5 expected 5
+PASS counts+validity (3,2): 7 7 expected 7
+PASS counts+validity (3,3): 7 7 expected 7
+PASS counts+validity (4,1): 14 14 expected 14
+PASS counts+validity (4,2): 35 35 expected 35
+PASS counts+validity (4,3): 42 42 expected 42
+PASS counts+validity (4,4): 42 42 expected 42
+PASS counts+validity (5,1): 42 42 expected 42
+PASS counts+validity (5,2): 219 219 expected 219
+PASS counts+validity (5,3): 387 387 expected 387
+PASS counts+validity (5,4): 429 429 expected 429
+PASS counts+validity (5,5): 429 429 expected 429
+PASS counts+validity (6,1): 132 132 expected 132
+PASS counts+validity (6,2): 1594 1594 expected 1594
+PASS counts+validity (6,3): 4862 4862 expected 4862
+PASS counts+validity (6,4): 7007 7007 expected 7007
+PASS counts+validity (7,1): 429 429 expected 429
+PASS counts+validity (7,2): 12935 12935 expected 12935
+PASS counts+validity (7,3): 76505 76505 expected 76505
+PASS counts+validity (8,1): 1430 1430 expected 1430
+PASS counts+validity (8,2): 113945 113945 expected 113945
+PASS counts+validity (8,3): 1426308 1426308 expected 1426308
+PASS Gog(2,1) == first-1-column truncations of monotone triangles
+PASS Gog(2,2) == first-2-column truncations of monotone triangles
+PASS Magog(2,1) == brute force (2)
+PASS Magog(2,2) == brute force (2)
+PASS Gog(3,1) == first-1-column truncations of monotone triangles
+PASS Gog(3,2) == first-2-column truncations of monotone triangles
+PASS Gog(3,3) == first-3-column truncations of monotone triangles
+PASS Magog(3,1) == brute force (5)
+PASS Magog(3,2) == brute force (7)
+PASS Magog(3,3) == brute force (7)
+PASS Gog(4,1) == first-1-column truncations of monotone triangles
+PASS Gog(4,2) == first-2-column truncations of monotone triangles
+PASS Gog(4,3) == first-3-column truncations of monotone triangles
+PASS Gog(4,4) == first-4-column truncations of monotone triangles
+PASS Magog(4,1) == brute force (14)
+PASS Magog(4,2) == brute force (35)
+PASS Magog(4,3) == brute force (42)
+PASS Magog(4,4) == brute force (42)
+PASS Gog(5,1) == first-1-column truncations of monotone triangles
+PASS Gog(5,2) == first-2-column truncations of monotone triangles
+PASS Gog(5,3) == first-3-column truncations of monotone triangles
+PASS Gog(5,4) == first-4-column truncations of monotone triangles
+PASS Gog(5,5) == first-5-column truncations of monotone triangles
+PASS Magog(5,1) == brute force (42)
+PASS Magog(5,2) == brute force (219)
+PASS Magog(5,3) == brute force (387)
+PASS Magog(5,4) == brute force (429)
+PASS Gog(6,1) == first-1-column truncations of monotone triangles
+PASS Gog(6,2) == first-2-column truncations of monotone triangles
+PASS Gog(6,3) == first-3-column truncations of monotone triangles
+PASS Gog(6,4) == first-4-column truncations of monotone triangles
+PASS Gog(6,5) == first-5-column truncations of monotone triangles
+PASS Gog(6,6) == first-6-column truncations of monotone triangles
+PASS Magog(6,1) == brute force (132)
+PASS Magog(6,2) == brute force (1594)
+PASS Magog(6,3) == brute force (4862)
+PASS Magog(6,4) == brute force (7007)
+PASS Bettinelli Phi/Psi bijective and mutually inverse, n=3 (7)
+PASS Bettinelli Phi/Psi bijective and mutually inverse, n=4 (35)
+PASS Bettinelli Phi/Psi bijective and mutually inverse, n=5 (219)
+PASS Bettinelli Phi/Psi bijective and mutually inverse, n=6 (1594)
+PASS Bettinelli Phi/Psi bijective and mutually inverse, n=7 (12935)
+PASS Bettinelli Phi/Psi bijective and mutually inverse, n=8 (113945)
+PASS Bettinelli example 1133/113
+PASS Bettinelli example 1134/113
+PASS Bettinelli example 111/11
+PASS S (BK product) == RSK evacuation and S^2 = id on Magog+Gog triangles n=2
+PASS S (BK product) == RSK evacuation and S^2 = id on Magog+Gog triangles n=3
+PASS S (BK product) == RSK evacuation and S^2 = id on Magog+Gog triangles n=4
+PASS S (BK product) == RSK evacuation and S^2 = id on Magog+Gog triangles n=5
+PASS S (BK product) == RSK evacuation and S^2 = id on Magog+Gog triangles n=6
+PASS last restriction (3,2)->(3,1): valid images, DP fibres == enumeration
+PASS first restriction (3,2)->(2,1): valid images, DP fibres == enumeration
+PASS last restriction (3,3)->(3,2): valid images, DP fibres == enumeration
+PASS first restriction (3,3)->(2,2): valid images, DP fibres == enumeration
+PASS last restriction (4,2)->(4,1): valid images, DP fibres == enumeration
+PASS first restriction (4,2)->(3,1): valid images, DP fibres == enumeration
+PASS last restriction (4,3)->(4,2): valid images, DP fibres == enumeration
+PASS first restriction (4,3)->(3,2): valid images, DP fibres == enumeration
+PASS last restriction (5,2)->(5,1): valid images, DP fibres == enumeration
+PASS first restriction (5,2)->(4,1): valid images, DP fibres == enumeration
+PASS last restriction (5,3)->(5,2): valid images, DP fibres == enumeration
+PASS first restriction (5,3)->(4,2): valid images, DP fibres == enumeration
+PASS last restriction (6,2)->(6,1): valid images, DP fibres == enumeration
+PASS first restriction (6,2)->(5,1): valid images, DP fibres == enumeration
+PASS last restriction (6,3)->(6,2): valid images, DP fibres == enumeration
+PASS first restriction (6,3)->(5,2): valid images, DP fibres == enumeration
+PASS last restriction (7,2)->(7,1): valid images, DP fibres == enumeration
+PASS first restriction (7,2)->(6,1): valid images, DP fibres == enumeration
+PASS last restriction (7,3)->(7,2): valid images, DP fibres == enumeration
+PASS first restriction (7,3)->(6,2): valid images, DP fibres == enumeration
+PASS Lemma A witness: Magog fibre 3, (n,k)=(4,2)
+PASS Lemma A witness: Magog fibre 3, (n,k)=(5,2)
+PASS Lemma A witness: Magog fibre 3, (n,k)=(6,2)
+PASS Lemma A witness: Magog fibre 3, (n,k)=(7,2)
+PASS Lemma A witness: Magog fibre 3, (n,k)=(8,2)
+PASS Lemma A witness: Magog fibre 3, (n,k)=(9,2)
+PASS Lemma A witness: Magog fibre 3, (n,k)=(10,2)
+PASS Lemma A witness: Magog fibre 3, (n,k)=(11,2)
+PASS Lemma A witness: Magog fibre 3, (n,k)=(12,2)
+PASS Lemma A witness: Magog fibre 3, (n,k)=(5,3)
+PASS Lemma A witness: Magog fibre 3, (n,k)=(6,3)
+PASS Lemma A witness: Magog fibre 3, (n,k)=(7,3)
+PASS Lemma A witness: Magog fibre 3, (n,k)=(8,3)
+PASS Lemma A witness: Magog fibre 3, (n,k)=(9,3)
+PASS Lemma A witness: Magog fibre 3, (n,k)=(10,3)
+PASS Lemma A witness: Magog fibre 3, (n,k)=(11,3)
+PASS Lemma A witness: Magog fibre 3, (n,k)=(12,3)
+PASS Lemma A witness: Magog fibre 3, (n,k)=(6,4)
+PASS Lemma A witness: Magog fibre 3, (n,k)=(7,4)
+PASS Lemma A witness: Magog fibre 3, (n,k)=(8,4)
+PASS Lemma A witness: Magog fibre 3, (n,k)=(9,4)
+PASS Lemma A witness: Magog fibre 3, (n,k)=(10,4)
+PASS Lemma A witness: Magog fibre 3, (n,k)=(11,4)
+PASS Lemma A witness: Magog fibre 3, (n,k)=(12,4)
+PASS Lemma B witness: Magog first-fibre 4, (n,k)=(4,2)
+PASS Lemma B witness: Magog first-fibre 4, (n,k)=(4,3)
+PASS Lemma C witness: all-max Gog(3,3) valid, size-fibre 2
+PASS Lemma B witness: Magog first-fibre 4, (n,k)=(5,2)
+PASS Lemma B witness: Magog first-fibre 4, (n,k)=(5,3)
+PASS Lemma C witness: all-max Gog(4,3) valid, size-fibre 2
+PASS Lemma B witness: Magog first-fibre 4, (n,k)=(6,2)
+PASS Lemma B witness: Magog first-fibre 4, (n,k)=(6,3)
+PASS Lemma C witness: all-max Gog(5,3) valid, size-fibre 2
+PASS Lemma B witness: Magog first-fibre 4, (n,k)=(7,2)
+PASS Lemma B witness: Magog first-fibre 4, (n,k)=(7,3)
+PASS Lemma C witness: all-max Gog(6,3) valid, size-fibre 2
+PASS Lemma B witness: Magog first-fibre 4, (n,k)=(8,2)
+PASS Lemma B witness: Magog first-fibre 4, (n,k)=(8,3)
+PASS Lemma C witness: all-max Gog(7,3) valid, size-fibre None
+PASS Lemma B witness: Magog first-fibre 4, (n,k)=(9,2)
+PASS Lemma B witness: Magog first-fibre 4, (n,k)=(9,3)
+PASS Lemma B witness: Magog first-fibre 4, (n,k)=(10,2)
+PASS Lemma B witness: Magog first-fibre 4, (n,k)=(10,3)
+PASS Lemma B witness: Magog first-fibre 4, (n,k)=(11,2)
+PASS Lemma B witness: Magog first-fibre 4, (n,k)=(11,3)
+PASS Lemma B witness: Magog first-fibre 4, (n,k)=(12,2)
+PASS Lemma B witness: Magog first-fibre 4, (n,k)=(12,3)
+ALL PASS 55.5s

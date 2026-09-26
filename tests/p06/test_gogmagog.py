@@ -233,6 +233,32 @@ class TestPublishedCounts(unittest.TestCase):
         self.assertEqual(list(phi1[:2]), [1, -2])
         self.assertTrue(all(c == 0 for c in phi1[2:]))
 
+    def test_frozen_statement_table(self):
+        # research/P06_FROZEN_STATEMENT.md section 6 (written by another P06 worker from separate
+        # scratch code); skipped if the file or the table is absent.
+        import re
+        path = os.path.join(ROOT, "research", "P06_FROZEN_STATEMENT.md")
+        if not os.path.exists(path):
+            self.skipTest("no frozen statement")
+        txt = open(path, encoding="utf-8").read()
+        if "## 6. Count tables" not in txt:
+            self.skipTest("no count table section")
+        sec = txt[txt.index("## 6. Count tables"):]
+        sec = sec[:sec.index("\n## ", 5)] if "\n## " in sec[5:] else sec
+        cells = 0
+        for line in sec.splitlines():
+            m = re.match(r"\| (\d+) \|(.*)\|$", line.strip())
+            if not m:
+                continue
+            n = int(m.group(1))
+            for k, c in enumerate(m.group(2).split("|"), start=1):
+                c = c.strip().strip("*")
+                if c.isdigit():
+                    self.assertEqual(int(c), gm.count_gog_dp(n, k), (n, k))
+                    cells += 1
+        if cells == 0:
+            self.skipTest("table not parsed")
+
     def test_zeilberger_lemma1_dp(self):
         nmax = 10 if QUICK else 13
         for n in range(1, nmax + 1):
@@ -642,6 +668,13 @@ class TestCertificates(unittest.TestCase):
         r = subprocess.run([sys.executable, script, "check-cert", bad],
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 1)
+        # MODULE:FUNC form of the callable spec (module found via PYTHONPATH)
+        env = dict(os.environ, PYTHONPATH=self.dir + os.pathsep + os.environ.get("PYTHONPATH", ""))
+        r = subprocess.run([sys.executable, script, "check-cert", path,
+                            "--forward", "lookup_map:forward", "--inverse", "lookup_map:inverse"],
+                           capture_output=True, text=True, env=env)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertTrue(json.loads(r.stdout)["inverse_checked"])
         r = subprocess.run([sys.executable, script, "dump", "magog", "4", "2"],
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 0)

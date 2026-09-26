@@ -1,0 +1,36 @@
+[    0.0s] J n=3: #(n,2)=7 #(n,3)=7 A:True B:True Mid:True A2:True B2:True matchable(A)=1.0 (0.0s)
+[    0.0s] J n=4: #(n,2)=35 #(n,3)=42 A:True B:False Mid:False A2:False B2:False matchable(A)=1.0 (0.0s)
+[    0.0s] J n=5: #(n,2)=219 #(n,3)=387 A:False B:False Mid:False A2:False B2:False matchable(A)=0.808219 (0.0s)
+[    0.0s] J n=6: #(n,2)=1594 #(n,3)=4862 A:False B:False Mid:False A2:False B2:False matchable(A)=0.628607 (0.0s)
+[    0.0s] J n=7: #(n,2)=12935 #(n,3)=76505 A:False B:False Mid:False A2:False B2:False matchable(A)=0.491689 (0.0s)
+[    0.1s] J n=8: #(n,2)=113945 #(n,3)=1426308 A:False B:False Mid:False A2:False B2:False matchable(A)=0.408601 (0.0s)
+[    0.3s] J n=9: #(n,2)=1070324 #(n,3)=30353908 A:False B:False Mid:False A2:False B2:False matchable(A)=0.327539 (0.2s)
+[    0.8s] J n=10: #(n,2)=10586856 #(n,3)=718410140 A:False B:False Mid:False A2:False B2:False matchable(A)=0.264925 (0.6s)
+[    2.6s] J n=11: #(n,2)=109259633 #(n,3)=18554385514 A:False B:False Mid:False A2:False B2:False matchable(A)=0.213858 (1.8s)
+[   10.3s] J n=12: #(n,2)=1168384157 #(n,3)=515519378644 A:False B:False Mid:False A2:False B2:False matchable(A)=0.180311 (7.7s)
+[   40.7s] J n=13: #(n,2)=12877168147 #(n,3)=15240244299855 A:False B:False Mid:False A2:False B2:False matchable(A)=0.154753 (30.4s)
+[  160.7s] J n=14: #(n,2)=145656436074 #(n,3)=475251327156330 A:False B:False Mid:False A2:False B2:False matchable(A)=0.133904 (120.0s)
+[  164.9s] wrote results/P06/fibres/middle_line_multisets.json
+[  164.9s] E n=3: counts {1: [5, 5], 2: [7, 7], 3: [7, 7]} valid {1: True, 2: True, 3: True} last3 True,True,True first3 True,True,True J True size-equal False subset-equal [((1,), (1,)), ((1,), (1, 3)), ((2,), (2,)), ((2,), (2, 3)), ((3,), (3,)), ((1, 2), (1, 2)), ((1, 3), (1,)), ((1, 3), (1, 3)), ((2, 3), (2,)), ((2, 3), (2, 3))] (0.0s)
+[  164.9s] E n=4: counts {1: [14, 14], 2: [35, 35], 3: [42, 42]} valid {1: True, 2: True, 3: True} last3 True,True,True first3 True,True,True J True size-equal False subset-equal [((3,), (3,)), ((1, 2), (1, 2))] (0.0s)
+[  165.0s] E n=5: counts {1: [42, 42], 2: [219, 219], 3: [387, 387]} valid {1: True, 2: True, 3: True} last3 True,True,True first3 True,True,True J True size-equal False subset-equal [] (0.0s)
+[  165.1s] E n=6: counts {1: [132, 132], 2: [1594, 1594], 3: [4862, 4862]} valid {1: True, 2: True, 3: True} last3 True,True,True first3 True,True,True J True size-equal False subset-equal [] (0.2s)
+[  168.2s] E n=7: counts {1: [429, 429], 2: [12935, 12935], 3: [76505, 76505]} valid {1: True, 2: True, 3: True} last3 True,True,True first3 True,True,True J True size-equal False subset-equal [] (3.1s)
+[  222.3s] E n=8: counts {1: [1430, 1430], 2: [113945, 113945], 3: [1426308, 1426308]} valid {1: True, 2: True, 3: True} last3 True,True,True first3 True,True,True J True size-equal False subset-equal [] (54.1s)
+[  222.4s] wrote results/P06/fibres/enumeration_checks.json
+[  230.2s] wrote results/P06/fibres/lemma_checks.json
+[  230.2s] D n=3: last3 valid=True equal=True; first3 valid=True equal=True; last2 equal=True (0.0s)
+[  230.2s] D n=4: last3 valid=True equal=True; first3 valid=True equal=False; last2 equal=False (0.0s)
+[  230.2s] D n=5: last3 valid=True equal=False; first3 valid=True equal=False; last2 equal=False (0.0s)
+[  230.6s] D n=6: last3 valid=True equal=False; first3 valid=True equal=False; last2 equal=False (0.3s)
+[  237.4s] D n=7: last3 valid=True equal=False; first3 valid=True equal=False; last2 equal=False (6.8s)
+[  237.4s] wrote results/P06/fibres/schutzenberger_restrictions.json
+[  237.4s] BT n=3: A-agree 7/7 (max 7, random 7.0); L1 0 vs min 0; crossed-identity 7; x|a function: False (0.0s)
+[  237.4s] BT n=4: A-agree 21/35 (max 35, random 23.8); L1 14 vs min 0; crossed-identity 33; x|a function: False (0.0s)
+[  237.4s] BT n=5: A-agree 67/219 (max 177, random 81.2); L1 276 vs min 56; crossed-identity 195; x|a function: False (0.0s)
+[  237.4s] BT n=6: A-agree 218/1594 (max 1002, random 291.5); L1 4814 vs min 978; crossed-identity 1354; x|a function: False (0.0s)
+[  237.6s] BT n=7: A-agree 837/12935 (max 6360, random 1139.4); L1 90366 vs min 20328; crossed-identity 10578; x|a function: False (0.2s)
+[  239.5s] BT n=8: A-agree 3246/113945 (max 46558, random 4642.3); L1 1883598 vs min 447396; crossed-identity 90353; x|a function: False (1.9s)
+[  262.0s] BT n=9: A-agree 15075/1070324 (max 350573, random 20435.8); L1 43291276 vs min 11072272; crossed-identity 827462; x|a function: False (22.6s)
+[  262.5s] wrote results/P06/fibres/bettinelli_fibres.json
+[  262.5s] done
