@@ -1,0 +1,128 @@
+{
+ "run_id": "s2_o4k2",
+ "created_utc": "2026-09-26T00:51:38+00:00",
+ "hub_list": "results/P02/hub/s2/hubs_o4k2.jsonl",
+ "hub_list_sha256": "2384b897389b58a5d77545648efe81a42a55ed988164cf1b42b6b78134edec30",
+ "params": {
+  "points": null,
+  "height": 50000.0,
+  "height_cap": null,
+  "hub_seconds": 600.0,
+  "threads": 1,
+  "strict": false,
+  "nprimes": 48,
+  "saturation_bound": 1000,
+  "max_effort": 3,
+  "isogeny_search": true,
+  "corpus_append": true,
+  "save_graph": true
+ },
+ "hubs": [
+  {
+   "hub": [
+    "-576989063/160737720",
+    "-1920672325/1692569514",
+    "-23485824/168188735"
+   ],
+   "hub_id": "8b5fb81b054b82cb",
+   "tier": 3,
+   "rank": 2,
+   "B_ref": 99028.59244292641
+  },
+  {
+   "hub": [
+    "-2050938361/83598480",
+    "-2855037375/119575792",
+    "-583440256/1019441295"
+   ],
+   "hub_id": "0fe4a2131e426dd7",
+   "tier": 3,
+   "rank": 2,
+   "B_ref": 147581.20526672763
+  }
+ ],
+ "status": {
+  "8b5fb81b054b82cb": {
+   "seconds": 40.0,
+   "n_points": 5055,
+   "certified": true,
+   "coverage_radius": 50000.0,
+   "rank": 2,
+   "edges": 5054,
+   "other_edges": 0,
+   "counts": {
+    "K3": 0,
+    "K4_minus_edge": 0,
+    "K4": 0,
+    "quintuple_multi": 0
+   },
+   "new_vs_corpus": {
+    "sextuples": 0,
+    "almost_septuples": 0,
+    "septuples": 0,
+    "quintuples_multi": 0
+   },
+   "appended": 0,
+   "status": "done",
+   "utc": "2026-09-26T00:52:18+00:00"
+  },
+  "0fe4a2131e426dd7": {
+   "seconds": 32.4,
+   "n_points": 3379,
+   "certified": true,
+   "coverage_radius": 50000.0,
+   "rank": 2,
+   "edges": 3378,
+   "other_edges": 0,
+   "counts": {
+    "K3": 0,
+    "K4_minus_edge": 0,
+    "K4": 0,
+    "quintuple_multi": 0
+   },
+   "new_vs_corpus": {
+    "sextuples": 0,
+    "almost_septuples": 0,
+    "septuples": 0,
+    "quintuples_multi": 0
+   },
+   "appended": 0,
+   "status": "done",
+   "utc": "2026-09-26T00:52:50+00:00"
+  }
+ },
+ "sessions": [
+  {
+   "started_utc": "2026-09-26T00:51:38+00:00",
+   "pid": 18431,
+   "budget_seconds": 900.0,
+   "hubs_done": 2,
+   "argv": [
+    "/home/user/Agentic_maths/src/p02/hub.py",
+    "run",
+    "--run-id",
+    "s2_o4k2",
+    "--hubs",
+    "results/P02/hub/s2/hubs_o4k2.jsonl",
+    "--height",
+    "50000",
+    "--hub-seconds",
+    "600",
+    "--save-graph",
+    "--budget-seconds",
+    "900"
+   ],
+   "ended_utc": "2026-09-26T00:52:50+00:00",
+   "seconds": 72.5
+  }
+ ],
+ "code_archive": {
+  "src/p02/hub.py": "code_archive/db98d412934a9865/src/p02/hub.py",
+  "src/p02/hubsieve.c": "code_archive/15cf7a41455a8bdc/src/p02/hubsieve.c",
+  "src/p02/mw.py": "code_archive/e081738a4b32ca9f/src/p02/mw.py",
+  "src/p02/corpus.py": "code_archive/dd81ba573c907483/src/p02/corpus.py",
+  "src/p02/known.py": "code_archive/e90538bbfea27a14/src/p02/known.py",
+  "verifiers/p02_verify.py": "code_archive/4d0c6c5efd1e3fc8/verifiers/p02_verify.py",
+  "verifiers/p02_verify.c": "code_archive/ce279b794fa602e6/verifiers/p02_verify.c"
+ }
+}

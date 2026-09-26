@@ -1,0 +1,15 @@
+  ***   Warning: new maximum stack size = 2000003072 (1907.352 Mbytes).
+  ***   Warning: increasing stack size to 16000000.
+hub ['-107149113/144147640', '-5005/7192', '547547637/1048166440']: rank 6 [6,6] certified=True torsion [2, 2] translates 1 regulator 1.924e+04 (MW 0.4s)
+  50000 points (visited 53934, radius 556.0144338749545, complete True) in 3.0s
+  sieve: 1249975000 pairs -> 39160 survivors -> 39160 edges (0.46s sieve, 0.10s exact)
+  objects: 1 K3, 0 K4-e, 0 K4, 0 multi; 4.5s total
+hub             ['-107149113/144147640', '-5005/7192', '547547637/1048166440']  (id dbd28ca8a42e54dd)
+rank            6 [6,6] certified=True torsion [2, 2] translates 1 regulator 19244.5 saturation < 1000
+points          50000 kept (53934 visited) region radius 556.0144338749545 complete=True certified=True
+sieve           1249975000 pairs -> 39160 survivors -> 39160 edges (39158 R-edges, 2 other, 0 zero-square)
+checks          R-pairs 39158/39158 confirmed (R in <G, E_tors>); random sample 20000 pairs (1 true)
+objects         {'K3': 1, 'K4_minus_edge': 0, 'K4': 0, 'quintuple_multi': 0}
+  sextuple         ['-107149113/144147640', '-5005/7192', '547547637/1048166440', '2610/2821', '4277000/4035611', '-11904/13195']  [verifiers ok=True] in corpus
+coverage        Every x != 0, x not in T, with T u {x} Diophantine (0 accepted as a square), whose point on E_{-107149113/144147640,-5005/7192,547547637/1048166440} has canonical height hhat <= 556.014434, is among the 50000 hub points. Hence every sextuple T u {u,v,w}, almost-septuple (T u {u,v}; x, y) and septuple T u {u1,..,u4} whose non-hub elements all have hhat <= 556.014434 on E_{-107149113/144147640,-5005/7192,547547637/1048166440} is listed (as a K3, a K4 minus an edge, a K4), under assumptions (A1)-(A4).
+timing          {'mw_seconds': 0.416, 'enumeration_seconds': 2.974, 'points_per_second': 18721.201, 'residue_seconds': 0.203, 'sieve_seconds': 0.458, 'confirm_seconds': 0.096, 'checks_seconds': 0.232, 'graph_seconds': 0.061, 'verify_seconds': 0.066, 'total_seconds': 4.51}

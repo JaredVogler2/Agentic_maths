@@ -1,0 +1,200 @@
+{
+ "run_id": "s2_deep2_r5",
+ "created_utc": "2026-09-26T00:19:07+00:00",
+ "hub_list": "results/P02/hub/s2/hubs_deep2_r5.jsonl",
+ "hub_list_sha256": "792e05e0348d2079b6f391487105a527c3c759396fee44b9f8e17e24b2da48e2",
+ "params": {
+  "points": 500000,
+  "height": null,
+  "height_cap": 12000.0,
+  "hub_seconds": 900.0,
+  "threads": 1,
+  "strict": false,
+  "nprimes": 48,
+  "saturation_bound": 1000,
+  "max_effort": 3,
+  "isogeny_search": true,
+  "corpus_append": true,
+  "save_graph": true
+ },
+ "hubs": [
+  {
+   "hub": [
+    "-51200/693",
+    "-11825/2016",
+    "-497/990"
+   ],
+   "hub_id": "db10d4ace3f9a9bc",
+   "tier": 0,
+   "rank": 5,
+   "B_ref": null
+  },
+  {
+   "hub": [
+    "-51200/693",
+    "-497/990",
+    "-9163/92160"
+   ],
+   "hub_id": "79005b62566de852",
+   "tier": 0,
+   "rank": 5,
+   "B_ref": null
+  },
+  {
+   "hub": [
+    "-1100/63",
+    "-7820/567",
+    "-95/112"
+   ],
+   "hub_id": "70cbf09069e5b26b",
+   "tier": 0,
+   "rank": 5,
+   "B_ref": null
+  },
+  {
+   "hub": [
+    "-7820/567",
+    "-95/112",
+    "-243/560"
+   ],
+   "hub_id": "eaf606b57fd1fd1e",
+   "tier": 0,
+   "rank": 6,
+   "B_ref": null
+  }
+ ],
+ "status": {
+  "db10d4ace3f9a9bc": {
+   "seconds": 142.6,
+   "n_points": 500000,
+   "certified": true,
+   "coverage_radius": 1276.6242919969507,
+   "rank": 5,
+   "edges": 461814,
+   "other_edges": 7,
+   "counts": {
+    "K3": 3,
+    "K4_minus_edge": 2,
+    "K4": 0,
+    "quintuple_multi": 0
+   },
+   "new_vs_corpus": {
+    "sextuples": 0,
+    "almost_septuples": 0,
+    "septuples": 0,
+    "quintuples_multi": 0
+   },
+   "appended": 0,
+   "status": "done",
+   "utc": "2026-09-26T00:21:30+00:00"
+  },
+  "79005b62566de852": {
+   "seconds": 101.9,
+   "n_points": 500000,
+   "certified": true,
+   "coverage_radius": 1308.5941411638576,
+   "rank": 5,
+   "edges": 460135,
+   "other_edges": 6,
+   "counts": {
+    "K3": 3,
+    "K4_minus_edge": 2,
+    "K4": 0,
+    "quintuple_multi": 0
+   },
+   "new_vs_corpus": {
+    "sextuples": 0,
+    "almost_septuples": 0,
+    "septuples": 0,
+    "quintuples_multi": 0
+   },
+   "appended": 0,
+   "status": "done",
+   "utc": "2026-09-26T00:23:12+00:00"
+  },
+  "70cbf09069e5b26b": {
+   "seconds": 100.5,
+   "n_points": 500000,
+   "certified": true,
+   "coverage_radius": 1255.131841321518,
+   "rank": 5,
+   "edges": 449430,
+   "other_edges": 7,
+   "counts": {
+    "K3": 2,
+    "K4_minus_edge": 1,
+    "K4": 0,
+    "quintuple_multi": 0
+   },
+   "new_vs_corpus": {
+    "sextuples": 0,
+    "almost_septuples": 0,
+    "septuples": 0,
+    "quintuples_multi": 0
+   },
+   "appended": 0,
+   "status": "done",
+   "utc": "2026-09-26T00:24:52+00:00"
+  },
+  "eaf606b57fd1fd1e": {
+   "seconds": 98.9,
+   "n_points": 500000,
+   "certified": true,
+   "coverage_radius": 668.9694203151307,
+   "rank": 6,
+   "edges": 436754,
+   "other_edges": 6,
+   "counts": {
+    "K3": 2,
+    "K4_minus_edge": 1,
+    "K4": 0,
+    "quintuple_multi": 0
+   },
+   "new_vs_corpus": {
+    "sextuples": 0,
+    "almost_septuples": 0,
+    "septuples": 0,
+    "quintuples_multi": 0
+   },
+   "appended": 0,
+   "status": "done",
+   "utc": "2026-09-26T00:26:31+00:00"
+  }
+ },
+ "sessions": [
+  {
+   "started_utc": "2026-09-26T00:19:07+00:00",
+   "pid": 7214,
+   "budget_seconds": 1500.0,
+   "hubs_done": 4,
+   "argv": [
+    "/home/user/Agentic_maths/src/p02/hub.py",
+    "run",
+    "--run-id",
+    "s2_deep2_r5",
+    "--hubs",
+    "results/P02/hub/s2/hubs_deep2_r5.jsonl",
+    "--points",
+    "500000",
+    "--height-cap",
+    "12000",
+    "--hub-seconds",
+    "900",
+    "--save-graph",
+    "--budget-seconds",
+    "1500"
+   ],
+   "ended_utc": "2026-09-26T00:26:31+00:00",
+   "seconds": 444.0
+  }
+ ],
+ "code_archive": {
+  "src/p02/hub.py": "code_archive/db98d412934a9865/src/p02/hub.py",
+  "src/p02/hubsieve.c": "code_archive/15cf7a41455a8bdc/src/p02/hubsieve.c",
+  "src/p02/mw.py": "code_archive/e081738a4b32ca9f/src/p02/mw.py",
+  "src/p02/corpus.py": "code_archive/dd81ba573c907483/src/p02/corpus.py",
+  "src/p02/known.py": "code_archive/e90538bbfea27a14/src/p02/known.py",
+  "verifiers/p02_verify.py": "code_archive/4d0c6c5efd1e3fc8/verifiers/p02_verify.py",
+  "verifiers/p02_verify.c": "code_archive/ce279b794fa602e6/verifiers/p02_verify.c"
+ }
+}

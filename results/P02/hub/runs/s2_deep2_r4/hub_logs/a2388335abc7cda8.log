@@ -1,0 +1,19 @@
+  ***   Warning: new maximum stack size = 2000003072 (1907.352 Mbytes).
+  ***   Warning: increasing stack size to 16000000.
+hub ['11825/2016', '51200/693', '9163/92160']: rank 4 [4,4] certified=True torsion [2, 2] translates 1 regulator 31.74 (MW 0.2s)
+  300000 points (visited 323863, radius 3310.4539859622387, complete True) in 127.4s
+  sieve: 44999850000 pairs -> 286138 survivors -> 286113 edges (13.62s sieve, 5.84s exact)
+  objects: 3 K3, 2 K4-e, 0 K4, 0 multi; 151.9s total
+hub             ['11825/2016', '51200/693', '9163/92160']  (id a2388335abc7cda8)
+rank            4 [4,4] certified=True torsion [2, 2] translates 1 regulator 31.7426 saturation < 1000
+points          300000 kept (323863 visited) region radius 3310.4539859622387 complete=True certified=True
+sieve           44999850000 pairs -> 286138 survivors -> 286113 edges (286108 R-edges, 5 other, 0 zero-square)
+checks          R-pairs 286108/286108 confirmed (R in <G, E_tors>); random sample 20000 pairs (0 true)
+objects         {'K3': 3, 'K4_minus_edge': 2, 'K4': 0, 'quintuple_multi': 0}
+  almost_septuple  Q=['11825/2016', '51200/693', '9163/92160', '497/990', '551/3080'] x=17577/1760 y=10989/280  [verifiers ok=True] known: derived from sextuples [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {17577/1760, 551/3080}] and [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {551/3080, 10989/280}]
+  almost_septuple  Q=['11825/2016', '51200/693', '9163/92160', '497/990', '10989/280'] x=551/3080 y=19035/9856  [verifiers ok=True] known: derived from sextuples [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {551/3080, 10989/280}] and [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {19035/9856, 10989/280}]
+  sextuple         ['11825/2016', '51200/693', '9163/92160', '17577/1760', '497/990', '551/3080']  [verifiers ok=True] known: Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {17577/1760, 551/3080}
+  sextuple         ['11825/2016', '51200/693', '9163/92160', '497/990', '551/3080', '10989/280']  [verifiers ok=True] known: Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {551/3080, 10989/280}
+  sextuple         ['11825/2016', '51200/693', '9163/92160', '497/990', '19035/9856', '10989/280']  [verifiers ok=True] known: Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {19035/9856, 10989/280}
+coverage        Every x != 0, x not in T, with T u {x} Diophantine (0 accepted as a square), whose point on E_{11825/2016,51200/693,9163/92160} has canonical height hhat <= 3310.453986, is among the 300000 hub points. Hence every sextuple T u {u,v,w}, almost-septuple (T u {u,v}; x, y) and septuple T u {u1,..,u4} whose non-hub elements all have hhat <= 3310.453986 on E_{11825/2016,51200/693,9163/92160} is listed (as a K3, a K4 minus an edge, a K4), under assumptions (A1)-(A4).
+timing          {'mw_seconds': 0.239, 'enumeration_seconds': 127.407, 'points_per_second': 2552.942, 'residue_seconds': 1.945, 'sieve_seconds': 13.619, 'confirm_seconds': 5.839, 'checks_seconds': 2.031, 'graph_seconds': 0.751, 'verify_seconds': 0.076, 'total_seconds': 151.911}

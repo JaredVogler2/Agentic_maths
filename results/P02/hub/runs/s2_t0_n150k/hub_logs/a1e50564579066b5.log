@@ -1,0 +1,15 @@
+  ***   Warning: new maximum stack size = 2000003072 (1907.352 Mbytes).
+  ***   Warning: increasing stack size to 16000000.
+hub ['-51200/693', '-17577/1760', '-551/3080']: rank 5 [5,5] certified=True torsion [2, 2] translates 1 regulator 98.37 (MW 0.6s)
+  150000 points (visited 162086, radius 799.7930587074209, complete True) in 18.8s
+  sieve: 11249925000 pairs -> 135827 survivors -> 135823 edges (3.80s sieve, 0.56s exact)
+  objects: 1 K3, 0 K4-e, 0 K4, 0 multi; 25.6s total
+hub             ['-51200/693', '-17577/1760', '-551/3080']  (id a1e50564579066b5)
+rank            5 [5,5] certified=True torsion [2, 2] translates 1 regulator 98.3671 saturation < 1000
+points          150000 kept (162086 visited) region radius 799.7930587074209 complete=True certified=True
+sieve           11249925000 pairs -> 135827 survivors -> 135823 edges (135820 R-edges, 3 other, 0 zero-square)
+checks          R-pairs 135820/135820 confirmed (R in <G, E_tors>); random sample 20000 pairs (0 true)
+objects         {'K3': 1, 'K4_minus_edge': 0, 'K4': 0, 'quintuple_multi': 0}
+  sextuple         ['-51200/693', '-17577/1760', '-551/3080', '-11825/2016', '-9163/92160', '-497/990']  [verifiers ok=True] known: Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {17577/1760, 551/3080}
+coverage        Every x != 0, x not in T, with T u {x} Diophantine (0 accepted as a square), whose point on E_{-51200/693,-17577/1760,-551/3080} has canonical height hhat <= 799.793059, is among the 150000 hub points. Hence every sextuple T u {u,v,w}, almost-septuple (T u {u,v}; x, y) and septuple T u {u1,..,u4} whose non-hub elements all have hhat <= 799.793059 on E_{-51200/693,-17577/1760,-551/3080} is listed (as a K3, a K4 minus an edge, a K4), under assumptions (A1)-(A4).
+timing          {'mw_seconds': 0.634, 'enumeration_seconds': 18.826, 'points_per_second': 8740.408, 'residue_seconds': 0.606, 'sieve_seconds': 3.795, 'confirm_seconds': 0.558, 'checks_seconds': 0.727, 'graph_seconds': 0.383, 'verify_seconds': 0.062, 'total_seconds': 25.595}

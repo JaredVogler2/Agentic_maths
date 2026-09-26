@@ -49,6 +49,13 @@ STEPS = {
                                                             "--hub-seconds", "900", "--save-graph"], 1200),
     "deep2_r5":   ("s2_deep2_r5",   "hubs_deep2_r5.jsonl", ["--points", "500000", "--height-cap", "12000",
                                                             "--hub-seconds", "900", "--save-graph"], 1500),
+    # phase 3b (2026-09-26): breadth with the budget left; corpus2 with the parameters of the first campaign's
+    # corpus run (N = 5e4, cap 3000), no graph sidecars
+    "corpus2":    ("s2_corpus2",    "hubs_corpus2.jsonl",  ["--points", "50000", "--height-cap", "3000",
+                                                            "--hub-seconds", "300"], 900),
+    # the two rank-2 order-4 triples that the order-4 workflow added to hubs_order4k.jsonl at 2026-09-26 00:48 UTC,
+    # with the parameters of o4k
+    "o4k2":       ("s2_o4k2",       "hubs_o4k2.jsonl",     ["--height", "50000", "--hub-seconds", "600", "--save-graph"], 900),
 }
 LANES = {
     "A": ["o4k", "t0_n200k", "t0_n150k", "miner_r4"],

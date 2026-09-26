@@ -6,3 +6,38 @@
 2026-09-25T19:04:11+00:00 [lane A] step t0_n200k: -m src.p02.hub run --run-id s2_t0_n200k --hubs results/P02/hub/s2/hubs_t0_n200k.jsonl --points 200000 --height-cap 12000 --hub-seconds 300 --save-graph --budget-seconds 1500
 2026-09-25T19:07:41+00:00 [lane B] step t0_n100k: exit 0, wall 848 s, cpu 826 s
 2026-09-25T19:07:41+00:00 [lane B] step t0_n125k: -m src.p02.hub run --run-id s2_t0_n125k --hubs results/P02/hub/s2/hubs_t0_n125k.jsonl --points 125000 --height-cap 12000 --hub-seconds 300 --save-graph --budget-seconds 1000
+2026-09-25T19:15:50+00:00 [lane A] step t0_n200k: exit 0, wall 699 s, cpu 692 s
+2026-09-25T19:15:50+00:00 [lane A] step t0_n150k: -m src.p02.hub run --run-id s2_t0_n150k --hubs results/P02/hub/s2/hubs_t0_n150k.jsonl --points 150000 --height-cap 12000 --hub-seconds 300 --save-graph --budget-seconds 2000
+2026-09-25T19:16:02+00:00 [lane B] step t0_n125k: exit 0, wall 501 s, cpu 499 s
+2026-09-25T19:16:02+00:00 [lane B] step t0_r3: -m src.p02.hub run --run-id s2_t0_r3 --hubs results/P02/hub/s2/hubs_t0_r3.jsonl --points 400000 --height-cap 7000 --hub-seconds 400 --save-graph --budget-seconds 700
+2026-09-25T19:20:20+00:00 [lane B] step t0_r3: exit 0, wall 258 s, cpu 258 s
+2026-09-25T19:20:20+00:00 [lane B] step miner_r3: -m src.p02.hub run --run-id s2_miner_r3 --hubs results/P02/hub/s2/hubs_miner_r3x.jsonl --points 300000 --height-cap 5000 --hub-seconds 300 --save-graph --budget-seconds 500
+2026-09-26T00:07:28+00:00 phase3 launcher start (pid 9667)
+2026-09-26T00:07:28+00:00 [lane E] step t0_n150k: -m src.p02.hub run --run-id s2_t0_n150k --resume --budget-seconds 2000
+2026-09-26T00:07:28+00:00 [lane F] step miner_r3: -m src.p02.hub run --run-id s2_miner_r3 --resume --budget-seconds 500
+2026-09-26T00:09:30+00:00 [lane F] step miner_r3: exit 0, wall 122 s, cpu 116 s
+2026-09-26T00:09:30+00:00 [lane F] step miner_r4: -m src.p02.hub run --run-id s2_miner_r4 --hubs results/P02/hub/s2/hubs_miner_r4.jsonl --points 100000 --height-cap 12000 --hub-seconds 300 --save-graph --budget-seconds 700
+2026-09-26T00:13:21+00:00 [lane F] step miner_r4: exit 0, wall 231 s, cpu 215 s
+2026-09-26T00:13:21+00:00 [lane F] step o4k1: -m src.p02.hub run --run-id s2_o4k1 --hubs results/P02/hub/s2/hubs_o4k1.jsonl --height 100000 --hub-seconds 600 --save-graph --budget-seconds 900
+2026-09-26T00:15:49+00:00 phase3b launcher start (pid 30497)
+2026-09-26T00:16:42+00:00 [lane F] step o4k1: exit 0, wall 201 s, cpu 201 s
+2026-09-26T00:16:42+00:00 [lane F] lane done
+2026-09-26T00:19:07+00:00 [lane E] step t0_n150k: exit 0, wall 699 s, cpu 673 s
+2026-09-26T00:19:07+00:00 [lane E] lane done
+2026-09-26T00:19:07+00:00 [lane E] step deep2_r5: -m src.p02.hub run --run-id s2_deep2_r5 --hubs results/P02/hub/s2/hubs_deep2_r5.jsonl --points 500000 --height-cap 12000 --hub-seconds 900 --save-graph --budget-seconds 1500
+2026-09-26T00:19:12+00:00 [lane F] step deep2_r4: -m src.p02.hub run --run-id s2_deep2_r4 --hubs results/P02/hub/s2/hubs_deep2_r4.jsonl --points 300000 --height-cap 12000 --hub-seconds 900 --save-graph --budget-seconds 1200
+2026-09-26T00:24:55+00:00 [lane F] step deep2_r4: exit 0, wall 343 s, cpu 333 s
+2026-09-26T00:24:55+00:00 [lane F] lane done
+2026-09-26T00:25:04+00:00 [lane H] step corpus2: -m src.p02.hub run --run-id s2_corpus2 --hubs results/P02/hub/s2/hubs_corpus2.jsonl --points 50000 --height-cap 3000 --hub-seconds 300 --budget-seconds 900
+2026-09-26T00:26:31+00:00 [lane E] step deep2_r5: exit 0, wall 444 s, cpu 434 s
+2026-09-26T00:26:31+00:00 [lane E] lane done
+2026-09-26T00:26:31+00:00 phase3 launcher done
+2026-09-26T00:26:34+00:00 [lane G] step p4r3: -m src.p02.hub run --run-id s2_p4r3 --hubs results/P02/hub/s2/hubs_p4r3.jsonl --points 200000 --height-cap 2500 --hub-seconds 300 --save-graph --budget-seconds 900
+2026-09-26T00:32:03+00:00 [lane G] step p4r3: exit 0, wall 328 s, cpu 332 s
+2026-09-26T00:32:03+00:00 [lane G] lane done
+2026-09-26T00:40:00+00:00 [lane H] step corpus2: exit 0, wall 896 s, cpu 911 s
+2026-09-26T00:40:00+00:00 [lane H] lane done
+2026-09-26T00:40:00+00:00 phase3b launcher done
+2026-09-26T00:51:38+00:00 [lane I] step o4k2: -m src.p02.hub run --run-id s2_o4k2 --hubs results/P02/hub/s2/hubs_o4k2.jsonl --height 50000 --hub-seconds 600 --save-graph --budget-seconds 900
+2026-09-26T00:52:50+00:00 [lane I] step o4k2: exit 0, wall 73 s, cpu 73 s
+2026-09-26T00:52:50+00:00 [lane I] lane done
