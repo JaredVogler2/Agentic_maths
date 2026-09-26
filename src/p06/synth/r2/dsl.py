@@ -46,6 +46,24 @@ def op_line(o):
 def apply(o, S, n, kreg=0):
     """Reference semantics.  S = tuple of 3 row tuples, kreg = conflict register.
     Returns (new state or None if out of window, new register)."""
+    if o["kind"] == 3:
+        r = o["i"]
+        L = len(S[r])
+        if kreg > 0:
+            start = kreg + o["ko"]
+        elif o["E"] == 1:
+            start = L
+        else:
+            return S, kreg
+        start = max(start, 1)
+        row = list(S[r])
+        for s_ in range(start, L + 1):
+            row[s_ - 1] += o["tau"]
+        if any(v < -8 or v > 23 for v in row):
+            return None, kreg
+        R = list(S)
+        R[r] = tuple(row)
+        return tuple(R), kreg
     i, j = o["i"], o["j"]
     d, h = j - i, 3 - i - j
     P = (None,) + tuple(S[i])
@@ -205,7 +223,14 @@ def alphabet(kinds=(1,), pairs=((0, 1), (1, 2), (0, 2)), maxdev=None):
     return ops
 
 
+def shift_op(row, eps, ko, E=0, cost=1):
+    return dict(kind=3, i=row, j=row, al=0, de=0, tau=eps, tau2=0, sP=0, sQ=0, E=E, bc=0, bo=0, bv=0,
+                atau=0, asP=0, asQ=0, cost=cost, id=-1, km=1, ko=ko)
+
+
 def describe(o):
+    if o["kind"] == 3:
+        return "S%d(%+d from k%+d%s)" % (o["i"], o["tau"], o["ko"], ", end:last" if o["E"] == 1 else "")
     kd = "F" if o["kind"] == 1 else "B"
     base = DEFAULT[(o["kind"], o["j"] - o["i"])]
     devs = [f"{nm}={o[nm]}" for nm in ("al", "de", "tau", "tau2", "sP", "sQ", "E") if o[nm] != base[nm]]
@@ -256,6 +281,23 @@ if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "check":
             o = dict(rnd.choice(ops))
             o.update(km=rnd.choice((0, 1, 1, 2)) if o["kind"] == 1 else rnd.choice((0, 1)), ko=rnd.randint(-1, 1))
             prog.append(o)
+        for n in (4, 5):
+            for direction in (0, 1):
+                a = stats(prog, n, direction)
+                b = c_eval(prog, n, direction, engine=engine)
+                for key in ("total", "valid", "distinct_valid", "collisions"):
+                    assert a[key] == b[key], (key, a, b, [describe(x) for x in prog])
+                nchk += 1
+    # shift ops mixed in
+    for _ in range(200):
+        prog = []
+        for _ in range(rnd.randint(2, 4)):
+            if rnd.random() < 0.4:
+                prog.append(shift_op(rnd.randint(0, 2), rnd.choice((-1, 1)), rnd.randint(-1, 2), rnd.randint(0, 1)))
+            else:
+                o = dict(rnd.choice(ops))
+                o.update(km=rnd.choice((0, 1, 2)) if o["kind"] == 1 else rnd.choice((0, 1)), ko=rnd.randint(-1, 1))
+                prog.append(o)
         for n in (4, 5):
             for direction in (0, 1):
                 a = stats(prog, n, direction)

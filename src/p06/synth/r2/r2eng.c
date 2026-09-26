@@ -26,6 +26,8 @@
  *     bc=1: R[h]_{k+bo} <= P_k + bv      bc=2: R[h]_{k+bo} <= Q_k + bv
  *     bc=3: R[h]_{k+bo} >= P_k + bv      bc=4: R[h]_{k+bo} >= Q_k + bv   (index clipped to row)
  *
+ *   kind 3 (SHIFT): R[i]_s += tau for s >= KREG + ko (if KREG = 0: E=1 shifts the last entry only,
+ *     E=0 does nothing); the register is unchanged.
  *   Conflict register (non-local state): every op stores its conflict k in KREG (0 = end rule);
  *     km=0 normal scan; km=1: k := KREG + ko (forced; end rule if KREG = 0);
  *     km=2 (F only): k := min(own first conflict, first Bettinelli bug of either adjacent pair).
@@ -101,6 +103,19 @@ static int valid(int fam, const St *X, int n) {  /* fam 0 Magog, 1 Gog */
 /* ---------------- ops ---------------- */
 /* returns 0 on success, -1 if values leave the representable window */
 static int apply(const Op *o, St *S, int n) {
+  if (o->kind == 3) {                    /* SHIFT: add tau to row i from KREG+ko on */
+    int L = n - o->i, start;
+    if (KREG_ > 0) start = KREG_ + o->ko;
+    else if (o->E == 1) start = L;       /* end rule: last entry only */
+    else return 0;
+    if (start < 1) start = 1;
+    for (int s = start; s <= L; s++) {
+      int v = S->v[o->i][s - 1] + o->tau;
+      if (v < -8 || v > 23) return -1;
+      S->v[o->i][s - 1] = (int8_t)v;
+    }
+    return 0;
+  }
   int i = o->i, j = o->j, d = j - i, h = 3 - i - j;
   int p = n - i, q = n - j;
   int8_t P[MAXN + 2], Q[MAXN + 2];  /* 1-based copies */
