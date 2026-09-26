@@ -2,3 +2,16 @@
   ***   Warning: increasing stack size to 16000000.
 hub ['-51987/280', '-2560/1701', '-3/70']: rank 4 [4,4] certified=True torsion [2, 2] translates 1 regulator 140.2 (MW 0.2s)
   50000 points (visited 53929, radius 1958.6391738221914, complete True) in 11.9s
+  sieve: 1249975000 pairs -> 46626 survivors -> 46621 edges (0.43s sieve, 0.44s exact)
+  objects: 2 K3, 1 K4-e, 0 K4, 0 multi; 13.8s total
+hub             ['-51987/280', '-2560/1701', '-3/70']  (id f50764bb3853e655)
+rank            4 [4,4] certified=True torsion [2, 2] translates 1 regulator 140.163 saturation < 1000
+points          50000 kept (53929 visited) region radius 1958.6391738221914 complete=True certified=True
+sieve           1249975000 pairs -> 46626 survivors -> 46621 edges (46618 R-edges, 3 other, 0 zero-square)
+checks          R-pairs 46618/46618 confirmed (R in <G, E_tors>); random sample 20000 pairs (1 true)
+objects         {'K3': 2, 'K4_minus_edge': 1, 'K4': 0, 'quintuple_multi': 0}
+  almost_septuple  Q=['-51987/280', '-2560/1701', '-3/70', '-134589/1024000', '-12103/4320'] x=-3025715/864 y=-105/8  [verifiers ok=True] in corpus
+  sextuple         ['-51987/280', '-2560/1701', '-3/70', '-134589/1024000', '-3025715/864', '-12103/4320']  [verifiers ok=True] in corpus
+  sextuple         ['-51987/280', '-2560/1701', '-3/70', '-134589/1024000', '-12103/4320', '-105/8']  [verifiers ok=True] in corpus
+coverage        Every x != 0, x not in T, with T u {x} Diophantine (0 accepted as a square), whose point on E_{-51987/280,-2560/1701,-3/70} has canonical height hhat <= 1958.639174, is among the 50000 hub points. Hence every sextuple T u {u,v,w}, almost-septuple (T u {u,v}; x, y) and septuple T u {u1,..,u4} whose non-hub elements all have hhat <= 1958.639174 on E_{-51987/280,-2560/1701,-3/70} is listed (as a K3, a K4 minus an edge, a K4), under assumptions (A1)-(A4).
+timing          {'mw_seconds': 0.199, 'enumeration_seconds': 11.943, 'points_per_second': 4544.218, 'residue_seconds': 0.252, 'sieve_seconds': 0.434, 'confirm_seconds': 0.439, 'checks_seconds': 0.349, 'graph_seconds': 0.069, 'verify_seconds': 0.069, 'total_seconds': 13.754}
