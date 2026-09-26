@@ -35,7 +35,10 @@ def main():
         skey = tuple(L.fmt(v) for v in key)
         if skey in have:
             continue
-        kind = "regular" if r.get("regular") else ("gamma" if "E2_torsion" in r.get("sources", []) else "sporadic")
+        # Gamma-family iff uR^2 = k ([H2], section 5.1); the earlier heuristic ("E2_torsion" among the sources)
+        # mislabels Gamma members whose curve has rank E'' > 0 (e.g. the third member, imported 2026-09-26)
+        ud = L.uline(labs[0])
+        kind = "regular" if r.get("regular") else ("gamma" if ud["uR"] * ud["uR"] == ud["k"] else "sporadic")
         t0 = time.time()
         rec = X.analyse(kind, labs[0], "build " + r.get("id", "?"), key, pari, coset_curves=False)
         rec["seconds"] = round(time.time() - t0, 1)

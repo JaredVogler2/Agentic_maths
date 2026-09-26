@@ -222,20 +222,27 @@ the missing triples are appended. The state is saved after every p in `mubox_sta
 python3 -m src.p02.order4 curve 3                                  # one m: curve, ranks, triples (JSON)
 python3 -m src.p02.order4 triple -64/255 119/120 225/136 --height 3000 --no-corpus
 nice -n 5 python3 -m src.p02.order4 curves --hmax 100 --budget-seconds 2100 --max-effort 1
+nice -n 5 python3 -m src.p02.order4 mubox --pmin 2 --pmax 290 --hbound 200000 --budget-seconds 900
+nice -n 5 python3 -m src.p02.order4 import results/P02/order4_theory/triples_certs.jsonl --kind theory
 nice -n 5 python3 -m src.p02.order4 search --follow --budget-seconds 3000 --height 5000 --points 10000 --height-cap 12000
 python3 -m src.p02.order4 verify          # both verifiers on every triple -> triples_verification.json
 python3 -m src.p02.order4 summary         # -> results/P02/order4/summary.json
 python3 -m src.p02.order4 hubs            # -> results/P02/order4/hubs_order4k.jsonl (rank >= 2)
+nice -n 5 python3 results/P02/order4_theory/screen_build.py   # G_T screening of new triples (Theorem 5.3)
+nice -n 5 python3 results/P02/order4_theory/gt_isogeny.py     # ... with isogeny-class bounds where unsettled
 python3 tests/p02/test_order4.py -v
 ```
 
-Both drivers resume after a restart. `curves` skips every m already recorded in `curves.jsonl`, and
-`search` skips every triple that has a `search/<id>.json`. `--follow` makes stage 2 wait for new triples
-until stage 1 records `finished` or the budget ends. Other options: `curves --d-height/--d-factor/--d-cap/
---s-height/--effort/--max-effort/--max-m`; `search --max-triples/--no-corpus`; `hubs --rank-min/--out`;
+All drivers resume after a restart. `curves` skips every m already recorded in `curves.jsonl`. `mubox`
+continues after the last p recorded for its (hbound, pmin) in `mubox_state.json`, so rerunning the same line
+with a larger `--pmax` extends the box. `import` and `search` skip what is already there: a triple in
+`triples.jsonl`, or a triple that has a `search/<id>.json`. `--follow` makes stage 2 wait for new triples
+until stage 1 records `finished` or the budget ends; it also picks up stage-1b imports. Other options:
+`curves --d-height/--d-factor/--d-cap/--s-height/--effort/--max-effort/--max-m`; `mubox --timeout`
+(seconds per (p, q)); `import --kind`; `search --max-triples/--no-corpus`; `hubs --rank-min/--out`; and
 `--root DIR` everywhere. Each stage logs the SHA-256 prefixes of the code it imported
-(`CODE_SHA256_AT_IMPORT`) and copies the code to `results/P02/order4/code_archive/<sha16>/`. Every
-search file records the hashes too.
+(`CODE_SHA256_AT_IMPORT`) and copies the code to `results/P02/order4/code_archive/<sha16>/`. Every search
+file records the hashes too.
 
 ## 6. Throughput (4 shared CPUs, load 3.5–5 from other jobs, `nice -n 5`)
 
@@ -244,10 +251,15 @@ search file records the hashes too.
   reached 2.2·10⁶ (about 1 s at that bound). Effort 2 was tried on the first 4203 m (first pass) and
   gave generators on only 27 more curves. The one triple on such a curve (m = −7/12) was also found by
   the genus-2 search, so the production run used effort 1.
+* **Stage 1b (μ-box):** 0.03 s per curve at p ≤ 50, rising to 0.1–0.2 s at p ≈ 250 (n-height ≤ 2·10⁵).
+  Importing a new curve (all of stage 1 on it) takes 0.1–2 s. The whole box p ≤ 290 took the CPU time given
+  in §7.2, a fraction of the m-box's, and it re-finds every m-box triple (§7.2). **Per new triple it is the
+  cheapest search here.**
 * **Stage 2:** rank 0 takes 0.03 s. Rank 1 takes 0.4 s on average (radius 5000, 10–24 cycles, values up
   to about 4·10³ digits). Rank 2 takes 7.4 s on average and 12.8 s at most (radius 12000, 170–1172
   cycles, values up to about 10⁴ digits). The time goes into exact `elladd` on large rationals; the
-  square tests (gmpy2) are negligible.
+  square tests (gmpy2) are negligible. Uncertified triples take 11–46 s, mostly in ellrank at effort 3.
+  C8 n = 5 exceeded the 300 s TripleMW limit.
 
 ## 7. Results (production run of 2026-09-25, 17:40–18:18 UTC)
 
@@ -362,3 +374,32 @@ triples_verification.json, hubs_order4k.jsonl, state.json, logs/, code_archive/}
   repository and redone with the adaptive bound. `triples.jsonl` keeps its first-pass lines, and each
   triple's first record is the one used. Each stage logs the code hash it imported.
 
+
+## 9. Review findings (adversarial review of 2026-09-25) and their disposition
+
+| id | finding | disposition |
+|---|---|---|
+| F1 | statistics in §7 and in the BUILD report misstated | **FIXED.** Recomputed from `curves.jsonl` and `triples.jsonl`: 9.2% of the m-height < 10 curves carry a triple (6 of 65 curves; they carry 7 triples, since t = −24/41 carries two), not 11% (7 of 65); 0.14% for m-height 50–80 (4 of 2803), not 0.2%; the log₁₀-height histogram has 7:7, 8:1, not 7:6, 8:2; the m-box is the 7735 m of height ≤ 79 plus 111 of height 80, not "7,846 values of height ≤ 79". §7 now gives the corrected figures. |
+| F2 | `rigorous_from_quotients` omitted x = −1/B from the D_T candidates (the image of O of the cubic model x = −1/B + 1/s) | **FIXED** in code (`quotient_torsion_x`, which lists every finite x of D_T(Q)_tors, including −1/B) with the regression test `test_quotient_torsion_x_complete`. That test checks every listed x on the defining equations with its own square test, and checks that the cycle through T_B is degenerate (d1 = d3) and gives no hit. The code path never ran, because no quotient had rank 0, so no result changes. |
+| F3 | item (3) of the brief has the indices swapped | **FIXED in the notes** (§1 (L2) here, `research/P02_ORDER4.md` §1.5): Q = T ∪ {d1, d3} with x, y = d0, d2 needs d1·d3 + 1 = □. The code always tested both diagonals and built the matching Q. The probe scripts (`order4probe/*.py`) contain no such statement; the wrong sentence exists only in the brief text, which is outside this module's paths. |
+| F4 | test runtime stated three different ways | **FIXED.** The suite has 23 tests (20 after the F2 regression test, then 3 stage-1b tests) and takes about 4 s (3.5–4.6 s measured). The file table above and the test docstring now say so. |
+
+## 10. Prior art
+
+A web search on 2026-09-25 found the following; it is being checked separately in
+`research/P02_ORDER4_PRIOR_ART_2026-09-25.md`, and `research/P02_ORDER4.md` §10 has the details.
+**Notation warning:** Dujella's papers write P = (0, 1) and S = (1/abc, rst/abc), so **Dujella's S is our R,
+and Dujella's P is our S**.
+
+* The order-4 criterion (L1) is Lemma 1(iii) of Dujella–Mikić, *Rank zero elliptic curves induced by
+  rational Diophantine triples* (Rad HAZU 2020, arXiv:2005.11666). They also note that the torsion is then
+  Z/2×Z/8, and they give the half of R.
+* Dujella (Glasnik 2007, arXiv:0705.1875) shows that every Z/2×Z/8 curve is induced by a triple.
+* Dujella–Peral (RACSAM 2019, arXiv:1712.02082) §5 has the regular order-4 family (C8, on
+  −4r⁴ + 4r² + 1 = □). They also have a positive-rank Z/2×Z/8 family induced by regular triples with R of
+  infinite order. Its curves include those of the first two Γ-members (checked,
+  `results/P02/order4_theory/prior_art_dp_check.py`).
+* DKMS (IMRN 2017), Remark 5, treats the order-3 analogue.
+
+The input found no statement of the 19/21 consequence of an order-4 R-orbit, of the non-regular order-4
+triples, or of a diagonal search.

@@ -1,0 +1,15 @@
+  ***   Warning: new maximum stack size = 2000003072 (1907.352 Mbytes).
+  ***   Warning: increasing stack size to 16000000.
+hub ['-289080/597037', '-1083/2464', '-584865127/2061063456']: rank 7 [7,7] certified=True torsion [2, 2] translates 1 regulator 1.564e+06 (MW 0.5s)
+  50000 points (visited 53932, radius 528.5517650230048, complete True) in 3.1s
+  sieve: 1249975000 pairs -> 37425 survivors -> 37425 edges (0.49s sieve, 0.09s exact)
+  objects: 1 K3, 0 K4-e, 0 K4, 0 multi; 4.7s total
+hub             ['-289080/597037', '-1083/2464', '-584865127/2061063456']  (id b3ce1584d4664a55)
+rank            7 [7,7] certified=True torsion [2, 2] translates 1 regulator 1.56389e+06 saturation < 1000
+points          50000 kept (53932 visited) region radius 528.5517650230048 complete=True certified=True
+sieve           1249975000 pairs -> 37425 survivors -> 37425 edges (37423 R-edges, 2 other, 0 zero-square)
+checks          R-pairs 37423/37423 confirmed (R in <G, E_tors>); random sample 20000 pairs (0 true)
+objects         {'K3': 1, 'K4_minus_edge': 0, 'K4': 0, 'quintuple_multi': 0}
+  sextuple         ['-289080/597037', '-1083/2464', '-584865127/2061063456', '1155/608', '7424/4389', '99868370/50986617']  [verifiers ok=True] in corpus
+coverage        Every x != 0, x not in T, with T u {x} Diophantine (0 accepted as a square), whose point on E_{-289080/597037,-1083/2464,-584865127/2061063456} has canonical height hhat <= 528.551765, is among the 50000 hub points. Hence every sextuple T u {u,v,w}, almost-septuple (T u {u,v}; x, y) and septuple T u {u1,..,u4} whose non-hub elements all have hhat <= 528.551765 on E_{-289080/597037,-1083/2464,-584865127/2061063456} is listed (as a K3, a K4 minus an edge, a K4), under assumptions (A1)-(A4).
+timing          {'mw_seconds': 0.465, 'enumeration_seconds': 3.056, 'points_per_second': 18200.412, 'residue_seconds': 0.193, 'sieve_seconds': 0.486, 'confirm_seconds': 0.088, 'checks_seconds': 0.244, 'graph_seconds': 0.058, 'verify_seconds': 0.063, 'total_seconds': 4.655}

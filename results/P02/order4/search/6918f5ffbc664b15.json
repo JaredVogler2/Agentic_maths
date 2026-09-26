@@ -1,0 +1,68 @@
+{
+ "type": "order4_search",
+ "key": "-443606486400/78353251967,-116417548327079/20562616147920,110805013463/632190765360",
+ "id": "6918f5ffbc664b15",
+ "triple": [
+  "-443606486400/78353251967",
+  "-116417548327079/20562616147920",
+  "110805013463/632190765360"
+ ],
+ "params": {
+  "height1": 5000.0,
+  "points": 10000,
+  "height_cap": 12000.0,
+  "saturation_bound": 1000,
+  "max_effort": 3,
+  "mw_timeout": 300.0,
+  "quotient_timeout": 60.0,
+  "sample_full": 64
+ },
+ "started_utc": "2026-09-26T00:30:55+00:00",
+ "checks": {
+  "diophantine": true,
+  "zero_square": false,
+  "labellings": 1,
+  "A": "-116417548327079/20562616147920",
+  "order_R": 4,
+  "twoR_is_minus_inv_A": true,
+  "ok": true
+ },
+ "labelling": {
+  "A": "-116417548327079/20562616147920",
+  "B": "-443606486400/78353251967",
+  "C": "110805013463/632190765360"
+ },
+ "status": "mw_timeout",
+ "error": "no result within 300.0 s",
+ "seconds": 300.001,
+ "triple_record": {
+  "m": "529/17220",
+  "t": "2390445960/2371947359",
+  "curve_key": "88439812052203920,88450087075223521,5802339776516587920",
+  "n": [
+   5802339776516587920,
+   88439812052203920,
+   88450087075223521
+  ],
+  "W": "1009233763156061520",
+  "sources": [
+   "import:theory",
+   "torsion_S"
+  ],
+  "S_height": 0.0,
+  "rank_bounds": [
+   1,
+   1
+  ],
+  "regular": true
+ },
+ "code_sha256": {
+  "src/p02/order4.py": "f98b711d9342fded",
+  "src/p02/mw.py": "e081738a4b32ca9f",
+  "src/p02/corpus.py": "dd81ba573c907483",
+  "src/p02/hub.py": "db98d412934a9865",
+  "src/p02/regular.py": "b8ecb55f73b4c66c",
+  "verifiers/p02_verify.py": "4d0c6c5efd1e3fc8",
+  "verifiers/p02_verify.c": "ce279b794fa602e6"
+ }
+}

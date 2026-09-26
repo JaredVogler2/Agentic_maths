@@ -1,0 +1,200 @@
+{
+ "type": "order4_search",
+ "key": "-102629866809600/105232629814081,-26228724385679/82153503191760,65762514329281/131461354199760",
+ "id": "68c4eb5c0508fd44",
+ "triple": [
+  "-102629866809600/105232629814081",
+  "-26228724385679/82153503191760",
+  "65762514329281/131461354199760"
+ ],
+ "params": {
+  "height1": 5000.0,
+  "points": 10000,
+  "height_cap": 12000.0,
+  "saturation_bound": 1000,
+  "max_effort": 3,
+  "mw_timeout": 300.0,
+  "quotient_timeout": 60.0,
+  "sample_full": 64
+ },
+ "started_utc": "2026-09-26T00:35:55+00:00",
+ "checks": {
+  "diophantine": true,
+  "zero_square": false,
+  "labellings": 1,
+  "A": "-26228724385679/82153503191760",
+  "order_R": 4,
+  "twoR_is_minus_inv_A": true,
+  "ok": true
+ },
+ "labelling": {
+  "A": "-26228724385679/82153503191760",
+  "B": "-102629866809600/105232629814081",
+  "C": "65762514329281/131461354199760"
+ },
+ "mw": {
+  "rank_lower": 1,
+  "rank_upper": 1,
+  "rank_certified": true,
+  "rank_effort": 0,
+  "points_added_to_ellrank": [],
+  "generators": [
+   [
+    "3545398465948293455530503155002223588775371815430326387823531882608832498366263756800",
+    "6198941782632817735644014707023247735495878523183352970146645473678438277571671922890298231020362745313152799238374990065664000"
+   ]
+  ],
+  "generator_heights": [
+   12.145599389036509
+  ],
+  "regulator": 12.145599389036509,
+  "torsion_structure": [
+   8,
+   2
+  ],
+  "saturation_bound": 1000,
+  "phi_rank": 3,
+  "P_coords": [
+   -1
+  ],
+  "coset_torsion_indices": [
+   2,
+   6,
+   10,
+   14
+  ],
+  "lambda_min": 12.145599389036509,
+  "isogeny_status": null
+ },
+ "mw_seconds": 0.31,
+ "enumeration": {
+  "B": 5000.0,
+  "attempts": [
+   {
+    "B": 5000.0,
+    "visited": 40,
+    "stopped_by_cap": false,
+    "seconds": 0.033
+   }
+  ],
+  "complete": true,
+  "seconds": 0.033,
+  "cycles_visited": 10
+ },
+ "coverage_radius": 4999.999995,
+ "coverage_statement": "every 4-cycle of coset points with canonical height <= 4999.999995 is tested (both diagonals); assumptions (A1)-(A3) of mw.py, saturation at primes < 1000",
+ "stats": {
+  "cycles": 10,
+  "tested": 9,
+  "degenerate": {
+   "zero": 1
+  },
+  "zero_square_cycles": 0,
+  "diagonals_tested": 18,
+  "diag_square": {
+   "02": 0,
+   "13": 0
+  },
+  "sample_full_checked": 9,
+  "sample_closed_form": 9,
+  "translate_set_checks": 10,
+  "depth_hist": {
+   "0": 9,
+   "3": 1,
+   "2": 2,
+   "1": 6
+  },
+  "max_height": 4384.56137944218,
+  "max_digits": 3826
+ },
+ "hits": [],
+ "near_misses": [],
+ "s_cycle": {
+  "values": [
+   "74811120845461/73367930560740",
+   "-26228724385679/82153503191760",
+   "-93581260293420/47139206175061"
+  ],
+  "diagonal_square": false,
+  "sextuple": false,
+  "v": [
+   1
+  ],
+  "height": 12.145599389036509
+ },
+ "quotients": {
+  "C": {
+   "status": "ok",
+   "cubic": [
+    "166051207409784256560/2185162088618233434529",
+    "-5373306120878696035451315518/28355994025622165550609932161",
+    "-498153622229352769680/2185162088618233434529",
+    "6749198086678520507331897600/28355994025622165550609932161"
+   ],
+   "lower": 2,
+   "upper": 2,
+   "points_found": 2,
+   "torsion_structure": [
+    2,
+    2
+   ],
+   "S_image_order": 0,
+   "seconds": 0.045
+  },
+  "D": {
+   "status": "ok",
+   "cubic": [
+    "94869038111219118774589697222477838337766742711850236001/382575137627070227845946516700686026932110360290669056000",
+    "16550783265973910232727996361288343609385024654049/16124376942883245582797939508944167460759332836080",
+    "244135074601378612536332771889886320/367964647276834824083534801169822049",
+    "554470266555764319636125663963257483776000/4774933353534400269715814452673523329451841"
+   ],
+   "lower": 1,
+   "upper": 1,
+   "points_found": 1,
+   "torsion_structure": [
+    2,
+    2
+   ],
+   "S_image_order": 0,
+   "A_point_order": 0,
+   "seconds": 0.192
+  },
+  "k": "4042462/12976609"
+ },
+ "rigorous": null,
+ "quotient_seconds": 0.237,
+ "status": "done",
+ "seconds": 0.581,
+ "finished_utc": "2026-09-26T00:35:56+00:00",
+ "triple_record": {
+  "m": "1687/780",
+  "t": "7498920/2021231",
+  "curve_key": "82153503191760,105232629814081,131461354199760",
+  "n": [
+   131461354199760,
+   82153503191760,
+   105232629814081
+  ],
+  "W": "1066073888899721541840/9286489",
+  "sources": [
+   "import:theory",
+   "lattice_S"
+  ],
+  "S_height": 12.145599389036509,
+  "rank_bounds": [
+   1,
+   1
+  ],
+  "regular": false
+ },
+ "code_sha256": {
+  "src/p02/order4.py": "f98b711d9342fded",
+  "src/p02/mw.py": "e081738a4b32ca9f",
+  "src/p02/corpus.py": "dd81ba573c907483",
+  "src/p02/hub.py": "db98d412934a9865",
+  "src/p02/regular.py": "b8ecb55f73b4c66c",
+  "verifiers/p02_verify.py": "4d0c6c5efd1e3fc8",
+  "verifiers/p02_verify.c": "ce279b794fa602e6"
+ }
+}

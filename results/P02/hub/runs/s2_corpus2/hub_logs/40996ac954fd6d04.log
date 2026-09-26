@@ -1,0 +1,15 @@
+  ***   Warning: new maximum stack size = 2000003072 (1907.352 Mbytes).
+  ***   Warning: increasing stack size to 16000000.
+hub ['-1411800852/854451361', '-1452/1711', '283452/470525']: rank 7 [7,7] certified=True torsion [2, 2] translates 1 regulator 1.106e+06 (MW 0.4s)
+  50000 points (visited 54129, radius 502.4929800697546, complete True) in 2.8s
+  sieve: 1249975000 pairs -> 36542 survivors -> 36542 edges (0.42s sieve, 0.09s exact)
+  objects: 1 K3, 0 K4-e, 0 K4, 0 multi; 4.2s total
+hub             ['-1411800852/854451361', '-1452/1711', '283452/470525']  (id 40996ac954fd6d04)
+rank            7 [7,7] certified=True torsion [2, 2] translates 1 regulator 1.10576e+06 saturation < 1000
+points          50000 kept (54129 visited) region radius 502.4929800697546 complete=True certified=True
+sieve           1249975000 pairs -> 36542 survivors -> 36542 edges (36540 R-edges, 2 other, 0 zero-square)
+checks          R-pairs 36540/36540 confirmed (R in <G, E_tors>); random sample 20000 pairs (1 true)
+objects         {'K3': 1, 'K4_minus_edge': 0, 'K4': 0, 'quintuple_multi': 0}
+  sextuple         ['-1411800852/854451361', '-1452/1711', '283452/470525', '5887/10384', '-6903/5104', '7361739632/27229559599']  [verifiers ok=True] in corpus
+coverage        Every x != 0, x not in T, with T u {x} Diophantine (0 accepted as a square), whose point on E_{-1411800852/854451361,-1452/1711,283452/470525} has canonical height hhat <= 502.492980, is among the 50000 hub points. Hence every sextuple T u {u,v,w}, almost-septuple (T u {u,v}; x, y) and septuple T u {u1,..,u4} whose non-hub elements all have hhat <= 502.492980 on E_{-1411800852/854451361,-1452/1711,283452/470525} is listed (as a K3, a K4 minus an edge, a K4), under assumptions (A1)-(A4).
+timing          {'mw_seconds': 0.391, 'enumeration_seconds': 2.751, 'points_per_second': 20319.623, 'residue_seconds': 0.169, 'sieve_seconds': 0.425, 'confirm_seconds': 0.085, 'checks_seconds': 0.278, 'graph_seconds': 0.065, 'verify_seconds': 0.063, 'total_seconds': 4.23}

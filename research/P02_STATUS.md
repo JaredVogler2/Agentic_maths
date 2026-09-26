@@ -27,6 +27,21 @@ prior-art check is **required** before any public claim.
 3. **Checks:** adversarial falsification of candidates, independent verification, and preservation of all
    certificates and negative results under `results/P02/`.
 
+## Prior-art check of 2026-09-25/26 (`research/P02_ORDER4_PRIOR_ART_2026-09-25.md`)
+* **Openness:** `OPEN_CONFIRMED_AS_OF_2026-09-25`. Dujella's open-problems list is now dated 2026-09-18. Its
+  Problem 3.2 ("Is there any rational Diophantine septuple?") is still untagged. It adds Problem 3.3 on whether
+  there are infinitely many almost-septuples.
+* **Order-4 R (Z/2×Z/8):** `PRIOR_ART_FOUND`.
+  * The criterion is Dujella–Mikić 2020, Lemma 1(iii).
+  * The regular family on −4r⁴+4r²+1 = □ is Dujella–Peral 2019 §5 and Dujella–Mikić 2020 §4.
+  * The first positive member appears in Dujella–Mikić 2014, Remark 4.
+* **19/21 R-orbit consequence:** `NO_PRIOR_STATEMENT_FOUND_2026-09-25`. Every ingredient is published, so it is a
+  short corollary. 19/21 seven-sets as such are elementary: any sextuple plus a regular fifth element gives one. What
+  singles out the order-4 case is that the two missing pairs are disjoint and the 7-set contains no sextuple.
+* **Publicly known almost-septuples:** 34 distinct up to sign. Dujella's `ratio.html` lists 18 and Rathbun's
+  Zenodo table 33. `known.py` has only 5 of them. None contains an order-4 triple.
+* **Searches of the diagonal conditions:** none found.
+
 ## Other sessions' P02 artifacts
 Before this claim, the P05 session (`session_01Kr4LLAbKdHy2BowK1rH2VR`) ran its own short P01/P02 triage, around
 00:00–00:20 UTC on 2026-09-24. A usage limit interrupted it. Its stop hook committed the triage agent's

@@ -9,8 +9,9 @@ For each unsettled triple:
   1. Jac(G_T) is rebuilt exactly as in xt_ranks.analyse (quartic Z^2 = (w^2 - uR)(uR w^2 - uR^2 + k), Connell's
      map at the first natural point with Z != 0), and its conductor is compared with the recorded one;
   2. ellrank (seeded, effort 1, then 2 if still open) on every curve of the isogeny class (ellisomat).  Rank is an
-     isogeny invariant and each curve's 2-Selmer bound is an unconditional upper bound, so
-        upper  = min over the class of ellrank's upper bound,
+     isogeny invariant, and ellrank's upper bound C - T - s (2-Selmer rank C, 2-torsion rank T, s = rank of
+     Sha[2]/2Sha[4] from the Cassels pairing, as documented by PARI) is unconditional on each curve, so
+        upper  = min over the class of ellrank's upper bound (C, T, s recorded; C also from ell2cover),
         points = max over the class of the number of independent points ellrank returns (unconditional
                  lower bound; PARI's own lower bound may use a parity deduction and is recorded separately);
   3. upper = 0: rank Jac(G_T)(Q) = 0, and with the recorded torsion of order 8 and 8 torsion images the
@@ -114,10 +115,17 @@ def examine(lab, ud, upm, w0):
 
 
 def rank_on(pari, E, effort, secs=300):
+    """ellrank bounds.  PARI documents upper = C - T - s with C the 2-Selmer rank, T the rank of E[2](Q) and s the
+    rank of Sha[2]/2Sha[4] from the 2-part of the Cassels pairing, so the upper bound is unconditional; C is also
+    read off ell2cover (a basis of the everywhere locally soluble 2-covers) as a cross-check: C - T - s = upper."""
     pari.setrand(1)
     try:
         r = timed(lambda: pari.ellrank(E, effort), secs)
-        return {"lower": int(r[0]), "upper": int(r[1]), "found": len(r[3])}, list(r[3])
+        out = {"lower": int(r[0]), "upper": int(r[1]), "s_sha": int(r[2]), "found": len(r[3])}
+        C = len(pari.ell2cover(E))
+        T = sum(1 for v in pari.elltors(E)[1] if int(v) % 2 == 0)
+        out.update({"selmer2_rank_C": C, "torsion2_rank_T": T, "C_minus_T_minus_s": C - T - out["s_sha"]})
+        return out, list(r[3])
     except TO:
         return {"status": "timeout"}, []
     except Exception as ex:  # noqa: BLE001
@@ -201,8 +209,78 @@ def analyse(rec, pari):
     return out
 
 
+def selmer_of_settled(pari):
+    """(C, T, s) of ellrank on Jac(G_T) itself for every record settled at rank 0 by xt_ranks.analyse (the
+    Theorem 5.3 exclusions of section 5.3), written to gt_selmer_rank0.jsonl: C - T = 0 means a pure 2-Selmer bound,
+    s > 0 means the bound also uses the Cassels pairing."""
+    out_path = os.path.join(HERE, "gt_selmer_rank0.jsonl")
+    rows = []
+    for f in INPUTS:
+        path = os.path.join(HERE, f)
+        if not os.path.exists(path):
+            continue
+        for line in open(path):
+            rec = json.loads(line)
+            g = rec.get("G_T") or {}
+            if g.get("genus") != 1 or g.get("jac_rank") != [0, 0, 0]:
+                continue
+            lab = tuple(Fr(v) for v in rec["labelled"])
+            J = jacobian(lab, pari)[0]
+            if str(pari.ellglobalred(J)[0]) != g.get("jac_conductor"):
+                raise AssertionError("rebuilt Jac(G_T) differs from the recorded one: %s" % rec["key"])
+            info, _ = rank_on(pari, J, 1)
+            rows.append({"key": rec["key"], "src": rec["src"], "labelled": rec["labelled"], "J": info,
+                         "complete": g.get("complete"), "torsion_images": g.get("torsion_images")})
+            print(rec["src"], info, flush=True)
+    with open(out_path, "w") as fh:
+        for r in rows:
+            fh.write(json.dumps(r) + "\n")
+
+
+def analytic_check(pari, max_conductor=10 ** 13, secs=600):
+    """Independent cross-check of the rank-0 exclusions: ellanalyticrank on the minimal model of Jac(G_T) when the
+    conductor is at most max_conductor.  L(J, 1) != 0 implies rank 0 (Gross-Zagier-Kolyvagin), but PARI's value is a
+    floating-point evaluation, not a certified one; recorded as a consistency check only (gt_analytic.jsonl)."""
+    rows = []
+    for f in ("gt_selmer_rank0.jsonl", "gt_isogeny.jsonl"):
+        path = os.path.join(HERE, f)
+        if not os.path.exists(path):
+            continue
+        for line in open(path):
+            rec = json.loads(line)
+            if f == "gt_isogeny.jsonl" and not rec.get("theorem_5_3"):
+                continue
+            lab = tuple(Fr(v) for v in rec["labelled"])
+            Jm = pari.ellminimalmodel(jacobian(lab, pari)[0])
+            N = int(pari.ellglobalred(Jm)[0])
+            row = {"key": rec["key"], "src": rec["src"], "conductor": str(N)}
+            if N > max_conductor:
+                row["status"] = "skipped (conductor > %d)" % max_conductor
+            else:
+                t0 = time.time()
+                try:
+                    ar = timed(lambda: pari.ellanalyticrank(Jm), secs)
+                    row.update({"status": "ok", "analytic_rank": int(ar[0]), "L_value": str(ar[1])[:20],
+                                "seconds": round(time.time() - t0, 1)})
+                except TO:
+                    row["status"] = "timeout"
+                except Exception as ex:  # noqa: BLE001
+                    row["status"] = "error: %s" % str(ex)[:60]
+            rows.append(row)
+            print(row, flush=True)
+    with open(os.path.join(HERE, "gt_analytic.jsonl"), "w") as fh:
+        for r in rows:
+            fh.write(json.dumps(r) + "\n")
+
+
 def main():
     pari = L.pari()
+    if "--selmer-settled" in sys.argv:
+        selmer_of_settled(pari)
+        return
+    if "--analytic" in sys.argv:
+        analytic_check(pari)
+        return
     done = set()
     if os.path.exists(OUT):
         done = {tuple(json.loads(line)["key"]) for line in open(OUT)}

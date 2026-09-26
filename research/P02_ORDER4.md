@@ -1,8 +1,13 @@
 # P02: order-4 R-cycles — theory of the 19/21 sets on Z/2×Z/8 triples
 
 Written 2026-09-25 (about 18:10 UTC) on branch `claude/optimistic-babbage-asvdof` by the THEORY agent of the workflow
-`p02-order4-cycles`. Scripts and outputs: `results/P02/order4_theory/` (§8). Conventions and notation follow
-`research/P02_FROZEN_STATEMENT.md` and `research/P02_STRUCTURE.md` (R3/R4/R5, d±, e±, hub curve E_T, S, R).
+`p02-order4-cycles`. **Finalised 2026-09-26** by the fix stage, which added the final results of the whole order-4
+workflow (§9, with the resume commands), the prior art (§10) and the dispositions of the review findings (§11).
+It also inserted attributions where a statement below is already in the literature. Scripts and outputs:
+`results/P02/order4_theory/` (§8); the search code is `src/p02/order4.py` (`src/p02/ORDER4_README.md`). Conventions
+and notation follow `research/P02_FROZEN_STATEMENT.md` and `research/P02_STRUCTURE.md` (R3/R4/R5, d±, e±, hub
+curve E_T, S, R). **Notation warning for the literature:** Dujella's papers write P = (0, 1) and S = (1/abc, rst/abc),
+so Dujella's S is our R and Dujella's P is our S.
 Labels: `PROOF_DRAFT` (derivation plus a symbolic or exact computer check, not refereed), `VERIFIED_FINITE_RESULT`
 (an exact finite computation), `EXPERIMENTAL_SIGNAL` (heuristic or incomplete search), `CONJECTURE`. Nothing here is
 `SOLVED`. Rank statements use PARI 2.15.4 `ellrank` upper bounds (2-descent), trusted as in `src/p02/mw.py` (A1).
@@ -13,10 +18,12 @@ rejected by both with exactly the two diagonal pairs failing (§1.7).
 
 ## 0. Summary
 
-1. **Items (1)–(4) of the probe are proved** (`PROOF_DRAFT`; 59 sympy identities in all, every one true). Two corrections:
+1. **Items (1)–(4) of the probe are proved** (`PROOF_DRAFT`; 59 sympy identities in all, every one true). The
+   order-4 criterion and the torsion Z/2×Z/8 are **not new**: they are Lemma 1(iii) of Dujella–Mikić (2020) (§10).
+   Two corrections:
    * the criterion has a symmetric form: R has order 4 with 2R = T_A iff **1/(1+AB) + 1/(1+AC) = 1/(1+BC)**,
      i.e. iff √(1+AB), √(1+AC), √(1+BC) are proportional to 1/X₂, 1/X₁, 1/H for a Pythagorean triple
-     X₁² + X₂² = H²;
+     X₁² + X₂² = H² (this form was not in the prior-art input);
    * item (3) mislabels the almost-septuple: Q = T ∪ {d₁, d₃} with x = d₀, y = d₂ needs **d₁d₃ + 1** = □ (Q must be a
      quintuple); with d₀d₂ + 1 = □ the almost-septuple is T ∪ {d₀, d₂} + [d₁, d₃]. The 7-set is 20/21 iff exactly one
      diagonal is a square and 21/21 iff both are.
@@ -28,7 +35,9 @@ rejected by both with exactly the two diagonal pairs failing (§1.7).
    (the curve C8) and nothing else. J(D) ~ E_T × E″ with E″ : y² = (U − 1)(U − c²)(U − s²), torsion Z/2×Z/4, not
    isogenous to E_T for the six values of μ tested.
 3. **Infinitely many non-regular order-4 triples, all of positive rank** (`PROOF_DRAFT`, §2.6; not in the repository
-   before, prior-art status UNKNOWN). If X₁² + X₂² = H²
+   before). The Γ **curves** are prior art: the first two are curves of Dujella–Peral's §5 positive-rank Z/2×Z/8 family,
+   checked here. That family uses regular triples with R of infinite order; the order-4 triples on these curves were not
+   in the prior-art input (§10). If X₁² + X₂² = H²
    and X₁² − X₁X₂ + X₂² = n², then
    **T(X₁, X₂) = { H(X₁−X₂)/(X₁X₂), X₁²/(HX₂), −X₂²/(HX₁) }** is a Diophantine triple with R of order 4
    (1+ab = n²/X₂², 1+ac = n²/X₁², 1+bc = n²/H²). These (X₁ : X₂) form an elliptic curve Γ of conductor 192 and rank 1,
@@ -54,8 +63,12 @@ rejected by both with exactly the two diagonal pairs failing (§1.7).
    C8 members n = 2 (rank 0) and n = 4 (rank 1, no generator known) and the probe triples {−1189/280, −567/290, −3200/1827}
    and {−12800/38181, −979/3120, 16731/7120}. G_T degenerates to genus 0 exactly on the Γ-family. The septuple curve
    W_T = X_T ×_{E_T} τ_R*X_T has genus 9 (genus 5 on the Γ-family).
-8. **Literature** (§6): whether the 19/21 4-cycle family, the Γ-family or the criterion is published is **UNKNOWN**;
-   a web check is required.
+8. **Literature** (§10, superseding §6). The criterion, the torsion, the half of R, "regular ⟺ R = ±2S", the regular
+   order-4 family C8 and the Γ curves are in Dujella's papers. The prior-art input found nothing on the rest: the
+   19/21 R-orbit sets, the harmonic/Pythagorean form, the order-4 triples on the Γ curves and the sporadic ones,
+   X_T, G_T, Theorem 5.3, and the diagonal search. That search is being verified separately.
+9. **Final results** (§9): 33 order-4 triples searched, 0 square diagonals, no almost-septuple or septuple, and
+   Theorem 5.3 exclusions for the triples listed there.
 
 ## 1. The mechanism: proofs of items (1)–(4)
 
@@ -74,7 +87,8 @@ and all points of E_T.
 ### 1.2 R ∈ 2E_T(Q) explicitly (`PROOF_DRAFT` [A2a–c])
 
 R′ = ((1 + st + rt + rs)/abc, (r+s)(s+t)(r+t)/abc) lies on E_T and 2R′ = R. (In the monic model X(R′) = X(R) +
-α₁α₂ + α₁α₃ + α₂α₃ with α = (t, s, r), the halving formula.)
+α₁α₂ + α₁α₃ + α₂α₃ with α = (t, s, r), the halving formula.) *Prior art:* this half is stated in Dujella–Mikić
+(2020), §2 ("S = 2R" in their notation, §10).
 
 ### 1.3 R-edges (`PROOF_DRAFT` [A3a, A3b, A4a, A4b])
 
@@ -99,6 +113,10 @@ so R has order 4 iff 2R ∈ E[2] iff 2R = T_A for some labelling (A, B, C) iff
 At most one labelling holds (2R is one point). Then R = 2R′ with R′ of order 8 (§1.2), E_T(Q)_tors ⊇ Z/2×Z/8, hence
 = Z/2×Z/8 by Mazur (MEMORY), and 2E(Q)_tors = ⟨2G₈⟩ = {O, ±R, T_A}, so R = ±2G₈ for any G₈ of order 8 in the cyclic
 factor. All four halves of ±R are rational [B4].
+
+*Prior art (§10).* The first form of the criterion and the torsion statement are Lemma 1(iii) and §3 of
+Dujella–Mikić (2020). They write "(ab+1)² = ab(c−a)(c−b)" for 2S′ = C′, where their S′ = (1, rst) is our R on the
+monic model. The harmonic form and the Pythagorean parametrisation of §2.1 were not in the prior-art input.
 
 ### 1.5 The 4-cycle lemma with all degeneracies (`PROOF_DRAFT`)
 
@@ -169,6 +187,11 @@ other than (±1, 0), hence equals ((1−μ²)/(1+μ²), 2μ/(1+μ²)) for μ = (
 above return (A, B, C): e.g. 1 − w² = BC/(1+BC), so y/(w(1−w²)) = ABC·w²·(1+BC)/BC = A, and likewise for B, C
 (checked on all 25 triples by `o4lib.mu_data`).
 
+*Prior art (§10).* Dujella (Glasnik 2007) proved that every curve with torsion Z/2×Z/8 is induced by a triple, of the form
+{2T/(T²−1), (1−T²)/(2T), (6T²−T⁴−1)/(2T(T²−1))}. Those triples have ab = −1, a zero square. The completeness statement
+here answers a different question: which triples without zero squares have R of order 4 on a given curve (the
+points of D_μ).
+
 **Pythagorean form.** With μ = q/p, X₁ = p² − q², X₂ = 2pq, H = p² + q² (or any rational multiple) and n = H/w:
 
   **1 + BC = (n/H)², 1 + AC = (n/X₁)², 1 + AB = (n/X₂)²,  (n² − X₁²)(n² − X₂²)(n² − H²) = Y²,**
@@ -196,7 +219,9 @@ S is not 2-torsion (y ≠ 0) and S ≠ ±R (w ≠ 0). Let S be torsion, so S ∈
   μ ↦ ±μ^{±1}, is on z² = μ³ + μ² + μ + 1, which is STRUCTURE's C8 (Y² = X³+X²+X+1, conductor 128, rank 1) [B8].
 Conversely a regular triple has R = ±2S (STRUCTURE §1.2), so S is torsion when R is. Hence **S torsion ⟺ T regular ⟺
 μ ∈ C8**, and a non-regular order-4 triple has S of infinite order, so **rank E_T(Q) ≥ 1**. The probe's "torsion S
-gave only {−36/35, 49/60, −85/84}" is the first member of the infinite C8 family (μ = 1/7).
+gave only {−36/35, 49/60, −85/84}" is the first member of the infinite C8 family (μ = 1/7). *Prior art (§10):* "T regular
+⟺ R = ∓2S" is recalled in Dujella–Mikić §2 (their S = ∓2P). The C8 family itself is at the end of Dujella–Peral §5:
+regular triples with R of order 4 lie on −4r⁴ + 4r² + 1 = □, which is birational to Y² = X³ + X² + X + 1 (rank 1).
 
 ### 2.4 D_μ and its Jacobian (`PROOF_DRAFT` + `VERIFIED_FINITE_RESULT`)
 
@@ -248,6 +273,15 @@ of E_Γ with |k| ≤ 3 (t ∈ E_Γ[2]), up to sign:
 This supersedes STRUCTURE §1.3's remark (written before the probe) that only regular order-4 triples were known here,
 and gives an infinite supply of order-4 hubs of positive rank with an explicit point S. (Their E_T generators may still
 be large.)
+
+*Prior art for the curves (§10, checked by `prior_art_dp_check.py`).* Dujella–Peral §5 build a family of triples with
+parameter w. Their curves have torsion Z/2×Z/8 when 2w⁴ + 4w³ + 2w² + 1 = □ (Y² = X³ − X² − 9X + 9, rank 1; "equivalent
+to Lecacheux's C13"), and they have positive rank because the point [0, abc] (our S) has infinite order. Their example
+triple (w = 26/89) is **regular with R of infinite order**, and **its curve is the curve of the second Γ-member**: same
+minimal model, conductor 8646458602953990. In the box |num(w)| ≤ 240, den(w) < 120 the family gives exactly two
+curves, those of the first two Γ-members (w = 3, −4, −5/7, −2/7 and w = 26/89, −68/47, 21/47, −115/89). So the Γ
+curves are very probably exactly their family. What the theorem above adds is that these curves also carry
+non-regular triples with R of order 4, the triples T(X₁, X₂); the prior-art input had no such statement.
 
 ### 2.7 The surface of all order-4 triples
 
@@ -481,7 +515,9 @@ Undetermined: #15, #16 (C8 n=3, rank [1,1] without a point), #22 (C8 n=5).
   genus ≤ 1 curve of 𝒟 (C8 or Γ) whose fibres are W_T (genus 9, resp. 5), or infinitely many sporadic points. Nothing
   like it is known; the question is open on both C8 and Γ.
 
-## 6. Literature (item 6)
+## 6. Literature (item 6): superseded by §10
+
+*This section is kept as written on 2026-09-25, before the web search. §10 replaces it.*
 
 What we are fairly sure of (MEMORY, as in `research/P02_FROZEN_STATEMENT.md` §3 and STRUCTURE §1.2): the description of
 regular quadruples and quintuples by the point R is standard in Dujella's work; DKMS (IMRN 2017) build infinitely many
@@ -527,3 +563,41 @@ python3 verifiers/p02_verify.py --stream --size 7 --strict results/P02/order4_th
 `o4lib.py` holds the exact helpers (group law on E_abc, the μ-parametrisation, the Γ-family, u-line data, the PARI
 models of E_T, F_Y, F_Z, E′, F1, F2, G_T, and Connell's quartic-to-Weierstrass map). The verifier outputs are in
 `triples_verify_{py,c}.out`, `triples_build_verify_{py,c}.out` and `cycles_verify_{py,c}.out`.
+
+## 10. Prior art
+
+*Input:* a web search on 2026-09-25, being verified separately in `research/P02_ORDER4_PRIOR_ART_2026-09-25.md`.
+The statements marked "checked in the text" were read in the arXiv versions downloaded for that search. Nothing
+here claims novelty. "Not found" means only that the input did not contain the statement.
+
+**Notation.** Dujella's papers write E: y² = (ax+1)(bx+1)(cx+1), **P = (0, 1)** and **S = (1/abc, rst/abc)**. On the
+monic model E′: y² = (x+ab)(x+ac)(x+bc) they write P′ = (0, abc) and S′ = (1, rst). So **Dujella's S is our R**,
+**Dujella's P is our S**, and Dujella–Mikić's R with 2R = S is our R′ of §1.2.
+
+| statement here | prior art | status |
+|---|---|---|
+| order-4 criterion (1+BC)² = BC(A−B)(A−C) (§1.4) | A. Dujella, M. Mikić, *Rank zero elliptic curves induced by rational Diophantine triples*, Rad HAZU (2020), arXiv:2005.11666, **Lemma 1(iii)** | known (checked in the text) |
+| R of order 4 ⟹ E_T(Q)_tors = Z/2×Z/8, R = 2R′ with R′ of order 8 (§1.4) | Dujella–Mikić §3 ("the point R, such that 2R = S, is of order 8 and therefore the torsion group of E is Z/2Z×Z/8Z") | known (checked in the text) |
+| the explicit half R′ = ((1+rs+rt+st)/abc, (r+s)(r+t)(s+t)/abc) (§1.2) | Dujella–Mikić §2 | known (checked in the text) |
+| T regular ⟺ R = ±2S (§2.3) | recalled in Dujella–Mikić §2 ("regular iff S = ∓2P", citing earlier work) | known |
+| every Z/2×Z/8 curve is induced by a triple | A. Dujella, *On Mordell–Weil groups of elliptic curves induced by Diophantine triples*, Glas. Mat. 42 (2007), arXiv:0705.1875, §6: triples {2T/(T²−1), (1−T²)/(2T), (6T²−T⁴−1)/(2T(T²−1))}, with ab = −1 | known; §2.1 answers a finer question (order-4 triples without zero squares on a given curve) |
+| the regular order-4 family C8 (§2.3; STRUCTURE §6.3) | A. Dujella, J. C. Peral, *Elliptic curves induced by Diophantine triples*, RACSAM 113 (2019), arXiv:1712.02082, **§5**: "we force the point with the first coordinate 1/abc to be of order 4. The condition becomes −4r⁴+4r²+1 = square", i.e. Y² = X³+X²+X+1, rank 1 | known (checked in the text) |
+| the Γ **curves** (§2.6) | Dujella–Peral §5, first family (2w⁴+4w³+2w²+1 = □, "equivalent to the family C13 of Lecacheux"), induced by **regular** triples with R of infinite order | the curves of the first two Γ-members are curves of this family (checked, `prior_art_dp_check.py`); very probably the same family |
+| the order-3 analogue for septuples | A. Dujella, M. Kazalicki, M. Mikić, M. Szikszai, *There are infinitely many rational Diophantine sextuples*, IMRN (2017), **Remark 5**: with S′ = [1, rst] of order 3, "the natural choice for extending the set, the number x(T + 2S′), is already in the set" | known (checked in the text); the order-4 orbit is the next case |
+| harmonic form 1/(1+AB) + 1/(1+AC) = 1/(1+BC), Pythagorean parametrisation, D_μ, E″_μ (§2.1, §2.4) | — | not found |
+| non-regular triples with R of order 4: the Γ triples T(X₁, X₂) and the sporadic triples (§2.6, §2.7, §9) | — | not found |
+| the 19/21 consequence of an order-4 R-orbit (§1.5), the diagonal curves X_T, F_Y, F_Z, G_T, Theorem 5.3, the diagonal search (§3–§5, §9) | — | not found |
+
+## 11. Review findings (adversarial review of 2026-09-25) and their disposition
+
+* **F1 (statistics in the BUILD report and the README): FIXED.** The corrected values are in §9.1 and in
+  `src/p02/ORDER4_README.md` §7: 9.2% (6 of 65 curves) for m-height < 10, 0.14% for 50–80, histogram 7:7 and
+  8:1, and an m-box of 7735 m of height ≤ 79 plus 111 of height 80.
+* **F2 (`rigorous_from_quotients` omitted x = −1/B on D_T): FIXED.** `order4.quotient_torsion_x` lists every
+  finite x of D_T(Q)_tors, including −1/B (the image of O). The regression test is
+  `test_quotient_torsion_x_complete`. The cycle through T_B is degenerate (d₁ = d₃), and the path never ran,
+  since no quotient had rank 0. No result changes.
+* **F3 (item (3) of the brief has its indices swapped): FIXED in this note** (§1.5, §0 item 1) and in the README.
+  The code always tested both diagonals. The probe scripts contain no such statement, so the wrong sentence
+  exists only in the brief text.
+* **F4 (three different test runtimes): FIXED.** The suite has 23 tests and takes about 4 s.

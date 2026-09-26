@@ -14,7 +14,7 @@ Hub classes (from the source tags of the hub lists):
   tier0   a sub-triple of one of the 5 known almost-septuples (tag almost:<name>:Q inside Q, or :Q+x/y);
   tier1   a sub-triple of a known.py sextuple, not tier 0;
   corpus  a sub-triple of a corpus sextuple (campaign-1 `corpus`, s2 `miner_*`);
-  order4  an order-4 triple (runs order4, s2_o4k, s2_o4k1).
+  order4  an order-4 triple (runs order4, s2_o4k, s2_o4k1, s2_o4k2).
 """
 import csv
 import glob
@@ -60,7 +60,7 @@ def hub_tags():
 
 def hub_class(hid, run, tags):
     src = tags.get(hid, {}).get("sources", set())
-    if run in ("order4", "s2_o4k", "s2_o4k1"):
+    if run == "order4" or run.startswith("s2_o4k"):
         return "order4"
     if any(s.startswith("almost:") for s in src):
         return "tier0"
@@ -121,7 +121,11 @@ def main():
     recs = []
     for run in runs:
         for f in sorted(glob.glob(str(HUB / "runs" / run / "hubs" / "*.json"))):
-            recs.append((run, json.loads(Path(f).read_text())))
+            r = json.loads(Path(f).read_text())
+            # a rank-0 hub (finite coset) stores its radius as the string "inf"
+            if r.get("coverage_radius") == "inf":
+                r["coverage_radius"] = math.inf
+            recs.append((run, r))
     # ------------------------------------------------------------------ per run
     print("### Per run (every record)\n")
     print("| run | records | certified | ranks | points | pairs sieved | edges R / other | K3 | K4−e | K4 | multi | "
@@ -165,6 +169,30 @@ def main():
     print("| **all** | **%d** | **%d** | | **%s** | **%.3g** | **%s / %s** | **%d** | **%d** | **%d** | **%d** | | **%.0f** |"
           % (tot["records"], tot["certified"], format(tot["points"], ","), tot["pairs"], format(tot["R"], ","),
              tot["other"], tot["K3"], tot["K4_minus_edge"], tot["K4"], tot["quintuple_multi"], tot["seconds"]))
+    # by campaign
+    print("\n### By campaign\n")
+    print("| | campaign 1 | campaign 2 | both |")
+    print("|---|---|---|---|")
+    camp = {"campaign 1": [(rn, r) for rn, r in recs if rn in FIRST],
+            "campaign 2": [(rn, r) for rn, r in recs if rn not in FIRST], "both": recs}
+    cols = ["campaign 1", "campaign 2", "both"]
+
+    def row(label, fn):
+        print("| %s | %s |" % (label, " | ".join(fn(camp[c]) for c in cols)))
+    row("hub records (certified)", lambda L: "%s (%s)" % (format(len(L), ","), format(sum(bool(r.get("certified")) for _, r in L), ",")))
+    row("distinct hubs (certified)", lambda L: "%s (%s)" % (format(len({r["hub_id"] for _, r in L}), ","),
+                                                         format(len({r["hub_id"] for _, r in L if r.get("certified")}), ",")))
+    row("coset points", lambda L: format(sum(r.get("n_points") or 0 for _, r in L), ","))
+    row("point pairs sieved", lambda L: "%.3g" % sum((r.get("sieve") or {}).get("pairs_total", 0) or 0 for _, r in L))
+    row("edges: R / non-R", lambda L: "%s / %s" % (format(sum((r.get("edges") or {}).get("R_edges", 0) for _, r in L), ","),
+                                                   format(sum((r.get("edges") or {}).get("other", 0) for _, r in L), ",")))
+    row("K3 records (distinct sextuples)", lambda L: "%s (%d)" % (format(sum(len(r["objects"]["sextuples"]) for _, r in L), ","),
+                                                                  len({o["key"] for _, r in L for o in r["objects"]["sextuples"]})))
+    row("K4 − e records (distinct almost-septuples)", lambda L: "%d (%d)" % (sum(len(r["objects"]["almost_septuples"]) for _, r in L),
+                                                                           len({o["key"] for _, r in L for o in r["objects"]["almost_septuples"]})))
+    row("K4 (septuples)", lambda L: "%d" % sum(len(r["objects"]["septuples"]) for _, r in L))
+    row("quintuples with ≥ 3 sextuple extensions", lambda L: "%d" % sum(len(r["objects"]["quintuples_multi"]) for _, r in L))
+    row("hub time (s)", lambda L: "%.0f" % sum((r.get("timing") or {}).get("total_seconds", 0) or 0 for _, r in L))
     print("\nchecks over all records: R-pairs predicted %d, confirmed %d; random pairs decided exactly %d (%d true), "
           "dropped by the sieve %d; sieve false positives %d; (A2) violations %d"
           % (tot["R_pred"], tot["R_conf"], tot["sample_pairs"], tot["sample_true"], tot["sample_dropped"],

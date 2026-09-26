@@ -1,0 +1,202 @@
+{
+ "type": "order4_search",
+ "key": "-285427859275/38088303792,-104083952896/237170731551,-46429553313/1029616893200",
+ "id": "7225c898a75fe90f",
+ "triple": [
+  "-285427859275/38088303792",
+  "-104083952896/237170731551",
+  "-46429553313/1029616893200"
+ ],
+ "params": {
+  "height1": 5000.0,
+  "points": 10000,
+  "height_cap": 12000.0,
+  "saturation_bound": 1000,
+  "max_effort": 3,
+  "mw_timeout": 300.0,
+  "quotient_timeout": 60.0,
+  "sample_full": 64
+ },
+ "started_utc": "2026-09-26T00:47:22+00:00",
+ "checks": {
+  "diophantine": true,
+  "zero_square": false,
+  "labellings": 1,
+  "A": "-285427859275/38088303792",
+  "order_R": 4,
+  "twoR_is_minus_inv_A": true,
+  "ok": true
+ },
+ "labelling": {
+  "A": "-285427859275/38088303792",
+  "B": "-104083952896/237170731551",
+  "C": "-46429553313/1029616893200"
+ },
+ "mw": {
+  "rank_lower": 1,
+  "rank_upper": 1,
+  "rank_certified": true,
+  "rank_effort": 0,
+  "points_added_to_ellrank": [],
+  "generators": [
+   [
+    "0",
+    "137513646735677826309281063891666882841924902773264816746825618363521812409352192000000"
+   ]
+  ],
+  "generator_heights": [
+   14.77370283589405
+  ],
+  "regulator": 14.77370283589405,
+  "torsion_structure": [
+   8,
+   2
+  ],
+  "saturation_bound": 1000,
+  "phi_rank": 3,
+  "P_coords": [
+   -1
+  ],
+  "coset_torsion_indices": [
+   0,
+   4,
+   8,
+   12
+  ],
+  "lambda_min": 14.77370283589405,
+  "isogeny_status": null
+ },
+ "mw_seconds": 0.166,
+ "enumeration": {
+  "B": 5000.0,
+  "attempts": [
+   {
+    "B": 5000.0,
+    "visited": 36,
+    "stopped_by_cap": false,
+    "seconds": 0.028
+   }
+  ],
+  "complete": true,
+  "seconds": 0.028,
+  "cycles_visited": 9
+ },
+ "coverage_radius": 4999.999995,
+ "coverage_statement": "every 4-cycle of coset points with canonical height <= 4999.999995 is tested (both diagonals); assumptions (A1)-(A3) of mw.py, saturation at primes < 1000",
+ "stats": {
+  "cycles": 9,
+  "tested": 8,
+  "degenerate": {
+   "zero": 1
+  },
+  "zero_square_cycles": 0,
+  "diagonals_tested": 16,
+  "diag_square": {
+   "02": 0,
+   "13": 0
+  },
+  "sample_full_checked": 8,
+  "sample_closed_form": 8,
+  "translate_set_checks": 9,
+  "depth_hist": {
+   "3": 1,
+   "6": 3,
+   "2": 5,
+   "0": 3,
+   "10": 2,
+   "7": 1,
+   "4": 1
+  },
+  "max_height": 4269.600119573381,
+  "max_digits": 3727
+ },
+ "hits": [],
+ "near_misses": [],
+ "s_cycle": {
+  "values": [
+   "-2247572237075564/654048164601975",
+   "-5438034842624831/15352249536624",
+   "-32102857867436703/2448282877740700"
+  ],
+  "diagonal_square": false,
+  "sextuple": false,
+  "v": [
+   1
+  ],
+  "height": 14.77370283589405
+ },
+ "quotients": {
+  "C": {
+   "status": "ok",
+   "cubic": [
+    "1120714216173552/381862571330693975",
+    "475636524059092626140214506/448214162080894149301905625",
+    "-11969254452401390024496/82778258900211186430625",
+    "25907189328066816/66151125615556350625"
+   ],
+   "lower": 4,
+   "upper": 4,
+   "points_found": 4,
+   "torsion_structure": [
+    2
+   ],
+   "S_image_order": 0,
+   "seconds": 0.199
+  },
+  "D": {
+   "status": "ok",
+   "cubic": [
+    "16128394141962307656341742186926912750993157/126249824101634495209886908982433873088000000",
+    "11372461515202073895558273656501848264766795857/227165465338438612162019980445359533201396950000",
+    "-1807388303265964090199337965232/673263246198998502324057900640625",
+    "-4169946167025340621860864/538029213991278658954412640625"
+   ],
+   "lower": 2,
+   "upper": 2,
+   "points_found": 2,
+   "torsion_structure": [
+    2
+   ],
+   "S_image_order": 0,
+   "A_point_order": 0,
+   "seconds": 0.227
+  },
+  "k": "-801390089064314/111954190337275"
+ },
+ "rigorous": null,
+ "quotient_seconds": 0.426,
+ "status": "done",
+ "seconds": 0.621,
+ "finished_utc": "2026-09-26T00:47:23+00:00",
+ "triple_record": {
+  "m": "107/76",
+  "t": "62472/34759",
+  "curve_key": "3462573072,3966065745,7100806160",
+  "n": [
+   7100806160,
+   3462573072,
+   3966065745
+  ],
+  "W": "312272152498320/91073",
+  "sources": [
+   "D_reduced_height",
+   "import:mubox",
+   "lattice_S"
+  ],
+  "S_height": 14.77370283589405,
+  "rank_bounds": [
+   1,
+   1
+  ],
+  "regular": false
+ },
+ "code_sha256": {
+  "src/p02/order4.py": "f98b711d9342fded",
+  "src/p02/mw.py": "e081738a4b32ca9f",
+  "src/p02/corpus.py": "dd81ba573c907483",
+  "src/p02/hub.py": "db98d412934a9865",
+  "src/p02/regular.py": "b8ecb55f73b4c66c",
+  "verifiers/p02_verify.py": "4d0c6c5efd1e3fc8",
+  "verifiers/p02_verify.c": "ce279b794fa602e6"
+ }
+}
