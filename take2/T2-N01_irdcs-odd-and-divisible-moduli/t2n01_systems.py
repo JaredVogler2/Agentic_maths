@@ -93,3 +93,78 @@ if __name__ == "__main__":
         ex = [h for h in hits if "DIV3" in h["tags"]][:2]
         for h in ex:
             print("    example DIV3:", json.dumps(h))
+
+
+def dfs_goal(K, qmax, B, goal="DIV4", nosingle=False):
+    """Depth-first search with pruning for systems containing a goal family F_0 (DIV4: q_0 in {4, 8, ...};
+    ODD: q_0 odd).  Families 1..K-1 are assigned one by one; the least fixed point over the assigned rules (unassigned
+    families contribute nothing) is a LOWER bound for the final A's, so a conflict found there is final."""
+    opts = []
+    for qq in range(2, qmax + 1):
+        for L in itertools.combinations(range(K), qq - 1):
+            opts.append((qq, L, True))
+        if nosingle:                       # rule without a single class: q lifted lanes
+            for L in itertools.combinations(range(K), qq):
+                opts.append((qq, L, False))
+    if goal == "DIV4":
+        first = [o for o in opts if o[0] % 4 == 0]
+    else:
+        first = [o for o in opts if o[0] % 2 == 1]
+    found = []
+    nodes = [0]
+
+    def partial_ok(q, lanes, single, k):
+        # families 0..k-1 assigned.  Elements are pairs (integer factor, base label): (q_i, -1) is the single class
+        # of family i; (1, i) stands for the (unknown, generic) moduli of family i's finitely many base covers,
+        # which must exist whenever a family is used at small lengths.  Lifting by q maps (a, l) -> (q a, l).
+        A = [set() for _ in range(K)]
+        for i in range(k):
+            A[i].add((1, i))
+            if q[i] <= B and single[i]:
+                A[i].add((q[i], -1))
+        changed = True
+        while changed:
+            changed = False
+            for i in range(k):
+                for j in lanes[i]:
+                    for (a, lbl) in list(A[j]):
+                        v = (q[i] * a, lbl)
+                        if v[0] <= B and v not in A[i]:
+                            A[i].add(v)
+                            changed = True
+        for i in range(k):
+            for j1, j2 in itertools.combinations(lanes[i], 2):
+                if A[j1] & A[j2]:
+                    return None
+        return A
+
+    def rec(q, lanes, single, k):
+        nodes[0] += 1
+        A = partial_ok(q, lanes, single, k)
+        if A is None:
+            return
+        if k == K:
+            ints = [a for (a, lbl) in A[0] if lbl != 0]      # F_0's own base moduli are assumed of the goal type
+            ok0 = all(a % 4 == 0 for a in ints) if goal == "DIV4" else all(a % 2 == 1 for a in ints)
+            if ok0:
+                found.append({"q": list(q), "lanes": [list(l) for l in lanes], "single": list(single)})
+            return
+        for o in opts:
+            rec(q + [o[0]], lanes + [o[1]], single + [o[2]], k + 1)
+
+    for o in first:
+        rec([o[0]], [o[1]], [o[2]], 1)
+    return nodes[0], found
+
+
+if __name__ == "__main__" and len(sys.argv) > 2 and sys.argv[2] == "dfs":
+    Kmax = int(sys.argv[3])
+    ns = len(sys.argv) > 4 and sys.argv[4] == "nosingle"
+    for K in range(2, Kmax + 1):
+        for goal in ("DIV4", "ODD"):
+            t0 = __import__("time").time()
+            nodes, found = dfs_goal(K, K + 1 if not ns else K, B, goal, nosingle=ns)
+            print(json.dumps({"K": K, "qmax": K + 1 if not ns else K, "B": B, "goal": goal, "nosingle_rules": ns,
+                              "dfs_nodes": nodes,
+                              "conflict_free_systems_with_goal_family": len(found), "examples": found[:3],
+                              "secs": round(__import__("time").time() - t0, 1)}), flush=True)

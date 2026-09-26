@@ -2,7 +2,7 @@
 
 Scout: arXiv-conjectures scout (take2 cycle, Prompt2 sections 1, 4, 22)
 Date: 2026-09-26
-Status of this file: IN PROGRESS (written incrementally; a section is final once it appears here)
+Status of this file: COMPLETE for this scouting pass (2026-09-26); written incrementally
 
 Scope: explicit conjectures stated in 2023-2026 arXiv papers about finite objects where a counterexample is cheap to
 verify: spectral graph theory (extremal graphs for adjacency / Laplacian / distance spectra, energy), topological and
@@ -31,7 +31,7 @@ submission-ready claim.
 Scratch scripts for the quick checks: scratchpad directory `arxconj/` (not part of the repository).
 
 ## Index of candidates
-(filled in at the end; see the per-candidate sections below)
+(final index at the end of the file, section "Index of candidates (final)")
 
 ## Candidates
 
@@ -232,3 +232,194 @@ Recorded 2026-09-26. This changes the prior-art risk of every candidate below.
   false; but small cases give no signal and the search needs a construction idea. Target type: counterexample (or
   theorem for the layered case).
 
+### Candidate AX-BN — Bollobas-Nikiforov: lambda_1^2 + lambda_2^2 <= 2(1 - 1/omega) m (and the 2026 K4-free special case)
+
+- **Exact statement.** Verbatim from P. Giacomelli, "The Bollobas-Nikiforov Conjecture for Complete Multipartite Graphs
+  and Dense K4-Free Graphs", arXiv:2603.26379 (Mar 2026): "Conjecture 1.1 (Bollobas-Nikiforov [1]). For any graph
+  G != K_n with m edges and clique number omega(G) >= 2, lambda_1^2(G) + lambda_2^2(G) <= 2(1 - 1/omega(G)) m." and the
+  new special case "Conjecture 1.8 (K4-free graphs with large independence number). Let G be a K4-free graph on n
+  vertices and m edges with independence number alpha(G) >= n/3 and G != K3. Then lambda_1^2(G) + lambda_2^2(G) <= 4m/3."
+  (lambda_i = adjacency eigenvalues.) Also listed as Conjecture 4.2 in the survey arXiv:2512.19395 (Dec 2025).
+- **Source.** B. Bollobas, V. Nikiforov, "Cliques and the spectral radius", J. Combin. Theory Ser. B 97 (2007) 859-865;
+  arXiv:2603.26379 (accessed 2026-09-26, PDF text read); survey Yu-Zhang-Zhai arXiv:2512.19395 (accessed 2026-09-26).
+- **Source date.** 2007 (conjecture); 2026 (Conjecture 1.8).
+- **Area.** Spectral graph theory (spectral Turan).
+- **Last confirmed open-status date.** 2026-09-26. Method: web search "Bollobas-Nikiforov conjecture 2026" (latest items:
+  arXiv:2603.26379 partial results, arXiv:2501.07137 a.a.s. result, arXiv:2407.19341 few-triangles case; no proof or
+  counterexample found); the Dec 2025 survey lists it as open for r >= 3.
+- **Strongest known result.** omega = 2 (triangle-free) proved by Lin-Ning-Wu (2021); regular graphs (Zhang, cited in
+  arXiv:2603.26379); complete multipartite graphs (Giacomelli 2026, equality iff all parts equal); graphs with few
+  triangles; asymptotically almost surely for G(n,p); dense K4-free graphs for large n (stability).
+- **Known computational range.** No verification range found in the sources read. Scout quick check
+  (EXPERIMENTAL_OBSERVATION; C, cyclic Jacobi eigenvalues in double precision, exact clique number by bitset branch and
+  bound, all graphs from nauty-geng; `arxconj/bn.c`; ~2.2 CPU-min): no graph on n <= 10 vertices (12,005,168 graphs at
+  n = 10) violates Conjecture 1.1 (hence none violates Conjecture 1.8). Ratio (lambda_1^2 + lambda_2^2) / (2(1-1/omega)m)
+  equals 1 for 329 graphs at n = 10 (Turan-type graphs and disjoint unions of two equal regular complete multipartite
+  graphs, plus isolated vertices); best non-equality ratio 0.99706 (n = 10, K_{4,3,3}), 0.99470 (n = 9), 0.99427
+  (n = 7, 8). Floating-point tolerance 1e-9; a violation would need exact confirmation.
+- **Relevant algorithms.** geng for n = 11 (~1e9 graphs; ~3-4 CPU-hours at the measured rate, easily parallel);
+  local search / cross-entropy / PatternBoost-style search on n = 12-60 maximising the ratio with omega fixed; exact
+  verification by the integer characteristic polynomial (Sturm / interval isolation of the two largest roots).
+- **Likely certificate type.** One graph (graph6) + exact eigenvalue bounds + exact omega.
+- **Estimated computational cost.** n = 11 exhaustive: hours; heuristic campaigns: CPU-days.
+- **Estimated conceptual difficulty.** Proof: very high (open 19 years). Counterexample: unknown; small cases leave a
+  1-3% gap between non-extremal graphs and the bound, and the equality set (Turan graphs and unions of two equal ones)
+  suggests where to perturb.
+- **Obvious attack vectors.** (1) Perturb the equality configurations (2 x T(n,r) plus a sparse cross-structure keeping
+  omega = r; unbalanced multipartite blow-ups with a second dense community) and optimise; (2) complete the n = 11
+  exhaustive run (cheap, parallel) as a documented range; (3) restrict to Conjecture 1.8 (K4-free, alpha >= n/3), where
+  the 2026 author identifies the exact obstruction to the Hoffman-bound approach.
+- **Publication potential.** Counterexample: high (Tier A/B, a 2007 conjecture of Bollobas and Nikiforov). Finite range
+  n <= 11: Tier E (remark). Proof of Conjecture 1.8: Tier C.
+- **Prior-art risk.** Moderate-high: many groups; spectral-extremal conjectures were cleared at an unusual rate in 2026
+  (Brouwer's conjecture proved by Kothari-Tudose; square-energy conjecture proved arXiv:2607.18031), often with AI help.
+- **Qualitative U(P).** LOW-MEDIUM. Very valuable if false, but the small-case evidence is clean and the conjecture is
+  probably true; a cheap local-search campaign is the right-sized bet. Target type: counterexample (low probability).
+
+### Candidate AX-3STACK — shortest permutation not sortable by three stacks in series (Question 5.4; Murphy's Conjecture 265)
+
+- **Exact statement.** Verbatim from V. Vatter, arXiv:2602.16355 (v2, 25 Feb 2026): "We do not even know the length of
+  the shortest basis element for the class of 3-stack-sortable permutations, although Atkinson's bound shows that all
+  permutations of length 7 * 2 - 1 = 13 can be sorted, so this shortest basis element must have length at least 14.
+  Elder and Vatter [41] report that Elder and Waton wagered a beer on the problem, with Elder guessing 15 and Waton
+  guessing 22" ... "Question 5.4 (Waton; see Elder and Vatter [41]). What is the length of the shortest permutation that
+  cannot be sorted by three stacks in series?" ... "Murphy [69, Conjecture 265] guesses more generally that t stacks in
+  series can sort all permutations of length up to (t+1)!, which would give 25 as the length of the shortest permutation
+  unsortable by three stacks in series." ... "Tarjan [91] reports that he constructed a permutation of length 41 that
+  cannot be sorted by three stacks in series, although he doesn't present it."
+- **Source / date.** arXiv:2602.16355 (v1 18 Feb 2026, v2 25 Feb 2026; accessed 2026-09-26, text of v2 read);
+  Elder-Vatter problem list (Permutation Patterns 2005, arXiv:math/0505504); Murphy's thesis (2002).
+- **Area.** Permutation patterns / sorting with stacks.
+- **Last confirmed open-status date.** 2026-09-26, with an UNRESOLVED STATUS CONFLICT: the GitHub repository
+  https://github.com/nehalahmedshaikh/three-stacks (accessed 2026-09-26 via WebFetch summary) claims (a) a length-22
+  permutation 6-14-2-10-4-18-7-12-3-20-15-9-5-19-13-22-8-17-11-21-16-1 that three stacks in series cannot sort, with a
+  SAT/DRAT certificate checked by drat-trim, and (b) that it is "Superseded by Pantone-Vatter (2026)", who "proved that
+  every permutation of length at most 16 is sortable" and gave the unsortable length-21 permutation
+  6-3-12-8-17-5-2-11-7-19-14-10-4-18-13-21-16-9-20-15-1, so the answer lies in [17, 21], citing "Vatter, arXiv:2602.16355v2
+  (24 Aug 2026)" and a MathFest 2026 talk. Scout check: arXiv lists only v1 (18 Feb) and v2 (25 Feb 2026), and the v2
+  text still says "at least 14" with Question 5.4 open; so the [17, 21] claim is NOT confirmable from arXiv (it may come
+  from the talk or a newer manuscript). Treat both claims as UNVERIFIED until checked.
+- **Strongest known result (confirmed).** 14 <= L (Atkinson) and an unpublished length-41 construction (Tarjan);
+  Murphy's recursive construction gives length |beta|^2 - |beta| + 1 from a t-stack-unsortable beta. Unconfirmed:
+  17 <= L <= 21.
+- **Known computational range.** Confirmed: all permutations of length <= 13 sortable (by Atkinson's bound).
+  Scout quick check (EXPERIMENTAL_OBSERVATION; `arxconj/st3.c`: exact DFS over configurations with provably safe forced
+  moves for the next output value, S3 kept decreasing, 128-bit-hash memo, cap 6e7 states): random permutations of
+  length 13, 13, 16 are sorted within 31 / 1,254 / 114,268 states, while BOTH claimed certificates (lengths 21 and 22)
+  exhaust the 6e7-state cap without a sorting sequence (about 35 s each). Inconclusive, but consistent with the claims
+  (a sortable permutation is usually sorted quickly).
+- **Relevant algorithms.** SAT encoding of "a sorting schedule exists" (UNSAT + DRAT = unsortability certificate);
+  configuration search with dominance pruning; for candidates, deletions/insertions around the length-21 and length-22
+  witnesses and structured families (Murphy's construction, inflations of 2-stack basis elements such as 2435761).
+- **Likely certificate type.** One permutation; unsortability by UNSAT proof (DRAT) plus an independent exhaustive
+  configuration search. Sortability (for lower bounds) by explicit schedules.
+- **Estimated computational cost.** Verifying one length-21 certificate: minutes to hours by SAT; a search for length
+  17-20 witnesses: CPU-days; proving L >= 18 exhaustively (all length-17 permutations, 3.6e14): infeasible without
+  strong symmetry/closure arguments.
+- **Estimated conceptual difficulty.** Low-medium for the existential side (a shorter witness); high for optimality.
+- **Obvious attack vectors.** (1) Independently verify the two claimed witnesses (SAT + DRAT and a second decider) —
+  if the length-21 witness holds, Murphy's Conjecture 265 (t = 3) is refuted by it (prior art belongs to the claimants);
+  (2) test all one- and two-point deletions of the witnesses (lengths 19-20) and local search on "search-tree size";
+  (3) contact/track Pantone-Vatter publication before investing.
+- **Publication potential.** An unsortable permutation of length <= 20 (if the [17,21] claim is right) settles part of a
+  question from a 2026 problem collection: short paper (Tier C/D). Determining L exactly: Tier B, but hard.
+- **Prior-art risk.** HIGH: experts (Pantone, Vatter) and at least one AI-assisted repository active in 2026.
+- **Qualitative U(P).** MEDIUM-LOW. Beautiful finite problem with cheap-ish certificates, but crowded and with an
+  unclear current state; worth one verification pass, not a campaign, unless the [17,21] claim proves false.
+  Target type: construction (existential witness).
+
+### Candidate AX-SOLTES — Soltes graphs other than C11; Basic-Knor-Skrekovski Conjectures 1-3 (regular / vertex-transitive / Cayley)
+
+- **Exact statement.** A vertex v is a Soltes vertex if W(G - v) = W(G) (W = Wiener index); a Soltes graph has all
+  vertices Soltes. Verbatim from N. Basic, M. Knor, R. Skrekovski, "On regular graphs with Soltes vertices",
+  arXiv:2303.11996 (v2, 4 Jun 2024): "In 1991, Soltes posed the problem of identifying all connected graphs G with the
+  property that all vertices of G are Soltes vertices. The only such graph known to this day is C11." and
+  "Conjecture 1. If G is a Soltes graph, then G is regular." "Conjecture 2. If G is a Soltes graph, then G is vertex
+  transitive." "Conjecture 3. If G is a Soltes graph, then G is a Cayley graph." Related relaxation: A.A. Dobrynin,
+  K.V. Vorob'ev, arXiv:2311.15144 (Nov 2023): "Problem 1. Find graphs G for which 2/3 <= R0(G) < 1" (R0 = proportion
+  of Soltes vertices).
+- **Source / date.** Soltes 1991; arXiv:2303.11996 (2023/2024) and arXiv:2311.15144 (2023), both accessed 2026-09-26
+  (PDF text read); Akhmejanova et al. arXiv:2012.08786 (graphs with more than half Soltes vertices).
+- **Area.** Metric graph theory / Wiener index (chemical graph theory).
+- **Last confirmed open-status date.** 2026-09-26. Method: web search (latest hits 2023-2024 papers; nothing newer on
+  the full problem); GitHub issue search in the-omega-institute/trureturing (no Soltes issue). Weak check (2 searches).
+- **Strongest known result.** Only C11 known. Infinite families of cubic 2-connected graphs with >= 2r Soltes vertices;
+  1/3-Soltes graphs from truncations of cubic vertex-transitive graphs; graphs with Soltes proportion > 1/2.
+- **Known computational range.** Basic-Knor-Skrekovski: "a computer search on publicly available collections of
+  vertex-transitive graphs did not reveal any 1-Soltes graph"; their Table 1: no cubic graph with a Soltes vertex up to
+  order 12 (cubic, quartic up to 17, quintic up to 14 tabulated for Soltes-vertex counts); "This leads us to believe
+  that no 1-Soltes gra[ph ...]" (sentence continues beyond the extracted text). No exhaustive search of non-regular or
+  2-orbit graphs was found. No scout computation was run (budget).
+- **Relevant algorithms.** For a graph with k vertex orbits the Soltes condition is k integer equations
+  W(G - v_i) = W(G); 2-orbit families (bicirculants, generalized Petersen and I-graphs, bi-Cayley graphs, truncations,
+  voltage lifts) reduce each test to 3 APSP computations (milliseconds for n <= 200). Exhaustive all-graph search:
+  n = 11 is ~1e9 graphs (hours in C with bitset BFS).
+- **Likely certificate type.** One graph; verification = n+1 all-pairs BFS (trivial, independent re-implementation easy).
+- **Estimated computational cost.** 2-orbit sweeps up to n ~ 100: CPU-hours; exhaustive n = 11: ~CPU-hours.
+- **Estimated conceptual difficulty.** Low for the search; the question is whether any second example exists (the
+  authors lean towards "no"; a random 2-orbit graph satisfies both equations with probability ~ n^-4, so millions of
+  structured candidates are needed).
+- **Obvious attack vectors.** (1) Sweep sparse 2-orbit graphs (degree 2-4, long girth, "cycle-like" diameters, as C11
+  suggests); a hit refutes Conjecture 2 and possibly 1/3; (2) exhaustive n = 11 over all graphs (would also catch
+  non-regular examples); (3) Cayley graphs of non-abelian groups beyond the censuses (orders 48-200) with degree 3-4.
+- **Publication potential.** A second Soltes graph: good short paper (Tier C; a 35-year-old question). A counterexample
+  to Conjecture 2 or 3 only exists together with a new Soltes graph. Negative search results: Tier E.
+- **Prior-art risk.** Moderate: the Knor-Skrekovski group searches actively; not in the AI factories' lists found.
+- **Qualitative U(P).** LOW-MEDIUM. Clean existential target with trivial verification, but the natural search spaces
+  have been swept and existence is doubted by the experts. Target type: construction (existential).
+
+## Leads checked and NOT recommended (resolved or hammered; recorded so they are not re-checked)
+
+All accessed 2026-09-26.
+- TxGraffiti Z(G) <= alpha(G) + 1 (connected, Delta <= 3, G != K4): REFUTED, Fischer arXiv:2607.23664 (Jul 2026). PRIOR_ART_FOUND.
+- TxGraffiti Conjecture 9 of arXiv:2406.19231 (Z <= gamma + 2, cubic diamond-free): REFUTED (demonstrandum-research,
+  June 2026, n = 14). The claw-free version Z <= gamma + 2 was proved in arXiv:2406.19231 itself.
+- Positive/negative square-energy conjecture (Elphick-Farber-Goldberg-Wocjan 2016, min(s+, s-) >= n - 1): PROVED,
+  Liu-Tang-Zhang arXiv:2607.18031 (Jul 2026, Lean-verified), plus follow-ups arXiv:2608.17329, 2608.18492, 2609.04069,
+  2609.06778, 2608.24861 (several acknowledge AI assistance). Area hammered.
+- Brouwer's Laplacian conjecture: PROVED (Kothari-Tudose 2026); Lew's two refinements proved (arXiv:2607.08452); equality
+  cases arXiv:2607.03388, 2607.17293; matching refinements arXiv:2607.07118, 2609.12673. Area hammered.
+- E(G) >= alpha(G) (energy vs independence number, AutoGraphiX Conjecture 543): proved 2026 (per arXiv:2608.04367 intro);
+  extremal graphs arXiv:2608.04367; rank-average-degree bound arXiv:2608.22139 (Aug 2026).
+- Chow polynomials of Cohen-Macaulay posets real-rooted: REFUTED May 2026 (per search summary; distributive lattice
+  counterexample, rank 17, ~50 elements); matroid special cases proved (arXiv:2501.07364, 2509.17852, 2508.15538).
+  The general matroid case was not pursued here (needs matroid databases / Sage, not installed).
+- Yu-Zhang-Zhang conjecture (fixed-size spectral extremal graphs for W_{2k+1}, k = 2, odd size): DISPROVED,
+  Gao-Geng-Li arXiv:2609.28556 (Sep 2026). Other edge-spectral-Turan conjectures in the survey arXiv:2512.19395 are
+  "for m sufficiently large" statements (no small counterexample possible).
+- Lin-Zhou distance-spectral conjecture (minimisers with m edges): SOLVED, arXiv:2604.26385 (Apr 2026).
+- Kahn's ideal conjecture for posets: proved (weighted strengthening) in arXiv:2608.12678 (Aug 2026); its remaining
+  questions (chain-gap, gap-entropy) are asymptotic, not finite.
+- Rubey's lattice conjecture: PROVED, arXiv:2507.18852 (2025).
+- Fazekas-Mammoliti-Mercas-Simpson Conjecture 4 at n = 4: refuted by the-omega-institute issue #8589 (see AX-ABSQ-FS).
+- Graffiti / TxGraffiti / AutoGraphiX conjecture lists in general: HAMMERED (see landscape note).
+
+## Index of candidates (final)
+
+| provisional key | one-line problem | quick check run here | U(P) |
+|---|---|---|---|
+| AX-PERM-RANKUNI | rank-unimodality of principal downsets / intervals in the permutation pattern poset (Vatter 2026; McNamara-Steingrimsson) | all perms n <= 9 unimodal; random n = 13, 15 unimodal | MEDIUM |
+| AX-3STACK | shortest permutation unsortable by 3 stacks in series (Vatter Q5.4; Murphy Conj. 265) | claimed length-21/22 witnesses not sorted within 6e7 states (inconclusive) | MEDIUM-LOW |
+| AX-ABSQ-FS | Fici-Saarela: >= floor(n/4) distinct abelian squares in binary words | holds for all n <= 64 (DFS); only n = 4 slip in Conj. 4 | MEDIUM-LOW |
+| AX-BN | Bollobas-Nikiforov lambda1^2 + lambda2^2 <= 2(1 - 1/omega)m (+ 2026 K4-free Conj. 1.8) | no violation on all graphs n <= 10 | LOW-MEDIUM |
+| AX-SOLTES | a Soltes graph other than C11; Conjectures 1-3 (regular / VT / Cayley) | none (budget) | LOW-MEDIUM |
+| AX-SOMBOR-VARIANTS | HSO star conjecture; ASO Turan conjecture (2025-2026 chemical indices) | both hold for all graphs n <= 10 | LOW |
+
+## Summary and recommendation (this pass)
+
+1. The "recent arXiv conjecture -> cheap counterexample" niche is already being harvested by at least three
+   AI-assisted operations (demonstrandum-research, the-omega-institute/trureturing, individual authors using frontier
+   models, e.g. arXiv:2607.23664), and spectral-graph-theory conjectures were cleared at an extraordinary rate in
+   Jul-Sep 2026. A generic take2 "factory" over this niche would mostly rediscover their results. Any take2 claim here
+   must first be de-duplicated against those repositories and against arXiv listings of the last 4-8 weeks.
+2. None of the six candidates produced a counterexample in the quick checks (total ~9 CPU-min, single core). The
+   quick checks do give cheap, reproducible baselines (n <= 10 graphs; words to length 64; permutations to length 9).
+3. Best bets for take2: AX-PERM-RANKUNI (interval version first; needs a construction idea, not brute force) and a
+   single verification pass on AX-3STACK (verify or refute the unconfirmed [17, 21] / length-22 claims with SAT + DRAT
+   and an independent decider). AX-ABSQ-FS is a theorem target with a strong structural signal (unique minimiser for
+   n = 3 mod 4 up to 63), suitable if a human wants a combinatorics-on-words proof project.
+4. Methodological lessons: (a) calibrate every index/definition against a numerical value printed in the source before
+   believing a violation (see AX-SOMBOR-VARIANTS: a misread square root produced false "counterexamples"); (b) small-n
+   boundary slips (e.g. Conjecture 4 at n = 4) are now claimed within days by factories and have negligible value.
+
+Status of this file: COMPLETE for this scouting pass (2026-09-26). All candidate sections above are final for this pass.

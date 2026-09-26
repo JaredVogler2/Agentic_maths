@@ -6,8 +6,8 @@ verified bibliography).
 
 **Status:** complete first LaTeX draft, **not compiled**. There is no TeX toolchain in this container; the syntax was
 checked statically, see "Checks run". Labels:
-* Theorem 1.1 (= S11) and Corollary 1.2: `PROOF_DRAFT`, `READY_FOR_EXPERT_REVIEW`.
-* Theorem 1.3 (divisible by 3): `PROOF_DRAFT`.
+* Theorem 1.2 (= S11) and Corollary 1.3: `PROOF_DRAFT`, `READY_FOR_EXPERT_REVIEW`.
+* Theorem 1.4 (divisible by 3): `PROOF_DRAFT`.
 * Finite hypotheses (H4), (H3), (H): `VERIFIED_FINITE_RESULT`.
 * Novelty: `NOVELTY_REQUIRES_EXPERT_REVIEW`.
 * Not `READY_FOR_SUBMISSION`: that needs human review, authorship and AI disclosure, a DOI archive, compilation and
@@ -17,13 +17,13 @@ checked statically, see "Checks run". Labels:
 
 Decided by the take2 workflow (the orchestrator's instruction). A human author may revise it.
 
-* **Headline theorem = S11** (Theorem 1.1). For n >= 1, an IRDCS of length n with every modulus >= 4 exists iff
+* **Headline theorem = S11** (Theorem 1.2). For n >= 1, an IRDCS of length n with every modulus >= 4 exists iff
   n >= 17. It is conditional on (H4), 459 files, manifest `b714ca56...96eb` (`../MANIFEST_H4.md`). The "only if"
   direction uses the known enumeration for n <= 16 (MPS 2009, OEIS A123298), cited as prior work and re-checked.
-* **Corollary 1.2.** For n >= 1, an IRDCS of length n with minimum modulus >= 3 exists iff n = 11 or n >= 17: the
-  complete answer to MathOverflow Q2. Remark 6.3 says that the case n >= 17 also follows from the smaller 351-file
+* **Corollary 1.3.** For n >= 1, an IRDCS of length n with minimum modulus >= 3 exists iff n = 11 or n >= 17: the
+  complete answer to MathOverflow Q2. Remark 6.2 says that the case n >= 17 also follows from the smaller 351-file
   hypothesis (H). n = 11 is given by the explicit 5-class cover (referee F7).
-* **Theorem 1.3.** Every modulus divisible by 3 for 98 <= n <= 107 and every n >= 109. It uses (H3), 269 files,
+* **Theorem 1.4.** Every modulus divisible by 3 for 98 <= n <= 107 and every n >= 109. It uses (H3), 269 files,
   manifest `a4a2362c...f9b664`. Credit is given to MPS 2007/2009 (n = 129, and the one-step three-lane construction) and
   to Emanuel 2011 (n = 99).
 * **Open questions (Section 11).** Odd IRDCS for all large n. Every modulus divisible by k (k = 4, 2^j) for all large
@@ -51,9 +51,9 @@ Decided by the take2 workflow (the orchestrator's instruction). A human author m
 
 | Prompt2 §15 item | where in `main.tex` |
 |---|---|
-| mathematical theorem | §1.2: Theorem 1.1, Corollary 1.2, Theorem 1.3 |
+| mathematical theorem | §1.2: Theorem 1.2, Corollary 1.3, Theorem 1.4 |
 | human proof | §2-§6: notation and families; lanes (Lemmas 3.2, 3.3, Corollary 3.4, Lemma 3.5); the three steps (Propositions 4.1 doubling, 4.2 three lanes with 3-adic separation, 4.3 two lanes); Definition 5.3 (fixed rule); Theorems 5.4 and 5.5 (inductions); §6 proofs. Only the fixed deterministic rule is used |
-| computer-assisted components | §5 Hypotheses (H4), (H3) and Remark 6.3 (H); §7.1 (what the proofs take from computation) |
+| computer-assisted components | §5 Hypotheses (H4), (H3) and Remark 6.2 (H); §7.1 (what the proofs take from computation) |
 | exact verification procedure | §7.2 manifests and hashing convention, §7.3 how the certificates were found, §7.4 how they were checked (conditions (i)-(v), reference checker, mutation tests, further checkers, same-model caveat), §7.5 checks outside the proof; Appendix A prints the 30-line checker |
 | computational environment | §8, with the reproduction command and a data-availability placeholder |
 | prior work | §9 (covering systems of Z; exact covering systems; IRDCS; MathOverflow) |
