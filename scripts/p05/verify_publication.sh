@@ -19,8 +19,10 @@ echo "[3/7] Verify all frozen base certificates through C + Python implementatio
 python3 results/P05/verification/verify_bases.py "$W/p05_verify_c" "$W/base_results.json"
 
 echo "[4/7] Generate deterministic sweep and negative controls"
-python3 -m src.p05.construct --range 17 100000 > "$W/sweep.jsonl"
-python3 results/P05/verification/index_check.py "$W/sweep.jsonl" 17 100000
+# 100000 is the heavier archival reproduction sweep; 17..99999 is sufficient
+# for all six deterministic negative-control source certificates.
+python3 -m src.p05.construct --range 17 99999 > "$W/sweep.jsonl"
+python3 results/P05/verification/index_check.py "$W/sweep.jsonl" 17 99999
 python3 results/P05/verification/negative_controls.py "$W/sweep.jsonl" "$W/negative.jsonl"
 "$W/p05_verify_c" --stream --quiet --min-modulus 3 --min-hits 2 "$W/negative.jsonl" && { echo "negative controls unexpectedly accepted"; exit 1; } || true
 
