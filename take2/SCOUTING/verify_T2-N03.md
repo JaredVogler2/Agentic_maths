@@ -106,7 +106,72 @@ girth exactly 4, so **27 <= h_4 <= 34** (resolves the scout's "TO BE CHECKED"; a
 KNOWN_RESULT / LIKELY_KNOWN, not a new result); (iii) *every* known small planar hypohamiltonian graph checked here has
 girth 4 and only 4- and 5-faces (EXPERIMENTAL_OBSERVATION on 5 graphs).
 
-TODO (2.2 reproduction of the generic lower-bound method; 2.3 cost extrapolation; 2.4 constructive-side pilot)
+### 2.2 Reproduction of the generic lower-bound method (VERIFIED_FINITE_RESULT; KNOWN_RESULT)
+
+(a) The authors' generator. GenHypohamiltonian 1.2.1 (https://caagt.ugent.be/hypoham/gen_hypohamiltonian-1.2.1.zip,
+downloaded 2026-09-26) built against nauty 2.8.8 (source https://users.cecs.anu.edu.au/~bdm/nauty/nauty2_8_8.tar.gz):
+`gcc -DWORDSIZE=32 -DMAXN=WORDSIZE -mpopcnt -O3 gen_hypohamiltonian.c planarity.c nautyW1.a -o gen_hypohamiltonian`.
+Command pattern: `python3 run_timed.py <timeout> out err ./gen_hypohamiltonian <n> [g4] [planar]`. Logs:
+`genhypo_runs/*.err`.
+
+| run | n | hypoham. found | published count | CPU here (s) | published time (s), Xeon E5-2690 2.9 GHz |
+|---|---|---|---|---|---|
+| general | 10/11/12/13/14/15/16 | 1/0/0/1/0/1/4 | 1/0/0/1/0/1/4 (GZ Tables 2–3) | 0.00/0.00/0.01/0.02/0.08/0.90/17.06 | n=16: 9 |
+| planar | 14/15/16/17/18 | 0/0/0/0/0 | 0 (GZ Table 7) | 0.13/0.78/4.41/21.59/146.84 | 16: 4; 17: 35; 18: 235 |
+| planar, girth >= 4 | 16/17/18/19 | 0/0/0/0 | 0 (GZ Table 8) | 0.30/1.14/4.44/22.47 | 2/11/35/231 |
+
+Intermediate-graph counts reported by the program (planar): 2,416 / 11,247 / 56,081 / 313,095 / 1,884,082 non-isomorphic
+graphs at the last level for n = 14..18; "Max num edges added" 9/11/14 for n = 16/17/18 equals GZ Table 7.
+
+(b) An independent route for tiny orders. plantri 5.5 (built from
+https://users.cecs.anu.edu.au/~bdm/plantri/plantri55.tar.gz) + own checker:
+`plantri -pg <n> | ./hypo_check -f` (all 3-connected planar graphs). Logs: `plantri_runs/`.
+
+| n | polyhedra (= OEIS A000944) | non-Hamiltonian (= OEIS A007033) | hypohamiltonian | CPU (s) |
+|---|---|---|---|---|
+| 8 | 257 | 0 | 0 | 0.01 |
+| 9 | 2,606 | 0 | 0 | 0.01 |
+| 10 | 32,300 | 0 | 0 | 0.07 |
+| 11 | 440,564 | 74 | 0 | 0.97 |
+| 12 | 6,384,634 | 1,600 | 0 | 14.84 |
+
+The non-Hamiltonian counts 74 and 1,600 agree with OEIS A007033 "Number of non-Hamiltonian polyhedra with n nodes"
+(https://oeis.org/A007033, queried 2026-09-26: 0,...,0,74,1600,43984,1032208,...), which independently validates the
+Hamiltonicity routine on ~6.8 million graphs. This route is hopeless beyond n ~ 14 (polyhedra grow ~16x per order).
+
+### 2.3 Cost of extending the lower bound (n = 23 would give h >= 24; n = 24 would give h >= 25)
+
+* **Via the M4f "structural reduction": impossible, cost undefined.** M4f is an excluded family (§1.1); enumerating it
+  proves nothing about h. (It was exhausted for n <= 39 in 2013 anyway.)
+* **Via all polyhedra (plantri):** n = 12 costs 15 s; ~16x per order => ~10^14 s at n = 23. INFEASIBLE.
+* **Via GenHypohamiltonian `planar` (the method of the 2017 proof).** Measured here: growth x6.0, x5.7, x4.9, x6.8 per
+  order for n = 14..18; this machine+version is 0.62x the published time at n = 17 and n = 18. Projection (scaling the
+  published Table 7 by 0.62): n = 19: ~770 s, n = 20: ~8,400 s, n = 21: ~68,000 s (~19 CPU-h). Published growth for
+  n = 18->19->20->21 is x5.3, x10.9, x8.1 (geometric mean 7.75); assuming x6 to x11 per further order:
+  n = 22: 4x10^5 – 7.5x10^5 s (110–210 CPU-h; this is the already-known case);
+  **n = 23: 2.4x10^6 – 8.2x10^6 s = 680–2,300 CPU-h** (4 dedicated cores: 1–3.5 weeks; the 1 core allowed here: 1–3 months);
+  **n = 24: 1.5x10^7 – 9x10^7 s = 4,000–25,000 CPU-h** (INFEASIBLE here).
+  These are EXTRAPOLATIONS from n <= 18 (not measured at n >= 19 for girth >= 3).
+* **Girth-4 variant h_4 (27 <= h_4 <= 34):** measured n = 16..19 (girth >= 4, planar): 0.30, 1.14, 4.44, 22.47 s
+  (this version is ~0.1x the published times). Published factors n = 19->22 are x7.1, x5.8, x5.6; projecting from
+  ~5,200 s at n = 22 with x5.7 per order: n = 27 (needed for h_4 >= 28) ~3x10^6 s ~ 870 CPU-h. INFEASIBLE here.
+
+### 2.4 Constructive-side pilot: local search around all known small examples (EXPERIMENTAL_OBSERVATION)
+
+`python3 local_search.py` (CPU 105 s; output `local_search/summary.txt`, `local_search/hits.g6`). Seeds: the 25
+planar hypohamiltonian graphs of orders 34–42 fetched from House of Graphs (IDs 1431, 17030, 17052, 17080, 17089,
+17093, 51018, 51071, 51073, 51074, 51092–51102, 51150–51153; IDs 51052 and 51067 were rejected by the
+planar/min-degree >= 3 seed filter and not used). Operations: contract 1 edge (n-1); contract 2 edges (seeds with
+n <= 34; n-2); delete a vertex and join two former neighbours (n-1); new vertex in a face joined to 3 or 4 boundary
+vertices (n+1); subdivide a face edge and join to another vertex of the face (n+1); "rung" = subdivide two edges of a
+face and join (n+2). Planarity and min degree >= 3 enforced; deduplicated with `nauty-labelg`.
+Result: 32,654 candidates, **13,756 non-isomorphic, 482 non-Hamiltonian, 0 hypohamiltonian** (orders 32..44,
+including Tsai's open orders 35, 36, 39 and the target orders 32, 33). So hypohamiltonicity is destroyed by every
+one-step local move tried: the known graphs are isolated under these moves, and a constructive search needs larger,
+structured moves (Tsai's "H-equivalence" replaces a 4-vertex attachment of the 30-vertex core H4 = HoG 51085) or a
+genuinely new generator.
+
+TODO (2.5 optional H4-completion search; verdict)
 
 ## Verdict
 
