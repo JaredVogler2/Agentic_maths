@@ -1,0 +1,52 @@
+[
+ {
+  "id": "pc_gen2_MG_LR_q3_m4_n5_marg",
+  "k": 2,
+  "src": "magog",
+  "tgt": "gog",
+  "dir": "LR",
+  "w": 1,
+  "q": 3,
+  "lib": "GEN2",
+  "mode": "select",
+  "m": 4,
+  "exc": true,
+  "ntrain": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "nval": [
+   6
+  ],
+  "nheld": [
+   7,
+   8
+  ],
+  "time_limit": 900,
+  "inverse": [
+   {
+    "dir": "RL",
+    "q": 3,
+    "w": 1,
+    "lib": "GEN2",
+    "mode": "select",
+    "m": 4,
+    "exc": true,
+    "time_limit": 600
+   },
+   {
+    "dir": "LR",
+    "q": 3,
+    "w": 1,
+    "lib": "GEN2",
+    "mode": "select",
+    "m": 4,
+    "exc": true,
+    "time_limit": 600
+   }
+  ],
+  "marginals": true
+ }
+]

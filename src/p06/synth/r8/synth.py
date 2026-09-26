@@ -26,8 +26,9 @@ Encoding (research/P06_SYNTH_R8.md sec. 3):
         SV[v,r,x] & C[v,r,cst]   -> E[v,r,x+cst]             (False if outside [1, c+1])
   * Target validity: every target inequality of F1 as a binary clause over E (within a column,
     and between consecutive columns, i.e. between a node and its parent).
-  * Injectivity (per n): optional eager seeding with all pairs of objects at L1 distance 1
-    (neighbours), then CEGAR -- decode, find objects with equal outputs, add "outputs differ"
+  * Injectivity (per n): all pairs eagerly for every training n with at most eager_max objects
+    (complete; default 450, i.e. n <= 5 for k <= 3); for larger n eager seeding with the pairs of
+    objects at L1 distance 1 (neighbours), then CEGAR -- decode, find objects with equal outputs, add "outputs differ"
     clauses for colliding pairs (shared Same[v1,v2,r] variables), re-solve.  Because
     |source(n)| = |target(n)|, valid + injective on a training n = bijective at that n.
   * Symmetry breaking on state names: BFS-canonical numbering over the cells ordered by
@@ -365,6 +366,43 @@ class Synth:
                     enc = CardEnc.equals(lits=lits, bound=bound, vpool=self.pool, encoding=EncType.seqcounter)
                     for cl in enc.clauses:
                         add(cl)
+        # ---- first-order marginals (implied by bijectivity): for every training n, column c, row r and value
+        #      y, #{sources X : Y(X)[r][c] = y} = #{targets Z : Z[r][c] = y}  (cardinality constraints over the
+        #      E literals, one input per object, so shared prefix nodes count with their multiplicity)
+        self.marg_constraints = 0
+        if self.cfg.get("marginals") and not fixed:
+            enc_t = getattr(EncType, self.cfg.get("marg_enc", "kmtotalizer"))
+            by_n = defaultdict(list)
+            for (n, X, path, _) in self.objs:
+                by_n[n].append(path)
+            for n, paths in by_n.items():
+                cnt = defaultdict(int)
+                for Z in T.objects(self.tgt, n, k):
+                    for r in range(k):
+                        for c, val in enumerate(Z[r]):
+                            cnt[(c, r, val)] += 1
+                for c in range(n):
+                    for r in range(min(k, n - c)):
+                        for val in range(1, c + 2):
+                            bound = cnt.get((c, r, val), 0)
+                            lits = []
+                            for path in paths:
+                                vid = next(u for u in path if self.nd_c[u] == c)
+                                lits.append(v("E", vid, r, val))
+                            if bound == 0:
+                                for L in set(lits):
+                                    add([-L])
+                                continue
+                            if bound == len(lits):
+                                for L in set(lits):
+                                    add([L])
+                                continue
+                            self.flush()
+                            encd = CardEnc.equals(lits=lits, bound=bound, vpool=self.pool, encoding=enc_t)
+                            for cl in encd.clauses:
+                                add(cl)
+                            self.marg_constraints += 1
+            self.flush()
         # ---- symmetry breaking (BFS-canonical state numbering)
         if self.symbreak and Q > 1:
             cells = [(q, kap) for q in range(Q) for kap in range(nk)]
@@ -404,13 +442,29 @@ class Synth:
                         else:
                             add([-pj, v("pre", j, min(idx - 1, lastj))])
         self.flush()
-        # ---- eager injectivity seeding: pairs of objects at L1 distance 1
+        # ---- eager injectivity: all pairs for every training n with at most eager_max objects (complete),
+        #      and pairs of objects at L1 distance 1 for the other n (seeding for CEGAR)
         self.seeded_pairs = 0
-        if not fixed and self.seed_nbr:
+        self.eager_ns = []
+        if not fixed:
             by_n = defaultdict(dict)
             for i, o in enumerate(self.objs):
                 by_n[o[0]][o[1]] = i
+            eager_max = self.cfg.get("eager_max", 450)
             for n, idx in by_n.items():
+                if len(idx) <= eager_max:
+                    self.eager_ns.append(n)
+                    lst = sorted(idx.values())
+                    for a in range(len(lst)):
+                        for b in range(a + 1, len(lst)):
+                            for cl in self.distinct_clauses(lst[a], lst[b]):
+                                add(cl)
+                            self.seeded_pairs += 1
+            self.flush()
+        if not fixed and self.seed_nbr:
+            for n, idx in by_n.items():
+                if n in self.eager_ns:
+                    continue
                 for X, i in idx.items():
                     for r in range(k):
                         for c in range(len(X[r])):
