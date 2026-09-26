@@ -184,7 +184,37 @@ Necessary congruences found (EXPERIMENTAL_OBSERVATION, exhaustive finite check m
   normal budget; a Booker-type sieve in C (loop over s = y+z and the roots of f mod s, no factoring; cost ~ B log B for
   the box max(|x|,|y|,|z|) <= B) is the only way to go further, and would still need CPU-days per decade of B.
 
-TODO (fibration pilot follows)
+### 2.3 Fibration pilot: genus-1 fibres, integral points via ellrank (`fibration.gp`)
+* **Fibres used.** E1/E3/E5: fixing z = c gives c y^2 + c^2 y = f(x), i.e. Y^2 = 4c f(x) + c^4 with Y = 2cy + c^2;
+  fixing y + z = s gives W^2 = s^4 - 4s f(x) with W = s(y-z) — **the same curve with c = -s**, so one family
+  E_c : Y^2 = 4c f(x) + c^4 (c != 0) carries both fibrations, with two integrality filters (z = c: 2c | Y - c^2;
+  y+z = -c: c | Y and Y/c = c mod 2). Weierstrass model V^2 = U^3 + 4c c2 U^2 + 16c^2 c3 c1 U + 16c^2 c3^2 (4c c0 + c^4),
+  U = 4c c3 x, V = 4c c3 Y. E2: fixing x = c gives v^2 = u^3 - 3c u^2 - 27c^3(1+2c^3), u = -3cz, v = 9c^2 y (only c
+  allowed by 2.1: odd, c != 2 mod 3, 5 and 7 not dividing c). E4 has no genus-1 coordinate slices (fixing x, y or z
+  gives finitely many points: definite form / x | y^2-2 / 3x-1 | 9z^2+53); its genus-1 fibration is Browning's
+  k-family (Pell conic + square condition), not run (see 2.5).
+* **Method per curve:** `ellrank` (2-descent; alarm 40 s), `ellsaturation` at primes <= 50, `ellratpoints` to naive
+  height 10^4, then all n1 G1 + ... + nr Gr + T with |ni| <= 40/15/6/3/2 for rank 1/2/3/4/5 and T torsion; keep the
+  integral points, map them back, verify exactly. Heuristic (not a proof of completeness of the integral points).
+* **Validation (known cases):** on the modified equations yz(y+z) = x^3+x^2+3x+c0 (c0 = 1, 3), fibres |c| <= 6, the
+  fibration recovered **every** direct-search solution (|x| <= 10^4) lying in those fibres (14/14 and 18/18); on
+  2x^3+3xy^2+z^3+z^2+2 = 0 it recovered all 3 direct-search solutions in the non-singular fibres x = c, |c| <= 15
+  (the fibre x = -1 is singular (genus 0, infinitely many solutions) and is reported as such)
+  (`fib_validate.txt`, `fib_validate_direct.txt`, `fib_validate_compare.py` -> `fib_validate_compare.out`: OK).
+* **Results (`fib_results_C30.txt`, `fib_results.txt`, summary `fib_summary.out`; 26 s + 86 s):**
+
+| equation | fibres | curves | rank >= 1 proven | generators found | admissible integral points | largest coordinate | solutions |
+|---|---|---|---|---|---|---|---|
+| E1 | z = c and y+z = -c, 1 <= abs(c) <= 100 | 200 | 119 | 60 | 16 | abs(x) = 32 | none |
+| E3 | same | 200 | 111 | 57 | 36 | abs(x) = 7 | none |
+| E5 | same | 200 | 111 | 57 | 69 | abs(x) = 32 | none |
+| E2 | x = c, abs(c) <= 600, admissible c | 275 | 161 | 27 | 16 | abs(z) = 0 | none |
+
+  (The "admissible integral points" all map to non-solutions or to tiny x; they are integral points of E_c that fail
+  the divisibility filters.) About half of the positive-rank fibres have generators too large for `ellrank`'s
+  search; for the rank-1 ones, Heegner points were tried next (2.4).
+
+TODO (Heegner + heuristic follow)
 
 ## Verdict
 
