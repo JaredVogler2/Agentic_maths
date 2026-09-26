@@ -1,0 +1,17 @@
+  ***   Warning: new maximum stack size = 2000003072 (1907.352 Mbytes).
+  ***   Warning: increasing stack size to 16000000.
+hub ['-3959/1044', '-28768/8325', '-15200/9657']: rank 5 [5,5] certified=True torsion [2, 2] translates 1 regulator 439.7 (MW 0.3s)
+  50000 points (visited 54015, radius 695.4116448796152, complete True) in 4.6s
+  sieve: 1249975000 pairs -> 45144 survivors -> 45143 edges (0.44s sieve, 0.12s exact)
+  objects: 2 K3, 1 K4-e, 0 K4, 0 multi; 6.0s total
+hub             ['-3959/1044', '-28768/8325', '-15200/9657']  (id 89bad34c591a142a)
+rank            5 [5,5] certified=True torsion [2, 2] translates 1 regulator 439.706 saturation < 1000
+points          50000 kept (54015 visited) region radius 695.4116448796152 complete=True certified=True
+sieve           1249975000 pairs -> 45144 survivors -> 45143 edges (45139 R-edges, 4 other, 0 zero-square)
+checks          R-pairs 45139/45139 confirmed (R in <G, E_tors>); random sample 20000 pairs (0 true)
+objects         {'K3': 2, 'K4_minus_edge': 1, 'K4': 0, 'quintuple_multi': 0}
+  almost_septuple  Q=['-3959/1044', '-28768/8325', '-15200/9657', '-28971/68644', '25893/107300'] x=140833/670625 y=-3139475/5875748  [verifiers ok=True] NEW (not in known.py / corpus)
+  sextuple         ['-3959/1044', '-28768/8325', '-15200/9657', '-28971/68644', '140833/670625', '25893/107300']  [verifiers ok=True] NEW (not in known.py / corpus)
+  sextuple         ['-3959/1044', '-28768/8325', '-15200/9657', '-28971/68644', '25893/107300', '-3139475/5875748']  [verifiers ok=True] NEW (not in known.py / corpus)
+coverage        Every x != 0, x not in T, with T u {x} Diophantine (0 accepted as a square), whose point on E_{-3959/1044,-28768/8325,-15200/9657} has canonical height hhat <= 695.411645, is among the 50000 hub points. Hence every sextuple T u {u,v,w}, almost-septuple (T u {u,v}; x, y) and septuple T u {u1,..,u4} whose non-hub elements all have hhat <= 695.411645 on E_{-3959/1044,-28768/8325,-15200/9657} is listed (as a K3, a K4 minus an edge, a K4), under assumptions (A1)-(A4).
+timing          {'mw_seconds': 0.283, 'enumeration_seconds': 4.608, 'points_per_second': 12007.154, 'residue_seconds': 0.18, 'sieve_seconds': 0.441, 'confirm_seconds': 0.117, 'checks_seconds': 0.233, 'graph_seconds': 0.06, 'verify_seconds': 0.063, 'total_seconds': 5.987}

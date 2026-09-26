@@ -1,0 +1,17 @@
+  ***   Warning: new maximum stack size = 2000003072 (1907.352 Mbytes).
+  ***   Warning: increasing stack size to 16000000.
+hub ['-4075104/2605085', '-11935/10443', '1325/2604']: rank 7 [7,7] certified=True torsion [2, 2] translates 1 regulator 2.16e+05 (MW 0.6s)
+  50000 points (visited 54054, radius 398.0454922913523, complete True) in 2.4s
+  sieve: 1249975000 pairs -> 37627 survivors -> 37627 edges (0.40s sieve, 0.08s exact)
+  objects: 2 K3, 1 K4-e, 0 K4, 0 multi; 3.9s total
+hub             ['-4075104/2605085', '-11935/10443', '1325/2604']  (id 365da3544a1c4eed)
+rank            7 [7,7] certified=True torsion [2, 2] translates 1 regulator 215968 saturation < 1000
+points          50000 kept (54054 visited) region radius 398.0454922913523 complete=True certified=True
+sieve           1249975000 pairs -> 37627 survivors -> 37627 edges (37623 R-edges, 4 other, 0 zero-square)
+checks          R-pairs 37623/37623 confirmed (R in <G, E_tors>); random sample 20000 pairs (1 true)
+objects         {'K3': 2, 'K4_minus_edge': 1, 'K4': 0, 'quintuple_multi': 0}
+  almost_septuple  Q=['-4075104/2605085', '-11935/10443', '1325/2604', '-713/420', '6240/10633'] x=357/620 y=-1086267/1146380  [verifiers ok=True] in corpus
+  sextuple         ['-4075104/2605085', '-11935/10443', '1325/2604', '-713/420', '357/620', '6240/10633']  [verifiers ok=True] in corpus
+  sextuple         ['-4075104/2605085', '-11935/10443', '1325/2604', '-713/420', '6240/10633', '-1086267/1146380']  [verifiers ok=True] in corpus
+coverage        Every x != 0, x not in T, with T u {x} Diophantine (0 accepted as a square), whose point on E_{-4075104/2605085,-11935/10443,1325/2604} has canonical height hhat <= 398.045492, is among the 50000 hub points. Hence every sextuple T u {u,v,w}, almost-septuple (T u {u,v}; x, y) and septuple T u {u1,..,u4} whose non-hub elements all have hhat <= 398.045492 on E_{-4075104/2605085,-11935/10443,1325/2604} is listed (as a K3, a K4 minus an edge, a K4), under assumptions (A1)-(A4).
+timing          {'mw_seconds': 0.6, 'enumeration_seconds': 2.352, 'points_per_second': 24136.591, 'residue_seconds': 0.171, 'sieve_seconds': 0.402, 'confirm_seconds': 0.081, 'checks_seconds': 0.217, 'graph_seconds': 0.056, 'verify_seconds': 0.063, 'total_seconds': 3.944}

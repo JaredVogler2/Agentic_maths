@@ -1,0 +1,17 @@
+  ***   Warning: new maximum stack size = 2000003072 (1907.352 Mbytes).
+  ***   Warning: increasing stack size to 16000000.
+hub ['-6204/455', '-3536/5145', '-1300/7581']: rank 6 [6,6] certified=True torsion [2, 2] translates 1 regulator 1169 (MW 0.4s)
+  50000 points (visited 53912, radius 348.7044218503721, complete True) in 1.8s
+  sieve: 1249975000 pairs -> 39125 survivors -> 39125 edges (0.35s sieve, 0.07s exact)
+  objects: 2 K3, 1 K4-e, 0 K4, 0 multi; 3.2s total
+hub             ['-6204/455', '-3536/5145', '-1300/7581']  (id 162a86c099f6c1c2)
+rank            6 [6,6] certified=True torsion [2, 2] translates 1 regulator 1168.63 saturation < 1000
+points          50000 kept (53912 visited) region radius 348.7044218503721 complete=True certified=True
+sieve           1249975000 pairs -> 39125 survivors -> 39125 edges (39120 R-edges, 5 other, 0 zero-square)
+checks          R-pairs 39120/39120 confirmed (R in <G, E_tors>); random sample 20000 pairs (0 true)
+objects         {'K3': 2, 'K4_minus_edge': 1, 'K4': 0, 'quintuple_multi': 0}
+  almost_septuple  Q=['-6204/455', '-3536/5145', '-1300/7581', '-19908/65', '-2275/192'] x=-34397/87360 y=-48351/29120  [verifiers ok=True] in corpus
+  sextuple         ['-6204/455', '-3536/5145', '-1300/7581', '-19908/65', '-2275/192', '-48351/29120']  [verifiers ok=True] in corpus
+  sextuple         ['-6204/455', '-3536/5145', '-1300/7581', '-19908/65', '-2275/192', '-34397/87360']  [verifiers ok=True] in corpus
+coverage        Every x != 0, x not in T, with T u {x} Diophantine (0 accepted as a square), whose point on E_{-6204/455,-3536/5145,-1300/7581} has canonical height hhat <= 348.704422, is among the 50000 hub points. Hence every sextuple T u {u,v,w}, almost-septuple (T u {u,v}; x, y) and septuple T u {u1,..,u4} whose non-hub elements all have hhat <= 348.704422 on E_{-6204/455,-3536/5145,-1300/7581} is listed (as a K3, a K4 minus an edge, a K4), under assumptions (A1)-(A4).
+timing          {'mw_seconds': 0.394, 'enumeration_seconds': 1.799, 'points_per_second': 31474.307, 'residue_seconds': 0.188, 'sieve_seconds': 0.347, 'confirm_seconds': 0.072, 'checks_seconds': 0.252, 'graph_seconds': 0.068, 'verify_seconds': 0.07, 'total_seconds': 3.193}
