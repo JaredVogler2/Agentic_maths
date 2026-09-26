@@ -47,11 +47,14 @@ def short_cycles(G, maxlen=6):
 
 n, E = petersen(); PG = nx.Graph(E); SC = short_cycles(PG)
 k = int(sys.argv[1]) if len(sys.argv) > 1 else 3
+maxD = int(sys.argv[2]) if len(sys.argv) > 2 else 99
+tlim = float(sys.argv[3]) if len(sys.argv) > 3 else 1e9
 t0 = time.time()
 pieces = []   # (S tuple, D tuple, patterns)
 for S in itertools.combinations(range(10), k):
     inner = [e for e in E if e[0] in S and e[1] in S]
-    for r in range(len(inner) + 1):
+    if time.time() - t0 > tlim: print('time limit hit at S =', S); break
+    for r in range(min(len(inner), maxD) + 1):
         for D in itertools.combinations(inner, r):
             H = PG.copy(); H.remove_edges_from(D)
             # every cycle of length <= 6 in H must meet S (cycles of H are cycles of P avoiding D)
@@ -60,6 +63,11 @@ for S in itertools.combinations(range(10), k):
             B = boundary_patterns(n, HE, S)
             pieces.append((S, D, frozenset(B)))
 print('k=%d: transversal pieces (S,D) = %d, pattern-set sizes: %s  (%.1fs)' % (k, len(pieces), sorted(set(len(p[2]) for p in pieces)), time.time() - t0))
+full = 4 ** (k - 1) - 1
+from collections import Counter
+print('pattern-set size distribution (size: count):', sorted(Counter(len(p[2]) for p in pieces).items()), ' max possible =', full)
+print('pieces with |B| <= full/2 (necessary for a disjoint pair):', sum(1 for p in pieces if 2 * len(p[2]) <= full))
+if min(len(p[2]) for p in pieces) * 2 > full: print('=> no two pieces can have disjoint pattern sets: every 2-piece gluing has a NZ Z2^2-flow'); sys.exit(0)
 found = []
 perms = list(itertools.permutations(range(k)))
 for (S1, D1, B1), (S2, D2, B2) in itertools.product(pieces, repeat=2):
