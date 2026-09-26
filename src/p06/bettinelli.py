@@ -796,9 +796,34 @@ def verify_ell(n: int, ell: int) -> dict:
     return rep
 
 
-def _module_sha256() -> str:
+# The functions that define the maps (dictionary + Sec. 3-4 + canonical wrappers + hooks).  Their
+# source hash is recorded next to the whole-file hash, so that certificates stay attributable when
+# only the analysis sections of this file change later.  Both hashes are taken ONCE, when the
+# module is imported (see the end of the module), so that they describe the code that is actually
+# running even if the file is edited while a long job runs.
+MAP_FUNCTIONS = ("magog_to_bet", "bet_to_magog", "gog_to_bet", "bet_to_gog", "phi_bet", "psi_bet",
+                 "phi", "psi", "cert_forward", "cert_inverse")
+_HASHES: Dict[str, str] = {}
+
+
+def _compute_hashes() -> None:
+    import inspect
     with open(os.path.abspath(__file__), "rb") as f:
-        return hashlib.sha256(f.read()).hexdigest()
+        _HASHES["file"] = hashlib.sha256(f.read()).hexdigest()
+    h = hashlib.sha256()
+    for name in MAP_FUNCTIONS:
+        h.update(inspect.getsource(globals()[name]).encode())
+    _HASHES["map"] = h.hexdigest()
+
+
+def _module_sha256() -> str:
+    """SHA-256 of this file as it was when the module was imported."""
+    return _HASHES["file"]
+
+
+def map_source_sha256() -> str:
+    """SHA-256 of the source text of MAP_FUNCTIONS, as it was when the module was imported."""
+    return _HASHES["map"]
 
 
 def write_certificate_stream(path: str, n: int) -> dict:
@@ -811,7 +836,7 @@ def write_certificate_stream(path: str, n: int) -> dict:
               "map": "Bettinelli Psi_n (Gog->Magog), arXiv:1512.03305v2 / SLC 75 B75e, "
                      "third case read as g_{1,n} = g_{2,n-1}",
               "source": "src/p06/bettinelli.py", "source_sha256": _module_sha256(),
-              "paper_pdf_sha256": PAPER_PDF_SHA256}
+              "map_source_sha256": map_source_sha256(), "paper_pdf_sha256": PAPER_PDF_SHA256}
     h = hashlib.sha256()
     written = 0
     t0 = time.time()
@@ -864,6 +889,159 @@ def write_canonical_lines(path: str, n: int) -> int:
             f.write(canonical_line(n, G, M))
             k += 1
     return k
+
+
+# ======================================================================================
+# 8b. Cross-implementation comparisons and streaming-log summaries
+# ======================================================================================
+
+R2_DIR = os.path.join(SRC, "p06", "synth", "r2")
+STREAM_DIR = os.path.join(ROOT, "results", "P06", "bettinelli", "stream")
+
+
+def compare_r2(nmin: int, nmax: int) -> dict:
+    """Object-by-object comparison with synthesis agent R2's independent re-implementation of
+    Bettinelli in frame F1 (src/p06/synth/r2/f1.py, imported read-only): for every canonical
+    Magog c, Phi_n(c) = R2's bett_magog_to_gog(c) and the case numbers agree; for every canonical
+    Gog d, Psi_n(d) = R2's bett_gog_to_magog(d)."""
+    if R2_DIR not in sys.path:
+        sys.path.insert(0, R2_DIR)
+    import f1 as r2f1  # noqa: E402  (read-only use of another agent's module)
+    with open(os.path.join(R2_DIR, "f1.py"), "rb") as f:
+        r2sha = hashlib.sha256(f.read()).hexdigest()
+    rows = []
+    for n in range(nmin, nmax + 1):
+        t0 = time.time()
+        rec = {"n": n, "magog": 0, "magog_agree": 0, "case_agree": 0, "gog": 0, "gog_agree": 0,
+               "first_disagreement": None}
+        for c in gm.iter_magog_trapezoids(n, 2):
+            rec["magog"] += 1
+            G, case, _ = phi_bet(magog_to_bet(c))
+            d = bet_to_gog(G)
+            x, y, case_r2 = r2f1.bett_phi_f1(tuple(c[0]), tuple(c[1]))
+            d2 = r2f1.f1_to_gog((x, y), n, 2)
+            if d2 == d:
+                rec["magog_agree"] += 1
+            elif rec["first_disagreement"] is None:
+                rec["first_disagreement"] = {"magog": gm.to_json(c), "ours": gm.to_json(d), "r2": gm.to_json(d2)}
+            rec["case_agree"] += (case_r2 == case)
+        for d in gm.iter_gog_trapezoids(n, 2):
+            rec["gog"] += 1
+            c = psi(n, d)
+            c2 = tuple(tuple(r) for r in r2f1.bett_gog_to_magog(n, 2, d))
+            if c2 == c:
+                rec["gog_agree"] += 1
+            elif rec["first_disagreement"] is None:
+                rec["first_disagreement"] = {"gog": gm.to_json(d), "ours": gm.to_json(c), "r2": gm.to_json(c2)}
+        rec["all_agree"] = (rec["magog_agree"] == rec["magog"] == rec["case_agree"]
+                            and rec["gog_agree"] == rec["gog"] == rec["magog"] == gm.count_gog_dp(n, 2))
+        rec["seconds"] = round(time.time() - t0, 2)
+        rows.append(rec)
+    return {"r2_module": "src/p06/synth/r2/f1.py", "r2_module_sha256": r2sha, "per_n": rows,
+            "all_agree": all(r["all_agree"] for r in rows)}
+
+
+def _read_stream_log(path: str) -> dict:
+    """Parse one run_stream log: header line, program JSON lines, exit line."""
+    out = {"file": os.path.relpath(path, ROOT), "sides": {}, "header": None, "exit": None}
+    with open(path) as f:
+        for ln in f:
+            ln = ln.strip()
+            if not ln:
+                continue
+            rec = json.loads(ln)
+            if rec.get("header"):
+                out["header"] = rec
+            elif "side" in rec:
+                out["sides"][rec["side"]] = rec
+            elif "exit" in rec:
+                out["exit"] = rec["exit"]
+                out["wall_seconds"] = rec.get("wall_seconds")
+            elif "cpu_seconds_magog" in rec:
+                out["cpu"] = rec
+    return out
+
+
+def stream_summary(paths: Sequence[str], verify_json: Optional[str] = None) -> dict:
+    """Combine streaming logs (bettinelli_stream.c and bettinelli_stream_lm.c) per (impl, n, side),
+    adding split parts (counts and cases add; FNV sums add mod 2^64; xors combine by xor), and check:
+    zero errors and exit 0; count = count_gog_dp = count_magog_dp (= OEIS A006947 where listed);
+    per implementation, the Magog-side and Gog-side case distributions and digests agree; across
+    implementations, the raw digests agree; the text digests agree with Python's verify_n digests."""
+    agg: Dict[Tuple[str, int, str], dict] = {}
+    problems: List[str] = []
+    logs = []
+    for p in sorted(paths):
+        L = _read_stream_log(p)
+        logs.append({"file": L["file"], "exit": L["exit"], "wall_seconds": L.get("wall_seconds"),
+                     "source_sha256": (L["header"] or {}).get("source_sha256"),
+                     "command": (L["header"] or {}).get("command")})
+        if L["exit"] != 0:
+            problems.append(f"{L['file']}: exit {L['exit']}")
+        impl = (L["header"] or {}).get("impl", "?")
+        for side, rec in L["sides"].items():
+            key = (impl, rec["n"], side)
+            a = agg.setdefault(key, {"count": 0, "errors": 0, "cases": [0, 0, 0], "kappa": Counter(),
+                                     "raw_sum": 0, "raw_xor": 0, "txt_sum": 0, "txt_xor": 0,
+                                     "has_text": True, "splits": [], "cpu_seconds": 0.0})
+            a["count"] += rec["count"]
+            a["errors"] += rec["errors"]
+            a["cases"] = [u + v for u, v in zip(a["cases"], rec["cases"])]
+            a["kappa"].update({int(k): v for k, v in rec["kappa"].items()})
+            a["raw_sum"] = (a["raw_sum"] + int(rec["raw_fnv_sum"], 16)) & MASK64
+            a["raw_xor"] ^= int(rec["raw_fnv_xor"], 16)
+            if "fnv_sum" in rec:
+                a["txt_sum"] = (a["txt_sum"] + int(rec["fnv_sum"], 16)) & MASK64
+                a["txt_xor"] ^= int(rec["fnv_xor"], 16)
+            else:
+                a["has_text"] = False
+            a["splits"].append(rec.get("split"))
+            cpu = L.get("cpu", {})
+            a["cpu_seconds"] += cpu.get(f"cpu_seconds_{side}", 0.0)
+    pyd = {}
+    if verify_json:
+        with open(verify_json) as f:
+            for r in json.load(f)["per_n"]:
+                if "digest_magog_side" in r:
+                    pyd[r["n"]] = r["digest_magog_side"]
+    per = []
+    for (impl, n, side), a in sorted(agg.items()):
+        splits = sorted(set(a["splits"]))
+        if len(splits) != len(a["splits"]):
+            problems.append(f"{impl} n={n} {side}: a split part was counted twice {a['splits']}")
+        cg, cm = gm.count_gog_dp(n, 2), gm.count_magog_dp(n, 2)
+        oeis = gm.a006947_n2(n)
+        rec = {"impl": impl, "n": n, "side": side, "count": a["count"], "errors": a["errors"],
+               "cases": a["cases"], "kappa": {str(k): a["kappa"][k] for k in sorted(a["kappa"])},
+               "raw_fnv_sum": f"{a['raw_sum']:016x}", "raw_fnv_xor": f"{a['raw_xor']:016x}",
+               "count_gog_dp": cg, "count_magog_dp": cm, "oeis_A006947": oeis,
+               "cpu_seconds": round(a["cpu_seconds"], 1), "parts": len(a["splits"])}
+        if a["has_text"]:
+            rec["text_fnv_sum"], rec["text_fnv_xor"] = f"{a['txt_sum']:016x}", f"{a['txt_xor']:016x}"
+            if n in pyd:
+                rec["text_digest_equals_python_verify_n"] = (
+                    pyd[n] == {"count": a["count"], "fnv_sum": rec["text_fnv_sum"], "fnv_xor": rec["text_fnv_xor"]})
+                if not rec["text_digest_equals_python_verify_n"]:
+                    problems.append(f"{impl} n={n} {side}: text digest differs from Python verify_n")
+        rec["count_ok"] = (a["count"] == cg == cm) and (oeis is None or oeis == cg)
+        if not rec["count_ok"]:
+            problems.append(f"{impl} n={n} {side}: count {a['count']} vs DP {cg}/{cm}, OEIS {oeis}")
+        if a["errors"]:
+            problems.append(f"{impl} n={n} {side}: {a['errors']} errors")
+        per.append(rec)
+    by_n: Dict[int, List[dict]] = defaultdict(list)
+    for r in per:
+        by_n[r["n"]].append(r)
+    cross = []
+    for n, rs in sorted(by_n.items()):
+        digs = {(r["impl"], r["side"]): (r["raw_fnv_sum"], r["raw_fnv_xor"], r["count"]) for r in rs}
+        cases = {(r["impl"], r["side"]): tuple(r["cases"]) for r in rs}
+        agree = len(set(digs.values())) == 1 and len(set(cases.values())) == 1
+        if not agree:
+            problems.append(f"n={n}: digests or case distributions differ across sides/implementations: {digs}")
+        cross.append({"n": n, "runs": sorted(f"{i}:{s}" for i, s in digs), "raw_digest_and_cases_agree": agree})
+    return {"logs": logs, "per_impl_n_side": per, "cross_checks": cross, "problems": problems,
+            "all_ok": not problems}
 
 
 # ======================================================================================
@@ -1198,7 +1376,8 @@ def _dump(obj, path: Optional[str]) -> None:
 def _meta(argv) -> dict:
     head = subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     return {"command": "python3 src/p06/bettinelli.py " + " ".join(argv), "git_head": head,
-            "source_sha256": _module_sha256(), "gogmagog_sha256": hashlib.sha256(
+            "source_sha256": _module_sha256(), "map_source_sha256": map_source_sha256(),
+            "gogmagog_sha256": hashlib.sha256(
                 open(os.path.join(HERE, "gogmagog.py"), "rb").read()).hexdigest(),
             "python": sys.version.split()[0], "date_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
 
@@ -1280,6 +1459,14 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     s.add_argument("--nmin", type=int, default=3)
     s.add_argument("--nmax", type=int, default=9)
     s.add_argument("--out")
+    s = sub.add_parser("compare-r2", help="object-by-object comparison with R2's F1 re-implementation")
+    s.add_argument("--nmin", type=int, default=3)
+    s.add_argument("--nmax", type=int, default=8)
+    s.add_argument("--out")
+    s = sub.add_parser("stream-summary", help="combine and check the C streaming-verifier logs")
+    s.add_argument("--logs", nargs="*", help="log files (default: results/P06/bettinelli/stream/*.jsonl)")
+    s.add_argument("--verify-json", help="output of `verify` (Python text digests, n <= 10)")
+    s.add_argument("--out")
     s = sub.add_parser("k3", help="probes of the natural next step for k = 3")
     s.add_argument("--nmin", type=int, default=4)
     s.add_argument("--nmax", type=int, default=7)
@@ -1332,8 +1519,22 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         r["meta"] = _meta(argv)
         _dump(r, args.out)
         return 0
+    if args.cmd == "compare-r2":
+        r = compare_r2(args.nmin, args.nmax)
+        r["meta"] = _meta(argv)
+        _dump(r, args.out)
+        return 0 if r["all_agree"] else 1
+    if args.cmd == "stream-summary":
+        import glob
+        logs = args.logs or sorted(glob.glob(os.path.join(STREAM_DIR, "*.jsonl")))
+        r = stream_summary(logs, args.verify_json)
+        r["meta"] = _meta(argv)
+        _dump(r, args.out)
+        return 0 if r["all_ok"] else 1
     return 2
 
+
+_compute_hashes()
 
 if __name__ == "__main__":
     sys.exit(main())

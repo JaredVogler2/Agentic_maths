@@ -372,7 +372,7 @@ class TestCertificates(unittest.TestCase):
                 hdr = json.loads(f.readline())
             pairs = [(d, B.cert_forward(n, 2, d)) for d in gm.iter_gog_trapezoids(n, 2)]
             p2 = os.path.join(self.tmp, f"g{n}.jsonl")
-            meta = {k: hdr[k] for k in ("source", "source_sha256", "paper_pdf_sha256")}
+            meta = {k: hdr[k] for k in ("source", "source_sha256", "map_source_sha256", "paper_pdf_sha256")}
             gm.write_certificate(p2, n, 2, pairs, hdr["map"], meta)
             with open(p1, "rb") as f1, open(p2, "rb") as f2:
                 self.assertEqual(f1.read(), f2.read())
