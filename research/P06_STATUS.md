@@ -106,6 +106,31 @@ construction exists.
     Conjecture 7′, which is open as far as we found.
   * An adversarial falsifier follows each.
 
+**Update (2026-09-26, 16:40 UTC).** A usage limit (13:10–16:20 UTC) and a container restart stopped every P06
+agent. Round 2 (R8, R3) was relaunched at 16:30 UTC with resumption notes. To make the usage window last, at most two
+agents now run at a time. The falsifiers, the features stage and the review are folded into one referee pass at the
+end.
+* **R2 finished** (`research/P06_SYNTH_R2.md`). The tail-swap route is not viable in this form:
+  * no program passes n = 4 (about 10⁹ evaluations, with the pruning corrected and re-run);
+  * no Bettinelli-type end rule exists for the objects that have no conflict, which are 86 / 77 / 69 % of
+    Magog(n,3) at n = 5 / 6 / 7;
+  * no scanned conflict-position statistic is equidistributed on Magog(7,3) and Gog(7,3).
+* **Bettinelli reproduction** (`research/P06_BETTINELLI_NOTES.md`; some sections still to be finalised).
+  * Certificates for n = 3..10 are accepted by both checkers. R2's F1 implementation agrees with it object by
+    object for n ≤ 9.
+  * Bettinelli's §6 extension to (ℓ,n,2) has a gap for ℓ ≥ 1; the repair k := 1 fixes it (PROOF_DRAFT; checked for
+    ℓ ≤ 3, n ≤ 7).
+  * Structure: Φ = "crossed identity, then slide a pivot slot left by local 3-cell moves until the result is valid"
+    (PROOF_DRAFT; checked exhaustively).
+  * Krattenthaler's (s,t) moves like the k = 1 identity: (s,t)(Φ(M)) = (t′−δ, s′+ε), an exact swap on 86 % of
+    objects.
+* **Biane–Cheballah reproduction** (`research/P06_BC_NOTES.md`).
+  * CB12 is reproduced for n ≤ 9, and the certificates are accepted by both checkers.
+  * Six printed statements fail. The main one is that **BC14 Conjecture 8.1 is false in its α part (n = 6)**;
+    the journal version drops that statistic.
+  * BC16's refined pentagon conjecture holds for all 120 parameter sets at n = 8.
+  * At k = 3, most BC features are count-compatible, but their repair moves are too weak.
+
 **Stopping rule (fixed in advance).** P06 will be declared computationally out of reach for this project, and the
 final report written, if both of these hold:
 * round 2 and at most one more round, seeded by the falsifiers' recommendations, produce no rule that survives the
