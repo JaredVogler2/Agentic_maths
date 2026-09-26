@@ -43,13 +43,14 @@ int main(int argc,char**argv){
   printf("start L=%d f=%.1f U=%ld gfull=%d\n",L,f,U,gf); fflush(stdout); long round=0;
   while(1){
     double el=(double)(clock()-t0)/CLOCKS_PER_SEC; if(el>secs) break;
-    if(U==0 && gf<=L){ printf("UNIVERSAL L=%d t=%.1fs evals=%lld word=",L,el,evals); prw(w,L); printf("\n"); fflush(stdout);
+    if(U==0 && gf<=L){ printf("UNIVERSAL L=%d t=%.1fs evals=%lld word=",L,(double)(clock()-t0)/CLOCKS_PER_SEC,evals); prw(w,L); printf("\n"); fflush(stdout);
       if(L<=Lt) break;
       int bi=0; double bh=1e18; for(int i=0;i<L;i++){int k=0; for(int j=0;j<L;j++) if(j!=i) tw[k++]=w[j]; int gg; long uu; double h=eval(tw,L-1,&gg,&uu); if(h<bh){bh=h;bi=i;}}
       for(int j=bi;j<L-1;j++) w[j]=w[j+1]; L--; f=eval(w,L,&gf,&U); bf=f; memcpy(bw,w,sizeof(int)*L);
       printf("descend: deleted pos %d -> L=%d f=%.1f U=%ld\n",bi,L,f,U); fflush(stdout); }
     round++;
     for(long it=0;it<iters;it++){
+      if((it&1023)==0 && (double)(clock()-t0)/CLOCKS_PER_SEC>secs) break;
       double T=T0*pow(T1/T0,(double)it/iters); int mv=rnd()%10,i=rnd()%L,j=rnd()%L; memcpy(tw,w,sizeof(int)*L);
       if(mv<4){int c=rnd()%(n-1); if(c>=w[i])c++; tw[i]=c;}
       else if(mv<8){int c=(rnd()&1)?w[i]:(int)(rnd()%n),k=0,tmp[MAXL]; for(int q=0;q<L;q++) if(q!=i) tmp[k++]=w[q]; k=0; for(int q=0;q<L;q++){ if(q==j) tw[q]=c; else tw[q]=tmp[k++]; }}
