@@ -7,10 +7,12 @@ This is the primary exact Python layer for P06. It contains:
 * canonical encodings;
 * a checker for bijection certificates.
 
-It uses only the standard library, plus numpy in the certificate checker and `packed_array`.
+It uses only the standard library, plus numpy in the certificate checker, `packed_array` and the constant-term counters.
 
 Tests: `python3 tests/p06/test_gogmagog.py`. The flags `--quick` and `--slow` are also available, and pytest works too.
-Count tables: `results/P06/counts/` (`counts.json`, `counts.md`).
+Count tables: `results/P06/counts/` (`counts.json`, `counts.md`). Every (n,k) with n ≤ 20 is counted by both DPs.
+Where k ≤ 4, both constant-term formulas are evaluated too. Where the count is ≤ 2·10⁷, the (n,k) is also fully
+enumerated.
 
 Result labels: the count tables are `VERIFIED_FINITE_RESULT`. Nothing here is a bijection claim.
 
@@ -61,7 +63,8 @@ Gelfand–Tsetlin triangle X_{i,j}, n ≥ i ≥ j ≥ 1, with the top row X_{n,j
 *Magog.*
 * Their Magog triangle is a GT triangle with X_{j,j} ≤ j. It relates to ours by X_{j+i−1, j} = c_{i,j}, so our
   row i is their (i−1)-th SW–NE diagonal from the right. `magog_to_gt` implements this.
-* The tests check, by brute force over GT triangles for n ≤ 5, that the images are exactly the BC Magog triangles.
+* The tests check, by direct enumeration of GT triangles for n ≤ 6, that the images are exactly the BC Magog
+  triangles.
 * Hence our (n,k) Magog trapezoid is their right (n,k) Magog trapezoid, which is also Bettinelli's.
 * We do **not** implement GOGAm here. It is the Schützenberger image of Magog.
 
@@ -108,6 +111,12 @@ Gog and Magog trapezoids of the same (n,k) have the same number of cells, k(2n�
   * these are cell-by-cell frontier transfers: a row sweep for Gog and a **column** sweep for Magog;
   * they use exact Python ints and share no code with the enumerators;
   * `count_by_enumeration(family,n,k)` counts by enumerating instead.
+* **Constant-term counters:**
+  * `count_gog_ct(n,k)` evaluates Zeilberger's (GogTotal), with `gog_phi_polynomial(k)` for Φ_k;
+    it is practical for k ≤ 4;
+  * `count_magog_ct(n,k)` evaluates Zeilberger's (MagogTotal); it is practical for k ≤ 5;
+  * this third count path is formula based: truncated multivariate power series in numpy object arrays, with
+    no code shared with the DPs or the enumerators. The formulas are written out after this list.
 * **Reference numbers:**
   * `a005130(n)`, the product formula;
   * `A005130_OEIS`, OEIS data for n = 0..17;
@@ -121,6 +130,24 @@ Gog and Magog trapezoids of the same (n,k) have the same number of cells, k(2n�
 * **Certificates:** `write_certificate(path,n,k,pairs,map_name,meta)`, and
   `check_certificate(path, forward=None, inverse=None, enumerate_sets=False)`, which returns a report dict with
   `ok`, `errors`, `sha256`, counts and timings.
+
+### Constant-term formulas (Zeilberger, Sublemmas 1.1 and 1.2)
+
+The arXiv text extraction of these formulas is garbled. We reconstructed them with x̄_i := 1 − x_i. This is the
+reflection that generates W(B_k) together with the permutations: Δ_k is anti-invariant under it, and Φ_k is
+built by antisymmetrising over W(B_k). We read "CT" of a quotient by monomials as a coefficient extraction in
+formal power series. The reconstruction is:
+
+* **Magog.** b_k(n) = [∏ x_i^{n+k−i−1}] Δ_k(x) ∏_i (1−x_i)^{−(n+k+1)} ∏_{i<j} (1−x_i x_j)^{−1}, where
+  Δ_k = ∏(1−2x_i) ∏_{i<j}(x_j−x_i)(x_j+x_i−1).
+* **Gog.** m_k(n) = [∏ x_i^n] Φ_k(x) ∏_i (1−x_i)^{−(n+i+1)} ∏_{i<j} (1−x_i x_j)^{−1}(1−x̄_i x_j)^{−1}, where
+  Φ_k = (−1)^k Σ_{g∈W(B_k)} sgn(g) g[∏ x̄_i^{k−i} x_i^k ∏_{i<j}(1−x_i x̄_j)(1−x̄_i x̄_j)].
+
+The reconstruction is confirmed by exact agreement with both DPs:
+* both formulas, for every n ≤ 20 and k ≤ 4 (count tables);
+* Magog, also for k = 5 with n = 5, 6, 7 (tests).
+
+Φ_1 = 1 − 2x.
 
 ## Bijection certificate format (`p06-gogmagog-bijection-v1`)
 
@@ -148,12 +175,13 @@ Optional checks:
 * `inverse(n,k,magog)` must equal `gog` on every line, so inverse∘map = id. Together with 3–4 this also gives
   map∘inverse = id.
 
-Memory is about count × cells bytes per side. Validation runs at roughly 10⁵ pairs per second.
+Memory is about count × cells bytes per side. Throughput is about 2·10⁴ pairs per second. For example, a
+rank-matching test certificate for (7,3), with 76,505 pairs and 8.6 MB, is checked in 4.8 s including `enumerate_sets`.
 
 ## CLI
 
 ```
-python3 src/p06/gogmagog.py counts --nmax 20 --enum-limit 20000000 --out results/P06/counts
+python3 src/p06/gogmagog.py counts --nmax 20 --enum-limit 20000000 --ct-kmax 4 --out results/P06/counts
 python3 src/p06/gogmagog.py check-cert CERT.jsonl [--enumerate] [--forward MOD:FUNC|FILE.py:FUNC] [--inverse ...]
 python3 src/p06/gogmagog.py dump gog|magog N K > objects.jsonl
 ```
@@ -171,4 +199,4 @@ python3 src/p06/gogmagog.py dump gog|magog N K > objects.jsonl
 * **Enumeration:**
   * Gog: about 4·10⁶ objects/s (the 10,850,216 8-triangles take 2.7 s);
   * Magog: about 10⁶ objects/s.
-* **Validation:** about 20–40 µs per object.
+* **Validation:** about 13–15 µs per object at (7,3).
