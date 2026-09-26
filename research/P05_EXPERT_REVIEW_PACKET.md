@@ -1,90 +1,162 @@
-# P05 expert review packet
+# P05 expert review packet — IRDCS of every length n ≥ 17 with all moduli ≥ 3
 
-Date: 2026-09-26
-Target: minimum-modulus IRDCS theorem.
+Date: 2026-09-26. Repository status: **EXPERT_REVIEW_READY**. This is a proposed new result, pending independent
+human expert review and bibliographic confirmation. It is not peer reviewed, not published, not formally verified in a
+proof assistant, and no priority is claimed. All text, proofs and programs were produced by AI agents (instances of
+one LLM family) under the direction of Jared Vogler; no human has yet checked the mathematics.
 
-## Claim to review
-For every integer n>=17, there exists an incongruent restricted disjoint covering system of [1,n] in which every congruence class hits [1,n] at least twice and every modulus is at least 3.
+**What we ask of you: please try to falsify the theorem** (§10). Reading time for the core argument: about 20 minutes.
 
-## Proof skeleton
-1. Lane lifting: a cover of a shorter interval can be copied exactly onto one residue lane modulo q; moduli scale by q and hit counts are preserved.
-2. N3 family: covers with no modulus divisible by 3. A doubling step combines one mod-2 lane with a doubled N3 cover; finite bases 41..81 imply N3(a) for all a>=41.
-3. M3 family: covers whose moduli are all divisible by 3. A three-lane step combines a singleton mod-3 lane, a 3-lifted N3 cover, and a 3-lifted M3 cover. 3-adic valuation separates the moduli. Finite bases 109..326 imply M3(n) for all n>=109.
-4. Direct P certificates cover 17..108.
-5. M3 subset P, hence all n>=17.
+## 1. The exact theorem
 
-## Finite hypothesis
-351 files:
-- N3: 41..81 (41)
-- M3: 109..326 (218)
-- P: 17..108 (92)
-The exact theorem dependency is frozen in `results/P05/verification/H351_manifest.sha256`; the publication gate asserts that it contains exactly 351 entries and verifies every hash.
+An *incongruent restricted disjoint covering system* (IRDCS) of length n [Myerson–Poon–Simpson 2009] is a finite set of
+congruences x ≡ a_i (mod m_i) with pairwise distinct moduli m_i ≥ 2 such that every integer x ∈ [1, n] satisfies
+exactly one of them and every congruence is satisfied by at least two integers of [1, n].
 
-Each certificate checks:
-- normalized integer classes;
-- distinct moduli;
-- correct family predicate;
-- exact partition of [1,n];
-- >=2 hits per class.
+> **Main Theorem.** For every integer n ≥ 17 there is an IRDCS of length n in which every modulus is at least 3.
 
-## Verification
-Run from repository root:
+This answers question Q2 in G. Myerson's answer to MathOverflow 462981 ("Is it true that for every n ≥ 17 there is
+such a cover with minimum modulus m_1 ≥ 3?"). With the complete enumeration of all IRDCS of length ≤ 16 (none except
+two at n = 11, both with moduli {3, 4, 5, 6, 9}), it gives: an IRDCS with all moduli ≥ 3 exists **iff n = 11 or
+n ≥ 17** (paper Corollary 8.1; the enumeration is not needed for the Main Theorem).
 
-`bash scripts/p05/verify_publication.sh`
+Optional and **not** a dependency: for n ≥ 109 the covers even have every modulus divisible by 3 (Theorem B); ten more
+certificates extend this to 98 ≤ n ≤ 107 (Theorem C); a characterisation "all moduli divisible by 3 ⇔ n ≥ 98,
+n ≠ 108" is only a candidate, because its non-existence half rests on SAT/CP-SAT computations without archived proof
+certificates.
 
-The same command is enforced by `.github/workflows/p05-publication.yml` on a clean GitHub runner.
+## 2. Why it appears new
 
-**Frozen evidence identifier.** Commit `bf3db4a01358e14ed13df10e2532f21326a21a08` on `main`; clean-runner GitHub Actions
-run `36264678503` ("P05 publication verification", conclusion: success, 2026-09-26 19:02–19:10 UTC). The run uploads the
-evidence bundle `p05-verification-bf3db4a01358e14ed13df10e2532f21326a21a08` (90-day retention). Later commits only touch
-documentation; `H351_manifest.sha256` is unchanged.
+* Myerson–Poon–Simpson (Discrete Math. 309 (2009) 4428–4434; IWOCA 2007) define IRDCS and prove existence for n = 11
+  and every n ≥ 17. Their propagation is the doubling {x ≡ 1 (mod 2)} ∪ 2·C, which uses modulus 2, so it does not
+  address Q2. Their "good IRDCS" construction gives minimum modulus 3 only at lengths 27·3^k, and their Open
+  Problem (3) gives one IRDCS of length 129 with every modulus divisible by 3 (a one-step three-lane construction).
+* Emanuel (PhD thesis, Macquarie 2011; odd-IRDCS paper 2012) studies large least modulus at particular lengths, odd
+  IRDCS (shortest length 83), and reports an all-divisible-by-3 IRDCS of length 99. None of these is an all-n statement
+  about minimum modulus ≥ 3.
+* MathOverflow Q2 was still listed without an answer when last checked (see
+  `research/P05_NOVELTY_MATRIX_EXPERT_2026-09-26.md` for the dated checks and for the fresh search of 2026-09-26).
+* **Claimed delta:** two auxiliary families N3 (no modulus divisible by 3; modulus 2 allowed) and M3 (every modulus
+  divisible by 3) that are closed under a doubling step and a three-lane mod-3 step, with 3-adic valuation keeping the
+  lifted moduli apart, plus finite bases — turning the known one-step construction into an induction over every length.
+* **Wording we use:** *apparently new; specialist bibliographic confirmation required.* We could not query MathSciNet;
+  "we did not find it" is not a novelty proof. The construction is elementary enough that an expert may know it as
+  folklore — please tell us if so.
 
-**Minimal from-scratch check (for a human reviewer to read in two minutes).**
-`python3 results/P05/verification/minimal_independent_check.py` (about 40 lines, standard library only) re-checks every
-H351 certificate by brute force from the literal definition (exact partition, distinct moduli, >= 2 hits, family
-predicate), confirms the three families are contiguous ranges (N3 41..81, M3 109..326, P 17..108), and replays the two
-recursions (N3: a -> floor(a/2); M3: three lanes mod 3 needing one lane >= 2, one N3 lane, one M3 lane) up to n = 5000.
-Written in the 2026-09-26 scheduled run without reusing any existing verifier code; output: `bad 0 closure ok`.
+## 3. Proof skeleton (complete; only step 1 uses a computer)
 
-- Python verifier: literal definition and fast stepping implementations.
-- C verifier: independent parser/bitset stepping.
-- Rust verifier: separate parser/hash plus multiple coverage algorithms.
-- clean-clone regeneration of all 351 bases;
-- mutation, malformed-input, fuzz and deliberately broken-verifier tests;
-- no disagreements beyond one documented huge-modulus non-P05 mode.
+Notation: a class is (a, m) with m ≥ 2, 1 ≤ a ≤ m; P(n), N3(n), M3(n) denote the IRDCS of length n with all moduli ≥ 3,
+no modulus divisible by 3, all moduli divisible by 3.
 
-Caveat: all current programs were generated by instances of the same model family; this is algorithmic/code independence, not independent human authorship.
+1. **Lemma (H), finite.** 351 explicit covers: P(n) for 17 ≤ n ≤ 108, N3(a) for 41 ≤ a ≤ 81, M3(n) for 109 ≤ n ≤ 326.
+2. **Lane lemma.** For q ≥ 2, 1 ≤ r ≤ q, the lane {x ∈ [1, n] : x ≡ r (mod q)} is the image of [1, ℓ],
+   ℓ = ⌊(n − r)/q⌋ + 1, under t ↦ r + q(t − 1). A class (c, d) of a cover of [1, ℓ] lifts to (r + q(c − 1), qd), whose
+   trace on [1, n] is exactly the image of the trace of (c, d) (because x − A = q(t − c)), so it lies inside the lane
+   and keeps its hit count. Lifted moduli are q·(source moduli).
+3. **Theorem A (N3, every a ≥ 41).** For a ≥ 82: (1, 2) on the odd lane, 2·N3(⌊a/2⌋) on the even lane;
+   41 ≤ ⌊a/2⌋ < a. Moduli {2} ∪ 2D with D ∌ multiples of 3 and D ⊂ [2, ∞): distinct (2d ≥ 4), none divisible by 3.
+4. **Theorem B (M3, every n ≥ 109).** For n ≥ 327: (3, 3) on lane 3 (length ⌊n/3⌋ ≥ 109), lift of N3(⌊(n + 1)/3⌋)
+   to lane 2 (moduli 3d, 3 ∤ d, d ≥ 2: v_3 = 1, ≥ 6), lift of M3(⌈n/3⌉) to lane 1 (moduli 3d, 3 | d: v_3 ≥ 2), with
+   109 ≤ ⌈n/3⌉ < n. The three groups are disjoint by 3-adic valuation (and 3 < 6), all divisible by 3.
+5. **Main Theorem.** 17 ≤ n ≤ 108: (H-P). n ≥ 109: M3(n) ⊆ P(n), since a multiple of 3 that is ≥ 2 is ≥ 3.
 
-## Prior-art audit
-Primary sources already read:
-- Myerson–Poon–Simpson 2007/2009;
-- Emanuel 2011 thesis;
-- Emanuel 2012 odd-IRDCS paper;
-- current MathOverflow question at audit date.
-The main all-n minimum-modulus>=3 theorem was not found. Known related results include isolated large-minimum-modulus examples and divisible-by-3 examples at specific lengths.
+No non-existence/UNSAT result is used. Full proofs: `research/P05_PAPER_DRAFT.md` §4–§8 (or `research/P05_PROOF.md`
+§2–§8, the longer audited version).
 
-## Questions for the expert
-1. Is the definition/interpretation exactly the standard IRDCS definition intended by the open question?
-2. Is the lane lemma stated with all necessary hypotheses?
-3. Are the N3 and M3 induction ranges correct and exhaustive?
-4. Is there any known theorem/construction that already implies the main all-n result?
-5. Is a finite computer-assisted base lemma of 351 small covers acceptable as presented, or should the bases be compressed/further structured?
-6. Which venue is appropriate for a short computer-assisted constructive number-theory/combinatorics paper?
+*Worked example you can check by hand:* `results/P05/base/P/n0017.json` is
+{3 mod 4, 4 mod 5, 6 mod 7, 8 mod 8, 1 mod 9, 2 mod 10, 5 mod 12}, with traces {3,7,11,15}, {4,9,14}, {6,13},
+{8,16}, {1,10}, {2,12}, {5,17} — a partition of [1, 17] into 7 classes with distinct moduli ≥ 3, each hit ≥ 2 times.
 
-## Files to inspect
-- research/P05_PROOF.md
-- research/P05_FINITE_LEMMA_SPEC.md
-- research/P05_FINAL_AUTONOMOUS_REDTEAM_2026-09-26.md
-- research/P05_PAPER_DRAFT.md
-- research/PRIOR_ART_AUDIT_2026-09-25.md
-- research/P05_AUDIT_LEMMAS.md
-- research/P05_AUDIT_THRESHOLDS.md
-- research/P05_AUDIT_HIDDEN_ASSUMPTIONS.md
-- verifiers/P05_VERIFIERS.md
-- results/P05/2026-09-24_candidate/
-- results/P05/reproduction/
-- results/P05/verification/H351_manifest.sha256
-- results/P05/verification/
+## 4. Exact finite dependency
 
-## Requested review standard
-Please try to falsify the theorem, not merely edit exposition. A useful review identifies the first invalid inference, an unverified finite dependency, a definition mismatch, or a concrete prior-art collision. If none is found, state exactly which components were checked.
+* The theorem depends on exactly the 351 files listed, with SHA-256, in
+  `results/P05/verification/H351_manifest.sha256` (41 N3 + 218 M3 + 92 P; SHA-256 of the manifest file itself
+  `9624d6642eb75141b62d075bc7dd7fdcc52de0fd5b04245a263ea579d824ea92`). The 271 other certificate files in
+  `results/P05/base/` are exploratory and not used.
+* Format: JSON `{"n": …, "family": …, "min_hits": 2, "classes": [[a, m], …]}` with 1 ≤ a ≤ m.
+* The checker specification (with pseudocode, independent of the repository code) is
+  `research/P05_FINITE_LEMMA_SPEC.md`. Lengths are ≤ 326 and each file has ≤ 58 classes, so (H) can also be checked
+  by hand or by a 20-line program of your own — this is the most valuable independent check you could make.
+
+## 5. How to reproduce
+
+From a clean checkout of the frozen commit (§7):
+
+```sh
+python3 -m pip install -r scripts/p05/requirements-publication.txt   # numpy 2.1.3, sympy 1.13.3, mpmath 1.3.0, z3-solver 4.13.3.0
+rustup toolchain install 1.85.1 --profile minimal
+bash scripts/p05/verify_publication.sh      # ~10 min; ends with P05_PUBLICATION_VERIFY_PASS, exit 0
+```
+
+Reviewer-sized checks (standard library only, seconds):
+
+```sh
+python3 scripts/p05/check_h351.py                               # definition-level check of exactly H351 + hashes
+python3 results/P05/verification/minimal_independent_check.py   # 40 lines; ends "bad 0 closure ok"
+```
+
+The one-command gate checks H351 against the manifest with a definition-level checker; re-checks it with three
+verifier implementations (Python, C, Rust); requires deliberately corrupted certificates and manifests to be rejected;
+checks the constructed covers for every 17 ≤ n ≤ 100000 and at 10^6, 10^7; runs the lemma, threshold and
+hidden-assumption audits (including Z3 and SymPy proofs, which are mandatory, never skipped); and runs an independent
+reconstruction (`tests/p05/reconstruct_independent.py`) with Z3 proofs of every step inequality for all n,
+reachability of every n ≤ 10^6 from H351 alone, sensitivity of every base-range endpoint, and CRT-checked covers up to
+n = 10^15.
+
+## 6. Successful clean-checkout CI run
+
+See §7 — the identifiers are filled in only after the exact frozen commit has passed the complete gate on a clean
+GitHub runner (`.github/workflows/p05-publication.yml`).
+
+## 7. Frozen commit / release
+
+To be recorded after the final gate run (theorem-artifact commit SHA, GitHub Actions run ID, tag
+`p05-expert-review-v1`).
+
+## 8. Files to read (in this order)
+
+1. This packet.
+2. `research/P05_PAPER_DRAFT.md` §1–§8 (definitions, lane lemma, the two recursions, (H), Main Theorem) — the core,
+   ~15 pages; §2 states exactly how we read the MathOverflow question.
+3. `research/P05_FINITE_LEMMA_SPEC.md` — what exactly must be checked about the 351 files.
+4. `research/P05_NOVELTY_MATRIX_EXPERT_2026-09-26.md` — claim-by-claim prior-art status.
+5. Optional: `research/P05_PROOF.md` (longer version with audit trail), `research/P05_INDEPENDENT_RECONSTRUCTION_2026-09-26.md`,
+   `research/P05_FINAL_AUTONOMOUS_REDTEAM_2026-09-26.md`, `research/P05_AUDIT_{LEMMAS,THRESHOLDS,HIDDEN_ASSUMPTIONS}.md`,
+   `research/PRIOR_ART_AUDIT_2026-09-25.md`, `verifiers/P05_VERIFIERS.md`.
+
+## 9. Known limitations
+
+* **No human has reviewed the proof.** Every audit, red-team and reconstruction was done by AI agents of one model
+  family; a misreading of the definition shared by all of them would not be caught.
+* **The verifiers are AI-generated.** Python, C and Rust checkers use different code and algorithms, but this is an
+  implementation/algorithmic cross-check, not independent human verification. A human-written checker or a hand spot
+  check of some certificates is still missing.
+* **Bibliography.** MathSciNet was not accessible; zbMATH/Google Scholar coverage was limited (§2). Priority is not
+  claimed.
+* **No proof-assistant formalisation.**
+* **Certificates are not canonical** (the search found them; a clean regeneration found different but equally valid
+  ones for 156 lengths) and the base ranges are sufficient, not minimal.
+* **Interpretation.** We read "minimum modulus ≥ 3" as "every modulus ≥ 3", and "restricted/disjoint" as referring to
+  [1, n] only (classes may meet outside [1, n], as in the MPS example of length 11).
+* The optional characterisation's non-existence half has no archived DRAT/LRAT proofs.
+
+## 10. Request: please try to falsify the theorem
+
+A useful review identifies the first invalid inference, an unverified finite dependency, a definition mismatch, or a
+concrete prior-art collision. If you find none, please say exactly which components you checked. Specific questions:
+
+1. Is the definition in §1 (and paper §2) exactly the standard IRDCS definition intended by Myerson's question — in
+   particular distinct moduli, exactness only on [1, n], ≥ 2 hits, modulus 1 excluded, "minimum modulus ≥ 3" = all
+   moduli ≥ 3?
+2. Is the lane-lifting lemma valid as stated (residue map (c, d) ↦ (r + q(c − 1), qd), exact coverage and hit counts
+   preserved, no leakage into other lanes)?
+3. Are the N3 and M3 induction ranges exhaustive — bases 41..81 and 109..326, steps for a ≥ 82 and n ≥ 327, P bases
+   17..108 — with no missing n and strictly smaller recursive lengths?
+4. Is the 3-adic modulus-separation argument correct (3; 3d with 3 ∤ d, d ≥ 2; 3d with 3 | d — pairwise disjoint)?
+5. Does any known theorem, construction or folklore result already imply the Main Theorem (or the all-n
+   divisible-by-3 statement)? Please check MathSciNet/zbMATH citations of Myerson–Poon–Simpson 2009 and Emanuel.
+6. Is a finite computer-assisted base lemma of 351 small covers acceptable as presented, or should the bases be
+   reduced/structured (e.g. the 349- or 348-file minimal subsets of paper Remark 6.3(a)) or accompanied by a
+   human-written checker?
+7. Which venue would be appropriate (e.g. Integers, Discrete Mathematics, Electronic Journal of Combinatorics, a
+   short note in Amer. Math. Monthly / Math. Magazine), and should the first step be contacting G. Myerson?
