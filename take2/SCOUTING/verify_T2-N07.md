@@ -59,7 +59,69 @@ open problems") — **9 versions; the scout only saw a v4 search snippet**
   2026-03-24, newest answer 2024-02-02, newest comment 2024-10-16. Body: "The current smallest open cubic equation is
   y^2z+z^2y = x^3+x^2+3x-1 of size H=35" (= E1) and points to arXiv:2404.08518 as the current list. No solution posted.
 
-TODO (more checks follow)
+### 1.4 Dedicated 2026 MathOverflow questions (found by SE-API search; the scout did not record them)
+* **E4: MO 508919**, "Integer solution to (3x-1)y^2 + x z^2 = x^3-2", asked by Grechuk 2026-03-09, score 14, **0
+  answers**, last activity 2026-03-15 (+ comments to 2026-04-13), https://mathoverflow.net/questions/508919 .
+  - Search range: "no solutions for y up to 500 millions (updated: 3 billions)"; comment 2026-03-14: "Now checked for
+    |y| up to three billions (3*10^9), still no solutions. I will stop search here". Method: y in the right residue
+    class, all divisors x of y^2-2, k = (y^2-2)/x, test x^2-3kx+k-6 = square.
+  - Local facts in comments: x even (F. Petrov), x = 2 mod 16 and x = 1 mod 3, so x = 34 mod 48 (Grechuk); for primes
+    p with (2/p) = -1, p does not divide x (Aurel). C. Wuthrich: the surface has rational points, e.g. (4/3,1/3,1/6),
+    "which presumably makes Brauer-Manin obstruction stuff harder". Grechuk: no ready-made Magma code for the integral
+    Brauer–Manin check.
+  - Heuristics (W. Sawin, Aurel): y, z = O(x); per-x probability ~ 1/x (class-number heuristic) with log-power
+    corrections, so the expected number of solutions with x <= X is c log X or (log X)^(-c)-ish: "the solutions will
+    exist but be very large" or none — undecided.
+  - T. Browning's route to huge solutions: 3y^2 = x^2-kx+6, 3z^2 = (3k+1)x-(k+18), k = 7 (mod 24); solve the Pell
+    equation (2x-k)^2 - 12y^2 = k^2-24 for each k and test the second condition along the Pell orbit (not reported as run).
+  - **A claimed non-existence proof** by Agbanwa Jamal (2026-04-13) was rejected the same day by Grechuk ("You proof is
+    wrong ... Lemma 5"). So E4 is being attacked by AI-assisted solvers.
+* **E1: MO 509449**, "Is y^2z+z^2y = x^3+x^2+3x-1 solvable in integers?", asked by Grechuk 2026-03-24, score 12,
+  **0 answers**, 2 comments, https://mathoverflow.net/questions/509449 .
+  - **Search range: "My two-years-old notes claim that I checked it up to |x| <= 450,000,000 and found no
+    solutions."** (The scout's own pilot reached only |x| <= 10^6, i.e. 450x less.)
+  - W. Sawin (2026-03-26): "This is a smooth cubic surface with a smooth curve at infinity, thus very geometrically
+    similar to the x^3+y^3+z^3 = n examples. If I calculated right, the arithmetic Picard rank is 1. So it seems likely
+    to be a case with logarithmically many solutions, maybe with a small constant." I.e. E1 is expected to be solvable
+    but of sums-of-three-cubes difficulty (smallest solution possibly astronomically large).
+* E2, E3, E5: no dedicated MO question found (SE-API excerpt searches for the equation strings, and Grechuk's full
+  2024–2026 question list, user 89064, checked 2026-09-26). Their search ranges are unpublished.
+* Other 2026 activity on sibling lists by the same author (not Table 1): MO 514753 (2026-08-29) on the open cubic
+  2x^3+2y^3+2z^3 = xyz+1; MO 514531, 514297, 513113 (Aug/Jul 2026).
+
+### 1.5 Citations, GitHub, other venues
+* Semantic Scholar citations (API, 2026-09-26): arXiv:2603.29831 is cited only by arXiv:2404.08518 and arXiv:2607.06627
+  (Grechuk & Agbanwa, "On the polynomial values represented by binary quadratic forms", v1 2026-07-07, v2 2026-09-15,
+  source read around the citation): it cites 2603.29831 as **"International Journal of Number Theory, pages 1–11, 2026"**
+  (published) and only as "solved for all cubic equations of length l < 12+log2 3"; it does not treat Table 1. It
+  states its main results were formalised in Lean "using Aristotle".
+* GitHub: JAgbanwa/PolynomialDiophantineEquations (https://github.com/JAgbanwa/PolynomialDiophantineEquations, 501
+  commits) — Agbanwa's AI-assisted work queue on Grechuk's lists (folders per equation, tools named "GPT-5.5 Sol",
+  "Fable 5"; a Lean-checked non-existence proof for y^3+y^2+xy = x^4+1). **No folder for any Table-1 equation** in the
+  visible tree (top level, `NewOpenProblems/Folder 1`); the repository shows the list is actively machine-mined.
+* Web searches (exact equation strings; "shortest open cubic" 2026; Grechuk + ChatGPT 2026): only the paper, the
+  arXiv lists and generic pages. OpenAI's page "Ten advances in mathematics and theoretical computer science"
+  (https://openai.com/index/ten-advances-in-mathematics/) appeared in results but returned HTTP 403 (not read — gap).
+* The Monthly paper (Grechuk, "Cubic Diophantine equations: integer solutions beyond direct search", to appear) is
+  not on arXiv (search 2026-09-26); its method is summarised in MO 479817 and MO 466803: Pell reduction for quadratic
+  fibres, generators of elliptic curves, Shatrov-type ascent recursions, and divisibility chains (the chain
+  y^2-2 = 0 mod x, 3x^3-2 = 0 mod y, ... that found the 44-digit solution of y^2+7xyz+3x^3-2 = 0 from a seed Y = 30761).
+
+### 1.6 Part 1 verdict
+* **Still open: OPEN_CONFIRMED (as of 2026-08-30)** for all five: the author's own dated list (arXiv:2404.08518v9,
+  2026-08-30) and the accepted/published paper list them as open; MO 508919 and MO 509449 have no answers
+  (checked 2026-09-26). Nothing newer than 2026-08-30 was found that resolves any of them. A private resolution after
+  that date cannot be excluded (see competition).
+* **Scout record corrections:** (i) the search ranges were already far beyond the scout's pilot: E1 |x| <= 4.5*10^8
+  (author, ~2024), E4 |y| <= 3*10^9 (author, 2026-03); (ii) the paper is accepted/published (IJNT 2026), not "in
+  review"; (iii) the continuously updated list is at v9 (2026-08-30), not v4; (iv) the competition is heavier than
+  "medium-high": the author cross-checks his lists with ChatGPT, and at least two AI-assisted solvers (E. Go,
+  J. Agbanwa, with ChatGPT 5.4/5.6 "Sol Ultra") resolved ~20 neighbouring equations of these lists in Mar–Aug 2026;
+  Agbanwa already posted a (wrong) non-existence proof for E4.
+* **Competition risk: HIGH.** Five famous-by-construction targets ("the shortest open cubic equations") on a list that
+  frontier-model users mine systematically; any easy route (small-seed Pell families, simple congruence or reciprocity
+  arguments, divisor searches) has very probably been tried by them already.
+
 
 ## Part 2 — feasibility pilot
 

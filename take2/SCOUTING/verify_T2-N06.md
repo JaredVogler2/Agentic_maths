@@ -76,7 +76,47 @@ word of length <= 82 known.
 
 ## Part 2 — feasibility pilot
 
-TODO
+All code/data in `SCOUTING/pilots/T2-N06/` (compiled with `gcc -O2`; single thread; every solver call under `timeout`).
+
+### 2.1 Checkers (built and validated)
+* `ssq_check.c` — exact subset DP: g(empty) = 0, g(S) = max_{x in S} (next(g(S\x), x) + 1); w is universal iff
+  g([n]) <= |w|. Also counts uncovered permutations exactly by a (subset, end-position) DP.
+* `ssq_brute.c` — **independent** second check: enumerates all n! permutations (next_permutation) and scans the word
+  greedily for each; shares no code or method with the DP.
+* `dpcheck.py` — third implementation (pure Python DP) for cross-checks.
+* Validation (`verify_a136094.log`): the OEIS A136094 optimal words for n = 1..9 (lengths 1, 3, 7, 12, 19, 28, 39, 52,
+  66 = A062714) are universal under all three checkers. Negative controls (`negative_controls.log`): every one of the
+  39 / 52 / 66 single-letter deletions of the n = 7 / 8 / 9 words is non-universal (consistent with a(7..9)); on 9
+  randomly corrupted words the DP uncovered-count equals the brute-force missing-count exactly.
+* Timing: brute force over 10! permutations for an 83-letter word: 0.39 s; the DP test is ~10^4 operations.
+
+### 2.2 Radomirović words reproduced (`radomirovic.py`, `radomirovic_words.txt`, `radomirovic_check.log`)
+* Line-by-line port of Yang's Maple implementation (Zeilberger EM22 file, see 1.3). Lengths for m = 7..13:
+  39, 52, 67, **83**, 102, 123, 145 = ceil(m^2 - 7m/3 + 19/3) exactly; all universal (DP). The n = 10 word
+  `912345678a9123456789a12345679812345a69781234596a78123495678123a9456781239a456781239` (a = 10, length 83) is also
+  universal under the brute-force check (`radomirovic10_brute.log`) and the Python DP.
+
+### 2.3 Exact values by SAT (`sat_encode.py`, `sat_decode.py`, `run_sat.sh`, log `sat_small.log`)
+Encoding: letter variables X[q][c]; R[S][p] ("every ordering of S embeds in w[1..p]") and T[S][x][p] auxiliaries,
+only the needed implication direction; first-occurrence symmetry breaking; pruning R[S][p] = false for p < a(|S|) and
+asserting R[S][L - a(n-|S|)] (valid because the complement's orderings must all fit after the worst ordering of S; this
+uses the published a(k), k < n, so UNSAT answers are conditional on those values). CaDiCaL, 60 s limit per call:
+
+| n | L | vars | clauses | result | wall |
+|---|---|---|---|---|---|
+| 4 | 12 | 422 | 883 | SAT (verified) | 0.006 s |
+| 4 | 11 | 367 | 769 | UNSAT | 0.005 s |
+| 5 | 19 | 1,379 | 2,941 | SAT (verified) | 0.10 s |
+| 5 | 18 | 1,258 | 2,676 | UNSAT | 0.12 s |
+| 6 | 28 | 4,360 | 9,453 | SAT (verified) | 1.5 s |
+| 6 | 27 | 4,093 | 8,844 | UNSAT | 56 s |
+| 7 | 39 | 13,255 | 29,254 | TIMEOUT | > 60 s |
+
+So a(4) = 12, a(5) = 19, a(6) = 28 are reproduced exactly (the n = 6 lower bound conditional only on the classical
+a(1..5)). Plain SAT blows up by more than 40x per step in n: finding even a known-length n = 7 word takes more than 60 s,
+so a direct SAT attack on n = 10, L = 82 is hopeless on this hardware.
+
+TODO (local search)
 
 ## Verdict
 
