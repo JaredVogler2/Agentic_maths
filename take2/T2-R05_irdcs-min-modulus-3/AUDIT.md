@@ -329,3 +329,44 @@ Proposed label change (for the dashboard): Main Theorem `PROOF_DRAFT` -> **`READ
 
 Housekeeping: take2 must not edit `research/P05_STATUS.md` (stale owner line, S1). The take2 dashboard should record
 that T2-R05 now owns the P05 publication workflow.
+
+---
+
+## Post-referee fixes (appended 2026-09-26, about 12:00 UTC; take2 publication-workflow agent)
+
+This note is appended; nothing above it was edited. It records how the findings of `REFEREE_2026-09-26.md` (§10,
+F1-F11) and item 6 of its §11 were handled. **Current labels:** the Main Theorem (S1) and S11 are `PROOF_DRAFT`,
+**`READY_FOR_EXPERT_REVIEW`**, not `READY_FOR_SUBMISSION`; novelty is **`NOVELTY_REQUIRES_EXPERT_REVIEW`**; (H) and
+(H4) are `VERIFIED_FINITE_RESULT`.
+
+* **F2 (S11 rests on more than (H)).** S11 is conditional on **(H4)**: N3 41..81 and M3 109..326, plus one direct
+  certificate with every modulus >= 4 for each 17 <= n <= 216. That is 459 files, 114 of them outside (H). The manifest
+  `b714ca56249e5a09366edb92cfc5ebdd08528b5498a3c19665119ba1e1c596eb` was recomputed from the files by `h4_manifest.py`
+  and by a coreutils one-liner, and both match. `MANIFEST_H4.md` gives the exact hashing convention. The descriptions
+  "a two-line lemma plus 8 new small certificates" in row S11, §5.2 H7 and §7 P1 above understate this dependency; read
+  them together with this note.
+* **F3.** The check of S11 from (H) alone (E(n) for n >= 217) is the referee's C8, C11 and C14, not
+  `independent_check/`, which used the base-first construction.
+* **F4.** `certs_m4_v2/` holds copies of the 8 `cert_m4` files with `"min_modulus": 4`, `"family_label": "P4"` and
+  solver provenance. `"family"` stays `"P"` because the Rust verifier accepts only P/N3/M3 there. The classes are
+  unchanged and the originals are untouched. A re-run of the pilot's CP-SAT model (OR-Tools 9.15.6755, 1 worker, 20 s,
+  default seed) returned identical class lists for all 8 lengths. The C, Python and Rust verifiers accept the copies at
+  `--min-modulus 4`. (H4) with the copies is (H4-v2) = `aaaf3d0a9411779458cac596efbb43599887671414b2bf92542805586ecba516`.
+* **F5 (erratum to row S11).** For "E(n) ... also exists for 196 <= n <= 215" read **195 <= n <= 215**: E(195) uses
+  M3/98 on the odd lane and N3(97) on the even lane (referee C9). E(n) is not constructible exactly for n <= 194 and
+  n = 216 (C10).
+* **F6 (erratum to §4 R12).** For "CP-SAT found all 8 (OPTIMAL, minimum moduli 4, 5, 7, 10, 4, 13, 15, 28)" read
+  "CP-SAT found all 8 (feasible; status OPTIMAL for a model without objective; the minimum moduli 4, 5, 7, 10, 4, 13,
+  15, 28 are incidental, not optimised)".
+* **F7, F8, F10** are handled in the LaTeX draft `paper/main.tex`. S11 is the headline and (H4) is used throughout. The
+  minimum-modulus->=3 statement is a corollary, with n = 11 given by the explicit 5-class cover. The n <= 16
+  non-existence is cited as prior art (MPS 2009, OEIS A123298), with the repository's enumerations as a re-check. The
+  manuscript separates the theorem, the human proof, the computer-assisted part, verification, environment, prior work
+  and novelty (Prompt2 §15). Scope decision: `paper/README.md`.
+* **F1, F9, F11: unchanged.**
+  * Human expert review, the authorship and AI-disclosure decision, the DOI archive and a formal proof are still open.
+  * Novelty stays `NOVELTY_REQUIRES_EXPERT_REVIEW`.
+  * The characterisation (n = 108) is not claimed in the manuscript. It appears there only as an open question, with an
+    explicit "uncertified solver runs" caveat.
+* The T2-R05 `README.md` was updated accordingly: (H4) is pinned, F5 and F6 are applied, the referee report is linked,
+  and the labels are current.

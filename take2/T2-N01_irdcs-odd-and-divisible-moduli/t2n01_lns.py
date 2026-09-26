@@ -48,6 +48,10 @@ def lns_step(sol, n0, n1, families, rng, tl, strategy, opts, extra_forbid=(), la
     cand = placed(sol, s, n1)
     if strategy["kind"] == "core":
         fix = [c for c in cand if c[1] <= strategy["T"]]
+    elif strategy["kind"] == "rcore":
+        # k random classes among the smallest `frac` part of the placed classes
+        small = sorted(cand, key=lambda c: c[1])[:max(1, int(strategy["frac"] * len(cand)))]
+        fix = rng.sample(small, min(strategy["k"], len(small)))
     else:
         fix = [c for c in cand if rng.random() < strategy["p"]]
     seed = rng.randrange(10 ** 6)
@@ -78,14 +82,40 @@ def strategies(n0, n1, sol, rng):
     shifts = sorted(set([0, d, max(0, d // 2)] if d >= 0 else [0, d]))
     mods = sorted(m for _, m in sol)
     out = []
-    for frac in (0.55, 0.45, 0.35, 0.25):
+    for frac in (0.55, 0.45, 0.35, 0.25, 0.15, 0.08):
         T = mods[int(frac * len(mods))]
         for s in shifts:
             out.append({"kind": "core", "T": T, "shift": s})
-    for p in (0.6, 0.45, 0.3):
+    for p in (0.6, 0.45, 0.3, 0.2, 0.1):
         for s in shifts:
             out.append({"kind": "rand", "p": p, "shift": s})
     return out
+
+
+def adaptive(n1, pool, families, rng, tl, opts, forbid, max_tries, budget, label, k0=8):
+    """adaptive LNS: random source from the pool (lengths near n1), random shift, k random small classes fixed;
+    k decreases after quick UNSAT answers and increases after UNKNOWN (too hard)."""
+    k = k0
+    recs = []
+    spent = 0.0
+    for _ in range(max_tries):
+        if spent > budget:
+            break
+        n0, sol, src = rng.choice(pool)
+        d = n1 - n0
+        s = rng.randint(min(0, d) - 1, max(0, d) + 1)
+        st = {"kind": "rcore", "k": k, "frac": 0.6, "shift": s}
+        classes, rec = lns_step(sol, n0, n1, families, rng, tl, st, opts, forbid, label=label)
+        rec["from"] = os.path.relpath(src, HERE)
+        spent += rec.get("time", 0.0)
+        recs.append(rec)
+        if classes is not None:
+            return classes, recs, src
+        if rec["status"] in ("UNSAT", "MODEL_INFEASIBLE"):
+            k = max(2, k - 1) if rng.random() < 0.5 else k
+        else:
+            k = k + 1
+    return None, recs, None
 
 
 def main(argv=None):
@@ -102,7 +132,13 @@ def main(argv=None):
     ap.add_argument("--outdir", required=True)
     ap.add_argument("--tag", default="")
     ap.add_argument("--stop-on-fail", action="store_true")
+    ap.add_argument("--also-from", nargs="*", default=[], help="extra source certificates for the pool")
+    ap.add_argument("--sources", type=int, default=3, help="how many pool members (newest first) to try per target")
     ap.add_argument("--budget", type=float, default=600, help="total solver seconds for this call")
+    ap.add_argument("--adaptive", action="store_true", help="adaptive random-core LNS with a pool of nearby sources")
+    ap.add_argument("--pool-glob", nargs="*", default=[], help="certificate globs for the adaptive pool")
+    ap.add_argument("--pool-radius", type=int, default=4)
+    ap.add_argument("--per-target-budget", type=float, default=30)
     args = ap.parse_args(argv)
     rng = random.Random(args.seed)
     d = json.load(open(args.start))
@@ -112,24 +148,73 @@ def main(argv=None):
     spent = 0.0
     os.makedirs(args.outdir, exist_ok=True)
     src = args.start
+    pool = [(n0, sol, src)]
+    for extra in args.also_from:
+        dd = json.load(open(extra))
+        pool.append((dd["n"], [tuple(c) for c in dd["classes"]], extra))
+    if args.adaptive:
+        import glob
+        allc = {}
+        for g in args.pool_glob:
+            for f in glob.glob(os.path.join(HERE, g)):
+                dd = json.load(open(f))
+                allc[f] = (dd["n"], [tuple(c) for c in dd["classes"]], f)
+        for n1 in targets:
+            near = [v for v in allc.values() if 0 < abs(v[0] - n1) <= args.pool_radius]
+            if not near:
+                print(json.dumps({"n": n1, "status": "NO_SOURCE"}))
+                continue
+            got, recs, src = adaptive(n1, near, args.family, rng, args.try_time, opts, args.forbid, args.max_tries,
+                                      min(args.per_target_budget, args.budget - spent), f"alns{args.tag}")
+            spent += sum(r.get("time", 0) for r in recs)
+            with open(LEDGER, "a") as f:
+                for r in recs:
+                    f.write(json.dumps({**r, "families": args.family,
+                                        "method": "adaptive LNS (t2n01_lns.py, cadical 1.7.3)",
+                                        "try_time": args.try_time, "opts": args.opts,
+                                        "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}) + "\n")
+            summ = {"n": n1, "tries": len(recs), "time": round(sum(r.get("time", 0) for r in recs), 2),
+                    "status": "SAT" if got else "FAIL"}
+            if got:
+                h = heft(got)
+                path = os.path.join(args.outdir, f"n{n1:04d}{args.tag}.json")
+                json.dump({"n": n1, "classes": got, "family": args.family,
+                           "found_by": "t2n01_lns.py --adaptive (LNS from a nearby length + cadical 1.7.3), 1 thread",
+                           "derived_from": os.path.relpath(src, HERE), "neighbourhood": recs[-1]["strategy"],
+                           "heft": f"{h.numerator}/{h.denominator}", "heft_float": float(h),
+                           "middle_position_moduli": middle_info(n1, got),
+                           "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, open(path, "w"))
+                allc[path] = (n1, [tuple(c) for c in got], path)
+                summ.update({"k": len(got), "minmod": min(m for _, m in got), "heft": round(float(h), 5),
+                             "mid": middle_info(n1, got), "from": os.path.basename(src)})
+            print(json.dumps(summ), flush=True)
+            if spent > args.budget:
+                print(json.dumps({"stopped": "budget", "spent": round(spent, 1)}))
+                break
+        return
     for n1 in targets:
         got = None
-        strat = strategies(n0, n1, sol, rng)
         recs = []
-        for i in range(min(args.max_tries, len(strat))):
-            if spent > args.budget:
-                break
-            classes, rec = lns_step(sol, n0, n1, args.family, rng, args.try_time, strat[i], opts, args.forbid,
-                                    label=f"lns{args.tag}")
-            spent += rec.get("time", 0.0)
-            recs.append(rec)
-            if classes is not None:
-                got = classes
+        for (pn0, psol, psrc) in pool[::-1][:args.sources]:
+            strat = strategies(pn0, n1, psol, rng)
+            for i in range(min(args.max_tries, len(strat))):
+                if spent > args.budget:
+                    break
+                classes, rec = lns_step(psol, pn0, n1, args.family, rng, args.try_time, strat[i], opts,
+                                        args.forbid, label=f"lns{args.tag}")
+                rec["from"] = os.path.relpath(psrc, HERE)
+                spent += rec.get("time", 0.0)
+                recs.append(rec)
+                if classes is not None:
+                    got = classes
+                    n0, sol, src = pn0, psol, psrc
+                    break
+            if got:
                 break
         with open(LEDGER, "a") as f:
             for r in recs:
                 f.write(json.dumps({**r, "families": args.family, "method": "LNS (t2n01_lns.py, cadical 1.7.3)",
-                                    "try_time": args.try_time, "opts": args.opts, "from": os.path.relpath(src, HERE),
+                                    "try_time": args.try_time, "opts": args.opts,
                                     "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}) + "\n")
         summ = {"n": n1, "from_n": n0, "tries": len(recs), "time": round(sum(r.get("time", 0) for r in recs), 2),
                 "status": "SAT" if got else "FAIL"}
@@ -145,6 +230,7 @@ def main(argv=None):
             summ.update({"k": len(got), "minmod": min(m for _, m in got), "heft": round(float(h), 5),
                          "mid": middle_info(n1, got), "strategy": recs[-1]["strategy"]})
             n0, sol, src = n1, [tuple(c) for c in got], path
+            pool.append((n0, sol, src))
         print(json.dumps(summ), flush=True)
         if not got and args.stop_on_fail:
             break
