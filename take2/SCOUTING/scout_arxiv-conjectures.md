@@ -129,3 +129,106 @@ Recorded 2026-09-26. This changes the prior-art risk of every candidate below.
   data point for the factory pipeline (definition-calibration lesson) rather than as a target. Target type: theorem
   (or counterexample if it fails at larger n).
 
+### Candidate AX-ABSQ-FS — Fici-Saarela: every binary word of length n has >= floor(n/4) distinct abelian-square factors
+
+- **Exact statement.** Verbatim from S.Z. Fazekas, A. Mammoliti, R. Mercas, J. Simpson, "Binary words containing few
+  abelian squares", arXiv:2604.23188 (25 Apr 2026): "Conjecture 1. Any binary word of length n contains at least
+  floor(n/4) abelian squares." (due to Fici and Saarela; abelian squares are counted as distinct factors) and the
+  strengthening "Conjecture 4. A binary word of length n contains at least floor(n/4) abelian squares and if it
+  contains exactly floor(n/4) abelian squares then all the abelian squares are trivial." (trivial = a^{2i} or b^{2i}).
+  Also "Conjecture 13" (a bound in terms of the letter-count encodings e(|w|_a), e(|w|_b) for "non-boundary" words).
+- **Source.** arXiv:2604.23188, https://arxiv.org/abs/2604.23188 (accessed 2026-09-26, PDF text read). Original:
+  G. Fici, A. Saarela, "On the minimum number of abelian squares in a word" (Combinatorics and Algorithmics of Strings,
+  Dagstuhl 2014); survey context: G. Fici, S. Puzynina, "Abelian combinatorics on words: a survey", Computer Science
+  Review 47 (2023) 100532; arXiv:1802.04481 "Solved and unsolved problems about abelian squares".
+- **Source date.** Conjecture ~2014; strengthened form April 2026.
+- **Area.** Combinatorics on words.
+- **Last confirmed open-status date.** 2026-09-26 for Conjecture 1. Method: the April 2026 paper states it open and
+  proves special cases (words with <= 3 occurrences of one letter); web search (no proof found); GitHub issue search in
+  the-omega-institute/trureturing (only #8589, see below). Conjecture 4 as literally stated is FALSE at n = 4
+  (w = abab: exactly 1 = floor(4/4) abelian square, non-trivial) — already pre-registered by the-omega-institute issue
+  #8589 (2026-09-18). PRIOR_ART_FOUND for that boundary slip; it is a triviality, not a result.
+- **Strongest known result.** Fici-Saarela: true for words whose abelian squares are all trivial; 2026 paper: exact
+  minimum M(x, n) for words with x in {0,1,2,3} letters a (and complements); tables for n = 18.
+- **Known computational range.** No explicit exhaustive range found in the 2026 paper (only tables / "n <= 10 can easily
+  be checked"). Scout quick check (EXPERIMENTAL_OBSERVATION, single C implementation `arxconj/absq.c`, depth-first search
+  over binary words with first letter a (complement symmetry), maintaining the set of distinct abelian-square factors,
+  pruning when the count exceeds floor(N/4); count is monotone under extension so the pruning is exact; total 2.7 s):
+  for every N <= 64 the minimum number of distinct abelian squares over all binary words of length N is exactly
+  floor(N/4) (so Conjecture 1 holds for N <= 64), and the only word of length <= 64 violating the equality clause of
+  Conjecture 4 is abab / baba at N = 4. The number of minimising words (first letter a) has period-4 structure: exactly
+  1 minimiser for every N = 3 (mod 4) checked (e.g. N = 19, 23, ..., 63), 46-49 minimisers at N = 60, 64. The search
+  tree has only 4.0e6 nodes at N = 64 (growth ~x1.85 per 4 letters), so N ~ 100-110 is minutes and N ~ 128 is hours.
+- **Relevant algorithms.** Pruned DFS (above); with 128-bit or array words it extends directly. For a proof: a
+  finite-state / transfer argument (show that words whose abelian-square count stays within c of n/4 have a rigid
+  block structure, a^i b^j patterns, then verify the structure by a bounded computation), or an inductive argument as
+  the 2026 authors suggest ("as soon as a word contains one non-trivial abelian square it must contain sufficiently many
+  others").
+- **Likely certificate type.** Counterexample: one binary word (trivially checked in O(n^2)). Finite extension: the DFS
+  log (reproducible). Proof: human proof, possibly with a computer-verified finite case analysis.
+- **Estimated computational cost.** Negligible for N <= 100; a computer-assisted proof would need a structural lemma
+  first (conceptual, not compute).
+- **Estimated conceptual difficulty.** Medium: open since ~2014 with partial results only; the exact period-4 structure
+  of the minimisers (unique minimiser at N = 3 mod 4) is an encouraging sign for an inductive/structural proof.
+- **Obvious attack vectors.** (1) Characterise all near-minimal words (count <= floor(N/4) + c for c = 0, 1, 2) from the
+  DFS output, conjecture their form, prove the form; (2) "defect automaton": prefixes with small surplus seem to form a
+  thin language; if it is regular, a finite certificate may prove the bound for all n; (3) extend to inequivalent
+  abelian squares (the 2026 paper's variation).
+- **Publication potential.** A full proof of the Fici-Saarela conjecture: solid combinatorics-on-words paper (Tier B/C;
+  venues: Theoretical Computer Science, DLT/WORDS proceedings, EJC). The finite verification alone: Tier E (a remark).
+- **Prior-art risk.** Moderate: the 2026 author group is actively working on it; factories touched only the n = 4 slip.
+- **Qualitative U(P).** MEDIUM-LOW. Counterexample very unlikely (holds to N = 64 with rigid structure), so this is a
+  theorem target, not a factory target; the computation gives a cheap, strong structural hint. Target type: theorem.
+
+### Candidate AX-PERM-RANKUNI — rank-unimodality of principal downsets (and intervals) in the permutation pattern poset
+
+- **Exact statement.** Verbatim from V. Vatter, "An Assortment of Problems in Permutation Patterns: Unimodality,
+  Equivalence, Derangements, and Sorting", arXiv:2602.16355 (27 Feb 2026): "Given a permutation pi of length n, let a_k
+  denote the number of permutations of length k contained in pi. Is the sequence a_0, a_1, ..., a_n necessarily
+  unimodal?" "Conjecture 2.1. Every principal downset in the permutation pattern poset is rank-unimodal."
+  "Conjecture 2.2 (McNamara and Steingrimsson [68, Conjecture 9.4]). Every interval in the permutation pattern poset is
+  rank-unimodal." and the layered special case "Conjecture 2.6. The principal downset of every composition is
+  rank-unimodal in the subword order."
+- **Source.** arXiv:2602.16355, https://arxiv.org/abs/2602.16355 (accessed 2026-09-26, PDF text read); original
+  Conjecture 9.4 of P. McNamara, E. Steingrimsson, "On the topology of the permutation pattern poset", JCTA 134 (2015).
+- **Source date.** 2015 (intervals); promoted with the principal-downset form in Feb 2026.
+- **Area.** Permutation patterns / posets.
+- **Last confirmed open-status date.** 2026-09-26. Method: the Feb 2026 collection states it open; GitHub issue search in
+  the-omega-institute/trureturing (no issue on it); no 2026 resolution found in searches. (Only one targeted search; a
+  second check is needed before investing.)
+- **Strongest known result.** Pouzet-Rosenberg: the rank sequence of any principal downset of a finite relational
+  structure is weakly increasing up to at least the middle rank (so a counterexample must dip in the upper half).
+  Corollary 2.5 (via Sagan): layered permutations whose composition has monotone parts are rank-unimodal.
+  Albert-Vatter: Conjecture 2.6 verified for all compositions of length (size) <= 34. Analogues fail elsewhere: Stanton
+  (1987) found the non-unimodal principal downset of the partition (8,8,4,4) in Young's lattice (and hence for induced
+  subgraphs of K8+K8+K4+K4), so the conjecture is "genuinely uncertain" (Vatter).
+- **Known computational range.** Not stated for general permutations. Scout quick check (EXPERIMENTAL_OBSERVATION,
+  `arxconj/rankuni.c`, all subsets, patterns hashed; 8 s): every permutation of length <= 9 (all 409,113 of them) has a
+  unimodal rank sequence; 2,000 random permutations of length 13 and 200 of length 15 are unimodal with wide margins
+  (e.g. 1 1 2 6 24 101 313 670 1000 1076 861 513 222 66 12 1). Random search is hopeless; structure is needed.
+- **Relevant algorithms.** Rank sequences by downward BFS (delete one entry) with hashing, or subset enumeration for
+  n <= 26; structured families: sums/skew sums and inflations whose rank polynomials approximately multiply (a product
+  of two unimodal but non-log-concave polynomials can be non-unimodal, e.g. (1 + x + 3x^2)^2 — Vatter's footnote), grid
+  classes, and permutations modelled on Stanton's (8,8,4,4) mechanism; simulated annealing / PatternBoost-style search
+  on n = 18-26 with objective = size of the largest dip after the peak.
+- **Likely certificate type.** One permutation (or interval [sigma, pi]) plus its rank sequence; verification = exact
+  enumeration of its downset (seconds to minutes for n <= 24; independent re-implementation easy).
+- **Estimated computational cost.** Each evaluation at n ~ 20-24: 0.1-10 s; a structured search campaign: CPU-days.
+  Exhaustive n = 10, 11: 3.6e6 / 4e7 permutations, ~2 / ~40 CPU-min (reduce by the 8 symmetries).
+- **Estimated conceptual difficulty.** High for a proof (the partition analogue is false, so no general principle);
+  moderate for a counterexample IF the product mechanism can be realised inside permutation containment.
+- **Obvious attack vectors.** (1) Find sum/inflation constructions where the downset of pi = sigma (+) tau factorises
+  (unique decomposition of every contained pattern) so the rank polynomial is ~ f_sigma * f_tau, then choose sigma, tau
+  with non-log-concave tails; (2) intervals [sigma, pi] (Conjecture 2.2) have far more freedom than principal downsets
+  (bottom element sigma can cut away the protected lower half) — a counterexample to 2.2 is the more plausible first
+  target; (3) compositions beyond size 34 under the subword order (layered case), where the scout's DFS-style counting is
+  cheap.
+- **Publication potential.** A counterexample to the McNamara-Steingrimsson conjecture (or to Conjecture 2.1): a solid
+  short paper (Tier C; e.g. Electronic J. Combin., Discrete Math., Enumer. Combin. Appl.), with extra value if a
+  general construction explains it. A proof for layered permutations (Conjecture 2.6) is also publishable.
+- **Prior-art risk.** Moderate: the permutation-patterns community (Albert, Vatter, Steingrimsson) is computationally
+  strong and the problem was just advertised (Feb 2026), so others may be searching now. Not yet in the factories' lists.
+- **Qualitative U(P).** MEDIUM. Universal conjecture, cheap exact certificate, real mathematical interest, analogue known
+  false; but small cases give no signal and the search needs a construction idea. Target type: counterexample (or
+  theorem for the layered case).
+

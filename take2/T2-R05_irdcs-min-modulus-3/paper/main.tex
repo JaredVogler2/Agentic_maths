@@ -69,7 +69,8 @@ checked, and we print a reference checker of thirty lines.
 research project (project identifier T2-R05). Labels in the project's vocabulary:
 Theorem~\ref{thm:main} and Corollary~\ref{cor:three} are \texttt{PROOF\_DRAFT} and
 \texttt{READY\_FOR\_EXPERT\_REVIEW}; Theorem~\ref{thm:div3} is \texttt{PROOF\_DRAFT} (its proof is
-Theorem~\ref{thm:B} plus ten certificates). No human expert has checked the proofs yet. The finite hypotheses of Section~\ref{sec:hyp} are \texttt{VERIFIED\_FINITE\_RESULT}
+Theorem~\ref{thm:B} plus ten certificates). No human expert has checked the proofs yet.
+The finite hypotheses of Section~\ref{sec:hyp} are \texttt{VERIFIED\_FINITE\_RESULT}
 (Section~\ref{sec:computer}). Novelty: \texttt{NOVELTY\_REQUIRES\_EXPERT\_REVIEW}
 (Section~\ref{sec:novelty}). The author names, affiliations, acknowledgements, AI-use statement and
 archive DOI are placeholders for the human author(s).
@@ -665,7 +666,8 @@ not use them.
 \begin{enumerate}
 \item[(a)] An independent implementation of Definition~\ref{def:rule}, written for the internal
 review and reading only the files of \HF, built $N(a)$ for every $41\le a\le5000$, $M(n)$ for every
-$109\le n\le5000$ and $E(n)$ for every $217\le n\le5000$. Every one of these covers was accepted by an exact checker. The route of the proof
+$109\le n\le5000$ and $E(n)$ for every $217\le n\le5000$. Every one of these covers was
+accepted by an exact checker. The route of the proof
 of Theorem~\ref{thm:main} for $17\le n\le5000$ used every file of \HF{} and no other file.
 \item[(b)] For $n\in\{10^9,\ 10^9+1,\ 2\cdot10^9+5,\ 10^{18},\ 10^{18}+3\}$ the covers $M(n)$, $N(n)$ and
 $E(n)$ were checked exactly without listing $[n]$. The check verifies that the element counts
@@ -685,7 +687,8 @@ The computations ran in cloud containers with x86\_64 Linux. The container used 
 had kernel 6.18, four shared virtual CPUs and 15~GB of memory. The software versions recorded with the
 computations are Python 3.11.15, OR-Tools 9.15.6755 (all certificate searches), NumPy 2.4.6 and
 GCC 13.3.0; the Rust verifier was re-run with Rust 1.94.1. The certificate searches of
-23 September 2026 used two solver threads; everything else used one. The reference checker needs only a Python~3 interpreter. From the root of
+23 September 2026 used two solver threads; everything else used one.
+The reference checker needs only a Python~3 interpreter. From the root of
 the repository, the command
 \begin{center}\small
 \texttt{python3 take2/T2-R05\_irdcs-min-modulus-3/paper/check\_h4.py M}
@@ -708,7 +711,8 @@ Bollob\'as, Morris, Sahasrabudhe and Tiba \cite{BBMST22} developed a simpler and
 Hough's method; see the expository accounts \cite{BBMST20,Bal24}. Hough and Nielsen \cite{HN19}
 proved that every covering system with distinct moduli has a modulus divisible by $2$ or by $3$. For
 exact covering systems, that is, partitions of $\mathbb{Z}$ into more than one residue class, the
-largest modulus occurs at least twice (Mirsky and Newman, and Davenport and Rado; see \cite{Erd52}). Refinements and
+largest modulus occurs at least twice (Mirsky and Newman, and Davenport and Rado; see \cite{Erd52}).
+Refinements and
 related results are in \cite{Zna69,New71}, and the survey \cite{PS02} covers the older literature.
 Covers of intervals have also been studied in another sense: Balister, Bollob\'as, Morris,
 Sahasrabudhe and Tiba \cite{BBMST20b} give a short proof of the theorem of Crittenden and Vanden
@@ -808,7 +812,8 @@ which every modulus is at least $M$?
 \end{question}
 Theorem~\ref{thm:main} gives $N(4)=17$. The question of Myerson, Poon and Simpson whether the least
 modulus of an IRDCS can be arbitrarily large, the data of Emanuel's Chapter~5 and the conjecture on the
-length $4M-3$ recorded there all concern single lengths \cite{MPS09,Ema11}. By contrast, the least modulus of a
+length $4M-3$ recorded there all concern single lengths \cite{MPS09,Ema11}.
+By contrast, the least modulus of a
 covering system of $\mathbb{Z}$ with distinct moduli is bounded \cite{Hou15,BBMST22}. One exhaustive
 enumeration, not used above, finds an IRDCS with every modulus at least $5$ for every length
 $18\le n\le26$. Our method stops at $4$ because the family $\cN$ is propagated by doubling, whose class
