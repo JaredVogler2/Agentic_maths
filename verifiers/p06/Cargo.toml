@@ -1,0 +1,13 @@
+[package]
+name = "p06_verify"
+version = "0.1.0"
+edition = "2021"
+description = "Independent exact counter and bijection-certificate checker for P06 (Gog/Magog trapezoids)"
+publish = false
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+debug = false
+overflow-checks = true

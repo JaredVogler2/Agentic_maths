@@ -38,16 +38,23 @@ Independent code paths (used by the tests and the count tables):
   iter_*          enumerators: DFS over whole rows (successor rows built cell by cell);
   count_*_dp      counters: cell-by-cell frontier transfer (Gog: row sweep; Magog: column
                   sweep), exact Python integers, no enumeration;
+  count_*_ct      Zeilberger's constant-term formulas (GogTotal) / (MagogTotal), evaluated as
+                  truncated multivariate power series (reconstruction documented below);
   brute force     (tests only) all arrays of the right shape with entries 1..n, filtered by
                   the validator;
   projections     (tests only) distinct first-k-columns (Gog) / first-k-rows (Magog) of the
                   enumerated triangles;
-  closed forms    A005130 product formula for triangles, Catalan numbers for k = 1.
+  closed forms    A005130 (product formula and OEIS data) for k = n, Catalan numbers for
+                  k = 1, OEIS A006947 for k = 2.
+
+Bijection certificates: JSONL, format "p06-gogmagog-bijection-v1" (see write_certificate /
+check_certificate and src/p06/README.md).
 
 CLI (run from the repository root):
-  python3 src/p06/gogmagog.py counts --nmax 12 --enum-limit 5000000 --out results/P06/counts
+  python3 src/p06/gogmagog.py counts --nmax 20 --enum-limit 20000000 --ct-kmax 4 \
+          --out results/P06/counts
   python3 src/p06/gogmagog.py check-cert FILE [--enumerate] [--forward MOD:FUNC]
-                                             [--inverse MOD:FUNC] [--dp-only]
+                                             [--inverse MOD:FUNC]
   python3 src/p06/gogmagog.py dump gog|magog N K        (JSONL of all objects)
 """
 
@@ -56,6 +63,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import importlib
+import importlib.util
 import json
 import math
 import os
@@ -907,17 +915,12 @@ def _load_callable(spec: Optional[str]) -> Optional[Callable]:
     if not mod or not fn:
         raise ValueError(f"callable spec must be MODULE:FUNC, got {spec!r}")
     if mod.endswith(".py"):
-        import importlib.util
         s = importlib.util.spec_from_file_location("_p06_cert_callable", mod)
         m = importlib.util.module_from_spec(s)
         s.loader.exec_module(m)
     else:
         m = importlib.import_module(mod)
     return getattr(m, fn)
-
-
-class CertificateError(Exception):
-    pass
 
 
 def check_certificate(path: str, forward: Optional[Callable] = None,
@@ -1149,29 +1152,35 @@ def _write_tables(outdir: str, table: dict, meta: dict) -> None:
     lines = []
     lines.append("# P06 count table: (n, k) Gog and Magog trapezoids")
     lines.append("")
-    lines.append("Label: `VERIFIED_FINITE_RESULT` for every cell marked as below (exact counts; each Gog/Magog")
-    lines.append("DP pair agrees, and where enumerated the DFS enumerators agree with the DPs).")
+    lines.append("Label: `VERIFIED_FINITE_RESULT`: exact counts of both families for every (n, k) with "
+                 f"1 <= k <= n <= {nmax},")
+    lines.append("from two independent DPs, cross-checked as listed under *Checks*.")
     lines.append("")
     lines.append("Conventions: Zeilberger (arXiv:math/9407211) — (n, k) Gog trapezoid = first k columns of an")
     lines.append("n-monotone triangle with top row 1..n; (n, k) Magog trapezoid = first k rows of an n-Magog")
     lines.append("triangle. See `src/p06/README.md`.")
     lines.append("")
     lines.append(f"Command: `{meta['command']}`  ")
-    lines.append(f"Generated: {meta['generated_utc']}; wall-clock total {meta['wall_seconds']} s; "
-                 f"Python {meta['env'].get('python')}; commit {meta['env'].get('git_commit', '?')[:12]}"
-                 f"{' (+ uncommitted src/p06)' if meta['env'].get('src_p06_uncommitted') else ''}.")
+    lines.append(f"Started {meta.get('started_utc')}, finished {meta['generated_utc']}; wall-clock "
+                 f"{meta['wall_seconds']} s; Python {meta['env'].get('python')}; "
+                 f"{meta['env'].get('cpu_count')} shared CPUs, single process, nice 5; "
+                 f"HEAD {meta['env'].get('git_commit', '?')[:12]}"
+                 f"{' + uncommitted src/p06 changes' if meta['env'].get('src_p06_uncommitted') else ''}; "
+                 f"sha256(gogmagog.py) = `{meta.get('src_sha256', '?')[:16]}...`.")
     lines.append("")
-    lines.append("## Common count |Gog(n,k)| = |Magog(n,k)|")
+    mmax = min(nmax, 12)
+    lines.append(f"## Common count |Gog(n,k)| = |Magog(n,k)|, n <= {mmax}")
     lines.append("")
     lines.append("Rows n, columns k. Every cell: Gog DP == Magog DP. `*` = both families also fully enumerated "
-                 f"(count <= enumeration limit {meta['enum_limit']:,}); k <= {meta.get('ct_kmax')} also "
-                 "matches both constant-term formulas.")
+                 f"(count <= enumeration limit {meta['enum_limit']:,}); for k <= {meta.get('ct_kmax')} the value "
+                 "also matches both constant-term formulas. All values up to "
+                 f"n = {nmax} are in the long table below and in `counts.json`.")
     lines.append("")
-    lines.append("| n \\ k | " + " | ".join(str(k) for k in range(1, nmax + 1)) + " |")
-    lines.append("|---|" + "---|" * nmax)
-    for n in range(1, nmax + 1):
+    lines.append("| n \\ k | " + " | ".join(str(k) for k in range(1, mmax + 1)) + " |")
+    lines.append("|---|" + "---|" * mmax)
+    for n in range(1, mmax + 1):
         cells = []
-        for k in range(1, nmax + 1):
+        for k in range(1, mmax + 1):
             r = by.get((n, k))
             if r is None:
                 cells.append("")
@@ -1195,10 +1204,16 @@ def _write_tables(outdir: str, table: dict, meta: dict) -> None:
                      f"k <= {max(r['k'] for r in ct_rows)}: **{all(r['ct_matches_dp'] for r in ct_rows)}**.")
     lines.append(f"* Enumeration == DP for all {len(enum_rows)} enumerated pairs: "
                  f"**{all(r['enum_matches_dp'] for r in enum_rows)}** "
-                 f"({sum(r['gog_enum'] + r['magog_enum'] for r in enum_rows):,} objects enumerated).")
+                 f"({sum(r['gog_enum'] + r['magog_enum'] for r in enum_rows):,} objects enumerated; "
+                 f"largest: ({max(enum_rows, key=lambda r: r['gog_enum'])['n']}, "
+                 f"{max(enum_rows, key=lambda r: r['gog_enum'])['k']}) with "
+                 f"{max(r['gog_enum'] for r in enum_rows):,} per family).")
     tri = [r for r in rows if r["k"] == r["n"]]
-    lines.append(f"* k = n equals A005130 (1, 2, 7, 42, 429, 7436, 218348, ...) for n <= {nmax}: "
-                 f"**{all(r['matches_a005130'] for r in tri)}**.")
+    oeis_tri = [r for r in tri if "matches_a005130_oeis_data" in r]
+    lines.append(f"* k = n equals the A005130 product formula (1, 2, 7, 42, 429, 7436, 218348, ...) for n <= {nmax}: "
+                 f"**{all(r['matches_a005130'] for r in tri)}**; and the OEIS A005130 data for n <= "
+                 f"{max(r['n'] for r in oeis_tri) if oeis_tri else '-'}: "
+                 f"**{all(r['matches_a005130_oeis_data'] for r in oeis_tri)}**.")
     k1 = [r for r in rows if r["k"] == 1]
     lines.append(f"* k = 1 equals the Catalan number C_n: **{all(r['matches_catalan'] for r in k1)}**.")
     k2 = [r for r in rows if "matches_a006947" in r]
@@ -1207,15 +1222,25 @@ def _write_tables(outdir: str, table: dict, meta: dict) -> None:
                      f"n = {min(r['n'] for r in k2)}..{max(r['n'] for r in k2)}: "
                      f"**{all(r['matches_a006947'] for r in k2)}**.")
     if (5, 3) in by:
-        lines.append(f"* (5, 3) = {by[(5, 3)]['gog_dp']} (Zeilberger's example: 387).")
+        lines.append(f"* (5, 3) = {by[(5, 3)]['gog_dp']} (Zeilberger's worked example: 387).")
     lines.append("")
-    lines.append("## Timing (seconds)")
+    lines.append("## All values, with the methods that confirmed them, and timing (seconds)")
     lines.append("")
-    lines.append("| n | k | count | Gog DP | Magog DP | Gog CT | Magog CT | Gog enum | Magog enum |")
-    lines.append("|---|---|---|---|---|---|---|---|---|")
+    lines.append("Methods: DP = both DPs agree (always); CT = both constant-term formulas; E = both full "
+                 "enumerations; F = closed form / OEIS (A005130, Catalan, A006947).")
+    lines.append("")
+    lines.append("| n | k | count | methods | Gog DP | Magog DP | Gog CT | Magog CT | Gog enum | Magog enum |")
+    lines.append("|---|---|---|---|---|---|---|---|---|---|")
     for r in rows:
-        lines.append(f"| {r['n']} | {r['k']} | {r['gog_dp']} | {r['gog_dp_seconds']} | {r['magog_dp_seconds']} | "
-                     f"{r.get('gog_ct_seconds', '')} | {r.get('magog_ct_seconds', '')} | "
+        meth = ["DP"] if r["equal"] else ["DP-MISMATCH"]
+        if r.get("ct_matches_dp"):
+            meth.append("CT")
+        if r.get("enum_matches_dp"):
+            meth.append("E")
+        if r.get("matches_a005130") or r.get("matches_catalan") or r.get("matches_a006947"):
+            meth.append("F")
+        lines.append(f"| {r['n']} | {r['k']} | {r['gog_dp']} | {'+'.join(meth)} | {r['gog_dp_seconds']} | "
+                     f"{r['magog_dp_seconds']} | {r.get('gog_ct_seconds', '')} | {r.get('magog_ct_seconds', '')} | "
                      f"{r.get('gog_enum_seconds', '')} | {r.get('magog_enum_seconds', '')} |")
     lines.append("")
     with open(os.path.join(outdir, "counts.md"), "w") as f:
@@ -1224,14 +1249,20 @@ def _write_tables(outdir: str, table: dict, meta: dict) -> None:
 
 def _cmd_counts(args) -> int:
     t0 = time.time()
+    started = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    env = _env_info()  # recorded before the run
+    with open(os.path.abspath(__file__), "rb") as f:
+        src_sha = hashlib.sha256(f.read()).hexdigest()
     table = build_count_table(args.nmax, args.enum_limit, ct_kmax=args.ct_kmax,
                               log=lambda s: print(s, flush=True))
     meta = {
         "description": "Counts of (n,k) Gog and Magog trapezoids (Zeilberger conventions).",
         "label": "VERIFIED_FINITE_RESULT",
         "command": "python3 " + " ".join([os.path.relpath(__file__)] + sys.argv[1:]),
+        "started_utc": started,
         "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "wall_seconds": None,
+        "src_sha256": src_sha,
         "enum_limit": args.enum_limit,
         "nmax": args.nmax,
         "ct_kmax": args.ct_kmax,
@@ -1241,7 +1272,7 @@ def _cmd_counts(args) -> int:
             "gog_enum / magog_enum": "full streaming enumeration (iter_*_trapezoids), counted",
             "a005130 / catalan / oeis_a006947": "closed forms and OEIS data (k = n, k = 1, k = 2)",
         },
-        "env": _env_info(),
+        "env": env,
     }
     meta["wall_seconds"] = round(time.time() - t0, 1)
     _write_tables(args.out, table, meta)

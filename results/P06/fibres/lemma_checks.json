@@ -1,0 +1,992 @@
+{
+ "meta": {
+  "argv": [
+   "src/p06/explore/fibres_run.py",
+   "--enum-nmax",
+   "8",
+   "--dp-nmax",
+   "14",
+   "--bett-nmax",
+   "9",
+   "--schutz-nmax",
+   "7",
+   "--lemma-nmax",
+   "12",
+   "--out",
+   "results/P06/fibres"
+  ],
+  "python": "3.11.15"
+ },
+ "data": {
+  "last k=2 n=2": {
+   "gog_has_3": false,
+   "magog_has_3": false,
+   "gog_values_le_12": [
+    1
+   ],
+   "magog_values_le_12": [
+    1
+   ]
+  },
+  "last k=2 n=3": {
+   "gog_has_3": false,
+   "magog_has_3": false,
+   "gog_values_le_12": [
+    1,
+    2
+   ],
+   "magog_values_le_12": [
+    1,
+    2
+   ]
+  },
+  "last k=2 n=4": {
+   "gog_has_3": false,
+   "magog_has_3": true,
+   "gog_values_le_12": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "magog_values_le_12": [
+    1,
+    2,
+    3,
+    5
+   ]
+  },
+  "last k=2 n=5": {
+   "gog_has_3": false,
+   "magog_has_3": true,
+   "gog_values_le_12": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    10
+   ],
+   "magog_values_le_12": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10
+   ]
+  },
+  "last k=2 n=6": {
+   "gog_has_3": false,
+   "magog_has_3": true,
+   "gog_values_le_12": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    10
+   ],
+   "magog_values_le_12": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    12
+   ]
+  },
+  "last k=2 n=7": {
+   "gog_has_3": false,
+   "magog_has_3": true,
+   "gog_values_le_12": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    10
+   ],
+   "magog_values_le_12": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "last k=2 n=8": {
+   "gog_has_3": false,
+   "magog_has_3": true,
+   "gog_values_le_12": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    10
+   ],
+   "magog_values_le_12": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "last k=2 n=9": {
+   "gog_has_3": false,
+   "magog_has_3": true,
+   "gog_values_le_12": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    10
+   ],
+   "magog_values_le_12": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "last k=2 n=10": {
+   "gog_has_3": false,
+   "magog_has_3": true,
+   "gog_values_le_12": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    10
+   ],
+   "magog_values_le_12": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "last k=2 n=11": {
+   "gog_has_3": false,
+   "magog_has_3": true,
+   "gog_values_le_12": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    10
+   ],
+   "magog_values_le_12": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "last k=2 n=12": {
+   "gog_has_3": false,
+   "magog_has_3": true,
+   "gog_values_le_12": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    10
+   ],
+   "magog_values_le_12": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "last k=3 n=3": {
+   "gog_has_3": false,
+   "magog_has_3": false,
+   "gog_values_le_12": [
+    1
+   ],
+   "magog_values_le_12": [
+    1
+   ]
+  },
+  "last k=3 n=4": {
+   "gog_has_3": false,
+   "magog_has_3": false,
+   "gog_values_le_12": [
+    1,
+    2
+   ],
+   "magog_values_le_12": [
+    1,
+    2
+   ]
+  },
+  "last k=3 n=5": {
+   "gog_has_3": false,
+   "magog_has_3": true,
+   "gog_values_le_12": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "magog_values_le_12": [
+    1,
+    2,
+    3,
+    5
+   ]
+  },
+  "last k=3 n=6": {
+   "gog_has_3": false,
+   "magog_has_3": true,
+   "gog_values_le_12": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    10
+   ],
+   "magog_values_le_12": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10
+   ]
+  },
+  "last k=3 n=7": {
+   "gog_has_3": false,
+   "magog_has_3": true,
+   "gog_values_le_12": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    10
+   ],
+   "magog_values_le_12": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    12
+   ]
+  },
+  "last k=3 n=8": {
+   "gog_has_3": false,
+   "magog_has_3": true,
+   "gog_values_le_12": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    10
+   ],
+   "magog_values_le_12": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "last k=3 n=9": {
+   "gog_has_3": false,
+   "magog_has_3": true,
+   "gog_values_le_12": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    10
+   ],
+   "magog_values_le_12": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "last k=3 n=10": {
+   "gog_has_3": false,
+   "magog_has_3": true,
+   "gog_values_le_12": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    10
+   ],
+   "magog_values_le_12": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "last k=3 n=11": {
+   "gog_has_3": false,
+   "magog_has_3": true,
+   "gog_values_le_12": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    10
+   ],
+   "magog_values_le_12": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "last k=3 n=12": {
+   "gog_has_3": false,
+   "magog_has_3": true,
+   "gog_values_le_12": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    10
+   ],
+   "magog_values_le_12": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "last k=4 n=4": {
+   "gog_has_3": false,
+   "magog_has_3": false,
+   "gog_values_le_12": [
+    1
+   ],
+   "magog_values_le_12": [
+    1
+   ]
+  },
+  "last k=4 n=5": {
+   "gog_has_3": false,
+   "magog_has_3": false,
+   "gog_values_le_12": [
+    1,
+    2
+   ],
+   "magog_values_le_12": [
+    1,
+    2
+   ]
+  },
+  "last k=4 n=6": {
+   "gog_has_3": false,
+   "magog_has_3": true,
+   "gog_values_le_12": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "magog_values_le_12": [
+    1,
+    2,
+    3,
+    5
+   ]
+  },
+  "last k=4 n=7": {
+   "gog_has_3": false,
+   "magog_has_3": true,
+   "gog_values_le_12": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    10
+   ],
+   "magog_values_le_12": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10
+   ]
+  },
+  "last k=4 n=8": {
+   "gog_has_3": false,
+   "magog_has_3": true,
+   "gog_values_le_12": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    10
+   ],
+   "magog_values_le_12": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    12
+   ]
+  },
+  "last k=4 n=9": {
+   "gog_has_3": false,
+   "magog_has_3": true,
+   "gog_values_le_12": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    10
+   ],
+   "magog_values_le_12": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "last k=4 n=10": {
+   "gog_has_3": false,
+   "magog_has_3": true,
+   "gog_values_le_12": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    10
+   ],
+   "magog_values_le_12": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "last k=4 n=11": {
+   "gog_has_3": false,
+   "magog_has_3": true,
+   "gog_values_le_12": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    10
+   ],
+   "magog_values_le_12": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "last k=4 n=12": {
+   "gog_has_3": false,
+   "magog_has_3": true,
+   "gog_values_le_12": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    10
+   ],
+   "magog_values_le_12": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "last k=5 n=5": {
+   "gog_has_3": false,
+   "magog_has_3": false,
+   "gog_values_le_12": [
+    1
+   ],
+   "magog_values_le_12": [
+    1
+   ]
+  },
+  "last k=5 n=6": {
+   "gog_has_3": false,
+   "magog_has_3": false,
+   "gog_values_le_12": [
+    1,
+    2
+   ],
+   "magog_values_le_12": [
+    1,
+    2
+   ]
+  },
+  "last k=5 n=7": {
+   "gog_has_3": false,
+   "magog_has_3": true,
+   "gog_values_le_12": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "magog_values_le_12": [
+    1,
+    2,
+    3,
+    5
+   ]
+  },
+  "last k=5 n=8": {
+   "gog_has_3": false,
+   "magog_has_3": true,
+   "gog_values_le_12": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    10
+   ],
+   "magog_values_le_12": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10
+   ]
+  },
+  "last k=5 n=9": {
+   "gog_has_3": false,
+   "magog_has_3": true,
+   "gog_values_le_12": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    10
+   ],
+   "magog_values_le_12": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    12
+   ]
+  },
+  "last k=5 n=10": {
+   "gog_has_3": false,
+   "magog_has_3": true,
+   "gog_values_le_12": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    10
+   ],
+   "magog_values_le_12": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "last k=5 n=11": {
+   "gog_has_3": false,
+   "magog_has_3": true,
+   "gog_values_le_12": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    10
+   ],
+   "magog_values_le_12": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "last k=5 n=12": {
+   "gog_has_3": false,
+   "magog_has_3": true,
+   "gog_values_le_12": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    10
+   ],
+   "magog_values_le_12": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "first n=3": {
+   "gog_has_3_or_4": false,
+   "magog_has_4": false,
+   "gog_values_le_12": [
+    2,
+    5
+   ],
+   "magog_values_le_12": [
+    2,
+    5
+   ]
+  },
+  "first n=4": {
+   "gog_has_3_or_4": false,
+   "magog_has_4": true,
+   "gog_values_le_12": [
+    2,
+    5,
+    7
+   ],
+   "magog_values_le_12": [
+    2,
+    4,
+    5,
+    10
+   ]
+  },
+  "first n=5": {
+   "gog_has_3_or_4": false,
+   "magog_has_4": true,
+   "gog_values_le_12": [
+    2,
+    5,
+    7,
+    9
+   ],
+   "magog_values_le_12": [
+    2,
+    4,
+    5,
+    8,
+    10
+   ]
+  },
+  "first n=6": {
+   "gog_has_3_or_4": false,
+   "magog_has_4": true,
+   "gog_values_le_12": [
+    2,
+    5,
+    7,
+    9,
+    11
+   ],
+   "magog_values_le_12": [
+    2,
+    4,
+    5,
+    8,
+    10
+   ]
+  },
+  "first n=7": {
+   "gog_has_3_or_4": false,
+   "magog_has_4": true,
+   "gog_values_le_12": [
+    2,
+    5,
+    7,
+    9,
+    11
+   ],
+   "magog_values_le_12": [
+    2,
+    4,
+    5,
+    8,
+    10
+   ]
+  },
+  "first n=8": {
+   "gog_has_3_or_4": false,
+   "magog_has_4": true,
+   "gog_values_le_12": [
+    2,
+    5,
+    7,
+    9,
+    11
+   ],
+   "magog_values_le_12": [
+    2,
+    4,
+    5,
+    8,
+    10
+   ]
+  },
+  "first n=9": {
+   "gog_has_3_or_4": false,
+   "magog_has_4": true,
+   "gog_values_le_12": [
+    2,
+    5,
+    7,
+    9,
+    11
+   ],
+   "magog_values_le_12": [
+    2,
+    4,
+    5,
+    8,
+    10
+   ]
+  },
+  "first n=10": {
+   "gog_has_3_or_4": false,
+   "magog_has_4": true,
+   "gog_values_le_12": [
+    2,
+    5,
+    7,
+    9,
+    11
+   ],
+   "magog_values_le_12": [
+    2,
+    4,
+    5,
+    8,
+    10
+   ]
+  },
+  "first n=11": {
+   "gog_has_3_or_4": false,
+   "magog_has_4": true,
+   "gog_values_le_12": [
+    2,
+    5,
+    7,
+    9,
+    11
+   ],
+   "magog_values_le_12": [
+    2,
+    4,
+    5,
+    8,
+    10
+   ]
+  },
+  "first n=12": {
+   "gog_has_3_or_4": false,
+   "magog_has_4": true,
+   "gog_values_le_12": [
+    2,
+    5,
+    7,
+    9,
+    11
+   ],
+   "magog_values_le_12": [
+    2,
+    4,
+    5,
+    8,
+    10
+   ]
+  }
+ }
+}
