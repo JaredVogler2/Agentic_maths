@@ -42,7 +42,7 @@ def placed(classes, s, n1):
     return keep
 
 
-def lns_step(sol, n0, n1, families, rng, tl, strategy, opts, extra_forbid=(), label="lns"):
+def lns_step(sol, n0, n1, families, rng, tl, strategy, opts, extra_forbid=(), label="lns", heft_lt=None, heft_K=4000):
     """one LNS attempt; returns (classes or None, record)"""
     s = strategy["shift"]
     cand = placed(sol, s, n1)
@@ -56,7 +56,7 @@ def lns_step(sol, n0, n1, families, rng, tl, strategy, opts, extra_forbid=(), la
         fix = [c for c in cand if rng.random() < strategy["p"]]
     seed = rng.randrange(10 ** 6)
     t0 = time.time()
-    enc, var, err = build(n1, families, seed, forbid=extra_forbid, force=fix)
+    enc, var, err = build(n1, families, seed, forbid=extra_forbid, force=fix, heft_lt=heft_lt, heft_K=heft_K)
     rec = {"n0": n0, "n": n1, "strategy": strategy, "fixed": len(fix), "seed": seed}
     if enc is None:
         rec.update({"status": "MODEL_INFEASIBLE", "note": err, "time": 0.0})
@@ -73,6 +73,9 @@ def lns_step(sol, n0, n1, families, rng, tl, strategy, opts, extra_forbid=(), la
         return None, rec
     h = heft(classes)
     rec["heft"] = f"{h.numerator}/{h.denominator}"
+    if heft_lt is not None and not h < heft_lt:
+        rec["status"] = "REJECTED_HEFT"
+        return None, rec
     return classes, rec
 
 
@@ -92,7 +95,8 @@ def strategies(n0, n1, sol, rng):
     return out
 
 
-def adaptive(n1, pool, families, rng, tl, opts, forbid, max_tries, budget, label, k0=8):
+def adaptive(n1, pool, families, rng, tl, opts, forbid, max_tries, budget, label, k0=8, heft_lt=None, heft_K=4000,
+             kinds=("rcore",)):
     """adaptive LNS: random source from the pool (lengths near n1), random shift, k random small classes fixed;
     k decreases after quick UNSAT answers and increases after UNKNOWN (too hard)."""
     k = k0
@@ -104,8 +108,12 @@ def adaptive(n1, pool, families, rng, tl, opts, forbid, max_tries, budget, label
         n0, sol, src = rng.choice(pool)
         d = n1 - n0
         s = rng.randint(min(0, d) - 1, max(0, d) + 1)
-        st = {"kind": "rcore", "k": k, "frac": 0.6, "shift": s}
-        classes, rec = lns_step(sol, n0, n1, families, rng, tl, st, opts, forbid, label=label)
+        kind = rng.choice(kinds)
+        st = {"kind": kind, "k": k, "frac": 0.6 if kind == "rcore" else 1.0, "shift": s}
+        if kind == "rall":
+            st["kind"] = "rcore"
+        classes, rec = lns_step(sol, n0, n1, families, rng, tl, st, opts, forbid, label=label, heft_lt=heft_lt,
+                                heft_K=heft_K)
         rec["from"] = os.path.relpath(src, HERE)
         spent += rec.get("time", 0.0)
         recs.append(rec)
@@ -139,6 +147,11 @@ def main(argv=None):
     ap.add_argument("--pool-glob", nargs="*", default=[], help="certificate globs for the adaptive pool")
     ap.add_argument("--pool-radius", type=int, default=4)
     ap.add_argument("--per-target-budget", type=float, default=30)
+    ap.add_argument("--heft-lt", default=None, help="P/Q: only accept covers with heft < P/Q (PB-constrained LNS)")
+    ap.add_argument("--heft-K", type=int, default=4000)
+    ap.add_argument("--same-length", action="store_true", help="adaptive pool may contain the target length itself")
+    ap.add_argument("--kinds", nargs="*", default=["rcore"], help="rcore (random small classes) and/or rall")
+    ap.add_argument("--k0", type=int, default=8)
     args = ap.parse_args(argv)
     rng = random.Random(args.seed)
     d = json.load(open(args.start))
@@ -160,12 +173,15 @@ def main(argv=None):
                 dd = json.load(open(f))
                 allc[f] = (dd["n"], [tuple(c) for c in dd["classes"]], f)
         for n1 in targets:
-            near = [v for v in allc.values() if 0 < abs(v[0] - n1) <= args.pool_radius]
+            lo = 0 if args.same_length else 1
+            near = [v for v in allc.values() if lo <= abs(v[0] - n1) <= args.pool_radius]
             if not near:
                 print(json.dumps({"n": n1, "status": "NO_SOURCE"}))
                 continue
             got, recs, src = adaptive(n1, near, args.family, rng, args.try_time, opts, args.forbid, args.max_tries,
-                                      min(args.per_target_budget, args.budget - spent), f"alns{args.tag}")
+                                      min(args.per_target_budget, args.budget - spent), f"alns{args.tag}", k0=args.k0,
+                                      heft_lt=Fraction(args.heft_lt) if args.heft_lt else None, heft_K=args.heft_K,
+                                      kinds=tuple(args.kinds))
             spent += sum(r.get("time", 0) for r in recs)
             with open(LEDGER, "a") as f:
                 for r in recs:

@@ -1,0 +1,18 @@
+ok   exit=0  control: unmodified mirror (must ACCEPT)                               | ACCEPT 459 files; manifest b714ca56249e5a09366edb92cfc5ebdd08528b5498a3c19665119ba1e1c596eb
+ok   exit=1  file changed, manifest not updated                                     | REJECT N3/n0041.json: SHA-256 differs
+ok   exit=1  N3/n0041: residue shifted                                              | REJECT N3/n0041.json: not an exact cover of [1, n]
+ok   exit=1  M3/n0200: last class dropped                                           | REJECT M3/n0200.json: not an exact cover of [1, n]
+ok   exit=1  P/n0050: repeated modulus                                              | REJECT P/n0050.json: n/moduli
+ok   exit=1  P/n0100: header n off by one                                           | REJECT P/n0100.json: n/moduli
+ok   exit=1  M3/n0150: residue not normalised (a + m)                               | REJECT M3/n0150.json: class (6, 3)
+ok   exit=1  N3/n0060: float residue                                                | REJECT N3/n0060.json: class (9.0, 10)
+ok   exit=1  N3/n0061: boolean entry                                                | REJECT N3/n0061.json: class (True, 35)
+ok   exit=1  P/n0030: extra class with modulus 1                                    | REJECT P/n0030.json: class (1, 1)
+ok   exit=1  P/n0017: 2-point class split into two 1-point classes (still exact)    | REJECT P/n0017.json: class with fewer than 2 points
+ok   exit=1  cert_m4/n0020 replaced by P/n0020 (minimum modulus 3, valid IRDCS)     | REJECT cert_m4/n0020.json: class (3, 3)
+ok   exit=1  N3/n0045 replaced by P/n0045 (valid IRDCS, has a multiple of 3)        | REJECT N3/n0045.json: class (4, 9)
+ok   exit=1  M3/n0110 replaced by P/n0110 (valid IRDCS, not all multiples of 3)     | REJECT M3/n0110.json: class (7, 8)
+ok   exit=1  manifest: last line removed                                            | REJECT the manifest does not list exactly the lengths of (H4)
+ok   exit=1  manifest: two lines swapped                                            | REJECT the manifest does not list exactly the lengths of (H4)
+ok   exit=1  manifest: a line duplicated in place of another                        | REJECT the manifest does not list exactly the lengths of (H4)
+mutation tests: 17/17 behaved as required

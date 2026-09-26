@@ -124,3 +124,47 @@ modulus 9 to cover the middle position. Is there a good reason for this, or is i
 already an exception in Emanuel's own data; for even n there are two middle positions n/2 and n/2+1, see §6.x).
 
 CPU accounting for this session is kept in `cpu_budget_session2.txt` (sum of solver wall-clock times, 1 thread).
+
+### 6.1 New tools (session 2)
+* `t2n01_multi.py` — randomized-restart SAT driver: CNF rebuilt per try with a seed-dependent permutation of the
+  variables/clauses, cadical options per try, forced classes (`--force A M`), `--full` (only "full" classes, see §6.5),
+  exact-bookkept heft bound (`--heft-lt`, pseudo-Boolean constraint by an ordered decision diagram; tested against
+  brute force on 40 random small instances, 0 mismatches), one ledger line per try, CPU seconds appended to
+  `cpu_budget_session2.txt`.
+* `t2n01_lns.py` — large-neighbourhood search across lengths: place a known cover of length n0 on [1, n1] with a shift,
+  keep a subset of its classes (small-modulus "core", or random subsets), let SAT complete the rest (short limits).
+  `--adaptive`: random source from a pool of nearby lengths, random shift, k random small classes fixed, k adapted
+  (down after quick UNSAT, up after UNKNOWN); optional heft bound.
+* `t2n01_pysat_run.py` — runs one python-sat back-end on a DIMACS file (always under the shell's `timeout`).
+
+### 6.2 E3 (odd IRDCS of lengths > 101): results
+LNS walk from Emanuel's length-101 example (`certs/emanuel/n101_101.json`), 2026-09-26 ~11:50 UTC:
+| n | from | neighbourhood | fixed classes | solver time | cert |
+|---|---|---|---|---|---|
+| 102 | 101 | core T=33, shift 0 | (5th try) | < 0.1 s | `certs/odd/n0102.json` |
+| 103 | 102 | core T=45, shift 0 | 1st try | < 0.1 s | `certs/odd/n0103.json` |
+| 104 | 103 | core T=45, shift 1 | 2nd try | < 0.1 s | `certs/odd/n0104.json` |
+| 105 | 104 | (walk 2) | | | `certs/odd/n0105.json` |
+| 106 | 105 | core T=19, shift 0 | 9th try | 0.7 s total | `certs/odd/n0106.json` |
+All five pass `t2n01_check.py --family odd` and `verifiers/p05_verify.py --min-modulus 3` (exit 0) (re-run in §6.9).
+Minimum modulus 9 in all five; hefts 1.01834 (102), 1.01834 (103), 1.01808 (104), see certs (105), 1.00568 (106).
+`t2n01_extend.py 6` on 102..106: no length beyond 106.
+
+Failures (all logged in the ledger): LNS 107..110 (walk: 118 tries / 191 s at 107; adaptive: ~26 s each at 107,
+108, 109, 110 from sources 103..106): neighbourhoods with >= 7 fixed classes are UNSAT in < 0.3 s, with <= 6 fixed
+classes UNKNOWN at 2-4 s. Plain randomized SAT (1 try x 6 s, cadical --sat) at n = 110, 115, ..., 200 (step 5, 150
+excluded): all 18 UNKNOWN. n = 150: 4 x 8 s (--sat --phase=0), 5 x 8 s (python-sat kissat404, cadical195, cadical153,
+maplechrono, glucose4 on one CNF), 2 x 10 s (--full): all UNKNOWN. So the length-150 hit of session 1 (6.6 s) was
+luck; plain SAT at 107..200 is out of reach at a few seconds per try.
+
+### 6.3 E1 (a modulus 3, 5 or 7 in an odd IRDCS): attempts so far
+* n = 180, class (2,3) forced: 2 x 12 s UNKNOWN. n = 120, (4,7) forced: 8 s UNKNOWN; n = 150, (4,7): 8 s UNKNOWN;
+  n = 150, (3,5): 8 s UNKNOWN.
+* Capacity heuristic (not a proof): with (r,7) forced, every other class with >= 7 points must have 7 | m, so at
+  n = 150 only odd moduli >= 21 are usable; the maximal point counts sum_{odd m in [21,149]} ceil(150/m) ~ 188 exceed
+  the 128 points to cover, so length 150 is not excluded by counting. With (r,3) forced every class with >= 3 points
+  must have 3 | m (the rest are 2-point "cross" classes between the two other lanes); counting is tight at n ~ 150.
+* Pure lane lifting (single class (r,3) + lifts of two odd IRDCS with disjoint modulus sets on the other two lanes)
+  would need two odd IRDCS with disjoint modulus sets at the lane length L; both need heft ~1 from odd moduli >= 9
+  (if E1 is true for them), and sum_{odd m in [9, L]} 1/m ~ (1/2) ln(L/9) reaches 2 only near L ~ 490, i.e. n ~ 1500.
+  So the lifting route to E1 is out of computational reach; E1 needs non-lift ("cross-class") covers.

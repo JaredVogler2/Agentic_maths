@@ -132,13 +132,19 @@ def build(n, families, seed, forbid=(), minmod=2, maxmod=None, use_any=(), use_a
             return None, None, f"class {(a, m)} unavailable"
         enc.clauses.append([var[(a, m)]])
     if heft_lt is not None:
-        # u_m <-> OR_a y_(a,m);  sum_m ceil(K/m) u_m <= floor(K*heft_lt) - 1  (sufficient for heft < heft_lt)
-        K = heft_K or 20000
-        bound = (K * heft_lt.numerator) // heft_lt.denominator
-        if (K * heft_lt.numerator) % heft_lt.denominator == 0:
-            bound -= 1
+        # exact bookkeeping for forced moduli; for the free moduli u_m <-> OR_a y_(a,m) and
+        #   sum_free ceil(K/m) u_m <= ceil(K*beta) - 1,   beta = heft_lt - sum_forced 1/m,
+        # which is SUFFICIENT for sum_free 1/m u_m < beta, i.e. heft < heft_lt (the caller re-checks exactly).
+        K = heft_K or 4000
+        beta = Fraction(heft_lt) - sum(Fraction(1, m) for m in forced_mods)
+        if beta <= 0:
+            return None, None, "forced moduli already reach the heft bound"
+        kb = K * beta
+        bound = -(-kb.numerator // kb.denominator) - 1
         items = []
         for m in sorted(bym):
+            if m in forced_mods:
+                continue
             u = enc.new()
             for v in bym[m]:
                 enc.clauses.append([-v, u])
@@ -290,6 +296,9 @@ def main(argv=None):
     ap.add_argument("--force", type=int, nargs="*", default=[], help="A1 M1 A2 M2 ...")
     ap.add_argument("--heft-lt", default=None, help="P/Q")
     ap.add_argument("--heft-K", type=int, default=20000)
+    ap.add_argument("--full", action="store_true",
+                    help="only 'full' classes: (a, m) with ceil(n/m) points, i.e. a <= n - (ceil(n/m)-1) m; then every "
+                         "class has N_i >= n/m_i, so sum N_i = n forces heft = sum 1/m_i <= 1 (< 1 unless all m_i | n)")
     ap.add_argument("--outdir", default=None)
     ap.add_argument("--tag", default="")
     ap.add_argument("--skip-existing", action="store_true")
@@ -302,12 +311,13 @@ def main(argv=None):
         path = os.path.join(args.outdir, f"n{n:04d}{args.tag}.json") if args.outdir else None
         if args.skip_existing and path and os.path.exists(path):
             continue
+        restrict = (lambda a, m, n=n: a <= n - (-(-n // m) - 1) * m) if args.full else None
         classes, recs = attempt(n, args.family, args.tries, args.try_time, args.seed, opts, label=args.tag,
-                                forbid=args.forbid, minmod=args.minmod, maxmod=args.maxmod, use_any=args.use_any,
+                                restrict=restrict, forbid=args.forbid, minmod=args.minmod, maxmod=args.maxmod, use_any=args.use_any,
                                 use_all=args.use_all, force=force, heft_lt=hl, heft_K=args.heft_K)
         base = {"n": n, "families": args.family, "forbid": args.forbid, "minmod": args.minmod, "maxmod": args.maxmod,
                 "use_any": args.use_any, "use_all": args.use_all, "force": force,
-                "heft_lt": args.heft_lt, "try_time": args.try_time, "opts": args.opts, "tag": args.tag,
+                "heft_lt": args.heft_lt, "full": args.full, "try_time": args.try_time, "opts": args.opts, "tag": args.tag,
                 "method": "SAT-multi (t2n01_multi.py, cadical 1.7.3 binary, 1 thread)"}
         with open(LEDGER, "a") as f:
             for r in recs:
@@ -325,7 +335,7 @@ def main(argv=None):
                                "seed": recs[-1]["seed"], "cadical_opts": args.opts,
                                "constraints": {"forbid": args.forbid, "minmod": args.minmod, "maxmod": args.maxmod,
                                                "use_any": args.use_any, "use_all": args.use_all,
-                                               "force": force, "heft_lt": args.heft_lt},
+                                               "force": force, "heft_lt": args.heft_lt, "full": args.full},
                                "heft": f"{h.numerator}/{h.denominator}", "heft_float": float(h),
                                "middle_position_moduli": middle_info(n, classes),
                                "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, f)
