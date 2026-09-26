@@ -27,7 +27,7 @@ earlier freeze at `bf3db4a` / run 36264678503 is superseded.
 - [x] Adversarial proof audits A1–A5 (`research/P05_AUDIT_*.md`, `research/P05_M3_THEOREM.md`).
 - [x] Final red-team from scratch (`research/P05_FINAL_AUTONOMOUS_REDTEAM_2026-09-26.md`).
 - [x] Independent reconstruction of the lane lifting, N3/M3 recursions, 3-adic separation and final induction (`research/P05_INDEPENDENT_RECONSTRUCTION_2026-09-26.md`).
-- [x] Pre-freeze six-lens adversarial red-team with skeptic verification (definition, proof, finite dependency, gate integrity, documentation consistency, prior art); confirmed findings fixed (`research/P05_PREFREEZE_REDTEAM_2026-09-26.md`).
+- [ ] Pre-freeze six-lens adversarial red-team with skeptic verification (definition, proof, finite dependency, gate integrity, documentation consistency, prior art); confirmed findings fixed (`research/P05_PREFREEZE_REDTEAM_2026-09-26.md`).
 
 ### Novelty and manuscript
 - [x] Fresh prior-art search by substance (`research/P05_PRIOR_ART_SEARCH_2026-09-26.md`) and a claim-by-claim novelty matrix (`research/P05_NOVELTY_MATRIX_EXPERT_2026-09-26.md`). Wording: apparently new; specialist bibliographic confirmation required.
