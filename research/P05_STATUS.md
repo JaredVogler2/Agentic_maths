@@ -11,7 +11,7 @@ least two integers of [1, n].
 **Status: `EXPERT_REVIEW_READY`.** Every autonomous gate in `research/P05_AUTONOMOUS_HANDOFF_CHECKLIST.md` is closed;
 the next step is independent human expert review (packet: `research/P05_EXPERT_REVIEW_PACKET.md`). The Main Theorem is
 a computer-assisted theorem — proposed new result pending independent human expert review and bibliographic
-confirmation. It is **not** `SOLVED`, not peer reviewed, not published, not formally verified, and no priority is
+confirmation. It is **not** `SOLVED`, not peer reviewed and not published, and no priority is
 claimed.
 
 | item | label |
@@ -20,6 +20,7 @@ claimed.
 | **(H):** exactly 351 certificate files: N3 for 41 ≤ a ≤ 81, M3 for 109 ≤ n ≤ 326, P for 17 ≤ n ≤ 108 (`results/P05/verification/H351_manifest.sha256`; aggregate SHA-256 `f0768e6c739066810df7dfeeb2f1e5414a2fc51288d3840a66ba86ebccee6f8b`) | `VERIFIED_FINITE_RESULT`; checked by the one-command clean-runner gate `bash scripts/p05/verify_publication.sh` |
 | **Secondary (not a headline dependency):** an IRDCS with every modulus divisible by 3 exists for 98 ≤ n ≤ 107 and for every n ≥ 109 (`research/P05_M3_THEOREM.md`; 269 certificate files, manifest `a4a2362c1460f59481a94cc3bf7988a0545cdc4f12e080a1cdeafd1524f9b664`) | same proof plus 10 certificates (also checked by the gate, separately); `PARTIAL_PRIOR_ART` (existence at n = 99 and n = 129 was known) |
 | **Candidate characterisation (optional):** for n ≥ 1, such an all-divisible-by-3 IRDCS exists exactly when n ≥ 98 and n ≠ 108 | candidate only; the non-existence side (n ≤ 97 and n = 108) is a `TWO_SOLVER_FINITE_RESULT` without archived DRAT/LRAT proofs |
+| **Lean 4 formal proof** of the Main Theorem, including a kernel check of all 351 certificates (`lean/P05/`, `research/P05_LEAN_FORMALISATION_2026-09-26.md`; CI `.github/workflows/p05-lean.yml`) | machine-checked; standard axioms only; the ~15 lines of definitions still need human reading |
 | No IRDCS of any kind for 1 ≤ n ≤ 10 and 12 ≤ n ≤ 16 (so none with minimum modulus ≥ 3) | `VERIFIED_FINITE_RESULT` (not used in the Main Theorem) |
 | No N3 cover (no modulus divisible by 3) for 11 ≤ a ≤ 33, a = 35, a = 40 | `TWO_SOLVER_FINITE_RESULT` (not used in the Main Theorem) |
 | Novelty (updated 2026-09-26) | Main Theorem: apparently new; specialist bibliographic confirmation required (`research/P05_NOVELTY_MATRIX_EXPERT_2026-09-26.md`). Secondary statement: `PARTIAL_PRIOR_ART` (MPS 2009 Open Problem (3): length 129; Emanuel 2011 thesis: length 99) |

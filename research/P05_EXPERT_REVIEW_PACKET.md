@@ -1,8 +1,9 @@
 # P05 expert review packet — IRDCS of every length n ≥ 17 with all moduli ≥ 3
 
 Date: 2026-09-26. Repository status: **EXPERT_REVIEW_READY**. This is a proposed new result, pending independent
-human expert review and bibliographic confirmation. It is not peer reviewed, not published, not formally verified in a
-proof assistant, and no priority is claimed. All text, proofs and programs were produced by AI agents (instances of
+human expert review and bibliographic confirmation. It is not peer reviewed and not published, and no priority is
+claimed. A Lean 4 formal proof, including the 351 certificates, is kernel-checked in CI (§3a); a human should still
+confirm that its ~15 lines of definitions match the intended notion. All text, proofs and programs were produced by AI agents (instances of
 one LLM family) under the direction of Jared Vogler; no human has yet checked the mathematics.
 
 **What we ask of you: please try to falsify the theorem** (§10). Reading time for the core argument: about 20 minutes.
@@ -77,6 +78,38 @@ No non-existence/UNSAT result is used. Full proofs: `research/P05_PAPER_DRAFT.md
 {3 mod 4, 4 mod 5, 6 mod 7, 8 mod 8, 1 mod 9, 2 mod 10, 5 mod 12}, with traces {3,7,11,15}, {4,9,14}, {6,13},
 {8,16}, {1,10}, {2,12}, {5,17} — a partition of [1, 17] into 7 classes with distinct moduli ≥ 3, each hit ≥ 2 times.
 
+## 3a. Lean 4 formal proof (machine-checked, including the finite lemma)
+
+`lean/P05/` proves, in Lean 4 v4.24.0 (core library only, no Mathlib),
+
+```lean
+theorem P05.main : ∀ n, 17 ≤ n → HasP n          -- IRDCS of [1, n] with every modulus ≥ 3
+theorem P05.m3_from_109 : ∀ n, 109 ≤ n → HasM3 n
+-- 'P05.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+* **Formalised:** the lane lemma, the N3 and M3 steps, both well-founded inductions, and the final assembly.
+* **The finite lemma (H351) is checked by the Lean kernel.** It uses `decide +kernel` to run a checker whose soundness
+  is proved in Lean; no `native_decide` and no `sorry`.
+* **Certificate data:** generated from `results/P05/verification/H351_manifest.sha256` by `lean/P05/gen_certs.py`,
+  which re-checks every hash. CI (`.github/workflows/p05-lean.yml`) regenerates the files and fails on any diff, runs
+  `lake build`, and rejects any axiom beyond the three standard ones.
+* **Build:** `cd lean/P05 && lake build`, about 4 minutes.
+* **Documentation:** `research/P05_LEAN_FORMALISATION_2026-09-26.md`.
+
+**What you still need to check.** The definitions `mem`, `IsCover`, `HasP`, `HasN3` and `HasM3` in
+`lean/P05/P05/Core.lean` (lines 1–35) must say what the MathOverflow question means:
+* `mem x (a, m)` is `a ≤ x ∧ m ∣ x − a`;
+* `IsCover n L` requires:
+  * `2 ≤ m` and `1 ≤ a ≤ m`;
+  * `a + m ≤ n`, which `two_hits_iff` proves equivalent to at least two hits;
+  * pairwise distinct moduli;
+  * every x ∈ [1, n] in exactly one class.
+
+That reading is the only link between the formal theorem and the intended mathematics that the kernel cannot check.
+The formalisation was written by the same model family, so the kernel check is independent of its authorship but the
+choice of definitions is not.
+
 ## 4. Exact finite dependency
 
 * The theorem depends on exactly the 351 files listed, with SHA-256, in
@@ -96,6 +129,12 @@ From a clean checkout of the frozen commit (§7):
 python3 -m pip install -r scripts/p05/requirements-publication.txt   # numpy 2.1.3, sympy 1.13.3, mpmath 1.3.0, z3-solver 4.13.3.0
 rustup toolchain install 1.85.1 --profile minimal
 bash scripts/p05/verify_publication.sh      # ~10 min; ends with P05_PUBLICATION_VERIFY_PASS, exit 0
+```
+
+Formal proof (Lean 4 via elan; the toolchain is pinned in `lean/P05/lean-toolchain`; about 4 minutes):
+
+```sh
+cd lean/P05 && lake build      # prints: 'P05.main' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 Reviewer-sized checks (standard library only, seconds):
@@ -129,6 +168,7 @@ To be recorded after the final gate run (theorem-artifact commit SHA, GitHub Act
 2. `research/P05_PAPER_DRAFT.md` §1–§8 (definitions, lane lemma, the two recursions, (H), Main Theorem) — the core,
    ~15 pages; §2 states exactly how we read the MathOverflow question.
 3. `research/P05_FINITE_LEMMA_SPEC.md` — what exactly must be checked about the 351 files.
+3a. `lean/P05/P05/Core.lean` lines 1–35 (the formal definitions) and `research/P05_LEAN_FORMALISATION_2026-09-26.md`.
 4. `research/P05_NOVELTY_MATRIX_EXPERT_2026-09-26.md` — claim-by-claim prior-art status.
 5. Optional: `research/P05_PROOF.md` (longer version with audit trail), `research/P05_INDEPENDENT_RECONSTRUCTION_2026-09-26.md`,
    `research/P05_FINAL_AUTONOMOUS_REDTEAM_2026-09-26.md`, `research/P05_AUDIT_{LEMMAS,THRESHOLDS,HIDDEN_ASSUMPTIONS}.md`,
@@ -143,7 +183,8 @@ To be recorded after the final gate run (theorem-artifact commit SHA, GitHub Act
   check of some certificates is still missing.
 * **Bibliography.** MathSciNet, Google Scholar and the published MPS text were not accessible, and one OpenAlex-listed
   citing work of MPS is unidentified (§2). Priority is not claimed.
-* **No proof-assistant formalisation.**
+* **Formalisation fidelity.** The Lean proof is kernel-checked, but its definitions were written by the same model
+  family. A human must confirm that the definitions in `lean/P05/P05/Core.lean` match the intended notion (§3a).
 * **Certificates are not canonical** (the search found them; a clean regeneration found different but equally valid
   ones for 156 lengths) and the base ranges are sufficient, not minimal.
 * **Interpretation.** We read "minimum modulus ≥ 3" as "every modulus ≥ 3", and "restricted/disjoint" as referring to
@@ -158,6 +199,7 @@ concrete prior-art collision. If you find none, please say exactly which compone
 1. Is the definition in §1 (and paper §2) exactly the standard IRDCS definition intended by Myerson's question — in
    particular distinct moduli, exactness only on [1, n], ≥ 2 hits, modulus 1 excluded, "minimum modulus ≥ 3" = all
    moduli ≥ 3?
+1a. Do the Lean definitions `IsCover` / `HasP` (`lean/P05/P05/Core.lean`, about 15 lines) formalise exactly that notion?
 2. Is the lane-lifting lemma valid as stated (residue map (c, d) ↦ (r + q(c − 1), qd), exact coverage and hit counts
    preserved, no leakage into other lanes)?
 3. Are the N3 and M3 induction ranges exhaustive — bases 41..81 and 109..326, steps for a ≥ 82 and n ≥ 327, P bases

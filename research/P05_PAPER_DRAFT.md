@@ -9,7 +9,8 @@ prior-art update). The 2026-09-26 revision changes no mathematical statement, pr
 confirmation**. The Main Theorem is a computer-assisted theorem in the usual sense: the proof is complete, and its only
 computational input is the finite Lemma (H) of §7, a list of 351 explicit certificates that is verified by a
 one-command publication gate on a clean checkout (§11). Repository status: `EXPERT_REVIEW_READY`. The result is not
-peer reviewed, not published, not formally verified in a proof assistant, and no priority is claimed.
+peer reviewed and not published, and no priority is claimed. A Lean 4 formalisation of the whole proof, including a
+kernel check of the 351 certificates, builds in CI (`lean/P05/`; see limitation 4 in §12).
 
 | item | status |
 |---|---|
@@ -1182,8 +1183,15 @@ The three [Q3] files were fetched from `raw.githubusercontent.com` on 2026-09-25
    reviewed proof certificate in the repository. They are not used by the Main Theorem or by Theorems A–C. They matter
    only for the characterisation (Corollary 9.4) and for the remarks on why the base ranges start where they do.
    (Corollary 8.1 uses only the complete enumerations for n ≤ 16.)
-4. **No proof-assistant formalisation.** The mathematical proof is not formalised in Lean/Coq/Isabelle. The finite lemma is checked by multiple programs, all currently AI-authored; this is computational cross-checking, not independent human verification.
-   A Lean formalisation of §4–§6, together with a verified checker for (H), would remove most of the remaining doubt.
+4. **Formalisation and its trust boundary.** `lean/P05/` (added 2026-09-26; `research/P05_LEAN_FORMALISATION_2026-09-26.md`)
+   proves `P05.main : ∀ n, 17 ≤ n → HasP n` in Lean 4 v4.24.0 (core library only). It formalises the lane lemma, both
+   steps, both inductions and the assembly, and it checks the 351 certificates of (H) in the Lean kernel
+   (`decide +kernel`) with a checker whose soundness is proved in Lean. It uses only the axioms `propext`,
+   `Classical.choice` and `Quot.sound`, and CI builds it (`.github/workflows/p05-lean.yml`). Two limits remain:
+   * the Lean definitions (`IsCover`, `HasP`; about 15 lines) were written by the same model family, and a human must
+     confirm that they state the intended notion;
+   * the Python, C and Rust checkers of (H) are AI-authored too; they are computational cross-checks, not independent
+     human verification.
 5. **The reading of the question.** The theorem is about the reading of §2. If Q2 intended something else, for
    example exactness in ℤ, the theorem does not apply. The two readings that are not automatic are refuted as MPS's
    definition by MPS's own existence claims.
