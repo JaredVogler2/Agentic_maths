@@ -86,12 +86,24 @@ def make_gb(flags=None):
         vset = {v[:2] + (v[2],) for v in viol}
         if use_rstar and "L1" in tags and vset == {("B", 1, 0)}:
             R = [list(z) for z in S]
+            nn = t + f  # = n
+            sigma = (nn - 1) - (U[0] - U[t - 1] + V[t - 1])   # slack of (I1) at s = t-1
+            rho = nn - U[0]                                   # slack of (I0)
+            mode = flags.get("mode", "R4")
+            if mode == "R4":
+                shift = min(sigma, rho + q[0])
+            elif mode == "sigma":
+                shift = sigma
+            else:
+                shift = 2
             for s in range(0, t - 1):
-                R[0][s] += 2 - q[0]
+                R[0][s] += shift - q[0]
             R[0][t - 1] -= q[0]
             R[0][t] = a
             for s in range(1, t - 1):
                 R[1][s] -= 1
+            if mode == "R4":
+                R[1][t - 1] = V[t - 1] + sigma - shift
             R[1][t] = b2
             dW = int(any(V[s] == W[s] for s in range(2, t - 1)))
             for s in range(2, t):

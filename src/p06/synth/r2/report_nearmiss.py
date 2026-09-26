@@ -32,15 +32,16 @@ def main():
     for fn in sorted(glob.glob(os.path.join(OUT, "search_*.json"))):
         rec = json.load(open(fn))
         d = 0 if rec["direction"] == "Magog->Gog" else 1
-        for r in rec["near_misses"]:
+        for r in rec["near_misses"] + rec.get("near_misses_by_n5", []):
             if "ops" not in r:
                 continue
             cands.append((r["fail4"], -r["distinct5"], r["cost"], rec["run"], d, r["desc"], [norm(o) for o in r["ops"]]))
-    cands.sort(key=lambda c: (c[0], c[1], c[2]))
+    # rank by the n = 5 score first (fraction of objects mapped validly and injectively)
+    cands.sort(key=lambda c: (c[1], c[0], c[2]))
     seen = set()
     chosen = {0: [], 1: []}
     for c in cands:
-        key = (c[4], c[0], c[1])
+        key = (c[4], c[5])
         if key in seen or len(chosen[c[4]]) >= top:
             continue
         seen.add(key)

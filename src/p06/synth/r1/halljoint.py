@@ -55,7 +55,7 @@ def loc_candidates(O, idx, t, w, D):
     return out
 
 
-def run(w, D, time_limit=600.0):
+def run(w, D, time_limit=3000.0):
     from ortools.sat.python import cp_model
     t0 = time.time()
     # ---- size 4: forced (std everywhere except one defect -> the one hole)
@@ -134,6 +134,20 @@ def run(w, D, time_limit=600.0):
     ndef6_fixed = 0
     ndef6_var = 0
     def5_index = {k5: i for i, (k5, _, _, _) in enumerate(def5)}
+    # pass 1: fixed-state standard outputs (they occupy GOGAm(6) elements unconditionally)
+    for d, X in core.iter_gog_gt(6, K):
+        Zg = core.gt_to_Z(X, K)
+        pre = [[(Zg[dd][s] - 1) if (s >= dd) else None for s in range(5)] for dd in range(K)]
+        kpre = core.Z_key(pre, 5, K)
+        if kpre in fixed5:
+            e = [Zg[dd][t6] if t6 >= dd else None for dd in range(K)]
+            img = fixed5[kpre]
+            T = [[(img[dd][s] + 1) if s >= dd else None for s in range(5)] + [None] for dd in range(K)]
+            O, ok = std_step(T, e, t6, 1)
+            if ok:
+                const6[core.Z_key(O, 6, K)] += 1
+    free6 = {g for g in g6 if const6.get(g, 0) == 0}
+    const6 = defaultdict(int)
     for d, X in core.iter_gog_gt(6, K):
         Zg = core.gt_to_Z(X, K)
         pre = [[(Zg[dd][s] - 1) if (s >= dd) else None for s in range(5)] for dd in range(K)]
@@ -147,7 +161,7 @@ def run(w, D, time_limit=600.0):
                 const6[core.Z_key(O, 6, K)] += 1
             else:
                 ndef6_fixed += 1
-                cands = loc_candidates(O, idx6, t6, w, D)
+                cands = [g for g in loc_candidates(O, idx6, t6, w, D) if g in free6]
                 if not cands:
                     return {"w": w, "D": D, "status": "INFEASIBLE(size-6 fixed-state defect without candidate)"}
                 lits = []
@@ -163,10 +177,14 @@ def run(w, D, time_limit=600.0):
                 T = [[(img[dd][s] + 1) if s >= dd else None for s in range(5)] + [None] for dd in range(K)]
                 O, ok = std_step(T, e, t6, 1)
                 if ok:
-                    cover6[core.Z_key(O, 6, K)].append(xv)
+                    kO = core.Z_key(O, 6, K)
+                    if kO in free6:
+                        cover6[kO].append(xv)
+                    else:
+                        model.Add(xv == 0)   # would collide with a fixed standard output
                 else:
                     ndef6_var += 1
-                    cands = loc_candidates(O, idx6, t6, w, D)
+                    cands = [g for g in loc_candidates(O, idx6, t6, w, D) if g in free6]
                     lits = []
                     for g in cands:
                         v = model.NewBoolVar("")
