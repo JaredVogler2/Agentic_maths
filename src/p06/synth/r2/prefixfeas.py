@@ -153,3 +153,41 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def frontier(k, ns, preds, erange=(-2, -1, 0, 1), dks=(-4, -3, -2, -1, 0)):
+    """Exact maximal feasible (offsets, dk) for each predicate, feasibility required at every n
+    in ns.  Uses monotonicity: shorter preserved prefixes (smaller offsets / Kend) only make (*)
+    easier, so the feasible set is a down-set."""
+    data = {n: (list(f1.gen_f1(n, k, 'M')), list(f1.gen_f1(n, k, 'G'))) for n in ns}
+    out = {}
+    for pred in preds:
+        Kc = {n: {} for n in ns}
+        feas, infeas = [], []
+        combos = sorted(itertools.product(itertools.product(erange, repeat=k), dks),
+                        key=lambda c: -(sum(c[0]) + k * c[1]))
+        ntest = 0
+
+        def le(c1, c2):
+            return c1[1] <= c2[1] and all(x <= y for x, y in zip(c1[0], c2[0]))
+        for c in combos:
+            if any(le(c, f) for f in feas):
+                continue                      # dominated by a feasible combo: feasible
+            if any(le(g, c) for g in infeas):
+                continue                      # dominates an infeasible combo: infeasible
+            ok = True
+            for n in ns:
+                kend = n + c[1]
+                if kend < 1:
+                    ok = False
+                    break
+                ntest += 1
+                if not feasible(n, k, data[n][0], data[n][1], pred, c[0], kend, Kc[n])[0]:
+                    ok = False
+                    break
+            (feas if ok else infeas).append(c)
+        maximal = [c for c in feas if not any(le(c, f) and c != f for f in feas)]
+        out[pred] = maximal
+        print("pred", pred, "maximal feasible (offsets x,y,z ; Kend=n+dk):",
+              [(c[0], c[1]) for c in maximal], " tests", ntest, flush=True)
+    return out

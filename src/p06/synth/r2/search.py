@@ -114,6 +114,10 @@ def with_shifts(ops):
 
 
 RUNS = {
+    "F_d3c10": (0, lambda: dsl.alphabet(kinds=(1,)), 3, 10),
+    "B_d3c10": (1, lambda: dsl.alphabet(kinds=(2,)), 3, 10),
+    "words_F_d7": (0, lambda: word_alphabet(0), 7, 7),
+    "words_B_d7": (1, lambda: word_alphabet(1), 7, 7),
     "Fkms_d4c6": (0, lambda: with_shifts(km_alphabet(0, maxdev=1)), 4, 6),
     "Bkms_d4c6": (1, lambda: with_shifts(km_alphabet(1, maxdev=1)), 4, 6),
     "Fkm_d3c7": (0, lambda: km_alphabet(0, maxdev=2), 3, 7),

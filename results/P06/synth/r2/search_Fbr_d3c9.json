@@ -1,0 +1,2152 @@
+{
+ "run": "Fbr_d3c9",
+ "direction": "Magog->Gog",
+ "alphabet_size": 2487,
+ "maxdepth": 3,
+ "maxcost": 9,
+ "nmax_tested": 6,
+ "summary": {
+  "alphabet": 2487,
+  "maxdepth": 3,
+  "maxcost": 9,
+  "dir": 0,
+  "nodes": 266923002,
+  "programs_tested": 189666065,
+  "prefix_pruned": 77256937,
+  "pass_n4": 0,
+  "pass_n5": 0,
+  "survivors": 0,
+  "counts": [
+   42,
+   387,
+   4862
+  ]
+ },
+ "survivors": [],
+ "near_misses": [
+  {
+   "near": 0,
+   "cost": 7,
+   "fail4": 15,
+   "score5": 0.596899,
+   "valid5": 244,
+   "distinct5": 231,
+   "total5": 387,
+   "prog": [
+    0,
+    1568,
+    195
+   ],
+   "desc": "F01 ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]",
+   "ops": [
+    {
+     "kind": 1,
+     "i": 0,
+     "j": 1,
+     "bc": 0,
+     "bo": 0,
+     "bv": 0,
+     "atau": 0,
+     "asP": 0,
+     "asQ": 0,
+     "cost": 1,
+     "id": 0,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    },
+    {
+     "kind": 1,
+     "i": 1,
+     "j": 2,
+     "bc": 4,
+     "bo": 0,
+     "bv": 1,
+     "atau": -1,
+     "asP": -1,
+     "asQ": -2,
+     "cost": 3,
+     "id": 1568,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    },
+    {
+     "kind": 1,
+     "i": 0,
+     "j": 1,
+     "bc": 1,
+     "bo": 1,
+     "bv": 1,
+     "atau": 0,
+     "asP": -1,
+     "asQ": -3,
+     "cost": 3,
+     "id": 195,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    }
+   ]
+  },
+  {
+   "near": 1,
+   "cost": 7,
+   "fail4": 15,
+   "score5": 0.596899,
+   "valid5": 254,
+   "distinct5": 231,
+   "total5": 387,
+   "prog": [
+    0,
+    1568,
+    402
+   ],
+   "desc": "F01 ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]",
+   "ops": [
+    {
+     "kind": 1,
+     "i": 0,
+     "j": 1,
+     "bc": 0,
+     "bo": 0,
+     "bv": 0,
+     "atau": 0,
+     "asP": 0,
+     "asQ": 0,
+     "cost": 1,
+     "id": 0,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    },
+    {
+     "kind": 1,
+     "i": 1,
+     "j": 2,
+     "bc": 4,
+     "bo": 0,
+     "bv": 1,
+     "atau": -1,
+     "asP": -1,
+     "asQ": -2,
+     "cost": 3,
+     "id": 1568,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    },
+    {
+     "kind": 1,
+     "i": 0,
+     "j": 1,
+     "bc": 2,
+     "bo": 1,
+     "bv": 1,
+     "atau": 0,
+     "asP": -1,
+     "asQ": -3,
+     "cost": 3,
+     "id": 402,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    }
+   ]
+  },
+  {
+   "near": 2,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.596899,
+   "valid5": 243,
+   "distinct5": 231,
+   "total5": 387,
+   "prog": [
+    452,
+    1568,
+    195
+   ],
+   "desc": "F01[if bc3(bo=-1,bv=0): tau=0,sP=0,sQ=-2] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]",
+   "ops": [
+    {
+     "kind": 1,
+     "i": 0,
+     "j": 1,
+     "bc": 3,
+     "bo": -1,
+     "bv": 0,
+     "atau": 0,
+     "asP": 0,
+     "asQ": -2,
+     "cost": 3,
+     "id": 452,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    },
+    {
+     "kind": 1,
+     "i": 1,
+     "j": 2,
+     "bc": 4,
+     "bo": 0,
+     "bv": 1,
+     "atau": -1,
+     "asP": -1,
+     "asQ": -2,
+     "cost": 3,
+     "id": 1568,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    },
+    {
+     "kind": 1,
+     "i": 0,
+     "j": 1,
+     "bc": 1,
+     "bo": 1,
+     "bv": 1,
+     "atau": 0,
+     "asP": -1,
+     "asQ": -3,
+     "cost": 3,
+     "id": 195,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    }
+   ]
+  },
+  {
+   "near": 3,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.596899,
+   "valid5": 253,
+   "distinct5": 231,
+   "total5": 387,
+   "prog": [
+    452,
+    1568,
+    402
+   ],
+   "desc": "F01[if bc3(bo=-1,bv=0): tau=0,sP=0,sQ=-2] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]",
+   "ops": [
+    {
+     "kind": 1,
+     "i": 0,
+     "j": 1,
+     "bc": 3,
+     "bo": -1,
+     "bv": 0,
+     "atau": 0,
+     "asP": 0,
+     "asQ": -2,
+     "cost": 3,
+     "id": 452,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    },
+    {
+     "kind": 1,
+     "i": 1,
+     "j": 2,
+     "bc": 4,
+     "bo": 0,
+     "bv": 1,
+     "atau": -1,
+     "asP": -1,
+     "asQ": -2,
+     "cost": 3,
+     "id": 1568,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    },
+    {
+     "kind": 1,
+     "i": 0,
+     "j": 1,
+     "bc": 2,
+     "bo": 1,
+     "bv": 1,
+     "atau": 0,
+     "asP": -1,
+     "asQ": -3,
+     "cost": 3,
+     "id": 402,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    }
+   ]
+  },
+  {
+   "near": 4,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.596899,
+   "valid5": 243,
+   "distinct5": 231,
+   "total5": 387,
+   "prog": [
+    521,
+    1568,
+    195
+   ],
+   "desc": "F01[if bc3(bo=0,bv=0): tau=0,sP=0,sQ=-2] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]",
+   "ops": [
+    {
+     "kind": 1,
+     "i": 0,
+     "j": 1,
+     "bc": 3,
+     "bo": 0,
+     "bv": 0,
+     "atau": 0,
+     "asP": 0,
+     "asQ": -2,
+     "cost": 3,
+     "id": 521,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    },
+    {
+     "kind": 1,
+     "i": 1,
+     "j": 2,
+     "bc": 4,
+     "bo": 0,
+     "bv": 1,
+     "atau": -1,
+     "asP": -1,
+     "asQ": -2,
+     "cost": 3,
+     "id": 1568,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    },
+    {
+     "kind": 1,
+     "i": 0,
+     "j": 1,
+     "bc": 1,
+     "bo": 1,
+     "bv": 1,
+     "atau": 0,
+     "asP": -1,
+     "asQ": -3,
+     "cost": 3,
+     "id": 195,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    }
+   ]
+  },
+  {
+   "near": 5,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.596899,
+   "valid5": 253,
+   "distinct5": 231,
+   "total5": 387,
+   "prog": [
+    521,
+    1568,
+    402
+   ],
+   "desc": "F01[if bc3(bo=0,bv=0): tau=0,sP=0,sQ=-2] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]",
+   "ops": [
+    {
+     "kind": 1,
+     "i": 0,
+     "j": 1,
+     "bc": 3,
+     "bo": 0,
+     "bv": 0,
+     "atau": 0,
+     "asP": 0,
+     "asQ": -2,
+     "cost": 3,
+     "id": 521,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    },
+    {
+     "kind": 1,
+     "i": 1,
+     "j": 2,
+     "bc": 4,
+     "bo": 0,
+     "bv": 1,
+     "atau": -1,
+     "asP": -1,
+     "asQ": -2,
+     "cost": 3,
+     "id": 1568,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    },
+    {
+     "kind": 1,
+     "i": 0,
+     "j": 1,
+     "bc": 2,
+     "bo": 1,
+     "bv": 1,
+     "atau": 0,
+     "asP": -1,
+     "asQ": -3,
+     "cost": 3,
+     "id": 402,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    }
+   ]
+  },
+  {
+   "near": 6,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.596899,
+   "valid5": 244,
+   "distinct5": 231,
+   "total5": 387,
+   "prog": [
+    601,
+    1568,
+    195
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=-1,sP=-1,sQ=-2] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]",
+   "ops": [
+    {
+     "kind": 1,
+     "i": 0,
+     "j": 1,
+     "bc": 3,
+     "bo": 1,
+     "bv": 1,
+     "atau": -1,
+     "asP": -1,
+     "asQ": -2,
+     "cost": 3,
+     "id": 601,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    },
+    {
+     "kind": 1,
+     "i": 1,
+     "j": 2,
+     "bc": 4,
+     "bo": 0,
+     "bv": 1,
+     "atau": -1,
+     "asP": -1,
+     "asQ": -2,
+     "cost": 3,
+     "id": 1568,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    },
+    {
+     "kind": 1,
+     "i": 0,
+     "j": 1,
+     "bc": 1,
+     "bo": 1,
+     "bv": 1,
+     "atau": 0,
+     "asP": -1,
+     "asQ": -3,
+     "cost": 3,
+     "id": 195,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    }
+   ]
+  },
+  {
+   "near": 7,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.596899,
+   "valid5": 254,
+   "distinct5": 231,
+   "total5": 387,
+   "prog": [
+    601,
+    1568,
+    402
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=-1,sP=-1,sQ=-2] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]",
+   "ops": [
+    {
+     "kind": 1,
+     "i": 0,
+     "j": 1,
+     "bc": 3,
+     "bo": 1,
+     "bv": 1,
+     "atau": -1,
+     "asP": -1,
+     "asQ": -2,
+     "cost": 3,
+     "id": 601,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    },
+    {
+     "kind": 1,
+     "i": 1,
+     "j": 2,
+     "bc": 4,
+     "bo": 0,
+     "bv": 1,
+     "atau": -1,
+     "asP": -1,
+     "asQ": -2,
+     "cost": 3,
+     "id": 1568,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    },
+    {
+     "kind": 1,
+     "i": 0,
+     "j": 1,
+     "bc": 2,
+     "bo": 1,
+     "bv": 1,
+     "atau": 0,
+     "asP": -1,
+     "asQ": -3,
+     "cost": 3,
+     "id": 402,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    }
+   ]
+  },
+  {
+   "near": 8,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.596899,
+   "valid5": 248,
+   "distinct5": 231,
+   "total5": 387,
+   "prog": [
+    606,
+    1568,
+    195
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=0,sP=-2,sQ=-2] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]",
+   "ops": [
+    {
+     "kind": 1,
+     "i": 0,
+     "j": 1,
+     "bc": 3,
+     "bo": 1,
+     "bv": 1,
+     "atau": 0,
+     "asP": -2,
+     "asQ": -2,
+     "cost": 3,
+     "id": 606,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    },
+    {
+     "kind": 1,
+     "i": 1,
+     "j": 2,
+     "bc": 4,
+     "bo": 0,
+     "bv": 1,
+     "atau": -1,
+     "asP": -1,
+     "asQ": -2,
+     "cost": 3,
+     "id": 1568,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    },
+    {
+     "kind": 1,
+     "i": 0,
+     "j": 1,
+     "bc": 1,
+     "bo": 1,
+     "bv": 1,
+     "atau": 0,
+     "asP": -1,
+     "asQ": -3,
+     "cost": 3,
+     "id": 195,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    }
+   ]
+  },
+  {
+   "near": 9,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.596899,
+   "valid5": 258,
+   "distinct5": 231,
+   "total5": 387,
+   "prog": [
+    606,
+    1568,
+    402
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=0,sP=-2,sQ=-2] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]",
+   "ops": [
+    {
+     "kind": 1,
+     "i": 0,
+     "j": 1,
+     "bc": 3,
+     "bo": 1,
+     "bv": 1,
+     "atau": 0,
+     "asP": -2,
+     "asQ": -2,
+     "cost": 3,
+     "id": 606,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    },
+    {
+     "kind": 1,
+     "i": 1,
+     "j": 2,
+     "bc": 4,
+     "bo": 0,
+     "bv": 1,
+     "atau": -1,
+     "asP": -1,
+     "asQ": -2,
+     "cost": 3,
+     "id": 1568,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    },
+    {
+     "kind": 1,
+     "i": 0,
+     "j": 1,
+     "bc": 2,
+     "bo": 1,
+     "bv": 1,
+     "atau": 0,
+     "asP": -1,
+     "asQ": -3,
+     "cost": 3,
+     "id": 402,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    }
+   ]
+  },
+  {
+   "near": 10,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.596899,
+   "valid5": 244,
+   "distinct5": 231,
+   "total5": 387,
+   "prog": [
+    609,
+    1568,
+    195
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=0,sP=-1,sQ=-3] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 11,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.596899,
+   "valid5": 254,
+   "distinct5": 231,
+   "total5": 387,
+   "prog": [
+    609,
+    1568,
+    402
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=0,sP=-1,sQ=-3] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 12,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.596899,
+   "valid5": 244,
+   "distinct5": 231,
+   "total5": 387,
+   "prog": [
+    610,
+    1568,
+    195
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=0,sP=-1,sQ=-1] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 13,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.596899,
+   "valid5": 254,
+   "distinct5": 231,
+   "total5": 387,
+   "prog": [
+    610,
+    1568,
+    402
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=0,sP=-1,sQ=-1] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 14,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.596899,
+   "valid5": 244,
+   "distinct5": 231,
+   "total5": 387,
+   "prog": [
+    611,
+    1568,
+    195
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=0,sP=-1,sQ=0] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 15,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.596899,
+   "valid5": 254,
+   "distinct5": 231,
+   "total5": 387,
+   "prog": [
+    611,
+    1568,
+    402
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=0,sP=-1,sQ=0] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 16,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.596899,
+   "valid5": 244,
+   "distinct5": 231,
+   "total5": 387,
+   "prog": [
+    613,
+    1568,
+    195
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=0,sP=0,sQ=-2] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 17,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.596899,
+   "valid5": 254,
+   "distinct5": 231,
+   "total5": 387,
+   "prog": [
+    613,
+    1568,
+    402
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=0,sP=0,sQ=-2] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 18,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.596899,
+   "valid5": 244,
+   "distinct5": 231,
+   "total5": 387,
+   "prog": [
+    618,
+    1568,
+    195
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=1,sP=-1,sQ=-2] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 19,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.596899,
+   "valid5": 254,
+   "distinct5": 231,
+   "total5": 387,
+   "prog": [
+    618,
+    1568,
+    402
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=1,sP=-1,sQ=-2] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 20,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.589147,
+   "valid5": 244,
+   "distinct5": 228,
+   "total5": 387,
+   "prog": [
+    218,
+    1568,
+    195
+   ],
+   "desc": "F01[if bc2(bo=-1,bv=-1): tau=0,sP=-1,sQ=-3] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 21,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.589147,
+   "valid5": 254,
+   "distinct5": 228,
+   "total5": 387,
+   "prog": [
+    218,
+    1568,
+    402
+   ],
+   "desc": "F01[if bc2(bo=-1,bv=-1): tau=0,sP=-1,sQ=-3] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 22,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.589147,
+   "valid5": 244,
+   "distinct5": 228,
+   "total5": 387,
+   "prog": [
+    219,
+    1568,
+    195
+   ],
+   "desc": "F01[if bc2(bo=-1,bv=-1): tau=0,sP=-1,sQ=-1] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 23,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.589147,
+   "valid5": 256,
+   "distinct5": 228,
+   "total5": 387,
+   "prog": [
+    219,
+    1568,
+    402
+   ],
+   "desc": "F01[if bc2(bo=-1,bv=-1): tau=0,sP=-1,sQ=-1] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 24,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.589147,
+   "valid5": 244,
+   "distinct5": 228,
+   "total5": 387,
+   "prog": [
+    220,
+    1568,
+    195
+   ],
+   "desc": "F01[if bc2(bo=-1,bv=-1): tau=0,sP=-1,sQ=0] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 25,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.589147,
+   "valid5": 256,
+   "distinct5": 228,
+   "total5": 387,
+   "prog": [
+    220,
+    1568,
+    402
+   ],
+   "desc": "F01[if bc2(bo=-1,bv=-1): tau=0,sP=-1,sQ=0] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 26,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.589147,
+   "valid5": 244,
+   "distinct5": 228,
+   "total5": 387,
+   "prog": [
+    287,
+    1568,
+    195
+   ],
+   "desc": "F01[if bc2(bo=0,bv=-1): tau=0,sP=-1,sQ=-3] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 27,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.589147,
+   "valid5": 254,
+   "distinct5": 228,
+   "total5": 387,
+   "prog": [
+    287,
+    1568,
+    402
+   ],
+   "desc": "F01[if bc2(bo=0,bv=-1): tau=0,sP=-1,sQ=-3] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 28,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.589147,
+   "valid5": 244,
+   "distinct5": 228,
+   "total5": 387,
+   "prog": [
+    288,
+    1568,
+    195
+   ],
+   "desc": "F01[if bc2(bo=0,bv=-1): tau=0,sP=-1,sQ=-1] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 29,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.589147,
+   "valid5": 256,
+   "distinct5": 228,
+   "total5": 387,
+   "prog": [
+    288,
+    1568,
+    402
+   ],
+   "desc": "F01[if bc2(bo=0,bv=-1): tau=0,sP=-1,sQ=-1] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 30,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.589147,
+   "valid5": 244,
+   "distinct5": 228,
+   "total5": 387,
+   "prog": [
+    289,
+    1568,
+    195
+   ],
+   "desc": "F01[if bc2(bo=0,bv=-1): tau=0,sP=-1,sQ=0] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 31,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.589147,
+   "valid5": 256,
+   "distinct5": 228,
+   "total5": 387,
+   "prog": [
+    289,
+    1568,
+    402
+   ],
+   "desc": "F01[if bc2(bo=0,bv=-1): tau=0,sP=-1,sQ=0] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 32,
+   "cost": 7,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 236,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    0,
+    1499,
+    195
+   ],
+   "desc": "F01 ; F12[if bc4(bo=-1,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 33,
+   "cost": 7,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 246,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    0,
+    1499,
+    402
+   ],
+   "desc": "F01 ; F12[if bc4(bo=-1,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 34,
+   "cost": 7,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 232,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    0,
+    1568,
+    34
+   ],
+   "desc": "F01 ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=-1,bv=0): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 35,
+   "cost": 7,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 238,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    0,
+    1568,
+    241
+   ],
+   "desc": "F01 ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=-1,bv=0): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 36,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 235,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    452,
+    1499,
+    195
+   ],
+   "desc": "F01[if bc3(bo=-1,bv=0): tau=0,sP=0,sQ=-2] ; F12[if bc4(bo=-1,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 37,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 245,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    452,
+    1499,
+    402
+   ],
+   "desc": "F01[if bc3(bo=-1,bv=0): tau=0,sP=0,sQ=-2] ; F12[if bc4(bo=-1,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 38,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 232,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    452,
+    1568,
+    34
+   ],
+   "desc": "F01[if bc3(bo=-1,bv=0): tau=0,sP=0,sQ=-2] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=-1,bv=0): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 39,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 238,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    452,
+    1568,
+    241
+   ],
+   "desc": "F01[if bc3(bo=-1,bv=0): tau=0,sP=0,sQ=-2] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=-1,bv=0): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 40,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 235,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    521,
+    1499,
+    195
+   ],
+   "desc": "F01[if bc3(bo=0,bv=0): tau=0,sP=0,sQ=-2] ; F12[if bc4(bo=-1,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 41,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 245,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    521,
+    1499,
+    402
+   ],
+   "desc": "F01[if bc3(bo=0,bv=0): tau=0,sP=0,sQ=-2] ; F12[if bc4(bo=-1,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 42,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 232,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    521,
+    1568,
+    34
+   ],
+   "desc": "F01[if bc3(bo=0,bv=0): tau=0,sP=0,sQ=-2] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=-1,bv=0): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 43,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 238,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    521,
+    1568,
+    241
+   ],
+   "desc": "F01[if bc3(bo=0,bv=0): tau=0,sP=0,sQ=-2] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=-1,bv=0): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 44,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 236,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    601,
+    1499,
+    195
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=-1,sP=-1,sQ=-2] ; F12[if bc4(bo=-1,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 45,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 246,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    601,
+    1499,
+    402
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=-1,sP=-1,sQ=-2] ; F12[if bc4(bo=-1,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 46,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 232,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    601,
+    1568,
+    34
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=-1,sP=-1,sQ=-2] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=-1,bv=0): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 47,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 238,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    601,
+    1568,
+    241
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=-1,sP=-1,sQ=-2] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=-1,bv=0): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 48,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 240,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    606,
+    1499,
+    195
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=0,sP=-2,sQ=-2] ; F12[if bc4(bo=-1,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 49,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 250,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    606,
+    1499,
+    402
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=0,sP=-2,sQ=-2] ; F12[if bc4(bo=-1,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 50,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 236,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    606,
+    1568,
+    34
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=0,sP=-2,sQ=-2] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=-1,bv=0): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 51,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 242,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    606,
+    1568,
+    241
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=0,sP=-2,sQ=-2] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=-1,bv=0): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 52,
+   "cost": 8,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 234,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    608,
+    829,
+    195
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=0,sP=-2,sQ=0] ; F12 ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 53,
+   "cost": 8,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 244,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    608,
+    829,
+    402
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=0,sP=-2,sQ=0] ; F12 ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 54,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 236,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    609,
+    1499,
+    195
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=0,sP=-1,sQ=-3] ; F12[if bc4(bo=-1,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 55,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 246,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    609,
+    1499,
+    402
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=0,sP=-1,sQ=-3] ; F12[if bc4(bo=-1,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 56,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 232,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    609,
+    1568,
+    34
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=0,sP=-1,sQ=-3] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=-1,bv=0): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 57,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 238,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    609,
+    1568,
+    241
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=0,sP=-1,sQ=-3] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=-1,bv=0): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 58,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 236,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    610,
+    1499,
+    195
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=0,sP=-1,sQ=-1] ; F12[if bc4(bo=-1,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 59,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 246,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    610,
+    1499,
+    402
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=0,sP=-1,sQ=-1] ; F12[if bc4(bo=-1,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 60,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 232,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    610,
+    1568,
+    34
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=0,sP=-1,sQ=-1] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=-1,bv=0): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 61,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 238,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    610,
+    1568,
+    241
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=0,sP=-1,sQ=-1] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=-1,bv=0): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 62,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 236,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    611,
+    1499,
+    195
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=0,sP=-1,sQ=0] ; F12[if bc4(bo=-1,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 63,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 246,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    611,
+    1499,
+    402
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=0,sP=-1,sQ=0] ; F12[if bc4(bo=-1,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 64,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 232,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    611,
+    1568,
+    34
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=0,sP=-1,sQ=0] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=-1,bv=0): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 65,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 238,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    611,
+    1568,
+    241
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=0,sP=-1,sQ=0] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=-1,bv=0): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 66,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 236,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    613,
+    1499,
+    195
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=0,sP=0,sQ=-2] ; F12[if bc4(bo=-1,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 67,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 246,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    613,
+    1499,
+    402
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=0,sP=0,sQ=-2] ; F12[if bc4(bo=-1,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 68,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 232,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    613,
+    1568,
+    34
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=0,sP=0,sQ=-2] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=-1,bv=0): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 69,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 238,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    613,
+    1568,
+    241
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=0,sP=0,sQ=-2] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=-1,bv=0): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 70,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 236,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    618,
+    1499,
+    195
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=1,sP=-1,sQ=-2] ; F12[if bc4(bo=-1,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 71,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 246,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    618,
+    1499,
+    402
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=1,sP=-1,sQ=-2] ; F12[if bc4(bo=-1,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 72,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 232,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    618,
+    1568,
+    34
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=1,sP=-1,sQ=-2] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=-1,bv=0): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 73,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.586563,
+   "valid5": 238,
+   "distinct5": 227,
+   "total5": 387,
+   "prog": [
+    618,
+    1568,
+    241
+   ],
+   "desc": "F01[if bc3(bo=1,bv=1): tau=1,sP=-1,sQ=-2] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=-1,bv=0): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 74,
+   "cost": 7,
+   "fail4": 15,
+   "score5": 0.583979,
+   "valid5": 237,
+   "distinct5": 226,
+   "total5": 387,
+   "prog": [
+    0,
+    1568,
+    126
+   ],
+   "desc": "F01 ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=0,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 75,
+   "cost": 7,
+   "fail4": 15,
+   "score5": 0.583979,
+   "valid5": 247,
+   "distinct5": 226,
+   "total5": 387,
+   "prog": [
+    0,
+    1568,
+    333
+   ],
+   "desc": "F01 ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=0,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 76,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.583979,
+   "valid5": 240,
+   "distinct5": 226,
+   "total5": 387,
+   "prog": [
+    11,
+    1568,
+    195
+   ],
+   "desc": "F01[if bc1(bo=-1,bv=-1): tau=0,sP=-1,sQ=-3] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 77,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.583979,
+   "valid5": 250,
+   "distinct5": 226,
+   "total5": 387,
+   "prog": [
+    11,
+    1568,
+    402
+   ],
+   "desc": "F01[if bc1(bo=-1,bv=-1): tau=0,sP=-1,sQ=-3] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 78,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.583979,
+   "valid5": 244,
+   "distinct5": 226,
+   "total5": 387,
+   "prog": [
+    12,
+    1568,
+    195
+   ],
+   "desc": "F01[if bc1(bo=-1,bv=-1): tau=0,sP=-1,sQ=-1] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 79,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.583979,
+   "valid5": 256,
+   "distinct5": 226,
+   "total5": 387,
+   "prog": [
+    12,
+    1568,
+    402
+   ],
+   "desc": "F01[if bc1(bo=-1,bv=-1): tau=0,sP=-1,sQ=-1] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 80,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.583979,
+   "valid5": 244,
+   "distinct5": 226,
+   "total5": 387,
+   "prog": [
+    13,
+    1568,
+    195
+   ],
+   "desc": "F01[if bc1(bo=-1,bv=-1): tau=0,sP=-1,sQ=0] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 81,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.583979,
+   "valid5": 256,
+   "distinct5": 226,
+   "total5": 387,
+   "prog": [
+    13,
+    1568,
+    402
+   ],
+   "desc": "F01[if bc1(bo=-1,bv=-1): tau=0,sP=-1,sQ=0] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 82,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.583979,
+   "valid5": 240,
+   "distinct5": 226,
+   "total5": 387,
+   "prog": [
+    80,
+    1568,
+    195
+   ],
+   "desc": "F01[if bc1(bo=0,bv=-1): tau=0,sP=-1,sQ=-3] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 83,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.583979,
+   "valid5": 250,
+   "distinct5": 226,
+   "total5": 387,
+   "prog": [
+    80,
+    1568,
+    402
+   ],
+   "desc": "F01[if bc1(bo=0,bv=-1): tau=0,sP=-1,sQ=-3] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 84,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.583979,
+   "valid5": 244,
+   "distinct5": 226,
+   "total5": 387,
+   "prog": [
+    81,
+    1568,
+    195
+   ],
+   "desc": "F01[if bc1(bo=0,bv=-1): tau=0,sP=-1,sQ=-1] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 85,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.583979,
+   "valid5": 256,
+   "distinct5": 226,
+   "total5": 387,
+   "prog": [
+    81,
+    1568,
+    402
+   ],
+   "desc": "F01[if bc1(bo=0,bv=-1): tau=0,sP=-1,sQ=-1] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 86,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.583979,
+   "valid5": 244,
+   "distinct5": 226,
+   "total5": 387,
+   "prog": [
+    82,
+    1568,
+    195
+   ],
+   "desc": "F01[if bc1(bo=0,bv=-1): tau=0,sP=-1,sQ=0] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 87,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.583979,
+   "valid5": 256,
+   "distinct5": 226,
+   "total5": 387,
+   "prog": [
+    82,
+    1568,
+    402
+   ],
+   "desc": "F01[if bc1(bo=0,bv=-1): tau=0,sP=-1,sQ=0] ; F12[if bc4(bo=0,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 88,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.583979,
+   "valid5": 236,
+   "distinct5": 226,
+   "total5": 387,
+   "prog": [
+    218,
+    1499,
+    195
+   ],
+   "desc": "F01[if bc2(bo=-1,bv=-1): tau=0,sP=-1,sQ=-3] ; F12[if bc4(bo=-1,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 89,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.583979,
+   "valid5": 246,
+   "distinct5": 226,
+   "total5": 387,
+   "prog": [
+    218,
+    1499,
+    402
+   ],
+   "desc": "F01[if bc2(bo=-1,bv=-1): tau=0,sP=-1,sQ=-3] ; F12[if bc4(bo=-1,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 90,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.583979,
+   "valid5": 236,
+   "distinct5": 226,
+   "total5": 387,
+   "prog": [
+    219,
+    1499,
+    195
+   ],
+   "desc": "F01[if bc2(bo=-1,bv=-1): tau=0,sP=-1,sQ=-1] ; F12[if bc4(bo=-1,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 91,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.583979,
+   "valid5": 248,
+   "distinct5": 226,
+   "total5": 387,
+   "prog": [
+    219,
+    1499,
+    402
+   ],
+   "desc": "F01[if bc2(bo=-1,bv=-1): tau=0,sP=-1,sQ=-1] ; F12[if bc4(bo=-1,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 92,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.583979,
+   "valid5": 236,
+   "distinct5": 226,
+   "total5": 387,
+   "prog": [
+    220,
+    1499,
+    195
+   ],
+   "desc": "F01[if bc2(bo=-1,bv=-1): tau=0,sP=-1,sQ=0] ; F12[if bc4(bo=-1,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 93,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.583979,
+   "valid5": 248,
+   "distinct5": 226,
+   "total5": 387,
+   "prog": [
+    220,
+    1499,
+    402
+   ],
+   "desc": "F01[if bc2(bo=-1,bv=-1): tau=0,sP=-1,sQ=0] ; F12[if bc4(bo=-1,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 94,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.583979,
+   "valid5": 236,
+   "distinct5": 226,
+   "total5": 387,
+   "prog": [
+    287,
+    1499,
+    195
+   ],
+   "desc": "F01[if bc2(bo=0,bv=-1): tau=0,sP=-1,sQ=-3] ; F12[if bc4(bo=-1,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 95,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.583979,
+   "valid5": 246,
+   "distinct5": 226,
+   "total5": 387,
+   "prog": [
+    287,
+    1499,
+    402
+   ],
+   "desc": "F01[if bc2(bo=0,bv=-1): tau=0,sP=-1,sQ=-3] ; F12[if bc4(bo=-1,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 96,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.583979,
+   "valid5": 236,
+   "distinct5": 226,
+   "total5": 387,
+   "prog": [
+    288,
+    1499,
+    195
+   ],
+   "desc": "F01[if bc2(bo=0,bv=-1): tau=0,sP=-1,sQ=-1] ; F12[if bc4(bo=-1,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 97,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.583979,
+   "valid5": 248,
+   "distinct5": 226,
+   "total5": 387,
+   "prog": [
+    288,
+    1499,
+    402
+   ],
+   "desc": "F01[if bc2(bo=0,bv=-1): tau=0,sP=-1,sQ=-1] ; F12[if bc4(bo=-1,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 98,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.583979,
+   "valid5": 236,
+   "distinct5": 226,
+   "total5": 387,
+   "prog": [
+    289,
+    1499,
+    195
+   ],
+   "desc": "F01[if bc2(bo=0,bv=-1): tau=0,sP=-1,sQ=0] ; F12[if bc4(bo=-1,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc1(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  },
+  {
+   "near": 99,
+   "cost": 9,
+   "fail4": 15,
+   "score5": 0.583979,
+   "valid5": 248,
+   "distinct5": 226,
+   "total5": 387,
+   "prog": [
+    289,
+    1499,
+    402
+   ],
+   "desc": "F01[if bc2(bo=0,bv=-1): tau=0,sP=-1,sQ=0] ; F12[if bc4(bo=-1,bv=1): tau=-1,sP=-1,sQ=-2] ; F01[if bc2(bo=1,bv=1): tau=0,sP=-1,sQ=-3]"
+  }
+ ],
+ "wall_seconds": 538.4,
+ "cpu_seconds": 528.7,
+ "engine": "src/p06/synth/r2/r2eng.c",
+ "command": "search.py Fbr_d3c9"
+}
