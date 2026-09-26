@@ -40,6 +40,12 @@ expect 0 "stdin input" -- bash -c "cat '$T/b6.jsonl' | '$B' check -"
 expect 0 "convert round trip" -- bash -c "'$B' convert --from bettinelli --to zeilberger '$T/b6.jsonl' | '$B' convert --from zeilberger --to bettinelli - | cmp - '$T/b6.jsonl'"
 expect 0 "normalize digest = check digest" -- bash -c "d1=\$('$B' normalize '$T/b6.jsonl' | sha256sum | cut -c1-64); '$B' check '$T/b6.jsonl' | grep -q \"map digest.*\$d1\""
 
+F="$HERE/fixtures"
+expect 0 "fixture bettinelli_n3 (bettinelli convention) = Phi_3" -- "$B" check "$F/bettinelli_n3.bettinelli.jsonl" --reference bettinelli
+expect 0 "fixture bettinelli_n3 (zeilberger convention) = Phi_3" -- "$B" check "$F/bettinelli_n3.zeilberger.jsonl" --convention zeilberger --reference bettinelli
+expect 0 "the two n=3 fixtures are the same map" -- "$B" check "$F/bettinelli_n3.zeilberger.jsonl" --convention zeilberger --compare "$F/bettinelli_n3.bettinelli.jsonl" --compare-convention bettinelli
+expect 0 "count table n<=18 reproduces expected_counts_n18.txt (matrix part)" -- bash -c "diff <('$B' count --nmax 18 --enum-nmax 0 --ct-kmax 0 | grep '^n=') <(grep '^n=' '$HERE/expected_counts_n18.txt')"
+
 # mutations (python3 is used only to edit the fixture files)
 mut() { python3 - "$@" <<'PY'
 import sys, json, random
