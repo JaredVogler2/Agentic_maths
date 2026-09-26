@@ -85,7 +85,7 @@ m_4(2,13); if not, Q3 is still the next step. Must be read before any publicatio
   largest (n,r)-arc is not known for all r". Nothing on (44,5).
 * Csajbok, Kepes, Robin, Sogor, Wang, Williams, "Small 3-fold blocking sets in PG(2,p^n)", arXiv:2512.24689
   (31 Dec 2025): explicitly "We do not deal with the case when n = 1, i.e. projective planes over a field of prime
-  order". Relevant reformulation (my derivation, EXPERIMENTAL-free, elementary): the complement of a (90,9)-arc in
+  order". Relevant reformulation (elementary complement argument, mine): the complement of a (90,9)-arc in
   PG(2,11) is a 43-point set meeting every line in >= 3 points, i.e. **Q2 <=> a 3-fold blocking set of size
   4q-1 = 43 in PG(2,11)**; four lines in general position plus two points give a 3-fold blocking set of size 4q = 44
   (their Fig. 1 discussion), i.e. the known (89,9)-arcs. Q2 is thus the t = 3 analogue of the double-blocking-set
@@ -104,9 +104,75 @@ still_open = **LIKELY_OPEN** (no resolving source found; newest dated sources li
 (small specialist community: Braun, Daskalov, Wassermann, Kurz, Csajbok-Heger; they have had these cells since
 2005-2021 without closing them, but any of them could publish an exhaustive search without warning).
 
-## Part 2 — feasibility pilot
+## Part 2 — feasibility pilot (code and data: `SCOUTING/pilots/T2-N04/`; 1 core; all runs 2026-09-26)
 
-TODO
+### 2.1 Code
+| file | purpose |
+|---|---|
+| `pg2.py` | PG(2,q), q prime: normalised points/lines, incidence; **checker 1** `check_arc` (max line intersection + spectrum) |
+| `checker2.gp` | **checker 2**, independent PARI/GP implementation (own normalisation, own line enumeration, duplicate detection) |
+| `parse_daskalov13.py` | extracts the 10 explicit PG(2,13) arcs from the Daskalov-Wassermann PDF -> `data/daskalov13_arcs.json` |
+| `validate_checkers.py` | both checkers vs the published secant distributions + one-point-extension mutation test |
+| `arcsat.py` | exact model: CNF (pysat seqcounter cardinality encodings) -> CaDiCaL 1.7.3, or CP-SAT (OR-Tools 9.15, 1 worker); option `--sb` = valid symmetry breaking (below) |
+| `ls.c` / `ls` | tabu swap local search for existence (O(1) move delta), compiled `gcc -O2 -march=native -o ls ls.c` |
+| `verify_found.py` | re-checks every found point set with checker 1 and checker 2 |
+
+Symmetry breaking `--sb` (proof in the `arcsat.py` docstring): if n > m_{r-1}(2,q), r >= 3, n > r, then some line is
+an r-line; PGL(3,q) is line-transitive, the line stabiliser induces sharply 3-transitive PGL(2,q) on it, and its
+kernel contains all affine translations; so WLOG line Z=0 is an r-line containing (1:0:0),(0:1:0),(1:1:0), and
+(0:0:1) is in the arc. (Only the dilations fixing (0:0:1) remain unbroken.) Hypothesis holds for all three Q-cells
+(m_4(2,11) = 32 < 44, m_8(2,11) = 78 < 90, m_3(2,13) = 23 < 39) and for all validation cases below.
+
+### 2.2 Checker validation (VERIFIED against published data)
+`python3 validate_checkers.py` (0.2 s; output `data/validate_checkers.out`): for all 10 published best-known arcs in
+PG(2,13) ((23,3), (38,4), (49,5), (64,6), (79,7), (92,8), (105,9), (118,10), (132,11), (145,12)) **both checkers
+reproduce the printed secant distribution exactly**, and every arc is complete (0 one-point extensions keep the line
+bound), i.e. mutation "add any point" is always detected.
+
+### 2.3 Reproducing known values with the exact model
+`python3 arcsat.py q r n --sb --timeout 60` (CaDiCaL), output `data/sat_validation_q5_q7.out`:
+
+| q | r | known m_r(2,q) | n = m (expect SAT) | n = m+1 (expect UNSAT) |
+|---|---|---|---|---|
+| 5 | 3 | 11 | SAT 0.00 s | **UNSAT 0.01 s** |
+| 5 | 4 | 16 | SAT 0.00 s | **UNSAT 0.15 s** |
+| 7 | 3 | 15 | SAT 0.01 s | **UNSAT 0.24 s** |
+| 7 | 4 | 22 | SAT 0.09 s | UNKNOWN (timeout 60 s) |
+| 7 | 5 | 29 | SAT 0.09 s | UNKNOWN (timeout 60 s) |
+| 7 | 6 | 36 | SAT 0.02 s | UNKNOWN (timeout 60 s) |
+
+CP-SAT (1 worker), output `data/cpsat_q7_r4_n23.out`: (23,4) in PG(2,7) with `--sb`: **UNSAT in 38.7 s** (reproduces
+m_4(2,7) = 22 together with the SAT row); the same instance *without* `--sb` but with CP-SAT's own symmetry detection
+(`CPSAT_SYMLEVEL=4`): UNKNOWN at 60 s. All SAT models were re-checked by checker 1 (n and max printed in the log).
+
+### 2.4 Existence heuristic (tabu search) — calibration on known cells
+`./ls q r n seed seconds outfile` (outputs `data/ls_validation.out`, `data/ls_validation_q13_hard.out`; found arcs in
+`data/ls_found/`, all re-verified VALID by both checkers: `python3 verify_found.py`, `data/verify_found_validation.out`):
+
+| cell | known | time to find (seed 1) |
+|---|---|---|
+| (21,3) PG(2,11) | m_3 = 21 | 0.01 s |
+| (32,4) PG(2,11) | m_4 = 32 (Cook) | 0.11 s |
+| (43,5) PG(2,11) | lower bound 43 | 0.07 s (spectrum t_0..t_5 = 10,5,8,15,25,70) |
+| (89,9) PG(2,11) | lower bound 89 | < 0.01 s |
+| (23,3) PG(2,13) | m_3 = 23 | < 0.01 s |
+| (38,4) PG(2,13) | lower bound 38 | 2.1 s (same spectrum as Daskalov's arc) |
+| (49,5) PG(2,13) | lower bound 49 | 1.4 s |
+| (118,10) PG(2,13) | lower bound 118 | 1.3 s |
+| (64,6), (132,11), (145,12) PG(2,13) | lower bounds | **not found** in 10 s (best excess 2, 1, 1) |
+
+So the heuristic is moderately strong: it reaches the lower bounds of the three Q-cells' rows instantly, but not all
+known PG(2,13) bounds in 10 s. Failure on an open cell is therefore only weak evidence.
+
+### 2.5 Existence heuristic on the open cells (EXPERIMENTAL_OBSERVATION, negative)
+`./ls q r n 7 90 ...` (output `data/ls_open_cells.out`), 90 s each, ~8-13 million tabu iterations each:
+* (44,5) in PG(2,11): not found; best excess 2 (i.e. best 44-set has two surplus incidences above 5).
+* (90,9) in PG(2,11): not found; best excess 1.
+* (39,4) in PG(2,13): not found; best excess 5.
+Consistent with (but no evidence for) nonexistence; also consistent with Braun's rigidity claim (no symmetric arcs).
+
+### 2.6 Scaling of the exact model — TODO
+
 
 ## Verdict
 
