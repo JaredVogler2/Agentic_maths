@@ -75,3 +75,15 @@ Append-only. One entry per research cycle step (Prompt2 §17, §23).
     * first full LaTeX draft `paper/main.tex` plus `refs.bib`, a static LaTeX checker, a printed 30-line reference
       checker, and `PART_II_OUTLINE.md` for the three-hits material (a human decision).
   * The dashboard and publication ledger were updated.
+* ~13:00 UTC: wave A2 (`wf_e28940fb-773`) finished; all 6 agents returned.
+  * Scouts: oeis 6, geometry-designs-codes 6, arxiv-conjectures 6 and curated-lists 6 candidates. With wave A's
+    graphs (8) and numbertheory (7), that is 39 raw candidates.
+  * Audits:
+    * T2-R01: PARKED (also a public FrontierMath target);
+    * T2-R02: PARKED. One publishable nucleus, the order-4 / 19-21 note. The audit also found an over-generalisation
+      in `P02_STRUCTURE.md` and stale counts in `P02_STATUS.md`;
+    * T2-R06: OWNED_BY_OTHER_SESSION. The GPT track exists as three byte-identical copies;
+    * T2-R07..R12: RETIRE.
+  * The table of contents was updated.
+* 13:05 UTC: wave B launched (workflow `wf_6d431534-361`): a pool clerk assigning T2-N02+ IDs, adversarial openness
+  checks with feasibility pilots on a shortlist of 6, three judges and a director.

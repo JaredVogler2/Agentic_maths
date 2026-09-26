@@ -31,7 +31,16 @@ file absent, no partial output). This pass starts from scratch.
 
 ## Index of candidates
 
-(filled in as candidates are written)
+| key | problem (one line) | source list | target type | qualitative U(P) |
+|---|---|---|---|---|
+| CL-CUBIC5 | decide integer solvability of the 5 shortest open cubic equations (E1 = smallest open cubic, H = 35) | MathOverflow (Grechuk) + arXiv:2603.29831 (2026) | mixed | MEDIUM |
+| CL-TAMMES-15 | prove optimality for 15 points on S^2 (Tammes; Musin–Tarasov method) | Brass–Moser–Pach list; MO | theorem | MEDIUM |
+| CL-TETRA-VERTEX | max number of regular tetrahedra sharing a vertex: 20, 21 or 22 | AIM list (Lagarias), Notices 2012 | mixed | MEDIUM-LOW |
+| CL-E617-R5 | balanced 5-colouring of K_26 (every K_6 sees all 5 colours)? | erdosproblems #617 | counterexample | LOW-MEDIUM |
+| CL-UPN6 | sixth unitary perfect number / close the 2026 bounded-box frontier | Guy UPINT B3 | finite-extension | LOW-MEDIUM |
+| CL-FMOP-CUBIC-LARGE | three solutions with abs(x) > 10^50 for 6 remaining cubics z^2+y^2z+x^3+... | FrontierMath Open Problems | construction | LOW-MEDIUM |
+
+Also inside: a landscape note on 2026 sweeping of curated lists (read it first) and a table of rejected leads.
 
 ## Candidates
 
@@ -44,7 +53,8 @@ Recorded 2026-09-26. This note changes the prior-art risk of every candidate bel
   (open, a finite counterexample would disprove), 8 `decidable` ("resolved up to a finite check"), 7 `verifiable`
   (a finite example would prove), the rest solved/proved/disproved (about 580). Quanta Magazine, "Why the Legendary Erdős
   Problems Are Falling to AI" (2026-08-03), https://www.quantamagazine.org/why-the-legendary-erdos-problems-are-falling-to-ai-20260803/
-  (accessed 2026-09-26, search summary): as of 2026-09-11 the site had 1,220 problems with 586 solved, and "most of the
+  (accessed 2026-09-26, search-result summary; the summary mixes this article with other sources, so the date
+  attribution is uncertain): as of 2026-09-11 the site had 1,220 problems with 586 solved, and "most of the
   new results had come from hobbyists and undergraduates using publicly available LLMs". The AI-contributions wiki
   (https://github.com/teorth/erdosproblems/wiki/AI-contributions-to-Erd%C5%91s-problems) stopped being updated on
   2026-06-30.
@@ -105,8 +115,20 @@ Recorded 2026-09-26. This note changes the prior-art risk of every candidate bel
 - **Source date.** 2026-05-15 (v2).
 - **Area.** Diophantine equations (cubic surfaces, integral points; Hilbert's tenth problem for cubics).
 - **Last confirmed open-status date.** 2026-09-26: the paper (v2, 2026-05-15) lists them as open; a web search on
-  2026-09-26 for the exact equation strings and for 2026 updates of the list found nothing newer. The live MathOverflow
-  list itself was NOT re-read in this pass (tool budget) — this is the first thing to do before any investment.
+  2026-09-26 for the exact equation strings and for 2026 updates found nothing newer. The live MathOverflow list,
+  "Can you solve the listed smallest open Diophantine equations?", https://mathoverflow.net/questions/400714 (question
+  body read via the StackExchange API on 2026-09-26; last edited 2026-03-24; 3 answers, the newest from 2024-02-02),
+  still states: "The current smallest open cubic equation is y^2z+z^2y = x^3+x^2+3x-1 of size H=35" (= E1). The same
+  post lists sibling open targets ordered by size H: the two-variable equations y^3+xy+x^4+4=0, y^3+xy+x^4+x+2=0,
+  y^3+y=x^4+x+4, y^3-y=x^4-2x-2 (H = 32, "the current smallest open equations"), the smallest open symmetric equation
+  x^3+x+y^3+y+z^3+z = xyz+1 (H = 39) and the smallest open 3-monomial equation x^3y^2 = z^3+6 (H = 46). Competition
+  evidence from the same post: the previous smallest open cubic (x+1)y^2 - xz^2 = x^3+2x+2 was solved by "a solution
+  (x,y,z)=(-252123662,432516060,351431075) ... found by Eugene Go with the help of ChatGPT", and y^2 - x^3y + z^3 + 3 = 0
+  was proved unsolvable by D. Shatrov (2024) — i.e. AI-assisted hobbyists do take these.
+  (Scout check, sympy, 2026-09-26: y^3+xy+x^4+4 = 0 has no affine singular point and a single, smooth point at
+  infinity [0:1:0], so it is a smooth plane quartic of genus 3; deciding the H = 32 two-variable siblings therefore
+  needs rational/integral-point machinery on genus-3 curves (Chabauty-type methods, usually in Magma), which is not
+  available here. They are recorded as siblings, not as targets.)
 - **Strongest known result.** The previous shortest open equation 7x^3 + 2y^3 = 3z^2 + 1 and the equation
   2 + 4x^3 + 3xy^2 + z^3 = 0 were shown to have no integer solutions by cubic reciprocity in Eisenstein integers
   (Theorems 3.1, 4.1 of the paper). Three other short equations ((3)–(5) of the paper, e.g. 6x^2 z + z^2 y + 3y^3 + 1 = 0)
@@ -169,7 +191,8 @@ Recorded 2026-09-26. This note changes the prior-art risk of every candidate bel
   "weakened Ramsey number" R^r_{r-1}(K_{r+1}) <= r^2 + 1 (Chung–Liu, Discrete Math. 21 (1978) 117–127; Harborth–Möller,
   Discrete Appl. Math. 95 (1999) 279–284) and the "complementary Ramsey number" (Munemasa–Shinohara, arXiv:1406.2050,
   J. Indones. Math. Soc. 25 (2019)), with equality R^r_{r-1}(K_{r+1}) = r^2 + 1 whenever an affine plane of order r
-  exists (so for r = 5 the value is 26 or 27), and states that r = 5 "appears to be open in all of these communities".
+  exists (read: the affine plane of order r gives the lower bound r^2 + 1, so if the conjecture holds the value is
+  exactly r^2 + 1; for r = 5 the conjecture asserts the value 26, and this scout knows no upper bound near 26), and states that r = 5 "appears to be open in all of these communities".
 - **Source date.** 1997/1999 (problem); page 2026-04-01; comment 2026.
 - **Area.** Ramsey theory / edge colourings (generalized Ramsey numbers of Erdős–Gyárfás type).
 - **Last confirmed open-status date.** 2026-09-26 (problem page status FALSIFIABLE = open; forum comment). The page lists
@@ -264,7 +287,12 @@ Recorded 2026-09-26. This note changes the prior-art risk of every candidate bel
   of spherical polygon packings", arXiv:2604.21451 (2026-04-23), https://arxiv.org/abs/2604.21451 (accessed 2026-09-26,
   abstract only): optimal packings of regular spherical polygons via manifold optimization, maximality "for several
   cases" via a Lovász theta number for Cayley graphs on SO(3) and SOS/SDP. Whether the side-pi/3 triangle case is among
-  their solved cases was NOT determined (abstract silent) — must be checked in the full text before any work.
+  their solved cases: CHECKED in the full HTML text (https://arxiv.org/html/2604.21451 , accessed 2026-09-26). The
+  introduction restates "tau(K) is either 20, 21, or 22" as the motivating open question; the results section says "A
+  disappointing finding is that the theta prime number for the tetrahedron kissing number problem is barely better
+  than the volume bound", and "All lower bounds in Table 2 have been computed using the manifold optimization method
+  ... except for the tetrahedron kissing number" (i.e. no 21-configuration reported). So the problem is open as of
+  2026-04-23 and the state-of-the-art SDP bound does not reach 22 -> 21.
 - **Strongest known result.** Lower bound 20 (shrink the 20 face-pyramids of an inscribed icosahedron); upper bound 22
   (solid-angle bound 4 pi / 0.5513 = 22.79).
 - **Known computational range.** n/a (continuous problem); the 2026 SDP machinery is the state of the art.
@@ -277,15 +305,17 @@ Recorded 2026-09-26. This note changes the prior-art risk of every candidate bel
   analysis is the hard part to implement; no SDP solver is listed in the environment except via scipy/cvx-like tools,
   so check `python3 -c "import cvxpy"` first).
 - **Estimated conceptual difficulty.** Medium-high.
-- **Obvious attack vectors.** (1) Read arXiv:2604.21451 to see if the case is settled. (2) If not: heavy local search for
+- **Obvious attack vectors.** (1) Done 2026-09-26: arXiv:2604.21451 does not settle it (above). (2) Heavy local search for
   21 triangles (penalty on overlap area, random restarts) — a counterexample-first probe. (3) Try to tighten 22 -> 21
   with a simple area + angle-deficit argument around each triangle's vertices (Euler-formula counting as in Fejes Tóth
   style proofs).
 - **Publication potential.** Medium-high if 21 is found or if the value is determined (answers a question in the
   Notices article and an AIM list).
 - **Prior-art risk.** High-ish: an expert SDP group published directly adjacent work in April 2026.
-- **Qualitative U(P).** MEDIUM-LOW. Cheap counterexample probe, but the likely truth (20) needs a proof that the
-  2026 experts are better placed to give. Target type: mixed (construction or theorem).
+- **Qualitative U(P).** MEDIUM-LOW. Cheap counterexample probe (21 triangles), and the 2026 finding that the SDP
+  bound is useless here means a proof of 21 or 20 needs a combinatorial-geometric idea (contact-graph case analysis),
+  which is exactly where a patient computer-assisted case analysis could win; but the likely truth (20) is hard to
+  prove and the adjacent expert group is active. Target type: mixed (construction or theorem).
 
 ### Candidate CL-UPN6 — a sixth unitary perfect number, or close the 2026 "bounded-box" frontier (Guy UPINT B3)
 
@@ -357,3 +387,53 @@ Recorded 2026-09-26. This note changes the prior-art risk of every candidate bel
 - **Qualitative U(P).** LOW-MEDIUM. Cheap to try and fully certified, but the competition is maximal. Only worth it
   as a side-effect of CL-CUBIC5's toolkit. Target type: construction.
 
+## Leads checked and NOT recommended (status checks recorded so they are not repeated)
+
+All checked 2026-09-26 unless stated. "Swept" = being computed/solved by others in 2026.
+
+| lead | status found | reason not recommended |
+|---|---|---|
+| Erdős #743 tree packing (Gyárfás), small n | n = 12 checked exhaustively by a hobbyist, forum post 2026-09-08 (220 core-hours, code public); n <= 11 by [GuMa90] | swept; n = 13 far beyond 4 CPUs; an independent re-run of n = 12 (about 9 CPU-days) would only be a verification note |
+| Erdős #583 Gallai path decomposition, small n | exhaustive to n = 11 (2026 forum comments, public deciders) | swept; n = 12 has about 1.6 x 10^11 connected graphs |
+| Erdős #375 Grimm's conjecture (also UPINT B32) | verified to 10^12 on 2026-08-26 (GitHub thebrockchain/grimm-conjecture-verification) | swept; no counterexample expected; range extension has little value |
+| Erdős #647 (tau(n) problem) | arXiv:2608.17880 "A Kernel-Checked Exclusion Certificate for Erdős Problem 647" (Aug 2026) | taken |
+| Erdős #366 (2-full n with n+1 3-full) and UPINT B16 / Erdős (consecutive 3-full numbers) | #366 page (edited 2026-07-16): only 8, 9 and 12167, 12168 (the (3-full, 2-full) pattern) below 10^22 per OEIS A060355; ABC implies finitely many | heuristic expected number of solutions beyond 10^22 is tiny (sum of n^(-1/2) n^(-2/3) converges); no certificate for the expected "no"; a structured angle (integral points on the genus-1 curves B a^2 = C u^3 - 1 for small cofactors B, C) exists but needs integral-point software not installed here |
+| Erdős #307 (finite prime sets P, Q with (sum 1/p)(sum 1/q) = 1) | open, 3 users "currently working on" | scout remark (elementary, not second-checked): in lowest terms the numerator of sum_{p in P} 1/p is coprime to prod P, which forces P and Q disjoint, numerator(P) = prod Q and numerator(Q) = prod P; so Q is determined by P and a search is a deterministic walk over P — but the heuristic probability of the second condition is about 1/prod P, so success is implausible and nonexistence is not finitely checkable |
+| Erdős #835 (colour k-subsets of [2k] with k+1 colours, all colours in every (k+1)-set) | open (verifiable) | scout reading (not checked against the page's own reformulation): the condition is a proper (k+1)-colouring of the Johnson graph J(2k,k), and counting forces every colour class to be a Steiner system S(k-1,k,2k), i.e. a large set of S(k-1,k,2k); S(2,3,6) and S(4,5,10) do not exist, so the question lives in the theory of Steiner systems with t >= 6 (none known) — not a computational target |
+| Erdős #23, #128, #167 (Tuza), #628 (Erdős–Lovász Tihany), #1082, #488, #699 | open; #23 has a user working, #488 has 31 comments, #699 has GPT-5.6-assisted progress, #1082 has 22 comments | active and/or needs theory; small-case searches unlikely to be informative |
+| erdosproblems `decidable` problems #19, #475, #506, #551, #556, #580, #742, #848 | "resolved up to a finite check" | the finite check is ineffective or astronomically large (proofs for all sufficiently large n) |
+| FrontierMath OP: Book Ramsey numbers R(B_{n-1}, B_n) = 4n - 1 | constructions for all n <= 56 and many larger n; AI-found infinite families (2026); page stopped tracking increments 2026-09-22 | swept |
+| FrontierMath OP: Hadamard 668; elliptic curves of large rank; superpermutations 8–10; genus-2 problems; M23 inverse Galois | solved in 2026 (AI or human+AI) per the FM:OP page | taken (note for `scout_geometry-designs-codes.md`: Hadamard 668 is solved) |
+| FrontierMath OP: deciding unknotting number one; Ramsey-style hypergraph problem | removed from the benchmark 2026-07-31 (verifier fidelity / solved by GPT-5.4 Pro) | not certificate targets / taken |
+| Dujella: D(n)-quadruples for n in {-3, 3, 5, 8, 12, 20} | conjectured none (n = -1, -4 settled by Bonciocat–Cipu–Mignotte 2022); no 2024–2026 resolution found | the expected answer ("none") has no finite certificate; a quadruple would be a surprise; search ranges not established in this pass |
+| Dujella: k-th power Diophantine quadruples (k = 3; Bugeaud–Dujella C(3) <= 7) | examples of triples known for k = 3, 4 (Dujella's page "Various generalizations"); no quadruple found by search | heuristically even triples are finite in number; low chance |
+| Dujella: triples that are D(n)-sets for several n; rational D(q)-quintuples for all q | open infinitude questions (Dujella's pages "Sets with the property D(n)", "Rational Diophantine m-tuples") | not finite |
+| Open Problem Garden (general) | being swept: GitHub graph-theory-AI/graph-conjectures ("OPG graph-theory open problems, status-annotated by Claude"), GitHub JacobGoodchild/OpenProblem (computational log on OPG problems), arXiv:2603.23328 (counterexamples to Jain's second unit vector flows conjecture), arXiv:2608.23260 (counterexamples to the Albertson–Berman conjecture, Aug 2026) | de-duplicate against these repositories before picking any OPG item; none picked here |
+| AIM lists (aimpl.org): "Hypergraph Turán problem"; "Computational mathematics in computer assisted proofs" | read sections 1–4 / 1–2 on 2026-09-26 | only compproofs Problem 2.1 is finite (-> CL-TETRA-VERTEX); Turán-list questions are asymptotic |
+| Guy UPINT C6: Scholz conjecture l(2^n - 1) <= n - 1 + l(n) | Clift (2011) verified all n < 5,784,689; a paper titled "The Scholz conjecture on addition chains is true" appeared in Integers 24A (2024) #A17, https://math.colgate.edu/~integers/a17Proc23/a17Proc23.pdf (not read) | the published-proof claim makes the status murky; any computation would first have to audit that paper |
+| Turán tetrahedron conjecture, exact small ex(n, K_4^(3)) (AIM hypergraph Turán list context) | 2026 activity on the uniform-density variant (arXiv:2609.08336, arXiv:2609.11802, Sept 2026); no table of computer-verified exact small values found | status of small exact values unclear; not pursued (tool budget) |
+
+## Summary of this pass (qualitative U(P) ranking)
+
+Six candidates were written (provisional keys, no T2-Nxx assigned):
+1. **CL-CUBIC5** (MEDIUM): the best fit to Prompt2 §22 in this area — a 2026 list, five crisp existential targets with
+   instant verification, and both outcomes publishable; PARI/GP suffices. First step: re-read MO 400714 and Grechuk's
+   2026 papers; then fibration searches for E1/E3/E5 (s^3 - s D^2 = 4 f(x)) and E2.
+2. **CL-TAMMES-15** (MEDIUM): high value and a clean certificate, but conceptually heavy; first step is a literature
+   check (Musin 2024–2026) and a reproduction of the N = 13 enumeration as a cost pilot.
+3. **CL-TETRA-VERTEX** (MEDIUM-LOW): a cheap counterexample probe (21 triangles of side pi/3 on S^2) is worth one
+   session; the 2026 SDP paper shows upper bounds need a different idea.
+4. **CL-E617-R5** (LOW-MEDIUM): crisp SAT formulation, but heavily watched; only the AG(2,5)-extension sub-case and a
+   short local-search probe are worth doing, after reading the 7 proof claims.
+5. **CL-UPN6** (LOW-MEDIUM): quiet, exact, modest value; good for an agent that likes factor-chain searches.
+6. **CL-FMOP-CUBIC-LARGE** (LOW-MEDIUM): only as a by-product of the CL-CUBIC5 toolkit (maximal AI-lab competition).
+
+Main finding of the pass (see the landscape note): the curated lists named in the brief are no longer "quiet"
+sources. erdosproblems' finite checks are being run by hobbyists with AI agents within weeks (tree packing n = 12,
+Gallai n = 11, Grimm 10^12, all 2026), FrontierMath OP problems fall to labs (9 solved in 2026, including Hadamard
+668), and Open Problem Garden is being mined by at least two public AI-assisted repositories. Two cross-flags for the
+program: **T2-R01 (Baillie–PSW) is a FrontierMath OP problem**, and **Hadamard 668 (listed as an unchecked lead by the
+geometry scout) is solved**.
+
+Computation done in this pass: one PARI/GP pilot (EXPERIMENTAL_OBSERVATION: E1 of CL-CUBIC5 has no integer solution
+with |x| <= 10^6; 199 s, one core; scripts in `take2/SCOUTING/curated_pilots/`). No background processes left running.
