@@ -2,24 +2,31 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$ROOT"
+W="${TMPDIR:-/tmp}/p05_publication_verify"
+rm -rf "$W"; mkdir -p "$W"
 
 echo "P05 publication verification"
-echo "repository: $ROOT"
 python3 --version
 
-echo "[1/5] Verify frozen finite bases + SHA-256 manifest"
-python3 results/P05/verification/verify_bases.py
+echo "[1/7] Build C verifier"
+cc -O2 -std=c11 -Wall -Wextra -Werror -o "$W/p05_verify_c" verifiers/p05_verify.c
 
-echo "[2/5] Run negative controls"
-python3 results/P05/verification/negative_controls.py
+echo "[2/7] Verify SHA-256 manifest"
+sha256sum -c --quiet results/P05/verification/base_manifest.sha256
 
-echo "[3/5] Audit structural lemmas"
+echo "[3/7] Verify all frozen base certificates through C + Python implementations"
+python3 results/P05/verification/verify_bases.py "$W/p05_verify_c" "$W/base_results.json"
+
+echo "[4/7] Run verifier negative controls"
+python3 results/P05/verification/negative_controls.py "$W/p05_verify_c"
+
+echo "[5/7] Audit structural lemmas"
 python3 tests/p05/audit_lemmas.py
 
-echo "[4/5] Audit induction thresholds"
+echo "[6/7] Audit induction thresholds"
 python3 tests/p05/audit_thresholds.py
 
-echo "[5/5] Audit hidden assumptions"
+echo "[7/7] Audit hidden assumptions"
 python3 tests/p05/audit_hidden.py
 
 echo "P05_PUBLICATION_VERIFY_PASS"
