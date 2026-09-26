@@ -1,0 +1,210 @@
+{
+ "meta": {
+  "python": "3.11.15",
+  "platform": "Linux-6.18.44-fc-v37-x86_64-with-glibc2.39",
+  "module_sha256": "8b212380697bb8eec15cb11eac02c313024c5eb70691dc58c1ee0d07b7c107b5",
+  "git_head": "bb7acc7cb0ead553945bdf4b8c77783a951855c2",
+  "date_utc": "2026-09-26T07:42:02Z",
+  "command": "standard n=2-7"
+ },
+ "data": [
+  {
+   "n": 2,
+   "gog_side": {
+    "total": 2,
+    "admissible": 2,
+    "result_GT": 2,
+    "result_GOGAm": 2,
+    "result_GT_and_not_GOGAm": 0,
+    "admissible_and_not_GOGAm": 0,
+    "permutation": 2,
+    "permutation_admissible": 2,
+    "GOGAm_not_admissible": 0
+   },
+   "gogam_side": {
+    "total": 2,
+    "reverse_admissible": 2,
+    "inverse_is_gog": 2,
+    "reverse_admissible_and_gog": 2
+   },
+   "SP_injective_on_admissible": true,
+   "admissible_images_are_reverse_admissible_gogam": true,
+   "non_admissible_examples": [],
+   "seconds": 0.0
+  },
+  {
+   "n": 3,
+   "gog_side": {
+    "total": 7,
+    "admissible": 7,
+    "result_GT": 7,
+    "result_GOGAm": 7,
+    "result_GT_and_not_GOGAm": 0,
+    "admissible_and_not_GOGAm": 0,
+    "permutation": 6,
+    "permutation_admissible": 6,
+    "GOGAm_not_admissible": 0
+   },
+   "gogam_side": {
+    "total": 7,
+    "reverse_admissible": 7,
+    "inverse_is_gog": 7,
+    "reverse_admissible_and_gog": 7
+   },
+   "SP_injective_on_admissible": true,
+   "admissible_images_are_reverse_admissible_gogam": true,
+   "non_admissible_examples": [],
+   "seconds": 0.0
+  },
+  {
+   "n": 4,
+   "gog_side": {
+    "total": 42,
+    "admissible": 41,
+    "result_GT": 41,
+    "result_GOGAm": 41,
+    "result_GT_and_not_GOGAm": 0,
+    "admissible_and_not_GOGAm": 0,
+    "permutation": 24,
+    "permutation_admissible": 24,
+    "GOGAm_not_admissible": 0
+   },
+   "gogam_side": {
+    "total": 42,
+    "reverse_admissible": 41,
+    "inverse_is_gog": 41,
+    "reverse_admissible_and_gog": 41
+   },
+   "SP_injective_on_admissible": true,
+   "admissible_images_are_reverse_admissible_gogam": true,
+   "non_admissible_examples": [
+    {
+     "gog": "1 2 3 4 / 1 3 4 / 2 3 / 2",
+     "sp": "1 1 3 2 / 1 3 2 / 2 2 / 2",
+     "first_failure_step": 3
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "n": 5,
+   "gog_side": {
+    "total": 429,
+    "admissible": 392,
+    "result_GT": 395,
+    "result_GOGAm": 395,
+    "result_GT_and_not_GOGAm": 0,
+    "admissible_and_not_GOGAm": 0,
+    "permutation": 120,
+    "permutation_admissible": 120,
+    "GOGAm_not_admissible": 3
+   },
+   "gogam_side": {
+    "total": 429,
+    "reverse_admissible": 392,
+    "inverse_is_gog": 395,
+    "reverse_admissible_and_gog": 392
+   },
+   "SP_injective_on_admissible": true,
+   "admissible_images_are_reverse_admissible_gogam": true,
+   "non_admissible_examples": [
+    {
+     "gog": "1 2 3 4 5 / 1 2 3 4 / 1 3 4 / 2 3 / 2",
+     "sp": "1 1 1 3 2 / 1 1 3 2 / 1 3 2 / 2 2 / 2",
+     "first_failure_step": 7
+    },
+    {
+     "gog": "1 2 3 4 5 / 1 2 3 5 / 1 3 4 / 2 3 / 2",
+     "sp": "1 1 1 3 3 / 1 1 3 3 / 1 3 2 / 2 2 / 2",
+     "first_failure_step": 6
+    },
+    {
+     "gog": "1 2 3 4 5 / 1 2 3 5 / 1 3 5 / 2 3 / 2",
+     "sp": "1 1 1 3 3 / 1 1 3 3 / 1 3 3 / 2 2 / 2",
+     "first_failure_step": 6
+    }
+   ],
+   "seconds": 0.07
+  },
+  {
+   "n": 6,
+   "gog_side": {
+    "total": 7436,
+    "admissible": 6021,
+    "result_GT": 6214,
+    "result_GOGAm": 6214,
+    "result_GT_and_not_GOGAm": 0,
+    "admissible_and_not_GOGAm": 0,
+    "permutation": 720,
+    "permutation_admissible": 720,
+    "GOGAm_not_admissible": 193
+   },
+   "gogam_side": {
+    "total": 7436,
+    "reverse_admissible": 6021,
+    "inverse_is_gog": 6214,
+    "reverse_admissible_and_gog": 6021
+   },
+   "SP_injective_on_admissible": true,
+   "admissible_images_are_reverse_admissible_gogam": true,
+   "non_admissible_examples": [
+    {
+     "gog": "1 2 3 4 5 6 / 1 2 3 4 5 / 1 2 3 4 / 1 3 4 / 2 3 / 2",
+     "sp": "1 1 1 1 3 2 / 1 1 1 3 2 / 1 1 3 2 / 1 3 2 / 2 2 / 2",
+     "first_failure_step": 12
+    },
+    {
+     "gog": "1 2 3 4 5 6 / 1 2 3 4 5 / 1 2 3 5 / 1 3 4 / 2 3 / 2",
+     "sp": "1 1 1 1 3 3 / 1 1 1 3 3 / 1 1 3 3 / 1 3 2 / 2 2 / 2",
+     "first_failure_step": 11
+    },
+    {
+     "gog": "1 2 3 4 5 6 / 1 2 3 4 5 / 1 2 3 5 / 1 3 5 / 2 3 / 2",
+     "sp": "1 1 1 1 3 3 / 1 1 1 3 3 / 1 1 3 3 / 1 3 3 / 2 2 / 2",
+     "first_failure_step": 11
+    }
+   ],
+   "seconds": 1.04
+  },
+  {
+   "n": 7,
+   "gog_side": {
+    "total": 218348,
+    "admissible": 146900,
+    "result_GT": 158924,
+    "result_GOGAm": 158924,
+    "result_GT_and_not_GOGAm": 0,
+    "admissible_and_not_GOGAm": 0,
+    "permutation": 5040,
+    "permutation_admissible": 5040,
+    "GOGAm_not_admissible": 12024
+   },
+   "gogam_side": {
+    "total": 218348,
+    "reverse_admissible": 146900,
+    "inverse_is_gog": 158924,
+    "reverse_admissible_and_gog": 146900
+   },
+   "SP_injective_on_admissible": true,
+   "admissible_images_are_reverse_admissible_gogam": true,
+   "non_admissible_examples": [
+    {
+     "gog": "1 2 3 4 5 6 7 / 1 2 3 4 5 6 / 1 2 3 4 5 / 1 2 3 4 / 1 3 4 / 2 3 / 2",
+     "sp": "1 1 1 1 1 3 2 / 1 1 1 1 3 2 / 1 1 1 3 2 / 1 1 3 2 / 1 3 2 / 2 2 / 2",
+     "first_failure_step": 18
+    },
+    {
+     "gog": "1 2 3 4 5 6 7 / 1 2 3 4 5 6 / 1 2 3 4 5 / 1 2 3 5 / 1 3 4 / 2 3 / 2",
+     "sp": "1 1 1 1 1 3 3 / 1 1 1 1 3 3 / 1 1 1 3 3 / 1 1 3 3 / 1 3 2 / 2 2 / 2",
+     "first_failure_step": 17
+    },
+    {
+     "gog": "1 2 3 4 5 6 7 / 1 2 3 4 5 6 / 1 2 3 4 5 / 1 2 3 5 / 1 3 5 / 2 3 / 2",
+     "sp": "1 1 1 1 1 3 3 / 1 1 1 1 3 3 / 1 1 1 3 3 / 1 1 3 3 / 1 3 3 / 2 2 / 2",
+     "first_failure_step": 17
+    }
+   ],
+   "seconds": 44.5
+  }
+ ]
+}

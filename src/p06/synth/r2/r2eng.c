@@ -278,6 +278,21 @@ static int eval_quick(const Op *prog, int len, int dir, int n, long *fails_out, 
   return fails == 0;
 }
 
+/* number of valid, pairwise distinct images, or -1 once more than maxfail objects failed */
+static long eval_bounded(const Op *prog, int len, int dir, int n, long maxfail) {
+  int src = dir == 0 ? 0 : 1, dst = dir == 0 ? 1 : 0;
+  long tot = nobj_[src][n], fails = 0, good = 0;
+  set_init(tot);
+  for (long o = 0; o < tot; o++) {
+    St S = objs_[src][n][o];
+    int bad = 0; KREG_ = 0;
+    for (int t = 0; t < len; t++) if (apply(&prog[t], &S, n)) { bad = 1; break; }
+    if (bad || !valid(dst, &S, n) || !set_add(key_of(&S, n))) { if (++fails > maxfail) return -1; }
+    else good++;
+  }
+  return good;   /* note: an image shared by k objects counts once as good, k-1 times as failures */
+}
+
 /* ---------------- search ---------------- */
 static Op alpha_[MAXOPS]; static int nalpha_;
 static int DIR_, MAXD_, MAXC_, NMAX_, TOPK_;
@@ -287,6 +302,22 @@ static St pre_[MAXDEPTH + 2][64];
 static int preK_[MAXDEPTH + 2][64];
 typedef struct { double score; long f4; int len; int cost; uint64_t sig; int ids[MAXDEPTH]; long v5, d5, tot5; } Near;
 static Near near_[256]; static int nnear_;
+static Near near5_[256]; static int nnear5_; static int F4MAX_ = 20;
+static int better5(long d5, long f4, const Near *b) { return d5 > b->d5 || (d5 == b->d5 && f4 < b->f4); }
+static void record_near5(const Op *prog, int len, long f4, Stats s5) {
+  int cost = 0; for (int t = 0; t < len; t++) cost += prog[t].cost;
+  for (int t = 0; t < nnear5_; t++) if (near5_[t].sig == s5.sig) {
+    if (cost < near5_[t].cost) { near5_[t].cost = cost; near5_[t].len = len; for (int u = 0; u < len; u++) near5_[t].ids[u] = prog[u].id; }
+    return;
+  }
+  if (nnear5_ == TOPK_ && !better5(s5.distinct_valid, f4, &near5_[nnear5_ - 1])) return;
+  if (nnear5_ < TOPK_) nnear5_++;
+  int pos = nnear5_ - 1;
+  while (pos > 0 && better5(s5.distinct_valid, f4, &near5_[pos - 1])) { near5_[pos] = near5_[pos - 1]; pos--; }
+  near5_[pos].score = (double)s5.distinct_valid / (double)s5.total; near5_[pos].f4 = f4; near5_[pos].len = len;
+  near5_[pos].cost = cost; near5_[pos].sig = s5.sig; near5_[pos].v5 = s5.valid; near5_[pos].d5 = s5.distinct_valid; near5_[pos].tot5 = s5.total;
+  for (int t = 0; t < len; t++) near5_[pos].ids[t] = prog[t].id;
+}
 
 /* near-miss list: ranked by n=4 failures (fewest first), then by n=5 distinct-valid fraction */
 static int better(long f4, double sc, const Near *b) { return f4 < b->f4 || (f4 == b->f4 && sc > b->score); }
@@ -332,6 +363,14 @@ static void dfs(Op *prog, int depth, int cost) {
     }
     if (dead) { pruned_++; continue; }
     leaves_++;
+    if (f4 <= F4MAX_) {
+      long tot5 = nobj_[src][5];
+      long maxfail = (nnear5_ < TOPK_) ? tot5 : tot5 - near5_[nnear5_ - 1].d5;
+      if (eval_bounded(prog, depth + 1, DIR_, 5, maxfail) >= 0) {
+        Stats s5b = eval_full(prog, depth + 1, DIR_, 5);
+        record_near5(prog, depth + 1, f4, s5b);
+      }
+    }
     if (f4 == 0 || would_enter(f4)) {
       Stats s5 = eval_full(prog, depth + 1, DIR_, 5);
       record_near(prog, depth + 1, f4, s5);
@@ -378,6 +417,12 @@ int main(int argc, char **argv) {
            "\"prefix_pruned\":%ld,\"pass_n4\":%ld,\"pass_n5\":%ld,\"survivors\":%ld,\"counts\":[%ld,%ld,%ld]}}\n",
            nalpha_, MAXD_, MAXC_, DIR_, nodes_, leaves_, pruned_, pass4_, pass5_, survivors_,
            nobj_[0][4], nobj_[0][5], NMAX_ >= 6 ? nobj_[0][6] : 0);
+    for (int t = 0; t < nnear5_; t++) {
+      printf("{\"near5\":%d,\"cost\":%d,\"fail4\":%ld,\"score5\":%.6f,\"valid5\":%ld,\"distinct5\":%ld,\"total5\":%ld,\"prog\":[",
+             t, near5_[t].cost, near5_[t].f4, near5_[t].score, near5_[t].v5, near5_[t].d5, near5_[t].tot5);
+      for (int u = 0; u < near5_[t].len; u++) printf("%s%d", u ? "," : "", near5_[t].ids[u]);
+      printf("]}\n");
+    }
     for (int t = 0; t < nnear_; t++) {
       printf("{\"near\":%d,\"cost\":%d,\"fail4\":%ld,\"score5\":%.6f,\"valid5\":%ld,\"distinct5\":%ld,\"total5\":%ld,\"prog\":[", t, near_[t].cost, near_[t].f4, near_[t].score,
              near_[t].v5, near_[t].d5, near_[t].tot5);

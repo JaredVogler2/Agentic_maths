@@ -1,0 +1,257 @@
+[
+ {
+  "n": 4,
+  "bijection": true,
+  "distinct_valid": 42,
+  "total": 42,
+  "fails": {},
+  "not_gogam": 0,
+  "collisions": {},
+  "tags": {
+   "S": 42,
+   "L0": 1
+  },
+  "mode": "R*"
+ },
+ {
+  "n": 5,
+  "bijection": true,
+  "distinct_valid": 387,
+  "total": 387,
+  "fails": {},
+  "not_gogam": 0,
+  "collisions": {},
+  "tags": {
+   "S": 387,
+   "L0": 22,
+   "L1": 14,
+   "L1+R*": 2
+  },
+  "mode": "R*"
+ },
+ {
+  "n": 6,
+  "bijection": false,
+  "distinct_valid": 4842,
+  "total": 4862,
+  "fails": {
+   "('R*notGT', (0, 1, 0), ('L1',))": 2,
+   "('R*notGT', (1, 1, 0), ('L1',))": 2
+  },
+  "not_gogam": 0,
+  "collisions": {
+   "('L1', 'L1+R*')": 13,
+   "('L1', 'L0+L1+R*')": 3
+  },
+  "tags": {
+   "S": 4842,
+   "L0": 398,
+   "L1": 417,
+   "L0+L1": 8,
+   "L1+R*": 39,
+   "+Cv": 6
+  },
+  "mode": "R*"
+ },
+ {
+  "n": 7,
+  "bijection": false,
+  "distinct_valid": 75740,
+  "total": 76505,
+  "fails": {
+   "('R*notGT', (0, 1, 0), ('L1',))": 89,
+   "('R*notGT', (1, 1, 0), ('L1',))": 64,
+   "('R*notGT', (1, 0, 0), ('L0', 'L1'))": 6
+  },
+  "not_gogam": 0,
+  "collisions": {
+   "('L1', 'L1+R*')": 294,
+   "('S', 'S')": 153,
+   "('L1', 'L0+L1+R*')": 78,
+   "('L1', 'L1')": 46,
+   "('L1+R*', 'L1')": 18,
+   "('L0+L1+R*', 'L1')": 12,
+   "('L0', 'L0')": 5
+  },
+  "tags": {
+   "S": 75740,
+   "L0": 7589,
+   "L1": 10128,
+   "L0+L1": 369,
+   "L1+R*": 691,
+   "+Cv": 336,
+   "L0+L1+R*": 12,
+   "+Cw": 57
+  },
+  "mode": "R*"
+ },
+ {
+  "n": 4,
+  "bijection": true,
+  "distinct_valid": 42,
+  "total": 42,
+  "fails": {},
+  "not_gogam": 0,
+  "collisions": {},
+  "tags": {
+   "S": 42,
+   "L0": 1
+  },
+  "mode": "sigma"
+ },
+ {
+  "n": 5,
+  "bijection": true,
+  "distinct_valid": 387,
+  "total": 387,
+  "fails": {},
+  "not_gogam": 0,
+  "collisions": {},
+  "tags": {
+   "S": 387,
+   "L0": 22,
+   "L1": 14,
+   "L1+R*": 2
+  },
+  "mode": "sigma"
+ },
+ {
+  "n": 6,
+  "bijection": false,
+  "distinct_valid": 4846,
+  "total": 4862,
+  "fails": {
+   "('R*notGT', (0, 1, 0), ('L1',))": 2,
+   "('R*notGT', (1, 1, 0), ('L1',))": 2
+  },
+  "not_gogam": 9,
+  "collisions": {
+   "('L0+L1+R*', 'L1+R*')": 3
+  },
+  "tags": {
+   "S": 4846,
+   "L0": 402,
+   "L1": 417,
+   "L0+L1": 8,
+   "L1+R*": 40,
+   "+Cv": 6,
+   "L0+L1+R*": 3
+  },
+  "mode": "sigma"
+ },
+ {
+  "n": 7,
+  "bijection": false,
+  "distinct_valid": 75858,
+  "total": 76505,
+  "fails": {
+   "('R*notGT', (0, 1, 0), ('L1',))": 89,
+   "('R*notGT', (1, 1, 0), ('L1',))": 64,
+   "('R*notGT', (1, 0, 0), ('L0', 'L1'))": 6
+  },
+  "not_gogam": 384,
+  "collisions": {
+   "('L0+L1+R*', 'L1+R*')": 62,
+   "('S', 'S')": 33,
+   "('L1', 'L1')": 9
+  },
+  "tags": {
+   "S": 75858,
+   "L0": 7673,
+   "L1": 10180,
+   "L0+L1": 373,
+   "L1+R*": 687,
+   "+Cv": 330,
+   "L0+L1+R*": 104,
+   "+Cw": 57
+  },
+  "mode": "sigma"
+ },
+ {
+  "n": 4,
+  "bijection": true,
+  "distinct_valid": 42,
+  "total": 42,
+  "fails": {},
+  "not_gogam": 0,
+  "collisions": {},
+  "tags": {
+   "S": 42,
+   "L0": 1
+  },
+  "mode": "R4"
+ },
+ {
+  "n": 5,
+  "bijection": true,
+  "distinct_valid": 387,
+  "total": 387,
+  "fails": {},
+  "not_gogam": 0,
+  "collisions": {},
+  "tags": {
+   "S": 387,
+   "L0": 22,
+   "L1": 14,
+   "L1+R*": 2
+  },
+  "mode": "R4"
+ },
+ {
+  "n": 6,
+  "bijection": false,
+  "distinct_valid": 4848,
+  "total": 4862,
+  "fails": {
+   "('R*notGT', (0, 1, 0), ('L1',))": 4,
+   "('R*notGT', (1, 1, 0), ('L1',))": 2
+  },
+  "not_gogam": 3,
+  "collisions": {
+   "('L0+L1+R*', 'L1+R*')": 3,
+   "('L1+R*', 'S')": 2
+  },
+  "tags": {
+   "S": 4848,
+   "L0": 406,
+   "L1": 417,
+   "L0+L1": 8,
+   "L1+R*": 44,
+   "+Cv": 6,
+   "L0+L1+R*": 3
+  },
+  "mode": "R4"
+ },
+ {
+  "n": 7,
+  "bijection": false,
+  "distinct_valid": 75947,
+  "total": 76505,
+  "fails": {
+   "('R*notGT', (0, 1, 0), ('L1',))": 193,
+   "('R*notGT', (1, 1, 0), ('L1',))": 67,
+   "('R*notGT', (1, 0, 0), ('L0', 'L1'))": 12
+  },
+  "not_gogam": 88,
+  "collisions": {
+   "('L0+L1+R*', 'L1+R*')": 82,
+   "('S', 'S')": 66,
+   "('L1+R*', 'S')": 25,
+   "('L0+L1+R*', 'S')": 10,
+   "('L1', 'L1')": 9,
+   "('S', 'L1+R*')": 4,
+   "('S', 'L0+L1+R*')": 2
+  },
+  "tags": {
+   "S": 75947,
+   "L0": 7830,
+   "L1": 10184,
+   "L0+L1": 373,
+   "L1+R*": 824,
+   "+Cv": 330,
+   "L0+L1+R*": 124,
+   "+Cw": 57
+  },
+  "mode": "R4"
+ }
+]

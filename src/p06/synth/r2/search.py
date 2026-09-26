@@ -17,7 +17,7 @@ sys.path.insert(0, HERE)
 import dsl  # noqa: E402
 
 SCR = os.environ.get("R2_SCRATCH", "/tmp")
-ENGINE = os.path.join(SCR, "r2eng")
+ENGINE = os.environ.get("R2_ENGINE", os.path.join(SCR, "r2eng"))
 OUT = os.path.join(ROOT, "results/P06/synth/r2")
 
 
@@ -114,6 +114,14 @@ def with_shifts(ops):
 
 
 RUNS = {
+    "F_d3c9b": (0, lambda: dsl.alphabet(kinds=(1,)), 3, 9),
+    "B_d3c9b": (1, lambda: dsl.alphabet(kinds=(2,)), 3, 9),
+    "FB_d3c8b": (0, lambda: mixed_alphabet(0), 3, 8),
+    "BF_d3c8b": (1, lambda: mixed_alphabet(1), 3, 8),
+    "Fkms_d4c6b": (0, lambda: with_shifts(km_alphabet(0, maxdev=1)), 4, 6),
+    "Bkms_d4c6b": (1, lambda: with_shifts(km_alphabet(1, maxdev=1)), 4, 6),
+    "words_F_d6b": (0, lambda: word_alphabet(0), 6, 6),
+    "words_B_d6b": (1, lambda: word_alphabet(1), 6, 6),
     "F_d3c10": (0, lambda: dsl.alphabet(kinds=(1,)), 3, 10),
     "B_d3c10": (1, lambda: dsl.alphabet(kinds=(2,)), 3, 10),
     "words_F_d7": (0, lambda: word_alphabet(0), 7, 7),
@@ -155,8 +163,11 @@ def run(name, topk=100, nmax=6):
     summary = [r for r in rows if "summary" in r][0]["summary"]
     survivors = [r for r in rows if "survivor" in r]
     near = [r for r in rows if "near" in r]
-    for r in near:
+    near5 = [r for r in rows if "near5" in r]
+    for r in near + near5:
         r["desc"] = " ; ".join(dsl.describe(ops[i]) for i in r["prog"])
+    for r in near5[:10]:
+        r["ops"] = [ops[i] for i in r["prog"]]
     for r in survivors:
         r["desc"] = " ; ".join(dsl.describe(ops[i]) for i in r["survivor"])
         r["ops"] = [ops[i] for i in r["survivor"]]
@@ -164,7 +175,7 @@ def run(name, topk=100, nmax=6):
         r["ops"] = [ops[i] for i in r["prog"]]
     rec = {"run": name, "direction": "Magog->Gog" if direction == 0 else "Gog->Magog",
            "alphabet_size": len(ops), "maxdepth": depth, "maxcost": cost, "nmax_tested": nmax,
-           "summary": summary, "survivors": survivors, "near_misses": near,
+           "summary": summary, "survivors": survivors, "near_misses": near, "near_misses_by_n5": near5,
            "wall_seconds": round(time.time() - t0, 1), "cpu_seconds": round(cpu, 1),
            "engine": "src/p06/synth/r2/r2eng.c", "command": f"search.py {name}"}
     os.makedirs(OUT, exist_ok=True)
@@ -173,8 +184,10 @@ def run(name, topk=100, nmax=6):
     print(f"{name}: alphabet {len(ops)}, tested {summary['programs_tested']}, pruned {summary['prefix_pruned']}, "
           f"pass_n4 {summary['pass_n4']}, pass_n5 {summary['pass_n5']}, survivors {summary['survivors']}, "
           f"cpu {cpu:.0f}s", flush=True)
-    for r in near[:8]:
-        print(f"   fail4={r['fail4']} n5 distinct-valid={r['distinct5']}/{r['total5']} cost={r['cost']}  {r['desc']}")
+    for r in near[:4]:
+        print(f"   [by n4] fail4={r['fail4']} n5 distinct-valid={r['distinct5']}/{r['total5']} cost={r['cost']}  {r['desc']}")
+    for r in near5[:4]:
+        print(f"   [by n5] fail4={r['fail4']} n5 distinct-valid={r['distinct5']}/{r['total5']} cost={r['cost']}  {r['desc']}")
     return rec
 
 
