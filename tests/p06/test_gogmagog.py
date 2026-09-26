@@ -14,7 +14,8 @@ What is tested
   1. Known objects quoted from the primary sources (Zeilberger 1996, Bettinelli 2016,
      Biane-Cheballah 2013) are accepted; hand-made violations of each condition are rejected.
   2. Published numbers: Zeilberger's 387 = #(5,3); A005130 (formula and OEIS data) for k = n;
-     Catalan for k = 1; OEIS A006947 for k = 2, n = 2..21; #(n, n-1) = #(n, n).
+     Catalan for k = 1; OEIS A006947 for k = 2, n = 2..21; #(n, n-1) = #(n, n); Zeilberger's
+     constant-term formulas (GogTotal) / (MagogTotal) against the DPs for k <= 4, n <= 10.
   3. Enumerators vs DP counters vs definition-level validators (every enumerated object is
      valid, strictly increasing lexicographic order, count equals both DPs).
   4. Brute force: all arrays of the right shape with entries in 1..n, filtered by the
@@ -214,6 +215,24 @@ class TestPublishedCounts(unittest.TestCase):
             self.assertEqual(gm.count_gog_dp(n, n - 1), gm.count_gog_dp(n, n))
             self.assertEqual(gm.count_magog_dp(n, n - 1), gm.count_magog_dp(n, n))
 
+    def test_constant_term_formulas(self):
+        # Zeilberger's (GogTotal) / (MagogTotal) constant-term formulas: a formula-based count
+        # sharing no code with the DPs or the enumerators.
+        kmax = 3 if QUICK else 4
+        nmax = 8 if QUICK else 10
+        for n in range(1, nmax + 1):
+            for k in range(1, min(n, kmax) + 1):
+                dp = gm.count_gog_dp(n, k)
+                self.assertEqual(gm.count_gog_ct(n, k), dp, ("gog", n, k))
+                self.assertEqual(gm.count_magog_ct(n, k), dp, ("magog", n, k))
+        if not QUICK:
+            for n in (5, 6, 7):
+                self.assertEqual(gm.count_magog_ct(n, 5), gm.count_magog_dp(n, 5))
+        # Phi_1 = 1 - 2x
+        phi1 = gm.gog_phi_polynomial(1)
+        self.assertEqual(list(phi1[:2]), [1, -2])
+        self.assertTrue(all(c == 0 for c in phi1[2:]))
+
     def test_zeilberger_lemma1_dp(self):
         nmax = 10 if QUICK else 13
         for n in range(1, nmax + 1):
@@ -359,23 +378,36 @@ class TestProjections(unittest.TestCase):
 
     def test_magog_to_biane_cheballah_gt(self):
         # Biane-Cheballah: Magog triangle = Gelfand-Tsetlin triangle X_{i,j}, n >= i >= j >= 1,
-        # X_{i+1,j} <= X_{i,j} <= X_{i+1,j+1}, X_{j,j} <= j, positive.  Count those by brute
-        # force and compare with the images of Zeilberger-Magog triangles.
-        for n in range(1, (4 if QUICK else 5) + 1):
+        # X_{i+1,j} <= X_{i,j} <= X_{i+1,j+1}, X_{j,j} <= j, positive.  Enumerate those
+        # directly (top row X_{n,.} weakly increasing in 1..n, then interlacing rows downwards)
+        # and compare with the images of the Zeilberger-Magog triangles.
+        for n in range(1, (4 if QUICK else 6) + 1):
             imgs = set()
             for t in gm.iter_magog_triangles(n):
                 X = gm.magog_to_gt(t, n, n)
                 self.assertEqual(len(X), n * (n + 1) // 2)
                 imgs.add(tuple(sorted(X.items())))
-            keys = [(i, j) for i in range(1, n + 1) for j in range(1, i + 1)]
             brute = set()
-            for vals in itertools.product(range(1, n + 1), repeat=len(keys)):
-                X = dict(zip(keys, vals))
-                if any(X[(j, j)] > j for j in range(1, n + 1)):
+            for top in itertools.combinations_with_replacement(range(1, n + 1), n):
+                if top[n - 1] > n:
                     continue
-                if all(X[(i + 1, j)] <= X[(i, j)] <= X[(i + 1, j + 1)]
-                       for i in range(1, n) for j in range(1, i + 1)):
-                    brute.add(tuple(sorted(X.items())))
+                rows = {n: top}
+
+                def down(i):  # fill row i (length i) below row i+1
+                    if i == 0:
+                        X = {(r, j + 1): rows[r][j] for r in rows for j in range(r)}
+                        brute.add(tuple(sorted(X.items())))
+                        return
+                    above = rows[i + 1]
+                    for row in itertools.product(*[range(above[j], above[j + 1] + 1) for j in range(i)]):
+                        if row[i - 1] > i:  # X_{i,i} <= i
+                            continue
+                        rows[i] = row
+                        down(i - 1)
+                    rows.pop(i, None)
+
+                down(n - 1)
+            self.assertEqual(len(brute), gm.a005130(n))
             self.assertEqual(imgs, brute, n)
 
 

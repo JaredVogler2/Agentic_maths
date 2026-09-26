@@ -509,6 +509,182 @@ def count_magog_dp(n: int, k: int) -> int:
     return sum(states.values())
 
 
+# --------------------------------------------------------------------------------------
+# Constant-term formulas (Zeilberger 1996, Sublemmas 1.1 and 1.2) -- a third, formula-based
+# count, sharing nothing with the DPs or the enumerators.
+#
+# The arXiv text extraction of the formulas is garbled; they were reconstructed as below,
+# with xbar_i := 1 - x_i (the reflection of the hyperoctahedral group W(B_k) that Delta_k
+# and Phi_k are (anti)symmetric under), and "CT" of a quotient by monomials read as a
+# coefficient extraction in formal power series:
+#
+#   (MagogTotal)  b_k(n) = [prod_i x_i^{n+k-i-1}]  Delta_k(x) prod_i (1-x_i)^{-(n+k+1)}
+#                                                   prod_{i<j} (1 - x_i x_j)^{-1},
+#       Delta_k(x) = prod_i (1 - 2x_i) prod_{i<j} (x_j - x_i)(x_j + x_i - 1);
+#   (GogTotal)    m_k(n) = [prod_i x_i^n]  Phi_k(x) prod_i (1-x_i)^{-(n+i+1)}
+#                                          prod_{i<j} (1 - x_i x_j)^{-1} (1 - xbar_i x_j)^{-1},
+#       Phi_k(x) = (-1)^k sum_{g in W(B_k)} sgn(g) g[ prod_i xbar_i^{k-i} x_i^k
+#                                          prod_{i<j} (1 - x_i xbar_j)(1 - xbar_i xbar_j) ].
+#
+# The reconstruction is confirmed by exact agreement with count_*_dp (tests; count tables).
+# --------------------------------------------------------------------------------------
+
+def _ax(k: int, axis: int, s: slice) -> tuple:
+    idx = [slice(None)] * k
+    idx[axis] = s
+    return tuple(idx)
+
+
+def _shift(F, axis: int, t: int = 1):
+    """Multiply a truncated multivariate series (numpy object array) by x_axis^t."""
+    import numpy as np
+    G = np.zeros(F.shape, dtype=object)
+    L = F.shape[axis]
+    if t < L:
+        G[_ax(F.ndim, axis, slice(t, None))] = F[_ax(F.ndim, axis, slice(0, L - t))]
+    return G
+
+
+def _times_inv_one_minus_power(F, axis: int, m: int):
+    """Multiply by (1 - x_axis)^(-m) (truncated)."""
+    import numpy as np
+    G = np.zeros(F.shape, dtype=object)
+    L = F.shape[axis]
+    for t in range(L):
+        c = math.comb(m - 1 + t, t)
+        G[_ax(F.ndim, axis, slice(t, None))] += c * F[_ax(F.ndim, axis, slice(0, L - t))]
+    return G
+
+
+def _times_inv_one_minus_xixj(F, i: int, j: int):
+    """Multiply by (1 - x_i x_j)^(-1) (truncated)."""
+    G = F.copy()
+    H = F
+    for _ in range(1, min(F.shape[i], F.shape[j])):
+        H = _shift(_shift(H, i, 1), j, 1)
+        G = G + H
+    return G
+
+
+def _times_inv_one_minus_xbari_xj(F, i: int, j: int):
+    """Multiply by (1 - (1 - x_i) x_j)^(-1): solve G = F + x_j (G - x_i G) slice by slice."""
+    import numpy as np
+    k = F.ndim
+    G = np.zeros(F.shape, dtype=object)
+    ii = i - (1 if i > j else 0)  # axis of x_i inside a slice with axis j removed
+    for t in range(F.shape[j]):
+        cur = F[_ax(k, j, t)].copy()
+        if t > 0:
+            prev = G[_ax(k, j, t - 1)]
+            cur = cur + prev - _shift(prev, ii, 1)
+        G[_ax(k, j, t)] = cur
+    return G
+
+
+def count_magog_ct(n: int, k: int) -> int:
+    """#(n, k) Magog trapezoids from Zeilberger's (MagogTotal) constant-term formula."""
+    import numpy as np
+    _check_nk(n, k)
+    d = [n + k - i - 1 for i in range(1, k + 1)]
+    F = np.zeros(tuple(x + 1 for x in d), dtype=object)
+    F[(0,) * k] = 1
+    for ax in range(k):
+        F = _times_inv_one_minus_power(F, ax, n + k + 1)
+    for i in range(k):
+        for j in range(i + 1, k):
+            F = _times_inv_one_minus_xixj(F, i, j)
+    for i in range(k):
+        F = F - 2 * _shift(F, i, 1)
+    for i in range(k):
+        for j in range(i + 1, k):
+            # (x_j - x_i)(x_j + x_i - 1) = x_j^2 - x_i^2 - x_j + x_i
+            F = _shift(F, j, 2) - _shift(F, i, 2) - _shift(F, j, 1) + _shift(F, i, 1)
+    return int(F[tuple(d)])
+
+
+def _reflect(F, axis: int):
+    """p(x) -> p(1 - x) in the variable of `axis` (dense polynomial, object array)."""
+    import numpy as np
+    k = F.ndim
+    L = F.shape[axis]
+    G = np.zeros(F.shape, dtype=object)
+    for a in range(L):
+        Fa = F[_ax(k, axis, a)]
+        for m in range(a + 1):
+            G[_ax(k, axis, m)] = G[_ax(k, axis, m)] + (math.comb(a, m) * (-1) ** m) * Fa
+    return G
+
+
+def _perm_sign(p: Sequence[int]) -> int:
+    p = list(p)
+    sgn = 1
+    for i in range(len(p)):
+        while p[i] != i:
+            j = p[i]
+            p[i], p[j] = p[j], p[i]
+            sgn = -sgn
+    return sgn
+
+
+_PHI_CACHE: Dict[int, object] = {}
+
+
+def gog_phi_polynomial(k: int):
+    """Zeilberger's Phi_k (eq. (Gog1)) as a dense numpy object array of coefficients,
+    shape (4k-2,)*k, entry [a_1..a_k] = coefficient of x_1^a_1 ... x_k^a_k."""
+    import itertools
+    import numpy as np
+    if k in _PHI_CACHE:
+        return _PHI_CACHE[k]
+    D = 4 * k - 3
+    B = np.zeros((D + 1,) * k, dtype=object)
+    B[(0,) * k] = 1
+    for i in range(k):  # xbar_i^{k-i} x_i^k   (i is 0-based here: exponent k-(i+1))
+        B = _shift(B, i, k)
+        for _ in range(k - (i + 1)):
+            B = B - _shift(B, i, 1)
+    for i in range(k):
+        for j in range(i + 1, k):
+            # (1 - x_i xbar_j) = 1 - x_i + x_i x_j
+            B = B - _shift(B, i, 1) + _shift(_shift(B, i, 1), j, 1)
+            # (1 - xbar_i xbar_j) = x_i + x_j - x_i x_j
+            B = _shift(B, i, 1) + _shift(B, j, 1) - _shift(_shift(B, i, 1), j, 1)
+    total = np.zeros(B.shape, dtype=object)
+    for p in itertools.permutations(range(k)):
+        inv = [0] * k
+        for a, b in enumerate(p):
+            inv[b] = a
+        for eps in itertools.product((0, 1), repeat=k):
+            G = B
+            for a in range(k):
+                if eps[a]:
+                    G = _reflect(G, a)
+            # z_a = x_{p(a)}: the exponent of x_a moves to x_{p(a)}
+            G = np.transpose(G, axes=inv)
+            total = total + (_perm_sign(p) * (-1) ** sum(eps)) * G
+    total = ((-1) ** k) * total
+    _PHI_CACHE[k] = total
+    return total
+
+
+def count_gog_ct(n: int, k: int) -> int:
+    """#(n, k) Gog trapezoids from Zeilberger's (GogTotal) constant-term formula.
+    Cost grows like (2k)^k k! 2^k; practical for k <= 4."""
+    import numpy as np
+    _check_nk(n, k)
+    P = gog_phi_polynomial(k)
+    F = np.zeros((n + 1,) * k, dtype=object)
+    m = min(n + 1, P.shape[0])
+    F[tuple(slice(0, m) for _ in range(k))] = P[tuple(slice(0, m) for _ in range(k))]
+    for ax in range(k):
+        F = _times_inv_one_minus_power(F, ax, n + (ax + 1) + 1)
+    for i in range(k):
+        for j in range(i + 1, k):
+            F = _times_inv_one_minus_xixj(F, i, j)
+            F = _times_inv_one_minus_xbari_xj(F, i, j)
+    return int(F[(n,) * k])
+
+
 def count_dp(family: str, n: int, k: int) -> int:
     if family == "gog":
         return count_gog_dp(n, k)
@@ -906,11 +1082,9 @@ def _env_info() -> dict:
     return info
 
 
-def build_count_table(nmax: int, enum_limit: int, dp_nmax: Optional[int] = None,
-                      log=print) -> dict:
-    dp_nmax = nmax if dp_nmax is None else dp_nmax
+def build_count_table(nmax: int, enum_limit: int, ct_kmax: int = 4, log=print) -> dict:
     rows = []
-    for n in range(1, dp_nmax + 1):
+    for n in range(1, nmax + 1):
         for k in range(1, n + 1):
             t = time.time()
             cg = count_gog_dp(n, k)
@@ -920,7 +1094,15 @@ def build_count_table(nmax: int, enum_limit: int, dp_nmax: Optional[int] = None,
             tm = time.time() - t
             entry = {"n": n, "k": k, "gog_dp": cg, "magog_dp": cm, "equal": cg == cm,
                      "gog_dp_seconds": round(tg, 3), "magog_dp_seconds": round(tm, 3)}
-            if n <= nmax and cg <= enum_limit and cm <= enum_limit:
+            if k <= ct_kmax:
+                t = time.time()
+                entry["gog_ct"] = count_gog_ct(n, k)
+                entry["gog_ct_seconds"] = round(time.time() - t, 3)
+                t = time.time()
+                entry["magog_ct"] = count_magog_ct(n, k)
+                entry["magog_ct_seconds"] = round(time.time() - t, 3)
+                entry["ct_matches_dp"] = (entry["gog_ct"] == cg and entry["magog_ct"] == cm)
+            if cg <= enum_limit and cm <= enum_limit:
                 t = time.time()
                 eg = count_by_enumeration("gog", n, k)
                 entry["gog_enum"] = eg
@@ -973,8 +1155,9 @@ def _write_tables(outdir: str, table: dict, meta: dict) -> None:
     lines.append("")
     lines.append("## Common count |Gog(n,k)| = |Magog(n,k)|")
     lines.append("")
-    lines.append("Rows n, columns k. `*` = both families also fully enumerated (count <= enumeration limit"
-                 f" {meta['enum_limit']:,}).")
+    lines.append("Rows n, columns k. Every cell: Gog DP == Magog DP. `*` = both families also fully enumerated "
+                 f"(count <= enumeration limit {meta['enum_limit']:,}); k <= {meta.get('ct_kmax')} also "
+                 "matches both constant-term formulas.")
     lines.append("")
     lines.append("| n \\ k | " + " | ".join(str(k) for k in range(1, nmax + 1)) + " |")
     lines.append("|---|" + "---|" * nmax)
@@ -997,6 +1180,11 @@ def _write_tables(outdir: str, table: dict, meta: dict) -> None:
     enum_rows = [r for r in rows if "gog_enum" in r]
     lines.append(f"* Gog DP == Magog DP for all {len(rows)} pairs (n, k), n <= {nmax}: **{alleq}** "
                  "(Zeilberger's Lemma 1).")
+    ct_rows = [r for r in rows if "gog_ct" in r]
+    if ct_rows:
+        lines.append(f"* Zeilberger's constant-term formulas (GogTotal) and (MagogTotal) (as reconstructed in "
+                     f"`count_gog_ct` / `count_magog_ct`) == DP for all {len(ct_rows)} pairs with "
+                     f"k <= {max(r['k'] for r in ct_rows)}: **{all(r['ct_matches_dp'] for r in ct_rows)}**.")
     lines.append(f"* Enumeration == DP for all {len(enum_rows)} enumerated pairs: "
                  f"**{all(r['enum_matches_dp'] for r in enum_rows)}** "
                  f"({sum(r['gog_enum'] + r['magog_enum'] for r in enum_rows):,} objects enumerated).")
@@ -1015,10 +1203,11 @@ def _write_tables(outdir: str, table: dict, meta: dict) -> None:
     lines.append("")
     lines.append("## Timing (seconds)")
     lines.append("")
-    lines.append("| n | k | count | Gog DP | Magog DP | Gog enum | Magog enum |")
-    lines.append("|---|---|---|---|---|---|---|")
+    lines.append("| n | k | count | Gog DP | Magog DP | Gog CT | Magog CT | Gog enum | Magog enum |")
+    lines.append("|---|---|---|---|---|---|---|---|---|")
     for r in rows:
         lines.append(f"| {r['n']} | {r['k']} | {r['gog_dp']} | {r['gog_dp_seconds']} | {r['magog_dp_seconds']} | "
+                     f"{r.get('gog_ct_seconds', '')} | {r.get('magog_ct_seconds', '')} | "
                      f"{r.get('gog_enum_seconds', '')} | {r.get('magog_enum_seconds', '')} |")
     lines.append("")
     with open(os.path.join(outdir, "counts.md"), "w") as f:
@@ -1027,7 +1216,8 @@ def _write_tables(outdir: str, table: dict, meta: dict) -> None:
 
 def _cmd_counts(args) -> int:
     t0 = time.time()
-    table = build_count_table(args.nmax, args.enum_limit, log=lambda s: print(s, flush=True))
+    table = build_count_table(args.nmax, args.enum_limit, ct_kmax=args.ct_kmax,
+                              log=lambda s: print(s, flush=True))
     meta = {
         "description": "Counts of (n,k) Gog and Magog trapezoids (Zeilberger conventions).",
         "label": "VERIFIED_FINITE_RESULT",
@@ -1036,11 +1226,21 @@ def _cmd_counts(args) -> int:
         "wall_seconds": None,
         "enum_limit": args.enum_limit,
         "nmax": args.nmax,
+        "ct_kmax": args.ct_kmax,
+        "methods": {
+            "gog_dp / magog_dp": "cell-by-cell frontier transfer (count_gog_dp row sweep, count_magog_dp column sweep)",
+            "gog_ct / magog_ct": "Zeilberger 1996 constant-term formulas (GogTotal)/(MagogTotal), reconstructed with xbar = 1-x",
+            "gog_enum / magog_enum": "full streaming enumeration (iter_*_trapezoids), counted",
+            "a005130 / catalan / oeis_a006947": "closed forms and OEIS data (k = n, k = 1, k = 2)",
+        },
         "env": _env_info(),
     }
     meta["wall_seconds"] = round(time.time() - t0, 1)
     _write_tables(args.out, table, meta)
-    ok = all(r["equal"] and r.get("enum_matches_dp", True) for r in table["rows"])
+    ok = all(r["equal"] and r.get("enum_matches_dp", True) and r.get("ct_matches_dp", True)
+             and r.get("matches_a005130", True) and r.get("matches_catalan", True)
+             and r.get("matches_a006947", True) and r.get("matches_a005130_oeis_data", True)
+             for r in table["rows"])
     print(f"wrote {args.out}/counts.json and counts.md; all checks ok: {ok}")
     return 0 if ok else 1
 
@@ -1064,6 +1264,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     p = sub.add_parser("counts", help="build the count tables")
     p.add_argument("--nmax", type=int, default=12)
     p.add_argument("--enum-limit", type=int, default=5_000_000)
+    p.add_argument("--ct-kmax", type=int, default=4, help="constant-term formula columns for k <= this")
     p.add_argument("--out", default="results/P06/counts")
     p.set_defaults(func=_cmd_counts)
     p = sub.add_parser("check-cert", help="check a bijection certificate (JSONL)")

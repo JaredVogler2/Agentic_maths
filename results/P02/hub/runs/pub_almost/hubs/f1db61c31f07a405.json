@@ -1,0 +1,697 @@
+{
+ "type": "hub_result",
+ "version": "1.0",
+ "hub": [
+  "-2968/2805",
+  "-697/1320",
+  "385/408"
+ ],
+ "hub_key": "-2968/2805,-697/1320,385/408",
+ "hub_id": "f1db61c31f07a405",
+ "params": {
+  "height": null,
+  "points": 50000,
+  "height_cap": 3000.0,
+  "strict": false,
+  "threads": 1,
+  "nprimes": 48,
+  "sample_pairs": 20000,
+  "saturation_bound": 1000,
+  "rand_seed": 1,
+  "max_effort": 3,
+  "isogeny_search": true,
+  "extra_x": [],
+  "max_points": null,
+  "sieve": "c",
+  "max_list": 200,
+  "max_other": 2000,
+  "high_degree": 4,
+  "max_objects": 2000
+ },
+ "curve": {
+  "triple": [
+   "-2968/2805",
+   "-697/1320",
+   "385/408"
+  ],
+  "model": "Y^2 = (X + D^2 bc)(X + D^2 ac)(X + D^2 ab), X = D^2 abc x",
+  "ainvs": [
+   "0",
+   "-237848063793278400",
+   "0",
+   "-21779877542443114234468737024000000",
+   "4531637058282434233727947004361050255523840000000000"
+  ],
+  "D": 503553600,
+  "k": "133684745823552000",
+  "P": [
+   "0",
+   "67317435024534574387200000"
+  ],
+  "rank_lower": 4,
+  "rank_upper": 4,
+  "rank_certified": true,
+  "rank_effort": 0,
+  "independent_points_found": 4,
+  "points_added_to_ellrank": [],
+  "ellrank_s": 0,
+  "rand_seed": 1,
+  "effort": 0,
+  "max_effort": 3,
+  "extra_x": [],
+  "isogeny_search": true,
+  "isogeny_info": null,
+  "generators": [
+   [
+    "458347699966464000",
+    "-202168296843735919656960000"
+   ],
+   [
+    "712674777386880000",
+    "-479767329329512762137600000"
+   ],
+   [
+    "271495153290240000",
+    "33145436920311358156800000"
+   ],
+   [
+    "-76942385815680000",
+    "-65907755107832905344000000"
+   ]
+  ],
+  "generator_heights": [
+   2.059901858057054,
+   2.972676937945201,
+   2.9821773655486243,
+   4.2413601357289705
+  ],
+  "height_matrix": [
+   [
+    2.059901858057054,
+    -0.9494901800308598,
+    0.40352652755266183,
+    0.38205215793166747
+   ],
+   [
+    -0.9494901800308598,
+    2.972676937945201,
+    -1.3394464496383611,
+    0.581892536712246
+   ],
+   [
+    0.40352652755266183,
+    -1.3394464496383611,
+    2.9821773655486243,
+    -0.4071133778609992
+   ],
+   [
+    0.38205215793166747,
+    0.581892536712246,
+    -0.4071133778609992,
+    4.2413601357289705
+   ]
+  ],
+  "lambda_min": 1.2221870423584646,
+  "Hinv_diag": [
+   0.5957770996343936,
+   0.5004292203671296,
+   0.4213112861943337,
+   0.2540680549054641
+  ],
+  "regulator": 48.88159680723738,
+  "torsion_structure": [
+   2,
+   2
+  ],
+  "torsion_points": [
+   null,
+   [
+    "126342894890520000",
+    "0"
+   ],
+   [
+    "-141671107262361600",
+    "0"
+   ],
+   [
+    "253176276165120000",
+    "0"
+   ]
+  ],
+  "saturation_bound": 1000,
+  "saturation_meaning": "index [E(Q):<G,E_tors>] has no prime factor < saturation_bound",
+  "phi_rank": 6,
+  "phi_rank_expected": 6,
+  "phi_rank_meaning": "dim_F2 phi(<G,E_tors>) = r + 2: <G,E_tors> is 2-saturated (independent of ellsaturation); with a certified rank the index [E(Q):<G,E_tors>] is odd",
+  "P_coords": [
+   0,
+   -1,
+   -1,
+   0
+  ],
+  "P_torsion_index": 2,
+  "coset_torsion_indices": [
+   2
+  ],
+  "pari_version": "[2, 15, 4]"
+ },
+ "rank": 4,
+ "rank_bounds": [
+  4,
+  4
+ ],
+ "rank_certified": true,
+ "regulator": 48.88159680723738,
+ "torsion_structure": [
+  2,
+  2
+ ],
+ "torsion_translates": 1,
+ "saturation_bound": 1000,
+ "phi_rank": 6,
+ "enumeration": {
+  "B": 1564.6721061141154,
+  "visited": 54009,
+  "origin": 0,
+  "x_zero": 1,
+  "x_in_T": [],
+  "duplicates": 0,
+  "zero_square_points": 0,
+  "triple_checks": 844,
+  "complete": true,
+  "max_points": 151000,
+  "seconds": 8.292480230331421,
+  "kept": 50000,
+  "attempts": [
+   {
+    "B": 1564.6721061141154,
+    "visited": 54009,
+    "kept": 54008,
+    "complete": true,
+    "seconds": 8.292480230331421
+   }
+  ],
+  "mode": "points",
+  "N_target": 50000,
+  "target_count": 54000.0,
+  "height_capped": false,
+  "B_enumerated": 1564.6721061141154,
+  "truncated_from": 54008,
+  "radius_region": 1505.7120414342164,
+  "seconds_total": 8.387056112289429
+ },
+ "n_points": 50000,
+ "max_point_height": 1505.6492481699993,
+ "estimated_count_at_radius": 50007.01438555688,
+ "complete": true,
+ "certified": true,
+ "a2_violation": null,
+ "coverage_radius": 1505.7120414342164,
+ "region_radius": 1505.7120414342164,
+ "coverage_statement": "Every x != 0, x not in T, with T u {x} Diophantine (0 accepted as a square), whose point on E_{-2968/2805,-697/1320,385/408} has canonical height hhat <= 1505.712041, is among the 50000 hub points. Hence every sextuple T u {u,v,w}, almost-septuple (T u {u,v}; x, y) and septuple T u {u1,..,u4} whose non-hub elements all have hhat <= 1505.712041 on E_{-2968/2805,-697/1320,385/408} is listed (as a K3, a K4 minus an edge, a K4), under assumptions (A1)-(A4).",
+ "assumptions": [
+  "(A1) rank certified: 4 independent points, rank upper bound 4",
+  "(A2) generators + torsion generate E(Q): proven at primes < 1000 by ellsaturation (and at p = 2 by the phi-rank 6 = r + 2); primes >= 1000 dividing the index are not excluded; consistency witness: R = (1/abc, rst/abc), a rational point, lies in <G, E_tors> (exact)",
+  "(A3) PARI canonical heights accurate at 256 bits; radii shrunk by 1e-9",
+  "(A4) pair sieve: a necessary condition (a perfect square is 0 or a QR modulo every prime; l | q_u q_v passes), so it drops no compatible pair; the implementation is checked at run time on every R-pair and on a random sample of pairs (this record's 'checks'), and every kept pair is decided exactly (gmpy2.is_square)"
+ ],
+ "sieve": {
+  "N": 50000,
+  "K": 48,
+  "threads": 1,
+  "block_words": 256,
+  "bitsets": 756,
+  "bitset_bytes": 4729536,
+  "pairs_total": 1249975000,
+  "survivors": 46867,
+  "word_ands": 145059346,
+  "seconds_build": 0.039214,
+  "seconds_scan": 0.386625,
+  "pairs_per_second": 3233042353.7,
+  "wall_seconds": 0.4381103515625,
+  "primes": [
+   251,
+   103,
+   157,
+   41,
+   163,
+   197,
+   239,
+   233,
+   211,
+   227,
+   193,
+   181,
+   229,
+   199,
+   241,
+   67,
+   191,
+   223,
+   179,
+   61,
+   173,
+   79,
+   137,
+   139,
+   151,
+   149,
+   167,
+   53,
+   73,
+   59,
+   89,
+   113,
+   31,
+   97,
+   131,
+   43,
+   71,
+   101,
+   109,
+   47,
+   107,
+   83,
+   37,
+   7,
+   127,
+   23,
+   29,
+   19
+  ],
+  "pass_rates": {
+   "251": 0.5107,
+   "103": 0.51945,
+   "157": 0.5264,
+   "41": 0.5301,
+   "163": 0.5306,
+   "197": 0.558,
+   "239": 0.56195,
+   "233": 0.56205,
+   "211": 0.5621,
+   "227": 0.56215,
+   "193": 0.5651,
+   "181": 0.5659,
+   "229": 0.57135,
+   "199": 0.5746,
+   "241": 0.5766,
+   "67": 0.57805,
+   "191": 0.59015,
+   "223": 0.59175,
+   "179": 0.59275,
+   "61": 0.596,
+   "173": 0.59905,
+   "79": 0.6098,
+   "137": 0.61835,
+   "139": 0.62685,
+   "151": 0.64565,
+   "149": 0.6482,
+   "167": 0.6524,
+   "53": 0.65465,
+   "73": 0.65755,
+   "59": 0.6606,
+   "89": 0.6664,
+   "113": 0.6696,
+   "31": 0.67095,
+   "97": 0.6736,
+   "131": 0.67475,
+   "43": 0.6821,
+   "71": 0.68535,
+   "101": 0.703,
+   "109": 0.7193,
+   "47": 0.73975,
+   "107": 0.7417,
+   "83": 0.75495,
+   "37": 0.77005,
+   "7": 0.84355,
+   "127": 0.8523,
+   "23": 0.86555,
+   "29": 0.9365,
+   "19": 0.9718
+  },
+  "confirmed": 46867,
+  "false_positives": 0,
+  "pairs_per_second_scan": 3233042353.7019076
+ },
+ "edges": {
+  "n": 46867,
+  "zero_square": 0,
+  "R_edges": 46864,
+  "other": 3,
+  "other_list": [
+   {
+    "i": 240,
+    "j": 267,
+    "zero_square": false,
+    "u": {
+     "i": 240,
+     "x": "136/165",
+     "v": [
+      0,
+      -1,
+      1,
+      0
+     ],
+     "t": 2,
+     "height": 8.633747202770547
+    },
+    "v": {
+     "i": 267,
+     "x": "90/187",
+     "v": [
+      2,
+      1,
+      1,
+      0
+     ],
+     "t": 2,
+     "height": 9.331714226532526
+    }
+   },
+   {
+    "i": 240,
+    "j": 8311,
+    "zero_square": false,
+    "u": {
+     "i": 240,
+     "x": "136/165",
+     "v": [
+      0,
+      -1,
+      1,
+      0
+     ],
+     "t": 2,
+     "height": 8.633747202770547
+    },
+    "v": {
+     "i": 8311,
+     "x": "-666655/669336",
+     "v": [
+      0,
+      -1,
+      -1,
+      2
+     ],
+     "t": 2,
+     "height": 19.542285311727998
+    }
+   },
+   {
+    "i": 267,
+    "j": 8311,
+    "zero_square": false,
+    "u": {
+     "i": 267,
+     "x": "90/187",
+     "v": [
+      2,
+      1,
+      1,
+      0
+     ],
+     "t": 2,
+     "height": 9.331714226532526
+    },
+    "v": {
+     "i": 8311,
+     "x": "-666655/669336",
+     "v": [
+      0,
+      -1,
+      -1,
+      2
+     ],
+     "t": 2,
+     "height": 19.542285311727998
+    }
+   }
+  ],
+  "other_list_truncated": false
+ },
+ "degree_histogram": {
+  "0": 15,
+  "1": 6241,
+  "2": 43741,
+  "3": 1,
+  "4": 2
+ },
+ "high_degree_vertices": [
+  {
+   "point": {
+    "i": 240,
+    "x": "136/165",
+    "v": [
+     0,
+     -1,
+     1,
+     0
+    ],
+    "t": 2,
+    "height": 8.633747202770547
+   },
+   "degree": 4,
+   "neighbours": [
+    "-3960/6137",
+    "-45238050/56496593",
+    "90/187",
+    "-666655/669336"
+   ]
+  },
+  {
+   "point": {
+    "i": 8311,
+    "x": "-666655/669336",
+    "v": [
+     0,
+     -1,
+     -1,
+     2
+    ],
+    "t": 2,
+    "height": 19.542285311727998
+   },
+   "degree": 4,
+   "neighbours": [
+    "136/165",
+    "90/187",
+    "577488600/635173363",
+    "12514252032504/13383113450135"
+   ]
+  }
+ ],
+ "counts": {
+  "K3": 1,
+  "K4_minus_edge": 0,
+  "K4": 0,
+  "quintuple_multi": 0
+ },
+ "objects": {
+  "sextuples": [
+   {
+    "elements": [
+     "-2968/2805",
+     "-697/1320",
+     "385/408",
+     "136/165",
+     "90/187",
+     "-666655/669336"
+    ],
+    "key": "-2968/2805,-666655/669336,-697/1320,90/187,136/165,385/408",
+    "vertices": [
+     {
+      "x": "136/165",
+      "height": 8.633747202770547,
+      "v": [
+       0,
+       -1,
+       1,
+       0
+      ],
+      "t": 2
+     },
+     {
+      "x": "90/187",
+      "height": 9.331714226532526,
+      "v": [
+       2,
+       1,
+       1,
+       0
+      ],
+      "t": 2
+     },
+     {
+      "x": "-666655/669336",
+      "height": 19.542285311727998,
+      "v": [
+       0,
+       -1,
+       -1,
+       2
+      ],
+      "t": 2
+     }
+    ],
+    "max_height": 19.542285311727998,
+    "R_edges": 0,
+    "order3_R_cycle": false,
+    "known_as": null,
+    "in_corpus": true,
+    "novel_vs_known": true,
+    "verification": {
+     "certificates": 1,
+     "A_ok": 1,
+     "B_ok": 1,
+     "A_verdicts": {
+      "ACCEPT": 1
+     },
+     "B_verdicts": {
+      "ACCEPT": 1
+     },
+     "zero_square": false,
+     "A_summary": {
+      "verifier": "A-python",
+      "verdict": "ACCEPT",
+      "exit": 0,
+      "m": 6,
+      "flags": [],
+      "reasons": [],
+      "nonsquare_list": [],
+      "zero_square_list": []
+     },
+     "B_summary": {
+      "verifier": "B-c-gmp",
+      "verdict": "ACCEPT",
+      "exit": 0,
+      "m": 6,
+      "flags": [],
+      "reasons": [],
+      "nonsquare_list": [],
+      "zero_square_list": []
+     },
+     "ok": true
+    }
+   }
+  ],
+  "almost_septuples": [],
+  "septuples": [],
+  "quintuples_multi": []
+ },
+ "checks": {
+  "R_pairs": {
+   "predicted": 46864,
+   "confirmed": 46864,
+   "missing": [],
+   "R_coords": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "R_torsion_index": 0,
+   "R_in_lattice": true,
+   "R_height": 8.239607432228215
+  },
+  "random_sample": {
+   "pairs": 20000,
+   "true": 1,
+   "dropped_by_sieve": 0,
+   "skipped": false
+  },
+  "R_order_3": false,
+  "objects_omitted": {
+   "sextuples": 0,
+   "almost_septuples": 0,
+   "quintuples_multi": 0
+  }
+ },
+ "novelty": {
+  "corpus_root": "/home/user/Agentic_maths/results/P02",
+  "own_run_id": "pub_almost:f1db61c31f07a405"
+ },
+ "corpus": {
+  "appended": 0,
+  "written": 0,
+  "appended_earlier_attempt": 0,
+  "duplicates": 0,
+  "anomalies": 0,
+  "septuple_candidates": [],
+  "corpus_run_id": null,
+  "not_appended_too_large": 0,
+  "max_digits": 300,
+  "skipped_unverified": 0
+ },
+ "timing": {
+  "mw_seconds": 0.17135953903198242,
+  "enumeration_seconds": 8.387056112289429,
+  "points_per_second": 6513.009196265693,
+  "residue_seconds": 0.24059629440307617,
+  "sieve_seconds": 0.44194555282592773,
+  "confirm_seconds": 0.26104235649108887,
+  "checks_seconds": 0.3143899440765381,
+  "graph_seconds": 0.06647396087646484,
+  "verify_seconds": 0.06330132484436035,
+  "total_seconds": 9.947303533554077
+ },
+ "started_utc": "2026-09-26T02:11:37+00:00",
+ "finished_utc": "2026-09-26T02:11:38+00:00",
+ "provenance": {
+  "git_commit": "bfeb6c25c2f70ce14e760a73dc1b7eda3a4f157f",
+  "code_files_modified_since_commit": [],
+  "code_sha256": {
+   "src/p02/hub.py": "db98d412934a9865",
+   "src/p02/hubsieve.c": "15cf7a41455a8bdc",
+   "src/p02/mw.py": "e081738a4b32ca9f",
+   "src/p02/corpus.py": "931bfa8f9e3166b3",
+   "src/p02/known.py": "e90538bbfea27a14",
+   "verifiers/p02_verify.py": "4d0c6c5efd1e3fc8",
+   "verifiers/p02_verify.c": "ce279b794fa602e6"
+  },
+  "argv": [
+   "/home/user/Agentic_maths/src/p02/hub.py",
+   "one",
+   "-2968/2805",
+   "-697/1320",
+   "385/408",
+   "--json",
+   "/home/user/Agentic_maths/results/P02/hub/runs/pub_almost/hubs/f1db61c31f07a405.json",
+   "--run-id",
+   "pub_almost:f1db61c31f07a405",
+   "--search-id",
+   "pub_almost",
+   "--threads",
+   "1",
+   "--nprimes",
+   "48",
+   "--saturation",
+   "1000",
+   "--max-effort",
+   "3",
+   "--archive-root",
+   "/home/user/Agentic_maths/results/P02/hub",
+   "--points",
+   "50000",
+   "--height-cap",
+   "3000.0"
+  ],
+  "python": "3.11.15",
+  "pari": "[2, 15, 4]",
+  "cypari2": "2.2.0",
+  "gmpy2": "2.3.1",
+  "numpy": "2.4.6",
+  "host": "vm",
+  "pid": 3411
+ },
+ "run_id": "pub_almost:f1db61c31f07a405",
+ "search_id": "pub_almost",
+ "code_archive": {
+  "src/p02/hub.py": "code_archive/db98d412934a9865/src/p02/hub.py",
+  "src/p02/hubsieve.c": "code_archive/15cf7a41455a8bdc/src/p02/hubsieve.c",
+  "src/p02/mw.py": "code_archive/e081738a4b32ca9f/src/p02/mw.py",
+  "src/p02/corpus.py": "code_archive/931bfa8f9e3166b3/src/p02/corpus.py",
+  "src/p02/known.py": "code_archive/e90538bbfea27a14/src/p02/known.py",
+  "verifiers/p02_verify.py": "code_archive/4d0c6c5efd1e3fc8/verifiers/p02_verify.py",
+  "verifiers/p02_verify.c": "code_archive/ce279b794fa602e6/verifiers/p02_verify.c"
+ }
+}

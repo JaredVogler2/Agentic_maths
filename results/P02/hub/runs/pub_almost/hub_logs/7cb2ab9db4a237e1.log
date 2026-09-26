@@ -1,0 +1,15 @@
+  ***   Warning: new maximum stack size = 2000003072 (1907.352 Mbytes).
+  ***   Warning: increasing stack size to 16000000.
+hub ['-697/96', '-232/51', '62/459']: rank 4 [4,4] certified=True torsion [2, 2] translates 1 regulator 97.7 (MW 0.2s)
+  50000 points (visited 54057, radius 1790.2263779412906, complete True) in 10.2s
+  sieve: 1249975000 pairs -> 47290 survivors -> 47290 edges (0.44s sieve, 0.38s exact)
+  objects: 1 K3, 0 K4-e, 0 K4, 0 multi; 11.9s total
+hub             ['-697/96', '-232/51', '62/459']  (id 7cb2ab9db4a237e1)
+rank            4 [4,4] certified=True torsion [2, 2] translates 1 regulator 97.6988 saturation < 1000
+points          50000 kept (54057 visited) region radius 1790.2263779412906 complete=True certified=True
+sieve           1249975000 pairs -> 47290 survivors -> 47290 edges (47287 R-edges, 3 other, 0 zero-square)
+checks          R-pairs 47287/47287 confirmed (R in <G, E_tors>); random sample 20000 pairs (1 true)
+objects         {'K3': 1, 'K4_minus_edge': 0, 'K4': 0, 'quintuple_multi': 0}
+  sextuple         ['-697/96', '-232/51', '62/459', '119/864', '-2849/1632', '-77112/52441']  [verifiers ok=True] in corpus
+coverage        Every x != 0, x not in T, with T u {x} Diophantine (0 accepted as a square), whose point on E_{-697/96,-232/51,62/459} has canonical height hhat <= 1790.226378, is among the 50000 hub points. Hence every sextuple T u {u,v,w}, almost-septuple (T u {u,v}; x, y) and septuple T u {u1,..,u4} whose non-hub elements all have hhat <= 1790.226378 on E_{-697/96,-232/51,62/459} is listed (as a K3, a K4 minus an edge, a K4), under assumptions (A1)-(A4).
+timing          {'mw_seconds': 0.217, 'enumeration_seconds': 10.161, 'points_per_second': 5359.323, 'residue_seconds': 0.21, 'sieve_seconds': 0.44, 'confirm_seconds': 0.379, 'checks_seconds': 0.343, 'graph_seconds': 0.067, 'verify_seconds': 0.068, 'total_seconds': 11.886}
