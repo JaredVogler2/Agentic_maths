@@ -12,3 +12,17 @@
 2026-09-25T19:16:02+00:00 [lane B] step t0_r3: -m src.p02.hub run --run-id s2_t0_r3 --hubs results/P02/hub/s2/hubs_t0_r3.jsonl --points 400000 --height-cap 7000 --hub-seconds 400 --save-graph --budget-seconds 700
 2026-09-25T19:20:20+00:00 [lane B] step t0_r3: exit 0, wall 258 s, cpu 258 s
 2026-09-25T19:20:20+00:00 [lane B] step miner_r3: -m src.p02.hub run --run-id s2_miner_r3 --hubs results/P02/hub/s2/hubs_miner_r3x.jsonl --points 300000 --height-cap 5000 --hub-seconds 300 --save-graph --budget-seconds 500
+2026-09-26T00:07:28+00:00 phase3 launcher start (pid 9667)
+2026-09-26T00:07:28+00:00 [lane E] step t0_n150k: -m src.p02.hub run --run-id s2_t0_n150k --resume --budget-seconds 2000
+2026-09-26T00:07:28+00:00 [lane F] step miner_r3: -m src.p02.hub run --run-id s2_miner_r3 --resume --budget-seconds 500
+2026-09-26T00:09:30+00:00 [lane F] step miner_r3: exit 0, wall 122 s, cpu 116 s
+2026-09-26T00:09:30+00:00 [lane F] step miner_r4: -m src.p02.hub run --run-id s2_miner_r4 --hubs results/P02/hub/s2/hubs_miner_r4.jsonl --points 100000 --height-cap 12000 --hub-seconds 300 --save-graph --budget-seconds 700
+2026-09-26T00:13:21+00:00 [lane F] step miner_r4: exit 0, wall 231 s, cpu 215 s
+2026-09-26T00:13:21+00:00 [lane F] step o4k1: -m src.p02.hub run --run-id s2_o4k1 --hubs results/P02/hub/s2/hubs_o4k1.jsonl --height 100000 --hub-seconds 600 --save-graph --budget-seconds 900
+2026-09-26T00:15:49+00:00 phase3b launcher start (pid 30497)
+2026-09-26T00:16:42+00:00 [lane F] step o4k1: exit 0, wall 201 s, cpu 201 s
+2026-09-26T00:16:42+00:00 [lane F] lane done
+2026-09-26T00:19:07+00:00 [lane E] step t0_n150k: exit 0, wall 699 s, cpu 673 s
+2026-09-26T00:19:07+00:00 [lane E] lane done
+2026-09-26T00:19:07+00:00 [lane E] step deep2_r5: -m src.p02.hub run --run-id s2_deep2_r5 --hubs results/P02/hub/s2/hubs_deep2_r5.jsonl --points 500000 --height-cap 12000 --hub-seconds 900 --save-graph --budget-seconds 1500
+2026-09-26T00:19:12+00:00 [lane F] step deep2_r4: -m src.p02.hub run --run-id s2_deep2_r4 --hubs results/P02/hub/s2/hubs_deep2_r4.jsonl --points 300000 --height-cap 12000 --hub-seconds 900 --save-graph --budget-seconds 1200

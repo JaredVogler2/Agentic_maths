@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Independent re-verification of every object found by the s2 hub runs, with both repository verifiers.
 
-    python3 results/P02/hub/s2/verify_s2.py        # -> results/P02/hub/s2/verify/
+    python3 results/P02/hub/s2/verify_s2.py              # the s2 runs  -> results/P02/hub/s2/verify/
+    python3 results/P02/hub/s2/verify_s2.py --all-runs   # every run of both campaigns -> results/P02/hub/s2/verify_all/
 
 The hub runs already verify every object in process (hub.verify_objects: verifier A in process, verifier B
 in one --stream batch).  This script repeats that from the stored per-hub records alone, as separate
@@ -57,10 +58,16 @@ def run(cmd, certs_path: Path, out_path: Path):
 
 
 def main():
+    global OUT
+    all_runs = "--all-runs" in sys.argv[1:]
+    if all_runs:
+        OUT = HUB / "s2" / "verify_all"
     OUT.mkdir(parents=True, exist_ok=True)
     objs = {"sextuple": {}, "almost_septuple": {}, "septuple": {}, "quintuple_multi": {}}
-    for f in sorted(glob.glob(str(HUB / "runs" / "s2_*" / "hubs" / "*.json"))):
+    n_records = 0
+    for f in sorted(glob.glob(str(HUB / "runs" / ("*" if all_runs else "s2_*") / "hubs" / "*.json"))):
         r = json.loads(Path(f).read_text())
+        n_records += 1
         for o in r["objects"]["sextuples"]:
             objs["sextuple"].setdefault(o["key"], {"elements": o["elements"], "hubs": []})["hubs"].append(r["hub_id"])
         for o in r["objects"]["almost_septuples"]:
@@ -75,7 +82,7 @@ def main():
     vb = build_b()
     size = {"sextuple": "6", "almost_septuple": "7", "septuple": "7", "quintuple_multi": "any"}
     summary = {"verifier_B_binary": str(vb), "verifier_B_build": "gcc -O2 -std=c99 -o %s %s -lgmp" % (vb, VB_SRC),
-               "kinds": {}}
+               "runs": "all" if all_runs else "s2_*", "records": n_records, "kinds": {}}
     ok_all = True
     for kind, d in objs.items():
         certs = []

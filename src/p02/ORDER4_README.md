@@ -8,11 +8,16 @@ rational points of genus-2 curves over Kubert's Z/2×Z/8 family). It then tests 
 4-cycle up to a canonical-height radius. It also computes the two elliptic quotients of the genus-3
 "diagonal curve" X_T, which decide whether a rigorous finite determination is possible.
 
+The order-4 criterion itself is not new: it is Lemma 1(iii) of Dujella–Mikić (2020), with the torsion
+Z/2×Z/8 (§10). The mathematical write-up, with the theorems, the final results and the prior art, is
+`research/P02_ORDER4.md`.
+
 | file | role |
 |---|---|
-| `src/p02/order4.py` | the mathematics below as code: Kubert curves, the invariant model E_n, the genus-2 search, triple construction and checks (stage 1); the cycle search, diagonal quotients C_T and D_T, hit verification and storage (stage 2); resumable drivers, hub list, summary, CLI |
-| `tests/p02/test_order4.py` | 19 tests (`python3 tests/p02/test_order4.py`, about 10 s) |
-| `results/P02/order4/` | `curves.jsonl` (one line per m), `triples.jsonl`, `search/<id>.json` (one per triple), `hits.jsonl` (created at the first hit), `summary.json`, `triples_verification.json`, `hubs_order4k.jsonl`, `state.json`, `logs/`, `code_archive/` |
+| `src/p02/order4.py` | the mathematics below as code: Kubert curves, the invariant model E_n, the genus-2 search, triple construction and checks (stage 1); the Pythagorean μ-box search and the import of triples found elsewhere (stage 1b); the cycle search, diagonal quotients C_T and D_T, hit verification and storage (stage 2); resumable drivers, hub list, summary, CLI |
+| `tests/p02/test_order4.py` | 23 tests (`python3 tests/p02/test_order4.py`, about 4 s) |
+| `results/P02/order4/` | `curves.jsonl` (one line per m, plus one line per curve imported by stage 1b), `triples.jsonl`, `search/<id>.json` (one per triple), `hits.jsonl` (created at the first hit), `summary.json`, `triples_verification.json`, `hubs_order4k.jsonl`, `state.json` (stage 1), `mubox_state.json` (stage 1b), `logs/`, `code_archive/` |
+| `results/P02/order4_theory/` | the theory scripts and outputs of `research/P02_ORDER4.md` (§8 there), including `gt_isogeny.py` (Theorem 5.3 with isogeny-class bounds) and `prior_art_dp_check.py` |
 
 Reused, not reimplemented: `mw.TripleMW` (rank certification with ellrank, the known coset points and the
 isogeny class, torsion, ellsaturation, the φ-rank 2-saturation check, heights, and the ellipsoid coset
@@ -107,6 +112,20 @@ the single triple (`TestKubert`, `TestTriples`).
 *The brief's item (5), confirmed.* The torsion S found in the range give exactly the regular members of C8:
 n = 2 at m = −1/2 and n = 3 at m = −31/20. All other triples come from S of infinite order.
 
+**(L6) The Pythagorean form (stage 1b).** (L1) is equivalent to 1/(1+AB) + 1/(1+AC) = 1/(1+BC)
+(`research/P02_ORDER4.md` §1.4). So (√(1+BC), √(1+AC), √(1+AB)) is proportional to (1/H, 1/X1, 1/X2) for a
+Pythagorean triple (X1, X2, H) = (p²−q², 2pq, p²+q²). The order-4 triples of that curve are the rational
+points (n, Y), Y ≠ 0, of
+  Y² = (n² − X1²)(n² − X2²)(n² − H²),   1+BC = (n/H)², 1+AC = (n/X1)², 1+AB = (n/X2)²,
+  A = H·Y/(X1·X2·(n² − H²)),  B = (n²/X2² − 1)/A,  C = (n²/X1² − 1)/A.
+This is D_n in other coordinates, with coefficients of size p⁴ instead of the n_i² ~ p⁸ of the m-model. A
+plain `hyperellratpoints` search on it costs 0.01–0.2 s per curve even at n-height 3·10⁵; stage 1 costs
+0.5–1 s per curve. The μ = q/p of a curve is related to Kubert's m by m = 4μ/(1 − μ), up to the 8 symmetries
+of μ. `m_orbit_of_triple` inverts this, and `curve_data_of_triple` finds the curve E_n of any order-4 triple
+without a search. *Checks:* the probe triples and C8 n = 2 map to the keys of their m-box curves. Every m of
+the orbit satisfies the Pythagorean relation (own inversion), and a μ-box run re-finds them
+(`TestStage1b`).
+
 ## 2. The search
 
 **Stage 1: curves and triples** (`process_curve`, `run_curves`). The m = p/q, in lowest terms, are taken
@@ -133,6 +152,17 @@ hmax + 1. Each m is processed as follows:
    the E_n generators (`extra_x`). These are passed to TripleMW, which uses them if its own ellrank
    finds too few points.
 
+**Stage 1b: the μ-box and imports** (`run_mubox`, `import_triples`). For every coprime 1 ≤ q < p with
+pmin ≤ p ≤ pmax, `hyperellratpoints` finds the points of the (L6) sextic with n of height ≤ hbound. Each
+triple not yet in `triples.jsonl` goes to `import_triples`, and so does any triple from a JSONL file
+(`import`). That function checks the triple exactly and finds its curve (`curve_data_of_triple`). It then runs
+all of stage 1 on the curve (`process_curve_n`), with the triple's W added as the source `import:<kind>`, so
+every other triple on the curve is found too. A new curve gets a curve record with an `origin` and no
+`index`, because it lies outside the m-box. The m-box driver then treats its key as done (`dup`/`dup_t`
+with `first_index` "import"), and the m-box statistics leave it out. If the curve is already recorded, only
+the missing triples are appended. The state is saved after every p in `mubox_state.json`, one entry per
+(hbound, pmin), and a restart repeats at most one p.
+
 **Stage 2: the cycle search** (`cycle_search`, `run_search`). For each triple:
 1. Build `TripleMW` (saturation bound 1000, ellrank effort up to 3, isogeny class, plus the known points).
    Put R = (D², D³rst) on its model, and check that ord R = 4 and 2R = (−D²BC, 0).
@@ -148,7 +178,9 @@ hmax + 1. Each m is processed as follows:
    (`depth_hist`); non-squares with depth ≥ 30 are listed as near misses. For the cycle of S, test whether
    its three nonzero values form a sextuple with T.
 5. Compute C_T and D_T: `ellrank` on the minimal models, torsion, the orders of the image of S (x = 0)
-   and of x = A. If an upper bound is 0, `rigorous_from_quotients` decides the finitely many candidates.
+   and of x = A. If an upper bound is 0, `rigorous_from_quotients` decides the finitely many candidates:
+   the finite x of the torsion points (`quotient_torsion_x`). On D_T these include x = −1/B, the image of
+   O of the cubic model (review finding F2, §9).
 6. Send every hit to `HitSink`:
    * a square d1·d3 + 1 gives Q = T ∪ {d1, d3} with x, y = d0, d2; a square d0·d2 + 1 gives
      Q = T ∪ {d0, d2} with x, y = d1, d3;

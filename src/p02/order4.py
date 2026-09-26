@@ -70,11 +70,22 @@ T u {x(P)} ("R-edges"; research/P02_STRUCTURE.md, section 1.2).
      (in which the known points have tiny height), and by the points S = sum c_i G_i + t of E_n with
      hhat(S) <= a bound, for the ellrank generators G_i and all 16 torsion points t.
 
+(L6) The Pythagorean form (research/P02_ORDER4.md section 2.1).  The criterion (L1) is equivalent to
+     1/(1+AB) + 1/(1+AC) = 1/(1+BC), so (sqrt(1+BC), sqrt(1+AC), sqrt(1+AB)) is proportional to
+     (1/H, 1/X1, 1/X2) for a Pythagorean triple X1^2 + X2^2 = H^2, (X1, X2, H) = (p^2-q^2, 2pq, p^2+q^2),
+     and the order-4 triples of that curve are the rational points (n, Y), Y != 0, of
+         Y^2 = (n^2 - X1^2)(n^2 - X2^2)(n^2 - H^2):   1 + BC = (n/H)^2, 1 + AC = (n/X1)^2, 1 + AB = (n/X2)^2,
+         A = H Y/(X1 X2 (n^2 - H^2)),  B = (n^2/X2^2 - 1)/A,  C = (n^2/X1^2 - 1)/A.
+     This sextic is a much smaller model of D_n than the one in n_i^2 (coefficients of size p^4 instead of
+     p^8), so a plain height search on it is cheap ("stage 1b", run_mubox).  mu = q/p is related to Kubert's
+     parameter by m = 4 mu/(1 - mu) (up to the 8 symmetries of mu), which m_orbit_of_triple inverts.
+
 Coverage semantics
 ------------------
 * Triples: per curve, "complete" only when rank E_n = 0 or rank E''_n = 0 is certified by ellrank's
   upper bound; otherwise the list is complete only for the searched heights.  The m-range is a finite
-  box, so no statement about all order-4 triples is made.
+  box, so no statement about all order-4 triples is made.  Stage 1b (the mu-box and file imports) adds
+  curves outside the m-box: they have no ``index`` and an ``origin``, and the m-box statistics exclude them.
 * Cycles: for a triple whose rank is certified (A1 of mw.py) and whose enumeration is complete, every
   4-cycle whose points have canonical height <= the recorded radius is tested (both diagonals), under
   the assumptions (A1)-(A3) of mw.py (and saturation only at primes < Bsat).  Otherwise no coverage
@@ -85,6 +96,8 @@ Usage (repository root):
     python3 -m src.p02.order4 curve 3                      # one m: curve, ranks, triples
     python3 -m src.p02.order4 triple -64/255 119/120 225/136 --height 3000 --no-corpus
     nice -n 5 python3 -m src.p02.order4 curves --hmax 40 --budget-seconds 2400
+    nice -n 5 python3 -m src.p02.order4 mubox --pmax 200 --hbound 200000 --budget-seconds 1800
+    python3 -m src.p02.order4 import results/P02/order4_theory/triples_certs.jsonl --kind theory
     nice -n 5 python3 -m src.p02.order4 search --follow --budget-seconds 2400
     python3 -m src.p02.order4 hubs          # results/P02/order4/hubs_order4k.jsonl (rank >= 2)
     python3 -m src.p02.order4 summary       # results/P02/order4/summary.json
@@ -741,18 +754,32 @@ def _ellipsoid_vectors(form: Sequence[Sequence[float]], r: int, B: float, positi
 
 def process_curve(m, params: Optional[dict] = None, pari=None, want_rank: bool = True) -> dict:
     """Stage 1 for one m: the curve, its ranks, and every order-4 triple found on it (L5)."""
-    p = dict(DEFAULT_CURVE_PARAMS)
-    if params:
-        p.update(params)
     pari = pari if pari is not None else default_pari()
     t0 = time.time()
     data, why = kubert_to_n(m, pari)
     if data is None:
         return {"type": "skip", "m": fmt(fq(m)), "reason": why}
-    cv = Order4Curve(data["n"], data["iA"], pari)
-    rec = {"type": "curve", "m": fmt(data["m"]), "t": fmt(data["t"]), "key": cv.key, "n": cv.n,
-           "iA": cv.iA, "nA": cv.n[cv.iA], "kappa": fmt(data["kappa"]),
-           "kubert_ainvs": [fmt(v) for v in data["kubert_ainvs"]], "ainvs_n": [str(v) for v in cv.ainvs]}
+    info = {"m": fmt(data["m"]), "t": fmt(data["t"]), "kappa": fmt(data["kappa"]),
+            "kubert_ainvs": [fmt(v) for v in data["kubert_ainvs"]]}
+    return process_curve_n(data["n"], data["iA"], params, pari, want_rank, info=info, t0=t0)
+
+
+def process_curve_n(n: Sequence[int], iA: int, params: Optional[dict] = None, pari=None, want_rank: bool = True,
+                    info: Optional[dict] = None, extra_W: Sequence[Tuple[Fraction, str]] = (),
+                    t0: Optional[float] = None) -> dict:
+    """Stage 1 for the curve E_n (L5): ranks of E_n and E''_n, the searches of D_n, and every order-4 triple
+    found.  ``info`` supplies the provenance fields m, t, kappa, kubert_ainvs; ``extra_W`` adds known W values
+    (W, source tag), e.g. the W of an imported triple, which are checked like every other W."""
+    p = dict(DEFAULT_CURVE_PARAMS)
+    if params:
+        p.update(params)
+    pari = pari if pari is not None else default_pari()
+    t0 = time.time() if t0 is None else t0
+    info = dict(info or {})
+    cv = Order4Curve(n, iA, pari)
+    rec = {"type": "curve", "m": info.get("m"), "t": info.get("t"), "key": cv.key, "n": cv.n,
+           "iA": cv.iA, "nA": cv.n[cv.iA], "kappa": info.get("kappa"),
+           "kubert_ainvs": info.get("kubert_ainvs"), "ainvs_n": [str(v) for v in cv.ainvs]}
     try:
         mm = pari.ellminimalmodel(cv.E)
         rec["minimal_ainvs"] = [str(mm[i]) for i in range(5)]
@@ -778,6 +805,8 @@ def process_curve(m, params: Optional[dict] = None, pari=None, want_rank: bool =
             if w is not None:
                 tw.append(w)
     add_W(tw, "torsion_S")
+    for w, tag in extra_W:
+        add_W([w], tag)
     rk = cv.compute_rank(p["effort"], p["max_effort"], p["curve_timeout"]) if want_rank else None
     rec["rank"] = rk
     rk2 = cv.compute_rank2(p["effort"], p["curve_timeout"]) if want_rank else None
@@ -840,6 +869,234 @@ def process_curve(m, params: Optional[dict] = None, pari=None, want_rank: bool =
 def _is_regular_triple(T: Sequence) -> bool:
     a, b, c = (fq(v) for v in T)
     return any((z - x - y) ** 2 == 4 * (x * y + 1) for x, y, z in ((a, b, c), (a, c, b), (b, c, a)))
+
+
+# ============================================================================ stage 1b: triples found elsewhere
+def _height(x: Fraction) -> int:
+    return max(abs(x.numerator), x.denominator)
+
+
+def m_orbit_of_triple(T: Sequence) -> List[Fraction]:
+    """The Kubert parameters m of the curve of an order-4 triple, over the 8 symmetric choices (L6): with
+    (A, B, C) the labelling of (L1), beta = +-sqrt(1+AC)/sqrt(1+BC), gamma = +-sqrt(1+AB)/sqrt(1+BC) (and
+    beta <-> gamma), mu = (1/gamma)/(1 + 1/beta) and m = 4 mu/(1 - mu).  Ordered like m_values (height,
+    denominator, numerator), so the first entry is the one the m-box enumeration reaches first."""
+    lab = order4_labelling(T)
+    if lab is None:
+        raise ValueError("R does not have order 4 on %s" % ([fmt(fq(v)) for v in T],))
+    A, B, Cc = lab
+    t, s, r = (rational_sqrt(1 + u * v) for u, v in ((B, Cc), (A, Cc), (A, B)))
+    if None in (t, s, r) or 0 in (t, s, r):
+        raise ValueError("not a Diophantine triple without zero squares")
+    ms = set()
+    for be, ga in ((s / t, r / t), (r / t, s / t)):
+        for sb in (1, -1):
+            for sg in (1, -1):
+                bb, gg = sb * be, sg * ga
+                if bb == -1:
+                    continue
+                mu = (1 / gg) / (1 + 1 / bb)
+                if mu != 1:
+                    ms.add(4 * mu / (1 - mu))
+    return sorted(ms, key=lambda m: (_height(m), m.denominator, m.numerator))
+
+
+def curve_data_of_triple(T: Sequence, pari=None) -> dict:
+    """The curve E_n of an order-4 triple T (L5), without any search.  The invariant n is the vector of
+    coprime positive integers proportional to (sqrt(1+BC), sqrt(1+AC), sqrt(1+AB)) for the labelling (A, B, C)
+    of (L1), and W = n_A / sqrt(1+BC) (S = (-W^2, Y) is the image of (0, 1), so T(W) = T up to sign).  The
+    curve record uses the first m of m_orbit_of_triple whose Kubert curve has the same key (kubert_to_n, so
+    the record is the one the m-box would write for that m)."""
+    pari = pari if pari is not None else default_pari()
+    Tq = [fq(v) for v in T]
+    lab = order4_labelling(Tq)
+    if lab is None:
+        raise ValueError("R does not have order 4 on %s" % ([fmt(z) for z in Tq],))
+    A, B, Cc = lab
+    rt = [rational_sqrt(1 + B * Cc), rational_sqrt(1 + A * Cc), rational_sqrt(1 + A * B)]
+    L = lcm(*[v.denominator for v in rt])
+    N = [int(v * L) for v in rt]
+    g = gcd(*N)
+    n = [v // g for v in N]
+    key = curve_key(n)
+    W = Fraction(n[0]) / rt[0]
+    for m in m_orbit_of_triple(Tq):
+        data, _ = kubert_to_n(m, pari)
+        if data is not None and curve_key(data["n"]) == key:
+            if data["n"][data["iA"]] != n[0]:
+                raise AssertionError("n_A differs between the triple and Kubert's curve at m = %s" % fmt(m))
+            info = {"m": fmt(data["m"]), "t": fmt(data["t"]), "kappa": fmt(data["kappa"]),
+                    "kubert_ainvs": [fmt(v) for v in data["kubert_ainvs"]]}
+            return {"key": key, "n": data["n"], "iA": data["iA"], "W": W, "labelling": lab, "info": info,
+                    "m_orbit": [fmt(v) for v in m_orbit_of_triple(Tq)]}
+    raise AssertionError("no m of the orbit of %s gives the curve %s" % ([fmt(z) for z in Tq], key))
+
+
+def import_triples(items: Sequence[Tuple[Sequence, dict]], root: Path = DEFAULT_ROOT,
+                   params: Optional[dict] = None, pari=None, log_name: str = "import") -> dict:
+    """Add order-4 triples found outside the m-box (``items`` = (triple, provenance)) to the store; idempotent.
+
+    For each triple whose canonical key is not in triples.jsonl: exact order-4 checks; its curve E_n
+    (curve_data_of_triple); stage 1 on that curve (process_curve_n, with the triple's W added as the source
+    "import:<kind>", so every other triple on the curve is found as in the m-box).  A new curve gets a curve
+    record with an ``origin`` and no ``index`` (it is outside the m-box; run_curves then treats its key as
+    done).  If the curve is already recorded, only the missing triples are appended (the curve record is
+    kept).  The new triples are searched by stage 2 like any other."""
+    st = Store(root)
+    p = dict(DEFAULT_CURVE_PARAMS)
+    if params:
+        p.update(params)
+    pari = pari if pari is not None else default_pari()
+    have = {rec["key"] for rec in st.triple_records()}
+    curves = {}
+    for rec in read_jsonl(st.curves):
+        if rec.get("type") == "curve":
+            curves.setdefault(rec["key"], rec)
+    out = {"new_triples": [], "new_curves": [], "already_present": 0, "rejected": []}
+    for T, prov in items:
+        Tq = [fq(v) for v in T]
+        key = C.key_of(Tq)
+        if key in have:
+            out["already_present"] += 1
+            continue
+        chk = check_order4_triple(Tq)
+        if not chk.get("ok"):
+            out["rejected"].append({"triple": [fmt(z) for z in Tq], "checks": chk})
+            st.log(log_name, "not an order-4 triple, skipped: %s" % ([fmt(z) for z in Tq],))
+            continue
+        cd = curve_data_of_triple(Tq, pari)
+        tag = "import:%s" % (prov.get("kind") or "file")
+        res = process_curve_n(cd["n"], cd["iA"], p, pari, info=cd["info"], extra_W=[(cd["W"], tag)])
+        crec = res["curve"]
+        if key not in crec["triples"]:
+            raise AssertionError("the imported triple is not T(W) on its curve %s" % crec["key"])
+        existing = curves.get(crec["key"])
+        if existing is None:
+            crec.update({"origin": dict(prov), "m_orbit": cd["m_orbit"], "params": p, "utc": utc_now()})
+            st.append(st.curves, [crec])
+            curves[crec["key"]] = crec
+            out["new_curves"].append(crec["key"])
+            cidx, corig = None, "import"
+        else:
+            cidx, corig = existing.get("index"), ("m-box" if "index" in existing else "import")
+        new = [dict(tr, curve_index=cidx, curve_origin=corig, origin=dict(prov), found_utc=utc_now())
+               for tr in res["triples"] if tr["key"] not in have]
+        if new:
+            st.append(st.triples, new)
+        for tr in new:
+            have.add(tr["key"])
+            out["new_triples"].append(tr["key"])
+        st.log(log_name, "import %s %s: curve %s (%s), m=%s, rank %s, E'' %s, new triples %d (%.1fs)" % (
+            prov.get("kind"), [fmt(z) for z in Tq], crec["key"], "new" if existing is None else "known",
+            crec["m"], [(crec.get("rank") or {}).get(k) for k in ("lower", "upper", "found")],
+            [(crec.get("rank_E2") or {}).get(k) for k in ("lower", "upper")], len(new), crec["seconds"]))
+    return out
+
+
+def mubox_points(p: int, q: int, hbound: int, pari, timeout: Optional[float] = None
+                 ) -> List[Tuple[Fraction, Fraction]]:
+    """The affine rational points (n, Y), n > 0, Y != 0, with n of height <= hbound, of
+    Y^2 = (n^2 - X1^2)(n^2 - X2^2)(n^2 - H^2), (X1, X2, H) = (p^2 - q^2, 2pq, p^2 + q^2) (hyperellratpoints)."""
+    X1, X2, H = p * p - q * q, 2 * p * q, p * p + q * q
+    pol = pari("(x^2-%d^2)*(x^2-%d^2)*(x^2-%d^2)" % (X1, X2, H))
+    pts = timed(timeout, pari.hyperellratpoints, pol, int(hbound))
+    out = []
+    for P in pts:
+        if len(P) != 2:
+            continue
+        n, Y = gen_to_fraction(P[0]), gen_to_fraction(P[1])
+        if n > 0 and Y != 0:
+            out.append((n, Y))
+    return out
+
+
+def mubox_triple(p: int, q: int, n, Y) -> Optional[List[Fraction]]:
+    """The triple of a point (n, Y) of the curve of mubox_points (L6): A = H Y/(X1 X2 (n^2 - H^2)),
+    B = (n^2/X2^2 - 1)/A, C = (n^2/X1^2 - 1)/A, so 1 + BC = (n/H)^2, 1 + AC = (n/X1)^2, 1 + AB = (n/X2)^2.
+    (n, -Y) gives -T and -n gives T.  None if degenerate."""
+    X1, X2, H = p * p - q * q, 2 * p * q, p * p + q * q
+    n, Y = fq(n), fq(Y)
+    den = X1 * X2 * (n * n - H * H)
+    if den == 0 or Y == 0:
+        return None
+    A = H * Y / den
+    return [A, (n * n / (X2 * X2) - 1) / A, (n * n / (X1 * X1) - 1) / A]
+
+
+def run_mubox(pmin: int, pmax: int, hbound: int, root: Path = DEFAULT_ROOT, params: Optional[dict] = None,
+              budget_seconds: Optional[float] = None, timeout: Optional[float] = 120.0,
+              log_name: str = "mubox") -> dict:
+    """Stage 1b (L6): for every coprime 1 <= q < p, pmin <= p <= pmax, the points of the n-sextic of (p, q) with
+    n of height <= hbound; every order-4 triple not yet in triples.jsonl is imported (import_triples, which runs
+    stage 1 on its curve).  Resumable: <root>/mubox_state.json records, per box (hbound, pmin), the last p done
+    (a restart repeats at most one p; imports are idempotent)."""
+    st = Store(root)
+    spath = st.root / "mubox_state.json"
+    try:
+        with open(spath) as fh:
+            state = json.load(fh)
+    except (OSError, ValueError):
+        state = {}
+    boxes = state.setdefault("boxes", {})
+    bkey = "%d:%d" % (int(hbound), int(pmin))
+    box = boxes.setdefault(bkey, {"hbound": int(hbound), "pmin": int(pmin), "p_done": int(pmin) - 1, "curves": 0,
+                                  "points": 0, "triples_new": 0, "seconds": 0.0, "timeouts": [], "errors": [],
+                                  "created_utc": utc_now()})
+    pari = default_pari()
+    have = {rec["key"] for rec in st.triple_records()}
+    t_start = time.time()
+    st.log(log_name, "stage 1b (mu-box): p in [%d, %d], n-height <= %d, resuming after p = %d, params %s, code %s, "
+           "archive %s" % (pmin, pmax, hbound, box["p_done"], params, CODE_SHA256_AT_IMPORT["src/p02/order4.py"],
+                           archive_code(st.root)))
+    stopped = False
+    for p_ in range(max(int(pmin), box["p_done"] + 1), int(pmax) + 1):
+        if budget_seconds is not None and time.time() - t_start > budget_seconds:
+            st.log(log_name, "budget reached before p = %d" % p_)
+            stopped = True
+            break
+        tp = time.time()
+        ncur = npts = 0
+        found = []
+        for q in range(1, p_):
+            if gcd(p_, q) != 1:
+                continue
+            ncur += 1
+            try:
+                pts = mubox_points(p_, q, hbound, pari, timeout)
+            except TimeoutError:
+                box["timeouts"].append([p_, q])
+                st.log(log_name, "timeout at p = %d, q = %d" % (p_, q))
+                continue
+            npts += len(pts)
+            for n, Y in pts:
+                T = mubox_triple(p_, q, n, Y)
+                if T is None or 0 in T or len(set(T)) < 3 or not C.is_diophantine(T):
+                    continue
+                k = C.key_of(T)
+                if k in have or order4_labelling(T) is None:
+                    continue
+                have.add(k)
+                found.append((T, {"kind": "mubox", "p": p_, "q": q, "n": fmt(n), "hbound": int(hbound)}))
+        n_new = 0
+        if found:
+            try:
+                res = import_triples(found, st.root, params, pari, log_name)
+                have |= set(res["new_triples"])
+                n_new = len(res["new_triples"])
+            except Exception as ex:
+                box["errors"].append({"p": p_, "error": repr(ex)[:300],
+                                      "triples": [[fmt(z) for z in T] for T, _ in found]})
+                st.log(log_name, "ERROR importing at p = %d: %r" % (p_, ex))
+        box.update({"p_done": p_, "pmax_requested": int(pmax), "curves": box["curves"] + ncur,
+                    "points": box["points"] + npts, "triples_new": box["triples_new"] + n_new,
+                    "seconds": round(box["seconds"] + time.time() - tp, 3), "updated_utc": utc_now()})
+        state["code_sha256"] = CODE_SHA256_AT_IMPORT
+        _atomic_json(spath, state)
+        if found or p_ % 10 == 0:
+            st.log(log_name, "p = %d: %d curves, %d points, %d new triples (%.1fs); box total %d curves, %d new "
+                   "triples" % (p_, ncur, npts, n_new, time.time() - tp, box["curves"], box["triples_new"]))
+    return {"box": bkey, "p_done": box["p_done"], "finished": (not stopped) and box["p_done"] >= int(pmax),
+            "triples_new": box["triples_new"]}
 
 
 # ============================================================================ stage 2: cycles
@@ -1372,10 +1629,11 @@ def run_curves(hmax: int, root: Path = DEFAULT_ROOT, params: Optional[dict] = No
     for rec in read_jsonl(st.curves):
         if "index" in rec:
             done_idx.add(rec["index"])
+        idx = rec.get("index", "import")         # curves imported by stage 1b have no index
         if rec.get("type") == "curve":
-            keys[rec["key"]] = rec["index"]
+            keys.setdefault(rec["key"], idx)
         if rec.get("t") is not None:
-            ts.setdefault(rec["t"], rec["index"])
+            ts.setdefault(rec["t"], idx)
     ms = m_values(hmax)
     t_start = time.time()
     n_done = 0
@@ -1571,6 +1829,14 @@ def verify_triples(root: Path = DEFAULT_ROOT) -> dict:
     return out
 
 
+def _read_json(path: Path) -> dict:
+    try:
+        with open(path) as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return {}
+
+
 def _inc(d: dict, key, by: int = 1) -> None:
     key = str(key)
     d[key] = d.get(key, 0) + by
@@ -1588,7 +1854,15 @@ def summarize(root: Path = DEFAULT_ROOT) -> dict:
     done_idx = set()
     curve_secs = []
     d_bounds = []
+    imported = {"curves": 0, "triples_complete": 0, "with_triples": 0, "by_kind": {}}
     for rec in curves:
+        if rec.get("type") == "curve" and "index" not in rec:
+            # stage 1b (mu-box or file import): outside the m-box, counted separately
+            imported["curves"] += 1
+            imported["triples_complete"] += bool(rec.get("triples_complete"))
+            imported["with_triples"] += bool(rec.get("n_triples"))
+            _inc(imported["by_kind"], (rec.get("origin") or {}).get("kind"))
+            continue
         _inc(kinds, rec.get("type"))
         if "index" in rec:
             done_idx.add(rec["index"])
@@ -1618,6 +1892,7 @@ def summarize(root: Path = DEFAULT_ROOT) -> dict:
     by_rank: Dict[str, int] = {}
     by_digits: Dict[str, int] = {}
     by_source: Dict[str, int] = {}
+    by_origin: Dict[str, int] = {}
     searched = cycles = tested = diag = near = 0
     hits, near_list, errors = [], [], []
     quot_ranks: Dict[str, int] = {}
@@ -1643,6 +1918,7 @@ def summarize(root: Path = DEFAULT_ROOT) -> dict:
         _inc(by_rank, rk)
         _inc(by_digits, max(len(z.split("/")[0].lstrip("-")) for z in tr["triple"]))
         _inc(by_source, "+".join(tr.get("sources") or []))
+        _inc(by_origin, (tr.get("origin") or {}).get("kind") or "m-box")
         regular += bool(tr.get("regular"))
         torsion_S += bool(tr.get("S_torsion"))
         if s and s.get("status") == "done":
@@ -1673,7 +1949,9 @@ def summarize(root: Path = DEFAULT_ROOT) -> dict:
            "curve_rank_bounds_E2": rank2_hist, "curves_triple_list_complete": complete,
            "curve_seconds_mean": round(sum(curve_secs) / max(len(curve_secs), 1), 3),
            "d_search_bound_max": max(d_bounds) if d_bounds else None,
-           "triples": len(triples), "triples_by_rank": by_rank, "triples_by_numerator_digits": by_digits,
+           "curves_imported_stage1b": imported, "mubox_boxes": _read_json(st.root / "mubox_state.json").get("boxes"),
+           "triples": len(triples), "triples_by_origin": by_origin, "triples_by_rank": by_rank,
+           "triples_by_numerator_digits": by_digits,
            "triples_by_source": by_source, "triples_regular": regular, "triples_from_torsion_S": torsion_S,
            "searched": searched, "search_errors": errors, "searches_without_coverage_claim": no_claim,
            "cycles": cycles, "cycles_tested": tested, "cycles_tested_by_rank": per_rank_cycles,
@@ -1709,6 +1987,17 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     a.add_argument("--no-corpus", action="store_true")
     a.add_argument("--root", default=str(DEFAULT_ROOT))
     a.add_argument("--json")
+    a = sub.add_parser("mubox", help="stage 1b: the n-sextics of the Pythagorean parameters (p, q) (L6)")
+    a.add_argument("--root", default=str(DEFAULT_ROOT))
+    a.add_argument("--pmin", type=int, default=2)
+    a.add_argument("--pmax", type=int, required=True)
+    a.add_argument("--hbound", type=int, required=True, help="height bound for n (hyperellratpoints)")
+    a.add_argument("--budget-seconds", type=float)
+    a.add_argument("--timeout", type=float, default=120.0, help="seconds per (p, q)")
+    a = sub.add_parser("import", help="stage 1b: add order-4 triples from JSONL files (idempotent)")
+    a.add_argument("files", nargs="+", help="JSONL; each line has 'triple', 'elements', 'labelled' or 'key'")
+    a.add_argument("--root", default=str(DEFAULT_ROOT))
+    a.add_argument("--kind", default="file", help="provenance tag (source 'import:<kind>')")
     for name in ("curves", "search", "hubs", "summary", "verify"):
         a = sub.add_parser(name)
         a.add_argument("--root", default=str(DEFAULT_ROOT))
@@ -1756,6 +2045,22 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             [(res.get("quotients") or {}).get("D", {}).get(k) for k in ("lower", "upper")]))
         return 0
     root = Path(args.root)
+    if args.cmd == "mubox":
+        res = run_mubox(args.pmin, args.pmax, args.hbound, root, budget_seconds=args.budget_seconds,
+                        timeout=args.timeout)
+        print(json.dumps(res))
+        return 0
+    if args.cmd == "import":
+        items = []
+        for f in args.files:
+            for i, (_, rec) in enumerate(C.read_jsonl(Path(f))):
+                T = next((rec[k] for k in ("triple", "elements", "labelled", "key") if k in rec), None)
+                if T is None or len(T) != 3:
+                    continue
+                items.append(([C.to_fraction(v) for v in T], {"kind": args.kind, "file": str(f), "line": i}))
+        res = import_triples(items, root)
+        print(json.dumps({k: (len(v) if isinstance(v, list) else v) for k, v in res.items()}))
+        return 0
     if args.cmd == "curves":
         run_curves(args.hmax, root, {"d_height": args.d_height, "s_height": args.s_height,
                                      "d_factor": args.d_factor, "d_cap": args.d_cap,

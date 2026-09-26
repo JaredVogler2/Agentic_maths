@@ -55,10 +55,14 @@ claimed.
 **Phase 2, track A: structure** (`research/P02_STRUCTURE.md`).
 * Two exact mechanisms produce two sextuple extensions of one quintuple: type A (seed 2, DKP a/b) and type B
   (seed 1, seed 3).
-* On the seed-1 curve and on the DKP a/b surfaces, every rational point is an almost-septuple.
+* On the seed-1 curve and on the DKP a/b surfaces, every rational point whose seven values are nonzero and pairwise
+  distinct, with no product uv equal to −1, is an almost-septuple (or a septuple).
 * The census also classifies unseen dimensionally plausible patterns.
-* It finds an infinite family of order-4 triples (`PROOF_DRAFT`).
-* Parametric families (`research/P02_FAMILIES.md`) and an independent referee are in progress.
+* It finds an infinite family of regular order-4 triples (`PROOF_DRAFT`). The prior-art search of 2026-09-25 found
+  that this family is already published: Dujella–Peral 2019 §5 and Dujella–Mikić 2020.
+* Parametric families (`research/P02_FAMILIES.md`) are done. The independent referee
+  (`research/P02_FAMILIES_REFEREE.md`) checked 57 claims: 46 were confirmed, 10 corrected and 1 refuted. All
+  corrections were applied, and an independent check found them faithful (2026-09-26).
 
 **Phase 2, track B: mining.** The pieces are a resumable certified miner (`src/p02/miner.py`), a corpus and clique
 search (`src/p02/corpus.py`, `clique.py`) and seed generators (`src/p02/generators.py`); all were reviewed and fixed.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tests for src/p02/order4.py (plain unittest; no pytest needed).
 
-    python3 tests/p02/test_order4.py          # about 1-2 minutes on a loaded 4-CPU VM
+    python3 tests/p02/test_order4.py          # 23 tests, about 4 s (3.5-4.6 s measured on the shared VM)
     python3 tests/p02/test_order4.py -v
 
 Everything needs PARI (cypari2) and gmpy2, and gcc + GMP for verifier B; the tests are skipped if
@@ -20,7 +20,12 @@ y^2 = (ax+1)(bx+1)(cx+1), point counting over F_p), not the module's.  Checks:
   * the cycle search: coverage metadata, cycle counts, the translate = R-cycle check, rank 0;
   * (L4) the models of C_T and D_T (points map to the defining equations), and
     #X_T(F_p) = p + 1 - (a_p(E_T) + a_p(C_T) + a_p(D_T)) by direct point counting on the fibre product;
-    the finite determination when a rank bound is 0;
+    the finite determination when a rank bound is 0, whose D-route candidate list contains x = -1/B, the
+    image of O of the cubic model (regression for review finding F2);
+  * (L6) stage 1b: the curve data of a triple and the m-orbit (own inversion of m = 4 mu/(1 - mu)); a
+    mu-box run re-finds the probe triples with the Pythagorean relations (own check), is idempotent and
+    resumable, and the m-box treats its curves as done; importing a triple onto an already recorded curve
+    appends only that triple; the import CLI skips present triples and rejects non-order-4 ones;
   * hits: a fake diagonal hit is rejected by both verifiers and not stored; a genuine almost-septuple
     (a known seed arranged as a 4-cycle) passes both verifiers and is stored in a temporary corpus; a fake
     septuple goes to FLAGGED_REJECTED;
@@ -570,6 +575,123 @@ class TestCycles(unittest.TestCase):
             self.assertIn(-1 / B, cand)
             self.assertFalse(cand[-1 / B]["in_coset"])       # B x + 1 = 0: a zero square with T
             self.assertEqual(rig["hits"], [])
+
+
+@unittest.skipUnless(HAVE_PARI, "cypari2/gmpy2 missing")
+class TestStage1b(unittest.TestCase):
+    """(L6) the mu-box and the import path: curve data of a triple, the Pythagorean formula, idempotent
+    resumable runs, and consistency with the m-box (same keys; the box treats imported curves as done)."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="order4_1b_"))
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    @staticmethod
+    def lines(path):
+        return jsonl(path) if path.exists() else []
+
+    def test_curve_data_and_m_orbit(self):
+        pari = default_pari()
+        cases = {Fr(-16, 5): T1, Fr(3): PROBE[Fr(3)][0], Fr(-13, 4): T2, Fr(-1, 2): C8}
+        for m0, T in cases.items():
+            Tq = [Fr(z) for z in T]
+            cd = O.curve_data_of_triple(Tq, pari)
+            self.assertEqual(cd["key"], O.process_curve(m0)["curve"]["key"], T)
+            cv = O.Order4Curve(cd["n"], cd["iA"], pari)
+            self.assertEqual(cv.triple_from_W(cd["W"])["key"], C.key_of(Tq))
+            A, B, Cc = O.order4_labelling(Tq)
+            ratios = sorted([(1 + B * Cc) / (1 + A * Cc), (1 + B * Cc) / (1 + A * B)])
+            orbit = O.m_orbit_of_triple(Tq)
+            self.assertGreaterEqual(len(orbit), 4)
+            for m in orbit:
+                mu = m / (m + 4)                                  # own inversion of m = 4 mu/(1 - mu)
+                c, s = (1 - mu * mu) / (1 + mu * mu), 2 * mu / (1 + mu * mu)
+                self.assertEqual(sorted([c * c, s * s]), ratios, (T, m))
+                d, _ = O.kubert_to_n(m, pari)
+                if d is not None:
+                    self.assertEqual(O.curve_key(d["n"]), cd["key"], (T, m))
+            # the recorded m is the first of the orbit in m_values order
+            self.assertEqual(cd["info"]["m"], C.fmt(orbit[0]))
+            hs = [max(abs(m.numerator), m.denominator) for m in orbit]
+            self.assertEqual(hs, sorted(hs))
+
+    def test_mubox_resume_and_box_consistency(self):
+        root = self.tmp / "o4"
+        res = O.run_mubox(2, 5, 2000, root)
+        self.assertEqual(res["p_done"], 5)
+        st = O.Store(root)
+        got = {tr["key"]: tr for tr in st.triple_records()}
+        want = {C.key_of([Fr(z) for z in T]) for T in (T1, C8, PROBE[Fr(3)][0])}
+        self.assertEqual(set(got), want)
+        for tr in got.values():
+            o = tr["origin"]
+            self.assertEqual(o["kind"], "mubox")
+            p, q, n = o["p"], o["q"], Fr(o["n"])
+            X1, X2, H = p * p - q * q, 2 * p * q, p * p + q * q
+            Tq = [Fr(z) for z in tr["triple"]]
+            A, B, Cc = O.order4_labelling(Tq)
+            # own check of the Pythagorean form (up to the sign of T and the order of X1, X2)
+            self.assertEqual(1 + B * Cc, (n / H) ** 2)
+            self.assertEqual(sorted([1 + A * Cc, 1 + A * B]), sorted([(n / X1) ** 2, (n / X2) ** 2]))
+            self.assertTrue(all(sq(u * v + 1) for u, v in combinations(Tq, 2)))
+            self.assertIsNone(tr["curve_index"])
+        curves = self.lines(st.curves)
+        self.assertEqual(len(curves), 3)
+        self.assertTrue(all("index" not in r and r["origin"]["kind"] == "mubox" for r in curves))
+        n_c, n_t = len(curves), len(self.lines(st.triples))
+        O.run_mubox(2, 5, 2000, root)                              # nothing left to do
+        self.assertEqual((len(self.lines(st.curves)), len(self.lines(st.triples))), (n_c, n_t))
+        O.run_mubox(2, 8, 2000, root)                              # resume to p = 8: the t = -24/41 pair
+        keys = {tr["key"] for tr in st.triple_records()}
+        self.assertTrue({C.key_of([Fr(z) for z in T]) for T in PROBE[Fr(-13, 4)]} <= keys)
+        with open(root / "mubox_state.json") as fh:
+            box = json.load(fh)["boxes"]["2000:2"]
+        self.assertEqual(box["p_done"], 8)
+        # the m-box treats the imported curves as done (dup / dup_t), and adds no duplicate triple
+        n_t = len(self.lines(st.triples))
+        O.run_curves(3, root, {"d_height": 2000, "s_height": 30.0})
+        box_recs = [r for r in self.lines(st.curves) if "index" in r]
+        self.assertEqual(sorted(r["index"] for r in box_recs), list(range(len(O.m_values(3)))))
+        imported_keys = {r["key"] for r in self.lines(st.curves) if "index" not in r}
+        self.assertFalse([r for r in box_recs if r["type"] == "curve" and r["key"] in imported_keys])
+        self.assertTrue([r for r in box_recs if r.get("first_index") == "import"])
+        trs = self.lines(st.triples)
+        self.assertEqual(len(trs), len({r["key"] for r in trs}))
+        self.assertEqual(len(trs), n_t)
+        summ = O.summarize(root)
+        self.assertEqual(summ["curves_imported_stage1b"]["curves"], len(imported_keys))
+        self.assertEqual(summ["triples_by_origin"].get("mubox"), n_t)
+
+    def test_import_on_known_curve_and_cli(self):
+        root = self.tmp / "o4"
+        O.run_curves(4, root, {"d_height": 2000, "s_height": 30.0})
+        st = O.Store(root)
+        k2 = C.key_of([Fr(z) for z in T2])
+        trs = self.lines(st.triples)
+        box_index = [r for r in trs if r["key"] == k2][0]["curve_index"]
+        # simulate a triple the m-box missed on a recorded curve: drop it, then import it
+        with open(st.triples, "w") as fh:
+            for r in trs:
+                if r["key"] != k2:
+                    fh.write(json.dumps(r) + "\n")
+        n_c = len(self.lines(st.curves))
+        src = self.tmp / "in.jsonl"
+        with open(src, "w") as fh:
+            fh.write(json.dumps({"elements": list(T2)}) + "\n")
+            fh.write(json.dumps({"labelled": list(T1)}) + "\n")      # already present: skipped
+            fh.write(json.dumps({"key": ["1", "3", "8"]}) + "\n")    # R of order != 4: rejected
+        self.assertEqual(O.main(["import", str(src), "--root", str(root), "--kind", "theory"]), 0)
+        self.assertEqual(len(self.lines(st.curves)), n_c)          # the curve record is kept
+        new = [r for r in self.lines(st.triples) if r["key"] == k2]
+        self.assertEqual(len(new), 1)
+        self.assertEqual(new[0]["curve_index"], box_index)
+        self.assertEqual(new[0]["curve_origin"], "m-box")
+        self.assertIn("import:theory", new[0]["sources"])
+        self.assertEqual(new[0]["origin"]["kind"], "theory")
+        again = O.import_triples([([Fr(z) for z in T2], {"kind": "theory"})], root)
+        self.assertEqual((again["new_triples"], again["already_present"]), ([], 1))
 
 
 @unittest.skipUnless(HAVE_PARI, "cypari2/gmpy2 missing")

@@ -1,0 +1,17 @@
+  ***   Warning: new maximum stack size = 2000003072 (1907.352 Mbytes).
+  ***   Warning: increasing stack size to 16000000.
+hub ['-4004/1665', '-216/185', '-25900/690561']: rank 5 [5,5] certified=True torsion [2, 2] translates 1 regulator 335 (MW 0.3s)
+  150000 points (visited 161893, radius 1021.7672980449871, complete True) in 11.8s
+  sieve: 11249925000 pairs -> 133178 survivors -> 133173 edges (3.61s sieve, 0.54s exact)
+  objects: 2 K3, 1 K4-e, 0 K4, 0 multi; 18.4s total
+hub             ['-4004/1665', '-216/185', '-25900/690561']  (id abdfc264aa328fdf)
+rank            5 [5,5] certified=True torsion [2, 2] translates 1 regulator 335.046 saturation < 1000
+points          150000 kept (161893 visited) region radius 1021.7672980449871 complete=True certified=True
+sieve           11249925000 pairs -> 133178 survivors -> 133173 edges (133169 R-edges, 4 other, 0 zero-square)
+checks          R-pairs 133169/133169 confirmed (R in <G, E_tors>); random sample 20000 pairs (0 true)
+objects         {'K3': 2, 'K4_minus_edge': 1, 'K4': 0, 'quintuple_multi': 0}
+  almost_septuple  Q=['-4004/1665', '-216/185', '-25900/690561', '-7344/185', '-518/45'] x=-100/333 y=-166600/37  [verifiers ok=True] known: Gibbs 2016 almost-septuple (seed 3)
+  sextuple         ['-4004/1665', '-216/185', '-25900/690561', '-7344/185', '-100/333', '-518/45']  [verifiers ok=True] known: Gibbs 2016 almost-septuple (seed 3) + 100/333
+  sextuple         ['-4004/1665', '-216/185', '-25900/690561', '-7344/185', '-518/45', '-166600/37']  [verifiers ok=True] known: Gibbs 2016 almost-septuple (seed 3) + 166600/37
+coverage        Every x != 0, x not in T, with T u {x} Diophantine (0 accepted as a square), whose point on E_{-4004/1665,-216/185,-25900/690561} has canonical height hhat <= 1021.767298, is among the 150000 hub points. Hence every sextuple T u {u,v,w}, almost-septuple (T u {u,v}; x, y) and septuple T u {u1,..,u4} whose non-hub elements all have hhat <= 1021.767298 on E_{-4004/1665,-216/185,-25900/690561} is listed (as a K3, a K4 minus an edge, a K4), under assumptions (A1)-(A4).
+timing          {'mw_seconds': 0.332, 'enumeration_seconds': 11.755, 'points_per_second': 14140.473, 'residue_seconds': 0.709, 'sieve_seconds': 3.608, 'confirm_seconds': 0.537, 'checks_seconds': 0.935, 'graph_seconds': 0.409, 'verify_seconds': 0.088, 'total_seconds': 18.376}

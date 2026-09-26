@@ -1,0 +1,200 @@
+{
+ "type": "order4_search",
+ "key": "-1804905587660/300003572259,-7168544140/1344977811,-2341640831/14182245060",
+ "id": "abfb7113fe433c5e",
+ "triple": [
+  "-1804905587660/300003572259",
+  "-7168544140/1344977811",
+  "-2341640831/14182245060"
+ ],
+ "params": {
+  "height1": 5000.0,
+  "points": 10000,
+  "height_cap": 12000.0,
+  "saturation_bound": 1000,
+  "max_effort": 3,
+  "mw_timeout": 300.0,
+  "quotient_timeout": 60.0,
+  "sample_full": 64
+ },
+ "started_utc": "2026-09-26T00:21:59+00:00",
+ "checks": {
+  "diophantine": true,
+  "zero_square": false,
+  "labellings": 1,
+  "A": "-1804905587660/300003572259",
+  "order_R": 4,
+  "twoR_is_minus_inv_A": true,
+  "ok": true
+ },
+ "labelling": {
+  "A": "-1804905587660/300003572259",
+  "B": "-7168544140/1344977811",
+  "C": "-2341640831/14182245060"
+ },
+ "mw": {
+  "rank_lower": 1,
+  "rank_upper": 3,
+  "rank_certified": false,
+  "rank_effort": 3,
+  "points_added_to_ellrank": [],
+  "generators": [
+   [
+    "0",
+    "317493152126137144466677002073767480505886421988134009390648961901340"
+   ]
+  ],
+  "generator_heights": [
+   15.741189101004286
+  ],
+  "regulator": 15.741189101004286,
+  "torsion_structure": [
+   8,
+   2
+  ],
+  "saturation_bound": 1000,
+  "phi_rank": 3,
+  "P_coords": [
+   -1
+  ],
+  "coset_torsion_indices": [
+   0,
+   4,
+   8,
+   12
+  ],
+  "lambda_min": 15.741189101004286,
+  "isogeny_status": "ok"
+ },
+ "mw_seconds": 14.367,
+ "enumeration": {
+  "B": 5000.0,
+  "attempts": [
+   {
+    "B": 5000.0,
+    "visited": 36,
+    "stopped_by_cap": false,
+    "seconds": 0.029
+   }
+  ],
+  "complete": true,
+  "seconds": 0.029,
+  "cycles_visited": 9
+ },
+ "coverage_radius": null,
+ "coverage_statement": "NO COVERAGE CLAIM (rank not certified)",
+ "stats": {
+  "cycles": 9,
+  "tested": 8,
+  "degenerate": {
+   "zero": 1
+  },
+  "zero_square_cycles": 0,
+  "diagonals_tested": 16,
+  "diag_square": {
+   "02": 0,
+   "13": 0
+  },
+  "sample_full_checked": 8,
+  "sample_closed_form": 8,
+  "translate_set_checks": 9,
+  "depth_hist": {
+   "7": 2,
+   "0": 11,
+   "9": 1,
+   "18": 1,
+   "1": 1
+  },
+  "max_height": 4549.2036501902385,
+  "max_digits": 3975
+ },
+ "hits": [],
+ "near_misses": [],
+ "s_cycle": {
+  "values": [
+   "1882046141066133/11519155084198420",
+   "-500855054548728123/845488926268736980",
+   "-2286739282005684649/51545386921219740"
+  ],
+  "diagonal_square": false,
+  "sextuple": false,
+  "v": [
+   1
+  ],
+  "height": 15.741189101004286
+ },
+ "quotients": {
+  "C": {
+   "status": "ok",
+   "cubic": [
+    "47483503588178537533780/10191366283649838133797",
+    "1952321319180101243322769705239262/65041404358924564039278955031769",
+    "-205263360054021473240864257/20994214544318666555621820",
+    "300996930772293608161/388668894587623172961"
+   ],
+   "lower": 3,
+   "upper": 3,
+   "points_found": 3,
+   "torsion_structure": [
+    2
+   ],
+   "S_image_order": 0,
+   "seconds": 0.385
+  },
+  "D": {
+   "status": "ok",
+   "cubic": [
+    "7171182800610880717680467465876070400000/6516502947426371578988197079150247493899",
+    "1863950434159636716367396069993841969734770859009/67178333231653930195022945463979886374005008400",
+    "-157254856133741800322460213078890017/206947187225732213177498786900035710",
+    "-5222074949979949683107074714159/7662485712646944307995089809041"
+   ],
+   "lower": 3,
+   "upper": 3,
+   "points_found": 2,
+   "torsion_structure": [
+    2
+   ],
+   "S_image_order": 0,
+   "A_point_order": 0,
+   "seconds": 0.444
+  },
+  "k": "-146512377380457105271/25192392169141944540"
+ },
+ "rigorous": null,
+ "quotient_seconds": 0.828,
+ "status": "done",
+ "seconds": 15.225,
+ "finished_utc": "2026-09-26T00:22:14+00:00",
+ "triple_record": {
+  "m": "-109/62",
+  "t": "17236/18871",
+  "curve_key": "56361720,58035720,236370751",
+  "n": [
+   58035720,
+   56361720,
+   236370751
+  ],
+  "W": "197842318587/4813",
+  "sources": [
+   "D_reduced_height",
+   "import:mubox",
+   "lattice_S"
+  ],
+  "S_height": 15.741189101004286,
+  "rank_bounds": [
+   1,
+   3
+  ],
+  "regular": false
+ },
+ "code_sha256": {
+  "src/p02/order4.py": "f98b711d9342fded",
+  "src/p02/mw.py": "e081738a4b32ca9f",
+  "src/p02/corpus.py": "dd81ba573c907483",
+  "src/p02/hub.py": "db98d412934a9865",
+  "src/p02/regular.py": "b8ecb55f73b4c66c",
+  "verifiers/p02_verify.py": "4d0c6c5efd1e3fc8",
+  "verifiers/p02_verify.c": "ce279b794fa602e6"
+ }
+}
