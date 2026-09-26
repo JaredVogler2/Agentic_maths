@@ -246,14 +246,14 @@ training n <= 5 = 263 objects; 940 prefix-tree nodes, 44,095 variables, 426,220 
 * Number of distinct full keys at n <= 5 (n <= 6): Magog A 74 (146), B 345 (1379), D w=1 423 (1789),
   D w=2 1254 (10496); Gog A 66 (113), B 346 (1314), D w=1 401 (1565), D w=2 1231 (10070).
 
-### 5.2 Existence in full mode (stage 1; `adaptive.py`, grid `grids/k3_stage1.json`, data `k3_stage1.jsonl`)
+### 5.2 Existence in full mode (stage 1; `adaptive.py`; grids `grids/k3_stage1_*_m.json`; data `k3_stage1_*_m.jsonl`)
 
 Question: is there ANY transducer of the class T(dir, q, w, P_L) in full mode (the table may depend on the full
 key of library L) that is a bijection Magog(n,3) -> Gog(n,3) (MG) or Gog(n,3) -> Magog(n,3) (GM) for every
 training n? Rules y = x_{r'}[s+d] + c, |d| <= w, c in [-2, 2]; no position information beyond the library's
 flags. Monotonicity (the classes are nested in q, w, L, and a larger training set is a stronger requirement) is used
-to skip implied runs. Stages: n <= 4 (60 s), then n <= 5 (180 s + 60 s hard limit), complete eager injectivity,
-CaDiCaL 1.5.3. Results (U = UNSAT, S = SAT, T = timeout, (i) = implied):
+to skip implied runs. Stages: n <= 4 (60 s), then n <= 5 (180 s + 60 s hard limit; 120 s + 60 s for the MG-RL
+series), complete eager injectivity, CaDiCaL 1.5.3.
 
 **Pigeonhole effect and the marginals.** Without the marginal constraints, several tiny UNSAT instances were out of
 reach (e.g. GM, RL, w = 1, D, q = 1, n <= 4: 163 nodes, 44,367 clauses, no answer in 120 s): injectivity is a
@@ -277,6 +277,7 @@ with the marginals; training sets {3,4} ("n <= 4") and {3,4,5} ("n <= 5"); `summ
 | MG, RL, w1, D | n <= 4 | S 1 s | S (i) | S (i) | S (i) | S (i) |
 | MG, RL, w1, D | n <= 5 | T 180 s | | | | |
 | MG, RL, w2, D | n <= 4 | S (i) | S (i) | S (i) | S (i) | S (i) |
+| MG, RL, w2, D | n <= 5 | T 180 s | | | | |
 | GM, RL, w1, A | n <= 4 | **U 0 s** | **U 0 s** | **U 0 s** | **U 0 s** | **U 0 s** |
 | GM, RL, w1, D | n <= 4 | **U 0 s** | **U 0 s** | **U 0 s** | **U 0 s** | **U 0 s** |
 | GM, RL, w2, D | n <= 4 | S 0 s | S (i) | S (i) | S (i) | S (i) |
@@ -291,11 +292,8 @@ with the marginals; training sets {3,4} ("n <= 4") and {3,4,5} ("n <= 5"); `summ
 UNSAT at n <= 5 implies UNSAT at n <= 6 (the training set only grows); no n <= 6 run was made for a class that is
 SAT or undecided at n <= 5 (4862 more objects; beyond the budget with the complete encoding). q = 5 is covered by
 q = 6 where q = 6 is UNSAT. The held-out columns of the task (n = 7, 8 for SAT solutions) are moot here: every SAT
-solution is a full-mode table trained on n <= 4 and is undefined on unseen keys (see below); stage 2 is the
-generalisation test.
-
-Every SAT solution of full mode trained on n <= 4 is undefined on essentially all of n = 6 (4862 of 4862 objects hit
-an unseen key): full-mode tables are lookup tables, as expected; generalisation is the job of stage 2.
+solution is a full-mode table trained on n <= 4, and each is undefined on all 4862 objects of n = 6 (unseen keys):
+full-mode tables are lookup tables, as expected; stage 2 is the generalisation test.
 
 **Conclusions of stage 1 (VERIFIED_FINITE_RESULT for the stated classes; UNSAT verdicts at n <= 4 in the RL rows
 cross-checked with CP-SAT, sec. 6a).**
@@ -310,9 +308,9 @@ cross-checked with CP-SAT, sec. 6a).**
 
 **Diagnostic, GM with RL scan at w = 1.** The obstruction is at n = 4 alone: with training set {4} only, q = 6 and
 the finest w = 1 key (library D) the instance is UNSAT (0.0 s); with {3} alone it is SAT; at w = 2 the set {4} alone
-is SAT. In an RL scan the first processed column is s = n (one entry, state 0 fixed), and at w = 1 the transducer
-has seen only columns n-1, n when it must output y_{1,n}; Bettinelli's k = 2 inverse Psi is RL with w = 1, so this
-k = 2 pattern does not lift to k = 3 at w = 1 in this class.
+is SAT. A plausible reading (not proved): in an RL scan the first processed column is s = n (one entry, state 0
+fixed), and at w = 1 the transducer has seen only columns n-1 and n when it must output y_{1,n}. Bettinelli's k = 2
+inverse Psi is RL with w = 1, so this k = 2 pattern does not lift to k = 3 at w = 1 in this class.
 
 ### 5.3 Occam search (stage 2; grid `grids/k3_stage2.json`, data `k3_stage2.jsonl`)
 
@@ -452,9 +450,13 @@ All commands from `src/p06/synth/r8/`, at `nice -n 5`, one core each:
 * positive control: `python3 runs.py ../../../../results/P06/synth/r8/grids/pc_gen2_GM_RL_q3_m4_n5.cfg.json OUT.json`
   (the recorded run was stopped during the minimality proof and post-processed with
   `python3 runs.py --from-checkpoint CFG ckpt/pc_gen2_GM_RL_q3_m4_n5.jsonl OUT.json`); frozen specs in
-  `results/P06/synth/r8/pc_gen2_GM_frozen_specs.json`;
+  `results/P06/synth/r8/pc_gen2_GM_frozen_specs.json`. That run predates the eager all-pairs injectivity (now the
+  default for n with at most 450 objects); add `"eager_max": 0` to the config to reproduce its CEGAR setting;
 * certificates and both checkers: `R8_SCRATCH=DIR python3 certs.py ../../../../results/P06/synth/r8/pc_gen2_GM_frozen_specs.json r8_pc_gm 3 8 --reference-bettinelli`;
-* grids: `python3 adaptive.py GRID.json OUT.jsonl` for `grids/k3_stage1_GM_m.json`, `grids/k3_stage1_MG_m.json`,
-  `grids/t2star_stage1.json`; `python3 table.py grids/k3_stage2.json OUT.jsonl --timeout 300`;
+* grids: `python3 adaptive.py GRID.json OUT.jsonl` for `grids/k3_stage1_GM_m.json`, `grids/k3_stage1_MG_m.json`
+  (stopped after the MG-LR series), `grids/k3_stage1_MGRL_m.json`, `grids/t2star_stage1.json`; `python3 table.py grids/k3_stage2.json OUT.jsonl --timeout 300`;
   `python3 summarize.py OUT.jsonl` prints the tables;
-* CP-SAT cross-check: `python3 cpsat_check.py ../../../../results/P06/synth/r8/grids/cpsat_cross.json 120`.
+* CP-SAT cross-check: `python3 cpsat_check.py ../../../../results/P06/synth/r8/grids/cpsat_cross.json 120`, then
+  `cpsat_cross3.json` (with marginals) and `cpsat_cross2.json` (T2*, q = 3, 6) with 150-180 s; all rows in
+  `results/P06/synth/r8/cpsat_cross.jsonl`.
+* Budget used: about 2.5-3 CPU-hours in total over both sessions (1-2 processes at nice 5).
