@@ -1,6 +1,6 @@
 {
- "created_utc": "2026-09-26T01:22:49+00:00",
- "started_utc": "2026-09-26T01:22:36+00:00",
+ "created_utc": "2026-09-26T01:31:59+00:00",
+ "started_utc": "2026-09-26T01:31:46+00:00",
  "format_version": 1,
  "sources": {
   "ratio": {
@@ -57,6 +57,7 @@
    "sextuples_distinct_as_sets": 2001,
    "sextuples_distinct_up_to_sign": 2001,
    "quintuples_with_2_or_more_extensions": 37,
+   "max_extensions_of_one_quintuple": 2,
    "almost_septuples_implied": 37,
    "same_sign_almost_septuples": 11,
    "author_codes": {
@@ -408,6 +409,16 @@
   "corpus_sextuples_in_ratio_html": 14,
   "corpus_sextuples_in_any_public_list": 125,
   "corpus_sextuples_flagged_novel_but_public": 112,
+  "corpus_sextuples_public_only_via_ratio_html": [
+   {
+    "key": "-7/6,-15/14,-201715143251025578282013360/191025652605458897388287161,28016255787642946981919458/45679215332619641097811101,16/21,682169558073146933103328560/833143872544491452774840761",
+    "novel_flag_in_corpus": true,
+    "corpus_source": "hub",
+    "ratio_labels": [
+     "Dujella, ratio.html section 5.2 (listed sextuple 9: sextuples containing the triple {15/14, -16/21, 7/6} ('some of them are'))"
+    ]
+   }
+  ],
   "corpus_sextuples_in_rathbun_by_source": {
    "('known.py', '')": 13,
    "('seedfile', 'dkms.jsonl')": 3,
@@ -465,6 +476,22 @@
    "corpus_not_in_rathbun_at_or_below_rathbun_max": 811,
    "corpus_not_in_rathbun_above_rathbun_max": 1300,
    "rathbun_max": 46.987181,
+   "corpus_not_in_rathbun_by_band": {
+    "<= Rathbun p10": 0,
+    "<= Rathbun median": 12,
+    "<= Rathbun p90": 140,
+    "<= Rathbun max": 659,
+    "> Rathbun max": 1300
+   },
+   "corpus_not_in_rathbun_by_band_note": "bands are disjoint: (previous bound, bound]",
+   "corpus_not_in_rathbun_at_or_below_rathbun_max_by_source": {
+    "('known.py', '')": 4,
+    "('miner:Q4', '')": 1,
+    "('seedfile', 'dkms.jsonl')": 42,
+    "('seedfile', 'dkms_fast.jsonl')": 41,
+    "('seedfile', 'order3.jsonl')": 719,
+    "('seedfile', 'seeds_typeab.jsonl')": 4
+   },
    "corpus_not_in_rathbun_lowest": [
     {
      "key": "-47025/46592,-5929/6240,-507/770,21321/40040,2560/3003,80535/84568",
@@ -651,7 +678,7 @@
  },
  "manifest": {
   "format_version": 1,
-  "created_utc": "2026-09-26T01:22:45+00:00",
+  "created_utc": "2026-09-26T01:31:55+00:00",
   "files": {
    "almost_septuples_public.jsonl": "8976363fd967b2c57e8f8b7133badf41e1ba8077396892b6458f7007f449e5cd",
    "sextuples_rathbun.jsonl": "64f554d6790d174e0cdb21daa82e1b87a54a1a3d63e98d9be00340d198f72dd1",
@@ -662,5 +689,60 @@
    "ratio": "d642042e3a1cc5ee06745e36521434065cc15636929e8aa1f913b0c1d2e86d9b",
    "rathbun": "426551f283946c238e0b2ff54b8d2c1454b1717f701dca7862fd8c98892af933"
   }
+ },
+ "hub_list": {
+  "created_utc": "2026-09-26T01:31:59+00:00",
+  "sources": [
+   "public_almost"
+  ],
+  "public_lists": "results/P02/public/almost_septuples_public.jsonl",
+  "public_manifest_sha256": "739fdcb26d3474acde8e3335e7e25a505b91a48c5267f6884dbc17e32e867fd9",
+  "almost_septuples": 37,
+  "candidates": 1090,
+  "candidates_inside_Q": 366,
+  "excluded_already_run": 130,
+  "excluded_certified": 130,
+  "excluded_uncertified_only": 0,
+  "excluded_inside_Q": 46,
+  "excluded_by_run": {
+   "deep": 11,
+   "s2_deep2_r4": 2,
+   "s2_deep2_r5": 4,
+   "s2_t0_n100k": 26,
+   "s2_t0_n125k": 16,
+   "s2_t0_n150k": 38,
+   "s2_t0_n200k": 22,
+   "s2_t0_n75k": 11,
+   "s2_t0_r3": 6,
+   "tier01": 130
+  },
+  "runs_dir": "results/P02/hub/runs",
+  "runs_scanned": [
+   "corpus",
+   "deep",
+   "order4",
+   "s2_corpus2",
+   "s2_deep2_r4",
+   "s2_deep2_r5",
+   "s2_miner_r3",
+   "s2_miner_r4",
+   "s2_o4k",
+   "s2_o4k1",
+   "s2_o4k2",
+   "s2_p4r3",
+   "s2_t0_n100k",
+   "s2_t0_n125k",
+   "s2_t0_n150k",
+   "s2_t0_n200k",
+   "s2_t0_n75k",
+   "s2_t0_r3",
+   "tier01",
+   "tier01u"
+  ],
+  "hubs_in_runs": 1284,
+  "written": 960,
+  "written_inside_Q": 320,
+  "tier": "0 for all (sub-triples of almost-septuples, as hub.TIER_ORDER['almost'])",
+  "file": "hubs_public_almost.jsonl"
  }
 }

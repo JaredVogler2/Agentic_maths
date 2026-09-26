@@ -62,6 +62,14 @@ canonical Q4 (corpus.canonical_with_extensions).  Implied almost-septuples are f
 the 5-subsets of the sextuples by key_of, with each sixth element taken in the orientation of the
 canonical quintuple, so sextuples that share a quintuple only up to sign are grouped too.
 
+Counts (build of 2026-09-26; summary.json).  ratio.html: 18 stated almost-septuples, 20 with the
+two implied by the DKP quadruple.  Rathbun: 2001 sextuples (2001 up to sign), 37 quintuples with
+two extensions, hence 37 almost-septuples.  Matching quintuples as exactly equal sorted sets gives
+33 (the prior-art verifier's count, and Rathbun's own "33 pairs"); the other 4 pairs of rows share
+the quintuple only up to global sign (rows 462/1746, 1955/174, 1649/1073, 152/1675), and rows
+1955/174 give ratio.html's DKP almost-septuple 10.  Union: 37 (the prior-art report's 34, plus the
+3 cross-sign sets that ratio.html does not state).  Every set is a consequence of published data.
+
 Verification
 ------------
 Every object is checked by BOTH repository verifiers (verifiers/p02_verify.py and the C+GMP
@@ -1068,6 +1076,20 @@ def build(out: Path = PUBLIC_DIR, sources: Optional[Path] = None, corpus_root: P
         "corpus_not_in_rathbun_above_rathbun_max": sum(1 for h in only_c if h > rmax),
         "rathbun_max": rmax,
     }
+    qr = heights["rathbun_all"]
+    bands = [("<= Rathbun p10", qr["p10"]), ("<= Rathbun median", qr["median"]), ("<= Rathbun p90", qr["p90"]),
+             ("<= Rathbun max", rmax)]
+    cnt, lo = {}, None
+    for name, hi in bands:
+        cnt[name] = sum(1 for h in only_c if (lo is None or h > lo) and h <= hi)
+        lo = hi
+    cnt["> Rathbun max"] = sum(1 for h in only_c if h > rmax)
+    heights["corpus_not_in_rathbun_by_band"] = cnt
+    heights["corpus_not_in_rathbun_by_band_note"] = "bands are disjoint: (previous bound, bound]"
+    heights["corpus_not_in_rathbun_at_or_below_rathbun_max_by_source"] = _count_by(
+        (corp_sx[k].get("provenance", {}).get("source"),
+         os.path.basename(corp_sx[k].get("provenance", {}).get("seed_file") or ""))
+        for k, h in h_c.items() if k not in h_r and h <= rmax)
     low_missing = sorted(((h, k) for k, h in h_c.items() if k not in h_r and h <= rmax))[:25]
     heights["corpus_not_in_rathbun_lowest"] = [{"key": k, "max_naive_height": h,
                                                 "source": corp_sx[k].get("provenance", {}).get("source"),
@@ -1095,6 +1117,11 @@ def build(out: Path = PUBLIC_DIR, sources: Optional[Path] = None, corpus_root: P
         "corpus_sextuples_in_any_public_list": sum(1 for k in corp_sx if k in rath_keys or k in ratio_keys),
         "corpus_sextuples_flagged_novel_but_public": sum(1 for k, r in corp_sx.items()
                                                          if r.get("novel") and (k in rath_keys or k in ratio_keys)),
+        "corpus_sextuples_public_only_via_ratio_html": [
+            {"key": k, "novel_flag_in_corpus": corp_sx[k].get("novel"),
+             "corpus_source": corp_sx[k].get("provenance", {}).get("source"),
+             "ratio_labels": next(r["labels"] for r in ratio_recs if r["key"] == k)}
+            for k in sorted(corp_sx) if k in ratio_keys and k not in rath_keys],
         "corpus_sextuples_in_rathbun_by_source": _count_by(
             (corp_sx[k].get("provenance", {}).get("source"), os.path.basename(
                 corp_sx[k].get("provenance", {}).get("seed_file") or "")) for k in corp_sx if k in rath_keys),
@@ -1135,6 +1162,7 @@ def build(out: Path = PUBLIC_DIR, sources: Optional[Path] = None, corpus_root: P
             "sextuples_distinct_up_to_sign": len(rath_recs),
             "quintuples_with_2_or_more_extensions": sum(1 for e in quintuple_extensions(rath_sets).values()
                                                         if len(e) >= 2),
+            "max_extensions_of_one_quintuple": max(len(e) for e in quintuple_extensions(rath_sets).values()),
             "almost_septuples_implied": n_rath_implied,
             "same_sign_almost_septuples": sum(1 for r in almost_recs if r["in_rathbun"] and r["signs"]["same_sign"]),
             "author_codes": zp["authors"],
@@ -1463,6 +1491,17 @@ def write_hub_list(out_path: Path = PUBLIC_DIR / HUB_LIST_FILE, root: Path = PUB
 # ----------------------------------------------------------------------------
 # CLI
 # ----------------------------------------------------------------------------
+def _record_hub_list(out: Path, meta: dict) -> None:
+    """Copy the hub-list counts into summary.json (key "hub_list")."""
+    p = Path(out) / SUMMARY_FILE
+    if not p.exists():
+        return
+    s = json.loads(p.read_text())
+    s["hub_list"] = {k: v for k, v in meta.items() if k not in ("parents", "rule", "type")}
+    s["hub_list"]["file"] = HUB_LIST_FILE
+    C.atomic_write(p, (json.dumps(s, indent=1, default=str) + "\n").encode())
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     ap = argparse.ArgumentParser(description="P02 public (third-party) lists: build, check, hub list")
     ap.add_argument("command", choices=("build", "hubs", "check", "summary"))
@@ -1479,10 +1518,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         if rc == 2:
             print("SEPTUPLE CANDIDATE: %s" % json.dumps(summ, default=str)[:4000])
             return 2
-        write_hub_list(out / HUB_LIST_FILE, out, Path(args.runs))
+        _record_hub_list(out, write_hub_list(out / HUB_LIST_FILE, out, Path(args.runs)))
         return rc
     if args.command == "hubs":
-        write_hub_list(out / HUB_LIST_FILE, out, Path(args.runs))
+        _record_hub_list(out, write_hub_list(out / HUB_LIST_FILE, out, Path(args.runs)))
         return 0
     if args.command == "check":
         return check(out)[0]
