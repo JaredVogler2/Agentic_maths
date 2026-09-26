@@ -2,7 +2,7 @@
 
 Scout: number-theory scout (take2 cycle, Prompt2 sections 1, 4, 22)
 Date: 2026-09-26
-Status of this file: IN PROGRESS (written incrementally; sections are appended as each candidate is checked)
+Status of this file: COMPLETE for this scouting pass (2026-09-26); written incrementally
 
 Provisional keys only (prefix `NT-`). No `T2-Nxx` IDs are assigned here; those are assigned later in
 `SCOUTING/CANDIDATE_POOL.md`. No bare repository `Pxx` names are used for take2 problems.
@@ -20,7 +20,13 @@ means novelty is established (NOVELTY_REQUIRES_EXPERT_REVIEW applies to every ca
 ## Index of candidates
 | provisional key | section title | target type | U(P) |
 |---|---|---|---|
-| _(filled as candidates are appended)_ | | | |
+| NT-COVER-LADDER | extremal distinct covering systems with fixed least modulus (M(6) >= 168?, L_min(8), HKLT problems; + (d) squarefree least modulus 3) | classification / construction | MEDIUM |
+| NT-HL2-CROSSOVER | first x with rho*(x) > pi(x) (least k with H(k) < p_k; 2331 <= x* <= 3159) | construction / finite-extension | MEDIUM-LOW |
+| NT-LEHMER-DEG | Lehmer's problem: extend 2008 exhaustive Mahler-measure ranges (deg 46/56/58) | finite-extension | MEDIUM-LOW |
+| NT-PPN-ZNAM | primary pseudoperfect numbers / Znám's problem after Wang's 9-factor example (uniqueness, enumeration, r >= 11) | classification / construction | MEDIUM-LOW |
+| NT-R3-212 | exact r_3(N) beyond N = 211 (is r_3(212) = 43?) | finite-extension | LOW-MEDIUM |
+| NT-INTCPLX-2A3B | integer complexity: verify ||2^a 3^b|| = 2a + 3b beyond a <= 48 | finite-extension (counterexample possible) | LOW-MEDIUM |
+| NT-SPOOF-7 | positive odd spoof perfect (Descartes-type) factorizations with seven bases | classification / construction | MEDIUM-LOW |
 
 ## Candidates
 
@@ -63,7 +69,8 @@ means novelty is established (NOVELTY_REQUIRES_EXPERT_REVIEW applies to every ca
 - **Strongest known result.** M(2..5) = 12, 36, 60, 108 (Krukenberg; Dalton–Trifonov; Klein); M(6) <= 168.
   L_min(2..7) = 12, 120, 360, 1440, 5040, 10080. For m = 8: a covering with L = 2^5·3^2·5^2·7 = 50400 is attributed
   to Krukenberg in Dalton–Trifonov's table (to be re-verified), and HKLT give m = 8 with L = 2^8·3^3·5^2 = 172800;
-  lower bound for L_min(8) only the trivial one from L_min(7) (not stated anywhere as proven; check).
+  no published lower bound specific to m = 8; the trivial one: adding a modulus-7 congruence to an m = 8 covering gives
+  an m = 7 covering, so lcm(L, 7) >= 10080 (check the literature before relying on anything stronger).
   Largest known minimum modulus overall: 42 (Owens 2014); upper bound 616000 (Balister–Bollobás–Morris–Sahasrabudhe–Tiba).
 - **Known computational range.** Integer programming (Gurobi) on sets of ~100 moduli (McNew–Setty 2025; Klein 2025;
   Zhang–Zhang 2026). No SAT/DRAT-certified nonexistence proofs found in these papers (Gurobi infeasibility is not an
@@ -74,11 +81,11 @@ means novelty is established (NOVELTY_REQUIRES_EXPERT_REVIEW applies to every ca
   Repository SAT tooling for congruence problems exists (`src/p04/sat_solver.py`, T2-R05 `cert_m4/`).
 - **Likely certificate type.** Existence: explicit congruence list (verify by checking coverage of Z/L; L <= ~10^6
   for these sub-targets is instant). Nonexistence: DRAT/LRAT proof per candidate L, or a checkable branching certificate.
-- **Estimated computational cost.** (b): candidate L values between 10080 and 50400 that are multiples-of-8-compatible
-  and pass the reciprocal-sum filter; each is an ILP/SAT instance with <= ~100 moduli and L clauses (L <= 5·10^4): small
+- **Estimated computational cost.** (b): candidate L < 50400 whose divisors >= 8 have reciprocal sum >= 1 (the
+  reciprocal-sum filter), taken in increasing order; each is an ILP/SAT instance with <= ~100 moduli and L clauses (L <= 5·10^4): small
   individually; the hard cases are "near-covers" (per Zhang–Zhang). Plausibly CPU-hours, not CPU-years — UNMEASURED,
-  needs a pilot. (a): L up to lcm of 7-smooth moduli <= 167 (about 6·10^7 before fibre decomposition) — needs CRT
-  decomposition; unknown cost. (c) Problem 3: stated infeasible by ILP — likely out of reach.
+  needs a pilot. (a): the simple pruning lemma removes primes >= 13 but not 11 (14 usable multiples of 11 in [6, 167]), so
+  L | 2^7·3^4·5^3·7^2·11^2 ~ 7.7·10^9 — far too large for a flat encoding; needs CRT-fibre decomposition; unknown cost. (c) Problem 3: stated infeasible by ILP — likely out of reach.
 - **Estimated conceptual difficulty.** Low–moderate for (b) (pure finite computation + standard filters); moderate for (a).
 - **Obvious attack vectors.** Reproduce L_min(7) = 10080 with SAT (sanity check) -> enumerate candidate L for m = 8 in
   increasing order with filters -> SAT with DRAT proofs; local search / SAT for an m = 8 covering with L < 50400;
@@ -258,7 +265,7 @@ means novelty is established (NOVELTY_REQUIRES_EXPERT_REVIEW applies to every ca
   monotone under L | L'. So the question is a ladder of finite instances L = 2·3·5·7·11·13·17·... (and sub-products).
 - **Pilot (this scout, 2026-09-26; EXPERIMENTAL_OBSERVATION, no DRAT proof kept).** Naive CNF (one residue variable per
   (d, r), sequential-counter at-most-one per modulus, one coverage clause per x mod L, translation symmetry fixed by
-  r_L = 0; script `take2/SCOUTING/` not saved, scratchpad only): CaDiCaL reports UNSAT for L = 210 (14 moduli, sum 1/d =
+  r_L = 0; generator saved as `take2/SCOUTING/nt_pilots/sqfree_cover_dimacs.py L out.cnf`, solved with `cadical -t 140`): CaDiCaL reports UNSAT for L = 210 (14 moduli, sum 1/d =
   1.243) in 38.6 s, and UNKNOWN after 140 s for L = 2310 (30 moduli, sum 1/d = 1.492). Plain CDCL therefore does not
   scale; a CRT-fibre recursion (branch on the residues of the moduli divisible by the largest prime, recurse on the
   fibres) or ILP à la McNew–Setty is needed. Simpson–Zeilberger (1991), "Necessary conditions for distinct covering
@@ -301,3 +308,118 @@ means novelty is established (NOVELTY_REQUIRES_EXPERT_REVIEW applies to every ca
 - **Qualitative U(P).** LOW-MEDIUM. Perfect fit on finiteness and certificates, but small mathematical payoff per term and
   an active competitor.
 
+### Candidate NT-INTCPLX-2A3B — integer complexity of 2^a 3^b beyond a <= 48
+
+- **Exact statement.** ||n|| = least number of 1's needed to write n with +, × and parentheses. Conjecture (Selfridge's
+  question for 2^a; general form attributed to Arias de Reyna, restated by Altman): ||2^a 3^b|| = 2a + 3b for all
+  a, b >= 0 not both 0. Universal: one counterexample (a, b) resolves it negatively. Finite sub-target: verify the
+  identity for all b and all a <= A with A well beyond 48 (each fixed a is a finite computation by Altman's theory).
+- **Source.** H. Altman, "Integer complexity: algorithms and computational results", Integers 18 (2018) #A45,
+  arXiv:1606.03635 (v2 21 Dec 2017), https://arxiv.org/abs/1606.03635 (abstract accessed 2026-09-26, verbatim: "we use it
+  to verify that ||2^k 3^l|| = 2k+3l for k <= 48 and arbitrary l ... An implementation of these algorithms in Haskell is
+  available."). K. Amano, "Integer complexity and mixed binary-ternary representation", ISAAC 2022, LIPIcs 248, #29,
+  https://drops.dagstuhl.de/storage/00lipics/lipics-vol248-isaac2022/LIPIcs.ISAAC.2022.29/LIPIcs.ISAAC.2022.29.pdf
+  (full text grepped 2026-09-26: "Currently, no counterexamples are known. During this work, we verified that
+  f(2^k) = 2k for every k <= 200" — f is a restricted complexity with f >= ||.||, so this does NOT verify ||2^k|| = 2k).
+- **Source date.** 2016–2018 (verification record).
+- **Area.** Integer complexity (elementary / computational number theory).
+- **Last confirmed open-status date.** 2026-09-26. Method: 2 web searches; S. Konyagin, K. Oganesyan, "Upper and lower
+  estimates for integer complexity", arXiv:2603.20876 (Mar/Apr 2026), https://arxiv.org/abs/2603.20876 (abstract
+  accessed 2026-09-26: asymptotic almost-all bounds only, no new verification). No record beyond a <= 48 found.
+- **Strongest known result.** Identity verified for a <= 48 and all b (Altman); ||n|| tabulated for all n up to about
+  10^12 by Iraids et al. (2012; part II is arXiv:1409.0446 — range as recalled, NOT re-checked); asymptotic results of
+  Konyagin–Oganesyan (2026).
+- **Known computational range.** a <= 48 (single-machine Haskell, 2016–2017).
+- **Relevant algorithms.** Altman's defect method: delta(n) = ||n|| - 3 log_3 n; the numbers of defect < r are covered by
+  finitely many "low-defect polynomials", computable recursively; checking 2^a 3^b needs r ~ a(2 - 3 log_3 2) = 0.107a
+  (r ~ 5.1 at a = 48, r ~ 10.7 at a = 100). Re-implementation in C/Rust with memoisation and parallel branches.
+- **Likely certificate type.** The finite low-defect-polynomial cover up to defect r (a data file checkable by an
+  independent program); for a counterexample, an explicit expression with fewer ones (trivially checkable).
+- **Estimated computational cost.** UNMEASURED. The cover size grows quickly with r; doubling a (r from 5 to 10) might
+  be infeasible or cheap depending on the growth law. Pilot: run Altman's public Haskell code for a = 20..48 and fit the
+  growth (1–2 CPU-hours).
+- **Estimated conceptual difficulty.** Low–moderate (the theory is done; engineering and growth rate decide).
+- **Obvious attack vectors.** Port Altman's algorithm, measure the growth; if polynomial-ish, push to a = 80–100; any
+  a where the verification fails would be a counterexample to a well-known conjecture (not expected).
+- **Publication potential.** LOW-MODERATE (range extension note in Integers/J. Integer Seq.; a counterexample would be
+  HIGH but is improbable).
+- **Prior-art risk.** LOW-MEDIUM: small community (Altman, Zelinsky, Arias de Reyna, Iraids et al., Amano); no sign of
+  AI-lab activity; enthusiasts may hold unpublished larger ranges.
+- **Qualitative U(P).** LOW-MEDIUM. Clean universal conjecture with exact verification and an 8–10-year-old range, but
+  modest value of a pure range extension and unknown scaling.
+
+### Candidate NT-SPOOF-7 — positive odd spoof perfect numbers (Descartes-type) with seven bases
+
+- **Exact statement.** A positive odd spoof perfect factorization is an odd integer written as prod x_i^{a_i} with odd
+  integers x_i > 1 ("quasi-primes", not required to be prime) such that prod (1 + x_i + ... + x_i^{a_i}) = 2 prod x_i^{a_i}.
+  Descartes (1638): 3^2·7^2·11^2·13^2·22021 (22021 = 19^2·61 treated as prime). Dittmer (2014) showed that apart from
+  Descartes's example (and the degenerate factorization 1^1, since 1 + 1 = 2·1) there are none with fewer than
+  seven bases. Finite target (finiteness for a fixed number of bases: BYU 2022, Corollary 4.3): classify all positive odd
+  spoof perfect factorizations with exactly seven bases. Existential payoff: a second Descartes-type spoof.
+- **Source.** S. J. Dittmer, "Spoof odd perfect numbers", Math. Comp. 83 (2014) 2575–2582,
+  https://www.ams.org/journals/mcom/2014-83-289/S0025-5718-2013-02793-7/S0025-5718-2013-02793-7.pdf (search summary
+  accessed 2026-09-26: "Descartes' number is the only spoof with less than seven quasi-prime factors"). BYU Computational
+  Number Theory Group (N. Andersen et al.), "Odd, spoof perfect factorizations", J. Number Theory (2022),
+  arXiv:2006.10697, https://arxiv.org/abs/2006.10697 (full text grepped 2026-09-26: signed-base classification with
+  fewer than seven bases took "over 30 processor years"; "The corresponding computation for positive factorizations, as
+  done in [2], takes around 13.3 hours on a single processor").
+- **Source date.** 2014 (positive case, < 7 bases); 2020–2022 (signed case, < 7 bases).
+- **Area.** Elementary number theory (odd perfect number heuristics; multiplicative Diophantine equations).
+- **Last confirmed open-status date.** 2026-09-26. Method: 2 web searches; BYU full text; "Odd spoof multiperfect numbers"
+  (arXiv:2502.16954, 2025; grepped: generalisation to k-perfect, poses a different question); H. Matthews, D. Lee,
+  "Utilizing distributed computing to automate the search for spoof odd perfect numbers", NCUR 2022 abstract,
+  https://ncur.secure-platform.com/a/gallery/rounds/5/details/636 (accessed 2026-09-26: BOINC project announcing a
+  k >= 7 search, no results reported). No published seven-base classification found.
+- **Strongest known result.** Positive case complete for <= 6 bases (Dittmer); signed case complete for <= 6 bases
+  (21 primitive examples, BYU).
+- **Known computational range.** <= 6 bases; positive case cost 13.3 CPU-hours (hardware of ~2013–2020).
+- **Relevant algorithms.** Dittmer's abundancy / deficiency branch and bound over increasing quasi-prime bases with
+  exponent choices, terminal step solved exactly (last base determined by the remaining ratio); exact rational arithmetic;
+  parallel by prefix.
+- **Likely certificate type.** New example: the factorization (one exact identity). Classification: search log with
+  prefix enumeration (reproducible by an independent implementation; no compact certificate).
+- **Estimated computational cost.** UNMEASURED. If the 6 -> 7 growth resembles typical factor-chain searches
+  (x50–x500), 7 bases costs ~1–8 CPU-months: borderline on 4 CPUs. Pilot: reimplement Dittmer's search and time 5 and
+  6 bases (the 6-base reference is 13.3 h).
+- **Estimated conceptual difficulty.** Low–moderate (extra pruning lemmas could cut cost).
+- **Obvious attack vectors.** Re-implement in C with exact rationals over 128-bit/GMP; reproduce <= 6 bases; add
+  pruning from BYU's structure theory; distribute prefixes over 4 cores.
+- **Publication potential.** MODERATE (Dittmer's <= 6 appeared in Math. Comp.; a 7-base classification or a new
+  positive spoof would be publishable).
+- **Prior-art risk.** MEDIUM: the 2022 BOINC project may have unpublished results; BYU group active on spoofs (2025).
+- **Qualitative U(P).** MEDIUM-LOW. Good certificate profile and a real (small) chance of a striking example, but cost is
+  unmeasured and the most natural next step was announced by others in 2022.
+
+## Leads checked and NOT recommended (status checks recorded so they are not repeated)
+
+| lead | status found (2026-09-26) | reason not recommended |
+|---|---|---|
+| Lonely runner conjecture, next case | 8 runners: M. Rosenfeld, arXiv:2509.14111 (Sep 2025); 9–10: arXiv:2511.22427 (Nov 2025); 11–13: arXiv:2604.23906 (Apr 2026); further 2026 variants (arXiv:2605.27941) | live multi-group race with fast turnover; prior-art risk very high |
+| Erdős: ternary digits of 2^n (2^n, n > 8, has a digit 2 in base 3) | verified for n <= 2·3^45 ~ 5.9·10^21 (R. I. Saye, arXiv:2202.13256, 2022); erdosproblems #406 thread | range already astronomically large; counterexample not expected; extension has no publication value |
+| Distinct subset sums (Erdős #1), a(11) of OEIS A276661 | a(10) = 309 settled by P. W. Dyson (Oct 2025, https://github.com/pwdyson/erdos_1, multi-month runs on several machines); upper bounds for a(11..13) by Branicky and Popov (Nov 2025 – Jan 2026) | a(11) likely ~100x the a(10) cost; enthusiasts active; Erdős #1 visibility |
+| Weak Schur number WS(5) = 196 | open (lower bound Eliahou–Marín–Revuelta–Sanz 2012; Walker 1952 claim); no 2024–2026 resolution found | S(5) = 160 needed ~14 CPU-years of cube-and-conquer (Heule 2017); WS(5) likely harder; out of scope for 4 CPUs |
+| Primary pseudoperfect number with 9 prime factors (existence) | FOUND by Han Wang, arXiv:2605.21518 (May 2026); independently re-verified here (see NT-PPN-ZNAM) | existence question taken; remaining sub-targets kept in NT-PPN-ZNAM |
+| Covering problems Dalton–Trifonov 1 and 3 (m = 5: M >= 108, L >= 1440) | solved by J. Klein, Integers 26 (2026) #A38; m = 6 lcm, m = 7 lcm also settled (Klein; Zhang–Zhang Jul 2026) | taken; successors kept in NT-COVER-LADDER |
+| Maximum Sidon set in F_2^t, t >= 11 | open per Czerwinski–Pott, arXiv:2411.12911 (text grepped: "dimensions t >= 11, the maximum size is unknown"); equivalent to optimal binary linear codes with d = 5 | belongs to coding theory (codetables.de bounds; specialist competition); hand to a coding/design scout |
+| Erdős covering record: least modulus 43 | largest known least modulus still 42 (Owens 2014; restated by Agrawal et al., Integers 24A (2024)) | construction scale (thousands of congruences, huge lcm) not matched to 4 CPUs; kept only as a remark |
+| Sums of three cubes (114, 390, ...), Euler's extended conjecture boundary cases, optimal Golomb rulers, Wieferich / Wall–Sun–Sun / Sierpiński / Riesel searches | not re-checked individually | run by distributed projects (Charity Engine, EulerNet, distributed.net, PrimeGrid); excluded by the scouting brief |
+| Erdős–Straus 4/n, Kurepa's left factorial, Brocard n!+1 = m^2 | not re-checked individually | only range extensions of already enormous verifications; negligible publication value |
+
+## Summary of this pass
+
+Seven candidates were written (all provisional; no `T2-Nxx` assigned). Ranking by qualitative U(P):
+1. NT-COVER-LADDER (MEDIUM; best fit to Prompt2 §22 but racing specialists; sub-target (b) L_min(8) with DRAT-certified
+   nonexistence proofs is the sharpest angle; sub-target (d) squarefree least modulus 3 is a long shot).
+2. NT-HL2-CROSSOVER (MEDIUM-LOW; cheap decisive first step: tabulate Polymath8 best H(k) - p_k for 343 <= k <= 446).
+3. NT-SPOOF-7 (MEDIUM-LOW; needs a cost pilot reproducing Dittmer's 13.3 CPU-hour <= 6-base search).
+4. NT-PPN-ZNAM (MEDIUM-LOW; the natural certificate target was just taken by Wang, May 2026).
+5. NT-LEHMER-DEG (MEDIUM-LOW; 2008 range, exact, but heavy exponential enumeration).
+6. NT-INTCPLX-2A3B (LOW-MEDIUM; cheap pilot with Altman's public code decides it).
+7. NT-R3-212 (LOW-MEDIUM; active competitor since May 2026, small payoff per term).
+No candidate in this area reached HIGH: the finite, cheap-to-verify number-theory targets that surfaced are either
+under active 2025–2026 attack (coverings, r_3, lonely runner, distinct subset sums, PPNs) or have unmeasured,
+possibly exponential cost (Lehmer, spoofs, integer complexity). Recommended next action for the portfolio: run the three
+cheap pilots (Polymath8 table for NT-HL2-CROSSOVER; Dittmer re-implementation timing for NT-SPOOF-7; Altman code timing
+for NT-INTCPLX-2A3B) and a same-day arXiv re-check before activating NT-COVER-LADDER.
+
+Pilot artefact: `take2/SCOUTING/nt_pilots/sqfree_cover_dimacs.py` (CNF generator for NT-COVER-LADDER sub-target (d)).
