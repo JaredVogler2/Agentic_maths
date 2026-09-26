@@ -34,6 +34,18 @@ Run from repository root:
 
 The same command is enforced by `.github/workflows/p05-publication.yml` on a clean GitHub runner.
 
+**Frozen evidence identifier.** Commit `bf3db4a01358e14ed13df10e2532f21326a21a08` on `main`; clean-runner GitHub Actions
+run `36264678503` ("P05 publication verification", conclusion: success, 2026-09-26 19:02–19:10 UTC). The run uploads the
+evidence bundle `p05-verification-bf3db4a01358e14ed13df10e2532f21326a21a08` (90-day retention). Later commits only touch
+documentation; `H351_manifest.sha256` is unchanged.
+
+**Minimal from-scratch check (for a human reviewer to read in two minutes).**
+`python3 results/P05/verification/minimal_independent_check.py` (about 40 lines, standard library only) re-checks every
+H351 certificate by brute force from the literal definition (exact partition, distinct moduli, >= 2 hits, family
+predicate), confirms the three families are contiguous ranges (N3 41..81, M3 109..326, P 17..108), and replays the two
+recursions (N3: a -> floor(a/2); M3: three lanes mod 3 needing one lane >= 2, one N3 lane, one M3 lane) up to n = 5000.
+Written in the 2026-09-26 scheduled run without reusing any existing verifier code; output: `bad 0 closure ok`.
+
 - Python verifier: literal definition and fast stepping implementations.
 - C verifier: independent parser/bitset stepping.
 - Rust verifier: separate parser/hash plus multiple coverage algorithms.
