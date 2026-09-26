@@ -944,6 +944,19 @@ These checks cover finitely many n. They support the implementation of the proof
 role of normalisation, and sharpness remarks. They were applied to the proof draft on 2026-09-24. This paper
 incorporates them.
 
+**Later passes (2026-09-26).** Two further agent passes targeted the headline dependency chain only, again without
+finding a mathematical error:
+
+* a red-team that re-derived the chain from scratch (`research/P05_FINAL_AUTONOMOUS_REDTEAM_2026-09-26.md`);
+* an independent reconstruction (`research/P05_INDEPENDENT_RECONSTRUCTION_2026-09-26.md`) with a new program,
+  `tests/p05/reconstruct_independent.py`, that imports no repository code. It re-checks (H) literally, proves every
+  step inequality and the modulus separation for all n with Z3 (and checks that the off-by-one variants are refuted),
+  confirms that H351 alone reaches every n ≤ 10^6 with the fixed rule, shows that deleting any endpoint of any base
+  range leaves some n uncovered, checks constructed covers up to n = 10^15 with a CRT-based exactness test, and
+  rejects 159 corrupted covers. It is step 10 of the publication gate (§11.2). This pass also found and fixed one
+  verification-infrastructure defect: a reviewer-facing script that did not fail on a bad certificate (it now does,
+  and it runs in CI). No mathematical statement changed.
+
 ### 10.7 What is and is not computer-dependent
 
 | statement | depends on computation? |
@@ -1136,8 +1149,9 @@ The three [Q3] files were fetched from `raw.githubusercontent.com` on 2026-09-25
 
 ## 12. Limitations
 
-1. **No external expert review.** The argument has been read only by AI agents (five audits and this draft), all of
-   them instances of the same LLM. A human referee should read §4–§8. They are short and elementary.
+1. **No external expert review.** The argument has been read only by AI agents (five audits, a red-team, an
+   independent reconstruction and this draft), all of them instances of the same LLM family. A human referee should
+   read §4–§8. They are short and elementary.
 2. **Bibliographic search (completed 2026-09-25, [PA3]).** [PA3] read:
    * [MPS09] (authors' preprint) and [MPS07] in full;
    * the relevant chapters of [Ema11];
