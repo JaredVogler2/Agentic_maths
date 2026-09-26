@@ -1,0 +1,35 @@
+  key predicates: ['x1[s+1]-x2[s]>=0', 'x1[s]-x2[s-1]>=1', 'x1[s]-x2[s-1]>=2', 'x1[s+1]-x2[s-1]>=0']; exception cells 2; exceptions 4 (min proved False); train_ok True
+T(dir=RL, q=3, w=1), gog -> magog, key predicates:
+  p0: x1[s+1]-x2[s]>=0
+  p1: x1[s]-x2[s-1]>=1
+  p2: x1[s]-x2[s-1]>=2
+  p3: x1[s+1]-x2[s-1]>=0
+  state 0 DEFAULT -> next 1, out y1=x1[s+1], y2=x1[s]
+  state 1 DEFAULT -> next 1, out y1=x2[s], y2=x1[s]
+  state 2 DEFAULT -> next 0, out y1=x2[s], y2=x2[s-1]-1
+  state 0 key 0000 -> next 0, out y1=x2[s-1]+1, y2=x1[s+1]+2
+  state 0 key 0100 -> next 1, out y1=x2[s-1], y2=x1[s]
+  held-out n=6: {'n': 6, 'count': 1594, 'ok': True, 'undefined': 0, 'badval': 0, 'invalid': 0, 'collisions': 0, 'distinct_valid': 1594, 's': 0.0}
+  held-out n=7: {'n': 7, 'count': 12935, 'ok': True, 'undefined': 0, 'badval': 0, 'invalid': 0, 'collisions': 0, 'distinct_valid': 12935, 's': 0.4}
+  held-out n=8: {'n': 8, 'count': 113945, 'ok': True, 'undefined': 0, 'badval': 0, 'invalid': 0, 'collisions': 0, 'distinct_valid': 113945, 's': 4.7}
+  agreement with Bettinelli (fraction of objects): {2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0}
+  inverse synthesis: {'k': 2, 'src': 'magog', 'tgt': 'gog', 'dir': 'LR', 'w': 1, 'q': 3, 'lib': 'GEN2', 'mode': 'select', 'm': 4, 'ntrain': [2, 3, 4, 5], 'symbreak': True, 'exc': True, 'time_limit': 600, 'call_limit': 300}
+  nodes 647, distinct keys 187, vars 28035, clauses 345521, seeded pairs 0 (build 0.0s, encode 0.5s)
+  injective solution with 29 exceptions (iter 1, 0.2s)
+  injective solution with 5 exceptions (iter 2, 0.5s)
+  -> inverse SAT (2.9s)
+  inverse key predicates: ['x1[s+1]-x1[s]>=1', 'x2[s+1]-x1[s]>=2', 'x1[s+1]-x2[s]>=0', 's==n-1(last of row 2)']; exception cells 3; exceptions 5; train_ok True
+T(dir=LR, q=3, w=1), magog -> gog, key predicates:
+  p0: x1[s+1]-x1[s]>=1
+  p1: x2[s+1]-x1[s]>=2
+  p2: x1[s+1]-x2[s]>=0
+  p3: s==n-1(last of row 2)
+  state 0 DEFAULT -> next 0, out y1=x2[s], y2=x1[s]
+  state 1 DEFAULT -> next 2, out y1=x1[s-1], y2=x1[s+1]-1
+  state 2 DEFAULT -> next 2, out y1=x2[s-1]-2, y2=x1[s+1]-1
+  state 0 key 0000 -> next 0, out y1=x1[s-1]+1, y2=x1[s]
+  state 0 key 1011 -> next 1, out y1=x2[s], y2=x1[s+1]-1
+  state 0 key 1110 -> next 1, out y1=x2[s], y2=x1[s+1]-1
+  inverse held-out n=6: {'n': 6, 'count': 1594, 'roundtrip_fail': 0, 'undefined': 0, 'inverse_bijective': True, 'ok': True, 's': 0.1}
+  inverse held-out n=7: {'n': 7, 'count': 12935, 'roundtrip_fail': 0, 'undefined': 0, 'inverse_bijective': True, 'ok': True, 's': 1.2}
+  inverse held-out n=8: {'n': 8, 'count': 113945, 'roundtrip_fail': 0, 'undefined': 0, 'inverse_bijective': True, 'ok': True, 's': 12.5}
