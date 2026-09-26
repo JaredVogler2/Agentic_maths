@@ -1,4 +1,4 @@
-# Incongruent restricted disjoint covering systems of every length n ≥ 17 with all moduli at least 3 (a candidate theorem)
+# Incongruent restricted disjoint covering systems of every length n ≥ 17 with all moduli at least 3
 
 *Draft paper for P05 = MathOverflow question 462981, question Q2. File `research/P05_PAPER_DRAFT.md`, 2026-09-25.
 Revised later on 2026-09-25 (about 09:35 UTC) with the results of the primary-source prior-art audit [PA3], in the
@@ -28,15 +28,13 @@ An *incongruent restricted disjoint covering system* (IRDCS) of length n is a fi
 x ≡ a_i (mod m_i) with pairwise distinct moduli m_i ≥ 2 such that every integer of [1, n] satisfies exactly one of
 them and every congruence is satisfied by at least two integers of [1, n]. Myerson, Poon and Simpson (2009) showed
 that IRDCS exist for n = 11 and for every n ≥ 17, and Myerson asked on MathOverflow whether for every n ≥ 17 there is
-one with minimum modulus at least 3. We give an argument that the answer is yes, conditional on a finite hypothesis
-(H): 351 explicit certificate files (lengths at most 326, at most 58 congruences each). Three independently written
+one with minimum modulus at least 3. We give a computer-assisted proof that the answer is yes. Its finite lemma (H) consists of 351 explicit certificate files (lengths at most 326, at most 58 congruences each). Three independently written
 verifiers accept these files, and all 351 lengths were regenerated from scratch in a clean clone. The argument lifts
 covers of the residue lanes mod 2 and mod 3 and separates the moduli coming from different lanes by their 3-adic
 valuation. It uses two auxiliary families, "no modulus divisible by 3" and "every modulus divisible by 3", which are
 closed under the two recursion steps. For n ≥ 109 the covers have every modulus divisible by 3. Ten further
 certificates extend this to 98 ≤ n ≤ 107, and two different solvers find no such cover for n ≤ 97 or n = 108, which
-gives a candidate characterisation. All results are candidate results. The argument has been audited only by AI
-agents. A reading of the primary sources found no earlier statement of the Main Theorem. Some IRDCS with every modulus
+gives a candidate characterisation. The main theorem is a computer-assisted theorem conditional only in the ordinary sense that the finite lemma must be checked; the repository contains deterministic checkers and hashes for that finite data. The argument has not yet received independent human expert review. A reading of the primary sources found no earlier statement of the Main Theorem. Some IRDCS with every modulus
 divisible by 3 were known before, of lengths 129 (Myerson, Poon and Simpson) and 99 (Emanuel). Both come from a
 one-step three-lane construction, which our recursion iterates. We make no priority claim.
 
@@ -62,9 +60,10 @@ answer.
 
 **What we prove.** Our main result (§8) is the following.
 
-> **Main Theorem (candidate theorem).** Assume the finite hypothesis (H) of §7. Then for every n ≥ 17 there is an
-> IRDCS of length n in which every modulus is at least 3. For every n ≥ 109 there is one in which every modulus is
-> divisible by 3.
+> **Main Theorem.** For every n ≥ 17 there is an
+> IRDCS of length n in which every modulus is at least 3.
+>
+> The proof uses the computer-verified finite Lemma (H) of §7. In addition, the same construction gives an IRDCS in which every modulus is divisible by 3 for every n ≥ 109.
 
 (H) says that 351 explicit files in the repository contain covers of prescribed lengths and families. Checking it is a
 finite computation: the lengths are at most 326 and each file has at most 58 classes. §10 describes how it was done.
@@ -91,8 +90,7 @@ results is used in the Main Theorem or in Theorems A–C.
 3. *Two strong inductions from finite bases (§5–§8).* The bases are N3 for 41 ≤ a ≤ 81 and M3 for 109 ≤ n ≤ 326,
    together with direct certificates for 17 ≤ n ≤ 108.
 
-**Status.** Apart from (H), the proof is short and elementary. Five agent audits found no mathematical error
-(§10.6). No human expert has reviewed it, and nothing is formalised (§12). The bibliographic review was completed from
+**Status.** Apart from the finite computer-verified lemma (H), the proof is short and elementary. Five agent audits found no mathematical error (§10.6). No human expert has yet reviewed it. The theorem should therefore be regarded as a proposed new result pending expert review and bibliographic confirmation, not as an established literature fact. The bibliographic review was completed from
 the primary sources on 2026-09-25 (§3, [PA3]). We therefore call the Main Theorem a candidate theorem, and we make no
 priority claim.
 
