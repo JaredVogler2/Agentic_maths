@@ -29,7 +29,5 @@ jobs:
           python-version: '3.11'
       - name: Publication verification
         run: bash scripts/p05/verify_publication.sh
-      - name: Build C verifier
-        run: cc -O2 -std=c11 -Wall -Wextra -o /tmp/p05_verify_c verifiers/p05_verify.c
       - name: Build Rust verifier
         run: cargo build --release --manifest-path verifiers/p05_verify_rs/Cargo.toml
