@@ -7,8 +7,8 @@ rule alphabet y = x[r'][s+d] + c, |d| <= w, c in [-2, 2].  For fixed (map direct
     partition of the same windows, a smaller window is a larger window that ignores cells);
   * so SAT at (q, w, L) implies SAT above it, UNSAT at (q, w, L) implies UNSAT below it, and UNSAT at a
     training range implies UNSAT at every larger training range.
-Series are run in the order given; within a series q increases from 1 to qmax and stops at the first SAT
-(everything above is SAT by monotonicity) or at the first TIMEOUT (unknown above).  A run is skipped if
+Series are run in the order given; within a series q increases through qlist and stops at the first SAT
+(everything above is SAT by monotonicity) or after max_timeouts consecutive TIMEOUTs (default 2).  A run is skipped if
 its verdict is implied by an earlier run.  Each run is a table.py subprocess with a hard timeout.
 
 Usage: python3 adaptive.py SERIES.json OUT.jsonl
@@ -82,11 +82,13 @@ def main():
                 done[r["id"]] = r
                 if r["status"] in ("SAT", "UNSAT") or str(r["status"]).startswith("SAT"):
                     known.append((r["cfg"], "SAT" if str(r["status"]).startswith("SAT") else "UNSAT"))
+    max_to = spec.get("max_timeouts", 2)   # consecutive timeouts before a series is abandoned
     for ser in spec["series"]:
         sers = stages or [[ser["ntrain"], spec.get("timeout", 300)]]
         stop_series = False
+        n_to = 0
         for q in qlist:
-            if stop_series:
+            if stop_series or n_to >= max_to:
                 break
             for si, (ntrain, tmo) in enumerate(sers):
                 c = dict(base)
@@ -119,13 +121,15 @@ def main():
                     elif st.startswith("SAT"):
                         known.append((c, "SAT"))
                 if st == "UNSAT":
+                    n_to = 0
                     break                   # larger training sets are UNSAT too; next q
                 if st.startswith("SAT"):
+                    n_to = 0
                     if si == len(sers) - 1:
                         stop_series = True  # larger q are SAT too
                     continue                # next stage (larger training set)
-                stop_series = True          # TIMEOUT / ERROR: unknown above
-                break
+                n_to += 1                   # TIMEOUT / ERROR: unknown here; try the next q (a larger
+                break                       # q can still be SAT, and UNSAT there implies UNSAT here)
 
 
 if __name__ == "__main__":

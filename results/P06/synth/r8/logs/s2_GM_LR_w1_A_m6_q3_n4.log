@@ -1,0 +1,44 @@
+config: {'id': 's2_GM_LR_w1_A_m6_q3_n4', 'k': 3, 'src': 'gog', 'tgt': 'magog', 'dir': 'LR', 'w': 1, 'q': 3, 'lib': 'k3A', 'mode': 'select', 'm': 6, 'exc': True, 'marginals': True, 'ntrain': [3, 4], 'nval': [5, 6], 'nheld': [7, 8], 'time_limit': 300, 'inverse': [{'dir': 'LR', 'q': 4, 'w': 1, 'lib': 'k3A', 'mode': 'select', 'm': 6, 'exc': True, 'time_limit': 240}, {'dir': 'RL', 'q': 4, 'w': 1, 'lib': 'k3A', 'mode': 'select', 'm': 6, 'exc': True, 'time_limit': 240}], 'checkpoint': '/home/user/Agentic_maths/results/P06/synth/r8/ckpt/s2_GM_LR_w1_A_m6_q3_n4.jsonl'}
+  nodes 121, distinct keys 27, vars 25772, clauses 319519, seeded pairs 882 (build 0.0s, encode 0.4s)
+  injective solution with 58 exceptions (iter 1, 12.5s)
+  injective solution with 52 exceptions (iter 2, 31.4s)
+  injective solution with 48 exceptions (iter 3, 37.0s)
+  injective solution with 44 exceptions (iter 4, 42.2s)
+  injective solution with 31 exceptions (iter 5, 47.0s)
+  injective solution with 29 exceptions (iter 6, 65.9s)
+  injective solution with 27 exceptions (iter 7, 89.9s)
+  injective solution with 25 exceptions (iter 8, 109.0s)
+  injective solution with 24 exceptions (iter 9, 131.6s)
+  injective solution with 23 exceptions (iter 10, 161.3s)
+  injective solution with 22 exceptions (iter 11, 266.9s)
+  injective solution with 21 exceptions (iter 12, 306.4s)
+  -> SAT (306.4s, iters 13)
+  key predicates: ['x2[s+1]-x1[s]>=0', 'x2[s]-x1[s]>=-1', 'x2[s]-x1[s]>=1', 'x1[s+1]-x2[s]>=0', 'x1[s+1]-x1[s]>=1', 'x3[s+1]-x3[s]>=1']; exception cells 16; exceptions 21 (min proved False); train_ok True
+T(dir=LR, q=3, w=1), gog -> magog, key predicates:
+  p0: x2[s+1]-x1[s]>=0
+  p1: x2[s]-x1[s]>=-1
+  p2: x2[s]-x1[s]>=1
+  p3: x1[s+1]-x2[s]>=0
+  p4: x1[s+1]-x1[s]>=1
+  p5: x3[s+1]-x3[s]>=1
+  state 0 DEFAULT -> next 1, out y1=x2[s], y2=x1[s], y3=x1[s]
+  state 1 DEFAULT -> next 0, out y1=x2[s-1]+1, y2=x2[s-1], y3=x1[s-1]
+  state 2 DEFAULT -> next 2, out y1=x1[s]+1, y2=x2[s], y3=x3[s-1]
+  state 0 key 000000 -> next 1, out y1=x1[s], y2=x1[s], y3=x1[s]
+  state 0 key 010100 -> next 1, out y1=x1[s-1]+2, y2=x1[s-1], y3=x1[s]
+  state 0 key 010110 -> next 1, out y1=x1[s-1]+2, y2=x1[s-1]+1, y3=x1[s]
+  state 0 key 011000 -> next 1, out y1=x3[s-1], y2=x1[s], y3=x1[s]
+  state 0 key 011110 -> next 1, out y1=x2[s], y2=x1[s+1]-2, y3=x1[s]
+  state 0 key 110101 -> next 0, out y1=x2[s], y2=x1[s], y3=x1[s]
+  state 0 key 110110 -> next 1, out y1=x2[s+1]-1, y2=x1[s], y3=x1[s]
+  state 0 key 110111 -> next 0, out y1=x2[s], y2=x1[s], y3=x1[s]
+  state 0 key 111000 -> next 1, out y1=x2[s], y2=x1[s]+1, y3=x1[s]
+  state 0 key 111110 -> next 0, out y1=x1[s+1]-1, y2=x1[s], y3=x1[s]
+  state 1 key 010100 -> next 0, out y1=x1[s], y2=x2[s-1], y3=x1[s-1]
+  state 1 key 010110 -> next 0, out y1=x2[s-1], y2=x2[s-1], y3=x1[s-1]
+  state 1 key 011000 -> next 1, out y1=x2[s-1]+1, y2=x2[s-1], y3=x1[s-1]
+  state 1 key 011010 -> next 1, out y1=x2[s-1], y2=x2[s-1], y3=x1[s-1]
+  state 1 key 011110 -> next 0, out y1=x2[s], y2=x2[s], y3=x1[s-1]
+  state 1 key 110100 -> next 2, out y1=x2[s-1]+1, y2=x2[s-1], y3=x1[s-1]
+  held-out n=5: {'n': 5, 'count': 387, 'ok': False, 'undefined': 0, 'badval': 7, 'invalid': 82, 'collisions': 107, 'distinct_valid': 191, 's': 0.0}
+  held-out n=7: {'n': 7, 'count': 76505, 'ok': False, 'undefined': 0, 'badval': 534, 'invalid': 41058, 'collisions': 30064, 'distinct_valid': 4849, 's': 3.6}
