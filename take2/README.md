@@ -43,9 +43,47 @@ Rules for agents:
 | T2-R07 … T2-R12 | P07–P12 | discovery engines (OEIS miner, graph-invariant engine, extremal factory, Diophantine miner, frontier scout, problem generator), not single problems; take2's scouting does their job | RETIRE (never started; take2 `SCOUTING/` does their job) | `T2-R07-R12_discovery-engines/` |
 
 ### New problems found by take2 (`T2-Nxx`)
-Assigned after scouting; see `SCOUTING/CANDIDATE_POOL.md`. This table is the authoritative list.
+Assigned 2026-09-26 in rank order (Prompt2 §2 U(P)); details and reasons in `SCOUTING/CANDIDATE_POOL.md`. This table is the authoritative list. A folder is created only when a problem is promoted to ACTIVE.
 
 | take2 ID | problem (one line) | queue | take2 folder |
 |---|---|---|---|
 | T2-N01 | IRDCS with only odd moduli for every sufficiently large length (Emanuel 2012 asks about lengths > 101), and via 2-adic lane lifting every modulus divisible by 2^k / by k for all large lengths (Myerson–Poon–Simpson 2009 Open Problem (3)). Grew out of T2-R05, but a different open question | ACTIVE (odd IRDCS at new lengths 102..106; every modulus divisible by 4 at 35 lengths 314..349) | `T2-N01_irdcs-odd-and-divisible-moduli/` |
-| T2-N02 … | assigned by the wave B pool clerk in rank order (`SCOUTING/CANDIDATE_POOL.md`) | | |
+| T2-N02 | Bulgarian solitaire basin sizes: Pham's geometric-growth conjecture /O_{P^k}/ = c_P^{k-1}/O_P/ | SHORTLIST (verification + pilot pending) | — (record: `SCOUTING/scout_oeis.md` § OEIS-BULGARIAN) |
+| T2-N03 | Order of the smallest planar hypohamiltonian graph (23 <= h <= 34) | SHORTLIST (verification + pilot pending) | — (record: `SCOUTING/scout_graphs.md` § G-PLANAR-HYPOHAM) |
+| T2-N04 | Smallest open (n,r)-arc cells: (44,5)- and (90,9)-arcs in PG(2,11), (39,4)-arcs in PG(2,13) | SHORTLIST (verification + pilot pending) | — (record: `SCOUTING/scout_geometry-designs-codes.md` § GD-ARCS-PG2) |
+| T2-N05 | Smallest snark of girth at least 7 (44 <= s7 <= 298) | SHORTLIST (verification + pilot pending) | — (record: `SCOUTING/scout_graphs.md` § G-SNARK-G7) |
+| T2-N06 | Shortest word containing every permutation of [n] as a subsequence (A062714): a(10) and constructions below Radomirovic | SHORTLIST (verification + pilot pending) | — (record: `SCOUTING/scout_oeis.md` § OEIS-SUPERSEQ) |
+| T2-N07 | The five shortest open cubic Diophantine equations (Grechuk–Ratcliffe 2026, Table 1) | SHORTLIST (verification + pilot pending) | — (record: `SCOUTING/scout_curated-lists.md` § CL-CUBIC5) |
+| T2-N08 | Shortest cyclic/linear covering words for (n-2)-subsets of an n-set (A317194, A317195) | SCOUTING | — (record: `SCOUTING/scout_oeis.md` § OEIS-COVWORD) |
+| T2-N09 | Rank-unimodality of principal downsets and intervals in the permutation pattern poset | SCOUTING | — (record: `SCOUTING/scout_arxiv-conjectures.md` § AX-PERM-RANKUNI) |
+| T2-N10 | Non-Hamiltonian and hypohamiltonian graphs of girth 8 | SCOUTING | — (record: `SCOUTING/scout_graphs.md` § G-NONHAM-G8) |
+| T2-N11 | Uniquely Hamiltonian graphs with degree sets {4,5}, {4,6}; planar minimum-degree-3 case (Bondy-Jackson) | SCOUTING | — (record: `SCOUTING/scout_graphs.md` § G-UNIQHAM) |
+| T2-N12 | Fici-Saarela: every binary word of length n contains at least floor(n/4) distinct abelian squares | SCOUTING | — (record: `SCOUTING/scout_arxiv-conjectures.md` § AX-ABSQ-FS) |
+| T2-N13 | Polyomino of order 6, or of odd order > 1 | SCOUTING | — (record: `SCOUTING/scout_geometry-designs-codes.md` § GD-POLYOMINO-ORDER) |
+| T2-N14 | Extremal distinct covering systems with fixed least modulus (M(6)>=168?, L_min(8), HKLT Problems 1-3; sub-target: squarefree least modulus 3) | PARKED | — (record: `SCOUTING/scout_numbertheory.md` § NT-COVER-LADDER) |
+| T2-N15 | Tammes problem for N = 15 | PARKED | — (record: `SCOUTING/scout_curated-lists.md` § CL-TAMMES-15) |
+| T2-N16 | Shortest 7-superpattern (A342474 a(7)) | PARKED | — (record: `SCOUTING/scout_oeis.md` § OEIS-SUPERPATTERN) |
+| T2-N17 | Is 739 the determinant of an 11x11 {0,1}-matrix? (A013588 a(11)) | PARKED | — (record: `SCOUTING/scout_oeis.md` § OEIS-DETSPEC) |
+| T2-N18 | Shortest permutation not sortable by three stacks in series (Vatter Question 5.4; Murphy Conjecture 265) | PARKED | — (record: `SCOUTING/scout_arxiv-conjectures.md` § AX-3STACK) |
+| T2-N19 | Bollobas-Nikiforov conjecture lambda1^2+lambda2^2 <= 2(1-1/omega)m, and the 2026 K4-free special case (Conjecture 1.8) | PARKED | — (record: `SCOUTING/scout_arxiv-conjectures.md` § AX-BN) |
+| T2-N20 | Integer complexity: verify //2^a 3^b// = 2a+3b beyond a <= 48 | PARKED | — (record: `SCOUTING/scout_numbertheory.md` § NT-INTCPLX-2A3B) |
+| T2-N21 | First x with rho*(x) > pi(x) (least k with H(k) < p_k; second Hardy-Littlewood incompatibility) | PARKED | — (record: `SCOUTING/scout_numbertheory.md` § NT-HL2-CROSSOVER) |
+| T2-N22 | Lehmer's problem: extend the 2008 exhaustive Mahler-measure ranges (degrees 46/56/58) | PARKED | — (record: `SCOUTING/scout_numbertheory.md` § NT-LEHMER-DEG) |
+| T2-N23 | Positive odd spoof perfect (Descartes-type) factorizations with seven bases | PARKED | — (record: `SCOUTING/scout_numbertheory.md` § NT-SPOOF-7) |
+| T2-N24 | A sixth unitary perfect number, or close the 2026 bounded-box frontier (Guy UPINT B3) | PARKED | — (record: `SCOUTING/scout_curated-lists.md` § CL-UPN6) |
+| T2-N25 | D-optimal design of order 198 (SDS with v = 99) | PARKED | — (record: `SCOUTING/scout_geometry-designs-codes.md` § GD-DOPT-198) |
+| T2-N26 | Perfect Steiner triple system of order 27 (or 31, 37, 39, 43, ...) | PARKED | — (record: `SCOUTING/scout_geometry-designs-codes.md` § GD-PERFECT-STS) |
+| T2-N27 | Eight points in general position with pairwise integral distances (Erdos) | PARKED | — (record: `SCOUTING/scout_geometry-designs-codes.md` § GD-INTEGRAL-8GP) |
+| T2-N28 | Smallest k-chromatic graphs of girth >= g: cells n_7(4), n_5(5), n_4(6) | PARKED | — (record: `SCOUTING/scout_graphs.md` § G-CHI-GIRTH) |
+| T2-N29 | Perfect 1-factorisation of K_64 (smallest open case of Kotzig's conjecture) | PARKED | — (record: `SCOUTING/scout_graphs.md` § G-P1F-K64) |
+| T2-N30 | Tetrahedron kissing number: how many regular tetrahedra can share a vertex (20, 21 or 22)? | PARKED | — (record: `SCOUTING/scout_curated-lists.md` § CL-TETRA-VERTEX) |
+| T2-N31 | A Soltes graph other than C11; Basic-Knor-Skrekovski Conjectures 1-3 (Soltes graphs are regular / vertex-transitive / Cayley) | PARKED | — (record: `SCOUTING/scout_arxiv-conjectures.md` § AX-SOLTES) |
+| T2-N32 | Existence of a permutation snark of order 6 (mod 8) | PARKED | — (record: `SCOUTING/scout_graphs.md` § G-PERMSNARK-6MOD8) |
+| T2-N33 | Queen domination number of the 26x26 board (A075458 a(26) in {13,14}) | PARKED | — (record: `SCOUTING/scout_oeis.md` § OEIS-QUEENDOM) |
+| T2-N34 | Exact r_3(N) beyond N = 211 (is r_3(212) = 43?) | PARKED | — (record: `SCOUTING/scout_numbertheory.md` § NT-R3-212) |
+| T2-N35 | Primary pseudoperfect numbers / Znam's problem after Wang's 2026 nine-factor example | PARKED | — (record: `SCOUTING/scout_numbertheory.md` § NT-PPN-ZNAM) |
+| T2-N36 | Next small covering numbers after C(12,6,4) = 41 (C(13,7,5), C(14,8,6), C(15,9,7), C(16,10,8)) | PARKED | — (record: `SCOUTING/scout_geometry-designs-codes.md` § GD-COVER-NEXT) |
+| T2-N37 | Does Exoo's graph G127 arrow (3,3)^e? (edge Folkman number F_e(3,3;4)) | PARKED | — (record: `SCOUTING/scout_graphs.md` § G-FOLKMAN-G127) |
+| T2-N38 | Erdős #617, r = 5: is there a balanced 5-colouring of K_26 (every K_6 sees all 5 colours)? | REJECTED | — (record: `SCOUTING/scout_curated-lists.md` § CL-E617-R5) |
+| T2-N39 | FrontierMath OP: large integer solutions to the cubic equations z^2+y^2z+x^3+c(x) = 0 (6 of 9 open) | REJECTED | — (record: `SCOUTING/scout_curated-lists.md` § CL-FMOP-CUBIC-LARGE) |
+| T2-N40 | Extremal conjectures for two new Sombor-type indices: HSO(G) <= HSO(S_n), and Turan graphs maximise ASO over k-partite graphs | REJECTED | — (record: `SCOUTING/scout_arxiv-conjectures.md` § AX-SOMBOR-VARIANTS) |
