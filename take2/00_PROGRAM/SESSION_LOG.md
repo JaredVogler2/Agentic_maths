@@ -56,3 +56,22 @@ Append-only. One entry per research cycle step (Prompt2 §17, §23).
     * a README for T2-R03, including the correction to got-p03 Lemma 1;
     * a queue column for the repository problems in the table of contents;
     * a preliminary `DASHBOARD.md` and `PUBLICATION_LEDGER.md`.
+* 12:11 UTC: PR #77 merged; branch fast-forwarded to `main` (`c0e44d3`); follow-up PR #78 opened.
+* 12:15 UTC: the orchestrator independently re-checked every T2-N01 certificate
+  (`T2-N01_irdcs-odd-and-divisible-moduli/orchestrator_check/`). All accepted.
+* ~12:30 UTC: research workflow `wf_7d04e5d7-c53` finished.
+  * T2-N01:
+    * odd IRDCS at the new lengths 102..106;
+    * every modulus divisible by 4 at 35 lengths, 314..323 and 325..349 (MathOverflow knows only 344);
+    * Lemma C (`PROOF_DRAFT`; the orchestrator re-derived it): divisible by 4 for all large n reduces to odd IRDCS
+      for all large lengths;
+    * Theorem A (`PROOF_DRAFT`, narrow): no-go for single-class lane-lifting systems;
+    * no odd IRDCS of length <= 112 contains modulus 3 (SAT, no DRAT);
+    * Emanuel's E2, read literally, fails in his own length-83 example.
+  * T2-R05:
+    * (H4) pinned, manifest `b714ca56…96eb`, reproduced two ways;
+    * header-fixed `certs_m4_v2/`;
+    * README updated;
+    * first full LaTeX draft `paper/main.tex` plus `refs.bib`, a static LaTeX checker, a printed 30-line reference
+      checker, and `PART_II_OUTLINE.md` for the three-hits material (a human decision).
+  * The dashboard and publication ledger were updated.

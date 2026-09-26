@@ -153,13 +153,53 @@ and 8 sympy identities OK), and a copy of `results/P02/order4_theory/symbolic_pr
 Theorem 9.2's rank-0 hypotheses, Theorem 9.3) needs PARI through cypari2 or a port to `gp` scripts. These rest on the
 first-cycle logs and on the first cycle's own adversarial reviews only.
 
+**4.6 Theorem 9.1 and 9.2 hypotheses re-computed with command-line `gp`** (PARI 2.15.4, not through cypari2;
+`gt_rank_gp.py`, 1.1 s). For each of the **17** records of `results/P02/order4_theory/gt_selmer_rank0.jsonl`, G_T was
+rebuilt from the u-line formulas (transcribed from `o4lib.uline`: Z^2 = (w^2 - u_R)(u_R w^2 - u_R^2 + k)), its
+Jacobian taken with `ellfromeqn`, and `ellrank` / `elltors` run: **17/17 give rank upper bound 0 and torsion of order 8**
+(Z/4 x Z/2), matching the stored bounds (including the 7 records whose bound needs the Cassels pairing, s = 2 or 4).
+Not re-checked: the 2 isogeny-class cases (`gt_isogeny.jsonl`), and that the 8 torsion points map to the 8 natural
+points of G_T (`torsion_images`). Theorem 9.1's curve (C8 n = 2, T = {-36/35, 49/60, -85/84}) re-computed: `ellrank`
+bounds [0, 0], torsion [16, [8, 2]], conductor 110670, all as stated. These are the same PARI library's algorithms,
+so this is a reproduction, not an independent proof; Theorem 5.3 itself remains `PROOF_DRAFT`.
+
 ## 5. Issues found
 
 _(pending)_
 
 ## 6. Current literature / open status (dated, with URLs)
 
-_(pending)_
+All accessed **2026-09-26**. Evidence levels: **F** = fetched and read by this audit; **S** = search-engine summary only.
+
+| source | level | what it says (relevant part) |
+|---|---|---|
+| A. Dujella, "Open problems on Diophantine m-tuples and elliptic curves", <https://web.math.pmf.unizg.hr/~duje/pdf/open2.pdf> | F (fetched 03:04 UTC and again 12:32 UTC; both copies SHA-256 `d466d9fc...`, identical) | dated **September 18, 2026**. **Problem 3.2 "Is there any rational Diophantine septuple?"** carries no [Solved] mark and no partial-solution note. **Problem 3.3**: "Are there infinitely many almost rational Diophantine septuples, i.e. sets of seven rationals such that all products increased by 1 are squares, with one exception?" (Gibbs 2016, Dujella-Kazalicki-Petricevic 2018 examples; unsolved). Problem 3.4: explicit absolute bound on the size (under plausible conjectures), open. Problem 3.8 (integer triples with Z/2xZ/6 torsion) has a 2026 partial result (Adzaga, arXiv:2608.01057). **Many other problems of the list were solved in 2026, several explicitly "with assistance from ChatGPT 5.6 Sol" or "Claude Fable"** (e.g. Problems 4.8, 5.6; Wildner solved 1.12, 1.13, 3.9, 4.3, 5.7-5.9) |
+| FrontierMath open problem "A Rational Diophantine Septuple", <https://samaritan-research.org/frontiermath/open-problems/diophantine-septuple> | F (via WebFetch summary) | statement: seven **distinct non-zero** rationals with a_i a_j + 1 "the square of a rational number" for every pair; **no positivity condition**; status **unsolved** ("known to exist for n <= 6, unknown whether they exist for n >= 7"); notes that Bombieri-Lang implies a uniform bound. This **resolves the frozen statement's UNCONFIRMED sign convention** (any signs are allowed); the zero-square case stays a literal reading (0 is the square of the rational 0) |
+| A. Dujella, "Rational Diophantine m-tuples" (ratio.html), <https://web.math.pmf.unizg.hr/~duje/ratio.html> (mirror <https://dujella.github.io/ratio.html>) | F (WebFetch summary) | "it is still not known whether there exist any rational Diophantine septuple (7-tuple)"; almost septuples of Gibbs 2016 and DKP 2018; nothing on order-4 points, Z/2xZ/8, or 19/21 seven-sets; no 2025/2026 news on the page (the repository's import recorded Last-Modified 2024-08-20) |
+| A. Dujella, "Diophantine m-tuples, References", <https://web.math.pmf.unizg.hr/~duje/ref.html> | F (copy saved 03:05 UTC) | 2025-2026 rational-tuple entries: DKP "Rational Diophantine sextuples with strong pair" (RACSAM 119 (2025)); Batta-Szikszai-Tengely (Ramanujan J. 68 (2025)); Andrasek; Andrasek-Kazalicki-Vlah (Ramanujan J. 70 (2026)); Wildner (Problem 3.9); and **Z. Zeng, "The regular neighbourhood of the parametric rational Diophantine sextuples, identically in Q(t)", preprint 2026** (no link; not found by web search). **Nothing claims a septuple** |
+| A. Dujella, public post (LinkedIn), found via search | S | "during the last two months" considerable activity on problems from the open-problems list, several solved, some with AI tools (Wildner) |
+| Web searches "rational Diophantine septuple 2026", "almost rational Diophantine septuples infinitely many", "... Z/2Z x Z/8Z point of order 4 ... 2026", "quintuple two sextuple extensions septuple 2025 OR 2026" | S | no claimed septuple; no infinite family of almost-septuples; no statement of the order-4 19/21 construction; 2026 off-target items: "Seven squares from three numbers" (arXiv 2604.08729), Dujella's Debrecen talk "Four (and seven) squares from three numbers", Andrasek (arXiv 2604.19140), arXiv 2604.17018 |
+
+Earlier first-cycle checks (not repeated beyond the above): `research/P02_ORDER4_PRIOR_ART_2026-09-25.md` (fetched
+primary sources 2026-09-26 00:25-00:50 UTC: Dujella-Mikic 2014/2020, Dujella-Peral 2019, DKMS 2017, Dujella 2007,
+Campbell-Goins).
+
+**Status of the headline problem: `OPEN_CONFIRMED_AS_OF_2026-09-26`** (Dujella's list of 2026-09-18, the FrontierMath
+page and ratio.html; no contrary claim found). Problem 3.3 (infinitely many almost-septuples) is also open.
+
+**Status of the repository's novelty-flavoured claims** (labels per Prompt2 §12; none is upgraded by this audit):
+
+| claim | label after this audit | reason |
+|---|---|---|
+| order-4 criterion, Z/2xZ/8 torsion, regular order-4 family C8 | `PRIOR_ART_FOUND` | Dujella-Mikic 2020 Lemma 1(iii), §3, §4; Dujella-Peral 2019 §5; Dujella-Mikic 2014 Remark 4 (first cycle's fetched sources) |
+| harmonic form 1/(1+AB)+1/(1+AC) = 1/(1+BC) | `KNOWN_RESULT` in substance (reformulation) | algebraically equivalent to the Dujella-Mikic factor |
+| 19/21 R-orbit 4-cycle 7-sets (disjoint missing pairs, no sextuple inside) | `NO_PRIOR_ART_FOUND` (first cycle: `NO_PRIOR_STATEMENT_FOUND_2026-09-25`), short corollary of published ingredients; `NOVELTY_REQUIRES_EXPERT_REVIEW` | nothing new found today |
+| infinitely many non-regular order-4 triples of positive rank (Gamma curve, conductor 192) | curves `PRIOR_ART_FOUND` (Dujella-Peral §5); the order-4 inducing triples `NO_PRIOR_ART_FOUND`; `NOVELTY_REQUIRES_EXPERT_REVIEW` | thin: a different triple inducing a published curve |
+| X_T genus 3, J(X_T) ~ E_T x F_Y x F_Z, G_T, Theorem 5.3/9.2 (19 of 39 triples) | `NO_PRIOR_ART_FOUND`; `NOVELTY_REQUIRES_EXPERT_REVIEW` | no search result touches these |
+| type-A/B mechanisms, P4 surface, seed-1 genus >= 16, DKP surfaces, relation classes | `NO_PRIOR_ART_FOUND` (not searched specifically by the first cycle); **prior-art risk**: Gibbs's viXra survey 1610.0016 and DKP 2018/2019 constructed these objects and may state their mechanisms; the unread Zeng 2026 preprint is adjacent | `NOVELTY_REQUIRES_EXPERT_REVIEW` |
+| height-certified censuses and hub coverage radii | `NO_PRIOR_ART_FOUND` for the specific radii; low significance | finite-height negative results |
+| the 574 + 54 "new" sextuples | `LIKELY_KNOWN` (DKMS/order-3 family members; at least one is listed on ratio.html §5.2, see §4.3) | "new" meant "new to the repository corpus" |
+| 3 "cross-sign" almost-septuples in `results/P02/public/summary.json` | `KNOWN_RESULT` (implied by pairs of Rathbun's public sextuples up to global sign) | not stated as such in the two sources, but trivially derived; the repository does not claim them |
 
 ## 7. Publishable partial results and gaps
 

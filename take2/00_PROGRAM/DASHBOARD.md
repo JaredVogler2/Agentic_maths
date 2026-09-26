@@ -1,6 +1,6 @@
 # take2 research dashboard (Prompt2 §27)
 
-**Last updated:** 2026-09-26, about 11:45 UTC, by the take2 orchestrator. This is a preliminary version: wave B
+**Last updated:** 2026-09-26, about 12:40 UTC, by the take2 orchestrator. This is a preliminary version: wave B
 (candidate pool, adversarial openness checks, judge panel) has not run yet, so the ACTIVE set may still grow.
 Naming: `T2-Rxx` = take2 work on repository problem `Pxx`; `T2-Nxx` = new take2 problem (see `../README.md`).
 
@@ -16,19 +16,19 @@ Naming: `T2-Rxx` = take2 work on repository problem `Pxx`; `T2-Nxx` = new take2 
 | verification status | 4 repository checkers + the take2 audit checker + the orchestrator's independent verifier and exhaustive enumeration (n <= 24) + the referee's own recursions from (H) alone (every n <= 5000, and CRT-exact at n = 10^9 and 10^18) |
 | publication potential | high for a short paper answering a posed question (Tier A for MO Q2) |
 | current bottleneck | human-gated: expert review (G. Myerson), authorship and AI disclosure, DOI archive |
-| next experiment / proof | LaTeX manuscript and (H4) manifest (agent running, workflow `wf_7d04e5d7-c53`); optional Lean formalisation |
+| next experiment / proof | done 12:30 UTC: (H4) pinned (`MANIFEST_H4.md`, SHA-256 `b714ca56…96eb`), header-fixed certificate copies (`certs_m4_v2/`), first complete LaTeX draft (`paper/main.tex`, not compiled: no TeX here; static checker OK). Next: human decisions (authorship, AI disclosure, expert review, DOI archive, venue); optional Lean formalisation |
 
 ### T2-N01 — odd IRDCS and IRDCS with every modulus divisible by k, for large lengths (new)
 | field | value |
 |---|---|
 | current best-known result | odd IRDCS exist for 83..101 (Emanuel 2012); every modulus divisible by 4: one example, n = 344 (MathOverflow, Aug 2026, found by OpenAI Codex); divisible by 3: n = 129 (MPS), n = 99 (Emanuel), all n >= 109 (T2-R05 companion, `PROOF_DRAFT`) |
-| our strongest result | an IRDCS of length **320** with every modulus divisible by 4 (`certs/div4/n0320.json`), smaller than the only published example |
-| claim status | `VERIFIED_FINITE_RESULT` (two checkers) |
-| novelty status | `POTENTIALLY_NOVEL` (MathOverflow invites smaller examples; minimality not claimed) |
-| verification status | take2 checker + repository verifier `p05_verify.py` |
-| publication potential | medium: several of Emanuel's explicit open questions (E1: an odd IRDCS with a modulus < 9? E3: lengths > 101; E4: heft < 1) are one-certificate questions; an all-large-n construction would be Tier B |
-| current bottleneck | SAT run times are heavy-tailed; no closed lane-lifting family system for odd moduli yet |
-| next experiment | resume (workflow `wf_7d04e5d7-c53`): odd IRDCS for lengths > 101, E1 and E4 searches, divisible-by-4 below 320, lane-system theory |
+| our strongest results | (1) **odd IRDCS for the new lengths 102..106**; (2) **every modulus divisible by 4 for every length 314..323 and 325..349** (35 lengths; smallest 314 < 344); (3) Lemma C (`PROOF_DRAFT`): odd IRDCS for all large lengths + a finite base range imply divisible-by-4 IRDCS for all large lengths; (4) Theorem A (`PROOF_DRAFT`, narrow scope): lane-lifting systems with single-class rules and pre-separated families cannot give odd IRDCS at all large lengths; (5) no odd IRDCS of length <= 112 contains modulus 3 (`EXPERIMENTAL_OBSERVATION`: SAT UNSAT without archived DRAT) |
+| claim status | (1), (2): `VERIFIED_FINITE_RESULT` (agent checker + repository verifier + orchestrator's independent checker); (3), (4): `PROOF_DRAFT` (the orchestrator re-derived (3); (4) is correct within its stated model); (5): `EXPERIMENTAL_OBSERVATION` |
+| novelty status | (1), (2): `POTENTIALLY_NOVEL` (Emanuel: "we do not know what is happening for larger lengths"; MathOverflow invites smaller examples than 344); a fresh prior-art search is still due (OpenAlex/arXiv were rate-limited) |
+| verification status | 122 certificate files with SHA-256 manifest (`MANIFEST.tsv`); three independent checkers |
+| publication potential | medium: MathOverflow Q3 update (smaller lengths, many lengths); Emanuel's E1/E3/E4 are one-certificate questions; the all-large-n statements would be Tier B but are blocked (Theorem A) |
+| current bottleneck | local search stalls at odd length 107 (neighbourhoods with >= 7 fixed classes are UNSAT, <= 6 UNKNOWN); plain SAT at odd lengths 107..200 times out; no non-lift construction idea yet |
+| next experiment | DRAT-certify the modulus-3 UNSAT runs (n <= 112); portfolio/centre-out search past odd length 107; close the gap at N = 324 and push below 314; look for a genuinely non-lift ("cross-lane") construction |
 
 ## Existing repository problems (audit outcomes)
 | take2 ID | queue | one line |
@@ -42,7 +42,11 @@ Naming: `T2-Rxx` = take2 work on repository problem `Pxx`; `T2-Nxx` = new take2 
 
 ## New discoveries (this session)
 * **S11** (T2-R05): every modulus >= 4 for every n >= 17, iff n >= 17. `PROOF_DRAFT`, `NOVELTY_REQUIRES_EXPERT_REVIEW`.
-* **div-4 at n = 320** (T2-N01): `VERIFIED_FINITE_RESULT`, `POTENTIALLY_NOVEL`.
+* **Odd IRDCS at lengths 102..106** (T2-N01): beyond Emanuel's 83..101. `VERIFIED_FINITE_RESULT`, `POTENTIALLY_NOVEL`.
+* **Every modulus divisible by 4 at lengths 314..323 and 325..349** (T2-N01): MathOverflow knows only 344. `VERIFIED_FINITE_RESULT`, `POTENTIALLY_NOVEL`.
+* **Lemma C** (T2-N01): reduction of "divisible by 4 for all large n" to "odd IRDCS for all large lengths". `PROOF_DRAFT`.
+* **Theorem A** (T2-N01): no-go for single-class lane-lifting systems producing odd covers. `PROOF_DRAFT`, narrow.
+* Emanuel's question E2 ("middle position covered by 9"), read literally, already fails in his own printed length-83 example (data, T2-N01 §6.5).
 
 ## Results strengthened
 * T2-R05 Main Theorem: independently re-verified (orchestrator verifier, referee's own recursions from (H) alone);
