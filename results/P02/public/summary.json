@@ -1,0 +1,748 @@
+{
+ "created_utc": "2026-09-26T01:31:59+00:00",
+ "started_utc": "2026-09-26T01:31:46+00:00",
+ "format_version": 1,
+ "sources": {
+  "ratio": {
+   "file": "ratio.html",
+   "sha256": "d642042e3a1cc5ee06745e36521434065cc15636929e8aa1f913b0c1d2e86d9b",
+   "citation": "A. Dujella, \"Rational Diophantine m-tuples\", web page (section 5.2 \"Rational Diophantine sextuples\"), part of his pages on Diophantine m-tuples",
+   "short": "Dujella, ratio.html",
+   "url": "https://web.math.pmf.unizg.hr/~duje/ratio.html",
+   "last_modified": "Tue, 20 Aug 2024 08:49:52 GMT",
+   "licence": "no licence or copyright statement on the page"
+  },
+  "rathbun": {
+   "file": "zen_sext.txt",
+   "sha256": "426551f283946c238e0b2ff54b8d2c1454b1717f701dca7862fd8c98892af933",
+   "md5_zenodo": "b9ca181619ea9dc6517f10e20a44a14e",
+   "citation": "R. Rathbun, \"2001 Diophantine Sextuples of Low Height\", dataset, Zenodo, published 2024-08-22, version v0, doi:10.5281/zenodo.13362704, file 2001.sextuples.txt",
+   "short": "Rathbun 2024, Zenodo 10.5281/zenodo.13362704",
+   "url": "https://zenodo.org/records/13362704",
+   "doi": "10.5281/zenodo.13362704",
+   "file_url": "https://zenodo.org/api/records/13362704/files/2001.sextuples.txt/content",
+   "licence": "none stated on the Zenodo record (no rights/licence field; access 'open')"
+  }
+ },
+ "sources_sha256_checked": {
+  "ratio": "d642042e3a1cc5ee06745e36521434065cc15636929e8aa1f913b0c1d2e86d9b",
+  "rathbun": "426551f283946c238e0b2ff54b8d2c1454b1717f701dca7862fd8c98892af933"
+ },
+ "convention": "keys are corpus.key_of: a set and its negation are one object; almost-septuples keyed by the 7-set (corpus.canonical_almost), sextuples by the 6-set; implied almost-septuples group 5-subsets by key_of, i.e. up to global sign",
+ "per_source": {
+  "ratio_html": {
+   "almost_septuple_statements": 18,
+   "almost_septuple_statements_by_context": {
+    "Dujella, Kazalicki & Petricevic 2018, mixed signs": 12,
+    "Dujella, Kazalicki & Petricevic 2018, positive elements": 3,
+    "Gibbs 2016 (page ref. [349])": 3
+   },
+   "almost_septuples_stated_distinct": 18,
+   "almost_septuples_implied_by_its_sextuples": 20,
+   "almost_septuples_total_distinct": 20,
+   "quadruples_with_sextuple_pairs": 1,
+   "quadruples_with_quintuple_extensions": 2,
+   "sets_listed": {
+    "3": 4,
+    "6": 13
+   },
+   "sextuple_statements": 54,
+   "sextuples_distinct": 54,
+   "contexts_found": 10,
+   "contexts_expected": 10,
+   "nonnumeric_sets_in_section": 0
+  },
+  "rathbun": {
+   "rows": 2001,
+   "sextuples_distinct_as_sets": 2001,
+   "sextuples_distinct_up_to_sign": 2001,
+   "quintuples_with_2_or_more_extensions": 37,
+   "max_extensions_of_one_quintuple": 2,
+   "almost_septuples_implied": 37,
+   "same_sign_almost_septuples": 11,
+   "author_codes": {
+    "1": "Andrej Dujella, Matija Kazalicki, & Vinko Petri\u010devi\u0107 - https://arxiv.org/pdf/1903.02805",
+    "2": "Andrej Dujella - https://web.math.pmf.unizg.hr/~duje/ratio.html",
+    "3": "Phil E Gibbs - https://www.researchgate.net/publication/309429323_A_Survey_of_Rational_Diophantine_Sextuples_of_Low_Height",
+    "4": "Phil E Gibbs - https://www.vixra.org/pdf/1610.0016v1.pdf",
+    "5": "Matija Kazalicki - private communications Andrej Dujella",
+    "6": "Matija Kazalicki, & Vinko Petri\u010devi\u0107 - private communications Andrej Dujella",
+    "7": "Tito Piezas - https://mathoverflow.net/questions/233538/extending-rational-diophantine-triples-to-sextuples",
+    "8": "Vinko Petri\u010devi\u0107 - private communications Andrej Dujella",
+    "9": "Randall L Rathbun"
+   },
+   "rows_per_author_code": {
+    "1": 4,
+    "2": 46,
+    "3": 644,
+    "4": 307,
+    "5": 37,
+    "6": 13,
+    "7": 1,
+    "8": 71,
+    "9": 1304
+   },
+   "header": {
+    "z6x2_triples": 263,
+    "z4x2_triples": 17,
+    "triples_total": 40020,
+    "created": "17:24:00 UTC Tuesday 20-Aug-2024",
+    "title_line": "2001 Diophantine Sextuples of small height"
+   },
+   "z6x2_annotations": 263,
+   "z4x2_annotations": 17
+  },
+  "union": {
+   "almost_septuples_distinct_up_to_sign": 37,
+   "ratio_html_and_rathbun": 20,
+   "ratio_html_only": 0,
+   "rathbun_only": 17,
+   "only_by_union": 0,
+   "stated_ratio_in_rathbun": 18,
+   "same_sign": 11,
+   "sextuples_distinct_up_to_sign": 2002,
+   "sextuples_ratio_html_in_rathbun": 53,
+   "sextuples_ratio_html_not_in_rathbun": 1,
+   "not_in_prior_art_union_of_34": [
+    {
+     "id": "b98d7ae96d405281",
+     "key": "-1049559/1024000,-798/845,-2061048/2628125,-1155/2048,1521/2560,8360/11449,160/169",
+     "rows": [
+      [
+       462
+      ],
+      [
+       1746
+      ]
+     ],
+     "cross_sign": true
+    },
+    {
+     "id": "4685482815dde062",
+     "key": "-713/420,-4075104/2605085,-11935/10443,-1086267/1146380,1325/2604,357/620,6240/10633",
+     "rows": [
+      [
+       1649
+      ],
+      [
+       1073
+      ]
+     ],
+     "cross_sign": true
+    },
+    {
+     "id": "82977f3f145d36df",
+     "key": "-93568/59675,-5775/4216,-4554/3689,-125333/261800,744/1309,42483/68200,541384/818125",
+     "rows": [
+      [
+       152
+      ],
+      [
+       1675
+      ]
+     ],
+     "cross_sign": true
+    }
+   ]
+  }
+ },
+ "prior_art_verifier_comparison": {
+  "scripts": {
+   "ratio_check.py": "ae9bc2d2bd77151fc575d1ac587192aaf4c6104fbf2e5a8c96a094742891e3ed",
+   "zen_check.py": "43b0aaea3d7fcc77c1d0d8b848ac8c46b3c786c6d2154e9d3565724389e9cd62",
+   "union_check.py": "19425e73c29b75c1162e578bc2eb765b3ddb568db2e6d429fffe197c506a17cb"
+  },
+  "theirs": {
+   "rathbun_rows": 2001,
+   "rathbun_sextuples_up_to_sign": 2001,
+   "rathbun_almost_septuples": 33,
+   "ratio_almost_septuples": 18,
+   "overlap": 17,
+   "union": 34,
+   "rule": "quintuples grouped as exact sorted 5-sets (no sign normalisation)"
+  },
+  "mine": {
+   "rathbun_sextuples_up_to_sign": 2001,
+   "rathbun_almost_septuples": 37,
+   "ratio_stated": 18,
+   "ratio_stated_or_implied": 20,
+   "union": 37,
+   "rule": "quintuples grouped by corpus.key_of (up to global sign)"
+  },
+  "same_rathbun_sextuples": true,
+  "same_ratio_stated_sets": true,
+  "theirs_contained_in_mine": true,
+  "rathbun_mine_not_theirs": [
+   {
+    "id": "b98d7ae96d405281",
+    "key": "-1049559/1024000,-798/845,-2061048/2628125,-1155/2048,1521/2560,8360/11449,160/169",
+    "rows": [
+     [
+      462
+     ],
+     [
+      1746
+     ]
+    ],
+    "cross_sign": true,
+    "in_ratio_html": false,
+    "in_known_py": false,
+    "in_corpus": false
+   },
+   {
+    "id": "06988c17e5749b16",
+    "key": "-23904/16055,-960/931,-9295/11172,493/1140,31119/64220,15200/24843,215061/322580",
+    "rows": [
+     [
+      1955
+     ],
+     [
+      174
+     ]
+    ],
+    "cross_sign": true,
+    "in_ratio_html": true,
+    "in_known_py": false,
+    "in_corpus": false
+   },
+   {
+    "id": "4685482815dde062",
+    "key": "-713/420,-4075104/2605085,-11935/10443,-1086267/1146380,1325/2604,357/620,6240/10633",
+    "rows": [
+     [
+      1649
+     ],
+     [
+      1073
+     ]
+    ],
+    "cross_sign": true,
+    "in_ratio_html": false,
+    "in_known_py": false,
+    "in_corpus": false
+   },
+   {
+    "id": "82977f3f145d36df",
+    "key": "-93568/59675,-5775/4216,-4554/3689,-125333/261800,744/1309,42483/68200,541384/818125",
+    "rows": [
+     [
+      152
+     ],
+     [
+      1675
+     ]
+    ],
+    "cross_sign": true,
+    "in_ratio_html": false,
+    "in_known_py": false,
+    "in_corpus": false
+   }
+  ],
+  "union_mine_not_theirs": [
+   {
+    "id": "b98d7ae96d405281",
+    "key": "-1049559/1024000,-798/845,-2061048/2628125,-1155/2048,1521/2560,8360/11449,160/169",
+    "rows": [
+     [
+      462
+     ],
+     [
+      1746
+     ]
+    ],
+    "cross_sign": true,
+    "in_ratio_html": false,
+    "in_known_py": false,
+    "in_corpus": false
+   },
+   {
+    "id": "4685482815dde062",
+    "key": "-713/420,-4075104/2605085,-11935/10443,-1086267/1146380,1325/2604,357/620,6240/10633",
+    "rows": [
+     [
+      1649
+     ],
+     [
+      1073
+     ]
+    ],
+    "cross_sign": true,
+    "in_ratio_html": false,
+    "in_known_py": false,
+    "in_corpus": false
+   },
+   {
+    "id": "82977f3f145d36df",
+    "key": "-93568/59675,-5775/4216,-4554/3689,-125333/261800,744/1309,42483/68200,541384/818125",
+    "rows": [
+     [
+      152
+     ],
+     [
+      1675
+     ]
+    ],
+    "cross_sign": true,
+    "in_ratio_html": false,
+    "in_known_py": false,
+    "in_corpus": false
+   }
+  ],
+  "ratio_stated_not_in_their_rathbun": [
+   "-23904/16055,-960/931,-9295/11172,493/1140,31119/64220,15200/24843,215061/322580"
+  ]
+ },
+ "verification": {
+  "almost_septuples_public": {
+   "certificates": 37,
+   "all_ok": true,
+   "not_as_expected": 0,
+   "zero_square": 0,
+   "files": {
+    "certificates": "almost_septuples_public.certs.jsonl",
+    "A": "almost_septuples_public.A.default.out.gz",
+    "A_strict": "almost_septuples_public.A.strict.out.gz",
+    "B": "almost_septuples_public.B.default.out.gz",
+    "B_strict": "almost_septuples_public.B.strict.out.gz",
+    "A_full": "almost_septuples_public.A.default.full.out.gz",
+    "A_strict_full": "almost_septuples_public.A.strict.full.out.gz",
+    "B_full": "almost_septuples_public.B.default.full.out.gz",
+    "B_strict_full": "almost_septuples_public.B.strict.full.out.gz"
+   }
+  },
+  "sextuples_rathbun": {
+   "certificates": 2001,
+   "all_ok": true,
+   "not_as_expected": 0,
+   "zero_square": 0,
+   "files": {
+    "certificates": "sextuples_rathbun.certs.jsonl",
+    "A": "sextuples_rathbun.A.default.out.gz",
+    "A_strict": "sextuples_rathbun.A.strict.out.gz",
+    "B": "sextuples_rathbun.B.default.out.gz",
+    "B_strict": "sextuples_rathbun.B.strict.out.gz"
+   }
+  },
+  "sextuples_ratio": {
+   "certificates": 54,
+   "all_ok": true,
+   "not_as_expected": 0,
+   "zero_square": 0,
+   "files": {
+    "certificates": "sextuples_ratio.certs.jsonl",
+    "A": "sextuples_ratio.A.default.out.gz",
+    "A_strict": "sextuples_ratio.A.strict.out.gz",
+    "B": "sextuples_ratio.B.default.out.gz",
+    "B_strict": "sextuples_ratio.B.strict.out.gz"
+   }
+  },
+  "quadruples_multi_public": {
+   "certificates": 58,
+   "all_ok": true,
+   "not_as_expected": 0,
+   "zero_square": 0,
+   "files": {
+    "certificates": "quadruples_multi_public.certs.jsonl",
+    "A": "quadruples_multi_public.A.default.out.gz",
+    "A_strict": "quadruples_multi_public.A.strict.out.gz",
+    "B": "quadruples_multi_public.B.default.out.gz",
+    "B_strict": "quadruples_multi_public.B.strict.out.gz"
+   }
+  }
+ },
+ "verifiers": {
+  "A": "verifiers/p02_verify.py",
+  "A_sha256": "4d0c6c5efd1e3fc81b88bf545036d78fa4b1b4eae2138558bc83d151c5d8ccf0",
+  "B_source": "verifiers/p02_verify.c",
+  "B_source_sha256": "ce279b794fa602e611bf643e948ad23861661150b6087a27aee7b2d1c2030352",
+  "B_binary_sha256": "1bac868d0bb5725cd168b9c7a25381ceb668b918c41f7e758837f28e9952df64"
+ },
+ "comparisons": {
+  "known_py_almost_septuples": 5,
+  "known_py_almost_in_public": [
+   "Gibbs 2016 almost-septuple (seed 1)",
+   "Gibbs 2016 almost-septuple (seed 2)",
+   "Gibbs 2016 almost-septuple (seed 3)",
+   "derived from sextuples [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {17577/1760, 551/3080}] and [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {551/3080, 10989/280}]",
+   "derived from sextuples [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {551/3080, 10989/280}] and [Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {19035/9856, 10989/280}]"
+  ],
+  "known_py_almost_not_in_public": [],
+  "public_almost_in_known_py": 5,
+  "corpus_almost_septuples": 5,
+  "corpus_almost_in_public": 5,
+  "public_almost_in_corpus": 5,
+  "known_py_sextuples": 21,
+  "known_py_sextuples_in_rathbun": [
+   "Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {17577/1760, 551/3080}",
+   "Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {19035/9856, 10989/280}",
+   "Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {551/3080, 10989/280}",
+   "Gibbs 1999 sextuple",
+   "Gibbs 2016 almost-septuple (seed 1) + 196/45",
+   "Gibbs 2016 almost-septuple (seed 1) + 38269/6480",
+   "Gibbs 2016 almost-septuple (seed 2) + 13/105",
+   "Gibbs 2016 almost-septuple (seed 2) + 43953/39605",
+   "Gibbs 2016 almost-septuple (seed 3) + 100/333",
+   "Gibbs 2016 almost-septuple (seed 3) + 166600/37",
+   "Gibbs 2016 quadruple with six quintuple extensions + {98/27, 104/525}",
+   "family T(t=3/2), d=1680/3481",
+   "family T(t=3/2), d=288918935136/401994662167"
+  ],
+  "known_py_sextuples_in_ratio_html": [
+   "Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {17577/1760, 551/3080}",
+   "Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {19035/9856, 10989/280}",
+   "Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {551/3080, 10989/280}",
+   "Gibbs 2016 almost-septuple (seed 1) + 196/45",
+   "Gibbs 2016 almost-septuple (seed 1) + 38269/6480",
+   "Gibbs 2016 almost-septuple (seed 2) + 13/105",
+   "Gibbs 2016 almost-septuple (seed 2) + 43953/39605",
+   "Gibbs 2016 almost-septuple (seed 3) + 100/333",
+   "Gibbs 2016 almost-septuple (seed 3) + 166600/37",
+   "Gibbs 2016 quadruple with six quintuple extensions + {98/27, 104/525}",
+   "family T(t=3/2), d=1680/3481",
+   "family T(t=3/2), d=288918935136/401994662167"
+  ],
+  "corpus_sextuples": 2235,
+  "corpus_sextuples_in_rathbun": 124,
+  "corpus_sextuples_not_in_rathbun": 2111,
+  "rathbun_sextuples_in_corpus": 124,
+  "rathbun_sextuples_not_in_corpus": 1877,
+  "corpus_sextuples_in_ratio_html": 14,
+  "corpus_sextuples_in_any_public_list": 125,
+  "corpus_sextuples_flagged_novel_but_public": 112,
+  "corpus_sextuples_public_only_via_ratio_html": [
+   {
+    "key": "-7/6,-15/14,-201715143251025578282013360/191025652605458897388287161,28016255787642946981919458/45679215332619641097811101,16/21,682169558073146933103328560/833143872544491452774840761",
+    "novel_flag_in_corpus": true,
+    "corpus_source": "hub",
+    "ratio_labels": [
+     "Dujella, ratio.html section 5.2 (listed sextuple 9: sextuples containing the triple {15/14, -16/21, 7/6} ('some of them are'))"
+    ]
+   }
+  ],
+  "corpus_sextuples_in_rathbun_by_source": {
+   "('known.py', '')": 13,
+   "('seedfile', 'dkms.jsonl')": 3,
+   "('seedfile', 'order3.jsonl')": 88,
+   "('seedfile', 'seeds_typeab.jsonl')": 20
+  },
+  "corpus_quadruple_graphs_public": [
+   "-4928/3,-2875/168,-5696/4725,-81/1400",
+   "-51200/693,-11825/2016,-497/990,-9163/92160"
+  ],
+  "cross_union_new_almost_septuples": [],
+  "cross_union_note": "quintuples with two extensions over (corpus sextuples U known.py sextuples U public sextuples) that are neither public, nor in known.py, nor in the corpus almost store",
+  "heights": {
+   "measure": "max over the elements of log max(|numerator|, denominator) (natural log; corpus.naive_height)",
+   "rathbun_all": {
+    "n": 2001,
+    "min": 6.12,
+    "p10": 10.613,
+    "median": 14.646,
+    "p90": 23.719,
+    "max": 46.987
+   },
+   "corpus_all": {
+    "n": 2235,
+    "min": 8.155,
+    "p10": 22.584,
+    "median": 54.645,
+    "p90": 159.812,
+    "max": 341.173
+   },
+   "corpus_not_in_rathbun": {
+    "n": 2111,
+    "min": 11.345,
+    "p10": 26.171,
+    "median": 57.947,
+    "p90": 163.928,
+    "max": 341.173
+   },
+   "corpus_in_rathbun": {
+    "n": 124,
+    "min": 8.155,
+    "p10": 10.552,
+    "median": 18.087,
+    "p90": 28.91,
+    "max": 44.816
+   },
+   "rathbun_not_in_corpus": {
+    "n": 1877,
+    "min": 6.12,
+    "p10": 10.617,
+    "median": 14.576,
+    "p90": 23.443,
+    "max": 46.987
+   },
+   "corpus_not_in_rathbun_at_or_below_rathbun_max": 811,
+   "corpus_not_in_rathbun_above_rathbun_max": 1300,
+   "rathbun_max": 46.987181,
+   "corpus_not_in_rathbun_by_band": {
+    "<= Rathbun p10": 0,
+    "<= Rathbun median": 12,
+    "<= Rathbun p90": 140,
+    "<= Rathbun max": 659,
+    "> Rathbun max": 1300
+   },
+   "corpus_not_in_rathbun_by_band_note": "bands are disjoint: (previous bound, bound]",
+   "corpus_not_in_rathbun_at_or_below_rathbun_max_by_source": {
+    "('known.py', '')": 4,
+    "('miner:Q4', '')": 1,
+    "('seedfile', 'dkms.jsonl')": 42,
+    "('seedfile', 'dkms_fast.jsonl')": 41,
+    "('seedfile', 'order3.jsonl')": 719,
+    "('seedfile', 'seeds_typeab.jsonl')": 4
+   },
+   "corpus_not_in_rathbun_lowest": [
+    {
+     "key": "-47025/46592,-5929/6240,-507/770,21321/40040,2560/3003,80535/84568",
+     "max_naive_height": 11.345311,
+     "source": "seedfile",
+     "seed_file": "results/P02/seeds/order3.jsonl"
+    },
+    {
+     "key": "-1728/637,-274131/113288,-343/234,-196735/174824,845/3528,15040/42237",
+     "max_naive_height": 12.521361,
+     "source": "seedfile",
+     "seed_file": "results/P02/seeds/order3.jsonl"
+    },
+    {
+     "key": "-33215/6624,-322/65,-339416/121095,-43173/25760,17152/94185,46805/235872",
+     "max_naive_height": 12.734982,
+     "source": "miner:Q4",
+     "seed_file": null
+    },
+    {
+     "key": "-405076/299475,-511/396,-48708/55447,-39501/96100,500/693,517/700",
+     "max_naive_height": 12.91183,
+     "source": "seedfile",
+     "seed_file": "results/P02/seeds/order3.jsonl"
+    },
+    {
+     "key": "-38675/22968,-3944/2475,-986029/765000,2322/5423,2968/5423,58311/98600",
+     "max_naive_height": 13.801441,
+     "source": "seedfile",
+     "seed_file": "results/P02/yield_gate/seeds_typeab.jsonl"
+    },
+    {
+     "key": "-456599/393260,-1568/1395,-993600/974113,135/217,961/1260,805805/938556",
+     "max_naive_height": 13.80909,
+     "source": "seedfile",
+     "seed_file": "results/P02/seeds/order3.jsonl"
+    },
+    {
+     "key": "-2592/715,-845/297,-465465/289444,-1214433/905060,1309/7020,128800/467181",
+     "max_naive_height": 14.009788,
+     "source": "seedfile",
+     "seed_file": "results/P02/seeds/order3.jsonl"
+    },
+    {
+     "key": "-118825/15732,-16929/3220,-17825/4788,-1252672/484785,-1376/15295,133/1035",
+     "max_naive_height": 14.040789,
+     "source": "seedfile",
+     "seed_file": "results/P02/yield_gate/seeds_typeab.jsonl"
+    },
+    {
+     "key": "-319696/37303,-512/91,-2499/832,-56511/61504,39/448,166668/1561651",
+     "max_naive_height": 14.261254,
+     "source": "seedfile",
+     "seed_file": "results/P02/seeds/order3.jsonl"
+    },
+    {
+     "key": "-68376/21853,-3000/1001,-6279/2200,367224/1646575,209/728,81809/266200",
+     "max_naive_height": 14.314208,
+     "source": "seedfile",
+     "seed_file": "results/P02/seeds/order3.jsonl"
+    },
+    {
+     "key": "-169694/13467,-1944/217,-1937221/625128,-248/189,-133/744,43043/542376",
+     "max_naive_height": 14.476765,
+     "source": "seedfile",
+     "seed_file": "results/P02/seeds/order3.jsonl"
+    },
+    {
+     "key": "-1259643/773968,-221/147,-850512/727609,436579/2260272,343/624,384/637",
+     "max_naive_height": 14.630996,
+     "source": "seedfile",
+     "seed_file": "results/P02/seeds/order3.jsonl"
+    },
+    {
+     "key": "-2333696/15147,-497651/52632,-473/136,-8177/8514,-108953/544896,-13041/257312",
+     "max_naive_height": 14.662964,
+     "source": "seedfile",
+     "seed_file": "results/P02/yield_gate/seeds_typeab.jsonl"
+    },
+    {
+     "key": "-3000/1001,-6279/2200,-261184/444925,-1369368/2839225,209/728,21606/64757",
+     "max_naive_height": 14.859042,
+     "source": "seedfile",
+     "seed_file": "results/P02/seeds/order3.jsonl"
+    },
+    {
+     "key": "-879164/53045,-605/52,-900/143,-161460/329219,-39/220,166668/3209635",
+     "max_naive_height": 14.981668,
+     "source": "seedfile",
+     "seed_file": "results/P02/seeds/order3.jsonl"
+    },
+    {
+     "key": "-586872/33635,-23023/3040,-34560/19019,-1740970/1887093,-1280321/3912480,1235/22176",
+     "max_naive_height": 15.179682,
+     "source": "seedfile",
+     "seed_file": "results/P02/seeds/order3.jsonl"
+    },
+    {
+     "key": "-170940/65533,-340/143,-507/220,45903/124820,99/260,1528300/3988127",
+     "max_naive_height": 15.198832,
+     "source": "seedfile",
+     "seed_file": "results/P02/seeds/order3.jsonl"
+    },
+    {
+     "key": "-498560/217503,-270/143,-1265/936,166023/1489960,143/360,1761344/4039255",
+     "max_naive_height": 15.211571,
+     "source": "seedfile",
+     "seed_file": "results/P02/seeds/order3.jsonl"
+    },
+    {
+     "key": "-5010200/394611,-243984/28595,-87780/12857,-1763124/449995,-8428/85215,1978/25935",
+     "max_naive_height": 15.426986,
+     "source": "seedfile",
+     "seed_file": "results/P02/yield_gate/seeds_typeab.jsonl"
+    },
+    {
+     "key": "-5638776/2332445,-845/352,-68310/28717,967328/2488915,165/416,288/715",
+     "max_naive_height": 15.545178,
+     "source": "seedfile",
+     "seed_file": "results/P02/seeds/order3.jsonl"
+    },
+    {
+     "key": "-3704965/55692,-52052/6273,-46529/23452,-476064/697697,-33620/153153,-328185/6117692",
+     "max_naive_height": 15.626695,
+     "source": "seedfile",
+     "seed_file": "results/P02/seeds/order3.jsonl"
+    },
+    {
+     "key": "-13975/1188,-4617/715,-2663584/1039155,-7092800/3479787,-1309/7020,213759/2518780",
+     "max_naive_height": 15.774591,
+     "source": "seedfile",
+     "seed_file": "results/P02/seeds/order3.jsonl"
+    },
+    {
+     "key": "-822833/13104,-27648/1729,-14231/2925,-1044225/1245184,-2550275/7160976,3289/212800",
+     "max_naive_height": 15.784157,
+     "source": "seedfile",
+     "seed_file": "results/P02/seeds/order3.jsonl"
+    },
+    {
+     "key": "-8759205/7468736,-5499/4928,-4486768/7088781,-1258180/2992431,693/832,2560/3003",
+     "max_naive_height": 15.985616,
+     "source": "seedfile",
+     "seed_file": "results/P02/seeds/order3.jsonl"
+    },
+    {
+     "key": "-7497/704,-9508499/1045568,-136884/15463,-512/1309,-2013/7616,880464/9378677",
+     "max_naive_height": 16.067697,
+     "source": "seedfile",
+     "seed_file": "results/P02/seeds/order3.jsonl"
+    }
+   ]
+  }
+ },
+ "order4": {
+  "criterion": "(1+BC)^2 = BC(A-B)(A-C) for some labelling (Dujella-Mikic 2020, Lemma 1(iii)); group law: 2R is 2-torsion for R = (1/abc, rst/abc)",
+  "almost_septuples": {
+   "objects": 37,
+   "distinct_diophantine_subtriples": 1090,
+   "criterion_hits": [],
+   "group_law_checked": true,
+   "group_law_order4": [],
+   "r_order2_zero_square_triples": 0,
+   "distinct_non_diophantine_subtriples": 185,
+   "criterion_hits_non_diophantine": []
+  },
+  "sextuples": {
+   "objects": 2055,
+   "distinct_diophantine_subtriples": 39456,
+   "criterion_hits": [],
+   "group_law_checked": true,
+   "group_law_order4": [],
+   "r_order2_zero_square_triples": 0,
+   "distinct_non_diophantine_subtriples": 0,
+   "criterion_hits_non_diophantine": [],
+   "rathbun_only_distinct_subtriples_up_to_sign": 39437,
+   "rathbun_only_distinct_subtriples_as_sorted_sets": 39490
+  }
+ },
+ "degenerate_statements": {
+  "ratio_almost": [],
+  "rathbun": [],
+  "ratio": []
+ },
+ "manifest": {
+  "format_version": 1,
+  "created_utc": "2026-09-26T01:31:55+00:00",
+  "files": {
+   "almost_septuples_public.jsonl": "8976363fd967b2c57e8f8b7133badf41e1ba8077396892b6458f7007f449e5cd",
+   "sextuples_rathbun.jsonl": "64f554d6790d174e0cdb21daa82e1b87a54a1a3d63e98d9be00340d198f72dd1",
+   "sextuples_ratio.jsonl": "ef4a7ceb0eb8a0a1e0350c0e2738a6127a441dbaf6b4c6ae9c4c4c603bc5d4dc",
+   "quadruples_multi_public.jsonl": "0a23b161a5303949a2b7e0b519eb144aeda6add19b666e6b785bf824c0a141d2"
+  },
+  "sources_sha256": {
+   "ratio": "d642042e3a1cc5ee06745e36521434065cc15636929e8aa1f913b0c1d2e86d9b",
+   "rathbun": "426551f283946c238e0b2ff54b8d2c1454b1717f701dca7862fd8c98892af933"
+  }
+ },
+ "hub_list": {
+  "created_utc": "2026-09-26T01:31:59+00:00",
+  "sources": [
+   "public_almost"
+  ],
+  "public_lists": "results/P02/public/almost_septuples_public.jsonl",
+  "public_manifest_sha256": "739fdcb26d3474acde8e3335e7e25a505b91a48c5267f6884dbc17e32e867fd9",
+  "almost_septuples": 37,
+  "candidates": 1090,
+  "candidates_inside_Q": 366,
+  "excluded_already_run": 130,
+  "excluded_certified": 130,
+  "excluded_uncertified_only": 0,
+  "excluded_inside_Q": 46,
+  "excluded_by_run": {
+   "deep": 11,
+   "s2_deep2_r4": 2,
+   "s2_deep2_r5": 4,
+   "s2_t0_n100k": 26,
+   "s2_t0_n125k": 16,
+   "s2_t0_n150k": 38,
+   "s2_t0_n200k": 22,
+   "s2_t0_n75k": 11,
+   "s2_t0_r3": 6,
+   "tier01": 130
+  },
+  "runs_dir": "results/P02/hub/runs",
+  "runs_scanned": [
+   "corpus",
+   "deep",
+   "order4",
+   "s2_corpus2",
+   "s2_deep2_r4",
+   "s2_deep2_r5",
+   "s2_miner_r3",
+   "s2_miner_r4",
+   "s2_o4k",
+   "s2_o4k1",
+   "s2_o4k2",
+   "s2_p4r3",
+   "s2_t0_n100k",
+   "s2_t0_n125k",
+   "s2_t0_n150k",
+   "s2_t0_n200k",
+   "s2_t0_n75k",
+   "s2_t0_r3",
+   "tier01",
+   "tier01u"
+  ],
+  "hubs_in_runs": 1284,
+  "written": 960,
+  "written_inside_Q": 320,
+  "tier": "0 for all (sub-triples of almost-septuples, as hub.TIER_ORDER['almost'])",
+  "file": "hubs_public_almost.jsonl"
+ }
+}

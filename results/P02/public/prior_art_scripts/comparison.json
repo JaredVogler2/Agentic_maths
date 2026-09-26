@@ -1,0 +1,163 @@
+{
+ "scripts": {
+  "ratio_check.py": "ae9bc2d2bd77151fc575d1ac587192aaf4c6104fbf2e5a8c96a094742891e3ed",
+  "zen_check.py": "43b0aaea3d7fcc77c1d0d8b848ac8c46b3c786c6d2154e9d3565724389e9cd62",
+  "union_check.py": "19425e73c29b75c1162e578bc2eb765b3ddb568db2e6d429fffe197c506a17cb"
+ },
+ "stdout": {
+  "ratio_check.py": {
+   "exit": 0,
+   "stdout": "parsed quintuple-with-two-extensions statements: 18\n1 distinct 7 squares 20 /21 fail [('38269/6480', '196/45')] allpos\n2 distinct 7 squares 20 /21 fail [('13/105', '43953/39605')] allpos\n3 distinct 7 squares 20 /21 fail [('100/333', '166600/37')] allpos\n4 distinct 7 squares 20 /21 fail [('-531/280', '-242515/80736')] \n5 distinct 7 squares 20 /21 fail [('-18444/22445', '1532244/1584845')] \n6 distinct 7 squares 20 /21 fail [('-47/2496', '23616/148837')] \n7 distinct 7 squares 20 /21 fail [('-13156/73167', '102641/28188')] \n8 distinct 7 squares 20 /21 fail [('-46008/16129', '-3198/1225')] \n9 distinct 7 squares 20 /21 fail [('-55352/37905', '-18176/19635')] \n10 distinct 7 squares 20 /21 fail [('-23904/16055', '31119/64220')] \n11 distinct 7 squares 20 /21 fail [('-589/3036', '1047179/1606044')] \n12 distinct 7 squares 20 /21 fail [('9855/5488', '68425/46656')] \n13 distinct 7 squares 20 /21 fail [('-10115/191844', '109395/221788')] \n14 distinct 7 squares 20 /21 fail [('-37/255', '-1357/30855')] \n15 distinct 7 squares 20 /21 fail [('232/51', '20736/2873')] \n16 distinct 7 squares 20 /21 fail [('146300/31329', '26600/114921')] allpos\n17 distinct 7 squares 20 /21 fail [('3025715/864', '105/8')] allpos\n18 distinct 7 squares 20 /21 fail [('48351/29120', '34397/87360')] allpos\nDKP quadruple: union size 8 squares 25 / 28\n sextuple ok: True\n sextuple ok: True\n sextuple ok: True\n 7-subset ['551/3080', '19035/9856', '17577/1760'] 19 /21\n 7-subset ['551/3080', '19035/9856', '10989/280'] 20 /21\n 7-subset ['551/3080', '17577/1760', '10989/280'] 20 /21\n 7-subset ['19035/9856', '17577/1760', '10989/280'] 19 /21\n",
+   "stderr": ""
+  },
+  "zen_check.py": {
+   "exit": 0,
+   "stdout": "rows parsed 2001 invalid 0\nquintuples with >=2 sextuple extensions: 33  extension pairs: 33\nsquares distribution for these 7-sets: {20: 33}  same-sign sets: 11\ndistinct embedded triples: 39490  with R of order 4: 0\n",
+   "stderr": ""
+  },
+  "union_check.py": {
+   "exit": 0,
+   "stdout": "ratio.html sets 18 zenodo sets 33 | up to global sign: ratio 18 zenodo 33 overlap 17 union 34\nDKP-quadruple 20/21 sets already in union: [True, True]  new union size: 34\norder-4 sub-triples among the 34 almost-septuples (35 triples each): 0\n",
+   "stderr": ""
+  }
+ },
+ "theirs": {
+  "rathbun_rows": 2001,
+  "rathbun_sextuples_up_to_sign": 2001,
+  "rathbun_almost_septuples": 33,
+  "ratio_almost_septuples": 18,
+  "overlap": 17,
+  "union": 34,
+  "rule": "quintuples grouped as exact sorted 5-sets (no sign normalisation)"
+ },
+ "mine": {
+  "rathbun_sextuples_up_to_sign": 2001,
+  "rathbun_almost_septuples": 37,
+  "ratio_stated": 18,
+  "ratio_stated_or_implied": 20,
+  "union": 37,
+  "rule": "quintuples grouped by corpus.key_of (up to global sign)"
+ },
+ "same_rathbun_sextuples": true,
+ "same_ratio_stated_sets": true,
+ "theirs_contained_in_mine": true,
+ "rathbun_mine_not_theirs": [
+  {
+   "id": "b98d7ae96d405281",
+   "key": "-1049559/1024000,-798/845,-2061048/2628125,-1155/2048,1521/2560,8360/11449,160/169",
+   "rows": [
+    [
+     462
+    ],
+    [
+     1746
+    ]
+   ],
+   "cross_sign": true,
+   "in_ratio_html": false,
+   "in_known_py": false,
+   "in_corpus": false
+  },
+  {
+   "id": "06988c17e5749b16",
+   "key": "-23904/16055,-960/931,-9295/11172,493/1140,31119/64220,15200/24843,215061/322580",
+   "rows": [
+    [
+     1955
+    ],
+    [
+     174
+    ]
+   ],
+   "cross_sign": true,
+   "in_ratio_html": true,
+   "in_known_py": false,
+   "in_corpus": false
+  },
+  {
+   "id": "4685482815dde062",
+   "key": "-713/420,-4075104/2605085,-11935/10443,-1086267/1146380,1325/2604,357/620,6240/10633",
+   "rows": [
+    [
+     1649
+    ],
+    [
+     1073
+    ]
+   ],
+   "cross_sign": true,
+   "in_ratio_html": false,
+   "in_known_py": false,
+   "in_corpus": false
+  },
+  {
+   "id": "82977f3f145d36df",
+   "key": "-93568/59675,-5775/4216,-4554/3689,-125333/261800,744/1309,42483/68200,541384/818125",
+   "rows": [
+    [
+     152
+    ],
+    [
+     1675
+    ]
+   ],
+   "cross_sign": true,
+   "in_ratio_html": false,
+   "in_known_py": false,
+   "in_corpus": false
+  }
+ ],
+ "union_mine_not_theirs": [
+  {
+   "id": "b98d7ae96d405281",
+   "key": "-1049559/1024000,-798/845,-2061048/2628125,-1155/2048,1521/2560,8360/11449,160/169",
+   "rows": [
+    [
+     462
+    ],
+    [
+     1746
+    ]
+   ],
+   "cross_sign": true,
+   "in_ratio_html": false,
+   "in_known_py": false,
+   "in_corpus": false
+  },
+  {
+   "id": "4685482815dde062",
+   "key": "-713/420,-4075104/2605085,-11935/10443,-1086267/1146380,1325/2604,357/620,6240/10633",
+   "rows": [
+    [
+     1649
+    ],
+    [
+     1073
+    ]
+   ],
+   "cross_sign": true,
+   "in_ratio_html": false,
+   "in_known_py": false,
+   "in_corpus": false
+  },
+  {
+   "id": "82977f3f145d36df",
+   "key": "-93568/59675,-5775/4216,-4554/3689,-125333/261800,744/1309,42483/68200,541384/818125",
+   "rows": [
+    [
+     152
+    ],
+    [
+     1675
+    ]
+   ],
+   "cross_sign": true,
+   "in_ratio_html": false,
+   "in_known_py": false,
+   "in_corpus": false
+  }
+ ],
+ "ratio_stated_not_in_their_rathbun": [
+  "-23904/16055,-960/931,-9295/11172,493/1140,31119/64220,15200/24843,215061/322580"
+ ]
+}
