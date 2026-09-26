@@ -22,38 +22,44 @@ PY
 cc --version | head -1
 rustup run 1.85.1 rustc --version
 
-echo "[1/8] Build and test verifiers"
+echo "[1/10] Build and test verifiers"
 cc -O2 -std=c11 -Wall -Wextra -Werror -o "$W/p05_verify_c" verifiers/p05_verify.c
 cargo +1.85.1 build --release --locked --offline --manifest-path verifiers/p05_verify_rs/Cargo.toml
 cargo +1.85.1 test --release --locked --offline --manifest-path verifiers/p05_verify_rs/Cargo.toml
 
-echo "[2/8] Exact H351 definition, hashes, set completeness and checker controls"
+echo "[2/10] Exact H351 definition, hashes, set completeness and checker controls"
 python3 tests/p05/test_publication_gate.py
 python3 scripts/p05/check_h351.py --json "$W/h351.json"
 
-echo "[3/8] Construction sweep, three-language H351 cross-check and negative controls"
+echo "[3/10] Construction sweep, three-language H351 cross-check and negative controls"
 python3 -m src.p05.construct --range 17 100000 > "$W/sweep.jsonl"
 python3 results/P05/verification/index_check.py "$W/sweep.jsonl" 17 100000 > "$W/sweep_index.json"
 python3 results/P05/verification/negative_controls.py "$W/sweep.jsonl" "$W/negative.jsonl"
 python3 scripts/p05/crosscheck_publication.py --c "$W/p05_verify_c" \
   --rust "$W/rust-target/release/p05_verify_rs" --out "$W"
 
-echo "[4/8] Extra corpus cross-check (622 certificates; outside the logical H351 dependency)"
+echo "[4/10] Extra corpus cross-check (622 certificates; outside the logical H351 dependency)"
 python3 results/P05/verification/verify_bases.py "$W/p05_verify_c" "$W/base_results.json"
 
-echo "[5/8] Full structural and Z3 symbolic lemma audit"
+echo "[5/10] Full structural and Z3 symbolic lemma audit"
 python3 tests/p05/audit_lemmas.py --summary-out "$W/lemmas.json"
 
-echo "[6/8] Full induction thresholds, including mandatory SymPy proofs"
+echo "[6/10] Full induction thresholds, including mandatory SymPy proofs"
 # Optional CP-SAT seed-count optimization is not a theorem dependency.
 # All 158 threshold/closure checks run at full ranges.
 python3 tests/p05/audit_thresholds.py --no-disk-min --json "$W/thresholds.json"
 
-echo "[7/8] Full hidden-assumption audit"
+echo "[7/10] Full hidden-assumption audit"
 python3 tests/p05/audit_hidden.py --json "$W/hidden.json"
 
-echo "[8/8] H351-only construction from the proof, independently implemented"
+echo "[8/10] H351-only construction from the proof, independently implemented"
 python3 tests/p05/cleanroom_construct.py --hi 2000 --nrandom 10 \
   --cver "$W/p05_verify_c" --out "$W/cleanroom"
+
+echo "[9/10] Minimal two-minute H351 check and recursion replay (reviewer-readable, fail-closed)"
+python3 results/P05/verification/minimal_independent_check.py
+
+echo "[10/10] Independent reconstruction from definitions (H351, lane lemma, Z3 step arithmetic, reachability, sensitivity)"
+python3 tests/p05/reconstruct_independent.py --json "$W/reconstruction.json"
 printf '%s\n' P05_PUBLICATION_VERIFY_PASS > "$W/PASS.txt"
 echo P05_PUBLICATION_VERIFY_PASS

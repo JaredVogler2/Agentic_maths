@@ -14,6 +14,7 @@ for line in open('results/P05/verification/H351_manifest.sha256'):
     if not ok: bad+=1;print('bad',p)
     fams.setdefault(f,[]).append(n)
 for f,v in fams.items(): print(f,len(v),min(v),max(v),sorted(v)==list(range(min(v),max(v)+1)))
+assert {f:sorted(v) for f,v in fams.items()}=={'N3':list(range(41,82)),'M3':list(range(109,327)),'P':list(range(17,109))}
 # recursion closure
 N3=set(fams['N3']);M3=set(fams['M3'])
 for a in range(82,5000): 
@@ -25,3 +26,4 @@ for n in range(327,5000):
     assert any(L[i]>=2 and L[j] in N3 and L[k] in M3 for i,j,k in itertools.permutations(range(3))), n
     M3.add(n)
 print('bad',bad,'closure ok')
+sys.exit(1 if bad else 0)

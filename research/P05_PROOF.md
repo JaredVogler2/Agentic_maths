@@ -2,11 +2,11 @@
 
 | item | label |
 |---|---|
-| Main Theorem (§8), Theorems A and B | **candidate theorem**: `PROOF_DRAFT`, conditional on the finite hypothesis (H) |
+| Main Theorem (§8), Theorems A and B | **computer-assisted theorem, proposed new result pending independent human expert review**: the proof is complete given the finite Lemma (H), and (H) is explicitly verified (next row). Status `EXPERT_REVIEW_READY` (2026-09-26) |
 | (H): the 351 certificate files of §5 | `VERIFIED_FINITE_RESULT` |
 | Non-existence results (§10.2) | not used in the proof; P: `VERIFIED_FINITE_RESULT`; M3 and N3: `TWO_SOLVER_FINITE_RESULT` |
 | Novelty (§12) | Main Theorem: `NO_PRIOR_STATEMENT_FOUND_2026-09-25`, hence `APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW`; the divisible-by-3 statement of §10.1: `PARTIAL_PRIOR_ART` |
-| Publication status | `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM` |
+| Publication status | `EXPERT_REVIEW_READY` (2026-09-26): all autonomous gates closed (`research/P05_AUTONOMOUS_HANDOFF_CHECKLIST.md`); not peer reviewed, not priority-confirmed, not a public solved claim |
 
 The argument has **not** had independent human expert review. Five agent audits (A1–A5, §13) found no
 mathematical error; the revision of 2026-09-24 applies their sentence-level fixes and changes no mathematical
@@ -28,12 +28,12 @@ statement: `research/P05_M3_THEOREM.md`.
 **Main Theorem.** For every integer n ≥ 17 there is a cover of length n (definition in §1) whose
 moduli are all ≥ 3. For every n ≥ 109 there is even such a cover whose moduli are all divisible by 3.
 
-**Stronger candidate (§10.1, `research/P05_M3_THEOREM.md`).** A cover whose moduli are all divisible
+**Optional stronger statement — not a dependency of the Main Theorem (§10.1, `research/P05_M3_THEOREM.md`).** A cover whose moduli are all divisible
 by 3 exists for 98 ≤ n ≤ 107 and for every n ≥ 109. Together with the non-existence results of §10.2
 (a `TWO_SOLVER_FINITE_RESULT`) this gives the candidate characterisation: for n ≥ 1, such a cover exists
 exactly when n ≥ 98 and n ≠ 108.
 
-The theorem is conditional on hypothesis **(H)** of §5. (H) says that 351 explicit finite
+The only computational input is the finite Lemma **(H)** of §5, which is explicitly verified. (H) says that 351 explicit finite
 certificates are valid covers: N3 for 41 ≤ a ≤ 81, M3 for 109 ≤ n ≤ 326 and P for 17 ≤ n ≤ 108.
 Each certificate can be checked mechanically, and all of them have been checked by several
 independent programs and regenerated from scratch (§11). These base ranges are sufficient, not
@@ -391,7 +391,7 @@ by the manifest hash of §11.2.
 
 ## 6. Theorem A: N3 covers for every a ≥ 41
 
-**Theorem A.** Assume (H). Then N3(a) ≠ ∅ for every a ≥ 41.
+**Theorem A.** N3(a) ≠ ∅ for every a ≥ 41. (Uses (H-N) of §5.)
 
 *Proof.* We use strong induction on a.
 
@@ -442,7 +442,7 @@ this remark used the range [L, 2L]; the conclusion is the same.)
 
 ## 7. Theorem B: M3 covers for every n ≥ 109
 
-**Theorem B.** Assume (H). Then M3(n) ≠ ∅ for every n ≥ 109.
+**Theorem B.** M3(n) ≠ ∅ for every n ≥ 109. (Uses (H-N) and (H-M) of §5.)
 
 *Proof.* We use strong induction on n.
 
@@ -502,7 +502,7 @@ for 98 ≤ n ≤ 107 are valid (§10.1), but they play no role in Theorem B.
 
 ## 8. Main Theorem
 
-**Main Theorem.** Assume (H). Then P(n) ≠ ∅ for every n ≥ 17. That is, for every n ≥ 17 there
+**Main Theorem.** P(n) ≠ ∅ for every n ≥ 17 (the finite input is Lemma (H) of §5). That is, for every n ≥ 17 there
 is a cover of length n with minimum modulus ≥ 3.
 
 *Proof.*
@@ -511,7 +511,7 @@ is a cover of length n with minimum modulus ≥ 3.
 * If n ≥ 109, Theorem B gives C ∈ M3(n). Every modulus of C is a positive multiple of 3, hence
   ≥ 3, so C ∈ P(n). ∎
 
-**Corollary 8.1 (complete answer to Q2, conditional).** Assume (H) and the finite non-existence
+**Corollary 8.1 (complete answer to Q2).** Use (H) and the finite non-existence
 table for n ≤ 24 in `verifiers/P05_VERIFIERS.md`. Then, for n ≥ 1, a cover of length n with minimum
 modulus ≥ 3 exists **if and only if n = 11 or n ≥ 17**.
 
@@ -531,7 +531,7 @@ scratch script `proof_construct.py`, §11.3).
 
 *Which construction.* This section, and every class count in this document, refers to the proof's
 **fixed rule**: bases exactly (H), lanes as in Theorems A and B, and the direct P certificates for
-17 ≤ n ≤ 108. This is the canonical construction of the candidate theorem. It was re-implemented
+17 ≤ n ≤ 108. This is the canonical construction of the Main Theorem. It was re-implemented
 separately in the scratch `proof_construct.py` (Appendix), in `tests/p05/cleanroom_construct.py`, in
 audit A4 (`m3_indep.py`, reproduced in `research/P05_M3_THEOREM.md`) and in audit A5
 (`tests/p05/audit_hidden.py`). The repository's `src/p05/construct.py` implements a different,
@@ -646,7 +646,7 @@ and M3 of §3–§7 are what turn the one-step construction into a statement abo
 contains the modulus 3, and no N3 certificate of (H) contains the modulus 2. The proof uses neither
 fact.
 
-*Consequence (`PROOF_DRAFT`, conditional on (H); `research/PRIOR_ART_AUDIT_2026-09-25.md` §4).* Because every M3 base
+*Consequence (`PROOF_DRAFT`, uses (H); `research/PRIOR_ART_AUDIT_2026-09-25.md` §4).* Because every M3 base
 certificate contains a modulus-3 class, for n ≥ 327 the cover M3(n) of §9 contains:
 * (3, 3);
 * (2, 6), the lift of (1, 2) ∈ N3(⌊(n+1)/3⌋);
@@ -923,7 +923,9 @@ of the lengths in [330, 3000], but each slip fails somewhere in that range, so f
   independent human review.
 * **Labels.**
   * Lemmas 2.1–3.2, Propositions 4.1–4.2, Theorems A and B, the Main Theorem and Proposition 9.1:
-    `PROOF_DRAFT`. The Main Theorem is a **candidate theorem**, conditional on (H).
+    complete written proofs (`PROOF_DRAFT` in the sense of "not yet human-refereed"). The Main Theorem is a
+    **computer-assisted theorem** whose only computational input is the explicitly verified finite Lemma (H); it is a
+    proposed new result pending independent human expert review and bibliographic confirmation.
   * The certificates of (H): `VERIFIED_FINITE_RESULT`.
   * Non-existence (§10.2): no P cover for 1 ≤ n ≤ 10 and 12 ≤ n ≤ 16: `VERIFIED_FINITE_RESULT`.
     M3(n) = ∅ for n ≤ 97 and n = 108, and N3(a) = ∅ for 11 ≤ a ≤ 33, 35, 40:
