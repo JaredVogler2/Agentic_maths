@@ -940,6 +940,10 @@ def check_certificate(path: str, forward: Optional[Callable] = None,
       6. (forward) forward(n, k, gog) == magog for every pair;
          (inverse) inverse(n, k, magog) == gog for every pair, i.e. inverse o map = id on
          Gog(n,k); together with 3-4 this also gives map o inverse = id on Magog(n,k).
+         The hooks are evaluated twice, in certificate order and then in reverse order, and
+         must agree both times: a hook whose output depends on its call history (greedy
+         collision repair, an iterator over an enumeration) would otherwise reproduce a
+         certificate written in the same order without being a function of its argument.
     """
     report = {"path": path, "ok": False, "errors": []}
     errs: List[str] = report["errors"]
@@ -1067,6 +1071,27 @@ def check_certificate(path: str, forward: Optional[Callable] = None,
             errs.append("magog column != enumerated Magog set")
         report["enumerate_seconds"] = round(time.time() - t2, 3)
         report["enumerated"] = True
+    if (forward is not None or inverse is not None) and not errs:
+        # second evaluation of the hooks, in reverse certificate order (see docstring item 6)
+        gshape, mshape = gog_shape(n, k), magog_shape(n, k)
+        for idx in range(npairs - 1, -1, -1):
+            if len(errs) >= max_errors:
+                break
+            g = unflatten(gpacked[idx * gcells:(idx + 1) * gcells], gshape)
+            m = unflatten(mpacked[idx * mcells:(idx + 1) * mcells], mshape)
+            for name, fn, arg, want in (("forward", forward, g, m), ("inverse", inverse, m, g)):
+                if fn is None:
+                    continue
+                try:
+                    same = canonical(fn(n, k, arg)) == want
+                except Exception as e:
+                    errs.append(f"pair {idx + 1}: {name} map raised {type(e).__name__} when re-evaluated "
+                                f"in reverse order: {e}")
+                    continue
+                if not same:
+                    errs.append(f"pair {idx + 1}: {name} map gives a different result when re-evaluated in "
+                                "reverse certificate order (it must depend only on its argument)")
+        report["hooks_rechecked_in_reverse_order"] = True
     report["forward_checked"] = forward is not None
     report["inverse_checked"] = inverse is not None
     report["ok"] = not errs

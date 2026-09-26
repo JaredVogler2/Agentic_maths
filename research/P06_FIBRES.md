@@ -182,7 +182,7 @@ These are exhaustive (DP), from `middle_line_multisets.json`.
 | 5 | 219 | 387 | **no** | 42 | 0.808 | 0.674 | no | 0.524 | no | 0.400 | no |
 | 6 | 1594 | 4862 | no | 368 | 0.629 | 0.462 | no | 0.455 | no | 0.224 | no |
 | 7 | 12935 | 76505 | no | 2088 | 0.492 | 0.371 | no | 0.361 | no | 0.192 | no |
-| 8 | 113945 | 1426308 | no | 9938 | 0.409 | 0.322 | no | 0.243 | no | 0.158 | no |
+| 8 | 113945 | 1426308 | no | 9938 | 0.409 | 0.322 | no | 0.243 | no | 0.157 | no |
 | 9 | 1070324 | 30353908 | no | 43538 | 0.328 | 0.224 | no | 0.206 | no | 0.112 | no |
 | 10 | 10586856 | 718410140 | no | 182986 | 0.265 | 0.170 | no | 0.165 | no | 0.095 | no |
 | 11 | 109259633 | 18554385514 | no | 752479 | 0.214 | 0.136 | no | 0.150 | no | 0.084 | no |
@@ -191,7 +191,7 @@ These are exhaustive (DP), from `middle_line_multisets.json`.
 | 14 | 145656436074 | 475251327156330 | no | 49469496 | 0.134 | 0.099 | no | 0.108 | no | 0.073 | no |
 
 **Minimal L1 cost.** The minimum over all base bijections of Σ |f_M(m) − f_G(Φ₂(m))| is attained by sorting both
-multisets. Its values are 56, 978, 20328, 447396 and 11072272 for n = 5..9. Bettinelli's map costs about 4–5× this
+multisets. Its values are 56, 978, 20328, 447396 and 11072272 for n = 5..9. Bettinelli's map costs about 3.9–4.9× this (4.93, 4.92, 4.45, 4.21, 3.91 for n = 5..9)
 (§5).
 
 **The multisets in full at n = 5**, as fibre size: multiplicity.
@@ -461,3 +461,21 @@ python3 src/p06/explore/schutz_gog_check.py
 The JSON files embed their command lines. `middle_line_multisets.json` is 80 MB, because it holds the full
 multisets up to n = 14. The checkpoint stores it as `middle_line_multisets.json.gz`, which decompresses to the same
 SHA-256.
+
+## Cross-check (2026-09-26)
+An independent checker re-derived this note's results with its own code: generators, restriction maps, DPs, and
+Bettinelli's Φ/Ψ and CB12 written from the papers. Every fibre multiset and derived number matches. A second reader
+of the proofs of Lemma 1 and Theorems A–C found no gap; each also carries exhaustive machine checks.
+
+Corrections made:
+* The n = 8 "B matchable" entry is 2037/12935 = 0.157, not 0.158.
+* Bettinelli's L1 cost ratio is 3.9–4.9×, not 4–5×.
+* §3.5, "only the transpose preserves": this is convention-dependent. It holds for the top-partial-sum ASM
+  correspondence. Under BC16 §3's bottom-sum correspondence the preserving symmetry is the anti-transpose. The sets
+  meant are the max- and min-completions, not Gog(n,k) itself.
+* The summary sentence "for no natural restriction pair can an (n,3) bijection be made compatible with any (n,2)
+  bijection" is stronger than what was shown. Precisely:
+  * only 7 restriction families were tested;
+  * B, C and Mid map to (n−1,2), (n−1,3) and Catalan words respectively, not to (n,2);
+  * proofs for all n exist only for A, B and C;
+  * D, D′, Mid and Sub are finite results (n ≤ 8, or n ≤ 14 for Mid).

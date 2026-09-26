@@ -68,7 +68,7 @@ indexes every check cited below as "(lit: script)". The PDFs already fetched by 
      rewrite the "k=2 part" depending on the third row.
    * **(C2)** No 3-row intermediate class that mixes a Gog-type and a Magog-type row relation is equinumerous with
      (n,3), among 21168 classes (row-length orders, bound offsets, relation types, alignments). An example is
-     Gog-between-rows-1,2 with Magog-between-rows-2,3: it has 312381 objects at n=7, against 76505. This makes
+     Gog-between-rows-1,2 with Magog-between-rows-2,3: it has 236838 objects at n=7, against 76505 (corrected 2026-09-26 by the scouting cross-check; the 312381 figure belongs to the reverse class Magog-1,2 / Gog-2,3). This makes
      precise Bettinelli's stated obstacle to iterating his 2-row move (lit: `mixed.py`, `census2.py`).
    * **(C3)** Zeilberger's refinement vectors (the Gog hypotenuse and the Magog right border) are not
      equidistributed (lit: `borders.py`).
@@ -354,8 +354,8 @@ without breaking the rules."
 
   | class | n=4 | n=5 | n=7 | n=9 |
   |---|---|---|---|---|
-  | "Gog relation between rows 1–2, Magog between 2–3" | 59 | 796 | 312381 | 221254727 |
-  | the reverse mixed class | 56 | 701 | 236838 | 146547935 |
+  | "Gog relation between rows 1–2, Magog between 2–3" | 56 | 701 | 236838 | 146547935 |
+  | the reverse mixed class (Magog 1–2, Gog 2–3) | 59 | 796 | 312381 | 221254727 |
   | (n,3) | 42 | 387 | 76505 | 30353908 |
 
 * **Census.** We also tried every 3-row class with:
@@ -918,3 +918,17 @@ nice -n 5 python3 bett_frame.py 8     # E9
 
 The environment was Python 3.11 with pdfminer used only by `pdf2txt.py`. Runs used at most one heavy process at a
 time, at nice 5, on the shared 4-CPU VM.
+
+## Cross-check corrections (2026-09-26)
+The independent cross-check of this survey and of `research/P06_FIBRES.md` confirmed 22 of 23 checked claims. It
+refuted one: §0 item 4 (C2) and the §2.4 table had swapped the two representative mixed classes. The class
+"Gog between rows 1–2, Magog between rows 2–3" has 56 / 701 / 236838 / 146547935 objects at n = 4 / 5 / 7 / 9, and
+the reverse class has 59 / 796 / 312381 / 221254727. This was checked by brute force at n = 4, 5, by an independent
+column DP, and by the scout's own `mixed.py`.
+
+The swap is fixed above. Neither class is equinumerous with (n,3), so the constraint C2 is unchanged.
+
+Two further notes:
+* The date "updated 2016" for Krattenthaler's note cannot be confirmed. The DVI served is TeX output 2017-08-04.
+* The full 21168-class census (E7), E8/E9, frame F4, the Magog-matrix claims and the Striker,
+  Fischer–Konvalinka and Striker–Williams quotes were not independently re-checked.
