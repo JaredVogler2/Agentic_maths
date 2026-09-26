@@ -1,24 +1,32 @@
 # Incongruent restricted disjoint covering systems of every length n ≥ 17 with all moduli at least 3
 
-*Draft paper for P05 = MathOverflow question 462981, question Q2. File `research/P05_PAPER_DRAFT.md`, 2026-09-25.
-Revised later on 2026-09-25 (about 09:35 UTC) with the results of the primary-source prior-art audit [PA3], in the
-label table, the Abstract, §1, §3, §9, §12 and the References.*
+*Manuscript draft for P05 = MathOverflow question 462981, question Q2. File `research/P05_PAPER_DRAFT.md`. First written
+2026-09-25; revised on 2026-09-25 (about 09:35 UTC) with the primary-source prior-art audit [PA3]; revised on 2026-09-26
+for the expert-review freeze (status wording, the logical-structure summary in §1, §11 reproducibility, §3 and §12
+prior-art update). The 2026-09-26 revision changes no mathematical statement, proof step, base range or certificate.*
 
-| item | label |
+**Status (2026-09-26).** This is a **proposed new result, pending independent human expert review and bibliographic
+confirmation**. The Main Theorem is a computer-assisted theorem in the usual sense: the proof is complete, and its only
+computational input is the finite Lemma (H) of §7, a list of 351 explicit certificates that is verified by a
+one-command publication gate on a clean checkout (§11). Repository status: `EXPERT_REVIEW_READY`. The result is not
+peer reviewed, not published, not formally verified in a proof assistant, and no priority is claimed.
+
+| item | status |
 |---|---|
-| Main Theorem (§8) | **proposed computer-assisted theorem**, pending independent human review; finite lemma (H) is explicitly verified |
-| (H): the 351 certificate files of §7 | `VERIFIED_FINITE_RESULT` |
-| Theorem C (§9.1): every modulus divisible by 3, for 98 ≤ n ≤ 107 and every n ≥ 109 | candidate theorem: `PROOF_DRAFT`, conditional on 269 certificate files; `PARTIAL_PRIOR_ART`, since some such IRDCS were known (n = 129 [MPS07, MPS09], n = 99 [Ema11]; §3.5) |
-| Non-existence (§9.2): no cover at all for n ≤ 10 and 12 ≤ n ≤ 16 | `VERIFIED_FINITE_RESULT` |
+| **Main Theorem (§8)**: an IRDCS with every modulus ≥ 3 exists for every n ≥ 17 | **computer-assisted theorem**: proof complete given Lemma (H); proposed new result pending independent human review |
+| Lemma (H) (§7): the 351 certificate files | explicitly verified finite lemma (`VERIFIED_FINITE_RESULT`); pinned by SHA-256 |
+| Theorem C (§9.1): every modulus divisible by 3, for 98 ≤ n ≤ 107 and every n ≥ 109 | **secondary, not used by the Main Theorem**: the same proof plus ten further certificates (269 files in all); `PARTIAL_PRIOR_ART`, since some such IRDCS were known (n = 129 [MPS07, MPS09], n = 99 [Ema11]; §3.5) |
+| Non-existence (§9.2): no cover at all for n ≤ 10 and 12 ≤ n ≤ 16 | `VERIFIED_FINITE_RESULT` (complete enumerations); used only by Corollary 8.1 |
 | Non-existence (§9.2): no all-divisible-by-3 cover for n ≤ 97 and n = 108; no cover without multiples of 3 for 11 ≤ a ≤ 33, a = 35, a = 40 | `TWO_SOLVER_FINITE_RESULT`; not used in the Main Theorem or in Theorems A–C |
-| Characterisation (§9.3): all moduli divisible by 3 is possible exactly for n ≥ 98, n ≠ 108 | **candidate characterisation**; its "only if" half is a `TWO_SOLVER_FINITE_RESULT` |
-| Novelty | Main Theorem: `NO_PRIOR_STATEMENT_FOUND_2026-09-25`, hence `APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW` (the bibliographic review is complete, [PA3]); Theorem C: `PARTIAL_PRIOR_ART` (§3.5) |
-| Publication status | `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM` |
+| Characterisation (§9.3, optional): all moduli divisible by 3 is possible exactly for n ≥ 98, n ≠ 108 | **candidate characterisation**, kept separate from the headline: its "only if" half rests on solver computations without archived proof certificates |
+| Novelty | Main Theorem: apparently new; specialist bibliographic confirmation required (§3.5; no prior statement found in the primary sources or in the searches of 2026-09-25 and 2026-09-26) |
+| Publication status | `EXPERT_REVIEW_READY`; not a public solved claim |
 
 **Authorship and review.** This draft was written by an AI agent, another instance of the same LLM that wrote the
-proof draft, the programs and the five audits it summarises. It is based on the repository documents listed in §11,
+proof draft, the programs and the audits it summarises. It is based on the repository documents listed in §11,
 and every number in it was re-derived for this draft (Appendix A). No human expert has reviewed the argument. We do
-not claim that the question is settled, and we claim neither priority nor unconditional novelty.
+not claim that the question is settled in the literature, and we claim neither priority nor unconditional novelty.
+Authorship and AI-disclosure for any submission are a human decision.
 
 ---
 
@@ -34,7 +42,7 @@ covers of the residue lanes mod 2 and mod 3 and separates the moduli coming from
 valuation. It uses two auxiliary families, "no modulus divisible by 3" and "every modulus divisible by 3", which are
 closed under the two recursion steps. For n ≥ 109 the covers have every modulus divisible by 3. Ten further
 certificates extend this to 98 ≤ n ≤ 107, and two different solvers find no such cover for n ≤ 97 or n = 108, which
-gives a candidate characterisation. The main theorem is a computer-assisted theorem conditional only in the ordinary sense that the finite lemma must be checked; the repository contains deterministic checkers and hashes for that finite data. The argument has not yet received independent human expert review. A reading of the primary sources found no earlier statement of the Main Theorem. Some IRDCS with every modulus
+gives a candidate characterisation (not used by the main theorem). As in any computer-assisted proof, the finite lemma is checked by machine; the repository contains the certificates, their SHA-256 manifest and a one-command verifier that runs on a clean checkout. The argument has not yet received independent human expert review. A reading of the primary sources found no earlier statement of the Main Theorem. Some IRDCS with every modulus
 divisible by 3 were known before, of lengths 129 (Myerson, Poon and Simpson) and 99 (Emanuel). Both come from a
 one-step three-lane construction, which our recursion iterates. We make no priority claim.
 
@@ -67,10 +75,11 @@ answer.
 
 (H) says that 351 explicit files in the repository contain covers of prescribed lengths and families. Checking it is a
 finite computation: the lengths are at most 326 and each file has at most 58 classes. §10 describes how it was done.
-Together with the complete enumeration of all IRDCS of length at most 16, the Main Theorem gives a conditional complete
+Together with the complete enumeration of all IRDCS of length at most 16, the Main Theorem gives a complete
 answer to Q2: for n ≥ 1, an IRDCS of length n with every modulus at least 3 exists if and only if n = 11 or n ≥ 17
-(Corollary 8.1). We also prove, conditionally on 269 certificate files, that an IRDCS with every modulus divisible by 3
-exists for 98 ≤ n ≤ 107 and for every n ≥ 109 (Theorem C, §9). With a non-existence result obtained with two solvers
+(Corollary 8.1). As a secondary result that the Main Theorem does not use, the same construction with ten further
+certificates (269 files in all) gives an IRDCS with every modulus divisible by 3 for 98 ≤ n ≤ 107 and for every n ≥ 109
+(Theorem C, §9). With a non-existence result obtained with two solvers
 this gives a candidate characterisation: such an IRDCS exists exactly for n ≥ 98, n ≠ 108. None of the non-existence
 results is used in the Main Theorem or in Theorems A–C.
 
@@ -90,8 +99,23 @@ results is used in the Main Theorem or in Theorems A–C.
 3. *Two strong inductions from finite bases (§5–§8).* The bases are N3 for 41 ≤ a ≤ 81 and M3 for 109 ≤ n ≤ 326,
    together with direct certificates for 17 ≤ n ≤ 108.
 
-**Status.** Apart from the finite computer-verified lemma (H), the proof is short and elementary. Five agent audits found no mathematical error (§10.6). No human expert has yet reviewed it. The theorem should therefore be regarded as a proposed new result pending expert review and bibliographic confirmation, not as an established literature fact. The bibliographic review was completed from
-the primary sources on 2026-09-25 (§3, [PA3]). We therefore present the Main Theorem as a proposed computer-assisted theorem pending independent human review, and we make no priority claim.
+**Logical structure at a glance.** The whole proof is the following chain; only step 1 uses a computer.
+
+1. **Lemma (H)** (§7; finite, machine-verified). 351 explicit covers: P(n) for 17 ≤ n ≤ 108 (92 files), N3(a) for
+   41 ≤ a ≤ 81 (41 files) and M3(n) for 109 ≤ n ≤ 326 (218 files).
+2. **Theorem A** (§5; by hand). (H-N) and the doubling step give N3(a) for every a ≥ 41: for a ≥ 82 the even lane has
+   length ⌊a/2⌋ ∈ [41, a − 1].
+3. **Theorem B** (§6; by hand). (H-M), Theorem A and the three-lane step mod 3 give M3(n) for every n ≥ 109: for
+   n ≥ 327 the lanes have lengths ⌈n/3⌉ ∈ [109, n − 1] (M3), ⌊(n + 1)/3⌋ ≥ 109 (N3) and ⌊n/3⌋ ≥ 109 (the class
+   (3, 3)); 3-adic valuation keeps the three groups of moduli apart.
+4. **M3(n) ⊆ P(n)**, because a multiple of 3 that is at least 2 is at least 3.
+5. **Main Theorem** (§8). For 17 ≤ n ≤ 108 use (H-P); for n ≥ 109 use steps 3–4. No non-existence (UNSAT) result, no
+   search program and no certificate outside the 351 files is used.
+
+**Status.** Apart from the finite computer-verified Lemma (H), the proof is short and elementary. Several agent audits
+and an independent reconstruction found no mathematical error (§10.6). No human expert has yet reviewed it. The theorem
+is therefore a proposed new result pending independent expert review and bibliographic confirmation, not an
+established literature fact, and we make no priority claim.
 
 **Organisation.** §2 fixes definitions and the reading of Q2. §3 reviews prior work and says what is and is not new.
 §4 proves the lane lemma, §5 and §6 the two recursion steps and inductions, §7 states (H), §8 proves the Main Theorem,
@@ -255,13 +279,13 @@ about divisibility by 4.
 the Main Theorem (`NO_PRIOR_STATEMENT_FOUND_2026-09-25`), so the novelty label is
 `APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW`. The items are:
 
-* the Main Theorem (every n ≥ 17), which answers Q2 conditionally on (H);
+* the Main Theorem (every n ≥ 17), which answers Q2; its only computational input is the verified Lemma (H);
 * the families N3 and M3, with the 3-adic separation that keeps them closed under the two steps. This is what turns the
   one-step construction of [MPS07, MPS09] into an induction over every length;
 * the all-n form of Theorem C (98 ≤ n ≤ 107 and every n ≥ 109), and the candidate characterisation with its thresholds
   98 and 108. Theorem C as a whole is labelled `PARTIAL_PRIOR_ART`, because some such IRDCS were known;
 * the finite certificate set (H) and its verification;
-* Remark 9.7, which answers the question of [Ema11, §2.4.0.2] with N ≤ 327, conditional on (H).
+* Remark 9.7, which answers the question of [Ema11, §2.4.0.2] with N ≤ 327, using (H).
 
 The evidence is negative evidence:
 * [PA3] found no statement of the Main Theorem, of an all-n divisible-by-3 statement or of a characterisation in
@@ -401,7 +425,7 @@ whenever ⌈a/2⌉ ≥ 2.
 hypotheses of Lemma 4.5 for the lane Λ_r. The moduli are {2} ∪ 2·mod(C). They are pairwise distinct (Corollary 4.4
 within the lift, Lemma 5.1 across the two lanes), and none is divisible by 3 (Lemma 5.1). ∎
 
-**Theorem A.** Assume (H-N), the 41 N3 files of (H) (§7). Then N3(a) ≠ ∅ for every a ≥ 41.
+**Theorem A.** N3(a) ≠ ∅ for every a ≥ 41. (Finite input: (H-N), the 41 N3 files of Proposition 7.1.)
 
 *Proof.* We use strong induction on a. For 41 ≤ a ≤ 81, (H-N) gives a certificate. Let a ≥ 82, and assume that
 N3(a′) ≠ ∅ for all 41 ≤ a′ < a. By Lemma 4.1(c), ℓ_2(a, 2) = ⌊a/2⌋ satisfies 41 ≤ ⌊a/2⌋ ≤ a/2 < a, because a ≥ 82.
@@ -451,8 +475,8 @@ The single class has trace Λ_{r_s} with ℓ_{r_s} ≥ 2 points (Lemma 4.2 with 
 hypotheses of Lemma 4.5 by Corollary 4.4. The moduli are {3} ∪ 3·mod(C_N) ∪ 3·mod(C_M). They are pairwise distinct by
 Corollary 4.4 (within each lift) and Lemma 6.1 (across the three groups), and all of them are divisible by 3. ∎
 
-**Theorem B.** Assume (H-N) and (H-M), the 41 N3 files and the 218 M3 files of (H). Then M3(n) ≠ ∅ for every
-n ≥ 109.
+**Theorem B.** M3(n) ≠ ∅ for every n ≥ 109. (Finite input: (H-N) and (H-M), the 41 N3 files and the 218 M3 files
+of Proposition 7.1.)
 
 *Proof.* We use strong induction on n. For 109 ≤ n ≤ 326, (H-M) gives a certificate. Let n ≥ 327, and assume that
 M3(n′) ≠ ∅ for all 109 ≤ n′ < n. Use (r_v, r_i, r_s) = (1, 2, 3). By Lemma 4.1(c), ℓ_1 = ⌈n/3⌉, ℓ_2 = ⌊(n + 1)/3⌋ and
@@ -522,7 +546,9 @@ recomputed for this draft.
 | (H-N) + (H-M), 259 files | N3 41..81, M3 109..326 | `b3ffefdee99323a39a031a1705a7d24c48afd01a4e45bfa22b8a086a278ccca8` |
 | (H-N) + (H-M′) + (H-M), 269 files | N3 41..81, M3 98..107, M3 109..326 | `a4a2362c1460f59481a94cc3bf7988a0545cdc4f12e080a1cdeafd1524f9b664` |
 
-The SHA-256 of every single file is listed in `results/P05/2026-09-24_candidate/candidate.json` (`base_set_manifest`)
+The SHA-256 of every single file of (H) is frozen in `results/P05/verification/H351_manifest.sha256` (351 lines in
+`sha256sum` format; this is the file the publication gate of §11 checks, and it lists exactly the 351 paths of the table
+above). The same per-file hashes also appear in `results/P05/2026-09-24_candidate/candidate.json` (`base_set_manifest`)
 and in Appendix A of `research/P05_M3_THEOREM.md`.
 
 **Data** (re-checked here). The files have at most 29 classes for N3 (only at a = 78), 58 for M3 (only at n = 322)
@@ -552,18 +578,21 @@ elementary.
 
 ---
 
-## 8. Main theorem (candidate) and proof
+## 8. Main theorem and proof
 
-**Main Theorem (computer-assisted; pending independent human review).** P(n) ≠ ∅ for every n ≥ 17. The finite Lemma (H) used below is verified by the explicit certificate set and independent checkers of §10.
-That is, for every n ≥ 17 there is an IRDCS of length n in which every modulus is at least 3. Moreover, M3(n) ≠ ∅ for
+**Main Theorem (computer-assisted; proposed new result pending independent human review).** P(n) ≠ ∅ for every
+n ≥ 17. That is, for every n ≥ 17 there is an IRDCS of length n in which every modulus is at least 3. Moreover, M3(n) ≠ ∅ for
 every n ≥ 109.
 
 *Proof.* If 17 ≤ n ≤ 108, (H-P) gives an element of P(n). If n ≥ 109, Theorem B gives C ∈ M3(n), and
 M3(n) ⊆ P(n). ∎
 
+The only computational input is Lemma (H) (Proposition 7.1): 351 explicit certificates, verified as described in
+§10 and reproducible with one command (§11).
+
 No non-existence (INFEASIBLE, UNSAT or UNKNOWN) result is used in this proof, or in the proofs of Theorems A and B.
 
-**Corollary 8.1 (conditional complete answer to Q2).** Assume (H) and two finite facts, both
+**Corollary 8.1 (complete answer to Q2).** In addition to (H), use two finite facts, both
 `VERIFIED_FINITE_RESULT` (§9.2):
 
 * (E16) E ∩ [1, 16] = {11};
@@ -574,7 +603,7 @@ Then, for n ≥ 1, P(n) ≠ ∅ if and only if n = 11 or n ≥ 17.
 *Proof.* For n ≥ 17 use the Main Theorem. For n = 11, the covers of (U11) have every modulus ≥ 3;
 `results/P05/base/P/n0011.json` is one of them. For n ≤ 10 and for 12 ≤ n ≤ 16 there is no cover at all, by (E16). ∎
 
-Labels: `PROOF_DRAFT` together with a `VERIFIED_FINITE_RESULT`.
+Labels: computer-assisted, through (H) and the complete enumerations (E16) and (U11) (`VERIFIED_FINITE_RESULT`).
 
 ### 8.2 Explicit construction and size
 
@@ -627,7 +656,7 @@ instances of Propositions 5.2 and 6.2, with different class counts: 281 classes 
 
 ---
 
-## 9. The divisible-by-3 theorem (candidate) and the candidate characterisation
+## 9. Secondary results (not used by the Main Theorem): the divisible-by-3 theorem and the candidate characterisation
 
 ### 9.1 Theorem C
 
@@ -636,7 +665,7 @@ conditions of Proposition 7.1 with F = M3 (manifest `7b1a9a6a…3066937`; `VERIF
 by the C, Python and Rust verifiers, the latter with the family check, and by literal checks in audit A4 and in this
 draft.
 
-**Theorem C (candidate theorem; `PROOF_DRAFT`, conditional on (H-N), (H-M) and (H-M′), 269 files, manifest
+**Theorem C (secondary; not used by the Main Theorem; finite input (H-N), (H-M) and (H-M′), 269 files, manifest
 `a4a2362c…f9b664`).** M3(n) ≠ ∅ for 98 ≤ n ≤ 107 and for every n ≥ 109. That is, for these n there is an IRDCS of
 length n in which every modulus is divisible by 3.
 
@@ -731,7 +760,7 @@ length n with every modulus divisible by 3 exists if and only if n ≥ 98 and n 
 
 *Proof.* "If" is Theorem C. "Only if" is (F). ∎
 
-Labels: the "if" half is a `PROOF_DRAFT`, conditional on 269 certificates (`VERIFIED_FINITE_RESULT`); the "only if"
+Labels: the "if" half is Theorem C (269 verified certificates, `VERIFIED_FINITE_RESULT`, and the proofs above); the "only if"
 half is a `TWO_SOLVER_FINITE_RESULT`. The whole statement is a **candidate characterisation**. Of it, only existence at
 particular lengths (99 and 129) was known before (§3.5).
 
@@ -746,7 +775,7 @@ an IRDCS with all moduli even and without the modulus 2 consists of two covers w
 by contrast, two lanes must carry covers with disjoint modulus sets. That is why small n fail, and why the N3/M3
 recursion is needed.
 
-*Remark 9.7 (a question of Emanuel; `PROOF_DRAFT`, conditional on (H); not used elsewhere).* [Ema11, §2.4.0.2] asks
+*Remark 9.7 (a question of Emanuel; uses (H); not used elsewhere).* [Ema11, §2.4.0.2] asks
 whether there is an N such that every length n ≥ N has an IRDCS whose alternate notation contains the consecutive
 moduli 9, 6, 3. The fixed-rule construction of §8.2 answers this with N ≤ 327. Let n ≥ 327. Then M(n) contains three
 classes:
@@ -957,19 +986,57 @@ No INFEASIBLE, UNSAT or UNKNOWN solver outcome is used in the Main Theorem or in
 
 ### 11.1 Repository and environment
 
-* **Repository.** `Agentic_maths`, branch `claude/optimistic-euler-em45dv`. HEAD was
-  `aba814b2a4d53728496823269b8d63d3e8489fa4` when this was written, plus the uncommitted P05 revision of 2026-09-24
-  (proof documents, ledger, package `results/P05/2026-09-24_candidate/`), which will be committed together with this
-  file. Certificates: `results/P05/base/{P,N3,M3}/`. Code: `src/p05/`. Verifiers: `verifiers/`. Tests: `tests/p05/`.
-  Full proof draft: `research/P05_PROOF.md`. Standalone Theorem C: `research/P05_M3_THEOREM.md`.
-* **Software.** Python 3.11.15, numpy 2.4.6, OR-Tools 9.15.6755, python-sat 1.9.dev15 (CaDiCaL 1.5.3 and 1.9.5,
-  Kissat 4.0.4), gcc 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1), rustc and cargo 1.94.1.
-* **Hardware.** Linux 6.18.44 on 4 shared Intel Xeon CPUs; all times are approximate.
+* **Repository.** `JaredVogler2/Agentic_maths`, branch `main`. The frozen expert-review snapshot (commit SHA, GitHub
+  Actions run ID and tag) is recorded in `research/P05_EXPERT_REVIEW_PACKET.md`. Certificates:
+  `results/P05/base/{P,N3,M3}/`. Code: `src/p05/`. Verifiers: `verifiers/`. Tests and audits: `tests/p05/`. Full proof
+  draft: `research/P05_PROOF.md`. Standalone Theorem C: `research/P05_M3_THEOREM.md`.
+* **Publication gate.** `bash scripts/p05/verify_publication.sh` runs every check the Main Theorem needs, plus the
+  supporting audits, and exits non-zero on any failure (§11.2). `.github/workflows/p05-publication.yml` runs it on a
+  clean `ubuntu-24.04` GitHub runner with pinned tools: Python 3.11.16; `numpy==2.1.3`, `sympy==1.13.3`,
+  `mpmath==1.3.0`, `z3-solver==4.13.3.0` (`scripts/p05/requirements-publication.txt`; the script refuses to run with
+  other versions); Rust 1.85.1 (`--locked --offline`, no crate dependencies); the runner's C compiler with
+  `-Wall -Wextra -Werror`. SymPy and Z3 are required, not optional: the symbolic audits fail rather than skip if they
+  are missing. OR-Tools is not needed; the only CP-SAT computation (a minimum-base-count optimisation) is not a theorem
+  dependency and is switched off with `--no-disk-min`.
+* **Drafting environment (2026-09-24/25).** The numbers in Appendix A were produced with Python 3.11.15, numpy 2.4.6,
+  OR-Tools 9.15.6755, python-sat 1.9.dev15 (CaDiCaL 1.5.3 and 1.9.5, Kissat 4.0.4), gcc 13.3.0 (Ubuntu
+  13.3.0-6ubuntu2~24.04.1) and rustc/cargo 1.94.1 on Linux 6.18.44 with 4 shared Intel Xeon CPUs, on branch
+  `claude/optimistic-euler-em45dv` (HEAD `aba814b2a4d53728496823269b8d63d3e8489fa4` plus the P05 revision of
+  2026-09-24, since merged into `main`). All times are approximate.
 
 ### 11.2 Commands
 
 Run these from the repository root. The expected results are in the comments; they are the results obtained for this
 draft.
+
+**One command for everything the Main Theorem depends on** (about 10 minutes on a GitHub runner):
+
+```sh
+python3 -m pip install -r scripts/p05/requirements-publication.txt
+rustup toolchain install 1.85.1 --profile minimal
+bash scripts/p05/verify_publication.sh          # last line: P05_PUBLICATION_VERIFY_PASS; exit status 0
+```
+
+It (1) builds and tests the C and Rust verifiers; (2) checks the exact 351-file set against
+`results/P05/verification/H351_manifest.sha256` with a standard-library definition-level checker
+(`scripts/p05/check_h351.py`, following `research/P05_FINITE_LEMMA_SPEC.md`), including adversarial manifest and
+certificate mutations; (3) re-checks every H351 file with the Python, C and Rust verifiers, checks the constructed covers
+for every 17 ≤ n ≤ 100000 and at n = 10^6 and 10^7, and requires six corrupted covers to be rejected by all three
+verifiers; (4) cross-checks the 622-file exploratory corpus (not a dependency); (5)–(7) runs the full lemma, threshold
+and hidden-assumption audits, including the Z3 and SymPy proofs; (8) runs an H351-only clean-room construction; (9) runs
+the minimal reviewer check below; and (10) runs an independent reconstruction from the definitions
+(`tests/p05/reconstruct_independent.py`: H351, the lane lemma, Z3 proofs of every step inequality for all n,
+reachability of every n ≤ 10^6 from H351 alone, sensitivity of every base-range endpoint, covers up to n = 10^15, and
+negative controls). Evidence JSON files are uploaded as a CI artifact.
+
+**Reviewer-sized checks** (standard library only; seconds):
+
+```sh
+python3 scripts/p05/check_h351.py                                # {"status": "H351_EXACT_PASS", "files": 351, ...}
+python3 results/P05/verification/minimal_independent_check.py    # ends with "bad 0 closure ok"; exit status 0
+```
+
+**Individual commands used for this draft:**
 
 ```sh
 # (H) manifest -> f0768e6c739066810df7dfeeb2f1e5414a2fc51288d3840a66ba86ebccee6f8b
