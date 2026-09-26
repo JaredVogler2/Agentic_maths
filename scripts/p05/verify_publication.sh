@@ -17,8 +17,11 @@ sha256sum -c --quiet results/P05/verification/base_manifest.sha256
 echo "[3/7] Verify all frozen base certificates through C + Python implementations"
 python3 results/P05/verification/verify_bases.py "$W/p05_verify_c" "$W/base_results.json"
 
-echo "[4/7] Run verifier negative controls"
-python3 results/P05/verification/negative_controls.py "$W/p05_verify_c"
+echo "[4/7] Generate deterministic sweep and negative controls"
+python3 -m src.p05.construct --range 17 100000 > "$W/sweep.jsonl"
+python3 results/P05/verification/index_check.py "$W/sweep.jsonl" 17 100000
+python3 results/P05/verification/negative_controls.py "$W/sweep.jsonl" "$W/negative.jsonl"
+"$W/p05_verify_c" --stream --quiet --min-modulus 3 --min-hits 2 "$W/negative.jsonl" && { echo "negative controls unexpectedly accepted"; exit 1; } || true
 
 echo "[5/7] Audit structural lemmas"
 python3 tests/p05/audit_lemmas.py
