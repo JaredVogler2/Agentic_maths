@@ -116,7 +116,22 @@ So a(4) = 12, a(5) = 19, a(6) = 28 are reproduced exactly (the n = 6 lower bound
 a(1..5)). Plain SAT blows up by more than 40x per step in n: finding even a known-length n = 7 word takes more than 60 s,
 so a direct SAT attack on n = 10, L = 82 is hopeless on this hardware.
 
-TODO (local search)
+### 2.4 Local search (simulated annealing), validation on known cases
+Three generations of the annealer (all single-thread C, moves = point change / remove+insert shift / swap):
+* `ssq_sa.c` — objective H = sum over subsets S of max(0, g(S) - (L - a(n-|S|))) (structural hinge, 0 iff universal).
+  **Fails** already at n = 7: from a random word it stalls at H = 1 (g([7]) = 40 at L = 39) for 30 s / 25M evaluations.
+* `ssq_sa2.c` — objective U = exact number of uncovered permutations ((subset, end-position) DP), 3.7-10K evals/s.
+  n = 7, L = 39 (optimal) from a random word: found in 0.5-0.6 s; n = 8, L = 52 (optimal): found in 2.5-3.4 s
+  (`sa_n8.log`); n = 9, L = 66 (optimal) from random: best U = 2 uncovered permutations after 60 s / 220K evals
+  (`sa_n9.log`). (The scout's earlier pilot, 58 uncovered at L = 66, was badly tuned; the pure-U objective works.)
+* `ssq_sa3.c` — same objective, but an incremental **time-forward counting DP**: state M[S][c] = number of (greedily
+  matched ordering of S, next wanted letter c) pairs; reading letter c moves M[S][c] to M[S+c][d] for all d outside
+  S+c; U = n! - (fully matched). Prefix states are checkpointed every 6 positions, so a move at position i only
+  recomputes from there. Validated: U agrees with `ssq_check` on 12 random words, n = 5..10 (exact match).
+  Speed at n = 9: 32K evals/s (9x `ssq_sa2`). n = 9, L = 66 from random: best U = 2 after 40 s / 1.29M evals
+  (`sa3_n9.log`) — still not the optimum.
+
+TODO (n = 10 runs)
 
 ## Verdict
 
