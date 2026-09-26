@@ -12,3 +12,16 @@ Append-only. One entry per research cycle step (Prompt2 §17, §23).
   six external scouts, a pool/shortlist step, adversarial openness checks with feasibility pilots, a three-lens judge
   panel and a director synthesis. Outputs land in `take2/T2-R*/AUDIT.md`, `take2/SCOUTING/` and
   `take2/00_PROGRAM/PORTFOLIO.md`.
+* 2026-09-26 ~03:10 UTC: workflow `wf_4ddef4f9-402` failed completely. All 17 agents stopped when the account hit its
+  session usage limit (reset 05:00 UTC). No output files were written. Lesson: agents must write their reports
+  incrementally, so that a limit cutoff keeps the work already done.
+* 2026-09-26 06:22 UTC: PR #73 (take2 skeleton) was merged into `main`. The session branch was fast-forwarded to
+  `main` at `86e592e`, which also brings in the other session's new P06 work.
+* Coordination check (06:25 UTC, remote branch heads):
+  * repository P06 is being worked on right now by branch `claude/optimistic-babbage-asvdof` (last push 06:24 UTC).
+    take2 audits it read-only and does not duplicate it;
+  * P03 (`claude/practical-noether-655iz3`) and P05 (`claude/optimistic-euler-em45dv`) have had no push since
+    2026-09-24;
+  * P02 was stopped at the user's request on 2026-09-26.
+* 06:27 UTC: relaunched as wave A (workflow `wf_919d5904-b02`): 6 audits and 6 scouts, with incremental output.
+  Wave B (pool, adversarial verification, judges, director) follows once wave A has been reviewed.
