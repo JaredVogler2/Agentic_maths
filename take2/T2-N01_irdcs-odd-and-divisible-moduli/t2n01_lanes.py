@@ -58,24 +58,31 @@ def chain_cover(l):
     return base_cover(l)
 
 
-def lane_sat(lens, forbidden, tl, seed=0, allow_single=False):
+def lane_sat(lens, forbidden, tl, seed=0, allow_single=False, shuffle=False, lane_forbid=None, opts=()):
     """Covers for lanes of the given lengths with pairwise disjoint lane-modulus sets avoiding `forbidden`."""
     pool = IDPool()
     var = {}
     clauses = []
     bym = {}
+    import random as _r
+    rng = _r.Random(seed)
     for li, l in enumerate(lens):
         cover = [[] for _ in range(l + 1)]
+        cand = []
         for d in range(1 if allow_single else 2, l):
-            if d in forbidden:
+            if d in forbidden or (lane_forbid and d in lane_forbid.get(li, ())):
                 continue
             amax = min(d, l - d) if d >= 2 else 1
             for c in range(1, amax + 1):
-                v = pool.id((li, c, d))
-                var[(li, c, d)] = v
-                bym.setdefault(d, []).append(v)
-                for x in range(c, l + 1, d):
-                    cover[x].append(v)
+                cand.append((c, d))
+        if shuffle:
+            rng.shuffle(cand)       # session 2: seed-dependent variable order (genuinely different runs)
+        for c, d in cand:
+            v = pool.id((li, c, d))
+            var[(li, c, d)] = v
+            bym.setdefault(d, []).append(v)
+            for x in range(c, l + 1, d):
+                cover[x].append(v)
         for x in range(1, l + 1):
             if not cover[x]:
                 return "MODEL_INFEASIBLE", None
@@ -92,7 +99,7 @@ def lane_sat(lens, forbidden, tl, seed=0, allow_single=False):
         for c in clauses:
             f.write(" ".join(map(str, c)) + " 0\n")
     try:
-        pr = subprocess.run(["cadical", "-q", "-t", str(int(max(1, tl))), f"--seed={seed}", cnf],
+        pr = subprocess.run(["cadical", "-q", "-t", str(int(max(1, tl))), f"--seed={seed}"] + list(opts) + [cnf],
                             capture_output=True, text=True, timeout=tl + 30)
         rc, out = pr.returncode, pr.stdout
     except subprocess.TimeoutExpired:
@@ -120,6 +127,8 @@ def main(argv=None):
     ap.add_argument("--time", type=float, default=60)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--outdir", default=None)
+    ap.add_argument("--shuffle", action="store_true", help="seed-dependent variable order (session 2)")
+    ap.add_argument("--opts", default="", help="extra cadical options, e.g. --sat")
     args = ap.parse_args(argv)
     q = args.q
     for N in args.N:
@@ -141,9 +150,16 @@ def main(argv=None):
             print(json.dumps({"N": N, "status": "NO_CHAIN"}))
             continue
         free = [r for r in range(1, q + 1) if r not in fixed]
-        st, res = lane_sat([lane_len(N, q, r) for r in free], used, args.time, args.seed)
+        st, res = lane_sat([lane_len(N, q, r) for r in free], used, args.time, args.seed, shuffle=args.shuffle,
+                           opts=args.opts.split())
         rec = {"N": N, "q": q, "single": args.single, "chain": args.chain, "free_lanes": free, "status": st,
-               "time": round(time.time() - t0, 2), "seed": args.seed}
+               "time": round(time.time() - t0, 2), "seed": args.seed, "shuffle": args.shuffle, "opts": args.opts}
+        try:
+            sys.path.insert(0, HERE)
+            from t2n01_multi import budget_add
+            budget_add(f"lanes q={q} N={N} seed={args.seed} {st}", rec["time"])
+        except Exception:
+            pass
         if res is not None:
             for r, cov in zip(free, res):
                 fixed[r] = cov
