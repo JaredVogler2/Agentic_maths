@@ -20,8 +20,10 @@ Model class T(dir, q, w, P) (R8 task statement):
     chosen by the synthesiser in 'select' mode);
   * table[(state, key)] = (next_state, rules), rules[r] = index of an output rule (r', d, cst) for
     output row r, meaning y[r][c] = x[r'][c+d] + cst.  Only the rows present in column c are used.
-  * the map is undefined on an object if a (state, key) cell is missing from the table, or a rule
-    reads a sentinel, or a value leaves [1, c+1].
+  * optional spec["defaults"][state] = (next_state, rules): used for every (state, key) cell that the
+    table does not list (the Occam form produced by the exception-minimising synthesiser);
+  * the map is undefined on an object if a (state, key) cell is missing from the table and there is no
+    default, or a rule reads a sentinel, or a value leaves [1, c+1].
 
 Predicate specs (JSON lists):
   ["cmp", r1, d1, r2, d2, t]  x[r2][c+d2] - x[r1][c+d1] >= t
@@ -294,6 +296,10 @@ class Transducer:
             self.table[(int(st), tuple(b == "1" for b in bits))] = (int(nxt), tuple(rl))
         self.src = spec.get("src")
         self.tgt = spec.get("tgt")
+        # optional per-state default entries (Occam form): used for every (state, key) cell not listed
+        self.defaults = {}
+        for st, (nxt, rl) in (spec.get("defaults") or {}).items():
+            self.defaults[int(st)] = (int(nxt), tuple(rl))
 
     def sha256(self) -> str:
         return hashlib.sha256(json.dumps(self.spec, sort_keys=True).encode()).hexdigest()
@@ -309,6 +315,8 @@ class Transducer:
             win = window(X, n, k, c, w)
             key = tuple(pred_eval(p, win, c, n, k, w) for p in self.kpreds)
             ent = self.table.get((state, key))
+            if ent is None:
+                ent = self.defaults.get(state)
             if trace:
                 tr.append((c, state, key))
             if ent is None:
@@ -327,6 +335,10 @@ class Transducer:
         lines = ["T(dir=%s, q=%d, w=%d), %s -> %s, key predicates:" % (self.dir, self.q, self.w, self.src, self.tgt)]
         for j, p in enumerate(self.kpreds):
             lines.append("  p%d: %s" % (j, pred_str(p)))
+        for st in sorted(self.defaults):
+            nxt, rl = self.defaults[st]
+            lines.append("  state %d DEFAULT -> next %d, out %s" % (
+                st, nxt, ", ".join("y%d=%s" % (r + 1, rule_str(self.rules[i])) for r, i in enumerate(rl))))
         for (st, key) in sorted(self.table):
             nxt, rl = self.table[(st, key)]
             lines.append("  state %d key %s -> next %d, out %s" % (
