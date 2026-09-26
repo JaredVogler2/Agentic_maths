@@ -38,7 +38,62 @@ construction with 298 vertices).
   statement is accurate.
 * This paper is the scout's "2026 Ann. Combin. paper unread" item: now read; it does not kill the candidate.
 
-TODO (more searches below)
+### 1.3 Where does 298 come from? (source-trace, partial)
+* Kochol, "Snarks without small cycles", JCTB 67 (1996) 34-47, doi:10.1006/jctb.1996.0032. Crossref and the Elsevier
+  API report it as open-archive, but both ScienceDirect and the API refused the full text from this sandbox (HTTP 403 /
+  metadata only). **Full text not read.** Kochol's CSGT 2005 slides "Applications of Superposition in Graph Theory",
+  http://www.dcs.fmph.uniba.sk/csgt2005/grafy05_mkochol.pdf (downloaded, text extracted) state "Theorem (K. 1996): For any
+  c >= 7, there exists an infinite family of cyclically 5-edge-connected snarks of girth c" and show the construction
+  only symbolically; no order is given. So the only written source for "298" that I found is the one sentence in
+  Brinkmann-Goedgebeur (1.1); the 298-vertex graph was not located anywhere (not in House of Graphs searches, not in
+  the slides). Label for the bound itself: PRIOR_ART_FOUND (stated by experts), provenance of the exact number
+  UNVERIFIED.
+* Karabas-Macajova-Nedela-Skoviera, "Girth, oddness, and colouring defect of snarks", arXiv:2106.12205 (v2 16 Mar 2022;
+  HTML fetched and read around Theorem 5.1-5.3): gives a *self-contained* Kochol-type superposition proving "for every
+  g >= 5 there exist infinitely many cyclically 5-connected snarks whose girth equals g"; no order is stated. Their
+  construction with the smallest possible girth-7 ingredient (the McGee graph, 24 vertices) has 86 + 20*21 = 506
+  vertices (my count; reproduced in Part 2), i.e. worse than 298. Nobody in the papers I read claims to have minimised
+  the order of girth-7 snarks.
+
+### 1.4 Hostile searches for a solution / improvement / heavy attack (2026-09-26)
+Searches run (WebSearch unless stated): "snark girth 7 smallest order new construction"; "Brinkmann Van Overberghe
+Algorithms for the Generation of Snarks girth"; "\"girth 7\" snark \"298 vertices\""; "Kochol snarks without small cycles
+superposition girth construction number of vertices"; "snarks \"girth seven\" OR \"girth at least seven\" ... 2024 OR 2025
+OR 2026"; "mathoverflow smallest snark girth 7"; "\"snarks\" \"girth 7\" house of graphs OR smallest known OR upper
+bound"; "github snark \"girth 7\" cubic graph non-3-edge-colourable search"; "houseofgraphs snark girth 7";
+"\"girth 7\" snarks Kochol superposition smallest example". arXiv full-text listing searches (arxiv.org/search, newest
+first) for "snark girth" (18 hits, newest 2603.17789), "snarks superposition" (3 hits, 2023, normal colourings), "girth 7
+snark" (2 hits: 1512.05944 and the 2017 platypus paper). Full texts grepped for "girth 7 / at least 7 / seven / 298 /
+smallest snark": 2308.13639, 2106.12205, 1310.1042, 1301.6926, 2008.04775, 2406.16618, 1712.05158, 2407.09101,
+2502.15078 — no girth-7 snark order other than the 1512.05944 sentence.
+Semantic Scholar citation lists (API, 2026-09-26): 21 papers citing Brinkmann-Goedgebeur 2017 and 100 citing Kochol 1996
+(titles 2021-2026 inspected): nothing about minimising girth-7 snarks; the 2024-2026 Kochol citers are about total /
+normal colourings of superposition snarks, colouring defect, strictly critical snarks.
+* Heavy-attack check: the only automated-search group touching snarks is Janota-Kirchweger-Peitl-Szeider, "Breaking
+  Symmetries in Quantified Graph Search" (arXiv:2502.15078, 20 Feb 2025; HTML read): snarks of girth 5 are a QBF/SMS
+  benchmark, solved only to n = 20 in 4 CPU-hours. Far from 44. No AI-lab, distributed-computing or OEIS-style activity
+  on girth-7 snarks was found.
+* Mazak-Rajnik-Skoviera, "Strictly critical snarks with girth or cyclic connectivity equal to 6" (arXiv:2406.16618,
+  Discrete Math. 349 (2026)): girth-6 / cyclically-6-connected constructions of order >= 306-342; nothing on girth 7.
+
+### 1.5 Definition check (possible misstatement trap)
+The scout statement uses the Brinkmann-Goedgebeur definition (cyclically 4-edge-connected, girth >= 5, chromatic index
+4), which is also the definition under which the 42-vertex exhaustive result holds. This matters: **without** cyclic
+4-edge-connectivity the question is easy. Replacing each vertex of a decycling set {v0,v2,v4} of the Petersen graph by a
+3-pole "McGee graph minus a vertex" gives a bridgeless, non-3-edge-colourable cubic graph of girth >= 7 on 7 + 3*23 = 76
+vertices (parity lemma: every 3-pole transmits a rainbow triple, so contracting it gives a colouring of Petersen), but it
+has cycle-separating 3-edge cuts. Any claimed "small girth-7 snark" must therefore be checked for cyclic
+4-edge-connectivity (done in Part 2). (The 76-vertex graph was not built; the argument is two lines and standard.)
+
+### 1.6 Part 1 conclusion
+No evidence that s7 has been determined or that any girth-7 snark with fewer than 298 vertices has been published; the
+lower bound is unchanged (>= 44; re-confirmed by a second, independent program in the March 2026 preprint, which again
+stops at 42). No sign of heavy attack. Caveats: (i) Kochol 1996 full text not read, so a smaller example hidden in it
+cannot be excluded (it would contradict the 2017 sentence, so this is unlikely); (ii) the upper bound 298 has no
+explicit certificate anywhere I could find; (iii) no dated 2023-2026 source restates "298" (the 2026 paper is silent on
+the upper bound). Openness label: **LIKELY_OPEN** (newest dated confirmation of the lower-bound frontier: 2026-03-18;
+newest dated statement of the upper bound: 2015/2017).
+
 
 ## Part 2 — feasibility pilot
 
