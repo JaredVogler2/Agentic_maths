@@ -106,6 +106,12 @@ Table cells used: forward 18, inverse 9 (from n = 6 on).
   (OR over the columns where their nodes differ of not-Same[v1,v2,r]; Same[v1,v2,r] <- E[v1,r,y] & E[v2,r,y]).
 * Then CEGAR: solve, decode all outputs, add "outputs differ" clauses for colliding pairs (all pairs of a group of
   at most 12, else a chain plus random pairs up to 64), re-solve (incremental CaDiCaL 1.5.3 through PySAT).
+* For every training n with at most 450 objects (n <= 5 for k = 2, 3) all pairs are added eagerly instead (complete;
+  75,573 pairs at k = 3, n <= 5). At k = 3 the CEGAR loop converged too slowly (100+ iterations with 100+ colliding
+  objects each), so every k = 3 verdict at n <= 5 below uses the complete eager encoding.
+* Optional *marginals*: for every training n, column s, row r and value y, the number of sources with output
+  y_{r,s} = y equals the number of targets with that entry (implied by bijectivity; cardinality constraints,
+  k-modulo totalizer, one input per object).
 
 ### 3.4 Occam bias (exceptions) and the frozen form
 
@@ -131,13 +137,86 @@ Table cells used: forward 18, inverse 9 (from n = 6 on).
   AddElement lookups, AllDifferent over integer hashes of the outputs, no CEGAR, no symmetry breaking) cross-checks
   SAT/UNSAT verdicts.
 
-## 4. Positive control (k = 2)
+## 4. Positive control (k = 2): PASSED (VERIFIED_FINITE_RESULT for n <= 8; the map found is Bettinelli's)
 
-(in progress)
+**Library GEN2** (`libs.py`, 37 generic predicates, fixed by a rule from (k, w) = (2, 1), not chosen for
+Bettinelli): row steps x_r[s]-x_r[s-1] >= t and x_r[s+1]-x_r[s] >= t (t = 1, 2; 8); same column x2[s]-x1[s] >= t
+(t = -1, 0, 1; 3); the four adjacent-column cross differences >= t (t = 0, 1, 2; 12); the two distance-2 cross
+differences >= t (t = 0, 1, 2; 6); x_r[s] = s and x_r[s] = 1 (4); flags s = 1, s > n-k, last of row 1, last of
+row 2 (4). Rules: y_r[s] = x_{r'}[s+d] + c, r' in {1,2}, |d| <= 1, c in [-2, 2] (30 rules).
+
+**Run `pc_gen2_GM_RL_q3_m4_n5`** (Gog -> Magog, scan RL, q = 3, w = 1, select m = 4 of GEN2, exceptions;
+training n <= 5 = 263 objects; 647... 940 prefix-tree nodes, 44,095 variables, 426,220 clauses):
+* first injective solution after 26 CEGAR iterations (11.8 s), 49 exceptions; descent 49 -> 23 -> 18 -> 13 -> 11 ->
+  8 -> 5 -> 4 exceptions (84 s). The proof that 3 exceptions are impossible was stopped after about 5 min (so
+  "4 is minimal" is NOT proved).
+* Frozen spec (SHA-256 `12e822e2...08a9`), 4 key predicates p0: x1[s+1]-x2[s] >= 0, p1: x1[s]-x2[s-1] >= 1,
+  p2: x1[s]-x2[s-1] >= 2, p3: x1[s+1]-x2[s-1] >= 0; two states used:
+
+  | state | cell | y1 | y2 | next |
+  |---|---|---|---|---|
+  | 0 | DEFAULT | x1[s+1] | x1[s] | 1 |
+  | 0 | key 0000 | x2[s-1]+1 | x1[s+1]+2 | 0 |
+  | 0 | key 0100 | x2[s-1] | x1[s] | 1 |
+  | 1 | DEFAULT | x2[s] | x1[s] | 1 |
+
+* validation n = 6 (1594) and held-out n = 7 (12935), n = 8 (113945): bijective, no undefined values.
+* It equals Bettinelli's Psi on every object for n <= 7 (agreement 1.0). Reason: on Gog input, p1 and p0 imply
+  p3 (Gog: x1[s] <= x2[s-1]+1 and rows increase), p0 is always true at s = 1, and x1[n] - x2[n-1] <= 1; so
+  "default" = Bettinelli's "s = k" (kp or first), key 0000 = "s > k", key 0100 at s = n = case 3.
+* **Inverse, synthesised in the class** (fixed mode, from the frozen forward's pairs at n <= 5 only):
+  Magog -> Gog, T(LR, q = 3, w = 1), select m = 4 of GEN2, 5 exceptions (minimum PROVED, 2.9 s), SHA-256
+  `6ba679e3...9e14`; key predicates p0: x1[s+1]-x1[s] >= 1 (lt), p1: x2[s+1]-x1[s] >= 2 (bug),
+  p2: x1[s+1]-x2[s] >= 0, p3: s = n-1:
+
+  | state | cell | y1 | y2 | next |
+  |---|---|---|---|---|
+  | 0 | DEFAULT | x2[s] | x1[s] | 0 |
+  | 0 | key 0000 | x1[s-1]+1 | x1[s] | 0 |
+  | 0 | key 1011 | x2[s] | x1[s+1]-1 | 1 |
+  | 0 | key 1110 | x2[s] | x1[s+1]-1 | 1 |
+  | 1 | DEFAULT | x1[s-1] | x1[s+1]-1 | 2 |
+  | 2 | DEFAULT | x2[s-1]-2 | x1[s+1]-1 | 2 |
+
+  On Magog input p2 is true exactly when s <= n-1 (x2[s] <= x1[s] <= x1[s+1]), so this is Bettinelli's Phi of
+  sec. 2 with "not last1" in place of last1 (the end rule x1[s-1]+1 = x1[s]+1 because case 3 has
+  a_{n-1} = a_n). Psi o Phi = id and Psi bijective at n = 6, 7, 8 (every object).
+* **What was needed:** q = 3 (2 states used for Psi, 3 for Phi), w = 1, m = 4 selected predicates out of 37,
+  training n <= 5, the exception (Occam) bias with per-state defaults. Without the defaults the n <= 5 solution is
+  undefined on 37 objects at n = 6 (cells never exercised at n <= 5; previous run, Bettinelli's own 4 predicates).
+* **The direct Magog -> Gog synthesis is much harder** for the solver (same class, same library):
+  * CEGAR (neighbour seeding): 20 iterations in 28 s, then one SAT call ran > 7 min without an answer (stopped);
+  * complete eager injectivity at n <= 5 (24,488 pairs, 724,329 clauses): no answer after 4.6 min (stopped);
+  * with first-order marginal constraints added (sec. 3.3; 924,227 clauses): no answer after 4.7 min (stopped).
+  So the practical route for k = 3 is the one that worked here: synthesise the Gog -> Magog direction, then its
+  inverse in fixed mode.
 
 ## 5. k = 3 configuration table
 
-(pending)
+### 5.1 Libraries (`libs.py`, generated from (k, w) by a fixed rule; nested A < B < C < D)
+
+* **A** (Bettinelli type, 35 predicates at k = 3): for every ordered pair of rows a != b the conflict tests
+  x_b[s+1] - x_a[s] >= t (t = 0, 1, 2) and, for a < b, x_b[s] - x_a[s] >= t (t = -1, 0, 1); row steps
+  x_r[s+1] - x_r[s] >= 1; flags s = 1, s > n-k, last entry of row r (r = 1..3).
+* **B** (116): A plus all comparisons x_b[s+d] - x_a[s] >= t, d in {-1, 0, 1}, t in [-2, 2], all rows; x_r[s] = s,
+  x_r[s] = 1.
+* **C** (284 at w = 1, 548 at w = 2): B plus all pairs of window cells at column distance <= 2 with t in [-2, 3],
+  max/one of every window cell.
+* **D** (293 / 725): C plus every pair of window cells and existence tests. At w = 1, C and D induce the same key
+  partition at n <= 6 (423 Magog / 401 Gog key classes at n <= 5), so D stands for both.
+* Number of distinct full keys at n <= 5 (n <= 6): Magog A 74 (146), B 345 (1379), D w=1 423 (1789),
+  D w=2 1254 (10496); Gog A 66 (113), B 346 (1314), D w=1 401 (1565), D w=2 1231 (10070).
+
+### 5.2 Existence in full mode (stage 1; `adaptive.py`, grid `grids/k3_stage1.json`, data `k3_stage1.jsonl`)
+
+Question: is there ANY transducer of the class T(dir, q, w, P_L) in full mode (the table may depend on the full
+key of library L) that is a bijection Magog(n,3) -> Gog(n,3) (MG) or Gog(n,3) -> Magog(n,3) (GM) for every
+training n? Rules y = x_{r'}[s+d] + c, |d| <= w, c in [-2, 2]; no position information beyond the library's
+flags. Monotonicity (the classes are nested in q, w, L, and a larger training set is a stronger requirement) is used
+to skip implied runs. Stages: n <= 4 (60 s), then n <= 5 (180 s + 60 s hard limit), complete eager injectivity,
+CaDiCaL 1.5.3. Results (U = UNSAT, S = SAT, T = timeout, (i) = implied):
+
+(table filled in below as the runs finish)
 
 ## 6. T2* variant ((s,t) = (s',t'), k = 2)
 
@@ -145,4 +224,16 @@ Table cells used: forward 18, inverse 9 (from n = 6 on).
 
 ## 7. Labels and kill criteria
 
-(pending)
+* **Labels used.** VERIFIED_FINITE_RESULT: step 1 (Bettinelli in the class, n = 2..8); the positive control's
+  maps (bijective at n <= 8, both project checkers at n = 3..8, equal to Bettinelli's Phi_n by the Rust
+  reference check); every SAT/UNSAT verdict of the grids, for the exact class, library, rule alphabet and
+  training range stated (one implementation: the SAT encoding of `synth.py`; UNSAT verdicts are
+  VERIFIED_FINITE_RESULT only in the sense "the solver returned UNSAT on this CNF"; the CNF itself was not
+  independently re-derived except where the CP-SAT cross-check is listed). EXPERIMENTAL_SIGNAL: timing and
+  difficulty observations. No CANDIDATE_CONSTRUCTION and no PROOF_DRAFT.
+* **Kill criteria for R8 (k = 3), fixed before the k = 3 runs:**
+  1. a (library, w) whose full-mode class is UNSAT at n <= 5 for every q <= 6 is dead for every select-mode
+     (sub)class, every q' <= 6 and every larger training range;
+  2. if every exception-minimal select-mode solution trained on n <= 5 fails validation at n = 6, and the n <= 6
+     training either times out (20 min) or fails at n = 7, the route is judged not viable within this budget;
+  3. held-out n = 7, 8 are never used to change a design; a map that fails there is reported, not repaired.

@@ -38,8 +38,14 @@ def implied(known, c):
             continue
         Lk = LIBORDER[k["lib"][-1]]
         Nk = max(k["ntrain"])
-        smaller = k["q"] <= c["q"] and k["w"] <= c["w"] and Lk <= L and Nk >= N and set(k["ntrain"]) >= set(c["ntrain"])
-        larger = k["q"] >= c["q"] and k["w"] >= c["w"] and Lk >= L and set(k["ntrain"]) <= set(c["ntrain"])
+        if bool(k.get("stats")) != bool(c.get("stats")) or k.get("k") != c.get("k") or \
+                k.get("mode", "full") != c.get("mode", "full") or k.get("mode", "full") != "full":
+            continue
+        bk, bc = int(bool(k.get("bound_rel"))), int(bool(c.get("bound_rel")))
+        smaller = k["q"] <= c["q"] and k["w"] <= c["w"] and Lk <= L and bk <= bc and \
+            set(k["ntrain"]) >= set(c["ntrain"])
+        larger = k["q"] >= c["q"] and k["w"] >= c["w"] and Lk >= L and bk >= bc and \
+            set(k["ntrain"]) <= set(c["ntrain"])
         if st == "SAT" and smaller:
             return "SAT"
         if st == "UNSAT" and larger:
@@ -47,12 +53,26 @@ def implied(known, c):
     return None
 
 
+def run_cfg(c, timeout):
+    with tempfile.TemporaryDirectory() as td:
+        gf = os.path.join(td, "grid.json")
+        of = os.path.join(td, "out.jsonl")
+        json.dump([c], open(gf, "w"))
+        subprocess.run([sys.executable, os.path.join(HERE, "table.py"), gf, of, "--timeout", str(timeout)],
+                       check=False)
+        recs = [json.loads(line) for line in open(of)] if os.path.exists(of) else []
+        sp = of.replace(".jsonl", "") + ".specs.jsonl"
+        specs = open(sp).read() if os.path.exists(sp) else ""
+    rec = recs[0] if recs else {"id": c["id"], "cfg": c, "status": "ERROR"}
+    return rec, specs
+
+
 def main():
     spec = json.load(open(sys.argv[1]))
     outp = sys.argv[2]
     base = spec.get("base", {})
-    qmax = spec.get("qmax", 6)
-    timeout = spec.get("timeout", 300)
+    qlist = spec.get("qlist", list(range(1, spec.get("qmax", 6) + 1)))
+    stages = spec.get("stages")            # list of [ntrain, timeout]
     known = []
     done = {}
     if os.path.exists(outp):
@@ -60,50 +80,52 @@ def main():
             if line.strip():
                 r = json.loads(line)
                 done[r["id"]] = r
-                if r["status"] in ("SAT", "UNSAT") and not r.get("implied"):
-                    known.append((r["cfg"], r["status"]))
+                if r["status"] in ("SAT", "UNSAT") or str(r["status"]).startswith("SAT"):
+                    known.append((r["cfg"], "SAT" if str(r["status"]).startswith("SAT") else "UNSAT"))
     for ser in spec["series"]:
-        for q in range(1, qmax + 1):
-            c = dict(base)
-            c.update({kk: vv for kk, vv in ser.items() if kk != "id"})
-            c["q"] = q
-            c["id"] = "%s_q%d" % (ser["id"], q)
-            if c["id"] in done:
-                st = done[c["id"]]["status"]
-                if st in ("SAT",) or st.startswith("TIMEOUT") or st == "ERROR":
-                    break
-                continue
-            imp = implied(known, c)
-            if imp is not None:
-                rec = {"id": c["id"], "cfg": c, "status": imp, "implied": True}
-                with open(outp, "a") as f:
-                    f.write(json.dumps(rec) + "\n")
-                print("%-40s %-8s (implied)" % (c["id"], imp), flush=True)
-                if imp == "SAT":
-                    break
-                continue
-            with tempfile.TemporaryDirectory() as td:
-                gf = os.path.join(td, "grid.json")
-                of = os.path.join(td, "out.jsonl")
-                json.dump([c], open(gf, "w"))
-                subprocess.run([sys.executable, os.path.join(HERE, "table.py"), gf, of, "--timeout", str(timeout)],
-                               check=False)
-                recs = [json.loads(line) for line in open(of)] if os.path.exists(of) else []
-                specs = open(of.replace(".jsonl", "") + ".specs.jsonl").read() if os.path.exists(
-                    of.replace(".jsonl", "") + ".specs.jsonl") else ""
-            rec = recs[0] if recs else {"id": c["id"], "cfg": c, "status": "ERROR"}
-            with open(outp, "a") as f:
-                f.write(json.dumps(rec) + "\n")
-            if specs:
-                with open(outp.replace(".jsonl", "") + ".specs.jsonl", "a") as f:
-                    f.write(specs)
-            st = rec["status"]
-            if st == "UNSAT":
-                known.append((c, "UNSAT"))
-                continue
-            if st.startswith("SAT"):
-                known.append((c, "SAT"))
-            break
+        sers = stages or [[ser["ntrain"], spec.get("timeout", 300)]]
+        stop_series = False
+        for q in qlist:
+            if stop_series:
+                break
+            for si, (ntrain, tmo) in enumerate(sers):
+                c = dict(base)
+                c.update({kk: vv for kk, vv in ser.items() if kk not in ("id", "ntrain")})
+                c["ntrain"] = list(ntrain)
+                c["q"] = q
+                c["id"] = "%s_n%d_q%d" % (ser["id"], max(ntrain), q)
+                c.setdefault("time_limit", tmo)
+                c["time_limit"] = tmo
+                if c["id"] in done:
+                    r = done[c["id"]]
+                    st = str(r["status"])
+                else:
+                    imp = implied(known, c)
+                    if imp is not None:
+                        r = {"id": c["id"], "cfg": c, "status": imp, "implied": True}
+                        with open(outp, "a") as f:
+                            f.write(json.dumps(r) + "\n")
+                        print("%-44s %-8s (implied)" % (c["id"], imp), flush=True)
+                    else:
+                        r, specs = run_cfg(c, tmo)
+                        with open(outp, "a") as f:
+                            f.write(json.dumps(r) + "\n")
+                        if specs:
+                            with open(outp.replace(".jsonl", "") + ".specs.jsonl", "a") as f:
+                                f.write(specs)
+                    st = str(r["status"])
+                    if st == "UNSAT":
+                        known.append((c, "UNSAT"))
+                    elif st.startswith("SAT"):
+                        known.append((c, "SAT"))
+                if st == "UNSAT":
+                    break                   # larger training sets are UNSAT too; next q
+                if st.startswith("SAT"):
+                    if si == len(sers) - 1:
+                        stop_series = True  # larger q are SAT too
+                    continue                # next stage (larger training set)
+                stop_series = True          # TIMEOUT / ERROR: unknown above
+                break
 
 
 if __name__ == "__main__":

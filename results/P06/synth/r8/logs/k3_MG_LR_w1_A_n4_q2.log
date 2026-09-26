@@ -1,0 +1,82 @@
+config: {'k': 3, 'mode': 'full', 'exc': False, 'nval': [6], 'nheld': [7, 8], 'src': 'magog', 'tgt': 'gog', 'dir': 'LR', 'w': 1, 'lib': 'k3A', 'ntrain': [3, 4], 'q': 2, 'id': 'k3_MG_LR_w1_A_n4_q2', 'time_limit': 60, 'checkpoint': '/home/user/Agentic_maths/results/P06/synth/r8/ckpt/k3_MG_LR_w1_A_n4_q2.jsonl'}
+  nodes 122, distinct keys 29, vars 8040, clauses 32395, seeded pairs 882 (build 0.0s, encode 0.0s)
+  -> SAT (10.7s, iters 1)
+  key predicates: ['x2[s+1]-x1[s]>=0', 'x2[s+1]-x1[s]>=1', 'x2[s+1]-x1[s]>=2', 'x2[s]-x1[s]>=-1', 'x2[s]-x1[s]>=0', 'x2[s]-x1[s]>=1', 'x3[s+1]-x1[s]>=0', 'x3[s+1]-x1[s]>=1', 'x3[s+1]-x1[s]>=2', 'x3[s]-x1[s]>=-1', 'x3[s]-x1[s]>=0', 'x3[s]-x1[s]>=1', 'x1[s+1]-x2[s]>=0', 'x1[s+1]-x2[s]>=1', 'x1[s+1]-x2[s]>=2', 'x3[s+1]-x2[s]>=0', 'x3[s+1]-x2[s]>=1', 'x3[s+1]-x2[s]>=2', 'x3[s]-x2[s]>=-1', 'x3[s]-x2[s]>=0', 'x3[s]-x2[s]>=1', 'x1[s+1]-x3[s]>=0', 'x1[s+1]-x3[s]>=1', 'x1[s+1]-x3[s]>=2', 'x2[s+1]-x3[s]>=0', 'x2[s+1]-x3[s]>=1', 'x2[s+1]-x3[s]>=2', 'x1[s+1]-x1[s]>=1', 'x2[s+1]-x2[s]>=1', 'x3[s+1]-x3[s]>=1', 's==1', 's>n-k', 's==n-0(last of row 1)', 's==n-1(last of row 2)', 's==n-2(last of row 3)']; exception cells 40; exceptions None (min proved None); train_ok True
+T(dir=LR, q=2, w=1), magog -> gog, key predicates:
+  p0: x2[s+1]-x1[s]>=0
+  p1: x2[s+1]-x1[s]>=1
+  p2: x2[s+1]-x1[s]>=2
+  p3: x2[s]-x1[s]>=-1
+  p4: x2[s]-x1[s]>=0
+  p5: x2[s]-x1[s]>=1
+  p6: x3[s+1]-x1[s]>=0
+  p7: x3[s+1]-x1[s]>=1
+  p8: x3[s+1]-x1[s]>=2
+  p9: x3[s]-x1[s]>=-1
+  p10: x3[s]-x1[s]>=0
+  p11: x3[s]-x1[s]>=1
+  p12: x1[s+1]-x2[s]>=0
+  p13: x1[s+1]-x2[s]>=1
+  p14: x1[s+1]-x2[s]>=2
+  p15: x3[s+1]-x2[s]>=0
+  p16: x3[s+1]-x2[s]>=1
+  p17: x3[s+1]-x2[s]>=2
+  p18: x3[s]-x2[s]>=-1
+  p19: x3[s]-x2[s]>=0
+  p20: x3[s]-x2[s]>=1
+  p21: x1[s+1]-x3[s]>=0
+  p22: x1[s+1]-x3[s]>=1
+  p23: x1[s+1]-x3[s]>=2
+  p24: x2[s+1]-x3[s]>=0
+  p25: x2[s+1]-x3[s]>=1
+  p26: x2[s+1]-x3[s]>=2
+  p27: x1[s+1]-x1[s]>=1
+  p28: x2[s+1]-x2[s]>=1
+  p29: x3[s+1]-x3[s]>=1
+  p30: s==1
+  p31: s>n-k
+  p32: s==n-0(last of row 1)
+  p33: s==n-1(last of row 2)
+  p34: s==n-2(last of row 3)
+  state 0 key 00000000000000000000000000000001100 -> next 0, out y1=x2[s-1], y2=x1[s-1]-2, y3=x1[s-1]-2
+  state 0 key 00000000000011100000000000000001010 -> next 1, out y1=x1[s-1], y2=x1[s], y3=x1[s-1]-2
+  state 0 key 00000000000011100000000000010001010 -> next 0, out y1=x1[s]-2, y2=x1[s]-2, y3=x1[s-1]-2
+  state 0 key 00010000000011000000000000000001010 -> next 1, out y1=x3[s-1], y2=x1[s-1]+1, y3=x1[s-1]-2
+  state 0 key 00010000000011100000000000010001010 -> next 0, out y1=x2[s], y2=x1[s+1]-1, y3=x1[s-1]-2
+  state 0 key 00010000010011000011011010000001001 -> next 0, out y1=x1[s-1], y2=x1[s-1]+1, y3=x1[s-1]+1
+  state 0 key 00010000010011100011011110010001001 -> next 1, out y1=x1[s-1], y2=x1[s-1], y3=x1[s]
+  state 0 key 00011000000010000000000000000001010 -> next 1, out y1=x1[s], y2=x1[s], y3=x1[s-1]-2
+  state 0 key 00011000000011000000000000010001010 -> next 0, out y1=x1[s], y2=x1[s+1]-1, y3=x1[s-1]-2
+  state 0 key 00011000000011100000000000010001010 -> next 1, out y1=x1[s+1]-2, y2=x1[s-1]+1, y3=x1[s-1]-2
+  state 0 key 10010000010011000011011011001001001 -> next 1, out y1=x1[s-1], y2=x1[s-1]+1, y3=x1[s-1]+1
+  state 0 key 10010000010011100011011111011001001 -> next 1, out y1=x1[s-1], y2=x1[s-1], y3=x1[s]
+  state 0 key 10011000011010000011010010000001001 -> next 0, out y1=x1[s-1], y2=x1[s-1], y3=x1[s-1]
+  state 0 key 10011000011010000011010010000011001 -> next 0, out y1=x1[s], y2=x1[s], y3=x1[s]
+  state 0 key 10011000011011000011011010010001001 -> next 1, out y1=x1[s+1]-1, y2=x1[s+1]-1, y3=x1[s+1]-1
+  state 0 key 10011000011011000011011010010011001 -> next 1, out y1=x1[s+1]-1, y2=x1[s+1]-1, y3=x1[s+1]-1
+  state 0 key 10011000011011100011011110010001001 -> next 0, out y1=x1[s-1], y2=x1[s-1], y3=x1[s-1]+1
+  state 0 key 10011010011010010011010010000010000 -> next 0, out y1=x1[s], y2=x1[s], y3=x1[s]
+  state 0 key 10011010011011010011011010010010000 -> next 0, out y1=x1[s+1]-1, y2=x1[s+1]-1, y3=x1[s+1]-1
+  state 0 key 11010000010011100011011111111001001 -> next 0, out y1=x1[s], y2=x1[s], y3=x1[s]
+  state 0 key 11011000011011000011011011011001001 -> next 1, out y1=x1[s-1], y2=x1[s-1], y3=x1[s+1]
+  state 0 key 11011000011011000011011011011011001 -> next 0, out y1=x1[s+1]-1, y2=x1[s+1]-1, y3=x1[s+1]-1
+  state 0 key 11011000011011100011011111011001001 -> next 1, out y1=x1[s-1], y2=x2[s+1], y3=x2[s+1]
+  state 0 key 11011010011011010011011011011010000 -> next 1, out y1=x1[s+1]-1, y2=x1[s+1]-1, y3=x1[s+1]-1
+  state 0 key 11011011011011011011011011011110000 -> next 1, out y1=x1[s], y2=x1[s], y3=x1[s]
+  state 0 key 11111000011011100011011111111001001 -> next 0, out y1=x1[s-1], y2=x1[s-1]+1, y3=x1[s-1]+1
+  state 1 key 00000000000000000000000000000001100 -> next 0, out y1=x1[s-1]+1, y2=x1[s-1]-2, y3=x1[s-1]-2
+  state 1 key 00000000000011100000000000000001010 -> next 0, out y1=x2[s-1], y2=x2[s-1]+2, y3=x1[s-1]-2
+  state 1 key 00000000000011100000000000010001010 -> next 0, out y1=x2[s-1], y2=x1[s+1]-2, y3=x1[s-1]-2
+  state 1 key 00010000000011000000000000000001010 -> next 0, out y1=x1[s-1], y2=x1[s+1], y3=x1[s-1]-2
+  state 1 key 00010000000011100000000000010001010 -> next 1, out y1=x1[s+1]-2, y2=x2[s]+1, y3=x1[s-1]-2
+  state 1 key 00011000000010000000000000000001010 -> next 0, out y1=x1[s-1], y2=x1[s-1], y3=x1[s-1]-2
+  state 1 key 00011000000011000000000000010001010 -> next 0, out y1=x3[s-1], y2=x2[s-1]+1, y3=x1[s-1]-2
+  state 1 key 00011000000011100000000000010001010 -> next 1, out y1=x2[s-1], y2=x2[s-1]+1, y3=x1[s-1]-2
+  state 1 key 10011000010010000010011011000001001 -> next 1, out y1=x1[s-1], y2=x1[s-1], y3=x1[s-1]+1
+  state 1 key 10011000010011000010011111010001001 -> next 0, out y1=x1[s-1], y2=x1[s], y3=x1[s]
+  state 1 key 10011000011010000011010010000001001 -> next 0, out y1=x1[s], y2=x1[s], y3=x1[s]
+  state 1 key 10011000011011000011011010010001001 -> next 1, out y1=x1[s+1]-1, y2=x1[s-1]+1, y3=x1[s+1]-1
+  state 1 key 11011000010011000010011111111001001 -> next 1, out y1=x1[s-1], y2=x1[s-1], y3=x1[s]
+  state 1 key 11011000011011000011011011011001001 -> next 1, out y1=x1[s-1], y2=x1[s], y3=x1[s]
+  held-out n=6: {'n': 6, 'count': 4862, 'ok': False, 'undefined': 4862, 'badval': 0, 'invalid': 0, 'collisions': 0, 'distinct_valid': 0, 's': 0.1}
+  held-out n=7: {'n': 7, 'count': 76505, 'ok': False, 'undefined': 76505, 'badval': 0, 'invalid': 0, 'collisions': 0, 'distinct_valid': 0, 's': 1.7}
