@@ -2,7 +2,7 @@
 
 T2-N04 (smallest open (n,r)-arc cells: (44,5)- and (90,9)-arcs in PG(2,11), (39,4)-arcs in PG(2,13); scout key
 GD-ARCS-PG2; record in `SCOUTING/scout_geometry-designs-codes.md` § GD-ARCS-PG2).
-Agent run started 2026-09-26. Status of this file: IN PROGRESS (written incrementally; sections marked TODO are unfinished).
+Agent run started 2026-09-26. Status of this file: COMPLETE (2026-09-26). Total pilot compute: about 13 CPU-minutes on 1 core.
 
 Claim labels follow Prompt2 §12/§13. Pilot code and data: `SCOUTING/pilots/T2-N04/`.
 
@@ -114,7 +114,7 @@ still_open = **LIKELY_OPEN** (no resolving source found; newest dated sources li
 | `parse_daskalov13.py` | extracts the 10 explicit PG(2,13) arcs from the Daskalov-Wassermann PDF -> `data/daskalov13_arcs.json` |
 | `validate_checkers.py` | both checkers vs the published secant distributions + one-point-extension mutation test |
 | `arcsat.py` | exact model: CNF (pysat seqcounter cardinality encodings) -> CaDiCaL 1.7.3, or CP-SAT (OR-Tools 9.15, 1 worker); option `--sb` = valid symmetry breaking (below) |
-| `ls.c` / `ls` | tabu swap local search for existence (O(1) move delta), compiled `gcc -O2 -march=native -o ls ls.c` |
+| `ls.c` | tabu swap local search for existence (O(1) move delta); build with `gcc -O2 -march=native -o ls ls.c` (binary not stored) |
 | `verify_found.py` | re-checks every found point set with checker 1 and checker 2 |
 
 Symmetry breaking `--sb` (proof in the `arcsat.py` docstring): if n > m_{r-1}(2,q), r >= 3, n > r, then some line is
@@ -147,7 +147,7 @@ m_4(2,7) = 22 together with the SAT row); the same instance *without* `--sb` but
 
 ### 2.4 Existence heuristic (tabu search) — calibration on known cells
 `./ls q r n seed seconds outfile` (outputs `data/ls_validation.out`, `data/ls_validation_q13_hard.out`; found arcs in
-`data/ls_found/`, all re-verified VALID by both checkers: `python3 verify_found.py`, `data/verify_found_validation.out`):
+`data/ls_found/` (8 point files), all re-verified VALID by both checkers: `python3 verify_found.py`, `data/verify_found_validation.out`):
 
 | cell | known | time to find (seed 1) |
 |---|---|---|
@@ -171,9 +171,99 @@ known PG(2,13) bounds in 10 s. Failure on an open cell is therefore only weak ev
 * (39,4) in PG(2,13): not found; best excess 5.
 Consistent with (but no evidence for) nonexistence; also consistent with Braun's rigidity claim (no symmetric arcs).
 
-### 2.6 Scaling of the exact model — TODO
+### 2.6 Scaling of the exact model (the decisive measurement)
+Outputs `data/sat_validation_q5_q7.out`, `data/cpsat_q7_r4_n23.out`, `data/cpsat_scaling.out`. All instances below are
+**known to be UNSAT** (they are m_r(2,q)+1 for known m_r), so they measure the cost of a nonexistence proof:
+
+| instance (known UNSAT) | points | CaDiCaL + sb | CP-SAT + sb (1 worker) |
+|---|---|---|---|
+| (12,3) PG(2,5) | 31 | 0.01 s | — |
+| (17,4) PG(2,5) | 31 | 0.15 s | — |
+| (16,3) PG(2,7) | 57 | 0.24 s | — |
+| (23,4) PG(2,7) | 57 | > 60 s | **38.7 s** (no sb, solver symmetry detection: > 60 s) |
+| (30,5) PG(2,7) | 57 | > 60 s | > 60 s |
+| (37,6) PG(2,7) | 57 | > 60 s | — |
+| (22,3) PG(2,11) | 133 | — | > 60 s |
+
+* At q = 7 one step in r costs a factor >= 160 (0.24 s -> 38.7 s), and r = 5 is already out of reach in 60 s.
+  Moving from q = 7 to q = 11 at the *easiest* r = 3 is already out of reach in 60 s.
+* The Q-cells (133 points, r = 5 and r = 9; 183 points, r = 4) are harder than these unsolved instances along both
+  axes. No meaningful point extrapolation is possible from two solved data points; the honest statement is that
+  the generic exact method (CNF/CP-SAT + the valid 4-point symmetry break) needs **far more than 10^4 CPU-s** per
+  Q-cell, plausibly many orders of magnitude more (a factor ~10^2 per unit of r at q = 7 would give 10^6..10^10 s).
+  Label: EXPERIMENTAL_OBSERVATION. **Verdict for the generic route: INFEASIBLE.** This contradicts the scout's
+  expectation ("the plain SAT instance with 133 variables is small ... could be tractable in CPU-hours to CPU-days").
+* Why: the LP relaxation is useless (the uniform fractional point x = n/N is feasible up to n = r(q^2+q+1)/(q+1) =
+  55.4 / 99.8 / 52.3 for Q1 / Q2 / Q3, versus targets 44 / 90 / 39), so nonexistence is purely combinatorial
+  counting, which resolution-based CDCL handles badly; and the residual symmetry after the 4-point break is still
+  large (|PGL(3,11)| = 212,427,600, |PGL(3,13)| = 810,534,816; log10 C(133,44) = 35.5, log10 C(183,39) = 40.0).
+
+### 2.7 Is a symmetry-reduced exhaustive nonexistence search feasible?
+Standard structure (elementary counting, well known; not new): with deficiency delta = (r-1)q + r - n, every arc point
+lies on lines whose deficiencies r - |L cap S| sum to exactly delta, and every non-arc point on lines summing to
+q + delta. So the weighted line set W = sum_L (r - |L cap S|) L is a (delta mod q)-arc of the dual plane
+(Landjev-Rousseva "quasidivisible arc" / extendability framework); if W were a sum of delta lines (pencils), S would
+extend to a maximal arc, impossible for odd q (Ball-Blokhuis-Mazzocca 1997). Parameters:
+
+| cell | delta | full r-lines through each arc point | |W| |
+|---|---|---|---|
+| Q1 (44,5) PG(2,11) | 5 | >= 7 of 12 | 137 |
+| Q2 (90,9) PG(2,11) | 7 | >= 5 of 12 | 117 |
+| Q3 (39,4) PG(2,13) | 4 | >= 10 of 14 | 186 |
+| (45,5) PG(2,11) (open, upper end of Q1's row) | 4 | >= 8 of 12 | 125 |
+| (40,4) PG(2,13) (open per Ball; see 1.5) | 3 | >= 11 of 14 | 172 |
+
+Assessment (not measured beyond 2.6, so an estimate): (a) plain orderly generation / canonical augmentation over
+partial arcs is hopeless (orbit counts of mid-size partial (k,5)-arcs in PG(2,11) are astronomically large); (b) the
+realistic exact route is a *structural case split* (fix an r-line and a point type = the deficiency pattern of the
+q+1 lines through an arc point, then SAT/CP per case with a symmetry-breaking scheme for the point stabiliser,
+DRAT-certified), or Cook-style extension from classified substructures, or a theoretical (delta mod q)-arc
+classification. Each is a research project (weeks of development), with CPU cost that this pilot **cannot bound**.
+The most rigid neighbours, (45,5) in PG(2,11) (delta = 4) and (40,4) in PG(2,13) (delta = 3), are the natural first
+test beds; they are not the Q-cells, but settling (45,5) would already improve m_5(2,11) <= 44.
+
+### 2.8 Reproducibility (exact commands, run from `SCOUTING/pilots/T2-N04/`)
+```
+python3 parse_daskalov13.py                      # -> data/daskalov13_arcs.json
+python3 validate_checkers.py                     # -> data/validate_checkers.out            (0.2 s)
+for c in "5 3 11" "5 3 12" "5 4 16" "5 4 17" "7 3 15" "7 3 16" "7 4 22" "7 4 23" "7 5 29" "7 5 30" "7 6 36" "7 6 37"; do
+  timeout 100 python3 arcsat.py $c --sb --timeout 60; done            # -> data/sat_validation_q5_q7.out  (~3.2 min)
+python3 arcsat.py 7 4 23 --sb --solver cpsat --timeout 60             # UNSAT 38.7 s
+CPSAT_SYMLEVEL=4 python3 arcsat.py 7 4 23 --solver cpsat --timeout 60 # UNKNOWN 60 s   (both -> data/cpsat_q7_r4_n23.out)
+python3 arcsat.py 7 5 30 --sb --solver cpsat --timeout 60; python3 arcsat.py 11 3 22 --sb --solver cpsat --timeout 60   # -> data/cpsat_scaling.out
+gcc -O2 -march=native -o ls ls.c
+./ls 11 3 21 1 20 data/ls_found/arc_q11_r3_n21_seed1.txt   # likewise 11 4 32, 11 5 43, 11 9 89, 13 3 23, 13 4 38 (20 s cap)
+./ls 13 5 49 1 10 ...                                       # likewise 13 6 64, 13 10 118, 13 11 132, 13 12 145 (10 s cap)
+python3 verify_found.py                          # both checkers on data/ls_found/*.txt
+./ls 11 5 44 7 90 ...; ./ls 11 9 90 7 90 ...; ./ls 13 4 39 7 90 ...   # -> data/ls_open_cells.out (no output files: not found)
+```
+No background processes were left running. No certificates of existence were obtained for any open cell, so there
+is nothing to store beyond the validation arcs in `data/ls_found/` (all VALID by both checkers; all are for *known*
+cells, no new result).
 
 
 ## Verdict
 
-TODO
+* **Openness: LIKELY_OPEN.** No source resolves Q1-Q3; the newest dated sources listing them as open are Ball's table
+  (2019; justification links now dead) and Braun's arXiv preprint (2021, v1 only). Nothing found in 2022-2026
+  (arXiv, survey, theses, AI-lab papers, MathOverflow, GitHub). Not OPEN_CONFIRMED because no 2024-2026 source states
+  the status.
+* **Source problems found:** (i) Braun 2021's body applies the rigidity test to (13,50,5) and states Theorem 2 for
+  "(50,5)-arcs in PG(2,13)", so the abstract's (39,4) rigidity claim is not documented in the body (evident typo,
+  but the claim is unverified); all rigidity claims are uncertified Gurobi runs. (ii) The scout's m_10(2,11) range
+  {100,101,102} is out of date: Braun uses 100 <= m_10(2,11) <= 101 (citing his JCMCC note). (iii) Daskalov-Jimenez
+  Contreras 2004 has a section on nonexistence of (40;4)-arcs in PG(2,13) that could not be read (UNRESOLVED).
+* **Competition risk:** low-moderate — a small expert community has held these cells since 2005-2021; no AI-lab or
+  distributed activity seen.
+* **Feasibility: MARGINAL.** Validated tooling exists (two independent checkers matching 10 published arcs; exact
+  model reproducing m_3(2,5), m_4(2,5), m_3(2,7), m_4(2,7); heuristic reproducing all Q-row lower bounds in <= 2 s).
+  But the generic exact route is infeasible (cannot even redo m_5(2,7) = 29 or m_3(2,11) = 21 in 60 s), the
+  existence heuristic finds nothing in 90 s per cell (best excess 2 / 1 / 5) and is only moderately strong, and
+  Braun's rigidity result removes the symmetric-construction shortcut. A result needs a structural,
+  research-grade exhaustive method whose cost this pilot cannot bound.
+* **Recommended queue: PARKED.** Reactivate only with a concrete structural method (delta-type case split with
+  certified SAT per case, SAT modulo symmetries for PGL(3,q), or a (delta mod q)-arc classification), tested first
+  on the more rigid open neighbours (45,5)@PG(2,11) and (40,4)@PG(2,13), after reading the Daskalov 2004 section.
+  Cheap optional side task: a certified (DRAT / exact ILP) re-run of Braun's 132 + 184 cyclic-subgroup exclusions for
+  the three Q-cells (Braun reports < 3 h with Gurobi on a laptop core). This repairs the (39,4) documentation gap,
+  but it is a verification note, not a new theorem (label if done: KNOWN_RESULT re-verified).

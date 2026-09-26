@@ -97,7 +97,55 @@ newest dated statement of the upper bound: 2015/2017).
 
 ## Part 2 — feasibility pilot
 
-TODO
+All code and data: `SCOUTING/pilots/T2-N05/`. Machine: shared 4-CPU box, single thread used throughout.
+
+### 2.1 Checker (built and validated)
+* `snarkcheck.c` (gcc -O2): simple/cubic/connected, girth (BFS from every vertex), bridges, **exact cyclic
+  4-edge-connectivity** (enumerates every edge pair, finds all bridges of G-{e1,e2}, so every 2- and 3-edge cut is seen;
+  a 3-cut is trivial iff its three edges share a vertex), optional exact cyclic 5-edge-connectivity (all 4-cuts via edge
+  triples; only for m <= ~300).
+* `snarklib.py`: constructions (Petersen, McGee = LCF [12,7,-7]^8, Coxeter, flower snarks J_k), independent pure-Python
+  girth, 3-edge-colouring SAT (one-hot, CaDiCaL 1.9.5 via pysat; colour of the 3 edges at vertex 0 fixed), and an
+  **independent second encoding**: nowhere-zero Z2xZ2-flow SAT (2 bits per edge, XOR-chain Kirchhoff constraints, Glucose
+  4), valid also for multigraphs with vertices of any degree. Every SAT colouring returned is re-verified directly.
+* Validation (`validate.py`, output `validate_output.txt`; all 7 cases agree with the literature, both encodings agree):
+
+| graph | n | girth | cyc4 | cyc5 | 3-edge-col. (CaDiCaL / flow-Glucose) |
+|---|---|---|---|---|---|
+| Petersen | 10 | 5 | yes | yes | no / no |
+| flower J5 | 20 | 5 | yes | yes | no / no |
+| flower J7 (the unique 28-vertex girth-6 snark per BVO 2026 Table 1) | 28 | 6 | yes | yes | no / no |
+| flower J9 | 36 | 6 | yes | yes | no / no |
+| McGee (3,7)-cage | 24 | 7 | yes | yes | yes / yes |
+| Coxeter graph | 28 | 7 | yes | yes | yes / yes |
+| Petersen, decycling set {0,2,8} inflated by (McGee - vertex) | 76 | 7 | **no** | - | no / no |
+
+  The last row confirms §1.5 computationally: a non-3-edge-colourable cubic graph of girth 7 on 76 vertices exists
+  trivially, but it has cycle-separating 3-cuts, so it is not a snark. (J7 is indeed the 28-vertex girth-6 snark
+  counted in BVO Table 1: known result, used only as a test case.)
+
+### 2.2 Reproduction of a known girth-7 construction (KMNS superposition), 506 vertices
+* `kmns.py` / `run_kmns.py` implement the construction of Karabas-Macajova-Nedela-Skoviera (arXiv:2106.12205, proof of
+  Thm 5.1, odd-girth variant Thm 5.3) with parameters found by search: decycling independent triple {0,2,8} in P1/P3,
+  edge pair {01, 38} in P2, base 6-cycle (0,1,2,3,8,5) of Petersen (outer 0-4, spokes i~i+5, inner 5+i~5+(i+2 mod 5)).
+  It is written as a **quotient Q** (106 vertices: 86 of degree 3 and 20 "slots" of degree 5) plus an expansion that
+  replaces every slot by a cubic 5-pole (here: McGee minus a 2-path, 21 vertices).
+* Results (`python3 run_kmns.py`, total ~6 s): Q has **no** nowhere-zero Z2xZ2-flow (Glucose 0.07 s, CaDiCaL 0.08 s);
+  the expansion `kmns_mcgee_506.edges` has n = 506, m = 759, simple, cubic, **girth 7** (C and Python agree),
+  **cyclically 4-edge-connected** (all 506 3-edge cuts trivial; 2.3 s), **not 3-edge-colourable** (CaDiCaL UNSAT, 2.5 s).
+  So the pipeline handles 500-vertex girth-7 UNSAT instances in seconds. Certificate logic for non-colourability is
+  two-fold: (i) SAT UNSAT (DRAT check: see 2.4), (ii) the contraction lemma — contracting each 5-pole maps a
+  NZ Z2^2-flow of G to one of Q, and Q has none (a 106-vertex SAT instance under a different encoding).
+  Label: VERIFIED_FINITE_RESULT for this instance; KNOWN_RESULT as mathematics (it is the published construction; 506 > 298).
+* **Shrinking attempt** (`shrink.py 0 40 240`): because *every* expansion of Q is uncolourable, I tried to replace
+  McGee 5-poles by 3-vertex tree 5-poles (all 15 attachment patterns, 40 random slot orders, greedy). Result: **not a
+  single slot** can take a tree without creating a cycle of length <= 6 (histogram {0 trees: 40/40}). The 5-slots of this
+  Q sit on 5-cycles in several pairs of directions, so each needs a pole with transit >= 2 for all pairs, and a girth-7
+  5-pole with that property needs >= ~15-21 vertices (a cubic 5-pole with n vertices has cyclomatic number (n-3)/2; n <= 13
+  cannot have girth 7). Conclusion: the KMNS scheme is intrinsically ~86 + 20*21; to beat 298 one needs a quotient with
+  far fewer slots.
+
+TODO (2.3 onwards)
 
 ## Verdict
 
