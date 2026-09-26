@@ -91,3 +91,16 @@ The yield gate (`research/P02_YIELD_GATE.md`) used 1.51 CPU-h.
 **Next.** A dedicated hub search, running now. It fixes a triple T, enumerates many coset points of E_T at once and
 looks for K4, K4 minus an edge, and K3 in their compatibility graph. The families route on the DKP a/b surfaces,
 the seed-1 curve and the seed-3 3-fold continues in parallel.
+
+## Work stopped at the user's request (2026-09-26, about 02:23 UTC)
+The user asked for all P02 work to stop so that the resources go to P06. Final state:
+* **Stopped mid-run:** the public-data workflow (`wf_3d74aec3-1a0`).
+  * Its import stage finished (`results/P02/public/`).
+  * The hub validation was stopped mid-run: `results/P02/hub/runs/pub_almost`, `pub_almost_tail` and `pub_rathbun`
+    are partial; resume with `python3 -m src.p02.hub run --run-id <id> --resume`.
+  * The adversarial check of the import was not run, so treat `results/P02/public/` and the corpus.py novelty hook as
+    unreviewed.
+* **Not written:** the P02 final report (`results/P02/REPORT.md`). Five minor wording items from the referee-corrections
+  check remain open.
+* **Where the results are:** the research notes listed above. No septuple candidate was ever found, and the only
+  almost-septuples found are publicly known ones.
