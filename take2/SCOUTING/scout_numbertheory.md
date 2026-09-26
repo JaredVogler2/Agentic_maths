@@ -145,3 +145,47 @@ means novelty is established (NOVELTY_REQUIRES_EXPERT_REVIEW applies to every ca
 - **Qualitative U(P).** MEDIUM-LOW (probably LOW for (b) on 4 CPUs). Sub-target (a) is cheap to test once the Polymath8
   data are pulled, so it is worth a 1-hour check; do not invest further unless best-known gaps are within a few units.
 
+### Candidate NT-LEHMER-DEG — extend the 2008 exhaustive Mahler-measure ranges (Lehmer's problem, degrees 56–60)
+
+- **Exact statement.** For f in Z[x], M(f) = |a_d| prod max(1, |alpha_i|). Lehmer's problem: is
+  inf{M(f) > 1} = M(L) = 1.176280818260... (L = Lehmer's degree-10 polynomial)? Finite sub-targets (all universal,
+  one counterexample would be spectacular but is not expected):
+  (a) prove that every primitive irreducible noncyclotomic f of degree 58 (then 60) has M(f) >= M(L)
+      (known for degree <= 56);
+  (b) determine the minimal measure > 1 in degree 56 (best known 1.238431627359; optimal known for even degree <= 54);
+  (c) extend the complete list of primitive irreducible noncyclotomic polynomials with M < 1.3 from degree <= 44 to
+      degree 46 (107 such polynomials are known in degree 46; the list is "not complete from degree 46 on").
+- **Source.** M. J. Mossinghoff, G. Rhin, Q. Wu, "Minimal Mahler measures", Experiment. Math. 17 (2008), no. 4,
+  https://projecteuclid.org/journals/experimental-mathematics/volume-17/issue-4/Minimal-Mahler-Measures/em/1243429958.full
+  (abstract accessed 2026-09-26: minimal measure for each even degree D <= 54; all measures < 1.3 up to degree 44).
+  M. J. Mossinghoff, Mahler Measure Database, https://github.com/mossinghoff/Mahler-Measure-Database (accessed
+  2026-09-26; README dated July 18, 2026; SummaryReport_200.txt dated May 31, 2026, verbatim: "The counts are known to be
+  complete through degree 44."; BestByDegree_200.txt, verbatim: "M is known to be optimal through degree 54.").
+  Lehmer's conjecture verified for degree <= 56 attributed to Mossinghoff–Rhin–Wu (search-engine summary of the 2008
+  paper; full text NOT read — must be confirmed).
+- **Source date.** 2008 (computation); database re-dated 2026.
+- **Area.** Algebraic / elementary number theory (Lehmer's problem, Salem numbers). Borderline for this scout's area.
+- **Last confirmed open-status date.** 2026-09-26. Method: 2 web searches + raw database files (the maintainer's own
+  2026 files still give degree 44 / degree 54 as the completeness frontiers, which is strong evidence that nothing
+  newer is known to him). No 2024–2026 paper extending the exhaustive ranges was found.
+- **Strongest known result.** Lehmer's conjecture holds in degree <= 56; minimal measures known for even degree <= 54;
+  complete M < 1.3 list for degree <= 44; smallest known measure overall is still M(L).
+- **Known computational range.** As above; computed with 2008 hardware.
+- **Relevant algorithms.** Enumeration of reciprocal polynomials through bounds on power sums of roots (Newton
+  identities) sharpened by auxiliary functions (MRW); Graeffe / root-bound filters; interval-arithmetic verification of
+  M(f) for any hit; parallel tree search. Independent re-implementation of the degree-44/54 searches is the obvious
+  calibration and verification step.
+- **Likely certificate type.** New small measure: the polynomial (cheap to verify). Completeness: reproducible
+  enumeration logs by two independent implementations (no compact certificate) — weaker verification strength.
+- **Estimated computational cost.** UNKNOWN; MRW 2008 compute time not yet read. The search tree grows roughly
+  exponentially in the degree; on 4 CPUs degree 58 for (a) may be out of reach. A pilot reproducing degree 40–44 of (c)
+  would measure the growth rate cheaply.
+- **Estimated conceptual difficulty.** Moderate (the auxiliary-function bounds are the technical core; methods exist).
+- **Obvious attack vectors.** Re-implement MRW's bounded enumeration in C with modern pruning; reproduce the
+  degree <= 44 counts (independent verification, itself useful); then push (c) to degree 46 and (b) to degree 56.
+- **Publication potential.** Moderate-low (Experimental Math / Math. Comp. note) unless a record small measure appears.
+- **Prior-art risk.** MEDIUM-LOW: small specialist community (Mossinghoff, Rhin, Wu, Flammang, Sac-Épée); the maintainer
+  updated the database in 2026, so unpublished extensions are possible — ask/check before investing.
+- **Qualitative U(P).** MEDIUM-LOW. Good fit on "old range, exact, reproducible", but heavy exponential enumeration,
+  no compact certificate for completeness, and low probability of a striking outcome.
+
