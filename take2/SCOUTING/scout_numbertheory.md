@@ -245,3 +245,59 @@ means novelty is established (NOVELTY_REQUIRES_EXPERT_REVIEW applies to every ca
 - **Qualitative U(P).** MEDIUM-LOW. Cheap exact certificates and a genuine recent opening, but the natural "one
   certificate" target (a 9-factor PPN) has just been taken, and complete classification is probably infeasible.
 
+#### Addendum to NT-COVER-LADDER — sub-target (d): squarefree distinct covering with least modulus 3 (Dalton–Trifonov Problem 4)
+
+- **Statement.** Does there exist a distinct covering system all of whose moduli are squarefree and whose least modulus is
+  3 (i.e. modulus 2 is not used)? Dalton–Trifonov (JIS 2022, Section 5, text extracted): "It is not known whether there
+  exists a distinct covering system with squarefree moduli and least modulus 3. Problem 4. Prove or disprove that the
+  least modulus of any distinct covering system with squarefree moduli is 2." Related: Cummings–Filaseta–Trifonov,
+  Acta Math. Hungar. (2024), arXiv:2211.08548 — squarefree distinct coverings have least modulus <= 118; Balister et al.
+  (2022) — no odd squarefree covering. Open as of 2026-09-26 (not mentioned as solved in Klein 2025/26, HKLT May 2026,
+  Zhang–Zhang Jul 2026; one targeted web search).
+- **Finite reduction.** For squarefree L the best one can do is to use every divisor d >= 3 of L once, and existence is
+  monotone under L | L'. So the question is a ladder of finite instances L = 2·3·5·7·11·13·17·... (and sub-products).
+- **Pilot (this scout, 2026-09-26; EXPERIMENTAL_OBSERVATION, no DRAT proof kept).** Naive CNF (one residue variable per
+  (d, r), sequential-counter at-most-one per modulus, one coverage clause per x mod L, translation symmetry fixed by
+  r_L = 0; script `take2/SCOUTING/` not saved, scratchpad only): CaDiCaL reports UNSAT for L = 210 (14 moduli, sum 1/d =
+  1.243) in 38.6 s, and UNKNOWN after 140 s for L = 2310 (30 moduli, sum 1/d = 1.492). Plain CDCL therefore does not
+  scale; a CRT-fibre recursion (branch on the residues of the moduli divisible by the largest prime, recurse on the
+  fibres) or ILP à la McNew–Setty is needed. Simpson–Zeilberger (1991), "Necessary conditions for distinct covering
+  systems with square-free moduli", must be read first: it may already exclude small L.
+- **U(P) for (d).** LOW-MEDIUM: very high value if a covering were found (unlikely), but no evidence yet that the ladder
+  is tractable; worth a 1-day method pilot only if the fibre recursion makes L = 30030 easy.
+
+### Candidate NT-R3-212 — exact values of r_3(N) beyond N = 211 (is r_3(212) = 43?)
+
+- **Exact statement.** r_3(N) = maximum size of a subset of {1, ..., N} with no three-term arithmetic progression
+  (OEIS A003002). Known exactly for N <= 211 with r_3(211) = 43. Since r_3(N+1) <= r_3(N) + 1, the first open decision
+  problem is: does {1, ..., 212} contain a 44-element 3-AP-free set? (Existential: one set resolves it as 44;
+  otherwise r_3(212) = 43 needs an exhaustive proof.) Then continue to N = 213, 214, ...
+- **Source.** OEIS A003002, https://oeis.org/A003002 (accessed 2026-09-26: b-file by Fausto A. C. Cariboni for
+  n = 0..211; Dybizbański (2012) for the first 120 terms). J. Dybizbański, "Sequences containing no 3-term arithmetic
+  progressions", Electron. J. Combin. 19(2) (2012) P15. M. Ergezer, "Witness-split + window-cardinality refinement for
+  r_3(N): architecture, empirical results, and a structural hard pocket", arXiv:2606.04016 (31 May 2026),
+  https://arxiv.org/abs/2606.04016 (abstract accessed 2026-09-26: "no feasible 44-set across millions of CP-SAT
+  subproblems", r_3(212) = 43 supported but NOT proven; two sub-cases "resist every tested paradigm" — CP-SAT, HiGHS,
+  CDCL — under 8-hour caps).
+- **Source date.** 2012 (method), b-file date not recorded (probably 2020s), May 2026 (latest attempt).
+- **Area.** Additive combinatorics (Roth-type extremal problem, exact small values).
+- **Last confirmed open-status date.** 2026-09-26 (OEIS entry + Ergezer's abstract; one web search).
+- **Strongest known result.** r_3(N) exact for N <= 211; r_3(212) in {43, 44} with strong computational evidence for 43.
+- **Known computational range.** N <= 211 (Cariboni; methods not documented in the OEIS summary).
+- **Relevant algorithms.** Dybizbański-style branch and bound with window bounds (any window of length k holds at most
+  r_3(k) elements); endpoint forcing (an extremal set can be assumed to contain 1 and N or be shifted); reflection
+  symmetry x -> N+1-x; CP-SAT / CDCL on residual sub-cases; cube-and-conquer (march + CaDiCaL) with DRAT/LRAT.
+- **Likely certificate type.** Existence: the 44-set (trivial check). Nonexistence: DRAT/LRAT proofs per sub-case plus
+  a checked case split; or a verified branch-and-bound log.
+- **Estimated computational cost.** Unknown; Ergezer's generic solvers were stuck on two sub-cases after 8 h each.
+  A problem-specific branch and bound (Dybizbański-type, bit-parallel) may be orders of magnitude faster — needs a pilot
+  reproducing r_3(N) for N ~ 150–211 to calibrate.
+- **Estimated conceptual difficulty.** Low (pure exhaustive search), but engineering-heavy.
+- **Obvious attack vectors.** Bit-parallel DFS with incremental forbidden-position masks and the r_3 window table as
+  bounds; target Ergezer's "hard pocket" specifically with cube-and-conquer; then extend N as far as cost allows.
+- **Publication potential.** LOW-MODERATE: a single new OEIS term is not a paper; a substantial extension (e.g. N up to
+  ~250) with certified proofs could be an Electron. J. Combin. / Integers note.
+- **Prior-art risk.** MEDIUM-HIGH: Ergezer (May 2026) is actively on N = 212; Cariboni extends such b-files routinely.
+- **Qualitative U(P).** LOW-MEDIUM. Perfect fit on finiteness and certificates, but small mathematical payoff per term and
+  an active competitor.
+

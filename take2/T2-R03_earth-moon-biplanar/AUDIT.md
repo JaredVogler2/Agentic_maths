@@ -1,7 +1,7 @@
 # T2-R03 (Earth–Moon / biplanar chromatic number) — take2 audit
 
 take2 ID: **T2-R03** = repository P03 (+ independent track `got-p03/`).
-Audit date: 2026-09-26. Auditor: take2 audit agent (Prompt2 §21). Status of this file: IN PROGRESS (written incrementally).
+Audit date: 2026-09-26. Auditor: take2 audit agent (Prompt2 §21). Status of this file: COMPLETE (2026-09-26). The repository files were checked at commit `1fd6131` (branch `claude/adoring-pascal-l81sep`). All P03, got-p03 and RESEARCH_STATUS files are unchanged through `7af0666`: the later commits touch only `take2/`. Scripts written by this audit are in `audit_scripts/`.
 
 ## 1. Frozen problem statement
 **Headline problem (Earth–Moon, thickness two).** A graph is *biplanar* (thickness <= 2) if E = E1 ∪ E2 with (V,E1)
@@ -10,8 +10,10 @@ and (V,E2) planar. Let chi_2 = max chi(G) over biplanar G. Known: 9 <= chi_2 <= 
 10-chromatic (or more)? Status re-checked 2026-09-26, see §6.
 
 **Repository sub-goal (SG-B, frozen from `research/P03_STATUS.md`).** Let N10 be the minimum order of a biplanar graph
-with chi >= 10 (∞ if none). SG-B: *every biplanar graph on 19 vertices is 9-colourable*, which together with the
-(unrefereed) external claim for <= 18 vertices would give N10 >= 20.
+with chi >= 10 (∞ if none). SG-B: *every biplanar graph on 19 vertices is 9-colourable*. Adding isolated vertices shows
+this is equivalent to N10 >= 20. The repository's route to it has two parts:
+* the (unrefereed) external claim for <= 18 vertices;
+* its own target, **no 10-critical biplanar graph on exactly 19 vertices** (see I-14).
 
 **Minimal-counterexample normal form used everywhere (n = 19).** G is 10-critical, K9-free (thickness(K9) = 3),
 delta(G) >= 9, e(G) <= 6·19−12 = 102. The only planarity information used in the hand arguments is (F1) e(G[U]) <= 6|U|−12,
@@ -59,7 +61,7 @@ Labels are this audit's (Prompt2 §12–13); where they differ from the reposito
 | R3 | leaf t = 12 is impossible (diamond argument) | proof draft §1 | PROOF_DRAFT, **passes this audit** (every step re-derived; the diamond lemma is the degree-choosability of K4 − e, which is not a Gallai tree; brute-force check re-run) | method is EpsilonPhoenix §7.1 verbatim ("exactly their situation at n = 18, t = 11") |
 | R4 | leaf t = 15 is impossible | proof draft §2–3 | PROOF_DRAFT (hand) + EXPERIMENTAL computational corroboration | hand cases (0,0,0), (0,0,1) re-derived and correct; cases (1,0,0), (0,1,0) (W0/W1/W2) **not** re-derived here. Independent exact SAT closure covers **all 10** stored bases (coverage confirmed by this audit, §5 I-6); 2 of 15 runs reproduced; no DRAT/LRAT certificates |
 | R5 | base lists: t = 11 → K6 ∨ C5 only; t = 12 → 4 graphs; t = 15 → 10 graphs | `results/P03/bases/` | properties: VERIFIED_FINITE_RESULT (re-run); completeness: t = 11 hand + 2 enumerators, t = 12 SMS + nauty (nauty re-run: 4), t = 15 **SMS only**, matched against EpsilonPhoenix's unrefereed list | after R3/R4 the t = 12 list is no longer needed; the t = 15 list is needed only for the SAT corroboration |
-| R6 | leaf 16, sub-case alpha(F+) = 2: 1522 candidate complements, "all refuted by an exact attachment SAT (audit pending)" | notes §3.1 | candidate count: **reproduced** by this audit (`nauty-geng -tc -d2 -D7 15 45:50` + factor-critical filter → 1522, 12 s); refutation: EXPERIMENTAL_OBSERVATION, **not reproducible** (no script, log or candidate file committed) | |
+| R6 | leaf 16, sub-case alpha(F+) = 2: 1522 candidate complements, "all refuted by an exact attachment SAT (audit pending)" | notes §3.1 | candidate count: **reproduced** by this audit (`nauty-geng -tc -d2 -D7 15 45:50` + factor-critical filter → 1522, 12 s); refutation: EXPERIMENTAL_OBSERVATION, **not reproducible from the repository** (no script, log or candidate file committed); an independent re-implementation is UNSAT on the first 20 candidates, and its full run timed out (§4) | |
 | R7 | Gallai cross-check of the <= 18 claim: case (16,3,7,13) has 0 graphs | notes §2 | EXPERIMENTAL_OBSERVATION (single SMS run, no stored output; SMS unavailable here) | the other 3 (KYr) / 5 (KY) cases were "running" and never reported |
 | R8 | got-p03 degree-sum obstruction: in the global t = 16 branch every independent triple T of J has d_J-sum <= 29 | `got-p03/research/T16_DEGREE_SUM_LEMMA.md` | inequality correct (conditional on the leaf hypotheses); its Lemma 1 is overclaimed (§5 I-1); no novelty (it is the t = 16 slack row applied to every triple) | |
 | R9 | negative results: lazy colour-cut CEGAR does not converge on the leaves; alpha <= 2 independent check (353 maximal triangle-free complements) abandoned after a 20-min thickness test | notes §3 | EXPERIMENTAL_OBSERVATION (negative) | worth keeping; explains why hand proofs were used |
@@ -70,8 +72,8 @@ alpha(F+) >= 3 (in fact = 3, see §5 I-4). Nothing in the repository is, or is l
 ## 4. Reproducibility check
 Container: 4 shared CPUs; python3 + pysat (CaDiCaL 1.9.5), networkx, nauty (`nauty-geng`), system `cadical`.
 **Not available:** SMS (`smsg`/`smsd`, needs Boost + build via `src/p03/sms_setup.sh`), `drat-trim`. Hence nothing that
-needs SMS (base enumeration for t = 15, the (16,3,7,13) Gallai case, the 353 / 1522 enumerations) could be re-run, and
-no DRAT proof could be produced or checked. All runs below single-threaded, total about 6 CPU-minutes.
+needs SMS could be re-run: the base enumeration for t = 15, the (16,3,7,13) Gallai case, and the 353 enumeration. The 1522 enumeration is nauty-based and was re-run. Likewise
+no DRAT proof could be produced or checked. All runs below were single-threaded. Total about 14 CPU-minutes, of which 7 went to one timed-out run (last row). That exceeds the ~10-minute guideline because the per-candidate cost was underestimated.
 
 | what was run (2026-09-26) | result | agrees with repository? |
 |---|---|---|
@@ -88,14 +90,23 @@ no DRAT proof could be produced or checked. All runs below single-threaded, tota
 | `endtoend_t15.py --base blowup --sizes 1 2 4 4 2 --noK9 --nofacta` | UNSAT, solve 19.6 s | yes (log: 20.0 s) |
 | `endtoend_t15.py --base dg7 --m 2` (c = 0, K9 + fact (a) on) | UNSAT, solve 114.5 s | yes (log: 97.9 s) |
 | `sat_witness_check.py noK9` | SAT witness with 102 edges, contains K9, independent colourer: not 9-colourable | yes (encoding sanity check) |
-| **new audit script** `cover15.py` (scratchpad; logic reproduced in §5, item I-6) | every one of the 10 stored t = 15 bases is isomorphic to at least one SAT-closed instance of `run_all.sh`; the 11 `dg7e` specs cover every K7-free orbit of DG(7)_m + e (the 4 uncovered non-edges all create a K7) | **new confirmation**: the computational closure of t = 15 covers the whole stored base list |
+| **new audit script** `audit_scripts/cover15.py` (see §5 I-6) | every one of the 10 stored t = 15 bases is isomorphic to at least one SAT-closed instance of `run_all.sh`; the 11 `dg7e` specs cover every K7-free orbit of DG(7)_m + e (the 4 uncovered non-edges all create a K7) | **new confirmation**: the computational closure of t = 15 covers the whole stored base list |
 | `check_cuts.py selftest --quick` (system cadical) | unit/lex/SB/differential steps ok; "validators + mutations" FAIL with exactly 14 failures "nosub dropped literal must be UNSOUND"; end-to-end step aborts (needs `drat-trim`, hard-coded foreign scratch path) | yes, matches its self-declared WIP state |
+| leaf-16 alpha(F+) = 2 candidates: `nauty-geng -tc -d2 -D7 15 45:50` (4467 graphs, 0.5 s), then a factor-critical filter (networkx matchings) | **1522** factor-critical complements, all with omega(F+) <= 7 (12 s). The restrictions -c and -d2 are valid, since factor-critical graphs are connected with min degree >= 2 | **yes**: reproduces the notes' 1522 |
+| **new independent refutation** `audit_scripts/leaf16a2.py`. Unknowns: I–F+ edges (45). Constraints: d_J(i) >= 8, d_J(v) >= 8, e(J) <= 84, no i complete to a 7-clique of F+, lex order on the rows of I, lazy "some i sees all 8 classes" clauses from 8-colourings of J found by SAT | candidates 0–19: all UNSAT (at most 14 lazy iterations, 2.9 s in total). Full run over 1522: **killed by the 420 s timeout**. No survivor was printed before the cut-off, but progress was not logged, so the number completed is unknown | **incomplete**: an independent reproduction of the 1522 refutation is still open (next step N1) |
 | `got-p03/experiments/t16_degree_filter.py` on K_{6,6,6} and K_18 | 60 and 0 violating triples (correct) | the script is a correct checker, but no candidate data exists to run it on |
 
 Not re-run (cost or missing tools): the remaining 13 end-to-end t = 15 runs (about 4 CPU-min; two representative ones
 reproduced), all SMS runs, the CEGAR engines (documented as non-converging), `schnyder.py` validation, `bip_obstruct.c`.
-**No stored artefact exists** for the leaf-16 alpha(F+) = 2 claim (1522 graphs "all refuted"), so that claim is
-currently **not reproducible from the repository** (no candidate list, no script named for it, no log).
+**No stored artefact exists** for the leaf-16 alpha(F+) = 2 claim (1522 graphs "all refuted"): no candidate list,
+no script named for it, no log. The candidate count is reproduced above. The refutation is not yet reproduced
+independently.
+
+Audit scripts saved with this file, not committed by this agent (`take2/T2-R03_earth-moon-biplanar/audit_scripts/`):
+* `cover15.py` and `cover15b.py`: coverage of the t = 15 bases (< 1 min).
+* `leaf16a2.py LO HI`: the independent leaf-16 alpha(F+) = 2 refutation, run in slices. It generates `tf15.g6` itself
+  with nauty.
+
 
 ## 5. Issues found
 Severity: **H** = affects the truth or status of a claim, **M** = a wrong statement whose conclusion survives, or a
@@ -153,7 +164,10 @@ reproducibility gap, **L** = stale or inconsistent documentation.
 
 * **I-5 (H for the claim's status). The leaf-16 alpha(F+) = 2 refutation cannot be reproduced.**
   * No script, candidate file or log is committed. The notes label it "audit pending".
-  * This audit reproduced the candidate count only: 1522. The refutation itself is an unverified claim.
+  * This audit reproduced the candidate count (1522).
+  * It also wrote an independent exact re-implementation of the refutation (`audit_scripts/leaf16a2.py`). That is UNSAT
+    on candidates 0–19, but the full run timed out.
+  * The refutation of all 1522 therefore remains an unverified claim.
 * **I-6 (positive finding, plus one wording point). The t = 15 SAT closure covers every base.**
   * New check (`cover15.py`): each of the 10 stored t = 15 bases is isomorphic to at least one instance closed in
     `run_all.sh`/`run_m2.log`: DG(7)_1,2,3, the 11 `dg7e` instances, and the (1,2,4,4,2) blow-up.
@@ -239,13 +253,103 @@ All sources were accessed on **2026-09-26** with WebFetch/WebSearch.
     being scooped is **high**, and the time window is probably weeks.
 
 ## 7. Publishable partial results and gaps
-_(pending)_
+Publication ledger for T2-R03 (Prompt2 §14). Nothing below is close to submission.
+
+| candidate result | tier | novelty (2026-09-26) | verification now | paper potential | missing work |
+|---|---|---|---|---|---|
+| **PR-1: no 10-critical biplanar graph on 19 vertices.** With the <= 18 input this gives N10 >= 20, i.e. every biplanar graph on <= 19 vertices is 9-colourable | C (new threshold for a minimal counterexample) | NO_PRIOR_ART_FOUND for n = 19. Methods are EpsilonPhoenix's. High scoop risk (§6) | alpha <= 2: Szeider (external). alpha >= 3: t = 13, 14 counting; t = 12 PROOF_DRAFT (passes this audit); t = 15 PROOF_DRAFT + SAT without certificates; leaf 16 alpha(F+) = 2 claimed but unreproducible; **leaf 11 and leaf 16 alpha(F+) = 3 open** | short note (arXiv; then e.g. Electron. J. Combin., Graphs Combin., Discrete Math.), strongest if bundled with PR-2 | (i) close leaf 11; (ii) close leaf 16 with alpha(F+) = 3; (iii) DRAT/LRAT certificates for every SAT step, plus a second independent encoding; (iv) external referee of the t = 15 hand proof, or replace it by the certified SAT closure; (v) state the result as "no 10-critical graph on 19 vertices" so that it does not depend on the <= 18 claim (I-14) |
+| **PR-2: independent verification of the <= 18 claim** (Gallai join reduction + colouring enumerations + thickness tests) | C ("verify a previously unverified computational claim independently") | EpsilonPhoenix's claim is unrefereed and only partly formalised; an independent check has value, but only while the claim remains unverified | 1 of 4 KYr cases done: (16,3,7,13) has 0 graphs (single SMS run, no stored output) | as a section of the PR-1 paper, or a joint note | the SMS enumerations (17,2,8,15), (18,1,9,17), (18,2,8,16); thickness-2 tests of any survivors (one such test earlier took > 20 min); certificates. SMS needs Boost, which is absent from this container |
+| **PR-3: leaf lemmas at n = 19** (diamond argument for t = 12; singleton-colouring counting on DG(7)_m for t = 15) | E | technique LIKELY_KNOWN (EpsilonPhoenix §6–7); the DG(7)_m singleton-colouring facts may be new in this form, but they are routine | t = 12 audited here; t = 15 half re-derived | not standalone; a section of PR-1 | referee the (1,0,0) and (0,1,0) cases |
+| **PR-4: the SMS `--biplanar-counting` checker** (F1/F2 counting inside SMS) and the negative CEGAR results | E / methods | unknown; probably minor | controls pass (K_{5,12} accepted; K_{5,13}, K_{6,9} rejected), per `src/p03/README.md`; not re-run (no SMS) | a remark in PR-1 | none beyond PR-1 |
+| got-p03 degree-sum lemma | — | not a new result (I-2) | inequality correct under the leaf-16 hypotheses; Lemma 1 overclaimed (I-1) | none | fix the statement of Lemma 1 before using it as a search constraint |
+
+Headline-side outputs (a 10-chromatic biplanar construction): none exist in the repository. The two natural
+structured families are closed externally: alpha <= 2 (Szeider) and C5 clique blow-ups (Trivedi).
 
 ## 8. Bottleneck
-_(pending)_
+1. **Mathematics: leaves 11 and 16 have slack 5.**
+   * The t = 12 and t = 15 leaves closed because their edge slack is 1. That forces almost every degree and every
+     non-edge, and a short counting or diamond argument then finishes.
+   * Leaf 11 is H = K6 ∨ C5 with five free vertices W and a + b + d <= 5. Leaf 16 is G = K1 ∨ J, with J 9-critical on
+     18 vertices, 79 <= e(J) <= 84, alpha(J) = 3, omega(J) <= 7, and every independent triple of degree sum <= 29.
+     Both have slack 5.
+   * The lazy colour-cut CEGAR did not converge on either (documented negative result). No hand argument or feasible
+     exact encoding is recorded for them.
+   * This is where the difficulty of SG-B now sits.
+2. **Verification debt.**
+   * No certificates exist anywhere.
+   * The t = 15 hand proof is unrefereed.
+   * The alpha(F+) = 2 refutation cannot be reproduced from the repository.
+   * The base-list completeness for t = 15 rests on one SMS run.
+3. **External dependency.** N10 >= 20 needs the unrefereed <= 18 claim, unless PR-2 is done.
+4. **Tooling.** SMS (enumeration and the exact thickness-2 propagator) cannot be built here (no Boost; no system
+   installs allowed). Every remaining enumeration or thickness test needs it, or a replacement.
+5. **Competition and time.** The owners of the relevant tool (Szeider's group) and EpsilonPhoenix are active at this
+   exact frontier. The branch that owns P03 has been dormant since 2026-09-24.
 
 ## 9. Expected return
-_(pending)_
+**Low.** Qualitative reasoning along the lines of Prompt2 §2:
+* **Probability of a new result: low to moderate for PR-1.**
+  * The two remaining leaves are the slack-5 cores where the lazy CEGAR failed. No attack on them is recorded.
+  * Even a complete PR-1 is exposed to being scooped. Szeider's group (SMS + Lean, 74 CPU-hours of certificates for
+    alpha <= 2) and EpsilonPhoenix are both at this frontier, and both posted within the last 8 days.
+* **Mathematical value: modest.**
+  * PR-1 raises the minimum order of a hypothetical 10-chromatic biplanar graph from 19 to 20.
+  * That does not touch the headline gap 9 <= chi <= 12.
+  * "Every biplanar graph on <= n vertices is 9-colourable" is a citable computational frontier, not a structural
+    theorem.
+* **Publication potential: a short note at best.** The note is credible only together with independent verification
+  of <= 18 (PR-2) and with certificates.
+* **Verification strength today: weak.** There are no certificates, one unreproducible claim, and one unrefereed
+  long hand proof.
+* **Cost: moderate to high.** It needs SMS, which cannot be built here, thickness-2 tests (> 20 min per candidate in
+  the past), and new mathematics for two leaves.
+* **Prior-art risk: high**, and rising week by week.
+
+T2-R03 ranks below any target with a finite, certificate-friendly search where take2 has an edge. The residual upside
+is a quick hand closure of leaf 11 and leaf 16, which would make PR-1 + PR-2 a respectable short paper. The audit
+found no sign that such a closure is near.
 
 ## 10. Recommendation and concrete next steps
-_(pending)_
+**Recommendation: PARKED.**
+* **Ownership.** The P03 claim in `research/P03_STATUS.md` belongs to branch `claude/practical-noether-655iz3`, which
+  has been dormant since 2026-09-24 23:23 UTC. take2 should not start parallel leaf work. If that session resumes, it
+  owns the leaves.
+* **What stays.** The partial results remain preserved in place. This audit fixes their labels (§3) and their issues
+  (§5).
+* **Re-activation triggers.** Any one of:
+  * (a) a concrete hand argument for leaf 11 or leaf 16 appears;
+  * (b) EpsilonPhoenix's <= 18 claim is refereed or formally completed, making PR-1 the only missing piece;
+  * (c) SMS becomes buildable in the take2 environment, together with a time-boxed plan for PR-2.
+* **Retirement trigger.** Retire SG-B if anyone posts an n = 19 (alpha >= 3) result. At that point the only remaining
+  option would be independent verification.
+
+Concrete next steps. All are cheap, and all can be done inside `take2/` without touching the P03 files.
+* **N1. Reproduce the leaf-16 alpha(F+) = 2 refutation independently.** Cost unknown but more than 7 CPU-min: the first 20 candidates took 2.9 s, yet the full run did not finish in 420 s.
+  * Run `audit_scripts/leaf16a2.py` in four slices (0 400, 400 800, 800 1200, 1200 1522). It now logs progress every
+    50 candidates.
+  * For every UNSAT, dump the final CNF, including the lazy clauses, and certify it: a local build of `drat-trim`
+    from source in the scratchpad (no system install), or CaDiCaL's LRAT output with an LRAT checker.
+  * This turns R6 into a VERIFIED_FINITE_RESULT, or finds a survivor.
+* **N2. Certify t = 15.** About 5 CPU-min of solving plus proof checking.
+  * Re-run the 15 `endtoend_t15.py` instances with `--proof`, and check the proofs.
+  * Together with `cover15.py`, this makes the computational closure of t = 15 certified: conditional on the SMS base
+    list, which matches EpsilonPhoenix's list.
+* **N3. Record a corrected statement of the got-p03 lemma in take2**, without editing `got-p03/`:
+  * "J − T is 8-vertex-critical and contains a spanning 8-critical subgraph; hence e(J − T) >= 55 and
+    sum_T d_J <= 29";
+  * a warning not to encode edge-criticality of J − T;
+  * fact (c) (alpha(J) = 3 in leaf 16) and 79 <= e(J) <= 84.
+* **N4 (only if N1–N3 are done and triggers (a) or (b) fire). One time-boxed mathematical attempt at leaf 11.**
+  * H = K6 ∨ C5 is rigid: as colour partitions it has exactly 5 nine-colourings. The K6 vertices are singletons and
+    C5 splits as 2+2+1.
+  * That makes the singleton-colouring counting that closed t = 15 the natural tool.
+  * Stop after one session if no contradiction pattern emerges.
+* **N5. Monitor weekly.** Check:
+  * the EpsilonPhoenix HEAD (now `47c8a9b`);
+  * arXiv:2609.28102 versions and new "biplanar" listings;
+  * Szeider's Zenodo records;
+  * the Epoch page.
+* **N6. Paperwork.** Create `take2/T2-R03_earth-moon-biplanar/README.md` (take2 rule 4) with the frozen statement
+  (§1), status PARKED, and the labels from §3. Add T2-R03 to the take2 publication ledger with PR-1 and PR-2 and the
+  "missing work" column from §7.

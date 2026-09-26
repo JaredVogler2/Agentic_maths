@@ -1,0 +1,46 @@
+(a) mutation test: 20 valid covers accepted by 3 checkers; 1200 mutants, 1200 rejected by all 3, 0 accepted by all 3 (genuinely valid), checker agreement 1200
+(b) M3(1000000000): 495 classes, exact CRT check OK
+(b) E(1000000000): 532 classes, exact CRT check OK
+(b) N3(1000000000): 43 classes, exact CRT check OK
+(b) M3(1000000001): 495 classes, exact CRT check OK
+(b) E(1000000001): 532 classes, exact CRT check OK
+(b) N3(1000000001): 43 classes, exact CRT check OK
+(b) M3(2000000005): 536 classes, exact CRT check OK
+(b) E(2000000005): 538 classes, exact CRT check OK
+(b) N3(2000000005): 44 classes, exact CRT check OK
+(b) M3(1000000000000000000): 1599 classes, exact CRT check OK
+(b) E(1000000000000000000): 1627 classes, exact CRT check OK
+(b) N3(1000000000000000000): 71 classes, exact CRT check OK
+(b) M3(1000000000000000003): 1599 classes, exact CRT check OK
+(b) E(1000000000000000003): 1627 classes, exact CRT check OK
+(b) N3(1000000000000000003): 71 classes, exact CRT check OK
+(b) M3(10^100): 37722 classes (proof §9 table: 37722); moduli distinct True; all divisible by 3 True; sum of hits == n True (pairwise CRT not run: 711455781 pairs)
+(b) class counts vs proof §9 table: {3: 61, 4: 122, 5: 184, 6: 255, 9: 495, 18: 1599} (expected 61, 122, 184, 255, 495, 1599)
+(c) n: #IRDCS | least-modulus distribution {m1: count}
+    n=1: 0 | {}
+    n=2: 0 | {}
+    n=3: 0 | {}
+    n=4: 0 | {}
+    n=5: 0 | {}
+    n=6: 0 | {}
+    n=7: 0 | {}
+    n=8: 0 | {}
+    n=9: 0 | {}
+    n=10: 0 | {}
+    n=11: 2 | {3: 2}
+    n=12: 0 | {}
+    n=13: 0 | {}
+    n=14: 0 | {}
+    n=15: 0 | {}
+    n=16: 0 | {}
+    n=17: 4 | {4: 4}
+    n=18: 6 | {4: 4, 5: 2}
+    n=19: 18 | {3: 10, 4: 6, 5: 2}
+    n=20: 14 | {3: 6, 4: 6, 5: 2}
+    n=21: 26 | {2: 2, 3: 2, 4: 10, 5: 12}
+    n=22: 84 | {2: 4, 3: 6, 4: 32, 5: 36, 6: 6}
+    n=23: 88 | {2: 2, 3: 6, 4: 26, 5: 40, 6: 14}
+    n=24: 46 | {4: 12, 5: 20, 6: 14}
+    n=25: 176 | {3: 12, 4: 58, 5: 48, 6: 58}
+    n=26: 380 | {3: 14, 4: 116, 5: 118, 6: 130, 7: 2}
+TOTAL FAILURES: 0
