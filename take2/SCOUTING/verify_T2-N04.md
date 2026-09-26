@@ -114,7 +114,7 @@ still_open = **LIKELY_OPEN** (no resolving source found; newest dated sources li
 | `parse_daskalov13.py` | extracts the 10 explicit PG(2,13) arcs from the Daskalov-Wassermann PDF -> `data/daskalov13_arcs.json` |
 | `validate_checkers.py` | both checkers vs the published secant distributions + one-point-extension mutation test |
 | `arcsat.py` | exact model: CNF (pysat seqcounter cardinality encodings) -> CaDiCaL 1.7.3, or CP-SAT (OR-Tools 9.15, 1 worker); option `--sb` = valid symmetry breaking (below) |
-| `ls.c` | tabu swap local search for existence (O(1) move delta); build with `gcc -O2 -march=native -o ls ls.c` (binary not stored) |
+| `ls.c` | tabu swap local search for existence (O(1) move delta); build with `gcc -O2 -march=native -o ls ls.c` (binary `ls` also stored) |
 | `verify_found.py` | re-checks every found point set with checker 1 and checker 2 |
 
 Symmetry breaking `--sb` (proof in the `arcsat.py` docstring): if n > m_{r-1}(2,q), r >= 3, n > r, then some line is
