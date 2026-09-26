@@ -6,6 +6,13 @@
 //! `--convention`; any other key is ignored).  The pairs of each (n,k) group must form the graph of
 //! a bijection between Gog(n,k) and Magog(n,k).  See verifiers/P06_VERIFIERS.md.
 //!
+//! The pipeline's own format (src/p06/gogmagog.py, "p06-gogmagog-bijection-v1") is also read
+//! directly: its first non-blank line is a header {"format": "p06-gogmagog-bijection-v1", "n": N,
+//! "k": K, "count": C, "direction": "gog->magog", ...} and every later non-blank line is
+//! {"gog": ..., "magog": ...} with exactly these two keys, in the zeilberger convention (so
+//! `--convention zeilberger` is required).  (n,k) come from the header, and the number of pair lines
+//! must equal "count".
+//!
 //! The input is streamed; per pair only two compact keys and a line number are stored.
 
 use crate::bettinelli;
@@ -193,8 +200,58 @@ pub fn for_each_canonical_line(rep: &Report, f: &mut dyn FnMut(&str)) {
     }
 }
 
-/// Check one non-blank line; on success the pair is recorded in `rep`.
-fn check_line(line: &[u8], lineno: usize, opts: &Opts, rep: &mut Report) -> Result<(), (Verdict, String)> {
+/// Format name of the src/p06/gogmagog.py certificates (see the module comment).
+pub const PY_FORMAT: &str = "p06-gogmagog-bijection-v1";
+
+/// A checked `p06-gogmagog-bijection-v1` header.
+#[derive(Clone, Copy, Debug)]
+struct PyHeader {
+    n: i64,
+    k: i64,
+    count: i64,
+    line: usize,
+}
+
+/// Ok(Some(_)) if the first non-blank line is a valid `p06-gogmagog-bijection-v1` header, Ok(None)
+/// if it is not a header at all (no "format" key, or it has a "gog"/"magog" key: an ordinary pair
+/// line, checked as before), Err if it is a header that cannot be used.
+fn parse_py_header(line: &[u8], lineno: usize, opts: &Opts) -> Result<Option<PyHeader>, (Verdict, String)> {
+    let v = match json::parse(line) {
+        Ok(v @ Json::Obj(_)) => v,
+        _ => return Ok(None), // reported by check_line
+    };
+    let f = match v.get("format") {
+        Some(f) if v.get("gog").is_none() && v.get("magog").is_none() => f,
+        _ => return Ok(None),
+    };
+    let mal = |m: String| Err((Verdict::Malformed, format!("line {}: {}", lineno, m)));
+    if !matches!(f, Json::Str(s) if s == PY_FORMAT) {
+        return mal(format!("unknown certificate format {:?} (the header format read here is \"{}\")", f, PY_FORMAT));
+    }
+    let int = |key: &str| match v.get(key) {
+        Some(Json::Int(x)) => Some(*x),
+        _ => None,
+    };
+    let (n, k, count) = match (int("n"), int("k"), int("count")) {
+        (Some(n), Some(k), Some(c)) if 1 <= k && k <= n && c >= 0 => (n, k, c),
+        _ => return mal(format!("{} header needs integers \"n\", \"k\", \"count\" with 1 <= k <= n, count >= 0", PY_FORMAT)),
+    };
+    if !matches!(v.get("direction"), Some(Json::Str(s)) if s == "gog->magog") {
+        return mal(format!("{} header needs \"direction\": \"gog->magog\"", PY_FORMAT));
+    }
+    if opts.conv != Conv::Zeilberger {
+        return mal(format!(
+            "{} certificates (src/p06/gogmagog.py) are in the zeilberger convention; rerun with --convention zeilberger",
+            PY_FORMAT
+        ));
+    }
+    Ok(Some(PyHeader { n, k, count, line: lineno }))
+}
+
+/// Check one non-blank line; on success the pair is recorded in `rep`.  With a
+/// `p06-gogmagog-bijection-v1` header, the line must have exactly the keys "gog" and "magog", and
+/// (n,k) are taken from the header.
+fn check_line(line: &[u8], lineno: usize, opts: &Opts, rep: &mut Report, hdr: Option<&PyHeader>) -> Result<(), (Verdict, String)> {
     let conv = opts.conv;
     let mal = |m: String| Err((Verdict::Malformed, format!("line {}: {}", lineno, m)));
     let v = match json::parse(line) {
@@ -204,6 +261,21 @@ fn check_line(line: &[u8], lineno: usize, opts: &Opts, rep: &mut Report) -> Resu
     if !matches!(v, Json::Obj(_)) {
         return mal("expected a JSON object".into());
     }
+    let v = match (hdr, v) {
+        (Some(h), Json::Obj(mut kv)) => {
+            // keys are distinct (the parser rejects duplicates), so this means exactly {gog, magog}
+            if !(kv.len() == 2 && kv.iter().any(|(k, _)| k == "gog") && kv.iter().any(|(k, _)| k == "magog")) {
+                return mal(format!(
+                    "a {} pair line must have exactly the keys \"gog\" and \"magog\" (n and k come from the header on line {})",
+                    PY_FORMAT, h.line
+                ));
+            }
+            kv.push(("n".to_string(), Json::Int(h.n)));
+            kv.push(("k".to_string(), Json::Int(h.k)));
+            Json::Obj(kv)
+        }
+        (_, v) => v,
+    };
     for key in ["n", "k", "gog", "magog"] {
         if v.get(key).is_none() {
             return mal(format!("missing key \"{}\"", key));
@@ -313,6 +385,8 @@ pub fn check_reader(rd: &mut dyn BufRead, opts: &Opts) -> Report {
     let mut hasher = sha256::Sha256::new();
     let mut buf: Vec<u8> = Vec::with_capacity(1 << 12);
     let mut lineno = 0usize;
+    let mut hdr: Option<PyHeader> = None; // p06-gogmagog-bijection-v1 header, if any
+    let mut hdr_pair_lines: i64 = 0; // non-blank lines after that header
     loop {
         buf.clear();
         match rd.read_until(b'\n', &mut buf) {
@@ -336,11 +410,42 @@ pub fn check_reader(rd: &mut dyn BufRead, opts: &Opts) -> Report {
         let e = buf.iter().rposition(|b| !is_ws(b)).unwrap();
         rep.lines += 1;
         let line = buf[s..=e].to_vec();
-        if let Err((v, msg)) = check_line(&line, lineno, opts, &mut rep) {
+        if rep.lines == 1 {
+            match parse_py_header(&line, lineno, opts) {
+                Ok(Some(h)) => {
+                    rep.notes.push(format!(
+                        "{} header on line {}: n = {}, k = {}, count = {}",
+                        PY_FORMAT, h.line, h.n, h.k, h.count
+                    ));
+                    hdr = Some(h);
+                    continue;
+                }
+                Ok(None) => {}
+                Err((v, msg)) => {
+                    rep.fail(v, msg);
+                    continue;
+                }
+            }
+        }
+        if hdr.is_some() {
+            hdr_pair_lines += 1;
+        }
+        if let Err((v, msg)) = check_line(&line, lineno, opts, &mut rep, hdr.as_ref()) {
             rep.fail(v, msg);
         }
     }
     rep.sha256 = hasher.hex();
+    if let Some(h) = hdr {
+        if rep.failures.is_empty() && hdr_pair_lines != h.count {
+            rep.fail(
+                Verdict::Reject,
+                format!(
+                    "{} header (line {}) says count = {}, but the file has {} pair lines",
+                    PY_FORMAT, h.line, h.count, hdr_pair_lines
+                ),
+            );
+        }
+    }
     if !rep.failures.is_empty() {
         return rep;
     }

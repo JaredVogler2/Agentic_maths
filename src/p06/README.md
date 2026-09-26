@@ -194,6 +194,9 @@ Optional checks:
 * `forward(n,k,gog)` must equal `magog` on every line.
 * `inverse(n,k,magog)` must equal `gog` on every line, so inverse∘map = id. Together with 3–4 this also gives
   map∘inverse = id.
+* The hooks are evaluated twice, in certificate order and then in reverse order, and must agree both times.
+  A hook whose output depends on its call history (greedy collision repair, or an iterator over an enumeration)
+  can reproduce a certificate written in the same order without being a function of its argument.
 
 Memory is about count × cells bytes per side. Throughput is about 2·10⁴ pairs per second. For example, a
 rank-matching test certificate for (7,3), with 76,505 pairs and 8.6 MB, is checked in 4.8 s including `enumerate_sets`.

@@ -1,0 +1,2152 @@
+{
+ "run": "F_d3c9",
+ "direction": "Magog->Gog",
+ "alphabet_size": 2160,
+ "maxdepth": 3,
+ "maxcost": 9,
+ "nmax_tested": 6,
+ "summary": {
+  "alphabet": 2160,
+  "maxdepth": 3,
+  "maxcost": 9,
+  "dir": 0,
+  "nodes": 36015517,
+  "programs_tested": 31183316,
+  "prefix_pruned": 4832201,
+  "pass_n4": 0,
+  "pass_n5": 0,
+  "survivors": 0,
+  "counts": [
+   42,
+   387,
+   4862
+  ]
+ },
+ "survivors": [],
+ "near_misses": [
+  {
+   "near": 0,
+   "cost": 8,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    579
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(tau=-1,sP=-2,sQ=-3,E=3)",
+   "ops": [
+    {
+     "kind": 1,
+     "i": 1,
+     "j": 2,
+     "bc": 0,
+     "bo": 0,
+     "bv": 0,
+     "atau": 0,
+     "asP": 0,
+     "asQ": 0,
+     "cost": 2,
+     "id": 647,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 3
+    },
+    {
+     "kind": 1,
+     "i": 0,
+     "j": 1,
+     "bc": 0,
+     "bo": 0,
+     "bv": 0,
+     "atau": 0,
+     "asP": 0,
+     "asQ": 0,
+     "cost": 1,
+     "id": 212,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    },
+    {
+     "kind": 1,
+     "i": 1,
+     "j": 2,
+     "bc": 0,
+     "bo": 0,
+     "bv": 0,
+     "atau": 0,
+     "asP": 0,
+     "asQ": 0,
+     "cost": 5,
+     "id": 579,
+     "al": 1,
+     "de": 1,
+     "tau": -1,
+     "tau2": 0,
+     "sP": -2,
+     "sQ": -3,
+     "E": 3
+    }
+   ]
+  },
+  {
+   "near": 1,
+   "cost": 7,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    583
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(tau=-1,sP=-2,E=3)",
+   "ops": [
+    {
+     "kind": 1,
+     "i": 1,
+     "j": 2,
+     "bc": 0,
+     "bo": 0,
+     "bv": 0,
+     "atau": 0,
+     "asP": 0,
+     "asQ": 0,
+     "cost": 2,
+     "id": 647,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 3
+    },
+    {
+     "kind": 1,
+     "i": 0,
+     "j": 1,
+     "bc": 0,
+     "bo": 0,
+     "bv": 0,
+     "atau": 0,
+     "asP": 0,
+     "asQ": 0,
+     "cost": 1,
+     "id": 212,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    },
+    {
+     "kind": 1,
+     "i": 1,
+     "j": 2,
+     "bc": 0,
+     "bo": 0,
+     "bv": 0,
+     "atau": 0,
+     "asP": 0,
+     "asQ": 0,
+     "cost": 4,
+     "id": 583,
+     "al": 1,
+     "de": 1,
+     "tau": -1,
+     "tau2": 0,
+     "sP": -2,
+     "sQ": -2,
+     "E": 3
+    }
+   ]
+  },
+  {
+   "near": 2,
+   "cost": 8,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    587
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(tau=-1,sP=-2,sQ=-1,E=3)",
+   "ops": [
+    {
+     "kind": 1,
+     "i": 1,
+     "j": 2,
+     "bc": 0,
+     "bo": 0,
+     "bv": 0,
+     "atau": 0,
+     "asP": 0,
+     "asQ": 0,
+     "cost": 2,
+     "id": 647,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 3
+    },
+    {
+     "kind": 1,
+     "i": 0,
+     "j": 1,
+     "bc": 0,
+     "bo": 0,
+     "bv": 0,
+     "atau": 0,
+     "asP": 0,
+     "asQ": 0,
+     "cost": 1,
+     "id": 212,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    },
+    {
+     "kind": 1,
+     "i": 1,
+     "j": 2,
+     "bc": 0,
+     "bo": 0,
+     "bv": 0,
+     "atau": 0,
+     "asP": 0,
+     "asQ": 0,
+     "cost": 5,
+     "id": 587,
+     "al": 1,
+     "de": 1,
+     "tau": -1,
+     "tau2": 0,
+     "sP": -2,
+     "sQ": -1,
+     "E": 3
+    }
+   ]
+  },
+  {
+   "near": 3,
+   "cost": 8,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    591
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(tau=-1,sP=-2,sQ=0,E=3)",
+   "ops": [
+    {
+     "kind": 1,
+     "i": 1,
+     "j": 2,
+     "bc": 0,
+     "bo": 0,
+     "bv": 0,
+     "atau": 0,
+     "asP": 0,
+     "asQ": 0,
+     "cost": 2,
+     "id": 647,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 3
+    },
+    {
+     "kind": 1,
+     "i": 0,
+     "j": 1,
+     "bc": 0,
+     "bo": 0,
+     "bv": 0,
+     "atau": 0,
+     "asP": 0,
+     "asQ": 0,
+     "cost": 1,
+     "id": 212,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    },
+    {
+     "kind": 1,
+     "i": 1,
+     "j": 2,
+     "bc": 0,
+     "bo": 0,
+     "bv": 0,
+     "atau": 0,
+     "asP": 0,
+     "asQ": 0,
+     "cost": 5,
+     "id": 591,
+     "al": 1,
+     "de": 1,
+     "tau": -1,
+     "tau2": 0,
+     "sP": -2,
+     "sQ": 0,
+     "E": 3
+    }
+   ]
+  },
+  {
+   "near": 4,
+   "cost": 7,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    595
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(tau=-1,sQ=-3,E=3)",
+   "ops": [
+    {
+     "kind": 1,
+     "i": 1,
+     "j": 2,
+     "bc": 0,
+     "bo": 0,
+     "bv": 0,
+     "atau": 0,
+     "asP": 0,
+     "asQ": 0,
+     "cost": 2,
+     "id": 647,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 3
+    },
+    {
+     "kind": 1,
+     "i": 0,
+     "j": 1,
+     "bc": 0,
+     "bo": 0,
+     "bv": 0,
+     "atau": 0,
+     "asP": 0,
+     "asQ": 0,
+     "cost": 1,
+     "id": 212,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    },
+    {
+     "kind": 1,
+     "i": 1,
+     "j": 2,
+     "bc": 0,
+     "bo": 0,
+     "bv": 0,
+     "atau": 0,
+     "asP": 0,
+     "asQ": 0,
+     "cost": 4,
+     "id": 595,
+     "al": 1,
+     "de": 1,
+     "tau": -1,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -3,
+     "E": 3
+    }
+   ]
+  },
+  {
+   "near": 5,
+   "cost": 6,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    599
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(tau=-1,E=3)",
+   "ops": [
+    {
+     "kind": 1,
+     "i": 1,
+     "j": 2,
+     "bc": 0,
+     "bo": 0,
+     "bv": 0,
+     "atau": 0,
+     "asP": 0,
+     "asQ": 0,
+     "cost": 2,
+     "id": 647,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 3
+    },
+    {
+     "kind": 1,
+     "i": 0,
+     "j": 1,
+     "bc": 0,
+     "bo": 0,
+     "bv": 0,
+     "atau": 0,
+     "asP": 0,
+     "asQ": 0,
+     "cost": 1,
+     "id": 212,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    },
+    {
+     "kind": 1,
+     "i": 1,
+     "j": 2,
+     "bc": 0,
+     "bo": 0,
+     "bv": 0,
+     "atau": 0,
+     "asP": 0,
+     "asQ": 0,
+     "cost": 3,
+     "id": 599,
+     "al": 1,
+     "de": 1,
+     "tau": -1,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 3
+    }
+   ]
+  },
+  {
+   "near": 6,
+   "cost": 7,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    603
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(tau=-1,sQ=-1,E=3)",
+   "ops": [
+    {
+     "kind": 1,
+     "i": 1,
+     "j": 2,
+     "bc": 0,
+     "bo": 0,
+     "bv": 0,
+     "atau": 0,
+     "asP": 0,
+     "asQ": 0,
+     "cost": 2,
+     "id": 647,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 3
+    },
+    {
+     "kind": 1,
+     "i": 0,
+     "j": 1,
+     "bc": 0,
+     "bo": 0,
+     "bv": 0,
+     "atau": 0,
+     "asP": 0,
+     "asQ": 0,
+     "cost": 1,
+     "id": 212,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    },
+    {
+     "kind": 1,
+     "i": 1,
+     "j": 2,
+     "bc": 0,
+     "bo": 0,
+     "bv": 0,
+     "atau": 0,
+     "asP": 0,
+     "asQ": 0,
+     "cost": 4,
+     "id": 603,
+     "al": 1,
+     "de": 1,
+     "tau": -1,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -1,
+     "E": 3
+    }
+   ]
+  },
+  {
+   "near": 7,
+   "cost": 7,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    607
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(tau=-1,sQ=0,E=3)",
+   "ops": [
+    {
+     "kind": 1,
+     "i": 1,
+     "j": 2,
+     "bc": 0,
+     "bo": 0,
+     "bv": 0,
+     "atau": 0,
+     "asP": 0,
+     "asQ": 0,
+     "cost": 2,
+     "id": 647,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 3
+    },
+    {
+     "kind": 1,
+     "i": 0,
+     "j": 1,
+     "bc": 0,
+     "bo": 0,
+     "bv": 0,
+     "atau": 0,
+     "asP": 0,
+     "asQ": 0,
+     "cost": 1,
+     "id": 212,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    },
+    {
+     "kind": 1,
+     "i": 1,
+     "j": 2,
+     "bc": 0,
+     "bo": 0,
+     "bv": 0,
+     "atau": 0,
+     "asP": 0,
+     "asQ": 0,
+     "cost": 4,
+     "id": 607,
+     "al": 1,
+     "de": 1,
+     "tau": -1,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": 0,
+     "E": 3
+    }
+   ]
+  },
+  {
+   "near": 8,
+   "cost": 8,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    611
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(tau=-1,sP=0,sQ=-3,E=3)",
+   "ops": [
+    {
+     "kind": 1,
+     "i": 1,
+     "j": 2,
+     "bc": 0,
+     "bo": 0,
+     "bv": 0,
+     "atau": 0,
+     "asP": 0,
+     "asQ": 0,
+     "cost": 2,
+     "id": 647,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 3
+    },
+    {
+     "kind": 1,
+     "i": 0,
+     "j": 1,
+     "bc": 0,
+     "bo": 0,
+     "bv": 0,
+     "atau": 0,
+     "asP": 0,
+     "asQ": 0,
+     "cost": 1,
+     "id": 212,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    },
+    {
+     "kind": 1,
+     "i": 1,
+     "j": 2,
+     "bc": 0,
+     "bo": 0,
+     "bv": 0,
+     "atau": 0,
+     "asP": 0,
+     "asQ": 0,
+     "cost": 5,
+     "id": 611,
+     "al": 1,
+     "de": 1,
+     "tau": -1,
+     "tau2": 0,
+     "sP": 0,
+     "sQ": -3,
+     "E": 3
+    }
+   ]
+  },
+  {
+   "near": 9,
+   "cost": 7,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    615
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(tau=-1,sP=0,E=3)",
+   "ops": [
+    {
+     "kind": 1,
+     "i": 1,
+     "j": 2,
+     "bc": 0,
+     "bo": 0,
+     "bv": 0,
+     "atau": 0,
+     "asP": 0,
+     "asQ": 0,
+     "cost": 2,
+     "id": 647,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 3
+    },
+    {
+     "kind": 1,
+     "i": 0,
+     "j": 1,
+     "bc": 0,
+     "bo": 0,
+     "bv": 0,
+     "atau": 0,
+     "asP": 0,
+     "asQ": 0,
+     "cost": 1,
+     "id": 212,
+     "al": 1,
+     "de": 1,
+     "tau": 0,
+     "tau2": 0,
+     "sP": -1,
+     "sQ": -2,
+     "E": 0
+    },
+    {
+     "kind": 1,
+     "i": 1,
+     "j": 2,
+     "bc": 0,
+     "bo": 0,
+     "bv": 0,
+     "atau": 0,
+     "asP": 0,
+     "asQ": 0,
+     "cost": 4,
+     "id": 615,
+     "al": 1,
+     "de": 1,
+     "tau": -1,
+     "tau2": 0,
+     "sP": 0,
+     "sQ": -2,
+     "E": 3
+    }
+   ]
+  },
+  {
+   "near": 10,
+   "cost": 8,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    619
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(tau=-1,sP=0,sQ=-1,E=3)"
+  },
+  {
+   "near": 11,
+   "cost": 8,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    623
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(tau=-1,sP=0,sQ=0,E=3)"
+  },
+  {
+   "near": 12,
+   "cost": 7,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    627
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(sP=-2,sQ=-3,E=3)"
+  },
+  {
+   "near": 13,
+   "cost": 6,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    631
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(sP=-2,E=3)"
+  },
+  {
+   "near": 14,
+   "cost": 7,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    635
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(sP=-2,sQ=-1,E=3)"
+  },
+  {
+   "near": 15,
+   "cost": 7,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    639
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(sP=-2,sQ=0,E=3)"
+  },
+  {
+   "near": 16,
+   "cost": 6,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    643
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(sQ=-3,E=3)"
+  },
+  {
+   "near": 17,
+   "cost": 5,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    647
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(E=3)"
+  },
+  {
+   "near": 18,
+   "cost": 6,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    651
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(sQ=-1,E=3)"
+  },
+  {
+   "near": 19,
+   "cost": 6,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    655
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(sQ=0,E=3)"
+  },
+  {
+   "near": 20,
+   "cost": 7,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    659
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(sP=0,sQ=-3,E=3)"
+  },
+  {
+   "near": 21,
+   "cost": 6,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    663
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(sP=0,E=3)"
+  },
+  {
+   "near": 22,
+   "cost": 7,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    667
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(sP=0,sQ=-1,E=3)"
+  },
+  {
+   "near": 23,
+   "cost": 7,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    671
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(sP=0,sQ=0,E=3)"
+  },
+  {
+   "near": 24,
+   "cost": 8,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    675
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(tau=1,sP=-2,sQ=-3,E=3)"
+  },
+  {
+   "near": 25,
+   "cost": 7,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    679
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(tau=1,sP=-2,E=3)"
+  },
+  {
+   "near": 26,
+   "cost": 8,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    683
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(tau=1,sP=-2,sQ=-1,E=3)"
+  },
+  {
+   "near": 27,
+   "cost": 8,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 250,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    687
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(tau=1,sP=-2,sQ=0,E=3)"
+  },
+  {
+   "near": 28,
+   "cost": 7,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    691
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(tau=1,sQ=-3,E=3)"
+  },
+  {
+   "near": 29,
+   "cost": 6,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    695
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(tau=1,E=3)"
+  },
+  {
+   "near": 30,
+   "cost": 7,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    699
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(tau=1,sQ=-1,E=3)"
+  },
+  {
+   "near": 31,
+   "cost": 7,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 255,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    703
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(tau=1,sQ=0,E=3)"
+  },
+  {
+   "near": 32,
+   "cost": 8,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    707
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(tau=1,sP=0,sQ=-3,E=3)"
+  },
+  {
+   "near": 33,
+   "cost": 7,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    711
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(tau=1,sP=0,E=3)"
+  },
+  {
+   "near": 34,
+   "cost": 8,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    715
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(tau=1,sP=0,sQ=-1,E=3)"
+  },
+  {
+   "near": 35,
+   "cost": 8,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    719
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(tau=1,sP=0,sQ=0,E=3)"
+  },
+  {
+   "near": 36,
+   "cost": 6,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    212,
+    791
+   ],
+   "desc": "F12(E=3) ; F01 ; F12(de=2,E=3)"
+  },
+  {
+   "near": 37,
+   "cost": 5,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    1511,
+    212
+   ],
+   "desc": "F12(E=3) ; F02(E=3) ; F01"
+  },
+  {
+   "near": 38,
+   "cost": 6,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    1511,
+    216
+   ],
+   "desc": "F12(E=3) ; F02(E=3) ; F01(sQ=-1)"
+  },
+  {
+   "near": 39,
+   "cost": 6,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    647,
+    1511,
+    220
+   ],
+   "desc": "F12(E=3) ; F02(E=3) ; F01(sQ=0)"
+  },
+  {
+   "near": 40,
+   "cost": 6,
+   "fail4": 9,
+   "score5": 0.635659,
+   "valid5": 246,
+   "distinct5": 246,
+   "total5": 387,
+   "prog": [
+    791,
+    1511,
+    212
+   ],
+   "desc": "F12(de=2,E=3) ; F02(E=3) ; F01"
+  },
+  {
+   "near": 41,
+   "cost": 5,
+   "fail4": 9,
+   "score5": 0.633075,
+   "valid5": 245,
+   "distinct5": 245,
+   "total5": 387,
+   "prog": [
+    212,
+    1511,
+    647
+   ],
+   "desc": "F01 ; F02(E=3) ; F12(E=3)"
+  },
+  {
+   "near": 42,
+   "cost": 7,
+   "fail4": 9,
+   "score5": 0.630491,
+   "valid5": 246,
+   "distinct5": 244,
+   "total5": 387,
+   "prog": [
+    791,
+    1511,
+    216
+   ],
+   "desc": "F12(de=2,E=3) ; F02(E=3) ; F01(sQ=-1)"
+  },
+  {
+   "near": 43,
+   "cost": 9,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    579
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(tau=-1,sP=-2,sQ=-3,E=3)"
+  },
+  {
+   "near": 44,
+   "cost": 8,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    583
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(tau=-1,sP=-2,E=3)"
+  },
+  {
+   "near": 45,
+   "cost": 9,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    587
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(tau=-1,sP=-2,sQ=-1,E=3)"
+  },
+  {
+   "near": 46,
+   "cost": 9,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    591
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(tau=-1,sP=-2,sQ=0,E=3)"
+  },
+  {
+   "near": 47,
+   "cost": 8,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    595
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(tau=-1,sQ=-3,E=3)"
+  },
+  {
+   "near": 48,
+   "cost": 7,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    599
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(tau=-1,E=3)"
+  },
+  {
+   "near": 49,
+   "cost": 8,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    603
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(tau=-1,sQ=-1,E=3)"
+  },
+  {
+   "near": 50,
+   "cost": 8,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    607
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(tau=-1,sQ=0,E=3)"
+  },
+  {
+   "near": 51,
+   "cost": 9,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    611
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(tau=-1,sP=0,sQ=-3,E=3)"
+  },
+  {
+   "near": 52,
+   "cost": 8,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    615
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(tau=-1,sP=0,E=3)"
+  },
+  {
+   "near": 53,
+   "cost": 9,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    619
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(tau=-1,sP=0,sQ=-1,E=3)"
+  },
+  {
+   "near": 54,
+   "cost": 9,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    623
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(tau=-1,sP=0,sQ=0,E=3)"
+  },
+  {
+   "near": 55,
+   "cost": 8,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    627
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(sP=-2,sQ=-3,E=3)"
+  },
+  {
+   "near": 56,
+   "cost": 7,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    631
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(sP=-2,E=3)"
+  },
+  {
+   "near": 57,
+   "cost": 8,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    635
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(sP=-2,sQ=-1,E=3)"
+  },
+  {
+   "near": 58,
+   "cost": 8,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    639
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(sP=-2,sQ=0,E=3)"
+  },
+  {
+   "near": 59,
+   "cost": 7,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    643
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(sQ=-3,E=3)"
+  },
+  {
+   "near": 60,
+   "cost": 6,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    647
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(E=3)"
+  },
+  {
+   "near": 61,
+   "cost": 7,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    651
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(sQ=-1,E=3)"
+  },
+  {
+   "near": 62,
+   "cost": 7,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    655
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(sQ=0,E=3)"
+  },
+  {
+   "near": 63,
+   "cost": 8,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    659
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(sP=0,sQ=-3,E=3)"
+  },
+  {
+   "near": 64,
+   "cost": 7,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    663
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(sP=0,E=3)"
+  },
+  {
+   "near": 65,
+   "cost": 8,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    667
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(sP=0,sQ=-1,E=3)"
+  },
+  {
+   "near": 66,
+   "cost": 8,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    671
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(sP=0,sQ=0,E=3)"
+  },
+  {
+   "near": 67,
+   "cost": 9,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    675
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(tau=1,sP=-2,sQ=-3,E=3)"
+  },
+  {
+   "near": 68,
+   "cost": 8,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    679
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(tau=1,sP=-2,E=3)"
+  },
+  {
+   "near": 69,
+   "cost": 9,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    683
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(tau=1,sP=-2,sQ=-1,E=3)"
+  },
+  {
+   "near": 70,
+   "cost": 9,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 257,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    687
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(tau=1,sP=-2,sQ=0,E=3)"
+  },
+  {
+   "near": 71,
+   "cost": 8,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    691
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(tau=1,sQ=-3,E=3)"
+  },
+  {
+   "near": 72,
+   "cost": 7,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    695
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(tau=1,E=3)"
+  },
+  {
+   "near": 73,
+   "cost": 8,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    699
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(tau=1,sQ=-1,E=3)"
+  },
+  {
+   "near": 74,
+   "cost": 8,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 261,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    703
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(tau=1,sQ=0,E=3)"
+  },
+  {
+   "near": 75,
+   "cost": 9,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    707
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(tau=1,sP=0,sQ=-3,E=3)"
+  },
+  {
+   "near": 76,
+   "cost": 8,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    711
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(tau=1,sP=0,E=3)"
+  },
+  {
+   "near": 77,
+   "cost": 9,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    715
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(tau=1,sP=0,sQ=-1,E=3)"
+  },
+  {
+   "near": 78,
+   "cost": 9,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    719
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(tau=1,sP=0,sQ=0,E=3)"
+  },
+  {
+   "near": 79,
+   "cost": 7,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    212,
+    791
+   ],
+   "desc": "F12(sP=-2,E=3) ; F01 ; F12(de=2,E=3)"
+  },
+  {
+   "near": 80,
+   "cost": 6,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    1511,
+    212
+   ],
+   "desc": "F12(sP=-2,E=3) ; F02(E=3) ; F01"
+  },
+  {
+   "near": 81,
+   "cost": 7,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    1511,
+    216
+   ],
+   "desc": "F12(sP=-2,E=3) ; F02(E=3) ; F01(sQ=-1)"
+  },
+  {
+   "near": 82,
+   "cost": 7,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 253,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    631,
+    1511,
+    220
+   ],
+   "desc": "F12(sP=-2,E=3) ; F02(E=3) ; F01(sQ=0)"
+  },
+  {
+   "near": 83,
+   "cost": 7,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 243,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    663,
+    212,
+    655
+   ],
+   "desc": "F12(sP=0,E=3) ; F01 ; F12(sQ=0,E=3)"
+  },
+  {
+   "near": 84,
+   "cost": 8,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 251,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    663,
+    212,
+    703
+   ],
+   "desc": "F12(sP=0,E=3) ; F01 ; F12(tau=1,sQ=0,E=3)"
+  },
+  {
+   "near": 85,
+   "cost": 8,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 243,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    667,
+    212,
+    655
+   ],
+   "desc": "F12(sP=0,sQ=-1,E=3) ; F01 ; F12(sQ=0,E=3)"
+  },
+  {
+   "near": 86,
+   "cost": 9,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 251,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    667,
+    212,
+    703
+   ],
+   "desc": "F12(sP=0,sQ=-1,E=3) ; F01 ; F12(tau=1,sQ=0,E=3)"
+  },
+  {
+   "near": 87,
+   "cost": 9,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 243,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    715,
+    212,
+    655
+   ],
+   "desc": "F12(tau=1,sP=0,sQ=-1,E=3) ; F01 ; F12(sQ=0,E=3)"
+  },
+  {
+   "near": 88,
+   "cost": 8,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 243,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    727,
+    212,
+    647
+   ],
+   "desc": "F12(de=2,tau=-1,sP=-2,E=3) ; F01 ; F12(E=3)"
+  },
+  {
+   "near": 89,
+   "cost": 8,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 243,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    743,
+    212,
+    599
+   ],
+   "desc": "F12(de=2,tau=-1,E=3) ; F01 ; F12(tau=-1,E=3)"
+  },
+  {
+   "near": 90,
+   "cost": 9,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 243,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    727,
+    212,
+    631
+   ],
+   "desc": "F12(de=2,tau=-1,sP=-2,E=3) ; F01 ; F12(sP=-2,E=3)"
+  },
+  {
+   "near": 91,
+   "cost": 9,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 243,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    727,
+    212,
+    643
+   ],
+   "desc": "F12(de=2,tau=-1,sP=-2,E=3) ; F01 ; F12(sQ=-3,E=3)"
+  },
+  {
+   "near": 92,
+   "cost": 9,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 243,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    727,
+    212,
+    651
+   ],
+   "desc": "F12(de=2,tau=-1,sP=-2,E=3) ; F01 ; F12(sQ=-1,E=3)"
+  },
+  {
+   "near": 93,
+   "cost": 9,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 243,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    727,
+    212,
+    655
+   ],
+   "desc": "F12(de=2,tau=-1,sP=-2,E=3) ; F01 ; F12(sQ=0,E=3)"
+  },
+  {
+   "near": 94,
+   "cost": 9,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 243,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    727,
+    212,
+    663
+   ],
+   "desc": "F12(de=2,tau=-1,sP=-2,E=3) ; F01 ; F12(sP=0,E=3)"
+  },
+  {
+   "near": 95,
+   "cost": 9,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 243,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    727,
+    212,
+    695
+   ],
+   "desc": "F12(de=2,tau=-1,sP=-2,E=3) ; F01 ; F12(tau=1,E=3)"
+  },
+  {
+   "near": 96,
+   "cost": 9,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 243,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    727,
+    212,
+    791
+   ],
+   "desc": "F12(de=2,tau=-1,sP=-2,E=3) ; F01 ; F12(de=2,E=3)"
+  },
+  {
+   "near": 97,
+   "cost": 9,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 243,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    743,
+    212,
+    583
+   ],
+   "desc": "F12(de=2,tau=-1,E=3) ; F01 ; F12(tau=-1,sP=-2,E=3)"
+  },
+  {
+   "near": 98,
+   "cost": 9,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 243,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    743,
+    212,
+    595
+   ],
+   "desc": "F12(de=2,tau=-1,E=3) ; F01 ; F12(tau=-1,sQ=-3,E=3)"
+  },
+  {
+   "near": 99,
+   "cost": 9,
+   "fail4": 9,
+   "score5": 0.627907,
+   "valid5": 243,
+   "distinct5": 243,
+   "total5": 387,
+   "prog": [
+    743,
+    212,
+    603
+   ],
+   "desc": "F12(de=2,tau=-1,E=3) ; F01 ; F12(tau=-1,sQ=-1,E=3)"
+  }
+ ],
+ "wall_seconds": 84.5,
+ "cpu_seconds": 83.8,
+ "engine": "src/p06/synth/r2/r2eng.c",
+ "command": "search.py F_d3c9"
+}

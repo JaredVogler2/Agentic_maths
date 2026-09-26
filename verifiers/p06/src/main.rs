@@ -20,7 +20,8 @@ usage:
   p06_verify check CERT.jsonl|- [--convention bettinelli|zeilberger] [--partial]
                    [--reference bettinelli] [--compare OTHER.jsonl [--compare-convention C]]
                    [--max-errors M] [--no-digest]
-      check a bijection certificate (default convention: bettinelli)
+      check a bijection certificate (default convention: bettinelli); src/p06/gogmagog.py files
+      (header line \"format\": \"p06-gogmagog-bijection-v1\") are read directly with --convention zeilberger
   p06_verify selftest [--full]
   p06_verify gen bettinelli N | sorted N K | identity N  [--convention C]
       print a test certificate (bettinelli: Phi_N; sorted: arbitrary FIXTURE; identity: k = 1)

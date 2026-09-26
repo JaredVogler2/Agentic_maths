@@ -46,6 +46,20 @@ expect 0 "fixture bettinelli_n3 (zeilberger convention) = Phi_3" -- "$B" check "
 expect 0 "the two n=3 fixtures are the same map" -- "$B" check "$F/bettinelli_n3.zeilberger.jsonl" --convention zeilberger --compare "$F/bettinelli_n3.bettinelli.jsonl" --compare-convention bettinelli
 expect 0 "count table n<=18 reproduces expected_counts_n18.txt (matrix part)" -- bash -c "diff <('$B' count --nmax 18 --enum-nmax 0 --ct-kmax 0 | grep '^n=') <(grep '^n=' '$HERE/expected_counts_n18.txt')"
 
+# the pipeline's own format (src/p06/gogmagog.py, "p06-gogmagog-bijection-v1": header line, then {"gog","magog"} lines)
+"$B" gen sorted 5 3 > "$T/s53.jsonl"
+"$B" gen sorted 5 3 --convention zeilberger | python3 -c '
+import sys, json
+L = [json.loads(l) for l in sys.stdin if l.strip()]
+print(json.dumps({"format": "p06-gogmagog-bijection-v1", "n": 5, "k": 3, "count": len(L),
+                  "direction": "gog->magog", "map": "sorted-order FIXTURE"}, sort_keys=True))
+for d in L:
+    print(json.dumps({"gog": d["gog"], "magog": d["magog"]}, separators=(",", ":")))' > "$T/py53.jsonl"
+expect 0 "p06-gogmagog-bijection-v1 file (5,3) read directly with --convention zeilberger" -- "$B" check "$T/py53.jsonl" --convention zeilberger
+expect 0 "p06-gogmagog-bijection-v1 file = keyed sorted fixture (--compare)" -- "$B" check "$T/py53.jsonl" --convention zeilberger --compare "$T/s53.jsonl" --compare-convention bettinelli
+expect 2 "p06-gogmagog-bijection-v1 file without --convention zeilberger" -- "$B" check "$T/py53.jsonl"
+expect 1 "p06-gogmagog-bijection-v1 file with its last pair removed (stale count)" -- bash -c "sed '\$d' '$T/py53.jsonl' | '$B' check - --convention zeilberger"
+
 # mutations (python3 is used only to edit the fixture files)
 mut() { python3 - "$@" <<'PY'
 import sys, json, random

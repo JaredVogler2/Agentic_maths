@@ -4,7 +4,7 @@
 use crate::bettinelli;
 use crate::cert::{self, Opts, Verdict};
 use crate::count;
-use crate::defs::{cert_line, convert, encode, validate, Arr, Conv, Side};
+use crate::defs::{cert_line, convert, encode, fmt_arr, validate, Arr, Conv, Side};
 use crate::enumerate;
 use crate::gen;
 use crate::json::{self, Json};
@@ -902,6 +902,72 @@ pub fn cli(args: &[String]) -> i32 {
         o.max_errors = 10;
         let r = run(&c.lines(), &o);
         t.check("cert: --max-errors 10 reports all 5 bad lines", r.failures.len() == 5, &format!("{}", r.failures.len()));
+
+        // p06-gogmagog-bijection-v1 files (the src/p06/gogmagog.py format) are read directly
+        let py_file = |hdr: &str, pairs: &[(Arr, Arr)]| -> String {
+            let mut s = format!("{}\n", hdr);
+            for (g, m) in pairs {
+                s.push_str(&format!("{{\"gog\":{},\"magog\":{}}}\n", fmt_arr(g), fmt_arr(m)));
+            }
+            s
+        };
+        let py_hdr = |n: usize, k: usize, count: usize| {
+            format!(
+                "{{\"count\": {}, \"direction\": \"gog->magog\", \"format\": \"{}\", \"k\": {}, \"map\": \"t\", \"n\": {}}}",
+                count,
+                cert::PY_FORMAT,
+                k,
+                n
+            )
+        };
+        let oz = opts(Conv::Zeilberger);
+        let v_of = |s: &str, o: &Opts| cert::check_bytes(s.as_bytes(), o).verdict;
+        for &(n, k) in &[(1, 1), (3, 2), (4, 4), (5, 3), (6, 3)] {
+            let p = gen::sorted_pairs(n, k);
+            let text = py_file(&py_hdr(n, k, p.len()), &p);
+            let r = cert::check_bytes(text.as_bytes(), &oz);
+            let keyed = run(&Cert::from_canonical(Conv::Bettinelli, n, k, p.clone()).lines(), &opts(Conv::Bettinelli));
+            t.check(
+                &format!("p06v1: ({},{}) accepted with --convention zeilberger; same map digest as keyed; file sha256", n, k),
+                accept(&r) && accept(&keyed) && r.map_digest == keyed.map_digest && r.sha256 == sha256::hex(text.as_bytes()),
+                &format!("{:?}", r.failures),
+            );
+        }
+        let (n, k) = (5, 3);
+        let p = gen::sorted_pairs(n, k);
+        let c = p.len();
+        let good = py_file(&py_hdr(n, k, c), &p);
+        t.check("p06v1: default (bettinelli) convention -> MALFORMED", v_of(&good, &opts(Conv::Bettinelli)) == Verdict::Malformed, "");
+        t.check("p06v1: header count too large -> REJECT", v_of(&py_file(&py_hdr(n, k, c + 1), &p), &oz) == Verdict::Reject, "");
+        t.check("p06v1: pair dropped, count adjusted -> REJECT", v_of(&py_file(&py_hdr(n, k, c - 1), &p[1..]), &oz) == Verdict::Reject, "");
+        let mut dup = p.clone();
+        dup.push(p[7].clone());
+        t.check("p06v1: duplicated pair -> REJECT", v_of(&py_file(&py_hdr(n, k, c + 1), &dup), &oz) == Verdict::Reject, "");
+        let mut sw = p.clone();
+        let (m3, m4) = (sw[3].1.clone(), sw[4].1.clone());
+        sw[3].1 = m4;
+        sw[4].1 = m3;
+        t.check("p06v1: two images swapped -> ACCEPT (still a bijection)", v_of(&py_file(&py_hdr(n, k, c), &sw), &oz) == Verdict::Accept, "");
+        t.check("p06v1: header claims (5,2) -> REJECT", v_of(&py_file(&py_hdr(5, 2, c), &p), &oz) == Verdict::Reject, "");
+        t.check("p06v1: header only -> REJECT", v_of(&py_file(&py_hdr(n, k, 0), &[]), &oz) == Verdict::Reject, "");
+        let extra = good.replacen("\n{\"gog\"", "\n{\"note\":1,\"gog\"", 1);
+        t.check("p06v1: pair line with an extra key -> MALFORMED", v_of(&extra, &oz) == Verdict::Malformed, "");
+        let keyed_line = good.replacen("\n{\"gog\"", "\n{\"n\":5,\"k\":3,\"gog\"", 1);
+        t.check("p06v1: pair line with n,k keys -> MALFORMED", v_of(&keyed_line, &oz) == Verdict::Malformed, "");
+        let dupkey = good.replacen("\n{\"gog\":", "\n{\"gog\":[[9]],\"gog\":", 1);
+        t.check("p06v1: duplicate JSON key in a pair line -> MALFORMED", v_of(&dupkey, &oz) == Verdict::Malformed, "");
+        for (what, h) in [
+            ("unknown format", good.replacen(cert::PY_FORMAT, "p06-gogmagog-bijection-v0", 1)),
+            ("wrong direction", good.replacen("gog->magog", "magog->gog", 1)),
+            ("non-integer count", good.replacen(&format!("\"count\": {}", c), &format!("\"count\": \"{}\"", c), 1)),
+            ("k > n", py_file(&py_hdr(2, 3, c), &p)),
+        ] {
+            t.check(&format!("p06v1: header with {} -> MALFORMED", what), v_of(&h, &oz) == Verdict::Malformed, "");
+        }
+        let second = format!("{}{}", good, py_hdr(n, k, c));
+        t.check("p06v1: a second header line -> MALFORMED", v_of(&second, &oz) == Verdict::Malformed, "");
+        let keyed_first = format!("{}\n{}", Cert::from_canonical(Conv::Zeilberger, n, k, p.clone()).lines().join("\n"), py_hdr(n, k, c));
+        t.check("p06v1: a header after keyed lines -> MALFORMED", v_of(&keyed_first, &oz) == Verdict::Malformed, "");
     }
 
     println!();
