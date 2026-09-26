@@ -168,7 +168,7 @@ In every such fibre the joint distribution of (#lower contacts, #upper contacts)
 The upper contacts of the last row are s.
 So each family has an (a priori non-explicit) involution fixing t and exchanging s with the number of lower
 contacts of the last row, e.g. on Magog s' = #{c_{k,j} = 1} is exchanged with #{c_{k-1,j} = c_{k,j}}. Random
-tests (`channel` scratch script, 3000 random channels each) support a general single-row lemma:
+tests (`channel.py`, log `log_channel.txt`; 3000 random channels each) support a general single-row lemma:
 
 * for weakly increasing v in any channel [lo, hi] with lo, hi weakly increasing, (#{v = lo}, #{v = hi}) is
   symmetric (0 failures);
@@ -220,6 +220,7 @@ All searches demand exact (s,t)-preservation on every object; "killed" means no 
 | S3 | step 3 joint two-row kappa: delete one entry of each row per step, positions chosen by leftmost/rightmost minimal slack with 8 coupling windows, A or B first (`jointkappa.py`) | 64 rules | image in Mo, injective, (s,t) | killed (no rule even lands in Mo bijectively; KAPPA x KAPPA = beta) |
 | S4 | step 3 slack-deletion codes, one rule per family: row selection 6 x position 4 x slack type 2 x alignment 2 x recorded key 2 (`slackcodes.py`) | 192 rules per family, 36864 pairs | injective codes with coinciding code sets | 72 pairs at n = 3, 0 at n = 4: killed |
 | S5 | Gog-side realisation of the s = 2 identity: delete one position in each row among {1, 2, i0-1, i0, i0+1} and lower a suffix of each row by 1 (`s2gog.py`) | 900 operations | 2-to-1 onto Gog(n-1,2) with t-values {t', t'+1} | none (n = 4, 5, 6) |
+| S5b | the same in the height picture, as pairs "op1 where valid, else op2": p loses its second return (the k = 1 solution) or the inside of its first component; q loses one of 6 indices and is lowered by 1 on one of 43 index ranges (`s2gog_h.py`) | 516 operations, 265740 ordered pairs | both parts bijective onto Gog(n-1,2), one keeping t, one lowering it | none (n = 4, 5, 6) |
 | S6 | peeling map Delta (`delta.py`) | 1 | equal fibre-size multisets | fails for all n (k = 2: n = 3..9; k = 3: n = 4..7) |
 | S7 | offset families Gog^(d), Mo^(d) (`offset.py`) | d = 1, 2, 3 | equinumerous | fails from n = 4, 5, 6 respectively |
 
@@ -279,7 +280,8 @@ What the round established (labels as in the sections):
    the Magog symmetry (s', t', #{c_{k-1,j} = c_{k,j}}) <-> (#{c_{k-1,j} = c_{k,j}}, t', s') (k = 2, 3; n <= 9 for
    k = 2).
 6. Further negative results: Delta-peeling, offset families, inner-return blocks, 766 compositions, 16450
-   coupled bubbling moves, 64 joint-kappa rules, 36864 slack-code rule pairs, 900 Gog s = 2 operations.
+   coupled bubbling moves, 64 joint-kappa rules, 36864 slack-code rule pairs, and 900 + 265740 candidate Gog
+   realisations of the s = 2 identity.
 
 **Recommended next steps** (ranked):
 
@@ -315,13 +317,12 @@ What the round established (labels as in the sections):
 | delta.py, offset.py | failed peeling and offset tests |
 | features.py, jointfeat.py, statlib.py, wjoint.py, wfeatures.py, check5.py | statistic searches and checks (sec. 3) |
 | forced.py, mincost.py, mincost_beta.py | refined classes and min-cost matchings (sec. 6) |
-| compose.py, linksearch.py, rewrite.py, jointkappa.py, slackcodes.py, s2gog.py | searches S1-S5 |
-| chkappa.py | failed naive channel kappa |
+| compose.py, linksearch.py, rewrite.py, jointkappa.py, slackcodes.py, s2gog.py, s2gog_h.py | searches S1-S5b |
+| chkappa.py, channel.py | failed naive channel kappa; random tests of the channel lemma |
 
 `results/P06/synth/r3/`: `fibres_k2.json`, `recfit.json`, `linksearch_n6.txt`, `log_*.txt` (one per script) and
 `run_all.sh`, which regenerates all logs (about 15 CPU-minutes at nice 5; `check5.py 9` adds about 2 minutes).
-Scratch-only checks mentioned in the text (`blocks`, `channel`, `bettalt`, `contact*`) live in the session
-scratchpad; their findings are reproduced by the scripts above, except the random channel tests, which are
-recorded here only.
+Scratch-only checks mentioned in the text (`blocks`, `bettalt`, `contact*`) were run from the session scratchpad; their numbers are quoted in the text, and the
+same quantities can be recomputed with the modules above (`statlib.py`, `wframe.py`, `f1.py` of R2).
 
 Compute used by this resumed run: about 1 CPU-hour (at most 2 heavy processes, nice 5).

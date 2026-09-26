@@ -23,3 +23,5 @@ python3 s2gog.py 4 5 6              > $OUT/log_s2gog.txt 2>&1
 for n in 4 5 6 7; do python3 mincost.py $n | head -4; done > $OUT/log_mincost5.txt 2>&1
 for n in 4 5 6 7; do python3 mincost_beta.py $n; done > $OUT/log_mincost_beta.txt 2>&1
 python3 recfit.py                   > $OUT/log_recfit.txt 2>&1
+python3 s2gog_h.py 4 5 6            > $OUT/log_s2gog_h.txt 2>&1
+python3 channel.py                  > $OUT/log_channel.txt 2>&1
