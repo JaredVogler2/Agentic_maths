@@ -829,6 +829,27 @@ class Corpus:
     def contains(self, type_: str, key: str) -> bool:
         return key in self.stores[type_] or key in self.pending_keys[type_]
 
+    def novelty(self, type_: str, key: str) -> dict:
+        """{"known_as", "public_as", "in_corpus", "new"} for the canonical key of a store type:
+        new = not in known.py, not in the corpus (stored or pending) and not public.  For a
+        quadruple_graph the known.py / public lookups use the quadruple part of the key."""
+        if type_ not in STORE_FILES:
+            raise ValueError("unknown store type %r" % (type_,))
+        known_as = public_as = None
+        if type_ == "sextuple":
+            known_as = self.known.sextuples.get(key)
+            public_as = self.known.public.source_of("sextuple", key)
+        elif type_ == "almost_septuple":
+            known_as = self.known.almost.get(key)
+            public_as = self.known.public.source_of("almost_septuple", key)
+        elif type_ == "quadruple_graph":
+            qk = key.split("|")[0]
+            known_as = (self.known.multi_extensions.get(qk) or (None,))[0]
+            public_as = self.known.public.source_of("quadruple_graph", qk)
+        in_corpus = self.contains(type_, key)
+        return {"known_as": known_as, "public_as": public_as, "in_corpus": in_corpus,
+                "new": known_as is None and public_as is None and not in_corpus}
+
     def _prov(self, provenance: Optional[dict]) -> dict:
         p = {"run_id": self.run_id, "git_commit": self.base["git_commit"],
              "command": self.base["command"]}

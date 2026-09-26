@@ -400,6 +400,32 @@ class TestNoveltyHook(unittest.TestCase):
         self.assertEqual(summ["sextuple"]["novel"], 1)
         self.assertEqual(summ["sextuple"]["novel_but_public"], 0)
 
+    def test_novelty_query(self):
+        """Corpus.novelty: new = not in known.py, not in the corpus, not public."""
+        c = C.Corpus(self.root, register_run=False)
+        known_key = C.key_of(K.GIBBS_1999_SEXTUPLE.elements)
+        pub = next(r for r in RATH if not r["in_known_py"])
+        fam = next(s for s in K.family_sextuples(ks=(3,)) if not P.is_public("sextuple", s))
+        n = c.novelty("sextuple", known_key)
+        self.assertEqual((n["new"], n["known_as"], n["in_corpus"]), (False, "Gibbs 1999 sextuple", False))
+        self.assertIn("Rathbun", n["public_as"])
+        n = c.novelty("sextuple", pub["key"])
+        self.assertEqual((n["new"], n["known_as"]), (False, None))
+        self.assertTrue(c.novelty("sextuple", C.key_of(fam))["new"])
+        c.add_sextuple(fam)                                   # pending counts as in the corpus
+        self.assertEqual(c.novelty("sextuple", C.key_of(fam)), {"known_as": None, "public_as": None,
+                                                                "in_corpus": True, "new": False})
+        c.flush()
+        self.assertTrue(C.Corpus(self.root, register_run=False).novelty("sextuple", C.key_of(fam))["in_corpus"])
+        a = next(r for r in ALMOST if not r["in_known_py"])
+        self.assertFalse(c.novelty("almost_septuple", a["key"])["new"])
+        q = QUADS[0]
+        n = c.novelty("quadruple_graph", q["key"])
+        self.assertFalse(n["new"])
+        self.assertIsNotNone(n["public_as"])
+        with self.assertRaises(ValueError):
+            c.novelty("septuple", "x")
+
     def test_summary_counts_old_records_that_are_public(self):
         """A record written before the hook (novel computed against known.py only)."""
         sx = next(r for r in RATH if not r["in_known_py"])
