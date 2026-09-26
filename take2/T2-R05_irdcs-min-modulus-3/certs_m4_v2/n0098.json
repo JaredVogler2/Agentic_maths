@@ -1,0 +1,12 @@
+{
+ "n": 98,
+ "family": "P",
+ "family_label": "P4",
+ "family_label_meaning": "every modulus >= 4 (stronger than family P, whose predicate is every modulus >= 3); 'family' stays 'P' because verifiers/p05_verify_rs accepts only P, N3, M3 there",
+ "min_modulus": 4,
+ "min_hits": 2,
+ "classes": [[3, 4], [5, 20], [2, 24], [4, 26], [21, 28], [18, 30], [20, 32], [32, 34], [29, 35], [8, 36], [16, 37], [24, 38], [33, 39], [36, 40], [28, 41], [12, 42], [14, 43], [41, 45], [46, 47], [22, 48], [40, 49], [38, 50], [10, 51], [42, 52], [6, 54], [37, 55], [1, 57], [9, 59], [13, 60], [34, 63], [17, 64]],
+ "provenance": {"found_by": "OR-Tools CP-SAT (Python API), feasibility model without objective", "model": "one Boolean per class (a, m) with 4 <= m <= n - 1, 1 <= a <= m, a + m <= n (so >= 2 points); ExactlyOne over the classes containing x, for every x in [1, n]; AtMostOne per modulus", "parameters": {"num_workers": 1, "max_time_in_seconds": 20, "random_seed": "not set (CP-SAT default)"}, "status": "OPTIMAL = CP-SAT's status for a solved model without objective; the minimum modulus (4 here) is incidental, it was not optimised", "script": "take2/T2-R05_irdcs-min-modulus-3/t2r05_min_modulus4_pilot.py, function cpsat_m4; command 'python3 take2/T2-R05_irdcs-min-modulus-3/t2r05_min_modulus4_pilot.py 3000 20' from the repository root", "first_run": "2026-09-26, about 06:50 UTC, take2 audit (AUDIT.md section 4, row R12); the OR-Tools version was not written down in that run; the container had OR-Tools 9.15.6755 installed", "rerun": "2026-09-26 11:40 UTC, OR-Tools 9.15.6755, same model and parameters: status OPTIMAL, wall 0.21 s, class list identical to the stored certificate: True (certs_m4_v2/cpsat_rerun_2026-09-26.log)", "original_file": "take2/T2-R05_irdcs-min-modulus-3/cert_m4/n0098.json", "original_sha256": "6120497648eb846df983d254b1eef8752618ce5a340a9d348d21fcb7c40151b4"},
+ "checks": "same class list as the original file, which was accepted by verifiers/p05_verify.c, verifiers/p05_verify.py and verifiers/p05_verify_rs with --min-modulus 4 (AUDIT.md section 4, row R12), by independent_check/s11_check.py and by referee_2026-09-26/referee_check.py (REFEREE_2026-09-26.md C3, C11)",
+ "note": "certs_m4_v2 = header-fixed copy made 2026-09-26 (REFEREE_2026-09-26.md finding F4); the original in cert_m4/ is unchanged and is the file pinned by the (H4) manifest b714ca56...96eb (MANIFEST_H4.md)"
+}
