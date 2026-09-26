@@ -83,7 +83,7 @@ The scout statement uses the Brinkmann-Goedgebeur definition (cyclically 4-edge-
 3-pole "McGee graph minus a vertex" gives a bridgeless, non-3-edge-colourable cubic graph of girth >= 7 on 7 + 3*23 = 76
 vertices (parity lemma: every 3-pole transmits a rainbow triple, so contracting it gives a colouring of Petersen), but it
 has cycle-separating 3-edge cuts. Any claimed "small girth-7 snark" must therefore be checked for cyclic
-4-edge-connectivity (done in Part 2). (The 76-vertex graph was not built; the argument is two lines and standard.)
+4-edge-connectivity (done in Part 2). (The 76-vertex graph was built and checked in Part 2.1: girth 7, not 3-edge-colourable, cyclic connectivity 3.)
 
 ### 1.6 Part 1 conclusion
 No evidence that s7 has been determined or that any girth-7 snark with fewer than 298 vertices has been published; the
@@ -169,8 +169,8 @@ gluing has a nowhere-zero 4-flow** — the cheap route is closed, which explains
 
 ### 2.5 Random cyclic lifts (`lifts.py 1 95`, output `lifts_summary.json`, 31 s)
 Z_m-voltage lifts (voltages random, spanning tree voltage 0) of Petersen (m = 5..29, n = 50..290), J5 (m = 3..14,
-n = 60..280) and J7 (m = 2..10, n = 56..280), filtered to girth >= 7 (exact BFS test): **1036 girth-7 lifts tested,
-0 not 3-edge-colourable** (Petersen 540, J5 274, J7 242; J7-lifts with m = 2 never reached girth 7 in 106,829 samples).
+n = 60..280) and J7 (m = 2..10, n = 56..280), filtered to girth >= 7 (exact BFS test): **996 girth-7 lifts tested,
+0 not 3-edge-colourable** (Petersen 540, J5 274, J7 182; J7-lifts with m = 2 never reached girth 7 in 106,829 samples).
 EXPERIMENTAL_OBSERVATION: blind structured-random search (lifts) is not a viable route, as expected.
 
 ### 2.6 How small can a girth-7 5-pole be? (`poles_girth7_existence.out`, nauty geng + countg, < 1 min)
@@ -180,8 +180,9 @@ graphs, girth 5 or 6 only). So a connected girth-7 5-pole has n = 3 (a path, use
 n >= 21 (attained by McGee minus a 2-path). (The first rows of that file used wrong edge counts and are marked as such.)
 VERIFIED_FINITE_RESULT, LIKELY_KNOWN (it follows from tabulated extremal numbers for girth 7). Consequence: in any
 slot-based (Kochol/KMNS-type) construction every non-tree 5-slot costs >= 21 vertices, so beating 298 needs a design
-with at most ~10-13 such slots in total. The KMNS base alone (4 base slots + 6 other vertices) already costs 90; even
-a hypothetical superedge with 2 slots would give about 4(16 + 42) + 90 = 322 > 298 in the KMNS frame.
+with at most ~10-13 such slots in total. The KMNS base alone (4 base slots + 6 other vertices) already costs 90; as a rough
+estimate, even a hypothetical superedge with only 2 slots and ~16 other vertices would give 4(16 + 42) + 90 = 322 > 298
+in the KMNS frame (EXPERIMENTAL_OBSERVATION-level estimate, not a proof).
 
 ### 2.7 Scaling and extrapolation
 | step | n | time |
