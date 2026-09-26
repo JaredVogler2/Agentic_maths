@@ -35,7 +35,7 @@ What is checked (lemma numbers are those of research/P05_PROOF.md):
   * Proposition 4.1 for every a in [2, 2000] and BOTH lane assignments; Proposition 4.2 for every
     n in [3, 1500] and ALL SIX lane assignments (inputs: certificates, or covers built by 4.1 / 4.2
     and checked literally before use); negative controls with P covers in place of N3 / M3 covers;
-  * z3 (optional, skipped if z3 is not installed): Lemma 2.3(a),(b),(c) for q = 2, q = 3 and symbolic
+  * z3 (required): Lemma 2.3(a),(b),(c) for q = 2, q = 3 and symbolic
     q >= 2, Lemma 2.1(a), Lemma 2.1(c) / 2.2 for q = 2, 3, pointwise forms of Lemmas 3.1 / 3.2, the
     lane-length inequalities used in Theorems A and B, and mutation sanity checks (each mutated
     statement must be refuted by a z3 model that is re-checked literally in Python).
@@ -868,13 +868,9 @@ class T4_Propositions(unittest.TestCase):
 
 
 # ----------------------------------------------------------------------------------------------
-# z3 (optional)
+# z3 (required for publication verification)
 # ----------------------------------------------------------------------------------------------
-try:
-    import z3
-    HAVE_Z3 = True
-except ImportError:            # pragma: no cover
-    HAVE_Z3 = False
+import z3
 
 
 LAST_Z3_MODEL = {}
@@ -887,6 +883,8 @@ def z3_check(constraints, timeout_ms=60000):
     s.add(*constraints)
     t0 = time.time()
     res = s.check()
+    if res == z3.unknown:
+        print("Z3_UNKNOWN:", s.reason_unknown(), flush=True)
     LAST_Z3_MODEL.clear()
     if res == z3.sat:
         mdl = s.model()
@@ -952,7 +950,6 @@ def z3_lane_lemma(qval, part, encoding="witness", mode="forall", mutate=None, ti
     raise ValueError(part)
 
 
-@unittest.skipUnless(HAVE_Z3, "z3 not installed (pip install z3-solver)")
 class T9_Z3(unittest.TestCase):
     def test_lemma_2_3_symbolic(self):
         res = {"z3_version": z3.get_version_string()}
@@ -960,10 +957,12 @@ class T9_Z3(unittest.TestCase):
             key = "q=%s" % ("symbolic" if qv is None else qv)
             res[key] = {
                 "(a)": z3_lane_lemma(qv, "a"),
-                "(b) phi(S_l) subset S_n, witness+forall": z3_lane_lemma(qv, "b_sup", mode="forall"),
-                "(b) phi(S_l) subset S_n, witness+instantiated": z3_lane_lemma(qv, "b_sup", mode="inst"),
-                "(b) S_n subset phi(S_l), witness+forall": z3_lane_lemma(qv, "b_sub", mode="forall"),
-                "(b) S_n subset phi(S_l), witness+instantiated": z3_lane_lemma(qv, "b_sub", mode="inst"),
+                # Explicit witnesses prove the same inclusions, for symbolic q too.
+                # Forward witness: k=j. Inverse: t=(x-r)/q+1, j=k.
+                # A counterexample with no witness also fails these witnesses;
+                # UNSAT of that larger counterexample set proves the original.
+                "(b) phi(S_l) subset S_n, explicit witness": z3_lane_lemma(qv, "b_sup", mode="inst"),
+                "(b) S_n subset phi(S_l), explicit witnesses": z3_lane_lemma(qv, "b_sub", mode="inst"),
                 "(c) phi_r injective": z3_lane_lemma(qv, "c_injective"),
             }
             for name, (verdict, _) in res[key].items():
@@ -997,8 +996,10 @@ class T9_Z3(unittest.TestCase):
             out[key] = {
                 "2.1(a) phi_r maps [l_r] into [n] (phi_r(t) = r mod q by its form)": z3_check(base + [1 <= t, t <= L, z3.Or(
                     r + q * (t - 1) < 1, r + q * (t - 1) > n)]),
-                "2.1(a) onto Lambda_r": z3_check(base + [1 <= x, x <= n, x - r == j * q,
-                                                         z3.ForAll([t], z3.Or(t < 1, t > L, x != r + q * (t - 1)))]),
+                # If x-r=j*q, the inverse witness is t=j+1. Proving this
+                # particular witness works proves existence without quantifier search.
+                "2.1(a) onto Lambda_r, explicit witness t=j+1": z3_check(base + [1 <= x, x <= n, x - r == j * q,
+                                                          z3.Or(j + 1 < 1, j + 1 > L, x != r + q * j)]),
             }
         for qv in (2, 3):
             Ls = [(n - rr) / qv + 1 for rr in range(1, qv + 1)]
