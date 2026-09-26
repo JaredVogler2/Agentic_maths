@@ -87,3 +87,13 @@ Append-only. One entry per research cycle step (Prompt2 §17, §23).
   * The table of contents was updated.
 * 13:05 UTC: wave B launched (workflow `wf_6d431534-361`): a pool clerk assigning T2-N02+ IDs, adversarial openness
   checks with feasibility pilots on a shortlist of 6, three judges and a director.
+* 13:07 UTC: PR #78 merged; branch fast-forwarded to `main`.
+* ~13:20 UTC: wave B (`wf_6d431534-361`) failed completely. The pool clerk hit the account usage limit (reset 16:20 UTC),
+  so no shortlist was produced and the judges and director had nothing to work on.
+* 16:24 UTC: the user reported the limit reset; resumed. To save agent budget for real work, the orchestrator ranked
+  the 39 scouted candidates itself from the scouts' structured records.
+  * Output: `SCOUTING/CANDIDATE_POOL.md` and `candidate_pool.json`, with permanent IDs T2-N02..T2-N40: 6 SHORTLIST,
+    6 SCOUTING, 24 PARKED, 3 REJECTED.
+  * The table of contents lists every T2-N problem.
+* 16:27 UTC: wave B verification launched (workflow `wf_b9144ea9-f59`): a hostile openness check and a feasibility pilot
+  for each of T2-N02..T2-N07. PR #82 opened.
