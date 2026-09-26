@@ -1,7 +1,7 @@
 # verify_T2-N03 — adversarial openness check + feasibility pilot
 
 T2-N03 (smallest planar hypohamiltonian graph; scout key G-PLANAR-HYPOHAM; record in `SCOUTING/scout_graphs.md`).
-Agent run started 2026-09-26. Status of this file: IN PROGRESS (written incrementally; sections marked TODO are unfinished).
+Agent run started 2026-09-26. Status of this file: COMPLETE (written incrementally; finished 2026-09-26). Total pilot CPU ~12 min, 1 core.
 
 Claim labels follow Prompt2 §12/§13. Pilot code and data: `SCOUTING/pilots/T2-N03/`.
 
@@ -72,7 +72,8 @@ planarity test (their Table 7: n = 20: 13,517 s; n = 21: 109,294 s; n = 22: clus
 dated source found (Tsai, JGT 2025; arXiv v2 2024-04-08). No source dated 2025-09 or later confirming openness was
 found, so this is not OPEN_CONFIRMED; nothing indicating a solution was found either.
 
-TODO (remaining Part 1 items, if budget allows: House of Graphs listings for planar hypohamiltonian graphs < 34)
+Not checked (budget): whether h_3 <= 240 (girth exactly 3) has been improved since 2017 — Tsai's graphs have girth 4
+and do not affect h_3; a House of Graphs-wide search for planar hypohamiltonian graphs below 34 vertices.
 
 ## Part 2 — feasibility pilot
 
@@ -171,8 +172,71 @@ one-step local move tried: the known graphs are isolated under these moves, and 
 structured moves (Tsai's "H-equivalence" replaces a 4-vertex attachment of the 30-vertex core H4 = HoG 51085) or a
 genuinely new generator.
 
-TODO (2.5 optional H4-completion search; verdict)
+### 2.5 Exhaustive search of Tsai's own template below 34 vertices (EXPERIMENTAL_OBSERVATION + trivial lemma)
+
+H4 = HoG 51085 (Tsai's core, `data/hog_51085.json`): n = 30, m = 46, degrees 2^4 3^20 4^6, faces 4^5 5^12 12^1;
+suppressing the four degree-2 vertices gives a 3-connected graph (26 vertices, 42 edges), so the embedding of H4 is
+unique. The four degree-2 vertices 0, 1, 2, 3 lie at every third position of the 12-face
+[0,16,17,1,18,19,2,21,20,3,22,23]. Tsai's non-Hamiltonicity proof (Grinberg mod 3) works verbatim for any filling of
+this 12-face in which every new face has size ≡ 2 (mod 3) ("template fillings").
+
+*Lemma (PROOF_DRAFT, elementary).* If k new vertices and E new edges fill the 12-face connectedly so that every new
+face has size ≡ 2 (mod 3), then k ≡ 1 (mod 3). Proof: the filling has E − k + 1 faces with total size 12 + 2E; reducing
+mod 3 gives 12 + 2E ≡ 2(E − k + 1), i.e. 2k ≡ 2. Hence the template can only give orders 31, 34, 37, 40, ... —
+never 32, 33, 35, 36 (nor 38, 39).
+
+*Computation.* `python3 tsai_template_search.py 4` enumerates all template fillings with k <= 4 by recursive face
+splitting, with exact pruning only (a face of size < 5 can never be repaired, so chord parts and vertex gaps must be
+>= 5 / >= 3), deduplicates with `nauty-labelg`, filters with `hypo_check -f` (CPU 47 s; 1,654,740 recursion nodes;
+output `tsai_template/summary.txt`, `tsai_template/hits.g6`). A first version without the pruning timed out at 300 s
+(recorded, no output).
+
+| k | order | fillings | non-isomorphic | hypohamiltonian |
+|---|---|---|---|---|
+| 0 | 30 | 0 | 0 | 0 |
+| 1 | 31 | 15 | 1 (H4 + a vertex joined to 0,1,2,3) | 0 (non-Hamiltonian, but some G − v is non-Hamiltonian) |
+| 2 | 32 | 0 | 0 | 0 |
+| 3 | 33 | 0 | 0 | 0 |
+| 4 | 34 | 128 | 2 | **2 = exactly Tsai's HoG 51071 and 51073** (validation) |
+
+So Tsai's template cannot beat 34. This is a small, class-restricted observation (NO_PRIOR_ART_FOUND, low value,
+not a publishable result by itself); it tells us a sub-34 example must come from outside this template.
 
 ## Verdict
 
-TODO
+* **Openness: LIKELY_OPEN.** 23 <= h <= 34 per Tsai (JGT 2025; arXiv v2 2024-04-08) and every other source seen;
+  no improvement found in 2024–2026 searches; no source dated after 2025 restates it (so not OPEN_CONFIRMED).
+* **The scout record's key lever is wrong.** Theorem 3.1 of Goedgebeur–Zamfirescu (from Jooyandeh et al.) says the
+  smallest planar hypohamiltonian graph is **not** in M4f (the 4-face-deflatable family); M4f was exhausted for
+  n <= 39 in 2013. So there is no cheap structural route to n = 23, 24.
+* **Lower bound, generic route:** public code (GenHypohamiltonian 1.2.1) reproduced exactly here; extrapolated cost
+  **n = 23: ~680–2,300 CPU-h; n = 24: ~4,000–25,000 CPU-h** (from measured n <= 18 plus the published growth). This is
+  INFEASIBLE within this program's 1-core budget. It is also a low-barrier result for anyone with a cluster (it only
+  needs the public program), so the payoff is Tier C at best, with moderate scoop risk and modest value.
+* **Upper bound (h < 34), constructive:** no systematic computer search exists in the literature (Tsai: "constructed by
+  hand"; Jooyandeh et al.: exhaustive only inside M4f). Two cheap pilots found nothing: 13,756 one-step neighbours of
+  25 known graphs (0 hypohamiltonian), and Tsai's template is provably unable to go below 34. A serious attempt needs a
+  new generator, e.g. girth-4 planar graphs with only 4- and 5-faces, whose duals are planar graphs with degrees in
+  {4,5}. plantri's degree plugins only work for triangulations; that cost was NOT measured.
+* **Feasibility: MARGINAL. Recommended queue: PARKED.** Revisit only if (a) a dedicated multi-core allocation of about
+  1–3 weeks is available (then n = 23 with the public generator, and an independent re-implementation for the
+  second check), or (b) someone designs a structured generator for {4,5}-faced planar graphs (the constructive side,
+  where one example on <= 33 vertices would be a Tier-D result).
+
+## File index (`SCOUTING/pilots/T2-N03/`)
+
+| file | content |
+|---|---|
+| `run_timed.py` | timeout + CPU-time wrapper used for every run |
+| `hypo_check.c`, `hypo_check` | own exact checker (graph6 in; `-f` filter, `-c` certificates); build `gcc -O2 -o hypo_check hypo_check.c` |
+| `verify_certificates.py` | two-method verification (C DFS + CP-SAT AddCircuit; networkx structure) |
+| `certificates/` | `summary.json` + per-graph Hamiltonian cycles of all G − v (`*.hypo_check.txt`) |
+| `data/hog_*.json` | House of Graphs records (adjacency lists, embeddings), fetched 2026-09-26 |
+| `genhypo_runs/` | stderr logs of GenHypohamiltonian 1.2.1 runs (general n <= 16; planar n <= 18; planar g4 n <= 19) plus general outputs n <= 16 (multicode) |
+| `plantri_runs/` | logs of `plantri -pg n \| ./hypo_check -f`, n = 8..12 |
+| `local_search.py`, `local_search/` | one-step local search around 25 known graphs (summary, empty hits file) |
+| `tsai_template_search.py`, `tsai_template/` | exhaustive Tsai-template fillings k <= 4 (summary, hits = the two known 34s) |
+
+External tools were built in the scratchpad (not in the repository): nauty 2.8.8, plantri 5.5, GenHypohamiltonian
+1.2.1; source URLs are given above.
+
