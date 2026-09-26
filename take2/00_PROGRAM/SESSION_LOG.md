@@ -25,3 +25,12 @@ Append-only. One entry per research cycle step (Prompt2 §17, §23).
   * P02 was stopped at the user's request on 2026-09-26.
 * 06:27 UTC: relaunched as wave A (workflow `wf_919d5904-b02`): 6 audits and 6 scouts, with incremental output.
   Wave B (pool, adversarial verification, judges, director) follows once wave A has been reviewed.
+* 07:04 UTC: PR #75 merged; branch fast-forwarded to `main` (`f97d275`).
+* 07:10–07:20 UTC: the wave A audit of T2-R05 proposed **S11**: an IRDCS of length n with every modulus >= 4 exists
+  iff n >= 17. The orchestrator re-checked it with its own verifier and its own exhaustive enumeration
+  (`take2/T2-R05_irdcs-min-modulus-3/independent_check/`): E(n) is valid for every n in [217, 20000]; every n in
+  [17, 217] has an accepted certificate; n <= 16 was reproduced. Label: `PROOF_DRAFT`, conditional on (H).
+* 07:25 UTC: assigned **T2-N01** (odd IRDCS for all large lengths; every modulus divisible by 2^k or k) and launched
+  workflow `wf_fd58a2b8-389`, which runs two agents in parallel with wave A:
+  * a hostile referee of T2-R05 (the Main Theorem chain and S11);
+  * T2-N01 research (openness check, lane-lifting family system, CP-SAT bases).

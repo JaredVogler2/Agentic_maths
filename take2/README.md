@@ -47,4 +47,5 @@ Assigned after scouting; see `SCOUTING/CANDIDATE_POOL.md`. This table is the aut
 
 | take2 ID | problem (one line) | queue | take2 folder |
 |---|---|---|---|
-| _(filled in after scouting)_ | | | |
+| T2-N01 | IRDCS with only odd moduli for every sufficiently large length (Emanuel 2012 asks about lengths > 101), and via 2-adic lane lifting every modulus divisible by 2^k / by k for all large lengths (Myerson–Poon–Simpson 2009 Open Problem (3)). Grew out of T2-R05, but a different open question | ACTIVE (research started 2026-09-26) | `T2-N01_irdcs-odd-and-divisible-moduli/` |
+| T2-N02 … | assigned by the wave B pool clerk in rank order (`SCOUTING/CANDIDATE_POOL.md`) | | |
