@@ -458,4 +458,6 @@ python3 src/p06/explore/schutz_gog_check.py
 | `bettinelli_fibres.json` | `55620bd82a84cf24cb41b2e1f6ca7a5475998729fc5026be4117199a4e83a30e` |
 | `refined_fibre_invariants.json` | `5c569c5d7023ee724c6100a97212f20982347febbb4ff8e0b135a292425a4d0b` |
 
-The JSON files embed their command lines.
+The JSON files embed their command lines. `middle_line_multisets.json` is 80 MB, because it holds the full
+multisets up to n = 14. The checkpoint stores it as `middle_line_multisets.json.gz`, which decompresses to the same
+SHA-256.
