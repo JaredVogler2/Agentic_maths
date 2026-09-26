@@ -1,0 +1,52 @@
+# Cross-repository publication triage — 2026-09-26
+
+This file records the portfolio decision after reviewing Agentic_maths and Agentic_solvers. Labels mean publication potential, not whether the parent open problem is solved.
+
+## YES — proceed toward publication
+### P05 IRDCS minimum modulus >=3
+Reason: candidate all-n theorem for every n>=17; 351 finite certificates; three verifiers; clean regeneration; multiple adversarial proof audits; primary-source audit found no prior statement of the main theorem and the MathOverflow question remained open at the audit date. This is the shortest path to a conventional mathematics paper.
+Remaining gates: external subject-expert review; optional MathSciNet/zbMATH audit; archive/check nonexistence DRAT artifacts for stronger M3 characterization; formalize recursive proof core if cost-effective; final manuscript polish.
+
+## MAYBE — retain, targeted work only
+### P04 H>=3 IRDCS
+Novel finite extension over Emanuel is only n=106..108 with two code bases; structural Theorems A/B/B6/C may be publishable if expert judges them nontrivial. Do not spend large brute-force compute extending n by a few units.
+### P03 Earth-Moon N10>=20
+Subcases t=12,15 have proof drafts and a SAT-refuted t=16 subcase, but major leaves remain. Potentially high value, still incomplete.
+### P06 Gog-Magog
+No k=3 bijection. Multiple natural route families have been killed; possible subsidiary publishable items include the fibre obstruction, Bettinelli extension repair, or a counterexample to the printed BC14 alpha statement, but each needs a dedicated novelty audit.
+### P02 rational Diophantine septuple
+No septuple/new almost-septuple. Broad mining is stopped. The 19/21 order-4 consequence is apparently unstated but likely too small alone; retain only for a focused structural note if combined with more.
+### Agentic_solvers TLE general support-guided preprocessing
+DP-only reduction is killed by Feliu prior art. General TLE detector + degree bound + exact certificate pipeline remains a candidate methods paper, but novelty versus GP/SAGE/lattice-width/sparse elimination still requires expert judgment.
+### Agentic_solvers tree-labeling certified bounds
+Promising computational-verification paper if completed bounds truly exceed current literature and all certificate streams/checker artifacts are archived. Prior-art audit is favorable but not exhaustive (MathSciNet/zbMATH/Chinese-language gap).
+### Agentic_solvers rational-distance coloring
+Good exact-certificate search target but only baseline/scouting so far.
+
+## NO — stop as current publication route
+### P01 Baillie-PSW pseudoprime
+Selected construction route judged computationally infeasible; no discovery.
+### Agentic_solvers graph reconstruction generic exhaustive extension
+Published frontier through n=13 makes naive next-order enumeration infeasible. Only pursue a sharply restricted structural class.
+### Agentic_solvers graceful-tree generic exhaustive extension
+Published exhaustive frontier far beyond our baseline; generic census is reproduction only.
+### Agentic_solvers dual-phosphorylation DP-only dimensional-reduction manuscript
+Feliu et al. already give complete kinetic classification and a one-variable boundary reduction. Retain DP only as an application of a broader theorem.
+### Agentic_solvers generic small-CRN enumeration
+Existing classifications cover obvious small classes; no current novel bounded class selected.
+### Agentic_solvers three-body broad numerical search
+Insufficiently targeted and too validation/compute-heavy for present publication objective.
+### Agentic_solvers Hadwiger-Nelson record attack
+Exact and interesting but current record-breaking route has low expected yield on available compute; no substantive new result yet.
+### Agentic_solvers Barnette generic search
+Active 2026 prior-art/collaboration collision; no non-colliding target selected.
+
+## NOT INVESTIGATED / discovery infrastructure only
+P07 OEIS miner, P08 graph-invariant engine, P09 extremal graph factory, P10 Diophantine miner, P11 frontier scout, P12 new-problem generator have guides but no completed research target. They are infrastructure, not publication candidates yet.
+
+## Allocation decision
+1. P05: publication completion — highest priority.
+2. Tree-labeling certified verification: finish verification/package if active runs/results are recoverable.
+3. TLE general theorem: only literature/theorem work that can resolve novelty; no more DP-only benchmarking.
+4. P03/P04/P06 subsidiary results: revisit after the first two packages reach expert-review state.
+All other lanes are paused unless a new externally verified lead changes this triage.
