@@ -19,7 +19,7 @@ usage:
       count table #Gog(n,k), #Magog(n,k) for 1 <= k <= n <= N (default N = 14, E = 7, K = 4, N2 = 14)
   p06_verify check CERT.jsonl|- [--convention bettinelli|zeilberger] [--partial]
                    [--reference bettinelli] [--compare OTHER.jsonl [--compare-convention C]]
-                   [--max-errors M]
+                   [--max-errors M] [--no-digest]
       check a bijection certificate (default convention: bettinelli)
   p06_verify selftest [--full]
   p06_verify gen bettinelli N | sorted N K | identity N  [--convention C]

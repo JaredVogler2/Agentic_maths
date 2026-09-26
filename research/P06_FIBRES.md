@@ -22,7 +22,8 @@ Written 2026-09-26 by a P06 exploration subagent. Results use the labels of
 
 The strict sense means the following. There are natural restriction maps π_G : Gog(n,3) → B_G and
 π_M : Magog(n,3) → B_M, and a bijection Φ₂ : B_M → B_G of the bases, and we ask for an (n,3) bijection Φ₃ with
-π_G ∘ Φ₃ = Φ₂ ∘ π_M. Such a Φ₃ exists **iff** the fibre-size multisets {|π_G⁻¹(g)|} and {|π_M⁻¹(m)|} agree; see §2.
+π_G ∘ Φ₃ = Φ₂ ∘ π_M. For a given Φ₂, such a Φ₃ exists iff |π_M⁻¹(m)| = |π_G⁻¹(Φ₂(m))| for every m. So *some* pair
+(Φ₂, Φ₃) exists **iff** the fibre-size multisets {|π_G⁻¹(g)|} and {|π_M⁻¹(m)|} agree; see §2.
 We found the following.
 
 1. **Drop the last column / last row, (n,3) → (n,2).** This is the "extend Bettinelli by one diagonal" pair.
@@ -44,12 +45,13 @@ We found the following.
      n ≥ 4, **PROOF_DRAFT**;
    * the **Schützenberger-conjugated** Magog restriction, i.e. the right-GOGAm truncation of Biane–Cheballah,
      applied as S ∘ trunc ∘ S: fails for n = 4..8 (k = 2) and n = 5..8 (k = 3), **VERIFIED_FINITE_RESULT**;
-   * the "middle line" restriction (Gog column 2 vs Magog row 2);
+   * the "middle line" restriction (Gog column 2 vs Magog row 2): fails for n = 4..14, **VERIFIED_FINITE_RESULT**
+     (DP);
    * every column-subset vs row-subset restriction with equal target sizes (n ≤ 8, **VERIFIED_FINITE_RESULT**).
 
    Pre-composing with an involution of the *same* family changes nothing, because fibre multisets are invariant
    under bijections of the source. This covers the reflection ρ and the ASM transpose, which we found preserves
-   Gog(n,k) (§3.5).
+   the completions of Gog(n,k) (§3.5).
 4. **Quantitatively the mismatch grows with n.** Consider the best (n,2) base bijection, which matches as many
    fibre sizes as possible. For the (n,3) → (n,2) last restriction it can match only these fractions of the
    (n,2) objects: 0.81, 0.63, 0.49, 0.41, 0.33, 0.26, 0.21, 0.18, 0.15, 0.13 for n = 5, …, 14.
@@ -78,16 +80,16 @@ as Bettinelli's box moves already do one level down. Two structures survive:
 | #Gog(n,k) = #Magog(n,k) = FROZEN §6 table; every object valid; no duplicates | k ≤ n, n ≤ 6; k ≤ 3, n ≤ 8 |
 | Gog(n,k) = the set of first-k-column truncations of an independently generated monotone-triangle list | n ≤ 6, all k |
 | Magog(n,k) = brute force over all arrays (validator filter) | n ≤ 6, k ≤ 4 |
-| Bettinelli Φ_n, Ψ_n (my implementation from the paper): Φ_n(Magog) ⊆ Gog, injective, Ψ_n∘Φ_n = id, Φ_n∘Ψ_n = id; the three worked examples of FROZEN §5 | 3 ≤ n ≤ 8 (and n = 9 inside `fibres_run.py`) |
+| Bettinelli Φ_n, Ψ_n (my implementation from the paper): Φ_n(Magog) ⊆ Gog, injective, Ψ_n∘Φ_n = id, Φ_n∘Ψ_n = id; the three worked examples of FROZEN §5 | 3 ≤ n ≤ 8 |
 | S = ω_1⋯ω_{n−1} with the toggles s_k of CB12 equals RSK evacuation of the reversed complemented reading word, and S² = id | all Magog and Gog triangles, n ≤ 6 |
 | DP fibre counts equal the enumerated fibres, for the last and first restrictions, k = 2, 3 | n ≤ 7 here; n ≤ 8 in `fibres_run.py` §E |
 
 **Bettinelli.** I used the erratum reading of the third case of Ψ_n, g_{1,n} = g_{2,n−1}, which is the complement
-of case 2. With it the maps are mutually inverse. The printed "m_{1,n} = m_{2,n−1}" does not typecheck. This
+of case 2. With it the maps are mutually inverse. The printed "m_{1,n} = m_{2,n−1}" refers to the output array m instead of the input g. This
 agrees with FROZEN §5.
 
 **Counts.**
-* #(n,2) for n ≤ 14, from the middle-line DP (§2): 7, 35, 219, 1594, 12935, 113945, 1070324, 10586856,
+* #(n,2) for n = 3..14, from the middle-line DP (§2): 7, 35, 219, 1594, 12935, 113945, 1070324, 10586856,
   109259633, 1168384157, 12877168147, 145656436074. These equal OEIS A006947, fetched by me on 2026-09-26.
 * #(n,3) for n ≤ 11 equals the FROZEN §6 table.
 * The DP also gives #(12,3) = 515519378644, #(13,3) = 15240244299855 and #(14,3) = 475251327156330. These are
@@ -120,9 +122,10 @@ Write the lines as follows:
 * **C.** The rows keep their conditions, and the bounds for n−1 are implied. This is the monotone-triangle
   "drop the last entry of each row" operation, restricted to the trapezoid.
 * **D.** This is BC 1401.6516 Lemma 5.5(i) together with their remark that S preserves "X_{ij} = 1 for i−j ≥ k".
+* **D′.** No proof; the exhaustive check below is the only evidence.
 
 All of these were also checked **exhaustively**: every image is valid and every map is surjective, for all n ≤ 8
-(A, B, C, Sub, for k = 2, 3) and n ≤ 8 (D, D′). See `enumeration_checks.json` and
+(A, B, D, D′ for k = 2, 3; C and Sub for k = 3). See `enumeration_checks.json` and
 `schutzenberger_restrictions.json`.
 
 ## 2. Fibre formulas, and why multisets decide the question
@@ -188,7 +191,7 @@ These are exhaustive (DP), from `middle_line_multisets.json`.
 | 14 | 145656436074 | 475251327156330 | no | 49469496 | 0.134 | 0.099 | no | 0.108 | no | 0.073 | no |
 
 **Minimal L1 cost.** The minimum over all base bijections of Σ |f_M(m) − f_G(Φ₂(m))| is attained by sorting both
-multisets. Its values are 56, 978, 20328, 447396 and 11072272 for n = 5..9. Bettinelli's map costs about 4× this
+multisets. Its values are 56, 978, 20328, 447396 and 11072272 for n = 5..9. Bettinelli's map costs about 4–5× this
 (§5).
 
 **The multisets in full at n = 5**, as fibre size: multiplicity.
@@ -236,10 +239,10 @@ for every n. We did not construct one.
 
 We tested every pair (Gog columns S, Magog rows T), with S and T nonempty proper subsets of {1,2,3}, whose image
 sets have equal size.
-* The fibre multisets are equal only in the degenerate cases n = 3 and n = 4 with S = T = {3} or {1,2}.
+* The fibre multisets are equal only in the degenerate cases: n = 3, and n = 4 with S = T = {3} or {1,2}.
 * For 5 ≤ n ≤ 8 they are never equal.
-* The only coincidences of image size between different subsets are at n = 3, and ({1,3},{1,3}) at n = 4 and 5,
-  with 19 and 99 images; these multisets differ.
+* For n ≥ 4, image sizes coincide only when S = T. For S = T = {1,3} they coincide only at n = 4 and 5 (19 and 99
+  images), and there the multisets differ.
 
 ### 3.5 Involutions applied first
 
@@ -247,10 +250,11 @@ Pre-composing π with a bijection of its source leaves the fibre multiset unchan
 family* give nothing new.
 * The reflection ρ exchanges left and right Gog trapezoids and commutes with the restriction.
 * Among the eight ASM symmetries, applied to the max and to the min completion of Gog(n,k), only the transpose
-  preserves the set, for n ≤ 6 and k = 2, 3 (`asm_symmetry_check.py`). So it too gives nothing new.
-* S applied to Gog does **not** preserve the trapezoid structure. The NW part of S(right completion) is not
-  constant; for example there are 8 patterns at (6,3) (scratch check). So there is no "S(Gog)" trapezoid family to
-  restrict.
+  preserves the set, for n ≤ 6 and k = 2, 3 (`asm_symmetry_check.py`). The exception is the degenerate
+  (4,3) = triangle case, where all eight do. So the transpose too gives nothing new.
+* S applied to Gog does **not** preserve the trapezoid structure whenever k ≤ n−2. The NW part of S(right
+  completion) is not constant; for example there are 8 patterns at (6,3) (`schutz_gog_check.py`, n ≤ 6). So there
+  is no "S(Gog)" trapezoid family to restrict.
 * The only genuinely different restriction obtained this way is D/D′ (Magog → GOGAm), in §3.3.
 
 ## 4. Proofs for all n (PROOF_DRAFT; each lemma is also machine-checked as stated)
@@ -412,8 +416,8 @@ The table gives the maximal matchable fraction of base objects:
     Magog first-fibre values ≤ 12 are {2, 4, 5, 8, 10}.
   * This is the same crossing as Bettinelli's bug-free identity.
   * For k = 3 the naive crossed identity is c ↦ x, b+1 ↦ y, a+2 ↦ w.
-    * Checked directly from the definitions: Gog's interlacing conditions become exactly "no bug" conditions,
-      b_{j+1} ≤ a_j + 1 and c_{j+1} ≤ b_j + 1.
+    * Derived by hand from the definitions (not machine-checked): Gog's interlacing conditions become exactly
+      "no bug" conditions, b_{j+1} ≤ a_j + 1 and c_{j+1} ≤ b_j + 1.
     * But the lengths are reversed (n−2 vs n), so two boxes must be transferred from row 1 to the end of column 1.
       This is Bettinelli's "cannot slide the boxes of two consecutive rows" remark, made quantitative.
     * The doubly bug-free Magog(n,3) are 334/387, 3733/4862, 52462/76505 and 883900/1426308 for n = 5..8
@@ -440,6 +444,7 @@ nice -n 5 python3 src/p06/explore/fibre_refined.py 8 --out results/P06/fibres
 nice -n 5 python3 src/p06/explore/bettinelli_lines.py 8 > results/P06/fibres/bettinelli_lines.log
 nice -n 5 python3 src/p06/explore/bettinelli_fibre_corr.py 9
 python3 src/p06/explore/bugfree_counts.py; python3 src/p06/explore/asm_symmetry_check.py
+python3 src/p06/explore/schutz_gog_check.py
 ```
 
 **Output files** (SHA-256 at the time of writing):

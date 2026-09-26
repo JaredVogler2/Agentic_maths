@@ -1,0 +1,77 @@
+# P06 count table, verifiers/p06 (Rust). Conventions: Z96 = Zeilberger 1996, arXiv:math/9407211.
+# G  = #Gog(n,k)   by row-transfer DP over Z96 Act II (i)-(v)
+# M  = #Magog(n,k) by column-transfer DP over Z96 Act I (i)-(iii)
+# E  = naive enumeration of both families from the definitions (n <= 8)
+# CT = Z96 Sublemma 1.1 (MagogTotal) constant term (k <= 5, n <= 12)
+# F  = closed formula / OEIS: k=1 Catalan (A000108); k>=n-1 ASM product (A005130); k=2 A006947
+# columns: n k G M G==M E CT F
+1 1 1 1 yes ok ok Catalan+ASM+A005130
+2 1 2 2 yes ok ok Catalan+ASM+A005130
+2 2 2 2 yes ok ok ASM+A005130+A006947
+3 1 5 5 yes ok ok Catalan
+3 2 7 7 yes ok ok ASM+A005130+A006947
+3 3 7 7 yes ok ok ASM+A005130
+4 1 14 14 yes ok ok Catalan
+4 2 35 35 yes ok ok A006947
+4 3 42 42 yes ok ok ASM+A005130
+4 4 42 42 yes ok ok ASM+A005130
+5 1 42 42 yes ok ok Catalan
+5 2 219 219 yes ok ok A006947
+5 3 387 387 yes ok ok -
+5 4 429 429 yes ok ok ASM+A005130
+5 5 429 429 yes ok ok ASM+A005130
+6 1 132 132 yes ok ok Catalan
+6 2 1594 1594 yes ok ok A006947
+6 3 4862 4862 yes ok ok -
+6 4 7007 7007 yes ok ok -
+6 5 7436 7436 yes ok ok ASM+A005130
+6 6 7436 7436 yes ok - ASM+A005130
+7 1 429 429 yes ok ok Catalan
+7 2 12935 12935 yes ok ok A006947
+7 3 76505 76505 yes ok ok -
+7 4 166296 166296 yes ok ok -
+7 5 210912 210912 yes ok ok -
+7 6 218348 218348 yes ok - ASM+A005130
+7 7 218348 218348 yes ok - ASM+A005130
+8 1 1430 1430 yes ok ok Catalan
+8 2 113945 113945 yes ok ok A006947
+8 3 1426308 1426308 yes ok ok -
+8 4 5264844 5264844 yes ok ok -
+8 5 9103432 9103432 yes ok ok -
+8 6 10631868 10631868 yes ok - -
+8 7 10850216 10850216 yes ok - ASM+A005130
+8 8 10850216 10850216 yes ok - ASM+A005130
+9 1 4862 4862 yes - ok Catalan
+9 2 1070324 1070324 yes - ok A006947
+9 3 30353908 30353908 yes - ok -
+9 4 208788492 208788492 yes - ok -
+9 5 552451448 552451448 yes - ok -
+9 6 814183516 814183516 yes - - -
+9 7 900985244 900985244 yes - - -
+9 8 911835460 911835460 yes - - ASM+A005130
+9 9 911835460 911835460 yes - - ASM+A005130
+10 1 16796 16796 yes - ok Catalan
+10 2 10586856 10586856 yes - ok A006947
+10 3 718410140 718410140 yes - ok -
+10 4 9916854528 9916854528 yes - ok -
+10 5 44137966796 44137966796 yes - ok -
+10 6 91518257980 91518257980 yes - - -
+10 7 120415918100 120415918100 yes - - -
+10 8 128622437240 128622437240 yes - - -
+10 9 129534272700 129534272700 yes - - ASM+A005130
+10 10 129534272700 129534272700 yes - - ASM+A005130
+11 1 58786 58786 yes - ok Catalan
+11 2 109259633 109259633 yes - ok A006947
+11 3 18554385514 18554385514 yes - ok -
+11 4 546062025229 546062025229 yes - ok -
+11 5 4416541176685 4416541176685 yes - ok -
+11 6 14151287172475 14151287172475 yes - - -
+11 7 24453170323315 24453170323315 yes - - -
+11 8 29670867852675 29670867852675 yes - - -
+11 9 30966210579675 30966210579675 yes - - -
+11 10 31095744852375 31095744852375 yes - - ASM+A005130
+11 11 31095744852375 31095744852375 yes - - ASM+A005130
+12 1 208012 208012 yes - ok Catalan
+12 2 1168384157 1168384157 yes - ok A006947
+12 3 515519378644 515519378644 yes - ok -
+12 4 34019816919962 34019816919962 yes - ok -

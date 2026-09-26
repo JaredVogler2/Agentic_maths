@@ -52,6 +52,7 @@ pub struct Opts {
     pub max_errors: usize,
     pub max_n: usize,
     pub missing_scan_limit: u128,
+    pub digest: bool,
 }
 
 impl Default for Opts {
@@ -63,6 +64,7 @@ impl Default for Opts {
             max_errors: 1,
             max_n: count::DP_NMAX,
             missing_scan_limit: 20_000_000,
+            digest: true,
         }
     }
 }
@@ -414,7 +416,7 @@ pub fn check_reader(rd: &mut dyn BufRead, opts: &Opts) -> Report {
             rep.fail(Verdict::Reject, msg);
         }
     }
-    if rep.failures.is_empty() {
+    if rep.failures.is_empty() && opts.digest {
         let mut h = sha256::Sha256::new();
         for_each_canonical_line(&rep, &mut |l| h.update(l.as_bytes()));
         rep.map_digest = Some(h.hex());
@@ -530,6 +532,10 @@ pub fn cli(args: &[String]) -> i32 {
             }
             "--partial" => {
                 opts.partial = true;
+                i += 1;
+            }
+            "--no-digest" => {
+                opts.digest = false;
                 i += 1;
             }
             "--reference" => {
