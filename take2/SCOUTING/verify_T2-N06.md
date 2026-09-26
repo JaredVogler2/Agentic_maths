@@ -14,7 +14,65 @@ word of length <= 82 known.
 
 ## Part 1 — hostile literature check (all sources accessed 2026-09-26)
 
-TODO
+### 1.1 OEIS primary entries (fetched with curl, `fmt=text`, and the revision-history page)
+* **A062714** https://oeis.org/A062714 — entry revision **#135 (May 30 2026)**. DATA `1,3,7,12,19,28,39,52,66`, keyword
+  `nonn,nice,more`. Comments: "For n >= 7, a(n) <= ceiling(n^2 - (7/3)*n + 19/3) as proved by Radomirovic (2012)"; Tan
+  (2022) family comment; Schoenfield's n = 16 word of length 227 < (16-1)^2 + 3. EXTENSIONS: "a(8) (using A136094) from
+  _Pontus von Brömssen_, Aug 18 2025"; "a(9) computed by _Vitaliy Garnashevich_, Oct 10 2025". FORMULA: Hillier's
+  conjecture a(n) = A337300(n) "false for n=8, provided that a(8)=52 is correct".
+* **A062714 history** https://oeis.org/history?seq=A062714 — revisions #126 (Oct 14 2025, a(9) = 66 added) ... #131
+  (Feb 1 2026, Löffler-Raichel 2026 link added) ... #135 (May 30 2026, global link-format edit). **No a(10), no n = 10
+  bound, and no pending draft** in the history as of 2026-09-26.
+* **A136094** https://oeis.org/A136094 (revision #35, Oct 14 2025): the lexicographically smallest optimal word for each
+  n = 1..9 (these are the n = 8 and n = 9 optima used in Part 2). "a(7) added by Garnashevich, Mar 31 2017; a(8) added
+  by Garnashevich, Jun 24 2020; a(9) added by Garnashevich, Oct 10 2025". Comment: "It is unclear how a(n) is defined for
+  n >= 10" (digit-concatenation issue), so OEIS has no slot that would hold an n = 10 word.
+* **A351468** (Newey's words, length n^2 - 2n + 4) comment: "Radomirovic constructs shorter for all n >= 10".
+  Search-engine summary of Engen-Vatter (Amer. Math. Monthly 2021, not readable: tandfonline HTTP 403) says
+  Zălinescu lowered n^2 - 2n + 4 by 1 for n >= 10, i.e. also 83 at n = 10.
+
+### 1.2 Published upper bounds at n = 10 (recomputed here)
+* Radomirović: ceil(n^2 - 7n/3 + 19/3) at n = 10 is exactly 100 - 70/3 + 19/3 = **83** (no rounding slack; at n = 9 the
+  formula gives 66.33 -> 67 while a(9) = 66).
+* Tan (2022) family ceil(n^2 - (5s-3)n/(2s-1) + (2s^2+9s-7)/(2s-1)): s = 2 -> 83, s = 3 -> ceil(83.6) = 84, s = 4 ->
+  ceil(84.43) = 85 at n = 10, and it only applies to infinitely many special n. So no published family beats 83 at n = 10.
+* Tan, arXiv:2201.06306 v2 (4 Jan 2025) abstract: "yields the shortest known supersequences over larger sets" (full text
+  PDF is a Ghostscript file whose text could not be extracted here; no small-n table could be checked — gap).
+* Tan, arXiv:2501.11386 v1 (20 Jan 2025) abstract: proves the minimum for n = 8 is 52; "does not mention n = 9 or 10".
+
+### 1.3 Hostile searches for a solution, an extended range, or heavy attack
+* arXiv full-text search (https://arxiv.org/search/?query=supersequence, newest first, 31 hits; and "supersequence
+  permutations", 6 hits): the newest papers on this exact problem are Tan's two (2022/2025). 2026 hits are applications
+  (Löffler-Raichel arXiv:2601.19453, 27 Jan 2026; arXiv:2502.03633 revised 30 Jan 2026) or unrelated (deletion codes, DNA
+  synthesis, regex matching). No 2023-2026 arXiv paper reports a(10) or an n = 10 word shorter than 83.
+  (The arXiv API returned HTTP 406 from this sandbox; the HTML search was used instead.)
+* "Plaxton-Tan 2025, Improvement on the Lower Bound of Supersequence over Finite Set": only seen in search-engine
+  summaries (asymptotic lower bound); not found on arXiv; not read. Irrelevant for n = 10 constructions.
+* Epoch AI FrontierMath Open Problems (https://epoch.ai/frontiermath/open-problems, 17 problems): the **contiguous**
+  superpermutation problem ("Short Superpermutations over 8, 9, and 10", A180632) is marked **Solved (AI)** on
+  26-27 Jul 2026 (words from a Codex/GPT-5.6-Sol session). The subsequence problem A062714 is **not** on the list. Signal:
+  neighbouring permutation-word records are being actively hit by AI labs in 2026.
+* GitHub (MCP code search "A062714"): only OEIS mirrors / program collections (joeis, loda-programs, sequencelib,
+  OEIS-Spider) and an AI curation catalogue (weiyangzen/awesome_theorems) that lists only Hillier's conjecture (marked
+  resolved). Repository search "supersequence permutations subsequence": 0 hits. No public n = 10 word found.
+* Garnashevich's method (a(7), a(8), a(9), 2017-2025) is not published anywhere I could find (web search).
+  A Rutgers Experimental-Math course file (Zeilberger EM22, https://sites.math.rutgers.edu/~zeilberg/EM22/YuxuanYangSasa.txt)
+  implements Radomirović's construction in Maple and notes a typo in the main theorem (sigma_i index range); it was used
+  in Part 2 to build the Radomirović words.
+* arXiv:2605.19338 (flagged by the scout) is "STAR-PólyaMath: Multi-Agent Reasoning under Persistent Meta-Strategic
+  Supervision" (May 2026), a general framework paper; nothing indicates it treats this problem (not read in full).
+* MathOverflow / general web searches ("shortest sequence containing every permutation as a subsequence", "n = 10",
+  "82", "83"): only the classical sources above.
+
+### 1.4 Part 1 conclusion
+* The scout's statement is accurate: known a(1..9) = 1, 3, 7, 12, 19, 28, 39, 52, 66; best published n = 10 bound 83
+  (Radomirović 2012; also Zălinescu per a secondary summary); no a(10) in OEIS as of revision #135 (2026-05-30) and no
+  pending edit on 2026-09-26.
+* Nothing found says the n = 10 target is solved. But the community is small and active (von Brömssen Aug 2025,
+  Garnashevich Oct 2025 with an unpublished exact method, Tan 2025), and AI labs solved the neighbouring superpermutation
+  problem in July 2026. An unpublished n = 10 word of length <= 82 (or even a(10)) in someone's hands is plausible.
+* Openness label: **LIKELY_OPEN** (dated current source = OEIS entry state on 2026-09-26; absence of evidence only).
+  Competition risk: MEDIUM-HIGH.
 
 ## Part 2 — feasibility pilot
 
