@@ -1,0 +1,117 @@
+{
+ "run_id": "s2_miner_r3",
+ "created_utc": "2026-09-25T19:20:20+00:00",
+ "hub_list": "results/P02/hub/s2/hubs_miner_r3x.jsonl",
+ "hub_list_sha256": "33138184a79eba1345b6830d22c764964707b198d1892ba9a6000e14bf205e8f",
+ "params": {
+  "points": 300000,
+  "height": null,
+  "height_cap": 5000.0,
+  "hub_seconds": 300.0,
+  "threads": 1,
+  "strict": false,
+  "nprimes": 48,
+  "saturation_bound": 1000,
+  "max_effort": 3,
+  "isogeny_search": true,
+  "corpus_append": true,
+  "save_graph": true
+ },
+ "hubs": [
+  {
+   "hub": [
+    "-33215/6624",
+    "-322/65",
+    "-43173/25760"
+   ],
+   "hub_id": "0a27983a96bd4e24",
+   "tier": 2,
+   "rank": 3,
+   "B_ref": 1645.9289704988398
+  },
+  {
+   "hub": [
+    "-322/65",
+    "17152/94185",
+    "46805/235872"
+   ],
+   "hub_id": "079b5391e024fb30",
+   "tier": 2,
+   "rank": 3,
+   "B_ref": 2149.78840253235
+  },
+  {
+   "hub": [
+    "-322/65",
+    "-43173/25760",
+    "17152/94185"
+   ],
+   "hub_id": "6f7c252a9ddfa55c",
+   "tier": 2,
+   "rank": 3,
+   "B_ref": 2216.8954615117173
+  },
+  {
+   "hub": [
+    "-33215/6624",
+    "17152/94185",
+    "46805/235872"
+   ],
+   "hub_id": "a751a9d80e1b5925",
+   "tier": 2,
+   "rank": 3,
+   "B_ref": 2307.2026601186067
+  },
+  {
+   "hub": [
+    "-33215/6624",
+    "-43173/25760",
+    "46805/235872"
+   ],
+   "hub_id": "fa10cb2ddbae445c",
+   "tier": 2,
+   "rank": 3,
+   "B_ref": 2671.3484731556578
+  }
+ ],
+ "status": {},
+ "sessions": [
+  {
+   "started_utc": "2026-09-25T19:20:20+00:00",
+   "pid": 8138,
+   "budget_seconds": 500.0,
+   "hubs_done": 0,
+   "argv": [
+    "/home/user/Agentic_maths/src/p02/hub.py",
+    "run",
+    "--run-id",
+    "s2_miner_r3",
+    "--hubs",
+    "results/P02/hub/s2/hubs_miner_r3x.jsonl",
+    "--points",
+    "300000",
+    "--height-cap",
+    "5000",
+    "--hub-seconds",
+    "300",
+    "--save-graph",
+    "--budget-seconds",
+    "500"
+   ]
+  }
+ ],
+ "code_archive": {
+  "src/p02/hub.py": "code_archive/db98d412934a9865/src/p02/hub.py",
+  "src/p02/hubsieve.c": "code_archive/15cf7a41455a8bdc/src/p02/hubsieve.c",
+  "src/p02/mw.py": "code_archive/e081738a4b32ca9f/src/p02/mw.py",
+  "src/p02/corpus.py": "code_archive/dd81ba573c907483/src/p02/corpus.py",
+  "src/p02/known.py": "code_archive/e90538bbfea27a14/src/p02/known.py",
+  "verifiers/p02_verify.py": "code_archive/4d0c6c5efd1e3fc8/verifiers/p02_verify.py",
+  "verifiers/p02_verify.c": "code_archive/ce279b794fa602e6/verifiers/p02_verify.c"
+ },
+ "running": {
+  "hub_id": "0a27983a96bd4e24",
+  "pid": 8142,
+  "started_utc": "2026-09-25T19:20:20+00:00"
+ }
+}

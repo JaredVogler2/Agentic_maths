@@ -1,0 +1,15 @@
+  ***   Warning: new maximum stack size = 2000003072 (1907.352 Mbytes).
+  ***   Warning: increasing stack size to 16000000.
+hub ['-51200/693', '-10989/280', '-551/3080']: rank 3 [3,3] certified=True torsion [2, 2] translates 1 regulator 10.43 (MW 0.2s)
+  47479 points (visited 47480, radius 7000.0, complete True) in 24.7s
+  sieve: 1127103981 pairs -> 46300 survivors -> 46299 edges (0.42s sieve, 2.87s exact)
+  objects: 1 K3, 0 K4-e, 0 K4, 0 multi; 30.1s total
+hub             ['-51200/693', '-10989/280', '-551/3080']  (id b8f22831c6e029c2)
+rank            3 [3,3] certified=True torsion [2, 2] translates 1 regulator 10.4307 saturation < 1000
+points          47479 kept (47480 visited) region radius 7000.0 complete=True certified=True
+sieve           1127103981 pairs -> 46300 survivors -> 46299 edges (46297 R-edges, 2 other, 0 zero-square)
+checks          R-pairs 46297/46297 confirmed (R in <G, E_tors>); random sample 20000 pairs (1 true)
+objects         {'K3': 1, 'K4_minus_edge': 0, 'K4': 0, 'quintuple_multi': 0}
+  sextuple         ['-51200/693', '-10989/280', '-551/3080', '-11825/2016', '-9163/92160', '-497/990']  [verifiers ok=True] known: Dujella-Kazalicki-Petricevic quadruple with three sextuple extensions + {551/3080, 10989/280}
+coverage        Every x != 0, x not in T, with T u {x} Diophantine (0 accepted as a square), whose point on E_{-51200/693,-10989/280,-551/3080} has canonical height hhat <= 7000.000000, is among the 47479 hub points. Hence every sextuple T u {u,v,w}, almost-septuple (T u {u,v}; x, y) and septuple T u {u1,..,u4} whose non-hub elements all have hhat <= 7000.000000 on E_{-51200/693,-10989/280,-551/3080} is listed (as a K3, a K4 minus an edge, a K4), under assumptions (A1)-(A4).
+timing          {'mw_seconds': 0.21, 'enumeration_seconds': 24.73, 'points_per_second': 1919.968, 'residue_seconds': 0.519, 'sieve_seconds': 0.419, 'confirm_seconds': 2.873, 'checks_seconds': 1.191, 'graph_seconds': 0.064, 'verify_seconds': 0.073, 'total_seconds': 30.079}

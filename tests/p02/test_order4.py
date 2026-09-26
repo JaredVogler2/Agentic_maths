@@ -532,6 +532,45 @@ class TestCycles(unittest.TestCase):
         self.assertIsNone(O.rigorous_from_quotients(Tq, lab, {"C": {"status": "ok", "upper": 1},
                                                               "D": {"status": "ok", "upper": 3}}))
 
+    def test_quotient_torsion_x_complete(self):
+        """Regression for review finding F2: the D-route candidate list must contain x = -1/B, the image of
+        O of the cubic model (x = -1/B + 1/s, s = infinity).  Every listed x is on the defining equation
+        (own square test); the cycle through T_B is degenerate (d1 = d3), so no hit can come from it."""
+        pari = default_pari()
+        for T, (Tq, xs) in self.pts.items():
+            lab = O.order4_labelling(Tq)
+            A, B, Cc = lab
+            BC = B * Cc
+            k = A * BC + A - B - Cc
+
+            def N(x):
+                return BC + k * x - BC * x * x
+            mods = O.diagonal_curve_ainvs(A, B, Cc)
+            lists = {}
+            for name in ("C", "D"):
+                E = O.ellinit_q(pari, mods[name]["ainvs"])
+                tors = pari.elltors(E)
+                lists[name] = O.quotient_torsion_x(pari, E, tors, name, B, mods[name]["cubic"][0])
+            self.assertIn(-1 / B, lists["D"], T)
+            self.assertIn(-1 / A, lists["C"], T)             # the 2-torsion point (-1/A, 0) of C_T
+            for x in lists["C"]:
+                self.assertTrue(sq(BC * (A * x + 1) * N(x)), (T, x))
+            for x in lists["D"]:
+                self.assertTrue(sq(BC * (B * x + 1) * (Cc * x + 1) * N(x)), (T, x))
+            # T_B = (-1/B, 0): its R-cycle has d1 = d3 (degenerate)
+            E = Curve(*Tq)
+            R = R_of(Tq)
+            TB = (-1 / B, Fr(0))
+            self.assertEqual(E.add(TB, R)[0], E.add(TB, E.neg(R))[0])
+            rig = O.rigorous_from_quotients(Tq, lab, {"C": {"status": "ok", "upper": 2},
+                                                      "D": {"status": "ok", "upper": 0,
+                                                            "torsion_x": [C.fmt(x) for x in lists["D"]]}})
+            self.assertEqual(rig["curve"], "D")
+            cand = {Fr(c["x"]): c for c in rig["candidates"]}
+            self.assertIn(-1 / B, cand)
+            self.assertFalse(cand[-1 / B]["in_coset"])       # B x + 1 = 0: a zero square with T
+            self.assertEqual(rig["hits"], [])
+
 
 @unittest.skipUnless(HAVE_PARI, "cypari2/gmpy2 missing")
 class TestHits(unittest.TestCase):

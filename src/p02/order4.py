@@ -977,16 +977,7 @@ def diagonal_quotients(A, B, Cc, pari, timeout: Optional[float] = 60.0) -> dict:
                     raise AssertionError("the point x = A is not on the model of D_T")
                 info["A_point_order"] = int(pari.ellorder(E, PA))
             if int(rk[1]) == 0:
-                xs = []
-                for P in _all_torsion_points(pari, E, tors):
-                    if point_is_O(P):
-                        continue
-                    X = gen_to_fraction(P[0]) / c3                       # x (C) or s (D)
-                    if name == "C":
-                        xs.append(X)
-                    elif X != 0:
-                        xs.append(-1 / B + 1 / X)
-                info["torsion_x"] = [fmt(v) for v in sorted(set(xs))]
+                info["torsion_x"] = [fmt(v) for v in quotient_torsion_x(pari, E, tors, name, B, c3)]
         except TimeoutError as ex:
             info.update({"status": "timeout", "error": str(ex)})
         except AssertionError:
@@ -997,6 +988,31 @@ def diagonal_quotients(A, B, Cc, pari, timeout: Optional[float] = 60.0) -> dict:
         out[name] = info
     out["k"] = fmt(models["k"])
     return out
+
+
+def quotient_torsion_x(pari, E, tors, name: str, B, c3) -> List[Fraction]:
+    """The finite x-values (on the x-line of T) of the torsion points of C_T (``name`` "C") or D_T ("D"),
+    for the Weierstrass models of ``diagonal_curve_ainvs`` (``E`` = ellinit of those a-invariants, ``tors``
+    = its elltors, ``c3`` = the leading coefficient of the model's cubic).
+      C: X = c3 x, so O is the point at infinity of the cubic in x (no finite x).
+      D: X = c3 s with x = -1/B + 1/s, so O (s = infinity) is x = -1/B (the rational point v = 0 of the
+         quartic), and s = 0 (X = 0) is x = infinity (no finite x).
+    The point x = -1/B is on D_T whatever the diagonal does (B x + 1 = 0 there), and a 4-cycle through T_B
+    is degenerate (d1 = x(T_B + R) = x(T_B - R) = d3); it is listed so that the candidate list is exactly
+    the set of finite x of D_T(Q) (review finding F2, 2026-09-25)."""
+    B, c3 = fq(B), fq(c3)
+    xs = []
+    for P in _all_torsion_points(pari, E, tors):
+        if point_is_O(P):
+            if name == "D":
+                xs.append(-1 / B)
+            continue
+        X = gen_to_fraction(P[0]) / c3                       # x (C) or s (D)
+        if name == "C":
+            xs.append(X)
+        elif X != 0:
+            xs.append(-1 / B + 1 / X)
+    return sorted(set(xs))
 
 
 def rigorous_from_quotients(T: Sequence[Fraction], lab: Tuple[Fraction, Fraction, Fraction],
@@ -1030,8 +1046,10 @@ def rigorous_from_quotients(T: Sequence[Fraction], lab: Tuple[Fraction, Fraction
                 entry["diag02"] = is_sq(d[0] * d[2] + 1)
                 entry["diag13"] = is_sq(d[1] * d[3] + 1)
         cands.append(entry)
-    return {"curve": nm, "statement": "every square diagonal d0*d2+1 through T has d0 among the %d "
-            "torsion x-values of %s_T (rank upper bound 0), at every height" % (len(cands), nm),
+    return {"curve": nm, "statement": "every 4-cycle of coset points through T (no zero square with T) with a "
+            "square diagonal d0*d2+1 has d0 among the %d finite x-values of the torsion points of %s_T (rank "
+            "upper bound 0), at every height; a square d1*d3+1 is the same statement for the cycle started "
+            "at d1" % (len(cands), nm),
             "candidates": cands,
             "hits": [c for c in cands if c.get("in_coset") and not c.get("degenerate")
                      and (c.get("diag02") or c.get("diag13"))]}

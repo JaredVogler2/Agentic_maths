@@ -2,3 +2,14 @@
   ***   Warning: increasing stack size to 16000000.
 hub ['-1100/63', '-7820/567', '-38269/6480']: rank 5 [5,5] certified=True torsion [2, 2] translates 1 regulator 822 (MW 0.4s)
   125000 points (visited 135016, radius 1137.0100030840742, complete True) in 22.4s
+  sieve: 7812437500 pairs -> 111558 survivors -> 111556 edges (2.67s sieve, 0.69s exact)
+  objects: 1 K3, 0 K4-e, 0 K4, 0 multi; 27.7s total
+hub             ['-1100/63', '-7820/567', '-38269/6480']  (id 8d638f2d8656c606)
+rank            5 [5,5] certified=True torsion [2, 2] translates 1 regulator 821.981 saturation < 1000
+points          125000 kept (135016 visited) region radius 1137.0100030840742 complete=True certified=True
+sieve           7812437500 pairs -> 111558 survivors -> 111556 edges (111553 R-edges, 3 other, 0 zero-square)
+checks          R-pairs 111553/111553 confirmed (R in <G, E_tors>); random sample 20000 pairs (0 true)
+objects         {'K3': 1, 'K4_minus_edge': 0, 'K4': 0, 'quintuple_multi': 0}
+  sextuple         ['-1100/63', '-7820/567', '-38269/6480', '-95/112', '-243/560', '-1147/5040']  [verifiers ok=True] known: Gibbs 2016 almost-septuple (seed 1) + 38269/6480
+coverage        Every x != 0, x not in T, with T u {x} Diophantine (0 accepted as a square), whose point on E_{-1100/63,-7820/567,-38269/6480} has canonical height hhat <= 1137.010003, is among the 125000 hub points. Hence every sextuple T u {u,v,w}, almost-septuple (T u {u,v}; x, y) and septuple T u {u1,..,u4} whose non-hub elements all have hhat <= 1137.010003 on E_{-1100/63,-7820/567,-38269/6480} is listed (as a K3, a K4 minus an edge, a K4), under assumptions (A1)-(A4).
+timing          {'mw_seconds': 0.379, 'enumeration_seconds': 22.38, 'points_per_second': 6099.648, 'residue_seconds': 0.629, 'sieve_seconds': 2.673, 'confirm_seconds': 0.687, 'checks_seconds': 0.688, 'graph_seconds': 0.207, 'verify_seconds': 0.076, 'total_seconds': 27.721}
