@@ -33,7 +33,11 @@ prompts/00_VERIFICATION_PROTOCOL.md.
 
 CLI (from the repository root):
   python3 src/p06/biane_cheballah.py examples                 # paper examples, printed
-  python3 src/p06/biane_cheballah.py run --nmax 7 --out results/P06/bc   # all exhaustive checks
+  python3 src/p06/biane_cheballah.py run --out results/P06/bc  # every exhaustive check (default ranges)
+  python3 src/p06/biane_cheballah.py run --only cb12,left2 --range cb12=2-8   # a selection
+Environment: P06_BC_CWORK (where the C helper is compiled; default <tmp>/p06_bc_c), P06_BC_BIGDIR
+(where certificates with n >= 9 are written; default <tmp>/p06_bc_certs).  The CB12 certificates
+for n <= 8 go to results/P06/bc/certs/.  Check names, default ranges and JSON names: CHECKS below.
 """
 
 from __future__ import annotations
@@ -58,6 +62,21 @@ from p06 import gogmagog as gm  # noqa: E402
 
 Row = Tuple[int, ...]
 Tri = Tuple[Row, ...]
+
+REPO = os.path.dirname(os.path.dirname(HERE))
+
+
+def _file_sha256(path: str) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+# SHA-256 of the code that is actually running (computed once, at import).  Result files record
+# this value; _env() also reports whether the file on disk changed after the import.
+MODULE_SHA256 = _file_sha256(os.path.abspath(__file__))
 
 
 # ======================================================================================
@@ -856,6 +875,35 @@ def pent3_inverse(q, n: int) -> Tuple[int, ...]:
     return hits[0]
 
 
+def bia18_bottom_map(a: int, b: int, c: int) -> Tuple[int, int, int]:
+    """[Bia18] 4.3, the smallest instance of 'standard procedure, then S': the bottom two rows (a b / c)
+    of a Gog triangle (1 <= a <= c <= b <= n, a < b) -> the triangle (a' b' / c') on the two rightmost
+    NW-SE diagonals of a Magog triangle (a' <= c' <= b' <= n, c' <= n-1), all other entries 1:
+    a < c: (a, b, a+b-c);  a = c: (a, b-1, b-1).  It sends c = beta_Gog to a'+b'-c' = beta_Magog."""
+    if a < c:
+        return (a, b, a + b - c)
+    return (a, b - 1, b - 1)
+
+
+def check_bia18_bottom_map(nmax: int = 12) -> bool:
+    """Bijection, statistic, and the two-step factorisation (SP on the 2-row triangle, then the
+    toggle s_1 = S of size 2) of bia18_bottom_map, for 2 <= n <= nmax."""
+    for n in range(2, nmax + 1):
+        dom = [(a, b, c) for a in range(1, n + 1) for b in range(a + 1, n + 1) for c in range(a, b + 1)]
+        cod = set((a, b, c) for a in range(1, n + 1) for c in range(a, n) for b in range(c, n + 1))
+        img = [bia18_bottom_map(*t) for t in dom]
+        if len(set(img)) != len(dom) or set(img) != cod:
+            return False
+        for (a, b, c), (a2, b2, c2) in zip(dom, img):
+            if a2 + b2 - c2 != c:
+                return False
+            Y = standard_procedure(((c,), (a, b)))[0]          # size-2 triangle: rows (c), (a, b)
+            Z = schutzenberger(Y)
+            if (Z[1][0], Z[1][1], Z[0][0]) != (a2, b2, c2):
+                return False
+    return True
+
+
 # ======================================================================================
 # H. Statistics
 # ======================================================================================
@@ -951,9 +999,7 @@ def gog_to_asm(T) -> List[List[int]]:
 
 
 def is_asm(M) -> bool:
-    n = len(M)
     for line in list(M) + [list(c) for c in zip(*M)]:
-        s = 0
         nz = [v for v in line if v != 0]
         if sum(nz) != 1 or any(v not in (1, -1) for v in nz):
             return False
@@ -1153,7 +1199,6 @@ def iter_gogam_gt(n: int) -> Iterator[Tri]:
 
 def iter_gt_with_top(top: Sequence[int]) -> Iterator[Tri]:
     """All GT triangles with the given top row (independent enumerator, rows built downward)."""
-    n = len(top)
 
     def rec(rows):
         up = rows[-1]
@@ -1258,7 +1303,6 @@ def check_standard_procedure(n: int, log=print, keep_examples: int = 3) -> dict:
     t0 = time.time()
     gogam = set(iter_gogam_gt(n))
     counts = Counter()
-    fail_pattern = Counter()
     images_adm = set()
     images_gt_only = set()
     examples = []
@@ -1297,6 +1341,79 @@ def check_standard_procedure(n: int, log=print, keep_examples: int = 3) -> dict:
                all(standard_procedure_inverse(Y)[1] for Y in images_adm),
            "non_admissible_examples": examples, "seconds": round(time.time() - t0, 2)}
     log("standard procedure n=%d: %s" % (n, {k: v for k, v in out.items() if k != 'non_admissible_examples'}))
+    return out
+
+
+def check_sp_right(n: int, log=print, kmax: Optional[int] = None) -> dict:
+    """The standard procedure on right (n,k) Gog trapezoids (completed by X_ij = j for i-j >= k), for
+    k = 1..min(n, kmax).  The completed region is sent to 1s and the right part only depends on the
+    right part, so SP is a map from right (n,k) Gog trapezoids to arrays of that shape.  Counts: output
+    GT, output in the right GOGAm (n,k) set (S of completed Magog (n,k) trapezoids), injectivity on
+    the GT outputs, holes (right GOGAm trapezoids not hit by a GT output), admissible in BC's scan
+    order.  k = 2: the sets {CB12 uses only rules i, ii, iiia, iva} (where CB12 = SP), {admissible}
+    and {GT output} are compared.  k = 3 reproduces, independently, the defect-set
+    sizes |D_n| of research/P06_SYNTH_R1.md section 4.1 (D_n = Gog(n,3) minus {GT output})."""
+    t0 = time.time()
+    if kmax is None:
+        kmax = 4 if n <= 7 else 3
+    rows = []
+    for k in range(1, min(n, kmax) + 1):
+        cells = right_cells(n, k)
+        target = set()
+        for c in gm.iter_magog_trapezoids(n, k):
+            target.add(restrict(schutzenberger(gt_from_magog(c, n, k)), cells))
+        cnt = Counter()
+        images = set()
+        std_rule_set = adm_set = gt_set = None
+        if k == 2:
+            std_rule_set, adm_set, gt_set = set(), set(), set()
+        for d in gm.iter_gog_trapezoids(n, k):
+            R = rho_rows(gt_from_gog(d), n)
+            Xc = complete_right(R, k, "gog")
+            Y, adm, _, _ = standard_procedure(Xc)
+            gt = is_gt(Y)
+            ones = all(Y[i - 1][j - 1] == 1 for (i, j) in itertools.product(range(1, n + 1), repeat=2)
+                       if j <= i and i - j >= k)
+            key = restrict(Y, cells)
+            cnt["total"] += 1
+            cnt["admissible"] += adm
+            cnt["output_GT"] += gt
+            cnt["ones_region_to_1"] += ones
+            cnt["output_in_right_GOGAm"] += (key in target)
+            cnt["GT_and_not_GOGAm"] += (gt and key not in target)
+            cnt["admissible_not_GT"] += (adm and not gt)
+            if gt:
+                images.add(key)
+            if k == 2:
+                lg: List[str] = []
+                C = complete_right(cb12_gog_to_gogam_right(R, lg), 2, "one")
+                if set(lg) <= {"i", "ii", "iiia", "iva"}:
+                    std_rule_set.add(d)
+                if adm:
+                    adm_set.add(d)
+                    cnt["cb12_equals_SP_on_admissible"] += (C == Y)
+                if gt:
+                    gt_set.add(d)
+                    cnt["GT_output_but_cb12_differs"] += (C != Y)
+        row = {"k": k, "count": cnt["total"], "admissible": cnt["admissible"], "output_GT": cnt["output_GT"],
+               "defects_(not_GT)": cnt["total"] - cnt["output_GT"],
+               "output_in_right_GOGAm": cnt["output_in_right_GOGAm"], "GT_and_not_GOGAm": cnt["GT_and_not_GOGAm"],
+               "admissible_not_GT": cnt["admissible_not_GT"],
+               "ones_region_to_1_always": cnt["ones_region_to_1"] == cnt["total"],
+               "injective_on_GT_outputs": len(images) == cnt["output_GT"],
+               "holes_(GOGAm_not_hit)": len(target) - len(images & target), "right_GOGAm_count": len(target)}
+        if k == 2:
+            row["cb12_standard_rules_only"] = len(std_rule_set)
+            row["standard_rules_only_==_admissible"] = std_rule_set == adm_set
+            row["admissible_subset_of_GT_output"] = adm_set <= gt_set
+            row["GT_output_not_admissible"] = len(gt_set - adm_set)
+            row["cb12_equals_SP_on_all_admissible"] = cnt["cb12_equals_SP_on_admissible"] == len(adm_set)
+            row["GT_output_but_cb12_differs"] = cnt["GT_output_but_cb12_differs"]
+        rows.append(row)
+    out = {"n": n, "rows": rows, "seconds": round(time.time() - t0, 2)}
+    log("SP on right trapezoids n=%d: %s" % (n, [(r["k"], r["count"], r["output_GT"], r["admissible"],
+                                                    r["GT_and_not_GOGAm"], r["injective_on_GT_outputs"],
+                                                    r["holes_(GOGAm_not_hit)"]) for r in rows]))
     return out
 
 
@@ -1576,6 +1693,7 @@ def check_inversions_coinversions(n: int, log=print) -> dict:
     t0 = time.time()
     J = Counter()
     ok_minus = ok_mrr = ok_asm = True
+    ok_mrr_plus = True
     prop_exact = prop_atmost = True
     prop_R_exact = prop_R_atmost = True
     L_gog = R_gog = True
@@ -1588,8 +1706,11 @@ def check_inversions_coinversions(n: int, log=print) -> dict:
             ok_asm = False
         if sum(1 for r in M for v in r if v == -1) != n * (n - 1) // 2 - mu - nu:
             ok_minus = False
-        if asm_mrr_inversions(M) != mu:
+        I = asm_mrr_inversions(M)
+        if I != mu:
             ok_mrr = False
+        if I != mu + sum(1 for r in M for v in r if v == -1):
+            ok_mrr_plus = False
         if n >= 3:
             k = _row_n_minus_1_k(T)
             LX = left_standardization(T)
@@ -1630,10 +1751,14 @@ def check_inversions_coinversions(n: int, log=print) -> dict:
     for perm in itertools.permutations(range(n)):
         mahon[sum(1 for a in range(n) for b in range(a + 1, n) if perm[a] > perm[b])] += 1
     anti_ok = all(J.get((i, N - i), 0) == mahon[i] for i in range(N + 1))
+    symmetric = all(J.get((b, a), 0) == v for (a, b), v in J.items())
+    table1 = {3: PAPER_EXAMPLES["table1_n3"], 4: PAPER_EXAMPLES["table1_n4"]}.get(n)
     out = {"n": n, "joint_mu_nu": {"%d,%d" % k: v for k, v in sorted(J.items())},
            "thm11_3_set_equal": occurring == predicted, "unique_extremal": uniq,
-           "prop11_2_determinant": det_ok, "antidiagonal_mahonian": anti_ok,
+           "prop11_2_determinant": det_ok, "antidiagonal_mahonian": anti_ok, "distribution_symmetric": symmetric,
+           "table1_equal": (None if table1 is None else Counter(table1) == J),
            "gog_to_asm_valid": ok_asm, "minus_ones_formula": ok_minus, "mu_equals_MRR_inv": ok_mrr,
+           "MRR_inv_equals_mu_plus_minus_ones": ok_mrr_plus,
            "L_is_gog": L_gog, "R_is_gog": R_gog,
            "prop11_5_arxiv_exact_L": prop_exact, "prop11_5_bia18_atmost_L": prop_atmost,
            "prop11_5_arxiv_R": prop_R_exact, "prop11_5_bia18_atmost_R": prop_R_atmost,
@@ -1680,7 +1805,7 @@ def check_cb12_restrictions(n: int, log=print) -> dict:
         gogam_r.add(restrict(Y, cells2))
     out["cb12_image_is_right_gogam_set"] = set(gog_r.values()) == gogam_r
     # (n,1): second diagonal minimal, X_{i+1,i} = i
-    ok_sp = ok_rules = ok_onto = True
+    ok_sp = ok_rules = True
     imgs = set()
     for a in gm.iter_gog_trapezoids(n, 1):
         # embed: left column d_{r,1}, second column d_{r,2} = r+1 (maximal); rows of length 2 except last
@@ -1818,7 +1943,6 @@ def check_completions(n: int, log=print) -> dict:
     out = {"n": n}
     for k in range(1, n + 1):
         # Prop 2.5(2): left Gog completion = fibre minimum and is Gog
-        cellsL = left_cells(n, k)
         fib = defaultdict(list)
         for T in gog:
             fib[left_rows(T, k)].append(T)
@@ -2006,7 +2130,21 @@ def check_statistics_fast(n: int, log=print, with_alpha_bc14: bool = True) -> di
     bg = Counter()
     for key, v in G.items():
         bg[(key[1], key[2])] += v
+    bm = Counter()
+    for key, v in M.items():
+        bm[(key[1], key[2])] += v
     res["tri_joint_X11_rightn_gog"] = {"%d,%d" % k: v for k, v in sorted(bg.items())}
+    res["tri_joint_topdiff_path_magog"] = {"%d,%d" % k: v for k, v in sorted(bm.items())}
+    if n == 8:
+        # [BC16] 3.3.3 prints the joint (alpha, beta) table for n = 8 (rows and columns labelled 8..1)
+        ref = PAPER_EXAMPLES["bc16_n8_table_rows_8_to_1"]
+        tg = [[bg.get((a, b), 0) for b in range(8, 0, -1)] for a in range(8, 0, -1)]
+        tm = [[bm.get((a, b), 0) for b in range(8, 0, -1)] for a in range(8, 0, -1)]
+        res["bc16_n8_table_equals_gog"] = tg == ref
+        res["bc16_n8_table_equals_magog"] = tm == ref
+    if with_alpha_bc14:
+        res["alpha_bc14_gog"] = {str(k): v for k, v in sorted(marg1(G, 0).items())}
+        res["alpha_bc14_magog"] = {str(k): v for k, v in sorted(marg1(M, 0).items())}
     trap = []
     for k in range(1, n + 1):
         GG = Counter()
@@ -2214,68 +2352,165 @@ def write_cb12_certificate(path: str, n: int) -> dict:
                                 {"module_sha256": _env()["module_sha256"]})
 
 
+RUST_VERIFIER = os.path.join(REPO, "verifiers", "p06", "target", "release", "p06_verify")
+R1_CERT_DIR = os.path.join(REPO, "results", "P06", "synth", "r1", "certs")
+CERT_DIR = os.path.join(REPO, "results", "P06", "bc", "certs")
+# certificates for n >= BIG_CERT_N are large (n = 9: about 120 MB) and go to BIG_CERT_DIR
+BIG_CERT_N = 9
+BIG_CERT_DIR = os.environ.get("P06_BC_BIGDIR") or os.path.join(__import__("tempfile").gettempdir(), "p06_bc_certs")
+
+
+def rust_check(path: str, compare: Optional[str] = None) -> dict:
+    """The independent Rust certificate checker (verifiers/p06, used read-only), convention
+    zeilberger (it reads the p06-gogmagog-bijection-v1 header format directly).  With compare, it
+    also requires that the other certificate is accepted and defines the same map."""
+    import subprocess
+    if not os.path.exists(RUST_VERIFIER):
+        return {"available": False, "binary": os.path.relpath(RUST_VERIFIER, REPO)}
+    args = [RUST_VERIFIER, "check", path, "--convention", "zeilberger"]
+    if compare:
+        args += ["--compare", compare, "--compare-convention", "zeilberger"]
+    t0 = time.time()
+    p = subprocess.run(args, capture_output=True, text=True)
+    lines = p.stdout.strip().splitlines()
+    dig = [ln.split(":", 1)[1].strip() for ln in lines if ln.startswith("map digest")]
+    res = [ln for ln in lines if ln.startswith("RESULT")]
+    return {"available": True, "binary": os.path.relpath(RUST_VERIFIER, REPO),
+            "binary_sha256": _file_sha256(RUST_VERIFIER), "exit": p.returncode,
+            "result": res[-1] if res else None, "map_digest": dig[0] if dig else None,
+            "stdout_tail": lines[-6:], "stderr_tail": p.stderr.strip().splitlines()[-3:],
+            "seconds": round(time.time() - t0, 2)}
+
+
+def read_cert_map(path: str):
+    """(header, {gog: magog}) of a p06-gogmagog-bijection-v1 certificate (canonical tuples)."""
+    mp = {}
+    with open(path, "r", encoding="utf-8") as fh:
+        header = json.loads(fh.readline())
+        for ln in fh:
+            if ln.strip():
+                rec = json.loads(ln)
+                g = gm.canonical(rec["gog"])
+                if g in mp:
+                    raise ValueError("%s: repeated Gog trapezoid" % path)
+                mp[g] = gm.canonical(rec["magog"])
+    return header, mp
+
+
+def check_cb12_certificates(n: int, log=print) -> dict:
+    """Write the [CB12] (n,2) certificate and check it with BOTH checkers: the Python checker of
+    src/p06/gogmagog.py (definition-level validity, no repeats, DP counts, --enumerate, forward and
+    inverse hooks in two orders) and the independent Rust checker (verifiers/p06).  If synthesis
+    agent R1's independent CB12 certificate exists (results/P06/synth/r1/certs, read-only), compare
+    the two maps object by object (Python) and with the Rust checker's --compare."""
+    d = CERT_DIR if n < BIG_CERT_N else BIG_CERT_DIR
+    os.makedirs(d, exist_ok=True)
+    path = os.path.join(d, "cb12_n%d_k2.jsonl" % n)
+    t0 = time.time()
+    w = write_cb12_certificate(path, n)
+    t1 = time.time()
+    rep = gm.check_certificate(path, forward=cert_forward_cb12, inverse=cert_inverse_cb12, enumerate_sets=True)
+    t2 = time.time()
+    rust = rust_check(path)
+    out = {"n": n, "k": 2, "path": os.path.relpath(path, REPO) if path.startswith(REPO) else path,
+           "count": w["count"], "sha256": w["sha256"], "write_seconds": round(t1 - t0, 2),
+           "python_checker": {"ok": rep["ok"], "errors": rep["errors"][:5], "enumerated": rep.get("enumerated"),
+                              "forward_checked": rep.get("forward_checked"),
+                              "inverse_checked": rep.get("inverse_checked"),
+                              "count_gog_dp": rep.get("count_gog_dp"), "seconds": round(t2 - t1, 2)},
+           "rust_checker": rust}
+    r1 = os.path.join(R1_CERT_DIR, "cb12_n%d_k2.jsonl" % n)
+    if os.path.exists(r1):
+        _, ours = read_cert_map(path)
+        h1, theirs = read_cert_map(r1)
+        dis = [g for g in ours if theirs.get(g) != ours[g]]
+        out["r1_comparison"] = {
+            "r1_path": os.path.relpath(r1, REPO), "r1_sha256": _file_sha256(r1), "r1_header_map": h1.get("map"),
+            "r1_pairs": len(theirs), "same_gog_set": set(ours) == set(theirs),
+            "same_magog_set": set(ours.values()) == set(theirs.values()),
+            "objects_compared": len(ours), "disagreements": len(dis),
+            "first_disagreements": [[list(map(list, g)), list(map(list, ours[g])), list(map(list, theirs.get(g, ())))]
+                                    for g in dis[:3]],
+            "rust_compare": rust_check(path, compare=r1)}
+        out["r1_comparison"]["rust_compare_digest_equal"] = (
+            out["r1_comparison"]["rust_compare"].get("map_digest") == rust.get("map_digest"))
+    else:
+        out["r1_comparison"] = None
+    out["seconds"] = round(time.time() - t0, 2)
+    log("CB12 certificate n=%d: %d pairs, python ok=%s, rust=%s, R1 %s" % (
+        n, w["count"], rep["ok"], rust.get("result"),
+        "absent" if out["r1_comparison"] is None else
+        "disagreements=%d, rust compare=%s" % (out["r1_comparison"]["disagreements"],
+                                                out["r1_comparison"]["rust_compare"].get("result"))))
+    return out
+
+
 # ---- C helper: pentagon counts for larger n (source kept here; compiled on demand) ----------
 
 C_PENTAGON_SOURCE = r"""
-/* Count Gog and GOGAm (k,l,m,n) pentagons ([BC16] Def. 4.1) by bottom entry x.
-   Pentagons = distinct restrictions of all Gog (resp. GOGAm = S(Magog)) triangles of size N.
+/* bc_pent (v2): count Gog and GOGAm (k,l,m,n) pentagons ([BC16] Def. 4.1) by bottom entry x.
+   Pentagons are the distinct restrictions of all Gog (resp. GOGAm = S(Magog)) triangles of size N.
    BC GT indexing X_{i,j}, N >= i >= j >= 1, stored bottom row first: off(i,j) = i(i-1)/2 + j-1.
-   Usage:  bc_pent N mode [k l m]
-     mode "store":  N <= 8, all [BC16] parameter sets (or the one given), triangles kept in memory,
-                    keys sorted;
-     mode "stream": one parameter set, triangles streamed into a hash set (N <= 10).
-   Output: one line per parameter set: k l m gog_x1..gog_xN | gogam_x1..gogam_xN            */
+   A pentagon key packs 4 bits per cell (entries <= N <= 15) into 3 x 64 bits (up to 48 cells), with
+   the cell (1,1) in the top nibble of word 0, so x = w[0] >> 60.
+   Usage:  bc_pent N store [k l m]           N <= 8: all triangles kept in memory; every [BC16]
+                                             parameter set (or the one given); keys sorted.
+           bc_pent N stream k l m [log2cap]  one parameter set; triangles streamed into a hash set.
+   Output: one line per parameter set: "k l m g_1 .. g_N | q_1 .. q_N" (g: Gog, q: GOGAm, by x). */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
-typedef unsigned __int128 u128;
+typedef struct { uint64_t w[3]; } key3;
 static int N, NC;
-static int OFF[16][16];
-static unsigned char cur[136];
-static int pk = 0, pl = 0, pm = 0;       /* current parameter set (stream mode) */
-static int pc_i[136], pc_j[136], npc;    /* pentagon cells, (1,1) first */
+static int OFF[17][17];
+static unsigned char cur[160], tmp[160];
+static int pcoff[48], npc;
 static int mode_store = 0;
 static unsigned char *storeG = 0, *storeM = 0; static size_t nG = 0, nM = 0, capG = 0, capM = 0;
-/* hash set of u128 keys (stream mode) */
-static u128 *H = 0; static unsigned char *Hu = 0; static size_t Hcap = 0, Hn = 0;
+static key3 *H = 0; static unsigned char *Hu = 0; static size_t Hcap = 0, Hn = 0;
 static long long cntx[2][17];
-static void hinit(size_t cap) { Hcap = cap; H = calloc(cap, sizeof(u128)); Hu = calloc(cap, 1); Hn = 0; }
-static void hins(u128 key, int side) {
-  uint64_t h = (uint64_t)(key ^ (key >> 64)) * 0x9E3779B97F4A7C15ULL; size_t i = h % Hcap;
-  while (Hu[i]) { if (H[i] == key) return; i++; if (i == Hcap) i = 0; }
-  Hu[i] = 1; H[i] = key; Hn++;
-  if (Hn * 2 > Hcap) { fprintf(stderr, "hash full\n"); exit(2); }
-  cntx[side][(int)(key >> 124)]++;
-}
-static u128 mkkey(const unsigned char *X) {
-  u128 key = 0; int t;
-  for (t = 0; t < npc; t++) key = (key << 4) | (u128)(X[OFF[pc_i[t]][pc_j[t]]] & 15);
-  return key << (4 * (32 - npc));   /* (1,1) ends up in the top 4 bits */
+static void mkkey(const unsigned char *X, key3 *K) {
+  int t; K->w[0] = K->w[1] = K->w[2] = 0;
+  for (t = 0; t < npc; t++) K->w[t >> 4] |= (uint64_t)(X[pcoff[t]] & 15) << (4 * (15 - (t & 15)));
 }
 static void setcells(int k, int l, int m) {
-  int i, j; npc = 0; pc_i[npc] = 1; pc_j[npc] = 1; npc++;
+  int i, j; npc = 0; pcoff[npc++] = OFF[1][1];
   for (i = 1; i <= N; i++) for (j = 1; j <= i; j++)
-    if (!(i == 1 && j == 1) && i - j <= k - 1 && j <= l && i <= m) { pc_i[npc] = i; pc_j[npc] = j; npc++; }
-  if (npc > 32) { fprintf(stderr, "too many cells\n"); exit(3); }
+    if (!(i == 1 && j == 1) && i - j <= k - 1 && j <= l && i <= m) {
+      if (npc >= 48) { fprintf(stderr, "too many cells\n"); exit(3); }
+      pcoff[npc++] = OFF[i][j];
+    }
+}
+static void hinit(size_t cap) { Hcap = cap; H = calloc(cap, sizeof(key3)); Hu = calloc(cap, 1); Hn = 0;
+  if (!H || !Hu) { fprintf(stderr, "oom (hash)\n"); exit(4); } }
+static void hins(const key3 *K, int side) {
+  uint64_t h = (K->w[0] * 0x9E3779B97F4A7C15ULL) ^ (K->w[1] * 0xC2B2AE3D27D4EB4FULL) ^ (K->w[2] * 0x165667B19E3779F9ULL);
+  h ^= h >> 29; size_t i = h % Hcap;
+  while (Hu[i]) {
+    if (H[i].w[0] == K->w[0] && H[i].w[1] == K->w[1] && H[i].w[2] == K->w[2]) return;
+    i++; if (i == Hcap) i = 0;
+  }
+  Hu[i] = 1; H[i] = *K; Hn++;
+  if (Hn * 2 > Hcap) { fprintf(stderr, "hash half full; increase log2cap\n"); exit(2); }
+  cntx[side][(int)(K->w[0] >> 60)]++;
 }
 static void emit(unsigned char *X, int side) {
   if (mode_store) {
     unsigned char **st = side ? &storeM : &storeG; size_t *nn = side ? &nM : &nG; size_t *cp = side ? &capM : &capG;
-    if (*nn == *cp) { *cp = *cp ? 2 * *cp : 1 << 20; *st = realloc(*st, *cp * NC); if (!*st) { fprintf(stderr, "oom\n"); exit(4);} }
+    if (*nn == *cp) { *cp = *cp ? 2 * *cp : (size_t)1 << 20; *st = realloc(*st, *cp * NC); if (!*st) { fprintf(stderr, "oom\n"); exit(4); } }
     memcpy(*st + *nn * NC, X, NC); (*nn)++;
-  } else hins(mkkey(X), side);
+  } else { key3 K; mkkey(X, &K); hins(&K, side); }
 }
-/* ---- Gog: rows from the top (row N = 1..N) downwards ---- */
+/* Gog: top row N = 1..N; rows filled downwards; GT interlacing plus strictly increasing rows. */
 static void gog_row(int i, int j) {
   if (i == 0) { emit(cur, 0); return; }
   if (j > i) { gog_row(i - 1, 1); return; }
   int lo = cur[OFF[i + 1][j]], hi = cur[OFF[i + 1][j + 1]], v;
   if (j > 1 && cur[OFF[i][j - 1]] + 1 > lo) lo = cur[OFF[i][j - 1]] + 1;
-  for (v = lo; v <= hi; v++) { cur[OFF[i][j]] = v; gog_row(i, j + 1); }
+  for (v = lo; v <= hi; v++) { cur[OFF[i][j]] = (unsigned char)v; gog_row(i, j + 1); }
 }
-/* ---- Magog: rows from the bottom (X_11 = 1) upwards; S applied, then emitted ---- */
-static unsigned char tmp[136];
+/* Berenstein-Kirillov toggle s_k and S = omega_1 ... omega_{N-1} (omega_{N-1} acts first). */
 static void toggle(unsigned char *A, int k) {
   int j;
   for (j = 1; j <= k; j++) {
@@ -2286,41 +2521,58 @@ static void toggle(unsigned char *A, int k) {
   }
 }
 static void schutz(unsigned char *A) { int j, k; for (j = N - 1; j >= 1; j--) for (k = 1; k <= j; k++) toggle(A, k); }
-static void magog_row(int i, int j) {   /* filling row i (i >= 2), entry j */
+/* Magog: X_11 = 1, rows filled upwards: X_{i-1,j-1} <= X_{i,j} <= X_{i-1,j}, X_{i,i} <= i, X >= 1. */
+static void magog_row(int i, int j) {
   if (i > N) { memcpy(tmp, cur, NC); schutz(tmp); emit(tmp, 1); return; }
   if (j > i) { magog_row(i + 1, 1); return; }
   int lo, hi, v;
   if (j == 1) { lo = 1; hi = cur[OFF[i - 1][1]]; }
   else if (j == i) { lo = cur[OFF[i - 1][i - 1]]; hi = i; }
   else { lo = cur[OFF[i - 1][j - 1]]; hi = cur[OFF[i - 1][j]]; }
-  for (v = lo; v <= hi; v++) { cur[OFF[i][j]] = v; magog_row(i, j + 1); }
+  for (v = lo; v <= hi; v++) { cur[OFF[i][j]] = (unsigned char)v; magog_row(i, j + 1); }
 }
-static int cmpu(const void *a, const void *b) { u128 x = *(const u128 *)a, y = *(const u128 *)b; return x < y ? -1 : x > y; }
+static int cmpk(const void *a, const void *b) {
+  const key3 *x = a, *y = b; int t;
+  for (t = 0; t < 3; t++) if (x->w[t] != y->w[t]) return x->w[t] < y->w[t] ? -1 : 1;
+  return 0;
+}
+static key3 *KB = 0; static size_t KBcap = 0;
 static void count_store(unsigned char *st, size_t nn, int side) {
-  u128 *K = malloc(nn * sizeof(u128)); size_t t;
-  for (t = 0; t < nn; t++) K[t] = mkkey(st + t * NC);
-  qsort(K, nn, sizeof(u128), cmpu);
-  for (t = 0; t < nn; t++) if (t == 0 || K[t] != K[t - 1]) cntx[side][(int)(K[t] >> 124)]++;
-  free(K);
+  size_t t;
+  if (nn > KBcap) { free(KB); KB = malloc(nn * sizeof(key3)); KBcap = nn; if (!KB) { fprintf(stderr, "oom (keys)\n"); exit(4); } }
+  for (t = 0; t < nn; t++) mkkey(st + t * NC, &KB[t]);
+  qsort(KB, nn, sizeof(key3), cmpk);
+  for (t = 0; t < nn; t++) if (t == 0 || cmpk(&KB[t], &KB[t - 1]) != 0) cntx[side][(int)(KB[t].w[0] >> 60)]++;
 }
 static void out_line(int k, int l, int m) {
   int x; printf("%d %d %d", k, l, m);
-  for (x = 1; x <= N; x++) printf(" %lld", cntx[0][x]); printf(" |");
-  for (x = 1; x <= N; x++) printf(" %lld", cntx[1][x]); printf("\n"); fflush(stdout);
+  for (x = 1; x <= N; x++) printf(" %lld", cntx[0][x]);
+  printf(" |");
+  for (x = 1; x <= N; x++) printf(" %lld", cntx[1][x]);
+  printf("\n");
+  fflush(stdout);
 }
 int main(int argc, char **argv) {
-  int i, j, k, l, m;
-  if (argc < 3) { fprintf(stderr, "usage\n"); return 1; }
+  int i, j, k, l, m, pk = 0, pl = 0, pm = 0;
+  if (argc < 3) { fprintf(stderr, "usage: bc_pent N store [k l m] | bc_pent N stream k l m [log2cap]\n"); return 1; }
   N = atoi(argv[1]); mode_store = strcmp(argv[2], "store") == 0;
+  if (N < 1 || N > 15) { fprintf(stderr, "N out of range\n"); return 1; }
+  if (mode_store && N > 8) { fprintf(stderr, "store mode needs N <= 8\n"); return 1; }
   NC = N * (N + 1) / 2;
   for (i = 1; i <= N; i++) for (j = 1; j <= i; j++) OFF[i][j] = i * (i - 1) / 2 + j - 1;
   int single = argc >= 6;
   if (single) { pk = atoi(argv[3]); pl = atoi(argv[4]); pm = atoi(argv[5]); setcells(pk, pl, pm); }
-  if (!mode_store) { if (!single) { fprintf(stderr, "stream needs k l m\n"); return 1; } hinit((size_t)1 << 25); }
+  if (!mode_store) {
+    int lg = argc >= 7 ? atoi(argv[6]) : 25;
+    if (!single) { fprintf(stderr, "stream needs k l m\n"); return 1; }
+    hinit((size_t)1 << lg);
+  }
   memset(cntx, 0, sizeof cntx);
-  for (j = 1; j <= N; j++) cur[OFF[N][j]] = j;
+  memset(cur, 0, sizeof cur);
+  for (j = 1; j <= N; j++) cur[OFF[N][j]] = (unsigned char)j;
   if (N == 1) emit(cur, 0); else gog_row(N - 1, 1);
   if (!mode_store) { memset(Hu, 0, Hcap); Hn = 0; }
+  memset(cur, 0, sizeof cur);
   cur[0] = 1;
   if (N == 1) { memcpy(tmp, cur, NC); emit(tmp, 1); } else magog_row(2, 1);
   if (!mode_store) { out_line(pk, pl, pm); return 0; }
@@ -2336,21 +2588,30 @@ int main(int argc, char **argv) {
 """
 
 
+C_PENTAGON_SHA256 = hashlib.sha256(C_PENTAGON_SOURCE.encode()).hexdigest()
+
+
 def build_c_pentagon(workdir: str) -> str:
+    """Compile C_PENTAGON_SOURCE into workdir (the binary name carries the source hash, so a stale
+    binary is never reused)."""
     import subprocess
     os.makedirs(workdir, exist_ok=True)
-    src = os.path.join(workdir, "bc_pent.c")
-    exe = os.path.join(workdir, "bc_pent")
-    with open(src, "w") as fh:
-        fh.write(C_PENTAGON_SOURCE)
-    subprocess.run(["gcc", "-O2", "-o", exe, src], check=True)
+    tag = C_PENTAGON_SHA256[:12]
+    src = os.path.join(workdir, "bc_pent_%s.c" % tag)
+    exe = os.path.join(workdir, "bc_pent_%s" % tag)
+    if not os.path.exists(exe):
+        with open(src, "w") as fh:
+            fh.write(C_PENTAGON_SOURCE)
+        subprocess.run(["gcc", "-O2", "-Wall", "-o", exe, src], check=True)
     return exe
 
 
-def run_c_pentagons(exe: str, n: int, mode: str = "store", klm=None, log=print) -> dict:
-    """Run the C helper; returns {(k,l,m): (gog_by_x, gogam_by_x)}."""
+def run_c_pentagons(exe: str, n: int, mode: str = "store", klm=None, log=print, log2cap=None) -> dict:
+    """Run the C helper; returns {(k,l,m): (gog_by_x, gogam_by_x)} (lists indexed by x = 1..n)."""
     import subprocess
     args = [exe, str(n), mode] + ([str(v) for v in klm] if klm else [])
+    if mode == "stream" and log2cap is not None:
+        args.append(str(log2cap))
     t0 = time.time()
     p = subprocess.run(args, capture_output=True, text=True, check=True)
     out = {}
@@ -2358,26 +2619,42 @@ def run_c_pentagons(exe: str, n: int, mode: str = "store", klm=None, log=print) 
         left, right = line.split("|")
         a = [int(v) for v in left.split()]
         b = [int(v) for v in right.split()]
+        if len(a) != 3 + n or len(b) != n:
+            raise ValueError("malformed C output line: %r" % line)
         out[tuple(a[:3])] = (a[3:], b)
     log("C pentagons n=%d mode=%s klm=%s: %d parameter sets in %.1fs" % (n, mode, klm, len(out), time.time() - t0))
     return out
 
 
-C_WORKDIR = os.environ.get("P06_BC_CWORK", os.path.join("/tmp", "p06_bc_c"))
+C_WORKDIR = os.environ.get("P06_BC_CWORK") or os.path.join(__import__("tempfile").gettempdir(), "p06_bc_c")
 
 
-def check_pentagons_c(n: int, log=print) -> dict:
-    """[BC16] Conj 4.4 for all parameter sets at size n, with the C helper (store mode)."""
+def check_pentagons_c(n: int, log=print, python_cross_check: Optional[bool] = None) -> dict:
+    """[BC16] Conj 4.4 (bottom-entry refined pentagon conjecture) for every [BC16] parameter set at
+    size n, with the C helper (store mode, n <= 8).  For n <= 7 the C table is also compared, set by
+    set and value by value, with the independent Python computation check_pentagons (both sides)."""
     exe = build_c_pentagon(C_WORKDIR)
     t0 = time.time()
     res = run_c_pentagons(exe, n, "store", log=log)
     bad = [{"k": k, "l": l, "m": m, "gog": g, "gogam": q} for (k, l, m), (g, q) in sorted(res.items()) if g != q]
     table = [{"k": k, "l": l, "m": m, "count": sum(g), "by_x_equal": g == q, "by_x": g}
              for (k, l, m), (g, q) in sorted(res.items())]
-    out = {"n": n, "parameter_sets": len(res), "expected_parameter_sets": len(pentagon_params(n)),
-           "all_equal_by_x": not bad and len(res) == len(pentagon_params(n)), "failures": bad, "table": table,
-           "implementation": "C helper (C_PENTAGON_SOURCE), store mode", "seconds": round(time.time() - t0, 2)}
-    log("C pentagons n=%d: %d sets, all equal by x: %s" % (n, len(res), out["all_equal_by_x"]))
+    expected = set(pentagon_params(n))
+    out = {"n": n, "parameter_sets": len(res), "expected_parameter_sets": len(expected),
+           "parameter_sets_as_expected": set(res) == expected,
+           "all_equal_by_x": not bad and set(res) == expected, "failures": bad, "table": table,
+           "implementation": "C helper (C_PENTAGON_SOURCE), store mode", "c_source_sha256": C_PENTAGON_SHA256}
+    if python_cross_check is None:
+        python_cross_check = n <= 7
+    if python_cross_check:
+        py = check_pentagons(n, log=lambda m: None)
+        pyt = {(r["k"], r["l"], r["m"]): r["by_x"] for r in py["table"]}
+        diff = [klm for klm in expected if pyt.get(klm) != res[klm][0] or pyt.get(klm) != res[klm][1]]
+        out["python_cross_check"] = {"sets_compared": len(expected), "disagreements": sorted(diff)}
+    out["seconds"] = round(time.time() - t0, 2)
+    log("C pentagons n=%d: %d sets, all equal by x: %s%s" % (
+        n, len(res), out["all_equal_by_x"],
+        "" if not python_cross_check else "; C == Python on all sets: %s" % (not out["python_cross_check"]["disagreements"])))
     return out
 
 
@@ -2386,11 +2663,12 @@ def check_bc16_sample_5369(n: int = 9, log=print) -> dict:
     of size 9 on each side; C helper, stream mode)."""
     exe = build_c_pentagon(C_WORKDIR)
     t0 = time.time()
-    res = run_c_pentagons(exe, 9, "stream", (5, 3, 6), log=log)
+    res = run_c_pentagons(exe, 9, "stream", (5, 3, 6), log=log, log2cap=24)
     g, q = res[(5, 3, 6)]
     ref = PAPER_EXAMPLES["bc16_pentagon_counts"][(5, 3, 6, 9)]
     out = {"gog_by_x": g, "gogam_by_x": q, "published": ref, "gog_equals_published": g == ref,
-           "gogam_equals_published": q == ref, "seconds": round(time.time() - t0, 2)}
+           "gogam_equals_published": q == ref, "c_source_sha256": C_PENTAGON_SHA256,
+           "seconds": round(time.time() - t0, 2)}
     log("[BC16] (5,3,6,9) sample: %s" % out)
     return out
 
@@ -2491,6 +2769,9 @@ PAPER_EXAMPLES = {
     ],
     # [BC14] Table 1 (mu inversions, nu coinversions), n = 3 and n = 4, and Z(3,x,y).
     "table1_n3": {(3, 0): 1, (1, 1): 1, (0, 3): 1, (1, 2): 2, (2, 1): 2},
+    # [BC14] Table 1(b), n = 4, keys (mu, nu) = (inversions, coinversions), read from the PDF page 15.
+    "table1_n4": {(6, 0): 1, (3, 1): 1, (4, 1): 2, (5, 1): 3, (3, 2): 6, (4, 2): 5, (1, 3): 1, (2, 3): 6,
+                  (3, 3): 6, (1, 4): 2, (2, 4): 5, (1, 5): 3, (0, 6): 1},
 }
 
 
@@ -2550,6 +2831,18 @@ def run_examples(log=print) -> dict:
     res["bc16_pentagon_completion"] = (complete_pentagon_gogam({c: Cq[c[0] - 1][c[1] - 1] for c in cells}, 7, 4) == Cq
                                        and is_gogam(Cq))
     res["table1_n3"] = Counter((len(inversions(T)), len(coinversions(T))) for T in iter_gog_gt(3)) == Counter(E["table1_n3"])
+    res["table1_n4"] = Counter((len(inversions(T)), len(coinversions(T))) for T in iter_gog_gt(4)) == Counter(E["table1_n4"])
+    res["bia18_bottom_map"] = check_bia18_bottom_map(12)
+    # [BC16] 5.2.3: n = 4 bijection = SP on the 41 admissible triangles, plus the exceptional pair;
+    # it preserves alpha = X_11 and beta = #{X_kk = n} (GOGAm side: the path statistic of S(Y))
+    mp = {}
+    for T in gog4:
+        Y, adm, _, _ = standard_procedure(T)
+        mp[T] = Y if adm else (M4 if T == G4 else None)
+    ok4 = None not in mp.values() and set(mp.values()) == set(gogam4) and len(set(mp.values())) == 42
+    ok4 = ok4 and all(stat_bottom(T) == stat_bottom(Y) and stat_right_n(T) == stat_magog_path(schutzenberger(Y))
+                      for T, Y in mp.items())
+    res["bc16_n4_bijection_preserves_alpha_beta"] = ok4
     for k, v in res.items():
         log("%-34s %s" % (k, v))
     return res
@@ -2560,17 +2853,22 @@ def run_examples(log=print) -> dict:
 # ======================================================================================
 
 def _env() -> dict:
-    with open(os.path.abspath(__file__), "rb") as fh:
-        src = fh.read()
+    """Provenance record.  module_sha256 is the hash of the module as imported (the code that ran);
+    module_file_changed_since_import flags an edit of the file during a run."""
     try:
         import subprocess
         commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True,
                                 cwd=os.path.dirname(HERE)).stdout.strip()
     except Exception:  # pragma: no cover
         commit = None
+    try:
+        changed = _file_sha256(os.path.abspath(__file__)) != MODULE_SHA256
+    except OSError:  # pragma: no cover
+        changed = None
     return {"python": sys.version.split()[0], "platform": platform.platform(),
-            "module_sha256": hashlib.sha256(src).hexdigest(), "git_head": commit,
-            "date_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+            "module_sha256": MODULE_SHA256, "module_file_changed_since_import": changed,
+            "gogmagog_sha256": _file_sha256(os.path.abspath(gm.__file__)),
+            "git_head": commit, "date_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
 
 
 def _json_default(o):
@@ -2588,7 +2886,9 @@ CHECKS = {
     "schutzenberger": (check_schutzenberger, "2-7", "schutzenberger"),
     "gogam_char": (check_gogam_characterisation, "2-5", "gogam_characterisation"),
     "standard": (check_standard_procedure, "2-7", "standard_procedure"),
-    "cb12": (check_cb12, "2-8", "cb12_right_n2"),
+    "cb12": (check_cb12, "2-9", "cb12_right_n2"),
+    "cb12_certs": (check_cb12_certificates, "3-9", "cb12_certificates"),
+    "sp_right": (check_sp_right, "2-7", "sp_right_trapezoids"),
     "cb12_restr": (check_cb12_restrictions, "3-7", "cb12_restrictions"),
     "left2": (check_left2, "2-7", "left_n2"),
     "left2_large": (check_left2_large, "2-9", "left_n2_vs_inequalities"),
@@ -2606,7 +2906,7 @@ CHECKS = {
     "k3_constraints": (lambda n, log=print: check_k_constraints(n, 3, log), "4-7", "k3_constraints"),
     "k4_constraints": (lambda n, log=print: check_k_constraints(n, 4, log), "5-7", "k4_constraints"),
     "k3_partial": (check_k3_partial_maps, "4-7", "k3_partial_maps"),
-    "pentagons_c": (check_pentagons_c, "8-8", "pentagons_c"),
+    "pentagons_c": (check_pentagons_c, "2-8", "pentagons_c"),
     "sample_5369": (lambda n, log=print: check_bc16_sample_5369(n, log), "9-9", "bc16_sample_5369"),
 }
 
@@ -2628,6 +2928,7 @@ def main(argv=None) -> int:
     r.add_argument("--pent3-nmax", type=int, default=14)
     r.add_argument("--out", default="results/P06/bc")
     r.add_argument("--suffix", default="", help="suffix for the JSON file names")
+    r.add_argument("--logname", default="run", help="log file stem (a second, parallel run can use another)")
     args = ap.parse_args(argv)
     if args.cmd == "examples":
         res = run_examples()
@@ -2638,7 +2939,7 @@ def main(argv=None) -> int:
     for item in args.range:
         name, rr = item.split("=")
         ranges[name] = rr
-    logf = open(os.path.join(args.out, "run%s.log" % args.suffix), "a")
+    logf = open(os.path.join(args.out, "%s%s.log" % (args.logname, args.suffix)), "a")
 
     def log(msg):
         line = "[%s] %s" % (time.strftime("%H:%M:%S"), msg)
@@ -2652,7 +2953,7 @@ def main(argv=None) -> int:
             json.dump({"meta": dict(_env(), command=cmdinfo), "data": obj}, fh, indent=1, default=_json_default)
         log("wrote %s" % path)
 
-    log("run: only=%s ranges=%s" % (only, {k: ranges[k] for k in only if k in ranges}))
+    log("run: only=%s ranges=%s module_sha256=%s" % (only, {k: ranges[k] for k in only if k in ranges}, MODULE_SHA256))
     for name in only:
         t0 = time.time()
         if name == "examples":

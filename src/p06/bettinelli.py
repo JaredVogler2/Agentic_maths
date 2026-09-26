@@ -1162,8 +1162,64 @@ def analysis_n1(nmin: int, nmax: int) -> dict:
         rec["total"] = tot
         rec["crossed_identity_on_first_n-2_columns"] = cross
         rec["distinct_(Magog_row1, Gog_col1)_pairs"] = transversal
+        # the other extreme fibre: Magog row 1 maximal (c_{1,j} = j, t' = n) = a copy of Magog(n-1,1)
+        top = [(tuple(r[0] for r in x[:n - 1]), tuple(range(1, n + 1))) for x in gm.iter_gog_trapezoids(n - 1, 1)]
+        imgs_top = [phi_bet(M) for M in top]
+        rec["row1_max_fibre_size"] = len(top)
+        rec["row1_max_fibre_all_case2"] = all(case == 2 for _, case, _ in imgs_top)
+        rec["row1_max_fibre_image_is_{col2 max, x_n = n-1, x_{<n} = row 2}"] = all(
+            G[1] == tuple(range(2, n + 1)) and G[0] == M[0] + (n - 1,) for (G, _, _), M in zip(imgs_top, top))
         out.append(rec)
     return {"per_n": out}
+
+
+def size_shift_check(nmin: int, nmax: int) -> dict:
+    """|Phi(M)| - |M| (sum of all entries) as a function of kappa: 3*kappa - 2n + 1 if kappa <= n-1,
+    and n if kappa = n.  Each box move C_j is a coordinate permutation plus a translation, so the
+    size changes by a constant on each piece."""
+    rows = []
+    for n in range(nmin, nmax + 1):
+        bad = 0
+        tot = 0
+        for M in iter_bet_magog(n):
+            G, _, _ = phi_bet(M)
+            kap = kappa_magog(M)
+            want = 3 * kap - 2 * n + 1 if kap <= n - 1 else n
+            bad += (sum(G[0]) + sum(G[1]) - sum(M[0]) - sum(M[1])) != want
+            tot += 1
+        rows.append({"n": n, "objects": tot, "violations": bad})
+    return {"formula": "|Phi(M)| = |M| + 3 kappa - 2n + 1 (kappa <= n-1), |M| + n (kappa = n)",
+            "per_n": rows, "all_ok": all(r["violations"] == 0 for r in rows)}
+
+
+def stat_transfer(nmin: int, nmax: int) -> dict:
+    """How Phi transports Krattenthaler's statistics: cross-tabulate (s',t')(M) against (s,t)(Phi(M)),
+    and measure the distance from the crossed swap (s,t)(Phi(M)) = (t',s')(M) (which the crossed
+    identity would give, as the k = 1 identity does)."""
+    rows = []
+    for n in range(nmin, nmax + 1):
+        tab = Counter()
+        diff = Counter()
+        swap_by_case = Counter()
+        case_tot = Counter()
+        for c in gm.iter_magog_trapezoids(n, 2):
+            M = magog_to_bet(c)
+            G, case, _ = phi_bet(M)
+            d = bet_to_gog(G)
+            s1, t1 = kr_magog(c)
+            s, t = kr_gog(d)
+            tab[(s1, t1, s, t)] += 1
+            diff[(t - s1, s - t1)] += 1
+            case_tot[case] += 1
+            swap_by_case[case] += (s, t) == (t1, s1)
+        tot = sum(tab.values())
+        rows.append({"n": n, "objects": tot,
+                     "swap_exact_(s,t)=(t',s')": sum(v for (s1, t1, s, t), v in tab.items() if (s, t) == (t1, s1)),
+                     "swap_exact_by_case": {str(k): [swap_by_case[k], case_tot[k]] for k in sorted(case_tot)},
+                     "(t - s', s - t') distribution": {f"{a},{b}": v for (a, b), v in sorted(diff.items())},
+                     "t >= s' always": all(a >= 0 for (a, b) in diff),
+                     "s <= t' always": all(b <= 0 for (a, b) in diff)})
+    return {"per_n": rows}
 
 
 # ---- k = 3 probes -------------------------------------------------------------------------
@@ -1323,6 +1379,215 @@ def analysis_k3(nmin: int, nmax: int, naive_nmax: int = 7) -> dict:
     return out
 
 
+def kr_transfer_formula(nmin: int, nmax: int) -> dict:
+    """Check the closed form of how Phi moves Krattenthaler's statistics (notes sec. 5):
+       (s, t)(Phi(M)) = (t' - delta, s' + eps), with (F1: a = Magog row 1, b = Magog row 2)
+         kappa <= n-2:  delta = 0,                eps = [a_kappa = 1] + #{kappa < i <= n-1 : b_i = 3}
+         kappa  = n-1:  delta = [a_{n-1} = n-1],   eps = [a_{n-1} = 1]
+         kappa  = n:    delta = 0,                eps = 0,
+       and delta * eps = 0.  Also #{delta = 1} = #Gog(n-1,2)."""
+    rows = []
+    for n in range(nmin, nmax + 1):
+        bad = 0
+        cnt = Counter()
+        for c in gm.iter_magog_trapezoids(n, 2):
+            M = magog_to_bet(c)
+            a, b = M[1], M[0]
+            G, _, _ = phi_bet(M)
+            s1, t1 = kr_magog(c)
+            s, t = kr_gog(bet_to_gog(G))
+            kap = kappa_magog(M)
+            if kap <= n - 2:
+                delta, eps = 0, int(a[kap - 1] == 1) + sum(1 for i in range(kap + 1, n) if b[i - 1] == 3)
+            elif kap == n - 1:
+                delta, eps = int(a[n - 2] == n - 1), int(a[n - 2] == 1)
+            else:
+                delta, eps = 0, 0
+            bad += ((s, t) != (t1 - delta, s1 + eps)) or (delta and eps)
+            cnt[(delta, min(eps, 1))] += 1
+        rows.append({"n": n, "violations": bad, "delta=1": cnt[(1, 0)], "eps>0": cnt[(0, 1)],
+                     "exact_swap": cnt[(0, 0)], "#Gog(n-1,2)": gm.count_gog_dp(n - 1, 2)})
+    return {"per_n": rows, "all_ok": all(r["violations"] == 0 and r["delta=1"] == r["#Gog(n-1,2)"] for r in rows)}
+
+
+# ---- k = 3: the natural next steps, tested ------------------------------------------------
+
+def pair_move(U: Sequence[int], V: Sequence[int], j: int) -> Tuple[Row, Row]:
+    """The k = 2 box move C_j (virtual-cell form, notes sec. 4.1) on an arbitrary pair of F1 lines,
+    with the pivot j GIVEN: U is the longer line (length L+1, plays Magog row 1 = a), V the shorter
+    (length L, plays Magog row 2 = b), 1 <= j <= L+1.  Returns (V', U'): V' of length L+1 (plays the
+    Gog column-1 line x), U' of length L (plays the Gog line y = column 2 - 1).  With j = kappa this
+    is Bettinelli's Phi in F1."""
+    L = len(V)
+    if not 1 <= j <= L + 1 or len(U) != L + 1:
+        raise ValueError("pair_move: need len(U) = len(V) + 1 and 1 <= j <= len(U)")
+    if j == L + 1:
+        return tuple(V) + (U[L] + 1,), tuple(U[:L])
+    Up = tuple(U[:j - 1]) + tuple(U[i] - 1 for i in range(j, L + 1))
+    Vp = tuple(V[:j]) + (U[j - 1],) + tuple(V[i] - 2 for i in range(j, L))
+    return Vp, Up
+
+
+def k3_route_candidates(c: Obj, n: int, route: str) -> Dict[Tuple[int, int, int], Obj]:
+    """All valid Gog(n,3) objects reachable from the Magog c = (a, b, c3) (F1 rows) by composing
+    three k = 2 box moves along a route of adjacent transpositions that reverses the order of the
+    three lines (the "apply Bettinelli's move several times" idea of Bet16 sec. 6), for EVERY choice
+    of the three pivots.  Route A: (a,b), then (a',c3), then (b',c3');  route B: (b,c3), then (a,c3'),
+    then (a',b').  Returns {(j1, j2, j3): canonical Gog} over the pivot triples giving valid Gogs."""
+    a, b, c3 = c
+    out = {}
+    if route == "A":
+        for j1 in range(1, n + 1):
+            b1, a1 = pair_move(a, b, j1)                    # b1: len n, a1: len n-1
+            for j2 in range(1, n):
+                c1, a2 = pair_move(a1, c3, j2)              # c1: len n-1, a2: len n-2
+                for j3 in range(1, n + 1):
+                    c2, b2 = pair_move(b1, c1, j3)          # c2: len n, b2: len n-1
+                    d = _gog3_from_f1(c2, b2, a2)
+                    if gm.is_gog_trapezoid(d, n, 3):
+                        out[(j1, j2, j3)] = d
+    elif route == "B":
+        for j1 in range(1, n):
+            c1, b1 = pair_move(b, c3, j1)                   # c1: len n-1, b1: len n-2
+            for j2 in range(1, n + 1):
+                c2, a1 = pair_move(a, c1, j2)               # c2: len n, a1: len n-1
+                for j3 in range(1, n):
+                    b2, a2 = pair_move(a1, b1, j3)          # b2: len n-1, a2: len n-2
+                    d = _gog3_from_f1(c2, b2, a2)
+                    if gm.is_gog_trapezoid(d, n, 3):
+                        out[(j1, j2, j3)] = d
+    else:
+        raise ValueError("route must be 'A' or 'B'")
+    return out
+
+
+def _max_bipartite_matching(adj: Dict[Obj, List[Obj]]) -> int:
+    """Hopcroft-Karp (iterative), left side = keys of adj."""
+    INF = float("inf")
+    left = list(adj)
+    match_l: Dict[Obj, Optional[Obj]] = {u: None for u in left}
+    match_r: Dict[Obj, Obj] = {}
+    size = 0
+    while True:
+        dist: Dict[Obj, float] = {}
+        queue = []
+        for u in left:
+            if match_l[u] is None:
+                dist[u] = 0
+                queue.append(u)
+            else:
+                dist[u] = INF
+        found = False
+        qi = 0
+        while qi < len(queue):
+            u = queue[qi]
+            qi += 1
+            for v in adj[u]:
+                w = match_r.get(v)
+                if w is None:
+                    found = True
+                elif dist[w] == INF:
+                    dist[w] = dist[u] + 1
+                    queue.append(w)
+        if not found:
+            break
+        for u in left:
+            if match_l[u] is not None:
+                continue
+            # iterative DFS along the layered graph
+            stack = [(u, iter(adj[u]))]
+            path = []
+            while stack:
+                x, it = stack[-1]
+                advanced = False
+                for v in it:
+                    w = match_r.get(v)
+                    if w is None:
+                        path.append((x, v))
+                        for (p, q) in path:
+                            match_l[p] = q
+                            match_r[q] = p
+                        size += 1
+                        stack = []
+                        advanced = True
+                        break
+                    if dist.get(w) == dist[x] + 1:
+                        path.append((x, v))
+                        stack.append((w, iter(adj[w])))
+                        advanced = True
+                        break
+                if not stack:
+                    break
+                if not advanced:
+                    stack.pop()
+                    dist[x] = INF
+                    if path:
+                        path.pop()
+    return size
+
+
+def analysis_k3_routes(nmin: int, nmax: int) -> dict:
+    """Is ANY selection among the route-A / route-B pivot triples a bijection?  Necessary: every
+    Magog has a valid candidate, every Gog is reached, and the candidate graph has a perfect
+    matching.  Also records six natural selection rules (lexicographic max/min etc.)."""
+    rows = []
+    for route in ("A", "B", "A+B"):
+        for n in range(max(nmin, 4), nmax + 1):
+            t0 = time.time()
+            mags = list(gm.iter_magog_trapezoids(n, 3))
+            ngog = gm.count_gog_dp(n, 3)
+            if route == "A+B":   # union of both routes' candidates (keys tagged 0 = A, 1 = B)
+                cand = {}
+                for c in mags:
+                    u = {(0,) + t: d for t, d in k3_route_candidates(c, n, "A").items()}
+                    u.update({(1,) + t: d for t, d in k3_route_candidates(c, n, "B").items()})
+                    cand[c] = u
+            else:
+                cand = {c: k3_route_candidates(c, n, route) for c in mags}
+            adj = {c: sorted(set(v.values())) for c, v in cand.items()}
+            reached = set(d for v in adj.values() for d in v)
+            rules = {}
+            for name, key in (("lexmax", lambda t: t), ("lexmin", lambda t: tuple(-x for x in t)),
+                              ("colexmax", lambda t: t[::-1]), ("colexmin", lambda t: tuple(-x for x in t[::-1]))):
+                img = Counter(v[max(v, key=key)] for v in cand.values() if v)
+                rules[name] = {"defined_on": sum(img.values()), "distinct_images": len(img),
+                               "max_collision": max(img.values()) if img else 0}
+            rows.append({"route": route, "n": n, "magog": len(mags), "gog": ngog,
+                         "magog_without_valid_candidate": sum(1 for v in cand.values() if not v),
+                         "gog_reached": len(reached),
+                         "max_matching": _max_bipartite_matching(adj),
+                         "valid_candidates_per_magog": {str(k): v for k, v in
+                                                        sorted(Counter(len(v) for v in cand.values()).items())},
+                         "selection_rules": rules, "seconds": round(time.time() - t0, 1)})
+    return {"per_route_n": rows}
+
+
+def analysis_k3_core(nmin: int, nmax: int) -> dict:
+    """Pigeonhole test for "crossed identity on a prefix + end fix" at k = 3 (the k = 2 cases 2-3
+    mechanism).  Doubly bug-free Magogs (no b_{j+1} > a_j + 1, no c_{j+1} > b_j + 1) are grouped by
+    their first p columns K = (a|p, b|p, c|p); Gogs by (z|p, y|p, x|p) in F1 (crossed identity).  A map
+    that is the crossed identity on the first p columns of every doubly bug-free Magog and is injective
+    needs #Magog(K) <= #Gog(K) for every K.  Reported: the cores violating it, for p = 0..n-2."""
+    rows = []
+    for n in range(max(nmin, 4), nmax + 1):
+        mags = [c for c in gm.iter_magog_trapezoids(n, 3)
+                if not (any(c[1][j + 1] > c[0][j] + 1 for j in range(n - 2))
+                        or any(c[2][j + 1] > c[1][j] + 1 for j in range(n - 3)))]
+        gogs = [_f1_gog3(d) for d in gm.iter_gog_trapezoids(n, 3)]
+        per_p = []
+        for p in range(0, n - 1):
+            mag = Counter((c[0][:p], c[1][:p], c[2][:p]) for c in mags)
+            gog = Counter((z[:p], y[:p], x[:p]) for (x, y, z) in gogs)
+            bad = [K for K in mag if mag[K] > gog.get(K, 0)]
+            ex = max(bad, key=lambda K: mag[K] - gog.get(K, 0)) if bad else None
+            per_p.append({"p": p, "cores": len(mag), "violating_cores": len(bad),
+                          "total_excess": sum(mag[K] - gog.get(K, 0) for K in bad),
+                          "worst": ([list(map(list, ex)), mag[ex], gog.get(ex, 0)] if ex else None)})
+        rows.append({"n": n, "doubly_bugfree_magog": len(mags), "gog": len(gogs), "per_p": per_p,
+                     "largest_unobstructed_p": max(r["p"] for r in per_p if r["violating_cores"] == 0)})
+    return {"per_n": rows}
+
+
 def check_structure(nmax: int, ellmax: int = 2) -> dict:
     """Exhaustive check of the reformulations (R1)-(R3) against the literal Sec. 3-4 maps."""
     out = []
@@ -1459,6 +1724,18 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     s.add_argument("--nmin", type=int, default=3)
     s.add_argument("--nmax", type=int, default=9)
     s.add_argument("--out")
+    s = sub.add_parser("transfer", help="how Phi moves Krattenthaler's (s,t); size shift by kappa")
+    s.add_argument("--nmin", type=int, default=3)
+    s.add_argument("--nmax", type=int, default=8)
+    s.add_argument("--out")
+    s = sub.add_parser("k3-routes", help="k = 3: compositions of k = 2 box moves, all pivots, matching test")
+    s.add_argument("--nmin", type=int, default=4)
+    s.add_argument("--nmax", type=int, default=6)
+    s.add_argument("--out")
+    s = sub.add_parser("k3-core", help="k = 3: pigeonhole test for crossed identity on a prefix")
+    s.add_argument("--nmin", type=int, default=4)
+    s.add_argument("--nmax", type=int, default=7)
+    s.add_argument("--out")
     s = sub.add_parser("compare-r2", help="object-by-object comparison with R2's F1 re-implementation")
     s.add_argument("--nmin", type=int, default=3)
     s.add_argument("--nmax", type=int, default=8)
@@ -1516,6 +1793,24 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         return 0
     if args.cmd == "k3":
         r = analysis_k3(args.nmin, args.nmax, args.naive_nmax)
+        r["meta"] = _meta(argv)
+        _dump(r, args.out)
+        return 0
+    if args.cmd == "transfer":
+        r = {"kr_transfer_formula": kr_transfer_formula(args.nmin, args.nmax),
+             "stat_transfer": stat_transfer(args.nmin, args.nmax),
+             "size_shift": size_shift_check(args.nmin, args.nmax)}
+        r["all_ok"] = r["kr_transfer_formula"]["all_ok"] and r["size_shift"]["all_ok"]
+        r["meta"] = _meta(argv)
+        _dump(r, args.out)
+        return 0 if r["all_ok"] else 1
+    if args.cmd == "k3-routes":
+        r = analysis_k3_routes(args.nmin, args.nmax)
+        r["meta"] = _meta(argv)
+        _dump(r, args.out)
+        return 0
+    if args.cmd == "k3-core":
+        r = analysis_k3_core(args.nmin, args.nmax)
         r["meta"] = _meta(argv)
         _dump(r, args.out)
         return 0
