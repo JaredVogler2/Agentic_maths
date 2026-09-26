@@ -55,7 +55,7 @@ an array c_{i,j} with 1 ≤ i ≤ n and 1 ≤ j ≤ n−i+1, of integers, such t
 
 **Theorem (Z96, Lemma 1; conjectured in MRR86, Conjecture 7).** #Gog(n,k) = #Magog(n,k) for all n ≥ k ≥ 1.
 * Z96 says MRR proved it for k = 2.
-* Zeilberger's proof is non-bijective (constant terms and WZ). According to Aigner's 2019 thesis it is the only
+* Zeilberger's proof is non-bijective (computer-assisted constant-term identities). According to Aigner's 2019 thesis it is the only
   known proof.
 * Z96's worked examples are #(5,3) = 387 and #(5,5) = 429.
 
