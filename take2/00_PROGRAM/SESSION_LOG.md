@@ -97,3 +97,20 @@ Append-only. One entry per research cycle step (Prompt2 §17, §23).
   * The table of contents lists every T2-N problem.
 * 16:27 UTC: wave B verification launched (workflow `wf_b9144ea9-f59`): a hostile openness check and a feasibility pilot
   for each of T2-N02..T2-N07. PR #82 opened.
+* 16:41–17:33 UTC: PRs #82, #83, #85, #88, #90 and #91 were merged by the user as they came. After each merge the branch
+  was fast-forwarded.
+* ~18:00 UTC: wave B verification (`wf_b9144ea9-f59`) finished; all 6 agents returned.
+  * T2-N02: ACTIVE. Colour-swap clause of Pham's Conjecture 3.1.4 refuted; growth law confirmed for |P| <= 8. The
+    orchestrator re-derived the counterexample independently (`SCOUTING/pilots/T2-N02/orchestrator_check/`).
+  * T2-N03: PARKED. The structural shortcut came from a misread theorem.
+  * T2-N04: PARKED. Needs a structural exhaustive method.
+  * T2-N05: SCOUTING. Certifying pipeline built; cheap routes fail.
+  * T2-N06: PARKED. A bounded 3 CPU-hour annealing lottery was started in the background by the orchestrator
+    (`SCOUTING/pilots/T2-N06/campaign_2026-09-26/`, 4 runs × 2700 s, seeds 101–104).
+  * T2-N07: PARKED. Swept by the author and AI-assisted solvers.
+* 18:05 UTC: `PORTFOLIO.md` written (director decision; the judge panel was lost to the usage limit).
+  * ACTIVE: T2-R05, T2-N01, T2-N02.
+  * T2-N02 folder created; table of contents, dashboard and ledger updated.
+* 18:08 UTC: wave C launched:
+  * `wf_6c68bac1-4c7`: T2-N02 note package plus a proof attempt;
+  * `wf_09d20794-199`: T2-N01 DRAT certification of E1(3), odd lengths >= 107, divisible-by-4 at 324 and < 314.

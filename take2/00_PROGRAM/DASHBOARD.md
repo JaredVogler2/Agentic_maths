@@ -1,7 +1,7 @@
 # take2 research dashboard (Prompt2 §27)
 
-**Last updated:** 2026-09-26, about 12:40 UTC, by the take2 orchestrator. This is a preliminary version: wave B
-(candidate pool, adversarial openness checks, judge panel) has not run yet, so the ACTIVE set may still grow.
+**Last updated:** 2026-09-26, about 18:10 UTC, by the take2 orchestrator. This is a preliminary version: wave B
+is done: see `PORTFOLIO.md` for the ranked portfolio and queues. ACTIVE: T2-R05, T2-N01, T2-N02.
 Naming: `T2-Rxx` = take2 work on repository problem `Pxx`; `T2-Nxx` = new take2 problem (see `../README.md`).
 
 ## Active targets
@@ -29,6 +29,17 @@ Naming: `T2-Rxx` = take2 work on repository problem `Pxx`; `T2-Nxx` = new take2 
 | publication potential | medium: MathOverflow Q3 update (smaller lengths, many lengths); Emanuel's E1/E3/E4 are one-certificate questions; the all-large-n statements would be Tier B but are blocked (Theorem A) |
 | current bottleneck | local search stalls at odd length 107 (neighbourhoods with >= 7 fixed classes are UNSAT, <= 6 UNKNOWN); plain SAT at odd lengths 107..200 times out; no non-lift construction idea yet |
 | next experiment | DRAT-certify the modulus-3 UNSAT runs (n <= 112); portfolio/centre-out search past odd length 107; close the gap at N = 324 and push below 314; look for a genuinely non-lift ("cross-lane") construction |
+
+### T2-N02 — Bulgarian solitaire basin growth (Pham's Conjecture 3.1.4) (new)
+| field | value |
+|---|---|
+| current best-known result | Pham (UMN senior thesis): conjecture 3.1.4 (geometric growth with integer c_P; colour-swap symmetry), proven for \|P\| <= 3; data \|P\| <= 5 at small k. Pham 2022/2023 (Integers) and Harris–Nguyen 2025 study level generating functions |
+| our strongest result | **the colour-swap clause is false**: c(BBWBWW) = 30 but c(BBWWBW) = 38; the growth clause holds exactly for all 68 primitive necklaces with 3 <= \|P\| <= 8 (k up to 12); c_P = c_{P*} (reverse + swap) on all data |
+| claim status | counterexample: `VERIFIED_FINITE_RESULT` (3 implementations incl. complete forward enumeration of p(72); orchestrator re-derived it independently); growth law and P* symmetry: `EXPERIMENTAL_OBSERVATION` |
+| novelty status | `NOVELTY_REQUIRES_EXPERT_REVIEW` (the colour-swap wording may be a slip for P*; ask the authors) |
+| publication potential | short note now (Tier D); a proof of the growth law for a new infinite class would be Tier C |
+| current bottleneck | brute force saturates near 10^10–10^11 orbit elements; a proof needs a transfer / memoised-subtree structure |
+| next experiment / proof | wave C (workflow `wf_6c68bac1-4c7`): note package; time-boxed proof attempt and formula mining for c_P |
 
 ## Existing repository problems (audit outcomes)
 | take2 ID | queue | one line |
@@ -61,10 +72,10 @@ Naming: `T2-Rxx` = take2 work on repository problem `Pxx`; `T2-Nxx` = new take2 
 * The leaf-16 alpha(F+) = 2 refutation of repository P03 is not reproducible from the repository (T2-R03 audit I-5).
 
 ## Problems parked
-T2-R03, T2-R04 (see above).
+T2-R01, T2-R02, T2-R03, T2-R04 (see above); new: T2-N03, T2-N04, T2-N06 (background lottery only), T2-N07; T2-N05 in SCOUTING.
 
 ## New problems promoted
-T2-N01 (ACTIVE). Scouting candidates T2-N02 onwards are assigned by wave B.
+T2-N01 (ACTIVE), T2-N02 (ACTIVE). Candidates T2-N02..T2-N40 were assigned on 2026-09-26 (`../SCOUTING/CANDIDATE_POOL.md`); the six shortlisted were verified (`../SCOUTING/verify_T2-N0x.md`).
 
 ## Publication queue
 See `PUBLICATION_LEDGER.md`.
