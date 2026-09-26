@@ -6,7 +6,7 @@ label table, the Abstract, §1, §3, §9, §12 and the References.*
 
 | item | label |
 |---|---|
-| Main Theorem (§8) | **candidate theorem**: `PROOF_DRAFT`, conditional on (H) |
+| Main Theorem (§8) | **proposed computer-assisted theorem**, pending independent human review; finite lemma (H) is explicitly verified |
 | (H): the 351 certificate files of §7 | `VERIFIED_FINITE_RESULT` |
 | Theorem C (§9.1): every modulus divisible by 3, for 98 ≤ n ≤ 107 and every n ≥ 109 | candidate theorem: `PROOF_DRAFT`, conditional on 269 certificate files; `PARTIAL_PRIOR_ART`, since some such IRDCS were known (n = 129 [MPS07, MPS09], n = 99 [Ema11]; §3.5) |
 | Non-existence (§9.2): no cover at all for n ≤ 10 and 12 ≤ n ≤ 16 | `VERIFIED_FINITE_RESULT` |
@@ -91,8 +91,7 @@ results is used in the Main Theorem or in Theorems A–C.
    together with direct certificates for 17 ≤ n ≤ 108.
 
 **Status.** Apart from the finite computer-verified lemma (H), the proof is short and elementary. Five agent audits found no mathematical error (§10.6). No human expert has yet reviewed it. The theorem should therefore be regarded as a proposed new result pending expert review and bibliographic confirmation, not as an established literature fact. The bibliographic review was completed from
-the primary sources on 2026-09-25 (§3, [PA3]). We therefore call the Main Theorem a candidate theorem, and we make no
-priority claim.
+the primary sources on 2026-09-25 (§3, [PA3]). We therefore present the Main Theorem as a proposed computer-assisted theorem pending independent human review, and we make no priority claim.
 
 **Organisation.** §2 fixes definitions and the reading of Q2. §3 reviews prior work and says what is and is not new.
 §4 proves the lane lemma, §5 and §6 the two recursion steps and inductions, §7 states (H), §8 proves the Main Theorem,
@@ -555,7 +554,7 @@ elementary.
 
 ## 8. Main theorem (candidate) and proof
 
-**Main Theorem (candidate theorem; `PROOF_DRAFT`, conditional on (H)).** Assume (H). Then P(n) ≠ ∅ for every n ≥ 17.
+**Main Theorem (computer-assisted; pending independent human review).** P(n) ≠ ∅ for every n ≥ 17. The finite Lemma (H) used below is verified by the explicit certificate set and independent checkers of §10.
 That is, for every n ≥ 17 there is an IRDCS of length n in which every modulus is at least 3. Moreover, M3(n) ≠ ∅ for
 every n ≥ 109.
 
@@ -1086,7 +1085,7 @@ The three [Q3] files were fetched from `raw.githubusercontent.com` on 2026-09-25
    reviewed proof certificate in the repository. They are not used by the Main Theorem or by Theorems A–C. They matter
    only for the characterisation (Corollary 9.4) and for the remarks on why the base ranges start where they do.
    (Corollary 8.1 uses only the complete enumerations for n ≤ 16.)
-4. **No formal proof.** Nothing is formalised in a proof assistant. The finite part is checked by LLM-written programs.
+4. **No proof-assistant formalisation.** The mathematical proof is not formalised in Lean/Coq/Isabelle. The finite lemma is checked by multiple programs, all currently AI-authored; this is computational cross-checking, not independent human verification.
    A Lean formalisation of §4–§6, together with a verified checker for (H), would remove most of the remaining doubt.
 5. **The reading of the question.** The theorem is about the reading of §2. If Q2 intended something else, for
    example exactness in ℤ, the theorem does not apply. The two readings that are not automatic are refuted as MPS's
