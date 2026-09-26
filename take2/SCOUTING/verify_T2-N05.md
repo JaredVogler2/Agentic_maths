@@ -2,7 +2,7 @@
 
 T2-N05 (smallest snark of girth at least 7; scout key G-SNARK-G7; record in `SCOUTING/scout_graphs.md` § G-SNARK-G7).
 Agent run started 2026-09-26 (resumed after a usage-limit interruption; no earlier T2-N05 files existed on disk, so this
-run starts from scratch). Status of this file: IN PROGRESS (written incrementally; sections marked TODO are unfinished).
+run starts from scratch). Status of this file: COMPLETE (2026-09-26); written incrementally.
 
 Claim labels follow Prompt2 §12/§13. Pilot code and data: `SCOUTING/pilots/T2-N05/`.
 
@@ -83,7 +83,7 @@ The scout statement uses the Brinkmann-Goedgebeur definition (cyclically 4-edge-
 3-pole "McGee graph minus a vertex" gives a bridgeless, non-3-edge-colourable cubic graph of girth >= 7 on 7 + 3*23 = 76
 vertices (parity lemma: every 3-pole transmits a rainbow triple, so contracting it gives a colouring of Petersen), but it
 has cycle-separating 3-edge cuts. Any claimed "small girth-7 snark" must therefore be checked for cyclic
-4-edge-connectivity (done in Part 2). (The 76-vertex graph was not built; the argument is two lines and standard.)
+4-edge-connectivity (done in Part 2). (The 76-vertex graph was built and checked in Part 2.1: girth 7, not 3-edge-colourable, cyclic connectivity 3.)
 
 ### 1.6 Part 1 conclusion
 No evidence that s7 has been determined or that any girth-7 snark with fewer than 298 vertices has been published; the
@@ -145,8 +145,80 @@ All code and data: `SCOUTING/pilots/T2-N05/`. Machine: shared 4-CPU box, single 
   cannot have girth 7). Conclusion: the KMNS scheme is intrinsically ~86 + 20*21; to beat 298 one needs a quotient with
   far fewer slots.
 
-TODO (2.3 onwards)
+### 2.3 DRAT certificate for the 506-vertex instance (independent check of the SAT answer)
+Commands (scratch copies of the CNF/proof; the CNF is also stored as `pilots/T2-N05/kmns506.cnf`, regenerable from
+`kmns_mcgee_506.edges` with `snarklib.colour_cnf`):
+`cadical -q --no-binary kmns506.cnf kmns506.drat` (CaDiCaL 1.7.3 binary, not the pysat build) -> `s UNSATISFIABLE`,
+1.8 s wall, proof 7.0 MB; `drat-trim kmns506.cnf kmns506.drat -t 100` (drat-trim built from
+https://raw.githubusercontent.com/marijnheule/drat-trim/master/drat-trim.c, 2026-09-26) -> **`s VERIFIED`**, 1.2 s.
+The CNF fixes the colours of the three edges at vertex 0 (0,1,2), which is sound because colour permutations act
+transitively on those assignments. Together with the contraction certificate of 2.2 the non-colourability of this graph
+is checked three ways (CaDiCaL/pysat, CaDiCaL-binary+drat-trim, NZ-flow SAT on the quotient + lemma).
+
+### 2.4 Can cheap gluings of Petersen pieces replace the expensive superedges? (`explore_glue.py`, outputs `glue_k34.out`, `glue_k5.out`)
+Idea: if Q = (P1 + P2) / {a_i ~ b_sigma(i)} (two Petersen copies merged at k vertex pairs, optionally minus edges inside
+the merge sets) had no NZ Z2^2-flow and the merge vertices hit every cycle of length <= 6, then expanding the k merged
+vertices by girth-7 poles would give snarks of order about 20 - 2k + 22k (80-130 vertices). Exact test: Q has a NZ
+Z2^2-flow iff some boundary pattern (beta_1..beta_k) in (Z2^2)^k is realisable by nowhere-zero Z2^2-functions in both
+pieces; pattern sets were computed exactly by SAT (Glucose, assumptions) for every transversal merge set.
+Result (VERIFIED_FINITE_RESULT, a few seconds): k = 3: 20 transversal pieces, each realises all 15 nonzero patterns;
+k = 4 (all deletion subsets inside S): 425 pieces, pattern-set sizes {42, 55, 61, 63} of 63; k = 5 (<= 1 deletion):
+1020 pieces, sizes {250, 253, 255} of 255. Since every set has more than half of all patterns, **every such 2-piece
+gluing has a nowhere-zero 4-flow** — the cheap route is closed, which explains why Kochol/KMNS need a 3-piece gadget
+(with deleted edges) inside every superedge.
+
+### 2.5 Random cyclic lifts (`lifts.py 1 95`, output `lifts_summary.json`, 31 s)
+Z_m-voltage lifts (voltages random, spanning tree voltage 0) of Petersen (m = 5..29, n = 50..290), J5 (m = 3..14,
+n = 60..280) and J7 (m = 2..10, n = 56..280), filtered to girth >= 7 (exact BFS test): **996 girth-7 lifts tested,
+0 not 3-edge-colourable** (Petersen 540, J5 274, J7 182; J7-lifts with m = 2 never reached girth 7 in 106,829 samples).
+EXPERIMENTAL_OBSERVATION: blind structured-random search (lifts) is not a viable route, as expected.
+
+### 2.6 How small can a girth-7 5-pole be? (`poles_girth7_existence.out`, nauty geng + countg, < 1 min)
+A connected cubic 5-pole on n vertices has (3n-5)/2 inner edges. geng (connected, max degree 3, girth >= 5) followed by
+countg --g finds **no graph of girth >= 7** for (n, e) = (13,17), (15,20), (17,23), (19,26) (largest run: 1,416,922
+graphs, girth 5 or 6 only). So a connected girth-7 5-pole has n = 3 (a path, useless on 5-cycles, see 2.2) or
+n >= 21 (attained by McGee minus a 2-path). (The first rows of that file used wrong edge counts and are marked as such.)
+VERIFIED_FINITE_RESULT, LIKELY_KNOWN (it follows from tabulated extremal numbers for girth 7). Consequence: in any
+slot-based (Kochol/KMNS-type) construction every non-tree 5-slot costs >= 21 vertices, so beating 298 needs a design
+with at most ~10-13 such slots in total. The KMNS base alone (4 base slots + 6 other vertices) already costs 90; as a rough
+estimate, even a hypothetical superedge with only 2 slots and ~16 other vertices would give 4(16 + 42) + 90 = 322 > 298
+in the KMNS frame (EXPERIMENTAL_OBSERVATION-level estimate, not a proof).
+
+### 2.7 Scaling and extrapolation
+| step | n | time |
+|---|---|---|
+| girth + exact cyc4 (C) | 506 | 2.3 s (O(m^2 (n+m)); cyc5 check only for m <= ~300) |
+| 3-edge-colouring SAT, UNSAT | 76 / 506 | 0.009 s / 2.5 s |
+| DRAT proof + drat-trim | 506 | 1.8 s + 1.2 s |
+| NZ-flow SAT on quotient Q | 106 | 0.07 s |
+| colourable random girth-7 lifts | 50-290 | ms each |
+
+Verification is not the bottleneck at any size below 298 (seconds per candidate, DRAT-certified). The bottleneck is
+**design**: every cheap family tried is colourable or cyclically 3-connected, and slot-based superposition costs ~21
+vertices per slot. **Smallest girth->=7 snark produced by this pilot: 506 vertices** (`kmns_mcgee_506.edges`; girth 7,
+cyclically 4-edge-connected, UNSAT with verified DRAT proof) — a reproduction of a known method, larger than 298, so
+not a result. No girth-7 snark below 298 was found (no positive certificate to double-check).
 
 ## Verdict
 
-TODO
+* Openness: **LIKELY_OPEN** (1.6). The 2026 generation paper confirms the lower bound 44 again and is silent on the
+  upper bound; no improvement of 298 or heavy attack found; provenance of the exact number 298 not traceable beyond one
+  sentence of Brinkmann-Goedgebeur (Kochol 1996 full text unreadable from here).
+* Feasibility: **MARGINAL**. Tooling is cheap, validated and certifying; but the pilot shows that (a) random/cyclic-lift
+  search is hopeless, (b) two-piece Petersen gluings cannot carry the parity obstruction, (c) the published
+  superposition has 20 slots of >= 21 vertices and cannot be shrunk by tree slots. Going below 298 needs a new gadget
+  (a proper superedge or a no-4-flow quotient with very few slots), i.e. a conceptual step, not compute.
+* Fastest route to a result (bounded, ~1-2 CPU-hours + reading): (1) get Kochol 1996 (library/author copy) to see how
+  298 is reached and which part is slack; (2) run the boundary-pattern calculus of 2.4 over 3-piece gadgets (Petersen,
+  J5, Blanusa pieces, with edge deletions) to find proper dipoles / no-NZ4F quotients with <= 3 slots, then optimise the
+  base (Z-junctions, 4-slots via McGee-minus-edge) and check girth/cyc4/SAT with the existing pipeline; (3) parity-ring
+  (Goldberg/flower-type) designs with girth-7 blocks. Stop if (2) shows no 3-slot gadget exists.
+* Recommended queue: **SCOUTING** (not ACTIVE): keep the pipeline; promote only if step (2) finds a gadget.
+
+Files: `pilots/T2-N05/` — `snarkcheck.c` (+binary), `snarklib.py`, `validate.py` + `validate_output.txt`, `kmns.py`,
+`run_kmns.py`, `kmns_Q.json` (quotient: edge list + slot list), `kmns_mcgee_506.edges`, `kmns506.cnf`, `shrink.py`,
+`shrink_helpers.py`, `kmns_shrunk_best.edges` (= the 506 graph again; no slot could be shrunk), `kmns_shrunk_best_choice.json`,
+`explore_glue.py`, `glue_k34.out`, `glue_k5.out`, `glue_k4.out` (interrupted first run, superseded by glue_k34.out),
+`lifts.py`, `lifts_summary.json`, `poles_girth7_existence.out`, `README.md`.
+Status of this file: COMPLETE (2026-09-26). Total compute used: about 4 CPU-minutes, single-threaded.
+

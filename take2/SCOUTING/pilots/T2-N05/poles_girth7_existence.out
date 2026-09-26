@@ -1,0 +1,8 @@
+n=13 e=17 (connected, maxdeg 3, girth>=5 generated; girth distribution): >A nauty-countg --g         447 graphs : girth=5           5 graphs : girth=6  452 graphs altogether; cpu=0.00 sec   [1s]
+n=15 e=21 (connected, maxdeg 3, girth>=5 generated; girth distribution): >A nauty-countg --g        1134 graphs : girth=5           6 graphs : girth=6  1140 graphs altogether; cpu=0.00 sec   [0s]
+n=17 e=25 (connected, maxdeg 3, girth>=5 generated; girth distribution): >A nauty-countg --g         970 graphs : girth=5           2 graphs : girth=6  972 graphs altogether; cpu=0.00 sec   [0s]
+n=19 e=29 (connected, maxdeg 3, girth>=5 generated; girth distribution): >A nauty-countg --g  0 graphs altogether; cpu=0.00 sec   [0s]
+# NOTE: rows above for (15,21),(17,25),(19,29) used wrong edge counts for 5-poles; correct 5-pole counts are e=(3n-5)/2: (15,20),(17,23),(19,26)
+n=15 e=20 (5-pole count; connected, maxdeg 3, girth>=5 generated; girth distribution): >A nauty-countg --g        5858 graphs : girth=5          65 graphs : girth=6  5923 graphs altogether; cpu=0.02 sec   [0s]
+n=17 e=23 (5-pole count; connected, maxdeg 3, girth>=5 generated; girth distribution): >A nauty-countg --g       86123 graphs : girth=5         998 graphs : girth=6  87121 graphs altogether; cpu=0.28 sec   [2s]
+n=19 e=26 (5-pole count; connected, maxdeg 3, girth>=5 generated; girth distribution): >A nauty-countg --g     1397345 graphs : girth=5       19577 graphs : girth=6  1416922 graphs altogether; cpu=4.77 sec   [32s]
