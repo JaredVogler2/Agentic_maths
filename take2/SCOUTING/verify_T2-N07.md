@@ -125,7 +125,66 @@ open problems") — **9 versions; the scout only saw a v4 search snippet**
 
 ## Part 2 — feasibility pilot
 
-TODO
+All code and outputs are in `SCOUTING/pilots/T2-N07/` (run from that directory; one core; PARI/GP 2.15.4 with
+`default(nbthreads,1)`; python3 + sympy). Wall/CPU times are single-core.
+
+### 2.0 Pre-check: has any Table-1 equation been solved since the paper? — No (see Part 1: arXiv:2404.08518v9 of
+2026-08-30 lists all five as open; MO 508919/509449 unanswered on 2026-09-26).
+
+### 2.1 Local analysis (`local_analysis.py` -> `local_analysis.out`, < 1 s)
+Residues x mod m admitting a solution (y,z) mod m, for m in {2..128, 3..243, 5, 25, 7, 49, 11, 13, ..., 43}.
+**No local obstruction for any equation** (as the paper's elimination of "elementary" obstructions implies).
+Necessary congruences found (EXPERIMENTAL_OBSERVATION, exhaustive finite check mod m, trivially re-checkable):
+* E1: x odd; x = 5, 7 (mod 9); x = 0, 3, 4 (mod 7). Density of admissible x: 1/2 * 2/9 * 3/7 = 1/21.
+* E3: x odd; x = 2, 3 (mod 9); x != 1, 6 (mod 7). Density 1/2 * 2/9 * 5/7 = 5/63.
+* E5: x odd; x = 5, 7 (mod 9); x = 0, 1, 4, 5 (mod 7). Density 4/63.
+* E2: x odd; x != 2 (mod 3); x != 0 (mod 5, 7, 19, 41) (these primes p force p not dividing x).
+* E4: x mod 16 in {2, 5, 6, 13}; x = 1 (mod 3); x = 1, 3, 4 (mod 5); x != 0 (mod p) for p = 5, 11, 13, 19, 29, 37,
+  41, 43 and x != 4 (mod 11). This reproduces Grechuk's published "modulo 16 analysis returns only two even values
+  for x, 2 and 6" and "x = 1 mod 3" (MO 508919) — **validation of the local code on a known case**. The published
+  sharper x = 34 (mod 48) additionally uses quadratic reciprocity over all prime factors of x (Petrov, Grechuk), which
+  a fixed-modulus check cannot see.
+
+### 2.2 Direct searches: code, validation, scaling
+`cubic5_lib.gp` (functions), `validate.gp` -> `validate.out`, `validate_py.py` -> `validate_py.out`,
+`search_run.gp` + `search_run_1e6.gp` -> `search_results.txt`.
+* Methods (each complete for its slice): E1/E3/E5 x-first — s = y+z runs over all +-divisors of f(x), then
+  (y-z)^2 = s^2 - 4f(x)/s must be a square (the scout's method, plus the local filter of 2.1, which skips 92–95% of x);
+  E2 z-first — x | z^3+z^2+1 with sign(x) = sign(N) and 2|x|^3 <= |N|, then 3y^2 = N/x - 2x^2; E4 y-first (Grechuk's
+  method) — x | y^2-2, k = (y^2-2)/x, then z^2 = x^2 - 3kx + k - 6 (derived here from y^2 = kx+2; general constant a:
+  y^2 = kx - a, z^2 = x^2 - 3kx + 3a + k).
+* **Validation (all passed, `validate_py.out`: ALL OK):**
+  - V1: yzsearch on the modified equations yz(y+z) = x^3+x^2+3x+c0, c0 = 0..3, |x| <= 300 (45, 17, 8, 51 unordered
+    solutions): identical sets from an independent python enumeration (y over divisors of f(x), z from the quadratic);
+    V1b: filtered = unfiltered search on c0 = 1..3, |x| <= 3000 (20, 14, 130 solutions), so the local filter loses nothing.
+  - V2: e2search on 2x^3+3xy^2+z^3+z^2+a0 = 0, a0 in {-1,0,2,3}, |z| <= 300: identical to python brute force over x.
+  - V3: e4ysearch on (3x-1)y^2+xz^2 = x^3+a, a in {3,-3,5,-5}: identical to a per-x python brute force (|x| <= 2000).
+  - V4 (known published case): the previous smallest open cubic (x+1)y^2 - xz^2 = x^3+2x+2 has the 2026 solution
+    (-252123662, 432516060, 351431075) (Go + ChatGPT): exact residual 0, and the per-x binary-form solver
+    `qfbsolve(Qfb(x+1,0,-x), x^3+2x+2, 3)` at x = -252123662 returns [-432516060, 351431075] (plus a second orbit) in
+    < 1 ms — the fixed-x quadratic-form step reproduces a known solution.
+  - V5: exact residual 0 for three other published large solutions (Ezhov's for 1+3x^3+xy^2+6yz^2 = 0, Grechuk's
+    44-digit one for y^2+7xyz+3x^3-2 = 0, Go's for 1-x+x^3+x^2y^2+z+z^2 = 0).
+* **Results (EXPERIMENTAL_OBSERVATION; no solution in any range):**
+
+| equation | slice searched | #slices tested after filter | time (s) | scaling per 10x |
+|---|---|---|---|---|
+| E1 | abs(x) <= 10^4 / 10^5 / 10^6 | 952 / 9 524 / 95 238 | 0.04 / 0.59 / 12.6 | x14, x21 |
+| E3 | abs(x) <= 10^4 / 10^5 / 10^6 | 1 587 / 15 873 / 158 730 | 0.06 / 0.90 / 22.7 | x15, x25 |
+| E5 | abs(x) <= 10^4 / 10^5 / 10^6 | 1 270 / 12 698 / 126 984 | 0.05 / 0.82 / 19.5 | x16, x24 |
+| E2 | abs(z) <= 10^4 / 10^5 / 3*10^5 | all z | 0.20 / 6.0 / 33.3 | x31 |
+| E4 | 0 <= y <= 10^4 / 10^5 / 10^6 | all y | 0.09 / 1.3 / 19.4 | x15 |
+
+  E1 to 10^6 reproduces the scout's null result (199 s unfiltered there, 12.6 s here). E2 (|z| <= 3*10^5), E3 and E5
+  (|x| <= 10^6) are new but small ranges; the author's unpublished ranges for E2/E3/E5 are unknown and probably larger
+  (his E1 range is 4.5*10^8, his E4 range |y| <= 3*10^9).
+* **Extrapolation (GP, one core, per-10x factor ~20–25 because f(x) grows like x^3 and must be factored):** E1/E3/E5
+  to 10^7 ~ 5–10 min each, to 10^8 ~ 2–4 h each, to 4.5*10^8 (the author's E1 range) ~ 15–30 h. E4 to the author's
+  3*10^9 ~ 10^2 CPU-hours. So with GP-style factoring searches we cannot even reach the published ranges inside a
+  normal budget; a Booker-type sieve in C (loop over s = y+z and the roots of f mod s, no factoring; cost ~ B log B for
+  the box max(|x|,|y|,|z|) <= B) is the only way to go further, and would still need CPU-days per decade of B.
+
+TODO (fibration pilot follows)
 
 ## Verdict
 
