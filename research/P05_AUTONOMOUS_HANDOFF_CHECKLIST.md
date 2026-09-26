@@ -20,6 +20,7 @@ Goal: after all AUTONOMOUS items are PASS, the only substantive next step is ind
 - [x] Freeze repository commit/release identifier in expert packet (bf3db4a01358e14ed13df10e2532f21326a21a08; H351 manifest unchanged since).
 - [x] Update expert packet with one-command command and CI run ID.
 - [x] Final autonomous red-team: attempt to falsify proof from scratch without reading existing audits first.
+- [x] (Optional, beyond the handoff condition) Lean 4 formal proof of the Main Theorem including H351, kernel-checked, standard axioms only (`lean/P05/`, `research/P05_LEAN_FORMALISATION_2026-09-26.md`).
 
 ## HUMAN / EXTERNAL ONLY
 - [ ] Covering-systems/IRDCS expert reads proof and tries to falsify it.

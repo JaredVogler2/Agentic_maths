@@ -1,0 +1,41 @@
+name: P05 Lean formalisation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'lean/P05/**'
+      - 'results/P05/verification/H351_manifest.sha256'
+      - 'results/P05/base/**'
+      - '.github/workflows/p05-lean.yml'
+  pull_request:
+    paths:
+      - 'lean/P05/**'
+      - 'results/P05/verification/H351_manifest.sha256'
+      - 'results/P05/base/**'
+      - '.github/workflows/p05-lean.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Generated Lean files match the frozen H351 manifest
+        run: |
+          python3 lean/P05/gen_certs.py
+          git status --porcelain lean/P05
+          test -z "$(git status --porcelain lean/P05)"
+      - name: Install elan
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build (kernel-checks all 351 certificates)
+        working-directory: lean/P05
+        run: lake build 2>&1 | tee build.log
+      - name: Axioms are the standard ones only
+        working-directory: lean/P05
+        run: |
+          grep -q "'P05.main' depends on axioms: \[propext, Quot.sound\]" build.log \
+            || grep -q "'P05.main' depends on axioms: \[propext, Classical.choice, Quot.sound\]" build.log
+          ! grep -E "sorryAx|Lean.ofReduceBool|Lean.trustCompiler" build.log
