@@ -63,7 +63,8 @@ Gelfand–Tsetlin triangle X_{i,j}, n ≥ i ≥ j ≥ 1, with the top row X_{n,j
 *Magog.*
 * Their Magog triangle is a GT triangle with X_{j,j} ≤ j. It relates to ours by X_{j+i−1, j} = c_{i,j}, so our
   row i is their (i−1)-th SW–NE diagonal from the right. `magog_to_gt` implements this.
-* The tests check, by brute force over GT triangles for n ≤ 5, that the images are exactly the BC Magog triangles.
+* The tests check, by direct enumeration of GT triangles for n ≤ 6, that the images are exactly the BC Magog
+  triangles.
 * Hence our (n,k) Magog trapezoid is their right (n,k) Magog trapezoid, which is also Bettinelli's.
 * We do **not** implement GOGAm here. It is the Schützenberger image of Magog.
 
@@ -174,7 +175,8 @@ Optional checks:
 * `inverse(n,k,magog)` must equal `gog` on every line, so inverse∘map = id. Together with 3–4 this also gives
   map∘inverse = id.
 
-Memory is about count × cells bytes per side. Validation runs at roughly 10⁵ pairs per second.
+Memory is about count × cells bytes per side. Throughput is about 2·10⁴ pairs per second. For example, a
+rank-matching test certificate for (7,3), with 76,505 pairs and 8.6 MB, is checked in 4.8 s including `enumerate_sets`.
 
 ## CLI
 
@@ -197,4 +199,4 @@ python3 src/p06/gogmagog.py dump gog|magog N K > objects.jsonl
 * **Enumeration:**
   * Gog: about 4·10⁶ objects/s (the 10,850,216 8-triangles take 2.7 s);
   * Magog: about 10⁶ objects/s.
-* **Validation:** about 20–40 µs per object.
+* **Validation:** about 13–15 µs per object at (7,3).
