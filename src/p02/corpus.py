@@ -65,10 +65,17 @@ The certificates of an object and the verdict each must get:
 An object is stored iff every certificate gets its expected verdict from both verifiers.
 Otherwise it goes to anomalies.jsonl with the failing verdicts.
 
-Novelty: ``novel`` is true iff the canonical key is not among the objects of
+Novelty: ``novel`` is true iff the canonical key is neither among the objects of
 ``src/p02/known.py`` (21 sextuples, 5 almost-septuples, the classical quadruples and
-quintuples, the two multi-extension quadruples).  "Novel" means only "not known to this
-repository"; a web-enabled prior-art check is still required (frozen statement, section 6).
+quintuples, the two multi-extension quadruples) nor in the public third-party lists of
+``results/P02/public/`` (``src/p02/public_known.py``: Rathbun's 2001 sextuples, the sextuples,
+almost-septuples and multi-extension quadruples of Dujella's ratio.html, and the almost-septuples
+they imply).  A stored record is also new to the corpus (the stores deduplicate by key), so
+``novel`` = not in known.py, not in the corpus, not public.  ``known_as`` names the known.py
+object and ``public_as`` the public source (None if not public).  Records written before
+2026-09-26 computed ``novel`` against known.py only; ``--summary`` counts those that are public
+("novel_but_public").  "Novel" means only "not known to this repository"; a web-enabled
+prior-art check is still required (frozen statement, section 6).
 
 Provenance (field "provenance" of every record): source ("miner:Q5", "miner:Q4",
 "known.py", "seedfile", "clique", ...), parent object (type and key), search_id, run_id,
@@ -671,10 +678,30 @@ class Store:
 # ----------------------------------------------------------------------------
 # novelty against src/p02/known.py
 # ----------------------------------------------------------------------------
+def _public_index():
+    """src/p02/public_known.PublicIndex of results/P02/public (raises PublicDataError if the lists
+    are missing or differ from their MANIFEST.json: novelty must not silently ignore them)."""
+    try:
+        from . import public_known as PK
+    except ImportError:  # pragma: no cover - direct script execution
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import public_known as PK  # type: ignore
+    return PK.public_index()
+
+
 class KnownIndex:
-    """Canonical keys of every object in src/p02/known.py."""
+    """Canonical keys of every object in src/p02/known.py; ``public``: the public third-party
+    lists (public_known.PublicIndex: has(type, key), source_of(type, key)), loaded on first use,
+    so that saving a septuple candidate never depends on them."""
+
+    @property
+    def public(self):
+        if self._public is None:
+            self._public = _public_index()
+        return self._public
 
     def __init__(self):
+        self._public = None
         try:
             from . import known as K
         except ImportError:  # pragma: no cover - direct script execution
@@ -851,8 +878,9 @@ class Corpus:
         if self.contains("sextuple", key):
             return AddResult("sextuple", key, False, True, None)
         rec = self._common("sextuple", key, xs, provenance)
-        rec["novel"] = key not in self.known.sextuples
         rec["known_as"] = self.known.sextuples.get(key)
+        rec["public_as"] = self.known.public.source_of("sextuple", key)
+        rec["novel"] = rec["known_as"] is None and rec["public_as"] is None
         rec["sign_flipped"] = canonical_sign(elements) < 0
         rec["structure"] = structure_of(xs)
         return self._stage("sextuple", rec, [(list(xs), _accept(6))])
@@ -866,10 +894,12 @@ class Corpus:
             return AddResult("almost_septuple", key, False, True, None)
         seven = list(Q) + [x2, y2]
         rec = self._common("almost_septuple", key, seven, provenance)
+        pub = self.known.public.source_of("almost_septuple", key)
+        qk = key_of(Q)
         rec.update({"quintuple": [fmt(v) for v in Q], "x": fmt(x2), "y": fmt(y2),
-                    "xy_plus_1": fmt(x2 * y2 + 1), "novel": key not in self.known.almost,
-                    "known_as": self.known.almost.get(key),
-                    "quintuple_novel": key_of(Q) not in self.known.quintuples})
+                    "xy_plus_1": fmt(x2 * y2 + 1), "novel": key not in self.known.almost and pub is None,
+                    "known_as": self.known.almost.get(key), "public_as": pub,
+                    "quintuple_novel": qk not in self.known.quintuples and not self.known.public.has("quintuple", qk)})
         return self._stage("almost_septuple", rec, [(seven, _reject_only(7, [[6, 7]]))])
 
     def _ext_certs(self, B: Sequence[Fraction], X: Sequence[Fraction], base_size: int):
@@ -894,7 +924,8 @@ class Corpus:
         rec.update({"quintuple": [fmt(v) for v in B], "extensions": [fmt(v) for v in X],
                     "n_extensions": len(X),
                     "square_pairs": [[i, j] for i, j, ok in pairs if ok],
-                    "novel": True, "quintuple_known_as": self.known.quintuples.get(key_of(B))})
+                    "novel": True, "quintuple_known_as": self.known.quintuples.get(key_of(B)),
+                    "quintuple_public_as": self.known.public.source_of("quintuple", key_of(B))})
         return self._stage("quintuple_multi", rec, certs)
 
     def add_quadruple_graph(self, quadruple: Sequence, extensions: Sequence,
@@ -914,14 +945,18 @@ class Corpus:
                      if j in adj[i] and k in adj[i] and k in adj[j]]
         qk = key_of(B)
         known = self.known.multi_extensions.get(qk)
+        pubX = self.known.public.quadruple_extensions(qk)
         rec = self._common("quadruple_graph", key, B, provenance)
         rec.update({"quadruple": [fmt(v) for v in B], "extensions": [fmt(v) for v in X],
                     "n_extensions": len(X), "edges": edges, "n_edges": len(edges),
                     "degrees": [len(adj[i]) for i in range(len(X))], "triangles": triangles,
-                    "novel": qk not in self.known.multi_extensions,
+                    "novel": qk not in self.known.multi_extensions and pubX is None,
                     "quadruple_known_as": self.known.quadruples.get(qk),
+                    "quadruple_public_as": self.known.public.source_of("quadruple_graph", qk),
                     "extensions_not_in_known": None if known is None else
-                    [fmt(v) for v in X if v not in set(known[1])]})
+                    [fmt(v) for v in X if v not in set(known[1])],
+                    "extensions_not_in_public": None if pubX is None else
+                    [fmt(v) for v in X if v not in set(pubX)]})
         return self._stage("quadruple_graph", rec, certs)
 
     # ------------------------------------------------------------------ flush
@@ -1029,16 +1064,20 @@ class Corpus:
         never expected in the verified stores), bad lines; the unverified stores
         (<root>/corpus_unverified/, --no-verify-c) are counted separately."""
         out = {}
+        ptype = {"sextuple": "sextuple", "almost_septuple": "almost_septuple", "quadruple_graph": "quadruple_graph"}
         for t, st in self.stores.items():
             st.refresh()
-            n = novel = zs = unver = 0
+            n = novel = zs = unver = nbp = 0
             for rec in st:
                 n += 1
                 novel += bool(rec.get("novel"))
                 zs += bool(rec.get("verification", {}).get("zero_square"))
                 unver += not verified_ok(rec)
+                if rec.get("novel") and t in ptype:
+                    pk = rec.get("key", "") if t != "quadruple_graph" else rec.get("key", "").split("|")[0]
+                    nbp += self.known.public.has(ptype[t], pk)
             out[t] = {"records": n, "novel": novel, "zero_square": zs, "unverified": unver,
-                      "bad_lines": st.bad_lines}
+                      "bad_lines": st.bad_lines, "novel_but_public": nbp}
         cands = list(read_jsonl(self.cand_dir / CANDIDATES_FILE))
         out["septuple_candidates"] = {"flagged": len(cands),
                                       "accepted_by_both": sum(1 for _, r in cands if r.get("accepted_by_both"))}
