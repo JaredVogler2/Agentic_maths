@@ -7,29 +7,37 @@ Encoding (research/P06_SYNTH_R8.md sec. 3):
     output column, because the transducer is deterministic.  For 'LR' the node at step t
     (column c = t) has read columns 0..min(n-1, c+w); for 'RL' (column c = n-1-t) columns
     max(0, c-w)..n-1.
-  * Unknowns: the table cells (q, key):
-        Tr[q,key,q']        one-hot next state
-        Src[q,key,r,(r',d)] one-hot source cell and Cst[q,key,r,cst] one-hot constant of the
+  * Every node has a predicate vector phi (all library predicates on its window).
+  * Unknowns: the table cells (q, kappa):
+        Tr[q,kap,q']        one-hot next state
+        Src[q,kap,r,(r',d)] one-hot source cell and Cst[q,kap,r,cst] one-hot constant of the
                             output rule of row r:  y[r][c] = x[r'][c+d] + cst.
-    'full' mode: key = full predicate vector of the library.  'select' mode: key = the vector of
-    m library predicates chosen by the solver (sel[i,j]; bits b[phi,i]; K[phi,kappa]).
+    'full' mode: kappa = phi (the key is the full predicate vector of the library).
+    'select' mode: kappa = the vector of m library predicates chosen by the solver (sel[i,j];
+    bits b[phi,i]; K[phi,kappa] <-> key of phi is kappa).  Class-level variables
+    RT[phi,q,q'], RS[phi,q,r,si], RC[phi,q,r,ci] are the table entry seen by class phi in state q
+    (K[phi,kap] & Tr[q,kap,q'] -> RT[phi,q,q'], at-most-one), so the per-node clauses do not
+    multiply by 2^m.
   * Per node: state St[v,q] (runs as in SAT-based DFA identification), the chosen source value
     SV[v,r,x] and constant C[v,r,cst], and the output value E[v,r,val] (one-hot, val in 1..c+1):
-        St[u,q] & K & Tr[q,key,q']        -> St[v,q']
-        St[u,q] & K & Src[q,key,r,(r',d)] -> SV[v,r,x[r'][c+d]]      (False if that cell is a sentinel)
-        St[u,q] & K & Cst[q,key,r,cst]    -> C[v,r,cst]
-        SV[v,r,x] & C[v,r,cst]            -> E[v,r,x+cst]             (False if outside [1, c+1])
+        St[u,q] & RT[phi,q,q'] -> St[v,q']
+        St[u,q] & RS[phi,q,r,si] -> SV[v,r,x[r'][c+d]]      (False if that cell is a sentinel)
+        St[u,q] & RC[phi,q,r,ci] -> C[v,r,ci]
+        SV[v,r,x] & C[v,r,cst]   -> E[v,r,x+cst]             (False if outside [1, c+1])
   * Target validity: every target inequality of F1 as a binary clause over E (within a column,
     and between consecutive columns, i.e. between a node and its parent).
-  * Injectivity (per n): CEGAR -- decode, find objects with equal outputs, add "outputs differ"
-    clauses for colliding pairs (with shared Same[v1,v2,r] variables), re-solve.  Because
+  * Injectivity (per n): optional eager seeding with all pairs of objects at L1 distance 1
+    (neighbours), then CEGAR -- decode, find objects with equal outputs, add "outputs differ"
+    clauses for colliding pairs (shared Same[v1,v2,r] variables), re-solve.  Because
     |source(n)| = |target(n)|, valid + injective on a training n = bijective at that n.
   * Symmetry breaking on state names: BFS-canonical numbering over the cells ordered by
     (state, key index).
   * Occam bias ('exc'): per-state default entries DTr, DSrc, DCst; exception indicators
-    XT[q,key], XO[q,key,r]; the number of exceptions is bounded by an incremental totalizer and
-    raised from 0 until SAT, so the result has the minimum number of exceptions (on the training
-    data).
+    XT[q,kap], XO[q,kap,r] (a cell differs from its state's default).  The number of exceptions is
+    minimised by DESCENT: solve without bound, then require fewer exceptions than the best
+    injective solution found so far (incremental totalizer), until UNSAT (minimum proved) or a
+    per-call time limit (best found, minimality not proved).  The frozen spec lists only the
+    exception cells; every other cell uses its state's default.
   * Optional: Krattenthaler statistics (T2*): per-object cardinality constraints (s,t) = (s',t').
   * Inverse synthesis ('fixed' mode): the outputs are given; rules must reproduce them.
 Nothing here is a bijection claim.
@@ -41,6 +49,7 @@ import json
 import os
 import random
 import sys
+import threading
 import time
 from collections import defaultdict
 
@@ -74,7 +83,7 @@ class Synth:
         self.fixed = cfg.get("fixed")          # {n: [(X, Y), ...]} for inverse synthesis
         self.stats = cfg.get("stats", False)
         self.symbreak = cfg.get("symbreak", True)
-        self.eager_max = cfg.get("eager_max", 0)
+        self.seed_nbr = cfg.get("seed_nbr", True)
         self.solver_name = cfg.get("solver", "cadical153")
         self.exc = cfg.get("exc", False)
         self.pool = IDPool()
@@ -139,6 +148,13 @@ class Synth:
         self.pvs = sorted(set(nd_pv))
         self.pv_id = {pv: i for i, pv in enumerate(self.pvs)}
         self.nd_phi = [self.pv_id[pv] for pv in nd_pv]
+        self.phi_rows = [0] * len(self.pvs)
+        self.phi_nonfinal = [False] * len(self.pvs)
+        for i in range(self.N):
+            ph = self.nd_phi[i]
+            self.phi_rows[ph] = max(self.phi_rows[ph], self.nd_rows[i])
+            if not self.nd_final[i]:
+                self.phi_nonfinal[ph] = True
 
     # -------------------------------------------------------------------------------- helpers
     def v(self, *key):
@@ -158,16 +174,23 @@ class Synth:
     def nkeys(self):
         return len(self.pvs) if self.mode == "full" else (1 << self.m)
 
-    def keys_for_node(self, vid):
-        if self.mode == "full":
-            return [(self.nd_phi[vid], None)]
-        phi = self.nd_phi[vid]
-        return [(kap, self.v("K", phi, kap)) for kap in range(1 << self.m)]
+    def amo(self, lits):
+        for a, b in itertools.combinations(lits, 2):
+            self.add([-a, -b])
 
     def one_hot(self, lits):
         self.add(list(lits))
-        for a, b in itertools.combinations(lits, 2):
-            self.add([-a, -b])
+        self.amo(lits)
+
+    # class-level table entry seen by predicate class phi in state q
+    def RT(self, phi, q, q2):
+        return self.v("Tr", q, phi, q2) if self.mode == "full" else self.v("RT", phi, q, q2)
+
+    def RS(self, phi, q, r, si):
+        return self.v("Src", q, phi, r, si) if self.mode == "full" else self.v("RS", phi, q, r, si)
+
+    def RC(self, phi, q, r, ci):
+        return self.v("Cst", q, phi, r, ci) if self.mode == "full" else self.v("RC", phi, q, r, ci)
 
     # -------------------------------------------------------------------------------- encode
     def encode(self):
@@ -204,7 +227,7 @@ class Synth:
                             add([xo, -v("DSrc", q, r, si), v("Src", q, kap, r, si)])
                         for ci in range(NC):
                             add([xo, -v("DCst", q, r, ci), v("Cst", q, kap, r, ci)])
-        # ---- select mode
+        # ---- select mode: predicate selection, key bits, class-level table entries
         if self.mode == "select":
             m, P = self.m, len(self.preds)
             for i in range(m):
@@ -228,6 +251,23 @@ class Synth:
                         add([-K, bl])
                         lits.append(-bl)
                     add(lits + [K])
+                rows = self.phi_rows[phi]
+                for q in range(Q):
+                    if self.phi_nonfinal[phi]:
+                        for kap in range(1 << m):
+                            K = v("K", phi, kap)
+                            for q2 in range(Q):
+                                add([-K, -v("Tr", q, kap, q2), v("RT", phi, q, q2)])
+                        self.amo([v("RT", phi, q, q2) for q2 in range(Q)])
+                    for r in range(rows):
+                        for kap in range(1 << m):
+                            K = v("K", phi, kap)
+                            for si in range(NS):
+                                add([-K, -v("Src", q, kap, r, si), v("RS", phi, q, r, si)])
+                            for ci in range(NC):
+                                add([-K, -v("Cst", q, kap, r, ci), v("RC", phi, q, r, ci)])
+                        self.amo([v("RS", phi, q, r, si) for si in range(NS)])
+                        self.amo([v("RC", phi, q, r, ci) for ci in range(NC)])
         # ---- nodes
         fixed = self.fixed is not None
         for vid in range(self.N):
@@ -236,10 +276,9 @@ class Synth:
             rows = self.nd_rows[vid]
             final = self.nd_final[vid]
             win = self.nd_win[vid]
+            phi = self.nd_phi[vid]
             if not final:
-                sts = [v("St", vid, q) for q in range(Q)]
-                for a, b in itertools.combinations(sts, 2):
-                    add([-a, -b])
+                self.amo([v("St", vid, q) for q in range(Q)])
             srcval = [(1 if r2 == -1 else (c + 1 if r2 == -2 else (win[r2][d + w] if r2 < k else None)))
                       for (r2, d) in self.srcs]
             xs = sorted(set(x for x in srcval if x is not None))
@@ -260,21 +299,26 @@ class Synth:
                             add([-v("SV", vid, r, x), -v("C", vid, r, ci)])
             qin = [0] if u < 0 else range(Q)
             for q in qin:
-                pre = [] if u < 0 else [-v("St", u, q)]
-                for kap, klit in self.keys_for_node(vid):
-                    pk = pre if klit is None else pre + [-klit]
-                    if not final:
-                        for q2 in range(Q):
-                            add(pk + [-v("Tr", q, kap, q2), v("St", vid, q2)])
-                    for r in range(rows):
-                        for si in range(NS):
-                            x = srcval[si]
-                            if x is None:
-                                add(pk + [-v("Src", q, kap, r, si)])
-                            else:
-                                add(pk + [-v("Src", q, kap, r, si), v("SV", vid, r, x)])
-                        for ci in range(NC):
-                            add(pk + [-v("Cst", q, kap, r, ci), v("C", vid, r, ci)])
+                pk = [] if u < 0 else [-v("St", u, q)]
+                if not final:
+                    for q2 in range(Q):
+                        add(pk + [-self.RT(phi, q, q2), v("St", vid, q2)])
+                for r in range(rows):
+                    for si in range(NS):
+                        x = srcval[si]
+                        if x is None:
+                            add(pk + [-self.RS(phi, q, r, si)])
+                        else:
+                            add(pk + [-self.RS(phi, q, r, si), v("SV", vid, r, x)])
+                    for ci in range(NC):
+                        add(pk + [-self.RC(phi, q, r, ci), v("C", vid, r, ci)])
+            if self.mode == "select" and not final:
+                # at least one successor state (RT has at-most-one only)
+                pass
+        if self.mode == "select":
+            # RT/RS/RC need at-least-one where used: implied by K (exactly one kappa per phi) and the
+            # one-hot table entries, through the implications above.
+            pass
         # ---- target validity
         if not fixed:
             gog = self.tgt == "gog"
@@ -360,6 +404,26 @@ class Synth:
                         else:
                             add([-pj, v("pre", j, min(idx - 1, lastj))])
         self.flush()
+        # ---- eager injectivity seeding: pairs of objects at L1 distance 1
+        self.seeded_pairs = 0
+        if not fixed and self.seed_nbr:
+            by_n = defaultdict(dict)
+            for i, o in enumerate(self.objs):
+                by_n[o[0]][o[1]] = i
+            for n, idx in by_n.items():
+                for X, i in idx.items():
+                    for r in range(k):
+                        for c in range(len(X[r])):
+                            for dlt in (1,):
+                                row = list(X[r])
+                                row[c] += dlt
+                                X2 = X[:r] + (tuple(row),) + X[r + 1:]
+                                j = idx.get(X2)
+                                if j is not None:
+                                    for cl in self.distinct_clauses(i, j):
+                                        add(cl)
+                                    self.seeded_pairs += 1
+            self.flush()
 
     # -------------------------------------------------------------------------------- solve
     def decode_outputs(self, val):
@@ -400,85 +464,129 @@ class Synth:
         out.append(big)
         return out
 
-    def solve(self, time_limit=3600.0, max_iter=100000, pairs_per_group=64, seed=0):
+    def _solve_limited(self, assum, limit):
+        """Per-call time limit where the backend supports interrupts (glucose, minisat, maple);
+        CaDiCaL in this pysat build does not, so its calls are unlimited and the caller's hard
+        (process-level) timeout applies; improving solutions are checkpointed as they are found."""
+        S = self.S
+        if self.solver_name.startswith("cadical"):
+            return S.solve(assumptions=assum)
+        timer = threading.Timer(max(1.0, limit), S.interrupt)
+        timer.start()
+        try:
+            res = S.solve_limited(assumptions=assum, expect_interrupt=True)
+        finally:
+            timer.cancel()
+        S.clear_interrupt()
+        return res
+
+    def solve(self, time_limit=3600.0, call_limit=None, max_iter=100000, pairs_per_group=64, seed=0):
+        """Returns dict(status, ...).  status SAT: 'best' = (spec, nexc) of the best injective solution;
+        'exc_min_proved' tells whether minimality of the exception count was proved."""
         rng = random.Random(seed)
         t0 = time.time()
         S = self.S
+        if call_limit is None:
+            call_limit = time_limit
         if self.conflict is not None:
             S.delete()
             return {"status": "UNSAT", "reason": "prefix conflict", "conflict": str(self.conflict), "iters": 0,
                     "time": 0.0}
-        by_n = defaultdict(list)
-        for i, o in enumerate(self.objs):
-            by_n[o[0]].append(i)
-        if self.fixed is None and self.eager_max:
-            for n, lst in by_n.items():
-                if len(lst) <= self.eager_max:
-                    for i1, i2 in itertools.combinations(lst, 2):
-                        for cl in self.distinct_clauses(i1, i2):
-                            S.add_clause(cl)
         it = added_pairs = 0
         B = tot = None
+        ub = 0
         if self.exc:
-            tot = ITotalizer(lits=self.exc_lits, ubound=len(self.exc_lits), top_id=self.pool.top)
+            ub = min(len(self.exc_lits), self.cfg.get("exc_cap", 64))
+            tot = ITotalizer(lits=self.exc_lits, ubound=ub, top_id=self.pool.top)
             S.append_formula(tot.cnf.clauses)
             self.pool.occupy(self.pool.top + 1, tot.top_id)
-            B = self.cfg.get("exc_min", 0)
-            Bmax = min(self.cfg.get("exc_max", len(self.exc_lits)), len(self.exc_lits))
+        best = None
+        history = []
+        bound_capped = False
         while True:
             it += 1
-            if time.time() - t0 > time_limit or it > max_iter:
-                S.delete()
-                return {"status": "TIMEOUT", "iters": it, "pairs_added": added_pairs,
-                        "time": time.time() - t0, "exc_bound": B}
-            assum = [-tot.rhs[B]] if (B is not None and B < len(self.exc_lits)) else []
-            ok = S.solve(assumptions=assum)
+            left = time_limit - (time.time() - t0)
+            if left <= 0 or it > max_iter:
+                break
+            assum = [-tot.rhs[B]] if (B is not None) else []
+            ok = self._solve_limited(assum, min(left, call_limit))
+            if ok is None:
+                self.log("  solver call interrupted (iter %d, %.1fs, bound %s)" % (it, time.time() - t0, B))
+                break
             if not ok:
-                if B is not None and B < Bmax:
-                    B += 1
-                    self.log("  exception bound raised to %d (iter %d, %.1fs)" % (B, it, time.time() - t0))
-                    continue
                 S.delete()
-                return {"status": "UNSAT", "iters": it, "pairs_added": added_pairs, "time": time.time() - t0,
-                        "exc_bound": B}
+                if best is None:
+                    return {"status": "UNSAT", "iters": it, "pairs_added": added_pairs, "time": time.time() - t0,
+                            "seeded_pairs": self.seeded_pairs}
+                return {"status": "SAT", "iters": it, "pairs_added": added_pairs, "time": time.time() - t0,
+                        "best": best, "exc_min_proved": (not bound_capped), "history": history,
+                        "seeded_pairs": self.seeded_pairs}
             model = S.get_model()
             tv = bytearray(max(len(model), self.pool.top) + 2)
             for lit in model:
-                if lit > 0:
+                if lit > 0 and lit < len(tv):
                     tv[lit] = 1
             val = lambda x: x < len(tv) and tv[x] == 1  # noqa: E731
-            if self.fixed is not None:
-                S.delete()
-                return {"status": "SAT", "iters": it, "time": time.time() - t0, "val": val, "exc_bound": B}
-            outs = self.decode_outputs(val)
-            groups = defaultdict(list)
-            for i, Y in enumerate(outs):
-                groups[(self.objs[i][0], Y)].append(i)
-            coll = [g for g in groups.values() if len(g) > 1]
-            if not coll:
+            if self.fixed is None:
+                outs = self.decode_outputs(val)
+                groups = defaultdict(list)
+                for i, Y in enumerate(outs):
+                    groups[(self.objs[i][0], Y)].append(i)
+                coll = [g for g in groups.values() if len(g) > 1]
+            else:
+                coll = []
+            if coll:
+                ncoll = sum(len(g) - 1 for g in coll)
+                for g in coll:
+                    if len(g) * (len(g) - 1) // 2 <= pairs_per_group:
+                        prs = list(itertools.combinations(g, 2))
+                    else:
+                        gg = list(g)
+                        rng.shuffle(gg)
+                        prs = list(zip(gg, gg[1:]))
+                        while len(prs) < pairs_per_group:
+                            prs.append(tuple(rng.sample(gg, 2)))
+                    for (i1, i2) in prs:
+                        for cl in self.distinct_clauses(i1, i2):
+                            S.add_clause(cl)
+                        added_pairs += 1
+                if it % 20 == 0:
+                    self.log("  cegar iter %d: %d colliding objects in %d groups, pairs so far %d, %.1fs" % (
+                        it, ncoll, len(coll), added_pairs, time.time() - t0))
+                continue
+            spec, nexc = self.decode_table(val)
+            best = (spec, nexc)
+            history.append({"iter": it, "time": round(time.time() - t0, 2), "exceptions": nexc})
+            ck = self.cfg.get("checkpoint")
+            if ck:
+                with open(ck, "a") as f:
+                    f.write(json.dumps({"iter": it, "time": round(time.time() - t0, 2), "exceptions": nexc,
+                                        "pairs_added": added_pairs, "spec": spec}) + "\n")
+            if not self.exc:
                 S.delete()
                 return {"status": "SAT", "iters": it, "pairs_added": added_pairs, "time": time.time() - t0,
-                        "val": val, "outs": outs, "exc_bound": B}
-            ncoll = sum(len(g) - 1 for g in coll)
-            for g in coll:
-                if len(g) * (len(g) - 1) // 2 <= pairs_per_group:
-                    prs = list(itertools.combinations(g, 2))
-                else:
-                    gg = list(g)
-                    rng.shuffle(gg)
-                    prs = list(zip(gg, gg[1:]))
-                    while len(prs) < pairs_per_group:
-                        prs.append(tuple(rng.sample(gg, 2)))
-                for (i1, i2) in prs:
-                    for cl in self.distinct_clauses(i1, i2):
-                        S.add_clause(cl)
-                    added_pairs += 1
-            if it % 20 == 0:
-                self.log("  cegar iter %d: %d colliding objects in %d groups, pairs so far %d, %.1fs" % (
-                    it, ncoll, len(coll), added_pairs, time.time() - t0))
+                        "best": best, "history": history, "seeded_pairs": self.seeded_pairs}
+            self.log("  injective solution with %d exceptions (iter %d, %.1fs)" % (nexc, it, time.time() - t0))
+            if nexc == 0:
+                S.delete()
+                return {"status": "SAT", "iters": it, "pairs_added": added_pairs, "time": time.time() - t0,
+                        "best": best, "exc_min_proved": True, "history": history,
+                        "seeded_pairs": self.seeded_pairs}
+            B = nexc - 1
+            if B >= ub:
+                B = ub - 1
+                bound_capped = True
+        S.delete()
+        if best is None:
+            return {"status": "TIMEOUT", "iters": it, "pairs_added": added_pairs, "time": time.time() - t0,
+                    "seeded_pairs": self.seeded_pairs}
+        return {"status": "SAT", "iters": it, "pairs_added": added_pairs, "time": time.time() - t0,
+                "best": best, "exc_min_proved": False, "history": history, "seeded_pairs": self.seeded_pairs}
 
     # -------------------------------------------------------------------------------- decode
     def decode_table(self, val):
+        """Frozen spec of the model.  With 'exc', cells equal to their state's default (on the parts
+        that the training data exercise) are omitted and 'defaults' is set; returns (spec, #exceptions)."""
         Q, k = self.Q, self.k
         NS, NC = len(self.srcs), len(self.csts)
         if self.mode == "full":
@@ -499,35 +607,68 @@ class Synth:
                     if jj and pv[jj - 1]:
                         kap |= (1 << i)
                 return kap
-        exercised = set()
-        for (n, X, path, _) in self.objs:
-            q = 0
-            for vid in path:
-                kap = kof(vid)
-                exercised.add((q, kap))
-                q = next(q2 for q2 in range(Q) if val(self.v("Tr", q, kap, q2)))
-        table = {}
-        nexc = 0
-        for (q, kap) in sorted(exercised):
-            nxt = next(q2 for q2 in range(Q) if val(self.v("Tr", q, kap, q2)))
+
+        def tr_of(q, kap):
+            return next(q2 for q2 in range(Q) if val(self.v("Tr", q, kap, q2)))
+
+        def rules_of(q, kap):
             rl = []
             for r in range(k):
                 si = next(s for s in range(NS) if val(self.v("Src", q, kap, r, s)))
                 ci = next(c for c in range(NC) if val(self.v("Cst", q, kap, r, c)))
                 rl.append(self.rules.index((self.srcs[si][0], self.srcs[si][1], self.csts[ci])))
+            return rl
+
+        exercised = {}
+        for (n, X, path, _) in self.objs:
+            q = 0
+            for vid in path:
+                kap = kof(vid)
+                e = exercised.setdefault((q, kap), [False, 0])
+                if not self.nd_final[vid]:
+                    e[0] = True
+                e[1] = max(e[1], self.nd_rows[vid])
+                q = tr_of(q, kap)
+
+        def bits_of(kap):
             if self.mode == "full":
-                bits = "".join("1" if b else "0" for b in self.pvs[kap])
-            else:
-                bits = "".join("1" if (kap >> i) & 1 else "0" for i in used_slots)
-            table["%d|%s" % (q, bits)] = [nxt, rl]
+                return "".join("1" if b else "0" for b in self.pvs[kap])
+            return "".join("1" if (kap >> i) & 1 else "0" for i in used_slots)
+
+        table = {}
+        nexc = 0
+        defaults = None
+        if self.exc:
+            defaults = {}
+            for q in range(Q):
+                dn = next(q2 for q2 in range(Q) if val(self.v("DTr", q, q2)))
+                drl = []
+                for r in range(k):
+                    si = next(s for s in range(NS) if val(self.v("DSrc", q, r, s)))
+                    ci = next(c for c in range(NC) if val(self.v("DCst", q, r, c)))
+                    drl.append(self.rules.index((self.srcs[si][0], self.srcs[si][1], self.csts[ci])))
+                defaults[q] = (dn, drl)
+        for (q, kap), (nonfinal, rows) in sorted(exercised.items()):
+            nxt = tr_of(q, kap)
+            rl = rules_of(q, kap)
             if self.exc:
-                nexc += val(self.v("XT", q, kap)) + sum(val(self.v("XO", q, kap, r)) for r in range(k))
+                dn, drl = defaults[q]
+                eff_n = nxt if nonfinal else dn
+                eff_rl = [rl[r] if r < rows else drl[r] for r in range(k)]
+                e = int(eff_n != dn) + sum(int(eff_rl[r] != drl[r]) for r in range(k))
+                if e:
+                    table["%d|%s" % (q, bits_of(kap))] = [eff_n, eff_rl]
+                    nexc += e
+            else:
+                table["%d|%s" % (q, bits_of(kap))] = [nxt, rl]
         spec = {"k": k, "dir": self.dir, "q": Q, "w": self.w, "preds": [list(p) for p in self.preds],
                 "keyidx": keyidx, "rules": [list(r) for r in self.rules], "table": table,
                 "src": self.src, "tgt": self.tgt}
         if self.exc:
-            spec["exceptions_exercised"] = int(nexc)
-        return spec
+            spec["defaults"] = {str(q): [dn, drl] for q, (dn, drl) in defaults.items()}
+            spec["exceptions"] = int(nexc)
+        spec["cells_exercised"] = len(exercised)
+        return spec, nexc
 
 
 def run_config(cfg: dict, log=print) -> dict:
@@ -541,17 +682,18 @@ def run_config(cfg: dict, log=print) -> dict:
     rec = {"cfg": {kk: vv for kk, vv in cfg.items() if kk not in ("preds", "rules", "fixed")},
            "npreds": len(cfg["preds"]), "nrules": len(cfg["rules"]), "nodes": S.N, "distinct_pv": len(S.pvs),
            "vars": S.pool.top, "clauses": S.nclauses, "build_s": round(tb - t0, 2), "encode_s": round(te - tb, 2)}
-    log("  nodes %d, distinct keys %d, vars %d, clauses %d (build %.1fs, encode %.1fs)" % (
-        S.N, len(S.pvs), S.pool.top, S.nclauses, tb - t0, te - tb))
-    res = S.solve(time_limit=cfg.get("time_limit", 3600), pairs_per_group=cfg.get("pairs_per_group", 64),
-                  seed=cfg.get("seed", 0))
+    log("  nodes %d, distinct keys %d, vars %d, clauses %d, seeded pairs %d (build %.1fs, encode %.1fs)" % (
+        S.N, len(S.pvs), S.pool.top, S.nclauses, getattr(S, "seeded_pairs", 0), tb - t0, te - tb))
+    res = S.solve(time_limit=cfg.get("time_limit", 3600), call_limit=cfg.get("call_limit"),
+                  pairs_per_group=cfg.get("pairs_per_group", 64), seed=cfg.get("seed", 0))
     rec.update({kk: (round(vv, 2) if isinstance(vv, float) else vv) for kk, vv in res.items()
-                if kk not in ("val", "outs")})
+                if kk not in ("best",)})
     if res["status"] != "SAT":
         return rec
-    spec = S.decode_table(res["val"])
+    spec, nexc = res["best"]
     Tt = T.Transducer(spec)
     rec["spec"] = spec
+    rec["exceptions"] = nexc if cfg.get("exc") else None
     rec["table_cells"] = len(spec["table"])
     rec["key_preds"] = [T.pred_str(spec["preds"][i]) for i in spec["keyidx"]]
     tr = []
