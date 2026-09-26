@@ -111,3 +111,16 @@ _(in progress)_
 
 ## 5. Failed designs
 _(in progress)_
+
+## 6. Session 2 (resumed 2026-09-26 ~11:40 UTC after the usage-limit cut-off)
+
+Re-read: this log, `search_ledger.jsonl`, all tool scripts. Heft definition re-checked in the sources:
+MathOverflow 462981 (Myerson's answer, fetched copy of 2026-09-26): "Given a cover, we let h = sum_1^r m_i^{-1}, and
+call h the heft of the cover"; Emanuel 2012 uses the same word with the same values (length-83 odd IRDCS: heft
+1.02042). So **heft = sum of the reciprocals of the moduli**; E4 asks for an odd IRDCS with sum 1/m_i < 1 (Emanuel
+2012 §2: "Every odd IRDCS found to date has heft at least 1.003 ... Are there any odd IRDCS with heft less than 1?").
+E2 wording (Emanuel 2012 §2, verbatim in substance): "all of the odd IRDCS found, excluding those of length 90, use the
+modulus 9 to cover the middle position. Is there a good reason for this, or is it just chance?" (so length 90 is
+already an exception in Emanuel's own data; for even n there are two middle positions n/2 and n/2+1, see §6.x).
+
+CPU accounting for this session is kept in `cpu_budget_session2.txt` (sum of solver wall-clock times, 1 thread).

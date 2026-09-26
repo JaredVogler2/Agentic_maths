@@ -1,0 +1,10 @@
+# CP-SAT re-run of the cert_m4 model, 2026-09-26 11:40:23 UTC; python 3.11.15; ortools 9.15.6755; host x86_64
+# model = pilot.cpsat_m4 (imported unchanged): one Bool per class (a, m), 4 <= m <= n-1, 1 <= a <= m, a + m <= n; ExactlyOne per x in [1, n]; AtMostOne per modulus; no objective; num_workers = 1; max_time_in_seconds = 20; random_seed not set (CP-SAT default)
+n=20 status=OPTIMAL wall=6.24s literal_check=True classes=8 min_modulus=4 identical_to_stored_cert_m4=True
+n=22 status=OPTIMAL wall=0.01s literal_check=True classes=9 min_modulus=5 identical_to_stored_cert_m4=True
+n=37 status=OPTIMAL wall=0.02s literal_check=True classes=13 min_modulus=7 identical_to_stored_cert_m4=True
+n=79 status=OPTIMAL wall=0.12s literal_check=True classes=26 min_modulus=10 identical_to_stored_cert_m4=True
+n=98 status=OPTIMAL wall=0.21s literal_check=True classes=31 min_modulus=4 identical_to_stored_cert_m4=True
+n=104 status=OPTIMAL wall=0.19s literal_check=True classes=38 min_modulus=13 identical_to_stored_cert_m4=True
+n=133 status=OPTIMAL wall=0.47s literal_check=True classes=53 min_modulus=15 identical_to_stored_cert_m4=True
+n=190 status=OPTIMAL wall=16.92s literal_check=True classes=80 min_modulus=28 identical_to_stored_cert_m4=True

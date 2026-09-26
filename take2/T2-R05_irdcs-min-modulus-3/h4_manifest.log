@@ -1,0 +1,21 @@
+# h4_manifest.py run 2026-09-26 11:42:23 UTC (python 3.11.15)
+checked from the definition: N3 41..81 (41), M3 98..107 + 109..326 (228), P 17..216 (200), cert_m4 (8): all valid
+(H)  351 files, manifest f0768e6c739066810df7dfeeb2f1e5414a2fc51288d3840a66ba86ebccee6f8b  MATCH
+M3 statement, 269 files, order N3 41..81, M3 109..326, M3 98..107: 93be489ff5de1c56eb667fa45ce61e03367bed5d2c1f351131432379075fd2cd  no match
+M3 statement, 269 files, order N3 41..81, M3 98..107, M3 109..326: a4a2362c1460f59481a94cc3bf7988a0545cdc4f12e080a1cdeafd1524f9b664  MATCH
+n in 17..216 whose stored P certificate has minimum modulus < 4: [20, 22, 37, 79, 98, 104, 133, 190]  as expected
+(H4) 459 files (N3 41, M3 218, P 192, cert_m4 8; outside (H): 114), manifest b714ca56249e5a09366edb92cfc5ebdd08528b5498a3c19665119ba1e1c596eb  MATCH
+(H4) lines byte-identical to referee_2026-09-26/H4_manifest_lines.txt: True
+(H4) minimum modulus of the direct certificates: min 4, max 35
+certs_m4_v2/: 8 files written (or already identical)
+certs_m4_v2: 8 files valid with every modulus >= 4, classes identical to cert_m4, headers min_modulus 4 / family_label P4
+(H4-v2) = (H4) with the 8 cert_m4 lines replaced by certs_m4_v2 lines: manifest aaaf3d0a9411779458cac596efbb43599887671414b2bf92542805586ecba516
+  certs_m4_v2/n0020.json:5c8728cfe48e3bf47bbc0cec558c912d17c4e933a4476396d024001a35516574
+  certs_m4_v2/n0022.json:6c8bf94cdace484755d027ccf426701822832311f819c2daa04719e0d0bb3422
+  certs_m4_v2/n0037.json:a5d3d43863e01c350ed6f0b065207ffcfa36aafa1a669c1a02823085589ea06b
+  certs_m4_v2/n0079.json:4b8705f47f9eec51a51f01a1b6851143c495e2fd8542e9661585cbf69d97c032
+  certs_m4_v2/n0098.json:2489cfc6c41c6454bcaa11f3bd83b1796466bd438833fac6c9865ec0056edf0f
+  certs_m4_v2/n0104.json:1e4932f4b0c913f3282671c8b3dccb90d43e8d9cbffe5a4aef729cd98c392fe8
+  certs_m4_v2/n0133.json:4999b4d318c6df9463860eb8188aaf6accd36191717404ef8ab0260f04ca7b15
+  certs_m4_v2/n0190.json:565b5611700c24a055d4552c13f47bd2db0c6a1e7d18e1d7c86537a8b0764dcf
+elapsed 0.0 s
