@@ -1,0 +1,497 @@
+% main.tex -- T2-R05 manuscript draft (take2 identifier T2-R05 = repository problem P05; MathOverflow 462981, Q2).
+% Draft of 2026-09-26. Not compiled in the container that produced it (no TeX installation there); the syntax was
+% checked by check_latex.py (see README.md). ASCII only.
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\lift}{\operatorname{lift}}
+\newcommand{\mods}{\operatorname{mods}}
+\newcommand{\fl}[1]{\lfloor #1 \rfloor}
+\newcommand{\cl}[1]{\lceil #1 \rceil}
+\newcommand{\HF}{\textup{(H4)}}
+\newcommand{\HT}{\textup{(H3)}}
+\newcommand{\HO}{\textup{(H)}}
+
+\begin{document}
+
+\title[IRDCS with every modulus at least four]{Incongruent restricted disjoint covering systems\\
+with every modulus at least four}
+
+\author{[Author name(s): to be decided by the human author(s)]}
+\address{[Affiliation and postal address: to be filled in by the human author(s)]}
+\email{[E-mail address: to be filled in]}
+
+\date{Draft of 26 September 2026}
+
+\subjclass[2020]{Primary 11B25; Secondary 11A07, 11B75}
+\keywords{covering systems, incongruent restricted disjoint covering systems, minimum modulus,
+computer-assisted proof}
+
+\begin{abstract}
+An incongruent restricted disjoint covering system (IRDCS) of length $n$ is a finite set of
+congruence classes with pairwise distinct moduli such that every integer in $\{1,\dots,n\}$ lies in
+exactly one of the classes and every class contains at least two integers of $\{1,\dots,n\}$.
+Myerson, Poon and Simpson showed that IRDCS of length $n$ exist exactly when $n=11$ or $n\ge17$,
+and Myerson asked whether for every $n\ge17$ there is one in which every modulus is at least~$3$.
+We prove, conditionally on a finite and mechanically checkable hypothesis that consists of $459$
+explicit IRDCS of lengths at most $326$, that for $n\ge1$ an IRDCS of length $n$ with every modulus at
+least~$4$ exists if and only if $n\ge17$. Consequently an IRDCS of length $n$ with every modulus at
+least~$3$ exists if and only if $n=11$ or $n\ge17$. The proof places covers on the residue classes
+modulo $2$ and $3$ and keeps the moduli coming from different residue classes apart by means of two
+auxiliary families, the IRDCS with no modulus divisible by $3$ and those with every modulus divisible
+by~$3$, both of which are closed under the recursion. The same argument gives IRDCS with every
+modulus divisible by~$3$ for $98\le n\le107$ and for every $n\ge109$; single examples of this kind,
+of lengths $129$ and $99$, were known. We describe how the certificates were found and how they were
+checked, and we print a reference checker of thirty lines.
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\fbox{\begin{minipage}{0.94\textwidth}\small
+\textbf{Draft status (to be removed before submission).} Internal draft prepared in an AI-assisted
+research project (project identifier T2-R05). Labels in the project's vocabulary:
+Theorem~\ref{thm:main}, Corollary~\ref{cor:three} and Theorem~\ref{thm:div3} are
+\texttt{PROOF\_DRAFT} and \texttt{READY\_FOR\_EXPERT\_REVIEW}; no human expert has checked the
+proofs yet. The finite hypotheses of Section~\ref{sec:hyp} are \texttt{VERIFIED\_FINITE\_RESULT}
+(Section~\ref{sec:computer}). Novelty: \texttt{NOVELTY\_REQUIRES\_EXPERT\_REVIEW}
+(Section~\ref{sec:novelty}). The author names, affiliations, acknowledgements, AI-use statement and
+archive DOI are placeholders for the human author(s).
+\end{minipage}}
+\end{center}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Incongruent restricted disjoint covering systems}
+Write $[n]=\{1,2,\dots,n\}$. For integers $n\ge1$, $m\ge1$ and $1\le a\le m$ let
+\[
+S_n(a,m)=\{x\in[n]:\ x\equiv a \pmod m\}=\{a,\,a+m,\,a+2m,\dots\}\cap[n].
+\]
+A \emph{class} is a pair $(a,m)$ of integers with $m\ge2$ and $1\le a\le m$. It stands for the
+congruence $x\equiv a\pmod m$; every congruence with modulus $m\ge2$ has exactly one such
+representative.
+
+\begin{definition}[Myerson, Poon and Simpson \cite{MPS09}]\label{def:irdcs}
+Let $n\ge1$. An \emph{IRDCS of length $n$} is a finite set $C$ of classes such that
+\begin{enumerate}
+\item[(C1)] the moduli of the classes in $C$ are pairwise distinct;
+\item[(C2)] every $x\in[n]$ lies in $S_n(a,m)$ for exactly one $(a,m)\in C$;
+\item[(C3)] $|S_n(a,m)|\ge2$ for every $(a,m)\in C$.
+\end{enumerate}
+We write $\mods(C)$ for the set of moduli of the classes in $C$.
+\end{definition}
+
+For example, $\{(1,6),(2,9),(3,3),(4,4),(5,5)\}$ is an IRDCS of length $11$: the integers
+$1,2,\dots,11$ lie in the classes with moduli $6,9,3,4,5,3,6,4,3,5,9$, respectively. This is the
+example given in \cite{Ema12} and in \cite{OEIS}. The classes are required to partition $[n]$ only;
+they may meet outside $[n]$ (here $(3,3)$ and $(4,4)$ both contain $12$). This is what makes distinct
+moduli possible: a partition of $\mathbb{Z}$ into finitely many, but more than one, residue classes
+always has a repeated largest modulus, by a theorem of Mirsky and Newman and of Davenport and Rado
+(see \cite{Erd52}; for this and related results on exact covering systems see
+\cite{Zna69,New71,PS02}).
+
+Myerson, Poon and Simpson \cite{MPS07,MPS09} introduced IRDCS, enumerated them for small lengths
+and showed that an IRDCS of length $n$ exists if and only if $n=11$ or $n\ge17$. The number of IRDCS
+of each length is sequence A123298 of the OEIS \cite{OEIS}. Their existence proof for large $n$ uses
+\emph{doubling} \cite[Section~2]{MPS09}: if $C$ is an IRDCS of length $k$, then
+$\{(1,2)\}\cup\{(2c,2d):(c,d)\in C\}$ is an IRDCS of length $2k$ and of length $2k+1$ (the odd
+integers form the class $(1,2)$, and the even integers $2t$ carry a scaled copy of $C$). Doubling
+always introduces the modulus~$2$. In a list of problems that might benefit from computational
+experiments, Myerson asked the following question \cite{MO462981}, where a \emph{cover} is an IRDCS
+and $m_1$ is its least modulus.
+
+\begin{quote}
+\emph{Is it true that, for every $n\ge17$, there is a cover of length $n$ with $m_1\ge3$?}
+\end{quote}
+
+\noindent The question was still listed there without an answer on 26 September 2026.
+
+\subsection{Results}
+We answer a slightly stronger question, conditionally on the finite Hypothesis~\HF{} of
+Section~\ref{sec:hyp}.
+
+\begin{theorem}\label{thm:main}
+Assume Hypothesis~\HF. Let $n\ge1$. There is an IRDCS of length $n$ in which every modulus is at
+least $4$ if and only if $n\ge17$.
+\end{theorem}
+
+\begin{corollary}\label{cor:three}
+Assume Hypothesis~\HF. Let $n\ge1$. There is an IRDCS of length $n$ in which every modulus is at
+least $3$ if and only if $n=11$ or $n\ge17$. In particular, the answer to Myerson's question is
+affirmative.
+\end{corollary}
+
+Hypothesis~\HF{} states that $459$ explicit sets of classes, stored as files and pinned by a SHA-256
+manifest, are IRDCS of prescribed lengths $n\le326$ whose moduli have prescribed properties; each of
+them has at most $85$ classes. It is a finite statement that can be checked mechanically; see
+Section~\ref{sec:computer}. The ``only if'' parts use the known fact that among the lengths
+$n\le16$ only $n=11$ admits an IRDCS, and that both IRDCS of length $11$ contain the modulus~$3$
+\cite{MPS09,OEIS}. The part $n\ge17$ of Corollary~\ref{cor:three} also follows from a smaller
+hypothesis with $351$ files (Remark~\ref{rem:H}).
+
+The method also produces IRDCS in which every modulus is divisible by~$3$. Myerson, Poon and Simpson
+asked for which $k$ there is an IRDCS in which every modulus is divisible by~$k$
+\cite[Open Problem~(3)]{MPS09}. Doubling gives $k=2$, and they gave an example of length $129$ for
+$k=3$ \cite{MPS07,MPS09}. Emanuel found an example of length $99$ \cite[Section~2.4.0.1]{Ema11}. An
+example of length $344$ for $k=4$ was posted on MathOverflow in August 2026 \cite{MO462981}.
+
+\begin{theorem}\label{thm:div3}
+Assume Hypothesis~\HT{} of Section~\ref{sec:hyp}. For every $n$ with $98\le n\le107$ or $n\ge109$
+there is an IRDCS of length $n$ in which every modulus is divisible by $3$.
+\end{theorem}
+
+\subsection{Method}
+Split $[n]$ into its residue classes (\emph{lanes}) modulo a small integer $q$. A cover of $[\ell]$,
+where $\ell$ is the size of a lane, can be copied onto the lane by $t\mapsto r+q(t-1)$; a class
+$(c,d)$ becomes the class $(r+q(c-1),qd)$ of $[n]$, with the same number of elements
+(Lemma~\ref{lem:lane}). Putting covers on all lanes gives an IRDCS of length $n$ as soon as the
+moduli coming from different lanes are distinct. We use three such steps:
+\begin{itemize}
+\item \emph{doubling} ($q=2$): the class $(1,2)$ on the odd integers and a copy of a cover on the even
+integers \cite{MPS09};
+\item \emph{three lanes} ($q=3$): the class $(3,3)$ on the multiples of $3$ and copies of two covers on
+the other two lanes. Myerson, Poon and Simpson used this step once, with two covers of the same length
+whose sets of moduli are disjoint \cite{MPS07,MPS09};
+\item \emph{two lanes} ($q=2$), without a single class: copies of two covers on the odd and on the even
+integers.
+\end{itemize}
+The difficulty is to keep the sets of moduli on different lanes disjoint at every step of a recursion.
+We use two families of IRDCS: $\cN$, the IRDCS with no modulus divisible by $3$ (the modulus $2$ is
+allowed), and $\cM$, the IRDCS with every modulus divisible by~$3$. Doubling maps $\cN$ into $\cN$.
+The three-lane step with an $\cM$ cover and an $\cN$ cover maps into $\cM$, because the moduli $3d$
+coming from the two lanes are divisible by $9$ and not divisible by $9$, respectively. The two-lane
+step with an $\cM$ cover and an $\cN$ cover produces pairwise distinct even moduli $2d\ge4$.
+Starting from finitely many certificates, two strong inductions give $\cN$ covers of every length
+$a\ge41$ and $\cM$ covers of every length $n\ge109$, and the two-lane step then gives
+Theorem~\ref{thm:main} for $n\ge217$. The lengths $17\le n\le216$ are covered by direct
+certificates.
+
+\subsection{What is proved by hand and what by computer}
+Following the usual practice for computer-assisted proofs, we separate:
+\begin{enumerate}
+\item the theorems: Section~\ref{sec:intro};
+\item the human proof: Sections~\ref{sec:families}--\ref{sec:proofs}. It is elementary. It uses
+only the explicit recursion of Definition~\ref{def:rule}, and it does not depend on how the
+certificates were found;
+\item the computer-assisted components: the finite Hypotheses~\HF{} and \HT{}
+(Section~\ref{sec:hyp}), and the classical finite enumeration of all IRDCS of length at most $16$
+(prior work, re-checked);
+\item the exact verification procedure: Section~\ref{sec:computer} and Appendix~\ref{app:checker};
+\item the computational environment: Section~\ref{sec:env};
+\item prior work: Section~\ref{sec:prior}; and novelty: Section~\ref{sec:novelty}.
+\end{enumerate}
+Open questions are collected in Section~\ref{sec:questions}.
+
+\section{Notation and two families}\label{sec:families}
+
+Throughout, all letters denote integers. We use $S_n(a,m)$ also for $m=1$ (then $S_n(1,1)=[n]$);
+this case occurs only in Lemma~\ref{lem:lane}. For $n\ge1$ let
+\begin{itemize}
+\item $\cN(n)$ be the set of IRDCS of length $n$ in which no modulus is divisible by $3$;
+\item $\cM(n)$ be the set of IRDCS of length $n$ in which every modulus is divisible by $3$;
+\item $\cP_k(n)$ be the set of IRDCS of length $n$ in which every modulus is at least $k$.
+\end{itemize}
+Every modulus is at least $2$, and a multiple of $3$ that is at least $2$ is at least $3$. Hence
+\begin{equation}\label{eq:MP}
+\cM(n)\subseteq\cP_3(n)\qquad(n\ge1).
+\end{equation}
+
+\begin{lemma}[reflection]\label{lem:reflection}
+Let $C$ be an IRDCS of length $n$. For $(a,m)\in C$ let $a^*$ be the integer with $1\le a^*\le m$ and
+$a^*\equiv n+1-a\pmod m$. Then $C^*=\{(a^*,m):(a,m)\in C\}$ is an IRDCS of length $n$ with
+$\mods(C^*)=\mods(C)$.
+\end{lemma}
+
+\begin{proof}
+The map $x\mapsto n+1-x$ is a bijection of $[n]$ onto itself, and it maps $S_n(a,m)$ onto
+$S_n(a^*,m)$. Hence (C2) and (C3) carry over, and the moduli are unchanged.
+\end{proof}
+
+\section{Lanes and lifting}\label{sec:lanes}
+
+\begin{definition}\label{def:lanes}
+Let $q\ge2$, $1\le r\le q$ and $n\ge r$. The \emph{lane} of residue $r$ is
+\[
+\Lambda_r=\Lambda_r(n,q)=\{x\in[n]: x\equiv r\pmod q\},
+\]
+its \emph{length} is $\ell_r(n,q)=\fl{(n-r)/q}+1$, and $\varphi_r(t)=r+q(t-1)$. For a finite set $C$ of
+classes we define the \emph{lift}
+\[
+\lift_{q,r}(C)=\{(r+q(c-1),\,qd):\ (c,d)\in C\}.
+\]
+\end{definition}
+
+\begin{lemma}\label{lem:lanes}
+Let $q\ge2$, $1\le r\le q$ and $n\ge r$.
+\begin{enumerate}
+\item[(a)] $\varphi_r$ is a bijection from $[\ell_r(n,q)]$ onto $\Lambda_r(n,q)$.
+\item[(b)] If $n\ge q$, the lanes $\Lambda_1(n,q),\dots,\Lambda_q(n,q)$ partition $[n]$.
+\item[(c)] $\ell_r(n,q)=\fl{(n+q-r)/q}$. In particular $\ell_1(n,2)=\cl{n/2}$, $\ell_2(n,2)=\fl{n/2}$,
+$\ell_1(n,3)=\cl{n/3}$, $\ell_2(n,3)=\fl{(n+1)/3}$ and $\ell_3(n,3)=\fl{n/3}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Write $\ell=\ell_r(n,q)$. For $t\in[\ell]$ the integer $x=\varphi_r(t)$ satisfies
+$1\le r\le x\le r+q\fl{(n-r)/q}\le n$ and $x\equiv r\pmod q$, and $\varphi_r$ is injective.
+Conversely, if $x\in\Lambda_r$ then $q$ divides $x-r$ and $x-r\ge1-q>-q$, so $x-r=q(t-1)$ with an
+integer $t\ge1$; moreover $t-1\le (n-r)/q$ gives $t\le\ell$.
+(b) Every $x\in[n]$ is congruent modulo $q$ to exactly one $r\in[q]$, and $n\ge q$ ensures that every
+$\Lambda_r$ is defined.
+(c) $\fl{(n-r)/q}+1=\fl{(n-r+q)/q}$, and $\fl{(n+q-1)/q}=\cl{n/q}$.
+\end{proof}
+
+\begin{lemma}[lane lemma]\label{lem:lane}
+Let $q\ge2$, $1\le r\le q$, $n\ge r$ and $\ell=\ell_r(n,q)$. Let $c,d$ be integers with $d\ge1$ and
+$1\le c\le d$, and put $A=r+q(c-1)$ and $M=qd$. Then $1\le A\le M$ and
+\[
+S_n(A,M)=\varphi_r\bigl(S_\ell(c,d)\bigr).
+\]
+In particular $S_n(A,M)\subseteq\Lambda_r(n,q)$ and $|S_n(A,M)|=|S_\ell(c,d)|$.
+\end{lemma}
+
+\begin{proof}
+We have $A\ge r\ge1$ and $A\le q+q(c-1)=qc\le qd=M$. If $t\in S_\ell(c,d)$, then
+$x=\varphi_r(t)\in[n]$ by Lemma~\ref{lem:lanes}(a), and $x-A=q(t-c)$ is divisible by $qd$, so
+$x\in S_n(A,M)$. Conversely, let $x\in S_n(A,M)$. Since $q$ divides $M$ and $A\equiv r\pmod q$, we
+get $x\equiv r\pmod q$, so $x\in\Lambda_r$; this is the point at which a lifted class is prevented
+from meeting another lane. By Lemma~\ref{lem:lanes}(a), $x=\varphi_r(t)$ for some $t\in[\ell]$, and
+$qd\mid x-A=q(t-c)$ gives $d\mid t-c$, so $t\in S_\ell(c,d)$. The last statement holds because
+$\varphi_r$ is injective.
+\end{proof}
+
+The case $c=d=1$ of Lemma~\ref{lem:lane} says that the single class $(r,q)$ is the whole lane:
+$S_n(r,q)=\Lambda_r(n,q)$, with $\ell_r(n,q)$ elements.
+
+\begin{corollary}[lifting a cover]\label{cor:lift}
+Let $q\ge2$, $1\le r\le q$ and $n\ge r$, and let $C$ be an IRDCS of length $\ell_r(n,q)$. Then
+$\lift_{q,r}(C)$ is a set of classes with the pairwise distinct moduli $qd$, $d\in\mods(C)$, each at
+least $2q$. The sets $S_n(A,M)$, $(A,M)\in\lift_{q,r}(C)$, partition $\Lambda_r(n,q)$, and each of them
+has at least two elements.
+\end{corollary}
+
+\begin{proof}
+Every $(c,d)\in C$ is a class, so $d\ge2$ and $1\le c\le d$, and Lemma~\ref{lem:lane} shows that
+$(r+q(c-1),qd)$ is a class with modulus $qd\ge2q$. The map $d\mapsto qd$ is injective, so the moduli
+are pairwise distinct. By (C2) the sets $S_\ell(c,d)$, $(c,d)\in C$, partition $[\ell]$; the bijection
+$\varphi_r$ carries this partition onto a partition of $\Lambda_r$, and Lemma~\ref{lem:lane}
+identifies the images with the sets $S_n(A,M)$ and shows that their sizes are those of the
+$S_\ell(c,d)$, which are at least $2$ by (C3).
+\end{proof}
+
+\begin{lemma}[assembly]\label{lem:assembly}
+Let $q\ge2$ and $n\ge q$. For each $r\in[q]$ let $F_r$ be a finite set of classes such that the sets
+$S_n(A,M)$, $(A,M)\in F_r$, partition $\Lambda_r(n,q)$ and each has at least two elements. If the
+moduli of all classes in $F_1\cup\dots\cup F_q$ are pairwise distinct, then $F_1\cup\dots\cup F_q$ is
+an IRDCS of length $n$.
+\end{lemma}
+
+\begin{proof}
+(C1) and (C3) hold by assumption; distinct moduli also ensure that no class belongs to two of the
+sets $F_r$. For (C2), let $x\in[n]$. By Lemma~\ref{lem:lanes}(b), $x$ lies in exactly one lane
+$\Lambda_r$, hence in exactly one class of $F_r$. It lies in no class of $F_{r'}$ with $r'\ne r$,
+because such a class meets $[n]$ only inside $\Lambda_{r'}$, which is disjoint from $\Lambda_r$.
+\end{proof}
+
+\section{Three recursion steps}\label{sec:steps}
+
+\begin{proposition}[doubling]\label{prop:double}
+Let $n\ge3$ and $C\in\cN(\fl{n/2})$. Then
+\[
+D(C)=\{(1,2)\}\cup\{(2c,2d):\ (c,d)\in C\}\ \in\ \cN(n).
+\]
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lem:assembly} with $q=2$, $F_1=\{(1,2)\}$ and $F_2=\lift_{2,2}(C)$, which is the second
+set in the definition of $D(C)$. The class $(1,2)$ is the lane $\Lambda_1$, which has
+$\cl{n/2}\ge2$ elements; $F_2$ is handled by Corollary~\ref{cor:lift}, since $\ell_2(n,2)=\fl{n/2}$.
+The moduli are $2$ and the numbers $2d$, $d\in\mods(C)$; these are pairwise distinct because
+$2d\ge4$. No modulus is divisible by $3$: $3\nmid2$, and $3\mid2d$ would imply $3\mid d$.
+\end{proof}
+
+This is the doubling of Myerson, Poon and Simpson \cite{MPS09}, which they apply to arbitrary IRDCS;
+the only point here is that it preserves the family $\cN$.
+
+\begin{proposition}[three lanes]\label{prop:three}
+Let $n\ge6$, $C_M\in\cM(\cl{n/3})$ and $C_N\in\cN(\fl{(n+1)/3})$. Then
+\[
+T(C_M,C_N)=\{(3,3)\}\cup\{(3c-2,3d):\ (c,d)\in C_M\}\cup\{(3c-1,3d):\ (c,d)\in C_N\}\ \in\ \cM(n).
+\]
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lem:assembly} with $q=3$, $F_3=\{(3,3)\}$, $F_1=\lift_{3,1}(C_M)$ and
+$F_2=\lift_{3,2}(C_N)$. The class $(3,3)$ is the lane $\Lambda_3$, which has $\fl{n/3}\ge2$ elements;
+$F_1$ and $F_2$ are handled by Corollary~\ref{cor:lift} and Lemma~\ref{lem:lanes}(c). Every modulus
+is divisible by $3$. The moduli $3d$ with $d\in\mods(C_M)$ are divisible by $9$, since $3\mid d$. The
+moduli $3d$ with $d\in\mods(C_N)$ are not divisible by $9$, since $3\nmid d$, and they are at least $6$.
+Hence the modulus $3$ and the two groups of lifted moduli are pairwise disjoint, and within each group
+the moduli are distinct by Corollary~\ref{cor:lift}.
+\end{proof}
+
+Myerson, Poon and Simpson \cite[Open Problem~(3)]{MPS09} (see also \cite{MPS07}) use this step once,
+with two IRDCS of the same length whose sets of moduli are disjoint. The families $\cN$ and $\cM$ make
+the disjointness automatic, so that the step can be iterated.
+
+\begin{proposition}[two lanes]\label{prop:two}
+Let $n\ge2$, $C_M\in\cM(\cl{n/2})$ and $C_N\in\cN(\fl{n/2})$. Then
+\[
+E(C_M,C_N)=\{(2c-1,2d):\ (c,d)\in C_M\}\cup\{(2c,2d):\ (c,d)\in C_N\}
+\]
+is an IRDCS of length $n$ in which every modulus is even and at least $4$.
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lem:assembly} with $q=2$, $F_1=\lift_{2,1}(C_M)$ and $F_2=\lift_{2,2}(C_N)$, using
+Corollary~\ref{cor:lift}. Every modulus has the form $2d$ with $d\ge2$. Within $F_1$ and within $F_2$
+the moduli are distinct by Corollary~\ref{cor:lift}. If $2d=2d'$ with $d\in\mods(C_M)$ and
+$d'\in\mods(C_N)$, then $d=d'$, which is impossible because $3\mid d$ and $3\nmid d'$.
+\end{proof}
+
+\section{The finite hypotheses and two inductions}\label{sec:hyp}
+
+The certificates are files in the repository in which this work was done
+(Section~\ref{sec:computer}). Each file contains a length $n$ and a list of pairs of integers.
+
+\begin{hypothesis}[H4]\label{hyp:H4}
+The $459$ files listed in the manifest of Section~\ref{sec:manifest} contain:
+\begin{enumerate}
+\item[(a)] for every $a$ with $41\le a\le81$, a set $B_N(a)\in\cN(a)$;
+\item[(b)] for every $n$ with $109\le n\le326$, a set $B_M(n)\in\cM(n)$;
+\item[(c)] for every $n$ with $17\le n\le216$, a set $B_4(n)\in\cP_4(n)$.
+\end{enumerate}
+\end{hypothesis}
+
+\begin{hypothesis}[H3]\label{hyp:H3}
+Parts (a) and (b) of \HF{} hold, and
+\begin{enumerate}
+\item[(d)] for every $n$ with $98\le n\le107$, a further file contains a set $B_M(n)\in\cM(n)$.
+\end{enumerate}
+\end{hypothesis}
+
+\noindent Hypothesis~\HT{} concerns $269$ files, $259$ of which belong to \HF.
+
+\begin{definition}[the fixed rule]\label{def:rule}
+Given the sets $B_N$ and $B_M$ of parts (a) and (b), define
+\begin{align*}
+N(a)&=B_N(a) &&(41\le a\le81), & N(a)&=D\bigl(N(\fl{a/2})\bigr) &&(a\ge82),\\
+M(n)&=B_M(n) &&(109\le n\le326), & M(n)&=T\bigl(M(\cl{n/3}),\,N(\fl{(n+1)/3})\bigr) &&(n\ge327),
+\end{align*}
+with $D$ and $T$ as in Propositions~\ref{prop:double} and~\ref{prop:three}.
+\end{definition}
+
+That the right-hand sides are defined, and that the propositions apply to them, is part of the next
+two theorems.
+
+\begin{theorem}\label{thm:A}
+Assume part \textup{(a)} of \HF. For every $a\ge41$, $N(a)$ is defined and $N(a)\in\cN(a)$.
+\end{theorem}
+
+\begin{proof}
+We use strong induction on $a$. For $41\le a\le81$ this is part (a). Let $a\ge82$ and assume the
+statement for all lengths in $[41,a-1]$. Then $a'=\fl{a/2}$ satisfies $41\le a'<a$, so
+$N(a')\in\cN(a')$, and Proposition~\ref{prop:double} (with $n=a\ge3$) gives
+$N(a)=D(N(a'))\in\cN(a)$.
+\end{proof}
+
+\begin{theorem}\label{thm:B}
+Assume parts \textup{(a)} and \textup{(b)} of \HF. For every $n\ge109$, $M(n)$ is defined and
+$M(n)\in\cM(n)$.
+\end{theorem}
+
+\begin{proof}
+We use strong induction on $n$. For $109\le n\le326$ this is part (b). Let $n\ge327$ and assume the
+statement for all lengths in $[109,n-1]$. Put $k=\fl{n/3}$; then $k\ge109$. Since $\cl{n/3}\in\{k,k+1\}$,
+we have $109\le\cl{n/3}\le k+1<3k\le n$, so $M(\cl{n/3})\in\cM(\cl{n/3})$ by the induction
+hypothesis. Moreover $\fl{(n+1)/3}\ge k\ge109\ge41$, so $N(\fl{(n+1)/3})\in\cN(\fl{(n+1)/3})$ by
+Theorem~\ref{thm:A}, which does not depend on the present induction. Since $n\ge6$,
+Proposition~\ref{prop:three} gives $M(n)\in\cM(n)$.
+\end{proof}
+
+\begin{remark}[the base ranges]\label{rem:bases}
+We have $\fl{a/2}\ge41$ if and only if $a\ge82$, and $\fl{n/3}\ge109$ if and only if $n\ge327$. For
+the recursion of Definition~\ref{def:rule} the certificates for $n=325$ and $n=326$ in part (b) are
+redundant: there $\cl{n/3}=109$ and the step of Theorem~\ref{thm:B} would already apply. We keep the
+range $[109,326]$ because the hypothesis was verified and hashed in this form. Solver computations
+indicate that $\cN(40)=\emptyset$ and $\cM(108)=\emptyset$, which would make $41$ and $109$ the
+smallest possible starting points for inductions of this form. We neither use nor claim these
+non-existence statements; see Question~\ref{q:108}.
+\end{remark}
+
+\section{Proofs of the main results}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $17\le n\le216$. Then part (c) of \HF{} gives $B_4(n)\in\cP_4(n)$.
+
+Let $n\ge217$. Then $\cl{n/2}\ge109$ and $\fl{n/2}\ge108\ge41$, so Theorems~\ref{thm:B}
+and~\ref{thm:A} give $M(\cl{n/2})\in\cM(\cl{n/2})$ and $N(\fl{n/2})\in\cN(\fl{n/2})$.
+Proposition~\ref{prop:two} shows that
+\[
+E(n)=E\bigl(M(\cl{n/2}),\,N(\fl{n/2})\bigr)
+\]
+is an IRDCS of length $n$ in which every modulus is at least $4$.
+
+Conversely, let $n\le16$. For $n\le2$ there is no IRDCS of length $n$, since a class $(a,m)$ has
+$a+m\ge3>n$ and hence at most one element in $[n]$. For $3\le n\le10$ and $12\le n\le16$ there is no
+IRDCS of length $n$, and there are exactly two IRDCS of length $11$ \cite{MPS09,OEIS}. These are the
+example $C=\{(1,6),(2,9),(3,3),(4,4),(5,5)\}$ of Section~\ref{sec:intro} and its reflection
+$C^*=\{(5,6),(1,9),(3,3),(4,4),(2,5)\}$ (Lemma~\ref{lem:reflection}), which is different from $C$.
+Both contain the modulus~$3$. These non-existence and counting statements come from complete
+enumerations by computer. They are prior work \cite{MPS09,OEIS}; we have re-checked them with
+several independently written exhaustive enumerations (Section~\ref{sec:beyond}).
+\end{proof}
+
+\begin{remark}\label{rem:sharp4}
+For $a\ge82$ the cover $N(a)$ contains the class $(1,2)$, whose lift to the even lane is $(2,4)$.
+Hence for every $n\ge217$ the cover $E(n)$ contains the modulus~$4$; within this construction the
+bound $4$ cannot be improved (compare Question~\ref{q:minmod}).
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{cor:three}]
+For $n\ge17$ this follows from Theorem~\ref{thm:main}, since $\cP_4(n)\subseteq\cP_3(n)$. For $n=11$
+the example $C$ has the moduli $3,4,5,6,9$. For all other $n$ there is no IRDCS of length $n$ at all
+(see the proof of Theorem~\ref{thm:main}).
+\end{proof}
+
+\begin{remark}[a smaller hypothesis for Corollary~\ref{cor:three}]\label{rem:H}
+The case $n\ge17$ of Corollary~\ref{cor:three} also follows from the following hypothesis \HO,
+which concerns $351$ files: parts (a) and (b) of \HF, and for every $17\le n\le108$ a set in
+$\cP_3(n)$. Indeed, for $n\ge109$ Theorem~\ref{thm:B} and \eqref{eq:MP} give
+$M(n)\in\cM(n)\subseteq\cP_3(n)$. This was the original form of the argument. Of the $459$ files of
+\HF, $345$ also belong to \HO, and $114$ do not: $106$ files for $109\le n\le216$ and the $8$ files of
+Section~\ref{sec:found} that were found for Theorem~\ref{thm:main}.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:div3}]
+For $n\ge109$ this is Theorem~\ref{thm:B}, which uses only parts (a) and (b). For $98\le n\le107$ it is
+part (d) of \HT.
+\end{proof}
+
+The known examples of lengths $129$ \cite{MPS07,MPS09} and $99$ \cite[Section~2.4.0.1]{Ema11} both
+come from one application of the three-lane step, with the class $(3,3)$ on the multiples of $3$ and
+two IRDCS of the same length ($43$ and $33$, respectively) with disjoint sets of moduli on the other two
+lanes.
+
+%%CONTINUE%%
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

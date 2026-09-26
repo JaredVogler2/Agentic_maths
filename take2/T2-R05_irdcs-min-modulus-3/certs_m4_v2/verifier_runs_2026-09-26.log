@@ -1,0 +1,17 @@
+# Repository verifiers on the 8 header-fixed copies certs_m4_v2/nNNNN.json, 2026-09-26 about 11:44 UTC
+# builds in the session scratchpad: gcc 13.3.0 -O2 -Wall -Wextra verifiers/p05_verify.c (no warnings);
+# (cd verifiers/p05_verify_rs && CARGO_TARGET_DIR=<scratch> cargo build --release --offline), rustc 1.94.1;
+# python verifier run with PYTHONDONTWRITEBYTECODE=1 (no files written outside take2/). Exit code 0 = ACCEPT.
+# C  = p05_verify --min-hits 2 --min-modulus 4 FILE
+# py = python3 verifiers/p05_verify.py --min-hits 2 --min-modulus 4 FILE
+# rs = p05_verify_rs --min-hits 2 --min-modulus 4 --path-check --family-check --require-normalized FILE
+# rs5 = p05_verify_rs --min-hits 2 --min-modulus 5 FILE   (negative control: must reject exactly the files with minimum modulus 4, i.e. n = 20 and 98)
+n0020.json C=0 py=0 rs=0 rs5=1
+n0022.json C=0 py=0 rs=0 rs5=0
+n0037.json C=0 py=0 rs=0 rs5=0
+n0079.json C=0 py=0 rs=0 rs5=0
+n0098.json C=0 py=0 rs=0 rs5=1
+n0104.json C=0 py=0 rs=0 rs5=0
+n0133.json C=0 py=0 rs=0 rs5=0
+n0190.json C=0 py=0 rs=0 rs5=0
+# result: all 8 ACCEPT by all three verifiers at minimum modulus 4; the negative control behaves as expected.
