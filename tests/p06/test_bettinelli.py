@@ -52,6 +52,8 @@ SLOW = os.environ.get("P06_SLOW") == "1"
 QUICK = os.environ.get("P06_QUICK") == "1"
 NMAX = 5 if QUICK else (9 if SLOW else 7)
 C_SOURCE = os.path.join(ROOT, "results", "P06", "bettinelli", "bettinelli_stream.c")
+C_SOURCE_LM = os.path.join(ROOT, "results", "P06", "bettinelli", "bettinelli_stream_lm.c")
+R2_F1 = os.path.join(ROOT, "src", "p06", "synth", "r2", "f1.py")
 
 # Bettinelli's figures (n = 8), Bettinelli coordinates: (m1, m2) and (g1, g2).
 FIG1_MAGOG = ((1, 1, 2, 4, 4, 5, 7), (1, 2, 2, 4, 4, 6, 7, 7))
@@ -465,12 +467,83 @@ class TestStatistics(unittest.TestCase):
         for s, st in FROZEN_KR_N3_MAGOG.items():
             self.assertEqual(B.kr_magog(parse(s)), st)
 
+    def test_kr_transfer_formula(self):
+        # (s,t)(Phi(M)) = (t' - delta, s' + eps) with the closed forms of the notes (sec. 5)
+        r = B.kr_transfer_formula(3, min(NMAX, 8))
+        self.assertTrue(r["all_ok"], r["per_n"])
+
+    def test_size_shift(self):
+        r = B.size_shift_check(3, min(NMAX, 8))
+        self.assertTrue(r["all_ok"], r["per_n"])
+
+    def test_stat_transfer_one_sided(self):
+        for row in B.stat_transfer(3, min(NMAX, 7))["per_n"]:
+            self.assertTrue(row["t >= s' always"] and row["s <= t' always"])
+            self.assertEqual(row["swap_exact_by_case"]["3"][0], row["swap_exact_by_case"]["3"][1])
+
+    def test_extreme_fibres(self):
+        for row in B.analysis_n1(3, min(NMAX, 7))["per_n"]:
+            self.assertEqual(row["phi_iotaM_lands_in_iotaG"], 3)
+            self.assertTrue(row["image_equals_{x_1..x_{n-1}=1, g2_{n-2} <= g1_n + 1}"])
+            self.assertTrue(row["row1_max_fibre_all_case2"])
+            self.assertTrue(row["row1_max_fibre_image_is_{col2 max, x_n = n-1, x_{<n} = row 2}"])
+            self.assertEqual(row["distinct_(Magog_row1, Gog_col1)_pairs"], row["total"])
+
     def test_beta_definitions(self):
         # BC statistic: equidistributed on (n,2) (CB12 proved it; research/P06_FROZEN_STATEMENT.md 4.3)
         from collections import Counter
         for n in range(3, 7):
             self.assertEqual(Counter(B.beta_magog(c) for c in gm.iter_magog_trapezoids(n, 2)),
                              Counter(B.beta_gog(d) for d in gm.iter_gog_trapezoids(n, 2)))
+
+
+class TestK3Probes(unittest.TestCase):
+    def test_pair_move_is_phi_in_f1(self):
+        for n in range(3, min(NMAX, 7) + 1):
+            for c in gm.iter_magog_trapezoids(n, 2):
+                kap = B.kappa_magog(B.magog_to_bet(c))
+                x, y = B.pair_move(c[0], c[1], kap)
+                d = tuple((x[i],) + ((y[i] + 1,) if i < n - 1 else ()) for i in range(n))
+                self.assertEqual(d, B.phi(n, c))
+
+    def test_matching_routine(self):
+        try:
+            import networkx as nx
+        except ImportError:
+            self.skipTest("networkx missing")
+        import random
+        rng = random.Random(20260926)
+        for _ in range(100):
+            L, R, p = rng.randint(1, 25), rng.randint(1, 25), rng.random() * 0.3
+            adj = {("L", i): sorted({("R", j) for j in range(R) if rng.random() < p}) for i in range(L)}
+            G = nx.Graph()
+            G.add_nodes_from(adj)
+            G.add_nodes_from(("R", j) for j in range(R))
+            G.add_edges_from((u, v) for u, vs in adj.items() for v in vs)
+            m = nx.bipartite.hopcroft_karp_matching(G, top_nodes=list(adj))
+            self.assertEqual(B._max_bipartite_matching(adj), sum(1 for k in m if k[0] == "L"))
+
+    def test_routes_fail_at_n4(self):
+        # composing k = 2 box moves (any pivots, either route) cannot give a bijection at n = 4
+        rows = {(r["route"], r["n"]): r for r in B.analysis_k3_routes(4, 4)["per_route_n"]}
+        self.assertEqual(rows[("A", 4)]["magog_without_valid_candidate"], 8)
+        self.assertEqual(rows[("A", 4)]["max_matching"], 32)
+        self.assertEqual(rows[("B", 4)]["magog_without_valid_candidate"], 8)
+        self.assertEqual(rows[("B", 4)]["max_matching"], 27)
+        self.assertEqual(rows[("A+B", 4)]["gog_reached"], 40)          # even the union misses 2 Gogs
+        self.assertEqual(rows[("A+B", 4)]["max_matching"], 37)
+
+    def test_core_obstruction(self):
+        # crossed identity on the first p columns of doubly bug-free Magogs: impossible for p >= n-3
+        for row in B.analysis_k3_core(5, 6 if QUICK else 7)["per_n"]:
+            self.assertEqual(row["largest_unobstructed_p"], row["n"] - 4)
+
+
+@unittest.skipUnless(os.path.exists(R2_F1), "R2's module is missing")
+class TestCompareR2(unittest.TestCase):
+    def test_agree(self):
+        r = B.compare_r2(3, min(NMAX, 7))
+        self.assertTrue(r["all_agree"], [x for x in r["per_n"] if not x["all_agree"]][:1])
 
 
 @unittest.skipUnless(shutil.which("gcc") and os.path.exists(C_SOURCE), "gcc or the C source is missing")
@@ -523,6 +596,86 @@ class TestCStreamVerifier(unittest.TestCase):
         subprocess.run(["gcc", "-O2", "-o", exe, bad], check=True)
         r = subprocess.run([exe, "6"], capture_output=True, text=True)
         self.assertEqual(r.returncode, 1)
+
+
+@unittest.skipUnless(shutil.which("gcc") and os.path.exists(C_SOURCE) and os.path.exists(C_SOURCE_LM),
+                     "gcc or a C source is missing")
+class TestCStreamVerifierLM(unittest.TestCase):
+    """The second streaming verifier (local-move form, F1 validity, row-by-row enumeration)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.mkdtemp(prefix="p06_bett_lm_")
+        cls.exe = os.path.join(cls.tmp, "lm")
+        cls.exe1 = os.path.join(cls.tmp, "s1")
+        subprocess.run(["gcc", "-O2", "-o", cls.exe, C_SOURCE_LM], check=True)
+        subprocess.run(["gcc", "-O2", "-o", cls.exe1, C_SOURCE], check=True)
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    @staticmethod
+    def run_exe(exe, *args):
+        r = subprocess.run([exe, *map(str, args)], capture_output=True, text=True)
+        return r.returncode, [json.loads(ln) for ln in r.stdout.splitlines() if ln.strip()]
+
+    def test_same_digests_as_first_verifier(self):
+        for n in range(3, min(NMAX, 9) + 1):
+            c2, out2 = self.run_exe(self.exe, n)
+            c1, out1 = self.run_exe(self.exe1, n)
+            self.assertEqual((c1, c2), (0, 0))
+            for s1, s2 in zip(out1[:2], out2[:2]):
+                self.assertEqual(s2["count"], gm.count_gog_dp(n, 2))
+                self.assertEqual(s2["errors"], 0)
+                for key in ("side", "count", "cases", "kappa", "raw_fnv_sum", "raw_fnv_xor"):
+                    self.assertEqual(s1[key], s2[key], (n, key))
+
+    def test_splits_add_up(self):
+        n = 8
+        _, full = self.run_exe(self.exe, n)
+        parts = [self.run_exe(self.exe, n, "--split", f"{r}/3")[1] for r in range(3)]
+        for side in (0, 1):
+            self.assertEqual(sum(p[side]["count"] for p in parts), full[side]["count"])
+            ssum = sum(int(p[side]["raw_fnv_sum"], 16) for p in parts) % (1 << 64)
+            self.assertEqual(f"{ssum:016x}", full[side]["raw_fnv_sum"])
+
+    def test_lm_catches_planted_bugs(self):
+        with open(C_SOURCE_LM) as f:
+            orig = f.read()
+        for old, new in (("x[j + 2] = p - 2;", "x[j + 2] = p - 1;"),
+                         ("x[N] = m2[N] + 1;", "x[N] = m2[N] + 2;"),
+                         ("if (g2[j - 1] <= next + 1) return j;", "if (g2[j - 1] <= next) return j;")):
+            src = orig.replace(old, new, 1)
+            self.assertNotEqual(src, orig, old)
+            bad = os.path.join(self.tmp, "bad.c")
+            with open(bad, "w") as f:
+                f.write(src)
+            exe = os.path.join(self.tmp, "bad")
+            subprocess.run(["gcc", "-O2", "-o", exe, bad], check=True)
+            r = subprocess.run([exe, "6"], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 1, old)
+
+
+class TestStreamSummary(unittest.TestCase):
+    def test_detects_mismatch(self):
+        tmp = tempfile.mkdtemp(prefix="p06_bett_sum_")
+        try:
+            def log(name, impl, side, digest, count=35):
+                p = os.path.join(tmp, name)
+                with open(p, "w") as f:
+                    f.write(json.dumps({"header": True, "impl": impl, "source_sha256": "x", "command": "c"}) + "\n")
+                    f.write(json.dumps({"side": side, "n": 4, "count": count, "errors": 0, "cases": [2, 20, 13],
+                                        "kappa": {"2": 2, "3": 20, "4": 13}, "raw_fnv_sum": digest,
+                                        "raw_fnv_xor": "0", "split": "0/1"}) + "\n")
+                    f.write(json.dumps({"exit": 0, "wall_seconds": 0.1}) + "\n")
+                return p
+            good = [log("a.jsonl", "i1", "magog", "5"), log("b.jsonl", "i1", "gog", "5")]
+            self.assertTrue(B.stream_summary(good)["all_ok"])
+            self.assertFalse(B.stream_summary(good + [log("c.jsonl", "i2", "magog", "6")])["all_ok"])
+            self.assertFalse(B.stream_summary([log("d.jsonl", "i1", "magog", "5", count=34)])["all_ok"])
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
 
 
 if __name__ == "__main__":

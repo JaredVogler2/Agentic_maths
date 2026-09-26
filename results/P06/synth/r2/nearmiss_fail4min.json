@@ -1,0 +1,3274 @@
+[
+ {
+  "group": "fail4-min",
+  "direction": "Magog->Gog",
+  "run": "Fkms_d4c6b",
+  "desc": "S2(+1 from k-1, end:last) ; F01",
+  "cost": 3,
+  "fail4_engine": 7,
+  "ops": [
+   {
+    "kind": 3,
+    "i": 2,
+    "j": 2,
+    "al": 0,
+    "de": 0,
+    "tau": 1,
+    "tau2": 0,
+    "sP": 0,
+    "sQ": 0,
+    "E": 1,
+    "bc": 0,
+    "bo": 0,
+    "bv": 0,
+    "atau": 0,
+    "asP": 0,
+    "asQ": 0,
+    "cost": 2,
+    "id": 246,
+    "km": 1,
+    "ko": -1
+   },
+   {
+    "kind": 1,
+    "i": 0,
+    "j": 1,
+    "bc": 0,
+    "bo": 0,
+    "bv": 0,
+    "atau": 0,
+    "asP": 0,
+    "asQ": 0,
+    "cost": 1,
+    "id": 20,
+    "km": 0,
+    "ko": 0,
+    "al": 1,
+    "de": 1,
+    "tau": 0,
+    "tau2": 0,
+    "sP": -1,
+    "sQ": -2,
+    "E": 0
+   }
+  ],
+  "split": {
+   "4": {
+    "total": 42,
+    "invalid": 7,
+    "in_collisions": 0,
+    "good": 35,
+    "END": {
+     "size": 40,
+     "failing": 7
+    },
+    "CONFLICT": {
+     "size": 2,
+     "failing": 0
+    }
+   },
+   "5": {
+    "total": 387,
+    "invalid": 303,
+    "in_collisions": 0,
+    "good": 84,
+    "END": {
+     "size": 334,
+     "failing": 254
+    },
+    "CONFLICT": {
+     "size": 53,
+     "failing": 49
+    }
+   },
+   "6": {
+    "total": 4862,
+    "invalid": 4680,
+    "in_collisions": 0,
+    "good": 182,
+    "END": {
+     "size": 3733,
+     "failing": 3559
+    },
+    "CONFLICT": {
+     "size": 1129,
+     "failing": 1121
+    }
+   },
+   "7": {
+    "total": 76505,
+    "invalid": 76127,
+    "in_collisions": 0,
+    "good": 378,
+    "END": {
+     "size": 52462,
+     "failing": 52100
+    },
+    "CONFLICT": {
+     "size": 24043,
+     "failing": 24027
+    }
+   }
+  },
+  "analysis": {
+   "4": {
+    "total": 42,
+    "invalid": 7,
+    "objects_in_collisions": 0,
+    "good (valid, unshared)": 35,
+    "top_violations": [
+     [
+      [
+       "bound",
+       2,
+       1
+      ],
+      7
+     ]
+    ],
+    "top_failing_configs": [
+     [
+      [
+       "nobug01",
+       "nobug12",
+       "a_{n-1}<a_n",
+       "b_{n-2}=b_{n-1}"
+      ],
+      3,
+      15
+     ],
+     [
+      [
+       "nobug01",
+       "nobug12",
+       "a_{n-1}=a_n",
+       "b_{n-2}=b_{n-1}"
+      ],
+      2,
+      9
+     ],
+     [
+      [
+       "nobug01",
+       "nobug12",
+       "a_{n-1}=a_n",
+       "b_{n-2}<b_{n-1}"
+      ],
+      1,
+      7
+     ],
+     [
+      [
+       "nobug01",
+       "nobug12",
+       "a_{n-1}<a_n",
+       "b_{n-2}<b_{n-1}"
+      ],
+      1,
+      9
+     ]
+    ]
+   },
+   "5": {
+    "total": 387,
+    "invalid": 303,
+    "objects_in_collisions": 0,
+    "good (valid, unshared)": 84,
+    "top_violations": [
+     [
+      [
+       "G:le",
+       1,
+       2
+      ],
+      217
+     ],
+     [
+      [
+       "G:jump",
+       1,
+       2
+      ],
+      180
+     ],
+     [
+      [
+       "G:jump",
+       1,
+       1
+      ],
+      119
+     ],
+     [
+      [
+       "G:le",
+       1,
+       1
+      ],
+      102
+     ],
+     [
+      [
+       "bound",
+       2,
+       1
+      ],
+      28
+     ]
+    ],
+    "top_failing_configs": [
+     [
+      [
+       "nobug01",
+       "nobug12",
+       "a_{n-1}<a_n",
+       "b_{n-2}=b_{n-1}"
+      ],
+      82,
+      112
+     ],
+     [
+      [
+       "nobug01",
+       "nobug12",
+       "a_{n-1}<a_n",
+       "b_{n-2}<b_{n-1}"
+      ],
+      75,
+      94
+     ],
+     [
+      [
+       "nobug01",
+       "nobug12",
+       "a_{n-1}=a_n",
+       "b_{n-2}<b_{n-1}"
+      ],
+      51,
+      65
+     ],
+     [
+      [
+       "nobug01",
+       "nobug12",
+       "a_{n-1}=a_n",
+       "b_{n-2}=b_{n-1}"
+      ],
+      46,
+      63
+     ],
+     [
+      [
+       "bug01@end-1",
+       "nobug12",
+       "a_{n-1}<a_n",
+       "b_{n-2}<b_{n-1}"
+      ],
+      11,
+      13
+     ],
+     [
+      [
+       "bug01@end-1",
+       "nobug12",
+       "a_{n-1}=a_n",
+       "b_{n-2}<b_{n-1}"
+      ],
+      10,
+      12
+     ]
+    ]
+   },
+   "6": {
+    "total": 4862,
+    "invalid": 4680,
+    "objects_in_collisions": 0,
+    "good (valid, unshared)": 182,
+    "top_violations": [
+     [
+      [
+       "G:le",
+       1,
+       2
+      ],
+      3856
+     ],
+     [
+      [
+       "G:jump",
+       1,
+       2
+      ],
+      3572
+     ],
+     [
+      [
+       "G:le",
+       1,
+       3
+      ],
+      2741
+     ],
+     [
+      [
+       "G:jump",
+       1,
+       1
+      ],
+      2436
+     ],
+     [
+      [
+       "G:jump",
+       1,
+       3
+      ],
+      2313
+     ],
+     [
+      [
+       "G:le",
+       1,
+       1
+      ],
+      2204
+     ]
+    ],
+    "top_failing_configs": [
+     [
+      [
+       "nobug01",
+       "nobug12",
+       "a_{n-1}<a_n",
+       "b_{n-2}<b_{n-1}"
+      ],
+      1152,
+      1193
+     ],
+     [
+      [
+       "nobug01",
+       "nobug12",
+       "a_{n-1}<a_n",
+       "b_{n-2}=b_{n-1}"
+      ],
+      1084,
+      1150
+     ],
+     [
+      [
+       "nobug01",
+       "nobug12",
+       "a_{n-1}=a_n",
+       "b_{n-2}<b_{n-1}"
+      ],
+      740,
+      770
+     ],
+     [
+      [
+       "nobug01",
+       "nobug12",
+       "a_{n-1}=a_n",
+       "b_{n-2}=b_{n-1}"
+      ],
+      583,
+      620
+     ],
+     [
+      [
+       "bug01@end-1",
+       "nobug12",
+       "a_{n-1}<a_n",
+       "b_{n-2}<b_{n-1}"
+      ],
+      173,
+      177
+     ],
+     [
+      [
+       "bug01@end-1",
+       "nobug12",
+       "a_{n-1}=a_n",
+       "b_{n-2}<b_{n-1}"
+      ],
+      150,
+      154
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "group": "fail4-min",
+  "direction": "Magog->Gog",
+  "run": "FB_d3c8b",
+  "desc": "F01 ; B12(tau=1,sP=-2,E=1) ; F12(tau=1)",
+  "cost": 8,
+  "fail4_engine": 7,
+  "ops": [
+   {
+    "kind": 1,
+    "i": 0,
+    "j": 1,
+    "bc": 0,
+    "bo": 0,
+    "bv": 0,
+    "atau": 0,
+    "asP": 0,
+    "asQ": 0,
+    "cost": 1,
+    "id": 212,
+    "km": 0,
+    "ko": 0,
+    "al": 1,
+    "de": 1,
+    "tau": 0,
+    "tau2": 0,
+    "sP": -1,
+    "sQ": -2,
+    "E": 0
+   },
+   {
+    "kind": 2,
+    "i": 1,
+    "j": 2,
+    "bc": 0,
+    "bo": 0,
+    "bv": 0,
+    "atau": 0,
+    "asP": 0,
+    "asQ": 0,
+    "cost": 5,
+    "id": 2668,
+    "km": 0,
+    "ko": 0,
+    "al": 1,
+    "de": 0,
+    "tau": 1,
+    "tau2": 0,
+    "sP": -2,
+    "sQ": -2,
+    "E": 1
+   },
+   {
+    "kind": 1,
+    "i": 1,
+    "j": 2,
+    "bc": 0,
+    "bo": 0,
+    "bv": 0,
+    "atau": 0,
+    "asP": 0,
+    "asQ": 0,
+    "cost": 2,
+    "id": 692,
+    "km": 0,
+    "ko": 0,
+    "al": 1,
+    "de": 1,
+    "tau": 1,
+    "tau2": 0,
+    "sP": -1,
+    "sQ": -2,
+    "E": 0
+   }
+  ],
+  "split": {
+   "4": {
+    "total": 42,
+    "invalid": 7,
+    "in_collisions": 0,
+    "good": 35,
+    "END": {
+     "size": 40,
+     "failing": 7
+    },
+    "CONFLICT": {
+     "size": 2,
+     "failing": 0
+    }
+   },
+   "5": {
+    "total": 387,
+    "invalid": 275,
+    "in_collisions": 14,
+    "good": 98,
+    "END": {
+     "size": 334,
+     "failing": 241
+    },
+    "CONFLICT": {
+     "size": 53,
+     "failing": 48
+    }
+   },
+   "6": {
+    "total": 4862,
+    "invalid": 4519,
+    "in_collisions": 46,
+    "good": 297,
+    "END": {
+     "size": 3733,
+     "failing": 3486
+    },
+    "CONFLICT": {
+     "size": 1129,
+     "failing": 1079
+    }
+   },
+   "7": {
+    "total": 76505,
+    "invalid": 75495,
+    "in_collisions": 126,
+    "good": 884,
+    "END": {
+     "size": 52462,
+     "failing": 51835
+    },
+    "CONFLICT": {
+     "size": 24043,
+     "failing": 23786
+    }
+   }
+  },
+  "analysis": {
+   "4": {
+    "total": 42,
+    "invalid": 7,
+    "objects_in_collisions": 0,
+    "good (valid, unshared)": 35,
+    "top_violations": [
+     [
+      [
+       "bound",
+       2,
+       1
+      ],
+      7
+     ]
+    ],
+    "top_failing_configs": [
+     [
+      [
+       "nobug01",
+       "nobug12",
+       "a_{n-1}<a_n",
+       "b_{n-2}=b_{n-1}"
+      ],
+      3,
+      15
+     ],
+     [
+      [
+       "nobug01",
+       "nobug12",
+       "a_{n-1}=a_n",
+       "b_{n-2}=b_{n-1}"
+      ],
+      2,
+      9
+     ],
+     [
+      [
+       "nobug01",
+       "nobug12",
+       "a_{n-1}=a_n",
+       "b_{n-2}<b_{n-1}"
+      ],
+      1,
+      7
+     ],
+     [
+      [
+       "nobug01",
+       "nobug12",
+       "a_{n-1}<a_n",
+       "b_{n-2}<b_{n-1}"
+      ],
+      1,
+      9
+     ]
+    ]
+   },
+   "5": {
+    "total": 387,
+    "invalid": 275,
+    "objects_in_collisions": 14,
+    "good (valid, unshared)": 98,
+    "top_violations": [
+     [
+      [
+       "mono",
+       1,
+       1
+      ],
+      180
+     ],
+     [
+      [
+       "G:le",
+       0,
+       1
+      ],
+      154
+     ],
+     [
+      [
+       "G:jump",
+       0,
+       1
+      ],
+      148
+     ],
+     [
+      [
+       "G:le",
+       1,
+       2
+      ],
+      133
+     ],
+     [
+      [
+       "G:le",
+       0,
+       2
+      ],
+      42
+     ],
+     [
+      [
+       "bound",
+       2,
+       1
+      ],
+      28
+     ]
+    ],
+    "top_failing_configs": [
+     [
+      [
+       "nobug01",
+       "nobug12",
+       "a_{n-1}<a_n",
+       "b_{n-2}=b_{n-1}"
+      ],
+      72,
+      112
+     ],
+     [
+      [
+       "nobug01",
+       "nobug12",
+       "a_{n-1}<a_n",
+       "b_{n-2}<b_{n-1}"
+      ],
+      65,
+      94
+     ],
+     [
+      [
+       "nobug01",
+       "nobug12",
+       "a_{n-1}=a_n",
+       "b_{n-2}<b_{n-1}"
+      ],
+      47,
+      65
+     ],
+     [
+      [
+       "nobug01",
+       "nobug12",
+       "a_{n-1}=a_n",
+       "b_{n-2}=b_{n-1}"
+      ],
+      43,
+      63
+     ],
+     [
+      [
+       "bug01@end-1",
+       "nobug12",
+       "a_{n-1}=a_n",
+       "b_{n-2}<b_{n-1}"
+      ],
+      10,
+      12
+     ],
+     [
+      [
+       "bug01@end-1",
+       "nobug12",
+       "a_{n-1}<a_n",
+       "b_{n-2}<b_{n-1}"
+      ],
+      10,
+      13
+     ]
+    ]
+   },
+   "6": {
+    "total": 4862,
+    "invalid": 4519,
+    "objects_in_collisions": 46,
+    "good (valid, unshared)": 297,
+    "top_violations": [
+     [
+      [
+       "G:le",
+       0,
+       1
+      ],
+      3234
+     ],
+     [
+      [
+       "G:le",
+       1,
+       3
+      ],
+      3199
+     ],
+     [
+      [
+       "G:jump",
+       0,
+       1
+      ],
+      3141
+     ],
+     [
+      [
+       "G:le",
+       0,
+       2
+      ],
+      2464
+     ],
+     [
+      [
+       "mono",
+       1,
+       2
+      ],
+      2313
+     ],
+     [
+      [
+       "G:jump",
+       0,
+       2
+      ],
+      2079
+     ]
+    ],
+    "top_failing_configs": [
+     [
+      [
+       "nobug01",
+       "nobug12",
+       "a_{n-1}<a_n",
+       "b_{n-2}<b_{n-1}"
+      ],
+      1105,
+      1193
+     ],
+     [
+      [
+       "nobug01",
+       "nobug12",
+       "a_{n-1}<a_n",
+       "b_{n-2}=b_{n-1}"
+      ],
+      1037,
+      1150
+     ],
+     [
+      [
+       "nobug01",
+       "nobug12",
+       "a_{n-1}=a_n",
+       "b_{n-2}<b_{n-1}"
+      ],
+      727,
+      770
+     ],
+     [
+      [
+       "nobug01",
+       "nobug12",
+       "a_{n-1}=a_n",
+       "b_{n-2}=b_{n-1}"
+      ],
+      573,
+      620
+     ],
+     [
+      [
+       "bug01@end-1",
+       "nobug12",
+       "a_{n-1}<a_n",
+       "b_{n-2}<b_{n-1}"
+      ],
+      163,
+      177
+     ],
+     [
+      [
+       "bug01@end-1",
+       "nobug12",
+       "a_{n-1}=a_n",
+       "b_{n-2}<b_{n-1}"
+      ],
+      131,
+      154
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "group": "fail4-min",
+  "direction": "Gog->Magog",
+  "run": "BF_d3c8b",
+  "desc": "F12(de=0,sQ=-3,E=1) ; B12(de=-1) ; B01",
+  "cost": 8,
+  "fail4_engine": 7,
+  "ops": [
+   {
+    "kind": 1,
+    "i": 1,
+    "j": 2,
+    "bc": 0,
+    "bo": 0,
+    "bv": 0,
+    "atau": 0,
+    "asP": 0,
+    "asQ": 0,
+    "cost": 5,
+    "id": 497,
+    "km": 0,
+    "ko": 0,
+    "al": 1,
+    "de": 0,
+    "tau": 0,
+    "tau2": 0,
+    "sP": -1,
+    "sQ": -3,
+    "E": 1
+   },
+   {
+    "kind": 2,
+    "i": 1,
+    "j": 2,
+    "bc": 0,
+    "bo": 0,
+    "bv": 0,
+    "atau": 0,
+    "asP": 0,
+    "asQ": 0,
+    "cost": 2,
+    "id": 2535,
+    "km": 0,
+    "ko": 0,
+    "al": 1,
+    "de": -1,
+    "tau": 0,
+    "tau2": 0,
+    "sP": -1,
+    "sQ": -2,
+    "E": 0
+   },
+   {
+    "kind": 2,
+    "i": 0,
+    "j": 1,
+    "bc": 0,
+    "bo": 0,
+    "bv": 0,
+    "atau": 0,
+    "asP": 0,
+    "asQ": 0,
+    "cost": 1,
+    "id": 2319,
+    "km": 0,
+    "ko": 0,
+    "al": 1,
+    "de": 0,
+    "tau": 0,
+    "tau2": 0,
+    "sP": -1,
+    "sQ": -2,
+    "E": 0
+   }
+  ],
+  "split": {
+   "4": {
+    "total": 42,
+    "invalid": 7,
+    "in_collisions": 0,
+    "good": 35,
+    "END": {
+     "size": 40,
+     "failing": 7
+    },
+    "CONFLICT": {
+     "size": 2,
+     "failing": 0
+    }
+   },
+   "5": {
+    "total": 387,
+    "invalid": 219,
+    "in_collisions": 0,
+    "good": 168,
+    "END": {
+     "size": 350,
+     "failing": 201
+    },
+    "CONFLICT": {
+     "size": 37,
+     "failing": 18
+    }
+   },
+   "6": {
+    "total": 4862,
+    "invalid": 3947,
+    "in_collisions": 0,
+    "good": 915,
+    "END": {
+     "size": 4166,
+     "failing": 3408
+    },
+    "CONFLICT": {
+     "size": 696,
+     "failing": 539
+    }
+   },
+   "7": {
+    "total": 76505,
+    "invalid": 71125,
+    "in_collisions": 194,
+    "good": 5186,
+    "END": {
+     "size": 62312,
+     "failing": 58382
+    },
+    "CONFLICT": {
+     "size": 14193,
+     "failing": 12937
+    }
+   }
+  },
+  "analysis": {
+   "4": {
+    "total": 42,
+    "invalid": 7,
+    "objects_in_collisions": 0,
+    "good (valid, unshared)": 35,
+    "top_violations": [
+     [
+      [
+       "M:le",
+       1,
+       1
+      ],
+      7
+     ],
+     [
+      [
+       "bound",
+       2,
+       1
+      ],
+      7
+     ],
+     [
+      [
+       "mono",
+       0,
+       1
+      ],
+      1
+     ],
+     [
+      [
+       "mono",
+       0,
+       2
+      ],
+      1
+     ]
+    ],
+    "top_failing_configs": [
+     [
+      [
+       "K01=end-0",
+       "K12=end-0",
+       "x_n<y_{n-1}+1",
+       "y_{n-1}=z_{n-2}+1"
+      ],
+      3,
+      16
+     ],
+     [
+      [
+       "K01=end-0",
+       "K12=end-0",
+       "x_n=y_{n-1}+1",
+       "y_{n-1}=z_{n-2}+1"
+      ],
+      2,
+      9
+     ],
+     [
+      [
+       "K01=end-0",
+       "K12=end-0",
+       "x_n<y_{n-1}+1",
+       "y_{n-1}<z_{n-2}+1"
+      ],
+      1,
+      8
+     ],
+     [
+      [
+       "K01=end-0",
+       "K12=end-0",
+       "x_n=y_{n-1}+1",
+       "y_{n-1}<z_{n-2}+1"
+      ],
+      1,
+      7
+     ]
+    ]
+   },
+   "5": {
+    "total": 387,
+    "invalid": 219,
+    "objects_in_collisions": 0,
+    "good (valid, unshared)": 168,
+    "top_violations": [
+     [
+      [
+       "M:le",
+       1,
+       1
+      ],
+      165
+     ],
+     [
+      [
+       "bound",
+       2,
+       2
+      ],
+      105
+     ],
+     [
+      [
+       "M:le",
+       1,
+       2
+      ],
+      105
+     ],
+     [
+      [
+       "mono",
+       2,
+       1
+      ],
+      98
+     ],
+     [
+      [
+       "mono",
+       0,
+       3
+      ],
+      37
+     ],
+     [
+      [
+       "mono",
+       0,
+       1
+      ],
+      1
+     ]
+    ],
+    "top_failing_configs": [
+     [
+      [
+       "K01=end-0",
+       "K12=end-0",
+       "x_n<y_{n-1}+1",
+       "y_{n-1}=z_{n-2}+1"
+      ],
+      73,
+      133
+     ],
+     [
+      [
+       "K01=end-0",
+       "K12=end-0",
+       "x_n<y_{n-1}+1",
+       "y_{n-1}<z_{n-2}+1"
+      ],
+      56,
+      86
+     ],
+     [
+      [
+       "K01=end-0",
+       "K12=end-0",
+       "x_n=y_{n-1}+1",
+       "y_{n-1}<z_{n-2}+1"
+      ],
+      40,
+      66
+     ],
+     [
+      [
+       "K01=end-0",
+       "K12=end-0",
+       "x_n=y_{n-1}+1",
+       "y_{n-1}=z_{n-2}+1"
+      ],
+      32,
+      65
+     ],
+     [
+      [
+       "K01=end-1",
+       "K12=end-0",
+       "x_n<y_{n-1}+1",
+       "y_{n-1}<z_{n-2}+1"
+      ],
+      9,
+      13
+     ],
+     [
+      [
+       "K01=end-1",
+       "K12=end-0",
+       "x_n<y_{n-1}+1",
+       "y_{n-1}=z_{n-2}+1"
+      ],
+      7,
+      11
+     ]
+    ]
+   },
+   "6": {
+    "total": 4862,
+    "invalid": 3947,
+    "objects_in_collisions": 0,
+    "good (valid, unshared)": 915,
+    "top_violations": [
+     [
+      [
+       "M:le",
+       1,
+       1
+      ],
+      3008
+     ],
+     [
+      [
+       "M:le",
+       1,
+       2
+      ],
+      1969
+     ],
+     [
+      [
+       "M:le",
+       1,
+       3
+      ],
+      1513
+     ],
+     [
+      [
+       "bound",
+       2,
+       3
+      ],
+      1513
+     ],
+     [
+      [
+       "mono",
+       2,
+       2
+      ],
+      1412
+     ],
+     [
+      [
+       "mono",
+       0,
+       4
+      ],
+      588
+     ]
+    ],
+    "top_failing_configs": [
+     [
+      [
+       "K01=end-0",
+       "K12=end-0",
+       "x_n<y_{n-1}+1",
+       "y_{n-1}=z_{n-2}+1"
+      ],
+      1228,
+      1530
+     ],
+     [
+      [
+       "K01=end-0",
+       "K12=end-0",
+       "x_n<y_{n-1}+1",
+       "y_{n-1}<z_{n-2}+1"
+      ],
+      1004,
+      1162
+     ],
+     [
+      [
+       "K01=end-0",
+       "K12=end-0",
+       "x_n=y_{n-1}+1",
+       "y_{n-1}<z_{n-2}+1"
+      ],
+      666,
+      801
+     ],
+     [
+      [
+       "K01=end-0",
+       "K12=end-0",
+       "x_n=y_{n-1}+1",
+       "y_{n-1}=z_{n-2}+1"
+      ],
+      510,
+      673
+     ],
+     [
+      [
+       "K01=end-1",
+       "K12=end-0",
+       "x_n<y_{n-1}+1",
+       "y_{n-1}<z_{n-2}+1"
+      ],
+      183,
+      201
+     ],
+     [
+      [
+       "K01=end-1",
+       "K12=end-0",
+       "x_n<y_{n-1}+1",
+       "y_{n-1}=z_{n-2}+1"
+      ],
+      136,
+      154
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "group": "fail4-min",
+  "direction": "Gog->Magog",
+  "run": "Bkms_d4c6b",
+  "desc": "S2(-1 from k-1, end:last) ; B01",
+  "cost": 3,
+  "fail4_engine": 7,
+  "ops": [
+   {
+    "kind": 3,
+    "i": 2,
+    "j": 2,
+    "al": 0,
+    "de": 0,
+    "tau": -1,
+    "tau2": 0,
+    "sP": 0,
+    "sQ": 0,
+    "E": 1,
+    "bc": 0,
+    "bo": 0,
+    "bv": 0,
+    "atau": 0,
+    "asP": 0,
+    "asQ": 0,
+    "cost": 2,
+    "id": 185,
+    "km": 1,
+    "ko": -1
+   },
+   {
+    "kind": 2,
+    "i": 0,
+    "j": 1,
+    "bc": 0,
+    "bo": 0,
+    "bv": 0,
+    "atau": 0,
+    "asP": 0,
+    "asQ": 0,
+    "cost": 1,
+    "id": 16,
+    "km": 0,
+    "ko": 0,
+    "al": 1,
+    "de": 0,
+    "tau": 0,
+    "tau2": 0,
+    "sP": -1,
+    "sQ": -2,
+    "E": 0
+   }
+  ],
+  "split": {
+   "4": {
+    "total": 42,
+    "invalid": 7,
+    "in_collisions": 0,
+    "good": 35,
+    "END": {
+     "size": 40,
+     "failing": 7
+    },
+    "CONFLICT": {
+     "size": 2,
+     "failing": 0
+    }
+   },
+   "5": {
+    "total": 387,
+    "invalid": 303,
+    "in_collisions": 0,
+    "good": 84,
+    "END": {
+     "size": 350,
+     "failing": 270
+    },
+    "CONFLICT": {
+     "size": 37,
+     "failing": 33
+    }
+   },
+   "6": {
+    "total": 4862,
+    "invalid": 4680,
+    "in_collisions": 0,
+    "good": 182,
+    "END": {
+     "size": 4166,
+     "failing": 3992
+    },
+    "CONFLICT": {
+     "size": 696,
+     "failing": 688
+    }
+   },
+   "7": {
+    "total": 76505,
+    "invalid": 76127,
+    "in_collisions": 0,
+    "good": 378,
+    "END": {
+     "size": 62312,
+     "failing": 61950
+    },
+    "CONFLICT": {
+     "size": 14193,
+     "failing": 14177
+    }
+   }
+  },
+  "analysis": {
+   "4": {
+    "total": 42,
+    "invalid": 7,
+    "objects_in_collisions": 0,
+    "good (valid, unshared)": 35,
+    "top_violations": [
+     [
+      [
+       "mono",
+       2,
+       1
+      ],
+      7
+     ],
+     [
+      [
+       "bound",
+       2,
+       1
+      ],
+      7
+     ]
+    ],
+    "top_failing_configs": [
+     [
+      [
+       "K01=end-0",
+       "K12=end-0",
+       "x_n<y_{n-1}+1",
+       "y_{n-1}=z_{n-2}+1"
+      ],
+      3,
+      16
+     ],
+     [
+      [
+       "K01=end-0",
+       "K12=end-0",
+       "x_n=y_{n-1}+1",
+       "y_{n-1}=z_{n-2}+1"
+      ],
+      2,
+      9
+     ],
+     [
+      [
+       "K01=end-0",
+       "K12=end-0",
+       "x_n<y_{n-1}+1",
+       "y_{n-1}<z_{n-2}+1"
+      ],
+      1,
+      8
+     ],
+     [
+      [
+       "K01=end-0",
+       "K12=end-0",
+       "x_n=y_{n-1}+1",
+       "y_{n-1}<z_{n-2}+1"
+      ],
+      1,
+      7
+     ]
+    ]
+   },
+   "5": {
+    "total": 387,
+    "invalid": 303,
+    "objects_in_collisions": 0,
+    "good (valid, unshared)": 84,
+    "top_violations": [
+     [
+      [
+       "M:le",
+       1,
+       2
+      ],
+      240
+     ],
+     [
+      [
+       "M:le",
+       1,
+       1
+      ],
+      163
+     ],
+     [
+      [
+       "mono",
+       2,
+       1
+      ],
+      70
+     ],
+     [
+      [
+       "bound",
+       2,
+       1
+      ],
+      7
+     ]
+    ],
+    "top_failing_configs": [
+     [
+      [
+       "K01=end-0",
+       "K12=end-0",
+       "x_n<y_{n-1}+1",
+       "y_{n-1}=z_{n-2}+1"
+      ],
+      102,
+      133
+     ],
+     [
+      [
+       "K01=end-0",
+       "K12=end-0",
+       "x_n<y_{n-1}+1",
+       "y_{n-1}<z_{n-2}+1"
+      ],
+      68,
+      86
+     ],
+     [
+      [
+       "K01=end-0",
+       "K12=end-0",
+       "x_n=y_{n-1}+1",
+       "y_{n-1}<z_{n-2}+1"
+      ],
+      51,
+      66
+     ],
+     [
+      [
+       "K01=end-0",
+       "K12=end-0",
+       "x_n=y_{n-1}+1",
+       "y_{n-1}=z_{n-2}+1"
+      ],
+      49,
+      65
+     ],
+     [
+      [
+       "K01=end-1",
+       "K12=end-0",
+       "x_n<y_{n-1}+1",
+       "y_{n-1}<z_{n-2}+1"
+      ],
+      11,
+      13
+     ],
+     [
+      [
+       "K01=end-1",
+       "K12=end-0",
+       "x_n<y_{n-1}+1",
+       "y_{n-1}=z_{n-2}+1"
+      ],
+      9,
+      11
+     ]
+    ]
+   },
+   "6": {
+    "total": 4862,
+    "invalid": 4680,
+    "objects_in_collisions": 0,
+    "good (valid, unshared)": 182,
+    "top_violations": [
+     [
+      [
+       "M:le",
+       1,
+       2
+      ],
+      4088
+     ],
+     [
+      [
+       "M:le",
+       1,
+       1
+      ],
+      3180
+     ],
+     [
+      [
+       "M:le",
+       1,
+       3
+      ],
+      2860
+     ],
+     [
+      [
+       "mono",
+       2,
+       1
+      ],
+      925
+     ],
+     [
+      [
+       "bound",
+       2,
+       1
+      ],
+      7
+     ]
+    ],
+    "top_failing_configs": [
+     [
+      [
+       "K01=end-0",
+       "K12=end-0",
+       "x_n<y_{n-1}+1",
+       "y_{n-1}=z_{n-2}+1"
+      ],
+      1463,
+      1530
+     ],
+     [
+      [
+       "K01=end-0",
+       "K12=end-0",
+       "x_n<y_{n-1}+1",
+       "y_{n-1}<z_{n-2}+1"
+      ],
+      1122,
+      1162
+     ],
+     [
+      [
+       "K01=end-0",
+       "K12=end-0",
+       "x_n=y_{n-1}+1",
+       "y_{n-1}<z_{n-2}+1"
+      ],
+      768,
+      801
+     ],
+     [
+      [
+       "K01=end-0",
+       "K12=end-0",
+       "x_n=y_{n-1}+1",
+       "y_{n-1}=z_{n-2}+1"
+      ],
+      639,
+      673
+     ],
+     [
+      [
+       "K01=end-1",
+       "K12=end-0",
+       "x_n<y_{n-1}+1",
+       "y_{n-1}<z_{n-2}+1"
+      ],
+      197,
+      201
+     ],
+     [
+      [
+       "K01=end-1",
+       "K12=end-0",
+       "x_n<y_{n-1}+1",
+       "y_{n-1}=z_{n-2}+1"
+      ],
+      150,
+      154
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "group": "fail4-min",
+  "direction": "Gog->Magog",
+  "run": "words_B_d7",
+  "desc": "B01 ; B12{k=prev+0} ; B02 ; F12 ; F02 ; F01 ; B01",
+  "cost": 7,
+  "fail4_engine": 7,
+  "ops": [
+   {
+    "kind": 2,
+    "i": 0,
+    "j": 1,
+    "bc": 0,
+    "bo": 0,
+    "bv": 0,
+    "atau": 0,
+    "asP": 0,
+    "asQ": 0,
+    "cost": 1,
+    "id": 9,
+    "km": 0,
+    "ko": 0,
+    "al": 1,
+    "de": 0,
+    "tau": 0,
+    "tau2": 0,
+    "sP": -1,
+    "sQ": -2,
+    "E": 0
+   },
+   {
+    "kind": 2,
+    "i": 1,
+    "j": 2,
+    "bc": 0,
+    "bo": 0,
+    "bv": 0,
+    "atau": 0,
+    "asP": 0,
+    "asQ": 0,
+    "cost": 1,
+    "id": 12,
+    "km": 1,
+    "ko": 0,
+    "al": 1,
+    "de": 0,
+    "tau": 0,
+    "tau2": 0,
+    "sP": -1,
+    "sQ": -2,
+    "E": 0
+   },
+   {
+    "kind": 2,
+    "i": 0,
+    "j": 2,
+    "bc": 0,
+    "bo": 0,
+    "bv": 0,
+    "atau": 0,
+    "asP": 0,
+    "asQ": 0,
+    "cost": 1,
+    "id": 13,
+    "km": 0,
+    "ko": 0,
+    "al": 2,
+    "de": 0,
+    "tau": 0,
+    "tau2": 0,
+    "sP": -2,
+    "sQ": -4,
+    "E": 1
+   },
+   {
+    "kind": 1,
+    "i": 1,
+    "j": 2,
+    "bc": 0,
+    "bo": 0,
+    "bv": 0,
+    "atau": 0,
+    "asP": 0,
+    "asQ": 0,
+    "cost": 1,
+    "id": 3,
+    "km": 0,
+    "ko": 0,
+    "al": 1,
+    "de": 1,
+    "tau": 0,
+    "tau2": 0,
+    "sP": -1,
+    "sQ": -2,
+    "E": 0
+   },
+   {
+    "kind": 1,
+    "i": 0,
+    "j": 2,
+    "bc": 0,
+    "bo": 0,
+    "bv": 0,
+    "atau": 0,
+    "asP": 0,
+    "asQ": 0,
+    "cost": 1,
+    "id": 6,
+    "km": 0,
+    "ko": 0,
+    "al": 2,
+    "de": 2,
+    "tau": 0,
+    "tau2": 0,
+    "sP": -2,
+    "sQ": -4,
+    "E": 1
+   },
+   {
+    "kind": 1,
+    "i": 0,
+    "j": 1,
+    "bc": 0,
+    "bo": 0,
+    "bv": 0,
+    "atau": 0,
+    "asP": 0,
+    "asQ": 0,
+    "cost": 1,
+    "id": 0,
+    "km": 0,
+    "ko": 0,
+    "al": 1,
+    "de": 1,
+    "tau": 0,
+    "tau2": 0,
+    "sP": -1,
+    "sQ": -2,
+    "E": 0
+   },
+   {
+    "kind": 2,
+    "i": 0,
+    "j": 1,
+    "bc": 0,
+    "bo": 0,
+    "bv": 0,
+    "atau": 0,
+    "asP": 0,
+    "asQ": 0,
+    "cost": 1,
+    "id": 9,
+    "km": 0,
+    "ko": 0,
+    "al": 1,
+    "de": 0,
+    "tau": 0,
+    "tau2": 0,
+    "sP": -1,
+    "sQ": -2,
+    "E": 0
+   }
+  ],
+  "split": {
+   "4": {
+    "total": 42,
+    "invalid": 7,
+    "in_collisions": 0,
+    "good": 35,
+    "END": {
+     "size": 40,
+     "failing": 7
+    },
+    "CONFLICT": {
+     "size": 2,
+     "failing": 0
+    }
+   },
+   "5": {
+    "total": 387,
+    "invalid": 114,
+    "in_collisions": 8,
+    "good": 265,
+    "END": {
+     "size": 350,
+     "failing": 109
+    },
+    "CONFLICT": {
+     "size": 37,
+     "failing": 13
+    }
+   },
+   "6": {
+    "total": 4862,
+    "invalid": 3573,
+    "in_collisions": 28,
+    "good": 1261,
+    "END": {
+     "size": 4166,
+     "failing": 3018
+    },
+    "CONFLICT": {
+     "size": 696,
+     "failing": 583
+    }
+   },
+   "7": {
+    "total": 76505,
+    "invalid": 70905,
+    "in_collisions": 120,
+    "good": 5480,
+    "END": {
+     "size": 62312,
+     "failing": 57292
+    },
+    "CONFLICT": {
+     "size": 14193,
+     "failing": 13733
+    }
+   }
+  },
+  "analysis": {
+   "4": {
+    "total": 42,
+    "invalid": 7,
+    "objects_in_collisions": 0,
+    "good (valid, unshared)": 35,
+    "top_violations": [
+     [
+      [
+       "mono",
+       1,
+       1
+      ],
+      5
+     ],
+     [
+      [
+       "mono",
+       0,
+       1
+      ],
+      1
+     ],
+     [
+      [
+       "mono",
+       0,
+       2
+      ],
+      1
+     ]
+    ],
+    "top_failing_configs": [
+     [
+      [
+       "K01=end-0",
+       "K12=end-0",
+       "x_n<y_{n-1}+1",
+       "y_{n-1}<z_{n-2}+1"
+      ],
+      2,
+      8
+     ],
+     [
+      [
+       "K01=end-0",
+       "K12=end-0",
+       "x_n=y_{n-1}+1",
+       "y_{n-1}<z_{n-2}+1"
+      ],
+      2,
+      7
+     ],
+     [
+      [
+       "K01=end-0",
+       "K12=end-0",
+       "x_n<y_{n-1}+1",
+       "y_{n-1}=z_{n-2}+1"
+      ],
+      2,
+      16
+     ],
+     [
+      [
+       "K01=end-0",
+       "K12=end-0",
+       "x_n=y_{n-1}+1",
+       "y_{n-1}=z_{n-2}+1"
+      ],
+      1,
+      9
+     ]
+    ]
+   },
+   "5": {
+    "total": 387,
+    "invalid": 114,
+    "objects_in_collisions": 8,
+    "good (valid, unshared)": 265,
+    "top_violations": [
+     [
+      [
+       "mono",
+       1,
+       1
+      ],
+      68
+     ],
+     [
+      [
+       "mono",
+       0,
+       1
+      ],
+      22
+     ],
+     [
+      [
+       "mono",
+       0,
+       2
+      ],
+      16
+     ],
+     [
+      [
+       "bound",
+       0,
+       4
+      ],
+      9
+     ],
+     [
+      [
+       "M:le",
+       1,
+       1
+      ],
+      9
+     ],
+     [
+      [
+       "bound",
+       2,
+       1
+      ],
+      9
+     ]
+    ],
+    "top_failing_configs": [
+     [
+      [
+       "K01=end-0",
+       "K12=end-0",
+       "x_n<y_{n-1}+1",
+       "y_{n-1}<z_{n-2}+1"
+      ],
+      32,
+      86
+     ],
+     [
+      [
+       "K01=end-0",
+       "K12=end-0",
+       "x_n=y_{n-1}+1",
+       "y_{n-1}<z_{n-2}+1"
+      ],
+      29,
+      66
+     ],
+     [
+      [
+       "K01=end-0",
+       "K12=end-0",
+       "x_n<y_{n-1}+1",
+       "y_{n-1}=z_{n-2}+1"
+      ],
+      27,
+      133
+     ],
+     [
+      [
+       "K01=end-0",
+       "K12=end-0",
+       "x_n=y_{n-1}+1",
+       "y_{n-1}=z_{n-2}+1"
+      ],
+      13,
+      65
+     ],
+     [
+      [
+       "K01=end-2",
+       "K12=end-0",
+       "x_n<y_{n-1}+1",
+       "y_{n-1}<z_{n-2}+1"
+      ],
+      5,
+      5
+     ],
+     [
+      [
+       "K01=end-2",
+       "K12=end-0",
+       "x_n<y_{n-1}+1",
+       "y_{n-1}=z_{n-2}+1"
+      ],
+      4,
+      4
+     ]
+    ]
+   },
+   "6": {
+    "total": 4862,
+    "invalid": 3573,
+    "objects_in_collisions": 28,
+    "good (valid, unshared)": 1261,
+    "top_violations": [
+     [
+      [
+       "M:le",
+       0,
+       3
+      ],
+      2405
+     ],
+     [
+      [
+       "M:le",
+       0,
+       2
+      ],
+      2403
+     ],
+     [
+      [
+       "mono",
+       0,
+       4
+      ],
+      2301
+     ],
+     [
+      [
+       "M:le",
+       0,
+       1
+      ],
+      2241
+     ],
+     [
+      [
+       "bound",
+       0,
+       2
+      ],
+      2237
+     ],
+     [
+      [
+       "bound",
+       0,
+       3
+      ],
+      2237
+     ]
+    ],
+    "top_failing_configs": [
+     [
+      [
+       "K01=end-0",
+       "K12=end-0",
+       "x_n<y_{n-1}+1",
+       "y_{n-1}=z_{n-2}+1"
+      ],
+      1029,
+      1530
+     ],
+     [
+      [
+       "K01=end-0",
+       "K12=end-0",
+       "x_n<y_{n-1}+1",
+       "y_{n-1}<z_{n-2}+1"
+      ],
+      915,
+      1162
+     ],
+     [
+      [
+       "K01=end-0",
+       "K12=end-0",
+       "x_n=y_{n-1}+1",
+       "y_{n-1}<z_{n-2}+1"
+      ],
+      627,
+      801
+     ],
+     [
+      [
+       "K01=end-0",
+       "K12=end-0",
+       "x_n=y_{n-1}+1",
+       "y_{n-1}=z_{n-2}+1"
+      ],
+      419,
+      673
+     ],
+     [
+      [
+       "K01=end-1",
+       "K12=end-0",
+       "x_n<y_{n-1}+1",
+       "y_{n-1}<z_{n-2}+1"
+      ],
+      143,
+      201
+     ],
+     [
+      [
+       "K01=end-1",
+       "K12=end-0",
+       "x_n<y_{n-1}+1",
+       "y_{n-1}=z_{n-2}+1"
+      ],
+      101,
+      154
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "group": "fail4-min",
+  "direction": "Magog->Gog",
+  "run": "Fkm_d4c6",
+  "desc": "F12(E=3) ; F01 ; F12(E=3)",
+  "cost": 5,
+  "fail4_engine": 9,
+  "ops": [
+   {
+    "kind": 1,
+    "i": 1,
+    "j": 2,
+    "bc": 0,
+    "bo": 0,
+    "bv": 0,
+    "atau": 0,
+    "asP": 0,
+    "asQ": 0,
+    "cost": 2,
+    "id": 100,
+    "km": 0,
+    "ko": 0,
+    "al": 1,
+    "de": 1,
+    "tau": 0,
+    "tau2": 0,
+    "sP": -1,
+    "sQ": -2,
+    "E": 3
+   },
+   {
+    "kind": 1,
+    "i": 0,
+    "j": 1,
+    "bc": 0,
+    "bo": 0,
+    "bv": 0,
+    "atau": 0,
+    "asP": 0,
+    "asQ": 0,
+    "cost": 1,
+    "id": 20,
+    "km": 0,
+    "ko": 0,
+    "al": 1,
+    "de": 1,
+    "tau": 0,
+    "tau2": 0,
+    "sP": -1,
+    "sQ": -2,
+    "E": 0
+   },
+   {
+    "kind": 1,
+    "i": 1,
+    "j": 2,
+    "bc": 0,
+    "bo": 0,
+    "bv": 0,
+    "atau": 0,
+    "asP": 0,
+    "asQ": 0,
+    "cost": 2,
+    "id": 100,
+    "km": 0,
+    "ko": 0,
+    "al": 1,
+    "de": 1,
+    "tau": 0,
+    "tau2": 0,
+    "sP": -1,
+    "sQ": -2,
+    "E": 3
+   }
+  ],
+  "split": {
+   "4": {
+    "total": 42,
+    "invalid": 9,
+    "in_collisions": 0,
+    "good": 33,
+    "END": {
+     "size": 40,
+     "failing": 9
+    },
+    "CONFLICT": {
+     "size": 2,
+     "failing": 0
+    }
+   },
+   "5": {
+    "total": 387,
+    "invalid": 141,
+    "in_collisions": 0,
+    "good": 246,
+    "END": {
+     "size": 334,
+     "failing": 119
+    },
+    "CONFLICT": {
+     "size": 53,
+     "failing": 22
+    }
+   },
+   "6": {
+    "total": 4862,
+    "invalid": 2315,
+    "in_collisions": 0,
+    "good": 2547,
+    "END": {
+     "size": 3733,
+     "failing": 1638
+    },
+    "CONFLICT": {
+     "size": 1129,
+     "failing": 677
+    }
+   },
+   "7": {
+    "total": 76505,
+    "invalid": 42400,
+    "in_collisions": 0,
+    "good": 34105,
+    "END": {
+     "size": 52462,
+     "failing": 25895
+    },
+    "CONFLICT": {
+     "size": 24043,
+     "failing": 16505
+    }
+   }
+  },
+  "analysis": {
+   "4": {
+    "total": 42,
+    "invalid": 9,
+    "objects_in_collisions": 0,
+    "good (valid, unshared)": 33,
+    "top_violations": [
+     [
+      [
+       "G:jump",
+       1,
+       1
+      ],
+      7
+     ],
+     [
+      [
+       "G:jump",
+       0,
+       2
+      ],
+      2
+     ]
+    ],
+    "top_failing_configs": [
+     [
+      [
+       "nobug01",
+       "nobug12",
+       "a_{n-1}<a_n",
+       "b_{n-2}=b_{n-1}"
+      ],
+      3,
+      15
+     ],
+     [
+      [
+       "nobug01",
+       "nobug12",
+       "a_{n-1}<a_n",
+       "b_{n-2}<b_{n-1}"
+      ],
+      3,
+      9
+     ],
+     [
+      [
+       "nobug01",
+       "nobug12",
+       "a_{n-1}=a_n",
+       "b_{n-2}<b_{n-1}"
+      ],
+      2,
+      7
+     ],
+     [
+      [
+       "nobug01",
+       "nobug12",
+       "a_{n-1}=a_n",
+       "b_{n-2}=b_{n-1}"
+      ],
+      1,
+      9
+     ]
+    ]
+   },
+   "5": {
+    "total": 387,
+    "invalid": 141,
+    "objects_in_collisions": 0,
+    "good (valid, unshared)": 246,
+    "top_violations": [
+     [
+      [
+       "G:jump",
+       1,
+       1
+      ],
+      88
+     ],
+     [
+      [
+       "G:jump",
+       0,
+       2
+      ],
+      52
+     ],
+     [
+      [
+       "G:jump",
+       0,
+       1
+      ],
+      16
+     ],
+     [
+      [
+       "G:le",
+       0,
+       1
+      ],
+      14
+     ],
+     [
+      [
+       "G:le",
+       0,
+       2
+      ],
+      7
+     ],
+     [
+      [
+       "G:le",
+       1,
+       2
+      ],
+      5
+     ]
+    ],
+    "top_failing_configs": [
+     [
+      [
+       "nobug01",
+       "nobug12",
+       "a_{n-1}<a_n",
+       "b_{n-2}<b_{n-1}"
+      ],
+      46,
+      94
+     ],
+     [
+      [
+       "nobug01",
+       "nobug12",
+       "a_{n-1}<a_n",
+       "b_{n-2}=b_{n-1}"
+      ],
+      34,
+      112
+     ],
+     [
+      [
+       "nobug01",
+       "nobug12",
+       "a_{n-1}=a_n",
+       "b_{n-2}<b_{n-1}"
+      ],
+      28,
+      65
+     ],
+     [
+      [
+       "nobug01",
+       "nobug12",
+       "a_{n-1}=a_n",
+       "b_{n-2}=b_{n-1}"
+      ],
+      11,
+      63
+     ],
+     [
+      [
+       "bug01@end-2",
+       "nobug12",
+       "a_{n-1}<a_n",
+       "b_{n-2}=b_{n-1}"
+      ],
+      6,
+      6
+     ],
+     [
+      [
+       "bug01@end-2",
+       "nobug12",
+       "a_{n-1}=a_n",
+       "b_{n-2}=b_{n-1}"
+      ],
+      4,
+      4
+     ]
+    ]
+   },
+   "6": {
+    "total": 4862,
+    "invalid": 2315,
+    "objects_in_collisions": 0,
+    "good (valid, unshared)": 2547,
+    "top_violations": [
+     [
+      [
+       "G:jump",
+       1,
+       1
+      ],
+      1232
+     ],
+     [
+      [
+       "G:jump",
+       0,
+       2
+      ],
+      1045
+     ],
+     [
+      [
+       "G:jump",
+       0,
+       1
+      ],
+      526
+     ],
+     [
+      [
+       "G:le",
+       0,
+       1
+      ],
+      446
+     ],
+     [
+      [
+       "G:le",
+       0,
+       2
+      ],
+      266
+     ],
+     [
+      [
+       "G:le",
+       0,
+       3
+      ],
+      91
+     ]
+    ],
+    "top_failing_configs": [
+     [
+      [
+       "nobug01",
+       "nobug12",
+       "a_{n-1}<a_n",
+       "b_{n-2}<b_{n-1}"
+      ],
+      691,
+      1193
+     ],
+     [
+      [
+       "nobug01",
+       "nobug12",
+       "a_{n-1}<a_n",
+       "b_{n-2}=b_{n-1}"
+      ],
+      418,
+      1150
+     ],
+     [
+      [
+       "nobug01",
+       "nobug12",
+       "a_{n-1}=a_n",
+       "b_{n-2}<b_{n-1}"
+      ],
+      397,
+      770
+     ],
+     [
+      [
+       "nobug01",
+       "nobug12",
+       "a_{n-1}=a_n",
+       "b_{n-2}=b_{n-1}"
+      ],
+      132,
+      620
+     ],
+     [
+      [
+       "bug01@end-2",
+       "nobug12",
+       "a_{n-1}<a_n",
+       "b_{n-2}=b_{n-1}"
+      ],
+      87,
+      87
+     ],
+     [
+      [
+       "bug01@end-3",
+       "nobug12",
+       "a_{n-1}<a_n",
+       "b_{n-2}=b_{n-1}"
+      ],
+      66,
+      66
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "group": "n5-best",
+  "direction": "Magog->Gog",
+  "run": "words_F_d7",
+  "desc": "F01{k=prev+0} ; F12 ; B12 ; F12{k=prev+0} ; F01 ; B12 ; F12",
+  "cost": 7,
+  "fail4_engine": 11,
+  "ops": [
+   {
+    "kind": 1,
+    "i": 0,
+    "j": 1,
+    "bc": 0,
+    "bo": 0,
+    "bv": 0,
+    "atau": 0,
+    "asP": 0,
+    "asQ": 0,
+    "cost": 1,
+    "id": 1,
+    "km": 1,
+    "ko": 0,
+    "al": 1,
+    "de": 1,
+    "tau": 0,
+    "tau2": 0,
+    "sP": -1,
+    "sQ": -2,
+    "E": 0
+   },
+   {
+    "kind": 1,
+    "i": 1,
+    "j": 2,
+    "bc": 0,
+    "bo": 0,
+    "bv": 0,
+    "atau": 0,
+    "asP": 0,
+    "asQ": 0,
+    "cost": 1,
+    "id": 3,
+    "km": 0,
+    "ko": 0,
+    "al": 1,
+    "de": 1,
+    "tau": 0,
+    "tau2": 0,
+    "sP": -1,
+    "sQ": -2,
+    "E": 0
+   },
+   {
+    "kind": 2,
+    "i": 1,
+    "j": 2,
+    "bc": 0,
+    "bo": 0,
+    "bv": 0,
+    "atau": 0,
+    "asP": 0,
+    "asQ": 0,
+    "cost": 1,
+    "id": 11,
+    "km": 0,
+    "ko": 0,
+    "al": 1,
+    "de": 0,
+    "tau": 0,
+    "tau2": 0,
+    "sP": -1,
+    "sQ": -2,
+    "E": 0
+   },
+   {
+    "kind": 1,
+    "i": 1,
+    "j": 2,
+    "bc": 0,
+    "bo": 0,
+    "bv": 0,
+    "atau": 0,
+    "asP": 0,
+    "asQ": 0,
+    "cost": 1,
+    "id": 4,
+    "km": 1,
+    "ko": 0,
+    "al": 1,
+    "de": 1,
+    "tau": 0,
+    "tau2": 0,
+    "sP": -1,
+    "sQ": -2,
+    "E": 0
+   },
+   {
+    "kind": 1,
+    "i": 0,
+    "j": 1,
+    "bc": 0,
+    "bo": 0,
+    "bv": 0,
+    "atau": 0,
+    "asP": 0,
+    "asQ": 0,
+    "cost": 1,
+    "id": 0,
+    "km": 0,
+    "ko": 0,
+    "al": 1,
+    "de": 1,
+    "tau": 0,
+    "tau2": 0,
+    "sP": -1,
+    "sQ": -2,
+    "E": 0
+   },
+   {
+    "kind": 2,
+    "i": 1,
+    "j": 2,
+    "bc": 0,
+    "bo": 0,
+    "bv": 0,
+    "atau": 0,
+    "asP": 0,
+    "asQ": 0,
+    "cost": 1,
+    "id": 11,
+    "km": 0,
+    "ko": 0,
+    "al": 1,
+    "de": 0,
+    "tau": 0,
+    "tau2": 0,
+    "sP": -1,
+    "sQ": -2,
+    "E": 0
+   },
+   {
+    "kind": 1,
+    "i": 1,
+    "j": 2,
+    "bc": 0,
+    "bo": 0,
+    "bv": 0,
+    "atau": 0,
+    "asP": 0,
+    "asQ": 0,
+    "cost": 1,
+    "id": 3,
+    "km": 0,
+    "ko": 0,
+    "al": 1,
+    "de": 1,
+    "tau": 0,
+    "tau2": 0,
+    "sP": -1,
+    "sQ": -2,
+    "E": 0
+   }
+  ],
+  "split": {
+   "4": {
+    "total": 42,
+    "invalid": 11,
+    "in_collisions": 0,
+    "good": 31,
+    "END": {
+     "size": 40,
+     "failing": 11
+    },
+    "CONFLICT": {
+     "size": 2,
+     "failing": 0
+    }
+   },
+   "5": {
+    "total": 387,
+    "invalid": 111,
+    "in_collisions": 10,
+    "good": 266,
+    "END": {
+     "size": 334,
+     "failing": 105
+    },
+    "CONFLICT": {
+     "size": 53,
+     "failing": 16
+    }
+   },
+   "6": {
+    "total": 4862,
+    "invalid": 1546,
+    "in_collisions": 259,
+    "good": 3057,
+    "END": {
+     "size": 3733,
+     "failing": 1300
+    },
+    "CONFLICT": {
+     "size": 1129,
+     "failing": 505
+    }
+   },
+   "7": {
+    "total": 76505,
+    "invalid": 26230,
+    "in_collisions": 5519,
+    "good": 44756,
+    "END": {
+     "size": 52462,
+     "failing": 19207
+    },
+    "CONFLICT": {
+     "size": 24043,
+     "failing": 12542
+    }
+   }
+  }
+ },
+ {
+  "group": "n5-best",
+  "direction": "Magog->Gog",
+  "run": "Fkms_d4c6b",
+  "desc": "F01{k=prev-1} ; F12(E=1) ; F01",
+  "cost": 5,
+  "fail4_engine": 11,
+  "ops": [
+   {
+    "kind": 1,
+    "i": 0,
+    "j": 1,
+    "bc": 0,
+    "bo": 0,
+    "bv": 0,
+    "atau": 0,
+    "asP": 0,
+    "asQ": 0,
+    "cost": 2,
+    "id": 21,
+    "km": 1,
+    "ko": -1,
+    "al": 1,
+    "de": 1,
+    "tau": 0,
+    "tau2": 0,
+    "sP": -1,
+    "sQ": -2,
+    "E": 0
+   },
+   {
+    "kind": 1,
+    "i": 1,
+    "j": 2,
+    "bc": 0,
+    "bo": 0,
+    "bv": 0,
+    "atau": 0,
+    "asP": 0,
+    "asQ": 0,
+    "cost": 2,
+    "id": 90,
+    "km": 0,
+    "ko": 0,
+    "al": 1,
+    "de": 1,
+    "tau": 0,
+    "tau2": 0,
+    "sP": -1,
+    "sQ": -2,
+    "E": 1
+   },
+   {
+    "kind": 1,
+    "i": 0,
+    "j": 1,
+    "bc": 0,
+    "bo": 0,
+    "bv": 0,
+    "atau": 0,
+    "asP": 0,
+    "asQ": 0,
+    "cost": 1,
+    "id": 20,
+    "km": 0,
+    "ko": 0,
+    "al": 1,
+    "de": 1,
+    "tau": 0,
+    "tau2": 0,
+    "sP": -1,
+    "sQ": -2,
+    "E": 0
+   }
+  ],
+  "split": {
+   "4": {
+    "total": 42,
+    "invalid": 11,
+    "in_collisions": 0,
+    "good": 31,
+    "END": {
+     "size": 40,
+     "failing": 11
+    },
+    "CONFLICT": {
+     "size": 2,
+     "failing": 0
+    }
+   },
+   "5": {
+    "total": 387,
+    "invalid": 113,
+    "in_collisions": 10,
+    "good": 264,
+    "END": {
+     "size": 334,
+     "failing": 107
+    },
+    "CONFLICT": {
+     "size": 53,
+     "failing": 16
+    }
+   },
+   "6": {
+    "total": 4862,
+    "invalid": 1627,
+    "in_collisions": 218,
+    "good": 3017,
+    "END": {
+     "size": 3733,
+     "failing": 1333
+    },
+    "CONFLICT": {
+     "size": 1129,
+     "failing": 512
+    }
+   },
+   "7": {
+    "total": 76505,
+    "invalid": 28467,
+    "in_collisions": 4178,
+    "good": 43860,
+    "END": {
+     "size": 52462,
+     "failing": 19778
+    },
+    "CONFLICT": {
+     "size": 24043,
+     "failing": 12867
+    }
+   }
+  }
+ },
+ {
+  "group": "n5-best",
+  "direction": "Gog->Magog",
+  "run": "BF_d3c8b",
+  "desc": "B01 ; B12(sQ=0,E=1) ; B01",
+  "cost": 5,
+  "fail4_engine": 11,
+  "ops": [
+   {
+    "kind": 2,
+    "i": 0,
+    "j": 1,
+    "bc": 0,
+    "bo": 0,
+    "bv": 0,
+    "atau": 0,
+    "asP": 0,
+    "asQ": 0,
+    "cost": 1,
+    "id": 2319,
+    "km": 0,
+    "ko": 0,
+    "al": 1,
+    "de": 0,
+    "tau": 0,
+    "tau2": 0,
+    "sP": -1,
+    "sQ": -2,
+    "E": 0
+   },
+   {
+    "kind": 2,
+    "i": 1,
+    "j": 2,
+    "bc": 0,
+    "bo": 0,
+    "bv": 0,
+    "atau": 0,
+    "asP": 0,
+    "asQ": 0,
+    "cost": 3,
+    "id": 2650,
+    "km": 0,
+    "ko": 0,
+    "al": 1,
+    "de": 0,
+    "tau": 0,
+    "tau2": 0,
+    "sP": -1,
+    "sQ": 0,
+    "E": 1
+   },
+   {
+    "kind": 2,
+    "i": 0,
+    "j": 1,
+    "bc": 0,
+    "bo": 0,
+    "bv": 0,
+    "atau": 0,
+    "asP": 0,
+    "asQ": 0,
+    "cost": 1,
+    "id": 2319,
+    "km": 0,
+    "ko": 0,
+    "al": 1,
+    "de": 0,
+    "tau": 0,
+    "tau2": 0,
+    "sP": -1,
+    "sQ": -2,
+    "E": 0
+   }
+  ],
+  "split": {
+   "4": {
+    "total": 42,
+    "invalid": 11,
+    "in_collisions": 0,
+    "good": 31,
+    "END": {
+     "size": 40,
+     "failing": 9
+    },
+    "CONFLICT": {
+     "size": 2,
+     "failing": 2
+    }
+   },
+   "5": {
+    "total": 387,
+    "invalid": 86,
+    "in_collisions": 40,
+    "good": 261,
+    "END": {
+     "size": 350,
+     "failing": 103
+    },
+    "CONFLICT": {
+     "size": 37,
+     "failing": 23
+    }
+   },
+   "6": {
+    "total": 4862,
+    "invalid": 1069,
+    "in_collisions": 874,
+    "good": 2919,
+    "END": {
+     "size": 4166,
+     "failing": 1573
+    },
+    "CONFLICT": {
+     "size": 696,
+     "failing": 370
+    }
+   },
+   "7": {
+    "total": 76505,
+    "invalid": 17690,
+    "in_collisions": 17340,
+    "good": 41475,
+    "END": {
+     "size": 62312,
+     "failing": 27797
+    },
+    "CONFLICT": {
+     "size": 14193,
+     "failing": 7233
+    }
+   }
+  }
+ },
+ {
+  "group": "n5-best",
+  "direction": "Gog->Magog",
+  "run": "BF_d3c8b",
+  "desc": "B01 ; B12(sQ=0,E=1) ; B01(sQ=-3)",
+  "cost": 6,
+  "fail4_engine": 11,
+  "ops": [
+   {
+    "kind": 2,
+    "i": 0,
+    "j": 1,
+    "bc": 0,
+    "bo": 0,
+    "bv": 0,
+    "atau": 0,
+    "asP": 0,
+    "asQ": 0,
+    "cost": 1,
+    "id": 2319,
+    "km": 0,
+    "ko": 0,
+    "al": 1,
+    "de": 0,
+    "tau": 0,
+    "tau2": 0,
+    "sP": -1,
+    "sQ": -2,
+    "E": 0
+   },
+   {
+    "kind": 2,
+    "i": 1,
+    "j": 2,
+    "bc": 0,
+    "bo": 0,
+    "bv": 0,
+    "atau": 0,
+    "asP": 0,
+    "asQ": 0,
+    "cost": 3,
+    "id": 2650,
+    "km": 0,
+    "ko": 0,
+    "al": 1,
+    "de": 0,
+    "tau": 0,
+    "tau2": 0,
+    "sP": -1,
+    "sQ": 0,
+    "E": 1
+   },
+   {
+    "kind": 2,
+    "i": 0,
+    "j": 1,
+    "bc": 0,
+    "bo": 0,
+    "bv": 0,
+    "atau": 0,
+    "asP": 0,
+    "asQ": 0,
+    "cost": 2,
+    "id": 2316,
+    "km": 0,
+    "ko": 0,
+    "al": 1,
+    "de": 0,
+    "tau": 0,
+    "tau2": 0,
+    "sP": -1,
+    "sQ": -3,
+    "E": 0
+   }
+  ],
+  "split": {
+   "4": {
+    "total": 42,
+    "invalid": 11,
+    "in_collisions": 0,
+    "good": 31,
+    "END": {
+     "size": 40,
+     "failing": 9
+    },
+    "CONFLICT": {
+     "size": 2,
+     "failing": 2
+    }
+   },
+   "5": {
+    "total": 387,
+    "invalid": 92,
+    "in_collisions": 28,
+    "good": 267,
+    "END": {
+     "size": 350,
+     "failing": 97
+    },
+    "CONFLICT": {
+     "size": 37,
+     "failing": 23
+    }
+   },
+   "6": {
+    "total": 4862,
+    "invalid": 1210,
+    "in_collisions": 644,
+    "good": 3008,
+    "END": {
+     "size": 4166,
+     "failing": 1478
+    },
+    "CONFLICT": {
+     "size": 696,
+     "failing": 376
+    }
+   },
+   "7": {
+    "total": 76505,
+    "invalid": 20690,
+    "in_collisions": 13049,
+    "good": 42766,
+    "END": {
+     "size": 62312,
+     "failing": 26232
+    },
+    "CONFLICT": {
+     "size": 14193,
+     "failing": 7507
+    }
+   }
+  }
+ }
+]

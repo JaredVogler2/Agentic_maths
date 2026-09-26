@@ -1,0 +1,438 @@
+{
+ "meta": {
+  "command": "python3 src/p06/bettinelli.py certs --nmin 3 --nmax 10 --outdir results/P06/bettinelli/certs --json results/P06/bettinelli/certs_n3-10.json --keep",
+  "git_head": "41744d726187bcd06312edc905ae1b341ff03495",
+  "source_sha256": "9c2cac57e95f52a9c0b1c97a01f39154d0e1d2fc267b1696d19a28bbe613c753",
+  "map_source_sha256": "818ee42bd6d8bc8dba7b9d900e1a4a8d030050ffb9e39c2d2497dc51c8593536",
+  "gogmagog_sha256": "e77ea7d4749fe34a14cd64ee381e80a932964805c00868d0a54416c5c2c50a3e",
+  "python": "3.11.15",
+  "date_utc": "2026-09-26T12:56:47Z"
+ },
+ "certificates": [
+  {
+   "n": 3,
+   "count": 7,
+   "sha256": "b0f12eba3c007a14be2465759ba2398097443138b8403575e76ecd4e75dc668e",
+   "bytes": 856,
+   "write_seconds": 0.0,
+   "python_checker": {
+    "ok": true,
+    "errors": [],
+    "count_gog_dp": 7,
+    "count_magog_dp": 7,
+    "distinct_gog": 7,
+    "distinct_magog": 7,
+    "enumerated": true,
+    "forward_checked": true,
+    "inverse_checked": true,
+    "hooks_rechecked_in_reverse_order": true,
+    "sha256": "b0f12eba3c007a14be2465759ba2398097443138b8403575e76ecd4e75dc668e",
+    "seconds": 0.05
+   },
+   "rust_plain": {
+    "available": true,
+    "cmd": "check results/P06/bettinelli/certs/bettinelli_n3_k2.jsonl --convention zeilberger",
+    "exit": 0,
+    "map_digest": "97f4a553cf29b1ebfbcea96692d9163c95d762ee3e2fc8fe7704ec9cbe597622",
+    "tail": [
+     "note: p06-gogmagog-bijection-v1 header on line 1: n = 3, k = 2, count = 7",
+     "map digest (sha256 of canonical sorted certificate): 97f4a553cf29b1ebfbcea96692d9163c95d762ee3e2fc8fe7704ec9cbe597622",
+     "wall time: 0.00 s",
+     "RESULT: ACCEPT"
+    ],
+    "stderr_tail": [],
+    "seconds": 0.01
+   },
+   "rust_reference_bettinelli": {
+    "available": true,
+    "cmd": "check results/P06/bettinelli/certs/bettinelli_n3_k2.jsonl --convention zeilberger --reference bettinelli --no-digest",
+    "exit": 0,
+    "map_digest": null,
+    "tail": [
+     "group (n=3,k=2): pairs 7   #Gog = #Magog = 7 (transfer DP)",
+     "note: p06-gogmagog-bijection-v1 header on line 1: n = 3, k = 2, count = 7",
+     "wall time: 0.00 s",
+     "RESULT: ACCEPT"
+    ],
+    "stderr_tail": [],
+    "seconds": 0.0
+   },
+   "python_sorted_map_digest": "97f4a553cf29b1ebfbcea96692d9163c95d762ee3e2fc8fe7704ec9cbe597622",
+   "map_digest_agrees_with_rust": true,
+   "ok": true,
+   "certificate_kept": true
+  },
+  {
+   "n": 4,
+   "count": 35,
+   "sha256": "3ed4eb8ba8204ef1bd47732f376c9446498599d2578d94d61efd637168a2c220",
+   "bytes": 2607,
+   "write_seconds": 0.0,
+   "python_checker": {
+    "ok": true,
+    "errors": [],
+    "count_gog_dp": 35,
+    "count_magog_dp": 35,
+    "distinct_gog": 35,
+    "distinct_magog": 35,
+    "enumerated": true,
+    "forward_checked": true,
+    "inverse_checked": true,
+    "hooks_rechecked_in_reverse_order": true,
+    "sha256": "3ed4eb8ba8204ef1bd47732f376c9446498599d2578d94d61efd637168a2c220",
+    "seconds": 0.01
+   },
+   "rust_plain": {
+    "available": true,
+    "cmd": "check results/P06/bettinelli/certs/bettinelli_n4_k2.jsonl --convention zeilberger",
+    "exit": 0,
+    "map_digest": "8e5aaccf7b1aea76c1fedb4262d37e34e43a7b2306e61537969ba637811851f2",
+    "tail": [
+     "note: p06-gogmagog-bijection-v1 header on line 1: n = 4, k = 2, count = 35",
+     "map digest (sha256 of canonical sorted certificate): 8e5aaccf7b1aea76c1fedb4262d37e34e43a7b2306e61537969ba637811851f2",
+     "wall time: 0.00 s",
+     "RESULT: ACCEPT"
+    ],
+    "stderr_tail": [],
+    "seconds": 0.0
+   },
+   "rust_reference_bettinelli": {
+    "available": true,
+    "cmd": "check results/P06/bettinelli/certs/bettinelli_n4_k2.jsonl --convention zeilberger --reference bettinelli --no-digest",
+    "exit": 0,
+    "map_digest": null,
+    "tail": [
+     "group (n=4,k=2): pairs 35   #Gog = #Magog = 35 (transfer DP)",
+     "note: p06-gogmagog-bijection-v1 header on line 1: n = 4, k = 2, count = 35",
+     "wall time: 0.00 s",
+     "RESULT: ACCEPT"
+    ],
+    "stderr_tail": [],
+    "seconds": 0.0
+   },
+   "python_sorted_map_digest": "8e5aaccf7b1aea76c1fedb4262d37e34e43a7b2306e61537969ba637811851f2",
+   "map_digest_agrees_with_rust": true,
+   "ok": true,
+   "certificate_kept": true
+  },
+  {
+   "n": 5,
+   "count": 219,
+   "sha256": "68dc52c40a1d22b1e7e311b69e687fe55d0cdafb1ba3c551d4ba672a3d15647d",
+   "bytes": 15838,
+   "write_seconds": 0.0,
+   "python_checker": {
+    "ok": true,
+    "errors": [],
+    "count_gog_dp": 219,
+    "count_magog_dp": 219,
+    "distinct_gog": 219,
+    "distinct_magog": 219,
+    "enumerated": true,
+    "forward_checked": true,
+    "inverse_checked": true,
+    "hooks_rechecked_in_reverse_order": true,
+    "sha256": "68dc52c40a1d22b1e7e311b69e687fe55d0cdafb1ba3c551d4ba672a3d15647d",
+    "seconds": 0.01
+   },
+   "rust_plain": {
+    "available": true,
+    "cmd": "check results/P06/bettinelli/certs/bettinelli_n5_k2.jsonl --convention zeilberger",
+    "exit": 0,
+    "map_digest": "f05bf6779d385d0fb2306cee2756681d649de4dff612e24ee155a3d44e45a7d6",
+    "tail": [
+     "note: p06-gogmagog-bijection-v1 header on line 1: n = 5, k = 2, count = 219",
+     "map digest (sha256 of canonical sorted certificate): f05bf6779d385d0fb2306cee2756681d649de4dff612e24ee155a3d44e45a7d6",
+     "wall time: 0.00 s",
+     "RESULT: ACCEPT"
+    ],
+    "stderr_tail": [],
+    "seconds": 0.0
+   },
+   "rust_reference_bettinelli": {
+    "available": true,
+    "cmd": "check results/P06/bettinelli/certs/bettinelli_n5_k2.jsonl --convention zeilberger --reference bettinelli --no-digest",
+    "exit": 0,
+    "map_digest": null,
+    "tail": [
+     "group (n=5,k=2): pairs 219   #Gog = #Magog = 219 (transfer DP)",
+     "note: p06-gogmagog-bijection-v1 header on line 1: n = 5, k = 2, count = 219",
+     "wall time: 0.00 s",
+     "RESULT: ACCEPT"
+    ],
+    "stderr_tail": [],
+    "seconds": 0.0
+   },
+   "python_sorted_map_digest": "f05bf6779d385d0fb2306cee2756681d649de4dff612e24ee155a3d44e45a7d6",
+   "map_digest_agrees_with_rust": true,
+   "ok": true,
+   "certificate_kept": true
+  },
+  {
+   "n": 6,
+   "count": 1594,
+   "sha256": "43fcf0031c4b9fca1ceb32561487b60c3ade591883a8d4f104be04c033e5d265",
+   "bytes": 128029,
+   "write_seconds": 0.02,
+   "python_checker": {
+    "ok": true,
+    "errors": [],
+    "count_gog_dp": 1594,
+    "count_magog_dp": 1594,
+    "distinct_gog": 1594,
+    "distinct_magog": 1594,
+    "enumerated": true,
+    "forward_checked": true,
+    "inverse_checked": true,
+    "hooks_rechecked_in_reverse_order": true,
+    "sha256": "43fcf0031c4b9fca1ceb32561487b60c3ade591883a8d4f104be04c033e5d265",
+    "seconds": 0.09
+   },
+   "rust_plain": {
+    "available": true,
+    "cmd": "check results/P06/bettinelli/certs/bettinelli_n6_k2.jsonl --convention zeilberger",
+    "exit": 0,
+    "map_digest": "e8a210f3f62f29ecb59ad90ebab6ef09170ac77e0f5e90b21594c6a9a8875b73",
+    "tail": [
+     "note: p06-gogmagog-bijection-v1 header on line 1: n = 6, k = 2, count = 1594",
+     "map digest (sha256 of canonical sorted certificate): e8a210f3f62f29ecb59ad90ebab6ef09170ac77e0f5e90b21594c6a9a8875b73",
+     "wall time: 0.01 s",
+     "RESULT: ACCEPT"
+    ],
+    "stderr_tail": [],
+    "seconds": 0.01
+   },
+   "rust_reference_bettinelli": {
+    "available": true,
+    "cmd": "check results/P06/bettinelli/certs/bettinelli_n6_k2.jsonl --convention zeilberger --reference bettinelli --no-digest",
+    "exit": 0,
+    "map_digest": null,
+    "tail": [
+     "group (n=6,k=2): pairs 1594   #Gog = #Magog = 1594 (transfer DP)",
+     "note: p06-gogmagog-bijection-v1 header on line 1: n = 6, k = 2, count = 1594",
+     "wall time: 0.00 s",
+     "RESULT: ACCEPT"
+    ],
+    "stderr_tail": [],
+    "seconds": 0.01
+   },
+   "python_sorted_map_digest": "e8a210f3f62f29ecb59ad90ebab6ef09170ac77e0f5e90b21594c6a9a8875b73",
+   "map_digest_agrees_with_rust": true,
+   "ok": true,
+   "certificate_kept": true
+  },
+  {
+   "n": 7,
+   "count": 12935,
+   "sha256": "6d552df804ae6e386acd92f0bdbb32f449e62ee376e5d14eb6b46d826352a578",
+   "bytes": 1164660,
+   "write_seconds": 0.23,
+   "python_checker": {
+    "ok": true,
+    "errors": [],
+    "count_gog_dp": 12935,
+    "count_magog_dp": 12935,
+    "distinct_gog": 12935,
+    "distinct_magog": 12935,
+    "enumerated": true,
+    "forward_checked": true,
+    "inverse_checked": true,
+    "hooks_rechecked_in_reverse_order": true,
+    "sha256": "6d552df804ae6e386acd92f0bdbb32f449e62ee376e5d14eb6b46d826352a578",
+    "seconds": 0.86
+   },
+   "rust_plain": {
+    "available": true,
+    "cmd": "check results/P06/bettinelli/certs/bettinelli_n7_k2.jsonl --convention zeilberger",
+    "exit": 0,
+    "map_digest": "fd37bf90cecd1f728cc9dae40e9f5d0c438e99e9fb478c30f1ce64130f9eb340",
+    "tail": [
+     "note: p06-gogmagog-bijection-v1 header on line 1: n = 7, k = 2, count = 12935",
+     "map digest (sha256 of canonical sorted certificate): fd37bf90cecd1f728cc9dae40e9f5d0c438e99e9fb478c30f1ce64130f9eb340",
+     "wall time: 0.07 s",
+     "RESULT: ACCEPT"
+    ],
+    "stderr_tail": [],
+    "seconds": 0.07
+   },
+   "rust_reference_bettinelli": {
+    "available": true,
+    "cmd": "check results/P06/bettinelli/certs/bettinelli_n7_k2.jsonl --convention zeilberger --reference bettinelli --no-digest",
+    "exit": 0,
+    "map_digest": null,
+    "tail": [
+     "group (n=7,k=2): pairs 12935   #Gog = #Magog = 12935 (transfer DP)",
+     "note: p06-gogmagog-bijection-v1 header on line 1: n = 7, k = 2, count = 12935",
+     "wall time: 0.05 s",
+     "RESULT: ACCEPT"
+    ],
+    "stderr_tail": [],
+    "seconds": 0.05
+   },
+   "python_sorted_map_digest": "fd37bf90cecd1f728cc9dae40e9f5d0c438e99e9fb478c30f1ce64130f9eb340",
+   "map_digest_agrees_with_rust": true,
+   "ok": true,
+   "certificate_kept": true
+  },
+  {
+   "n": 8,
+   "count": 113945,
+   "sha256": "cd7401122c5a342c9c9ff4a2e5becfa8e97621e07066c5454f86f18bf781c43d",
+   "bytes": 11395011,
+   "write_seconds": 1.84,
+   "python_checker": {
+    "ok": true,
+    "errors": [],
+    "count_gog_dp": 113945,
+    "count_magog_dp": 113945,
+    "distinct_gog": 113945,
+    "distinct_magog": 113945,
+    "enumerated": true,
+    "forward_checked": true,
+    "inverse_checked": true,
+    "hooks_rechecked_in_reverse_order": true,
+    "sha256": "cd7401122c5a342c9c9ff4a2e5becfa8e97621e07066c5454f86f18bf781c43d",
+    "seconds": 7.96
+   },
+   "rust_plain": {
+    "available": true,
+    "cmd": "check results/P06/bettinelli/certs/bettinelli_n8_k2.jsonl --convention zeilberger",
+    "exit": 0,
+    "map_digest": "b5ab5832d673e1b6161f69d9eaeb5bb906b548664cf402121ba499722514c7fd",
+    "tail": [
+     "note: p06-gogmagog-bijection-v1 header on line 1: n = 8, k = 2, count = 113945",
+     "map digest (sha256 of canonical sorted certificate): b5ab5832d673e1b6161f69d9eaeb5bb906b548664cf402121ba499722514c7fd",
+     "wall time: 0.71 s",
+     "RESULT: ACCEPT"
+    ],
+    "stderr_tail": [],
+    "seconds": 0.72
+   },
+   "rust_reference_bettinelli": {
+    "available": true,
+    "cmd": "check results/P06/bettinelli/certs/bettinelli_n8_k2.jsonl --convention zeilberger --reference bettinelli --no-digest",
+    "exit": 0,
+    "map_digest": null,
+    "tail": [
+     "group (n=8,k=2): pairs 113945   #Gog = #Magog = 113945 (transfer DP)",
+     "note: p06-gogmagog-bijection-v1 header on line 1: n = 8, k = 2, count = 113945",
+     "wall time: 0.46 s",
+     "RESULT: ACCEPT"
+    ],
+    "stderr_tail": [],
+    "seconds": 0.46
+   },
+   "python_sorted_map_digest": "b5ab5832d673e1b6161f69d9eaeb5bb906b548664cf402121ba499722514c7fd",
+   "map_digest_agrees_with_rust": true,
+   "ok": true,
+   "certificate_kept": true
+  },
+  {
+   "n": 9,
+   "count": 1070324,
+   "sha256": "8f3c3c6dca5cc9dcc3e0c71363e26d38c31fe22d57102ab6236deabd954cbe72",
+   "bytes": 117736152,
+   "write_seconds": 19.18,
+   "python_checker": {
+    "ok": true,
+    "errors": [],
+    "count_gog_dp": 1070324,
+    "count_magog_dp": 1070324,
+    "distinct_gog": 1070324,
+    "distinct_magog": 1070324,
+    "enumerated": true,
+    "forward_checked": true,
+    "inverse_checked": true,
+    "hooks_rechecked_in_reverse_order": true,
+    "sha256": "8f3c3c6dca5cc9dcc3e0c71363e26d38c31fe22d57102ab6236deabd954cbe72",
+    "seconds": 82.8
+   },
+   "rust_plain": {
+    "available": true,
+    "cmd": "check results/P06/bettinelli/certs/bettinelli_n9_k2.jsonl --convention zeilberger",
+    "exit": 0,
+    "map_digest": "3336c9f044de20e6c2b801b628985219d39f589ff044c5d5c9d222356eca107f",
+    "tail": [
+     "note: p06-gogmagog-bijection-v1 header on line 1: n = 9, k = 2, count = 1070324",
+     "map digest (sha256 of canonical sorted certificate): 3336c9f044de20e6c2b801b628985219d39f589ff044c5d5c9d222356eca107f",
+     "wall time: 10.78 s",
+     "RESULT: ACCEPT"
+    ],
+    "stderr_tail": [],
+    "seconds": 10.83
+   },
+   "rust_reference_bettinelli": {
+    "available": true,
+    "cmd": "check results/P06/bettinelli/certs/bettinelli_n9_k2.jsonl --convention zeilberger --reference bettinelli --no-digest",
+    "exit": 0,
+    "map_digest": null,
+    "tail": [
+     "group (n=9,k=2): pairs 1070324   #Gog = #Magog = 1070324 (transfer DP)",
+     "note: p06-gogmagog-bijection-v1 header on line 1: n = 9, k = 2, count = 1070324",
+     "wall time: 6.53 s",
+     "RESULT: ACCEPT"
+    ],
+    "stderr_tail": [],
+    "seconds": 6.58
+   },
+   "python_sorted_map_digest": "3336c9f044de20e6c2b801b628985219d39f589ff044c5d5c9d222356eca107f",
+   "map_digest_agrees_with_rust": true,
+   "ok": true,
+   "certificate_kept": true
+  },
+  {
+   "n": 10,
+   "count": 10586856,
+   "sha256": "6675d26ee49ce9e9da6a95b7fd9165f264505d38cb1ae655eb4a34d91a36c089",
+   "bytes": 1279987714,
+   "write_seconds": 215.73,
+   "python_checker": {
+    "ok": true,
+    "errors": [],
+    "count_gog_dp": 10586856,
+    "count_magog_dp": 10586856,
+    "distinct_gog": 10586856,
+    "distinct_magog": 10586856,
+    "enumerated": true,
+    "forward_checked": true,
+    "inverse_checked": true,
+    "hooks_rechecked_in_reverse_order": true,
+    "sha256": "6675d26ee49ce9e9da6a95b7fd9165f264505d38cb1ae655eb4a34d91a36c089",
+    "seconds": 953.49
+   },
+   "rust_plain": {
+    "available": true,
+    "cmd": "check results/P06/bettinelli/certs/bettinelli_n10_k2.jsonl --convention zeilberger",
+    "exit": 0,
+    "map_digest": "f2dd3c76538a8c48fc6591797a00470ea5bb480f6968d4a0db2ace7937429c13",
+    "tail": [
+     "note: p06-gogmagog-bijection-v1 header on line 1: n = 10, k = 2, count = 10586856",
+     "map digest (sha256 of canonical sorted certificate): f2dd3c76538a8c48fc6591797a00470ea5bb480f6968d4a0db2ace7937429c13",
+     "wall time: 125.38 s",
+     "RESULT: ACCEPT"
+    ],
+    "stderr_tail": [],
+    "seconds": 125.85
+   },
+   "rust_reference_bettinelli": {
+    "available": true,
+    "cmd": "check results/P06/bettinelli/certs/bettinelli_n10_k2.jsonl --convention zeilberger --reference bettinelli --no-digest",
+    "exit": 0,
+    "map_digest": null,
+    "tail": [
+     "group (n=10,k=2): pairs 10586856   #Gog = #Magog = 10586856 (transfer DP)",
+     "note: p06-gogmagog-bijection-v1 header on line 1: n = 10, k = 2, count = 10586856",
+     "wall time: 60.37 s",
+     "RESULT: ACCEPT"
+    ],
+    "stderr_tail": [],
+    "seconds": 61.01
+   },
+   "python_sorted_map_digest": "f2dd3c76538a8c48fc6591797a00470ea5bb480f6968d4a0db2ace7937429c13",
+   "map_digest_agrees_with_rust": true,
+   "ok": true,
+   "certificate_kept": true
+  }
+ ],
+ "all_ok": true
+}

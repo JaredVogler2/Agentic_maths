@@ -1,0 +1,63 @@
+[fail4-min] [Magog->Gog] S2(+1 from k-1, end:last) ; F01  (run Fkms_d4c6b, cost 3, engine fail4 7)
+   n=4: good 35/42 (0.833)  invalid 7  shared 0  | END class: 7/40 fail, CONFLICT class: 0/2 fail
+   n=5: good 84/387 (0.217)  invalid 303  shared 0  | END class: 254/334 fail, CONFLICT class: 49/53 fail
+   n=6: good 182/4862 (0.037)  invalid 4680  shared 0  | END class: 3559/3733 fail, CONFLICT class: 1121/1129 fail
+   n=7: good 378/76505 (0.005)  invalid 76127  shared 0  | END class: 52100/52462 fail, CONFLICT class: 24027/24043 fail
+      n=4 violations: ('bound', 2, 1)x7
+      n=4 failing configs: ('nobug01', 'nobug12', 'a_{n-1}<a_n', 'b_{n-2}=b_{n-1}')x3/15; ('nobug01', 'nobug12', 'a_{n-1}=a_n', 'b_{n-2}=b_{n-1}')x2/9; ('nobug01', 'nobug12', 'a_{n-1}=a_n', 'b_{n-2}<b_{n-1}')x1/7
+[fail4-min] [Magog->Gog] F01 ; B12(tau=1,sP=-2,E=1) ; F12(tau=1)  (run FB_d3c8b, cost 8, engine fail4 7)
+   n=4: good 35/42 (0.833)  invalid 7  shared 0  | END class: 7/40 fail, CONFLICT class: 0/2 fail
+   n=5: good 98/387 (0.253)  invalid 275  shared 14  | END class: 241/334 fail, CONFLICT class: 48/53 fail
+   n=6: good 297/4862 (0.061)  invalid 4519  shared 46  | END class: 3486/3733 fail, CONFLICT class: 1079/1129 fail
+   n=7: good 884/76505 (0.012)  invalid 75495  shared 126  | END class: 51835/52462 fail, CONFLICT class: 23786/24043 fail
+      n=4 violations: ('bound', 2, 1)x7
+      n=4 failing configs: ('nobug01', 'nobug12', 'a_{n-1}<a_n', 'b_{n-2}=b_{n-1}')x3/15; ('nobug01', 'nobug12', 'a_{n-1}=a_n', 'b_{n-2}=b_{n-1}')x2/9; ('nobug01', 'nobug12', 'a_{n-1}=a_n', 'b_{n-2}<b_{n-1}')x1/7
+[fail4-min] [Gog->Magog] F12(de=0,sQ=-3,E=1) ; B12(de=-1) ; B01  (run BF_d3c8b, cost 8, engine fail4 7)
+   n=4: good 35/42 (0.833)  invalid 7  shared 0  | END class: 7/40 fail, CONFLICT class: 0/2 fail
+   n=5: good 168/387 (0.434)  invalid 219  shared 0  | END class: 201/350 fail, CONFLICT class: 18/37 fail
+   n=6: good 915/4862 (0.188)  invalid 3947  shared 0  | END class: 3408/4166 fail, CONFLICT class: 539/696 fail
+   n=7: good 5186/76505 (0.068)  invalid 71125  shared 194  | END class: 58382/62312 fail, CONFLICT class: 12937/14193 fail
+      n=4 violations: ('M:le', 1, 1)x7; ('bound', 2, 1)x7; ('mono', 0, 1)x1; ('mono', 0, 2)x1
+      n=4 failing configs: ('K01=end-0', 'K12=end-0', 'x_n<y_{n-1}+1', 'y_{n-1}=z_{n-2}+1')x3/16; ('K01=end-0', 'K12=end-0', 'x_n=y_{n-1}+1', 'y_{n-1}=z_{n-2}+1')x2/9; ('K01=end-0', 'K12=end-0', 'x_n<y_{n-1}+1', 'y_{n-1}<z_{n-2}+1')x1/8
+[fail4-min] [Gog->Magog] S2(-1 from k-1, end:last) ; B01  (run Bkms_d4c6b, cost 3, engine fail4 7)
+   n=4: good 35/42 (0.833)  invalid 7  shared 0  | END class: 7/40 fail, CONFLICT class: 0/2 fail
+   n=5: good 84/387 (0.217)  invalid 303  shared 0  | END class: 270/350 fail, CONFLICT class: 33/37 fail
+   n=6: good 182/4862 (0.037)  invalid 4680  shared 0  | END class: 3992/4166 fail, CONFLICT class: 688/696 fail
+   n=7: good 378/76505 (0.005)  invalid 76127  shared 0  | END class: 61950/62312 fail, CONFLICT class: 14177/14193 fail
+      n=4 violations: ('mono', 2, 1)x7; ('bound', 2, 1)x7
+      n=4 failing configs: ('K01=end-0', 'K12=end-0', 'x_n<y_{n-1}+1', 'y_{n-1}=z_{n-2}+1')x3/16; ('K01=end-0', 'K12=end-0', 'x_n=y_{n-1}+1', 'y_{n-1}=z_{n-2}+1')x2/9; ('K01=end-0', 'K12=end-0', 'x_n<y_{n-1}+1', 'y_{n-1}<z_{n-2}+1')x1/8
+[fail4-min] [Gog->Magog] B01 ; B12{k=prev+0} ; B02 ; F12 ; F02 ; F01 ; B01  (run words_B_d7, cost 7, engine fail4 7)
+   n=4: good 35/42 (0.833)  invalid 7  shared 0  | END class: 7/40 fail, CONFLICT class: 0/2 fail
+   n=5: good 265/387 (0.685)  invalid 114  shared 8  | END class: 109/350 fail, CONFLICT class: 13/37 fail
+   n=6: good 1261/4862 (0.259)  invalid 3573  shared 28  | END class: 3018/4166 fail, CONFLICT class: 583/696 fail
+   n=7: good 5480/76505 (0.072)  invalid 70905  shared 120  | END class: 57292/62312 fail, CONFLICT class: 13733/14193 fail
+      n=4 violations: ('mono', 1, 1)x5; ('mono', 0, 1)x1; ('mono', 0, 2)x1
+      n=4 failing configs: ('K01=end-0', 'K12=end-0', 'x_n<y_{n-1}+1', 'y_{n-1}<z_{n-2}+1')x2/8; ('K01=end-0', 'K12=end-0', 'x_n=y_{n-1}+1', 'y_{n-1}<z_{n-2}+1')x2/7; ('K01=end-0', 'K12=end-0', 'x_n<y_{n-1}+1', 'y_{n-1}=z_{n-2}+1')x2/16
+[fail4-min] [Magog->Gog] F12(E=3) ; F01 ; F12(E=3)  (run Fkm_d4c6, cost 5, engine fail4 9)
+   n=4: good 33/42 (0.786)  invalid 9  shared 0  | END class: 9/40 fail, CONFLICT class: 0/2 fail
+   n=5: good 246/387 (0.636)  invalid 141  shared 0  | END class: 119/334 fail, CONFLICT class: 22/53 fail
+   n=6: good 2547/4862 (0.524)  invalid 2315  shared 0  | END class: 1638/3733 fail, CONFLICT class: 677/1129 fail
+   n=7: good 34105/76505 (0.446)  invalid 42400  shared 0  | END class: 25895/52462 fail, CONFLICT class: 16505/24043 fail
+      n=4 violations: ('G:jump', 1, 1)x7; ('G:jump', 0, 2)x2
+      n=4 failing configs: ('nobug01', 'nobug12', 'a_{n-1}<a_n', 'b_{n-2}=b_{n-1}')x3/15; ('nobug01', 'nobug12', 'a_{n-1}<a_n', 'b_{n-2}<b_{n-1}')x3/9; ('nobug01', 'nobug12', 'a_{n-1}=a_n', 'b_{n-2}<b_{n-1}')x2/7
+[n5-best] [Magog->Gog] F01{k=prev+0} ; F12 ; B12 ; F12{k=prev+0} ; F01 ; B12 ; F12  (run words_F_d7, cost 7, engine fail4 11)
+   n=4: good 31/42 (0.738)  invalid 11  shared 0  | END class: 11/40 fail, CONFLICT class: 0/2 fail
+   n=5: good 266/387 (0.687)  invalid 111  shared 10  | END class: 105/334 fail, CONFLICT class: 16/53 fail
+   n=6: good 3057/4862 (0.629)  invalid 1546  shared 259  | END class: 1300/3733 fail, CONFLICT class: 505/1129 fail
+   n=7: good 44756/76505 (0.585)  invalid 26230  shared 5519  | END class: 19207/52462 fail, CONFLICT class: 12542/24043 fail
+[n5-best] [Magog->Gog] F01{k=prev-1} ; F12(E=1) ; F01  (run Fkms_d4c6b, cost 5, engine fail4 11)
+   n=4: good 31/42 (0.738)  invalid 11  shared 0  | END class: 11/40 fail, CONFLICT class: 0/2 fail
+   n=5: good 264/387 (0.682)  invalid 113  shared 10  | END class: 107/334 fail, CONFLICT class: 16/53 fail
+   n=6: good 3017/4862 (0.621)  invalid 1627  shared 218  | END class: 1333/3733 fail, CONFLICT class: 512/1129 fail
+   n=7: good 43860/76505 (0.573)  invalid 28467  shared 4178  | END class: 19778/52462 fail, CONFLICT class: 12867/24043 fail
+[n5-best] [Gog->Magog] B01 ; B12(sQ=0,E=1) ; B01  (run BF_d3c8b, cost 5, engine fail4 11)
+   n=4: good 31/42 (0.738)  invalid 11  shared 0  | END class: 9/40 fail, CONFLICT class: 2/2 fail
+   n=5: good 261/387 (0.674)  invalid 86  shared 40  | END class: 103/350 fail, CONFLICT class: 23/37 fail
+   n=6: good 2919/4862 (0.600)  invalid 1069  shared 874  | END class: 1573/4166 fail, CONFLICT class: 370/696 fail
+   n=7: good 41475/76505 (0.542)  invalid 17690  shared 17340  | END class: 27797/62312 fail, CONFLICT class: 7233/14193 fail
+[n5-best] [Gog->Magog] B01 ; B12(sQ=0,E=1) ; B01(sQ=-3)  (run BF_d3c8b, cost 6, engine fail4 11)
+   n=4: good 31/42 (0.738)  invalid 11  shared 0  | END class: 9/40 fail, CONFLICT class: 2/2 fail
+   n=5: good 267/387 (0.690)  invalid 92  shared 28  | END class: 97/350 fail, CONFLICT class: 23/37 fail
+   n=6: good 3008/4862 (0.619)  invalid 1210  shared 644  | END class: 1478/4166 fail, CONFLICT class: 376/696 fail
+   n=7: good 42766/76505 (0.559)  invalid 20690  shared 13049  | END class: 26232/62312 fail, CONFLICT class: 7507/14193 fail
+exit 0 wall 18 s

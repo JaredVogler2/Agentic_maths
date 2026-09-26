@@ -1,0 +1,193 @@
+[12:50:00] run: only=['examples', 'pent3', 'schutzenberger', 'gogam_char', 'standard', 'sp_right', 'cb12', 'cb12_restr', 'left2', 'left2_large', 'left2_char', 'left2_restr', 'completions', 'left', 'pent3_char', 'pentagons', 'stats_tri', 'stats_trap', 'invcoinv', 'k2_constraints', 'k3_constraints', 'k4_constraints', 'k3_partial', 'cb12_certs'] ranges={'schutzenberger': '2-7', 'gogam_char': '2-5', 'standard': '2-7', 'sp_right': '2-8', 'cb12': '2-9', 'cb12_restr': '3-7', 'left2': '2-7', 'left2_large': '2-9', 'left2_char': '2-7', 'left2_restr': '3-7', 'completions': '2-6', 'left': '2-7', 'pent3_char': '3-7', 'pentagons': '2-7', 'stats_tri': '2-7', 'stats_trap': '2-7', 'invcoinv': '2-7', 'k2_constraints': '3-7', 'k3_constraints': '4-7', 'k4_constraints': '5-7', 'k3_partial': '4-7', 'cb12_certs': '3-9'} module_sha256=85e190afb47748b4308f4f2618b6a79622892f558180d14169e3c2e82a7262fb
+[12:50:00] bc16_S_example_trace               True
+[12:50:00] bc16_S_example_rsk                 True
+[12:50:00] cb12_inversions                    True
+[12:50:00] bc16_beta_magog                    True
+[12:50:00] bc16_n3_table                      True
+[12:50:00] bc16_n4_nonadmissible              True
+[12:50:00] bc16_sp_example                    True
+[12:50:00] left2_example_forward              True
+[12:50:00] left2_example_inverse              True
+[12:50:00] standardization_example            True
+[12:50:00] diamond_6_3                        True
+[12:50:00] bc16_asm_example                   True
+[12:50:00] bc16_pentagon_example              True
+[12:50:00] bc16_pentagon_completion           True
+[12:50:00] table1_n3                          True
+[12:50:00] table1_n4                          True
+[12:50:00] bia18_bottom_map                   True
+[12:50:00] bc16_n4_bijection_preserves_alpha_beta True
+[12:50:00] wrote results/P06/bc/examples.json
+[12:50:00] examples finished in 0.1s
+[12:50:08] pent3: [(3, 7, 7, True, True), (4, 42, 42, True, True), (5, 149, 149, True, True), (6, 406, 406, True, True), (7, 938, 938, True, True), (8, 1932, 1932, True, True), (9, 3654, 3654, True, True), (10, 6468, 6468, True, True), (11, 10857, 10857, True, True), (12, 17446, 17446, True, True), (13, 27027, 27027, True, True), (14, 40586, 40586, True, True)]
+[12:50:08] wrote results/P06/bc/pentagon_333.json
+[12:50:08] pent3 finished in 8.5s
+[12:50:08] S n=2: {'n': 2, 'magog': 2, 'gogam_distinct': 2, 'S_involution': True, 'S_equals_rsk_evacuation': True, 'S_preserves_top_row': True, 'lemma1': True, 'prop1_on_images': True, 'x11_of_S_equals_top_diff': True, 'gog': 2, 'S_gog_involution': True, 'S_gog_is_gogam': 1, 'seconds': 0.0}
+[12:50:08] S n=3: {'n': 3, 'magog': 7, 'gogam_distinct': 7, 'S_involution': True, 'S_equals_rsk_evacuation': True, 'S_preserves_top_row': True, 'lemma1': True, 'prop1_on_images': True, 'x11_of_S_equals_top_diff': True, 'gog': 7, 'S_gog_involution': True, 'S_gog_is_gogam': 1, 'seconds': 0.0}
+[12:50:08] S n=4: {'n': 4, 'magog': 42, 'gogam_distinct': 42, 'S_involution': True, 'S_equals_rsk_evacuation': True, 'S_preserves_top_row': True, 'lemma1': True, 'prop1_on_images': True, 'x11_of_S_equals_top_diff': True, 'gog': 42, 'S_gog_involution': True, 'S_gog_is_gogam': 1, 'seconds': 0.0}
+[12:50:08] S n=5: {'n': 5, 'magog': 429, 'gogam_distinct': 429, 'S_involution': True, 'S_equals_rsk_evacuation': True, 'S_preserves_top_row': True, 'lemma1': True, 'prop1_on_images': True, 'x11_of_S_equals_top_diff': True, 'gog': 429, 'S_gog_involution': True, 'S_gog_is_gogam': 1, 'seconds': 0.08}
+[12:50:10] S n=6: {'n': 6, 'magog': 7436, 'gogam_distinct': 7436, 'S_involution': True, 'S_equals_rsk_evacuation': True, 'S_preserves_top_row': True, 'lemma1': True, 'prop1_on_images': True, 'x11_of_S_equals_top_diff': True, 'gog': 7436, 'S_gog_involution': True, 'S_gog_is_gogam': 1, 'seconds': 1.67}
+[12:50:47] S n=7: {'n': 7, 'magog': 218348, 'gogam_distinct': 218348, 'S_involution': True, 'S_equals_rsk_evacuation': 'not run (n > 6)', 'S_preserves_top_row': True, 'lemma1': True, 'prop1_on_images': True, 'x11_of_S_equals_top_diff': True, 'gog': 218348, 'S_gog_involution': True, 'S_gog_is_gogam': 1, 'seconds': 36.88}
+[12:50:47] wrote results/P06/bc/schutzenberger.json
+[12:50:47] schutzenberger finished in 38.9s
+[12:50:47] GOGAm characterisation n=2: {'n': 2, 'entries_in': [1, 2], 'gt_triangles': 4, 'prop1_equals_S_test': True, 'prop1_set_size': 2, 'prop1_set_equals_S_of_magog': True, 'seconds': 0.0}
+[12:50:47] GOGAm characterisation n=3: {'n': 3, 'entries_in': [1, 3], 'gt_triangles': 35, 'prop1_equals_S_test': True, 'prop1_set_size': 7, 'prop1_set_equals_S_of_magog': True, 'seconds': 0.0}
+[12:50:47] GOGAm characterisation n=4: {'n': 4, 'entries_in': [1, 4], 'gt_triangles': 672, 'prop1_equals_S_test': True, 'prop1_set_size': 42, 'prop1_set_equals_S_of_magog': True, 'seconds': 0.02}
+[12:50:48] GOGAm characterisation n=5: {'n': 5, 'entries_in': [1, 5], 'gt_triangles': 28314, 'prop1_equals_S_test': True, 'prop1_set_size': 429, 'prop1_set_equals_S_of_magog': True, 'seconds': 0.77}
+[12:50:48] wrote results/P06/bc/gogam_characterisation.json
+[12:50:48] gogam_char finished in 0.8s
+[12:50:48] standard procedure n=2: {'n': 2, 'gog_side': {'total': 2, 'admissible': 2, 'result_GT': 2, 'result_GOGAm': 2, 'result_GT_and_not_GOGAm': 0, 'admissible_and_not_GOGAm': 0, 'permutation': 2, 'permutation_admissible': 2, 'GOGAm_not_admissible': 0}, 'gogam_side': {'total': 2, 'reverse_admissible': 2, 'inverse_is_gog': 2, 'reverse_admissible_and_gog': 2}, 'SP_injective_on_admissible': True, 'admissible_images_are_reverse_admissible_gogam': True, 'seconds': 0.0}
+[12:50:48] standard procedure n=3: {'n': 3, 'gog_side': {'total': 7, 'admissible': 7, 'result_GT': 7, 'result_GOGAm': 7, 'result_GT_and_not_GOGAm': 0, 'admissible_and_not_GOGAm': 0, 'permutation': 6, 'permutation_admissible': 6, 'GOGAm_not_admissible': 0}, 'gogam_side': {'total': 7, 'reverse_admissible': 7, 'inverse_is_gog': 7, 'reverse_admissible_and_gog': 7}, 'SP_injective_on_admissible': True, 'admissible_images_are_reverse_admissible_gogam': True, 'seconds': 0.0}
+[12:50:48] standard procedure n=4: {'n': 4, 'gog_side': {'total': 42, 'admissible': 41, 'result_GT': 41, 'result_GOGAm': 41, 'result_GT_and_not_GOGAm': 0, 'admissible_and_not_GOGAm': 0, 'permutation': 24, 'permutation_admissible': 24, 'GOGAm_not_admissible': 0}, 'gogam_side': {'total': 42, 'reverse_admissible': 41, 'inverse_is_gog': 41, 'reverse_admissible_and_gog': 41}, 'SP_injective_on_admissible': True, 'admissible_images_are_reverse_admissible_gogam': True, 'seconds': 0.0}
+[12:50:48] standard procedure n=5: {'n': 5, 'gog_side': {'total': 429, 'admissible': 392, 'result_GT': 395, 'result_GOGAm': 395, 'result_GT_and_not_GOGAm': 0, 'admissible_and_not_GOGAm': 0, 'permutation': 120, 'permutation_admissible': 120, 'GOGAm_not_admissible': 3}, 'gogam_side': {'total': 429, 'reverse_admissible': 392, 'inverse_is_gog': 395, 'reverse_admissible_and_gog': 392}, 'SP_injective_on_admissible': True, 'admissible_images_are_reverse_admissible_gogam': True, 'seconds': 0.02}
+[12:50:49] standard procedure n=6: {'n': 6, 'gog_side': {'total': 7436, 'admissible': 6021, 'result_GT': 6214, 'result_GOGAm': 6214, 'result_GT_and_not_GOGAm': 0, 'admissible_and_not_GOGAm': 0, 'permutation': 720, 'permutation_admissible': 720, 'GOGAm_not_admissible': 193}, 'gogam_side': {'total': 7436, 'reverse_admissible': 6021, 'inverse_is_gog': 6214, 'reverse_admissible_and_gog': 6021}, 'SP_injective_on_admissible': True, 'admissible_images_are_reverse_admissible_gogam': True, 'seconds': 0.87}
+[12:51:18] standard procedure n=7: {'n': 7, 'gog_side': {'total': 218348, 'admissible': 146900, 'result_GT': 158924, 'result_GOGAm': 158924, 'result_GT_and_not_GOGAm': 0, 'admissible_and_not_GOGAm': 0, 'permutation': 5040, 'permutation_admissible': 5040, 'GOGAm_not_admissible': 12024}, 'gogam_side': {'total': 218348, 'reverse_admissible': 146900, 'inverse_is_gog': 158924, 'reverse_admissible_and_gog': 146900}, 'SP_injective_on_admissible': True, 'admissible_images_are_reverse_admissible_gogam': True, 'seconds': 28.69}
+[12:51:18] wrote results/P06/bc/standard_procedure.json
+[12:51:18] standard finished in 30.0s
+[12:51:18] SP on right trapezoids n=2: [(1, 2, 2, 2, 0, True, 0), (2, 2, 2, 2, 0, True, 0)]
+[12:51:18] SP on right trapezoids n=3: [(1, 5, 5, 5, 0, True, 0), (2, 7, 7, 7, 0, True, 0), (3, 7, 7, 7, 0, True, 0)]
+[12:51:18] SP on right trapezoids n=4: [(1, 14, 14, 14, 0, True, 0), (2, 35, 34, 34, 0, True, 1), (3, 42, 41, 41, 0, True, 1), (4, 42, 41, 41, 0, True, 1)]
+[12:51:18] SP on right trapezoids n=5: [(1, 42, 42, 42, 0, True, 0), (2, 219, 208, 206, 0, True, 11), (3, 387, 354, 351, 0, True, 33), (4, 429, 395, 392, 0, True, 34)]
+[12:51:19] SP on right trapezoids n=6: [(1, 132, 132, 132, 0, True, 0), (2, 1594, 1490, 1458, 0, True, 104), (3, 4862, 4187, 4041, 0, True, 675), (4, 7007, 5819, 5629, 0, True, 1188)]
+[12:51:39] SP on right trapezoids n=7: [(1, 429, 429, 429, 0, True, 0), (2, 12935, 11956, 11563, 0, True, 979), (3, 76505, 62798, 58554, 0, True, 13707), (4, 166296, 124176, 114205, 0, True, 42120)]
+[12:54:40] SP on right trapezoids n=8: [(1, 1430, 1430, 1430, 0, True, 0), (2, 113945, 104457, 99976, 0, True, 9488), (3, 1426308, 1128985, 1015837, 0, True, 297323)]
+[12:54:41] wrote results/P06/bc/sp_right_trapezoids.json
+[12:54:41] sp_right finished in 203.2s
+[12:54:41] CB12 n=2: {'n': 2, 'count': 2, 'images_valid_magog': True, 'injective': True, 'onto': True, 'inverse_recovers': True, 'objects_using_rule': {'i': 1, 'ii': 1}, 'seconds': 0.0, 'preserves_X11_(BC14_beta,BC16_alpha)': 2, 'preserves_BC16_beta': 2, 'preserves_both': 2}
+[12:54:41] CB12 n=3: {'n': 3, 'count': 7, 'images_valid_magog': True, 'injective': True, 'onto': True, 'inverse_recovers': True, 'objects_using_rule': {'i': 3, 'ii': 6, 'iiia': 1, 'iva': 1}, 'seconds': 0.0, 'preserves_X11_(BC14_beta,BC16_alpha)': 7, 'preserves_BC16_beta': 7, 'preserves_both': 7}
+[12:54:41] CB12 n=4: {'n': 4, 'count': 35, 'images_valid_magog': True, 'injective': True, 'onto': True, 'inverse_recovers': True, 'objects_using_rule': {'i': 13, 'ii': 34, 'iiia': 10, 'iiib': 1, 'iva': 14}, 'seconds': 0.0, 'preserves_X11_(BC14_beta,BC16_alpha)': 35, 'preserves_BC16_beta': 35, 'preserves_both': 35}
+[12:54:41] CB12 n=5: {'n': 5, 'count': 219, 'images_valid_magog': True, 'injective': True, 'onto': True, 'inverse_recovers': True, 'objects_using_rule': {'i': 72, 'ii': 218, 'iiia': 84, 'iiib': 13, 'iva': 141}, 'seconds': 0.02, 'preserves_X11_(BC14_beta,BC16_alpha)': 219, 'preserves_BC16_beta': 219, 'preserves_both': 219}
+[12:54:41] CB12 n=6: {'n': 6, 'count': 1594, 'images_valid_magog': True, 'injective': True, 'onto': True, 'inverse_recovers': True, 'objects_using_rule': {'i': 473, 'ii': 1593, 'iiia': 710, 'iiib': 136, 'iva': 1296, 'ivb': 2}, 'seconds': 0.17, 'preserves_X11_(BC14_beta,BC16_alpha)': 1594, 'preserves_BC16_beta': 1594, 'preserves_both': 1594}
+[12:54:43] CB12 n=7: {'n': 7, 'count': 12935, 'images_valid_magog': True, 'injective': True, 'onto': True, 'inverse_recovers': True, 'objects_using_rule': {'i': 3522, 'ii': 12934, 'iiia': 6276, 'iiib': 1372, 'iva': 11778, 'ivb': 58}, 'seconds': 2.1, 'preserves_X11_(BC14_beta,BC16_alpha)': 12935, 'preserves_BC16_beta': 12935, 'preserves_both': 12935}
+[12:55:12] CB12 n=8: {'n': 8, 'count': 113945, 'images_valid_magog': True, 'injective': True, 'onto': True, 'inverse_recovers': True, 'objects_using_rule': {'i': 28859, 'ii': 113944, 'iiia': 58338, 'iiib': 13969, 'iva': 109406, 'ivb': 1089}, 'seconds': 28.4, 'preserves_X11_(BC14_beta,BC16_alpha)': 113945, 'preserves_BC16_beta': 113945, 'preserves_both': 113945}
+[13:00:20] CB12 n=9: {'n': 9, 'count': 1070324, 'images_valid_magog': True, 'injective': True, 'onto': True, 'inverse_recovers': True, 'objects_using_rule': {'i': 254978, 'ii': 1070323, 'iiia': 568280, 'iiib': 145460, 'iva': 1052388, 'ivb': 17080}, 'seconds': 308.15, 'preserves_X11_(BC14_beta,BC16_alpha)': 1070324, 'preserves_BC16_beta': 1070324, 'preserves_both': 1070324}
+[13:00:21] wrote results/P06/bc/cb12_right_n2.json
+[13:00:21] cb12 finished in 340.1s
+[13:00:21] CB12 restrictions n=3: image=True n1=True/True/True n2k=[] pent=True
+[13:00:21]    (n,2,k) variant Gog X_ij=j (j<=k) <-> GOGAm X_ij=1 (j<=k): True
+[13:00:21] CB12 restrictions n=4: image=True n1=True/True/True n2k=[] pent=True
+[13:00:21]    (n,2,k) variant Gog X_ij=j (j<=k) <-> GOGAm X_ij=1 (j<=k): True
+[13:00:21] CB12 restrictions n=5: image=True n1=True/True/True n2k=[] pent=True
+[13:00:21]    (n,2,k) variant Gog X_ij=j (j<=k) <-> GOGAm X_ij=1 (j<=k): True
+[13:00:22] CB12 restrictions n=6: image=True n1=True/True/True n2k=[] pent=True
+[13:00:22]    (n,2,k) variant Gog X_ij=j (j<=k) <-> GOGAm X_ij=1 (j<=k): True
+[13:00:29] CB12 restrictions n=7: image=True n1=True/True/True n2k=[] pent=True
+[13:00:29]    (n,2,k) variant Gog X_ij=j (j<=k) <-> GOGAm X_ij=1 (j<=k): True
+[13:00:29] wrote results/P06/bc/cb12_restrictions.json
+[13:00:29] cb12_restr finished in 7.9s
+[13:00:29] left (n,2) n=2: {'n': 2, 'count': 2, 'injective': True, 'inverse_recovers': True, 'printed_inverse_literal_recovers': True, 'preserves_X11': True, 'images_satisfy_(9.1)-(9.2)': True, 'number_of_diag1_inversions_preserved': True, 'onto_left_GOGAm': True, 'left_GOGAm_count': 2, 'seconds': 0.0}
+[13:00:29] left (n,2) n=3: {'n': 3, 'count': 7, 'injective': True, 'inverse_recovers': True, 'printed_inverse_literal_recovers': True, 'preserves_X11': True, 'images_satisfy_(9.1)-(9.2)': True, 'number_of_diag1_inversions_preserved': True, 'onto_left_GOGAm': True, 'left_GOGAm_count': 7, 'seconds': 0.0}
+[13:00:29] left (n,2) n=4: {'n': 4, 'count': 35, 'injective': True, 'inverse_recovers': True, 'printed_inverse_literal_recovers': False, 'preserves_X11': True, 'images_satisfy_(9.1)-(9.2)': True, 'number_of_diag1_inversions_preserved': True, 'onto_left_GOGAm': True, 'left_GOGAm_count': 35, 'seconds': 0.0}
+[13:00:29] left (n,2) n=5: {'n': 5, 'count': 219, 'injective': True, 'inverse_recovers': True, 'printed_inverse_literal_recovers': False, 'preserves_X11': True, 'images_satisfy_(9.1)-(9.2)': True, 'number_of_diag1_inversions_preserved': True, 'onto_left_GOGAm': True, 'left_GOGAm_count': 219, 'seconds': 0.02}
+[13:00:30] left (n,2) n=6: {'n': 6, 'count': 1594, 'injective': True, 'inverse_recovers': True, 'printed_inverse_literal_recovers': False, 'preserves_X11': True, 'images_satisfy_(9.1)-(9.2)': True, 'number_of_diag1_inversions_preserved': True, 'onto_left_GOGAm': True, 'left_GOGAm_count': 1594, 'seconds': 0.44}
+[13:00:42] left (n,2) n=7: {'n': 7, 'count': 12935, 'injective': True, 'inverse_recovers': True, 'printed_inverse_literal_recovers': False, 'preserves_X11': True, 'images_satisfy_(9.1)-(9.2)': True, 'number_of_diag1_inversions_preserved': True, 'onto_left_GOGAm': True, 'left_GOGAm_count': 12935, 'seconds': 12.23}
+[13:00:42] wrote results/P06/bc/left_n2.json
+[13:00:42] left2 finished in 12.7s
+[13:00:42] left (n,2) vs (9.1)-(9.2) n=2: {'n': 2, 'gog': 2, 'ineq_set': 2, 'injective': True, 'onto_ineq_set': True, 'inverse_recovers': True, 'preserves_X11': True, 'seconds': 0.0}
+[13:00:42] left (n,2) vs (9.1)-(9.2) n=3: {'n': 3, 'gog': 7, 'ineq_set': 7, 'injective': True, 'onto_ineq_set': True, 'inverse_recovers': True, 'preserves_X11': True, 'seconds': 0.0}
+[13:00:42] left (n,2) vs (9.1)-(9.2) n=4: {'n': 4, 'gog': 35, 'ineq_set': 35, 'injective': True, 'onto_ineq_set': True, 'inverse_recovers': True, 'preserves_X11': True, 'seconds': 0.0}
+[13:00:42] left (n,2) vs (9.1)-(9.2) n=5: {'n': 5, 'gog': 219, 'ineq_set': 219, 'injective': True, 'onto_ineq_set': True, 'inverse_recovers': True, 'preserves_X11': True, 'seconds': 0.0}
+[13:00:42] left (n,2) vs (9.1)-(9.2) n=6: {'n': 6, 'gog': 1594, 'ineq_set': 1594, 'injective': True, 'onto_ineq_set': True, 'inverse_recovers': True, 'preserves_X11': True, 'seconds': 0.06}
+[13:00:43] left (n,2) vs (9.1)-(9.2) n=7: {'n': 7, 'gog': 12935, 'ineq_set': 12935, 'injective': True, 'onto_ineq_set': True, 'inverse_recovers': True, 'preserves_X11': True, 'seconds': 0.56}
+[13:00:48] left (n,2) vs (9.1)-(9.2) n=8: {'n': 8, 'gog': 113945, 'ineq_set': 113945, 'injective': True, 'onto_ineq_set': True, 'inverse_recovers': True, 'preserves_X11': True, 'seconds': 5.12}
+[13:01:53] left (n,2) vs (9.1)-(9.2) n=9: {'n': 9, 'gog': 1070324, 'ineq_set': 1070324, 'injective': True, 'onto_ineq_set': True, 'inverse_recovers': True, 'preserves_X11': True, 'seconds': 64.55}
+[13:01:56] wrote results/P06/bc/left_n2_vs_inequalities.json
+[13:01:56] left2_large finished in 74.3s
+[13:01:56] (9.1)-(9.2) characterisation n=2: {'n': 2, 'ineq': 2, 'S_based': 2, 'equal': True, 'seconds': 0.0}
+[13:01:56] (9.1)-(9.2) characterisation n=3: {'n': 3, 'ineq': 7, 'S_based': 7, 'equal': True, 'seconds': 0.0}
+[13:01:56] (9.1)-(9.2) characterisation n=4: {'n': 4, 'ineq': 35, 'S_based': 35, 'equal': True, 'seconds': 0.0}
+[13:01:56] (9.1)-(9.2) characterisation n=5: {'n': 5, 'ineq': 219, 'S_based': 219, 'equal': True, 'seconds': 0.01}
+[13:01:56] (9.1)-(9.2) characterisation n=6: {'n': 6, 'ineq': 1594, 'S_based': 1594, 'equal': True, 'seconds': 0.13}
+[13:02:07] (9.1)-(9.2) characterisation n=7: {'n': 7, 'ineq': 12935, 'S_based': 12935, 'equal': True, 'seconds': 10.19}
+[13:02:07] wrote results/P06/bc/left_n2_inequality_characterisation.json
+[13:02:07] left2_char finished in 10.4s
+[13:02:07] left restrictions n=3: image=True pent=True rect={'rectangles': 7, 'same_domain': True, 'maps_equal': True, 'disagreements': 0}
+[13:02:07] left restrictions n=4: image=True pent=True rect={'rectangles': 28, 'same_domain': True, 'maps_equal': True, 'disagreements': 0}
+[13:02:07] left restrictions n=5: image=True pent=True rect={'rectangles': 72, 'same_domain': True, 'maps_equal': True, 'disagreements': 0}
+[13:02:07] left restrictions n=6: image=True pent=True rect={'rectangles': 150, 'same_domain': True, 'maps_equal': True, 'disagreements': 0}
+[13:02:20] left restrictions n=7: image=True pent=True rect={'rectangles': 275, 'same_domain': True, 'maps_equal': True, 'disagreements': 0}
+[13:02:20] wrote results/P06/bc/left_n2_restrictions.json
+[13:02:20] left2_restr finished in 13.5s
+[13:02:20] completions n=2: {'n': 2, 'k=1': {'prop2_5_left_gog_min_completion': True, 'prop2_9_left_gogam_min_completion': True, 'lemma2_10_ones_region': True, 'prop4_3_sp_on_right_part': True}, 'k=2': {'prop2_5_left_gog_min_completion': True, 'prop2_9_left_gogam_min_completion': True, 'lemma2_10_ones_region': True, 'prop4_3_sp_on_right_part': True}, 'bc16_prop4_2_pentagon_completion_gogam': True, 'seconds': 0.0}
+[13:02:20] completions n=3: {'n': 3, 'k=1': {'prop2_5_left_gog_min_completion': True, 'prop2_9_left_gogam_min_completion': True, 'lemma2_10_ones_region': True, 'prop4_3_sp_on_right_part': True}, 'k=2': {'prop2_5_left_gog_min_completion': True, 'prop2_9_left_gogam_min_completion': True, 'lemma2_10_ones_region': True, 'prop4_3_sp_on_right_part': True}, 'k=3': {'prop2_5_left_gog_min_completion': True, 'prop2_9_left_gogam_min_completion': True, 'lemma2_10_ones_region': True, 'prop4_3_sp_on_right_part': True}, 'bc16_prop4_2_pentagon_completion_gogam': True, 'seconds': 0.0}
+[13:02:20] completions n=4: {'n': 4, 'k=1': {'prop2_5_left_gog_min_completion': True, 'prop2_9_left_gogam_min_completion': True, 'lemma2_10_ones_region': True, 'prop4_3_sp_on_right_part': True}, 'k=2': {'prop2_5_left_gog_min_completion': True, 'prop2_9_left_gogam_min_completion': True, 'lemma2_10_ones_region': True, 'prop4_3_sp_on_right_part': True}, 'k=3': {'prop2_5_left_gog_min_completion': True, 'prop2_9_left_gogam_min_completion': True, 'lemma2_10_ones_region': True, 'prop4_3_sp_on_right_part': True}, 'k=4': {'prop2_5_left_gog_min_completion': True, 'prop2_9_left_gogam_min_completion': True, 'lemma2_10_ones_region': True, 'prop4_3_sp_on_right_part': True}, 'bc16_prop4_2_pentagon_completion_gogam': True, 'seconds': 0.02}
+[13:02:20] completions n=5: {'n': 5, 'k=1': {'prop2_5_left_gog_min_completion': True, 'prop2_9_left_gogam_min_completion': True, 'lemma2_10_ones_region': True, 'prop4_3_sp_on_right_part': True}, 'k=2': {'prop2_5_left_gog_min_completion': True, 'prop2_9_left_gogam_min_completion': True, 'lemma2_10_ones_region': True, 'prop4_3_sp_on_right_part': True}, 'k=3': {'prop2_5_left_gog_min_completion': True, 'prop2_9_left_gogam_min_completion': True, 'lemma2_10_ones_region': True, 'prop4_3_sp_on_right_part': True}, 'k=4': {'prop2_5_left_gog_min_completion': True, 'prop2_9_left_gogam_min_completion': True, 'lemma2_10_ones_region': True, 'prop4_3_sp_on_right_part': True}, 'k=5': {'prop2_5_left_gog_min_completion': True, 'prop2_9_left_gogam_min_completion': True, 'lemma2_10_ones_region': True, 'prop4_3_sp_on_right_part': True}, 'bc16_prop4_2_pentagon_completion_gogam': True, 'seconds': 0.29}
+[13:02:29] completions n=6: {'n': 6, 'k=1': {'prop2_5_left_gog_min_completion': True, 'prop2_9_left_gogam_min_completion': True, 'lemma2_10_ones_region': True, 'prop4_3_sp_on_right_part': True}, 'k=2': {'prop2_5_left_gog_min_completion': True, 'prop2_9_left_gogam_min_completion': True, 'lemma2_10_ones_region': True, 'prop4_3_sp_on_right_part': True}, 'k=3': {'prop2_5_left_gog_min_completion': True, 'prop2_9_left_gogam_min_completion': True, 'lemma2_10_ones_region': True, 'prop4_3_sp_on_right_part': True}, 'k=4': {'prop2_5_left_gog_min_completion': True, 'prop2_9_left_gogam_min_completion': True, 'lemma2_10_ones_region': True, 'prop4_3_sp_on_right_part': True}, 'k=5': {'prop2_5_left_gog_min_completion': True, 'prop2_9_left_gogam_min_completion': True, 'lemma2_10_ones_region': True, 'prop4_3_sp_on_right_part': True}, 'k=6': {'prop2_5_left_gog_min_completion': True, 'prop2_9_left_gogam_min_completion': True, 'lemma2_10_ones_region': True, 'prop4_3_sp_on_right_part': True}, 'bc16_prop4_2_pentagon_completion_gogam': True, 'seconds': 9.04}
+[13:02:29] wrote results/P06/bc/completions.json
+[13:02:29] completions finished in 9.4s
+[13:02:29] left conjectures n=2: [(1, 2, 2, True), (2, 2, 2, True)]
+[13:02:29] left conjectures n=3: [(1, 5, 5, True), (2, 7, 7, True), (3, 7, 7, True)]
+[13:02:29] left conjectures n=4: [(1, 14, 14, True), (2, 35, 35, True), (3, 42, 42, True), (4, 42, 42, True)]
+[13:02:30] left conjectures n=5: [(1, 42, 42, True), (2, 219, 219, True), (3, 387, 387, True), (4, 429, 429, True), (5, 429, 429, True)]
+[13:02:30] left conjectures n=6: [(1, 132, 132, True), (2, 1594, 1594, True), (3, 4862, 4862, True), (4, 7007, 7007, True), (5, 7436, 7436, True), (6, 7436, 7436, True)]
+[13:03:00] left conjectures n=7: [(1, 429, 429, True), (2, 12935, 12935, True), (3, 76505, 76505, True), (4, 166296, 166296, True), (5, 210912, 210912, True), (6, 218348, 218348, True), (7, 218348, 218348, True)]
+[13:03:01] wrote results/P06/bc/left_conjectures.json
+[13:03:01] left finished in 31.4s
+[13:03:01] pent3 characterisation n=3: {'n': 3, 'gog_restrictions': 7, 'gog_printed': 7, 'gog_equal': True, 'gogam_restrictions': 7, 'gogam_printed': 7, 'gogam_equal': True}
+[13:03:01] pent3 characterisation n=4: {'n': 4, 'gog_restrictions': 42, 'gog_printed': 42, 'gog_equal': True, 'gogam_restrictions': 42, 'gogam_printed': 42, 'gogam_equal': True}
+[13:03:01] pent3 characterisation n=5: {'n': 5, 'gog_restrictions': 149, 'gog_printed': 149, 'gog_equal': True, 'gogam_restrictions': 149, 'gogam_printed': 149, 'gogam_equal': True}
+[13:03:01] pent3 characterisation n=6: {'n': 6, 'gog_restrictions': 406, 'gog_printed': 406, 'gog_equal': True, 'gogam_restrictions': 406, 'gogam_printed': 406, 'gogam_equal': True}
+[13:03:13] pent3 characterisation n=7: {'n': 7, 'gog_restrictions': 938, 'gog_printed': 938, 'gog_equal': True, 'gogam_restrictions': 938, 'gogam_printed': 938, 'gogam_equal': True}
+[13:03:13] wrote results/P06/bc/pentagon_333_characterisation.json
+[13:03:13] pent3_char finished in 11.8s
+[13:03:13] pentagons n=2: 4 parameter sets, all equal by x: True (0.0s)
+[13:03:13] pentagons n=3: 10 parameter sets, all equal by x: True (0.0s)
+[13:03:13] pentagons n=4: 20 parameter sets, all equal by x: True (0.0s)
+[13:03:13] pentagons n=5: 35 parameter sets, all equal by x: True (0.0s)
+[13:03:14] pentagons n=6: 56 parameter sets, all equal by x: True (1.4s)
+[13:04:39] pentagons n=7: 84 parameter sets, all equal by x: True (84.9s)
+[13:04:39] wrote results/P06/bc/pentagons.json
+[13:04:39] pentagons finished in 86.8s
+[13:04:39] statistics triangles n=2: {'equal_a': True, 'equal_b': True, 'equal_g': True, 'equal_ab': True, 'equal_ag': True, 'equal_bg': True, 'equal_abg': True}
+[13:04:39] statistics triangles n=3: {'equal_a': True, 'equal_b': True, 'equal_g': True, 'equal_ab': True, 'equal_ag': True, 'equal_bg': True, 'equal_abg': True}
+[13:04:39] statistics triangles n=4: {'equal_a': True, 'equal_b': True, 'equal_g': True, 'equal_ab': True, 'equal_ag': True, 'equal_bg': True, 'equal_abg': True}
+[13:04:39] statistics triangles n=5: {'equal_a': True, 'equal_b': True, 'equal_g': True, 'equal_ab': True, 'equal_ag': True, 'equal_bg': True, 'equal_abg': True}
+[13:04:40] statistics triangles n=6: {'equal_a': False, 'equal_b': True, 'equal_g': True, 'equal_ab': False, 'equal_ag': False, 'equal_bg': True, 'equal_abg': False}
+[13:04:58] statistics triangles n=7: {'equal_a': False, 'equal_b': True, 'equal_g': True, 'equal_ab': False, 'equal_ag': False, 'equal_bg': True, 'equal_abg': False}
+[13:04:58] wrote results/P06/bc/statistics_triangles.json
+[13:04:58] stats_tri finished in 19.0s
+[13:04:58] statistics trapezoids n=2: [(1, True), (2, True)]
+[13:04:58] statistics trapezoids n=3: [(1, True), (2, True), (3, True)]
+[13:04:58] statistics trapezoids n=4: [(1, True), (2, True), (3, True), (4, True)]
+[13:04:58] statistics trapezoids n=5: [(1, True), (2, True), (3, True), (4, True), (5, True)]
+[13:04:59] statistics trapezoids n=6: [(1, True), (2, True), (3, True), (4, True), (5, True), (6, True)]
+[13:05:30] statistics trapezoids n=7: [(1, True), (2, True), (3, True), (4, True), (5, True), (6, True), (7, True)]
+[13:05:30] wrote results/P06/bc/statistics_trapezoids.json
+[13:05:30] stats_trap finished in 31.1s
+[13:05:30] inv/coinv n=2: {'n': 2, 'thm11_3_set_equal': True, 'prop11_2_determinant': True, 'antidiagonal_mahonian': True, 'distribution_symmetric': True, 'table1_equal': None, 'gog_to_asm_valid': True, 'minus_ones_formula': True, 'mu_equals_MRR_inv': True, 'MRR_inv_equals_mu_plus_minus_ones': True, 'L_is_gog': True, 'R_is_gog': True, 'prop11_5_arxiv_exact_L': True, 'prop11_5_bia18_atmost_L': True, 'prop11_5_arxiv_R': True, 'prop11_5_bia18_atmost_R': True, 'seconds': 0.0}
+[13:05:30] inv/coinv n=3: {'n': 3, 'thm11_3_set_equal': True, 'prop11_2_determinant': True, 'antidiagonal_mahonian': True, 'distribution_symmetric': True, 'table1_equal': True, 'gog_to_asm_valid': True, 'minus_ones_formula': True, 'mu_equals_MRR_inv': False, 'MRR_inv_equals_mu_plus_minus_ones': True, 'L_is_gog': True, 'R_is_gog': True, 'prop11_5_arxiv_exact_L': False, 'prop11_5_bia18_atmost_L': True, 'prop11_5_arxiv_R': False, 'prop11_5_bia18_atmost_R': True, 'seconds': 0.0}
+[13:05:30] inv/coinv n=4: {'n': 4, 'thm11_3_set_equal': True, 'prop11_2_determinant': True, 'antidiagonal_mahonian': True, 'distribution_symmetric': True, 'table1_equal': True, 'gog_to_asm_valid': True, 'minus_ones_formula': True, 'mu_equals_MRR_inv': False, 'MRR_inv_equals_mu_plus_minus_ones': True, 'L_is_gog': True, 'R_is_gog': True, 'prop11_5_arxiv_exact_L': False, 'prop11_5_bia18_atmost_L': True, 'prop11_5_arxiv_R': False, 'prop11_5_bia18_atmost_R': True, 'seconds': 0.0}
+[13:05:30] inv/coinv n=5: {'n': 5, 'thm11_3_set_equal': True, 'prop11_2_determinant': True, 'antidiagonal_mahonian': True, 'distribution_symmetric': True, 'table1_equal': None, 'gog_to_asm_valid': True, 'minus_ones_formula': True, 'mu_equals_MRR_inv': False, 'MRR_inv_equals_mu_plus_minus_ones': True, 'L_is_gog': True, 'R_is_gog': True, 'prop11_5_arxiv_exact_L': False, 'prop11_5_bia18_atmost_L': True, 'prop11_5_arxiv_R': False, 'prop11_5_bia18_atmost_R': True, 'seconds': 0.06}
+[13:05:31] inv/coinv n=6: {'n': 6, 'thm11_3_set_equal': True, 'prop11_2_determinant': True, 'antidiagonal_mahonian': True, 'distribution_symmetric': True, 'table1_equal': None, 'gog_to_asm_valid': True, 'minus_ones_formula': True, 'mu_equals_MRR_inv': False, 'MRR_inv_equals_mu_plus_minus_ones': True, 'L_is_gog': True, 'R_is_gog': True, 'prop11_5_arxiv_exact_L': False, 'prop11_5_bia18_atmost_L': True, 'prop11_5_arxiv_R': False, 'prop11_5_bia18_atmost_R': True, 'seconds': 0.91}
+[13:06:02] inv/coinv n=7: {'n': 7, 'thm11_3_set_equal': True, 'prop11_2_determinant': True, 'antidiagonal_mahonian': True, 'distribution_symmetric': True, 'table1_equal': None, 'gog_to_asm_valid': True, 'minus_ones_formula': True, 'mu_equals_MRR_inv': False, 'MRR_inv_equals_mu_plus_minus_ones': True, 'L_is_gog': True, 'R_is_gog': True, 'prop11_5_arxiv_exact_L': False, 'prop11_5_bia18_atmost_L': True, 'prop11_5_arxiv_R': False, 'prop11_5_bia18_atmost_R': True, 'seconds': 31.42}
+[13:06:02] wrote results/P06/bc/inversions_coinversions.json
+[13:06:02] invcoinv finished in 32.4s
+[13:06:02] k-constraints n=3 k=2: {'x': (True, 0), 'b': (True, 0), 'x+b': (True, 0), 'e': (True, 0), 'v': (True, 0), 'p': (True, 0), 'x+e': (True, 0), 'x+v': (True, 0), 'x+p': (True, 0), 'x+b+e': (True, 0), 'x+b+v': (True, 0), 'x+b+p': (True, 0), 'e+v': (True, 0), 'e+p': (True, 0), 'v+p': (True, 0), 'x+e+v': (True, 0), 'x+e+p': (True, 0), 'x+v+p': (True, 0), 'x+b+e+v': (True, 0), 'x+b+e+p': (True, 0), 'x+b+v+p': (True, 0), 'x+e+v+p': (True, 0), 'x+b+e+v+p': (True, 0)}
+[13:06:02] k-constraints n=4 k=2: {'x': (True, 0), 'b': (True, 0), 'x+b': (True, 0), 'e': (True, 0), 'v': (True, 0), 'p': (True, 0), 'x+e': (True, 0), 'x+v': (True, 0), 'x+p': (True, 0), 'x+b+e': (True, 0), 'x+b+v': (True, 0), 'x+b+p': (True, 0), 'e+v': (True, 0), 'e+p': (True, 0), 'v+p': (True, 0), 'x+e+v': (True, 0), 'x+e+p': (True, 0), 'x+v+p': (True, 0), 'x+b+e+v': (True, 0), 'x+b+e+p': (True, 0), 'x+b+v+p': (True, 0), 'x+e+v+p': (True, 0), 'x+b+e+v+p': (True, 0)}
+[13:06:02] k-constraints n=5 k=2: {'x': (True, 0), 'b': (True, 0), 'x+b': (True, 0), 'e': (True, 0), 'v': (True, 0), 'p': (True, 0), 'x+e': (True, 0), 'x+v': (True, 0), 'x+p': (True, 0), 'x+b+e': (True, 0), 'x+b+v': (True, 0), 'x+b+p': (True, 0), 'e+v': (True, 0), 'e+p': (True, 0), 'v+p': (True, 0), 'x+e+v': (True, 0), 'x+e+p': (True, 0), 'x+v+p': (True, 0), 'x+b+e+v': (True, 0), 'x+b+e+p': (True, 0), 'x+b+v+p': (True, 0), 'x+e+v+p': (True, 0), 'x+b+e+v+p': (True, 0)}
+[13:06:02] k-constraints n=6 k=2: {'x': (True, 0), 'b': (True, 0), 'x+b': (True, 0), 'e': (True, 0), 'v': (True, 0), 'p': (True, 0), 'x+e': (True, 0), 'x+v': (True, 0), 'x+p': (True, 0), 'x+b+e': (True, 0), 'x+b+v': (True, 0), 'x+b+p': (True, 0), 'e+v': (True, 0), 'e+p': (True, 0), 'v+p': (True, 0), 'x+e+v': (True, 0), 'x+e+p': (True, 0), 'x+v+p': (True, 0), 'x+b+e+v': (True, 0), 'x+b+e+p': (True, 0), 'x+b+v+p': (True, 0), 'x+e+v+p': (True, 0), 'x+b+e+v+p': (True, 0)}
+[13:06:07] k-constraints n=7 k=2: {'x': (True, 0), 'b': (True, 0), 'x+b': (True, 0), 'e': (True, 0), 'v': (True, 0), 'p': (True, 0), 'x+e': (True, 0), 'x+v': (True, 0), 'x+p': (True, 0), 'x+b+e': (True, 0), 'x+b+v': (True, 0), 'x+b+p': (True, 0), 'e+v': (True, 0), 'e+p': (True, 0), 'v+p': (True, 0), 'x+e+v': (True, 0), 'x+e+p': (True, 0), 'x+v+p': (True, 0), 'x+b+e+v': (True, 0), 'x+b+e+p': (True, 0), 'x+b+v+p': (True, 0), 'x+e+v+p': (True, 0), 'x+b+e+v+p': (True, 0)}
+[13:06:07] wrote results/P06/bc/k2_constraints.json
+[13:06:07] k2_constraints finished in 4.7s
+[13:06:07] k-constraints n=4 k=3: {'x': (True, 0), 'b': (True, 0), 'x+b': (True, 0), 'e': (True, 0), 'v': (True, 0), 'p': (True, 0), 'x+e': (True, 0), 'x+v': (True, 0), 'x+p': (True, 0), 'x+b+e': (True, 0), 'x+b+v': (True, 0), 'x+b+p': (True, 0), 'e+v': (True, 0), 'e+p': (True, 0), 'v+p': (True, 0), 'x+e+v': (True, 0), 'x+e+p': (True, 0), 'x+v+p': (True, 0), 'x+b+e+v': (True, 0), 'x+b+e+p': (True, 0), 'x+b+v+p': (True, 0), 'x+e+v+p': (True, 0), 'x+b+e+v+p': (True, 0)}
+[13:06:07] k-constraints n=5 k=3: {'x': (True, 0), 'b': (True, 0), 'x+b': (True, 0), 'e': (True, 0), 'v': (True, 0), 'p': (True, 0), 'x+e': (True, 0), 'x+v': (True, 0), 'x+p': (True, 0), 'x+b+e': (True, 0), 'x+b+v': (True, 0), 'x+b+p': (True, 0), 'e+v': (True, 0), 'e+p': (True, 0), 'v+p': (True, 0), 'x+e+v': (True, 0), 'x+e+p': (True, 0), 'x+v+p': (True, 0), 'x+b+e+v': (True, 0), 'x+b+e+p': (True, 0), 'x+b+v+p': (True, 0), 'x+e+v+p': (True, 0), 'x+b+e+v+p': (True, 0)}
+[13:06:08] k-constraints n=6 k=3: {'x': (True, 0), 'b': (True, 0), 'x+b': (True, 0), 'e': (True, 0), 'v': (True, 0), 'p': (True, 0), 'x+e': (True, 0), 'x+v': (True, 0), 'x+p': (True, 0), 'x+b+e': (True, 0), 'x+b+v': (True, 0), 'x+b+p': (False, 12), 'e+v': (True, 0), 'e+p': (True, 0), 'v+p': (True, 0), 'x+e+v': (True, 0), 'x+e+p': (True, 0), 'x+v+p': (True, 0), 'x+b+e+v': (True, 0), 'x+b+e+p': (False, 12), 'x+b+v+p': (False, 12), 'x+e+v+p': (True, 0), 'x+b+e+v+p': (False, 12)}
+[13:06:42] k-constraints n=7 k=3: {'x': (True, 0), 'b': (True, 0), 'x+b': (True, 0), 'e': (True, 0), 'v': (True, 0), 'p': (True, 0), 'x+e': (True, 0), 'x+v': (True, 0), 'x+p': (True, 0), 'x+b+e': (True, 0), 'x+b+v': (True, 0), 'x+b+p': (False, 356), 'e+v': (True, 0), 'e+p': (True, 0), 'v+p': (True, 0), 'x+e+v': (True, 0), 'x+e+p': (True, 0), 'x+v+p': (True, 0), 'x+b+e+v': (True, 0), 'x+b+e+p': (False, 356), 'x+b+v+p': (False, 356), 'x+e+v+p': (True, 0), 'x+b+e+v+p': (False, 356)}
+[13:06:42] wrote results/P06/bc/k3_constraints.json
+[13:06:42] k3_constraints finished in 35.8s
+[13:06:43] k-constraints n=5 k=4: {'x': (True, 0), 'b': (True, 0), 'x+b': (True, 0), 'e': (True, 0), 'v': (True, 0), 'p': (True, 0), 'x+e': (True, 0), 'x+v': (True, 0), 'x+p': (True, 0), 'x+b+e': (True, 0), 'x+b+v': (True, 0), 'x+b+p': (True, 0), 'e+v': (True, 0), 'e+p': (True, 0), 'v+p': (True, 0), 'x+e+v': (True, 0), 'x+e+p': (True, 0), 'x+v+p': (True, 0), 'x+b+e+v': (True, 0), 'x+b+e+p': (True, 0), 'x+b+v+p': (True, 0), 'x+e+v+p': (True, 0), 'x+b+e+v+p': (True, 0)}
+[13:06:45] k-constraints n=6 k=4: {'x': (True, 0), 'b': (True, 0), 'x+b': (True, 0), 'e': (True, 0), 'v': (True, 0), 'p': (True, 0), 'x+e': (True, 0), 'x+v': (True, 0), 'x+p': (True, 0), 'x+b+e': (True, 0), 'x+b+v': (True, 0), 'x+b+p': (False, 16), 'e+v': (True, 0), 'e+p': (True, 0), 'v+p': (True, 0), 'x+e+v': (True, 0), 'x+e+p': (True, 0), 'x+v+p': (True, 0), 'x+b+e+v': (True, 0), 'x+b+e+p': (False, 16), 'x+b+v+p': (False, 16), 'x+e+v+p': (True, 0), 'x+b+e+v+p': (False, 16)}
+[13:08:06] k-constraints n=7 k=4: {'x': (True, 0), 'b': (True, 0), 'x+b': (True, 0), 'e': (True, 0), 'v': (True, 0), 'p': (True, 0), 'x+e': (True, 0), 'x+v': (True, 0), 'x+p': (True, 0), 'x+b+e': (True, 0), 'x+b+v': (True, 0), 'x+b+p': (False, 812), 'e+v': (True, 0), 'e+p': (True, 0), 'v+p': (True, 0), 'x+e+v': (True, 0), 'x+e+p': (True, 0), 'x+v+p': (True, 0), 'x+b+e+v': (True, 0), 'x+b+e+p': (False, 812), 'x+b+v+p': (False, 812), 'x+e+v+p': (True, 0), 'x+b+e+v+p': (False, 812)}
+[13:08:06] wrote results/P06/bc/k4_constraints.json
+[13:08:06] k4_constraints finished in 83.8s
+[13:08:06] k=3 partial maps n=4: {'n': 4, 'objects': 42, 'overlap': 35, 'agree_on_overlap': True, 'union_size': 42, 'union_injective': True, 'beta_conflicts_single_pentagon_family': [], 'seconds': 0.0}
+[13:08:06] k=3 partial maps n=5: {'n': 5, 'objects': 387, 'overlap': 107, 'agree_on_overlap': True, 'union_size': 261, 'union_injective': True, 'beta_conflicts_single_pentagon_family': [], 'seconds': 0.05}
+[13:08:07] k=3 partial maps n=6: {'n': 6, 'objects': 4862, 'overlap': 257, 'agree_on_overlap': True, 'union_size': 1743, 'union_injective': True, 'beta_conflicts_single_pentagon_family': [{'l': 3, 'm': 5, 'misplaced': 12}], 'seconds': 0.97}
+[13:08:32] k=3 partial maps n=7: {'n': 7, 'objects': 76505, 'overlap': 532, 'agree_on_overlap': True, 'union_size': 13341, 'union_injective': True, 'beta_conflicts_single_pentagon_family': [{'l': 3, 'm': 5, 'misplaced': 56}, {'l': 4, 'm': 6, 'misplaced': 300}], 'seconds': 24.84}
+[13:08:32] wrote results/P06/bc/k3_partial_maps.json
+[13:08:32] k3_partial finished in 26.1s
+[13:08:33] CB12 certificate n=3: 7 pairs, python ok=True, rust=RESULT: ACCEPT, R1 disagreements=0, rust compare=RESULT: ACCEPT
+[13:08:33] CB12 certificate n=4: 35 pairs, python ok=True, rust=RESULT: ACCEPT, R1 disagreements=0, rust compare=RESULT: ACCEPT
+[13:08:33] CB12 certificate n=5: 219 pairs, python ok=True, rust=RESULT: ACCEPT, R1 disagreements=0, rust compare=RESULT: ACCEPT
+[13:08:34] CB12 certificate n=6: 1594 pairs, python ok=True, rust=RESULT: ACCEPT, R1 disagreements=0, rust compare=RESULT: ACCEPT
+[13:08:41] CB12 certificate n=7: 12935 pairs, python ok=True, rust=RESULT: ACCEPT, R1 disagreements=0, rust compare=RESULT: ACCEPT

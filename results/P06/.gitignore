@@ -1,7 +1,8 @@
 # Large regenerable outputs (the fibre explorer writes them; a gzipped copy is committed instead)
 fibres/middle_line_multisets.json
 # Bettinelli (n,2) certificates above 50 MB: regenerable with
-#   python3 src/p06/bettinelli.py certs --nmin 9 --nmax 10 --outdir results/P06/bettinelli/certs
+#   python3 src/p06/bettinelli.py certs --nmin 9 --nmax 10 --outdir results/P06/bettinelli/certs \
+#       --json results/P06/bettinelli/certs_regen.json --keep
 # (the reproduction agent records their SHA-256 and gzips what it keeps)
 bettinelli/certs/bettinelli_n9_k2.jsonl
 bettinelli/certs/bettinelli_n10_k2.jsonl

@@ -25,17 +25,20 @@ What is tested
      ([Bia18] 'at most' version), the MRR relation inv = mu + #(-1).
   9. k = 3 structure: the x + beta + pentagon incompatibility, and the consistent partial maps.
  10. Mutation tests: single-rule textual mutations of the implementations are caught.
+ 11. The C pentagon counter agrees with the Python computation; the standard procedure on right
+     (n,k) trapezoids (independent reproduction of the R1 defect counts); CB12 certificates accepted
+     by the independent Rust checker (skipped if its binary is absent) and equal, object by object,
+     to synthesis agent R1's certificates (skipped if absent); provenance hash taken at import.
 """
 
 import inspect
-import itertools
+import shutil
 import os
 import random
 import sys
 import tempfile
 import textwrap
 import unittest
-from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -163,6 +166,8 @@ class TestStandardProcedure(unittest.TestCase):
             g = r["gog_side"]
             if n in expected_admissible:
                 self.assertEqual(g["admissible"], expected_admissible[n])
+            # [BC14] Prop 9.3 (no admissibility hypothesis) fails from n = 4: some SP outputs are not GT
+            self.assertEqual(g["result_GT"], {2: 2, 3: 7, 4: 41, 5: 395, 6: 6214}.get(n, g["result_GT"]))
             self.assertEqual(g["result_GT_and_not_GOGAm"], 0)          # GT image => GOGAm
             self.assertEqual(g["admissible_and_not_GOGAm"], 0)         # [BC16] Prop 5.5
             self.assertEqual(g["permutation_admissible"], g["permutation"])   # Prop 5.6
@@ -287,6 +292,12 @@ class TestConjectures(unittest.TestCase):
             t = bc.check_statistics_trapezoids(n, log=quiet)
             self.assertTrue(all(x["joint_equal"] for x in t["rows"]))              # [BC16] Conj 3.4
 
+    def test_bc14_alpha_counterexample_n6(self):
+        # [BC14] Conj 8.1, alpha part, as printed: Gog gives the refined ASM numbers, GOGAm does not
+        r = bc.check_statistics_fast(6, log=quiet)
+        self.assertEqual(r["alpha_bc14_gog"], {"1": 429, "2": 1287, "3": 2002, "4": 2002, "5": 1287, "6": 429})
+        self.assertEqual(r["alpha_bc14_magog"], {"1": 429, "2": 1277, "3": 2012, "4": 2002, "5": 1287, "6": 429})
+
     def test_fast_statistics_agree(self):
         for n in range(2, min(NMAX, 6) + 1):
             f = bc.check_statistics_fast(n, log=quiet)
@@ -305,6 +316,9 @@ class TestInversions(unittest.TestCase):
         for n in range(2, NMAX + 1):
             r = bc.check_inversions_coinversions(n, log=quiet)
             self.assertTrue(r["thm11_3_set_equal"] and r["antidiagonal_mahonian"])
+            self.assertTrue(r["distribution_symmetric"] and r["MRR_inv_equals_mu_plus_minus_ones"])
+            if n in (3, 4):
+                self.assertTrue(r["table1_equal"])
             if n <= 6:
                 self.assertTrue(r["prop11_2_determinant"])
             self.assertTrue(r["gog_to_asm_valid"] and r["minus_ones_formula"])
@@ -432,6 +446,100 @@ class TestMutations(unittest.TestCase):
         exec(compile(src, "<mutant>", "exec"), ns)
         img2 = set(ns["schutzenberger"](bc.gt_from_magog(c, 5, 5)) for c in gm.iter_magog_triangles(5))
         self.assertNotEqual(img2, set(bc.iter_gogam_gt(5)))
+
+
+class TestProvenance(unittest.TestCase):
+    def test_module_hash_at_import(self):
+        env = bc._env()
+        self.assertEqual(env["module_sha256"], bc.MODULE_SHA256)
+        self.assertEqual(len(bc.MODULE_SHA256), 64)
+        self.assertIn(env["module_file_changed_since_import"], (False, True))
+
+
+class TestCPentagons(unittest.TestCase):
+    def test_c_equals_python(self):
+        if shutil.which("gcc") is None:
+            self.skipTest("gcc not available")
+        with tempfile.TemporaryDirectory() as td:
+            exe = bc.build_c_pentagon(td)
+            for n in range(2, (5 if QUICK else 6) + 1):
+                res = bc.run_c_pentagons(exe, n, "store", log=quiet)
+                py = bc.check_pentagons(n, log=quiet)
+                self.assertEqual(set(res), set(bc.pentagon_params(n)))
+                for r in py["table"]:
+                    g, q = res[(r["k"], r["l"], r["m"])]
+                    self.assertEqual(g, r["by_x"], (n, r["k"], r["l"], r["m"]))
+                    self.assertEqual(q, r["by_x"], (n, r["k"], r["l"], r["m"]))
+            # stream mode agrees with store mode on one parameter set
+            st = bc.run_c_pentagons(exe, 5, "stream", (3, 2, 4), log=quiet, log2cap=12)
+            self.assertEqual(st[(3, 2, 4)], bc.run_c_pentagons(exe, 5, "store", (3, 2, 4), log=quiet)[(3, 2, 4)])
+
+
+class TestSPRight(unittest.TestCase):
+    def test_counts(self):
+        # k = 3: GT outputs 354, 4187 and admissible 351, 4041 at n = 5, 6 (research/P06_TECHNIQUES.md
+        # section 2.2); defects = holes = 33, 675 (research/P06_SYNTH_R1.md section 4.1)
+        exp3 = {4: (41, 41, 1), 5: (354, 351, 33), 6: (4187, 4041, 675)}
+        for n in range(2, NMAX + 1):
+            r = bc.check_sp_right(n, log=quiet)
+            for row in r["rows"]:
+                self.assertTrue(row["ones_region_to_1_always"] and row["injective_on_GT_outputs"])
+                self.assertEqual(row["GT_and_not_GOGAm"], 0)
+                self.assertEqual(row["output_in_right_GOGAm"], row["output_GT"])
+                self.assertEqual(row["holes_(GOGAm_not_hit)"], row["defects_(not_GT)"])
+                if row["k"] == 1:
+                    self.assertEqual(row["output_GT"], row["count"])
+                if row["k"] == 2:
+                    self.assertTrue(row["standard_rules_only_==_admissible"] and row["admissible_subset_of_GT_output"])
+                    # CB12 = SP exactly on the admissible objects; where SP's output is GT without
+                    # admissibility (2 objects at n = 5, 32 at n = 6), CB12 does something else
+                    self.assertTrue(row["cb12_equals_SP_on_all_admissible"])
+                    self.assertEqual(row["GT_output_but_cb12_differs"], row["GT_output_not_admissible"])
+                    self.assertEqual(row["GT_output_not_admissible"], {5: 2, 6: 32}.get(n, row["GT_output_not_admissible"]))
+                if row["k"] == 3 and n in exp3:
+                    self.assertEqual((row["output_GT"], row["admissible"], row["defects_(not_GT)"]), exp3[n])
+
+
+class TestCertificatesCrossChecks(unittest.TestCase):
+    def test_rust_checker(self):
+        if not os.path.exists(bc.RUST_VERIFIER):
+            self.skipTest("Rust verifier binary absent (cargo build --release in verifiers/p06)")
+        with tempfile.TemporaryDirectory() as td:
+            for n in (3, 4, 5):
+                path = os.path.join(td, "cb12_%d.jsonl" % n)
+                bc.write_cb12_certificate(path, n)
+                r = bc.rust_check(path)
+                self.assertEqual(r["exit"], 0, r)
+                self.assertEqual(r["result"], "RESULT: ACCEPT")
+            # a corrupted certificate (two images swapped) is still a bijection, but --compare
+            # against the true map rejects it
+            with open(os.path.join(td, "cb12_5.jsonl")) as fh:
+                lines = fh.read().splitlines()
+            a, b = 1, 2
+            ga, ma = lines[a].split(',"magog":')
+            gb, mb = lines[b].split(',"magog":')
+            lines[a], lines[b] = ga + ',"magog":' + mb, gb + ',"magog":' + ma
+            bad = os.path.join(td, "swapped.jsonl")
+            with open(bad, "w") as fh:
+                fh.write("\n".join(lines) + "\n")
+            self.assertEqual(bc.rust_check(bad)["exit"], 0)
+            self.assertNotEqual(bc.rust_check(bad, compare=os.path.join(td, "cb12_5.jsonl"))["exit"], 0)
+
+    def test_r1_agreement(self):
+        found = False
+        with tempfile.TemporaryDirectory() as td:
+            for n in range(3, 7):
+                r1 = os.path.join(bc.R1_CERT_DIR, "cb12_n%d_k2.jsonl" % n)
+                if not os.path.exists(r1):
+                    continue
+                found = True
+                path = os.path.join(td, "cb12_%d.jsonl" % n)
+                bc.write_cb12_certificate(path, n)
+                _, ours = bc.read_cert_map(path)
+                _, theirs = bc.read_cert_map(r1)
+                self.assertEqual(ours, theirs, n)
+        if not found:
+            self.skipTest("R1 certificates absent")
 
 
 if __name__ == "__main__":
