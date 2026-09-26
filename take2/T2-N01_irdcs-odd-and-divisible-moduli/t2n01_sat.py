@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""T2-N01 SAT search (CaDiCaL 1.5.3 via python-sat) for IRDCS with restricted moduli.  Single-threaded.
+"""T2-N01 SAT search (cadical 1.7.3 binary; encoding via python-sat) for IRDCS with restricted moduli.  Single-threaded.
 
 Variables y_(a,m) for every allowed m in [2, n-1] and 1 <= a <= min(m, n - m) (so each class has >= 2 points).
 Clauses: for every x in [1,n] at-least-one + at-most-one (sequential counter) over the classes containing x;
@@ -20,13 +20,11 @@ import argparse
 import json
 import os
 import sys
-import threading
 import time
 from fractions import Fraction
 
 from pysat.card import CardEnc, EncType
 from pysat.formula import IDPool
-from pysat.solvers import Solver
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -76,30 +74,41 @@ def encode(n, families, forbid=(), minmod=2, maxmod=None, use_any=(), use_all=()
     return var, clauses, None
 
 
+SCRATCH = os.environ.get("T2N01_SCRATCH", "/tmp/claude-0/-home-user-Agentic-maths/47c967c1-85b1-5b9c-9c0d-c04b1d770cc1/scratchpad")
+
+
 def solve(n, families, tl, forbid=(), minmod=2, maxmod=None, use_any=(), use_all=(), force=(), phases=None,
-          solver_name="cadical153"):
+          seed=0):
+    """Encode, write DIMACS, run the cadical binary with a wall-clock limit (-t) and a hard subprocess timeout."""
+    import subprocess
     t0 = time.time()
     var, clauses, err = encode(n, families, forbid, minmod, maxmod, use_any, use_all, force)
     if var is None:
         return {"status": "MODEL_INFEASIBLE", "note": err, "time": 0.0}, None
-    s = Solver(name=solver_name, bootstrap_with=clauses)
-    if phases:
-        ph = [var[k] if k in phases else -var[k] for k in var]
-        try:
-            s.set_phases(ph)
-        except Exception:
-            pass
-    timer = threading.Timer(tl, lambda: s.interrupt())
-    timer.start()
-    r = s.solve_limited(expect_interrupt=True)
-    timer.cancel()
+    nv = max(max(abs(l) for c in clauses for l in c), max(var.values()))
+    os.makedirs(SCRATCH, exist_ok=True)
+    cnf = os.path.join(SCRATCH, f"t2n01_{os.getpid()}.cnf")
+    with open(cnf, "w") as f:
+        f.write(f"p cnf {nv} {len(clauses)}\n")
+        for c in clauses:
+            f.write(" ".join(map(str, c)) + " 0\n")
+    cmd = ["cadical", "-q", "-t", str(int(max(1, tl))), f"--seed={seed}", cnf]
+    try:
+        pr = subprocess.run(cmd, capture_output=True, text=True, timeout=tl + 30)
+        out, rc = pr.stdout, pr.returncode
+    except subprocess.TimeoutExpired:
+        out, rc = "", -1
     dt = time.time() - t0
-    info = {"status": {True: "SAT", False: "UNSAT", None: "UNKNOWN"}[r], "time": round(dt, 2), "vars": len(var),
-            "solver": solver_name}
+    status = {10: "SAT", 20: "UNSAT"}.get(rc, "UNKNOWN")
+    info = {"status": status, "time": round(dt, 2), "vars": len(var), "solver": "cadical-1.7.3 binary",
+            "seed": seed}
     classes = None
-    if r:
-        model = set(l for l in s.get_model() if l > 0)
-        classes = sorted([list(k) for k, v in var.items() if v in model], key=lambda c: (c[1], c[0]))
+    if rc == 10:
+        lits = set()
+        for line in out.splitlines():
+            if line.startswith("v "):
+                lits.update(int(t) for t in line[2:].split() if int(t) > 0)
+        classes = sorted([list(k) for k, v in var.items() if v in lits], key=lambda c: (c[1], c[0]))
         ok, msg = check(n, classes, families)
         if not ok:
             info["status"] = "REJECTED_BY_CHECKER"
@@ -109,7 +118,10 @@ def solve(n, families, tl, forbid=(), minmod=2, maxmod=None, use_any=(), use_all
             h = sum(Fraction(1, m) for _, m in classes)
             info["heft"] = float(h)
             info["heft_exact"] = f"{h.numerator}/{h.denominator}"
-    s.delete()
+    try:
+        os.remove(cnf)
+    except OSError:
+        pass
     return info, classes
 
 
@@ -126,6 +138,7 @@ def main(argv=None):
     ap.add_argument("--use-any", type=int, nargs="*", default=[])
     ap.add_argument("--use-all", type=int, nargs="*", default=[])
     ap.add_argument("--phase-from-prev", action="store_true")
+    ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--outdir", default=None)
     ap.add_argument("--tag", default="")
     ap.add_argument("--skip-existing", action="store_true")
@@ -143,7 +156,7 @@ def main(argv=None):
             continue
         phases = {tuple(c) for c in prev} if (args.phase_from_prev and prev) else None
         info, classes = solve(n, args.family, args.time, args.forbid, args.minmod, args.maxmod, args.use_any,
-                              args.use_all, phases=phases)
+                              args.use_all, phases=phases, seed=args.seed)
         rec = {"n": n, "families": args.family, "forbid": args.forbid, "minmod": args.minmod, "maxmod": args.maxmod,
                "use_any": args.use_any, "use_all": args.use_all, "time_limit": args.time, "tag": args.tag,
                "method": "SAT", **info, "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
@@ -155,7 +168,7 @@ def main(argv=None):
                 os.makedirs(args.outdir, exist_ok=True)
                 with open(path, "w") as f:
                     json.dump({"n": n, "classes": classes, "family": args.family,
-                               "found_by": "t2n01_sat.py (CaDiCaL 1.5.3 via python-sat), 1 thread",
+                               "found_by": "t2n01_sat.py (cadical 1.7.3 binary), 1 thread", "seed": args.seed,
                                "constraints": {"forbid": args.forbid, "minmod": args.minmod, "maxmod": args.maxmod,
                                                "use_any": args.use_any, "use_all": args.use_all},
                                "heft": info.get("heft_exact")}, f)
