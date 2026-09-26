@@ -142,7 +142,7 @@ def main(argv=None):
     ap.add_argument("--solve-timeout", type=float, default=600)
     ap.add_argument("--check-timeout", type=float, default=3000)
     ap.add_argument("--lrat", action="store_true", help="also emit LRAT with drat-trim -L and check it with lrat-check")
-    ap.add_argument("--keep", action="store_true", help="keep CNF/proof files in --proofdir (default: delete after)")
+    ap.add_argument("--keep", action="store_true", help="keep CNF and DRAT files in --proofdir (default: delete)")
     ap.add_argument("--cadical-opts", default="--unsat")
     args = ap.parse_args(argv)
     q = args.q
@@ -176,17 +176,22 @@ def main(argv=None):
                     rc2, out2, dt2 = run(cmd, args.check_timeout + 60)
                     budget_add(f"E1 certify q={q} n={n} r={r} {args.encoder} drat-trim", dt2)
                     row["drat_s"] = round(dt2, 2)
-                    row["drat_trim"] = ("VERIFIED" if re.search(r"^s VERIFIED", out2, re.M) else
-                                        "NOT_VERIFIED" if re.search(r"^s NOT VERIFIED", out2, re.M) else
-                                        f"NO_ANSWER(rc={rc2})")
+                    if rc2 == 0 and re.search(r"^s VERIFIED", out2, re.M):
+                        row["drat_trim"] = "VERIFIED"
+                    elif re.search(r"^s NOT VERIFIED", out2, re.M):
+                        row["drat_trim"] = "NOT_VERIFIED"
+                    else:
+                        row["drat_trim"] = f"NO_ANSWER(rc={rc2})"
                     if args.lrat and row["drat_trim"] == "VERIFIED":
                         row["lrat_bytes"] = os.path.getsize(lrat)
                         rc3, out3, dt3 = run([LRAT_CHECK, cnf, lrat], args.check_timeout + 60)
                         budget_add(f"E1 certify q={q} n={n} r={r} {args.encoder} lrat-check", dt3)
                         row["lrat_s"] = round(dt3, 2)
-                        row["lrat_check"] = ("VERIFIED" if re.search(r"^s VERIFIED", out3, re.M) else
-                                             f"FAILED(rc={rc3}): " + out3.strip().splitlines()[-1][:80]
-                                             if out3.strip() else f"FAILED(rc={rc3})")
+                        # lrat-check prints "c VERIFIED" (exit 0) only if the empty clause is derived without error
+                        if rc3 == 0 and re.search(r"^c VERIFIED", out3, re.M):
+                            row["lrat_check"] = "VERIFIED"
+                        else:
+                            row["lrat_check"] = f"FAILED(rc={rc3})"
                 elif rc == 10:
                     row["status"] = "SAT"
                     lits = set()
@@ -203,10 +208,9 @@ def main(argv=None):
                                    "found_by": "t2n01_e1_certify.py"}, open(p, "w"))
                 else:
                     row["status"] = f"UNKNOWN(rc={rc})"
-                if not args.keep:
-                    for p in (cnf, proof, lrat):
-                        if os.path.exists(p):
-                            os.remove(p)
+                for p in ((lrat,) if args.keep else (cnf, proof, lrat)):   # LRAT files are always deleted (large)
+                    if os.path.exists(p):
+                        os.remove(p)
             row["utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
             tsv.write("\t".join(str(row[k]) for k in COLS) + "\n")
             tsv.flush()
