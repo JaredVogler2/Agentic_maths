@@ -34,18 +34,18 @@ Rules for agents:
 ### Problems that already exist in the repository (`T2-Rxx`)
 | take2 ID | repository name | problem (one line) | queue (take2) | take2 folder |
 |---|---|---|---|---|
-| T2-R01 | P01 | Baillie–PSW pseudoprime: a composite passing the standard BPSW test | audit in progress (wave A2) | `T2-R01_bpsw-pseudoprime/` |
-| T2-R02 | P02 | rational Diophantine septuple: 7 nonzero rationals with every pairwise product + 1 a square (stopped by the user 2026-09-26) | audit in progress (wave A2) | `T2-R02_rational-diophantine-septuple/` |
+| T2-R01 | P01 | Baillie–PSW pseudoprime: a composite passing the standard BPSW test | PARKED (audit 2026-09-26; also a public FrontierMath target) | `T2-R01_bpsw-pseudoprime/` |
+| T2-R02 | P02 | rational Diophantine septuple: 7 nonzero rationals with every pairwise product + 1 a square (stopped by the user 2026-09-26) | PARKED (audit 2026-09-26; one publishable nucleus: the order-4 / 19-21 note) | `T2-R02_rational-diophantine-septuple/` |
 | T2-R03 | P03 (+ `got-p03/`) | Earth–Moon: is some biplanar graph 10-chromatic? Sub-goal: every biplanar graph on 19 vertices is 9-colourable | PARKED (audit 2026-09-26) | `T2-R03_earth-moon-biplanar/` |
 | T2-R04 | P04 | IRDCS in which every class is hit at least 3 times (MathOverflow Q1) | PARKED; publishable parts may become Part II of the T2-R05 paper (human decision) | `T2-R04_irdcs-three-hits/` |
 | T2-R05 | P05 | IRDCS of every length n >= 17 with minimum modulus >= 3 (MathOverflow Q2); strengthened in take2 to every modulus >= 4 (S11) | ACTIVE_PUBLICATION_WORKFLOW | `T2-R05_irdcs-min-modulus-3/` |
-| T2-R06 | P06 (+ `gpt-p06/`, `experiments/p06_k3_gpt/`) | explicit Gog–Magog trapezoid bijection, k >= 3 | OWNED_BY_OTHER_SESSION (branch `claude/optimistic-babbage-asvdof` is active); read-only audit in progress | `T2-R06_gog-magog-bijection/` |
-| T2-R07 … T2-R12 | P07–P12 | discovery engines (OEIS miner, graph-invariant engine, extremal factory, Diophantine miner, frontier scout, problem generator), not single problems; take2's scouting does their job | audit in progress (wave A2) | `T2-R07-R12_discovery-engines/` |
+| T2-R06 | P06 (+ `gpt-p06/`, `experiments/p06_k3_gpt/`) | explicit Gog–Magog trapezoid bijection, k >= 3 | OWNED_BY_OTHER_SESSION (branch `claude/optimistic-babbage-asvdof` is active; read-only audit done) | `T2-R06_gog-magog-bijection/` |
+| T2-R07 … T2-R12 | P07–P12 | discovery engines (OEIS miner, graph-invariant engine, extremal factory, Diophantine miner, frontier scout, problem generator), not single problems; take2's scouting does their job | RETIRE (never started; take2 `SCOUTING/` does their job) | `T2-R07-R12_discovery-engines/` |
 
 ### New problems found by take2 (`T2-Nxx`)
 Assigned after scouting; see `SCOUTING/CANDIDATE_POOL.md`. This table is the authoritative list.
 
 | take2 ID | problem (one line) | queue | take2 folder |
 |---|---|---|---|
-| T2-N01 | IRDCS with only odd moduli for every sufficiently large length (Emanuel 2012 asks about lengths > 101), and via 2-adic lane lifting every modulus divisible by 2^k / by k for all large lengths (Myerson–Poon–Simpson 2009 Open Problem (3)). Grew out of T2-R05, but a different open question | ACTIVE (research started 2026-09-26) | `T2-N01_irdcs-odd-and-divisible-moduli/` |
+| T2-N01 | IRDCS with only odd moduli for every sufficiently large length (Emanuel 2012 asks about lengths > 101), and via 2-adic lane lifting every modulus divisible by 2^k / by k for all large lengths (Myerson–Poon–Simpson 2009 Open Problem (3)). Grew out of T2-R05, but a different open question | ACTIVE (odd IRDCS at new lengths 102..106; every modulus divisible by 4 at 35 lengths 314..349) | `T2-N01_irdcs-odd-and-divisible-moduli/` |
 | T2-N02 … | assigned by the wave B pool clerk in rank order (`SCOUTING/CANDIDATE_POOL.md`) | | |

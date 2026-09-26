@@ -144,10 +144,10 @@ LNS walk from Emanuel's length-101 example (`certs/emanuel/n101_101.json`), 2026
 | 102 | 101 | core T=33, shift 0 | (5th try) | < 0.1 s | `certs/odd/n0102.json` |
 | 103 | 102 | core T=45, shift 0 | 1st try | < 0.1 s | `certs/odd/n0103.json` |
 | 104 | 103 | core T=45, shift 1 | 2nd try | < 0.1 s | `certs/odd/n0104.json` |
-| 105 | 104 | (walk 2) | | | `certs/odd/n0105.json` |
+| 105 | 103 | core T=19, shift 2 (walk 2, pool of sources) | 5 | 0.5 s | `certs/odd/n0105.json` |
 | 106 | 105 | core T=19, shift 0 | 9th try | 0.7 s total | `certs/odd/n0106.json` |
-All five pass `t2n01_check.py --family odd` and `verifiers/p05_verify.py --min-modulus 3` (exit 0) (re-run in §6.9).
-Minimum modulus 9 in all five; hefts 1.01834 (102), 1.01834 (103), 1.01808 (104), see certs (105), 1.00568 (106).
+All five pass `t2n01_check.py --family odd` and `verifiers/p05_verify.py --min-modulus 3` (exit 0) (all certificates re-run in §6.8).
+Minimum modulus 9 in all five; hefts 1.01834 (102), 1.01834 (103), 1.01808 (104), 1.01657 (105), 1.00568 (106).
 `t2n01_extend.py 6` on 102..106: no length beyond 106.
 
 Failures (all logged in the ledger): LNS 107..110 (walk: 118 tries / 191 s at 107; adaptive: ~26 s each at 107,
@@ -168,3 +168,166 @@ luck; plain SAT at 107..200 is out of reach at a few seconds per try.
   would need two odd IRDCS with disjoint modulus sets at the lane length L; both need heft ~1 from odd moduli >= 9
   (if E1 is true for them), and sum_{odd m in [9, L]} 1/m ~ (1/2) ln(L/9) reaches 2 only near L ~ 490, i.e. n ~ 1500.
   So the lifting route to E1 is out of computational reach; E1 needs non-lift ("cross-class") covers.
+
+### 6.4 E4 (odd IRDCS with heft < 1): attempts so far
+* Heft-constrained adaptive LNS (`t2n01_lns.py --adaptive --same-length --heft-lt 1`, sources = every odd certificate
+  within +-2 of the target, k0 = 10, 2 s per try, ~9 s per target) at n = 106, 105, ..., 97: no cover with heft < 1
+  (neighbourhoods UNSAT or UNKNOWN). `t2n01_multi.py --full` (only "full" classes, which forces heft <= 1) at n = 150:
+  2 x 10 s UNKNOWN.
+* Useful identity (elementary): for a class (a, m) with N points in [1, n], put e = N - n/m. Then sum_i N_i = n gives
+  heft = 1 - (sum_i e_i)/n, and e > 0 iff a + (n - last point) < m. So heft < 1 iff the "full" classes win: 2-point
+  classes with m > n/2 have e = 2 - n/m > 0, 2-point classes with n/3 < m < n/2 have e < 0 (these "wasteful"
+  classes, e.g. moduli 35..49 at n = 101, are what pushes all known odd covers above heft 1).
+* Lowest heft among the odd covers known to us: 1.00568 (n = 106, ours); Emanuel: "at least 1.003" for his data.
+
+### 6.5 E2 (is the middle position always covered by 9?)
+Reading "middle position" as x = (n+1)/2 for odd n (Emanuel's thesis §2: "n = 2r - 1 ... the middle position,
+position r") and x in {n/2, n/2+1} for even n, the moduli covering the centre in the certificates are:
+| n | cert | centre -> modulus |
+|---|---|---|
+| 83 | Emanuel (unique up to reversal) | 42 -> 11 (9 covers 41) |
+| 84 | 13 + length-83 | 42 -> 9, 43 -> 11 |
+| 90 | 90a / 90b | 45 -> 45, 46 -> 19 |
+| 91 | 91 / 90a read at 91 | 46 -> 23 / 46 -> 19 |
+| 92 | 92 / 90a | (46,47) -> (13,29) / (19,15) |
+| 93 | 93 / 90a | 47 -> 15 / 47 -> 15 |
+| 94 | 94 / 93-as-94 / 90a | (47,48) -> (17,25) / (35,15) / (15,35) |
+| 95, 96, 97 | Emanuel | 48 -> 17; (48,49) -> (15,19); 49 -> 15 |
+| 98, 99 | 98 / 98-as-99 / 99 | (49,50) -> (29,17); 50 -> 29; 50 -> 33 |
+| 100, 101 | Emanuel | (50,51) -> (29,9); 51 -> 9 (101) and 51 -> 29 (100-as-101) |
+| 102 | ours | (51,52) -> (9,47) |
+| 103 | ours | **52 -> 47** (9 covers 51) |
+| 104 | ours | (52,53) -> (9,47) |
+| 105 | ours | 53 -> 9 |
+| 106 | ours | (53,54) -> (9,53) |
+So under this literal reading the centre is covered by 9 only in some examples (84, 100, 101, 102, 104, 105, 106), and
+Emanuel's own printed length-83 example already has 11 at the centre (read directly from his "alternate notation",
+which lists the covering modulus position by position: position 41 -> 9, position 42 -> 11). Hence E2 cannot be meant
+literally for the printed examples (the thesis says only that every exhaustively searched length other than 90 "had at
+least one solution with middle modulus 9"). Our odd length-103 cover has the centre covered by 47. Label:
+`EXPERIMENTAL_OBSERVATION` (data table; no claim about Emanuel's intended convention).
+
+### 6.6 Every modulus divisible by 4: new lengths (session 2)
+* **Solver-free window extension** (`t2n01_extend.py 8`, the classes read as residue classes of Z, every window
+  [s, e] with |s - 1| <= 8, |e - n| <= 8 tested): n0320 -> 314..323; our n0344 -> 342, 343, 345..349; the MathOverflow
+  n0344 -> 341..343, 345..347 (`certs/div4_ext/`). W = 30 gives nothing more.
+* **Adaptive LNS with family div:4** (`t2n01_lns.py --family div:4 --adaptive`, pool = all div-4 certificates within
+  +-10, k0 = 25, 2 s per try): 340, 339, 338, 337, 336, 335, 334, 333, 332, 331, 330 (each in < 1 s of solver time,
+  walking down from the 344 family), then 329, 328, 327, 326 (<= 6 s each); 325 and 324 FAILED (10 s each);
+  313 FAILED (10 s). Window extension of 326..340 gives nothing new (only lengths inside 326..343).
+* Lane SAT (`t2n01_lanes.py`, 1 = single, 2 = chain, 3-4 SAT) at N = 332: UNKNOWN at 60 s (the LNS then found 332).
+* Odd-lane design (`t2n01_div4_odd.py`: single + lifted odd IRDCS + lifted doubling chain + one SAT lane) at N = 360:
+  2 x 10 s UNKNOWN; the odd lane takes almost all odd moduli >= 9, which pushes the last lane into an all-even,
+  Div4-like structure. Sequential / random-split lane SAT (`t2n01_div4_seq.py`) at N = 300: 40 + 34 cheap attempts,
+  all failed (last lane UNSAT, or UNKNOWN at 1-2 s). Recorded as failed designs.
+
+## 7. Theory: lane-lifting systems (session 2)
+
+### 7.1 Lane lemma (as T2-R05 Lemma 2.3; MPS)
+For q >= 2 and N, lane r (1 <= r <= q) = {x in [1, N] : x = r mod q} has l_r = floor((N - r)/q) + 1 points. If C is an
+IRDCS of [1, l_r], the classes (r + q(c-1), q d), (c, d) in C, partition lane r and each has as many points as (c, d)
+has in [1, l_r]; the single class (r, q) ("lane modulus 1") covers lane r (>= 2 points iff l_r >= 2). So "single class
+on one lane + lifts of IRDCS on the other q - 1 lanes" is an IRDCS of length N iff the lane-modulus sets of the lane
+covers are pairwise disjoint. All moduli are divisible by q, and all are odd iff q and all lane moduli are odd.
+
+### 7.2 Designs that work (for comparison)
+* Every modulus even (k = 2): doubling {(1,2)} + 2*C(floor(N/2)) (MPS).
+* Every modulus divisible by 3: M3 = single(3) + 3*N3 + 3*M3, N3 = {(1,2)} + 2*N3 ("no modulus divisible by 3"); the
+  two lane families are separated a priori (3 | m versus 3 does not divide m). T2-R05 (PROOF_DRAFT) gets all n >= 109.
+* **Lemma C (every modulus divisible by 4, conditional on odd IRDCS; `PROOF_DRAFT`).** Suppose odd IRDCS exist for
+  every length >= a, and IRDCS with every modulus divisible by 4 ("Div4") exist for every N in [N1, 4 N1 + 3], where
+  N1 >= 2a. Then Div4 IRDCS exist for every N >= N1.
+  Proof. Induction on N >= 4 N1 + 4. Every lane mod 4 has length l_r >= floor(N/4) >= N1 + 1 and < N. Put the single
+  class (r0, 4) on one lane; on a second lane the lift of an odd IRDCS O of length l_r1 (exists: l_r1 >= N1 + 1 > a);
+  on a third lane the lift of E = {(s, 2)} + 2*O' where (s, 2) is the single class of lane s mod 2 of [1, l_r2] and O'
+  an odd IRDCS of the other half-lane (length >= floor(l_r2/2) >= N1/2 >= a) -- all moduli of E are = 2 mod 4; on the
+  fourth lane the lift of a Div4 IRDCS F of length l_r3 (induction). Lifted moduli: 4 and 4*odd (v2 = 2; 4d != 4 as
+  d >= 3), 8 and 8*odd (v2 = 3), 16*... (v2 >= 4): pairwise distinct; every class keeps >= 2 points. QED.
+  The same 2-adic "slots" (v2 = 0, 1, >= 2) are the natural separation; a scheme for 8 | m via lanes mod 8 needs 7
+  pairwise disjoint lane families, i.e. several pairwise disjoint ODD families (e.g. slots v2 = 0 twice), which is
+  exactly what Theorem A below rules out for lifting systems.
+
+### 7.3 Theorem A (no lane-lifting proof of "odd IRDCS for all large n"; `PROOF_DRAFT`, short)
+Setting. A *family* F assigns an IRDCS F(n) to every large n. A *single-class rule* for F with factor q and lane
+families G_1..G_{q-1}: F(n) = {(r0, q)} + sum_i q*G_i(l_{r_i}). *A priori separation*: every family F has an admissible
+set A_F of integers containing every modulus of every F(n), and in every rule the admissible sets of the lane families
+are pairwise disjoint (this is what makes a rule valid for all n at once: valuation slots, divisibility classes, etc.).
+A *lane-lifting system* is a finite set of families, each produced at every sufficiently large length by one of
+finitely many single-class rules whose lane families are in the system (finitely many base covers below).
+**Theorem A.** No family of a lane-lifting system consists of odd IRDCS at all large lengths.
+Proof. Suppose not. Let Q be the largest factor of a rule that some odd family uses at arbitrarily large lengths; Q is
+odd (the single class (r0, Q) belongs to an odd IRDCS), Q >= 3. Take such an odd family F and rule. Its Q - 1 lane
+families are used at arbitrarily large lengths and have odd covers there (Q d odd => d odd), so each G_i uses, at
+arbitrarily large lengths, some rule of factor q_i: q_i is odd, 3 <= q_i <= Q (maximality of Q), and q_i is in A_{G_i}
+(the single class of that rule). The A_{G_i} are pairwise disjoint, so q_1, ..., q_{Q-1} are Q - 1 distinct odd
+integers in [3, Q]; there are only (Q - 1)/2 such integers. Contradiction. QED.
+Scope: the theorem does NOT cover (i) rules without a single class (all q lanes lifted; then q pairwise disjoint lane
+families are needed), (ii) schemes that check disjointness separately for every n (no uniform separation), (iii)
+constructions that are not lifts at all (e.g. covers with "cross" classes that meet several lanes). Any proof of
+"odd IRDCS for every n >= N0" (Emanuel's E3 in its strong form) must use (ii) or (iii) or rules of type (i).
+
+### 7.4 Exhaustive search over small systems (`t2n01_systems.py`; `EXPERIMENTAL_OBSERVATION`/finite check)
+Model: K families, each with ONE rule (single-class with q - 1 distinct lane families, or optionally without single
+class with q distinct lane families); admissible sets = least fixed point A_i = {q_i (if single)} + {base_i} +
+union_j q_i*A_j, where base_i is a generic symbol for the moduli of family i's base covers (lifts keep the symbol);
+conflict = a common element of two lane families of one rule (checked up to 1000; a found conflict is exact).
+Multi-rule families reduce to single-rule ones (dropping rules only shrinks the A's), so the search is complete for the
+stated K. Results (2026-09-26):
+* single-class rules only, K <= 4 (all 50,625 systems for K = 4, bases ignored): conflict-free systems with a family
+  whose admissible set is inside 3Z exist from K = 2 on (N3 + M3 = the T2-R05 system); **none with an all-odd family
+  and none with a Div4 family**;
+* single-class rules and rules without single class, K <= 4 (factors <= 4), generic base symbols
+  (`t2n01_systems.py 1000 dfs 4 nosingle`): **no conflict-free
+  system with a Div4 family or an odd family** (6,580 and 30,885 DFS nodes);
+* single-class rules, K = 5 (factors <= 6), bases ignored (`t2n01_systems.py 1000 dfs 5 nobase`, depth-first with exact
+  pruning): **no conflict-free system with a Div4 family (294,882 nodes, 17.5 s) or with an odd family (729,631
+  nodes, 44.6 s)**. Ignoring bases only removes conflicts, so this also holds with any base covers. (A rerun with
+  generic base symbols was stopped after ~260 s; it is not needed for the statement.)
+* caveat: one rule per family and a priori separation are part of the model; per-length disjointness checks and
+  non-lift constructions are outside it (as in Theorem A).
+So within these bounds, Div4-for-all-large-N cannot come from a closed lifting system; Lemma C shows what an external
+odd supply would give.
+
+### 6.7 E1: the modulus 3 cannot occur for lengths <= 112 (solver result)
+`t2n01_e1_sweep.py 3 83 130 5`: for every n and every residue r of the class (r, 3) (up to the reversal
+x -> n+1-x, which maps (r,3) to the class of n+1-r), the odd model with (r, 3) forced was given to cadical 1.7.3
+(--unsat, 5 s). **UNSAT for every residue at n = 83..112, 114, 117** (max 4.0 s per run, 96 runs, 176.6 s in total);
+UNKNOWN (5 s) for at least one residue at n = 113, 115, 116, 118..130; no SAT. Cross-check with a second solver
+(python-sat kissat 4.0.4, same CNF, 12 s limit) at n = 91, 95, 100, 103, 106, 107, 109, 110, 111, 112 (all residues up
+to reversal): UNSAT in every case (<= 3.6 s). Together with Emanuel's exhaustive result "no odd IRDCS of length < 83"
+(prior art, not re-verified here): **no odd IRDCS of length n <= 112 uses the modulus 3** -- label
+`EXPERIMENTAL_OBSERVATION` (two SAT solvers agree; no DRAT/LRAT proof archived; the encoding is the one that produced
+the verified certificates 102..106). This extends, for the modulus 3 only, Emanuel's exhaustive observation (min
+modulus 9 for n = 83..90) to n <= 112. Moduli 5 and 7: n = 100 with (1,5), (3,5), (1,7), (4,7) forced: UNKNOWN at
+10 s each -- open even at n = 100. E1 itself (moduli 3, 5, 7 for all lengths) stays OPEN.
+
+### 6.8 Verification of every certificate (2026-09-26, end of session 2)
+`t2n01_manifest.py` re-checks all 122 certificate files under `certs/` with `t2n01_check.check` (family odd or div:4
+by folder) and with `verifiers/p05_verify.py --min-modulus 3|4`; **122 accepted by both, 0 failures**; sha256 of every
+file in `MANIFEST.tsv`. A third inline check (coverage array, hits >= 2, distinct moduli, parity/divisibility,
+normalisation) on the 41 session-2 files (odd 102..106, div-4 files): all OK.
+
+### 6.9 CPU accounting, session 2
+Solver wall-clock seconds (single-threaded) from `cpu_budget_session2.txt`: ~1716 s (28.6 min), including ~340 s of
+pure-Python systems search; Python-side CNF building adds a few minutes. Stopped runs: the div-4 LNS walk below 313
+was killed by hand during n = 309 (its partial tries appear only in the CPU file, not in the ledger); the K = 5
+systems DFS with base symbols was killed after ~260 s (the K = 5 run without base symbols finished: §7.4).
+
+## 8. Status at the end of session 2 (2026-09-26)
+| item | status | label |
+|---|---|---|
+| E3: odd IRDCS of lengths 102, 103, 104, 105, 106 | certificates `certs/odd/`, 2 checkers | `VERIFIED_FINITE_RESULT`; `POTENTIALLY_NOVEL` (Emanuel 2012 knows 83..101 and says he does not know what happens beyond; nothing later found) |
+| E3: 107..200 | not found (LNS wall at 107; plain SAT fails at 6-10 s per try for 110..200) | open |
+| E3 strong form (all n >= N0) | Theorem A: impossible by type-separated single-class lane lifting | `PROOF_DRAFT` (Theorem A), problem open |
+| E1: modulus 3 at lengths <= 112 | impossible (2 solvers) | `EXPERIMENTAL_OBSERVATION` |
+| E1: moduli 5, 7; modulus 3 beyond 112 | open | -- |
+| E2 | literal reading already fails in Emanuel's own length-83 example; our length-103 cover has 47 at the centre | `EXPERIMENTAL_OBSERVATION` |
+| E4 | no odd cover with heft < 1 found (lowest known: 1.00568 at n = 106, ours) | open |
+| every modulus divisible by 4 | lengths 314..323 and 325..349 (35 lengths; 324 not found; 344 was known) | `VERIFIED_FINITE_RESULT`; `POTENTIALLY_NOVEL` except 344 (`PRIOR_ART_FOUND`, MathOverflow 2026-08-09) |
+| Div4 for all large N | Lemma C: follows from odd IRDCS for all large n + a finite base range; small closed systems cannot do it (§7.4) | `PROOF_DRAFT` (Lemma C); problem open |
+
+Next steps: (1) E3 beyond 106 needs either a much stronger search (portfolio with long runs, or a DLX/SAT hybrid that
+fills from the centre as Emanuel did) or a new construction; (2) certify E1-modulus-3 with DRAT proofs for n <= 112
+(small instances) and push the sweep further with longer limits; (3) Div4 at 324 and below 314 (LNS with longer
+limits, or a lane SAT seeded at 300-312 followed by window extension); (4) E4 at larger lengths once odd covers there
+exist; (5) expert review of Theorem A / Lemma C.

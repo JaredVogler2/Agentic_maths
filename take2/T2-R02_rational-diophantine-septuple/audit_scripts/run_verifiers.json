@@ -1,0 +1,392 @@
+{
+ "results/P02/hub/s2/verify_all/certs_almost_septuple.jsonl": {
+  "n": 5,
+  "expect": "REJECT exactly (6,7)",
+  "A": {
+   "exit": 1,
+   "summaries": 5,
+   "verdicts": {
+    "REJECT": 5
+   },
+   "nonsquare_patterns": {
+    "[[6, 7]]": 5
+   },
+   "sec": 0.0
+  },
+  "B": {
+   "exit": 1,
+   "summaries": 5,
+   "verdicts": {
+    "REJECT": 5
+   },
+   "nonsquare_patterns": {
+    "[[6, 7]]": 5
+   },
+   "sec": 0.0
+  }
+ },
+ "results/P02/corpus/almost_septuples.jsonl": {
+  "n": 37,
+  "expect": "REJECT exactly (6,7)",
+  "A": {
+   "exit": 1,
+   "summaries": 37,
+   "verdicts": {
+    "REJECT": 37
+   },
+   "nonsquare_patterns": {
+    "[[6, 7]]": 37
+   },
+   "sec": 0.0
+  },
+  "B": {
+   "exit": 1,
+   "summaries": 37,
+   "verdicts": {
+    "REJECT": 37
+   },
+   "nonsquare_patterns": {
+    "[[6, 7]]": 37
+   },
+   "sec": 0.0
+  }
+ },
+ "results/P02/families/certs_7.jsonl": {
+  "n": 4,
+  "expect": "REJECT one pair",
+  "A": {
+   "exit": 1,
+   "summaries": 4,
+   "verdicts": {
+    "REJECT": 4
+   },
+   "nonsquare_patterns": {
+    "[[6, 7]]": 4
+   },
+   "sec": 0.0
+  },
+  "B": {
+   "exit": 1,
+   "summaries": 4,
+   "verdicts": {
+    "REJECT": 4
+   },
+   "nonsquare_patterns": {
+    "[[6, 7]]": 4
+   },
+   "sec": 0.0
+  }
+ },
+ "results/P02/order4_theory/cycles_certs.jsonl": {
+  "n": 20,
+  "expect": "REJECT exactly the 2 diagonals",
+  "A": {
+   "exit": 1,
+   "summaries": 20,
+   "verdicts": {
+    "REJECT": 20
+   },
+   "nonsquare_patterns": {
+    "[[4, 6], [5, 7]]": 20
+   },
+   "sec": 0.0
+  },
+  "B": {
+   "exit": 1,
+   "summaries": 20,
+   "verdicts": {
+    "REJECT": 20
+   },
+   "nonsquare_patterns": {
+    "[[4, 6], [5, 7]]": 20
+   },
+   "sec": 0.0
+  }
+ },
+ "results/P02/order4_theory/triples_certs.jsonl": {
+  "n": 25,
+  "expect": "ACCEPT",
+  "A": {
+   "exit": 0,
+   "summaries": 25,
+   "verdicts": {
+    "ACCEPT": 25
+   },
+   "nonsquare_patterns": {
+    "[]": 25
+   },
+   "sec": 0.0
+  },
+  "B": {
+   "exit": 0,
+   "summaries": 25,
+   "verdicts": {
+    "ACCEPT": 25
+   },
+   "nonsquare_patterns": {
+    "[]": 25
+   },
+   "sec": 0.0
+  }
+ },
+ "results/P02/order4_theory/triples_certs_build.jsonl": {
+  "n": 7,
+  "expect": "ACCEPT",
+  "A": {
+   "exit": 0,
+   "summaries": 7,
+   "verdicts": {
+    "ACCEPT": 7
+   },
+   "nonsquare_patterns": {
+    "[]": 7
+   },
+   "sec": 0.0
+  },
+  "B": {
+   "exit": 0,
+   "summaries": 7,
+   "verdicts": {
+    "ACCEPT": 7
+   },
+   "nonsquare_patterns": {
+    "[]": 7
+   },
+   "sec": 0.0
+  }
+ },
+ "results/P02/hub/s2/verify_all/certs_sextuple.jsonl": {
+  "n": 334,
+  "expect": "ACCEPT",
+  "A": {
+   "exit": 0,
+   "summaries": 334,
+   "verdicts": {
+    "ACCEPT": 334
+   },
+   "nonsquare_patterns": {
+    "[]": 334
+   },
+   "sec": 0.1
+  },
+  "B": {
+   "exit": 0,
+   "summaries": 334,
+   "verdicts": {
+    "ACCEPT": 334
+   },
+   "nonsquare_patterns": {
+    "[]": 334
+   },
+   "sec": 0.0
+  }
+ },
+ "results/P02/families/certs_6.jsonl": {
+  "n": 60,
+  "expect": "ACCEPT",
+  "A": {
+   "exit": 0,
+   "summaries": 60,
+   "verdicts": {
+    "ACCEPT": 60
+   },
+   "nonsquare_patterns": {
+    "[]": 60
+   },
+   "sec": 0.0
+  },
+  "B": {
+   "exit": 0,
+   "summaries": 60,
+   "verdicts": {
+    "ACCEPT": 60
+   },
+   "nonsquare_patterns": {
+    "[]": 60
+   },
+   "sec": 0.0
+  }
+ },
+ "results/P02/families/certs_5.jsonl": {
+  "n": 133,
+  "expect": "ACCEPT",
+  "A": {
+   "exit": 0,
+   "summaries": 133,
+   "verdicts": {
+    "ACCEPT": 133
+   },
+   "nonsquare_patterns": {
+    "[]": 133
+   },
+   "sec": 0.0
+  },
+  "B": {
+   "exit": 0,
+   "summaries": 133,
+   "verdicts": {
+    "ACCEPT": 133
+   },
+   "nonsquare_patterns": {
+    "[]": 133
+   },
+   "sec": 0.0
+  }
+ },
+ "results/P02/corpus/sextuples.jsonl": {
+  "n": 2499,
+  "expect": "ACCEPT",
+  "A": {
+   "exit": 0,
+   "summaries": 2499,
+   "verdicts": {
+    "ACCEPT": 2499
+   },
+   "nonsquare_patterns": {
+    "[]": 2499
+   },
+   "sec": 0.4
+  },
+  "B": {
+   "exit": 0,
+   "summaries": 2499,
+   "verdicts": {
+    "ACCEPT": 2499
+   },
+   "nonsquare_patterns": {
+    "[]": 2499
+   },
+   "sec": 0.0
+  }
+ },
+ "results/P02/public/sextuples_ratio.jsonl": {
+  "n": 54,
+  "expect": "ACCEPT",
+  "A": {
+   "exit": 0,
+   "summaries": 54,
+   "verdicts": {
+    "ACCEPT": 54
+   },
+   "nonsquare_patterns": {
+    "[]": 54
+   },
+   "sec": 0.0
+  },
+  "B": {
+   "exit": 0,
+   "summaries": 54,
+   "verdicts": {
+    "ACCEPT": 54
+   },
+   "nonsquare_patterns": {
+    "[]": 54
+   },
+   "sec": 0.0
+  }
+ },
+ "results/P02/public/sextuples_rathbun.jsonl": {
+  "n": 2001,
+  "expect": "ACCEPT",
+  "A": {
+   "exit": 0,
+   "summaries": 2001,
+   "verdicts": {
+    "ACCEPT": 2001
+   },
+   "nonsquare_patterns": {
+    "[]": 2001
+   },
+   "sec": 0.3
+  },
+  "B": {
+   "exit": 0,
+   "summaries": 2001,
+   "verdicts": {
+    "ACCEPT": 2001
+   },
+   "nonsquare_patterns": {
+    "[]": 2001
+   },
+   "sec": 0.0
+  }
+ },
+ "results/P02/seeds/dkms.jsonl": {
+  "n": 201,
+  "expect": "ACCEPT",
+  "A": {
+   "exit": 0,
+   "summaries": 201,
+   "verdicts": {
+    "ACCEPT": 201
+   },
+   "nonsquare_patterns": {
+    "[]": 201
+   },
+   "sec": 0.1
+  },
+  "B": {
+   "exit": 0,
+   "summaries": 201,
+   "verdicts": {
+    "ACCEPT": 201
+   },
+   "nonsquare_patterns": {
+    "[]": 201
+   },
+   "sec": 0.0
+  }
+ },
+ "results/P02/seeds/dkms_fast.jsonl": {
+  "n": 526,
+  "expect": "ACCEPT",
+  "A": {
+   "exit": 0,
+   "summaries": 526,
+   "verdicts": {
+    "ACCEPT": 526
+   },
+   "nonsquare_patterns": {
+    "[]": 526
+   },
+   "sec": 0.1
+  },
+  "B": {
+   "exit": 0,
+   "summaries": 526,
+   "verdicts": {
+    "ACCEPT": 526
+   },
+   "nonsquare_patterns": {
+    "[]": 526
+   },
+   "sec": 0.0
+  }
+ },
+ "results/P02/seeds/order3.jsonl": {
+  "n": 1646,
+  "expect": "ACCEPT",
+  "A": {
+   "exit": 0,
+   "summaries": 1646,
+   "verdicts": {
+    "ACCEPT": 1646
+   },
+   "nonsquare_patterns": {
+    "[]": 1646
+   },
+   "sec": 0.3
+  },
+  "B": {
+   "exit": 0,
+   "summaries": 1646,
+   "verdicts": {
+    "ACCEPT": 1646
+   },
+   "nonsquare_patterns": {
+    "[]": 1646
+   },
+   "sec": 0.0
+  }
+ }
+}

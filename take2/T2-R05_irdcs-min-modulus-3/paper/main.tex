@@ -67,9 +67,10 @@ checked, and we print a reference checker of thirty lines.
 \fbox{\begin{minipage}{0.94\textwidth}\small
 \textbf{Draft status (to be removed before submission).} Internal draft prepared in an AI-assisted
 research project (project identifier T2-R05). Labels in the project's vocabulary:
-Theorem~\ref{thm:main}, Corollary~\ref{cor:three} and Theorem~\ref{thm:div3} are
-\texttt{PROOF\_DRAFT} and \texttt{READY\_FOR\_EXPERT\_REVIEW}; no human expert has checked the
-proofs yet. The finite hypotheses of Section~\ref{sec:hyp} are \texttt{VERIFIED\_FINITE\_RESULT}
+Theorem~\ref{thm:main} and Corollary~\ref{cor:three} are \texttt{PROOF\_DRAFT} and
+\texttt{READY\_FOR\_EXPERT\_REVIEW}; Theorem~\ref{thm:div3} is \texttt{PROOF\_DRAFT} (its proof is
+Theorem~\ref{thm:B} plus ten certificates). No human expert has checked the proofs yet.
+The finite hypotheses of Section~\ref{sec:hyp} are \texttt{VERIFIED\_FINITE\_RESULT}
 (Section~\ref{sec:computer}). Novelty: \texttt{NOVELTY\_REQUIRES\_EXPERT\_REVIEW}
 (Section~\ref{sec:novelty}). The author names, affiliations, acknowledgements, AI-use statement and
 archive DOI are placeholders for the human author(s).
@@ -183,7 +184,7 @@ Theorem~\ref{thm:main} for $n\ge217$. The lengths $17\le n\le216$ are covered by
 certificates.
 
 \subsection{What is proved by hand and what by computer}
-Following the usual practice for computer-assisted proofs, we separate:
+We separate the following parts of the argument:
 \begin{enumerate}
 \item the theorems: Section~\ref{sec:intro};
 \item the human proof: Sections~\ref{sec:families}--\ref{sec:proofs}. It is elementary. It uses
@@ -200,8 +201,9 @@ Open questions are collected in Section~\ref{sec:questions}.
 
 \section{Notation and two families}\label{sec:families}
 
-Throughout, all letters denote integers. We use $S_n(a,m)$ also for $m=1$ (then $S_n(1,1)=[n]$);
-this case occurs only in Lemma~\ref{lem:lane}. For $n\ge1$ let
+Throughout, all letters denote integers. The sets $S_n(a,m)$ were defined for all $m\ge1$, while a
+class always has $m\ge2$; the value $m=1$ (with $S_n(1,1)=[n]$) occurs only in Lemma~\ref{lem:lane}.
+For $n\ge1$ let
 \begin{itemize}
 \item $\cN(n)$ be the set of IRDCS of length $n$ in which no modulus is divisible by $3$;
 \item $\cM(n)$ be the set of IRDCS of length $n$ in which every modulus is divisible by $3$;
@@ -365,6 +367,18 @@ the moduli are distinct by Corollary~\ref{cor:lift}. If $2d=2d'$ with $d\in\mods
 $d'\in\mods(C_N)$, then $d=d'$, which is impossible because $3\mid d$ and $3\nmid d'$.
 \end{proof}
 
+\begin{remark}[prior work on the two-lane step]\label{rem:even}
+Emanuel \cite[Section~2.4.0.3]{Ema11} considered IRDCS whose moduli are all even and different
+from~$2$. He observed that such an IRDCS of length $n$ splits into two IRDCS with disjoint sets of
+moduli, of lengths $\cl{n/2}$ and $\fl{n/2}$: take the classes whose least element is odd, and those
+whose least element is even, and scale them down by the factor $2$. He also reports that the first
+such IRDCS has length $66$. Proposition~\ref{prop:two} is the converse construction, in which the
+families $\cM$ and $\cN$ guarantee that the two sets of moduli are disjoint. Together with
+Theorems~\ref{thm:A} and~\ref{thm:B} below, and hence assuming parts (a) and (b) of \HF, it gives an
+IRDCS of length $n$ whose moduli are all even and at least $4$ for every $n\ge217$ (see the proof of
+Theorem~\ref{thm:main}).
+\end{remark}
+
 \section{The finite hypotheses and two inductions}\label{sec:hyp}
 
 The certificates are files in the repository in which this work was done
@@ -390,10 +404,18 @@ Parts (a) and (b) of \HF{} hold, and
 
 \begin{definition}[the fixed rule]\label{def:rule}
 Given the sets $B_N$ and $B_M$ of parts (a) and (b), define
-\begin{align*}
-N(a)&=B_N(a) &&(41\le a\le81), & N(a)&=D\bigl(N(\fl{a/2})\bigr) &&(a\ge82),\\
-M(n)&=B_M(n) &&(109\le n\le326), & M(n)&=T\bigl(M(\cl{n/3}),\,N(\fl{(n+1)/3})\bigr) &&(n\ge327),
-\end{align*}
+\[
+N(a)=\begin{cases}
+B_N(a) & (41\le a\le81),\\
+D\bigl(N(\fl{a/2})\bigr) & (a\ge82),
+\end{cases}
+\]
+\[
+M(n)=\begin{cases}
+B_M(n) & (109\le n\le326),\\
+T\bigl(M(\cl{n/3}),\,N(\fl{(n+1)/3})\bigr) & (n\ge327),
+\end{cases}
+\]
 with $D$ and $T$ as in Propositions~\ref{prop:double} and~\ref{prop:three}.
 \end{definition}
 
@@ -429,9 +451,11 @@ Proposition~\ref{prop:three} gives $M(n)\in\cM(n)$.
 We have $\fl{a/2}\ge41$ if and only if $a\ge82$, and $\fl{n/3}\ge109$ if and only if $n\ge327$. For
 the recursion of Definition~\ref{def:rule} the certificates for $n=325$ and $n=326$ in part (b) are
 redundant: there $\cl{n/3}=109$ and the step of Theorem~\ref{thm:B} would already apply. We keep the
-range $[109,326]$ because the hypothesis was verified and hashed in this form. Solver computations
-indicate that $\cN(40)=\emptyset$ and $\cM(108)=\emptyset$, which would make $41$ and $109$ the
-smallest possible starting points for inductions of this form. We neither use nor claim these
+range $[109,326]$ because the hypothesis was verified and hashed in this form. In an induction of this
+form that starts at $L$ (for $\cN$) or at $K$ (for $\cM$), every length in $[L,2L-1]$, respectively
+$[K,3K-3]$, has to be a base. Solver computations indicate that $\cN(a)=\emptyset$ for every $a\le40$
+except $a\in\{34,36,37,38,39\}$, and that $\cM(n)=\emptyset$ for every $n\le97$ and for $n=108$. If
+so, $41$ and $109$ are the smallest possible starting points. We neither use nor claim these
 non-existence statements; see Question~\ref{q:108}.
 \end{remark}
 
@@ -489,7 +513,382 @@ come from one application of the three-lane step, with the class $(3,3)$ on the 
 two IRDCS of the same length ($43$ and $33$, respectively) with disjoint sets of moduli on the other two
 lanes.
 
-%%CONTINUE%%
+\section{The computer-assisted part}\label{sec:computer}
+
+\subsection{What the proofs take from computation}\label{sec:uses}
+The proofs of Section~\ref{sec:proofs} use computation only through the finite Hypotheses~\HF{}
+and~\HT{} and, for the ``only if'' parts, through the complete enumeration of all IRDCS of length at
+most~$16$, which is prior work \cite{MPS09,OEIS}. No other outcome of a solver is used; in particular,
+no statement of non-existence obtained by a solver is used. How a certificate was found does not matter
+for the proofs, because every certificate is checked directly against Definition~\ref{def:irdcs} and
+the definitions of the families.
+
+\subsection{The certificates and their manifests}\label{sec:manifest}
+Each certificate is a JSON file that records the length $n$ and a list of pairs $[a,m]$, together with
+some descriptive fields. The paths below are relative to the root of the repository in which this
+work was done (Section~\ref{sec:env}). The files of \HF{} are the following.
+\begin{itemize}
+\item Part (a): \path{results/P05/base/N3/nNNNN.json} for $41\le a\le81$; $41$ files with at most $29$
+classes each.
+\item Part (b): \path{results/P05/base/M3/nNNNN.json} for $109\le n\le326$; $218$ files with at most
+$58$ classes each.
+\item Part (c): for each $17\le n\le216$ one file, $200$ files in all, with at most $85$ classes each.
+This is \path{results/P05/base/P/nNNNN.json} when that stored certificate has least modulus at least
+$4$ ($192$ files). For the eight lengths $n\in\{20,22,37,79,98,104,133,190\}$ the stored certificate in
+that directory has least modulus $3$, and the file is
+\path{take2/T2-R05_irdcs-min-modulus-3/cert_m4/nNNNN.json} instead.
+\end{itemize}
+Here \texttt{NNNN} is the length written with four digits. Hypothesis~\HT{} uses parts (a) and (b)
+and the ten files \path{results/P05/base/M3/nNNNN.json} with $98\le n\le107$ (at most $21$ classes
+each).
+
+\emph{Manifests.} For a list of files, form one line
+\texttt{<label>/nNNNN.json:<h>} per file, where the label is \texttt{N3}, \texttt{M3}, \texttt{P} or
+\texttt{cert\_m4} (the name of the directory) and \texttt{<h>} is the SHA-256 digest of the raw bytes
+of the file, written with $64$ lower-case hexadecimal digits. Every line ends with a line feed,
+including the last one. The \emph{manifest hash} is the SHA-256 digest of the concatenation of the
+lines. For \HF, with the order N3 $41,\dots,81$, then M3 $109,\dots,326$, then the certificates of
+part (c) for $n=17,\dots,216$, the manifest hash is
+\begin{center}\small
+\texttt{b714ca56249e5a09366edb92cfc5ebdd08528b5498a3c19665119ba1e1c596eb}.
+\end{center}
+For \HT, with the order N3 $41,\dots,81$, M3 $98,\dots,107$, M3 $109,\dots,326$, it is
+\begin{center}\small
+\texttt{a4a2362c1460f59481a94cc3bf7988a0545cdc4f12e080a1cdeafd1524f9b664},
+\end{center}
+and for the hypothesis \HO{} of Remark~\ref{rem:H}, with the order N3 $41,\dots,81$, M3
+$109,\dots,326$, P $17,\dots,108$, it is
+\begin{center}\small
+\texttt{f0768e6c739066810df7dfeeb2f1e5414a2fc51288d3840a66ba86ebccee6f8b}.
+\end{center}
+Changing any byte of any of these files changes the corresponding hash. The eight files in
+\path{cert_m4} also exist as copies in \path{take2/T2-R05_irdcs-min-modulus-3/certs_m4_v2}. The
+headers of the copies additionally record the property ``every modulus at least $4$'' and the solver
+provenance; the class lists are identical. With the copies in place of the originals (label
+\texttt{certs\_m4\_v2}), the manifest hash of \HF{} becomes
+\begin{center}\small
+\texttt{aaaf3d0a9411779458cac596efbb43599887671414b2bf92542805586ecba516}.
+\end{center}
+
+\emph{Two examples.} The certificates of part (c) for $n=17$ and $n=20$ are
+\begin{align*}
+B_4(17)&=\{(1,9),(2,10),(3,4),(4,5),(5,12),(6,7),(8,8)\},\\
+B_4(20)&=\{(1,13),(2,10),(3,4),(4,6),(5,8),(6,11),(8,12),(9,9)\},
+\end{align*}
+listed by increasing least element. In the compact notation of Myerson, Poon and Simpson, which lists
+the moduli in the order in which they are used to cover the least integer not yet covered, they read
+$9,10,4,5,12,7,8$ and $13,10,4,6,8,11,12,9$.
+
+\subsection{How the certificates were found}\label{sec:found}
+All certificates were found with the CP-SAT solver of Google OR-Tools, version 9.15.6755. For a
+length $n$ and a condition on the moduli, the model has one Boolean variable for every class $(a,m)$
+with $m$ satisfying the condition, $1\le a\le m$ and $a+m\le n$ (so that the class has at least two
+elements in $[n]$). It has one ``exactly one'' constraint for every $x\in[n]$, over the classes
+containing $x$, and one ``at most one'' constraint for every modulus. Its solutions are exactly the
+IRDCS of length $n$ with the prescribed moduli.
+
+All files of \HT{} and \HF{} except eight were computed on 23 September 2026 with two solver threads
+and random seed $0$. The certificates for $17\le n\le216$ in \path{results/P05/base/P}, one N3 file and
+$80$ M3 files were found without help. Forty N3 files and $92$ M3 files were found with a solution
+hint, that is, a suggested assignment passed to the solver. The remaining $46$ M3
+files were found by a structured search. It fixes the class $(r,3)$ on one lane modulo~$3$, solves
+for a cover of a second lane, and then solves for a cover of the third lane that avoids the moduli of
+the second; this is the construction of Proposition~\ref{prop:three} with arbitrary lane covers whose
+sets of moduli are disjoint. The ten files of part (d) of \HT{} were found with solution hints. As a
+check of the search programs, which is not needed for the proofs, the $351$ lengths of \HO{} were
+searched again from scratch in a separate copy of the repository, without solution hints. Every length
+succeeded, and all the new certificates were valid; $156$ of them differ from the stored files.
+
+The eight files in \path{cert_m4}, for $n\in\{20,22,37,79,98,104,133,190\}$, were found on
+26 September 2026. They used the same model with the condition $m\ge4$, one thread, a time limit of
+$20$ seconds per length, no objective function and default parameters otherwise. A re-run on the same
+day, with the same software version and parameters, reproduced all eight class lists exactly and took
+about $24$ seconds in total.
+
+\subsection{How the certificates were checked}\label{sec:checked}
+A file is accepted as a certificate for the length $n$ and a condition on the moduli if:
+\begin{enumerate}
+\item[(i)] every entry is a pair of integers $(a,m)$ with $m\ge2$ and $1\le a\le m$;
+\item[(ii)] the moduli are pairwise distinct;
+\item[(iii)] every modulus satisfies the condition ($3\nmid m$ in part (a); $3\mid m$ in parts (b)
+and (d); $m\ge4$ in part (c));
+\item[(iv)] every $x\in[n]$ lies in exactly one of the sets $S_n(a,m)$;
+\item[(v)] every set $S_n(a,m)$ has at least two elements.
+\end{enumerate}
+These conditions are Definition~\ref{def:irdcs} and the definitions of $\cN$, $\cM$ and $\cP_4$.
+
+\emph{The reference checker.} Appendix~\ref{app:checker} prints a Python program of $30$ lines that
+uses only the standard library. It reads the $459$ manifest lines of \HF{} and recomputes the
+SHA-256 digest of every file. For each file it checks conditions (i)--(v), and that the length in the
+file agrees with the file name. It also checks that the manifest lists exactly the lengths required by
+\HF, in the order given above, and it prints the manifest hash. Condition (iv) is checked by listing
+each $S_n(a,m)$ as the progression $a,a+m,a+2m,\dots\le n$, which is correct because $1\le a\le m$,
+and counting how often each $x\in[n]$ is hit. On the files of \HF{} the program prints
+\texttt{ACCEPT 459 files} and the hash above. It runs in well under a second.
+
+To test the checker itself, we applied sixteen kinds of corruption to copies of the files:
+\begin{itemize}
+\item a changed file with an unchanged manifest;
+\item a shifted residue; a dropped class; a repeated modulus; a wrong length in the file;
+\item a residue $a+m$ in place of $a$; an entry written as a floating-point number or as a Boolean;
+an extra class of modulus $1$;
+\item a class with a single element, in a cover that is otherwise exact;
+\item a valid IRDCS of the wrong kind in place of a certificate: one with least modulus $3$ in part (c),
+one with a modulus divisible by $3$ in part (a), and one with a modulus not divisible by $3$ in part (b);
+\item a manifest with a missing line, a duplicated line, or two lines swapped.
+\end{itemize}
+Except in the first case, the manifest was updated so that only the mathematical checks could detect
+the corruption. The checker rejected every corrupted input and accepted the unmodified files.
+
+\emph{Further checkers.} Every file of \HF{} and \HT{} was also accepted by three verifiers written
+earlier, independently of the reference checker:
+\begin{itemize}
+\item a verifier written in C and one written in Python. They check (ii), (iv), (v) and a lower bound
+for the moduli: $m\ge4$ for the eight files of Section~\ref{sec:found}, and $m\ge3$ or $m\ge2$ for
+the other files;
+\item a verifier written in Rust. It also checks (i) and the conditions of parts (a), (b) and (d), and
+it decides (iv) by three algorithms that must agree: marking an array; counting elements and testing
+pairwise disjointness in $[n]$ with the Chinese remainder theorem; and direct evaluation.
+\end{itemize}
+Further checkers were written independently for the internal audit and review of this work. The
+condition $m\ge4$ for all $200$ files of part (c) was verified by three of them and by the reference
+checker.
+
+\emph{Caveat.} All these programs, including the reference checker, and all the certificate searches
+were written by AI agents based on large language models of one family (see the AI-use statement at
+the end). Their independence is one of code and algorithms, not of authorship. A reader who prefers
+not to rely on them can read and run the reference checker, or check the $459$ certificates by other
+means. No certificate has length above $326$ or more than $85$ classes.
+
+\subsection{Checks that are not part of the proofs}\label{sec:beyond}
+The following computations test our reading of the construction and of the literature. The proofs do
+not use them.
+\begin{enumerate}
+\item[(a)] An independent implementation of Definition~\ref{def:rule}, written for the internal
+review and reading only the files of \HF, built $N(a)$ for every $41\le a\le5000$, $M(n)$ for every
+$109\le n\le5000$ and $E(n)$ for every $217\le n\le5000$. Every one of these covers was
+accepted by an exact checker. The route of the proof
+of Theorem~\ref{thm:main} for $17\le n\le5000$ used every file of \HF{} and no other file.
+\item[(b)] For $n\in\{10^9,\ 10^9+1,\ 2\cdot10^9+5,\ 10^{18},\ 10^{18}+3\}$ the covers $M(n)$, $N(n)$ and
+$E(n)$ were checked exactly without listing $[n]$. The check verifies that the element counts
+$\fl{(n-a)/m}+1$ of the classes are at least $2$ and add up to $n$, and that no two classes share an
+element of $[n]$ (a pairwise test with the Chinese remainder theorem). For example, $E(10^{18})$ has
+$1627$ classes.
+\item[(c)] Four independently written exhaustive enumerations of all IRDCS of small length reproduce
+the counts of A123298 \cite{OEIS} for every $n\le24$, and two of them continue to $n=26$ and $n=30$,
+respectively. In particular they reproduce the absence of IRDCS for $n\le10$ and $12\le n\le16$ and
+the two IRDCS of length $11$. One of these programs also
+finds $4,6,8,8,22,74,80,46,164,366$ IRDCS of length $n$ with every modulus at least $4$ for
+$n=17,\dots,26$; these counts were computed by a single program.
+\end{enumerate}
+
+\section{Computational environment and reproducibility}\label{sec:env}
+The computations ran in cloud containers with x86\_64 Linux. The container used for the final checks
+had kernel 6.18, four shared virtual CPUs and 15~GB of memory. The software versions recorded with the
+computations are Python 3.11.15, OR-Tools 9.15.6755 (all certificate searches), NumPy 2.4.6 and
+GCC 13.3.0; the Rust verifier was re-run with Rust 1.94.1. The certificate searches of
+23 September 2026 used two solver threads; everything else used one.
+The reference checker needs only a Python~3 interpreter. From the root of
+the repository, the command
+\begin{center}\small
+\texttt{python3 take2/T2-R05\_irdcs-min-modulus-3/paper/check\_h4.py M}
+\end{center}
+with \texttt{M} = \path{take2/T2-R05_irdcs-min-modulus-3/referee_2026-09-26/H4_manifest_lines.txt}
+prints \texttt{ACCEPT 459 files} and the manifest hash of \HF. The script
+\path{take2/T2-R05_irdcs-min-modulus-3/h4_manifest.py} recomputes the three manifests of
+Section~\ref{sec:manifest} from the files and re-checks every file.
+
+\emph{Data availability.} [Archive DOI to be inserted by the human author(s).] The certificates, the
+manifests, the reference checker and the search programs are in the git repository in which this work
+was done [repository URL to be inserted], at the paths given in Section~\ref{sec:manifest}.
+
+\section{Prior work}\label{sec:prior}
+
+\emph{Covering systems of $\mathbb{Z}$.} Covering systems were introduced by Erd\H{o}s
+\cite{Erd50}. Erd\H{o}s asked whether the least modulus of a covering system with distinct moduli
+can be arbitrarily large. Hough \cite{Hou15} showed that it cannot: it is at most $10^{16}$. Balister,
+Bollob\'as, Morris, Sahasrabudhe and Tiba \cite{BBMST22} developed a simpler and stronger variant of
+Hough's method; see the expository accounts \cite{BBMST20,Bal24}. Hough and Nielsen \cite{HN19}
+proved that every covering system with distinct moduli has a modulus divisible by $2$ or by $3$. For
+exact covering systems, that is, partitions of $\mathbb{Z}$ into more than one residue class, the
+largest modulus occurs at least twice (Mirsky and Newman, and Davenport and Rado; see \cite{Erd52}).
+Refinements and
+related results are in \cite{Zna69,New71}, and the survey \cite{PS02} covers the older literature.
+Covers of intervals have also been studied in another sense: Balister, Bollob\'as, Morris,
+Sahasrabudhe and Tiba \cite{BBMST20b} give a short proof of the theorem of Crittenden and Vanden
+Eynden, conjectured by Erd\H{o}s, that $k$ arithmetic progressions covering $\{1,\dots,2^k\}$ cover
+all of $\mathbb{Z}$. These results concern a different setting (covers of $\mathbb{Z}$, overlaps
+allowed) and are not used here.
+
+\emph{IRDCS.} Myerson, Poon and Simpson \cite{MPS07,MPS09} defined IRDCS and gave algorithms and
+counts. They proved existence for $n=11$ and every $n\ge17$ by doubling, together with examples of
+small length. They also gave a construction of ``good'' IRDCS, which yields IRDCS of least modulus $3$
+for an infinite sequence of lengths \cite[Section~3]{MPS09}, \cite[Section~2.4.0.2]{Ema11}. Among
+their open problems are the following:
+\begin{itemize}
+\item are there IRDCS in which no modulus is even?
+\item can the least modulus be arbitrarily large?
+\item for which $k$ is there an IRDCS in which every modulus is divisible by $k$? They gave the
+example of length $129$ for $k=3$ \cite[Open Problem~(3)]{MPS09}.
+\item are there IRDCS in which every class has at least $k>2$ elements?
+\end{itemize}
+Emanuel's thesis \cite{Ema11} contains extensive enumerations; according to \cite{MO462981} it
+covers all IRDCS of length up to $50$. It lists the least length of an IRDCS with least modulus $M$
+for $3\le M\le15$: $11,17,18,22,26,30,34,37,41,45,49,53,57$. It gives examples with least modulus up to
+$40$ and with least modulus $50$, and it records the conjecture that for every sufficiently large $M$
+there is an IRDCS of length $4M-3$ with least modulus $M$ \cite[Chapter~5]{Ema11}. The value $17$ for
+$M=4$ is the lower end of Theorem~\ref{thm:main}. The thesis also contains the example of length $99$
+with every modulus divisible by $3$ (Section~\ref{sec:proofs}) and the decomposition of
+Remark~\ref{rem:even}. Emanuel \cite{Ema12} showed by exhaustive search that the shortest IRDCS with only
+odd moduli has length $83$ and is unique up to reversal, and he found such IRDCS for every length
+$83\le n\le101$. The number of IRDCS of each length is sequence A123298 of the OEIS \cite{OEIS}.
+
+\emph{MathOverflow.} Myerson's list \cite{MO462981} asks four questions about IRDCS: every class with
+at least three elements; least modulus at least $3$ for every $n\ge17$ (the question answered here,
+conditionally on \HF); every modulus divisible by $4$; and whether the sum of the reciprocals of the
+moduli can exceed $1.07$ or be smaller than $0.98$. An IRDCS of length $344$ with every modulus
+divisible by $4$ was added to the page in August 2026, as an answer to the third question.
+
+\section{Novelty and the searches behind it}\label{sec:novelty}
+To the best of our knowledge, Theorem~\ref{thm:main}, Corollary~\ref{cor:three} and the statement of
+Theorem~\ref{thm:div3} for all $n\ge109$ have not appeared before. This assessment rests on negative
+evidence only. In the vocabulary of the project in which this draft was written, its status is
+\texttt{NOVELTY\_REQUIRES\_EXPERT\_REVIEW}. The following sources were searched (all accessed in
+September 2026; the last checks were on 26 September 2026):
+\begin{itemize}
+\item read in full or in the relevant parts: \cite{MPS07}; the authors' preprint of \cite{MPS09} (the
+journal version was not read); \cite{Ema11} (parts of Chapter~2, Chapters~4--6 and Appendix A.2, with
+full-text searches of the rest); \cite{Ema12}; the MathOverflow page \cite{MO462981}, which on
+26 September 2026 still listed the question of Corollary~\ref{cor:three} without an answer; and the OEIS entry
+\cite{OEIS};
+\item bibliographic databases: zbMATH Open, where only \cite{MPS09} and \cite{Ema12} use the term
+``restricted disjoint covering'' and \cite{MPS09} is cited only by \cite{Ema12}; the citation data of
+Semantic Scholar, Crossref, OpenAlex and OpenCitations for \cite{MPS09} and \cite{Ema12}; and the
+full-text search of arXiv for ``disjoint covering'' and ``restricted covering'';
+\item the OEIS, searched for the numbers of IRDCS with least modulus at least $3$ for
+$n=17,\dots,24$ ($4,6,18,14,24,80,86,46$), with no match; and general web searches.
+\end{itemize}
+MathSciNet and Google Scholar were not searched. The main residual risk is unpublished work by the
+group that posed the question, or a solution posted after our last check.
+
+\emph{What is not new.} The objects and the set of lengths $\{11\}\cup\{n\ge17\}$ \cite{MPS09}. Doubling
+\cite{MPS09}. The three-lane step with two covers whose sets of moduli are disjoint, used once
+\cite{MPS07,MPS09}. The decomposition of IRDCS with even moduli other than $2$ into two IRDCS with
+disjoint sets of moduli \cite{Ema11}. Examples with every modulus divisible by $3$, of lengths $129$ and
+$99$ \cite{MPS09,Ema11}. The non-existence of IRDCS for $n\le10$ and $12\le n\le16$ \cite{MPS09,OEIS}.
+The lifting $(c,d)\mapsto(r+q(c-1),qd)$ itself is elementary and not new: it is the device behind
+the constructions of \cite{MPS09} and \cite{Ema11} recalled above.
+
+\emph{What appears to be new.} The two families $\cN$ and $\cM$ and the observation that they are closed
+under doubling and under the three-lane step. This makes the disjointness of the lane moduli
+automatic, so that the steps can be iterated and a single construction becomes an induction over all
+lengths. Further: the two-lane step applied to these families; the resulting statements for all
+lengths; and the certificate sets \HF{} and \HT. An expert may well regard the argument as routine once
+the families are chosen. We make no claim of priority beyond what the searches listed above support.
+
+\section{Open questions}\label{sec:questions}
+
+\begin{question}[odd moduli]\label{q:odd}
+Is there an $N$ such that for every $n\ge N$ there is an IRDCS of length $n$ in which every modulus is
+odd?
+\end{question}
+Emanuel \cite{Ema12} found such IRDCS for every $83\le n\le101$ and none shorter, and he writes that
+it is not known what happens for larger lengths. For covering systems of $\mathbb{Z}$ with distinct
+moduli, Hough and Nielsen \cite{HN19} proved that some modulus is always divisible by $2$ or by $3$.
+Our method does not apply directly. The family $\cN$ is propagated by doubling, which
+needs the modulus $2$, and we know no recursion that preserves the odd IRDCS.
+
+\begin{question}[divisibility]\label{q:div}
+Let $k\ge4$, for instance $k=4$ or $k=2^j$. Is there an $N_k$ such that for every $n\ge N_k$ there is
+an IRDCS of length $n$ in which every modulus is divisible by $k$?
+\end{question}
+For $k=2$ doubling gives every $n\ge34$, and for $k=3$ Theorem~\ref{thm:div3} gives every $n\ge109$.
+For $k=4$ the only published example we know of is the one of length $344$ in \cite{MO462981}. We
+do not know a pair of families that plays the role of $(\cN,\cM)$ for $k=4$.
+
+\begin{question}[large least modulus]\label{q:minmod}
+Let $M\ge5$. Is there an $N(M)$ such that for every $n\ge N(M)$ there is an IRDCS of length $n$ in
+which every modulus is at least $M$?
+\end{question}
+Theorem~\ref{thm:main} gives $N(4)=17$. The question of Myerson, Poon and Simpson whether the least
+modulus of an IRDCS can be arbitrarily large, the data of Emanuel's Chapter~5 and the conjecture on the
+length $4M-3$ recorded there all concern single lengths \cite{MPS09,Ema11}.
+By contrast, the least modulus of a
+covering system of $\mathbb{Z}$ with distinct moduli is bounded \cite{Hou15,BBMST22}. One exhaustive
+enumeration, not used above, finds an IRDCS with every modulus at least $5$ for every length
+$18\le n\le26$. Our method stops at $4$ because the family $\cN$ is propagated by doubling, whose class
+$(1,2)$ becomes the class $(2,4)$ after lifting (Remark~\ref{rem:sharp4}).
+
+\begin{question}[the threshold for divisibility by $3$]\label{q:108}
+Is there an IRDCS of length $108$, or of some length $n\le97$, in which every modulus is divisible by
+$3$?
+\end{question}
+Solver computations found none. They used CP-SAT and CaDiCaL with independent encodings and, for
+$n\le97$, also an enumeration that uses no SAT solver. No checkable certificate of non-existence has
+been archived, so we state this as a question. A negative answer would show that the lengths in
+Theorem~\ref{thm:div3} are exactly the lengths of IRDCS in which every modulus is divisible by $3$.
+
+\begin{question}\label{q:nocert}
+Is there a proof of Corollary~\ref{cor:three} that does not rely on computer-found certificates, for
+example through explicit families of IRDCS with least modulus at least $3$ for all $n$ in an
+arithmetic progression?
+\end{question}
+
+\section*{Acknowledgements}
+[To be written by the human author(s).]
+
+\section*{Statement on the use of AI tools}
+[To be completed by the human author(s) in the form required by the journal. The facts to be
+disclosed include: the arguments of Sections~\ref{sec:lanes}--\ref{sec:proofs}, the certificate
+searches, all verification programs mentioned in Section~\ref{sec:computer}, the literature searches of
+Section~\ref{sec:novelty} and the text of this draft were produced by AI agents based on large language
+models of one family, working in a version-controlled repository; these agents also carried out the
+internal audits and the internal referee report. No human expert has checked the proofs yet. The human
+author(s) should describe their own role and state that they take responsibility for the content.]
+
+\appendix
+\section{The reference checker}\label{app:checker}
+The following program is the file \path{take2/T2-R05_irdcs-min-modulus-3/paper/check_h4.py}. It is run
+from the root of the repository with the manifest of \HF{} as its argument
+(Section~\ref{sec:env}). The dictionary \texttt{ROOT} maps the labels of Section~\ref{sec:manifest} to
+directories, and \texttt{PRED} gives the condition (iii) on the moduli for each label. The list
+\texttt{WANT} is the list of lengths required by \HF, in manifest order; the label \texttt{D} stands for
+part (c).
+
+{\footnotesize
+\begin{verbatim}
+# Reference checker for (H4). From the repository root:  python3 check_h4.py M
+# where M = take2/T2-R05_irdcs-min-modulus-3/referee_2026-09-26/H4_manifest_lines.txt
+import hashlib, json, sys
+B, T = "results/P05/base/", "take2/T2-R05_irdcs-min-modulus-3/"
+ROOT = {"N3": B + "N3", "M3": B + "M3", "P": B + "P", "cert_m4": T + "cert_m4"}
+PRED = {"N3": lambda m: m % 3 != 0, "M3": lambda m: m % 3 == 0,
+        "P": lambda m: m >= 4, "cert_m4": lambda m: m >= 4}
+WANT = ([("N3", a) for a in range(41, 82)] + [("M3", n) for n in range(109, 327)]
+        + [("D", n) for n in range(17, 217)])
+def fail(msg): sys.exit("REJECT " + msg)   # an uncaught exception also rejects
+text, seen = open(sys.argv[1], "rb").read(), []
+for line in text.decode("ascii").splitlines():
+    rel, digest = line.split(":")
+    fam, name = rel.split("/")
+    n, raw = int(name[1:5]), open(ROOT[fam] + "/" + name, "rb").read()
+    if hashlib.sha256(raw).hexdigest() != digest: fail(rel + ": SHA-256 differs")
+    cert = json.loads(raw)
+    cl = [tuple(c) for c in cert["classes"]]
+    if cert["n"] != n or len({m for a, m in cl}) != len(cl): fail(rel + ": n/moduli")
+    count = [0] * (n + 1)
+    for a, m in cl:
+        if not (type(a) is int and type(m) is int and 1 <= a <= m and m >= 2
+                and PRED[fam](m)): fail(rel + ": class (%r, %r)" % (a, m))
+        points = range(a, n + 1, m)   # {x in [1,n] : x = a mod m}, as 1 <= a <= m
+        if len(points) < 2: fail(rel + ": class with fewer than 2 points")
+        for x in points: count[x] += 1
+    if count[1:] != [1] * n: fail(rel + ": not an exact cover of [1, n]")
+    seen.append(("D" if fam in ("P", "cert_m4") else fam, n))
+if seen != WANT: fail("the manifest does not list exactly the lengths of (H4)")
+print("ACCEPT", len(seen), "files; manifest", hashlib.sha256(text).hexdigest())
+\end{verbatim}
+}
 
 \bibliographystyle{amsplain}
 \bibliography{refs}

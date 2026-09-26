@@ -56,3 +56,34 @@ Append-only. One entry per research cycle step (Prompt2 §17, §23).
     * a README for T2-R03, including the correction to got-p03 Lemma 1;
     * a queue column for the repository problems in the table of contents;
     * a preliminary `DASHBOARD.md` and `PUBLICATION_LEDGER.md`.
+* 12:11 UTC: PR #77 merged; branch fast-forwarded to `main` (`c0e44d3`); follow-up PR #78 opened.
+* 12:15 UTC: the orchestrator independently re-checked every T2-N01 certificate
+  (`T2-N01_irdcs-odd-and-divisible-moduli/orchestrator_check/`). All accepted.
+* ~12:30 UTC: research workflow `wf_7d04e5d7-c53` finished.
+  * T2-N01:
+    * odd IRDCS at the new lengths 102..106;
+    * every modulus divisible by 4 at 35 lengths, 314..323 and 325..349 (MathOverflow knows only 344);
+    * Lemma C (`PROOF_DRAFT`; the orchestrator re-derived it): divisible by 4 for all large n reduces to odd IRDCS
+      for all large lengths;
+    * Theorem A (`PROOF_DRAFT`, narrow): no-go for single-class lane-lifting systems;
+    * no odd IRDCS of length <= 112 contains modulus 3 (SAT, no DRAT);
+    * Emanuel's E2, read literally, fails in his own length-83 example.
+  * T2-R05:
+    * (H4) pinned, manifest `b714ca56…96eb`, reproduced two ways;
+    * header-fixed `certs_m4_v2/`;
+    * README updated;
+    * first full LaTeX draft `paper/main.tex` plus `refs.bib`, a static LaTeX checker, a printed 30-line reference
+      checker, and `PART_II_OUTLINE.md` for the three-hits material (a human decision).
+  * The dashboard and publication ledger were updated.
+* ~13:00 UTC: wave A2 (`wf_e28940fb-773`) finished; all 6 agents returned.
+  * Scouts: oeis 6, geometry-designs-codes 6, arxiv-conjectures 6 and curated-lists 6 candidates. With wave A's
+    graphs (8) and numbertheory (7), that is 39 raw candidates.
+  * Audits:
+    * T2-R01: PARKED (also a public FrontierMath target);
+    * T2-R02: PARKED. One publishable nucleus, the order-4 / 19-21 note. The audit also found an over-generalisation
+      in `P02_STRUCTURE.md` and stale counts in `P02_STATUS.md`;
+    * T2-R06: OWNED_BY_OTHER_SESSION. The GPT track exists as three byte-identical copies;
+    * T2-R07..R12: RETIRE.
+  * The table of contents was updated.
+* 13:05 UTC: wave B launched (workflow `wf_6d431534-361`): a pool clerk assigning T2-N02+ IDs, adversarial openness
+  checks with feasibility pilots on a shortlist of 6, three judges and a director.

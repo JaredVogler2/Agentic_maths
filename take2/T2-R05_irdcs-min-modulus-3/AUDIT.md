@@ -370,3 +370,11 @@ F1-F11) and item 6 of its §11 were handled. **Current labels:** the Main Theore
     explicit "uncertified solver runs" caveat.
 * The T2-R05 `README.md` was updated accordingly: (H4) is pinned, F5 and F6 are applied, the referee report is linked,
   and the labels are current.
+* **Prior-art addendum (2026-09-26, about 12:40 UTC, found while writing `paper/main.tex`).** Emanuel's thesis
+  (Macquarie 2011, §2.4.0.3, "IRDCS using only even moduli that aren't doublings", pp. 32-33 of the figshare PDF, SHA-256
+  `0d1f003a...a980c8`) shows the following. An IRDCS whose moduli are all even and different from 2 splits into two
+  IRDCS with disjoint sets of moduli, formed by the classes with odd and with even least element, halved, of lengths
+  (n, n) or (n, n + 1). The first such IRDCS has length 66. This is Lemma E in its general form, as a decomposition, so
+  the two-lane step is **`PRIOR_ART_FOUND`**. What remains new (no prior statement found) is the use of the N3/M3
+  families to make the disjointness automatic at every length, and the all-length statement S11. S11 novelty stays
+  `NOVELTY_REQUIRES_EXPERT_REVIEW`. `paper/main.tex` (Remark 4.4, §10) credits Emanuel.
