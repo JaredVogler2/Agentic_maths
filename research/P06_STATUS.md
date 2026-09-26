@@ -2,7 +2,8 @@
 
 **Claimed by:** the session on branch `claude/optimistic-babbage-asvdof`, 2026-09-26 at about 01:35 UTC. The user
 asked for this session to work on P06 until it is solved or computationally out of reach.
-This session has finished P04 (`results/P04/REPORT.md`) and is wrapping up P02 (`research/P02_STATUS.md`).
+This session has finished P04 (`results/P04/REPORT.md`). Its P02 work was stopped at the user's request on
+2026-09-26 (`research/P02_STATUS.md`), and all resources went to P06.
 **Do not duplicate.** On 2026-09-26 no other branch touches P06. P03 is on `claude/practical-noether-655iz3` and P05
 on `claude/optimistic-euler-em45dv`.
 
@@ -58,7 +59,58 @@ No bijection candidate yet; nothing is claimed as novel or solved.
   * On (n,3) it is already injective and lands in the right set on 91.5 / 86.1 / 82.1 % of objects at n = 5 / 6 / 7.
   * It fails on only 4 of the 8 inversion patterns of the new diagonal. For k = 2, CB12's single repair rule fixes
     the one failing pattern.
-* **Running:**
-  * the foundation's reconcile stage, then the Bettinelli/BC reproductions, the features and the review;
-  * the adversarial check of the scouting results;
-  * synthesis round 1: R1 (a repair-rule search) and R2 (3-row tail-swap programs), with held-out falsification.
+* **Earlier plan (superseded):** the foundation's reconcile stage, the reproductions, features and review, and
+  synthesis round 1. See the 2026-09-26 12:30 UTC status below.
+
+## Status (2026-09-26, 12:30 UTC)
+No bijection candidate; nothing is claimed as novel or solved.
+
+**Synthesis round 1 (R1 done; R2 writing up).**
+* **R1** (`research/P06_SYNTH_R1.md`): repairing the Biane–Cheballah standard procedure on (n,3). The route is killed:
+  * CB12 is reproduced for k = 2 (n = 3..8, both checkers).
+  * The defect/hole sets have sizes 1, 33, 675, 13707, 297323 for n = 4..8 (`VERIFIED_FINITE_RESULT`).
+  * **U′-imbalance obstruction** (`VERIFIED_FINITE_RESULT`, n ≤ 7): every bijection Gog(n,3) → GOGAm(n,3) changes
+    the d = 0 diagonal of the standard procedure on at least 2, 59 and 1419 objects for n = 5, 6 and 7. This rules
+    out every repair family that keeps that diagonal standard, including the verbatim CB12 generalisation.
+  * The best partial map, NAT, is explicit and has an explicit inverse. It covers 99.48 / 98.66 / 97.62 % of objects
+    at n = 5 / 6 / 7. Kill criteria K1–K4 were reached, and there is no held-out candidate.
+* **R2** (3-row Bettinelli-type tail-swap programs in frame F1). About 1.05 × 10⁹ programs were tested, and none
+  passes n = 4. Bettinelli's map is re-verified in F1 for n ≤ 9. The note `research/P06_SYNTH_R2.md` is being
+  written. The round-1 falsifier then re-checks both.
+
+**Further restriction checks (2026-09-26, `VERIFIED_FINITE_RESULT`, one implementation).** No bijection is
+compatible with any of these "peeling" maps, because the fibre-size multisets differ for every n tested (k = 2, 3;
+n ≤ 7 or 8):
+* removing the last entry of every row in frame F1, i.e. Gog(n,k) → Gog(n−1,k) and Magog(n,k) → Magog(n−1,k);
+* removing the first F1 row: on Gog, drop column 1 and subtract 1, giving Gog(n−1,k−1); on Magog, drop row 1,
+  giving Magog(n−1,k−1).
+
+Together with the fibre obstruction (last row), this means that no recursive "peel one row or one column"
+construction exists.
+
+**Observation (frame F1).**
+* Krattenthaler's statistics read symmetrically in F1:
+  * Gog (s, t) = (maxima of the last row, ones of row 1);
+  * Magog (s′, t′) = (ones of the last row, maxima of row 1).
+* In the limit m → ∞ of Krattenthaler's bound s+m, both families become order polytopes of the same poset, the
+  shifted trapezoid.
+
+**Running.**
+* Foundation stage 3, relaunched after the usage limit: the Bettinelli and Biane–Cheballah reproductions
+  (both well advanced), the feature algebra, then review and plan.
+* Round 1: the R2 write-up, then the adversarial falsifier.
+* **Round 2** (`wf_b022fb0c-774`):
+  * **R8:** SAT/CP-SAT synthesis of finite-state column transducers in F1. It must first rediscover a k = 2
+    bijection (positive control) before its k = 3 and UNSAT results count.
+  * **R3:** the Tier-B target T2★, an (n,2) bijection preserving (s,t). That would prove the k = 2 case of MRR
+    Conjecture 7′, which is open as far as we found.
+  * An adversarial falsifier follows each.
+
+**Stopping rule (fixed in advance).** P06 will be declared computationally out of reach for this project, and the
+final report written, if both of these hold:
+* round 2 and at most one more round, seeded by the falsifiers' recommendations, produce no rule that survives the
+  held-out tests;
+* no new structural lead appears.
+
+In that case the report will collect every obstruction, partial map and negative search result, each with its
+label.
