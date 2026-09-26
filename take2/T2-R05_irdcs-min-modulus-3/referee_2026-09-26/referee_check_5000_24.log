@@ -1,0 +1,54 @@
+loaded 630 certificate files; HI=5000; ENUM_MAX=24
+lane identities checked: brute counts for q in {2,3}, n <= 1500; closed forms n <= 5000
+lane lemma (b) brute-checked on 34386 parameter tuples
+all 630 stored certificates checked in their family by 2 checkers: 0 bad
+(H) files: 351; missing: []
+(H) manifest sha256: f0768e6c739066810df7dfeeb2f1e5414a2fc51288d3840a66ba86ebccee6f8b
+family stats (count, min #classes, max #classes, [N3: #with modulus 2 | M3: #with modulus 3]): {'N3': [65, 12, 34, 1], 'M3': [242, 20, 58, 242], 'P': [315, 5, 133, 0], 'M4': [8, 8, 80, 0]}
+N3(a), 41 <= a <= 5000: 4960 covers, step-check failures 0; literal check on 1017; base files used [41, 42, 43]..81 (41 files, all in (H): True)
+M3(n), 109 <= n <= 5000: step-check failures 0; literal check on 1452; base files touched 259 (N3 41, M3 218); all in (H): True
+Main Theorem route 17 <= n <= 5000: failures 0; files touched 351; all in (H): True; (H) files NOT touched (0): []
+E(n), 217 <= n <= 5000: step failures 0; literal on 1344; files touched 259; all in (H) N3/M3: True
+E not constructible (either orientation, N3 set {34,36..39}u[41,oo), M3 set [98,107]u[109,oo)) for n in [17,5000]: n <= 194 and [216]
+E(n) for 195 <= n <= 215 using M3/98..107: failures 0
+S11: P files 17..217 with min modulus < 4: [20, 22, 37, 79, 98, 104, 133, 190] (8); with m1 >= 4: 193 of 201; cert_m4 lengths [20, 22, 37, 79, 98, 104, 133, 190]
+S11: P files 17..330 with min modulus < 4: 11 -> m1>=4 in 303 of 314; max stored P minimum modulus 60; P/n0216 minimum modulus 10
+S11: cert_m4 minimum moduli: {20: 4, 22: 5, 37: 7, 79: 10, 98: 4, 104: 13, 133: 15, 190: 28}
+S11 route 17 <= n <= 5000: failures 0; files used 459: N3 41, M3 218, P 192, cert_m4 8
+S11 hypothesis (H4) = 459 files; manifest sha256 (lines FAM/nNNNN.json:<sha256>, order N3 41..81, M3 109..326, direct 17..216): b714ca56249e5a09366edb92cfc5ebdd08528b5498a3c19665119ba1e1c596eb
+  spot M3(100000): 184 classes, OK
+  spot E(100000): 187 classes, OK
+  spot M3(100001): 184 classes, OK
+  spot E(100001): 187 classes, OK
+  spot M3(177147): 200 classes, OK
+  spot E(177147): 200 classes, OK
+  spot M3(118099): 197 classes, OK
+  spot E(118099): 202 classes, OK
+  spot M3(1000000): 255 classes, OK
+  spot E(1000000): 264 classes, OK
+exhaustive enumeration: n, #IRDCS, #(m1>=3), #(m1>=4), #(all even >=4)
+  n=1: 0, 0, 0, 0
+  n=2: 0, 0, 0, 0
+  n=3: 0, 0, 0, 0
+  n=4: 0, 0, 0, 0
+  n=5: 0, 0, 0, 0
+  n=6: 0, 0, 0, 0
+  n=7: 0, 0, 0, 0
+  n=8: 0, 0, 0, 0
+  n=9: 0, 0, 0, 0
+  n=10: 0, 0, 0, 0
+  n=11: 2, 2, 0, 0  covers: [((1, 6), (2, 9), (3, 3), (4, 4), (5, 5)), ((1, 9), (2, 5), (3, 3), (4, 4), (5, 6))]
+  n=12: 0, 0, 0, 0
+  n=13: 0, 0, 0, 0
+  n=14: 0, 0, 0, 0
+  n=15: 0, 0, 0, 0
+  n=16: 0, 0, 0, 0
+  n=17: 4, 4, 4, 0
+  n=18: 6, 6, 6, 0
+  n=19: 18, 18, 8, 0
+  n=20: 14, 14, 8, 0
+  n=21: 26, 24, 22, 0
+  n=22: 84, 80, 74, 0
+  n=23: 88, 86, 80, 0
+  n=24: 46, 46, 46, 0
+TOTAL FAILURES: 0

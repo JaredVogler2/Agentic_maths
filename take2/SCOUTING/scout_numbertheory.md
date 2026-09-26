@@ -189,3 +189,59 @@ means novelty is established (NOVELTY_REQUIRES_EXPERT_REVIEW applies to every ca
 - **Qualitative U(P).** MEDIUM-LOW. Good fit on "old range, exact, reproducible", but heavy exponential enumeration,
   no compact certificate for completeness, and low probability of a striking outcome.
 
+### Candidate NT-PPN-ZNAM — primary pseudoperfect numbers / Znám's problem beyond the 2000–2002 exhaustive range
+
+- **Exact statement.** A squarefree N = p_1···p_r is a *primary pseudoperfect number* (PPN) if 1/N + sum 1/p_i = 1
+  (equivalently p_i | N/p_i + 1 for all i together with the equality). Erdős Problem #313 asks whether there are
+  infinitely many. Butske–Jaje–Mayernik (2000) proved by computation that for each r <= 8 there is exactly one PPN K_r.
+  Znám's problem: k-tuples of integers > 1 with each n_i a proper divisor of (prod_{j != i} n_j) + 1; complete solution
+  counts are known only for k <= 8 (2, 5, 18, 96 for k = 5..8; OEIS A075441; Brenton–Vasiliu 2002).
+  Open finite targets after the May-2026 development below:
+  (a) Sondow–MacMillan Conjecture 1 (first clause): there is exactly one PPN with nine prime factors (finite:
+      Curtiss's bound gives K_9 < S_10, a 106-digit number);
+  (b) complete list of all PPNs below an explicit bound X (e.g. 10^30), which would also fix the order of OEIS A054377;
+  (c) a PPN with >= 11 prime factors, or a new "port-primitive" filling giving another 9- or 10-factor PPN;
+  (d) the number a(9) of solutions of Znám's problem with k = 9 ("a few solutions are known for k = 9 and k = 10").
+- **Source.** Erdős Problem #313, https://www.erdosproblems.com/313 (accessed 2026-09-26: status OPEN, "8 known
+  solutions", page not updated with the 2026 example). OEIS A054377 (PPNs) and A075441 (Znám counts), accessed
+  2026-09-26. J. Sondow, K. MacMillan, "Primary pseudoperfect numbers, arithmetic progressions, and the Erdős–Moser
+  equation", arXiv:1812.06566 (2018), https://arxiv.org/abs/1812.06566 (full text grepped: Conjecture 1, "Anyone thinking
+  of settling Conjecture 1 by computation should be aware that Curtiss's upper bound for a ninth PPN is K9 < S10, a
+  106-digit number."). Han Wang, "Port fillings for primary pseudoperfect numbers", arXiv:2605.21518 (18 May 2026),
+  https://arxiv.org/abs/2605.21518 (full text grepped). Wikipedia "Znám's problem" (accessed 2026-09-26).
+- **Source date.** 2000/2002 (exhaustive r <= 8, k <= 8); 2018 (conjectures); May 2026 (new examples).
+- **Area.** Egyptian fractions / elementary Diophantine equations.
+- **Last confirmed open-status date.** 2026-09-26 for (a)–(d). Method: 2 web searches, erdosproblems page, full-text grep
+  of Sondow–MacMillan and Wang. Important update found: Wang (2026) exhibits
+  N9 = 5998279018951962402 = 2·3·11·17·101·157·1979·10093·16879 and N10 = N9(N9+1), disproving the "no further PPNs
+  exist" clause of Sondow–MacMillan Conjecture 1 while leaving uniqueness of the 9-factor PPN open.
+  VERIFIED_FINITE_RESULT (this scout, 2026-09-26, exact rational arithmetic in Python/sympy, independent of the paper's
+  code): N9 is squarefree with the 9 listed prime factors, 1/N9 + sum 1/p = 1, N9 = 258 (mod 288), N9 + 1 is prime,
+  N10 = 35979351189199316534587473905773572006 satisfies the PPN equation with 10 prime factors, and N10 + 1 =
+  7·37·73·407221·4673051177115277785195810481 is composite (so the trivial inheritance step stops at 10 factors).
+  Note N9 < K_8 = 8490421583559688410706771261086: no exhaustive search of all PPNs below ~10^19 existed before 2026.
+- **Strongest known result.** Exactly one PPN for each r <= 8 (BJM 2000); at least one for r = 9 and r = 10 (Wang 2026);
+  Znám counts complete for k <= 8; Cao–Jing (1998): at least 39 Znám solutions for each k >= 12.
+- **Known computational range.** r <= 8 exhaustive (2000 hardware); Wang's appendix holds partial "next layer" search
+  data for one port (not read in detail).
+- **Relevant algorithms.** Depth-first prefix search on increasing primes with the residual-equation ("port")
+  bookkeeping; last two primes from a factorisation/discriminant condition (Wang's criterion; the classical
+  (c p - R)(c q - R) = R^2 + ... trick of Egyptian-fraction enumeration); ECM/SIQS (PARI/GP) for the factorisations;
+  Znám congruences q | R(B/q) + 1 as pruning.
+- **Likely certificate type.** Existence: the factorisation (verification is one exact rational identity). Completeness
+  below X or for fixed r: search-tree log with all factorisations recorded (re-checkable, but not compact).
+- **Estimated computational cost.** (b) with X ~ 10^25–10^30: plausibly CPU-days (dominated by factoring numbers of
+  about twice the size of the prefix products) — UNMEASURED. (a) complete r = 9 up to the 106-digit Curtiss bound:
+  requires factoring numbers far beyond feasible sizes in the worst branches — likely infeasible without new pruning.
+- **Estimated conceptual difficulty.** Low for (b)/(c) searches; high for a full proof of (a).
+- **Obvious attack vectors.** Re-implement BJM-style search for r = 9 restricted to prefixes whose final factorisations
+  stay below ~10^80; enumerate all PPNs below 10^25 (settles the ordering question cheaply); scan Wang-type ports for
+  further primitive fillings (possible r = 11 examples).
+- **Publication potential.** Moderate for a complete r = 9 classification (would settle half of a published
+  conjecture); low–moderate for bounded enumerations; an r >= 11 example would be a short note (Erdős #313 data point).
+- **Prior-art risk.** HIGH: Erdős-problem visibility (erdosproblems.com #313, heavily browsed by AI-assisted groups
+  in 2025–2026) and Wang's May-2026 paper, whose author is clearly continuing the computation (appendix on the next
+  layer). Check the erdosproblems forum thread for #313 and arXiv before starting.
+- **Qualitative U(P).** MEDIUM-LOW. Cheap exact certificates and a genuine recent opening, but the natural "one
+  certificate" target (a 9-factor PPN) has just been taken, and complete classification is probably infeasible.
+
