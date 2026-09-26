@@ -95,7 +95,7 @@ if __name__ == "__main__":
             print("    example DIV3:", json.dumps(h))
 
 
-def dfs_goal(K, qmax, B, goal="DIV4", nosingle=False):
+def dfs_goal(K, qmax, B, goal="DIV4", nosingle=False, bases=True):
     """Depth-first search with pruning for systems containing a goal family F_0 (DIV4: q_0 in {4, 8, ...};
     ODD: q_0 odd).  Families 1..K-1 are assigned one by one; the least fixed point over the assigned rules (unassigned
     families contribute nothing) is a LOWER bound for the final A's, so a conflict found there is final."""
@@ -119,7 +119,8 @@ def dfs_goal(K, qmax, B, goal="DIV4", nosingle=False):
         # which must exist whenever a family is used at small lengths.  Lifting by q maps (a, l) -> (q a, l).
         A = [set() for _ in range(K)]
         for i in range(k):
-            A[i].add((1, i))
+            if bases:
+                A[i].add((1, i))
             if q[i] <= B and single[i]:
                 A[i].add((q[i], -1))
         changed = True
@@ -159,12 +160,14 @@ def dfs_goal(K, qmax, B, goal="DIV4", nosingle=False):
 
 if __name__ == "__main__" and len(sys.argv) > 2 and sys.argv[2] == "dfs":
     Kmax = int(sys.argv[3])
-    ns = len(sys.argv) > 4 and sys.argv[4] == "nosingle"
+    ns = "nosingle" in sys.argv[4:]
+    nb = "nobase" in sys.argv[4:]
     for K in range(2, Kmax + 1):
         for goal in ("DIV4", "ODD"):
             t0 = __import__("time").time()
-            nodes, found = dfs_goal(K, K + 1 if not ns else K, B, goal, nosingle=ns)
+            nodes, found = dfs_goal(K, K + 1 if not ns else K, B, goal, nosingle=ns, bases=not nb)
             print(json.dumps({"K": K, "qmax": K + 1 if not ns else K, "B": B, "goal": goal, "nosingle_rules": ns,
+                              "base_symbols": not nb,
                               "dfs_nodes": nodes,
                               "conflict_free_systems_with_goal_family": len(found), "examples": found[:3],
                               "secs": round(__import__("time").time() - t0, 1)}), flush=True)

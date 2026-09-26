@@ -144,10 +144,10 @@ LNS walk from Emanuel's length-101 example (`certs/emanuel/n101_101.json`), 2026
 | 102 | 101 | core T=33, shift 0 | (5th try) | < 0.1 s | `certs/odd/n0102.json` |
 | 103 | 102 | core T=45, shift 0 | 1st try | < 0.1 s | `certs/odd/n0103.json` |
 | 104 | 103 | core T=45, shift 1 | 2nd try | < 0.1 s | `certs/odd/n0104.json` |
-| 105 | 104 | (walk 2) | | | `certs/odd/n0105.json` |
+| 105 | 103 | core T=19, shift 2 (walk 2, pool of sources) | 5 | 0.5 s | `certs/odd/n0105.json` |
 | 106 | 105 | core T=19, shift 0 | 9th try | 0.7 s total | `certs/odd/n0106.json` |
-All five pass `t2n01_check.py --family odd` and `verifiers/p05_verify.py --min-modulus 3` (exit 0) (re-run in §6.9).
-Minimum modulus 9 in all five; hefts 1.01834 (102), 1.01834 (103), 1.01808 (104), see certs (105), 1.00568 (106).
+All five pass `t2n01_check.py --family odd` and `verifiers/p05_verify.py --min-modulus 3` (exit 0) (all certificates re-run in §6.8).
+Minimum modulus 9 in all five; hefts 1.01834 (102), 1.01834 (103), 1.01808 (104), 1.01657 (105), 1.00568 (106).
 `t2n01_extend.py 6` on 102..106: no length beyond 106.
 
 Failures (all logged in the ledger): LNS 107..110 (walk: 118 tries / 191 s at 107; adaptive: ~26 s each at 107,
@@ -276,8 +276,58 @@ stated K. Results (2026-09-26):
 * single-class rules only, K <= 4 (all 50,625 systems for K = 4, bases ignored): conflict-free systems with a family
   whose admissible set is inside 3Z exist from K = 2 on (N3 + M3 = the T2-R05 system); **none with an all-odd family
   and none with a Div4 family**;
-* single-class rules and rules without single class, K <= 4 (factors <= 4), generic base symbols: **no conflict-free
+* single-class rules and rules without single class, K <= 4 (factors <= 4), generic base symbols
+  (`t2n01_systems.py 1000 dfs 4 nosingle`): **no conflict-free
   system with a Div4 family or an odd family** (6,580 and 30,885 DFS nodes);
-* single-class rules, K = 5 (factors <= 6), generic bases: see §7.5 (run in progress when this was written).
+* single-class rules, K = 5 (factors <= 6), bases ignored (`t2n01_systems.py 1000 dfs 5 nobase`, depth-first with exact
+  pruning): **no conflict-free system with a Div4 family (294,882 nodes, 17.5 s) or with an odd family (729,631
+  nodes, 44.6 s)**. Ignoring bases only removes conflicts, so this also holds with any base covers. (A rerun with
+  generic base symbols was stopped after ~260 s; it is not needed for the statement.)
+* caveat: one rule per family and a priori separation are part of the model; per-length disjointness checks and
+  non-lift constructions are outside it (as in Theorem A).
 So within these bounds, Div4-for-all-large-N cannot come from a closed lifting system; Lemma C shows what an external
 odd supply would give.
+
+### 6.7 E1: the modulus 3 cannot occur for lengths <= 112 (solver result)
+`t2n01_e1_sweep.py 3 83 130 5`: for every n and every residue r of the class (r, 3) (up to the reversal
+x -> n+1-x, which maps (r,3) to the class of n+1-r), the odd model with (r, 3) forced was given to cadical 1.7.3
+(--unsat, 5 s). **UNSAT for every residue at n = 83..112, 114, 117** (max 4.0 s per run, 96 runs, 176.6 s in total);
+UNKNOWN (5 s) for at least one residue at n = 113, 115, 116, 118..130; no SAT. Cross-check with a second solver
+(python-sat kissat 4.0.4, same CNF, 12 s limit) at n = 91, 95, 100, 103, 106, 107, 109, 110, 111, 112 (all residues up
+to reversal): UNSAT in every case (<= 3.6 s). Together with Emanuel's exhaustive result "no odd IRDCS of length < 83"
+(prior art, not re-verified here): **no odd IRDCS of length n <= 112 uses the modulus 3** -- label
+`EXPERIMENTAL_OBSERVATION` (two SAT solvers agree; no DRAT/LRAT proof archived; the encoding is the one that produced
+the verified certificates 102..106). This extends, for the modulus 3 only, Emanuel's exhaustive observation (min
+modulus 9 for n = 83..90) to n <= 112. Moduli 5 and 7: n = 100 with (1,5), (3,5), (1,7), (4,7) forced: UNKNOWN at
+10 s each -- open even at n = 100. E1 itself (moduli 3, 5, 7 for all lengths) stays OPEN.
+
+### 6.8 Verification of every certificate (2026-09-26, end of session 2)
+`t2n01_manifest.py` re-checks all 122 certificate files under `certs/` with `t2n01_check.check` (family odd or div:4
+by folder) and with `verifiers/p05_verify.py --min-modulus 3|4`; **122 accepted by both, 0 failures**; sha256 of every
+file in `MANIFEST.tsv`. A third inline check (coverage array, hits >= 2, distinct moduli, parity/divisibility,
+normalisation) on the 41 session-2 files (odd 102..106, div-4 files): all OK.
+
+### 6.9 CPU accounting, session 2
+Solver wall-clock seconds (single-threaded) from `cpu_budget_session2.txt`: ~1716 s (28.6 min), including ~340 s of
+pure-Python systems search; Python-side CNF building adds a few minutes. Stopped runs: the div-4 LNS walk below 313
+was killed by hand during n = 309 (its partial tries appear only in the CPU file, not in the ledger); the K = 5
+systems DFS with base symbols was killed after ~260 s (the K = 5 run without base symbols finished: §7.4).
+
+## 8. Status at the end of session 2 (2026-09-26)
+| item | status | label |
+|---|---|---|
+| E3: odd IRDCS of lengths 102, 103, 104, 105, 106 | certificates `certs/odd/`, 2 checkers | `VERIFIED_FINITE_RESULT`; `POTENTIALLY_NOVEL` (Emanuel 2012 knows 83..101 and says he does not know what happens beyond; nothing later found) |
+| E3: 107..200 | not found (LNS wall at 107; plain SAT fails at 6-10 s per try for 110..200) | open |
+| E3 strong form (all n >= N0) | Theorem A: impossible by type-separated single-class lane lifting | `PROOF_DRAFT` (Theorem A), problem open |
+| E1: modulus 3 at lengths <= 112 | impossible (2 solvers) | `EXPERIMENTAL_OBSERVATION` |
+| E1: moduli 5, 7; modulus 3 beyond 112 | open | -- |
+| E2 | literal reading already fails in Emanuel's own length-83 example; our length-103 cover has 47 at the centre | `EXPERIMENTAL_OBSERVATION` |
+| E4 | no odd cover with heft < 1 found (lowest known: 1.00568 at n = 106, ours) | open |
+| every modulus divisible by 4 | lengths 314..323 and 325..349 (35 lengths; 324 not found; 344 was known) | `VERIFIED_FINITE_RESULT`; `POTENTIALLY_NOVEL` except 344 (`PRIOR_ART_FOUND`, MathOverflow 2026-08-09) |
+| Div4 for all large N | Lemma C: follows from odd IRDCS for all large n + a finite base range; small closed systems cannot do it (§7.4) | `PROOF_DRAFT` (Lemma C); problem open |
+
+Next steps: (1) E3 beyond 106 needs either a much stronger search (portfolio with long runs, or a DLX/SAT hybrid that
+fills from the centre as Emanuel did) or a new construction; (2) certify E1-modulus-3 with DRAT proofs for n <= 112
+(small instances) and push the sweep further with longer limits; (3) Div4 at 324 and below 314 (LNS with longer
+limits, or a lane SAT seeded at 300-312 followed by window extension); (4) E4 at larger lengths once odd covers there
+exist; (5) expert review of Theorem A / Lemma C.
