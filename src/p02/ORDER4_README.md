@@ -82,8 +82,8 @@ explicit here. The shortcut is also correct: if C_T or D_T has rank 0, then X_T(
 practice**, for three reasons:
 * C_T and D_T always contain the rational point x = 0, the image of P = S (d(S)·d(S+2R) + 1 = 1);
 * D_T also contains x = A for every order-4 triple, because N(A) = (A−B)(A−C) and so BC·N(A) = (1+BC)² by (L1);
-* these points had infinite order on all 27 triples searched. The ellrank upper bounds were high: 2–6 for
-  C_T and 2–5 for D_T (§7). So rank J(X_T)(Q) ≥ 3 = g whenever rank E_T ≥ 1, and Chabauty–Coleman is not
+* these points had infinite order on all 38 triples searched. The ellrank upper bounds were high: 2–6 for
+  C_T and 1–5 for D_T (§7.3). So rank J(X_T)(Q) ≥ 3 = g whenever rank E_T ≥ 1, and Chabauty–Coleman is not
   available either. (For rank E_T = 0 the coset is finite and is searched completely.)
 
 A rigorous determination of the 4-cycle objects through a fixed T would need a different method, such as
@@ -203,8 +203,8 @@ the missing triples are appended. The state is saved after every p in `mubox_sta
   `coverage_radius` is `None` and the statement begins "NO COVERAGE CLAIM". A certified rank 0 means
   the finite coset was searched completely (radius ∞).
 * **Rigorous determination** at all heights would need rank C_T = 0 or rank D_T = 0 (L4). It never happened.
-* **Novelty** is only "not in `known.py` or the corpus". A web prior-art check is required before any
-  claim.
+* **Novelty** is only "not in `known.py` or the corpus". The web prior-art audit is summarised in §10, and no
+  novelty is claimed.
 
 ## 4. Verification
 
@@ -333,7 +333,7 @@ point (conductor 6.7·10¹⁹).
     `mubox_points` at its own (p, q) returns it.
   * It adds **9 triples** whose curves lie outside the m-box, with minimal m-heights 81–257. Two of them
     (p = 88 and p = 95) were already in THEORY's list; the other 7 are new to the repository.
-  * The m-box's last 2803 curves (m-height 50–80, about 26 CPU-minutes) gave 4 triples. The whole μ-box, in
+  * The m-box's last 2803 curves (m-height 50–80, about 27 CPU-minutes) gave 4 triples. The whole μ-box, in
     about the same CPU time, gave all 27 plus 9.
 * **Imports** from `results/P02/order4_theory/triples_certs.jsonl` (`import --kind theory`): C8 n = 4
   (m = 161/200), C8 n = 5 (m = 529/17220) and the third Γ-member (m = 1687/780), whose curves lie far outside
@@ -425,8 +425,8 @@ hashes of all code files.
   at ellrank effort 1 they were found on only part of the positive-rank curves (§7). Completeness holds
   only for the curves marked `triples_complete` (rank E_n = 0 or rank E″_n = 0). The μ-box is a plain height
   search on the (L6) sextic: complete for n-height ≤ 2·10⁵ on each of its 25637 curves, nothing beyond.
-* **Ranks.** They rest on PARI's ellrank upper bounds (2-descent). Saturation is proved at primes < 1000
-  only, and no index bound is computed. Heights are PARI floats (256 bits). These are the assumptions
+* **Ranks.** They rest on PARI's ellrank upper bounds: the 2-Selmer rank minus the rank of Sha[2]/2Sha[4]
+  detected by the Cassels pairing. Saturation is proved at primes < 1000 only, and no index bound is computed. Heights are PARI floats (256 bits). These are the assumptions
   (A1)–(A3) of `mw.py`.
 * **The (L4) shortcut never applied**, since C_T and D_T have positive rank: the image of S has
   infinite order on both. Nothing is proved about the 4-cycles above the recorded radii. X_T has genus 3, so each triple has only finitely many diagonal

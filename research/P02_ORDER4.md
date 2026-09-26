@@ -10,11 +10,13 @@ curve E_T, S, R). **Notation warning for the literature:** Dujella's papers writ
 so Dujella's S is our R and Dujella's P is our S.
 Labels: `PROOF_DRAFT` (derivation plus a symbolic or exact computer check, not refereed), `VERIFIED_FINITE_RESULT`
 (an exact finite computation), `EXPERIMENTAL_SIGNAL` (heuristic or incomplete search), `CONJECTURE`. Nothing here is
-`SOLVED`. Rank statements use PARI 2.15.4 `ellrank` upper bounds (2-descent), trusted as in `src/p02/mw.py` (A1).
+`SOLVED`. Rank statements use PARI 2.15.4 `ellrank` upper bounds (2-descent, plus the Cassels pairing where it helps;
+§9.3), trusted as in `src/p02/mw.py` (A1).
 
 **No septuple and no almost-septuple was found. Nothing was saved under `results/P02/candidates/`.** All 25
 order-4 triples below are accepted by both verifiers (`--size 3 --strict`), and 20 sample 4-cycle 7-sets are
-rejected by both with exactly the two diagonal pairs failing (§1.7).
+rejected by both with exactly the two diagonal pairs failing (§1.7). The final state of 2026-09-26 (§9): 39
+order-4 triples, all accepted by both verifiers, and 13522 diagonals tested exactly, none a square.
 
 ## 0. Summary
 
@@ -23,7 +25,8 @@ rejected by both with exactly the two diagonal pairs failing (§1.7).
    Two corrections:
    * the criterion has a symmetric form: R has order 4 with 2R = T_A iff **1/(1+AB) + 1/(1+AC) = 1/(1+BC)**,
      i.e. iff √(1+AB), √(1+AC), √(1+BC) are proportional to 1/X₂, 1/X₁, 1/H for a Pythagorean triple
-     X₁² + X₂² = H² (this form was not in the prior-art input);
+     X₁² + X₂² = H². This is an algebraic reformulation of the Dujella–Mikić factor, and the exact form was not
+     seen in print (audit §3.4);
    * item (3) mislabels the almost-septuple: Q = T ∪ {d₁, d₃} with x = d₀, y = d₂ needs **d₁d₃ + 1** = □ (Q must be a
      quintuple); with d₀d₂ + 1 = □ the almost-septuple is T ∪ {d₀, d₂} + [d₁, d₃]. The 7-set is 20/21 iff exactly one
      diagonal is a square and 21/21 iff both are.
@@ -59,16 +62,25 @@ rejected by both with exactly the two diagonal pairs failing (§1.7).
    **G_T : Z² = (w² − u_R)(u_R w² − u_R² + k)**. G_T always has 8 rational points (above the fixed points of ρ, coming
    from the order-8 torsion of E_T). **Theorem** (`PROOF_DRAFT`): if rank Jac(G_T)(Q) = 0 and #Jac(G_T)(Q)_tors = 8,
    there is no septuple T ∪ {4-cycle}. It applies (certified rank 0) to **11 of the 24 triples** of §4.1 and to 2 of the 7
-   further triples found by the BUILD agent (13 of 31 in all), among them the regular
+   further triples found by the BUILD agent (13 of 31 in all; **19 of 39** in the final count of §9.3), among them the regular
    C8 members n = 2 (rank 0) and n = 4 (rank 1, no generator known) and the probe triples {−1189/280, −567/290, −3200/1827}
    and {−12800/38181, −979/3120, 16731/7120}. G_T degenerates to genus 0 exactly on the Γ-family. The septuple curve
    W_T = X_T ×_{E_T} τ_R*X_T has genus 9 (genus 5 on the Γ-family).
 8. **Literature** (§10, superseding §6). The criterion, the torsion, the half of R, "regular ⟺ R = ±2S", the regular
-   order-4 family C8 and the Γ curves are in Dujella's papers. The prior-art input found nothing on the rest: the
-   19/21 R-orbit sets, the harmonic/Pythagorean form, the order-4 triples on the Γ curves and the sporadic ones,
-   X_T, G_T, Theorem 5.3, and the diagonal search. That search is being verified separately.
-9. **Final results** (§9): 33 order-4 triples searched, 0 square diagonals, no almost-septuple or septuple, and
-   Theorem 5.3 exclusions for the triples listed there.
+   order-4 family C8 and the Γ curves are in Dujella's papers. The harmonic form is an algebraic reformulation of
+   Dujella–Mikić's criterion. The prior-art input found nothing on the rest: the 19/21 R-orbit sets, the
+   Pythagorean parametrisation, the order-4 triples on the Γ curves and the sporadic ones, X_T, G_T, Theorem 5.3,
+   and the diagonal search. The web audit `research/P02_ORDER4_PRIOR_ART_2026-09-25.md`
+   agrees: `PRIOR_ART_FOUND` for the first group, and `NO_PRIOR_STATEMENT_FOUND_2026-09-25` for the 19/21 statement
+   (whose ingredients are published), the order-4 triples on the Γ curves, and the diagonal searches. That label is
+   not a novelty claim.
+9. **Final results** (§9, 2026-09-26).
+   * **Triples:** 39 order-4 triples, 38 of them searched. This counts 12 added by a cheap Pythagorean μ-box
+     search and by imports; 7 of the 12 are new to the repository.
+   * **Diagonals:** 13522 tested exactly, **0 squares**, so there is no almost-septuple and no septuple.
+   * **Septuples:** Theorem 5.3 excludes them at every height for **19 of the 39** triples. Two of these come
+     from isogeny-class descents, and 9 of the rank-0 bounds need the Cassels pairing.
+   * **Recommendation:** stop scaling; keep the cheap parts.
 
 ## 1. The mechanism: proofs of items (1)–(4)
 
@@ -116,7 +128,8 @@ factor. All four halves of ±R are rational [B4].
 
 *Prior art (§10).* The first form of the criterion and the torsion statement are Lemma 1(iii) and §3 of
 Dujella–Mikić (2020). They write "(ab+1)² = ab(c−a)(c−b)" for 2S′ = C′, where their S′ = (1, rst) is our R on the
-monic model. The harmonic form and the Pythagorean parametrisation of §2.1 were not in the prior-art input.
+monic model. The audit (§10) labels the harmonic form `PRIOR_ART_FOUND` in substance, as an algebraic reformulation
+of that factor. The Pythagorean parametrisation of §2.1 was not found in the sources it read.
 
 ### 1.5 The 4-cycle lemma with all degeneracies (`PROOF_DRAFT`)
 
@@ -409,8 +422,10 @@ ellrank (effort 1, seeded) lower and upper bounds. Jac(G_T) is the septuple curv
 | 24 | p=95 | sporadic | {−1021633/978120, −7177599/6871160, 10974400/11635767} | (9009, 760, 9041), 1099 | [2,2]† | [3,3]† | [4,4] | [1,1] |
 
 \* no generator found (STRUCTURE §6.3). † one point fewer than the lower bound was found. "excluded" = no 4-cycle septuple
-through T (Theorem 5.3). An upper bound 0 is a 2-Selmer bound (unconditional, modulo PARI); a lower bound exceeding the
-number of points found relies on PARI's parity deduction. For F_Y and F_Z the bound rank ≥ 1 is witnessed by the natural
+through T (Theorem 5.3). An upper bound 0 is PARI's C − T − s = 0, unconditional modulo PARI. Here C is the 2-Selmer
+rank, T the 2-torsion rank, and s the rank of Sha[2]/2Sha[4] from the Cassels pairing. *Correction (2026-09-26, §9.3):* this is a
+pure 2-Selmer bound (C = T) for #2, #3, #4, #8, #17, #18, #19, but #7, #13, #21 and #23 need s = 2, i.e. the Cassels
+pairing. A lower bound exceeding the number of points found relies on PARI's parity deduction. For F_Y and F_Z the bound rank ≥ 1 is witnessed by the natural
 points of §4.2 in every row.
 
 ### 4.2 Why F_Y, F_Z never have rank 0 here: natural points (`PROOF_DRAFT` + `VERIFIED_FINITE_RESULT`)
@@ -485,6 +500,9 @@ about E_T: it holds for C8 n = 4 although no generator of its E_T (rank 1) is kn
 #2 (C8 n=2), #3 (= T2), #4 (= T4), #7, #8, #13, #17, #18, #19, #21 (C8 n=4), #23. In every case the images of the torsion points of the
 Weierstrass model add no point to the 8 known ones (`torsion_images` = 8).
 
+*Final count (2026-09-26, §9.3):* with the 12 triples added on 2026-09-26 and the isogeny-class bounds of
+`gt_isogeny.py`, the hypotheses hold for **19 of the 39** triples.
+
 **BUILD triples** (`screen_build.py`, reading `results/P02/order4/triples.jsonl` at about 18:05 UTC: 27 distinct triples,
 20 of them in §4.1). The 7 others (all accepted by both verifiers, `triples_certs_build.jsonl`) were screened the same way
 (`xt_ranks_build.jsonl`): Jac(G_T) has certified rank 0 and torsion Z/2×Z/4 for 2 of them, which are therefore excluded:
@@ -528,7 +546,7 @@ induced by Diophantine triples" (RACSAM, 2019?). **UNKNOWN**: whether the criter
 the 4-cycle 19/21 sets, the curves X_T and G_T, or Theorem 5.3 appear in the literature. A web prior-art check is
 required before any novelty claim.
 
-## 7. Open items and recommendation
+## 7. Open items and recommendation (2026-09-25; superseded by §9.5 and §9.6)
 
 * Almost-septuples: X_T is genus 3 with rank J ≥ 3, so only searches are available (§4.3, and the BUILD agent's coset
   enumeration). A complete determination per T needs elliptic Chabauty or a Mordell–Weil sieve (§4.4).
@@ -556,6 +574,10 @@ python3 results/P02/order4_theory/coset_curves.py 8    # section 4.2 -> coset_cu
 python3 results/P02/order4_theory/xt_search.py 50000   # section 4.3 -> xt_search.jsonl (~4 min)
 python3 results/P02/order4_theory/cycle_check.py 2     # section 1.7 -> cycle_check.json (~1 min)
 python3 results/P02/order4_theory/screen_build.py      # section 5.3, BUILD triples -> xt_ranks_build.jsonl (~15 s)
+python3 results/P02/order4_theory/gt_isogeny.py        # section 9.3: isogeny-class bounds for unsettled Jac(G_T) -> gt_isogeny.jsonl (~2 min)
+python3 results/P02/order4_theory/gt_isogeny.py --selmer-settled   # (C, T, s) of every rank-0 Jac(G_T) -> gt_selmer_rank0.jsonl
+python3 results/P02/order4_theory/gt_isogeny.py --analytic         # analytic-rank cross-check (conductor <= 1e13) -> gt_analytic.jsonl
+python3 results/P02/order4_theory/prior_art_dp_check.py            # section 10: Dujella-Peral w-family vs Gamma -> prior_art_dp_check.json
 python3 verifiers/p02_verify.py --stream --size 3 --strict results/P02/order4_theory/triples_certs.jsonl
 python3 verifiers/p02_verify.py --stream --size 7 --strict results/P02/order4_theory/cycles_certs.jsonl   # REJECT expected
 ```
@@ -564,34 +586,299 @@ python3 verifiers/p02_verify.py --stream --size 7 --strict results/P02/order4_th
 models of E_T, F_Y, F_Z, E′, F1, F2, G_T, and Connell's quartic-to-Weierstrass map). The verifier outputs are in
 `triples_verify_{py,c}.out`, `triples_build_verify_{py,c}.out` and `cycles_verify_{py,c}.out`.
 
+`screen_build.py` now reads every triple of `results/P02/order4/triples.jsonl`, including the stage-1b ones of
+§9. It labels a triple as Γ-family when u_R² = k ([H2]); before 2026-09-26 it used the heuristic "E2_torsion
+among the sources". The search side (the m-box, μ-box, imports and stage 2) is `src/p02/order4.py`; §9.7 has its
+commands.
+
+## 9. Final results of the order-4 workflow (2026-09-26)
+
+**Headline.** 39 order-4 triples were found, and 38 of them were searched. That gave 6761 nondegenerate 4-cycles
+and 13522 diagonals, all tested exactly. **No diagonal is a square, so there is no almost-septuple and no
+septuple.** Nothing was written to the corpus or to `results/P02/candidates/`. For 19 of the 39 triples,
+Theorem 5.3 excludes 4-cycle septuples at every height, whatever the rank of E_T.
+
+Sources:
+* `src/p02/order4.py` (`src/p02/ORDER4_README.md` §7), and `results/P02/order4/{triples.jsonl, search/,
+  summary.json, triples_verification.json}`;
+* the screening files `results/P02/order4_theory/{xt_ranks.jsonl, xt_ranks_build.jsonl, gt_isogeny.jsonl,
+  gt_selmer_rank0.jsonl, gt_analytic.jsonl}`.
+
+### 9.1 The order-4 triples (`VERIFIED_FINITE_RESULT` for the boxes)
+
+* **m-box** (Kubert parameter; stage 1 of 2026-09-25): all 7735 m of height ≤ 79 plus 111 of height 80, giving
+  4566 curves and **27 triples** on 26 curves.
+* **μ-box** (§2.1 parametrisation, `order4.py mubox`): every coprime 1 ≤ q < p ≤ 290, with n of height
+  ≤ 2·10⁵. That is 25637 curves in 1719 CPU-seconds.
+  * It re-finds all 27 m-box triples: every one lies in the box and is returned at its own (p, q).
+  * It adds **9**: the THEORY triples p = 88 and p = 95 of §4.1, and **7 not in any earlier list**.
+  * By the smallest p of the triple: 24 of the 36 triples in the box have p ≤ 100, 8 have 101 ≤ p ≤ 200, and 4
+    have 201 ≤ p ≤ 290.
+  * The largest n-height found is 192520, close to the bound, so a larger bound may find more.
+* **Imported** from THEORY's list (`order4.py import`): C8 n = 4, C8 n = 5 and the third Γ-member. Their minimal
+  m-heights are 200, 17220 and 1687.
+* **Kinds:** 4 regular (C8 n = 2..5), 3 Γ-members, and 32 sporadic.
+* **Verification:** all 39 are accepted by both verifiers as 3-element certificates (`--strict` for A).
+* **Known objects:** none of the 62772 Diophantine sub-triples of the 6604 known and corpus objects has R of
+  order 4.
+
+The 12 triples added on 2026-09-26 (labelled as in `triples.jsonl`; "pt" means the number of known generators
+when the rank of E_T is not certified):
+
+* `27195725082b67de` (THEORY §4.1 #24) μ-box (p, q, n) = (95, 4, 1099), m = 91/2: {-7177599/6871160, -1021633/978120, 10974400/11635767}; E_T [2,2], 1 pt; Jac(G_T) rank 1
+* `8b5fb81b054b82cb` μ-box (p, q, n) = (114, 29, 14893), m = -85/57: {-576989063/160737720, -1920672325/1692569514, -23485824/168188735}; E_T 2; Jac(G_T) rank 0; **excluded (Theorem 5.3)**
+* `0fe4a2131e426dd7` (THEORY §4.1 #23) μ-box (p, q, n) = (88, 7, 29843), m = -81/44: {-2050938361/83598480, -2855037375/119575792, -583440256/1019441295}; E_T 2; Jac(G_T) rank 0 (s=2); **excluded (Theorem 5.3)**
+* `624f10c0fcc4829b` μ-box (p, q, n) = (104, 11, 2753), m = -93/52: {-11606676224/8304956265, 604914533/905395920, 13064530725/19493583824}; E_T [2,2], 1 pt; Jac(G_T) rank 0; **excluded (Theorem 5.3)**
+* `373e4f72be618506` μ-box (p, q, n) = (221, 8, 8345), m = 213/4: {-18262840455/8542647152, -141795157/66336720, 23616519680/52002574233}; E_T [1,3], 1 pt; Jac(G_T) upper 1, 0 pt
+* `7225c898a75fe90f` μ-box (p, q, n) = (259, 152, 91073), m = 107/76: {-285427859275/38088303792, -104083952896/237170731551, -46429553313/1029616893200}; E_T 1; Jac(G_T) rank 0 (s=2); **excluded (Theorem 5.3)**
+* `b8a0c69d316f4978` μ-box (p, q, n) = (272, 15, 57889), m = -257/136: {-1086390926593/153202996320, -4186797571/601873440, 67384627200/1220608703713}; E_T [3,3], 2 pt; Jac(G_T) rank 2 (isogeny)
+* `abfb7113fe433c5e` μ-box (p, q, n) = (124, 15, 192520/9), m = -109/62: {-1804905587660/300003572259, -7168544140/1344977811, -2341640831/14182245060}; E_T [1,3], 1 pt; Jac(G_T) upper 2, 0 pt
+* `43c6b1db78ef3753` μ-box (p, q, n) = (204, 155, 145609), m = -49/102: {-311168600501/36154782300, -169725029760000/21635442100447, -5120898419/10246220688}; E_T [2,2], 1 pt; Jac(G_T) rank 0 (s=4); **excluded (Theorem 5.3)**
+* `9eff079891766698` THEORY list, m = 161/200: {-12588840/3438799, -202620431/111998040, 803551/15461160}; E_T [1,1], 0 pt; Jac(G_T) rank 0 (s=2); **excluded (Theorem 5.3)**
+* `6918f5ffbc664b15` THEORY list, m = 529/17220: {-443606486400/78353251967, -116417548327079/20562616147920, 110805013463/632190765360}; E_T no MW (mw_timeout); Jac(G_T) rank 0 (isogeny); **excluded (Theorem 5.3)**
+* `68c4eb5c0508fd44` THEORY list, m = 1687/780: {-102629866809600/105232629814081, -26228724385679/82153503191760, 65762514329281/131461354199760}; E_T 1; Jac(G_T) genus 0 (Γ)
+
+### 9.2 Cycles tested and diagonal hits (`VERIFIED_FINITE_RESULT`)
+
+| rank of E_T (TripleMW) | triples | cycles | nondegenerate | diagonals | coverage radius (ĥ) | square diagonals |
+|---|---|---|---|---|---|---|
+| 0 (certified) | 1 | 1 | 0 | 0 | ∞ (the whole coset) | 0 |
+| 1 (certified) | 14 | 186 | 172 | 344 | 5000 | 0 |
+| 2 (certified) | 12 | 6388 | 6376 | 12752 | 12000 | 0 |
+| uncertified | 11 | 224 | 213 | 426 | none | 0 |
+| no MW data (C8 n = 5: TripleMW exceeded 300 s) | 1 | 0 | 0 | 0 | none | 0 |
+| **all** | **39** | **6799** | **6761** | **13522** | | **0** |
+
+**Diagonal hits: none.** There is therefore no hit to list with verifier verdicts: `hits.jsonl` was never
+created, and no corpus record or candidate file exists. In the whole workflow, the only 7-set certificates given
+to the verifiers were these:
+* THEORY's 20 sample 4-cycle 7-sets (§1.7, `cycles_certs.jsonl`). Both verifiers REJECT all 20, with non-square
+  pairs exactly [[4,6],[5,7]] (the two diagonals); the review re-ran this.
+* The unit tests' fake hits, which both verifiers reject and which are not stored.
+
+Other facts:
+* **Degenerate cycles.** The 38 degenerate cycles are the cycles of S, which contain 0; none gives a sextuple.
+* **Zero squares.** No cycle has a zero square.
+* **Near miss.** One non-square diagonal is an l-adic square at the first 30 odd primes. As a diagnostic only.
+* **Review's larger run.** The 2026-09-25 review's independent 4× radius run on the 27 m-box triples added 47742
+  diagonals, none a square. It is not in the repository.
+
+### 9.3 Complete determinations (theorems, with their assumptions)
+
+**Theorem 9.1** (`VERIFIED_FINITE_RESULT`). **No 4-cycle 7-set through C8 n = 2.** For T = {−36/35, 49/60, −85/84},
+E_T(Q) = Z/2×Z/8 (conductor 110670; ellrank upper bound 0 by 2-descent; PARI's analytic rank is 0, with
+L(E_T,1) ≈ 6.85). So S + 2E_T(Q) = S + ⟨R⟩ is a single degenerate cycle, and no 19/21 set, almost-septuple or septuple of the form T ∪ {4-cycle} exists.
+
+**Theorem 9.2** (`PROOF_DRAFT` for Theorem 5.3; its hypotheses are `VERIFIED_FINITE_RESULT` per triple).
+**Septuple exclusion for 19 triples.** For each triple marked **yes** in the T5.3 column of §9.4, no point P of
+S + 2E_T(Q), at any height, makes T ∪ {x(P), x(P+R), x(P+2R), x(P+3R)} a rational Diophantine septuple. The
+triples are:
+* the 13 of §5.3;
+* 624f10c0, 8b5fb81b, 43c6b1db and 7225c898 (settled at effort 1);
+* 4095df6a (p = 40, sporadic) and C8 n = 5 (settled through the isogeny class, `gt_isogeny.py`).
+
+Assumptions:
+1. **rank Jac(G_T)(Q) = 0.** This is PARI 2.15.4's ellrank upper bound C − T − s = 0, where C is the 2-Selmer
+   rank, T the 2-torsion rank, and s the rank of Sha[2]/2Sha[4] from the Cassels pairing (as PARI documents
+   it). The bound is taken on Jac(G_T) itself for 17 triples, and on a curve isogenous to it for the other 2.
+   C was also read off `ell2cover` and agrees in every case.
+   * In the next two items, "#" is the numbering of §4.1.
+   * It is a pure 2-Selmer bound (C − T = 0) for 10 triples: C8 n = 2, #3, #4, #8, #17, #18, #19,
+     6ee02563, 624f10c0 and 8b5fb81b.
+   * It uses the Cassels pairing for 9: s = 2 for #7, #13, #21 (C8 n = 4), #23, 08439ef7, 7225c898 and both
+     isogeny cases; s = 4 for 43c6b1db.
+   * This corrects the footnote of §4.1, which called every upper bound 0 a 2-Selmer bound.
+2. **Torsion.** #Jac(G_T)(Q)_tors = 8 (elltors), and its 8 points map to the 8 natural points of G_T (§5.2).
+   This was checked for every record.
+3. **Model.** Connell's map from G_T to its Weierstrass model is correct (symbolic check [Q1]); the rebuilt
+   Jacobian's conductor equals the recorded one.
+
+The theorem assumes nothing about E_T: C8 n = 4 has no known generator, and C8 n = 5 has no Mordell–Weil data at
+all.
+
+Independent cross-checks:
+* The review recomputed Jac(G_T) from the quartic invariants I, J and got the same first 13 exclusions.
+* PARI's `ellanalyticrank` gives analytic rank 0 for the 5 exclusions with conductor ≤ 10¹³: C8 n = 2, #3, #4,
+  #7 (a Cassels-pairing case) and 4095df6a (an isogeny case), with L(J,1) = 6.02, 13.97, 0.35, 6.50 and 4.15. By
+  Gross–Zagier–Kolyvagin, L(J,1) ≠ 0 implies rank 0, but these values are floating-point, not certified.
+
+**Theorem 9.3** (`VERIFIED_FINITE_RESULT`, conditional on ellrank's upper bounds). **Complete triple lists.**
+On each of the 2472 m-box curves with rank E_n = 0 or rank E″_n = 0, the recorded triples are all the order-4
+triples of that curve; the review re-derived all 2472 flags. Only two of these curves carry a triple:
+* m = −1/2 carries exactly one, C8 n = 2;
+* m = −3/2 (t = −5/7) carries exactly one, the probe triple {−64/255, 119/120, 225/136} (§2.4).
+
+None of the 12 curves imported by stage 1b has a complete list.
+
+**Finite-height coverage** (conditional on (A1)–(A3) of `src/p02/mw.py`, saturation at primes < 1000). For
+each of the 27 triples with certified rank, every 4-cycle of coset points with canonical height ≤ the radius
+of §9.2 has been tested on both diagonals.
+
+**What is not determined.** No rank-0 argument decides almost-septuples through any of these triples. On all
+38 searched triples the natural points of C_T and D_T (images of S, and x = A) have infinite order, so
+rank J(X_T) ≥ 3 = g(X_T) whenever rank E_T ≥ 1 (§4.2, §4.4). Septuples are open for 20 triples:
+* the 3 Γ-members, where G_T has genus 0;
+* 10 triples where Jac(G_T) has positive rank. For each, a search of small multiples of a generator, over all
+  torsion translates, gives rational x only at the 8 torsion points;
+* 7 triples where the rank is undetermined: upper bound 1 or 2 on every curve of the isogeny class, and no point
+  found.
+
+### 9.4 Per-triple table
+
+Column guide:
+* **found by:** m-box, μ-box (with its p), or the THEORY list.
+* **rank E_T:** the TripleMW rank; "[r,R], k pt" means uncertified, with k known generators.
+* **cycles tested:** the nondegenerate cycles.
+* **radius:** the certified ĥ-radius ("—" means no coverage claim).
+* **Jac(G_T):** the rank of Jac(G_T). "(s=k)" marks a bound that needs the Cassels pairing, "isogeny" a result
+  from the isogeny class, and "upper k, 0 pt" an undetermined rank.
+* **T5.3:** excluded by Theorem 9.2.
+
+The "#" of §4.1–§5.3 is a different numbering.
+
+| # | id | found by | m (height) | kind | log₁₀ ht | ĥ(S) | rank E_T | cycles tested | radius | Jac(G_T) | T5.3 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `7692f461` | m-box | -1/2 (2) | regular | 1.9 | 0.0 | 0 | 0 | ∞ | rank 0 | **yes** |
+| 2 | `7346367b` | m-box | -3/2 (3) | gamma | 2.4 | 2.0 | 1 | 24 | 5000 | genus 0 (Γ) | no |
+| 3 | `3ebc714d` | m-box | 3 (3) | sporadic | 3.5 | 4.7 | 1 | 15 | 5000 | rank 0 | **yes** |
+| 4 | `d3c458fb` | m-box | 1/4 (4) | sporadic | 3.8 | 3.6 | 2 | 860 | 12000 | rank 1 | no |
+| 5 | `3383f8a8` | m-box | -3/4 (4) | sporadic | 4.0 | 4.1 | 2 | 1171 | 12000 | rank 1 | no |
+| 6 | `2ff684c0` | m-box | -3/4 (4) | sporadic | 4.6 | 5.0 | 2 | 1172 | 12000 | rank 0 | **yes** |
+| 7 | `2944a3ae` | m-box | -31/20 (31) | regular | 4.7 | 0.0 | [0,2], 0 pt | 0 | — | upper 1, 0 pt | no |
+| 8 | `8d9dbe53` | m-box | 11/2 (11) | sporadic | 5.5 | 5.8 | 2 | 741 | 12000 | rank 0 (s=2) | **yes** |
+| 9 | `527814c3` | m-box | 15/2 (15) | sporadic | 6.3 | 7.4 | 1 | 12 | 5000 | rank 0 | **yes** |
+| 10 | `a4af1d62` | m-box | -21/13 (21) | sporadic | 6.3 | 7.7 | 1 | 12 | 5000 | rank 1 | no |
+| 11 | `3c4904fd` | m-box | -7/12 (12) | sporadic | 6.6 | 7.6 | 2 | 273 | 12000 | rank 1 | no |
+| 12 | `6766af3a` | m-box | 25/8 (25) | sporadic | 6.9 | 6.5 | 2 | 312 | 12000 | rank 0 | **yes** |
+| 13 | `2b6ab5df` | m-box | 1/11 (11) | sporadic | 6.9 | 7.8 | 1 | 12 | 5000 | rank 1 | no |
+| 14 | `602cc17b` | m-box | -35/26 (35) | gamma | 7.1 | 6.2 | 1 | 13 | 5000 | genus 0 (Γ) | no |
+| 15 | `6ee02563` | m-box | -37/23 (37) | sporadic | 7.3 | 6.1 | 2 | 369 | 12000 | rank 0 | **yes** |
+| 16 | `46418fad` | m-box | 19/12 (19) | sporadic | 7.4 | 7.2 | 1 | 12 | 5000 | rank 0 | **yes** |
+| 17 | `9119f51b` | m-box | 3/8 (8) | sporadic | 7.4 | 8.9 | 1 | 11 | 5000 | rank 1 | no |
+| 18 | `3438893f` | m-box | 23/5 (23) | sporadic | 7.6 | 6.6 | 1 | 13 | 5000 | rank 0 (s=2) | **yes** |
+| 19 | `c30288f0` | m-box | 13/11 (13) | sporadic | 7.9 | 9.1 | 1 | 11 | 5000 | rank 1 | no |
+| 20 | `4095df6a` | m-box | -39/20 (39) | sporadic | 8.0 | 9.4 | 2 | 203 | 12000 | rank 0 (isogeny) | **yes** |
+| 21 | `d648e6a3` | m-box | -19/24 (24) | sporadic | 8.2 | 8.0 | 2 | 596 | 12000 | rank 0 | **yes** |
+| 22 | `e6576e7e` | m-box | 43/38 (43) | sporadic | 9.8 | 11.2 | 1 | 10 | 5000 | rank 2 | no |
+| 23 | `8ba15fd7` | m-box | 29/44 (44) | sporadic | 10.6 | 9.6 | 1 | 10 | 5000 | upper 2, 0 pt | no |
+| 24 | `08439ef7` | m-box | 73/36 (73) | sporadic | 11.2 | 11.7 | [2,4], 1 pt | 9 | — | rank 0 (s=2) | **yes** |
+| 25 | `258b8184` | m-box | -65/42 (65) | sporadic | 11.3 | 16.4 | 2 | 170 | 12000 | upper 2, 0 pt | no |
+| 26 | `23eacaa6` | m-box | 23/78 (78) | sporadic | 11.6 | 15.1 | [1,3], 1 pt | 8 | — | upper 1, 0 pt | no |
+| 27 | `c207e4f4` | m-box | -27/68 (68) | sporadic | 11.7 | 15.0 | [1,3], 1 pt | 8 | — | upper 1, 0 pt | no |
+| 28 | `27195725` | μ-box p=95 | 91/2 (91) | sporadic | 7.1 | 8.0 | [2,2], 1 pt | 11 | — | rank 1 | no |
+| 29 | `8b5fb81b` | μ-box p=114 | -85/57 (85) | sporadic | 9.3 | 10.5 | 2 | 305 | 12000 | rank 0 | **yes** |
+| 30 | `0fe4a213` | μ-box p=88 | -81/44 (81) | sporadic | 9.5 | 13.5 | 2 | 204 | 12000 | rank 0 (s=2) | **yes** |
+| 31 | `624f10c0` | μ-box p=104 | -93/52 (93) | sporadic | 10.3 | 13.4 | [2,2], 1 pt | 9 | — | rank 0 | **yes** |
+| 32 | `373e4f72` | μ-box p=221 | 213/4 (213) | sporadic | 10.7 | 12.9 | [1,3], 1 pt | 9 | — | upper 1, 0 pt | no |
+| 33 | `7225c898` | μ-box p=259 | 107/76 (107) | sporadic | 12.0 | 14.8 | 1 | 8 | 5000 | rank 0 (s=2) | **yes** |
+| 34 | `b8a0c69d` | μ-box p=272 | -257/136 (257) | sporadic | 12.1 | 15.5 | [3,3], 2 pt | 144 | — | rank 2 (isogeny) | no |
+| 35 | `abfb7113` | μ-box p=124 | -109/62 (109) | sporadic | 12.3 | 15.7 | [1,3], 1 pt | 8 | — | upper 2, 0 pt | no |
+| 36 | `43c6b1db` | μ-box p=204 | -49/102 (102) | sporadic | 14.2 | 19.2 | [2,2], 1 pt | 7 | — | rank 0 (s=4) | **yes** |
+| 37 | `9eff0798` | theory | 161/200 (200) | regular | 8.3 | 0.0 | [1,1], 0 pt | 0 | — | rank 0 (s=2) | **yes** |
+| 38 | `6918f5ff` | theory | 529/17220 (17220) | regular | 14.1 | 0.0 | no MW (mw_timeout) | 0 | — | rank 0 (isogeny) | **yes** |
+| 39 | `68c4eb5c` | theory | 1687/780 (1687) | gamma | 14.1 | 12.1 | 1 | 9 | 5000 | genus 0 (Γ) | no |
+
+### 9.5 Open items
+
+1. **Almost-septuples.** A per-triple determination needs elliptic Chabauty on a cover of X_T, or a Mordell–Weil
+   sieve combining E_T, F_Y and F_Z (§4.4). Neither was attempted, and neither is available in PARI.
+2. **The 7 undetermined Jac(G_T).** A 4-descent, or 2-power isogeny descents beyond PARI's Cassels-pairing bound
+   (e.g. Magma), could settle them. Each one proved to have rank 0 adds an exclusion.
+3. **12 triples with an uncertified rank of E_T** (including C8 n = 3, 4, 5) carry no coverage claim.
+4. **More triples.** The μ-box is a height box, and its yield falls with p: 24, 8 and 4 triples in the three
+   p-ranges above. It gave 7 new triples at p = 104–272. One triple has n-height 192520, so the n-bound
+   (2·10⁵) and not only p limits the box.
+5. **The surface 𝒟.** The general-type sketch (§2.7) and the question of more genus ≤ 1 curves (39 triples:
+   C8, Γ, and 32 sporadic) are open.
+6. **Prior art.** The audit could not read Dujella's 2024 book or Mikić's 2014 thesis, and either may contain an
+   order-4 remark (§10).
+
+### 9.6 Recommendation: **stop scaling; keep the cheap parts**
+
+* **Evidence.**
+  * 13522 diagonals in production and 47742 more in the review's 4× run: 0 squares.
+  * Each triple has finitely many 4-cycle almost-septuples (genus 3) and septuples (genus 9, or 5 on Γ).
+  * Septuples are excluded at every height for 19 of the 39 triples.
+  * None of the 34 public 20/21 sets contains an order-4 triple (audit).
+* **Where hits could still come from.** Only new triples bring new low-height cycles. A new triple costs about
+  3–4 CPU-minutes in the μ-box at p ≈ 200–290, and the cost grows with p.
+* **Do not scale up** the diagonal search. Nothing computed here points to a square diagonal.
+* **Continue only as a low-priority background task**, when CPU is idle: extend the μ-box (larger p and n-bound),
+  import, run stage 2, then screen with G_T (Theorem 5.3) and `gt_isogeny.py`. Each new triple costs minutes and
+  either gets a Theorem 5.3 exclusion or a few hundred low-height diagonals.
+* **Keep** `hubs_order4k.jsonl` (12 certified rank-2 hubs, plus 1 uncertified) as input for other hub-based
+  searches.
+* **Drop** the rank-0 C_T/D_T/F_Y/F_Z route (§4.2) and deeper coset radii on existing triples; the review's 4×
+  radius run found nothing.
+
+### 9.7 Commands to resume (repository root; every step is resumable and idempotent)
+
+```
+nice -n 5 python3 -m src.p02.order4 mubox --pmin 2 --pmax 320 --hbound 200000 --budget-seconds 1800  # continues after p = 290
+nice -n 5 python3 -m src.p02.order4 mubox --pmin 2 --pmax 150 --hbound 1000000 --budget-seconds 1800 # a new box: larger n-bound
+nice -n 5 python3 -m src.p02.order4 search --height 5000 --points 10000 --height-cap 12000 --budget-seconds 1800
+nice -n 5 python3 results/P02/order4_theory/screen_build.py                  # G_T screening of new triples
+nice -n 5 python3 results/P02/order4_theory/gt_isogeny.py                    # isogeny-class bounds where unsettled
+nice -n 5 python3 results/P02/order4_theory/gt_isogeny.py --selmer-settled   # (C, T, s) of the rank-0 cases
+nice -n 5 python3 results/P02/order4_theory/gt_isogeny.py --analytic         # analytic-rank cross-check
+python3 -m src.p02.order4 verify && python3 -m src.p02.order4 summary && python3 -m src.p02.order4 hubs
+nice -n 5 python3 -m src.p02.order4 curves --hmax 100 --budget-seconds 2100 --max-effort 1        # m-box: resumes at m-height 80
+python3 tests/p02/test_order4.py                                             # 23 tests, about 4 s
+```
+
+State files:
+* `results/P02/order4/mubox_state.json`: box `200000:2` has p_done = 290. A different (hbound, pmin) starts a new
+  box.
+* `results/P02/order4/state.json`: stage 1 of the m-box, not finished at hmax 100; the next index is 7846.
+* `search/<id>.json`: one per triple. C8 n = 5's file records `mw_timeout`. To retry it, delete the file and rerun
+  with a larger `mw_timeout`, which needs a code parameter. There is little point, since it has no generator.
+
 ## 10. Prior art
 
-*Input:* a web search on 2026-09-25, being verified separately in `research/P02_ORDER4_PRIOR_ART_2026-09-25.md`.
-The statements marked "checked in the text" were read in the arXiv versions downloaded for that search. Nothing
-here claims novelty. "Not found" means only that the input did not contain the statement.
+**Source:** the web prior-art audit `research/P02_ORDER4_PRIOR_ART_2026-09-25.md`. Its searches ran on 2026-09-25/26,
+and a skeptical verifier re-read the primary sources on 2026-09-26. Its labels are quoted below; "VF" means the
+verifier fetched and read the primary source. The "checked here" items were verified by this workflow (in the
+arXiv texts, or by `prior_art_dp_check.py`). **No novelty is claimed.** `NO_PRIOR_STATEMENT_FOUND_2026-09-25` is a
+statement about the sources the audit read. It could not read Dujella's 2024 book or Mikić's 2014 thesis, and
+either may contain an order-4 remark.
 
 **Notation.** Dujella's papers write E: y² = (ax+1)(bx+1)(cx+1), **P = (0, 1)** and **S = (1/abc, rst/abc)**. On the
 monic model E′: y² = (x+ab)(x+ac)(x+bc) they write P′ = (0, abc) and S′ = (1, rst). So **Dujella's S is our R**,
 **Dujella's P is our S**, and Dujella–Mikić's R with 2R = S is our R′ of §1.2.
 
-| statement here | prior art | status |
+| statement here | prior art | audit label / our check |
 |---|---|---|
-| order-4 criterion (1+BC)² = BC(A−B)(A−C) (§1.4) | A. Dujella, M. Mikić, *Rank zero elliptic curves induced by rational Diophantine triples*, Rad HAZU (2020), arXiv:2005.11666, **Lemma 1(iii)** | known (checked in the text) |
-| R of order 4 ⟹ E_T(Q)_tors = Z/2×Z/8, R = 2R′ with R′ of order 8 (§1.4) | Dujella–Mikić §3 ("the point R, such that 2R = S, is of order 8 and therefore the torsion group of E is Z/2Z×Z/8Z") | known (checked in the text) |
-| the explicit half R′ = ((1+rs+rt+st)/abc, (r+s)(r+t)(s+t)/abc) (§1.2) | Dujella–Mikić §2 | known (checked in the text) |
-| T regular ⟺ R = ±2S (§2.3) | recalled in Dujella–Mikić §2 ("regular iff S = ∓2P", citing earlier work) | known |
-| every Z/2×Z/8 curve is induced by a triple | A. Dujella, *On Mordell–Weil groups of elliptic curves induced by Diophantine triples*, Glas. Mat. 42 (2007), arXiv:0705.1875, §6: triples {2T/(T²−1), (1−T²)/(2T), (6T²−T⁴−1)/(2T(T²−1))}, with ab = −1 | known; §2.1 answers a finer question (order-4 triples without zero squares on a given curve) |
-| the regular order-4 family C8 (§2.3; STRUCTURE §6.3) | A. Dujella, J. C. Peral, *Elliptic curves induced by Diophantine triples*, RACSAM 113 (2019), arXiv:1712.02082, **§5**: "we force the point with the first coordinate 1/abc to be of order 4. The condition becomes −4r⁴+4r²+1 = square", i.e. Y² = X³+X²+X+1, rank 1 | known (checked in the text) |
-| the Γ **curves** (§2.6) | Dujella–Peral §5, first family (2w⁴+4w³+2w²+1 = □, "equivalent to the family C13 of Lecacheux"), induced by **regular** triples with R of infinite order | the curves of the first two Γ-members are curves of this family (checked, `prior_art_dp_check.py`); very probably the same family |
-| the order-3 analogue for septuples | A. Dujella, M. Kazalicki, M. Mikić, M. Szikszai, *There are infinitely many rational Diophantine sextuples*, IMRN (2017), **Remark 5**: with S′ = [1, rst] of order 3, "the natural choice for extending the set, the number x(T + 2S′), is already in the set" | known (checked in the text); the order-4 orbit is the next case |
-| harmonic form 1/(1+AB) + 1/(1+AC) = 1/(1+BC), Pythagorean parametrisation, D_μ, E″_μ (§2.1, §2.4) | — | not found |
-| non-regular triples with R of order 4: the Γ triples T(X₁, X₂) and the sporadic triples (§2.6, §2.7, §9) | — | not found |
-| the 19/21 consequence of an order-4 R-orbit (§1.5), the diagonal curves X_T, F_Y, F_Z, G_T, Theorem 5.3, the diagonal search (§3–§5, §9) | — | not found |
+| order-4 criterion (1+BC)² = BC(A−B)(A−C) (§1.4) | A. Dujella, M. Mikić, *Rank zero elliptic curves induced by rational Diophantine triples*, Rad HAZU (2020), arXiv:2005.11666, **Lemma 1(iii)** | `PRIOR_ART_FOUND` (VF); checked here in the text |
+| R of order 4 ⟹ E_T(Q)_tors = Z/2×Z/8, R = 2R′ with R′ of order 8 (§1.4) | Dujella–Mikić 2020 §3 ("the point R, such that 2R = S, is of order 8 and therefore the torsion group of E is Z/2Z×Z/8Z") | `PRIOR_ART_FOUND`; checked here |
+| the harmonic form 1/(1+AB) + 1/(1+AC) = 1/(1+BC) (§1.4) | an algebraic reformulation of the Dujella–Mikić factor: numerator = (1+BC)² − BC(A−B)(A−C) | `PRIOR_ART_FOUND` in substance; this exact form was not seen in print |
+| the explicit half R′ = ((1+rs+rt+st)/abc, (r+s)(r+t)(s+t)/abc) (§1.2) | Dujella–Mikić 2020 §2 | checked here in the text |
+| the R-translation facts (R-edges: x(P ± R) = d∓ and x(P)x(P ± R) + 1 = □; §1.3) | A. Dujella, Acta Arith. 81 (1997), Thm 1 (algebraic form); A. Dujella, JTNB 13 (2001), Prop. 1 and Thm 1 (elliptic-curve form); DKMS 2017 §2, Prop. 1 | `PRIOR_ART_FOUND` (cite both 1997 and 2001) |
+| T regular ⟺ R = ±2S (§2.3) | recalled in Dujella–Mikić 2020 §2 ("regular iff S = ∓2P") | known |
+| every Z/2×Z/8 curve is induced by a triple | A. Dujella, *On Mordell–Weil groups of elliptic curves induced by Diophantine triples*, Glas. Mat. 42 (2007), arXiv:0705.1875, §6, and Campbell–Goins: triples {2T/(T²−1), (1−T²)/(2T), (6T²−T⁴−1)/(2T(T²−1))} with ab = −1 (R is then 2-torsion) | `PRIOR_ART_FOUND`; §2.1 answers a finer question (the order-4 triples without zero squares on a given curve) |
+| the regular order-4 family C8 (§2.3; STRUCTURE §6.3) | A. Dujella, J. C. Peral, *Elliptic curves induced by Diophantine triples*, RACSAM 113 (2019), arXiv:1712.02082, **§5**: "we force the point with the first coordinate 1/abc to be of order 4. The condition becomes −4r⁴+4r²+1 = square", i.e. Y² = X³+X²+X+1, rank 1; Dujella–Mikić 2014, Remark 4, prints the "6P" member | `PRIOR_ART_FOUND` (VF). C8 n = 2 = {−36/35, 49/60, −85/84} is the point r = −2/5 (audit) |
+| the Γ **curves** (§2.6) | Dujella–Peral §5, first family (2w⁴+4w³+2w²+1 = □, "equivalent to the family C13 of Lecacheux"), induced there by **regular** triples with R of infinite order | curve of the first Γ-member (T₀ = the probe triple): `PRIOR_ART_FOUND` (Q-isomorphic to the w = 3 curve, audit). Checked here: the second Γ-member's curve is Dujella–Peral's own example curve (w = 26/89); the w-box gives exactly these two curves |
+| the order-3 analogue for septuples | A. Dujella, M. Kazalicki, M. Mikić, M. Szikszai, *There are infinitely many rational Diophantine sextuples*, IMRN (2017), **Remark 5**: with S′ = [1, rst] of order 3, "the natural choice for extending the set, the number x(T + 2S′), is already in the set" | `PRIOR_ART_FOUND` (VF); checked here |
+| the 19/21 consequence of an order-4 R-orbit (§1.5) | ingredients: DKMS §2, Prop. 1, Remark 5; the Dujella–Mikić criterion; Dujella 1997/2001 | statement `NO_PRIOR_STATEMENT_FOUND_2026-09-25`; ingredients `PARTIAL_PRIOR_ART`. It is a short corollary, which experts may regard as implicit in DKMS Remark 5 |
+| the order-4 triples on the Γ curves, and the sporadic order-4 triples (§2.6, §2.7, §9) | — | `NO_PRIOR_STATEMENT_FOUND_2026-09-25` |
+| explicit searches of the diagonal conditions (§4.3, §9) | — | `NO_PRIOR_STATEMENT_FOUND_2026-09-25` |
+| the Pythagorean parametrisation, D_μ, E″_μ, X_T, F_Y, F_Z, G_T, Theorem 5.3 (§2–§5) | — | not audited separately; nothing found in the sources read |
+
+**Caveat from the audit (§2.2 there): 19/21 is cheap by itself.** Take any sextuple and add the regular fifth
+element of one of its sub-quadruples (Dujella 1997, Thm 1). This generically gives a 7-set with exactly 19/21,
+whose two missing pairs share a vertex. The order-4 sets differ in these ways:
+* the two missing pairs are **disjoint**;
+* the 7-set contains **no sextuple**;
+* it is a triple plus a circular Diophantine 4-tuple, each of whose members extends T;
+* each diagonal alone is a one-condition route to a 20/21 set.
+
+The audit also found **34 publicly known 20/21 sets** (Dujella's `ratio.html` and Rathbun's table). None contains an
+order-4 triple, and `known.py` holds 5 of them. The septuple question is `OPEN_CONFIRMED_AS_OF_2026-09-25`
+(Dujella's problem list of 2026-09-18).
 
 ## 11. Review findings (adversarial review of 2026-09-25) and their disposition
 
-* **F1 (statistics in the BUILD report and the README): FIXED.** The corrected values are in §9.1 and in
-  `src/p02/ORDER4_README.md` §7: 9.2% (6 of 65 curves) for m-height < 10, 0.14% for 50–80, histogram 7:7 and
+* **F1 (statistics in the BUILD report and the README): FIXED.** The corrected values are in
+  `src/p02/ORDER4_README.md` §7.1 (§9.1 here states the m-box range): 9.2% (6 of 65 curves) for m-height < 10, 0.14% for 50–80, histogram 7:7 and
   8:1, and an m-box of 7735 m of height ≤ 79 plus 111 of height 80.
 * **F2 (`rigorous_from_quotients` omitted x = −1/B on D_T): FIXED.** `order4.quotient_torsion_x` lists every
   finite x of D_T(Q)_tors, including −1/B (the image of O). The regression test is
