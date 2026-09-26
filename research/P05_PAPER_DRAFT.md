@@ -192,7 +192,11 @@ text of [Ema12]), `research/P05_PRIOR_ART_WEBSEARCH_2026-09-24.md` [PA2] (search
 of audit A4, §8 of `research/P05_M3_THEOREM.md` [A4] (18 queries, snippets only). The audit
 `research/PRIOR_ART_AUDIT_2026-09-25.md` [PA3] read the primary sources on 2026-09-25: [MPS09] (the authors' preprint)
 and [MPS07] in full, the relevant chapters of [Ema11], and the current [MO] page. It also queried citation indexes.
-Where the earlier audits relied on snippets, this section follows [PA3].
+Where the earlier audits relied on snippets, this section follows [PA3]. A fresh search on 2026-09-26 [PA4]
+(`research/P05_PRIOR_ART_SEARCH_2026-09-26.md`) searched by mathematical substance, including the equivalent
+formulation "partition of [1, n] into maximal arithmetic progressions with distinct common differences", re-read
+[MPS09] (accepted manuscript), [MPS07], [Ema11] and [Ema12], added the Western Number Theory problem [WCNT06], and
+re-read the MathOverflow revision history.
 
 ### 3.1 Myerson, Poon and Simpson (2007, 2009)
 
@@ -203,7 +207,8 @@ algorithms and repeats the open problems. According to [PA3], the two papers con
   2n + 1 ([MPS09] §2). With the complete lists for lengths up to 32, this gives IRDCS of every length ≥ 17 ([MPS09]
   Theorem 2.1). Doubling uses the modulus 2, so it does not help with Q2.
 * **Least modulus.** Their best example has length 47 and least modulus 10. They ask whether the least modulus can be
-  arbitrarily large. They also ask whether an IRDCS can avoid even moduli, or moduli divisible by any of the first k
+  arbitrarily large (also asked as [WCNT06] problem 006:13(iii), whose part (ii), "Is there an IRDCS for [1, n] for all
+  n ≥ 17?", is the existence question answered by doubling). They also ask whether an IRDCS can avoid even moduli, or moduli divisible by any of the first k
   primes.
 * **Good IRDCS** ([MPS09] §3). A construction with lanes mod 3 takes a "good" IRDCS on [1, n] to one on [1, 3n]:
   * S(3, 0) on one lane;
@@ -290,9 +295,17 @@ the Main Theorem (`NO_PRIOR_STATEMENT_FOUND_2026-09-25`), so the novelty label i
 The evidence is negative evidence:
 * [PA3] found no statement of the Main Theorem, of an all-n divisible-by-3 statement or of a characterisation in
   [MPS07], [MPS09] or [Ema11]. [PA1] found none in [Ema12];
-* [MO] still lists Q2 as open (last edited 2026-08-17);
-* Semantic Scholar lists [Ema12] as the only citation of [MPS09], and OpenCitations and OpenAlex list none. Such
-  indexes miss theses and proceedings, which is why [PA3] read those directly.
+* [MO] still lists Q2 as open: answer 499017 was posted on 2025-08-11, its Q2 text is unchanged in all four
+  revisions (the last on 2026-08-17), and no comment or other answer addresses it (re-read 2026-09-26 [PA4]);
+* [PA4] found no statement of the Main Theorem, and no partition result for [1, n] into maximal APs with distinct
+  differences ≥ 3, in [MPS07], [MPS09], [WCNT06], [Ema11], [Ema12], OEIS, arXiv, zbMATH or Semantic Scholar;
+* Semantic Scholar and zbMATH list [Ema12] as the only citation of [MPS09]. OpenAlex reports two citing works, one of
+  which could not be identified [PA4]. Such indexes miss theses and proceedings, which is why [PA3] read those
+  directly.
+
+**Recommended wording.** To our knowledge the Main Theorem answers affirmatively the second question in Myerson's
+MathOverflow answer 499017 (posted 2025-08-11; unresolved as of 2026-09-26). It is apparently new; specialist
+bibliographic confirmation is required, and no priority is claimed.
 
 **The secondhand caveat of the earlier draft is resolved.** The note of [Q3] said that [MPS09] "records the cases
 k = 2 and k = 3" of the divisibility question. That is accurate (§3.1). [PA1] had read an accessible copy of [MPS09]
@@ -1152,16 +1165,19 @@ The three [Q3] files were fetched from `raw.githubusercontent.com` on 2026-09-25
 1. **No external expert review.** The argument has been read only by AI agents (five audits, a red-team, an
    independent reconstruction and this draft), all of them instances of the same LLM family. A human referee should
    read §4–§8. They are short and elementary.
-2. **Bibliographic search (completed 2026-09-25, [PA3]).** [PA3] read:
+2. **Bibliographic search ([PA3] 2026-09-25; [PA4] 2026-09-26).** [PA3] read:
    * [MPS09] (authors' preprint) and [MPS07] in full;
    * the relevant chapters of [Ema11];
    * the current [MO] page.
 
-   It also ran citation searches (Semantic Scholar, OpenCitations, OpenAlex) and an arXiv search. It found no
-   statement of the Main Theorem, and it confirmed the partial prior art for Theorem C (§3.5). Two gaps remain, and
-   neither is expected to change the result:
-   * MathSciNet, zbMATH and Google Scholar were not queried;
-   * the journal version of [MPS09] was not read. The preprint, [MPS07] and [Ema11] agree on the relevant content.
+   It also ran citation searches (Semantic Scholar, OpenCitations, OpenAlex) and an arXiv search. [PA4] repeated the
+   search by substance, added [WCNT06], zbMATH Open and the equivalent AP-partition formulation, and re-read the
+   MathOverflow revision history. Neither found a statement of the Main Theorem; [PA3] confirmed the partial prior art
+   for Theorem C (§3.5). Gaps that remain (a human gate):
+   * MathSciNet and Google Scholar were not accessible;
+   * the published journal version of [MPS09] was not read (only the accepted manuscript, the preprint and [MPS07]);
+     it evidently differs slightly from the manuscript, but its co-author posed Q2 as open in 2025;
+   * OpenAlex lists two citing works of [MPS09], one of which could not be identified.
 3. **Non-existence results are not certified, and not needed.** (F) and (F_N) rest on solvers and enumerations, with no
    reviewed proof certificate in the repository. They are not used by the Main Theorem or by Theorems A–C. They matter
    only for the characterisation (Corollary 9.4) and for the remarks on why the base ranges start where they do.
@@ -1190,7 +1206,13 @@ cited.
   11 pp.): https://core.ac.uk/download/195642612.pdf. *Access:*
   * read by [PA1] on 2026-09-23;
   * the preprint was read in full by [PA3] on 2026-09-25 (SHA-256 `d79a8c02…aee8d7`);
-  * the journal version was not read. [Ema11] cites it for the same Open Problem (3).
+  * the journal version was not read. [Ema11] cites it for the same Open Problem (3);
+  * the accepted manuscript in Curtin's repository
+    (https://curate.curtin.edu.au/articles/Incongruent_restricted_disjoint_covering_systems/31494919) was read in full
+    by [PA4] on 2026-09-26. MR2519179, Zbl 1209.11032.
+* **[WCNT06]** G. Myerson, J. Simpson, problem 006:13, Western Number Theory Problems, December 2006,
+  https://westcoastnumbertheory.org/wp-content/uploads/2017/09/wcnt-problems-2006.pdf. *Access:* read by [PA4] on
+  2026-09-26.
 * **[MPS07]** G. Myerson, J. Poon, J. Simpson, *Computing incongruent restricted disjoint covering systems*,
   Proceedings of the International Workshop on Combinatorial Algorithms (IWOCA 2007), pp. 137–142. Proceedings PDF:
   https://www.mimuw.edu.pl/~rytter/MYPAPERS/IWOCA2007.pdf. *Access:* read in full by [PA3] on 2026-09-25.
@@ -1210,7 +1232,9 @@ cited.
   *Access:*
   * observed on 2026-09-23 (answer edited 2026-08-17), according to `research/P04_SOURCE_DOSSIER.md`;
   * re-read by [PA3] on 2026-09-25. The answer (id 499017) was still last edited 2026-08-17, and Q1 and Q2 had no
-    answer.
+    answer;
+  * revision history read by [PA4] on 2026-09-26 (https://mathoverflow.net/posts/499017/revisions): posted 2025-08-11
+    (community wiki), revisions of 2026-08-09, 2026-08-16 and 2026-08-17; the Q2 text is unchanged throughout.
 * **[Q3]** GitHub repository `Aperturesurvivor/irdcs-divisible-by-4`, *An IRDCS whose moduli are all divisible by 4*,
   https://github.com/Aperturesurvivor/irdcs-divisible-by-4. Its README says the construction was generated with OpenAI
   Codex. *Access:* README, `PROVENANCE.md` and `build_note.py` read on 2026-09-24 and again on 2026-09-25 (hashes in
@@ -1221,6 +1245,8 @@ Repository documents:
 * [PA1] `research/P05_WEB_PRIOR_ART_AUDIT_2026-09-23.md`;
 * [PA2] `research/P05_PRIOR_ART_WEBSEARCH_2026-09-24.md`;
 * [PA3] `research/PRIOR_ART_AUDIT_2026-09-25.md` (primary sources read in full, 2026-09-25);
+* [PA4] `research/P05_PRIOR_ART_SEARCH_2026-09-26.md` (fresh search by substance, 2026-09-26) and the claim-by-claim
+  matrix `research/P05_NOVELTY_MATRIX_EXPERT_2026-09-26.md`;
 * the dossier, `research/P04_SOURCE_DOSSIER.md`;
 * the audits: [A1] `research/P05_AUDIT_LEMMAS.md`, [A2] `research/P05_AUDIT_THRESHOLDS.md`,
   [A3] `results/P05/reproduction/README.md`, [A4] `research/P05_M3_THEOREM.md`,

@@ -67,7 +67,10 @@ fixes; see `research/P05_PROOF.md` §13.
    * The Main Theorem appears in none of them, and Q2 is still open on MathOverflow.
    * The divisible-by-3 statement is `PARTIAL_PRIOR_ART`.
 
-   Remaining: optionally query MathSciNet and zbMATH, and contact a subject expert before any priority claim.
+   Fresh search 2026-09-26 (`research/P05_PRIOR_ART_SEARCH_2026-09-26.md`): no collision; Q2 still unanswered
+   (MathOverflow answer 499017, posted 2025-08-11, last revised 2026-08-17). Remaining human gate: MathSciNet, the
+   published MPS text, one unidentified OpenAlex citing work of MPS, and contact with a subject expert before any
+   priority claim.
 2. **Human expert review** of `research/P05_PROOF.md` (short, elementary) and of the 351-certificate hypothesis.
 3. **Non-existence side.** Review and archive the DRAT proofs (checked by drat-trim) that an unmerged re-run of audit A4
    reports for M3(n) = ∅ at n = 3..97 and n = 108 (scratch `a4/run3/`); until then the label stays

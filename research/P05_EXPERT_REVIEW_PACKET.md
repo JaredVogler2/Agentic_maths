@@ -27,21 +27,31 @@ certificates.
 
 ## 2. Why it appears new
 
-* Myerson–Poon–Simpson (Discrete Math. 309 (2009) 4428–4434; IWOCA 2007) define IRDCS and prove existence for n = 11
-  and every n ≥ 17. Their propagation is the doubling {x ≡ 1 (mod 2)} ∪ 2·C, which uses modulus 2, so it does not
-  address Q2. Their "good IRDCS" construction gives minimum modulus 3 only at lengths 27·3^k, and their Open
-  Problem (3) gives one IRDCS of length 129 with every modulus divisible by 3 (a one-step three-lane construction).
-* Emanuel (PhD thesis, Macquarie 2011; odd-IRDCS paper 2012) studies large least modulus at particular lengths, odd
-  IRDCS (shortest length 83), and reports an all-divisible-by-3 IRDCS of length 99. None of these is an all-n statement
-  about minimum modulus ≥ 3.
-* MathOverflow Q2 was still listed without an answer when last checked (see
-  `research/P05_NOVELTY_MATRIX_EXPERT_2026-09-26.md` for the dated checks and for the fresh search of 2026-09-26).
-* **Claimed delta:** two auxiliary families N3 (no modulus divisible by 3; modulus 2 allowed) and M3 (every modulus
-  divisible by 3) that are closed under a doubling step and a three-lane mod-3 step, with 3-adic valuation keeping the
-  lifted moduli apart, plus finite bases — turning the known one-step construction into an induction over every length.
-* **Wording we use:** *apparently new; specialist bibliographic confirmation required.* We could not query MathSciNet;
-  "we did not find it" is not a novelty proof. The construction is elementary enough that an expert may know it as
-  folklore — please tell us if so.
+* **The question is open.** Q2 is in G. Myerson's MathOverflow answer 499017 (posted 2025-08-11, community wiki). Its
+  Q2 text is unchanged in all four revisions (last 2026-08-17), and no comment or answer addresses it (revision
+  history re-read 2026-09-26).
+* **Myerson–Poon–Simpson** (Discrete Math. 309 (2009) 4428–4434; IWOCA 2007; Western Number Theory problem 006:13,
+  2006) define IRDCS and prove existence for n = 11 and every n ≥ 17. Their propagation is the doubling
+  {x ≡ 1 (mod 2)} ∪ 2·C, which uses modulus 2, so it does not address Q2. Their "good IRDCS" tripling gives least
+  modulus 3 only at lengths 27·3^k, and their Open Problem (3) gives one IRDCS of length 129 with every modulus
+  divisible by 3, via a one-step three-lane construction.
+* **Emanuel** (PhD thesis, Macquarie 2011; Integers 2012) studies large least modulus and odd IRDCS at particular
+  lengths, and reports an all-divisible-by-3 IRDCS of length 99. His §2.4.0.2 asks whether all large n admit the
+  consecutive moduli 9, 6, 3; our construction answers this with N ≤ 327 (paper Remark 9.7). Nothing there is an
+  all-n statement about minimum modulus ≥ 3.
+* **Claimed delta.** Two auxiliary families, N3 (no modulus divisible by 3; modulus 2 allowed) and M3 (every modulus
+  divisible by 3). They are closed under the known doubling step and the known three-lane mod-3 step, because 3-adic
+  valuation makes the lifted modulus sets disjoint at every step. Together with finite bases, this turns the one-step
+  construction into an induction over every length. The doubling, lane lifting and the three-lane step are prior art
+  and are credited as such.
+* **Wording we use:** *to our knowledge this answers Q2 affirmatively; apparently new; specialist bibliographic
+  confirmation required.*
+  * **Known gaps.** We could not read MathSciNet or the published journal version of MPS; we read the accepted
+    manuscript, the preprint and IWOCA. OpenAlex lists one citing work of MPS that we could not identify. "We did not
+    find it" is not a novelty proof.
+  * The construction is elementary, so an expert may know it as folklore; please tell us if so.
+* Full record: `research/P05_NOVELTY_MATRIX_EXPERT_2026-09-26.md` (claim by claim),
+  `research/P05_PRIOR_ART_SEARCH_2026-09-26.md` and `research/PRIOR_ART_AUDIT_2026-09-25.md`.
 
 ## 3. Proof skeleton (complete; only step 1 uses a computer)
 
@@ -131,8 +141,8 @@ To be recorded after the final gate run (theorem-artifact commit SHA, GitHub Act
 * **The verifiers are AI-generated.** Python, C and Rust checkers use different code and algorithms, but this is an
   implementation/algorithmic cross-check, not independent human verification. A human-written checker or a hand spot
   check of some certificates is still missing.
-* **Bibliography.** MathSciNet was not accessible; zbMATH/Google Scholar coverage was limited (§2). Priority is not
-  claimed.
+* **Bibliography.** MathSciNet, Google Scholar and the published MPS text were not accessible, and one OpenAlex-listed
+  citing work of MPS is unidentified (§2). Priority is not claimed.
 * **No proof-assistant formalisation.**
 * **Certificates are not canonical** (the search found them; a clean regeneration found different but equally valid
   ones for 156 lengths) and the base ranges are sufficient, not minimal.
