@@ -261,11 +261,18 @@ file records the hashes too.
   square tests (gmpy2) are negligible. Uncertified triples take 11–46 s, mostly in ellrank at effort 3.
   C8 n = 5 exceeded the 300 s TripleMW limit.
 
-## 7. Results (production run of 2026-09-25, 17:40–18:18 UTC)
+## 7. Results
 
-**Stage 1.** It processed the first 7846 m: every m of height ≤ 79, plus part of height 80. That is
-4566 isomorphism classes of curves with torsion Z/2×Z/8 (915 m repeated a t, 2363 gave an isomorphic
-curve, and 2 were degenerate).
+Summary: **39 order-4 triples, 38 searched, 6761 nondegenerate 4-cycles, 13522 diagonals tested exactly,
+none a square. So there is no almost-septuple and no septuple, and nothing was stored.** For 19 of the 39
+triples, Theorem 5.3 of `research/P02_ORDER4.md` excludes 4-cycle septuples at every height. That note's §9
+has the per-triple table and the theorems with their assumptions.
+
+### 7.1 Stage 1: the m-box (production run of 2026-09-25, 17:40–18:18 UTC)
+
+It processed the first 7846 m in the order of `m_values`: all 7735 m of height ≤ 79, plus 111 of the m of
+height 80. That is 4566 isomorphism classes of curves with torsion Z/2×Z/8 (915 m repeated a t, 2363 gave an
+isomorphic curve, and 2 were degenerate).
 
 | quantity | distribution |
 |---|---|
@@ -274,12 +281,11 @@ curve, and 2 were degenerate).
 | ellrank bounds of E″_n | [0,0] 1545 · [1,1] 2224 · [2,2] 645 · [3,3] 70 · [0,2] 76 · [1,3] 5 · [4,4] 1 |
 | curves whose triple list is complete (rank E_n = 0 or rank E″_n = 0) | 2472 |
 
-**27 distinct triples with R of order 4**, all accepted by both verifiers as 3-element certificates
-(`triples_verification.json`; verifier A with `--strict`, and verifier B). They comprise:
+**27 distinct triples with R of order 4.** They comprise:
 * 2 regular triples, both from torsion S: C8 n = 2 {−36/35, 49/60, −85/84} at m = −1/2, and C8 n = 3
   {9600/8897, −6727/9840, −32759/52080} at m = −31/20, up to sign;
-* 25 non-regular triples, 4 of them the orchestrator's probe triples. They lie on curves with m-heights
-  3–78 (all 27 triples are on 26 curves; t = −24/41 carries two).
+* 25 non-regular triples, 4 of them the orchestrator's probe triples. They lie on curves with m-heights 3–78;
+  the 27 triples sit on 26 curves, because t = −24/41 carries two.
 
 By the certified rank of E_T (stage 2, `mw.TripleMW`):
 
@@ -292,62 +298,123 @@ By the certified rank of E_T (stage 2, `mw.TripleMW`):
 | uncertified, bounds [1, 3], one point | 2 (m = −27/68, 23/78) | 11.6–11.7 | 15.0–15.1 |
 | uncertified, bounds [2, 4], one point | 1 (m = 73/36) | 11.2 | 11.7 |
 
-Histogram of log₁₀(max height) over all 27 triples: 1:1, 2:1, 3:2, 4:3, 5:1, 6:5, 7:6, 8:2, 9:1, 10:1, 11:4.
-The yield per curve falls with the height of m. The share of curves carrying a triple is 11% for m-height
-< 10 (7 of 65), 2.8% for 10–19, 1.1% for 20–29, 0.8% for 30–39, 0.3% for 40–49, and 0.2% for 50–80 (4 of 2803).
+Histogram of floor(log₁₀(max height)) over the 27 triples: 1:1, 2:1, 3:2, 4:3, 5:1, 6:5, 7:7, 8:1, 9:1, 10:1,
+11:4. The yield per curve falls with the height of m. The share of curves carrying a triple is:
 
-How the triples were found (union over both stage-1 passes; `summary.json` counts the first record of each triple):
+| m-height | curves carrying a triple |
+|---|---|
+| < 10 | 9.2% (6 of 65 curves, carrying 7 triples) |
+| 10–19 | 2.8% (6 of 216) |
+| 20–29 | 1.1% (4 of 350) |
+| 30–39 | 0.8% (4 of 475) |
+| 40–49 | 0.3% (2 of 657) |
+| 50–80 | 0.14% (4 of 2803) |
+
+These figures were corrected after review finding F1 (§9).
+
+How the triples were found (union over both stage-1 passes; `summary.json` counts the first record of each
+triple):
 * the genus-2 search and the lattice search both found 22;
-* the genus-2 search found 2 more together with the torsion S, and 1 more together with the E″ torsion
-  and the lattice search;
-* the lattice search alone found 1 (m = −37/23; m = 29/44 was lattice-only in the first pass, with the
-  fixed genus-2 bound);
+* the genus-2 search found 2 more together with the torsion S, and 1 more together with the E″ torsion and the
+  lattice search;
+* the lattice search alone found 1 (m = −37/23; m = 29/44 was lattice-only in the first pass, with the fixed
+  genus-2 bound);
 * the genus-2 search alone found 1 (m = 73/36, where no generator was known).
 
 A factor-300 genus-2 rescan of 120 random positive-rank curves of m-height ≤ 45 that have no triple found
-nothing new (107 s).
+nothing new (107 s). For m = 73/36, efforts 2–5 on E_n and on all 8 curves of its isogeny class found no second
+point (conductor 6.7·10¹⁹).
 
-For m = 73/36, efforts 2–5 on E_n and on all 8 curves of its isogeny class found no second point
-(conductor 6.7·10¹⁹).
+### 7.2 Stage 1b: the μ-box and imports (2026-09-26, 00:16–00:54 UTC)
 
-**Stage 2 on all 27 triples:** 6074 cycles, 6047 of them nondegenerate (155 on rank-1 triples, 5867 on
-rank-2 triples, 25 on uncertified ones). That is **12094 diagonals tested exactly, and none is a
-square: 0 hits, so no almost-septuple and no septuple.** The 27 degenerate cycles are the cycles of S,
-which contain 0; for none of them does the other diagonal give a sextuple. Coverage claims:
-* 23 triples carry one: the rank-0 triple completely (radius ∞), the 12 rank-1 triples to ĥ ≤ 5000, and
-  the 10 rank-2 triples to ĥ ≤ 12000;
-* the 4 uncertified triples carry none.
+* **μ-box** p ≤ 290, n-height ≤ 2·10⁵ (`mubox_state.json`, box `200000:2`): 25637 curves (all coprime
+  1 ≤ q < p ≤ 290) in 1719 s of CPU time, with no timeout and no error.
+  * It **re-finds all 27 m-box triples**. This was checked afterwards: every one of them lies in the box, and
+    `mubox_points` at its own (p, q) returns it.
+  * It adds **9 triples** whose curves lie outside the m-box, with minimal m-heights 81–257. Two of them
+    (p = 88 and p = 95) were already in THEORY's list; the other 7 are new to the repository.
+  * The m-box's last 2803 curves (m-height 50–80, about 26 CPU-minutes) gave 4 triples. The whole μ-box, in
+    about the same CPU time, gave all 27 plus 9.
+* **Imports** from `results/P02/order4_theory/triples_certs.jsonl` (`import --kind theory`): C8 n = 4
+  (m = 161/200), C8 n = 5 (m = 529/17220) and the third Γ-member (m = 1687/780), whose curves lie far outside
+  both boxes.
+* The 12 imported curves: none has a complete triple list. The E_n bounds are [2,2] ×5, [1,1] ×4 and
+  [1,3] ×3, and every E″_n has positive rank.
+* The 12 new triples are listed with their elements in `research/P02_ORDER4.md` §9.1. All 39 triples are
+  accepted by both verifiers as 3-element certificates (`triples_verification.json`: verifier A with
+  `--strict`, and verifier B).
 
-An independent audit recomputed all 155 rank-1 cycles with the test file's own group law and Fractions,
-and got the same counts and no square diagonal (the script is in the session scratchpad, not in the
-repository).
+### 7.3 Stage 2 on all 39 triples
 
-The diagonal quotients (L4), for all 27 triples:
-* ellrank upper bounds of C_T 2–6 and of D_T 2–5; the pairs (C, D) were (3,2) ×6, (4,3) ×8, (2,2),
-  (4,2) ×2, (5,2), (6,3), (5,4), (5,3) ×3, (6,5), (4,4) ×2, (3,4);
-* the images of S on C_T and D_T have infinite order for all 27, and so does x = A on D_T;
-* so the rank-0 shortcut never applied (0 rigorous determinations).
+| rank of E_T (TripleMW) | triples | cycles | nondegenerate | diagonals | coverage radius (ĥ) | square diagonals |
+|---|---|---|---|---|---|---|
+| 0 (certified) | 1 | 1 | 0 | 0 | ∞ (whole coset) | 0 |
+| 1 (certified) | 14 | 186 | 172 | 344 | 5000 | 0 |
+| 2 (certified) | 12 | 6388 | 6376 | 12752 | 12000 | 0 |
+| uncertified | 11 | 224 | 213 | 426 | none | 0 |
+| no MW data (C8 n = 5: TripleMW exceeded 300 s) | 1 | 0 | 0 | 0 | none | 0 |
+| **all** | **39** | **6799** | **6761** | **13522** | | **0** |
 
-Local-square depth of the 12094 diagonals (leading odd primes at which the value is an l-adic square):
-0: 4959, 1: 1929, 2: 570, 3: 812, 4: 1095, 5: 710, 6: 178, 7: 469, 8: 98, 9: 674, 10: 118, 11: 239,
-12: 129, 13–19: 72, 20–30: 42. One non-square is an l-adic square at the first 30 odd primes (a "near miss").
-This distribution is far from 2^−k (see §8), so it is a diagnostic only.
+* **Degenerate cycles.** The 38 degenerate cycles are the cycles of S, which contain 0. For none of them does
+  the remaining diagonal give a sextuple, and no cycle has a zero square.
+* **Coverage.** 27 triples carry a coverage claim, under (A1)–(A3) of `mw.py` with saturation at primes
+  < 1000: C8 n = 2 completely, 14 rank-1 triples to ĥ ≤ 5000, and 12 rank-2 triples to ĥ ≤ 12000.
+* **C8 n = 5.** It has no nondegenerate cycle to test in any case: S is torsion and no generator of E_T is
+  known.
+* **Independent checks, by the 2026-09-25 review,** on the 27 m-box triples:
+  * an independent stage-2 implementation reproduced all 27 search files exactly;
+  * the same implementation at 4× the radius (rank 1 to ĥ ≤ 20000, rank 2 to ĥ ≤ 48000) tested 47742 diagonals,
+    none a square. That run is in the review's scratchpad, not in the repository.
 
-**Known objects.** None of the 150 Diophantine sub-triples of the five known almost-septuples, the 420
-sub-triples of the 21 `known.py` sextuples, or the 44,700 sub-triples of the 2235 corpus sextuples has R
-of order 4. So no known object is an instance of this mechanism.
+**The diagonal quotients (L4)**, on the 38 searched triples:
+* ellrank upper bounds are 2–6 for C_T and 1–5 for D_T;
+* the images of S on C_T and D_T, and x = A on D_T, have infinite order on all 38;
+* so the rank-0 shortcut never applied (`rigorous_determinations` 0).
 
-**Hub list.** `hubs_order4k.jsonl` holds the 10 triples of certified rank 2 (tier 3, torsion Z/2×Z/8, 4
-torsion translates, B_ref 2.6·10⁴–1.8·10⁵), in the format of `hub.read_hub_list`. The uncertified m = 73/36
-triple (rank ≥ 2 by PARI's lower bound, one point known) is not included.
+**Local-square depth of the 13522 diagonals** (the number of leading odd primes at which the value is an l-adic
+square):
+* depths 0–12: 5563, 2143, 816, 945, 1133, 765, 216, 503, 100, 696, 127, 239, 137;
+* depths 13–19: 89; depths 20–30: 50.
 
-Files: `results/P02/order4/{curves.jsonl, triples.jsonl, search/*.json, summary.json,
-triples_verification.json, hubs_order4k.jsonl, state.json, logs/, code_archive/}`. No hit, so
-`hits.jsonl` does not exist and nothing was written to the corpus. Code:
-* stage 1 ran `order4.py` `ff89e0ab1f6c226a`, which differs from the final file only outside the search
-  (summary, triple verification, the local-square statistic, CLI parsing, unused imports);
-* the final stage 2 ran `1a3e917f48fea1e1`, the final file;
-* both are in `code_archive/`, and every `search/<id>.json` records the hashes of all code files.
+One non-square is an l-adic square at the first 30 odd primes (a "near miss"). The distribution is far from
+2^−k (§8), so it is a diagnostic only.
+
+### 7.4 Septuple exclusions (Theorem 5.3 of `research/P02_ORDER4.md`)
+
+Each triple's septuple curve G_T was screened (`results/P02/order4_theory/screen_build.py`, `gt_isogeny.py`).
+* **Excluded (19 of 39):** no 4-cycle septuple goes through T at any height, whatever the rank of E_T. The
+  condition is that rank Jac(G_T)(Q) = 0, from PARI's ellrank upper bound on Jac(G_T) or on an isogenous curve,
+  with torsion of order 8.
+* **Genus 0 (3):** the Γ-members.
+* **Positive rank (10):** a search of small multiples finds only the 8 natural points.
+* **Undetermined (7):** upper bound 1 or 2 and no point found.
+
+Per-triple details are in `research/P02_ORDER4.md` §9.
+
+### 7.5 Known objects and the hub list
+
+* **Known objects.** None of the 62772 Diophantine sub-triples of the 6604 known and corpus objects
+  (`known.py`, and `results/P02/corpus/*.jsonl` as of 2026-09-26 01:05 UTC) has R of order 4. So no known
+  object is an instance of this mechanism. The web audit (`research/P02_ORDER4_PRIOR_ART_2026-09-25.md`) finds
+  the same for the 34 public 20/21 sets.
+* **Hub list.** `hubs_order4k.jsonl` holds 13 hubs in the format of `hub.read_hub_list`: tier 3, torsion
+  Z/2×Z/8, 4 torsion translates, B_ref 2.6·10⁴–2.1·10⁵.
+  * 12 have certified rank 2: the 10 from 2026-09-25, plus m = −85/57 and m = −81/44.
+  * One is uncertified, `b8a0c69d316f4978` (bounds [3,3], 2 generators known), with rank_certified false.
+  * Triples with only one known generator (e.g. m = 73/36) are not listed.
+  * No hub run was started from this list.
+
+**Files and code.** The results are `results/P02/order4/{curves.jsonl, triples.jsonl, search/*.json,
+summary.json, triples_verification.json, hubs_order4k.jsonl, state.json, mubox_state.json, logs/,
+code_archive/}`. No hit, so `hits.jsonl` does not exist, nothing was written to the corpus, and there is no
+`results/P02/candidates/` entry. Code versions:
+* stage 1 ran `order4.py` `ff89e0ab1f6c226a`;
+* the first 27 stage-2 searches ran `1a3e917f48fea1e1`;
+* stage 1b and the 12 later searches ran `f98b711d9342fded`, the final file.
+
+Between `1a3e917f` and the final file, the stage-2 path differs only by the F2 fix, in a branch that never ran,
+and the text of a statement. All versions are in `code_archive/`, and every `search/<id>.json` records the
+hashes of all code files.
 
 ## 8. Caveats and open issues
 
@@ -356,7 +423,8 @@ triples_verification.json, hubs_order4k.jsonl, state.json, logs/, code_archive/}
   (m = −37/23) the reduced-model image of the triple's point had height 56390, 51·h_triv, above the
   adaptive bound 30·h_triv. The lattice search found that triple. The lattice search needs generators:
   at ellrank effort 1 they were found on only part of the positive-rank curves (§7). Completeness holds
-  only for the curves marked `triples_complete` (rank E_n = 0 or rank E″_n = 0).
+  only for the curves marked `triples_complete` (rank E_n = 0 or rank E″_n = 0). The μ-box is a plain height
+  search on the (L6) sextic: complete for n-height ≤ 2·10⁵ on each of its 25637 curves, nothing beyond.
 * **Ranks.** They rest on PARI's ellrank upper bounds (2-descent). Saturation is proved at primes < 1000
   only, and no index bound is computed. Heights are PARI floats (256 bits). These are the assumptions
   (A1)–(A3) of `mw.py`.
@@ -366,9 +434,14 @@ triples_verification.json, hubs_order4k.jsonl, state.json, logs/, code_archive/}
 * **Local-square depths are not probabilities.** A diagonal is a function on a fixed coset, so its
   residues modulo small primes are strongly biased (the histogram in §7 is far from 2^−k). They are a
   diagnostic, not evidence.
-* **Novelty** means only "not in `known.py` or the corpus". A web prior-art check is required before any
-  claim. The non-regular order-4 triples, and the curves D_n, E″_n, C_T and D_T, were derived here from
-  the brief and have not been checked against the literature.
+* **Novelty** means only "not in `known.py` or the corpus". The web prior-art audit
+  (`research/P02_ORDER4_PRIOR_ART_2026-09-25.md`, §10) found the order-4 criterion, the torsion, the regular
+  family and the Γ curves in print. It found no statement of the 19/21 R-orbit consequence, of the order-4 triples
+  on the Γ curves or the sporadic ones, or of a diagonal search. That audit is a statement about the sources it
+  read. The 19/21 statement is a short corollary of published ingredients, and 19/21 sets are cheap in general.
+* **Uncertified ranks.** 11 searched triples have an uncertified rank of E_T (7 of them from stage 1b), and C8
+  n = 5 has no Mordell–Weil data at all. For these, the cycles tested are a sample and there is no coverage
+  claim.
 * **Provenance.** The code changed during the run. The cycle searches that ran before the final code
   were discarded and redone, and the first stage-1 pass (fixed genus-2 bound) was archived outside the
   repository and redone with the adaptive bound. `triples.jsonl` keeps its first-pass lines, and each
@@ -386,20 +459,30 @@ triples_verification.json, hubs_order4k.jsonl, state.json, logs/, code_archive/}
 
 ## 10. Prior art
 
-A web search on 2026-09-25 found the following; it is being checked separately in
-`research/P02_ORDER4_PRIOR_ART_2026-09-25.md`, and `research/P02_ORDER4.md` §10 has the details.
-**Notation warning:** Dujella's papers write P = (0, 1) and S = (1/abc, rst/abc), so **Dujella's S is our R,
-and Dujella's P is our S**.
+Source: the web prior-art audit `research/P02_ORDER4_PRIOR_ART_2026-09-25.md` (verified on 2026-09-26; its
+labels are quoted below). Details are in `research/P02_ORDER4.md` §10. **Notation warning:** Dujella's papers
+write P = (0, 1) and S = (1/abc, rst/abc), so **Dujella's S is our R, and Dujella's P is our S**.
 
-* The order-4 criterion (L1) is Lemma 1(iii) of Dujella–Mikić, *Rank zero elliptic curves induced by
-  rational Diophantine triples* (Rad HAZU 2020, arXiv:2005.11666). They also note that the torsion is then
-  Z/2×Z/8, and they give the half of R.
-* Dujella (Glasnik 2007, arXiv:0705.1875) shows that every Z/2×Z/8 curve is induced by a triple.
-* Dujella–Peral (RACSAM 2019, arXiv:1712.02082) §5 has the regular order-4 family (C8, on
-  −4r⁴ + 4r² + 1 = □). They also have a positive-rank Z/2×Z/8 family induced by regular triples with R of
-  infinite order. Its curves include those of the first two Γ-members (checked,
-  `results/P02/order4_theory/prior_art_dp_check.py`).
-* DKMS (IMRN 2017), Remark 5, treats the order-3 analogue.
+* **`PRIOR_ART_FOUND`** for the following:
+  * the order-4 criterion (L1): Dujella–Mikić, *Rank zero elliptic curves induced by rational Diophantine
+    triples* (Rad HAZU 2020, arXiv:2005.11666), Lemma 1(iii). Its §3 gives the torsion Z/2×Z/8, and §2 the
+    explicit half of R;
+  * the symmetric form 1/(1+AB) + 1/(1+AC) = 1/(1+BC), "in substance": it is an algebraic reformulation of that
+    criterion;
+  * the regular order-4 family C8: Dujella–Peral (RACSAM 2019, arXiv:1712.02082) §5, on −4r⁴ + 4r² + 1 = □;
+  * the regular "6P" triple: Dujella–Mikić 2014, Remark 4;
+  * "every Z/2×Z/8 curve is induced by a triple": Dujella (Glasnik 2007, arXiv:0705.1875), and Campbell–Goins;
+  * the R-translation (R-edges): Dujella 1997 (Thm 1) and 2001 (Prop. 1, Thm 1);
+  * the curve of the first Γ-member: Dujella–Peral §5 at w = 3.
 
-The input found no statement of the 19/21 consequence of an order-4 R-orbit, of the non-regular order-4
-triples, or of a diagonal search.
+  This module's `results/P02/order4_theory/prior_art_dp_check.py` shows the same for the second Γ-member
+  (w = 26/89, Dujella–Peral's own example). On those curves Dujella–Peral use regular triples with R of infinite
+  order.
+* **`NO_PRIOR_STATEMENT_FOUND_2026-09-25`** for the following (this is not a novelty claim):
+  * the 19/21 consequence of an order-4 R-orbit. Its ingredients are in print (DKMS 2017 §2, Prop. 1,
+    Remark 5, the order-3 analogue), and it is a short corollary of them;
+  * the order-4 inducing triples on the Γ curves, and the sporadic ones;
+  * any search of the diagonal conditions.
+* **Caveat from the audit:** 19/21 seven-sets are cheap in general (a sextuple plus a regular fifth element of a
+  sub-quadruple). What distinguishes the order-4 sets is that the two missing pairs are disjoint and that the
+  7-set contains no sextuple.
