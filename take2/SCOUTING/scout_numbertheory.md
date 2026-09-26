@@ -1,0 +1,147 @@
+# take2 scouting report: number theory (Diophantine constructions, additive/combinatorial NT, covering systems, Egyptian fractions, prime patterns, integer complexity, digit problems)
+
+Scout: number-theory scout (take2 cycle, Prompt2 sections 1, 4, 22)
+Date: 2026-09-26
+Status of this file: IN PROGRESS (written incrementally; sections are appended as each candidate is checked)
+
+Provisional keys only (prefix `NT-`). No `T2-Nxx` IDs are assigned here; those are assigned later in
+`SCOUTING/CANDIDATE_POOL.md`. No bare repository `Pxx` names are used for take2 problems.
+
+Excluded by instruction (repository problems): Baillie-PSW (T2-R01), rational Diophantine septuple (T2-R02),
+Earth-Moon (T2-R03), the two IRDCS covering problems (T2-R04, T2-R05), Gog-Magog (T2-R06).
+
+Claim labels follow Prompt2 sections 12-13. Everything in this file is a literature/status assessment, not a
+mathematical claim. "Open as of <date>" means only: no resolution was found by the searches listed; it never
+means novelty is established (NOVELTY_REQUIRES_EXPERT_REVIEW applies to every candidate before any claim).
+
+## Environment assumed for cost estimates
+4 shared CPUs, 15 GB RAM; python3 + ortools/pysat/networkx/sympy/gmpy2; cadical; nauty; gcc/g++; cargo; PARI/GP (gp CLI).
+
+## Index of candidates
+| provisional key | section title | target type | U(P) |
+|---|---|---|---|
+| _(filled as candidates are appended)_ | | | |
+
+## Candidates
+
+(appended below, one section per candidate)
+
+### Candidate NT-COVER-LADDER — extremal distinct covering systems with fixed minimum modulus (M(6) >= 168?; L_min(8) = ?)
+
+- **Exact statement.** A *distinct covering system* is a finite set of congruences x = r_i (mod n_i) with
+  1 < n_1 < n_2 < ... < n_k (pairwise distinct moduli) such that every integer satisfies at least one congruence.
+  Let m = n_1 (minimum modulus), M = n_k (largest modulus), L = lcm(n_i). Define M(m) = min M and L_min(m) = min L over
+  distinct coverings with minimum modulus m. Open sub-targets (each finite):
+  (a) Klein's Conjecture 1: M(6) = 168, i.e. there is **no** distinct covering with all moduli in [6, 167]
+      (a covering with M = 168 exists).
+  (b) Determine L_min(8) (first undetermined value of the L-ladder after L_min(7) = 10080).
+  (c) Harrington–Klein–Lowrance–Trifonov (HKLT) Problems 1–3: existence of a distinct covering with m = 9 and
+      L of the form 2^a 3^b 5^c ("we expect that such a covering does not exist"); existence with m = 6 and
+      L = 2^a·3^2·5 for some a (conjectured not); all (a,b,c) with a >= b >= c admitting m = 8 and L = 2^a 3^b 5^c.
+- **Source.** (i) J. Dalton, O. Trifonov, "Extreme covering systems", J. Integer Sequences 25 (2022) Art. 22.9.1,
+  https://cs.uwaterloo.ca/journals/JIS/VOL25/Trifonov/trif3.pdf (accessed 2026-09-26; text extracted: Problems 1–5 in
+  Section 5). (ii) J. Klein, "On a conjecture of Krukenberg and a problem of Dalton and Trifonov", arXiv:2508.18062
+  (Aug 2025), Integers 26 (2026) #A38, https://arxiv.org/abs/2508.18062 and https://math.colgate.edu/~integers/aa38/aa38.pdf
+  (accessed 2026-09-26; text extracted: proves M(5) = 108, L_min(5) = 1440, L_min(6) = 5040; constructs m = 6, M = 168;
+  Conjecture 1: M(6) >= 168; Conjecture 2: L_min(7) = 15120). (iii) J. Zhang, S. Zhang, "A distinct covering system
+  with minimum modulus 7 and minimal least common multiple 10080", arXiv:2607.19029 (21 Jul 2026),
+  https://arxiv.org/abs/2607.19029 (accessed 2026-09-26; text extracted: disproves Klein's Conjecture 2, proves
+  L_min(7) = 10080 by reciprocal-sum / divisor / partial-sum filters + Gurobi). (iv) J. Harrington, J. Klein,
+  J. Lowrance, O. Trifonov, "Covering systems where the prime divisors of all moduli are only 2, 3, or 5",
+  arXiv:2605.18644 (18 May 2026), https://arxiv.org/abs/2605.18644 (accessed 2026-09-26; Section 2 "Open Problems",
+  verbatim: "solving Problem 3 using integer programming is currently not computationally feasible").
+  Background: Krukenberg, PhD thesis (1971); McNew–Setty (July 2025, Gurobi for covering problems; cited by HKLT, not read).
+- **Source date.** 2022 (problems posed); 2025–2026 (latest progress and new conjectures).
+- **Area.** Covering systems (Erdős); combinatorial number theory. Not an IRDCS problem (T2-R04/T2-R05 concern
+  interval-restricted disjoint coverings of [1, n]; this is coverings of Z with distinct moduli).
+- **Last confirmed open-status date.** 2026-09-26. Method: 3 web searches (Krukenberg 108; Dalton–Trifonov citations;
+  covering min modulus records) and full-text grep of Klein (arXiv v-latest), Zhang–Zhang (Jul 2026) and HKLT (May 2026).
+  Zhang–Zhang (the newest item, 2 months old) states only that L_min(7) = 10080 and names no result for m = 8;
+  HKLT (May 2026) lists Problems 1–4 as open; Klein's Conjecture 1 (M(6) >= 168) is restated as open by HKLT.
+  Not checked: arXiv:2506.11359 ("On the intervals for the non-existence of covering systems with distinct moduli",
+  Jun 2025), which could touch (a); MUST be read before any work.
+- **Strongest known result.** M(2..5) = 12, 36, 60, 108 (Krukenberg; Dalton–Trifonov; Klein); M(6) <= 168.
+  L_min(2..7) = 12, 120, 360, 1440, 5040, 10080. For m = 8: a covering with L = 2^5·3^2·5^2·7 = 50400 is attributed
+  to Krukenberg in Dalton–Trifonov's table (to be re-verified), and HKLT give m = 8 with L = 2^8·3^3·5^2 = 172800;
+  lower bound for L_min(8) only the trivial one from L_min(7) (not stated anywhere as proven; check).
+  Largest known minimum modulus overall: 42 (Owens 2014); upper bound 616000 (Balister–Bollobás–Morris–Sahasrabudhe–Tiba).
+- **Known computational range.** Integer programming (Gurobi) on sets of ~100 moduli (McNew–Setty 2025; Klein 2025;
+  Zhang–Zhang 2026). No SAT/DRAT-certified nonexistence proofs found in these papers (Gurobi infeasibility is not an
+  independently checkable certificate).
+- **Relevant algorithms.** Prime-pruning lemma (a prime p can occur in a minimal covering only if >= p moduli are
+  divisible by p; stronger density versions); reciprocal-sum filter; CRT fibre decomposition (restrict to classes mod p);
+  SAT (CaDiCaL with DRAT/LRAT), CP-SAT, ILP; symmetry breaking by the affine group x -> ax + b (gcd(a, L) = 1).
+  Repository SAT tooling for congruence problems exists (`src/p04/sat_solver.py`, T2-R05 `cert_m4/`).
+- **Likely certificate type.** Existence: explicit congruence list (verify by checking coverage of Z/L; L <= ~10^6
+  for these sub-targets is instant). Nonexistence: DRAT/LRAT proof per candidate L, or a checkable branching certificate.
+- **Estimated computational cost.** (b): candidate L values between 10080 and 50400 that are multiples-of-8-compatible
+  and pass the reciprocal-sum filter; each is an ILP/SAT instance with <= ~100 moduli and L clauses (L <= 5·10^4): small
+  individually; the hard cases are "near-covers" (per Zhang–Zhang). Plausibly CPU-hours, not CPU-years — UNMEASURED,
+  needs a pilot. (a): L up to lcm of 7-smooth moduli <= 167 (about 6·10^7 before fibre decomposition) — needs CRT
+  decomposition; unknown cost. (c) Problem 3: stated infeasible by ILP — likely out of reach.
+- **Estimated conceptual difficulty.** Low–moderate for (b) (pure finite computation + standard filters); moderate for (a).
+- **Obvious attack vectors.** Reproduce L_min(7) = 10080 with SAT (sanity check) -> enumerate candidate L for m = 8 in
+  increasing order with filters -> SAT with DRAT proofs; local search / SAT for an m = 8 covering with L < 50400;
+  for (a), CRT-fibre recursion over the prime 7 and 5 with SAT at the leaves.
+- **Publication potential.** Moderate: each rung has been accepted as a stand-alone paper (Integers 2026; arXiv 2026).
+  Independently checkable (DRAT) proofs would add value over Gurobi-based proofs.
+- **Prior-art risk.** HIGH. At least two independent groups (Klein / Harrington / Lowrance / Trifonov / McNew / Setty,
+  and Zhang–Zhang) published on exactly this ladder in May–July 2026; m = 8 is the obvious next case. Not an AI-lab
+  target as far as found. Re-check arXiv immediately before starting.
+- **Qualitative U(P).** MEDIUM. Excellent fit to Prompt2 (finite, exact, cheap verification, explicit certificates,
+  SAT-friendly, credible source, recently publishable), offset by a live race with specialists. Best angle:
+  L_min(8) with certified (DRAT) nonexistence proofs, done fast.
+
+### Candidate NT-HL2-CROSSOVER — first x with rho*(x) > pi(x) (smallest k with H(k) < p_k)
+
+- **Exact statement.** For k >= 1 let H(k) be the minimal diameter of an admissible k-tuple (a set of k integers that
+  misses at least one residue class mod every prime). Let rho*(x) be the maximal size of an admissible set contained in
+  an interval of x consecutive integers (OEIS A023193). The two Hardy–Littlewood conjectures together imply
+  H(k) >= p_k for all k (Hensley–Richards 1972–74 show H(k) < p_k for all large k). Problem: determine the least
+  k* with H(k*) < p_{k*} (equivalently the least x >= 2 with rho*(x) > pi(x)). Known: k* <= 447 because
+  H(447) <= 3158 < p_447 = 3163 (Engelsma 2005). Two finite sub-targets:
+  (a) existential — exhibit an admissible k-tuple with k <= 446 and diameter <= p_k - 2 (one certificate lowers 3159);
+  (b) universal — prove H(k) >= p_k - 1 for every k <= 446 (then k* = 447 and x* = 3159 exactly).
+- **Source.** A. V. Sutherland, "Sieve theory and gaps between primes: narrow admissible tuples", Oberwolfach slides,
+  https://math.mit.edu/~drew/PrimeGapsOberwolfach3.pdf (accessed 2026-09-26; text extracted: "Theorem (Engelsma 2005)
+  H(447) <= 3158 < p447 = 3163"; "For k <= 342 it contains optimal tuples contributed by Engelsma"). OEIS A023193,
+  https://oeis.org/A023193 and b-file https://oeis.org/A023193/b023193.txt (accessed 2026-09-26; 2330 terms from
+  Engelsma's data). Wikipedia "Second Hardy–Littlewood conjecture" (accessed 2026-09-26) still cites the 447-tuple in
+  an interval of 3159 as the known example. Hensley & Richards, Acta Arith. 25 (1973/74); Richards, Bull. AMS 80 (1974).
+- **Source date.** 1972–74 (problem); 2005 (Engelsma bound); 2013–2014 (Polymath8 tuple database).
+- **Area.** Prime constellations / sieve extremal problems.
+- **Last confirmed open-status date.** 2026-09-26. Method: 3 web searches + full text of Sutherland slides; abstracts of
+  F. B. Holt, "On nonconvex constellations among primes I" (arXiv:2603.25896, Mar/Apr 2026) and "II: (458,3240)"
+  (arXiv:2605.19165, 18 May 2026), https://arxiv.org/abs/2603.25896, https://arxiv.org/abs/2605.19165 (accessed
+  2026-09-26): Holt studies Engelsma's (459,3242) and (458,3240) counterexample families through primorial cycles; the
+  abstracts do not address minimality of 3159. Ellenberg–Fraser-Taliente–Harvey–Srivastava–Sutherland, "Generative
+  modeling for mathematical discovery", arXiv:2503.11061 (Mar 2025) (full text grepped): uses narrow admissible tuples
+  as an LLM-funsearch benchmark (focus k = 35265), not the crossover question. No source found stating k* < 447 or
+  proving k* = 447. Polymath8 database page https://math.mit.edu/~primegaps/ did not render (dynamic); its content for
+  343 <= k <= 446 NOT checked — must be checked first (a known tuple beating p_k would already settle (a)).
+- **Strongest known result.** 2331 <= x* <= 3159. Lower bound: VERIFIED_FINITE_RESULT (this scout, 2026-09-26,
+  python/sympy over the OEIS b-file, which rests on Engelsma's exhaustive data; not independently recomputed):
+  a(n) <= pi(n) for 2 <= n <= 2330. EXPERIMENTAL_OBSERVATION: the slack pi(n) - a(n) is only 1 at n = 2231..2236 and
+  n = 2263, 2264, so a crossover below 3159 is not implausible.
+- **Known computational range.** H(k) exact for k <= 342 (Engelsma, exhaustive, ~2005–2009 hardware); best-known upper
+  bounds for all k <= 5000 (Engelsma + Polymath8, heuristic).
+- **Relevant algorithms.** Max-sieve formulation rho*(x) = max over residue choices (a_p)_{p <= x} of the number of
+  survivors in [1, x]; branch and bound over small primes with LP / counting upper bounds; Schinzel and Hensley–Richards
+  sieves plus local "shift and re-sieve" optimisation (Polymath8); MaxSAT / CP-SAT on the residue choices;
+  symmetry (reflection n -> x+1-n).
+- **Likely certificate type.** (a) the tuple itself (admissibility check is trivial). (b) a branch-and-bound tree or
+  DRAT proof per k (large); weaker but useful: exact rho*(x) for 2331 <= x <= x_1 extending the A023193 b-file.
+- **Estimated computational cost.** (a) local search: CPU-hours per k, but competing against heavily optimised
+  Polymath8 tuples; (b) likely very expensive (exhaustive range 342 -> 446, about 30% more elements, super-exponential
+  growth) — UNMEASURED; a pilot reproducing Engelsma's exact values near k = 300 would calibrate it.
+- **Estimated conceptual difficulty.** Low for (a); moderate–high for (b) (needs strong upper bounds for the max-sieve).
+- **Obvious attack vectors.** Pull the Polymath8 tuples for 343 <= k <= 446 and tabulate best-known H(k) - p_k (cheap,
+  decisive for how close (a) is); run modern local search / CP-SAT only on the k with the smallest gap;
+  for (b) extend rho*(x) exactly beyond 2330 with a branch and bound using the tight slack region as a test.
+- **Publication potential.** Moderate if x* is determined or lowered (a clean fact open since 1974; would be quoted in
+  every discussion of the incompatibility). Extending A023193 alone: low.
+- **Prior-art risk.** MEDIUM: active 2026 work on the Engelsma examples (Holt) and LLM-funsearch benchmarking of narrow
+  tuples (Ellenberg–Sutherland et al. 2025); Engelsma may hold unpublished results on k in 343..446.
+- **Qualitative U(P).** MEDIUM-LOW (probably LOW for (b) on 4 CPUs). Sub-target (a) is cheap to test once the Polymath8
+  data are pulled, so it is worth a 1-hour check; do not invest further unless best-known gaps are within a few units.
+
