@@ -17,7 +17,7 @@ for m in re.finditer(rb'stream\r?\n(.*?)\r?\nendstream', d, flags=re.S):
     out.append(b' '.join(txt))
 s = b'\n'.join(out).decode('latin-1').replace('\\050', '(').replace('\\051', ')')
 arcs = []
-for blk in re.finditer(r'A\((\d+) ; (\d+)\)-arc(.*?)Thesecantdistributionofthearcis \S* =\(([\d ;]+)\)', s, flags=re.S):
+for blk in re.finditer(r'A\((\d+) ?[,;] ?(\d+)\)-arc(.*?)Thesecantdistributionofthearcis \S* =\(([\d ;]+)\)', s, flags=re.S):
     n, r = int(blk.group(1)), int(blk.group(2))
     pts = [tuple(int(x) for x in t) for t in re.findall(r'\((\d+) ; (\d+) ; (\d+)\)', blk.group(3))]
     tau = [int(x) for x in blk.group(4).split(';')]
