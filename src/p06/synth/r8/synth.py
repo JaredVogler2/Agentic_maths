@@ -31,6 +31,9 @@ Encoding (research/P06_SYNTH_R8.md sec. 3):
     objects at L1 distance 1 (neighbours), then CEGAR -- decode, find objects with equal outputs, add "outputs differ"
     clauses for colliding pairs (shared Same[v1,v2,r] variables), re-solve.  Because
     |source(n)| = |target(n)|, valid + injective on a training n = bijective at that n.
+  * Optional first-order marginals ('marginals'): for every training n, column, row and value, the
+    number of sources with that output entry equals the number of targets with that entry (implied by
+    bijectivity; k-modulo totalizers).  They make the pigeonhole-type UNSAT proofs easy.
   * Symmetry breaking on state names: BFS-canonical numbering over the cells ordered by
     (state, key index).
   * Occam bias ('exc'): per-state default entries DTr, DSrc, DCst; exception indicators

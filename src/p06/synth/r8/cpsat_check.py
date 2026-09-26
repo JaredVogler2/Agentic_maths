@@ -11,6 +11,8 @@ Formulation (shares only tcore.py's object lists, windows and predicate/rule eva
   * target validity as linear inequalities on y;
   * injectivity: h[o] = sum y * base^pos (an injective integer encoding of the output) and
     AddAllDifferent(h[o] : o of size n) for every training n.
+  * optional Krattenthaler statistics (cfg "stats"): per object, #{cells equal to the bound} constraints.
+  * optional first-order marginals (cfg "marginals"), as linear constraints on value indicators.
 No CEGAR, no symmetry breaking, no one-hot variables.  Usage: python3 cpsat_check.py CFG.json
 Nothing here is a bijection claim.
 """
@@ -55,6 +57,8 @@ def check(c, time_limit=600, workers=1):
     Tr = [m.NewIntVar(0, Q - 1, "tr%d" % i) for i in range(Q * K)]
     Rl = [[m.NewIntVar(0, R - 1, "rl%d_%d" % (i, r)) for i in range(Q * K)] for r in range(k)]
     hashes = {}
+    from collections import defaultdict as _dd
+    cells = _dd(list)
     for oi, (n, X, steps) in enumerate(data):
         s = m.NewConstant(0)
         Y = {}
@@ -82,12 +86,49 @@ def check(c, time_limit=600, workers=1):
                     m.Add(Y[(r, c_ + 1)] <= Y[(r + 1, c_)] + 1)
                 else:
                     m.Add(Y[(r + 1, c_)] <= Y[(r, c_)])
+        if cfg.get("stats"):
+            # Krattenthaler statistics (T2*): target (s,t) = source (s,t), in F1 (tcore.kr_stats)
+            s0, t0 = T.kr_stats(cfg["src"], X, n, k)
+            if cfg["tgt"] == "gog":
+                cells_s = [((k - 1, c_), c_ + 1) for c_ in range(n - k + 1)]
+                cells_t = [((0, c_), 1) for c_ in range(n)]
+            else:
+                cells_s = [((k - 1, c_), 1) for c_ in range(n - k + 1)]
+                cells_t = [((0, c_), c_ + 1) for c_ in range(n)]
+            for scells, bound in ((cells_s, s0), (cells_t, t0)):
+                bs = []
+                for (key, val) in scells:
+                    b = m.NewBoolVar("")
+                    m.Add(Y[key] == val).OnlyEnforceIf(b)
+                    m.Add(Y[key] != val).OnlyEnforceIf(b.Not())
+                    bs.append(b)
+                m.Add(sum(bs) == bound)
+        for (r_, c2), yv in Y.items():
+            cells[(n, r_, c2)].append(yv)
         base = n + 1
         h = m.NewIntVar(0, base ** len(Y), "")
         m.Add(h == sum(Y[key] * base ** i for i, key in enumerate(sorted(Y))))
         hashes.setdefault(n, []).append(h)
     for n, hs in hashes.items():
         m.AddAllDifferent(hs)
+    if cfg.get("marginals"):
+        # first-order marginals (implied by bijectivity): per n, cell and value, #sources = #targets
+        from collections import defaultdict
+        tcnt = defaultdict(int)
+        for n in cfg["ntrain"]:
+            for Z in T.objects(cfg["tgt"], n, k):
+                for r in range(k):
+                    for c_, val in enumerate(Z[r]):
+                        tcnt[(n, r, c_, val)] += 1
+        for (n, r, c_), ys in cells.items():
+            for val in range(1, c_ + 2):
+                bs = []
+                for y in ys:
+                    b = m.NewBoolVar("")
+                    m.Add(y == val).OnlyEnforceIf(b)
+                    m.Add(y != val).OnlyEnforceIf(b.Not())
+                    bs.append(b)
+                m.Add(sum(bs) == tcnt.get((n, r, c_, val), 0))
     solver = cp_model.CpSolver()
     solver.parameters.max_time_in_seconds = time_limit
     solver.parameters.num_workers = workers
@@ -105,4 +146,6 @@ if __name__ == "__main__":
     tl = float(sys.argv[2]) if len(sys.argv) > 2 else 600
     for c in cfgs:
         res = check(c, tl)
-        print(json.dumps({"id": c.get("id"), **res}), flush=True)
+        row = {"id": c.get("id"), "expect_from_sat_encoding": c.get("expect"), **res}
+        row["agrees"] = (res["status"] == c.get("expect")) if res["status"] in ("SAT", "UNSAT") else None
+        print(json.dumps(row), flush=True)

@@ -1,0 +1,48 @@
+[
+ {
+  "id": "x_k3_GM_RL_w1_D_n4_q2_marg",
+  "k": 3,
+  "src": "gog",
+  "tgt": "magog",
+  "dir": "RL",
+  "w": 1,
+  "q": 2,
+  "lib": "k3D",
+  "ntrain": [
+   3,
+   4
+  ],
+  "marginals": true,
+  "expect": "UNSAT"
+ },
+ {
+  "id": "x_k3_GM_RL_w1_D_n4only_q3_marg",
+  "k": 3,
+  "src": "gog",
+  "tgt": "magog",
+  "dir": "RL",
+  "w": 1,
+  "q": 3,
+  "lib": "k3D",
+  "ntrain": [
+   4
+  ],
+  "marginals": true,
+  "expect": "UNSAT"
+ },
+ {
+  "id": "x_k3_GM_RL_w2_D_n4only_q1_marg",
+  "k": 3,
+  "src": "gog",
+  "tgt": "magog",
+  "dir": "RL",
+  "w": 2,
+  "q": 1,
+  "lib": "k3D",
+  "ntrain": [
+   4
+  ],
+  "marginals": true,
+  "expect": "SAT"
+ }
+]

@@ -1,0 +1,127 @@
+[
+ {
+  "id": "x_t2s_GM_LR_w2_D_br_n5_q1",
+  "k": 2,
+  "src": "gog",
+  "tgt": "magog",
+  "dir": "LR",
+  "w": 2,
+  "q": 1,
+  "lib": "k2D",
+  "bound_rel": true,
+  "stats": true,
+  "ntrain": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "expect": "UNSAT"
+ },
+ {
+  "id": "x_t2s_MG_RL_w2_D_br_n4_q1",
+  "k": 2,
+  "src": "magog",
+  "tgt": "gog",
+  "dir": "RL",
+  "w": 2,
+  "q": 1,
+  "lib": "k2D",
+  "bound_rel": true,
+  "stats": true,
+  "ntrain": [
+   2,
+   3,
+   4
+  ],
+  "expect": "SAT"
+ },
+ {
+  "id": "x_k3_GM_RL_w1_D_n4_q2",
+  "k": 3,
+  "src": "gog",
+  "tgt": "magog",
+  "dir": "RL",
+  "w": 1,
+  "q": 2,
+  "lib": "k3D",
+  "ntrain": [
+   3,
+   4
+  ],
+  "expect": "UNSAT"
+ },
+ {
+  "id": "x_k3_MG_LR_w1_A_n4_q1",
+  "k": 3,
+  "src": "magog",
+  "tgt": "gog",
+  "dir": "LR",
+  "w": 1,
+  "q": 1,
+  "lib": "k3A",
+  "ntrain": [
+   3,
+   4
+  ],
+  "expect": "UNSAT"
+ },
+ {
+  "id": "x_k3_MG_LR_w1_A_n4_q2",
+  "k": 3,
+  "src": "magog",
+  "tgt": "gog",
+  "dir": "LR",
+  "w": 1,
+  "q": 2,
+  "lib": "k3A",
+  "ntrain": [
+   3,
+   4
+  ],
+  "expect": "SAT"
+ },
+ {
+  "id": "x_k3_GM_RL_w1_A_n4_q2",
+  "k": 3,
+  "src": "gog",
+  "tgt": "magog",
+  "dir": "RL",
+  "w": 1,
+  "q": 2,
+  "lib": "k3A",
+  "ntrain": [
+   3,
+   4
+  ],
+  "expect": "UNSAT"
+ },
+ {
+  "id": "x_k3_GM_RL_w1_D_n4only_q3",
+  "k": 3,
+  "src": "gog",
+  "tgt": "magog",
+  "dir": "RL",
+  "w": 1,
+  "q": 3,
+  "lib": "k3D",
+  "ntrain": [
+   4
+  ],
+  "expect": "UNSAT"
+ },
+ {
+  "id": "x_k3_GM_RL_w2_D_n4only_q1",
+  "k": 3,
+  "src": "gog",
+  "tgt": "magog",
+  "dir": "RL",
+  "w": 2,
+  "q": 1,
+  "lib": "k3D",
+  "ntrain": [
+   4
+  ],
+  "expect": "SAT"
+ }
+]

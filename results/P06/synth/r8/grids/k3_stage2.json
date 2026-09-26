@@ -1,0 +1,296 @@
+[
+ {
+  "id": "s2_GM_LR_w1_A_m6_q3_n4",
+  "k": 3,
+  "src": "gog",
+  "tgt": "magog",
+  "dir": "LR",
+  "w": 1,
+  "q": 3,
+  "lib": "k3A",
+  "mode": "select",
+  "m": 6,
+  "exc": true,
+  "marginals": true,
+  "ntrain": [
+   3,
+   4
+  ],
+  "nval": [
+   5,
+   6
+  ],
+  "nheld": [
+   7,
+   8
+  ],
+  "time_limit": 300,
+  "inverse": [
+   {
+    "dir": "LR",
+    "q": 4,
+    "w": 1,
+    "lib": "k3A",
+    "mode": "select",
+    "m": 6,
+    "exc": true,
+    "time_limit": 240
+   },
+   {
+    "dir": "RL",
+    "q": 4,
+    "w": 1,
+    "lib": "k3A",
+    "mode": "select",
+    "m": 6,
+    "exc": true,
+    "time_limit": 240
+   }
+  ]
+ },
+ {
+  "id": "s2_MG_LR_w1_A_m6_q3_n4",
+  "k": 3,
+  "src": "magog",
+  "tgt": "gog",
+  "dir": "LR",
+  "w": 1,
+  "q": 3,
+  "lib": "k3A",
+  "mode": "select",
+  "m": 6,
+  "exc": true,
+  "marginals": true,
+  "ntrain": [
+   3,
+   4
+  ],
+  "nval": [
+   5,
+   6
+  ],
+  "nheld": [
+   7,
+   8
+  ],
+  "time_limit": 300,
+  "inverse": [
+   {
+    "dir": "LR",
+    "q": 4,
+    "w": 1,
+    "lib": "k3A",
+    "mode": "select",
+    "m": 6,
+    "exc": true,
+    "time_limit": 240
+   },
+   {
+    "dir": "RL",
+    "q": 4,
+    "w": 1,
+    "lib": "k3A",
+    "mode": "select",
+    "m": 6,
+    "exc": true,
+    "time_limit": 240
+   }
+  ]
+ },
+ {
+  "id": "s2_GM_LR_w1_B_m6_q4_n4",
+  "k": 3,
+  "src": "gog",
+  "tgt": "magog",
+  "dir": "LR",
+  "w": 1,
+  "q": 4,
+  "lib": "k3B",
+  "mode": "select",
+  "m": 6,
+  "exc": true,
+  "marginals": true,
+  "ntrain": [
+   3,
+   4
+  ],
+  "nval": [
+   5,
+   6
+  ],
+  "nheld": [
+   7,
+   8
+  ],
+  "time_limit": 300,
+  "inverse": [
+   {
+    "dir": "LR",
+    "q": 4,
+    "w": 1,
+    "lib": "k3B",
+    "mode": "select",
+    "m": 6,
+    "exc": true,
+    "time_limit": 240
+   },
+   {
+    "dir": "RL",
+    "q": 4,
+    "w": 1,
+    "lib": "k3B",
+    "mode": "select",
+    "m": 6,
+    "exc": true,
+    "time_limit": 240
+   }
+  ]
+ },
+ {
+  "id": "s2_MG_LR_w1_B_m6_q4_n4",
+  "k": 3,
+  "src": "magog",
+  "tgt": "gog",
+  "dir": "LR",
+  "w": 1,
+  "q": 4,
+  "lib": "k3B",
+  "mode": "select",
+  "m": 6,
+  "exc": true,
+  "marginals": true,
+  "ntrain": [
+   3,
+   4
+  ],
+  "nval": [
+   5,
+   6
+  ],
+  "nheld": [
+   7,
+   8
+  ],
+  "time_limit": 300,
+  "inverse": [
+   {
+    "dir": "LR",
+    "q": 4,
+    "w": 1,
+    "lib": "k3B",
+    "mode": "select",
+    "m": 6,
+    "exc": true,
+    "time_limit": 240
+   },
+   {
+    "dir": "RL",
+    "q": 4,
+    "w": 1,
+    "lib": "k3B",
+    "mode": "select",
+    "m": 6,
+    "exc": true,
+    "time_limit": 240
+   }
+  ]
+ },
+ {
+  "id": "s2_MG_RL_w1_A_m6_q3_n4",
+  "k": 3,
+  "src": "magog",
+  "tgt": "gog",
+  "dir": "RL",
+  "w": 1,
+  "q": 3,
+  "lib": "k3A",
+  "mode": "select",
+  "m": 6,
+  "exc": true,
+  "marginals": true,
+  "ntrain": [
+   3,
+   4
+  ],
+  "nval": [
+   5,
+   6
+  ],
+  "nheld": [
+   7,
+   8
+  ],
+  "time_limit": 300,
+  "inverse": [
+   {
+    "dir": "LR",
+    "q": 4,
+    "w": 1,
+    "lib": "k3A",
+    "mode": "select",
+    "m": 6,
+    "exc": true,
+    "time_limit": 240
+   },
+   {
+    "dir": "RL",
+    "q": 4,
+    "w": 1,
+    "lib": "k3A",
+    "mode": "select",
+    "m": 6,
+    "exc": true,
+    "time_limit": 240
+   }
+  ]
+ },
+ {
+  "id": "s2_GM_RL_w2_B_m6_q3_n4",
+  "k": 3,
+  "src": "gog",
+  "tgt": "magog",
+  "dir": "RL",
+  "w": 2,
+  "q": 3,
+  "lib": "k3B",
+  "mode": "select",
+  "m": 6,
+  "exc": true,
+  "marginals": true,
+  "ntrain": [
+   3,
+   4
+  ],
+  "nval": [
+   5,
+   6
+  ],
+  "nheld": [
+   7,
+   8
+  ],
+  "time_limit": 300,
+  "inverse": [
+   {
+    "dir": "LR",
+    "q": 4,
+    "w": 1,
+    "lib": "k3B",
+    "mode": "select",
+    "m": 6,
+    "exc": true,
+    "time_limit": 240
+   },
+   {
+    "dir": "RL",
+    "q": 4,
+    "w": 1,
+    "lib": "k3B",
+    "mode": "select",
+    "m": 6,
+    "exc": true,
+    "time_limit": 240
+   }
+  ]
+ }
+]

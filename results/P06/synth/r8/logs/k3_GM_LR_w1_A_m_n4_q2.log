@@ -1,0 +1,79 @@
+config: {'k': 3, 'mode': 'full', 'exc': False, 'nval': [6], 'nheld': [7, 8], 'marginals': True, 'src': 'gog', 'tgt': 'magog', 'dir': 'LR', 'w': 1, 'lib': 'k3A', 'ntrain': [3, 4], 'q': 2, 'id': 'k3_GM_LR_w1_A_m_n4_q2', 'time_limit': 60, 'checkpoint': '/home/user/Agentic_maths/results/P06/synth/r8/ckpt/k3_GM_LR_w1_A_m_n4_q2.jsonl'}
+  nodes 121, distinct keys 27, vars 12796, clauses 45296, seeded pairs 882 (build 0.0s, encode 0.1s)
+  -> SAT (2.3s, iters 1)
+  key predicates: ['x2[s+1]-x1[s]>=0', 'x2[s+1]-x1[s]>=1', 'x2[s+1]-x1[s]>=2', 'x2[s]-x1[s]>=-1', 'x2[s]-x1[s]>=0', 'x2[s]-x1[s]>=1', 'x3[s+1]-x1[s]>=0', 'x3[s+1]-x1[s]>=1', 'x3[s+1]-x1[s]>=2', 'x3[s]-x1[s]>=-1', 'x3[s]-x1[s]>=0', 'x3[s]-x1[s]>=1', 'x1[s+1]-x2[s]>=0', 'x1[s+1]-x2[s]>=1', 'x1[s+1]-x2[s]>=2', 'x3[s+1]-x2[s]>=0', 'x3[s+1]-x2[s]>=1', 'x3[s+1]-x2[s]>=2', 'x3[s]-x2[s]>=-1', 'x3[s]-x2[s]>=0', 'x3[s]-x2[s]>=1', 'x1[s+1]-x3[s]>=0', 'x1[s+1]-x3[s]>=1', 'x1[s+1]-x3[s]>=2', 'x2[s+1]-x3[s]>=0', 'x2[s+1]-x3[s]>=1', 'x2[s+1]-x3[s]>=2', 'x1[s+1]-x1[s]>=1', 'x2[s+1]-x2[s]>=1', 'x3[s+1]-x3[s]>=1', 's==1', 's>n-k', 's==n-0(last of row 1)', 's==n-1(last of row 2)', 's==n-2(last of row 3)']; exception cells 37; exceptions None (min proved None); train_ok True
+T(dir=LR, q=2, w=1), gog -> magog, key predicates:
+  p0: x2[s+1]-x1[s]>=0
+  p1: x2[s+1]-x1[s]>=1
+  p2: x2[s+1]-x1[s]>=2
+  p3: x2[s]-x1[s]>=-1
+  p4: x2[s]-x1[s]>=0
+  p5: x2[s]-x1[s]>=1
+  p6: x3[s+1]-x1[s]>=0
+  p7: x3[s+1]-x1[s]>=1
+  p8: x3[s+1]-x1[s]>=2
+  p9: x3[s]-x1[s]>=-1
+  p10: x3[s]-x1[s]>=0
+  p11: x3[s]-x1[s]>=1
+  p12: x1[s+1]-x2[s]>=0
+  p13: x1[s+1]-x2[s]>=1
+  p14: x1[s+1]-x2[s]>=2
+  p15: x3[s+1]-x2[s]>=0
+  p16: x3[s+1]-x2[s]>=1
+  p17: x3[s+1]-x2[s]>=2
+  p18: x3[s]-x2[s]>=-1
+  p19: x3[s]-x2[s]>=0
+  p20: x3[s]-x2[s]>=1
+  p21: x1[s+1]-x3[s]>=0
+  p22: x1[s+1]-x3[s]>=1
+  p23: x1[s+1]-x3[s]>=2
+  p24: x2[s+1]-x3[s]>=0
+  p25: x2[s+1]-x3[s]>=1
+  p26: x2[s+1]-x3[s]>=2
+  p27: x1[s+1]-x1[s]>=1
+  p28: x2[s+1]-x2[s]>=1
+  p29: x3[s+1]-x3[s]>=1
+  p30: s==1
+  p31: s>n-k
+  p32: s==n-0(last of row 1)
+  p33: s==n-1(last of row 2)
+  p34: s==n-2(last of row 3)
+  state 0 key 00000000000000000000000000000001100 -> next 0, out y1=x2[s-1]+1, y2=x1[s-1]-2, y3=x1[s-1]-2
+  state 0 key 00011000000010000000000000000001010 -> next 0, out y1=x1[s-1]+1, y2=x1[s-1]+1, y3=x1[s-1]-2
+  state 0 key 00011000000011000000000000010001010 -> next 0, out y1=x1[s], y2=x2[s-1], y3=x1[s-1]-2
+  state 0 key 00011100000000000000000000000001010 -> next 0, out y1=x3[s-1], y2=x2[s-1], y3=x1[s-1]-2
+  state 0 key 00011100000000000000000000010001010 -> next 0, out y1=x2[s]-2, y2=x1[s-1], y3=x1[s-1]-2
+  state 0 key 00011100000010000000000000010001010 -> next 0, out y1=x1[s-1]+2, y2=x2[s-1], y3=x1[s-1]-2
+  state 0 key 00011100000011000000000000010001010 -> next 0, out y1=x2[s-1]+2, y2=x3[s-1]+1, y3=x1[s-1]-2
+  state 0 key 10011000011010000011010010000001001 -> next 1, out y1=x1[s], y2=x1[s]-1, y3=x1[s]-1
+  state 0 key 10011000011010000011010010000011001 -> next 1, out y1=x1[s], y2=x1[s], y3=x1[s]
+  state 0 key 10011000011110000011100000000001001 -> next 0, out y1=x1[s-1], y2=x1[s-1], y3=x1[s-1]
+  state 0 key 10011010011010010011010010000010000 -> next 1, out y1=x1[s], y2=x1[s], y3=x1[s]
+  state 0 key 10011011011010011011010010000110000 -> next 0, out y1=x3[s+1]-1, y2=x3[s+1]-1, y3=x3[s+1]-1
+  state 0 key 11011000011010000011010011001001001 -> next 1, out y1=x2[s+1]-2, y2=x2[s+1]-2, y3=x1[s-1]
+  state 0 key 11011000011010000011010011001011001 -> next 1, out y1=x2[s+1]-1, y2=x2[s+1]-1, y3=x2[s+1]-1
+  state 0 key 11011000011011000011011011011001001 -> next 1, out y1=x1[s-1]+1, y2=x1[s-1]+1, y3=x1[s-1]
+  state 0 key 11011000011011000011011011011011001 -> next 1, out y1=x1[s+1]-1, y2=x1[s+1]-1, y3=x1[s+1]-1
+  state 0 key 11011000011110000011100010001001001 -> next 0, out y1=x1[s-1]+1, y2=x1[s-1], y3=x1[s-1]
+  state 0 key 11011000011111000011110010011001001 -> next 1, out y1=x1[s-1]+1, y2=x1[s-1], y3=x1[s-1]
+  state 0 key 11011011011010011011010011001110000 -> next 0, out y1=x2[s+1]-1, y2=x2[s+1]-1, y3=x2[s+1]-1
+  state 0 key 11011011011011011011011011011110000 -> next 0, out y1=x1[s], y2=x1[s], y3=x1[s]
+  state 0 key 11011100011100000011000010000001001 -> next 1, out y1=x1[s-1]+1, y2=x1[s-1]+1, y3=x1[s-1]+1
+  state 0 key 11011100011110000011010010010001001 -> next 1, out y1=x1[s-1]+1, y2=x1[s-1]+1, y3=x1[s-1]
+  state 0 key 11111000011110000011100011001001001 -> next 0, out y1=x1[s-1], y2=x1[s-1], y3=x1[s-1]
+  state 0 key 11111000011111000011110011011001001 -> next 0, out y1=x1[s+1], y2=x1[s-1], y3=x1[s-1]
+  state 0 key 11111100011100000011000011001001001 -> next 1, out y1=x2[s], y2=x2[s], y3=x2[s]
+  state 0 key 11111100011110000011010011011001001 -> next 1, out y1=x1[s+1], y2=x1[s+1], y3=x1[s-1]
+  state 0 key 11111100011111000011011011011001001 -> next 0, out y1=x2[s], y2=x1[s-1], y3=x1[s-1]
+  state 1 key 00000000000000000000000000000001100 -> next 0, out y1=x1[s]-1, y2=x1[s-1]-2, y3=x1[s-1]-2
+  state 1 key 00011000000010000000000000000001010 -> next 0, out y1=x2[s-1]+1, y2=x1[s], y3=x1[s-1]-2
+  state 1 key 00011000000011000000000000010001010 -> next 1, out y1=x3[s-1], y2=x2[s-1], y3=x1[s-1]-2
+  state 1 key 00011100000000000000000000000001010 -> next 0, out y1=x2[s-1], y2=x3[s-1], y3=x1[s-1]-2
+  state 1 key 00011100000000000000000000010001010 -> next 0, out y1=x1[s+1]+1, y2=x2[s], y3=x1[s-1]-2
+  state 1 key 00011100000010000000000000010001010 -> next 0, out y1=x2[s-1]+1, y2=x2[s-1], y3=x1[s-1]-2
+  state 1 key 00011100000011000000000000010001010 -> next 1, out y1=x2[s], y2=x2[s], y3=x1[s-1]-2
+  state 1 key 10011000011010000011010010000001001 -> next 1, out y1=x1[s-1], y2=x1[s-1], y3=x1[s-1]
+  state 1 key 11011000011010000011010011001001001 -> next 0, out y1=x2[s+1]-1, y2=x2[s+1]-1, y3=x2[s+1]-1
+  state 1 key 11011000011011000011011011011001001 -> next 0, out y1=x1[s-1], y2=x1[s-1], y3=x1[s-1]
+  held-out n=6: {'n': 6, 'count': 4862, 'ok': False, 'undefined': 4862, 'badval': 0, 'invalid': 0, 'collisions': 0, 'distinct_valid': 0, 's': 0.1}
+  held-out n=7: {'n': 7, 'count': 76505, 'ok': False, 'undefined': 76505, 'badval': 0, 'invalid': 0, 'collisions': 0, 'distinct_valid': 0, 's': 1.9}
