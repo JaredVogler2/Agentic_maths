@@ -1,0 +1,17 @@
+  ***   Warning: new maximum stack size = 2000003072 (1907.352 Mbytes).
+  ***   Warning: increasing stack size to 16000000.
+hub ['-21413/13824', '-424/675', '3441/12800']: rank 4 [4,4] certified=True torsion [2, 2] translates 1 regulator 62.24 (MW 0.3s)
+  50000 points (visited 54027, radius 1600.288961694198, complete True) in 9.4s
+  sieve: 1249975000 pairs -> 45790 survivors -> 45788 edges (0.39s sieve, 0.30s exact)
+  objects: 2 K3, 1 K4-e, 0 K4, 0 multi; 11.0s total
+hub             ['-21413/13824', '-424/675', '3441/12800']  (id 8f9c4b116e5b2546)
+rank            4 [4,4] certified=True torsion [2, 2] translates 1 regulator 62.2429 saturation < 1000
+points          50000 kept (54027 visited) region radius 1600.288961694198 complete=True certified=True
+sieve           1249975000 pairs -> 45790 survivors -> 45788 edges (45784 R-edges, 4 other, 0 zero-square)
+checks          R-pairs 45784/45784 confirmed (R in <G, E_tors>); random sample 20000 pairs (1 true)
+objects         {'K3': 2, 'K4_minus_edge': 1, 'K4': 0, 'quintuple_multi': 0}
+  almost_septuple  Q=['-21413/13824', '-424/675', '3441/12800', '-27375/8192', '15200/59643'] x=-3198/1225 y=-46008/16129  [verifiers ok=True] NEW (not in known.py / corpus)
+  sextuple         ['-21413/13824', '-424/675', '3441/12800', '-3198/1225', '-27375/8192', '15200/59643']  [verifiers ok=True] NEW (not in known.py / corpus)
+  sextuple         ['-21413/13824', '-424/675', '3441/12800', '-46008/16129', '-27375/8192', '15200/59643']  [verifiers ok=True] NEW (not in known.py / corpus)
+coverage        Every x != 0, x not in T, with T u {x} Diophantine (0 accepted as a square), whose point on E_{-21413/13824,-424/675,3441/12800} has canonical height hhat <= 1600.288962, is among the 50000 hub points. Hence every sextuple T u {u,v,w}, almost-septuple (T u {u,v}; x, y) and septuple T u {u1,..,u4} whose non-hub elements all have hhat <= 1600.288962 on E_{-21413/13824,-424/675,3441/12800} is listed (as a K3, a K4 minus an edge, a K4), under assumptions (A1)-(A4).
+timing          {'mw_seconds': 0.283, 'enumeration_seconds': 9.389, 'points_per_second': 5806.365, 'residue_seconds': 0.276, 'sieve_seconds': 0.386, 'confirm_seconds': 0.295, 'checks_seconds': 0.292, 'graph_seconds': 0.064, 'verify_seconds': 0.062, 'total_seconds': 11.049}
