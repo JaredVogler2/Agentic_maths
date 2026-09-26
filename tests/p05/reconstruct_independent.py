@@ -21,6 +21,8 @@ construction or audit code. It reads certificate files ONLY through the exact H3
   R7  explicit covers from the fixed rule: literal check for n <= LITERAL, sorted-trace check for
       n <= SWEEP, and an O(r^2) CRT disjointness check at very large n (up to 10**15).
   R8  negative controls: every corruption of a valid cover is rejected by both checkers used in R7.
+  R9  SECONDARY, not a headline dependency: the ten files M3/98..107 used only by the optional Theorem C of
+      research/P05_PAPER_DRAFT.md section 9.1, checked literally and against the digest quoted there.
 
 Exit status 0 iff every check passes. Z3 is required (see scripts/p05/requirements-publication.txt).
 """
@@ -39,6 +41,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "results/P05/verification/H351_manifest.sha256"
 BASES = {"N3": (41, 81), "M3": (109, 326), "P": (17, 108)}
 PROOF_DIGEST = "f0768e6c739066810df7dfeeb2f1e5414a2fc51288d3840a66ba86ebccee6f8b"
+SECONDARY_DIGEST = "7b1a9a6aceff320b842712a8ffb758ad19135ebf278a209dd44a9f72b3066937"  # M3 98..107 (paper section 7)
 
 
 class Fail(Exception):
@@ -353,6 +356,23 @@ def r8(bases):
     return {"rejected_mutants": done}
 
 
+def r9():
+    agg, seen = hashlib.sha256(), 0
+    for n in range(98, 108):
+        path = ROOT / f"results/P05/base/M3/n{n:04d}.json"
+        raw = path.read_bytes()
+        agg.update(f"M3/n{n:04d}.json:{hashlib.sha256(raw).hexdigest()}\n".encode())
+        d = json.loads(raw)
+        need(type(d.get("n")) is int and d["n"] == n and d.get("family") == "M3", f"{path.name}: header")
+        pairs = d["classes"]
+        need(all(type(p) is list and len(p) == 2 and all(type(v) is int for v in p) for p in pairs), f"{path.name}: pairs")
+        literal_check(n, [tuple(p) for p in pairs], "M3")
+        seen += 1
+    need(agg.hexdigest() == SECONDARY_DIGEST, f"secondary digest {agg.hexdigest()}")
+    return {"files": seen, "range": [98, 107], "digest": SECONDARY_DIGEST,
+            "note": "optional Theorem C only; not part of H351 or of the headline theorem"}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--json", type=Path)
@@ -369,6 +389,7 @@ def main():
     big = [10**5 + 1, 3**13, 10**7 + 7, 2 * 3**15 + 1, 10**9, 10**12 + 39, 10**15]
     out["R7_constructed_covers"] = r7(bases, a.literal, a.sweep, big)
     out["R8_negative_controls"] = r8(bases)
+    out["R9_secondary_theorem_C_only"] = r9()
     out["status"] = "P05_INDEPENDENT_RECONSTRUCTION_PASS"
     out["seconds"] = round(time.time() - t0, 1)
     text = json.dumps(out, indent=2)

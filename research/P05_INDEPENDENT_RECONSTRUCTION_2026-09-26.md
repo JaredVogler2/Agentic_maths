@@ -60,6 +60,7 @@ No step uses a non-existence (UNSAT/INFEASIBLE) result, a file outside the 351-f
 | R6 | Sensitivity: delete each endpoint of each base range (N3 41, N3 81, M3 109, M3 326, P 17, P 108) | each deletion makes some n unreachable (first gaps 491, 485, 109, 326, 17, 108), so the stated ranges are load-bearing and nothing outside H351 is silently used |
 | R7 | Build explicit covers by the fixed rule and check them: literal check for 17 ≤ n ≤ 1000; sorted-trace check for 17 ≤ n ≤ 12000 (and the M3 predicate for n ≥ 109); N3 covers for 41 ≤ a ≤ 652; an O(r²) CRT pairwise-disjointness + total-hit-count check at n = 100001, 3^13, 10^7 + 7, 2·3^15 + 1, 10^9, 10^12 + 39, 10^15 | all pass; class counts 184, 264, 328, 365, 495, 818, 1174 (the 3^13, 10^7 and 10^9 counts agree with `research/P05_PROOF.md` §9/§11.3) |
 | R8 | Negative controls: residue shift, dropped class, duplicated class, modulus +3, added (1, 2), repeated modulus, and M3 covers checked against the N3 predicate, at eight lengths, each against all three R7 checkers | 159/159 corrupted inputs rejected |
+| R9 | **Secondary only** (not a headline dependency): the ten files M3/98..107 used by the optional Theorem C, checked literally and against the digest `7b1a9a6a…3066937` quoted in the paper (§7) | 10/10 pass; digest reproduced |
 
 Runtime about 14 s. Evidence file in CI: `reconstruction.json` in the uploaded `p05-verification-<sha>` bundle.
 

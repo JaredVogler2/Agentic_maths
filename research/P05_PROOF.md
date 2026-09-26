@@ -918,8 +918,9 @@ of the lengths in [330, 3000], but each slip fails somewhere in that range, so f
   of the programs were written by instances of the same LLM (§11.2). A referee who wants no trust in
   software at all would have to check 351 finite covers, with n up to 326 and at most 58 classes
   each. That is tedious but elementary.
-* **No formalisation.** Nothing here is formalised in Lean. The written proof is short and
-  conventional. It has been audited by five independent agents (§13), but it has not had
+* **Formalisation.** Since 2026-09-26 the proof, including (H), is formalised in Lean 4 and kernel-checked
+  (`lean/P05/`, `research/P05_LEAN_FORMALISATION_2026-09-26.md`). The Lean definitions were written by the same model
+  family and must still be read by a human. The written proof has been audited by several agents (§13) but has not had
   independent human review.
 * **Labels.**
   * Lemmas 2.1–3.2, Propositions 4.1–4.2, Theorems A and B, the Main Theorem and Proposition 9.1:

@@ -1,6 +1,7 @@
 # Research Status
 
-**Initialized:** 2026-09-23. **Last updated:** 2026-09-25, about 09:35 UTC. A web-enabled prior-art audit
+**Initialized:** 2026-09-23. **Last updated:** 2026-09-26 (P05 expert-review freeze: P05 rows and section only).
+Before that, 2026-09-25, about 09:35 UTC: a web-enabled prior-art audit
 (`research/PRIOR_ART_AUDIT_2026-09-25.md`) updated the portfolio overview and the P05 and P04 openness and novelty
 entries. Its citations and labels were then carried into the P05 and P04 documents. The P05 section was otherwise
 written by the P05 session (2026-09-25). The P03 section dates from about 23:40 UTC on 2026-09-24. The P02 section was
@@ -8,10 +9,12 @@ last changed at about 05:00 UTC on 2026-09-24, when the active target switched t
 The P04 sections date from 2026-09-23 22:45 to 2026-09-24 04:20 UTC; see the Audit and Fact-check logs of
 `results/P04/REPORT.md`.
 
-No problem is claimed `SOLVED`, and no result has had human expert review. **P05 has a candidate solution:** a
-`PROOF_DRAFT` resting on 351 `VERIFIED_FINITE_RESULT` certificates. After reading the primary sources, its prior-art
-status is `NO_PRIOR_STATEMENT_FOUND_2026-09-25` for the Main Theorem, and `PARTIAL_PRIOR_ART` for the
-"every modulus divisible by 3" statement (see the P05 section). **P02, P03 and P04 are open and NOT solved.**
+No problem is claimed `SOLVED`, and no result has had human expert review. **P05 is `EXPERT_REVIEW_READY`:** a
+computer-assisted theorem whose only computational input is 351 explicitly verified certificates (a
+`VERIFIED_FINITE_RESULT`), verified by a one-command clean-runner gate; it is a proposed new result pending independent
+human expert review and bibliographic confirmation. Prior-art status: the Main Theorem is apparently new (no prior
+statement found; specialist bibliographic confirmation required), and the "every modulus divisible by 3" statement is
+`PARTIAL_PRIOR_ART` (see the P05 section). **P02, P03 and P04 are open and NOT solved.**
 
 ## Portfolio overview (2026-09-25, about 09:35 UTC)
 | problem | state | strongest result | details |
@@ -20,11 +23,11 @@ status is `NO_PRIOR_STATEMENT_FOUND_2026-09-25` for the Main Theorem, and `PARTI
 | P02 rational Diophantine septuple | **stopped at the user's request** (2026-09-26 02:23 UTC; resources moved to P06); open, not solved; the final report was not written | no septuple candidate. The only almost-septuples found are publicly known ones; 34 are published. The hub search certified 1,269 hubs with 0 K4. Order-4 R-cycles: 13,522 diagonals, 0 squares; the 19/21 consequence has no prior statement found. Structure/families notes were refereed. Prior art in `research/P02_ORDER4_PRIOR_ART_2026-09-25.md` | `research/P02_STATUS.md` |
 | P03 Earth–Moon | claimed 2026-09-24 (branch `claude/practical-noether-655iz3`); in progress | sub-goal N10 >= 20 (every biplanar graph on 19 vertices is 9-colourable). Leaves t = 12 and t = 15 closed by hand (`PROOF_DRAFT`, audit pending); leaf 16, sub-case α(F+) = 2, refuted by SAT (1522 graphs); leaf 11 and the rest of leaf 16 open | P03 section below; `research/P03_SMALL_ORDER_NOTES.md`, `results/P03/` |
 | P04 IRDCS with >= 3 hits | work complete, background runs stopped; open (MathOverflow Q1, checked 2026-09-25) | no H = 3 cover for n <= 108 (two independent code bases). n <= 105 was already reported by Emanuel's 2011 thesis (Ch. 4); P04 re-verifies it independently and extends it. Theorems A, B, B6, C | below; `results/P04/REPORT.md`; `research/PRIOR_ART_AUDIT_2026-09-25.md` F7 |
-| **P05 IRDCS with minimum modulus >= 3** | **EXPERT_REVIEW_READY** (2026-09-26: all autonomous handoff items closed; **Lean 4 formal proof of the Main Theorem, including all 351 certificates, kernel-checked** (`lean/P05/`, `research/P05_LEAN_FORMALISATION_2026-09-26.md`); CI run 36264678503 green on `bf3db4a`; packet `research/P05_EXPERT_REVIEW_PACKET.md`); awaiting human expert review; Q2 still open on MathOverflow (checked 2026-09-25) | Main Theorem (`PROOF_DRAFT`): such a cover exists for every n >= 17. No earlier statement found in MPS 2007/2009, Emanuel 2011/2012 or MathOverflow | next section; `research/P05_PROOF.md`; `research/PRIOR_ART_AUDIT_2026-09-25.md` |
+| **P05 IRDCS with minimum modulus >= 3** | **EXPERT_REVIEW_READY** (2026-09-26: all autonomous handoff items closed; **Lean 4 formal proof of the Main Theorem, including all 351 certificates, kernel-checked** (`lean/P05/`, `research/P05_LEAN_FORMALISATION_2026-09-26.md`); frozen commit, CI run and tag `p05-expert-review-v1` recorded in `research/P05_EXPERT_REVIEW_PACKET.md`); awaiting human expert review; Q2 still open on MathOverflow (see the novelty matrix for the dated check) | Main Theorem (computer-assisted; pending human review): such a cover exists for every n >= 17. No earlier statement found in MPS 2007/2009, Emanuel 2011/2012 or MathOverflow | next section; `research/P05_PROOF.md`; `research/PRIOR_ART_AUDIT_2026-09-25.md` |
 | P06 Gog–Magog bijection | **active** (branch `claude/optimistic-babbage-asvdof`, since 2026-09-26 01:35 UTC; all resources) | the foundation and scouting workflows are running: frozen definitions, two independent generators and verifiers, reproductions of Bettinelli and Biane–Cheballah, feature algebra, a technique survey and a fibre test | `research/P06_STATUS.md` |
 | P07–P12 discovery engines | not started | – | source guides in `research/P07_*/` … `research/P12_*/` |
 
-## P05 (branch `claude/optimistic-euler-em45dv`): candidate theorem, phase complete
+## P05: EXPERT_REVIEW_READY (2026-09-26; developed on branch `claude/optimistic-euler-em45dv`, now on `main`)
 * **Active target:** P05 = MathOverflow Q2. Is there, for every n >= 17, an IRDCS of length n (distinct moduli
   m_i >= 2; every x in [1,n] satisfies exactly one congruence; every congruence has >= 2 solutions in [1,n]) whose
   minimum modulus is >= 3?
@@ -39,9 +42,11 @@ status is `NO_PRIOR_STATEMENT_FOUND_2026-09-25` for the Main Theorem, and `PARTI
 * **Methods:** CP-SAT base searches and a lane-split search; lane lifting with a 3-adic separation (N3 covers closed
   under doubling, M3 covers under a three-lane step); two strong inductions from finite bases; three verifiers
   (Python, C, Rust); CaDiCaL/Kissat and exhaustive enumeration for the non-existence side.
-* **Strongest result:** candidate theorem (`research/P05_PROOF.md`): for every n >= 17 an IRDCS of length n with
-  minimum modulus >= 3 exists, and for every n >= 109 one with every modulus divisible by 3. `PROOF_DRAFT`,
-  conditional on (H), 351 certificates (N3 41–81, M3 109–326, P 17–108), a `VERIFIED_FINITE_RESULT`. Stronger
+* **Strongest result:** computer-assisted theorem (`research/P05_PAPER_DRAFT.md`, `research/P05_PROOF.md`): for every
+  n >= 17 an IRDCS of length n with minimum modulus >= 3 exists, and for every n >= 109 one with every modulus
+  divisible by 3. The only computational input is the explicitly verified finite Lemma (H), 351 certificates (N3 41–81,
+  M3 109–326, P 17–108; `results/P05/verification/H351_manifest.sha256`). Proposed new result pending independent
+  human expert review; status `EXPERT_REVIEW_READY` (2026-09-26). Stronger
   candidate (`research/P05_M3_THEOREM.md`): all moduli divisible by 3 for 98 <= n <= 107 and every n >= 109; candidate
   characterisation "exactly n >= 98 except 108", whose non-existence side is a `TWO_SOLVER_FINITE_RESULT`. Novelty
   (since 2026-09-25):
@@ -49,8 +54,8 @@ status is `NO_PRIOR_STATEMENT_FOUND_2026-09-25` for the Main Theorem, and `PARTI
     expert review is pending;
   * the divisible-by-3 statement is `PARTIAL_PRIOR_ART`, since existence at n = 99 and n = 129 was known.
 
-  The earlier label was `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`. Publication status:
-  `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM`.
+  The earlier label was `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`. Publication status (2026-09-26):
+  `EXPERT_REVIEW_READY` — not peer reviewed, not priority-confirmed, not a public solved claim.
 * **Verification status:** five agent audits (A1–A5) found no mathematical error; their minor findings were applied
   (`research/P05_PROOF.md` §13). All 351 (H) files were regenerated from scratch in a clean clone and accepted by four
   checkers (A3). Constructed covers were verified for every n <= 10^5 and at sizes up to 10^8. No human expert review
