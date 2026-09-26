@@ -1,0 +1,28 @@
+-- SA-random-start universal (new witness of the KNOWN bound a(10)<=83)  (n=10 L=83)
+n=10 L=83 universal=1 g_full=83 uncovered=0 (total perms 3628800)
+n=10 L=83 permutations=3628800 missing=0 -> UNIVERSAL
+-- SA-random-start universal (known bound a(9)<=67)  (n=9 L=67)
+n=9 L=67 universal=1 g_full=67 uncovered=0 (total perms 362880)
+n=9 L=67 permutations=362880 missing=0 -> UNIVERSAL
+-- near-miss (NOT universal) from Radomirovic descend  (n=10 L=82)
+n=10 L=82 universal=0 g_full=83 uncovered=3 (total perms 3628800)
+first missing: 3 1 4 9 6 8 7 5 2 10
+n=10 L=82 permutations=3628800 missing=3 -> NOT universal
+-- near-miss (NOT universal) from random, ssq_sa3  (n=9 L=66)
+n=9 L=66 universal=0 g_full=67 uncovered=2 (total perms 362880)
+first missing: 2 7 6 3 8 1 9 4 5
+n=9 L=66 permutations=362880 missing=2 -> NOT universal
+-- near-miss (NOT universal) from random, ssq_sa2  (n=9 L=66)
+n=9 L=66 universal=0 g_full=67 uncovered=2 (total perms 362880)
+first missing: 1 8 9 5 4 6 3 2 7
+n=9 L=66 permutations=362880 missing=2 -> NOT universal
+-- n=9 L=66 SA word (sa3_n9_long.log)
+n=9 L=66 universal=1 g_full=66 uncovered=0 (total perms 362880)
+n=9 L=66 permutations=362880 missing=0 -> UNIVERSAL
+9 66 (True, 66)
+-- n=7 L=39 SA word
+n=7 L=39 universal=1 g_full=39 uncovered=0 (total perms 5040)
+n=7 L=39 permutations=5040 missing=0 -> UNIVERSAL
+-- n=7 L=39 SA word
+n=7 L=39 universal=1 g_full=39 uncovered=0 (total perms 5040)
+n=7 L=39 permutations=5040 missing=0 -> UNIVERSAL

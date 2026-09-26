@@ -1,6 +1,6 @@
 # take2 publication ledger (Prompt2 §14)
 
-**Last updated:** 2026-09-26, about 12:40 UTC. One row per result that might be publishable, even if not on its own.
+**Last updated:** 2026-09-26, about 18:10 UTC. One row per result that might be publishable, even if not on its own.
 Labels follow Prompt2 §12–13.
 
 | # | result | take2 ID | novelty | verification | significance | paper potential | missing work |
@@ -17,4 +17,7 @@ Labels follow Prompt2 §12–13.
 | L7 | Repository P03 leaves t = 12 and t = 15 at n = 19 | T2-R03 | technique known (EpsilonPhoenix) | `PROOF_DRAFT`; t = 15 corroborated by SAT (no DRAT) | low alone | only inside a complete n = 19 result (parked) | leaf 11; leaf 16 with alpha(F+) = 3; certificates |
 | L8 | New OEIS sequence: number of IRDCS of length n with least modulus >= 3 (n <= 24: 0×10, 2, 0×5, 4, 6, 18, 14, 24, 80, 86, 46) | T2-R05 | no OEIS match (audit, 2026-09-26) | two independent enumerations agree | minor | OEIS submission (human account) | more terms |
 
-Rows for scouted targets (T2-N02 onwards) will be added when they produce results.
+| L12 | Pham's Conjecture 3.1.4 (Bulgarian solitaire) is false through its colour-swap clause: c(BBWBWW) = 30, c(BBWWBW) = 38 | T2-N02 | `NOVELTY_REQUIRES_EXPERT_REVIEW` (may be a wording slip for P*) | `VERIFIED_FINITE_RESULT` (3 independent implementations + orchestrator check) | modest; corrects a published conjecture's statement | short note together with L13 | note package (wave C); contact the authors |
+| L13 | Growth law \|O_{P^k}\| = c_P^{k−1}\|O_P\| for all 68 primitive necklaces with \|P\| <= 8; c_P = c_{P*}; new constants | T2-N02 | no data beyond the thesis found | `EXPERIMENTAL_OBSERVATION` | data + refined conjecture (Tier D/E); a proof would be Tier C | the same note; a paper if proven | proof attempt (wave C) |
+
+Rows for other scouted targets will be added when they produce results.
