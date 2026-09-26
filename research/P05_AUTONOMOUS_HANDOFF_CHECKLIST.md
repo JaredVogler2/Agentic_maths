@@ -15,7 +15,7 @@ Goal: after all AUTONOMOUS items are PASS, the only substantive next step is ind
 - [ ] One-command publication verifier green in GitHub Actions after clean checkout.
 - [x] Add a minimal H-only SHA-256 manifest (avoid requiring all 622 exploratory bases).
 - [x] Make CI check exactly H separately from the larger 622-base corpus.
-- [ ] Final manuscript consistency pass: remove stale candidate/conditional wording where H is verified; retain pending-human-review language.
+- [x] Final manuscript consistency pass for the headline theorem: remove stale candidate/conditional wording where H is verified; retain pending-human-review language.
 - [x] Final prior-art matrix with closest theorem/result and exact delta.
 - [ ] Freeze repository commit/release identifier in expert packet.
 - [ ] Update expert packet with one-command command and CI run ID.
