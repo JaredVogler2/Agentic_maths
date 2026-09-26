@@ -996,10 +996,18 @@ def check_certificate(path: str, forward: Optional[Callable] = None,
                 continue
             g = canonical(g)
             m = canonical(m)
-            if forward is not None and canonical(forward(n, k, g)) != m:
-                errs.append(f"line {lineno}: forward map disagrees with the certificate")
-            if inverse is not None and canonical(inverse(n, k, m)) != g:
-                errs.append(f"line {lineno}: inverse(magog) != gog")
+            if forward is not None:
+                try:
+                    if canonical(forward(n, k, g)) != m:
+                        errs.append(f"line {lineno}: forward map disagrees with the certificate")
+                except Exception as e:  # a crashing map is a failed check, not a crash
+                    errs.append(f"line {lineno}: forward map raised {type(e).__name__}: {e}")
+            if inverse is not None:
+                try:
+                    if canonical(inverse(n, k, m)) != g:
+                        errs.append(f"line {lineno}: inverse(magog) != gog")
+                except Exception as e:
+                    errs.append(f"line {lineno}: inverse map raised {type(e).__name__}: {e}")
             gpacked += pack(g)
             mpacked += pack(m)
             npairs += 1

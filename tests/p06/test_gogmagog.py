@@ -618,6 +618,11 @@ class TestCertificates(unittest.TestCase):
         expect_fail("empty.jsonl", None, [])
         expect_fail("badinverse.jsonl", header, recs, inverse=self.lookup.bad_inverse)
 
+        def crashing(n, k, x):
+            raise KeyError("boom")
+        r = expect_fail("crash.jsonl", header, recs, forward=crashing)
+        self.assertTrue(any("raised KeyError" in e for e in r["errors"]))
+
     def test_cli(self):
         n, k = 4, 3
         pairs = rank_matching_pairs(n, k)
