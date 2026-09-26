@@ -79,6 +79,8 @@ def solve_cpsat(q, r, n, sb, timeout):
     s = cp_model.CpSolver()
     s.parameters.max_time_in_seconds = timeout
     s.parameters.num_search_workers = 1
+    if os.environ.get('CPSAT_SYMLEVEL'):
+        s.parameters.symmetry_level = int(os.environ['CPSAT_SYMLEVEL'])
     t0 = time.time()
     st = s.Solve(m)
     dt = time.time() - t0
