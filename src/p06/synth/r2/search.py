@@ -96,7 +96,26 @@ def word_alphabet(direction):
     return ops
 
 
+def shift_ops(start_id=0):
+    ops = []
+    for row in (0, 1, 2):
+        for eps in (-1, 1):
+            for ko in (-1, 0, 1, 2):
+                for E in (0, 1):
+                    ops.append(dsl.shift_op(row, eps, ko, E, cost=1 + (E == 1)))
+    return ops
+
+
+def with_shifts(ops):
+    ops = ops + shift_ops()
+    for t, o in enumerate(ops):
+        o["id"] = t
+    return ops
+
+
 RUNS = {
+    "Fkms_d4c6": (0, lambda: with_shifts(km_alphabet(0, maxdev=1)), 4, 6),
+    "Bkms_d4c6": (1, lambda: with_shifts(km_alphabet(1, maxdev=1)), 4, 6),
     "Fkm_d3c7": (0, lambda: km_alphabet(0, maxdev=2), 3, 7),
     "Bkm_d3c7": (1, lambda: km_alphabet(1, maxdev=2), 3, 7),
     "Fkm_d4c6": (0, lambda: km_alphabet(0, maxdev=1), 4, 6),
