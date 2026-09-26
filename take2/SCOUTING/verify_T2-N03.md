@@ -76,7 +76,37 @@ TODO (remaining Part 1 items, if budget allows: House of Graphs listings for pla
 
 ## Part 2 — feasibility pilot
 
-TODO
+All code/data: `SCOUTING/pilots/T2-N03/`. CPU: shared 4-core container, 1 core used, every run under `nice -n 10`
+with a hard timeout via `run_timed.py` (records child CPU time).
+
+### 2.1 Independent exact verification of the known small planar hypohamiltonian graphs (VERIFIED_FINITE_RESULT; KNOWN_RESULT)
+
+Graphs: House of Graphs API `https://houseofgraphs.org/api/graphs/<id>` (fetched 2026-09-26, stored as
+`data/hog_<id>.json`): 51071, 51073 (Tsai, 34 vertices), 17030, 17052 (Jooyandeh et al., 40), 1431 (Araya–Wiener, 42);
+controls: Petersen graph (hypohamiltonian, non-planar), dodecahedron (Hamiltonian).
+Two independent methods, run by `python3 verify_certificates.py` (CPU 3.8 s total):
+
+* method A: `hypo_check.c` (own C code; exhaustive DFS with the Jooyandeh et al. pruning rule; prints an explicit
+  Hamiltonian cycle of every G − v, each re-checked edge-by-edge in Python) — output in `certificates/<name>.hypo_check.txt`;
+* method B: OR-tools CP-SAT `AddCircuit`, 1 worker: G must be INFEASIBLE, every G − v FEASIBLE (cycles re-checked);
+* structure via networkx: planarity, vertex connectivity, own BFS girth, face sizes of the (unique) embedding.
+
+| graph | n | m | planar | κ | girth | degrees | faces | A: hypoham. | B: hypoham. |
+|---|---|---|---|---|---|---|---|---|---|
+| HoG 51071 (Tsai) | 34 | 55 | yes | 3 | 4 | 3^26 4^8 | 4^5 5^18 | yes | yes |
+| HoG 51073 (Tsai) | 34 | 55 | yes | 3 | 4 | 3^26 4^8 | 4^5 5^18 | yes | yes |
+| HoG 17030 (JMÖPZ) | 40 | 65 | yes | 3 | 4 | 3^30 4^10 | 4^5 5^22 | yes | yes |
+| HoG 17052 (JMÖPZ) | 40 | 65 | yes | 3 | 4 | 3^31 4^8 5^1 | 4^5 5^22 | yes | yes |
+| HoG 1431 (Araya–Wiener) | 42 | 67 | yes | 3 | 4 | 3^34 4^8 | 4^1 5^26 | yes | yes |
+| Petersen (control) | 10 | 15 | no | 3 | 5 | 3^10 | – | yes | yes |
+| dodecahedron (control) | 20 | 30 | yes | 3 | 5 | 3^20 | 5^12 | no (Hamiltonian) | no |
+
+Consequences: (i) the checker pipeline is validated on positive and negative controls; (ii) Tsai's 34-vertex graphs have
+girth exactly 4, so **27 <= h_4 <= 34** (resolves the scout's "TO BE CHECKED"; a direct reading of public data, label
+KNOWN_RESULT / LIKELY_KNOWN, not a new result); (iii) *every* known small planar hypohamiltonian graph checked here has
+girth 4 and only 4- and 5-faces (EXPERIMENTAL_OBSERVATION on 5 graphs).
+
+TODO (2.2 reproduction of the generic lower-bound method; 2.3 cost extrapolation; 2.4 constructive-side pilot)
 
 ## Verdict
 

@@ -59,3 +59,14 @@ Assessment (Part 1):
 ## 2. Part 2 — feasibility pilot
 
 (in progress)
+
+### 2.0 Interim finding (written as soon as it appeared; full details below)
+
+- All primitive P with |P| <= 6 give exactly geometric orbit sizes |O_{P^k}| = c_P^{k-1}|O_P| for every k computed
+  (k up to 4..12, see table), with the thesis constants 15, 10, 17, 27, 44 reproduced and extended.
+- The colour-swap clause of Conjecture 3.1.4 FAILS at |P| = 6: P = BBWBWW and P' = BBWWBW are colour swaps of each other
+  (swap(BBWBWW) = WWBWBB, a rotation of BBWWBW), both at n = C(6k,2) + 3k, but
+  |O_P| = 65, |O_{P^2}| = 1950 (forces c_P = 30) while |O_{P'}| = 80, |O_{P'^2}| = 3040 (forces c_{P'} = 38).
+  The clause is convention-independent (colour relabelling and reading direction commute with colour swap).
+  The Harris-Nguyen duality P* = reverse+swap fixes each of the two words, so c_P = c_{P*} is NOT contradicted.
+  Label: VERIFIED_FINITE_RESULT pending the second independent check at n = 72 (forward enumeration), see §2.3.
