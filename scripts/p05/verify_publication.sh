@@ -11,8 +11,9 @@ python3 --version
 echo "[1/7] Build C verifier"
 cc -O2 -std=c11 -Wall -Wextra -Werror -o "$W/p05_verify_c" verifiers/p05_verify.c
 
-echo "[2/7] Verify SHA-256 manifest"
-sha256sum -c --quiet results/P05/verification/base_manifest.sha256
+echo "[2/7] Verify exact theorem dependency H (351 SHA-256 entries)"
+test "$(wc -l < results/P05/verification/H351_manifest.sha256)" -eq 351
+sha256sum -c --quiet results/P05/verification/H351_manifest.sha256
 
 echo "[3/7] Verify all frozen base certificates through C + Python implementations"
 python3 results/P05/verification/verify_bases.py "$W/p05_verify_c" "$W/base_results.json"
