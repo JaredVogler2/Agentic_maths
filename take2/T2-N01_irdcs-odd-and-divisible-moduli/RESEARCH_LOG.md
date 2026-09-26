@@ -56,8 +56,55 @@ not located by search.
 ## 2. Lane-lifting design
 _(in progress)_
 
-## 3. Base certificate search
-_(in progress)_
+## 3. Base certificate search (computations; all single-threaded)
+
+### 3.1 Tools
+* `t2n01_check.py` — own exact checker (definition check + stepping check must agree; family predicates
+  odd, div:K, v2:J, ...; normalisation 1 <= a <= m required). Every certificate is also run through
+  `verifiers/p05_verify.py --min-modulus M` (repository verifier; it checks the IRDCS definition and a minimum modulus,
+  not divisibility/parity, which `t2n01_check.py` checks).
+* `t2n01_published.py` — decodes the compact/alternate notations printed by Emanuel and by MathOverflow.
+* `t2n01_search.py` — CP-SAT model (as src/p05/base_search.py, with a modulus predicate), 1 worker.
+* `t2n01_sat.py` — same model as CNF (sequential-counter at-most-one), solved by the `cadical` 1.7.3 binary with -t.
+* `t2n01_dlx.c` — dancing links (Algorithm X, MRV, random row order, restarts).
+* `t2n01_lanes.py` — lane search for "every modulus divisible by q": one lane = single class (r,q), one lane fixed to a
+  doubling-chain cover, remaining lanes solved by SAT with pairwise disjoint lane-modulus sets; lifted and checked.
+* `t2n01_extend.py` — solver-free: re-reads a certificate's classes as residue classes of Z and tests all nearby
+  intervals [s, e] for exactness (gives neighbouring lengths for free).
+* `search_ledger.jsonl` — one JSON line per solver run (status, time, seed, constraints).
+
+### 3.2 Pilot and published examples (2026-09-26 07:30-07:55 UTC)
+* All published odd IRDCS decode and verify (`certs/emanuel/`, 22 files: 83, 84 (13 + reversed 83 extension), 90a,
+  90b, 90a read at 91-94, 91, 92, 93, 93->94, 94, 95, 96, 97, 98, 98->99, 99, 100, 100->101, 101); min modulus 9 in all.
+  So Emanuel's Theorem 2 (83..101) is independently re-verified from his printed data (`VERIFIED_FINITE_RESULT`, prior
+  art). `t2n01_extend.py` (window 6) finds no extension of any published example beyond 101.
+* The MathOverflow length-344 cover decodes and verifies (`certs/mo344/n0344.json`). Its lane structure mod 4: lane 1 =
+  single class (1,4); lanes 2, 3, 4 carry IRDCS of length 86 with pairwise disjoint lane-modulus sets
+  {2,4,8,24,32,40,48,72} (= doubling chain 2,4,8 over 8*{3,4,5,6,9}, the length-11 IRDCS), {3,6,9,12,18,27,34,36,37,41,
+  42,44,45,47,60}, {5,10,19,...,85}.
+* **CP-SAT with one worker is too weak**: odd n = 83 UNKNOWN after 120 s, n = 82 UNKNOWN after 60 s (seed 1).
+* DLX (MRV, random order, restarts): no odd solution in 30 s for n = 85, 87, 89 (hundreds of solutions exist) nor
+  in 20 s for 150, 200, 300. Abandoned.
+* SAT: python-sat's CaDiCaL 1.5.3 found odd n = 87 in 23.1 s and odd n = 150 in 6.6 s (scratch run, not stored; the
+  150 solution had minimum modulus 11). The cadical 1.7.3 binary then failed on odd n = 150 with seeds 0-5
+  (8-30 s each): heavy-tailed run times. The in-process python-sat interrupt did not stop CaDiCaL; one run
+  (odd, n = 200/150 with a modulus in {3,5,7} forced, 45 s limit) was killed by the outer timeout after 200 s with no
+  answer (lost CPU recorded here; nothing concluded).
+* Flat SAT for all-divisible-by-4 at N = 200, 240, 280, 320: UNKNOWN after 25 s each.
+
+### 3.3 All moduli divisible by 4 (lane search, cadical 1.7.3, seed 0)
+| N | lane lengths | lanes | result | time |
+|---|---|---|---|---|
+| 344 | 86,86,86,86 | 1 = single, 2 = chain {2,4,20,...}, 3-4 SAT | **SAT**, 54 classes (`certs/div4/n0344.json`, differs from the MO cover) | 51.5 s |
+| 320 | 80,80,80,80 | 1 = single, 2 = chain, 3-4 SAT | **SAT**, 51 classes (`certs/div4/n0320.json`) | 48.1 s |
+| 300 | 75,75,75,75 | same | UNKNOWN (70 s limit) | 70.0 s |
+
+`certs/div4/n0320.json`: lane-modulus sets lane 1 {1}; lane 2 {2,4,12,24,28,32,36,44,64}; lane 3 {8,11,13,15,17,19,20,21,
+22,23,25,26,30,35,38,39,40,45,46,49,50,51,52,62}; lane 4 {3,6,9,18,27,29,31,33,34,37,41,42,43,47,48,53,54}.
+Verified: `t2n01_check.py --family div:4` ACCEPT; `verifiers/p05_verify.py --min-modulus 4` ACCEPT (exit 0), and an
+inline all(m % 4 == 0) check. **`VERIFIED_FINITE_RESULT`: an IRDCS of length 320 with every modulus divisible by 4
+exists.** Novelty: MathOverflow (fetched 2026-09-26) knows only 344 and invites smaller examples -> `POTENTIALLY_NOVEL`
+(minimality of 320 NOT claimed; 300 is merely unresolved).
 
 ## 4. Consequences (divisible by 2, 4, 2^k, k)
 _(in progress)_
