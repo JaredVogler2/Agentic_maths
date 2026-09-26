@@ -18,7 +18,7 @@ For every integer n>=17, there exists an incongruent restricted disjoint coverin
 - N3: 41..81 (41)
 - M3: 109..326 (218)
 - P: 17..108 (92)
-Manifest documented in P05_PROOF.md.
+The exact theorem dependency is frozen in `results/P05/verification/H351_manifest.sha256`; the publication gate asserts that it contains exactly 351 entries and verifies every hash.
 
 Each certificate checks:
 - normalized integer classes;
@@ -28,6 +28,12 @@ Each certificate checks:
 - >=2 hits per class.
 
 ## Verification
+Run from repository root:
+
+`bash scripts/p05/verify_publication.sh`
+
+The same command is enforced by `.github/workflows/p05-publication.yml` on a clean GitHub runner.
+
 - Python verifier: literal definition and fast stepping implementations.
 - C verifier: independent parser/bitset stepping.
 - Rust verifier: separate parser/hash plus multiple coverage algorithms.
@@ -55,6 +61,8 @@ The main all-n minimum-modulus>=3 theorem was not found. Known related results i
 
 ## Files to inspect
 - research/P05_PROOF.md
+- research/P05_FINITE_LEMMA_SPEC.md
+- research/P05_FINAL_AUTONOMOUS_REDTEAM_2026-09-26.md
 - research/P05_PAPER_DRAFT.md
 - research/PRIOR_ART_AUDIT_2026-09-25.md
 - research/P05_AUDIT_LEMMAS.md
@@ -63,6 +71,7 @@ The main all-n minimum-modulus>=3 theorem was not found. Known related results i
 - verifiers/P05_VERIFIERS.md
 - results/P05/2026-09-24_candidate/
 - results/P05/reproduction/
+- results/P05/verification/H351_manifest.sha256
 - results/P05/verification/
 
 ## Requested review standard
