@@ -1,6 +1,8 @@
 # P05 side result: minimum modulus ≥ 4 for every n ≥ 17
 
-Scheduled run of 2026-09-27. Status: `PROOF_DRAFT` (computer-assisted). No human review yet. It is **not** part of the
+Scheduled run of 2026-09-27. Status: computer-assisted, **Lean-verified** (later scheduled run of 2026-09-27: the
+whole corollary, including all 200 certificates, is kernel-checked in `lean/P05Q4/`; see "Lean formalisation" below).
+No human review yet. It is **not** part of the
 frozen P05 theorem package (`a2b0b34`, `research/P05_EXPERT_REVIEW_PACKET.md`), and that package is unchanged. It is
 recorded for the expert reviewer, because it strengthens the headline.
 
@@ -48,6 +50,29 @@ An adversarial red-team on the same day found no blocker. It had its own verifie
 
 Beyond that range, correctness rests on the proof above and on the frozen (H) certificates. The only new
 computational input is the 200 certificates for 17 ≤ n ≤ 216, and only n ≤ 194 and n = 216 are logically needed.
+
+## Lean formalisation (later scheduled run, 2026-09-27)
+`lean/P05Q4/` is a Lean 4 package (core only, no Mathlib, toolchain `v4.24.0` as in `lean/P05/`). It depends on the
+frozen package `lean/P05/` by path and does not modify it.
+* `P05Q4/Lift.lean` proves the two-lane lift `q4_step`: an M3 cover of length ⌈n/2⌉ on the odd lane and an N3 cover
+  of length ⌊n/2⌋ on the even lane give an IRDCS of [1, n] with every modulus ≥ 4. It reuses `IsCover`, `lift`,
+  `count_lift` and the other lane lemmas of `lean/P05/P05/Core.lean`.
+* `q4_from_217` applies it for every n ≥ 217, where ⌈n/2⌉ ≥ 109 and ⌊n/2⌋ ≥ 108 ≥ 41. So the Lean proof uses only the
+  frozen N3 bases (41..81) and M3 bases (109..326) of H351. It does **not** use the ten extra M3 certificates
+  98..107 that step 2 of the prose proof uses.
+* The 200 certificates n = 17..216 (`results/P05/minmod4/Q4_manifest.sha256`, new) are turned into Lean by
+  `lean/P05Q4/gen_q4.py`, which checks every SHA-256. They are then checked by `decide +kernel` with the sound
+  checker `checkRange` of `Core.lean`, in 20 chunks of 10.
+* `P05.mainQ4 : ∀ n, 17 ≤ n → HasQ4 n`, where `HasQ4 n` means that some `L` satisfies `IsCover n L` and every
+  modulus in `L` is ≥ 4. `#print axioms` gives `[propext, Classical.choice, Quot.sound]`: no `sorry`, no
+  `native_decide`.
+* Local build on 2026-09-27: `lake build` succeeded in 2 min 39 s of wall time on 4 cores, after `lean/P05` had been
+  built (3 min 53 s). CI: `.github/workflows/p05-q4-lean.yml` (also checks that the generated files match the manifest).
+
+The prose proof above is therefore now machine-checked in a slightly different split: certificates for
+17 ≤ n ≤ 216, and the lift for n ≥ 217. The status becomes: **computer-assisted, Lean-verified, pending human
+review.** A reviewer still has to read the definition `IsCover` (about 15 lines, shared with the frozen P05
+formalisation) and the statement `HasQ4`.
 
 ## Why this matters for the P05 paper
 * The P05 headline ("minimum modulus ≥ 3 for every n ≥ 17") is not the strongest statement the method gives. A
