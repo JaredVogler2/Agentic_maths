@@ -94,3 +94,15 @@ All other lanes are paused unless a new externally verified lead changes this tr
   * Details: `research/P05_MINMOD_LOWER_BOUND_2026-09-27.md`.
 * Agentic_solvers was reviewed. Its packages are unchanged and are being extended by other sessions (tree labelling:
   C1 ≤ 23, C2 ≤ 24, T ≤ 18).
+
+## Addendum 2026-09-27, evening (scheduled run)
+* **MPS question (1) (large least modulus), lane-template route: closed as a route.**
+  * A sound greatest-fixed-point search over self-referential family systems found no system reaching least
+    modulus 5. It covered 525 types by 2- and 3-adic valuation pattern, and 875 types with mod-5 residue cosets added.
+    Templates had L | 72.
+  * The fixed point contains only the known N3/M3/Q4 variants, with maximum 4.
+  * Two short remarks were added: block inflation of a base IRDCS is impossible, and unbounded packings of disjoint
+    IRDCS would answer the question.
+  * Decision: **NO** as a publication item by itself; it is a supporting remark for the P05 paper's "why 4?" question.
+  * Details: `research/P05_TYPE_SYSTEM_BARRIER_2026-09-27.md`.
+
