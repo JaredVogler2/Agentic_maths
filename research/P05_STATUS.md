@@ -22,10 +22,10 @@ claimed.
 | **Main Theorem:** for every n ≥ 17 there is an IRDCS of length n with minimum modulus ≥ 3 (`research/P05_PAPER_DRAFT.md` §8, `research/P05_PROOF.md` §8) | computer-assisted theorem; proof complete given (H); pending independent human review |
 | **(H):** exactly 351 certificate files: N3 for 41 ≤ a ≤ 81, M3 for 109 ≤ n ≤ 326, P for 17 ≤ n ≤ 108 (`results/P05/verification/H351_manifest.sha256`; aggregate SHA-256 `f0768e6c739066810df7dfeeb2f1e5414a2fc51288d3840a66ba86ebccee6f8b`) | `VERIFIED_FINITE_RESULT`; checked by the one-command clean-runner gate `bash scripts/p05/verify_publication.sh` |
 | **Secondary (not a headline dependency):** an IRDCS with every modulus divisible by 3 exists for 98 ≤ n ≤ 107 and for every n ≥ 109 (`research/P05_M3_THEOREM.md`; 269 certificate files, manifest `a4a2362c1460f59481a94cc3bf7988a0545cdc4f12e080a1cdeafd1524f9b664`) | same proof plus 10 certificates (also checked by the gate, separately); `PARTIAL_PRIOR_ART` (existence at n = 99 and n = 129 was known) |
-| **Candidate characterisation (optional):** for n ≥ 1, such an all-divisible-by-3 IRDCS exists exactly when n ≥ 98 and n ≠ 108 | candidate only; the non-existence side (n ≤ 97 and n = 108) is a `TWO_SOLVER_FINITE_RESULT` without archived DRAT/LRAT proofs |
+| **Candidate characterisation (optional):** for n ≥ 1, such an all-divisible-by-3 IRDCS exists exactly when n ≥ 98 and n ≠ 108 | candidate only; the non-existence side (n ≤ 97 and n = 108) is a `DRAT_CERTIFIED_FINITE_RESULT` (2026-09-27, CaDiCaL + drat-trim, all 96 instances; n = 108 also Kissat; encoding trusted, see `research/P05_DRAT_CERTIFICATION_2026-09-27.md`) |
 | **Lean 4 formal proof** of the Main Theorem, including a kernel check of all 351 certificates (`lean/P05/`, `research/P05_LEAN_FORMALISATION_2026-09-26.md`; CI `.github/workflows/p05-lean.yml`) | machine-checked; standard axioms only; the ~15 lines of definitions still need human reading |
 | No IRDCS of any kind for 1 ≤ n ≤ 10 and 12 ≤ n ≤ 16 (so none with minimum modulus ≥ 3) | `VERIFIED_FINITE_RESULT` (not used in the Main Theorem) |
-| No N3 cover (no modulus divisible by 3) for 11 ≤ a ≤ 33, a = 35, a = 40 | `TWO_SOLVER_FINITE_RESULT` (not used in the Main Theorem) |
+| No N3 cover (no modulus divisible by 3) for 11 ≤ a ≤ 33, a = 35, a = 40 | `DRAT_CERTIFIED_FINITE_RESULT` (2026-09-27, `research/P05_DRAT_CERTIFICATION_2026-09-27.md`; not used in the Main Theorem) |
 | Novelty (updated 2026-09-26) | Main Theorem: apparently new; specialist bibliographic confirmation required (`research/P05_NOVELTY_MATRIX_EXPERT_2026-09-26.md`). Secondary statement: `PARTIAL_PRIOR_ART` (MPS 2009 Open Problem (3): length 129; Emanuel 2011 thesis: length 99) |
 | Publication status | `EXPERT_REVIEW_READY`; not a public solved claim |
 
@@ -76,6 +76,8 @@ fixes; see `research/P05_PROOF.md` §13.
    published MPS text, one unidentified OpenAlex citing work of MPS, and contact with a subject expert before any
    priority claim.
 2. **Human expert review** of `research/P05_PROOF.md` (short, elementary) and of the 351-certificate hypothesis.
-3. **Non-existence side.** Review and archive the DRAT proofs (checked by drat-trim) that an unmerged re-run of audit A4
-   reports for M3(n) = ∅ at n = 3..97 and n = 108 (scratch `a4/run3/`); until then the label stays
-   `TWO_SOLVER_FINITE_RESULT`.
+3. **Non-existence side: done 2026-09-27** (supplementary; `research/P05_DRAT_CERTIFICATION_2026-09-27.md`). The lost
+   A4 `a4/run3/` proofs were regenerated on A4's exact CNF (same SHA-256 at n = 108): M3(n) = ∅ for n = 3..97 and
+   n = 108 and N3(a) = ∅ for a = 2..33, 35, 40 now have CaDiCaL DRAT proofs checked by drat-trim
+   (`DRAT_CERTIFIED_FINITE_RESULT`, CNF encoding trusted; manifest `results/P05/drat/manifest.csv`). This does not
+   change the frozen package or the Main Theorem.

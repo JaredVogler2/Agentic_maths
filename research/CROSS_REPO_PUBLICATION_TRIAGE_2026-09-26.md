@@ -59,3 +59,17 @@ All other lanes are paused unless a new externally verified lead changes this tr
   literature. Paper draft: `agentic_science/labeling_conjectures/paper/PAPER_DRAFT.md`. The one remaining gate item
   is a MathSciNet/zbMATH or expert prior-art check.
 * P05 remains `EXPERT_REVIEW_READY` and is unchanged. P03 and P06 are claimed by other sessions and were not touched.
+
+## Addendum 2026-09-27, about 04:30 UTC (scheduled run)
+* **P05 supplementary DRAT certification (PR #100, carried by PR #101).** The M3 and N3 non-existence side results
+  now have DRAT proofs.
+  * All 92 archived proofs were re-checked independently: 92 OK.
+  * A new SAT-free backtracker confirms M3 = ∅ for n ≤ 55.
+  * The frozen Main Theorem package is unchanged.
+* **Tree-labelling package, prior-art correction.** Truszczyński's conjecture already has a prior exhaustive bound,
+  **n ≤ 9**: Doma's 1991 McMaster M.S. thesis, as reported by Arumugam–Bagga (J. Indones. Math. Soc. 2011).
+  * The earlier "no computational bound found" statement (addendum above) is therefore withdrawn.
+  * The claim is now an extension from 9 to 18. It is still the largest relative extension in the package.
+* **Tree-labelling package, n = 18.** PR #11 extended the Truszczyński result to n ≤ 18. It is merged together with
+  main's parallel EXP-004 line, and n = 18 was re-run with the second pipeline and checker (Agentic_solvers,
+  branch `claude/adoring-davinci-bl1mxn`).
