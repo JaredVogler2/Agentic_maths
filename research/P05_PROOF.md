@@ -4,7 +4,7 @@
 |---|---|
 | Main Theorem (§8), Theorems A and B | **computer-assisted theorem, proposed new result pending independent human expert review**: the proof is complete given the finite Lemma (H), and (H) is explicitly verified (next row). Status `EXPERT_REVIEW_READY` (2026-09-26) |
 | (H): the 351 certificate files of §5 | `VERIFIED_FINITE_RESULT` |
-| Non-existence results (§10.2) | not used in the proof; P: `VERIFIED_FINITE_RESULT`; M3 and N3: `TWO_SOLVER_FINITE_RESULT` |
+| Non-existence results (§10.2) | not used in the proof; P: `VERIFIED_FINITE_RESULT`; M3 and N3: `DRAT_CERTIFIED_FINITE_RESULT` (2026-09-27, `research/P05_DRAT_CERTIFICATION_2026-09-27.md`) |
 | Novelty (§12) | Main Theorem: `NO_PRIOR_STATEMENT_FOUND_2026-09-25`, hence `APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW`; the divisible-by-3 statement of §10.1: `PARTIAL_PRIOR_ART` |
 | Publication status | `EXPERT_REVIEW_READY` (2026-09-26): all autonomous gates closed (`research/P05_AUTONOMOUS_HANDOFF_CHECKLIST.md`); not peer reviewed, not priority-confirmed, not a public solved claim |
 
@@ -671,8 +671,8 @@ R2; the re-runs of 2026-09-24).
 | statement | label | evidence |
 |---|---|---|
 | no cover at all (any moduli ≥ 2) for 1 ≤ n ≤ 10 and 12 ≤ n ≤ 16; in particular no P cover | `VERIFIED_FINITE_RESULT` | trivial for n ≤ 2. For 3 ≤ n ≤ 24: two independent complete enumerations, a brute force and CP-SAT solution enumeration (`tests/p05/test_verifiers.py`, table in `verifiers/P05_VERIFIERS.md`); reviewer R2's C enumerator `enum_x.c` and a CaDiCaL 1.5.3 model count `sat_count.py`, both re-run on 2026-09-24 (0 covers at 12–16 and at 3–10, 2 at n = 11) and recorded in the ledger; the enumerations of audits A1, A4 and A5 |
-| M3(n) = ∅ for n ≤ 97 and n = 108 | `TWO_SOLVER_FINITE_RESULT` | CP-SAT, OR-Tools 9.15 (ledger; 17 ≤ n ≤ 97 and 108). CaDiCaL 1.5.3 with R2's residue encoding (3 ≤ n ≤ 97 and 108; re-run on 2026-09-24 and recorded in the ledger, one appended line per n). Audit A4's own CNF with CaDiCaL 1.9.5 (3..97, 108) and Kissat 4.0.4 (108). For 3 ≤ n ≤ 97 also a method with no SAT solver (lane masks, `research/P05_M3_THEOREM.md` §6.3), and for n ≤ 49 a short proof by hand from two finite facts. For n ≤ 16 it follows from the first row, since both covers of length 11 contain the moduli 4 and 5 |
-| N3(a) = ∅ for 11 ≤ a ≤ 33, a = 35 and a = 40 | `TWO_SOLVER_FINITE_RESULT` | CP-SAT (ledger). CaDiCaL 1.5.3 with R2's residue encoding, and reviewer R1's complete C enumeration, both re-run on 2026-09-24 and recorded in the ledger; within 11 ≤ a ≤ 40 both find N3 non-empty exactly at a = 34 and 36–39 |
+| M3(n) = ∅ for n ≤ 97 and n = 108 | `DRAT_CERTIFIED_FINITE_RESULT` (2026-09-27; previously `TWO_SOLVER_FINITE_RESULT`) | CP-SAT, OR-Tools 9.15 (ledger; 17 ≤ n ≤ 97 and 108). CaDiCaL 1.5.3 with R2's residue encoding (3 ≤ n ≤ 97 and 108; re-run on 2026-09-24 and recorded in the ledger, one appended line per n). Audit A4's own CNF with CaDiCaL 1.9.5 (3..97, 108) and Kissat 4.0.4 (108). For 3 ≤ n ≤ 97 also a method with no SAT solver (lane masks, `research/P05_M3_THEOREM.md` §6.3), and for n ≤ 49 a short proof by hand from two finite facts. For n ≤ 16 it follows from the first row, since both covers of length 11 contain the moduli 4 and 5 |
+| N3(a) = ∅ for 11 ≤ a ≤ 33, a = 35 and a = 40 | `DRAT_CERTIFIED_FINITE_RESULT` (2026-09-27; previously `TWO_SOLVER_FINITE_RESULT`) | CP-SAT (ledger). CaDiCaL 1.5.3 with R2's residue encoding, and reviewer R1's complete C enumeration, both re-run on 2026-09-24 and recorded in the ledger; within 11 ≤ a ≤ 40 both find N3 non-empty exactly at a = 34 and 36–39 |
 
 No UNSAT proof certificate (DRAT/LRAT) is part of the repository. An unmerged re-run of audit A4
 (scratch directory `a4/run3/`, 2026-09-24, about 18:26–18:42 UTC; not committed and not reviewed)

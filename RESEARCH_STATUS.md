@@ -48,7 +48,7 @@ statement found; specialist bibliographic confirmation required), and the "every
   M3 109–326, P 17–108; `results/P05/verification/H351_manifest.sha256`). Proposed new result pending independent
   human expert review; status `EXPERT_REVIEW_READY` (2026-09-26). Stronger
   candidate (`research/P05_M3_THEOREM.md`): all moduli divisible by 3 for 98 <= n <= 107 and every n >= 109; candidate
-  characterisation "exactly n >= 98 except 108", whose non-existence side is a `TWO_SOLVER_FINITE_RESULT`. Novelty
+  characterisation "exactly n >= 98 except 108", whose non-existence side is a `DRAT_CERTIFIED_FINITE_RESULT` since 2026-09-27 (`research/P05_DRAT_CERTIFICATION_2026-09-27.md`; encoding trusted). Novelty
   (since 2026-09-25):
   * the Main Theorem is `NO_PRIOR_STATEMENT_FOUND_2026-09-25`, hence `APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW`; only
     expert review is pending;
