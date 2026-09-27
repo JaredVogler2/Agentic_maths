@@ -76,3 +76,21 @@ All other lanes are paused unless a new externally verified lead changes this tr
 * **Tree-labelling package, C1 to n = 23** (Agentic_solvers PR #13, merged 2026-09-27). Super edge-magic trees were
   certified for n = 23 (14,828,074 trees, phase-1 binary, Rust checker PASS). EXP-004 also finished its n = 18 run.
   Package headline: C1 n ≤ 23, C2 n ≤ 24, T n ≤ 18.
+
+## Addendum 2026-09-27, afternoon (scheduled run)
+* **New P05 side results in the opposite direction** (the frozen P05 package is unchanged). Every IRDCS of length n
+  has minimum modulus ≤ ((2√10 − 4)/9)(n + 1) + 2.16.
+  * This is proved by an explicit LP-dual ("tent") certificate. It is `PROOF_DRAFT`: analytic for n ≥ 376, exact
+    certificates below that.
+  * It raises the lower bound on the least length L(M) from 2M + 6 (Emanuel 2011, Lemma 5.1) to about 3.87·M.
+  * Exact L(M) for 10 ≤ M ≤ 25 shows that the 4M − 3 pattern of Emanuel's table fails from M = 18 (e.g. L(18) = 68,
+    L(24) = 91).
+  * Emanuel's Conjecture 5.1 (existence at length 4M − 3) was checked for 10 ≤ M ≤ 44, including M = 20, which the
+    thesis left open.
+  * New conjecture: L(M) ~ ((6 + 3√10)/4)·M.
+  * Decision: **YES, expert-review candidate** (a short note, or a section of the P05 paper). Remaining gates: human
+    review of the proof, the DRAT check of the single CP-SAT-only step (M = 17, n = 64), and a specialist prior-art
+    check.
+  * Details: `research/P05_MINMOD_LOWER_BOUND_2026-09-27.md`.
+* Agentic_solvers was reviewed. Its packages are unchanged and are being extended by other sessions (tree labelling:
+  C1 ≤ 23, C2 ≤ 24, T ≤ 18).
