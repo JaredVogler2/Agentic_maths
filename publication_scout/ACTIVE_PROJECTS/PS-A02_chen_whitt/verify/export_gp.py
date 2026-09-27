@@ -9,6 +9,11 @@ rows = []
 for r in json.load(open(f"{src}/cw_counterexamples.json")):
     sense = 1 if r["tag"][0] == "U" else -1
     rows.append(f'["{r["tag"]}",{r["n"]},{r["k"]},{sense},{law(r["F"])},{law(r["G"])},{law(r["F_ext"])},{law(r["G_ext"])}]')
+extra = f"{src}/cw_counterexamples_n2_extra.json"
+if os.path.exists(extra):
+    for r in json.load(open(extra)):
+        sense = 1 if r["tag"].endswith("upper") else -1
+        rows.append(f'["{r["tag"]}",{r["n"]},{r["k"]},{sense},{law(r["F"])},{law(r["G"])},{law(r["F_ext"])},{law(r["G_ext"])}]')
 open("certificates/finite.gpdata", "w").write("\n".join(rows) + "\n")
 rows = []
 for fn in sorted(glob.glob(f"{src}/cw_steady_*.json")):

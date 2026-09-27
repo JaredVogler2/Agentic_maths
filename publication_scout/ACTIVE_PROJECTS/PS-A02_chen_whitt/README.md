@@ -32,15 +32,19 @@ Chen & Whitt (2021a).
 
 ## 2. Claims (k = 2 and 3)
 
-| inequality | finite n (smallest n found) | steady state n = ∞ |
+| inequality | finite n (k = 2; smallest n) | steady state n = ∞ (certified, k = 2 and/or 3) |
 |---|---|---|
-| (a)-upper | fails, n = 2 (G = G_u) | **fails** (G = G_0): 124 certified cases (`cw_steady_upperG0.json`) |
-| (a)-lower | fails, n = 3 (G = G_0) | not yet found (search running) |
-| (b)-upper | fails, n = 3 (F = F_0) | not yet found (search running) |
-| (b)-lower | fails, n = 2 (F = F_u) | **fails**: the n = 2, 3, 4 certificates persist (`cw_steady_check.json`); also the historical example E[W²] = 55.8892 (G_0) > 55.8043 (G) |
-| (c)-upper | fails, n = 2 | not yet found (search running) |
-| (c)-lower | fails, n = 2 | **fails** (same pairs as (b)-lower) |
-| n = 1 (all six) | holds in every test (consistent with the Tchebycheff-system argument) | — |
+| (a)-upper | **fails at n = 2** (G = G_u; exact) | **fails**, both with G = G_0 (124 certified cases) and with G = G_u |
+| (a)-lower | **fails at n = 2** (random G; exact) | **fails** (G = G_0, F varied; e.g. 13.07955 < 13.07987) |
+| (b)-upper | **fails at n = 2** (F = F_u; exact, +1.7 %) | **fails** (F = F_0, G varied; e.g. 8.31703 > 8.31543) |
+| (b)-lower | **fails at n = 2** (F = F_u; exact) | **fails** (certificates persist at n = ∞; also 55.8892 (G_0) > 55.8043 (G)) |
+| (c)-upper | **fails at n = 2** (exact) | **fails** (e.g. 54.70646 > 54.70487 at (F_0, G_u)) |
+| (c)-lower | **fails at n = 2** (exact) | **fails** |
+| n = 1 (all six) | holds in every test, consistent with the Tchebycheff-system argument (a positive control) | — |
+
+Every finite-n entry is an exact rational certificate verified independently by GP brute force (17 in total). Every
+n = ∞ entry is an Arb-certified interval, cross-checked by GP `polroots` (129 in the current export, more in the
+search logs).
 
 Clean examples, with values exact at finite n:
 * **(a)-upper and (c)-upper, n = 2, k = 2.** c_a² = 1, M_a = 3, ρ = 1/2, c_s² = 2, M_s = 4, G = G_u = {1/6: 9/11, 2: 2/11}.
@@ -69,7 +73,7 @@ Clean examples, with values exact at finite n:
 
 ## 4. Open items
 
-1. Steady-state searches for (c)-upper, (b)-upper and (a)-lower; if none is found, a more aggressive search over G.
+1. (done) Steady-state violations were found for all six inequalities.
 2. Mechanism at n = 2 (explicit formula for E[W_2^k] as a quadratic form in F): why the two-point laws are not extremal.
 3. Which statements survive: n = 1 (classical); whether (c)-upper holds at n = ∞; smooth (density) versions.
 4. Novelty: Yan Chen's 2022 dissertation (anti-bot wall; not read) and the 2021a paper (paywall) — expert/human check.
