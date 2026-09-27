@@ -7,7 +7,7 @@ IRDCS of length n can be, i.e. the least length L(M) of an IRDCS with minimum mo
 | # | result | label |
 |---|---|---|
 | A | **Theorem LB.** Every IRDCS of [1, n] has minimum modulus M ≤ λ(n + 1) + 2.16, where λ = (2√10 − 4)/9 ≈ 0.25828. Equivalently, L(M) ≥ ((6 + 3√10)/4)(M − 2.16) − 1 > 3.8717·M − 9.37. | `PROOF_DRAFT`. Two independent agent audits found it sound: `research/P05_MINMOD_LB_AUDIT_2026-09-27.md` (PR #107) and the red-team section below. The proof is analytic for n ≥ 376. For 2 ≤ n ≤ 376 it uses exact rational certificates (375 of them, all checked after the M′ fix). |
-| B | **Exact least lengths L(M) for 10 ≤ M ≤ 25** (table below). L(M) = 4M − 3 for 10 ≤ M ≤ 17, L(M) = 4M − 4 for 18 ≤ M ≤ 23, and L(M) = 4M − 5 for M = 24, 25. | `VERIFIED_FINITE_RESULT`. Upper bounds are covers accepted by the independent Python and C verifiers. Lower bounds are exact rational LP-dual certificates. The one case where the LP is feasible, M = 17 and n = 64, is closed by an exact branch-and-bound tree with LP-dual leaves (`bb_N064_M017.json.gz`, re-checked). |
+| B | **Exact least lengths L(M) for 10 ≤ M ≤ 31 and M = 33, 35, 37, 38, 39** (tables below). L(M) = 4M − 3 for 10 ≤ M ≤ 17, L(M) = 4M − 4 for 18 ≤ M ≤ 23, L(M) = 4M − 5 for 24 ≤ M ≤ 31, and L(M) = 4M − 6 for M = 33, 35, 37, 38, 39. | `VERIFIED_FINITE_RESULT`. Upper bounds are covers accepted by the independent Python and C verifiers. Lower bounds are exact rational LP-dual certificates. The one case where the LP is feasible, M = 17 and n = 64, is closed by an exact branch-and-bound tree with LP-dual leaves (`bb_N064_M017.json.gz`, re-checked). |
 | C | **Conjecture 5.1 of Emanuel's thesis holds for 10 ≤ M ≤ 60.** An IRDCS of length exactly 4M − 3 with minimum modulus exactly M exists at every such M. The thesis did this for M < 20 and found no example at M = 20. | `VERIFIED_FINITE_RESULT` (certificates in `certs51/`; the run continues beyond 60). |
 | D | **New conjecture.** L(M) = ((6 + 3√10)/4)·M + O(1) ≈ 3.8717·M. So the "4M − 3" pattern of Emanuel's table is not the asymptotic least length. | `CONJECTURE`, supported by B and by the LP thresholds below. |
 
@@ -126,7 +126,7 @@ exactly for every N in [377, 3000] and checks its side conditions: 0 failures. S
 eight (n, M) for which covers are known: n = 4M − 3 with M = 10, 11, 12, 14, 18, and (17, 4), (18, 5), (22, 6). The
 certificate search finds no positive certificate for any of them, as it must not.
 
-## B. Least lengths L(M), 10 ≤ M ≤ 25
+## B. Least lengths L(M), 10 ≤ M ≤ 40
 `least_length.py` scans n upward from Theorem LB's bound.
 1. If the LP relaxation is infeasible at n, there is no cover at n. `lp_exact.py` re-proves every such step with an
    exact rational dual certificate (Lemma 1), so these steps do not rely on the LP solver.
@@ -141,15 +141,35 @@ certificate search finds no positive certificate for any of them, as it must not
 | 4M − L(M) | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 4 | 4 | 4 | 4 | 4 | 4 | 5 | 5 |
 
 * M ≤ 15 agrees with Emanuel's table.
-* **M = 28, 29, 30 (`least_length_fast.py`):** L(28) = 107, L(29) = 111, L(30) = 115, i.e. 4M − 5 each time.
-  * In each case every smaller n from Theorem LB's bound up has an exact LP dual certificate.
-  * At the threshold, M = 28 was solved by generic CP-SAT; M = 29 and 30 were solved by the template model in a few
-    seconds.
-  * So L(M) equals the LP threshold here too.
-  * M = 27 is open in the same way as M = 26: L(27) ∈ {103, 104, 105}.
-* M = 26 is not settled. The LP is exactly infeasible for n ≤ 98, and at n = 99 CP-SAT (1200 s) and the relaxed
-  template model returned UNKNOWN. So L(26) ∈ {99, 100, 101}, with 101 = 4M − 3 realised
-  (`least_length_fast.jsonl`).
+* **M = 26..39 (`least_length_fast.py`, `template_defect.py`; updated by the scheduled run of 2026-09-27 evening).**
+  For every M in this range, every n from Theorem LB's bound up to the LP threshold − 1 has an exact LP dual
+  certificate. The cover at the threshold was accepted by both the Python and the C verifier.
+
+  | M | 26 | 27 | 28 | 29 | 30 | 31 | 33 | 35 | 37 | 38 | 39 |
+  |---|---|---|---|---|---|---|---|---|---|---|---|
+  | L(M) | **99** | **103** | 107 | 111 | 115 | 119 | **126** | **134** | **142** | **146** | **150** |
+  | 4M − L(M) | 5 | 5 | 5 | 5 | 5 | 5 | 6 | 6 | 6 | 6 | 6 |
+  | found by | defect template, 8 s | defect template, 40 s | CP-SAT | template | template | template | template | template | defect template | defect template | template |
+
+  * **L(26) = 99 and L(27) = 103** were open before this run. The plain template needs r = n − 3(T − M) to be even,
+    where T = ⌈(n + 1)/3⌉, so it does not apply at these thresholds. `template_defect.py` keeps the template's
+    structure: the moduli form a consecutive block [M, U]; there are triples below T and pairs above T; at most D
+    moduli carry a different number of points (2, 3 or 4). With D = 1 it solved both cases. In both covers the single
+    defect is the modulus T carrying a triple: (16, 34) for M = 26, and (16, 35) for M = 27.
+    Certificates: `certs/M026_n99_defect.json` and `certs/M027_n103_defect.json`.
+  * L(M) = 4M − 6 for M = 33, 35, 37, 38, 39, so the gap 4M − L(M) keeps growing, as Conjecture D predicts.
+  * **Open:** M = 32, 34, 36. The LP thresholds are 122, 130 and 138. At the threshold the template, the one-defect
+    template and CP-SAT all failed within 300 s. For M = 32 the one-defect template is proved infeasible. So
+    L(32) ∈ [122, 125], L(34) ∈ [130, 133] and L(36) ∈ [138, 141]; the upper ends come from the Conjecture 5.1
+    covers in `certs51/`.
+  * **M = 40: the second integrality gap (after M = 17).** The LP relaxation is feasible at n = 153, and every smaller
+    n has an exact LP dual certificate. CP-SAT reports n = 153 INFEASIBLE in about 2 s. n = 154 is UNKNOWN (300 s),
+    and n = 155 has a cover (`certs/M040_n155.json`, both verifiers). So L(40) ∈ {154, 155}, provided the CP-SAT
+    infeasibility at 153 is confirmed. `bb_exact.py 153 40` did not finish in 50 minutes, so the exclusion of 153
+    is **not** exactly certified. The status is: L(40) ∈ [153, 155] exactly, and L(40) ∈ {154, 155} if CP-SAT is
+    trusted. Next step: a DRAT proof, or a longer branch-and-bound run.
+  * The one-defect model with D = 2 (3 workers, 500 s each) also returned UNKNOWN for M = 32, 34 and 36
+    (`template_defect.jsonl`).
 * For every M in the table except M = 17, the LP relaxation is infeasible at every n < L(M). So L(M) equals the least
   n at which the LP relaxation is feasible: the integrality gap is zero.
 * For M = 17, the LP is already feasible at n = 64. CP-SAT reports n = 64 INFEASIBLE in about 4 s. CaDiCaL on the
