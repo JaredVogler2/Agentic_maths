@@ -1,7 +1,7 @@
 # Deep dive PS-L032 — Birnbaum-importance pattern conjectures for Lin/Con/k/n systems
 
-**Date:** 2026-09-27 (orchestrator). **Status after this dive:** `CANDIDATE_COUNTEREXAMPLE` for conjecture (2.34)
-(exact, two independent implementations agree); `VERIFIED_FINITE_RESULT` (exact, all p ∈ (0,1)) for conjectures
+**Date:** 2026-09-27 (orchestrator; updated 11:40 UTC). **Status after this dive:** `INDEPENDENTLY_VERIFIED_CANDIDATE` for
+the finite counterexamples to conjecture (2.34) (exact; three implementations agree); `PROOF_DRAFT` for failure for every k ≥ 3; `VERIFIED_FINITE_RESULT` (exact, all p ∈ (0,1)) for conjectures
 (2.32), (2.33), (2.35)–(2.39) on the ranges below. Not peer reviewed; no human has checked it.
 
 ## 1. Frozen statement
@@ -44,27 +44,38 @@ Openness: `OPEN_CONFIRMED_AS_OF_2026-09-27` for (2.34) as far as accessible sour
   with `bi.py` on 8,815 (n, k, i) cases; brute-force enumeration of all 2^n states agrees on small cases.
 * Yao's range reproduced exactly: k = 3..20, 2k+1 ≤ n ≤ 10k+1: 125,934 checks, **0 failures** (uniform checks now
   cover all p ∈ (0,1), not only a 0.01 grid).
-* Extended range k = 3..12, n ≤ min(30k+1, 400) (`run_k3-12_f30.log`, `conj_k3-12_f30.jsonl`): **(2.34) fails** for
-  every k tested, first at (k, n) = (3, 72), (4, 78), (5, 96), (6, 114), (7, 134), (8, 166), (9, 188); e.g. k = 3,
-  n = 72: I(36) < I(34) = I(11k+1) exactly, relative gap 1.96e−14 (strict, not a tie; verified by both
-  implementations). Failures always involve i near n/2 and t ≈ 9–11; gaps shrink from ~1e−14 (k = 3) to ~1e−29
-  (k = 9) — invisible to double-precision studies. All other conjectures: 0 failures in the range computed so far.
-* Mechanism (hypothesis, to be proved): at p = 1/2, R(m) = Σ_j c_j λ_j^m over roots of x^{k+1} − x^k + 2^{−(k+1)};
-  far from the ends, I_n(i) − I_n(j) is governed by the subdominant complex roots, so its sign oscillates with an
-  exponentially small amplitude. This predicts failure of (2.34) for every k ≥ 3 and infinitely many n.
+* Extended range k = 3..12, n ≤ min(30k+1, 400) (`run_k3-12_f30.log`, `conj_k3-12_f30.jsonl`, completed
+  2026-09-27 11:08 UTC): 774,792 exact checks; **(2.34) fails for every k tested (24,476 failing (n, k, i, t))**, first at
+  (k, n, i, tk+1) = (3, 72, 36, 34), (4, 78, 39, 37), (5, 96, 48, 46), (6, 114, 57, 55), (7, 134, 67, 64), (8, 166, 83, 81),
+  (9, 188, 94, 91), (10, 227, 113, 111), (11, 256, 128, 122), (12, 298, 149, 145). For k ≤ 10 and k = 12, **every** n from the
+  first failure up to the cap fails. All other conjectures ((2.32), (2.33), (2.35)–(2.39)): 0 failures.
+* `verify_fail_strict.py` (third implementation: the reliability recursion in rationals at p = 1/2, no polynomials)
+  re-checks all 24,476 failures: all are **strict** reversals (0 ties); the counting DP agrees on a random sample of 300.
+  Largest relative gaps per k: 2.4e−14 (k = 3), 1.5e−14 (4), 1.2e−16 (5), 5.7e−19 (6), 1.4e−21 (7), 4.8e−26 (8),
+  4.3e−29 (9), 1.5e−34 (10), 7.7e−40 (11), 1.4e−44 (12) — below double precision for k ≥ 5, which explains why grid
+  studies in floating point could not see them.
+* Mechanism (`binet_sign.py`; derivation in the active-project notes, status `PROOF_DRAFT`, not checked by a human):
+  at p = 1/2, R(m) = N_k(m)/2^m with N_k the k-bonacci counts; write R(m) = c λ^m (1 + e(m)) with λ = φ_k/2. Then for
+  i = ⌊n/2⌋ and fixed j = tk+1, q (I_n(i) − I_n(j)) / (c λ^(n−1)) → −c e(tk) as n → ∞. So (2.34) fails for all large n
+  whenever e(tk) > 0 for some t ≥ 2. Using y^k = 1/(2 − y) for the k-bonacci roots, e(tk) = Σ_j d_j w_j^t with
+  w_j = (2 − φ_k)/(2 − y_j); the dominant w_j comes from the unique non-real conjugate pair of largest modulus (roots of
+  equal modulus must be conjugate; the negative root for even k has the smallest modulus), so e(tk) changes sign
+  infinitely often. **Prediction check:** the first t with e(tk) > 0 is t = 11, 9, 9, 9, 9, 10, 10, 11, 12, 12 for
+  k = 3..12, which is the t of the first exact counterexample for every k except k = 11 (observed t = 11, where e(121) is
+  near its sign change). This turns the disproof into a theorem for all k ≥ 3 (to be written and checked).
 
 ## 4. Scores
 
 | criterion | score | evidence |
 |---|---|---|
 | Novelty opportunity | 4 | A 2002 conjecture, restated as open in 2011/2012, is disproved exactly; no later resolution found. |
-| Publication significance | 3 | Corrects a published conjecture and explains why numerical studies missed it; the reversals are exponentially small, so reviewers may see the correction as technical unless paired with the asymptotic theorem. |
+| Publication significance | 4 | Disproves a 2002 conjecture for every k ≥ 3 (theorem draft) with a clean mechanism (k-bonacci Binet error signs) and explains why double-precision studies missed it; still a niche topic. |
 | LLM/coding-agent tractability | 5 | Found within an hour; the asymptotic proof is standard linear-recurrence analysis. |
 | Verification strength | 5 | Exact integer/rational arithmetic, two independent implementations, positive controls. |
 | Compute feasibility | 5 | Minutes on one CPU. |
 | Data accessibility | 5 | Synthetic. |
 | Time to first falsifiable result | 5 | Done. |
-| Path to minimum publishable unit | 4 | Certified counterexamples + exact verification of the other seven conjectures on large ranges + mechanism; a theorem would strengthen it. |
+| Path to minimum publishable unit | 5 | Exact counterexamples for k = 3..12, a theorem draft for all k ≥ 3, and exact verification of the other seven conjectures over large ranges. |
 | Prior-art saturation risk (5 = low) | 4 | Niche, little activity since 2012; the journal version and the Kuo–Zhu book still need checking. |
 | Venue fit | 4 | IEEE Trans. Reliability, Naval Research Logistics, Reliability Eng. & System Safety, OR Letters, Statistics & Probability Letters. |
 | Reproducibility | 5 | Pure Python + python-flint; deterministic. |
