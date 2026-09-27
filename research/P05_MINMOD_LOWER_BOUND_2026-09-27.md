@@ -141,6 +141,12 @@ certificate search finds no positive certificate for any of them, as it must not
 | 4M − L(M) | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 4 | 4 | 4 | 4 | 4 | 4 | 5 | 5 |
 
 * M ≤ 15 agrees with Emanuel's table.
+* **M = 28, 29, 30 (`least_length_fast.py`):** L(28) = 107, L(29) = 111, L(30) = 115, i.e. 4M − 5 each time.
+  * In each case every smaller n from Theorem LB's bound up has an exact LP dual certificate.
+  * At the threshold, M = 28 was solved by generic CP-SAT; M = 29 and 30 were solved by the template model in a few
+    seconds.
+  * So L(M) equals the LP threshold here too.
+  * M = 27 is open in the same way as M = 26: L(27) ∈ {103, 104, 105}.
 * M = 26 is not settled. The LP is exactly infeasible for n ≤ 98, and at n = 99 CP-SAT (1200 s) and the relaxed
   template model returned UNKNOWN. So L(26) ∈ {99, 100, 101}, with 101 = 4M − 3 realised
   (`least_length_fast.jsonl`).
