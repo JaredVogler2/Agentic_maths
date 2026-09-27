@@ -81,51 +81,200 @@ Status labels used: `LEAD`, `OPENNESS_UNCONFIRMED` only. No claim of SOLVED/NEW/
   - WebSearch small-m table -> arXiv 1303.1912 PDF full text; SIGACT review arXiv 2001.04698 PDF
   - WebSearch 'online makespan scheduling five machines OR six machines ... 2023-2025' -> no newer small-m improvement found
 
-### S3-02 — Exact integrality gap of the 2-edge-connected subgraph LP (2EC) for n = 11..13+ using the 2026 public subtour extreme-point lists
+### S1-03 — PSPLIB single-mode RCPSP J60/J90/J120 open instances (lower-bound race) - CROWDED, negative triage
 
-- **Subfield:** Integrality gaps (network design LPs: 2ECSS, subtour polytope)  |  **Status:** `LEAD`  |  **Confidence open:** medium  |  **Promise (1–5):** 4
-- **Question / gap:** Determine alpha^{2EC}_n = max ratio opt(2EC)/opt(2EC-LP) over metric costs on K_n exactly for n = 11, 12, 13 (and the half-integral restriction for n up to 16-18). Alexander–Boyd–Elliott-Magwood (ABEM) found it exactly only for n <= 10 (value 7/6 at n = 9, 10) and for 11 <= n <= 14 only over half-integer extreme points, using extreme-point lists now known to be incomplete for n = 11, 12. Conjecture 6 of ABEM: alpha^{2EC} = 6/5.
-- **Strongest known result:** 6/5 <= alpha^{2EC} <= 3/2 (asymptotic families reach 6/5: Carr–Ravi; ABEM family (6k+1)/(5k+1)). Exact alpha^{2EC}_n known for n <= 10 only (max 7/6 at n = 9, 10); half-integer-restricted values 7/6 for n = 11..14; ABEM note the ratio exceeds 7/6 at n = 16 (13/11 from their family).
-- **Why maybe unresolved:** Exact computation for n >= 11 was blocked by the lack of complete extreme-point lists of the subtour polytope; those lists (4,973 / 68,342 / 1,050,837 points for n = 11 / 12 / 13 per the WebFetch reading of Table 4) became public only in 2026, and Cook–Hougardy–Petrich treat only TSP.
-- **Minimal publishable improvement:** Exact alpha^{2EC}_n for n = 11, 12 (and 13 if compute allows) with per-instance rational certificates, plus half-integral values to n = 16-18; a check whether the ABEM half-integer table (n = 11..14) changes with the completed lists. Short journal note (ORL / Discrete Optimization / Math Prog Computation).
-- **Public data / benchmarks:** bonndata extreme-point lists (doi:10.60507/FK2/JK95PC); ABEM tables for n <= 14 as a reproduction baseline.
-- **Independent verification:** Yes: for each gap-attaining extreme point x*, publish the rational cost vector c (with c.x* = 1) and certify opt(2EC, c) by an exact ILP (small n) or combinatorial enumeration; the maximization over all x* is re-runnable from the public lists.
-- **Tools:** Python, HiGHS/SCIP (exact mode for final certificates), networkx, python-flint/fractions for rational checks  |  **Compute:** n = 11, 12: hours (5k and 68k LPs with cutting planes whose separation is a small min-cost 2EC ILP); n = 13: days on 4 CPUs (about 1.05M LPs); n >= 14 general: likely infeasible (17.7M points) unless symmetry/pruning works.
-- **Saturation:** Low for 2EC small-n gaps (ABEM 2006, Boyd–Legault 2017); TSP side is saturated.  |  **Competition 2024–26:** Medium: the Bonn group (Cook, Hougardy, Petrich) owns the data and could extend to 2EC; the IDSIA group (Mastrolilli, Vercesi) works on small-n gaps for other problems.
-- **Likely publication type:** Short computational note (ORL, Discrete Optimization, INFORMS J. Computing short paper) with public certificates.
-- **Reasons to reject quickly:** Result may simply confirm 7/6 or 6/5 patterns (still publishable as exact values, but modest). Need to confirm that ABEM's reformulation (max over SEP extreme points) is valid for 2EC with metric costs (parsimonious property) before building on it.
+- **Subfield:** Resource-constrained project scheduling (RCPSP); benchmark closure  |  **Status:** `LEAD`  |  **Confidence open:** high  |  **Promise (1–5):** 2
+- **Question / gap:** Close (prove optimal) any of the PSPLIB instances still without a proven optimum: per the 2025 OptalCP/FDS paper, 37 (J60), 66 (J90) and 290 (J120) instances were open at the time of their study; they closed 3 J120 instances.
+- **Strongest known result:** Open counts (Heinz-Vilim-Hanzalek 2025, Table 4 'Total' row for open instances): J60 37, J90 66, J120 290; their enhanced FDS closed 3 J120 instances and improved many lower bounds; seven further lower bounds were reported by another group [their ref 56].
+- **Why maybe unresolved:** Instances are genuinely hard; but the remaining ones are exactly those that CP Optimizer, OptalCP, LCG (Chuffed), CP-SAT and MIP groups have all failed on.
+- **Minimal publishable improvement:** Certified closure of several J60/J90 instances (optimal schedule + independently checkable infeasibility proof of makespan-1, e.g., DRAT/VeriPB proof from a SAT/pseudo-Boolean encoding).
+- **Public data / benchmarks:** PSPLIB (om-db.wi.tum.de/psplib) instance files and best-known tables
+- **Independent verification:** Upper bounds: yes (schedule check). Lower bounds: only with proof logging (VeriPB/DRAT) or by independent re-solve; CP solvers do not emit certificates by default.
+- **Tools:** CP-SAT, OptalCP (commercial), Chuffed/LCG, SAT solver with DRAT/VeriPB proof logging  |  **Compute:** CPU-weeks per hard J120 instance; J60 remainder likely similar
+- **Saturation:** high  |  **Competition 2024–26:** high: OptalCP/ScheduleOpt, IBM CP Optimizer, CP-SAT, metaheuristic groups (2025 hybrid heuristic, 2PGA)
+- **Likely publication type:** only as a by-product (e.g., certified-proof methodology paper); closure alone is unlikely to be publishable now
+- **Reasons to reject quickly:** Crowded benchmark race with a solver company; 4 CPUs is far below what others throw at it; low marginal publication value.
 - **Sources:**
-  - A. Alexander, S. Boyd, P. Elliott-Magwood (2006). *On the Integrality Gap of the 2-Edge Connected Subgraph Problem*. Technical report / manuscript, University of Ottawa (PDF on S. Boyd's web page). none (web PDF) — <https://www.site.uottawa.ca/~sylvia/publications/AlexanderBoydElliottmagwood2EC.pdf> — accessed 2026-09-27; inspection `full_text`; peer reviewed: unknown. Relevance: Baseline: exact alpha^{2EC}_n for n <= 10; half-integer-only values 7/6 for n = 11..14; states Conjecture 6 (6/5).
-  - W. Cook, S. Hougardy, M. Petrich (2026). *Extending Exact Integrality Gap Computations for the Metric TSP*. arXiv (submitted 13 Mar 2026, revised 8 Sep 2026). arXiv:2603.12995; data doi:10.60507/FK2/JK95PC — <https://arxiv.org/abs/2603.12995> — accessed 2026-09-27; inspection `full_text`; peer reviewed: unknown. Relevance: Complete lists of subtour-polytope extreme points for n <= 16 (half-integral n <= 18) on bonndata; finds the Boyd–Elliott-Magwood lists incomplete for n = 11, 12; treats only TSP.
-  - S. Boyd, P. Legault (2017). *Toward a 6/5 Bound for the Minimum Cost 2-Edge Connected Spanning Subgraph*. SIAM J. Discrete Math. (arXiv:1512.08070). arXiv:1512.08070 — <https://arxiv.org/abs/1512.08070> — accessed 2026-09-27; inspection `snippet`; peer reviewed: True. Relevance: Search snippet: conjecture alpha_2EC = 6/5, known 6/5 <= alpha_2EC <= 3/2; proves 6/5 for a half-integer family J.
+  - V. Heinz, P. Vilim, Z. Hanzalek (2025). *Reinforcement Learning for Search Tree Size Minimization in Constraint Programming: New Results on Scheduling Benchmarks*. arXiv (submitted to Computers & Industrial Engineering). arXiv:2508.20056 — <https://arxiv.org/abs/2508.20056> — accessed 2026-09-27; inspection `full_text`; peer reviewed: unknown. Relevance: state of open PSPLIB/JSSP instances in 2025; OptalCP (ScheduleOpt, a solver company) improves 226 of 393 open RCPSP lower bounds in 900 s each
+  - (PSPLIB hybrid heuristic authors; arXiv 2502.18330) (2025). *A hybrid heuristic algorithm for the resource-constrained project scheduling problem*. arXiv / SSRN 5178621. arXiv:2502.18330 — <https://arxiv.org/abs/2502.18330> — accessed 2026-09-27; inspection `snippet`; peer reviewed: unknown. Relevance: upper-bound side still moving in 2025 (new best-knowns for J90/J120)
+  - P. J. Stuckey et al. (LCG group page) (2012). *rcpsp max (results page for RCPSP and RCPSP/max by lazy clause generation)*. web page, University of Melbourne. n/a — <https://people.eng.unimelb.edu.au/pstuckey/rcpsp/> — accessed 2026-09-27; inspection `full_text`; peer reviewed: False. Relevance: historical LCG closures (2012) for PSPLIB and RCPSP/max; shows long-running race
 - **Verbatim quotes:**
-  - ABEM abstract: "we were able to overcome such difficulties and obtain the exact integrality gap for all values of n up to 10, and a tight lower bound for this gap for 11 ≤ n ≤ 14."
-  - ABEM: "Currently no example for which the integrality gap ratio is larger than 6/5 is known."
-  - ABEM: "Conjecture 6 The integrality gap α2EC for 2ECLP is 6/5."
-  - ABEM Table 2 (half-integer extreme points): n = 11, 12, 13, 14 all give α2EC_n = 7/6; "we know it grows higher than 7/6 for n = 16, since for k = 2 for the family of cost functions shown in Figure 1, we have n = 16, and opt(2EC)/opt(SEP) has value 13/11 > 7/6."
-  - Cook–Hougardy–Petrich: "for n=11 and n=12, the published lists of extreme points of the subtour polytope are incomplete: one extreme point is missing for n=11 and twenty-two extreme points are missing for n=12."
-  - Cook–Hougardy–Petrich: "We extend the enumeration of the extreme points of the subtour polytope to instances with up to n=16 vertices in the general case. Restricted to half-integral extreme points, we extend the enumeration to n=18."
+  - "Furthermore, using only a 900 s time limit per instance, the enhanced FDS improved the existing state-of-the-art lower bounds of 78 of 84 JSSP and 226 of 393 RCPSP standard open benchmark instances while also completely closing a few of them." (Heinz-Vilim-Hanzalek 2025, abstract)
+  - "Note that Table 4 does not account for seven new lower bounds just recently reported in [56], which, however, required much longer runtimes to be obtained." (ibid., Sec. 6)
+- **Scout notes:** Recorded as negative triage. A possibly publishable angle is proof-logged (VeriPB) closure of a few instances, which would be methodologically new for RCPSP, but it competes with the CP-proof-logging community (Gocht, Nordstrom, McCreesh et al.).
+- **Searches for this lead:**
+  - WebSearch 'PSPLIB J120 J90 J60 open instances closed optimality proven 2024 2025 ...' -> arXiv 2502.18330 hybrid heuristic; 2PGA arXiv 2506.21915
+  - WebFetch people.eng.unimelb.edu.au/pstuckey/rcpsp/ (2012 results page)
+  - WebSearch '"J120" "open instances" RCPSP ...' -> arXiv 2508.20056 (downloaded full text), Tesch 2020 cutting planes, sofdem.github.io/rcpsp
 
-### S3-03 — 1,2-TSP subtour-LP 10/9 conjecture: re-verify n <= 12 with complete extreme-point lists and extend to n = 13..16
+### S1-04 — Certified closure of the small-but-hard CV RCPSP dataset (Coelho-Vanhoucke 2020) and other OR&S datasets (RG30/RG300, sD, MMLIB)
 
-- **Subfield:** Integrality gaps (TSP special cases)  |  **Status:** `LEAD`  |  **Confidence open:** medium  |  **Promise (1–5):** 3
-- **Question / gap:** Qian–Schalekamp–Williamson–van Zuylen conjecture that the subtour-LP integrality gap for TSP with all costs in {1,2} is 10/9, and verified it computationally for n <= 12. Is the verification complete given that the then-available extreme-point lists were incomplete at n = 11, 12 (Cook–Hougardy–Petrich 2026), and does the 10/9 bound hold for n = 13..16?
-- **Strongest known result:** Gap <= 10/9 verified computationally for n <= 12 (Qian et al.); general upper bound 5/4 (Qian et al.), with further structured bounds by Mnich–Mömke; conjecture 10/9 open as far as the 2025–2026 searches show.
-- **Why maybe unresolved:** The conjecture needs a structural proof; the only computational evidence stops at n = 12 and was obtained before complete n = 11, 12 extreme-point lists existed.
-- **Minimal publishable improvement:** Certified verification that the 1,2-TSP gap is <= 10/9 for all n <= 14 (or 16), with the list of extreme points attaining 10/9, plus a note on whether the missing n = 11, 12 extreme points change anything; alternatively a counterexample (would be a major result).
-- **Public data / benchmarks:** bonndata extreme-point lists (doi:10.60507/FK2/JK95PC).
-- **Independent verification:** Yes: per extreme point x*, the worst 1,2-cost function is a finite combinatorial object; certificates are (x*, set of 1-edges, optimal tour cost) checkable by exact TSP on <= 16 nodes.
-- **Tools:** Python, OR-Tools CP-SAT or SCIP for the per-point worst-cost MIP, Concorde-free exact TSP DP for n <= 16  |  **Compute:** n = 13: about 1.05M extreme points x one small MIP each (days on 4 CPUs); n = 14: 17.7M points (weeks, needs pruning, e.g. only points whose support structure could beat 10/9).
-- **Saturation:** Low-moderate (a handful of papers 2011–2018).  |  **Competition 2024–26:** Low-medium: nobody visible working on 1,2-TSP small-n since 2018, but the Bonn data owners could do it quickly.
-- **Likely publication type:** Short note (ORL / Discrete Applied Math) bundled with S3-02 as 'further consequences of complete subtour extreme-point lists'.
-- **Reasons to reject quickly:** If the per-point worst-case MIP is expensive, n = 14 is out of reach; likely outcome is confirmation (moderate value).
+- **Subfield:** RCPSP / multi-mode RCPSP; benchmark closure with certificates  |  **Status:** `OPENNESS_UNCONFIRMED`  |  **Confidence open:** medium  |  **Promise (1–5):** 3
+- **Question / gap:** How many of the 623 CV instances (built to be 'impossible to solve' by 2020 branch-and-bound codes while being as small as possible) still lack a proven optimum, and can they be closed with CP-SAT/LCG/SAT plus proof logging? Same question for the other Ghent OR&S datasets (RG30, RG300, DC1/DC2, sD, MMLIB50/100/+) whose best-known tables are maintained via the 'SolutionsUpdate' tool.
+- **Strongest known result:** CV instances were unsolved by 2020 B&B codes; since then SAT-based methods (Coelho-Vanhoucke 2026) and CP (OptalCP, CP-SAT) have been applied; the current open count was not found in accessible sources.
+- **Why maybe unresolved:** The datasets are used mainly by the metaheuristic community (upper bounds); exact closure with certificates is rarely attempted outside the owners' group.
+- **Minimal publishable improvement:** A table closing a substantial fraction of the remaining CV / RG300 / MMLIB instances, each with an optimal schedule and a machine-checkable optimality proof (VeriPB/DRAT from a SAT/PB model), plus a note on which instance features resist closure.
+- **Public data / benchmarks:** Yes: Ghent OR&S datasets and best-known Excel files (projectmanagement.ugent.be/research/data); mmlib.eu
+- **Independent verification:** Schedules: trivial. Optimality: yes if proof logging is used (VeriPB for PB/CP, DRAT for SAT) or via independent re-solves with different solvers.
+- **Tools:** OR-Tools CP-SAT, a SAT solver with proof output (CaDiCaL/kissat + drat-trim), VeriPB, Python schedule checker  |  **Compute:** hours to days per batch on 4 CPUs for 30-activity CV instances; larger sets (RG300, MMLIB100) much harder
+- **Saturation:** medium  |  **Competition 2024–26:** moderate: dataset owners (Coelho-Vanhoucke SAT 2026), OptalCP; low from others
+- **Likely publication type:** Computers & OR / J. Scheduling short computational paper or data note
+- **Reasons to reject quickly:** If the 2026 SAT paper already closed nearly all CV instances, the lead collapses to RG300/MMLIB where 4 CPUs may not suffice. Pure benchmark closure has modest publication value unless paired with certificates or a method.
 - **Sources:**
-  - J. Qian, F. Schalekamp, D. P. Williamson, A. van Zuylen (2015). *On the integrality gap of the subtour LP for the 1,2-TSP*. Mathematical Programming (arXiv 2011, revised 2014; LATIN 2012). arXiv:1107.1630; doi:10.1007/s10107-014-0835-4 — <https://arxiv.org/abs/1107.1630> — accessed 2026-09-27; inspection `abstract`; peer reviewed: True. Relevance: States the 10/9 conjecture and the computational verification for at most 12 cities.
-  - M. Mnich, T. Mömke (2018). *Improved integrality gap upper bounds for traveling salesperson problems with distances one and two*. European J. Operational Research (arXiv:1312.2502). arXiv:1312.2502 — <https://arxiv.org/abs/1312.2502> — accessed 2026-09-27; inspection `snippet`; peer reviewed: True. Relevance: Later upper bounds (snippet: 5/4 with one additional cutting plane, 7/6 half-integral, 10/9 subcubic support).
-  - W. Cook, S. Hougardy, M. Petrich (2026). *Extending Exact Integrality Gap Computations for the Metric TSP*. arXiv. arXiv:2603.12995; data doi:10.60507/FK2/JK95PC — <https://arxiv.org/abs/2603.12995> — accessed 2026-09-27; inspection `full_text`; peer reviewed: unknown. Relevance: Complete extreme-point lists (n <= 16) that make the extension possible; reports the older lists missed 1 point (n = 11) and 22 points (n = 12).
+  - J. Coelho, M. Vanhoucke (2020). *Going to the core of hard resource-constrained project scheduling instances*. Computers & Operations Research 121:104976. 10.1016/j.cor.2020.104976 — <https://doi.org/10.1016/j.cor.2020.104976> — accessed 2026-09-27; inspection `abstract`; peer reviewed: True. Relevance: defines the CV set: small instances that current B&B cannot solve (623 instances per search snippets)
+  - J. Coelho, M. Vanhoucke (2026). *Comparing and extending satisfiability solution methods for the resource-constrained project scheduling problem*. Computers & Operations Research 186:107308 (open access CC BY). 10.1016/j.cor.2025.107308 — <https://doi.org/10.1016/j.cor.2025.107308> — accessed 2026-09-27; inspection `snippet`; peer reviewed: True. Relevance: dataset owners now attack their own sets with SAT (minimal forbidden sets vs covers); must be read to know how many CV instances remain open
+  - OR&S research group (M. Vanhoucke), Ghent University (2026). *Research data: project scheduling datasets (RG30, RG300, DC1, DC2, MT, PSPLIB, CV, sD, ..., MMLIB50/100/+, MSLIB, ASLIB, MPLIB)*. web page. n/a — <https://www.projectmanagement.ugent.be/research/data> — accessed 2026-09-27; inspection `full_text`; peer reviewed: False. Relevance: instance files + Excel of best-known solutions; SolutionsUpdate portal (http://solutionsupdate.ugent.be) returned HTTP 503 on 2026-09-27
+  - M. Kolter, M. Grunow, R. Kolisch (2025). *On Branch-and-Price for Project Scheduling*. arXiv. arXiv:2501.04563 — <https://arxiv.org/abs/2501.04563> — accessed 2026-09-27; inspection `full_text`; peer reviewed: unknown. Relevance: MMLIB50 lower-bound experiments (200 sampled instances); shows exact LBs for MRCPSP remain weak
 - **Verbatim quotes:**
-  - Qian et al. abstract: "We conjecture that when all edge costs $c_{ij}\in \{1,2\}$, the integrality gap is $10/9$."
-  - Qian et al. abstract: "When we do not make any assumptions on the structure of the optimal subtour LP solution, we can show that integrality gap is at most $5/4$"
-  - Qian et al. abstract: "We show computationally that the integrality gap is at most $10/9$ for all instances with at most 12 cities."
-  - Cook–Hougardy–Petrich: "for n=11 and n=12, the published lists of extreme points of the subtour polytope are incomplete: one extreme point is missing for n=11 and twenty-two extreme points are missing for n=12."
+  - "The purpose of this study is to create insight and understanding into what makes an RCPSP instance hard, and propose a new dataset that consists of a small set of instances that are impossible to solve with the algorithms currently existing in the literature. These instances should be as small as possible in terms of number of activities and resources..." (Coelho-Vanhoucke 2020, abstract via Semantic Scholar)
+  - "Download our 13 datasets... This folder contains an excel file with best known solutions." (OR&S data page, as rendered by WebFetch)
+- **Scout notes:** First action: download the CV set and the best-known Excel, run CP-SAT with 1 h/instance to measure how many are still open for us, and read Coelho-Vanhoucke 2026 (CC BY) to avoid collision.
+- **Searches for this lead:**
+  - WebSearch 'MMLIB50 MMLIB100 MMLIB+ ... open instances closed 2023-2025' -> arXiv 2501.04563 (full text), Ann. OR 2025 IP for MRCPSP (s10479-025-06572-1, not opened), mmlib.eu mention
+  - WebFetch projectmanagement.ugent.be/research/data (dataset list)
+  - WebFetch solutionsupdate.ugent.be/introduction -> HTTP 503
+  - WebSearch 'Coelho Vanhoucke CV dataset ... open' -> COR 2020 paper
+  - Semantic Scholar abstract of 10.1016/j.cor.2020.104976; OpenAlex cited-by list (43 works)
+  - WebSearch for the 2026 SAT paper abstract (snippet only; ScienceDirect 403 for WebFetch)
+  - WebSearch '"623" instances CV dataset ...' -> no closure count found
+
+### S1-05 — SALBP-1 / SALBP-2 open instances in the Otto et al. (2013) data set (n = 100..1000) - active race, moderate triage
+
+- **Subfield:** Assembly-line balancing (SALBP-1, SALBP-2); benchmark closure  |  **Status:** `LEAD`  |  **Confidence open:** high  |  **Promise (1–5):** 2
+- **Question / gap:** Prove optimality for the remaining open SALBP-1 instances (mainly Otto-1000, also the Kramer et al. 2017 n = 250/500/750 extensions) and SALBP-2 instances of the Otto sets (reported ~34% of very large SALBP-2 instances unsolved by the 2024 BBR).
+- **Strongest known result:** SALBP-I Otto sets: PrecPack (2026) and BBR variants (BBR12, BBR14, I-BBR20 of Li et al. 2020, R-BBR23 of Alvarez-Miranda et al. 2023) solve nearly all n <= 100 and many n = 1000 instances; SALBP-2 very large instances ~66% solved (2024 BBR, snippet).
+- **Why maybe unresolved:** Very large instances (1000 tasks) have tight but nonzero gaps; lower bounds are the bottleneck.
+- **Minimal publishable improvement:** Closure of a batch of open SALBP-2 Otto instances (or SALBP-1 Otto-1000) with a new lower-bounding idea; pure closure without a method is unlikely to be publishable given PrecPack.
+- **Public data / benchmarks:** Otto et al. 2013 sets (assembly-line-balancing.de), Kramer et al. 2017 extensions, PrecPack GitHub
+- **Independent verification:** Solutions: trivial. Lower bounds: LP/column-generation dual bounds can be checked with exact arithmetic (PrecPack already uses fixed-point safe duals).
+- **Tools:** C++ BBR/PrecPack, LP solver, CP-SAT  |  **Compute:** days to weeks for 1000-task instances
+- **Saturation:** medium-high  |  **Competition 2024–26:** high relative to niche size: PrecPack group (Sept 2026), Alvarez-Miranda et al. 2023, Li et al., Letelier et al. 2022, 2025 ILS heuristic
+- **Likely publication type:** C&OR / EJOR computational paper only if a new bounding method is included
+- **Reasons to reject quickly:** Fresh open-source competitor (Sept 2026) with far more engineering; 4-CPU budget insufficient for 1000-task closures.
+- **Sources:**
+  - S. Wang, Z. R. You, R. Baldacci, B. Mo, H. Qin, L. Wei, Z. Xu (2026). *PrecPack: An Efficient Open-Source Exact Solver for Bin Packing with Generalized Precedence Constraints*. arXiv (submitted to INFORMS J. Computing). arXiv:2609.17368 — <https://arxiv.org/abs/2609.17368> — accessed 2026-09-27; inspection `full_text`; peer reviewed: False. Relevance: Sept 2026 open-source exact solver covering SALBP-I, BPP-P, BPP-GP on the Otto sets; strongest current competitor; code MIT-licensed
+  - (authors not verified) (2024). *A branch, bound and remember algorithm for maximizing the production rate in the simple assembly line balancing problem*. Computers & Operations Research (pii S0305054824000698). pii S0305054824000698 — <https://www.sciencedirect.com/science/article/pii/S0305054824000698> — accessed 2026-09-27; inspection `snippet`; peer reviewed: True. Relevance: SALBP-2 on Otto sets; snippet: all small, 99.73% medium, 91.05% large and 65.9% very large instances solved (attribution in snippet ambiguous)
+  - A. Otto, C. Otto, A. Scholl (data set); page by assembly-line-balancing.de (2013). *Benchmark Data Sets by Otto et al. (2013)*. web page. n/a — <https://assembly-line-balancing.de/salbp/benchmark-data-sets-2013/> — accessed 2026-09-27; inspection `full_text`; peer reviewed: False. Relevance: data download; page gives no open-instance table
+  - N. Boysen, P. Schulze, A. Scholl (2022). *Assembly line balancing: What happened in the last fifteen years?*. European Journal of Operational Research. 10.1016/j.ejor.2021.11.043 — <https://doi.org/10.1016/j.ejor.2021.11.043> — accessed 2026-09-27; inspection `abstract`; peer reviewed: True. Relevance: survey with a research agenda (not read in full)
+- **Verbatim quotes:**
+  - "At n = 1000, it proves optimality for 319 instances with weights in {0,1} and 247 with weights in {0,1,2,3}, compared with 0 and 41 instances for CPLEX and 215 and 72 lower-..." (PrecPack arXiv:2609.17368, results on BPP-GP variants; text cut in extraction)
+  - "For each size, the set contains 21 classes of 25 instances, resulting in 525 instances; we refer to these groups as Otto-20, Otto-50, and so on." (PrecPack, Sec. 4.1)
+  - "Otto et al. (2013) defined a new challenging data set for SALBP-1 based on a full-factorial design of main problem parameters." (assembly-line-balancing.de data-set page)
+- **Scout notes:** Recorded mostly as negative triage. The generalized-precedence variants (BPP-P, BPP-GP) look less saturated than SALBP-I itself, but PrecPack just targeted them.
+- **Searches for this lead:**
+  - WebSearch 'SALBP-1 Otto ... very large 1000 tasks instances open ...' -> assembly-line-balancing.de pages, Morrison et al. 2014 EJOR, 2023 COR complexity paper, 2025 ILS
+  - WebFetch assembly-line-balancing.de/salbp/benchmark-data-sets-2013/ (no bounds table)
+  - OpenAlex search for BB&R 2014 paper (no abstract) and Boysen et al. 2022 survey (abstract)
+  - WebFetch assembly-line-balancing.de/salbp/ (no bounds)
+  - WebSearch 'SALBP-1 very large instances Otto dataset remaining open ... 2022-2024' -> PrecPack arXiv 2609.17368 (full text downloaded), COR 2024 SALBP-2 BBR (snippet)
+
+### S1-06 — Scheduling with testing (explorable uncertainty), single machine, sum of completion times: deterministic [1.8546, 2] / randomized [1.6257, 1.7453] gaps
+
+- **Subfield:** Online / explorable-uncertainty scheduling; competitive-ratio gaps  |  **Status:** `LEAD`  |  **Confidence open:** high  |  **Promise (1–5):** 2
+- **Question / gap:** Close or narrow the competitive-ratio gaps for 1|testing, t_j = 1|sum C_j in the adversarial model (deterministic: LB 1.8546, UB 2; randomized: LB 1.6257, UB 1.7453), and for arbitrary testing times (deterministic UB 2.3166, randomized UB 2.1523, no better lower bounds listed).
+- **Strongest known result:** Uniform testing times (t_j = 1): deterministic 1.8546 <= rho <= 2; randomized 1.6257 <= rho <= 1.7453 (Duerr et al.). Arbitrary testing times: deterministic UB 2.3166, randomized UB 2.1523 (ref [21] in Buld-Schulz; extended to weights by Buld-Schulz 2026). Makespan versions are tight (phi deterministic, 4/3 randomized).
+- **Why maybe unresolved:** Buld-Schulz (June 2026) explicitly list 'tightening the gaps between the lower and upper bounds for this model in general' as future work; no newer closure found.
+- **Minimal publishable improvement:** An improved deterministic lower bound above 1.8546 (e.g., from a computer-searched adversary family) or an improved lower bound for arbitrary testing times separating it from the uniform case; alternatively, a factor-revealing-LP based upper bound below 2 for t_j = 1.
+- **Public data / benchmarks:** None (theory).
+- **Independent verification:** Partly: adversary instance families with parameters can be checked with exact arithmetic for each algorithm decision; but lower bounds against ALL deterministic algorithms need a game argument, which is harder to certify mechanically than a single-instance computation.
+- **Tools:** Python/SymPy, LP (factor-revealing), game-tree search over discretized adversaries  |  **Compute:** hours to days
+- **Saturation:** medium  |  **Competition 2024–26:** moderate-high: Megow, Erlebach, Schulz, Albers, Kling/Li groups publish yearly in this niche
+- **Likely publication type:** theory conference (WAOA/ESA/APPROX) or Algorithmica/ORL note
+- **Reasons to reject quickly:** Continuous adversary strategies; bounds come from analytic families (n -> infinity), so finite computer search may not beat them; active expert competition.
+- **Sources:**
+  - F. Buld, A. S. Schulz (2026). *Scheduling with Testing: Competitive Algorithms for Minimizing the Total Weighted Completion Time in the Adversarial Model*. arXiv (extended version of FAW 2025, LNCS 15828). arXiv:2606.25166 — <https://arxiv.org/abs/2606.25166> — accessed 2026-09-27; inspection `full_text`; peer reviewed: unknown. Relevance: June 2026 state-of-the-art table of bounds for all variants; states gaps remain
+  - C. Duerr, T. Erlebach, N. Megow, J. Meissner (2020). *An adversarial model for scheduling with testing*. Algorithmica 82:3630-3675 (ITCS 2018 version 'Scheduling with explorable uncertainty'). arXiv:1709.02592 — <https://arxiv.org/abs/1709.02592> — accessed 2026-09-27; inspection `snippet`; peer reviewed: True. Relevance: source [10] of the uniform-testing bounds 1.8546/2 and 1.6257/1.7453
+  - (arXiv 2606.02029 authors, not verified) (2026). *Hardness of Obligatory-Test Scheduling on Multiple Machines*. arXiv. arXiv:2606.02029 — <https://arxiv.org/abs/2606.02029> — accessed 2026-09-27; inspection `snippet`; peer reviewed: False. Relevance: evidence of active 2026 research in the area
+- **Verbatim quotes:**
+  - Table 1 (Buld-Schulz 2026): "P j Cj Deterministic 1.8546 [10] 2 [10] 2.3166 [21] Randomized 1.6257 [10] 1.7453 [10] 2.1523 [21]" (columns: lower bound t_j = 1, upper bound t_j = 1, upper bound t_j arbitrary)
+  - "An interesting open question is whether there is a gap between the problem without job-dependent weights and the one with them. ... Hence, this remains a natural direction for future work, alongside tightening the gaps between the lower and upper bounds for this model in general." (Buld-Schulz 2026, conclusion)
+  - "No tight example for this bound of the Weighted (φ, 1)-PCP algorithm is currently known." (Buld-Schulz 2026, Sec. 2)
+- **Scout notes:** A smaller, cleanly finite sub-question: the tight competitive ratio of the specific Weighted (phi,1)-PCP algorithm lies in [2phi-1, 2phi] per Buld-Schulz; a computer search for bad instances of that fixed algorithm is finite and exactly checkable (worst-case instance search for a fixed algorithm is much easier than lower bounds against all algorithms).
+- **Searches for this lead:**
+  - WebSearch 'scheduling with testing explorable uncertainty deterministic competitive ratio lower bound 1.8546 ...' -> Duerr et al. ITCS 2018 / Algorithmica 2020, 2026 arXiv papers 2606.02029 and 2606.25166
+  - arXiv 2606.25166 PDF full text (bounds table + open questions)
+
+### S1-07 — Open complexity of 1|p_j(t) = 1 + alpha_j t|sum C_j (linearly deteriorating jobs, unit basic times): structure of optimal V-shaped schedules
+
+- **Subfield:** Time-dependent scheduling; complexity status and structural properties  |  **Status:** `LEAD`  |  **Confidence open:** high  |  **Promise (1–5):** 3
+- **Question / gap:** Is problem (P) = 1|p_j(t) = 1 + alpha_j t|sum C_j polynomially solvable or NP-hard? Open since Mosheiov (1991). Computationally tractable sub-questions: which V-shaped sequences are optimal for families such as the 'regular' instances a = (n+1, n, ..., 2); do published greedy/signature algorithms or cyclic-shift local search always find optima for small n; can a stronger necessary condition be discovered from exhaustive data?
+- **Strongest known result:** Optimal schedules start with the largest rate, are V-shaped and symmetric (Mosheiov 1991); search space reduced from O(n!) to O(2^(n-1)) and further by the Gawiejnowicz-Kurc 2020 necessary condition; FPTAS for rates bounded below (Ocetkiewicz 2010); polynomial special case (Kubale-Ocetkiewicz 2009); branch-and-bound (Ocetkiewicz 2013).
+- **Why maybe unresolved:** The 2020 paper states 'the time complexity of problem (P) is still unknown'; the 2025 EJOR survey by the same author cites it; OpenAlex shows no citing paper resolving it (7 citing works checked).
+- **Minimal publishable improvement:** A certified table of optimal schedules for structured families up to n ~ 40 via exact rational/integer DP over V-shapes, plus either (i) a new provable necessary condition or polynomial special case suggested by the data, or (ii) a counterexample to a published heuristic-optimality or structural claim. A full NP-hardness proof or polynomial algorithm would be a major result.
+- **Public data / benchmarks:** None needed; instances are sequences of rationals.
+- **Independent verification:** Yes: objective values are exact rationals via the recurrence C_j = 1 + a_j C_{j-1}; optimality for n <= ~35 via exhaustive V-shape enumeration (2^(n-1)) in exact integer arithmetic, re-run in a second language.
+- **Tools:** C/Rust with big integers or exact rationals, Python cross-check  |  **Compute:** minutes to days (2^(n-1) V-shapes; n = 40 needs pruning with the necessary conditions)
+- **Saturation:** low (one main group: Gawiejnowicz/Kurc, Ocetkiewicz)  |  **Competition 2024–26:** low
+- **Likely publication type:** J. Scheduling / ORL / DAM note (structural result or counterexample); major paper if complexity is settled
+- **Reasons to reject quickly:** The main question is a proof question; computation alone may only yield observations; values grow doubly fast (big numbers) so floating point cannot be trusted.
+- **Sources:**
+  - S. Gawiejnowicz, W. Kurc (2020). *New results for an open time-dependent scheduling problem*. Journal of Scheduling 23 (open access CC BY). 10.1007/s10951-020-00662-7 — <https://d-nb.info/1217407707/34> — accessed 2026-09-27; inspection `full_text`; peer reviewed: True. Relevance: states the complexity is unknown; gives Properties 1-3 (Mosheiov), a new necessary condition, numerical experiments n = 6..16, and future-work directions
+  - S. Gawiejnowicz (2020). *A review of four decades of time-dependent scheduling: main results, new topics, and open problems*. Journal of Scheduling 23:3-47. 10.1007/s10951-019-00630-w — <https://link.springer.com/article/10.1007/s10951-019-00630-w> — accessed 2026-09-27; inspection `metadata`; peer reviewed: True. Relevance: open-problem list (closed access, not read) - must be read for further conjectures
+  - S. Gawiejnowicz (2025). *Theory and methodology of time-dependent scheduling: Past, present and future*. European Journal of Operational Research (open access). 10.1016/j.ejor.2025.05.024 — <https://doi.org/10.1016/j.ejor.2025.05.024> — accessed 2026-09-27; inspection `abstract`; peer reviewed: True. Relevance: 2025 survey citing the 2020 paper; indicates the problem is still treated as open
+  - (authors not verified) (2023). *A note on exact algorithms and heuristics for generation of V- and Lambda-shaped sequences*. Computers & Industrial Engineering. 10.1016/j.cie.2023.109081 — <https://doi.org/10.1016/j.cie.2023.109081> — accessed 2026-09-27; inspection `metadata`; peer reviewed: True. Relevance: later related algorithmic work (V-shaped sequence generation)
+- **Verbatim quotes:**
+  - "Despite so long research history, the time complexity of problem (P) is still unknown. We only know that Properties 1–3 allow us to decrease the cardinality of the set containing all possible optimal schedules for (P) from O(n!) to O(2n−1). Hence, finding a new property for (P) is a challenging research task." (Gawiejnowicz-Kurc 2020, Sec. 2)
+  - "Future research may concern the status of time complexity of problem (P) or algorithms that effectively generate schedules satisfying the new necessary condition of optimality for the problem." (ibid., Sec. 7)
+  - "Property 3 (Mosheiov1991) If(aπ0, aπ1, . . . , aπn) ∈P(a◦) is an optimal schedule for problem (P), then it is V-shaped." (ibid., Sec. 2)
+- **Scout notes:** Good fit for exact computation + pattern discovery, low competition; weak point is that the headline question needs a proof. Pair with the closed-access 2020 review's open-problem list before committing.
+- **Searches for this lead:**
+  - WebSearch 'time-dependent scheduling open problem 1|p_j=1+b_j t|sum C_j ... Gawiejnowicz Kurc' -> J Sched 2020 paper (d-nb.info OA PDF), 2020 review
+  - d-nb.info PDF downloaded (full text)
+  - OpenAlex OA check for the 2020 review (closed)
+  - OpenAlex cited-by for 10.1007/s10951-020-00662-7 (7 works) + EJOR 2025 survey abstract
+
+### S1-08 — Independent computational audit of the Chen-Hall (arXiv, 23 Sep 2026) strong NP-hardness proof for 1|r_j, p_j = p|sum w_j T_j and its 3/2 - 1/(2N) phase-grid algorithm
+
+- **Subfield:** Complexity of equal-processing-time single-machine scheduling; verification of a fresh unrefereed claim  |  **Status:** `LEAD`  |  **Confidence open:** low  |  **Promise (1–5):** 2
+- **Question / gap:** Is the MAX-CUT reduction in Chen-Hall (2026) correct, i.e., for every graph does the constructed instance (quadratic number of jobs) have optimal total weighted tardiness equal to 'a constant minus a scaled cut value' as claimed by their normalization theorem? Is the claimed tight ratio 3/2 - 1/(2N) of the phase-grid assignment algorithm (for the shifted objective F + p sum w_j) valid on all small instances?
+- **Strongest known result:** Chen-Hall (2026, unrefereed) claim strong NP-completeness via a MAX-CUT reduction with polynomially bounded data, plus an O(N^5) phase-grid assignment algorithm with tight ratio 3/2 - 1/(2N) for the shifted objective. Related equal-p problems (1|r_j,p_j=p|sum w_j U_j, sum T_j) are polynomial (Baptiste).
+- **Why maybe unresolved:** The claim is four days old, 38 pages, not refereed; long normalization arguments are a classic place for gaps. Until independently checked, the problem's status is 'claimed resolved'.
+- **Minimal publishable improvement:** If a flaw is found: a counterexample instance (graph + constructed schedule) with exact objective values contradicting the normalization theorem, or an instance beating the claimed approximation ratio - publishable as a comment/note. If no flaw: a certified computational check (all graphs up to k vertices) is supporting evidence only (low standalone value, but could be offered to the authors/referees).
+- **Public data / benchmarks:** None; instances generated from small graphs via the paper's construction.
+- **Independent verification:** Yes: construct instances for every graph on <= 5-6 vertices, solve 1|r_j,p_j=p|sum w_jT_j exactly (CP-SAT/MIP; equal p gives a finite start-time grid), compare with the formula; approximation check via exhaustive small-N instances in exact integer arithmetic.
+- **Tools:** Python, OR-Tools CP-SAT or HiGHS time-indexed MIP, networkx for graph enumeration  |  **Compute:** hours (instances of tens of jobs)
+- **Saturation:** low (fresh claim)  |  **Competition 2024–26:** the authors themselves and referees; low otherwise
+- **Likely publication type:** comment/note only if an error is found; otherwise internal verification
+- **Reasons to reject quickly:** Most likely outcome is that the reduction is correct (experienced authors), giving no publication; instance sizes from a quadratic reduction may already be too large for exact solves beyond 4-5 vertices.
+- **Sources:**
+  - Z.-L. Chen, N. G. Hall (2026). *Strong NP-Hardness and Approximation Algorithm for Weighted Tardiness with Release Dates and Identical Processing Times*. arXiv (v1, 2026-09-23; 38 pages). arXiv:2609.28751 — <https://arxiv.org/abs/2609.28751> — accessed 2026-09-27; inspection `abstract`; peer reviewed: False. Relevance: claims resolution of a problem open 'since 2010'; full text must be read before any work
+  - P. Brucker, S. Knust (2006). *Complexity results for scheduling problems (single machine page, last update 03.07.06)*. web page, Univ. Osnabrueck. n/a — <http://www2.informatik.uni-osnabrueck.de/knust/class/dateien/classes/ein_ma/ein_ma> — accessed 2026-09-27; inspection `full_text`; peer reviewed: False. Relevance: lists 1|p_i=p;r_i|sum w_iT_i and 1|pmtn;p_i=p;r_i|sum w_iC_i as the only 'minimal open' single-machine problems
+- **Verbatim quotes:**
+  - "Although closely related equal-processing-time problems admit polynomial-time algorithms, the complexity of this problem has remained open in the literature since 2010. We prove that its decision version is strongly NP-complete, even when every job can meet its due date if processed immediately upon release." (Chen-Hall 2026, abstract)
+  - "Its main ingredient is a constructive normalization theorem that converts every sufficiently inexpensive feasible schedule into a binary choice for each graph vertex; after normalization, total weighted tardiness equals a constant minus a scaled cut value." (ibid.)
+  - Brucker-Knust single-machine page, 'minimal open:' entries: "$ 1 \vert pmtn;p_i=p;r_i \vert \sum w_iC_i$" and "$ 1 \vert p_i=p;r_i \vert \sum w_iT_i$" (last update 03.07.06)
+- **Scout notes:** Scout confidence 'open' is LOW because the problem is now claimed resolved. Value lies in the audit. The same audit pattern (computationally stress-testing fresh reductions/approximation claims) is reusable for other new arXiv scheduling complexity claims.
+- **Searches for this lead:**
+  - WebSearch '"equal processing times" release dates "total weighted tardiness" single machine complexity open ...' -> arXiv 2609.28751 (Chen-Hall, Sept 2026), arXiv 2405.18789 survey
+  - arXiv abs page for 2609.28751 (abstract, authors, date, v1 only)
+  - curl of Brucker-Knust single-machine class page (full list of minimal open problems)
+
+### S1-09 — 'Minimal open' complexity cases with equal/unit processing times (e.g., 1|r_j;pmtn;p_j=p|sum w_jC_j, P|r_j;p_j=p;pmtn|sum U_j, 1|p-batch;b<n|sum C_j, J2|chains;n=3|Cmax): computer-guided structure search
+
+- **Subfield:** Complexity classification; polynomially solvable special cases of NP-hard problems  |  **Status:** `OPENNESS_UNCONFIRMED`  |  **Confidence open:** medium  |  **Promise (1–5):** 3
+- **Question / gap:** Settle the complexity (polynomial algorithm or NP-hardness) of any of the classification 'minimal open' problems, prioritising those whose optimal schedules have small finite structure: 1|r_j;pmtn;p_j=p|sum w_jC_j; P|r_j;p_j=p;pmtn|sum U_j; 1|p-batch;b<n|sum C_j; J2|chains;n=3|Cmax and J2|r_i;n=3|Cmax; O|p_ij=1|sum w_iU_i; O2|p_ij=1|sum w_iT_i.
+- **Strongest known result:** Neighbouring problems: 1|p_j=p;r_j|sum w_jC_j in P (Baptiste 2000); 1|pmtn;r_j;p_j=p|sum T_j in P (Tian-Ng-Cheng 2006); 1|r_j;pmtn;p_j=p|sum w_j U_j in O(n^4) (Baptiste et al. 2004); P|p_j=p;pmtn;r_j|sum w_jC_j strongly NP-hard (Leung-Young 1990). J2|n=k|Cmax polynomial for fixed k (Brucker). The weighted-tardiness sibling 1|p_j=p;r_j|sum w_jT_j was claimed strongly NP-hard on 2026-09-23 (see S1-08).
+- **Why maybe unresolved:** Listed as minimal open by Brucker-Knust (2002-2006) and, for P|r_j;p_j=p;pmtn|sum U_j, by a 2024 survey; the zoo has no entry for the single-machine preemptive weighted case. Each list entry must still be checked individually against the zoo and 2006-2026 literature.
+- **Minimal publishable improvement:** A polynomial-time algorithm (with proof) or an NP-hardness proof for any one entry - standard J. Scheduling / ORL / DAM paper. Intermediate: a computer-verified structural lemma (e.g., bounded number of preemptions/batches types in some optimal schedule) plus a counterexample to a natural conjecture.
+- **Public data / benchmarks:** None; small instances generated exhaustively.
+- **Independent verification:** Algorithms: yes, against exhaustive search on all small integer instances (exact arithmetic), then a written proof. Hardness: gadget correctness can be checked by exhaustively solving gadget instances.
+- **Tools:** Python/C brute-force solvers, CP-SAT/MIP for mid-size instances, SAT-based gadget search  |  **Compute:** hours to days
+- **Saturation:** low-medium per problem (few experts, long-standing)  |  **Competition 2024–26:** low-moderate (Chen-Hall, Baptiste/Duerr/Chrobak-type experts occasionally resolve one)
+- **Likely publication type:** J. Scheduling / ORL / Discrete Applied Mathematics
+- **Reasons to reject quickly:** Success requires a proof insight; computation gives guidance, not the result. Some list entries may have been solved after 2006 without the pages being updated.
+- **Sources:**
+  - P. Brucker, S. Knust (2006). *Complexity results for scheduling problems (pages for single machine, parallel batching, job shop, open shop, parallel machines; last updates 2002-2006)*. web site, Univ. Osnabrueck. n/a — <http://www2.informatik.uni-osnabrueck.de/knust/class/> — accessed 2026-09-27; inspection `full_text`; peer reviewed: False. Relevance: authoritative (but dated) lists of minimal/maximal open problems; lists extracted programmatically from the class pages
+  - N. Vakhania, F. Werner, K. J. Ramirez-Fuentes, V. Pacheco-Valencia (2024). *An overview of some single machine scheduling problems: polynomial algorithms, complexity and approximability*. arXiv (v2). arXiv:2405.18789 — <https://arxiv.org/abs/2405.18789> — accessed 2026-09-27; inspection `full_text`; peer reviewed: unknown. Relevance: 2024 statement that P|r_j;p_j=p;pmtn|sum U_j is open
+  - C. Duerr et al. (The Scheduling Zoo) (2026). *The scheduling zoo - search result for 1|r_j;pmtn;p_j=p|sum w_jC_j*. web database (schedulingzoo.proj.lip6.fr). n/a — <https://schedulingzoo.proj.lip6.fr/search.php> — accessed 2026-09-27; inspection `full_text`; peer reviewed: False. Relevance: 'No matching entries found' for the single-machine preemptive equal-length weighted problem; related P-version strongly NP-hard (Leung-Young 1990), non-preemptive single-machine version polynomial (Baptiste 2000)
+- **Verbatim quotes:**
+  - "In particular, it is not known whether the problem P|rj; pj = p; pmtn| P Uj can be solved in polynomial time." (Vakhania-Werner et al. 2024, arXiv:2405.18789; 'P Uj' is the extraction of sum U_j)
+  - Brucker-Knust parallel-batching page (last update 14.10.04), 'minimal open:' includes "$ 1 \vert p-batch;b<n \vert \sum C_i$" and "$ 1 \vert p-batch \vert \sum T_i$"
+  - Brucker-Knust job-shop page (last update 14.10.04), 'minimal open:' includes "$ J2 \vert chains;n=3 \vert C_{max}$" and "$ J2 \vert r_i;n=3 \vert C_{max}$"
+  - Scheduling Zoo query '1|r_j;pmtn;p_j=p|\sum w_jC_j': "No matching entries found"
+- **Scout notes:** Full extracted Brucker-Knust open lists (single machine, p-batch, s-batch, P/Q/R, F, O, J, multiprocessor tasks) are in the scout's scratch notes; each candidate needs a 10-minute zoo + Google Scholar check before work starts.
+- **Searches for this lead:**
+  - WebSearch 'bounded parallel batch scheduling total completion time b<n complexity open ...' (no definitive status)
+  - WebFetch Brucker-Knust index -> HTTP 503; curl succeeded; extracted minimal/maximal open lists for bat_p, bat_s, ein_ma, pqr_nop, f_nop, o_nop, j_nop, pmpt_nop
+  - curl Scheduling Zoo main page + search.php POST queries for 1|r_j;pmtn;p_j=p|sum w_jC_j and 1|p-batch|sum C_j
+  - arXiv 2405.18789 PDF scanned for open problems
 
