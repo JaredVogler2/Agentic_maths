@@ -19,6 +19,11 @@ correlated evidence, not independent human verification.
 | date (UTC) | agent / session | generated |
 |---|---|---|
 | 2026-09-27 | publication-scout session, branch `claude/relaxed-euler-glw42o` | repository audit and `REPO_LESSONS.md`; workspace skeleton |
+| 2026-09-27 | five scouting subagents (stopped early by an account limit) and the orchestrator | the 54-lead pool, field map, search log |
+| 2026-09-27 | orchestrator | deep dives PS-L004, L021, L022, L023, L024, L032; pilots; `REPRODUCTIONS/PS-L021_REPRODUCTION.md`, `PS-L032_REPRODUCTION.md`; `CANDIDATE_MATRIX.md` |
+| 2026-09-27 | deep-dive subagent | deep dives PS-L029 (+L030), PS-L040, PS-L042 and their pilots (incl. the PoS(3) instance 9554/6071 and FF(4) = 11) |
+| 2026-09-27 | orchestrator | PS-A01: exhaustive searches, the proof draft (k = 2 via a Fibonacci identity; k ≥ 3 via k-bonacci root geometry and Binet error signs), certificates and three verifiers; PS-A02: first-order LP test, exact certificates, rigorous steady-state method and GP verifier |
+| 2026-09-27 | red-team subagent (PS-A01) | independent replication, proof review and novelty audit (in progress) |
 
 ## External human collaborators
 
@@ -29,6 +34,9 @@ None yet. No person has been contacted. Outreach requires explicit authorization
 | date (UTC) | decision | by | reason |
 |---|---|---|---|
 | 2026-09-27 | Use `Agentic_maths` as the coordination hub; confine all edits to `publication_scout/` | agent | the prompt requires one hub and no overwriting; a concurrent session is editing P05 |
+| 2026-09-27 | Portfolio A01 (Birnbaum, primary), A02 (Chen–Whitt, secondary), A03 (PoS, exploratory) | agent | `CANDIDATE_MATRIX.md`: A01 and A02 rank 1 and 2 under all four weighting schemes |
+| 2026-09-27 | Do not circumvent anti-bot pages (HAL, Columbia Academic Commons, Whitt's site) | agent | integrity; the sources concerned are listed as unread novelty gaps |
+| 2026-09-27 | Not done: replacing the branch history after PR #98 was merged (force-push blocked by the environment's permission classifier) | environment | left for the human researcher to decide |
 
 ## Artifacts requiring human accountability before any submission
 
