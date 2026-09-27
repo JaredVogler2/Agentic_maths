@@ -154,13 +154,30 @@ n = 10^15.
 
 ## 6. Successful clean-checkout CI run
 
-See §7 — the identifiers are filled in only after the exact frozen commit has passed the complete gate on a clean
-GitHub runner (`.github/workflows/p05-publication.yml`).
+Both workflows passed on a clean GitHub runner on the frozen commit
+`becc2e9a8a6d9e024f0e3afcfcc9995f3bf888b1` (push to `main`, 2026-09-27):
+* publication gate `.github/workflows/p05-publication.yml`: run
+  [36282260436](https://github.com/JaredVogler2/Agentic_maths/actions/runs/36282260436) — success;
+* Lean build and axiom check `.github/workflows/p05-lean.yml`: run
+  [36282260463](https://github.com/JaredVogler2/Agentic_maths/actions/runs/36282260463) — success.
 
 ## 7. Frozen commit / release
 
-To be recorded after the final gate run (theorem-artifact commit SHA, GitHub Actions run ID, tag
-`p05-expert-review-v1`).
+* **Theorem-artifact commit:** `becc2e9a8a6d9e024f0e3afcfcc9995f3bf888b1` (merge of PR #96, which closed the
+  pre-freeze red-team, `research/P05_PREFREEZE_REDTEAM_2026-09-26.md`). Review this commit; later commits on `main`
+  only record the freeze.
+* **H351 manifest:** `results/P05/verification/H351_manifest.sha256`, SHA-256
+  `9624d6642eb75141b62d075bc7dd7fdcc52de0fd5b04245a263ea579d824ea92`.
+* **CI:** runs 36282260436 (publication gate) and 36282260463 (Lean), both green on that commit (§6).
+* **Tag `p05-expert-review-v1`: not yet created.** The autonomous session's git proxy refuses tag pushes, so the
+  repository owner must run, once:
+
+  ```sh
+  git fetch origin && git tag -a p05-expert-review-v1 becc2e9a8a6d9e024f0e3afcfcc9995f3bf888b1 \
+    -m "P05 expert-review freeze (runs 36282260436, 36282260463 green)" && git push origin p05-expert-review-v1
+  ```
+
+  Until then, cite the commit SHA above.
 
 ## 8. Files to read (in this order)
 
