@@ -1,0 +1,77 @@
+"""Seed leads from the two earlier repositories (prompt §2.3, §9: they compete on equal terms).
+Facts are from the repository audit of 2026-09-27 (REPO_LESSONS.md); sources are repository files."""
+import json
+A = "2026-09-27"
+def rsrc(path, rel):
+    return dict(authors="repository (AI-generated)", year=2026, title=path, venue="GitHub repository", url=path,
+                doi_or_arxiv="", accessed=A, inspection="full_text", peer_reviewed=False, relevance=rel)
+def lsrc(authors, year, title, venue, url, doi, insp, pr, rel):
+    return dict(authors=authors, year=year, title=title, venue=venue, url=url, doi_or_arxiv=doi, accessed=A,
+                inspection=insp, peer_reviewed=pr, relevance=rel)
+MO = lsrc("G. Myerson (community wiki answer)", 2025, "Open problems which might benefit from computational experiments, answer 499017", "MathOverflow 462981", "https://mathoverflow.net/questions/462981", "", "full_text (by the 2026-09-25 audit)", False, "Q1-Q3 source")
+leads = [
+ dict(scout_id="R-01", title="IRDCS of every length n >= 17 with minimum modulus >= 3 (Agentic_maths P05 / take2 T2-R05, S11: >= 4)",
+      field="Number theory", subfield="Covering systems (IRDCS)", tier="B",
+      question="MathOverflow 462981 Q2: for every n >= 17 is there an IRDCS of length n with minimum modulus >= 3?",
+      sources=[rsrc("JaredVogler2/Agentic_maths research/P05_EXPERT_REVIEW_PACKET.md", "computer-assisted theorem + Lean proof"), MO],
+      strongest_known_result="repository: Main Theorem EXPERT_REVIEW_READY (Lean-kernel-checked incl. 351 certificates); literature: MPS 2009, Emanuel 2011",
+      why_maybe_unresolved="MathOverflow Q2 open as of 2026-09-26 per repository audits",
+      minimal_publishable_improvement="already achieved in the repository (pending human review)",
+      public_data_or_benchmarks="certificates in repository", independent_verification_possible="done (3 verifiers + Lean)",
+      required_tools="none further", compute_scale="none", literature_saturation="low", competition_2024_2026="low",
+      likely_publication_type="short paper (Integers / Discrete Math / Amer. Math. Monthly-level note)",
+      reasons_to_reject_quickly="not a new opportunity: already in its own publication workflow owned by other sessions (P05 edits at 01:27 UTC today)",
+      initial_status="EXPERT_REVIEW_READY", in_existing_repos=True, scout_confidence_open="high", scout_promise=5, quotes=[]),
+ dict(scout_id="R-02", title="Odd IRDCS at large lengths; every modulus divisible by 4 (take2 T2-N01)",
+      field="Number theory", subfield="Covering systems (IRDCS)", tier="B",
+      question="Emanuel (2012): odd IRDCS for lengths > 101? MPS 2009 OP(3)/MO Q3: IRDCS with every modulus divisible by k at other/smaller lengths",
+      sources=[rsrc("JaredVogler2/Agentic_maths take2/T2-N01_irdcs-odd-and-divisible-moduli/README.md", "certificates at 102..106 and 314..349")],
+      strongest_known_result="repository certificates beyond literature (VERIFIED_FINITE_RESULT)", why_maybe_unresolved="all-large-n statements blocked (Theorem A no-go)",
+      minimal_publishable_improvement="section of an IRDCS note; MathOverflow update", public_data_or_benchmarks="repository",
+      independent_verification_possible="yes (3 checkers)", required_tools="SAT/LNS", compute_scale="days",
+      literature_saturation="low", competition_2024_2026="low-medium (Codex found n=344 in Aug 2026)",
+      likely_publication_type="section/remark", reasons_to_reject_quickly="owned by take2 workflow; small increments",
+      initial_status="VERIFIED_FINITE_RESULT", in_existing_repos=True, scout_confidence_open="high", scout_promise=3, quotes=[]),
+ dict(scout_id="R-03", title="Bulgarian solitaire: colour-swap clause of Pham's Conjecture 3.1.4 false; growth law (take2 T2-N02)",
+      field="Combinatorics", subfield="Partitions / finite dynamical systems", tier="B",
+      question="Pham (UMN thesis) Conjecture 3.1.4 on basin sizes |O_{P^k}| = c_P^{k-1}|O_P| and colour-swap symmetry",
+      sources=[rsrc("JaredVogler2/Agentic_maths take2/T2-N02_bulgarian-solitaire-basins/README.md", "counterexample + data")],
+      strongest_known_result="repository counterexample c(BBWBWW)=30 vs c(BBWWBW)=38", why_maybe_unresolved="growth law unproved beyond |P|<=3",
+      minimal_publishable_improvement="short note; proof for |P| = 4", public_data_or_benchmarks="repository",
+      independent_verification_possible="yes (3 implementations)", required_tools="C enumeration", compute_scale="hours",
+      literature_saturation="low", competition_2024_2026="low", likely_publication_type="short note",
+      reasons_to_reject_quickly="owned by take2 workflow; may be a wording slip in an undergraduate thesis",
+      initial_status="VERIFIED_FINITE_RESULT", in_existing_repos=True, scout_confidence_open="medium", scout_promise=3, quotes=[]),
+ dict(scout_id="R-04", title="Certified verification of tree-labelling conjectures (super edge-magic n<=22, odd-graceful n<=24)",
+      field="Graph theory", subfield="Graph labelling", tier="B",
+      question="Extend the verified ranges of Enomoto et al. (SEM) and Gnanajothi (odd-graceful) conjectures with independently checked certificates",
+      sources=[rsrc("JaredVogler2/Agentic_solvers agentic_science/labeling_conjectures/PUBLICATION_GATE_2026-09-26.md", "EXPERT_REVIEW_READY for computational claims")],
+      strongest_known_result="literature 17 (SEM), 12 (odd-graceful); repository 22 and 24", why_maybe_unresolved="n/a (verification extension)",
+      minimal_publishable_improvement="certified computational paper (class C novelty)", public_data_or_benchmarks="repository certificates",
+      independent_verification_possible="yes (Rust checker, Otter counts)", required_tools="C search, Rust checker", compute_scale="days per n",
+      literature_saturation="low-medium", competition_2024_2026="low", likely_publication_type="computational note",
+      reasons_to_reject_quickly="owned by Agentic_solvers workflow; novelty class C only",
+      initial_status="VERIFIED_FINITE_RESULT", in_existing_repos=True, scout_confidence_open="high", scout_promise=3, quotes=[]),
+ dict(scout_id="R-05", title="Three-level elimination (TLE) for sparse signomial nonnegativity (Agentic_solvers)",
+      field="Optimization", subfield="Signomial / SAGE / SONC certificates", tier="B",
+      question="General support-guided elimination theorem with detection algorithm, degree bound, iterated class and new applications",
+      sources=[rsrc("JaredVogler2/Agentic_solvers agentic_science/CURRENT_STATE.md", "strongest surviving thesis; DP-only claim killed by Feliu et al.")],
+      strongest_known_result="elementary core Lean-verified; DP application is prior art (Feliu Thm 4.4)", why_maybe_unresolved="general theorem novelty unresolved",
+      minimal_publishable_improvement="methods paper if novelty survives lattice-width / partial-minimisation audit",
+      public_data_or_benchmarks="synthetic", independent_verification_possible="yes", required_tools="sympy/flint", compute_scale="hours",
+      literature_saturation="medium-high (SAGE/SONC, GP)", competition_2024_2026="medium", likely_publication_type="methods paper",
+      reasons_to_reject_quickly="novelty doubtful (partial minimisation is standard)",
+      initial_status="RETIRE_OR_REFRAME", in_existing_repos=True, scout_confidence_open="low", scout_promise=2, quotes=[]),
+ dict(scout_id="R-06", title="Side results awaiting decisions: P04 Theorems B/B6/C; P06 obstructions and BC14 Conj. 8.1 alpha-part counterexample; P02 19/21 note",
+      field="Combinatorics / number theory", subfield="various", tier="B",
+      question="Package existing side results as notes",
+      sources=[rsrc("JaredVogler2/Agentic_maths research/CROSS_REPO_PUBLICATION_TRIAGE_2026-09-26.md", "MAYBE list")],
+      strongest_known_result="PROOF_DRAFT / VERIFIED_FINITE_RESULT items", why_maybe_unresolved="n/a",
+      minimal_publishable_improvement="short notes after dedicated novelty audits", public_data_or_benchmarks="repository",
+      independent_verification_possible="partly", required_tools="-", compute_scale="-", literature_saturation="-",
+      competition_2024_2026="-", likely_publication_type="notes/sections", reasons_to_reject_quickly="small; owned by other workflows",
+      initial_status="PROOF_DRAFT", in_existing_repos=True, scout_confidence_open="medium", scout_promise=2, quotes=[]),
+]
+with open("repo_seed_leads.jsonl", "w") as f:
+    for L in leads: f.write(json.dumps(L, ensure_ascii=False) + "\n")
+print(len(leads), "seed leads")
