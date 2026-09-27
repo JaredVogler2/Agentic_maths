@@ -28,7 +28,7 @@ reading the project (Steps 2–3).
 | `rt_transient.py` | E[W_n^k] three independent exact ways: A, Lindley distribution iteration; B, pathwise recursion over all sample paths; C, max(0, S_1, …, S_n) over the increment law. `EWk(check=True)` asserts A = B = C. | – |
 | `rt_n2_claims.py` | Step 1: the four n = 2, k = 2 claims, with class checks and exact values. | `rt_n2_claims.log`: **all four replicated exactly** |
 | `rt_steady_monotone.py` | Root-free rigorous enclosure of E[W^k] (see "Root-free method" below). Self-tests: exact small-n agreement; three closed forms. | self-test PASSED |
-| `rt_steady_claims.py` | Step 1: the two n = ∞ claims in the brief, certified with the root-free method. | `rt_steady_claims.log`: **both certified** (gaps 2.19293 and 9.34814e-5) |
+| `rt_steady_claims.py` | Step 1: the two n = ∞ claims in the brief, certified with the root-free method. | `rt_steady_claims.log`: **both certified** (gaps 2.19292 and 9.34814e-5) |
 | `rt_wh_attack.py` | Attack on the project's Wiener–Hopf code: 33 closed-form checks (±1 walks, periodic ±2 walks, a gcd-2 lattice in lattice units, a lazy walk, the {+1, −2} walk, k = 1..3) and 120 random lattice cases. For the random cases the Arb ball must lie inside the root-free enclosure. | `rt_wh_attack.log`: all pass |
 | `rt_crosscheck_certs.py` | All 39 unique steady-state certificates and the 8 "does not persist" records. Checks: extremal laws rebuilt from the recorded parameters; class checks for every duplicate's parameters; the recorded Arb value lies inside the root-free enclosure; the ordering is certified root-free. | `rt_crosscheck_certs.log`: 47/47 class OK, 47/47 inside, 39/39 violations certified, 8/8 non-persistence certified |
 | `rt_finite_certs_check.py` | All 17 finite-n certificates: extremal laws rebuilt; classes; three-method exact values; the refuted inequalities re-derived from the laws (not from the tag). | `rt_finite_certs_check.log`: 17/17 pass |
@@ -44,7 +44,7 @@ reading the project (Steps 2–3).
 | `rt_c_mean_wh_crosscheck.py` | WH-Arb cross-check of three more case-(c) mean violations at n = ∞: the headline n = 2 (c)-upper laws, the n = 2 LG laws ((c)-lower), and lower-F. | `rt_c_mean_wh_crosscheck.log` |
 | `rt_alower_k3_n2_verify.py` | Three-method exact verification of the n = 2 and n = 4, k = 3 (a)-lower counterexamples. | `rt_alower_k3_n2_verify.log` |
 | `rt_spitzer_series.py` | Exact finite-n identity E[W_n] = Σ_{j≤n} E[S_j^+]/j (checked on 8 cases). Also a float Spitzer-series sanity check of κ_1..κ_3. | `rt_spitzer_series.log`: agrees with the rigorous values to 8–10 digits |
-| `rt_k1_reproduction_check.py` | The manuscript's k = 1 claim (a three-point law beats F_0 given G_0 in steady state: 0.332019 vs 0.325694) certified root-free. For k = 2, 3 the same law does **not** beat F_0, as the manuscript says. | – |
+| `rt_k1_reproduction_check.py` | The manuscript's k = 1 claim (a three-point law beats F_0 given G_0 in steady state: 0.332019 vs 0.325694) certified root-free. For k = 2, 3 the same law does **not** beat F_0, as the manuscript says. | `rt_k1_reproduction_check.log` |
 
 ## Root-free method (`rt_steady_monotone.py`)
 

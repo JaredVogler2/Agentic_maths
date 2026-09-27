@@ -62,10 +62,19 @@ correlated evidence, not independent human verification.
   call).
 * **Venue category.** Queueing Systems (the venue of the original theorems and the correction); arXiv first.
 
-### PS-A03 (exploratory): 3-player price of stability
+### PS-A03 (exploratory, now parked): 3-player price of stability
 
-* **Result so far.** A certified lower bound 9554/6071 ≈ 1.5737 > 1769/1126. The systematic search is running. The
-  improvement is small; its publication value depends on the search outcome.
+* **Result.** A certified lower bound PoS(3) ≥ 1.5738080 (an exact rational instance with a unique equilibrium),
+  confirmed by four independent checkers. The published bound is 1769/1126 ≈ 1.5710; an exact family has supremum
+  4819/3062.
+* **Why parked.** A systematic search on graphs with at most 6 vertices found nothing better, and the gain is only 4.4 %
+  of the open gap. It is parked by the pre-registered kill rule. A short note is possible only if bundled with k = 4, 5;
+  that is your decision.
+
+### PS-A04 (exploratory replacement): First-Fit on interval graphs
+
+* **Result so far.** The pilot computed FF(4) = 11 (clique number 4), a value not found in the sources checked. An agent
+  is building an independent, checkable certificate and testing whether FF(5) is within reach.
 
 ## 4. Human input needed (in priority order)
 

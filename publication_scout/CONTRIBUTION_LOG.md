@@ -23,7 +23,10 @@ correlated evidence, not independent human verification.
 | 2026-09-27 | orchestrator | deep dives PS-L004, L021, L022, L023, L024, L032; pilots; `REPRODUCTIONS/PS-L021_REPRODUCTION.md`, `PS-L032_REPRODUCTION.md`; `CANDIDATE_MATRIX.md` |
 | 2026-09-27 | deep-dive subagent | deep dives PS-L029 (+L030), PS-L040, PS-L042 and their pilots (incl. the PoS(3) instance 9554/6071 and FF(4) = 11) |
 | 2026-09-27 | orchestrator | PS-A01: exhaustive searches, the proof draft (k = 2 via a Fibonacci identity; k ≥ 3 via k-bonacci root geometry and Binet error signs), certificates and three verifiers; PS-A02: first-order LP test, exact certificates, rigorous steady-state method and GP verifier |
-| 2026-09-27 | red-team subagent (PS-A01) | independent replication, proof review and novelty audit (in progress) |
+| 2026-09-27 | red-team subagent (PS-A01) | independent replication, proof review, novelty audit: no fatal findings; 2 major, 4 minor and 8 note findings, all addressed |
+| 2026-09-27 | research subagent (PS-A03) | systematic PoS(3) search, third checker, reproduction record, exact families (best certified 1.5738080) |
+| 2026-09-27 | orchestrator | the fourth independent PoS checker; the PS-A03 PARK decision; PS-A01 sharp thresholds and narrow-reading theorem; PS-A02 mechanism family; manuscripts, venue files and expert packets |
+| 2026-09-27 | red-team subagent (PS-A02); research subagent (PS-A04) | running |
 
 ## External human collaborators
 
@@ -37,6 +40,7 @@ None yet. No person has been contacted. Outreach requires explicit authorization
 | 2026-09-27 | Portfolio A01 (Birnbaum, primary), A02 (Chen–Whitt, secondary), A03 (PoS, exploratory) | agent | `CANDIDATE_MATRIX.md`: A01 and A02 rank 1 and 2 under all four weighting schemes |
 | 2026-09-27 | Do not circumvent anti-bot pages (HAL, Columbia Academic Commons, Whitt's site) | agent | integrity; the sources concerned are listed as unread novelty gaps |
 | 2026-09-27 | Not done: replacing the branch history after PR #98 was merged (force-push blocked by the environment's permission classifier) | environment | left for the human researcher to decide |
+| 2026-09-27 | PS-A03 parked (kill criterion 2); PS-L042 promoted to exploratory project PS-A04 (gate) | agent | prompt §19 reallocation; PS-A03's improvement is 4.4 % of the gap |
 
 ## Artifacts requiring human accountability before any submission
 

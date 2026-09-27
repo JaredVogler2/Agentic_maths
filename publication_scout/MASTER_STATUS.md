@@ -1,6 +1,6 @@
 # MASTER STATUS — publication_scout
 
-**Last update:** 2026-09-27 12:45 UTC. **Branch:** `claude/relaxed-euler-glw42o` (Agentic_maths); head: see
+**Last update:** 2026-09-27 13:05 UTC. **Branch:** `claude/relaxed-euler-glw42o` (Agentic_maths); head: see
 `git log`.
 * PR #98 (the first part of this program) was merged into `main` by the repository owner at 10:39 UTC.
 * All later work is pushed to this branch but is **not in any open PR** (see "Blockers").
@@ -20,7 +20,8 @@
 |---|---|---|---|
 | **PS-A01** Birnbaum conjecture (2.34) (primary; reliability/IE) | **10 (manuscript draft)**; the level-11 packet is written (`EXPERT_REVIEW/PS-A01_EXPERT_REVIEW_PACKET.md`) | (2.34) fails for every k ≥ 3 (Theorems 1 and 1′, proofs); exact failing sets for 3 ≤ k ≤ 40 under both first-half readings (Theorem 2, computer-assisted, independently re-verified); 76 certificates in three languages. The red team replicated everything (no fatal findings; all findings addressed) | A human must read Chang–Chen–Hwang (2002) and Zhu–Yao–Kuo (2012); both are paywalled. Novelty is `OPENNESS_UNCONFIRMED` until then |
 | **PS-A02** Chen–Whitt extremal GI/GI/1 moment orderings (secondary; queueing/OR) | 7 (certificates) plus a manuscript draft and venue file; red team **running** | All six inequalities of display (1) fail for k = 2: at n = 2 (17 exact certificates, GP brute force) and at n = ∞ (132 Arb-certified certificates via Wiener–Hopf roots, GP cross-check); also for k = 3. The 2022 paper's numbers are reproduced exactly | Red-team report; a human must read Chen's 2022 dissertation (anti-bot wall) and the 2021a theorems (paywall) |
-| **PS-A03** 3-player price of stability lower bound (exploratory; network design / AGT) | 3 (new signal: PoS(3) ≥ 9554/6071 from the deep-dive pilot); research agent **running** (systematic search, third checker, REPRODUCTION.md) | 9554/6071 ≈ 1.57371 > 1769/1126, two checkers | agent results |
+| **PS-A03** 3-player price of stability lower bound (exploratory; network design / AGT) | **PARKED** (kill criterion 2 met) | PoS(3) ≥ 2409499999991081/1531000000000000 ≈ 1.5738080 > 1769/1126: certified instance, confirmed by 4 independent checkers (incl. the orchestrator's own). Exact family supremum 4819/3062. Nothing above about 1.5738 on graphs with ≤ 6 vertices | a human decides whether to write a short note together with k = 4, 5 tables |
+| **PS-A04** First-Fit on interval graphs, FF(w) (exploratory replacement; online colouring) | 2–3 (pilot: FF(4) = 11 from two exhaustive implementations); gate agent **running** | FF(4) = 11 (pilot) | certificate for FF(4) = 11; feasibility of w = 5; literature |
 
 **Strongest killed or reframed results, and why:**
 * PS-L022, the DPS monotonicity conjecture: parked. A float "violation" was a rounding artifact, and exact adversarial
@@ -38,10 +39,9 @@
 ## Compute spent (approximate)
 
 Pilots and exact searches: about 1 CPU-hour. PS-A02 steady-state searches: about 2.2 CPU-hours (stopped once
-sufficient). Subagents (scouts, deep dives, red team): several agent-hours. No GPU.
+sufficient). PS-A03 agent: about 2.1 CPU-hours. Subagents (scouts, deep dives, red team): several agent-hours. No GPU.
 
-**Long-running processes:** none owned by the orchestrator. The PS-A02 red-team agent and the PS-A03 search agent are
-running.
+**Long-running processes:** none owned by the orchestrator. Running agents: the PS-A02 red team and the PS-A04 gate agent.
 
 ## Blockers / risks
 * **PR.** Replaying the newer commits onto `main` requires a force-push of this branch, which the environment's
@@ -55,7 +55,7 @@ running.
 
 ## Next three actions
 1. Integrate the PS-A02 red-team report; revise the PS-A02 manuscript; write the PS-A02 expert packet.
-2. Integrate the PS-A03 results (REPRODUCTION.md, systematic search); decide continue / short note / stop.
+2. Integrate the PS-A04 gate results (FF(4) certificate, w = 5 feasibility); PROMOTE, PARK or RETIRE.
 3. Refresh this file and the PR description once a PR route is decided; keep all manuscripts at the
    "human must read X" gate.
 
