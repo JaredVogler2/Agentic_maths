@@ -20,19 +20,30 @@ from fractions import Fraction as Fr
 LAM = (2 * math.sqrt(10) - 4) / 9          # only used to pick M'; every certificate below is exact
 C0 = Fr(216, 100)
 
-def m_prime(N):
-    # M' = floor(lam*N + 2.16) + 1, computed exactly. lam*N + 2.16 = (2 sqrt(10) N - 4N)/9 + 54/25, so
-    # k <= lam*N + 2.16  <=>  225k - 486 + 100N <= 50 sqrt(10) N  <=>  L <= 0 or L^2 <= 25000 N^2.
-    # (Fixed 2026-09-27 after the audit: the earlier interval rule returned floor+2 when the interval straddled an integer.)
-    def le(k):
-        L = 225 * k - 486 + 100 * N
-        return L <= 0 or L * L <= 25000 * N * N
-    k = (math.isqrt(40 * N * N) - 4 * N) // 9 + 2  # within a few units of the answer; adjusted below
-    while not le(k):
+def floor_lam_plus(N):
+    """Exact floor(lam*N + 2.16), lam = (2 sqrt(10) - 4)/9.  lam*N + 2.16 = (50 sqrt(10) N - 100 N + 486)/225, so
+    k <= lam*N + 2.16  iff  225k + 100N - 486 <= 50 sqrt(10) N  iff  (LHS < 0 or LHS^2 <= 25000 N^2)."""
+    def ok(k):
+        lhs = 225 * k + 100 * N - 486
+        return lhs < 0 or lhs * lhs <= 25000 * N * N
+    k = math.floor(LAM * N + 2.16) + 2
+    while not ok(k):
         k -= 1
-    while le(k + 1):
+    while ok(k + 1):
         k += 1
-    return k + 1
+    return k
+
+def m_prime(N):
+    """M* = floor(lam*N + 2.16) + 1, computed exactly (red-team finding 1 fixed a version that could overshoot)."""
+    return floor_lam_plus(N) + 1
+
+def first_unexcluded_n(M):
+    """Least n such that Theorem LB does NOT exclude an IRDCS of [1, n] with all moduli >= M, i.e. the least n with
+    M*(n+1) > M.  (For every smaller n, M >= M*(n+1) and Theorem LB rules such an IRDCS out.)"""
+    n = 1
+    while m_prime(n + 1) <= M:
+        n += 1
+    return n
 
 def exact_small(n):
     N = n + 1

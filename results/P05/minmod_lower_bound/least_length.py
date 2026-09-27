@@ -11,6 +11,7 @@ Usage: least_length.py M_LO M_HI TIME_LIMIT_PER_SOLVE [WORKERS]
 """
 import json, math, sys, time
 from pathlib import Path
+from verify_lb import first_unexcluded_n
 from ortools.linear_solver import pywraplp
 from ortools.sat.python import cp_model
 HERE = Path(__file__).resolve().parent
@@ -70,7 +71,7 @@ if __name__ == "__main__":
     workers = int(sys.argv[4]) if len(sys.argv) > 4 else 4
     for M in range(lo, hi + 1):
         t0 = time.time()
-        lbn = max(2, math.ceil((M - 2.16) / LAM - 1))
+        lbn = first_unexcluded_n(M)   # exact (verify_lb.m_prime)
         row = {"M": M, "theoremLB_excludes_n_below": lbn, "steps": {}}
         n, L = lbn, None
         while n <= 4 * M - 3:

@@ -85,7 +85,7 @@ All other lanes are paused unless a new externally verified lead changes this tr
   * It raises the lower bound on the least length L(M) from 2M + 6 (Emanuel 2011, Lemma 5.1) to about 3.87·M.
   * Exact L(M) for 10 ≤ M ≤ 25 shows that the 4M − 3 pattern of Emanuel's table fails from M = 18 (e.g. L(18) = 68,
     L(24) = 91).
-  * Emanuel's Conjecture 5.1 (existence at length 4M − 3) was checked for 10 ≤ M ≤ 44, including M = 20, which the
+  * Emanuel's Conjecture 5.1 (existence at length 4M − 3) was checked for 10 ≤ M ≤ 60, including M = 20, which the
     thesis left open.
   * New conjecture: L(M) ~ ((6 + 3√10)/4)·M.
   * Decision: **YES, expert-review candidate** (a short note, or a section of the P05 paper). Remaining gates: human
