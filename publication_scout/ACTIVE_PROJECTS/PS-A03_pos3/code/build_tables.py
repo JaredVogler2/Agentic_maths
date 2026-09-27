@@ -70,7 +70,7 @@ def main():
             w.writerow([k, n, m, e, str(v), f'{float(v):.7f}', p, s])
     with open(os.path.join(RES, 'table_exhaustive.csv'), 'w', newline='') as f:
         w = csv.writer(f)
-        w.writerow(['file', 'graph', 'pairs', 'Nmode', 'margin', 'tau', 'status', 'N_canonical', 'patterns',
+        w.writerow(['file', 'graph', 'pairs', 'Nmode', 'margin', 'tau', 'run', 'verdict', 'N_canonical', 'patterns',
                     'root_pruned', 'bnb_nodes', 'not_exhausted', 'leaves', 'best_leaf_value', 'node_limit',
                     'time_limit_s', 'total_s'])
         for path in sorted(glob.glob(os.path.join(RES, 'exhaustive_K5_*.jsonl')) +
@@ -82,7 +82,10 @@ def main():
             last = done[-1] if done else (prog[-1] if prog else {})
             s0 = st[0]
             w.writerow([os.path.basename(path), f"K{s0['n']}", s0['pairs'], s0.get('Nmode', 'all'),
-                        s0.get('margin', 1e-5), s0['tau'], 'complete' if done else 'partial (stopped)',
+                        s0.get('margin', 1e-5), s0['tau'], 'finished' if done else 'stopped early',
+                        ('all patterns resolved' if done and last.get('not_exhausted') == 0 else
+                         f"{last.get('not_exhausted', '?')} patterns unresolved at the node/time limit"
+                         + ('' if done else '; run stopped')),
                         last.get('N_canonical', ''), last.get('patterns', ''), last.get('root_pruned', ''),
                         last.get('bnb_nodes', ''), last.get('not_exhausted', ''), last.get('leaves', ''),
                         last.get('best_leaf', ''), s0['node_limit'], s0['time_limit'], last.get('total_s', '')])

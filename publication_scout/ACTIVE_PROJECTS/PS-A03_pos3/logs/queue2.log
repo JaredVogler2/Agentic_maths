@@ -1,1 +1,71 @@
 2026-09-27T12:43:36Z start K6 embed check
+2026-09-27T12:44:32Z done K6 embed check
+2026-09-27T12:44:32Z start K5 margin1e-7 P3+K2
+Traceback (most recent call last):
+  File "/home/user/Agentic_maths/publication_scout/ACTIVE_PROJECTS/PS-A03_pos3/code/exhaustive_fast.py", line 112, in <module>
+    main()
+  File "/home/user/Agentic_maths/publication_scout/ACTIVE_PROJECTS/PS-A03_pos3/code/exhaustive_fast.py", line 86, in main
+    val, xb = b.run()
+              ^^^^^^^
+  File "/home/user/Agentic_maths/publication_scout/ACTIVE_PROJECTS/PS-A03_pos3/code/fastroot.py", line 99, in run
+    self._rec()
+  File "/home/user/Agentic_maths/publication_scout/ACTIVE_PROJECTS/PS-A03_pos3/code/fastroot.py", line 127, in _rec
+    self._rec()
+  File "/home/user/Agentic_maths/publication_scout/ACTIVE_PROJECTS/PS-A03_pos3/code/fastroot.py", line 127, in _rec
+    self._rec()
+  File "/home/user/Agentic_maths/publication_scout/ACTIVE_PROJECTS/PS-A03_pos3/code/fastroot.py", line 127, in _rec
+    self._rec()
+  [Previous line repeated 989 more times]
+  File "/home/user/Agentic_maths/publication_scout/ACTIVE_PROJECTS/PS-A03_pos3/code/fastroot.py", line 120, in _rec
+    opts = self.plp.option_rows(P)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Agentic_maths/publication_scout/ACTIVE_PROJECTS/PS-A03_pos3/code/engine.py", line 144, in option_rows
+    R, Qs = g.dev_rows(P, i)
+            ^^^^^^^^^^^^^^^^
+  File "/home/user/Agentic_maths/publication_scout/ACTIVE_PROJECTS/PS-A03_pos3/code/engine.py", line 118, in dev_rows
+    return R[keep], np.nonzero(keep)[0]
+                    ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/numpy/_core/fromnumeric.py", line 2077, in nonzero
+    return _wrapfunc(a, 'nonzero')
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/numpy/_core/fromnumeric.py", line 54, in _wrapfunc
+    return bound(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^
+RecursionError: maximum recursion depth exceeded while calling a Python object
+2026-09-27T12:44:34Z done K5 margin1e-7 P3+K2
+2026-09-27T12:44:34Z start K5 margin1e-7 P4
+Traceback (most recent call last):
+  File "/home/user/Agentic_maths/publication_scout/ACTIVE_PROJECTS/PS-A03_pos3/code/exhaustive_fast.py", line 112, in <module>
+    main()
+  File "/home/user/Agentic_maths/publication_scout/ACTIVE_PROJECTS/PS-A03_pos3/code/exhaustive_fast.py", line 86, in main
+    val, xb = b.run()
+              ^^^^^^^
+  File "/home/user/Agentic_maths/publication_scout/ACTIVE_PROJECTS/PS-A03_pos3/code/fastroot.py", line 99, in run
+    self._rec()
+  File "/home/user/Agentic_maths/publication_scout/ACTIVE_PROJECTS/PS-A03_pos3/code/fastroot.py", line 127, in _rec
+    self._rec()
+  File "/home/user/Agentic_maths/publication_scout/ACTIVE_PROJECTS/PS-A03_pos3/code/fastroot.py", line 127, in _rec
+    self._rec()
+  File "/home/user/Agentic_maths/publication_scout/ACTIVE_PROJECTS/PS-A03_pos3/code/fastroot.py", line 127, in _rec
+    self._rec()
+  [Previous line repeated 989 more times]
+  File "/home/user/Agentic_maths/publication_scout/ACTIVE_PROJECTS/PS-A03_pos3/code/fastroot.py", line 120, in _rec
+    opts = self.plp.option_rows(P)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Agentic_maths/publication_scout/ACTIVE_PROJECTS/PS-A03_pos3/code/engine.py", line 144, in option_rows
+    R, Qs = g.dev_rows(P, i)
+            ^^^^^^^^^^^^^^^^
+  File "/home/user/Agentic_maths/publication_scout/ACTIVE_PROJECTS/PS-A03_pos3/code/engine.py", line 118, in dev_rows
+    return R[keep], np.nonzero(keep)[0]
+                    ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/numpy/_core/fromnumeric.py", line 2077, in nonzero
+    return _wrapfunc(a, 'nonzero')
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/numpy/_core/fromnumeric.py", line 54, in _wrapfunc
+    return bound(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^
+RecursionError: maximum recursion depth exceeded while calling a Python object
+2026-09-27T12:44:35Z done K5 margin1e-7 P4
+2026-09-27T12:44:35Z start K5 margin1e-7 triangle
+2026-09-27T12:44:42Z done K5 margin1e-7 triangle
+2026-09-27T12:44:42Z start K5 all star limit 300/2s cap 8 min
