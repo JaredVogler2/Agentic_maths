@@ -73,3 +73,6 @@ All other lanes are paused unless a new externally verified lead changes this tr
 * **Tree-labelling package, n = 18.** PR #11 extended the Truszczyński result to n ≤ 18. It is merged together with
   main's parallel EXP-004 line, and n = 18 was re-run with the second pipeline and checker (Agentic_solvers,
   branch `claude/adoring-davinci-bl1mxn`).
+* **Tree-labelling package, C1 to n = 23** (Agentic_solvers PR #13, merged 2026-09-27). Super edge-magic trees were
+  certified for n = 23 (14,828,074 trees, phase-1 binary, Rust checker PASS). EXP-004 also finished its n = 18 run.
+  Package headline: C1 n ≤ 23, C2 n ≤ 24, T n ≤ 18.
