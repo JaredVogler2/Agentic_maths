@@ -19,6 +19,9 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash  # bash -eo pipefail, so `lake build | tee` fails when the build fails
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Generated Lean files match the frozen H351 manifest
@@ -32,12 +35,17 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Build (kernel-checks all 351 certificates)
         working-directory: lean/P05
-        shell: bash  # -eo pipefail: a failing lake build fails this step even though its output is piped to tee
         run: lake build 2>&1 | tee build.log
       - name: Axioms are the standard ones only
         working-directory: lean/P05
-        shell: bash
         run: |
           grep -q "'P05.main' depends on axioms: \[propext, Quot.sound\]" build.log \
             || grep -q "'P05.main' depends on axioms: \[propext, Classical.choice, Quot.sound\]" build.log
-          ! grep -E "sorryAx|Lean.ofReduceBool|Lean.trustCompiler" build.log
+          # (`! cmd` does not trip `bash -e` unless it is the last command, so fail explicitly)
+          if grep -E "sorryAx|Lean.ofReduceBool|Lean.trustCompiler" build.log; then exit 1; fi
+          # every printed theorem (main and side results) uses only the standard axioms
+          grep -q "depends on axioms" build.log
+          if grep "depends on axioms" build.log \
+            | grep -vE "depends on axioms: \[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\]$"; then
+            exit 1
+          fi

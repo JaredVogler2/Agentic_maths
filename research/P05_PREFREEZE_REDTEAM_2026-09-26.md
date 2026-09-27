@@ -1,73 +1,84 @@
-# P05 pre-freeze adversarial red-team (2026-09-26/27)
+# P05 pre-freeze six-lens adversarial red-team — 2026-09-26/27
 
-**Why.** Before freezing the expert-review snapshot, the package at `main` @ `e3997fa` was attacked through six
-independent lenses. The lenses were definition/interpretation, mathematical proof, finite dependency (with a checker
-written from the spec before reading any repository checker), gate integrity (fail-open hunting), documentation
-consistency and prior art (web).
+**Scope.** The theorem artifact on `main` at `d7653d1` (P05: for every n ≥ 17 an IRDCS of [1, n] with every modulus
+≥ 3). Six independent reviewers, one per lens, each working read-only from a fresh reading of the repository; each
+was told to confirm any BLOCKER/MAJOR concretely before reporting it (skeptic verification). The coordinating session
+re-checked every finding reported below before acting on it.
 
-**How.** Every non-info finding went to two independent skeptics (three for blockers) who tried to refute it. A finding
-survived only if a majority reproduced it with their own evidence.
+**Verdict: no BLOCKER, no MAJOR mathematical or artifact finding.** Documentation findings (four MAJOR wording
+issues about freeze/status, no mathematical content) and one MINOR CI finding were confirmed and fixed in this
+commit series. This is an autonomous (AI) review and is **not** a substitute for independent human expert review.
 
-**Scale.** 78 agents, all instances of the same model family. They were told not to modify the repository.
-Workflow run `wf_78fb1db2-3b3`.
+## Lens results
 
-**Result.**
-* **No mathematical error.** The proof lens re-derived every step and checked the boundaries a ∈ {81, …, 164} and
-  n ∈ {325, …, 982} by machine (PROOF-0).
-* **No failing certificate.** The finite lens's own spec-based checker accepted all 351 files and both frozen digests,
-  and confirmed reachability of every n ≤ 200000 from H351.
-* **No collision.** The prior-art lens found no prior proof of the headline.
-* **36 findings survived**, none of them a blocker. All concerned documentation, the prior-art record or hardening of
-  the gate. **All were fixed before the freeze**, except as noted in the table.
+| lens | result | what was actually run |
+|---|---|---|
+| 1. Definition fidelity | no issue; 3 NITs | Compared the MathOverflow Q2 wording (via `research/P04_SOURCE_DOSSIER.md`) with the paper, `P05_FINITE_LEMMA_SPEC.md`, all Python verifiers and `lean/P05/P05/Core.lean` (`IsCover`, `HasP`, `main`). Own checker from the definition accepted all 622 base certificates and the 351 lists parsed out of `Certs.lean` (0 mismatches vs H351). Independent exact-cover search with moduli ≥ 3: none for n = 2..10, 12..16; exactly two at n = 11; 4, 6, 18, 14 at n = 17..20 — consistent with the packet's "iff n = 11 or n ≥ 17" side remark. |
+| 2. Proof correctness | no issue; 2 NITs | Hand check of the lane lemma, lane lengths for all residues, distinctness of moduli after lifting (3-adic separation), minimum modulus after lifting, induction ranges (A: 41..81, step ⌊a/2⌋; B: 109..326, step ⌈n/3⌉; Main: P 17..108 ∪ M3 ⊆ P). Own reconstruction of N(a), M(n), P(n) from the paper's fixed rule, checked from the definition for every n ≤ 3000, fast-checked for every 3000 ≤ n ≤ 40000 and 200 random n in [10^5, 10^6]: 0 failures. |
+| 3. Finite dependency | no issue; 1 NIT | Own checker (no repo imports): manifest = exactly N3 41–81, M3 109–326, P 17–108; all 351 hashes match; 0 failures on normalisation, distinct moduli, exact partition, ≥ 2 hits, family predicate. Paper aggregate hashes (H, H-N, H-M, H-P) recomputed and equal. `gen_certs.py` regenerates `Certs.lean`/`Checks.lean`/`Check/*.lean` byte-identically; all 351 Lean lists equal the JSON classes in order. |
+| 4. Gate integrity | 1 MINOR (fixed); 3 NITs | Full `bash scripts/p05/verify_publication.sh` with the pinned environment: `P05_PUBLICATION_VERIFY_PASS`. `lake build` of `lean/P05` (v4.24.0): success; `#print axioms P05.main` = `[propext, Classical.choice, Quot.sound]`. Seven mutations (corrupt certificate; corrupt + rehash manifest; construct.py gap at n = 54321; corrupt Lean certificate; `axiom baseP`; `baseP := sorry`; regenerate Lean) — every mutation made the gate or Lean CI fail. |
+| 5. Documentation consistency | 4 MAJOR + 7 MINOR wording (fixed or triaged); numbers all consistent | Manifest hash, aggregate hashes, counts and ranges agree across packet, paper, STATUS, Lean doc and checklist; every cited repo path exists except the ones listed below. |
+| 6. Prior art | no collision; 2 MINOR citations | MathOverflow answer 499017 (question 462981) fetched directly: 4 revisions (2025-08-11, 2026-08-09, 2026-08-16, 2026-08-17), none touches Q2; Q2 still open. Fresh Web/arXiv/Zenodo/Crossref/Semantic Scholar queries (listed in the reviewer's notes) found no statement of the theorem. |
 
-## Findings and dispositions
+## Findings and disposition
 
-| id | severity | finding (short) | disposition |
-|---|---|---|---|
-| PA-1 | major | Prior-art record misses **Lyman–Morris–Toomey 2012** (Cornell REU report): Conjecture 1 (9-6-3 IRDCS for all n ≥ 25) implies the headline for n ≥ 25; computations 19–23, 25–490; proposes the modulus-2/modulus-3 tripling | Verified independently by the session lead (PDF read, SHA-256 recorded). Cited in `P05_PRIOR_ART_SEARCH_2026-09-26.md` §3/§6/§7, the novelty matrix, packet §2, paper abstract/§3.2a/§3.5/Remark 9.7/§12/References, `P05_PROOF.md` §10.1/§12, `RESEARCH_STATUS.md`. Novelty wording: "no prior proof found; for n ≥ 25 implied by the unproved LMT conjecture" |
-| PA-9 | info | The exact LMT threshold N = 25 looks within reach (the red-team found 9-6-3 covers by Z3 for 19–340 except 24) | Recorded as an optional strengthening, **not claimed**; scratch data not committed |
-| PA-3 | minor | The "unidentified OpenAlex citer" is resolved: both are Manannikov's 2026 Zenodo deposit on Q1; Zenodo record misattributed | Fixed in the prior-art record, matrix, packet, paper |
-| PA-4 | minor | "Unequal lane lengths" is not new ([Ema11] §2.4.0.3) | Credited; removed from the novelty list |
-| PA-5, DOC-5 | minor | `P05_PROOF.md` §12 citation bullet and label stale | Updated; revision log added to §13 |
-| PA-6 | minor | "The bibliographic review is complete" / "bibliographic blockers resolved" overclaim | Reworded to "AI searches found no prior proof; specialist confirmation is a human gate" |
-| PA-7, DEF-2 | minor | Q2 was quoted as a paraphrase; access gaps were overstated as "not accessible" | Packet §1 and paper §1 now quote MO answer 499017 verbatim; gaps now read "not accessed by the agents"; the published MPS text is in Elsevier's open archive |
-| PA-8 | info | Q1 frontier is stale (2026 work) | Paper §3.5 updated |
-| DEF-3 | minor | "The published MPS version cannot contain a proof" overclaims | Now reads "is unlikely to contain" |
-| DEF-4 | info | The MPS07 sequence formulation is looser as literally written | Sentence added to paper §2 |
-| DEF-1, DOC-1, GATE-2, PA-2, DOC-2 | major | Status files claimed a frozen commit, CI run and tag that did not exist; checklist ticked the superseded `bf3db4a` freeze | Checklist rewritten with cited evidence and explicit unchecked Freeze items; the claims become true only in the freeze step (packet §6–§7, tag `p05-expert-review-v1`), which records the exact commit and runs |
-| GATE-1, VER-3, DOC-4 | major | The gate's 17..100000 / 10^6 / 10^7 covers were built with all 622 files (base-first rule), yet were described next to "depends on exactly 351 files" | **Gate changed**: step 3 now copies exactly the 351 manifest files to `$W/h351_bases` and builds the sweep and the large-n covers from that directory only (`--base-dir`). Verified locally: 99,984 covers, all accepted; max 193 classes at n = 75655 |
-| FD-1, GATE-3, DEF-5, INFO-6 | minor | `minimal_independent_check.py` relied on `assert` (stripped by `python -O`) and did not check hashes, filename/JSON n, directory family or normalisation | Rewritten without asserts (37 lines): SHA-256, headers, integer types, normalisation, definition, ranges, recursion replay; negative controls (residue shift, manifest edit) exit 1 even under `-O`. The gate also unsets `PYTHONOPTIMIZE` |
-| FD-3, DOC-9 | minor | "40 lines" was wrong | Corrected |
-| FD-2, GATE-7 | minor | Gate controls missed isolated type/normalisation/JSON-hygiene mutants, whole-tree hash tampering and N3/M3 predicate mutants | `tests/p05/test_publication_gate.py`: float/NaN/bool/negative/out-of-range/extra-class/duplicate-key mutants; whole-tree certificate-byte and manifest tampering; predicate-isolated N3↔M3 mutants |
-| FD-4 | info | The quoted manifest hash was not enforced anywhere | `check_h351.py` now refuses any manifest other than SHA-256 `9624d664…4ea92`, and requires the aggregate `f0768e6c…ee6f8b`; the spec names both |
-| GATE-4 | minor | cleanroom `text_claims` mismatch could not fail the gate | Added to `ALL_OK` |
-| GATE-5, DOC-12 | minor | Lean workflow piped `lake build` to `tee` without pipefail | `shell: bash` (−eo pipefail) on the build and axiom steps. The elan installer is still fetched from `master`; the Lean toolchain itself is pinned by `lean-toolchain` (residual, noted) |
-| GATE-6 | minor | Step 1 was described as testing the C verifier | Reworded (C verifier built; Rust verifier built and tested). `tests/p05/test_verifiers.py` needs OR-Tools for some tests and is not in the gate |
-| GATE-8 | minor | Stale `PASS.txt`/evidence could survive in a reused evidence directory | The gate deletes previous evidence at start |
-| GATE-9 | minor | `P05_REPO`, `P05_AUDIT_QUICK`, `PYTHONOPTIMIZE` could redirect or weaken audits | Unset at the top of the gate |
-| GATE-10, DOC-8, INFO-7 | minor | Stale `P05_M3_THEOREM.md` hash in paper §11.3 | Row labelled as the 2026-09-24 revision |
-| GATE-11, GATE-12 | info | Optional CP-SAT minimisation is skipped without OR-Tools (not in the gate); runner gcc not pinned (fail-closed via `-Werror`) | Noted; no change |
-| DOC-3 | minor | "Three verifiers" hid that C/Python do not check the N3/M3 family predicates | Qualified in the packet, paper §11.2, checklist and readiness note |
-| DOC-6 | minor | Stale novelty/blocker/"candidate" wording in `RESEARCH_STATUS.md` | Updated |
-| DOC-7 | minor | `test_construct.py` needs OR-Tools | Marked in paper §11.2 |
-| DOC-10 | minor | Stale re-read dates | Updated |
-| DOC-11 | info | R6 is sensitivity for the fixed rule; R7 count is at 10^7 + 7 | Reconstruction report corrected |
-| INFO-4 | info | Largest modulus 279 occurs in M3/296 and M3/297 | Corrected |
-| INFO-5 | info | Remark 9.7's modulus-3 class justified only for base cases | One-line induction added (paper Remark 9.7, proof §10.1) |
+### Fixed
+* **Docs M1** — `RESEARCH_STATUS.md` said the frozen commit, CI run and tag were "recorded" before they existed. Now
+  points to packet §7.
+* **Docs M2** — status docs said "all autonomous gates closed" while this red-team and the freeze were open. This
+  report closes the red-team item; the freeze is recorded in packet §7 after the frozen commit is green and tagged.
+* **Docs M3** — `research/P05_PROOF.md` carried `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM` as the current status in §12;
+  now marked historical, with the current status `EXPERT_REVIEW_READY`.
+* **Docs M4** — `results/P05/{verification,reproduction,2026-09-24_candidate}/README.md` and `src/p05/README.md`
+  still called the headline a "candidate theorem … conditional on (H)". Each now opens with a dated
+  superseded-status banner; the historical text is kept.
+* **Docs minor** — paper abstract now says "separately implemented (AI-written) verifiers" (the packet already says
+  they are not independent human verification); paper §11.1 points to packet §7; packet's minimal-check line count
+  corrected; `RESEARCH_STATUS.md` "candidate result" cross-references fixed; `P05_PROOF.md` notes the 2026-09-26
+  zbMATH search.
+* **Gate MINOR** — `.github/workflows/p05-lean.yml` ran `lake build 2>&1 | tee build.log` under GitHub's default
+  `bash -e` without `pipefail`, so a failed build did not fail its own step (it was still caught by the next step,
+  because a failed build prints no axiom line). The job now uses `shell: bash` (`-eo pipefail`). While fixing this, the
+  coordinating session noticed that a `! grep …` line only fails a `bash -e` step when it is the last command; the
+  negative greps are now explicit `if … then exit 1`. The axiom check also now requires **every** printed
+  `depends on axioms` line (including `P05.m3_from_109`) to list only `propext`, `Classical.choice`, `Quot.sound`
+  (gate NIT 1). Checked locally against a clean build log (pass), a `sorryAx` build log (fail) and a log with a
+  custom axiom on a side theorem (fail).
+* **Prior-art MINOR** — Manannikov (Zenodo 10.5281/zenodo.22946024, 2026-09-25; Q1 only) and Wilson (Zenodo
+  10.5281/zenodo.21865132, 2026-07-21; Q3 only) recorded in `research/P05_PRIOR_ART_SEARCH_2026-09-26.md` as
+  contemporaneous work on the other MathOverflow questions. Neither concerns Q2.
 
-## What the red-team checked and found correct (abridged)
+### Not changed (NITs, recorded for the expert)
+* `minimal_independent_check.py`'s closure check lets any mod-3 lane take any role; the Lean/paper step uses fixed
+  roles. The looser check is still sufficient for what it claims (reachability) and the Lean proof checks the fixed
+  step.
+* The formal side requires distinct moduli; MathOverflow writes m_1 < … < m_r. Equivalent.
+* N3/81 and M3/325–326 are logically redundant (the step already reaches them); disclosed in the paper.
+* Paper Lemma 4.5: "its trace has at least two points" — non-empty suffices.
+* Python requirements are version-pinned but not hash-pinned; the gate checks installed versions exactly.
+* The Lean and publication workflows trigger on different path sets; each covers its own inputs.
+* Scratch paths (`/tmp/...`, `a4/run3/`) cited in the paper/proof as provenance of audit runs are not archived in the
+  repository; they are provenance notes, not dependencies of the theorem.
+* One OpenAlex citing work of MPS 2009 remains unidentified (rate limit); Semantic Scholar and Crossref show only
+  Emanuel 2012. Left for the human bibliographic check (already a HUMAN item in the checklist).
 
-* The MathOverflow definition and Q2 match the finite-lemma spec and all checkers: distinct moduli, exactness on
-  [1, n] only, at least two hits, modulus ≥ 2, and m_1 ≥ 3 meaning all moduli ≥ 3. JSON pairs are [a, m] (checked by
-  hand on P/17 and an M3 file).
-* The lane lemma, the assembly lemma, the N3 step, the M3 step, the lane assignment, the residue formulas 3c − 2 and
-  3c − 1, the 3-adic separation, strict decrease, non-circular use of Theorem A, and the final assembly all hold. So
-  do the boundary cases at 81/82/83/162–164 and 325–329/980–982.
-* A checker written only from `P05_FINITE_LEMMA_SPEC.md` accepts all 351 files and reproduces both frozen digests.
-* A corrupted certificate (a shifted residue in M3/200) and an edited manifest make the relevant gate steps fail.
+## Residual risks for the human reviewer
+* An informal, unindexed answer to Q2 (GitHub/Zenodo) — three people published on the sibling MathOverflow
+  questions in 2026. Re-check immediately before any public claim.
+* The published MPS 2009 text and MathSciNet were not accessed.
+* All reviewers here are AI agents; none replaces the HUMAN items of `research/P05_AUTONOMOUS_HANDOFF_CHECKLIST.md`.
 
-## Epistemic boundary
+## Addendum (2026-09-27): a second, independent red-team (B)
 
-This red-team is AI-on-AI review with an independence protocol: separate lenses, and skeptics who had to reproduce
-each finding. It found real documentation, gate and prior-art defects, all now addressed, and no mathematical defect.
-It is not a substitute for independent human expert review.
+A parallel red-team B (`research/P05_PREFREEZE_REDTEAM_B_2026-09-27.md`; 78 agents, skeptic-verified, on `e3997fa`)
+also found no mathematical error, but it confirmed two MAJOR findings that this report did not have:
+* **Prior art.** It found Lyman, Morris and Toomey (2012, Cornell REU report). Their unproved Conjecture 1 (9-6-3 IRDCS
+  for every n ≥ 25) implies the headline for n ≥ 25; their computations cover 19–23 and 25–490; and they propose the
+  modulus-2/modulus-3 tripling that the N3/M3 recursion realises. It also identified the "unidentified" OpenAlex
+  citers as versions of Manannikov's Zenodo deposit.
+* **Gate.** Gate step 3 built its 17..100000 and 10^6/10^7 covers from all 622 certificate files. It now builds them
+  from the 351 H351 files only.
+
+B also hardened several checkers. For these reasons the freeze recorded at `becc2e9` was superseded; the current
+freeze is in `research/P05_EXPERT_REVIEW_PACKET.md` §6–§7.
+

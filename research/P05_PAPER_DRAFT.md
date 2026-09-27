@@ -37,7 +37,7 @@ An *incongruent restricted disjoint covering system* (IRDCS) of length n is a fi
 x ≡ a_i (mod m_i) with pairwise distinct moduli m_i ≥ 2 such that every integer of [1, n] satisfies exactly one of
 them and every congruence is satisfied by at least two integers of [1, n]. Myerson, Poon and Simpson (2009) showed
 that IRDCS exist for n = 11 and for every n ≥ 17, and Myerson asked on MathOverflow whether for every n ≥ 17 there is
-one with minimum modulus at least 3. We give a computer-assisted proof that the answer is yes. Its finite lemma (H) consists of 351 explicit certificate files (lengths at most 326, at most 58 congruences each). Three separately written
+one with minimum modulus at least 3. We give a computer-assisted proof that the answer is yes. Its finite lemma (H) consists of 351 explicit certificate files (lengths at most 326, at most 58 congruences each). Three separately implemented (AI-written)
 verifiers accept these files, all 351 lengths were regenerated from scratch in a clean clone, and a Lean 4
 formalisation checks both the argument and the 351 certificates in the Lean kernel. The argument lifts
 covers of the residue lanes mod 2 and mod 3 and separates the moduli coming from different lanes by their 3-adic
@@ -1063,7 +1063,7 @@ No INFEASIBLE, UNSAT or UNKNOWN solver outcome is used in the Main Theorem or in
 ### 11.1 Repository and environment
 
 * **Repository.** `JaredVogler2/Agentic_maths`, branch `main`. The frozen expert-review snapshot (commit SHA, GitHub
-  Actions run ID and tag) is recorded in `research/P05_EXPERT_REVIEW_PACKET.md`. Certificates:
+  Actions run ID and tag) is recorded in §7 of `research/P05_EXPERT_REVIEW_PACKET.md`. Certificates:
   `results/P05/base/{P,N3,M3}/`. Code: `src/p05/`. Verifiers: `verifiers/`. Tests and audits: `tests/p05/`. Full proof
   draft: `research/P05_PROOF.md`. Standalone Theorem C: `research/P05_M3_THEOREM.md`.
 * **Publication gate.** `bash scripts/p05/verify_publication.sh` runs every check the Main Theorem needs, plus the

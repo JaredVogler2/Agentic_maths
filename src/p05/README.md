@@ -1,5 +1,11 @@
 # P05: exact congruence covers with minimum modulus >= 3
 
+> **Superseded status (banner added 2026-09-26).** The headline status is now `EXPERT_REVIEW_READY`: a
+> computer-assisted theorem whose only computational input is the verified finite lemma H351, with a Lean 4 formal
+> proof (`lean/P05/`). See `research/P05_STATUS.md` and `research/P05_EXPERT_REVIEW_PACKET.md`. The "candidate
+> theorem", "conditional on (H)" and `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM` wording below is historical. Not peer
+> reviewed; not a public solved claim.
+
 **Question** (`research/P04_SOURCE_DOSSIER.md`, Q2; `prompts/P05_EXACT_CONGRUENCE_COVER_MIN_MODULUS.md`).
 A *cover of length n* is a finite set of congruences `x ≡ a_i (mod m_i)` with pairwise distinct
 moduli `m_i >= 2` such that every `x` in `{1..n}` satisfies exactly one congruence and every

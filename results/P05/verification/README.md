@@ -1,5 +1,11 @@
 # P05 mass verification (2026-09-23)
 
+> **Superseded status (banner added 2026-09-26).** The headline status is now `EXPERT_REVIEW_READY`: a
+> computer-assisted theorem whose only computational input is the verified finite lemma H351, with a Lean 4 formal
+> proof (`lean/P05/`). See `research/P05_STATUS.md` and `research/P05_EXPERT_REVIEW_PACKET.md`. The "candidate
+> theorem", "conditional on (H)" and `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM` wording below is historical. Not peer
+> reviewed; not a public solved claim.
+
 This is an independent re-check of the P05 artifacts in `results/P05/base/` and of the covers
 that `src/p05/construct.py` outputs. It uses only the two stand-alone verifiers
 `verifiers/p05_verify.c` and `verifiers/p05_verify.py` (see `verifiers/P05_VERIFIERS.md`) plus the

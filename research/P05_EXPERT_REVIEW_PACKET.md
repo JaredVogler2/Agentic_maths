@@ -180,13 +180,19 @@ The Lean build is a separate workflow (`.github/workflows/p05-lean.yml`).
 
 ## 6. Successful clean-checkout CI run
 
-See §7 — the identifiers are filled in only after the exact frozen commit has passed the complete gate on a clean
-GitHub runner (`.github/workflows/p05-publication.yml`).
+*Pending re-freeze.* These identifiers are filled in only after the exact theorem-artifact commit has passed both
+workflows on a clean GitHub runner: the publication gate (`.github/workflows/p05-publication.yml`) and the Lean build
+and axiom check (`.github/workflows/p05-lean.yml`).
 
 ## 7. Frozen commit / release
 
-To be recorded after the final gate run (theorem-artifact commit SHA, GitHub Actions run ID, tag
-`p05-expert-review-v1`).
+*Pending re-freeze* (theorem-artifact commit SHA, GitHub Actions run IDs, tag `p05-expert-review-v1`).
+
+*Superseded freeze (history).* A first freeze was recorded at `becc2e9a8a6d9e024f0e3afcfcc9995f3bf888b1`, with
+publication run 36282260436 and Lean run 36282260463, both green. It was superseded on 2026-09-27. Red-team B
+(`research/P05_PREFREEZE_REDTEAM_B_2026-09-27.md`) then found missing prior art (Lyman–Morris–Toomey 2012) and a gate
+step whose covers used non-H351 files. Neither changes the mathematics or the 351 certificates. Do not review
+`becc2e9`.
 
 ## 8. Files to read (in this order)
 

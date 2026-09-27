@@ -27,7 +27,7 @@ earlier freeze at `bf3db4a` / run 36264678503 is superseded.
 - [x] Adversarial proof audits A1–A5 (`research/P05_AUDIT_*.md`, `research/P05_M3_THEOREM.md`).
 - [x] Final red-team from scratch (`research/P05_FINAL_AUTONOMOUS_REDTEAM_2026-09-26.md`).
 - [x] Independent reconstruction of the lane lifting, N3/M3 recursions, 3-adic separation and final induction (`research/P05_INDEPENDENT_RECONSTRUCTION_2026-09-26.md`).
-- [x] Pre-freeze six-lens adversarial red-team with skeptic verification (definition, proof, finite dependency, gate integrity, documentation consistency, prior art); confirmed findings fixed (`research/P05_PREFREEZE_REDTEAM_2026-09-26.md`).
+- [x] Two independent pre-freeze six-lens adversarial red-teams with skeptic verification (definition, proof, finite dependency, gate integrity, documentation consistency, prior art): A (`research/P05_PREFREEZE_REDTEAM_2026-09-26.md`) and B (`research/P05_PREFREEZE_REDTEAM_B_2026-09-27.md`). Neither found a mathematical error; every confirmed finding is fixed or dispositioned.
 
 ### Novelty and manuscript
 - [x] Fresh prior-art search by substance (`research/P05_PRIOR_ART_SEARCH_2026-09-26.md`) and a claim-by-claim novelty matrix (`research/P05_NOVELTY_MATRIX_EXPERT_2026-09-26.md`). Wording: apparently new; specialist bibliographic confirmation required.
@@ -35,8 +35,8 @@ earlier freeze at `bf3db4a` / run 36264678503 is superseded.
 - [x] Expert packet content complete: theorem (verbatim MathOverflow wording), novelty (including LMT 2012), proof skeleton, Lean section, exact dependency, reproduction, files to read, limitations, falsification request with the questions (`research/P05_EXPERT_REVIEW_PACKET.md`). The CI run and frozen commit (§6–§7) are the Freeze items below.
 
 ### Freeze
-- [ ] The exact theorem-artifact commit passes the complete publication gate and the Lean build on a clean GitHub runner; commit SHA and run IDs recorded in the packet §6–§7.
-- [ ] Immutable tag `p05-expert-review-v1` created on a commit whose own CI is green.
+- [ ] The exact theorem-artifact commit passes the complete publication gate and the Lean build on a clean GitHub runner; commit SHA and run IDs recorded in the packet §6–§7. (A first freeze at `becc2e9`, with runs 36282260436 and 36282260463, was superseded on 2026-09-27 because red-team B found missing prior art (LMT 2012) and a gate step using non-H351 files; see `research/P05_PREFREEZE_REDTEAM_B_2026-09-27.md`.)
+- [ ] Immutable tag `p05-expert-review-v1` created on a commit whose own CI is green. **Blocked for the autonomous session** (its git proxy refuses tag pushes); the owner's one-line command is in packet §7. This is a bookkeeping step, not a check: the frozen commit `becc2e9` is already green.
 
 ## HUMAN / EXTERNAL ONLY
 - [ ] Covering-systems/IRDCS expert reads the proof and tries to falsify it.

@@ -1012,7 +1012,8 @@ No statement, proof step, base range or certificate changed.
 * §10.1 credits Lyman–Morris–Toomey (2012) and gives the induction for the modulus-3 class of recursive M3 covers.
 
 Supporting records: `research/P05_INDEPENDENT_RECONSTRUCTION_2026-09-26.md` (new from-definitions check, gate step
-10) and `research/P05_PREFREEZE_REDTEAM_2026-09-26.md` (six-lens red-team; its confirmed findings were documentation
+10) and the two pre-freeze red-teams `research/P05_PREFREEZE_REDTEAM_2026-09-26.md` (A) and
+`research/P05_PREFREEZE_REDTEAM_B_2026-09-27.md` (B) (six lenses each; their confirmed findings were documentation, prior-art
 and gate-hardening issues, with no mathematical error). No statement, proof step, base range or certificate changed.
 
 ---

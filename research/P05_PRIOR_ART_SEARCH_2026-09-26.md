@@ -177,10 +177,22 @@ read.* Nothing stronger should be claimed.
 This search was done by an AI agent; absence of evidence is not evidence of absence. Specialist bibliographic review
 (MathSciNet, zbMATH reviews, the published MPS text, theses and folklore) remains a human gate.
 
-## 7. Addendum: pre-freeze red-team (2026-09-27)
+## 7. Addendum: red-team B (2026-09-27)
 
-A six-lens adversarial red-team (`research/P05_PREFREEZE_REDTEAM_2026-09-26.md`) re-ran the bibliography. It found
+A six-lens adversarial red-team (red-team B, `research/P05_PREFREEZE_REDTEAM_B_2026-09-27.md`) re-ran the bibliography. It found
 [LMT12] through Google Scholar's citing list of [MPS09]. The session lead then downloaded and read it independently and
 confirmed every quotation above. The red-team also identified the two OpenAlex citers (§4). No proof of the headline or
 of any all-n minimum-modulus statement was found. The label stays: apparently new; specialist bibliographic
 confirmation required.
+
+## 8. Addendum: red-team A (2026-09-26/27)
+
+A fresh independent search (red-team A, `research/P05_PREFREEZE_REDTEAM_2026-09-26.md`, lens 6) found no collision.
+MathOverflow answer 499017 still has four revisions (2025-08-11, 2026-08-09, 2026-08-16, 2026-08-17), none about Q2.
+Contemporaneous work on the sibling questions, to cite as context (neither concerns Q2):
+* Manannikov, "Certified Computational Exclusion of Three-Hit IRDCS at Length 108", Zenodo, 2026-09-25,
+  https://doi.org/10.5281/zenodo.22946024 (Q1; preprint text now read, not only the summary).
+* Wilson, "An IRDCS with every modulus divisible by 4", Zenodo, 2026-07-21,
+  https://doi.org/10.5281/zenodo.21865132 (Q3).
+(Red-team A left one OpenAlex citing work of MPS 2009 unidentified; red-team B resolved both OpenAlex citers as the
+two DOIs of the Manannikov deposit, §4.)
