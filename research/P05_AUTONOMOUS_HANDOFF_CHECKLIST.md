@@ -27,12 +27,12 @@ earlier freeze at `bf3db4a` / run 36264678503 is superseded.
 - [x] Adversarial proof audits A1–A5 (`research/P05_AUDIT_*.md`, `research/P05_M3_THEOREM.md`).
 - [x] Final red-team from scratch (`research/P05_FINAL_AUTONOMOUS_REDTEAM_2026-09-26.md`).
 - [x] Independent reconstruction of the lane lifting, N3/M3 recursions, 3-adic separation and final induction (`research/P05_INDEPENDENT_RECONSTRUCTION_2026-09-26.md`).
-- [ ] Pre-freeze six-lens adversarial red-team with skeptic verification (definition, proof, finite dependency, gate integrity, documentation consistency, prior art); confirmed findings fixed (`research/P05_PREFREEZE_REDTEAM_2026-09-26.md`).
+- [x] Pre-freeze six-lens adversarial red-team with skeptic verification (definition, proof, finite dependency, gate integrity, documentation consistency, prior art); confirmed findings fixed (`research/P05_PREFREEZE_REDTEAM_2026-09-26.md`).
 
 ### Novelty and manuscript
 - [x] Fresh prior-art search by substance (`research/P05_PRIOR_ART_SEARCH_2026-09-26.md`) and a claim-by-claim novelty matrix (`research/P05_NOVELTY_MATRIX_EXPERT_2026-09-26.md`). Wording: apparently new; specialist bibliographic confirmation required.
 - [x] Manuscript consistency: no "candidate"/"conditional on (H)" wording for the headline; pending-human-review language kept; logical structure stated (`research/P05_PAPER_DRAFT.md` front matter, §1, §8).
-- [x] Expert packet complete: theorem, novelty, proof skeleton, exact dependency, reproduction, CI run, frozen commit, files to read, limitations, falsification request with the seven questions (`research/P05_EXPERT_REVIEW_PACKET.md`).
+- [x] Expert packet complete (freeze identifiers in §6–§7 are filled by the Freeze items below): theorem, novelty, proof skeleton, exact dependency, reproduction, CI run, frozen commit, files to read, limitations, falsification request with the seven questions (`research/P05_EXPERT_REVIEW_PACKET.md`).
 
 ### Freeze
 - [ ] The exact theorem-artifact commit passes the complete publication gate and the Lean build on a clean GitHub runner; commit SHA and run IDs recorded in the packet §6–§7.

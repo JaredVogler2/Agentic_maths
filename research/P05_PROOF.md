@@ -888,10 +888,12 @@ of the lengths in [330, 3000], but each slip fails somewhere in that range, so f
     * MathOverflow Q3 asks for k = 4 without comment (audit A4, finding A4-2). Presumably this is because MPS already
       record k = 2 and k = 3 (inference, not stated on the page);
     * citations: Semantic Scholar lists one citation of MPS 2009 (Emanuel 2012), and OpenCitations and OpenAlex list
-      none. MathSciNet, zbMATH and Google Scholar were not queried.
+      none. MathSciNet, zbMATH and Google Scholar were not queried
+      on 2026-09-25 (zbMATH was searched on 2026-09-26: `research/P05_PRIOR_ART_SEARCH_2026-09-26.md`).
 
   Labels: Main Theorem `NO_PRIOR_STATEMENT_FOUND_2026-09-25`, hence
-  `APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW`; the §10.1 statement `PARTIAL_PRIOR_ART`. Publication status:
+  `APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW`; the §10.1 statement `PARTIAL_PRIOR_ART`. Publication status (as of
+  2026-09-25; superseded by `EXPERT_REVIEW_READY` on 2026-09-26):
   `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM`. Still required before any public claim:
   * obtain expert review, and contact a subject expert before any priority claim. G. Myerson, who posed Q2 and
     supervised Emanuel's thesis, is the natural first reader;
@@ -937,7 +939,7 @@ of the lengths in [330, 3000], but each slip fails somewhere in that range, so f
   * Novelty: Main Theorem `NO_PRIOR_STATEMENT_FOUND_2026-09-25`, hence
     `APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW`; the statement of §10.1 `PARTIAL_PRIOR_ART` (existence at
     n = 99 and n = 129 was known). The consequence in §10.1 (runs 9, 6, 3): `PROOF_DRAFT`. Publication status:
-    `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM`.
+    `EXPERT_REVIEW_READY` (2026-09-26; `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM` until then).
   * Nothing here is `SOLVED`, and no priority or unconditional novelty is claimed.
 
 ---

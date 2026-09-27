@@ -1,5 +1,11 @@
 # P05 audit A3: clean-clone reproduction of the 351 (H) certificates
 
+> **Superseded status (banner added 2026-09-26).** The headline status is now `EXPERT_REVIEW_READY`: a
+> computer-assisted theorem whose only computational input is the verified finite lemma H351, with a Lean 4 formal
+> proof (`lean/P05/`). See `research/P05_STATUS.md` and `research/P05_EXPERT_REVIEW_PACKET.md`. The "candidate
+> theorem", "conditional on (H)" and `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM` wording below is historical. Not peer
+> reviewed; not a public solved claim.
+
 **Date:** 2026-09-24.
 **Scope:** hypothesis (H) of `research/P05_PROOF.md` §5. It consists of 351 certificate files:
 - **P**, 17 ≤ n ≤ 108, every modulus ≥ 3;

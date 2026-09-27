@@ -141,7 +141,7 @@ Reviewer-sized checks (standard library only, seconds):
 
 ```sh
 python3 scripts/p05/check_h351.py                               # definition-level check of exactly H351 + hashes
-python3 results/P05/verification/minimal_independent_check.py   # 40 lines; ends "bad 0 closure ok"
+python3 results/P05/verification/minimal_independent_check.py   # ~30 lines; ends "bad 0 closure ok"
 ```
 
 The one-command gate checks H351 against the manifest with a definition-level checker; re-checks it with three

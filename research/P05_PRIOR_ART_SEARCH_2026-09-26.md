@@ -132,3 +132,15 @@ work of MPS listed by OpenAlex could not be identified.* Nothing stronger should
 
 This search was done by an AI agent; absence of evidence is not evidence of absence. Specialist bibliographic review
 (MathSciNet, zbMATH reviews, the published MPS text, theses and folklore) remains a human gate.
+
+## Addendum (pre-freeze red-team, 2026-09-26/27)
+
+A fresh independent search (`research/P05_PREFREEZE_REDTEAM_2026-09-26.md`, lens 6) found no collision.
+MathOverflow answer 499017 still has four revisions (2025-08-11, 2026-08-09, 2026-08-16, 2026-08-17), none about Q2.
+Contemporaneous work on the sibling questions, to cite as context (neither concerns Q2):
+* Manannikov, "Certified Computational Exclusion of Three-Hit IRDCS at Length 108", Zenodo, 2026-09-25,
+  https://doi.org/10.5281/zenodo.22946024 (Q1; preprint text now read, not only the summary).
+* Wilson, "An IRDCS with every modulus divisible by 4", Zenodo, 2026-07-21,
+  https://doi.org/10.5281/zenodo.21865132 (Q3).
+One OpenAlex citing work of MPS 2009 remains unidentified (API limit); Semantic Scholar and Crossref list only
+Emanuel 2012.
