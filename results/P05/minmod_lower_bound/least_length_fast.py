@@ -16,6 +16,7 @@ from verify_lb import first_unexcluded_n
 from ortools.sat.python import cp_model
 from least_length import lp_feasible, cpsat, check, LAM
 from lp_exact import certify
+from template_defect import solve as defect_template
 HERE = Path(__file__).resolve().parent
 
 
@@ -74,6 +75,9 @@ if __name__ == "__main__":
         if "NOT_EXACTLY" not in json.dumps(row["steps"]):
             st, sol = template(n, M, tl, workers)
             row["at_threshold"] = [st]
+            if not sol:   # one-defect template (template_defect.py): settles odd-r thresholds such as M = 26, 27
+                st2, sol = defect_template(M, n, tl, 1, workers)
+                row["at_threshold"].append("DEFECT_TEMPLATE_" + st2)
             if not sol:
                 st2, sol = cpsat(n, M, tl, workers)
                 row["at_threshold"].append("CPSAT_" + st2)
