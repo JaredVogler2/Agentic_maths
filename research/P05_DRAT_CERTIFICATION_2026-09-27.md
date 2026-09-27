@@ -128,5 +128,5 @@ A later session re-checked PR #100 before merging it:
   60-line C backtracker. It shares no code with `p05_cnf.py`. It branches on the least uncovered point x, which forces
   the class (m, x) with m ≥ x and x + m ≤ n. Run as `./a.out 3 55 1` (M3), it reports **no M3 cover for every
   n = 3..55**. That agrees with the DRAT results and extends the encoder cross-check from n ≤ 30 to n ≤ 55. Run as
-  `./a.out 10 20 0` (unrestricted), it finds IRDCS exactly at n = 11 and 17–20 (none at 10 or 12–16), which matches
-  OEIS A123298. The run for n = 56..97 was stopped at the 5-minute budget; the node count grows about 1.6× per step.
+  `./a.out 10 20 0` (unrestricted), it finds IRDCS exactly at n = 11 and 17–20 (none at 10 or 12–16), which matches the brute-force
+  existence pattern in `results/P05/drat/sanity.json`. The run for n = 56..97 was stopped at the 5-minute budget; the node count grows about 1.6× per step.
