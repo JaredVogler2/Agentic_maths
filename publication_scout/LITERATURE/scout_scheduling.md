@@ -278,3 +278,28 @@ Status labels used: `LEAD`, `OPENNESS_UNCONFIRMED` only. No claim of SOLVED/NEW/
   - curl Scheduling Zoo main page + search.php POST queries for 1|r_j;pmtn;p_j=p|sum w_jC_j and 1|p-batch|sum C_j
   - arXiv 2405.18789 PDF scanned for open problems
 
+### S1-10 — Semi-online makespan on two uniformly related machines with known optimum (speeds 1 and s): non-tight speed intervals s in [(sqrt73+3)/8 ~ 1.443, 5/3] and the 'narrow interval' [1.6934, 1.6963] (ADJACENT to excluded bin-stretching lane)
+
+- **Subfield:** Semi-online scheduling on related machines; parametric competitive-ratio gaps  |  **Status:** `OPENNESS_UNCONFIRMED`  |  **Confidence open:** medium  |  **Promise (1–5):** 2
+- **Question / gap:** Determine the optimal competitive ratio r*(s) of semi-online Q2||Cmax with known optimal makespan for speeds s where upper and lower bounds do not yet match: per Dosa-Fuegenschuh-Tan-Tuza-Wesek (CEJOR 2018) these were s in [(sqrt 73 + 3)/8 ~ 1.443, 5/3] and the narrow interval [(13+sqrt1429)/30, (31+sqrt8305)/72] ~ [1.6934, 1.6963] (gap < 0.000209).
+- **Strongest known result:** Tight r*(s) known outside the ranges above (Epstein 2003; Ng et al. 2009; Dosa et al. 2015a, 2018). In [1.3956, 1.443] the lower bound (6s+6)/(4s+5) is known (Dosa et al. 2015a); tightness above 1.443 up to 5/3 was open as of the 2018 paper.
+- **Why maybe unresolved:** The 2018 paper explicitly says the question 'remains open for speeds between (sqrt73+3)/8 ~ 1.443 and 5/3'; the only citing works found (OpenAlex, 6) are the companion lower-bound paper and surveys; companion paper not accessible, so the current status is unconfirmed.
+- **Minimal publishable improvement:** A matching algorithm (upper bound) or adversary (lower bound) on a sub-interval of [1.443, 5/3], derived with computer-assisted case analysis (MILP/LP over 'safe sets' as in the 2018 paper) and certified piecewise in exact algebraic arithmetic.
+- **Public data / benchmarks:** None (theory).
+- **Independent verification:** Yes for adversary lower bounds at fixed rational s (finite game trees, exact arithmetic); algorithm upper bounds need a case proof, which can be checked by an exact LP/SMT-based case enumeration.
+- **Tools:** Python + exact rationals, MILP (HiGHS/SCIP) for case search, SMT (z3) for parametric inequalities  |  **Compute:** hours to days
+- **Saturation:** medium (niche; Dosa/Epstein/Tan/Tuza line)  |  **Competition 2024–26:** low (no 2020-2026 papers found on this exact problem)
+- **Likely publication type:** CEJOR / J. Scheduling / ORL
+- **Reasons to reject quickly:** Known-optimum semi-online scheduling is 'bin stretching' in another guise - coordinate with the agent covering online bin stretching before starting; the companion 2019 paper may already have closed most of the range.
+- **Sources:**
+  - G. Dosa, A. Fuegenschuh, Z. Tan, Zs. Tuza, K. Wesek (2018). *Tight upper bounds for semi-online scheduling on two uniform machines with known optimum*. Central European Journal of Operations Research 26:161-180 (open access). 10.1007/s10100-017-0481-z — <https://pmc.ncbi.nlm.nih.gov/articles/PMC5767275/> — accessed 2026-09-27; inspection `full_text`; peer reviewed: True. Relevance: closes the 'wide interval' [1.7103, sqrt3]; states the remaining open range; used MILP-assisted analysis
+  - G. Dosa, A. Fuegenschuh, Z. Tan, Zs. Tuza, K. Wesek (2019). *Tight lower bounds for semi-online scheduling on two uniform machines with known optimum*. Central European Journal of Operations Research. 10.1007/s10100-018-0536-9 — <https://doi.org/10.1007/s10100-018-0536-9> — accessed 2026-09-27; inspection `metadata`; peer reviewed: True. Relevance: companion paper (closed access, no abstract available) that may have closed part of the open range - must be read
+- **Verbatim quotes:**
+  - "Except for the narrow interval (which is approximately [1.6934, 1.6963]) where the gap between the upper and lower bounds is very small, the question about the tight value of the competitive ratio for our problem remains open for speeds between 73 + 3 8 ≈ 1.443 and 5 3." (Dosa et al. 2018, conclusion; '73 + 3 8' is the text extraction of (sqrt(73)+3)/8, confirmed from the MathML)
+  - "In this paper, we make a further step towards completing the answer to this question by determining the optimal competitive ratio for s between 5 + 241 12 ≈ 1.7103 and 3 ≈ 1.7321, one of the intervals that were still open." (ibid., abstract; i.e. (5+sqrt241)/12 and sqrt3)
+- **Scout notes:** Flagged as adjacent to the excluded online-bin-stretching lane; if that lane's agent is doing related-machine bin stretching, drop this lead.
+- **Searches for this lead:**
+  - WebSearch 'semi-online scheduling two uniformly related machines known optimal ... interval remains open ...' -> PMC5767275 (Dosa et al. 2018)
+  - PMC page blocked by reCAPTCHA; Europe PMC fullTextXML fetched (full text)
+  - OpenAlex cited-by for 10.1007/s10100-017-0481-z (6 works) and metadata for 10.1007/s10100-018-0536-9 (closed, no abstract)
+
