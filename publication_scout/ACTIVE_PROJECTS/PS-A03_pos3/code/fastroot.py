@@ -7,8 +7,11 @@ Equivalent root LP to engine.PatternLP.solve():
                        cost(N) <= Phi(P) for the lazily generated potential cuts (valid for the best NE N),
                        0 <= x <= UB.
 Only patterns whose root value exceeds tau need a branch and bound."""
+import sys
 import numpy as np
 import highspy
+
+sys.setrecursionlimit(100000)
 from engine import UB
 
 INF = highspy.kHighsInf
@@ -75,6 +78,7 @@ class FastBnB:
         self.plp = PatternLP.__new__(PatternLP)      # only for option_rows / violators
         self.plp.g, self.plp.N, self.plp.O, self.plp.d = self.g, fr.N, O, d
         self.plp.uN = fr.uN
+        self.onpath = set()          # profiles already constrained on the current DFS path
 
     def solve(self, max_cuts=200):
         g, h = self.g, self.fr.h
@@ -113,13 +117,17 @@ class FastBnB:
         if x is None or val <= self.inc + 1e-9:
             return
         bad, cp, gap = self.plp.violators(x)
+        # a profile constrained on the current path can reappear only through LP tolerances: its chosen disjunct is
+        # enforced by the LP, so it is not branched on again
+        bad = [int(P) for P in bad if int(P) not in self.onpath]
         if len(bad) == 0:
             self.inc, self.inc_x = val, x.copy()
             return
-        P = int(bad[0])
+        P = bad[0]
         opts = self.plp.option_rows(P)
         viol = np.array([o[0] @ x - o[1] for o in opts])
         h = self.fr.h
+        self.onpath.add(P)
         for j in np.argsort(viol):
             row, rhs, _tag = opts[j]
             k = h.getNumRow()
@@ -127,4 +135,5 @@ class FastBnB:
             self._rec()
             h.deleteRows(1, np.array([k], dtype=np.int32))
             if self._limit():
-                return
+                break
+        self.onpath.discard(P)
