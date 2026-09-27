@@ -18,11 +18,15 @@ import networkx as nx  # noqa: E402
 
 n = int(sys.argv[1])
 maxp = int(sys.argv[2]) if len(sys.argv) > 2 else 20000
+shard = int(sys.argv[3]) if len(sys.argv) > 3 else 0
+nsh = int(sys.argv[4]) if len(sys.argv) > 4 else 1
 RES = os.path.join(HERE, '..', 'results')
 rows = [json.loads(l) for l in open(os.path.join(RES, f'certified_instances_n{n}.jsonl'))]
+rows = [r for k, r in enumerate(rows) if k % nsh == shard]
 agree = disagree = skipped = 0
 t0 = time.time()
-with open(os.path.join(RES, f'table_certification_n{n}.csv'), 'w', newline='') as f:
+suffix = '' if nsh == 1 else f'_shard{shard}of{nsh}'
+with open(os.path.join(RES, f'table_certification_n{n}{suffix}.csv'), 'w', newline='') as f:
     w = csv.writer(f)
     w.writerow(['atlas', 'pairs', 'claimed_PoS_check3', 'C1_PoS', 'C1_nNE', 'agree'])
     for J in rows:
@@ -42,5 +46,5 @@ with open(os.path.join(RES, f'table_certification_n{n}.csv'), 'w', newline='') a
         agree += ok
         disagree += (not ok)
         w.writerow([J['atlas'], J['pairs_code'], J['PoS'], str(r['PoS']), r['n_NE'], ok])
-print(f'n={n}: {agree} agree, {disagree} disagree, {skipped} skipped; {time.time() - t0:.1f}s')
+print(f'n={n} shard {shard}/{nsh}: {agree} agree, {disagree} disagree, {skipped} skipped; {time.time() - t0:.1f}s')
 sys.exit(1 if disagree else 0)

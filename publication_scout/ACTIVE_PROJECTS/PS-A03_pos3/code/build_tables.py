@@ -62,12 +62,23 @@ def main():
                     f.write(json.dumps(J) + '\n')
         print(f'n={n}: {len(rows)} instances, {sum(1 for r in rows if r.get("exact_pos"))} certified > 1, '
               f'max certified {max((float(Fraction(r["exact_pos"])) for r in rows if r.get("exact_pos")), default=1):.7f}')
+    # topologies where the exhaustive pattern B&B + exact family gave a larger certified value than the heuristic
+    overrides = {48: 'pos3_dfkm_topology_delta1e-12.json', 50: 'pos3_K5minus2_8edges_delta1e-12.json'}
+    method = {k: 'heuristic search (run_search.py)' for k in graphs}
+    for k, fn in overrides.items():
+        J = json.load(open(os.path.join(RES, '..', 'certificates', fn)))
+        v = Fraction(J['PoS'])
+        if k in graphs and v > graphs[k][0]:
+            old = graphs[k]
+            graphs[k] = (v, old[1], old[2], old[3], '(see certificate; P3+K2)', 'P3+K2')
+            method[k] = f'exhaustive pattern B&B + exact family: certificates/{fn}'
     with open(os.path.join(RES, 'table_graphs.csv'), 'w', newline='') as f:
         w = csv.writer(f)
-        w.writerow(['atlas', 'n', 'm', 'edges', 'best_certified_PoS', 'best_float', 'best_pairs', 'best_structure'])
+        w.writerow(['atlas', 'n', 'm', 'edges', 'best_certified_PoS', 'best_float', 'best_pairs', 'best_structure',
+                    'method'])
         for k in sorted(graphs):
             v, n, m, e, p, s = graphs[k]
-            w.writerow([k, n, m, e, str(v), f'{float(v):.7f}', p, s])
+            w.writerow([k, n, m, e, str(v), f'{float(v):.7f}', p, s, method[k]])
     with open(os.path.join(RES, 'table_exhaustive.csv'), 'w', newline='') as f:
         w = csv.writer(f)
         w.writerow(['file', 'graph', 'pairs', 'Nmode', 'margin', 'tau', 'run', 'verdict', 'N_canonical', 'patterns',
