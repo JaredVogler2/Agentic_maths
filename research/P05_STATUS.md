@@ -75,6 +75,8 @@ fixes; see `research/P05_PROOF.md` §13.
    published MPS text, one unidentified OpenAlex citing work of MPS, and contact with a subject expert before any
    priority claim.
 2. **Human expert review** of `research/P05_PROOF.md` (short, elementary) and of the 351-certificate hypothesis.
-3. **Non-existence side.** Review and archive the DRAT proofs (checked by drat-trim) that an unmerged re-run of audit A4
-   reports for M3(n) = ∅ at n = 3..97 and n = 108 (scratch `a4/run3/`); until then the label stays
-   `TWO_SOLVER_FINITE_RESULT`.
+3. **Non-existence side: done 2026-09-27** (supplementary; `research/P05_DRAT_CERTIFICATION_2026-09-27.md`). The lost
+   A4 `a4/run3/` proofs were regenerated on A4's exact CNF (same SHA-256 at n = 108): M3(n) = ∅ for n = 3..97 and
+   n = 108 and N3(a) = ∅ for a = 2..33, 35, 40 now have CaDiCaL DRAT proofs checked by drat-trim
+   (`DRAT_CERTIFIED_FINITE_RESULT`, CNF encoding trusted; manifest `results/P05/drat/manifest.csv`). This does not
+   change the frozen package or the Main Theorem.

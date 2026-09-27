@@ -62,8 +62,9 @@ statement found; specialist bibliographic confirmation required), and the "every
   yet.
 * **Compute spent (estimate):** about 8–10 CPU-hours in total: 2.5 CPU-hours of ledgered base searches, about
   2.7 for A3's regeneration, and the rest in audits, SAT runs and enumerations.
-* **Next three experiments:** (1) review and archive the DRAT proofs of M3 non-existence (n = 3..97 and 108) reported
-  by an unmerged re-run of audit A4, and add DRAT proofs for the N3 non-existence (a <= 40); (2) done 2026-09-26: Lean formalisation
+* **Next three experiments:** (1) done 2026-09-27: DRAT proofs (CaDiCaL 3.0.0, all checked by drat-trim) for
+  M3(n) = ∅ at n = 3..97 and 108 and N3(a) = ∅ at a = 2..33, 35, 40, now `DRAT_CERTIFIED_FINITE_RESULT` with the CNF
+  encoding trusted; supplementary, not a Main Theorem dependency (`research/P05_DRAT_CERTIFICATION_2026-09-27.md`); (2) done 2026-09-26: Lean formalisation
   of the lane lemma, the two recursion steps, the inductions and the finite part (`lean/P05/`);
   (3) exploratory: MPS question (1), large minimum modulus for all large n, by the same lane-lifting method.
 * **Blockers:** human expert review is pending. The bibliographic blockers were resolved on 2026-09-25 by
