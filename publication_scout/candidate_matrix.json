@@ -1,0 +1,505 @@
+{
+ "criteria": [
+  [
+   "Novelty opportunity",
+   "novelty"
+  ],
+  [
+   "Publication significance",
+   "significance"
+  ],
+  [
+   "LLM/coding-agent tractability",
+   "tractability"
+  ],
+  [
+   "Verification strength",
+   "verification"
+  ],
+  [
+   "Compute feasibility",
+   "compute"
+  ],
+  [
+   "Data accessibility",
+   "data"
+  ],
+  [
+   "Time to first falsifiable result",
+   "time_to_signal"
+  ],
+  [
+   "Path to minimum publishable unit",
+   "path_to_mpu"
+  ],
+  [
+   "Prior-art saturation risk",
+   "saturation_low"
+  ],
+  [
+   "Venue fit",
+   "venue"
+  ],
+  [
+   "Reproducibility",
+   "reproducibility"
+  ],
+  [
+   "Human-expert dependency",
+   "expert_dependency_low"
+  ]
+ ],
+ "schemes": {
+  "unweighted": {
+   "novelty": 1,
+   "significance": 1,
+   "tractability": 1,
+   "verification": 1,
+   "compute": 1,
+   "data": 1,
+   "time_to_signal": 1,
+   "path_to_mpu": 1,
+   "saturation_low": 1,
+   "venue": 1,
+   "reproducibility": 1,
+   "expert_dependency_low": 1
+  },
+  "impact": {
+   "novelty": 2,
+   "significance": 2,
+   "tractability": 1,
+   "verification": 1,
+   "compute": 1,
+   "data": 1,
+   "time_to_signal": 1,
+   "path_to_mpu": 2,
+   "saturation_low": 1,
+   "venue": 1,
+   "reproducibility": 1,
+   "expert_dependency_low": 1
+  },
+  "rigour": {
+   "novelty": 1,
+   "significance": 1,
+   "tractability": 1,
+   "verification": 2,
+   "compute": 1,
+   "data": 1,
+   "time_to_signal": 1,
+   "path_to_mpu": 1,
+   "saturation_low": 2,
+   "venue": 1,
+   "reproducibility": 2,
+   "expert_dependency_low": 1
+  },
+  "risk_averse": {
+   "novelty": 0.5,
+   "significance": 1,
+   "tractability": 1,
+   "verification": 1,
+   "compute": 1,
+   "data": 1,
+   "time_to_signal": 1,
+   "path_to_mpu": 2,
+   "saturation_low": 2,
+   "venue": 1,
+   "reproducibility": 1,
+   "expert_dependency_low": 2
+  }
+ },
+ "scored": [
+  {
+   "file": "DEEP_DIVES/PS-L032_birnbaum_importance_patterns.md",
+   "id": "PS-L032",
+   "title": "Deep dive PS-L032 — Birnbaum-importance pattern conjectures for Lin/Con/k/n systems",
+   "scores": {
+    "novelty": 4,
+    "significance": 4,
+    "tractability": 5,
+    "verification": 5,
+    "compute": 5,
+    "data": 5,
+    "time_to_signal": 5,
+    "path_to_mpu": 5,
+    "saturation_low": 4,
+    "venue": 4,
+    "reproducibility": 5,
+    "expert_dependency_low": 4
+   },
+   "evidence": {
+    "novelty": "A 2002 conjecture, restated as open in 2011/2012, is disproved exactly; no later resolution found.",
+    "significance": "Disproves a 2002 conjecture for every k ≥ 3 (theorem draft) with a clean mechanism (k-bonacci Binet error signs) and explains why double-precision studies missed it; still a niche topic.",
+    "tractability": "Found within an hour; the asymptotic proof is standard linear-recurrence analysis.",
+    "verification": "Exact integer/rational arithmetic, two independent implementations, positive controls.",
+    "compute": "Minutes on one CPU.",
+    "data": "Synthetic.",
+    "time_to_signal": "Done.",
+    "path_to_mpu": "Exact counterexamples for k = 3..12, a theorem draft for all k ≥ 3, and exact verification of the other seven conjectures over large ranges.",
+    "saturation_low": "Niche, little activity since 2012; the journal version and the Kuo–Zhu book still need checking.",
+    "venue": "IEEE Trans. Reliability, Naval Research Logistics, Reliability Eng. & System Safety, OR Letters, Statistics & Probability Letters.",
+    "reproducibility": "Pure Python + python-flint; deterministic.",
+    "expert_dependency_low": "A reliability expert should confirm the conventions (first-half, strictness) match the authors' intent."
+   },
+   "scored": true,
+   "decision": "PROMOTE",
+   "decision_text": "**PROMOTE** (secondary-project candidate). Kill criteria: the authors' intended meaning excludes near-middle components or allows ties (check the IIE version); or a later publication already reports these reversals. Next: finish the extended run; certify the first counterexample for each k with a st",
+   "totals": {
+    "unweighted": 55,
+    "impact": 68,
+    "rigour": 69,
+    "risk_averse": 66.0
+   },
+   "ranks": {
+    "unweighted": 1,
+    "impact": 1,
+    "rigour": 1,
+    "risk_averse": 1
+   }
+  },
+  {
+   "file": "DEEP_DIVES/PS-L021_chen_whitt_extremal_moments.md",
+   "id": "PS-L021",
+   "title": "Deep dive PS-L021 — Chen–Whitt extremal GI/GI/1 higher-moment orderings (withdrawn theorems)",
+   "scores": {
+    "novelty": 5,
+    "significance": 4,
+    "tractability": 5,
+    "verification": 5,
+    "compute": 5,
+    "data": 5,
+    "time_to_signal": 5,
+    "path_to_mpu": 4,
+    "saturation_low": 3,
+    "venue": 4,
+    "reproducibility": 5,
+    "expert_dependency_low": 4
+   },
+   "evidence": {
+    "novelty": "Published theorems were withdrawn to conjectures in 2022 and we already hold exact counterexamples for finite n; no later resolution found in 16 citing works.",
+    "significance": "Corrects the status of results in *Queueing Systems* by a leading author and clarifies which extremal statements survive; the k = 1 main conjecture is untouched, which limits impact.",
+    "tractability": "The counterexamples came from a few hundred lines of exact arithmetic within an hour.",
+    "verification": "Finite-n claims are exact rational identities checkable by a 30-line program; two independent implementations already agree.",
+    "compute": "Seconds per parameter set on one CPU; steady-state certification needs only 1-D lattice computations with rigorous tail bounds.",
+    "data": "Synthetic distributions only.",
+    "time_to_signal": "Achieved on day 1.",
+    "path_to_mpu": "A certified counterexample note is ready in principle; a stronger paper adds the steady-state case, the mechanism, and which statements survive.",
+    "saturation_low": "Low literature saturation, but Chen's 2022 dissertation (unread) may already contain counterexamples.",
+    "venue": "Queueing Systems (which published the theorems and correction), OR Letters, Stochastic Models, PEIS.",
+    "reproducibility": "Pure Python, deterministic seeds, exact arithmetic, minutes to reproduce.",
+    "expert_dependency_low": "Needs one expert check of the exact theorem hypotheses (2021a) and of the dissertation; otherwise self-contained."
+   },
+   "scored": true,
+   "decision": "PROMOTE",
+   "decision_text": "**PROMOTE** (primary-project candidate). Kill criteria: (i) the 2021a theorems carry a hypothesis that excludes all our counterexamples (e.g. G with a smooth density *and* our smoothed counterexamples fail); (ii) the dissertation or another source already publishes these counterexamples; (iii) an er",
+   "totals": {
+    "unweighted": 54,
+    "impact": 67,
+    "rigour": 67,
+    "risk_averse": 62.5
+   },
+   "ranks": {
+    "unweighted": 2,
+    "impact": 2,
+    "rigour": 2,
+    "risk_averse": 2
+   }
+  },
+  {
+   "file": "DEEP_DIVES/PS-L040_pos_3player_network_design.md",
+   "id": "PS-L040",
+   "title": "PS-L040 (= PS-L031) — Worst-case price of stability of 3-player undirected Shapley network design games: gap [1769/1126, 286/175]",
+   "scores": {
+    "novelty": 4,
+    "significance": 2,
+    "tractability": 5,
+    "verification": 5,
+    "compute": 4,
+    "data": 5,
+    "time_to_signal": 5,
+    "path_to_mpu": 3,
+    "saturation_low": 4,
+    "venue": 3,
+    "reproducibility": 5,
+    "expert_dependency_low": 4
+   },
+   "evidence": {
+    "novelty": "DFKM (full text) state that the k = 3 value is unknown and no later bound was found among 24 distinct citers of DFKM / Bilò–Bove or in 2024–2026 searches; the pilot beat 1769/1126 within minutes, so the gap is real and open.",
+    "significance": "The pilot's improvement is in the third decimal (1.5710 → 1.5737); only a substantial move toward 286/175 or an exact PoS(3) would interest more than a small AGT audience (DFKM's remark that the H_k gap is \"wide open\" concerns general k).",
+    "tractability": "A naive hill-climb plus a 7-variable LP polish produced a certified improvement in under 3 CPU-minutes (pilot `pos_refine.py`, `pos_lp_polish.py`).",
+    "verification": "A claim is one explicit integer instance whose 125 profiles are checked exactly in milliseconds by two independent algorithms (`pos_exact.py`, `verify_independent.py`).",
+    "compute": "Evaluations take milliseconds on 5-vertex graphs; systematic search over all topologies with <= 6–7 vertices and deviation patterns (LP/MILP) is hours to days on 4 CPUs, while K6 already has 65^3 ≈ 2.7·10^5 profiles per evaluation.",
+    "data": "No data are needed; instances are generated (pilot).",
+    "time_to_signal": "The first improved certified instance appeared within the pilot (minutes).",
+    "path_to_mpu": "\"Improved certified lower bounds for PoS(3) plus first small-k tables for k = 4, 5\" is a coherent short note, but an improvement of 0.003 alone may not pass refereeing.",
+    "saturation_low": "Small, quiet literature (last k = 3 progress 2013/2015); residual risk from the unread Bilò–Bove and Lee–Ligett full texts and unsearched theses (§2).",
+    "venue": "Information Processing Letters, Operations Research Letters, Theoretical Computer Science (short), Optimization Letters or SAGT/WINE are realistic; top AGT venues are not, unless PoS(3) is settled.",
+    "reproducibility": "Each instance JSON is re-verified from a clean checkout in under a second by either checker (pilot README).",
+    "expert_dependency_low": "Conventions (simple-path strategies, strict-improvement pure NE, shared terminals allowed) follow DFKM §1 but should be confirmed by an AGT expert; everything else is mechanical."
+   },
+   "scored": true,
+   "decision": "PROMOTE",
+   "decision_text": "**PROMOTE** — the most immediately productive of the three candidates audited here (a certified improvement already exists as a pilot artifact), with the explicit caveat that its publication value depends on how far a systematic search moves the bound.",
+   "totals": {
+    "unweighted": 49,
+    "impact": 58,
+    "rigour": 63,
+    "risk_averse": 58.0
+   },
+   "ranks": {
+    "unweighted": 3,
+    "impact": 4,
+    "rigour": 3,
+    "risk_averse": 3
+   }
+  },
+  {
+   "file": "DEEP_DIVES/PS-L004_openshop_normality_cluster.md",
+   "id": "PS-L004",
+   "title": "Deep dive PS-L004 (+ PS-L005, PS-L010) — Open-shop normality threshold Nor(3), Sviridenko's conjecture, 3/2 bound",
+   "scores": {
+    "novelty": 4,
+    "significance": 4,
+    "tractability": 2,
+    "verification": 5,
+    "compute": 4,
+    "data": 5,
+    "time_to_signal": 3,
+    "path_to_mpu": 3,
+    "saturation_low": 4,
+    "venue": 5,
+    "reproducibility": 5,
+    "expert_dependency_low": 3
+   },
+   "evidence": {
+    "novelty": "Sevastyanov (2019) states the exact Nor(m) is open; the gap [4, 7] has stood since 1998.",
+    "significance": "Closing or narrowing a named open problem of open-shop theory (listed by Woeginger) matters to scheduling theory.",
+    "tractability": "Naive searches only reproduce known bounds; an improvement needs either a new construction idea or a new proof method.",
+    "verification": "Abnormality of an integer instance is a finite infeasibility claim (SAT/DRAT or exhaustive); normality is an explicit schedule.",
+    "compute": "Oracle calls are milliseconds; a computer-assisted upper-bound proof could be heavy (1998: 200 h for the 4/3 result).",
+    "data": "Synthetic.",
+    "time_to_signal": "Days for a serious structured search; weeks for a proof attempt.",
+    "path_to_mpu": "A new lower bound (> 4) would be publishable immediately; failing that, only evidence (not publishable alone).",
+    "saturation_low": "Dormant; one expert group (Novosibirsk); reviews unread.",
+    "venue": "J. Scheduling, OR Letters, Discrete Applied Math., Annals of OR, EJOR.",
+    "reproducibility": "Certificates are explicit instances/schedules.",
+    "expert_dependency_low": "A proof-side result would need specialist review; the 1998 paper should be read by someone with access."
+   },
+   "scored": true,
+   "decision": "KEEP",
+   "decision_text": "`KEEP` as the **exploratory, high-variance** project (IE scheduling; different method and failure mode from the two counterexample projects). Kill criteria: 2 CPU-days of structured search (multi-job staircases, non-uniform fillers, two-operation jobs, symmetric constructions) without a ratio above ",
+   "totals": {
+    "unweighted": 47,
+    "impact": 58,
+    "rigour": 61,
+    "risk_averse": 55.0
+   },
+   "ranks": {
+    "unweighted": 4,
+    "impact": 3,
+    "rigour": 4,
+    "risk_averse": 4
+   }
+  },
+  {
+   "file": "DEEP_DIVES/PS-L024_tandem_abandonment_monotonicity.md",
+   "id": "PS-L024",
+   "title": "Deep dive PS-L024 — Monotone server allocation in a two-stage tandem queue with abandonment",
+   "scores": {
+    "novelty": 3,
+    "significance": 2,
+    "tractability": 5,
+    "verification": 3,
+    "compute": 5,
+    "data": 5,
+    "time_to_signal": 5,
+    "path_to_mpu": 2,
+    "saturation_low": 4,
+    "venue": 3,
+    "reproducibility": 5,
+    "expert_dependency_low": 4
+   },
+   "evidence": {
+    "novelty": "First computed optimal policies for this model appear to refute the suggested monotonicity, but the conjecture was informal.",
+    "significance": "A counterexample to a \"one might conjecture\" remark in a PEIS paper is a short note at best.",
+    "tractability": "Found in minutes.",
+    "verification": "Truncated models are exact; the infinite-state claim needs a truncation-error bound (abandonment makes this feasible but not yet done).",
+    "compute": "Seconds per parameter set.",
+    "data": "Synthetic.",
+    "time_to_signal": "Done.",
+    "path_to_mpu": "Needs a rigorous infinite-state certificate plus a structural explanation to be worth a note.",
+    "saturation_low": "Niche; Ayhan's 2022 open-problem note unread.",
+    "venue": "PEIS, OR Letters.",
+    "reproducibility": "Deterministic numerics.",
+    "expert_dependency_low": "Self-contained once certified."
+   },
+   "scored": true,
+   "decision": "KEEP_SCOUTING",
+   "decision_text": "`KEEP_SCOUTING` (backlog; possibly a short companion note). Kill criterion: the non-monotonicity disappears under a rigorous truncation bound or under the average-cost criterion.",
+   "totals": {
+    "unweighted": 46,
+    "impact": 53,
+    "rigour": 58,
+    "risk_averse": 54.5
+   },
+   "ranks": {
+    "unweighted": 5,
+    "impact": 6,
+    "rigour": 5,
+    "risk_averse": 5
+   }
+  },
+  {
+   "file": "DEEP_DIVES/PS-L029_2ec_integrality_gap.md",
+   "id": "PS-L029",
+   "title": "PS-L029 — Exact integrality gap of the 2-edge-connected subgraph LP (2EC) for n = 11, 12 (+ half-integral to n = 18), with companion PS-L030 (1,2-TSP 10/9 re-verification)",
+   "scores": {
+    "novelty": 3,
+    "significance": 2,
+    "tractability": 5,
+    "verification": 4,
+    "compute": 4,
+    "data": 5,
+    "time_to_signal": 5,
+    "path_to_mpu": 3,
+    "saturation_low": 3,
+    "venue": 3,
+    "reproducibility": 5,
+    "expert_dependency_low": 4
+   },
+   "evidence": {
+    "novelty": "ABEM computed the general case only to n = 10 and n = 11..14 only over half-integral vertices (ABEM Tables 1–2, full text); CHP (v5, 8 Sep 2026) treat only TSP; FDT covers only Carr–Vempala points with an upper bound — but the likely answer (7/6 at n = 11, 12, pilot sample) is confirmatory and Petrich's 2026 thesis is unread.",
+    "significance": "Exact small-n values support/test ABEM's 6/5 conjecture, a question the Boyd / Carr–Haddadan–Newman line cares about (Boyd–Legault 2017, FDT 2023), but ABEM's own n <= 10 table remained an unpublished tech report.",
+    "tractability": "The pilot reproduced every published small-n value (ABEM, CHP, Qian et al.) from the public data within 9 CPU-minutes using standard LP duality.",
+    "verification": "Per-vertex exact rational dual certificates and an exact primal cost vector were produced and checked in the pilot; the remaining trusted inputs are CHP's vertex-list completeness and a MIP check of the 2EC optimum for the few attaining vertices.",
+    "compute": "Measured 0.39 s/vertex at n = 11 → ≈ 35 CPU-min for n = 11 and ≈ 20–40 CPU-h for n = 12 in Python; n = 13 and half-integral n = 15, 16 need compiled code (CHP: 32 core-min for TSP at n = 13).",
+    "data": "bonndata doi:10.60507/FK2/JK95PC is CC BY 4.0; n <= 12 files downloaded and MD5-verified (pilot `fetch_data.sh`).",
+    "time_to_signal": "Exact `α^{2EC}_{11}` is ≈ 35 CPU-min away with the existing pilot code (pilot throughput measurement).",
+    "path_to_mpu": "A table \"exact 2EC gaps n = 11, 12 (13) + half-integral n <= 16 + 1,2-TSP re-verification\" is a narrow but self-contained note; if all values equal 7/6 it becomes a data note (ABEM's precedent was never journal-published).",
+    "saturation_low": "Only ABEM and FDT touch small-n 2EC gaps (audit table), but the data owners (Bonn) and the IDSIA group publish small-n gap computations in 2025–2026 and the Petrich thesis is unaudited.",
+    "venue": "Operations Research Letters, Discrete Optimization or Mathematical Programming Computation (code + certificates) are realistic for a short computational note; top venues are not.",
+    "reproducibility": "The pilot reproduces the n <= 10 tables from a clean checkout in about 4 minutes, and dual certificates are checkable with exact linear algebra in seconds per vertex.",
+    "expert_dependency_low": "The reduction (ABEM §2, Lemmas 3–4, Thm 5) and LP duality are standard and were verified from the full text; an expert should only confirm the monotonicity/pruning argument and the certificate format."
+   },
+   "scored": true,
+   "decision": "PROMOTE",
+   "decision_text": "**PROMOTE — as a bounded, secondary quick-win project** (not a flagship): first milestone = exact `α^{2EC}_{11}` with a complete certificate set (≈ 1 CPU-hour), then n = 12 (≈ 1 day on 4 cores), half-integral n <= 14 (re-check of ABEM Table 2) and n = 15, 16 once a compiled separation exists, with t",
+   "totals": {
+    "unweighted": 46,
+    "impact": 54,
+    "rigour": 58,
+    "risk_averse": 54.5
+   },
+   "ranks": {
+    "unweighted": 6,
+    "impact": 5,
+    "rigour": 6,
+    "risk_averse": 6
+   }
+  },
+  {
+   "file": "DEEP_DIVES/PS-L042_firstfit_interval_graphs.md",
+   "id": "PS-L042",
+   "title": "PS-L042 — First-Fit on interval graphs: exact small-ω values FF(ω) (and the ratio R ∈ [5, 8])",
+   "scores": {
+    "novelty": 3,
+    "significance": 2,
+    "tractability": 5,
+    "verification": 4,
+    "compute": 3,
+    "data": 5,
+    "time_to_signal": 5,
+    "path_to_mpu": 2,
+    "saturation_low": 3,
+    "venue": 3,
+    "reproducibility": 5,
+    "expert_dependency_low": 4
+   },
+   "evidence": {
+    "novelty": "Exact `FF(4)` appears in none of the sources checked (KST, Li–Wu slides \"FF(4) ≥ 11\", Smith 2010 keyword search, Trotter's page, 16 titled citers, OEIS), and the pilot decided it (11) — but `FF(2)`, `FF(3)` are already known and the result is a single finite value.",
+    "significance": "Small-ω values cannot move the famous ratio `R ∈ [5, 8]` (`FF(4)/4 = 2.75`); they interest the small online-colouring / Grundy-number community (Trotter's problem list, Li–Wu 2012 talk).",
+    "tractability": "The pilot built the model, reproduced every known small value and decided `FF(4)` within a few CPU-minutes (C: 2.9 s).",
+    "verification": "Lower bounds are explicit walls checked in milliseconds; the upper bound `FF(4) <= 11` rests on exhaustive search reproduced by two independent implementations with identical state counts, but there is no compact certificate yet.",
+    "compute": "`FF(4)` takes seconds, but the natural next value `FF(5)` needs ~10^11 raw states (measured growth ×6.2 per colour) and depends on unproven pruning gains.",
+    "data": "Purely mathematical; no data needed (pilot).",
+    "time_to_signal": "A decisive computation for `FF(4)` ran in 3 seconds (pilot).",
+    "path_to_mpu": "`FF(4) = 11` alone is a thin note; a publishable unit likely needs `FF(5)` (or `FF(5) >= 16`, beating Li–Wu's `4ω − 5` pattern) plus the certified method.",
+    "saturation_low": "No exact `FF(4)` found, but Li–Wu evidently computed small cases by hand in 2012 and the Chrobak–Ślusarek (1988/1990) and Ślusarek (1993) papers were not opened.",
+    "venue": "Order, Discrete Mathematics (note), DMTCS, Australasian J. Combinatorics, or an arXiv note + OEIS entry are realistic.",
+    "reproducibility": "`gcc -O2 ff_bfs.c && ./ff_bfs 4 12` reproduces the decisive count in 3 seconds from a clean checkout (pilot README).",
+    "expert_dependency_low": "The walls ↔ sweep-automaton equivalence is short and standard, but an expert (e.g. Kierstead, Trotter, Wu) should confirm that `FF(4)` is not already known."
+   },
+   "scored": true,
+   "decision": "KEEP_SCOUTING",
+   "decision_text": "**KEEP_SCOUTING — with one cheap gate, then PROMOTE as a small side project or PARK.** The pilot already produced a plausible new exact value (`FF(4) = 11`, two independent exhaustive implementations), which is too thin to publish alone; its value depends on whether `FF(5)` (or at least `FF(5) >= 16",
+   "totals": {
+    "unweighted": 44,
+    "impact": 51,
+    "rigour": 56,
+    "risk_averse": 51.5
+   },
+   "ranks": {
+    "unweighted": 7,
+    "impact": 7,
+    "rigour": 7,
+    "risk_averse": 7
+   }
+  },
+  {
+   "file": "DEEP_DIVES/PS-L022_dps_monotonicity.md",
+   "id": "PS-L022",
+   "title": "Deep dive PS-L022 — Monotonicity of the mean sojourn time in the DPS weights (Kim–Kim conjecture)",
+   "scores": {
+    "novelty": 3,
+    "significance": 3,
+    "tractability": 2,
+    "verification": 4,
+    "compute": 4,
+    "data": 5,
+    "time_to_signal": 4,
+    "path_to_mpu": 1,
+    "saturation_low": 4,
+    "venue": 3,
+    "reproducibility": 5,
+    "expert_dependency_low": 3
+   },
+   "evidence": {
+    "novelty": "A 2022 open-problem note is devoted to it, but its exact wording is unverified.",
+    "significance": "A proof for all K would close a stated open problem in a niche; K = 2 is probably known.",
+    "tractability": "Exact search is easy but finds nothing; a proof for K ≥ 3 needs an analytic idea (about 9 free parameters for K = 3).",
+    "verification": "Means are exact rational functions; any counterexample would be checkable in seconds.",
+    "compute": "Searches are cheap; symbolic proof is not.",
+    "data": "Synthetic.",
+    "time_to_signal": "Hours (done: no counterexample).",
+    "path_to_mpu": "Without a counterexample the only unit is a proof.",
+    "saturation_low": "Few papers (Kim group, Ayesta/Verloop group).",
+    "venue": "ORL / Queueing Systems note if proved.",
+    "reproducibility": "Deterministic exact code.",
+    "expert_dependency_low": "The open statement must be read from the paywalled note."
+   },
+   "scored": true,
+   "decision": "PARK",
+   "decision_text": "`PARK`. Kill criterion reached for the counterexample route (≥ 2 exact adversarial searches, 0 violations). Reopen only if a proof idea for K = 3 appears (e.g. a sign-regularity argument for the FMI system).",
+   "totals": {
+    "unweighted": 41,
+    "impact": 48,
+    "rigour": 54,
+    "risk_averse": 47.5
+   },
+   "ranks": {
+    "unweighted": 8,
+    "impact": 8,
+    "rigour": 8,
+    "risk_averse": 8
+   }
+  }
+ ],
+ "unscored": [
+  {
+   "id": "PS-L023",
+   "title": "Deep dive PS-L023 — Chen–Gayon–Lemaire conjecture (strict priority optimality with abandonment)",
+   "decision": "PARK",
+   "decision_text": "`PARK` (statement not accessible).",
+   "file": "DEEP_DIVES/PS-L023_cgl_strict_priority.md"
+  }
+ ]
+}
