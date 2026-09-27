@@ -21,13 +21,18 @@ LAM = (2 * math.sqrt(10) - 4) / 9          # only used to pick M'; every certifi
 C0 = Fr(216, 100)
 
 def m_prime(N):
-    # smallest integer > lam*N + 2.16, computed exactly: lam*N = (2 sqrt(10) N - 4N)/9
-    # floor(lam*N + 2.16) via integer arithmetic on sqrt(40 N^2)
-    x = math.isqrt(40 * N * N)             # floor(2 sqrt(10) N)
-    # lam*N + 2.16 in [ (x - 4N)/9 + 2.16, (x+1-4N)/9 + 2.16 ); take the safe (larger) candidate and check both
-    lo = Fr(x - 4 * N, 9) + C0
-    hi = Fr(x + 1 - 4 * N, 9) + C0
-    return math.floor(hi) + 1 if math.floor(lo) != math.floor(hi) else math.floor(lo) + 1
+    # M' = floor(lam*N + 2.16) + 1, computed exactly. lam*N + 2.16 = (2 sqrt(10) N - 4N)/9 + 54/25, so
+    # k <= lam*N + 2.16  <=>  225k - 486 + 100N <= 50 sqrt(10) N  <=>  L <= 0 or L^2 <= 25000 N^2.
+    # (Fixed 2026-09-27 after the audit: the earlier interval rule returned floor+2 when the interval straddled an integer.)
+    def le(k):
+        L = 225 * k - 486 + 100 * N
+        return L <= 0 or L * L <= 25000 * N * N
+    k = (math.isqrt(40 * N * N) - 4 * N) // 9 + 2  # within a few units of the answer; adjusted below
+    while not le(k):
+        k -= 1
+    while le(k + 1):
+        k += 1
+    return k + 1
 
 def exact_small(n):
     N = n + 1

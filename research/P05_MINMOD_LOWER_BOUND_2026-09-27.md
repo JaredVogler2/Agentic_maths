@@ -6,7 +6,7 @@ IRDCS of length n can be, i.e. the least length L(M) of an IRDCS with minimum mo
 
 | # | result | label |
 |---|---|---|
-| A | **Theorem LB.** Every IRDCS of [1, n] has minimum modulus M ≤ λ(n + 1) + 2.16, where λ = (2√10 − 4)/9 ≈ 0.25828. Equivalently, L(M) ≥ ((6 + 3√10)/4)(M − 2.16) − 1 > 3.8717·M − 9.37. | `PROOF_DRAFT`. The proof is analytic for n ≥ 376. For n ≤ 375 it uses exact rational certificates, all 375 checked. |
+| A | **Theorem LB.** Every IRDCS of [1, n] has minimum modulus M ≤ λ(n + 1) + 2.16, where λ = (2√10 − 4)/9 ≈ 0.25828. Equivalently, L(M) ≥ ((6 + 3√10)/4)(M − 2.16) − 1 > 3.8717·M − 9.37. | `PROOF_DRAFT`, one independent agent audit: SOUND (`research/P05_MINMOD_LB_AUDIT_2026-09-27.md`). The proof is analytic for n ≥ 376. For n ≤ 375 it uses exact rational certificates, all 375 checked (re-run after the audit fixed the M′ computation; see below). |
 | B | **Exact least lengths L(M) for 10 ≤ M ≤ 25** (table below). L(M) = 4M − 3 for 10 ≤ M ≤ 17, L(M) = 4M − 4 for 18 ≤ M ≤ 23, and L(M) = 4M − 5 for M = 24, 25. | `VERIFIED_FINITE_RESULT`. Upper bounds are covers accepted by the independent Python and C verifiers. Lower bounds are exact rational LP-dual certificates. The one case where the LP is feasible, M = 17 and n = 64, is closed by an exact branch-and-bound tree with LP-dual leaves (`bb_N064_M017.json.gz`, re-checked). |
 | C | **Conjecture 5.1 of Emanuel's thesis holds for 10 ≤ M ≤ 44.** An IRDCS of length exactly 4M − 3 with minimum modulus exactly M exists at every such M. The thesis did this for M < 20 and found no example at M = 20. | `VERIFIED_FINITE_RESULT` (certificates in `certs51/`; the run continues beyond 44). |
 | D | **New conjecture.** L(M) = ((6 + 3√10)/4)·M + O(1) ≈ 3.8717·M. So the "4M − 3" pattern of Emanuel's table is not the asymptotic least length. | `CONJECTURE`, supported by B and by the LP thresholds below. |
@@ -79,7 +79,7 @@ K ↦ K(N − K) is increasing for K ≤ N/2, and K ≥ κN − 1, so K(N − K)
 and d₂ = (7 + 2√10)/9 (checked by `symbolic_check.py`). For d ≤ d*, d₂ − d ≥ 4√10/9, so
 F(d) ≥ (√10/6)(d* − d). Now (d* − d)N = M* − λN > 2.16. So
 
-  C > (√10/6)(2.16)N − (13/12)N − 3.5 = 0.0551N − 3.5 > 0  for N ≥ 64.
+  C > (√10/6)(2.16)N − (13/12)N − 3.5 = 0.05508…·N − 3.5 > 0  for N ≥ 64.
 
 By Lemma 1, no IRDCS of [1, n] has all moduli ≥ M*. Every IRDCS therefore has minimum modulus ≤ M* − 1 ≤ λN + 2.16.
 This proves the theorem for n ≥ 376.
@@ -91,6 +91,14 @@ This proves the theorem for n ≥ 376.
 M' = ⌊λN + 2.16⌋ + 1 for which the certificate, computed exactly, is positive. The computation uses Fractions, and
 z_m is the exact maximum over all classes. At n ≤ 4, M' > n − 1 and the statement is vacuous. Result: 0 failures
 (`small.log`). For n = 1 the theorem is trivial.
+
+**Audit correction (2026-09-27).** The independent audit found that the first version of `verify_lb.m_prime`
+returned ⌊λN + 2.16⌋ + 2 instead of + 1 whenever its rational bracket straddled an integer (23 values of n ≤ 376,
+e.g. n = 6), so the first `small.log` certified a slightly weaker statement at those n. `m_prime` now decides
+k ≤ λN + 2.16 exactly (225k − 486 + 100N ≤ 50√10·N, by squaring) and agrees with the audit's exact routine for every
+N ≤ 200000. `small.log` was regenerated with it (0 failures for 2 ≤ n ≤ 376), and `--analytic 377 3000` again gives
+0 failures (`analytic_fixed.log`). The audit's own exact checker (`audit/audit_exact.py`) independently certifies
+every n in 5..600 using the proof's tent choice of K and Θ.
 
 **Checks of the analytic part.** `verify_lb.py --analytic 377 3000` evaluates the closed-form certificate of the proof
 exactly for every N in [377, 3000] and checks its side conditions: 0 failures. Spot checks at N = 5000, 12345, 50000,
