@@ -50,3 +50,12 @@ P07 OEIS miner, P08 graph-invariant engine, P09 extremal graph factory, P10 Diop
 3. TLE general theorem: only literature/theorem work that can resolve novelty; no more DP-only benchmarking.
 4. P03/P04/P06 subsidiary results: revisit after the first two packages reach expert-review state.
 All other lanes are paused unless a new externally verified lead changes this triage.
+
+## Addendum 2026-09-27 (scheduled run)
+* **Allocation item 2 has reached expert-review state.** The Agentic_solvers tree-labelling package is
+  `EXPERT_REVIEW_READY` (Agentic_solvers PR #10, merged): certified C1 super edge-magic trees for n ≤ 22, C2
+  odd-graceful trees for n ≤ 24, and, new this run, **Truszczyński's graceful-unicyclic conjecture for n ≤ 17**. The
+  unicyclic result has its own independent checker, and no computational bound for that conjecture was found in the
+  literature. Paper draft: `agentic_science/labeling_conjectures/paper/PAPER_DRAFT.md`. The one remaining gate item
+  is a MathSciNet/zbMATH or expert prior-art check.
+* P05 remains `EXPERT_REVIEW_READY` and is unchanged. P03 and P06 are claimed by other sessions and were not touched.
