@@ -35,8 +35,8 @@ earlier freeze at `bf3db4a` / run 36264678503 is superseded.
 - [x] Expert packet complete (freeze identifiers in §6–§7 are filled by the Freeze items below): theorem, novelty, proof skeleton, exact dependency, reproduction, CI run, frozen commit, files to read, limitations, falsification request with the seven questions (`research/P05_EXPERT_REVIEW_PACKET.md`).
 
 ### Freeze
-- [ ] The exact theorem-artifact commit passes the complete publication gate and the Lean build on a clean GitHub runner; commit SHA and run IDs recorded in the packet §6–§7.
-- [ ] Immutable tag `p05-expert-review-v1` created on a commit whose own CI is green.
+- [x] The exact theorem-artifact commit passes the complete publication gate and the Lean build on a clean GitHub runner; commit SHA and run IDs recorded in the packet §6–§7 (`becc2e9`; runs 36282260436 and 36282260463, 2026-09-27).
+- [ ] Immutable tag `p05-expert-review-v1` created on a commit whose own CI is green. **Blocked for the autonomous session** (its git proxy refuses tag pushes); the owner's one-line command is in packet §7. This is a bookkeeping step, not a check: the frozen commit `becc2e9` is already green.
 
 ## HUMAN / EXTERNAL ONLY
 - [ ] Covering-systems/IRDCS expert reads the proof and tries to falsify it.

@@ -8,7 +8,9 @@ minimum modulus is ≥ 3? An IRDCS of length n is a finite set of congruences x 
 moduli m_i ≥ 2, such that every x in [1, n] satisfies exactly one congruence and every congruence is satisfied by at
 least two integers of [1, n].
 
-**Status: `EXPERT_REVIEW_READY`.** Every autonomous gate in `research/P05_AUTONOMOUS_HANDOFF_CHECKLIST.md` is closed;
+**Status: `EXPERT_REVIEW_READY`.** Every autonomous gate in `research/P05_AUTONOMOUS_HANDOFF_CHECKLIST.md` is closed
+except creating the tag, which needs the repository owner (frozen commit `becc2e9`, green runs 36282260436 and
+36282260463; packet §7);
 the next step is independent human expert review (packet: `research/P05_EXPERT_REVIEW_PACKET.md`). The Main Theorem is
 a computer-assisted theorem — proposed new result pending independent human expert review and bibliographic
 confirmation. It is **not** `SOLVED`, not peer reviewed and not published, and no priority is
