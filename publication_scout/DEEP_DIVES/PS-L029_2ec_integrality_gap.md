@@ -71,3 +71,79 @@ for n = 15..18" (no source found computing them; the data enabling them have bee
 | later work | partial | M. Mnich, T. Mömke, EJOR 2018 (arXiv:1312.2502) — scout `snippet`; WebSearch `"1,2-TSP" subtour LP integrality gap "10/9" conjecture new results 2023 2024 2025 2026` (`snippet`). | No resolution of the 10/9 conjecture and no new computation found; the 2023–2026 hits are general-metric TSP papers (KKO, Jin–Klein–Williamson 2025, Villa et al. 2025, CHP 2026). |
 | data dependence | yes | Qian et al. §5 (quoted above). | The n = 11, 12 values rest on the incomplete lists (1 and 22 missing vertices). Re-verification with the CHP lists is open; since the conjectured value 10/9 is attained at n = 9 and the per-n maxima found were (n+1)/n < 10/9 for n >= 10, a re-verification is expected to be confirmatory. |
 
+## 3. Feasibility pilot (exploratory — not a result)
+
+Code, data and logs: `DEEP_DIVES/pilots/PS-L029/` (`README.md` there has the exact commands). Single-threaded HiGHS
+(highspy 1.15.1) + python-flint 0.9.0; no randomness (no seed needed). Total pilot CPU about 9 minutes.
+
+**Method.** Per vertex `x` of `SEP_n` (CHP lists): cutting-plane LP `V(x) = min{x·c : c >= 0 metric, c(H) >= 1}` with H =
+tours (exact Held–Karp separation) and, only where needed, H = 2-edge-connected spanning subgraphs (HiGHS MIP with
+degrees 2..3 — valid by ABEM Thm 5 / Monma–Munson–Pulleyblank — and lazily added cut constraints). Since tours are 2EC
+subgraphs, `V_2EC(x) >= V_TSP(x)`; a TSP dual certificate therefore also bounds the 2EC gap, so 2EC LPs are solved only
+for vertices whose (exactly certified) TSP gap exceeds the best 2EC gap found. The final LP basis is re-solved in exact
+rationals (python-flint): exact dual `y` (sign and reduced-cost checks — an upper-bound certificate `gap(x) <= 1/Σy_H`)
+and exact primal `c` (checked against every tour by integer Held–Karp; against every 2EC subgraph by an integer-cost MIP).
+Pruning at n = 11 used `α^{2EC}_{11} >= α^{2EC}_{10} = 7/6`, by our own monotonicity argument (add a twin of a vertex at
+cost 0: the LP value cannot increase and, by contraction, the 2EC optimum cannot decrease) — to be written out in the paper.
+
+**What it showed.**
+* **Reproduced** from the public data, with exact certificates: ABEM Table 1 (2EC gap 10/9, 9/8, 8/7, 7/6, 7/6 for
+  n = 6..10), including ABEM's remark that **two** vertices attain 7/6 at n = 10 (our idx 276 and 293; optimal costs take
+  values {0, 1/14, 1/7} on the support, as in ABEM Fig. 3); CHP Table 4 TSP gaps for n = 6..10 (… 7/6, 20/17); Qian et al.
+  Table 1 1,2-TSP gaps 16/15, 16/15, 18/17, 10/9, 11/10 for n = 6..10.
+* **n = 11 sample** (first 388 of 4,973 vertices, 151 s): 387 vertices exactly certified to have TSP gap (hence 2EC gap)
+  `<= 7/6`; one vertex has TSP gap 20/17 and 2EC gap exactly 7/6. No vertex above 7/6 in the sample (sample only).
+* **Throughput:** 0.32 s/vertex at n = 10 (full convergence), 0.39 s/vertex at n = 11 (pruning mode). Extrapolation:
+  n = 11 complete ≈ 35 CPU-min; n = 12 ≈ 20–40 CPU-h in this Python prototype (5–10 h on 4 cores); n = 13 (1.05M
+  vertices) and half-integral n = 15, 16 (1.1M, 6.8M) need a compiled implementation (CHP needed 20 s on 96 cores for
+  TSP `gap+` at n = 13 with CPLEX); n = 14 (17.7M) and half-integral n = 17, 18 (42M, 266M) are beyond a 4-CPU budget
+  unless 2EC-specific pruning is found.
+* 1,2-TSP companion: pruning by the metric gap is weak (380 of 462 vertices needed the IP at n = 10, 51 s); n = 11, 12
+  feasible in Python (minutes / hours), n >= 13 needs compiled code.
+
+**Risks seen in the pilot.** (i) The exact 2EC primal check uses a floating-point MIP on integer data; a publication needs
+an exact MIP (e.g. SCIP-exact / a second solver) or a combinatorial check for the attaining vertices only (few).
+(ii) Completeness of the vertex lists is taken from CHP (not re-enumerated here).
+
+## 4. Scores (0–5)
+
+| criterion | score | evidence |
+|---|---|---|
+| Novelty opportunity | 3 | ABEM computed the general case only to n = 10 and n = 11..14 only over half-integral vertices (ABEM Tables 1–2, full text); CHP (v5, 8 Sep 2026) treat only TSP; FDT covers only Carr–Vempala points with an upper bound — but the likely answer (7/6 at n = 11, 12, pilot sample) is confirmatory and Petrich's 2026 thesis is unread. |
+| Publication significance | 2 | Exact small-n values support/test ABEM's 6/5 conjecture, a question the Boyd / Carr–Haddadan–Newman line cares about (Boyd–Legault 2017, FDT 2023), but ABEM's own n <= 10 table remained an unpublished tech report. |
+| LLM/coding-agent tractability | 5 | The pilot reproduced every published small-n value (ABEM, CHP, Qian et al.) from the public data within 9 CPU-minutes using standard LP duality. |
+| Verification strength | 4 | Per-vertex exact rational dual certificates and an exact primal cost vector were produced and checked in the pilot; the remaining trusted inputs are CHP's vertex-list completeness and a MIP check of the 2EC optimum for the few attaining vertices. |
+| Compute feasibility | 4 | Measured 0.39 s/vertex at n = 11 → ≈ 35 CPU-min for n = 11 and ≈ 20–40 CPU-h for n = 12 in Python; n = 13 and half-integral n = 15, 16 need compiled code (CHP: 32 core-min for TSP at n = 13). |
+| Data accessibility | 5 | bonndata doi:10.60507/FK2/JK95PC is CC BY 4.0; n <= 12 files downloaded and MD5-verified (pilot `fetch_data.sh`). |
+| Time to first falsifiable result | 5 | Exact `α^{2EC}_{11}` is ≈ 35 CPU-min away with the existing pilot code (pilot throughput measurement). |
+| Path to minimum publishable unit | 3 | A table "exact 2EC gaps n = 11, 12 (13) + half-integral n <= 16 + 1,2-TSP re-verification" is a narrow but self-contained note; if all values equal 7/6 it becomes a data note (ABEM's precedent was never journal-published). |
+| Prior-art saturation risk (5 = low risk) | 3 | Only ABEM and FDT touch small-n 2EC gaps (audit table), but the data owners (Bonn) and the IDSIA group publish small-n gap computations in 2025–2026 and the Petrich thesis is unaudited. |
+| Venue fit | 3 | Operations Research Letters, Discrete Optimization or Mathematical Programming Computation (code + certificates) are realistic for a short computational note; top venues are not. |
+| Reproducibility | 5 | The pilot reproduces the n <= 10 tables from a clean checkout in about 4 minutes, and dual certificates are checkable with exact linear algebra in seconds per vertex. |
+| Human-expert dependency (5 = low) | 4 | The reduction (ABEM §2, Lemmas 3–4, Thm 5) and LP duality are standard and were verified from the full text; an expert should only confirm the monotonicity/pruning argument and the certificate format. |
+
+**Competition (2024–2026), recorded separately.** Medium–high. CHP (Cook, Hougardy, Petrich) own the data and a CPLEX
+`gap+` pipeline; adding 2EC separation is a small step for them, and Petrich's 2026 MSc thesis (*Structural and
+computational results on the integrality gap of the subtour polytope*) is unread. The IDSIA group (Barta, Mastrolilli,
+Vercesi, Villa; Encz) published small-n / structural TSP gap work in 2025–2026 (arXiv:2507.07003; Optimization Online
+2026/08; arXiv:2609.19967). The data v3 (n = 16) appeared only on 2026-09-08, so the window is open now but may be short.
+
+## 5. Decision
+
+**PROMOTE — as a bounded, secondary quick-win project** (not a flagship): first milestone = exact `α^{2EC}_{11}` with a
+complete certificate set (≈ 1 CPU-hour), then n = 12 (≈ 1 day on 4 cores), half-integral n <= 14 (re-check of ABEM
+Table 2) and n = 15, 16 once a compiled separation exists, with the PS-L030 1,2-TSP re-verification (n = 11, 12) bundled.
+
+**Kill / stop criteria.**
+1. Any source (Petrich's thesis, a CHP follow-up, an IDSIA preprint) already reporting exact 2EC gaps for n >= 11 →
+   `PRIOR_ART_COLLISION`; stop (ask the data owners before investing more than 1 day — a human e-mail to S. Hougardy is
+   the cheapest check).
+2. If `α^{2EC}_{11} = α^{2EC}_{12} = 7/6` and half-integral n <= 16 shows nothing beyond the ABEM family (13/11 at n = 16),
+   downgrade to a data note/arXiv appendix and do not spend more than 3 agent-days in total.
+3. If the n = 12 run cannot finish within 48 CPU-hours after one optimisation round (separation heuristics, warm pools),
+   stop at n = 11 + half-integral values.
+4. Any failure of the exact certificate checks that cannot be traced to numerics → stop and audit before continuing.
+
+**PS-L030 (1,2-TSP) sub-decision: KEEP as a bundled section only** (not a standalone project): the published maxima for
+n >= 10 are (n+1)/n < 10/9, so a re-verification of n = 11, 12 with complete lists is almost certainly confirmatory; the
+pilot already reproduces n <= 10 (≈ 1 CPU-min).
