@@ -274,3 +274,15 @@ concrete prior-art collision. If you find none, please say exactly which compone
    human-written checker?
 7. Which venue would be appropriate (e.g. Integers, Discrete Mathematics, Electronic Journal of Combinatorics, a
    short note in Amer. Math. Monthly / Math. Magazine), and should the first step be contacting G. Myerson?
+
+## 11. Post-freeze addendum (2026-09-27): the headline strengthens to minimum modulus ≥ 4
+After the freeze, a scheduled run found a strengthening: **for every n ≥ 17 there is an IRDCS with every modulus
+≥ 4.** It is `PROOF_DRAFT`, is not part of the frozen commit `a2b0b34`, and changes nothing above.
+* For n ≥ 195, n ≠ 216, place the frozen families M3 and N3 on the two residue lanes mod 2 and lift them. The moduli
+  become 2·(multiple of 3) and 2·(non-multiple of 3). These are disjoint, and the smallest possible is 4.
+* 17 ≤ n ≤ 216 are covered by 200 direct CP-SAT certificates.
+* Checked for every n ≤ 20000 by two independent checkers.
+
+Details are in `research/P05_MINMOD4_COROLLARY_2026-09-27.md`. **Question for the reviewer:** should the paper's
+headline be restated with 4 in place of 3? Whether some N(M) works for every M (MPS question (1) for all large n) is
+open.
