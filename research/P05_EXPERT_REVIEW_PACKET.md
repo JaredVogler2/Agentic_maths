@@ -1,6 +1,6 @@
 # P05 expert review packet — IRDCS of every length n ≥ 17 with all moduli ≥ 3
 
-Date: 2026-09-26. Repository status: **EXPERT_REVIEW_READY**. This is a proposed new result, pending independent
+Date: 2026-09-26 (frozen 2026-09-27; §6–§7). Repository status: **EXPERT_REVIEW_READY**. This is a proposed new result, pending independent
 human expert review and bibliographic confirmation. It is not peer reviewed and not published, and no priority is
 claimed. A Lean 4 formal proof, including the 351 certificates, is kernel-checked in CI (§3a); a human should still
 confirm that its ~15 lines of definitions match the intended notion. All text, proofs and programs were produced by AI agents (instances of
@@ -180,17 +180,47 @@ The Lean build is a separate workflow (`.github/workflows/p05-lean.yml`).
 
 ## 6. Successful clean-checkout CI run
 
-*Pending re-freeze.* These identifiers are filled in only after the exact theorem-artifact commit has passed both
-workflows on a clean GitHub runner: the publication gate (`.github/workflows/p05-publication.yml`) and the Lean build
-and axiom check (`.github/workflows/p05-lean.yml`).
+Both workflows passed on a clean `ubuntu-24.04` GitHub runner **on the exact theorem-artifact commit**
+`a2b0b34e0e4da4fc1e6237d85ee386ab6fec6cd5` (`main`, 2026-09-27):
+* **publication gate** `.github/workflows/p05-publication.yml`: run
+  [36286192721](https://github.com/JaredVogler2/Agentic_maths/actions/runs/36286192721) — success. It ran all 10 steps,
+  ending in `P05_PUBLICATION_VERIFY_PASS`:
+  * `H351_EXACT_PASS` with the frozen manifest and aggregate digests;
+  * 99,984/99,984 covers built **from the 351 H351 files only**, accepted by the C and Rust verifiers;
+  * audits with 0 failures, cleanroom `ALL_OK: true`, the minimal check `bad 0 closure ok`, and
+    `P05_INDEPENDENT_RECONSTRUCTION_PASS`.
+
+  The evidence bundle is artifact 10920133711, `p05-verification-a2b0b34e0e4da4fc1e6237d85ee386ab6fec6cd5`, kept for 90 days.
+* **Lean build and axiom check** `.github/workflows/p05-lean.yml`: run
+  [36286198824](https://github.com/JaredVogler2/Agentic_maths/actions/runs/36286198824) (workflow_dispatch on `main`)
+  — success: `Build completed successfully (43 jobs)`, and both `'P05.main'` and `'P05.m3_from_109'` depend only on
+  `[propext, Classical.choice, Quot.sound]`.
 
 ## 7. Frozen commit / release
 
-*Pending re-freeze* (theorem-artifact commit SHA, GitHub Actions run IDs, tag `p05-expert-review-v1`).
+* **Theorem-artifact commit (review this one):** `a2b0b34e0e4da4fc1e6237d85ee386ab6fec6cd5`.
+* **H351 manifest:** `results/P05/verification/H351_manifest.sha256`, SHA-256
+  `9624d6642eb75141b62d075bc7dd7fdcc52de0fd5b04245a263ea579d824ea92`; aggregate
+  `f0768e6c739066810df7dfeeb2f1e5414a2fc51288d3840a66ba86ebccee6f8b`.
+* **CI:** runs 36286192721 (publication gate) and 36286198824 (Lean), both green on that exact commit (§6).
+* **Later commits on `main`.** The commit that records this freeze changes only this packet,
+  `research/P05_AUTONOMOUS_HANDOFF_CHECKLIST.md`, `research/P05_STATUS.md` and `RESEARCH_STATUS.md`. Check with
+  `git diff --stat a2b0b34 <later commit>`.
+* **Tag `p05-expert-review-v1`: must be created by the repository owner.** The autonomous session created the annotated
+  tag locally, but pushing it was refused by the session's git proxy (HTTP 403, organisation egress policy). Its
+  GitHub tools cannot create tags or releases. Run once, from any clone:
+
+  ```sh
+  git fetch origin && git tag -a p05-expert-review-v1 a2b0b34e0e4da4fc1e6237d85ee386ab6fec6cd5 \
+    -m "P05 expert-review snapshot v1: runs 36286192721 (publication) and 36286198824 (Lean) green" \
+    && git push origin p05-expert-review-v1
+  ```
+
+  Until then, cite the commit SHA above; it identifies the snapshot exactly.
 
 *Superseded freeze (history).* A first freeze was recorded at `becc2e9a8a6d9e024f0e3afcfcc9995f3bf888b1`, with
 publication run 36282260436 and Lean run 36282260463, both green. It was superseded on 2026-09-27. Red-team B
-(`research/P05_PREFREEZE_REDTEAM_B_2026-09-27.md`) then found missing prior art (Lyman–Morris–Toomey 2012) and a gate
+(`research/P05_PREFREEZE_REDTEAM_B_2026-09-27.md`) had found missing prior art (Lyman–Morris–Toomey 2012) and a gate
 step whose covers used non-H351 files. Neither changes the mathematics or the 351 certificates. Do not review
 `becc2e9`.
 
