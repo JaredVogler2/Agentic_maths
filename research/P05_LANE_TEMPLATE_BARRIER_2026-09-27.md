@@ -74,6 +74,11 @@ modulus twice: L = 12, 24, 36, 48, 72, 96, 144, 216, 288, 360, 432. With it thre
 * Direct CP-SAT data (`research/P05_MINMOD4_COROLLARY_2026-09-27.md`) still suggest that minimum modulus ≥ M is
   attainable at every n ≥ L(M), for M = 5, 6 and 10 up to n = 150.
 
+**Follow-up (2026-09-27, evening):** `research/P05_TYPE_SYSTEM_BARRIER_2026-09-27.md` removes the restriction to N3/M3
+lanes. It computes the greatest fixed point of self-referential family systems (525 valuation-pattern types, and 875
+types that also constrain the residue mod 5; L | 72; drops only on CP-SAT INFEASIBLE). The fixed point contains no type
+with minimum modulus ≥ 5.
+
 ## 4. Side probe: odd IRDCS
 CP-SAT (one worker) re-found an odd IRDCS of length 83 in 241 s. This agrees with Emanuel 2012 that the shortest
 odd IRDCS has length 83. At n = 102, just past Emanuel's range 83..101, it was UNKNOWN after 600 s. Extending the
