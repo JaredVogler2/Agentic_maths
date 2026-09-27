@@ -8,3 +8,11 @@ F_0 = mass c²/(1+c²) at 0 and 1/(1+c²) at 1+c²; F_u = mass (M−1)²/(c²+(M
 c²/(c²+(M−1)²) at M (definitions from §2.2 of the preprint).
 Seed 1, 150 trials: 76 exact comparisons, 0 violations. Smoke test only; a real search needs float screening and
 structured F, G.
+
+## Update (2026-09-27, orchestrator): exact counterexamples at finite n
+
+* `cw_lattice.py` (exact + lattice float moments), `cw_search.py`, `cw_breakdown.py` (outputs in
+  `cw_breakdown_output.txt`), `cw_verify.py` (exact + independent brute force; output `cw_verify_output.txt`),
+  `cw_steady.py` (float steady state; output `cw_steady_output.txt`).
+* Result: violations of cases (a) and (b) of display (1) for every n = 2..8 and k ∈ {2, 3}, none at n = 1. See
+  `../../PS-L021_chen_whitt_extremal_moments.md` for the certified examples and the status labels.
