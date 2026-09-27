@@ -146,24 +146,28 @@ certificate search finds no positive certificate for any of them, as it must not
   * At the threshold, M = 28 was solved by generic CP-SAT; M = 29 and 30 were solved by the template model in a few
     seconds.
   * So L(M) equals the LP threshold here too.
-* **M = 26 and M = 27 (scheduled run, 2026-09-27 evening; `template_free.py`):** L(26) ∈ {99, 100} and
-  L(27) ∈ {103, 104}.
-  * The LP is exactly infeasible for n ≤ 98 (M = 26) and n ≤ 102 (M = 27), as before (`least_length_fast.jsonl`).
-  * New upper bounds: covers of length 100 with minimum modulus 26 (`certs/M026_n100.json`, moduli exactly 26..71)
-    and of length 104 with minimum modulus 27 (`certs/M027_n104.json`, moduli exactly 27..74). Both are accepted by
-    `verify_certs.sh` (Python definition mode and C verifier). The old upper bounds were 4M − 3 = 101 and 105.
-  * They were found by a relaxed template: the moduli are exactly [M, U], every class has 2 or 3 points, and the
-    choice of triples is free. The earlier template fixed triples below N/3, which forced a parity condition that
-    fails at these n.
-  * The LP threshold itself (n = 99, resp. 103) is still open, so these are the first M for which L(M) may exceed the
-    LP threshold. The relaxed template is INFEASIBLE at n = 99 for U = 71..74 and at n = 103 for U = 74..77; the
-    cases U = 69, 70 (n = 99) and U = 72, 73 (n = 103) returned UNKNOWN after 900 s each (`tf_99_26.log`,
-    `tf_103_27.log`). These are template-restricted statements only; they do not exclude a cover.
-  * A SAT encoding of the same template (`template_sat.py`, CaDiCaL 1.9.5 via PySAT) was slower than CP-SAT: it did
+* **M = 27: L(27) = 103 = 4M − 5, the LP threshold (scheduled run, 2026-09-27 evening).**
+  * The LP is exactly infeasible for every n from Theorem LB's bound to 102 (`least_length_fast.jsonl`).
+  * At n = 103 the exact branch-and-bound search (`bb_progress.py 103 27`, the `bb_exact.py` branching with cover
+    capture) reached a full cover after 114 nodes and 3 s: `certs/M027_n103.json`, moduli exactly 27..73. It is
+    accepted by `verify_certs.sh` (Python definition mode and C verifier).
+  * Generic CP-SAT (1200 s) and the relaxed template at U = 73 (900 s) had both returned UNKNOWN at this instance.
+* **M = 26: L(26) ∈ {99, 100}.**
+  * The LP is exactly infeasible for n ≤ 98.
+  * New upper bound: a cover of length 100 (`certs/M026_n100.json`, moduli exactly 26..71), found by
+    `template_free.py` and accepted by `verify_certs.sh`. The old upper bound was 4M − 3 = 101.
+  * n = 99 (the LP threshold) is open. The relaxed template is INFEASIBLE at n = 99 for U = 71..74, and U = 69, 70
+    returned UNKNOWN after 900 s each (`tf_99_26.log`). This restricts only the template, not general covers. The
+    exact branch-and-bound `bb_progress.py 99 26` and a 2400 s generic CP-SAT run were started; see
+    `bb_99_26.log` and `cpsat_99_26.log` for their final state.
+* **Tools added in this run.**
+  * `template_free.py`: moduli exactly [M, U], each class with 2 or 3 points, and the choice of triples free. The
+    earlier template fixed triples below N/3, which forces a parity condition that fails at these n. The same
+    template also gives covers of length 104 for M = 27 (`certs/M027_n104.json`).
+  * `template_sat.py`: the same template encoded for CaDiCaL 1.9.5 via PySAT. It was slower than CP-SAT: it did
     not solve the known-feasible M = 28, n = 107, U = 76 instance within 300 s.
-  * The exact branch-and-bound (`bb_exact.py` via `bb_progress.py`, logs `bb_99_26.log`, `bb_103_27.log`) was started
-    at n = 99, M = 26 and n = 103, M = 27. At the time of writing neither had finished (the n = 99 tree passed 6,900
-    nodes in its first 5 minutes; the M = 17, n = 64 tree needed 22,778).
+  * The branch-and-bound on the most constrained point, used by `bb_exact.py` for proofs, is also an effective
+    *construction* heuristic at the LP threshold.
 * For every M in the table except M = 17, the LP relaxation is infeasible at every n < L(M). So L(M) equals the least
   n at which the LP relaxation is feasible: the integrality gap is zero.
 * For M = 17, the LP is already feasible at n = 64. CP-SAT reports n = 64 INFEASIBLE in about 4 s. CaDiCaL on the
@@ -254,7 +258,7 @@ length the thesis left open. The run continues for larger M and appends to the s
      * The pairs are "semi-queens": lower points, upper points and differences must each be distinct.
    * The template is solvable at the LP threshold for M = 24, 25 and 30 (CP-SAT; `least_length_fast.py` records
      more).
-2. **L(M) = LP threshold?** Equality holds for 18 ≤ M ≤ 25 and 28 ≤ M ≤ 31, and M = 17 has a gap of 1. M = 26, 27 are
+2. **L(M) = LP threshold?** Equality holds for 18 ≤ M ≤ 25 and 27 ≤ M ≤ 31, and M = 17 has a gap of 1. M = 26 is
    open with a gap of 0 or 1. `least_length_fast.py`
    extends this to M ≥ 26.
 3. **Lean.** Lemma 1 and Lemma 2 are elementary. A rational-parameter version of Theorem LB (for example
