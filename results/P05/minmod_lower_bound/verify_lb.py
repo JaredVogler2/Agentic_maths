@@ -20,14 +20,30 @@ from fractions import Fraction as Fr
 LAM = (2 * math.sqrt(10) - 4) / 9          # only used to pick M'; every certificate below is exact
 C0 = Fr(216, 100)
 
+def floor_lam_plus(N):
+    """Exact floor(lam*N + 2.16), lam = (2 sqrt(10) - 4)/9.  lam*N + 2.16 = (50 sqrt(10) N - 100 N + 486)/225, so
+    k <= lam*N + 2.16  iff  225k + 100N - 486 <= 50 sqrt(10) N  iff  (LHS < 0 or LHS^2 <= 25000 N^2)."""
+    def ok(k):
+        lhs = 225 * k + 100 * N - 486
+        return lhs < 0 or lhs * lhs <= 25000 * N * N
+    k = math.floor(LAM * N + 2.16) + 2
+    while not ok(k):
+        k -= 1
+    while ok(k + 1):
+        k += 1
+    return k
+
 def m_prime(N):
-    # smallest integer > lam*N + 2.16, computed exactly: lam*N = (2 sqrt(10) N - 4N)/9
-    # floor(lam*N + 2.16) via integer arithmetic on sqrt(40 N^2)
-    x = math.isqrt(40 * N * N)             # floor(2 sqrt(10) N)
-    # lam*N + 2.16 in [ (x - 4N)/9 + 2.16, (x+1-4N)/9 + 2.16 ); take the safe (larger) candidate and check both
-    lo = Fr(x - 4 * N, 9) + C0
-    hi = Fr(x + 1 - 4 * N, 9) + C0
-    return math.floor(hi) + 1 if math.floor(lo) != math.floor(hi) else math.floor(lo) + 1
+    """M* = floor(lam*N + 2.16) + 1, computed exactly (red-team finding 1 fixed a version that could overshoot)."""
+    return floor_lam_plus(N) + 1
+
+def first_unexcluded_n(M):
+    """Least n such that Theorem LB does NOT exclude an IRDCS of [1, n] with all moduli >= M, i.e. the least n with
+    M*(n+1) > M.  (For every smaller n, M >= M*(n+1) and Theorem LB rules such an IRDCS out.)"""
+    n = 1
+    while m_prime(n + 1) <= M:
+        n += 1
+    return n
 
 def exact_small(n):
     N = n + 1

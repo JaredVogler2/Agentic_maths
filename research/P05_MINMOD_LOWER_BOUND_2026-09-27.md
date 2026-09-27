@@ -6,9 +6,9 @@ IRDCS of length n can be, i.e. the least length L(M) of an IRDCS with minimum mo
 
 | # | result | label |
 |---|---|---|
-| A | **Theorem LB.** Every IRDCS of [1, n] has minimum modulus M ≤ λ(n + 1) + 2.16, where λ = (2√10 − 4)/9 ≈ 0.25828. Equivalently, L(M) ≥ ((6 + 3√10)/4)(M − 2.16) − 1 > 3.8717·M − 9.37. | `PROOF_DRAFT`. The proof is analytic for n ≥ 376. For n ≤ 375 it uses exact rational certificates, all 375 checked. |
+| A | **Theorem LB.** Every IRDCS of [1, n] has minimum modulus M ≤ λ(n + 1) + 2.16, where λ = (2√10 − 4)/9 ≈ 0.25828. Equivalently, L(M) ≥ ((6 + 3√10)/4)(M − 2.16) − 1 > 3.8717·M − 9.37. | `PROOF_DRAFT`. The proof is analytic for n ≥ 376. For 2 ≤ n ≤ 376 it uses exact rational certificates (375 of them, all checked). |
 | B | **Exact least lengths L(M) for 10 ≤ M ≤ 25** (table below). L(M) = 4M − 3 for 10 ≤ M ≤ 17, L(M) = 4M − 4 for 18 ≤ M ≤ 23, and L(M) = 4M − 5 for M = 24, 25. | `VERIFIED_FINITE_RESULT`. Upper bounds are covers accepted by the independent Python and C verifiers. Lower bounds are exact rational LP-dual certificates. The one case where the LP is feasible, M = 17 and n = 64, is closed by an exact branch-and-bound tree with LP-dual leaves (`bb_N064_M017.json.gz`, re-checked). |
-| C | **Conjecture 5.1 of Emanuel's thesis holds for 10 ≤ M ≤ 44.** An IRDCS of length exactly 4M − 3 with minimum modulus exactly M exists at every such M. The thesis did this for M < 20 and found no example at M = 20. | `VERIFIED_FINITE_RESULT` (certificates in `certs51/`; the run continues beyond 44). |
+| C | **Conjecture 5.1 of Emanuel's thesis holds for 10 ≤ M ≤ 60.** An IRDCS of length exactly 4M − 3 with minimum modulus exactly M exists at every such M. The thesis did this for M < 20 and found no example at M = 20. | `VERIFIED_FINITE_RESULT` (certificates in `certs51/`; the run continues beyond 60). |
 | D | **New conjecture.** L(M) = ((6 + 3√10)/4)·M + O(1) ≈ 3.8717·M. So the "4M − 3" pattern of Emanuel's table is not the asymptotic least length. | `CONJECTURE`, supported by B and by the LP thresholds below. |
 
 ## Background and exact prior statements
@@ -51,14 +51,16 @@ G(x) ≤ K.
 * h ≥ 5 needs 4m ≤ n − 1.
 
 **Choice of M, K, Θ.** Let N ≥ 377 and M* = ⌊λN + 2.16⌋ + 1. Write M* = (1/3 − d)N, and let d* = (7 − 2√10)/9,
-so that λ = 1/3 − d*. Then d* − d = (M* − λN)/N ∈ (2.16/N, 3.16/N]. Since N ≥ 377, this gives
-1/15 ≤ d ≤ 1/7, and 4M* > n − 1, so no class with h ≥ 5 has modulus ≥ M*. Put κ = (1 − d)/2,
+so that λ = 1/3 − d*. Then d* − d = (M* − λN)/N ∈ (2.16/N, 3.16/N]. Since
+d* − 1/15 = 0.0083827…, N ≥ 377 > 3.16/(d* − 1/15) = 376.97 gives 1/15 ≤ d < d*. Also 4M* > n − 1, so no class
+with h ≥ 5 has modulus ≥ M*. Put κ = (1 − d)/2,
 K = ⌊κN⌋, θ = 1/12 + 3d/4 and Θ = θN.
 
 Define T(m) = N − 2m + K − 3Θ, Q(m) = 2N − 4m − 4Θ and P(m) = N − m − 2Θ. These are the bounds of Lemma 2
 minus hΘ, for h = 3, 4 and 2.
 
-* For M* ≤ m < N/3, pairs are impossible. Also T(m) − Q(m) = 2m − N + K + Θ ≥ N(1/4 − 7d/4) − 1 > 0, and
+* For M* ≤ m < N/3, pairs are impossible. Also T(m) − Q(m) = 2m − N + K + Θ ≥ N(1/4 − 7d/4) − 1 > 0, since
+  d < d* gives 1/4 − 7d/4 > 0.1186. Also
   T(m) ≥ T(N/3) ≥ N(7/12 − 11d/4) − 1 > 0. So z_m := T(m) is admissible in Lemma 1.
 * For m ≥ N/3, quads are impossible. Also P(m) − T(m) = m − K + Θ ≥ N(5d/4 − 1/12) ≥ 0, because d ≥ 1/15. So
   z_m := max(0, P(m)) is admissible.
@@ -87,10 +89,28 @@ This proves the theorem for n ≥ 376.
 *Where the constant comes from.* The pair (κ, θ) is the stationary point of the continuous certificate. The value
 λ = 1/3 − d* is the root of F. `symbolic_check.py` verifies all of this with sympy.
 
-**Small n (2 ≤ n ≤ 375).** For every n ≤ 376, `verify_lb.py --small 376` finds an integer K and a rational Θ at
+**Small n (2 ≤ n ≤ 376, overlapping the analytic range at n = 376).** For every such n, `verify_lb.py --small 376`
+finds an integer K and a rational Θ at
 M' = ⌊λN + 2.16⌋ + 1 for which the certificate, computed exactly, is positive. The computation uses Fractions, and
 z_m is the exact maximum over all classes. At n ≤ 4, M' > n − 1 and the statement is vacuous. Result: 0 failures
 (`small.log`). For n = 1 the theorem is trivial.
+
+**Red-team (2026-09-27, independent subagent; its scripts do not import the repository's code).**
+* No mathematical error was found in Lemmas 1–2, in the domination claims, in the sum–integral bounds or in the
+  algebra. The exact T integral is (dN + 1)[N(1/3 + κ − 3θ + d) + 1], so the constant 2 above is conservative.
+* One real defect was found in `verify_lb.py`: its `m_prime` sometimes returned M* + 1 instead of M*. For 23
+  values of n ≤ 376 (n = 6, 33, 37, 64, …, 370), `small.log` had therefore certified a weaker statement.
+  * Fixed: `m_prime` now computes ⌊λN + 2.16⌋ exactly, in integers, by squaring. It agrees with a 60-digit
+    Decimal computation for every N ≤ 300,000.
+  * Re-run after the fix: `--small 376` has 0 failures, `--analytic 377 3000` has 0 failures, and the spot checks
+    pass.
+  * The red-team had independently found positive certificates at the true M* for all 23 of those n.
+  * The least-length scripts now take their start point from the same exact function. Every recorded start point
+    was unchanged.
+* The red-team's brute force for n ≤ 29 reproduces Emanuel's least lengths. The optimal tent certificate is exactly
+  0 wherever a cover exists and positive at M = max + 1, so the tent is tight at those n.
+* Minor wording fixes were applied: the side condition is now d < d* rather than d ≤ 1/7, the value N ≥ 377 is
+  computed explicitly, and the small-n range is stated once.
 
 **Checks of the analytic part.** `verify_lb.py --analytic 377 3000` evaluates the closed-form certificate of the proof
 exactly for every N in [377, 3000] and checks its side conditions: 0 failures. Spot checks at N = 5000, 12345, 50000,
@@ -113,6 +133,9 @@ certificate search finds no positive certificate for any of them, as it must not
 | 4M − L(M) | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 4 | 4 | 4 | 4 | 4 | 4 | 5 | 5 |
 
 * M ≤ 15 agrees with Emanuel's table.
+* M = 26 is not settled. The LP is exactly infeasible for n ≤ 98, and at n = 99 CP-SAT (1200 s) and the relaxed
+  template model returned UNKNOWN. So L(26) ∈ {99, 100, 101}, with 101 = 4M − 3 realised
+  (`least_length_fast.jsonl`).
 * For every M in the table except M = 17, the LP relaxation is infeasible at every n < L(M). So L(M) equals the least
   n at which the LP relaxation is feasible: the integrality gap is zero.
 * For M = 17, the LP is already feasible at n = 64. CP-SAT reports n = 64 INFEASIBLE in about 4 s. CaDiCaL on the
@@ -150,9 +173,9 @@ The counts fit exactly: 3d* + 2(2/3 − 2θ) = 1. The CP-SAT optimum for M = 25,
 This template is the natural starting point for a general construction, which would prove Conjecture D and answer MPS
 question (1).
 
-## C. Conjecture 5.1 at 10 ≤ M ≤ 44
+## C. Conjecture 5.1 at 10 ≤ M ≤ 60
 `conj51.py` asks CP-SAT for an IRDCS of [1, 4M − 3] with all moduli ≥ M and the modulus M used. It found one for every
-M from 10 to 44 (`conj51.jsonl`, certificates `certs51/`), each checked by the literal definition when written. At
+M from 10 to 60 (`conj51.jsonl`, certificates `certs51/`), each checked by the literal definition when written. At
 M = 20, `certs51/M020.json` (length 77) was also accepted by `verifiers/p05_verify.py --min-modulus 20`; this is the
 length the thesis left open. The run continues for larger M and appends to the same files.
 
@@ -179,6 +202,32 @@ length the thesis left open. The run continues for larger M and appends to the s
 * `conj51.py`, `conj51.jsonl` and `certs51/`: Conjecture 5.1 instances.
 * `bb_exact.py` and `bb_N064_M017.json.gz`: the exact branch-and-bound proof for M = 17, n = 64.
 * `drat_minmod.py`: the DRAT route. It is kept for future use; the M = 17, n = 64 run was stopped unfinished.
+
+## Next steps (for later runs)
+1. **Explicit construction.** Build a cover of length about 3.8717·M for every large M. This would prove
+   Conjecture D (together with Theorem LB) and answer MPS question (1).
+   * Start from the fluid template above: consecutive moduli, triples below N/3 with middle points in the central
+     plateau, and pairs above N/3 matching points ≤ κN to points ≥ (1 − κ)N.
+   * A useful primitive is the orthomorphism x ↦ 2x mod t (t odd). As x ranges over [0, t − 1], the displacement
+     (2x mod t) − x takes each integer value in [−(t−1)/2, (t−1)/2] exactly once. So one can match a block of t
+     consecutive moduli to a block of t consecutive middle points (or t lower points to t upper points) and get
+     consecutive differences.
+   * For triples, at most two of the three point sets (firsts, middles, thirds) can be intervals. Requiring all three
+     gives a sum-of-squares contradiction, so the thirds or firsts must interleave with pair blocks.
+   * **Queens reformulation of the triple block.** Take triples with moduli M + i (column i) and middle points s_i in
+     a central block (row s_i). They are pairwise compatible exactly when rows, columns, diagonals (s − m = first
+     point) and anti-diagonals (s + m = third point) are all distinct. So the triple block is a set of non-attacking
+     queens. Maximality (a ≤ m and a + 3m ≥ N) adds a wedge condition: |s_i − N/2| ≤ 2(M + i) − N/2.
+     * The torus solution s_i = 2i mod t (valid when gcd(t, 6) = 1) violates the wedge. Checked for M = 30,
+       115 ≤ n ≤ 125: no multiplier c with gcd(c(c−1)(c+1), t) = 1 gives a valid block.
+     * So an explicit queens solution whose early columns sit in the middle rows is needed.
+     * The pairs are "semi-queens": lower points, upper points and differences must each be distinct.
+   * The template is solvable at the LP threshold for M = 24, 25 and 30 (CP-SAT; `least_length_fast.py` records
+     more).
+2. **L(M) = LP threshold?** Equality holds for 18 ≤ M ≤ 25, and M = 17 has a gap of 1. `least_length_fast.py`
+   extends this to M ≥ 26.
+3. **Lean.** Lemma 1 and Lemma 2 are elementary. A rational-parameter version of Theorem LB (for example
+   M ≤ (31/120)(n + 1) + C) would avoid √10 and suit the repository's Lean CI.
 
 ## Prior-art status
 The sources checked were Emanuel's thesis Chapter 5 (primary, read 2026-09-27), MPS 2007/2009 (via the earlier
