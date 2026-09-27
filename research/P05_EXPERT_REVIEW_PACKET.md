@@ -282,6 +282,7 @@ After the freeze, a scheduled run found a strengthening: **for every n ≥ 17 th
   become 2·(multiple of 3) and 2·(non-multiple of 3). These are disjoint, and the smallest possible is 4.
 * 17 ≤ n ≤ 216 are covered by 200 direct CP-SAT certificates.
 * Checked for every n ≤ 20000 by two independent checkers.
+* Why 4 and not more: `research/P05_LANE_TEMPLATE_BARRIER_2026-09-27.md` (restricted barrier, `EXPERIMENTAL_SIGNAL`).
 * **Lean-verified (later scheduled run, 2026-09-27).** `lean/P05Q4/` proves `P05.mainQ4 : ∀ n, 17 ≤ n → HasQ4 n`
   on top of the unchanged `lean/P05/` package. It kernel-checks the 200 certificates for 17 ≤ n ≤ 216 and lifts the
   frozen N3 and M3 families for n ≥ 217. Only the standard axioms are used. CI: `.github/workflows/p05-q4-lean.yml`.

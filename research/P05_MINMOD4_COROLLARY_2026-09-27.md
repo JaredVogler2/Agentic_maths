@@ -90,6 +90,8 @@ formalisation) and the statement `HasQ4`.
   run for Q4 itself.
 
 ## The general question (MPS question (1) for all large n): open
+
+See also `research/P05_LANE_TEMPLATE_BARRIER_2026-09-27.md`: a CP-SAT search over lane templates built from N3/M3 lanes finds none reaching minimum modulus 5 (restricted, `EXPERIMENTAL_SIGNAL`).
 Is there, for every M, an N(M) such that every n ≥ N(M) has an IRDCS with minimum modulus ≥ M? That would answer
 MPS question (1) in a strong form. We do not know whether N(M) exists for M ≥ 5.
 
