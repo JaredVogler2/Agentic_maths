@@ -117,3 +117,16 @@ The encoder is the thing being certified, so the run checks it three ways. All c
 | `results/P05/drat/manifest.csv` | 135 rows: 130 UNSAT and 5 SAT controls. Columns: family, n, vars, clauses, CNF bytes and SHA-256, status, solver and version, solve time, proof format, bytes and SHA-256, xz bytes, drat-trim result and version, check time, note, UTC |
 | `results/P05/drat/sanity.json` | encoder sanity report (§3) |
 | `results/P05/drat/proofs/*.drat.xz` | 92 archived proofs (M3 n = 3..60, N3 all) |
+
+## 6. Independent re-check (scheduled run, 2026-09-27 ~04:10 UTC)
+
+A later session re-checked PR #100 before merging it:
+
+* `check-archived` was re-run with drat-trim built from scratch at the pinned commit `2e3b2dc`. Result: **92 archived
+  proofs, 0 failed.**
+* **SAT-free cross-check of the encoder for n > 30.** `scripts/p05/drat/independent_backtrack_check.c` is a new
+  60-line C backtracker. It shares no code with `p05_cnf.py`. It branches on the least uncovered point x, which forces
+  the class (m, x) with m ≥ x and x + m ≤ n. Run as `./a.out 3 55 1` (M3), it reports **no M3 cover for every
+  n = 3..55**. That agrees with the DRAT results and extends the encoder cross-check from n ≤ 30 to n ≤ 55. Run as
+  `./a.out 10 20 0` (unrestricted), it finds IRDCS exactly at n = 11 and 17–20 (none at 10 or 12–16), which matches
+  OEIS A123298. The run for n = 56..97 was stopped at the 5-minute budget; the node count grows about 1.6× per step.
