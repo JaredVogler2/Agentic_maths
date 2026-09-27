@@ -1,4 +1,5 @@
-"""Three-method exact verification of the n = 2, k = 3 counterexample to (a)-lower found by rt_alower_k3_search.py.
+"""Three-method exact verification of the n = 2 and n = 4, k = 3 counterexamples to (a)-lower found by
+rt_alower_k3_search.py (seeds 6 and 1).
 Run: python3 rt_alower_k3_n2_verify.py > rt_alower_k3_n2_verify.log"""
 from fractions import Fraction as Q
 from rt_laws import law, check_class, Fu, fmt
@@ -16,3 +17,13 @@ print("                                     E[W_2(F_u,G)^3] =", b, "=", float(b)
 print("violation of (a)-lower (E(F) < E(F_u)):", a < b, " rel diff %.3e" % float((a - b) / b))
 for k in (1, 2):
     print("  side info k=%d: E(F)-E(F_u) = %.4e" % (k, float(EWk(F, G, 2, k) - EWk(Fu(ca2, Ma), G, 2, k))))
+
+print("-" * 80)
+ca2, Ma = Q(1, 4), Q(3, 2)
+F = law({Q(1, 4): Q(1, 25), Q(1, 2): Q(2, 5), Q(3, 4): Q(1, 15), Q(3, 2): Q(37, 75)})
+G = law({Q(3, 4): Q(43, 46), Q(11, 4): Q(21, 460), Q(15, 4): Q(9, 460)})
+print("n=4 example: F =", fmt(F), "class P(1,1/4,[0,3/2]):", check_class(F, Q(1), ca2, Q(0), Ma), " F_u =", fmt(Fu(ca2, Ma)))
+print("G =", fmt(G), "mean", sum(p * x for x, p in G.items()))
+for n in (2, 3, 4):
+    a = EWk(F, G, n, 3, check=True); b = EWk(Fu(ca2, Ma), G, n, 3, check=True)
+    print("n=%d k=3 (three exact methods agree): E[W(F,G)^3]=%s (%.12f)  E[W(F_u,G)^3]=%s (%.12f)  F below F_u: %s" % (n, a, float(a), b, float(b), a < b))

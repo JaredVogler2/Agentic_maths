@@ -211,3 +211,19 @@ python3 code/exact_family.py results/families/k5_p3k2_best_spec.json /tmp/fam   
 python3 verify/mutation_tests.py                                                   # 32 mutation checks
 python3 code/exhaustive_fast.py 5 "0-1 2-3 4-1" 1.5737 /tmp/k5.jsonl 20000 60       # K5, P3+K2 (about 2 min)
 ```
+
+## 10. Orchestrator review and decision (2026-09-27)
+
+* **Fourth independent check.** The orchestrator wrote `verify_orchestrator/check_orch.py` without reading the
+  project's checkers. It enumerates all simple-path profiles and finds all strict-improvement pure NE and the optimum,
+  in exact rationals. It reproduces all eight certificates in `certificates/` exactly (profile counts, a unique NE,
+  PoS) and the DFKM baseline 1769/1126 (`verify_orchestrator/check_orch_output.txt`).
+  * The best instance, PoS = 2409499999991081/1531000000000000 ≈ 1.5738079686, is therefore confirmed by four
+    implementations.
+* **Decision: `PARK`**, following the kill rule in the deep dive (criterion 2).
+  * The systematic search over graphs with at most 6 vertices found nothing above about 1.5738.
+  * The improvement over the published 1769/1126 is 0.00276, i.e. 4.4 % of the gap to 286/175.
+  * The certified instance (`INDEPENDENTLY_VERIFIED_CANDIDATE`) and the family supremum 4819/3062
+    (`CANDIDATE_CONSTRUCTION`, one exact implementation) are preserved as negative/partial results.
+* **Human decision needed.** Should these values go into a short note together with k = 4, 5 tables, or stay as
+  archived evidence? Bilò–Bove (2011) and Lee–Ligett (2013) must be read before any claim.

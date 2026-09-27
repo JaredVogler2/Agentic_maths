@@ -159,8 +159,10 @@ enclosures.
 *(a)-lower, k = 3, n = 4.*
 * Parameters: c_a² = 1/4, M_a = 3/2, ρ = 9/10.
 * F = {1/4: 1/25, 1/2: 2/5, 3/4: 1/15, 3/2: 37/75}; G = {3/4: 43/46, 11/4: 21/460, 15/4: 9/460}.
-* E = 4.3264893 < 4.3265782, checked by three methods.
-* In all, 20 exact hits at n = 2, 3, 4, 6 (`rt_alower_k3_search.log`).
+* E[W_4(F,G)³] = 21793123476767047/5037138000000000 (4.3264893) < E[W_4(F_u,G)³] = 2479624111683/573114368000
+  (4.3265782), checked by three methods (`rt_alower_k3_n2_verify.log`).
+* For this pair the inequality holds at n = 2 and 3 and fails at n = 4.
+* In all, 21 exact hits at n = 2, 3, 4, 6 (`rt_alower_k3_search.log`, seeds 1–6).
 
 *(a)-lower, k = 3, n = ∞.*
 * Parameters: c_a² = 1/2, M_a = 7/4, ρ = 3/4.
@@ -454,7 +456,7 @@ following residual readings were attacked.
   can be smoothed, with the two moments restored by an affine correction, keeping strictness.
   **Fix:** state this as a lemma, or give one explicit smoothed certificate (ATTACK_PLAN strategy E).
 * **Parameter ranges.** The certificates span c² ∈ [1/4, 4], ρ ∈ [1/2, 11/12], and M from tight (M = 1 + c² + 1/4)
-  to 13. All satisfy c² ≤ M − 1 and ρ < 1.
+  to 9. All satisfy c² ≤ M − 1 and ρ < 1.
 * **Class membership (item iv).** Verified exactly for every law in every certificate, and for every duplicate's
   parameters.
 
