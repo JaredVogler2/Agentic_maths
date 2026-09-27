@@ -38,7 +38,8 @@ statement found; specialist bibliographic confirmation required), and the "every
   audits on 2026-09-23 and 2026-09-24 (`research/P05_WEB_PRIOR_ART_AUDIT_2026-09-23.md`,
   `research/P05_PRIOR_ART_WEBSEARCH_2026-09-24.md`, `research/P05_M3_THEOREM.md` §8) found no statement of the theorem.
   Re-checked on **2026-09-25** from the primary sources (`research/PRIOR_ART_AUDIT_2026-09-25.md`): Q2 is still open on
-  MathOverflow (`OPEN_CONFIRMED_AS_OF_2026-09-25`).
+  MathOverflow (`OPEN_CONFIRMED_AS_OF_2026-09-25`). Re-checked again on **2026-09-26** from the revision history of
+  answer 499017 (`research/P05_PRIOR_ART_SEARCH_2026-09-26.md`): Q2 unchanged and unanswered.
 * **Methods:** CP-SAT base searches and a lane-split search; lane lifting with a 3-adic separation (N3 covers closed
   under doubling, M3 covers under a three-lane step); two strong inductions from finite bases; three verifiers
   (Python, C, Rust); CaDiCaL/Kissat and exhaustive enumeration for the non-existence side.
@@ -50,8 +51,9 @@ statement found; specialist bibliographic confirmation required), and the "every
   candidate (`research/P05_M3_THEOREM.md`): all moduli divisible by 3 for 98 <= n <= 107 and every n >= 109; candidate
   characterisation "exactly n >= 98 except 108", whose non-existence side is a `TWO_SOLVER_FINITE_RESULT`. Novelty
   (since 2026-09-25):
-  * the Main Theorem is `NO_PRIOR_STATEMENT_FOUND_2026-09-25`, hence `APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW`; only
-    expert review is pending;
+  * the Main Theorem: no prior proof found (2026-09-25, 2026-09-26). For n >= 25 it was implied by the unproved 2012
+    conjecture of Lyman, Morris and Toomey (a Cornell REU report found by the pre-freeze red-team). Apparently new;
+    expert review and specialist bibliographic review are pending;
   * the divisible-by-3 statement is `PARTIAL_PRIOR_ART`, since existence at n = 99 and n = 129 was known.
 
   The earlier label was `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`. Publication status (2026-09-26):
@@ -66,7 +68,8 @@ statement found; specialist bibliographic confirmation required), and the "every
   by an unmerged re-run of audit A4, and add DRAT proofs for the N3 non-existence (a <= 40); (2) done 2026-09-26: Lean formalisation
   of the lane lemma, the two recursion steps, the inductions and the finite part (`lean/P05/`);
   (3) exploratory: MPS question (1), large minimum modulus for all large n, by the same lane-lifting method.
-* **Blockers:** human expert review is pending. The bibliographic blockers were resolved on 2026-09-25 by
+* **Blockers:** human expert review and specialist bibliographic review are pending. The AI bibliographic checks of
+  2026-09-25 found no prior statement (the 2026-09-26 search and red-team later added LMT 2012, a conjecture). They were done by
   `research/PRIOR_ART_AUDIT_2026-09-25.md`, which read MPS 2009 (preprint), MPS IWOCA 2007, Emanuel's thesis and the
   current MathOverflow page:
   * the secondhand note is **confirmed**. MPS 2009 Open Problem (3) (= MPS 2007 Open Problem (5)) gives an IRDCS of
@@ -111,8 +114,8 @@ statement found; specialist bibliographic confirmation required), and the "every
 * The H = 2 case is the ordinary IRDCS (Myerson–Poon–Simpson 2009).
 * The frozen statement is in `research/P04_SOURCE_DOSSIER.md`. The artifact index is `results/P04/README.md`.
 
-P05 (the min-modulus >= 3 variant) is worked on by another session; see `research/P05_STATUS.md`. Its candidate result
-is summarised in the P05 section above.
+P05 (the min-modulus >= 3 variant) is worked on by another session; see `research/P05_STATUS.md`. Its result (a
+computer-assisted theorem, EXPERT_REVIEW_READY) is summarised in the P05 section above.
 
 ## Exact current objective
 There are three objectives, in order:
@@ -288,6 +291,6 @@ discussion also suggested Gog/Magog bijection discovery as a computational targe
    pursued].
 4. P03: Earth–Moon. A good SAT/graph-optimisation target once the current record is frozen [claimed 2026-09-24 by
    another session; see `research/P03_STATUS.md`].
-5. P05: congruence-cover family [claimed by another session; candidate solution, see "Candidate result: P05" above].
+5. P05: congruence-cover family [claimed by another session; EXPERT_REVIEW_READY computer-assisted theorem, see the P05 section above].
 6. P06: Gog/Magog. Program synthesis / bijection discovery [triaged 2026-09-24 as the runner-up; not pursued].
 7. P07–P12: continuously feed and improve the portfolio [not started].

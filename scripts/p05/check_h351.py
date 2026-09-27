@@ -9,6 +9,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 RANGES = {"N3": (41, 81), "M3": (109, 326), "P": (17, 108)}
 MANIFEST = "results/P05/verification/H351_manifest.sha256"
+# Frozen identity of the finite lemma (see research/P05_FINITE_LEMMA_SPEC.md): the SHA-256 of the manifest file, and
+# the aggregate digest of research/P05_PROOF.md section 11.2 (lines "FAM/nNNNN.json:<sha256>\n", N3, M3, P order).
+FROZEN_MANIFEST_SHA256 = "9624d6642eb75141b62d075bc7dd7fdcc52de0fd5b04245a263ea579d824ea92"
+FROZEN_AGGREGATE_SHA256 = "f0768e6c739066810df7dfeeb2f1e5414a2fc51288d3840a66ba86ebccee6f8b"
 
 
 def require(condition, message):
@@ -68,17 +72,34 @@ def check_certificate(raw, family, n):
     require(all(c == 1 for c in coverage), "interval is not an exact partition")
 
 
-def verify(root=ROOT):
-    rows = manifest_rows((root / MANIFEST).read_text())
-    expected, counts = expected_paths(), dict.fromkeys(RANGES, 0)
+def aggregate_digest(digests):
+    h = hashlib.sha256()
+    for family in ("N3", "M3", "P"):
+        lo, hi = RANGES[family]
+        for n in range(lo, hi + 1):
+            h.update(f"{family}/n{n:04d}.json:{digests[f'results/P05/base/{family}/n{n:04d}.json']}\n".encode())
+    return h.hexdigest()
+
+
+def verify(root=ROOT, pinned=True):
+    manifest_bytes = (root / MANIFEST).read_bytes()
+    manifest_sha = hashlib.sha256(manifest_bytes).hexdigest()
+    if pinned:
+        require(manifest_sha == FROZEN_MANIFEST_SHA256, f"manifest is not the frozen H351 manifest: {manifest_sha}")
+    rows = manifest_rows(manifest_bytes.decode("ascii"))
+    expected, counts, digests = expected_paths(), dict.fromkeys(RANGES, 0), {}
     for digest, path in rows:
         raw = (root / path).read_bytes()
         require(hashlib.sha256(raw).hexdigest() == digest, f"hash mismatch: {path}")
         family, n = expected[path]
         check_certificate(raw, family, n)
         counts[family] += 1
+        digests[path] = digest
+    aggregate = aggregate_digest(digests)
+    if pinned:
+        require(aggregate == FROZEN_AGGREGATE_SHA256, f"aggregate digest is not the frozen one: {aggregate}")
     return {"status": "H351_EXACT_PASS", "files": len(rows), "counts": counts,
-            "manifest_sha256": hashlib.sha256((root / MANIFEST).read_bytes()).hexdigest()}
+            "manifest_sha256": manifest_sha, "aggregate_sha256": aggregate}
 
 
 if __name__ == "__main__":

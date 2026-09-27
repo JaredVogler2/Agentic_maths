@@ -410,7 +410,8 @@ def main():
                      and not n3fails and not closed_mismatch
                      and n3_c_ok
                      and not big_fails and res["big"]["c_verifier"]["ok"]
-                     and not res["mutation"]["own_missed"] and res["mutation"]["c_all_rejected"])
+                     and not res["mutation"]["own_missed"] and res["mutation"]["c_all_rejected"]
+                     and res["text_claims"]["match"])
     with open(os.path.join(args.out, "summary.json"), "w") as fh:
         json.dump(res, fh, indent=1)
     print(json.dumps(res, indent=1))

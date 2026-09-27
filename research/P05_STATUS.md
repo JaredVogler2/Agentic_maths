@@ -45,13 +45,13 @@ already work from a = 81 (with the other lane) and n = 325.
 | file | contents |
 |---|---|
 | `results/P05/2026-09-24_candidate/` | discovery package: `README.md`, `note.md` (self-contained note), `candidate.json` |
-| `research/P05_PROOF.md` | the proof draft (revised 2026-09-24 after the audits; §13 is the audit trail) |
+| `research/P05_PROOF.md` | the proof draft (revised 2026-09-24 after the audits and 2026-09-26/27 for the freeze; §13 is the audit trail) |
 | `research/P05_M3_THEOREM.md` | standalone write-up of the all-divisible-by-3 statement and its non-existence side (audit A4) |
 | `research/P05_AUDIT_LEMMAS.md`, `research/P05_AUDIT_THRESHOLDS.md`, `research/P05_AUDIT_HIDDEN_ASSUMPTIONS.md` | audits A1, A2, A5 |
 | `results/P05/reproduction/` | audit A3: clean-clone regeneration of all 351 (H) certificates, no hints |
 | `results/P05/verification/` | mass verification of `src/p05` output for every n ≤ 10^5 and at 10^6 … 10^8 |
 | `research/P05_WEB_PRIOR_ART_AUDIT_2026-09-23.md`, `research/P05_PRIOR_ART_WEBSEARCH_2026-09-24.md`, `research/PRIOR_ART_AUDIT_2026-09-25.md` | prior-art audits (the last one read the primary sources in full) |
-| `research/P05_PAPER_DRAFT.md` | draft paper (prior-art sections revised 2026-09-25) |
+| `research/P05_PAPER_DRAFT.md` | manuscript draft (revised 2026-09-25 and 2026-09-26/27 for the expert-review freeze) |
 | `src/p05/`, `results/P05/base/`, `results/P05/ledger.jsonl` | code, 622 certificate files, append-only search ledger |
 | `verifiers/p05_verify.{py,c}`, `verifiers/p05_verify_rs/`, `verifiers/P05_VERIFIERS.md` | three verifiers (the Rust one by a third author, same-LLM caveat) |
 

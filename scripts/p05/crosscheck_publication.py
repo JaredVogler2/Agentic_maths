@@ -2,6 +2,7 @@
 """Verifier cross-checks; crashes/partial negative rejection never pass."""
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -55,11 +56,13 @@ def main():
     for n in (1000000, 10000000):
         cert = a.out / f"large_{n}.json"
         with cert.open("w") as f:
-            subprocess.run([sys.executable, "-m", "src.p05.construct", "--n", str(n)], check=True, stdout=f)
+            subprocess.run([sys.executable, "-m", "src.p05.construct", "--base-dir", os.environ["P05_BASE_DIR"],
+                            "--n", str(n)], check=True, stdout=f)
         execute(py + ["--fast"] + opts + [cert])
         execute([a.c] + opts + [cert])
         execute([a.rust, "--expect-n", str(n), "--expect-family", "P", "--methods-required", "2"] + opts + [cert])
     summary = {"status": "PASS", "H351_each_verifier": counts, "sweep_each_C_Rust": 99984,
+               "sweep_and_large_n_bases": "H351 only (" + os.environ["P05_BASE_DIR"] + ")",
                "sweep_range": [17, 100000], "negative_reject_each_Python_C_Rust": 6,
                "large_n_each_Python_fast_C_Rust": [1000000, 10000000]}
     (a.out / "crosscheck.json").write_text(json.dumps(summary, indent=2) + "\n")

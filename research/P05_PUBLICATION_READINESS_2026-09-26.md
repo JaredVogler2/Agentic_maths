@@ -11,7 +11,7 @@ The stronger all-moduli-divisible-by-3 characterization is optional and must not
 ## Evidence already complete
 - Human-readable proof draft with lane lemma, valuation separation, two recursive constructions and strong inductions.
 - Finite hypothesis H: 351 explicit certificates.
-- H accepted by Python, C and Rust verifiers using different implementations.
+- H accepted by Python, C and Rust verifiers using different implementations (the C and Python verifiers check the definition with a minimum modulus only; the N3/M3 family predicates are checked by the Rust verifier, `scripts/p05/check_h351.py`, `tests/p05/reconstruct_independent.py` and the Lean kernel).
 - Clean-clone regeneration of all H certificates.
 - Verifier fuzzing/mutation/negative controls and bug-injection tests.
 - Construction verified over large finite ranges and spot checks to very large n.

@@ -57,8 +57,8 @@ No step uses a non-existence (UNSAT/INFEASIBLE) result, a file outside the 351-f
 | R3 | Lane lemma, exhaustively: q ∈ {2, 3, 4, 5}, all r, all n ≤ 90, all 1 ≤ c ≤ d ≤ 14 — trace equality (so coverage and hit counts), normalisation, lane partition, lane-length bounds | 128,100 instances, no counterexample |
 | R4 | Z3 proofs with free (universally quantified) variables, no bounded range: N3 step thresholds; M3 step thresholds; lane lengths sum to n; 2 ∉ 2D and 3 ∤ 2d; injectivity of ×2, ×3; the three M3 modulus groups disjoint; M3 modulus ≥ 3. Controls: the off-by-one claims "a ≥ 81 ⇒ ⌊a/2⌋ ≥ 41" and "n ≥ 326 ⇒ ⌊n/3⌋ ≥ 109" must be refuted | all proved (z3 4.13.3); both controls refuted |
 | R5 | Reachability with the proof's fixed lane rule, using only H351: every n ∈ [17, 10^6] resolves to base files, with strictly decreasing arguments | pass |
-| R6 | Sensitivity: delete each endpoint of each base range (N3 41, N3 81, M3 109, M3 326, P 17, P 108) | each deletion makes some n unreachable (first gaps 491, 485, 109, 326, 17, 108), so the stated ranges are load-bearing and nothing outside H351 is silently used |
-| R7 | Build explicit covers by the fixed rule and check them: literal check for 17 ≤ n ≤ 1000; sorted-trace check for 17 ≤ n ≤ 12000 (and the M3 predicate for n ≥ 109); N3 covers for 41 ≤ a ≤ 652; an O(r²) CRT pairwise-disjointness + total-hit-count check at n = 100001, 3^13, 10^7 + 7, 2·3^15 + 1, 10^9, 10^12 + 39, 10^15 | all pass; class counts 184, 264, 328, 365, 495, 818, 1174 (the 3^13, 10^7 and 10^9 counts agree with `research/P05_PROOF.md` §9/§11.3) |
+| R6 | Sensitivity: delete each endpoint of each base range (N3 41, N3 81, M3 109, M3 326, P 17, P 108) | each deletion makes some n unreachable (first gaps 491, 485, 109, 326, 17, 108), so the stated ranges are load-bearing **for the proof's fixed rule** (step at n ≥ 327, lane 2 for N3), and nothing outside H351 is silently used. (With other lane choices M3/325, M3/326 and N3/81 are redundant; proof §5, §10.3.) |
+| R7 | Build explicit covers by the fixed rule and check them: literal check for 17 ≤ n ≤ 1000; sorted-trace check for 17 ≤ n ≤ 12000 (and the M3 predicate for n ≥ 109); N3 covers for 41 ≤ a ≤ 652; an O(r²) CRT pairwise-disjointness + total-hit-count check at n = 100001, 3^13, 10^7 + 7, 2·3^15 + 1, 10^9, 10^12 + 39, 10^15 | all pass; class counts 184, 264, 328, 365, 495, 818, 1174 (the 3^13 and 10^9 counts agree with `research/P05_PROOF.md` §9/§11.3; the count 328 at 10^7 + 7 equals the proof's count at 10^7) |
 | R8 | Negative controls: residue shift, dropped class, duplicated class, modulus +3, added (1, 2), repeated modulus, and M3 covers checked against the N3 predicate, at eight lengths, each against all three R7 checkers | 159/159 corrupted inputs rejected |
 | R9 | **Secondary only** (not a headline dependency): the ten files M3/98..107 used by the optional Theorem C, checked literally and against the digest `7b1a9a6a…3066937` quoted in the paper (§7) | 10/10 pass; digest reproduced |
 
@@ -69,8 +69,10 @@ Runtime about 14 s. Evidence file in CI: `reconstruction.json` in the uploaded `
 1. **No mathematical error, dependency gap or boundary error was found** in the headline proof.
 2. **Fixed: fail-open reviewer script.** `results/P05/verification/minimal_independent_check.py`, cited in the expert
    packet as the "two-minute" check, printed `bad N` but exited 0 when a certificate failed, and it was not run by CI.
-   It now asserts the exact ranges and exits 1 on any bad certificate (confirmed by a corrupted-copy negative
-   control), and it is step 9 of `scripts/p05/verify_publication.sh`.
+   It is now step 9 of `scripts/p05/verify_publication.sh`, and it exits 1 on any bad certificate (confirmed by
+   corrupted-copy negative controls). After the pre-freeze red-team it also no longer relies on `assert`, so
+   `python -O` cannot weaken it. It also checks each file's SHA-256, filename/JSON n, directory family, integer types
+   and normalisation.
 3. **Fixed: stale status wording.** `research/P05_PROOF.md` still labelled the Main Theorem "candidate theorem …
    conditional on (H)" and the publication status `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM`; `research/P05_PAPER_DRAFT.md`
    still titled §8 "Main theorem (candidate)". Both now describe a computer-assisted theorem whose only computational

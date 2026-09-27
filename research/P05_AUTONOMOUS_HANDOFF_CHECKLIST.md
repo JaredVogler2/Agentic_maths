@@ -14,9 +14,9 @@ earlier freeze at `bf3db4a` / run 36264678503 is superseded.
 
 ### Verification
 - [x] Definition-level standard-library checker of exactly H351 (count, hashes, filename ↔ n, JSON, normalisation, distinct moduli, exact partition, ≥ 2 hits, family, ranges), with adversarial manifest/certificate mutations: `scripts/p05/check_h351.py`, `tests/p05/test_publication_gate.py` (gate step 2).
-- [x] Python, C and Rust implementations re-check all 351 files; corrupted covers are rejected by all three (gate step 3). Described as algorithmic cross-checks, not independent human verification.
+- [x] Python, C and Rust implementations re-check all 351 files; corrupted covers are rejected by all three (gate step 3). The C/Python verifiers check the definition with a minimum modulus only; the family predicates are checked by Rust `--family-check`, `check_h351.py`, gate step 10 and the Lean kernel. Described as algorithmic cross-checks, not independent human verification.
 - [x] Structural lemma audit, threshold audit (N3 41/81/82, M3 109/326/327, lane sizes, strict decrease) and hidden-assumption audit run at full ranges; SymPy and Z3 are mandatory and pinned (gate steps 5–7).
-- [x] Large-construction evidence: every 17 ≤ n ≤ 100000 (C, Rust), n = 10^6 and 10^7 (Python, C, Rust), CRT-checked covers up to n = 10^15 (gate steps 3 and 10).
+- [x] Large-construction evidence built from the 351 H351 files only: every 17 ≤ n ≤ 100000 (C, Rust), n = 10^6 and 10^7 (Python, C, Rust), CRT-checked covers up to n = 10^15 (gate steps 3 and 10).
 - [x] Independent reconstruction from the definitions, with no repository imports: Z3 proofs of every step inequality for all n, H351-only reachability to 10^6, endpoint sensitivity, negative controls (`tests/p05/reconstruct_independent.py`, `research/P05_INDEPENDENT_RECONSTRUCTION_2026-09-26.md`; gate step 10).
 - [x] Reviewer-sized "two-minute" check made fail-closed and added to CI (`results/P05/verification/minimal_independent_check.py`; gate step 9).
 - [x] Clean-clone regeneration evidence for all 351 certificates (`results/P05/reproduction/`).
@@ -27,12 +27,12 @@ earlier freeze at `bf3db4a` / run 36264678503 is superseded.
 - [x] Adversarial proof audits A1–A5 (`research/P05_AUDIT_*.md`, `research/P05_M3_THEOREM.md`).
 - [x] Final red-team from scratch (`research/P05_FINAL_AUTONOMOUS_REDTEAM_2026-09-26.md`).
 - [x] Independent reconstruction of the lane lifting, N3/M3 recursions, 3-adic separation and final induction (`research/P05_INDEPENDENT_RECONSTRUCTION_2026-09-26.md`).
-- [ ] Pre-freeze six-lens adversarial red-team with skeptic verification (definition, proof, finite dependency, gate integrity, documentation consistency, prior art); confirmed findings fixed (`research/P05_PREFREEZE_REDTEAM_2026-09-26.md`).
+- [x] Pre-freeze six-lens adversarial red-team with skeptic verification (definition, proof, finite dependency, gate integrity, documentation consistency, prior art); confirmed findings fixed (`research/P05_PREFREEZE_REDTEAM_2026-09-26.md`).
 
 ### Novelty and manuscript
 - [x] Fresh prior-art search by substance (`research/P05_PRIOR_ART_SEARCH_2026-09-26.md`) and a claim-by-claim novelty matrix (`research/P05_NOVELTY_MATRIX_EXPERT_2026-09-26.md`). Wording: apparently new; specialist bibliographic confirmation required.
 - [x] Manuscript consistency: no "candidate"/"conditional on (H)" wording for the headline; pending-human-review language kept; logical structure stated (`research/P05_PAPER_DRAFT.md` front matter, §1, §8).
-- [x] Expert packet complete: theorem, novelty, proof skeleton, exact dependency, reproduction, CI run, frozen commit, files to read, limitations, falsification request with the seven questions (`research/P05_EXPERT_REVIEW_PACKET.md`).
+- [x] Expert packet content complete: theorem (verbatim MathOverflow wording), novelty (including LMT 2012), proof skeleton, Lean section, exact dependency, reproduction, files to read, limitations, falsification request with the questions (`research/P05_EXPERT_REVIEW_PACKET.md`). The CI run and frozen commit (§6–§7) are the Freeze items below.
 
 ### Freeze
 - [ ] The exact theorem-artifact commit passes the complete publication gate and the Lean build on a clean GitHub runner; commit SHA and run IDs recorded in the packet §6–§7.

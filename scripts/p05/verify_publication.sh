@@ -5,8 +5,12 @@ cd "$ROOT"
 W="${P05_VERIFY_OUT:-$(mktemp -d "${TMPDIR:-/tmp}/p05-publication.XXXXXX")}"
 mkdir -p "$W"
 W="$(cd "$W" && pwd)"
+# Stale evidence from an earlier run must never survive into this one.
+rm -rf "$W/PASS.txt" "$W"/*.json "$W"/*.jsonl "$W/cleanroom" "$W/h351_bases"
 export CARGO_TARGET_DIR="$W/rust-target"
+# No environment override may weaken the gate: quick modes, a foreign repository, or python -O (which strips asserts).
 test "${P05_AUDIT_QUICK:-0}" != 1
+unset P05_AUDIT_QUICK P05_REPO PYTHONOPTIMIZE
 
 echo "P05 publication verification; evidence directory: $W"
 python3 - "$W" <<'PY'
@@ -22,7 +26,7 @@ PY
 cc --version | head -1
 rustup run 1.85.1 rustc --version
 
-echo "[1/10] Build and test verifiers"
+echo "[1/10] Build the C verifier; build and test the Rust verifier"
 cc -O2 -std=c11 -Wall -Wextra -Werror -o "$W/p05_verify_c" verifiers/p05_verify.c
 cargo +1.85.1 build --release --locked --offline --manifest-path verifiers/p05_verify_rs/Cargo.toml
 cargo +1.85.1 test --release --locked --offline --manifest-path verifiers/p05_verify_rs/Cargo.toml
@@ -31,8 +35,23 @@ echo "[2/10] Exact H351 definition, hashes, set completeness and checker control
 python3 tests/p05/test_publication_gate.py
 python3 scripts/p05/check_h351.py --json "$W/h351.json"
 
-echo "[3/10] Construction sweep, three-language H351 cross-check and negative controls"
-python3 -m src.p05.construct --range 17 100000 > "$W/sweep.jsonl"
+echo "[3/10] H351-only construction sweep, three-language H351 cross-check and negative controls"
+# The sweep and the large-n covers are built from a directory holding ONLY the 351 manifest files, so this step
+# exercises the theorem's finite dependency and nothing else from results/P05/base/.
+python3 - "$W/h351_bases" <<'PY'
+import pathlib, shutil, sys
+out = pathlib.Path(sys.argv[1])
+rows = pathlib.Path("results/P05/verification/H351_manifest.sha256").read_text().split("\n")
+paths = [r.split()[1] for r in rows if r.strip()]
+assert len(paths) == 351, len(paths)
+for p in paths:
+    fam, name = p.split("/")[-2:]
+    (out / fam).mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(p, out / fam / name)
+assert sum(1 for _ in out.glob("*/n*.json")) == 351
+PY
+export P05_BASE_DIR="$W/h351_bases"
+python3 -m src.p05.construct --base-dir "$P05_BASE_DIR" --range 17 100000 > "$W/sweep.jsonl"
 python3 results/P05/verification/index_check.py "$W/sweep.jsonl" 17 100000 > "$W/sweep_index.json"
 python3 results/P05/verification/negative_controls.py "$W/sweep.jsonl" "$W/negative.jsonl"
 python3 scripts/p05/crosscheck_publication.py --c "$W/p05_verify_c" \

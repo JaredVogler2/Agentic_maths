@@ -9,7 +9,7 @@
 | Non-existence for n ≤ 97 and n = 108 (§6) | `TWO_SOLVER_FINITE_RESULT` (OR-Tools CP-SAT and CaDiCaL). This audit reproduced it with its own encoding and with Kissat, and for n ≤ 97 also by a third method that uses no SAT solver. No UNSAT proof certificate (DRAT/LRAT) exists in the repository, so this is **not** a certified proof. (An unmerged re-run of this audit reports DRAT proofs checked by drat-trim for n = 3..97 and 108; they are not in the repository and have not been reviewed. See `research/P05_PROOF.md` §10.2.) |
 | Characterisation (§6.4) | **candidate characterisation**: conditional on (H) and on the finite non-existence result. |
 | Novelty (§8) | `PARTIAL_PRIOR_ART`, resolved on 2026-09-25 from the primary sources (§8.4; `research/PRIOR_ART_AUDIT_2026-09-25.md`). Some IRDCS with every modulus divisible by 3 were known: n = 129 (Myerson–Poon–Simpson 2007 and 2009) and n = 99 (Emanuel 2011). The all-n statement (98 ≤ n ≤ 107 and n ≥ 109) and the characterisation appear in no source read. |
-| Publication status | `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM` (the same as for the P05 Main Theorem of `research/P05_PROOF.md`; see also the package `results/P05/2026-09-24_candidate/`) |
+| Publication status | secondary result; not publication-ready as a characterisation (its non-existence side has no archived proof certificates). The P05 Main Theorem itself is `EXPERT_REVIEW_READY` (2026-09-26). Historical label: `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM` (the same as for the P05 Main Theorem of `research/P05_PROOF.md`; see also the package `results/P05/2026-09-24_candidate/`) |
 
 Nothing in this document is `SOLVED`, and nothing is claimed to be novel unconditionally. We call the main statement a
 **candidate theorem**.

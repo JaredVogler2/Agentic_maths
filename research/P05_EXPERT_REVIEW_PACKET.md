@@ -16,8 +16,13 @@ exactly one of them and every congruence is satisfied by at least two integers o
 
 > **Main Theorem.** For every integer n ≥ 17 there is an IRDCS of length n in which every modulus is at least 3.
 
-This answers question Q2 in G. Myerson's answer to MathOverflow 462981 ("Is it true that for every n ≥ 17 there is
-such a cover with minimum modulus m_1 ≥ 3?"). With the complete enumeration of all IRDCS of length ≤ 16 (none except
+This answers question Q2 in G. Myerson's answer 499017 to MathOverflow question 462981. Verbatim (revision history
+read 2026-09-26): the definition is *"I'll define an cover of length $n$ to be a finite collection of congruences
+$x\equiv a_i\bmod{m_i}$, $1\le i\le r$, with $m_1<m_2<\dotsb<m_r$, such that every integer from $1$ to $n$, inclusive,
+satisfies exactly one of the congruences, and each of the congruences is satisfied by at least two of the integers,
+$1,2,\dotsc,n$."* and Q2 is *"Second question: Is it true that, for every $n\ge17$, there is a cover of length $n$ with
+$m_1\ge3$?"* Since the moduli are listed in increasing order, m_1 ≥ 3 means every modulus is ≥ 3 (our reading). With
+the complete enumeration of all IRDCS of length ≤ 16 (none except
 two at n = 11, both with moduli {3, 4, 5, 6, 9}), it gives: an IRDCS with all moduli ≥ 3 exists **iff n = 11 or
 n ≥ 17** (paper Corollary 8.1; the enumeration is not needed for the Main Theorem).
 
@@ -40,16 +45,27 @@ certificates.
   lengths, and reports an all-divisible-by-3 IRDCS of length 99. His §2.4.0.2 asks whether all large n admit the
   consecutive moduli 9, 6, 3; our construction answers this with N ≤ 327 (paper Remark 9.7). Nothing there is an
   all-n statement about minimum modulus ≥ 3.
-* **Claimed delta.** Two auxiliary families, N3 (no modulus divisible by 3; modulus 2 allowed) and M3 (every modulus
-  divisible by 3). They are closed under the known doubling step and the known three-lane mod-3 step, because 3-adic
-  valuation makes the lifted modulus sets disjoint at every step. Together with finite bases, this turns the one-step
-  construction into an induction over every length. The doubling, lane lifting and the three-lane step are prior art
-  and are credited as such.
+* **Lyman–Morris–Toomey (2012 Cornell REU report, unrefereed; the closest prior work).**
+  * They conjecture (their Conjecture 1) that a 9-6-3 IRDCS exists for every n ≥ 25, and they compute such IRDCS for
+    n = 19–23 and 25–490.
+  * A 9-6-3 IRDCS contains modulus 3, so for n ≥ 6 it cannot contain modulus 2. Their conjecture therefore implies our
+    headline for n ≥ 25. It is unproved.
+  * They also sketch tripling "a cover with modulus 2 and a cover with modulus 3 with disjoint moduli" as a route to
+    infinitely many lengths. Our N3/M3 recursion carries out exactly that idea at every length, and it proves their
+    conjecture in the weaker form N ≤ 327.
+  * We found this work late, via Google Scholar's citing list of MPS. Please judge whether it changes the novelty
+    assessment.
+* **Claimed delta: a proof, where there was only a question, a conjecture and computations.** Two auxiliary families,
+  N3 (no modulus divisible by 3; modulus 2 allowed) and M3 (every modulus divisible by 3). They are closed under the
+  known doubling step and the known three-lane mod-3 step, because 3-adic valuation makes the lifted modulus sets
+  disjoint at every step. Together with finite bases, this turns the one-step construction into an induction over
+  every length. Credited as prior art: the doubling, lane lifting, unequal lanes, the three-lane step and LMT's
+  modulus-2/modulus-3 tripling idea.
 * **Wording we use:** *to our knowledge this answers Q2 affirmatively; apparently new; specialist bibliographic
   confirmation required.*
-  * **Known gaps.** We could not read MathSciNet or the published journal version of MPS; we read the accepted
-    manuscript, the preprint and IWOCA. OpenAlex lists one citing work of MPS that we could not identify. "We did not
-    find it" is not a novelty proof.
+  * **Known gaps.** Our agents did not access MathSciNet, and did not read the published journal version of MPS.
+    That version is in Elsevier's open archive; we read the accepted manuscript, the preprint and IWOCA. Grey
+    literature such as LMT may still be missing. "We did not find it" is not a novelty proof.
   * The construction is elementary, so an expert may know it as folklore; please tell us if so.
 * Full record: `research/P05_NOVELTY_MATRIX_EXPERT_2026-09-26.md` (claim by claim),
   `research/P05_PRIOR_ART_SEARCH_2026-09-26.md` and `research/PRIOR_ART_AUDIT_2026-09-25.md`.
@@ -114,8 +130,10 @@ choice of definitions is not.
 
 * The theorem depends on exactly the 351 files listed, with SHA-256, in
   `results/P05/verification/H351_manifest.sha256` (41 N3 + 218 M3 + 92 P; SHA-256 of the manifest file itself
-  `9624d6642eb75141b62d075bc7dd7fdcc52de0fd5b04245a263ea579d824ea92`). The 271 other certificate files in
-  `results/P05/base/` are exploratory and not used.
+  `9624d6642eb75141b62d075bc7dd7fdcc52de0fd5b04245a263ea579d824ea92`; aggregate digest of the proof,
+  `f0768e6c739066810df7dfeeb2f1e5414a2fc51288d3840a66ba86ebccee6f8b`). `scripts/p05/check_h351.py` refuses any other
+  manifest. The 271 other certificate files in `results/P05/base/` are exploratory and not used; the gate builds its
+  constructed covers from a directory that contains only the 351 files.
 * Format: JSON `{"n": …, "family": …, "min_hits": 2, "classes": [[a, m], …]}` with 1 ≤ a ≤ m.
 * The checker specification (with pseudocode, independent of the repository code) is
   `research/P05_FINITE_LEMMA_SPEC.md`. Lengths are ≤ 326 and each file has ≤ 58 classes, so (H) can also be checked
@@ -140,17 +158,25 @@ cd lean/P05 && lake build      # prints: 'P05.main' depends on axioms: [propext,
 Reviewer-sized checks (standard library only, seconds):
 
 ```sh
-python3 scripts/p05/check_h351.py                               # definition-level check of exactly H351 + hashes
-python3 results/P05/verification/minimal_independent_check.py   # 40 lines; ends "bad 0 closure ok"
+python3 scripts/p05/check_h351.py                               # definition-level check of exactly H351, hashes, frozen identity
+python3 results/P05/verification/minimal_independent_check.py   # 37 lines, no asserts; hashes, headers, definition, recursion replay; ends "bad 0 closure ok"
 ```
 
-The one-command gate checks H351 against the manifest with a definition-level checker; re-checks it with three
-verifier implementations (Python, C, Rust); requires deliberately corrupted certificates and manifests to be rejected;
-checks the constructed covers for every 17 ≤ n ≤ 100000 and at 10^6, 10^7; runs the lemma, threshold and
-hidden-assumption audits (including Z3 and SymPy proofs, which are mandatory, never skipped); and runs an independent
-reconstruction (`tests/p05/reconstruct_independent.py`) with Z3 proofs of every step inequality for all n,
-reachability of every n ≤ 10^6 from H351 alone, sensitivity of every base-range endpoint, and CRT-checked covers up to
-n = 10^15.
+The one-command gate does the following:
+* checks H351 against the frozen manifest with a definition-level checker, and requires deliberately corrupted
+  certificates and manifests to be rejected;
+* re-checks every H351 file with three verifier implementations (Python, C, Rust). The C and Python verifiers check the
+  IRDCS definition with a minimum modulus only. The N3/M3 family predicates, which the 3-adic separation needs, are
+  checked by the Rust verifier (`--family-check`), `check_h351.py`, the reconstruction and the Lean kernel;
+* builds the constructed covers **from the 351 H351 files only** and checks every 17 ≤ n ≤ 100000 (C and Rust) and
+  n = 10^6 and 10^7 (Python, C and Rust). It requires six corrupted covers to be rejected by all three verifiers;
+* runs the lemma, threshold and hidden-assumption audits. Their Z3 and SymPy proofs are mandatory and never skipped;
+* runs an H351-only clean-room construction and the minimal check above;
+* runs an independent reconstruction (`tests/p05/reconstruct_independent.py`). It gives Z3 proofs of every step
+  inequality for all n, shows every n ≤ 10^6 is reachable from H351 alone under the proof's fixed rule, tests the
+  sensitivity of every base-range endpoint for that rule, and checks CRT-verified covers up to n = 10^15.
+
+The Lean build is a separate workflow (`.github/workflows/p05-lean.yml`).
 
 ## 6. Successful clean-checkout CI run
 
@@ -181,8 +207,8 @@ To be recorded after the final gate run (theorem-artifact commit SHA, GitHub Act
 * **The verifiers are AI-generated.** Python, C and Rust checkers use different code and algorithms, but this is an
   implementation/algorithmic cross-check, not independent human verification. A human-written checker or a hand spot
   check of some certificates is still missing.
-* **Bibliography.** MathSciNet, Google Scholar and the published MPS text were not accessible, and one OpenAlex-listed
-  citing work of MPS is unidentified (§2). Priority is not claimed.
+* **Bibliography.** MathSciNet and the published MPS text were not read by the agents, and the unrefereed LMT report
+  was found only in the last pass (§2). Priority is not claimed.
 * **Formalisation fidelity.** The Lean proof is kernel-checked, but its definitions were written by the same model
   family. A human must confirm that the definitions in `lean/P05/P05/Core.lean` match the intended notion (§3a).
 * **Certificates are not canonical** (the search found them; a clean regeneration found different but equally valid

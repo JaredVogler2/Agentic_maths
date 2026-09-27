@@ -33,6 +33,13 @@ Total: 351.
 
 Files outside those ranges are exploratory/auxiliary and are not dependencies of the Main Theorem.
 
+Frozen identity of H (2026-09-26): the per-file SHA-256 values are listed in
+`results/P05/verification/H351_manifest.sha256` (a `sha256sum`-format file whose own SHA-256 is
+`9624d6642eb75141b62d075bc7dd7fdcc52de0fd5b04245a263ea579d824ea92`). Equivalently, the SHA-256 of the concatenated
+lines `FAM/nNNNN.json:<file sha256>\n` in the order N3 41..81, M3 109..326, P 17..108 is
+`f0768e6c739066810df7dfeeb2f1e5414a2fc51288d3840a66ba86ebccee6f8b`. Any valid certificates would prove the theorem;
+these identifiers only pin *which* files were checked.
+
 ## Independent checker pseudocode
 for each required file:
     parse n and classes

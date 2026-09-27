@@ -646,15 +646,20 @@ and M3 of §3–§7 are what turn the one-step construction into a statement abo
 contains the modulus 3, and no N3 certificate of (H) contains the modulus 2. The proof uses neither
 fact.
 
-*Consequence (`PROOF_DRAFT`, uses (H); `research/PRIOR_ART_AUDIT_2026-09-25.md` §4).* Because every M3 base
-certificate contains a modulus-3 class, for n ≥ 327 the cover M3(n) of §9 contains:
+*Consequence (`PROOF_DRAFT`, uses (H); `research/PRIOR_ART_AUDIT_2026-09-25.md` §4).* Every M3 base certificate
+contains a modulus-3 class, and every recursive M3 cover contains the class (3, 3). Hence, by induction, for n ≥ 327
+the cover M3(n) of §9 contains:
 * (3, 3);
 * (2, 6), the lift of (1, 2) ∈ N3(⌊(n+1)/3⌋);
 * a class (a, 9) with a ∈ {1, 4, 7}.
 
 So it has the moduli 9, 6, 3 at three consecutive positions. This answers the question of Emanuel's thesis
-(§2.4.0.2) whether there is an N such that every n ≥ N has an IRDCS containing the run 9, 6, 3: N ≤ 327. The proof
-uses nothing of this.
+(§2.4.0.2) whether there is an N such that every n ≥ N has an IRDCS containing the run 9, 6, 3: N ≤ 327.
+Lyman, Morris and Toomey (2012 Cornell REU report; `research/P05_PRIOR_ART_SEARCH_2026-09-26.md` §3) conjectured
+N = 25 (their Conjecture 1) after computing such IRDCS for 19–23 and 25–490, and proposed the same modulus-2/modulus-3
+tripling as a route to infinitely many lengths. The statement here is the weak form of their conjecture. Their
+conjecture implies the Main Theorem for n ≥ 25, since an IRDCS with modulus 3 and n ≥ 6 cannot contain modulus 2. The
+proof uses nothing of this.
 
 The mod-3 lanes admit exactly the valuation trick used here: the unique class of modulus 3, the
 v_3 = 1 moduli 3·(non-multiples of 3), and the v_3 ≥ 2 moduli. We have not examined whether a
@@ -887,15 +892,23 @@ of the lengths in [330, 3000], but each slip fails somewhere in that range, so f
       class with at least two members;
     * MathOverflow Q3 asks for k = 4 without comment (audit A4, finding A4-2). Presumably this is because MPS already
       record k = 2 and k = 3 (inference, not stated on the page);
-    * citations: Semantic Scholar lists one citation of MPS 2009 (Emanuel 2012), and OpenCitations and OpenAlex list
-      none. MathSciNet, zbMATH and Google Scholar were not queried.
+    * citations (as of 2026-09-25): Semantic Scholar lists one citation of MPS 2009 (Emanuel 2012), and OpenCitations
+      and OpenAlex list none.
+  * **Update 2026-09-26/27** (`research/P05_PRIOR_ART_SEARCH_2026-09-26.md`; pre-freeze red-team):
+    * zbMATH lists one citation (Emanuel 2012);
+    * OpenAlex lists two, both versions of an unrelated 2026 Zenodo deposit on Q1;
+    * Google Scholar lists five, among them the unrefereed 2012 Cornell REU report of **Lyman, Morris and Toomey**. It
+      conjectures 9-6-3 IRDCS for every n ≥ 25, which would imply the Main Theorem for n ≥ 25; it is unproved, and it is
+      credited in §10.1;
+    * no proof of the Main Theorem was found;
+    * MathSciNet and the published MPS text were not read.
 
-  Labels: Main Theorem `NO_PRIOR_STATEMENT_FOUND_2026-09-25`, hence
-  `APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW`; the §10.1 statement `PARTIAL_PRIOR_ART`. Publication status:
-  `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM`. Still required before any public claim:
+  Labels: Main Theorem apparently new (no prior proof found; for n ≥ 25 it was implied by the unproved LMT
+  conjecture); specialist bibliographic confirmation required. The §10.1 statement is `PARTIAL_PRIOR_ART`. Publication
+  status: `EXPERT_REVIEW_READY` (not a public solved claim). Still required before any public claim:
   * obtain expert review, and contact a subject expert before any priority claim. G. Myerson, who posed Q2 and
     supervised Emanuel's thesis, is the natural first reader;
-  * optionally, query MathSciNet or zbMATH for later citations of MPS 2009 and Emanuel 2012.
+  * specialist bibliographic review (MathSciNet, zbMATH reviews, the published MPS text, grey literature).
 * **Known ingredients.**
   * Lane lifting is exactly the method of the public Q3 construction. In the dossier's 0-based
     notation N = 4p + r + 1, the lane congruence p ≡ a (mod d) lifts to N ≡ 4a + r + 1
@@ -934,10 +947,11 @@ of the lengths in [330, 3000], but each slip fails somewhere in that range, so f
   * Corollary 8.1: `PROOF_DRAFT` plus a `VERIFIED_FINITE_RESULT` for n ≤ 24.
   * The characterisation of §10.1: **candidate characterisation**, conditional on the M3
     certificates and on the `TWO_SOLVER_FINITE_RESULT` above.
-  * Novelty: Main Theorem `NO_PRIOR_STATEMENT_FOUND_2026-09-25`, hence
-    `APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW`; the statement of §10.1 `PARTIAL_PRIOR_ART` (existence at
-    n = 99 and n = 129 was known). The consequence in §10.1 (runs 9, 6, 3): `PROOF_DRAFT`. Publication status:
-    `NOT_READY_FOR_PUBLIC_SOLVED_CLAIM`.
+  * Novelty: Main Theorem apparently new, pending specialist bibliographic confirmation. No prior proof was found; for
+    n ≥ 25 it was implied by the unproved 2012 conjecture of Lyman, Morris and Toomey. The statement of §10.1 is
+    `PARTIAL_PRIOR_ART` (existence at n = 99 and n = 129 was known). The consequence in §10.1 (runs 9, 6, 3) is a
+    `PROOF_DRAFT` and a weak form of LMT Conjecture 1. Publication status: `EXPERT_REVIEW_READY`, not a public solved
+    claim.
   * Nothing here is `SOLVED`, and no priority or unconditional novelty is claimed.
 
 ---
@@ -990,6 +1004,16 @@ certificate changed.
 * §12 (prior-art status, known ingredients, labels).
 
 No statement, proof step, base range or certificate changed.
+
+**Revisions of 2026-09-26/27 (expert-review freeze).** Status wording only:
+* the header table and §0 now describe the Main Theorem as a computer-assisted theorem whose only computational input
+  is the verified (H), and Theorems A/B/Main no longer say "Assume (H)";
+* §12 was updated with the Lean 4 formalisation (`lean/P05/`, PR #95) and with the 2026-09-26 prior-art search;
+* §10.1 credits Lyman–Morris–Toomey (2012) and gives the induction for the modulus-3 class of recursive M3 covers.
+
+Supporting records: `research/P05_INDEPENDENT_RECONSTRUCTION_2026-09-26.md` (new from-definitions check, gate step
+10) and `research/P05_PREFREEZE_REDTEAM_2026-09-26.md` (six-lens red-team; its confirmed findings were documentation
+and gate-hardening issues, with no mathematical error). No statement, proof step, base range or certificate changed.
 
 ---
 
