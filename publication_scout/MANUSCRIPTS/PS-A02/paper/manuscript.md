@@ -123,6 +123,25 @@ M = sup_n (D_1 + ⋯ + D_n)^+.
 * No violation was ever found at n = 1, consistent with the Tchebycheff-system proof for n = 1.
 * The relative size of the violations is 10^{−6} to 4 × 10^{−2}.
 
+## 5b. Mechanism at n = 2: an exact family
+
+For F = F_u = {a, M_a} and the "matched" two-point service law G^a(ρ), E[W_2(F_u, G^a)²] − E[W_2(F_u, G_0)²] is a
+piecewise rational function of ρ. G^a(ρ) has mean ρ, scv c_s² and lower atom equal to a. We determine exactly where the
+difference is negative, by branch splitting of W_2 = max(0, D_1, D_0 + D_1) and exact root isolation
+(`ACTIVE_PROJECTS/PS-A02_chen_whitt/mechanism/`).
+
+**[CERTIFIED-EXACT]** (b)-lower and (c)-lower fail at n = 2, k = 2, for **every** ρ in:
+* (251/343, 1) when (c_a², M_a, c_s²) = (4, 8, 1/2);
+* (83/96, 1) for (2, 5, 1/2);
+* (69/80, 1) for (1, 3, 1/4);
+* (1237/3993, 1) for (9, 12, 1/2);
+* further parameter sets in the table there.
+
+For low interarrival variability, when the lower atom a is near 1, the family yields no violation. The mechanism:
+matching the service atom to the frequent interarrival atom makes the most likely increment exactly 0. The Tchebycheff
+extreme G_0 instead forces a drain on that event and a larger jump otherwise. At n = 1 the objective is linear in G,
+and G_0 is extremal; at n = 2 the second moment of the maximum of the two-step walk rewards the matched law.
+
 ## 6. Independent verification
 
 * **Finite n.** 17 certificates (15 curated from the first-order search and 2 from the random search) were re-verified

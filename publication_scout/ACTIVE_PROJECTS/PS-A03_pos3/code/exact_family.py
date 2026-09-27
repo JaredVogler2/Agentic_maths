@@ -112,73 +112,75 @@ def lex_nonneg(a0, a1):
 
 
 def verify_family(g, N, O, x0, x1, delta0):
-    """exact verification over Q(delta) (infinitesimal) and at delta0.  Returns (ok, message)."""
+    """Exact verification that PoS(x0 + delta x1) = cost_N(delta) / cost_O(delta) for EVERY delta in (0, delta0].
+    Every quantity below is affine in delta, so it suffices to check it at the two ends of the interval:
+    at delta -> 0+ (lexicographic pairs (a0, a1) = a0 + a1*delta, delta infinitesimal) and at delta = delta0,
+    with the SAME witness at both ends:
+      * every edge cost > 0;  cost(O) = 1 (identically);  cost(U) >= cost(O) for every profile U;
+      * N is a Nash equilibrium: every deviation gain own - dev <= 0;
+      * every profile P != N either has cost(P) >= cost(N), or one fixed deviation (i, Q) with gain > 0 (strict)."""
     m = g.m
     paths = g.plist
-    for mode in ('inf', 'at'):
-        if mode == 'inf':
-            val = [(x0[e], x1[e]) for e in range(m)]
-        else:
-            val = [(x0[e] + delta0 * x1[e], F(0)) for e in range(m)]
-        if any(not lex_pos(*val[e]) for e in range(m)):
-            return False, f'{mode}: non-positive edge cost'
+    val = [(x0[e], x1[e]) for e in range(m)]
+    at = [x0[e] + delta0 * x1[e] for e in range(m)]
+    if any(not lex_pos(*val[e]) or at[e] <= 0 for e in range(m)):
+        return False, 'non-positive edge cost'
 
-        def ssum(es, div=None):
-            a = b = F(0)
-            for e in es:
-                q = 1 if div is None else div[e]
-                a += val[e][0] / q
-                b += val[e][1] / q
-            return a, b
-        S1, S2, S3 = g.S
-        profs = list(itertools.product(range(S1), range(S2), range(S3)))
-        cost = {}
-        for P, pr in enumerate(profs):
-            U = set()
-            for i in range(3):
-                U |= set(paths[i][pr[i]])
-            cost[P] = ssum(U)
-        cO = ssum([e for e in range(m) if int(g.Uuniq[O]) >> e & 1])
-        if cO != (F(1), F(0)) and mode == 'inf':
-            return False, 'cost(O) != 1'
-        for P in cost:
-            if not lex_nonneg(cost[P][0] - cO[0], cost[P][1] - cO[1]):
-                return False, f'{mode}: profile {P} cheaper than O'
-        cN = cost[N]
+    def ssum(es, div=None):
+        a = b = c = F(0)
+        for e in es:
+            q = 1 if div is None else div[e]
+            a += val[e][0] / q
+            b += val[e][1] / q
+            c += at[e] / q
+        return a, b, c                       # (0+ pair, value at delta0)
+    S1, S2, S3 = g.S
+    profs = list(itertools.product(range(S1), range(S2), range(S3)))
+    cost = []
+    for pr in profs:
+        U = set()
+        for i in range(3):
+            U |= set(paths[i][pr[i]])
+        cost.append(ssum(U))
+    cO = ssum([e for e in range(m) if int(g.Uuniq[O]) >> e & 1])
+    if (cO[0], cO[1]) != (F(1), F(0)):
+        return False, 'cost(O) is not identically 1'
+    for c in cost:
+        if not lex_nonneg(c[0] - cO[0], c[1] - cO[1]) or c[2] < cO[2]:
+            return False, 'a profile is cheaper than O'
 
-        def nash_gaps(P):
-            pr = profs[P]
-            load = [0] * m
-            for i in range(3):
-                for e in paths[i][pr[i]]:
-                    load[e] += 1
-            out = []
-            for i in range(3):
-                own = ssum(paths[i][pr[i]], load)
-                oth = [load[e] - (1 if e in paths[i][pr[i]] else 0) + 1 for e in range(m)]
-                for Q in range(len(paths[i])):
-                    if Q == pr[i]:
-                        continue
-                    dev = ssum(paths[i][Q], oth)
-                    out.append((own[0] - dev[0], own[1] - dev[1]))   # > 0 means improving deviation
-            return out
-        for (a0, a1) in nash_gaps(N):
-            if lex_pos(a0, a1):
-                return False, f'{mode}: N is not an NE'
-        n_cheaper = 0
-        for P in range(len(profs)):
-            if P == N:
-                continue
-            dc = (cost[P][0] - cN[0], cost[P][1] - cN[1])
-            if lex_nonneg(*dc):
-                continue
-            n_cheaper += 1
-            if not any(lex_pos(a0, a1) for (a0, a1) in nash_gaps(P)):
-                return False, f'{mode}: cheaper profile {P} is an NE'
-        if mode == 'inf':
-            v = cN
-            nc_inf = n_cheaper
-    return True, f'ok: cost_N = {v[0]} + {v[1]} delta; {nc_inf} cheaper profiles, each with a strictly improving deviation'
+    def gains(P):
+        pr = profs[P]
+        load = [0] * m
+        for i in range(3):
+            for e in paths[i][pr[i]]:
+                load[e] += 1
+        out = []
+        for i in range(3):
+            own = ssum(paths[i][pr[i]], load)
+            oth = [load[e] - (1 if e in paths[i][pr[i]] else 0) + 1 for e in range(m)]
+            for Q in range(len(paths[i])):
+                if Q != pr[i]:
+                    dv = ssum(paths[i][Q], oth)
+                    out.append((own[0] - dv[0], own[1] - dv[1], own[2] - dv[2]))   # > 0: improving
+        return out
+    for (a0, a1, c) in gains(N):
+        if lex_pos(a0, a1) or c > 0:
+            return False, 'N is not an NE at one end of the interval'
+    cN = cost[N]
+    n_dev = n_nc = 0
+    for P in range(len(profs)):
+        if P == N:
+            continue
+        d0, d1, dc = cost[P][0] - cN[0], cost[P][1] - cN[1], cost[P][2] - cN[2]
+        if lex_nonneg(d0, d1) and dc >= 0:
+            n_nc += 1
+            continue
+        if not any(lex_pos(a0, a1) and c > 0 for (a0, a1, c) in gains(P)):
+            return False, f'profile {P}: neither not-cheaper nor a common improving deviation at both ends'
+        n_dev += 1
+    return True, (f'ok on (0, {delta0}]: cost_N = {cN[0]} + {cN[1]} delta, cost_O = 1; {n_dev} profiles '
+                  f'destabilised by a common strictly improving deviation, {n_nc} not cheaper than N')
 
 
 def integer_instance(g, x0, x1, delta):
@@ -231,7 +233,7 @@ def main():
             break
     assert delta0 is not None, 'no delta0 found'
     ok, msg = verify_family(g, N, O, x0, x1, delta0)
-    print('delta0 =', delta0, '| exact verification over Q(delta) and at delta0:', ok, msg)
+    print('delta0 =', delta0, '| exact verification on (0, delta0]:', ok, msg)
     out = {'n': g.n, 'edges': [list(e) for e in g.E], 'pairs': [list(p) for p in g.pairs], 'N_paths':
            [[list(g.E[e]) for e in g.plist[i][g.unflat(N)[i]]] for i in range(3)],
            'O_edges': [list(g.E[e]) for e in range(m) if int(g.Uuniq[O]) >> e & 1],

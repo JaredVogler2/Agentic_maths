@@ -19,6 +19,8 @@ from engine import Game, BnB, polish  # noqa: E402
 from fastroot import FastRoot, FastBnB  # noqa: E402
 from exhaustive_bnb import symmetry_group  # noqa: E402
 
+D = float(os.environ.get('PS_MARGIN', '1e-5'))     # LP margin d (deviation / NE margins)
+
 
 def main():
     n = int(sys.argv[1])
@@ -54,7 +56,7 @@ def main():
     fo = open(out, 'a')
     fo.write(json.dumps({'type': 'start', 'n': n, 'pairs': sys.argv[2], 'm': g.m, 'tau': tau, 'nprof': g.nprof,
                          'minimal': len(g.minimal), 'group': len(group), 'node_limit': node_limit,
-                         'time_limit': time_limit, 'Nmode': nmode, 'setup_s': round(time.time() - t0, 2)}) + '\n')
+                         'time_limit': time_limit, 'Nmode': nmode, 'margin': D, 'setup_s': round(time.time() - t0, 2)}) + '\n')
     fo.flush()
     stats = {'N_canonical': 0, 'patterns': 0, 'root_pruned': 0, 'bnb_nodes': 0, 'not_exhausted': 0, 'leaves': 0}
     best = tau
@@ -72,7 +74,7 @@ def main():
         else:
             stab = [el for N2, el in imgs if N2 == N]
             stats['N_canonical'] += 1
-            fr = FastRoot(g, N)
+            fr = FastRoot(g, N, dN=D)
             for O in g.minimal:
                 O = int(O)
                 if g.prof2U[N] == O:
@@ -80,7 +82,7 @@ def main():
                 if any(int(el[2][O]) < O for el in stab):
                     continue
                 stats['patterns'] += 1
-                b = FastBnB(fr, O, tau, node_limit=node_limit, time_limit=time_limit)
+                b = FastBnB(fr, O, tau, d=D, node_limit=node_limit, time_limit=time_limit)
                 val, xb = b.run()
                 if b.nodes == 1 and xb is None:
                     stats['root_pruned'] += 1
@@ -93,7 +95,7 @@ def main():
                                          'root': v}) + '\n')
                 if xb is not None:
                     stats['leaves'] += 1
-                    xp, vp = polish(g, xb)
+                    xp, vp = polish(g, xb, D, D)
                     best = max(best, vp)
                     fo.write(json.dumps({'type': 'leaf', 'N': N, 'O': O, 'lp_value': val, 'polished': vp,
                                          'x': list(map(float, xp))}) + '\n')
