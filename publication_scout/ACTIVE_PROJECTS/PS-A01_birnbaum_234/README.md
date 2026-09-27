@@ -3,49 +3,76 @@
 **Promoted from lead:** PS-L032 (deep dive `DEEP_DIVES/PS-L032_birnbaum_importance_patterns.md`).
 **Field:** reliability engineering / IE (importance measures, component assignment); the mathematics is combinatorics
 of k-bonacci numbers.
-**Status (2026-09-27):** `INDEPENDENTLY_VERIFIED_CANDIDATE` for the finite counterexamples (38 certificates,
-k = 3..40, verified by three independent programs in three languages); `PROOF_DRAFT` for the full resolution
-(true for k = 2, false for every k ≥ 3). Nothing here is peer reviewed and no human has checked it.
+**Status (2026-09-27, after the red team):**
+* `INDEPENDENTLY_VERIFIED_CANDIDATE` for the finite counterexamples and the sharp thresholds. They were replicated from
+  scratch by the red-team agent (`RED_TEAM/PS-A01_RED_TEAM.md`, no fatal findings), and verified by three programs in
+  three languages under two conventions.
+* `PROOF_DRAFT` for the all-k theorems (red-team reviewed; not checked by a human).
+* Novelty: `OPENNESS_UNCONFIRMED`. The 2002 original, the 2012 journal version and the 2012 book chapter could not be
+  read (`NOVELTY_AUDIT.md`).
+
+Nothing here is peer reviewed.
 
 ## 1. Frozen statement (do not edit without logging the change here)
 
 Source: Q. Yao, *Birnbaum Importance Patterns and Their Applications in the Component Assignment Problem*, PhD
-dissertation, University of Tennessee, 2011, §2.3.2 (full text read; TRACE repository). There the conjecture is
-attributed to H.W. Chang, R.J. Chen, F.K. Hwang, *The structural Birnbaum importance of consecutive-k systems*,
-J. Combinatorial Optimization 6 (2002) 183–197, which we have **not** read.
+dissertation, University of Tennessee, 2011 (read in full). The conjecture is attributed there to H.W. Chang,
+R.J. Chen, F.K. Hwang, *The structural Birnbaum importance of consecutive-k systems*, J. Combin. Optim. 6(2) (2002)
+183–197 (**not read**). The journal version of the thesis chapter is X. Zhu, Q. Yao, W. Kuo, *Patterns of the
+Birnbaum importance in linear consecutive-k-out-of-n systems*, IIE Transactions 44(4) (2012) 277–290 (**not read**).
 
-* System: linear consecutive-k-out-of-n:F; components 1..n are i.i.d. with reliability p (q = 1 − p); the system fails
-  iff at least k consecutive components fail.
-* Birnbaum importance: I_n(i) = ∂R_n/∂p_i.
-* Relation: i ≻c j iff I_n(i) > I_n(j) at p = 1/2 (strict).
-* Range convention (Yao §2.1): every component involved is in the first half of the system, n ≥ 2i.
-* **Conjecture (2.34):** i ≻c tk + 1 for i > tk + 1 and t ≥ 2.
-* Yao 2011 on (2.32)–(2.39): "We neither prove nor find counterexamples to disprove them". The tested ranges are
-  3 ≤ k ≤ 20 and 2k+1 ≤ n ≤ 10k+1 on a p-grid; Chang et al. reportedly used 3 ≤ k ≤ 8, n ≤ 50, and
-  n = 60, 70, …, 200 (as reported by Yao).
+* System: Lin/Con/k/n:F, i.i.d. components with reliability p; the system fails iff at least k consecutive components
+  fail.
+* BI: I_n(i) = ∂R_n/∂p_i. Relation: i ≻c j iff I_n(i) > I_n(j) at p = 1/2 (Yao §1.1, p. 3).
+* Scope: 2 < k < n/2 (Yao p. 15).
+* First half (Yao Ch. 2 preamble, p. 10): "i ≤ ⌈n/2⌉ … i.e., n ≥ 2i". The two readings differ for odd n:
+  * **(F)** n ≥ 2i;
+  * **(C)** i ≤ ⌈n/2⌉.
+  Both readings are reported.
+* **Conjecture (2.34):** i ≻c tk + 1 for i > tk + 1 and t ≥ 2. The t range is unbounded (Yao p. 39).
 
 ## 2. Claims (with evidence level)
 
 | claim | level | evidence |
 |---|---|---|
-| (2.34) fails for every k = 3..40; the smallest failing n is 72, 78, 96, 114, 134, 166, 188, 227, 256, 298, … (full list in `certificates/first_counterexamples.json`) | `INDEPENDENTLY_VERIFIED_CANDIDATE` | exhaustive exact search (`verify/find_first.py`, suffix-minima algorithm); for k = 3..12 it agrees with the independent polynomial-based run in `DEEP_DIVES/pilots/birnbaum/`; certificates re-verified by `verify/certify.py` (order-(k+1) recursion plus exact Birnbaum importance from Lemma 0), `verify/certify.gp` (PARI/GP transfer matrix) and `verify/certify.mjs` (Node BigInt, k-term recursion) |
-| (2.34) holds for k = 2 (all n) | `PROOF_DRAFT` | Proposition 1 in `PROOF_DRAFT.md` (Vajda-type Fibonacci identity); exact check n ≤ 600 (4.3 M comparisons, 0 failures, `notes/k2_and_extension_probe.py`) |
-| (2.34) fails for every k ≥ 3, for all sufficiently large n | `PROOF_DRAFT` | Theorem 1 in `PROOF_DRAFT.md`; ingredients checked in interval arithmetic for k = 3..60 (`verify/lemma_checks.py`) |
-| the first failing t equals the first t ≥ 2 with e(tk) > 0 (the k-bonacci Binet relative error) | `OBSERVED_PATTERN` | holds for k = 3..40 except k = 11; for k ≥ 13 this t is k − 1, so the smallest counterexample has n ≈ 2k² |
-| violations are exponentially small: relative BI gap 10^−13.7 (k = 3) down to 10^−463.5 (k = 40) | `VERIFIED_FINITE_RESULT` | exact values in the certificates |
+| **(2.34) fails for every k ≥ 3**: for infinitely many t, I_n(⌊n/2⌋) < I_n(tk+1) for all large n (both readings) | `PROOF_DRAFT` (Theorem 1) | `PROOF_DRAFT.md`; ingredients checked in interval arithmetic for k ≤ 60 (`verify/lemma_checks.py`) |
+| **Narrow reading also fails**: for infinitely many t, I_n(tk+2) < I_n(tk+1) for all large n | `PROOF_DRAFT` (Theorem 1′) | `PROOF_DRAFT.md` §3; certified sign patterns of e(tk+1) − e(tk); `verify/narrow_reading.py` (k = 3..40) |
+| **Sharp thresholds, 3 ≤ k ≤ 40.** Reading (F): (2.34) fails iff n ≥ N_k, except k = 11: {256} ∪ [270, ∞). Reading (C): fails iff n ≥ N_k^C, except k = 3: {65} ∪ [71, ∞) and k = 11: {255, 256, 257} ∪ [270, ∞) | computer-assisted proof (exact scan + certified tail bound) | `verify/exact_threshold.py` (Arb); independent GP re-verification `verify/exact_threshold.gp` (all 76 rows) |
+| Smallest counterexamples for k = 3..40 under both readings: (F) N_3 = 72 … N_40 = 3127; (C) N_3 = 65, …; the two differ for 14 values of k | `INDEPENDENTLY_VERIFIED_CANDIDATE` | `certificates/first_counterexamples.json`, `…_ceil.json`. Verified by `verify/certify.py`, `certify.gp` and `certify.mjs`; the Node verifier also recomputes BI with a Lemma-0-free counting DP. Minimality is re-checked independently in GP (`exact_threshold.gp`) and by the red team |
+| k = 2: (2.34) holds | known (out of scope; follows from Yao's Lemma 1(ii)) | remark in `PROOF_DRAFT.md` §0; exact check to n = 4000 by the red team |
+| First failing t = first t ≥ 2 with e(tk) > 0 | `OBSERVED_PATTERN` | reading F: all k = 3..40 except 11; it equals k − 1 for 16 ≤ k ≤ 41 |
+| Violations are exponentially small: relative BI gap 10^−13.7 (k = 3) down to 10^−463.5 (k = 40), reading F | `VERIFIED_FINITE_RESULT` | certificates |
+| Other conjectures (2.32), (2.33), (2.35)–(2.39): no failure in exact tests (k ≤ 20, n ≤ 10k+1; k ≤ 12, n ≤ min(30k+1, 400)) | `VERIFIED_FINITE_RESULT` (negative result) | `DEEP_DIVES/pilots/birnbaum/` |
+
+**What is not claimed.**
+* That floating-point computation explains why the failures were missed. For k = 3 and 4, double precision detects them
+  (red-team finding 2).
+* That the result is new: prior art is unconfirmed.
 
 ## 3. Files
 
 | path | purpose |
 |---|---|
-| `PROOF_DRAFT.md` | theorem statements and proofs |
-| `ATTACK_PLAN.md` | the attack strategies and their outcomes |
-| `certificates/first_counterexamples.json` (`.gpvec`) | smallest-n counterexample for each k = 3..40 |
-| `verify/find_first.py` | discovery: exhaustive smallest-n search |
-| `verify/certify.py`, `verify/certify.gp`, `verify/certify.mjs` | standalone verifiers (three languages, three formulas for N) |
-| `verify/lemma_checks.py` | rigorous interval checks of Lemmas 2–5 for k ≤ 60, certified signs of e(tk) |
-| `notes/k2_and_extension_probe.py` | exact checks for k = 2 (n ≤ 600) and failure persistence for k = 3 (n ≤ 600) |
+| `PROOF_DRAFT.md` | theorems and proofs (revised after the red team) |
+| `ATTACK_PLAN.md` | strategies and outcomes |
+| `NOVELTY_AUDIT.md` | 13-step audit (red-team agent) |
+| `certificates/` | first counterexamples (both readings), threshold certificates, narrow-reading pairs |
+| `verify/find_first.py` | discovery: exhaustive smallest-n search (`floor` / `ceil`) |
+| `verify/certify.py`, `certify.gp`, `certify.mjs` | standalone verifiers |
+| `verify/exact_threshold.py`, `.gp` | Theorem 2 (sharp thresholds) and its independent re-verification |
+| `verify/lemma_checks.py`, `verify/narrow_reading.py` | interval checks of the lemmas; narrow-reading certificates |
+| `notes/` | exploratory probes (k = 2 check; n → ∞ probes of the other conjectures, including one numerical artifact found and fixed) |
 
-Reproduce: `python3 verify/find_first.py 3 40 && python3 verify/certify.py certificates/first_counterexamples.json &&
-gp -q -f verify/certify.gp < /dev/null && node verify/certify.mjs certificates/first_counterexamples.json &&
-python3 verify/lemma_checks.py 60 40` (about 1 minute on one CPU; needs python-flint for the last step only).
+**Reproduce.** First verify the committed certificates, then regenerate into a scratch path and compare:
+
+```
+python3 verify/certify.py certificates/first_counterexamples.json
+python3 verify/certify.py certificates/first_counterexamples_ceil.json
+node verify/certify.mjs certificates/first_counterexamples.json
+node verify/certify.mjs certificates/first_counterexamples_ceil.json
+gp -q -f verify/certify.gp < /dev/null
+gp -q -f verify/exact_threshold.gp < /dev/null
+python3 verify/find_first.py 3 40 floor /tmp/ff.json   # then compare with certificates/first_counterexamples.json
+python3 verify/exact_threshold.py 3 12
+python3 verify/lemma_checks.py 60 40
+```

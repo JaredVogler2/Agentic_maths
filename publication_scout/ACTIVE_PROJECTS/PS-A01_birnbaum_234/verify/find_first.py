@@ -2,10 +2,15 @@
 (i, t) at that n. At p = 1/2, I_n(i) - I_n(j) = (P_n(i) - P_n(j)) / 2^(n-2) with P_n(i) = N(i-1) N(n-i) (PROOF_DRAFT §0).
 (2.34) fails at n iff there are t >= 2 and j = tk+1 < i <= floor(n/2) with P_n(i) <= P_n(j); for each n we use suffix
 minima of P_n over i, so every (t, i) pair is covered. Writes certificates/first_counterexamples.json.
-Usage: python3 verify/find_first.py KMIN KMAX"""
+First-half convention (Yao 2011, Ch. 2 preamble, p. 10, states both): 'floor' = n >= 2i (default), 'ceil' = i <= ceil(n/2)
+(differs for odd n: the middle component is admissible only under 'ceil').
+Usage: python3 verify/find_first.py KMIN KMAX [floor|ceil] [OUT_JSON]"""
 import sys, json, time, math
 kmin, kmax = int(sys.argv[1]), int(sys.argv[2])
-out_path = "certificates/first_counterexamples.json"
+conv = sys.argv[3] if len(sys.argv) > 3 else "floor"
+assert conv in ("floor", "ceil")
+out_path = sys.argv[4] if len(sys.argv) > 4 else ("certificates/first_counterexamples.json" if conv == "floor"
+                                                  else "certificates/first_counterexamples_ceil.json")
 try:
     certs = {c["k"]: c for c in json.load(open(out_path))}
 except FileNotFoundError:
@@ -17,7 +22,7 @@ for k in range(kmin, kmax + 1):
     while True:
         while len(N) <= n:
             N.append(sum(N[-k:]))
-        h = n // 2
+        h = n // 2 if conv == "floor" else (n + 1) // 2
         P = [None] + [N[i - 1] * N[n - i] for i in range(1, h + 1)]       # P[i], 1 <= i <= h
         # suffix minima: best[i] = (min P over i' >= i, argmin)
         best = [None] * (h + 2); cur = None
@@ -40,7 +45,7 @@ for k in range(kmin, kmax + 1):
             lg = lambda a, b: math.log10(a) - math.log10(b)
             gP = lg(P[j] - P[i], P[j]) if strict else None
             gI = lg(2 * (P[j] - P[i]), 2 * P[j] - N[n]) if strict else None
-            certs[k] = dict(k=k, n=n, i=i, t=t, j=j, strict=strict, log10_rel_gap_P=gP, log10_rel_gap_BI=gI)
+            certs[k] = dict(k=k, n=n, i=i, t=t, j=j, strict=strict, convention=conv, log10_rel_gap_P=gP, log10_rel_gap_BI=gI)
             print(f"k={k}: first failure n={n}, i={i}, t={t}, j={j}, strict={strict}, log10 rel gap (BI) {gI:.2f} "
                   f"({time.time() - t0:.1f}s)", flush=True)
             break

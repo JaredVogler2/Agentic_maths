@@ -54,7 +54,8 @@ def check(rec):
     k, n, i, j = rec["k"], rec["n"], rec["i"], rec["j"]
     t, r = divmod(j - 1, k)
     assert r == 0 and t >= 2, "j is not tk+1 with t >= 2"
-    assert j < i and 2 * i <= n, "ranges violated (need j < i and n >= 2i)"
+    conv = rec.get("convention", "floor")          # 'floor': n >= 2i ; 'ceil': i <= ceil(n/2)  (Yao 2011, p. 10, states both)
+    assert j < i and (2 * i <= n if conv == "floor" else i <= (n + 1) // 2), "ranges violated (first-half convention)"
     N = N_table(k, n)
     Ii, Ij = bi_formula(N, n, i), bi_formula(N, n, j)
     assert Ii < Ij, "no violation"

@@ -1,165 +1,204 @@
-# PROOF_DRAFT — conjecture (2.34) holds for k = 2 and fails for every k ≥ 3
+# PROOF_DRAFT — conjecture (2.34) fails for every k ≥ 3
 
-**Status:** `PROOF_DRAFT` (written by the agent on 2026-09-27; not checked by a human; the computational checks in
-`verify/` support every lemma for 3 ≤ k ≤ 60 but are not part of the proof). The statement being tested is frozen in
-`README.md` §1.
+**Status:** `PROOF_DRAFT` (agent-written 2026-09-27; revised the same day after the red-team report
+`RED_TEAM/PS-A01_RED_TEAM.md`, which found no fatal error; not checked by a human). The computational checks in
+`verify/` support every lemma for 3 ≤ k ≤ 60, but only Theorem 2 depends on computation.
 
-## 0. Setting and reduction to k-bonacci numbers
+**Revision log (red-team findings addressed):**
+* (1) both first-half conventions are treated;
+* (6) k = 2 is out of the conjecture's scope and is credited as known;
+* (7)–(9) the Galois step is replaced by an explicit formula; simplicity of the roots and conjugate symmetry are
+  stated;
+* (10) Theorem 2 makes Theorem 1 effective for k ≤ 40;
+* (11) Theorem 1′ covers the narrow reading;
+* (12) the magnitude notions are defined;
+* (13) notation was changed and citation locations were corrected;
+* (14) standard ingredients are credited as standard.
 
-Linear consecutive-k-out-of-n:F system with i.i.d. components, reliability p, q = 1 − p, component 1..n. The system fails
-iff at least k consecutive components fail. R(m) is the reliability of such a system with m components (R(m) = 1 for
-m < k). Birnbaum importance of component i: I_n(i) = ∂R_n/∂p_i.
+## 0. Statement, scope, conventions
 
-**Lemma 0 (standard).** I_n(i) = (R(i−1) R(n−i) − R(n)) / q.
+Linear consecutive-k-out-of-n:F system (Lin/Con/k/n:F). There are n components in a line, i.i.d. with reliability p,
+q = 1 − p, and the system fails iff at least k consecutive components fail. R(m) is the reliability of such a system of
+m components (R(m) = 1 for m < k). I_n(i) = ∂R_n/∂p_i is the Birnbaum importance (BI).
 
-*Proof.* Conditioning on component i: if i works, the system splits into independent systems of i − 1 and n − i
-components, so R_n(1_i) = R(i−1)R(n−i). By total probability R(n) = p R_n(1_i) + q R_n(0_i), and
-I_n(i) = R_n(1_i) − R_n(0_i) = R_n(1_i) − (R(n) − p R_n(1_i))/q = (R_n(1_i) − R(n))/q. ∎
+Source: Q. Yao, PhD dissertation, University of Tennessee (2011), read in full. The details used here:
+* §1.1, p. 3: i ≻c j iff I_n(i) > I_n(j) at p = 1/2. The definition is recalled there from Chang, Chen & Hwang (2002).
+* Ch. 2 preamble, p. 10: the "first half" convention, stated as "i ≤ ⌈n/2⌉ … i.e., n ≥ 2i".
+* p. 15: the patterns of Ch. 2 concern 2 < k < n/2, "because the BI patterns for the cases of k ≤ 2 or n ≤ 2k have been
+  completely identified".
+* §2.3.2, (2.34): i ≻c tk + 1 for i > tk + 1 and t ≥ 2. Yao, p. 39, adds that (2.34) is made for p = 1/2 only and may
+  "hold for all segments", so t is unbounded.
 
-At p = q = 1/2 every state has probability 2^{−m}, so R(m) = N(m)/2^m, where N(m) = N_k(m) is the number of binary
-strings of length m with no k consecutive zeros:
-N(m) = 2^m (0 ≤ m < k),  N(m) = N(m−1) + N(m−2) + … + N(m−k) (m ≥ k).
-(Condition on the position of the last 1: a valid string ends in 1 0^r with 0 ≤ r ≤ k−1, or is 0^m with m < k.)
-Write P_n(i) := N(i−1) N(n−i). By Lemma 0,
+**Two readings of "first half" (they differ for odd n only):**
+* (F) n ≥ 2i, used by default;
+* (C) i ≤ ⌈n/2⌉, which also admits the middle component of an odd system.
 
-  I_n(i) − I_n(j) = (P_n(i) − P_n(j)) / 2^{n−2}  at p = 1/2.          (0.1)
+Every result below is stated for both. The original 2002 statement has not been read (paywall).
 
-So i ≻c j (Yao 2011: I_n(i) > I_n(j) at p = 1/2) iff P_n(i) > P_n(j). Conjecture (2.34) (Chang, Chen & Hwang 2002;
-restated as open by Yao 2011, §2.3.2) says: for all t ≥ 2 and all i with tk+1 < i, both i and tk+1 in the first half
-(n ≥ 2i),
+**Lemma 0 (standard; proof included for completeness).** I_n(i) = (R(i − 1) R(n − i) − R(n))/q.
+*Proof.* If component i works, the system splits into independent systems of lengths i − 1 and n − i. Hence
+R_n = p R(i−1)R(n−i) + q R_n(0_i), and I_n(i) = R(i−1)R(n−i) − R_n(0_i) = (R(i−1)R(n−i) − R_n)/q. ∎
 
-  P_n(i) > P_n(tk+1).                                                    (2.34')
+**Reduction at p = 1/2 (standard).** R(m) = N(m)/2^m, where N(m) = N_k(m) counts binary strings of length m with no k
+consecutive zeros: N(m) = 2^m for m < k and N(m) = N(m−1) + ⋯ + N(m−k) for m ≥ k. With P_n(i) := N(i−1)N(n−i),
 
-## 1. The case k = 2: (2.34) is true
+  2^{n−1} I_n(i) = 2 P_n(i) − N(n),  so  I_n(i) − I_n(j) = (P_n(i) − P_n(j))/2^{n−2}.  (0.1)
 
-For k = 2, N(m) = F_{m+2} (Fibonacci, F_1 = F_2 = 1), since strings with no two consecutive zeros are counted by
-Fibonacci numbers (N(0) = 1, N(1) = 2, and the recursion N(m) = N(m−1) + N(m−2)).
+**Remark (k = 2 and k = 1; out of scope).** For k = 2, (2.34) holds for every n. It follows from Yao's Lemma 1(ii)
+(uniform patterns 2t+1 ≻u 2t−1 and 2t ≻u 2t−1, which give i ≻u 2t+1 for all i > 2t+1 in the first half). A direct proof:
+N_2(m) = F_{m+2}, and F_{c+r}F_{c+s} − F_cF_{c+r+s} = (−1)^c F_rF_s gives
+P_n(i) − P_n(2t+1) = F_{i−2t−1}F_{n−i−2t} > 0. This holds under both readings; for n = 2i − 1, s = i − 1 − 2t ≥ 1.
+For k = 1 all components are equally important. Neither case is within the conjecture's scope, 2 < k < n/2.
 
-**Lemma 1 (Vajda-type identity).** For integers c ≥ 0 and r, s ≥ 0:
-F_{c+r} F_{c+s} − F_c F_{c+r+s} = (−1)^c F_r F_s  (with F_0 = 0).
+## 1. Roots of the k-bonacci polynomial (k ≥ 3)
 
-*Proof.* Binet: F_m = (α^m − β^m)/√5 with α + β = 1, αβ = −1. Expanding,
-5(F_{c+r}F_{c+s} − F_c F_{c+r+s}) = −α^{c+r}β^{c+s} − β^{c+r}α^{c+s} + α^c β^{c+r+s} + β^c α^{c+r+s}
-= (αβ)^c (α^r − β^r)(α^s − β^s) = (−1)^c · 5 F_r F_s. ∎
+ψ(y) = y^k − y^{k−1} − ⋯ − y − 1 and Φ(y) = (y − 1)ψ(y) = y^{k+1} − 2y^k + 1.
 
-**Proposition 1.** For k = 2, (2.34) holds for every n: if t ≥ 2, 2t+1 < i and n ≥ 2i, then I_n(i) > I_n(2t+1) at p = 1/2.
+**Lemma 2.** Let k ≥ 2.
+* (a) ψ has exactly one root φ with |φ| ≥ 1. It is real, lies in (1, 2), and all other roots satisfy |y| < 1.
+* (b) All roots of ψ are simple.
+* (c) Every root satisfies y^k(2 − y) = 1, hence |y|^k |2 − y| = 1.
+* (d) Two roots of equal modulus are equal or complex conjugates.
+* (e) The real roots are φ, and for even k exactly one negative root −r. Every non-real root has modulus > r.
+* (f) For k ≥ 3, the roots other than φ of maximal modulus form a single non-real conjugate pair {y*, ȳ*}, and
+  |y*| > |y| for every other root y ∉ {φ, y*, ȳ*}.
 
-*Proof.* P_n(i) = F_{i+1} F_{n−i+2} and P_n(2t+1) = F_{2t+2} F_{n−2t+1}. Apply Lemma 1 with c = 2t+2,
-r = i − 2t − 1 ≥ 1, s = n − i − 2t (so c + r = i + 1, c + s = n − i + 2, c + r + s = n − 2t + 1). Since n ≥ 2i,
-s ≥ i − 2t ≥ 2. Hence P_n(i) − P_n(2t+1) = (−1)^{2t+2} F_r F_s = F_{i−2t−1} F_{n−i−2t} > 0. ∎
+*Proof.*
+* **(c)** Φ(y) = y^k(y − 2) + 1.
+* **(a)**
+  * Descartes' rule applied to Φ (signs +, −, +) allows at most two positive roots. These are y = 1 and φ ∈ (1, 2),
+    since ψ(1) = 1 − k < 0 < 1 = ψ(2). And ψ(1) ≠ 0.
+  * On |y| = 1 + ε we have |y^{k+1} + 1| ≤ (1+ε)^{k+1} + 1 < 2(1+ε)^k = |2y^k|. This holds because
+    (1+ε)^k(1−ε) > 1 for small ε > 0, since its derivative at 0 is k − 1 > 0.
+  * By Rouché, Φ has exactly k roots (with multiplicity) in |y| < 1 + ε, and exactly one, φ, outside, counted with
+    multiplicity. So φ is a simple root.
+  * On |y| = 1, (c) forces |2 − y| = 1, and the circles |y| = 1 and |y − 2| = 1 meet only at y = 1, which is not a
+    root of ψ.
+* **(b)** φ is simple by (a). A multiple root y of ψ is a multiple root of Φ, so it satisfies
+  Φ'(y) = y^{k−1}((k+1)y − 2k) = 0. Then y = 0, which is not a root, or y = 2k/(k+1). In the second case (c) gives
+  y^k = 1/(2 − y) = (k+1)/2. But (2k/(k+1))^k ≥ (4/3)^k > (k+1)/2 for k ≥ 2 (true at k = 2, and the left side grows by a
+  factor ≥ 4/3 > (k+2)/(k+1) per step). So there is no multiple root.
+* **(d)** If |y| = |y'| = s, then (c) gives |2 − y| = |2 − y'| = s^{−k}. So y and y' lie on the circles |z| = s and
+  |z − 2| = s^{−k}, which meet in at most a conjugate pair.
+* **(e)**
+  * Φ(−x) has signs (+, +, +) for odd k, so there is no negative root. For even k the signs are (−, −, +), so there is
+    exactly one negative root −r, with r < 1 by (a).
+  * If a root y has |y| = s ≤ r, then |2 − y| = s^{−k} ≥ r^{−k} = 2 + r ≥ 2 + s ≥ |2 − y|. Equality forces s = r and
+    y = −r.
+* **(f)** For k ≥ 3 there are k − 1 ≥ 2 roots other than φ, at most one of them real. So non-real roots exist. They all
+  exceed the negative root in modulus by (e), and the maximal modulus is attained by a single conjugate pair by (d). ∎
 
-(The proof never uses t ≥ 2; it shows i ≻c j for every odd j = 2t+1 ≥ 1 and every i > j in the first half.)
+## 2. Binet coefficients and the relative error
 
-## 2. The case k ≥ 3: (2.34) is false
+By (b), N(m) = Σ_{j=1}^{k} C_j y_j^m with y_1 = φ.
 
-### 2.1 Roots of the k-bonacci polynomial
+**Lemma 3.** C_j = y_j^k / ψ'(y_j). In particular C_j ≠ 0, C_1 > 0, and C_{ȳ} = conj(C_y).
+*Proof.*
+* The generating function is Σ_m N(m)x^m = B(x)/(1 − x − ⋯ − x^k), with B(x) = 1 + x + ⋯ + x^{k−1}. The coefficients
+  follow from N(d) = 2^d for d < k.
+* Also 1 − x − ⋯ − x^k = Π_j (1 − y_j x). Partial fractions give C_j = y_j^{k−1}B(1/y_j)/ψ'(y_j), and
+  y^{k−1}B(1/y) = y^{k−1} + ⋯ + 1 = y^k at every root of ψ.
+* y_j ≠ 0 because ψ(0) = −1, and ψ'(y_j) ≠ 0 because the root is simple. ψ'(φ) > 0 because φ is the only positive root
+  and ψ(1) < 0 < ψ(2).
+* The coefficients of ψ are real, which gives the conjugate symmetry. ∎
 
-Let ψ(y) = y^k − y^{k−1} − … − y − 1 (the characteristic polynomial of N) and Φ(y) = (y − 1)ψ(y) = y^{k+1} − 2y^k + 1.
+Define e(m) := N(m)/(C_1 φ^m) − 1 = Σ_{j≥2} d_j (y_j/φ)^m, with d_j = C_j/C_1. It is real, and
+|e(m)| ≤ D r^m, where D = Σ_{j≥2} |d_j| and r = max_{j≥2} |y_j|/φ < 1/φ.
 
-**Lemma 2.** For k ≥ 2:
-(a) ψ has exactly one root φ = φ_k > 1 (real, 1 < φ < 2), and all other roots satisfy |y| < 1;
-(b) ψ is irreducible over ℚ and its roots are distinct;
-(c) every root y of ψ satisfies y^k (2 − y) = 1; hence |y|^k |2 − y| = 1;
-(d) two roots of ψ with the same modulus are equal or complex conjugates;
-(e) if k is odd, φ is the only real root; if k is even, there is exactly one further real root −r (0 < r < 1), and every
-    non-real root has modulus > r;
-(f) for k ≥ 3, among the roots other than φ, those of maximal modulus form a single pair {y*, ȳ*} of non-real complex
-    conjugates, and |y*| > |y| for every other root y ∉ {φ, y*, ȳ*}.
-
-*Proof.* (c) Φ(y) = y^k(y − 2) + 1 vanishes at every root of ψ.
-
-(a) Positive roots: Φ has coefficient signs (+, −, +), so by Descartes' rule at most two positive roots; y = 1 and
-the root φ ∈ (1, 2) of ψ (ψ(1) = 1 − k < 0, ψ(2) = 1 > 0) are two of them, and ψ(1) ≠ 0, so φ is the only positive root
-of ψ. Rouché on |y| = 1 + ε: |y^{k+1} + 1| ≤ (1+ε)^{k+1} + 1 < 2(1+ε)^k = |−2y^k| holds for small ε > 0, because
-(1+ε)^k(1−ε) > 1 for small ε > 0 when k ≥ 2 (its derivative in ε at 0 is k − 1 > 0). So Φ has exactly k roots in
-|y| < 1 + ε; letting ε ↓ 0, Φ has k roots in |y| ≤ 1 and one root (φ) outside. On |y| = 1, (c) forces |2 − y| = 1, and
-the circles |y| = 1 and |y − 2| = 1 meet only at y = 1, which is not a root of ψ. Hence the k − 1 roots of ψ other than
-φ lie in |y| < 1.
-
-(b) If ψ = gh with g, h ∈ ℤ[y] monic of positive degree, the factor not vanishing at φ has all its roots in |y| < 1 by
-(a), so its constant term is an integer of absolute value < 1; but the constant terms of g and h multiply to
-ψ(0) = −1, a contradiction. (Gauss's lemma reduces factorisation over ℚ to ℤ.) An irreducible polynomial over ℚ is
-separable, so the roots are distinct.
-
-(d) If |y| = |y'| = s, then by (c) |2 − y| = |2 − y'| = s^{−k}. So y and y' both lie on the circle |z| = s and on the
-circle |z − 2| = s^{−k}. Two circles with distinct centres meet in at most two points, which are symmetric about the
-real axis. So y' ∈ {y, ȳ}.
-
-(e) Negative roots of Φ: Φ(−x) = (−1)^{k+1} x^{k+1} − 2(−1)^k x^k + 1. For k odd the signs are (+, +, +): no negative
-root. For k even they are (−, −, +): exactly one negative root −r, and r < 1 by (a). If y = s e^{iθ} is a root with
-s ≤ r, then by (c) |2 − y| = s^{−k} ≥ r^{−k} = 2 + r ≥ 2 + s ≥ |2 − y|, so equality holds throughout, which forces s = r
-and y = −s = −r. Hence every non-real root has modulus > r.
-
-(f) For k ≥ 3, ψ has k − 1 ≥ 2 roots other than φ, of which at most one is real (by (e)). So non-real roots exist and,
-by (e), each has modulus larger than the negative real root (if any). By (d) the maximal modulus among the non-φ roots is
-attained exactly by one conjugate pair. ∎
-
-### 2.2 Binet form and the relative error at multiples of k
-
-By (b) the roots y_1 = φ, y_2, …, y_k are distinct, so N(m) = Σ_{j=1}^{k} C_j y_j^m for constants C_j ∈ ℂ.
-
-**Lemma 3.** C_1 > 0 and C_j ≠ 0 for every j.
-
-*Proof.* The generating function is Σ_{m≥0} N(m) x^m = B(x)/(1 − x − … − x^k) with B ∈ ℤ[x] of degree < k, and
-1 − x − … − x^k = Π_j (1 − y_j x). Partial fractions give C_j = G(y_j) with the fixed rational function
-G(y) = y^{k−1} B(1/y)/ψ'(y) ∈ ℚ(y). Since ψ is irreducible (Lemma 2(b)), the Galois group of its splitting field acts
-transitively on the roots, and an automorphism σ with σ(y_1) = y_j maps C_1 = G(y_1) to C_j. So C_j = 0 for one j
-implies C_1 = 0; then N(m) = O(max_{j≥2} |y_j|^m) = o(1) by Lemma 2(a), contradicting N(m) ≥ 1. Finally
-C_1 = lim N(m)/φ^m ≥ 0 (the other terms decay relative to φ^m), and C_1 ≠ 0, so C_1 > 0. ∎
-
-Define the relative error e(m) := N(m)/(C_1 φ^m) − 1 = Σ_{j≥2} d_j (y_j/φ)^m with d_j = C_j/C_1. Then e(m) is real,
-and e(m) → 0 geometrically as m → ∞, because |y_j| < 1 < φ.
-
-**Lemma 4 (multiples of k).** e(tk) = Σ_{j≥2} d_j w_j^t for t ≥ 0, where w_j = (2 − φ)/(2 − y_j), and
+**Lemma 4.** e(tk + s) = Σ_{j≥2} d_j (y_j/φ)^s w_j^t for t, s ≥ 0, where w_j = (2 − φ)/(2 − y_j) and
 |w_j| = (2 − φ)|y_j|^k.
+*Proof.* By Lemma 2(c), y_j^k = 1/(2 − y_j) and φ^k = 1/(2 − φ). ∎
 
-*Proof.* By Lemma 2(c), y_j^k = 1/(2 − y_j) and φ^k = 1/(2 − φ), so (y_j/φ)^{tk} = ((2 − φ)/(2 − y_j))^t. The modulus
-formula follows from |2 − y_j| = |y_j|^{−k}. ∎
+By Lemma 2(f) the dominant term comes from w* = w(y*) and its conjugate. Write d* = |d*| e^{iϑ₀}, θ = arg w* = −arg(2 − y*)
+and z = y*/φ. Then 0 < |θ| < π/2 (because Re(2 − y*) > 1 and y* ∉ ℝ), and |z| < 1/φ < 0.55. With ψ_t := tθ + ϑ₀,
 
-**Lemma 5.** For k ≥ 3, e(tk) > 0 for infinitely many t.
+  e(tk + s) = 2|d*| |w*|^t Re(e^{iψ_t} z^s) + O(ρ^t),  ρ < |w*|.  (2.1)
 
-*Proof.* By Lemma 4 and Lemma 2(f), the largest |w_j| (j ≥ 2) is attained exactly by the conjugate pair w* = w(y*),
-w̄*, and every other w_j has strictly smaller modulus. So
-e(tk) = 2 Re(d* w*^t) + O(ρ^t) = 2|d*| |w*|^t cos(tθ + α) + O(ρ^t), with ρ < |w*|, d* = |d*|e^{iα} ≠ 0 (Lemma 3), and
-θ = arg w* = −arg(2 − y*). Since |y*| < 1, Re(2 − y*) > 0, so |θ| < π/2; since y* is not real, θ ≠ 0. The points
-tθ + α (mod 2π), t = 0, 1, 2, …, advance by steps of size |θ| < 2π/3, so they cannot jump over the arc
-(−π/3, π/3) (mod 2π) of length 2π/3 and therefore land in it for infinitely many t. For those t, cos(tθ + α) > 1/2,
-so e(tk) ≥ |d*||w*|^t − O(ρ^t) > 0 once t is large. ∎
+**Arc lemma.** Let I ⊂ ℝ/2πℤ be an open arc of length > |θ|. Then ψ_t ∈ I for infinitely many t. (An arithmetic
+progression with step |θ| cannot jump over an arc longer than the step.)
 
-### 2.3 From the Binet error to a failure of (2.34)
+**Lemma 5.** For k ≥ 3:
+* (i) e(tk) > 0 for infinitely many t;
+* (ii) e(tk + 1) < e(tk) for infinitely many t.
 
-**Lemma 6.** Fix j ≥ 1. For i = i(n) with i → ∞ and n − i → ∞,
-(P_n(i) − P_n(j)) / (C_1² φ^{n−1}) → −e(j − 1).
+*Proof.*
+* (i) Apply the arc lemma to cos ψ > 1/2, an arc of length 2π/3 > π/2 > |θ|.
+* (ii) By (2.1), e(tk) − e(tk+1) = 2|d*||w*|^t |1 − z| cos(ψ_t + β) + O(ρ^t), with β = arg(1 − z).
+  cos(ψ + β) > 1/2 is an arc of length 2π/3 > |θ|.
+* In both cases the leading term dominates the O(ρ^t) remainder for large t. ∎
 
-*Proof.* N(m) = C_1 φ^m (1 + e(m)), so P_n(i)/(C_1² φ^{n−1}) = (1 + e(i−1))(1 + e(n−i)) → 1, and
-P_n(j)/(C_1² φ^{n−1}) = (1 + e(j−1))(1 + e(n−j)) → 1 + e(j−1). ∎
+## 3. From the relative error to BI comparisons
 
-**Theorem 1.** Let k ≥ 3. There are infinitely many t ≥ 2 with e(tk) > 0. For each such t there is n_0 = n_0(k, t)
-such that for all n ≥ n_0, with i = ⌊n/2⌋ (so tk + 1 < i and n ≥ 2i), I_n(i) < I_n(tk + 1) at p = 1/2. In particular
-conjecture (2.34) is false for every k ≥ 3, and for each k ≥ 3 its counterexamples include all sufficiently large n.
+**Lemma 6.** Let j be fixed.
+* (i) If i = i(n) with i, n − i → ∞, then (P_n(i) − P_n(j)) / (C_1² φ^{n−1}) → −e(j − 1).
+* (ii) If i is also fixed, the limit is e(i − 1) − e(j − 1).
 
-*Proof.* Lemma 5 gives infinitely many t (hence infinitely many t ≥ 2) with e(tk) > 0. For such t, Lemma 6 with
-j = tk + 1 gives P_n(⌊n/2⌋) − P_n(tk+1) ~ −C_1² φ^{n−1} e(tk) < 0 for large n, and (0.1) converts this to I_n. ∎
+*Proof.* N(m) = C_1 φ^m (1 + e(m)), so P_n(x)/(C_1²φ^{n−1}) = (1 + e(x−1))(1 + e(n−x)), and e(m) → 0. ∎
 
-**Corollary (resolution of (2.34)).** Conjecture (2.34) holds for k = 2 and fails for every k ≥ 3. (For k = 1 every
-component has the same importance, so the strict relation fails trivially.)
+**Theorem 1 (broad reading).** Let k ≥ 3. For every t ≥ 2 with e(tk) > 0 (infinitely many, by Lemma 5(i)) there is
+n_0 such that I_n(⌊n/2⌋) < I_n(tk + 1) at p = 1/2 for all n ≥ n_0. The index i = ⌊n/2⌋ is admissible under both (F) and
+(C). Hence (2.34) is false for every k ≥ 3.
+*Proof.* Lemma 6(i) with j = tk + 1, together with (0.1). ∎
 
-## 3. Quantitative remarks (computational, see `verify/`)
+**Theorem 1′ (narrow reading: i restricted to the next block).** Let k ≥ 3. For every t ≥ 2 with e(tk+1) < e(tk)
+(infinitely many, by Lemma 5(ii)) there is n_0 such that I_n(tk + 2) < I_n(tk + 1) for all n ≥ n_0. So (2.34) fails even
+if i is restricted to tk + 1 < i ≤ (t+1)k, and even for adjacent components.
+*Proof.* Lemma 6(ii) with i = tk + 2 and j = tk + 1. Note that tk + 2 ≤ (t+1)k for k ≥ 2. ∎
 
-* The first t with e(tk) > 0 is 11, 9, 9, 9, 9, 10, 10, 11, 12, 12 for k = 3..12. For every k except 11, this is the t of
-  the smallest-n exact counterexample found by exhaustive search. For k = 11 the smallest-n counterexample has t = 11,
-  where e(121) < 0 is close to a sign change, and finite-n corrections decide.
-* For k = 3, θ = arg w* ≈ 0.245 rad. The sign of e(3t) therefore changes about every π/θ ≈ 12.8 steps: t = 11..23
-  positive, 24..36 negative, 37/38..48 positive, and so on. Exact integer computation (n ≤ 600) shows that for every
-  t in these positive runs, the failure I_n(⌊n/2⌋) < I_n(3t+1) holds for every n from its onset up to 600.
-* The relative size of a violation is about |e(tk)|, which is below 10^{−14} for k = 3 and decreases rapidly with k
-  (about 10^{−44} for k = 12). This is why floating-point grid studies did not detect the failures.
+(The certified sign pattern of e(tk+1) − e(tk) begins at t = 12, 10, 10, 11, 13 and 20 for k = 3, 4, 5, 8, 12 and 20.)
 
-## 4. What must be checked by a human expert
+## 4. Sharp thresholds for 3 ≤ k ≤ 40 (computer-assisted)
 
-1. The reading of (2.34): ≻c means strict inequality of BI at p = 1/2, "first half" means n ≥ 2i, and t ≥ 2 with no
-   upper bound on t.
-2. The standard facts used: Descartes' rule, Rouché's theorem, Gauss's lemma, the Galois-conjugation argument for
-   Binet coefficients. All are proved or cited in-line above; a number theorist should confirm the Galois step
-   (Lemma 3) as written.
-3. That no earlier source already proves or disproves (2.34) (novelty audit in `NOVELTY_AUDIT.md`).
+**Theorem 2.** For 3 ≤ k ≤ 40, the set of n at which (2.34) fails is:
+
+| reading | failing set |
+|---|---|
+| (F) n ≥ 2i | {n ≥ N_k} for every k ≠ 11; for k = 11: {256} ∪ {n ≥ 270} |
+| (C) i ≤ ⌈n/2⌉ | {n ≥ N_k^C} for every k ∉ {3, 11}; for k = 3: {65} ∪ {n ≥ 71}; for k = 11: {255, 256, 257} ∪ {n ≥ 270} |
+
+N_k and N_k^C are listed in `certificates/exact_threshold_k3-12.json`, `…k13-40.json` and `…k3-40_ceil.json`.
+* Reading (F): N_3 … N_12 = 72, 78, 96, 114, 134, 166, 188, 227, 256, 298, and N_40 = 3127.
+* Reading (C): the values differ for exactly 14 values of k, namely 3, 4, 5, 7, 11, 12, 14, 16, 20 and 28–32.
+
+*Proof (computer-assisted; `verify/exact_threshold.py`, re-verified independently by `verify/exact_threshold.gp`).*
+1. *Exact scan.* For all n below N' we use exact integers and suffix minima of P_n over i, covering every t ≥ 2 and
+   every admissible i. This gives the failing set up to N'.
+2. *Tail.*
+   * For j = t*k + 1 with e(t*k) > 0 and i = ⌊n/2⌋,
+     (P_n(i) − P_n(j))/(C_1²φ^{n−1}) ≤ −e(j−1) + B(n), where
+     B(n) = D r^{i−1} + D r^{n−i} + D² r^{n−1} + D r^{n−j}(1 + D r^{j−1}).
+   * B is non-increasing in n.
+   * Arb ball arithmetic certifies upper bounds on D, r and B(N') and a lower bound on e(t*k) with B(N') < e(t*k). So
+     (2.34) fails for every n ≥ N'.
+   * The program asserts that exactly k − 1 roots lie strictly inside the unit circle.
+3. The GP re-verification uses independent code (polroots at 200 + 20k digits and its own exact scan). It confirms
+   N_k, the gap counts and B(N') < e(t*k) for all 76 (k, reading) rows.
+   * Its first version passed vacuously: a GP function definition swallowed the loop body. Its second version lacked
+     precision for k ≥ 37. Both bugs were caught and fixed; the program now counts the rows it processes. ∎
+
+## 5. Remarks (computational; not needed for the theorems)
+
+* **Magnitudes.** At the smallest counterexample the relative BI gap (I_n(j) − I_n(i))/I_n(j) is 10^{−13.71} for
+  k = 3 and 10^{−463.53} for k = 40 (reading F). The relative gap in P is smaller: 10^{−14.4} at k = 3. The value
+  e(t*k) is smaller again: about 1.3 × 10^{−15} at k = 3.
+* **First failing t.** The first t ≥ 2 with e(tk) > 0 is 11, 9, 9, 9, 9, 10, 10, 11, 12, 12, 13, 14, 15 for
+  k = 3..15. It equals k − 1 for 16 ≤ k ≤ 41 (certified signs for t ≤ 40). This is the t of the smallest counterexample
+  under reading (F) except for k = 11; under reading (C) the exceptions are k = 3 (t = 10 at n = 65) and k = 11.
+* **Persistence (k = 3, reading F, n ≤ 600).**
+  * For t in the positive runs of e(3t), the failure I_n(⌊n/2⌋) < I_n(3t+1) holds for every n from its onset up to
+    600, with exceptions just after onset for t = 37 (n = 227), 49 (n = 300, 301), 62 (n = 380), 63 (n = 383) and
+    88 (n = 533) (red-team `rt_interpretation_checks.log`).
+  * The positive runs are t = 11–23, 37–49, 62–74, 88–100.
+* **History.** Yao reports that Chang et al. computed k = 3..8 at n = 60, 70, …, 200.
+  * That grid contains violating pairs, and for k = 3 and 4 a plain double-precision computation detects them
+    (red-team finding 2).
+  * So the relative smallness of the gaps does **not** explain why they were missed for k = 3 and 4. For k ≥ 5 the
+    gaps are below double precision.
+  * The actual reason needs the 2002 paper.
+
+## 6. What a human expert must check
+
+1. The exact wording of (2.34) in Chang, Chen & Hwang (2002): quantifiers, n- and t-ranges, the first-half convention,
+   strictness, and how they computed.
+2. Lemma 2(b) and the arc lemma; the whole proof is elementary.
+3. The computer-assisted Theorem 2: code review of `verify/exact_threshold.py` and `.gp`.
