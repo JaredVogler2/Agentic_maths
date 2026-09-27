@@ -7,7 +7,7 @@ IRDCS of length n can be, i.e. the least length L(M) of an IRDCS with minimum mo
 | # | result | label |
 |---|---|---|
 | A | **Theorem LB.** Every IRDCS of [1, n] has minimum modulus M ≤ λ(n + 1) + 2.16, where λ = (2√10 − 4)/9 ≈ 0.25828. Equivalently, L(M) ≥ ((6 + 3√10)/4)(M − 2.16) − 1 > 3.8717·M − 9.37. | `PROOF_DRAFT`. The proof is analytic for n ≥ 376. For n ≤ 375 it uses exact rational certificates, all 375 checked. |
-| B | **Exact least lengths L(M) for 10 ≤ M ≤ 25** (table below). L(M) = 4M − 3 for 10 ≤ M ≤ 17, L(M) = 4M − 4 for 18 ≤ M ≤ 23, and L(M) = 4M − 5 for M = 24, 25. | `VERIFIED_FINITE_RESULT`, with caveats. Upper bounds are covers accepted by the independent Python and C verifiers. Lower bounds are exact LP dual certificates. The one exception, M = 17, n = 64, is CP-SAT INFEASIBLE, and its DRAT check is pending. |
+| B | **Exact least lengths L(M) for 10 ≤ M ≤ 25** (table below). L(M) = 4M − 3 for 10 ≤ M ≤ 17, L(M) = 4M − 4 for 18 ≤ M ≤ 23, and L(M) = 4M − 5 for M = 24, 25. | `VERIFIED_FINITE_RESULT`. Upper bounds are covers accepted by the independent Python and C verifiers. Lower bounds are exact rational LP-dual certificates. The one case where the LP is feasible, M = 17 and n = 64, is closed by an exact branch-and-bound tree with LP-dual leaves (`bb_N064_M017.json.gz`, re-checked). |
 | C | **Conjecture 5.1 of Emanuel's thesis holds for 10 ≤ M ≤ 44.** An IRDCS of length exactly 4M − 3 with minimum modulus exactly M exists at every such M. The thesis did this for M < 20 and found no example at M = 20. | `VERIFIED_FINITE_RESULT` (certificates in `certs51/`; the run continues beyond 44). |
 | D | **New conjecture.** L(M) = ((6 + 3√10)/4)·M + O(1) ≈ 3.8717·M. So the "4M − 3" pattern of Emanuel's table is not the asymptotic least length. | `CONJECTURE`, supported by B and by the LP thresholds below. |
 
@@ -115,9 +115,12 @@ certificate search finds no positive certificate for any of them, as it must not
 * M ≤ 15 agrees with Emanuel's table.
 * For every M in the table except M = 17, the LP relaxation is infeasible at every n < L(M). So L(M) equals the least
   n at which the LP relaxation is feasible: the integrality gap is zero.
-* For M = 17, the LP is already feasible at n = 64, and n = 64 was excluded by CP-SAT (INFEASIBLE, a single-solver
-  result). A DRAT check with CaDiCaL and drat-trim, `drat_minmod.py`, is running; its result will be recorded in
-  `drat.jsonl`.
+* For M = 17, the LP is already feasible at n = 64. CP-SAT reports n = 64 INFEASIBLE in about 4 s. CaDiCaL on the
+  plain CNF (`drat_minmod.py`) did not finish in 33 minutes, so the run was stopped. The case is instead proved by
+  `bb_exact.py 64 17`. This is a branch-and-bound on the uncovered point with the fewest usable classes, and it is
+  exhaustive. It has 22,778 nodes. Each of the 18,850 LP leaves carries an exact rational dual certificate, and the
+  4 other leaves have an uncovered point with no usable class. The stored tree `bb_N064_M017.json.gz` is re-checked
+  in exact arithmetic by `bb_exact.py --check`, which trusts neither the LP solver nor CP-SAT.
 * Emanuel reported lengths 69 for M = 18 and 73 for M = 19, "not confirmed shortest". Both are one more than the true
   least length. For M = 20 he found 78, did not find 77, and did not find the true value 76.
 
@@ -174,7 +177,8 @@ length the thesis left open. The run continues for larger M and appends to the s
 * `least_length.py`, `least_length.jsonl` and `certs/`: the least-length table.
 * `lp_threshold.py`, `lp_threshold.log`: LP thresholds.
 * `conj51.py`, `conj51.jsonl` and `certs51/`: Conjecture 5.1 instances.
-* `drat_minmod.py` and `drat.jsonl`: DRAT checks of the CP-SAT-infeasible steps.
+* `bb_exact.py` and `bb_N064_M017.json.gz`: the exact branch-and-bound proof for M = 17, n = 64.
+* `drat_minmod.py`: the DRAT route. It is kept for future use; the M = 17, n = 64 run was stopped unfinished.
 
 ## Prior-art status
 The sources checked were Emanuel's thesis Chapter 5 (primary, read 2026-09-27), MPS 2007/2009 (via the earlier

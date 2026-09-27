@@ -89,8 +89,8 @@ All other lanes are paused unless a new externally verified lead changes this tr
     thesis left open.
   * New conjecture: L(M) ~ ((6 + 3√10)/4)·M.
   * Decision: **YES, expert-review candidate** (a short note, or a section of the P05 paper). Remaining gates: human
-    review of the proof, the DRAT check of the single CP-SAT-only step (M = 17, n = 64), and a specialist prior-art
-    check.
+    review of the proof, and a specialist prior-art check. The single step where the LP is feasible
+    (M = 17, n = 64) now has an exact branch-and-bound proof.
   * Details: `research/P05_MINMOD_LOWER_BOUND_2026-09-27.md`.
 * Agentic_solvers was reviewed. Its packages are unchanged and are being extended by other sessions (tree labelling:
   C1 ≤ 23, C2 ≤ 24, T ≤ 18).
