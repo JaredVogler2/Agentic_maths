@@ -2,7 +2,7 @@
 
 Scheduled run, 2026-10-02 (session `session_01QqUN5gzN9GHQqX4A4FHaJ3`). P05 side result; the frozen P05 package is
 unchanged. Status: **`PROOF_DRAFT` + `VERIFIED_FINITE_RESULT`**. The proof below is complete and elementary, but it has
-had no human review. An adversarial agent audit is pending; see "Verification" below. Artifacts:
+had no human review. An adversarial agent audit (fresh context, own implementation) found no mathematical error; see "Verification". Artifacts:
 `results/P05/mps1_construction/` (generator `explicit_k45.py`, plan check `coarse_check_k45.py`, certificates
 `certs_explicit/`, search code that found the plan).
 
@@ -26,7 +26,8 @@ answer. A full novelty audit is still to be done; see "Open items".
 
 ## Notation
 
-K = 45, n = Kt, N = n + 1. Block b (0 ≤ b < K) is {P(b, o) : 0 ≤ o < t}, where P(b, o) = bt + 1 + o. For an integer
+K = 45, n = Kt, N = n + 1. P(b, o) = bt + 1 + o for all integers b, o (offsets outside [0, t) are used for the
+smeared thirds). Block b (0 ≤ b < K) is {P(b, o) : 0 ≤ o < t}. For an integer
 c, I(c) = [ct − h, ct + h]; these intervals are pairwise disjoint for distinct c.
 
 **Fact 0.** A progression a, a + d, …, a + (m − 1)d in [1, n] (m ≥ 2) is the full residue class a (mod d) of [1, n]
@@ -62,7 +63,7 @@ hi = {o_j − t : o_j ≥ t}; they partition [0, t). Directly from the formula:
 * t = 6k + 1 (h = 3k): lo = {h + 1 + 3i : 0 ≤ i < k}, hi = {1 + 3i : 0 ≤ i < k};
 * t = 6k + 5 (h = 3k + 2): lo = {h + 1 + 3i : 0 ≤ i ≤ k}, hi = {3i : 0 ≤ i ≤ k}.
 
-(`explicit_k45.py` asserts these closed forms against the definition for every admissible t < 400.)
+(`explicit_k45.py` asserts these closed forms against the definition of o_j for every t it builds; it was run for every admissible t ≤ 999.)
 
 **Lemma 4 (runs).** Suppose triple blocks as in Lemma 3 have thirds windows S + D equal to s, s + 1, …, e (each once,
 e ≥ s + 1). Then the thirds occupy exactly: lo in block s − 1; mid ∪ lo in block s; all of blocks s + 1, …, e − 1;
@@ -112,6 +113,10 @@ distinct integers 12, …, 31, so the moduli are pairwise distinct and form [12t
   certificates for every admissible t ≤ 199 and t = 1001 (67 files, generated during the run), with `--min-modulus`
   set to the claimed value. The committed sample `certs_explicit/` (t = 5, 7, 11, 13, 17, 19, 25, 49, 97) was
   re-checked, see `certs_explicit/VERIFY.log`.
+* Agent red-team (`research/P05_MPS1_REDTEAM_2026-10-02.md`): every lemma and plan inequality re-derived by hand;
+  an implementation written only from this document (`results/P05/mps1_construction/redteam/indep_check.py`) checks the
+  definition for all 166 admissible t ≤ 500 and agrees class-by-class with `explicit_k45.py` for t ≤ 301; negative
+  controls fail as expected. Two cosmetic issues were fixed.
 * Same-LLM caveat: the construction, the proof and all checkers were written by instances of the same model.
 
 ## How it was found (for the reviewer)
@@ -126,7 +131,7 @@ form was found by maximizing regularity with CP-SAT and then proved). The plan i
 
 ## Open items
 
-1. Independent proof audit (agent red-team pending; human expert review needed).
+1. Human expert review (an agent red-team found no error: `research/P05_MPS1_REDTEAM_2026-10-02.md`).
 2. Novelty: full literature audit for MPS (1) (MPS 2007/2009, Emanuel 2011/2012, later citing papers, MathOverflow
    462981).
 3. Lean formalisation (the statement is parametric in t; the gadget lemmas are linear arithmetic over ℤ).

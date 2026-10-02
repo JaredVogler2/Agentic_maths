@@ -61,6 +61,9 @@ def construct(t):
         k = (t - 5) // 6
         lo = {h + 1 + 3 * i for i in range(k + 1)}
         hi = {3 * i for i in range(k + 1)}
+    # the closed forms must agree with the definition via the thirds offsets o_j = (2j mod t) + j - h
+    o = [(2 * j) % t + j - h for j in range(t)]
+    assert lo == {x + t for x in o if x < 0} and hi == {x - t for x in o if x >= t}
     B = {y for y in range(t) if y not in lo} | {y + t for y in hi}
     for x in range(2 * t):
         y = sigma[x]
