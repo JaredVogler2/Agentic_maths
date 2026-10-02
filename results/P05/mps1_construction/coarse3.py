@@ -31,7 +31,7 @@ def qqok(S, D, K):
     return 2 * D >= S + 1 and S >= D and S + 2 * D <= K - 2 and S + 3 * D >= K + 2
 
 
-def solve(K, tl=120, workers=4, quads=True, splits=True, hint=None, log=False, acond=True, amod=True, trunc=True, rs=True, azas=True, rsmod=True, shapes=None, use_tr=True):
+def solve(K, tl=120, workers=4, quads=True, splits=True, hint=None, log=False, acond=True, amod=True, trunc=True, rs=True, azas=True, rsmod=True, shapes=None, use_tr=True, fixed=None, use_as=True):
     m = cp_model.CpModel()
     full = {b: [] for b in range(K)}
     allsys = list(SYS) + ['m' + x for x in SYS]
@@ -51,8 +51,13 @@ def solve(K, tl=120, workers=4, quads=True, splits=True, hint=None, log=False, a
                 fl, pc = fulls, pieces
             if any(not (0 <= b < K) for b in fl) or any(not (0 <= b < K) for b, _, _ in pc):
                 continue
+            gname = ('M' if mir else '') + name
+            if fixed is not None and name in ('TQ', 'TR', 'QQ') and (gname, tuple(args)) not in fixed:
+                continue
             v = m.NewBoolVar('')
-            gad.append((v, ('M' if mir else '') + name, args))
+            if fixed is not None and name in ('TQ', 'TR', 'QQ') and (gname, tuple(args)) in fixed:
+                m.Add(v == 1)
+            gad.append((v, gname, args))
             for b in fl:
                 full[b].append(v)
             for key in pc:
@@ -93,7 +98,7 @@ def solve(K, tl=120, workers=4, quads=True, splits=True, hint=None, log=False, a
                             asg = {single: Y1, rest[0]: Y2, rest[1]: Y2}
                             add('AZ' + sy, (X, asg), [X], [(asg[tau], sy, tau) for tau in TYPES], [],
                                 [(asg[tau] - X, 'T' + sy, tau) for tau in TYPES] if amod else [])
-            for Y in range(K):
+            for Y in (range(K) if use_as else []):
                 Xs = [X for X in range(K) if (zok(X, Y, K) if acond else X < Y)]
                 for single in TYPES:
                     rest = [x for x in TYPES if x != single]
