@@ -1,0 +1,37 @@
+{
+ "class": {
+  "N_max_jobs": 7,
+  "K_max_op": 2,
+  "ratio_cut": "5/2",
+  "definition": "multisets of 1..N nonzero jobs in {0..K}^3 with Lmax/omax >= cut, up to machine permutation (canonical form)"
+ },
+ "screen": {
+  "tries": 60,
+  "seed": 1,
+  "python_recheck_sample_every": 1,
+  "stderr": "N=7 K=2 ratio>=5/2 total=722627 screened_normal=722627 unresolved=0"
+ },
+ "counts": {
+  "total_canonical": 722627,
+  "lines_written": 722627,
+  "screen_certified_normal": 722627,
+  "unresolved_to_cpsat": 0,
+  "cpsat_normal": 0,
+  "cpsat_abnormal": 0,
+  "cpsat_timeout": 0
+ },
+ "max_abnormal_ratio": null,
+ "max_abnormal_ratio_exact": null,
+ "extremal_instances": [],
+ "abnormal_instances": [],
+ "runtime_sec": {
+  "enumerate_and_screen": 3.3,
+  "python_recheck": 20.4,
+  "cpsat": 0.0
+ },
+ "sha256": {
+  "C_N7_K2_r5-2.screen.txt.gz": "ee446331a6906754af121cde7478c177c68fc345eee4aa5c37a37045bf0efdf4",
+  "C_N7_K2_r5-2.exact.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "enum_screen.c": "2c46ceedb72803f91178b04388c691d63f786d82c7238ebf59093dab025b1a3e"
+ }
+}
