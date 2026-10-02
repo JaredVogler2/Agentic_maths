@@ -127,6 +127,13 @@ eight (n, M) for which covers are known: n = 4M − 3 with M = 10, 11, 12, 14, 1
 certificate search finds no positive certificate for any of them, as it must not.
 
 ## B. Least lengths L(M), 10 ≤ M ≤ 40
+
+**Update 2026-10-02 (parity cut; `research/P05_PARITY_CUT_2026-10-02.md`).** The table below is now exact for
+**every** 10 ≤ M ≤ 40: **L(32) = 123** and **L(40) = 154**. n = 122 (M = 32) and n = 153 (M = 40) are excluded by
+exact parity-strengthened LP certificates. The parity lemma: the number of classes with an odd number of points is
+≡ n (mod 2). The same cut replaces the M = 17, n = 64 branch-and-bound proof by a single certificate. The table is
+extended to M ≤ 64 in that file. Every integrality gap found so far ((17, 64), (32, 122), (40, 153), (64, 246)) is a
+parity gap. The entries below for M = 32 and M = 40 are kept as the record of the earlier runs.
 `least_length.py` scans n upward from Theorem LB's bound.
 1. If the LP relaxation is infeasible at n, there is no cover at n. `lp_exact.py` re-proves every such step with an
    exact rational dual certificate (Lemma 1), so these steps do not rely on the LP solver.
@@ -309,8 +316,9 @@ length the thesis left open. The run continues for larger M and appends to the s
 2. **L(M) = LP threshold?** Equality holds for 18 ≤ M ≤ 25 and 27 ≤ M ≤ 31, and M = 17 has a gap of 1. M = 26 is
    open with a gap of 0 or 1. `least_length_fast.py`
    extends this to M ≥ 26.
-3. **Lean.** Lemma 1 and Lemma 2 are elementary. A rational-parameter version of Theorem LB (for example
-   M ≤ (31/120)(n + 1) + C) would avoid √10 and suit the repository's Lean CI.
+3. **Lean.** Done 2026-10-02: the rational form "every IRDCS of [1, n] has a modulus m with
+   120m ≤ 31(n + 1) + 260" is kernel-checked (`lean/P05LB/`, `P05.LB.mainLB`, standard axioms only). It gives the
+   same least-length consequence, L(M) > 3.87·M − 9.4. See `research/P05_LB_LEAN_FORMALISATION_2026-10-02.md`.
 
 ## Prior-art status
 The sources checked were Emanuel's thesis Chapter 5 (primary, read 2026-09-27), MPS 2007/2009 (via the earlier
