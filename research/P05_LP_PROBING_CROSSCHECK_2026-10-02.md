@@ -42,7 +42,7 @@ whose final vector was replaced by zeros. As a soundness smoke test, probing doe
 | (17, 64) | 738 | 150 | 12 s | `probe_N064_M017.json.gz` |
 | (32, 122) | 2,406 | 819 | 205 s | `probe_N122_M032.json.gz` |
 | (40, 153) | 4,957 | 115 | 284 s | `probe_N153_M040.json.gz` |
-| (64, 246) | see `probe_crosscheck/logs/probe_246_64.log` | | | |
+| (64, 246) | **not closed**: 4,911 in round 0, then 1 in round 1 (near fixpoint; 8,201 classes left) | | ~95 min, stopped | `probe_crosscheck/logs/probe_246_64.log` |
 
 Each case closed after one round. For comparison:
 * (17, 64) previously needed a 22,778-node branch-and-bound tree;
@@ -56,7 +56,12 @@ checkable analogue.
 
 **Relation to the parity cut.** The parity cut closes each of these instances with a single {0, ½}-Chvátal–Gomory
 certificate, so it is shorter and more general. Probing is a different argument: it uses only LP duality and no parity.
-Both close exactly the same gap instances. So the four gaps are robust to the choice of exclusion method.
+Both methods close (17, 64), (32, 122) and (40, 153), so these three gaps are robust to the choice of exclusion
+method. **At the fourth gap, (64, 246), probing fails.** One round removes 4,911 classes, and the second round removes
+only 1. There, 245 of the GLOP solves returned `MPSOLVER_ABNORMAL`; these were treated as "no elimination", which is
+sound. The parity cut closes it with one certificate. So the parity cut is strictly stronger here, and (64, 246) rests
+on the parity certificate alone (`parity_N246_M064.json`, two checkers). An independent proof of it is still
+wanted: a probing run with an exact or more robust LP solver, or SCIP + VIPR (`vipr_minmod.py`).
 
 ## The sweep (M = 41..52)
 
