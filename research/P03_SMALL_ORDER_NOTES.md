@@ -146,7 +146,7 @@ of y); **(D)** EpsilonPhoenix's diamond lemma: no induced K4 − e has all four 
       J (exact attachment SAT, 0 solutions). The enumeration also re-derives the α(F+) = 2 sub-case. Label:
       `VERIFIED_FINITE_RESULT`, conditional on the reduction chain. The 500,000 12-vertex cores are reproduced
       exactly by geng and an independent C filter.
-  * **Leaf 16 is closed (conditional).** Leaf 11 is the only open leaf; its SMS attack (fixed base K6 ∨ C5) ran 5 h
+  * **Leaf 16 is closed, conditional on the n ≤ 18 claim, the t = 12/15 drafts and the Szeider α ≤ 2 input.** The apex step is argued in `research/P03_LEAF16_ALPHA3_2026-10-02.md` (M0). Leaf 11 is the only open leaf; its SMS attack (fixed base K6 ∨ C5) ran 5 h
     without an answer and was stopped.
 
 ## 4. Status log
