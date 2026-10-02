@@ -119,3 +119,54 @@ question (1) with the optimal linear rate up to the constant gap 1/4 vs 31/120.
 Labels: Lemma P `PROOF_DRAFT`; the table's "yes" entries `VERIFIED_FINITE_RESULT` (explicit covers, two verifiers
 plus the export check); its "no" entries `EXPERIMENTAL` (CP-SAT, plus an exhaustive C search for n ≤ 35);
 Conjecture C23 `CONJECTURE`.
+
+## 6. Addendum (scheduled run, 2026-10-02 late): a blow-up (block) construction, reduced to a finite coarse plan
+
+P05 side work; the frozen P05 package is unchanged. Artifacts: `results/P05/mps1_construction/`. Nothing here is
+a result about MPS (1) yet; the gadget lemmas are verified computationally for many (t, K) and have short proofs.
+
+**Idea.** Take a block size t (odd, gcd(t, 6) = 1), K blocks, N = Kt + 1; block b is [bt + 1, bt + t]. Replace each
+class of a *coarse* cover on the K blocks by t fine classes, so that a coarse class with modulus c becomes t fine
+classes whose moduli fill I(c) = [ct − h, ct + h], h = (t − 1)/2. Distinct coarse moduli give distinct fine moduli,
+and the minimum modulus grows like t. One coarse plan that works for one K would give IRDCS of length Kt with
+minimum modulus ≥ (c_min − 1/2)t for **every** admissible t, which answers MPS (1).
+
+**Gadgets (`gadgets.py`; checked by `test_gadgets.py` for t ≤ 49, K ≤ 33, every admissible placement).**
+* Pair block, Z-type: low block X, high block Y, pairs (Xt+1+j, Yt+1+((2j+1) mod t)); valid when Y ≥ 2X+1 and
+  2Y − X ≥ K+1. W-type (its mirror): 2Y − X ≥ K and Y ≥ 2X+2. Moduli exactly I(Y − X).
+* **Strict pair blocks** (Y ≥ 2X+2 and 2Y − X ≥ K+1): *every* pairing of the two blocks is a valid set of IRDCS
+  pairs. So any bijection with distinct differences (for example the reverse-sorted one) can be used there.
+* Queens triple block TQ(S, D): moduli I(D), middles = block S (via j ↦ 2j mod t), firsts = block S − D exactly;
+  valid when 2D ≥ S+1, S+2D ≥ K+1, S ≥ D (and S + D ≤ K − 2 unless truncated, below).
+  Reversed TR(S, D): thirds exact, firsts smeared. Queens quadruple block QQ(S, D) (moduli below K/4, which gives the
+  coarse problem slack).
+* **Truncation.** A gadget whose last points fall beyond Kt simply loses them: the shortened classes stay valid
+  (if c > N − 1 then (a, s) satisfies s + d ≥ N). Mirror images work at the bottom.
+
+**Obstruction found (`PROOF_DRAFT`, elementary).** No block of t triples can have firsts, middles and thirds all
+equal to whole blocks: with offsets α, σ, γ (permutations of [0, t)) and α + γ = 2σ, summing squares gives
+Σαγ = Σα², so α = γ by Cauchy–Schwarz and all moduli coincide. So every triple or quadruple block has one
+*smeared* point set: in TQ the thirds spread over blocks S+D−1, S+D, S+D+1 as three explicit pieces lo, mid, hi
+(arithmetic progressions of step 3; `chain_pieces`). The smears must be absorbed by pairs.
+
+**Coarse planning (`coarse*.py`, CP-SAT).**
+* Ignoring the smear (each triple/quad treated as exact blocks), the coarse problem is feasible for many K: with
+  pairs and triples only, K = 22, 30, 34, 37, 38, 42, 45, 46, 49, 50, 53, 54, 57, 58 (≤ 60); with quadruples
+  as well, every 24 ≤ K ≤ 40 except 23-type parity cases (`coarse_relax*.py`). With quadruples there is large
+  moduli slack (K = 40 uses only 15 of 31 available coarse differences; `slack.py`).
+* With the smear modelled exactly (piece systems for blocks and for moduli intervals; split absorbers that send a
+  full block onto pieces of two blocks; reverse-sorted absorbers on strict blocks; truncation), CP-SAT proves
+  infeasibility for every K ≤ 25 and for K ≤ 44 in the most restricted model, and returns UNKNOWN for larger K
+  within 40–600 s. No coarse plan has been found yet.
+* Diagnosis: block coverage is easy; the binding constraint is the moduli used by the absorbers. A balancing count
+  shows why truncation alone cannot remove absorbers: in the high region every TQ chain end leaves free pieces of
+  composition (lo, mid, hi) = (0, 1, 2) at its bottom and (2, 1, 0) at its top, and every absorber fills one of each.
+  TQ chains with middles right of the centre can run off the top of [1, Kt], so each such chain needs one absorber.
+
+**Next step.** Impose the chain structure by hand (one TQ/QQ chain right of the centre truncated at the top, its
+mirror on the left, all other coarse classes strict pair blocks) and solve only the remaining pair matching, at
+K ≈ 60–120 where the moduli slack exceeds the absorbers' waste. Combined with Conjecture C23 (§5), whose covers
+are exactly the smear-free coarse plans, this is the most concrete route to an all-M construction found so far.
+
+Labels: gadget lemmas `PROOF_DRAFT` (short algebraic proofs, plus exhaustive checks over the tested ranges);
+coarse feasibility/infeasibility `EXPERIMENTAL` (CP-SAT only).
