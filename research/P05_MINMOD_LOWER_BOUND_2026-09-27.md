@@ -163,6 +163,11 @@ certificate search finds no positive certificate for any of them, as it must not
     10 triples and 50 pairs. `bb_progress.py 138 36` reached one after 276 nodes (8 s): `certs/M036_n138.json`,
     moduli in [36, 102] with gaps, 12 triples and 51 pairs. Both are accepted by `verify_certs.sh` and by a third,
     independent definition check. So M = 32 is the only open case with M ≤ 39 (entry below).
+  * **M = 32: L(32) ∈ [122, 124] (scheduled run, 2026-10-02).** `template_defect.py 32 124 1800 1 1` found a
+    cover of length 124 in 1222 s: `certs/M032_n124_defect.json`, moduli exactly 32..88, 10 triples and 47 pairs.
+    It is accepted by `verify_certs.sh` (Python definition mode and C verifier; 88 certificates, 0 failures) and by
+    a third, independent definition check. This lowers the upper end from 125 to 124. At n = 122 the three-defect
+    template (D = 3, 2 workers, 7200 s) returned UNKNOWN.
   * **Previously open (before the night run):** M = 32, 34, 36. The LP thresholds are 122, 130 and 138. At the threshold the template, the one-defect
     template and CP-SAT all failed within 300 s. For M = 32 the one-defect template is proved infeasible. So
     L(32) ∈ [122, 125], L(34) ∈ [130, 133] and L(36) ∈ [138, 141]; the upper ends come from the Conjecture 5.1
