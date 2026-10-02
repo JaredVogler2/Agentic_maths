@@ -7,7 +7,7 @@ IRDCS of length n can be, i.e. the least length L(M) of an IRDCS with minimum mo
 | # | result | label |
 |---|---|---|
 | A | **Theorem LB.** Every IRDCS of [1, n] has minimum modulus M ≤ λ(n + 1) + 2.16, where λ = (2√10 − 4)/9 ≈ 0.25828. Equivalently, L(M) ≥ ((6 + 3√10)/4)(M − 2.16) − 1 > 3.8717·M − 9.37. | `PROOF_DRAFT`. Two independent agent audits found it sound: `research/P05_MINMOD_LB_AUDIT_2026-09-27.md` (PR #107) and the red-team section below. The proof is analytic for n ≥ 376. For 2 ≤ n ≤ 376 it uses exact rational certificates (375 of them, all checked after the M′ fix). |
-| B | **Exact least lengths L(M) for 10 ≤ M ≤ 31 and M = 33, 35, 37, 38, 39** (tables below). L(M) = 4M − 3 for 10 ≤ M ≤ 17, L(M) = 4M − 4 for 18 ≤ M ≤ 23, L(M) = 4M − 5 for 24 ≤ M ≤ 31, and L(M) = 4M − 6 for M = 33, 35, 37, 38, 39. | `VERIFIED_FINITE_RESULT`. Upper bounds are covers accepted by the independent Python and C verifiers. Lower bounds are exact rational LP-dual certificates. The one case where the LP is feasible, M = 17 and n = 64, is closed by an exact branch-and-bound tree with LP-dual leaves (`bb_N064_M017.json.gz`, re-checked). |
+| B | **Exact least lengths L(M) for 10 ≤ M ≤ 39 and M = 42, 44, 45, 47..51** (tables below; updated 2026-10-02). L(M) = 4M − 3 for 10 ≤ M ≤ 17, 4M − 4 for 18 ≤ M ≤ 23, 4M − 5 for 24 ≤ M ≤ 32, 4M − 6 for 33 ≤ M ≤ 39, 4M − 7 for M = 42, 44, 45, 47 and 4M − 8 for M = 48..51. L(40) ∈ {154, 155}. | `VERIFIED_FINITE_RESULT`. Upper bounds are covers accepted by the independent Python and C verifiers. Lower bounds are exact rational LP-dual certificates, re-checked by a second implementation from n = M + 1. Where the LP is feasible below L(M) (M = 17, n = 64; M = 32, n = 122; M = 40, n = 153) the case is closed by an exact LP-probing certificate (`probe_exact.py`, checked by two independent checkers), and for M = 17 also by an exact branch-and-bound tree. |
 | C | **Conjecture 5.1 of Emanuel's thesis holds for 10 ≤ M ≤ 60.** An IRDCS of length exactly 4M − 3 with minimum modulus exactly M exists at every such M. The thesis did this for M < 20 and found no example at M = 20. | `VERIFIED_FINITE_RESULT` (certificates in `certs51/`; the run continues beyond 60). |
 | D | **New conjecture.** L(M) = ((6 + 3√10)/4)·M + O(1) ≈ 3.8717·M. So the "4M − 3" pattern of Emanuel's table is not the asymptotic least length. | `CONJECTURE`, supported by B and by the LP thresholds below. |
 
@@ -126,7 +126,7 @@ exactly for every N in [377, 3000] and checks its side conditions: 0 failures. S
 eight (n, M) for which covers are known: n = 4M − 3 with M = 10, 11, 12, 14, 18, and (17, 4), (18, 5), (22, 6). The
 certificate search finds no positive certificate for any of them, as it must not.
 
-## B. Least lengths L(M), 10 ≤ M ≤ 40
+## B. Least lengths L(M), 10 ≤ M ≤ 52
 `least_length.py` scans n upward from Theorem LB's bound.
 1. If the LP relaxation is infeasible at n, there is no cover at n. `lp_exact.py` re-proves every such step with an
    exact rational dual certificate (Lemma 1), so these steps do not rely on the LP solver.
@@ -192,7 +192,7 @@ certificate search finds no positive certificate for any of them, as it must not
     * **M = 32, n = 122: closed** (2,406 eliminations, 205 s), so L(32) = 123 (above);
     * soundness checks: probing does not close the feasible instance M = 17, n = 65 (66 eliminations, then a fixpoint),
       and the independent checker rejects a certificate with a corrupted final vector.
-  * **M = 40: the second integrality gap (after M = 17); superseded in part by the probing entry above.** The LP relaxation is feasible at n = 153, and every smaller
+  * **M = 40: an integrality gap (with M = 17 and M = 32); superseded in part by the probing entry above.** The LP relaxation is feasible at n = 153, and every smaller
     n has an exact LP dual certificate. CP-SAT reports n = 153 INFEASIBLE in about 2 s. n = 154 is UNKNOWN (300 s),
     and n = 155 has a cover (`certs/M040_n155.json`, both verifiers). So L(40) ∈ {154, 155}, provided the CP-SAT
     infeasibility at 153 is confirmed. `bb_exact.py 153 40` did not finish in 50 minutes, so the exclusion of 153
@@ -200,6 +200,28 @@ certificate search finds no positive certificate for any of them, as it must not
     trusted. Next step: a DRAT proof, or a longer branch-and-bound run.
   * The one-defect model with D = 2 (3 workers, 500 s each) also returned UNKNOWN for M = 32, 34 and 36
     (`template_defect.jsonl`).
+* **M = 41..52 (`sweep_probe.py`, scheduled run 2026-10-02).** For each M, every n from M + 1 upwards is tested in
+  order: an exact LP dual on the whole instance; at and above the LP threshold, exact LP probing (5 rounds); then
+  `bb_progress.py` for 900 s as the cover search. Results in `sweep_probe.jsonl`, covers in `certs/` (all accepted by
+  `verify_certs.sh`, 95+ certificates, 0 failures). The lower-bound steps for M = 41..50 were re-checked by
+  `audit/lp_recheck_independent.py` (1,282 instances, all with a positive exact gap;
+  `audit/lp_recheck_independent_41_50.jsonl`).
+
+  | M | 41 | 42 | 43 | 44 | 45 | 46 | 47 | 48 | 49 | 50 | 51 |
+  |---|---|---|---|---|---|---|---|---|---|---|---|
+  | LP threshold | 157 | 161 | 165 | 169 | 173 | 177 | 181 | 184 | 188 | 192 | 196 |
+  | L(M) | [157, 161] | **161** | [165, 169] | **169** | **173** | [177, 181] | **181** | **184** | **188** | **192** | **196** |
+  | 4M − L(M) | | 7 | | 7 | 7 | | 7 | 8 | 8 | 8 | 8 |
+
+  * Every settled entry equals the LP threshold (zero integrality gap). The upper ends of the open entries are the
+    Conjecture 5.1 covers of length 4M − 3 in `certs51/`.
+  * M = 41, 43, 46: at the threshold the probing reaches a fixpoint without closing, and neither the 900 s
+    branch-and-bound nor the free template (`template_free.py`, 200 s per U, every feasible U; M = 40: infeasible for U = 91..98, 111..116, UNKNOWN for U = 99..110; M = 41: infeasible for U = 93..100, 113..118, UNKNOWN for U = 101..112; M = 43: infeasible for U = 97..105, 119..124, UNKNOWN for U = 106..118; `tf_open.log`) finds a cover. These are open.
+  * M = 40, n = 154 is open in the same way (probing fixpoint after 418 eliminations; 1,800 s one-defect template
+    UNKNOWN; 1.6 h of `bb_progress.py` without a cover, `bb_154_40.log`).
+  * The gap 4M − L(M) reaches 8 at M = 48, as Conjecture D predicts (L(M)/M is 3.83 to 3.84 for M = 48..51).
+  * M = 52: the LP threshold is 200; probing does not close it and the 900 s search finds no cover, so
+    L(52) ∈ [200, 205] (upper end from `certs51/`).
 * **M = 28, 29, 30 (`least_length_fast.py`):** L(28) = 107, L(29) = 111, L(30) = 115, i.e. 4M − 5 each time.
   * In each case every smaller n from Theorem LB's bound up has an exact LP dual certificate.
   * At the threshold, M = 28 was solved by generic CP-SAT; M = 29 and 30 were solved by the template model in a few
@@ -323,7 +345,7 @@ length the thesis left open. The run continues for larger M and appends to the s
      * The pairs are "semi-queens": lower points, upper points and differences must each be distinct.
    * The template is solvable at the LP threshold for M = 24, 25 and 30 (CP-SAT; `least_length_fast.py` records
      more).
-2. **L(M) = LP threshold?** Equality holds for 18 ≤ M ≤ 25 and 27 ≤ M ≤ 31, and M = 17 has a gap of 1. M = 26 is
+2. **L(M) = LP threshold?** (Updated 2026-10-02: equality holds for every settled M in 18..51 except M = 32, which has a gap of 1 (as M = 17 does); M = 40 has a gap of 1 or 2. Open: M = 40, 41, 43, 46, 52. Exact LP probing (`probe_exact.py`) is the tool that settled M = 32; it reaches a fixpoint without closing at all five open thresholds.) Earlier text: equality holds for 18 ≤ M ≤ 25 and 27 ≤ M ≤ 31, and M = 17 has a gap of 1. M = 26 is
    open with a gap of 0 or 1. `least_length_fast.py`
    extends this to M ≥ 26.
 3. **Lean.** Lemma 1 and Lemma 2 are elementary. A rational-parameter version of Theorem LB (for example
