@@ -13,3 +13,4 @@ Write-up: `research/P03_LEAF16_ALPHA3_2026-10-02.md`. Code: `src/p03/leaf16/`.
 
 Outcome: no 18-vertex graph J satisfies the leaf-16 conditions, so leaf 16 contains no counterexample (conditional on
 the reduction chain; see the write-up).
+| `geng_crosscheck_R.log` | Independent re-enumeration of the cores: `nauty-geng -k -D7 12 27:42 r/4 | rbar_filter`. 5,423,736,135 graphs, 500,000 kept (= the SMS set). |

@@ -144,8 +144,8 @@ of y); **(D)** EpsilonPhoenix's diamond lemma: no induced K4 − e has all four 
     * If α(F+) >= 3: **closed 2026-10-02** (`research/P03_LEAF16_ALPHA3_2026-10-02.md`). In leaf 16, α(J) <= 3
       (five-line lemma). Every J − T is then one of 1,522 + 42 explicit 15-vertex bases, and no base extends back to
       J (exact attachment SAT, 0 solutions). The enumeration also re-derives the α(F+) = 2 sub-case. Label:
-      `VERIFIED_FINITE_RESULT`, conditional on the reduction chain; the SMS enumeration of the 12-vertex cores is
-      the one single-code-base step.
+      `VERIFIED_FINITE_RESULT`, conditional on the reduction chain. The 500,000 12-vertex cores are reproduced
+      exactly by geng and an independent C filter.
   * **Leaf 16 is closed (conditional).** Leaf 11 is the only open leaf; its SMS attack (fixed base K6 ∨ C5) ran 5 h
     without an answer and was stopped.
 
