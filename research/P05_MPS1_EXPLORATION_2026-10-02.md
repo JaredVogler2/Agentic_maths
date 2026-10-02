@@ -93,9 +93,9 @@ with at least 3 points, and in a {2,3}-cover triples are unavoidable.
 | n | {2,3}-cover? | evidence |
 |---|---|---|
 | 3–10, 12–17, 20, 21, 24, 25, 28, 29, 32 | no | CP-SAT, and the independent exhaustive C search `dfs23.c` (no LP, no CP-SAT) |
-| 33, 36, 40, 44, 48, 52, 56, 60, 64 | no | CP-SAT (n = 33: also `dfs23.c` if its log reaches it). n = 64 also follows from the exact proof that no IRDCS of length 64 has minimum modulus ≥ 17 (`bb_exact.py 64 17`), because ⌈65/4⌉ = 17 |
+| 33, 36, 40, 44, 48, 52, 56, 60, 64 | no | CP-SAT (`dfs23.c` was stopped after n = 32). n = 64 also follows from the exact proof that no IRDCS of length 64 has minimum modulus ≥ 17 (`bb_exact.py 64 17`), because ⌈65/4⌉ = 17 |
 | 11, 18, 19, 22, 23, 26, 27, 30, 31, 34, 35, 37–39, 41–43, 45–47, 49–51, 53–55, 57–59, 61–63 | yes | covers in `certs/` |
-| **every n with 65 ≤ n ≤ 160** | **yes** | covers in `certs/` (see the README for later extensions) |
+| **every n with 65 ≤ n ≤ 202** | **yes** | covers in `certs/` (CP-SAT, 120–180 s per n; UNKNOWN cases 76, 80, 96, 100, 112, 132, 172, 176, 180, 188, 200 settled by 600 s reruns, `rerun_*.jsonl`) |
 
 Every cover in `certs/` is accepted by `export_verify.py` (literal definition, 2 or 3 points per class, minimum
 modulus ≥ (n + 1)/4) and by the Python and C P05 verifiers (`verifiers/p05_verify.py --min-modulus 2`,

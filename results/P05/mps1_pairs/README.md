@@ -18,6 +18,6 @@ Verification of `certs/`: `python3 export_verify.py`, then
 `python3 ../../../verifiers/p05_verify.py --min-modulus 2 certs/nNNN.json` and the C verifier
 `verifiers/p05_verify.c` on every file. All accepted.
 
-Status (2026-10-02): a {2,3}-cover exists for every 65 ≤ n ≤ 160 (and for the further n listed in the scan files,
-see the note). None exists for n ≤ 64 with n ≡ 0 (mod 4) or for n ≤ 33 with n ≡ 0, 1 (mod 4), or for
+Status (2026-10-02): a {2,3}-cover exists for every 65 ≤ n ≤ 202 (170 covers in `certs/`; the n = 161..240 scan was stopped at n = 202,
+to bound the run). None exists for n ≤ 64 with n ≡ 0 (mod 4) or for n ≤ 33 with n ≡ 0, 1 (mod 4), or for
 n ∈ {4..10, 14, 15} (CP-SAT; `dfs23.c` confirms every n ≤ 32 independently).
