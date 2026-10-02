@@ -1,5 +1,9 @@
 # P04 — Exact Congruence Cover with Every Class Used at Least Three Times
 
+> **Superseded 2026-10-02.** Autonomous and scheduled runs follow `prompts/DAILY_DISCOVERY_PROGRAM.md`. This file is
+> kept for history and as a methods reference; where it conflicts with that brief, the brief wins. Do not use its output
+> paths, labels, allocation or resume files.
+
 ## Mission
 Investigate the open computational question recorded on MathOverflow: does there exist n and a finite collection of congruences x ≡ ai (mod mi), with distinct increasing moduli, that partitions {1,...,n} exactly once and for which **every congruence is satisfied by at least three integers in the interval**?
 

@@ -1,5 +1,9 @@
 # P03 — Earth–Moon / Biplanar Graph Construction
 
+> **Superseded 2026-10-02.** Autonomous and scheduled runs follow `prompts/DAILY_DISCOVERY_PROGRAM.md`. This file is
+> kept for history and as a methods reference; where it conflicts with that brief, the brief wins. Do not use its output
+> paths, labels, allocation or resume files.
+
 ## Mission
 Improve the **constructive lower-bound side** of the Earth–Moon problem by finding a biplanar graph with chromatic number exceeding the best currently documented constructive bound, or materially reduce the size of a graph attaining the current record.
 

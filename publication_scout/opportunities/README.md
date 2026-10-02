@@ -19,13 +19,15 @@ Opportunities that predate this layout (P05 and its side results, T2-N01, T2-N02
   deep_dive.md               prior-art and feasibility audit (template: ../templates/deep_dive.md)
   literature/                sources, notes and searches for this opportunity
   reproduction/              REPRODUCTION.md and the baseline code
-  work/                      code, data, experiments, raw results; one subfolder per attack (A1_<method>/ ...)
+  work/                      SEARCH_LEDGER.md; code, data, experiments, raw results; one subfolder per attack
+                             (A1_<method>/ ...)
   verification/              spec, definition-level checker, manifest, negative controls, verify_publication.sh
   red_team/                  adversarial reports
   findings/<Fnn>_<slug>/     one folder per discovery: FINDING.md plus the artifacts the claim needs
   manuscript/                paper draft, references, figures, tables, supplementary material
   expert_review/             HANDOFF_CHECKLIST.md, EXPERT_REVIEW_PACKET.md, AUTHOR_BRIEF.md, VENUE_FIT.md
-  invention/                 track I only: INVENTION_DISCLOSURE.md, CONCEPTION_MEMO.md, DISCLOSURE_LOG.md
+  invention/                 track I only: OPPORTUNITY_BRIEF.md, CONCEPTION_MEMO.md, INVENTION_DISCLOSURE.md,
+                             DISCLOSURE_LOG.md
 ```
 Create subfolders only when they are needed. `opportunity.json`, `README.md`, `STATUS.md` and `LOG.md` are always
 required. `tools/build_index.py --check` enforces this in CI.

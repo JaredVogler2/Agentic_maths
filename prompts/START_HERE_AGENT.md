@@ -1,3 +1,8 @@
+> **Superseded 2026-10-02.** Scheduled and autonomous runs follow `prompts/DAILY_DISCOVERY_PROGRAM.md` (read it in full
+> and follow §1) and resume from `publication_scout/MASTER_STATUS.md`. Do not follow the instructions below, do not read
+> the whole repository on that basis, and do not use or update `RESEARCH_STATUS.md` as a resume point; it is a legacy
+> log. This file is kept for history.
+
 # START HERE — Instruction to a Coding/Research Agent
 
 Read this entire repository before acting.
