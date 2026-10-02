@@ -163,7 +163,15 @@ certificate search finds no positive certificate for any of them, as it must not
     10 triples and 50 pairs. `bb_progress.py 138 36` reached one after 276 nodes (8 s): `certs/M036_n138.json`,
     moduli in [36, 102] with gaps, 12 triples and 51 pairs. Both are accepted by `verify_certs.sh` and by a third,
     independent definition check. So M = 32 is the only open case with M ≤ 39 (entry below).
-  * **L(32) ∈ {122, 123} (scheduled run, 2026-10-02).** `bb_progress.py 123 32` reached a cover after 164 nodes
+  * **L(32) = 123 = 4M − 5, one above the LP threshold: the second integrality gap after M = 17 (scheduled run,
+    2026-10-02).** The n = 122 exclusion is proved by exact LP probing (`probe_exact.py`, see the entry *Exact LP
+    probing* below): 2,406 classes are eliminated, each by an exact rational dual certificate of the residual
+    instance, and the LP over the remaining 819 classes is then infeasible (exact certificate). The certificate
+    `probe_N122_M032.json.gz` is accepted by `probe_exact.py --check` and by `audit/probe_check_independent.py`, which
+    shares no code with it. Before this, the plain branch-and-bound at n = 122 did not finish: 409,063 nodes in one hour
+    (`bb_122_32.log`); a depth-3 split into 1,440 parallel tasks (`bb_parallel.py`) finished 1 task in 30 minutes; and
+    CP-SAT (2 workers, 3600 s) returned UNKNOWN (`cpsat_122_32.log`). History of this entry:
+  * **L(32) ∈ {122, 123} (scheduled run, 2026-10-02, earlier).** `bb_progress.py 123 32` reached a cover after 164 nodes
     (5 s): `certs/M032_n123.json`, 56 moduli in [32, 89], accepted by `verify_certs.sh` (Python definition mode and C;
     88 certificates, 0 failures) and by a third inline definition check. Every n < 122 has an exact LP dual
     certificate, so L(32) is 122 (= 4M − 6, the LP threshold) or 123. The exact search at n = 122 (`bb_progress.py
@@ -172,7 +180,19 @@ certificate search finds no positive certificate for any of them, as it must not
     template and CP-SAT all failed within 300 s. For M = 32 the one-defect template is proved infeasible. So
     L(32) ∈ [122, 125], L(34) ∈ [130, 133] and L(36) ∈ [138, 141]; the upper ends come from the Conjecture 5.1
     covers in `certs51/`.
-  * **M = 40: the second integrality gap (after M = 17).** The LP relaxation is feasible at n = 153, and every smaller
+  * **Exact LP probing (`probe_exact.py`, scheduled run 2026-10-02).** Keep a set A of allowed classes. A class c is
+    eliminated when the residual instance after fixing c (its points covered, its modulus used, the classes of A that
+    miss c and have another modulus) has an infeasible LP relaxation, witnessed by an exact rational dual certificate
+    (Lemma 1); then every cover by classes of A avoids c. After a round of eliminations the LP over the remaining
+    classes is tested. This is how CP-SAT closes M = 40, n = 153 with zero conflicts (probing plus root cuts), but
+    every step here is an exact LP-dual check. Results:
+    * M = 17, n = 64: closed in one round (738 eliminations, 12 s), against the 22,778-node tree of `bb_exact.py`;
+    * **M = 40, n = 153: closed** (4,957 eliminations, 284 s; `probe_N153_M040.json.gz`). So **L(40) ∈ {154, 155}
+      exactly**, no longer conditional on CP-SAT;
+    * **M = 32, n = 122: closed** (2,406 eliminations, 205 s), so L(32) = 123 (above);
+    * soundness checks: probing does not close the feasible instance M = 17, n = 65 (66 eliminations, then a fixpoint),
+      and the independent checker rejects a certificate with a corrupted final vector.
+  * **M = 40: the second integrality gap (after M = 17); superseded in part by the probing entry above.** The LP relaxation is feasible at n = 153, and every smaller
     n has an exact LP dual certificate. CP-SAT reports n = 153 INFEASIBLE in about 2 s. n = 154 is UNKNOWN (300 s),
     and n = 155 has a cover (`certs/M040_n155.json`, both verifiers). So L(40) ∈ {154, 155}, provided the CP-SAT
     infeasibility at 153 is confirmed. `bb_exact.py 153 40` did not finish in 50 minutes, so the exclusion of 153
