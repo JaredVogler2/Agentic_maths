@@ -184,3 +184,20 @@ miss (the P05 audit found MPS 2009 cited once in Semantic Scholar and zero times
 6. Record the model-family caveat on every verification claim; say what a human must still check.
 7. Use exact rational arithmetic whenever acceptance depends on a numerical comparison.
 8. Kill branches on pre-registered criteria and keep the negative result.
+
+## 11. Lessons added 2026-10-02 (first daily-program day; branch claude/wizardly-edison-bn6wkk)
+
+1. **Concurrent scheduled runs happen.** Two daily-program sessions ran on 2026-10-02 at the same time. The second one
+   found the first one's PR (#131) pushed seconds earlier. Both sessions created an opportunity folder for the same
+   lead (PS-L055) under different slugs within minutes. Rule: before creating a folder for a lead, `git fetch` every
+   open program branch and check `opportunities/<ID>_*` on each of them; never create a folder for a lead that a
+   live concurrent session is working on.
+2. **Merging another program branch re-triggers its CI.** Merging a branch that touches `research/P05_*` or
+   `results/P05/**` into your own branch runs the P05 publication gate on your push too (Actions minutes are metered on
+   private repositories). That is expected, but count it in the report's Actions minutes.
+3. **Post-handoff drift (§8.4).** After P05 reached `EXPERT_REVIEW_READY`, scheduled runs produced four side results
+   (min-modulus ≥ 4, Theorem LB, the L(M) table, {2,3}-covers/C23). One of them (MPS (1)) grew into a candidate of its
+   own (Theorem M). Recording side results as findings and promoting them through the matrix keeps the frozen package
+   clean.
+4. **Workflow concurrency in a 4-CPU container is about two agents at a time.** Plan multi-agent workflows so the
+   research agents are first in the queue and scouts follow.
