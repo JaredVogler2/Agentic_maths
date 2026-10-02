@@ -10,7 +10,7 @@ Write-up: `research/P03_LEAF16_ALPHA3_2026-10-02.md`. Code: `src/p03/leaf16/`.
 | `attach_R_all_cores.log.gz` | `attach_R.py` on all 500,000 cores: `index e(R̄) #F` per line. The total is 3,834 F, all from the 724 cores with α(R) = 2. |
 | `attach_T_alpha2_sms_order.log` | `attach_T.py` on the α = 2 bases: 1,487 bases in the SMS order (`index e(F) status #partitions #J`), followed by the 35 geng bases not among them. #J = 0 everywhere. |
 | `attach_T_alpha3.log` | `attach_T.py` on the 42 α = 3 bases: #J = 0 everywhere. |
-| `geng_crosscheck_R.log` | Independent re-enumeration of the cores: `nauty-geng -k -D7 12 27:42 r/4 | rbar_filter`. 5,423,736,135 graphs, 500,000 kept (= the SMS set). |
+| `geng_crosscheck_R.log` | Independent re-enumeration of the cores: `nauty-geng -k -D7 12 27:42 r/4` piped into `rbar_filter`. 5,423,736,135 graphs, 500,000 kept (= the SMS set). |
 
 Outcome: no 18-vertex graph J satisfies the leaf-16 conditions, so leaf 16 contains no counterexample (conditional on
 the reduction chain; see the write-up).
