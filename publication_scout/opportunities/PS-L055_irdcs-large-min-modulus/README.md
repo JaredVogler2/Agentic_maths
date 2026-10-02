@@ -1,0 +1,18 @@
+# PS-L055: IRDCS with arbitrarily large minimum modulus (MPS open problem (1))
+
+**Question** (Myerson–Poon–Simpson, Discrete Math. 309 (2009); IWOCA 2007): can the smallest modulus of an
+incongruent restricted disjoint covering system (IRDCS) of an interval [1, n] be arbitrarily large?
+
+**Current answer (candidate, pending human review): yes.** Finding F01 (Theorem M): for every t ≥ 5 with
+gcd(t, 6) = 1 there is an explicit IRDCS of [1, 45t] whose classes have 2 or 3 points and whose moduli are exactly
+[12t − h, 31t + h], h = (t − 1)/2. Minimum modulus (23t + 1)/2; n/min < 90/23 ≈ 3.913, against the Lean-verified lower
+limit ≈ 3.871 (Theorem LB).
+
+* Proof: `research/P05_MPS1_CONSTRUCTION_2026-10-02.md` (elementary, complete). Agent red-team: no error
+  (`research/P05_MPS1_REDTEAM_2026-10-02.md`).
+* Code and certificates: `results/P05/mps1_construction/` (`explicit_k45.py`, `coarse_check_k45.py`,
+  `certs_explicit/`, `redteam/indep_check.py`).
+* Related side results: Theorem LB (`lean/P05LB/`), least-length table L(M) (M ≤ 95), {2,3}-covers for
+  65 ≤ n ≤ 202 and Conjecture C23 (`results/P05/mps1_pairs/`).
+
+Status: ladder level 7 (`PROOF_DRAFT` + `VERIFIED_FINITE_RESULT`). Next gate: novelty citation search; Lean.
