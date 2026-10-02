@@ -4,7 +4,7 @@ Setting (research/P03_LEAF16_ALPHA3_2026-10-02.md): G = K1 v J, J 9-critical on 
 omega(J) <= 7, alpha(J) <= 3; for every independent triple T of J, F = J - T is 8-critical with
 e(F) = e(J) - sum_T deg <= 60.
 
-Input: SMS output lines "[(u,v),...]" (candidate F, 15 vertices).  For each F:
+Input: lines "[(u,v),...]" (candidate F, 15 vertices), or graph6 lines (then each log line carries the graph6 key).  For each F:
   1. keep F only if it is 8-critical (chi(F) = 8 and chi(F - v) <= 7 for all v);
   2. enumerate every partition of V(F) into 8 independent sets (all 8-colourings up to colour names);
   3. SAT over x[t][v] (t in T = {15,16,17}, v in F): J = F + T with T independent, deg(t) >= 8,
@@ -178,9 +178,14 @@ def solve_F(edges):
 if __name__ == "__main__":
     k = 0
     for line in open(sys.argv[1]):
-        if not line.startswith("["):
+        line = line.strip()
+        if line.startswith("["):
+            edges, key = literal_eval(line), ""
+        elif line:  # graph6 (15 vertices); the log line is keyed by the graph6 string
+            import networkx as nx
+            edges, key = [tuple(e) for e in nx.from_graph6_bytes(line.encode()).edges()], line
+        else:
             continue
-        edges = literal_eval(line.strip())
         k += 1
         status, npart, sols = solve_F(edges)
-        print(k, len(edges), status, npart, len(sols), sols[:2] if sols else "", flush=True)
+        print(k, len(edges), status, npart, len(sols), key, sols[:2] if sols else "", flush=True)
