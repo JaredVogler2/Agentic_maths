@@ -1,0 +1,41 @@
+C1: side=upper n=2 k=2 c2=1/10 M=6/5 rho=9/10
+   F0 = [('0', '1/11'), ('11/10', '10/11')]   Fu = [('1/2', '2/7'), ('6/5', '5/7')]
+   P2 membership F/F0/Fu: True/True/True; G checks True
+   E[W_n(F)^k]  = 50453/264500  ~ 0.190748582231
+   E[W_n(F0)^k] = 22771/121000  ~ 0.188190082645
+   E[W_n(Fu)^k] = 9321/49000  ~ 0.190224489796
+   violation=True  gap=163767/64009000 ~ 2.558500e-03  rel=1.360e-02
+   exact match with reported (F,F0,Fu): (True, True, True);  n=1 order holds: True;  OK=True
+C2: side=lower n=2 k=2 c2=1/10 M=6/5 rho=9/10
+   F0 = [('0', '1/11'), ('11/10', '10/11')]   Fu = [('1/2', '2/7'), ('6/5', '5/7')]
+   P2 membership F/F0/Fu: True/True/True; G checks True
+   E[W_n(F)^k]  = 257421/1369000  ~ 0.188035792549
+   E[W_n(F0)^k] = 22771/121000  ~ 0.188190082645
+   E[W_n(Fu)^k] = 9321/49000  ~ 0.190224489796
+   violation=True  gap=7341/3354050 ~ 2.188697e-03  rel=1.151e-02
+   exact match with reported (F,F0,Fu): (True, True, True);  n=1 order holds: True;  OK=True
+C3a: side=upper n=2 k=3 c2=1/10 M=7/5 rho=9/10
+   F0 = [('0', '1/11'), ('11/10', '10/11')]   Fu = [('3/4', '8/13'), ('7/5', '5/13')]
+   P2 membership F/F0/Fu: True/True/True; G checks True
+   E[W_n(F)^k]  = 1926546038567/10771326225000  ~ 0.178858758738
+   E[W_n(F0)^k] = 409097853/2287656250  ~ 0.178828376422
+   E[W_n(Fu)^k] = 484551126/7987890625  ~ 0.0606607111624
+   violation=True  gap=989954949347/32583261830625000 ~ 3.038232e-05  rel=1.699e-04
+   exact match with reported (F,F0,Fu): (True, True, True);  n=1 order holds: True;  OK=True
+C3b: side=upper n=3 k=4 c2=1/10 M=7/5 rho=9/10
+   F0 = [('0', '1/11'), ('11/10', '10/11')]   Fu = [('3/4', '8/13'), ('7/5', '5/13')]
+   P2 membership F/F0/Fu: True/True/True; G checks True
+   E[W_n(F)^k]  = 176140975801063605109/402444753214185000000  ~ 0.437677406388
+   E[W_n(F0)^k] = 19338100179071/44289025000000  ~ 0.436634136314
+   E[W_n(Fu)^k] = 5630010819561/57113417968750  ~ 0.0985759742595
+   violation=True  gap=1397079382440697366289/1339134916320200587500000 ~ 1.043270e-03  rel=2.389e-03
+   exact match with reported (F,F0,Fu): (True, True, True);  n=1 order holds: True;  OK=True
+C4: side=lower n=3 k=3 c2=1/10 M=7/5 rho=19/20
+   F0 = [('0', '1/11'), ('11/10', '10/11')]   Fu = [('3/4', '8/13'), ('7/5', '5/13')]
+   P2 membership F/F0/Fu: True/True/True; G checks True
+   E[W_n(F)^k]  = 18982471340565153324736754209801/5851139637927168000000000000000  ~ 3.24423488674
+   E[W_n(F0)^k] = 78840043556010103/22062197265625000  ~ 3.57353542835
+   E[W_n(Fu)^k] = 16475446975345626037669/5076198708750000000000  ~ 3.24562687961
+   violation=True  gap=1794604748003987380995812593/1289234157509376000000000000000 ~ 1.391993e-03  rel=4.289e-04
+   exact match with reported (F,F0,Fu): (True, True, True);  n=1 order holds: True;  OK=True
+ALL C1..C4 REPLICATED: True
