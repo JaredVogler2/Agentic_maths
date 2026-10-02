@@ -1,6 +1,6 @@
 # MASTER STATUS: publication_scout
 
-**Last update:** 2026-10-02 (scheduled run, branch `claude/admiring-einstein-lp41gq`). Rewritten for
+**Last update:** 2026-10-02, late-night scheduled run (branch `claude/admiring-einstein-q6xsvj`; P03 / PS-L056). Before that: scheduled run, branch `claude/admiring-einstein-lp41gq`. Rewritten for
 `prompts/DAILY_DISCOVERY_PROGRAM.md` (Appendix B); the program's first daily report is
 `DAILY_REPORTS/2026-10-02.md`.
 
@@ -10,8 +10,9 @@
 | P05 Main Theorem (min modulus ≥ 3, all n ≥ 17) | `EXPERT_REVIEW_READY` (frozen `a2b0b34`) | owner: tag + expert review |
 | **P05 / MPS (1): Theorem M** (explicit IRDCS of [1,45t], min modulus (23t+1)/2) | `PROOF_DRAFT` + verified finite; agent red-team clean | citation search, Lean, expert packet |
 | P05 side: Theorem LB, least-length table L(M) ≤ 95, {2,3}-covers / Conjecture C23 | side results | fold into the MPS (1) package |
+| **PS-L056 Earth–Moon, order 19 (P03)** | leaf 16 closed (F01, `VERIFIED_FINITE_RESULT`, conditional; referee clean); leaf 11 open | close leaf 11 with exact colouring clauses |
 | Agentic_solvers tree-labelling certification | `EXPERT_REVIEW_READY` | expert question 4 needs journal access |
-| Lead pool | 55 leads in `raw_leads.json` / `RAW_LEADS.md` | Phase 1 scouting (biomedical, track I) not started |
+| Lead pool | 56 leads in `raw_leads.json` / `RAW_LEADS.md` | Phase 1 scouting (biomedical, track I) not started |
 
 ## Strongest surviving result
 Theorem M (`research/P05_MPS1_CONSTRUCTION_2026-10-02.md`): answers MPS open problem (1) affirmatively, pending review.
@@ -31,6 +32,6 @@ None.
 MathOverflow and some publisher sites are not reachable from the agent environment.
 
 ## Next three actions
-1. Citation search for MPS (1) prior answers.
+1. Citation search for MPS (1) prior answers; in parallel, PS-L056 leaf 11 (plan in `research/P03_LEAF16_ALPHA3_2026-10-02.md`).
 2. Lean formalisation of Theorem M.
 3. Phase 1 discovery intake per the program brief.

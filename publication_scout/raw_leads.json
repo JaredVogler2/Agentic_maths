@@ -3574,5 +3574,67 @@
   "reasons_to_reject_quickly": "may need a genuinely new idea for the smeared triple blocks; could be known in unpublished work",
   "_file": "repo_seed_leads.jsonl",
   "lead_id": "PS-L055"
+ },
+ {
+  "scout_id": "R-08",
+  "title": "Earth–Moon problem, small order: every biplanar graph on 19 vertices is 9-colourable (N10 >= 20)",
+  "field": "Graph theory",
+  "subfield": "Graph colouring / thickness-two graphs",
+  "tier": "B",
+  "question": "Is every biplanar (thickness <= 2) graph on 19 vertices 9-colourable, i.e. is the minimum order N10 of a 10-chromatic biplanar graph at least 20?",
+  "sources": [
+   {
+    "authors": "T. Kirchweger, M. Scheucher, S. Szeider",
+    "year": 2023,
+    "title": "SAT-based generation of planar graphs",
+    "venue": "SAT 2023 (LIPIcs)",
+    "url": "",
+    "doi_or_arxiv": "",
+    "accessed": "2026-09-24",
+    "inspection": "full_text",
+    "peer_reviewed": true,
+    "relevance": "every biplanar graph on <= 13 vertices is 9-colourable"
+   },
+   {
+    "authors": "S. Szeider",
+    "year": 2026,
+    "title": "Biplanar graphs with independence number two are 9-colorable",
+    "venue": "arXiv",
+    "url": "https://arxiv.org/abs/2609.28102",
+    "doi_or_arxiv": "arXiv:2609.28102",
+    "accessed": "2026-10-02",
+    "inspection": "abstract",
+    "peer_reviewed": false,
+    "relevance": "alpha <= 2 case for all orders"
+   },
+   {
+    "authors": "EpsilonPhoenix",
+    "year": 2026,
+    "title": "earth_moon_small_order (GitHub, commit 47c8a9b)",
+    "venue": "GitHub",
+    "url": "https://github.com/EpsilonPhoenix/earth_moon_small_order",
+    "doi_or_arxiv": "",
+    "accessed": "2026-09-24",
+    "inspection": "full_text",
+    "peer_reviewed": false,
+    "relevance": "claims <= 18 vertices (unrefereed)"
+   }
+  ],
+  "strongest_known_result": "<= 13 vertices (SAT 2023); <= 18 claimed (unrefereed, 2026-09-18); alpha <= 2 for all orders (Szeider 2026). Repository: n = 19 reduced to two leaves; leaf 16 closed 2026-10-02 (conditional); leaf 11 open.",
+  "why_maybe_unresolved": "no 19-vertex claim found (web checks 2026-09-24, 2026-10-02)",
+  "minimal_publishable_improvement": "N10 >= 20: every biplanar graph on 19 vertices is 9-colourable",
+  "public_data_or_benchmarks": "none needed",
+  "independent_verification_possible": true,
+  "required_tools": [
+   "SMS",
+   "nauty",
+   "SAT (CaDiCaL/PySAT)"
+  ],
+  "compute_scale": "CPU-hours",
+  "literature_saturation": "medium (active 2023-2026)",
+  "likely_publication_type": "short computer-assisted note (or joint with the n <= 18 authors)",
+  "reasons_to_reject_quickly": "active competition (Szeider group, EpsilonPhoenix); depends on the unrefereed n <= 18 claim",
+  "_file": "repo_seed_leads.jsonl",
+  "lead_id": "PS-L056"
  }
 ]
