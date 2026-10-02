@@ -141,8 +141,13 @@ of y); **(D)** EpsilonPhoenix's diamond lemma: no induced K4 − e has all four 
     * If α(F+) = 2, then the complement of F+ is a triangle-free, factor-critical graph with 45–50 edges and
       Delta <= 7. `geng` yields 1522 candidates, and all 1522 were refuted by an exact attachment SAT (audit
       pending).
-    * If α(F+) >= 3: in progress.
-  * Both leaves are being worked on (hand proof and independent computation), with adversarial referees.
+    * If α(F+) >= 3: **closed 2026-10-02** (`research/P03_LEAF16_ALPHA3_2026-10-02.md`). In leaf 16, α(J) <= 3
+      (five-line lemma). Every J − T is then one of 1,522 + 42 explicit 15-vertex bases, and no base extends back to
+      J (exact attachment SAT, 0 solutions). The enumeration also re-derives the α(F+) = 2 sub-case. Label:
+      `VERIFIED_FINITE_RESULT`, conditional on the reduction chain; the SMS enumeration of the 12-vertex cores is
+      the one single-code-base step.
+  * **Leaf 16 is closed (conditional).** Leaf 11 is the only open leaf; its SMS attack (fixed base K6 ∨ C5) ran 5 h
+    without an answer and was stopped.
 
 ## 4. Status log
 * 12:35 UTC: t = 11 attachment search running (2,500 iterations, 0 survivors). t = 12 queued; bases for t = 15 and
@@ -151,5 +156,8 @@ of y); **(D)** EpsilonPhoenix's diamond lemma: no induced K4 − e has all four 
   matching EpsilonPhoenix). The CEGAR engines were found not to converge (a negative result, kept in the repo). For
   leaf 16, the α(F+) = 2 sub-case was refuted computationally (1522 graphs, audit pending). Leaf 11 and the
   α(F+) >= 3 part of leaf 16 are in progress.
+* 2026-10-02 (scheduled run, branch `claude/admiring-einstein-q6xsvj`): leaf 16 closed (conditional); see
+  `research/P03_LEAF16_ALPHA3_2026-10-02.md`. Web check: no 19-vertex claim was found (Szeider α <= 2, the Zenodo C5
+  blow-ups and the dicipler-pixel Earth–Moon manuscript are unchanged in scope).
 * 2026-09-24, 23:25 UTC: prior-art re-check. The EpsilonPhoenix repository is unchanged (HEAD 47c8a9b, still <= 18).
   Web search found no claim for 19 vertices. The Szeider α <= 2 and Zenodo C5 blow-up results are unchanged.
