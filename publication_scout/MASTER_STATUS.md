@@ -1,24 +1,36 @@
-# MASTER STATUS — publication_scout
+# MASTER STATUS: publication_scout
 
-**Last update:** 2026-09-27 01:35 UTC. **Session:** branch `claude/relaxed-euler-glw42o` (Agentic_maths).
+**Last update:** 2026-10-02 (scheduled run, branch `claude/admiring-einstein-lp41gq`). Rewritten for
+`prompts/DAILY_DISCOVERY_PROGRAM.md` (Appendix B); the program's first daily report is
+`DAILY_REPORTS/2026-10-02.md`.
 
-## Commits
-* Agentic_maths base: `main` = `3539c84`. Agentic_solvers: `main` = `e993242`. Opus_research: `main` = `2036763`.
+## Portfolio
+| project | state | next gate |
+|---|---|---|
+| P05 Main Theorem (min modulus ≥ 3, all n ≥ 17) | `EXPERT_REVIEW_READY` (frozen `a2b0b34`) | owner: tag + expert review |
+| **P05 / MPS (1): Theorem M** (explicit IRDCS of [1,45t], min modulus (23t+1)/2) | `PROOF_DRAFT` + verified finite; agent red-team clean | citation search, Lean, expert packet |
+| P05 side: Theorem LB, least-length table L(M) ≤ 95, {2,3}-covers / Conjecture C23 | side results | fold into the MPS (1) package |
+| Agentic_solvers tree-labelling certification | `EXPERT_REVIEW_READY` | expert question 4 needs journal access |
+| Lead pool | 55 leads in `raw_leads.json` / `RAW_LEADS.md` | Phase 1 scouting (biomedical, track I) not started |
 
-## Counts
-* Raw leads: 0 (scouting wave 1 about to start). Deep-dive candidates: 0. Active projects: none yet.
+## Strongest surviving result
+Theorem M (`research/P05_MPS1_CONSTRUCTION_2026-10-02.md`): answers MPS open problem (1) affirmatively, pending review.
 
-## Phase
-Step 1 (repository audit) done: `REPO_LESSONS.md`. Step 2 (broad scouting) starting.
+## Strongest killed result, and why it died
+Pure lane-lifting / lane-template constructions for large minimum modulus (type barrier, 2026-09-27); block blow-ups
+without run absorbers (CP-SAT infeasible).
+
+## Awaiting the owner
+* P05 tag `p05-expert-review-v1` and expert review; expert review of Theorem M.
+* AKCE 2020 survey full text (Agentic_solvers expert question 4).
+
+## Long-running jobs
+None.
 
 ## Blockers
-* The container was bare; the toolchain is being installed (pip: ortools, python-sat, networkx, sympy, numpy, scipy,
-  gmpy2, python-flint, highspy, pulp, simpy, z3-solver, pyscipopt, numba; apt: nauty, cadical, pari-gp, glpk, cbc).
+MathOverflow and some publisher sites are not reachable from the agent environment.
 
 ## Next three actions
-1. Run scouting wave 1 (IE/OR: scheduling; queueing/manufacturing/flexibility; reliability/integrality gaps/benchmarks).
-2. Run scouting wave 2 (adjacent and other sciences).
-3. Consolidate `RAW_LEADS.md`, pick 10–15 deep dives.
-
-## What a fresh agent should do first
-Read this file, then `README.md`, then `REPO_LESSONS.md` §10. Do not edit files outside `publication_scout/`.
+1. Citation search for MPS (1) prior answers.
+2. Lean formalisation of Theorem M.
+3. Phase 1 discovery intake per the program brief.
