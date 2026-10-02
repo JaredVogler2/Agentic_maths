@@ -8,6 +8,10 @@ engineering / operations research is the preferred domain, not a constraint.
 `JaredVogler2/Agentic_maths` is the coordination hub. Nothing outside `publication_scout/` is modified by this program,
 so all earlier work (P01–P12, `take2/`, Agentic_solvers) stays as it was. Other sessions are editing P05 concurrently.
 
+**Scheduled (daily) runs** follow `prompts/DAILY_DISCOVERY_PROGRAM.md` (2026-10-02). It extends the program above
+to inventions, open contributions and the medical and natural sciences, adds the P05-style finishing protocol for any
+project, and defines the daily run, reporting and integration rules.
+
 **Start here after any interruption:** `MASTER_STATUS.md`.
 
 ## Naming
