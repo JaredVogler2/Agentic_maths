@@ -20,4 +20,4 @@ Verification of `certs/`: `python3 export_verify.py`, then
 
 Status (2026-10-02): a {2,3}-cover exists for every 65 ≤ n ≤ 202 (170 covers in `certs/`; the n = 161..240 scan was stopped at n = 202,
 to bound the run). None exists for n ≤ 64 with n ≡ 0 (mod 4) or for n ≤ 33 with n ≡ 0, 1 (mod 4), or for
-n ∈ {4..10, 14, 15} (CP-SAT; `dfs23.c` confirms every n ≤ 32 independently).
+n ∈ {4..10, 14, 15} (CP-SAT; `dfs23.c` confirms every n ≤ 35 independently).
