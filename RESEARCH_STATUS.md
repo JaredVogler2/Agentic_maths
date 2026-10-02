@@ -58,6 +58,9 @@ statement found; specialist bibliographic confirmation required), and the "every
 
   The earlier label was `APPARENTLY_NOVEL_PENDING_EXPERT_AND_BIBLIOGRAPHIC_REVIEW`. Publication status (2026-09-26):
   `EXPERT_REVIEW_READY` — not peer reviewed, not priority-confirmed, not a public solved claim.
+* **Side package, Theorem LB (2026-10-02):** the rational form of Theorem LB ("every IRDCS of [1, n] has a modulus
+  m with 120m ≤ 31(n + 1) + 260", hence L(M) > 3.87·M − 9.4) is Lean-verified (`lean/P05LB/`, `P05.LB.mainLB`,
+  standard axioms only, CI `.github/workflows/p05-lb-lean.yml`); see `research/P05_LB_LEAN_FORMALISATION_2026-10-02.md`.
 * **Verification status:** five agent audits (A1–A5) found no mathematical error; their minor findings were applied
   (`research/P05_PROOF.md` §13). All 351 (H) files were regenerated from scratch in a clean clone and accepted by four
   checkers (A3). Constructed covers were verified for every n <= 10^5 and at sizes up to 10^8. No human expert review

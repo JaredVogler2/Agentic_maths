@@ -106,3 +106,15 @@ All other lanes are paused unless a new externally verified lead changes this tr
   * Decision: **NO** as a publication item by itself; it is a supporting remark for the P05 paper's "why 4?" question.
   * Details: `research/P05_TYPE_SYSTEM_BARRIER_2026-09-27.md`.
 
+## Addendum 2026-10-02 (scheduled run)
+* **P05 side package, Theorem LB: Lean-verified in rational form.** `P05.LB.mainLB`: every IRDCS of [1, n] with
+  n ≥ 1 has a modulus m with 120m ≤ 31(n + 1) + 260. It is kernel-checked with Mathlib and uses only the standard
+  axioms. The cases n < 100 are kernel-evaluated; n ≥ 100 uses closed forms and `nlinarith`.
+  * The consequence L(M) > 3.87·M − 9.4 is therefore formally verified.
+  * The irrational-constant form stays `PROOF_DRAFT`.
+  * Decision: the side package stays **YES, expert-review candidate**, and its proof-review burden is now lower.
+    Remaining gates: human review of the definitions and of the least-length table, and a specialist prior-art
+    check.
+  * Details: `research/P05_LB_LEAN_FORMALISATION_2026-10-02.md`.
+* PR #113 (another session, the same day) is still extending the least-length table: L(32) ∈ {122, 123}, plus the
+  M = 40 DRAT run. This run did not touch that work.
