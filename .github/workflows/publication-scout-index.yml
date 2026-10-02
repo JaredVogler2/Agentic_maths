@@ -1,0 +1,26 @@
+name: publication_scout opportunity index
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'publication_scout/**'
+      - '.github/workflows/publication-scout-index.yml'
+  pull_request:
+    paths:
+      - 'publication_scout/**'
+      - '.github/workflows/publication-scout-index.yml'
+permissions:
+  contents: read
+jobs:
+  index:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.16'
+      - name: Index builder tests
+        run: python publication_scout/tools/test_build_index.py -v
+      - name: Every opportunity and finding has a valid folder; INDEX.md and index.json are current
+        run: python publication_scout/tools/build_index.py --check
