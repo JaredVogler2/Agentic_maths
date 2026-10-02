@@ -163,6 +163,11 @@ certificate search finds no positive certificate for any of them, as it must not
     10 triples and 50 pairs. `bb_progress.py 138 36` reached one after 276 nodes (8 s): `certs/M036_n138.json`,
     moduli in [36, 102] with gaps, 12 triples and 51 pairs. Both are accepted by `verify_certs.sh` and by a third,
     independent definition check. So M = 32 is the only open case with M ≤ 39 (entry below).
+  * **L(32) ∈ {122, 123} (scheduled run, 2026-10-02).** `bb_progress.py 123 32` reached a cover after 164 nodes
+    (5 s): `certs/M032_n123.json`, 56 moduli in [32, 89], accepted by `verify_certs.sh` (Python definition mode and C;
+    88 certificates, 0 failures) and by a third inline definition check. Every n < 122 has an exact LP dual
+    certificate, so L(32) is 122 (= 4M − 6, the LP threshold) or 123. The exact search at n = 122 (`bb_progress.py
+    122 32`) and a single-worker CP-SAT run were started in this run; see the log `bb_122_32.log` when present.
   * **Previously open (before the night run):** M = 32, 34, 36. The LP thresholds are 122, 130 and 138. At the threshold the template, the one-defect
     template and CP-SAT all failed within 300 s. For M = 32 the one-defect template is proved infeasible. So
     L(32) ∈ [122, 125], L(34) ∈ [130, 133] and L(36) ∈ [138, 141]; the upper ends come from the Conjecture 5.1
