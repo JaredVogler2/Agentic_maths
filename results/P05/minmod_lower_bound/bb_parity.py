@@ -12,13 +12,16 @@ certs/M###_n###_bbpar.json if that file exists).  A finished tree is re-checked 
 Usage: bb_parity.py N M            (progress line every 300 s)
        bb_parity.py --check FILE
 """
-import gzip, json, sys, threading, time
+import gzip, json, os, random, sys, threading, time
 from fractions import Fraction as Fr
 from pathlib import Path
 import bb_exact as b
 import parity_cut as pc
 from least_length import check as check_cover
 HERE = Path(__file__).resolve().parent
+# Optional: BBPAR_SEED=k shuffles the order in which children are explored (the tree stays exhaustive).
+_SEED = os.environ.get("BBPAR_SEED")
+_RNG = random.Random(int(_SEED)) if _SEED else None
 
 
 class Cover(Exception):
@@ -54,8 +57,11 @@ def prove(n, M, covered=frozenset(), used=frozenset(), fixes=(), stats=None):
     if cert is not None:
         stats["parity_leaves"] += 1
         return {"leaf": "parity", **cert}
+    order = list(cand[x0])
+    if _RNG:
+        _RNG.shuffle(order)
     children = []
-    for a, m in cand[x0]:
+    for a, m in order:
         newc = covered | frozenset(range(a, n + 1, m))
         children.append({"fix": [a, m], "node": prove(n, M, newc, used | {m}, fixes + ((a, m),), stats)})
     return {"branch_point": x0, "children": children}

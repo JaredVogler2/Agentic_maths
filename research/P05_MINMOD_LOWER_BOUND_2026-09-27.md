@@ -132,7 +132,7 @@ certificate search finds no positive certificate for any of them, as it must not
 **every** 10 ≤ M ≤ 40: **L(32) = 123** and **L(40) = 154**. n = 122 (M = 32) and n = 153 (M = 40) are excluded by
 exact parity-strengthened LP certificates. The parity lemma: the number of classes with an odd number of points is
 ≡ n (mod 2). The same cut replaces the M = 17, n = 64 branch-and-bound proof by a single certificate. The table is
-extended to M ≤ 64 in that file. Every integrality gap found so far ((17, 64), (32, 122), (40, 153), (64, 246)) is a
+extended to every M ≤ 70 in that file. Every integrality gap found so far ((17, 64), (32, 122), (40, 153), (64, 246)) is a
 parity gap. The entries below for M = 32 and M = 40 are kept as the record of the earlier runs.
 `least_length.py` scans n upward from Theorem LB's bound.
 1. If the LP relaxation is infeasible at n, there is no cover at n. `lp_exact.py` re-proves every such step with an
