@@ -301,8 +301,9 @@ length the thesis left open. The run continues for larger M and appends to the s
 2. **L(M) = LP threshold?** Equality holds for 18 ≤ M ≤ 25 and 27 ≤ M ≤ 31, and M = 17 has a gap of 1. M = 26 is
    open with a gap of 0 or 1. `least_length_fast.py`
    extends this to M ≥ 26.
-3. **Lean.** Lemma 1 and Lemma 2 are elementary. A rational-parameter version of Theorem LB (for example
-   M ≤ (31/120)(n + 1) + C) would avoid √10 and suit the repository's Lean CI.
+3. **Lean.** Done 2026-10-02: the rational form "every IRDCS of [1, n] has a modulus m with
+   120m ≤ 31(n + 1) + 260" is kernel-checked (`lean/P05LB/`, `P05.LB.mainLB`, standard axioms only). It gives the
+   same least-length consequence, L(M) > 3.87·M − 9.4. See `research/P05_LB_LEAN_FORMALISATION_2026-10-02.md`.
 
 ## Prior-art status
 The sources checked were Emanuel's thesis Chapter 5 (primary, read 2026-09-27), MPS 2007/2009 (via the earlier
