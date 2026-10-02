@@ -1,6 +1,6 @@
 # Field map
 
-Generated 2026-10-02 20:35 UTC by `tools/build_leads.py`.
+Generated 2026-10-02 22:31 UTC by `tools/build_leads.py`.
 
 | field | subfield | leads | lead IDs |
 |---|---|---|---|
@@ -18,6 +18,7 @@ Generated 2026-10-02 20:35 UTC by `tools/build_leads.py`.
 | Computational physics (rigorous numerics) | Self-avoiding walks; connective constants; transfer-matrix / automaton upper bounds | 1 | PS-L045 |
 | Computational physics (rigorous numerics) / lattice animals | Polyomino growth constant; Klarner–Rivest twig method; convolution recurrences | 1 | PS-L048 |
 | Fair division | Maximin share (MMS) allocations of indivisible items; small-instance negative examples | 1 | PS-L038 |
+| Graph theory | Graph colouring / thickness-two graphs | 1 | PS-L056 |
 | Graph theory | Graph labelling | 1 | PS-L052 |
 | Integer programming / combinatorial optimization structure | Cutting and packing LP gaps (skiving stock / bin covering), not the cutting-stock MIRUP | 1 | PS-L034 |
 | Integer programming / combinatorial optimization structure | Integrality gaps (TSP special cases) | 1 | PS-L030 |
@@ -58,5 +59,5 @@ Generated 2026-10-02 20:35 UTC by `tools/build_leads.py`.
 | Stochastic and manufacturing systems | Stochastic scheduling / MDP structural results with abandonment | 1 | PS-L023 |
 | Supply chain / manufacturing | Process flexibility (chaining) | 1 | PS-L003 |
 
-**Totals:** 55 leads, 24 fields, 53 field/subfield pairs, 40 IE/OR, 49 new (not in earlier repositories).
+**Totals:** 56 leads, 24 fields, 54 field/subfield pairs, 40 IE/OR, 50 new (not in earlier repositories).
 
