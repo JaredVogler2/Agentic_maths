@@ -170,3 +170,5 @@ are exactly the smear-free coarse plans, this is the most concrete route to an a
 
 Labels: gadget lemmas `PROOF_DRAFT` (short algebraic proofs, plus exhaustive checks over the tested ranges);
 coarse feasibility/infeasibility `EXPERIMENTAL` (CP-SAT only).
+
+**Update (same run, later):** the absorber obstruction above was resolved. Runs of triple blocks are absorbed by two low blocks with two full moduli intervals (an explicit four-reversal bijection), and CP-SAT then found coarse plans for K = 45, 46, 49, 50, 53, 54, 57, 58. The resulting explicit family is Theorem M in `research/P05_MPS1_CONSTRUCTION_2026-10-02.md`.
