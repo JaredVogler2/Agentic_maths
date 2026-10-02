@@ -1,0 +1,186 @@
+Queueing Systems (2022) 102:553–556
+https://doi.org/10.1007/s11134-022-09797-0
+
+CORRECTION
+
+
+
+Correction to: Extremal GI/GI/1 queues given two
+moments: exploiting Tchebycheff systems
+
+Yan Chen1         · Ward Whitt1
+
+Received: 26 March 2022 / Revised: 28 March 2022 / Accepted: 28 March 2022 /
+Published online: 16 April 2022
+© Springer Science+Business Media, LLC, part of Springer Nature 2022
+
+
+
+Correction to: Queueing Syst (2021) 97:101–124
+               https://doi.org/10.1007/s11134-020-09675-7
+
+1 The errors
+
+Unfortunately, we have discovered several errors in [2]:
+  (i) Lemma 5 in Sect. 4 is incorrect. A counterexample is given in Sect. 2 below.
+ (ii) Theorem 5 in Sect. 5 is incorrect. It would be correct if we could replace t ≥ −Ma
+      by t ≥ 0 in the condition (39) in Theorem 4, but we are not free to do so, because
+      the condition t ≥ −Ma is required by the increasing convex stochastic order
+      used in Theorem 4.
+(iii) The presentation of Lemma 3 is incorrect, but this is fixable, as explained in Sect.
+      3.
+(iv) Proposition 1 is incorrect, but this is fixable. This proposition becomes correct
+      if the condition g(0) = 0 is added, as holds in the intended Erlang example (E k
+      for k ≥ 2). The correction is needed because (57) in [2] is missing the term
+      g(0)h(t).
+   These errors have serious implications. The error in Lemma 5 invalidates the proofs
+of Theorems 1 and 3. The error in Theorem 5 invalidates the proof of Theorem 2. Thus,
+Theorems 1–3 become conjectures remaining to be proved or disproved.
+   The error in the proof of Theorem 1 invalidates the proof of Theorem 8, which
+invalidates the proof of Theorem 7. However, we have obtained new results, which
+provide a new proof of Theorem 7, as explained in Sect. 4 below.
+
+
+The original article can be found online at https://doi.org/10.1007/s11134-020-09675-7.
+
+B Ward Whitt
+    ww2040@columbia.edu
+    Yan Chen
+    yc3107@columbia.edu
+
+1   Industrial Engineering and Operations Research, Columbia University, New York, USA
+
+
+                                                                                          123
+554                                                         Queueing Systems (2022) 102:553–556
+
+
+2 Counterexample to Lemma 5
+
+We will work with the two-point distributions as defined in Sect. 2.1 of [2]. Assume that
+the mean is m = 1, the upper limit of the support is M = 5 and the squared coefficient
+of variation is c2 = 1. Let X 0 and X u be random variables with the extremal two-
+point cdf’s F0 and Fu , respectively. Then, P(X 0 = 2) = 1/2 = P(X 0 = 0), while
+P(X u = 5) = 1/17 and P(X u = 3/4) = 16/17. It is known that X 0 ≤3−cx X u ,
+as stated in (34) of [2]. Since E[X 0 ] = E[X u ] = 1 and E[X 02 ] = E[X u2 ] = 2, we
+also have X 0 ≤2,2 X u . However, contrary to Lemma 5 in [2], the ordering Y0 ≡
+(X 0 − 3/4)+ ≤2,2 (X u − 3/4)+ ≡ Yu fails to hold. This is easy to see, because Y0
+and Yu are the two-point distribution with P(Y0 = 0) = 1/2 = P(Y0 = 5/4), while
+P(Yu = 0) = 16/17 and P(Yu = 17/4) = 1/17, so that we have a reverse ordering
+of the means: E[Y0 ] = 5/8 > 1/4 = E[Yu ] = E[X u ] − 3/4. For the counterexample
+to the ordering under consideration, note that Y0 + t ≥ 0 and Yu + t ≥ 0 for all t ≥ 0,
+
+                    E[(Y0 + t)2 ] = t 2 + 5t/4 + O(1) and
+                    E[(Yu + t)2 ] = t 2 + t/2 + O(1) as t → ∞,
+
+so that E[(Y0 + t)2 ] > E[Yu + t)2 ] for all t sufficiently large. This contradicts the
+claim of Lemma 5.
+
+
+3 Correcting Lemma 3
+
+Lemma 3 is important because it provides a way to apply the theory of Tchebycheff
+(T ) systems from [4], as briefly reviewed in [1] and Section 3 of [2]. However, in
+the statement of Lemma 3 insufficient care was given to the support of the random
+variable Y with distribution  appearing in (22) of [2]. The support of Y should be
+chosen so that the integrand φ(u) appearing in (21) of [2] is not identically 0 for any
+subinterval of [0, Ma ]. Hence, the support of Y should be changed from [0, ∞) to a
+more general interval, i.e., (22) should be replaced by
+          b                                        b
+                        +
+φ(u) ≡         h((y − u) ) d(y) = h(0)(u) +             h(y − u) d(y), 0 ≤ u ≤ Ma ,
+          a                                          u+
+                                                                                           (1)
+where
+                            − ∞ ≤ a ≤ 0 < Ma ≤ b ≤ ∞,                                      (2)
+
+ is a cdf of a real-valued random variable Y with a continuous positive density
+function over the interval [a, b]. Then, in Lemma 3 of [2] we should replace (25) by
+(2) above. The proof also needs to be adjusted accordingly. In particular, the revised
+proof is:
+
+Proof First, observe that the finite mgf condition implies that all integrals are finite. In
+each case, we can apply Lemmas 1 and 2 of [2] with (1) and (2). To do so, we apply
+the Leibniz rule for differentiation of an integral with (1). Using (2), we have
+
+123
+Queueing Systems (2022) 102:553–556                                                               555
+
+                    b                                     b
+         φ(u) =          h((y − u)+ ) d(y) =                   h(y − u) d(y) + h(0)(u) and
+                    a                                      u
+                         b
+        (1)
+    φ         (u) = −            h (1) (y − u) d(y) − h(0)γ (u) + h(0)γ (u)
+                         u
+                              b
+                   =−                 h (1) (y − u) d(y).                                        (3)
+                                 u
+
+
+   For h(x) ≡ x in condition (i), we have h (1) (x) = 1 for all x, so that
+
+                              b                                      b
+          φ (1) (u) = −                h (1) (y − u) d(y) = −             d(y) = −(1 − (u)),   (4)
+                                 u                                    u
+
+
+so that, by the condition on ,
+
+          φ (2) (u) = γ (u) > 0 and φ (3) (u) = γ (1) (u) < 0 for 0 ≤ u ≤ Ma .                    (5)
+
+From the form of φ (3) (u) in (5), we see that the condition on γ is necessary as well as
+sufficient. We also see that the UB and LB are switched if instead γ (1) (u) > 0.
+   Turning to h(x) = x 2 in condition (ii), we use h (1) (0) = 0 and h (2) (x) = 2 for all
+x with the second line of (3) to get
+
+                          b                                     b
+          φ (2) (u) =                h (2) (y − u) d(y) = 2          d(y) = 2(1 − (u)) > 0,    (6)
+                             u                                   u
+
+
+so that φ (3) (u) = −2γ (u) < 0 for 0 ≤ u ≤ Ma .
+   Conditions (iii) and (iv) are both special cases of condition (v), which implies that
+
+                                                  b
+                                 φ (3) (u) = −         h (3) (y − u) d(y) < 0.                   (7)
+                                                  u
+
+
+                                                                                                   
+                                                                                                   
+
+
+4 Application of Lemma 3 to the higher cumulants
+
+In [3], we have applied the corrected Lemma 3 in [2] to develop new extremal results
+for the higher cumulants of the steady-state waiting time that provide corrected proofs
+of Theorems 7 and 8 in [2]. These bounds for higher cumulants are interesting and
+important because they clearly demonstrate the value of Lemma 3 in [2] and highlight
+its limitation for treating the mean. In particular, the decreasing pdf condition in Lemma
+3 (i) prevents positive results for the mean that we now obtain for the higher cumulants
+from Lemma 3 (ii) and (iii).
+
+                                                                                             123
+556                                                                  Queueing Systems (2022) 102:553–556
+
+
+References
+1. Chen, Y., Whitt, W.: Extremal models for the G I /G I /K waiting-time tail-probability decay rate. Oper.
+   Res. Lett. 48, 770–776 (2020)
+2. Chen, Y., Whitt, W.: Extremal G I /G I /1 queues given two moments: exploiting Tchebycheff systems.
+   Queueing Syst. 97, 101–124 (2021)
+3. Chen, Y., Whitt, W.: Extremal higher cumulants for G I /G I /1 queues given two moments: exploiting
+   Tchebycheff systems. Working paper, Columbia University (2022)
+4. Karlin, S., Studden, W.J.: Tchebycheff Systems; With Applications in Analysis and Statistics, vol. 137.
+   Wiley, New York (1966)
+
+
+Publisher’s Note Springer Nature remains neutral with regard to jurisdictional claims in published maps
+and institutional affiliations.
+
+
+
+
+123
+

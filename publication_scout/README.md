@@ -44,8 +44,9 @@ project, and defines the daily run, reporting and integration rules.
 | `CONTRIBUTION_LOG.md` | who directed / generated / must take responsibility for what |
 | `tools/` | `build_leads.py` (lead pool), `build_index.py` and its tests (opportunity index) |
 
-`DEEP_DIVES/pilots/` is left over from the earlier layout; the first daily run moves its two pilots into their
-opportunity folders.
+The two pilots of the retired `DEEP_DIVES/pilots/` were moved (2026-10-02) into
+`opportunities/PS-L004_open-shop-normality-eta3/work/A0_pilot/` and
+`opportunities/PS-L021_chen-whitt-extremal-gi-gi-1/work/A0_pilot/`.
 
 ## Status labels
 
