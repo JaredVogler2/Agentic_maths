@@ -145,11 +145,11 @@ certificate search finds no positive certificate for any of them, as it must not
   For every M in this range, every n from Theorem LB's bound up to the LP threshold − 1 has an exact LP dual
   certificate. The cover at the threshold was accepted by both the Python and the C verifier.
 
-  | M | 26 | 27 | 28 | 29 | 30 | 31 | 33 | 35 | 37 | 38 | 39 |
-  |---|---|---|---|---|---|---|---|---|---|---|---|
-  | L(M) | **99** | **103** | 107 | 111 | 115 | 119 | **126** | **134** | **142** | **146** | **150** |
-  | 4M − L(M) | 5 | 5 | 5 | 5 | 5 | 5 | 6 | 6 | 6 | 6 | 6 |
-  | found by | defect template, 8 s | defect template, 40 s | CP-SAT | template | template | template | template | template | defect template | defect template | template |
+  | M | 26 | 27 | 28 | 29 | 30 | 31 | 32 | 33 | 35 | 37 | 38 | 39 |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | L(M) | **99** | **103** | 107 | 111 | 115 | 119 | **123** | **126** | **134** | **142** | **146** | **150** |
+  | 4M − L(M) | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 6 | 6 | 6 | 6 | 6 |
+  | found by | defect template, 8 s | defect template, 40 s | CP-SAT | template | template | template | defect template + probing proof at 122 | template | template | defect template | defect template | template |
 
   * **L(26) = 99 and L(27) = 103** were open before this run. The plain template needs r = n − 3(T − M) to be even,
     where T = ⌈(n + 1)/3⌉, so it does not apply at these thresholds. `template_defect.py` keeps the template's
@@ -163,7 +163,14 @@ certificate search finds no positive certificate for any of them, as it must not
     10 triples and 50 pairs. `bb_progress.py 138 36` reached one after 276 nodes (8 s): `certs/M036_n138.json`,
     moduli in [36, 102] with gaps, 12 triples and 51 pairs. Both are accepted by `verify_certs.sh` and by a third,
     independent definition check. So M = 32 is the only open case with M ≤ 39 (entry below).
-  * **M = 32: L(32) ∈ {122, 123} (scheduled run, 2026-10-02).** The one-defect template found covers of length
+  * **M = 32: L(32) = 123 = 4M − 5, settled (scheduled run, 2026-10-02, second session).** The exclusion of
+    n = 122 (the LP threshold, so a third integrality gap after M = 17 and M = 40) has an exact LP-probing proof,
+    `probe/proofs/probe_N122_M032.json.gz` (method below: 2,406 class eliminations + a final witness, 170 s to
+    find). It is accepted by two independent exact checkers, `probe/probe_check.py` (Python `Fraction`) and
+    `probe/probe_check_c.c` (C + GMP, written by a separate agent from the format specification alone). Every
+    n < 122 has an exact LP dual (and the independent re-check from n = M + 1), and the cover of length 123 is
+    below. So the least-length table is now exact for every 10 ≤ M ≤ 39.
+  * *History of M = 32:* L(32) ∈ {122, 123} (scheduled run, 2026-10-02, first session). The one-defect template found covers of length
     124 (`template_defect.py 32 124 1800 1 1`, 1222 s) and **123** (`template_defect.py 32 123 1800 1 1`, 1521 s; the
     follow-up D = 2 run re-solved it in 5.5 s). Certificates `certs/M032_n124_defect.json` (moduli exactly 32..88,
     10 triples, 47 pairs) and `certs/M032_n123_defect.json` (moduli exactly 32..87, 11 triples, 45 pairs; the single
@@ -177,10 +184,37 @@ certificate search finds no positive certificate for any of them, as it must not
     covers in `certs51/`.
   * **M = 40: the second integrality gap (after M = 17).** The LP relaxation is feasible at n = 153, and every smaller
     n has an exact LP dual certificate. CP-SAT reports n = 153 INFEASIBLE in about 2 s. n = 154 is UNKNOWN (300 s),
-    and n = 155 has a cover (`certs/M040_n155.json`, both verifiers). So L(40) ∈ {154, 155}, provided the CP-SAT
-    infeasibility at 153 is confirmed. `bb_exact.py 153 40` did not finish in 50 minutes, so the exclusion of 153
-    is **not** exactly certified. The status is: L(40) ∈ [153, 155] exactly, and L(40) ∈ {154, 155} if CP-SAT is
-    trusted. Next step: a DRAT proof, or a longer branch-and-bound run.
+    and n = 155 has a cover (`certs/M040_n155.json`, both verifiers). **Update (2026-10-02, second session): the
+    exclusion of n = 153 is now exactly certified** by an LP-probing proof (`probe/proofs/probe_N153_M040.json.gz`:
+    4,957 eliminations of the 5,072 classes, then a final witness; 266 s to find), accepted by both independent
+    checkers. So **L(40) ∈ {154, 155} exactly** (previously this relied on CP-SAT). `bb_exact.py 153 40` had not
+    finished in 50 minutes.
+  * **LP-probing proofs (`probe/`, 2026-10-02).** The exact proofs above are linear chains, not trees. Let E be
+    the classes eliminated so far. A class j = (a, m) is eliminated when the residual instance "cover [1, n] minus
+    the points of j, using classes outside E with modulus ≠ m that are disjoint from j" has no cover. The witness is
+    either a residual point with no usable class, or an exact Lemma-1 dual (rational weights on the residual points;
+    the same leaf certificate as `bb_exact.py`). Then no IRDCS contains j. The proof ends with a witness that the
+    classes outside E admit no cover. This is SCIP's root strong-branching fixing, made checkable; floating-point
+    SCIP 11 refutes n = 153, M = 40 at its root node in 4 s in this way (with only clique cuts enabled, it still
+    fixes about 1,990 variables by strong branching at the root).
+    * Generator: `probe/probe_cert.py N M` (one probing round sufficed in every case so far).
+    * Checkers: `probe/probe_check.py` (Python, exact) and `probe/probe_check_c.c` (C99 + GMP, independent, strict
+      JSON parsing). Neither imports repository code. Each was tested on tampered proofs (a changed weight, a deleted
+      or duplicated step, reversed steps, changed n or M, a weakened final witness): all were rejected.
+    * Soundness argument (also given independently by the C checker's author): if an IRDCS S exists, by induction
+      no class of S is ever eliminated, since S minus j would be a residual cover; the final witness then rules out
+      S itself.
+    * Cross-validation: the probing proof of the M = 17, n = 64 gap (`probe_N064_M017.json.gz`, 738 eliminations,
+      12 s) agrees with the earlier 22,778-node `bb_exact.py` tree. A third route also agrees: exact SCIP (exact
+      rational mode, SoPlex/GMP) with a VIPR certificate completed by `viprcomp` and accepted by `viprchk`, plus
+      `vipr/vipr_problem_check.py`, which checks that the certificate states exactly this IRDCS model (21 nodes,
+      6.5 s; the 165 MB certificate is not committed, regenerate with `vipr/run_single.sh 64 17`).
+    * Negative control: on the feasible instance n = 123, M = 32 the generator stops with "no progress" (364
+      eliminations, no proof), as it must.
+    * Exact SCIP + VIPR does **not** scale to M = 40: without cuts in exact mode it explored more than 54,000 nodes
+      on n = 153, and the certificate grew by about 1 MB per node (19 GB before the run was stopped). With
+      conflict analysis on, `viprchk` rejected some aggregated-row steps in small tests (n = 36, M = 10), so
+      `vipr/` turns it off. Clique cuts alone (our own separation, 200 rounds) did not close n = 153.
   * The one-defect model with D = 2 (3 workers, 500 s each) also returned UNKNOWN for M = 32, 34 and 36
     (`template_defect.jsonl`).
 * **M = 28, 29, 30 (`least_length_fast.py`):** L(28) = 107, L(29) = 111, L(30) = 115, i.e. 4M − 5 each time.
@@ -216,7 +250,7 @@ certificate search finds no positive certificate for any of them, as it must not
   1,385 instances have a positive exact gap (`audit/lp_recheck_independent.jsonl`). The range starts at n = M + 1,
   not at Theorem LB's bound, so the lower halves of the entries for M = 26..40 do not depend on Theorem LB, which
   is still a `PROOF_DRAFT`. For n ≤ M no class has two points.
-* For every M in the table except M = 17, the LP relaxation is infeasible at every n < L(M). So L(M) equals the least
+* For every M in the table except M = 17 and M = 32 (and M = 40, whose value is not yet exact), the LP relaxation is infeasible at every n < L(M). So L(M) equals the least
   n at which the LP relaxation is feasible: the integrality gap is zero.
 * For M = 17, the LP is already feasible at n = 64. CP-SAT reports n = 64 INFEASIBLE in about 4 s. CaDiCaL on the
   plain CNF (`drat_minmod.py`) did not finish in 33 minutes, so the run was stopped. The case is instead proved by
