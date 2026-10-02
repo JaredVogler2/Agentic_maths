@@ -1,12 +1,12 @@
-# Deep-dive template (prompt §8, §16)
+# Deep-dive template (`prompts/DAILY_DISCOVERY_PROGRAM.md` §8.1, §8.2, §12)
 
-One file per candidate: `DEEP_DIVES/<PS-Lnnn>_<slug>.md`. Every score needs one sentence of evidence that cites a
-source, a pilot or a computation. Scores without evidence are not allowed.
+One file per opportunity: `opportunities/<PS-Lnnn>_<slug>/deep_dive.md`. Every score needs one sentence of evidence
+that cites a source, a pilot or a computation. Scores without evidence are not allowed.
 
 ## 1. Frozen statement
 Exact question, definitions, quantifiers, parameter ranges, and what counts as a solution / partial result.
 
-## 2. Prior-art audit (§16 steps 1–13)
+## 2. Prior-art audit (§12)
 | step | done? | what was searched / read (inspection level, date) | finding |
 |---|---|---|---|
 | earliest relevant work | | | |
@@ -23,15 +23,16 @@ Exact question, definitions, quantifiers, parameter ranges, and what counts as a
 Openness label: `OPEN_CONFIRMED_AS_OF_YYYY-MM-DD` / `OPENNESS_UNCONFIRMED` / `PRIOR_ART_COLLISION`.
 
 ## 3. Feasibility pilot
-What was run (script path, parameters, seed, runtime) and what it showed. Pilots are exploratory, never results.
+What was run (script path under this folder's `work/`, parameters, seed, runtime) and what it showed. Pilots are
+exploratory, never results.
 
 ## 4. Scores (0–5, each with one evidence sentence)
 
 | criterion | meaning of 5 | meaning of 0 |
 |---|---|---|
 | Novelty opportunity | a clearly documented, recently confirmed gap | known / solved |
-| Publication significance | resolving it would matter to a recognised community | cosmetic |
-| LLM/coding-agent tractability | reasoning + computation plausibly advance it within days | needs a major new theory |
+| Significance / impact if correct | resolving it would matter to a recognised community or a named beneficiary | cosmetic |
+| Agent comparative advantage (§5) | a clear reason an agent with compute succeeds where the field has not | needs a major new theory |
 | Verification strength | exact certificates checkable independently in seconds | unverifiable numerics |
 | Compute feasibility | meaningful progress on 4 CPUs in hours | needs clusters / months |
 | Data accessibility | synthetic or public data suffice | proprietary / wet lab |
@@ -45,4 +46,7 @@ What was run (script path, parameters, seed, runtime) and what it showed. Pilots
 Competition (2024–2026) is recorded separately and enters through "Novelty opportunity" and "Prior-art saturation".
 
 ## 5. Decision
-`PROMOTE` / `KEEP_SCOUTING` / `PARK` / `REJECT`, with the reason and the kill criteria that would stop the project.
+Gates (pass/fail): safety (§3.1), data ethics (§3.2), IP and employment (§3.5), licenses.
+
+`GO` / `KEEP_SCOUTING` / `PARK` / `KILL`, with the reason and the kill criteria that would stop the project. Copy the
+decision into `STATUS.md` and `opportunity.json`.

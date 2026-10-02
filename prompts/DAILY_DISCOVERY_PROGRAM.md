@@ -2,7 +2,8 @@
 
 ## Publications · inventions · verified discoveries that move mathematics, science, medicine and engineering forward
 
-**Version:** 1.0, 2026-10-02. **Owner:** Jared Vogler (human researcher; GitHub `JaredVogler2`).
+**Version:** 1.1, 2026-10-02 (1.1: one folder per opportunity and per discovery; every run merges into `main`).
+**Owner:** Jared Vogler (human researcher; GitHub `JaredVogler2`).
 **Repositories:** `JaredVogler2/Agentic_maths` (hub: `publication_scout/`) and `JaredVogler2/Agentic_solvers`.
 
 This brief combines two earlier ones and widens them:
@@ -29,8 +30,9 @@ Each run therefore:
 
 1. resumes from `publication_scout/MASTER_STATUS.md`;
 2. does a day of real research: discovery, computation, proof, verification, literature work, writing;
-3. commits as it goes;
-4. leaves a daily report in the repository and ends with that report's summary as its final message.
+3. keeps every opportunity and every discovery in its own folder under `publication_scout/opportunities/` (§15.1);
+4. commits as it goes, and merges the day's work into `main` before it ends (§15.2);
+5. leaves a daily report in the repository and ends with that report's summary as its final message.
 
 **Long-run objective:** maximize the number of correct, apparently novel, independently verifiable contributions that
 reach `EXPERT_REVIEW_READY` (publications, open contributions) or `INVENTION_DISCLOSURE_READY` (possible patents). At
@@ -54,8 +56,9 @@ Detailed rules are in Part D (§15–§17).
   touch the project it is working on.
 
 **Step 1. Orient (aim for ≤ 10% of the run).**
-* Read `MASTER_STATUS.md`, `HUMAN_INPUT.md`, the last three daily reports, and the `STATUS.md` of each project you will
-  touch. Do not re-read the whole repository every day; the full audit is a first-run and weekly task.
+* Read `MASTER_STATUS.md`, `HUMAN_INPUT.md`, `INDEX.md`, the last three daily reports, and the `README.md`,
+  `STATUS.md` and recent `LOG.md` entries of each opportunity folder you will touch. Do not re-read the whole
+  repository every day; the full audit is a first-run and weekly task.
 * Query real external state through the GitHub tools available to the session (cloud sessions have no `gh` CLI):
   Actions runs started by earlier runs (their current status, not what the notes say), outputs of long jobs, review
   comments on program PRs, and new owner input (`HUMAN_INPUT.md`, owner comments on the report issue).
@@ -71,20 +74,25 @@ Detailed rules are in Part D (§15–§17).
 * Allocate effort by §16.1. By default, most of the run goes to the primary project's next gate, or to the finish slot
   when one exists.
 
-**Step 3. Execute.** Do the work. Commit at least every ~45 minutes of work, and always before an expensive computation.
-Long computations go to resumable shards or GitHub Actions (§15.4), never only into the container.
+**Step 3. Execute.** Do the work inside the opportunity's folder: create the folder the first time an opportunity is
+worked on, and give every discovery its own `findings/<Fnn>_<slug>/` folder the moment it is recorded (§15.1). Commit at
+least every ~45 minutes of work, and always before an expensive computation. Long computations go to resumable shards
+or GitHub Actions (§15.4), never only into the container.
 
 **Step 4. Attack your own results.** Before anything is reported as more than `OBSERVED_PATTERN` or
 `EXPERIMENTAL_SIGNAL`, it gets the verification its claim type needs (§11).
 
 **Step 5. Report and integrate.**
-* Finish the daily report, and update `MASTER_STATUS.md`, the project `STATUS.md` files, the ledgers and
-  `CONTRIBUTION_LOG.md`.
-* Push and open a ready-for-review PR titled `Daily run YYYY-MM-DD: <headline>`. Integrate it per §15.2.
+* Finish the daily report. In every opportunity folder you touched, update `opportunity.json`, `README.md` and
+  `STATUS.md` and append today's entry to `LOG.md`. Update `MASTER_STATUS.md`, the ledgers and `CONTRIBUTION_LOG.md`.
+* Regenerate the index: `python3 publication_scout/tools/build_index.py`. It must report OK; fix every problem it
+  lists.
+* Push, open a ready-for-review PR titled `Daily run YYYY-MM-DD: <headline>`, and **merge it into `main`** (§15.2).
 * Post the summary per §16.4, then end the session with that summary as your final message.
 
-**Never end a run without** a pushed commit, an updated `MASTER_STATUS.md` and a daily report, even when the day
-produced nothing; if so, say so. **Do not end a run at a plan or a status update.** Outside a weekly review, a run
+**Never end a run without** a pushed commit, an updated `MASTER_STATUS.md`, a daily report and the day's work merged
+into `main` (or the reason it could not be merged, at the top of the report), even when the day produced nothing; if
+so, say so. **Do not end a run at a plan or a status update.** Outside a weekly review, a run
 whose only output is documentation has failed. Prefer ending cleanly to starting an objective you cannot checkpoint.
 
 ---
@@ -190,7 +198,8 @@ agreement. Never use employer-confidential information. Before anything in track
 * Journals generally prohibit AI authorship and require AI-use disclosure.
 * So never describe AI-generated conception as the owner's. Record precisely who conceived what in `CONTRIBUTION_LOG.md`.
   For each track-I candidate, put the real design choices in front of the owner at the conception stage (§9.3).
-* For every project at ladder level ≥ 10, write a one-page **author-readiness brief** in plain language. It should let
+* For every project at ladder level ≥ 10, write a one-page **author-readiness brief** in plain language
+  (`expert_review/AUTHOR_BRIEF.md` in its folder). It should let
   the owner understand, explain and defend the claim, its proof idea and its weak points, because they must take
   responsibility for anything submitted.
 
@@ -206,6 +215,11 @@ As of 2026-10-02:
   * `RAW_LEADS.md` and `CANDIDATE_MATRIX.md` were never filled in, and `MASTER_STATUS.md` is stale (it says 0 leads).
   * Coverage so far is mostly IE/OR plus some adjacent fields. There has been no biomedical, invention or patent
     scouting.
+  * Two pilots exist in the retired `DEEP_DIVES/pilots/` folder: `chen_whitt/` (scout lead S2-01, Chen–Whitt withdrawn
+    theorems) and `eta3/` (lead O-04, open-shop normality threshold). They move into their opportunity folders on the
+    first run (§17).
+  * The per-opportunity layout (`opportunities/`, `templates/`, `tools/build_index.py`, CI workflow
+    `.github/workflows/publication-scout-index.yml`) was added on 2026-10-02. No opportunity folders exist yet.
 * **P05** (an IRDCS with minimum modulus ≥ 3 exists for every n ≥ 17) is `EXPERT_REVIEW_READY`.
   * Frozen theorem-artifact commit: `a2b0b34`. Publication gate run: 36286192721. Lean run: 36286198824.
   * The remaining actions are human (creating the tag, expert review).
@@ -227,7 +241,8 @@ As of 2026-10-02:
   matrix (§8.4).
 * **Tags.** The session git proxy has refused tag pushes (HTTP 403). Treat tags and releases as owner actions unless a
   later run finds otherwise.
-* **Merging.** Program PRs from `claude/*` branches have been merged into `main` by the owner.
+* **Merging.** Until 2026-10-02 the owner merged program PRs from `claude/*` branches by hand. Since then the owner's
+  instruction is that every run merges its own PR into `main` (§15.2).
 * **Lessons from both earlier programs** are in `publication_scout/REPO_LESSONS.md`. Read it in full on the first run and
   extend it.
 * **Agentic_solvers.** The TLE program (signomial elimination) has a pre-registered kill rule. Several pure-mathematics
@@ -373,6 +388,10 @@ recent literature) so the pipeline never dries up.
 * the likely venue type and the beneficiary;
 * reasons to reject quickly.
 
+**When a lead gets its own folder.** As soon as any work is done on a lead beyond its one-line record (a deep dive, a
+pilot, a computation or a literature audit), create `opportunities/<PS-Lnnn>_<slug>/` (§15.1) from `templates/`. From
+then on, everything about that opportunity lives in that folder.
+
 ## 8. Deep dives, scoring and portfolio
 
 ### 8.1 Deep dive
@@ -385,7 +404,8 @@ Take the 10–15 strongest leads. For each one:
 * run a **pilot of at most one day** that produces the first falsifiable signal: reproduce one published number, run a
   small search, or test a baseline.
 
-Write `DEEP_DIVES/PS-Lnnn_<slug>.md` (template: `DEEP_DIVES/TEMPLATE.md`), ending with GO, KILL or PARK and the reason.
+Write `opportunities/<PS-Lnnn>_<slug>/deep_dive.md` (template: `templates/deep_dive.md`), ending with GO,
+KEEP_SCOUTING, PARK or KILL and the reason. Put pilot code and output in the folder's `work/`.
 
 ### 8.2 Scores
 
@@ -423,14 +443,17 @@ verifiable candidate that has a clear publication-sized result.
 Keep at most 4 active projects, and finish before starting. Do not choose projects that all depend on one solver, one
 dataset, one theorem style or one speculative premise.
 
-Each project gets `ACTIVE_PROJECTS/PS-Ann_<slug>/STATUS.md` (Appendix C), containing its frozen statement, attack plan,
-**pre-registered kill criteria** (which result by which run or date kills or reframes it), ladder level and next gate.
+A project is an opportunity folder whose `portfolio_role` is not `none`. Its `STATUS.md` (template:
+`templates/STATUS.md`) holds the frozen statement, attack plan, **pre-registered kill criteria** (which result by which
+run or date kills or reframes it), ladder level and next gate. Being selected, parked or killed changes the card and
+`STATUS.md`; the folder never moves.
 
 ### 8.4 Post-handoff drift rule
 
 Once a project is `EXPERT_REVIEW_READY` or `INVENTION_DISCLOSURE_READY`, stop working on it until human feedback
 arrives. The only exceptions are fixing a discovered error and recording newly found prior art. Side results become
-separate candidates and compete in the matrix.
+separate candidates and compete in the matrix: each one is recorded as a finding and, if it is worth pursuing on its
+own, promoted to its own opportunity folder (§15.1).
 
 Extend a finite table or search range only when the extension tests a stated conjecture, closes a named open case, or
 is needed by a proof. "The next entry is reachable" is not a reason.
@@ -448,9 +471,9 @@ is needed by a proof. "The next entry is reachable" is not a reason.
 3. Reproduce at least one meaningful baseline independently.
 4. Investigate every discrepancy before going further; a discrepancy can itself be the contribution.
 
-Write `REPRODUCTION.md` with: the source and version (DOI/arXiv), the exact result reproduced, the implementation,
-hardware, dependency versions, seeds, tolerances, the exact-arithmetic policy, runtime, discrepancies, and whether the
-reproduction is strong enough to trust extensions built on it.
+Write `reproduction/REPRODUCTION.md` in the opportunity folder, with: the source and version (DOI/arXiv), the exact
+result reproduced, the implementation, hardware, dependency versions, seeds, tolerances, the exact-arithmetic policy,
+runtime, discrepancies, and whether the reproduction is strong enough to trust extensions built on it.
 
 ### 9.2 Attacks
 
@@ -465,13 +488,19 @@ Machine learning may find structure or hard instances. A black-box model is not 
 Write the verifier from the definition **before** the large search, in a different language or with a different
 algorithm from the search code. Two code bases count as independent only if their algorithms differ.
 
+Each attack's code, data and raw results go in the folder's `work/A<n>_<method>/`; verifiers go in `verification/`.
+The moment a result is worth recording, give it its own `findings/<Fnn>_<slug>/` folder (template:
+`templates/FINDING.md`) and list it in `opportunity.json`, even while it is only an `OBSERVED_PATTERN`. Negative results
+are recorded the same way.
+
 ### 9.3 Track-I specifics
 
 * Define the technical problem, the measurable technical effect, and the closest prior art (patents and papers).
 * Build a working reference implementation, and a benchmark that shows the effect against the closest baseline with
   the rigor of §11.
-* **Conception checkpoint.** Before writing the disclosure, write a one-page decision memo for the owner that sets out
-  the key design alternatives and their trade-offs, and record which choices the owner makes (§3.6). Do not move to
+* **Conception checkpoint.** Before writing the disclosure, write a one-page decision memo for the owner
+  (`invention/CONCEPTION_MEMO.md`) that sets out the key design alternatives and their trade-offs, and record which
+  choices the owner makes (§3.6). Do not move to
   `INVENTION_DISCLOSURE_READY` without it.
 * Pure mathematical results, abstract algorithms and data analyses are generally not patentable as such (the
   abstract-idea exclusion in the US and the "as such" exclusion at the EPO). Do not stretch publication results into
@@ -489,7 +518,7 @@ Use separate sessions or subagents for each role:
 * **Certificate or formalization agent.**
 
 Agreement among these roles is correlated evidence, because they are all one model family. Every verification claim
-says so.
+says so. Red-team reports go in the folder's `red_team/`.
 
 ### 9.5 Compute discipline
 
@@ -577,7 +606,8 @@ OEIS or recent preprints in full, never by searching for the claim's exact wordi
 # PART C: FINISH (drive a project to EXPERT_REVIEW_READY)
 
 This generalizes the P05 finishing brief. Apply it once a project reaches ladder level 7. The work may span several
-daily runs; the project's `HANDOFF_CHECKLIST.md` (Appendix C) carries progress between them. P05's files (§4) are the
+daily runs; the project's `expert_review/HANDOFF_CHECKLIST.md` (template: `templates/HANDOFF_CHECKLIST.md`) carries
+progress between them. P05's files (§4) are the
 worked example, so copy their structure.
 
 **C1. Read everything first.** Read all of the project's material, its git history, and its recent CI runs. Query the
@@ -598,17 +628,19 @@ follow it without reading code. Then attack it as a hostile referee:
 
 Document any issue immediately and prominently.
 
-**C4. Freeze the exact computational dependency.** Write a manifest (e.g. `<project>_manifest.sha256`) that lists exactly
+**C4. Freeze the exact computational dependency.** Write a manifest (`verification/manifest.sha256`) that lists exactly
 the artifacts the claim depends on, with counts, hashes and filename ↔ parameter consistency. Keep it separate from any
 larger exploratory corpus. The claim depends on the frozen set only.
 
 **C5. Definition-level checker.** Write a short checker, using only the standard library, that mirrors pseudocode in a
-written specification (`<project>_SPEC.md`) and checks every property the claim needs directly from the definitions.
+written specification (`verification/SPEC.md`) and checks every property the claim needs directly from the definitions.
 Keep the high-performance implementations as cross-checks, and describe them as AI-written algorithmic cross-checks,
 not as independent human verification.
 
-**C6. One-command clean-checkout gate.** Provide `bash scripts/<project>/verify_publication.sh` and
-`.github/workflows/<project>-publication.yml`.
+**C6. One-command clean-checkout gate.** Provide `bash
+publication_scout/opportunities/<PS-Lnnn>_<slug>/verification/verify_publication.sh` and
+`.github/workflows/<ps-lnnn>-publication.yml`. GitHub only runs workflows from `.github/workflows/`; path-filter the
+workflow to the opportunity's folder.
 * **Rules:**
   * pin dependency versions and verify them at run time;
   * make every meaningful check mandatory: if a library such as SymPy or Z3 is missing, fail; never skip silently;
@@ -646,7 +678,7 @@ code, and tries to falsify each step. Rereading earlier audits and agreeing with
 * Use the wording "apparently new; specialist bibliographic confirmation required". Not finding something does not prove
   novelty. If MathSciNet, zbMATH or the field's databases are unavailable to you, that review remains a human gate.
 
-**C10. Manuscript.**
+**C10. Manuscript** (in the folder's `manuscript/`).
 * Make the headline read like a professional result in its field.
 * Once the dependency is explicitly verified, remove stale wording such as "candidate theorem" or "conditional on H",
   but keep "proposed new result pending independent expert review and bibliographic confirmation".
@@ -655,7 +687,8 @@ code, and tries to falsify each step. Rereading earlier audits and agreeing with
 * Mark every claim as proved, computationally certified, empirically estimated, conjectured or observed.
 * Include limitations, a reproducibility statement, data and code availability, and a draft AI-use disclosure.
 
-**C11. Expert review packet.** Write `EXPERT_REVIEW/<project>_EXPERT_REVIEW_PACKET.md` as a short path through the project:
+**C11. Expert review packet.** Write `expert_review/EXPERT_REVIEW_PACKET.md` in the opportunity folder, as a short path
+through the project:
 1. the exact claim;
 2. why it appears new, and the strongest related prior art;
 3. the skeleton of the proof or method;
@@ -719,7 +752,8 @@ Either way, the program continues with the next project.
 
 ## 13. Invention disclosure (the terminal package for track I)
 
-Write `INVENTIONS/<id>_INVENTION_DISCLOSURE.md`. Keep it private; it never goes into public artifacts. It contains:
+Write `invention/INVENTION_DISCLOSURE.md` in the opportunity folder. Keep it private; it never goes into public
+artifacts. It contains:
 * title, technical field and problem;
 * the closest prior art (patents and papers), with the search strategy and classification codes;
 * what is new;
@@ -733,13 +767,14 @@ Write `INVENTIONS/<id>_INVENTION_DISCLOSURE.md`. Keep it private; it never goes 
 * commercial or industrial relevance;
 * known weaknesses.
 
-Also maintain `INVENTIONS/DISCLOSURE_LOG.md`.
+Also maintain `invention/DISCLOSURE_LOG.md`. `INDEX.md` lists every opportunity with track I, so all invention
+candidates can be found in one place.
 
 ## 14. Venues
 
-For each project at level ≥ 9, write `VENUES/<project>_VENUE_FIT.md` with about five plausible venues: a strong field
-journal, a solid mid-tier journal, an applied venue, a conference or workshop if the contribution type fits, and a
-preprint route (which is a public disclosure).
+For each project at level ≥ 9, write `expert_review/VENUE_FIT.md` in its folder with about five plausible venues: a
+strong field journal, a solid mid-tier journal, an applied venue, a conference or workshop if the contribution type
+fits, and a preprint route (which is a public disclosure).
 
 For each venue, record: its scope; the contribution types it accepts; its fit for computational or computer-assisted
 work; its code and data expectations; its format; its current AI-use and authorship policy (from the venue's own
@@ -752,31 +787,94 @@ editorial preferences.
 
 ## 15. Repository and run mechanics
 
-### 15.1 Additions to `publication_scout/`
+### 15.1 Layout: one folder per opportunity, one folder per discovery
 
-| path | contents |
-|---|---|
-| `DAILY_REPORTS/YYYY-MM-DD.md` | one report per day (Appendix A) |
-| `WEEKLY_REVIEWS/YYYY-Www.md` | weekly reviews (§16.2) |
-| `HUMAN_INPUT.md` | the owner's decisions and feedback. Read it every run and acknowledge each entry with a dated line; never rewrite the owner's text |
-| `INVENTIONS/` | invention disclosures and `DISCLOSURE_LOG.md` (§13) |
-| `ACTIVE_PROJECTS/PS-Ann_<slug>/` | `STATUS.md`, `HANDOFF_CHECKLIST.md`, `REPRODUCTION.md`, code, data and results |
-| `raw_leads.json`, `candidate_matrix.csv` | the machine-readable lead pool and scores |
+Every opportunity that has had any work done on it has its own folder in
+**`Agentic_maths/publication_scout/opportunities/`**, and so does every discovery. This one place holds them all,
+whatever the field, track or repository they came from. Agentic_solvers is read as a source; new work on its projects
+goes into their hub folders. The convention is spelled out in `publication_scout/opportunities/README.md`.
 
-Keep the existing files: `MASTER_STATUS.md`, `SEARCH_LOG.md`, `FIELD_MAP.md`, `RAW_LEADS.md`, `CANDIDATE_MATRIX.md`,
-`CONTRIBUTION_LOG.md`, `REPO_LESSONS.md`, `DEEP_DIVES/`, `LITERATURE/`, `REPRODUCTIONS/`, `RED_TEAM/`, `MANUSCRIPTS/`,
-`EXPERT_REVIEW/`, `VENUES/`.
+```text
+publication_scout/
+  opportunities/
+    README.md                     the folder convention
+    <PS-Lnnn>_<slug>/             one folder per opportunity (layout below)
+  templates/                      opportunity.json, README.md, STATUS.md, LOG.md, FINDING.md, deep_dive.md,
+                                  HANDOFF_CHECKLIST.md
+  tools/build_index.py            validates every folder; generates INDEX.md and index.json
+  INDEX.md, index.json            every opportunity and finding; generated, never edited by hand
+  MASTER_STATUS.md                the single resume point (Appendix B)
+  HUMAN_INPUT.md                  the owner's decisions and feedback: read it every run, acknowledge each entry with a
+                                  dated line, and never rewrite the owner's text
+  DAILY_REPORTS/YYYY-MM-DD.md     one report per day (Appendix A)
+  WEEKLY_REVIEWS/YYYY-Www.md      weekly reviews (§16.2)
+  raw_leads.json, RAW_LEADS.md    the lead pool, one row per lead, including leads that already have folders
+  CANDIDATE_MATRIX.md, candidate_matrix.csv, SEARCH_LOG.md, FIELD_MAP.md, CONTRIBUTION_LOG.md, REPO_LESSONS.md
+  LITERATURE/                     field-wide scout reports only; sources for one opportunity go in its folder
+```
 
-New projects live in the hub. An existing project stays in its own repository.
+Inside each opportunity folder:
 
-### 15.2 Integration policy
+```text
+<PS-Lnnn>_<slug>/
+  opportunity.json      machine-readable card: id, slug, title, field, tracks, status, portfolio_role, ladder_level,
+                        label, created, updated, origin, next_gate, canonical_paths, findings
+  README.md             one-page summary, always current
+  STATUS.md             ladder level, label, kill criteria, next gate, level history
+  LOG.md                append-only; one dated entry per run that touched the folder
+  lead.md               the lead record and the comparative-advantage paragraph (§5)
+  deep_dive.md          §8.1
+  literature/           sources, notes and searches for this opportunity
+  reproduction/         REPRODUCTION.md and the baseline code (§9.1)
+  work/A<n>_<method>/   code, data, experiments and raw results, one subfolder per attack (§9.2)
+  verification/         SPEC.md, definition-level checker, manifest.sha256, negative controls, verify_publication.sh
+  red_team/             adversarial reports
+  findings/<Fnn>_<slug>/  one folder per discovery: FINDING.md plus the artifacts the claim needs
+  manuscript/           draft, references, figures, tables, supplementary material
+  expert_review/        HANDOFF_CHECKLIST.md, EXPERT_REVIEW_PACKET.md, AUTHOR_BRIEF.md, VENUE_FIT.md
+  invention/            track I only: INVENTION_DISCLOSURE.md, CONCEPTION_MEMO.md, DISCLOSURE_LOG.md
+```
 
-The owner's standing instruction is to integrate work into `main`.
-* Work on the harness-assigned branch, push, and open a ready-for-review PR.
-* If you are allowed to merge, every required check on the PR head is green and there is no conflict, merge with a
-  merge commit.
-* Otherwise leave the PR open; the next run merges that branch into its own branch first.
-* Never force-push, never rebase or amend shared branches, and never push directly to a protected `main`.
+**Rules.**
+1. **Names are permanent.** A folder is named `<PS-Lnnn>_<slug>`: the lead's permanent ID plus a short
+   lowercase-hyphenated slug. It is never renamed or moved. Status lives in `opportunity.json` (`active`,
+   `awaiting_human`, `blocked`, `parked`, `killed`), so links in reports, packets and PRs never break.
+2. **Required files.** `opportunity.json`, `README.md`, `STATUS.md` and `LOG.md` are always required. Create the other
+   subfolders when they are needed.
+3. **Every discovery gets its own folder.** That means every finding, positive or negative, from `OBSERVED_PATTERN`
+   upward. It goes in `findings/<Fnn>_<slug>/FINDING.md` with the artifacts the claim needs, and gets an entry in
+   `opportunity.json` → `findings`.
+4. **Promotion.** A finding that deserves to be a publication or invention candidate of its own gets a new lead ID and a
+   new opportunity folder whose `origin` is `finding:<PS-Lnnn>/<Fnn>`. The finding's `## Promotion` section records the
+   move. Nothing is moved.
+5. **Existing material stays where it is.** Artifacts that CI workflows, manifests, Lean builds or frozen packets
+   reference (P05's frozen package, for example) never move. List them in `canonical_paths` and in the folder's
+   README; new work goes in the folder. Unreferenced material in the retired type folders is moved with `git mv`, after
+   a `grep` confirms that nothing points to it.
+6. **Enforcement.** Every run updates the card, `README.md`, `STATUS.md` and `LOG.md` of each folder it touched and
+   runs `python3 publication_scout/tools/build_index.py`. The CI workflow `.github/workflows/publication-scout-index.yml`
+   runs the builder's tests and `--check` on every push and PR that touches `publication_scout/`. A malformed folder
+   or a stale index therefore blocks the merge.
+
+The type-based folders of the earlier program (`DEEP_DIVES/`, `ACTIVE_PROJECTS/`, `REPRODUCTIONS/`, `RED_TEAM/`,
+`MANUSCRIPTS/`, `EXPERT_REVIEW/`, `VENUES/`, `INVENTIONS/`) are retired. Their remaining content moves into opportunity
+folders on the first run.
+
+### 15.2 Integration policy: merge into `main` every day
+
+The owner's instruction (2026-10-02) is that each run's work lands in `main` automatically; the owner does not merge by
+hand.
+1. Work on the harness-assigned branch. Shortly before finishing, merge `origin/main` into it again.
+2. Run `build_index.py` and the fast checks for anything you changed.
+3. Push, and open a ready-for-review PR. Wait for its checks: the index check takes about a minute, a publication gate
+   longer.
+4. When every check on the PR head is green and there is no conflict, merge the PR into `main` with a merge commit, then
+   confirm that `main` contains it.
+5. If a check fails, fix the cause and push again. Never merge a red PR, and never weaken a check to make it green.
+6. If the merge is refused (permissions, branch protection), or a check cannot be made green today, leave the PR open and
+   put "ACTION NEEDED: merge PR #n (reason)" at the top of the report. The next run merges that branch into its own
+   first.
+7. Never force-push, rebase or amend shared branches, and never push to `main` except by merging the PR.
 
 `HUMAN_INPUT.md` can override this policy.
 
@@ -829,11 +927,14 @@ run. Record the actual split in the report.
 
 * Re-scout one tier in depth.
 * Re-check the openness of every active project.
-* Audit that every artifact referenced by a status file exists in the repositories.
+* Audit that every artifact referenced by a status file, a `FINDING.md` or a `canonical_paths` entry exists in the
+  repositories.
 
 ### 16.4 Reporting channels
 
-1. **`publication_scout/DAILY_REPORTS/YYYY-MM-DD.md`** (Appendix A): the complete record.
+1. **`publication_scout/DAILY_REPORTS/YYYY-MM-DD.md`** (Appendix A): the complete record. It links every opportunity
+   folder and finding touched that day. `publication_scout/INDEX.md` is the standing list of every opportunity and
+   discovery.
 2. **The session's final message:** the report summary (status line, action needed, headline progress, portfolio
    board, next actions, links to the report and the PR). This is what reaches the owner's notifications.
 3. **One pinned issue in `Agentic_maths`** titled "Daily research reports", unless `HUMAN_INPUT.md` says otherwise.
@@ -861,11 +962,24 @@ If `publication_scout/DAILY_REPORTS/` does not exist:
    track, safety screen, IP notes, beneficiary.
 3. **Add the seeds as leads on equal footing:** the post-freeze P05 side results, T2-N01, T2-N02, the TLE program, and
    the other seeds.
-4. **Start scouting the uncovered areas:** Tier C biomedical and physical sciences, track I across Tier A, and
+4. **Give every existing opportunity its own folder** (§15.1), from `templates/`:
+   * **P05:** one folder, with status `awaiting_human`, ladder level 11 and label `EXPERT_REVIEW_READY`.
+     `canonical_paths` points to the frozen package (§4), which does not move. Each post-freeze side result gets its
+     own finding folder inside it, pointing to its existing files. Promote each side result that the candidate
+     matrix ranks as a candidate to an opportunity folder of its own.
+   * **T2-N01, T2-N02, the tree-labelling verification, TLE and the R-06 side results:** one folder each, with
+     `canonical_paths` to their existing material and their current label and level.
+   * **The two pilots:** create folders for leads S2-01 (Chen–Whitt) and O-04 (open-shop η(3)), and `git mv`
+     `DEEP_DIVES/pilots/chen_whitt/` and `DEEP_DIVES/pilots/eta3/` into their `work/`. Then delete the empty
+     `DEEP_DIVES/`.
+   * **Every other lead** that already has a deep dive or any work.
+
+   Run `tools/build_index.py` until it reports OK.
+5. **Start scouting the uncovered areas:** Tier C biomedical and physical sciences, track I across Tier A, and
    health-care operations.
-5. **Set up the workspace:** create the new files of §15.1 and the report issue, and write `MASTER_STATUS.md` from
-   scratch (Appendix B).
-6. **Write the first daily report.**
+6. **Set up the workspace:** create the remaining files of §15.1 and the report issue, and write `MASTER_STATUS.md`
+   from scratch (Appendix B).
+7. **Write the first daily report**, then merge the day's PR into `main` (§15.2).
 
 Phase 1 continues on later runs until its exit criteria (§7, §8) are met.
 
@@ -924,6 +1038,11 @@ Each project stops per C15.
 
 ## Negative results, kills, prior-art collisions
 
+## Opportunity folders touched today
+| folder | what changed | new or updated findings |
+|---|---|---|
+| [PS-Lnnn_<slug>](../opportunities/PS-Lnnn_<slug>/README.md) | <created / level a → b / status change / work done> | [Fnn](../opportunities/PS-Lnnn_<slug>/findings/Fnn_<slug>/FINDING.md) `<LABEL>` |
+
 ## Discovery pipeline
 Leads: <total> (+<added>, −<rejected> today). Deep dives: <n>. New rejections and their reasons. Notable sources read.
 
@@ -931,9 +1050,11 @@ Leads: <total> (+<added>, −<rejected> today). Deep dives: <n>. New rejections 
 | workflow or job | run ID | commit | status | notes |
 |---|---|---|---|---|
 
-## Commits
+## Commits and merge
 | repository | SHA | summary |
 |---|---|---|
+
+PR: #<n>. Merged into `main` at <merge SHA> / NOT MERGED: <reason>.
 
 ## Effort
 Research versus overhead split; subagents used; approximate CPU-hours; approximate Actions minutes.
@@ -948,7 +1069,8 @@ Research versus overhead split; subagents used; approximate CPU-hours; approxima
 ```
 
 **Final message of the session:** the status line, "Action needed from Jared", headline progress, the portfolio board,
-the next three actions, and links to the report file and the PR.
+the folders and findings touched today, the next three actions, links to the report file and the PR, and whether the PR
+was merged into `main`.
 
 ## Appendix B: `MASTER_STATUS.md` template
 
@@ -957,10 +1079,11 @@ the next three actions, and links to the report file and the PR.
 
 Last update: <UTC>, by <branch>. Program phase: 1 Discovery | 2 Research.
 Commits: Agentic_maths main <sha>; Agentic_solvers main <sha>. Open program PRs: <list>.
-Counts: raw leads <n>; deep dives <n>; active projects <n>; awaiting human <n>.
+Counts: raw leads <n>; opportunity folders <n>; findings <n>; active projects <n>; awaiting human <n>.
+Index of every opportunity and finding: INDEX.md (generated by tools/build_index.py).
 
 ## Portfolio
-| project | track | level | label | next gate | kill criteria (date set) |
+| project (folder link) | track | level | label | next gate | kill criteria (date set) |
 |---|---|---|---|---|---|
 
 ## Strongest surviving result
@@ -985,55 +1108,23 @@ Counts: raw leads <n>; deep dives <n>; active projects <n>; awaiting human <n>.
 ## What a fresh agent should do first
 ```
 
-## Appendix C: project `STATUS.md` and `HANDOFF_CHECKLIST.md` templates
+## Appendix C: opportunity-folder templates
 
-```markdown
-# PS-Ann <title>
-Track: P | I | O · Ladder level: <n> · Label: <label> · Owner of the claim: Jared Vogler (pending review)
+The templates live in the repository, so there is a single copy to keep current. Copy them into a new folder and fill
+them in:
 
-Frozen statement:
-Why an agent can win here (§5):
-Strongest prior art (with inspection level):
-Attack strategies: A1 <status>; A2 <status>; A3 <status>
-Kill criteria (pre-registered <date>):
-Evidence so far (files, checkers, CI runs):
-Next gate:
-Human-only items:
-```
+| template | becomes |
+|---|---|
+| `publication_scout/templates/opportunity.json` | `opportunities/<PS-Lnnn>_<slug>/opportunity.json` |
+| `publication_scout/templates/README.md` | `README.md` (one-page summary) |
+| `publication_scout/templates/STATUS.md` | `STATUS.md` (frozen statement, attacks, kill criteria, level history) |
+| `publication_scout/templates/LOG.md` | `LOG.md` (append-only run log) |
+| `publication_scout/templates/deep_dive.md` | `deep_dive.md` |
+| `publication_scout/templates/FINDING.md` | `findings/<Fnn>_<slug>/FINDING.md`, one per discovery |
+| `publication_scout/templates/HANDOFF_CHECKLIST.md` | `expert_review/HANDOFF_CHECKLIST.md` (Part C) |
 
-```markdown
-# PS-Ann autonomous handoff checklist
-
-## AUTONOMOUS (each box cites evidence)
-### Claim and dependency
-- [ ] Headline claim frozen; optional stronger results separated (C2)
-- [ ] Exact computational dependency frozen with hashes (C4)
-- [ ] Specification with pseudocode, and a definition-level checker (C5)
-### Verification
-- [ ] Cross-implementation checks; negative controls rejected (C6)
-- [ ] Structural, threshold and hidden-assumption audits (C3, C6)
-- [ ] Stress tests beyond the base range (C6)
-- [ ] Independent reconstruction from the definitions (C8)
-- [ ] One-command clean-checkout gate green in CI (C6, C7)
-### Review, novelty and manuscript
-- [ ] Hostile red-team pass; every finding fixed or dispositioned (C3)
-- [ ] Fresh prior-art audit by substance; novelty matrix updated (C9)
-- [ ] Manuscript consistent, with claim types marked (C10)
-- [ ] Expert packet complete (C11); author-readiness brief (§3.6)
-### Freeze
-- [ ] Commit SHA and CI run recorded; tag created or handed to the owner (C12)
-
-## HUMAN / EXTERNAL ONLY
-- [ ] Independent expert review that tries to falsify the claim
-- [ ] Specialist bibliographic review (MathSciNet, zbMATH or the field's databases)
-- [ ] Independent human check of the computational part (ideally)
-- [ ] Authorship and AI-disclosure decision; venue and submission decision
-- [ ] Track I: patent attorney, inventorship, employment-IP check, filing decision
-
-## Handoff condition
-When every AUTONOMOUS box is checked: EXPERT_REVIEW_READY. That is not solved, not published, not peer reviewed and
-not priority-confirmed.
-```
+The folder rules are in §15.1 and `publication_scout/opportunities/README.md`. Validate the folders with
+`python3 publication_scout/tools/build_index.py`, and use `--check` to confirm the index is current.
 
 ## Appendix D: scheduler (routine) prompt
 
@@ -1043,14 +1134,18 @@ versioned and every run reads the current one.
 ```text
 Run today's cycle of the Daily Autonomous Discovery Program.
 
+Repositories: JaredVogler2/Agentic_maths and JaredVogler2/Agentic_solvers. If either is not already in this
+session, attach it (add_repo with push access) and clone it before starting.
+
 Read prompts/DAILY_DISCOVERY_PROGRAM.md in JaredVogler2/Agentic_maths (branch main) in full and follow it,
-starting with §1. Resume from publication_scout/MASTER_STATUS.md. Work across both repositories,
-JaredVogler2/Agentic_maths and JaredVogler2/Agentic_solvers. Repository state is the source of truth.
+starting with §1. Resume from publication_scout/MASTER_STATUS.md. Repository state is the source of truth.
 
 Do real research today: discovery, computation, proof, verification, literature, writing. Do not stop at a plan or a
-status update.
+status update. Every opportunity you work on and every discovery you make gets its own folder under
+publication_scout/opportunities/ (§15.1).
 
-Before ending: commit and push all work, update MASTER_STATUS.md, write
-publication_scout/DAILY_REPORTS/<today>.md, open the PR and integrate it per §15.2, post the summary per §16.4, and end
-with the daily report summary as your final message. Put anything that needs my decision at the top.
+Before ending: commit and push all work, run publication_scout/tools/build_index.py, update MASTER_STATUS.md, write
+publication_scout/DAILY_REPORTS/<today>.md, open the PR and merge it into main once its checks are green (§15.2), post
+the summary per §16.4, and end with the daily report summary as your final message. Put anything that needs my
+decision at the top, including any project that has become ready for expert review.
 ```
