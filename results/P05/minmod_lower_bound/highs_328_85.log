@@ -1,0 +1,68 @@
+Running HiGHS 1.15.1 (git hash: 04024d7): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+MIP has 571 rows; 23326 cols; 76298 nonzeros; 23326 integer variables (23326 binary)
+Coefficient ranges:
+  Matrix  [1e+00, 1e+00]
+  Cost    [0e+00, 0e+00]
+  Bound   [1e+00, 1e+00]
+  RHS     [1e+00, 1e+00]
+Presolving model
+570 rows, 23326 cols, 76297 nonzeros 0s
+570 rows, 23326 cols, 76298 nonzeros 0s
+Presolve reductions: rows 570(-1); columns 23326(-0); nonzeros 76298(-0) 
+Objective function is integral with scale 1
+
+Solving MIP model with:
+   570 rows
+   23326 cols (23326 binary, 0 integer, 0 implied int., 0 continuous, 0 domain fixed)
+   76298 nonzeros
+   Thread count 1 (of 4 threads). Using 1 max workers. Parallel search off
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+     I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+     S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+     Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   0               inf                  inf        0      0      0         0     0.8s
+         0       0         0   0.00%   0               inf                  inf        0      0      4     12817     7.7s
+         0       0         0   0.00%   0               inf                  inf       42     16    203    743337   512.5s
+
+Symmetry detection completed in 0.0s
+Found 1 full orbitope(s) acting on 23204 columns
+
+       100      91         5   0.00%   0               inf                  inf       43     16    434    757494   519.6s
+ T     135       0        15 100.00%   0               0                  0.00%       45     17    434    762424   521.6s
+       137       0        16 100.00%   0               0                  0.00%       45     17    434    762615   521.6s
+
+Solving report
+  Status            Optimal
+  Primal bound      0
+  Dual bound        0
+  Gap               0% (tolerance: 0.01%)
+  P-D integral      0
+  Solution status   feasible
+                    0 (objective)
+                    0 (bound viol.)
+                    1.84741111298e-13 (int. viol.)
+                    0 (row viol.)
+  Timing            521.64
+                    1.66 (Presolve)
+                        MIP    time [calls] = 0.42 [1]
+                        subMIP time [calls] = 1.25 [37]
+                    519.96 (Solve)
+                        MIP    time [calls] = 27.25 [1]
+                        subMIP time [calls] = 492.71 [36]
+                    0.00 (Postsolve)
+                        MIP    time [calls] = 0.00 [1]
+                        subMIP time [calls] = 0.00 [37]
+  Max sub-MIP depth 12
+  Nodes             137
+  Repair LPs        0
+  LP iterations     762615
+                    0 (strong br.)
+                    2037 (separation)
+                    728524 (heuristics)
+RESULT {"n": 328, "M": 85, "solver": "HiGHS 1.15.1", "status": "Optimal", "secs": 521.6, "classes": 23326, "cert": "certs/M085_n328_highs.json"}
