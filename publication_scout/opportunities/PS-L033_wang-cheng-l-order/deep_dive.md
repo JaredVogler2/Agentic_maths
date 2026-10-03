@@ -34,13 +34,31 @@ co-author's posting http://www.columbia.edu/~bc2159/LR5.pdf (published layout, 1
 | exact equations / distinctive numbers searched | yes | GS: "basic l-vector", "l-larger" hazard rate vector parallel system (2026-10-03) | only the source |
 | equivalent formulations / older terminology | partly | "d-larger order" (Wang & Zhao 2016, Math. Methods Statist. 25:145–150, abstract via Kean repository) is a different sufficient order for general n; "reciprocal majorization", "p-larger", "weak majorization" orders (SPL 2017 full text) | no statement equivalent to the l-order conjecture |
 | recent preprints (last 24 months) | yes | WebSearch (extended) for l-order / lr / parallel / exponential / counterexample / 2023–2025; GS with as_ylo=2021 | nothing on this conjecture; arXiv:2506.05773 (LFR extremes) read: does not cite it |
-| theses / dissertations | no | — | not searched (Kean/Columbia theses unlikely) |
-| code and data repositories | no | — | none expected |
+| theses / dissertations | partly | WebSearch "l-order" / Wang Cheng / parallel lr (2026-10-03, continuation) returned no thesis; ProQuest not accessible | none found; not exhaustive |
+| code and data repositories | yes (cursory) | arXiv API queries (abs: "likelihood ratio" AND "parallel system"; "largest order statistic" AND "likelihood ratio"; "hazard rate vector"), 2026-10-03: no 2023–2026 hit on this question | none |
 | author pages / errata | partly | Kean Digital Commons records 843/928/1742/1932/1401 (abstracts); columbia.edu/~bc2159 listing is 403 | no erratum, no follow-up on the l-order |
 | negative results that could rule out the idea | yes | the source's own simulations (n <= 10) | lowers the prior for a counterexample at n <= 10 |
 | source that poses the question verbatim | yes | p.7 quote above | open as of publication |
 | competition | yes | 0 citations; not on any AI-targeted problem list (2026-10-03) | low |
 | "assume it is already solved" | partly | Kochar 2022 Springer chapter "Stochastic Comparisons of Order Statistics" seen as GS snippet only (not read); Balakrishnan–Zhao 2013 survey predates the conjecture | residual risk: a 2023–2026 paper in a journal not indexed by GS citations; judged low |
+
+**Continuation pass (2026-10-03, second agent; recent-resolution check 2023–2026).**
+* Google Scholar "cited by" page for cluster 14255455864607260229 fetched directly: "Sorry, we didn't find any articles
+  that cite" it (result page, 2026-10-03).
+* Crossref is-referenced-by-count = 0 (metadata, re-queried 2026-10-03; index date 2022-09-07, so possibly stale).
+  OpenAlex: cited_by_count 0 (re-queried); the cites: filter query hit the shared rate limit (not completed).
+  Semantic Scholar: DOI not found.
+* WebSearch (extended) `"likelihood ratio" order parallel system exponential components hazard rate vectors "l-order"
+  OR "l-larger" conjecture 2024 OR 2025 OR 2026` and `"l-order" hazard rate "parallel systems" likelihood ratio "Wang
+  and Cheng (2022)"`, plus a standard search for n >= 6 / proof: only the source, its Kean abstract, older n = 2 papers,
+  and unrelated recent work. Nearest recent item: Masoumifard (2025), "Hazard Rate Order Between Parallel Systems With
+  Multiple Types of Scaled Components", Appl. Stoch. Models Bus. Ind., doi:10.1002/asmb.70008 (snippet only; Wiley
+  page 403): about a restricted p-larger order and hr/lr order for scaled multiple-type components; nothing in the
+  snippet concerns the l-order or exponential lr conjecture. UNREAD beyond the snippet (owner action: fetch).
+* Source re-downloaded to the scratchpad (not the repository): sha256 56c967de...4bb735 (matches LOG); pages 2–3
+  rendered and read visually: the definition and eq. (2) quoted in §1 are confirmed with the minus signs.
+* Verdict: no resolution found in 2023–2026 at the levels above. Residual risk: journals not indexed for citations
+  (e.g. Chinese-language venues) and the unread Kochar (2022) chapter. Label stays `OPEN_CONFIRMED_AS_OF_20261003`.
 
 Openness label: `OPEN_CONFIRMED_AS_OF_20261003` (no resolution found; residual risk from un-indexed venues).
 

@@ -4,7 +4,7 @@
 5-edge-cut? This is Conjecture 2.6 as quoted by Graver & Hartung, MATCH 87 (2022) 629–644, from Carr, Wang & Ye,
 Discrete Optim. 13 (2014) 49–54.
 
-**Answer found (2026-10-03, computationally certified, needs blind replication).** No, as stated.
+**Answer found (2026-10-03, computationally certified; F01 blindly replicated by an independent agent, ladder level 5; statement fidelity pending the original 2014 text).** No, as stated.
 * Part (a) fails for 8 fullerenes, all with v ≤ 80: 44:38 (C = 2), 62:1824 (4), 68:6331 (4), 72:10482 (5),
   74:13295 (5), 74:13492 (5), 78:22010 (5), and icosahedral C80 80:31924 (C = 4 against the bound 6). See F01.
 * The equality clause fails at every v = 40, 50, …, 100 (F02).

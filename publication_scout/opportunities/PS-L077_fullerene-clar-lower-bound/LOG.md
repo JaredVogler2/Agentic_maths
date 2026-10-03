@@ -41,3 +41,8 @@
 * 06:01: started v = 112 (T = 10) with the witness pass; see STATUS for whether it finished.
 * 06:28: v = 112 finished. 860 161 graphs, min C = 10 = T (7 graphs), no violators, all witnesses checked (27 min).
   Stopped the chain before v = 114 because of the time budget. F03 renamed to 82-to-112.
+
+## 2026-10-03 (orchestrator, claude/jolly-faraday-jywcwv, ~09:00 UTC)
+* Independent replicator/red team (separate agent, no access to discovery code): all 8 F01 counterexamples CONFIRMED (own spiral windup, Edmonds enumeration + SAT, negative controls). Report: red_team/RED_TEAM_2026-10-03.md. Ladder 3 → 5.
+* Statement fidelity still PROVISIONAL: CWY 2014 full text blocked (403); secondary quotes (Graver–Hartung 2022, Slobodin 2025) contain no restriction on v; C80 Ih fails under every rounding and under IPR restriction.
+* High-value signal recorded (§9.6); owner FYI sent.

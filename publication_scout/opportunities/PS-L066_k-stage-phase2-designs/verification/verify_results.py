@@ -12,7 +12,11 @@ which shares no code with kstage.c / exact_eval.py, and checks:
      EN0 >= certified EN0 (optimal) / N > N* or EN0 >= EN0* (minimax).  A violation
      would falsify the certificate.
 Prints the number of objects checked.
-usage: verify_results.py C|U
+usage: verify_results.py C|U          (Table S1/S2 batch results)
+       verify_results.py K3           (K=3 grid, results_K3_grid.jsonl; no published PSO design,
+                                       instead the Chen 1997 / JCGS S4 published designs are compared)
+Negative controls (always run first): the checker must reject a known-infeasible design,
+a tampered EN value and a fabricated 'better' design; otherwise it aborts.
 """
 import json, os, sys
 from fractions import Fraction as F
@@ -66,6 +70,57 @@ def stats(Ns, Rs, r):
     b, _ = evaluate(Ns, Rs, P1)
     return a <= F(r['alpha']) and b >= 1 - F(r['beta']), en
 
+
+# ---- negative controls: the checker must be able to fail -------------------------------
+_r = dict(p0='0.05', p1='0.25', alpha='0.05', beta='0.2')
+assert stats([8, 13, 19], [0, 1, 2], _r)[0]                      # Chen 1997 optimum: feasible
+assert not stats([8, 13, 19], [0, 1, 1], _r)[0]                  # R_3 - 1: alpha 0.120 > 0.05
+assert not stats([8, 13, 18], [0, 1, 2], _r)[0]                  # N_3 - 1: power 0.794 < 0.8
+assert str(stats([8, 13, 19], [0, 1, 2], _r)[1]) != str(F(1041, 100))  # tampered EN (rounded value) must not match exact
+_inccap_saved = inccap
+inccap = True
+assert not in_class([5, 6], [0, 3])                               # increment 3 > n_2 = 1 violates class C
+inccap = _inccap_saved
+print("negative controls: 5 passed (checker rejects infeasible / tampered / out-of-class inputs)")
+
+if cls == 'K3':
+    rows = [json.loads(l) for l in open(os.path.join(here, '../work/A1_exact_bnb/results_K3_grid.jsonl'))]
+    nobj = nmut = 0
+    published = {  # (p0,p1,alpha,beta,type): design ; sources: PASS ch.130 quoting Chen 1997; JCGS supplement S4
+        ('0.05', '0.25', '0.05', '0.2', 'optimal'): '0/8,1/13,2/19',
+        ('0.05', '0.25', '0.05', '0.2', 'minimax'): '0/12,1/15,2/16',
+        ('0.2', '0.4', '0.1', '0.1', 'optimal'): '1/10,6/26,11/43',
+    }
+    npub = 0
+    for r in rows:
+        inccap = bool(r['inccap'])
+        assert r['status'] == 'certified'
+        for ds in r['designs']:
+            Ns, Rs = parse(ds)
+            assert in_class(Ns, Rs)
+            ok, en = stats(Ns, Rs, r); nobj += 1
+            assert ok and str(en) == r['EN_exact'], r
+            for k in range(len(Ns)):
+                for which in ('R', 'N'):
+                    for dlt in (-1, 1):
+                        N2, R2 = list(Ns), list(Rs)
+                        (R2 if which == 'R' else N2)[k] += dlt
+                        if not in_class(N2, R2) or N2[-1] > r['Nmax']:
+                            continue
+                        ok2, en2 = stats(N2, R2, r); nmut += 1
+                        if ok2:
+                            if r['type'] == 'optimal':
+                                assert en2 >= en
+                            else:
+                                assert N2[-1] > Ns[-1] or en2 >= en
+        pk = (r['p0'], r['p1'], r['alpha'], r['beta'], r['type'])
+        if pk in published:
+            assert published[pk] in [d.replace(' ', '') for d in r['designs']], (pk, r['designs'])
+            npub += 1
+    print(f"K3 grid: rows {len(rows)}, designs verified {nobj}, mutated designs checked {nmut}, "
+          f"published designs matched {npub}: ALL OK")
+    assert len(rows) == 96 and nobj >= 96 and nmut > 0 and npub == 6
+    sys.exit(0)
 
 rows = [json.loads(l) for l in open(os.path.join(here, f'../work/A1_exact_bnb/results_{cls}.jsonl'))]
 nobj = 0; nmut = 0

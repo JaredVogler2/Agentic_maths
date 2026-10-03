@@ -1,6 +1,6 @@
 # PS-L077 status
 
-Track(s): P, O · Ladder level: 3 · Label: `VERIFIED_FINITE_RESULT` · Status: active · Role: secondary · Lead class
+Track(s): P, O · Ladder level: 5 · Label: `VERIFIED_FINITE_RESULT` · Status: active · Role: secondary · Lead class
 (brief §5.1): class 4 (published conjecture, exact small-case check), plus class 2 (scale)
 Responsible human: Jared Vogler · Conception record: n/a (track P) · provenance: AI-core computation, directed by the
 program's lead record
@@ -69,3 +69,6 @@ blind replication of the 8 certificates.
 | 2026-10-03 | 0 → 1 | openness check: conjecture stated open in GH 2022 (FULL); no refutation found in searches, citation lists, or the Fowler et al. / Witek papers |
 | 2026-10-03 | 1 → 2 | baseline reproduced: Witek–Podeszwa 2024 Table 1 histograms (n = 52..70) and Fowler et al. Table 1 minima (n ≤ 84) recomputed exactly |
 | 2026-10-03 | 2 → 3 | signal: 8 certified counterexamples (F01), with three solvers and an independent verifier with controls |
+| 2026-10-03 | 3 → 5 | red team + blind replication (red_team/RED_TEAM_2026-10-03.md): all 8 F01 graphs rebuilt from spirals with independent code, Clar numbers recomputed by Edmonds enumeration and SAT (CaDiCaL), 24 mutated covers rejected, C60/C70 controls; spirals canonical; isomer counts match OEIS A007894 for v=20..112. F02, F03 not independently replicated. Statement fidelity PROVISIONAL (original CWY text not obtained). Correlated agent evidence. |
+
+High-value signal: 2026-10-03, F01 (published Carr–Wang–Ye conjecture fails at v = 44..80, incl. C80 Ih; failing minima already in Fowler et al. 2026 Table 1, so novelty class = literature identification + certified verification), next milestone: statement fidelity against the original 2014 text (owner, ~5 min), then F02/F03 replication and a short-note draft.
