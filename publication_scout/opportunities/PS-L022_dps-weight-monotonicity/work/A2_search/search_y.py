@@ -25,21 +25,32 @@ from fmi import fmi_system_float  # noqa: E402
 
 
 def y_and_ratios(lam, mu, g):
+    """Return (d, r, D, T): d_j = y_j - y_{j+1} from the differenced y-system (well conditioned as rho -> 1, since the
+    generator L kills constants), r_m = D_m/P_m and D_m = sum_{i<=m<j} K_ij (y_i - y_j)."""
+    M = len(lam)
     A, b, den = fmi_system_float(lam, mu, g)
     T = np.linalg.solve(A, b)
-    w = np.linalg.solve(A.T, lam)
-    y = mu * w / lam
-    M = len(lam)
-    K = np.outer(lam, lam) * np.outer(g, g) * (T[:, None] + T[None, :]) / den ** 2
+    rho_k = lam / mu
+    rho = rho_k.sum()
+    th = mu * g
+    P = th[:, None] / (th[:, None] + th[None, :])          # p_jk = theta_j/(theta_j+theta_k)
+    Q = rho_k[None, :] * P                                  # q_jk = rho_k p_jk
+    np.fill_diagonal(Q, 0.0)
+    L = np.diag(Q.sum(axis=1)) - Q
+    Dm = np.eye(M - 1, M) - np.eye(M - 1, M, k=1)           # (Dm v)_j = v_j - v_{j+1}
+    V = np.triu(np.ones((M, M - 1)))                        # y = y_M 1 + V d  (y_j = y_M + sum_{k>=j} d_k)
+    d = np.linalg.solve((1 - rho) * np.eye(M - 1) + Dm @ L @ V, Dm @ mu)
+    ycen = V @ d                                            # y - y_M 1 (differences only)
+    K = np.outer(rho_k, rho_k) * P * P.T * (T[:, None] + T[None, :])
     r = []
     D = []
     for m in range(1, M):
         sub = K[:m, m:]
-        diff = y[:m, None] - y[None, m:]
-        Dm = float((sub * diff).sum()); Pm = float((sub * np.abs(diff)).sum())
-        D.append(Dm)
-        r.append(Dm / Pm if Pm > 0 else 1.0)
-    return y, np.array(r), np.array(D), T
+        diff = ycen[:m, None] - ycen[None, m:]
+        Dv = float((sub * diff).sum()); Pv = float((sub * np.abs(diff)).sum())
+        D.append(Dv)
+        r.append(Dv / Pv if Pv > 0 else 1.0)
+    return d, np.array(r), np.array(D), T
 
 
 def decode(z, M, unordered):
@@ -47,7 +58,7 @@ def decode(z, M, unordered):
     k = 0
     a = z[k:k + M - 1]; k += M - 1
     mu = np.exp(np.r_[0.0, np.cumsum(-np.abs(a))])          # non-increasing, mu_1 = 1
-    rho = 1 / (1 + np.exp(-z[k])); k += 1
+    rho = (1 - 1e-9) / (1 + np.exp(-z[k])); k += 1
     s = np.exp(z[k:k + M] - np.max(z[k:k + M])); k += M
     s = s / s.sum()
     lam = s * rho * mu
@@ -89,12 +100,12 @@ def main():
         if lam.min() <= 1e-300:
             continue
         try:
-            y, r, D, T = y_and_ratios(lam, mu, g)
+            d, r, D, T = y_and_ratios(lam, mu, g)
         except np.linalg.LinAlgError:
             continue
         n += 1
-        tol = 1e-12 * np.abs(y).max()
-        if np.any(np.diff(y) > tol):
+        y = d
+        if np.any(d < -1e-12 * np.abs(d).max()):
             n_nonmono += 1
         if r.min() < 0:
             n_neg += 1

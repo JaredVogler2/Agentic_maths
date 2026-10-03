@@ -15,7 +15,7 @@ This script checks both formulas exactly against the full DP (A1) and then evalu
   A: r >= (mu2+1) M(n)      B: r L(n; mu1, mu2) + E[...] >= 1
 for large n on a grid of (mu1, mu2), reporting sup_n (mu2+1) M(n) and the B-threshold sup_n (1 - E[...])/L(n; mu1,mu2),
 compared with the (C) threshold max(mu2/mu1, (mu2+1)/(mu1+1)).
-Usage: python3 strip_formulas.py check | scan NMAX
+Usage: python3 strip_formulas.py check | scan NMAX | scan_np NMAX
 """
 import sys
 from fractions import Fraction as Fr
@@ -106,5 +106,52 @@ def scan(nmax):
 if __name__ == "__main__":
     if sys.argv[1] == "check":
         check()
-    else:
+    elif sys.argv[1] == "scan":
         scan(int(sys.argv[2]))
+
+
+def scan_np(nmax, grid):
+    """Vectorised float64 screen of the edge thresholds T_A(n) = (mu2+1) M(n) and T_B(n) = (1 - E_B(n))/L1(n),
+    n = 1..nmax, against T_C = max(mu2/mu1, (mu2+1)/(mu1+1)).  Screening only (float64)."""
+    import numpy as np
+    out = []
+    ns = np.arange(1, nmax + 1)
+    for mu1 in grid:
+        for mu2 in grid:
+            if mu1 == mu2:
+                continue
+            L2 = np.array(L_seq(nmax, mu2, mu1, 1.0))   # L(k; mu2, mu1), k = 0..nmax
+            L1 = np.array(L_seq(nmax, mu1, mu2, 1.0))   # L(k; mu1, mu2)
+            S2 = np.concatenate([[0.0], np.cumsum(np.log(ns / (ns + mu2)))])
+            S1 = np.concatenate([[0.0], np.cumsum(np.log(ns / (ns + mu1)))])
+            TA = np.empty(nmax); TB = np.empty(nmax)
+            for n in range(1, nmax + 1):
+                k = np.arange(1, n + 1)
+                p2 = np.exp(S2[n] - S2[k]) * mu2 / (k + mu2)       # P(K'_2(n) = k), k >= 1
+                p1 = np.exp(S1[n] - S1[k]) * mu1 / (k + mu1)       # P(K'_1(n) = k)
+                M = L2[n] - np.dot(p2 * k / n, L2[k - 1])
+                EB = np.dot(p1 * k / n, mu1 / (mu1 + k - 1))
+                TA[n - 1] = (mu2 + 1) * M
+                TB[n - 1] = (1 - EB) / L1[n]
+            TC = max(mu2 / mu1, (mu2 + 1) / (mu1 + 1))
+            mono_A = bool(np.all(np.diff(TA) >= -1e-12) or np.all(np.diff(TA) <= 1e-12))
+            mono_B = bool(np.all(np.diff(TB) >= -1e-12) or np.all(np.diff(TB) <= 1e-12))
+            out.append(dict(mu1=mu1, mu2=mu2, TC=TC, supA=float(TA.max()), argA=int(TA.argmax()) + 1,
+                            supB=float(TB.max()), argB=int(TB.argmax()) + 1, monoA=mono_A, monoB=mono_B,
+                            excessA=float(TA.max() / TC - 1), excessB=float(TB.max() / TC - 1)))
+    return out
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "scan_np":
+    import json
+    nmax = int(sys.argv[2])
+    grid = [0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 0.85, 0.95, 1.0, 1.05, 1.2, 1.5, 2, 3, 5, 8, 13, 20, 50]
+    res = scan_np(nmax, grid)
+    json.dump(res, open("scan_np_n%d.json" % nmax, "w"), indent=1)
+    worst = sorted(res, key=lambda d: -max(d["excessA"], d["excessB"]))
+    print("edge-threshold scan (float64, n <= %d): %d (mu1, mu2) pairs; max relative excess over the (C) threshold:"
+          " A %.3e, B %.3e; non-monotone sequences: A %d, B %d"
+          % (nmax, len(res), max(d["excessA"] for d in res), max(d["excessB"] for d in res),
+             sum(not d["monoA"] for d in res), sum(not d["monoB"] for d in res)))
+    for d in worst[:6]:
+        print("   ", {k: (round(v, 6) if isinstance(v, float) else v) for k, v in d.items()})

@@ -1,0 +1,53 @@
+# F07 Common lifetime rate (γ1 = γ2): the edges reduce to explicit sequences; Conjecture 1(ii) proved on the edge n2 = 1
+
+Opportunity: PS-L023 · Date found: 2026-10-03 · Label: `PROOF_DRAFT` (edge n2 = 1, and the edge-A identity);
+edge n1 = 1: `VERIFIED_FINITE_RESULT` (symbolic for small n, all parameters) + `OBSERVED_PATTERN` (float, n ≤ 600) ·
+Track(s): P
+
+## Claim
+Assume γ1 = γ2 (normalised to 1), r = w1/w2, a = µ1, b = µ2.
+1. **Edge B (n2 = 1), proof draft.** While SP1 is optimal below on the edge,
+   Δ(n,1) = w2 (n/(a+n)) [r Q(n) − 1], where Q(n) = (a+n)L(n; a, b)/n satisfies
+   Q(n) = (a+n)[(n−1)Q(n−1) + a]/[(n+b)(a+n−1)], Q(1) = (a+1)/(b+1). Q(n) always lies between a/b and
+   (a+1)/(b+1) (elementary induction). Hence **if (C) holds, SP1 is optimal from every initial state (n, 1)**. This is
+   the γ1 = γ2 analogue of half of Argon–Ziya–Righter's Proposition 7 (which treats w1 = w2).
+2. **Edge A (n1 = 1), reduction (proof draft of the identity).** While SP1 is optimal below on the edge,
+   Δ(1,n) = w2 [ r/(b+1) − M(n) ]. Here M(n) = L(n) − U(n) is given by the explicit recursions
+   L(n) = n(L(n−1) + b/(b+n−1))/(n+a) and U(n) = ((n−1)U(n−1) + b L(n−1))/(n+b) (L(0) = U(1) = 0).
+   (b+1)M(1) = (b+1)/(a+1) (C2) and (b+1)M(n) → b/a (C1). So on edge A the conjecture is equivalent to
+   (b+1)M(n) ≤ max(b/a, (b+1)/(a+1)) for all n.
+3. **Edge A evidence.** For n = 1..10 the sign structure (b+1)M(n) − b/a = (a−b)·(positive) and
+   (b+1)M(n) − (b+1)/(a+1) = (b−a)·(positive) holds as an identity of rational functions with non-negative
+   coefficients, for **all** a, b > 0 (`edgeA_symbolic.py`). So the edge-A inequality is proved for n ≤ 10 and every
+   parameter value. A float64 screen over 380 (a, b) pairs (0.02..50) and n ≤ 600 found every threshold sequence
+   monotone, with its supremum at an endpoint (max relative excess 2.2e−15, i.e. rounding).
+
+## Evidence
+`DERIVATION.md` (this folder). `work/A4_strip_reduction/strip_formulas.py` (`check`: both edge identities equal the
+exact DP at 322 states; the edge-B closed form, the Q recursion and the Q bound: 690 exact checks; `scan_np 600`:
+float screen). `work/A4_strip_reduction/edgeA_symbolic.py` (sympy identities, output in LOG.md and
+`edgeA_symbolic_output.txt`).
+
+## Verification
+Identities checked exactly against the full DP (a different computation). The induction for edge B was written by
+the agent and re-derived symbolically (Q recursion, D(n) recursion) and numerically (690 exact checks). Not yet
+red-teamed by a separate session. Correlated-verification caveat applies.
+
+## Novelty
+No edge result for γ1 = γ2 was found in S1–S4. S1 says that for homogeneous lifetimes "no such conjecture has been
+stated", and AZR's Prop. 7 covers only w1 = w2. Novelty class: new result (candidate), pending red team, expert
+review and the S15 gap (Jacobson et al. 2012 not read).
+
+## Caveats and open questions
+* Only the edges are covered; interior states are supported by F02's finite grid only.
+* Edge A for all n is open. The symbolic pattern suggests a betweenness invariant for the 2-D linear recursion
+  (L, U).
+* The proof assumes γ1 = γ2 exactly (exchangeability). The w1 = w2 edges are AZR's Prop. 7.
+
+## Provenance
+Agent session 2026-10-03 (PS-L023 research agent). Reproduce: `cd work/A4_strip_reduction && python3
+strip_formulas.py check && python3 strip_formulas.py scan_np 600 && python3 edgeA_symbolic.py 10`. Disclosure status:
+private.
+
+## Promotion
+Not promoted. Together with F04 this could form the core of a note on Conjecture 1. Decide after the red team.

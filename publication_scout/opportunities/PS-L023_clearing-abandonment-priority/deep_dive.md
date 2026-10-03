@@ -84,3 +84,46 @@ Total compute today: about 1 CPU-hour on one core (exact grids ~45 min; everythi
 * **A4 edge reduction** (`work/A4_strip_reduction/`): for γ1 = γ2 the two edges n1 = 1 and n2 = 1 reduce to explicit
   one-variable sequences (F07). A float scan of their suprema against the (C) threshold is part of F07.
 Pilots are exploratory; only the exact computations count as results.
+
+## 4. Scores (0–5, each with one evidence sentence)
+
+| criterion | score | evidence |
+|---|---|---|
+| Novelty opportunity | 4 | Conjecture 1 is posed as open in S1 §3 (OR 2023), and its w1 = w2 part since S3 p. 317 (2008). No citing work resolves it (S5–S9 read for context, 2026-10-03). The unread Jacobson et al. 2012 keeps this below 5. |
+| Significance / impact if correct | 5 | F04 answers Conjecture 1(i), a part named in print by Chen–Gayon–Lemaire (OR 71(5), 2023, §3), and F07 settles (ii) on the edge n2 = 1 for γ1 = γ2. (i) is the easier half; full (ii) remains open. |
+| Agent comparative advantage | 4 | The exact DP made the asymptotic mechanism visible within hours. F04 and F07 came from explicit formulas checked exactly against the DP at hundreds of states. Proving (ii) in the interior needs a structural idea. |
+| Verification strength | 4 | Exact rational certificates checked by a second algorithm (0 mismatches on 1,870 comparisons), symbolic identities, and short elementary proofs. The proofs still need human review. |
+| Compute feasibility | 5 | Every result ran on one core: three exact grids of 8,034 points (~45 min in total), everything else in seconds. |
+| Data accessibility | 5 | Synthetic model; no data needed. |
+| Time to first falsifiable result | 5 | Table 1 was reproduced exactly within the first hour of the run. |
+| Path to minimum publishable unit | 4 | A note giving (i), the γ-common edge results and exact verification of (ii) is publishable without a full proof of (ii); F04 and F07 are separable findings. |
+| Prior-art saturation risk (5 = low) | 4 | Small community (Gayon/Lemaire, Argon/Ziya). Risks: unpublished proofs by the authors (S2 mentions three-job sufficiency and necessity with preemption) and the unread Jacobson 2012. |
+| Venue fit | 4 | Operations Research Letters, PEIS, Queueing Systems, or an OR technical note answering the OR note. |
+| Reproducibility | 5 | Every result regenerates with one command in seconds to ~16 minutes (`work/*/`, `verification/`); no CI gate yet. |
+| Human-expert dependency (5 = low) | 3 | An applied-probability expert must check F04 and F07 and judge whether (i) alone is worth a note. |
+
+Competition (last 24 months, checked 2026-10-03): only passing citations of S1 (S5–S7); nothing on any AI-targeted
+list. Lead class (brief §5.1): rank 4 (queueing conjecture), but the finite parts are rank-1 style exact re-checks.
+Gates for track P pass (comparative advantage 4 ≥ 3, verification 4 ≥ 3).
+EV per run (ordinal): P(correct and novel) for F04/F07 is moderate-high (~0.6; short proofs, small community), value is
+a short note (medium), P(terminal) ~0.5, and 3–5 further runs are expected (red team, edge A for all n, write-up). EV is
+above that of a typical rank-4 lead because the finite parts are already certified.
+
+## 5. Decision
+Gates: safety pass (§3.1, pure applied probability); data ethics n/a (§3.2); IP/employment none apparent (§3.5);
+licences: S1/S3/S4 PDFs read from the scratchpad only, not stored (HAL licence `hal-authorisation-v1`).
+
+High-ceiling test (§5.1): posed verbatim in print by outside researchers (yes); finite witness for "no" (yes: a
+counterexample would be a finite certificate); exact verifier in one run (yes); small community (yes); stepping
+stones publish (yes: F04, F07). The "yes" direction of (ii) needs a proof for all states, not a finite object, so the
+lead is a reasonable but not ideal high-ceiling target. Not added to the shortlist by this run; the orchestrator
+decides.
+
+**GO** (track P; portfolio role left as `none` for the orchestrator; this run recommends `secondary`). Reason:
+conjecture part (i) has a proof draft (F04). Part (ii) holds on 8,034 exact grid points and 4,000 random rational
+boundary points with no counterexample (F02, F03, F05, F06). Its γ1 = γ2 case reduces on the edges to explicit
+sequences, with one edge proved (F07). The next steps are well-defined and cheap.
+Kill criteria: (a) prior published resolution of (i) or of the γ1 = γ2 edge results → PRIOR_ART_COLLISION for that
+finding; (b) a red-team error in F04/F07 that cannot be repaired → FALSIFIED for that finding; (c) no progress on
+edge A for all n, or on any interior structure, within 3 further runs → PARK the proof attempt and package F04 + F07 +
+the grids as a note.

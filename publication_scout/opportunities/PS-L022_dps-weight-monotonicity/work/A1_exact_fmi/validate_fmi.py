@@ -183,7 +183,39 @@ def v6():
     return n
 
 
+def v7():
+    """A0 Lemma 4: dE[N]/dx_m = sum_{i<=m<j} K_ij (y_i - y_j), y_k = mu_k w_k / lam_k, A^T w = lam, and the theta-form
+    of the y-system: (1-rho) y_j + sum_k rho_k theta_j/(theta_j+theta_k) (y_j - y_k) = mu_j, theta = mu g (exact)."""
+    from fmi import fmi_system_exact, solve_exact
+    n = 0
+    for M in (2, 3, 4):
+        for _ in range(15):
+            lam, mu = rand_instance(M)
+            g = [rand_frac(0.02, 3.0) for _ in range(M)]
+            A, b = fmi_system_exact(lam, mu, g)
+            T = solve_exact(A, b)
+            AT = [[A[j][i] for j in range(M)] for i in range(M)]
+            w = solve_exact(AT, lam)
+            y = [mu[k] * w[k] / lam[k] for k in range(M)]
+            rho = sum(l / m for l, m in zip(lam, mu))
+            th = [mu[k] * g[k] for k in range(M)]
+            for j in range(M):
+                lhs = (1 - rho) * y[j] + sum((lam[k] / mu[k]) * th[j] / (th[j] + th[k]) * (y[j] - y[k]) for k in range(M))
+                assert lhs == mu[j]
+            _, _, grad = EN_and_grad_float([float(v) for v in lam], [float(v) for v in mu], [float(v) for v in g])
+            for m in range(1, M):
+                s = Fr(0)
+                for i in range(m):
+                    for j in range(m, M):
+                        K = lam[i] * lam[j] * g[i] * g[j] * (T[i] + T[j]) / (mu[i] * g[i] + mu[j] * g[j]) ** 2
+                        s += K * (y[i] - y[j])
+                assert abs(float(s) - grad[m - 1]) <= 1e-9 * (abs(float(s)) + 1e-12), (float(s), grad[m - 1])
+                n += 1
+    print(f"V7 Lemma 4 (K-form of the derivative, exact) and theta-form of the y-system: {n} cuts OK")
+    return n
+
+
 if __name__ == "__main__":
-    total = v1() + v2() + v3() + v4() + v5() + v6()
+    total = v1() + v2() + v3() + v4() + v5() + v6() + v7()
     assert total > 0
     print(f"ALL FMI VALIDATIONS PASSED ({total} checks)")

@@ -50,3 +50,34 @@ sequences would prove (ii) on the edges for γ1 = γ2, the analogue of Argon–Z
 ## Checks
 `work/A4_strip_reduction/strip_formulas.py check`: both identities equal the exact DP value at 322 edge states (5
 parameter vectors, n ≤ 40, while SP1 is optimal below). The float scan of T_A and T_B is in F07's FINDING.md.
+
+## Edge B is proved (γ1 = γ2): simplification and induction
+**Simplification.** E_B(n) = E[(K'/n) µ1/(µ1+K'−1)] is the probability that, under SP1 from (n,1), the lone type-2
+job is eventually served. By the ψ computation this equals ψ(n−1) = µ1/(µ1+n). Hence, while SP1 is optimal below on
+the edge,
+  Δ(n,1) = w2 [ r L1(n) − n/(µ1+n) ],  L1(n) = L(n; µ1, µ2).
+Checked exactly against the DP and against the distributional formula (690 checks, `strip_formulas.py`, log in LOG.md).
+
+**Recursion.** Let a = µ1, b = µ2 and Q(n) = (a+n) L1(n)/n, so Δ(n,1) = w2 (n/(a+n)) [r Q(n) − 1]. From
+L1(n) = (n/(n+b)) (L1(n−1) + a/(a+n−1)):
+  Q(n) = (a+n) [ (n−1) Q(n−1) + a ] / [ (n+b)(a+n−1) ],  Q(1) = (a+1)/(b+1),  Q(n) → a/b.
+With D(n) = Q(n) − a/b this becomes
+  (n+b)(a+n−1) D(n) = (a+n)(n−1) D(n−1) + a(b−a)/b,  D(1) = (b−a)/(b(b+1)).
+
+**Lemma (betweenness).** For all n ≥ 1, D(n) lies between 0 and D(1), i.e. Q(n) lies between a/b and (a+1)/(b+1).
+*Proof.* If a = b then D ≡ 0. If a < b: the forcing term a(b−a)/b is > 0, so D(n−1) ≥ 0 ⇒ D(n) > 0; and
+D(n−1) ≤ D(1) ⇒ D(n) ≤ D(1) ⇔ a(b−a)/b ≤ [ (n+b)(a+n−1) − (a+n)(n−1) ] D(1) = [ b(a+n−1) + a ] (b−a)/(b(b+1))
+⇔ a(b+1) ≤ b(a+n−1) + a ⇔ 0 ≤ b(n−1). If a > b, the same two computations with all inequalities reversed give
+D(1) ≤ D(n) < 0. ∎
+
+**Theorem (edge B, γ1 = γ2).** If (C) holds, then SP1 is optimal from every initial state (n, 1), n ≥ 1.
+*Proof.* (C) with γ1 = γ2 reads r ≥ max(b/a, (b+1)/(a+1)) = 1/min(a/b, (a+1)/(b+1)). By the Lemma,
+Q(n) ≥ min(a/b, (a+1)/(b+1)), so r Q(n) ≥ 1. By induction on n (the edge {n2 ≤ 1} is closed under the dynamics, and
+Δ(1,1) ≥ 0 is C2), the formula Δ(n,1) = w2 (n/(a+n)) (r Q(n) − 1) ≥ 0 holds for every n. ∎
+
+## Edge A: sign structure verified symbolically for small n (all parameters)
+For n = 1..5 (and further in `edgeA_symbolic.py`), sympy gives the exact factorisations
+(b+1)M(n) − b/a = (a−b)·P_n/D1_n and (b+1)M(n) − (b+1)/(a+1) = (b−a)·R_n/D2_n, where P_n, R_n, D1_n, D2_n have only
+non-negative coefficients. So (b+1)M(n) lies between (b+1)/(a+1) and b/a for all a, b > 0 at these n, and the edge-A
+inequality holds there. A proof for all n, e.g. a betweenness invariant for the two-dimensional recursion
+(L(n), U(n)), is open.

@@ -1,29 +1,55 @@
-# <PS-Lnnn> <title>
+# PS-L023 Chen–Gayon–Lemaire conjecture: strict priority in a two-type clearing system with abandonment
 
-<!-- One page, always current. Rewrite it whenever the opportunity changes; history goes in LOG.md. -->
-
-**Status:** <active | awaiting_human | blocked | parked | killed> · **Track(s):** <P, I, O> · **Ladder level:** <0–12>
-· **Label:** `<EVIDENCE_LABEL>` · **Portfolio role:** <primary | secondary | exploratory | finish | none>
+**Status:** active · **Track(s):** P · **Ladder level:** 3 · **Label:** `PROOF_DRAFT` (part (i); edge result) ·
+**Portfolio role:** none (this run recommends secondary)
 
 ## The question
-<The exact question or gap, in one paragraph.>
+In a clearing system there are n1 jobs of type 1 and n2 of type 2 and no arrivals. Service times are Exp(µi). Each
+job abandons only while waiting, after an Exp(γi) lifetime. Rewards wi are paid at service start. Service is
+non-preemptive and non-idling. When is the strict priority policy SP1 optimal from every initial state?
+Chen–Gayon–Lemaire (*Operations Research* 71(5), 2023; author version HAL hal-03824928) solved the
+homogeneous-service case. For heterogeneous exponential service they stated **Conjecture 1**: (i) the conditions
+(C) w1µ1 ≥ w2µ2 and w1γ1/(µ2+γ1) ≥ w2γ2/(µ1+γ2) are necessary; (ii) they are sufficient when µ1 = µ2, γ1 = γ2 or
+w1 = w2. The w1 = w2 case of (ii) is Argon–Ziya–Righter's 2008 Conjecture 1 (PEIS 22(3), p. 317).
 
 ## Why it matters
-<Who benefits if it is resolved, concretely.>
+Index-type priority rules for impatient jobs (triage after mass-casualty incidents, call centres, emergency
+response) are only known to be optimal under sufficient conditions. A necessary-and-sufficient characterisation for
+heterogeneous service would settle a question two groups posed in print.
 
 ## Why an agent can win here (§5)
-<One paragraph.>
+With exponential lifetimes and service times, the optimal priority index Δ(n1,n2) satisfies an exact rational
+recursion, so every finite claim is decidable in seconds. Explicit single-type formulas turn the "many jobs"
+asymptotics into closed forms that can be proved and then checked exactly against the DP.
 
 ## Where things stand
-<Strongest result so far, with its label and how it was checked. Strongest related prior art.>
+* **F04 (`PROOF_DRAFT`): Conjecture 1(i) holds.** Elementary proof via Δ(1,n) ≤ w1 − w2 L(n) with
+  L(n) → µ2/µ1. Not yet red-teamed or expert-reviewed.
+* **F07 (`PROOF_DRAFT` + finite):** for γ1 = γ2 both edges reduce to explicit sequences. (ii) is proved on the edge
+  n2 = 1. On the edge n1 = 1 it is proved for n1 = 1, n2 ≤ 10 and all parameters (symbolic), and screened to n2 = 600.
+* **F02, F03, F05 (`VERIFIED_FINITE_RESULT`):** exact grids with 0 counterexamples to (ii) and to observation O1:
+  γ1 = γ2 (3,090 points, box 80² plus edges to 800), w1 = w2 (2,457 points, box 60² plus edges to 300), and w1 ≥ w2,
+  µ1 ≥ µ2 (2,487 points).
+* **F06:** seeded random rational points on or just inside the (C) boundary, screened in float64 with exact
+  re-checks. No counterexample.
+* **F01 (`REPRODUCED_BASELINE`):** Table 1 and Theorem 1 reproduced exactly, including where the published
+  counterexamples fail (e.g. (10,1) with Δ = −7.95e−6).
+* Strongest prior art: S1–S3 (`literature/SOURCES.md`). No citing work resolves the conjecture (checked 2026-10-03).
 
 ## Findings
 | finding | label | one-line claim |
 |---|---|---|
+| F01 | REPRODUCED_BASELINE | Table 1 and Theorem 1 reproduced exactly; violation locations of Table 1 |
+| F02 | VERIFIED_FINITE_RESULT | (ii), γ1 = γ2: no counterexample on 3,090 exact grid points |
+| F03 | VERIFIED_FINITE_RESULT | (ii), w1 = w2 (AZR 2008 conjecture): no counterexample on 2,457 exact grid points |
+| F04 | PROOF_DRAFT | Conjecture 1(i) (necessity) holds; explicit witnesses (1, n*) |
+| F05 | VERIFIED_FINITE_RESULT | observation O1 (w1 ≥ w2, µ1 ≥ µ2 ⇒ (C) sufficient): no counterexample on 2,487 points |
+| F06 | OBSERVED_PATTERN | random rational boundary search: no counterexample; Δ(1,n) → 0⁺ on the C1 boundary |
+| F07 | PROOF_DRAFT | γ1 = γ2: edge reduction; (ii) proved on the edge n2 = 1, symbolic for edge n1 = 1 with n2 ≤ 10 |
 
 ## Next gate
-<The next falsifiable step and its done-criterion.>
+A red-team session on F04 and F07, with an explicit-constant Lemma E. Then edge A for all n (a betweenness invariant
+for the (L, U) recursion). Done when F04/F07 survive or are falsified (level 4).
 
 ## Existing material elsewhere in the repositories
-<Only for opportunities that predate this folder: canonical paths that must not move (frozen packages, CI, Lean,
-manifests). Also listed in `opportunity.json` → `canonical_paths`.>
+None (new folder, 2026-10-03).
