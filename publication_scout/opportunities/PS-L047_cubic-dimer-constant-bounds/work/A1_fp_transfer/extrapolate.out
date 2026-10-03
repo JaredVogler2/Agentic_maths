@@ -1,0 +1,27 @@
+loaded 24 torus values
+hb(2) ~ 1.023330 from b=10,12; per-site hb/k = 0.511665; previous difference 1.022091 (change +1.24e-03)
+hb(3) ~ 1.325123 from b=6,8; per-site hb/k = 0.441708; previous difference 1.305817 (change +1.93e-02)
+hb(4) ~ 1.785714 from b=4,6; per-site hb/k = 0.446429; previous difference 1.628967 (change +1.57e-01)
+hb(5) ~ 1.957711 from b=2,4; per-site hb/k = 0.391542
+hb(6) ~ 2.409829 from b=2,4; per-site hb/k = 0.401638
+hb(7) ~ 2.754401 from b=2,4; per-site hb/k = 0.393486
+  odd-b cross-check hb(2) ~ 1.024012 from b=11,13
+  odd-b cross-check hb(3) ~ 1.328581 from b=7,9
+  odd-b cross-check hb(4) ~ 1.820802 from b=5,7
+  odd-b cross-check hb(5) ~ 2.280496 from b=3,5
+family limits L(p,q) = [hb(p+2q) - hb(2q)]/p  (optimistic: u,s,v -> infinity, no extra error):
+  p=1 q=1: L = 0.30179
+  p=2 q=1: L = 0.38119
+  p=3 q=1: L = 0.31146
+  p=4 q=1: L = 0.34662
+  p=5 q=1: L = 0.34621
+  p=1 q=2: L = 0.17200
+  p=2 q=2: L = 0.31206
+  p=3 q=2: L = 0.32290
+  p=1 q=3: L = 0.34457
+ansatz hb(k)=k*lam+c/k on k=2 (hb=1.02333) and k=4 (assumed limit H4); L(p,q)=lam-c/(2q(p+2q)):
+  H4=1.7857: fitted lam=0.4247 c=0.348; L(2,1)=0.3812; minimal slab thickness A=p+2q for L>0.441075 with c fixed: lam=0.44715 -> (9, 1, 4), lam=0.44988 -> (7, 1, 3)
+  H4=1.8157: fitted lam=0.4347 c=0.308; L(2,1)=0.3962; minimal slab thickness A=p+2q for L>0.441075 with c fixed: lam=0.44715 -> (9, 3, 3), lam=0.44988 -> (7, 1, 3)
+  H4=1.8457: fitted lam=0.4447 c=0.268; L(2,1)=0.4112; minimal slab thickness A=p+2q for L>0.441075 with c fixed: lam=0.44715 -> (8, 2, 3), lam=0.44988 -> (7, 1, 3)
+  H4=1.8757: fitted lam=0.4547 c=0.228; L(2,1)=0.4262; minimal slab thickness A=p+2q for L>0.441075 with c fixed: lam=0.44715 -> (7, 1, 3), lam=0.44988 -> (7, 3, 2)
+Any FP lower bound with slab thickness A also needs beta~(A, b) with b of order A (state space 2^(A*b)).

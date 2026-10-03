@@ -1,0 +1,92 @@
+{
+ "id": "PS-L041",
+ "slug": "stable-matchings-max-count",
+ "title": "Maximum number of stable matchings for small n (Knuth's problem, OEIS A357269): M(6) and lower bounds for n = 7..12",
+ "field": "Algorithmic game theory / combinatorics; stable marriage, extremal counts",
+ "tracks": [
+  "P"
+ ],
+ "status": "active",
+ "portfolio_role": "exploratory",
+ "ladder_level": 4,
+ "label": "CANDIDATE_CONSTRUCTION",
+ "created": "2026-10-03",
+ "updated": "2026-10-03",
+ "origin": "lead",
+ "next_gate": "Red team for F06 (recount 1790/8048/35525/666498 with own code; statement fidelity) and a written proof that the explicit swap schedule S_k realises the helix poset H(2k^2;k,k+1) for all k (no repeated couple; only type-1 precedences); then try defect moves (cf. the non-helix 85 at n=7) at n=11,13. Level 5 still needs an uncorrelated counter (e.g. MiniZinc).",
+ "canonical_paths": [],
+ "findings": [
+  {
+   "id": "F01",
+   "slug": "baselines-reproduced",
+   "label": "REPRODUCED_BASELINE",
+   "path": "findings/F01_baselines-reproduced/FINDING.md",
+   "summary": "All published instances (Latin 2..7, Ong et al. 7..15, G(8)=268) recounted by two independent counters; M(4)=10, M(5)>=16 re-found; CP-SAT INFEASIBLE for n=3 K=4 and n=4 K=11",
+   "title": "Published instances and small exact values reproduced",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F02",
+   "slug": "order6-no-signal",
+   "label": "OBSERVED_PATTERN",
+   "path": "findings/F02_order6-no-signal/FINDING.md",
+   "summary": "Order 6: annealing (22 restarts x 5M moves), S3/Z6-invariant enumeration and CP-SAT (K=49, 600 s) find nothing above 48; all 48-instances share the dihedral Latin structure",
+   "title": "Order 6: no instance above 48 found (negative probe)",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F03",
+   "slug": "order7-lower-bound",
+   "label": "CANDIDATE_CONSTRUCTION",
+   "path": "findings/F03_order7-lower-bound/FINDING.md",
+   "summary": "Explicit order-7 instances with exactly 85 and 83 stable matchings (brute force over 5040 matchings and lattice counter); best published lower bound 81 (Ong et al. 2025)",
+   "title": "Order-7 instance with 85 stable matchings (M(7) >= 85)",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F04",
+   "slug": "order9-lower-bound",
+   "label": "CANDIDATE_CONSTRUCTION",
+   "path": "findings/F04_order9-lower-bound/FINDING.md",
+   "summary": "Explicit order-9 instance with exactly 388 stable matchings (brute force over 9! matchings and lattice counter), derived by annealing from the published 365 instance",
+   "title": "Order-9 instance with 388 stable matchings (M(9) >= 388)",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F05",
+   "slug": "regular-group-profiles",
+   "label": "OBSERVED_PATTERN",
+   "path": "findings/F05_regular-group-profiles/FINDING.md",
+   "summary": "Exhaustive over profiles invariant under a regular group action: max 48 (S3) and 28 (Z6) at n=6; Z_p-invariant profiles have at most p stable matchings for p=3,5,7",
+   "title": "Regular-group-invariant profiles, orders 3-7",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F06",
+   "slug": "helix-family-odd-orders",
+   "label": "CANDIDATE_CONSTRUCTION",
+   "path": "findings/F06_helix-family-odd-orders/FINDING.md",
+   "summary": "Explicit swap-schedule instances of order 2k+1 whose rotation poset is the helix H(2k^2;k,k+1): 3,16,81,388,1790,8048,35525,154684,666498 stable matchings for n=3..19; exceeds published bounds at n=11 (1690), 13 (7123), 15 (27059), 19 (637336); explains Ong's 81 and our 388; recounted by lattice, red-team DFS and (n<=11) brute force",
+   "title": "Helix family of odd-order instances (M(11)>=1790, M(13)>=8048, M(15)>=35525, M(19)>=666498)",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F07",
+   "slug": "rotation-poset-counter-annealing",
+   "label": "OBSERVED_PATTERN",
+   "path": "findings/F07_rotation-poset-counter-annealing/FINDING.md",
+   "summary": "Rotation-poset ideal counter (validated on 908 instances, ~50x faster); annealing from Ong 1690 reached 1733 and 1790 (a helix), from Ong 7123 and from the helix instances nothing better",
+   "title": "Fast rotation-poset counter and annealing at n = 11, 13",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F08",
+   "slug": "lag-schedules-even-orders",
+   "label": "OBSERVED_PATTERN",
+   "path": "findings/F08_lag-schedules-even-orders/FINDING.md",
+   "summary": "Generalised lag schedules (a,b), a+b=n, n=3..16: all 56 built instances realise H(R;a,b); even orders far below published bounds; helix growth per order falls to ~2.07 (k=10), so the family is a small-n phenomenon",
+   "title": "Generalised lag schedules: only consecutive lags at odd n are competitive",
+   "date": "2026-10-03"
+  }
+ ]
+}
