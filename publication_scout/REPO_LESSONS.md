@@ -201,3 +201,11 @@ miss (the P05 audit found MPS 2009 cited once in Semantic Scholar and zero times
    clean.
 4. **Workflow concurrency in a 4-CPU container is about two agents at a time.** Plan multi-agent workflows so the
    research agents are first in the queue and scouts follow.
+5. **A squash merge of a program PR breaks the "commit verified in CI" chain** (2026-10-03, PR #143, merged by hand while
+   its index check was red): the verified commit then exists only under `refs/pull/N/head`. Fix: re-verify on the main
+   commit (the publication workflows run on push to main) and freeze that SHA; then merge a follow-up that restores any
+   red check on main at once.
+6. **Agents writing files during a run keep the stop hook firing.** Plan for it: write the report and status updates
+   while long agents run, and checkpoint at natural breakpoints, not at every hook.
+7. **Never pass the owner's account e-mail to external APIs** (an agent used it once as Unpaywall's `email` parameter on
+   2026-10-03). Agent prompts that do web searches should say to use a placeholder.

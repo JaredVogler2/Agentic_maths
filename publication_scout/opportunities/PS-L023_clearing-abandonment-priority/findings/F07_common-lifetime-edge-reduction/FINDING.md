@@ -69,6 +69,17 @@ hidden assumption beyond γ1 = γ2 and positive rates. With its own exact DP (no
 * the general-rate edge-B identity at 5,010 states;
 * Δ ≥ 0 on both edges for all 129 (C)-holding sets, up to n = 200.
 An independent symbolic re-implementation (sympy rational-function field) reproduces the n ≤ 16 certificates and
-extends them to **n ≤ 30** (59 identities; a run to n = 40 is recorded in the report). Edge A for all n remains
+extends them to **n ≤ 40** (79 identities, all certified). Edge A for all n remains
 open. Minor: the limit (b+1)M(n) → b/a is stated without proof; a short argument is in the report. Agreement comes
 from the same model family and is correlated evidence. Report: `red_team/REDTEAM_F04_F07_2026-10-03.md`.
+
+## Theorist session 2026-10-03 (edge A for all n; see F08)
+The open edge-A inequality (b+1)M(n) ∈ [min, max] of {b/a, (b+1)/(a+1)} now has a proof draft **for all n and all
+a, b > 0**: `work/A_edgeA_2026-10-03/PROOF_EDGE_A.md`, recorded as finding F08. The key step is an exact first
+integral of the (L, U) recursion, (b+1−a)(b+n)Z(n) = (b+1)(F − κ_nD(n)) with κ_n = (a−1)n + ab, Z = (b+1)M − b/a,
+D = (b+n)L/n − b/a and F = b(a−b)/a. It reduces the problem to the first-order recursion
+(n+a)(b+n)κ_{n−1}Z(n) = (b+n)(n−1)κ_nZ(n−1) + a(b+1)F. The upper bound uses the monotone version of this finding's
+edge-B betweenness lemma (with a ↔ b). Checks: 17 sympy identities valid for all n; 122,785 exact identities and
+89,500 exact inequality checks (60 sets, n ≤ 500); this finding's edge-A identity re-checked against the red
+team's DP at 690 more states; negative controls fail as they should. The symbolic n ≤ 40 certificates are now
+superseded by the all-n argument, which still needs a red team. Same-model-family caveat applies.

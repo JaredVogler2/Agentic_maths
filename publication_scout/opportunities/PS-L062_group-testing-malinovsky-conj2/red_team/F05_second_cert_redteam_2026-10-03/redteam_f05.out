@@ -6,3 +6,9 @@
 (c) tree: 127 test nodes; 128/128 patterns legal (Sobel-Groll), leaf-consistent (each leaf reached by one defect vector); E_tree == F05 polynomial; E_tree(3/10,3/8)=33126821/5120000
 (d) 35/35 orders divisible by (b-a) (checked by multiplying back); Q_o == 0 identically for ['HLLHLLH', 'LHLHLLH']
 (d) independent blossom-formula Bernstein coefficients: all > 0 on [LO,HI]^2 for 33/33 orders; smallest min coeff [(0.055726429042746, 'HLLLHLH'), (0.055726429042746, 'LHLLHLH')]
+(e) 2000 rational points (a<b, inside true interval, incl. 20 near-boundary/near-diagonal), 70000 (point,order) evaluations by direct pattern sums: failures 0; min (GPTA*-E_tree)/(a^2b(1-a)(b-a)) = 1.0
+NC1 return-to-back variant GPTA* at (3/10,3/8): 33212123/5120000 (differs: True )
+negative controls rejected: 5/5 [True, True, True, True, True]
+OBJECTS CHECKED: random orders simulated 3; unit orders 5040; tree patterns 128; orders 35; Bernstein-certified 33; spot points 2000; (point,order) evaluations 70000; negative controls 5
+runtime 162.8s
+ALL CHECKS PASSED

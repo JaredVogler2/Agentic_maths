@@ -41,3 +41,13 @@ negative results), commits, CI runs, and what is next.
 - Commits / CI: none by this agent (the orchestrator commits). No CI workflow.
 - Next: owner reads S1/S4; separate red team of F03/F04 and the shared reduction; re-run the M = 4 expansions with
   sympy and python-flint installed; decide whether to finish M = 5 with python-flint (the partial run took about 6 minutes for 27 of 81 polynomials).
+
+## 2026-10-03 — run claude/jolly-faraday-49ssgh (wave 2)
+- Red team of PROOF.md Steps 1–6 (own exact checker with dual-number derivatives and no project imports; 9,000 cuts;
+  negative controls): SURVIVES. Three wording issues, none load-bearing. M = 3, 4 certificates re-run with sympy and flint:
+  logs identical. Report: `red_team/REDTEAM_PROOF_2026-10-03.md`.
+- M = 5: 81/81 certificate polynomials non-negative (flint, 1,466 s) → new finding F07 (`PROOF_DRAFT`, one implementation).
+- Openness audit (`literature/OPENNESS_AUDIT_2026-10-03.md`): S1 and S4 are closed access. S1 snippets say "Conjecture 1 is
+  still open" and show no ordering of the weights, so S1 probably states the unordered variant (fidelity risk for F03/F04/F07).
+  Process note: one Unpaywall call sent the owner's account e-mail as the `email` parameter; later calls used a placeholder.
+- Level 3 → 4.

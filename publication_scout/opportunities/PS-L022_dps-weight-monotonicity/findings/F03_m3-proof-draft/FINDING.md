@@ -56,3 +56,10 @@ private.
 ## Promotion
 Not promoted (it is the headline result of PS-L022 itself). Candidate minimum publishable unit: "The Kim-Kim
 conjecture for three (and four) classes" short note, pending novelty confirmation and red team.
+
+**Red team 2026-10-03 (separate session, same model family - correlated evidence).** PROOF.md Steps 1-6 audited by
+hand and by an exact checker written from the definitions (`red_team/redteam_proof_checks.py`; derivative by
+dual numbers, not the adjoint formula; 0 failures on about 1,650 random rational instances per run incl. equal mu,
+rho = 1 - 1e-9, weight ratios 1e-9 and 1, theta-ordered but g-unordered weights). Verdict SURVIVES; only cosmetic
+issues (L is minus the generator in the Step 3 remark; cite FMI 1980 for T solving (1)). See
+`red_team/REDTEAM_PROOF_2026-10-03.md`.

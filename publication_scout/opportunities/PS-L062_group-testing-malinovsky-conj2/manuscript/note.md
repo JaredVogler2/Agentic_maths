@@ -220,11 +220,14 @@ polynomials $G_o(a,b)$, given by the recursion of Section 1.
 $$G_o-\mathbb E_{T^\star}=a^2b(1-a)(b-a)$$
 identically.
 
-(ii) **[computer-assisted; one rigorous implementation]** For each of the other 33 orders, $G_o-\mathbb E_{T^\star}$ is
+(ii) **[computer-assisted; two independent exact methods]** For each of the other 33 orders, $G_o-\mathbb E_{T^\star}$ is
 divisible by $(b-a)$. The quotient $R_o$ satisfies $R_o>a^2b(1-a)$ on the box $[0.29289,0.38197]^2$, which contains
 the closed range. The bound is proved by exact rational interval arithmetic with subdivision
-(`red_team/redteam_minN_2026-10-03/region_proof.py`). A second implementation (SymPy) confirmed divisibility and found
-$\min(R_o-a^2b(1-a))>0.05$ on a $61\times61$ rational grid. That second check is evidence, not a proof.
+(`red_team/redteam_minN_2026-10-03/region_proof.py`). A second, independent exact proof expands each
+$Q_o=R_o-a^2b(1-a)$ in the Bernstein basis on the single box $[29289/100000,\,38197/100000]^2$; all coefficients are
+strictly positive for all 33 orders, and the exact minimum of $Q_o$ on the box is $\approx0.0557$
+(`verification/f05_bernstein_2026-10-03/`). A third implementation (SymPy) confirmed divisibility on a $61\times61$
+rational grid, and a red-team evaluation at 2000 exact rational points found no failure.
 
 Hence $\mathrm{GPTA}^*=\min_oG_o=\mathbb E_{T^\star}+a^2b(1-a)(b-a)$ on the range when $a<b$, and the claim follows
 from $\mathrm{OPT}\le\mathbb E_{T^\star}$. At $(a,b)=(3/10,3/8)$ the right side equals $567/320000$, which recovers
@@ -290,7 +293,7 @@ observation, not a claim of error in the conclusions of [1].
    checked.
 3. **Correlated verification.** Every implementation was written by AI agents of one model family (Claude), some of
    them blind to the others' code. No human has yet checked the certificate or Theorem 2.
-4. **Theorem 2.** Part (ii) rests on one rigorous interval implementation.
+4. **Theorem 2.** Part (ii) rests on two independent exact methods (interval subdivision; Bernstein expansion), both written by agents of one model family.
 5. **Observations 3-4 and Conjecture 3** are finite samples.
 6. **Scope.** We work entirely inside the nested class. The fully general (non-nested) optimum was not computed.
 

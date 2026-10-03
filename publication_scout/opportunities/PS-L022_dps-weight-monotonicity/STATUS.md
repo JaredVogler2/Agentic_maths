@@ -1,7 +1,7 @@
 # PS-L022 status
 
-Track(s): P · Ladder level: 3 · Label: `PROOF_DRAFT` (F03, F04); openness of the 2022 statement
-`OPENNESS_UNCONFIRMED` · Status: active · Role: none · Lead class (brief §5.1): applied-probability / queueing
+Track(s): P · Ladder level: 4 · Label: `PROOF_DRAFT` (F03, F04); openness of the 2022 statement
+`OPEN_CONFIRMED_AS_OF_20261003` (snippet level; see literature/OPENNESS_AUDIT_2026-10-03.md) · Status: active · Role: none · Lead class (brief §5.1): applied-probability / queueing
 conjecture, worked as an exact re-check of a published claim (§5 lever 4)
 Responsible human: Jared Vogler · Conception record: n/a (track P)
 
@@ -70,10 +70,14 @@ Portfolio role not changed by this repair run.
   not the logic of PROOF.md.
 * No CI workflow.
 
-**Next gate:** (1) owner reads S1 and S4 (human-only, below); (2) a separate red-team session attacks PROOF.md
-(Steps 1-6, especially the sign conventions of Step 3 and the theta-box argument of Step 2) and F04's reduction;
-(3) re-run `work/A4_symbolic/positivity_flint.py 4` and `positivity_ring.py 4` in an environment with python-flint and
-sympy. Done when F03/F04 survive (→ level 4) or are falsified, or S1/S4 settle the question.
+**Next gate:** (1) statement fidelity. Google Scholar snippets of S1 (Kim 2022) show no ordering requirement on the
+weights g, g′ (`literature/OPENNESS_AUDIT_2026-10-03.md`), so S1's Conjecture 1 is probably the unordered-weight variant
+V2. F03, F04 and F07 would then settle only the ordered sub-case. Next step: an exact search for an unordered-weight
+counterexample at M = 3, where a certified counterexample would be a signal (§9.6). (2) Level 5: a blind independent
+reproduction of F03, and a second CAS for F07 (M = 5). (3) Owner: read S1/S4.
+**Red team 2026-10-03 (49ssgh):** PROOF.md Steps 1–6 SURVIVE (`red_team/REDTEAM_PROOF_2026-10-03.md`): own exact
+dual-number checker, about 9,000 cuts, M = 2–5, negative controls. M = 3 and 4 certificates re-run identically with
+sympy 1.14.0 and python-flint 0.9.0. M = 5 complete: 81/81 polynomials non-negative (F07, one implementation).
 
 **Human-only items:** download S1 (doi:10.1007/s11134-022-09779-2, 3 pages) and S4 (doi:10.1016/j.orl.2013.05.007,
 3 pages) through an institutional login and transcribe the conjecture statements into `HUMAN_INPUT.md`; later expert
@@ -85,3 +89,4 @@ review; authorship and AI-disclosure decision.
 | 2026-10-03 | 0 → 1 | openness gate written (deep_dive §2): KK unresolved in every readable source, searches to 2026-10-03; passed provisionally, label `OPENNESS_UNCONFIRMED` because S1 (2022) and S4 (2013) are unread. Revert if S1/S4 show a resolution |
 | 2026-10-03 | 1 → 2 | baseline reproduced: FMI validated against a CTMC, published figures and M = 2 theorem reproduced (F01); re-confirmed by an independent implementation in the repair run |
 | 2026-10-03 | 2 → 3 | new signal: proof draft for M = 3 (F03), certificate for M = 4 (F04), exact grids (F05). Recorded by the repair run (claude/jolly-faraday-49ssgh) from the stranded run's findings |
+| 2026-10-03 | 3 → 4 | hostile red team of PROOF.md (shared reduction for F03/F04): SURVIVES; certificates re-run in two CAS for M = 3, 4; M = 5 flint certificate complete (F07). Caveats: correlated evidence; S1 fidelity open |

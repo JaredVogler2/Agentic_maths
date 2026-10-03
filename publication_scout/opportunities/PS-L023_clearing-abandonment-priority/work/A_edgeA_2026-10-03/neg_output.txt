@@ -1,0 +1,10 @@
+NC1 U-recursion b->b+1/10: 18/20 sets violate Lemma 5 identity, 11/20 sets violate betweenness
+NC2 L-forcing b/(b+n-1) -> b/(b+n-1+1/10): 20/20 sets violate Lemma 5 identity, 8/20 sets violate betweenness
+NC3 kappa_n -> kappa_n + 1/10 (identity only): 18/20 sets violate Lemma 5 identity, 0/20 sets violate betweenness
+NC0 unperturbed (control): 0/20 sets violate Lemma 5 identity, 0/20 sets violate betweenness
+NC4 naive invariant nD(n) nondecreasing, a=5 b=1/10: first failure at n=2
+NC4 naive invariant nD(n) nondecreasing, a=10 b=1/100: first failure at n=2
+NC4 naive invariant nD(n) nondecreasing, a=2 b=1/5: first failure at n=4
+NC5 homogeneous impulse response from k=2, a=50 b=2: min Z = -0.5151 (<0: cone invariant fails)
+NC6 (*) with forcing sign flipped, a=5 b=1: Z first negative at n=2
+NEG: 7 negative-control families run, 6 fail as expected (+1 unperturbed control passes)

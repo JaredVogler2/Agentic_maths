@@ -1,48 +1,5 @@
 [
  {
-  "canonical_paths": [
-   "research/P05_MPS1_CONSTRUCTION_2026-10-02.md",
-   "research/P05_MPS1_REDTEAM_2026-10-02.md",
-   "research/P05_MPS1_EXPLORATION_2026-10-02.md",
-   "results/P05/mps1_construction/",
-   "results/P05/mps1_pairs/",
-   "publication_scout/opportunities/PS-L055_irdcs-large-min-modulus/literature/STATEMENT_FIDELITY_2026-10-03.md",
-   "publication_scout/opportunities/PS-L055_irdcs-large-min-modulus/literature/PRIOR_ART_AUDIT_2026-10-03.md"
-  ],
-  "created": "2026-10-02",
-  "field": "Number theory / covering systems (IRDCS)",
-  "findings": [
-   {
-    "date": "2026-10-02",
-    "id": "F01",
-    "label": "PROOF_DRAFT",
-    "slug": "theorem-m-explicit-family",
-    "title": "Theorem M: explicit IRDCS of [1,45t] with moduli exactly [12t-h, 31t+h], so the minimum modulus is unbounded"
-   },
-   {
-    "date": "2026-10-02",
-    "id": "F02",
-    "label": "PROOF_DRAFT",
-    "slug": "additional-length-families",
-    "title": "Gadget-plan extension to lengths 61t and 65t"
-   }
-  ],
-  "folder": "opportunities/PS-L055_irdcs-large-min-modulus",
-  "id": "PS-L055",
-  "label": "PROOF_DRAFT",
-  "ladder_level": 9,
-  "next_gate": "Level 10: manuscript draft in manuscript/ (C10) and expert-review packet (C11); Lean formalisation of Lemmas 1-5 optional (raises confidence); owner checks published DM version of MPS 2009 Sec. 5, Google Scholar/MathSciNet citers",
-  "origin": "lead",
-  "portfolio_role": "primary",
-  "slug": "irdcs-large-min-modulus",
-  "status": "active",
-  "title": "MPS open problem (1): IRDCS of an interval with arbitrarily large minimum modulus",
-  "tracks": [
-   "P"
-  ],
-  "updated": "2026-10-03"
- },
- {
   "canonical_paths": [],
   "created": "2026-10-03",
   "field": "Biostatistics / group testing (generalized binomial nested procedures)",
@@ -78,7 +35,7 @@
    {
     "date": "2026-10-03",
     "id": "F05",
-    "label": "PROOF_DRAFT",
+    "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
     "slug": "two-valued-family-region-theorem",
     "title": "N=7, p=(a x4, b x3): GPTA* - OPT >= a^2 b(1-a)(b-a) > 0 for all a<b in the range (computer-assisted exact interval proof)"
    },
@@ -94,7 +51,7 @@
   "id": "PS-L062",
   "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
   "ladder_level": 7,
-  "next_gate": "Level 8: owner reads the published IEEE TIT 72 (2026) 1142-1148 and ASMBI 36 (2020) bodies (agent gets IEEE 418 / Wiley 403) and a MathSciNet/zbMATH check, confirming no prior report and unchanged wording of Conjecture 2; level 9: clean-checkout gate green in CI (being built); level 10: correction note (draft in manuscript/)",
+  "next_gate": "Level 8 (owner, ~10 min): read the published IEEE TIT 72 (2026) 1142-1148 and ASMBI 36 (2020) bodies (agent gets IEEE 418 / Wiley 403) + MathSciNet/zbMATH, confirming no prior report and unchanged Conjecture 2 wording. Already done ahead of level 8: clean-checkout gate (verification/verify_publication.sh, workflow ps-l062-publication.yml; green in Actions runs 37135385957/37135434671 on 018335d5), correction-note draft manuscript/note.md, HARVEST.md, AUTHOR_BRIEF.md",
   "origin": "lead",
   "portfolio_role": "secondary",
   "slug": "group-testing-malinovsky-conj2",
@@ -260,6 +217,83 @@
   "updated": "2026-10-03"
  },
  {
+  "canonical_paths": [],
+  "created": "2026-10-03",
+  "field": "Stochastic and manufacturing systems / stochastic scheduling (MDP structural results with abandonment)",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "REPRODUCED_BASELINE",
+    "slug": "table1-theorem1-reproduction",
+    "title": "Exact reproduction of CGL Table 1 (violation states (1,3),(1,3),(10,1)) and consistency with the proved Theorem 1 on 220 homogeneous points"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "common-lifetime-grid",
+    "title": "Conjecture 1(ii), gamma1 = gamma2: no counterexample on 3,090 exact grid points (box 80^2 + edges to 800)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "equal-reward-grid",
+    "title": "Conjecture 1(ii), w1 = w2 (= Argon-Ziya-Righter 2008 Conj. 1): no counterexample on 2,457 exact grid points (box 60^2 + edges to 300)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F04",
+    "label": "PROOF_DRAFT",
+    "slug": "necessity-part-i-proof",
+    "title": "Conjecture 1(i) holds: Delta(1,n) <= w1 - w2 L(n) with L(n) -> mu2/mu1 (proof draft, explicit witnesses)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F05",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "observation-o1-grid",
+    "title": "Observation O1 (w1 >= w2 and mu1 >= mu2 => (C) sufficient): no counterexample on 2,470 exact grid points (box 60^2 + edges to 300)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F06",
+    "label": "OBSERVED_PATTERN",
+    "slug": "random-boundary-search",
+    "title": "Seeded random rational search on/just inside the (C) boundary (float screen + exact re-check): no counterexample; Delta(1,n) -> 0+ on the C1 boundary"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F07",
+    "label": "PROOF_DRAFT",
+    "slug": "common-lifetime-edge-reduction",
+    "title": "gamma1 = gamma2: both edges reduce to explicit sequences; (ii) proved on the edge n2 = 1, symbolic proof of edge n1 = 1 for n2 <= 16 (all parameters)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F08",
+    "label": "PROOF_DRAFT",
+    "slug": "edge-a-all-n",
+    "title": "gamma1 = gamma2: Conjecture 1(ii) holds on the whole edge n1 = 1 (all n2) via a first integral of the (L,U) recursion (proof draft)"
+   }
+  ],
+  "folder": "opportunities/PS-L023_clearing-abandonment-priority",
+  "id": "PS-L023",
+  "label": "PROOF_DRAFT",
+  "ladder_level": 5,
+  "next_gate": "Level 6/7: separate red team of F08 (first integral, (star) certificate, a = b+1 continuity, kappa_n <= 0 branch); then write the combined statement (necessity (i) in general + (ii) on both edges for gamma1 = gamma2) precisely and attack the interior for gamma1 = gamma2. Owner: OR version of record + Jacobson et al. 2012",
+  "origin": "lead",
+  "portfolio_role": "none",
+  "slug": "clearing-abandonment-priority",
+  "status": "active",
+  "title": "Chen-Gayon-Lemaire (OR 2023) Conjecture 1: strict-priority optimality in a two-type clearing system with abandonment and heterogeneous exponential service; part (i) proof draft, (ii) exact finite verification and a gamma-common edge proof",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
+ },
+ {
   "canonical_paths": [
    "got-p03/",
    "manuscript/T12_T15_PROOF_v2.md",
@@ -409,6 +443,76 @@
  {
   "canonical_paths": [],
   "created": "2026-10-03",
+  "field": "Applied probability / queueing theory (discriminatory processor sharing)",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "REPRODUCED_BASELINE",
+    "slug": "baseline-reproduction",
+    "title": "Exact FMI solver validated against a CTMC; Osipova 2008 Fig. 1-2 and VAB 2010 Ex. 6.3 values and the published M = 2 theorem (closed-form derivative) reproduced"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "osipova-route-fails",
+    "title": "Osipova's sufficient condition (monotone adjoint vector y) fails for M = 3 while both Kim-Kim derivatives stay positive (3 exact instances; algebraic sign identity)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "PROOF_DRAFT",
+    "slug": "m3-proof-draft",
+    "title": "Proof draft: the Kim-Kim conjecture holds for M = 3 (theta = mu g ordered suffices); not yet red-teamed"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F04",
+    "label": "PROOF_DRAFT",
+    "slug": "m4-certificate",
+    "title": "Computer-assisted certificate (coefficient positivity of explicit integer polynomials) for M = 4 (and M = 3); rests on the F03 reduction; M = 5 expansion incomplete"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F05",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "exact-grids-and-search",
+    "title": "No violation on exact rational grids (M = 3: 48,600 comparable pairs; M = 4: 975,000) and in float searches (M = 3, 4, 5)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F06",
+    "label": "OBSERVED_PATTERN",
+    "slug": "general-m-reduction",
+    "title": "General-M reduction to sign conditions C^(s)_{m,l} >= 0 for a reversible killed chain (Conjecture R); proved M = 3, 4, float evidence to M = 6; observed ratio infimum 1/3"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F07",
+    "label": "PROOF_DRAFT",
+    "slug": "m5-certificate",
+    "title": "M = 5: all 81 certificate polynomials of the F04 reduction have no negative coefficient (flint, single implementation)"
+   }
+  ],
+  "folder": "opportunities/PS-L022_dps-weight-monotonicity",
+  "id": "PS-L022",
+  "label": "PROOF_DRAFT",
+  "ladder_level": 4,
+  "next_gate": "Statement fidelity: S1 (Kim 2022) probably uses unordered weights (snippet evidence) -> test the unordered-weight variant exactly at M = 3 (a certified counterexample would be a signal); owner reads S1/S4. Level 5: blind independent reproduction of F03; second CAS for M = 5 (F07)",
+  "origin": "lead",
+  "portfolio_role": "none",
+  "slug": "dps-weight-monotonicity",
+  "status": "active",
+  "title": "Kim-Kim conjecture (M/M/1 DPS: E[N] monotone in the weight-ratio order for ordered weights): proof draft for M = 3, computer-assisted certificate for M = 4, exact grids, general-M reduction; 2022 open-problem note unread (openness/fidelity unconfirmed)",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-03",
   "field": "Algorithmic game theory / combinatorics; stable marriage, extremal counts",
   "findings": [
    {
@@ -543,139 +647,6 @@
   "slug": "k-stage-phase2-designs",
   "status": "active",
   "title": "Certified optimal and minimax K-stage single-arm phase II futility designs; corrections to the JCGS 2026 PSO tables",
-  "tracks": [
-   "P"
-  ],
-  "updated": "2026-10-03"
- },
- {
-  "canonical_paths": [],
-  "created": "2026-10-03",
-  "field": "Applied probability / queueing theory (discriminatory processor sharing)",
-  "findings": [
-   {
-    "date": "2026-10-03",
-    "id": "F01",
-    "label": "REPRODUCED_BASELINE",
-    "slug": "baseline-reproduction",
-    "title": "Exact FMI solver validated against a CTMC; Osipova 2008 Fig. 1-2 and VAB 2010 Ex. 6.3 values and the published M = 2 theorem (closed-form derivative) reproduced"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F02",
-    "label": "VERIFIED_FINITE_RESULT",
-    "slug": "osipova-route-fails",
-    "title": "Osipova's sufficient condition (monotone adjoint vector y) fails for M = 3 while both Kim-Kim derivatives stay positive (3 exact instances; algebraic sign identity)"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F03",
-    "label": "PROOF_DRAFT",
-    "slug": "m3-proof-draft",
-    "title": "Proof draft: the Kim-Kim conjecture holds for M = 3 (theta = mu g ordered suffices); not yet red-teamed"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F04",
-    "label": "PROOF_DRAFT",
-    "slug": "m4-certificate",
-    "title": "Computer-assisted certificate (coefficient positivity of explicit integer polynomials) for M = 4 (and M = 3); rests on the F03 reduction; M = 5 expansion incomplete"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F05",
-    "label": "VERIFIED_FINITE_RESULT",
-    "slug": "exact-grids-and-search",
-    "title": "No violation on exact rational grids (M = 3: 48,600 comparable pairs; M = 4: 975,000) and in float searches (M = 3, 4, 5)"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F06",
-    "label": "OBSERVED_PATTERN",
-    "slug": "general-m-reduction",
-    "title": "General-M reduction to sign conditions C^(s)_{m,l} >= 0 for a reversible killed chain (Conjecture R); proved M = 3, 4, float evidence to M = 6; observed ratio infimum 1/3"
-   }
-  ],
-  "folder": "opportunities/PS-L022_dps-weight-monotonicity",
-  "id": "PS-L022",
-  "label": "PROOF_DRAFT",
-  "ladder_level": 3,
-  "next_gate": "Owner obtains Kim 2022 (Queueing Syst. 100, doi:10.1007/s11134-022-09779-2) and Kim-Kim-Kim 2013 (ORL 41) for the openness/statement-fidelity check; in parallel a separate red-team session on F03 (PROOF.md Steps 1-6) and the shared reduction (Steps 1-4) used by F04, plus a second-CAS re-expansion of the M = 4 certificate in a clean environment. Done when F03/F04 survive (level 4) or are falsified, or S1/S4 show the M = 3 case already settled (PRIOR_ART_COLLISION)",
-  "origin": "lead",
-  "portfolio_role": "none",
-  "slug": "dps-weight-monotonicity",
-  "status": "active",
-  "title": "Kim-Kim conjecture (M/M/1 DPS: E[N] monotone in the weight-ratio order for ordered weights): proof draft for M = 3, computer-assisted certificate for M = 4, exact grids, general-M reduction; 2022 open-problem note unread (openness/fidelity unconfirmed)",
-  "tracks": [
-   "P"
-  ],
-  "updated": "2026-10-03"
- },
- {
-  "canonical_paths": [],
-  "created": "2026-10-03",
-  "field": "Stochastic and manufacturing systems / stochastic scheduling (MDP structural results with abandonment)",
-  "findings": [
-   {
-    "date": "2026-10-03",
-    "id": "F01",
-    "label": "REPRODUCED_BASELINE",
-    "slug": "table1-theorem1-reproduction",
-    "title": "Exact reproduction of CGL Table 1 (violation states (1,3),(1,3),(10,1)) and consistency with the proved Theorem 1 on 220 homogeneous points"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F02",
-    "label": "VERIFIED_FINITE_RESULT",
-    "slug": "common-lifetime-grid",
-    "title": "Conjecture 1(ii), gamma1 = gamma2: no counterexample on 3,090 exact grid points (box 80^2 + edges to 800)"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F03",
-    "label": "VERIFIED_FINITE_RESULT",
-    "slug": "equal-reward-grid",
-    "title": "Conjecture 1(ii), w1 = w2 (= Argon-Ziya-Righter 2008 Conj. 1): no counterexample on 2,457 exact grid points (box 60^2 + edges to 300)"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F04",
-    "label": "PROOF_DRAFT",
-    "slug": "necessity-part-i-proof",
-    "title": "Conjecture 1(i) holds: Delta(1,n) <= w1 - w2 L(n) with L(n) -> mu2/mu1 (proof draft, explicit witnesses)"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F05",
-    "label": "VERIFIED_FINITE_RESULT",
-    "slug": "observation-o1-grid",
-    "title": "Observation O1 (w1 >= w2 and mu1 >= mu2 => (C) sufficient): no counterexample on 2,470 exact grid points (box 60^2 + edges to 300)"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F06",
-    "label": "OBSERVED_PATTERN",
-    "slug": "random-boundary-search",
-    "title": "Seeded random rational search on/just inside the (C) boundary (float screen + exact re-check): no counterexample; Delta(1,n) -> 0+ on the C1 boundary"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F07",
-    "label": "PROOF_DRAFT",
-    "slug": "common-lifetime-edge-reduction",
-    "title": "gamma1 = gamma2: both edges reduce to explicit sequences; (ii) proved on the edge n2 = 1, symbolic proof of edge n1 = 1 for n2 <= 16 (all parameters)"
-   }
-  ],
-  "folder": "opportunities/PS-L023_clearing-abandonment-priority",
-  "id": "PS-L023",
-  "label": "PROOF_DRAFT",
-  "ladder_level": 3,
-  "next_gate": "Separate red-team session on F04 (necessity proof, Lemma E with explicit constants) and F07 (edge-B induction); then prove edge A for all n (betweenness of the (L,U) recursion). Done when F04/F07 survive (level 4) or are falsified",
-  "origin": "lead",
-  "portfolio_role": "none",
-  "slug": "clearing-abandonment-priority",
-  "status": "active",
-  "title": "Chen-Gayon-Lemaire (OR 2023) Conjecture 1: strict-priority optimality in a two-type clearing system with abandonment and heterogeneous exponential service; part (i) proof draft, (ii) exact finite verification and a gamma-common edge proof",
   "tracks": [
    "P"
   ],
@@ -909,6 +880,49 @@
    "O"
   ],
   "updated": "2026-10-02"
+ },
+ {
+  "canonical_paths": [
+   "research/P05_MPS1_CONSTRUCTION_2026-10-02.md",
+   "research/P05_MPS1_REDTEAM_2026-10-02.md",
+   "research/P05_MPS1_EXPLORATION_2026-10-02.md",
+   "results/P05/mps1_construction/",
+   "results/P05/mps1_pairs/",
+   "publication_scout/opportunities/PS-L055_irdcs-large-min-modulus/literature/STATEMENT_FIDELITY_2026-10-03.md",
+   "publication_scout/opportunities/PS-L055_irdcs-large-min-modulus/literature/PRIOR_ART_AUDIT_2026-10-03.md"
+  ],
+  "created": "2026-10-02",
+  "field": "Number theory / covering systems (IRDCS)",
+  "findings": [
+   {
+    "date": "2026-10-02",
+    "id": "F01",
+    "label": "PROOF_DRAFT",
+    "slug": "theorem-m-explicit-family",
+    "title": "Theorem M: explicit IRDCS of [1,45t] with moduli exactly [12t-h, 31t+h], so the minimum modulus is unbounded"
+   },
+   {
+    "date": "2026-10-02",
+    "id": "F02",
+    "label": "PROOF_DRAFT",
+    "slug": "additional-length-families",
+    "title": "Gadget-plan extension to lengths 61t and 65t"
+   }
+  ],
+  "folder": "opportunities/PS-L055_irdcs-large-min-modulus",
+  "id": "PS-L055",
+  "label": "EXPERT_REVIEW_READY",
+  "ladder_level": 11,
+  "next_gate": "Owner: push tag ps-l055-expert-review-v1 at e25e81b5 (packet Sec. 7); read published DM version of MPS 2009 Sec. 1/5; send to expert (draft outreach in expert_review/EXPERT_REVIEW_PACKET.md, not sent)",
+  "origin": "lead",
+  "portfolio_role": "none",
+  "slug": "irdcs-large-min-modulus",
+  "status": "awaiting_human",
+  "title": "MPS open problem (1): IRDCS of an interval with arbitrarily large minimum modulus",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
  },
  {
   "canonical_paths": [],
