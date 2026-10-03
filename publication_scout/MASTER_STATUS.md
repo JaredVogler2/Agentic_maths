@@ -101,6 +101,8 @@ Open high-value signals (§9.6): **2026-10-03 (v8tfe7), PS-L046 F01**: p_c^site(
 | Agentic_maths | claude/jolly-faraday-1rh1ns (⊃ lg4yrx), -k2ueab (⊃ w0hui6), -7qhvlh | 08a4bf2c, 236d8380, 7439409e | superseded: every still-differing file is newer on main (ajtslt audit 16:22) | 2026-10-03 (ajtslt) |
 | Agentic_maths | claude/jolly-faraday-9dbplb, -hmxakl, -49ssgh | e4e1c676, 5ef55069, 0dd5f1c4 | live at 16:22; left to their runs | 2026-10-03 (ajtslt) |
 | Agentic_maths | claude/jolly-faraday-qmrszk (and 9dbplb, claimed for integration by qmrszk) | — | live at 20:22 (plan < 4 h): left to its run; v8tfe7 and 8pbn9a merged into main before rc4neg's merge | 2026-10-03 (rc4neg) |
+| Agentic_maths | claude/jolly-faraday-qmrszk | 4546c615 | abandoned: plan-only (its 9dbplb merge landed via 4236np); claims expired | 2026-10-03 (tnc5k0) |
+| Agentic_maths | claude/jolly-faraday-03q2px | d8c7ca09 | live at 23:22 (push 23:09; claims PS-L069/L059/L079): left to its run | 2026-10-03 (tnc5k0) |
 | Agentic_maths | claude/relaxed-euler-glw42o | 2d1b607c | superseded: PS-A01..A03 imported as PS-L032/PS-L021/PS-L040 folders on main; remaining differences are retired type-folder copies | 2026-10-03 (8pbn9a) |
 
 ## Strongest surviving result
