@@ -36,3 +36,10 @@ Red-team agent, run claude/jolly-faraday-7qhvlh, 2026-10-03. Reproduce: `cd red_
 
 ## Promotion
 Not promoted (remark inside a paper built on F03).
+
+
+## Update 2026-10-03 (run claude/jolly-faraday-ajtslt)
+The tie phenomenon is now part of Theorem A′ (F07): the neutral family occurs exactly in the excluded case
+v_2 = v_3 = v_4; at v_2 = v_3 > v_4 and v_2 > v_3 = v_4 the dichotomy holds. Confirmed exactly at 300 points across 6 speed
+vectors by the F07 referee (`red_team/REFEREE_F07_2026-10-03.md`). The caveat "Theorem A needs strict speeds" is
+superseded by that sharper statement.

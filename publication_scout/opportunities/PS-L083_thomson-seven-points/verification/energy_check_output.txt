@@ -1,0 +1,48 @@
+== 1. closed forms and published values
+PASS N=4: arb energy [3.6742346141747671473 +/- 4.08e-21] encloses closed form 3*sqrt(6)/2 = 3.6742346141747671473
+PASS N=4: published table value 3.674234614 (+/- 5e-10 rounding) consistent
+PASS N=5: arb energy [6.4746914946881624399 +/- 3.26e-20] encloses closed form 1/2 + sqrt(3) + 3*sqrt(2) = 6.4746914946881624399
+PASS N=5: published table value 6.474691495 (+/- 5e-10 rounding) consistent
+PASS N=6: arb energy [9.9852813742385702928 +/- 1.02e-20] encloses closed form 3/2 + 6*sqrt(2) = 9.9852813742385702928
+PASS N=6: published table value 9.985281374 (+/- 5e-10 rounding) consistent
+PASS N=7: arb energy [14.452977414221342935 +/- 4.46e-20] encloses closed form 1/2 + (sqrt(50 - 10*sqrt(5)) + sqrt(10*sqrt(5) + 50) + 10*sqrt(2))/2 = 14.452977414221342935
+PASS N=7: published table value 14.452977414 (+/- 5e-10 rounding) consistent
+   PBP closed form: 1/2 + (sqrt(50 - 10*sqrt(5)) + sqrt(10*sqrt(5) + 50) + 10*sqrt(2))/2 = 14.4529774142213429350444915306
+== 2/3. criticality and strict local minimality modulo SO(3)
+PASS tetrahedron: tangential gradient balls contain 0 (max |ball| <= 1.38e-59)
+PASS tetrahedron: H R = 0 for the three rotation fields (balls contain 0)
+PASS tetrahedron: H + R R^T certified positive definite (8x8, min pivot lower bound 1.171729)
+PASS TBP: tangential gradient balls contain 0 (max |ball| <= 2.94e-59)
+PASS TBP: H R = 0 for the three rotation fields (balls contain 0)
+PASS TBP: H + R R^T certified positive definite (10x10, min pivot lower bound 0.513445)
+PASS octahedron: tangential gradient balls contain 0 (max |ball| <= 1.35e-60)
+PASS octahedron: H R = 0 for the three rotation fields (balls contain 0)
+PASS octahedron: H + R R^T certified positive definite (12x12, min pivot lower bound 1.391858)
+PASS PBP: tangential gradient balls contain 0 (max |ball| <= 9.10e-59)
+PASS PBP: H R = 0 for the three rotation fields (balls contain 0)
+PASS PBP: H + R R^T certified positive definite (14x14, min pivot lower bound 0.022886)
+PASS PBP: gauge Hessian (11x11) certified PD; certified lambda_min >= 0.009198
+PASS PBP(relabelled gauge): gauge Hessian (11x11) certified PD; certified lambda_min >= 0.003280
+== 3b. PBP under Riesz s-kernels (observation, not part of the N=7 Coulomb claim; cube below is the negative control)
+PASS PBP(s=1/4): gauge Hessian (11x11) certified PD; certified lambda_min >= 0.000996
+PASS PBP(s=1/2): gauge Hessian (11x11) certified PD; certified lambda_min >= 0.003458
+PASS PBP(s=3/4): gauge Hessian (11x11) certified PD; certified lambda_min >= 0.006501
+PASS PBP(s=5/4): gauge Hessian (11x11) certified PD; certified lambda_min >= 0.010652
+PASS PBP(s=3/2): gauge Hessian (11x11) certified PD; certified lambda_min >= 0.010049
+PASS PBP(s=7/4): gauge Hessian (11x11) certified PD; certified lambda_min >= 0.006689
+PASS PBP(s=19/10): gauge Hessian (11x11) certified PD; certified lambda_min >= 0.003106
+PASS PBP(s=199/100): gauge Hessian (11x11) certified PD; certified lambda_min >= 0.000337
+PASS PBP(s=201/100): gauge Hessian certified indefinite (pivot 8 = [-0.0024913677 +/- 1.47e-11])
+PASS PBP(s=5/2): gauge Hessian certified indefinite (pivot 8 = [-0.21457700 +/- 2.73e-9])
+PASS PBP(s=3/1): gauge Hessian certified indefinite (pivot 8 = [-0.78979941 +/- 3.07e-9])
+PASS PBP(s=4/1): gauge Hessian certified indefinite (pivot 6 = [-0.075350167 +/- 2.66e-10])
+PASS PBP(s=6/1): gauge Hessian certified indefinite (pivot 4 = [-0.034198524 +/- 1.86e-10])
+   lambda_min lower bounds (gauge chart, 11x11) by s: [('1/4', 0.0009961213436326943), ('1/2', 0.003457890534264152), ('3/4', 0.006501170673800516), ('5/4', 0.01065205783561396), ('3/2', 0.010049474803963676), ('7/4', 0.0066892547238239786), ('19/10', 0.0031061325444170507), ('199/100', 0.000337399251293391)]
+== 4. negative controls
+PASS cube: tangential gradient balls contain 0 (max |ball| <= 4.92e-59)
+PASS cube: H R = 0 for the three rotation fields (balls contain 0)
+PASS cube: negative control, H + R R^T certified INDEFINITE (pivot 15 = [-16.476006 +/- 2.96e-7])
+PASS cube: gauge Hessian certified indefinite (pivot 12 = [-1.1370221 +/- 3.60e-8])
+PASS PBP(log): negative control, gauge Hessian NOT certified PD (pivot 8 = [+/- 2.51e-57])
+PASS PBP(s=2): negative control, gauge Hessian NOT certified PD (pivot 8 = [+/- 3.94e-57])
+SUMMARY: 41 passed, 0 failed; PBP gauge lambda_min >= 0.009198

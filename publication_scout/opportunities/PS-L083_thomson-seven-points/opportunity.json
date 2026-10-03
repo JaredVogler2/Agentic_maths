@@ -1,0 +1,47 @@
+{
+ "id": "PS-L083",
+ "slug": "thomson-seven-points",
+ "title": "Thomson problem N = 7: certified proof that the pentagonal bipyramid uniquely minimises the Coulomb energy of 7 points on S^2",
+ "field": "Discrete geometry / mathematical physics (energy minimisation on the sphere)",
+ "tracks": [
+  "P"
+ ],
+ "status": "killed",
+ "portfolio_role": "exploratory",
+ "ladder_level": 1,
+ "label": "PRIOR_ART_COLLISION",
+ "created": "2026-10-03",
+ "updated": "2026-10-03",
+ "origin": "lead",
+ "next_gate": "Killed (high-ceiling probe, 2026-10-03): a public, unrefereed Lean 4 proof of the exact question (huwngtran/thomson-n7-lean, 2026-09-27, ten Claude Sonnet 5.5 agents) plus Lean proofs for N = 7 log and s = 2 (alejandrozarco/thomson-n7-log) and the published N = 8 method (arXiv:2609.22077). Revive only if that proof is found to be wrong or its statement unfaithful; residual side question (Riesz s-range of PBP optimality, PBP is a saddle for s > 2) needs its own novelty gate.",
+ "canonical_paths": [],
+ "findings": [
+  {
+   "id": "F01",
+   "slug": "public-lean-proof-n7",
+   "title": "The N = 7 Coulomb case is already claimed by a public machine-checked Lean 4 proof (Tran / Vals AI, snapshot 2026-09-27, unrefereed, AI-agent produced)",
+   "label": "PRIOR_ART_COLLISION",
+   "date": "2026-10-03",
+   "path": "findings/F01_public-lean-proof-n7/FINDING.md",
+   "summary": "The probe's target question has a public Lean proof (S4); the log and s = 2 cases also (S6); N = 8 is published (S3). Lead killed."
+  },
+  {
+   "id": "F02",
+   "slug": "pbp-certified-strict-local-minimum",
+   "title": "Ball-arithmetic certificate: the PBP is a nondegenerate strict local minimum mod SO(3) of the Coulomb energy (lambda_min = 0.0091979...), E = 1/2 + (10 sqrt2 + sqrt(50-10 sqrt5) + sqrt(50+10 sqrt5))/2; saddle for Riesz s > 2",
+   "label": "VERIFIED_FINITE_RESULT",
+   "date": "2026-10-03",
+   "path": "findings/F02_pbp-certified-strict-local-minimum/FINDING.md",
+   "summary": "Verifier reproduces the published N = 4..7 energies and certifies local minimality (41 checks, controls pass); local results only, rediscovery of facts contained in S4/S6."
+  },
+  {
+   "id": "F03",
+   "slug": "bnb-cost-probe-infeasible",
+   "title": "Schwartz-style interval branch and bound with first-order Taylor bounds: N = 4 closes at ~1e6 boxes, N = 7 needs at least ~2e13 boxes (Knuth estimate, a floor); certified local box only r = 1.2e-5",
+   "label": "INFEASIBLE_WITH_CURRENT_RESOURCES",
+   "date": "2026-10-03",
+   "path": "findings/F03_bnb-cost-probe-infeasible/FINDING.md",
+   "summary": "No signal: brute B&B cost is dominated by the PBP's soft k = 2 mode; the viable route (three-point SDP certificates) is the one the competing proofs already use."
+  }
+ ]
+}

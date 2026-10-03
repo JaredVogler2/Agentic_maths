@@ -19,7 +19,7 @@ vanish at v3 = v4. Stage C5T: 21 tie speed vectors, 74 exceptional orbits checke
 Log: `verification/logs/theorem_a_certificates_20261003.log` (PASS).
 
 ## Verification
-Written by the agent that applied the referee's fixes. **Not yet refereed separately.** The referee only sketched this
+Written by the agent that applied the referee's fixes. Refereed separately on 2026-10-03 (`red_team/REFEREE_F07_2026-10-03.md`, NO_GAP; see the update below). The first referee only sketched this
 case and ran observed checks. One model family throughout, so the evidence is correlated.
 
 ## Novelty
