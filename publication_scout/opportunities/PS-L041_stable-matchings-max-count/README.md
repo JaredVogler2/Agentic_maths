@@ -1,6 +1,6 @@
 # PS-L041 Maximum number of stable matchings for small n (Knuth's problem, OEIS A357269)
 
-**Status:** active · **Track(s):** P · **Ladder level:** 3 · **Label:** `CANDIDATE_CONSTRUCTION` · **Portfolio role:** none (high-ceiling probe, 2026-10-03)
+**Status:** active · **Track(s):** P · **Ladder level:** 4 · **Label:** `CANDIDATE_CONSTRUCTION` · **Portfolio role:** none (high-ceiling probe, 2026-10-03)
 
 ## The question
 M(n) = maximum number of stable matchings of a stable marriage instance with n men and n women (complete strict
@@ -18,6 +18,13 @@ Counting the stable matchings of an explicit instance takes milliseconds, so low
 verification cheap". Exact M(6) is blocked by scale (order-6 profile space ~1e13 times order 5).
 
 ## Where things stand
+* **F06 (`CANDIDATE_CONSTRUCTION`, wave 2)**: an explicit "helix" family of odd-order instances whose rotation poset
+  is H(2k^2; k, k+1) (rotation t covers t-k and t-k-1). Counts 3, 16, 81, 388, **1790**, **8048**, **35525**, 154684,
+  **666498** for n = 3..19; bold = above the best published bound (1690, 7123, 27059 from Ong et al.; 637336 from
+  A357271 at n = 19). It explains Ong's 81 and our 388 and contains M(3), M(5). Below A357271 at n = 17 and n >= 21.
+  Recounted by three counters not used in the search; not yet red-teamed.
+* F07: rotation-poset counter (about 50x faster); annealing at n = 11 also reached 1790; nothing at n = 13 by search.
+* F08: generalised lags lose at even n; the family's growth rate is below 2.28, so it is a small-n phenomenon.
 * **F03 (`CANDIDATE_CONSTRUCTION`)**: an order-7 instance with **85** stable matchings (published best 81); a second witness has 83.
 * **F04 (`CANDIDATE_CONSTRUCTION`)**: an order-9 instance with **388** (published best 365), annealed from the
   published 365 instance.
@@ -35,10 +42,13 @@ verification cheap". Exact M(6) is blocked by scale (order-6 profile space ~1e13
 | F03 | CANDIDATE_CONSTRUCTION | order-7 instance with 85 stable matchings |
 | F04 | CANDIDATE_CONSTRUCTION | order-9 instance with 388 stable matchings |
 | F05 | OBSERVED_PATTERN | regular-group-invariant profiles: max 48 (S3), 28 (Z6); Z_p gives at most p (p = 3, 5, 7) |
+| F06 | CANDIDATE_CONSTRUCTION | helix family: 1790 (n=11), 8048 (n=13), 35525 (n=15), 666498 (n=19), all above published |
+| F07 | OBSERVED_PATTERN | fast rotation-poset counter; annealing n=11 -> 1733, 1790; n=13 no gain by search |
+| F08 | OBSERVED_PATTERN | generalised lag schedules: even orders far below published; helix growth ~2.07 per order |
 
 ## Next gate
-Red-team recount of F03/F04 and prior-art search for order-7 >= 85 / order-9 >= 388; done when a written red-team
-report confirms or refutes both.
+Red team for F06 plus a written proof that S_k realises H(2k^2; k, k+1) for every k; done when the red-team report
+and the proof are in this folder.
 
 ## Reproduce
-`python3 verification/check_claims.py` (claims) and `python3 verification/verify_all.py` (cross-checks, controls).
+`python3 verification/check_claims.py` (F03/F04), `python3 verification/check_helix.py` (F06) and `python3 verification/verify_all.py` (cross-checks, controls).

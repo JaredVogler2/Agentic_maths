@@ -13,7 +13,7 @@
  "created": "2026-10-03",
  "updated": "2026-10-03",
  "origin": "lead",
- "next_gate": "One more probe run (kill criterion 4): push odd orders n = 11, 13 (15) with an incremental counter and look for a family/structure behind 85 and 388; otherwise PARK as an owner OEIS-update item. Level 5 needs an uncorrelated counter (e.g. MiniZinc stable-marriage model).",
+ "next_gate": "Red team for F06 (recount 1790/8048/35525/666498 with own code; statement fidelity) and a written proof that the explicit swap schedule S_k realises the helix poset H(2k^2;k,k+1) for all k (no repeated couple; only type-1 precedences); then try defect moves (cf. the non-helix 85 at n=7) at n=11,13. Level 5 still needs an uncorrelated counter (e.g. MiniZinc).",
  "canonical_paths": [],
  "findings": [
   {
@@ -59,6 +59,33 @@
    "path": "findings/F05_regular-group-profiles/FINDING.md",
    "summary": "Exhaustive over profiles invariant under a regular group action: max 48 (S3) and 28 (Z6) at n=6; Z_p-invariant profiles have at most p stable matchings for p=3,5,7",
    "title": "Regular-group-invariant profiles, orders 3-7",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F06",
+   "slug": "helix-family-odd-orders",
+   "label": "CANDIDATE_CONSTRUCTION",
+   "path": "findings/F06_helix-family-odd-orders/FINDING.md",
+   "summary": "Explicit swap-schedule instances of order 2k+1 whose rotation poset is the helix H(2k^2;k,k+1): 3,16,81,388,1790,8048,35525,154684,666498 stable matchings for n=3..19; exceeds published bounds at n=11 (1690), 13 (7123), 15 (27059), 19 (637336); explains Ong's 81 and our 388; recounted by lattice, red-team DFS and (n<=11) brute force",
+   "title": "Helix family of odd-order instances (M(11)>=1790, M(13)>=8048, M(15)>=35525, M(19)>=666498)",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F07",
+   "slug": "rotation-poset-counter-annealing",
+   "label": "OBSERVED_PATTERN",
+   "path": "findings/F07_rotation-poset-counter-annealing/FINDING.md",
+   "summary": "Rotation-poset ideal counter (validated on 908 instances, ~50x faster); annealing from Ong 1690 reached 1733 and 1790 (a helix), from Ong 7123 and from the helix instances nothing better",
+   "title": "Fast rotation-poset counter and annealing at n = 11, 13",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F08",
+   "slug": "lag-schedules-even-orders",
+   "label": "OBSERVED_PATTERN",
+   "path": "findings/F08_lag-schedules-even-orders/FINDING.md",
+   "summary": "Generalised lag schedules (a,b), a+b=n, n=3..16: all 56 built instances realise H(R;a,b); even orders far below published bounds; helix growth per order falls to ~2.07 (k=10), so the family is a small-n phenomenon",
+   "title": "Generalised lag schedules: only consecutive lags at odd n are competitive",
    "date": "2026-10-03"
   }
  ]

@@ -38,7 +38,11 @@ about 3; M(6) itself remains untouched.) MASTER_STATUS.md / daily report lines a
 `verification/verify_all.py` (V1-V4 PASS, outputs `verification/verify_all.out`); `reproduction/build_baselines.out`.
 No CI.
 
-**Next gate:** red team recounts `findings/F03_order7-lower-bound/instance_n7_85.txt` (85) and
+**Next gate (wave 2, supersedes the one below):** red team recounts F06 (1790, 8048, 35525, 666498) with its own
+code and checks statement fidelity; a written proof that the explicit schedule S_k realises H(2k^2; k, k+1) for every
+k; done when both are in this folder.
+
+**Previous next gate (done by the red team, 2026-10-03):** red team recounts `findings/F03_order7-lower-bound/instance_n7_85.txt` (85) and
 `findings/F04_order9-lower-bound/instance_n9.txt` (388) with independent code and searches for prior instances >= these
 values; done when a written report confirms or refutes both counts.
 
@@ -58,3 +62,15 @@ Red team (separate agent, own counter/solver written without reading the discove
 `red_team/RED_TEAM_REPORT_2026-10-03.md`): **SURVIVES**. Ladder 3 → 4 (survived adversarial attack). Level 5 is not
 claimed: the replication was done by the same model family (correlated verification); an uncorrelated check is the
 next gate.
+
+## Wave 2 update 2026-10-03 (run claude/jolly-faraday-hmxakl wave 2, follow-up agent)
+Kill criterion 4 is NOT triggered: odd orders were pushed (n = 11: 1790 > 1690; n = 13: 8048 > 7123; also n = 15:
+35525 > 27059 and n = 19: 666498 > 637336) AND a family was found: the explicit "helix" swap schedule S_k
+(F06), whose rotation poset is H(2k^2; k, k+1); it contains M(3), M(5), Ong's 81 and our 388. **Decision: CONTINUE**
+with the concrete hypothesis "S_k realises H(2k^2; k, k+1) for all k" (verified k <= 9; proof to write) plus defect
+moves (the order-7 85 is not a helix and beats it). Caveat for significance: the family's growth (about 2.07 per order
+at k = 10) is below 2.28, so it improves only small odd orders (n = 9..15, 19); it does not touch the asymptotic
+question or M(6). Ladder stays 4 (this agent's own checks cannot raise it; F06 is a new level-3 signal pending red team).
+
+High-value signal: 2026-10-03, F06 (helix family; certified 1790 / 8048 / 35525 / 666498 above published bounds),
+next milestone: red-team recount + proof of the family. MASTER_STATUS.md / report lines are left to the orchestrator.

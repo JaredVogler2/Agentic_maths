@@ -1,0 +1,31 @@
+V1 trace a=2 b=2 L=2: tr B^L=144 direct PM=144 OK
+V1 trace a=2 b=2 L=3: tr B^L=968 direct PM=968 OK
+V1 trace a=2 b=2 L=4: tr B^L=10256 direct PM=10256 OK
+V1 trace a=2 b=3 L=2: tr B^L=968 direct PM=968 OK
+V1 trace a=3 b=2 L=3: tr B^L=10976 direct PM=10976 OK
+V1 trace a=2 b=2 L=6: tr B^L=952464 direct PM=952464 OK
+V1 trace a=2 b=4 L=2: tr B^L=10256 direct PM=10256 OK
+V1 trace a=3 b=3 L=2: tr B^L=10976 direct PM=10976 OK
+V1 trace a=2 b=3 L=4: tr B^L=253476 direct PM=253476 OK
+V1 checked 9 (a,b,L) trace identities
+N3 perturbed-entry control rejected: True
+V2 (2,2) rho=[9.898979485566356 +/- 1.97e-16] in [9.898979485565276,9.898979485566471] OK; N2 shifted rejected: True
+V2 (2,3) rho=[21.51329728633709 +/- 1.58e-16] in [21.51329728633136,21.513297286337266] OK; N2 shifted rejected: True
+V2 (2,4) rho=[63.54598973176400 +/- 2.20e-16] in [63.54598973175248,63.54598973176509] OK; N2 shifted rejected: True
+V2 (3,3) rho=[51.35206225399134 +/- 3.43e-16] in [51.35206225398573,51.35206225399897] OK; N2 shifted rejected: True
+V2 checked 4 intervals against exact-charpoly spectral radii, 20 larger intervals for sanity only
+V3 FP Table 4 (2,2) published 2.29243167 ours [2.29243166956, 2.29243166956] OK
+V3 FP Table 4 (3,2) published 3.068671222 ours [3.06867122239, 3.06867122239] OK
+V3 FP Table 4 (4,2) published 4.151763891 ours [4.1517638915, 4.1517638915] OK
+V3 FP Table 4 (5,2) published 5.119835223 ours [5.11983522242, 5.11983522242] OK
+V3 FP Table 4 (6,2) published 6.161467494 ours [6.16146749408, 6.16146749408] OK
+V3 FP Table 4 (7,2) published 7.168058989 ours [7.16805898883, 7.16805898883] OK
+V3 FP Table 4 (3,3) published 3.938705096 ours [3.93870509631, 3.93870509631] OK
+V3 FP Table 4 (4,3) published 5.365527945 ours [5.36552794545, 5.36552794545] OK
+V3 FP Table 4 (5,3) published 6.63584912 ours [6.63584911991, 6.63584911991] OK
+V3 FP Table 4 (4,4) published 7.409698288 ours [7.40969828817, 7.40969828817] OK
+V3 FP Table 4 (6,3) published 7.97716207 ours [7.97716206875, 7.97716206875] OK
+V3 FP Table 4 (6,4) published 10.98112634 ours [10.9811263386, 10.9811263386] OK
+V3 checked 12 published Table-4 values
+N1 simple-edge T(2) convention gives log rho=[1.316957897 +/- 7.53e-11]; rejected: True
+ALL CHECKS PASSED

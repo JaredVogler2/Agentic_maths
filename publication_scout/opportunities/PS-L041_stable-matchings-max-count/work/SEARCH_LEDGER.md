@@ -44,3 +44,38 @@ v2 (`cpsat_k2.py`, M0 = identity, Mz = fixed derangement of each cycle type): n=
 n=6 K=49 type (2,2,2): see `A4_cpsat/n6k49_222.out` (600 s limit, 1 worker).
 Dead end for exact M(6) at this budget: the n=5 K=17 UNSAT proof was not attempted; SAT time already grows ~1000x
 from n=4 to n=5.
+
+## Wave 2 (2026-10-03, run claude/jolly-faraday-hmxakl wave 2, follow-up agent)
+
+### A5 rotation-poset counter + annealer (`A5_rotation_poset/rp.c`; build `gcc -O2 -o rp rp.c -lm`)
+Counter validated vs brute force on 908 instances (`validate_rp.out`). Annealer: `rp anneal n seed iters restarts T0 T1
+out [init]`, swap moves, score = #stable, Metropolis on log(count) (T relative).
+
+| n | start | T0 -> T1 | moves | result | notes |
+|---|---|---|---|---|---|
+| 7 | random x2 (seed 5) | 0.05/0.02/0.01 -> 0.002 | 200k | 80, 82, 81 | calibration |
+| 9 | Ong 365 | 0.005 -> 2e-4 | 400k | 388 | calibration (re-finds F04 value) |
+| 9 | Ong 365 | 0.002 -> 2e-4 | 400k | 365 | too cold |
+| 11 | Ong 1690 | 0.03 -> 0.002 | ~2 runs, stopped | 1690 | too hot (runs/hotT/) |
+| 13 | Ong 7123 | 0.03 -> 0.002 | ~2 runs, stopped | 7123 | too hot (runs/hotT/) |
+| 11 | Ong 1690, seed 1111 | 0.005 -> 2e-4 | 2M | 1733 | |
+| 11 | Ong 1690, seed 1112 | 0.005 -> 2e-4 | 2M | **1790** | poset = helix H(50;5,6) |
+| 13 | Ong 7123, seed 1311 | 0.005 -> 2e-4 | stopped after 3.5 min | 7123 | |
+| 13 | helix 8048, seed 1321 | 0.002 -> 2e-4 | 240 s (timeout) | 8048 | |
+| 11 | helix 1790, seed 1121 | 0.002 -> 2e-4 | 1.5M | 1790 | |
+| 9 | helix 388, seed 921 | 0.003 -> 2e-4 | 1.5M | 388 | |
+
+### A3 composition (`A3_composition/direct_sum.py`)
+Direct sums as seeds only: 85+10 = 850 (n=11), 388+2 = 776 (n=11), 85+48 = 4080 (n=13), 388+10 = 3880 (n=13). Not
+annealed (superseded by A7).
+
+### A6 structure (`A6_structure/`)
+Rotation posets of all record instances (poset_structure.out, levels.out, Hasse via hasse.py); cylinder posets
+(cylinder.out); helix posets (helix.out); isomorphism with H(2k^2;k,k+1) (helix_iso.out, helix_iso_summary.out):
+Ong 81, our 388, CP-SAT 16s, annealed 1790 are helices; Ong 365/1690 and our 85 are not.
+
+### A7 helix family (`A7_helix_family/`)
+helix_build.py / helix_explicit.py: S_k for k = 1..9 (n = 3..19), counts = H(2k^2;k,k+1): 3, 16, 81, 388, 1790, 8048,
+35525, 154684, 666498. No repeated couple for k <= 40. helix_general.py: all lags a + b = n, n = 3..16 (node limit
+1e5): even n far below published; odd n best at (k, k+1). n = 21 (k = 10) not built as a file (rp MAXN = 20) and
+below A357271 anyway.

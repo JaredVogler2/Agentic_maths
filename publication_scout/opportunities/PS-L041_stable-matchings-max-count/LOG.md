@@ -22,3 +22,24 @@ negative results), commits, CI runs, and what is next.
 - Red team (separate agent; `red_team/RED_TEAM_REPORT_2026-10-03.md`): SURVIVES. Card, STATUS and level history updated
   by the orchestrator (correlated verification: same model family).
 - Ladder 3 → 4; role exploratory probe; wave 2 follow-up (odd orders n = 11, 13) launched under kill criterion 4.
+
+## 2026-10-03 (run claude/jolly-faraday-hmxakl, wave 2, PS-L041 follow-up agent)
+- Did: wrote a rotation-poset counter/annealer (`work/A5_rotation_poset/rp.c`, two algorithms; validated vs brute force
+  on 908 instances); annealed n = 11, 13 from the Ong et al. instances and from new seeds; built direct-sum seeds
+  (A3); analysed the rotation posets of all record instances (A6); noticed Ong's 81 and our 388 have the helix poset
+  H(2k^2; k, k+1); built an explicit swap-schedule family realising it (A7) and generalised lags; §9.6 openness check
+  (OEIS, arXiv API, web). About 50 CPU-minutes on at most 2 cores (briefly 3 during a short build/check).
+- Found: F06 helix family, certified counts 1790 (n=11), 8048 (n=13), 35525 (n=15), 666498 (n=19) above the
+  published bounds (1690, 7123, 27059, 637336); 154684 at n=17 is below 200832. Recounted by the lattice counter,
+  the red team's DFS (n <= 17) and brute force (n <= 11). F07: annealing n = 11 -> 1733 and 1790 (a helix); nothing at
+  n = 13 by search. F08: lag generalisations lose at even n; family growth ~2.07 per order.
+- Decision: kill criterion 4 not triggered; CONTINUE with the family hypothesis (proof + red team), not PARK.
+- Commits / CI: none by this agent (no git).
+- Next: red team for F06; written proof that S_k realises H(2k^2;k,k+1); defect moves at n = 11, 13 (cf. the 85).
+
+## 2026-10-03 red team wave 2 (F06)
+- Independent recount (red_team/wave2/: rt2_dfs.c exhaustive pruned DFS, rt2_heap.c n! brute force n<=11,
+  rt2_struct.py GS + rotation-elimination lattice BFS + own rotation poset): 3,16,81,388,1790,8048,35525,154684,666498
+  all reproduced; instances equal S_k rebuilt from the prose; poset == H(2k^2;k,k+1) for k<=9.
+  Controls 0 FAILS. Literature (~20 min): no collision. Verdict SURVIVES; no label changed.
+  Report: red_team/RED_TEAM_REPORT_2026-10-03_wave2.md.
