@@ -1,0 +1,69 @@
+{
+  "id": "PS-L045",
+  "slug": "saw-connective-constant-cubic",
+  "title": "Tighten the rigorous upper bound on the self-avoiding-walk connective constant of the simple cubic lattice (4.7387, Pönitz–Tittmann 2000) with an exactly certified Perron-root bound",
+  "field": "Combinatorics / statistical mechanics; self-avoiding walks, connective constants, rigorous numerics",
+  "tracks": [
+    "P"
+  ],
+  "status": "active",
+  "portfolio_role": "secondary",
+  "ladder_level": 3,
+  "label": "CANDIDATE_CONSTRUCTION",
+  "created": "2026-10-03",
+  "updated": "2026-10-03",
+  "origin": "lead",
+  "next_gate": "Red team + algorithm-level independent re-derivation of F03 (mu(Z^3) <= 4.7319086194); read Madras–Slade and Guttmann (2009) tables for a missed Z^3 bound; then attempt k=18 with a memory-lean store or Couronné small-bridge simplification. Kill if a published Z^3 bound <= 4.7319 is found or the superset argument fails.",
+  "canonical_paths": [],
+  "findings": [
+    {
+      "id": "F01",
+      "slug": "openness-and-competition-gate",
+      "label": "OPEN_CONFIRMED_AS_OF_20261003",
+      "path": "findings/F01_openness-and-competition-gate/FINDING.md",
+      "summary": "Best published rigorous bound found: 4.7387 (Pönitz–Tittmann 2000, k=14), quoted as 4.73871 in Sept 2025; no post-2000 Z^3 improvement found; S1-citer list blocked",
+      "title": "Openness and competition gate for the Z^3 SAW upper bound",
+      "date": "2026-10-03"
+    },
+    {
+      "id": "F02",
+      "slug": "pt-table2-reproduced",
+      "label": "REPRODUCED_BASELINE",
+      "path": "findings/F02_pt-table2-reproduced/FINDING.md",
+      "summary": "All 16 entries (d=2 k<=22, d=3 k<=14) reproduced; certified 4.7386307 <= mu(3,14) <= 4.7386308, so 4.7387/4.73871 are valid",
+      "title": "Pönitz–Tittmann Table 2 reproduced exactly",
+      "date": "2026-10-03"
+    },
+    {
+      "id": "F03",
+      "slug": "cubic-memory16-certified-bound",
+      "label": "CANDIDATE_CONSTRUCTION",
+      "path": "findings/F03_cubic-memory16-certified-bound/FINDING.md",
+      "summary": "Exact integer Collatz–Wielandt certificate on a 12,994,574-state quotient automaton: mu(Z^3) <= 79388253/2^24 = 4.7319086194 < 4.7387; red team pending",
+      "title": "Certified bound mu(Z^3) <= 4.7319086194 from the memory-16 automaton",
+      "date": "2026-10-03"
+    },
+    {
+      "id": "F04",
+      "slug": "pt-abstract-value-below-mu-2-22",
+      "label": "CANDIDATE_COUNTEREXAMPLE",
+      "path": "findings/F04_pt-abstract-value-below-mu-2-22/FINDING.md",
+      "summary": "Certified 2.6791925998 <= mu(2,22) <= 2.6791927814, so the 9-digit 2D bound in PT's abstract (repeated by Couronné 2022, MathWorld) is not produced by their method; the 4-digit 2.6792 is fine",
+      "title": "PT abstract value 2.679192495 is below their memory-22 constant",
+      "date": "2026-10-03"
+    },
+    {
+      "id": "F05",
+      "slug": "cubic-k18-infeasible-current-implementation",
+      "label": "INFEASIBLE_WITH_CURRENT_RESOURCES",
+      "path": "findings/F05_cubic-k18-infeasible-current-implementation/FINDING.md",
+      "summary": "k=18 needs about 2e8 states (~13-15 GB); not run; extrapolation suggests mu(3,18) about 4.727 (uncertified)",
+      "title": "Z^3 memory 18 not reachable with the current implementation",
+      "date": "2026-10-03"
+    }
+  ],
+  "last_worked_at": "2026-10-03",
+  "work_blocks": 2,
+  "selection_count": 1,
+  "last_selection": "randomized draw 2026-10-03 (claude/jolly-faraday-tnc5k0)"
+}

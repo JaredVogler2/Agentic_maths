@@ -1,0 +1,215 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/AEH0SfijIkHtalStxqo3ZR3YHYo</id>
+  <title>arXiv Query: search_query=abs:"periodic timetabling"&amp;id_list=&amp;start=0&amp;max_results=40</title>
+  <updated>2026-10-03T23:27:06Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:%22periodic+timetabling%22&amp;start=0&amp;max_results=40&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>40</opensearch:itemsPerPage>
+  <opensearch:totalResults>10</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2511.09892v1</id>
+    <title>Benders Decomposition for Passenger-Oriented Train Timetabling with Hybrid Periodicity</title>
+    <updated>2025-11-13T02:55:21Z</updated>
+    <link href="https://arxiv.org/abs/2511.09892v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2511.09892v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Periodic timetables are widely adopted in passenger railway operations due to their regular service patterns and well-coordinated train connections. However, fluctuations in passenger demand require varying train services across different periods, necessitating adjustments to the periodic timetable. This study addresses a hybrid periodic train timetabling problem, which enhances the flexibility and demand responsiveness of a given periodic timetable through schedule adjustments and aperiodic train insertions, taking into account the rolling stock circulation. Since timetable modifications may affect initial passenger routes, passenger routing is incorporated into the problem to guide planning decisions towards a passenger-oriented objective. Using a time-space network representation, the problem is formulated as a dynamic railway service network design model with resource constraints. To handle the complexity of real-world instances, we propose a decomposition-based algorithm integrating Benders decomposition and column generation, enhanced with multiple preprocessing and accelerating techniques. Numerical experiments demonstrate the effectiveness of the algorithm and highlight the advantage of hybrid periodic timetables in reducing passenger travel costs.</summary>
+    <category term="math.OC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-11-13T02:55:21Z</published>
+    <arxiv:primary_category term="math.OC"/>
+    <author>
+      <name>Zhiyuan Yao</name>
+    </author>
+    <author>
+      <name>Anita Schöbel</name>
+    </author>
+    <author>
+      <name>Lei Nie</name>
+    </author>
+    <author>
+      <name>Sven Jäger</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.12466v1</id>
+    <title>Column Generation for Periodic Timetabling</title>
+    <updated>2025-10-14T12:55:47Z</updated>
+    <link href="https://arxiv.org/abs/2510.12466v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.12466v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Periodic timetabling for public transportation networks is typically modelled as a Periodic Event Scheduling Problem (PESP). Solving instances of the benchmark library PESPlib to optimality continues to pose a challenge. As a further approach towards this goal, we remodel the problem by a time discretization of the underlying graph and consider arc-based as well as path-based integer programming formulations. For the path-based case, we use cycles on the graph expansion of the operational lines as variables and, therefore, include more of the problem inherent structure into the model. A consequence is the validity of several known inequalities and a lower bound on the LP-relaxation, that is the best known to date. As an extension we integrate passenger routing into the new model. The proposed models have an advantage in the linear programming relaxation, on the one hand, but have an increased problem size, on the other hand. We define the corresponding pricing problems for the use of column generation to handle the size. Both models are practically tested on different problem instances.</summary>
+    <category term="math.OC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-14T12:55:47Z</published>
+    <arxiv:primary_category term="math.OC"/>
+    <author>
+      <name>Stephanie Riedmüller</name>
+    </author>
+    <author>
+      <name>Niels Lindner</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2507.17566v1</id>
+    <title>A Compact Cycle Formulation for the Multiperiodic Event Scheduling Problem</title>
+    <updated>2025-07-23T14:57:31Z</updated>
+    <link href="https://arxiv.org/abs/2507.17566v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2507.17566v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Periodic Event Scheduling Problem (PESP) is a fundamental model in periodic timetabling for public transport systems, assuming a common period across all events. However, real-world networks often feature heterogeneous service frequencies. This paper studies the Multiperiodic Event Scheduling Problem (MPESP), a generalization of PESP that allows each event to recur at its own individual period. While more expressive, MPESP presents new modeling challenges due to the loss of a global period. We present a cycle-based formulation for MPESP that extends the strongest known formulation for PESP and, in contrast to existing approaches, is valid for any MPESP instance. Crucially, the formulation requires a cycle basis derived from a spanning tree satisfying specific structural properties, which we formalize and algorithmically construct, extending the concept of sharp spanning trees to rooted instances. We further prove a multiperiodic analogue of the cycle periodicity property. Our new formulation solves nearly all tested instances, including several large-scale real-world public transport networks, to optimality or with small optimality gaps, dramatically outperforming existing arc-based models. The results demonstrate the practical potential of MPESP in capturing heterogeneous frequencies without resorting to artificial event duplication.</summary>
+    <category term="math.OC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-07-23T14:57:31Z</published>
+    <arxiv:primary_category term="math.OC"/>
+    <author>
+      <name>Rolf Nelson van Lieshout</name>
+    </author>
+    <author>
+      <name>Niels Lindner</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2507.11489v1</id>
+    <title>Solving Integrated Periodic Railway Timetabling with Satisfiability Modulo Theories: A Scalable Approach to Routing and Vehicle Circulation</title>
+    <updated>2025-07-15T17:02:03Z</updated>
+    <link href="https://arxiv.org/abs/2507.11489v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2507.11489v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper introduces a novel approach for jointly solving the periodic Train Timetabling Problem (TTP), train routing, and Vehicle Circulation Problem (VCP) through a unified optimization model. While these planning stages are traditionally addressed sequentially, their interdependencies often lead to suboptimal vehicle usage. We propose the VCR-PESP, an integrated formulation that minimizes fleet size while ensuring feasible and infrastructure-compliant periodic timetables. We present the first Satisfiability Modulo Theories (SMT)-based method for the VCR-PESP to solve the resulting large-scale instances. Unlike the Boolean Satisfiability Problem (SAT), which requires time discretisation, SMT supports continuous time via difference constraints, eliminating the trade-off between temporal precision and encoding size. Our approach avoids rounding artifacts and scales effectively, outperforming both SAT and Mixed Integer Program (MIP) models across non-trivial instances. Using real-world data from the Swiss narrow-gauge operator RhB, we conduct extensive experiments to assess the impact of time discretisation, vehicle circulation strategies, route flexibility, and planning integration. We show that discrete models inflate vehicle requirements and that fully integrated solutions substantially reduce fleet needs compared to sequential approaches. Our framework consistently delivers high-resolution solutions with tractable runtimes, even in large and complex networks. By combining modeling accuracy with scalable solver technology, this work establishes SMT as a powerful tool for integrated railway planning. It demonstrates how relaxing discretisation and solving across planning layers enables more efficient and implementable timetables.</summary>
+    <category term="math.OC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-07-15T17:02:03Z</published>
+    <arxiv:primary_category term="math.OC"/>
+    <author>
+      <name>Florian Fuchs</name>
+    </author>
+    <author>
+      <name>Bernardo Martin-Iradi</name>
+    </author>
+    <author>
+      <name>Francesco Corman</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2410.02968v1</id>
+    <title>Optimization for Evaluating the Practical Capacity of a Transshipment Yard</title>
+    <updated>2024-10-03T20:12:59Z</updated>
+    <link href="https://arxiv.org/abs/2410.02968v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2410.02968v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In order to increase rail freight transportation in Italy, Rete Ferroviaria Italiana (RFI) the Italian railway infrastructure manager, is carrying out several investment plans to enhance the Transshipment Yards, that act as an interface between the rail and road networks. The need is to increase their practical capacity, i.e. the maximum number of train services that can be inserted without altering the current timetable while respecting all relevant constraints. Several factors influence the practical capacity of a transshipment yard: physical resources (such as tracks and vehicles for loading/unloading); constraints on the possible time slots of individual operations; constraints on the length of time a train must stay in the yard, that follow from both timetable requirements that are settled by the (prevalent) main line and from administrative and organisational issues in the yard. In this paper, we propose a MILP-based optimization model that is based on the solution of a suitable saturation problem, that deals with all these constraints and that can be used for evaluating the practical capacity of a transshipment yard both in its current configuration and in any plausible future configuration. The model provides operational details, such as routes and schedules, for each train service, and allows to impose periodic timetables and schedules that keep the daily management of the yard easier. Both the model and its solutions are validated on a real Italian transshipment yard, located at Marzaglia, on different scenarios corresponding to different investment plans of RFI. The results show that proper investments allow to get a feasible timetable with a period of 24 hours with doubles the number of current train services.</summary>
+    <category term="math.OC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-10-03T20:12:59Z</published>
+    <arxiv:primary_category term="math.OC"/>
+    <author>
+      <name>Anna Russo Russo</name>
+    </author>
+    <author>
+      <name>Roberto Mancini</name>
+    </author>
+    <author>
+      <name>Gianpaolo Oriolo</name>
+    </author>
+    <author>
+      <name>Veronica Piccialli</name>
+    </author>
+    <author>
+      <name>Davide Ussai</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2306.02746v1</id>
+    <title>On the Split Closure of the Periodic Timetabling Polytope</title>
+    <updated>2023-06-05T09:58:20Z</updated>
+    <link href="https://arxiv.org/abs/2306.02746v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2306.02746v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Periodic Event Scheduling Problem (PESP) is the central mathematical tool for periodic timetable optimization in public transport. PESP can be formulated in several ways as a mixed-integer linear program with typically general integer variables. We investigate the split closure of these formulations and show that split inequalities are identical with the recently introduced flip inequalities. While split inequalities are a general mixed-integer programming technique, flip inequalities are defined in purely combinatorial terms, namely cycles and arc sets of the digraph underlying the PESP instance. It is known that flip inequalities can be separated in pseudo-polynomial time. We prove that this is best possible unless P $=$ NP, but also observe that the complexity becomes linear-time if the cycle defining the flip inequality is fixed. Moreover, introducing mixed-integer-compatible maps, we compare the split closures of different formulations, and show that reformulation or binarization by subdivision do not lead to stronger split closures. Finally, we estimate computationally how much of the optimality gap of the instances of the benchmark library PESPlib can be closed exclusively by split cuts, and provide better dual bounds for five instances.</summary>
+    <category term="math.OC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-06-05T09:58:20Z</published>
+    <arxiv:primary_category term="math.OC"/>
+    <author>
+      <name>Niels Lindner</name>
+    </author>
+    <author>
+      <name>Berenike Masing</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2204.13501v1</id>
+    <title>The tropical and zonotopal geometry of periodic timetables</title>
+    <updated>2022-04-28T13:45:03Z</updated>
+    <link href="https://arxiv.org/abs/2204.13501v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2204.13501v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Periodic Event Scheduling Problem (PESP) is the standard mathematical tool for optimizing periodic timetabling problems in public transport. A solution to PESP consists of three parts: a periodic timetable, a periodic tension, and integer periodic offset values. While the space of periodic tension has received much attention in the past, we explore geometric properties of the other two components, establishing novel connections between periodic timetabling and discrete geometry. Firstly, we study the space of feasible periodic timetables, and decompose it into polytropes, i.e., polytopes that are convex both classically and in the sense of tropical geometry. We then study this decomposition and use it to outline a new heuristic for PESP, based on the tropical neighbourhood of the polytropes. Secondly, we recognize that the space of fractional cycle offsets is in fact a zonotope. We relate its zonotopal tilings back to the hyperrectangle of fractional periodic tensions and to the tropical neighbourhood of the periodic timetable space. To conclude we also use this new understanding to give tight lower bounds on the minimum width of an integral cycle basis.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.OC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-04-28T13:45:03Z</published>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Enrico Bortoletto</name>
+    </author>
+    <author>
+      <name>Niels Lindner</name>
+    </author>
+    <author>
+      <name>Berenike Masing</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2109.10158v2</id>
+    <title>Integrated Optimization of Sequential Processes: General Analysis and Application to Public Transport</title>
+    <updated>2021-12-06T10:46:11Z</updated>
+    <link href="https://arxiv.org/abs/2109.10158v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2109.10158v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Planning in public transportation is traditionally done in a sequential process: After the network design process, the lines and their frequencies are planned. When these are fixed, a timetable is determined and based on the timetable, the vehicle and crew schedules are optimized. After each step, passenger routes are adapted to model the behavior of the passengers as realistically as possible. It has been mentioned in many publications that such a sequential process is sub-optimal, and integrated approaches, mainly heuristics, are under consideration. Sequential planning is not only common in public transportation planning but also in many other applied problems, among others in supply chain management, or in organizing hospitals efficiently.
+  The contribution of this paper hence is two-fold: on the one hand, we develop an integrated integer programming formulation for the three planning stages line planning, (periodic) timetabling, and vehicle scheduling which also includes the integrated optimization of the passenger routes. This gives us an exact formulation rewriting the sequential approach as an integrated problem. We discuss properties of the integrated formulation and apply it experimentally to data sets from the LinTim library.
+  On the other hand, we propose a mathematical formulation for general sequential processes which can be used to build integrated formulations. For comparing sequential processes with their integrated counterparts we analyze the price of sequentiality, i.e., the ratio between the solution obtained by the sequential process and an integrated solution. We also experiment with different possibilities for partial integration of a subset of the sequential problems and again illustrate our results using the case of public transportation. The obtained results may be useful for other sequential processes.</summary>
+    <category term="math.OC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-09-21T13:14:51Z</published>
+    <arxiv:primary_category term="math.OC"/>
+    <author>
+      <name>Philine Schiewe</name>
+    </author>
+    <author>
+      <name>Anita Schöbel</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1907.04554v1</id>
+    <title>Finding Robust Periodic Timetables by Integrating Delay Management</title>
+    <updated>2019-07-10T07:54:01Z</updated>
+    <link href="https://arxiv.org/abs/1907.04554v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1907.04554v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper defines and solves a mathematical model for finding robust periodic timetables by proposing an extension of the Periodic Event Scheduling Problem (PESP). In order to model delayed and not nominal travel times already in the timetabling step, we integrate delay management into the periodic timetabling problem. After revisiting both (PESP) and delay management individually, we introduce a periodic delay management model capable of evaluating periodic timetables with respect to delay resistance. Having introduced periodic delay management, we define the Robust Periodic Timetabling problem (RPT). Due to the high complexity of (RPT) we propose two different simplifications of the problem and introduce solution algorithms for both of them. These solution algorithms are tested against timetables found by standard procedures for periodic timetabling with respect to their delay-resistance. The computational results show that our algorithms yield timetables which can cope better with occurring delays, even on large-scale datasets and with low computational effort.</summary>
+    <category term="math.OC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-07-10T07:54:01Z</published>
+    <arxiv:primary_category term="math.OC"/>
+    <author>
+      <name>Julius Pätzold</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1411.6998v1</id>
+    <title>Solving the Periodic Timetabling Problem using a Genetic Algorithm</title>
+    <updated>2014-11-24T15:24:25Z</updated>
+    <link href="https://arxiv.org/abs/1411.6998v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1411.6998v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In railway operations, a timetable is established to determine the departure and arrival times for the trains or other rolling stock at the different stations or relevant points inside the rail network or a subset of this network. The elaboration of this timetable is done to respond to the commercial requirements for both passenger and freight traffic, but also it must respect a set of security and capacity constraints associated with the railway network, rolling stock and legislation. Combining these requirements and constraints, as well as the important number of trains and schedules to plan, makes the preparation of a feasible timetable a complex and time-consuming process, that normally takes several months to be completed. This article addresses the problem of generating periodic timetables, which means that the involved trains operate in a recurrent pattern. For instance, the trains belonging to the same train line, depart from some station every 15 minutes or one hour. To tackle the problem, we present a constraint-based model suitable for this kind of problem. Then, we propose a genetic algorithm, allowing a rapid generation of feasible periodic timetables. Finally, two case studies are presented, the first, describing a sub-set of the Netherlands rail network, and the second a large portion of the Nord-pas-de-Calais regional rail network, both of them are then solved using our algorithm and the results are presented and discussed.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.NE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-11-24T15:24:25Z</published>
+    <arxiv:comment>XVIII Congreso Panamericano de Ingeniería de Transito, Transporte y Logistica (PANAM 2014), Jun 2014, Santander, Spain. http://www.panam2014.unican.es</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Diego Arenas</name>
+      <arxiv:affiliation>IFSTTAR/COSYS/ESTAS, LAMIH</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Remy Chevirer</name>
+      <arxiv:affiliation>IFSTTAR/COSYS/ESTAS</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Said Hanafi</name>
+      <arxiv:affiliation>LAMIH</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Joaquin Rodriguez</name>
+      <arxiv:affiliation>IFSTTAR/COSYS/ESTAS</arxiv:affiliation>
+    </author>
+  </entry>
+</feed>
