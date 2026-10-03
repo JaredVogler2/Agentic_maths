@@ -1,0 +1,29 @@
+# PS-L077 literature notes (accessed 2026-10-03 unless stated)
+
+Inspection levels: FULL = full text read (PDF text extracted locally, file in this folder); ABSTRACT; METADATA;
+SNIPPET; UNVERIFIED_FROM_MEMORY = recalled, not re-read.
+
+| # | authors, year, title, venue | DOI / URL | level | what it says for us |
+|---|---|---|---|---|
+| L1 | J. A. Carr, X. Wang, D. Ye (2014), "Packing resonant hexagons in fullerenes", Discrete Optimization 13, 49–54 | 10.1016/j.disopt.2014.05.002 | METADATA (Crossref; ScienceDirect 403) + abstract via search snippet | Source of the conjecture. Abstract (snippet): Clar number of fullerenes with a non-trivial cyclic 5-edge-cut is (n−20)/10; every fullerene has C ≥ (n−380)/61; leapfrog bound. The conjecture's exact wording in the original was NOT read (paywalled). We use the wording quoted by L2. |
+| L2 | J. E. Graver, E. J. Hartung (2022), "The Clar numbers of capped nanotubes", MATCH Commun. Math. Comput. Chem. 87(3), 629–644 (received 2 Sep 2021) | 10.46793/match.87-3.629G ; graver_hartung2022.pdf, gh.txt | FULL | Quotes "Conjecture 2.6 [4]: Let G be a fullerene graph with v vertices. Then C(G) ≥ (v−20)/10 and equality holds if and only if G contains a non-trivial cyclic 5-edge-cut." Proves it for (n,m) nanotubes of length ≥ L(n,m) (Table 1). Abstract: "conjectured that the sharp lower bound is (v−20)/10". Note: p. 643 prints the cyclic-5-cut Clar value as "(v−20)/6", evidently a typo for /10 (abstract of L1 says /10). |
+| L3 | P. W. Fowler, W. Myrvold, R. L. Vandenberg, E. J. Hartung, J. E. Graver (2026), "Clar and Fries structures for fullerenes", Art Discrete Appl. Math. 9, #P1.02 (received 4 Dec 2021, published online 6 Aug 2025) | 10.26493/2590-9770.1510.22d ; fowler2025.pdf, fm.txt | FULL (pp. 1–10 text) | **Strongest prior art.** Exhaustive over all fullerenes n ≤ 84 (and IPR n ≤ 100) by enumerating all perfect matchings. Table 1 gives Clar range per n: minima 44:2, 62:4, 68:4, 72:5, 74:5, 78:5, 80:4 (entries marked * correct Ahmadi et al.). Fig. 1: "the unique C44 fullerene with Clar number 2", isomer 44:38 (D3d). **Does not cite Carr–Wang–Ye and does not mention the (v−20)/10 conjecture** (grep for Carr/conjecture/lower bound: only Q3/Q4 conjectures about Fries vs Clar). Two of its authors (Graver, Hartung) wrote L2. |
+| L4 | M. B. Ahmadi, E. Farhadi, V. Amiri Khorasani (2016), "On computing the Clar number of a fullerene using optimization techniques", MATCH 75, 695–701 | match75n3_695-701.pdf, ah.txt | FULL | ILP with CPLEX; Table 1 (all isomers C24–C70) min Clar: 44:3, 58:5, 62:5, 70:6 (wrong per L3 and per us); Table 2 = 3500 sampled isomers per n for C72–C300 (minima well above (n−20)/10; sample, not exhaustive). Cites L1 only for (n−380)/61. |
+| L5 | H. A. Witek, J.-S. Kang (2020), "ZZ polynomials for isomers of (5,6)-fullerenes Cn with n = 20–50", Symmetry 12, 1483 | 10.3390/sym12091483 ; witek_kang2020.pdf, wk.txt | FULL | ZZ polynomial of every isomer n ≤ 50. Entry "C44 38 D3d 765 + 888x + 267x2 + x3" implies Clar number 3 for 44:38; our exhaustive check gives ZZ = 765 + 888x + 267x² (no x³ term). See F04. |
+| L6 | H. A. Witek, R. Podeszwa (2024), "Kekulé counts, Clar numbers, and ZZ polynomials for all isomers of (5,6)-fullerenes C52–C70", Molecules 29, 4013 | 10.3390/molecules29174013 ; witek2024.html | FULL (HTML) | Table 1: Clar-number histogram per n = 52..70. Our CP-SAT histograms agree exactly for every n = 52..70 (including C62: one isomer with Cl = 4; C68: one isomer with Cl = 4). Cites L1 only in a reference list; no mention of the conjecture. |
+| L7 | Y. Gao, Q. Li, H. Zhang (2016), "Fullerenes with the maximum Clar number", Discrete Appl. Math. 202, 58–69; arXiv:1410.7030 | arxiv1410.7030.pdf, a.txt | FULL | Upper bound floor(n/6)−2; C70 D5h attains it (9). Mentions L1's lower bound (n−380)/61, "It seems like this bound can not be attained". Full reference for L1 taken from here. |
+| L8 | H. M. Kimbrell (2025), "Encircling chains around 4- and 6-clusters in fullerenes", PhD thesis, Syracuse | https://surface.syr.edu/etd/2127 | ABSTRACT | Clar deficit / chains; no exhaustive lower-bound check in abstract. |
+| L9 | A. Bille, V. Buchstaber, E. Spodarev (2025), "Some open mathematical problems on fullerenes", J. Chem. Inf. Model.; arXiv:2410.19322 | 10.1021/acs.jcim.4c01997 | ABSTRACT/SNIPPET | Open-problem survey; abstract does not list the Clar lower bound. Not read in full (ACS 403). |
+| L10 | G. Brinkmann, J. Goedgebeur, B. D. McKay, buckygen 1.1 | https://caagt.ugent.be/buckygen/ | code (downloaded, compiled) | Generator used. Isomer counts reproduced for all n ≤ 116 tested against published counts n ≤ 84 (L3 Table 1 Niso column). |
+| L11 | E. J. Hartung (2014), "Clar chains and a counterexample", J. Math. Chem. 52, 990–1006 | 10.1007/s10910-014-0305-5 | METADATA (Springer redirect; citation in L3) | Counterexample concerns Clar vs Fries structures, not the lower bound. |
+
+Citation-graph checks (Semantic Scholar API, 2026-10-03): papers citing L1 (12 listed): none discusses a counterexample
+to the lower-bound conjecture (titles checked; L5, L6, L7 read). Papers citing L2: 1 (Witek et al. 2024 on nanotube ZZ
+polynomials, title only). Papers citing L3: 2 (L6 and a phenylene paper). OpenAlex rate-limited after first query.
+
+Web searches run (WebSearch, 2026-10-03): "Clar number fullerene lower bound (n-20)/10 conjecture computational
+verification all fullerenes"; "Carr Wang Ye Clar number fullerene (n-380)/61"; "Packing resonant hexagons in
+fullerenes"; "minimum Clar number fullerene isomers ..."; "Some Open Mathematical Problems on Fullerenes Clar";
+"Clar number C80 Ih"; "fullerene Clar number conjecture counterexample (n-20)/10"; "Clar and Fries structures for
+fullerenes 44:38"; "Carr Wang Ye conjecture ... disproved OR counterexample 2025 2026". No source found that states the
+conjecture is false.

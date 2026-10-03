@@ -1,0 +1,22 @@
+{
+ "id": "PS-L077",
+ "slug": "fullerene-clar-lower-bound",
+ "title": "Carr-Wang-Ye conjecture C(G) >= (v-20)/10 for fullerene Clar numbers: 8 certified counterexamples (v <= 80), bound holds for 82 <= v <= 110",
+ "field": "Chemical graph theory / fullerene graphs, Clar number",
+ "tracks": ["P", "O"],
+ "status": "active",
+ "portfolio_role": "secondary",
+ "ladder_level": 3,
+ "label": "VERIFIED_FINITE_RESULT",
+ "created": "2026-10-03",
+ "updated": "2026-10-03",
+ "origin": "lead",
+ "next_gate": "Statement fidelity against the original Carr-Wang-Ye 2014 text (owner obtains PDF) and blind replication of the 8 counterexample certificates; then extend the witness-checked sweep to v = 120",
+ "canonical_paths": ["publication_scout/opportunities/PS-L077_fullerene-clar-lower-bound/"],
+ "findings": [
+  {"id": "F01", "slug": "cwy-conjecture-counterexamples", "title": "Eight fullerenes with v <= 80 (44:38, 62:1824, 68:6331, 72:10482, 74:13295, 74:13492, 78:22010, 80:31924 Ih) have C(G) < (v-20)/10; values implicit in Fowler et al. 2026 Table 1, link to the conjecture unrecorded", "label": "VERIFIED_FINITE_RESULT", "date": "2026-10-03"},
+  {"id": "F02", "slug": "equality-clause-fails", "title": "Equality C(G) = (v-20)/10 is attained by fullerenes without a non-trivial cyclic 5-edge-cut for every v = 40, 50, ..., 100", "label": "VERIFIED_FINITE_RESULT", "date": "2026-10-03"},
+  {"id": "F03", "slug": "bound-holds-82-to-110", "title": "Every fullerene with 82 <= v <= 110 satisfies C(G) >= (v-20)/10 (exhaustive, witness-checked)", "label": "VERIFIED_FINITE_RESULT", "date": "2026-10-03"},
+  {"id": "F04", "slug": "witek-kang-44-38-zz-correction", "title": "Witek-Kang 2020 ZZ polynomial of 44:38 has a spurious x^3 term (Clar number 2, not 3)", "label": "VERIFIED_FINITE_RESULT", "date": "2026-10-03"}
+ ]
+}
