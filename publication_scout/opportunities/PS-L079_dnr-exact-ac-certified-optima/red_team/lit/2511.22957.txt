@@ -1,0 +1,1970 @@
+Highlights
+Distribution Network Reconfiguration: A Reproducible Benchmark of Heuristic, Metaheuristic
+and Mathematical Methods
+Ferran Bohigas-Daranas, Eduardo Prieto-Araujo, Oriol Gomis-Bellmunt
+•Eight DNR algorithms re-implemented in one open-source Python framework.
+•All methods benchmarked on five networks under identical conditions.
+•Power-flow evaluation count used as a hardware-independent cost metric.
+•A year-long dynamic policy recovers more than 26% of the network losses.
+•Switching cost is weighed against energy savings via breaker endurance.
+arXiv:2511.22957v2  [eess.SY]  16 Sep 2026
+Distribution Network Reconfiguration: A Reproducible Benchmark of
+Heuristic, Metaheuristic and Mathematical Methods⋆
+Ferran Bohigas-Daranasa,∗, Eduardo Prieto-Araujoa and Oriol Gomis-Bellmunta
+aCITCEA, Universitat Politècnica de Catalunya, Av. Diagonal 647, Barcelona, 08028, Spain
+ARTICLE INFO
+Keywords:
+Distribution network reconfiguration
+heuristic algorithms
+minimum spanning tree
+metaheuristic algorithms
+genetic algorithm
+particle swarm optimization
+mixed-integer quadratic programming
+benchmarking
+open-source software
+ABSTRACT
+Distribution network reconfiguration (DNR) has been studied for five decades, yet published al-
+gorithms are rarely compared under identical assumptions: authors report results on different test
+systems, with different power-flow models, and almost never release code. This paper re-implements
+eight representative DNR algorithms in a single open-source Python framework and benchmarks
+them on five networks under identical conditions. The algorithms span three of the four established
+paradigms: heuristics (loop cutting, branch exchange, greedy minimum spanning tree, exhaustive
+search), metaheuristics (a genetic algorithm and a selective binary particle swarm optimizer) and
+mathematical programming (a mixed-integer quadratic program built on a convex, simplified-
+DistFlowpower-flowmodel).Wereportpowerlosses,voltageprofile,and,asahardware-independent
+costmetric,thenumberofpower-flowevaluationsrequiredforconvergence.Onthe196-busSimbench
+urban network, we show that a dynamic DNR policy can save more than 26% of the system losses,
+weighed against circuit-breaker maintenance cost. All implementations, test cases, and result scripts
+are released to allow direct extension and replication.
+1. Introduction
+Distribution networks can be built with meshed topolo-
+gies but are almost always operated radially, because ra-
+dial operation simplifies protection coordination and limits
+short-circuit currents. Radiality is not free, it forces power
+to travel along a single path to each load, and the resulting
+resistive losses account for the majority of the energy lost
+between generation and consumption. Total network losses
+reach up to 15% of the transferred energy worldwide and
+average 8% in Europe[1]. In Spain, with a yearly electricity
+consumption close to 250 TWh, they amount to roughly
+20TWh per year, which, at average wholesale prices, are
+worth close to 1.6 billion euros [2].
+Distribution network reconfiguration (DNR) reduces
+theselosseswithoutnewinfrastructure.Byopeningnormally-
+closed sectionalizing switches and closing normally-open
+tie switches, the operator changes which radial tree the
+network forms, and therefore how current is routed. It is
+one of several levers a utility can pull to cut losses, and the
+only one that adds no new hardware—it simply re-routes
+power through switches that are already in place; Section
+2.2 contrasts it with the capital-intensive alternatives. The
+growthofdistributedenergyresources,whoseoutputvaries
+on a timescale of minutes, has turned DNR from a seasonal
+planning exercise into a candidate for near-real-time opera-
+tion, enabled by SCADA and remote switch control.
+The obstacle is computational. A network with𝑁 𝑠
+switchable lines admits2 𝑁𝑠 candidate configurations, of
+which only the spanning trees are feasible. Expressed as an
+⋆
+ThisworkwassupportedbyprojectTED2021-130351B-C21(HP2C-
+DT),fundedbyMICIU/AEI/10.13039/501100011033andbytheEuropean
+Union NextGenerationEU/PRTR, and by the Daedalos project.
+∗Corresponding author
+ferran.bohigas@upc.edu(F. Bohigas-Daranas)
+ORCID(s):0009-0001-6477-6591(F. Bohigas-Daranas)
+optimization problem, DNR couples binary switch states to
+the nonconvex power flow equations, producing a Mixed-
+Integer Non-Linear Program (MINLP); even after the stan-
+dard conic relaxation of the branch flow equations, the
+binary variables leave it NP-hard [3]. No polynomial-time
+algorithm is available, and the literature has therefore split
+into three solution families—heuristics, metaheuristics, and
+mathematicalprogramming—eachtradingoptimalityagainst
+tractability differently.
+Several surveys have mapped this literature [4–7]. They
+share a limitation: they compare methods using the results
+each original author reported. Those results were obtained
+on different test systems, with different power-flow models,
+different convergence tolerances, and different hardware,
+and the underlying code is almost never available. A reader
+cannot therefore tell whether one algorithm beats another
+because of its search strategy or because of its power-
+flow approximation. Reported execution times compound
+the problem, since they age with the hardware they were
+measured on [8].
+This paper takes the opposite approach. Rather than
+tabulate published numbers, we re-implement eight repre-
+sentative algorithms from scratch in a single Python frame-
+work, drive them all with the same power-flow engine and
+the same convergence criteria, and run them on the same
+five networks. Where an algorithm’s original formulation is
+ambiguous,westatetheinterpretationweadopted.Allcode
+is released.
+The contributions are:
+1. Anopen-sourcePythonlibrary[9]containingalleight
+implementations, the five test cases, and the scripts
+that generate every figure and table in this paper.
+2. A controlled comparison of the algorithms on identi-
+calnetworks,reportinglosses,voltageprofile,andthe
+number of power-flow evaluations (NPF). We argue
+F. Bohigas-Daranas et al.:Preprint submitted to ElsevierPage 1 of 17
+Distribution network reconfiguration: a reproducible benchmark
+for NPF over time as the primary cost metric, since
+it is invariant to hardware, and we quantify the per-
+evaluationcostofeachpower-flowmodelsothatNPF
+can be converted back to time. Only in the case of
+the mathematical based algorithm, the use of NPF
+loses its sense, as it solves the power flow equations
+internally.
+3. An evaluation over a full year of hourly load and
+generationdataona196-busnetwork,quantifyingthe
+energyactuallyrecoverablebyadynamicDNRpolicy
+and the number of switching operations it requires.
+4. The metric definition to study the circuit breaker ag-
+ing caused by the dynamic DNR against the energy
+savings, to analyze the economical feasibility of the
+dynamic DNR implementation.
+Section 2 states the problem and its constraints, in-
+cluding the power-flow models and the radiality condition.
+Section 3 presents the mathematical formulation and con-
+straints.Section4classifiesanddescribesthemethods.Sec-
+tion 5 reports and discusses the results. Section 6 presents
+the software. Section 7 concludes.
+2. Understanding the problem
+2.1. Distribution Network Reconfiguration
+Objectives
+DNRaimstooptimizesystemoperationforenhancedre-
+liability and economy, primarily addressing four objectives:
+Power Loss Reduction, Voltage Profile Optimization, Load
+Balancing, and Service Restoration. Of the eight methods
+implemented, seven were initially dedicated to Power Loss
+Reduction,withonlyone’sinitialformulationincorporating
+Voltage Profile as main objective [10]. In contrast, our
+implementation has expanded these metaheuristic methods
+to be multi-objective, thereby enabling the optimization of
+both power losses and voltage profile.
+2.1.1. Power Loss Reduction
+Minimizes resistive losses (𝑃𝑙𝑜𝑠𝑠) through optimal path
+selection:
+min
+𝑁𝑙∑
+𝑘=1
+𝐼2
+𝑘𝑅𝑘 ∀𝑘∈{1,…,𝑁 𝑙}(1)
+where𝐼𝑘 isthecurrentonlinek,whichisconstrainedbyits
+line ampacity𝐼𝑘 ≤𝐼 𝑚𝑎𝑥
+𝑘 ,𝑅 𝑘 is the resistance of that line,
+and𝑁 𝑙 is the number of lines in the electrical network.
+2.1.2. Voltage Profile
+A significant effect of the radial topology is increased
+voltagelossduetovoltagedropinthecables,somaintaining
+thevoltageswithintheDSO’slimitscanbeanotherobjective
+in the optimization process:
+𝑉𝑖∈[𝑉 𝑚𝑖𝑛,𝑉𝑚𝑎𝑥] ∀𝑖∈{1,…,𝑁 𝑏}(2)
+where𝑉 𝑖 is the voltage at bus i measured in pu,𝑁𝑏 is the
+number of buses in the electrical network, while𝑉𝑚𝑖𝑛 and
+𝑉𝑚𝑎𝑥 are the maximum and minimum voltages defined by
+the DSO.
+2.2. Solution Strategies for Distribution
+Optimization
+DNRisnottheonlymeansavailabletoautilityforreduc-
+ing losses and improving voltage profiles. Shunt-capacitor
+placement and distributed-generation (DG) siting pursue
+the same goals during the planning stage, but both add
+physical assets and therefore fall on the capital-expenditure
+(CAPEX)side,whereasDNRre-usesinstalledswitchesand
+is an operational-expenditure (OPEX) measure. The three
+are compared below.
+2.2.1. Shunt Capacitor Placement
+This approach [5] improves systems by compensating
+reactivepowerandstabilizingvoltage.Thismethodrequires
+installing fixed capacitors at specific locations. Benefits in-
+clude reduced losses and better voltage profiles, though
+these goals may sometimes conflict. Limitations include
+highupfrontcosts,staticnature,needforplacementanalysis,
+and large incremental adjustments.
+2.2.2. DG Allocation
+DG Allocation [5] strategically positions distributed
+generation sources close to consumers, which minimizes
+energy transmission distances and consequently reduces
+powerlosses.Furthermore,DGsenhancevoltageprofilesby
+increasing voltage levels at the far ends of the network and
+alleviating cable loading. However, the integration of DGs
+can introduce potential challenges related to reverse power
+flow. Similar to Shunt Capacitor Placement, implementing
+DG Allocation necessitates substantial financial investment
+and represents a static infrastructure solution.
+2.2.3. Distribution Network Reconfiguration (DNR)
+Italtersnetworktopologyviaswitchexchanges,offering
+flexibility at minimal cost. It reduces losses, improves volt-
+ageprofiles,andisolatesfaults.Thechallengeliesinfinding
+optimal configurations, a non-convex, discrete problem that
+conventional methods cannot easily solve — the subject of
+the remainder of this paper.
+The authors are aware of the limited life of switches
+when they operate under load. Future work will investigate
+adapting the base strategies to account for the available
+electrical elements, as mentioned in Section 7.
+2.3. Intuition behind the DNR methods
+To clearly exemplify the DNR problem, we will use
+the IEEE 14-bus system, shown in Fig. 1a, a transmission
+network that has been used as DNR example, due to its
+size and simplicity, despite the power values. This network
+comprises 14 buses, 20 lines, 5 generators, and 11 loads,
+and includes 7 loops. The objective of DNR methods is to
+achievearadialarchitecturebyopening7switchestoelimi-
+nate the loops, while keeping all nodes energized, selecting
+the switches to open or close, such that the total network
+losses are minimized.
+We will denote the line names as follows: the line con-
+necting buses 6 and 12 is named ’6_12_1’. If multiple
+F. Bohigas-Daranas et al.:Preprint submitted to ElsevierPage 2 of 17
+Distribution network reconfiguration: a reproducible benchmark
+1
+2 5 6
+3 4
+7
+8
+9
+10
+11
+14
+13
+12
+G
+G
+G
+G
+G
+(a)IEEE14-buscase,withallswitchesclosedand
+losses equal to 13.34 MW.
+1
+2 5 6
+3 4
+7
+8
+9
+10
+11
+14
+13
+12
+G
+G
+G
+G
+G
+(b)Non-optimalconfigurationwithlossesequalto
+115.23 MW.
+1
+2 5 6
+3 4
+7
+8
+9
+10
+11
+14
+13
+12
+G
+G
+G
+G
+G
+(c) Near-optimal configuration with losses equal
+to 28.91 MW.
+Figure 1:IEEE 14-bus case non-optimal and near-optimal configurations, where disabled lines are represented in red.
+lines connect the same two buses, the trailing number will
+enumerate them.
+If we choose a random radial configuration, defined by
+itsdisconnectedlines,Fig.1b,suchas[’6_12_1’,’13_14_1’,
+’2_4_1’,’4_5_1’,’4_7_1’,’2_3_1’,’1_2_1’], the losses will
+be115.23MWwithavoltagerangebetween0.815and1.09
+p.u.
+Executing the method formulated by [11], Fig. 1c,
+choosesthelines[’2_5_1’,’3_4_1’,’4_5_1’,’4_7_1’,’4_9_1’,
+’10_11_1’,’12_13_1’].Thissolutionachieves28.91MWof
+losses,maintainsnetworkradiality,andimprovesthevoltage
+profile to a range of 0.958 to 1.09 p.u., resulting in lower
+losses and enhanced network parameters.
+3. MathematicalFormulationandConstraints
+DNR can be formulated as a traditional optimization
+problem requiring the definition of specific terms. Sub-
+sequently, we will outline the optimization equations and
+discuss the various approaches employed by authors to cal-
+culate networklosses using differentpower flowcalculation
+methods.
+3.1. Optimization Framework
+The DNR problem is defined as:
+min
+𝑥
+𝑓(𝑥)(objective function, i.e. network losses)
+(3)
+s.t.𝑔(𝑥)=0(Power flow equations) (4)
+ℎ(𝑥)≤0(Operational limits) (5)
+𝑥∈{0,1} 𝑁𝑠 (Switch states) (6)
+3.2. Power Flow Models
+Theselectionoftheequationstobeusedintheoptimiza-
+tion objective function (3) and constraints (4,5,6) is a key
+decision in the solution process, as different authors have
+chosen different methods for solving the power flow equa-
+tions (4), affecting both the resolution time and accuracy:
+3.2.1. Power Flow Equations
+The power flow equations, defined by Kirchhoff’s laws
+[12],areapplicabletoanynetworkregardlessofitstopology:
+𝑃𝑖=
+∑
+𝑘
+|𝑉𝑖||𝑉𝑘|(𝐺𝑖𝑘cos𝜃𝑖𝑘+𝐵𝑖𝑘sin𝜃𝑖𝑘)(7)
+𝑄𝑖=
+∑
+𝑘
+|𝑉𝑖||𝑉𝑘|(𝐺𝑖𝑘sin𝜃𝑖𝑘−𝐵𝑖𝑘cos𝜃𝑖𝑘)(8)
+where𝑃 𝑖 is the active power flow between buses𝑖and𝑘,
+𝑄𝑖 is the reactive power flow between buses𝑖and𝑘,𝑉𝑖 is
+the voltage at bus𝑖,𝑉𝑘 is the voltage at bus𝑘,𝐺𝑖𝑘 is the
+conductance of the line between buses𝑖and𝑘,𝐵 𝑖𝑘 is the
+susceptanceofthelinebetweenbuses𝑖and𝑘,𝜃 𝑖𝑘isthephase
+angle difference between buses𝑖and𝑘.
+They can be solved by methods like Newton-Raphson
+[13],amongothers.However,authorshaveappliedavariety
+of relaxations in order to obtain solutions for the DNR
+problem [14–16], as explained in Section 4.2 and Section
+4.3.
+3.2.2. DistFlow Equations
+DistFlow equations [17] are a set of equations based on
+Kirchhoff’s laws, specifically tailored to the characteristics
+of distribution grids, such as their radial or weakly meshed
+topology. They can be solved using the recursive Forward
+(9-11)/Backward (12-16) sweep method, which allows for a
+non-derivative solution and faster computation.
+𝑃𝑖+1=𝑃 𝑖−𝑟𝑖
+𝑃2
+𝑖 +𝑄2
+𝑖
+𝑉2
+𝑖
+−𝑃𝐿𝑖+1 (9)
+𝑄𝑖+1=𝑄 𝑖−𝑥𝑖
+𝑃2
+𝑖 +𝑄2
+𝑖
+𝑉2
+𝑖
+−𝑄𝐿𝑖+1 (10)
+𝑉2
+𝑖+1=𝑉 2
+𝑖 −2(𝑟𝑖𝑃𝑖+𝑥𝑖𝑄𝑖)+(𝑟 2
+𝑖+𝑥2
+𝑖)
+𝑃2
+𝑖 +𝑄2
+𝑖
+𝑉2
+𝑖
+(11)
+F. Bohigas-Daranas et al.:Preprint submitted to ElsevierPage 3 of 17
+Distribution network reconfiguration: a reproducible benchmark
+𝑃𝑖−1=𝑃 𝑖+𝑟𝑖
+𝑃
+′2
+𝑖 +𝑄
+′2
+𝑖
+𝑉2
+𝑖
++𝑃𝐿𝑖 (12)
+𝑄𝑖−1=𝑄 𝑖+𝑥𝑖
+𝑃
+′2
+𝑖 +𝑄
+′2
+𝑖
+𝑉2
+𝑖
++𝑄𝐿𝑖 (13)
+𝑉2
+𝑖−1=𝑉 2
+𝑖 +2(𝑟𝑖𝑃
+′
+𝑖+𝑥𝑖𝑄
+′
+𝑖)+(𝑟2
+𝑖+𝑥2
+𝑖)
+𝑃
+′2
+𝑖 +𝑄
+′2
+𝑖
+𝑉2
+𝑖
+(14)
+𝑃
+′
+𝑖 =𝑃 𝑖+𝑃𝐿𝑖 (15)
+𝑄
+′
+𝑖 =𝑄 𝑖+𝑄𝐿𝑖 (16)
+where𝑃𝑖 is the active power flow between buses𝑖and𝑖+1,
+𝑄𝑖 is the reactive power flow between buses𝑖and𝑖+1,𝑃𝐿𝑖
+is the active power flow for the loads at bus𝑖,𝑄𝐿𝑖 is the
+reactive power for the loads at bus𝑖,𝑉𝑖 is the voltage at bus
+𝑖,𝑟𝑖 istheresistanceofthelinebetweenbuses𝑖and𝑖+1,𝑥 𝑖
+is the reactance of the line between buses𝑖and𝑖+1.
+During the backward sweep, powers/currents are aggre-
+gated node by node from the network extremities to the
+substation, while during the forward sweep, voltages are
+calculated from the slack bus at the main substation to the
+feeder extremities.
+A simplified version was formulated by [14] to achieve
+evenfastersolutions,bynotconsideringthequadraticterms
+ofthelossesduringtheforward(9)(10)andbackwardpasses
+(12)(13).
+3.2.3. Direct Load Flow (DLF)
+The method proposed by [18], is based on the bus-
+injection to branch-current (BIBC) and branch-current to
+bus-voltage(BCBV)matrices.Itissolvedbyafastrecursive
+process, achieving a non-derivative solution simply by mul-
+tiplyingmatricesbasedontheadmittancesandthenetwork’s
+interconnection:
+[𝐼𝑏𝑟𝑎𝑛𝑐ℎ]=[𝐵𝐼𝐵𝐶][𝐼](17)
+[Δ𝑉]=[𝐵𝐶𝐵𝑉][𝐵𝐼𝐵𝐶][𝐼](18)
+where[𝐼]is the vector of bus current injections,[𝐼𝑏𝑟𝑎𝑛𝑐ℎ]is
+the vector of branch currents, and[Δ𝑉]is the vector of bus
+voltage drops with respect to the substation bus.
+Power flow solutions present a trade-off between ac-
+curacy and computational expense. Power flow equations
+(7,8) when solved by Newton-Raphson method achieve the
+highest accuracy but at the highest computational cost. In
+contrast, DistFlow and Direct Load Flow (DLF) equations
+offerthefastestsolutionattheexpenseofonlybeingsuitable
+for radial or weakly meshed networks.
+Consideringthatsolvingthepowerflowequationsisthe
+most time-consuming task within network reconfiguration
+methods, as this operation can be done iteratively for tens
+or up to thousands of times, the choice of how to solve
+these equations directly impacts the solution time. For this
+reason, some authors choose to apply certain relaxations,
+assumptions, or simplifications to the equations to improve
+thepowerflowsolutiontime.Themostcommonapproaches
+include:
+•Assuming cable losses are negligible compared to
+loads,allowingthemtobeomittedfromtheequations.
+•Setting voltages in all nodes to 1 per unit (pu).
+•Considering only the real part of the equations (as
+commonly done in older works).
+In heuristic methods, the equations are manipulated as
+partofthedecision-makingprocess[14,19],whereasmeta-
+heuristics typically use an external power flow solver to ob-
+tain the objective function result. Mathematical approaches
+[15, 16] utilize these power flow equations as constraints or
+objectives, as detailed in Section 4.2.
+Eachauthorselectstheobjectivefunctionbasedontheir
+decisioncriteria,withthemostcommonbeingtheminimiza-
+tion of power losses in the network, but other criteria could
+include voltage margins, switching costs, or a combination
+of weighted objectives.
+3.3. Network radiality
+Special attention has been given to the definition of
+radialityinthenetworkanditstranslationintomathematical
+equations that can be easily incorporated into the decision-
+making process.
+A radial network requires that there are no loops in the
+topology, which can be mathematically defined as:
+𝑁𝑙 =𝑁 𝑏−𝑁𝑐𝑜𝑛 (19)
+where𝑁𝑙 isthenumberofavailablelines,𝑁 𝑏 isthenumber
+ofbusesand𝑁 𝑐𝑜𝑛 isthenumberofconnectionsbetweenthe
+network and the main transmission or subtransmission grid.
+In the cases shown in this paper, the number of connections
+𝑁𝑐𝑜𝑛 =1.
+However, this condition alone is not sufficient; it also
+requires that all buses are energized.
+In heuristic and metaheuristic approaches, the radiality
+constraintisverifiedbyequation(19),whileensuringthatno
+nodes are disconnected or de-energized after each decision
+or selection step. In contrast, mathematical optimization
+methodsrequiretheradialityconstrainttobeintegratedinto
+a mathematical equation, as defined by [15] and [20].
+Thenecessary andsufficient conditionsfor radialityina
+graph,andthusfortheexistenceofaspanningtree,arerigor-
+ouslyestablishedthroughthecalculationofthedeterminant
+F. Bohigas-Daranas et al.:Preprint submitted to ElsevierPage 4 of 17
+Distribution network reconfiguration: a reproducible benchmark
+of the branch-to-node incidence matrix [21]. Nevertheless,
+mathematical optimization techniques are generally inca-
+pable of incorporating determinants directly as constraints,
+thusnecessitatingtheirexpressionthroughalternativemath-
+ematicalformulations.Oneofthemaincontributionstothis
+topic is presented in [20], where the authors define radiality
+as satisfying two simultaneous conditions:
+•Condition1:Thenetworkconfigurationmustformno
+loops.
+•Condition2:Thenetworkconfigurationmusthaveall
+buses connected.
+In [15] and [22], the authors introduce two binary vari-
+ables,𝑧𝑖𝑗 and𝑧𝑗𝑖,toindicatethepower-flowdirectionalong
+aline.Togetherwiththeline’sswitchstatus𝑦 𝑖𝑗,theysatisfy
+𝑧𝑖𝑗+𝑧𝑗𝑖 =𝑦 𝑖𝑗, 𝑦 𝑖𝑗 ∈{0,1},(20)
+where𝑧 𝑖𝑗 = 1denotes flow from bus𝑖to bus𝑗. When
+the line is in service (𝑦𝑖𝑗 = 1), exactly one of the two
+directions is active; when the line is open (𝑦𝑖𝑗 = 0), both
+𝑧𝑖𝑗 =𝑧 𝑗𝑖 = 0and the branch carries no current, so it is
+effectively disconnected.
+3.4. Graph Theory
+Electricalnetworkscanbemodeledasundirectedgraphs,
+G(V,E),wherenodescorrespondtonetworkbuses,andedges
+representthelinesconnectingthem[23].Thisrepresentation
+allows graph optimization methods and algorithms to be
+readily applied to electrical systems. For the DNR problem,
+the most suitable algorithms are those designed to find the
+MinimumSpanningTree(MST)[24],suchasKruskal’s[25]
+or Prim’s [26] algorithms. These ensure the radial structure
+of the distribution system while optimizing the paths based
+on various criteria, such as line impedance or the power
+flowing through the lines, which are used as edge weights.
+4. Methods Review
+4.1. Solution Approaches Classification
+TheevolutionofDNRmethodologiescanbecategorized
+into four distinct paradigms, summarized in Table 1. Fig. 2
+shows their relative share of the published literature.
+Of these four, the first three, mathematical program-
+ming,heuristics,andmetaheuristics,arereimplementedand
+benchmarked in this paper (Sections 4.2–4.4 and Section
+5). The fourth, data-driven methods, is included in the clas-
+sification for completeness but is deliberately left outside
+the benchmark. Unlike the other three, a learned model
+does not solve an instance from its physics; it must first
+be trained on a representative corpus of already-solved in-
+stances(supervisedlearning)orthroughrepeatedinteraction
+with a simulated network (reinforcement learning), and its
+solution quality is then a function of that training set and
+of generalization to unseen topologies and load patterns.
+A fair evaluation would therefore measure a fundamentally
+different quantity than the one this study isolates, the effect
+ofsearchstrategyandpower-flowrelaxationunderidentical
+conditions, and would require its own training protocol and
+out-of-distribution test design. We accordingly review the
+data-drivenfamilyhereanddeferitsbenchmarkingtofuture
+work(Section7).Theremainderofthissectiondescribesthe
+three benchmarked families in turn.
+20%
+Maths
+16%
+Heuristics
+16%
+Neural
+Networks
+48%
+Metaheuristic
+Figure 2:Percentage of the different DNR methods on the
+technical literature, based on the information given in [7] and
+other papers. TheNeural Networksshare corresponds to the
+data-driven family of Table 1.
+4.2. Mathematical techniques
+The most straightforward approach to solving the DNR
+problemwouldbetousemathematicalmethodsbasedonthe
+power flow equations. However, its mixed-integer nonlinear
+nature, which renders it a highly combinatorial problem,
+makes its solution a challenging task.
+Mathematical methods possess a key advantage com-
+pared to heuristic and metaheuristic techniques (which will
+be discussed in Sections 4.3 and 4.4): they can obtain glob-
+allyoptimalsolutionsiftheproblemcanbetransformedinto
+aconvexproblemthroughrelaxations.Moreover,theydonot
+requireanytuningorrandominitializationthatcouldleadto
+suboptimal or inconsistent solutions.
+OneoftheearliestreferencesforsolvingtheDNRprob-
+lemusingmathematicaloptimizationprocessesispresented
+in[21],publishedin1996,whichemployedlinearprogram-
+ming. The formulation is given by
+[𝐴][𝑃𝑓]=[𝑃](21)
+where𝐴is the node-to-branch reduced incidence matrix,
+𝑃𝑓 is the branch flow vector, and [P] is the nodal injection
+vector, excluding the reference node.
+Ifthereare𝑁 𝑏 buses,only𝑁 𝑏−1outof𝑁 𝑙 linesneedto
+be connected (19). However, the [A] matrix will change for
+each choice of𝑁𝑏−1lines while maintaining radiality and
+connectivity. The article establishes resistive losses as the
+objective function, focusing solely on real power. Its main
+challenge lies in maintaining radiality, achieved through the
+use of an extended matrix.
+Instead of purely linear programming, other approaches
+such as [31], which focus on communication networks but
+propose theoretical foundations applicable to distribution
+F. Bohigas-Daranas et al.:Preprint submitted to ElsevierPage 5 of 17
+Distribution network reconfiguration: a reproducible benchmark
+Table 1
+DNR methods summary
+Heuristic
+Methods
+The foundational methods
+in DNR employ rule-based
+approaches that utilize
+network physics and
+practical rules derived
+from network-specific
+knowledge
+•Branch exchange algorithms
+•Loop-based algorithms
+•Minimum Spanning Tree
+based methods
+•Fast computation (polynomial time
+complexity)
+•Intuitive physical interpretation
+•Local optima convergence
+•Dependency on initial conditions
+[11, 14,
+19, 24]
+Metaheuristic
+Methods
+Nature-inspired
+optimization techniques,
+which include genetic and
+swarm intelligence
+approaches
+•Genetic Algorithms (GA)
+•Particle Swarm Optimization
+(PSO)
+•Ant Colony Optimization
+(ACO)
+•Simulated Annealing (SA)
+•No guarantee of global optimality
+•Fitness evaluation via power flow
+solutions
+•Population-based search
+[7, 27,
+28]
+Mathematical
+Programming
+Exact optimization
+methods providing
+rigorous solutions
+•Mixed-Integer Linear
+Programming (MILP)
+•Mixed-integer quadratic
+programming (MIQP)
+•Second-order cone
+programming (SOCP)
+•NP-hard problem complexity
+•Approximation/relaxation techniques
+often required
+•Incorporation of radiality constraints
+(Eq. 19)
+[3, 15,
+16]
+Data-driven
+algorithms
+Emerging data-driven
+techniques that have been
+gaining prominence in the
+last few years [7]
+•Supervised and unsupervised
+neural networks
+•Reinforcement learning for
+dynamic reconfiguration
+•Increased computational cost during
+the training stage
+•Extremely fast solution in run time
+operation
+•Capability to learn and generalize
+complex non-linear relationships
+•Black-box nature with limited
+explainability
+[29, 30]
+networks,suggestusingthebranch-and-boundmethod.This
+search method is adapted to the binary nature of communi-
+cation networks and can also be applied to energy distribu-
+tion networks, emphasizing efficient pruning of all possible
+configurations.
+The DNR problem can utilize methods developed for
+Optimal Power Flow (OPF), a well-established field aiming
+to minimize one or more objective functions, typically to
+minimize the generation costs. However, in the case of the
+DNR, power losses are used as objective function. How-
+ever, the added complexity lies in determining the status of
+switches, represented as binary variables, which makes it a
+MINLP problem.
+Manyauthorsfocusonapplyingrelaxationstothequadratic
+equations of power flow, converting them into linear equa-
+tions suitable linear programming solvers. This includes
+Mixed-Integer Linear Programming (MILP), which inte-
+grates power flow equations and network operational con-
+straints.
+Two prominent works in the field, [32] and [33], pro-
+pose different approaches using Piecewise Linear Functions
+(PLF) to linearize the quadratic equations that relate power,
+voltage and current. This linearization process, however,
+addscomplexitytothesolutionwhencombinedwithbinary
+variables defining switch status. PLFs can effectively lin-
+earize these equations, enabling their use in MILP formu-
+lations.
+In [32], the author introduces a novel method for mod-
+eling switches based on the definition of all possible paths
+betweennodesandsubstations.Eachpathismathematically
+represented by a binary variable, ensuring radiality while
+simultaneously defining switch statuses. In later papers, the
+processhasbeenrefinedandexpandedtomoresophisticated
+methods, such as mixed-integer conic programming [15].
+Nevertheless, the primary focus and concern remains on
+the radiality constraint, which is the most challenging to
+represent mathematically, as highlighted in [20]. Other pa-
+pers [34] propose the use of planar graph representations to
+ensureradialitywhileemployingaMixed-IntegerQuadratic
+Program (MIQP) formulation. Recent works, such as those
+published in 2024 [35] and [22], continue to explore these
+challenges.
+An interesting contribution to the radiality problem was
+provided by [16] and [33]. The authors proposed adding a
+binarysignalwithinasimplifiedsetofequations,alongwith
+piecewise linearization, to enable the use of MILP. They
+also introduced a “path-to-node” incidence concept, which
+allows for the compact and efficient formulation of both
+radiality and electrical constraints.
+In our work, we have based our implementation on the
+paper presented by Taylor [3], where the authors propose a
+set of equations to define radiality similar to [15], but also
+introduce a third variable𝑦𝑖𝑗 that defines the state of the
+line or its associated switch. The problem is then solved
+by MIQP, without considering the physical limits, such
+as minimum bus voltage or maximum line current. In the
+paper, the authors also propose a second solution, based on
+a Second Order Cone Program (SOCP), where the physical
+constraintsareaddedtothesetofconstraints,whichhasnot
+been implemented in our paper.
+F. Bohigas-Daranas et al.:Preprint submitted to ElsevierPage 6 of 17
+Distribution network reconfiguration: a reproducible benchmark
+The most significant contribution of this proposal [3]
+is the mathematical definition of radiality, where three key
+variables are introduced:
+•𝑧 𝑖𝑗 and𝑧 𝑗𝑖: To define the current flow direction
+•𝑦 𝑖𝑗: To indicate whether the current is active (switch
+closed)
+Alongsidetheradialityconstraints,thepowerflowequa-
+tions are formulated with different relaxations for each ap-
+proach:
+•For MIQP, the equations consider only resistance (a
+simplification of the full impedance model).
+•For SOCP, the equations are extended to incorporate
+the full impedance model.
+4.3. Heuristic techniques
+Heuristic methods leverage domain-specific knowledge
+of distribution systems to efficiently find feasible config-
+urations, though they typically yield locally optimal solu-
+tions.Theseapproachesoffercomputationaladvantagesover
+metaheuristics by incorporating electrical system insights
+directly into their decision-making processes, as will be
+explained in this section.
+The literature classifies heuristic DNR methods into
+three principal approaches:
+•Loop Cutting: Systematic opening of switches in
+meshed networks, starting with all switches closed
+and prioritizing branches by current magnitude.
+•Branch Exchange: Iterative switch swapping from an
+initial configuration. It operates on an existing radial
+topology and it uses sensitivity metrics for switch
+selection.
+•GreedyGraphMethods:UtilizemethodslikeKruskal’s
+[25] or Prim’s [26] algorithms to find a minimum
+spanning tree or radial configuration based on elec-
+trical parameters such as cable impedance or current
+or power in a given configuration. The decision-
+making process in these methods can be specifically
+tailored by the author or implemented using standard
+algorithms.
+The first proposed DNR method was a heuristic loop
+cuttingalgorithmbyMerlinetal.[11]in1975,whichselects
+branchesforopeningbasedsolelyontheirminimumcurrent.
+After selecting a branch, the algorithm ensures no nodes re-
+maindisconnectedandrepeatstheprocess(seeFig.4).This
+method was later refined by [36], incorporating AC power
+flow calculations and network constraints, for particular use
+during network planning phase.
+Two other key studies, conducted by [19] in 1988 and
+[14] in 1989, were based on the Branch Exchange method.
+These works innovated both in heuristic reconfiguration
+methods and, more importantly, in power flow estimation
+techniques. These advancements were crucial at a time
+when computational capacities were limited, accelerating
+decision-making processes. In [14], the author dedicates a
+significant portion to defining simplified DistFlow equa-
+tions, as explained in Section 3.2. Later, in 1992, [37]
+improved the method for selecting the lines to be opened.
+The Branch Exchange algorithm has continued to be
+studied and updated to this day, as evidenced by recent pa-
+pers such as [10], where authors use BIBC/BCBV matrices
+to speed up load flow calculations (similar to Civanlar’s
+approach [19]), and [8], published in 2023.
+Another area of study involves greedy methods for
+achieving minimum spanning trees based on graph theory,
+whichaimtoselecttheoptimalbranchesforopeningorclos-
+ing based on localized decision parameters. These methods
+employalgorithmslikePrim’sandKruskal’s,asseenin[38]
+and [39], where authors use decision parameters ranging
+from line impedance to line active power.
+This paper has selected and implemented five differ-
+ent heuristic methods, spanning the three approaches listed
+above, as they demonstrate fundamentally different strate-
+gies for solving the problem. This contrasts with mathemat-
+ical methods, where changes primarily involve the descrip-
+tionofconstraintswhilethecoreproblemremainsthesame:
+•Loop Cutting: The first implemented method in this
+reviewistheproposalbyMerlin[11](showninFigure
+4). This method starts with all switches closed; the
+algorithmthencalculatesthenetworkpowerflowand
+lists all branches in ascending order based on their
+current.Itthenchoosesbranchesstartingfromtheone
+with the lowest current and disconnects them sequen-
+tially, ensuring that the resulting network maintains
+radiality. After disconnecting a branch and generat-
+ing a valid network configuration, the power flow is
+recalculated, and the process repeats until radiality is
+reached (19).
+•Branch Exchange: The selected Branch Exchange
+methods are based on the algorithms proposed by
+Baran [14], represented in Fig. 3 and the method pro-
+posedbySalkuti[10],representedinFig.5,andwhich
+builds upon earlier proposals by [14] and [19]. The
+main feature of this last algorithm, compared to the
+otherimplementedalgorithms,isthatitsoptimization
+objective is to improve the voltage profile rather than
+directly reducing losses. It starts with a valid radial
+configurationanditerativelyexchangestieswitches.It
+compares the voltages at the nodes connected by the
+tieswitch,andthealgorithmopensthelineconnected
+tothenodewiththehighervoltage.Oneofthekeyele-
+mentsistheuseofBIBC/BCBVmatricesforefficient
+power flow calculation in distribution networks. The
+authors start with a network configuration compliant
+withconstraintsandperformapowerflowcalculation
+to determine the voltages at each node. They then
+analyze each tie switch by comparing the voltages
+at its connected nodes. Depending on whether the
+F. Bohigas-Daranas et al.:Preprint submitted to ElsevierPage 7 of 17
+Distribution network reconfiguration: a reproducible benchmark
+sending or receiving node has the higher voltage, the
+algorithm decides on the exchange of the tie switch
+to optimize network performance. The power flow is
+recalculated after each change, and if the system per-
+formanceimproves,thechangeisretained;otherwise,
+the algorithm proceeds to the next tie switch.
+Yes
+No
+No
+Yes
+Obtain all the network data
+Power flow execution on the
+initial radial configuration
+Best losses = network losses
+Iterate over all tie switches
+Close the tie switch,
+forming a single loop
+Estimate the loss change of
+opening each branch of the loop
+Perform the exchange: open that
+branch, run power flow, update losses
+Minimum-losses configuration
+Best exchange
+reduces losses?
+Pending tie
+switches?
+Figure 3:Flow diagram of "Network reconfiguration
+in distribution systems for loss reduction and load
+balancing" by Baran and Wu [14]
+•GreedyMinimumSpanningTree:Theauthorsin[24]
+propose a graph-based method using Kruskal’s algo-
+rithm to find the minimum spanning tree (MST) for
+DNR. The algorithm begins by calculating the power
+flow with all switches closed and assigns weights to
+graph edges based on the inverse of the active power
+of the branches. Kruskal’s MST algorithm is then
+applied to these weighted edges, which progressively
+addsedgestothespanningtreebasedontheirweights,
+ensuring that no cycles are created. This process is
+illustrated in Fig. 6. The authors experimented with
+various weighting policies and found that using the
+inverse of active power produced comparable results
+to more complex metaheuristic algorithms such as
+genetic algorithms and harmony search.
+Theimplementationperformedinthepresentpaperis
+based on [24] but includes the option to use different
+MST algorithms, such as Prim’s or Boruvka’s, either
+the branch current or the active power can be used as
+the edge weight, having the best results with active
+power.
+•Brute Force : An alternative heuristic approach is
+proposed by [23], that exhaustively search all valid
+spanning trees in a network using a brute-force strat-
+egy. This ensures that the optimal radial solution is
+identified. Morton’s method simplifies power flow
+calculations by converting the model into a constant-
+current load-based representation. This modification
+facilitates a more efficient evaluation of network con-
+figurations while retaining the advantages of a span-
+ning tree approach.
+mu = mu - 1
+no
+yes
+no
+yes
+Power flow execution
+with all switches are closed
+banned lines = [] 
+mu = number of branches
+Add the line into the banned 
+lines list
+New minimum 
+losses configuration
+if mu > 
+number of buses -1
+Search and disconnect the 
+branch with minum current and
+ not included in the banned lines
+While the new
+configuration = T
+has <n-1 edges
+Obtain all the network data
+Figure 4:Heuristic algorithm based on "Search for a minimal
+loss operating spanning tree configuration in an urban power
+distribution system" by Merlin et al. [11]
+.
+4.4. Metaheuristic Methods
+Metaheuristicalgorithmsconstituteasignificantportion
+of research in DNR, accounting for over 48% of studies
+according to [7].
+F. Bohigas-Daranas et al.:Preprint submitted to ElsevierPage 8 of 17
+Distribution network reconfiguration: a reproducible benchmark
+New minimum 
+losses configuration
+Run power flow
+no
+no
+yes
+yes no
+yes
+Power flow execution
+with all switches are closed
+Best power losses 
+= network power losses
+Close tie switch
+Open branch in the 
+sending node
+Close tie switch
+Open branch in the 
+receiving node
+Use a new 
+tie switch 
+from the initial list
+close the last opened branch
+open the branch connected
+ to its receiving node
+Vsending>Vreceiving 
+& 
+best PL< new PL
+are there 
+pending tie switches?
+Iterate over all tie switches
+Is Vt sending > Vt receiving?
+Obtain all the network data
+Figure 5:Flow diagram of "An effective network reconfigura-
+tion approach of radial distribution system for loss minimiza-
+tion and voltage profile improvement" by Salkuti et al. [10]
+Metaheuristic methods iteratively optimize problems
+without using derivative information, thereby simplifying
+computational processes. They often emulate natural pro-
+cesses like genetic evolution or the behaviors of animal
+collectives (e.g., bird swarms, ant colonies) to find near-
+optimal solutions.
+The pioneering metaheuristic algorithm for DNR was
+the Genetic Algorithm (GA), which evolves an initial pop-
+ulation through crossover, mutation, and selection based on
+a fitness function to minimize or maximize objectives. GA
+wasfirstappliedtoDNRin1992[40]andgainedpopularity
+in the 2000s with refinements such as faster power flow
+calculations [41] and multi-objective approaches [27].
+Population-based algorithms such as Ant Colony Opti-
+mization (ACO) and Particle Swarm Optimization (PSO)
+iteratively improve solutions based on candidate positions
+and values, converging towards optimal solutions.
+Other metaheuristic algorithms applied to DNR include
+Simulated Annealing, Immune Algorithms, Plant Growth
+SimulationAlgorithm,HoneyBeeMatingOptimization,Ar-
+tificialBeeColonyAlgorithm,andGravitationalSearchAl-
+gorithm, among others. Recent studies have explored newer
+algorithms such as Harris Hawk Optimization and Jaya
+Algorithm [42, 43].
+Power flow execution with all switches
+ are closed
+The inverse of the active power of each 
+branch is set as edge weights
+Define an empty Tree (T)
+Walk through the edges list, if the nodes
+(u,v) connected by the minor edge are 
+still not connected, the edge is included
+ in the T
+The Tree is a 
+Minimum Spanning Tree (MST)
+While the new
+configuration = T
+has <n-1 edges
+Sort all the edges/branches based on
+their weight, from the smallest 
+to the biggest
+Obtain all the network data
+Figure 6:Flow diagram of "A minimal spanning tree algorithm
+for distribution network configuration" by Montoya et al. [24]
+Despite their effectiveness, metaheuristic algorithms
+heavily depend on chosen parameters and the initial con-
+ditions,whichcaninfluencetheirperformancesignificantly,
+but also, they are probabilistic approach, so their solution
+varies from execution to execution.
+For this study, the following two metaheuristic methods
+were selected:
+•Genetic Algorithm (GA) [27]: The paper by Jakus
+[27]introducesatraditionalGeneticAlgorithm(GA),
+illustrated in Fig. 7, and described in detail below.
+The algorithm begins by generating an initial popula-
+tion of𝑁𝑝𝑜𝑝 candidates. Specifically,𝑁𝑠𝑏𝑒 candidates
+are derived from an initial radial configuration using
+the Successive Branch Exchange Algorithm (SBEA)
+based on [14]. The remaining candidates are gen-
+erated by a greedy minimum spanning tree method
+employingKruskal’salgorithm,whereeachbranchis
+assignedarandomweightforeachcandidatetoensure
+a random exploration of the action space.
+Once the initial population is established, each candi-
+date’s fitness function is evaluated. The fitness func-
+tion is defined as the inverse of the power loss plus
+onetopreventdivisionbyzero.Candidatesaresorted
+based on their fitness values from highest to lowest,
+F. Bohigas-Daranas et al.:Preprint submitted to ElsevierPage 9 of 17
+Distribution network reconfiguration: a reproducible benchmark
+and the top𝑁𝑒𝑙 elite candidates are selected to pro-
+ceed.Theremainingcandidatesarereplacedwithnew
+candidatesgeneratedthroughcrossoveroperationsbe-
+tween elite candidate pairs, followed by mutations
+with a probability of (𝑃𝑚𝑢𝑡).
+This iterative process continues for𝑁𝑖𝑡𝑒𝑟 iterations,
+and the candidate with the highest fitness is selected
+as the solution to the DNR problem.
+•SelectiveBinaryParticleSwarmOptimization(SBPSO)
+[28]: The Particle Swarm Optimization (PSO) al-
+gorithm was first introduced by [44] and has been
+applied to the DNR problem since the 2000s. Initial
+workssuchas[45]utilizedtheBinaryParticleSwarm
+Optimization (BPSO) formulation, which was later
+enhanced by [28] by introducing a technique for ef-
+ficientlyselectingthelinetodisconnect.Comparative
+studies such as [46] provide valuable insights into
+different PSO implementations.
+The algorithm proposed by Khalil [28], depicted in
+Fig. 8, starts by gathering all network information,
+defining configuration parameters, and generating a
+random list of valid candidates. Each candidate ad-
+heres to radiality constraints (i.e., no loops and all
+nodes connected), and is represented by a list of open
+switches.Thealgorithmdefinesthesearchdimension
+as the number of loops to be opened, and the search
+space is defined by the available switches at each
+loop. How repeated switches are assigned to one or
+another loop, in order to avoid non valid solutions,
+is a key limiting point in order to achieve optimal
+configurations for this method.
+Once the initial candidates are defined, the fitness
+functionisevaluatedthroughpowerflowcalculations.
+Thebestglobalcandidateisidentifiedastheonewith
+lowest losses.
+Subsequently, the algorithm computes the velocity
+of each candidate using the equations originally pro-
+posed by [44]:
+𝑣𝑘+1
+𝑖𝑑 =𝑤𝑣 𝑘
+𝑖𝑑+𝑐1𝑟1(𝑝𝑏𝑘
+𝑖𝑑−𝑥𝑘
+𝑖𝑑)+𝑐 2𝑟2(𝑔𝑏𝑘
+𝑑−𝑥𝑘
+𝑖𝑑)
+(22)
+𝑥𝑘+1
+𝑖𝑑 =𝑥 𝑘
+𝑖𝑑+𝑣𝑘+1
+𝑖𝑑
+(23)
+sigmoid(𝑣𝑘+1
+𝑖𝑑 )= 1
+1+exp(−𝑣 𝑘+1
+𝑖𝑑 )
+(24)
+where𝑖𝑑=1,2,…,𝑛representsthepopulationorset
+of swarm particles,𝑛being the number of particles
+and𝑑the dimension index;𝑥𝑘
+𝑖𝑑 is the current position
+of particle𝑖𝑑at iteration𝑘,𝑣 𝑘
+𝑖𝑑 its velocity,𝑝𝑏𝑘
+𝑖𝑑 the
+bestpositionfoundsofarbythatparticle,and𝑔𝑏 𝑘
+𝑑 the
+best position found by the whole swarm in dimension
+𝑑; and𝑤,𝑐 1,𝑐2,𝑟1,𝑟2 are inertia, acceleration and
+randomnessconstants,respectively,and𝑘theiteration
+up to𝑁𝑖𝑡𝑒𝑟 iterations.
+Authors in [28] proposed a modification to search
+within the action space, composed of switches avail-
+ableateachloop,byadjustingthesigmoidequationof
+BPSO (eq. 24), resulting in Selective Binary Particle
+Swarm Optimization (SBPSO):
+sigmoid(𝑣𝑘+1
+𝑖𝑑 )=𝑑 𝑛
+1
+1+exp(−𝑣 𝑘+1
+𝑖𝑑 )
+(25)
+where𝑑 𝑛 represents the search space in the loop,
+ensuringthattheselectionofthenewlinetobeopened
+is conducted appropriately.
+𝑥𝑘+1
+𝑖𝑑 =
+⎧
+⎪
+⎪
+⎪
+⎨
+⎪
+⎪
+⎪⎩
+𝑠𝑑1 if sigmoid(𝑣𝑘+1
+𝑖𝑑 )<1
+𝑠𝑑2 if sigmoid(𝑣𝑘+1
+𝑖𝑑 )<2
+𝑠𝑑3 if sigmoid(𝑣𝑘+1
+𝑖𝑑 )<3
+⋮
+𝑠𝑑𝑛 if sigmoid(𝑣𝑘+1
+𝑖𝑑 )<𝑑 𝑛
+(26)
+where𝑠𝑑𝑛 aretheselectedvaluesindimension𝑑.After
+selectinganewlinetoopen,thefitnessfunctionisre-
+calculated. If any candidate improves upon the global
+candidate’s fitness value, that candidate becomes the
+new global solution.
+This iterative process continues for𝑁𝑖𝑡𝑒𝑟 iterations,
+with the final global candidate determined as the
+algorithm’s solution.
+5. Results and Discussion
+5.1. Test Systems
+All algorithms were evaluated on the five networks
+of Table 2. The first four—the 16-, 33-, 69- and 118-bus
+systems—arestaticbenchmarkssolvedatnominalload.The
+fifth,the196-busSimbenchurbannetwork1-HVMV-urban-
+2.203-0-no_sw, carries one full year of 15-minute load and
+generation profiles and is used both as the largest static case
+andforthedynamicstudyofSection5.6.The33-bussystem
+is shown in Fig. 9 and the Simbench network in Fig. 10.
+Table 2
+Test networks
+System Buses Lines Loads Tie sw. Source
+16-bus 16 20 14 7 [19] (1988)
+33-bus 33 37 33 5 [14] (1989)
+69-bus 69 74 48 5 [17] (1989)
+118zh-bus 118 132 117 13 [47] (2007)
+Simbench urban 196 215 194 17 [29] (2020)
+F. Bohigas-Daranas et al.:Preprint submitted to ElsevierPage 10 of 17
+Distribution network reconfiguration: a reproducible benchmark
+Define all the initial parameters
+Niter,Npop, Nel, Nsbe, Pmut
+Generate the initial population using 
+SBEA, for Nsbe candidates, and using 
+Kruskal, for (Npop-Nsbe) candidates
+iter = 0
+The Tree is a 
+Minimum Spanning Tree (MST)
+While the new 
+configuration = T has 
+<n-1 edges
+Sort all the edges/branches based on
+their weight, from the smallest to 
+the biggest
+Selection of the Nel elite candidates 
+Obtain all the network data
+iter ++  
+Offspring generation from the crossover 
+of elite candidates pairs
+Offspring mutation process
+Substitution of the worst candidates
+ by the offsprings
+Figure 7:Genetic Algorithm based on the paper "Optimal Re-
+configuration of Distribution Networks Using Hybrid Heuristic-
+Genetic Algorithm" by Jakus et al. [27]
+5.2. Experimental Setup and Reproducibility
+Every algorithm was re-implemented in Python and
+drivenbythesamepower-flowengine,whichcanbechosen
+by the user between VeraGrid [48] and PandaPower [49],
+so that differences in reported losses reflect differences in
+search strategy rather than in the underlying power-flow
+approximation. Networks are imported from MATPOWER
+.mfiles [50] or from the Simbench dataset [29]. The mathe-
+maticalformulationofSection3isbuiltwithPyomo[51,52]
+and solved with SCIP [53].
+Table 3 lists the hyperparameters of the two stochastic
+methods, SBPSO [28] and GA [27]. Their stochastic nature
+makes every execution different, Table 4 shows the average
+result and the standard variation for the losses and the
+execution time for 10 runs of each of the methods.
+Because both are stochastic, every result reported for
+them is the mean over𝑁runs independent runs with fixed
+seeds0,…,𝑁 runs − 1, and is reported with its sample
+SBPSO initialization selection of hyperparameters
+ definition of the fitness function
+Generation of valid random candidates
+valid = radiality constraint
+iter = 0
+While the new configuration = T
+has <n-1 edges
+for each candidate
+Calculation of the candidates fitness function
+Obtain all the network data
+Selection of the best candidate based on
+the fitness function
+generation of random parameters r1 and r2
+set initial random velocity for the candidates
+Calculate the new velocity and its associated
+fitness
+if new fitness is better than global fitness, the 
+candidate becomes the global candidate
+if new fitness is better than the  candidate best
+fitness, new velocity becomes the candidate
+ best solution.
+The SBPSO solution is the global best candidate
+Figure 8:Selective Binary Particle Swarm Optimization
+(SBPSO) algorithm based on “Reconfiguration for loss re-
+duction of distribution systems using selective particle swarm
+optimization” by Khalil et al. [28]
+1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18
+26 27 28 29 30 31 32 33
+23 24 25
+19 20 21  22
+Figure 9:33-bus distribution system [14]. Dashed lines are the
+default tie lines.
+F. Bohigas-Daranas et al.:Preprint submitted to ElsevierPage 11 of 17
+Distribution network reconfiguration: a reproducible benchmark
+Figure 10:Simbench 1-HVMV-urban-2.203-0-no_sw network.
+Table 3
+Algorithm hyperparameters
+Algorithm Parameter Value
+GA [27]
+Population size𝑁𝑝𝑜𝑝 16
+Elite candidates𝑁𝑒𝑙 2
+Mutation probability𝑃𝑚𝑢𝑡 0.4
+Generations𝑁 𝑖𝑡𝑒𝑟 20
+SBPSO [28]
+Swarm size 10
+Inertia𝑤 0.9 - 1.2
+Acceleration𝑐 1,𝑐2 2
+Iterations𝑁 𝑖𝑡𝑒𝑟 20
+standard deviation (Table 4). Deterministic methods are run
+once.
+Table 4
+Variability on the metaheuristic methods results for the 33-bus
+case.
+Method Losses
+(mean+/-std)(kW)
+Exec.time.
+(mean+/-std)(sec)
+Khalil 168.790 +/- 2.755 2806.203 +/- 778.61
+Jakus 140.133 +/- 0.306 2982.907 +/- 354.89
+Table 5
+Computation cost on the 33-bus system at nominal load
+Algorithm Family NPF Time (sec.)
+Merlin Heuristic 6 0.121
+Baran Heuristic 447 6.60
+Montoya Heuristic 1 0.034
+Morton Heuristic >10,000 hours
+Salkuti Heuristic 12 0.32
+Khalil Metaheuristic 240 4.82
+Jakus Metaheuristic 543 9.02
+Taylor Mathematical 0 >120
+Execution time depends on the machine, the language,
+and the maturity of the implementation, and therefore ages
+badly.WereportinsteadtheNPF,Table5,requiredtoreach
+the returned solution. Solving the power flow dominates the
+cost of every method considered here, so NPF captures the
+algorithmic work while remaining invariant to hardware.
+NPF is only comparable across methods when the per-
+evaluation cost is equal; since all methods in this study
+share one power-flow engine, it is. The one exception is
+the mathematical method: the MIQP solver evaluates the
+power balance internally as part of the branch-and-bound
+tree rather than through explicit power-flow calls, so NPF
+is not meaningful for it and only time is reported.
+5.3. Loss Minimization on Static Benchmarks
+Table6reportsthelossesobtainedonthe33-bussystem,
+and Fig. 12 shows losses and minimum voltage across all
+four static networks.
+Table 6
+Losses on the 33-bus system
+Author Family T echnique Losses (k W)
+Merlin [11] Heuristic Loop cutting 140.27
+Baran [14] Heuristic Branch exchange 139.55
+Montoya [24] Heuristic Greedy MST 140.27
+Morton [23] Heuristic Brute Force 139.55
+Salkuti [10] Heuristic Branch exchange 139.55
+Khalil [28] Metaheuristic SBPSO 172.03
+Jakus [27] Metaheuristic GA + SBEA 139.55
+Taylor [3] Mathematical MIQP 139.55
+On the 33-bus system, seven of the eight methods con-
+vergetoessentiallythesameminimum,139.55–140.27kW:
+the two branch-exchange methods (Baran, Salkuti), the ge-
+neticalgorithm(Jakus)andthemathematicalprogram(Tay-
+lor)allreach139.55kW,whiletheloop-cutting(Merlin)and
+greedy-MST(Montoya)heuristicssettleonetie-lineawayat
+140.27kW.TheSBPSO(Khalil)istheonlymethodthatends
+noticeably higher, at172.03kW, reflecting the tendency of
+population-based search to stall on a sub-optimal spanning
+tree when the number of loops is large, but also due to its
+strong dependence on the initial conditions. The minimum
+losses of139.55𝑘𝑊are validated by using the brute force
+algorithm proposed by [23].
+Acrossthefourstaticnetworks,mostofmethodsreduce
+losses relative to the initial tie-line configuration, and loss
+reduction is generally accompanied by an improvement in
+the minimum bus voltage—the two objectives are aligned
+on these radial feeders. The exception is Salkuti, whose ob-
+jectiveisthevoltageprofileratherthanlosses(Section4.3):
+it improves the minimum voltage competitively but leaves
+losses close to the initial configuration.
+5.4. Computational Cost
+Fig.12pairslosseswithexecutiontimeforthefourstatic
+networks, two groups emerge, the three of the heuristics
+(Merlin, Salkuti and Montoya) reach their solution almost
+instantly,sinceeachperformsonlyasmall,boundednumber
+ofpowerflowstoobtainthefinalsolution;thegreedyMSTis
+thefastestofall,asitrequiresasinglepowerflowtocompute
+its edge weights plus one to report the result, while Baran
+branch exchange method can be very time consuming, not
+achievingitssolutionsinsomeofthecases.Themetaheuris-
+tics (Khalil, Jakus) sit an order of magnitude higher in time
+because they evaluate a whole population per generation,
+andtheexactMIQP(Taylor)istheslowestbyawidemargin,
+onthelargercasesitexhaustsitstimebudgetof120swithout
+closingtheoptimalitygap,eventhoughittypicallyfindsthe
+bestfeasiblesolution.ThepracticalreadingofFig.12isthat,
+F. Bohigas-Daranas et al.:Preprint submitted to ElsevierPage 12 of 17
+Distribution network reconfiguration: a reproducible benchmark
+/uni00000057/uni0000004c/uni00000050/uni00000048
+/uni0000004c/uni00000051/uni0000004c/uni00000057/uni00000042/uni0000004f/uni00000052/uni00000056/uni00000056
+/uni00000057/uni0000004c/uni00000050/uni00000048
+/uni0000004c/uni00000051/uni0000004c/uni00000057/uni00000042/uni0000004f/uni00000052/uni00000056/uni00000056
+/uni00000057/uni0000004c/uni00000050/uni00000048
+/uni0000004c/uni00000051/uni0000004c/uni00000057/uni00000042/uni0000004f/uni00000052/uni00000056/uni00000056
+/uni00000057/uni0000004c/uni00000050/uni00000048
+/uni0000004c/uni00000051/uni0000004c/uni00000057/uni00000042/uni0000004f/uni00000052/uni00000056/uni00000056
+/uni00000057/uni0000004c/uni00000050/uni00000048
+/uni0000004c/uni00000051/uni0000004c/uni00000057/uni00000042/uni0000004f/uni00000052/uni00000056/uni00000056
+/uni00000057/uni0000004c/uni00000050/uni00000048
+/uni0000004c/uni00000051/uni0000004c/uni00000057/uni00000042/uni0000004f/uni00000052/uni00000056/uni00000056
+/uni00000057/uni0000004c/uni00000050/uni00000048
+/uni0000004c/uni00000051/uni0000004c/uni00000057/uni00000042/uni0000004f/uni00000052/uni00000056/uni00000056
+/uni00000057/uni0000004c/uni00000050/uni00000048
+/uni0000004c/uni00000051/uni0000004c/uni00000057/uni00000042/uni0000004f/uni00000052/uni00000056/uni00000056
+/uni00000057/uni0000004c/uni00000050/uni00000048
+/uni0000004c/uni00000051/uni0000004c/uni00000057/uni00000042/uni0000004f/uni00000052/uni00000056/uni00000056
+/uni00000057/uni0000004c/uni00000050/uni00000048
+/uni0000004c/uni00000051/uni0000004c/uni00000057/uni00000042/uni0000004f/uni00000052/uni00000056/uni00000056
+/uni00000030/uni00000048/uni00000055/uni0000004f/uni0000004c/uni00000051/uni00000042/uni00000037/uni0000002f/uni00000042/uni0000004f/uni00000052/uni00000056/uni00000056
+/uni0000002c/uni00000051/uni0000004c/uni00000057/uni0000004c/uni00000044/uni0000004f/uni00000003/uni00000046/uni00000052/uni00000051/uni00000049/uni0000004c/uni0000004a/uni00000058/uni00000055/uni00000044/uni00000057/uni0000004c/uni00000052/uni00000051/uni00000003/uni00000059/uni00000056/uni00000003/uni00000030/uni00000048/uni00000055/uni0000004f/uni0000004c/uni00000051/uni00000042/uni00000037/uni0000002f/uni00000042/uni0000004f/uni00000052/uni00000056/uni00000056/uni00000003/uni00000020/uni00000003/uni00000015/uni00000015/uni00000011/uni0000001c/uni00000017/uni00000019/uni00000008
+/uni00000030/uni00000052/uni00000051/uni00000057/uni00000052/uni0000005c/uni00000044/uni00000042/uni0000004f/uni00000052/uni00000056/uni00000056
+/uni0000002c/uni00000051/uni0000004c/uni00000057/uni0000004c/uni00000044/uni0000004f/uni00000003/uni00000046/uni00000052/uni00000051/uni00000049/uni0000004c/uni0000004a/uni00000058/uni00000055/uni00000044/uni00000057/uni0000004c/uni00000052/uni00000051/uni00000003/uni00000059/uni00000056/uni00000003/uni00000030/uni00000052/uni00000051/uni00000057/uni00000052/uni0000005c/uni00000044/uni00000042/uni0000004f/uni00000052/uni00000056/uni00000056/uni00000003/uni00000020/uni00000003/uni00000015/uni00000015/uni00000011/uni00000019/uni0000001a/uni0000001a/uni00000008
+/uni00000025/uni00000044/uni00000055/uni00000044/uni00000051/uni00000042/uni00000037/uni0000002f/uni00000042/uni0000004f/uni00000052/uni00000056/uni00000056
+/uni0000002c/uni00000051/uni0000004c/uni00000057/uni0000004c/uni00000044/uni0000004f/uni00000003/uni00000046/uni00000052/uni00000051/uni00000049/uni0000004c/uni0000004a/uni00000058/uni00000055/uni00000044/uni00000057/uni0000004c/uni00000052/uni00000051/uni00000003/uni00000059/uni00000056/uni00000003/uni00000025/uni00000044/uni00000055/uni00000044/uni00000051/uni00000042/uni00000037/uni0000002f/uni00000042/uni0000004f/uni00000052/uni00000056/uni00000056/uni00000003/uni00000020/uni00000003/uni00000015/uni00000018/uni00000011/uni00000019/uni00000014/uni00000016/uni00000008
+/uni00000025/uni00000044/uni00000055/uni00000044/uni00000051/uni00000042/uni00000032/uni0000003a/uni00000042/uni0000004f/uni00000052/uni00000056/uni00000056
+/uni0000002c/uni00000051/uni0000004c/uni00000057/uni0000004c/uni00000044/uni0000004f/uni00000003/uni00000046/uni00000052/uni00000051/uni00000049/uni0000004c/uni0000004a/uni00000058/uni00000055/uni00000044/uni00000057/uni0000004c/uni00000052/uni00000051/uni00000003/uni00000059/uni00000056/uni00000003/uni00000025/uni00000044/uni00000055/uni00000044/uni00000051/uni00000042/uni00000032/uni0000003a/uni00000042/uni0000004f/uni00000052/uni00000056/uni00000056/uni00000003/uni00000020/uni00000003/uni00000015/uni00000018/uni00000011/uni00000019/uni00000014/uni00000016/uni00000008
+/uni00000036/uni00000044/uni0000004f/uni0000004e/uni00000058/uni00000057/uni0000004c/uni00000042/uni00000037/uni0000002f/uni00000042/uni0000004f/uni00000052/uni00000056/uni00000056
+/uni0000002c/uni00000051/uni0000004c/uni00000057/uni0000004c/uni00000044/uni0000004f/uni00000003/uni00000046/uni00000052/uni00000051/uni00000049/uni0000004c/uni0000004a/uni00000058/uni00000055/uni00000044/uni00000057/uni0000004c/uni00000052/uni00000051/uni00000003/uni00000059/uni00000056/uni00000003/uni00000036/uni00000044/uni0000004f/uni0000004e/uni00000058/uni00000057/uni0000004c/uni00000042/uni00000037/uni0000002f/uni00000042/uni0000004f/uni00000052/uni00000056/uni00000056/uni00000003/uni00000020/uni00000003/uni00000014/uni00000011/uni0000001c/uni0000001c/uni00000014/uni00000008
+/uni00000036/uni00000044/uni0000004f/uni0000004e/uni00000058/uni00000057/uni0000004c/uni00000042/uni00000032/uni0000003a/uni00000042/uni0000004f/uni00000052/uni00000056/uni00000056
+/uni0000002c/uni00000051/uni0000004c/uni00000057/uni0000004c/uni00000044/uni0000004f/uni00000003/uni00000046/uni00000052/uni00000051/uni00000049/uni0000004c/uni0000004a/uni00000058/uni00000055/uni00000044/uni00000057/uni0000004c/uni00000052/uni00000051/uni00000003/uni00000059/uni00000056/uni00000003/uni00000036/uni00000044/uni0000004f/uni0000004e/uni00000058/uni00000057/uni0000004c/uni00000042/uni00000032/uni0000003a/uni00000042/uni0000004f/uni00000052/uni00000056/uni00000056/uni00000003/uni00000020/uni00000003/uni00000013/uni00000011/uni00000016/uni00000019/uni00000014/uni00000008
+/uni0000002d/uni00000044/uni0000004e/uni00000058/uni00000056/uni00000042/uni00000037/uni0000002f/uni00000042/uni0000004f/uni00000052/uni00000056/uni00000056
+/uni0000002c/uni00000051/uni0000004c/uni00000057/uni0000004c/uni00000044/uni0000004f/uni00000003/uni00000046/uni00000052/uni00000051/uni00000049/uni0000004c/uni0000004a/uni00000058/uni00000055/uni00000044/uni00000057/uni0000004c/uni00000052/uni00000051/uni00000003/uni00000059/uni00000056/uni00000003/uni0000002d/uni00000044/uni0000004e/uni00000058/uni00000056/uni00000042/uni00000037/uni0000002f/uni00000042/uni0000004f/uni00000052/uni00000056/uni00000056/uni00000003/uni00000020/uni00000003/uni00000015/uni00000017/uni00000011/uni00000019/uni00000015/uni0000001a/uni00000008
+/uni0000002d/uni00000044/uni0000004e/uni00000058/uni00000056/uni00000042/uni00000032/uni0000003a/uni00000042/uni0000004f/uni00000052/uni00000056/uni00000056
+/uni0000002c/uni00000051/uni0000004c/uni00000057/uni0000004c/uni00000044/uni0000004f/uni00000003/uni00000046/uni00000052/uni00000051/uni00000049/uni0000004c/uni0000004a/uni00000058/uni00000055/uni00000044/uni00000057/uni0000004c/uni00000052/uni00000051/uni00000003/uni00000059/uni00000056/uni00000003/uni0000002d/uni00000044/uni0000004e/uni00000058/uni00000056/uni00000042/uni00000032/uni0000003a/uni00000042/uni0000004f/uni00000052/uni00000056/uni00000056/uni00000003/uni00000020/uni00000003/uni00000015/uni00000018/uni00000011/uni00000018/uni00000015/uni0000001c/uni00000008
+/uni0000002e/uni0000004b/uni00000044/uni0000004f/uni0000004c/uni0000004f/uni00000042/uni0000004f/uni00000052/uni00000056/uni00000056
+/uni0000002c/uni00000051/uni0000004c/uni00000057/uni0000004c/uni00000044/uni0000004f/uni00000003/uni00000046/uni00000052/uni00000051/uni00000049/uni0000004c/uni0000004a/uni00000058/uni00000055/uni00000044/uni00000057/uni0000004c/uni00000052/uni00000051/uni00000003/uni00000059/uni00000056/uni00000003/uni0000002e/uni0000004b/uni00000044/uni0000004f/uni0000004c/uni0000004f/uni00000042/uni0000004f/uni00000052/uni00000056/uni00000056/uni00000003/uni00000020/uni00000003/uni00000014/uni0000001c/uni00000011/uni00000014/uni0000001b/uni00000008
+/uni00000037 /uni00000044/uni0000005c/uni0000004f/uni00000052/uni00000055/uni00000042/uni0000004f/uni00000052/uni00000056/uni00000056
+/uni0000002c/uni00000051/uni0000004c/uni00000057/uni0000004c/uni00000044/uni0000004f/uni00000003/uni00000046/uni00000052/uni00000051/uni00000049/uni0000004c/uni0000004a/uni00000058/uni00000055/uni00000044/uni00000057/uni0000004c/uni00000052/uni00000051/uni00000003/uni00000059/uni00000056/uni00000003/uni00000037 /uni00000044/uni0000005c/uni0000004f/uni00000052/uni00000055/uni00000042/uni0000004f/uni00000052/uni00000056/uni00000056/uni00000003/uni00000020/uni00000003/uni00000015/uni00000015/uni00000011/uni00000018/uni00000013/uni0000001b/uni00000008
+Figure 11:Method performance over the Simbench urban network time series during one week (Initial configuration in blue and
+optimized configuration in red).
+for these networks, the heuristics dominate the accuracy–
+cost trade-off: they reach the same loss as the exact method
+at a fraction of the computational effort.
+5.5. Voltage Profile
+Fig. 13 shows the bus voltage profile of the 33-bus
+system for every method. The initial tie-line configuration
+sagstoaminimumofapproximately0.913p.u.atthefeeder
+end, whereas all reconfiguration methods lift the worst bus
+to roughly0.94–0.95p.u. Most methods produce nearly
+coincident profiles because they converge to the same or
+neighbouring spanning trees; Montoya and Khalil deviate
+slightly,tradingamarginallylowervoltageononelateralfor
+gains elsewhere. This confirms that, on radial distribution
+feeders, minimizing losses and flattening the voltage profile
+are largely complementary objectives.
+5.6. Dynamic Study
+We run a dynamic reconfiguration policy over the Sim-
+bench urban network, sampled hourly over a representative
+week.Ateachtimestepthenetworkisre-optimized,andwe
+compare two policies:TL, in which every method restarts
+from the fixed initial tie-line set, andOW, in which each
+method warm-starts from its own solution at the previous
+timestep.Fig.11shows,foreachmethod,theinstantaneous
+losses of the reconfigured network (red) against those of
+thestaticinitialconfiguration(blue)overtheweek,together
+with the mean loss reduction.
+Three observations follow. First, the loss-minimizing
+methods recover a large and stable fraction of the losses
+throughout the week: Baran (25.6%), the genetic algorithm
+(24.6%TL,25.5%OW), Merlin (22.9%), the greedy MST
+(22.7%) and Taylor (22.5%) all track the load closely, con-
+firming that a single optimized topology is far from op-
+timal once load and generation vary. Second, Salkuti re-
+covers almost nothing (0.4–2.0%): because its objective is
+the voltage profile, it barely moves the loss, which is the
+expected behaviour and a useful negative control. Third,
+warm-starting helps exactly the methods that are stochastic:
+the genetic algorithm improves from24.6%(TL) to25.5%
+F. Bohigas-Daranas et al.:Preprint submitted to ElsevierPage 13 of 17
+Distribution network reconfiguration: a reproducible benchmark
+/uni00000037/uni0000004c/uni00000048/uni0000002f/uni0000004c/uni00000051/uni00000048/uni00000056/uni00000030/uni00000048/uni00000055/uni0000004f/uni0000004c/uni00000051/uni00000025/uni00000044/uni00000055/uni00000044/uni00000051/uni00000036/uni00000044/uni0000004f/uni0000004e/uni00000058/uni00000057/uni0000004c/uni00000030/uni00000052/uni00000051/uni00000057/uni00000052/uni0000005c/uni00000044
+/uni0000002e/uni0000004b/uni00000044/uni0000004f/uni0000004c/uni0000004f/uni0000002d/uni00000044/uni0000004e/uni00000058/uni00000056/uni00000037 /uni00000044/uni0000005c/uni0000004f/uni00000052/uni00000055
+/uni00000003
+/uni00000013/uni00000011/uni00000013/uni00000013
+/uni00000013/uni00000011/uni00000013/uni00000018
+/uni00000013/uni00000011/uni00000014/uni00000013
+/uni00000013/uni00000011/uni00000014/uni00000018
+/uni00000013/uni00000011/uni00000015/uni00000013/uni0000002f/uni00000052/uni00000056/uni00000056/uni00000003/uni0000000b/uni00000030/uni0000003a/uni0000000c
+/uni00000037/uni0000004c/uni00000048/uni0000002f/uni0000004c/uni00000051/uni00000048/uni00000056/uni00000030/uni00000048/uni00000055/uni0000004f/uni0000004c/uni00000051/uni00000030/uni00000052/uni00000051/uni00000057/uni00000052/uni0000005c/uni00000044
+/uni0000002e/uni0000004b/uni00000044/uni0000004f/uni0000004c/uni0000004f/uni0000002d/uni00000044/uni0000004e/uni00000058/uni00000056/uni00000037 /uni00000044/uni0000005c/uni0000004f/uni00000052/uni00000055
+/uni00000003
+/uni00000013/uni00000011/uni00000013/uni00000013
+/uni00000013/uni00000011/uni00000013/uni00000018
+/uni00000013/uni00000011/uni00000014/uni00000013
+/uni00000013/uni00000011/uni00000014/uni00000018
+/uni00000013/uni00000011/uni00000015/uni00000013/uni0000002f/uni00000052/uni00000056/uni00000056/uni00000003/uni0000000b/uni00000030/uni0000003a/uni0000000c
+/uni00000037/uni0000004c/uni00000048/uni0000002f/uni0000004c/uni00000051/uni00000048/uni00000056/uni00000030/uni00000048/uni00000055/uni0000004f/uni0000004c/uni00000051/uni00000025/uni00000044/uni00000055/uni00000044/uni00000051/uni00000036/uni00000044/uni0000004f/uni0000004e/uni00000058/uni00000057/uni0000004c/uni00000030/uni00000052/uni00000051/uni00000057/uni00000052/uni0000005c/uni00000044
+/uni0000002e/uni0000004b/uni00000044/uni0000004f/uni0000004c/uni0000004f/uni0000002d/uni00000044/uni0000004e/uni00000058/uni00000056/uni00000037 /uni00000044/uni0000005c/uni0000004f/uni00000052/uni00000055
+/uni00000003
+/uni00000013/uni00000011/uni00000013
+/uni00000013/uni00000011/uni00000015
+/uni00000013/uni00000011/uni00000017
+/uni00000013/uni00000011/uni00000019
+/uni00000013/uni00000011/uni0000001b
+/uni00000014/uni00000011/uni00000013
+/uni00000014/uni00000011/uni00000015/uni0000002f/uni00000052/uni00000056/uni00000056/uni00000003/uni0000000b/uni00000030/uni0000003a/uni0000000c
+/uni00000037/uni0000004c/uni00000048/uni0000002f/uni0000004c/uni00000051/uni00000048/uni00000056/uni00000030/uni00000048/uni00000055/uni0000004f/uni0000004c/uni00000051/uni00000025/uni00000044/uni00000055/uni00000044/uni00000051/uni00000036/uni00000044/uni0000004f/uni0000004e/uni00000058/uni00000057/uni0000004c/uni00000030/uni00000052/uni00000051/uni00000057/uni00000052/uni0000005c/uni00000044
+/uni0000002e/uni0000004b/uni00000044/uni0000004f/uni0000004c/uni0000004f/uni0000002d/uni00000044/uni0000004e/uni00000058/uni00000056/uni00000037 /uni00000044/uni0000005c/uni0000004f/uni00000052/uni00000055
+/uni00000003
+/uni00000013
+/uni00000014/uni00000013
+/uni00000015/uni00000013
+/uni00000016/uni00000013/uni0000002f/uni00000052/uni00000056/uni00000056/uni00000003/uni0000000b/uni00000030/uni0000003a/uni0000000c
+/uni00000013/uni00000011/uni0000001c/uni00000014/uni00000018
+/uni00000013/uni00000011/uni0000001c/uni00000015/uni00000013
+/uni00000013/uni00000011/uni0000001c/uni00000015/uni00000018
+/uni00000013/uni00000011/uni0000001c/uni00000016/uni00000013
+/uni00000013/uni00000011/uni0000001c/uni00000016/uni00000018
+/uni00000013/uni00000011/uni0000001c/uni00000017/uni00000013
+/uni00000039/uni00000050/uni0000004c/uni00000051/uni00000003/uni0000000b/uni00000053/uni00000011/uni00000058/uni00000011/uni0000000c
+/uni00000013
+/uni00000015
+/uni00000017
+/uni00000019
+/uni0000001b
+/uni00000014/uni00000013
+/uni00000057/uni0000004c/uni00000050/uni00000048/uni00000003/uni0000000b/uni00000056/uni00000048/uni00000046/uni00000011/uni0000000c
+/uni00000016/uni00000016/uni00000003/uni00000045/uni00000058/uni00000056/uni00000048/uni00000056
+/uni00000013/uni00000011/uni0000001b/uni00000019
+/uni00000013/uni00000011/uni0000001b/uni0000001b
+/uni00000013/uni00000011/uni0000001c/uni00000013
+/uni00000013/uni00000011/uni0000001c/uni00000015
+/uni00000013/uni00000011/uni0000001c/uni00000017
+/uni00000039/uni00000050/uni0000004c/uni00000051/uni00000003/uni0000000b/uni00000053/uni00000011/uni00000058/uni00000011/uni0000000c
+/uni00000013
+/uni00000014
+/uni00000015
+/uni00000016
+/uni00000017
+/uni00000018
+/uni00000057/uni0000004c/uni00000050/uni00000048/uni00000003/uni0000000b/uni00000056/uni00000048/uni00000046/uni00000011/uni0000000c
+/uni00000019/uni0000001c/uni00000003/uni00000045/uni00000058/uni00000056/uni00000048/uni00000056
+/uni00000013/uni00000011/uni0000001a/uni0000001a/uni00000018
+/uni00000013/uni00000011/uni0000001b/uni00000013/uni00000013
+/uni00000013/uni00000011/uni0000001b/uni00000015/uni00000018
+/uni00000013/uni00000011/uni0000001b/uni00000018/uni00000013
+/uni00000013/uni00000011/uni0000001b/uni0000001a/uni00000018
+/uni00000013/uni00000011/uni0000001c/uni00000013/uni00000013
+/uni00000013/uni00000011/uni0000001c/uni00000015/uni00000018
+/uni00000039/uni00000050/uni0000004c/uni00000051/uni00000003/uni0000000b/uni00000053/uni00000011/uni00000058/uni00000011/uni0000000c
+/uni00000013
+/uni00000015/uni00000013
+/uni00000017/uni00000013
+/uni00000019/uni00000013
+/uni0000001b/uni00000013
+/uni00000014/uni00000013/uni00000013
+/uni00000014/uni00000015/uni00000013
+/uni00000057/uni0000004c/uni00000050/uni00000048/uni00000003/uni0000000b/uni00000056/uni00000048/uni00000046/uni00000011/uni0000000c
+/uni00000014/uni00000014/uni0000001b/uni0000005d/uni0000004b/uni00000003/uni00000045/uni00000058/uni00000056/uni00000048/uni00000056
+/uni00000013/uni00000011/uni0000001a/uni00000018
+/uni00000013/uni00000011/uni0000001b/uni00000013
+/uni00000013/uni00000011/uni0000001b/uni00000018
+/uni00000013/uni00000011/uni0000001c/uni00000013
+/uni00000013/uni00000011/uni0000001c/uni00000018
+/uni00000039/uni00000050/uni0000004c/uni00000051/uni00000003/uni0000000b/uni00000053/uni00000011/uni00000058/uni00000011/uni0000000c
+/uni00000013
+/uni00000015/uni00000018
+/uni00000018/uni00000013
+/uni0000001a/uni00000018
+/uni00000014/uni00000013/uni00000013
+/uni00000014/uni00000015/uni00000018
+/uni00000014/uni00000018/uni00000013
+/uni00000057/uni0000004c/uni00000050/uni00000048/uni00000003/uni0000000b/uni00000056/uni00000048/uni00000046/uni00000011/uni0000000c
+/uni00000014/uni00000010/uni0000002b/uni00000039/uni00000030/uni00000039/uni00000010/uni00000058/uni00000055/uni00000045/uni00000044/uni00000051/uni00000010/uni00000015/uni00000011/uni00000015/uni00000013/uni00000016/uni00000010/uni00000013/uni00000010/uni00000051/uni00000052/uni00000042/uni00000056/uni0000005a
+Figure 12:Losses, minimum bus voltage and execution time
+for each method on the four static test systems.
+(OW), whereas the deterministic methods (Baran) return
+identicalresultsunderTLandOW,sincetheiroutcomedoes
+not depend on the starting point.
+Overthefullyear(Fig.14)wehaveappliedtheMerlin’s
+loop cutting heuristic method, as it represents a good trade
+offbetweensavingsandexecutiontime,thispolicyrecovers
+more than 26% of the total losses, 3.742 MWh at the cost
+of 55845 switching operations, a figure that motivates the
+discussion of Section 5.7.
+5.7. Circuit-breaker lifespan under dynamic DNR
+ThemainobstacletodeployingadynamicDNRstrategy
+at DSOs is the accelerated ageing of the switching devices:
+a circuit breaker tolerates a limited number of operations
+before it must be replaced, rated at𝑁life = 10000opera-
+tions for the class M2 mechanical endurance of IEC 62271-
+100 [54]. Every reconfiguration step therefore consumes a
+fraction of that budget, and the resulting maintenance cost
+/uni00000013 /uni00000018 /uni00000014/uni00000013/uni00000014/uni00000018/uni00000015/uni00000013/uni00000015/uni00000018/uni00000016/uni00000013
+/uni00000025/uni00000058/uni00000056
+/uni00000013/uni00000011/uni0000001c/uni00000015
+/uni00000013/uni00000011/uni0000001c/uni00000017
+/uni00000013/uni00000011/uni0000001c/uni00000019
+/uni00000013/uni00000011/uni0000001c/uni0000001b
+/uni00000014/uni00000011/uni00000013/uni00000013/uni00000039/uni00000052/uni0000004f/uni00000057/uni00000044/uni0000004a/uni00000048/uni00000003/uni0000000b/uni00000053/uni00000011/uni00000058/uni00000011/uni0000000c
+/uni00000016/uni00000016/uni00000045/uni00000058/uni00000056/uni00000048/uni00000056/uni00000003/uni00000059/uni00000052/uni0000004f/uni00000057/uni00000044/uni0000004a/uni00000048/uni00000003/uni00000053/uni00000055/uni00000052/uni00000049/uni0000004c/uni0000004f/uni00000048
+/uni00000037/uni0000004c/uni00000048/uni0000002f/uni0000004c/uni00000051/uni00000048/uni00000056
+/uni00000030/uni00000048/uni00000055/uni0000004f/uni0000004c/uni00000051
+/uni00000025/uni00000044/uni00000055/uni00000044/uni00000051
+/uni00000036/uni00000044/uni0000004f/uni0000004e/uni00000058/uni00000057/uni0000004c
+/uni00000030/uni00000052/uni00000051/uni00000057/uni00000052/uni0000005c/uni00000044/uni00000015/uni00000013/uni00000014/uni00000015
+/uni0000002e/uni0000004b/uni00000044/uni0000004f/uni0000004c/uni0000004f
+/uni0000002d/uni00000044/uni0000004e/uni00000058/uni00000056
+/uni00000037 /uni00000044/uni0000005c/uni0000004f/uni00000052/uni00000055
+Figure 13:Voltage profile of the 33-bus system before and
+after reconfiguration.
+/uni00000057/uni0000004c/uni00000050/uni00000048
+/uni0000004c/uni00000051/uni0000004c/uni00000057/uni00000042/uni0000004f/uni00000052/uni00000056/uni00000056
+/uni00000030/uni00000048/uni00000055/uni0000004f/uni0000004c/uni00000051/uni00000042/uni00000032/uni0000003a/uni00000042/uni0000004f/uni00000052/uni00000056/uni00000056
+/uni0000002c/uni00000051/uni0000004c/uni00000057/uni0000004c/uni00000044/uni0000004f/uni00000003/uni00000046/uni00000052/uni00000051/uni00000049/uni0000004c/uni0000004a/uni00000058/uni00000055/uni00000044/uni00000057/uni0000004c/uni00000052/uni00000051/uni00000003/uni00000059/uni00000056/uni00000003/uni00000030/uni00000048/uni00000055/uni0000004f/uni0000004c/uni00000051/uni00000042/uni00000032/uni0000003a/uni00000042/uni0000004f/uni00000052/uni00000056/uni00000056/uni00000003/uni00000020/uni00000003/uni00000015/uni00000019/uni00000011/uni00000019/uni0000001c/uni0000001c/uni00000008
+Figure 14:One year hourly timeseries for Simbench network
+optimized with Merlin method
+Table 7
+Dynamic DNR on the Simbench urban network
+Method Loss reduction
+(%)
+Time
+(sec)/step
+Switch
+ops/day
+Merlin 22.94 2.26 153
+Baran 25.61 155.86 151
+Montoya (MST) 22.67 0.51 191
+Salkuti 1.99 12.51 79
+Khalil (SBPSO) 19.18 20.36 557
+Jakus (GA) 25.52 29.09 114
+Taylor 22.50 120.00 446
+must be weighed against the energy savings that motivate
+the strategy in the first place.
+Let𝐶 𝑐𝑏 be the total cost of repairing/replacing a circuit
+breaker, including both the device/parts and labour cost.
+Amortizingthiscostoverthebreaker’sratedendurancegives
+the cost attributable to a single switching action (𝐶sw),
+𝐶sw= 𝐶𝑐𝑏
+𝑁life
+.(27)
+IfadynamicDNRpolicyperforms𝑛 op switchingoperations
+over a given period, its incremental switching cost is
+𝐶dDNR=𝑛 op𝐶sw=𝑛 op
+𝐶𝑐𝑏
+𝑁life
+.(28)
+Denoting by𝑆 𝐸 the economic cost of the energy losses
+savings over the same period, the policy is economically
+justified when the switching cost stays below the savings it
+enables,
+𝑛op
+𝐶𝑐𝑏
+𝑁life
+<𝑆 𝐸.(29)
+F. Bohigas-Daranas et al.:Preprint submitted to ElsevierPage 14 of 17
+Distribution network reconfiguration: a reproducible benchmark
+Equation (29) makes the trade-off explicit: a method is
+worthwhile not merely when it reduces losses, but when
+it does so with few enough switching operations that the
+saved energy outweighs the accelerated replacement of the
+breakers. This favours methods that reach a low-loss con-
+figuration with a small, stable set of switch changes over
+thosethatchurnmanyswitchesforamarginallossreduction
+(Section 5.6). Fig. 15 shows the 15 most switched lines for
+theoneyeartimeseriesshowninFig.14,whileTable7com-
+pares the loss reduction achieved by each method, with the
+calculationtimeandthenumberofcircuitbreakeroperations
+per day.
+Figure 15:Most switched circuit breakers for one year time
+series, for Simbench case, using Merlin method
+6. Software
+All methods, test cases and result scripts are released
+as an open-source Python library [9] so that every figure
+and table in this paper can be regenerated from a single
+command.
+6.1. Architecture
+Thelibraryisorganizedaroundasolver-agnosticfacade,
+DistributionNetworkReconfiguration, exposing a single en-
+try point,Solve(method=. . . ), Listing 1, that dispatches to
+the eight algorithms. Each algorithm is implemented as a
+self-containedclassfollowingacommoncallingconvention:
+itreceivesagridandasetoftielinesalongwithhyperparam-
+eters,returnsthelistofbranchestoopen,andexposesanNPF
+counter so that the cost metric of Section 5.2 is measured
+uniformly. Two parallel back-ends are provided and kept
+behaviorallyidentical:aVeraGrid-nativeandaPandapower-
+nativeone,sothatresultscanbecross-checkedbetweentwo
+independent power-flow engines.
+6.2. Methods
+The eight solvers are: Merlin (loop cutting) [11], Baran
+and Salkuti (branch exchange) [10, 14], Montoya (greedy
+minimumspanningtree)[24],Morton(exhaustivespanning-
+tree search) [23], Khalil (selective binary PSO) [28], Jakus
+(genetic algorithm) [27], and Taylor (MIQP) [3]. The first
+seven use the shared VeraGrid or PandaPower Newton-
+Raphson power flow and radiality check; the Taylor method
+uses Pyomo library, [51, 52] for formulating constraint and
+objective functions, and the SCIP solver [53] to obtain the
+final solution.
+from VeraGridEngine . IO . file_handler import FileOpen
+gridGC = FileOpen ( " case69 . m " ) . open ()
+dnr = D i s t r i b u t i o n N e t w o r k R e c o n f i g u r a t i o n ( gridGC )
+disabled_lines = dnr . Solve ( method = " Khalil " , NumCandidates
+=10)
+_ , losses = GC_utils . GC_PowerFlow ( gridGC , config =
+DisabledLinesID )
+radiality = GC_utils . C h e c k R a d i a l C o n n e c t e d N e t w o r k ( gridGC )
+Listing 1:Example of SBPSO algorithm call for the 69-bus
+case, using VeraGrid
+6.3. Reproducibility
+Therepositoryshipsthefivetestnetworks,aregression-
+test suite (pytest) covering every solver, the facade and the
+shared utilities, and a set of example scripts and notebooks
+that generate the results of Section 5: a static summary
+across all cases, the year-long Simbench time-series study,
+the voltage-profile comparison, and the loss–time trade-
+off plots. Fixed random seeds make the stochastic results
+reproducible.
+7. Conclusion
+This paper re-implemented eight representative (sum-
+marized in Table 8) DNR algorithms, spanning three of
+the four established solution paradigms, in a single open-
+source framework and benchmarked them on five networks
+under identical conditions, using the number of power-flow
+evaluations as a hardware-independent cost metric.
+Three conclusions stand out. First, on the static bench-
+marks the simple branch-exchange and loop-cutting heuris-
+tics reach the same loss as the exact mixed-integer program
+atasmallfractionofitscomputationalcost;theexactmethod
+isvaluablechieflyasacertificatethattheheuristicsareator
+neartheglobaloptimum,notasanoperationaltoolforthese
+network sizes. Second, the choice of objective is decisive
+and must be stated explicitly: a voltage-driven method such
+as Salkuti improves the voltage profile but should not be
+judged on losses, on which it is nearly inert. Third, the
+year-long dynamic study shows that a single static topology
+leavesroughlyaquarteroftherecoverablelossesonthetable
+once load and generation vary, and that a dynamic policy—
+especially one that warm-starts each step from the previous
+solution—recovers most of it.
+Several extensions follow naturally. The data-driven
+paradigm, supervised models and reinforcement-learning
+agents, should be evaluated on the same networks and the
+F. Bohigas-Daranas et al.:Preprint submitted to ElsevierPage 15 of 17
+Distribution network reconfiguration: a reproducible benchmark
+Table 8
+Qualitative comparison of the reviewed methods
+Morton(brute
+force)
+Globally optimal; intractable beyond≈33
+buses.
+Merlin Single-pass loop cutting. Historically first;
+not competitive.
+Baran Branch exchange. Deterministic, strongly
+topology-dependent.
+Salkuti Branch exchange driven by nodal voltage.
+Best minimum voltage among heuristics.
+Montoya
+(Greedy MST)
+One power-flow evaluation; fastest by two
+orders of magnitude.
+Khalil(SBPSO)
+Fast per iteration; loop-based encoding
+makes it initialization-dependent and fragile
+at scale.
+Jakus(GA)
+Best solution quality on every case; two to
+three orders of magnitude more power-flow
+evaluations.
+T aylor(MIQP)
+Globally optimal within the
+simplified-DistFlow (QP) model; requires a
+mixed-integer solver.
+sameNPF/lossmetric,usingthedeterministicsolversbench-
+markedheretogeneratetraininglabels;theopenquestionis
+whether a learned policy generalizes across topologies and
+load patterns it was not trained on.
+The dynamic study assumes switching is free, whereas
+switches have a finite mechanical life under load; incorpo-
+rating a per-operation cost would turn the year-long policy
+into a constrained scheduling problem that trades recovered
+energyagainstassetcost.Finally,themathematicalformula-
+tioncouldbeextendedfromtheimplementedmixed-integer
+quadraticprogramtothesecond-orderconerelaxationof[3],
+adding the voltage- and current-magnitude limits that the
+current model omits.
+References
+[1] CEER. 2nd CEER Report on Power Losses, 2025.
+[2] OMIE. OMIE, February 2025. URLhttps://www.omie.es/.
+[3] JoshuaA.TaylorandFranzS.Hover. ConvexModelsofDistribution
+System Reconfiguration.IEEE Transactions on Power Systems, 27
+(3):1407–1413, August 2012. ISSN 0885-8950, 1558-0679. doi:
+10.1109/TPWRS.2012.2184307. URLhttp://ieeexplore.ieee.org/
+document/6153415/.
+[4] Lei Tang, Fang Yang, and Jingran Ma. A survey on distribution
+system feeder reconfiguration: Objectives and solutions. In2014
+IEEE Innovative Smart Grid Technologies - Asia (ISGT ASIA), pages
+62–67, 2014. doi: 10.1109/ISGT-Asia.2014.6873765. URLhttps:
+//ieeexplore.ieee.org/document/6873765. ISSN: 2378-8542.
+[5] ShilpaKalambeandGangaAgnihotri. Lossminimizationtechniques
+used in distribution network: bibliographical survey.Renewable
+and Sustainable Energy Reviews, 29:184–200, 2014. ISSN 1364-
+0321. doi: https://doi.org/10.1016/j.rser.2013.08.075. URLhttps:
+//www.sciencedirect.com/science/article/pii/S1364032113006151.
+[6] Milad Rahimipour Behbahani, Alireza Jalilian, Alireza Bahmanyar,
+and Damien Ernst. Comprehensive review on static and dynamic
+distribution network reconfiguration methodologies.IEEE Access,
+12:9510–9525, 2024. doi: 10.1109/ACCESS.2024.3350207.
+[7] Meisam Mahdavi, Hassan Haes Alhelou, Nikos D. Hatziargyriou,
+and Francisco Jurado. Reconfiguration of electric power distribution
+systems: Comprehensive review and classification.IEEE Access, 9:
+118502–118527, 2021. doi: 10.1109/ACCESS.2021.3107475.
+[8] Ezequiel C. Pereira, Carlos H. N. R. Barbosa, and João A. Vascon-
+celos. Distribution network reconfiguration using iterative branch
+exchange and clustering technique.Energies, 16(5), 2023. ISSN
+1996-1073. doi: 10.3390/en16052395. URLhttps://www.mdpi.com/
+1996-1073/16/5/2395.
+[9] CITCEA/UniversitatPolitècnicadeCatalunya. DNRlibrary,Febru-
+ary 2026. URLhttps://github.com/Ferranbd/DNRlib.
+[10] SurenderReddySalkutiandNeelakanteshwarRaoBattu.Aneffective
+network reconfiguration approach of radial distribution system for
+loss minimization and voltage profile improvement.Bulletin of Elec-
+trical Engineering and Informatics, 10(4):1819–1827, 2021. ISSN
+2302-9285. doi: 10.11591/eei.v10i4.2867. URLhttps://beei.org/
+index.php/EEI/article/view/2867.
+[11] A Merlin and H Back. Search for a minimal loss operating spanning
+tree configuration in an urban power distribution system.Proceed-
+ings. Power Systems Computation Conference 5th, Vol.1-2, 1975.
+[12] Gustav Kirchhoff. Ueber den durchgang eines elektrischen stromes
+durcheineebene,insbesonderedurcheinekreisförmige.Annalender
+Physik und Chemie, 64(2):497–514, 1845.
+[13] Josepho Raphson. Analysis aequationum universalis seu ad aequa-
+tiones algebraicas resolvendas methodus generalis, & expedita, ex
+nova infinitarum serierum methodo, deducta ac demonstrata - cui
+annexum est de spatio reali, seu ente infinito conamen mathematico-
+metaphysicum.ETH-Bibliothek Zürich, 1697. URLhttp://www.
+e-rara.ch/zut/4153852.
+[14] M.E. Baran and F.F. Wu. Network reconfiguration in distribution
+systems for loss reduction and load balancing.IEEE Transactions
+on Power Delivery, 4(2):1401–1407, 1989. doi: 10.1109/61.25627.
+URLhttps://ieeexplore.ieee.org/document/25627.
+[15] Rabih A. Jabr, Ravindra Singh, and Bikash C. Pal. Minimum loss
+network reconfiguration using mixed-integer convex programming.
+IEEE Transactions on Power Systems, 27(2):1106–1115, 2012. doi:
+10.1109/TPWRS.2011.2180406.
+[16] Francisco Llorens-Iborra, Jesús Riquelme-Santos, and Esther
+Romero-Ramos. Mixed-integer linear programming model for
+solving reconfiguration problems in large-scale distribution systems.
+Electric Power Systems Research, 88:137–145, 2012. ISSN 0378-
+7796. doi: https://doi.org/10.1016/j.epsr.2012.01.014. URLhttps:
+//www.sciencedirect.com/science/article/pii/S037877961200034X.
+[17] M. E. Baran and F. F. Wu. Optimal capacitor placement on radial
+distribution systems.IEEE Transactions on Power Delivery, 4(1):
+725–734, 1989.
+[18] Jen-Hao Teng. A direct approach for distribution system load flow
+solutions.IEEE Transactions on Power Delivery, 18(3):882–887,
+2003. doi: 10.1109/TPWRD.2003.813818.
+[19] S. Civanlar, J.J. Grainger, H. Yin, and S.S.H. Lee. Distribution
+feederreconfigurationforlossreduction.IEEETransactionsonPower
+Delivery, 3(3):1217–1223, 1988. doi: 10.1109/61.193906.
+[20] Marina Lavorato, John F. Franco, Marcos J. Rider, and Rubén
+Romero. Imposing radiality constraints in distribution system op-
+timization problems.IEEE Transactions on Power Systems, 27(1):
+172–180, 2012. doi: 10.1109/TPWRS.2011.2161349.
+[21] Ali Abur. A modified linear programming method for distribution
+system reconfiguration.International Journal of Electrical Power
+& Energy Systems, 18(7):469–474, 1996. ISSN 0142-0615. doi:
+10.1016/0142-0615(96)00005-1. URLhttps://www.sciencedirect.
+com/science/article/pii/0142061596000051.
+[22] Luis A. Gallego, Jesús M. López-Lezama, and Oscar Gómez Car-
+mona. A mixed-integer linear programming model for simultaneous
+optimal reconfiguration and optimal placement of capacitor banks in
+distribution networks.IEEE Access, 10:52655–52673, 2022. doi:
+10.1109/ACCESS.2022.3175189.
+[23] A.B.MortonandI.M.Y.Mareels. Anefficientbrute-forcesolutionto
+the network reconfiguration problem.IEEE Transactions on Power
+Delivery, 15(3):996–1000, 2000. doi: 10.1109/61.871365.
+[24] Diana P. Montoya and Juan M. Ramirez. A minimal spanning tree
+algorithm for distribution networks configuration. In2012 IEEE
+Power and Energy Society General Meeting, pages 1–7, 2012. doi:
+10.1109/PESGM.2012.6344718.
+F. Bohigas-Daranas et al.:Preprint submitted to ElsevierPage 16 of 17
+Distribution network reconfiguration: a reproducible benchmark
+[25] Joseph B. Kruskal. On the shortest spanning subtree of a graph
+and the traveling salesman problem.Proceedings of the American
+Mathematical Society, 7(1):48–50, 1956. URLhttps://www.ams.org/
+journals/proc/1956-007-01/S0002-9939-1956-0078641-0/.
+[26] Robert C. Prim. Shortest connection networks and some general-
+izations.Bell System Technical Journal, 36(6):1389–1401, 1957.
+URLhttps://www.cs.princeton.edu/courses/archive/fall11/cos226/
+lectures/Prim.pdf.
+[27] Damir Jakus, Rade Cadenovic, Josip Vasilj, and Petar Sarajcev. Op-
+timal reconfiguration of distribution networks using hybrid heuristic-
+genetic algorithm.Energies, 13(7), 2020. ISSN 1996-1073. doi: 10.
+3390/en13071544. URLhttps://www.mdpi.com/1996-1073/13/7/1544.
+[28] T.KhalilandAlexanderGorpinich.Reconfigurationforlossreduction
+of distribution systems using selective particle swarm optimization.
+InternationalJournalofMultidisciplinarySciencesandEngineering
+(IJMSE), 3(6):16–21, 06 2012.
+[29] Steffen Meinecke, Džanan Sarajlić, Simon Ruben Drauz, Annika
+Klettke, Lars-Peter Lauven, Christian Rehtanz, Albert Moser, and
+MartinBraun. Simbench—abenchmarkdatasetofelectricpowersys-
+tems to compare innovative solutions based on power flow analysis.
+Energies,13(12),2020. ISSN1996-1073. doi:10.3390/en13123290.
+URLhttps://www.mdpi.com/1996-1073/13/12/3290.
+[30] Rabab Haider, Anuradha Annaswamy, Biswadip Dey, and Amit
+Chakraborty. Siphyr: An end-to-end learning-based optimization
+framework for dynamic grid reconfiguration.IEEE Transactions
+on Smart Grid, 16(2):1248–1260, 2025. doi: 10.1109/TSG.2024.
+3458438.
+[31] Jun Han, Graham McMahon, and Stephen Sugden. A branch and
+bound algorithm for minimum cost network flow problem. In Hujun
+Yin, Nigel Allinson, Richard Freeman, John Keane, and Simon Hub-
+bard, editors,Intelligent Data Engineering and Automated Learning
+— IDEAL 2002, pages 167–172, Berlin, Heidelberg, 2002. Springer.
+ISBN 978-3-540-45675-9. doi: 10.1007/3-540-45675-9_28.
+[32] AlbertoBorghetti. Amixed-integerlinearprogrammingapproachfor
+the computation of the minimum-losses radial configuration of elec-
+tricaldistributionnetworks.IEEETransactionsonPowerSystems,27
+(3):1264–1273, 2012. doi: 10.1109/TPWRS.2012.2184306.
+[33] E.R. Ramos, A.G. Exposito, J.R. Santos, and F.L. Iborra. Path-based
+distributionnetworkmodeling:applicationtoreconfigurationforloss
+reduction.IEEE Transactions on Power Systems, 20(2):556–564,
+2005. doi: 10.1109/TPWRS.2005.846212.
+[34] Hamed Ahmadi and José R. Martí. Mathematical representation of
+radiality constraint in distribution system reconfiguration problem.
+InternationalJournalofElectricalPower&EnergySystems,64:293–
+299, 2015. ISSN 0142-0615. doi: https://doi.org/10.1016/j.ijepes.
+2014.06.076. URLhttps://www.sciencedirect.com/science/article/
+pii/S014206151400475X.
+[35] AghylesGraine,NourKarnib,EmmanuelGrolleau,AntoineBertout,
+Jean-Paul Gaubert, and Didier Larraillet. A dynamic approach for
+the distribution network reconfiguration problem. In2024 IEEE
+Power & Energy Society Innovative Smart Grid Technologies Con-
+ference (ISGT), pages 1–5, 2024. doi: 10.1109/ISGT59692.2024.
+10454239. URLhttps://ieeexplore.ieee.org/abstract/document/
+10454239. ISSN: 2472-8152.
+[36] D. Shirmohammadi and H.W. Hong. Reconfiguration of electric
+distribution networks for resistive line losses reduction.IEEE Trans-
+actions on Power Delivery, 4(2):1492–1498, 1989. doi: 10.1109/61.
+25637.
+[37] S.K. Goswami and S.K. Basu. A new algorithm for the reconfigura-
+tion of distribution feeders for loss minimization.IEEE Transactions
+on Power Delivery, 7(3):1484–1491, 1992. doi: 10.1109/61.141868.
+[38] Sudhakar T D, B. Sakthivel, and N.S.N. Hussain. Loss minimization
+indistributionnetworkusingprim’salgorithm.InternationalJournal
+of Applied Engineering Research, 9:24033–24046, 2014.
+[39] MustafaMosbah,SalemArif,RidhaDjamelMohammedi,andAbdel-
+hafid Hellal. Optimum dynamic distribution network reconfiguration
+using minimum spanning tree algorithm. In2017 5th International
+Conference on Electrical Engineering - Boumerdes (ICEE-B), pages
+1–6, 2017. doi: 10.1109/ICEE-B.2017.8192170. URLhttps://
+ieeexplore.ieee.org/document/8192170.
+[40] K. Nara, A. Shiose, M. Kitagawa, and T. Ishihara. Implementa-
+tion of genetic algorithm for distribution systems loss minimum re-
+configuration.IEEE Transactions on Power Systems, 7(3):1044–
+1051, 1992. doi: 10.1109/59.207317.
+[41] Jizhong Zhu and C.S. Chang. Refined genetic algorithm for
+minimum-loss reconfiguration of electrical distribution network. In
+ProceedingsofEMPD’98.1998InternationalConferenceonEnergy
+Management and Power Delivery (Cat. No.98EX137), volume 2,
+pages485–489vol.2,1998. doi:10.1109/EMPD.1998.702711. URL
+https://ieeexplore.ieee.org/document/702711.
+[42] AhmedM.Helmi,RaffaeleCarli,MariagraziaDotoli,andHaithamS.
+Ramadan. Efficient and sustainable reconfiguration of distribution
+networks via metaheuristic optimization.IEEE Transactions on
+Automation Science and Engineering, 19(1):82–98, 2022. doi: 10.
+1109/TASE.2021.3072862.
+[43] SangeetaDebBarman,RanjitRoy,andKumariNamrata. Application
+of JAYA algorithm in active power loss reduction in distribution
+system. In2022 International Conference for Advancement in Tech-
+nology (ICONAT), pages 1–6, 2022. doi: 10.1109/ICONAT53423.
+2022.9725963. URLhttps://ieeexplore.ieee.org/document/9725963.
+[44] J. Kennedy and R. Eberhart. Particle swarm optimization. InPro-
+ceedingsofICNN’95-InternationalConferenceonNeuralNetworks,
+volume 4, pages 1942–1948 vol.4, November 1995. doi: 10.1109/
+ICNN.1995.488968. URLhttps://ieeexplore-ieee-org.recursos.
+biblioteca.upc.edu/document/488968.
+[45] Xiaoling Jin, Jianguo Zhao, Ying Sun, Kejun Li, and Boqin Zhang.
+Distribution network reconfiguration for load balancing using binary
+particle swarm optimization. In2004 International Conference on
+Power System Technology, 2004. PowerCon 2004., volume 1, pages
+507–510 Vol.1, 2004. doi: 10.1109/ICPST.2004.1460047. URL
+https://ieeexplore.ieee.org/document/1460047.
+[46] Ankush Tandon and D. Saxena. A comparative analysis of spso and
+bpsoforpowerlossminimizationindistributionsystemusingnetwork
+reconfiguration. In2014 Innovative Applications of Computational
+Intelligence on Power, Energy and Controls with their impact on
+Humanity (CIPECH), pages 226–232, 2014. doi: 10.1109/CIPECH.
+2014.7019093.
+[47] Dong Zhang, Zhengcai Fu, and Liuchun Zhang. An improved ts
+algorithm for loss-minimum reconfiguration in large-scale distribu-
+tion systems.Electric Power Systems Research, 77(5):685–694,
+2007. ISSN 0378-7796. doi: https://doi.org/10.1016/j.epsr.2006.
+06.005. URLhttps://www.sciencedirect.com/science/article/pii/
+S0378779606001477.
+[48] VeraGrid.Veragrid,2025.URLhttps://github.com/SanPen/VeraGrid.
+[49] PandaPower. Pandapower, 2018. URLhttps://www.pandapower.org/.
+[50] R. D. Zimmerman. Matpower: Steady-state operations,
+planning and analysis tools for power systems research and
+education.IEEE Transactions on Power Systems, 2011.
+https://ieeexplore.ieee.org/document/5491276/.
+[51] William E Hart, Jean-Paul Watson, and David L Woodruff. Pyomo:
+modeling and solving mathematical programs in python.Mathemat-
+ical Programming Computation, 3(3):219–260, 2011.
+[52] Michael L. Bynum, Gabriel A. Hackebeil, William E. Hart, Carl D.
+Laird, Bethany L. Nicholson, John D. Siirola, Jean-Paul Watson,
+and David L. Woodruff.Pyomo–optimization modeling in python,
+volume 67. Springer Science & Business Media, third edition, 2021.
+[53] SCIP. Scip, 2009. URLhttps://www.scipopt.org/.
+[54] IEC 62271-100:2021. URLhttps://webstore.iec.ch/en/
+publication/62785.
+F. Bohigas-Daranas et al.:Preprint submitted to ElsevierPage 17 of 17

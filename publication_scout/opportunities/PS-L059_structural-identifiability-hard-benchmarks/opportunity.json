@@ -1,0 +1,79 @@
+{
+  "id": "PS-L059",
+  "slug": "structural-identifiability-hard-benchmarks",
+  "title": "Structural identifiability of the hard cases of the Rey Barreiro-Villaverde 2023 benchmark: tool inputs differ for JAK-STAT 2 and PK 2; exact non-identifiable sets; global verdicts open",
+  "field": "Systems biology / biostatistics; a priori structural identifiability of ODE models",
+  "tracks": [
+    "P",
+    "O"
+  ],
+  "status": "parked",
+  "portfolio_role": "none",
+  "ladder_level": 1,
+  "label": "EXPERIMENTAL_SIGNAL",
+  "created": "2026-10-03",
+  "updated": "2026-10-03",
+  "origin": "lead",
+  "next_gate": "KEEP_SCOUTING (parked; red team SURVIVES_WITH_CORRECTIONS). Gate to reach level 2 again: read the IEEE Access 11:65457 (2023) full text (owner action; PDF blocked here) and date the openness of F02/F03 (K1). Then: global verdicts for NFkB 1 / JAK-STAT 2 reference via SIAN-Julia or a >= 32 GB runner (K4), a symmetry proof or refutation for the constant-input JAK-STAT 2 set {t8,t11,t14,t25,t26}, and the input-variant audit of the other 23 benchmark cases (K3: >= 3 of 25 cases with an input mismatch or a resolved disagreement, else KILL and offer F02 as a track-O erratum).",
+  "canonical_paths": [],
+  "findings": [
+    {
+      "id": "F01",
+      "slug": "pk2-settled-prior-art",
+      "label": "PRIOR_ART_COLLISION",
+      "path": "findings/F01_pk2-settled-prior-art/FINDING.md",
+      "summary": "Scope restricted after red team I1: for the SI.jl/SIAN-Julia/DAISY/EAR/GenSSI variant, Demin-Pogudin arXiv:2602.10878 v4 (Pharm) give generators n, ka, kc, b1, b2, a1, a2; reproduced with SI.jl 0.5.34 (global 393 s; identifiable functions 378 s), own mod-p (11/11) and red-team test (11/11). The a1-only variant given to STRIKE-GOLDD/ORC-DF/ObservabilityTest/SIAN-Maple/webapp is not covered (literature identification)",
+      "title": "PK 2 (SI.jl/Pharm 7-parameter variant) already settled: all parameters globally identifiable",
+      "date": "2026-10-03"
+    },
+    {
+      "id": "F02",
+      "slug": "jakstat2-inputs-differ-across-tools",
+      "label": "VERIFIED_FINITE_RESULT",
+      "path": "findings/F02_jakstat2-inputs-differ-across-tools/FINDING.md",
+      "summary": "Two independent exact diffs (43 objects): SI.jl/SIAN/webapp JAK-STAT 2 differs from STRIKE-GOLDD/RORC-DF in x5', x9', x10' and 6 of 14 outputs; curated Bachmann 2011 SBML matches STRIKE-GOLDD on every disputed point (K2 resolved). Non-id set {t8,t25} (reference, time-varying inputs; {t8,t11,t14,t25,t26} with constant inputs, probabilistic) vs {t8,t9,t12,t21,t22,t25} (SI.jl text, exact symmetries). PK 2 also given in two variants (a2 absent in 5 tools). Causal link to the 2023 'no clear majority' plausible, not demonstrated (correction of a published claim, audit incomplete)",
+      "title": "Benchmark tools were given different models: JAK-STAT 2 (SI.jl/SIAN text vs Bachmann-faithful STRIKE-GOLDD text) and PK 2",
+      "date": "2026-10-03"
+    },
+    {
+      "id": "F03",
+      "slug": "hard-models-nonid-sets-two-methods",
+      "label": "EXPERIMENTAL_SIGNAL",
+      "path": "findings/F03_hard-models-nonid-sets-two-methods/FINDING.md",
+      "summary": "NFkB 1 {c4,k2,c_1c,c_2c,c_3c}, JAK-STAT 2 reference {t8,t25} (time-varying inputs) proved by exact symmetries; complements locally identifiable by three agent implementations (SI.jl local, own mod-p, red-team GF(p) jets; correlated). Constant inputs change the reference set to {t8,t11,t14,t25,t26} (probabilistic). NFkB 1 likely covered by IEEE Access 2023 (unread; K1 not cleared)",
+      "title": "Exact non-identifiable sets for NFkB 1 and JAK-STAT 2 (both texts); complement locally identifiable; global open",
+      "date": "2026-10-03"
+    },
+    {
+      "id": "F04",
+      "slug": "competition-all-params-nonidentifiable",
+      "label": "PROOF_DRAFT",
+      "path": "findings/F04_competition-all-params-nonidentifiable/FINDING.md",
+      "summary": "Exact log change of variables; IO equation z1''+(b11+b22)z1'+(b11b22-b12b21)z1 = a1b22-a2b12; two explicit output-preserving families move every parameter; SI.jl agrees. Novelty class: probable rediscovery (S1 already had a reference answer)",
+      "title": "Competition model: all 6 parameters non-identifiable",
+      "date": "2026-10-03"
+    },
+    {
+      "id": "F05",
+      "slug": "athaliana-three-scaling-symmetries",
+      "label": "EXPERIMENTAL_SIGNAL",
+      "path": "findings/F05_athaliana-three-scaling-symmetries/FINDING.md",
+      "summary": "Three exact scalings (symbolic Hill exponent) make 16 of 28 parameters non-identifiable, also in the STRIKE-GOLDD known-zero-IC setting (p2 IS listed there; earlier claim corrected, red team I3); 12 locally identifiable via rational lift + chain rule (rank 32/35, single implementation for the transfer)",
+      "title": "A. thaliana: 16 of 28 parameters non-identifiable via 3 exact scalings; 12 locally identifiable",
+      "date": "2026-10-03"
+    },
+    {
+      "id": "F06",
+      "slug": "sijl-global-infeasible-14gb",
+      "label": "INFEASIBLE_WITH_CURRENT_RESOURCES",
+      "path": "findings/F06_sijl-global-infeasible-14gb/FINDING.md",
+      "summary": "Negative: SI.jl 0.5.34 global step OOM-killed for NFkB 1 (3x, up to 13.9 GB, also on the symmetry quotient) and the JAK-STAT 2 reference (12.6 GB); A. thaliana lift timed out (20 min, 10.6 GB); SIAN not tried, so K4 has not fired",
+      "title": "SI.jl global step infeasible on a 14 GB machine for NFkB 1, JAK-STAT 2 reference, A. thaliana lift",
+      "date": "2026-10-03"
+    }
+  ],
+  "last_worked_at": "2026-10-03",
+  "work_blocks": 1,
+  "selection_count": 1,
+  "last_selection": "randomized draw 2026-10-03T22:21Z seed 38d739bc2577a3f6 (claude/jolly-faraday-03q2px)"
+}

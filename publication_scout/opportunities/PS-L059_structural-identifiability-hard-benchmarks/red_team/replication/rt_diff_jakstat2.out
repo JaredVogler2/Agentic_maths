@@ -1,0 +1,26 @@
+== state equations (STRIKE-GOLDD vs SI.jl), nuc/cyt symbolic ==
+x5': differs [STRUCTURAL] diff = 3*t15*t7*x3/((t15 + t17*x25)*(t8*x6 + 1))
+x9': differs [STRUCTURAL] diff = t15*t21*x9*(x3 + x5)**2*(t1**2 + t1 + t3*x18)/(t25**2*t3*x18*(t1 + t3*x18)*(t15 + t17*x25))
+x10': differs [STRUCTURAL] diff = -t17*t22*x25*x9*(2*t15 + t17*x25)*(x2 + x3 + x4 + x5)/(t15*t25*(t15 + t17*x25))
+== outputs: match each SI.jl output to STRIKE-GOLDD outputs (any order) ==
+y1: NO MATCH: t25*(2*x2 + 2*x3 + 2*x4 + 2*x5)
+y2: NO MATCH: t25*(16*x3 + 16*x4 + 16*x5)
+y3: NO MATCH: t1*x18
+y4: NO MATCH: x25/t14
+y5: equals h4
+y6: NO MATCH: t27*x10
+y7: equals h6
+y8: equals h7
+y9: equals h8
+y10: equals h9
+y11: equals h10
+y12: equals h11
+y13: equals h12
+y14: NO MATCH: (x7 + x8)*(t27*u4 + 1)/t26
+STRIKE-GOLDD outputs with no SI.jl counterpart: ['h1: 2*(x2 + x3 + x4 + x5)/t25', 'h2: 16*(x3 + x4 + x5)/t25', 'h3: x25/t15', 'h5: x10/t27', 'h13: (x7 + x8)*(t14*u4 + 1)/t26', 'h14: x18/t1']
+structural RHS differences: 3; unmatched SI.jl outputs: 6
+STRIKE-GOLDD: x9'+x10' activation terms cancel? True
+SI.jl: x9'+x10' activation terms cancel? False
+STRIKE-GOLDD: d/dt(x1+..+x5) = 0
+SI.jl: d/dt(x1+..+x5) = -3*t15*t7*x3/((t15 + t17*x25)*(t8*x6 + 1))
+objects checked: 43

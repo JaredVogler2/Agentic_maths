@@ -1,0 +1,79 @@
+{
+  "id": "PS-L079",
+  "slug": "dnr-exact-ac-certified-optima",
+  "title": "Certified exact-AC optima for distribution-network reconfiguration benchmarks and an audit of published loss values",
+  "field": "Energy systems / power distribution; OR (network reconfiguration)",
+  "tracks": [
+    "P",
+    "O"
+  ],
+  "status": "parked",
+  "portfolio_role": "none",
+  "ladder_level": 1,
+  "label": "PARTIAL_PRIOR_ART",
+  "created": "2026-10-03",
+  "updated": "2026-10-03",
+  "origin": "lead",
+  "next_gate": "KEEP_SCOUTING (parked; red team SURVIVES_WITH_CORRECTIONS, all corrections applied). Next block: (1) K1 - read Hijazi-Thiebaux PSCC 2014, Taylor-Hover 2012, Jabr-Singh-Pal 2012 in full (library access helps); KILL or PARK-as-track-O if they give zero-gap exact-AC optima for 33/69/119-bus; (2) K2 - pin citable 69/84/119/136-bus data (try arXiv:2511.22957's DNRlib) and make the kW unit explicit in work/common/mpcase.py; (3) K3 - certify the 69-bus by enumeration + LB and attempt a 119-bus tree B&B within 4 CPU-hours. Milestone for level 2->3 on the residual: one certified non-33-bus optimum.",
+  "canonical_paths": [],
+  "findings": [
+    {
+      "id": "F01",
+      "slug": "33bus-enumeration-prior-art",
+      "label": "PARTIAL_PRIOR_ART",
+      "path": "findings/F01_33bus-enumeration-prior-art/FINDING.md",
+      "summary": "33-bus brute-force enumeration of all 50,751 trees is published twice: Morton & Mareels 2000 (via arXiv:1711.03517, full text) and Bohigas-Daranas et al. arXiv:2511.22957 (2026, full text, 139.55 kW, float only); no all-solution rigorous certificate found (literature identification)",
+      "title": "33-bus exhaustive enumeration is prior art",
+      "date": "2026-10-03"
+    },
+    {
+      "id": "F02",
+      "slug": "33bus-baseline-two-solvers",
+      "label": "REPRODUCED_BASELINE",
+      "path": "findings/F02_33bus-baseline-two-solvers/FINDING.md",
+      "summary": "case33bw: 50,751 spanning trees (enumeration = exact matrix-tree count); BFS and polar NR agree to 2.1e-7 kW on 44,635 common trees; optimum {7,9,14,32,37} 139.5513 kW, base 202.6771 kW; replicated blind by the red team (same tree set, same top 10)",
+      "title": "33-bus baseline reproduced with two load flows",
+      "date": "2026-10-03"
+    },
+    {
+      "id": "F03",
+      "slug": "33bus-optimum-interval-certified",
+      "label": "VERIFIED_FINITE_RESULT",
+      "path": "findings/F03_33bus-optimum-interval-certified/FINDING.md",
+      "summary": "Ball-arithmetic certificate, two implementations (Brouwer on sweep map; red-team Krawczyk + own LB): {7,9,14,32,37} is the unique loss-minimising tree of case33bw over all 50,751 trees and all AC solutions; optimal loss in [139.551347221053, 139.551347231650] kW (certified verification of a known claim; bounding technique is known, Chiang-Baran 1990 family)",
+      "title": "33-bus optimum certified for all AC solutions",
+      "date": "2026-10-03"
+    },
+    {
+      "id": "F04",
+      "slug": "33bus-voltage-limit-infeasibility",
+      "label": "VERIFIED_FINITE_RESULT",
+      "path": "findings/F04_33bus-voltage-limit-infeasibility/FINDING.md",
+      "summary": "case33bw: 6,071 trees certified to have no AC solution (exactly the NR failures; BFS fails on these plus 45 solvable trees at its iteration cap); no tree admits min|V| >= 0.95 p.u. (largest bound 0.941287 at {7,9,14,28,32}); replicated by the red team",
+      "title": "No 33-bus configuration meets a 0.95 p.u. limit",
+      "date": "2026-10-03"
+    },
+    {
+      "id": "F05",
+      "slug": "published-value-discrepancies",
+      "label": "OBSERVED_PATTERN",
+      "path": "findings/F05_published-value-discrepancies/FINDING.md",
+      "summary": "Gautam et al. (arXiv:2008.07908) report 139.1 kW / base 202.3 kW, below the certified 139.5513 / 202.6771 kW for MATPOWER data (data variant, model, or reporting/solver error; no tested variant reproduces both); arXiv:1711.03517 values agree to <= 0.007 kW; 69-bus not checked",
+      "title": "Published 33/69-bus loss values inconsistent across data variants",
+      "date": "2026-10-03"
+    },
+    {
+      "id": "F06",
+      "slug": "k1-sources-unreadable-openness-unconfirmed",
+      "label": "OPENNESS_UNCONFIRMED",
+      "path": "findings/F06_k1-sources-unreadable-openness-unconfirmed/FINDING.md",
+      "summary": "Negative: openness of the residual (rigorous all-solution certificates for 33-136-bus) unconfirmed; Hijazi-Thiebaux 2014 (abstract claims provable gaps, some global optima), Taylor-Hover 2012, Jabr 2012 not readable; no interval-certified DNR paper found",
+      "title": "Residual openness unconfirmed: K1 sources unread",
+      "date": "2026-10-03"
+    }
+  ],
+  "last_worked_at": "2026-10-03",
+  "work_blocks": 1,
+  "selection_count": 1,
+  "last_selection": "randomized draw 2026-10-03T22:21Z seed 38d739bc2577a3f6 (claude/jolly-faraday-03q2px)"
+}

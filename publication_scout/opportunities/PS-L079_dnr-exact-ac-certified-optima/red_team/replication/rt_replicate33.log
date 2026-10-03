@@ -1,0 +1,34 @@
+buses 33 branches 37
+total load P kW 3715.0 Q kvar 2300.0
+subsets tested 435897
+spanning trees enumerated 50751  matrix-tree det 50751  equal: True
+float sweep converged on 44635 of 50751  time 96s
+  top (7, 9, 14, 32, 37) 139.551347 kW Vmin 0.937819
+  top (7, 9, 14, 28, 32) 139.978169 kW Vmin 0.941287
+  top (7, 10, 14, 32, 37) 140.279010 kW Vmin 0.937819
+  top (7, 10, 14, 28, 32) 140.705836 kW Vmin 0.941287
+  top (7, 11, 14, 32, 37) 141.204249 kW Vmin 0.937818
+  top (7, 11, 14, 28, 32) 141.631080 kW Vmin 0.941286
+  top (7, 9, 14, 28, 36) 141.916414 kW Vmin 0.937794
+  top (7, 9, 14, 36, 37) 142.165373 kW Vmin 0.933589
+  top (7, 10, 14, 28, 36) 142.429337 kW Vmin 0.937793
+  top (7, 9, 14, 31, 37) 142.604083 kW Vmin 0.923943
+base case (33, 34, 35, 36, 37) 202.677126 kW
+Krawczyk on best tree (7, 9, 14, 32, 37) contained: True max|K-x| 7.029e-16 (rad 1e-10)
+  loss enclosure kW: [139.5513 +/- 5.79e-5]
+  min |V|^2 lower bound 0.8795046946877264  => Vmin >= 0.9378191161880453
+  progress 0 time 96s
+  progress 10000 time 98s
+  progress 20000 time 100s
+  progress 30000 time 102s
+  progress 40000 time 105s
+  progress 50000 time 107s
+LB stage: trees certified infeasible (vU<=0): 0
+          trees (excluding best) with rigorous LB > U: 50750
+          trees (excluding best) NOT separated: 0 []
+          objects checked: 50751
+float-sweep failures 6116  of which certified infeasible 0
+best tree LB (kW, full iteration): ('conv', 139.55134722105345)
+F04: trees with certified min|V|^2 upper bound < 0.9025: 50751  not certified: 0 []
+F04: among fully-iterated trees, largest min|V| upper bound None None
+done 119s

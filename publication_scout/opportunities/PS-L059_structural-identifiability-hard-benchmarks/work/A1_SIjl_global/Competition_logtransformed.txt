@@ -1,0 +1,27 @@
+model: /home/user/Agentic_maths/publication_scout/opportunities/PS-L059_structural-identifiability-hard-benchmarks/work/models/Competition_logtransformed.jl
+SI.jl version: 0.5.34
+
+== assess_local_identifiability (prob 0.99) [10.5 s]
+z1(t) => true
+z2(t) => false
+a1 => false
+a2 => false
+b11 => false
+b12 => false
+b21 => false
+b22 => false
+
+== assess_identifiability (global, prob 0.99) [82.2 s]
+z1(t) => globally
+z2(t) => nonidentifiable
+a1 => nonidentifiable
+a2 => nonidentifiable
+b11 => nonidentifiable
+b12 => nonidentifiable
+b21 => nonidentifiable
+b22 => nonidentifiable
+
+== find_identifiable_functions (prob 0.99) [0.5 s]
+b11 + b22
+b11*b22 - b12*b21
+a1*b22 - a2*b12
