@@ -1,0 +1,68 @@
+### cmd: python3 verify/mutation_tests.py
+### start: 2026-10-03T04:51:30Z
+ok   DFKM_fig2b: base value 1769/1126 equals claimed 1769/1126
+ok   DFKM_fig2b: invariance [scale x7] -> 1769/1126
+ok   DFKM_fig2b: invariance [relabel] -> 1769/1126
+ok   DFKM_fig2b: invariance [reverse pairs] -> 1769/1126
+ok   DFKM_fig2b: invariance [permute players] -> 1769/1126
+ok   DFKM_fig2b: invariance [pendant vertex] -> 1769/1126
+ok   DFKM_fig2b: invariance [expensive chord] -> 1769/1126
+ok   DFKM_fig2b: invariance [subdivide edge] -> 1769/1126
+      DFKM_fig2b: s1|t1=t3 +1: PoS 1 ~ 1.000000  predicted 885/563  differs (structure changed)
+      DFKM_fig2b: s1|t1=t3 -1: PoS 747/563 ~ 1.326821  predicted 884/563  differs (structure changed)
+      DFKM_fig2b: s1|s2 +1: PoS 1562/1127 ~ 1.385980  predicted 1769/1127  differs (structure changed)
+      DFKM_fig2b: s1|s2 -1: PoS 1 ~ 1.000000  predicted 1769/1125  differs (structure changed)
+      DFKM_fig2b: t1=t3|t2 +1: PoS 1769/1127 ~ 1.569654  predicted 1769/1127  =
+      DFKM_fig2b: t1=t3|t2 -1: PoS 1561/1125 ~ 1.387556  predicted 1769/1125  differs (structure changed)
+      DFKM_fig2b: t1=t3|s3 +1: PoS 1495/1126 ~ 1.327709  predicted 885/563  differs (structure changed)
+      DFKM_fig2b: t1=t3|s3 -1: PoS 884/563 ~ 1.570160  predicted 884/563  =
+      DFKM_fig2b: s2|t2 +1: PoS 1357/1126 ~ 1.205151  predicted 885/563  differs (structure changed)
+      DFKM_fig2b: s2|t2 -1: PoS 884/563 ~ 1.570160  predicted 884/563  =
+      DFKM_fig2b: t2|s3 +1: PoS 1769/1127 ~ 1.569654  predicted 1769/1127  =
+      DFKM_fig2b: t2|s3 -1: PoS 452/375 ~ 1.205333  predicted 1769/1125  differs (structure changed)
+      DFKM_fig2b: s2|s3 +1: PoS 1769/1127 ~ 1.569654  predicted 1769/1127  =
+      DFKM_fig2b: s2|s3 -1: PoS 452/375 ~ 1.205333  predicted 1769/1125  differs (structure changed)
+   DFKM_fig2b: +-1 perturbations: 14 changed the value; 5 equal the structural prediction
+ok   DFKM_fig2b: NE edge s1|t1=t3 x10^6 changes the value -> 1
+ok   DFKM_fig2b: deleting s1|s2 changes the value -> 1
+ok   DFKM_fig2b: cheap chord s1|s3 (cost 1) changes the value -> 1
+ok   DFKM_fig2b: wrong claimed PoS 885/563 rejected by C2 and C3
+ok   pilot_9554_6071: base value 9554/6071 equals claimed 9554/6071
+ok   pilot_9554_6071: invariance [scale x7] -> 9554/6071
+ok   pilot_9554_6071: invariance [relabel] -> 9554/6071
+ok   pilot_9554_6071: invariance [reverse pairs] -> 9554/6071
+ok   pilot_9554_6071: invariance [permute players] -> 9554/6071
+ok   pilot_9554_6071: invariance [pendant vertex] -> 9554/6071
+ok   pilot_9554_6071: invariance [expensive chord] -> 9554/6071
+ok   pilot_9554_6071: invariance [subdivide edge] -> 9554/6071
+      pilot_9554_6071: s1|t1=t3 +1: PoS 611457/388544 ~ 1.573714  predicted 611457/388544  =
+      pilot_9554_6071: s1|t1=t3 -1: PoS 47035/29888 ~ 1.573709  predicted 47035/29888  =
+      pilot_9554_6071: s1|s2 +1: PoS 611456/388545 ~ 1.573707  predicted 611456/388545  =
+      pilot_9554_6071: s1|s2 -1: PoS 611456/388543 ~ 1.573715  predicted 611456/388543  =
+      pilot_9554_6071: t1=t3|t2 +1: PoS 611456/388545 ~ 1.573707  predicted 611456/388545  =
+      pilot_9554_6071: t1=t3|t2 -1: PoS 611456/388543 ~ 1.573715  predicted 611456/388543  =
+      pilot_9554_6071: s3|t1=t3 +1: PoS 611457/388544 ~ 1.573714  predicted 611457/388544  =
+      pilot_9554_6071: s3|t1=t3 -1: PoS 47035/29888 ~ 1.573709  predicted 47035/29888  =
+      pilot_9554_6071: s2|t2 +1: PoS 611457/388544 ~ 1.573714  predicted 611457/388544  =
+      pilot_9554_6071: s2|t2 -1: PoS 47035/29888 ~ 1.573709  predicted 47035/29888  =
+      pilot_9554_6071: s3|t2 +1: PoS 611456/388545 ~ 1.573707  predicted 611456/388545  =
+      pilot_9554_6071: s3|t2 -1: PoS 611456/388543 ~ 1.573715  predicted 611456/388543  =
+      pilot_9554_6071: s2|s3 +1: PoS 611456/388545 ~ 1.573707  predicted 611456/388545  =
+      pilot_9554_6071: s2|s3 -1: PoS 611456/388543 ~ 1.573715  predicted 611456/388543  =
+   pilot_9554_6071: +-1 perturbations: 14 changed the value; 14 equal the structural prediction
+ok   pilot_9554_6071: NE edge s1|t1=t3 x10^6 changes the value -> 1
+ok   pilot_9554_6071: deleting s1|s2 changes the value -> 1
+ok   pilot_9554_6071: cheap chord s1|s3 (cost 1) changes the value -> 1
+ok   pilot_9554_6071: wrong claimed PoS 735/467 rejected by C2 and C3
+ok   C3 rejects malformed input [zero cost]: non-positive cost on 's1|t1=t3': 0
+ok   C3 rejects malformed input [negative cost]: non-positive cost on 's1|t1=t3': -5
+ok   C3 rejects malformed input [s = t]: player with s = t: ['s1', 's1']
+ok   C3 rejects malformed input [parallel edge]: parallel edge 't1=t3|s1'
+ok   C3 rejects malformed input [unknown terminal]: player terminal not in graph: ['nowhere', 't1=t3']
+ok   C3 rejects malformed input [bad key]: bad edge key 'a|b|c'
+ok   C3 rejects malformed input [self-loop]: self-loop 's1|s1'
+ok   pilot rounded instance (seed 2, scale 10^4): PoS = 1 (expected 1)
+
+FAILURES: 0
+### exit: 0
+### wall_seconds: 2.268805915

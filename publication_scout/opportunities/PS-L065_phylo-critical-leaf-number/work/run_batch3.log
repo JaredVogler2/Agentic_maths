@@ -1,0 +1,10 @@
+++ dirname ./run_batch3.sh
++ cd .
++ '[' -f shapes_upto23.pkl ']'
++ python3 count_shapes.py 23
++ sha256sum shapes_upto23.pkl
++ python3 search.py 6 21 300 1 1
++ wait
++ python3 search.py 6 23 300 1 1
+{"r": 6, "n": 21, "m": 4, "tight": false, "shapes_checked": 23846, "definable": 23846, "not_definable": 0, "unresolved": 0, "tries": 300, "seed": 1, "sample": 0, "seconds": 1243.2}
++ python3 search.py 6 22 300 1 1

@@ -1,0 +1,83 @@
+# Local run 2026-10-03 from a clean copy (git archive HEAD c9533d15 + this package's new files, extracted to a scratch dir; not a git repo, so git_head is empty). python 3.11.15, gcc 13.3.0, 4 CPUs (2 busy with another job), PS_L055_JOBS default = 2.
+PS-L055 publication verification; repository: /tmp/claude-0/-home-user/82b23028-48ab-5c50-a9ac-702822e8d6f8/scratchpad/clean1; evidence: /tmp/claude-0/-home-user/82b23028-48ab-5c50-a9ac-702822e8d6f8/scratchpad/clean1/publication_scout/opportunities/PS-L055_irdcs-large-min-modulus/verification/evidence
+
+=== [0/9] Dependency and version check (python3, gcc, sha256sum; all mandatory) (0s elapsed)
+{"python": "3.11.15", "implementation": "CPython", "platform": "Linux-6.18.44-fc-v64-x86_64-with-glibc2.39", "cpus": 4, "required_python": ">=3.8", "third_party_python_packages": "none (standard library only)"}
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+worker processes for the base range: 2
+
+=== [1/9] Manifest check (exact claim dependency, hashes, counts, filename <-> parameter consistency) (0s elapsed)
+research/P05_MPS1_CONSTRUCTION_2026-10-02.md: OK
+publication_scout/opportunities/PS-L055_irdcs-large-min-modulus/verification/SPEC.md: OK
+publication_scout/opportunities/PS-L055_irdcs-large-min-modulus/verification/check_definition.py: OK
+publication_scout/opportunities/PS-L055_irdcs-large-min-modulus/verification/negative_controls_gate.py: OK
+publication_scout/opportunities/PS-L055_irdcs-large-min-modulus/verification/audit_thresholds.py: OK
+publication_scout/opportunities/PS-L055_irdcs-large-min-modulus/verification/crosscheck.py: OK
+publication_scout/opportunities/PS-L055_irdcs-large-min-modulus/red_team/replication_2026-10-03/irdcs_check.c: OK
+publication_scout/opportunities/PS-L055_irdcs-large-min-modulus/verification/reconstruct_2026-10-03/reconstruct_check.py: OK
+results/P05/mps1_construction/explicit_k45.py: OK
+results/P05/mps1_construction/certs_explicit/irdcs_n1125_t25.json: OK
+results/P05/mps1_construction/certs_explicit/irdcs_n2205_t49.json: OK
+results/P05/mps1_construction/certs_explicit/irdcs_n225_t5.json: OK
+results/P05/mps1_construction/certs_explicit/irdcs_n315_t7.json: OK
+results/P05/mps1_construction/certs_explicit/irdcs_n4365_t97.json: OK
+results/P05/mps1_construction/certs_explicit/irdcs_n495_t11.json: OK
+results/P05/mps1_construction/certs_explicit/irdcs_n585_t13.json: OK
+results/P05/mps1_construction/certs_explicit/irdcs_n765_t17.json: OK
+results/P05/mps1_construction/certs_explicit/irdcs_n855_t19.json: OK
+manifest: 18 files, all hashes match; 9 committed certificates, set matches disk
+
+=== [2/9] Definition-level check over the base range (every admissible t, 5 <= t <= 4000) (0s elapsed)
+checked 1332 Theorem M objects (admissible t): 53306640 classes, 119939940 covered points, 0 failures, 138.9s
+  assert definition_base.json[objects_checked] == 1332: ok
+  assert definition_base.json[objects_failed] == 0: ok
+
+=== [3/9] Committed certificates checked as data (D1-D4, C0-C4, equality with the object built from the statement) (139s elapsed)
+checked 9 committed certificates: 4860 classes, 10935 covered points, 0 failures, 0.0s
+  assert definition_certs.json[objects_checked] == 9: ok
+  assert definition_certs.json[objects_failed] == 0: ok
+
+=== [4/9] Cross-implementation checks (C checker; original generator; independent reconstruction) (139s elapsed)
+[C checker] 102 objects PASS with n=45t, 20t classes, minmod=(23t+1)/2 (t in 5..100003); 24 mutated inputs, all FAIL as required
+[generator] 102 certificates written by explicit_k45.py, each passes the definition-level check and equals the independently built object; 0 failures
+  assert crosscheck.json[c_checker.objects_pass] == 102: ok
+  assert crosscheck.json[c_checker.negative_controls] == 24: ok
+  assert crosscheck.json[generator.certificates_checked] == 102: ok
+  assert crosscheck.json[problems] == []: ok
+plan inequalities failures: []; coarse differences = [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+checked 666 admissible t values (all t<= 2000 with gcd(t,6)=1, t>=5, plus []); 13346640 classes, 30029940 covered points; all PASS; 28.6s
+
+=== [5/9] Negative controls (mutated objects must be rejected for the expected clause) (180s elapsed)
+negative controls: 575 mutated objects expected REJECT, 14 positive controls expected ACCEPT; 0 behaved unexpectedly
+  assert negative_controls.json[unexpected] == []: ok
+  575 mutated objects rejected, 14 positive controls accepted, clauses exercised: ['C3', 'D1', 'D2', 'D3', 'D4']
+
+=== [6/9] Threshold, boundary and hidden-assumption audit (181s elapsed)
+[A] plan: 51 inequalities checked, all hold; 3 tight (slack 0): ['Z(6,26) 2Y-X >= K+1', 'W(9,27) 2Y-X >= K', 'T(22,12) S+2D >= K+1']; blocks 45 used once; coarse differences = 12..31
+[B] lemma-level audit over all admissible parameter pairs, t in [5, 7, 11, 13, 17, 19, 23, 25]: Lemma 1 2640 blocks, Lemma 2 2640, Lemma 3 584, all conclusions hold. Hypothesis violated by one [tried, conclusion failed]: {'L1_viol_by_one': [112, 112], 'L2_viol_by_one': [112, 112], 'L3_viol_by_one': [56, 56]}
+[C] Lemma 5 (and thirds closed forms) checked for 100 admissible t <= 301
+[D] smallest admissible t: [5, 7, 11, 13] pass (min moduli [58, 81, 127, 150])
+[D] inadmissible t rejected by the definition-level check: {3: 'D1', 9: 'D1', 15: 'D1', 21: 'D1', 27: 'D1', 33: 'D1', 4: 'D1', 6: 'D1', 8: 'D1', 10: 'D1', 12: 'D1', 14: 'D1'}
+[D] t = 1 (informational, excluded by the statement): ACCEPT (IRDCS of [1,45], moduli 12..31; outside the claim, which needs t >= 5)
+[E] off-by-one plan perturbations rejected: 8 of 8 {'(9,27) as Z, t=5': 'D2', 'absorber X=13, t=5': 'D1', '(9,27) as Z, t=7': 'D2', 'absorber X=13, t=7': 'D1', '(9,27) as Z, t=11': 'D2', 'absorber X=13, t=11': 'D1', '(9,27) as Z, t=13': 'D2', 'absorber X=13, t=13': 'D1'}
+[F] identities 12t-h=(23t+1)/2, 45t/((23t+1)/2) < 90/23, min >= 58: 33332 admissible t <= 100000
+audit_thresholds: all stages pass
+  assert audit_thresholds.json[failures] == []: ok
+  assert audit_thresholds.json[A_plan.inequalities] == 51: ok
+  assert audit_thresholds.json[C_lemma5_t_checked] == 100: ok
+
+=== [7/9] Stress tests beyond the base range (t = 10007 20011 50003 100001 100003) (181s elapsed)
+checked 5 Theorem M objects (admissible t): 5600500 classes, 12601125 covered points, 0 failures, 37.5s
+  assert definition_stress.json[objects_checked] == 5: ok
+  assert definition_stress.json[objects_failed] == 0: ok
+
+=== [8/9] Evidence JSON (219s elapsed)
+{"definition_base": {"objects_checked": 1332, "objects_failed": 0, "classes_checked": 53306640, "points_checked": 119939940, "seconds": 138.91}, "stress": {"t_values": [10007, 20011, 50003, 100001, 100003], "objects_checked": 5, "points_checked": 12601125}, "crosscheck_c": {"objects_pass": 102, "negative_controls_failed_as_required": 24}, "negative_controls": {"mutated_rejected": 575, "positive_accepted": 14, "clauses": ["C3", "D1", "D2", "D3", "D4"]}, "total_seconds": 219}
+
+=== [9/9] Verdict (219s elapsed)
+total runtime: 219s
+PS_L055_PUBLICATION_VERIFY_PASS
+
+real	3m39.286s
+user	5m44.711s
+sys	0m9.514s

@@ -5,7 +5,9 @@
    "research/P05_MPS1_REDTEAM_2026-10-02.md",
    "research/P05_MPS1_EXPLORATION_2026-10-02.md",
    "results/P05/mps1_construction/",
-   "results/P05/mps1_pairs/"
+   "results/P05/mps1_pairs/",
+   "publication_scout/opportunities/PS-L055_irdcs-large-min-modulus/literature/STATEMENT_FIDELITY_2026-10-03.md",
+   "publication_scout/opportunities/PS-L055_irdcs-large-min-modulus/literature/PRIOR_ART_AUDIT_2026-10-03.md"
   ],
   "created": "2026-10-02",
   "field": "Number theory / covering systems (IRDCS)",
@@ -28,8 +30,8 @@
   "folder": "opportunities/PS-L055_irdcs-large-min-modulus",
   "id": "PS-L055",
   "label": "PROOF_DRAFT",
-  "ladder_level": 7,
-  "next_gate": "Citation search (works citing MPS 2009 / Emanuel 2011, MathOverflow 462981) finds no prior answer, then Lean formalisation of Theorem M and an expert-review packet",
+  "ladder_level": 9,
+  "next_gate": "Level 10: manuscript draft in manuscript/ (C10) and expert-review packet (C11); Lean formalisation of Lemmas 1-5 optional (raises confidence); owner checks published DM version of MPS 2009 Sec. 5, Google Scholar/MathSciNet citers",
   "origin": "lead",
   "portfolio_role": "primary",
   "slug": "irdcs-large-min-modulus",
@@ -38,7 +40,70 @@
   "tracks": [
    "P"
   ],
-  "updated": "2026-10-02"
+  "updated": "2026-10-03"
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-03",
+  "field": "Biostatistics / group testing (generalized binomial nested procedures)",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
+    "slug": "n7-counterexample-conj2",
+    "title": "Exact N=7 counterexample to Malinovsky (2020) Conjecture 2: p=(3/10 x4, 3/8 x3), OPT_nested < min over orders GPTA by 567/320000"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "OBSERVED_PATTERN",
+    "slug": "no-violation-n-le-6",
+    "title": "No violation for N<=6 on exact rational grids and random samples"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "OBSERVED_PATTERN",
+    "slug": "opt-equals-adaptive-pairwise",
+    "title": "Optimal nested procedure equals the best adaptive pairwise (Result-2) procedure in every instance checked, N<=10"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F04",
+    "label": "REPRODUCED_BASELINE",
+    "slug": "example1-baseline",
+    "title": "Malinovsky (2020) Table 1, Huffman bound and Yao-Hwang homogeneous optimality reproduced exactly"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F05",
+    "label": "PROOF_DRAFT",
+    "slug": "two-valued-family-region-theorem",
+    "title": "N=7, p=(a x4, b x3): GPTA* - OPT >= a^2 b(1-a)(b-a) > 0 for all a<b in the range (computer-assisted exact interval proof)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F06",
+    "label": "OBSERVED_PATTERN",
+    "slug": "violation-pattern-and-min-n",
+    "title": "No violation at N<=6 in 1.75e8 exact instances; at N=7 violation iff p_(4)<p_(5); two-valued rule h>=3 and j>h"
+   }
+  ],
+  "folder": "opportunities/PS-L062_group-testing-malinovsky-conj2",
+  "id": "PS-L062",
+  "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
+  "ladder_level": 7,
+  "next_gate": "Level 8: owner reads the published IEEE TIT 72 (2026) 1142-1148 and ASMBI 36 (2020) bodies (agent gets IEEE 418 / Wiley 403) and a MathSciNet/zbMATH check, confirming no prior report and unchanged wording of Conjecture 2; level 9: clean-checkout gate green in CI (being built); level 10: correction note (draft in manuscript/)",
+  "origin": "lead",
+  "portfolio_role": "secondary",
+  "slug": "group-testing-malinovsky-conj2",
+  "status": "active",
+  "title": "Malinovsky (2020) Conjecture 2 fails: GPTA in its best fixed order is not an optimal nested group-testing procedure (exact N=7 counterexample and a two-valued family)",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
  },
  {
   "canonical_paths": [],
@@ -72,13 +137,34 @@
     "label": "OBSERVED_PATTERN",
     "slug": "two-point-f-null-k3-k4",
     "title": "Null searches: two-point F gives no k=3,4 violation at n=2,3; steady-state two-point screen null (partial)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F05",
+    "label": "PROOF_DRAFT",
+    "slug": "steady-state-mean-order-implies-moment-order",
+    "title": "At n=inf the k>=2 cumulants are always line-1 ordered, so mean order implies all-moment order; steady-state k>=2 counterexamples need a k=1 failure"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F06",
+    "label": "PROOF_DRAFT",
+    "slug": "theorem3-refuted-by-mean-failures",
+    "title": "Published Theorem 3 (<=_{2,2} over all t) forces mean order, so known k=1 counterexamples already contradict it"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F07",
+    "label": "OBSERVED_PATTERN",
+    "slug": "violations-cooccur-with-mean-failure",
+    "title": "All transient k>=2 violations found co-occur with a same-side mean violation (5 exact, 119 float)"
    }
   ],
   "folder": "opportunities/PS-L021_chen-whitt-extremal-gi-gi-1",
   "id": "PS-L021",
   "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
-  "ladder_level": 5,
-  "next_gate": "Read the published QUESTA 97 Theorems 1-3 (hypotheses) and the Chen-Whitt 2021b/2022 working papers; done when every counterexample (C1-C4, S1-S3) is matched against each stated hypothesis or excluded by one",
+  "ladder_level": 6,
+  "next_gate": "Level 7: (1) targeted search for a transient instance with mean order intact but E[W_n^k] order violated (k>=2), or a proof that none exists; (2) human/expert check of F05 proof sketch and of the hypothesis match; (3) second rigorous steady-state implementation and smoothing for C3/S1. Novelty gaps: Google Scholar cited-by, MathSciNet/zbMATH reviews, van Eekelen-van Leeuwaarden 2022 full text",
   "origin": "lead",
   "portfolio_role": "secondary",
   "slug": "chen-whitt-extremal-gi-gi-1",
@@ -87,10 +173,14 @@
   "tracks": [
    "P"
   ],
-  "updated": "2026-10-02"
+  "updated": "2026-10-03"
  },
  {
-  "canonical_paths": [],
+  "canonical_paths": [
+   "manuscript/THEOREM_A_WRITEUP.md",
+   "red_team/REFEREE_WRITEUP_2026-10-03.md",
+   "verification/theorem_a_certificates.py"
+  ],
   "created": "2026-10-03",
   "field": "Operations research / manufacturing flow lines; piecewise-affine dynamical systems",
   "findings": [
@@ -145,13 +235,20 @@
     "label": "PROOF_DRAFT",
     "slug": "exactly-four-exceptional-orbits",
     "title": "For every v1>v2>v3>v4 all four exceptional periodic orbits exist (Theorem A holds with 'exactly four')"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F07",
+    "label": "PROOF_DRAFT",
+    "slug": "theorem-a-prime-weak-ties",
+    "title": "Theorem A' for v1>v2>=v3>=v4, v2>v4 (four exceptional orbits, three when v3=v4); v2=v3=v4 has a neutral family"
    }
   ],
   "folder": "opportunities/PS-L025_bucket-brigades-four-workers",
   "id": "PS-L025",
   "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
-  "ladder_level": 5,
-  "next_gate": "Level 6: one assembled, self-contained write-up of Theorem A (hand-derived face maps, elementary Z=empty proof, exactly-four exceptional orbits F06) with every step marked proved/certified; then statement-fidelity check vs ADLM Sec. 3.3 and Lean/sympy certificate for the face polynomials (level 7).",
+  "ladder_level": 6,
+  "next_gate": "Level 7: second independent referee of the revised write-up (incl. Theorem A' and the uniqueness proof of the blocking motion), statement-fidelity sign-off, then a CI gate running verification/theorem_a_certificates.py; human expert reading before level 8+.",
   "origin": "lead",
   "portfolio_role": "primary",
   "slug": "bucket-brigades-four-workers",
@@ -164,14 +261,16 @@
  },
  {
   "canonical_paths": [
-   "research/P03_STATUS.md",
-   "research/P03_SMALL_ORDER_NOTES.md",
-   "research/P03_N19_T12_T15_PROOF_DRAFT.md",
+   "got-p03/",
+   "manuscript/T12_T15_PROOF_v2.md",
+   "red_team/T12_T15_AUDIT_2026-10-03.md",
    "research/P03_LEAF16_ALPHA3_2026-10-02.md",
    "research/P03_LEAF16_REFEREE_2026-10-02.md",
+   "research/P03_N19_T12_T15_PROOF_DRAFT.md",
+   "research/P03_SMALL_ORDER_NOTES.md",
+   "research/P03_STATUS.md",
    "results/P03/",
    "src/p03/",
-   "got-p03/",
    "src/p03/leaf11/"
   ],
   "created": "2026-10-02",
@@ -196,7 +295,7 @@
   "id": "PS-L056",
   "label": "VERIFIED_FINITE_RESULT",
   "ladder_level": 5,
-  "next_gate": "Referee leaf 11 (F02) and finish its CEGAR cross-check on the 99 cases not reached on 2026-10-03; audit the t = 12/15 PROOF_DRAFTs; resolve the n <= 18 and alpha <= 2 inputs; then assemble one write-up of the whole order-19 chain",
+  "next_gate": "t=12/15: human audit of manuscript/T12_T15_PROOF_v2.md (agent referee done); n<=18 input decision; Szeider alpha<=2 statement; assembled chain write-up (level 6). Leaf 11: all 299 cases now have two agreeing code bases + DRAT.",
   "origin": "lead",
   "portfolio_role": "secondary",
   "slug": "earth-moon-n19",
@@ -358,6 +457,188 @@
  },
  {
   "canonical_paths": [],
+  "created": "2026-10-03",
+  "field": "Applied probability / queueing theory (discriminatory processor sharing)",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "REPRODUCED_BASELINE",
+    "slug": "baseline-reproduction",
+    "title": "Exact FMI solver validated against a CTMC; Osipova 2008 Fig. 1-2 and VAB 2010 Ex. 6.3 values and the published M = 2 theorem (closed-form derivative) reproduced"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "osipova-route-fails",
+    "title": "Osipova's sufficient condition (monotone adjoint vector y) fails for M = 3 while both Kim-Kim derivatives stay positive (3 exact instances; algebraic sign identity)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "PROOF_DRAFT",
+    "slug": "m3-proof-draft",
+    "title": "Proof draft: the Kim-Kim conjecture holds for M = 3 (theta = mu g ordered suffices); not yet red-teamed"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F04",
+    "label": "PROOF_DRAFT",
+    "slug": "m4-certificate",
+    "title": "Computer-assisted certificate (coefficient positivity of explicit integer polynomials) for M = 4 (and M = 3); rests on the F03 reduction; M = 5 expansion incomplete"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F05",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "exact-grids-and-search",
+    "title": "No violation on exact rational grids (M = 3: 48,600 comparable pairs; M = 4: 975,000) and in float searches (M = 3, 4, 5)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F06",
+    "label": "OBSERVED_PATTERN",
+    "slug": "general-m-reduction",
+    "title": "General-M reduction to sign conditions C^(s)_{m,l} >= 0 for a reversible killed chain (Conjecture R); proved M = 3, 4, float evidence to M = 6; observed ratio infimum 1/3"
+   }
+  ],
+  "folder": "opportunities/PS-L022_dps-weight-monotonicity",
+  "id": "PS-L022",
+  "label": "PROOF_DRAFT",
+  "ladder_level": 3,
+  "next_gate": "Owner obtains Kim 2022 (Queueing Syst. 100, doi:10.1007/s11134-022-09779-2) and Kim-Kim-Kim 2013 (ORL 41) for the openness/statement-fidelity check; in parallel a separate red-team session on F03 (PROOF.md Steps 1-6) and the shared reduction (Steps 1-4) used by F04, plus a second-CAS re-expansion of the M = 4 certificate in a clean environment. Done when F03/F04 survive (level 4) or are falsified, or S1/S4 show the M = 3 case already settled (PRIOR_ART_COLLISION)",
+  "origin": "lead",
+  "portfolio_role": "none",
+  "slug": "dps-weight-monotonicity",
+  "status": "active",
+  "title": "Kim-Kim conjecture (M/M/1 DPS: E[N] monotone in the weight-ratio order for ordered weights): proof draft for M = 3, computer-assisted certificate for M = 4, exact grids, general-M reduction; 2022 open-problem note unread (openness/fidelity unconfirmed)",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-03",
+  "field": "Stochastic and manufacturing systems / stochastic scheduling (MDP structural results with abandonment)",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "REPRODUCED_BASELINE",
+    "slug": "table1-theorem1-reproduction",
+    "title": "Exact reproduction of CGL Table 1 (violation states (1,3),(1,3),(10,1)) and consistency with the proved Theorem 1 on 220 homogeneous points"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "common-lifetime-grid",
+    "title": "Conjecture 1(ii), gamma1 = gamma2: no counterexample on 3,090 exact grid points (box 80^2 + edges to 800)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "equal-reward-grid",
+    "title": "Conjecture 1(ii), w1 = w2 (= Argon-Ziya-Righter 2008 Conj. 1): no counterexample on 2,457 exact grid points (box 60^2 + edges to 300)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F04",
+    "label": "PROOF_DRAFT",
+    "slug": "necessity-part-i-proof",
+    "title": "Conjecture 1(i) holds: Delta(1,n) <= w1 - w2 L(n) with L(n) -> mu2/mu1 (proof draft, explicit witnesses)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F05",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "observation-o1-grid",
+    "title": "Observation O1 (w1 >= w2 and mu1 >= mu2 => (C) sufficient): no counterexample on 2,470 exact grid points (box 60^2 + edges to 300)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F06",
+    "label": "OBSERVED_PATTERN",
+    "slug": "random-boundary-search",
+    "title": "Seeded random rational search on/just inside the (C) boundary (float screen + exact re-check): no counterexample; Delta(1,n) -> 0+ on the C1 boundary"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F07",
+    "label": "PROOF_DRAFT",
+    "slug": "common-lifetime-edge-reduction",
+    "title": "gamma1 = gamma2: both edges reduce to explicit sequences; (ii) proved on the edge n2 = 1, symbolic proof of edge n1 = 1 for n2 <= 16 (all parameters)"
+   }
+  ],
+  "folder": "opportunities/PS-L023_clearing-abandonment-priority",
+  "id": "PS-L023",
+  "label": "PROOF_DRAFT",
+  "ladder_level": 3,
+  "next_gate": "Separate red-team session on F04 (necessity proof, Lemma E with explicit constants) and F07 (edge-B induction); then prove edge A for all n (betweenness of the (L,U) recursion). Done when F04/F07 survive (level 4) or are falsified",
+  "origin": "lead",
+  "portfolio_role": "none",
+  "slug": "clearing-abandonment-priority",
+  "status": "active",
+  "title": "Chen-Gayon-Lemaire (OR 2023) Conjecture 1: strict-priority optimality in a two-type clearing system with abandonment and heterogeneous exponential service; part (i) proof draft, (ii) exact finite verification and a gamma-common edge proof",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-03",
+  "field": "Mathematical phylogenetics / combinatorics (convex characters, tree definability)",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "REPRODUCED_BASELINE",
+    "slug": "baseline-n3-n4-n5-reproduced",
+    "title": "Published boundaries n_3 = 8, n_4 = 13, n_5 = 16 reproduced by exhaustive computation over shapes (n <= 19)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "CANDIDATE_CONSTRUCTION",
+    "slug": "r6-n19-n20-all-definable",
+    "title": "r = 6: every binary tree with 19 or 20 leaves is defined by 4 six-state characters (explicit certificates)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "OBSERVED_PATTERN",
+    "slug": "non-snowflake-state-obstructions",
+    "title": "State-limited non-snowflake obstructions at n = 3r (r = 4: 1 shape, r = 5: 5 shapes)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F04",
+    "label": "OBSERVED_PATTERN",
+    "slug": "r6-n18-and-n23-sample",
+    "title": "Pilot probes at tight values r = 6, n = 23 and r = 7, n = 27 (random + adversarial samples): no non-definable tree found"
+   }
+  ],
+  "folder": "opportunities/PS-L065_phylo-critical-leaf-number",
+  "id": "PS-L065",
+  "label": "OPEN_CONFIRMED_AS_OF_20261003",
+  "ladder_level": 3,
+  "next_gate": "Exhaustive r = 6 check of all shapes with n = 21, 22, 23 leaves (23846 + 52233 + 114796 shapes; ~3 CPU-hours, shardable); done when every shape has a closure certificate (or a tight-case non-definability witness is found and SAT-certified, which would disprove Li-Long Conjecture 7.1 at r = 6)",
+  "origin": "lead",
+  "portfolio_role": "exploratory",
+  "slug": "phylo-critical-leaf-number",
+  "status": "active",
+  "title": "Critical leaf number n_r for defining binary phylogenetic trees with ceil((n-3)/(r-1)) convex r-state characters: n_6, n_7 (Li-Long Conjecture 7.1: n_r = 3r+1)",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
+ },
+ {
+  "canonical_paths": [],
   "created": "2026-10-02",
   "field": "Operations research / scheduling theory (open shop O3||Cmax, normality, vector summation)",
   "findings": [
@@ -430,6 +711,27 @@
   "title": "MIRDP for the 1D skiving stock problem: instances with gap z_LP - z_IP above the largest known (1.1795)",
   "tracks": [
    "P"
+  ],
+  "updated": "2026-10-03"
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-03",
+  "field": "Health-care operations / hospital timetabling (surgical case planning, patient admission, nurse-to-room assignment)",
+  "findings": [],
+  "folder": "opportunities/PS-L057_ihtc2024-lower-bounds",
+  "id": "PS-L057",
+  "label": "LEAD",
+  "ladder_level": 0,
+  "next_gate": "Run the deep dive (deep_dive.md is still the blank template): openness gate against Guericke et al. arXiv:2511.04685 v2 and other finalists' papers, check the instance/validator licence, then the planned pilot (official-validator reproduction of one published solution and a first certified lower bound on one instance). Done when deep_dive.md records GO / PARK / KILL",
+  "origin": "lead",
+  "portfolio_role": "none",
+  "slug": "ihtc2024-lower-bounds",
+  "status": "active",
+  "title": "IHTC-2024 integrated healthcare timetabling: certified lower bounds / optimality proofs for the public and hidden instances (no instance proven optimal as of v1 of the Twente paper)",
+  "tracks": [
+   "P",
+   "O"
   ],
   "updated": "2026-10-03"
  },
@@ -514,6 +816,90 @@
    "O"
   ],
   "updated": "2026-10-02"
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-03",
+  "field": "Reliability engineering / Importance measures; consecutive-k-out-of-n systems (combinatorics of k-bonacci numbers)",
+  "findings": [
+   {
+    "date": "2026-09-27",
+    "id": "F01",
+    "label": "PROOF_DRAFT",
+    "slug": "conj-234-fails-every-k-ge-3",
+    "title": "Theorem 1: for every k >= 3 and infinitely many t, I_n(floor(n/2)) < I_n(tk+1) at p=1/2 for all large n, so (2.34) fails (both first-half readings)"
+   },
+   {
+    "date": "2026-09-27",
+    "id": "F02",
+    "label": "PROOF_DRAFT",
+    "slug": "narrow-reading-fails",
+    "title": "Theorem 1': (2.34) fails even for adjacent components, I_n(tk+2) < I_n(tk+1), for infinitely many t and all large n"
+   },
+   {
+    "date": "2026-09-27",
+    "id": "F03",
+    "label": "PROOF_DRAFT",
+    "slug": "sharp-thresholds-k3-40",
+    "title": "Theorem 2: exact failing sets of n for 3 <= k <= 40 under both readings (exact scan + Arb-certified tail bound)"
+   },
+   {
+    "date": "2026-09-27",
+    "id": "F04",
+    "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
+    "slug": "smallest-counterexamples-k3-40",
+    "title": "Smallest counterexamples to (2.34) for k = 3..40 under both readings (38 + 38 exact certificates; e.g. k=3, n=72, i=36, j=34)"
+   },
+   {
+    "date": "2026-09-27",
+    "id": "F05",
+    "label": "OBSERVED_PATTERN",
+    "slug": "first-failing-t-pattern",
+    "title": "First failing t equals the first t >= 2 with e(tk) > 0, and equals k-1 for 16 <= k <= 41"
+   },
+   {
+    "date": "2026-09-27",
+    "id": "F06",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "exponentially-small-gaps",
+    "title": "Violations are exponentially small: relative BI gap 10^-13.7 (k=3) to 10^-463.5 (k=40) at the smallest counterexample"
+   },
+   {
+    "date": "2026-09-27",
+    "id": "F07",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "other-conjectures-no-failure",
+    "title": "Negative: no exact failure of (2.32), (2.33), (2.35)-(2.39) for k <= 20, n <= 10k+1 and k <= 12, n <= min(30k+1, 400)"
+   },
+   {
+    "date": "2026-09-27",
+    "id": "F08",
+    "label": "FALSIFIED",
+    "slug": "small-p-asymptotic-failures-artifact",
+    "title": "Negative: apparent small-p asymptotic failures of (2.35)-(2.39) were a cancellation artifact; exact checks show none"
+   },
+   {
+    "date": "2026-09-27",
+    "id": "F09",
+    "label": "PRIOR_ART_COLLISION",
+    "slug": "k2-holds-known",
+    "title": "(2.34) holds for k = 2: correct but out of scope and already implied by Yao 2011 Lemma 1(ii)"
+   }
+  ],
+  "folder": "opportunities/PS-L032_birnbaum-importance-consecutive-k",
+  "id": "PS-L032",
+  "label": "OPENNESS_UNCONFIRMED",
+  "ladder_level": 7,
+  "next_gate": "Human read of Chang-Chen-Hwang (2002, J. Combin. Optim. 6:183-197) and Zhu-Yao-Kuo (2012, IIE Trans. 44(4)) plus Kuo-Zhu 2012 book ch. 8 (all paywalled): confirm the exact wording of (2.34) and that no failure was reported. If confirmed -> novelty re-audit closes (level 8); then clean-checkout CI gate (level 9). If a qualifier or prior report is found -> PRIOR_ART_COLLISION or reframe.",
+  "origin": "lead",
+  "portfolio_role": "finish",
+  "slug": "birnbaum-importance-consecutive-k",
+  "status": "awaiting_human",
+  "title": "Birnbaum-importance pattern conjecture (2.34) for Lin/Con/k/n:F systems fails for every k >= 3 (imported PS-A01: proofs, certificates k=3..40, manuscript draft)",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
  },
  {
   "canonical_paths": [
@@ -640,6 +1026,69 @@
   "updated": "2026-10-03"
  },
  {
+  "canonical_paths": [],
+  "created": "2026-10-03",
+  "field": "Algorithmic game theory / Price of stability, network cost-sharing games; small-parameter worst-case instance search",
+  "findings": [
+   {
+    "date": "2026-09-27",
+    "id": "F01",
+    "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
+    "slug": "certified-instance-pos-1-5738",
+    "title": "Explicit integer 3-player instance (5 vertices, 8 edges, unique NE) with PoS = 2409499999991081/1531000000000000 ~ 1.5738080 > 1769/1126"
+   },
+   {
+    "date": "2026-09-27",
+    "id": "F02",
+    "label": "CANDIDATE_CONSTRUCTION",
+    "slug": "family-supremum-4819-3062",
+    "title": "Affine one-parameter family with PoS = 4819/3062 - (8919/1531) delta on (0, 1e-4], so PoS(3) >= 4819/3062 as a supremum"
+   },
+   {
+    "date": "2026-09-27",
+    "id": "F03",
+    "label": "CANDIDATE_CONSTRUCTION",
+    "slug": "dfkm-topology-supremum-1451-922",
+    "title": "On the DFKM 7-edge topology the same construction has supremum 1451/922 ~ 1.5737527"
+   },
+   {
+    "date": "2026-09-27",
+    "id": "F04",
+    "label": "EXPERIMENTAL_SIGNAL",
+    "slug": "small-graph-search-null",
+    "title": "Negative: systematic search on <= 6 vertices found nothing above ~1.5738 (exhaustive only in parts); kill criterion 2 met"
+   },
+   {
+    "date": "2026-09-27",
+    "id": "F05",
+    "label": "PROOF_DRAFT",
+    "slug": "identical-pairs-pos-one",
+    "title": "If all three players have the same terminal pair, PoS = 1 (two-line proof)"
+   },
+   {
+    "date": "2026-09-27",
+    "id": "F06",
+    "label": "OBSERVED_PATTERN",
+    "slug": "extremal-structure-pattern",
+    "title": "All patterns above 1.5737 on <= 5 vertices: terminal structure P3+K2, unshared direct-edge NE, Hamiltonian-path optimum, one tight Nash constraint"
+   }
+  ],
+  "folder": "opportunities/PS-L040_price-of-stability-pos3",
+  "id": "PS-L040",
+  "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
+  "ladder_level": 3,
+  "next_gate": "Parked (deep-dive kill criterion 2 met: nothing above ~1.58 on <= 6 vertices). Unpark only on an owner decision to write a short note bundled with k = 4, 5 tables (Q3) or an upper-bound idea (Q2); first gate then: read Bilo-Bove 2011 and Lee-Ligett EC 2013 in full and search ETH theses (novelty), and a hostile red-team pass (level 4).",
+  "origin": "lead",
+  "portfolio_role": "none",
+  "slug": "price-of-stability-pos3",
+  "status": "parked",
+  "title": "Price of stability of 3-player undirected Shapley network design games: certified PoS(3) >= 4819/3062 ~ 1.57381 (imported PS-A03; parked by kill rule)",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
+ },
+ {
   "canonical_paths": [
    "take2/T2-N01_irdcs-odd-and-divisible-moduli/"
   ],
@@ -722,6 +1171,55 @@
    "P"
   ],
   "updated": "2026-10-02"
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-03",
+  "field": "Energy systems / nonlinear dynamics; real algebraic geometry of Kuramoto and power-flow equations",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "PRIOR_ART_COLLISION",
+    "slug": "question-as-worded-prior-art",
+    "title": "Question as worded (14 = C(6,3)) already answered: C(6,3) = 20; 16 real published (2016), 18 reported (2020)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "CANDIDATE_COUNTEREXAMPLE",
+    "slug": "certified-18-real-p0",
+    "title": "Exactly certified K4 instance with 18 real equilibria (signed couplings, P = 0), contradicting the MNMH 2016 at-most-16 conjecture"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "OBSERVED_PATTERN",
+    "slug": "no-20-real-in-screening",
+    "title": "Null screening: no 20-real instance; positive couplings max 16 found"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F04",
+    "label": "CANDIDATE_CONSTRUCTION",
+    "slug": "positive-coupling-16-real",
+    "title": "Positive heterogeneous couplings on K4: certified instance with 16 real equilibria (uniform-coupling max is 10)"
+   }
+  ],
+  "folder": "opportunities/PS-L071_kuramoto-n4-real-equilibria",
+  "id": "PS-L071",
+  "label": "CANDIDATE_COUNTEREXAMPLE",
+  "ladder_level": 3,
+  "next_gate": "Decide whether zero-injection instances can have 20 real solutions via the exact MNMH sextic reduction (can the sextic have 6 positive roots?); done when either a certified 20-real instance exists or a proof/certified CAD shows the P = 0 cap is 18. Before that: novelty audit of the certified 18 (Lindberg PhD thesis, journal version of arXiv:2010.03069).",
+  "origin": "lead",
+  "portfolio_role": "none",
+  "slug": "kuramoto-n4-real-equilibria",
+  "status": "parked",
+  "title": "Maximum number of real equilibria of the K4 Kuramoto / lossless 4-bus PV power-flow system (Baillieul-Byrnes bound 20)",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
  },
  {
   "canonical_paths": [

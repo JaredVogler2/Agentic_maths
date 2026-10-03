@@ -1,0 +1,17 @@
+V1 PS formula exact: 100 instances OK
+V2 equal rates => E[N] = rho/(1-rho) for any weights: 80 instances OK
+V3 strict-priority limit: 30 instances OK, max rel err at e=1e-9: 1.46e-07
+V4a Osipova Fig.2: rho=0.9208 T^PS=3.8752 T(x=10)=3.7349 T^opt(c-mu priority)=3.7229; non-increasing on 37 grid points of [1,10]
+V4b Osipova Fig.1: rho=0.9110 T^PS=3.4125 T(x=10)=3.1929 T^opt=3.1703
+V4c VAB Ex.6.3 rho=(1/10, 3/10, 1/2): E[N] r=1: 9.000, r=200: 7.106 (non-increasing over 9 r values)
+V4c VAB Ex.6.3 rho=(1/5, 3/10, 2/5): E[N] r=1: 9.000, r=200: 6.535 (non-increasing over 9 r values)
+V4c VAB Ex.6.3 rho=(3/10, 3/10, 3/10): E[N] r=1: 9.000, r=200: 6.038 (non-increasing over 9 r values)
+V4c VAB Ex.6.3 rho=(2/5, 3/10, 1/5): E[N] r=1: 9.000, r=200: 5.680 (non-increasing over 9 r values)
+V4c VAB Ex.6.3 rho=(1/2, 3/10, 1/10): E[N] r=1: 9.000, r=200: 5.642 (non-increasing over 9 r values)
+V5 analytic derivative vs exact finite differences: 120 partial derivatives OK (worst rel err 1.4e-13)
+V6 scale invariance exact: 30 instances OK
+ALL FMI VALIDATIONS PASSED (442 checks)
+
+real	0m0.583s
+user	0m0.572s
+sys	0m0.008s

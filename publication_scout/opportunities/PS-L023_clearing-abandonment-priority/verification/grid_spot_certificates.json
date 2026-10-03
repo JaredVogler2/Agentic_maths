@@ -1,0 +1,1202 @@
+[
+ {
+  "name": "G grid (C true, min Delta 2.921e-06)",
+  "params": {
+   "mu1": "3",
+   "mu2": "4",
+   "g1": "1",
+   "g2": "1",
+   "w1": "4/3",
+   "w2": "1"
+  },
+  "kind": "box_optimal",
+  "box": [
+   8,
+   8
+  ],
+  "expect_C": [
+   true,
+   true
+  ]
+ },
+ {
+  "name": "G grid (C true, min Delta 7.923e-06)",
+  "params": {
+   "mu1": "4",
+   "mu2": "8",
+   "g1": "1",
+   "g2": "1",
+   "w1": "2",
+   "w2": "1"
+  },
+  "kind": "box_optimal",
+  "box": [
+   8,
+   8
+  ],
+  "expect_C": [
+   true,
+   true
+  ]
+ },
+ {
+  "name": "G grid (C true, min Delta 1.778e-05)",
+  "params": {
+   "mu1": "2",
+   "mu2": "3",
+   "g1": "1",
+   "g2": "1",
+   "w1": "3/2",
+   "w2": "1"
+  },
+  "kind": "box_optimal",
+  "box": [
+   8,
+   8
+  ],
+  "expect_C": [
+   true,
+   true
+  ]
+ },
+ {
+  "name": "G boundary+0 (C true, min Delta 2.753e-05)",
+  "params": {
+   "mu1": "3",
+   "mu2": "8",
+   "g1": "1",
+   "g2": "1",
+   "w1": "8/3",
+   "w2": "1"
+  },
+  "kind": "box_optimal",
+  "box": [
+   8,
+   8
+  ],
+  "expect_C": [
+   true,
+   true
+  ]
+ },
+ {
+  "name": "G boundary+0 (C true, min Delta 3.176e-05)",
+  "params": {
+   "mu1": "4/3",
+   "mu2": "3/2",
+   "g1": "1",
+   "g2": "1",
+   "w1": "9/8",
+   "w2": "1"
+  },
+  "kind": "box_optimal",
+  "box": [
+   8,
+   8
+  ],
+  "expect_C": [
+   true,
+   true
+  ]
+ },
+ {
+  "name": "G grid (C true, min Delta 4.341e-05)",
+  "params": {
+   "mu1": "2",
+   "mu2": "4",
+   "g1": "1",
+   "g2": "1",
+   "w1": "2",
+   "w2": "1"
+  },
+  "kind": "box_optimal",
+  "box": [
+   8,
+   8
+  ],
+  "expect_C": [
+   true,
+   true
+  ]
+ },
+ {
+  "name": "G grid (C true, min Delta 4.624e-05)",
+  "params": {
+   "mu1": "3/2",
+   "mu2": "2",
+   "g1": "1",
+   "g2": "1",
+   "w1": "4/3",
+   "w2": "1"
+  },
+  "kind": "box_optimal",
+  "box": [
+   8,
+   8
+  ],
+  "expect_C": [
+   true,
+   true
+  ]
+ },
+ {
+  "name": "G boundary+0.001 (C true, min Delta 1.111e-04)",
+  "params": {
+   "mu1": "8",
+   "mu2": "1/2",
+   "g1": "1",
+   "g2": "1",
+   "w1": "1001/6000",
+   "w2": "1"
+  },
+  "kind": "box_optimal",
+  "box": [
+   8,
+   8
+  ],
+  "expect_C": [
+   true,
+   true
+  ]
+ },
+ {
+  "name": "G boundary+0 (C true, min Delta 0.000e+00)",
+  "params": {
+   "mu1": "1/2",
+   "mu2": "1/3",
+   "g1": "1",
+   "g2": "1",
+   "w1": "8/9",
+   "w2": "1"
+  },
+  "kind": "box_optimal",
+  "box": [
+   8,
+   8
+  ],
+  "expect_C": [
+   true,
+   true
+  ]
+ },
+ {
+  "name": "G boundary+0 (C true, min Delta 0.000e+00)",
+  "params": {
+   "mu1": "1/2",
+   "mu2": "1/4",
+   "g1": "1",
+   "g2": "1",
+   "w1": "5/6",
+   "w2": "1"
+  },
+  "kind": "box_optimal",
+  "box": [
+   8,
+   8
+  ],
+  "expect_C": [
+   true,
+   true
+  ]
+ },
+ {
+  "name": "G grid (C true, min Delta 0.000e+00)",
+  "params": {
+   "mu1": "1/2",
+   "mu2": "1/8",
+   "g1": "1",
+   "g2": "1",
+   "w1": "3/4",
+   "w2": "1"
+  },
+  "kind": "box_optimal",
+  "box": [
+   8,
+   8
+  ],
+  "expect_C": [
+   true,
+   true
+  ]
+ },
+ {
+  "name": "G boundary+0 (C true, min Delta 0.000e+00)",
+  "params": {
+   "mu1": "1/3",
+   "mu2": "1/4",
+   "g1": "1",
+   "g2": "1",
+   "w1": "15/16",
+   "w2": "1"
+  },
+  "kind": "box_optimal",
+  "box": [
+   8,
+   8
+  ],
+  "expect_C": [
+   true,
+   true
+  ]
+ },
+ {
+  "name": "G grid (C false: C1=False C2=True)",
+  "params": {
+   "mu1": "1/4",
+   "mu2": "1",
+   "g1": "1",
+   "g2": "1",
+   "w1": "3",
+   "w2": "1"
+  },
+  "kind": "violation",
+  "state": [
+   12,
+   2
+  ],
+  "expect_C": [
+   false,
+   true
+  ]
+ },
+ {
+  "name": "G grid (C false: C1=False C2=True)",
+  "params": {
+   "mu1": "1/4",
+   "mu2": "2/3",
+   "g1": "1",
+   "g2": "1",
+   "w1": "2",
+   "w2": "1"
+  },
+  "kind": "violation",
+  "state": [
+   13,
+   1
+  ],
+  "expect_C": [
+   false,
+   true
+  ]
+ },
+ {
+  "name": "G grid (C false: C1=False C2=True)",
+  "params": {
+   "mu1": "1/8",
+   "mu2": "1/4",
+   "g1": "1",
+   "g2": "1",
+   "w1": "4/3",
+   "w2": "1"
+  },
+  "kind": "violation",
+  "state": [
+   10,
+   4
+  ],
+  "expect_C": [
+   false,
+   true
+  ]
+ },
+ {
+  "name": "G grid (C false: C1=False C2=True)",
+  "params": {
+   "mu1": "1/8",
+   "mu2": "2/3",
+   "g1": "1",
+   "g2": "1",
+   "w1": "3",
+   "w2": "1"
+  },
+  "kind": "violation",
+  "state": [
+   13,
+   1
+  ],
+  "expect_C": [
+   false,
+   true
+  ]
+ },
+ {
+  "name": "G boundary-0.01 (C false: C1=False C2=True)",
+  "params": {
+   "mu1": "4/3",
+   "mu2": "3/2",
+   "g1": "1",
+   "g2": "1",
+   "w1": "891/800",
+   "w2": "1"
+  },
+  "kind": "violation",
+  "state": [
+   1,
+   13
+  ],
+  "expect_C": [
+   false,
+   true
+  ]
+ },
+ {
+  "name": "G grid (C false: C1=False C2=True)",
+  "params": {
+   "mu1": "1/4",
+   "mu2": "4/3",
+   "g1": "1",
+   "g2": "1",
+   "w1": "4",
+   "w2": "1"
+  },
+  "kind": "violation",
+  "state": [
+   11,
+   1
+  ],
+  "expect_C": [
+   false,
+   true
+  ]
+ },
+ {
+  "name": "G grid (C false: C1=False C2=True)",
+  "params": {
+   "mu1": "2/3",
+   "mu2": "3/2",
+   "g1": "1",
+   "g2": "1",
+   "w1": "2",
+   "w2": "1"
+  },
+  "kind": "violation",
+  "state": [
+   9,
+   3
+  ],
+  "expect_C": [
+   false,
+   true
+  ]
+ },
+ {
+  "name": "G grid (C false: C1=False C2=True)",
+  "params": {
+   "mu1": "2/3",
+   "mu2": "3",
+   "g1": "1",
+   "g2": "1",
+   "w1": "4",
+   "w2": "1"
+  },
+  "kind": "violation",
+  "state": [
+   10,
+   1
+  ],
+  "expect_C": [
+   false,
+   true
+  ]
+ },
+ {
+  "name": "W boundary+0.001 (C true, min Delta 9.875e-05)",
+  "params": {
+   "mu1": "8",
+   "mu2": "1/2",
+   "g1": "1001/16000",
+   "g2": "1",
+   "w1": "1",
+   "w2": "1"
+  },
+  "kind": "box_optimal",
+  "box": [
+   8,
+   8
+  ],
+  "expect_C": [
+   true,
+   true
+  ]
+ },
+ {
+  "name": "W boundary+0.001 (C true, min Delta 9.875e-05)",
+  "params": {
+   "mu1": "8",
+   "mu2": "1/3",
+   "g1": "1001/24000",
+   "g2": "1",
+   "w1": "1",
+   "w2": "1"
+  },
+  "kind": "box_optimal",
+  "box": [
+   8,
+   8
+  ],
+  "expect_C": [
+   true,
+   true
+  ]
+ },
+ {
+  "name": "W boundary+0.001 (C true, min Delta 9.875e-05)",
+  "params": {
+   "mu1": "8",
+   "mu2": "1/4",
+   "g1": "1001/32000",
+   "g2": "1",
+   "w1": "1",
+   "w2": "1"
+  },
+  "kind": "box_optimal",
+  "box": [
+   8,
+   8
+  ],
+  "expect_C": [
+   true,
+   true
+  ]
+ },
+ {
+  "name": "W boundary+0.001 (C true, min Delta 9.875e-05)",
+  "params": {
+   "mu1": "8",
+   "mu2": "1/8",
+   "g1": "1001/64000",
+   "g2": "1",
+   "w1": "1",
+   "w2": "1"
+  },
+  "kind": "box_optimal",
+  "box": [
+   8,
+   8
+  ],
+  "expect_C": [
+   true,
+   true
+  ]
+ },
+ {
+  "name": "W boundary+0.001 (C true, min Delta 9.875e-05)",
+  "params": {
+   "mu1": "8",
+   "mu2": "1",
+   "g1": "1001/8000",
+   "g2": "1",
+   "w1": "1",
+   "w2": "1"
+  },
+  "kind": "box_optimal",
+  "box": [
+   8,
+   8
+  ],
+  "expect_C": [
+   true,
+   true
+  ]
+ },
+ {
+  "name": "W boundary+0.001 (C true, min Delta 9.875e-05)",
+  "params": {
+   "mu1": "8",
+   "mu2": "2/3",
+   "g1": "1001/12000",
+   "g2": "1",
+   "w1": "1",
+   "w2": "1"
+  },
+  "kind": "box_optimal",
+  "box": [
+   8,
+   8
+  ],
+  "expect_C": [
+   true,
+   true
+  ]
+ },
+ {
+  "name": "W boundary+0.001 (C true, min Delta 9.875e-05)",
+  "params": {
+   "mu1": "8",
+   "mu2": "2",
+   "g1": "1001/4000",
+   "g2": "1",
+   "w1": "1",
+   "w2": "1"
+  },
+  "kind": "box_optimal",
+  "box": [
+   8,
+   8
+  ],
+  "expect_C": [
+   true,
+   true
+  ]
+ },
+ {
+  "name": "W boundary+0.001 (C true, min Delta 9.875e-05)",
+  "params": {
+   "mu1": "8",
+   "mu2": "3/2",
+   "g1": "3003/16000",
+   "g2": "1",
+   "w1": "1",
+   "w2": "1"
+  },
+  "kind": "box_optimal",
+  "box": [
+   8,
+   8
+  ],
+  "expect_C": [
+   true,
+   true
+  ]
+ },
+ {
+  "name": "W grid (C true, min Delta 0.000e+00)",
+  "params": {
+   "mu1": "1/2",
+   "mu2": "1/3",
+   "g1": "2/3",
+   "g2": "1",
+   "w1": "1",
+   "w2": "1"
+  },
+  "kind": "box_optimal",
+  "box": [
+   8,
+   8
+  ],
+  "expect_C": [
+   true,
+   true
+  ]
+ },
+ {
+  "name": "W grid (C true, min Delta 0.000e+00)",
+  "params": {
+   "mu1": "1/2",
+   "mu2": "1/4",
+   "g1": "1/2",
+   "g2": "1",
+   "w1": "1",
+   "w2": "1"
+  },
+  "kind": "box_optimal",
+  "box": [
+   8,
+   8
+  ],
+  "expect_C": [
+   true,
+   true
+  ]
+ },
+ {
+  "name": "W grid (C true, min Delta 0.000e+00)",
+  "params": {
+   "mu1": "1/2",
+   "mu2": "1/8",
+   "g1": "1/4",
+   "g2": "1",
+   "w1": "1",
+   "w2": "1"
+  },
+  "kind": "box_optimal",
+  "box": [
+   8,
+   8
+  ],
+  "expect_C": [
+   true,
+   true
+  ]
+ },
+ {
+  "name": "W grid (C true, min Delta 0.000e+00)",
+  "params": {
+   "mu1": "1/3",
+   "mu2": "1/4",
+   "g1": "3/4",
+   "g2": "1",
+   "w1": "1",
+   "w2": "1"
+  },
+  "kind": "box_optimal",
+  "box": [
+   8,
+   8
+  ],
+  "expect_C": [
+   true,
+   true
+  ]
+ },
+ {
+  "name": "W grid (C false: C1=False C2=True)",
+  "params": {
+   "mu1": "3",
+   "mu2": "4",
+   "g1": "8",
+   "g2": "1",
+   "w1": "1",
+   "w2": "1"
+  },
+  "kind": "violation",
+  "state": [
+   1,
+   13
+  ],
+  "expect_C": [
+   false,
+   true
+  ]
+ },
+ {
+  "name": "W grid (C false: C1=False C2=True)",
+  "params": {
+   "mu1": "4/3",
+   "mu2": "3/2",
+   "g1": "4",
+   "g2": "1",
+   "w1": "1",
+   "w2": "1"
+  },
+  "kind": "violation",
+  "state": [
+   1,
+   13
+  ],
+  "expect_C": [
+   false,
+   true
+  ]
+ },
+ {
+  "name": "W grid (C false: C1=False C2=True)",
+  "params": {
+   "mu1": "4/3",
+   "mu2": "3/2",
+   "g1": "3",
+   "g2": "1",
+   "w1": "1",
+   "w2": "1"
+  },
+  "kind": "violation",
+  "state": [
+   1,
+   12
+  ],
+  "expect_C": [
+   false,
+   true
+  ]
+ },
+ {
+  "name": "W grid (C false: C1=False C2=True)",
+  "params": {
+   "mu1": "3",
+   "mu2": "4",
+   "g1": "4",
+   "g2": "1",
+   "w1": "1",
+   "w2": "1"
+  },
+  "kind": "violation",
+  "state": [
+   1,
+   11
+  ],
+  "expect_C": [
+   false,
+   true
+  ]
+ },
+ {
+  "name": "W grid (C false: C1=False C2=True)",
+  "params": {
+   "mu1": "2/3",
+   "mu2": "3/4",
+   "g1": "8",
+   "g2": "1",
+   "w1": "1",
+   "w2": "1"
+  },
+  "kind": "violation",
+  "state": [
+   1,
+   9
+  ],
+  "expect_C": [
+   false,
+   true
+  ]
+ },
+ {
+  "name": "W grid (C false: C1=False C2=True)",
+  "params": {
+   "mu1": "3",
+   "mu2": "4",
+   "g1": "3",
+   "g2": "1",
+   "w1": "1",
+   "w2": "1"
+  },
+  "kind": "violation",
+  "state": [
+   1,
+   9
+  ],
+  "expect_C": [
+   false,
+   true
+  ]
+ },
+ {
+  "name": "W grid (C false: C1=False C2=True)",
+  "params": {
+   "mu1": "4/3",
+   "mu2": "3/2",
+   "g1": "2",
+   "g2": "1",
+   "w1": "1",
+   "w2": "1"
+  },
+  "kind": "violation",
+  "state": [
+   1,
+   9
+  ],
+  "expect_C": [
+   false,
+   true
+  ]
+ },
+ {
+  "name": "W grid (C false: C1=False C2=True)",
+  "params": {
+   "mu1": "2/3",
+   "mu2": "3/4",
+   "g1": "3",
+   "g2": "1",
+   "w1": "1",
+   "w2": "1"
+  },
+  "kind": "violation",
+  "state": [
+   1,
+   8
+  ],
+  "expect_C": [
+   false,
+   true
+  ]
+ },
+ {
+  "name": "O boundary+0.001 (C true, min Delta 1.429e-04)",
+  "params": {
+   "mu1": "3/2",
+   "mu2": "1",
+   "g1": "1/8",
+   "g2": "1/4",
+   "w1": "1287/1000",
+   "w2": "1"
+  },
+  "kind": "box_optimal",
+  "box": [
+   8,
+   8
+  ],
+  "expect_C": [
+   true,
+   true
+  ]
+ },
+ {
+  "name": "O boundary+0.001 (C true, min Delta 1.429e-04)",
+  "params": {
+   "mu1": "3",
+   "mu2": "1",
+   "g1": "1/8",
+   "g2": "1/2",
+   "w1": "1287/1000",
+   "w2": "1"
+  },
+  "kind": "box_optimal",
+  "box": [
+   8,
+   8
+  ],
+  "expect_C": [
+   true,
+   true
+  ]
+ },
+ {
+  "name": "O boundary+0.001 (C true, min Delta 1.667e-04)",
+  "params": {
+   "mu1": "5/4",
+   "mu2": "1",
+   "g1": "1/8",
+   "g2": "1/4",
+   "w1": "3003/2000",
+   "w2": "1"
+  },
+  "kind": "box_optimal",
+  "box": [
+   8,
+   8
+  ],
+  "expect_C": [
+   true,
+   true
+  ]
+ },
+ {
+  "name": "O boundary+0.001 (C true, min Delta 2.000e-04)",
+  "params": {
+   "mu1": "1",
+   "mu2": "1",
+   "g1": "1/8",
+   "g2": "1/4",
+   "w1": "9009/5000",
+   "w2": "1"
+  },
+  "kind": "box_optimal",
+  "box": [
+   8,
+   8
+  ],
+  "expect_C": [
+   true,
+   true
+  ]
+ },
+ {
+  "name": "O boundary+0.001 (C true, min Delta 2.000e-04)",
+  "params": {
+   "mu1": "2",
+   "mu2": "1",
+   "g1": "1/8",
+   "g2": "1/2",
+   "w1": "9009/5000",
+   "w2": "1"
+  },
+  "kind": "box_optimal",
+  "box": [
+   8,
+   8
+  ],
+  "expect_C": [
+   true,
+   true
+  ]
+ },
+ {
+  "name": "O boundary+0.001 (C true, min Delta 2.000e-04)",
+  "params": {
+   "mu1": "4",
+   "mu2": "1",
+   "g1": "1/8",
+   "g2": "1",
+   "w1": "9009/5000",
+   "w2": "1"
+  },
+  "kind": "box_optimal",
+  "box": [
+   8,
+   8
+  ],
+  "expect_C": [
+   true,
+   true
+  ]
+ },
+ {
+  "name": "O boundary+0.001 (C true, min Delta 2.000e-04)",
+  "params": {
+   "mu1": "8",
+   "mu2": "1",
+   "g1": "1/8",
+   "g2": "2",
+   "w1": "9009/5000",
+   "w2": "1"
+  },
+  "kind": "box_optimal",
+  "box": [
+   8,
+   8
+  ],
+  "expect_C": [
+   true,
+   true
+  ]
+ },
+ {
+  "name": "O boundary+0.001 (C true, min Delta 2.500e-04)",
+  "params": {
+   "mu1": "3/2",
+   "mu2": "1",
+   "g1": "1/4",
+   "g2": "1/2",
+   "w1": "1001/800",
+   "w2": "1"
+  },
+  "kind": "box_optimal",
+  "box": [
+   8,
+   8
+  ],
+  "expect_C": [
+   true,
+   true
+  ]
+ },
+ {
+  "name": "O grid (C true, min Delta 0.000e+00)",
+  "params": {
+   "mu1": "1",
+   "mu2": "1",
+   "g1": "1/2",
+   "g2": "1",
+   "w1": "3/2",
+   "w2": "1"
+  },
+  "kind": "box_optimal",
+  "box": [
+   8,
+   8
+  ],
+  "expect_C": [
+   true,
+   true
+  ]
+ },
+ {
+  "name": "O grid (C true, min Delta 0.000e+00)",
+  "params": {
+   "mu1": "1",
+   "mu2": "1",
+   "g1": "1/2",
+   "g2": "2",
+   "w1": "2",
+   "w2": "1"
+  },
+  "kind": "box_optimal",
+  "box": [
+   8,
+   8
+  ],
+  "expect_C": [
+   true,
+   true
+  ]
+ },
+ {
+  "name": "O boundary+0 (C true, min Delta 0.000e+00)",
+  "params": {
+   "mu1": "1",
+   "mu2": "1",
+   "g1": "1/2",
+   "g2": "4",
+   "w1": "12/5",
+   "w2": "1"
+  },
+  "kind": "box_optimal",
+  "box": [
+   8,
+   8
+  ],
+  "expect_C": [
+   true,
+   true
+  ]
+ },
+ {
+  "name": "O boundary+0 (C true, min Delta 0.000e+00)",
+  "params": {
+   "mu1": "1",
+   "mu2": "1",
+   "g1": "1/2",
+   "g2": "8",
+   "w1": "8/3",
+   "w2": "1"
+  },
+  "kind": "box_optimal",
+  "box": [
+   8,
+   8
+  ],
+  "expect_C": [
+   true,
+   true
+  ]
+ },
+ {
+  "name": "O grid (C false: C1=True C2=False)",
+  "params": {
+   "mu1": "1",
+   "mu2": "1",
+   "g1": "1/2",
+   "g2": "1",
+   "w1": "11/10",
+   "w2": "1"
+  },
+  "kind": "violation",
+  "state": [
+   1,
+   1
+  ],
+  "expect_C": [
+   true,
+   false
+  ]
+ },
+ {
+  "name": "O grid (C false: C1=True C2=False)",
+  "params": {
+   "mu1": "1",
+   "mu2": "1",
+   "g1": "1/2",
+   "g2": "1",
+   "w1": "1",
+   "w2": "1"
+  },
+  "kind": "violation",
+  "state": [
+   1,
+   1
+  ],
+  "expect_C": [
+   true,
+   false
+  ]
+ },
+ {
+  "name": "O boundary-0.01 (C false: C1=True C2=False)",
+  "params": {
+   "mu1": "1",
+   "mu2": "1",
+   "g1": "1/2",
+   "g2": "1",
+   "w1": "297/200",
+   "w2": "1"
+  },
+  "kind": "violation",
+  "state": [
+   1,
+   1
+  ],
+  "expect_C": [
+   true,
+   false
+  ]
+ },
+ {
+  "name": "O grid (C false: C1=True C2=False)",
+  "params": {
+   "mu1": "1",
+   "mu2": "1",
+   "g1": "1/2",
+   "g2": "1",
+   "w1": "5/4",
+   "w2": "1"
+  },
+  "kind": "violation",
+  "state": [
+   1,
+   1
+  ],
+  "expect_C": [
+   true,
+   false
+  ]
+ },
+ {
+  "name": "O grid (C false: C1=True C2=False)",
+  "params": {
+   "mu1": "1",
+   "mu2": "1",
+   "g1": "1/2",
+   "g2": "2",
+   "w1": "11/10",
+   "w2": "1"
+  },
+  "kind": "violation",
+  "state": [
+   1,
+   1
+  ],
+  "expect_C": [
+   true,
+   false
+  ]
+ },
+ {
+  "name": "O grid (C false: C1=True C2=False)",
+  "params": {
+   "mu1": "1",
+   "mu2": "1",
+   "g1": "1/2",
+   "g2": "2",
+   "w1": "1",
+   "w2": "1"
+  },
+  "kind": "violation",
+  "state": [
+   1,
+   1
+  ],
+  "expect_C": [
+   true,
+   false
+  ]
+ },
+ {
+  "name": "O grid (C false: C1=True C2=False)",
+  "params": {
+   "mu1": "1",
+   "mu2": "1",
+   "g1": "1/2",
+   "g2": "2",
+   "w1": "3/2",
+   "w2": "1"
+  },
+  "kind": "violation",
+  "state": [
+   1,
+   1
+  ],
+  "expect_C": [
+   true,
+   false
+  ]
+ },
+ {
+  "name": "O grid (C false: C1=True C2=False)",
+  "params": {
+   "mu1": "1",
+   "mu2": "1",
+   "g1": "1/2",
+   "g2": "2",
+   "w1": "5/4",
+   "w2": "1"
+  },
+  "kind": "violation",
+  "state": [
+   1,
+   1
+  ],
+  "expect_C": [
+   true,
+   false
+  ]
+ }
+]
