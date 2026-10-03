@@ -78,9 +78,17 @@ if __name__ == "__main__":
         mant, ex = np.frexp(vec)            # vec = mant * 2^ex, 0.5 <= mant < 1 : exact integer mantissa * 2^(ex-53)
         mi = np.ldexp(mant, 53).astype(np.int64); ei = (ex - 53).astype(np.int32)
         with open(fn, "wb") as f: mi.tofile(f); ei.tofile(f)
-    Xa = np.abs(X); tiny = Xa[Xa > 0].min()
-    Xu = np.where(Xa > 0, Xa, tiny)                      # strictly positive everywhere
-    Xl = np.where(cl == best[1], Xa, 0.0)                 # Perron class only
+    # polish: shifted power steps (B + lam I) keep every component positive and settle sub-dominant blocks
+    # (the classes may split further into invariant sub-blocks; symmetric => block diagonal)
+    Xa = np.abs(X); Xa = np.where(Xa > 0, Xa, Xa[Xa > 0].min())
+    nit = int(sys.argv[4]) if len(sys.argv) > 4 else 60
+    for it in range(nit):   # componentwise relative accuracy: sums of positive terms only
+        Y = mv(Xa) + 0.5 * best[0] * Xa; Xa = Y / Y.max()
+    Xu = Xa                                                # strictly positive everywhere
+    r = mv(Xa) / Xa
+    supp = (cl == best[1]) & (r > best[0] * (1 - 1e-5))  # Perron sub-block of the best class
+    Xl = np.where(supp, Xa, 0.0)
+    print(f"polish: {nit} steps; max ratio {r.max():.15g}; min ratio on lower support {r[supp].min():.15g}; support {int(supp.sum())}/{int((cl==best[1]).sum())}")
     tag = f"{a}_{b}" + ("_simple" if simple else "")
     dump(Xu, f"/tmp/claude-0/rt_u_{tag}.u64"); dump(Xl, f"/tmp/claude-0/rt_l_{tag}.u64")
     del X
