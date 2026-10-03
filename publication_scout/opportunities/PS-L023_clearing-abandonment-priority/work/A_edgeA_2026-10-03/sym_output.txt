@@ -1,0 +1,19 @@
+  [sym ok] Lemma 1: (n+a)(b+n-1)D(n) = (b+n)(n-1)D(n-1) + F
+  [sym ok] Lemma 1 base: D(1) = F/(b(a+1)) = (a-b)/(a(a+1))
+  [sym ok] Lemma 2: (n+b)Z(n) = (n-1)Z(n-1) + (b+1)(nD(n) - (n-1)D(n-1))
+  [sym ok] Lemma 2 base: Z(1) = D(1) (U(1) = 0)
+  [sym ok] Lemma 4: D(n)-D*(n) = p_n (D(n-1)-D*(n))
+  [sym ok] Lemma 4: (1-p_n)(n+a)(b+n-1) = a(n+b-1)+b
+  [sym ok] Lemma 4: D* denominators increase by a
+  [sym ok] Lemma 4 base: D*(2) = F/(a(b+1)+b)
+  Lemma 5 step multiplier of R_D: {lam: b**2 + b}
+  [sym ok] Lemma 5 step: (n+b-1)Y_n - (n-1)Y_{n-1} = (b+1-a)(n+b-1) R_Z + lam R_D
+  [sym ok] Lemma 5 base: Y_1 = 0
+  [sym ok] kappa_n + (b+1-a) n = b(n+a)
+  [sym ok] kappa_{n-1} + (n+b-1)(b+1-a) = b(n+b)
+  [sym ok] Lemma 6: N_n = a(b+1-a)(b+n-1)
+  [sym ok] Lemma 7 certificate: (b+1-a)(b+n-1)*[(*) residual] = (b+1)k_n k_{n-1} R_D - (n+a)(b+n-1)k_{n-1} Y_n + (b+n)(n-1)k_n Y_{n-1}
+  [sym ok] Lemma 7 base: (*) at n=1 with Z(0)-term 0
+  [sym ok] Lemma 8: (n+b)(Z(n)-c) = (n-1)(Z(n-1)-c) + (b+1)(nD(n)-(n-1)D(n-1)-c) given R_Z = 0
+  [sym ok] c1 - c0 = (a-b)/(a(a+1))
+SYM: 17 symbolic identities verified (all n, all a,b)

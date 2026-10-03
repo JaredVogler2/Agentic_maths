@@ -1,6 +1,6 @@
 # PS-L055 status
 
-Track: P · Ladder level: 9 · Label: `PROOF_DRAFT` · Status: active · Claim owner: Jared Vogler (pending review)
+Track: P · Ladder level: 11 · Label: `EXPERT_REVIEW_READY` · Status: awaiting_human · Claim owner: Jared Vogler (pending review)
 
 **Frozen statement:** Theorem M of `research/P05_MPS1_CONSTRUCTION_2026-10-02.md` (commit `aa1ff33`).
 
@@ -30,7 +30,7 @@ Conjecture 5.1 (length 4M − 3) or "every M is a minimum modulus"; cite as the 
 **Novelty re-audit (2026-10-03):** no prior answer found (verdict in `literature/PRIOR_ART_AUDIT_2026-10-03.md`).
 Residual gaps are owner actions: published DM version, Google Scholar/MathSciNet citers, GitHub-wide search.
 
-**Next gate:** level 10: manuscript (C10) + expert-review packet (C11), then C12 freeze and C13 handoff checklist (level 11). Lean formalisation of Lemmas 1–5 optional.
+**Next gate:** human only: tag `ps-l055-expert-review-v1` at `e25e81b5`, published DM text of MPS 2009, expert review (packet `expert_review/EXPERT_REVIEW_PACKET.md`). Post-handoff drift rule (§8.4) applies: no further work except error fixes and newly found prior art.
 
 **Human-only items:** expert review; bibliographic confirmation; authorship and AI-disclosure decision.
 
@@ -40,6 +40,8 @@ Residual gaps are owner actions: published DM version, Google Scholar/MathSciNet
 | 2026-10-02 | 0 → 7 | Theorem M proved and verified; agent red-team clean |
 | 2026-10-03 | 7 → 8 | statement fidelity confirmed (4 primary formulations + Emanuel's quote of the published version); substance audit found no prior answer (MO 499017 does not answer it). Caveats: published DM version, Google Scholar and MathSciNet blocked today (owner actions); agent audits are correlated |
 | 2026-10-03 | 8 → 9 | clean-checkout gate `verification/verify_publication.sh` green in GitHub Actions on commit `7b9dd28` (runs 37133102441 push, 37133112965 pull_request; 9 named stages, manifest 18 files, definition-level check of every admissible t ≤ 4000, negative controls, PASS last); also passed locally in 190 s (run 49ssgh) |
+| 2026-10-03 | 9 → 10 | manuscript `manuscript/theorem_m.md` (full proof, Appendix A t = 5 instance, claim labels, limitations, AI-use disclosure draft); hostile referee from manuscript only, own brute-force checker: SURVIVES, 6 minor issues fixed (`red_team/REFEREE_MANUSCRIPT_2026-10-03.md`); fidelity/citation audit FAITHFUL (`red_team/MANUSCRIPT_FIDELITY_2026-10-03.md`) |
+| 2026-10-03 | 10 → 11 | Part C complete for autonomous items: HARVEST.md (C0), packet (C11), checklist (C13, every autonomous item checked with evidence), gate green on main `e25e81b5` (run 37134847128); tag push refused by proxy → one-line command handed to owner (C12). `EXPERT_REVIEW_READY` is not solved, published or peer reviewed; agent checks are correlated |
 
 
 ## Codex continuation, 2026-10-02

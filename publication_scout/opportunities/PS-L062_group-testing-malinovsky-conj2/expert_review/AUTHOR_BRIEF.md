@@ -19,8 +19,8 @@ that this one "remains open".
 * **Why GPTA loses.** The better strategy chooses who to pair next depending on what happened so far. A fixed order
   cannot do that.
 * **A whole family, not one point.** For every pair of probabilities a < b in the range (four samples at a, three at
-  b), GPTA loses by at least a²·b·(1−a)·(b−a). This part is computer-assisted, and part of it rests on a single
-  program.
+  b), GPTA loses by at least a²·b·(1−a)·(b−a). This part is computer-assisted, proved by two independent exact
+  programs (both AI-written).
 * **Small cases.** With 6 or fewer samples, no failure appeared in about 175 million exact test cases. That is
   evidence, not a proof.
 

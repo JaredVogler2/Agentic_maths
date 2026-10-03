@@ -1,6 +1,6 @@
 # PS-L023 status
 
-Track(s): P · Ladder level: 3 · Label: `PROOF_DRAFT` (part (i)); grids `VERIFIED_FINITE_RESULT` · Status: active ·
+Track(s): P · Ladder level: 5 · Label: `PROOF_DRAFT` (part (i)); grids `VERIFIED_FINITE_RESULT` · Status: active ·
 Role: none · Lead class (brief §5.1): rank 4 (applied-probability / queueing conjecture), worked as rank 1 (exact
 re-check of a published claim)
 Responsible human: Jared Vogler · Conception record: n/a (track P)
@@ -44,9 +44,7 @@ F07: edge identities exact at 322 + 690 checks; edge B proved; edge A symbolic f
 grid certificates, 2,328 states, 0 failures. Verifier:
 `verification/verify_independent.py` (different algorithm), `verification/cross_check.py`.
 
-**Next gate:** red-team F04 and F07 in a separate session (write Lemma E with explicit constants; re-derive the
-edge-B induction). Then prove edge A for all n (γ1 = γ2), and check the general-rate edge-B formula noted in
-F07/DERIVATION.md. Done when F04/F07 survive the red team (level 4) or are falsified.
+**Next gate:** red-team F08 (new edge-A proof draft for all n: first integral of the (L, U) recursion). Then state the combined result precisely (level 6): necessity (i) for general rates, and (ii) on both edges for γ1 = γ2. Then attack the interior for γ1 = γ2.
 
 **Human-only items:** expert review of F04; access to the OR version of record and Jacobson et al. 2012 (paywalled);
 authorship and AI-disclosure decision.
@@ -57,3 +55,5 @@ authorship and AI-disclosure decision.
 | 2026-10-03 | 0 → 1 | openness gate written (deep_dive §2), OPEN_CONFIRMED_AS_OF_20261003 |
 | 2026-10-03 | 1 → 2 | Table 1 and Theorem 1 reproduced exactly, independent verifier agrees (F01) |
 | 2026-10-03 | 2 → 3 | new signal: proof draft of Conjecture 1(i) (F04); exact grids for (ii) (F02, F03, F05) |
+| 2026-10-03 | 3 → 4 | hostile red team (run 49ssgh, own exact solver, 3 transition-law methods): F04 SURVIVES (60,000 exact states, n ≤ 200, 300 parameter sets incl. μ1<μ2, w1<w2; Lemma E replaced by Lemma E′ with explicit constants), F07 SURVIVES (edge identities at ~26,000 states each; n1 = 1 symbolic check extended n ≤ 16 → 40). `red_team/REDTEAM_F04_F07_2026-10-03.md`; correlated-evidence caveat |
+| 2026-10-03 | 4 → 5 | blind independent replication in Node.js with exact BigInt rationals, written only from deep_dive §1 and the Claim sections: F01 Table 1 (4,800 Δ values), F04 (60,000/60,000 exact checks, 333/333 predicted violations), F07 edge identities (14,139 checks), and an F02 slice (611,820 Δ values). 0 disagreements (`verification/blind_replication_2026-10-03/`) |

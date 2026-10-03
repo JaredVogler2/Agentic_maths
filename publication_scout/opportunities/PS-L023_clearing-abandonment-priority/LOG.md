@@ -44,3 +44,14 @@ negative results), commits, CI runs, and what is next.
 - Next: a separate red-team session on F04 and F07 (write Lemma E with explicit constants; statement-fidelity check
   against S1). Then edge A for all n via a betweenness invariant of the (L, U) recursion. Then try the interior for
   γ1 = γ2. Ask the owner for the OR version of record and Jacobson et al. 2012 (paywalled).
+
+## 2026-10-03 — run claude/jolly-faraday-49ssgh
+- Integrated from stranded branch `claude/jolly-faraday-lg4yrx` (merge commit, then squash-merged to main in #143).
+- Hostile red team of F04 and F07 (separate agent, own exact DP solver, no shared code): both SURVIVE. Lemma E rewritten
+  as Lemma E′ with explicit constants; the n1 = 1 edge symbolic check extended n2 ≤ 16 → 40. One unproved auxiliary limit
+  ((b+1)M(n) → b/a) noted with a short argument; no claim depends on it. Report `red_team/REDTEAM_F04_F07_2026-10-03.md`.
+  Level 3 → 4.
+- Wave 2 (49ssgh): blind Node.js/BigInt replication from the written statement only, 0 disagreements across F01, F02,
+  F04 and F07 (`verification/blind_replication_2026-10-03/`). Level 4 → 5. New finding F08 (`PROOF_DRAFT`): edge A for
+  all n when γ1 = γ2, via an exact linear first integral of the (L, U) recursion. 17 sympy identities; 122,785 exact
+  identity checks and 89,500 inequality checks for n ≤ 500; negative controls. F08 still needs a separate red team.
