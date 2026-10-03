@@ -30,8 +30,7 @@ problem; and the infinite part can be reduced to structural statements about the
   matching. Hence c cherries contain at least ceil(c/2) pairwise 3-separated cherries. More generally, a tree with
   at least 2r-3 cherries has r-1 separated cherries and admits the Long-Wang leaf-deletion induction step whenever the
   n-(r-1) case is known. For r=6, every tree with at least **nine cherries** reduces from n to n-5.
-* Therefore the r=6 induction route has two precise remaining pieces: the finite base cases n=22,23, and a direct
-  optimal construction for the infinite class with **at most eight cherries**.
+* **F07 structural compression:** after deleting taxon leaves and suppressing degree-2 internal vertices, every tree with c<=8 cherries belongs to one of only **12 reduced skeleton topologies**; the remaining freedom is a positive-integer path-length vector with at most 13 coordinates. Thus the r=6 induction route has two precise remaining pieces: n=22,23 and a symbolic construction over these 12 topology families.
 
 ## Findings
 | finding | label | one-line claim |
@@ -41,13 +40,9 @@ problem; and the infinite part can be reduced to structural statements about the
 | F03 | OBSERVED_PATTERN | non-snowflake state-limited obstructions at n=3r (r=4,5) |
 | F04 | OBSERVED_PATTERN | no non-definable tree in r=6 n=23 / r=7 n=22,27 samples |
 | F05 | CANDIDATE_CONSTRUCTION | r=6 n=21: all 23,846 shapes have four-character certificates |
-| F06 | PROOF_DRAFT | general cherry-packing lemma + r-state (r-1)-leaf induction reduction; r=6 hard class has <=8 cherries |
+| F06 | PROOF_DRAFT | cherry packing + established induction architecture reduce r=6 to the <=8-cherry class; method itself has r=4/r=5 prior art |\n| F07 | PROOF_DRAFT | <=8-cherry trees compress to 12 reduced skeleton topologies with <=13 integer path-length parameters |
 
 ## Next gate
 Use two attack classes rather than drifting down a table:
 1. **compute lane:** checkpointed exhaustive r=6 n=22 and n=23, with independent census/certificate checks;
-2. **theory lane:** compress the <=8-cherry internal skeleton into finitely many branch topologies with symbolic
-   degree-2 path lengths, then test whether Long-Wang Lemma 1/2 gives a uniform five-cut-edge construction.
-
-Promotion past ladder 3 requires an adversarial proof audit of F06 and a full prior-art check of Bordewich-Semple 2015
-for the generalized induction statement.
+2. **theory lane:** the compression is now done (F07): attack the 12 reduced skeleton topologies with symbolic path lengths and test a uniform five-cut-edge construction, recording exact parameter inequalities/exceptions.\n\nPromotion past ladder 3 requires an adversarial proof audit of the r=6 reduction and a second algorithmic/census check of the finite base artifacts. Bordewich-Semple 2015 has now been read in full; the induction method is not treated as standalone novelty.
