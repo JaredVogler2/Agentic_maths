@@ -1,43 +1,53 @@
 # PS-L065 Critical leaf number n_r for r = 6, 7 (convex r-state characters defining binary phylogenetic trees)
 
-**Status:** active · **Track(s):** P · **Ladder level:** 3 · **Label:** `OPEN_CONFIRMED_AS_OF_20261003` · **Portfolio role:** exploratory
+**Status:** active · **Track(s):** P · **Ladder level:** 3 · **Label:** `PROOF_DRAFT` · **Portfolio role:** none (returns to randomized pool)
 
 ## The question
 d_r(n) = max over binary phylogenetic trees T with n leaves of the least number of convex characters with at most r
-states that define T (T is the only phylogenetic tree on which they are all convex). Semple-Steel: d_r(n) >=
-ceil((n-3)/(r-1)). n_r = least N with equality for all n >= N. Known: n_3 = 8, n_4 = 13, n_5 = 16; for r >= 4,
-3r+1 <= n_r <= ceil(64(r-1)log2(r+1))+3 and **Conjecture 7.1 (Li & Long, arXiv:2606.06905, Jun 2026): n_r = 3r+1**.
-Target: n_6 (conjecturally 19) and n_7 (conjecturally 22).
+states that define T (T is the only phylogenetic tree on which they are all convex). Semple-Steel:
+d_r(n) >= ceil((n-3)/(r-1)). n_r is the least N with equality for all n >= N. Li & Long,
+arXiv:2606.06905 (Jun 2026), prove 3r+1 <= n_r <= ceil(64(r-1)log2(r+1))+3 and pose Conjecture 7.1:
+**n_r = 3r+1**. Target here: n_6 = 19 and, secondarily, n_7 = 22.
 
 ## Why it matters
-It is the exact data requirement for convex (homoplasy-free) multi-state characters to pin down a tree; the
-conjecture is posed in print, two preprints in 10 months (Long group) show active interest, and S2 names the base-case
-verification for r >= 6 as the bottleneck.
+This is an exact threshold for how much homoplasy-free multi-state information is needed to determine a tree. The
+conjecture is posed in print, the Long group has two recent preprints on the line, and Long-Wang explicitly identify
+r >= 6 base-case verification and structural induction as bottlenecks.
 
-## Why an agent can win here (§5)
-Definability of a given tree by given characters is cheap to certify (5-point quartet closure; exact SAT for the
-converse); the hard part of the published proofs is exhaustive base-case analysis over tree shapes, which is exactly
-what computation does well. The infinite part needs an inductive step (Long-Wang's leaf-deletion induction generalized
-from 4 to 5 leaves plus special trees), which is human-style proof work.
+## Why an agent can win here
+Definability for a proposed character set is certificate-friendly; the finite base window is an exhaustive shape
+problem; and the infinite part can be reduced to structural statements about the internal tree skeleton.
 
 ## Where things stand
-* Openness: confirmed 2026-10-03 (deep_dive.md §2; S1 is the newest source and states the conjecture open).
-* Baseline reproduced (F01): n = 7 (r=3), n = 12 (r=4), n = 15 (r=5) non-definable witnesses; all shapes definable for
-  r=4, n=13..15 and r=5, n=16..19 (Long-Wang's hand-checked base cases).
-* New data (F02): r = 6, every shape with n = 19 and n = 20 is defined by 4 six-state characters (explicit
-  certificates; 315 re-checked by an independent implementation).
-* Probes (F04): r = 6, n = 23 (tight) 600 sampled/adversarial trees all definable; r = 7, n = 22 and n = 27 samples all
-  definable. F03: state-limited obstructions beyond the snowflake exist at n = 3r (r = 4, 5).
+* Openness: checked again 2026-10-03. The newest located source remains Li-Long arXiv:2606.06905 and still states
+  n_r = 3r+1 as a conjecture. A same-day search found no later arXiv settlement of n_6.
+* F01 baseline: n_3=8, n_4=13, n_5=16 boundaries and published small-state base cases reproduced.
+* F02: r=6, every shape with n=19 and n=20 is defined by four at-most-6-state characters.
+* **F05 recovered/integrated this run:** r=6, every one of the **23,846** n=21 shapes has a four-character
+  certificate. A separate implementation rechecked 120 certificates and rejected 120 drop-one-character controls.
+* F04 probes: no failure in 600 sampled/adversarial n=23 r=6 trees; r=7 n=22/n=27 samples also positive.
+* **F06 proof draft:** for n>=7 the graph joining pairs of cherries separated by fewer than three interior edges is a
+  matching. Hence c cherries contain at least ceil(c/2) pairwise 3-separated cherries. More generally, a tree with
+  at least 2r-3 cherries has r-1 separated cherries and admits the Long-Wang leaf-deletion induction step whenever the
+  n-(r-1) case is known. For r=6, every tree with at least **nine cherries** reduces from n to n-5.
+* Therefore the r=6 induction route has two precise remaining pieces: the finite base cases n=22,23, and a direct
+  optimal construction for the infinite class with **at most eight cherries**.
 
 ## Findings
 | finding | label | one-line claim |
 |---|---|---|
-| F01 | REPRODUCED_BASELINE | n_3, n_4, n_5 boundaries and Long-Wang base cases reproduced exhaustively |
-| F02 | CANDIDATE_CONSTRUCTION | r = 6: all 5098 + 11020 shapes with n = 19, 20 defined by 4 six-state characters |
-| F03 | OBSERVED_PATTERN | non-snowflake state-limited obstructions at n = 3r (1 shape r=4, 5 shapes r=5) |
-| F04 | OBSERVED_PATTERN | no non-definable tree in samples at r=6 n=23 and r=7 n=22, 27 |
+| F01 | REPRODUCED_BASELINE | n_3, n_4, n_5 boundaries and Long-Wang base cases reproduced |
+| F02 | CANDIDATE_CONSTRUCTION | r=6: all 5,098 + 11,020 shapes with n=19,20 have four-character certificates |
+| F03 | OBSERVED_PATTERN | non-snowflake state-limited obstructions at n=3r (r=4,5) |
+| F04 | OBSERVED_PATTERN | no non-definable tree in r=6 n=23 / r=7 n=22,27 samples |
+| F05 | CANDIDATE_CONSTRUCTION | r=6 n=21: all 23,846 shapes have four-character certificates |
+| F06 | PROOF_DRAFT | general cherry-packing lemma + r-state (r-1)-leaf induction reduction; r=6 hard class has <=8 cherries |
 
 ## Next gate
-Exhaustive r = 6 check for n = 21, 22, 23 (the tight value n = 23 is the first place a counting obstruction can
-appear); then write the inductive step (delete one leaf from each of 5 pairwise far-apart cherries, Long-Wang
-Thm 7 style) and handle trees without 5 such cherries.
+Use two attack classes rather than drifting down a table:
+1. **compute lane:** checkpointed exhaustive r=6 n=22 and n=23, with independent census/certificate checks;
+2. **theory lane:** compress the <=8-cherry internal skeleton into finitely many branch topologies with symbolic
+   degree-2 path lengths, then test whether Long-Wang Lemma 1/2 gives a uniform five-cut-edge construction.
+
+Promotion past ladder 3 requires an adversarial proof audit of F06 and a full prior-art check of Bordewich-Semple 2015
+for the generalized induction statement.
