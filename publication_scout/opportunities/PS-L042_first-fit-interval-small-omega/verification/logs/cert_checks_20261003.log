@@ -1,0 +1,24 @@
+== w2k4
+intervals checked=8 pairs examined=28 FF colours used=4 clique(sweep)=2 clique(graph)=2 target k=4 w=2 -> ACCEPT
+control w-1: REJECT
+control k+1: REJECT
+random mutations: 200 tried, 172 rejected (not all mutations need to destroy the certificate; deletions of the top interval and of its supporters must)
+delete top interval #7: REJECT
+== w3k7
+intervals checked=19 pairs examined=171 FF colours used=7 clique(sweep)=3 clique(graph)=3 target k=7 w=3 -> ACCEPT
+control w-1: REJECT
+control k+1: REJECT
+random mutations: 200 tried, 178 rejected (not all mutations need to destroy the certificate; deletions of the top interval and of its supporters must)
+delete top interval #18: REJECT
+== w4k11
+intervals checked=4909 pairs examined=12046686 FF colours used=11 clique(sweep)=4 clique(graph)=4 target k=11 w=4 -> ACCEPT
+== w4k11_min
+intervals checked=118 pairs examined=6903 FF colours used=11 clique(sweep)=4 clique(graph)=4 target k=11 w=4 -> ACCEPT
+control w-1: REJECT
+control k+1: REJECT
+random mutations: 200 tried, 158 rejected (not all mutations need to destroy the certificate; deletions of the top interval and of its supporters must)
+delete top interval #117: REJECT
+== w4k11 (4909 intervals; plain check + w-1 / k+1 controls only, random-mutation controls skipped for runtime)
+intervals checked=4909 pairs examined=12046686 FF colours used=11 clique(sweep)=4 clique(graph)=4 target k=11 w=4 -> ACCEPT
+control w-1: REJECT
+control k+1: REJECT

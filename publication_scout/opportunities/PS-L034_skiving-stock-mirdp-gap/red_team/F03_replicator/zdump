@@ -1,0 +1,3 @@
+#!/bin/sh
+# dumps "L z items" for every instance in L in [3,12], n in [2,7] (all instances, no filter)
+exec "$(dirname "$0")/zdump_bin" 3 12 2 7 2>/dev/null

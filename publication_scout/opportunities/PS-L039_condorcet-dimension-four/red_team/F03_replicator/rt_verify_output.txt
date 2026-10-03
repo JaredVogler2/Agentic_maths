@@ -1,0 +1,64 @@
+== A: exact certificates for simplified dual (pairs c notin W) ==
+  m=2 k=1: u*_k = 1/2 certified (2 rankings, 2 pairs)
+  m=3 k=1: u*_k = 1/2 certified (6 rankings, 6 pairs)
+  m=3 k=2: u*_k = 1/3 certified (6 rankings, 3 pairs)
+  m=4 k=1: u*_k = 1/2 certified (24 rankings, 12 pairs)
+  m=4 k=2: u*_k = 1/3 certified (24 rankings, 12 pairs)
+  m=4 k=3: u*_k = 1/4 certified (24 rankings, 4 pairs)
+  m=5 k=1: u*_k = 1/2 certified (120 rankings, 20 pairs)
+  m=5 k=2: u*_k = 1/3 certified (120 rankings, 30 pairs)
+  m=5 k=3: u*_k = 1/4 certified (120 rankings, 20 pairs)
+  m=5 k=4: u*_k = 1/5 certified (120 rankings, 5 pairs)
+  m=6 k=1: u*_k = 1/2 certified (720 rankings, 30 pairs)
+  m=6 k=2: u*_k = 1/3 certified (720 rankings, 60 pairs)
+  m=6 k=3: u*_k = 1/4 certified (720 rankings, 60 pairs)
+  m=6 k=4: u*_k = 1/5 certified (720 rankings, 30 pairs)
+  m=6 k=5: u*_k = 1/6 certified (720 rankings, 6 pairs)
+  m=7 k=1: u*_k = 1/2 certified (5040 rankings, 42 pairs)
+  m=7 k=2: u*_k = 1/3 certified (5040 rankings, 105 pairs)
+  m=7 k=3: u*_k = 1/4 certified (5040 rankings, 140 pairs)
+  m=7 k=4: u*_k = 1/5 certified (5040 rankings, 105 pairs)
+  m=7 k=5: u*_k = 1/6 certified (5040 rankings, 42 pairs)
+  m=7 k=6: u*_k = 1/7 certified (5040 rankings, 7 pairs)
+  A objects checked: 35147
+== B: HiGHS solves of (14)-(15) ==
+  m=3 k=1: c notin W -> 0.500000000 (1/(k+1)=0.500000000, match=True);  literal c in C -> 0
+  m=3 k=2: c notin W -> 0.333333333 (1/(k+1)=0.333333333, match=True);  literal c in C -> 0
+  m=4 k=1: c notin W -> 0.500000000 (1/(k+1)=0.500000000, match=True);  literal c in C -> 0
+  m=4 k=2: c notin W -> 0.333333333 (1/(k+1)=0.333333333, match=True);  literal c in C -> 0
+  m=4 k=3: c notin W -> 0.250000000 (1/(k+1)=0.250000000, match=True);  literal c in C -> 0
+  m=5 k=1: c notin W -> 0.500000000 (1/(k+1)=0.500000000, match=True);  literal c in C -> 0
+  m=5 k=2: c notin W -> 0.333333333 (1/(k+1)=0.333333333, match=True);  literal c in C -> 0
+  m=5 k=3: c notin W -> 0.250000000 (1/(k+1)=0.250000000, match=True);  literal c in C -> 0
+  m=5 k=4: c notin W -> 0.200000000 (1/(k+1)=0.200000000, match=True);  literal c in C -> 0
+  m=6 k=1: c notin W -> 0.500000000 (1/(k+1)=0.500000000, match=True);  literal c in C -> nan
+  m=6 k=2: c notin W -> 0.333333333 (1/(k+1)=0.333333333, match=True);  literal c in C -> nan
+  m=6 k=3: c notin W -> 0.250000000 (1/(k+1)=0.250000000, match=True);  literal c in C -> nan
+  m=6 k=4: c notin W -> 0.200000000 (1/(k+1)=0.200000000, match=True);  literal c in C -> nan
+  m=6 k=5: c notin W -> 0.166666667 (1/(k+1)=0.166666667, match=True);  literal c in C -> nan
+== C: alpha* lower bounds vs u*_k (paper eq. 1; exact) ==
+  3-cycle, k=1: alpha >= 2/3  vs u*_1 = 1/2  -> u* < alpha: True
+  cyclic m=4, k=2: alpha >= 1/4 = 0.2500   u*_2 = 1/3;  alpha > u*: False
+  cyclic m=4, k=3: alpha >= 1/4 = 0.2500   u*_3 = 1/4;  alpha > u*: False
+  cyclic m=5, k=2: alpha >= 2/5 = 0.4000   u*_2 = 1/3;  alpha > u*: True
+  cyclic m=5, k=3: alpha >= 1/5 = 0.2000   u*_3 = 1/4;  alpha > u*: False
+  cyclic m=6, k=2: alpha >= 1/3 = 0.3333   u*_2 = 1/3;  alpha > u*: False
+  cyclic m=6, k=3: alpha >= 1/6 = 0.1667   u*_3 = 1/4;  alpha > u*: False
+  cyclic m=7, k=2: alpha >= 3/7 = 0.4286   u*_2 = 1/3;  alpha > u*: True
+  cyclic m=7, k=3: alpha >= 2/7 = 0.2857   u*_3 = 1/4;  alpha > u*: True
+  cyclic m=8, k=2: alpha >= 3/8 = 0.3750   u*_2 = 1/3;  alpha > u*: True
+  cyclic m=8, k=3: alpha >= 1/4 = 0.2500   u*_3 = 1/4;  alpha > u*: False
+  cyclic m=9, k=2: alpha >= 4/9 = 0.4444   u*_2 = 1/3;  alpha > u*: True
+  cyclic m=9, k=3: alpha >= 2/9 = 0.2222   u*_3 = 1/4;  alpha > u*: False
+  brute force alpha*(4,2): LP value 0.400000; exact recheck of witness (support 5): 2/5 = 0.400000  (paper Table 3: 0.400); > u*_2=1/3: True
+== D: Sec. 5.1 LP relaxation optimum as Q varies ==
+  m=3 k=2 (m-k=1): Q=1: 0.3333, Q=2: 0.3333, Q=5: 0.3333, Q=10: 0.3333, Q=100: 0.3333
+  m=4 k=2 (m-k=2): Q=1: 0.8333, Q=2: 1.3333, Q=5: 2.8333, Q=10: 5.3333, Q=100: 50.3333
+  m=5 k=2 (m-k=3): Q=1: 1.0000, Q=2: 1.6667, Q=5: 3.6667, Q=10: 7.0000, Q=100: 67.0000
+  m=5 k=3 (m-k=2): Q=1: 0.7500, Q=2: 1.2500, Q=5: 2.7500, Q=10: 5.2500, Q=100: 50.2500
+== E: negative controls ==
+  (i) gamma on two pairs sharing challenger 0: max coverage 1 (expect 1 > 1/3): True
+  (ii) gamma uniform on 6 pairs with challenger 0: max coverage 1 (expect 1): True
+  (ii') uniform gamma over all 30 pairs: coverage set {Fraction(1, 3)} (expect {1/3}): True
+  (iii) pairs with c in W covered by any ranking: 0 (expect 0), checked 2400 incidences
+  (iv) mutant non-strict comparator covers c-in-W pairs 1200 times (expect > 0): True

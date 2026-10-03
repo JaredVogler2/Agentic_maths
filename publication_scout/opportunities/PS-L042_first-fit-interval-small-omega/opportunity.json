@@ -1,0 +1,21 @@
+{
+ "id": "PS-L042",
+ "slug": "first-fit-interval-small-omega",
+ "title": "First-Fit colouring of interval graphs with small clique number: exact values FF(3), FF(4)",
+ "field": "Combinatorics / on-line graph colouring",
+ "tracks": ["P"],
+ "status": "active",
+ "portfolio_role": "finish",
+ "ladder_level": 7,
+ "label": "VERIFIED_FINITE_RESULT",
+ "created": "2026-10-03",
+ "updated": "2026-10-03",
+ "origin": "lead",
+ "next_gate": "Human review of Lemma C (deep_dive.md 3.1) and check_invariant.c; read Smith 2010 thesis and search for a Li-Wu paper to re-audit novelty of FF(4)=11 (level 8); then a clean-checkout reproduction script",
+ "canonical_paths": ["deep_dive.md", "verification/check_invariant.c", "verification/check_ff_certificate.py", "verification/ff_upper_bfs.py", "verification/ff_upper_bfs2.cpp", "verification/certs/"],
+ "findings": [
+  {"id": "F01", "slug": "lower-bounds-ff2-ff3-ff4-recertified", "title": "Lower bounds FF(2)>=4, FF(3)>=7, FF(4)>=11 re-certified", "label": "REPRODUCED_BASELINE", "date": "2026-10-03"},
+  {"id": "F02", "slug": "ff3-equals-7-certified-upper-bound", "title": "FF(3)<=7 and FF(2)<=4 by complete search with invariant certificate", "label": "VERIFIED_FINITE_RESULT", "date": "2026-10-03"},
+  {"id": "F03", "slug": "ff4-equals-11-certified-upper-bound", "title": "FF(4)<=11 (so FF(4)=11) by complete search with invariant certificate", "label": "VERIFIED_FINITE_RESULT", "date": "2026-10-03"}
+ ]
+}

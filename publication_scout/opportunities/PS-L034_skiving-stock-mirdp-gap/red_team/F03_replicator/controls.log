@@ -1,0 +1,8 @@
+C1 E1: z= 1 float zLP= 2.0238095238095237 cert bound= 85/42 gap~ 1.0238095238095237
+  C1 flagged (bound > z+1): OK
+C1b E2: z= 2 zLP= 2.9523809523809526 gap~ 0.9523809523809526 expected 20/21= 0.9523809523809523
+C2 z-1 mutants flagged: 134 / 200 (only those with true gap > 0 must flag; count reported)
+C3 shrunk duals rejected: 100 / 100
+C4 z cross-check (C++ bitmask DP vs Python recursive): 3000 instances, 0 mismatches
+CONTROLS ok=4 fail=0
+C2 consistency: flagged iff float gap>0; inconsistencies 0

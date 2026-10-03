@@ -1,0 +1,28 @@
+restrict=0 w=2 k=5 REJECT visited_states=66 expanded=66
+ffauto time 0s
+states loaded=66
+w=2 k=5 INVARIANT OK: start states checked=15, transitions checked=260, states=66 -> no wall with colour 5 and clique <= 2
+chkinv exit=0 time 0s
+restrict=0 w=3 k=8 REJECT visited_states=7057 expanded=7057
+ffauto time 0s
+states loaded=7057
+w=3 k=8 INVARIANT OK: start states checked=92, transitions checked=41022, states=7057 -> no wall with colour 8 and clique <= 3
+chkinv exit=0 time 0s
+restrict=0 w=4 k=12 REJECT visited_states=4876733 expanded=4876733
+ffauto time 25s
+states loaded=4876733
+w=4 k=12 INVARIANT OK: start states checked=793, transitions checked=34371727, states=4876733 -> no wall with colour 12 and clique <= 4
+chkinv exit=0 time 63s
+w=4 k=12 reachable_states=4876733 transitions_tried=3867249269 -> REJECT (FF(w) < k)
+bfs2 time 117s
+w=1 k=1 reachable_states=1 transitions_tried=0 -> ACCEPT (colour k forceable)
+w=1 k=2 reachable_states=2 transitions_tried=4 -> REJECT (FF(w) < k)
+w=2 k=4 reachable_states=41 transitions_tried=400 -> ACCEPT (colour k forceable)
+w=2 k=5 reachable_states=66 transitions_tried=990 -> REJECT (FF(w) < k)
+w=3 k=7 reachable_states=3423 transitions_tried=210987 -> ACCEPT (colour k forceable)
+w=3 k=8 reachable_states=7057 transitions_tried=649244 -> REJECT (FF(w) < k)
+w=1 k=2 reachable_states=2 transitions_tried=4 -> REJECT (FF(w) < k)
+w=2 k=4 reachable_states=41 transitions_tried=400 -> ACCEPT (colour k forceable)
+w=2 k=5 reachable_states=66 transitions_tried=990 -> REJECT (FF(w) < k)
+w=3 k=7 reachable_states=3423 transitions_tried=210987 -> ACCEPT (colour k forceable)
+w=3 k=8 reachable_states=7057 transitions_tried=649244 -> REJECT (FF(w) < k)

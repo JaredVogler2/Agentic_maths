@@ -1,0 +1,57 @@
+{
+ "problem": "1D skiving stock problem, Gilmore-Gomory pattern LP (patterns a in Z_+^m, l.a >= L, a not bounded by b)",
+ "gap_definition": "Delta(E) = z_LP - z_IP (Martinovic 2020/2022 Def. 2)",
+ "L": 42,
+ "l": [
+  21,
+  14,
+  6
+ ],
+ "b": [
+  1,
+  2,
+  6
+ ],
+ "zLP": "85/42",
+ "zIP": 1,
+ "gap": "43/42",
+ "lp_primal": [
+  {
+   "pattern": [
+    2,
+    0,
+    0
+   ],
+   "x": "1/2"
+  },
+  {
+   "pattern": [
+    0,
+    3,
+    0
+   ],
+   "x": "2/3"
+  },
+  {
+   "pattern": [
+    0,
+    0,
+    7
+   ],
+   "x": "6/7"
+  }
+ ],
+ "lp_dual": [
+  "1/2",
+  "1/3",
+  "1/7"
+ ],
+ "ip_solution": [
+  [
+   0,
+   1,
+   5
+  ]
+ ],
+ "note": "Martinovic 2020 preprint Remark 1 (first instance), published gap 43/42"
+}
