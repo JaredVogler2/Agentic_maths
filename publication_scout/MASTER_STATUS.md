@@ -87,7 +87,7 @@ Open high-value signals (§9.6): **2026-10-03, PS-L041 F03/F04/F06** (hmxakl): c
 | Agentic_maths | claude/jolly-faraday-9dbplb, -hmxakl, -49ssgh | e4e1c676, 5ef55069, 0dd5f1c4 | live at 16:22; left to their runs | 2026-10-03 (ajtslt) |
 
 ## Strongest surviving result
-**Randomized-run update (PS-L065):** the complete r=6,n=21 artifact was recovered into status: 23,846/23,846 shapes have four-character certificates, with 120 independent checks + 120 negative controls. New F06 reduces the generic r=6 induction to the <=8-cherry class: any tree with >=9 cherries has five pairwise 3-separated cherries and reduces n -> n-5. Ladder stays 3 pending hostile proof audit and prior-art review.
+**Randomized-run update (PS-L065):** n=21 recovered: 23,846/23,846 shapes have certificates (120 independent checks + 120 controls). F06 reduces >=9-cherry trees by n->n-5; full Bordewich-Semple 2015 audit confirms the induction architecture has r=4 prior art. F07 compresses the remaining <=8-cherry class to **12 reduced skeleton topologies** with <=13 integer path-length parameters. Ladder stays 3 pending hostile proof/census audit.
 
 Theorem M (PS-L055): candidate answer to MPS open problem (1), `EXPERT_REVIEW_READY` since 2026-10-03 (run 49ssgh), pending expert review.
 Newest terminal package: PS-L025 Theorem A/A′ (four-worker bucket brigades with decreasing speeds; partial answer to ADLM 2026 Sec. 3.3), `EXPERT_REVIEW_READY` 2026-10-03 (ajtslt).
