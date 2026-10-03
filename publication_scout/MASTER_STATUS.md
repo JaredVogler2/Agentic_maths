@@ -42,3 +42,8 @@ Branch research/2026-10-02-mps-extension; research and audit completed, integrat
 PS-L055 F02 adds lengths 61t and 65t, with minima (31t+1)/2 and (33t+1)/2. Level remains 7; no efficiency improvement or standalone novelty claim. Six better-ratio searches returned UNKNOWN. Exact plan and definition checks pass.
 MathOverflow answer 499017 is reachable through its direct answer URL; the full citation audit is still outstanding.
 Other portfolio states above are unchanged. Highest-value next tasks remain novelty audit, Lean gadget formalization and P03 leaf 11. Open governance PR #134 was inspected but not merged by this block.
+
+
+## Latest continuation: Codex scouting block, 2026-10-03 UTC
+
+Five requested scouting agents were dispatched but all hit the platform usage cap before returning. A direct primary-source scan produced ten provisional candidates (SC-01–SC-10) in LITERATURE/CODEX_SCOUT_2026-10-03.md: IHTC-2024 exact decomposition, open-energy solver sensitivity, ERCOT RTC+B, BESS model fidelity, FD-Bench, RealPDEBench, HydroGym, ProOPF verification, stochastic-OR benchmark sensitivity, and CA-RCPSP calendar ablations. These are provisional candidates, not new discoveries or PS-Lnnn leads; no opportunity folders were created. The next gate is a 48-hour pilot plus direct novelty check. Existing lead count remains 56.
