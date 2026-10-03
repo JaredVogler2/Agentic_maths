@@ -1,6 +1,55 @@
 [
  {
   "canonical_paths": [
+   "deep_dive.md",
+   "verification/check_invariant.c",
+   "verification/check_ff_certificate.py",
+   "verification/ff_upper_bfs.py",
+   "verification/ff_upper_bfs2.cpp",
+   "verification/certs/"
+  ],
+  "created": "2026-10-03",
+  "field": "Combinatorics / on-line graph colouring",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "REPRODUCED_BASELINE",
+    "slug": "lower-bounds-ff2-ff3-ff4-recertified",
+    "title": "Lower bounds FF(2)>=4, FF(3)>=7, FF(4)>=11 re-certified"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "ff3-equals-7-certified-upper-bound",
+    "title": "FF(3)<=7 and FF(2)<=4 by complete search with invariant certificate"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "ff4-equals-11-certified-upper-bound",
+    "title": "FF(4)<=11 (so FF(4)=11) by complete search with invariant certificate"
+   }
+  ],
+  "folder": "opportunities/PS-L042_first-fit-interval-small-omega",
+  "id": "PS-L042",
+  "label": "VERIFIED_FINITE_RESULT",
+  "ladder_level": 7,
+  "next_gate": "Human review of Lemma C (deep_dive.md 3.1) and check_invariant.c; read Smith 2010 thesis and search for a Li-Wu paper to re-audit novelty of FF(4)=11 (level 8); then a clean-checkout reproduction script",
+  "origin": "lead",
+  "portfolio_role": "finish",
+  "slug": "first-fit-interval-small-omega",
+  "status": "active",
+  "title": "First-Fit colouring of interval graphs with small clique number: exact values FF(3), FF(4)",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
+ },
+ {
+  "canonical_paths": [
    "research/P05_MPS1_CONSTRUCTION_2026-10-02.md",
    "research/P05_MPS1_REDTEAM_2026-10-02.md",
    "research/P05_MPS1_EXPLORATION_2026-10-02.md",
@@ -264,6 +313,55 @@
   "updated": "2026-10-02"
  },
  {
+  "canonical_paths": [],
+  "created": "2026-10-03",
+  "field": "Operations research / cutting and packing (skiving stock, dual bin packing)",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "OPEN_CONFIRMED_AS_OF_20261003",
+    "slug": "openness-audit",
+    "title": "MIRDP open as of 2026-10-03; largest SSP gap in print found is 1.1795 (Kartak-Ripatti 2019), not 1.2"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "REPRODUCED_BASELINE",
+    "slug": "reproduce-remark1-gaps",
+    "title": "Exact certified reproduction of published SSP gaps 43/42 and 20/21"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "OBSERVED_PATTERN",
+    "slug": "no-gap-above-one-small-region",
+    "title": "No SSP instance with gap > 1 for L <= 16 and at most 8 items (single implementation)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F04",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "annealing-gap-eleven-tenths",
+    "title": "Guided search reaches certified gap 11/10, below the record 1.1795"
+   }
+  ],
+  "folder": "opportunities/PS-L034_skiving-stock-mirdp-gap",
+  "id": "PS-L034",
+  "label": "REPRODUCED_BASELINE",
+  "ladder_level": 2,
+  "next_gate": "Obtain Kartak-Ripatti JOGO 2019 and Pesquisa Op. 2019 full texts (instance data; human library access) and re-certify the 1.1795 instance with verification/check_certificate.py; then a C++ port of the evaluator for a dominance-cut guided search; done when either a certified gap > 1.1795 exists or 5 CPU-hours of guided search stay below 1.15 (then PARK)",
+  "origin": "lead",
+  "portfolio_role": "exploratory",
+  "slug": "skiving-stock-mirdp-gap",
+  "status": "active",
+  "title": "MIRDP for the 1D skiving stock problem: instances with gap z_LP - z_IP above the largest known (1.1795)",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
+ },
+ {
   "canonical_paths": [
    "research/P05_EXPERT_REVIEW_PACKET.md",
    "research/P05_AUTONOMOUS_HANDOFF_CHECKLIST.md",
@@ -344,6 +442,69 @@
    "O"
   ],
   "updated": "2026-10-02"
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-03",
+  "field": "Computational social choice / multiwinner voting",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "OPEN_CONFIRMED_AS_OF_20261003",
+    "slug": "dimension-four-open-as-of-20261003",
+    "title": "Existence of an election of Condorcet dimension >= 4 is open as of 2026-10-03"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "REPRODUCED_BASELINE",
+    "slug": "geist-dimension-three-profile-reproduced",
+    "title": "Definition-level checker reproduces Geist's 6x6 dimension-3 profile; search method rediscovers one"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "PROOF_DRAFT",
+    "slug": "simplified-dual-conjecture-trivial-and-non-implying",
+    "title": "Simplified dual conjecture of arXiv:2604.19851 has value 1/(k+1) and does not imply size-k Condorcet winning sets"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F04",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "no-dimension-four-up-to-seven-candidates-certified",
+    "title": "Every election with at most 7 candidates has a Condorcet winning set of size 3 (exact certificate)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F05",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "cyclic-profiles-no-dimension-four-up-to-ten-candidates",
+    "title": "No rotation-invariant (cyclic) profile on 8, 9 or 10 candidates has Condorcet dimension >= 4; cyclic dimension-3 profile on 7 candidates"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F06",
+    "label": "EXPERIMENTAL_SIGNAL",
+    "slug": "m8-general-search-incomplete",
+    "title": "General m = 8 search: no certificate yet (run killed at ~30 CPU-min); orbit pruning estimated to cut the tree ~6x, to ~2.4e4 nodes"
+   }
+  ],
+  "folder": "opportunities/PS-L039_condorcet-dimension-four",
+  "id": "PS-L039",
+  "label": "VERIFIED_FINITE_RESULT",
+  "ladder_level": 4,
+  "next_gate": "Owner decision on notifying the 2604.19851 authors about F03 (draft in STATUS.md); orbit-pruned m = 8 general search in <=20-min shards, merged tree checked by verification/check_tree.py and red_team/F04_replicator/rt_check_tree.py",
+  "origin": "lead",
+  "portfolio_role": "exploratory",
+  "slug": "condorcet-dimension-four",
+  "status": "parked",
+  "title": "Is there an election of Condorcet dimension 4? (certified small-m and cyclic-class stepping stones)",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
  },
  {
   "canonical_paths": [
