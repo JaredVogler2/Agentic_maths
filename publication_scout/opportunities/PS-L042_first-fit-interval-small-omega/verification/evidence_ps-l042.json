@@ -1,0 +1,107 @@
+{
+  "opportunity": "PS-L042_first-fit-interval-small-omega",
+  "claim": "FF(2)=4, FF(3)=7, FF(4)=11 (First-Fit on interval graphs, clique number w), conditional on Lemma C",
+  "status": "PASS",
+  "failed_stage": null,
+  "commit": "90fe9d7f669075e44b4e3b8e13cb8afc936e3a3d",
+  "worktree_dirty_in_opportunity": true,
+  "utc_finished": "2026-10-03T13:33:54Z",
+  "runtime_seconds": 325,
+  "toolchain": {
+    "python3": "3.11.15",
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "g++": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "platform": "Linux-6.18.44-fc-v64-x86_64-with-glibc2.39"
+  },
+  "stages": [
+    {
+      "stage": "S0_toolchain",
+      "result": "PASS",
+      "seconds": 1,
+      "checked": "13 tools + networkx present"
+    },
+    {
+      "stage": "S1_manifest",
+      "result": "PASS",
+      "seconds": 0,
+      "checked": "15/15 frozen files hash-identical"
+    },
+    {
+      "stage": "S2_build",
+      "result": "PASS",
+      "seconds": 6,
+      "checked": "3 binaries built"
+    },
+    {
+      "stage": "S3_lower_certs",
+      "result": "PASS",
+      "seconds": 29,
+      "checked": "4 certificates (8+19+118+4909 intervals) accepted; 3x(w-1,k+1,200 mutations, top-deletion) controls"
+    },
+    {
+      "stage": "S4_verify_publication_py",
+      "result": "PASS",
+      "seconds": 93,
+      "checked": "3 lower certs, 3 invariants (66+7057+4876733 states, 260+41022+34371727 transitions), 2 corrupt + 10 malformed + 3 positive controls"
+    },
+    {
+      "stage": "S5_regen_and_frozen",
+      "result": "PASS",
+      "seconds": 30,
+      "checked": "3 regenerated invariants (66/7057/4876733 distinct states); 2 committed invariants sorted-identical and re-checked"
+    },
+    {
+      "stage": "S6_negative_controls",
+      "result": "PASS",
+      "seconds": 30,
+      "checked": "13 corruptions rejected (11 script controls incl. 2 on the FF(4) invariant + C8,C9); C10 + genuine w3k8 accepted"
+    },
+    {
+      "stage": "S7_independent_bfs",
+      "result": "PASS",
+      "seconds": 136,
+      "checked": "12 small cases (2 implementations) + exact (4,12): 4876733 states, REJECT, equal to the invariant size"
+    },
+    {
+      "stage": "S8_evidence",
+      "result": "PASS",
+      "seconds": 0,
+      "checked": "evidence JSON"
+    }
+  ],
+  "counts": {
+    "manifest_files_ok": 15,
+    "cert_w2k4_intervals": 8,
+    "cert_w3k7_intervals": 19,
+    "cert_w4k11_min_intervals": 118,
+    "cert_w4k11_intervals": 4909,
+    "ff4_invariant_states": 4876733,
+    "ff4_invariant_start_states": 793,
+    "ff4_invariant_transitions": 34371727,
+    "ff3_invariant_states": 7057,
+    "ff3_invariant_transitions": 41022,
+    "ff2_invariant_states": 66,
+    "ff4_invariant_sorted_sha256": "cec137674fcae8b45f7eb83bce043ec6d0504d809bea89e24da911f386875588",
+    "negative_controls_rejected": 13,
+    "bfs2_w4k12_states": 4876733,
+    "bfs2_w4k12_transitions_tried": 3867249269
+  },
+  "sha256_manifest_files": {
+    "certs/invariant_w2k5.txt": "c50de2dc6af7102d104092117a43c7bafbfc2fbdd510db922aa37970cd946a9c",
+    "certs/invariant_w3k8.txt": "78a5cbc0340d95abae9a2f81617273aad318f1e596b6294b4d237edaf9be0965",
+    "certs/w2k4.json": "c9b2e1459361a6ec3a49da0940cefe40ac8388739bc5ca092d10d7b5ef8c1e1d",
+    "certs/w3k7.json": "8e223ad902a7f68162db0f7d3266881671166ff6b51ec458a6707eba66c7d2ea",
+    "certs/w4k11.json": "5d9f2ea826967a4e619a89e15071cf53cf99fd6a3dffd5f28198fbb547d157d3",
+    "certs/w4k11_min.json": "0f9616cccaf2f99e26de3b068296837f2f938b8b2bf5684f7c8e1236875645a7",
+    "check_invariant.c": "a89bfe227f23b8a9535fbe14e8bddeed7b41e686cb2d1d5ac91c5135fa4ff228",
+    "check_ff_certificate.py": "08149049250de50442fead9619d64763c23cb62c767c643d28815266dfbbaba1",
+    "verify_publication.py": "b6964358f2ee7f6a5cd1bedd72d96644fd332442078bf2c927fc19ff9c1cf692",
+    "ff_upper_bfs.py": "49702c04d0d08b2ca5bdbf5d0154fcb7b0cff5e3b408065dd13babe1b1710753",
+    "ff_upper_bfs2.cpp": "4e1a4ce35cd7fda2fcefc1fa373dffba48c081cf9da80313e4b1e30f358b4eb6",
+    "closure_dump.py": "ff81a6a9ac229d9d7966a38a007067845eac995efeb3e776a6c2855e278a2c48",
+    "invariant_negative_controls.sh": "9600894da83d748b0df3bc55d41faee74057bcd40bc2402b64c4c83a1f35936a",
+    "../work/A2_automaton/ffauto.cpp": "b622eccc50467b183db67442aa339b0f3ec0746f01feb362bce1bf501480ef3c",
+    "verify_publication.sh": "cc589a1649b9114e51e8df558dbc630866ebbe3952dfde8b618d6ef252bf92bb"
+  },
+  "scope_note": "computational gate only; novelty and human review of Lemma C are not checked"
+}
