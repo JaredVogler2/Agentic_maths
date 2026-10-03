@@ -1,0 +1,46 @@
+# PS-L007 sources (accessed 2026-10-03)
+
+Inspection levels: full text = the arXiv PDF was downloaded and the relevant sections were read (pdftotext); abstract;
+metadata; snippet. PDFs were not committed (license); their SHA-256 hashes are given so the exact version read can be
+identified.
+
+| # | authors, year | title | venue | id / URL | inspection | peer reviewed | relevance |
+|---|---|---|---|---|---|---|---|
+| S1 | M. Böhm, B. Simon, 2020 (arXiv v2) / 2022 (journal) | Discovering and Certifying Lower Bounds for the Online Bin Stretching Problem | Theor. Comput. Sci. 938:1–15 (2022), per the reference list of S6 | arXiv:2001.01125v2, sha256 00e4b336…5b90 | full text (§1, Tables 1–5, §3.6) | yes (TCS) | LB 112/82 = 56/41 for m = 3; 19/14 for m = 4..8; Coq certification; Tables 3–4 timings (19/14, m = 3: 2 s; m = 4: 18 s parallel) |
+| S2 | A. Lhomme, O. Romane, N. Catusse, N. Brauner, 2022 | Online bin stretching lower bounds: Improved search of computational proofs | arXiv preprint (v2); journal version not found | arXiv:2207.04931v2, sha256 4ad76234…9128 | full text (§1–2, Table 1, §5 Table 2, §6) | not established | Theorem 5.1: LB 15/11 for m = 6, 7, 8; Table 2: 30/22 and 34/25 NOT found for m = 4 (granularity 22, 25); m = 8 took 1 h on an i5-4690 |
+| S3 | M. Lieskovský, 2022 / 2024 | Better Algorithms for Online Bin Stretching via Computer Search | arXiv:2201.12393v1 (2022); LATIN 2024, LNCS 14578, pp. 241–253, doi:10.1007/978-3-031-55598-5_16 | arXiv:2201.12393, sha256 e0a63828…b9b0; LATIN bib at latintcs.org/bib/l24-p1-241-253.txt | full text of arXiv v1; LATIN version NOT read (Springer paywall); bib metadata read | LATIN: yes | arXiv: UB 31/22 (m = 4), 23/16 (m = 5), 19/13 (m = 6); granularities 22/16/13, 51/33/27 h on a Xeon E5-2630 v3 with 126 GB RAM |
+| S4 | M. Böhm, M. Lieskovský, S. Schmitt, J. Sgall, R. van Stee, 2024 | Improved online load balancing with known makespan | arXiv preprint | arXiv:2407.08376v1, sha256 7e98a548…56cd | full text of intro table (p. 2–3) and reference list | not established | UB 139/93 < 1.495 for sufficiently large m. Intro table (citing LATIN 2024 version of S3): UB 1.393 (m = 4), 1.410 (m = 5), 1.429 (m = 6), 1.455 (m = 7), 1.462 (m = 8); LB 1.365 (m = 3), 1.357 (m = 4, 5), 1.363 (m = 6..8). Exact fractions of the LATIN UBs not seen. |
+| S5 | A. Lhomme, N. Catusse, N. Brauner, 2024 | Computational bounds on randomized algorithms for online bin stretching | arXiv preprint | arXiv:2405.19071v1, sha256 285f3b6a…f7 | full text skimmed (abstract, Fig. 1 caption, Thm 4.5) | not established | randomized variant; shows the Grenoble group is still active (2024) |
+| S6 | A. Lhomme, N. Catusse, N. Brauner, 2025 | On the convergence of computational methods for the online bin stretching problem | arXiv preprint | arXiv:2506.17271v1, sha256 e470293…b8e5 | full text of §1, Thm 2.4 and remark | not established | proves convergence of the lower/upper-bound game values with granularity; remark (p. 8): "the best known lower bound for 4 bins is 19/14" (as of 2025-06) |
+| S7 | M. Böhm, J. Sgall, R. van Stee, P. Veselý, 2014 / 2017 | Online Bin Stretching with Three Bins | J. Scheduling 20(6):601–621 (2017) per S4's references | arXiv:1404.5569v3, sha256 4168cc67…5375 | full text (§3.5–3.6, Table 1) | yes | UB 11/8 for m = 3; LB 45/33 (m = 3), 19/14 (m = 4, 5); computer search; Table 1 timings |
+| S8 | M. Böhm, J. Sgall, R. van Stee, P. Veselý, 2016 / 2017 | A Two-Phase Algorithm for Bin Stretching with Stretching Factor 1.5 | J. Comb. Optim. 34(3):810–828 (2017) per S4 | arXiv:1601.08111 | abstract | yes | UB 3/2 for every m |
+| S9 | M. Böhm, 2023 | binstretch README ("Lower bounds for Online Bin Stretching", table "as of 2023-06-29") | GitHub | https://raw.githubusercontent.com/bohm/binstretch/master/README.md (snapshot: `binstretch_README_snapshot_20261003.md`) | full text of README | no | **claims unpublished results:** 41/30 for m = 3 (granularity 164/120, "verified by Coq"); 19/14 for m = 9–12 ("currently not verified") |
+| S10 | A. Lhomme (repo owner), n.d. | Lower-bound-for-online-bin-stretching README | GitHub | https://raw.githubusercontent.com/lhommeant/Lower-bound-for-online-bin-stretching/main/README.md | full text of README | no | public search code for S2; 15/11 trees for m = 6, 7 in dot format; "The lower bound 15/11 for 8 bins is being certified right now" (contradicts S9's "verified by Coq independently" for 6–8; unresolved). No LICENSE file found (404). |
+| S11 | M. Gabay, N. Brauner, V. Kotov, 2017 | Improved lower bounds for the online bin stretching problem | 4OR 15(2):183–199 | (reference list of S4) | metadata only — UNVERIFIED beyond S1/S4 citations | yes | 19/14 for m = 3 (and 4) |
+| S12 | H. Kellerer, V. Kotov, M. G. Speranza, Zs. Tuza, 1997 | Semi on-line algorithms for the partition problem | Oper. Res. Lett. 21(5):235–242 | (reference list of S4) | metadata only | yes | 4/3 tight for m = 2 |
+| S13 | Y. Azar, O. Regev, 2001 | On-line bin-stretching | Theor. Comput. Sci. 268(1):17–41 | (reference list of S4) | metadata only | yes | problem introduced; LB 4/3 for all m ≥ 2 |
+| S14 | A. Lhomme, 2025 (defended 2025-12-08; HAL deposit 2026-08-31) | Computing theoretical bounds for online problems and application to bin stretching | PhD thesis, Université Grenoble Alpes, NNT 2025GRALM064 (dir. N. Brauner, N. Catusse) | HAL tel-05732592, https://theses.hal.science/tel-05732592 ; PDF sha256 86bd853e…7996 (127 pp.) | full text, relevant parts (§1.3 state of the art, Table 2.1 and §2.2 experiments, §3 remark on convergence, Ch. 6 perspectives); found by the red team, re-read by the finalizer 2026-10-03 (keyword search + the passages quoted) | defended thesis (not journal peer review) | **no new deterministic LB** beyond 15/11 (m = 6–8) — Table 2.1 equals S2 Table 2 (30/22, 34/25 "No" for m = 4; 15/11 "Yes" for m = 6, 7, 8 in 14 s, 1 min 52 s, 1 h on an Intel Core i5-4690 with 16 GB RAM); quotes Lieskovský LATIN 2024 UBs exactly: "39/28 for 4 bins, 31/22 for 5 bins, 20/14 for 6 bins, 16/11 for 7 bins and 19/13 for 8 bins" (secondary source for S3-LATIN); Ch. 6: "The bin stretching problem is still open for 3 bins"; says ROCQ certification of "our results" is online but does not address m = 8 separately. Shows Grenoble activity Dec 2025 / Aug 2026. |
+| S15 | M. Böhm, 2018/2019 | Online Bin Stretching: Algorithms and Computer Lower Bounds | PhD dissertation, Charles University, Prague | https://dspace.cuni.cz/handle/20.500.11956/104422 (repository record dated 2019-01-09) | metadata only (repository landing page title/abstract fetched 2026-10-03; not read) | dissertation | predates S1 (2020/22), S2 (2022), S9 (2023); unlikely to change the table |
+| S16 | Grenoble group deposits, 2025 | SSRN versions of S5 ("Computational Bounds on Randomized Algorithms for Online Bin Stretching", doi:10.2139/ssrn.5327302, Crossref created 2025-06-27) and S6 ("On the Convergence of Computational Methods for the Online Bin Stretching Problem", doi:10.2139/ssrn.5364980, created 2025-07-24); HAL deposits of S2 (hal-05319661, 2025-10-17), S5 (hal-05319673, 2025-10-17), S6 (hal-05125467, 2025-06-23) | SSRN / HAL | as given | metadata only (Crossref API and HAL API, 2026-10-03) | no | SSRN deposits suggest journal submissions of S5/S6 are under way; no new small-m bound in any title/metadata |
+
+## Searches run (2026-10-03)
+- arXiv API: `all:"bin stretching"` (sorted by date; newest hit arXiv:2506.17271, 2025-06-11), `abs:"bin stretching"`,
+  `all:"known makespan"`, `all:"stretching factor"` (no relevant hits after 2025-06), `au:Bohm_Martin`, `au:Lhomme`,
+  `au:Lieskovsky` (latest relevant: 2407.08376 and 2506.17271; Lhomme's 2025-11 preprint is on robust selection, not
+  bin stretching).
+- WebSearch: Lieskovský LATIN 2024; "bin stretching" 2025/2026 Böhm 41/30 / 9 bins; Lhomme thesis Grenoble;
+  Lieskovský dissertation. Nothing newer than 2025-06 found.
+- BLOCKED: dblp API (connection reset), OpenAlex (HTTP 429), Semantic Scholar (HTTP 429): the forward-citation search
+  of S1/S2 could not be done through an index; GitHub HTML pages and the GitHub API for bohm/binstretch and
+  lhommeant/... (HTTP 403 in this session), so the date of last commit is unknown; Springer full texts (LATIN 2024,
+  TCS 2022, 4OR 2017) not read; no thesis by Lhomme or Lieskovský located (deep-dive pass — corrected below).
+
+## Finalizer additions (2026-10-03, after red-team report `red_team/RED_TEAM_2026-10-03.md`)
+- HAL API `q="bin stretching"` sorted by deposit date: 13 hits, newest tel-05732592 (S14, deposited 2026-08-31,
+  defended 2025-12-08), then hal-05319673 / hal-05319661 (2025-10-17), hal-05125467 (2025-06-23); no title announces a
+  new small-m bound. S14 PDF re-downloaded by the finalizer; SHA-256 equals the red team's; quoted passages checked
+  (UB list p. ~10 §1.3; Table 2.1 p. 50–51; Ch. 6 "still open for 3 bins"). PDF not kept in the folder.
+- Crossref API for doi:10.2139/ssrn.5327302 and doi:10.2139/ssrn.5364980: titles and creation dates confirmed (S16).
+- dspace.cuni.cz handle 20.500.11956/104422: landing page fetched (HTTP 200), title confirmed (S15).
+- Still not located: a Lieskovský thesis. Still BLOCKED: LATIN 2024 / TCS 2022 full texts (paywall), GitHub commit
+  history.

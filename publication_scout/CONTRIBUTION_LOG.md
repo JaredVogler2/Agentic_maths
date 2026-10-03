@@ -110,3 +110,16 @@ annealing method, the four record instances (420, 1855, 9936, 37622) and the gen
 the van den Berg–Ermakov growth-process comparison, the box certificate for 0.556788 and Theorem A write-up; F02
 reproduction; F03 ceilings. PS-L030 F01 recomputation on the Cook–Hougardy–Petrich complete lists. First commits: see
 the daily report section "Run 19:22 UTC (claude/jolly-faraday-v8tfe7)". Nothing disclosed publicly; nobody contacted.
+
+**2026-10-03, run `claude/jolly-faraday-rc4neg` (scheduled; randomized draw, seed prefix `0b48b889e111ca4c`).** AI agents
+(one workflow: three discovery agents, three red teams, three finalizers) generated:
+* PS-L007: an exact online-bin-stretching minimax solver and a stdlib adversary-tree checker reproducing 4/3 (m = 2, 3)
+  and 19/14 (m = 3, 4) (F01); the dated openness/competition audit, including the Lhomme 2025 thesis (F02); a
+  negative feasibility observation (F03). PARK.
+* PS-L014: identification of the 4 CV and 4 RG30 instances still open (Coelho–Vanhoucke 2026, workbook v6, portal)
+  (F01); a CP-SAT/SAT reproduction (F02); a negative closure attempt on all 8 (F03). KILL.
+* PS-L081: open-tool reproduction of Gusev et al. 2023 SrTiO3/spinel certified optima (F01, F02, F07); two ipcsp
+  code-level discrepancies (F04 self-image weight, F05 orbit files) and a negative/structural observation (F03, F08);
+  dated openness audit (F06). PARK.
+* `tools/build_candidate_matrix.py` (bootstrap step 6).
+No human review yet. Nobody was contacted and nothing was made public. Track P/O only; no invention element.
