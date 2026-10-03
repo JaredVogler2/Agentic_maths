@@ -1,0 +1,45 @@
+== C1 (upper, n=2, k=2) F,F0,Fu in P2(1,c2,[0,M]): true; G ok (mean rho<1, >=0): true; F0<=3cx F<=3cx Fu (exact sup_t): true
+  n=1: Spitzer==DP mean: true; E[W1]-E[W2] = 3/115 ~ 0.02608695652; E[W1^2]-E[W2^2] = -1/920 ~ -0.001086956522
+    t=0: psi1-psi2 = -1/920 ~ -0.001086956522  (>0 means (33) fails even under a t>=0 reading)
+    mean mis-ordered -> t*=-49/48 ~ -1.020833333: psi1(t*)-psi2(t*) = 6/115 ~ 0.05217391304 (closed form d2-2t*d1 agrees: true); sup_t unbounded: true
+  n=2: Spitzer==DP mean: true; E[W1]-E[W2] = 2735/64009 ~ 0.04272836632; E[W1^2]-E[W2^2] = 163767/64009000 ~ 0.002558499586
+    t=0: psi1-psi2 = 163767/64009000 ~ 0.002558499586  (>0 means (33) fails even under a t>=0 reading)
+    mean mis-ordered -> t*=-1 ~ -1.000000000: psi1(t*)-psi2(t*) = 5633767/64009000 ~ 0.08801523223 (closed form d2-2t*d1 agrees: true); sup_t unbounded: true
+  neg control (F := F0): sup_t D = 0 -> no violation: true
+== C2 (lower, n=2, k=2) F,F0,Fu in P2(1,c2,[0,M]): true; G ok (mean rho<1, >=0): true; F0<=3cx F<=3cx Fu (exact sup_t): true
+  n=1: Spitzer==DP mean: true; E[W1]-E[W2] = 3/70 ~ 0.04285714286; E[W1^2]-E[W2^2] = -9/2800 ~ -0.003214285714
+    t=0: psi1-psi2 = -9/2800 ~ -0.003214285714  (>0 means (33) fails even under a t>=0 reading)
+    mean mis-ordered -> t*=-83/80 ~ -1.037500000: psi1(t*)-psi2(t*) = 3/35 ~ 0.08571428571 (closed form d2-2t*d1 agrees: true); sup_t unbounded: true
+  n=2: Spitzer==DP mean: true; E[W1]-E[W2] = 112128/1677025 ~ 0.06686125729; E[W1^2]-E[W2^2] = 7341/3354050 ~ 0.002188697247
+    t=0: psi1-psi2 = 7341/3354050 ~ 0.002188697247  (>0 means (33) fails even under a t>=0 reading)
+    mean mis-ordered -> t*=-1 ~ -1.000000000: psi1(t*)-psi2(t*) = 455853/3354050 ~ 0.1359112118 (closed form d2-2t*d1 agrees: true); sup_t unbounded: true
+  neg control (F := Fu): sup_t D = 0 -> no violation: true
+== C3a (upper, n=2, k=3) F,F0,Fu in P2(1,c2,[0,M]): true; G ok (mean rho<1, >=0): true; F0<=3cx F<=3cx Fu (exact sup_t): true
+  n=1: Spitzer==DP mean: true; E[W1]-E[W2] = 458/103785 ~ 0.004412969119; E[W1^2]-E[W2^2] = -223/1037850 ~ -0.0002148672737
+    t=0: psi1-psi2 = -223/1037850 ~ -0.0002148672737  (>0 means (33) fails even under a t>=0 reading)
+    mean mis-ordered -> t*=-9383/9160 ~ -1.024344978: psi1(t*)-psi2(t*) = 916/103785 ~ 0.008825938238 (closed form d2-2t*d1 agrees: true); sup_t unbounded: true
+  n=2: Spitzer==DP mean: true; E[W1]-E[W2] = 368902025249/58649871295125 ~ 0.006289903406; E[W1^2]-E[W2^2] = 146353044631/488748927459375 ~ 0.0002994442267
+    t=0: psi1-psi2 = 146353044631/488748927459375 ~ 0.0002994442267  (>0 means (33) fails even under a t>=0 reading)
+    mean mis-ordered -> t*=-1 ~ -1.000000000: psi1(t*)-psi2(t*) = 1716741854213/133295162034375 ~ 0.01287925104 (closed form d2-2t*d1 agrees: true); sup_t unbounded: true
+  neg control (F := F0): sup_t D = 0 -> no violation: true
+== C3b (upper, n=3, k=4) F,F0,Fu in P2(1,c2,[0,M]): true; G ok (mean rho<1, >=0): true; F0<=3cx F<=3cx Fu (exact sup_t): true
+  n=1: Spitzer==DP mean: true; E[W1]-E[W2] = 458/103785 ~ 0.004412969119; E[W1^2]-E[W2^2] = -223/1037850 ~ -0.0002148672737
+    t=0: psi1-psi2 = -223/1037850 ~ -0.0002148672737  (>0 means (33) fails even under a t>=0 reading)
+    mean mis-ordered -> t*=-9383/9160 ~ -1.024344978: psi1(t*)-psi2(t*) = 916/103785 ~ 0.008825938238 (closed form d2-2t*d1 agrees: true); sup_t unbounded: true
+  n=3: Spitzer==DP mean: true; E[W1]-E[W2] = 94968902588639851/13391349163202005875 ~ 0.007091809901; E[W1^2]-E[W2^2] = 22494838052073487/22318915272003343125 ~ 0.001007882228
+    t=0: psi1-psi2 = 22494838052073487/22318915272003343125 ~ 0.001007882228  (>0 means (33) fails even under a t>=0 reading)
+    mean mis-ordered -> t*=-1 ~ -1.000000000: psi1(t*)-psi2(t*) = 1017173540042618971/66956745816010029375 ~ 0.01519150203 (closed form d2-2t*d1 agrees: true); sup_t unbounded: true
+  neg control (F := F0): sup_t D = 0 -> no violation: true
+== C4 (lower, n=3, k=3) F,F0,Fu in P2(1,c2,[0,M]): true; G ok (mean rho<1, >=0): true; F0<=3cx F<=3cx Fu (exact sup_t): true
+  n=1: Spitzer==DP mean: true; E[W1]-E[W2] = 42264873/17794400000 ~ 0.002375178315; E[W1^2]-E[W2^2] = -2662686999/1779440000000 ~ -0.001496362338
+    t=0: psi1-psi2 = -2662686999/1779440000000 ~ -0.001496362338  (>0 means (33) fails even under a t>=0 reading)
+    mean mis-ordered -> t*=-263/200 ~ -1.315000000: psi1(t*)-psi2(t*) = 42264873/8897200000 ~ 0.004750356629 (closed form d2-2t*d1 agrees: true); sup_t unbounded: true
+  n=3: Spitzer==DP mean: true; E[W1]-E[W2] = 1251438751878285415638379/292556981896358400000000000 ~ 0.004277589767; E[W1^2]-E[W2^2] = -163589418872376348620192533/190162038232632960000000000000 ~ -0.0008602632807
+    t=0: psi1-psi2 = -163589418872376348620192533/190162038232632960000000000000 ~ -0.0008602632807  (>0 means (33) fails even under a t>=0 reading)
+    mean mis-ordered -> t*=-45370595147711714490791/41225207851449992152900 ~ -1.100554673: psi1(t*)-psi2(t*) = 1251438751878285415638379/146278490948179200000000000 ~ 0.008555179533 (closed form d2-2t*d1 agrees: true); sup_t unbounded: true
+  neg control (F := Fu): sup_t D = 0 -> no violation: true
+control A<=st B: sup D=0 (expect <=0)
+control B vs A (means 2>1): unbounded=true (expect true)
+control point mass 1 vs {0,2}: sup D=0 (expect 0)
+boundary (t>=0 reading): X1=1, X2={0:.9,4:.1}: psi1<=psi2 at t>=0 grid pts: true; over all t in R unbounded: true
+COUNTS {"certs":5,"P2checks":15,"cx3checks":10,"spitzerVsDP":20,"meanViol":10,"def33ViolExplicitT":10,"t0checks":10,"negControls":7,"negControlFails":0,"boundary":2}

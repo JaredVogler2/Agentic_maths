@@ -1,0 +1,16 @@
+(1) exact identity E[W_n] = sum_{j<=n} E[S_j^+]/j (Spitzer, finite n):
+   n=1: Lindley 1/4  series 1/4  equal: True
+   n=2: Lindley 391/968  series 391/968  equal: True
+   n=3: Lindley 987/1936  series 987/1936  equal: True
+   n=4: Lindley 275159/468512  series 275159/468512  equal: True
+   n=1: Lindley 63/212  series 63/212  equal: True
+   n=2: Lindley 3213/5618  series 3213/5618  equal: True
+   n=3: Lindley 491841/595508  series 491841/595508  equal: True
+   n=4: Lindley 8369865/7890481  series 8369865/7890481  equal: True
+(2) float Spitzer series for kappa_1..3 (sanity check against the rigorous values):
+   upper-F (a)/(c)-upper, violating         kappa1=E[W]=4.6008961031 kappa2=33.53821034 kappa3=404.163003  ->  E[W^2]=54.70645530 E[W^3]=964.473362  (J=2526)
+   upper-F (a)/(c)-upper, (F_0,G_u)         kappa1=E[W]=4.6003622075 kappa2=33.54153497 kappa3=404.232805  ->  E[W^2]=54.70486741 E[W^3]=964.501429  (J=2526)
+   upper-G (b)/(c)-upper, violating         kappa1=E[W]=1.7495662223 kappa2=5.25604611 kappa3=26.006361  ->  E[W^2]=8.31702807 E[W^3]=58.949154  (J=1075)
+   upper-G (b)/(c)-upper, (F_0,G_u)         kappa1=E[W]=1.7487491971 kappa2=5.25730708 kappa3=26.016382  ->  E[W^2]=8.31543084 E[W^3]=58.945408  (J=1075)
+   LG n=2 cert (b)/(c)-lower, violating     kappa1=E[W]=5.8255666025 kappa2=40.79061266 kappa3=523.301135  ->  E[W^2]=74.72783890 E[W^3]=1433.889999  (J=3482)
+   LG n=2 cert (b)/(c)-lower, (F_u,G_0)     kappa1=E[W]=6.0442727158 kappa2=40.38752710 kappa3=514.101553  ->  E[W^2]=76.92075976 E[W^3]=1467.258059  (J=3477)

@@ -1,0 +1,69 @@
+limit value v0 = 4819/3062 = 1.5738079686;  slope v1 = -8919/1531
+limit costs x0 (times 3062):
+   s1-T           1659   role N
+   s1-s2           760   role O
+   s1-t2          1134   role O
+   s1-s3           912   role -
+   T-t2            864   role O
+   T-s3           1494   role N
+   s2-t2          1666   role N
+   s2-s3           304   role O
+tight Nash constraints of N at x0 (deviation cost = current share):
+   player 1: s1-s3-T-s3
+56 profiles cheaper than N; 7 of them are destabilised only through the margin (largest gain exactly 0 at x0):
+   cost 1.0000  [s1-t2-T-t2 | s1-s2-s1-t2 | s1-s2-s1-t2-T-t2-s2-s3]  best deviation: player 3 -> T-s3  (TIGHT)
+   cost 1.0496  [s1-t2-T-t2 | s1-t2-s1-s3-s2-s3 | s1-t2-s1-s3-T-t2]  best deviation: player 2 -> s1-s2-s1-t2  (TIGHT)
+   cost 1.1176  [s1-s2-T-s3-s2-s3 | T-t2-T-s3-s2-s3 | T-s3]  best deviation: player 2 -> s1-s2-s1-t2  (TIGHT)
+   cost 1.1672  [s1-s3-T-s3 | T-t2-T-s3-s2-s3 | T-s3]  best deviation: player 2 -> s2-t2  (TIGHT)
+   cost 1.1715  [s1-T | s1-T-s1-s2-T-t2 | s1-T-s1-s2-s2-s3]  best deviation: player 2 -> s1-s2-s1-t2  (gain 0.0924)
+   cost 1.1737  [s1-s2-T-t2-s2-t2 | s2-t2 | T-t2-s2-t2-s2-s3]  best deviation: player 1 -> s1-t2-T-t2  (gain 0.0592)
+   cost 1.1986  [s1-t2-T-t2 | s1-s2-s1-t2 | s1-t2-s1-s3-T-t2]  best deviation: player 3 -> s1-s2-s1-t2-T-t2-s2-s3  (gain 0.0745)
+   cost 1.2057  [s1-s2-T-s3-s2-s3 | s1-s2-s1-t2 | T-s3]  best deviation: player 2 -> T-t2-T-s3-s2-s3  (TIGHT)
+   cost 1.2211  [s1-T | s1-T-s1-s3-T-t2-s2-s3 | s1-T-s1-s3]  best deviation: player 2 -> s2-t2  (gain 0.1669)
+   cost 1.2234  [s1-s3-T-t2-s2-t2-s2-s3 | s2-t2 | T-t2-s2-t2-s2-s3]  best deviation: player 1 -> s1-t2-T-t2  (gain 0.1585)
+   cost 1.2397  [s1-t2-T-t2 | T-t2-T-s3-s2-s3 | T-s3]  best deviation: player 2 -> s1-s2-s1-t2  (gain 0.0509)
+   cost 1.2554  [s1-s3-T-s3 | s1-t2-s1-s3-s2-s3 | T-s3]  best deviation: player 2 -> T-t2-T-s3-s2-s3  (gain 0.0745)
+   cost 1.2596  [s1-T | s1-s2-s1-t2 | s1-T-s1-s2-s2-s3]  best deviation: player 3 -> T-s3  (gain 0.0064)
+   cost 1.2959  [s1-t2-T-t2 | s2-t2 | T-t2-s2-t2-s2-s3]  best deviation: player 3 -> T-s3  (gain 0.0245)
+   cost 1.2978  [s1-t2-T-t2 | s1-t2-s1-s3-s2-s3 | s1-s2-s1-t2-T-t2-s2-s3]  best deviation: player 2 -> s1-s2-s1-t2  (gain 0.2234)
+   cost 1.3093  [s1-T | s1-t2-s1-s3-s2-s3 | s1-T-s1-s3]  best deviation: player 2 -> s2-t2  (gain 0.0745)
+   cost 1.3161  [s1-s3-T-s3 | s1-s2-s1-s3-T-t2-T-s3 | T-s3]  best deviation: player 2 -> T-t2-T-s3-s2-s3  (gain 0.2978)
+   cost 1.3298  [s1-s3-T-s3 | s2-t2 | T-s3]  best deviation: player 2 -> T-t2-T-s3-s2-s3  (TIGHT)
+   cost 1.3700  [s1-T | s1-T-s1-s2-T-t2 | s1-T-s1-s3]  best deviation: player 2 -> s2-t2  (gain 0.1669)
+   cost 1.3723  [s1-s2-T-t2-s2-t2 | s2-t2 | s1-s2-s1-s3-T-t2-s2-t2]  best deviation: player 3 -> T-t2-s2-t2-s2-s3  (gain 0.3227)
+   cost 1.3795  [s1-s2-T-s3-s2-s3 | s2-t2 | T-s3]  best deviation: player 2 -> T-t2-T-s3-s2-s3  (gain 0.0496)
+   cost 1.3837  [s1-T | s2-t2 | s1-T-s1-s3]  best deviation: player 3 -> T-s3  (gain 0.0808)
+   cost 1.3886  [s1-t2-T-t2 | s1-s2-s1-t2 | T-s3]  best deviation: player 3 -> s1-s2-s1-t2-T-t2-s2-s3  (TIGHT)
+   cost 1.4043  [s1-s3-T-s3 | s1-s2-s1-t2 | T-s3]  best deviation: player 2 -> T-t2-T-s3-s2-s3  (gain 0.0745)
+   cost 1.4112  [s1-T | T-t2-T-s3-s2-s3 | T-s3]  best deviation: player 2 -> s2-t2  (gain 0.0813)
+   cost 1.4154  [s1-s2-T-s3-s2-s3 | s1-s2-s1-s3-T-t2-T-s3 | T-s3]  best deviation: player 2 -> T-t2-T-s3-s2-s3  (gain 0.3723)
+   cost 1.4334  [s1-T | s2-t2 | s1-T-s1-s2-s2-s3]  best deviation: player 3 -> T-s3  (gain 0.1305)
+   cost 1.4582  [s1-T | s1-s2-s1-t2 | s1-T-s1-s3]  best deviation: player 3 -> T-s3  (gain 0.0808)
+   cost 1.4673  [s1-T | s2-t2 | T-t2-s2-t2-s2-s3]  best deviation: player 3 -> T-s3  (gain 0.1656)
+   cost 1.4693  [s1-T | s1-T-s1-s3-T-t2-s2-s3 | s1-T-s1-s2-s2-s3]  best deviation: player 2 -> s1-s2-s1-t2  (gain 0.3158)
+   cost 1.4716  [s1-s3-T-t2-s2-t2-s2-s3 | s2-t2 | s1-s2-s1-s3-T-t2-s2-t2]  best deviation: player 3 -> T-t2-s2-t2-s2-s3  (gain 0.3475)
+   cost 1.4879  [s1-s2-T-s3-s2-s3 | s1-s2-s1-t2 | s1-s2-s1-t2-T-t2-s2-s3]  best deviation: player 3 -> T-s3  (gain 0.3558)
+   cost 1.4879  [s1-s2-T-s3-s2-s3 | T-t2-T-s3-s2-s3 | s1-s2-s1-t2-T-t2-s2-s3]  best deviation: player 3 -> T-s3  (gain 0.5060)
+   cost 1.4879  [s1-t2-T-t2 | T-t2-T-s3-s2-s3 | s1-s2-s1-t2-T-t2-s2-s3]  best deviation: player 2 -> s1-s2-s1-t2  (gain 0.3841)
+   cost 1.4944  [s1-t2-T-t2 | s2-t2 | s1-t2-s1-s3-T-t2]  best deviation: player 2 -> s1-t2-s1-s3-s2-s3  (gain 0.1724)
+   cost 1.4993  [s1-T | s1-T-s1-t2-T-s3-s2-s3 | T-s3]  best deviation: player 2 -> s2-t2  (gain 0.4404)
+   cost 1.5016  [s1-t2-T-s3-s2-t2-s2-s3 | s2-t2 | T-s3]  best deviation: player 1 -> s1-s3-T-s3  (gain 0.4438)
+   cost 1.5036  [s1-s2-T-s3-s2-s3 | s1-t2-s1-s3-s2-s3 | T-s3]  best deviation: player 2 -> T-t2-T-s3-s2-s3  (gain 0.2234)
+   cost 1.5376  [s1-t2-T-t2 | s1-t2-s1-s3-s2-s3 | T-s3]  best deviation: player 2 -> s1-s2-s1-t2  (gain 0.1489)
+   cost 1.5376  [s1-t2-T-t2 | T-t2-T-s3-s2-s3 | s1-t2-s1-s3-T-t2]  best deviation: player 3 -> T-s3  (gain 0.3331)
+   cost 1.5376  [s1-s3-T-s3 | s1-t2-s1-s3-s2-s3 | s1-t2-s1-s3-T-t2]  best deviation: player 3 -> T-s3  (gain 0.3227)
+   cost 1.5376  [s1-s3-T-s3 | T-t2-T-s3-s2-s3 | s1-t2-s1-s3-T-t2]  best deviation: player 3 -> T-s3  (gain 0.4977)
+   cost 1.5418  [s1-T | s1-T-s1-s2-T-t2 | s1-s2-s1-t2-T-t2-s2-s3]  best deviation: player 3 -> s1-T-s1-s2-s2-s3  (gain 0.3308)
+   cost 1.5418  [s1-T | s1-s2-s1-t2 | s1-s2-s1-t2-T-t2-s2-s3]  best deviation: player 1 -> s1-t2-T-t2  (gain 0.2773)
+   cost 1.5418  [s1-t2-T-t2 | s1-T-s1-s2-T-t2 | s1-T-s1-s2-s2-s3]  best deviation: player 1 -> s1-T  (gain 0.3308)
+   cost 1.5418  [s1-t2-T-t2 | s1-T-s1-s2-T-t2 | s1-s2-s1-t2-T-t2-s2-s3]  best deviation: player 2 -> s1-s2-s1-t2  (gain 0.5124)
+   cost 1.5418  [s1-t2-T-t2 | s1-s2-s1-t2 | s1-T-s1-s2-s2-s3]  best deviation: player 3 -> s1-s2-s1-t2-T-t2-s2-s3  (gain 0.2773)
+   cost 1.5441  [s1-s2-T-t2-s2-t2 | s1-s2-s1-t2 | s1-s2-s1-t2-T-t2-s2-s3]  best deviation: player 1 -> s1-t2-T-t2  (gain 0.5034)
+   cost 1.5441  [s1-s2-T-t2-s2-t2 | s1-s2-s1-t2 | T-t2-s2-t2-s2-s3]  best deviation: player 2 -> s2-t2  (gain 0.3131)
+   cost 1.5441  [s1-s2-T-t2-s2-t2 | s2-t2 | s1-s2-s1-t2-T-t2-s2-s3]  best deviation: player 3 -> T-t2-s2-t2-s2-s3  (gain 0.3131)
+   cost 1.5441  [s1-t2-T-t2 | s1-s2-s1-t2 | T-t2-s2-t2-s2-s3]  best deviation: player 3 -> s1-s2-s1-t2-T-t2-s2-s3  (gain 0.2965)
+   cost 1.5441  [s1-t2-T-t2 | s2-t2 | s1-s2-s1-t2-T-t2-s2-s3]  best deviation: player 2 -> s1-s2-s1-t2  (gain 0.2965)
+   cost 1.5555  [s1-T | s2-t2 | s1-T-s1-t2-s2-t2-s2-s3]  best deviation: player 3 -> T-s3  (gain 0.5247)
+   cost 1.5575  [s1-T | s1-t2-s1-s3-s2-s3 | s1-T-s1-s2-s2-s3]  best deviation: player 2 -> s1-s2-s1-t2  (gain 0.2234)
+   cost 1.5601  [s1-T | s1-T-s1-s2-T-t2 | T-s3]  best deviation: player 2 -> s2-t2  (gain 0.2572)
+   cost 1.5624  [s1-s2-T-t2-s2-t2 | s2-t2 | T-s3]  best deviation: player 1 -> s1-s3-T-s3  (gain 0.2606)
