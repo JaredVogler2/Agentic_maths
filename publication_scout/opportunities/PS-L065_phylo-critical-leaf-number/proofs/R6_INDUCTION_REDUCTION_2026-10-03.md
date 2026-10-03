@@ -70,7 +70,7 @@ The argument above should not be promoted beyond `PROOF_DRAFT` until a referee c
 2. the two hypotheses of Long–Wang/Bordewich–Semple Lemma 2 after simultaneous deletion of r−1 cherry leaves;
 3. inference transitivity in the authors' formal definition;
 4. the state-count convention (this project follows Li–Long's “at most r” convention);
-5. whether Bordewich–Semple 2015 already states this general induction lemma.
+5. independent referee verification that the general-r abstraction follows from Bordewich–Semple Lemmas 3.2/5.2 with no hidden hypothesis.
 
 ## 4. Specialization to r=6
 
@@ -101,3 +101,23 @@ leaves of that skeleton. The exceptional skeleton has at most eight such leaves 
 That suggests reducing the direct-construction problem to a finite family of branch topologies plus symbolic path
 lengths, rather than enumerating all n-leaf trees. The next proof run should formalize that compression and test whether
 Long–Wang Lemma 1/2 can pack five cut edges per added character uniformly on each topology.
+
+
+## 6. Prior-art audit and skeleton compression (same run)
+
+The full Bordewich-Semple 2015 paper was subsequently read. Its Lemma 3.2 is already general in r, Lemma 5.2 supplies
+the restriction-lifting step, and the proof of Theorem 1.2 is the r=4 instance of the same separated-cherry induction.
+Long-Wang 2025 is the r=5 instance. Therefore this note does not claim the generic induction architecture as novel.
+
+The useful r=6 reduction can be sharpened further. Strip all taxon leaves from T to obtain the internal skeleton S.
+If T has c cherries, S has c degree-1 vertices; all other degrees are 2 or 3. Suppress degree-2 vertices. The reduced
+skeleton R has c degree-1 vertices, c-2 degree-3 vertices, and 2c-3 edges. Assign to each edge e of R the positive
+integer length l_e of the corresponding path in S. Then
+
+    n = 2c + sum_e (l_e - 1).
+
+Conversely, R and the length vector reconstruct the unlabelled tree shape. For c<=8 there are only **12** reduced
+unlabelled topologies: 1,1,1,1,2,2,4 for c=2,...,8. See F07 and `work/check_reduced_skeletons.py`.
+
+Thus the remaining infinite r=6 problem after F06 is 12 fixed branch topologies with at most 13 integer path-length
+parameters, rather than arbitrary n-leaf tree topology.
