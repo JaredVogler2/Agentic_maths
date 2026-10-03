@@ -40,3 +40,4 @@ negative results), commits, CI runs, and what is next.
   (8 stages, manifest of 20 files, PASS last; 201 s locally), `.github/workflows/ps-l062-publication.yml`; C0
   `HARVEST.md`; correction-note draft `manuscript/note.md`; `expert_review/AUTHOR_BRIEF.md`.
 - Level stays 7: level 8 needs the owner to read the published texts (IEEE/Wiley block the agent).
+- CI: ps-l062-publication.yml green on `018335d5` (runs 37135385957 push, 37135434671 pull_request).
