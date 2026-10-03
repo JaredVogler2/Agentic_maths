@@ -1,0 +1,56 @@
+{
+ "id": "PS-L049",
+ "slug": "p05-irdcs-min-modulus-3",
+ "title": "IRDCS of every length n >= 17 with minimum modulus >= 3 (P05 Main Theorem)",
+ "field": "Number theory / covering systems",
+ "tracks": [
+  "P"
+ ],
+ "status": "awaiting_human",
+ "portfolio_role": "none",
+ "ladder_level": 11,
+ "label": "EXPERT_REVIEW_READY",
+ "created": "2026-10-02",
+ "updated": "2026-10-02",
+ "origin": "repository:Agentic_maths/P05 (take2 T2-R05)",
+ "next_gate": "Owner: create tag p05-expert-review-v1 at a2b0b34 and send research/P05_EXPERT_REVIEW_PACKET.md to an expert (post-handoff drift rule §8.4 applies).",
+ "canonical_paths": [
+  "research/P05_EXPERT_REVIEW_PACKET.md",
+  "research/P05_AUTONOMOUS_HANDOFF_CHECKLIST.md",
+  "research/P05_FINITE_LEMMA_SPEC.md",
+  "scripts/p05/",
+  "lean/P05/",
+  ".github/workflows/p05-publication.yml",
+  "results/P05/"
+ ],
+ "findings": [
+  {
+   "id": "F01",
+   "slug": "minmod4-corollary",
+   "title": "Minimum-modulus >= 4 corollary (post-freeze side result)",
+   "label": "PROOF_DRAFT",
+   "date": "2026-10-02"
+  },
+  {
+   "id": "F02",
+   "slug": "theorem-lb",
+   "title": "Theorem LB: upper bound on the minimum modulus of an IRDCS of length N (Lean-checked)",
+   "label": "FORMALLY_VERIFIED_CANDIDATE",
+   "date": "2026-10-02"
+  },
+  {
+   "id": "F03",
+   "slug": "least-length-table",
+   "title": "Exact least-length table L(M) for M <= 95",
+   "label": "VERIFIED_FINITE_RESULT",
+   "date": "2026-10-02"
+  },
+  {
+   "id": "F04",
+   "slug": "two-three-covers-c23",
+   "title": "{2,3}-covers and Conjecture C23 for MPS question (1)",
+   "label": "CONJECTURE",
+   "date": "2026-10-02"
+  }
+ ]
+}
