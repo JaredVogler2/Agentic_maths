@@ -1,0 +1,9 @@
+[0] method consistency: 980 Delta values, first-step DP == closed-law DP, 0 mismatches
+[1] (C)-true gamma1=gamma2 sets: 480 (60 per category x 8: ['general', 'mu1_lt_mu2', 'w1_lt_w2', 'a_lt_1_kappa_neg', 'a_eq_b_plus_1', 'a_eq_b', 'boundary', 'gamma_extreme']); 170 exactly on the (C) boundary, 210 with mu1<mu2, 175 with w1<w2, 104 with kappa_n<=0 for some n<=60
+    edge states (1,n), n<=60 checked: 28800; Delta>=0 checks: 28800; identity Delta=(w2/(b+1))(r-X) checks: 28800; betweenness checks: 28800; boundary exact-sign predictions: 10200; failures: 0
+[1b] bonus interior box 10x10 on 40 (C)-true sets: 4000 Delta values, 0 negative
+[NC-A] C2 violated: 60 sets, Delta(1,1)<0 in 60/60 (expected all)
+[NC-B] C1 violated, C2 true (a<b): 60 sets; DP first violation on edge A == predicted index in 60/60; predicted indices range 2..60
+[NC-C] mutated X=(b+1)L (U dropped): identity broken in 60/60 sets (expected all)
+[NC-D] gamma1 != gamma2 (identity outside its hypothesis): broken in 40/40 sets
+total time 3.8s; overall failures in section 1: 0

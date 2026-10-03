@@ -1,0 +1,56 @@
+================================================================================
+case 78: csv s-corona=11rsr r-corona=1rr1ss; FHS21 Annexe A: ('11rsr', '1rr1ss')
+  corona-closure solutions with 0<s<r<1 from a 19x19 start grid: 1
+    r = 0.729593514636950553217241383613   s = 0.545069126933275898337205767896
+  csv minpoly r irreducible: True
+  csv minpoly s irreducible: True
+  csv minpoly r has 3 real roots in (0,1); matching the closure solution: 1
+  csv minpoly s has 1 real roots in (0,1); matching the closure solution: 1
+  closure of s-corona 11rsr at csv radii: angle sum - 2pi = [-2.6136e-91 +/- 5.00e-97] +/- [4.01e-90 +/- 4.41e-93]; contains 0: True
+  closure of r-corona 1rr1ss at csv radii: angle sum - 2pi = [9.2915e-91 +/- 3.81e-96] +/- [4.85e-90 +/- 5.22e-94]; contains 0: True
+  r = [0.72959351463695055321724138361328957 +/- 2.66e-36]
+  s = [0.54506912693327589833720576789560628 +/- 2.60e-36]
+  claim r=(9s^3-93s^2+235s-99)/4: m_r(P(s)) mod m_s == 0: True; |P(s)-r| ball = [+/- 1.84e-89]
+  min tangent angle over all centres/pairs = [0.72108043 +/- 2.87e-10]  -> any closing vector has |m| <= 8; enumerating |m| <= 10
+  centre 1: tested 8007 count vectors (all |m|<= 10); survivors 2:
+      {'11': 6}
+      {'11': 2, '1s': 2, 'rr': 1, 'rs': 2}
+     closest excluded vector: |angle sum - 2pi| = 2.534e-04 at {11:2, 1s:4, ss:1}
+  centre r: tested 8007 count vectors (all |m|<= 10); survivors 2:
+      {'1r': 2, '1s': 2, 'rr': 1, 'ss': 1}
+      {'rr': 6}
+     closest excluded vector: |angle sum - 2pi| = 1.366e-03 at {11:1, 1s:2, rr:1, rs:2}
+  centre s: tested 8007 count vectors (all |m|<= 10); survivors 2:
+      {'11': 1, '1r': 2, 'rs': 2}
+      {'ss': 6}
+     closest excluded vector: |angle sum - 2pi| = 3.072e-05 at {11:1, 1r:1, rr:2, rs:1}
+  FHS s-corona 11rsr -> {'11': 1, '1r': 2, 'rs': 2} among survivors: True
+  FHS r-corona 1rr1ss -> {'1r': 2, '1s': 2, 'rr': 1, 'ss': 1} among survivors: True
+================================================================================
+case 123: csv s-corona=1rrrr r-corona=11rsrs; FHS21 Annexe A: ('1rrrr', '11rsrs')
+  corona-closure solutions with 0<s<r<1 from a 19x19 start grid: 1
+    r = 0.733046227080816815831392774803   s = 0.545480109184478883245065032177
+  csv minpoly r irreducible: True
+  csv minpoly s irreducible: True
+  csv minpoly r has 3 real roots in (0,1); matching the closure solution: 1
+  csv minpoly s has 1 real roots in (0,1); matching the closure solution: 1
+  closure of s-corona 1rrrr at csv radii: angle sum - 2pi = [-8.2626e-91 +/- 3.94e-96] +/- [3.69e-90 +/- 3.29e-93]; contains 0: True
+  closure of r-corona 11rsrs at csv radii: angle sum - 2pi = [3.9270e-91 +/- 1.59e-96] +/- [3.31e-90 +/- 2.24e-93]; contains 0: True
+  r = [0.73304622708081681583139277480282153 +/- 4.84e-36]
+  s = [0.54548010918447888324506503217701053 +/- 4.29e-36]
+  min tangent angle over all centres/pairs = [0.72144832 +/- 9.52e-10]  -> any closing vector has |m| <= 8; enumerating |m| <= 10
+  centre 1: tested 8007 count vectors (all |m|<= 10); survivors 2:
+      {'11': 6}
+      {'1r': 4, 'rr': 1, 'rs': 2}
+     closest excluded vector: |angle sum - 2pi| = 2.486e-04 at {rr:1, rs:5, ss:2}
+  centre r: tested 8007 count vectors (all |m|<= 10); survivors 2:
+      {'11': 1, '1r': 1, '1s': 1, 'rs': 3}
+      {'rr': 6}
+     closest excluded vector: |angle sum - 2pi| = 1.273e-04 at {11:1, 1s:1, rr:2, rs:2}
+  centre s: tested 8007 count vectors (all |m|<= 10); survivors 2:
+      {'1r': 2, 'rr': 3}
+      {'ss': 6}
+     closest excluded vector: |angle sum - 2pi| = 1.018e-03 at {11:2, 1s:2, ss:1}
+  FHS s-corona 1rrrr -> {'1r': 2, 'rr': 3} among survivors: True
+  FHS r-corona 11rsrs -> {'11': 1, '1r': 1, '1s': 1, 'rs': 3} among survivors: True
+checked 48042 count vectors in total (cases 78, 123; three centres each)

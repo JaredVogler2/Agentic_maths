@@ -1,0 +1,21 @@
+case 78: r = P(s) with P = 9/4*x^3 + (-93/4)*x^2 + 235/4*x + (-99/4)  (exact: m_r(P(s)) = 0 mod m_s; P(s) lies in the isolating interval of r)
+  special 1-corona {'11': 2, '1s': 2, 'rr': 1, 'rs': 2}: product of e^(i theta) = 1 exactly (charpoly certificate); angle sum [6.283185307179586476925287 +/- 2.34e-25] -> = 2 pi
+  special r-corona {'1r': 2, '1s': 2, 'rr': 1, 'ss': 1}: product of e^(i theta) = 1 exactly (charpoly certificate); angle sum [6.283185307179586476925287 +/- 2.34e-25] -> = 2 pi
+  special s-corona {'11': 1, '1r': 2, 'rs': 2}: product of e^(i theta) = 1 exactly (charpoly certificate); angle sum [6.283185307179586476925287 +/- 2.34e-25] -> = 2 pi
+  beta = B/pi: tower level 6, char poly degree 256, factor degrees [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]; minimal polynomial degree 4
+  beta in [0.289728180204886855693881058964, 0.289728180204886855693881058964];  B = pi*beta = [0.9102079224696123022210965 +/- 5.39e-28]  (sector form: [0.91020792246961230222 +/- 1.10e-21])
+  minimal polynomial of beta equals the csv 'minpoly density' (delta_T/pi of the ternary packing): False
+  COMPARISON (exact rationals): alpha >= 0.290167418998228 > 0.289728180204887 >= beta : True; alpha - beta > 4.392388e-04
+  i.e. competitor density pi*alpha > every triangulated density <= pi*beta, margin pi*(alpha-beta) > 1.379908e-03
+  [case 78: 2.3s]
+case 123: r = P(s) with P = (-73931/9248768)*x^10 + (-45377/144512)*x^9 + (-3179075/2312192)*x^8 + (-1093841/289024)*x^7 + (-43976717/4624384)*x^6 + (-8306785/578048)*x^5 + (-19695023/2312192)*x^4 + 763691/144512*x^3 + 112410605/9248768*x^2 + 830387/578048*x + (-398787/144512)  (exact: m_r(P(s)) = 0 mod m_s; P(s) lies in the isolating interval of r)
+  special 1-corona {'1r': 4, 'rr': 1, 'rs': 2}: product of e^(i theta) = 1 exactly (charpoly certificate); angle sum [6.283185307179586476925287 +/- 2.34e-25] -> = 2 pi
+  special r-corona {'11': 1, '1r': 1, '1s': 1, 'rs': 3}: product of e^(i theta) = 1 exactly (charpoly certificate); angle sum [6.283185307179586476925287 +/- 2.34e-25] -> = 2 pi
+  special s-corona {'1r': 2, 'rr': 3}: product of e^(i theta) = 1 exactly (charpoly certificate); angle sum [6.283185307179586476925287 +/- 2.34e-25] -> = 2 pi
+  beta = B/pi: tower level 4, char poly degree 176, factor degrees [11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11]; minimal polynomial degree 11
+  beta in [0.289488474154851995172074171002, 0.289488474154851995172074171002];  B = pi*beta = [0.9094548637038017570043791 +/- 1.49e-26]  (sector form: [0.90945486370380175700 +/- 4.38e-21])
+  minimal polynomial of beta equals the csv 'minpoly density' (delta_T/pi of the ternary packing): True
+  COMPARISON (exact rationals): alpha >= 0.290094211940434 > 0.289488474154852 >= beta : True; alpha - beta > 6.057378e-04
+  i.e. competitor density pi*alpha > every triangulated density <= pi*beta, margin pi*(alpha-beta) > 1.902980e-03
+  [case 123: 1.6s]
+checked 2 cases: 6 special coronas, 2 bundle bounds, 2 strict comparisons

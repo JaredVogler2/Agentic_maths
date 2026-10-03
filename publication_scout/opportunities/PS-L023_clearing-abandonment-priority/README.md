@@ -1,7 +1,7 @@
 # PS-L023 Chen–Gayon–Lemaire conjecture: strict priority in a two-type clearing system with abandonment
 
-**Status:** active · **Track(s):** P · **Ladder level:** 3 · **Label:** `PROOF_DRAFT` (part (i); edge result) ·
-**Portfolio role:** none (this run recommends secondary)
+**Status:** active · **Track(s):** P · **Ladder level:** 7 · **Label:** `PROOF_DRAFT` (part (i); edge result) ·
+**Portfolio role:** secondary (IE/OR). **2026-10-03 (run 8pbn9a), level 5 → 6:** F08 red team SURVIVES (F09); combined statement in [manuscript/COMBINED_THEOREM.md](manuscript/COMBINED_THEOREM.md); interior for γ1 = γ2 reduced to Lemma M (F10, finitely verified, not red-teamed); wave 2: F11 red team of F10 + combined theorem SURVIVES, level 6 → 7; F12 proof draft for the strip n1 ≤ 2 outside two parameter bands.
 
 ## The question
 In a clearing system there are n1 jobs of type 1 and n2 of type 2 and no arrivals. Service times are Exp(µi). Each

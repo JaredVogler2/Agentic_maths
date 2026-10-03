@@ -1,0 +1,27 @@
+PASS F3 step: Y(m) = m/(m+c+1) (Y(m-1) + b/(b+m-1))
+PASS F3 base: Y(0) = 0
+PASS F4: m/(m+b) satisfies the Lam_b recursion
+PASS F2: Mellin of (c beta_d - d beta_c)/(c-d) = Mellin(beta_c) Mellin(beta_d)
+PASS Beta(a,k) = signed mixture of beta_{a+i} (Mellin), k = 1..4  [4 objects]
+PASS S_dev(n1=2) mixture: Mellin transform matches the direct law of p*P_K1
+PASS recurrence LHS is independent of Lam(n-2) (generic c)
+PASS sigma0(n) = 2 b (a-b) ell(n)
+PASS sigma1 = -2(a-b) N1(n)/((a+1)^2(b+1)(b+2)) with N1 polynomial
+PASS kt(0) = ab(a+1)(b+1)(a-b-1)
+PASS kt leading coeff = (a-1)(a(a-b-1)-2)
+PASS a<b, a>=1: -A1 has nonneg coefficients (a=1+w, b=a+t)  [11 terms, 0 neg]
+PASS a<b: -ell(n) >= 0 for n >= 1 (b=a+t, n=k+1)  [10 terms, 0 neg]
+PASS beta(n) = -(n-1) kt(n) / ((a+n)(a+n+1)(b+n-1)(a-b-1)(a-b-2))
+PASS H0@D* = -b(a-b) P0 / den with the stated den
+PASS CERT-LT: P0(a, a+t, k+2) has only nonneg coefficients  [79 terms, 0 neg]
+PASS CERT-GT1a: kt(k) at a=b+2+u nonneg coeffs  [33 terms, 0 neg]
+PASS CERT-GT1a strict: kt(0) at a=b+2+u is a nonzero nonneg poly
+PASS CERT-GT1b: N1(k+2) at a=b+2+u nonneg coeffs (sigma1 <= 0)  [97 terms, 0 neg]
+PASS CERT-GT2a: -kt(k), a=1+w, b=a-1/(1+s) nonneg coeffs  [35 terms, 0 neg]
+PASS CERT-GT2a strict: -kt(0) there is nonzero
+PASS CERT-GT2b: -N1(k+2) there nonneg coeffs (sigma1 >= 0)  [135 terms, 0 neg]
+PASS a=b+1: kt(n) = -2bn(b+n+2)
+PASS CERT-GT3: -N1(k+2) at a=b+1 nonneg coeffs  [15 terms, 0 neg]
+PASS Z0(1) = 2(a-b)(ab+2a+2)/(a(a+1)(a+2)(b+1)(b+2))  (< 0 for a<b)
+PASS Z1(1) = -2(a-b)/((a+1)^2(a+2)(b+2))  (< 0 for a>b)
+symbolic failures: 0

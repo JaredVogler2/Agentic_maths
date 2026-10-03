@@ -16,3 +16,14 @@
 | D1 | D. Pchelina | ternary_triangulated_disc_packings (SageMath code + cases.csv) | https://github.com/tooticki/ternary_triangulated_disc_packings, commit 9c0e7249 (18 Jul 2023); no licence file | - | read in full: c/search_for_denser_bin.sage, c/library/*.sage; cases.csv sha256 90c7514d...820b | the case data used everywhere here; the b2 deformation formulas in c/search_for_denser_bin.sage give 0.5999 at r = r2 instead of 0.9116 (see F01) |
 
 Forward-citation checks (2026-10-03): Semantic Scholar citations of arXiv:2211.02905 -> S4 (2026), "On dense tetrahedra in binary sphere packings" (2025, 3D), two 2023 unequal-disk/algorithm papers, S7, S1; of arXiv:2107.14079 -> S4, a 2025 hard-disk simulation paper, a 2026 chemistry paper, S7, S2. OpenAlex: S1 has 1 citation. arXiv API searches ("disc packings", "Connelly conjecture", ternary+packing+density, au:Pchelina) sorted by date: nothing after S4 on ternary disc packings. Web search (extended) "ternary disc packings Connelly conjecture counterexamples 2025 2026": only S1-S2, S5, S7, S8.
+
+## Addendum 2026-10-03 (novelty re-audit, run claude/jolly-faraday-8pbn9a; all accessed 2026-10-03)
+Details and sha256 prefixes are in `NOVELTY_REAUDIT_2026-10-03.md` §4.
+
+| # | source | inspection level | relevance |
+|---|---|---|---|
+| S2J | update: CG 115 (2023) 102032 | still metadata only. Abstract seen at search-snippet level ("40 pairs"). ScienceDirect and SSRN 4372746 return 403; no HAL or arXiv v2 copy | owner task O1 |
+| S3h | thesis, HAL tel-04550154 (same text as S3) | full text: footnote 6, Thm 3.2, §3.6, App. 3.B, §5.1 | footnote 6: the journal version of these results is [FP23a]. The 45 counterexamples exclude 78 and 123 |
+| S11 | R. Connelly, Z. Zhang, "Rigidity of Circle Packings with Flexible Radii", DCG (2025) doi:10.1007/s00454-025-00776-9; arXiv:2206.07165v5 | full text, grepped | cites CG 115 only for the 3-size ratio record q ≈ 0.651 |
+| T1-T4 | Pchelina slides: SIESTE (Oct 2024), popular talk (Nov 2024), course cr10 (Dec 2025), JCB 2026 (Feb 2026) | full text (pdftotext) | all say "45 counter examples"; no b2-derived example |
+| S12 | T. Fernique, arXiv:2606.28415 (2026) | abstract | unrelated (footballs) |
