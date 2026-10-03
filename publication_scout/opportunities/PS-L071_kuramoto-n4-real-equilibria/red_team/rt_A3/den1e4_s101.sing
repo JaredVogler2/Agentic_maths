@@ -1,0 +1,8 @@
+ring r=0,(c1,s1,c2,s2,c3,s3,t),dp; option(redSB);
+ideal I=c1^2+s1^2-1,(40596)*(s1*c2-c1*s2)+(40910)*(s1*c3-c1*s3)+(40768)*s1+(1),c2^2+s2^2-1,(40596)*(s2*c1-c2*s1)+(41035)*(s2*c3-c2*s3)+(40663)*s2+(20),c3^2+s3^2-1,(40910)*(s3*c1-c3*s1)+(41035)*(s3*c2-c3*s2)+(40976)*s3+(-21),t-((24)*c1+(-26)*s1+(19)*c2+(-5)*s2+(9)*c3+(-44)*s3);
+ideal G=std(I); print("vdim="+string(vdim(G)));
+ideal J=eliminate(G,c1*s1*c2*s2*c3*s3);
+print("nelim="+string(size(J)));
+print("deg="+string(deg(J[1])));
+write(":w den1e4_s101_elim.txt", J[1]);
+quit;
