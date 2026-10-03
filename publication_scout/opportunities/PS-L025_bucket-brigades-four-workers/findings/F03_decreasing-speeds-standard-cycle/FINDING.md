@@ -1,5 +1,11 @@
 # F03 Fastest-to-slowest teams: a four-worker analogue of ADLM Theorem 1.3 (proof draft), and a reduction for all n
 
+> **Superseded in part (2026-10-03, run claude/jolly-faraday-ajtslt; statement-fidelity check).** "At most four" exceptional
+> orbits is sharpened to "exactly four" by F06. The n = 3 claims below ("Lemma E_n is proved for n = 3", "n = 3
+> (re-derivation of ADLM)") are working notes only: the write-up `manuscript/THEOREM_A_WRITEUP.md` does not re-derive
+> n = 3 and the theorem statements do not depend on it. The current statements are in the write-up and F06/F07.
+
+
 Opportunity: PS-L025 · Date found: 2026-10-03 · Label: `PROOF_DRAFT` · Track(s): P
 
 ## Claim

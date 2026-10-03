@@ -7,7 +7,7 @@
 bash:    5.2.21(1)-release
 python3: 3.11.15 (CI pin 3.11.16)
 uname:   Linux 6.18.44-fc-v64 x86_64
-commit:  1cbbafe7aeb16ce9ddc5fef0970a3d4ad30edf15
+commit:  5238dbc8d26aa78e123ef3c5253e4fd1fbf693c3
 --- STAGE S0_dependency_pins OK (1s): 8 tools; sympy 1.14.0, mpmath 1.3.0; check_minimal.py stdlib-only (4 import lines)
 
 === STAGE S1_theorem_a_certificates: theorem_a_certificates.py (C0-C7, C4T, C5N, C5T; sympy symbolic + exact Fractions)
@@ -94,7 +94,7 @@ PASS
   assert count 'C6 tie-family points (scope remark)' = 39
   assert count 'C7 negative controls rejected' = 5
   assert count 'positivity certificates (alpha,beta,gamma substitution)' = 44
---- STAGE S1_theorem_a_certificates OK (13s): 26 count assertions (3000 C0 resets, 11 face maps, 11 return maps, 44 positivity certs, 1194 true-map orbits, 6372 regime points, 14482 Lemma 1/2 steps, 5 planted errors rejected)
+--- STAGE S1_theorem_a_certificates OK (12s): 26 count assertions (3000 C0 resets, 11 face maps, 11 return maps, 44 positivity certs, 1194 true-map orbits, 6372 regime points, 14482 Lemma 1/2 steps, 5 planted errors rejected)
 
 === STAGE S2_verify_all: verify_all.py (V1-V7, event-simulation verifier of F01-F05)
 V1: 3000 random (speeds,state) pairs, n=2..6, closed form == event sim; negative control (no blocking) disagreed on 811
@@ -118,7 +118,7 @@ V5: standard n-cycle confirmed for 4 values of n
 V6: 13 exact period-2 points on the segment fp + t*w checked for speeds (1,2,4,3)
 V7: 12000 exact reset steps with non-increasing speeds, glue count never decreased; negative control (speeds 1,3,2,5/2) decreased it in 15 of 300 cases
 TOTAL FAILURES: 0
---- STAGE S2_verify_all OK (1s): V1 3000 + V2 3000 + V3 4 + V4 13 + V5 4 + V6 13 + V7 12000 objects; V1/V4/V7 controls rejected
+--- STAGE S2_verify_all OK (2s): V1 3000 + V2 3000 + V3 4 + V4 13 + V5 4 + V6 13 + V7 12000 objects; V1/V4/V7 controls rejected
 
 === STAGE S3_check_minimal: check_minimal.py (stdlib-only definition-level checker written from SPEC.md)
 M1 closed form vs event simulation
@@ -199,9 +199,9 @@ verify_publication.sh: OK
   assert manifest entries = 8
 --- STAGE S5_manifest OK (0s): 8/8 files hash-identical
 
-=== STAGE S6_evidence: write /home/user/Agentic_maths/publication_scout/opportunities/PS-L025_bucket-brigades-four-workers/verification/logs/evidence_ps-l025_20261003.json
+=== STAGE S6_evidence: write /home/user/Agentic_maths/publication_scout/opportunities/PS-L025_bucket-brigades-four-workers/verification/evidence_ps-l025.json
 --- STAGE S6_evidence OK (0s): evidence JSON
-evidence written: /home/user/Agentic_maths/publication_scout/opportunities/PS-L025_bucket-brigades-four-workers/verification/logs/evidence_ps-l025_20261003.json
+evidence written: /home/user/Agentic_maths/publication_scout/opportunities/PS-L025_bucket-brigades-four-workers/verification/evidence_ps-l025.json
 
 stages: S0_dependency_pins S1_theorem_a_certificates S2_verify_all S3_check_minimal S4_negative_controls S5_manifest S6_evidence 
 runtime: 31s

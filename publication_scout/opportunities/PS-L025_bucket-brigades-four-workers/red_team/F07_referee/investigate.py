@@ -8,7 +8,7 @@ there, and confirm with the event-driven TRUE map that g increases at the predic
 with the true map to its final cycle.
 Usage: python3 investigate.py run_ties_4000.json 4000
 """
-import sys, json, time
+import sys, json, time, os
 from fractions import Fraction as Fr
 from bb import event_step, closed_step, gaps, zero_set, from_gaps, rclass, claimed_orbits
 from run_ties import classify
@@ -38,6 +38,8 @@ for rep in reps:
         cls = rclass(Z)
         line = '%s v=%s start=%s  g-history=%s  class at cap=%s' % (rep['name'], rep['v'], u['kind'], ghist, cls)
         if cls != 'opposite':
+            if os.environ.get('SKIP_NONOPP'):
+                print(line, ' -> NOT opposite; skipped in this run (see investigate.out)'); continue
             print(line, ' -> NOT opposite; iterate further')
             r = classify(x, v, 40000, ev_steps=5)
             print('    further iteration:', {k: str(val)[:80] for k, val in r.items()})
@@ -89,12 +91,13 @@ for rep in reps:
         cP = ck(K - 1)
         xP = from_gaps((Fr(0), cP, Fr(0), 1 - cP))
         y = event_step(event_step(xP, v), v)
-        gy = len(zero_set(y))
+        assert y == xK, 'accelerated state K differs from 2 true-map steps of state K-1'
+        gy = len(zero_set(event_step(xK, v)))
         # follow with the true map to the final cycle
         r = classify(xK, v, 20000, ev_steps=10)
         n_resolved += 1 if r['out'] == 'cycle' else 0
         print(line)
         print('    exact |dev| at cap = %.3e (nonzero), exit after %d more return steps (= %d resets), total ~%d resets;'
-              ' true map from rigid state K-1 gives g=%d after 2 steps; final: %s period %s after %s more resets'
+              ' 2 true-map steps from state K-1 reproduce state K exactly; one true step from K gives g=%d; final: %s period %s after %s more resets'
               % (float(abs(dev0)), K, 2 * K, t + 2 * K, gy, r.get('cls'), r.get('p'), r.get('mu')))
 print('unresolved orbits investigated:', n_inv, ' resolved to a final cycle:', n_resolved)
