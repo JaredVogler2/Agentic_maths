@@ -1,0 +1,47 @@
+{
+ "id": "PS-L047",
+ "slug": "cubic-dimer-constant-bounds",
+ "title": "Rigorous bounds on the cubic-lattice dimer constant lambda_3 (best known 0.441075 <= lambda_3 <= 0.452130): certified transfer-matrix lower bounds",
+ "field": "Combinatorics / statistical mechanics; dimer model on Z^3, transfer-matrix Perron-root bounds",
+ "tracks": [
+  "P"
+ ],
+ "status": "parked",
+ "portfolio_role": "none",
+ "ladder_level": 2,
+ "label": "REPRODUCED_BASELINE",
+ "created": "2026-10-03",
+ "updated": "2026-10-03",
+ "origin": "lead",
+ "next_gate": "Parked. Unpark only if by 2027-04 no Csikvari/He preprint with a certified lower bound above 0.441075 has appeared (then pilot A2: Csikvari monotone gap g(1) >= g(p) with certified monomer-dimer pressure lower bounds; done-criterion: certified g(p) > 0.001 at some p), or if a lower-bound comparison inequality for He's diagonal transfer layers appears.",
+ "canonical_paths": [],
+ "findings": [
+  {
+   "id": "F01",
+   "slug": "fp-table4-reproduced",
+   "label": "REPRODUCED_BASELINE",
+   "path": "findings/F01_fp-table4-reproduced/FINDING.md",
+   "summary": "All 12 Friedland-Peled 2005 Table 4 values log beta~(a,b) (incl. Lundow (6,4)) reproduced to every digit with certified Collatz-Wielandt intervals; FP lower bound 0.3794013885 and upper bound 0.4575469308 reproduced",
+   "title": "Friedland-Peled Table 4 and Theorem 6.6 dimer bounds reproduced",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F02",
+   "slug": "fp-transfer-lower-bound-0380",
+   "label": "VERIFIED_FINITE_RESULT",
+   "path": "findings/F02_fp-transfer-lower-bound-0380/FINDING.md",
+   "summary": "Best certified FP Theorem 6.6 lower bound over all tori up to 28 sites: lambda_3 >= 0.3808176864, 0.06 below the known 0.441075 (negative result)",
+   "title": "Best feasible FP transfer-matrix lower bound is 0.38082 (negative)",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F03",
+   "slug": "fp-route-unreachable",
+   "label": "OBSERVED_PATTERN",
+   "path": "findings/F03_fp-route-unreachable/FINDING.md",
+   "summary": "Heuristic family-limit analysis: FP lower bounds reach 0.441075 only at slab thickness 7-9, i.e. >= 2^49 transfer states, about 10^7 times the largest published computation",
+   "title": "FP-type lower bounds cannot reach 0.441075 at feasible sizes (heuristic)",
+   "date": "2026-10-03"
+  }
+ ]
+}

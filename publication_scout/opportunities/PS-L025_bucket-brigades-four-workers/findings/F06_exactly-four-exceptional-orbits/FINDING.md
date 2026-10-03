@@ -1,6 +1,6 @@
 # F06 All four exceptional periodic orbits exist for every strictly decreasing speed vector (n = 4)
 
-Opportunity: PS-L025 · Date found: 2026-10-03 · Label: `PROOF_DRAFT` · Track(s): P
+Opportunity: PS-L025 · Date found: 2026-10-03 · Label: `INDEPENDENTLY_VERIFIED_CANDIDATE` (was `PROOF_DRAFT`; 2026-10-03 ajtslt: blind C8 reconstruction, F07 referee NO_GAP, CI gate run 37140337785) · Track(s): P
 
 ## Claim
 Model: ADLM 2026 Sec. 1.2, n = 4, v1 > v2 > v3 > v4 > 0. Each of the four exceptional periodic orbits of Theorem A (F03)

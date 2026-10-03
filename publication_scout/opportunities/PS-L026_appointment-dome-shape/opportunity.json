@@ -1,0 +1,47 @@
+{
+ "id": "PS-L026",
+ "slug": "appointment-dome-shape",
+ "title": "Dome shape of optimal inter-appointment times (one server, i.i.d. exponential service): certified check of the folklore",
+ "field": "Operations research / health-care appointment scheduling; transient single-server queues",
+ "tracks": [
+  "P"
+ ],
+ "status": "parked",
+ "portfolio_role": "none",
+ "ladder_level": 0,
+ "label": "OPENNESS_UNCONFIRMED",
+ "created": "2026-10-03",
+ "updated": "2026-10-03",
+ "origin": "lead",
+ "next_gate": "Parked. To reopen: read Kuiper-Kemper-Mandjes 2015 (Queueing Syst. 79) and Wang 1997 (C&OR 24) in full and run the forward-citation check of Hassin-Mendel 2008 (APIs were rate-limited) to settle openness (level 1); or a 1-run probe of the no-show (p<1) / phase-type variants for a certified valley",
+ "canonical_paths": [],
+ "findings": [
+  {
+   "id": "F01",
+   "slug": "exact-objective-baseline",
+   "label": "REPRODUCED_BASELINE",
+   "path": "findings/F01_exact-objective-baseline/FINDING.md",
+   "summary": "Exact Poisson-chain objective; Bekker-Bharti-Mandjes (arXiv:2312.02723) scv=1 values 34.53/23.40/23.19/36.17/22.45 reproduced with 41 clients; symbolic Lindley cross-check at 46 points",
+   "title": "Exact objective for exponential service; published values reproduced",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F02",
+   "slug": "certified-dome-grid",
+   "label": "VERIFIED_FINITE_RESULT",
+   "path": "findings/F02_certified-dome-grid/FINDING.md",
+   "summary": "584 instances (V1 n=3..15 x 15 omegas; V2 n=3..10 x 48 overtime settings; V1 n=20..30 spot checks): unique global optimum certified (arb Krawczyk + convexity) and dome-shaped; no counterexample",
+   "title": "Certified grid: every tested optimum is dome-shaped (negative counterexample hunt)",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F03",
+   "slug": "no-final-decline-regimes",
+   "label": "OBSERVED_PATTERN",
+   "path": "findings/F03_no-final-decline-regimes/FINDING.md",
+   "summary": "Optimum monotone non-decreasing (no end decline) for V1 n=3 at all omegas, V1 small n at omega>=0.95, and V2 with heavy overtime (131/384); still a weak dome",
+   "title": "Regimes where the optimal gaps never decline",
+   "date": "2026-10-03"
+  }
+ ]
+}

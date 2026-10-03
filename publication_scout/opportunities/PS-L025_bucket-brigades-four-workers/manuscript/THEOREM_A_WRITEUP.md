@@ -4,8 +4,8 @@ PS-L025 · Theorem A write-up (ladder level 6 draft, revised after referee repor
 `PROOF_DRAFT`. The proof is complete and self-contained. Its reviewers so far are AI agents of one model family. No
 human has read it.
 
-**Scope in one line.** Theorem A resolves the *strictly fastest-to-slowest four-worker case* (v_1 > v_2 > v_3 > v_4) of
-the open question in [S1, Sec. 3.3]; Theorem A′ (Section 8A) extends it to the ties v_1 > v_2 ≥ v_3 ≥ v_4 with
+**Scope in one line.** Theorem A gives a complete [S1, Thm 1.3]-type answer for the *strictly fastest-to-slowest
+four-worker case* (v_1 > v_2 > v_3 > v_4), a partial answer to the open question in [S1, Sec. 3.3]; Theorem A′ (Section 8A) extends it to the ties v_1 > v_2 ≥ v_3 ≥ v_4 with
 v_2 > v_4. The open problem as posed (all n ≥ 4, all speed vectors) is **not** resolved; Section 10 lists what remains.
 
 ### Change log (revision of 2026-10-03, responding to `red_team/REFEREE_WRITEUP_2026-10-03.md`)
@@ -69,7 +69,9 @@ and min(v_i, ẋ_{i+1}) = ẋ_{i+1}. Conversely, a motion obeying the 1.2.1 word
 (by downward induction, a glued worker moves at ẋ_{i+1} ≤ v_{i+1} ≤ v_i), so it is the same unique motion. Hence the
 fidelity of Theorems A and A′ does not depend on which wording is intended.
 
-Throughout, **n = 4** and the speeds are **strictly decreasing**: v_1 > v_2 > v_3 > v_4 > 0. Put
+In Sections 3–8, **n = 4** and the speeds are **strictly decreasing**: v_1 > v_2 > v_3 > v_4 > 0 (Prop. 2.1 needs no
+ordering; Section 8A states which lemmas survive the weaker hypotheses of Theorem A′). The state space is ADLM's, written
+in gap coordinates, and initial states are post-reset states (x_1 = 0). Put
 
   r_j := v_j / v_4 (so r_1 > r_2 > r_3 > r_4 = 1),  s := 1 − x_4.
 
@@ -108,7 +110,7 @@ walk-balks) seem to be a challenging open problem." It covers every n ≥ 4 and 
 [S1, Thm 1.3]-type answer (exhaustive list of behaviours, each realised, cycles reached after finitely many resets, no
 other asymptotic behaviour) for n = 4 and strictly decreasing speeds, in the model of [S1, Sec. 1.2.2] (min rule;
 inter-reset time = smallest t with x_n(t) = 1), which for decreasing speeds agrees with the 1.2.1 wording. So Theorem A
-**resolves the strictly fastest-to-slowest four-worker case of the question in [S1, Sec. 3.3]**, and Theorem A′ adds the
+**gives a complete Thm 1.3-type answer for the strictly fastest-to-slowest four-worker case, a partial answer to [S1, Sec. 3.3]**, and Theorem A′ adds the
 ties v_1 > v_2 ≥ v_3 ≥ v_4 with v_2 > v_4. It does not resolve the open problem as posed; see "What remains open" in
 Section 10.
 
@@ -117,6 +119,9 @@ Section 10.
 **Proposition 2.1 (closed form; existence and uniqueness of the motion) [PROVED; COMPUTER-VERIFIED (exact), C0].**
 Let the speeds v_1, …, v_n > 0 be arbitrary. Put z_n := 1 and z_i := min(x_i + r_i s, z_{i+1}) for i = n−1, …, 1. Then
 F(x) = (0, z_1, …, z_{n−1}). Equivalently, x'_{i+1} = min(1, min_{i≤j≤n−1}(x_j + r_j s)).
+(The chain-of-minima form is not new: it appears informally, for any n, in S. Childress's NYU course notes on bucket
+brigades (Feb 2005, [S12]) and for n = 3 in [S1, Lemma 2.1]. What is proved here is the closed form together with
+existence and uniqueness of the motion.)
 
 More precisely: call a family of absolutely continuous functions y_1, …, y_n on [0, T] with y_i(0) = x_i an
 **admissible motion** if
@@ -579,7 +584,7 @@ states lie on the standard cycle, the face matrices match the true map at 435 re
 6457 true-map steps; 0 failures. [OBSERVED] Of the 420 random starts in C5T, 380 reached the standard cycle and 40 were
 undecided within the 400-reset cap (slow convergence near ties is expected; Section 10).
 
-**The remaining ADLM-type case v_2 = v_3 = v_4 < v_1.** The exact n = 4 analogue of [S1, Thm 1.3]'s hypothesis
+**The remaining ADLM-type case v_2 = v_3 = v_4 < v_1.** The natural n = 4 analogue of [S1, Thm 1.3]'s hypothesis
 v_3 ≤ v_2 < v_1 is v_4 ≤ v_3 ≤ v_2 < v_1. Theorem A′ covers all of it except v_2 = v_3 = v_4, and there the conclusion
 is false: for r_2 = r_3 = 1 and any r_1 > 1 and a ∈ (0, 1), the closed form gives (in x = (x_2, x_3, x_4))
 (0, a, a) → (1−a, 1−a, 1) → (0, 1−a, 1−a) → (a, a, 1) → (0, a, a). [PROVED by substitution. From x = (0, 0, a, a) (with x_1 = 0), s = 1 − a and Prop. 2.1 give
@@ -636,12 +641,13 @@ LP. Theorem A does not use this enumeration.
   up blocked by the slowest") is informal folklore [S11]. The forward-citation check found no n ≥ 4 classification
   (`literature/FORWARD_CITATIONS_2026-10-03.md`). This is not re-checked here.
 
-**What remains open from [S1, Sec. 3.3].** Theorems A and A′ resolve only the fastest-to-slowest four-worker case
-(v_1 > v_2 ≥ v_3 ≥ v_4, v_2 > v_4). Still open:
+**What remains open from [S1, Sec. 3.3].** Theorems A and A′ answer only part of the fastest-to-slowest four-worker case:
+v_1 > v_2 ≥ v_3 ≥ v_4 with v_2 > v_4. They exclude v_2 = v_3 = v_4 (where the analogue of [S1, Thm 1.3] is false) and
+v_1 = v_2, and they make no measure or rate statements. Still open:
 1. *Ties at the top or v_2 = v_3 = v_4.* v_1 = v_2 is not treated. At v_2 = v_3 = v_4 < v_1 a continuum of neutral
    periodic orbits exists (above), and no full description is given.
-2. *The other 23 orderings of four speeds.* For n = 3, [S1, Sec. 3.1] already shows invariant open sets and cycles of
-   length 63,667 when v_3 < v_1 < v_2, so no finite list of this kind is expected in general.
+2. *The other 23 orderings of four speeds.* For n = 3, [S1, Sec. 3.1] reports experiments ("experiments show") with invariant open sets and
+   cycles of length 63,667 when v_3 < v_1 < v_2, so no finite list of this kind is expected in general.
 3. *Every n ≥ 5.* Theorem B is conditional on Lemma E_n, and existence of exceptional orbits is unaddressed.
 4. *Quantitative statements.* The Lebesgue measure of the exceptional basins (not proved null) and bounds on the
    landing time t_0. [S1, Thm 1.3] does not give these for n = 3 either, so their absence does not affect fidelity to

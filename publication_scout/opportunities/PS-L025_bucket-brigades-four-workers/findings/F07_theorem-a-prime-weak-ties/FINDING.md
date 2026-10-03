@@ -1,6 +1,6 @@
 # F07 Theorem A′: weakly decreasing speeds v1 > v2 ≥ v3 ≥ v4, v2 > v4
 
-Opportunity: PS-L025 · Date found: 2026-10-03 · Label: `PROOF_DRAFT` · Track(s): P
+Opportunity: PS-L025 · Date found: 2026-10-03 · Label: `INDEPENDENTLY_VERIFIED_CANDIDATE` (was `PROOF_DRAFT`; 2026-10-03 ajtslt: blind C8 reconstruction, F07 referee NO_GAP, CI gate run 37140337785) · Track(s): P
 
 ## Claim
 Same model as Theorem A (ADLM 2026, Sec. 1.2, n = 4). Suppose v1 > v2 ≥ v3 ≥ v4 and v2 > v4. Then every orbit lands,
@@ -19,7 +19,7 @@ vanish at v3 = v4. Stage C5T: 21 tie speed vectors, 74 exceptional orbits checke
 Log: `verification/logs/theorem_a_certificates_20261003.log` (PASS).
 
 ## Verification
-Written by the agent that applied the referee's fixes. **Not yet refereed separately.** The referee only sketched this
+Written by the agent that applied the referee's fixes. Refereed separately on 2026-10-03 (`red_team/REFEREE_F07_2026-10-03.md`, NO_GAP; see the update below). The first referee only sketched this
 case and ran observed checks. One model family throughout, so the evidence is correlated.
 
 ## Novelty
@@ -34,3 +34,10 @@ Run `claude/jolly-faraday-v7iv3b`, 2026-10-03 (referee-fix agent, from the refer
 
 ## Promotion
 Not promoted: it belongs to the Theorem A note.
+
+## Update 2026-10-03 (run claude/jolly-faraday-ajtslt)
+Refereed separately: `red_team/REFEREE_F07_2026-10-03.md`, verdict NO_GAP (0 fatal, 0 major, 6 minor). Own exact
+code (`red_team/F07_referee/`): 30 tie speed vectors, 117 exceptional orbits exact, 3300 random starts with 0 failures
+(94 slow starts resolved exactly), 502 engineered landings, arb-certified expansion of all 117 return maps. Statement
+fidelity: `red_team/STATEMENT_FIDELITY_2026-10-03.md`, FAITHFUL_WITH_QUALIFIERS (required wording edits applied to the
+write-up). Gate: `verification/verify_publication.sh`, Actions run 37140337785 green on fb14b7b. One model family.

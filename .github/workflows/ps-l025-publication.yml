@@ -1,0 +1,41 @@
+name: PS-L025 publication verification
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'publication_scout/opportunities/PS-L025_bucket-brigades-four-workers/**'
+      - '.github/workflows/ps-l025-publication.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.16'
+      - name: Install pinned verification dependencies
+        # theorem_a_certificates.py imports sympy (mpmath is its only runtime dependency);
+        # verify_all.py, event_sim.py and check_minimal.py are standard library only.
+        run: python -m pip install sympy==1.14.0 mpmath==1.3.0
+      - name: Publication verification (Theorem A / A' certificates, minimal checker, negative controls, manifest)
+        env:
+          PSL025_EVIDENCE: ${{ runner.temp }}/psl025-evidence/evidence_ps-l025.json
+        # explicit bash => -eo pipefail, so a gate failure is not masked by tee
+        shell: bash
+        run: |
+          mkdir -p "${{ runner.temp }}/psl025-evidence"
+          bash publication_scout/opportunities/PS-L025_bucket-brigades-four-workers/verification/verify_publication.sh \
+            | tee "${{ runner.temp }}/psl025-evidence/verify_publication_sh.log"
+      - name: Preserve verification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ps-l025-verification-${{ github.sha }}
+          retention-days: 90
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/psl025-evidence/evidence_ps-l025.json
+            ${{ runner.temp }}/psl025-evidence/verify_publication_sh.log

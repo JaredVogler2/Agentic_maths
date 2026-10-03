@@ -1,0 +1,210 @@
+== B45: baseline: ZC&C Thm 4.5 cond. 2 holds (mu1=mu2, b1-b2-mu2>=0, c1-p c2<=c2): station-2 priority expected
+   par {'lam1': '3', 'lam2': '1', 'mu1': '4', 'mu2': '4', 'b1': '6', 'b2': '1', 'h1': '1', 'h2': '1', 'K1': '1/10', 'K2': '1', 'p': '1/2'}
+   c~1=1.600 c~2=2.000  mu1(c~1-p c~2)=2.400 mu2 c~2=8.000  /beta: 0.400 vs 8.000
+   criterion avg: optimal action (exact sign of Delta), rows x2 = 8..1, columns x1 = 1..9
+     x2=8  222222222
+     x2=7  222222222
+     x2=6  222222222
+     x2=5  222222222
+     x2=4  222222222
+     x2=3  222222222
+     x2=2  222222222
+     x2=1  222222222
+   criterion disc1_10: optimal action (exact sign of Delta), rows x2 = 8..1, columns x1 = 1..9
+     x2=8  222222222
+     x2=7  222222222
+     x2=6  222222222
+     x2=5  222222222
+     x2=4  222222222
+     x2=3  222222222
+     x2=2  222222222
+     x2=1  222222222
+== B46: baseline: ZC&C Thm 4.6 cond. 2 holds (mu1=mu2, b2>=b1, c2<=c1-p c2): station-1 priority expected
+   par {'lam1': '3', 'lam2': '1', 'mu1': '4', 'mu2': '4', 'b1': '1', 'b2': '2', 'h1': '3', 'h2': '1/2', 'K1': '1', 'K2': '1/4', 'p': '1/2'}
+   c~1=4.000 c~2=1.000  mu1(c~1-p c~2)=14.000 mu2 c~2=4.000  /beta: 14.000 vs 2.000
+   criterion avg: optimal action (exact sign of Delta), rows x2 = 8..1, columns x1 = 1..9
+     x2=8  111111111
+     x2=7  111111111
+     x2=6  111111111
+     x2=5  111111111
+     x2=4  111111111
+     x2=3  111111111
+     x2=2  111111111
+     x2=1  111111111
+   criterion disc1_10: optimal action (exact sign of Delta), rows x2 = 8..1, columns x1 = 1..9
+     x2=8  111111111
+     x2=7  111111111
+     x2=6  111111111
+     x2=5  111111111
+     x2=4  111111111
+     x2=3  111111111
+     x2=2  111111111
+     x2=1  111111111
+== C1: p=1, x1-half
+   par {'lam1': '2', 'lam2': '1', 'mu1': '8', 'mu2': '8', 'b1': '4', 'b2': '1/2', 'h1': '1', 'h2': '4', 'K1': '4', 'K2': '0', 'p': '1'}
+   c~1=17.000 c~2=4.000  mu1(c~1-p c~2)=104.000 mu2 c~2=32.000  /beta: 26.000 vs 64.000
+   criterion avg: optimal action (exact sign of Delta), rows x2 = 8..1, columns x1 = 1..9
+     x2=8  222222222
+     x2=7  222222222
+     x2=6  222222222
+     x2=5  222222222
+     x2=4  222222222
+     x2=3  222222222
+     x2=2  222222222
+     x2=1  122222222
+   criterion disc1_10: optimal action (exact sign of Delta), rows x2 = 8..1, columns x1 = 1..9
+     x2=8  222222222
+     x2=7  222222222
+     x2=6  222222222
+     x2=5  222222222
+     x2=4  222222222
+     x2=3  222222222
+     x2=2  222222222
+     x2=1  122222222
+== C2: p=1/2, x1-half
+   par {'lam1': '2', 'lam2': '1/2', 'mu1': '8', 'mu2': '8', 'b1': '4', 'b2': '2', 'h1': '4', 'h2': '2', 'K1': '4', 'K2': '4', 'p': '1/2'}
+   c~1=20.000 c~2=10.000  mu1(c~1-p c~2)=120.000 mu2 c~2=80.000  /beta: 30.000 vs 40.000
+   criterion avg: optimal action (exact sign of Delta), rows x2 = 8..1, columns x1 = 1..9
+     x2=8  222222222
+     x2=7  222222222
+     x2=6  222222222
+     x2=5  222222222
+     x2=4  222222222
+     x2=3  222222222
+     x2=2  222222222
+     x2=1  122222222
+   criterion disc1_10: optimal action (exact sign of Delta), rows x2 = 8..1, columns x1 = 1..9
+     x2=8  222222222
+     x2=7  222222222
+     x2=6  222222222
+     x2=5  222222222
+     x2=4  222222222
+     x2=3  222222222
+     x2=2  222222222
+     x2=1  122222222
+== C3: p=1, x2-half
+   par {'lam1': '2', 'lam2': '1', 'mu1': '8', 'mu2': '4', 'b1': '1/2', 'b2': '2', 'h1': '2', 'h2': '1', 'K1': '0', 'K2': '1', 'p': '1'}
+   c~1=2.000 c~2=3.000  mu1(c~1-p c~2)=-8.000 mu2 c~2=12.000  /beta: -16.000 vs 6.000
+   criterion avg: optimal action (exact sign of Delta), rows x2 = 8..1, columns x1 = 1..9
+     x2=8  111111111
+     x2=7  111111111
+     x2=6  111111111
+     x2=5  111111111
+     x2=4  111111111
+     x2=3  111111111
+     x2=2  211111111
+     x2=1  211111111
+   criterion disc1_10: optimal action (exact sign of Delta), rows x2 = 8..1, columns x1 = 1..9
+     x2=8  111111111
+     x2=7  111111111
+     x2=6  111111111
+     x2=5  111111111
+     x2=4  111111111
+     x2=3  211111111
+     x2=2  211111111
+     x2=1  211111111
+== C4: p=1/2, x2-half
+   par {'lam1': '1', 'lam2': '1/2', 'mu1': '8', 'mu2': '4', 'b1': '1/2', 'b2': '2', 'h1': '4', 'h2': '2', 'K1': '1', 'K2': '4', 'p': '1/2'}
+   c~1=4.500 c~2=10.000  mu1(c~1-p c~2)=-4.000 mu2 c~2=40.000  /beta: -8.000 vs 20.000
+   criterion avg: optimal action (exact sign of Delta), rows x2 = 8..1, columns x1 = 1..9
+     x2=8  211111111
+     x2=7  221111111
+     x2=6  221111111
+     x2=5  221111111
+     x2=4  221111111
+     x2=3  222111111
+     x2=2  222111111
+     x2=1  222111111
+   criterion disc1_10: optimal action (exact sign of Delta), rows x2 = 8..1, columns x1 = 1..9
+     x2=8  221111111
+     x2=7  221111111
+     x2=6  221111111
+     x2=5  222111111
+     x2=4  222111111
+     x2=3  222111111
+     x2=2  222211111
+     x2=1  222211111
+== C5: p=0 (Down-Koole-Lewis / LAV SM1 model), x1-half
+   par {'lam1': '3', 'lam2': '1/2', 'mu1': '2', 'mu2': '8', 'b1': '4', 'b2': '1/4', 'h1': '2', 'h2': '2', 'K1': '4', 'K2': '1', 'p': '0'}
+   c~1=18.000 c~2=2.250  mu1(c~1-p c~2)=36.000 mu2 c~2=18.000  /beta: 9.000 vs 72.000
+   criterion avg: optimal action (exact sign of Delta), rows x2 = 8..1, columns x1 = 1..9
+     x2=8  222222222
+     x2=7  222222222
+     x2=6  222222222
+     x2=5  222222222
+     x2=4  222222222
+     x2=3  222222222
+     x2=2  222222222
+     x2=1  122222222
+   criterion disc1_10: optimal action (exact sign of Delta), rows x2 = 8..1, columns x1 = 1..9
+     x2=8  222222222
+     x2=7  222222222
+     x2=6  222222222
+     x2=5  222222222
+     x2=4  222222222
+     x2=3  222222222
+     x2=2  222222222
+     x2=1  122222222
+== C6: p=0, x2-half
+   par {'lam1': '1', 'lam2': '1/2', 'mu1': '8', 'mu2': '1', 'b1': '2', 'b2': '2', 'h1': '1', 'h2': '4', 'K1': '0', 'K2': '1', 'p': '0'}
+   c~1=1.000 c~2=6.000  mu1(c~1-p c~2)=8.000 mu2 c~2=6.000  /beta: 4.000 vs 3.000
+   criterion avg: optimal action (exact sign of Delta), rows x2 = 8..1, columns x1 = 1..9
+     x2=8  111111111
+     x2=7  111111111
+     x2=6  111111111
+     x2=5  111111111
+     x2=4  111111111
+     x2=3  111111111
+     x2=2  111111111
+     x2=1  211111111
+   criterion disc1_10: optimal action (exact sign of Delta), rows x2 = 8..1, columns x1 = 1..9
+     x2=8  111111111
+     x2=7  111111111
+     x2=6  111111111
+     x2=5  111111111
+     x2=4  111111111
+     x2=3  111111111
+     x2=2  111111111
+     x2=1  211111111
+== D1: p=1, x1-half, found under discounting alpha=1/10
+   par {'lam1': '2', 'lam2': '1', 'mu1': '8', 'mu2': '8', 'b1': '4', 'b2': '1/2', 'h1': '4', 'h2': '4', 'K1': '4', 'K2': '0', 'p': '1'}
+   c~1=20.000 c~2=4.000  mu1(c~1-p c~2)=128.000 mu2 c~2=32.000  /beta: 32.000 vs 64.000
+   criterion avg: optimal action (exact sign of Delta), rows x2 = 8..1, columns x1 = 1..9
+     x2=8  222222222
+     x2=7  222222222
+     x2=6  222222222
+     x2=5  222222222
+     x2=4  222222222
+     x2=3  222222222
+     x2=2  122222222
+     x2=1  112222222
+   criterion disc1_10: optimal action (exact sign of Delta), rows x2 = 8..1, columns x1 = 1..9
+     x2=8  222222222
+     x2=7  222222222
+     x2=6  222222222
+     x2=5  222222222
+     x2=4  222222222
+     x2=3  222222222
+     x2=2  122222222
+     x2=1  112222222
+== D2: p=1, x2-half, found under discounting alpha=1/10
+   par {'lam1': '2', 'lam2': '1', 'mu1': '8', 'mu2': '4', 'b1': '1/4', 'b2': '1', 'h1': '4', 'h2': '4', 'K1': '1', 'K2': '1', 'p': '1'}
+   c~1=4.250 c~2=5.000  mu1(c~1-p c~2)=-6.000 mu2 c~2=20.000  /beta: -24.000 vs 20.000
+   criterion avg: optimal action (exact sign of Delta), rows x2 = 8..1, columns x1 = 1..9
+     x2=8  111111111
+     x2=7  111111111
+     x2=6  111111111
+     x2=5  111111111
+     x2=4  111111111
+     x2=3  111111111
+     x2=2  111111111
+     x2=1  111111111
+   criterion disc1_10: optimal action (exact sign of Delta), rows x2 = 8..1, columns x1 = 1..9
+     x2=8  111111111
+     x2=7  111111111
+     x2=6  111111111
+     x2=5  111111111
+     x2=4  111111111
+     x2=3  111111111
+     x2=2  111111111
+     x2=1  211111111
