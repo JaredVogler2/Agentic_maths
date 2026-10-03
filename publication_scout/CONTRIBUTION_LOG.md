@@ -64,3 +64,12 @@ AI-originated (multi-agent workflow, one model family):
   write-up with certificate script; F07 (Theorem A′ for weak ties); referee report.
 * PS-L056: referee audit of the t = 12/15 drafts with repaired v2; CEGAR cross-check completed (299/299).
 No human mathematical review yet. Nobody was contacted and nothing was made public. Track P only; no invention element.
+
+## 2026-10-03: run claude/jolly-faraday-ajtslt (Claude Code session, scheduled)
+All work by AI agents (one model family) orchestrated in two workflows; no human contribution in this run.
+* PS-L025: CI publication gate (SPEC, stdlib-only minimal checker, negative controls, manifest, workflow); separate
+  statement-fidelity check; referee of Theorem A′ (F07) with own exact code; level-8 novelty re-audit; write-up wording
+  fixes; manuscript draft, expert-review packet, author brief, venue fit, handoff checklist; package critic.
+* PS-L044 (five identical vortices) and PS-L083 (Thomson N = 7): high-ceiling probes, both killed by very recent prior
+  art (Wang arXiv:2610.00358; public Lean proof huwngtran/thomson-n7-lean); certified verification findings recorded.
+No human mathematical review yet. Nobody was contacted and nothing was made public. Track P only; no invention element.

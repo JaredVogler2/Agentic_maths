@@ -1,6 +1,6 @@
 # PS-L025 status
 
-Track(s): P · Ladder level: 9 · Label: `APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW` (Theorem A, F06, A′; write-up manuscript/THEOREM_A_WRITEUP.md frozen at fb14b7b; gate run 37140337785 green; human reading pending) · Status: active · Role: primary (finish slot) · Lead class
+Track(s): P · Ladder level: 11 · Label: `EXPERT_REVIEW_READY` (Theorem A, F06, A′; write-up manuscript/THEOREM_A_WRITEUP.md frozen at fb14b7b; gate run 37140337785 green; human reading pending) · Status: awaiting_human · Role: none (handed off; §8.4 drift rule applies) · Lead class
 (brief §5.1): explicit open problem in a small community; exact piecewise-affine dynamics (computer-assisted case analysis)
 Responsible human: Jared Vogler · Conception record: `CONTRIBUTION_LOG.md`
 
@@ -61,3 +61,5 @@ prior art.
 | 2026-10-03 | 6 → 7 | proof + certificates adequate: F07 refereed NO_GAP with own exact code; statement-fidelity check FAITHFUL_WITH_QUALIFIERS, required edits applied (run ajtslt) |
 | 2026-10-03 | 7 → 8 | novelty re-audited for this discovery by substance (literature/NOVELTY_REAUDIT_2026-10-03.md): APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW for Theorem A, F06, A′, F05; F02 PARTIAL_PRIOR_ART |
 | 2026-10-03 | 8 → 9 | clean-checkout reproduction package: verification/verify_publication.sh, Actions run 37140337785 green on fb14b7b05a5f |
+| 2026-10-03 | 9 → 10 | manuscript/MANUSCRIPT.md (C10) with claim tags, limitations, reproducibility, AI-use draft; package critic fixes |
+| 2026-10-03 | 10 → 11 | expert packet, author brief, venue fit, handoff checklist all AUTONOMOUS items ticked with evidence; gate green on 7f5cc87 (run 37147070264) → `EXPERT_REVIEW_READY` |

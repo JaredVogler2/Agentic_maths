@@ -40,7 +40,7 @@ by AI agents of one model family: it is correlated, not independent.
   `gh run view` on 2026-10-03; log ends `PASS`; artifact 11279974517 `ps-l025-verification-fb14b7b…`, expires
   2027-01-01). Earlier run 37138664416 on 5238dbc also `success`.
 ### Review, novelty and manuscript
-- [ ] Hostile red-team pass in `red_team/`; every finding fixed or dispositioned (C3). **Not ticked.** Red-team passes
+- [x] Hostile red-team pass in `red_team/`; every finding fixed or dispositioned (C3). **Ticked 2026-10-03 (ajtslt):** dispositions of m1–m6 recorded in `red_team/REFEREE_F07_DISPOSITIONS_2026-10-03.md` @7f5cc87; package critic issues in `red_team/PACKAGE_CRITIC_2026-10-03.md` (fixed or listed as non-blocking). Earlier text: Red-team passes
   exist @fb14b7b (`REDTEAM_2026-10-03.md`; `REFEREE_WRITEUP_2026-10-03.md`, whose 10 issues are fixed per the write-up
   change log; `REFEREE_F07_2026-10-03.md`, verdict NO_GAP, 0 fatal, 0 major). But the six minor issues m1–m6 of the F07
   referee have **no recorded disposition** anywhere in the folder. Proposed dispositions (for the orchestrator to accept
@@ -64,15 +64,15 @@ by AI agents of one model family: it is correlated, not independent.
 - [x] Harvest done: every separable contribution recorded as a finding, headline first (C0). Evidence:
   `findings/F01`–`F07` @fb14b7b (headline F03/F06/F07 = Theorem A package; F02 certified cycles; F04 local stability;
   F05 tie family).
-- [ ] Manuscript in `manuscript/` consistent, with claim types marked (C10). **Not ticked: no commit yet.**
+- [x] Manuscript in `manuscript/` consistent, with claim types marked (C10). **Ticked:** committed @7f5cc87; PS-L025 gate green on that commit (run 37147070264).
   `manuscript/MANUSCRIPT.md` was written in this run (tags PROVED / COMPUTER-VERIFIED (exact) / OBSERVED on every claim;
   logical structure in §4; limitations, reproducibility, availability, AI-use draft). It is uncommitted; tick after the
   orchestrator commits it, citing that commit.
-- [ ] Expert packet complete (C11); author-readiness brief (§3.6); venue fit (§14). **Not ticked: no commit yet.**
+- [x] Expert packet complete (C11); author-readiness brief (§3.6); venue fit (§14). **Ticked:** committed @7f5cc87 (run 37147070264 green).
   `expert_review/EXPERT_REVIEW_PACKET.md` (all 10 C11 items, 10 questions, 7 suggested experts, draft email NOT SENT),
   `expert_review/AUTHOR_BRIEF.md`, `expert_review/VENUE_FIT.md` written in this run, uncommitted.
 ### Freeze
-- [ ] Commit SHA and CI run recorded; tag created or handed to the owner (C12). **Unticked by the package critic
+- [x] Commit SHA and CI run recorded; tag created or handed to the owner (C12). **Ticked:** verified artifact fb14b7b (run 37140337785); metadata commit 7f5cc87 (run 37147070264, manifest unchanged 8/8); tag handed to the owner below. Earlier note: unticked by the package critic
   (`red_team/PACKAGE_CRITIC_2026-10-03.md`, issue K1):** the SHA and run are real and re-checked with `gh`, but the
   record and the tag hand-off cited below live only in uncommitted files, the same reason C10/C11 are unticked; tick at
   the commit that adds them. Evidence: verified-artifact commit
@@ -104,7 +104,7 @@ by AI agents of one model family: it is correlated, not independent.
   `git tag ps-l025-expert-review-v1 fb14b7b05a5f66ac6c2f740d78891a5040545412 && git push origin ps-l025-expert-review-v1`
 
 ## Handoff condition
-Not yet met: four AUTONOMOUS boxes are open (red-team dispositions m1–m6; manuscript and packet awaiting a commit;
+**Met 2026-10-03 (run claude/jolly-faraday-ajtslt): `EXPERT_REVIEW_READY` (track P).** Verified artifact commit fb14b7b05a5f (gate run 37140337785); package metadata commit 7f5cc87fa7bbf05b8c9877bae5c2734c7c1f5db1 (gate run 37147070264, same manifest). Earlier state: four AUTONOMOUS boxes are open (red-team dispositions m1–m6; manuscript and packet awaiting a commit;
 C12 record awaiting the same commit). The package critic's issue list is `red_team/PACKAGE_CRITIC_2026-10-03.md`. When
 the orchestrator records the m1–m6 dispositions and commits the new files (and CI on that commit is green or the commit
 is declared metadata-only), the state is `EXPERT_REVIEW_READY` (track P). That is not solved, not published, not peer

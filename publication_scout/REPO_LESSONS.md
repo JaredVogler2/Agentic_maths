@@ -201,3 +201,15 @@ miss (the P05 audit found MPS 2009 cited once in Semantic Scholar and zero times
    clean.
 4. **Workflow concurrency in a 4-CPU container is about two agents at a time.** Plan multi-agent workflows so the
    research agents are first in the queue and scouts follow.
+
+## 12. Lessons added 2026-10-03 (run claude/jolly-faraday-ajtslt)
+* **Competition checks go stale in days, not months.** Two high-ceiling probes in one run (PS-L044 five-vortex
+  stability, PS-L083 Thomson N = 7) were killed by AI-assisted work posted 3–6 days earlier (Wang arXiv:2610.00358,
+  2026-09-30; a public Lean 4 proof of Thomson N = 7, 2026-09-27), although the scout records dated 2026-09-27 and
+  2026-10-02 said "no activity". Both questions sit in the "small, finite, famous-adjacent" band that AI groups now
+  sweep. Re-run the competition check on the day of the probe (GitHub code search and arXiv listing of the last 14
+  days, not only paper search), and prefer questions in papers active projects already cite.
+* The 30-minute openness check before compute (§8.5 step 2) paid off twice: each probe cost about one agent-hour, and
+  the certified cross-checks still produced recordable findings.
+* Freezing the verified write-up by manifest and putting reviewer-facing wording in a separate MANUSCRIPT.md lets the
+  package be edited after a green gate without re-certifying (PS-L025).
