@@ -64,6 +64,81 @@
  },
  {
   "canonical_paths": [],
+  "created": "2026-10-03",
+  "field": "Discrete geometry / dense disc packings (computer-assisted)",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
+    "path": "findings/F01_cases-78-123-b2-flow-counterexamples/FINDING.md",
+    "slug": "cases-78-123-b2-flow-counterexamples",
+    "summary": "Cases 78 and 123 (open in Pchelina 2023 Sec. 5.1): binary packings from the b2 flows of Fernique 2022 have density >= 0.91159 / 0.91136, above a rigorous bound 0.91095 / 0.90945 on every triangulated packing; exact certificates, two verifiers, 12 negative controls; red team 2026-10-03: independent exact verifier + LP/dual-certificate bound (0.91095/0.90945, tighter 0.91021 for case 78 with unit coronas) SURVIVES",
+    "title": "Cases 78 and 123: b2-flow binary packings denser than every triangulated packing"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "REPRODUCED_BASELINE",
+    "path": "findings/F02_reproduction-baseline/FINDING.md",
+    "slug": "reproduction-baseline",
+    "summary": "Ternary densities of all 164 cases, the 9 binary densities and the case-73 counterexample (0.924545 > 0.920565) reproduced; flow sweep recovers all 45 published counterexamples",
+    "title": "Baseline reproduced: 164 ternary densities, 9 binary densities, case-73 counterexample"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F03_binary-flow-sweep-open-cases/FINDING.md",
+    "slug": "binary-flow-sweep-open-cases",
+    "summary": "Among the other 70 open cases no binary flow or small-cell binary packing found beats the ternary triangulated density (closest margins -2e-4); cases 16-18 are dominated by triangulated b4/b5, so there the conjecture reduces to b4/b5 optimality",
+    "title": "Binary-flow and small-cell sweep of the other open cases: no further refutation; cases 16-18 reduce to b4/b5"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F04",
+    "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
+    "path": "findings/F04_exact-algebraic-certificates-and-written-proof/FINDING.md",
+    "slug": "exact-algebraic-certificates-and-written-proof",
+    "summary": "Exact algebraic form of F01: competitor densities pi*alpha with alpha of degree 16 (case 78, 0.91158783183594559) and 88 (case 123, 0.91135784508098715); triangulated bounds pi*beta with beta of degree 4 (case 78, 0.91020792246961230) and 11 (case 123, = delta_T 0.90945486370380176); certified alpha > beta by exact rational isolating intervals; two independent exact implementations (python-flint tower, PARI/GP) give identical minimal polynomials; written proof manuscript/F01_proof.md (corona lemma + bundle counting with O(R) boundary terms, valid for all triangulated packings); all-three-sizes variant; 18 negative controls rejected; correlated AI-only evidence; red team F06 SURVIVES; GAP-1c (square density) fixed in manuscript §2 on 2026-10-03",
+    "title": "Cases 78 and 123: exact algebraic certificates and written proof of the refutation"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F05",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F05_ternary-small-cell-slp-sweep/FINDING.md",
+    "slug": "ternary-small-cell-slp-sweep",
+    "summary": "SLP (adaptive shrinking cell) sweep of the 70 remaining open cases over all non-unary cells with up to 4 discs plus the ternary cells with 5 discs (18,620 runs), and ternary flip-and-flow supercell restarts and ternary cells with 6 discs on 12 near-miss cases (1,284 runs): no packing beats delta_T by more than 1e-7. Calibrated: recovers b2 (6 discs) for 78/123, the case-73 counterexample, and delta_T in the 11 open cases whose triangulated cell has at most 5 discs. Case 57 has a non-triangulated 5-disc near-tie 8.9e-7 below delta_T. Floating point; correlated AI-only evidence",
+    "title": "Ternary small-cell SLP sweep and flip-and-flow restarts of the 70 remaining open cases: no further refutation"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F06",
+    "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
+    "path": "findings/F06_redteam-review-of-f01-written-proof/FINDING.md",
+    "slug": "redteam-review-of-f01-written-proof",
+    "summary": "Hostile red-team review of manuscript/F01_proof.md with new code (no project imports): statement fidelity, Lemmas 1-6/Theorem B, exact certificates and competitor all SURVIVE; Lemma 4 reproduced by unpruned enumeration (48,042 vectors), B78=0.91020792247/B123=delta_T re-derived via extreme rays of the incidence cone, competitor rebuilt from prose with tangency-free rational certificate (>=0.911587830/0.911357843); one minor text gap (density over squares, fixable); minpoly degrees consistency-checked only; csv rows 49/147 found inconsistent; correlated AI-only evidence",
+    "title": "Red-team review of the written proof of F01: survives, one minor text gap"
+   }
+  ],
+  "folder": "opportunities/PS-L075_connelly-ternary-disc-packings",
+  "id": "PS-L075",
+  "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
+  "ladder_level": 7,
+  "next_gate": "Level 8: novelty re-audit specific to F01/F04 (Comput. Geom. 115 (2023) journal version counterexample list, 2026 survey S4 re-read, forward citations 2023-2026, discovery-terminology search); then Part C (C0 harvest, CI gate, manuscript, packet)",
+  "origin": "lead",
+  "portfolio_role": "secondary",
+  "slug": "connelly-ternary-disc-packings",
+  "status": "active",
+  "title": "Connelly's conjecture for ternary triangulated disc packings: decide the 72 open cases (2 refuted here by certified b2-flow packings: cases 78, 123)",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
+ },
+ {
+  "canonical_paths": [],
   "created": "2026-10-02",
   "field": "Stochastic and manufacturing systems / queueing theory (extremal queues)",
   "findings": [
@@ -127,6 +202,97 @@
   "slug": "chen-whitt-extremal-gi-gi-1",
   "status": "active",
   "title": "Extremal GI/GI/1 waiting-time moments given two interarrival moments: counterexamples to Chen-Whitt withdrawn Theorems 1-3 orderings",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-03",
+  "field": "Stochastic and manufacturing systems / stochastic scheduling (MDP structural results with abandonment)",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "REPRODUCED_BASELINE",
+    "slug": "table1-theorem1-reproduction",
+    "title": "Exact reproduction of CGL Table 1 (violation states (1,3),(1,3),(10,1)) and consistency with the proved Theorem 1 on 220 homogeneous points"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "common-lifetime-grid",
+    "title": "Conjecture 1(ii), gamma1 = gamma2: no counterexample on 3,090 exact grid points (box 80^2 + edges to 800)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "equal-reward-grid",
+    "title": "Conjecture 1(ii), w1 = w2 (= Argon-Ziya-Righter 2008 Conj. 1): no counterexample on 2,457 exact grid points (box 60^2 + edges to 300)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F04",
+    "label": "PROOF_DRAFT",
+    "slug": "necessity-part-i-proof",
+    "title": "Conjecture 1(i) holds: Delta(1,n) <= w1 - w2 L(n) with L(n) -> mu2/mu1 (proof draft, explicit witnesses)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F05",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "observation-o1-grid",
+    "title": "Observation O1 (w1 >= w2 and mu1 >= mu2 => (C) sufficient): no counterexample on 2,470 exact grid points (box 60^2 + edges to 300)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F06",
+    "label": "OBSERVED_PATTERN",
+    "slug": "random-boundary-search",
+    "title": "Seeded random rational search on/just inside the (C) boundary (float screen + exact re-check): no counterexample; Delta(1,n) -> 0+ on the C1 boundary"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F07",
+    "label": "PROOF_DRAFT",
+    "slug": "common-lifetime-edge-reduction",
+    "title": "gamma1 = gamma2: both edges reduce to explicit sequences; (ii) proved on the edge n2 = 1, symbolic proof of edge n1 = 1 for n2 <= 16 (all parameters)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F08",
+    "label": "PROOF_DRAFT",
+    "slug": "edge-a-all-n",
+    "title": "gamma1 = gamma2: Conjecture 1(ii) holds on the whole edge n1 = 1 (all n2) via a first integral of the (L,U) recursion (proof draft)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F09",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "redteam-f08-independent-dp",
+    "title": "Red team of F08 (separate session): SURVIVES; independent exact DP confirms edge A for gamma1 = gamma2 at 28,800 states (480 sets, n <= 60) plus an independent symbolic re-derivation"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F10",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "interior-reduction-gamma-common",
+    "title": "gamma1 = gamma2: interior of Conjecture 1(ii) reduced exactly to T(n1,n2) = B/L(n1) <= max(c0,c1); sufficient Lemma M (monotone in n2; 555,000 + 28,800 states) or, for mu1 > mu2, interchange Lemma D12 (251,100 states); five candidate lemmas refuted"
+   }
+  ],
+  "folder": "opportunities/PS-L023_clearing-abandonment-priority",
+  "id": "PS-L023",
+  "label": "PROOF_DRAFT",
+  "ladder_level": 6,
+  "next_gate": "Level 7: separate red team of F10 (interior reduction G = w1 L - w2 B, Beta law of clearing times, D12 identity) and of manuscript/COMBINED_THEOREM.md; prove Lemma M (T monotone in n2) or derive the n1 = 2 recurrence (strip n1 <= 2). Owner: OR version of record + Jacobson et al. 2012",
+  "origin": "lead",
+  "portfolio_role": "secondary",
+  "slug": "clearing-abandonment-priority",
+  "status": "active",
+  "title": "Chen-Gayon-Lemaire (OR 2023) Conjecture 1: strict-priority optimality in a two-type clearing system with abandonment and heterogeneous exponential service; part (i) proof draft, (ii) exact finite verification and a gamma-common edge proof",
   "tracks": [
    "P"
   ],
@@ -217,83 +383,6 @@
   "updated": "2026-10-03"
  },
  {
-  "canonical_paths": [],
-  "created": "2026-10-03",
-  "field": "Stochastic and manufacturing systems / stochastic scheduling (MDP structural results with abandonment)",
-  "findings": [
-   {
-    "date": "2026-10-03",
-    "id": "F01",
-    "label": "REPRODUCED_BASELINE",
-    "slug": "table1-theorem1-reproduction",
-    "title": "Exact reproduction of CGL Table 1 (violation states (1,3),(1,3),(10,1)) and consistency with the proved Theorem 1 on 220 homogeneous points"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F02",
-    "label": "VERIFIED_FINITE_RESULT",
-    "slug": "common-lifetime-grid",
-    "title": "Conjecture 1(ii), gamma1 = gamma2: no counterexample on 3,090 exact grid points (box 80^2 + edges to 800)"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F03",
-    "label": "VERIFIED_FINITE_RESULT",
-    "slug": "equal-reward-grid",
-    "title": "Conjecture 1(ii), w1 = w2 (= Argon-Ziya-Righter 2008 Conj. 1): no counterexample on 2,457 exact grid points (box 60^2 + edges to 300)"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F04",
-    "label": "PROOF_DRAFT",
-    "slug": "necessity-part-i-proof",
-    "title": "Conjecture 1(i) holds: Delta(1,n) <= w1 - w2 L(n) with L(n) -> mu2/mu1 (proof draft, explicit witnesses)"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F05",
-    "label": "VERIFIED_FINITE_RESULT",
-    "slug": "observation-o1-grid",
-    "title": "Observation O1 (w1 >= w2 and mu1 >= mu2 => (C) sufficient): no counterexample on 2,470 exact grid points (box 60^2 + edges to 300)"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F06",
-    "label": "OBSERVED_PATTERN",
-    "slug": "random-boundary-search",
-    "title": "Seeded random rational search on/just inside the (C) boundary (float screen + exact re-check): no counterexample; Delta(1,n) -> 0+ on the C1 boundary"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F07",
-    "label": "PROOF_DRAFT",
-    "slug": "common-lifetime-edge-reduction",
-    "title": "gamma1 = gamma2: both edges reduce to explicit sequences; (ii) proved on the edge n2 = 1, symbolic proof of edge n1 = 1 for n2 <= 16 (all parameters)"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F08",
-    "label": "PROOF_DRAFT",
-    "slug": "edge-a-all-n",
-    "title": "gamma1 = gamma2: Conjecture 1(ii) holds on the whole edge n1 = 1 (all n2) via a first integral of the (L,U) recursion (proof draft)"
-   }
-  ],
-  "folder": "opportunities/PS-L023_clearing-abandonment-priority",
-  "id": "PS-L023",
-  "label": "PROOF_DRAFT",
-  "ladder_level": 5,
-  "next_gate": "Level 6/7: separate red team of F08 (first integral, (star) certificate, a = b+1 continuity, kappa_n <= 0 branch); then write the combined statement (necessity (i) in general + (ii) on both edges for gamma1 = gamma2) precisely and attack the interior for gamma1 = gamma2. Owner: OR version of record + Jacobson et al. 2012",
-  "origin": "lead",
-  "portfolio_role": "none",
-  "slug": "clearing-abandonment-priority",
-  "status": "active",
-  "title": "Chen-Gayon-Lemaire (OR 2023) Conjecture 1: strict-priority optimality in a two-type clearing system with abandonment and heterogeneous exponential service; part (i) proof draft, (ii) exact finite verification and a gamma-common edge proof",
-  "tracks": [
-   "P"
-  ],
-  "updated": "2026-10-03"
- },
- {
   "canonical_paths": [
    "got-p03/",
    "manuscript/T12_T15_PROOF_v2.md",
@@ -335,54 +424,6 @@
   "slug": "earth-moon-n19",
   "status": "active",
   "title": "Earth–Moon problem: every biplanar graph on 19 vertices is 9-colourable (N10 >= 20)",
-  "tracks": [
-   "P"
-  ],
-  "updated": "2026-10-03"
- },
- {
-  "canonical_paths": [],
-  "created": "2026-10-03",
-  "field": "Discrete geometry / dense disc packings (computer-assisted)",
-  "findings": [
-   {
-    "date": "2026-10-03",
-    "id": "F01",
-    "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
-    "path": "findings/F01_cases-78-123-b2-flow-counterexamples/FINDING.md",
-    "slug": "cases-78-123-b2-flow-counterexamples",
-    "summary": "Cases 78 and 123 (open in Pchelina 2023 Sec. 5.1): binary packings from the b2 flows of Fernique 2022 have density >= 0.91159 / 0.91136, above a rigorous bound 0.91095 / 0.90945 on every triangulated packing; exact certificates, two verifiers, 12 negative controls; red team 2026-10-03: independent exact verifier + LP/dual-certificate bound (0.91095/0.90945, tighter 0.91021 for case 78 with unit coronas) SURVIVES",
-    "title": "Cases 78 and 123: b2-flow binary packings denser than every triangulated packing"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F02",
-    "label": "REPRODUCED_BASELINE",
-    "path": "findings/F02_reproduction-baseline/FINDING.md",
-    "slug": "reproduction-baseline",
-    "summary": "Ternary densities of all 164 cases, the 9 binary densities and the case-73 counterexample (0.924545 > 0.920565) reproduced; flow sweep recovers all 45 published counterexamples",
-    "title": "Baseline reproduced: 164 ternary densities, 9 binary densities, case-73 counterexample"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F03",
-    "label": "OBSERVED_PATTERN",
-    "path": "findings/F03_binary-flow-sweep-open-cases/FINDING.md",
-    "slug": "binary-flow-sweep-open-cases",
-    "summary": "Among the other 70 open cases no binary flow or small-cell binary packing found beats the ternary triangulated density (closest margins -2e-4); cases 16-18 are dominated by triangulated b4/b5, so there the conjecture reduces to b4/b5 optimality",
-    "title": "Binary-flow and small-cell sweep of the other open cases: no further refutation; cases 16-18 reduce to b4/b5"
-   }
-  ],
-  "folder": "opportunities/PS-L075_connelly-ternary-disc-packings",
-  "id": "PS-L075",
-  "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
-  "ladder_level": 5,
-  "next_gate": "Level 6: exact algebraic (or certified-enclosure) form of the two competitor densities, written averaging argument periodic->general triangulated packings, figure; level 8: read the Computational Geometry 115 (2023) journal version's counterexample list; then broader sweeps (implicit binary flows, ternary flip-and-flow) on near-miss open cases",
-  "origin": "lead",
-  "portfolio_role": "none",
-  "slug": "connelly-ternary-disc-packings",
-  "status": "active",
-  "title": "Connelly's conjecture for ternary triangulated disc packings: decide the 72 open cases (2 refuted here by certified b2-flow packings: cases 78, 123)",
   "tracks": [
    "P"
   ],
