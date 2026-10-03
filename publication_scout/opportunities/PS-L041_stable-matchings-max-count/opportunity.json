@@ -1,0 +1,65 @@
+{
+ "id": "PS-L041",
+ "slug": "stable-matchings-max-count",
+ "title": "Maximum number of stable matchings for small n (Knuth's problem, OEIS A357269): M(6) and lower bounds for n = 7..12",
+ "field": "Algorithmic game theory / combinatorics; stable marriage, extremal counts",
+ "tracks": [
+  "P"
+ ],
+ "status": "active",
+ "portfolio_role": "none",
+ "ladder_level": 3,
+ "label": "CANDIDATE_CONSTRUCTION",
+ "created": "2026-10-03",
+ "updated": "2026-10-03",
+ "origin": "lead",
+ "next_gate": "Red team: independently recount findings/F03_order7-lower-bound/instance_n7_85.txt (claimed 85 > published 81) and findings/F04_order9-lower-bound/instance_n9.txt (claimed 388 > published 365), statement-fidelity check against OEIS A357269/A357271, and a prior-art search for order-7/9 instances at or above these counts; then decide between pushing odd orders (n = 11, 13, 15) for a family and an exact attack on M(6) (rotation-poset realizability or proof-logged SAT)",
+ "canonical_paths": [],
+ "findings": [
+  {
+   "id": "F01",
+   "slug": "baselines-reproduced",
+   "label": "REPRODUCED_BASELINE",
+   "path": "findings/F01_baselines-reproduced/FINDING.md",
+   "summary": "All published instances (Latin 2..7, Ong et al. 7..15, G(8)=268) recounted by two independent counters; M(4)=10, M(5)>=16 re-found; CP-SAT INFEASIBLE for n=3 K=4 and n=4 K=11",
+   "title": "Published instances and small exact values reproduced",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F02",
+   "slug": "order6-no-signal",
+   "label": "OBSERVED_PATTERN",
+   "path": "findings/F02_order6-no-signal/FINDING.md",
+   "summary": "Order 6: annealing (22 restarts x 5M moves), S3/Z6-invariant enumeration and CP-SAT (K=49, 600 s) find nothing above 48; all 48-instances share the dihedral Latin structure",
+   "title": "Order 6: no instance above 48 found (negative probe)",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F03",
+   "slug": "order7-lower-bound",
+   "label": "CANDIDATE_CONSTRUCTION",
+   "path": "findings/F03_order7-lower-bound/FINDING.md",
+   "summary": "Explicit order-7 instances with exactly 85 and 83 stable matchings (brute force over 5040 matchings and lattice counter); best published lower bound 81 (Ong et al. 2025)",
+   "title": "Order-7 instance with 85 stable matchings (M(7) >= 85)",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F04",
+   "slug": "order9-lower-bound",
+   "label": "CANDIDATE_CONSTRUCTION",
+   "path": "findings/F04_order9-lower-bound/FINDING.md",
+   "summary": "Explicit order-9 instance with exactly 388 stable matchings (brute force over 9! matchings and lattice counter), derived by annealing from the published 365 instance",
+   "title": "Order-9 instance with 388 stable matchings (M(9) >= 388)",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F05",
+   "slug": "regular-group-profiles",
+   "label": "OBSERVED_PATTERN",
+   "path": "findings/F05_regular-group-profiles/FINDING.md",
+   "summary": "Exhaustive over profiles invariant under a regular group action: max 48 (S3) and 28 (Z6) at n=6; Z_p-invariant profiles have at most p stable matchings for p=3,5,7",
+   "title": "Regular-group-invariant profiles, orders 3-7",
+   "date": "2026-10-03"
+  }
+ ]
+}
