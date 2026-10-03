@@ -1,0 +1,93 @@
+{
+ "id": "PS-L081",
+ "slug": "certified-crystal-structure-prediction",
+ "title": "Certified crystal structure prediction: extend Gusev et al. (Nature 2023) lattice-allocation IP certificates with open solvers, symmetry reduction and discretisation gap bounds",
+ "field": "Materials science / mathematical optimisation; integer quadratic programming for crystal structure prediction",
+ "tracks": [
+  "P",
+  "O"
+ ],
+ "status": "parked",
+ "portfolio_role": "none",
+ "ladder_level": 2,
+ "label": "REPRODUCED_BASELINE",
+ "created": "2026-10-03",
+ "updated": "2026-10-03",
+ "origin": "lead",
+ "next_gate": "Parked (red team SURVIVES_WITH_CORRECTIONS; PARK reason revised). Unpark on owner request for a track-O note/upstream report; for track P, new K1: an open method must certify the SrTiO3 Z=8 P1 g=8 instance within 25 min on 2 cores, else kill the P1 certification route.",
+ "canonical_paths": [],
+ "findings": [
+  {
+   "id": "F01",
+   "slug": "srtio3-p1-g4-exhaustive-optimum",
+   "label": "REPRODUCED_BASELINE",
+   "path": "findings/F01_srtio3-p1-g4-exhaustive-optimum/FINDING.md",
+   "summary": "SrTiO3 g=4 P1 (a=3.9 A) lattice-allocation optimum reproduced by exhaustive enumeration of 2,382,660 allocations: -158.4196662083 eV, ideal perovskite, unique up to translation, gap 4.87 eV",
+   "title": "SrTiO3 g=4 P1 optimum reproduced by exhaustive enumeration",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F02",
+   "slug": "highs-certifies-srtio3-p23-g8",
+   "label": "REPRODUCED_BASELINE",
+   "path": "findings/F02_highs-certifies-srtio3-p23-g8/FINDING.md",
+   "summary": "HiGHS (open source) reports certified optima for SrTiO3 2x2x2 P23 g=8 (66 s) and 3x3x3 Pm-3m g=6 (208 s), equal to 8x and 27x the F01 energy",
+   "title": "Open-source HiGHS certifies SrTiO3 Z=8 and Z=27 optima",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F03",
+   "slug": "highs-p1-mccormick-gap-fails",
+   "label": "OBSERVED_PATTERN",
+   "path": "findings/F03_highs-p1-mccormick-gap-fails/FINDING.md",
+   "summary": "Negative, one formulation: HiGHS with McCormick linearisation leaves a 151% gap after 500 s on the 5-atom SrTiO3 P1 g=4 instance (Gurobi: 3.7 s); does not imply open tools fail in symmetric settings (F07)",
+   "title": "HiGHS cannot close the P1 gap even at 5 atoms (negative)",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F04",
+   "slug": "ipcsp-objective-self-image-double-count",
+   "label": "OBSERVED_PATTERN",
+   "path": "findings/F04_ipcsp-objective-self-image-double-count/FINDING.md",
+   "summary": "ipcsp IP objective counts same-species Buckingham self-image energy twice (constant offset -0.338 eV per SrTiO3); explains published -158.758 vs true -158.420; GULP Coulomb constant 14.3997584 explains a further 1.4 meV",
+   "title": "ipcsp IP objective double-counts Buckingham self-image energy",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F05",
+   "slug": "ipcsp-orbit-files-not-full-orbits",
+   "label": "OBSERVED_PATTERN",
+   "path": "findings/F05_ipcsp-orbit-files-not-full-orbits/FINDING.md",
+   "summary": "62 of 246 ipcsp orbit files are strict refinements of true space-group orbits (coordinates >= 1 not wrapped), incl. 6 Nature Table-1 settings; published optima remain valid",
+   "title": "ipcsp orbit files are refinements of true orbits",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F06",
+   "slug": "openness-and-competition-gate",
+   "label": "OPEN_CONFIRMED_AS_OF_20261003",
+   "path": "findings/F06_openness-and-competition-gate/FINDING.md",
+   "summary": "No citing work (54, Semantic Scholar) certifies new compositions, uses open exact solvers or bounds the discretisation gap; original group active (arXiv:2604.23921); lead premise on symmetry reduction stale; red team added missed exact lattice-ordering prior art (Huang 2016, Larsen 2018, pymatgen EwaldMinimizer) and recent heuristics",
+   "title": "Openness and competition gate as of 2026-10-03",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F07",
+   "slug": "exhaustive-orbit-enumeration-certifies-symmetric-rows",
+   "label": "EXPERIMENTAL_SIGNAL",
+   "path": "findings/F07_exhaustive-orbit-enumeration-certifies-symmetric-rows/FINDING.md",
+   "summary": "Complete orbit enumeration (no energy pruning) certifies MgAl2O4_4 and SrTiO3_5 (published Gurobi 5326 s, 5263 s) in about 3.5 s and SrTiO3_2 in 0.013 s; values cross-checked against HiGHS and the published pool",
+   "title": "Exhaustive orbit enumeration certifies the hardest symmetric published rows in seconds",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F08",
+   "slug": "continuum-unbounded-without-hard-core",
+   "label": "OBSERVED_PATTERN",
+   "path": "findings/F08_continuum-unbounded-without-hard-core/FINDING.md",
+   "summary": "Without the closeness rule the Buckingham energy is unbounded below (g=4 grid: -301.06 vs -158.42 eV); any discrete-to-continuous gap bound must keep the hard-core constraint",
+   "title": "Continuum problem unbounded without the hard-core constraint",
+   "date": "2026-10-03"
+  }
+ ]
+}

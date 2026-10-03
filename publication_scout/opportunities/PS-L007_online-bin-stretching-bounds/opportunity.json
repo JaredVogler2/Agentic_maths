@@ -1,0 +1,47 @@
+{
+ "id": "PS-L007",
+ "slug": "online-bin-stretching-bounds",
+ "title": "Online bin stretching (Azar-Regev): tighter certified bounds on the optimal stretching factor for small m via minimax game search",
+ "field": "Theoretical computer science / online algorithms; semi-online scheduling (bin stretching), computer-assisted lower bounds",
+ "tracks": [
+  "P"
+ ],
+ "status": "parked",
+ "portfolio_role": "none",
+ "ladder_level": 2,
+ "label": "REPRODUCED_BASELINE",
+ "created": "2026-10-03",
+ "updated": "2026-10-03",
+ "origin": "lead",
+ "next_gate": "Parked (comparative-advantage gate fails, 1 < 3; red team 2026-10-03 SURVIVES_WITH_CORRECTIONS, applied). Re-check arXiv, HAL and the bohm/binstretch README in 2027-04; KILL if Böhm's 41/30 (m=3) or 19/14 (m=9-12), or any new small-m bound (incl. a journal version of Lhomme et al. 2022 / the 2025 Lhomme thesis adding cells), appears (K1). Unpark only if the owner permits a calibration run of the public competitor code and it shows 15/11 for m=9 within ~4 h on 2 cores.",
+ "canonical_paths": [],
+ "findings": [
+  {
+   "id": "F01",
+   "slug": "19-14-m3-m4-reproduced",
+   "label": "REPRODUCED_BASELINE",
+   "path": "findings/F01_19-14-m3-m4-reproduced/FINDING.md",
+   "summary": "Own exact minimax solver reproduces 4/3 (m=2,3) and 19/14 (m=3: 160-node DAG in 0.8 s; m=4: 182-node DAG in 40 s); all trees VALID under an independent stdlib checker with negative controls; red team's independent solver and CP-SAT checker agree (same node counts, 32/32 controls rejected); agent-only, correlated",
+   "title": "Lower bounds 4/3 and 19/14 (m=3,4) reproduced with checked adversary trees",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F02",
+   "slug": "bounds-table-and-preempted-cells",
+   "label": "OPEN_CONFIRMED_AS_OF_20261003",
+   "path": "findings/F02_bounds-table-and-preempted-cells/FINDING.md",
+   "summary": "All m>=3 open; LB 56/41, 19/14, 19/14, 15/11 x3 (m=3..8), 4/3 (m>=9); UB 11/8, 39/28, 31/22, 20/14, 16/11, 19/13 (m=3..8; LATIN fractions via Lhomme thesis); lead record stale for m=3; Böhm README claims unpublished 41/30 (m=3) and 19/14 (m=9-12); Lhomme PhD thesis (defended 2025-12, HAL 2026-08) adds no new bound but shows current competition",
+   "title": "Current bounds table; m=9-12 stepping stone already claimed by a competitor",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F03",
+   "slug": "from-scratch-solver-scaling-wall",
+   "label": "OBSERVED_PATTERN",
+   "path": "findings/F03_from-scratch-solver-scaling-wall/FINDING.md",
+   "summary": "Own solver's states grow ~1.7-1.8x per unit of granularity and it is memory-bound at g=22 (m=3) and on m=5 19/14, m=4 30/22, m=6 15/11; competitors did 15/11 (m=6-8) on a 16 GB desktop, so the gap is software, not hardware (relabelled from INFEASIBLE_WITH_CURRENT_RESOURCES after red team)",
+   "title": "This from-scratch minimax solver hits a memory wall far below the open cells (negative, implementation-specific)",
+   "date": "2026-10-03"
+  }
+ ]
+}

@@ -10,6 +10,8 @@ scored so that 5 = low risk / low dependency.
 | id | status | level | dive decision | novelty | significance | advantage | verification | compute | data | time_to_signal | path_to_mpu | saturation | venue | reproducibility | expert_dependency | gate P |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | [PS-L004](opportunities/PS-L004_open-shop-normality-eta3/README.md) | active | 2 | GO | 4 | 3 | 2 | 5 | 4 | 5 | 5 | 2 | 3 | 3 | 5 | 2 | fail |
+| [PS-L007](opportunities/PS-L007_online-bin-stretching-bounds/README.md) | parked | 2 | PARK | 2 | 1 | 1 | 4 | 2 | 5 | 4 | 1 | 1 | 3 | 4 | 4 | fail |
+| [PS-L014](opportunities/PS-L014_cv-rcpsp-certified-closure/README.md) | killed | 2 | KILL | 1 | 1 | 1 | 4 | 1 | 5 | 4 | 1 | 2 | 2 | 5 | 4 | fail |
 | [PS-L021](opportunities/PS-L021_chen-whitt-extremal-gi-gi-1/README.md) | active | 6 | GO | 4 | 3 | 5 | 5 | 5 | 5 | 5 | 4 | 4 | 4 | 5 | 3 | pass |
 | [PS-L022](opportunities/PS-L022_dps-weight-monotonicity/README.md) | active | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | [PS-L023](opportunities/PS-L023_clearing-abandonment-priority/README.md) | active | 5 | GO | 4 | 5 | 4 | 4 | 5 | 5 | 5 | 4 | 4 | 4 | 5 | 3 | pass |
@@ -42,9 +44,10 @@ scored so that 5 = low risk / low dependency.
 | [PS-L075](opportunities/PS-L075_connelly-ternary-disc-packings/README.md) | active | 5 | GO | 4 | 4 | 4 | 5 | 5 | 4 | 5 | 3 | 4 | 3 | 5 | 4 | pass |
 | [PS-L077](opportunities/PS-L077_fullerene-clar-lower-bound/README.md) | active | 5 | GO | 2 | 4 | 4 | 5 | 5 | 5 | 5 | 3 | 3 | 4 | 5 | 4 | pass |
 | [PS-L078](opportunities/PS-L078_kuramoto-critical-connectivity/README.md) | parked | 2 | PARK | 2 | 4 | 2 | 4 | 4 | 5 | 4 | 2 | 1 | 3 | 4 | 4 | fail |
+| [PS-L081](opportunities/PS-L081_certified-crystal-structure-prediction/README.md) | parked | 2 | PARK | 1 | 2 | 3 | 4 | 3 | 5 | 4 | 2 | 2 | 2 | 5 | 2 | pass |
 | [PS-L083](opportunities/PS-L083_thomson-seven-points/README.md) | killed | 1 | KILL | 0 | 4 | 0 | 5 | 1 | 5 | 5 | 0 | 0 | 1 | 5 | 4 | fail |
 
-Opportunities: 34; with a full set of 12 scores: 22.
+Opportunities: 37; with a full set of 12 scores: 25.
 
 ## High-ceiling shortlist
 
