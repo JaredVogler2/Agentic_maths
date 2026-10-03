@@ -4,3 +4,47 @@ seed=777 n_random_per_M=1500
   CTMC M=3 rho=0.300 edge_mass=7.2e-14 rel_err=1.29e-12
   CTMC M=3 rho=0.267 edge_mass=1.1e-16 rel_err=4.08e-14
   M=2 done; counts so far: 16869
+  M=3 done; counts so far: 88062
+  M=4 done; counts so far: 175978
+  negative controls (200 M=3 instances each): {'mu_increasing': 200, 'theta_unordered_T_order_fails': 163, 'theta_unordered_beta_neg': 197}
+
+COUNTS (objects checked per test):
+  F04_Tpart_nonneg_M3: 18000
+  F04_Tpart_nonneg_M4: 54000
+  F04_decomposition_M3: 3000
+  F04_decomposition_M4: 4500
+  INFO_y_nonmonotone_instances_M3: 178
+  INFO_y_nonmonotone_instances_M4: 251
+  NEG_controls: 200
+  S1_T_positive: 4500
+  S1_ctmc_vs_fmi: 4
+  S1_equal_mu_rho_over_a: 645
+  S1_theta_form: 13500
+  S2_chain_point_in_thetabox: 13500
+  S2_derivative_nonneg_on_thetabox: 9000
+  S2_global_pair_order: 4500
+  S3_adjoint_formula_eq_dual_derivative: 9000
+  S3_finite_difference_matches: 900
+  S3_reversibility: 4500
+  S3_y_adjoint_eq_theta_system: 4500
+  S4_T_nondecreasing: 4500
+  S5_D13: 1500
+  S5_al1_minus_be1: 1500
+  S5_al2_plus_be2: 1500
+  S5_beta1_formula: 1500
+  S5_beta2_formula: 1500
+  S5_beta_nonneg: 1500
+  S5_cramer_D12: 1500
+  S5_cramer_D23: 1500
+  S5_eq1: 1500
+  S5_eq2: 1500
+  S6_S_ge_lower: 1500
+  S6_S_nonneg: 1500
+  S6_cut1_decomposition: 1500
+  S6_cut1_nonneg: 1500
+  S6_cut2_nonneg: 1500
+  S6_lower_factorised: 1500
+  S6_p_inequality: 1500
+  S6_poly_identity: 1500
+FAILURES: 0
+ALL PASSED
