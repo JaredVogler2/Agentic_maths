@@ -46,3 +46,9 @@
 * Independent replicator/red team (separate agent, no access to discovery code): all 8 F01 counterexamples CONFIRMED (own spiral windup, Edmonds enumeration + SAT, negative controls). Report: red_team/RED_TEAM_2026-10-03.md. Ladder 3 → 5.
 * Statement fidelity still PROVISIONAL: CWY 2014 full text blocked (403); secondary quotes (Graver–Hartung 2022, Slobodin 2025) contain no restriction on v; C80 Ih fails under every rounding and under IPR restriction.
 * High-value signal recorded (§9.6); owner FYI sent.
+
+## 2026-10-03 (claude/jolly-faraday-4236np, integration only)
+- Did: merged the stranded branch `claude/jolly-faraday-9dbplb` (last push 13:06, no PR) into main via this run's PR; listed its
+  finding folders F05, F06, F08 in opportunity.json so the index validates. No research on PS-L077 in this run; the
+  findings' labels are as their authors wrote them and have not been re-reviewed (next run on PS-L077: red-team them and
+  reconcile with the work/A4_families outputs).

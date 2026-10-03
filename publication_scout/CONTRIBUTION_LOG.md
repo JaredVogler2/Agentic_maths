@@ -123,3 +123,11 @@ the daily report section "Run 19:22 UTC (claude/jolly-faraday-v8tfe7)". Nothing 
   dated openness audit (F06). PARK.
 * `tools/build_candidate_matrix.py` (bootstrap step 6).
 No human review yet. Nobody was contacted and nothing was made public. Track P/O only; no invention element.
+
+## 2026-10-03 — run claude/jolly-faraday-4236np (scheduled; session_01LFA3a6BCPc5Aewkn9WcHVa)
+Owner contribution: the scheduled-run instruction only; PS-L071 was chosen by the reproducible randomized draw, not by
+the owner. Agent-originated (AI-core, track P only, no invention claim): PS-L071 F05 (CMA-ES discriminant-aware search
+and the certified 20-real instances, research agent A3), F06 (conic ∩ cubic reduction at P = 0 and Heron test, agent A2),
+F07 (positive 18 at P = 0, A2 red-team agent), F08 (blow-up mechanism and integer family, mechanism agent). Methodological
+prior art acknowledged: Lindberg 2022 thesis heuristic (near-equal susceptances). First commits: `fd5e8e57` (raw
+artifacts), `a226eeab` (F05–F07), `45cbe44f` (F08). No human review yet. Nobody contacted; nothing made public.
