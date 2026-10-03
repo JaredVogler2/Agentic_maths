@@ -2,6 +2,111 @@
  {
   "canonical_paths": [],
   "created": "2026-10-03",
+  "field": "Stochastic and manufacturing systems / stochastic scheduling (MDP structural results with abandonment)",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "REPRODUCED_BASELINE",
+    "slug": "table1-theorem1-reproduction",
+    "title": "Exact reproduction of CGL Table 1 (violation states (1,3),(1,3),(10,1)) and consistency with the proved Theorem 1 on 220 homogeneous points"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "common-lifetime-grid",
+    "title": "Conjecture 1(ii), gamma1 = gamma2: no counterexample on 3,090 exact grid points (box 80^2 + edges to 800)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "equal-reward-grid",
+    "title": "Conjecture 1(ii), w1 = w2 (= Argon-Ziya-Righter 2008 Conj. 1): no counterexample on 2,457 exact grid points (box 60^2 + edges to 300)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F04",
+    "label": "PROOF_DRAFT",
+    "slug": "necessity-part-i-proof",
+    "title": "Conjecture 1(i) holds: Delta(1,n) <= w1 - w2 L(n) with L(n) -> mu2/mu1 (proof draft, explicit witnesses)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F05",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "observation-o1-grid",
+    "title": "Observation O1 (w1 >= w2 and mu1 >= mu2 => (C) sufficient): no counterexample on 2,470 exact grid points (box 60^2 + edges to 300)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F06",
+    "label": "OBSERVED_PATTERN",
+    "slug": "random-boundary-search",
+    "title": "Seeded random rational search on/just inside the (C) boundary (float screen + exact re-check): no counterexample; Delta(1,n) -> 0+ on the C1 boundary"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F07",
+    "label": "PROOF_DRAFT",
+    "slug": "common-lifetime-edge-reduction",
+    "title": "gamma1 = gamma2: both edges reduce to explicit sequences; (ii) proved on the edge n2 = 1, symbolic proof of edge n1 = 1 for n2 <= 16 (all parameters)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F08",
+    "label": "PROOF_DRAFT",
+    "slug": "edge-a-all-n",
+    "title": "gamma1 = gamma2: Conjecture 1(ii) holds on the whole edge n1 = 1 (all n2) via a first integral of the (L,U) recursion (proof draft)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F09",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "redteam-f08-independent-dp",
+    "title": "Red team of F08 (separate session): SURVIVES; independent exact DP confirms edge A for gamma1 = gamma2 at 28,800 states (480 sets, n <= 60) plus an independent symbolic re-derivation"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F10",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "interior-reduction-gamma-common",
+    "title": "gamma1 = gamma2: interior of Conjecture 1(ii) reduced exactly to T(n1,n2) = B/L(n1) <= max(c0,c1); sufficient Lemma M (monotone in n2; 555,000 + 28,800 states) or, for mu1 > mu2, interchange Lemma D12 (251,100 states); five candidate lemmas refuted"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F11",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "redteam-f10-combined",
+    "title": "Red team of F10 and COMBINED_THEOREM.md (separate session): reduction SURVIVES an independent exact DP (160 gamma-common sets, n <= 40, 256,000 states; Lemma M at 249,600 pairs); one wording flaw (T = c1 at (1,1)) and two gaps (Lemma M => (ii) needs the sB limit for mu1 < mu2; sB a sketch)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F12",
+    "label": "PROOF_DRAFT",
+    "slug": "strip-n1-2-affine-reduction",
+    "title": "gamma1 = gamma2: B(n1,n2) is affine in F08's edge-A sequence L(n2-1; b, a) for every n1 (n2-recurrence derived); Conjecture 1(ii) proved (draft) on the strip n1 <= 2 for mu1 < mu2, mu1 >= mu2 + 2gamma, and mu2 < mu1 <= mu2 + gamma with mu1 >= gamma; bands mu2 < mu1 < gamma and mu2+gamma < mu1 < mu2+2gamma open (exact to n2 = 500)"
+   }
+  ],
+  "folder": "opportunities/PS-L023_clearing-abandonment-priority",
+  "id": "PS-L023",
+  "label": "PROOF_DRAFT",
+  "ladder_level": 7,
+  "next_gate": "Level 8: novelty re-audit for the combined result (owner: OR version of record + Jacobson et al. 2012 / 2010 thesis, S15); red team F12 (strip n1 <= 2); prove Lemma M or close the two bands; C0 harvest",
+  "origin": "lead",
+  "portfolio_role": "secondary",
+  "slug": "clearing-abandonment-priority",
+  "status": "active",
+  "title": "Chen-Gayon-Lemaire (OR 2023) Conjecture 1: strict-priority optimality in a two-type clearing system with abandonment and heterogeneous exponential service; part (i) proof draft, (ii) exact finite verification and a gamma-common edge proof",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-03",
   "field": "Biostatistics / group testing (generalized binomial nested procedures)",
   "findings": [
    {
@@ -120,13 +225,22 @@
     "slug": "redteam-review-of-f01-written-proof",
     "summary": "Hostile red-team review of manuscript/F01_proof.md with new code (no project imports): statement fidelity, Lemmas 1-6/Theorem B, exact certificates and competitor all SURVIVE; Lemma 4 reproduced by unpruned enumeration (48,042 vectors), B78=0.91020792247/B123=delta_T re-derived via extreme rays of the incidence cone, competitor rebuilt from prose with tangency-free rational certificate (>=0.911587830/0.911357843); one minor text gap (density over squares, fixable); minpoly degrees consistency-checked only; csv rows 49/147 found inconsistent; correlated AI-only evidence",
     "title": "Red-team review of the written proof of F01: survives, one minor text gap"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F07",
+    "label": "OPENNESS_UNCONFIRMED",
+    "path": "findings/F07_novelty-reaudit-cases-78-123/FINDING.md",
+    "slug": "novelty-reaudit-cases-78-123",
+    "summary": "Level-8 novelty re-audit of F01/F04: no prior-art collision in any readable source (thesis Thm 3.2/App. 3.B/Sec. 5.1 via HAL, S4 survey Feb 2026, arXiv 2211.02905 v1 only, S7, Connelly-Zhang DCG 2025, Pchelina slides through Feb 2026: all '45 counter examples', none from b2, 78/123 open; authors' repo unchanged at 9c0e7249; arXiv/web/number searches empty). BLOCKED only because the Comput. Geom. 115 (2023) 102032 full text could not be read (ScienceDirect/SSRN 403, no HAL/arXiv copy); owner task O1 (about 5 min) to lift to APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW; correlated AI-only evidence",
+    "title": "Novelty re-audit of cases 78 and 123: no collision found; blocked on the journal full text"
    }
   ],
   "folder": "opportunities/PS-L075_connelly-ternary-disc-packings",
   "id": "PS-L075",
   "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
   "ladder_level": 7,
-  "next_gate": "Level 8: novelty re-audit specific to F01/F04 (Comput. Geom. 115 (2023) journal version counterexample list, 2026 survey S4 re-read, forward citations 2023-2026, discovery-terminology search); then Part C (C0 harvest, CI gate, manuscript, packet)",
+  "next_gate": "Level 8 blocked on owner task O1: read Comput. Geom. 115 (2023) 102032 (paywalled) and confirm cases 78/123 and b2 are not listed as counterexamples (F07 re-audit found no collision in every readable source); meanwhile Part C prep (C0 harvest, CI gate, manuscript)",
   "origin": "lead",
   "portfolio_role": "secondary",
   "slug": "connelly-ternary-disc-packings",
@@ -202,97 +316,6 @@
   "slug": "chen-whitt-extremal-gi-gi-1",
   "status": "active",
   "title": "Extremal GI/GI/1 waiting-time moments given two interarrival moments: counterexamples to Chen-Whitt withdrawn Theorems 1-3 orderings",
-  "tracks": [
-   "P"
-  ],
-  "updated": "2026-10-03"
- },
- {
-  "canonical_paths": [],
-  "created": "2026-10-03",
-  "field": "Stochastic and manufacturing systems / stochastic scheduling (MDP structural results with abandonment)",
-  "findings": [
-   {
-    "date": "2026-10-03",
-    "id": "F01",
-    "label": "REPRODUCED_BASELINE",
-    "slug": "table1-theorem1-reproduction",
-    "title": "Exact reproduction of CGL Table 1 (violation states (1,3),(1,3),(10,1)) and consistency with the proved Theorem 1 on 220 homogeneous points"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F02",
-    "label": "VERIFIED_FINITE_RESULT",
-    "slug": "common-lifetime-grid",
-    "title": "Conjecture 1(ii), gamma1 = gamma2: no counterexample on 3,090 exact grid points (box 80^2 + edges to 800)"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F03",
-    "label": "VERIFIED_FINITE_RESULT",
-    "slug": "equal-reward-grid",
-    "title": "Conjecture 1(ii), w1 = w2 (= Argon-Ziya-Righter 2008 Conj. 1): no counterexample on 2,457 exact grid points (box 60^2 + edges to 300)"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F04",
-    "label": "PROOF_DRAFT",
-    "slug": "necessity-part-i-proof",
-    "title": "Conjecture 1(i) holds: Delta(1,n) <= w1 - w2 L(n) with L(n) -> mu2/mu1 (proof draft, explicit witnesses)"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F05",
-    "label": "VERIFIED_FINITE_RESULT",
-    "slug": "observation-o1-grid",
-    "title": "Observation O1 (w1 >= w2 and mu1 >= mu2 => (C) sufficient): no counterexample on 2,470 exact grid points (box 60^2 + edges to 300)"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F06",
-    "label": "OBSERVED_PATTERN",
-    "slug": "random-boundary-search",
-    "title": "Seeded random rational search on/just inside the (C) boundary (float screen + exact re-check): no counterexample; Delta(1,n) -> 0+ on the C1 boundary"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F07",
-    "label": "PROOF_DRAFT",
-    "slug": "common-lifetime-edge-reduction",
-    "title": "gamma1 = gamma2: both edges reduce to explicit sequences; (ii) proved on the edge n2 = 1, symbolic proof of edge n1 = 1 for n2 <= 16 (all parameters)"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F08",
-    "label": "PROOF_DRAFT",
-    "slug": "edge-a-all-n",
-    "title": "gamma1 = gamma2: Conjecture 1(ii) holds on the whole edge n1 = 1 (all n2) via a first integral of the (L,U) recursion (proof draft)"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F09",
-    "label": "VERIFIED_FINITE_RESULT",
-    "slug": "redteam-f08-independent-dp",
-    "title": "Red team of F08 (separate session): SURVIVES; independent exact DP confirms edge A for gamma1 = gamma2 at 28,800 states (480 sets, n <= 60) plus an independent symbolic re-derivation"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F10",
-    "label": "VERIFIED_FINITE_RESULT",
-    "slug": "interior-reduction-gamma-common",
-    "title": "gamma1 = gamma2: interior of Conjecture 1(ii) reduced exactly to T(n1,n2) = B/L(n1) <= max(c0,c1); sufficient Lemma M (monotone in n2; 555,000 + 28,800 states) or, for mu1 > mu2, interchange Lemma D12 (251,100 states); five candidate lemmas refuted"
-   }
-  ],
-  "folder": "opportunities/PS-L023_clearing-abandonment-priority",
-  "id": "PS-L023",
-  "label": "PROOF_DRAFT",
-  "ladder_level": 6,
-  "next_gate": "Level 7: separate red team of F10 (interior reduction G = w1 L - w2 B, Beta law of clearing times, D12 identity) and of manuscript/COMBINED_THEOREM.md; prove Lemma M (T monotone in n2) or derive the n1 = 2 recurrence (strip n1 <= 2). Owner: OR version of record + Jacobson et al. 2012",
-  "origin": "lead",
-  "portfolio_role": "secondary",
-  "slug": "clearing-abandonment-priority",
-  "status": "active",
-  "title": "Chen-Gayon-Lemaire (OR 2023) Conjecture 1: strict-priority optimality in a two-type clearing system with abandonment and heterogeneous exponential service; part (i) proof draft, (ii) exact finite verification and a gamma-common edge proof",
   "tracks": [
    "P"
   ],

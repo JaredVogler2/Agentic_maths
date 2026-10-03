@@ -116,3 +116,32 @@ negative results), commits, CI runs, and what is next.
   * add the density-over-squares paragraph to `manuscript/F01_proof.md` §2 and Lemma 2;
   * then move to ladder 7, with F04 labelled `INDEPENDENTLY_VERIFIED_CANDIDATE`;
   * read the Comput. Geom. 2023 counterexample list (ladder 8).
+
+## 2026-10-03 (run claude/jolly-faraday-8pbn9a, novelty auditor)
+- Did:
+  * Ran the level-8 novelty re-audit (§12 steps 2-12) for F01/F04, cases 78 and 123.
+  * Checked arXiv 2211.02905 versions: only v1 exists.
+  * Tried to get the CG 115 (2023) 102032 full text from ScienceDirect, the Elsevier API, SSRN, HAL and Unpaywall. None worked.
+  * Re-read in full text:
+    * the thesis (HAL copy): footnote 6, Thm 3.2, App. 3.B and §5.1;
+    * S4 §3.3;
+    * S7;
+    * arXiv v1 §4.
+  * Forward citations:
+    * OpenCitations for CG 115. One citer is Connelly-Zhang (DCG 2025); I read it in full text, and it cites CG 115 only for the q ≈ 0.651 record.
+    * Semantic Scholar for seven seed papers.
+  * Searched arXiv 2024-2026 listings (10 queries), the web (discovery terms and the exact densities and radii), GitHub (tooticki repos, code search) and GitLab.
+  * Read the authors' pages and talks: Pchelina's slides from Oct 2024, Nov 2024, Dec 2025 and Feb 2026; Fernique's 2026 preprint list.
+- Found (F07, verdict `BLOCKED`):
+  * No collision in any readable source. Every recent author source says "45 counter examples". None is derived from b2. 78 and 123 are listed as open.
+  * The authors' repository is still at commit 9c0e7249.
+  * The journal version is known only from metadata, an abstract snippet ("40 pairs"), and later full-text sources by the same authors that cite it. Those sources exclude 78 and 123.
+  * Report: `literature/NOVELTY_REAUDIT_2026-10-03.md`.
+- Problems:
+  * ScienceDirect and SSRN returned 403, and there is no open copy of the journal version.
+  * The OpenAlex quota was exhausted (HTTP 429), so OpenAlex citer lists were not obtained.
+  * The 4th Crossref citer of CG 115 is unidentified.
+  * The evidence is correlated: same model family as the discovery and red-team agents.
+- Next:
+  * Owner task O1 (about 5 min): check the CG 115 counterexample list for 78, 123 and b2. If they are absent, the verdict becomes `APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW` (ladder 8).
+  * O2 (optional): identify the 4th citer, by the owner or by the next run once the OpenAlex quota resets.

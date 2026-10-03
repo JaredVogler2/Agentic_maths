@@ -89,3 +89,46 @@ negative results), commits, CI runs, and what is next.
 - No proof of the interior. Blockers: no derivation of the n2-recurrence for general n1, and no structure for D12.
 - Compute: under 6 CPU-minutes in total, one core.
 - Correlated same-model-family evidence; F10 is not red-teamed.
+
+## 2026-10-03 (run claude/jolly-faraday-8pbn9a, red team F10 + COMBINED_THEOREM)
+- Separate hostile red team of F10 (interior reduction for γ1 = γ2) and of `manuscript/COMBINED_THEOREM.md`.
+  Verdict: **SURVIVES**, with one wording FLAW and two GAPs.
+  - Own exact DP (gmpy2, no project imports): 160 random rational γ1 = γ2 sets, n ≤ 40.
+  - Exact at 256,000 states with 0 failures: A = L, the D12 identity, and Δ_opt ≥ 0 under (C).
+  - Also exact: the B closed form (16,000 states), the Beta law (19,360 states), the equivalence (640 tests and
+    1,075,840 per-state checks), Lemma M (249,600 pairs) and D12 ≥ 0 for a > b (120,000 states).
+- FLAW: COMBINED Prop. 3 and Theorem 4(d) say "strictly between" without the (1,1) exception (T(1,1) = c1).
+- GAP: for µ1 < µ2, "Lemma M ⇒ (ii)" also needs the §B limit, which is undeclared.
+- GAP: §B is still a sketch.
+- Fidelity of Theorems 1 and 2 against S1's wording (as frozen in deep_dive §1): SURVIVES. The weak-optimality
+  reading is forced.
+- Required edits are listed in the report §7. The red team did not edit COMBINED_THEOREM.md.
+- New record F11 (`VERIFIED_FINITE_RESULT`). Report: `red_team/REDTEAM_F10_COMBINED_2026-10-03.md`. Under 2
+  CPU-minutes on 2 cores. Same-model-family correlated evidence.
+
+## 2026-10-03 (run claude/jolly-faraday-8pbn9a, theorist: strip n1 = 2)
+- Attacked Conjecture 1(ii) for γ1 = γ2 on the strip n1 = 2, after F11 found that F10's reduction SURVIVES.
+  New finding **F12** (`PROOF_DRAFT`). Work is in `work/A6_strip_n1_2_2026-10-03/`; the proof is in
+  `PROOF_STRIP2.md`.
+- **Structural result (every n1).** Write F10's Beta laws as signed mixtures of Beta(c, 1). Then use
+  E g(Bin(m, Beta(c, 1))) = g(m) − L(m; b, c) and a contiguity relation in c. Together these give
+  B(n1, n) = R(n) + S(n)·L(n−1; b, a), which is affine in F08's edge-A sequence.
+  - F10 §D's fitted n2-recurrence is now derived. For n1 = 2, κ̃ is an explicit quadratic.
+  - Exact agreement with SP1 evaluation at 930 states for n1 ≤ 4.
+- **Theorem A (µ1 < µ2).** T(2, n) < c0 for all n, so (ii) holds on {n1 ≤ 2}. The induction uses two routes, as in
+  F08: the derived recurrence where κ̃ < 0, and the affine relation with F08's bound D ≤ D* where κ̃ ≥ 0. The key
+  certificate P0 has 79 nonneg coefficients.
+- **Theorem B (µ1 > µ2).** T(2, n) < c1 when a ≥ b+2, or when b < a ≤ b+1 with a ≥ 1, via the recurrence alone.
+  These are certified sign facts.
+- **Open bands on the strip:** µ2 < µ1 < γ and µ2+γ < µ1 < µ2+2γ. There κ̃ changes sign, and neither route covers
+  a short window of n2.
+- **Checks.**
+  - Symbolic: 26 PASS.
+  - Exact: n2 ≤ 500, 114 sets, 57,000 states. 0 violations, 0 recurrence failures, 0 route failures in the proved
+    classes, and 49 window states in the open bands, where T ≤ c1 still holds.
+  - The red team's independent optimal DP agrees at 3,600 states.
+  - Four negative controls behave as expected.
+- **Observed for n1 = 3, 4 (µ1 < µ2).** The affine-route certificate is certified for n1 ≤ 4, and full route
+  coverage was seen at every tested state. This is a candidate path to (ii) for γ1 = γ2, µ1 < µ2 at all states.
+- Compute: about 25 CPU-minutes, at most 2 cores.
+- Correlated same-model-family evidence. Not red-teamed.

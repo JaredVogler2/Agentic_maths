@@ -13,7 +13,7 @@
  "created": "2026-10-03",
  "updated": "2026-10-03",
  "origin": "lead",
- "next_gate": "Level 8: novelty re-audit specific to F01/F04 (Comput. Geom. 115 (2023) journal version counterexample list, 2026 survey S4 re-read, forward citations 2023-2026, discovery-terminology search); then Part C (C0 harvest, CI gate, manuscript, packet)",
+ "next_gate": "Level 8 blocked on owner task O1: read Comput. Geom. 115 (2023) 102032 (paywalled) and confirm cases 78/123 and b2 are not listed as counterexamples (F07 re-audit found no collision in every readable source); meanwhile Part C prep (C0 harvest, CI gate, manuscript)",
  "canonical_paths": [],
  "findings": [
   {
@@ -68,6 +68,15 @@
    "path": "findings/F06_redteam-review-of-f01-written-proof/FINDING.md",
    "summary": "Hostile red-team review of manuscript/F01_proof.md with new code (no project imports): statement fidelity, Lemmas 1-6/Theorem B, exact certificates and competitor all SURVIVE; Lemma 4 reproduced by unpruned enumeration (48,042 vectors), B78=0.91020792247/B123=delta_T re-derived via extreme rays of the incidence cone, competitor rebuilt from prose with tangency-free rational certificate (>=0.911587830/0.911357843); one minor text gap (density over squares, fixable); minpoly degrees consistency-checked only; csv rows 49/147 found inconsistent; correlated AI-only evidence",
    "title": "Red-team review of the written proof of F01: survives, one minor text gap",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F07",
+   "slug": "novelty-reaudit-cases-78-123",
+   "label": "OPENNESS_UNCONFIRMED",
+   "path": "findings/F07_novelty-reaudit-cases-78-123/FINDING.md",
+   "summary": "Level-8 novelty re-audit of F01/F04: no prior-art collision in any readable source (thesis Thm 3.2/App. 3.B/Sec. 5.1 via HAL, S4 survey Feb 2026, arXiv 2211.02905 v1 only, S7, Connelly-Zhang DCG 2025, Pchelina slides through Feb 2026: all '45 counter examples', none from b2, 78/123 open; authors' repo unchanged at 9c0e7249; arXiv/web/number searches empty). BLOCKED only because the Comput. Geom. 115 (2023) 102032 full text could not be read (ScienceDirect/SSRN 403, no HAL/arXiv copy); owner task O1 (about 5 min) to lift to APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW; correlated AI-only evidence",
+   "title": "Novelty re-audit of cases 78 and 123: no collision found; blocked on the journal full text",
    "date": "2026-10-03"
   }
  ]

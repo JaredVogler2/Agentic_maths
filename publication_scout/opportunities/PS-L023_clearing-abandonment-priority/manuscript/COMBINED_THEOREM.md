@@ -25,7 +25,7 @@ every initial state if the two types of jobs share at least one common parameter
 * The objective is to maximise the expected total reward.
 * All of µ1, µ2, γ1, γ2, w1, w2 are real and strictly positive. No other restriction holds unless a statement says so.
 * R(m) is the optimal value from initial state m = (n1, n2). V_SP1(m) is the value of SP1.
-* **"SP1 is optimal from m"** means V_SP1(m) = R(m), so ties count (weak optimality; deep_dive §1 ambiguity (b)).
+* **"SP1 is optimal from m"** means V_SP1(m) = R(m), so ties count (weak optimality; deep_dive §1 ambiguity (b)). The weak reading is the only consistent one: under a strict-uniqueness reading, (ii) fails trivially on the boundary of (C), since Δ(1, 1) = 0 when C2 holds with equality.
 * Δ(m) = [w1 + W1(m − e1)] − [w2 + W2(m − e2)] for m1, m2 ≥ 1, with W_u as in deep_dive §1. If every state reachable
   from m under any policy has Δ ≥ 0, then SP1 is optimal from m. If Δ(m) < 0, SP1 is strictly suboptimal from m.
 * **Notation for γ1 = γ2 =: γ:** a = µ1/γ, b = µ2/γ, r = w1/w2, c0 = µ2/µ1 = b/a and c1 = (µ2+γ)/(µ1+γ) = (b+1)/(a+1).
@@ -88,7 +88,7 @@ of Argon–Ziya–Righter (S3) Prop. 7, which treats the w1 = w2 case on the sam
   rationals.
 * F06 adds 2,000 random γ-common boundary points: a float screen with every flagged point re-checked exactly; this
   part is observational.
-* F10 (this run) adds two more sets of checks. The interior threshold T(n1, n2) (Theorem 4) lies strictly between c0
+* F10 (this run) adds two more sets of checks. The interior threshold T(n1, n2) (Theorem 4) lies (for (n1, n2) ≠ (1, 1); T(1, 1) = c1) strictly between c0
   and c1 at 555,000 exact states (222 (a, b) pairs, n1, n2 ≤ 50). In ball arithmetic it does so at 28,800 strip
   states (n1 ≤ 6, n2 ≤ 400).
 * This is a statement about finite domains only.
@@ -105,9 +105,9 @@ continuation values).
   T(n1, n2) ≤ max(c0, c1) for all n1, n2 ≥ 1 and all a, b > 0.
 * (c) For each fixed n1, T(n1, n2) → c0 as n2 → ∞. This is a proof sketch only (digamma asymptotics).
 * (d) Conditional results:
-  * If Lemma M holds, so does (ii) for γ1 = γ2 at every initial state. **Lemma M:** for a ≠ b, n2 ↦ T(n1, n2) is
+  * Lemma M together with Theorem 4(c) (limsup T ≤ c0) implies (ii) for γ1 = γ2 at every initial state; the a < b half is conditional on the §B sketch of 4(c). **Lemma M:** for a ≠ b, n2 ↦ T(n1, n2) is
     monotone with direction sign(b − a). It holds at 555,000 + 28,800 exact or certified states and is open.
-  * If µ1 > µ2 and Lemma D12 holds, so does (ii). **Lemma D12** is a two-service interchange inequality. It holds at
+  * If µ1 > µ2 and Lemma D12 holds, so does (ii). **Lemma D12** is a two-service interchange inequality, stated for all r ≥ max(c0, c1); its w1-coefficient is positive (finite check), so r = max(c0, c1) is the binding case. It holds at
     251,100 exact states with a > b and is open.
 
 *Fidelity.* Theorem 4 reduces the γ1 = γ2 case of Conjecture 1(ii) to explicit lemmas. It is not a proof of that
@@ -133,7 +133,9 @@ Theorem 2(b) ← F07 edge-A identity + F08 Theorem A.
 Theorem 2(c) ← Theorem 2(b) + Theorem 1(c).
 Theorem 4(a, b) ← F10 §A (uses only γ1 = γ2 exchangeability and the Beta law of e^{−T}).
 Theorem 4(c) ← F10 §B (sketch).
-Theorem 4(d) ← F10 §C, plus Theorem 2(a) for the a > b half of Lemma M.
+Theorem 4(d) ← F10 §C + Theorem 4(c) (Lemma M + 4(c) ⇒ (ii)), plus Theorem 2(a) for the a > b half of Lemma M.
+Red team of Theorem 4 and this file: F11 (`red_team/REDTEAM_F10_COMBINED_2026-10-03.md`), SURVIVES; its required edits 1–4 applied 2026-10-03 (run 8pbn9a).
+Strip n1 ≤ 2: F12 (`PROOF_DRAFT`, not red-teamed) proves (ii) for γ1 = γ2 on {n1 ≤ 2} outside two parameter bands (µ2 < µ1 < γ; µ2 + γ < µ1 < µ2 + 2γ).
 
 ## 5. Open items before any external use
 1. Human expert review of F04, F07, F08 and F10 §A.

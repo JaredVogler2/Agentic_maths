@@ -129,3 +129,32 @@ Disclosure status: private.
 ## Promotion
 Not promoted. It feeds `manuscript/COMBINED_THEOREM.md` Theorem 4. A proof of Lemma M would complete (ii) for
 γ1 = γ2.
+
+## Red team 2026-10-03 (separate session; verdict SURVIVES with one wording FLAW and two GAPs; label not changed by the red team)
+A hostile red team re-derived §A by hand. It wrote its own exact DP (first-step recursion over competing
+exponentials, gmpy2 rationals, no project imports) and tested 160 random rational sets with γ1 = γ2 (γ not 1; 16
+near-tie sets with a = b ± 1/1000; 16 with a = b ± 1) on the box n ≤ 40.
+
+**Confirmed exactly, 0 failures:**
+* A = L(n1; a, b): 256,000 states.
+* The B closed form: 16,000 states (n ≤ 10), by a positive-sum route Bin(Bin(m,p),P).
+* The Beta law, through V_SP1's closed form: 19,360 states.
+* The D12 identity: 256,000 states.
+* The equivalence "SP1 optimal on the box ⇔ G ≥ 0 ⇔ r ≥ max T": 640 tests, plus 1,075,840 per-state checks.
+* Lemma M: 249,600 pairs.
+* D12 ≥ 0 for a > b: 120,000 states. Its w1-coefficient is > 0 at 54,000/54,000 states, so r = max(c0,c1) is the
+  binding case.
+
+The one-step-deviation criterion is valid because the MDP is finite and acyclic: n1 + n2 drops at every epoch.
+
+**Findings:**
+* (FLAW, wording) COMBINED Prop. 3 and Theorem 4(d) drop this finding's "m ≠ (1,1)": T(1,1) = c1 exactly.
+* (GAP) For a < b, "M ⇒ (ii)" also needs §B (lim T ≤ c0), which is undeclared in COMBINED Theorem 4(d) and its
+  dependency map.
+* (GAP) §B is a sketch. The limit was redone by hand and is correct, and floats to n2 = 20,000 are consistent.
+* (Remark) The A-part holds for any γ2, with L(n1; µ1/γ1, µ2/γ1). So NC1 breaks the identity only through B.
+
+**Negative controls:** γ1 ≠ γ2 breaks B in 40/40 sets, an in-service-abandonment mutant breaks A in 40/40, and the
+perturbed Beta law breaks B at 16,000/16,000 states.
+
+Same model family, so the evidence is correlated. Report: `red_team/REDTEAM_F10_COMBINED_2026-10-03.md`. Record: F11.
