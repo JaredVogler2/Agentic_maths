@@ -26,7 +26,7 @@ to four separated cherries and a four-leaf deletion induction). Same-day searche
 
 **Attack strategies:**
 - A1 compute: exhaustive certificate search n=22,23, sharded and resumable; avoid another non-checkpointed monolithic run.
-- A2 theory: classify/compress the <=8-cherry internal skeleton by branch topology + symbolic path lengths.
+- A2 theory: **compression completed in F07**. The <=8-cherry class is exactly 12 reduced skeleton topologies with at most 13 positive-integer path-length parameters.
 - A3 proof: use Long-Wang Lemmas 1-3 to construct five-edge characters on each compressed topology.
 - A4 verification: hostile audit of F06 hypotheses and independent full census/certificate validation for base cases.
 
@@ -34,9 +34,7 @@ to four separated cherries and a four-leaf deletion induction). Same-day searche
 substantive theory blocks triggers a change of attack class or PARK; a certified non-definable n>=19 tree becomes a
 high-value counterexample rather than a kill.
 
-**Next gate:** complete n=22,23 in the compute lane AND turn the <=8-cherry reduction into a finite symbolic topology
-problem. The next theory run should enumerate the reduced skeleton topologies (not the n-leaf trees) and derive a
-uniform packing rule or a finite exception list.
+**Next gate:** complete n=22,23 in the compute lane AND solve/partition the **12 symbolic reduced-skeleton families** from F07. For each topology, derive a uniform five-cut-edge rule valid for all positive path lengths or a finite set of parameter inequalities/exceptions suitable for exact computation.
 
 **Human-only items:** expert proof audit and any contact with the Long group. Nothing has been contacted or disclosed.
 
@@ -46,4 +44,4 @@ uniform packing rule or a finite exception list.
 | 2026-10-03 | 0 → 1 | openness audit; S1 Conj. 7.1 open |
 | 2026-10-03 | 1 → 2 | published boundaries/baselines reproduced (F01) |
 | 2026-10-03 | 2 → 3 | new r=6 n=19,20 certified constructions (F02) |
-| 2026-10-03 | 3 → 3 | F05 recovered n=21 exhaustive result; F06 general induction reduction drafted and finite-regression checked; adversarial proof audit still needed for level 4 |
+| 2026-10-03 | 3 → 3 | F05 recovered n=21; F06 reduces >=9-cherry trees; S4 full prior-art audit completed; F07 compresses <=8-cherry trees to 12 symbolic skeleton families. Still no level 4 until adversarial proof/census verification. |
