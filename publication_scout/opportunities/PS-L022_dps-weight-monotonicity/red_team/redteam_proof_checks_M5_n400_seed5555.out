@@ -1,0 +1,27 @@
+seed=5555 n_random_per_M=400
+  CTMC M=2 rho=0.600 edge_mass=6.2e-18 rel_err=2.81e-13
+  CTMC M=2 rho=0.350 edge_mass=1.6e-30 rel_err=7.80e-14
+  CTMC M=3 rho=0.300 edge_mass=7.2e-14 rel_err=1.29e-12
+  CTMC M=3 rho=0.267 edge_mass=1.1e-16 rel_err=4.08e-14
+  M=5 done; counts so far: 43106
+  negative controls (200 M=3 instances each): {'mu_increasing': 200, 'theta_unordered_T_order_fails': 155, 'theta_unordered_beta_neg': 196}
+
+COUNTS (objects checked per test):
+  F04_Tpart_nonneg_M5: 32000
+  F04_decomposition_M5: 1600
+  INFO_y_nonmonotone_instances_M5: 85
+  NEG_controls: 200
+  S1_T_positive: 400
+  S1_ctmc_vs_fmi: 4
+  S1_equal_mu_rho_over_a: 57
+  S1_theta_form: 2000
+  S2_chain_point_in_thetabox: 2000
+  S2_derivative_nonneg_on_thetabox: 1600
+  S2_global_pair_order: 400
+  S3_adjoint_formula_eq_dual_derivative: 1600
+  S3_finite_difference_matches: 160
+  S3_reversibility: 400
+  S3_y_adjoint_eq_theta_system: 400
+  S4_T_nondecreasing: 400
+FAILURES: 0
+ALL PASSED
