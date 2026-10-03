@@ -1,5 +1,8 @@
 #!/bin/bash
-# resumable: run_drat.sh START END OUT CADICAL DRATTRIM ; one JSON line per case
+# resumable: run_drat.sh OUT CADICAL DRATTRIM ; processes cases 298, 297, ..., 0 (descending), skipping done ones
 cd "$(dirname "$0")"
-S=$1; E=$2; OUT=$3; touch $OUT; DONE=$(wc -l < $OUT)
-for ((c=S+DONE; c<E; c++)); do python3 drat_case.py $c $4 $5 drat >> $OUT; done
+OUT=$1; touch $OUT
+for ((c=298; c>=0; c--)); do
+  grep -q "\"case\": $c," $OUT && continue
+  python3 drat_case.py $c $2 $3 drat >> $OUT
+done

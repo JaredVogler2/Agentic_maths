@@ -55,8 +55,9 @@ published**. Fowler, Myrvold, Vandenberg, Hartung, Graver, "Clar and Fries struc
 Appl. Math. 9 (2026) #P1.02 (online 6 Aug 2025), Table 1, gives minimum Clar numbers 2, 4, 4, 5, 5, 5, 4 for
 n = 44, 62, 68, 72, 74, 78, 80, and Fig. 1 shows 44:38 with C = 2. Witek–Podeszwa 2024 Table 1 shows one isomer with
 Cl = 4 at n = 62 and at n = 68. Neither paper mentions the Carr–Wang–Ye conjecture; Fowler et al. do not cite it.
-Graver–Hartung (2022, received Sept 2021) call the conjecture open. No source found states that the conjecture is
-false.
+Graver–Hartung (2022, received Sept 2021) call the conjecture open. So does Slobodin's 2025 PhD thesis (U. Victoria,
+co-supervised by W. Myrvold, a co-author of Fowler et al.): "conjectured that C0(G) ≥ (n − 20)/10 for all fullerenes".
+No source found states that the conjecture is false.
 Novelty class (§10): **literature identification** (the counterexamples are implicit in published tables; the
 consequence for the conjecture appears unrecorded), together with **stronger or certified verification of a known
 claim** (independent certified recomputation of the published minima, with explicit isomer identities and

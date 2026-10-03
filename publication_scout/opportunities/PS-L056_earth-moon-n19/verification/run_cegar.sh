@@ -1,5 +1,5 @@
 #!/bin/bash
-# resumable: run_cegar.sh START END OUT  (processes cases START..END-1 of work/A4_leaf11_exact/cases.txt)
+# resumable: run_cegar.sh OUT  (all 299 cases, descending order, skipping cases already in OUT)
 cd "$(dirname "$0")"
-S=$1; E=$2; OUT=$3; touch $OUT; DONE=$(wc -l < $OUT)
-python3 leaf11_cegar_verify.py ../work/A4_leaf11_exact/cases.txt $((S+DONE)) $E >> $OUT
+OUT=$1; touch $OUT
+python3 leaf11_cegar_verify.py ../work/A4_leaf11_exact/cases.txt 0 299 desc $OUT >> $OUT

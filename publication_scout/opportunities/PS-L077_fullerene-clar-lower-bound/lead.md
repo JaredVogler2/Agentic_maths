@@ -15,6 +15,11 @@ nanotubes", MATCH Commun. Math. Comput. Chem. 87 (2022) 629–644, doi:10.46793/
 [4] = J. A. Carr, X. Wang, D. Ye, "Packing resonant hexagons in fullerenes", Discrete Optim. 13 (2014) 49–54,
 doi:10.1016/j.disopt.2014.05.002 (paywalled; original wording NOT read; see owner actions).
 
+**Second restatement (full text, 2026-10-03):** A. Slobodin, PhD thesis, U. Victoria 2025, Sec. 1.1.1: "Carr, Wang,
+and Ye [10] … conjectured that C0(G) ≥ (n − 20)/10 for all fullerenes G on n vertices." The thesis attributes the proven
+bound (n−380)/61 to Kardoš, Král', Miškuf, Sereni (for fullerenes without a non-trivial cyclic 5-edge-cut).
+Graver–Hartung and Gao–Li–Zhang attribute it to CWY. This attribution question does not affect the conjecture.
+
 **Comparative advantage (§5).** Classes 2 and 4 of §5 (blocked by tedium and scale; a conjecture stated in print whose
 small cases can be checked exactly), with class 1 as a bonus (a counterexample is a single graph whose Clar number can
 be certified in seconds). The Clar number of one fullerene is a small exact-cover problem. buckygen lists every isomer

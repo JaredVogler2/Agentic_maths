@@ -6,6 +6,11 @@ matching of G - V(H) using only edges of G.  Prints and asserts the number of gr
 import sys, subprocess
 BG = __file__.rsplit('/', 2)[0] + '/work/buckygen/buckygen-1.1/buckygen'
 v = int(sys.argv[1]); wfile = sys.argv[2]
+# Optional 3rd argument: JSON list of known violators {v, idx, C} (each certified separately by verify_clar_value.py).
+# A graph whose witness has k < T is accepted only if it is listed with C == k.
+import json
+known = {(c['v'], c['idx']): c['C'] for c in json.load(open(sys.argv[3]))} if len(sys.argv) > 3 else {}
+below = []
 T = -(-(v - 20) // 10)
 data = subprocess.run([BG, '-d', f'{v}d'], capture_output=True).stdout
 W = open(wfile, 'rb').read()
@@ -40,7 +45,10 @@ while pos < len(data):
         if used[x]: continue
         p = partner[x]
         assert p < n and not used[p] and partner[p] == x and p in nb[x] and p != x, ('bad matching', ngraphs)
-    assert k >= T, ('witness too small', ngraphs, k, T)
+    if k < T:
+        assert known.get((v, ngraphs)) == k, ('witness too small and not a listed violator', ngraphs, k, T)
+        below.append((ngraphs, k))
     mink = min(mink, k); ngraphs += 1
 assert wp == len(W)
-print(f'v={v}: CHECKED {ngraphs} graphs, every witness is a Clar cover with >= {T} = ceil((v-20)/10) hexagons (min k in witnesses {mink})')
+print(f'v={v}: CHECKED {ngraphs} graphs; every witness is a valid Clar cover; all have >= {T} = ceil((v-20)/10) hexagons'
+      f' except listed violators {below} (min k in witnesses {mink})')

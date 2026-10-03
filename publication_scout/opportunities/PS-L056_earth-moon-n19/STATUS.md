@@ -1,40 +1,57 @@
 # PS-L056 status
 
-Track: P · Ladder level: 5 · Label: `VERIFIED_FINITE_RESULT` (F01; conditional) · Status: active · Claim owner: Jared
-Vogler (pending review)
+Track: P · Ladder level: 5 · Label: `VERIFIED_FINITE_RESULT` (F01, F02; conditional) · Status: active · Decision: GO
+(audit stage) · Claim owner: Jared Vogler (pending review)
 
 **Frozen statement:** every biplanar graph on 19 vertices is 9-colourable (`research/P03_STATUS.md`, SG-B).
 
-**Why an agent can win here (§5):** the problem reduces to finite structured enumerations. These are cheap to verify
-exactly with two code bases (SMS and nauty), and exact colouring clauses let SAT handle them.
+**Why an agent can win here (§5):** the problem reduces to finite structured enumerations that exact SAT with two
+code bases and DRAT proofs can settle (see `lead.md`).
 
 **Strongest prior art (with inspection level):**
-* SAT 2023, ≤ 13 vertices (full text);
-* EpsilonPhoenix, ≤ 18 vertices (full text, unrefereed);
-* Szeider, arXiv:2609.28102, α ≤ 2 (abstract only);
-* Zenodo 22074335, C5 blow-ups (snippet).
+* SAT 2023, <= 13 vertices (full text, 2026-09-24);
+* EpsilonPhoenix, <= 18 vertices (full text 2026-09-24; front page re-read 2026-10-03; unrefereed);
+* Szeider, arXiv:2609.28102, α <= 2 (abstract, re-read 2026-10-03; only v1);
+* Zenodo 22074335, C5 blow-ups (snippet; not re-found 2026-10-03).
 
-No 19-vertex claim was found (2026-10-02).
+No 19-vertex claim was found (2026-10-03): `OPEN_CONFIRMED_AS_OF_20261003`.
 
 **Attack strategies:**
 * A1 lazy CEGAR on attachment bases: did not converge (2026-09-24).
-* A2 hand proofs: t = 12 and t = 15 closed.
-* A3 exact three-level enumeration with exact colouring clauses: **closed leaf 16** (F01).
-* A4, planned: the same method for leaf 11.
+* A2 hand proofs: t = 12 and t = 15 closed (`PROOF_DRAFT`).
+* A3 exact three-level enumeration with exact colouring clauses: closed leaf 16 (F01).
+* A4 case split on G[W ∪ I] (299 orbits) with exact colouring clauses: **closed leaf 11** (F02, 2026-10-03).
 
-**Kill criteria:** a published or claimed proof of N10 ≥ 20 by others (then F01 becomes an independent check), or an
-error in the reduction chain that cannot be repaired.
+**Pre-registered kill criteria** (unchanged): a published or claimed proof of N10 >= 20 by others (then F01/F02
+become independent checks); or an error in the reduction chain that cannot be repaired. For F02 specifically
+(registered before the run, from the 2026-10-02 plan): any SAT model that survives the exact re-check would be a
+candidate counterexample to be tested for thickness 2, and F02 would be withdrawn; a disagreement between the two code
+bases on any case suspends F02.
 
-**Dependencies:**
-* the unrefereed n ≤ 18 claim;
+**Outcome of today's criteria:** 299/299 UNSAT with the primary code; no disagreement with the CEGAR cross-check on the
+{CEGAR_N} cases it covered; {DRAT_N}/299 DRAT proofs verified.
+
+**Dependencies (for the full order-19 claim):**
+* the unrefereed n <= 18 claim;
 * the t = 12/15 `PROOF_DRAFT`s;
-* Szeider's α ≤ 2 result.
+* Szeider's α <= 2 result;
+* classical inputs (Gallai, Kostochka–Yancey, thickness(K9) = 3) and the setup steps M0/M1 (refereed for leaf 16).
 
-**Next gate:** leaf 11.
+**Next gate (what remains for the full order-19 claim):**
+1. Independent referee agent for leaf 11 (re-derive the setup, re-run the CEGAR cross-check on the {CEGAR_REM}
+   cases not reached today, re-check DRAT on any cases not certified). Done when all 299 cases have two agreeing
+   code bases.
+2. Audit of `research/P03_N19_T12_T15_PROOF_DRAFT.md` (t = 12 and t = 15), by a referee agent and then a human.
+3. The n <= 18 input: either an independent reproduction (the repo's Gallai cross-check finished only the
+   (16,3,7,13) case) or a human decision to cite EpsilonPhoenix as is.
+4. The α <= 2 input: read Szeider's full text / Lean artefact and record the exact statement used.
+5. One assembled write-up of the whole chain (reduction + F01 + F02), then level 6 → 7.
 
-**Human-only items:** expert review of the whole chain; a decision on coordinating with the n ≤ 18 authors.
+**Human-only items:** expert review of the whole chain; a decision on coordinating with the n <= 18 authors and with
+Szeider.
 
 ## Level history
 | date | from → to | why (evidence) |
 |---|---|---|
 | 2026-10-02 | 0 → 5 | folder created; F01 verified by two code bases and an independent referee; leaf 11 still open |
+| 2026-10-03 | 5 → 5 | F02: leaf 11 closed (299/299 UNSAT, DRAT, partial CEGAR cross-check); no level change because the chain still has unaudited links and leaf 11 has no referee |

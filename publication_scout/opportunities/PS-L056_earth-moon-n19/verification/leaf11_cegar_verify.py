@@ -87,7 +87,10 @@ def check_case(M, maxiter=10**7):
             return {"unsat": True, "iters": 0, "reason": "degree impossible"}
         for c in CardEnc.atleast(lits, bound=need, vpool=pool, encoding=EncType.totalizer).clauses:
             S.add_clause(c)
-    budget = 102 - len(E0)
+    import os
+    SLACK = int(os.environ.get("LEAF11_SLACK", "0"))      # positive controls only (default 0)
+    NOK9 = os.environ.get("LEAF11_NOK9", "0") == "1"      # positive controls only (default off)
+    budget = 102 - len(E0) + SLACK
     for c in CardEnc.atmost(list(X.values()), bound=budget, vpool=pool, encoding=EncType.totalizer).clauses:
         S.add_clause(c)
     # S6 column lex on clique columns: col(h) >= col(h+1), via "first difference" selector variables
@@ -100,12 +103,28 @@ def check_case(M, maxiter=10**7):
             S.add_clause([-d[t], a[t], -b[t]])
             S.add_clause([-d[t], -a[t], -b[t], d[t + 1]])
             S.add_clause([-d[t], a[t], b[t], d[t + 1]])
+    # Row symmetry (own encoding): if o1 < o2 are on the same side (both W or both I) and have the same
+    # neighbourhood in G[O] apart from each other, swapping them fixes every constraint, so we may require
+    # row(o1) >= row(o2), rows read as 11-bit numbers with clique vertex 0 most significant.  This is compatible
+    # with the column order above: both hold for the matrix that is largest when read row by row.
+    nrow = 0
+    for side in ([11, 12, 13, 14, 15], IV):
+        for o1, o2 in combinations(side, 2):
+            if (adj0[o1] - {o2}) - set(range(11)) == (adj0[o2] - {o1}) - set(range(11)):
+                a = [X[(o1, h)] for h in range(11)]; b = [X[(o2, h)] for h in range(11)]
+                g = [pool.id(("g", o1, o2, t)) for t in range(12)]   # g[t]: rows agree on positions < t
+                S.add_clause([g[0]])
+                for t in range(11):
+                    S.add_clause([-g[t], -b[t], a[t]])             # agree so far -> not (a=0, b=1)
+                    S.add_clause([-g[t], a[t], b[t], g[t + 1]])     # both 0 -> still agree
+                    S.add_clause([-g[t], -a[t], -b[t], g[t + 1]])   # both 1 -> still agree
+                nrow += 1
     it = 0; ncol = 0; nk9 = 0
     while it < maxiter:
         it += 1
         if not S.solve():
             S.delete()
-            return {"unsat": True, "iters": it, "colour_cuts": ncol, "k9_cuts": nk9}
+            return {"unsat": True, "iters": it, "colour_cuts": ncol, "k9_cuts": nk9, "row_sym_pairs": nrow}
         model = set(l for l in S.get_model() if l > 0)
         adj = [set(s) for s in adj0]
         for (o, h), var in X.items():
@@ -113,14 +132,14 @@ def check_case(M, maxiter=10**7):
                 adj[o].add(h); adj[h].add(o)
         Gx = nx.Graph(); Gx.add_nodes_from(range(n))
         Gx.add_edges_from((u, v) for u in range(n) for v in adj[u] if u < v)
-        assert Gx.number_of_edges() <= 102 and min(d for _, d in Gx.degree()) >= 9
+        assert Gx.number_of_edges() <= 102 + SLACK and min(d for _, d in Gx.degree()) >= 9
         k9 = None
         for Q in nx.find_cliques(Gx):
             if len(Q) >= 9:
                 # sorted: H vertices (< 11) first; omega(H) = 8, so these 9 contain an O vertex and a cross edge
                 k9 = sorted(Q)[:9]
                 break
-        if k9 is not None:
+        if k9 is not None and not NOK9:
             cut = [-X[(o, h)] for o in k9 if o >= 11 for h in k9 if h < 11]
             assert cut, "K9 inside fixed part"
             S.add_clause(cut); nk9 += 1
@@ -138,7 +157,17 @@ def check_case(M, maxiter=10**7):
 if __name__ == "__main__":
     lines = [l for l in open(sys.argv[1]) if l.strip()]
     a = int(sys.argv[2]); b = int(sys.argv[3])
-    for ci in range(a, min(b, len(lines))):
+    order = list(range(a, min(b, len(lines))))
+    if len(sys.argv) > 4 and sys.argv[4] == "desc":
+        order.reverse()
+    done = set()
+    if len(sys.argv) > 5:
+        import os
+        if os.path.exists(sys.argv[5]):
+            done = {json.loads(l)["case"] for l in open(sys.argv[5]) if l.strip()}
+    for ci in order:
+        if ci in done:
+            continue
         case = json.loads(lines[ci]); t0 = time.time()
         r = check_case(case["M"])
         r.update({"case": ci, "M": case["M"], "sec": round(time.time() - t0, 2)})

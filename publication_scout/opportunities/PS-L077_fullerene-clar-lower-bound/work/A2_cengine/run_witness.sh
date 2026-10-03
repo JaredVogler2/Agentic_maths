@@ -13,7 +13,7 @@ for v in "$@"; do
   start=$(date +%s)
   if [ "$SHARDS" = 1 ]; then
     $B -d ${v}d 2>/dev/null | ./clarbound $((T+1)) $T -w wit/w$v.bin > out/v$v.wtxt 2> out/v$v.werr || exit 1
-    python3 ../../verification/check_witness_stream.py $v wit/w$v.bin > wcheck/v$v.log 2>&1 || { echo "CHECK FAILED v=$v"; exit 1; }
+    python3 ../../verification/check_witness_stream.py $v wit/w$v.bin ../../verification/claims_violators.json > wcheck/v$v.log 2>&1 || { echo "CHECK FAILED v=$v"; exit 1; }
     sha256sum wit/w$v.bin | cut -c1-64 >> wcheck/v$v.log
     rm -f wit/w$v.bin
   else

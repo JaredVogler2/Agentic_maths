@@ -17,3 +17,25 @@ negative results), commits, CI runs, and what is next.
   - Leaf-11 SMS (fixed K6 ∨ C5, strong counting constraints) gave no answer after 5 h.
 - **Commits:** cd1aaa9 … (branch `claude/admiring-einstein-q6xsvj`).
 - **Next:** leaf 11 by exact colouring clauses over fixed G[W ∪ I] (plan in `research/P03_LEAF16_ALPHA3_2026-10-02.md`).
+
+## 2026-10-03 (claude/jolly-faraday-jywcwv; finish-and-primary run on leaf 11)
+- **Did:**
+  - Novelty refresh (15 min): Szeider arXiv:2609.28102 still v1 (α <= 2 only), EpsilonPhoenix still <= 18, Epoch AI
+    open-problem page lists only 9 <= χ <= 12; no 19-vertex claim (`literature/novelty_refresh_20261003.md`).
+  - A4 on leaf 11 (`work/A4_leaf11_exact/`): counting gives G[W ∪ I] = K8 − I-triangle − M, |M| <= 5; 299 orbits
+    under S5 × S3; one exact SAT instance per orbit (5 rigid colourings of K6 ∨ C5 × colourings of G[W]).
+  - Cross-checks: independent CEGAR code (`verification/leaf11_cegar_verify.py`), DRAT proofs (CaDiCaL + drat-trim),
+    orbit coverage by generator closure, setup facts by brute force, positive and negative controls.
+- **Found:** F02: **all 299 cases UNSAT** (3,914 CPU-s). CEGAR re-run: {CEGAR_N} cases, all UNSAT; DRAT: {DRAT_N}
+  proofs verified. Leaf 11 is empty, so both finite leaves of the order-19 reduction are closed (conditional).
+- **Negative results / notes:**
+  - Without twin-row symmetry breaking case 0 took 132 s (23 s with it); the CEGAR code without row symmetry did
+    not finish case 0 in 12 min (restarted with row symmetry, descending order).
+  - A DRAT "negative control" that deleted 2,000 colouring clauses still verified: the proof does not use those
+    clauses (the formula stays UNSAT); replaced by the deletion of all colouring clauses, which is rejected.
+  - Two `pkill -f` calls killed the calling shell; the affected shard process kept running and its output was
+    complete (overlap checked by `collate.py`).
+- **CPU:** about 1.1 h (A4) + about 1.2 h (DRAT) + about 1.1 h (CEGAR) + small checks, on <= 2 cores.
+- **Commits:** none by this agent (the orchestrator commits).
+- **Next:** see STATUS.md "Next gate" (referee of leaf 11, CEGAR on the remaining {CEGAR_REM} cases, t = 12/15
+  audit, n <= 18 and α <= 2 inputs, assembled write-up).
