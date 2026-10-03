@@ -1,0 +1,115 @@
+  [sym ok] Lemma 1: (n+a)(b+n-1)D(n) = (b+n)(n-1)D(n-1) + F
+  [sym ok] Lemma 1 base: D(1) = F/(b(a+1)) = (a-b)/(a(a+1))
+  [sym ok] Lemma 2: (n+b)Z(n) = (n-1)Z(n-1) + (b+1)(nD(n) - (n-1)D(n-1))
+  [sym ok] Lemma 2 base: Z(1) = D(1) (U(1) = 0)
+  [sym ok] Lemma 4: D(n)-D*(n) = p_n (D(n-1)-D*(n))
+  [sym ok] Lemma 4: (1-p_n)(n+a)(b+n-1) = a(n+b-1)+b
+  [sym ok] Lemma 4: D* denominators increase by a
+  [sym ok] Lemma 4 base: D*(2) = F/(a(b+1)+b)
+  Lemma 5 step multiplier of R_D: {lam: b**2 + b}
+  [sym ok] Lemma 5 step: (n+b-1)Y_n - (n-1)Y_{n-1} = (b+1-a)(n+b-1) R_Z + lam R_D
+  [sym ok] Lemma 5 base: Y_1 = 0
+  [sym ok] kappa_n + (b+1-a) n = b(n+a)
+  [sym ok] kappa_{n-1} + (n+b-1)(b+1-a) = b(n+b)
+  [sym ok] Lemma 6: N_n = a(b+1-a)(b+n-1)
+  [sym ok] Lemma 7 certificate: (b+1-a)(b+n-1)*[(*) residual] = (b+1)k_n k_{n-1} R_D - (n+a)(b+n-1)k_{n-1} Y_n + (b+n)(n-1)k_n Y_{n-1}
+  [sym ok] Lemma 7 base: (*) at n=1 with Z(0)-term 0
+  [sym ok] Lemma 8: (n+b)(Z(n)-c) = (n-1)(Z(n-1)-c) + (b+1)(nD(n)-(n-1)D(n-1)-c) given R_Z = 0
+  [sym ok] c1 - c0 = (a-b)/(a(a+1))
+SYM: 17 symbolic identities verified (all n, all a,b)
+NC1 U-recursion b->b+1/10: 18/20 sets violate Lemma 5 identity, 11/20 sets violate betweenness
+NC2 L-forcing b/(b+n-1) -> b/(b+n-1+1/10): 20/20 sets violate Lemma 5 identity, 8/20 sets violate betweenness
+NC3 kappa_n -> kappa_n + 1/10 (identity only): 18/20 sets violate Lemma 5 identity, 0/20 sets violate betweenness
+NC0 unperturbed (control): 0/20 sets violate Lemma 5 identity, 0/20 sets violate betweenness
+NC4 naive invariant nD(n) nondecreasing, a=5 b=1/10: first failure at n=2
+NC4 naive invariant nD(n) nondecreasing, a=10 b=1/100: first failure at n=2
+NC4 naive invariant nD(n) nondecreasing, a=2 b=1/5: first failure at n=4
+NC5 homogeneous impulse response from k=2, a=50 b=2: min Z = -0.5151 (<0: cone invariant fails)
+NC6 (*) with forcing sign flipped, a=5 b=1: Z first negative at n=2
+NEG: 7 negative-control families run, 6 fail as expected (+1 unperturbed control passes)
+set  0 a=26/5 b=11/4 gamma=1/2 r/T=1: identity ok, Delta>=0
+set  1 a=4 b=5 gamma=2 r/T=33/25: identity ok, Delta>=0
+set  2 a=17/7 b=1 gamma=5/2 r/T=13/20: identity ok, (C) fails
+set  3 a=9/4 b=7/4 gamma=1 r/T=1: identity ok, Delta>=0
+set  4 a=23/8 b=10 gamma=3 r/T=37/25: identity ok, Delta>=0
+set  5 a=1/2 b=27/2 gamma=4/3 r/T=77/100: identity ok, (C) fails
+set  6 a=25/2 b=12 gamma=5/3 r/T=1: identity ok, Delta>=0
+set  7 a=2 b=19/8 gamma=4 r/T=3/2: identity ok, Delta>=0
+set  8 a=2 b=16 gamma=1 r/T=67/100: identity ok, (C) fails
+set  9 a=29/8 b=1/4 gamma=1 r/T=1: identity ok, Delta>=0
+set 10 a=3 b=27/8 gamma=1 r/T=137/100: identity ok, Delta>=0
+set 11 a=13/4 b=5 gamma=4 r/T=13/20: identity ok, (C) fails
+set 12 a=4 b=8 gamma=3 r/T=1: identity ok, Delta>=0
+set 13 a=25/2 b=2 gamma=2/3 r/T=26/25: identity ok, Delta>=0
+set 14 a=17/7 b=19/7 gamma=5 r/T=77/100: identity ok, (C) fails
+set 15 a=16/7 b=2 gamma=2 r/T=1: identity ok, Delta>=0
+set 16 a=19/8 b=3 gamma=1/3 r/T=101/100: identity ok, Delta>=0
+set 17 a=29/2 b=17/4 gamma=1/3 r/T=7/10: identity ok, (C) fails
+set 18 a=13/5 b=15/8 gamma=2/3 r/T=1: identity ok, Delta>=0
+set 19 a=14/5 b=5 gamma=1 r/T=121/100: identity ok, Delta>=0
+set 20 a=3/2 b=24/7 gamma=3/2 r/T=17/20: identity ok, (C) fails
+set 21 a=24/5 b=15 gamma=2 r/T=1: identity ok, Delta>=0
+set 22 a=12 b=7 gamma=5 r/T=147/100: identity ok, Delta>=0
+set 23 a=7 b=3 gamma=5/3 r/T=93/100: identity ok, (C) fails
+DP: 24 sets, 690 exact Delta(1,n) identity checks, 640 Delta>=0 checks under (C) (0.1s)
+set   0 a=2 b=2 n<=500 ok (0.7s)
+set   1 a=3 b=2 n<=500 ok (1.3s)
+set   2 a=7/2 b=5/2 n<=500 ok (2.0s)
+set   3 a=1/2 b=1/10 n<=500 ok (2.1s)
+set   4 a=1/3 b=1/20 n<=500 ok (2.2s)
+set   5 a=9/10 b=1/50 n<=500 ok (2.4s)
+set   6 a=1/10 b=5 n<=500 ok (2.5s)
+set   7 a=1/2 b=3 n<=500 ok (2.5s)
+set   8 a=50 b=1/100 n<=500 ok (3.2s)
+set   9 a=1/100 b=50 n<=500 ok (3.4s)
+set  10 a=1 b=1/7 n<=500 ok (4.0s)
+set  11 a=1 b=7 n<=500 ok (4.5s)
+set  12 a=3 b=1 n<=500 ok (5.1s)
+set  13 a=1/5 b=1/6 n<=500 ok (5.2s)
+set  14 a=5/4 b=19/9 n<=500 ok (6.5s)
+set  15 a=7/10 b=25/9 n<=500 ok (6.6s)
+set  16 a=20 b=2/11 n<=500 ok (7.7s)
+set  17 a=31/7 b=8/11 n<=500 ok (8.8s)
+set  18 a=9/10 b=33 n<=500 ok (9.1s)
+set  19 a=5/3 b=32/3 n<=500 ok (10.1s)
+set  20 a=3 b=2 n<=500 ok (10.9s)
+set  21 a=22 b=17/3 n<=500 ok (11.5s)
+set  22 a=11/4 b=1/2 n<=500 ok (12.3s)
+set  23 a=29/6 b=3/4 n<=500 ok (13.2s)
+set  24 a=6/11 b=21/10 n<=500 ok (13.3s)
+set  25 a=19/5 b=15/2 n<=500 ok (14.1s)
+set  26 a=1 b=3 n<=500 ok (14.7s)
+set  27 a=2 b=17/2 n<=500 ok (15.3s)
+set  28 a=5 b=6 n<=500 ok (15.9s)
+set  29 a=34/9 b=1/3 n<=500 ok (16.8s)
+set  30 a=2/3 b=12/7 n<=500 ok (16.9s)
+set  31 a=1/5 b=1/6 n<=500 ok (17.0s)
+set  32 a=15/4 b=3 n<=500 ok (17.8s)
+set  33 a=6/11 b=32 n<=500 ok (17.9s)
+set  34 a=27/8 b=11/3 n<=500 ok (18.8s)
+set  35 a=16/9 b=11/5 n<=500 ok (19.7s)
+set  36 a=27/5 b=2 n<=500 ok (20.6s)
+set  37 a=1/3 b=4/11 n<=500 ok (20.7s)
+set  38 a=15/8 b=13/7 n<=500 ok (21.6s)
+set  39 a=16/3 b=29/8 n<=500 ok (22.5s)
+set  40 a=7/5 b=2/7 n<=500 ok (23.4s)
+set  41 a=11/3 b=5/3 n<=500 ok (24.3s)
+set  42 a=1 b=2/3 n<=500 ok (24.9s)
+set  43 a=13/4 b=13 n<=500 ok (25.7s)
+set  44 a=16/11 b=2 n<=500 ok (26.6s)
+set  45 a=23/4 b=13/3 n<=500 ok (27.4s)
+set  46 a=21/5 b=3/2 n<=500 ok (28.3s)
+set  47 a=5 b=32 n<=500 ok (28.9s)
+set  48 a=11/2 b=1/10 n<=500 ok (29.5s)
+set  49 a=21 b=7/6 n<=500 ok (30.2s)
+set  50 a=15/2 b=2 n<=500 ok (30.9s)
+set  51 a=5 b=17/6 n<=500 ok (31.6s)
+set  52 a=9/2 b=1/12 n<=500 ok (32.3s)
+set  53 a=5 b=29/4 n<=500 ok (32.9s)
+set  54 a=13/4 b=8 n<=500 ok (33.7s)
+set  55 a=6 b=1/10 n<=500 ok (34.4s)
+set  56 a=8/7 b=24/11 n<=500 ok (35.2s)
+set  57 a=8/3 b=31/6 n<=500 ok (35.9s)
+set  58 a=11/12 b=9/2 n<=500 ok (36.1s)
+set  59 a=18 b=17/4 n<=500 ok (36.9s)
+EXACT: 60 parameter sets x n<=500: 122785 exact identities, 89500 exact inequality checks, 0 failures (36.9s)

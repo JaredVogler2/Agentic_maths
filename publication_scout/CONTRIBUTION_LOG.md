@@ -72,4 +72,24 @@ All work by AI agents (one model family) orchestrated in two workflows; no human
   fixes; manuscript draft, expert-review packet, author brief, venue fit, handoff checklist; package critic.
 * PS-L044 (five identical vortices) and PS-L083 (Thomson N = 7): high-ceiling probes, both killed by very recent prior
   art (Wang arXiv:2610.00358; public Lean proof huwngtran/thomson-n7-lean); certified verification findings recorded.
+
+## 2026-10-03: run claude/jolly-faraday-49ssgh (Claude Code session, scheduled)
+The owner's standing instruction (scheduled routine prompt) directed the run; the owner chose no problem and conceived no
+result. The agent chose PS-L055, PS-L062, PS-L023, PS-L022 and PS-L057. All content is AI-originated (multi-agent
+workflows, one model family): the PS-L055 manuscript, referee report, fidelity audit and expert packet (the mathematics
+of Theorem M is credited to its 2026-10-02 records); the PS-L062 F05 Bernstein certificate, its red team, gate and
+correction-note draft; the PS-L023 red team (Lemma E′ with explicit constants) and wave-2 work; the PS-L022 re-check,
+openness audit and red team. No human mathematical review; no person contacted; nothing public. Track P only.
+
+## 2026-10-03: run claude/jolly-faraday-hmxakl (Claude Code session, scheduled)
+The owner's standing instruction (the scheduled routine prompt) directed the run. The owner chose no problem and
+conceived no result. The agent chose PS-L041, PS-L024, PS-L026 and PS-L047. Everything below is AI-originated
+(two multi-agent workflows, one model family):
+* PS-L041: certified stable-marriage instances above the published lower bounds at n = 7 and 9, found by annealing
+  (F03, F04); the explicit helix-poset family S_k and its counts at n = 11–19 (F06); the rotation-poset counter (F07);
+  lag-schedule negative results (F08).
+* PS-L024: counterexamples to the Zayas-Cabán–Cochran monotonicity conjecture for p > 0, and the coupling truncation
+  bound (F03–F05).
+* PS-L026: an interval-certified dome-shape grid (F02).
+* PS-L047: certified reproduction of Friedland–Peled Table 4 and a negative transfer-matrix result (F01–F03).
 No human mathematical review yet. Nobody was contacted and nothing was made public. Track P only; no invention element.

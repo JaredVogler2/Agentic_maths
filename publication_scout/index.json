@@ -1,48 +1,5 @@
 [
  {
-  "canonical_paths": [
-   "research/P05_MPS1_CONSTRUCTION_2026-10-02.md",
-   "research/P05_MPS1_REDTEAM_2026-10-02.md",
-   "research/P05_MPS1_EXPLORATION_2026-10-02.md",
-   "results/P05/mps1_construction/",
-   "results/P05/mps1_pairs/",
-   "publication_scout/opportunities/PS-L055_irdcs-large-min-modulus/literature/STATEMENT_FIDELITY_2026-10-03.md",
-   "publication_scout/opportunities/PS-L055_irdcs-large-min-modulus/literature/PRIOR_ART_AUDIT_2026-10-03.md"
-  ],
-  "created": "2026-10-02",
-  "field": "Number theory / covering systems (IRDCS)",
-  "findings": [
-   {
-    "date": "2026-10-02",
-    "id": "F01",
-    "label": "PROOF_DRAFT",
-    "slug": "theorem-m-explicit-family",
-    "title": "Theorem M: explicit IRDCS of [1,45t] with moduli exactly [12t-h, 31t+h], so the minimum modulus is unbounded"
-   },
-   {
-    "date": "2026-10-02",
-    "id": "F02",
-    "label": "PROOF_DRAFT",
-    "slug": "additional-length-families",
-    "title": "Gadget-plan extension to lengths 61t and 65t"
-   }
-  ],
-  "folder": "opportunities/PS-L055_irdcs-large-min-modulus",
-  "id": "PS-L055",
-  "label": "PROOF_DRAFT",
-  "ladder_level": 9,
-  "next_gate": "Level 10: manuscript draft in manuscript/ (C10) and expert-review packet (C11); Lean formalisation of Lemmas 1-5 optional (raises confidence); owner checks published DM version of MPS 2009 Sec. 5, Google Scholar/MathSciNet citers",
-  "origin": "lead",
-  "portfolio_role": "primary",
-  "slug": "irdcs-large-min-modulus",
-  "status": "active",
-  "title": "MPS open problem (1): IRDCS of an interval with arbitrarily large minimum modulus",
-  "tracks": [
-   "P"
-  ],
-  "updated": "2026-10-03"
- },
- {
   "canonical_paths": [],
   "created": "2026-10-03",
   "field": "Biostatistics / group testing (generalized binomial nested procedures)",
@@ -78,7 +35,7 @@
    {
     "date": "2026-10-03",
     "id": "F05",
-    "label": "PROOF_DRAFT",
+    "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
     "slug": "two-valued-family-region-theorem",
     "title": "N=7, p=(a x4, b x3): GPTA* - OPT >= a^2 b(1-a)(b-a) > 0 for all a<b in the range (computer-assisted exact interval proof)"
    },
@@ -94,7 +51,7 @@
   "id": "PS-L062",
   "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
   "ladder_level": 7,
-  "next_gate": "Level 8: owner reads the published IEEE TIT 72 (2026) 1142-1148 and ASMBI 36 (2020) bodies (agent gets IEEE 418 / Wiley 403) and a MathSciNet/zbMATH check, confirming no prior report and unchanged wording of Conjecture 2; level 9: clean-checkout gate green in CI (being built); level 10: correction note (draft in manuscript/)",
+  "next_gate": "Level 8 (owner, ~10 min): read the published IEEE TIT 72 (2026) 1142-1148 and ASMBI 36 (2020) bodies (agent gets IEEE 418 / Wiley 403) + MathSciNet/zbMATH, confirming no prior report and unchanged Conjecture 2 wording. Already done ahead of level 8: clean-checkout gate (verification/verify_publication.sh, workflow ps-l062-publication.yml; green in Actions runs 37135385957/37135434671 on 018335d5), correction-note draft manuscript/note.md, HARVEST.md, AUTHOR_BRIEF.md",
   "origin": "lead",
   "portfolio_role": "secondary",
   "slug": "group-testing-malinovsky-conj2",
@@ -170,6 +127,83 @@
   "slug": "chen-whitt-extremal-gi-gi-1",
   "status": "active",
   "title": "Extremal GI/GI/1 waiting-time moments given two interarrival moments: counterexamples to Chen-Whitt withdrawn Theorems 1-3 orderings",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-03",
+  "field": "Stochastic and manufacturing systems / stochastic scheduling (MDP structural results with abandonment)",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "REPRODUCED_BASELINE",
+    "slug": "table1-theorem1-reproduction",
+    "title": "Exact reproduction of CGL Table 1 (violation states (1,3),(1,3),(10,1)) and consistency with the proved Theorem 1 on 220 homogeneous points"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "common-lifetime-grid",
+    "title": "Conjecture 1(ii), gamma1 = gamma2: no counterexample on 3,090 exact grid points (box 80^2 + edges to 800)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "equal-reward-grid",
+    "title": "Conjecture 1(ii), w1 = w2 (= Argon-Ziya-Righter 2008 Conj. 1): no counterexample on 2,457 exact grid points (box 60^2 + edges to 300)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F04",
+    "label": "PROOF_DRAFT",
+    "slug": "necessity-part-i-proof",
+    "title": "Conjecture 1(i) holds: Delta(1,n) <= w1 - w2 L(n) with L(n) -> mu2/mu1 (proof draft, explicit witnesses)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F05",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "observation-o1-grid",
+    "title": "Observation O1 (w1 >= w2 and mu1 >= mu2 => (C) sufficient): no counterexample on 2,470 exact grid points (box 60^2 + edges to 300)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F06",
+    "label": "OBSERVED_PATTERN",
+    "slug": "random-boundary-search",
+    "title": "Seeded random rational search on/just inside the (C) boundary (float screen + exact re-check): no counterexample; Delta(1,n) -> 0+ on the C1 boundary"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F07",
+    "label": "PROOF_DRAFT",
+    "slug": "common-lifetime-edge-reduction",
+    "title": "gamma1 = gamma2: both edges reduce to explicit sequences; (ii) proved on the edge n2 = 1, symbolic proof of edge n1 = 1 for n2 <= 16 (all parameters)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F08",
+    "label": "PROOF_DRAFT",
+    "slug": "edge-a-all-n",
+    "title": "gamma1 = gamma2: Conjecture 1(ii) holds on the whole edge n1 = 1 (all n2) via a first integral of the (L,U) recursion (proof draft)"
+   }
+  ],
+  "folder": "opportunities/PS-L023_clearing-abandonment-priority",
+  "id": "PS-L023",
+  "label": "PROOF_DRAFT",
+  "ladder_level": 5,
+  "next_gate": "Level 6/7: separate red team of F08 (first integral, (star) certificate, a = b+1 continuity, kappa_n <= 0 branch); then write the combined statement (necessity (i) in general + (ii) on both edges for gamma1 = gamma2) precisely and attack the interior for gamma1 = gamma2. Owner: OR version of record + Jacobson et al. 2012",
+  "origin": "lead",
+  "portfolio_role": "none",
+  "slug": "clearing-abandonment-priority",
+  "status": "active",
+  "title": "Chen-Gayon-Lemaire (OR 2023) Conjecture 1: strict-priority optimality in a two-type clearing system with abandonment and heterogeneous exponential service; part (i) proof draft, (ii) exact finite verification and a gamma-common edge proof",
   "tracks": [
    "P"
   ],
@@ -324,55 +358,6 @@
  },
  {
   "canonical_paths": [],
-  "created": "2026-10-02",
-  "field": "Biostatistics / clinical trial design (computational, exact binomial)",
-  "findings": [
-   {
-    "date": "2026-10-03",
-    "id": "F01",
-    "label": "REPRODUCED_BASELINE",
-    "slug": "baseline-simon-chen-k3-reproduced",
-    "title": "Exact evaluator and B&B reproduce Simon 1989, Chen 1997 (two designs via PASS) and the JCGS K = 3 example; 96 K = 3 searches certified"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F02",
-    "label": "VERIFIED_FINITE_RESULT",
-    "slug": "certified-k4-k5-optima",
-    "title": "Certified optimal/minimax designs at 108 of 112 JCGS Table S1/S2 points (all 96 K = 4, 12/16 K = 5); published design certified optimal in 73"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F03",
-    "label": "VERIFIED_FINITE_RESULT",
-    "slug": "pso-table-designs-improvable",
-    "title": "35 published PSO optimal/minimax designs strictly improvable in their own class (EN0 savings up to 7.42; K = 5 p0 = 0.8 minimax N 31 -> 30)"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F04",
-    "label": "VERIFIED_FINITE_RESULT",
-    "slug": "table-s2-minimax-internal-inconsistency",
-    "title": "5 of 8 published five-stage minimax designs are beaten by the paper's own four-stage minimax designs plus one vacuous look (search-free)"
-   }
-  ],
-  "folder": "opportunities/PS-L066_k-stage-phase2-designs",
-  "id": "PS-L066",
-  "label": "VERIFIED_FINITE_RESULT",
-  "ladder_level": 4,
-  "next_gate": "Read the JCGS main text for per-row search restrictions (owner/library); reproduce the certified optima on >= 20 points incl. all F03 rows with an independently written second search (level 5); finish the 4 uncertified K = 5 searches and class U",
-  "origin": "lead",
-  "portfolio_role": "secondary",
-  "slug": "k-stage-phase2-designs",
-  "status": "active",
-  "title": "Certified optimal and minimax K-stage single-arm phase II futility designs; corrections to the JCGS 2026 PSO tables",
-  "tracks": [
-   "P"
-  ],
-  "updated": "2026-10-03"
- },
- {
-  "canonical_paths": [],
   "created": "2026-10-03",
   "field": "Applied probability / queueing theory (discriminatory processor sharing)",
   "findings": [
@@ -417,13 +402,20 @@
     "label": "OBSERVED_PATTERN",
     "slug": "general-m-reduction",
     "title": "General-M reduction to sign conditions C^(s)_{m,l} >= 0 for a reversible killed chain (Conjecture R); proved M = 3, 4, float evidence to M = 6; observed ratio infimum 1/3"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F07",
+    "label": "PROOF_DRAFT",
+    "slug": "m5-certificate",
+    "title": "M = 5: all 81 certificate polynomials of the F04 reduction have no negative coefficient (flint, single implementation)"
    }
   ],
   "folder": "opportunities/PS-L022_dps-weight-monotonicity",
   "id": "PS-L022",
   "label": "PROOF_DRAFT",
-  "ladder_level": 3,
-  "next_gate": "Owner obtains Kim 2022 (Queueing Syst. 100, doi:10.1007/s11134-022-09779-2) and Kim-Kim-Kim 2013 (ORL 41) for the openness/statement-fidelity check; in parallel a separate red-team session on F03 (PROOF.md Steps 1-6) and the shared reduction (Steps 1-4) used by F04, plus a second-CAS re-expansion of the M = 4 certificate in a clean environment. Done when F03/F04 survive (level 4) or are falsified, or S1/S4 show the M = 3 case already settled (PRIOR_ART_COLLISION)",
+  "ladder_level": 4,
+  "next_gate": "Statement fidelity: S1 (Kim 2022) probably uses unordered weights (snippet evidence) -> test the unordered-weight variant exactly at M = 3 (a certified counterexample would be a signal); owner reads S1/S4. Level 5: blind independent reproduction of F03; second CAS for M = 5 (F07)",
   "origin": "lead",
   "portfolio_role": "none",
   "slug": "dps-weight-monotonicity",
@@ -437,68 +429,140 @@
  {
   "canonical_paths": [],
   "created": "2026-10-03",
-  "field": "Stochastic and manufacturing systems / stochastic scheduling (MDP structural results with abandonment)",
+  "field": "Algorithmic game theory / combinatorics; stable marriage, extremal counts",
   "findings": [
    {
     "date": "2026-10-03",
     "id": "F01",
     "label": "REPRODUCED_BASELINE",
-    "slug": "table1-theorem1-reproduction",
-    "title": "Exact reproduction of CGL Table 1 (violation states (1,3),(1,3),(10,1)) and consistency with the proved Theorem 1 on 220 homogeneous points"
+    "path": "findings/F01_baselines-reproduced/FINDING.md",
+    "slug": "baselines-reproduced",
+    "summary": "All published instances (Latin 2..7, Ong et al. 7..15, G(8)=268) recounted by two independent counters; M(4)=10, M(5)>=16 re-found; CP-SAT INFEASIBLE for n=3 K=4 and n=4 K=11",
+    "title": "Published instances and small exact values reproduced"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F02_order6-no-signal/FINDING.md",
+    "slug": "order6-no-signal",
+    "summary": "Order 6: annealing (22 restarts x 5M moves), S3/Z6-invariant enumeration and CP-SAT (K=49, 600 s) find nothing above 48; all 48-instances share the dihedral Latin structure",
+    "title": "Order 6: no instance above 48 found (negative probe)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "CANDIDATE_CONSTRUCTION",
+    "path": "findings/F03_order7-lower-bound/FINDING.md",
+    "slug": "order7-lower-bound",
+    "summary": "Explicit order-7 instances with exactly 85 and 83 stable matchings (brute force over 5040 matchings and lattice counter); best published lower bound 81 (Ong et al. 2025)",
+    "title": "Order-7 instance with 85 stable matchings (M(7) >= 85)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F04",
+    "label": "CANDIDATE_CONSTRUCTION",
+    "path": "findings/F04_order9-lower-bound/FINDING.md",
+    "slug": "order9-lower-bound",
+    "summary": "Explicit order-9 instance with exactly 388 stable matchings (brute force over 9! matchings and lattice counter), derived by annealing from the published 365 instance",
+    "title": "Order-9 instance with 388 stable matchings (M(9) >= 388)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F05",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F05_regular-group-profiles/FINDING.md",
+    "slug": "regular-group-profiles",
+    "summary": "Exhaustive over profiles invariant under a regular group action: max 48 (S3) and 28 (Z6) at n=6; Z_p-invariant profiles have at most p stable matchings for p=3,5,7",
+    "title": "Regular-group-invariant profiles, orders 3-7"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F06",
+    "label": "CANDIDATE_CONSTRUCTION",
+    "path": "findings/F06_helix-family-odd-orders/FINDING.md",
+    "slug": "helix-family-odd-orders",
+    "summary": "Explicit swap-schedule instances of order 2k+1 whose rotation poset is the helix H(2k^2;k,k+1): 3,16,81,388,1790,8048,35525,154684,666498 stable matchings for n=3..19; exceeds published bounds at n=11 (1690), 13 (7123), 15 (27059), 19 (637336); explains Ong's 81 and our 388; recounted by lattice, red-team DFS and (n<=11) brute force",
+    "title": "Helix family of odd-order instances (M(11)>=1790, M(13)>=8048, M(15)>=35525, M(19)>=666498)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F07",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F07_rotation-poset-counter-annealing/FINDING.md",
+    "slug": "rotation-poset-counter-annealing",
+    "summary": "Rotation-poset ideal counter (validated on 908 instances, ~50x faster); annealing from Ong 1690 reached 1733 and 1790 (a helix), from Ong 7123 and from the helix instances nothing better",
+    "title": "Fast rotation-poset counter and annealing at n = 11, 13"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F08",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F08_lag-schedules-even-orders/FINDING.md",
+    "slug": "lag-schedules-even-orders",
+    "summary": "Generalised lag schedules (a,b), a+b=n, n=3..16: all 56 built instances realise H(R;a,b); even orders far below published bounds; helix growth per order falls to ~2.07 (k=10), so the family is a small-n phenomenon",
+    "title": "Generalised lag schedules: only consecutive lags at odd n are competitive"
+   }
+  ],
+  "folder": "opportunities/PS-L041_stable-matchings-max-count",
+  "id": "PS-L041",
+  "label": "CANDIDATE_CONSTRUCTION",
+  "ladder_level": 4,
+  "next_gate": "Red team for F06 (recount 1790/8048/35525/666498 with own code; statement fidelity) and a written proof that the explicit swap schedule S_k realises the helix poset H(2k^2;k,k+1) for all k (no repeated couple; only type-1 precedences); then try defect moves (cf. the non-helix 85 at n=7) at n=11,13. Level 5 still needs an uncorrelated counter (e.g. MiniZinc).",
+  "origin": "lead",
+  "portfolio_role": "exploratory",
+  "slug": "stable-matchings-max-count",
+  "status": "active",
+  "title": "Maximum number of stable matchings for small n (Knuth's problem, OEIS A357269): M(6) and lower bounds for n = 7..12",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-02",
+  "field": "Biostatistics / clinical trial design (computational, exact binomial)",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "REPRODUCED_BASELINE",
+    "slug": "baseline-simon-chen-k3-reproduced",
+    "title": "Exact evaluator and B&B reproduce Simon 1989, Chen 1997 (two designs via PASS) and the JCGS K = 3 example; 96 K = 3 searches certified"
    },
    {
     "date": "2026-10-03",
     "id": "F02",
     "label": "VERIFIED_FINITE_RESULT",
-    "slug": "common-lifetime-grid",
-    "title": "Conjecture 1(ii), gamma1 = gamma2: no counterexample on 3,090 exact grid points (box 80^2 + edges to 800)"
+    "slug": "certified-k4-k5-optima",
+    "title": "Certified optimal/minimax designs at 108 of 112 JCGS Table S1/S2 points (all 96 K = 4, 12/16 K = 5); published design certified optimal in 73"
    },
    {
     "date": "2026-10-03",
     "id": "F03",
     "label": "VERIFIED_FINITE_RESULT",
-    "slug": "equal-reward-grid",
-    "title": "Conjecture 1(ii), w1 = w2 (= Argon-Ziya-Righter 2008 Conj. 1): no counterexample on 2,457 exact grid points (box 60^2 + edges to 300)"
+    "slug": "pso-table-designs-improvable",
+    "title": "35 published PSO optimal/minimax designs strictly improvable in their own class (EN0 savings up to 7.42; K = 5 p0 = 0.8 minimax N 31 -> 30)"
    },
    {
     "date": "2026-10-03",
     "id": "F04",
-    "label": "PROOF_DRAFT",
-    "slug": "necessity-part-i-proof",
-    "title": "Conjecture 1(i) holds: Delta(1,n) <= w1 - w2 L(n) with L(n) -> mu2/mu1 (proof draft, explicit witnesses)"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F05",
     "label": "VERIFIED_FINITE_RESULT",
-    "slug": "observation-o1-grid",
-    "title": "Observation O1 (w1 >= w2 and mu1 >= mu2 => (C) sufficient): no counterexample on 2,470 exact grid points (box 60^2 + edges to 300)"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F06",
-    "label": "OBSERVED_PATTERN",
-    "slug": "random-boundary-search",
-    "title": "Seeded random rational search on/just inside the (C) boundary (float screen + exact re-check): no counterexample; Delta(1,n) -> 0+ on the C1 boundary"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F07",
-    "label": "PROOF_DRAFT",
-    "slug": "common-lifetime-edge-reduction",
-    "title": "gamma1 = gamma2: both edges reduce to explicit sequences; (ii) proved on the edge n2 = 1, symbolic proof of edge n1 = 1 for n2 <= 16 (all parameters)"
+    "slug": "table-s2-minimax-internal-inconsistency",
+    "title": "5 of 8 published five-stage minimax designs are beaten by the paper's own four-stage minimax designs plus one vacuous look (search-free)"
    }
   ],
-  "folder": "opportunities/PS-L023_clearing-abandonment-priority",
-  "id": "PS-L023",
-  "label": "PROOF_DRAFT",
-  "ladder_level": 3,
-  "next_gate": "Separate red-team session on F04 (necessity proof, Lemma E with explicit constants) and F07 (edge-B induction); then prove edge A for all n (betweenness of the (L,U) recursion). Done when F04/F07 survive (level 4) or are falsified",
+  "folder": "opportunities/PS-L066_k-stage-phase2-designs",
+  "id": "PS-L066",
+  "label": "VERIFIED_FINITE_RESULT",
+  "ladder_level": 4,
+  "next_gate": "Read the JCGS main text for per-row search restrictions (owner/library); reproduce the certified optima on >= 20 points incl. all F03 rows with an independently written second search (level 5); finish the 4 uncertified K = 5 searches and class U",
   "origin": "lead",
-  "portfolio_role": "none",
-  "slug": "clearing-abandonment-priority",
+  "portfolio_role": "secondary",
+  "slug": "k-stage-phase2-designs",
   "status": "active",
-  "title": "Chen-Gayon-Lemaire (OR 2023) Conjecture 1: strict-priority optimality in a two-type clearing system with abandonment and heterogeneous exponential service; part (i) proof draft, (ii) exact finite verification and a gamma-common edge proof",
+  "title": "Certified optimal and minimax K-stage single-arm phase II futility designs; corrections to the JCGS 2026 PSO tables",
   "tracks": [
    "P"
   ],
@@ -831,6 +895,49 @@
   "updated": "2026-10-02"
  },
  {
+  "canonical_paths": [
+   "research/P05_MPS1_CONSTRUCTION_2026-10-02.md",
+   "research/P05_MPS1_REDTEAM_2026-10-02.md",
+   "research/P05_MPS1_EXPLORATION_2026-10-02.md",
+   "results/P05/mps1_construction/",
+   "results/P05/mps1_pairs/",
+   "publication_scout/opportunities/PS-L055_irdcs-large-min-modulus/literature/STATEMENT_FIDELITY_2026-10-03.md",
+   "publication_scout/opportunities/PS-L055_irdcs-large-min-modulus/literature/PRIOR_ART_AUDIT_2026-10-03.md"
+  ],
+  "created": "2026-10-02",
+  "field": "Number theory / covering systems (IRDCS)",
+  "findings": [
+   {
+    "date": "2026-10-02",
+    "id": "F01",
+    "label": "PROOF_DRAFT",
+    "slug": "theorem-m-explicit-family",
+    "title": "Theorem M: explicit IRDCS of [1,45t] with moduli exactly [12t-h, 31t+h], so the minimum modulus is unbounded"
+   },
+   {
+    "date": "2026-10-02",
+    "id": "F02",
+    "label": "PROOF_DRAFT",
+    "slug": "additional-length-families",
+    "title": "Gadget-plan extension to lengths 61t and 65t"
+   }
+  ],
+  "folder": "opportunities/PS-L055_irdcs-large-min-modulus",
+  "id": "PS-L055",
+  "label": "EXPERT_REVIEW_READY",
+  "ladder_level": 11,
+  "next_gate": "Owner: push tag ps-l055-expert-review-v1 at e25e81b5 (packet Sec. 7); read published DM version of MPS 2009 Sec. 1/5; send to expert (draft outreach in expert_review/EXPERT_REVIEW_PACKET.md, not sent)",
+  "origin": "lead",
+  "portfolio_role": "none",
+  "slug": "irdcs-large-min-modulus",
+  "status": "awaiting_human",
+  "title": "MPS open problem (1): IRDCS of an interval with arbitrarily large minimum modulus",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
+ },
+ {
   "canonical_paths": [],
   "created": "2026-10-03",
   "field": "Reliability engineering / Importance measures; consecutive-k-out-of-n systems (combinatorics of k-bonacci numbers)",
@@ -970,6 +1077,72 @@
   "slug": "first-fit-interval-small-omega",
   "status": "parked",
   "title": "First-Fit colouring of interval graphs with small clique number: exact values FF(3), FF(4)",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-03",
+  "field": "Operations research / queueing control; Markov decision processes with abandonment",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "REPRODUCED_BASELINE",
+    "path": "findings/F01_static-priority-baseline/FINDING.md",
+    "slug": "static-priority-baseline",
+    "summary": "Static priorities of ZC&C Theorems 4.5/4.6 (condition 2) reproduced exactly on truncated chains, average and discounted",
+    "title": "Static-priority baselines of Theorems 4.5 and 4.6 reproduced exactly"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "PRIOR_ART_COLLISION",
+    "path": "findings/F02_p0-prior-art-lav2013/FINDING.md",
+    "slug": "p0-prior-art-lav2013",
+    "summary": "For p = 0 the conjecture is already contradicted by Larranaga-Ayesta-Verloop 2013 (decreasing switching curves; fluid proof + value iteration); C5/C6 certify it exactly",
+    "title": "p = 0: conjecture already contradicted in the literature (LAV 2013)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "CANDIDATE_COUNTEREXAMPLE",
+    "path": "findings/F03_tandem-nonmonotone-counterexamples/FINDING.md",
+    "slug": "tandem-nonmonotone-counterexamples",
+    "summary": "p in {1/4, 1/2, 1}: exact-certified strict violations of both halves (e.g. C1: station 1 uniquely optimal at (1,1), station 2 at (2,1)); discounted cases lifted to the infinite model by an exact truncation bound",
+    "title": "Tandem counterexamples to the monotonicity conjecture (both halves, both criteria)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F04",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F04_discount-only-violation/FINDING.md",
+    "slug": "discount-only-violation",
+    "summary": "D2 violates the x2-half under alpha = 1/10 but not under average cost or alpha = 1/100 (truncated chains)",
+    "title": "A violation present under discounting only"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F05",
+    "label": "EXPERIMENTAL_SIGNAL",
+    "path": "findings/F05_prevalence-paper-design/FINDING.md",
+    "slug": "prevalence-paper-design",
+    "summary": "1,501 of 6,400 instances from the authors' own single-server design have a non-monotone average-cost optimal policy (float; 205/205 stored hits persist at L = 80)",
+    "title": "Non-monotone optimal policies in 23.5% of the paper's own design"
+   }
+  ],
+  "folder": "opportunities/PS-L024_tandem-abandonment-switching-curve",
+  "id": "PS-L024",
+  "label": "CANDIDATE_COUNTEREXAMPLE",
+  "ladder_level": 4,
+  "next_gate": "PARKED at level 4 (red team SURVIVES, K4 not triggered). Re-open as GO only if the owner wants a short correction note (PEIS) or the Ayhan 2022 open question fits; then: average-cost lift to the infinite model, read DKL 2011/Blok 2016/Salch 2013.",
+  "origin": "lead",
+  "portfolio_role": "none",
+  "slug": "tandem-abandonment-switching-curve",
+  "status": "parked",
+  "title": "Monotone (switching-curve) server allocation in a two-stage tandem queue with abandonments (Zayas-Caban & Cochran 2023 conjecture)",
   "tracks": [
    "P"
   ],
@@ -1235,6 +1408,54 @@
   "updated": "2026-10-03"
  },
  {
+  "canonical_paths": [],
+  "created": "2026-10-03",
+  "field": "Combinatorics / statistical mechanics; dimer model on Z^3, transfer-matrix Perron-root bounds",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "REPRODUCED_BASELINE",
+    "path": "findings/F01_fp-table4-reproduced/FINDING.md",
+    "slug": "fp-table4-reproduced",
+    "summary": "All 12 Friedland-Peled 2005 Table 4 values log beta~(a,b) (incl. Lundow (6,4)) reproduced to every digit with certified Collatz-Wielandt intervals; FP lower bound 0.3794013885 and upper bound 0.4575469308 reproduced",
+    "title": "Friedland-Peled Table 4 and Theorem 6.6 dimer bounds reproduced"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "VERIFIED_FINITE_RESULT",
+    "path": "findings/F02_fp-transfer-lower-bound-0380/FINDING.md",
+    "slug": "fp-transfer-lower-bound-0380",
+    "summary": "Best certified FP Theorem 6.6 lower bound over all tori up to 28 sites: lambda_3 >= 0.3808176864, 0.06 below the known 0.441075 (negative result)",
+    "title": "Best feasible FP transfer-matrix lower bound is 0.38082 (negative)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F03_fp-route-unreachable/FINDING.md",
+    "slug": "fp-route-unreachable",
+    "summary": "Heuristic family-limit analysis: FP lower bounds reach 0.441075 only at slab thickness 7-9, i.e. >= 2^49 transfer states, about 10^7 times the largest published computation",
+    "title": "FP-type lower bounds cannot reach 0.441075 at feasible sizes (heuristic)"
+   }
+  ],
+  "folder": "opportunities/PS-L047_cubic-dimer-constant-bounds",
+  "id": "PS-L047",
+  "label": "REPRODUCED_BASELINE",
+  "ladder_level": 2,
+  "next_gate": "Parked. Unpark only if by 2027-04 no Csikvari/He preprint with a certified lower bound above 0.441075 has appeared (then pilot A2: Csikvari monotone gap g(1) >= g(p) with certified monomer-dimer pressure lower bounds; done-criterion: certified g(p) > 0.001 at some p), or if a lower-bound comparison inequality for He's diagonal transfer layers appears.",
+  "origin": "lead",
+  "portfolio_role": "none",
+  "slug": "cubic-dimer-constant-bounds",
+  "status": "parked",
+  "title": "Rigorous bounds on the cubic-lattice dimer constant lambda_3 (best known 0.441075 <= lambda_3 <= 0.452130): certified transfer-matrix lower bounds",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
+ },
+ {
   "canonical_paths": [
    "Agentic_solvers:agentic_science/CURRENT_STATE.md",
    "Agentic_solvers:agentic_science/scout/dual_phosphorylation/TLE_PUBLICATION_PROGRAM.md",
@@ -1393,6 +1614,54 @@
   "slug": "wang-cheng-l-order",
   "status": "parked",
   "title": "Wang–Cheng l-order conjecture: l-order of hazard vectors implies lr order of exponential parallel systems (open for n >= 6)",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-03",
+  "field": "Operations research / health-care appointment scheduling; transient single-server queues",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "REPRODUCED_BASELINE",
+    "path": "findings/F01_exact-objective-baseline/FINDING.md",
+    "slug": "exact-objective-baseline",
+    "summary": "Exact Poisson-chain objective; Bekker-Bharti-Mandjes (arXiv:2312.02723) scv=1 values 34.53/23.40/23.19/36.17/22.45 reproduced with 41 clients; symbolic Lindley cross-check at 46 points",
+    "title": "Exact objective for exponential service; published values reproduced"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "VERIFIED_FINITE_RESULT",
+    "path": "findings/F02_certified-dome-grid/FINDING.md",
+    "slug": "certified-dome-grid",
+    "summary": "584 instances (V1 n=3..15 x 15 omegas; V2 n=3..10 x 48 overtime settings; V1 n=20..30 spot checks): unique global optimum certified (arb Krawczyk + convexity) and dome-shaped; no counterexample",
+    "title": "Certified grid: every tested optimum is dome-shaped (negative counterexample hunt)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F03_no-final-decline-regimes/FINDING.md",
+    "slug": "no-final-decline-regimes",
+    "summary": "Optimum monotone non-decreasing (no end decline) for V1 n=3 at all omegas, V1 small n at omega>=0.95, and V2 with heavy overtime (131/384); still a weak dome",
+    "title": "Regimes where the optimal gaps never decline"
+   }
+  ],
+  "folder": "opportunities/PS-L026_appointment-dome-shape",
+  "id": "PS-L026",
+  "label": "OPENNESS_UNCONFIRMED",
+  "ladder_level": 0,
+  "next_gate": "Parked. To reopen: read Kuiper-Kemper-Mandjes 2015 (Queueing Syst. 79) and Wang 1997 (C&OR 24) in full and run the forward-citation check of Hassin-Mendel 2008 (APIs were rate-limited) to settle openness (level 1); or a 1-run probe of the no-show (p<1) / phase-type variants for a certified valley",
+  "origin": "lead",
+  "portfolio_role": "none",
+  "slug": "appointment-dome-shape",
+  "status": "parked",
+  "title": "Dome shape of optimal inter-appointment times (one server, i.i.d. exponential service): certified check of the folklore",
   "tracks": [
    "P"
   ],

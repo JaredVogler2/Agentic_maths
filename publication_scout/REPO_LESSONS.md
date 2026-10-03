@@ -213,3 +213,12 @@ miss (the P05 audit found MPS 2009 cited once in Semantic Scholar and zero times
   the certified cross-checks still produced recordable findings.
 * Freezing the verified write-up by manifest and putting reviewer-facing wording in a separate MANUSCRIPT.md lets the
   package be edited after a green gate without re-certifying (PS-L025).
+
+5. **A squash merge of a program PR breaks the "commit verified in CI" chain** (2026-10-03, PR #143, merged by hand while
+   its index check was red): the verified commit then exists only under `refs/pull/N/head`. Fix: re-verify on the main
+   commit (the publication workflows run on push to main) and freeze that SHA; then merge a follow-up that restores any
+   red check on main at once.
+6. **Agents writing files during a run keep the stop hook firing.** Plan for it: write the report and status updates
+   while long agents run, and checkpoint at natural breakpoints, not at every hook.
+7. **Never pass the owner's account e-mail to external APIs** (an agent used it once as Unpaywall's `email` parameter on
+   2026-10-03). Agent prompts that do web searches should say to use a placeholder.

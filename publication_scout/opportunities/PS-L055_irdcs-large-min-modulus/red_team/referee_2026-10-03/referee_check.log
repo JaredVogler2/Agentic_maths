@@ -1,0 +1,60 @@
+POS t=1 n=45 ok=True classes=20 minmod=12 maxmod=31 sizes=[2, 3] scan=True []
+POS t=5 n=225 ok=True classes=100 minmod=58 maxmod=157 sizes=[2, 3] scan=True []
+POS t=7 n=315 ok=True classes=140 minmod=81 maxmod=220 sizes=[2, 3] scan=True []
+POS t=11 n=495 ok=True classes=220 minmod=127 maxmod=346 sizes=[2, 3] scan=True []
+POS t=13 n=585 ok=True classes=260 minmod=150 maxmod=409 sizes=[2, 3] scan=True []
+POS t=1001 n=45045 ok=True classes=20020 minmod=11512 maxmod=31531 sizes=[2, 3] scan=False []
+POS t=2003 n=90135 ok=True classes=40060 minmod=23035 maxmod=63094 sizes=[2, 3] scan=False []
+POSITIVE: 103 values of t (all admissible t<=301 incl. t=1, plus 1001, 2003): all_ok=True
+APPENDIX_A: 100 classes; equals my t=5 build: True
+APPENDIX_A as standalone IRDCS of [1,225] (full scan): ok=True minmod=58 []
+NEG 3|t t=9: rejected=True reason=uncovered
+NEG 3|t t=15: rejected=True reason=uncovered
+NEG even t=4: rejected=True reason=uncovered
+NEG even t=8: rejected=True reason=uncovered
+NEG (9,27) read as Z-type t=5: rejected=True reason=trace_differs_from_listed_points
+NEG (9,27) read as Z-type t=7: rejected=True reason=trace_differs_from_listed_points
+NEG (9,27) read as Z-type t=11: rejected=True reason=trace_differs_from_listed_points
+NEG (9,27) read as Z-type t=13: rejected=True reason=trace_differs_from_listed_points
+NEG wrong absorber case (a1,a3) t=5: rejected=True reason=repeated_modulus
+NEG identity sigma t=5: rejected=True reason=repeated_modulus
+NEG triple (24,12) instead of (24,13) t=5: rejected=True reason=trace_differs_from_listed_points
+NEG absorber X=13 t=5: rejected=True reason=uncovered
+NEG drop one class t=5: rejected=True reason=uncovered
+NEG shift one pair by +1 t=5: rejected=True reason=uncovered
+NEG Z (6,25) t=5: rejected=True reason=trace_differs_from_listed_points
+NEG wrong absorber case (a1,a3) t=7: rejected=True reason=repeated_modulus
+NEG identity sigma t=7: rejected=True reason=repeated_modulus
+NEG triple (24,12) instead of (24,13) t=7: rejected=True reason=trace_differs_from_listed_points
+NEG absorber X=13 t=7: rejected=True reason=uncovered
+NEG drop one class t=7: rejected=True reason=uncovered
+NEG shift one pair by +1 t=7: rejected=True reason=uncovered
+NEG Z (6,25) t=7: rejected=True reason=trace_differs_from_listed_points
+NEG wrong absorber case (a1,a3) t=11: rejected=True reason=repeated_modulus
+NEG identity sigma t=11: rejected=True reason=repeated_modulus
+NEG triple (24,12) instead of (24,13) t=11: rejected=True reason=trace_differs_from_listed_points
+NEG absorber X=13 t=11: rejected=True reason=uncovered
+NEG drop one class t=11: rejected=True reason=uncovered
+NEG shift one pair by +1 t=11: rejected=True reason=uncovered
+NEG Z (6,25) t=11: rejected=True reason=trace_differs_from_listed_points
+NEG wrong absorber case (a1,a3) t=13: rejected=True reason=repeated_modulus
+NEG identity sigma t=13: rejected=True reason=repeated_modulus
+NEG triple (24,12) instead of (24,13) t=13: rejected=True reason=trace_differs_from_listed_points
+NEG absorber X=13 t=13: rejected=True reason=uncovered
+NEG drop one class t=13: rejected=True reason=uncovered
+NEG shift one pair by +1 t=13: rejected=True reason=uncovered
+NEG Z (6,25) t=13: rejected=True reason=trace_differs_from_listed_points
+NEGATIVE: 36 controls, all rejected=True
+Zslack (0,31): Y-(2X+1)=30  2Y-X-46=16
+Zslack (1,29): Y-(2X+1)=26  2Y-X-46=11
+Zslack (2,32): Y-(2X+1)=27  2Y-X-46=16
+Zslack (3,25): Y-(2X+1)=18  2Y-X-46=1
+Zslack (5,28): Y-(2X+1)=17  2Y-X-46=5
+Zslack (6,26): Y-(2X+1)=13  2Y-X-46=0
+Zslack (12,41): Y-(2X+1)=16  2Y-X-46=24
+Zslack (13,30): Y-(2X+1)=3  2Y-X-46=1
+Zslack (16,42): Y-(2X+1)=9  2Y-X-46=22
+Zslack (17,44): Y-(2X+1)=9  2Y-X-46=25
+Zslack (18,43): Y-(2X+1)=6  2Y-X-46=22
+Zslack (19,40): Y-(2X+1)=1  2Y-X-46=15
+OVERALL positive_ok=True negatives_all_rejected=True

@@ -1,0 +1,65 @@
+{
+ "id": "PS-L024",
+ "slug": "tandem-abandonment-switching-curve",
+ "title": "Monotone (switching-curve) server allocation in a two-stage tandem queue with abandonments (Zayas-Caban & Cochran 2023 conjecture)",
+ "field": "Operations research / queueing control; Markov decision processes with abandonment",
+ "tracks": [
+  "P"
+ ],
+ "status": "parked",
+ "portfolio_role": "none",
+ "ladder_level": 4,
+ "label": "CANDIDATE_COUNTEREXAMPLE",
+ "created": "2026-10-03",
+ "updated": "2026-10-03",
+ "origin": "lead",
+ "next_gate": "PARKED at level 4 (red team SURVIVES, K4 not triggered). Re-open as GO only if the owner wants a short correction note (PEIS) or the Ayhan 2022 open question fits; then: average-cost lift to the infinite model, read DKL 2011/Blok 2016/Salch 2013.",
+ "canonical_paths": [],
+ "findings": [
+  {
+   "id": "F01",
+   "slug": "static-priority-baseline",
+   "label": "REPRODUCED_BASELINE",
+   "path": "findings/F01_static-priority-baseline/FINDING.md",
+   "summary": "Static priorities of ZC&C Theorems 4.5/4.6 (condition 2) reproduced exactly on truncated chains, average and discounted",
+   "title": "Static-priority baselines of Theorems 4.5 and 4.6 reproduced exactly",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F02",
+   "slug": "p0-prior-art-lav2013",
+   "label": "PRIOR_ART_COLLISION",
+   "path": "findings/F02_p0-prior-art-lav2013/FINDING.md",
+   "summary": "For p = 0 the conjecture is already contradicted by Larranaga-Ayesta-Verloop 2013 (decreasing switching curves; fluid proof + value iteration); C5/C6 certify it exactly",
+   "title": "p = 0: conjecture already contradicted in the literature (LAV 2013)",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F03",
+   "slug": "tandem-nonmonotone-counterexamples",
+   "label": "CANDIDATE_COUNTEREXAMPLE",
+   "path": "findings/F03_tandem-nonmonotone-counterexamples/FINDING.md",
+   "summary": "p in {1/4, 1/2, 1}: exact-certified strict violations of both halves (e.g. C1: station 1 uniquely optimal at (1,1), station 2 at (2,1)); discounted cases lifted to the infinite model by an exact truncation bound",
+   "title": "Tandem counterexamples to the monotonicity conjecture (both halves, both criteria)",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F04",
+   "slug": "discount-only-violation",
+   "label": "OBSERVED_PATTERN",
+   "path": "findings/F04_discount-only-violation/FINDING.md",
+   "summary": "D2 violates the x2-half under alpha = 1/10 but not under average cost or alpha = 1/100 (truncated chains)",
+   "title": "A violation present under discounting only",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F05",
+   "slug": "prevalence-paper-design",
+   "label": "EXPERIMENTAL_SIGNAL",
+   "path": "findings/F05_prevalence-paper-design/FINDING.md",
+   "summary": "1,501 of 6,400 instances from the authors' own single-server design have a non-monotone average-cost optimal policy (float; 205/205 stored hits persist at L = 80)",
+   "title": "Non-monotone optimal policies in 23.5% of the paper's own design",
+   "date": "2026-10-03"
+  }
+ ]
+}

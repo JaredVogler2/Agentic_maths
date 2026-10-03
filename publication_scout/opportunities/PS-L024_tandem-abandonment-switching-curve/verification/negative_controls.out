@@ -1,0 +1,14 @@
+  rejected as expected: perturb w(1,1) by 1e-9  [evaluation equation fails at (0, 1)]
+  rejected as expected: flip policy at (1,1)  [evaluation equation fails at (1, 1)]
+  rejected as expected: flip policy at (2,1)  [evaluation equation fails at (2, 1)]
+  rejected as expected: claim wrong half x2@(1,1)  [claimed violation x2@(1,1) does not hold]
+  rejected as expected: claim non-violating state x1@(2,2)  [claimed violation x1@(2,2) does not hold]
+  rejected as expected: hide the violation (scan must catch it)  [scan of [1,8]^2 finds [['x1', 1, 1]], certificate claims []]
+  rejected as expected: change a parameter (h1 1->2)  [evaluation equation fails at (1, 0)]
+  rejected as expected: perturb g by 1e-12  [evaluation equation fails at (0, 0)]
+  rejected as expected: relabel average certificate as discounted  [evaluation equation fails at (0, 0)]
+negative controls: 9/9 rejected
+  OK B46/avg: L=14, states=225, evaluation eqs=225, optimality checks=225, irreducible, boundary states with unique non-idling action=28, claims verified=0, scanned states=64
+  B46_avg_L14: interior actions station1=196 station2=0 (of 196)
+  OK B45/avg: L=14, states=225, evaluation eqs=225, optimality checks=225, irreducible, boundary states with unique non-idling action=28, claims verified=0, scanned states=64
+  B45_avg_L14: interior actions station1=0 station2=196 (of 196)
