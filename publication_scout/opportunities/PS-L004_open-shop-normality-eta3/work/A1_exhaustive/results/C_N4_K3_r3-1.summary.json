@@ -1,0 +1,58 @@
+{
+ "class": {
+  "N_max_jobs": 4,
+  "K_max_op": 3,
+  "ratio_cut": "3/1",
+  "definition": "multisets of 1..N nonzero jobs in {0..K}^3 with Lmax/omax >= cut, up to machine permutation (canonical form)"
+ },
+ "screen": {
+  "tries": 60,
+  "seed": 1,
+  "stderr": "N=4 K=3 ratio>=3/1 total=50701 screened_normal=50693 unresolved=8"
+ },
+ "counts": {
+  "total_canonical": 50701,
+  "screen_certified_normal": 50693,
+  "unresolved_to_cpsat": 8,
+  "cpsat_normal": 5,
+  "cpsat_abnormal": 3,
+  "cpsat_timeout": 0
+ },
+ "max_abnormal_ratio": 3.0,
+ "max_abnormal_ratio_exact": "3",
+ "extremal_instances": [
+  "0,0,3;3,3,2;3,3,2;3,3,2",
+  "0,3,3;3,2,2;3,2,2;3,2,2",
+  "2,2,2;2,2,2;2,2,2;3,3,3"
+ ],
+ "abnormal_instances": [
+  {
+   "inst": "0,0,3;3,3,2;3,3,2;3,3,2",
+   "ratio": "3",
+   "lmax": 9,
+   "omax": 3
+  },
+  {
+   "inst": "0,3,3;3,2,2;3,2,2;3,2,2",
+   "ratio": "3",
+   "lmax": 9,
+   "omax": 3
+  },
+  {
+   "inst": "2,2,2;2,2,2;2,2,2;3,3,3",
+   "ratio": "3",
+   "lmax": 9,
+   "omax": 3
+  }
+ ],
+ "runtime_sec": {
+  "enumerate_and_screen": 0.2,
+  "python_recheck": 0.9,
+  "cpsat": 1.1
+ },
+ "sha256": {
+  "C_N4_K3_r3-1.screen.txt.gz": "33fc104d047ef3a3294c7f481feaabdc32f97e0c6ccf7ba24f5b254bccb67bf0",
+  "C_N4_K3_r3-1.exact.jsonl": "9462bbfdce313db03156d8d6ac8bc454ad019d121ce0ee2e40277780be2a8007",
+  "enum_screen.c": "19336cf8356940eaa2c56754888eccc2bf782189658d29ee891146b8fb3ec2b1"
+ }
+}
