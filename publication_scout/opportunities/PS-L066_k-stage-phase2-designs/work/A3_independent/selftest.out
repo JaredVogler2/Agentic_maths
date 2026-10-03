@@ -1,0 +1,12 @@
+(1) evaluator vs 2^N enumeration: 60 random designs, all exactly equal
+(2) literature EN0 values reproduced: 7 designs
+(3) negative controls: 100 perturbed designs violating alpha or power, all rejected
+    K=2 p0=0.1 p1=0.5 a=0.1 b=0.1: optimal(N<=14) EN=6.063400 ties=1; minimax N=9 EN=6.638040 ties=1; brute designs=3427
+    K=3 p0=0.1 p1=0.5 a=0.1 b=0.1: optimal(N<=13) EN=5.680762 ties=1; minimax N=9 EN=6.398892 ties=1; brute designs=23330
+    K=3 p0=0.2 p1=0.6 a=0.1 b=0.2: optimal(N<=13) EN=4.218240 ties=1; minimax N=6 EN=4.218240 ties=1; brute designs=20683
+    K=4 p0=0.1 p1=0.5 a=0.1 b=0.2: optimal(N<=11) EN=3.813000 ties=1; minimax N=6 EN=3.813000 ties=1; brute designs=34413
+    K=3 p0=0.3 p1=0.7 a=0.05 b=0.2: optimal(N<=13) EN=5.215723 ties=1; minimax N=10 EN=5.369064 ties=1; brute designs=25508
+    K=4 p0=0.05 p1=0.3 a=0.1 b=0.2: optimal(N<=12) EN=6.583533 ties=15; minimax N=10 EN=7.059632 ties=3; brute designs=79740
+    K=3 p0=0.05 p1=0.35 a=0.1 b=0.2: optimal(N<=13) EN=5.298456 ties=6; minimax N=8 EN=6.529816 ties=1; brute designs=21958
+(4) unpruned exhaustive search agrees with a3search on 7 instances x 2 types (optimum, minimax N, exact EN, full tie sets); 209059 designs enumerated
+SELFTEST OK: 60 + 7 + 100 objects, 209059 brute-force designs
