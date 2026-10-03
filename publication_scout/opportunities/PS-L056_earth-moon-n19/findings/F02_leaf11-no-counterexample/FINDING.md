@@ -78,3 +78,6 @@ python3 solve.py cases.txt` (about 65 CPU-minutes). Disclosure: private reposito
 
 ## Promotion
 Not promoted.
+
+## Update 2026-10-03 (run v7iv3b)
+The CEGAR cross-check now covers all 299 cases (cases 1–76 added in three shards): 299/299 UNSAT, no disagreement with the primary code. Every case now has two agreeing code bases plus a verified DRAT proof. Files: `verification/cegar_results.jsonl`, `cegar_results_asc.jsonl`, `cegar_results_desc2.jsonl`.

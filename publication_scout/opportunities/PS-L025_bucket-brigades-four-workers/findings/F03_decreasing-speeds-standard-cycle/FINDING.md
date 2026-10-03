@@ -18,7 +18,7 @@ There is no other asymptotic behaviour.
 Example v = (4,3,2,1): all four exceptional orbits exist: fixed point (2/5,7/10,9/10); 2-cycle
 (0,3/4,3/4) <-> (3/4,3/4,1); 4-cycle {(0,0,4/7),(0,4/7,1),(4/7,1,1),(6/7,6/7,6/7)}; 4-cycle
 {(0,4/9,7/9),(4/9,7/9,1),(4/9,8/9,8/9),(2/3,2/3,8/9)}. Exact enumeration of *all* isolated periodic orbits of
-period <= 6 at v = (4,3,2,1) and (5,3,2,1) finds exactly these five orbits (standard + four exceptional) -- an
+period <= 6 at v = (4,3,2,1) and (5,3,2,1) finds exactly these five orbits among nonsingular pattern words (singular words excluded only by a float LP in the red team; wording corrected 2026-10-03) (standard + four exceptional) -- an
 independent consistency check of Theorem A.
 
 Contrast with n = 3 (ADLM Thm 1.3: fixed point, standard 3-cycle, one theta-cycle): for n = 4 the exceptional set

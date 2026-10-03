@@ -1,0 +1,203 @@
+
+=== STAGE S0_toolchain: required tools present; print versions (no tool is optional)
+bash:     5.2.21(1)-release
+python3:  Python 3.11.15
+networkx: 3.6.1
+gcc:      gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+g++:      g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+uname:    Linux 6.18.44-fc-v64 x86_64
+commit:   90fe9d7f669075e44b4e3b8e13cb8afc936e3a3d
+  assert tools found = 13
+--- STAGE S0_toolchain OK (1s): 13 tools + networkx present
+
+=== STAGE S1_manifest: frozen artifacts match verification/manifest.sha256
+certs/invariant_w2k5.txt: OK
+certs/invariant_w3k8.txt: OK
+certs/w2k4.json: OK
+certs/w3k7.json: OK
+certs/w4k11.json: OK
+certs/w4k11_min.json: OK
+check_invariant.c: OK
+check_ff_certificate.py: OK
+verify_publication.py: OK
+ff_upper_bfs.py: OK
+ff_upper_bfs2.cpp: OK
+closure_dump.py: OK
+invariant_negative_controls.sh: OK
+../work/A2_automaton/ffauto.cpp: OK
+verify_publication.sh: OK
+  assert manifest files OK = 15
+  assert manifest entries = 15
+--- STAGE S1_manifest OK (0s): 15/15 frozen files hash-identical
+
+=== STAGE S2_build: compile the three C/C++ programs into a scratch dir
+  assert binaries built = 3
+--- STAGE S2_build OK (6s): 3 binaries built
+
+=== STAGE S3_lower_certs: definition-level lower-bound certificates (check_ff_certificate.py, sweep + networkx clique)
+intervals checked=8 pairs examined=28 FF colours used=4 clique(sweep)=2 clique(graph)=2 target k=4 w=2 -> ACCEPT
+control w-1: REJECT
+control k+1: REJECT
+random mutations: 200 tried, 172 rejected (not all mutations need to destroy the certificate; deletions of the top interval and of its supporters must)
+delete top interval #7: REJECT
+intervals checked=19 pairs examined=171 FF colours used=7 clique(sweep)=3 clique(graph)=3 target k=7 w=3 -> ACCEPT
+control w-1: REJECT
+control k+1: REJECT
+random mutations: 200 tried, 178 rejected (not all mutations need to destroy the certificate; deletions of the top interval and of its supporters must)
+delete top interval #18: REJECT
+intervals checked=118 pairs examined=6903 FF colours used=11 clique(sweep)=4 clique(graph)=4 target k=11 w=4 -> ACCEPT
+control w-1: REJECT
+control k+1: REJECT
+random mutations: 200 tried, 158 rejected (not all mutations need to destroy the certificate; deletions of the top interval and of its supporters must)
+delete top interval #117: REJECT
+intervals checked=4909 pairs examined=12046686 FF colours used=11 clique(sweep)=4 clique(graph)=4 target k=11 w=4 -> ACCEPT
+  assert lower-bound certificates accepted = 4
+--- STAGE S3_lower_certs OK (29s): 4 certificates (8+19+118+4909 intervals) accepted; 3x(w-1,k+1,200 mutations, top-deletion) controls
+
+=== STAGE S4_verify_publication_py: verify_publication.py full mode (regenerates + checks 66 / 7,057 / 4,876,733-state invariants)
+
+
+LOWER w2k4.json: n=8 clique=2 FF=4
+LOWER w3k7.json: n=19 clique=3 FF=7
+LOWER w4k11_min.json: n=118 clique=4 FF=11
+restrict=0 w=2 k=5 REJECT visited_states=66 expanded=66
+states loaded=66
+w=2 k=5 INVARIANT OK: start states checked=15, transitions checked=260, states=66 -> no wall with colour 5 and clique <= 2
+SHA256 w2k5 c50de2dc6af7102d104092117a43c7bafbfc2fbdd510db922aa37970cd946a9c
+restrict=0 w=3 k=8 REJECT visited_states=7057 expanded=7057
+states loaded=7057
+w=3 k=8 INVARIANT OK: start states checked=92, transitions checked=41022, states=7057 -> no wall with colour 8 and clique <= 3
+SHA256 w3k8 78a5cbc0340d95abae9a2f81617273aad318f1e596b6294b4d237edaf9be0965
+restrict=0 w=4 k=12 REJECT visited_states=4876733 expanded=4876733
+states loaded=4876733
+w=4 k=12 INVARIANT OK: start states checked=793, transitions checked=34371727, states=4876733 -> no wall with colour 12 and clique <= 4
+SHA256 w4k12 e59af16319e744d5710bc45913cd1442dea64a438e34e4ab6a5abcbfc3b56045
+states loaded=7056
+FAIL (II) successor missing (state 2, T=152)
+states loaded=7058
+FAIL (III) accepting state in invariant
+BAD INPUT: empty or unreadable invariant
+BAD INPUT: flag must be 0 or 1
+BAD INPUT: duplicate colour
+BAD INPUT: integer expected
+BAD INPUT: colour or mask out of range
+BAD INPUT: colour or mask out of range
+BAD INPUT: colon expected
+BAD INPUT: usage: check_invariant W K FILE
+BAD INPUT: require 1 <= W <= K <= 16
+BAD INPUT: cannot open file
+witness columns: [[1]]
+restrict=0 w=1 k=1 ACCEPT visited_states=1 expanded=1
+witness columns: [[1, 2], [2, 4], [1, 4], [3, 4], [1, 3], [2, 3], [1, 2]]
+restrict=0 w=2 k=4 ACCEPT visited_states=31 expanded=22
+witness columns: [[1, 3, 6], [2, 3, 6], [1, 2, 6], [2, 4, 6], [4, 5, 6], [1, 4, 5], [3, 4, 5], [1, 3, 5], [2, 3, 5], [2, 5, 7], [1, 2, 7], [2, 4, 7], [1, 4, 7], [3, 4, 7], [3, 6, 7], [1, 3, 6], [2, 3, 6], [1, 2, 6], [2, 5, 6], [4, 5, 6], [1, 4, 5], [3, 4, 5], [2, 3, 4], [1, 2, 3]]
+restrict=0 w=3 k=7 ACCEPT visited_states=609 expanded=516
+FULL PASS: lower bounds and unrestricted invariants certify FF(2)=4, FF(3)=7, FF(4)=11, conditional on Lemma C
+  assert malformed/invocation controls rejected = 10
+  assert corrupt-invariant controls failed = 2
+  assert positive search controls accepted = 3
+--- STAGE S4_verify_publication_py OK (93s): 3 lower certs, 3 invariants (66+7057+4876733 states, 260+41022+34371727 transitions), 2 corrupt + 10 malformed + 3 positive controls
+
+=== STAGE S5_regen_and_frozen: regenerate invariants in-gate; compare with committed w2k5/w3k8 certs; distinctness; determinism
+restrict=0 w=2 k=5 REJECT visited_states=66 expanded=66
+restrict=0 w=3 k=8 REJECT visited_states=7057 expanded=7057
+restrict=0 w=4 k=12 REJECT visited_states=4876733 expanded=4876733
+  assert w2k5 lines = 66
+  assert w2k5 distinct lines = 66
+  assert w3k8 lines = 7057
+  assert w3k8 distinct lines = 7057
+  assert w4k12 lines = 4876733
+  assert w4k12 distinct lines = 4876733
+  assert w4k12 raw sha256 equals verify_publication.py's = e59af16319e744d5710bc45913cd1442dea64a438e34e4ab6a5abcbfc3b56045
+  w4k12 sorted sha256 cec137674fcae8b45f7eb83bce043ec6d0504d809bea89e24da911f386875588
+  assert committed w2k5 sorted-equal to regenerated = c9f34e6bba512b0f43f4ef85a50fcdc61476cfe4775c273dedfa22329595ab4a
+states loaded=66
+w=2 k=5 INVARIANT OK: start states checked=15, transitions checked=260, states=66 -> no wall with colour 5 and clique <= 2
+  assert committed w3k8 sorted-equal to regenerated = 90e4f0206a9cf74399423e0709d2d3dd2ecebfb156ba5c0946077294a05dce25
+states loaded=7057
+w=3 k=8 INVARIANT OK: start states checked=92, transitions checked=41022, states=7057 -> no wall with colour 8 and clique <= 3
+  assert committed invariants re-checked = 2
+--- STAGE S5_regen_and_frozen OK (30s): 3 regenerated invariants (66/7057/4876733 distinct states); 2 committed invariants sorted-identical and re-checked
+
+=== STAGE S6_negative_controls: invariant_negative_controls.sh C1-C7 + closure_dump.py C8-C10 (every corruption must be rejected)
+--- C1 delete line 1 of 7057 (w=3,k=8)
+FAIL (II) successor missing (state 2, T=152)
+exit=1
+--- C1 delete line 2 of 7057 (w=3,k=8)
+FAIL (II) successor missing (state 2, T=88)
+exit=1
+--- C1 delete line 3 of 7057 (w=3,k=8)
+FAIL (II) successor missing (state 2, T=56)
+exit=1
+--- C1 delete line 1000 of 7057 (w=3,k=8)
+FAIL (II) successor missing (state 1000, T=112)
+exit=1
+--- C1 delete line 7057 of 7057 (w=3,k=8)
+FAIL (I) start state missing T=1
+exit=1
+--- C2 add accepting state
+FAIL (III) accepting state in invariant
+exit=1
+--- C3 w3k8 file checked as w=3,k=7
+BAD INPUT: colour or mask out of range
+exit=2
+--- C4 w3k8 file checked as w=4,k=8
+FAIL (I) start state missing T=15
+exit=1
+--- C5 empty invariant
+BAD INPUT: empty or unreadable invariant
+exit=2
+--- C6 delete line 2437001 (w=4,k=12)
+FAIL (II) successor missing (state 1920755, T=1808)
+exit=1
+--- C7 w4k12 file checked as w=4,k=11
+BAD INPUT: colour or mask out of range
+exit=2
+--- genuine w=3,k=8
+w=3 k=8 INVARIANT OK: start states checked=92, transitions checked=41022, states=7057 -> no wall with colour 8 and clique <= 3
+  assert negative controls run (C1 x5, C2..C7) = 11
+  assert negative controls rejected with exit 1 or 2 = 11
+  assert rejection messages (FAIL/BAD INPUT) = 11
+w=3 k=7 closure states=3903 accepting=25
+states loaded=3903
+FAIL (III) accepting state in invariant
+states loaded=3878
+FAIL (II) successor missing (state 81, T=19)
+  assert C8 closure of ACCEPT instance (3,7) exit = 1
+  assert C9 same minus accepting states exit = 1
+w=3 k=8 closure states=7057 accepting=0
+states loaded=7057
+w=3 k=8 INVARIANT OK: start states checked=92, transitions checked=41022, states=7057 -> no wall with colour 8 and clique <= 3
+  assert C10 closure_dump (3,8) sorted-identical to ffauto invariant = 90e4f0206a9cf74399423e0709d2d3dd2ecebfb156ba5c0946077294a05dce25
+--- STAGE S6_negative_controls OK (30s): 13 corruptions rejected (11 script controls incl. 2 on the FF(4) invariant + C8,C9); C10 + genuine w3k8 accepted
+
+=== STAGE S7_independent_bfs: independent searches: ff_upper_bfs.py (small) and ff_upper_bfs2.cpp incl. exact (4,12) count
+[py] w=1 k=1 reachable_states=1 transitions_tried=0 -> ACCEPT (colour k forceable)
+[cpp] w=1 k=1 reachable_states=1 transitions_tried=0 -> ACCEPT (colour k forceable)
+[py] w=1 k=2 reachable_states=2 transitions_tried=4 -> REJECT (FF(w) < k)
+[cpp] w=1 k=2 reachable_states=2 transitions_tried=4 -> REJECT (FF(w) < k)
+[py] w=2 k=4 reachable_states=41 transitions_tried=400 -> ACCEPT (colour k forceable)
+[cpp] w=2 k=4 reachable_states=41 transitions_tried=400 -> ACCEPT (colour k forceable)
+[py] w=2 k=5 reachable_states=66 transitions_tried=990 -> REJECT (FF(w) < k)
+[cpp] w=2 k=5 reachable_states=66 transitions_tried=990 -> REJECT (FF(w) < k)
+[py] w=3 k=7 reachable_states=3423 transitions_tried=210987 -> ACCEPT (colour k forceable)
+[cpp] w=3 k=7 reachable_states=3423 transitions_tried=210987 -> ACCEPT (colour k forceable)
+[py] w=3 k=8 reachable_states=7057 transitions_tried=649244 -> REJECT (FF(w) < k)
+[cpp] w=3 k=8 reachable_states=7057 transitions_tried=649244 -> REJECT (FF(w) < k)
+  assert small independent cases = 12
+[cpp] w=4 k=12 reachable_states=4876733 transitions_tried=3867249269 -> REJECT (FF(w) < k)
+  assert bfs2 (4,12) transitions tried = 3867249269
+--- STAGE S7_independent_bfs OK (136s): 12 small cases (2 implementations) + exact (4,12): 4876733 states, REJECT, equal to the invariant size
+
+=== STAGE S8_evidence: write /home/user/Agentic_maths/publication_scout/opportunities/PS-L042_first-fit-interval-small-omega/verification/evidence_ps-l042.json
+--- STAGE S8_evidence OK (0s): evidence JSON
+evidence written: /home/user/Agentic_maths/publication_scout/opportunities/PS-L042_first-fit-interval-small-omega/verification/evidence_ps-l042.json
+
+stages: S0_toolchain S1_manifest S2_build S3_lower_certs S4_verify_publication_py S5_regen_and_frozen S6_negative_controls S7_independent_bfs S8_evidence 
+runtime: 325s
+PASS
+
+real	5m24.942s
+user	5m6.068s
+sys	0m16.160s
+rc=0

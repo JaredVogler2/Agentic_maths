@@ -1,6 +1,6 @@
 # PS-L025 status
 
-Track(s): P · Ladder level: 3 · Label: `OBSERVED_PATTERN` · Status: active · Role: none · Lead class
+Track(s): P · Ladder level: 6 · Label: `INDEPENDENTLY_VERIFIED_CANDIDATE` (Theorem A, F03; write-up manuscript/THEOREM_A_WRITEUP.md; human reading pending) · Status: active · Role: primary · Lead class
 (brief §5.1): explicit open problem in a small community; exact piecewise-affine dynamics (computer-assisted case analysis)
 Responsible human: Jared Vogler · Conception record: `CONTRIBUTION_LOG.md`
 
@@ -39,7 +39,9 @@ for strict speeds. Ties genuinely differ (F05). Novelty context: the generic out
 (Bartholdi-Eisenstein 1998 teaching note, S11). Semantic Scholar shows 0 forward citations of S1; OpenAlex still
 unchecked. The red-team pass is evidence for level 4, but the ladder was left at 3 for the orchestrator to decide.
 
-**Next gate:** independent re-derivation (red-team agent or human) of Theorem A's proof (F03), plus a citation-index
+**C8 blind reconstruction (2026-10-03, run v7iv3b):** red_team/C8_BLIND_RECONSTRUCTION_2026-10-03.md. A blind agent (did not read the proof) re-derived the map and proved Theorem A from scratch, verdict NO_GAP; exact-rational test of 4048 orbits over 16 speed vectors: 3013 standard cycle, 1003 exact landing on exceptional orbits, 32 near-tie orbits unresolved within 3000 steps (all exactly off their face candidate, consistent with the theorem). A comparison agent found the two proofs agree step by step (NO_GAP), hand-derived the one-zero-gap face map, replaced the from-memory Eneström–Kakeya citation by an elementary proof, and proved all four exceptional orbits always exist (F06). Forward-citation check (literature/FORWARD_CITATIONS_2026-10-03.md): 0 citers of ADLM in Semantic Scholar and OpenAlex; no n >= 4 prior art; K1 not met. All checks are one model family (correlated).
+
+**Next gate:** level 6: one self-contained write-up of Theorem A with F06 ("exactly four"); level 7: statement-fidelity check and a committed CAS/Lean certificate of the face polynomials. Superseded gate: independent re-derivation (red-team agent or human) of Theorem A's proof (F03), plus a citation-index
 forward-citation check of arXiv:2604.17127; done when a written red-team report finds no unrepairable gap and no
 prior art.
 
@@ -51,3 +53,6 @@ prior art.
 | 2026-10-03 | 0 → 1 | openness confirmed: ADLM 2026 p. 9 read in full; arXiv/web search found no follow-up (citation-index check blocked) |
 | 2026-10-03 | 1 → 2 | baselines reproduced: ADLM Lemma 2.1 and Thm 1.3 orbit list, BBE99 Region 2 and the 89-value Region-k cycle list (F01) |
 | 2026-10-03 | 2 → 3 | new signals: certified n = 4 attracting cycles (F02, VERIFIED_FINITE_RESULT); proof draft of an n = 4 fastest-to-slowest classification (F03) |
+| 2026-10-03 | 3 → 4 | survived adversarial attack: earlier red team + comparison agent tried to break the weakest step (face polynomials) with 400 exact speed vectors, 0 mismatches |
+| 2026-10-03 | 4 → 5 | independently reproduced: blind C8 reconstruction from the definitions (own map, own proof, own exact-rational code), NO_GAP |
+| 2026-10-03 | 5 → 6 | mechanism stated precisely: self-contained write-up (manuscript/THEOREM_A_WRITEUP.md) with every step proved or exactly certified; certificate script verification/theorem_a_certificates.py PASS; hostile referee (red_team/REFEREE_WRITEUP_2026-10-03.md) found no fatal or major issue and listed 10 minor ones, all fixed (uniqueness of blocking motion now proved, fidelity scope stated); new F07 (Theorem A′, ties) not yet refereed |

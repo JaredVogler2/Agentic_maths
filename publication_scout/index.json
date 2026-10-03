@@ -43,57 +43,6 @@
   "updated": "2026-10-03"
  },
  {
-  "canonical_paths": [
-   "deep_dive.md",
-   "verification/check_invariant.c",
-   "verification/check_ff_certificate.py",
-   "verification/ff_upper_bfs.py",
-   "verification/ff_upper_bfs2.cpp",
-   "verification/certs/",
-   "verification/verify_publication.py",
-   "expert_review/CODEX_REVIEW_2026-10-03.md"
-  ],
-  "created": "2026-10-03",
-  "field": "Combinatorics / on-line graph colouring",
-  "findings": [
-   {
-    "date": "2026-10-03",
-    "id": "F01",
-    "label": "REPRODUCED_BASELINE",
-    "slug": "lower-bounds-ff2-ff3-ff4-recertified",
-    "title": "Lower bounds FF(2)>=4, FF(3)>=7, FF(4)>=11 re-certified"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F02",
-    "label": "VERIFIED_FINITE_RESULT",
-    "slug": "ff3-equals-7-certified-upper-bound",
-    "title": "FF(3)<=7 and FF(2)<=4 by complete search with invariant certificate"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F03",
-    "label": "VERIFIED_FINITE_RESULT",
-    "slug": "ff4-equals-11-certified-upper-bound",
-    "title": "FF(4)<=11 (so FF(4)=11) by complete search with invariant certificate"
-   }
-  ],
-  "folder": "opportunities/PS-L042_first-fit-interval-small-omega",
-  "id": "PS-L042",
-  "label": "VERIFIED_FINITE_RESULT",
-  "ladder_level": 7,
-  "next_gate": "Expert review of Lemma C and broader novelty audit, including possible later Li-Wu work; Smith thesis access restored and relevant sections inspected; full local reproduction gate passed (see expert_review/CODEX_REVIEW_2026-10-03.md).",
-  "origin": "lead",
-  "portfolio_role": "finish",
-  "slug": "first-fit-interval-small-omega",
-  "status": "active",
-  "title": "First-Fit colouring of interval graphs with small clique number: exact values FF(3), FF(4)",
-  "tracks": [
-   "P"
-  ],
-  "updated": "2026-10-03"
- },
- {
   "canonical_paths": [],
   "created": "2026-10-03",
   "field": "Biostatistics / group testing (generalized binomial nested procedures)",
@@ -228,14 +177,100 @@
  },
  {
   "canonical_paths": [
-   "research/P03_STATUS.md",
-   "research/P03_SMALL_ORDER_NOTES.md",
-   "research/P03_N19_T12_T15_PROOF_DRAFT.md",
+   "manuscript/THEOREM_A_WRITEUP.md",
+   "red_team/REFEREE_WRITEUP_2026-10-03.md",
+   "verification/theorem_a_certificates.py"
+  ],
+  "created": "2026-10-03",
+  "field": "Operations research / manufacturing flow lines; piecewise-affine dynamical systems",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "REPRODUCED_BASELINE",
+    "path": "findings/F01_exact-map-baseline/FINDING.md",
+    "slug": "exact-map-baseline",
+    "summary": "Closed-form reset map min_{j>=i}(x_j + r_j(1-x_n)) verified against an event-driven simulator; ADLM 2026 Lemma 2.1/Thm 1.3 and BBE99's 89 Region-k cycle lengths reproduced",
+    "title": "Exact reset map for all n; 2-/3-worker baselines reproduced"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "VERIFIED_FINITE_RESULT",
+    "path": "findings/F02_n4-attracting-cycles/FINDING.md",
+    "slug": "n4-attracting-cycles",
+    "summary": "Exactly certified attracting cycles for n = 4 with periods 2,5,6,8,9,14,23,39,65,184, coexisting attractors; the speed order does not determine the attractor",
+    "title": "Four workers: certified attracting cycles of many periods; order pattern does not determine the attractor"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "PROOF_DRAFT",
+    "path": "findings/F03_decreasing-speeds-standard-cycle/FINDING.md",
+    "slug": "decreasing-speeds-standard-cycle",
+    "summary": "Proof draft: for v1>v2>v3>v4 every orbit reaches the standard 4-cycle or lands on one of at most four exceptional periodic orbits; general n reduced to an expansion lemma (numerically true n<=7)",
+    "title": "Fastest-to-slowest four-worker teams: standard 4-cycle or one of at most four exceptional orbits (proof draft)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F04",
+    "label": "PROOF_DRAFT",
+    "path": "findings/F04_linear-stability-flip-hyperplane/FINDING.md",
+    "slug": "linear-stability-flip-hyperplane",
+    "summary": "Local stability region of the balanced fixed point for n = 4 (Jury); neutral 2-cycle families on v1+v3 = v2+v4",
+    "title": "Local stability of the balanced fixed point (n = 4) and neutral 2-cycle families on the flip hyperplane"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F05",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F05_tie-case-neutral-families/FINDING.md",
+    "slug": "tie-case-neutral-families",
+    "summary": "Red team: at tied speeds v=(2,1,1,1) a continuum of neutral 4-cycles captures 20/40 exact orbits, so Theorem A (F03) needs strict speeds",
+    "title": "Tie case v=(2,1,1,1): neutral 4-cycle families (Theorem A needs strict speeds)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F06",
+    "label": "PROOF_DRAFT",
+    "slug": "exactly-four-exceptional-orbits",
+    "title": "For every v1>v2>v3>v4 all four exceptional periodic orbits exist (Theorem A holds with 'exactly four')"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F07",
+    "label": "PROOF_DRAFT",
+    "slug": "theorem-a-prime-weak-ties",
+    "title": "Theorem A' for v1>v2>=v3>=v4, v2>v4 (four exceptional orbits, three when v3=v4); v2=v3=v4 has a neutral family"
+   }
+  ],
+  "folder": "opportunities/PS-L025_bucket-brigades-four-workers",
+  "id": "PS-L025",
+  "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
+  "ladder_level": 6,
+  "next_gate": "Level 7: second independent referee of the revised write-up (incl. Theorem A' and the uniqueness proof of the blocking motion), statement-fidelity sign-off, then a CI gate running verification/theorem_a_certificates.py; human expert reading before level 8+.",
+  "origin": "lead",
+  "portfolio_role": "primary",
+  "slug": "bucket-brigades-four-workers",
+  "status": "active",
+  "title": "Asymptotic dynamics of no-station bucket brigades with n >= 4 workers (constant speeds, blocking, instantaneous walk-back)",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
+ },
+ {
+  "canonical_paths": [
+   "got-p03/",
+   "manuscript/T12_T15_PROOF_v2.md",
+   "red_team/T12_T15_AUDIT_2026-10-03.md",
    "research/P03_LEAF16_ALPHA3_2026-10-02.md",
    "research/P03_LEAF16_REFEREE_2026-10-02.md",
+   "research/P03_N19_T12_T15_PROOF_DRAFT.md",
+   "research/P03_SMALL_ORDER_NOTES.md",
+   "research/P03_STATUS.md",
    "results/P03/",
    "src/p03/",
-   "got-p03/",
    "src/p03/leaf11/"
   ],
   "created": "2026-10-02",
@@ -260,7 +295,7 @@
   "id": "PS-L056",
   "label": "VERIFIED_FINITE_RESULT",
   "ladder_level": 5,
-  "next_gate": "Referee leaf 11 (F02) and finish its CEGAR cross-check on the 99 cases not reached on 2026-10-03; audit the t = 12/15 PROOF_DRAFTs; resolve the n <= 18 and alpha <= 2 inputs; then assemble one write-up of the whole order-19 chain",
+  "next_gate": "t=12/15: human audit of manuscript/T12_T15_PROOF_v2.md (agent referee done); n<=18 input decision; Szeider alpha<=2 statement; assembled chain write-up (level 6). Leaf 11: all 299 cases now have two agreeing code bases + DRAT.",
   "origin": "lead",
   "portfolio_role": "secondary",
   "slug": "earth-moon-n19",
@@ -548,72 +583,6 @@
   "slug": "clearing-abandonment-priority",
   "status": "active",
   "title": "Chen-Gayon-Lemaire (OR 2023) Conjecture 1: strict-priority optimality in a two-type clearing system with abandonment and heterogeneous exponential service; part (i) proof draft, (ii) exact finite verification and a gamma-common edge proof",
-  "tracks": [
-   "P"
-  ],
-  "updated": "2026-10-03"
- },
- {
-  "canonical_paths": [],
-  "created": "2026-10-03",
-  "field": "Operations research / manufacturing flow lines; piecewise-affine dynamical systems",
-  "findings": [
-   {
-    "date": "2026-10-03",
-    "id": "F01",
-    "label": "REPRODUCED_BASELINE",
-    "path": "findings/F01_exact-map-baseline/FINDING.md",
-    "slug": "exact-map-baseline",
-    "summary": "Closed-form reset map min_{j>=i}(x_j + r_j(1-x_n)) verified against an event-driven simulator; ADLM 2026 Lemma 2.1/Thm 1.3 and BBE99's 89 Region-k cycle lengths reproduced",
-    "title": "Exact reset map for all n; 2-/3-worker baselines reproduced"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F02",
-    "label": "VERIFIED_FINITE_RESULT",
-    "path": "findings/F02_n4-attracting-cycles/FINDING.md",
-    "slug": "n4-attracting-cycles",
-    "summary": "Exactly certified attracting cycles for n = 4 with periods 2,5,6,8,9,14,23,39,65,184, coexisting attractors; the speed order does not determine the attractor",
-    "title": "Four workers: certified attracting cycles of many periods; order pattern does not determine the attractor"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F03",
-    "label": "PROOF_DRAFT",
-    "path": "findings/F03_decreasing-speeds-standard-cycle/FINDING.md",
-    "slug": "decreasing-speeds-standard-cycle",
-    "summary": "Proof draft: for v1>v2>v3>v4 every orbit reaches the standard 4-cycle or lands on one of at most four exceptional periodic orbits; general n reduced to an expansion lemma (numerically true n<=7)",
-    "title": "Fastest-to-slowest four-worker teams: standard 4-cycle or one of at most four exceptional orbits (proof draft)"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F04",
-    "label": "PROOF_DRAFT",
-    "path": "findings/F04_linear-stability-flip-hyperplane/FINDING.md",
-    "slug": "linear-stability-flip-hyperplane",
-    "summary": "Local stability region of the balanced fixed point for n = 4 (Jury); neutral 2-cycle families on v1+v3 = v2+v4",
-    "title": "Local stability of the balanced fixed point (n = 4) and neutral 2-cycle families on the flip hyperplane"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F05",
-    "label": "OBSERVED_PATTERN",
-    "path": "findings/F05_tie-case-neutral-families/FINDING.md",
-    "slug": "tie-case-neutral-families",
-    "summary": "Red team: at tied speeds v=(2,1,1,1) a continuum of neutral 4-cycles captures 20/40 exact orbits, so Theorem A (F03) needs strict speeds",
-    "title": "Tie case v=(2,1,1,1): neutral 4-cycle families (Theorem A needs strict speeds)"
-   }
-  ],
-  "folder": "opportunities/PS-L025_bucket-brigades-four-workers",
-  "id": "PS-L025",
-  "label": "OBSERVED_PATTERN",
-  "ladder_level": 3,
-  "next_gate": "Red team 2026-10-03 done (red_team/REDTEAM_2026-10-03.md: no gap in F03, all exact claims replicated, no refutation). Next: OpenAlex/Google Scholar forward-citation check of arXiv:2604.17127 (Semantic Scholar shows 0), human/expert reading of the F03 proof, measure-zero statement, and a tie-case statement that accounts for neutral families (F05)",
-  "origin": "lead",
-  "portfolio_role": "none",
-  "slug": "bucket-brigades-four-workers",
-  "status": "active",
-  "title": "Asymptotic dynamics of no-station bucket brigades with n >= 4 workers (constant speeds, blocking, instantaneous walk-back)",
   "tracks": [
    "P"
   ],
@@ -927,6 +896,67 @@
   "slug": "birnbaum-importance-consecutive-k",
   "status": "awaiting_human",
   "title": "Birnbaum-importance pattern conjecture (2.34) for Lin/Con/k/n:F systems fails for every k >= 3 (imported PS-A01: proofs, certificates k=3..40, manuscript draft)",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
+ },
+ {
+  "canonical_paths": [
+   "deep_dive.md",
+   "verification/check_invariant.c",
+   "verification/check_ff_certificate.py",
+   "verification/ff_upper_bfs.py",
+   "verification/ff_upper_bfs2.cpp",
+   "verification/certs/",
+   "verification/verify_publication.py",
+   "expert_review/CODEX_REVIEW_2026-10-03.md",
+   "verification/verify_publication.sh",
+   "verification/manifest.sha256",
+   "literature/NOVELTY_REAUDIT_2026-10-03.md"
+  ],
+  "created": "2026-10-03",
+  "field": "Combinatorics / on-line graph colouring",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "REPRODUCED_BASELINE",
+    "slug": "lower-bounds-ff2-ff3-ff4-recertified",
+    "title": "Lower bounds FF(2)>=4, FF(3)>=7, FF(4)>=11 re-certified"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "ff3-equals-7-certified-upper-bound",
+    "title": "FF(3)<=7 and FF(2)<=4 by complete search with invariant certificate"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "ff4-equals-11-certified-upper-bound",
+    "title": "FF(4)<=11 (so FF(4)=11) by complete search with invariant certificate"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F04",
+    "label": "PRIOR_ART_COLLISION",
+    "slug": "gyarfas-lehel-1988-states-ff4-11",
+    "title": "Prior art: Gyarfas-Lehel 1988 state f(2)=4, f(3)=7, f(4)=11 (no proof given); F02/F03 become a certified proof of stated values"
+   }
+  ],
+  "folder": "opportunities/PS-L042_first-fit-interval-small-omega",
+  "id": "PS-L042",
+  "label": "PRIOR_ART_COLLISION",
+  "ladder_level": 7,
+  "next_gate": "Owner decision (K1 met): PARK, or reframe F02/F03 as the first written certified proof of f(2)<=4, f(3)<=7, f(4)<=11, values stated without proof in Gyarfas-Lehel 1988 (J. Graph Theory 12, p. 223); human MathSciNet/zbMATH check for any earlier proof.",
+  "origin": "lead",
+  "portfolio_role": "none",
+  "slug": "first-fit-interval-small-omega",
+  "status": "parked",
+  "title": "First-Fit colouring of interval graphs with small clique number: exact values FF(3), FF(4)",
   "tracks": [
    "P"
   ],

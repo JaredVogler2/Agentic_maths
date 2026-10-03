@@ -1,5 +1,7 @@
 # PS-L042 First-Fit on interval graphs with small clique number
 
+> **2026-10-03 update (run v7iv3b): PRIOR_ART_COLLISION, parked.** Gyárfás–Lehel, J. Graph Theory 12 (1988) p. 223, state f(2)=4, f(3)=7, f(4)=11 without proof ([F04](findings/F04_gyarfas-lehel-1988-states-ff4-11/FINDING.md)). Statements below that FF(4)=11 is not in the literature are superseded. What survives: a certified, CI-gated proof of f(4) <= 11 (apparently the first written proof); owner decides whether to reframe or park.
+
 FF(w) = max number of colours First-Fit uses on an interval graph with clique number <= w (over all presentation
 orders). Known: 4w-5 <= FF(w) <= 8w-9 (Li-Wu 2012 slides), lim FF(w)/w in [5, 8] (Kierstead-Smith-Trotter 2016).
 
