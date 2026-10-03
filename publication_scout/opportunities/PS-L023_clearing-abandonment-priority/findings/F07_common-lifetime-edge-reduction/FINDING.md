@@ -69,6 +69,6 @@ hidden assumption beyond γ1 = γ2 and positive rates. With its own exact DP (no
 * the general-rate edge-B identity at 5,010 states;
 * Δ ≥ 0 on both edges for all 129 (C)-holding sets, up to n = 200.
 An independent symbolic re-implementation (sympy rational-function field) reproduces the n ≤ 16 certificates and
-extends them to **n ≤ 30** (59 identities; a run to n = 40 is recorded in the report). Edge A for all n remains
+extends them to **n ≤ 40** (79 identities, all certified). Edge A for all n remains
 open. Minor: the limit (b+1)M(n) → b/a is stated without proof; a short argument is in the report. Agreement comes
 from the same model family and is correlated evidence. Report: `red_team/REDTEAM_F04_F07_2026-10-03.md`.
