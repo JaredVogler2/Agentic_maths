@@ -1,6 +1,98 @@
 [
  {
   "canonical_paths": [
+   "manuscript/THEOREM_A_WRITEUP.md",
+   "red_team/REFEREE_WRITEUP_2026-10-03.md",
+   "verification/theorem_a_certificates.py",
+   "verification/verify_publication.sh",
+   "verification/manifest.sha256",
+   "verification/SPEC.md",
+   "verification/check_minimal.py",
+   ".github/workflows/ps-l025-publication.yml (repo root)",
+   "red_team/STATEMENT_FIDELITY_2026-10-03.md",
+   "red_team/REFEREE_F07_2026-10-03.md",
+   "literature/NOVELTY_REAUDIT_2026-10-03.md"
+  ],
+  "created": "2026-10-03",
+  "field": "Operations research / manufacturing flow lines; piecewise-affine dynamical systems",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "REPRODUCED_BASELINE",
+    "path": "findings/F01_exact-map-baseline/FINDING.md",
+    "slug": "exact-map-baseline",
+    "summary": "Closed-form reset map min_{j>=i}(x_j + r_j(1-x_n)) verified against an event-driven simulator; ADLM 2026 Lemma 2.1/Thm 1.3 and BBE99's 89 Region-k cycle lengths reproduced",
+    "title": "Exact reset map for all n; 2-/3-worker baselines reproduced"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "VERIFIED_FINITE_RESULT",
+    "path": "findings/F02_n4-attracting-cycles/FINDING.md",
+    "slug": "n4-attracting-cycles",
+    "summary": "Exactly certified attracting cycles for n = 4 with periods 2,5,6,8,9,14,23,39,65,184, coexisting attractors; the speed order does not determine the attractor",
+    "title": "Four workers: certified attracting cycles of many periods; order pattern does not determine the attractor"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
+    "path": "findings/F03_decreasing-speeds-standard-cycle/FINDING.md",
+    "slug": "decreasing-speeds-standard-cycle",
+    "summary": "Proof draft: for v1>v2>v3>v4 every orbit reaches the standard 4-cycle or lands on one of at most four exceptional periodic orbits; general n reduced to an expansion lemma (numerically true n<=7) [superseded in part by F06 (exactly four) and the write-up]",
+    "title": "Fastest-to-slowest four-worker teams: standard 4-cycle or one of at most four exceptional orbits (proof draft)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F04",
+    "label": "PROOF_DRAFT",
+    "path": "findings/F04_linear-stability-flip-hyperplane/FINDING.md",
+    "slug": "linear-stability-flip-hyperplane",
+    "summary": "Local stability region of the balanced fixed point for n = 4 (Jury); neutral 2-cycle families on v1+v3 = v2+v4",
+    "title": "Local stability of the balanced fixed point (n = 4) and neutral 2-cycle families on the flip hyperplane"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F05",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F05_tie-case-neutral-families/FINDING.md",
+    "slug": "tie-case-neutral-families",
+    "summary": "Red team: at tied speeds v=(2,1,1,1) a continuum of neutral 4-cycles captures 20/40 exact orbits, so Theorem A (F03) needs strict speeds",
+    "title": "Tie case v=(2,1,1,1): neutral 4-cycle families (Theorem A needs strict speeds)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F06",
+    "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
+    "slug": "exactly-four-exceptional-orbits",
+    "title": "For every v1>v2>v3>v4 all four exceptional periodic orbits exist (Theorem A holds with 'exactly four')"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F07",
+    "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
+    "slug": "theorem-a-prime-weak-ties",
+    "title": "Theorem A' for v1>v2>=v3>=v4, v2>v4 (four exceptional orbits, three when v3=v4); v2=v3=v4 has a neutral family"
+   }
+  ],
+  "folder": "opportunities/PS-L025_bucket-brigades-four-workers",
+  "id": "PS-L025",
+  "label": "APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW",
+  "ladder_level": 9,
+  "next_gate": "Level 10-11 (Part C C10-C13): manuscript/MANUSCRIPT.md, expert_review/EXPERT_REVIEW_PACKET.md, AUTHOR_BRIEF.md, VENUE_FIT.md, HANDOFF_CHECKLIST.md on frozen commit fb14b7b (gate run 37140337785 green); then owner: tag + expert review + bibliographic check of blocked sources.",
+  "origin": "lead",
+  "portfolio_role": "primary",
+  "slug": "bucket-brigades-four-workers",
+  "status": "active",
+  "title": "Asymptotic dynamics of no-station bucket brigades with n >= 4 workers (constant speeds, blocking, instantaneous walk-back)",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
+ },
+ {
+  "canonical_paths": [
    "research/P05_MPS1_CONSTRUCTION_2026-10-02.md",
    "research/P05_MPS1_REDTEAM_2026-10-02.md",
    "research/P05_MPS1_EXPLORATION_2026-10-02.md",
@@ -170,90 +262,6 @@
   "slug": "chen-whitt-extremal-gi-gi-1",
   "status": "active",
   "title": "Extremal GI/GI/1 waiting-time moments given two interarrival moments: counterexamples to Chen-Whitt withdrawn Theorems 1-3 orderings",
-  "tracks": [
-   "P"
-  ],
-  "updated": "2026-10-03"
- },
- {
-  "canonical_paths": [
-   "manuscript/THEOREM_A_WRITEUP.md",
-   "red_team/REFEREE_WRITEUP_2026-10-03.md",
-   "verification/theorem_a_certificates.py"
-  ],
-  "created": "2026-10-03",
-  "field": "Operations research / manufacturing flow lines; piecewise-affine dynamical systems",
-  "findings": [
-   {
-    "date": "2026-10-03",
-    "id": "F01",
-    "label": "REPRODUCED_BASELINE",
-    "path": "findings/F01_exact-map-baseline/FINDING.md",
-    "slug": "exact-map-baseline",
-    "summary": "Closed-form reset map min_{j>=i}(x_j + r_j(1-x_n)) verified against an event-driven simulator; ADLM 2026 Lemma 2.1/Thm 1.3 and BBE99's 89 Region-k cycle lengths reproduced",
-    "title": "Exact reset map for all n; 2-/3-worker baselines reproduced"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F02",
-    "label": "VERIFIED_FINITE_RESULT",
-    "path": "findings/F02_n4-attracting-cycles/FINDING.md",
-    "slug": "n4-attracting-cycles",
-    "summary": "Exactly certified attracting cycles for n = 4 with periods 2,5,6,8,9,14,23,39,65,184, coexisting attractors; the speed order does not determine the attractor",
-    "title": "Four workers: certified attracting cycles of many periods; order pattern does not determine the attractor"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F03",
-    "label": "PROOF_DRAFT",
-    "path": "findings/F03_decreasing-speeds-standard-cycle/FINDING.md",
-    "slug": "decreasing-speeds-standard-cycle",
-    "summary": "Proof draft: for v1>v2>v3>v4 every orbit reaches the standard 4-cycle or lands on one of at most four exceptional periodic orbits; general n reduced to an expansion lemma (numerically true n<=7)",
-    "title": "Fastest-to-slowest four-worker teams: standard 4-cycle or one of at most four exceptional orbits (proof draft)"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F04",
-    "label": "PROOF_DRAFT",
-    "path": "findings/F04_linear-stability-flip-hyperplane/FINDING.md",
-    "slug": "linear-stability-flip-hyperplane",
-    "summary": "Local stability region of the balanced fixed point for n = 4 (Jury); neutral 2-cycle families on v1+v3 = v2+v4",
-    "title": "Local stability of the balanced fixed point (n = 4) and neutral 2-cycle families on the flip hyperplane"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F05",
-    "label": "OBSERVED_PATTERN",
-    "path": "findings/F05_tie-case-neutral-families/FINDING.md",
-    "slug": "tie-case-neutral-families",
-    "summary": "Red team: at tied speeds v=(2,1,1,1) a continuum of neutral 4-cycles captures 20/40 exact orbits, so Theorem A (F03) needs strict speeds",
-    "title": "Tie case v=(2,1,1,1): neutral 4-cycle families (Theorem A needs strict speeds)"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F06",
-    "label": "PROOF_DRAFT",
-    "slug": "exactly-four-exceptional-orbits",
-    "title": "For every v1>v2>v3>v4 all four exceptional periodic orbits exist (Theorem A holds with 'exactly four')"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F07",
-    "label": "PROOF_DRAFT",
-    "slug": "theorem-a-prime-weak-ties",
-    "title": "Theorem A' for v1>v2>=v3>=v4, v2>v4 (four exceptional orbits, three when v3=v4); v2=v3=v4 has a neutral family"
-   }
-  ],
-  "folder": "opportunities/PS-L025_bucket-brigades-four-workers",
-  "id": "PS-L025",
-  "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
-  "ladder_level": 6,
-  "next_gate": "Level 7: second independent referee of the revised write-up (incl. Theorem A' and the uniqueness proof of the blocking motion), statement-fidelity sign-off, then a CI gate running verification/theorem_a_certificates.py; human expert reading before level 8+.",
-  "origin": "lead",
-  "portfolio_role": "primary",
-  "slug": "bucket-brigades-four-workers",
-  "status": "active",
-  "title": "Asymptotic dynamics of no-station bucket brigades with n >= 4 workers (constant speeds, blocking, instantaneous walk-back)",
   "tracks": [
    "P"
   ],
@@ -709,45 +717,6 @@
   "slug": "skiving-stock-mirdp-gap",
   "status": "active",
   "title": "MIRDP for the 1D skiving stock problem: instances with gap z_LP - z_IP above the largest known (1.1795)",
-  "tracks": [
-   "P"
-  ],
-  "updated": "2026-10-03"
- },
- {
-  "canonical_paths": [],
-  "created": "2026-10-03",
-  "field": "Dynamical systems / point-vortex dynamics (relative equilibria, computer-assisted proof)",
-  "findings": [
-   {
-    "date": "2026-10-03",
-    "id": "F01",
-    "label": "VERIFIED_FINITE_RESULT",
-    "path": "findings/F01_certified-n5-morse-indices/FINDING.md",
-    "slug": "certified-n5-morse-indices",
-    "summary": "Krawczyk + certified inertia confirm Wang's five classes; with Wang's completeness and Roberts 2013, only Mayer's two configurations are stable (Kim Remark 1.5 holds); corollary-level, certified verification of a known claim.",
-    "title": "Ball-arithmetic certificates for the five N = 5 identical-vortex relative equilibria; certified Morse indices 0,0,1,2,3 (pentagon, centred square, E-, E+, collinear)"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F02",
-    "label": "OBSERVED_PATTERN",
-    "path": "findings/F02_multistart-reproduces-five-classes/FINDING.md",
-    "slug": "multistart-reproduces-five-classes",
-    "summary": "Rediscovery cross-check; not a completeness proof.",
-    "title": "Float multistart (4000 starts) finds exactly Wang's five N = 5 classes"
-   }
-  ],
-  "folder": "opportunities/PS-L044_five-vortex-relative-equilibria",
-  "id": "PS-L044",
-  "label": "PRIOR_ART_COLLISION",
-  "ladder_level": 1,
-  "next_gate": "Recommendation STOP (classification already published exactly: Faugere-Svartz ISSAC 2012; Wang arXiv:2610.00358, 2026-09-30, script re-run here, 6.4 s, all exact checks passed). Only residual: certify (ball arithmetic) that pentagon and centred square are nondegenerate minima and E-, E+, collinear are saddles (Morse index 1, 2, 3 in float pilot); with Roberts 2013 this settles Kim's Remark 1.5. Record as a finding; not a standalone publication. Orchestrator decides PARK/KILL.",
-  "origin": "lead",
-  "portfolio_role": "exploratory",
-  "slug": "five-vortex-relative-equilibria",
-  "status": "active",
-  "title": "Five identical point vortices: complete list of relative equilibria and their stability (Kim 2026 Remark 1.5 conjecture)",
   "tracks": [
    "P"
   ],
@@ -1419,6 +1388,45 @@
   "slug": "wang-cheng-l-order",
   "status": "parked",
   "title": "Wang–Cheng l-order conjecture: l-order of hazard vectors implies lr order of exponential parallel systems (open for n >= 6)",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-03",
+  "field": "Dynamical systems / point-vortex dynamics (relative equilibria, computer-assisted proof)",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "VERIFIED_FINITE_RESULT",
+    "path": "findings/F01_certified-n5-morse-indices/FINDING.md",
+    "slug": "certified-n5-morse-indices",
+    "summary": "Krawczyk + certified inertia confirm Wang's five classes; with Wang's completeness and Roberts 2013, only Mayer's two configurations are stable (Kim Remark 1.5 holds); corollary-level, certified verification of a known claim.",
+    "title": "Ball-arithmetic certificates for the five N = 5 identical-vortex relative equilibria; certified Morse indices 0,0,1,2,3 (pentagon, centred square, E-, E+, collinear)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F02_multistart-reproduces-five-classes/FINDING.md",
+    "slug": "multistart-reproduces-five-classes",
+    "summary": "Rediscovery cross-check; not a completeness proof.",
+    "title": "Float multistart (4000 starts) finds exactly Wang's five N = 5 classes"
+   }
+  ],
+  "folder": "opportunities/PS-L044_five-vortex-relative-equilibria",
+  "id": "PS-L044",
+  "label": "PRIOR_ART_COLLISION",
+  "ladder_level": 1,
+  "next_gate": "KILLED 2026-10-03 (kill criterion 1: exact classification published by Wang arXiv:2610.00358 and Faugere-Svartz ISSAC 2012). Survivors: F01 certified Morse indices (with Wang + Roberts 2013 they confirm Kim's Remark 1.5), blind replication REPLICATED. Revive only if Wang's proof is found faulty.",
+  "origin": "lead",
+  "portfolio_role": "none",
+  "slug": "five-vortex-relative-equilibria",
+  "status": "killed",
+  "title": "Five identical point vortices: complete list of relative equilibria and their stability (Kim 2026 Remark 1.5 conjecture)",
   "tracks": [
    "P"
   ],

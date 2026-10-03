@@ -1,0 +1,3396 @@
+                                           Divide and Conquer: A Distributed Approach
+                                                to Five Point Energy Minimization
+arXiv:2301.05090v4 [math.MG] 28 Sep 2026
+
+
+
+
+                                                                     Richard Evan Schwartz
+                                                                        September 29, 2026
+
+
+                                                                                Abstract
+                                                     We prove the 1977 Melnyk-Knop-Smith phase transition conjecture
+                                                 for 5-point energy minimization. This result contains, as a special case,
+                                                 the solution of Thomson’s 5-electron problem from 1904.
+
+
+                                           1     Introduction
+                                           1.1    History and Context
+                                           Let S 2 be the unit sphere in R3 . Given a conﬁguration {bp0 , ..., pbN −1 } ⊂ S 2
+                                           of N distinct points and a function F : (0, 2] → R, deﬁne
+                                                                             X
+                                                                  F (P ) =         F (kbpi − pbj k).                     (1)
+                                                                              0≤i<j<N
+
+                                           This quantity is commonly called the F -potential or the F -energy of P . A
+                                           conﬁguration P is a minimizer for F if F (P ) ≤ F (P ′) for all other N-point
+                                           conﬁgurations P ′. The question of ﬁnding energy minimizers has a long
+                                           literature; the classic case goes back to Thomson [Th] in 1904.
+                                               The classic choice for this question is F = Rs , where
+
+                                                                                        sign(s)
+                                                                            Rs (d) =            .                            (2)
+                                                                                           ds
+                                           Here sign(s) = 1 if s > 0 and sign(s) = −1 if s < 0. When s > 0 this
+                                           potential is called the Riesz potential . When s < 0 it is called the Fejes
+
+                                                                                    1
+Tóth potential . The case s = 1 is specially called the Coulomb potential or
+the electrostatic potential . This case of the energy minimization problem is
+known as Thomson’s problem. See [Th].
+    There is a large literature on the energy minimization problem. See [Fö]
+and [C] for some early local results. See [MKS] for a deﬁnitive numerical
+study on the minimizers of the Riesz potential for N relatively small. The
+website [CCD] has a compilation of experimental results which stretches all
+the way up to about N = 1000. The paper [SK] gives a nice survey of results,
+with an emphasis on the case when N is large. See also [RSZ]. The paper
+[BBCGKS] gives a survey of results, both theoretical and experimental,
+about highly symmetric conﬁgurations in higher dimensions.
+    When N = 2, 3 the problem is fairly trivial. The cases N = 4, 6, 12 are
+well understood. The regular tetrahedron, octahedron, and icosahedron are
+the unique minimizers for all power law potentials. See [KY], [A], [Y]. More
+generally, [CK, Theorem 1.2], proves that any so-called sharp conﬁguration
+minimizes every Riesz potential (and a more general class of potentials as
+well, called monotone potentials.)
+    The case N = 5 has been notoriously intractable. First let me introduce
+the two main players. The Triangular Bi-Pyramid (TBP) is the 5-point
+conﬁguration having one point at the north pole, one point at the south
+pole, and 3 points arranged in an equilateral triangle on the equator. A Four
+Pyramid (FP) is a 5-point conﬁguration having one point at the north pole
+and 4 points arranged in a square equidistant from the north pole. Here is a
+run-down on what is known so far:
+
+   • The paper [HZ] has a rigorous computer-assisted proof that the TBP
+     is the unique minimizer for the potential R−1 . That is, the TBP maxi-
+     mizes the sum of all pairwise distances among all 5-point conﬁgurations.
+
+   • My paper [S1] has a rigorous computer-assisted proof that the TBP is
+     the unique minimizer for the Riesz potentials R1 (Thomson’s problem)
+     and R2 .
+
+   • The paper [DLT] gives a traditional proof that the TBP is the unique
+     minimizer for the logarithmic potential F (r) = − log(r).
+
+   • In [BHS, Theorem 7] it is shown that, as s → ∞, any sequence of
+     5-point minimizers w.r.t. Rs must converge (up to rotations) to the
+     FP having one point at the north pole and the other 4 points on the
+
+                                     2
+      equator. In particular, the TBP is not a minimizer w.r.t. Rs when s is
+      suﬃciently large.
+   • Deﬁne Gk (r) = (4 − r 2 )k . In [T], A. Tumanov proves that the TBP is
+     the unique minimizer for G2 . The minimizers for G1 are those conﬁg-
+     urations (including the TBP) whose center of mass is the origin. This
+     paper was a big inspiration for me.
+
+1.2    The Main Results
+Our main result veriﬁes the phase-transition for 5-point energy minimization
+ﬁrst observed in [MKS], in 1977, by T. W. Melnyk, O. Knop, and W. R.
+Smith. Deﬁne
+                                           25
+                              15+ = 15 +      .                          (3)
+                                          512
+Theorem 1.1 (Phase Transition) There exists ‫( ∈ ש‬15, 15+ ) such that:
+  1. For s ∈ (0, ‫ )ש‬the TBP is the unique minimizer for Rs .
+  2. For s = ‫ ש‬the TBP and a unique FP are the two minimizers for Rs .
+  3. For each s ∈ (‫ש‬, 15+ ) some FP is the unique minimizer for Rs .
+
+   We also prove the following result.
+Theorem 1.2 For s ∈ (−2, 0) the TBP is the unique minimizer for Rs .
+   We will concentrate on the Phase Transition Theorem, but in §3.7 we will
+explain how to prove Theorem 1.2 from the same ingredients.
+   It is also worth mentioning that along the way to proving the Phase
+Transition Theorem we will also prove the following result.
+
+Theorem 1.3 The TBP is the unique minimizer for G3 , G4 , G5 , G6 , and
+            G♭5 = G5 − 25G1 ,       G♯♯
+                                     10 = G10 + 28G5 + 102G2 .
+
+The TBP is not a minimizer for Gk for k ≥ 7. The last two potentials are
+carefully contrived, and look rather artiﬁcial, but it seems worth recording
+their properties here. Their role in the proof of the Phase Transition Theorem
+will make more sense later on. Another potential that is crucial to us is
+G♯10 = G10 + 13G5 + 68G2 . The TBP is almost but not quite the minimizer
+for G♯10 ; see Part 6 of the next section for a precise statement.
+
+                                      3
+1.3    Veriﬁcation
+To make the proof easier to verify, I have divided it up into 7 self-contained
+units. These units could potentially be veriﬁed by 7 independent readers.
+
+Part 0, Assembly: This part of the proof deduces the main results from
+results proved in Parts 1–6.
+
+Part 1, Interpolation: We introduce potentials which we call hybrid triples:
+
+   a0 Gb0 (r) + a1 Gb1 (r) + a2 Gb2 (r),       ak ∈ Z,   Gb (r) = (4 − r 2 )b .   (4)
+
+The ones listed in Theorem 1.3, and also G♯10 , are the ones we use. This
+part of the proof establishes Lemma 4.1 in §4.1, which says that if the TBP
+minimizes various collections of hybrid triples, then it also minimizes the
+Riesz potentials within certain ranges. For example, Tumanov remarks in
+[T] that if the TBP is a minimizer for G3 and G5 it is also the unique min-
+imizer for Rs with s ∈ (−2, 0) ∪ (0, 2]. The crazy potentials in Theorem 1.3
+are designed to handle larger parameter ranges. One can view our method
+here as an ad hoc variant of Hermite Interpolation, as discussed e.g. in [CK].
+
+Part 2, Local Analysis: In this part of the proof, we show that there is an
+explicitly deﬁned neighborhood Ω0 of the TBP in which the TBP minimizes
+certain hybrid triples. See §2.4. Parts 1 and 2 combine to prove the Phase
+Transition Theorem for all (conﬁguration, exponent) pairs in Ω0 × (0, 15+ ].
+
+Part 3, Symmetrization: Let K 4 denote the set of 5-point conﬁgura-
+tions which have 4-fold dihedral symmetry. The dihedral symmetry group
+ﬁxes one of the points. This part of the proof deals with a small open subset
+Υ of conﬁgurations near K 4 , and power law exponents s ∈ [12, 16]. See §2.5.
+Here we produce a retraction Υ → K 4 and show that it is energy-decreasing
+on Υ − K 4 . This is the deepest and luckiest part of the paper.
+
+Part 4, Symmetric Conﬁgurations: This part of the proof treats con-
+ﬁgurations in Υ ∩ K 4 for s ∈ [12, 16]. This is a 2-dimensional problem
+for each power law parameter s. Our work here combines with Part 3 to
+prove the Phase Transition Theorem for all (conﬁguration, exponent) pairs
+in Υ×[13, 15+ ]. This is the region where the phase transition actually occurs.
+
+
+                                           4
+Part 5, Energy Estimate: This part of the proof establishes an estimate
+which allows us to prove, just using ﬁnitely many calculations, that an en-
+tire open subset of the conﬁguration space consists of conﬁgurations having
+larger F -energy than the TBP. Here F is one of the hybrid triple potentials
+of interest to us. This part of the proof is completely theoretical. There are
+no computer calculations involved. The estimate is geometrically motivated
+and reasonably sharp.
+
+Part 6, The Big Calculation: Parts 1,2,3,4 of the proof wipe out all the
+pairs (conﬁguration, exponent) in the sets Ω0 ×(0, 15+ ] and Υ×[13, 15+ ]. The
+remaining pairs do not pose a serious threat to the TBP. In this part of the
+proof we establish Theorem 1.3 and also the statement that the TBP is the
+unique minimizer for G♯10 on Ω − Υ. This calculational result combines with
+Part 1 to ﬁnish oﬀ the proof of the Phase Transition Theorem and Theorem
+1.2. To prove this, we use the energy estimate from Part 5 to deal with all
+the remaining conﬁgurations. This part of the proof is the hardest to verify
+because it relies on a massive computer calculation. On the other hand, the
+computer calculation is just doing the same small thing over and over again.
+
+Veriﬁcation Summary: As discussed above, each of the hypothetical 7
+readers only needs to read a relatively small part of the paper. Here is a
+precise breakdown of what is needed for each part.
+
+   • Reader 0 (assembly): §2, §3.
+   • Reader 1 (interpolation): §2.2, §3.1, §4.
+   • Reader 2 (local analysis): §2.1,§2.2,§2.4, §3.4, §5.
+   • Reader 3 (symmetrization): §2.1, §2.5, §2.6, §3.5, §6.
+   • Reader 4 (symmetric conﬁgs.): §2.1, §2.5, §2.6, §3.6, §7.
+   • Reader 5 (energy estimate): §2.1, §8, §9.
+   • Reader 6 (big calculation): §2.1–2.5, §3.2, §3.6, §3.7, §8, §10.
+
+Computer Speciﬁcations: Many of the parts above call auxiliary com-
+puter programs I wrote. The computer code is all written in Java and Math-
+ematica. The Java code runs on Temurin Java 21.0.2+13 (LTS). I ran every-
+thing on a 2025 MacBook Pro running macOS Tahoe 26.5. The Mathematica
+code seems to run on all modern versions of Mathematica. One can download
+the computer code from
+
+
+                                      5
+http://www.math.brown.edu/∼res/Papers/TBP.tar
+
+The download has a main directory with a README ﬁle that explains how
+the code is organized. Also, this should be obvious from the names. There
+are 7 subdirectories, containing the code relevant for the corresponding part
+of the paper. A few of these subdirectories are empty, and I have included
+them just to preserve the structure of the paper. I use the convention that
+all computer ﬁles and programs mentioned in Part N of the paper are con-
+tained in the directory starting with N. Thus, for instance, the subdirectory
+6BigCalculation has all the code for Part 6. Each subdirectory has further
+subdirectories and a README ﬁle that gives additional guidance on how to
+access the relevant programs.
+    In 2026, the reader can feed these programs into an AI and have the ma-
+chine explain how they work and what they do. I tested this claim extensively.
+
+Deep Versus Shallow Calculations: Part 6 of our proof relies on a big cal-
+culation, made rigorous by interval arithmetic. One important point about
+the interval arithmetic calculations done in this paper is that they are shal-
+low . To put a ﬁner point on this observation, let me contrast it with what
+might happen with iterative ﬂoating point calculations. In a setting like dy-
+namical systems, interval arithmetic might be needed to control the ﬂoating
+point errors that could accumulate during a long iteration. There is some
+error in the output of the calculation, and then this feeds back into the calcu-
+lation, and so on. In such a setting, involving deep and recursive calculations,
+interval arithmetic is a very important mechanism for controlling round-oﬀ
+error and thereby deriving rigorous conclusions.
+    In contrast, the calculations here are just doing the same small thing over
+and over again, with each calculation independent from the all the others.
+While our calculation does involve a recursive subdivision tree, the subdivi-
+sion part is done with exact integers. In the end, our calculation is a million
+miles wide and one millimeter deep. There is no accumulation of error. The
+interval arithmetic here mostly serves as a kind of slowly incanted blessing
+over the ﬂoating point calculation.
+
+1.4    AI Usage
+I proved all the results in this paper and wrote all the accompanying software
+without using AI tools. The original version of this paper goes all the way
+
+                                       6
+back to 2016, though since then I have made a number of changes and im-
+provements. (The ﬁrst version was about 200 pages long!) I used AI for the
+ﬁrst time in the ﬁnal pass through the paper in Sept, 2026. I used ChatGPT
+Sol 5.6, on “high intelligence”, for a number of mostly routine (but quite
+extensive) tasks.
+   In Sept, 2026, ChatGPT and I went through my paper, section by section,
+to verify that it was correct. ChatGPT helped implement the suggestions
+made by the referee, found additional typos and notational inconsistencies,
+checked the logic of the proofs, and went through the computer code and
+checked that it really functions as it is supposed to. Getting ChatGPT to
+say that the paper is mathematically clean and consistent is a pretty exacting
+task.
+   There were a few important things that ChatGPT helped me with:
+
+  1. In §5, ChatGPT helped me optimize the constants. This was just a lot
+     of tedious arithmetic.
+
+  2. In §7, ChatGPT added some nitty gritty details in Lemma C4. Previ-
+     ously I had just said you could eyeball the result.
+
+  3. In §9, ChatGPT found many small notational problems and a few
+     glitches in the formulas. Getting all the notation here really took a
+     collaboration between myself and ChatGPT.
+
+  4. For the code related to §10, ChatGPT ﬁxed an ineﬃciency in my inter-
+     val arithmetic implementation, where I had been repeatedly computing
+     some bounds that could be hardcoded. This small change sped up the
+     calculations from §10 by a factor of about 6. This was great.
+
+1.5    Acknowledgements
+I would like to thank Alejandro Adem, Peter Doyle, Doug Hardin, Ed Saﬀ,
+Javier Gómez-Serrano, and Stephen D. Miller for their helpful comments and
+encouragement. I would also like to thank the Institut des Hautes Études
+Scientiﬁques for their support, in the form of the Gretchen and Barry Mazur
+Chair. It was a pleasure to ﬁnish up this long project at I.H.E.S. in fall 2026.
+
+
+
+
+                                       7
+2       Preliminaries
+2.1       Avatars
+Let S 2 ⊂ R3 be the unit 2-sphere. Stereographic projection is the map
+Σ : S 2 → R2 ∪ ∞ given by the following formula.
+                                        x       y 
+                         Σ(x, y, z) =        ,          .                 (5)
+                                        1−z 1−z
+Here is the inverse map:
+                            2x           2y                   2       
+          Σ−1 (x, y) =               ,             , 1 −                . (6)
+                         1 + x2 + y 2 1 + x2 + y 2        1 + x2 + y 2
+Σ−1 maps circles in R2 to circles in S 2 and Σ−1 (∞) = (0, 0, 1).
+
+   Stereographic projection gives us a correspondence between 5-point con-
+ﬁgurations on S 2 having (0, 0, 1) as the last point and planar conﬁgurations:
+    pb0 , pb1 , pb2 , pb3 , (0, 0, 1) ∈ S 2 ⇐⇒ p0 , p1 , p2 , p3 ∈ R2 ,   pbk = Σ−1 (pk ). (7)
+We call the planar conﬁguration the avatar of the corresponding conﬁgura-
+tion in S 2 . We call 2 avatars isomorphic if the corresponding 5-point con-
+ﬁgurations on S 2 are isometric. We mean this in the widest possible sense:
+The isometry taking one conﬁguration to the other need not preserve the
+labelings of the points.
+    We write F (p0 , p1 , p2 , p3 ) when we mean the F -potential of the corre-
+sponding 5-point conﬁguration. If ξ = (p0 , p1 , p2 , p3 ) then we will write
+                                   F (ξ) = F (p0 , p1 , p2 , p3 ).                        (8)
+Isomorphic avatars have the same F -potential.
+   A calculation shows that
+                                                               4
+                  kpk k ≤ 1/2            ⇐⇒ pk − (0, 0, 1)k ≥ √ .
+                                           kb                                (9)
+                                                                5
+We call an avatar odd or even according as it has an odd or even number of
+points pk with kpk k ≤ 1/2. The cutoﬀ of 1/2 is not really canonical; it is just
+a convenient choice.
+    Figure 2.1 shows two avatars of the triangular bi-pyramid, ﬁrst separately
+and then superimposed. We call the one on the left the even avatar , and the
+one in the middle the odd √avatar . Let ξ0 denote the even avatar. The points
+of ξ0 are (±1, 0) and (0, ± 3/3).
+
+                                                  8
+       even                           odd                    both
+                                  3
+             3
+
+
+2                       0             2             0    2                 0
+
+
+             1
+                                  1
+                 Figure 2.1: Even and odd avatars of the TBP.
+
+   When we superimpose the two avatars we see some extra geometric struc-
+ture that is not relevant for our proof but worth mentioning. The two circles
+respectively have radii 1/2 and 1 and the 6 segments shown are tangent to
+the inner one.
+
+Lemma 2.1 Every avatar is isomorphic to an even avatar.
+
+Proof: We form a graph by joining two points in a√5-point conﬁguration by
+an edge if and only if their distance is at least 4/ 5. Every graph with an
+odd number of vertices has a vertex of even degree. Hence, our graph has
+a vertex of even degree. We rotate so that such a vertex is at (0, 0, 1). The
+corresponding avatar is even. ♠
+
+
+
+2.2    The Hybrid Triples
+Now we introduce the potentials which we use in order to understand the
+Riesz potentials. Deﬁne
+                          Gk (r) = (4 − r 2 )k .                   (10)
+Also deﬁne
+                                G♭5 = G5 − 25G1 ,
+                            G♯♯
+                             10 = G10 + 28G5 + 102G2 ,
+
+                            G♯10 = G10 + 13G5 + 68G2                    (11)
+    I found these hybrid triples experimentally. They look rather arbitrary,
+but in fact they are close to the unique choices which function the right way
+in our proof.
+
+                                          9
+2.3    The Big Domain
+We consider an avatar ξ = (p0 , p1 , p2 , p3 ). We denote the (x, y)-coordinates
+as
+                             pk = (pk1 , pk2).                              (12)
+We use this notation throughout the paper. Suitably rotating about the
+origin, we always normalize so that p02 = 0. We deﬁne a domain
+
+                                 Ω ⊂ R8 = (R2 )4
+
+to be the set of avatars ξ satisfying the following conditions.
+
+  1. ξ is even.
+
+  2. max(kp1 k, kp2 k, kp3 k) ≤ kp0 k and max(kp1 k, kp2 k, kp3 k) < 3/2.
+
+  3. p12 ≤ p22 ≤ p32 and p22 ≥ 0.
+
+  4. p01 ∈ (0, 2] and p02 = 0.
+
+In Item 2 the second inequality is strict. The Containment Theorem, in
+§3.2, says that for all the potentials we consider, every minimizing avatar is
+isomorphic to one in Ω.
+
+2.4    A Neighborhood of the TBP
+Let ξ0 denote the even avatar for the TBP. When we string out the points of
+ξ0 , we get
+                                                    1
+                   (1, 0, 0, −u, −1, 0, 0, u), u= √ .                 (13)
+                                                     3
+Let Ω0 denote the cube of side-length 2−16 centered at ξ0 . When it comes
+time to analyze the picture inside Ω0 we will drop the second (underlined)
+coordinate, because it is always zero for our avatars. This will let us consider
+Ω0 as a cube in R7 rather than in R8 .
+
+
+
+
+                                       10
+2.5     The Special Domain
+We let Υ ⊂ R8 denote the set of avatars (p0 , p1 , p2 , p3 ) such that
+   1. kp0 k ≥ kpk k for k = 1, 2, 3. (This is consistent with the Big Domain.)
+   2. 512p0 ∈ [433, 498] × [0, 0]. (That is, p0 ∈ [433/512, 498/512] × {0}.)
+   3. 512p1 ∈ [−16, 16] × [−464, −349].
+   4. 512p2 ∈ [−498, −400] × [0, 24].
+   5. 512p3 ∈ [−16, 16] × [349, 464].
+It turns out that Υ contains the avatars that compete with the TBP near
+the phase transition exponent ‫ש‬.
+
+
+
+                                p3
+
+
+
+
+                                                      p0
+               p2
+
+
+
+
+                                p1
+
+
+
+
+      Figure 2.2: The sets deﬁning Υ compared with two TBP avatars.
+   For our computational algorithm in §10, it is useful to work with the
+symmetrized version Υ∗ of Υ at our disposal as well. This is the same domain
+except that 512p2 ∈ [−498, −400] × [−24, 24]. We have
+                                Υ∗ ∩ Ω = Υ ∩ Ω,                           (14)
+so for our purposes the two domains are equivalent.
+
+                                        11
+2.6     Polynomials and Exponential Sums
+2.6.1   Positive Dominance
+See [S2] and [S3] for more details about the material in this section. Let
+P ∈ R[x1 , ..., xn ] be a multivariable polynomial:
+                              X                          n
+                                                         Y
+                        P =            I
+                                   cI X ,         I
+                                                 X =           xIi i .              (15)
+                               I                         i=1
+
+Given two multi-indices I and J, we write I  J if Ii ≤ Ji for all i. Deﬁne
+                           X                  X
+                      PJ =     cI ,     P∞ =      cI .                   (16)
+                               IJ                         I
+
+We call P positive dominant if PJ > 0 for all J.
+Lemma 2.2 If P is positive dominant, then P > 0 on [0, 1]n .
+
+Proof: Suppose ﬁrst that n = 1. Write
+         P (x) = a0 + a1 x + · · · + am xm ,          Aj = a0 + · · · + aj > 0.
+The following identity makes it clear that P (x) > 0 for x ∈ [0, 1].
+           P (x) = (1 − x)(A0 + A1 x + ... + Am−1 xm−1 ) + Am xm .
+For the general case, let
+           P = f0 + f1 xn + · · · + fm xm
+                                        n,            fj ∈ R[x1 , . . . , xn−1 ].
+Each polynomial Pj = f0 + · · · + fj is positive dominant. By induction on
+n, we have Pj > 0 on [0, 1]n−1 . Now ﬁx x1 , . . . , xn−1 ∈ [0, 1]. The resulting
+polynomial Q(xn ) has successive partial sums Aj = Pj (x1 , ..., xn−1 ) > 0 for
+j = 0, ..., m. Hence Q > 0 on [0, 1] by the n = 1 case. ♠
+
+   We call P weak positive dominant if PJ ≥ 0 for all J and P∞ > 0.
+Lemma 2.3 If P is weak positive dominant then P > 0 on (0, 1]n .
+
+Proof: The same argument as in the preceding lemma shows that P ≥ 0
+on [0, 1]n if P is weak positive dominant. (We don’t even need P∞ > 0 for
+this.) Choose N larger than every exponent appearing in P and also so that
+P∞ > 1/N. Then Q = P − (1/N)(x1 ...xn )N is again weak positive dominant.
+Hence Q ≥ 0 on [0, 1]n . Hence P > 0 on (0, 1]n . ♠
+
+
+                                            12
+2.6.2     Polynomial Subdivision
+Let P ∈ R[x1 , ..., xn ]. For any xj and k ∈ {0, 1} we deﬁne
+
+                                                                                     k xj
+  Sxj ,k (P )(x1 , ..., xn ) = P (x1 , ..., xj−1 , x∗j , xj+1 , ..., xn ),   x∗j =     + . (17)
+                                                                                     2  2
+If Sxj ,k (P ) > 0 on (0, 1]n for k = 0, 1 then we also have P > 0 on (0, 1]n .
+
+2.6.3     Numerator Selection
+If f = f1 /f2 is a bounded rational function on [0, 1]n , written so that f1 , f2
+have no common factors, we always choose f2 so that f2 (1, ..., 1) > 0. If we
+then show, one way or another, that f1 > 0 on (0, 1]n we can conclude that
+f2 > 0 on (0, 1]n as well. The point is that f2 cannot vanish, and hence
+cannot change sign, because then f blows up. But then f > 0 on (0, 1]n . We
+write num+ (f ) = f1 .
+
+2.6.4     Exponential Sums
+Lemma 2.4 (Convexity) Suppose that α, β, γ ≥ 0 have the property that
+α + β ≥ 2γ. Then αs + β s ≥ 2γ s for all s > 1, with equality iﬀ α = β = γ.
+
+Proof: By strict convexity of the function f (x) = xs we have
+
+                                 αs + β s  α + β s
+                                         ≥           ≥ γ s.
+                                    2         2
+We get equality only when α = β = γ. ♠
+
+   Let us recall Descartes’ Rule of Signs. Suppose
+                                                   n
+                                                   X
+                                         P (t) =          ci tei ,
+                                                    i=1
+
+where e1 > ... > en ∈ N . The coeﬃcients c1 , ..., cn are all nonzero. Let K
+be the number of sign changes in the sequence c1 , ..., cn of coeﬃcients. Then
+P has at most K zeros in (0, ∞). We use this result to prove a related fact
+about exponential sums.
+
+
+                                                  13
+Lemma 2.5 (Descartes) Let 0 < r1 ≤ ... ≤ rn < 1 be a sequence of
+positive numbers. Let c1 , ..., cn be a sequence of nonzero numbers. Deﬁne
+                                       n
+                                       X
+                              E(s) =         ci ris .                   (18)
+                                       i=1
+
+Let K denote the number of sign changes in the sequence c1 , ..., cn of coeﬃ-
+cients. Then E changes sign at most K times on R.
+
+Proof: Suppose we have a counterexample. If we perturb the bases slightly,
+we still have a counterexample. So, we can perturb so that our counter-
+example has the form ri = r ei for some r ∈ (0, 1) and e1 > ... > en ∈ N .
+Set t = r s . As s ranges in R, the variable t ranges in (0, ∞). We are now
+considering the sign changes of the polynomial
+                                             n
+                                             X
+                          E(s) = P (t) =           ci tei .
+                                             i=1
+
+But P (t) changes sign at most K times on (0, ∞) by Descartes’ Rule of Signs.
+This gives us a contradiction. ♠
+
+
+
+
+                                       14
+3      Proof Assembly
+Reading Guide: This chapter is for Reader 0.
+
+3.1     Interpolation
+We use the notation from §2. Here is our main result about interpolation.
+
+Theorem 3.1 (Interpolation) Let T0 be the TBP. Then
+
+    1. Suppose s ∈ (0, 13] and T is any 5-point conﬁguration. If we have
+       F (T0 ) < F (T ) for all F = G4 , G5 , G6 , G♯♯
+                                                    10 then Rs (T0 ) < Rs (T ).
+
+    2. Suppose s ∈ [13, 15+ ] and T is any 5-point conﬁguration. If we have
+       F (T0 ) < F (T ) for all F = G♭5 , G♯10 then Rs (T0 ) < Rs (T ).
+
+3.2     The Containment Theorem
+Let ξ0 be the even avatar for the TBP. Let ξ = (p0 , p1 , p2 , p3 ) be another
+avatar.
+
+Theorem 3.2 (Containment) Let F be any of
+
+                        G4 , G♭5 , G5 , G6 , G♯10 , G♯♯
+                                                     10 .
+
+If F (ξ) ≤ F (ξ0 ) then ξ is isomorphic to an avatar in Ω.
+                                                   √                     √
+Proof: Since
+           √ the TBP has 6 bonds ofk length 2, and 3 of length 3, and 1
+of length 4, we have Gk (ξ0 ) = 6 × 2 + 3. We use this formula to compute
+F (ξ0) for the relevant choices of F .
+    Let ξ = (p0 , p1 , p2 , p3 ) be some other avatar. For j = 0, 1, 2, 3, let τj be
+the term in F corresponding to the pair (pj , p4 ). That is
+
+                         τj = F (kΣ−1 (pj ) − (0, 0, 1)k).                     (19)
+
+For every potential of interest to us, the quantity τj is monotone increasing
+in kpj k if kpj k ≥ 3/2. We use this fact to compute τj for the relevant function
+choices. Here is a table of important values for our proof.
+
+
+
+                                        15
+                      F       F (ξ0)   kpj k > 3/2 kpj k > 2
+                      G4       99        τj > 58   τj > 104
+                      G5       195      τj > 162   τj > 335
+                    ♭
+                   G5 + 30     120      τj > 123       —
+                      G6       387      τj > 450       —
+                     G♯10     10518    τj > 26909       —
+                     G♯♯
+                      10      14361    τj > 31863       —
+     From this chart we deduce the following norm constraints: We have
+F (ξ0) < F (ξ) if either kp0 k > 2 or kp0 k, kpj k ≥ 3/2 for some j = 1, 2, 3.
+     Again, we assume F (ξ) ≤ F (ξ0 ). By Lemma 2.1, we can take ξ to be
+even. We re-order the points so that kpj k ≤ kp0 k for j = 1, 2, 3. We rotate
+about the origin, to arrange that p0 lies in the positive x-axis. We reﬂect in
+the X-axis if necessary to guarantee that at least two of the points p1 , p2 , p3
+lie in the closed upper half-plane. Finally, we re-order so that p12 ≤ p22 ≤ p32 .
+Note that p22 ≥ 0. Given our norm constraints we must have p01 ∈ (0, 2] and
+kpj k < 3/2 for j = 1, 2, 3. Hence ξ ∈ Ω. ♠
+
+
+Corollary 3.3 Let T0 be the TBP and let T be a conﬁguration that has no
+avatar isomorphic to one in Ω. Then Rs (T0 ) < Rs (T ) for all s ∈ (0, 15+ ].
+
+Proof: This is an immediate corollary of the Interpolation Theorem and the
+Containment Theorem. ♠
+
+
+
+3.3    Local Analysis
+Recall that Σ−1 is inverse stereographic projection. In this section we work
+in the small cube Ω0 deﬁned in §2.4. Here is the main local result we prove.
+
+Theorem 3.4 (Local Convexity) For F = G4 , G6 , G♭5 , G♯10 , the Hessian
+of F ◦ Σ−1 is positive deﬁnite at every point of Ω0 .
+
+Corollary 3.5 Let F be any of
+                       G4 , G♭5 , G5 , G6 , G♯10 , G♯♯
+                                                    10 .
+
+Then ξ0 , the TBP avatar, is the unique F -energy minimizer inside Ω0 .
+
+                                       16
+Proof: Let F be any of the functions from the Local Convexity Theorem.
+Let ξ ∈ Ω0 be other than ξ0 . The Local Convexity Theorem combines with
+the vanishing gradient to show the restriction of F ◦ Σ−1 to the line segment
+γ joining ξ0 to ξ is strictly convex and has 0 derivative at ξ0 . Hence we have
+F (ξ) > F (ξ0 ).
+    It remains to deal with G5 and G♯♯  10 . We get the same result for G5 be-
+cause G5 is a positive combination of G♭5 and G1 , and the TBP, like any
+conﬁguration whose center of mass is the origin, is a global minimizer for G1 .
+Likewise G♯♯                                  ♯
+            10 is a positive combination of G10 and G2 and G5 , and the TBP
+is a minimizer for G2 , by Tumanov’s result [T]. ♠
+
+    Combining Corollary 3.5 with the Interpolation Theorem, we get:
+
+Corollary 3.6 The Phase Transition Theorem is true for Ω0 × (0, 15+ ]. In
+this region, there is no phase transition: The TBP is the unique minimizer.
+
+3.4     Symmetrization
+In this section we deal directly with the Riesz potentials. We deal with the
+conﬁgurations in the special domain Υ from §2.5. Let K 4 denote the set of
+avatars which are invariant under reﬂections in the coordinate axes. We de-
+scribe a symmetrization operation which maps Υ into K 4 . Let (p0 , p1 , p2 , p3 )
+be an avatar with p0 6= p2 . Deﬁne
+                                                            kp0 − p2 k      kπ02 (p1 − p3 )k
+  −p∗2 = p∗0 = (x, 0), −p∗1 = p∗3 = (0, y),          x=                , y=                  .
+                                                                2                  2
+                                                                                           (20)
+ Here π02 is the projection onto the subspace perpendicular to p0 − p2 . The
+avatar (p∗0 , p∗1 , p∗2 , p∗3 ) lies in K 4 . Note that our operation ﬁxes avatars in K 4 .
+
+Theorem 3.7 (Symmetrization) Let (p0 , p1 , p2 , p3 ) ∈ Υ − K 4 . Then
+
+                        Rs (p∗0 , p∗1 , p∗2 , p∗3 ) < Rs (p0 , p1 , p2 , p3 )
+
+when s ≥ 12.
+
+3.5     Symmetric Conﬁgurations
+Let (x, y) denote the avatar of the form
+
+                     (x, 0),       (0, −y),          (−x, 0),           (0, y).           (21)
+
+                                                17
+We deﬁne the following subsets of such avatars.
+
+Ψ4 = {(x, y) : 64(x, y) ∈ [43, 64]2},        Ψ♯4 = {(x, y) : 64(x, y) ∈ [55, 56]2}.
+
+We have Υ ∩ K 4 ⊂ Ψ4 . Also Ψ♯4 is a small subset of Ψ4 , the spot where it
+turns out that all the action happens.
+   Let Ψ8 ⊂ Ψ4 and Ψ♯8 ⊂ Ψ♯4 denote the diagonals, where x = y.
+   Deﬁne the following map from Ψ♯4 into Ψ8 .
+
+                                                 x + y + (x − y)2
+                 σ(x, y) = (z, z),          z=                    .            (22)
+                                                        2
+   Note that σ is the identity on Ψ8 . Here are the main results.
+
+Theorem 3.8 (Critical I) Rs (σ(p)) < Rs (p) for
+
+                         (p, s) ∈ (Ψ♯4 − Ψ♯8 ) × [14, 16].
+
+Theorem 3.9 (Critical II) Rs (ξ0 ) < Rs (ξ) for
+
+            (ξ, s) ∈ (Ψ4 × [13, 15])    ∪    ((Ψ4 − Ψ♯4 ) × [15, 15+ ]).
+
+Theorem 3.10 (Critical III) There exists ‫( ∈ ש‬15, 15+ ) such that
+
+  1. Rs (ξ0 ) < Rs (ξ) for all (ξ, s) ∈ Ψ♯8 × [15, ‫)ש‬.
+
+  2. Rs (ξ0 ) > Rs (ξ) for some (ﬁxed) ξ ∈ Ψ♯8 and all s ∈ (‫ש‬, 15+ ].
+
+  3. Rs is uniquely minimized on Ψ♯8 for all s ∈ (15, 15+ ].
+
+Remark: We call these theorems Critical, but in a certain sense, they are
+just the endgame. Even without these results we could deduce from every-
+thing else that a minimizer for Rs must be the TBP for each parameter
+s ∈ (−2, 0) ∪ (0, 13] and either the TBP or an FP for each s ∈ (13, 15+ ].
+
+
+Corollary 3.11 The Phase Transition Theorem is true for Υ × [13, 15+ ].
+
+
+
+
+                                        18
+Proof: Suppose that s ∈ [13, 15+ ] and ξ ∈ Υ is a minimizer. We have
+Rs (ξ) ≤ Rs (ξ0 ). By the Symmetrization Theorem, ξ ∈ Υ ∩ K 4 ⊂ Ψ4 . The
+Critical Theorem II tells us that s ∈ (15, 15+ ] and ξ ∈ Ψ♯4 . The Critical
+Theorem I now says that ξ ∈ Ψ♯8 . Statement 3 of the Critical Theorem III
+says that ξ is unique.
+    If s ∈ [15, ‫ )ש‬then Statement 1 of the Critical Theorem III gives a con-
+tradiction, and there is no ξ ∈ Ψ♯8 which is a minimizer. If s ∈ (‫ש‬, 15+ ]
+then Statements 2 and 3 of the Critical Theorem III say that ξ is the unique
+Rs -minimizer in Ψ♯8 .
+    Now consider the case that s = ‫ש‬. It follows from continuity that ξ0 is a
+minimizer for Rs and also that the minimum value of Rs on Ψ♯8 equals Rs (ξ0 ).
+Hence there is some unique ξ ∈ Ψ♯8 such that Rs (ξ) = Rs (ξ0). ♠
+
+
+
+3.6    Big Calculation
+Theorem 3.12 (Calculation) The following is true.
+  1. The TBP is the unique minimizer for G4 , G♭5 , G6 amongst 5-point con-
+     ﬁgurations which have avatars in Ω − Ω0 .
+  2. The TBP is the unique minimizer for G♯10 among 5-point conﬁgurations
+     which have avatars in Ω − Ω0 − Υ.
+  3. The TBP has lower G♯♯
+                        10 -energy than all of the conﬁgurations having
+     avatars in Υ.
+
+Corollary 3.13 The TBP is the unique minimizer for
+
+                          G4 , G♭5 , G5 , G6 , G♯♯
+                                                10
+
+among conﬁgurations having avatars in Ω. The TBP is the unique minimizer
+for G♯10 amongst conﬁgurations having avatars in Ω − Υ.
+
+Proof: Corollary 3.5 takes care of all the statements on Ω0 . The same argu-
+ment as in Corollary 3.5 deduces the result about G5 from the result about
+G♭5 . The Calculation Theorem and Corollary 3.5 deal with G♯10 on Ω−Υ. The
+same argument as in Corollary 3.5 now shows that the TBP is the unique
+minimizer for G♯♯                                                ♯♯
+                 10 on Ω − Υ. Statement 3 ﬁnishes the job for G10 . ♠
+
+
+
+
+                                     19
+Proof of the Phase Transition Theorem: Corollaries 3.6 and 3.11 reduce
+us to proving the Phase Transition Theorem on
+                (Ω − Ω0 ) × (0, 13]     ∪    (Ω − Ω0 − Υ) × [13, 15+ ].                (23)
+Combining Corollary 3.13 with the Interpolation Theorem, we see that the
+Phase Transition Theorem is true on the domain in Equation 23. ♠
+
+
+
+3.7     Proof of Theorem 1.2
+Here we explain the changes in the argument above needed to prove Theorem
+1.2. We replace the Interpolation Theorem by the following result.
+Theorem 3.14 (Special Interpolation) Let T0 be the TBP. Suppose that
+s ∈ (−2, 0) and T is any 5-point conﬁguration. If we have F (T0 ) < F (T ) for
+F = G3 , G5 then Rs (T0 ) < Rs (T ).
+This result was already known to Tumanov [T]. The proof, which we omit,
+is essentially the same as our proof of Case 1 of Lemma A in §4. See §4.3.
+    Theorem 1.2 follows from Theorem 1.3 and the Special Interpolation The-
+orem. The only part of Theorem 1.3 we have not proved is the statement
+for G3 . As in the proof of the Containment Theorem, we have the following
+chart:
+                 F F (ξ0) kpj k > 3/2 kpj k > 4        β
+                 G3    51       τj > 21    τj > 53 ≥ 128/9
+    Here β denotes the G3 energy for a 4-point conﬁguration of (b    p0 , pb1 , pb2 , pb3 ).
+This quantity is minimized for the regular tetrahedron. Hence we have
+G3 (ξ0 ) < G3 (ξ) if either kp0 k > 4 or kp0 k, kpj k > 3/2 for some j = 1, 2, 3. In
+view of these norm constraints, the same proof as in the Containment The-
+orem establishes the same result for G3 , except for the larger domain Ω∗ in
+which the condition p01 ∈ (0, 4] replaces the condition p01 ∈ (0, 2]. Running
+a version of the Calculation Theorem on Ω∗ we get the following result.
+Theorem 3.15 (Calculation II) The TBP is the unique minimizer for G3
+amongst 5-point conﬁgurations having avatars in Ω∗ − Ω0 .
+    Referring to §5, the conclusions of Lemmas L1 – L3 also hold for the
+scaled potential 3G3 . So, the analysis in §5 ﬁnishes the job by establishing
+Corollary 3.5 for G3 . Hence the TBP is the unique global minimizer for G3 .
+
+                                            20
+4      The Interpolation Theorem
+Reading Guide: This chapter is for Reader 1.
+
+4.1      Main Result
+                          25
+Recall that 15+ = 15 + 512   . We let Rs (T ) be the Riesz s-potential of a
+conﬁguration T . Referring to Equations 10 and 11, we deﬁne
+
+           P1 = (G4 , G6 ),          P2 = (G5 , G♯♯
+                                                 10 ),           P3 = (G♭5 , G♯10 ),   (24)
+
+                 I1 = (0, 6],         I2 = [6, 13],       I3 = [13, 15+ ].             (25)
+    We say that a pair (Γ3 , Γ4 ) of functions forces the interval I if the following
+is true: If T is another 5-point conﬁguration such that Γk (T0 ) < Γk (T ) for
+k = 3, 4 then Rs (T0 ) < Rs (T ) for all s ∈ I.
+    In this chapter we prove the following result, which immediately implies
+the Interpolation Theorem from §3.1
+
+Lemma 4.1 (A) The following is true.
+
+    1. The pair (G4 , G6 ) forces (0, 6].
+
+    2. The pair (G5 , G♯♯
+                       10 ) forces [6, 13].
+
+    3. The pair (G♭5 , G♯10 ) forces [13, 15+ ].
+
+4.2      Reduction to Smaller Results
+It is convenient to deﬁne
+
+                                Γ k = Gk ,        k = 0, 1, 2.                         (26)
+
+Note that Γ0 is just the constant function. We say that a pair of functions
+(Γ3 , Γ4 ) specially forces s > 0 if there is some a0 ∈ R and a1 , a2 , a3 , a4 > 0
+such that
+                           X 4
+                  Λ(x) :=      ai Γi (x) ≤ Rs (x),    ∀x ∈ [0, 2],              (27)
+                              i=0
+                      √ √ √
+with equality at x = 2, 3, 4. What this means is that on [0, 2], the
+graph of Λ lies under the graph of Rs but the two graphs touch at these
+
+                                             21
+                                            √
+three special values. We prefer writing 4 instead of 2 so that the three
+values are more obviously related.
+    We say that (Γ3 , Γ4 ) specially forces the interval I if this pair specially
+forces all s ∈ I. In this case, the constants will likely depend on s.
+
+Lemma 4.2 (A1) If (Γ3 , Γ4 ) specially forces I then (Γ3 , Γ4 ) forces I.
+
+Proof: Let T0 be the TBP and let T be some other 5-point conﬁguration.
+We simplify the notation and write F (T ) = E F (T ). We assume
+
+                         Γj (T0 ) < Γj (T ),             j = 3, 4,                       (28)
+
+and we want to show that Rs (T0 ) < Rs (T ) for all s ∈ I.
+   Fix some s ∈ I. We claim that
+
+               aj (s)Γj (T0 ) ≤ aj (s)Γj (T ),             j = 0, 1, 2, 3, 4.            (29)
+
+For j = 0 this is obvious; we have equality. For j = 1 this follows from the
+well-known fact that the minimizers of E Γ1 are precisely those conﬁgurations
+whose center of mass is the origin. For j = 2 this follows immediately from
+Tumanov’s result [T]. For j = 3, 4 this follows from Equation 28. For the
+cases j = 1, 2, 3, 4 we are using the fact that aj (s) > 0. We also note that we
+have strict inequality when j = 3, 4.
+√ Let
+    √ Λ√s be the sum in Equation 27 with respect to aj (s). The quantities
+  2, 3, 4 are the distances which appear between pairs of points in T0 .
+Therefore Λs (T0 ) = Rs (T0 ). But then
+                        4
+                        X                       4
+                                                X
+  Rs (T ) ≥ Λs (T ) =         aj (s)Γj (T ) >         aj (s)Γj (T0 ) = Λs (T0 ) = Rs (T0 ).
+                        j=0                     j=0
+
+
+This completes the proof. ♠
+
+
+Lemma 4.3 (A2) For each i = 1, 2, 3 the pair Pi specially forces Ii .
+
+   Lemma A is an immediate consequence of Lemma A1 and Lemma A2. It
+remains to prove Lemma A2.
+
+
+
+                                            22
+4.3    Discussion
+Let me explain what made me search for these results and how I found them.
+The approach I take is related to linear-programming-type techniques used in
+many works on energy minimization, such as [CK]. Tumanov remarks in [T]
+(using somewhat diﬀerent language) that the pair (G3 , G5 ) forces the param-
+eter intervals (−2, 0) and (0, 2]. I found my own proof of this. Subsequently,
+I saw that (G4 , G6 ) specially forces (0, 6]. This is Case i = 1 of Lemma A2.
+    The TBP is not the global minimizer for G7 , G8 , ... If we want to use
+expressions like G7 , etc, we need to average it with Gk for smaller values
+of k to give the TBP a chance of being the minimizer. I experimented with
+expressions a1 Gb1 +a2 Gb2 and wasn’t having much luck. So, I then broadened
+the search to the hybrid triples. This worked quite well.
+    My computer programs allow the reader to specify a hybrid triple, solve
+for the coeﬃcients, and then check visually whether the properties for special
+forcing hold. After fooling around for a while I hit on the speciﬁc expressions
+that appear in Lemma A2. Once I got the expressions, it was a matter of
+computer algebra to prove that the plots on my computer program are indeed
+an accurate reﬂection of mathematical reality.
+    The proof of Lemma A2 relies on interval arithmetic calculations in Java.
+I give explicit expressions for everything (with computer plots), so a really
+energetic reader could ﬁnd their own ways to verify that the plots are accurate
+reﬂections of mathematical reality.
+
+4.4    Techniques of Proof
+In our proofs below, we will need to deal with expressions of the form
+                                    X           s/2
+                            F (s) =     ci sti bi ,                    (30)
+
+where bi , ci ∈ Q and ti ∈ N and bi > 0.
+                                           s/2
+Sandwiching Rationals: For the term bi we use ﬂoating point point op-
+erations and then round outward to produce sandwiching rational numbers
+xi0 , xi1 such that
+                                   s/2
+                            xi0 < bi < xi1                         (31)
+We verify Equation 31 in a way we explain next.
+
+
+                                      23
+Expanding
+     p
+                Out Method: Suppose we want to establish an inequality like
+  a q    c
+( b ) < d , where every number involved is a positive integer. This inequality
+is true iﬀ bp cq − ap dq > 0. We check this using exact integer arithmetic. The
+same idea works with (>) in place of (<). We use this method to verify
+Equation 31.
+
+Checking Positivity: To check the positivity of F on some interval [s0 , s1 ]
+we produce, for each term, the 4 sandwiching rationals xi00 , xi10 , xi01 , xi11 .
+Here i is the index enumerating the terms of F , and xijk is the jth sandwich-
+ing rational computed with respect to the ith term and the value sk . We
+then let
+                          yi = min ci stℓi xijk .                           (32)
+                                  j,k,ℓ∈{0,1}
+
+Then the value
+            P of the summand on [s0 , s1 ] is greater than or equal to yi . This
+means that     yi is a lower bound for Equation 30 for all s ∈ [s0 , s1 ]. On any
+interval I where we want to show that Equation 30 is positive, we pick the
+smallest dyadic interval [0, 2m ] that contains I and then run the following
+subdivision algorithm.
+   1. Start with an ordered list L of intervals. Initially L = {[0, 2m]}.
+   2. If L is empty, then HALT. Otherwise L = L0 , ..., Ln . We set Q = Ln .
+   3. If either Q ∩ I = ∅ or the method above shows that Equation 30 is
+      positive on Q we delete Q from L and go to Step 2.
+   4. Otherwise we modify our list to be L0 , ...Ln−1 , Q1 , Q2 , where Q1 and
+      Q2 are the left and right halves of Q. Then we go to Step 2.
+If this algorithm halts then it constitutes a proof that F (s) > 0 for all s ∈ I.
+
+   Here is another tool we will use below in the proof. This next result is a
+repeat of a result in §2.6.1.
+Lemma 4.4 (Positive Dominance) A real polynomial a0 + a1 t + ... + an tn
+is positive on [0, 1] provided that Ai > 0 for i = 0, ..., n. Here Ai = a0 +...+ai .
+
+Proof: Call the polynomial P . The following identity makes the result clear.
+             P (x) = (1 − x)(A0 + A1 x + ... + An−1 xn−1 ) + An xn .
+This completes the proof. ♠
+
+
+                                         24
+4.5    Reduction of Lemma A2
+Referring to Equation 27 we solve the equations
+     √          √                          √          √
+ Λs ( m) = Rs ( m), m = 2, 3, 4,      Λ′s ( m) = Rs′ ( m), m = 2, 3. (33)
+Here f ′ denotes the derivative of f , a function deﬁned on (0, 2]. We don’t need
+to constrain f ′ (2). For each s this gives us a linear system with 5 variables
+and 5 equations. In all cases, our solutions have the following structure
+           (a0 , a1 , a2 , a3 , a4 ) = M(2−s/2 , 3−s/2 , 4−s/2, s2−s/2 , s3−s/2 )   (34)
+Here M is a 5 × 5 matrix which we list out in each of the 3 cases.
+Lemma 4.5 (A21) For each i = 1, 2, 3 the following is true. When M is
+deﬁned relative to the pair Pi then the coeﬃcients a1 , a2 , a3 , a4 are positive
+functions on the interval Ii .
+   We want to see that the function
+                                           Λs
+                                 Hs = 1 −     .                    (35)
+                                          Rs
+                                     √ √
+has interior local minima at r = 2, 3 on (0, 2]. Letting Hs′ = dHs /dr,
+etc.,
+               Hs′ (r) = −r s−1 ψs ,    ψs := sΛs (r) + rΛ′s (r).  (36)
+Using the general equation rG′k (r) = 2kGk (r) − 8kGk−1(r), we see that ψs is
+a polynomial in t = 4 − r 2 .
+Lemma 4.6 (A22) For each choice Pj and each s ∈ Ij the following is true.
+The function ψs has 4 simple roots in [0, 4]. Two of the roots are 1 and 2
+and the other two respectively lie in (0, 1) and (1, 2).
+    Let us deduce Lemma A2. Our construction and Lemma A21 immedi-
+ately take care of everything in the special forcing deﬁnition except for the
+inequality that is equivalent to the statement that Hs ≥ 0 on (0, 2]. We now
+justify this. The roots of ψs in [0, 4) are in bijection with the roots of Hs′ in
+(0, 2] and simple roots are mapped to simple roots. In Cases 1,2,3 respectively
+                                                                            √
+                                                                 ′
+we check
+     √     that at the parameters  s =  3, 10, 14 the roots of H s at   r =   2 and
+                                                                      ′
+r = 3 correspond to local minima and the other two roots of Hs correspond
+to local maxima. See the plots on the right side of Figures 4.1,4.2,4.3 below.
+Since the roots remain simple for all s in the relevant interval, the nature of
+the roots cannot change √as s√varies. Hence Hs has exactly 2 interior local
+minima in (0, 2], at r = 2, 3. Furthermore limr→0+ Hs (r) = 1. But then
+Hs ≥ 0 on (0, 2]. This completes the proof.
+
+                                            25
+4.6     Data and Plots
+Referring to Equation 34, we list out the matrix M in each of the three cases
+and also show computer plots. The reader can interact with these plots and
+see others like (and unlike) them using our computer software.
+    Here is Case 1.
+                                                                            
+           0           0       792     0    0        1       2 4     16     64 −1
+        792         1152    −1944    −54 −288    1        1 1      1     1 
+    1  −1254
+                                                                             
+M=                   −96      1350    87   376    
+                                                = 1        0 0      0     0  .
+   792 
+        528                                      0
+                     −312    −216     −39 −98                4 16    128   768 
+          −66         48       18      6    10       0       6 12    24     36
+
+ We list the inverse just because it is quite simple. The left side of Figure 4.1
+shows a graph of 80a1 , 200a2, 2000a3 , 10000a4, considered as functions of the
+exponent s. Here a1 , a2 , a3 , a4 are colored darkest to lightest. The completely
+unimportant positive multipliers are present so that we get a nice picture. On
+the left side of Figure 4.1, the thick vertical segments are s = 0, 1, 2, 3, 4, 5, 6.
+It turns out that a3 goes negative between 6 and 6.1, so the interval (0, 6] is
+fairly nearly maximal for positivity.
+√ The right
+          √     side of Figure 4.1 plots the graph of H3 for r ∈ [4/3, 2]. Here
+  2 and 3 are local minima rather than local maxima or saddle points.
+
+
+
+
+                         Figure 4.1: Plots for Case 1.
+
+   We cannot directly apply our positivity algorithm to Case 1 because this
+algorithm only works for functions which have uniform positive lower bounds.
+We will deal with Case 1 below.
+
+                                         26
+   Here is Case 2.
+
+                                                 
+                 0       0    268536   0      0
+              88440  503040 −591480 −4254 −65728 
+        1   
+                                                  
+   M=         −77586 −249648 327234  2361  65896 
+                                                                              (37)
+      268536 
+               41808  −19440 −22368 −2430 −9076 
+                −402    264    138     33    68
+    Figure 4.2 does for Case 2 what Figure 4.1 does for Case 1. This time the
+left hand side plots 500a1 , 500a2, 5000a3 , 500000a4 for s ∈ [6, 13]. The thick
+vertical segments are s = 6, 7, 8, 9, 10, 11, 12, 13. The coeﬃcients a1 , a2 , a3 go
+negative for s just a tiny bit larger than 13. The right hand side shows a
+plot of H10 for r ∈ [5/4, 2].
+
+
+
+
+                         Figure 4.2: Plots for Case 2.
+
+   For Case 2 we run the positivity algorithm and show that for k = 1, 2, 3, 4
+the function ak (s) is positive on [6, 13], as the plot indicates.
+   Here is Case 3.
+
+                                                  
+               0       0    268536    0       0
+            982890 116040 −1098930 −52629 −267128 
+      1                                           
+ M=         −91254 −240672 331926   3483   68208   (38)
+    268536 
+            35778
+                                                   
+                    −15480  −20298  −1935   −8056 
+              −402    264    138      33     68
+   This matrix is quite similar to the one in the previous case, because we
+are essentially still taking combinations of G0 , G1 , G2 , G5 , G10 . We are just
+
+                                        27
+grouping the functions diﬀerently. Figure 4.3 does for Case 3 what Figure
+4.2 does for Case 2. This time we plot 500a1 , 15000a2, 20000a3 , 500000a4 for
+s ∈ [13, 16]. The thick vertical segments are s = 13, 14, 15.
+    The coeﬃcients a1 , a2 , a3 go negative for s just a tiny bit larger than
+15.05. In particular, everything up to and including our cutoﬀ of 15 + 25/512
+is covered. The right hand side shows a plot of H14 for r ∈ [5/4, 2].
+
+
+
+
+                        Figure 4.3: Plots for Case 3.
+
+   For Case 3 we run the positivity algorithm and show that for k = 1, 2, 3, 4
+the function ak (s) is positive on [13, 15+ ], as the plot indicates.
+
+4.7    Case 1 of Lemma A21
+For Lemma A21, only Case 1 remains. We ﬁrst add two additional quantities
+we want to test, namely ψs (0) and ψs (4). We have
+                           −s/2                                  −s/2 
+                     −88        2                             −2112       2
+                    −128   3−s/2                         +1664   3−s/2 
+                                            11                           
+                    +216   4−s/2                         +459   4−s/2 
+        11ψs (0) =        ·  −s/2  ,           ψs (4) =         ·  −s/2 
+                    +6   s2                  s           +219   s2       
+                           −s/2                                  −s/2 
+                     +32       s3                              288       s3
+                     +11       s4−s/2                           0        s4−s/2
+
+ These quantities have essentially the same form as the functions aj (s) for
+j = 1, 2, 3, 4. The only diﬀerence is that they also involve the extra term
+s4−s/2 . We run the positivity algorithm and show that all 6 quantities are
+positive on [1/4, 6].
+   Now we deal with (0, 1/4]. All our (scaled) expressions have the form
+
+      Y · V (s),       V (s) = (2−s/2 , 3−s/2 , 4−s/2 , s2−s/2 , s3−s/2, s4−s/2 ),
+
+                                           28
+for some integer vector Y . Setting µs to be any of the 6 component functions
+of V (s), we have
+                                       ∂ 6 µs
+                                sup         6
+                                              < 1.                       (39)
+                               s∈[0,1] ∂s
+
+Moreover the sum of the absolute values of the coeﬃcients in each of the Y
+vectors is at most 5000. This means that, when we take the 5th order Taylor
+series expansion for Y · V (s), the error term is at most
+                                         1
+                            5000 × 1 ×      × s6 < 7s6 .
+                                         6!
+We compute each Taylor series, set all non-leading positive terms to 0, and
+crudely round down the other terms:
+
+             792a1 (s) :       98s − 69s2 + 0s3 − 6s4 + 0s5 − 7s6
+
+             792a2 (s) :       14s − 3s2 − 2s3 + 0s4 − 1s5 − 7s6 .
+              792a3 (s) :       1s + 0s2 − 1s3 + 0s4 + 0s5 − 7s6 .
+            792a4 (s) :       .03s + 0s2 + 0s3 − .01s4 + 0s5 − 7s6 .
+           11ψs (0) :        .08s + 0s2 − .02s3 + 0s4 − .01s5 − 7s6 .
+         (11/s)ψs (4) :        11 + 0s + 0s2 − 1s3 − 1s4 + 0s5 − 7s6 .
+These under-approximations are all easily seen to be positive on (0, 1/4].
+
+4.8    Proof of Lemma A22
+Case 1: We use the analysis surrounding Equation 36. The two expressions
+ψs and Hs′ vanish at exactly the same values of r ∈ (0, 2). We also noted
+that ψs is a polynomial in t = 4 − r 2 . We write ψs (r) = fs (t). We compute
+that
+                                            48 5
+                            fs (t) = t6 −        t + ...                  (40)
+                                          12 + s
+We don’t care about the other terms. Let N be the number of roots of Hs′
+for r ∈ (0, 2), counting multiplicity. This is the same as the number of roots
+of fs for t = 4 − r 2 ∈ (0, 4), counting multiplicity.
+    Since √fs has degree√ 6 we conclude that N ≤ 6. By√construction we
+have√ Hs ( m) √   = Hs′ ( m) = 0 for m = 2, 3 and Hs ( 4) = 0.√ Since    √
+Hs ( 2) = Hs ( 3) we must have Hs′ (r23 ) = 0 for some r23 ∈ ( 2, 3).
+
+                                         29
+           √          √                     ′
+                                                                            √ √
+Since Hs ( 3) = Hs ( 4), we must have H   √s  (r 34 ) =
+                                                      √ 0 for some r 34 ∈ (  3, 4).
+                       ′
+Now we know that Hs has roots at r = 2, r23 , 3, r34 . Correspondingly fs
+has roots t1 = 1 and t2 = 2 and t01 ∈ (0, 1) and t12 ∈ (1, 2). The sum of all
+the roots of fs is 48/(12 + s) < 4. Since t1 + t2 + t01 + t12 > 4 we see that not
+all roots can be positive. Hence N < 6. Since fs is positive at t = 0, 4 we see
+that N is even. Hence N = 4. This means that the only roots of fs in (0, 4)
+are the 4 roots we already know about. Since these roots are distinct, they
+are simple roots. Hence the only roots of Hs′ in (0, 2) are the ones already
+mentioned, and they are all simple roots.
+
+Cases 2 and 3: First of all, the functions Hs are the same in Cases 2
+and 3. This is not just a computational accident. In both cases we are build-
+ing Hs from the functions G1 , G2 , G5 , G10 . So, we combine Cases 2 and 3 by
+proving that the common polynomial ψs just has 4 roots for each s ∈ [6, 16].
+I will describe a proof which took me quite a lot of experimentation to ﬁnd.
+    The same analysis as in Case 1 shows that ψs has roots at 1, 2, and in
+(0, 1) and in (1, 2). We just want to see that there are no other roots.
+    We can factor ψs as (t − 1)(t − 2)βs where βs is a degree 8 polynomial.
+Taking derivatives with respect to t, we notice that
+
+   1. γs = 268536 × 12s/2 × (βs′′ − βs′ ) is positive for (s, t) ∈ [6, 16] × [0, 4].
+
+   2. −βs′ (0) > 0 for all s ∈ [6, 16].
+
+   3. βs′ (4) > 0 for all s ∈ [6, 16].
+
+In Statement 1, the t-dependence is only in the arguments of βs′ and βs′′ .
+Statement 1 shows in particular that βs′ never has a double root. This com-
+bines with Statements 2 and 3 to show that the number of roots of βs′ in [0, 4]
+is independent of s ∈ [6, 16]. We check explicitly that β6′ has only one root
+in [0, 4]. Hence βs′ always has just one root. But this means that βs has at
+most 2 roots in [0, 4]. This, in turn, means that ψs has at most 4 roots in
+[0, 4]. Since we already know four distinct roots, these are all the roots.
+     We claim that the two roots a, b of βs are simple. The reason is as follows.
+
+   • By Rolle’s Theorem, βs′ has a root in (a, b).
+
+   • We also know βs′ has exactly one root in [0, 4].
+
+
+
+                                          30
+Hence βs′ does not vanish at a or b. Since βs (1) 6= 0 and βs (2) 6= 0, the other
+two roots t = 1, 2 of ψs are simple. Hence all four roots of ψs are simple.
+This completes the proof modulo the 3 statements.
+   Now we establish the 3 statements. We ﬁrst give a formula for γs . Deﬁne
+matrices M3 , M4 , M6 respectively as:
+                                                                
+     −546840 −1800480 99720 −397440 −234600 −33120 173880 −22080
+     18366   17112   80766  24288   18630   11592  4830  −1104 
+        0       0       0      0       0       0     0      0
+                                                                 
+   −345600 −1576320 −509760 −760320 −448800 −63360 332640 −42240
+ −199296 −698784    75216  −149376 −79960    5856 94920 −12992 
+     7104    8432    33960   11968   9180     5712  2380   −544
+                                                                
+    892440 3376800 410040 1157760 683400    96480 −506520 64320
+  −73350 −246888 −228942 −165792 −110370 −41688   27510  −2064 
+     1473   4092    10557   5808    4455    2772   1155   −264
+    Deﬁne 3 polynomials P3 , P4 , P6 by the formula:
+                                                 2 X
+                                                 X 7
+                      2                   7
+  Pk (s, t) = (1, s, s ) · Mk · (1, ..., t ) =             (Mk )ij si tj ,     k = 3, 4, 6. (41)
+                                                 i=0 j=0
+
+We have
+                            γs = P3 3s/2 + P4 4s/2 + P6 6s/2 .                              (42)
+    To check the positivity of γs we check that each of the 16 functions
+
+  γs (v/4 + u/4) = av,0 (s) + av,1 (s)u + ... + av,7 (s)u7,                   v = 0, ..., 15 (43)
+
+satisﬁes the following condition: Av,k (s) = av,0 (s) + ... + av,k (s) is positive
+for all k = 0, ..., 7 and all s ∈ [6, 16]. The Positive Dominance Lemma now
+implies that the corresponding polynomial is positive on [0, 1].
+    For each v = 0, ..., 15 and each k = 0, ..., 7 we have a 3 × 3 integer matrix
+µv,k such that
+
+                     Av,k (s) = (1, s, s2 ) · µv,k · (3s/2 , 4s/2 , 6s/2 ).                 (44)
+
+This gives 128 matrices to check. We get two more such matrices from the
+conditions −βs′ (0) > 0 and βs′ (4) > 0. All in all, we have to check that 130
+expressions of the form in Equation 44 are positive for s ∈ [6, 16]. These
+expressions are all special cases of Equation 30, and we use the method
+discussed above to show positivity in all 130 cases.
+
+                                              31
+5     The Local Convexity Theorem
+Reading Guide: This chapter is for Reader 2.
+
+    We use the notation from §2. Recall that Σ−1 is inverse stereographic
+projection. The small domain Ω0 is deﬁned in §2.4. For each potential
+function F , the symbol E F denotes the F -energy of conﬁgurations of 5 points
+in S 2 . The map Σ−1 carries avatars to such conﬁgurations and so E F ◦ Σ−1
+is a function on our big space Ω. In this chapter we restrict these functions
+to the small cube Ω0 . Here is the result we prove in this chapter.
+
+Theorem 5.1 (Local Convexity) For F = G4 , G6 , G♭5 , G♯10 , the Hessian
+of E F ◦ Σ−1 is positive deﬁnite at every point of Ω0 .
+
+5.1    Discussion
+Before we launch into the proof, we discuss why the proof has the structure
+that it does. We are interested in showing that certain functions, essentially
+the eigenvalues of the Hessian matrix of various energy potentials, are positive
+in a certain deﬁnite neighborhood.
+    Consider a toy version of this problem where we want to show that a real
+valued smooth function f is positive on an interval [0, a]. We only want to
+evaluate f and its derivatives at 0. In general, this is a hopeless task, but let
+us discuss it anyhow.
+    We evaluate f (0) and we notice that it is positive. If we knew that |f ′ | was
+small enough on [0, a] then we could use Taylor’s Theorem with Remainder
+to show that f > 0 on [0, a]. We could evaluate |f ′ (0)| and observe that it is
+quite small. If we knew that |f ′′ | was small on [0, a] then we could again use
+Taylor’s Theorem to show that |f ′| is small enough on [0, a].
+    In general, we have a recursive problem with no end in sight. However,
+in our speciﬁc situation we have some good algebraic luck that saves us. It
+turns out that certain a priori algebraic bounds on the nth derivatives grow
+slowly in comparison to the large constant n! we divide by when we apply
+Taylor’s Theorem with Remainder.
+    We will use an algebraic trick to get reasonable bounds on high derivatives
+of the functions of interest to us, and then we will use Taylor’s Theorem with
+remainder to promote these decent bounds on high derivatives to excellent
+bounds on the lower derivatives.
+
+                                        32
+5.2        Reduction to Simpler Statements
+Before we start we simplify our coordinates slightly. All our avatars
+                              (x0 , x1 , x2 , x3 ) ∈ Ω0 ⊂ R8
+satisfy x02 = 0. So, we drop the x02 coordinate and instead think of Ω0 as a
+subset of R7 .
+    We consider F to be any of the 4 functions
+    G4 ,     G6 ,   G♭5 = G5 − 25G1 ,       2−5 G♯10 = 2−5 (G10 + 13G5 + 68G2 ).
+Scaling the last function by 2−5 makes our estimates more uniform.
+   Recall that Ω0 is the cube of side length 2−16 centered at the point
+                               −1            1 
+                     ξ0 = 1, 0, √ , −1, 0, 0, √ ∈ R7                    (45)
+                                  3            3
+In general, the point (x1 , ..., x7 ) represents the avatar
+             p0 = (x1 , 0), p1 = (x2 , x3 ), p2 = (x4 , x5 ), p3 = (x6 , x7 ).   (46)
+The quantity F (x1 , ..., x7 ) is the F -potential of the 5-point conﬁguration
+(b
+ p0 , ..., pb4 ) associated to the avatar under inverse stereographic projection
+Σ−1 .                                           X
+                            F (x1 , ..., x7 ) =       pi − pbj k).
+                                                  F (kb                     (47)
+                                            i<j
+
+Equation 6 gives the formula for Σ−1 .
+    Let HF be the Hessian of F . The Local Convexity Theorem says HF
+is positive deﬁnite in Ω0 . Let ∂J F be the (iterated) partial derivative of F
+with respect to a multi-index J = (j1 , ..., j7 ). Let |J| = j1 + ... + j7 . Let
+               MN (F ) = sup MJ (F ),             MJ (F ) = sup |∂J F (ξ)|.      (48)
+                           |J|=N                            ξ∈Ω0
+
+Let λ(M) be the smallest eigenvalue of a real symmetric matrix M. The
+Local Convexity Theorem is an immediate consequence of the following two
+lemmas.
+
+Lemma 5.2 (L1) If M3 (F ) < 2200λ(HF (ξ0)) then λ(HF (ξ)) > 0 for all
+ξ ∈ Ω0 .
+
+Lemma 5.3 (L2) M3 (F ) < 2200λ(HF (ξ0)).
+
+                                            33
+5.3      Proof of Lemma L1
+Let
+               H0 = HF (ξ0),           H = HF (ξ),              ∆ = H − H0 .          (49)
+      For any real symmetric matrix X deﬁne the Frobenius norm:
+                                      sX
+                              kXkF =       Xij2 .                                     (50)
+                                                     ij
+
+By the Cauchy-Schwarz inequality, we have
+                                  sup kXvk ≤ kXkF .                                   (51)
+                                  kvk=1
+
+      Given a unit vector v ∈ R7 we have H0 v · v ≥ λ(H0 ). Hence
+Hv · v = (H0 v + ∆v) · v ≥ H0 v · v − |∆v · v| ≥ λ(H0 ) − k∆vk ≥ λ(H0 ) − k∆kF .
+So, to prove Lemma L1 we just need to establish the implication
+                      M3 < 2200λ(H0)           =⇒         k∆kF < λ(H0 ).
+    Let t → γ(t) be the unit speed parametrized
+                                     √            line segment connecting ξ0 to
+                                            −17
+ξ in Ω0 . Note that γ has length L ≤ 7 ×2 . We write γ = (γ1 , ..., γ7 ). Let
+Ht denote the Hessian of F evaluated at γ(t). Let Dt denote the directional
+derivative along γ.
+    Now kDt (Ht )kF is the speed of the path t → Ht in R49 , and k∆kF is the
+Euclidean distance between the endpoints of this path. Therefore
+                                   Z L
+                          k∆kF ≤       kDt (Ht )kF dt.                     (52)
+                                           0
+
+   Let (Ht )ij denote the ijth entry of Ht . From the deﬁnition of directional
+derivatives, and from the Cauchy-Schwarz inequality, we have
+
+                      X
+                       7
+                         dγ ∂H 2
+                              k   ij
+      (Dt Ht )2ij =                       ≤ 7M32 ,          kDt (Ht )kF ≤ 73/2 M3 .   (53)
+                             dt ∂γk
+                       k=1
+
+     The second inequality follows from summing the ﬁrst one over all 72 pairs
+(i, j) and taking the square root. Equation 52 now gives
+            k∆kF ≤ L × 73/2 M3 ≤ 49 × 2−17 M3 < M3 /2200 < λ(H0 ).                    (54)
+This completes the proof.
+
+                                               34
+5.4    Proof of Lemma L2
+Let F be any of our functions. Let H0 = HF (ξ0).
+
+Lemma 5.4 (L21) λ(H0 ) > 39.
+
+Proof: Let χ be the characteristic polynomial of H0 . This turns out to
+be a rational polynomial. We check in Mathematica that the signs of the
+coeﬃcients of χ(t + 39) alternate, with the constant term nonzero. Hence
+χ(t + 39) has no negative roots. The ﬁle we use is L21.m. ♠
+
+   Recalling that ξ0 ∈ R7 is the point representing the TBP, we deﬁne
+
+                         µN (F ) = sup |∂I F (ξ0 )|.                       (55)
+                                     |I|=N
+
+
+When F is implicit in the discussion we write µN = µN (F ).
+
+Lemma 5.5 (L22) For any of our functions we have the bound
+
+                               (7 × 2−17 )j
+           µ3 < 45893,                      µj+3 < 75,      j = 1, 2, 3.   (56)
+                                   j!
+
+Proof: We compute this in Mathematica. The ﬁle we use is L22.m. ♠
+
+
+Lemma 5.6 (L23) For any of our functions we have the bound
+
+                         (7 × 2−17 )4
+                                      M7 < 37664.
+                             4!
+
+Proof: We give this proof in the next section. ♠
+
+
+Lemma 5.7 (L24) We have
+                         3
+                         X (7 × 2−17 )j               (7 × 2−17 )4
+             M3 ≤ µ3 +                       µj+3 +                M7      (57)
+                         j=1
+                                   j!                     4!
+
+
+
+                                        35
+Proof: Choose any multi-index J with |J| = 3. Let γ be the line segment
+connecting ξ0 to any ξ ∈ Ω0 . We parametrize γ by unit speed and furthermore
+set γ(0) = ξ0 . Let f (t) = ∂J F ◦ γ(t). The bound for MJ follows from Taylor’s
+Theorem with remainder once we notice that
+            √                      ∂ n f (0)    √                          ∂nf    √
+0≤t≤            7 × 2−17 ,               n
+                                             ≤ ( 7)n µn+3                    n
+                                                                               ≤ ( 7)n Mn+3 .
+                                     ∂t                                    ∂t
+Since this works for all J with |J| = 3 we get the same bound for M3 . ♠
+
+     The lemmas above and Equation 56 imply
+
+M3 < 45893 + 3 × 75 + 37664 = 83782 < 85800 = 2200 × 39 < 2200λ(H0).
+
+This completes the proof of Lemma L2.
+
+5.5      Proof of Lemma L23
+Now we come to the interesting part of the proof, the one place where we
+need to go beyond speciﬁc evaluations of our functions. When r, s ∈ N ∪ {0}
+and r + s ≤ 2d we have
+                                        xr y s
+                            sup          2     2 d
+                                                   ≤ (1/2)min(r,s) .                             (58)
+                                 2 (1 + x + y )
+                         (x,y)∈R
+
+
+One can prove Equation 58 by factoring the expression into pieces with
+quadratic denominators. Here is a more general version. Say that a function
+φ : R4 → R is nice if it has the form
+X            Ci aαi bβi cγi dδi
+                                       , αi , βi , γi , δi ≥ 0,    αi +βi ≤ 2ui ,        γi +δi ≤ 2vi .
+     (1 + a2 + b2 )ui (1 + c2 + d2 )vi
+ i
+
+It follows from Equation 58 that
+                                                X
+             sup |φ| ≤ hφi,            hφi =          |Ci |(1/2)min(αi ,βi )+min(γi ,δi ) .      (59)
+             R4                                  i
+
+Equation 59 is useful to us because it allows us to bound certain kinds of
+functions without having to evaluate them anywhere. We also note that if
+φ is nice, then so is any iterated partial derivative of φ. Indeed, the nice
+
+
+                                                 36
+functions form a ring that is invariant under partial diﬀerentiation. This fact
+makes it easy to construct nice functions.
+   For any φ : Rn → R we deﬁne
+              M 7 (φ) = sup M J (φ),           M J (φ) = sup |∂J (φ)|.              (60)
+                                                            n
+                          |J|=7                         ξ∈R
+
+We obviously have
+                                  M7 (F ) ≤ M 7 (F ).                               (61)
+   Recall that pb = Σ−1 (p), the inverse stereographic image of p. Deﬁne
+                               [                            4(a2 + b2 )
+               f (a, b) = 4 − k(a, b) − (0, 0, 1)k2 =                   ,           (62)
+                                                            1 + a2 + b2
+                                                                 2    2     2
+                                          4(1 + 2ac + 2bd + (a + b )(c + d ))   2
+                      [
+ g(a, b, c, d) = 4 − k(a,      [
+                          b) − (c, d)k2 =                                     . (63)
+                                               (1 + a2 + b2 )(1 + c2 + d2 )
+ Notice that g is nice. Hence g k is nice and ∂I g k is nice for any multi-index.
+That means we can apply Equation 59 to ∂I g k .
+    Gk is a 10-term expression involving 4 instances of f k and 6 of g k . Each
+of these 10 terms occurs with coeﬃcient 1. However, each variable appears
+in at most 4 terms. So, as soon as we take a partial derivative, at least 6 of
+the terms vanish. Moreover, every partial derivative of f is a limiting case
+of the corresponding partial derivative of g. From this, we see that
+                              M 7 (Gk ) ≤ 4 × M 7 (g k ).                           (64)
+Equation 59 gives
+                          4 × M 7 (g k ) ≤ 4 × max h∂I g k i.                       (65)
+                                                |I|=7
+
+   Using this estimate, and the Mathematica ﬁle L23.m, we get
+                                  (7 × 2−17 )4                   1
+                     max                       × 4 × M 7 (g k ) ≤ .
+                  k∈{1,2,3,4,5,6}     4!                         2
+                      (7 × 2−17 )4
+                  2−5 ×            × 4 × M 7 (g 10 ) ≤ 37643.             (66)
+                           4!
+   Together with the preceding estimate and the deﬁnition of G♯10 , this gives
+
+    (7 × 2−17 )4                               13 68 
+                 M7 (2−5 G♯10 ) ≤ 37643 + 2−5     +     < 37645 < 37664.
+        4!                                      2   2
+   The remaining bounds in Lemma 5.6 follow directly from Equations 64–66
+and from the deﬁnitions of our functions.
+
+                                          37
+6     The Symmetrization Theorem
+Reading Guide: This is for Reader 3. We prove the Symmetrization The-
+orem from §3.4. We use two tricks. First, we write our symmetrization
+operation as the composition of three simpler things: rotation, then horizon-
+tal symmetrization, then vertical symmetrization. Second, and crucially, we
+partition the 10-term sum into smaller sums, each involving just a few terms,
+which are separately decreased by these smaller operations.
+
+6.1     Rotation
+The domain Υ is deﬁned in §2.5. Let X = (p0 , p1 , p2 , p3 ) be an avatar in Υ.
+We let X ′ be the planar conﬁguration which is obtained by rotating X about
+the origin so that p′0 and p′2 lie on the same horizontal line, with p′0 lying on
+the right. This operation does not change the Rs -energy.
+Lemma 6.1 The rotation angle θ needed to carry X to X ′ satisﬁes the in-
+equality 0 ≤ θ < 1/34.
+
+Proof: Since p0 lies on the x axis and p2 lies on or above it, we have to rotate
+by a small amount counterclockwise to get p′0 and p′2 on the same horizontal
+line. Hence θ ≥ 0. For the upper bound on θ, write
+512p0 = (a, 0),   512p2 = (b, c),      a ∈ [433, 498],   b ∈ [−498, −400],   c ∈ [0, 24].
+The condition that ρθ (p0 ) and ρθ (p2 ) have the same second coordinate gives
+                             a sin θ = b sin θ + c cos θ,
+and hence
+                                               c
+                                    tan θ =       .
+                                              a−b
+This quantity is maximized when
+                       a = 433,        b = −400,         c = 24.
+Therefore
+                                       24
+                             tan θ ≤       < tan(1/34),
+                                       833
+and hence θ < 1/34. ♠
+
+   For notational convenience, let Ia = [−a, a] for any a ≥ 0. Let Υ′ denote
+the domain of avatars X ′ such that (comparing with Υ)
+
+                                           38
+  1. kp′0 k ≥ kp′k k for k = 1, 2, 3.
+  2. 512p′0 ∈ [432, 498] × I16 . (Compare [433, 498] × I0 .)
+  3. 512p′1 ∈ I32 × [−465, −348]. (Compare I16 × [−464, −349].)
+  4. 512p′2 ∈ [−498, −400] × I16 . (Compare [−498, −400] × [0, 24].)
+  5. 512p′3 ∈ I32 × [348, 465]. (Compare I16 × [349, 464].)
+  6. p′02 = p′22 . (Compare p02 = 0.)
+Lemma 6.2 (B1) If X ∈ Υ then X ′ ∈ Υ′ .
+
+Proof: Rotation about the origin does not change the norms, so X ′ satisﬁes
+Condition 1. Next, we observe that Condition 6 holds by construction.
+  Since p′02 = p′22 and kp′0 k ≥ kp′2 k, we have |p′21 | ≤ |p′01 |. Since
+                         |p′01 | ≤ kp′0 k = kp0 k ≤ 498/512,
+we have p′21 ≥ −498/512. This gives us Condition 4, Lower Bound.
+   Now we check the other conditions. Let θ be as in Lemma 6.1. Let ρθ
+denote the counterclockwise rotation through the angle θ. By Lemma 6.1,
+               512(1 − cos(θ)) ∈ [0, 1],        512 sin(θ) ∈ [0, 16].   (67)
+    From Equation 67, the map 512p0 → 512p′0 changes the ﬁrst coordinate
+by 512δ01 ∈ [−1, 0] and 512δ02 ∈ [0, 16]. Condition 2 follows. Next, we
+have 512δ21 ∈ [−1, 0]. This gives Condition 4, Upper Bound.
+    At this point we have checked Conditions 1, 2, 4, 6.
+    Condition 3 follows from 512δ11 ∈ [0, 16] and 512δ12 ∈ [−1, 1]. The
+ﬁrst bound comes from 512 sin(θ) < 16. For the second bound, let α be the
+signed angle that p1 makes with the negative y-axis. This angle is largest in
+absolute value at a corner of the constraint rectangle, namely when we have
+512p1 = (±16, −349). Since
+                               tan(1/21) > 16/349,
+we have |α| < 1/21. Also kp1 k < 1. Hence
+                                         1
+            |512δ12 | ≤ 512 max cos x +      − cos(x) < 1.
+                           |x|≤1/21       34
+This gives Condition 3. The same argument gives Condition 5. ♠
+
+
+                                         39
+6.2      Horizontal and Vertical Symmetrization
+Now that we have rotated our conﬁgurations slightly we will realize our
+symmetrization operation as the composition of two subsidiary operations,
+horizontal symmetrization and vertical symmetrization.
+
+Horizontal Symmetrization: Given an avatar X ′ ∈ Υ′ , there is a unique
+conﬁguration X ′′ , invariant under reﬂection in the y-axis, such that p′j and
+p′′j lie on the same horizontal line for j = 0, 1, 2, 3, and p′′0 lies on the right,
+and kp′′0 − p′′2 k = kp′0 − p′2 k. To get from X ′ to X ′′ we are just changing the
+ﬁrst coordinates of the points – i.e., we are moving the points horizontally.
+We call this horizontal symmetrization. In a straightforward way we see that
+horizontal symmetrization maps Υ′ into Υ′′ , the set of avatars p′′0 , p′′1 , p′′2 , p′′3
+such that
+   1. −512p′′2 , 512p′′0 ∈ [416, 498] × I16
+   2. −512p′′1 , 512p′′3 ∈ I0 × [348, 465].
+   3. p′′02 = p′′22 .
+Here is more justiﬁcation for the ﬁrst bound. Horizontal symmetrization
+replaces the ﬁrst coordinates p′01 , p′21 by the symmetric pair
+                                  p′ − p′21
+                                 ± 01       .
+                                       2
+Since 512p′01 ∈ [432, 498] and 512p′21 ∈ [−498, −400], the new positive ﬁrst
+coordinate lies in [416, 498].
+
+Vertical Symmetrization: Recall from §3.4 that K4 is the set of avatars
+which are symmetric with respect to reﬂections in the coordinate axes. Given
+a conﬁguration X ′′ ∈ Υ′′ there is a unique conﬁguration X ′′′ ∈ K4 such that
+p′′j and p′′′
+            j lie on the same vertical line for j = 0, 1, 2, 3. We call this oper-
+ation vertical symmetrization. All we are doing is sliding each pair (p′′0 , p′′2 )
+and (p′′1 , p′′3 ) rigidly up or down. Here X ′′′ = X ∗ from §3.4.
+
+6.3      Reduction to Three Lemmas
+Given an avatar X = (p0 , p1 , p2 , p3 ) deﬁne
+                                            1
+                       rij =                          .                             (68)
+                                kΣ (pi ) − Σ−1 (pj )k
+                                     −1
+
+
+                                           40
+Given a list L of pairs of points we deﬁne Rs (X, L) to be the sum of the
+                                                                          s     s
+Rs -potentials just over the pairs in L. E.g. Rs (X, {(0, 2), (0, 4)}) = r02 + r04 .
+    We call L good for s, and with respect to one of the operations, if the
+operation does not increase the value of Rs (X, L). We call L great if the
+operation strictly lowers Rs (X, L) unless the operation ﬁxes X. We mean to
+take the appropriate domains in all cases. Here are three more lemmas we
+prove below.
+Lemma 6.3 (B2) On Υ, {(0, 2), (0, 4), (2, 4)} and {(1, 3), (1, 4), (3, 4)} are
+good for all s ≥ 2 and with respect to symmetrization. Also, the union of
+these two lists is great.
+Lemma 6.4 (B3) On Υ′ , the lists {(0, 1), (1, 2)} and {(0, 3), (3, 2)} are both
+good for all s ≥ 2 and with respect to horizontal symmetrization.
+Lemma 6.5 (B4) on Υ′′ , the lists {(0, 1), (0, 3)} and {(2, 1), (2, 3)} are both
+good for all s ≥ 12 and with respect to vertical symmetrization.
+Proof of the Symmetrization Theorem: We will deduce the Sym-
+metrization Theorem from Lemmas B2,B3,B4. (Lemma B1 guarantees the
+Lemmas B3 and B4 are applied to the correct domains.) Note that all these
+lemmas are valid for any power law exponent s ≥ 12.
+   We have 10 = 6 + 4 terms in the energy formula we need to track under
+the symmetrization operation. Consider the following 6 terms.
+                      (0, 2), (0, 4), (2, 4), (1, 3), (1, 4), (3, 4)
+Lemma B2 says that each of the two sums corresponding to
+                 {(0, 2), (0, 4), (2, 4)},        {(1, 3), (1, 4), (3, 4)}
+is non-increasing under symmetrization.              Hence the 6-term sum is non-
+increasing under symmetrization.
+    The remaining 4 terms are
+                             (0, 1), (1, 2), (0, 3), (2, 3).
+Rotation from X to X ′ keeps all terms the same. Lemma B3 says that
+the sum of these 4 terms is non-increasing under horizontal symmetriza-
+tion X ′ → X ′′ . Lemma B4 says the same thing for vertical symmetrization
+X ′′ → X ′′′ = X ∗ . Moreover, the union of the two lists in Lemma B2 is great,
+so if X ∈/ K4 the decrease is strict. ♠
+
+
+                                             41
+6.4     Proof of Lemma B2
+           √
+Let s3 = 3/3. Inverse stereographic projection maps the triangle with
+vertices (±s3 , 0) and ∞ to an equilateral triangle on S 2 . Avatars in Υ satisfy
+
+                                           kp0 − p2 k kp1 − p3 k
+              kp0 k, kp1 k, kp2 k, kp3k,             ,           ∈ (s3 , 1).
+                                               2          2
+    Let (u, v) stand for either (0, 2) or (1, 3).
+
+   1. Let a > 0 be such that kpu −pv k/2 = s3 + a. Let −qu = qv = (s3 + a, 0).
+      The points qu , qv are symmetric w.r.t the y-axis. Also set au = av = a.
+
+   2. Choose bu , bv with 0 < bu ≤ au and 0 < bv ≤ av . Let ru = (−s3 − bu , 0)
+      and rv = (s3 + bv , 0). Note that kru − rv k ≤ kqu − qv k.
+
+Up to rotation about the origin, our symmetrization operation does the map
+(pu , pv ) → (ru , rv ) for suitable au , av , bu , bv . For our symmetrization operation
+we have the additional properties b0 = b2 = a and b1 = b3 , but we want to
+consider the more general case as part of our proof strategy.
+     Recall that pb is the image of p under inverse stereographic projection.
+Lemma B2 is implied by:
+
+              ru − rbv k−s + kb
+             kb               ru − (0, 0, 1)k−s + kb
+                                                   rv − (0, 0, 1)k−s ≤
+
+               pu − pbv k−s + kb
+              kb               pu − (0, 0, 1)k−s + kb
+                                                    pv − (0, 0, 1)k−s               (69)
+for all s ≥ 2, with equality iﬀ (ru , rv ) = (pu , pv ) up to rotation about the
+origin. We will establish this in two steps.
+
+Lemma 6.6 (B21) Let s ≥ 2 and
+
+                               pu − pbv k−s − kb
+                         As = kb               qu − qbv k−s ,
+
+      pu − (0, 0, 1)k−s + kb
+Bs = kb                    pv − (0, 0, 1)k−s − kb
+                                                qu − (0, 0, 1)k−s − kb
+                                                                     qv − (0, 0, 1)k−s .
+Then As , Bs ≥ 0, with equality iﬀ pu = qu and pv = qv up to a rotation.
+
+Proof: Note that if A2 > 0 then As > 0 for all s > 0. If B2 > 0 then the
+Convexity Lemma implies that Bs > 0 for all s > 2. The Convexity Lemma
+applies here because the last two terms in the expression for Bs are equal.
+
+
+                                              42
+   So, it suﬃces to prove that A2 , B2 > 0. Rotating pu , pv simultaneously
+about the origin does not change any of the quantities involved. To simplify
+the calculation we make such a rotation, so that
+
+    pu = (−x + h, y), pv = (x + h, y), qu = (−x, 0),           qv = (x, 0).    (70)
+
+We compute
+
+         h4 + y 2 (2 + 2x2 + y 2) + 2h2 (1 − x2 + y 2 )          y 2 + h2
+    A2 =                                                ,   B2 =          .    (71)
+                            16x2                                     2
+Since x ∈ (0, 1) we have A2 , B2 > 0 unless h = y = 0. ♠
+
+   Deﬁne
+
+                     qu − qbv k−s + kb
+    Fs (au , av ) = kb               qu − (0, 0, 1)k−s + kb
+                                                          qv − (0, 0, 1)k−s,   (72)
+
+Likewise deﬁne Fs (bu , bv ). This is the same expression with respect to rbu and
+rbv . Finally, deﬁne
+                         E(s) = Fs (au , av ) − Fs (bu , bv ).               (73)
+
+Lemma 6.7 (B22) For s ≥ 2 we have E(s) ≥ 0 with equality iﬀ bu = au
+and bv = av .
+
+Proof: We ﬁrst consider the case when av = bv and bu < au . With the
+ﬁle LemmaB22.m we compute that ∂F2 /∂au and −∂F−2 /∂au are both rational
+functions of au , av with all positive coeﬃcients. Therefore, we have E(2) > 0
+and E(−2) < 0.
+    Referring to §2.6.4, consider the sign sequence for E(s). When av = bv ,
+the expression E(s) is an exponential sum with 4 terms. When au = av = 0
+the points qbu , qbv and (0, 0, 1) make an equilateral triangle on a great circle.
+Hence, when au , av , bu , bv > 0 the point qbu is closer to (0, 0, 1) than it is to
+qbv both in its old location and in its new location. The inward motion of
+the point qu increases the shorter (corresponding spherical) distance and de-
+creases the longer (corresponding spherical) distance. More to the point, our
+move decreases the longer inverse-distance and increases the shorter inverse-
+distance. Thus the sign sequence for E(s) is +, −, −, +.
+    By Descartes’ Lemma, E(s) changes sign at most twice and also E(s) >
+0 when |s| is suﬃciently large. Since E(−2) < 0 we see that E changes
+
+                                         43
+sign on (−∞, −2). If E has a root in (2, ∞) then in fact E has at least 2
+roots (counted with multiplicity) because it starts and ends positive on this
+interval. But then E has at least 3 roots, counting multiplicity. This is a
+contradiction. Hence E(s) > 0 for s ≥ 2.
+    Interchanging the roles of u and v, we see that the same argument handles
+the case when au = bu and bv < av . Now consider the remaining case when
+bu < au and bv < av . Using the special cases we have already considered, we
+have
+                     Fs (au , av ) > Fs (au , bv ) > Fs (bu , bv ).
+This completes the proof. ♠
+
+   Lemmas B21 and B22 together prove that both lists are good. Moreover,
+equality for both lists occurs only when X ∈ K4 . Hence their union is great.
+
+6.5       Proof of Lemma B3
+The domain Υ′ is invariant under reﬂection in the X-axis followed by inter-
+changing the labels 1 and 3. Thanks to this symmetry, it suﬃces to prove
+Lemma B3 for the list {(0, 3), (3, 2)}. To simplify some of our notation, we
+set q0 = p′0 , q1 = p′3 , q2 = p′2 , and q0′ = p′′0 , q1′ = p′′3 , q2′ = p′′2 .
+    We introduce the notation q1 = (q11 , q12 ), etc. The horizontal symmetriza-
+tion operation is given by
+
+                              (q0 , q1 , q2 ) → (q0′ , q1′ , q2′ ),
+
+where
+          q − q                                                 q − q         
+            01   21                                                 21   01
+  q0′ =             , q02 ,     q1′ = (0, q12 ),          q2′ =             , q22 ,   (74)
+               2                                                       2
+Note that kq0′ − q1′ k = kq2′ − q1′ k. This means that the kind of inequality we
+are trying to establish has the form 2As ≤ B s + C s for choices of A, B, C
+which depend on the points involved. Therefore, by the Convexity Lemma,
+it suﬃces to prove that {(0, 1), (1, 2)} is good for the parameter s = 2.
+    Let D denote the set of triples of points (q0 , q1 , q2 ) ∈ (R2 )3 such that there
+is some q3 such that (q0 , q1 , q2 , q3 ) ∈ Υ′ . Most of our proof involves ﬁnding
+a concrete parametrization of a subset of R6 that contains D. Note that
+D is really a 5 dimensional set, because q22 = q02 . We will use parameters
+a, b, c, d, e to parametrize a subset of R6 that contains D.
+
+                                              44
+   We deﬁne
+                                      a(1 − t)     bt
+                             [a, b, t] =       +      .                    (75)
+                                         512      512
+Hence [a, b, ·] maps the interval [0, 1] onto the interval with endpoints a/512
+and b/512 (in some order). Given (a, b, c, d, e) ∈ [0, 1]5 and σ1 , σ2 ∈ {−, +}
+we deﬁne
+               r0 = ([+416, +498, a] + [0, 49, e], [0, 16σ1, b]);
+               r1 = ([0, 32σ2 , d], [348, 465, c]);                                 (76)
+               r2 = ([−416, −498, a] + [0, 49, e], [0, 16σ1, b]);
+
+We call this map φσ1 ,σ2 . In these coordinates, horizontal symmetrization is
+the map
+                          (a, b, c, d, e) → (a, b, c, 0, 0).             (77)
+We have two steps we need to take. First we really need to show that we
+have parametrized a superset of D. Second, we need to calculate the energy
+change as a function of a, b, c, d, e and check that it decreases.
+
+Lemma 6.8 (B31) We have
+
+        D ⊂ φ+,+ ([0, 1]5) ∪ φ+,− ([0, 1]5 ) ∪ φ−,+ ([0, 1]5 ) ∪ φ−,− ([0, 1]5 ).
+
+Proof: Recall that qi = (qi1 , qi2 ). Let Dij denote the set of possible coordi-
+nates qij that can arise for points in D. Thus, for instance
+
+                                D02 ⊂ [−16, 16]/512.
+
+Let Dij∗ denote the set of possible coordinates qij that can arise from the
+                                                              ∗
+union of our parametrizations. By construction Di2 ⊂ Di2        for i = 0, 1, 2
+               ∗
+and D11 ⊂ D11 . The only coordinates not controlled by b, c, d and the sign
+choices σ1 , σ2 are the ﬁrst coordinates q01 and q21 of q0 and q2 respectively.
+We now deal with these.
+   Remembering that q01 ≥ |q21 |, set x = 512q01 and y = 512q21 . Then
+
+             432 ≤ x ≤ 498,          −498 ≤ y ≤ −400,             x ≥ |y|.
+
+Deﬁne
+                                 x+y                 x−y
+                            t=       ,          u=       .
+                                  2                   2
+
+                                           45
+This gives (x, y) = (t + u, t − u). The inequalities above give t ∈ [0, 49] and
+u ∈ [416, 498]. Hence we can choose a, e ∈ [0, 1] so that
+                                    t                              u
+                    [0, 49, e] =       ,        [416, 498, a] =       ,
+                                   512                            512
+For these choices, the ﬁrst coordinates of r0 and r2 in our parametrization
+are precisely q01 and q21 . ♠
+
+   Using our coordinates above, we deﬁne
+
+                                         q0 − qb1 k−2 + kb
+                 F±,± (a, b, c, d, e) = kb               q2 − qb1 k−2 ,
+
+     Φ±,± (a, b, c, d, e) = num+ (F±,± (a, b, c, d, e) − F±,± (a, b, c, 0, 0)).   (78)
+Here q0 , q1 , q2 are the points which correspond to (a, b, c, d, e) under our map
+φ±,± and qb0 , qb1 , qb2 are their images under inverse stereographic projection.
+To ﬁnish our proof, we just have to show that Φ±,± (a, b, c, d, e) ≥ 0 on [0, 1]5 .
+The following lemma, and continuity, gives us this result.
+
+Lemma 6.9 (B32) For any sign choice, Φ±,± ≥ 0 on [0, 1]5 .
+
+Proof: We let Φa = ∂Φ/∂a, and likewise for the other variables. Iterating
+this notation, we let Φaa , etc., denote the second partials.
+    Let Φ be any of the 4 polynomials. The ﬁle LemmaB32.m computes that
+
+   1. Φ and Φd and Φe are zero when d = e = 0.
+
+   2. Φdd and Φee are weak positive dominant, hence nonnegative on [0, 1]5 .
+
+   3. Φd + 2Φe is weak positive dominant, hence nonnegative on [0, 1]5 .
+
+Let Qd ⊂ [0, 1]5 be the sub-cube where d = 0. Likewise deﬁne Qe . We ﬁx
+(a, b, c) and consider the single variable function φ(d) = Φ(a, b, c, d, 0). From
+Items 1 and 2 above, φ(0) = φ′ (0) = 0 and φ′′ (d) ≥ 0. Hence φ(d) ≥ 0 for
+d ≥ 0. Hence Φ ≥ 0 on Qe . A similar argument shows that Φ ≥ 0 on Qd .
+    Any point in (0, 1)5 can be joined to a point in Qd ∪ Qe by a line segment
+L which is parallel to the vector (0, 0, 0, 1, 2). From Item 3 above, Φ increases
+along such a line segment as we move out of Qd ∪ Qe . Hence Φ ≥ 0 on [0, 1]5 .
+♠
+
+
+                                           46
+6.6     Proof of Lemma B4
+The set Υ′′ is invariant under reﬂection in the Y -axis followed by inter-
+changing the labels 0 and 2, and under reﬂection in the X-axis followed by
+interchanging the labels 1 and 3. Thanks to these symmetries, it suﬃces to
+prove that {(0, 1), (0, 3)} is good for all s ≥ 12, and it suﬃces to consider the
+case when p′′02 ≥ 0. That is, the point p′′0 lies on or above the X-axis. For
+ease of notation set qk = p′′k and qk′ = p′′′    k . We are considering the case when
+q02 ≥ 0.
+     Let D be the set of conﬁgurations (q0 , q1 , q3 ) such that q02 ≥ 0 and
+(q0 , q1 , q2 , q3 ) ∈ Υ′′ when q2 is the reﬂection of q0 in the Y -axis. Let D± ⊂ D
+denote those conﬁgurations with ±(q12 + q32 ) ≥ 0. Obviously D = D+ ∪ D− .
+     The sets D± are 4-dimensional subsets of (R2 )3 . We parametrize a su-
+perset of D± much as we did in the proof of Lemma B3. As in Equation 75
+we deﬁne
+                                             (1 − t)a    bt
+                                 [a, b, t] =          +     .
+                                               512      512
+Given (a, b, c, d) ∈ [0, 1]4 and σ ∈ {+, −} we deﬁne
+                     r0 = ([416, 498, b], [0, 16, d]);
+                     r1 = (0, −[348, 465, a] + [0, 59σ, c]);                     (79)
+                     r3 = (0, +[348, 465, a] + [0, 59σ, c]);
+We call this map φσ . In these coordinates, the symmetrization operation is
+(a, b, c, d) → (a, b, 0, 0).
+Lemma 6.10 (B41) D± ⊂ φ± ([0, 1]4 ).
+
+Proof: This is just like the proof of Lemma B31. The only non-obvious
+point is why every pair (q12 , q32 ) is reached by the map φ± . The essential
+point is that for conﬁgurations in D± we have 512|q12 + q32 | ≤ 2 × 59. ♠
+
+   Following the same idea as in the proof of Lemma B3, we deﬁne
+   Fs,± (a, b, c, d) = kΣ−1 (r0 ) − Σ−1 (r1 )k−s + kΣ−1 (r0 ) − Σ−1 (r3 )k−s ,   (80)
+            Φs,± (a, b, c, d) = num+ (Fs,± (a, b, c, d) − Fs,± (a, b, 0, 0)).    (81)
+We can ﬁnish the proof by showing that Φ2,+ ≥ 0 and Φ12,− ≥ 0 on [0, 1]4 .
+The Convexity Lemma then takes care of all exponents greater than 2 on
+D+ and all exponents greater than 12 on D− . Notice the asymmetry in the
+calculation. The (+) side is much less delicate.
+
+                                           47
+Lemma 6.11 (B42) Φ2,+ ≥ 0 on [0, 1]4.
+
+Proof: Let Φ = Φ2,+ . Let Φ|c=0 denote the polynomial we get by setting
+c = 0. Etc. Let Φc = ∂Φ/∂c, etc. The Mathematica ﬁle LemmaB42.m com-
+putes that Φ|c=0 and Φ|d=0 and Φc + Φd are weak positive dominant. Hence
+Φ ≥ 0 when c = 0 or d = 0, and the directional derivative of Φ in the direc-
+tion (0, 0, 1, 1) is non-negative. Hence Φ ≥ 0 on [0, 1]4 . ♠
+
+
+Lemma 6.12 (B43) Φ12,− ≥ 0 on [0, 1]4 .
+
+Proof: The ﬁle LemmaB43.m has the calculations. Let Φ = Φ12,− . This
+monster has 102218 terms.
+
+Step 1: Let M denote the maximum coeﬃcient of Φ. We let Φ∗ be the
+polynomial we get by taking each coeﬃcient C of Φ and replacing it with
+ﬂoor(1010 C/M). Note that if Φ∗ is nonnegative on [0, 1]4 then so is Φ.
+
+Step 2: Now Φ∗ has 37760 monomials in which the coeﬃcient is −1. We
+check that each such monomial is divisible by one of c2 or d2 or cd. Let
+Ψ = Φ∗∗ − 37760(c2 + d2 + cd), where Φ∗∗ is obtained from Φ∗ by setting
+all the (−1) monomials to 0. We have Ψ ≤ Φ∗ on [0, 1]4 . Hence, if Ψ is
+non-negative on [0, 1]4 then so is Φ∗ . The polynomial Ψ has 5743 terms.
+
+Step 3: We check that Ψaaa is WPD and hence non-negative on [0, 1]4 .
+This massive calculation reduces us to showing that the restrictions Ψ|a=0
+and Ψa |a=0 and Ψaa |a=0 are all non-negative on [0, 1]3 . Consider
+                       f |c=0,      f |d=0      4fc + fd ,                  (82)
+We show that all three functions are WPD when either f = Ψa |a=0 or
+f = Ψaa |a=0 . This shows that Ψa |a=0 and Ψaa |a=0 are non-negative on [0, 1]3 .
+Also, we show that the ﬁrst two functions are WPD when f = Ψ|a=0 .
+
+Step 4: Let f = Ψ|a=0 and g = 4fc + fd . We claim that g ≥ 0 on [0, 1]3 .
+We check that gd is WPD and hence non-negative on [0, 1]3 . This reduces us
+to showing that h = g|d=0 is non-negative on [0, 1]2 . Here h is a 2-variable
+polynomial in b, c. Referring to the operation in §2.6, we check that the two
+subdivisions Sb,0 (h) and Sb,1 (h) are WPD. This proves that h ≥ 0 on [0, 1]2 . ♠
+
+
+                                       48
+7     Symmetric Conﬁgurations
+Reading Guide: This chapter is for Reader 4. We prove the Critical Theo-
+rems from §3.5. We use the notation from §3.5. This proof is rather technical
+and it appears to be ad hoc. However, I did extensive numerical investiga-
+tions of what was going on with these functions before looking for a rigorous
+proof.
+
+7.1    Critical Theorem I
+As in Equation 22, we write (z, z) = σ(x, y). Let φ : [0, 1]2 → Ψ♯4 be the aﬃne
+map which scales the coordinates by a factor of 1/64. We use coordinates
+a, b on [0, 1]2 so that (x, y) = φ(a, b).
+    For any rational function F : Ψ♯4 → R we deﬁne
+                                    num+ ((F − F ◦ σ) ◦ φ)
+                     NF (a, b) =                           .              (83)
+                                           (a − b)2
+See §2.6.3. For all the choices of F we make, NF will be a polynomial.
+   Recall that Σ−1 (p4 ) = (0, 0, 1), and deﬁne
+                                              1
+                         rij =                             .              (84)
+                                 kΣ−1 (pi ) − Σ−1 (pj )k
+Note that rijs is a rational function when s is an even integer.
+   Let Rs (x, y) be the Rs -energy of the avatar represented by (x, y). We
+write Rs (x, y) = Gs (x, y) + Hs (x, y), where
+                       s     s                s      s      s
+                 Gs = r02 + r13 ,      Hs = 2r04 + 2r14 + 4r01 .          (85)
+
+Lemma 7.1 (C1) Gs − Gs ◦ σ ≥ 0 on Ψ♯4 × (2, ∞). Equality happens only
+for conﬁgurations which are FPs.
+
+Proof: The ﬁle LemmaC1.m computes that NG2 is a WPD polynomial. Hence
+Gs − Gs ◦ σ ≥ 0 for s = 2. Let ζ = σ(ζ). With the obvious notation, notice
+that r02 = r 13 . Given this fact, and the form of Gs , we now see from the
+Convexity Lemma that our result extends from s = 2 to all s > 2. Finally, if
+ζ is not an FP, then the strict inequality part of the Convexity Lemma gives
+us Gs (ζ) > Gs (ζ) for s > 2. ♠
+
+
+                                         49
+Remark: We do not care about results for the value s = 2 in this chapter,
+but sometimes it is useful to do our calculations at this value to establish
+results we care about for larger s.
+
+    To ﬁnish the proof, we need to show
+Lemma 7.2 (C2) Hs − Hs ◦ σ ≥ 0 on Ψ♯4 × [14, 16].
+    We ﬁrst prove two smaller lemmas and then deduce Lemma C2.
+    We will suppose, for the sake of contradiction, that there exists some
+(x, y) ∈ Ψ♯4 and some s0 ∈ [14, 16] such that
+
+                         h(s0 ) = Hs0 (x, y) − Hs0 (z, z) < 0.                       (86)
+
+Perturbing slightly, we can assume that (x, y) lies in the interior of Ψ♯4 . We
+study the single-variable function h. The idea is to use Descartes’ Lemma
+from §2.6.4 to get a contradiction. We ﬁrst need some preliminary results.
+
+Lemma 7.3 (C21) h has at least 3 roots in [2, 16].
+
+Proof: The ﬁle LemmaC21.m computes that −NH2 and NH14 and NH16 are
+all WPD polynomials. Hence h(2) < 0 and h(14) > 0 and h(16) > 0. Given
+our assumption, Equation 86, we have h(s0 ) < 0. So, we see by the Inter-
+mediate Value Theorem that h has roots in each interval (2, 14) and (14, s0 )
+and (s0 , 16). Hence h has at least 3 roots in [2, 16]. ♠
+
+   Let (p0 , p1 , p2 , p3 ) and (p′0 , p′1 , p′2 , p′3 ) respectively be the conﬁgurations
+corresponding to (x, y) and (z, z) = σ(x, y). Without necessarily ordering
+the terms so that their bases occur in order of size, we have
+
+                           s       ′ s      s      s       ′ s
+                 h(s) = +2r04 − 4(r04 ) + 2r14 + 4r01 − 4(r01 ).                     (87)
+   The next result gives us control on the ordering of these terms. For
+notational convenience, we set r0 = r04 and r1 = r14 and r0′ = r04
+                                                                 ′
+                                                                   .
+                                   √
+Lemma 7.4 (C22) r0 , r1 , r0′ < 1/ 2 < r01 , r01
+                                              ′              ′
+                                                 and r01 < r01 .
+
+Proof: We have x, y, z ∈ (0, 1). We compute
+              1 − x2                        1 − y2                            1 − z2
+(1/2)−r02 =          > 0,     (1/2)−r12 =          > 0,     (1/2)−(r0′ )2 =          > 0,
+                 4                            4                                 4
+
+                                            50
+                       (1 − x2 )(1 − y 2 )                               (1 − z 2 )2
+   (r01 )2 − (1/2) =                       > 0,         ′ 2
+                                                      (r01 ) − (1/2) =               > 0.
+                          4(x2 + y 2 )                                      8z 2
+ This proves the ﬁrst statement. For the second statement, LemmaC22.m com-
+                                                   ′
+putes that −Nr01 2 is a WPD polynomial. Hence r
+                                                   01 ≥ r01 . If we really had
+ ′
+r01 = r01 , then Equation 87 would only have 3 terms. There would then be
+at most 2 sign changes and Lemma 7.3 would contradict Descartes’ Lemma.
+                     ′
+We conclude that r01   > r01 . ♠
+
+                                                 ′ s
+    Since the largest term in Equation 87 is −4(r01 ) we see that h vanishes for
+some s > 16. Combining this with Lemma 7.3 and the fact that h(16) > 0,
+we see that h changes sign 4 times on [2, ∞). This is only possible if the
+sign sequence is − + − + −. But this is impossible because there are three
+pluses and two minuses. We have a contradiction. The only way out is that
+h ≥ 0 on [14, 16]. This proves Lemma C2 and thereby ﬁnishes the proof of
+the Critical Theorem I.
+
+7.2    Critical Theorem II modulo Lemma C3
+                                                              2
+Derivative
+         √ Bounds: As above, we identify Ψ4 with a square in R . The
+point (1, 3/3), which is outside Ψ4 , names the TBP. We deﬁne
+                                                  √
+                   Θ(s, x, y) = Rs (x, y) − Rs (1, 3/3).         (88)
+
+Here we are comparing the Rs -energy of an avatar in Ψ4 to the Rs energy
+of the TBP. Let Θx be the partial derivative of Θ with respect to x, etc. In
+§7.3 we establish the following bound.
+
+Lemma 7.5 (C3) |Θxx |, |Θyy | ≤ 4 and |Θss | ≤ 1/64 on Ψ4 × [13, 16].
+Blocks: We say that a block is a rectangular solid of the form
+
+                           X = I × Q ⊂ [0, 16] × [0, 1]2 .                              (89)
+
+where Q is a square and I is an interval. We deﬁne |X|1 to be the length of
+I and |X|2 to be the side length of Q. Let v(X) denote the vertex set of X.
+
+Lemma 7.6 For any block X ⊂ [13, 16] × Ψ4 we have
+                                                   |X|2          
+                                                       1
+                         min Θ ≥ min Θ −                   + |X|22 .
+                          X         v(X)            512
+
+                                            51
+Proof: Write I = [s0 , s1 ] and Q = [x0 , x1 ]×[y0 , y1 ]. Choose a point (s, x, y) ∈
+X = I × Q. Taylor’s Theorem with remainder (applied at the point of [a, b]
+where f is minimized) implies that for any function f : [a, b] → R and any
+x ∈ [a, b] we have
+                                                     1
+                f (x) ≥ min(f (a), f (b)) −            max |f ′′ | × |a − b|2 .
+                                                     8 [a,b]
+Applying this result 3 times and using Lemma C3 we have
+                                      |I|2                        |I|2 |X|22
+    Θ(s, x, y) ≥ min Θ(si , x, y) −        ≥ min Θ(si , xj , y) −     −      ≥
+                    i                 512     i,j                 512   2
+                              |I|2 |X|22 |X|22           |X|21
+       min Θ(si , xj , yk ) −     −     −      = min Θ −       − |X|22.
+       i,j,k                  512   2     2      v(X)     512
+This completes the proof. ♠
+
+Verifying Inequalities: Suppose we want to establish an inequality like
+                                       a p  c
+                                      ( )q < ,
+                                       b    d
+where every number involved is a positive integer. This inequality is true iﬀ
+
+                                   bp cq − ap dq > 0.
+
+We check this using exact integer arithmetic. The same idea works with (>)
+in place of (<). We call this the expanding out method .
+    More generally, we will want to verify inequalities like
+                             10
+                             X                 10
+                                               X   −s/2
+                                   b−s
+                                    i −           ai    > C.                      (90)
+                             i=1               i=1
+
+where all ai belong to the set {2, 3, 4}, and bi , C, s are all rational. More
+speciﬁcally s ∈ [13, 15+ ] will be a dyadic rational and C will be positive. The
+expression on the left will be E s (p) − E s (p0 ) for various choices of p, and the
+constant C is related to the error term we deﬁne below.
+   Here is how we handle expressions like this. For each index i ∈ {1, ..., 10}
+we produce rational numbers Ai and Bi such that
+                                    −s/2
+                           Ai > ai         ,          Bi < b−s
+                                                            i .                   (91)
+
+                                               52
+   We use the expanding out method to check these inequalities. We then
+check that
+                         X10      10
+                                  X
+                             Bi −    Ai > C.                       (92)
+                            i=1          i=1
+
+This last calculation is again done with integer arithmetic. Equations 91
+and 92 together imply Equation 90. Logically speaking, the way that we
+produce the rational Ai and Bi does not matter, but let us explain how we
+                                                −s/2
+ﬁnd them in practice. For Ai we compute 232 ai       and round the result up
+                                                     32
+to the nearest integer Ni . We then set Ai = Ni /2 . We produce Bi in a
+similar way, except that we round down rather than round up. When we
+have veriﬁed Equation 90 in this manner we say that we have used the ratio-
+nal approximation method to verify Equation 90. We will only need to make
+veriﬁcations like this on the order of 20000 times.
+
+The Grading Step: We say that a rational number p/q is dyadic if q is a
+power of 2. We say that a block, deﬁned above, is dyadic if all coordinates
+of all the block vertices are dyadic rationals.
+    We perform the following pass/fail evaluation of X.
+
+  1. If I ⊂ [0, 13] or I ⊂ [15+ , 16] or Q ∩ Ψ4 = ∅, we pass X because X is
+     irrelevant to the calculation.
+
+  2. If Q ∩ Ψ4 6= ∅ but Q 6⊂ Ψ4 , we fail X.
+  3. If s0 ≥ 15 and Q ⊂ Ψ♯4 we pass X.
+
+  4. If s0 < 13 and s1 > 13 we fail X because we don’t want to make any
+     computations which involve exponents less than 13.
+
+  5. If X has not been passed or failed, we try to use the rational approxi-
+     mation method to verify that
+
+                             Θ(v) > |X|21 /512 + |X|22
+
+     for each vertex v of X. If we succeed at this, then we pass X. Otherwise
+     we fail X.
+
+   To prove the Critical Theorem II it suﬃces to ﬁnd a partition of
+
+                                  [0, 16] × [0, 1]2
+
+                                         53
+into blocks which all pass the evaluation.
+
+Subdivision: Let X = I × Q. Here is the rule we use to subdivide X:
+If 16|X|2 > |X|1 we subdivide X along Q dyadically, into 4 pieces. Other-
+wise we subdivide X along I, into two pieces. This method takes advantage
+of the lopsided form of Lemma C22 and produces a small partition.
+
+Running the Algorithm: We perform the following algorithm.
+  1. We start with a list L of blocks. Initially L has the single member
+     [0, 16] × [0, 1]2 .
+
+  2. We let B be the last block on L. We grade B. If B passes, we delete
+     B from L. If L = ∅ then HALT. If B fails, we delete B from L and
+     append to L the subdivision of B. Then we go back to Step 2.
+   For the calculation, I used the Java program in 4SymmetricConﬁgs/Main.
+When I run the algorithm, it halts with success after 21655 steps and in about
+1 minute. The partition it produces has 14502 blocks.
+   This establishes the Critical Theorem II modulo the proof of Lemma C3.
+In the next section we prove Lemma C3 and also some derivative bounds
+needed for the Critical Theorem III.
+
+7.3     Critical Theorem III
+Let Θ be the function from the previous section.
+
+Lemma 7.7 (C31) On [13, 16] × Ψ4 we have Θxx , Θyy , Θxy > 0.
+
+Proof: We prove this for Θxx and Θxy . The case of Θyy follows from this
+and symmetry. Setting u = s/2 we compute
+
+      E s (x, y) = A(x, s) + A(y, s) + 2B(x, s) + 2B(y, s) + 4C(s, x, y),         (93)
+
+             A(x) = a(x)u ,       B(x) = b(x)u ,        C(x) = c(x)u ,
+                 (1 + x2 )2            1 + x2               (1 + x2 )(1 + y 2 )
+        a(x) =                b(x) =            c(x, y) =
+                   16x2                  4                     4(x2 + y 2)
+Hence
+                  Θxx = Axx + 2Bxx + 4Cxx ,          Θxy = 4Cxy .                 (94)
+
+                                         54
+For each choice of F = A, B, C we have
+ Fxx = u(u − 1)f u−2 fx2 + uf u−1 fxx ,   Cxy = u(u − 1)cu−2 cx cy + ucu−1 cxy . (95)
+
+Our notation is such that f = a when F = A, etc.
+  We compute
+              3 + x4                1                  (1 − y 4 )(3x2 − y 2)
+      axx =          > 0,      bxx = ,         cxx =                         ≥ 0.
+                8x4                 2                      2(x2 + y 2)3
+         x(y 4 − 1)               y(x4 − 1)               2xy(1 + x2 y 2 )
+ cx =                 ≤ 0, c y =              ≤ 0, c xy =                  > 0.
+        2(x2 + y 2 )2            2(x2 + y 2)2               (x2 + y 2)3
+Equation 95 combines with all this to prove that Θxx > 0 and Θxy > 0 on
+[13, 16] × Ψ4 . ♠
+
+Proof of Statement 3 of the Critical Theorem III: We actually prove a
+broader result. Let s ∈ [13, 16]. We know by Lemma C31 that all the second
+partials of Θ are positive at each point of Ψ♯8 for this value of s. But then
+the restriction of Θ to Ψ♯8 , at this parameter s, is a strictly convex function.
+This shows that for each s ∈ [13, 16] the restriction of Θ to Ψ♯8 has a unique
+minimizer. In particular, this is true on the smaller interval (‫ש‬, 15+ ]. ♠
+
+Proof of Lemma C3: We keep the notation from the proof of Lemma
+C31. We ﬁrst consider Θxx . We already know Θxx > 0 on our domain. An
+easy exercise in calculus shows that f ∈ (0, 3/5) on Ψ4 for each f = a, b, c.
+From this bound, we see that the expression in Equation 95 is decreasing as
+a function of u for u ≥ 6. (Recall that u = s/2.) Hence it suﬃces to prove
+that 4 − Θxx ≥ 0 on {12} × [43/64, 1]2.
+    We deﬁne φ(t) = (43/64)(1 − t) + t. The ﬁle LemmaC3.m computes that
+for s = 12 the polynomial Φ = num+ (4 − Θxx ◦ φ) is WPD and hence non-
+negative on [0, 1]2 . Hence 4 − Θxx ≥ 0 when s = 12 and (x, y) ∈ Ψ4 . The
+same bound for Θyy follows from symmetry.                   √ √
+    Now we consider Θss . Let ψ(s, b) = b−s . Let β = (1.3, 2, 3) and also
+let γ = (440, 753, 4184). We ﬁrst establish the following bound:
+
+           0 < max ψss (s, b) ≤ 1/γj ,         j = 1, 2, 3,        ∀s ≥ 13.         (96)
+               b≥βj
+
+
+As a function of s, and for b > 1 ﬁxed, ψss (s, b) = b−s log(b)2 is decreasing.
+Hence, it suﬃces to prove Equation 96 when s = 13. Choose b ≥ 1.3.
+
+                                          55
+The equation ψssb (13, b) = 0 has its unique solution in [1, ∞) at the value
+b = exp(2/13) < 1.3. Moreover, the function ψss (13, b) tends to 0 as b →
+∞. Hence the restriction of the function b √  → ψ√ss (13, b) to [b, ∞) takes its
+maximum value at b. Evaluating at b = 1.3, 2, 3 we get Equation 96.
+   For x, y ∈ [43/64, 1] we easily check the inequalities
+
+                a(x)−1 ≥ 3,     b(x)−1 ≥ 2,      c(x, y)−1 ≥ (1.3)2 .
+
+The quantities on the left are the reciprocals of the functions a, b, c deﬁned
+in the proof of Lemma C31; they are the square distances of the various
+pairs of points in the corresponding conﬁguration on S 2 . From this analy-
+sis we conclude that the 10 distances associated to a 5-point conﬁguration
+parametrized
+       √      by a point in Ψ4 are at least 1.3,
+                                              √ and at least 6 of them are at
+least 2, and at least 2 of them are at least 3. The same obviously holds
+for the TBP.
+    Now, 10 of the 20 terms comprising Θss (s, x, y) are positive and 10 are
+negative. Also, for the terms of the same sign, all 10 of them are less than
+1/440, and at least 6 of them are less than 1/753, and at least 2 of them
+are less than 1/4184. Hence, by Equation 96, we have the ﬁnal bound
+|Θss | ≤ (4/440) + (4/753) + (2/4184) < 1/64. ♠
+
+    With the proof of Lemma C3, we have ﬁnished the proof of the Critical
+Theorem II.
+    All that remains is to prove Statements 1 and 2 of the Critical Theorem
+III. We ﬁrst prove the derivative bounds we need for this and then we give
+the ﬁnal argument. Let
+                                      h 55 56 i
+                                   I=     ,    .                                 (97)
+                                        64 64
+Lemma 7.8 (C4) Θtts (15, t, t) < 0,             ∀t ∈ I.
+
+   The ﬁle LemmaC4.m does the calculations for this proof. Because the s-
+energy of the TBP does not depend on the t-variable, we have
+
+ Θstt (15, t, t) = 2Astt |s=15 + 4Bstt |s=15 + 4Cstt |s=15 := α(t) + β(t) + γ(t). (98)
+
+   We write f ∼ f ∗ if
+                        f
+                           = 2u tv (1 + t2 )w (2 + t2 + t−2 )x
+                        f∗
+
+                                         56
+for exponents u, v, w, x ∈ R. In this case, f and f ∗ have the same sign.
+
+Step 1: Taking (u, v, w, x) = (−14, 0, 11/2, 0) we have β ∼ −β ∗ ,
+
+ β ∗ (t) = (−2 + 30 log(2)) + t2 (−58 + 420 log(2)) − 15(1 + 14t2 ) log(1 + t2 ).
+
+   Noting that
+
+             0.69 < log(2) < 0.7,       log(1 + t2 ) < log(2) < 0.7,
+
+we have
+                   β ∗ (t) > 18.7 + 231.8t2 − 10.5(1 + 14t2 ).
+Hence
+                           β ∗ (t) > 8.2 + 84.8t2 > 0.
+Therefore β < 0 on I.
+
+Step 2: Taking (u, v, w, x) = (−41/2, −16, 12, 1/2) we have γ ∼ −γ ∗ . Here
+
+
+ γ ∗ (t) = (−31 + 360 log(2)) + t2 (56 − 585 log(2)) + t4 (−29 + 315 log(2))+
+
+
+                    15(−8 + 13t2 − 7t4 ) log(2 + t2 + t−2 ).
+We will explain the meaning of the underlined term below.
+  We have γ ∗ (55/64) > 24 . Next we show that γt∗ > −210 on I. We have
+
+               P (t) = −8 + 13t2 − 7t4 ,      q(t) = 2 + t2 + t−2 .
+
+   On I ⊂ (0, 1) we have P < 0 and P ′ > 0 and q > 1 and q ′ < 0. Hence
+
+                        d                           q′
+                           (P log q) = P ′ log q + P > 0.
+                        dt                          q
+   Also, the t4 term has positive derivative on I. Thus the underlined t2
+term is the only term in γ ∗ having negative derivative on I. This gives us
+our estimate γt∗ > −210 on I. Since I has length 2−6 , the function γ ∗ cannot
+decrease by more than 24 as we move from 55/64 to any other point of I.
+Hence γ ∗ > 0 on I, and therefore γ < 0 on I.
+
+
+                                       57
+Step 3: Taking (u, v, w, x) = (−29, −14, 10, 3/2) we have α ∼ −α∗ , where
+         α∗ (t) = γ ∗ (t) + δ ∗ (t),   δ ∗ (t) = 15 log(2) (8 − 13t2 + 7t4 ).
+   Setting u = t2 , the quadratic 7u2 − 13u + 8 has discriminant
+                              132 − 4 · 7 · 8 = −55 < 0.
+Since its leading coeﬃcient is positive, it is positive for all u. Hence δ ∗ (t) > 0
+on I.
+   From Step 2 we already know that γ ∗ (t) > 0 on I. Therefore α∗ (t) > 0
+on I. Hence α < 0 on I. ♠
+
+Lemma 7.9 For any ξ ∈ Ψ♯8 let Θ(s, ξ) = E s (ξ) − E s (ξ0 ). Then Θs < 0 for
+s ∈ [15, 15+].
+Proof: Let t0 = 55/64 be the left endpoint of the interval I. We compute
+that
+              Θst (15, t0 , t0 ) < 0, Θs (15, t0 , t0 ) < −2−7 .    (99)
+The previous lemma now tells us that
+                   d
+                     Θst (15, t, t) = Θtts < 0,  ∀t ∈ I.                        (100)
+                  dt
+The last two equations therefore combine to show that
+                         Θs (15, t, t) < −2−7 .      ∀t ∈ I.                    (101)
+    We also have the bound |Θss | ≤ 2−6 on [13, 16] × Ψ4 . Hence
+                                                      25
+                      |Θss | × |15+ − 15| ≤ 2−6 ×        < 2−7 .      (102)
+                                                     512
+Hence Θs (s, t, t) varies by less than 2−7 as s ranges in [15, 15+ ]. Hence
+Θs (s, t, t) < 0 for all s ∈ [15, 15+ ] and all t ∈ I. ♠
+
+Proof of Statements 1 and 2 of the Critical Theorem III: By the Criti-
+cal Theorem II, we have Θ(15, ∗) > 0 on Ψ♯8 . We compute Θ(15+ , x, x) < 0 for
+x = 445/512 ∈ [55, 56]/64. Combining this with Lemma 7.9, we see (by con-
+tinuity and compactness) that there exists a smallest parameter ‫( ∈ ש‬15, 15+ )
+such that Θ(‫ש‬, p∗ ) = 0 for some p∗ ∈ Ψ♯8 . For s > ‫ש‬, Lemma 7.9 now says
+that Θ(s, p∗ ) < 0. This establishes Statements 1 and 2 of the Critical Theo-
+rem III. ♠
+
+
+                                          58
+8     The Energy Theorem
+Reading Guide: This chapter is for Readers 5 and 6. For Reader 5, we
+prove the Energy Theorem in §9. For Reader 6, we use the Energy Theorem
+in our big computation in §10.
+
+8.1     Background Deﬁnitions
+We ﬁrst give some background deﬁnitions and then we give our main result.
+
+Energy Hybrids: Let Γ1 = −G1 . We say that an energy hybrid is a
+potential of the form
+                m
+                X
+ F = c1 Γ 1 +         ck G k ,    Gk (r) = (4 − r 2 )k ,   c1 , ..., cm ∈ N ∪ {0}. (103)
+                k=2
+
+Remark: For applications, we only have one instance where c1 > 0. This
+is for the potential F = G5 − 25G1 = 25Γ1 + G5 . In this case, c1 = 25 and
+c5 = 1 and all other terms are 0. Also, everything works for real coeﬃcients
+but we only care about the integer case.
+
+   We normalize our avatars so that p0 lies on the positive X-axis. In this
+way, p02 = 0 and we just drop this coordinate entirely. We then string out
+the remaining coordinates and thereby identify an avatar with a point in
+R7 = R × (R2 )3 . Thus we think of the potential E F as a function on R7 .
+
+Blocks: We deﬁne a block to be a product of the form
+
+                                 B = Q0 × Q1 × Q2 × Q3 ,                          (104)
+
+where Q0 is a segment in [0, ∞) and Q1 , Q2 , Q3 are squares with sides parallel
+to the coordinate axes. We call Q0 , Q1 , Q2 , Q3 the components of the block.
+    We say that B is r-acceptable if, for all i = 1, 2, 3, the following is true.
+
+    • Qi ⊂ [−r, r]2 .
+
+    • Qi is contained in a closed quadrant of R2 .
+
+We say that B is acceptable if it is (3/2)-acceptable.
+
+
+                                              59
+8.2     The Main Result
+We let Q denote the set of components of acceptable blocks. We also let
+{∞} be a member of Q. We let v({∞}) = {∞}. Then Q• in this case is
+{(0, 0, 1)}.
+   We ﬁrst deﬁne 4 basic measurements we take of members in Q.
+
+0. The Flat Approximation: Let v(Q) denote the set of vertices of a
+square or segment Q. Given Q ∈ Q we deﬁne
+
+                          Q• = Convex Hull(Σ−1 (v(Q)))                      (105)
+
+Q• is either the point (0, 0, 1), a chord of S 2 or else a convex planar quadri-
+lateral with vertices in S 2 that is inscribed in a circle. We let d• be the
+diameter of Q• . The quantity d2• is a rational function of the vertices of Q.
+
+1. The Hull Approximation Constant: We think of Q• as the linear
+approximation to
+                        b = Σ−1 (Q).
+                        Q                                  (106)
+                                                                     b
+The constant we deﬁne here turns out to measure the distance between Q
+and Q• . When Q = {∞} we deﬁne δ(Q) = 0. Otherwise, let
+
+                                          d2   (d2 )2
+                              χ(D, d) =      +        .                     (107)
+                                          4D   4D 3
+This weird function turns out to be an upper bound to a more geometrically
+meaningful non-rational function that computes the distance between a chord
+of length d of a circle of diameter D and the arc of the circle it subtends.
+    When Q is a segment we deﬁne
+
+                              δ(Q) = χ(2, kb
+                                           q1 − qb2 k).                     (108)
+
+Here q1 , q2 are the endpoints of Q. When Q is a square we deﬁne
+
+      δ(Q) = max(s1 , s3 ) + max(s2 , s4 ),      sj = χ(1, kb
+                                                            qj − qbj+1k).   (109)
+
+Here q1 , q2 , q3 , q4 are the vertices of Q and the indices are taken cyclically.
+These are rational computations because χ(1, d) and χ(2, d) are polynomial
+in d2 .
+
+
+                                          60
+2. The Dot Product Estimator: By way of motivation, we point out
+that if V1 , V2 ∈ S 2 then
+
+                         Gk (kV1 − V2 k) = (2 + 2V1 · V2 )k .
+
+     Now suppose that Q1 , Q2 ∈ Q. We set δj = δ(Qj ). Given any p ∈ R2 ∪∞
+let pb = Σ−1 (p). Deﬁne
+
+               Q1 · Q2 = max(b
+                             q1i · qb2j ) + (τ ) × (δ1 + δ2 + δ1 δ2 ).    (110)
+                             i,j
+
+
+Here {q1i } and {q2j } respectively are the vertices of Q1 and Q2 . The constant
+τ is 0 if one of Q1 or Q2 is {∞} and otherwise τ = 1. Finally, we deﬁne
+
+                           T (Q1 , Q2 ) = 2 + 2(Q1 · Q2 ).                (111)
+
+3. The Local Error Term: For Q1 , Q2 ∈ Q and k ≥ 2 we deﬁne
+                                 1
+                  ǫk (Q1 , Q2 ) = k(k − 1)T k−2d21 + 2kT k−1 δ1 ,         (112)
+                                 2
+                d1 = d• (Q1 ),      δ1 = δ(Q1 ),      T = T (Q1 , Q2 ).
+When k = 1 we deﬁne
+                                   ǫ1 (Q1 , Q2 ) = 2δ1 .                  (113)
+   We mention two features of this quantity:
+
+   • In general, ǫk (Q1 , Q2 ) 6= ǫk (Q2 , Q1 ).
+
+   • When Q1 = {∞} we have d1 = δ1 = 0. So, ǫk ({∞}, Q2 ) = 0.
+
+    We will explore the geometry of the expression ǫk (Q1 , Q2 ) in the next
+chapter. Here is a brief geometric explanation of this quantity. The ﬁrst term
+on the right in Equation 112 comes from the analysis of the ﬂat approximation
+and the second term comes from the analysis of the diﬀerence between the
+ﬂat approximation and the actual subset of the sphere.
+
+
+
+
+                                            61
+4. The Global Error Estimate: We always set Q4 = {∞}. Given a block
+B = Q0 × Q1 × Q2 × Q3 let
+                3
+                X                                           X
+  ERRk (B) =          ERRk (B, i),         ERRk (B, i) =           ǫk (Qi , Qj ).   (114)
+                i=0                                         j6=i
+
+
+In the last sum, j ∈ {0, 1, 2, 3, 4} − {i}. More generally, when
+                                             m
+                                             X
+                              F = c1 Γ 1 +         ck G k
+                                             k=2
+
+is as in Equation 103, we deﬁne
+                 3
+                 X                                          m
+                                                            X
+   ERRF (B) =           ERRF (B, i),       ERRF (B, i) =           ck ERRk (B, i)
+                  i=0                                       k=1
+                                                                                    (115)
+   We prove the following result in the next chapter.
+
+Theorem 8.1 (Energy) Let B be an acceptable block. Let F be an energy
+hybrid. Then
+
+                   min E F (p) ≥ min E F (p) − ERRF (B).
+                   p∈B            p∈v(B)
+
+
+Remark: Recall that acceptable blocks are 3/2-acceptable. Referring to
+Equation 109, our proof of the Energy Theorem for r-acceptable blocks works
+with χ(f (r), d) in place of χ(1, d) where f (r) = 4/(1 + r 2 ). For r = 3/2 we
+could have used 16/13 in place of 1 but we wanted to keep it simple.
+
+
+
+
+                                       62
+9     Proof of the Energy Theorem
+Reading Guide: This chapter is for Reader 5.
+
+9.1    Guide to the Proof
+Our proof of the Energy Theorem splits into two halves, an algebraic part
+and a geometric part. The geometric part establishes a local result in terms
+of the Local Error Term from §8.
+    Now we discuss the algebraic part of the proof. We say that an averaging
+system for a member of Q is a collection of maps λ1 , λ2 , λ3 , λ4 : Q → [0, 1]
+such that
+                       X 4
+                           λi (z) = 1,      ∀ z ∈ Q.
+                          i=1
+
+This is analogous to a partition of unity, except that the functions need not
+vary continuously. In case Q is a segment, we list the vertices as q1 , q1 , q2 , q2
+and we have λ1 = λ2 and λ3 = λ4 . In case Q = {∞} we list the vertices as
+∞, ∞, ∞, ∞ and we have λj = 1/4 for j = 1, 2, 3, 4.
+     We say that an averaging system for Q is a choice of averaging system
+for each member Q of Q. The averaging systems for diﬀerent members need
+not have anything to do with each other. We will construct a particular
+averaging system for Q which compares the energy of an arbitrary conﬁgura-
+tion with the energies of the vertex conﬁgurations. The algebraic part of the
+proof promotes a local estimate about the averaging system to the Energy
+Theorem. Our averaging system is a geometric construction. It works the
+same for all energy potentials.
+     There is an important algebraic point in our proof. The Energy Theo-
+rem is stated in terms of minima, but we get a stronger result in terms of
+averaging. Because the averaging works the same way for all potentials, it
+will suﬃce to prove the basic estimates just for the basic energy potentials
+Γ1 , G2 , G3 , ... and add the resulting estimates. We minimize after averaging.
+
+9.2    Reduction to a Local Result
+We ﬁx the function F = Gk for some k ≥ 2 or else F = Γ1 = −G1 . We
+write E = E F . When F = Γ1 we set k = 1. We let ǫ = ǫk , as in Equation
+112. Our algebraic argument would work for any choice of F , but we need
+
+
+                                        63
+to use the choices above to actually get the averaging system we need. Let
+q1,1 , q1,2 , q1,3 , q1,4 be the vertices of Q1 . Again, when Q1 is a square, these
+points go in cyclic order around the square.
+
+Lemma 9.1 (E1) There exists an averaging system on Q with the following
+property: Let Q1 , Q2 be members of Q. Given any z1 ∈ Q1 and z2 ∈ Q2 we
+have
+            X4
+                           q1,i − zb2 k) − F (kb
+               λi (z1 )F (kb                   z1 − zb2 k) ≤ ǫ(Q1 , Q2 ). (116)
+             i=1
+
+What we are doing is estimating the cost of replacing a calculation involving
+z1 with a calculation involving the vertices of Q1 . We prove this result below.
+    We are interested in 5-point conﬁgurations but we will work more gen-
+erally so as to elucidate the general structure of the argument. We suppose
+that we have the acceptable block B = Q0 ×... ×QN . For our application, we
+take N = 4 and Q4 = {∞}. The vertices of B are indexed by a multi-index
+
+                          I = (i0 , ..., iN ) ∈ {1, 2, 3, 4}N +1.
+
+Given such a multi-index, which amounts to a choice of vertex in each com-
+ponent member of the block, we deﬁne (as always, via inverse stereographic
+projection) the energy of the corresponding vertex conﬁguration:
+
+                              E(I) = E(q0,i0 , ..., qN,iN )                  (117)
+   Here is one more piece of notation. Given z = (z0 , ..., zN ) ∈ B and a
+multi-index I we deﬁne
+                                    N
+                                    Y
+                           λI (z) =   λij (zj ).                      (118)
+                                            j=0
+
+Here λij is deﬁned relative to the averaging system on Qj .
+    Now we state our main global result. The global result uses the existence
+of an eﬃcient averaging system. That is, it relies on the Lemma E1.
+
+Lemma 9.2 (E2) Let z = (z0 , ..., zN ) ∈ B. Then
+               X                          X
+                  λI (z)E(I) − E(z) ≤        ǫ(Qi , Qj ).                    (119)
+                      I                             i6=j
+
+The lefthand sum is taken over all multi-indices.
+
+                                            64
+   We have proved Lemma E2 relative to one of the potentials
+                                   F = Γ1 , G2 , G3 , ...
+
+However, we use one and the same averaging system for all of these poten-
+tials. The inequality in Lemma E2 is additive: Multiplying the individual
+inequalities by the positive constants and then adding them up, we see that
+Lemma E2 is true for any energy hybrid.
+    Now let us deduce the Energy Theorem from Lemma E2. Our quantities
+in this deduction are deﬁned relative to some arbitrary energy hybrid. Notice
+that
+                      X            N X
+                                   Y      4         
+                          λI (z) =          λa (zj ) = 1.               (120)
+                         I              j=0    a=1
+
+   Choose some z = (z0 , ..., zN ) ∈ B which minimizes E. We have
+             0 ≤ min E(p) − min E(p) = min E(p) − E(z) ≤∗
+                 p∈v(B)             p∈B               p∈v(B)
+                   X                                   X
+                          λI (z)E(I) − E(z) ≤                  ǫ(Qi , Qj ).   (121)
+                     I                                  i6=j
+                               Pm
+Here, writing F = c1 Γ1 +         k=2 ck Gk as in Equation 103, we have set
+                                             m
+                                             X
+                             ǫ(Qi , Qj ) =         ck ǫk (Qi , Qj ).
+                                             k=1
+
+The starred inequality comes from the fact that a minimum is less than or
+equal to a convex average.
+    Setting N = 4 and noting that ǫ(Q4 , Qi ) = 0 for all i, we see that this
+last expression is ERRF (B). Thus, the Energy Theorem stated at the end
+of the last chapter follows from Lemma E2.
+
+9.3    Proof of Lemma E2
+Now we deduce the global Lemma E2 from the local Lemma E1. First
+suppose N = 1. In this case, we have a block B = Q0 × Q1 . Setting
+ǫij = ǫ(Qi , Qj ), Lemma E1 gives us
+                                     4
+                                     X
+                   z0 − zb1 k) ≥
+               F (kb                                   q0α − zb1 k) − ǫ01 .
+                                           λα (z0 )F (kb                      (122)
+                                     α=1
+
+
+                                              65
+Applying Lemma E1 to the pair of points (z1 , q0α ) ∈ Q1 × Q0 we have
+                                      4
+                                      X
+                   z1 − qb0α k) ≥
+               F (kb                                    q1β − qb0α k) − ǫ10 .
+                                            λβ (z1 )F (kb                       (123)
+                                      β=1
+                                                          P
+Plugging the second equation into the ﬁrst and using          λα (z0 ) = 1, we have
+                               X
+          z0 − zb1 k) ≥ −ǫ01 +
+      F (kb                                            q1β − qb0α k) − ǫ10 ] =
+                                 λα (z0 )λβ (z1 ) [F (kb
+                                     α,β
+                 X
+                                           q1β − qb0α k) − (ǫ10 + ǫ01 ).
+                       λα (z0 )λβ (z1 )F (kb                                    (124)
+                 α,β
+
+Equation 124 is equivalent to Equation 119 when N = 1.
+
+   Now we do the general case and suppose that N ≥ 2. We rewrite Equation
+124 as follows:
+                     X
+  F (kbz0 − zb1 k) ≥                          q0A0 − qb1A1 k) − (ǫ01 + ǫ10 ). (125)
+                       λA0 (z0 )λA1 (z1 ) F (kb
+                       A
+
+The sum is taken over multi-indices A of length 2.
+   We also observe that
+                  X
+                      λI ′ (z ′ ) = 1,  z ′ = (z2 , ..., zN ).                  (126)
+                        I′
+
+The sum is taken over all multi-indices I ′ = (i2 , ..., iN ). Therefore, if we hold
+A = (A0 , A1 ) ﬁxed, we have
+                                              X
+                         λA0 (z0 )λA1 (z1 ) =   λI ′′ (z).                     (127)
+                                                     I ′′
+
+The sum is taken over all multi-indices of length N + 1 which have I0 = A0
+and I1 = A1 . Combining these equations, we have
+                             X
+          F (kbz0 − zb1 k) ≥             q0I0 − qb1I1 k) − (ǫ01 + ǫ10 ).
+                               λI (z)F (kb                               (128)
+                                 I
+
+The same argument works for other pairs of indices, giving
+                            X
+              zi − zbj k) ≥
+          F (kb                         qiIi − qbjIj k) − (ǫij + ǫji ).
+                              λI (z)F (kb                                       (129)
+                                 I
+
+
+                                              66
+   Let us restate this as Xij − Yij ≤ Zij , where
+         X
+   Xij =               qiIi − qbjIj k), Yij = F (kb
+             λI (z)F (kb                          zi − zbj k),                  Zij = ǫij + ǫji .
+             I
+
+When we sum Yij over all i < j we get the second term in Equation 119.
+When we sum Zij over all i < j we get the third term in Equation 119. When
+we sum Xij over all i < j we get
+     XX                                XX
+                        qiIi − qbjIj k) =
+              λI (z)F (kb                                 qiIi − qbjIj k) =
+                                                λI (z)F (kb
+       i<j       I                                        I    i<j
+
+                     X            X                                 X
+                         λI (z)             qiIi − qbjIj k)
+                                        F (kb                     =       λI (z)E(I).
+                     I            i<j                                 I
+
+This is the ﬁrst term in Equation 119. This proves Lemma E2 modulo the
+proof of Lemma E1.
+
+9.4     The Eﬃcient Averaging System
+The rest of the chapter is devoted to proving Lemma E1. Lemma E1 posits
+the existence of what we call an eﬃcient averaging system. Here we deﬁne it.
+                                                                           b = Σ−1 (Q).
+Recall that Q• is the convex hull of the vertices qb1 , qb2 , qb3 , qb4 of Q
+                                                                         •
+In the square case, these vertices go in cyclic order around Q .
+    What we want from the system is that for any z • ∈ Q•
+                                               4
+                                               X
+                                          •
+                                         z =          λi (z • )b
+                                                               qi .                           (130)
+                                                i=1
+
+Here is how we arrange this.
+
+   • If z • lies in the convex hull of qb1 , qb2 , qb3 , then we let λ1 (z • ), λ2 (z • ), λ3 (z • )
+     be barycentric coordinates on this triangle and we set λ4 (z • ) = 0.
+
+   • If z • lies in the convex hull of qb1 , qb3 , qb4 , then we let λ1 (z • ), λ3 (z • ), λ4 (z • )
+     be barycentric coordinates on this triangle and we set λ2 (z • ) = 0.
+
+This deﬁnition agrees on the overlap, which is the line segment joining qb1 to
+qb3 . Our deﬁnition favors the diagonal q1 q3 over the diagonal q2 q4 but this
+does not matter.
+
+                                                  67
+    To get our averaging system on Q ∈ Q we do the following. When Q is
+a square, we deﬁne
+                              λj (z) = λj (z • ),                 (131)
+where z • is some choice of point in Q• which is closest to zb. If there are several
+closest points we pick the one (say) which has the smallest ﬁrst coordinate.
+    When Q is a segment, listed as q1 , q1 , q2 , q2 we let z • be some point in Q•
+closest to zb. There is some t ∈ [0, 1] such that z • = tb q1 + (1 − t)b
+                                                                       q2 . We set
+                                t                                     1−t
+               λ1 (z) = λ2 (z) = ,                λ3 (z) = λ4 (z) =       .
+                                2                                      2
+If Q = {∞}, we set λi = 1/4 for i = 1, 2, 3, 4.
+    We prove Lemma E1 with respect to the averaging system above. Let F
+be either Gk for some k ≥ 2 or else F = Γ1 = −G1 . In this case we set k = 1.
+For convenience we expand out the statement of Lemma E1.
+
+Lemma 9.3 (E1) The eﬃcient averaging system on Q has the following
+property. Let Q1 , Q2 be members of Q. Given any z1 ∈ Q1 and z2 ∈ Q2 we
+have
+ 4
+ X                                              1
+                                   z1 − zb2 k) ≤ k(k −1)T k−2 d21 +2kT k−1 δ1 . (132)
+                 q1,i − zb2 k)−F (kb
+     λi (z1 )F (kb
+ i=1
+                                                2
+
+Here δ1 and d1 respectively are the Hull Approximation constant and diam-
+eter of Q1 , and
+
+ T = 2 + 2(Q1 · Q2 ),     Q1 · Q2 = max(b
+                                        q1,i · qb2,j ) + (τ ) × (δ1 + δ2 + δ1 δ2 ). (133)
+                                       i,j
+
+τ = 0 or τ = 1 depending on whether one of Q1 , Q2 is {∞}. We are maxi-
+mizing over the dot product of the vertices and then either adding an error
+term or not. When k = 1 the expression in Lemma E1 massively simpliﬁes.
+We address this in the remark below. Deﬁne
+
+                   X• = (2 + 2z1• · zb2 )k or          − 2 − 2z1• · zb2 .         (134)
+  Lemma E1 is an immediate consequence of the following two results.
+                  P4
+Lemma 9.4 (E11)                    q1,i − zb2 k) − X• ≤ 21 k(k − 1)T k−2d21 .
+                   i=1 λi (z1 )F (kb
+
+                         z1 − zb2 k) ≤ 2kT k−1δ1 .
+Lemma 9.5 (E12) X• − F (kb
+
+                                             68
+Remark: When k = 1 the expression on the right in Lemma E11 and the
+corresponding expression in Lemma E1 are meant to be 0. In this case we will
+justify this by showing that the expression on the left side in Lemma E11 is 0.
+
+   The rest of the chapter is devoted to proving Lemmas E11 and E12. We
+ﬁrst prove two helpful analytic estimates A1 and A2. Then we prove two
+helpful geometric estimates G1 and G2. Then we prove Lemmas E11 and
+E12.
+
+9.5    Analytic Estimates
+We ﬁrst prove two purely analytic lemmas. The ﬁrst one explains the ﬁrst
+term in our local error expression. The second one deals with the second
+term.
+
+Lemma 9.6 (A1) Let M ≥ 2 and k = 2, 3, .... Suppose
+
+   • x1 , ..., xM ≥ 0.
+     PM
+   •    i=1 λi = 1 and λi ≥ 0 for all i.
+
+Then
+            M
+            X                X
+                              M            k    1
+       0≤         λi xki −         λi xi                   k−2
+                                                ≤ k(k − 1)x+   (x+ − x− )2 .   (135)
+            i=1              i=1
+                                                 8
+
+Here x+ = max(xi ) and x− = min(xi ).
+
+Proof: Without loss of generality, we may relabel the pairs (xi , λi ) so that
+x1 ≤ · · · ≤ xM . This gives x− = x1 and x+ = xM .
+    The lower bound in Lemma A1 is a trivial consequence of convexity, and
+both bounds are trivial when k = 1. So, we take k = 2, 3, 4, ... and prove
+the upper bound. Suppose    Pﬁrst that M ≥ 3. We have at least one degree
+of freedom when we keep        λi xi constant, ﬁx the x-values, and try to vary
+{λj } so as to maximize the left hand side of Equation 135. The right hand
+side does not change when we do this, and the left hand side varies linearly.
+Hence, the left hand side is maximized when λi = 0 for some i. But then any
+counterexample to the lemma for M ≥ 3 gives rise to a counterexample for
+M − 1. (The point here is that the deletion of the corresponding xi does not
+
+                                                  69
+change the left hand side and cannot increase the right hand side.) Hence,
+it suﬃces to prove the inequality when M = 2.
+    In the case M = 2, we set a = λ1 . If x2 = 0 then x1 = x2 = 0 and the
+result is trivial. So, assume x2 > 0. Both sides of the inequality in Lemma
+A1 are homogeneous of degree k, so it suﬃces to consider the case when
+x2 = 1. We set x = x1 ∈ [0, 1). Equation 135 becomes the statement that
+f (x) ≤ g(x) where
+                                                   1
+ f (x) = (axk + 1 − a) − (ax + 1 − a)k ;     g(x) = k(k − 1)(1 − x)2 . (136)
+                                                   8
+    Since f (1) = g(1) = f ′ (1) = g ′ (1) = 0 the Cauchy Mean Value Theorem
+(applied twice) tells us that for any x ∈ [0, 1) there are values y < z ∈ [x, 1]
+such that
+  f (x)    f ′ (y)  f ′′ (z)           h          1 − a k−2i
+                                   k−2
+        = ′        = ′′      = 4az      1−a a+                 ≤ 4a(1 − a) ≤ 1.
+  g(x)     g (y)    g (z)                            z
+                                                                           (137)
+This completes the proof. ♠
+
+Remark: An anonymous referee suggested the proof that f (x) ≤ g(x). This
+proof is better than my original proof.
+
+  We remind the reader of the weird function χ(D, d) and we introduce a
+more geometrically meaningful function
+                  d2   d4                      1    √
+      χ(D, d) =      +    ,         χ∗ (D, d) = (D − D 2 − d2 ).          (138)
+                  4D 4D 3                      2
+   Let us compare these functions.
+
+Lemma 9.7 (A2) χ∗ (D, d) ≤ χ(D, d) for all d ∈ [0, D].
+
+Proof: By homogeneity, it suﬃces to prove the result when D = 1. To
+simplify the algebra we deﬁne A = 2χ(1, d) − 1 and A∗ = 2χ∗ (1, d) − 1. We
+compute
+                  4A2 − 4(A∗ )2 = d4 (d − 1)(d + 1)(d2 + 3).
+Hence, the sign of A − A∗ does not change on (0, 1). We check that A > A∗
+when d = 1/2. Hence A > A∗ on (0, 1). This implies the inequality. ♠
+
+
+                                      70
+9.6    Geometric Estimates
+Now we prove two geometric estimates. Let δ(Q) be the hull approximation
+constant for Q ∈ Q, as deﬁned in Equation 108 or Equation 109.
+
+Lemma 9.8 (G1) Let Q ∈ Q be any component of an acceptable block.
+                    b is within δ(Q) of Q• .
+Then every point of Q
+
+Proof: We ﬁrst consider the case when Q ⊂ [0, ∞) is a segment. Here Q       b is
+                                 •
+the arc of a great circle and Q is the chord of the arc joining the endpoints
+of this arc. Let d be the length of Q• . The point of Qb farthest from Q• is the
+midpoint of this Q.b Let x be the distance between the midpoint of Q     b and
+the midpoint of Q• . From elementary geometry, x(2 − x) = (d/2)2 . Solving
+for x we ﬁnd that x = χ∗ (2, d). Lemma A2 ﬁnishes the proof.
+    Now we consider the case where Q is a square. This is the only place
+in the proof of the Energy Theorem where we use the condition that Q ∈
+[−3/2, 3/2]2. Recall also that Q is contained in a closed quadrant. Let z ∈ Q
+be an arbitrary point. We label the vertices of Q such that q1 q2 and q3 q4 are
+the horizontal segments. Let L be the vertical line through z and let z12 , z34
+respectively be points where L intersects q1 q2 and q3 q4 .
+    If M is a horizontal line intersecting Q then the circle Σ−1 (M ∪ ∞) has
+diameter at least 1. The point is that this circle contains (0, 0, 1)√and also
+Σ−1 (0, y) for some |y| ≤ 3/2. In fact the diameter is at least 4/ 13. The
+same goes for vertical lines intersecting Q.
+    Deﬁne dj = kb  qj − qbj+1 k with the indices taken cyclically. Let L be the
+vertical line whose X-coordinate equals c. Then L ∩ Q has endpoints (c, a)
+and (c, b). Let σ be the segment joining Σ−1 (c, a) to Σ−1 (c, b). Then
+                                                   2|a − b|
+           kΣ−1 (c, a) − Σ−1 (c, b)k = p                                  .
+                                           (1 + c2 + a2 )(1 + c2 + b2 )
+Since Q lies in a quadrant, the quantity above is maximized when L is one
+of the two vertical sides of Q. Hence σ has length at most max(d2 , d4). At
+the same time, Σ−1 (L ∩ Q) is contained in a circle of diameter at least 1.
+The same argument as in the segment case now shows that there is a point
+z ∗ ∈ σ which is within t24 = max(χ(1, d2 ), χ(1, d4)) of zb. Here we have used
+the monotonicity of χ(D, d) as a function of D, and the fact that D ≥ 1.
+    The endpoints of σ respectively are on the spherical arcs obtained by map-
+ping the top and bottom edge of Q onto S 2 via Σ−1 . By the same reasoning
+
+                                      71
+as in the Segment case, one endpoint of σ is within χ(1, d1 ) of a point on the
+corresponding edge of ∂Q• and the other endpoint of σ is within χ(1, d3) of a
+point on the opposite edge of ∂Q• . But that means that each endpoint of σ
+is within t13 = max(χ(1, d1 ), χ(1, d3)) of a point in Q• . But then every point
+of the segment σ is within t13 of some point of the line segment joining these
+two points of Q• . In particular, there is a point z • ∈ Q• which is within t13
+of z ∗ . The triangle inequality completes the proof. ♠
+
+
+Lemma 9.9 (G2) For j = 1, 2 let γj be a point on a line segment connecting
+           bj to a closest point on Q• . Then γ1 · γ2 ≤ Q1 · Q2 .
+a point of Q                         j
+
+
+Proof: See Equation 133 for the deﬁnition of Q1 · Q2 . We ﬁrst treat the
+case τ = 1, meaning that neither Q1 nor Q2 is {∞}. Since the dot product
+is bilinear, for any q1• ∈ Q•1 and q2• ∈ Q•2 we have
+                                q1• · q2• ≤ max(b
+                                                q1,i · qb2,j ).                           (139)
+                                             i,j
+
+By Lemma G1, and by hypothesis, we can ﬁnd points z1• and z2• such that
+                γ1 = z1• + h1 ,          γ2 = z2• + h2 ,          khj k ≤ δj .
+   Since zj• lies in the convex hull of points of S 2 , we have kzj• k ≤ 1. But
+then by the triangle inequality and the Cauchy-Schwarz inequality
+    |(γ1 · γ2 ) − (z1• · z2• )| ≤ |z1• · h2 | + |z2• · h1 | + |h1 · h2 | ≤ δ1 + δ2 + δ1 δ2 .
+This combines with Equation 139 to complete the proof when τ = 1.
+   Now we consider the case τ = 0. Without loss of generality assume that
+Q2 = {∞}. If q1 = (x, y) then, by Equation 6,
+                                                         2
+                            qb1 · (0, 0, 1) = 1 −                .
+                                                    1 + x2 + y 2
+This quantity increases with x2 + y 2. Since Q1 lies in a quadrant, x2 + y 2 is
+maximized at a vertex of Q1 . At the same time, the maximum of q1• · (0, 0, 1),
+for q1• ∈ Q•1 is achieved when q1• is a vertex of Q•1 . But then our lemma is
+true for the endpoints of the segment containing γ1 . Since the dot product
+with (0, 0, 1) varies linearly along this line segment, the same result is true
+for all points on the line segment. ♠
+
+
+                                              72
+9.7       Lemmas E11 and E12
+Proof of Lemma E11: Suppose ﬁrst F = −G1 . We hold zb2 ﬁxed. For
+v ∈ R3 deﬁne
+                     L(v) = −2 − 2v · zb2 .                 (140)
+For qb ∈ S 2 we have L(b
+                       q ) = F (kb q − zb2 k). Lemma E11, in this special case,
+says that
+                       X  4
+                                      q1,i ) − L(z1• ) = 0.
+                            λi (z1 )L(b
+                                 i=1
+
+But this follows from Equation 131 and the (bi) linearity of the dot product.
+     Now we deal with the case where F = Gk for k ≥ 2. Recall that
+q1,1 , q1,2 , q1,3 , q1,4 are the vertices of Q1 , listed in cyclic order. Recall also
+that zj is an arbitrary point in Qj for j = 1, 2. Let λi = λi (z1 ). We set
+
+                         q1,i − zb2 k2 = 2 + 2b
+               xi = 4 − kb                    q1,i · zb2 ,                          i = 1, 2, 3, 4.             (141)
+
+Note that xi ≥ 0 for all i.
+   We have
+                    X 4                              4
+                                                     X
+                                     q1,i − zb2 k) =
+                         λi (z1 )F (kb                 λi xki ,                                                 (142)
+                           i=1                                             i=1
+
+                                   X
+                                    4                                          k       X
+                                                                                         4             k
+   X• = (2 + 2z1• · zb2 )k =                  λi × (2 + 2b
+                                                         q1,i · zb2 )               =          λi xi        .   (143)
+                                       i=1                                               i=1
+
+   By Equation 142, Equation 143, and the case M = 4 of Lemma A1, we
+have
+ 4
+ X                                     4
+                                       X                X
+                                                         4            k
+                                                                               1        k−2
+                   q1,i −b
+       λi (z1 )F (kb     z2 k)−X• =          λi xki −         λi xi        ≤     k(k−1)x+   (x+ −x− )2 . (144)
+ i=1                                   i=1              i=1
+                                                                               8
+
+Let α and β be such that xα = x+ and xβ = x− . By Lemma G2
+
+                                             q1,α · zb2 ) ≤ T.
+                                  xα = 2 + 2(b                                                                  (145)
+
+Since d1 is the diameter of Q•1 , and zb2 is a unit vector,
+
+                 xα − xβ = 2b
+                            z2 · (b
+                                  q1,α − qb1,β ) ≤ 2kb
+                                                     q1,α − qb1,β k ≤ 2d1 .                                     (146)
+   Plugging Equations 145 and 146 into Equation 144, we get Lemma E11. ♠
+
+
+                                                        73
+Proof of Lemma E12: Lemma G1 implies that kb          z1 − z1• k ≤ δ(Q1 ) = δ1 .
+Let γ1 denote the unit speed line segment connecting z1• to zb1 . The length L
+of γ1 is at most δ1 , by Lemma G1. So, γ1 (0) = z1• and γ1 (L) = zb1 . Deﬁne
+                                         k
+                               z2 · γ1 (t) or − 2 − 2b
+                  f (t) = 2 + 2b                     z2 · γ1 (t),              (147)
+
+depending on the case. The argument we give works equally well more gen-
+erally when we use F = ±Gk .
+                                       z1 − zb2 k). Hence
+    We have f (0) = X• and f (L) = F (kb
+
+                X• − F (kb
+                         z1 − zb2 k) = f (0) − f (L),          L ≤ δ1 .        (148)
+
+   Since z1• lies in the convex hull of points of S 2 , we have kz1• k ≤ 1. Hence
+every point γ1 (t) on the segment joining z1• to zb1 also satisﬁes kγ1(t)k ≤ 1.
+Therefore zb2 · γ1 (t) ≥ −1, which implies that 2 + 2b  z2 · γ1 (t) ≥ 0.
+   Combining the Chain Rule, the Cauchy-Schwarz inequality, and Lemma
+G2, we have
+                                                                k−1
+                              z2 · γ1′ (t)) × k 2 + 2b
+                |f ′ (t)| = (2b                      z2 · γ1 (t)      ≤
+
+                                   k−1
+                    z2 · γ1 (t))
+           2k (2 + 2b                    ≤ 2k(2 + 2(Q1 · Q2 ))k−1 = 2kT k−1.
+In short
+                                    |f ′ (t)| ≤ 2kT k−1.                       (149)
+Lemma E12 follows from Equation 149, Equation 148, and integration. ♠
+
+
+
+
+                                             74
+10      The Calculation Theorem
+Reading Guide: This chapter is for Reader 6. We prove the Calculation
+Theorem from §3.6
+
+10.1     More about Blocks
+Here we discuss blocks in more detail. Blocks are deﬁned in Equation 104,
+and r-acceptable blocks are deﬁned immediately thereafter.
+
+Almost Acceptable Blocks: Let B be a block. Recall that B is ac-
+ceptable if B is 3/2-acceptable. We say that B is almost acceptable if B is
+2-acceptable. Our algorithm distinguishes between acceptable and almost
+acceptable blocks. This is a carefully considered design choice.
+
+Dyadic Subdivision: We let S0 (B) denote the two blocks obtained by
+bisecting Q0 . For indices k = 1, 2, 3, we let Sk (B) denote the four blocks
+obtained by cutting Qk in half in both coordinate directions. We call a block
+rational if all the coordinates of all the vertices are dyadic rational numbers.
+We will start with the block [0, 2] × ([−2, 2]2 )3 and iteratively subdivide it.
+This will produce only rational blocks. In one exceptional case we will start
+with [2, 4]×([−2, 2]2 )3 . Iterated subdivision likewise produces rational blocks.
+
+Vertex Norm Property: Let B = Q0 × Q1 × Q2 × Q3 be an almost
+acceptable block. Recall that Qi is axis-aligned and contained in a closed
+quadrant for i = 1, 2, 3. For such squares, the minimum and maximum norm
+of a point in the square are realized at a vertex. Thus, we check that a square
+lies inside (respectively outside) a disk of radius r centered at the origin by
+checking that the squared-norm of each vertex is at most (respectively at
+least) r 2 . This is really the reason why we have included the “contained in a
+closed quadrant” condition.
+
+10.2     The Four Calculation Ingredients
+A rational block computation is a ﬁnite calculation, only involving the arith-
+metic operations and min and max. The output is either yes or no. Let Ω
+and Ω0 and Υ be as in the Calculation Theorem.
+
+
+
+                                       75
+Ingredient 1: We describe a rational block computation C1 such that an
+output of yes for a block B implies that B ⊂ Ω0 . Deﬁne intervals
+
+ I0 = [−2−17 , 2−17 ],   I1 = [1 − 2−17 , 1 + 2−17 ] 230 I√3/3 = [619916940, 619933323] (150)
+
+ I√3/3 is a rational interval that is just barely contained inside the interval of
+                          √
+length 2−16 centered at 3/3. Deﬁne
+
+      Ω00 = (I1 × {0}) × (I0 × −I√3/3 ) × (−I1 × I0 ) × (I0 × I√3/3 ).                (151)
+
+We have Ω00 ⊂ Ω0 , though just barely. There are 128 vertices of B. We
+simply check whether each of these vertices is contained in Ω00 . If so then
+we return yes. Otherwise we return no. We scale up all the coordinates by
+230 so that this test just involves integer comparisons.
+
+Ingredient 2: We describe a rational block computation C2 such that an
+output of yes for an almost acceptable block B means that B ∩ Ω = ∅. We
+return no if we don’t return yes in any of the calculations.
+
+A (avatar parity): Let a< and a> respectively be the number of indices
+j such that all vertices of Qj have norm less than or greater than 1/2. We
+return yes if a< is odd and a> + a< = 4. By the Vertex Norm Property every
+avatar in B is odd and hence outside Ω.
+
+B (norm ordering): We return yes if there is some j ∈ {1, 2, 3} such
+that all vertices of Qj have norm greater than max Q0 . By the V.N.P., we
+have kpj k > kp0 k for all avatars in B. Such avatars are not in Ω.
+
+C (max norm bound): We return yes if there is some j ∈ {1, 2, 3} such
+that all vertices of Qj have norm at least 3/2. By the V.N.P., every avatar
+(p0 , p1 , p2 , p3 ) in B has kpj k ≥ 3/2 and hence lies outside Ω.
+
+D (height ordering): We write I ≤ J to indicate that all values in an
+interval or singleton I are less than or equal to all values in an interval or
+singleton J. For each j = 0, 1, 2, 3 we let Y Qj be the projection of Qj onto
+the Y -axis. We return yes if Y Q1 > Y Q2 or Y Q1 > Y Q3 or Y Q2 > Y Q3 or
+Y Q2 < 0. This condition guarantees that all avatars in B lie outside Ω.
+
+
+                                              76
+Ingredient 3: We describe a rational block computation C3♯ such that an
+output of yes for a block B implies that B ∩ Ω ⊂ Υ. Likewise, there exists
+a rational block computation C3♯♯ such that an output of yes for a block B
+implies that B is disjoint from Υ.
+Referring to §2.5 we use the symmetrized domain Υ∗ in place of Υ for C3♯ .
+For C3♯ we return yes if all the vertices of B lie in the rectangular product
+speciﬁed in the deﬁnition of Υ∗ . We are ruling out blocks B that lie in Υ∗ .
+Since we only consider conﬁgurations in Ω, this implies that B ∩ Ω ⊂ Υ ∩ Ω.
+See Equation 14. We discuss why we use Υ∗ instead of Υ at the end of §10.4.
+   For C3♯♯ we return yes if one of the factors of B is disjoint from the cor-
+responding factor of this rectangular product. These are exact integer tests
+involving scaled-up versions of the vertex coordinates. See the discussion of
+implementation below.
+
+Ingredient 4: For any function F given by Equation 103, we describe
+a rational block computation C4,F such that an output of yes for an al-
+most acceptable block B implies that the minimum of E F on B is at least
+E F (ξ0 ) + 2−50 .
+
+   First, we return no for any almost acceptable block that is not accept-
+able. We also return the smallest j such that Qj 6⊂ [−3/2, 3/2]2 . This is
+a short calculation done with exact integers – scaled up versions of the co-
+ordinates. Thus we only apply the Energy Theorem (§8) to acceptable blocks.
+
+   At this point we have an acceptable block B. Let F be an energy hybrid.
+Let [F ] denote the F -potential of the TBP. If
+
+                    min E F (p) − ERRF (B) ≥ [F ] + 2−50                   (152)
+                   p∈v(B)
+
+
+we return yes. Otherwise we return no. We also return the index i such that
+ERRF (B, i) is the largest. In case of a tie, which probably never happens,
+we pick the highest such index.
+
+10.3    The Algorithm
+Here is the main calculation.
+
+  1. We start with the list L = {[0, 2] × ([−2, 2]2 )3 }. This is a single block.
+
+                                      77
+  2. If L = ∅ then HALT. Otherwise let B = Q0 × Q1 × Q2 × Q3 be the
+     last block of L.
+
+  3. If Q0 has length greater than 1, or any Qi , for i = 1, 2, 3, has side length
+     greater than 1 we delete B from L and append to L the blocks of the
+     subdivision Sk (B) where k is the lowest index of a component having
+     the oﬀending property. Then we go to Step 2.
+
+  4. At this step, and for later steps, B is almost acceptable because its
+     square components lie in [−2, 2]2 , and the subdivision process has forced
+     them to lie in closed quadrants. If C1 (B) = yes we remove B from L
+     and go to Step 2. We are eliminating blocks in Ω00 .
+
+  5. If C2 (B) = yes we remove B from L and go to Step 2. Here we are
+     eliminating B when B ∩ Ω = ∅.
+
+  6. If F = G♯10 and C3♯ (B) = yes we remove B from L and go to Step 2. If
+     F = G♯♯         ♯♯
+           10 and C3 (B) = yes we remove B from L and go to Step 2.
+
+  7. If C4,F (B) = yes then we remove B from L and go to Step 2. Here we
+     have veriﬁed that the F -energy of any avatar in B is at least [F ] + 2−50 .
+
+  8. If C4,F (B) = no and the integer is k, then we delete B from L and
+     append to L the blocks of the subdivision Sk (B) and return to step 2.
+
+Exceptional Run: Referring to §3.7, we make two runs for G3 , one starting
+with [0, 2] × ([−2, 2]2 )3 and one starting with [2, 4] × ([−2, 2]2 )3 .
+
+10.4    Discussion of the Implementation
+The directory 6BigCalculation/Main contains the Java program used in
+the big calculation. Now we give more information about the calculation.
+
+Representing Blocks: We represent the coordinates of blocks by the long
+data type scaled up by 230 . This makes all (scaled) coordinates integers.
+Our algorithm never does so many subdivisions that it defeats this method
+of representation. In all but the main step in the algorithm above we com-
+pute with exact integers. When the calculation (such as squaring a long)
+could cause an overﬂow error, we ﬁrst recast the longs as a BigIntegers in
+Java and then do the calculations.
+
+                                       78
+Interval Arithmetic: For the main step of the algorithm we use inter-
+val arithmetic. We use the same implementation as we did in [S1], where we
+explain it in detail. Here is how it works in brief. If we have a calculation
+involving numbers r1 , ..., rn , then we produce intervals I1 , ..., In with dyadic
+rational numbers represented exactly by the computer such that ri ∈ Ii for
+i = 1, ..., n. We then perform the usual arithmetic operations on the inter-
+vals, rounding outward at each step. The ﬁnal output of the calculation, an
+interval, contains the result of the actual calculation.
+
+Guess and Check: Here is how we speed up the calculation. When we do
+Steps 7 – 8, we ﬁrst do the calculation C4,F using ﬂoating point operations.
+If the ﬂoating version returns an integer, we use this integer to subdivide the
+box and return to step 2. If C4,F says yes then we retest the box using the
+interval arithmetic. In this way, we only pass a box for which the interval
+version says yes. This way of doing things keeps the calculation rigorous but
+speeds it up by using the interval arithmetic as sparingly as possible.
+
+Weak versus Strict: In Ingredient 2 we mostly use strict inequalities. For
+instance, Test D says yes to a block B if all avatars ξ = (p0 , p1 , p2 , p3 ) satisfy
+p22 < 0. We could implement a weaker test where we say yes if p22 ≤ 0
+for all ξ ∈ B. Using weak inequalities like this speeds up the calculations
+by a factor of about 3/2, and for a huge calculation like the G♯10 calculation,
+this is very convenient. However, the weaker tests create edge cases, avatars
+lying in the boundaries of blocks which pass Step 5 of the algorithm yet
+which belong to (the boundary of) Ω. It turns out that these edge cases are
+included in other blocks that are passed at Step 7 and thus are not actually
+minimizers. However, the argument which proves this is rather tedious. I
+opted for a longer calculation so that I could omit this tedious argument.
+
+Symmetrized Domain: In Ingredient 3, we use Υ∗ in place of Υ because
+our strict Ingredient 2 tests do not eliminate blocks having a square compo-
+nent lying below the X-axis and having its top edge on the X-axis on the
+boundary of the p2 -component of Υ, the leftmost rectangle in Figure 2.2.
+The corresponding avatars are potentially isomorphic to ones in Υ. They
+are irrelevant to the calculation and need to be eliminated somehow. This is
+where the choice of Υ∗ does its job. Were we to use the weak versions of the
+Ingredient Tests, our algorithm would run with Υ in place of Υ∗ .
+
+                                         79
+10.5    Record of the Calculation
+If the algorithm reaches the HALT state for a given choice of F , this consti-
+tutes a proof that the corresponding statement of the Calculation Theorem
+is true. In fact this happens in all cases. Here I give an account of one
+time I ran the computations to completion in Sept 2026 using the computer
+discussed at the end of the introduction. In listing the calculations I will
+give some of the calculation statistics: M.L. stands for the maximum list
+length, M.D. stands for the maximum subdivision depth, and P.S. stands
+for partition size. The ﬁrst 2 lines are relevant for the Theorem 1.2 and the
+remaining lines are relevant for the Phase Transition Theorem.
+
+ Potential     Domain        Running Time               P.S. M.L. M.D.
+    G3         Ω − Ω0    0 hr 35 min 07 sec        16646301   154   22
+    G3         Ω∗ − Ω    0 hr 02 min 05 sec         1132513    36    6
+    G4         Ω − Ω0    0 hr 41 min 22 sec        19430121   155   22
+    G♭5        Ω − Ω0    3 hr 04 min 56 sec        56673218   164   23
+    G6         Ω − Ω0    1 hr 50 min 47 sec        47269653   165   23
+   G♯10      Ω − Ω0 − Υ 19 hr 45 min 10 sec       193528137   169   24
+   G♯♯
+     10        Υ − Ω0    0 hr 08 min 53 sec         1619236    66    9
+
+
+
+
+                                     80
+11     References
+[A] N. N. Andreev, An Extremal Property of the Icosahedron, East J. Approx.
+2 (1996), no. 4, pp. 459–462.
+[BBCGKS] Brandon Ballinger, Grigoriy Blekherman, Henry Cohn, Noah
+Giansiracusa, Elizabeth Kelly, Achill Schürmann, Experimental Study of
+Energy-Minimizing Point Conﬁgurations on Spheres, Experimental Math-
+ematics 18 (2009), no. 3, pp. 257–283.
+[BDHSS] P. G. Boyvalenkov, P. D. Dragnev, D. P. Hardin, E. B. Saﬀ, M. M.
+Stoyanova, Universal Lower Bounds for Potential Energy of Spherical Codes,
+Constructive Approximation 44 (2016), pp. 385–415.
+[BHS] A. V. Bondarenko, D. P. Hardin, E. B. Saﬀ, Mesh Ratios for Best
+Packings and Limits of Minimal Energy Conﬁgurations, Acta Math. Hungar.
+142 (2014), no. 1, pp. 118–131.
+[C] Harvey Cohn, Stability Conﬁgurations of Electrons on a Sphere, Math-
+ematical Tables and Other Aids to Computation 10 (1956), no. 55, pp.
+117–120.
+[CK] Henry Cohn and Abhinav Kumar, Universally Optimal Distributions
+of Points on Spheres, J.A.M.S. 20 (2007), pp. 99–148.
+[CCD] The Riesz Energy Database, online website:
+https://www-wales.ch.cam.ac.uk/∼wales/CCD/Thomson/site/index.html
+[DLT] P. D. Dragnev, D. A. Legg, and D. W. Townsend, Discrete Logarithmic
+Energy on the Sphere, Paciﬁc Journal of Mathematics 207 (2002), no. 2, pp.
+345–357.
+[Fö] L. Föppl, Stabile Anordnungen von Elektronen im Atom, J. für die Reine
+Angew. Math. 141 (1912), pp. 251–302.
+[HZ] Xiaorong Hou and Junwei Shao, Spherical Distribution of 5 Points
+with Maximal Distance Sum, Discrete Comput. Geom. 46 (2011), no. 1, pp.
+156–174.
+[I] IEEE Standard for Binary Floating-Point Arithmetic (IEEE Std 754-
+1985), Institute of Electrical and Electronics Engineers, July 26, 1985.
+[KY] A. V. Kolushov and V. A. Yudin, Extremal Dispositions of Points on
+
+                                     81
+the Sphere, Anal. Math. 23 (1997), pp. 143–146.
+[MKS] T. W. Melnyk, O. Knop, W. R. Smith, Extremal Arrangements of
+Points and Unit Charges on the Sphere: Equilibrium Conﬁgurations Revis-
+ited , Canadian Journal of Chemistry 55 (1977), pp. 1745–1761.
+[RSZ] E. A. Rakhmanov, E. B. Saﬀ, and Y. M. Zhou, Electrons on the
+Sphere, in Computational Methods and Function Theory, R. M. Ali, St.
+Ruscheweyh, and E. B. Saﬀ, Eds. (1995), pp. 111–127.
+[S0] R. E. Schwartz, Divide and Conquer: A Distributed Approach to 5-Point
+Energy Minimization, Research Monograph (preprint, 2023).
+[S1] R. E. Schwartz, The Five-Electron Case of Thomson’s Problem, Exper-
+imental Mathematics 22 (2013), no. 2, pp. 157–186.
+[S2] R. E. Schwartz, The Projective Heat Map, Mathematical Surveys and
+Monographs 219, American Mathematical Society, 2017.
+[S3] R. E. Schwartz, Lengthening a Tetrahedron, Geometriae Dedicata 174
+(2014), pp. 121–144.
+[S4] R. E. Schwartz, Five Point Energy Minimization: A Synopsis, Con-
+structive Approximation 51 (2020), no. 3, pp. 537–564.
+[SK] E. B. Saﬀ and A. B. J. Kuijlaars, Distributing Many Points on a Sphere,
+Math. Intelligencer 19 (1997), no. 1, pp. 5–11.
+[Th] J. J. Thomson, On the Structure of the Atom: an Investigation of the
+Stability and Periods of Oscillation of a Number of Corpuscles Arranged at
+Equal Intervals around the Circumference of a Circle with Application of the
+Results to the Theory of Atomic Structure, Philosophical Magazine, Series 6,
+7 (1904), no. 39, pp. 237–265.
+[T] A. Tumanov, Minimal Biquadratic Energy of 5 Particles on 2-Sphere,
+Indiana Univ. Math. Journal 62 (2013), pp. 1717–1731.
+[W] S. Wolfram, The Mathematica Book , 4th ed., Wolfram Media/Cambridge
+University Press, Champaign/Cambridge (1999).
+[Y] V. A. Yudin, Minimum Potential Energy of a Point System of Charges
+(Russian), Diskret. Mat.
+
+
+
+                                    82
+
