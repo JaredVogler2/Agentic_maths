@@ -1,46 +1,49 @@
 # PS-L065 status
 
-Track(s): P · Ladder level: 3 · Label: `OPEN_CONFIRMED_AS_OF_20261003` · Status: active · Role: exploratory · Lead class
-(brief §5.1): finite combinatorics with computer-checkable base cases
+Track(s): P · Ladder level: 3 · Label: `PROOF_DRAFT` · Status: active · Role: none (randomized pool) · Lead class:
+finite combinatorics with computer-checkable base cases + structural induction
 Responsible human: Jared Vogler · Conception record: n/a (track P)
 
-**Frozen statement (quote the source's wording):** Li & Long, arXiv:2606.06905v1 (5 Jun 2026), Sec. 1: "d_r(n) = max_{T:|X|=n}
-min{|C| : C is a collection of r-state characters defining T}", "n_r = min{N : d_r(n) = ceil((n-3)/(r-1)) for every
-n >= N}"; "An r-state character is a character using at most r states"; Conjecture 7.1: "For every r >= 4, n_r = 3r+1."
-Question here: n_6, n_7 (conjecturally 19, 22). Lower bounds n_6 >= 19, n_7 >= 22 are published (S1 Prop. 6.1).
+**Frozen statement:** Li & Long, arXiv:2606.06905v1 (5 Jun 2026), define r-state as using at most r states and pose
+Conjecture 7.1: for every r>=4, n_r=3r+1. Here the main target is n_6=19 (published lower bound n_6>=19).
 
-**Why an agent can win here (§5):** cheap sound certificates (quartet closure) + exact SAT converse; base cases are the
-stated bottleneck (S2 Sec. 6).
+**Current evidence:** F01-F06. Exhaustive positive certificates exist for every r=6 shape at n=19 (5,098),
+n=20 (11,020), and n=21 (23,846). The n=21 result was already committed by an earlier 2026-10-03 run but omitted from
+this card/status; the randomized 20:21 UTC run recovered and integrated it. Its separate definition-level verifier
+confirmed 120 certificates and rejected 120 negative controls. Full second-pass verification of the entire n=21 census
+is still pending.
 
-**Strongest prior art (with inspection level):** S1 Li-Long 2026 (full text); S2 Long-Wang 2025 (full text);
-S3 Huber-Linz-Moulton-Semple 2024 (full text); Bordewich-Semple 2015 (abstract only). See literature/SOURCES.md.
+**New structural reduction (F06, proof draft):** for n>=7 the close-cherry graph (distance <3 interior edges) is a
+matching, so c cherries contain at least ceil(c/2) pairwise 3-separated cherries. Combining this with the
+Long-Wang/Bordewich-Semple lifting lemmas gives the generic r-state induction step: if T has r-1 separated cherries and
+the n-(r-1) case attains the Semple-Steel bound, then T does too. Thus for r=6 every tree with >=9 cherries reduces
+n -> n-5; only <=8-cherry trees require a new special construction.
 
-**Attack strategies:** A1 exhaustive certificate search over shapes, n = 19..23 for r = 6: n = 19, 20 done (F02),
-n = 21-23 open; A2 adversarial/sampled search for counterexamples at tight n = 4r-1: nothing found (F04);
-A3 inductive step generalizing Long-Wang Thm 7 (5-leaf deletion + special trees): not started; A4 Li-Long Problem 7.2/7.3
-(bounded-conflict certificates): not started.
+**Strongest prior art:** Li-Long 2026 full text; Long-Wang 2025 full text; Huber-Linz-Moulton-Semple 2024 full text;
+Bordewich-Semple 2015 abstract only. Long-Wang Sec. 5.4-5.5 explicitly contains the r=5 instance (>=7 cherries leads
+to four separated cherries and a four-leaf deletion induction). Same-day searches did not locate the general
+2r-3-cherry statement, but novelty is UNVERIFIED until Bordewich-Semple 2015 and forward citations are read in full.
 
-**Kill criteria (pre-registered 2026-10-03):** (i) a paper/preprint settling n_6 appears (PRIOR_ART_COLLISION);
-(ii) the inductive step cannot be generalized and no alternative finite reduction exists after 2 runs (then PARK with
-the finite data as an observation); (iii) a SAT-certified non-definable tree at n >= 19 for r = 6 would not kill the
-project but convert it to a counterexample to Conjecture 7.1 (high-value signal).
+**Attack strategies:**
+- A1 compute: exhaustive certificate search n=22,23, sharded and resumable; avoid another non-checkpointed monolithic run.
+- A2 theory: classify/compress the <=8-cherry internal skeleton by branch topology + symbolic path lengths.
+- A3 proof: use Long-Wang Lemmas 1-3 to construct five-edge characters on each compressed topology.
+- A4 verification: hostile audit of F06 hypotheses and independent full census/certificate validation for base cases.
 
-**High-value signal (brief §9.6):** none.
+**Kill/reframe criteria:** prior-art settlement of n_6; failure of the <=8-cherry compression/construction after two
+substantive theory blocks triggers a change of attack class or PARK; a certified non-definable n>=19 tree becomes a
+high-value counterexample rather than a kill.
 
-**Evidence so far:** work/results/ (per-shape certificates; large files gzipped), work/results/table_all_runs.txt,
-verification/independent_and_n23.log (independent checks: 549 certificates confirmed, 549 negative controls rejected,
-3 non-definability witnesses re-derived). Tree pickles are not stored (regenerate: `cd work && python3 count_shapes.py 21`,
-compare work/pickle_hashes.sha256); gunzip results before running `verification/verify_independent.py cert`.
+**Next gate:** complete n=22,23 in the compute lane AND turn the <=8-cherry reduction into a finite symbolic topology
+problem. The next theory run should enumerate the reduced skeleton topologies (not the n-leaf trees) and derive a
+uniform packing rule or a finite exception list.
 
-**Next gate:** exhaustive r = 6, n = 21..23 (~3 CPU-hours, shardable by shape index); done when all shapes certified or
-a witness found.
-
-**Human-only items:** expert check of the inductive-step generalization; contact/priority considerations with the
-Long group (active competitor) are an owner decision — nothing public has been done.
+**Human-only items:** expert proof audit and any contact with the Long group. Nothing has been contacted or disclosed.
 
 ## Level history
-| date | from → to | why (evidence) |
+| date | from → to | why |
 |---|---|---|
-| 2026-10-03 | 0 → 1 | openness audit, S1 Conj. 7.1 open (deep_dive.md §2) |
-| 2026-10-03 | 1 → 2 | baselines n_3, n_4, n_5 reproduced (F01) |
-| 2026-10-03 | 2 → 3 | new certified data for r = 6, n = 19, 20 (F02) |
+| 2026-10-03 | 0 → 1 | openness audit; S1 Conj. 7.1 open |
+| 2026-10-03 | 1 → 2 | published boundaries/baselines reproduced (F01) |
+| 2026-10-03 | 2 → 3 | new r=6 n=19,20 certified constructions (F02) |
+| 2026-10-03 | 3 → 3 | F05 recovered n=21 exhaustive result; F06 general induction reduction drafted and finite-regression checked; adversarial proof audit still needed for level 4 |
