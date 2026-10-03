@@ -2,8 +2,13 @@
 
 Date: 2026-10-03. Status: **proposed new result pending independent expert review and bibliographic confirmation.**
 It has not been peer reviewed, published or human-checked, and no priority is claimed. All text, proofs and programs
-were produced by AI agents (instances of one LLM family; one extension, F02, by an OpenAI Codex agent) under the
-direction of Jared Vogler. The snapshot is **not yet frozen by a tag** (§7).
+were produced by AI agents (Anthropic Claude models; an OpenAI Codex agent produced the F02 extension and one audit)
+under the direction of Jared Vogler. The snapshot is **not yet frozen by a tag** (§7).
+
+**Agent review status.** The manuscript passed a hostile agent referee pass (`red_team/REFEREE_MANUSCRIPT_2026-10-03.md`:
+SURVIVES, no fatal or major error, 6 minor items) and a fidelity audit (`red_team/MANUSCRIPT_FIDELITY_2026-10-03.md`:
+statement faithful; citation and reproducibility items). All their presentation and citation items are applied. Both
+are the same model family as the authors: correlated evidence, not independent verification.
 
 **What we ask of you: please try to falsify the theorem** (§10). Reading time for the core argument: about
 20–30 minutes (manuscript §2–§6).
@@ -39,15 +44,16 @@ Records: `literature/PRIOR_ART_AUDIT_2026-10-03.md` (novelty matrix) and `litera
   including hand constructions with minimum modulus 40 and 50 by a manual block method. §5.2.1 says the method
   "requires some luck" and asks whether it can be improved "to guarantee finding an IRDCS with given minimum modulus".
   Our block method has this ad hoc precursor.
-* **Emanuel, Integers 12A (2012) A8**: odd-moduli half only.
-* **Lyman–Morris–Toomey, Cornell REU report 2012** (unrefereed; full text): least modulus 3 constructions; no answer.
+* **Emanuel, Integers 12 (2012), A8** (volume/pages recorded inconsistently in the repository; to be confirmed from
+  doi:10.1515/integers-2012-0038): odd-moduli half only.
+* **L. Lyman, T. Morris, B. Toomey, *Incongruent Restricted Disjoint Covering Systems*, Cornell SMI REU report, 17 Sep 2012** (unrefereed; full text): least modulus 3 constructions; no answer.
 * **Myerson, MathOverflow answer 499017** (full text, all revisions): asks four other questions, not this one.
 * **Hough, Ann. of Math. 2015** (abstract only): for covering systems of ℤ the least modulus is bounded. That is a
   different object with the opposite answer.
 
 Searches (OpenAlex, Semantic Scholar, Crossref, arXiv, Zenodo, web, MathOverflow API) found no prior answer.
-Google Scholar, MathSciNet and zbMATH were not reachable on 2026-10-03. Wording: *apparently new; specialist
-bibliographic confirmation required.* The construction is elementary; if it is folklore, please tell us.
+Google Scholar, MathSciNet and zbMATH were not reachable on 2026-10-03. Status: *proposed new result pending
+independent expert review and bibliographic confirmation.* The construction is elementary; if it is folklore, please tell us.
 
 ## 3. Proof skeleton (complete; no computer needed)
 
@@ -80,8 +86,14 @@ checkers, the original generator `results/P05/mps1_construction/explicit_k45.py`
 
 ## 5. How to reproduce
 
+Commit `7b9dd28` is reachable only through `refs/pull/143/head` until the tag (§7) is pushed, so a plain clone
+followed by `git checkout 7b9dd28` fails. PR #143 was squash-merged as `main` commit
+`1c217edcb99f5bb9b491df969ce3406df212e62d`, whose tree is identical (empty `git diff`, checked 2026-10-03).
+
 ```sh
-git checkout 7b9dd28d9ddde2b7df1f7b49eb39a3c1fd10bd73
+git clone https://github.com/JaredVogler2/Agentic_maths && cd Agentic_maths
+git checkout 1c217edcb99f5bb9b491df969ce3406df212e62d   # identical tree to 7b9dd28
+# or: git fetch origin pull/143/head && git checkout 7b9dd28d9ddde2b7df1f7b49eb39a3c1fd10bd73
 bash publication_scout/opportunities/PS-L055_irdcs-large-min-modulus/verification/verify_publication.sh
 # ~4 min on 2 cores; Python >= 3.8 (CI: 3.11.16), gcc, sha256sum; standard library only
 # ends with PS_L055_PUBLICATION_VERIFY_PASS
@@ -89,7 +101,7 @@ bash publication_scout/opportunities/PS-L055_irdcs-large-min-modulus/verificatio
 
 The nine named stages are: dependencies; manifest; definition-level check of every admissible t ≤ 4000; committed
 certificates; cross-implementations (C checker, original generator, reconstruction to t ≤ 2000); negative controls
-(575 mutations rejected); threshold, boundary and hidden-assumption audit (51 plan inequalities; lemma-level audit;
+(617 mutations rejected, 14 positive controls accepted, 10 rejection clauses); threshold, boundary and hidden-assumption audit (51 plan inequalities; lemma-level audit;
 off-by-one perturbations); stress tests at t up to 100003; evidence JSON and verdict. The most valuable independent
 check is a 20-line program of your own applied to manuscript Appendix A, or to Table 1 for any t.
 
@@ -101,20 +113,26 @@ Workflow `.github/workflows/ps-l055-publication.yml`, clean `ubuntu-24.04` runne
   `ps-l055-verification-df92615edc36e4c9ed506eeb3c8cf22dd34697cf`; the name carries the PR merge-ref SHA on which
   GitHub runs pull_request workflows. It expires 2027-01-01.
 * run **37133102441** (push on `7b9dd28` itself, success).
+* run **37134217129** (push on `main` commit `1c217edc`, identical tree, success).
 
-Both were confirmed with `gh run view` on 2026-10-03.
+All three were confirmed with `gh run view` on 2026-10-03.
 
 ## 7. Frozen commit / tag
 
 * **Verified artifact commit:** `7b9dd28d9ddde2b7df1f7b49eb39a3c1fd10bd73`.
-* **Later commits** change only PS-L055 status files (LOG, README, STATUS, opportunity.json), this packet, the
-  manuscript and the handoff files. None of the 18 manifest files changes. Check with
-  `git diff --stat 7b9dd28 <later commit> -- $(awk '{print $2}' publication_scout/opportunities/PS-L055_irdcs-large-min-modulus/verification/manifest.sha256)`.
-* **Tag: not created (C12 open).** The owner (or a permitted session) runs:
+* **Equivalent main commit:** `1c217edcb99f5bb9b491df969ce3406df212e62d` (squash merge of PR #143; tree identical to
+  7b9dd28; push run 37134217129 green).
+* **Recommended tag target (on `main`):** `e25e81b5a2b98b25e8f85592c1f046ec8d048e8e` (merge of PR #145). The
+  publication gate passed on it in Actions run **37134847128** (push, success, 2026-10-03). The 18 manifest files are
+  identical at 7b9dd28, 1c217edc and e25e81b5. Commits after e25e81b5 that add this packet, the manuscript and the
+  handoff files are **metadata only** and change none of the manifest files. Check with
+  `git diff --stat e25e81b5 <later commit> -- $(awk '{print $2}' publication_scout/opportunities/PS-L055_irdcs-large-min-modulus/verification/manifest.sha256)`.
+* **Tag: handed to the owner (C12).** The session tried to push the tag on 2026-10-03 and the git proxy refused it
+  ("remote end hung up", the same refusal as for P05 tags). The owner runs:
 
   ```sh
-  git fetch origin && git tag -a ps-l055-expert-review-v1 7b9dd28d9ddde2b7df1f7b49eb39a3c1fd10bd73 \
-    -m "PS-L055 expert-review snapshot v1: runs 37133112965 and 37133102441 green" && git push origin ps-l055-expert-review-v1
+  git fetch origin && git tag -a ps-l055-expert-review-v1 e25e81b5a2b98b25e8f85592c1f046ec8d048e8e \
+    -m "PS-L055 expert-review snapshot v1: publication gate green (Actions runs 37134847128, 37134217129, 37133102441)" && git push origin ps-l055-expert-review-v1
   ```
 
 ## 8. Files to read, in order
@@ -132,7 +150,10 @@ Both were confirmed with `gh run view` on 2026-10-03.
 * **No human has read the proof.** The two agent red-teams and the reconstruction found no error, but they were done
   by the same model family as the discovery. That is correlated evidence; a shared misreading would not be caught.
 * The checkers are AI-written algorithmic cross-checks, not independent human verification.
-* Only lengths 45t; the hypothesis t ≥ 5 is not sharp (t = 1 also works).
+* Only lengths 45t; the hypothesis t ≥ 5 is not used by any lemma (t = 1 also works, checked by computer). It is kept
+  only to match the frozen research document and hashed manifest.
+* The definition's fidelity is checked only against the MPS 2009 author copy (possibly a preprint).
+* "Covering systems go back to Erdős" in manuscript §1 is UNVERIFIED_FROM_MEMORY (no source read).
 * The published DM text of MPS 2009 was not read; Google Scholar and MathSciNet/zbMATH not consulted on 2026-10-03.
 * No Lean formalisation of Lemmas 1–5.
 * The canonical research file leaves the absorber condition e + 1 ≤ K − 1 implicit; the manuscript states it.
@@ -148,7 +169,7 @@ collision. If you find none, please say which parts you checked.
    published version word or number Problem (1) differently?
 2. **Construction steps.** Is each of Fact 0 and Lemmas 1–5 valid as stated? In particular: the thirds closed forms
    (lo, hi) for t ≡ 1 and 5 (mod 6), and the claim that the four-interval reversal gives D-values exactly [−h, h] on
-   both B and T′.
+   both B and T′. (Lemma 6(1) now lists only (6, 26) as a tight Z case; (19, 40) has slack 1.)
 3. **Exhaustiveness.** Does the plan (Table 1) use every block exactly once, and do the pieces together cover
    [1, 45t] exactly once? Is the "no other windows near the run" assumption of Lemma 4 satisfied?
 4. **Ranges and boundaries.** Are the parameter ranges exhaustive (every t ≥ 5 with gcd(t, 6) = 1, both residues
@@ -172,7 +193,7 @@ collision. If you find none, please say which parts you checked.
 | **Jamie Simpson** | Co-author of MPS 2009/2007 and co-proposer of WCNT 006:13; MPS 2009 compares IRDCS with Langford sequences, which relates to Q8. |
 | **Jacky Poon** | Co-author of MPS 2009/2007 (the computational IRDCS paper). |
 | **Paul R. Emanuel** | Thesis Ch. 5 is the closest prior work (manual block method, minimum modulus 40 and 50, Conjecture 5.1); Integers 2012 answered the other half of Problem (1). Best placed to judge Q5. |
-| **L. Lyman, Morris, Toomey** (2012 Cornell REU report; first names of the last two not recorded) | Most recent constructive IRDCS work in the recorded literature; useful as additional readers, not as the primary referee. |
+| **L. Lyman, T. Morris, B. Toomey** (2012 Cornell SMI REU report) | Most recent constructive IRDCS work in the recorded literature; useful as additional readers, not as the primary referee. |
 
 Current affiliations and contact addresses are **not verified**; the owner should find them on institutional pages.
 

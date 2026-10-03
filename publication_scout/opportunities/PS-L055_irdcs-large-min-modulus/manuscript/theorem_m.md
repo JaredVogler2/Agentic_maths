@@ -2,8 +2,15 @@
 
 **Draft manuscript, 2026-10-03.** *Status: proposed new result pending independent expert review and bibliographic
 confirmation.* It has not been peer reviewed or published, and no priority is claimed. No human has yet checked the
-mathematics. All text, proofs and programs were produced by AI agents (instances of one LLM family) under the
-direction of Jared Vogler; see the draft AI-use disclosure (§10). Authorship is the owner's decision (human gate).
+mathematics. All text, proofs and programs were produced by AI agents (Anthropic Claude models; an OpenAI Codex agent
+produced the F02 length-family extension and one audit) under the direction of Jared Vogler; see the draft AI-use
+disclosure (§10). Authorship is the owner's decision (human gate).
+
+**Review status (2026-10-03).** A hostile agent referee pass on this manuscript
+(`red_team/REFEREE_MANUSCRIPT_2026-10-03.md`, with an independently written checker) and a statement/citation fidelity
+audit (`red_team/MANUSCRIPT_FIDELITY_2026-10-03.md`) found no fatal or major mathematical error; their minor
+presentation and citation findings are applied in this version. Both were done by the same model family as the
+authors, so they are correlated evidence, not independent human verification.
 
 **Claim labels used throughout.** **[proved]**: complete written proof in this document. **[certified]**:
 computationally certified, meaning an exact integer check of a finite set of objects or inequalities by the
@@ -28,7 +35,9 @@ The proof is elementary and needs no computer. Computer checks are reported only
 
 ## 1. Introduction
 
-Covering systems of the integers go back to Erdős, and the minimum modulus problem for covering systems of ℤ with
+Covering systems of the integers go back to Erdős (UNVERIFIED_FROM_MEMORY: no source for this attribution has been
+read or recorded in this folder; to be cited before submission), and the minimum modulus problem for covering
+systems of ℤ with
 distinct moduli was settled negatively by Hough [H15]: the least modulus of such a covering system is bounded (as
 recorded in our audit from the abstract only; see §8). Myerson, Poon and Simpson [MPS09, MPS07] introduced a finite
 analogue, in which ℤ is replaced by an interval [1, n], every point must be covered exactly once, and every class must
@@ -67,6 +76,10 @@ Problem numbering differs between versions, so we cite the question as *the seco
 
 *Proof of Corollary 1.* Take t = 6r + 1 with r ≥ 1: then (23t + 1)/2 → ∞. ∎
 
+*On the hypothesis t ≥ 5.* No lemma uses t ≥ 5 (Remark 1 in §6), and the construction also works at t = 1 (checked by
+computer, not part of the claim). We keep t ≥ 5 only so that the statement coincides with the frozen research document
+and the hashed verification manifest (§7); dropping it would give the same theorem for all t with gcd(t, 6) = 1.
+
 The family has n / (minimum modulus) = 45t / ((23t + 1)/2) = 90t/(23t + 1) < 90/23 ≈ 3.913. **[proved]**
 
 **What is not claimed.** We do not prove Conjecture 5.1 of [Ema11] (attributed there to the published [MPS09]): "For
@@ -91,7 +104,9 @@ again two full intervals (Lemma 5). A finite plan for 45 blocks (§5) satisfies 
 
 Throughout, n ≥ 2 is an integer and [1, n] = {1, 2, …, n}.
 
-**Definition (IRDCS) [MPS09, p. 1; WCNT06].** For integers m ≥ 2 and a, write
+**Definition (IRDCS) [MPS09, p. 1; WCNT06].** (Quotations from [MPS09] below are from the author copy described in
+§1, which may be a preprint; the definition in the published Discrete Mathematics text has not been read.)
+For integers m ≥ 2 and a, write
 S(a, m) = {x ∈ [1, n] : x ≡ a (mod m)}, the *trace* of the class a (mod m) on [1, n]. An *incongruent restricted
 disjoint covering system* of [1, n] (or *of length n*) is a finite set of classes a_i (mod m_i), i = 1, …, r, such
 that
@@ -239,7 +254,7 @@ for y ∈ T′. **[proved]**
 *Case t ≡ 1 (mod 6).* On [0, h), D takes 1 − h, 3 − h, …, h − 1; on [h, t), D(y) = 2y − 3h takes −h, 2 − h, …, h.
 These have opposite parities, so D([0, t)) = [−h, h], each value once. Likewise on [t, t + h + 1),
 D(y) = 2y − 2t − h takes −h, …, h in steps of 2, and on [t + h + 1, 2t), D takes 1 − h, …, h − 1. So
-D([t, 2t)) = [−h, h], each once. Now lo = {h + 1 + 3i : i < k} ⊂ [h, t) and hi + t = {t + 1 + 3i : i < k} ⊂
+D([t, 2t)) = [−h, h], each once. Now lo = {h + 1 + 3i : i < k} ⊂ [h + 1, 2h − 2] ⊂ [h, t) and hi + t = {t + 1 + 3i : i < k} ⊂
 [t, t + h + 1) (as t + 1 + 3(k − 1) ≤ t + h). On these points D(h + 1 + 3i) = 2 − h + 6i = D(t + 1 + 3i). So
 removing lo from [0, t) and adding hi + t does not change the multiset of D-values: D(B) = D([0, t)) = [−h, h].
 Symmetrically D(T′) = D([t, 2t)) − D(hi + t) + D(lo) = [−h, h].
@@ -297,8 +312,8 @@ needed. **[proved]** (This explains the design. The proof of Theorem M does not 
 
 **Lemma 6 (the plan is valid).** **[proved by hand; also certified]**
 
-1. *Z blocks:* each satisfies Y ≥ 2X + 1 and 2Y − X ≥ 46. The tight cases are (6, 26) with 2Y − X = 46, and
-   (19, 40) with Y = 40 = 2X + 2.
+1. *Z blocks:* each satisfies Y ≥ 2X + 1 and 2Y − X ≥ 46. The only tight Z case is (6, 26), with 2Y − X = 46.
+   (The nearest other case, (19, 40), has Y = 40 ≥ 2X + 1 = 39, slack 1; it is not tight.)
 2. *W block (9, 27):* 2Y − X = 45 ≥ 45 (tight) and 27 ≥ 20.
 3. *Triples:* each satisfies 2D ≥ S + 1, S + 2D ≥ 46, S ≥ D and S + D ≤ 43. (20,16): 32 ≥ 21, 52, 36. (21,14): 28 ≥ 22,
    49, 35. (22,12): 24 ≥ 23, 46 (tight), 34. (23,15): 30 ≥ 24, 53, 38. (24,13): 26 ≥ 25, 50, 37.
@@ -309,9 +324,12 @@ needed. **[proved]** (This explains the design. The proof of Theorem M does not 
 7. *Coarse differences:* the 20 values 31, 28, 30, 22, 23, 20, 29, 17, 26, 27, 25, 21, 18, 16, 14, 12, 15, 13, 19, 24
    are exactly 12, 13, …, 31.
 
+Exactly three plan inequalities are tight: Z (6, 26) (2Y − X = 46 = K + 1), W (9, 27) (2Y − X = 45 = K) and the triple
+(22, 12) (S + 2D = 46 = K + 1).
+
 The run region (blocks 33..39) receives thirds only from the five triples listed, and the only other objects meeting
 it are the absorber's partners: no other object uses blocks 33..39. This is the "no other windows nearby" assumption
-of Lemma 4.
+of Lemma 4, and it follows from Lemma 6(6), since every block is used by exactly one object.
 
 ---
 
@@ -323,7 +341,8 @@ Lemmas 1, 2, 3 and 4 and of the Corollary to Lemma 5 holds. Hence:
 * every class produced is a full trace (Fact 0) with exactly 2 points (pairs) or 3 points (triples), so (D3) holds;
 * the 12 Z blocks and the W block partition their 26 blocks; the triples' first and middle points are exactly their
   10 blocks; their third points together with the absorber's high points are exactly blocks 33..39 (Lemma 4 and
-  the Corollary); the absorber's low points are exactly blocks 14, 15. By Lemma 6(6), every x ∈ [1, 45t] is covered
+  the Corollary), and no other object uses blocks 33..39 because, by Lemma 6(6), each block belongs to exactly one
+  object of Table 1; the absorber's low points are exactly blocks 14, 15. By Lemma 6(6), every x ∈ [1, 45t] is covered
   exactly once, so (D2) holds;
 * an object with coarse difference c contributes moduli exactly I(c) (Lemmas 1, 2, 3; the absorber contributes I(19)
   and I(24)). By Lemma 6(7) the coarse differences are the distinct integers 12, …, 31, so the moduli are pairwise
@@ -336,7 +355,7 @@ The number of classes is 20t (13t pairs from Z and W blocks, 5t triples, 2t abso
 1. *Where the hypotheses are used.* t odd: h is an integer and π, ρ are permutations. 3 ∤ t: the thirds bijection.
    t ≥ 5 is not used by any lemma. The construction also gives an IRDCS of [1, 45] with moduli 12, …, 31 at t = 1.
    **[certified for t = 1; outside the stated theorem]**
-2. *Off-by-one sensitivity.* Three plan inequalities are tight (Lemma 6). Reading (9, 27) as a Z block violates
+2. *Off-by-one sensitivity.* Three plan inequalities are tight (Lemma 6): Z (6, 26), W (9, 27) and triple (22, 12). Reading (9, 27) as a Z block violates
    2Y − X ≥ K + 1 by exactly one, and the resulting object is not an IRDCS **[certified at t = 5, 7, 11, 13]**.
 3. *Worked example.* Appendix A lists the t = 5 instance (n = 225, moduli 58..157) explicitly.
 
@@ -355,15 +374,16 @@ plan and to corroborate the proof. A clean-checkout gate certifies the following
 | Same, beyond the base range | t = 10007, 20011, 50003, 100001, 100003 | 7 |
 | The 9 committed certificates (`results/P05/mps1_construction/certs_explicit/`, t = 5, 7, 11, 13, 17, 19, 25, 49, 97) are valid IRDCS and equal the object built from the statement | 9 files, SHA-256 in `verification/manifest.sha256` | 1, 3 |
 | A C checker that knows nothing about Theorem M, the original generator, and a reconstruction written from the research document only, all agree | C: 102 objects; generator: 102 certificates; reconstruction: every admissible t ≤ 2000 | 4 |
-| Mutated objects are rejected for the expected reason | 575 mutations rejected, 14 positive controls accepted | 5 |
+| Mutated objects are rejected for the expected reason | 617 mutations rejected, 14 positive controls accepted (10 rejection clauses), CI run 37133112965 | 5 |
 | The 51 plan inequalities of Lemmas 1–5 hold (3 tight); the blocks are used once; the coarse differences are 12..31; Lemmas 1–3 hold for every parameter pair their hypotheses allow at 8 values of t, and fail when a hypothesis is violated by one; Lemma 5 for 100 values of t; inadmissible t (3 ∣ t or t even) rejected; off-by-one plan perturbations rejected | as stated | 6 |
 
 The exact dependency is the 18 files in `verification/manifest.sha256` (the research document, the specification,
 the checkers, the generator and the 9 certificates), verified by hash in stage 1.
 
 **What the computations do not certify.** They do not prove Theorem M for all t (that is the written proof), and they
-are not independent human verification: the construction, the proof and every checker were written by instances of
-one LLM family, so their agreement is correlated evidence.
+are not independent human verification: the construction, the proof and every checker were written by AI agents
+(Anthropic Claude models; an OpenAI Codex agent only for the F02 extension and one audit), so their agreement is
+correlated evidence.
 
 Outside the gate, an earlier reconstruction run checked every admissible t ≤ 10000 and t = 100001, 100003
 (`verification/reconstruct_2026-10-03/full_run_t5_10000.log`), and the original generator was run for every admissible
@@ -378,11 +398,13 @@ Inspection levels are those recorded in `literature/PRIOR_ART_AUDIT_2026-10-03.m
 
 * **[MPS09]** (author copy, full text). Defines IRDCS, poses the question (p. 4 and §5 (1)), and gives an IRDCS of
   length 47 with least modulus 10 as "the best example we have found". The published version was not read. In the
-  copy we read, the printed length-47 example lists 16 classes and leaves 15 and 46 uncovered; adding S(31, 15) gives
+  copy we read, the printed length-47 example lists 16 classes and leaves 15 and 46 uncovered; adding the class
+  15 (mod 31) gives
   a valid IRDCS with least modulus 10 **[observed, red-team replication; may be fixed in the published text]**.
 * **[MPS07]** (full text). Problem (3) is the question. The paper gives algorithms only.
-* **[WCNT06]** (full text of the problem). Problem 006:13(iii) is the question. The remarks give a tripling
-  construction which, by the repository's 2026-09-26 audit, has least modulus 3, so it is not an answer.
+* **[WCNT06]** (full text of the problem). Problem 006:13(iii) is the question. (A tripling construction of "good
+  IRDCS" on three lanes mod 3, with least modulus 3 and hence not an answer, is attributed by the repository's
+  2026-09-26 audit to [MPS09] §3, not to WCNT06; whether the WCNT remarks also contain it has not been re-read.)
 * **[Ema11]** (full text downloaded; Ch. 1, Ch. 5 and §5.2 read). **The closest prior work.** It reports least lengths
   for small minimum moduli, verifies Conjecture 5.1 for M < 20, and gives hand constructions with minimum modulus 40
   and 50 by a manual block method using blocks of consecutive moduli and some 3-point classes. §5.2.1 says the method
@@ -404,8 +426,8 @@ Inspection levels are those recorded in `literature/PRIOR_ART_AUDIT_2026-10-03.m
 
 **Novelty status.** No prior answer to the question was found in the recorded searches (citation indexes OpenAlex,
 Semantic Scholar, Crossref; arXiv; Zenodo; web; MathOverflow). Google Scholar and MathSciNet/zbMATH could not be
-queried on 2026-10-03. Wording: *apparently new; specialist bibliographic confirmation required.* Not finding
-something does not prove novelty.
+queried on 2026-10-03. Status: *proposed new result pending independent expert review and bibliographic
+confirmation.* Not finding something does not prove novelty.
 
 ---
 
@@ -422,8 +444,10 @@ something does not prove novelty.
    120m ≤ 31(n + 1) + 260, i.e. n/M ≳ 3.871. It is not part of this paper's claim, and it has had no human review.
    With it, the best linear rate for these lengths lies between 1/3.913 and about 1/3.871. Six bounded solver searches
    for better ratios timed out (UNKNOWN, not infeasible). **[observed]**
-4. **Correlated verification.** Every audit, reconstruction and checker is the work of instances of one LLM family. A
-   shared misreading would not be caught. No human has checked the proof.
+4. **Correlated verification.** Every audit, reconstruction and checker is the work of AI agents, almost all
+   Anthropic Claude models (an OpenAI Codex agent did the F02 extension and one audit); the hostile referee pass on
+   this manuscript (`red_team/REFEREE_MANUSCRIPT_2026-10-03.md`) is the same model family as the authors. A shared
+   misreading would not be caught. No human has checked the proof.
 5. **Bibliography.** The published Discrete Mathematics text of [MPS09], Google Scholar "cited by" and
    MathSciNet/zbMATH were not consulted on 2026-10-03.
 6. **No Lean formalisation of Lemmas 1–5 yet.** The statement is parametric in t, but the lemmas are linear integer
@@ -435,8 +459,12 @@ something does not prove novelty.
 
 ## 10. Reproducibility, data and code availability, AI-use disclosure
 
-**Reproduce.** From a clean checkout of commit `7b9dd28d9ddde2b7df1f7b49eb39a3c1fd10bd73` of the project repository
-(GitHub `JaredVogler2/Agentic_maths`):
+**Reproduce.** The verified commit is `7b9dd28d9ddde2b7df1f7b49eb39a3c1fd10bd73` of the project repository (GitHub
+`JaredVogler2/Agentic_maths`). It is reachable only through `refs/pull/143/head` until the owner pushes the tag
+`ps-l055-expert-review-v1`, so a plain clone followed by `git checkout 7b9dd28` fails. PR #143 was squash-merged as
+`main` commit `1c217edcb99f5bb9b491df969ce3406df212e62d`, whose tree is identical to that of 7b9dd28 (`git diff` empty,
+checked 2026-10-03). Either check out `1c217edc` after a plain clone, or fetch the PR ref first
+(`git fetch origin pull/143/head`), then run:
 
 ```sh
 bash publication_scout/opportunities/PS-L055_irdcs-large-min-modulus/verification/verify_publication.sh
@@ -448,9 +476,12 @@ Requirements: Python ≥ 3.8 (CI pins 3.11.16), gcc and sha256sum. No third-part
 **CI.** The workflow `.github/workflows/ps-l055-publication.yml` passed on a clean `ubuntu-24.04` runner for commit
 `7b9dd28`: Actions run **37133112965** (pull_request event, conclusion success; GitHub runs pull_request workflows on
 the PR merge ref, and the evidence artifact 11277558646 is named `ps-l055-verification-df92615edc36e4c9ed506eeb3c8cf22dd34697cf`)
-and run **37133102441** (push event on `7b9dd28` itself, success). Status checked with `gh run view` on 2026-10-03.
-Between `7b9dd28` and the current `main` head, the only PS-L055 changes are status files (LOG, README, STATUS,
-opportunity.json) and this manuscript and packet. None of the 18 manifest files changed.
+and run **37133102441** (push event on `7b9dd28` itself, success). The same workflow also passed on `main` commit
+`1c217edc` (identical tree): run **37134217129** (push event, success). Status of all three checked with `gh run view`
+on 2026-10-03. As of 2026-10-03, `main` (`1c217edc`) has no file changes relative to `7b9dd28`. The PS-L055 status
+edits (LOG, README, STATUS, opportunity.json) are on an unmerged commit, and this manuscript and the expert-review
+files are not yet committed. None of the 18 manifest files differs. This paragraph must be restated against the actual
+commit once the manuscript is committed.
 
 **Data and code.** All code, certificates, logs and evidence JSON are in the repository at the paths above. The
 repository's public availability, and any archival deposit (e.g. Zenodo), are the owner's decisions. A public
@@ -479,10 +510,14 @@ and disclosure decision follows the chosen venue's policy, which must be read on
   Full text of the problem.
 * [Ema11] P. R. Emanuel, *Covering systems*, PhD thesis, Macquarie University, 2011, doi:10.25949/19441907. Full text;
   Ch. 1, 5 read.
-* [Ema12] P. R. Emanuel, *Odd incongruent restricted disjoint covering systems*, Integers 12A (2012) A8,
-  doi:10.1515/integers-2012-0038. Full text (2026-09-26 audit).
-* [LMT12] Lyman, Morris, Toomey, *IRDCS*, Cornell SMI REU report, 2012 (author-hosted PDF). Full text. (First names
-  and exact title to be confirmed from the PDF before citation.)
+* [Ema12] P. R. Emanuel, *Odd incongruent restricted disjoint covering systems*, Integers 12 (2012), A8,
+  doi:10.1515/integers-2012-0038. Full text (2026-09-26 audit). Repository records disagree on the volume and pages
+  ("12A (2012) A8" in the 2026-10-03 audit; "12 (2012), A8 / 12(6) 1239–1245" in `research/P05_M3_THEOREM.md`);
+  volume, issue and pages are to be confirmed from the DOI landing page before submission.
+* [LMT12] L. Lyman, T. Morris, B. Toomey, *Incongruent Restricted Disjoint Covering Systems*, report of the 2012
+  Cornell SMI REU, 17 September 2012, 23 pp., https://www.laura-lyman.com/uploads/3/9/7/4/39745896/correctirdcspaper.pdf
+  (PDF SHA-256 `91d13196e6fb8ed5c25f861900f44b21cce468be20bf113482a1c51f010f5682`, fetched 2026-09-27). Full text
+  (as recorded in `research/P05_PRIOR_ART_SEARCH_2026-09-26.md`). Unrefereed.
 * [H15] R. Hough, *Solution of the minimum modulus problem for covering systems*, Ann. of Math. 181 (2015),
   arXiv:1307.0874. Abstract/snippet only.
 * G. Myerson, MathOverflow answer 499017 to question 462981 (2025-08-11, last edited 2026-08-17). Full text via API.

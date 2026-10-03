@@ -15,7 +15,7 @@ limit ≈ 3.871 (Theorem LB).
 * Related side results: Theorem LB (`lean/P05LB/`), least-length table L(M) (M ≤ 95), {2,3}-covers for
   65 ≤ n ≤ 202 and Conjecture C23 (`results/P05/mps1_pairs/`).
 
-Status: ladder level 9 (`PROOF_DRAFT` + `VERIFIED_FINITE_RESULT`; statement fidelity confirmed and novelty re-audited
+Status: ladder level 11, `EXPERT_REVIEW_READY` (awaiting the owner: tag, expert review; packet in `expert_review/`). Earlier: `PROOF_DRAFT` + `VERIFIED_FINITE_RESULT`; statement fidelity confirmed and novelty re-audited
 2026-10-03, no prior answer found). Clean-checkout CI gate green 2026-10-03 (Actions run 37133112965). Next gate: manuscript + expert packet (level 10–11).
 
 

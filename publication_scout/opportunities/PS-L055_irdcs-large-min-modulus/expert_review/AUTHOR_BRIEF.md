@@ -14,9 +14,13 @@ independent expert review and bibliographic confirmation*.
 * The proof is short and elementary (five lemmas plus a one-page table of about fifty inequalities, checkable by hand). It does not
   need a computer.
 * Computer checks agree for every allowed t up to 4000 (and up to 10000 outside CI) and for several t above 100000.
-  GitHub CI is green: run 37133112965 on commit 7b9dd28.
-* An independent rebuild by a fresh agent found no error.
-* **Caveat:** every check so far was done by AI agents of the same model family. Their agreement is correlated, and
+  GitHub CI is green: run 37133112965 on commit 7b9dd28 (reachable only via the PR ref until you push the tag), and
+  run 37134217129 on main commit 1c217edc, which has an identical tree.
+* An independent rebuild by a fresh agent found no error. A hostile agent referee pass on the manuscript found no
+  fatal or major error (verdict SURVIVES; 6 minor items, all applied), and a fidelity audit confirmed the statement
+  matches the question; its citation fixes are applied.
+* **Caveat:** almost every check so far was done by AI agents of the same model family (one audit and the F02
+  extension by an OpenAI Codex agent). Their agreement is correlated, and
   **no human mathematician has read it**.
 
 **What it is not.** It does not prove Emanuel's Conjecture 5.1 (length exactly 4M − 3). It does not show that every
@@ -24,7 +28,8 @@ number M can be a smallest step, and it covers only lengths that are multiples o
 half of their Problem (1) (odd steps), which Emanuel solved.
 
 **Novelty.** Searches found no earlier answer. We could not read the published journal version of the paper, Google
-Scholar or MathSciNet, so this is "apparently new; specialist bibliographic confirmation required". Other people
+Scholar or MathSciNet, so the status stays "proposed new result pending independent expert review and bibliographic
+confirmation". Other people
 (some AI-assisted) have been active on sister questions in the last three months, so the priority risk is moderate.
 
 **Decisions only you can make.**

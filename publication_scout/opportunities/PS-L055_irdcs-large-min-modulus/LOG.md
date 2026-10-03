@@ -49,3 +49,8 @@ negative results), commits, CI runs, and what is next.
   `7b9dd28` (Actions runs 37133102441 push and 37133112965 pull_request; run 37120266840 on k2ueab `28f371f` also
   green). Local run: PASS in 190 s. Level 8 → 9.
 - Next: C10 manuscript and C11 packet (started this run), C12 freeze, C13 checklist.
+- Later in run 49ssgh: Part C workflow (4 agents): manuscript `manuscript/theorem_m.md`, HARVEST.md, packet,
+  checklist, author brief, venue fit; hostile referee (manuscript only, own checker, t = 1, 5, 7, 11, 13 brute force):
+  SURVIVES with 6 minor issues, all fixed; fidelity audit FAITHFUL. Gate green on main `1c217edc` (run 37134217129)
+  and `e25e81b5` (run 37134847128). Tag push refused by the git proxy; command handed to owner. Level 9 → 10 → 11
+  (`EXPERT_REVIEW_READY`), status awaiting_human.
