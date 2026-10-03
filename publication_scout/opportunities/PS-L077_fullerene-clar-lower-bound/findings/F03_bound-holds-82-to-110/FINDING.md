@@ -13,21 +13,21 @@ equality clause holds there. In total 3 901 135 isomers with 82 ≤ v ≤ 110 we
 
 | v | isomers | T = ceil((v-20)/10) | min C (exact if <= T) | # with C <= T | # with C < (v-20)/10 | # with C = (v-20)/10 | witnesses checked |
 |---|---|---|---|---|---|---|---|
-| 82 | 39718 | 7 | 7 | 147 | 0 | 0 | pending |
-| 84 | 51592 | 7 | 7 | 22 | 0 | 0 | pending |
-| 86 | 63761 | 7 | 7 | 18 | 0 | 0 | pending |
-| 88 | 81738 | 7 | 7 | 2 | 0 | 0 | pending |
-| 90 | 99918 | 7 | 7 | 3 | 0 | 3 | pending |
-| 92 | 126409 | 8 | 8 | 90 | 0 | 0 | pending |
-| 94 | 153493 | 8 | 8 | 4 | 0 | 0 | pending |
-| 96 | 191839 | 8 | 8 | 7 | 0 | 0 | pending |
-| 98 | 231017 | 8 | 8 | 1 | 0 | 0 | pending |
-| 100 | 285914 | 8 | 8 | 2 | 0 | 2 | pending |
-| 102 | 341658 | 9 | 9 | 22 | 0 | 0 | pending |
-| 104 | 419013 | 9 | 9 | 2 | 0 | 0 | pending |
-| 106 | 497529 | 9 | >=10 | 0 | 0 | 0 | pending |
-| 108 | 604217 | 9 | >=10 | 0 | 0 | 0 | pending |
-| 110 | 713319 | 9 | 9 | 1 | 0 | 1 | pending |
+| 82 | 39718 | 7 | 7 | 147 | 0 | 0 | yes |
+| 84 | 51592 | 7 | 7 | 22 | 0 | 0 | yes |
+| 86 | 63761 | 7 | 7 | 18 | 0 | 0 | yes |
+| 88 | 81738 | 7 | 7 | 2 | 0 | 0 | yes |
+| 90 | 99918 | 7 | 7 | 3 | 0 | 3 | yes |
+| 92 | 126409 | 8 | 8 | 90 | 0 | 0 | yes |
+| 94 | 153493 | 8 | 8 | 4 | 0 | 0 | yes |
+| 96 | 191839 | 8 | 8 | 7 | 0 | 0 | yes |
+| 98 | 231017 | 8 | 8 | 1 | 0 | 0 | yes |
+| 100 | 285914 | 8 | 8 | 2 | 0 | 2 | yes |
+| 102 | 341658 | 9 | 9 | 22 | 0 | 0 | yes |
+| 104 | 419013 | 9 | 9 | 2 | 0 | 0 | yes |
+| 106 | 497529 | 9 | >=10 | 0 | 0 | 0 | yes |
+| 108 | 604217 | 9 | >=10 | 0 | 0 | 0 | yes |
+| 110 | 713319 | 9 | 9 | 1 | 0 | 1 | yes |
 
 (Full table for 20 ≤ v ≤ 110: `work/results/F03_table.md`; the witness column is updated by `work/results/make_tables.py`.)
 
@@ -43,7 +43,10 @@ equality clause holds there. In total 3 901 135 isomers with 82 ≤ v ≤ 110 we
   by CP-SAT on every listed graph (`work/A1_cpsat/confirm_low_cases.out`).
 
 ## Verification
-* The lower bound C ≥ T for every graph rests on a witness that the independent checker verified.
+* The lower bound C ≥ T for every graph rests on a witness that the independent checker verified: all 45 values
+  v = 20..110, 4 032 334 graphs, 0 failures. The only graphs with k < T are the 8 listed violators of F01
+  (`work/A2_cengine/wcheck/v<v>.ok`). Witness-checker negative controls (3 corrupted witness files) are all rejected
+  (`verification/witness_checker_controls.out`).
 * Completeness of the isomer list rests on buckygen (counts agree with the published counts for v ≤ 84; beyond that
   we rely on buckygen's correctness, which is standard: Brinkmann, Goedgebeur, McKay 2012).
 * Engine correctness was cross-checked graph by graph against CP-SAT for 11 620 isomers (v ≤ 64) and against brute

@@ -55,8 +55,8 @@ Finding label `VERIFIED_FINITE_RESULT`; openness of the corrected question (C �
 * `work/A2_cengine/clarbound.c`: DFS over resonant hexagon sets (resonance is closed under taking subsets) with
   incremental Edmonds matching. Exact mode agrees with CP-SAT on all 11 620 isomers v ≤ 64. Capped mode
   (cap = ⌈(v−20)/10⌉+1) sweeps all isomers v = 20..110 (see `work/results/sweep_table.json`).
-* Result: violations at v = 44, 62, 68, 72, 74, 78, 80 only, with none for 82 ≤ v ≤ (range in STATUS.md). The
-  equality clause fails at every v ∈ {40, 50, …, 100}.
+* Result: violations at v = 44, 62, 68, 72, 74, 78, 80 only, with none for 82 ≤ v ≤ 110 (all 4 032 334 witnesses
+  independently checked). The equality clause fails at every v ∈ {40, 50, …, 100} and holds at v = 110.
 
 ## 4. Scores (0–5, each with one evidence sentence)
 | criterion | score | evidence |

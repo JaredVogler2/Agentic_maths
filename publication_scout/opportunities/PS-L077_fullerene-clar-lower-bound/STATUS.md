@@ -45,7 +45,11 @@ blind replication of the 8 certificates.
 **Evidence so far:**
 * F01: 8 counterexamples, verified by 3 solvers (`verification/verify_violators.out`, `describe_violators.out`).
 * F02: equality clause fails at v = 40..100 (`verification/describe_equality.out`, `verify_equality_le80.out`).
-* F03: bound holds for 82 ≤ v ≤ 110, every graph witness-checked (`work/A2_cengine/wcheck/`).
+* F03: bound holds for 82 ≤ v ≤ 110 (3 901 135 isomers). Every one of the 4 032 334 graphs with 20 ≤ v ≤ 110 has a
+  witness checked by the independent checker (`work/A2_cengine/wcheck/`, 45 logs), and 650 low-Clar exact values are
+  confirmed by CP-SAT.
+* Self-contained certificates for the 8 counterexamples: `work/results/counterexample_certificates.json` (rotation
+  system, spiral, Clar cover).
 * F04: Witek–Kang 44:38 correction (`verification/scan_witek_kang.out`).
 * Controls (`verification/controls.out`, 36 checks); cross-checks (`verification/crosscheck_small_56.out`,
   `work/A2_cengine/crosscheck_vs_cpsat.out`, `work/A1_cpsat/confirm_low_cases.out`).

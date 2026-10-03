@@ -27,3 +27,15 @@
   if" direction fails at v = 40..100 (F02).
 * Witness pass (clarbound `-w` plus independent Python checker) queued for v = 20..110, then v = 112..120. Status at
   the end of the run is recorded in STATUS.md.
+* 05:10–06:01: first witness pass aborted at v = 44 because the checker (correctly) rejected the violator 44:38's
+  2-hexagon witness. Changed the checker to accept k < T only for graphs listed in `claims_violators.json` (certified
+  separately). The re-run is complete for v = 20..110: 4 032 334 graphs, every witness valid, and the only k < T graphs
+  are the 8 listed violators. Witness-checker negative controls: 3/3 corrupted files rejected.
+* CP-SAT confirms the exact value of all 650 low-Clar graphs (C ≤ T) listed by the C engine for v = 72..104
+  (`work/A1_cpsat/confirm_low_cases.out`). The definition-level verifier confirms all 32 equality cases with v ≤ 80.
+* Further reading: Slobodin's 2025 PhD thesis (UVic, Myrvold group) restates the CWY conjecture as open; it attributes
+  (n−380)/61 to Kardoš–Král'–Miškuf–Sereni.
+* v = 110: the single graph with C = 9 is the (5,0) tube (spiral 1 2 3 4 5 6 52 … 57), so the equality clause holds at
+  v = 110.
+* Removed downloaded PDFs (copyright, size); kept CC-BY text extracts and short excerpts.
+* 06:01: started v = 112 (T = 10) with the witness pass; see STATUS for whether it finished.

@@ -98,7 +98,8 @@
    "research/P03_LEAF16_REFEREE_2026-10-02.md",
    "results/P03/",
    "src/p03/",
-   "got-p03/"
+   "got-p03/",
+   "src/p03/leaf11/"
   ],
   "created": "2026-10-02",
   "field": "Graph theory / colouring of thickness-two graphs",
@@ -109,13 +110,20 @@
     "label": "VERIFIED_FINITE_RESULT",
     "slug": "leaf16-no-counterexample",
     "title": "n = 19, leaf 16 (all 9-critical subgraphs span G - T): no counterexample; alpha(J) <= 3 and an exact three-level enumeration"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "leaf11-no-counterexample",
+    "title": "n = 19, leaf 11 (Q = K6 v C5): no 19-vertex K9-free graph with min degree >= 9 and <= 102 edges containing K6 v C5 and a disjoint independent triple is 10-chromatic (299 orbits of G[W u I], exact SAT, DRAT, CEGAR cross-check)"
    }
   ],
   "folder": "opportunities/PS-L056_earth-moon-n19",
   "id": "PS-L056",
   "label": "VERIFIED_FINITE_RESULT",
   "ladder_level": 5,
-  "next_gate": "Close leaf 11 (K6 v C5 plus an attached independent triple) with exact colouring clauses over fixed G[W u I], or find a counterexample candidate and test thickness 2",
+  "next_gate": "Referee leaf 11 (F02) and finish its CEGAR cross-check on the {CEGAR_REM} cases not reached on 2026-10-03; audit the t = 12/15 PROOF_DRAFTs; resolve the n <= 18 and alpha <= 2 inputs; then assemble one write-up of the whole order-19 chain",
   "origin": "lead",
   "portfolio_role": "secondary",
   "slug": "earth-moon-n19",
@@ -124,7 +132,59 @@
   "tracks": [
    "P"
   ],
-  "updated": "2026-10-02"
+  "updated": "2026-10-03"
+ },
+ {
+  "canonical_paths": [
+   "publication_scout/opportunities/PS-L077_fullerene-clar-lower-bound/"
+  ],
+  "created": "2026-10-03",
+  "field": "Chemical graph theory / fullerene graphs, Clar number",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "cwy-conjecture-counterexamples",
+    "title": "Eight fullerenes with v <= 80 (44:38, 62:1824, 68:6331, 72:10482, 74:13295, 74:13492, 78:22010, 80:31924 Ih) have C(G) < (v-20)/10; values implicit in Fowler et al. 2026 Table 1, link to the conjecture unrecorded"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "equality-clause-fails",
+    "title": "Equality C(G) = (v-20)/10 is attained by fullerenes without a non-trivial cyclic 5-edge-cut for every v = 40, 50, ..., 100"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "bound-holds-82-to-110",
+    "title": "Every fullerene with 82 <= v <= 110 satisfies C(G) >= (v-20)/10 (exhaustive, witness-checked)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F04",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "witek-kang-44-38-zz-correction",
+    "title": "Witek-Kang 2020 ZZ polynomial of 44:38 has a spurious x^3 term (Clar number 2, not 3)"
+   }
+  ],
+  "folder": "opportunities/PS-L077_fullerene-clar-lower-bound",
+  "id": "PS-L077",
+  "label": "VERIFIED_FINITE_RESULT",
+  "ladder_level": 3,
+  "next_gate": "Statement fidelity against the original Carr-Wang-Ye 2014 text (owner obtains PDF) and blind replication of the 8 counterexample certificates; then extend the witness-checked sweep to v = 120",
+  "origin": "lead",
+  "portfolio_role": "secondary",
+  "slug": "fullerene-clar-lower-bound",
+  "status": "active",
+  "title": "Carr-Wang-Ye conjecture C(G) >= (v-20)/10 for fullerene Clar numbers: 8 certified counterexamples (v <= 80), bound holds for 82 <= v <= 110",
+  "tracks": [
+   "P",
+   "O"
+  ],
+  "updated": "2026-10-03"
  },
  {
   "canonical_paths": [],
