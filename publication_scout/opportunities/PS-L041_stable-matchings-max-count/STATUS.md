@@ -1,6 +1,6 @@
 # PS-L041 status
 
-Track(s): P · Ladder level: 4 · Label: `CANDIDATE_CONSTRUCTION` · Status: active · Role: exploratory (high-ceiling probe)
+Track(s): P · Ladder level: 5 · Label: `CANDIDATE_CONSTRUCTION` · Status: active · Role: exploratory (high-ceiling probe)
 · Lead class (brief §5.1): discovery expensive, verification cheap (explicit instances); exact value blocked by scale
 Responsible human: Jared Vogler · Conception record: `CONTRIBUTION_LOG.md`
 
@@ -56,6 +56,7 @@ authorization (§3.4).
 | 2026-10-03 | 1 → 2 | baselines reproduced: all published instances (48, 61, 81, 365, 1690, 7123, 27059, 268) recounted by two counters (F01) |
 | 2026-10-03 | 2 → 3 | new signal: certified order-7 instance with 85 (and a second with 83) and order-9 instance with 388 stable matchings (F03, F04) |
 | 2026-10-03 | 3 → 4 | red team SURVIVES: independent DFS + C brute-force recount gives 85/83/388; controls, statement fidelity vs A357269 (red_team/RED_TEAM_REPORT_2026-10-03.md) |
+| 2026-10-03 | 4 → 5 | independently reproduced with third-party solvers: clingo 5.8.2 ASP enumeration and PySAT/CaDiCaL model enumeration from a definition-level encoding, written without reading project code, reproduce 85, 388, 1790, 8048, 35525, 154684, 666498 and the Ong baselines as identical matching sets (`verification/uncorrelated/RECOUNT.md`); F09 counts recounted by the red team's CaDiCaL+Glucose enumerator. Encodings AI-written (correlated at the modelling step, not at the counting engine) |
 
 ## Orchestrator update 2026-10-03 ~16:20 UTC (claude/jolly-faraday-hmxakl)
 Red team (separate agent, own counter/solver written without reading the discovery code; see
@@ -80,3 +81,19 @@ F09 (`findings/F09_swap-schedule-search/`, CANDIDATE_CONSTRUCTION): swap-schedul
 certified 420 (n = 9), 1855 (n = 11), 9936 (n = 13), 37622 (n = 15), all above F04/F06 and the published bounds
 (`verification/check_f09.py`: smp lattice + red-team DFS + red-team brute force for n <= 11, PASS). Boundary gadgets
 on a frozen helix gave no gain (negative, recorded in F09). Pending: red-team recount (next gate).
+
+## Run v8tfe7 update 2026-10-03 ~21:15 UTC (claude/jolly-faraday-v8tfe7)
+* **F06 theorem (PROOF_DRAFT):** for every k ≥ 1 the rotation poset of S_k is H(2k²;k,k+1), so #stable(S_k) = #ideals
+  (`findings/F06_helix-family-odd-orders/PROOF_helix_family.md`; lemma checker k ≤ 40
+  `verification/check_helix_proof_lemmas.py`). Red team (`red_team/RED_TEAM_L041-proof_2026-10-03_v8tfe7.md`): SURVIVES;
+  open item E1: the reachability theorem (every stable matching is reached from M0 by rotation eliminations; Irving–Leather
+  1986 / Gusfield–Irving 1989) cited UNVERIFIED_FROM_MEMORY — red team confirmed the poset directly for k ≤ 6 without it.
+* **Uncorrelated recount (level 5):** `verification/uncorrelated/RECOUNT.md` (clingo + PySAT, identical matching sets).
+* **F09 new records:** 420 (n = 9), 1855 (n = 11), 9936 (n = 13), 37622 (n = 15), all above the helix and the published
+  365/1690/7123/27059; found by annealing over 2-/3-man swap schedules; red team SURVIVES_WITH_FIXES (documentation).
+  n = 9 looks saturated for this method (420 in 16/24 runs); n ≥ 11 runs vary, so further gains are likely.
+* **Novelty audit** (`literature/NOVELTY_AUDIT_2026-10-03_v8tfe7.md`): no collision; partial prior art for the structure
+  (Ong's 81 and some M(5) = 16 instances are helices, identified only by this project); GILS 1987 does not give a
+  (2k+1)-person realisation. Full texts of Irving–Leather 1986, GILS 1987, Thurber 2002, BCK 1995 not readable (owner task).
+* High-value signal continues (§9.6): next milestone level 6 (realisation rule for F09 proved; statement fidelity), then
+  level 7 (combined note). Time box: reached level 4 within 2 runs; level 7 due within 8 runs.

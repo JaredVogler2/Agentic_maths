@@ -24,3 +24,7 @@ negative results), commits, CI runs, and what is next.
 - Commits / CI: none (orchestrator commits).
 - Next: red-team the reduction lemma; forward-citation check; A6 multi-parent / adaptive exploration (K3: ≥ 0.5575
   within 3 work blocks).
+
+## 2026-10-03 ~21:15 UTC (run claude/jolly-faraday-v8tfe7, orchestrator)
+- Red team SURVIVES_WITH_FIXES (independent exact certificate). Level 3 → 4. Declared a §9.6 signal.
+- Wave 2 launched: full reduction proof, self-contained exact box checker, fidelity memo.
