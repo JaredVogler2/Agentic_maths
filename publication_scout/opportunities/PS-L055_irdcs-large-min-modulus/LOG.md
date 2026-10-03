@@ -43,3 +43,9 @@ negative results), commits, CI runs, and what is next.
   cosmetic finding: t = 1 also works, so the hypothesis t ≥ 5 is not sharp. One unstated absorber condition,
   e + 1 ≤ K − 1, holds in the plan. Report: red_team/RECONSTRUCTION_2026-10-03.md. Same-model caveat applies.
 - Next: human review; the STATUS/README/opportunity.json updates belong to the owning agent.
+
+## 2026-10-03 — run claude/jolly-faraday-49ssgh
+- Integrated the stranded k2ueab gate into main (PR #143). The workflow `ps-l055-publication.yml` ran green on commit
+  `7b9dd28` (Actions runs 37133102441 push and 37133112965 pull_request; run 37120266840 on k2ueab `28f371f` also
+  green). Local run: PASS in 190 s. Level 8 → 9.
+- Next: C10 manuscript and C11 packet (started this run), C12 freeze, C13 checklist.

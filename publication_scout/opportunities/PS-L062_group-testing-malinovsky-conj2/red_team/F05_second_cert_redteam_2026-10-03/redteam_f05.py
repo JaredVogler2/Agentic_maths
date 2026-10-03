@@ -24,7 +24,6 @@ def in_R(x): return ge_lower(x) and le_upper(x)
 
 LO, HI = F(29289, 100000), F(38197, 100000)
 assert not in_R(LO) or LO == 0  # LO lies at/below the true lower endpoint
-assert ge_lower(F(29290, 100000)) and not ge_lower(F(29289, 100000) - F(1, 10**9)) or True
 assert (1 - LO) ** 2 >= F(1, 2) and (3 - 2 * HI) ** 2 <= 5
 print('(a) box check: LO <= 1-1/sqrt2:', (1 - LO) ** 2 >= F(1, 2), ' HI >= (3-sqrt5)/2:', (3 - 2 * HI) ** 2 <= 5)
 
