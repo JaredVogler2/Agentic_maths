@@ -1,0 +1,17 @@
+case 78 r = [0.72959351463695055322 +/- 2.76e-21] s = [0.54506912693327589834 +/- 2.80e-21]
+  centre 1: max neighbours 9, closing count vectors: 2
+      {'11': 6}
+      {'11': 2, '1s': 2, 'rr': 1, 'rs': 2}
+  centre r: max neighbours 8, closing count vectors: 2
+      {'1r': 2, '1s': 2, 'rr': 1, 'ss': 1}
+      {'rr': 6}
+  centre s: max neighbours 6, closing count vectors: 2
+      {'11': 1, '1r': 2, 'rs': 2}
+      {'ss': 6}
+  ternary triangulated density from csv triangle counts: [0.909930770269825 +/- 2.50e-16]  csv: 0.909931
+  LP (r,s only corona constraints): max density 0.9109483069  triangles at optimum (relative): {'11s': np.float64(0.5), '1rr': np.float64(0.5), '1rs': np.float64(1.0), 'rrr': np.float64(0.1667), 'rss': np.float64(0.5)}
+     certify density <= 0.910948307922 : PROVED (arb-verified; dual margin 1.000e-09, worst triangle slack [-6.2818e-10 +/- 1.18e-16])
+     certify density <= 0.9115878300 : PROVED (arb-verified; dual margin 6.395e-04, worst triangle slack [-0.00040165 +/- 3.89e-9])
+  LP (1,r,s corona constraints): max density 0.9102079225  triangles at optimum (relative): {'111': np.float64(0.3333), '11s': np.float64(0.5), '1rr': np.float64(0.5), '1rs': np.float64(1.0), 'rrr': np.float64(0.1667), 'rss': np.float64(0.5)}
+     certify density <= 0.910207923470 : not proved corona inequality fails after rounding
+     certify density <= 0.9115878300 : not proved corona inequality fails after rounding

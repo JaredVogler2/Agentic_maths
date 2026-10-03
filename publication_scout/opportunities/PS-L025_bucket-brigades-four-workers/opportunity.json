@@ -1,0 +1,65 @@
+{
+ "id": "PS-L025",
+ "slug": "bucket-brigades-four-workers",
+ "title": "Asymptotic dynamics of no-station bucket brigades with n >= 4 workers (constant speeds, blocking, instantaneous walk-back)",
+ "field": "Operations research / manufacturing flow lines; piecewise-affine dynamical systems",
+ "tracks": [
+  "P"
+ ],
+ "status": "active",
+ "portfolio_role": "none",
+ "ladder_level": 3,
+ "label": "OBSERVED_PATTERN",
+ "created": "2026-10-03",
+ "updated": "2026-10-03",
+ "origin": "lead",
+ "next_gate": "Red team 2026-10-03 done (red_team/REDTEAM_2026-10-03.md: no gap in F03, all exact claims replicated, no refutation). Next: OpenAlex/Google Scholar forward-citation check of arXiv:2604.17127 (Semantic Scholar shows 0), human/expert reading of the F03 proof, measure-zero statement, and a tie-case statement that accounts for neutral families (F05)",
+ "canonical_paths": [],
+ "findings": [
+  {
+   "id": "F01",
+   "slug": "exact-map-baseline",
+   "label": "REPRODUCED_BASELINE",
+   "path": "findings/F01_exact-map-baseline/FINDING.md",
+   "summary": "Closed-form reset map min_{j>=i}(x_j + r_j(1-x_n)) verified against an event-driven simulator; ADLM 2026 Lemma 2.1/Thm 1.3 and BBE99's 89 Region-k cycle lengths reproduced",
+   "title": "Exact reset map for all n; 2-/3-worker baselines reproduced",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F02",
+   "slug": "n4-attracting-cycles",
+   "label": "VERIFIED_FINITE_RESULT",
+   "path": "findings/F02_n4-attracting-cycles/FINDING.md",
+   "summary": "Exactly certified attracting cycles for n = 4 with periods 2,5,6,8,9,14,23,39,65,184, coexisting attractors; the speed order does not determine the attractor",
+   "title": "Four workers: certified attracting cycles of many periods; order pattern does not determine the attractor",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F03",
+   "slug": "decreasing-speeds-standard-cycle",
+   "label": "PROOF_DRAFT",
+   "path": "findings/F03_decreasing-speeds-standard-cycle/FINDING.md",
+   "summary": "Proof draft: for v1>v2>v3>v4 every orbit reaches the standard 4-cycle or lands on one of at most four exceptional periodic orbits; general n reduced to an expansion lemma (numerically true n<=7)",
+   "title": "Fastest-to-slowest four-worker teams: standard 4-cycle or one of at most four exceptional orbits (proof draft)",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F04",
+   "slug": "linear-stability-flip-hyperplane",
+   "label": "PROOF_DRAFT",
+   "path": "findings/F04_linear-stability-flip-hyperplane/FINDING.md",
+   "summary": "Local stability region of the balanced fixed point for n = 4 (Jury); neutral 2-cycle families on v1+v3 = v2+v4",
+   "title": "Local stability of the balanced fixed point (n = 4) and neutral 2-cycle families on the flip hyperplane",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F05",
+   "slug": "tie-case-neutral-families",
+   "label": "OBSERVED_PATTERN",
+   "path": "findings/F05_tie-case-neutral-families/FINDING.md",
+   "summary": "Red team: at tied speeds v=(2,1,1,1) a continuum of neutral 4-cycles captures 20/40 exact orbits, so Theorem A (F03) needs strict speeds",
+   "title": "Tie case v=(2,1,1,1): neutral 4-cycle families (Theorem A needs strict speeds)",
+   "date": "2026-10-03"
+  }
+ ]
+}

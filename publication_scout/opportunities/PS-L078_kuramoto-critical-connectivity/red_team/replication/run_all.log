@@ -1,0 +1,65 @@
+PASS ok=True  n=  32 delta=  20 d/(n-1)=0.645161 (d+1)/n=0.656250 gap>=0.6075209845066608 exact=True  Canale S_k(G_pk), k=4 
+PASS ok=True  n=  80 delta=  53 d/(n-1)=0.670886 (d+1)/n=0.675000 gap>=0.45853272118367977 exact=True  Canale S_k(G_pk), k=10 
+PASS ok=True  n= 272 delta= 185 d/(n-1)=0.682657 (d+1)/n=0.683824 gap>=0.38503248279243457 exact=None  Canale S_k(G_pk), k=34 
+PASS ok=True  n= 544 delta= 372 d/(n-1)=0.685083 (d+1)/n=0.685662 gap>=0.36961459172654343 exact=None  Canale S_k(G_pk), k=68 
+PASS ok=False n=  80 delta=  54 d/(n-1)=0.683544 (d+1)/n=0.687500 gap>=None exact=None  k=10, d=5 (c^2 = 2ad, degenerate) Hessian not certified PD on 1-perp
+PASS ok=False n= 272 delta= 186 d/(n-1)=0.686347 (d+1)/n=0.687500 gap>=None exact=None  k=34, d=17 (c^2 = 2ad, degenerate) Hessian not certified PD on 1-perp
+PASS ok=False n=  80 delta=  55 d/(n-1)=0.696203 (d+1)/n=0.700000 gap>=None exact=None  k=10, d=6 (c^2 < 2ad, unstable) Hessian not certified PD on 1-perp
+PASS ok=True  n=  88 delta=  59 d/(n-1)=0.678161 (d+1)/n=0.681818 gap>=0.20091496924275953 exact=None  k=11, d=5 (odd k, Thm 2 choice) 
+PASS ok=False n=  80 delta=  53 d/(n-1)=0.670886 (d+1)/n=0.675000 gap>=None exact=None  k=10 consensus phases consensus state
+PASS ok=False n=  80 delta=  53 d/(n-1)=0.670886 (d+1)/n=0.675000 gap>=None exact=None  k=10 with printed-typo angle ratio (a-c):c not an exact equilibrium at 80 vertices
+PASS ok=False n=  80 delta=  52 d/(n-1)=0.658228 (d+1)/n=0.662500 gap>=None exact=None  k=10, d-weight of edge (0,5) lowered to 3 (mutation) not an exact equilibrium at 20 vertices
+PASS ok=False n=  80 delta=  52 d/(n-1)=0.658228 (d+1)/n=0.662500 gap>=None exact=None  k=10 with one edge deleted not an exact equilibrium at 2 vertices
+PASS ok=False n=  80 delta=  53 d/(n-1)=0.670886 (d+1)/n=0.675000 gap>=None exact=None  k=10 with phi_1 = -alpha (mutated phase) not an exact equilibrium at 50 vertices
+{
+ "delta/(n-1) [Canale's definition]": {
+  "3419/5000": 29,
+  "3437/5000": 1017
+ },
+ "delta/n [Canale's Thm-2 display]": {
+  "3419/5000": 51,
+  "3437/5000": 1877
+ },
+ "(delta+1)/n [Lepsveridze-Zhang]": {
+  "3419/5000": 17,
+  "3437/5000": 627
+ }
+}
+checked 13 finite graphs; failures 0
+PASS odd k=17: n=136 delta=92 d/(n-1)=92/135=0.681481 (d+1)/n=93/136=0.683824 gap>=0.19251624139621729
+PASS odd k=29: n=232 delta=158 d/(n-1)=158/231=0.683983 (d+1)/n=159/232=0.685345 gap>=0.1861367709415242
+total checked 15 finite graphs; failures 0
+{'n': 100, 'k': 30, 'q': 1, 'delta': 60, 'mu_dnm1': 0.6060606060606061, 'mu_d1n': 0.61, 'certified_stable': True, 'certified_unstable': False, 'min_eig_lower': 4.52989007808584, 'expect_stable': True, 'pass': True}
+{'n': 200, 'k': 67, 'q': 1, 'delta': 134, 'mu_dnm1': 0.6733668341708543, 'mu_d1n': 0.675, 'certified_stable': True, 'certified_unstable': False, 'min_eig_lower': 0.9661331886631734, 'expect_stable': True, 'pass': True}
+{'n': 100, 'k': 35, 'q': 1, 'delta': 70, 'mu_dnm1': 0.7070707070707071, 'mu_d1n': 0.71, 'certified_stable': False, 'certified_unstable': True, 'min_eig_lower': -2.6316333550709126, 'expect_stable': False, 'pass': True}
+{'n': 100, 'k': 34, 'q': 1, 'delta': 68, 'mu_dnm1': 0.6868686868686869, 'mu_d1n': 0.69, 'certified_stable': False, 'certified_unstable': True, 'min_eig_lower': -0.765079844860914, 'expect_stable': None, 'pass': None}
+{'n': 50, 'k': 17, 'q': 1, 'delta': 34, 'mu_dnm1': 0.6938775510204082, 'mu_d1n': 0.7, 'certified_stable': False, 'certified_unstable': True, 'min_eig_lower': -0.8215072572680158, 'expect_stable': None, 'pass': None}
+checked 5 rings
+PASS  ok=True  expect=True   mu=0.687375  gap>=5.55065e-6  Canale template a=b=c=1, d=499/1000  
+PASS  ok=True  expect=True   mu=0.6874875  gap>=5.53591e-7  Canale template a=b=c=1, d=4999/10000  
+PASS  ok=False expect=False  mu=0.6875  gap>=None  Canale template a=b=c=1, d=1/2  Krawczyk operator not contained in the box: equilibrium not certified
+PASS  ok=False expect=False  mu=0.687625  gap>=None  Canale template a=b=c=1, d=501/1000  class Hessian not certified PD on 1-perp (pivot 5 = [[-0.0000563890524811344262984003800570895085637949675266430487165883776334987358817828527089077794912065007052824459868929219591899448290451495181205977901204756112919261015, -0.0000563890524811344262984003800570895085637949675266430487165883776334987358817828527089077794912065007052824459868929219591899448290451495181205977901204756112919261015], [-0.000056389052481134426298400380057089508563794967526643048716588377633498735881782852708822466861491531276487913577835824241459787480558565724840477605305621862213009908, -0.000056389052481134426298400380057089508563794967526643048716588377633498735881782852708822466861491531276487913577835824241459787480558565724840477605305621862213009908]])
+PASS  ok=True  expect=True   mu=0.6625  gap>=0.00174789  Canale template a=b=c=1, d=3/10  
+INFO  ok=False expect=None   mu=0.687375  gap>=None  Canale d=0.499 with printed-typo angle arctan(c/(a-c)) = pi/2 (Newton then lands elsewhere or fails)  class Hessian not certified PD on 1-perp (pivot 5 = [[-0.00000463590557572829174565088519433649517364402354621206707043817910970348166640540275122348138594586922271260852299734387792939524398590032327885101062518307653314489802, -0.00000463590557572829174565088519433649517364402354621206707043817910970348166640540275122348138594586922271260852299734387792939524398590032327885101062518307653314489802], [-0.00000463590557572829174565088519433649517364402354621206707043817910970348166640540275115206972918247183616138503917320350490433929061051234614014197293041908759108443158, -0.00000463590557572829174565088519433649517364402354621206707043817910970348166640540275115206972918247183616138503917320350490433929061051234614014197293041908759108443158]])
+PASS  ok=False expect=False  mu=0.687375  gap>=0.0522924  Canale d=0.499, all phases equal (consensus: must reject)  equilibrium is a consensus (in-phase) state
+PASS  ok=True  expect=True   mu=0.6915537605671237  gap>=1.548e-13  S7 top weighted point (red-team rationalisation of graph_spec.json)  
+   discovery spec_s7_top_template.json identical as exact rationals: p True  W True
+   S7 class degrees recomputed match spec: True  delta/(N-1) = 0.6915537605671237  (delta+1)/N == template mu: True
+PASS  ok=True  expect=True   mu=0.6915537605671237  gap>=1.548e-13  S7 top weighted point, Krawczyk box radius 1e-40  
+INFO  ok=False expect=None   mu=0.6915537605671237  gap>=None  S7 with classes 4/5 phases swapped (not an equilibrium nearby -> Newton moves far or fails)  class Hessian not certified PD on 1-perp (pivot 1 = [[-0.0336468175430536245694143228035544326928997247021633778500519472988433519257982000858745392500000000000000000000000000000000000000000000000000000000000000000000027693, -0.0336468175430536245694143228035544326928997247021633778500519472988433519257982000858745392500000000000000000000000000000000000000000000000000000000000000000000027693], [-0.033646817543053624569414322803554432692899724702163377850051947298843351925798200085874539249999999999999999999999999999999999999999999999999999999999999999999996101, -0.033646817543053624569414322803554432692899724702163377850051947298843351925798200085874539249999999999999999999999999999999999999999999999999999999999999999999996101]])
+PASS  ok=False expect=False  mu=0.6915537605671237  gap>=0.0413633  S7 all phases equal (consensus: must reject)  equilibrium is a consensus (in-phase) state
+INFO  ok=False expect=None   mu=0.6915537605671237  gap>=None  S7 with W[2][4]=W[3][5]=1/100 (symmetric mutation that raises mu)  class Hessian not certified PD on 1-perp (pivot 1 = [[-0.000619318238691058007062024382972633121654101393618960528594924852982272723947165387650009695082696809084802011055240998351159675827109727685065054682921363394977734098, -0.000619318238691058007062024382972633121654101393618960528594924852982272723947165387650009695082696809084802011055240998351159675827109727685065054682921363394977734098], [-0.000619318238691058007062024382972633121654101393618960528594924852982272723947165387650009325573399276972470799555453073831928948129857170787074535346309332273033654343, -0.000619318238691058007062024382972633121654101393618960528594924852982272723947165387650009325573399276972470799555453073831928948129857170787074535346309332273033654343]])
+checked 12 template instances; controls with an expectation: 9; failures: 0
+re-evaluated 60 committed configurations from 8 files; skipped (no W: failed restart) [('runs3_m6_fm1_mu0.69_s21_rand.jsonl', 5, -10.0)]
+configurations with mu >= S7 value, gap > 0, torque < 1e-9, lam > 0 (floating): 0
+max |mu mismatch| = 0.0   max |gap mismatch| = 0.006643207958122524
+max torque = 2.226690221096561e-10  max asym = 0.0  all in box: True
+best gap among mu >= 0.6916: runs3_m6_fm1_mu0.69_s21_rand.jsonl 3 {'mu': 0.6919734477297568, 'torque': 1.6115513329188758e-14, 'gap': -5.036180946016385e-09, 'lam_min': 0.2118134911505486, 'sym': 0.0, 'box': True, 'psum': 1.0}
+calibration (mu0=0.69) best own gap: -5.036180946016385e-09 over 14 restarts
+S7 own point: {'mu': 0.6915537605671238, 'torque': 4.163336342344337e-17, 'gap': 1.5636934267799192e-13, 'lam_min': 0.24028030433659567, 'sym': 0.0, 'box': True, 'psum': 1.0}
+  SDP at S7 phases/masses, mu0=0.69: status=optimal max Euclidean gap t=3.307127307769448e-06
+  SDP at S7 phases/masses, mu0=0.6915: status=optimal max Euclidean gap t=1.145342756503567e-07
+  SDP at S7 phases/masses, mu0=0.69155: status=optimal max Euclidean gap t=7.116219835057613e-09
+  SDP at S7 phases/masses, mu0=0.6915537: status=optimal max Euclidean gap t=-6.515866310423549e-10
+  SDP at S7 phases/masses, mu0=0.6916: status=optimal max Euclidean gap t=-1.0862589408515774e-05
+  SDP at S7 phases/masses, mu0=0.692: status=optimal max Euclidean gap t=-0.00010687051800254396

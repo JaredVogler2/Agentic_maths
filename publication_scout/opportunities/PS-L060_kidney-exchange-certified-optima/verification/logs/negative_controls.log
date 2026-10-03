@@ -1,0 +1,11 @@
+original accepted (34 exchanges, objective 9481)
+REJECTED objective+1: objective mismatch: recomputed 9481 vs claimed 9482
+REJECTED repeat vertex in cycle: repeated vertex in cycle ['29', '50', '99', '29']
+REJECTED reverse cycle (arcs missing unless symmetric): missing arc 50->29
+REJECTED K below a used cycle length: cycle length 3 not in [2,2]: ['29', '50', '99']
+REJECTED duplicate cycle: vertex 29 used twice
+REJECTED NDD inside a cycle: NDD 200 in cycle
+REJECTED L below a used chain length: chain ['200', '114', '18', '147', '25', '183', '139', '196', '95', '6'] has 10 arcs incl. tau > L=9
+REJECTED chain without its NDD: chain does not start at an NDD: ['114', '18', '147', '25', '183', '139', '196', '95', '6']
+REJECTED objective under the other weighting: objective mismatch: recomputed 134 vs claimed 9481
+9/9 mutants rejected
