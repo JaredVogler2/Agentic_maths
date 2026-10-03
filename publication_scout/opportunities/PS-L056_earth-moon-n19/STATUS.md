@@ -39,7 +39,7 @@ bases on any case suspends F02.
 
 **Next gate (what remains for the full order-19 claim):**
 1. Independent referee agent for leaf 11 (re-derive the setup, re-run the CEGAR cross-check on the 99
-   cases not reached today (cases 1–99); DRAT already covers all 299). Done when all 299 cases have two agreeing
+   cases not reached today (cases 1–76); DRAT already covers all 299). Done when all 299 cases have two agreeing
    code bases.
 2. Audit of `research/P03_N19_T12_T15_PROOF_DRAFT.md` (t = 12 and t = 15), by a referee agent and then a human.
 3. The n <= 18 input: either an independent reproduction (the repo's Gallai cross-check finished only the

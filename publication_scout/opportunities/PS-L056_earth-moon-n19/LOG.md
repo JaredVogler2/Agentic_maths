@@ -39,3 +39,9 @@ negative results), commits, CI runs, and what is next.
 - **Commits:** none by this agent (the orchestrator commits).
 - **Next:** see STATUS.md "Next gate" (referee of leaf 11, CEGAR on the remaining 99 cases, t = 12/15
   audit, n <= 18 and α <= 2 inputs, assembled write-up).
+
+## 2026-10-03 (orchestrator, claude/jolly-faraday-jywcwv, 08:30–09:35 UTC)
+* Resumed the independent CEGAR cross-check (`verification/run_cegar.sh cegar_results.jsonl`, descending order): 223 of 299
+  leaf-11 orbits now have two agreeing code bases (all UNSAT); cases 1–76 (|M| ≤ 4) remain for the second code base
+  (each takes ~2–5 CPU-min). All 299 have DRAT-checked UNSAT from the first code base. Resume with the same command.
+* No referee agent yet for leaf 11 (usage cap); still correlated agent evidence only.
