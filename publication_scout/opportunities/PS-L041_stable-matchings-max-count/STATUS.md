@@ -1,6 +1,6 @@
 # PS-L041 status
 
-Track(s): P · Ladder level: 3 · Label: `CANDIDATE_CONSTRUCTION` · Status: active · Role: none (high-ceiling probe)
+Track(s): P · Ladder level: 4 · Label: `CANDIDATE_CONSTRUCTION` · Status: active · Role: exploratory (high-ceiling probe)
 · Lead class (brief §5.1): discovery expensive, verification cheap (explicit instances); exact value blocked by scale
 Responsible human: Jared Vogler · Conception record: `CONTRIBUTION_LOG.md`
 
@@ -51,3 +51,10 @@ authorization (§3.4).
 | 2026-10-03 | 0 → 1 | openness: A357269 has 5 terms (keyword more); A357271 history to May 2025; arXiv/web searches found no M(6) (deep_dive §2) |
 | 2026-10-03 | 1 → 2 | baselines reproduced: all published instances (48, 61, 81, 365, 1690, 7123, 27059, 268) recounted by two counters (F01) |
 | 2026-10-03 | 2 → 3 | new signal: certified order-7 instance with 85 (and a second with 83) and order-9 instance with 388 stable matchings (F03, F04) |
+| 2026-10-03 | 3 → 4 | red team SURVIVES: independent DFS + C brute-force recount gives 85/83/388; controls, statement fidelity vs A357269 (red_team/RED_TEAM_REPORT_2026-10-03.md) |
+
+## Orchestrator update 2026-10-03 ~16:20 UTC (claude/jolly-faraday-hmxakl)
+Red team (separate agent, own counter/solver written without reading the discovery code; see
+`red_team/RED_TEAM_REPORT_2026-10-03.md`): **SURVIVES**. Ladder 3 → 4 (survived adversarial attack). Level 5 is not
+claimed: the replication was done by the same model family (correlated verification); an uncorrelated check is the
+next gate.

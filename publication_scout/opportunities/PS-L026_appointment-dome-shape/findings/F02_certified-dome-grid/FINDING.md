@@ -5,8 +5,9 @@ for n >= 6) · Track(s): P
 
 ## Claim
 For each of the following 584 instances, the objective F (model in `verification/SPEC.md`; weights and T are the exact
-binary64 values stored in the JSON rows) has a unique global minimiser over x >= 0. That minimiser lies in a ball of
-radius 1e-40 around the stored midpoint, and it is **dome-shaped**: there is no i < j with x_{i+1} < x_i and
+binary64 values stored in the JSON rows) has a unique global minimiser over x >= 0. That minimiser lies within about 5e-30 of the stored
+(30-digit) midpoint (it was certified in a ball of radius 1e-40 around the unsaved 240-bit midpoint; red-team
+correction 2026-10-03), and it is **dome-shaped**: there is no i < j with x_{i+1} < x_i and
 x_{j+1} > x_j. The sign of every difference that matters is certified.
 
 * V1 (waiting + idle; Pegden-Rosenshine / Hassin-Mendel p = 1 / Kuiper et al.): n = 3..15 and
@@ -66,3 +67,13 @@ only). To regenerate: `python3 work/A2_float_sweep/sweep.py V1|V2`, then
 
 ## Promotion
 Not promoted. On its own this is an extra table at most (significance 1).
+
+## Red-team note (2026-10-03)
+Independent re-verification (`red_team/RED_TEAM_REPORT_2026-10-03.md`, `red_team/rt_check_certs.py`). All 584 stored optima are
+stationary for an independently coded objective (Lindley recursion on the waiting-time law), have a positive-definite Hessian
+and are dome-shaped, with signs robust; the label stays. Wording corrections:
+(a) "lies in a ball of radius 1e-40 around the stored midpoint" is false for the JSON-stored midpoints, which are rounded to about
+30 digits. The minimiser is about 5e-30 from them. The 1e-40 ball refers to the unsaved 240-bit midpoint.
+(b) "Dome" means weak unimodality. Under a strict "increasing then decreasing" reading, the F03 rows are not domes.
+(c) The V2 grid has 283 distinct optima. In 151 rows t_n > T, the overtime term is affine and T does not matter. The field
+`t_n_lt_T` is misnamed: it means that the sign of T - t_n is fixed on the box.

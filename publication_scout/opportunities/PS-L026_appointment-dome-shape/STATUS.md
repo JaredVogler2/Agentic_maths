@@ -42,7 +42,18 @@ publisher blocks access: fetch the Kuiper et al. 2015 PDF (doi 10.1007/s11134-01
 
 **Human-only items:** none required while parked.
 
+**Red-team note (2026-10-03, red team / independent replicator; no level or label change).** See
+`red_team/RED_TEAM_REPORT_2026-10-03.md`. Verdict SURVIVES. An independent Lindley-law evaluator re-verifies F01 (41 clients), F02
+(584/584 stationary and dome-shaped; min margin 1.47e-13) and F03. An extra 366-instance valley hunt (ω in [0.001, 0.005] and [0.995, 0.999],
+wI > 1, T/n in {0.3, 0.5, 1.5, 2}, V2 n up to 16) found no valley after high-precision refinement. Corrections:
+(1) stored JSON midpoints are rounded to about 30 digits, so the minimiser lies about 5e-30 (not 1e-40) from the stored midpoint;
+(2) the field `t_n_lt_T` means "sign of T - t_n fixed on the box" and is true in the 151 rows with t_n > T;
+(3) the V2 grid has 283 distinct optima, not 384 (T is irrelevant when t_n > T);
+(4) "dome" is the weak (no-valley) reading; under the lead's literal "increasing then decreasing" the F03 regimes are not domes.
+Forward-citation check still blocked (APIs rate-limited); openness unconfirmed.
+
 ## Level history
 | date | from → to | why (evidence) |
 |---|---|---|
 | 2026-10-03 | 0 → 0 | Openness gate partly done (deep_dive.md Sec. 2): forward citations blocked by API rate limits, S5/S8 unread. Level 1 is therefore not claimed, and the reproduced baseline (F01) cannot count as level 2 until it is. Counterexample hunt negative (F02). PARK. |
+| 2026-10-03 | 0 → 0 | Red team (red_team/RED_TEAM_REPORT_2026-10-03.md): SURVIVES; no collision found; openness still unconfirmed. |

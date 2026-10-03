@@ -7,13 +7,13 @@
   "P"
  ],
  "status": "active",
- "portfolio_role": "none",
- "ladder_level": 3,
+ "portfolio_role": "exploratory",
+ "ladder_level": 4,
  "label": "CANDIDATE_CONSTRUCTION",
  "created": "2026-10-03",
  "updated": "2026-10-03",
  "origin": "lead",
- "next_gate": "Red team: independently recount findings/F03_order7-lower-bound/instance_n7_85.txt (claimed 85 > published 81) and findings/F04_order9-lower-bound/instance_n9.txt (claimed 388 > published 365), statement-fidelity check against OEIS A357269/A357271, and a prior-art search for order-7/9 instances at or above these counts; then decide between pushing odd orders (n = 11, 13, 15) for a family and an exact attack on M(6) (rotation-poset realizability or proof-logged SAT)",
+ "next_gate": "One more probe run (kill criterion 4): push odd orders n = 11, 13 (15) with an incremental counter and look for a family/structure behind 85 and 388; otherwise PARK as an owner OEIS-update item. Level 5 needs an uncorrelated counter (e.g. MiniZinc stable-marriage model).",
  "canonical_paths": [],
  "findings": [
   {

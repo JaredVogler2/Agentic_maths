@@ -1,0 +1,26 @@
+PASS random calibration backtrack==brute (300 instances) got 300 want 300
+PASS Ong2025 order 7 (parsed from raw OEIS pair table) got 81 want 81
+PASS Ong2025 order 9 (parsed from raw OEIS pair table) got 365 want 365
+PASS Ong2025 order 11 (parsed from raw OEIS pair table) got 1690 want 1690
+PASS claimed instance_n7_85.txt got 85 want 85
+PASS   full re-test of enumerated matchings instance_n7_85.txt got 85 want 85
+INFO instance_n7_85.txt count if misread as ranking tables: 6
+PASS   role-swap invariance instance_n7_85.txt got 85 want 85
+PASS claimed instance_n7_83_superseded.txt got 83 want 83
+PASS   full re-test of enumerated matchings instance_n7_83_superseded.txt got 83 want 83
+INFO instance_n7_83_superseded.txt count if misread as ranking tables: 2
+PASS   role-swap invariance instance_n7_83_superseded.txt got 83 want 83
+PASS claimed instance_n9.txt got 388 want 388
+PASS   full re-test of enumerated matchings instance_n9.txt got 388 want 388
+INFO instance_n9.txt count if misread as ranking tables: 6
+PASS   role-swap invariance instance_n9.txt got 388 want 388
+PASS listing matches instance_n7_85.txt got (85, True) want (85, True)
+PASS listing matches instance_n9.txt got (388, True) want (388, True)
+PASS   neg-control swapped matchings never newly stable instance_n7_85.txt (1785 tested) got 0 want 0
+INFO instance_n7_85.txt random single-transposition mutants with changed count: 50/50
+INFO instance_n7_85.txt identity matching stable? False
+PASS   neg-control swapped matchings never newly stable instance_n9.txt (13968 tested) got 0 want 0
+INFO instance_n9.txt random single-transposition mutants with changed count: 50/50
+INFO instance_n9.txt identity matching stable? False
+INFO F04 vs Ong n=9: differing man-rank entries 56/81, woman-rank entries 25/81
+FAILS 0

@@ -1,6 +1,6 @@
 # PS-L024 status
 
-Track(s): P · Ladder level: 3 · Label: `CANDIDATE_COUNTEREXAMPLE` · Status: active · Role: none · Lead class
+Track(s): P · Ladder level: 4 · Label: `CANDIDATE_COUNTEREXAMPLE` · Status: parked · Role: none · Lead class
 (brief §5.1): published conjecture with exactly checkable small cases (lever 4) + cheap-to-verify counterexample
 (lever 1)
 Responsible human: Jared Vogler · Conception record: `CONTRIBUTION_LOG.md`
@@ -62,3 +62,19 @@ argument and an explanation of the C3/C4 shape) is worth it.
 | 2026-10-03 | 0 → 1 | openness audited (`deep_dive.md` §2): p > 0 open as far as searched; p = 0 PARTIAL_PRIOR_ART (LAV 2013) |
 | 2026-10-03 | 1 → 2 | Theorems 4.5/4.6 static priorities reproduced exactly on truncated chains (F01) |
 | 2026-10-03 | 2 → 3 | exact-certified strict violations for p = 1/2 and p = 1, both halves, both criteria (F03); discounted ones lifted to the infinite model by an exact truncation bound where it applies |
+
+**Red-team note (2026-10-03):** `red_team/RED_TEAM_REPORT_2026-10-03.md`: verdict SURVIVES.
+- The model reading matches operator T verbatim, so K4 is not triggered.
+- An independent exact Fraction solver (block rule L=14 and triangle truncation M=28) reproduces all 40 claims and the F01 baselines.
+- The coupling lemma was re-derived and is sound; 24/27 discounted claims are lifted again.
+- All 205 stored F05 hits were re-checked and reproduce at an adequate L.
+- No new literature collision was found.
+
+No label or level change was made by the red team.
+| 2026-10-03 | 3 → 4 | red team SURVIVES: model re-derived from the paper (operator T, p. 836); independent exact rational policy iteration reproduces all 40 strict violations; coupling lemma re-derived (red_team/RED_TEAM_REPORT_2026-10-03.md) |
+
+## Orchestrator update 2026-10-03 ~16:20 UTC (claude/jolly-faraday-hmxakl)
+Red team (separate agent, own counter/solver written without reading the discovery code; see
+`red_team/RED_TEAM_REPORT_2026-10-03.md`): **SURVIVES**. Ladder 3 → 4 (survived adversarial attack). Level 5 is not
+claimed: the replication was done by the same model family (correlated verification); an uncorrelated check is the
+next gate.

@@ -57,3 +57,6 @@ private.
 ## Promotion
 Not promoted. Together with F04 it may form one small contribution ("improved lower bounds for odd orders by
 annealing with a near-stability tie-breaker"); decide after the red team.
+
+## Red team note (2026-10-03)
+Independent recount by the red team, with code in red_team/ (DFS with blocking-pair pruning, plus C brute force over all n! matchings): the count is confirmed. Statement fidelity checked against A357269. No prior collision found. Labels unchanged. See red_team/RED_TEAM_REPORT_2026-10-03.md.

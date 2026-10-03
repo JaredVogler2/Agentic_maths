@@ -14,13 +14,15 @@ def psi_prod(Lam, b, a, L, s):
     for k in range(s, L): out *= phi[k]
     return out
 def psi_lin(Lam, b, a, L, s):
-    n = L; A = np.zeros((n, n)); r = np.zeros(n)
+    """exact cross-check: solve (Lam+kb+a)u_k = Lam u_{k+1} + kb u_{k-1}, u_L = 1, by exact Thomas algorithm."""
+    n = L; cp = [F(0)] * n; dp = [F(0)] * n
     for k in range(n):
-        A[k, k] = float(Lam + k * b + a)
-        if k + 1 < n: A[k, k + 1] -= float(Lam)
-        else: r[k] += float(Lam)
-        if k >= 1: A[k, k - 1] -= float(k * b)
-    return np.linalg.solve(A, r)[s]
+        lo = -k * b; up = -Lam if k + 1 < n else F(0); rhs = Lam if k + 1 == n else F(0)
+        den = (Lam + k * b + a) - lo * (cp[k - 1] if k else 0)
+        cp[k] = up / den; dp[k] = (rhs - lo * (dp[k - 1] if k else 0)) / den
+    x = [F(0)] * n
+    for k in range(n - 1, -1, -1): x[k] = dp[k] - cp[k] * (x[k + 1] if k + 1 < n else 0)
+    return x[s]
 def float_pi(m, a):
     n = len(m.S); pol = float_vi(m, a, iters=20000, tol=1e-9)
     c = np.array([float(m.cost(s)) for s in m.S])
@@ -49,7 +51,7 @@ for nm, cl in spec.items():
             s_max = i + j + 1
             B = cmax * (F(2 * L) / (a + b) + Lam / (a * (a + b)))
             ps = psi_prod(Lam, b, a, L, s_max); pl = psi_lin(Lam, b, a, L, s_max)
-            assert abs(float(ps) - pl) <= 1e-6 * float(ps)
+            assert ps == pl
             err = 2 * (P['mu1'] + P['mu2']) * B * ps
             ok = (d0 < 0 < d1) if half == 'x1' else (d0 > 0 > d1)
             print(f'{nm} alpha={a} L={L} {half}@({i},{j}) Delta={d0:+.4f},{d1:+.4f} sign_ok={ok} bound={float(err):.3e} lifted={ok and min(abs(d0),abs(d1)) > float(err)}', flush=True)
