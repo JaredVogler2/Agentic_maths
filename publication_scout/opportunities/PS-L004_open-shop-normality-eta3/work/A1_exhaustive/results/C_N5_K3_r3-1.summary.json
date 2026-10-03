@@ -1,0 +1,74 @@
+{
+ "class": {
+  "N_max_jobs": 5,
+  "K_max_op": 3,
+  "ratio_cut": "3/1",
+  "definition": "multisets of 1..N nonzero jobs in {0..K}^3 with Lmax/omax >= cut, up to machine permutation (canonical form)"
+ },
+ "screen": {
+  "tries": 60,
+  "seed": 1,
+  "python_recheck_sample_every": 1,
+  "stderr": "N=5 K=3 ratio>=3/1 total=1299190 screened_normal=1299143 unresolved=47"
+ },
+ "counts": {
+  "total_canonical": 1299190,
+  "lines_written": 1299190,
+  "screen_certified_normal": 1299143,
+  "unresolved_to_cpsat": 47,
+  "cpsat_normal": 42,
+  "cpsat_abnormal": 5,
+  "cpsat_timeout": 0
+ },
+ "max_abnormal_ratio": 3.0,
+ "max_abnormal_ratio_exact": "3",
+ "extremal_instances": [
+  "0,0,2;2,2,0;2,2,2;2,2,2;3,3,3",
+  "0,0,3;3,3,2;3,3,2;3,3,2",
+  "0,2,2;2,0,2;2,2,0;2,2,2;3,3,3",
+  "0,3,3;3,2,2;3,2,2;3,2,2",
+  "2,2,2;2,2,2;2,2,2;3,3,3"
+ ],
+ "abnormal_instances": [
+  {
+   "inst": "0,0,2;2,2,0;2,2,2;2,2,2;3,3,3",
+   "ratio": "3",
+   "lmax": 9,
+   "omax": 3
+  },
+  {
+   "inst": "0,0,3;3,3,2;3,3,2;3,3,2",
+   "ratio": "3",
+   "lmax": 9,
+   "omax": 3
+  },
+  {
+   "inst": "0,2,2;2,0,2;2,2,0;2,2,2;3,3,3",
+   "ratio": "3",
+   "lmax": 9,
+   "omax": 3
+  },
+  {
+   "inst": "0,3,3;3,2,2;3,2,2;3,2,2",
+   "ratio": "3",
+   "lmax": 9,
+   "omax": 3
+  },
+  {
+   "inst": "2,2,2;2,2,2;2,2,2;3,3,3",
+   "ratio": "3",
+   "lmax": 9,
+   "omax": 3
+  }
+ ],
+ "runtime_sec": {
+  "enumerate_and_screen": 4.8,
+  "python_recheck": 27.9,
+  "cpsat": 0.6
+ },
+ "sha256": {
+  "C_N5_K3_r3-1.screen.txt.gz": "ea24f5cf719d99afd09663a4a079797153bb8e20414595658f21320f347e733d",
+  "C_N5_K3_r3-1.exact.jsonl": "2dd3c52eccba376b725f1145226fe00c4beddc0dd2e08fb32a4fca0287f0b0df",
+  "enum_screen.c": "2c46ceedb72803f91178b04388c691d63f786d82c7238ebf59093dab025b1a3e"
+ }
+}

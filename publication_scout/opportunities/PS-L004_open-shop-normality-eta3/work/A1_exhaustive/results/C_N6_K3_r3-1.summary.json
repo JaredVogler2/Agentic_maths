@@ -1,0 +1,102 @@
+{
+ "class": {
+  "N_max_jobs": 6,
+  "K_max_op": 3,
+  "ratio_cut": "3/1",
+  "definition": "multisets of 1..N nonzero jobs in {0..K}^3 with Lmax/omax >= cut, up to machine permutation (canonical form)"
+ },
+ "screen": {
+  "tries": 60,
+  "seed": 1,
+  "python_recheck_sample_every": 100,
+  "stderr": "N=6 K=3 ratio>=3/1 total=18539984 screened_normal=18539845 unresolved=139"
+ },
+ "counts": {
+  "total_canonical": 18539984,
+  "lines_written": 185538,
+  "screen_certified_normal": 185399,
+  "unresolved_to_cpsat": 139,
+  "cpsat_normal": 130,
+  "cpsat_abnormal": 9,
+  "cpsat_timeout": 0
+ },
+ "max_abnormal_ratio": 3.0,
+ "max_abnormal_ratio_exact": "3",
+ "extremal_instances": [
+  "0,0,2;0,0,2;2,2,0;2,2,0;2,2,2;3,3,3",
+  "0,0,2;0,2,0;2,0,0;2,2,2;2,2,2;3,3,3",
+  "0,0,2;0,2,0;2,0,2;2,2,0;2,2,2;3,3,3",
+  "0,0,2;0,2,2;2,0,2;2,2,0;2,2,0;3,3,3",
+  "0,0,2;2,2,0;2,2,2;2,2,2;3,3,3",
+  "0,0,3;3,3,2;3,3,2;3,3,2",
+  "0,2,2;2,0,2;2,2,0;2,2,2;3,3,3",
+  "0,3,3;3,2,2;3,2,2;3,2,2",
+  "2,2,2;2,2,2;2,2,2;3,3,3"
+ ],
+ "abnormal_instances": [
+  {
+   "inst": "0,0,2;0,0,2;2,2,0;2,2,0;2,2,2;3,3,3",
+   "ratio": "3",
+   "lmax": 9,
+   "omax": 3
+  },
+  {
+   "inst": "0,0,2;0,2,0;2,0,0;2,2,2;2,2,2;3,3,3",
+   "ratio": "3",
+   "lmax": 9,
+   "omax": 3
+  },
+  {
+   "inst": "0,0,2;0,2,0;2,0,2;2,2,0;2,2,2;3,3,3",
+   "ratio": "3",
+   "lmax": 9,
+   "omax": 3
+  },
+  {
+   "inst": "0,0,2;0,2,2;2,0,2;2,2,0;2,2,0;3,3,3",
+   "ratio": "3",
+   "lmax": 9,
+   "omax": 3
+  },
+  {
+   "inst": "0,0,2;2,2,0;2,2,2;2,2,2;3,3,3",
+   "ratio": "3",
+   "lmax": 9,
+   "omax": 3
+  },
+  {
+   "inst": "0,0,3;3,3,2;3,3,2;3,3,2",
+   "ratio": "3",
+   "lmax": 9,
+   "omax": 3
+  },
+  {
+   "inst": "0,2,2;2,0,2;2,2,0;2,2,2;3,3,3",
+   "ratio": "3",
+   "lmax": 9,
+   "omax": 3
+  },
+  {
+   "inst": "0,3,3;3,2,2;3,2,2;3,2,2",
+   "ratio": "3",
+   "lmax": 9,
+   "omax": 3
+  },
+  {
+   "inst": "2,2,2;2,2,2;2,2,2;3,3,3",
+   "ratio": "3",
+   "lmax": 9,
+   "omax": 3
+  }
+ ],
+ "runtime_sec": {
+  "enumerate_and_screen": 38.5,
+  "python_recheck": 4.6,
+  "cpsat": 1.0
+ },
+ "sha256": {
+  "C_N6_K3_r3-1.screen.txt.gz": "fec8f55d348633674403d4cf301e01353b1834faa809e4313cc697a11fdc4bbc",
+  "C_N6_K3_r3-1.exact.jsonl": "1eb668481566cdb7f1dc469f9648cb617cc219351e39bc73dba808821989dfec",
+  "enum_screen.c": "2c46ceedb72803f91178b04388c691d63f786d82c7238ebf59093dab025b1a3e"
+ }
+}
