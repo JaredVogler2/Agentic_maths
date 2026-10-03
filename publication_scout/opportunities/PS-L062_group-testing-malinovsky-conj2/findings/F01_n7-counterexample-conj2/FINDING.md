@@ -1,6 +1,6 @@
 # F01 Exact N = 7 counterexample to Malinovsky (2020) Conjecture 2 (GPTA in its best order is not an optimal nested procedure)
 
-Opportunity: PS-L062 · Date found: 2026-10-03 · Label: `CANDIDATE_COUNTEREXAMPLE` · Track(s): P
+Opportunity: PS-L062 · Date found: 2026-10-03 · Label: `INDEPENDENTLY_VERIFIED_CANDIDATE` · Track(s): P
 
 ## Claim
 Let N = 7 and p = (3/10, 3/10, 3/10, 3/10, 3/8, 3/8, 3/8). All p_i lie strictly inside
@@ -62,3 +62,18 @@ status: private.
 
 ## Promotion
 Not promoted (it is the headline of PS-L062).
+
+## Update 2026-10-03 (run claude/jolly-faraday-k2ueab)
+* Blind replication (`red_team/blind_node_2026-10-03/REPORT.md`): a fresh agent, from the written statement only and
+  without reading project code, in Node.js BigInt rationals (multiset DP + bitmask DP + tree walk), reproduced OPT =
+  33126821/5120000, GPTA* = 33135893/5120000 (288 optimal orders, patterns ababaab and baabaab), built its own optimal
+  tree (127 tests, all of size 1 or 2) and confirmed all 18 proper sub-multisets have no gap. Label raised to
+  `INDEPENDENTLY_VERIFIED_CANDIDATE` (agents of one model family: correlated evidence).
+* Red team (`red_team/redteam_minN_2026-10-03/REPORT.md`): a fourth OPT implementation in C (__int128) agrees; 13 GPTA
+  variants evaluated; none consistent with the written Def. 1 reaches OPT.
+* Statement fidelity (`red_team/STATEMENT_FIDELITY_2026-10-03.md`): FAITHFUL_UNDER_LITERAL_READING_ONLY. Under an
+  order-preserving comparator reading the F01 point is not a counterexample (GPTA* < ONP*); under the adaptive pairing
+  reading the conjecture is supported (F03). Note: arXiv v1 (2018) claimed Conjecture 2 "empirically verified for
+  N <= 10"; removed in v2/v3. A write-up must disclose all three readings.
+* Novelty (`literature/NOVELTY_REAUDIT_2026-10-03.md`): no prior report found; published IEEE TIT and ASMBI bodies
+  still unread (blocked).

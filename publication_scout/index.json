@@ -93,6 +93,69 @@
  },
  {
   "canonical_paths": [],
+  "created": "2026-10-03",
+  "field": "Biostatistics / group testing (generalized binomial nested procedures)",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
+    "slug": "n7-counterexample-conj2",
+    "title": "Exact N=7 counterexample to Malinovsky (2020) Conjecture 2: p=(3/10 x4, 3/8 x3), OPT_nested < min over orders GPTA by 567/320000"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "OBSERVED_PATTERN",
+    "slug": "no-violation-n-le-6",
+    "title": "No violation for N<=6 on exact rational grids and random samples"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "OBSERVED_PATTERN",
+    "slug": "opt-equals-adaptive-pairwise",
+    "title": "Optimal nested procedure equals the best adaptive pairwise (Result-2) procedure in every instance checked, N<=10"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F04",
+    "label": "REPRODUCED_BASELINE",
+    "slug": "example1-baseline",
+    "title": "Malinovsky (2020) Table 1, Huffman bound and Yao-Hwang homogeneous optimality reproduced exactly"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F05",
+    "label": "PROOF_DRAFT",
+    "slug": "two-valued-family-region-theorem",
+    "title": "N=7, p=(a x4, b x3): GPTA* - OPT >= a^2 b(1-a)(b-a) > 0 for all a<b in the range (computer-assisted exact interval proof)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F06",
+    "label": "OBSERVED_PATTERN",
+    "slug": "violation-pattern-and-min-n",
+    "title": "No violation at N<=6 in 1.75e8 exact instances; at N=7 violation iff p_(4)<p_(5); two-valued rule h>=3 and j>h"
+   }
+  ],
+  "folder": "opportunities/PS-L062_group-testing-malinovsky-conj2",
+  "id": "PS-L062",
+  "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
+  "ladder_level": 7,
+  "next_gate": "Level 8: owner reads the published IEEE TIT 72 (2026) 1142-1148 and ASMBI 36 (2020) bodies (agent gets IEEE 418 / Wiley 403) and a MathSciNet/zbMATH check, confirming no prior report and unchanged wording of Conjecture 2; level 9: clean-checkout gate green in CI (being built); level 10: correction note (draft in manuscript/)",
+  "origin": "lead",
+  "portfolio_role": "secondary",
+  "slug": "group-testing-malinovsky-conj2",
+  "status": "active",
+  "title": "Malinovsky (2020) Conjecture 2 fails: GPTA in its best fixed order is not an optimal nested group-testing procedure (exact N=7 counterexample and a two-valued family)",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
+ },
+ {
+  "canonical_paths": [],
   "created": "2026-10-02",
   "field": "Stochastic and manufacturing systems / queueing theory (extremal queues)",
   "findings": [
@@ -302,55 +365,6 @@
   "slug": "k-stage-phase2-designs",
   "status": "active",
   "title": "Certified optimal and minimax K-stage single-arm phase II futility designs; corrections to the JCGS 2026 PSO tables",
-  "tracks": [
-   "P"
-  ],
-  "updated": "2026-10-03"
- },
- {
-  "canonical_paths": [],
-  "created": "2026-10-03",
-  "field": "Biostatistics / group testing (generalized binomial nested procedures)",
-  "findings": [
-   {
-    "date": "2026-10-03",
-    "id": "F01",
-    "label": "CANDIDATE_COUNTEREXAMPLE",
-    "slug": "n7-counterexample-conj2",
-    "title": "Exact N=7 counterexample to Malinovsky (2020) Conjecture 2: p=(3/10 x4, 3/8 x3), OPT_nested < min over orders GPTA by 567/320000"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F02",
-    "label": "OBSERVED_PATTERN",
-    "slug": "no-violation-n-le-6",
-    "title": "No violation for N<=6 on exact rational grids and random samples"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F03",
-    "label": "OBSERVED_PATTERN",
-    "slug": "opt-equals-adaptive-pairwise",
-    "title": "Optimal nested procedure equals the best adaptive pairwise (Result-2) procedure in every instance checked, N<=10"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F04",
-    "label": "REPRODUCED_BASELINE",
-    "slug": "example1-baseline",
-    "title": "Malinovsky (2020) Table 1, Huffman bound and Yao-Hwang homogeneous optimality reproduced exactly"
-   }
-  ],
-  "folder": "opportunities/PS-L062_group-testing-malinovsky-conj2",
-  "id": "PS-L062",
-  "label": "CANDIDATE_COUNTEREXAMPLE",
-  "ladder_level": 3,
-  "next_gate": "Read the published IEEE TIT 72 (2026) 1142-1148 text, Skorniakov MCAP 2025 and the 2025 encyclopedia entry; write a statement-fidelity memo on the fixed-order reading of GPTA; done when no source reports the N=7 counterexample or an adaptive-order definition of GPTA (else PRIOR_ART_COLLISION / RETIRE_OR_REFRAME)",
-  "origin": "lead",
-  "portfolio_role": "secondary",
-  "slug": "group-testing-malinovsky-conj2",
-  "status": "active",
-  "title": "Malinovsky (2020) Conjecture 2: GPTA in its best fixed order is not an optimal nested group-testing procedure (exact N=7 counterexample)",
   "tracks": [
    "P"
   ],

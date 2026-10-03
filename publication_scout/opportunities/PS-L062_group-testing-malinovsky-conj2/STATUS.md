@@ -1,6 +1,6 @@
 # PS-L062 status
 
-Track(s): P · Ladder level: 3 · Label: `CANDIDATE_COUNTEREXAMPLE` · Status: active · Role: secondary · Lead class
+Track(s): P · Ladder level: 7 · Label: `INDEPENDENTLY_VERIFIED_CANDIDATE` · Status: active · Role: secondary · Lead class
 (brief §5.1): published small-community conjecture with an exactly checkable finite counterexample
 Responsible human: Jared Vogler · Conception record: `CONTRIBUTION_LOG.md` (not yet created)
 
@@ -25,13 +25,17 @@ region of violation / minimal N proof: not started. A4 adaptive-pairwise reformu
 if the conjecture's author confirms an adaptive-order reading of GPTA.
 
 **High-value signal (brief §9.6):** 2026-10-03, F01 disproves a published conjecture (pending statement fidelity);
-next milestone: novelty re-audit on the published text + red team.
+next milestone: level 7 (correction note + second positivity certificate). Level 4 reached within 2 runs (time box met).
 
 **Evidence so far:** `verification/verify_cert_N7_A.out`, `verification/negative_controls.out` (44/44),
 `verification/exact_grid_*.out`, `work/gpta_readings.out`, `work/repro_example1.out`, `verification/manifest.sha256`.
 
-**Next gate:** read the published TIT 2026 text, MCAP 2025 and the 2025 encyclopedia entry, then write a
-statement-fidelity memo.
+**Statement fidelity (2026-10-03, k2ueab):** FAITHFUL_UNDER_LITERAL_READING_ONLY (`red_team/STATEMENT_FIDELITY_2026-10-03.md`).
+Three readings must be reported: literal fixed order (violated, F01/F05), order-preserving comparator (not violated at
+F01), adaptive pairing (supported, F03). The withdrawn v1 sentence "empirically verified for N <= 10" must be disclosed.
+
+**Next gate:** level 8: owner reads the published IEEE TIT 2026 / ASMBI 2020 bodies + MathSciNet (≈10 min); level 9: clean-checkout
+gate green (being built 2026-10-03); F05 needs a second rigorous positivity certificate for the 33 non-minimal orders.
 
 **Human-only items:** MathSciNet/zbMATH check; expert confirmation of the fixed-order reading; any contact with the
 authors (not authorised).
@@ -42,3 +46,7 @@ authors (not authorised).
 | 2026-10-03 | 0 → 1 | Openness: M-S 2025 arXiv v1 "Conjecture 2 remains open"; searches (deep_dive.md §2) |
 | 2026-10-03 | 1 → 2 | Table 1 of Malinovsky 2020 reproduced exactly (F04) |
 | 2026-10-03 | 2 → 3 | Exact N=7 counterexample, checked independently (F01) |
+| 2026-10-03 | 3 → 4 | Hostile red team (4th OPT implementation in C, 13 GPTA variants, certificate legality): no flaw (k2ueab) |
+| 2026-10-03 | 4 → 5 | Blind replication in Node.js from the written statement only: exact agreement (k2ueab) |
+| 2026-10-03 | 5 → 6 | Mechanism stated precisely: F05 family theorem GPTA* - OPT >= a^2 b(1-a)(b-a) at N=7, polynomial identity for the two best orders confirmed by an independent SymPy derivation (k2ueab) |
+| 2026-10-03 | 6 → 7 | Finite claim F01 meets §11: definition-level checker, second implementation in another language (Node) and algorithm (C, multiset DP), negative controls, boundary/range check, statement-fidelity check done (§9.6). F05 remains PROOF_DRAFT (k2ueab) |

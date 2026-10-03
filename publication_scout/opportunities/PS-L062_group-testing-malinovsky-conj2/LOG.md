@@ -18,3 +18,14 @@ negative results), commits, CI runs, and what is next.
 - Commits / CI: none (orchestrator commits).
 - Next: read the published TIT 2026 version, MCAP 2025 and the 2025 encyclopedia entry; statement-fidelity memo;
   red team and second-agent re-implementation; map the violation region at N=7 and try to prove N<=6.
+
+## 2026-10-03 (claude/jolly-faraday-k2ueab)
+- Did: workflow of three agents: blind Node.js replicator (no project code read), hostile red team + minimal-N scan
+  (new C implementation, 1.75e8 exact instances at N <= 6, region proof at N = 7), statement-fidelity and novelty
+  re-audit (all arXiv versions, MDSOAR copies, encyclopedia entry, Vilnius thesis). Orchestrator wrote the agents'
+  reports to .md (subagents could not write .md files) and an independent SymPy check of the F05 bound.
+- Found: F01 replicated exactly (label INDEPENDENTLY_VERIFIED_CANDIDATE); F05 family theorem (PROOF_DRAFT); F06
+  pattern (OBSERVED_PATTERN); fidelity FAITHFUL_UNDER_LITERAL_READING_ONLY; no prior report. Level 3 -> 6.
+- Next: correction-note draft (manuscript/), second rigorous positivity certificate for the 33 non-minimal orders,
+  owner reads the IEEE TIT 2026 / ASMBI 2020 bodies.
+- Level 6 -> 7 (same run): the finite headline F01 meets the §11 finite-claim minimums and the §9.6 fidelity check. Started the clean-checkout gate and correction-note draft (agents).

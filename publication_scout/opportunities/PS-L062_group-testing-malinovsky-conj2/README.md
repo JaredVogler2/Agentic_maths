@@ -1,6 +1,6 @@
 # PS-L062 Malinovsky (2020) Conjecture 2 on optimal nested generalized group testing
 
-**Status:** active · **Track(s):** P · **Ladder level:** 3 · **Label:** `CANDIDATE_COUNTEREXAMPLE` · **Portfolio role:**
+**Status:** active · **Track(s):** P · **Ladder level:** 7 · **Label:** `INDEPENDENTLY_VERIFIED_CANDIDATE` · **Portfolio role:**
 secondary
 
 ## The question
@@ -8,6 +8,13 @@ Units u_1..u_N are independently defective with known p_i, all in the "R-range" 
 (~[0.2929, 0.3820]). Malinovsky (2020, Conjecture 2) conjectured that the generalized pairwise testing algorithm
 (GPTA), run in the best fixed initial order, is an optimal nested (Sobel-Groll) group-testing procedure. Malinovsky and
 Skorniakov (2025) proved the order-preserving version (Conjecture 1) and wrote "Conjecture 2 remains open".
+
+## Current state (2026-10-03, run k2ueab)
+The N = 7 counterexample (F01) survived a hostile red team and a blind replication in another language. F05 extends
+it to every p = (a,a,a,a,b,b,b) with a < b in the range: GPTA* - OPT >= a^2 b (1-a)(b-a), an exact polynomial identity
+for the two best orders, checked by two implementations. No violation at N <= 6 in 1.75e8 exact instances (F06).
+Statement fidelity: faithful under the literal fixed-order reading of GPTA only. Under an adaptive-pairing reading the
+conjecture is supported (F03). No prior report found. Next: a short correction note (level 7).
 
 ## Why it matters
 Pooled-testing theory for heterogeneous risk. If GPTA were optimal, the best nested procedure would be a closed-form
