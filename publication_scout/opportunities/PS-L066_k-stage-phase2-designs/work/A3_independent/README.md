@@ -60,9 +60,14 @@ conservative direction (estimated float error < 1e-11 for EN0, < 1e-12 for proba
 - `a3search.c` (gcc -O2 -o a3search a3search.c -lm) — candidate generator.
 - `exact.py` — exact evaluator; `run.py` — driver (resumable, appends to `results_A3.jsonl`).
 - `points.json` — 50 points: the 35 F03 rows, 8 rows where A1 says the published design is optimal, Chen 1997 (2),
-  JCGS S4 example (1), Simon 1989 (4).
-- `selftest.py` → `selftest.out` — evaluator vs 2^N enumeration, literature values, negative controls,
-  unpruned exhaustive search vs a3search on small instances (optimum, minimax N, exact EN, tie sets).
+  JCGS S4 example (1), Simon 1989 (4). `points_extra.json` — the 2 remaining A1 rows not covered by A1's own P4
+  audit (K = 4) and the 4 K = 5 rows A1 could not certify (attempted with a 2700 s per-call limit; `run_extra.log`).
+- `results_A3.jsonl` — one record per point (exact EN0 Fraction, exact alpha/power, full tie set, the range of N_K
+  proved infeasible for minimax, candidate counts, published-design comparison, run time).
+- `selftest.py` → `selftest.out` — evaluator vs 2^N enumeration (60 random designs), literature values (7),
+  negative controls (100 perturbed published designs violating alpha or power, all rejected), unpruned exhaustive
+  search vs a3search on 7 small instances x {optimal, minimax} (optimum, minimax N, exact EN, full tie sets incl.
+  ties of size 15, 6, 3; 209059 designs enumerated).
 - `compare_A1.py` → `comparison_vs_A1.md` — comparison table with `work/A1_exact_bnb/results_C.jsonl`.
 
 ## Reproduce
@@ -70,5 +75,14 @@ conservative direction (estimated float error < 1e-11 for EN0, < 1e-12 for proba
 gcc -O2 -o a3search a3search.c -lm
 python3 selftest.py > selftest.out
 python3 run.py points.json results_A3.jsonl 3600
+python3 run.py points_extra.json results_A3.jsonl 2700
 python3 compare_A1.py > comparison_vs_A1.md
 ```
+
+## Results (2026-10-03)
+52 points certified by A3 and compared with A1 (`comparison_vs_A1.md`): **52/52 agree exactly** (N_K, EN0 as an exact
+Fraction, full design/tie set). All 35 F03 published designs are strictly beaten by an exactly feasible class-C
+design (exact comparison); 8/8 published-optimal controls and 7/7 K = 2/3 literature designs are returned as the
+optimum. 52/52 published designs exactly feasible. Total search time 3709 s on one core (max 717 s, K = 5 p0 = 0.3
+optimal). The 4 K = 5 rows A1 did not certify: see `run_extra.log` / `results_A3.jsonl` (status `timeout` if not
+finished).
