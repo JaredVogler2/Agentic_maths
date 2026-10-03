@@ -26,7 +26,7 @@ negative results), commits, CI runs, and what is next.
     under S5 × S3; one exact SAT instance per orbit (5 rigid colourings of K6 ∨ C5 × colourings of G[W]).
   - Cross-checks: independent CEGAR code (`verification/leaf11_cegar_verify.py`), DRAT proofs (CaDiCaL + drat-trim),
     orbit coverage by generator closure, setup facts by brute force, positive and negative controls.
-- **Found:** F02: **all 299 cases UNSAT** (3,914 CPU-s). CEGAR re-run: {CEGAR_N} cases, all UNSAT; DRAT: {DRAT_N}
+- **Found:** F02: **all 299 cases UNSAT** (3,914 CPU-s). CEGAR re-run: 200 cases, all UNSAT; DRAT: 299
   proofs verified. Leaf 11 is empty, so both finite leaves of the order-19 reduction are closed (conditional).
 - **Negative results / notes:**
   - Without twin-row symmetry breaking case 0 took 132 s (23 s with it); the CEGAR code without row symmetry did
@@ -35,7 +35,7 @@ negative results), commits, CI runs, and what is next.
     clauses (the formula stays UNSAT); replaced by the deletion of all colouring clauses, which is rejected.
   - Two `pkill -f` calls killed the calling shell; the affected shard process kept running and its output was
     complete (overlap checked by `collate.py`).
-- **CPU:** about 1.1 h (A4) + about 1.2 h (DRAT) + about 1.1 h (CEGAR) + small checks, on <= 2 cores.
+- **CPU:** about 1.1 h (A4) + 1.2 h (DRAT, 299 cases) + 1.4 h (CEGAR, 200 cases) + small checks, on <= 2 cores.
 - **Commits:** none by this agent (the orchestrator commits).
-- **Next:** see STATUS.md "Next gate" (referee of leaf 11, CEGAR on the remaining {CEGAR_REM} cases, t = 12/15
+- **Next:** see STATUS.md "Next gate" (referee of leaf 11, CEGAR on the remaining 99 cases, t = 12/15
   audit, n <= 18 and α <= 2 inputs, assembled write-up).

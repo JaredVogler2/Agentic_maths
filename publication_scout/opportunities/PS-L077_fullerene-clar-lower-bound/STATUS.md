@@ -23,7 +23,7 @@ tables) never cross-checked each other.
 
 **Attack strategies:**
 * A1 CP-SAT exact, all isomers v ≤ 70: done.
-* A2 C DFS + incremental blossom, capped sweep v ≤ 110: done; witness-checked range in "Evidence".
+* A2 C DFS + incremental blossom, capped sweep v ≤ 112: done; witness-checked range in "Evidence".
 * B brute force from the definition (networkx), v ≤ 56: done.
 * A3 spiral labels: done.
 * Explored regions: `work/SEARCH_LEDGER.md`.
@@ -45,8 +45,8 @@ blind replication of the 8 certificates.
 **Evidence so far:**
 * F01: 8 counterexamples, verified by 3 solvers (`verification/verify_violators.out`, `describe_violators.out`).
 * F02: equality clause fails at v = 40..100 (`verification/describe_equality.out`, `verify_equality_le80.out`).
-* F03: bound holds for 82 ≤ v ≤ 110 (3 901 135 isomers). Every one of the 4 032 334 graphs with 20 ≤ v ≤ 110 has a
-  witness checked by the independent checker (`work/A2_cengine/wcheck/`, 45 logs), and 650 low-Clar exact values are
+* F03: bound holds for 82 ≤ v ≤ 112 (4 761 296 isomers). Every one of the 4 892 495 graphs with 20 ≤ v ≤ 112 has a
+  witness checked by the independent checker (`work/A2_cengine/wcheck/`, 46 logs), and 650 low-Clar exact values are
   confirmed by CP-SAT.
 * Self-contained certificates for the 8 counterexamples: `work/results/counterexample_certificates.json` (rotation
   system, spiral, Clar cover).
@@ -57,7 +57,7 @@ blind replication of the 8 certificates.
 **Next gate:**
 1. Statement fidelity: read the CWY original; confirm the conjecture's wording and any range restriction.
 2. A blind replicator recomputes C for the 8 graphs from their spirals.
-3. Extend the sweep to v = 120 (resumable `run_witness.sh`), then decide whether to write the note.
+3. Extend the sweep to v = 114..120 (resumable `work/A2_cengine/run_witness.sh 114 116 118 120`, about 15–30 CPU-min each), then decide whether to write the note.
 
 **Human-only items:**
 * Obtain Carr–Wang–Ye 2014 (Discrete Optim. 13, 49–54; doi:10.1016/j.disopt.2014.05.002), about 10 min.

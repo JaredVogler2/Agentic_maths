@@ -1,0 +1,1114 @@
+COMMUNICATIONS IN STATISTICS—THEORY AND METHODS
+https://doi.org/10.1080/03610926.2020.1866205
+
+
+
+
+Likelihood ratio ordering for parallel systems with
+exponential components
+Jiantian Wanga and Bin Chengb
+a
+ School of Mathematical Sciences, Kean University, Union, NJ, USA; bDepartment of Biostatistics,
+Mailman School of Public Health, Columbia University, New York, NY, USA
+
+
+    ABSTRACT                                                                             ARTICLE HISTORY
+    In this paper, we introduce the concept of l-order and conjecture                    Received 9 April 2020
+    that the l-order of hazard rate vectors of components implies the                    Accepted 11 December 2020
+    likelihood ratio order of parallel systems. We prove this conjecture
+                                                                                         KEYWORDS
+    when the number of components is no more than 5.
+                                                                                         Likelihood ratio ordering;
+                                                                                         order statistics; parallel
+                                                                                         systems; stochastic
+                                                                                         comparison
+
+                                                                                         2010 MSC
+                                                                                         60E15; 62N05; 90B25
+
+
+
+
+1. Introduction
+The research on stochastic comparison of lifetimes of parallel systems has a long his-
+tory, and many interesting results have been established. See, for instance, Proschan and
+Sethuraman (1976), Dykstra, Kochar, and Rojo (1997), Khaledi and Kochar (2000),
+Kochar and Xu (2007), Kochar and Xu (2011), Zhao and Balakrishnan (2011), Yan, Da,
+and Zhao (2013), Torrado and Lillo (2013), Torrado and Kochar (2015), and a survey
+article of Balakrishnan and Zhao (2013).
+    The stochastic comparison of lifetimes of parallel systems with multiple components
+is technically challenging. In fact, this issue has not been well investigated even for the
+simplest case of exponential components. In this paper, we study the likelihood ratio
+ordering of parallel systems with exponential components.
+    For a parallel system consisting of n components whose lifetimes are Xi  exp ðki Þ,
+where ki is the hazard rate of ith component, i ¼ 1,    , n, its lifetime is defined as
+Xn:n ¼ maxfX1 ,    , Xn g ¼ Tðk1 ,    , kn Þ: By symmetry, in the sequel, we assume k1 
+    kn : Similar notation for Yn:n ¼ maxfY1 ,    , Yn g ¼ Tðl1 ,    , ln Þ:
+    Dykstra, Kochar, and Rojo (1997) showed that
+                                            m
+                                ðk1 , k2 Þ  ðl1 , l2 Þ ) Tðk1 , k2 Þ lr Tðl1 , l2 Þ,
+and Boland, El-Neweihi, and Proschan (1994) constructed an example showing that
+
+
+
+CONTACT Jiantian Wang                jwang@kean.edu   School of Mathematical Sciences, Kean University, Union, NJ
+07083, USA.
+ß 2020 Taylor & Francis Group, LLC
+2      J. WANG AND B. CHENG
+
+                                m
+              ðk1 ,    , kn Þ  ðl1 ,    , ln Þ 6) Tðk1 ,    , kn Þ lr Tðl1 ,    , ln Þ,
+        m
+where  stands for the majorization order, and lr for the likelihood ratio order. Since
+then, there has been a long lasting interest about what kind of order of hazard rate vec-
+tors of components can guarantee Tðk1 ,    , kn Þ lr Tðl1 ,    , ln Þ:
+    Some results on special cases have been established. For instance, when l1 ¼ l2 ¼
+   ¼ ln ¼ l, Mao and Hu (2010) showed that when l  k, where k is the arithmetic
+average of k1 ,    , kn , Tðk1 ,    , kn Þ lr Tðl1 ,    , ln Þ:
+    It is well known that when k1 ¼ l1 there is no likelihood ratio order between
+Tðk1 ,    , kn Þ and Tðl1 ,    , ln Þ: Hence, a necessary condition for Tðk1 ,    , kn Þ lr
+Tðl1 ,    , ln Þ is k1 < l1 :
+    For lifetime X  exp ðkÞ, smaller k implies longer lifetime. Consider a parallel system
+with four components with hazard rate vector ðk1 , k2 , k3 , k4 Þ: If the hazard rate vector
+changes in the direction ð1, 1, 1, 1Þ, which indicates that each component’s lifetime gets
+shorter, we can expect the lifetime of the system also gets shorter. If the hazard rate
+vector changes in the direction ð1, 1,  1,  1Þ, which indicates the best two compo-
+nents become worse while the other two become better, we can expect the lifetime of
+the system to be shorter. If the hazard rate vector changes in the direction ð1,  1,  1,
+1Þ, indicating that the best component becomes worse while the others become better,
+it is unclear how the lifetime of the system changes.
+    Inspired by these observations, we introduce the concept of l-order for the hazard
+rate vectors. A vector v ¼ ðv1 , v2 ,    , vn Þ with v1 ¼ 1 is called a basic l-vector if there
+exists an integer p, 1  p  n, such that, for i  p, vi is 1 or 0 while for i > p, vi is 1
+or 0, and the number of 1’s is no less than that of 1’s. For instance, ð1, 0, 1, 0,  1Þ
+and ð1, 1, 1,  1,  1Þ are basic l-vectors, but ð1,  1, 0,  1Þ and ð1, 1,  1,  1,  1Þ
+are not.
+    We say vector u is a positive linear combination of vectors v1 ,    , vm , if u ¼
+a1 v1 þ    þ am vm , with ai  0: Two vectors a and b are said to be equal, if a ¼ kb for
+some k > 0.
+    A vector is called an l-vector if it is a positive linear combination of basic l-vectors.
+                                                                                             l
+For two vectors a and b, we say a is l-larger than b, denoted as a  b, if b  a is an
+l-vector.
+                                           m
+  In the case of n ¼ 2, ðk1 , k2 Þ  ðl1 , l2 Þ is equivalent to ðl1 , l2 Þ  ðk1 , k2 Þ ¼ ð1,  1Þ:
+Dykstra, Kochar, and Rojo (1997) showed that
+                                      m
+                           ðk1 , k2 Þ  ðl1 , l2 Þ ) Tðk1 , k2 Þ lr Tðl1 , l2 Þ:
+Zhao and Balakrishnan (2011) established that when k1  l1  l2  k2 and k1 þ k2 
+l1 þ l2 , Tðk1 , k2 Þ lr Tðl1 , l2 Þ: Yan, Da, and Zhao (2013) showed that, when k1  l1 
+k2  l2 and k1 þ l2  l1 þ k2 , Tðk1 , k2 Þ lr Tðl1 , l2 Þ: Noticing that for n ¼ 2, the basic
+l-vectors are ð1,  1Þ, (1, 0), and (1, 1), the three results mentioned above can be con-
+solidated as
+                                       l
+                           ðk1 , k2 Þ  ðl1 , l2 Þ ) Tðk1 , k2 Þ lr Tðl1 , l2 Þ:                       (1)
+    This motivates us to conjecture that the above result holds for general n. That is,
+                                                   COMMUNICATIONS IN STATISTICS—THEORY AND METHODS       3
+
+
+                                 l
+              ðk1 ,    , kn Þ  ðl1 ,    , ln Þ ) Tðk1 ,    , kn Þ lr Tðl1 ,    , ln Þ:   (2)
+   The main objective of this paper is to prove this conjecture for n  5: Our computer
+simulations show that the conjecture should hold for n  10: But a proof for general n
+is not currently available.
+   The paper is organized as follows. Section 2 provides the proof of the main result.
+Section 3 is a short discussion. The proofs of the auxiliary results are relegated to
+the Appendix.
+
+
+2. Main result and proof
+
+Theorem 2.1. For n  5,
+                                 l
+              ðk1 ,    , kn Þ  ðl1 ,    , ln Þ ) Tðk1 ,    , kn Þ lr Tðl1 ,    , ln Þ:
+
+Proof. Let X ¼ Tðk1 ,    , kn Þ, Y ¼ Tðl1 ,    , ln Þ: The ratio of the reversed hazard rate
+function of X over that of Y is
+                                              Pn ki eki t
+                                     rk ðtÞ     i¼1       ki t D  uðk; tÞ
+                         wðtÞ ¼             ¼ Pn 1e  li eli t
+                                                                ¼          ,
+                                     rl ðtÞ     i¼1       li t
+                                                                   uðl; tÞ
+                                                             1e
+          D
+where A ¼ B means A is denoted as B. By Theorem 1.C.4 of Shaked and Shanthikumar
+(2007), to show X lr Y, we just need to show w0 ðtÞ  0:
+                                             sgn
+  For convenience, we denote A ¼ B if the signs of A and B are the same. We have,
+                                       sgn
+                                w0 ðtÞ ¼ u0t ðk; tÞuðl; tÞ  uðk; tÞu0t ðl; tÞ
+                                            0
+                                       sgn ut ðk; tÞ       u0t ðl; tÞ
+                                       ¼                             ,
+                                             uðk; tÞ       uðl; tÞ
+where
+                                          Pn k2i eki t      Pn k2i eki t
+                            u0t ðk; tÞ      i¼1 ð1eki t Þ2  i¼1 ðeki t 1Þ2
+                                       ¼  Pn k eki t ¼  Pn          ki
+                                                                              ,
+                            uðk; tÞ                i
+                                                               i¼1 ki t
+                                             i¼1     k t
+                                                       1e    i                   e 1
+                    u0t ðl;tÞ
+and similarly for uðl;tÞ :
+  Let
+                                   Pn
+                                    i¼1 bðxi Þdðxi Þ
+              Uðx1 ,    , xn Þ ¼ P  n             ,                    0 < x1  x2      xn :
+                                       i¼1 bðxi Þ
+
+where bðxÞ ¼ x=ðex  1Þ, dðxÞ ¼ xex =ðex  1Þ: Since
+                                     u0t ðk; tÞ
+                                                ¼ t 1 Uðk1 t,    , kn tÞ,
+                                     uðk; tÞ
+we conclude that w0 ðtÞ  0 is equivalent to
+                                Uðl1 t,    , ln tÞ  Uðk1 t,    , kn tÞ  0
+4       J. WANG AND B. CHENG
+
+
+for any t > 0. Therefore, to prove Theorem 2.1, it suffices to demonstrate that function
+Uðx1 ,    , xn Þ is increasing in l-vector directions.
+   Let u ¼ ð1, u2 ,    , un Þ be a given basic l-vector. We first consider the case where ui
+is either 0 or 1, i ¼ 2,    , n: It is easy to see that such an l-vector can be written as a
+positive linear combination of d1 ¼ ð1, 0,    , 0Þ and dk , whose first element is 1, kth
+element is 4, and all others are zero, k ¼ 2,    , n: For instance, when n ¼ 5,
+
+                                            sgn X
+                                                5
+                                                                           sgn
+                       ð1, 1, 1, 1, 1Þ ¼            dk ,   ð1, 1, 0, 0, 0Þ ¼ 3d1 þ d2 :
+                                              k¼2
+
+Thus, we only need to show that the function U increases in the vectors di , i ¼ 1,    , n:
+  Calculating
+              @U sgn  0                          Xn                    Xn
+                  ¼ b ðxi Þdðxi Þ þ bðxi Þd0 ðxi Þ     bðxj Þ  b0 ðxi Þ     bðxj Þdðxj Þ,
+              @xi                                  j¼1                   j¼1
+
+and noticing that d0 ðxÞ  0 and b0 ðxÞ  0, we have
+                sgn @U                                      X
+                                                              n                  X
+                                                                                 n
+          䉮d1 U ¼          ¼ b0 ðx1 Þdðx1 Þ þ bðx1 Þd0 ðx1 Þ    bðxj Þ  b0 ðx1 Þ bðxj Þdðxj Þ
+                    @x1                                           j¼1                   j¼1
+                                 X
+                                 n                 X
+                                                   n
+                  b0 ðx1 Þdðx1 Þ bðxj Þ  b0 ðx1 Þ bðxj Þdðxj Þ
+                                      j¼1                  j¼1
+                              X
+                              n
+                                                         
+                 ¼ b0 ðx1 Þ         bðxj Þ dðx1 Þ  dðxj Þ  0:
+                              j¼1
+
+In the direction dk , k ¼ 2,    , n, we have
+                 sgn @U         @U
+          䉮dk U ¼          þ4
+                  @x1           @xk
+                   0                     0
+                                                X
+                                                 n
+                                                             0
+                                                                   X
+                                                                   n
+                 ¼ b ðx1 Þdðx1 Þ þ bðx1 Þd ðx1 Þ   bðxj Þ  b ðx1 Þ bðxj Þdðxj Þ
+                                                           j¼1                   j¼1
+
+                                                                X
+                                                                  n                      X
+                                                                                         n
+                      þ 4 b0 ðxk Þdðxk Þ þ bðxk Þd0 ðxk Þ              bðxj Þ  4b0 ðxk Þ bðxj Þdðxj Þ
+                                                                 j¼1                   j¼1
+                   X
+                   n
+                 ¼   IðjÞbðxj Þ,
+                     j¼1
+
+where
+                                                                                                
+IðjÞ ¼ b0 ðx1 Þdðx1 Þ þ bðx1 Þd0 ðx1 Þ þ 4b0 ðxk Þdðxk Þ þ 4bðxk Þd0 ðxk Þ  b0 ðx1 Þ þ 4b0 ðxk Þ dðxj Þ:
+
+Since d(x) is an increasing function and b0 ðxÞ  0, I(j) increases with j. We have,
+                                                                                                 
+ Ið1Þ ¼ b0 ðx1 Þdðx1 Þ þ bðx1 Þd0 ðx1 Þ þ 4b0 ðxk Þdðxk Þ þ 4bðxk Þd0 ðxk Þ  b0 ðx1 Þ þ 4b0 ðxk Þ dðx1 Þ
+      ¼ bðx1 Þd0 ðx1 Þ þ 4bðxk Þd0 ðxk Þ þ 4b0 ðxk Þ½dðxk Þ  dðx1 Þ:
+
+From Lemma A.2 with ða, bÞ ¼ ð4, 4Þ, we know Ið1Þ  0, and hence, 䉮dk U  0:
+                                                COMMUNICATIONS IN STATISTICS—THEORY AND METHODS     5
+
+
+   Now we consider the case when the basic l-vector contains components of 1. When
+n  5, after suppressing the zero elements and renaming the subscripts, a basic l-vector
+must be one of the following 6 vectors: v1 ¼ ð1,  1Þ, v2 ¼ ð1, 1,  1Þ, v3 ¼ ð1, 1, 1,  1Þ,
+v4 ¼ ð1, 1, 1, 1,  1Þ, v5 ¼ ð1, 1,  1,  1Þ, and v6 ¼ ð1, 1, 1,  1,  1Þ:
+   Let v ¼ ð1, v2 ,    , vn Þ be a basic l-vector with some elements of 1. Write
+
+                   Xn
+                          @U
+        䉮v U ¼         vi
+                   i¼1
+                          @xi
+               sgn X                                      X          X            X
+                   n                                        n          n            n
+               ¼         vi b0 ðxi Þdðxi Þ þ bðxi Þd0 ðxi Þ   bðxj Þ    vi b0 ðxi Þ bðxj Þdðxj Þ
+                   i¼1                                      j¼1         i¼1            j¼1
+                 X
+                 n
+               ¼   RðjÞbðxj Þ,
+                   j¼1
+
+
+
+where
+
+                              X
+                              n                                   Xn
+                   RðjÞ ¼       vi b0 ðxi Þdðxi Þ þ bðxi Þd0 ðxi Þ    vi b0 ðxi Þdðxj Þ
+                              i¼1                                       i¼1
+                             X
+                             n
+                                                          Xn
+                           ¼   vi b0 ðxi Þ dðxi Þ  dðxj Þ þ   vi bðxi Þd0 ðxi Þ:
+                              i¼1                                 i¼1
+
+
+   Since b0 ðxÞ is decreasing, we can see that for any of the 6 above-mentioned basic
+            P
+l-vectors,  ni¼1 vi b0 ðxi Þ is positive. Noticing that d(x) is increasing, so, R(j) is increases
+with j. Thus, to prove 䉮v U  0, it suffices to show Rð1Þ  0:
+   For v ¼ v1 , since bðxÞd0 ðxÞ and b(x) are decreasing,
+
+                              X
+                              n                                X
+                                                               n
+                   Rð1Þ ¼       vi b0 ðxi Þ½dðxi Þ  dðx1 Þ þ   vi bðxi Þd0 ðxi Þ
+                                i¼1                               i¼1
+                                       0                0          0
+                           ¼ bðx1 Þd ðx1 Þ  bðx2 Þd ðx2 Þ  b ðx2 Þ½dðx2 Þ  dðx1 Þ
+                            0:
+
+For v ¼ v2 ,
+
+                                X
+                                n                                X
+                                                                 n
+                    Rð1Þ ¼        vi b0 ðxi Þ½dðxi Þ  dðx1 Þ þ   vi bðxi Þd0 ðxi Þ
+                                i¼1                               i¼1
+                            ¼ bðx1 Þd0 ðx1 Þ þ bðx2 Þd0 ðx2 Þ  bðx3 Þd0 ðx3 Þ
+                                 þ b0 ðx2 Þ½dðx2 Þ  dðx1 Þ  b0 ðx3 Þ½dðx3 Þ  dðx1 Þ
+                             bðx1 Þd0 ðx1 Þ þ b0 ðx2 Þ½dðx2 Þ  dðx1 Þ  0,
+
+where the last inequality is by Lemma A.2 with ða, bÞ ¼ ð0, 1Þ:
+6       J. WANG AND B. CHENG
+
+
+    For v ¼ v3 ,
+                X
+                n                                X
+                                                 n
+      Rð1Þ ¼      vi b0 ðxi Þ½dðxi Þ  dðx1 Þ þ   vi bðxi Þd0 ðxi Þ
+                   i¼1                                i¼1
+             ¼ bðx1 Þd ðx1 Þ þ bðx2 Þd ðx2 Þ þ bðx3 Þd0 ðx3 Þ  bðx4 Þd0 ðx4 Þ
+                         0                0
+
+                 þ b0 ðx2 Þ½dðx2 Þ  dðx1 Þ þ b0 ðx3 Þ½dðx3 Þ  dðx1 Þ  b0 ðx4 Þ½dðx4 Þ  dðx1 Þ
+              bðx1 Þd0 ðx1 Þ þ bðx2 Þd0 ðx2 Þ þ b0 ðx2 Þ½dðx2 Þ  dðx1 Þ þ b0 ðx3 Þ½dðx3 Þ  dðx1 Þ
+               1
+              fbðx1 Þd0 ðx1 Þ þ bðx2 Þd0 ðx2 Þ þ 2b0 ðx2 Þ½dðx2 Þ  dðx1 Þg
+               2
+               1
+             þ fbðx1 Þd0 ðx1 Þ þ bðx3 Þd0 ðx3 Þ þ 2b0 ðx3 Þ½dðx3 Þ  dðx1 Þg:
+               2
+By Lemma A.2 with ða, bÞ ¼ ð1, 2Þ, we obtain Rð1Þ  0:
+  For v ¼ v4 ,
+             X
+             n                                X
+                                              n
+    Rð1Þ ¼     vi b0 ðxi Þ½dðxi Þ  dðx1 Þ þ   vi bðxi Þd0 ðxi Þ
+             i¼1                                i¼1
+           X
+           4                  X
+                              4
+         ¼   bðxi Þd0 ðxi Þ þ   b0 ðxi Þ½dðxi Þ  dðx1 Þ  bðx5 Þd0 ðx5 Þ  b0 ðx5 Þ½dðx5 Þ  dðx1 Þ
+             i¼1                   i¼2
+           X
+           3                  X
+                              4
+            bðxi Þd0 ðxi Þ þ   b0 ðxi Þ½dðxi Þ  dðx1 Þ:
+             i¼1                   i¼2
+
+
+From Lemma A.3, K  0, we get Rð1Þ  0 holds.
+  For v ¼ v5 ,
+             X
+             n                                X
+                                              n
+    Rð1Þ ¼     vi b0 ðxi Þ½dðxi Þ  dðx1 Þ þ   vi bðxi Þd0 ðxi Þ
+             i¼1                                 i¼1
+         ¼ bðx1 Þd0 ðx1 Þ þ bðx2 Þd0 ðx2 Þ  bðx3 Þd0 ðx3 Þ  bðx4 Þd0 ðx4 Þ
+               þ b0 ðx2 Þ½dðx2 Þ  dðx1 Þ  b0 ðx3 Þ½dðx3 Þ  dðx1 Þ  b0 ðx4 Þ½dðx4 Þ  dðx1 Þ
+          bðx1 Þd0 ðx1 Þ þ b0 ðx2 Þ½dðx2 Þ  dðx1 Þ  bðx3 Þd0 ðx3 Þ  b0 ðx3 Þ½dðx3 Þ  dðx1 Þ  0:
+
+The last inequality follows from I  0 in Lemma A.3.
+  For v ¼ v6 ,
+                X
+                n                                X
+                                                 n
+      Rð1Þ ¼      vi b0 ðxi Þ½dðxi Þ  dðx1 Þ þ   vi bðxi Þd0 ðxi Þ
+                   i¼1                                i¼1
+             ¼ bðx1 Þd ðx1 Þ þ bðx2 Þd ðx2 Þ þ bðx3 Þd0 ðx3 Þ  bðx4 Þd0 ðx4 Þ  bðx5 Þd0 ðx5 Þ
+                         0                0
+
+             þ b0 ðx2 Þ½dðx2 Þ  dðx1 Þ þ b0 ðx3 Þ½dðx3 Þ  dðx1 Þ
+              b0 ðx4 Þ½dðx4 Þ  dðx1 Þ  b0 ðx5 Þ½dðx5 Þ  dðx1 Þ
+              bðx1 Þd0 ðx1 Þ þ bðx2 Þd0 ðx2 Þ  bðx4 Þd0 ðx4 Þ
+                    þ b0 ðx2 Þ½dðx2 Þ  dðx1 Þ þ b0 ðx3 Þ½dðx3 Þ  dðx1 Þ  b0 ðx4 Þ½dðx4 Þ  dðx1 Þ:
+
+From Lemma A.3, J  0, we get Rð1Þ  0 in this case.
+                                           COMMUNICATIONS IN STATISTICS—THEORY AND METHODS         7
+
+
+  In summary, we have showed that the function U is increasing in the direction of
+these l-vectors. The theorem is thus proved.
+
+
+3. Discussion
+In this paper, we propose a new concept of l-order for parallel systems with n exponen-
+tial components and conjecture that l-order implies the likelihood ratio order. We have
+proved the conjecture for n  5: As can be seen from the proof, our result can be gen-
+eralized to parallel systems consisting of other components, such as Weibull compo-
+nents. The conjecture for general n components remains open, although computer
+simulations seem to confirm its validity.
+
+
+References
+Balakrishnan, N., and P. Zhao. 2013. Ordering properties of order statistics from heterogeneous
+  populations: A review with an emphasis on some recent developments. Probability in the
+  Engineering and Informational Sciences 27 (4):403–43. doi:10.1017/S0269964813000156.
+Boland, P. J., E. El-Neweihi, and F. Proschan. 1994. Applications of hazard rate ordering in reli-
+  ability and order statistics. Journal of Applied Probability 31:180–92.
+Dykstra, R., S. Kochar, and J. Rojo. 1997. Stochastic comparisons of parallel systems of heteroge-
+  neous exponential components. Journal of Statistical Planning and Inference 65 (2):203–11. doi:
+  10.1016/S0378-3758(97)00058-X.
+Khaledi, B. E., and S. C. Kochar. 2000. Some new results on stochastic comparisons of parallel
+  systems. Journal of Applied Probability 37 (4):1123–28. doi:10.1239/jap/1014843091.
+Kochar, S. C., and M. Xu. 2007. Stochastic comparisons of parallel systems when components
+  have proportional hazard rates. Probability in the Engineering and Informational Sciences 21
+  (4):597–609. doi:10.1017/S0269964807000344.
+Kochar, S. C., and M. Xu. 2011. On the skewness of order statistics in multiple-outlier models.
+  Journal of Applied Probability 48:271–84.
+Mao, T., and T. Hu. 2010. Equivalent characterizations on orderings of order statistics and sam-
+  ple ranges. Probability in the Engineering and Informational Sciences 24 (2):245–62. doi:10.
+  1017/S0269964809990258.
+Proschan, F., and J. Sethuraman. 1976. Stochastic comparisons of order statistics from heteroge-
+  neous populations, with applications in reliability. Journal of Multivariate Analysis 6 (4):
+  608–16. doi:10.1016/0047-259X(76)90008-7.
+Shaked, M., and J. G. Shanthikumar. 2007. Stochastic orders. New York, NY: Springer.
+Torrado, N., and S. C. Kochar. 2015. Stochastic order relations among parallel systems from Weibull
+  distributions. Journal of Applied Probability 52 (1):102–16. doi:10.1239/jap/1429282609.
+Torrado, N., and R. E. Lillo. 2013. Likelihood ratio order of spacings from two heterogeneous
+  samples. Journal of Multivariate Analysis 114:338–48. doi:10.1016/j.jmva.2012.08.015.
+Yan, R., G. Da, and P. Zhao. 2013. Further results for parallel systems with two heterogeneous
+  exponential components. Statistics 47 (5):1128–40. doi:10.1080/02331888.2012.704632.
+Zhao, P., and N. Balakrishnan. 2011. Some characterization results for parallel systems with two het-
+  erogeneous exponential components. Statistics 45 (6):593–604. doi:10.1080/02331888.2010.485276.
+
+
+Appendix
+
+Lemma A.1. Let bðxÞ ¼ x=ðex  1Þ, dðxÞ ¼ xex =ðex  1Þ. Define
+                                                                     
+                             Gðx, yÞ ¼ bðyÞd0 ðyÞ þ b0 ðyÞ dðyÞ  dðxÞ :
+8       J. WANG AND B. CHENG
+
+
+Then, for a fixed x > 0, as function of y, G(x, y) has a unique zero, denoted as y0, and when
+0 < y < y0 , G(x, y) is positive and decreasing while when y > y0 , Gðx, yÞ < 0:
+Proof. We first prove that Gðx, yÞ ¼ 0 has one unique solution. In G(x, y), replace y by x, x by
+x1 and rename the resulted function as
+                                    GðxÞ ¼ bðxÞd0 ðxÞ þ b0 ðxÞ½dðxÞ  d,
+where d ¼ dðx1 Þ: The following is the graph of G(x) when x1 ¼ 0:2:
+
+
+
+
+    First,
+                                                                  1 1
+             Gð0þ Þ ¼ bð0þ Þd0 ð0þ Þ þ b0 ð0þ Þ dð0þ Þ  d ¼ 1        ½0  d ¼ ð1 þ dÞ=2 > 0:
+                                                                    2 2
+Write
+                                          GðxÞ ¼ ðex  1Þ3 FðxÞ,
+where
+                                                                        
+                      FðxÞ ¼ e2x x2  ð2 þ dÞx þ d þ ex x2 þ ð2 þ dÞx  2dÞ þ d:
+When x is big enough, F(x) > 0 and thus G(x) < 0. It is enough to show that F(x) has one
+unique zero.
+  Write F0 ðxÞ ¼ ex HðxÞ, where
+                                                
+                      HðxÞ ¼ ex a0 x2 þ b0 x þ c0 þ x2 þ ð4 þ dÞx þ 2  d,
+with a0 ¼ 2, b0 ¼ 2ð1 þ dÞ, c0 ¼ ðd  2Þ: Calculating
+                                                                
+                   H 0 ðxÞ ¼ ex a0 x2 þ ð2a0 þ b0 Þx þ ðb0 þ c0 Þ þ 2x þ ð4 þ dÞ,
+                                                                        
+                   H 00 ðxÞ ¼ ex a0 x2 þ ð4a0 þ b0 Þx þ ð2a0 þ 2b0 þ c0 Þ þ 2,
+we get H 0 ð0Þ ¼ b0 þ c0 þ 4 þ d ¼ 0, and H 00 ð0Þ ¼ 2a0 þ 2b0 þ c0 þ 2 ¼ 3d < 0:
+  For k  3, the kth derivative of H(x) is
+                                       H ðkÞ ðxÞ ¼ ex ðak x2 þ bk x þ ck Þ,
+where ak ¼ 2, bk ¼ 4k  2  2d, ck ¼ 2k2  ð4 þ 3dÞk þ d  2:
+                                              pﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+    Let kb ¼ ð1 þ dÞ=2, 4kc ¼ 4 þ 3d þ 9d2 þ 16d þ 32: When k  kb , bk  0: When k  kc , ck 
+0: Clearly, kc > kb, so, when k  kc , both bk and ck are non negative.
+    Let k0 be the smallest number of k such that bk  0 and ck  0: Then, H ðk0 1Þ ðxÞ is increasing.
+Notice H ðk0 1Þ ð0Þ ¼ ck0 1 < 0, H ðk0 1Þ ðxÞ has one zero point. Denote the zero point as t0, then,
+for 0  x  t0 , H ðk0 2Þ ðxÞ decreases. Since H ðk0 2Þ ð0Þ  0, we know H ðk0 2Þ ðxÞ  0 for 0 < x 
+t0 : For x  t0 , H ðk0 2Þ ðxÞ increases. Thus, for x > t0 , H ðk0 2Þ ðxÞ has one zero point. Therefore, we
+finally arrive at the conclusion that F(x), and hence G(x), has only one zero point over x > 0.
+Since G0 ðxÞ also have one zero, we conclude that G(x) has the properties depicted in the Lemma
+and showed in the picture.                                                                                  w
+                                                  COMMUNICATIONS IN STATISTICS—THEORY AND METHODS            9
+
+
+Lemma A.2. For given constants a, b  0, define Pa, b ðx, yÞ ¼ bðxÞd0 ðxÞ þ abðyÞd0 ðyÞ þ bb0 ðyÞ
+½dðyÞ  dðxÞ: Then, when ða, bÞ ¼ ð0, 1Þ, ð1, 1Þ, ð1, 2Þ, ð2, 2Þ, ð2, 3Þ, ð3, 3Þ, ð4, 4Þ, Pa, b ðx, yÞ  0 for
+any x, y > 0:
+
+Proof. From the fact that bðyÞd0 ðyÞ  0, we only need to check the cases of ða, bÞ ¼
+ð0, 1Þ, ð1, 2Þ, ð2, 3Þ, and (4, 4).
+   First, we show that Pa, b ðx, yÞ  0 holds for small x. Since bðxÞd0 ðxÞ is decreasing, d(x) is
+increasing, and b0 ðxÞ  0, so when x is in the range of ð0, x0 Þ,
+                                                                                       
+                        Pa, b ðx, yÞ ¼ bðxÞd0 ðxÞ þ abðyÞd0 ðyÞ þ bb0 ðyÞ dðyÞ  dðxÞ
+                                                                                           
+                                      bðx0 Þd0 ðx0 Þ þ abðyÞd0 ðyÞ þ bb0 ðyÞ dðyÞ  dð0þ Þ
+                                                                                      
+                                     ¼ bðx0 Þd0 ðx0 Þ þ abðyÞd0 ðyÞ þ bb0 ðyÞ dðyÞ  1Þ
+                                   D
+                                   ¼ Qa, b ðyÞ:
+  We will show that for ða, bÞ ¼ ð0, 1Þ, ð1, 2Þ, we can take x0 ¼ 1; while ða, bÞ ¼ ð2, 3Þ, ð4, 4Þ,
+we can take x0 ¼ 0:4, to guarantee that Pa, b ðx, yÞ  0 holds for 0 < x < x0 and y > 0.
+  Since bð1Þd0 ð1Þ > 0:38 and bð0:4Þd0 ð0:4Þ > 0:46, we have,
+                           D                                    
+                    Q1 ðyÞ ¼ Q0, 1 ðyÞ ¼ 0:38 þ b0 ðyÞ dðyÞ  1Þ ,
+                           D                                                 
+                    Q2 ðyÞ ¼ Q1, 2 ðyÞ ¼ 0:38 þ bðyÞd0 ðyÞ þ 2b0 ðyÞ dðyÞ  1Þ ,
+                           D                                                   
+                    Q3 ðyÞ ¼ Q2, 3 ðyÞ ¼ 0:46 þ 2bðyÞd0 ðyÞ þ 3b0 ðyÞ dðyÞ  1Þ ,
+                           D                                                   
+                    Q4 ðyÞ ¼ Q4, 4 ðyÞ ¼ 0:46 þ 4bðyÞd0 ðyÞ þ 4b0 ðyÞ dðyÞ  1Þ :
+By Lemma B.2, Qi ðyÞ  0 for y  0, i ¼ 1, 2, 3, 4: Hence, Pa, b ðx, yÞ  0 for 0 < x  x0 :
+  Now, we prove Pa, b ðx, yÞ  0 when x > x0 : Noticing that d(x) is increasing and b0 ðxÞ  0,
+thus Pa, b ðx, yÞ  0 when 0  y  x, we only need to prove Pa, b ðx, yÞ  0 when y > x  x0 :
+Hence, it suffices to prove that Qa, b ðx, yÞ  0 when y > x  x0 :
+  Denote a ¼ bðxÞd0 ðxÞ, d ¼ dðxÞ, and write Qa, b ðx, yÞ simply as Q(y). Recalling that bðxÞ ¼
+x=ðex  1Þ, dðxÞ ¼ xex =ðex  1Þ, and d0 ðxÞ ¼ ½ex ðex  1  xÞ=ðex  1Þ2 , we have
+                                                                                     
+                                  y ey ðey  1  yÞ       yey  ey þ 1 yey
+                  QðyÞ ¼ a þ a y                      b                        dðxÞ
+                               e  1 ðey  1Þ2             ðey  1Þ2 ey  1
+                       sgn                                               
+                       ¼ ae3y þ e2y by2 þ ða þ b þ bdÞy  ðbd þ 3aÞ
+                                                                    
+                           þ ey ay2  ða þ b þ bdÞy þ 2bd þ 3a þ ðbd  aÞ
+                         D
+                         ¼ JðyÞ,
+and J 0 ðyÞ ¼ ey J1 ðyÞ, where
+                                                                               
+                        J1 ðyÞ ¼ 3ae2y þ ey 2by2 þ 2ða þ bdÞy þ a þ b  bd  6a
+                                    ay2  ð3a þ b þ bdÞy  ða þ b  bd  3aÞ:
+Let y ¼ x þ t, t  0: Denote J1 ðyÞ ¼ J1 ðx þ tÞ by H1 ðtÞ: Clearly, at t ¼ 0, H1 ð0Þ  0: We have
+                                                              
+        H1 ðtÞ ¼ 3ae2xþ2t þ exþt a0 ðx þ tÞ2 þ b0 ðx þ tÞ þ c0 þ d0 ðx þ tÞ2 þ e0 ðx þ tÞ þ f0 ,
+               sgn 2t
+                ¼ e þ et ða0 t2 þ b0 t þ c0 Þ þ d0 t2 þ e0 t þ f0
+                D
+               ¼ H2 ðtÞ,
+               sgn                                          D
+         H20 ðtÞ ¼ e2t þ et ða1 t2 þ b1 t þ c1 Þ þ d1 t þ e1 ¼ H3 ðtÞ,
+where
+10      J. WANG AND B. CHENG
+
+
+                1             1                      1                                  1
+           a1 ¼ a0 , b1 ¼ ð2a0 þ b0 Þ, c1 ¼ ðb0 þ c0 Þ, d1 ¼ d0 , e1 ¼ e0 ,
+                2             2                      2                                  2
+           a0 ¼ a00 =ð3aex Þ, b0 ¼ ð2a00 x þ b00 Þ=ð3aex Þ, c0 ¼ ða00 x2 þ b00 x þ c00 Þ=ð3aex Þ,
+           d0 ¼ d00 =ð3ae2x Þ,    e0 ¼ ð2d00 x þ e00 Þ=ð3ae2x Þ,          f0 ¼ ðd00 x2 þ e00 x þ f 00 Þ=ð3ae2x Þ,
+with a00 ¼ 2b, b00 ¼ 2ða þ bdÞ, c00 ¼ ða þ b  bd  6aÞ, d00 ¼ a, e00 ¼ ð3a þ b þ bdÞ, and f 00 ¼
+a  b þ bd þ 3a: Specifically,
+                               b
+                       a1 ¼        ,
+                              3aex
+                            4bx  4b þ 2a þ 2bd
+                       b1 ¼                       ,
+                                        6aex
+                            2bx þ ð2a  4b þ 2bdÞx þ 3a þ b þ bd  6a
+                                  2
+                       c1 ¼                                            ,
+                                                6aex
+                                a
+                       d1 ¼          ,
+                              3ae2x
+                              2ax þ 3a þ b þ bd
+                       e1 ¼                    :
+                                        6ae2x
+   We show in Lemma B.3 that H2 ð0Þ ¼ 1 þ c0 þ f0  0: To prove this lemma, we just need to
+show H3 ðtÞ  0 for ða, bÞ ¼ ð0, 1Þ, ð1, 2Þ, ð2, 3Þ, ð4, 4Þ:
+   We first investigate the properties of functions a1 , b1 , c1 , d1 and e1 appeared in H3 ðtÞ: Since
+aex ¼ dðxÞd0 ðxÞ is increasing, a1, d1 are both increasing, so, to show e1 is increasing, it is enough
+to show eðxÞ ¼ ð2ax þ 3a þ bdÞ=ðae2x Þ is decreasing. In fact,
+                           sgn
+                     e0 ðxÞ ¼ ð2a þ bd0 Þdd0  ð2ax þ 3a þ bdÞðd0 2 þ dd00 þ dd0 Þ
+                             ð2a þ bd0 Þdd0  ð2ax þ 3a þ bdÞðd0 2 þ dd0 Þ
+                           sgn
+                           ¼ ð2a þ bd0 Þd  ð2ax þ 3a þ bdÞðd0 þ dÞ
+                           ¼ ad  2axd0  2axd  3ad0  bd2  0:
+ It turns out that function c1 is decreasing for the cases of ða, bÞ ¼ ð1, 2Þ, ð2, 3Þ, ð3, 4Þ but not
+monotone for ða, bÞ ¼ ð0, 1Þ, which will be dealt with first.
+  For the case of ða, bÞ ¼ ð0, 1Þ, we have
+                                                         X
+                                                         1
+                                              H3 ðtÞ ¼         kk t k ,
+                                                         k¼0
+
+where k0 ¼ 1 þ c1 þ e1 , k1 ¼ 2 þ b1 þ e1 þ d1 , k2 ¼ 2 þ a1 þ b1 þ 12 e1 , and for k  3,
+                                        2k         1             1          1
+                                 kk ¼      þ a1          þ b1          þ c1
+                                        k!      ðk  2Þ!      ðk  1Þ!      k!
+                                   sgn k
+                                   ¼ 2 þ a1 kðk  1Þ þ b1 k þ c1 :
+   We show, for k  0, kk  0: The proofs of k0  0, k1  0, and k2  0 go to Lemma B.4. For
+k  3, to show kk  0 by induction, we just need to show Ik ðxÞ ¼ 2k þ 2a1 k þ b1  0, which, in
+                                              sgn
+turn, just need to show 2k þ 2a1  8 þ 2a1 ¼ 4 þ a1  0: This is easy to confirm. So, the case of
+ða, bÞ ¼ ð0, 1Þ is checked.
+   The proof that c1 ðxÞ decreases in the cases of ða, bÞ ¼ ð1, 2Þ, ð2, 3Þ, and (3, 4) is not so
+straightforward, we relegate it to Lemma B.6.
+   Now we study function b1. Since dð0þ Þ ¼ 1, d0 ð0þ Þ ¼ 1=2, and when x ! 1, dðxÞ  x ! 0:
+Hence, b1 ð0þ Þ ¼ ð2a  2bÞ=3, and b1 ð1Þ ¼ b=3:
+   Function b1 ðxÞ  b1 ð1Þ behaves like the function G(x) in Lemma A.1. We show in Lemma
+B.5 that, when ða, bÞ ¼ ð1, 2Þ, b1 ðxÞ  1:25; when ða, bÞ ¼ ð2, 3Þ, b1 ðxÞ  1:75; when ða, bÞ ¼
+ð4, 4Þ, b1 ðxÞ  2: Furthermore, b1 ðxÞ decreases in (0, 1) and increases in ð2, 1Þ:
+                                                      COMMUNICATIONS IN STATISTICS—THEORY AND METHODS          11
+
+
+Table 1. Interval and coefficients of hðtÞ for ða, bÞ ¼ ð1, 2Þ:
+x Interval                 a1                        b1                   c1                 d1               e1
+(1, 2.5]                  –0.64                     –1.25                –0.25              –0.12            –0.60
+(2.5, 3.2]                –0.29                     –1.10                –0.37              –0.02            –0.10
+(3.2, 1)                  –0.23                     –1.02                –0.67              –0.01            –0.05
+
+
+   To prove H3 ðtÞ  0 for any x > x0 , we divide the interval ðx0 , 1Þ into subintervals and on
+each of them we find a function hðtÞ such that
+                                                                
+                    J3 ðtÞ ¼ e2t þ et a1 ðxÞt2 þ b1 ðxÞt þ c1 ðxÞ þ d1 ðxÞt þ e1 ðxÞ
+                                                      
+                            e2t þ et a1 t2 þ b1 t þ c1 þ d1 t þ e1
+                                  D
+                               ¼ hðtÞ
+holds on that interval. The proof of this lemma is completed once we show the positiveness of
+those functions hðtÞ:
+   The coefficients a1 , b1 , c1 , d1 , e1 of function hðtÞ are presented in Tables 1–3, corresponding to
+the cases ða, bÞ ¼ ð1, 2Þ, ð2, 3Þ, ð3, 3Þ, respectively. The proofs of the positiveness of these hðtÞ
+functions go to Lemma B.1.                                                                              w
+
+
+
+Lemma A.3. For any 0 < x1  x2  x3  x4 , denote
+              I ¼ bðx1 Þd0 ðx1 Þ þ b0 ðx2 Þ½dðx2 Þ  dðx1 Þ  bðx3 Þd0 ðx3 Þ  b0 ðx3 Þ½dðx3 Þ  dðx1 Þ,
+              J ¼ bðx1 Þd0 ðx1 Þ þ bðx2 Þd0 ðx2 Þ þ b0 ðx2 Þ½dðx2 Þ  dðx1 Þ þ b0 ðx3 Þ½dðx3 Þ  dðx1 Þ
+                      bðx4 Þd0 ðx4 Þ  b0 ðx4 Þ½dðx4 Þ  dðx1 Þ,
+             K ¼ bðx1 Þd0 ðx1 Þ þ bðx2 Þd0 ðx2 Þ þ bðx3 Þd0 ðx3 Þ
+                     þ b0 ðx2 Þ½dðx2 Þ  dðx1 Þ þ b0 ðx3 Þ½dðx3 Þ  dðx1 Þ þ b0 ðx4 Þ½dðx4 Þ  dðx1 Þ:
+Then, I  0, J  0, K  0:
+
+Proof. Consider function
+                          GðxÞ ¼ bðxÞd0 ðxÞ þ b0 ðxÞ½dðxÞ  dðx1 Þ,              x  x1 > 0:
+Clearly, Gðx1 Þ > 0: By Lemma A.1, for large x, GðxÞ  0, and G(x) has a unique zero. Thus, for any
+point x2  x1 , if Gðx2 Þ  0, then GðxÞ  0 for x  x2 ; if Gðx2 Þ > 0, then GðxÞ  Gðx2 Þ for x  x2 :
+   We have
+                                  I ¼ bðx1 Þd0 ðx1 Þ  bðx2 Þd0 ðx2 Þ þ Gðx2 Þ  Gðx3 Þ:
+If Gðx2 Þ > 0, then Gðx2 Þ  Gðx3 Þ  0, and clearly I  0: Otherwise, if Gðx2 Þ  0, then Gðx3 Þ 
+0, and thus
+                                      I  bðx1 Þd0 ðx1 Þ  bðx2 Þd0 ðx2 Þ þ Gðx2 Þ
+                                        ¼ bðx1 Þd0 ðx1 Þ þ b0 ðx2 Þ½dðx2 Þ  dðx1 Þ  0,
+where the last inequality is by Lemma A.2.
+  For J, in case of Gðx4 Þ > 0, since G(x) is positive and decreasing in (x1, x4), we have
+                        J ¼ Gðx1 Þ þ Gðx2 Þ þ Gðx3 Þ  Gðx4 Þ  bðx3 Þd0 ðx3 Þ
+                          ¼ bðx1 Þd0 ðx1 Þ  bðx3 Þd0 ðx3 Þ þ Gðx2 Þ þ Gðx3 Þ  Gðx4 Þ  0:
+  In the case of Gðx4 Þ  0, denote m2 ¼ b0 ðx2 Þ½dðx2 Þ  dðx1 Þ, m3 ¼ b0 ðx3 Þ½dðx3 Þ  dðx1 Þ, and
+m ¼ minfm2 , m3 g: If m ¼ m2, then,
+              J  bðx1 Þd0 ðx1 Þ þ bðx2 Þd0 ðx2 Þ þ b0 ðx2 Þ½dðx2 Þ  dðx1 Þ þ b0 ðx3 Þ½dðx3 Þ  dðx1 Þ
+                 bðx1 Þd0 ðx1 Þ þ bðx2 Þd0 ðx2 Þ þ 2b0 ðx2 Þ½dðx2 Þ  dðx1 Þ:
+12           J. WANG AND B. CHENG
+
+
+Table 2. Interval and coefficients of hðtÞ for ða, bÞ ¼ ð2, 3Þ:
+x Interval                   a1                   b1                      c1                  d1               e1
+(0.4, 0.5]                  –1.46                –1.44                   1.89                –0.66            –2.32
+(0.5, 0.6]                  –1.36                –1.52                   1.71                –0.55            –2.03
+(0.6, 0.8]                  –1.26                –1.52                   1.38                –0.46            –1.77
+(0.8, 1.0]                  –1.10                –1.68                   1.10                –0.33            –1.36
+(1.0, 1.4]                  –0.96                –1.75                   0.65                –0.24            –1.05
+(1.4, 2.1]                  –0.75                –1.75                   0.14                –0.13            –0.63
+(2.1, 3.1]                  –0.52                –1.63                   –0.24               –0.05            –0.27
+(3.1, 4.0]                  –0.35                –1.48                   –0.41               –0.02            –0.09
+(4.0, 1)                    –0.27                –1.37                   –0.84               –0.01            –0.03
+
+
+Table 3. Interval and coefficients of hðtÞ for ða, bÞ ¼ ð4, 4Þ:
+x Interval                    a1                   b1                      c1                 d1               e1
+(0.40, 0.46]                 –1.95                –1.25                   4.05               –1.31            –3.92
+(0.46, 0.55]                 –1.86                –1.39                   3.79               –1.18            –3.62
+(0.55, 0.68]                 –1.74                –1.55                   3.42               –1.01            –3.21
+(0.68, 0.82]                 –1.59                –1.69                   3.06               –0.81            –2.70
+(0.82, 0.90]                 –1.44                –2.00                   2.87               –0.64            –2.25
+(0.90, 1.05]                 –1.37                –2.00                   2.55               –0.56            –2.03
+(1.05, 1.35]                 –1.24                –2.00                   1.99               –0.44            –1.67
+(1.35, 1.90]                 –1.03                –2.00                   1.26               –0.27            –1.14
+(1.90, 3.00]                 –0.77                –2.00                   0.45               –0.12            –0.58
+(3.00, 4.50]                 –0.48                –1.83                  –0.02               –0.03            –0.16
+(4.50, 7.00]                 –0.31                –1.67                  –0.28               –0.01            –0.03
+(7.00, 1)                    –0.20                –1.53                  –0.67               –0.01            –0.01
+
+
+If m ¼ m3, then,
+                J  bðx1 Þd0 ðx1 Þ þ bðx2 Þd0 ðx2 Þ þ b0 ðx2 Þ½dðx2 Þ  dðx1 Þ þ b0 ðx3 Þ½dðx3 Þ  dðx1 Þ
+                  bðx1 Þd0 ðx1 Þ þ bðx2 Þd0 ðx2 Þ þ 2b0 ðx3 Þ½dðx3 Þ  dðx1 Þ
+                  bðx1 Þd0 ðx1 Þ þ bðx3 Þd0 ðx3 Þ þ 2b0 ðx3 Þ½dðx3 Þ  dðx1 Þ:
+By Lemma A.2, we know, J  0 holds.
+  For K, denote m4 ¼ b0 ðx4 Þ½dðx4 Þ  dðx1 Þ: Still, we denote m ¼ minfm2 , m3 , m4 g:
+  If m ¼ m4, then,
+                  K ¼ bðx1 Þd0 ðx1 Þ þ bðx2 Þd0 ðx2 Þ þ bðx3 Þd0 ðx3 Þ
+                     þ b0 ðx2 Þ½dðx2 Þ  dðx1 Þ þ b0 ðx3 Þ½dðx3 Þ  dðx1 Þ þ b0 ðx4 Þ½dðx4 Þ  dðx1 Þ
+                      bðx1 Þd0 ðx1 Þ þ 2bðx4 Þd0 ðx4 Þ þ 3b0 ðx4 Þ½dðx4 Þ  dðx1 Þ:
+If m ¼ m3, then,
+                           K  bðx1 Þd0 ðx1 Þ þ 2bðx3 Þd0 ðx3 Þ þ 3b0 ðx3 Þ½dðx3 Þ  dðx1 Þ:
+By Lemma A.2, K  0 holds in these cases.
+   If m ¼ m2, consider function TðxÞ ¼ b0 ðxÞ½dðxÞ  dðx1 Þ: Similar to Lemma A.1, we can show
+that function T 0 ðxÞ has a unique zero, and hence starting at x1, T(x) goes down monotonically
+from zero to negative and goes up monotonically after reaching its minimal value, approaching
+the x-axis as its asymptotes. Below is the graph of T(x) when x1 ¼ 0:5:
+                                                 COMMUNICATIONS IN STATISTICS—THEORY AND METHODS       13
+
+
+   In this case, we have Tðx4 Þ > Tðx3 Þ > Tðx2 Þ, and hence,
+                 K  bðx1 Þd0 ðx1 Þ þ bðx2 Þd0 ðx2 Þ þ bðx3 Þd0 ðx3 Þ
+                      þ b0 ðx2 Þ½dðx2 Þ  dðx1 Þ þ 2b0 ðx3 Þ½dðx3 Þ  dðx1 Þ
+                     1
+                   ¼ fbðx1 Þd0 ðx1 Þ þ 2bðx2 Þd0 ðx2 Þ þ 3b0 ðx2 Þ½dðx2 Þ  dðx1 Þg
+                     3
+                     1
+                   þ fbðx1 Þd0 ðx1 Þ þ 2bðx3 Þd0 ðx3 Þ þ 3b0 ðx3 Þ½dðx3 Þ  dðx1 Þg
+                     3
+                     1
+                   þ fbðx1 Þd0 ðx1 Þ þ bðx2 Þd0 ðx2 Þ þ bðx3 Þd0 ðx3 Þ þ 3b0 ðx3 Þ½dðx3 Þ  dðx1 Þg
+                     3
+                   D
+                   ¼ K1 þ K2 þ K3 :
+By Lemma A.2, K1  0, K2  0, and noticing that bðx2 Þd0 ðx2 Þ þ bðx3 Þd0 ðx3 Þ  2bðx3 Þd0 ðx3 Þ, we
+conclude that K3  0 again by Lemma A.2, and hence K  0:                                           w
+
+
+
+Lemma B.1. For any 5-tuple ða1 , b1 , c1 , d1 , e1 Þ listed in Tables 1–3 in the proof of Lemma A.2,
+                                                               
+                               hðtÞ ¼ e2t þ et a1 t2 þ b1 t þ c1 þ d1 t þ e1  0
+for all t  0:
+Proof. Since the proofs for other cases are similar, we prove the following two cases as
+demonstration
+                        h1 ðtÞ ¼ e2t þ et ½0:64t2  1:25t  0:25  0:12t  0:60  0,
+                        h2 ðtÞ ¼ e2t þ et ½1:44t2  2:00t þ 2:87  0:64t  2:25  0,
+which correspond to Table 1, row 1 and Table 3, row 5, respectively.
+  Write
+                   h1 ðtÞ ¼ e2t þ et ½0:64t2  1:25t  0:25  0:12t  0:60
+                           et ð0:5t2 þ t þ 1Þ þ et ½0:64t2  1:25t  0:25  0:12t  0:60
+                          et ½0:14t2  0:25t þ 0:75  0:12t  0:60:
+When 0 < t < 1,  0:14t2  0:25t þ 0:75 > 0, and thus
+                               h1 ðtÞ  ½0:14t2  0:25t þ 0:75  0:12t  0:60
+                                     ¼ 0:14t2  0:37t þ 0:15:
+When 0 < t < 0:3,  0:14t2  0:37t þ 0:15 > 0, and thus h1 ðtÞ  0: When t  0:3, replace t by
+t þ 0:3,
+                                                                        
+   h1 ðt þ 0:3Þ ¼ e2tþ0:6 þ etþ0:3 0:64ðt þ 0:3Þ2  1:25ðt þ 0:3Þ  0:25  0:12ðt þ 0:3Þ  0:60
+                                                    
+                sgn 2t        0:64 1:634 0:6826         0:12 0:636
+                ¼ e þ et  0:3  0:3  0:3  0:6  0:6
+                               e      e        e         e       e
+                          t½                       
+                 e þ e 0:475t  1:22t  0:51  0:066t  0:35
+                    2t              2
+
+                   D
+                  ¼ #1 ðtÞ:
+For #1 ðtÞ,
+                              #1 ðtÞ  et ½0:025t2  0:22t þ 0:49  0:066t  0:35
+                                     0:025t2  0:286t þ 0:15:
+When 0 < t < 0:5, 0:025t2  0:286t þ 0:15 > 0, and hence #1 ðtÞ  0: For t  0:5, replace t by
+t þ 0:5,
+14        J. WANG AND B. CHENG
+
+                                                                         
+     #1 ðt þ 0:5Þ ¼ e2tþ1 þ etþ0:5 0:475ðt þ 0:5Þ2  1:22ðt þ 0:5Þ  0:51  0:066ðt þ 0:5Þ  0:35
+                ¼ e2tþ1 þ etþ0:5 ½0:475t2  1:695t  1:23875  0:066t  0:383
+                 e2t þ et ½0:29t2  1:03t  0:76  0:025t  0:141
+                 et ½0:21t2  0:03t þ 0:24  0:025t  0:141
+                 0:21t2  0:055t þ 0:099 > 0,
+which completes the proof of h1 ðtÞ  0:
+  For h2 ðtÞ,
+                             h2 ðtÞ  et ½0:94t2  t þ 3:87  0:64t  2:25:
+Since when 0 < t < 1,  0:94t2  t þ 3:87 > 0, and
+                                   h2 ðtÞ  0:94t2  1:64t þ 1:62 > 0
+holds for 0 < t < 0:5: Thus, h2 ðtÞ  0 holds for 0 < t < 0:5: For t  0:5, replace t by t þ 0:5,
+                                 sgn
+                      h2 ðt þ 0:5Þ  e2t þ et ½0:88t2  1:48t þ 0:91  0:24t  0:95
+                                  D
+                                 ¼ #2 ðtÞ,
+where A sgn B means A  cB for some c > 0.
+  For #2 ðtÞ, when 0 < t < 0:8,
+                           #2 ðtÞ  et ½0:38t2  0:48t þ 1:91  0:24t  0:95
+                                  0:38t2  0:72t þ 0:96:
+So, for 0 < t < 0:8, #2 ðtÞ  0: For t  0:8, replace t by t þ 0:8,
+                                                                         
+    #2 ðt þ 0:8Þ ¼ e2tþ1:6 þ etþ0:8 0:88ðt þ 0:8Þ2  1:48ðt þ 0:8Þ þ 0:91  0:24ðt þ 0:8Þ  0:95
+                sgn
+                  e2t þ et ½0:40t2  1:30t  0:38  0:05t  0:24
+                  et ½0:10t2  0:30t þ 0:62  0:05t  0:24
+                  0:10t2  0:35t þ 0:38  0:
+
+
+Lemma B.2. Define
+                                                           
+                            Q1 ðyÞ ¼ 0:38 þ b0 ðyÞ dðyÞ  1Þ ,
+                                                                         
+                            Q2 ðyÞ ¼ 0:38 þ bðyÞd0 ðyÞ þ 2b0 ðyÞ dðyÞ  1Þ ,
+                                                                           
+                            Q3 ðyÞ ¼ 0:46 þ 2bðyÞd0 ðyÞ þ 3b0 ðyÞ dðyÞ  1Þ ,
+                                                                           
+                            Q4 ðyÞ ¼ 0:46 þ 4bðyÞd0 ðyÞ þ 4b0 ðyÞ dðyÞ  1Þ :
+Then, Qi ðyÞ  0 for y  0, i ¼ 1, 2, 3, 4:
+
+Proof. All Qi ðyÞ’s are special case of QðyÞ ¼ a þ abðyÞd0 ðyÞ þ bb0 ðyÞ½dðyÞ  1Þ: Calculate
+                                                          
+                 QðyÞ ¼ a þ abðyÞd0 ðyÞ þ bb0 ðyÞ dðyÞ  1Þ
+                                                                                 
+                                 y ey ey  ð1 þ yÞ        ðy  1Þey þ 1 yey
+                      ¼aþa y                           b                        1Þ
+                              e 1       ðey  1Þ2           ðey  1Þ2   ey  1
+                      sgn                                       
+                      ¼ ae3y þ e2y by2 þ ða þ 2bÞy  3a  b
+                                                              
+                           þ ey ay2  ða þ 2bÞy þ 3a þ 2b  ða þ bÞ
+                       D ~
+                       ¼ QðyÞ:
+                                                  COMMUNICATIONS IN STATISTICS—THEORY AND METHODS   15
+
+
+                                                                       
+                         ~ 0 ðyÞ sgn
+                         Q       ¼ 3ae2y þ ey by2 þ 2ða þ bÞy  6a þ a
+                                                                 
+                                     þ ay2  ð3a þ 2bÞy þ 3a  a
+                               D^
+                              ¼ QðyÞ:
+                                                                   
+                     ^ 0 ðyÞ ¼ 6ae2y þ ey by2 þ 2ay  6a þ 3a þ 2b
+                     Q
+                                2ay  ð3a þ 2bÞ
+                       00                                              
+                     ^ ðyÞ ¼ 12ae2y þ ey by2 þ 2ða  bÞy  6a þ 5a þ 2b  2a:
+                     Q
+                                          0           00
+          ~
+We have, Qð0Þ        ^
+                ¼ 0, Qð0Þ ¼ 0, Q           ^ ð0Þ ¼ 6a þ 3a þ 2b > 0: So, we just need to show
+                                ^ ð0Þ ¼ 0, Q
+  00                        00
+^                         ^
+Q ðyÞ  0 for y  0: The Q i ðyÞ corresponds to the Qi ðyÞ, i ¼ 1, 2, 3, 4, are
+                                   ^ 00 ðtÞ ¼ 4:56e2t þ et ½t2  2t  0:28,
+                                   Q 1
+                                   ^ 00 ðtÞ ¼ 4:56e2t þ et ½2t2  2t þ 6:72  2,
+                                   Q 2
+                                   ^ 00 ðtÞ ¼ 5:52e2t þ et ½3t2  2t þ 13:24  4,
+                                   Q 3
+                                   ^ 00 ðtÞ ¼ 5:52e2t þ et ½4t2 þ 25:24  8:
+                                   Q 4
+                    00
+               ^ i ðtÞ  0 is similar to that of the Lemma B.1.
+The proof that Q                                                                                    w
+
+
+
+Lemma B.3. Let the functions c0 and f0 as defined in the proof of Lemma A.3. Then, H2 ð0Þ ¼
+1þ c0 þ f0  0:
+
+Proof. We have
+         H2 ð0Þ ¼ 1 þ c0 þ f0
+                  ¼ 1 þ ða00 x2 þ b00 x þ c00 Þ=ð3aex Þ þ ðd00 x2 þ e00 x þ f 00 Þ=ð3ae2x Þ
+               sgn
+                  ¼ 3ae2x þ ex ða00 x2 þ b00 x þ c00 Þ þ d00 x2 þ e00 x þ f 00
+                                                                              
+                  ¼ 3ae2x þ ex 2bx2 þ 2ða þ bdÞx þ ða þ b  bd  6aÞ
+                    ax2  ð3a þ b þ bdÞx  a  b þ bd þ 3a
+                                                           
+                       x      ex ½ex  ð1 þ xÞ 2x                                xex
+                  ¼3 x                           e   þ ex
+                                                             2bx 2
+                                                                    þ 2ax þ 2bx        þaþb
+                    e 1           ðex  1Þ2                                    ex  1
+                                                               )
+                        xex            x     ex ½ex  ð1 þ xÞ
+                   b x        6 x        
+                       e 1          e 1         ðex  1Þ2
+                                             xex
+                    ax2  ð3a þ bÞx þ bx x
+                                            e 1
+                                 xex         x     ex ½ex  ð1 þ xÞ
+                   abþb x           þ3 x       
+                                e 1       e 1         ðex  1Þ2
+               sgn                                                
+               ¼ 3xe3x ½ex  ð1 þ xÞ þ ex 2bx2 þ 2ax þ a þ b ðex  1Þ3
+                         þ 2bx2 e2x ðex  1Þ2  bxe2x ðex  1Þ2  6xex ½ex  ð1 þ xÞ
+                                                        
+                         þ ax2  ð3a þ bÞx  a  b ðex  1Þ3
+                          bx2 ex ðex  1Þ2 þ bxex ðex  1Þ2 þ 3xex ½ex  ð1 þ xÞ
+                  ¼ e4x ½ð2a  b þ 3Þx þ a þ b
+                                                                        
+                       þ e3x ð3  a þ bÞx2 þ ð9a þ 2b  3Þx  4ða þ bÞ
+                                                                
+                       þ e2x ð3a  2bÞx2 þ ð15a þ 9Þx þ 6ða þ bÞ
+16       J. WANG AND B. CHENG
+
+                                                                               
+                             þ ex ð3a þ b þ 3Þx2 þ ð11a  2b þ 3Þx  4ða þ bÞ
+                            þ ax2 þ ð3a þ bÞx þ a þ b
+                     D
+                    ¼ pðxÞ:
+  The proofs for pðxÞ  0 for the four cases are quite the same. So, let us just check the case of
+ða, bÞ ¼ ð4, 4Þ: In this case,
+              pðxÞ ¼ e4x ð7x þ 8Þ þ e3x ð3x2  31x  32Þ
+                         þ e2x ð4x2 þ 69x þ 48Þ þ ex ð5x2  49x  32Þ þ 4x2 þ 16x þ 8:
+We have,
+                   p0 ðxÞ ¼ e4x ð28x þ 39Þ þ e3x ð9x2  99x  127Þ
+                         þ e2x ð8x2 þ 146x þ 165Þ þ ex ð5x2  59x  81Þ þ 8x þ 16
+                         ¼ xqðxÞ þ rðxÞ,
+where,
+               qðxÞ ¼ e4x ð28Þ þ e3x ð9x  99Þ þ e2x ð8x þ 146Þ þ ex ð5x  59Þ þ 28,
+               rðxÞ ¼ e4x ð39Þ þ e3x ð127Þ þ e2x ð165Þ þ ex ð81Þ þ 16:
+It is easy to prove rðxÞ  0 and qðxÞ  0: In fact,
+                   sgn
+             r0 ðxÞ  e3x  2:443e2x þ 2:11ex  0:52,
+                   sgn
+             r00 ðxÞ  e2x  11:63ex þ 0:70,
+                   sgn
+            r000 ðxÞ  ex  0:82 > 0:
+                   sgn
+             q0 ðxÞ ¼ 112e3x þ e2x ð27x  306Þ þ ex ð16x þ 300Þ  5x  64,
+                   sgn
+             q00 ðxÞ ¼ 336e3x þ e2x ð54x  639Þ þ ex ð16x þ 316Þ  5,
+                   sgn
+            q00 0ðxÞ ¼ 1008e2x þ ex ð108x  1332Þ þ 16x þ 332
+                   sgn 2x
+                   ¼ e þ ex ½ð108=1008Þx  ð1332=1008Þ þ ð16=1008Þx þ ð332=1008Þ
+                    e2x þ ex ð0:11x  1:322Þ þ 0:015x þ 0:329,
+                   sgn
+               qð4Þ  e2x þ ex ð0:055x  0:716Þ þ 0:007 > 0:
+Since at x ¼ 0, all the functions are non negative, we conclude that rðxÞ  0 and qðxÞ  0, and
+hence p0 ðxÞ  0 and pðxÞ  0, and thus H2 ð0Þ  0 as claimed.                                w
+
+
+
+Lemma B.4. Denote P1 ðxÞ ¼ 1 þ c1 þ e1 , P2 ðxÞ ¼ 2 þ b1 þ e1 þ d1 , P3 ðxÞ ¼ 2 þ a1 þ b1 þ 12 e1 .
+Then, in the case of ða, bÞ ¼ ð0, 1Þ, Pi ðxÞ  0, i ¼ 1, 2, 3.
+
+Proof. We have,
+                   P1 ðxÞ ¼ 1 þ c1 þ e1
+                                2x2 þ ð4 þ 2dxÞ þ 1 þ d  6a 1  d
+                          ¼1þ                                     þ
+                                              6aex                 6ae2x
+                          sgn
+                          ¼ 6ae þ e 2x þ ð4 þ 2dxÞ þ 1 þ d  6a  ð1 þ dÞ
+                               2x    x     2
+
+                           6ae2x þ ex ½4x þ 1 þ d  6a  ð1 þ dÞ
+                           6ae2x þ ex ½4x þ 1  6a  1
+                            D
+                            ¼ p1 ðxÞ,
+                                                  COMMUNICATIONS IN STATISTICS—THEORY AND METHODS     17
+
+
+and,
+                               sgn                                         D
+                         p01 ðxÞ ¼ 6ða0 þ 2aÞex þ ð4x  3  6a  6a0 Þ ¼ q1 ðxÞ:
+For P2 ðxÞ, we have,
+                             P2 ðxÞ ¼ 2 þ b1 þ e1 þ d1
+                                          4x  4 þ 2d 1  d
+                                    ¼2þ                 þ
+                                              6aex          6ae2x
+                                    sgn
+                                    ¼ 12ae2x þ ex ½4x  4 þ 2d  ð1 þ dÞ
+                                        12ae2x þ ex ½4x  4 þ d  1
+                                       D
+                                      ¼ p2 ðxÞ,
+and,
+                               sgn                                         D
+                         p02 ðxÞ ¼ 12ða0 þ 2aÞex þ ð4x  8 þ d þ d0 Þ ¼ q2 ðxÞ:
+For P3 ðxÞ, we have,
+                                                 1
+                           P3 ðxÞ ¼ 2 þ a1 þ b1 þ e1
+                                                 2
+                                          1    4x  4 þ 2d 1 þ d
+                                  ¼2        þ             
+                                        3aex       6aex      12aex
+                                  sgn
+                                  ¼ 24ae þ e 8x  12 þ 4d  ð1 þ dÞ
+                                        2x    x½
+
+                                                                       D
+                                      24ae2x þ ex ½8x  12 þ 3d  1 ¼ p3 ðxÞ,
+and,
+                             sgn                                               D
+                        p03 ðxÞ ¼ 24ða0 þ 2aÞex þ ð8x  20 þ 3d þ 3d0 Þ ¼ q3 ðxÞ:
+It is easy to confirm that pi ð0þ Þ  0: So, it is enough to prove that qi ðxÞ  0 for i ¼ 1, 2, 3.
+   Recall that a ¼ ex ðex  1Þ4 I, a0 ¼ ex ðex  1Þ4 J, where,
+                       I ¼ xðex  1Þ½ex  ð1 þ xÞ ¼ xe2x  xð2 þ xÞex þ xð1 þ xÞ
+                       J ¼ ð1  xÞe2x þ ð2x2  2x  2Þex þ ðx2 þ 3x þ 1Þ:
+Hence,
+       q1 ðxÞ ¼ 6ða0 þ 2aÞex þ ð4x  3  6a  6a0 Þ
+            ¼ 6e2x ðex  1Þ4 ðJ þ 2IÞ þ ð4x  3Þ  6ex ðex  1Þ4 I  6ex ðex  1Þ4 J
+            sgn
+            ¼ 6e2x ðJ þ 2IÞ þ ð4x  3Þðex  1Þ4  6ex I  6ex J
+            ¼ e4x ð2x þ 3Þ þ e3x ð20x  6Þ þ e2x ð6x2 þ 24xÞ
+                  þ ex ð12x2  8x þ 6Þ þ ð4x  3Þ,
+       q2 ðxÞ ¼ 12ða0 þ 2aÞex þ ð4x  8 þ d þ d0 Þ
+            ¼ 12e2x ðex  1Þ4 ðJ þ 2IÞ þ ð4x  8Þ þ xex ðex  1Þ1 þ ex ½ex  ð1 þ xÞðex  1Þ2
+            sgn
+            ¼ 12e2x ðJ þ 2IÞ þ ð4x  8Þðex  1Þ4 þ xex ðex  1Þ3 þ ex ½ex  ð1 þ xÞðex  1Þ2
+            ¼ e4x ð9x þ 5Þ þ e3x ð60x þ 5Þ þ e2x ð36x2 þ 41x  33Þ
+                  þ ex ð12x þ 31Þ þ ð4x  8Þ,
+and similarly,
+18       J. WANG AND B. CHENG
+
+
+
+                           sgn
+                      q3 ðxÞ ¼ e4x ð19x þ 7Þ þ e3x ð124x þ 23Þ þ e2x ð72x2 þ 87x  87Þ
+                             þ ex ð26x þ 77Þ þ ð8x  20Þ:
+The proofs of the positiveness of these functions are similar and we check q3 ðxÞ  0 as an
+example. We have
+                sgn
+         q03 ðxÞ ¼ e4x ð76x þ 47Þ þ e3x ð372x  55Þ þ e2x ð144x2 þ 318x  87Þ
+                      þ ex ð26x þ 103Þ  8,
+                sgn
+         q003 ðxÞ ¼ e3x ð304x þ 264Þ þ e2x ð1116x  537Þ þ ex ð288x2 þ 924x þ 144Þ
+                       þ 26x þ 129,
+                  sgn
+        q0003 ðxÞ ¼ e3x ð912x þ 1096Þ þ e2x ð2232x  2190Þ þ ex ð288x2 þ 1500x þ 1068Þ þ 26,
+         ð4Þ      sgn
+        q3 ðxÞ ¼ e2x ð2736x þ 4200Þ þ ex ð4464x  6612Þ þ ð288x2 þ 2076x þ 2568Þ
+                  sgn 2x
+                ¼ e ð2:736x þ 4:200Þ þ e ð4:464x  6:612Þ þ ð0:288x þ 2:076x þ 2:568Þ
+                                             x                           2
+
+                                                                    D
+                > e2x ð2:7x þ 4:2Þ þ ex ð4:5x  6:7Þ þ 2x þ 2:5 ¼ rðxÞ:
+Since
+                             r0 ðxÞ ¼ e2x ð5:4x þ 11:1Þ þ ex ð4:5x  11:2Þ þ 2
+                            r00 ðxÞ ¼ e2x ð10:8x þ 27:6Þ þ ex ð4:5x  15:7Þ > 0,
+and rð0Þ ¼ 0, r0 ð0Þ ¼ 1:9 > 0, we conclude that rðxÞ  0, and hence q3 ðxÞ  0:                           w
+
+
+
+Lemma B.5. Let the functions b1 ðxÞ as defined in the proof of Lemma A.2. Then, b1 ðxÞ has the
+properties as mentioned.
+
+Proof. We show the case of ða, bÞ ¼ ð4, 4Þ as an example. That is, b1 ðxÞ > 2, or, b1 ðxÞ þ 2 >
+0: We have,
+                                              4bx  4b þ 2a þ 2bd
+                                   b1 þ 2 ¼ 2 þ
+                                                       6aex
+                                         sgn   0
+                                         ¼ 12dd  8x  8 þ 8d
+                                                        sgn
+                                           12dd0  8x ¼ 3dd0  2x
+                                         sgn
+                                          ¼ 3e2x ðex  1  xÞ  2ðex  1Þ3
+                                          ¼ e3x þ 3ð1  xÞe2x  6ex þ 2,
+which can be easily proved to be  0:                                                                      w
+
+
+
+Lemma B.6. The function c1 defined in the proof of Lemma A.2 decreases over x > 0 for
+ða, bÞ ¼ ð1, 2Þ, ð2, 3Þ, ð4, 4Þ:
+
+Proof. The proofs for the three cases are quite similar, and hence we just prove the case
+of ða, bÞ ¼ ð4, 4Þ:
+   Denote the numerator and denominator of c1 as N and D, respectively, where N ¼
+2bx2 þ ð2a  4b þ 2bdÞx þ 3a þ b þ bd  6a and D ¼ dd0 :
+   Recalling a ¼ bd0 , a0 ¼ b0 d0 þ bd00 , dðxÞ ¼ xex =ðex  1Þ, d0 ðxÞ ¼ ex ½ex  ð1 þ xÞ=ðex  1Þ2 , d00 ¼
+e ½e ðx  2Þ þ ðx þ 2Þ=ðex  1Þ3 , and noticing d0  0, d00  0, and x  d  0, we have
+ x x
+                                             COMMUNICATIONS IN STATISTICS—THEORY AND METHODS   19
+
+
+
+                   sgn
+              c01 ¼ N 0 D  ND0
+                                                             
+                  ¼ 4bx þ ð2a  4bÞ þ 2bd þ 2bxd0 þ bd0  6a0 dd0
+                                                                  
+                      þ 2bx2  ð2a  4bÞx  2bdx  3a  b  bd þ 6a ðd0 2 þ dd00 Þ:
+Notice 2bx2  2bdx  0, we thus have,
+                   sgn                                                     
+               c01  4bx þ ð2a  4bÞ þ 2bd þ 2bxd0 þ bd0  6ðb0 d0 þ bd00 Þ dd0
+                                                          
+                         þ ð2a  4bÞx  3a  b  bd þ 6bd0 ðd0 2 þ dd00 Þ
+                   ¼ S1 þ S2 ,
+where
+                                                
+              S1 ¼ 4bx þ ð2a  4bÞ þ 2bd þ 2bxd0 dd0 þ ð4b  2aÞxðd0 2 þ dd00 Þ,
+              S2 ¼ ð3a þ bÞðd0 2 þ dd00 Þ  bd2 d00 þ 6d0 2ðbd0  b0 dÞ:
+For S2, we have,
+                         S2 ¼ ð3a þ bÞðd0 2 þ dd00 Þ  bd2 d00 þ 6d0 2ðbd0  b0 dÞ
+                            ð3a þ bÞðd0 2 þ dd00 Þ þ 6d0 2ðbd0  b0 dÞ
+                           ¼ 16ðd0 2 þ dd00 Þ þ 6d0 2ðbd0  b0 dÞ
+                           sgn
+                           ¼ 8ðd0 2 þ dd00 Þ þ 3d0 2ðbd0  b0 dÞ
+                                                     
+                           ¼ d0 2 8 þ 3ðbd0  b0 dÞ  8dd00  0,
+which holds due to the fact that 8 þ 3ðbd0  b0 dÞ  0:
+  For S1, plugging dd0 ¼ xe2x ðex  1  xÞðex  1Þ3 and
+                                                                            
+                    d0 2 þ dd00 ¼ e2x e2x þ ex ðx2  4x  2Þ þ ð2x2 þ 4x þ 1Þ
+into S1, we obtain,
+                 sgn                                
+              S1 ¼ 4bx þ ð2a  4bÞ þ 2bd þ 2bxd0 xðex  1Þðex  1  xÞ
+                                                                          
+                       þ ð4b  2aÞx e2x þ ex ðx2  4x  2Þ þ ð2x2 þ 4x þ 1Þ
+                   sgn
+                   ¼ ½2x  1 þ d þ xd0 xðex  1Þðex  1  xÞ
+                                                                       
+                         þ x e2x þ ex ðx2  4x  2Þ þ ð2x2 þ 4x þ 1Þ
+                       "                                     #
+                                  xex        ex ðex  1  xÞ
+                   ¼ 2x  1 þ x        þx                     xðex  1Þðex  1  xÞ
+                                 e 1            ðex  1Þ2
+                                                                       
+                         þ x e2x þ ex ðx2  4x  2Þ þ ð2x2 þ 4x þ 1Þ
+                   sgn                                                      
+                   ¼ ð2x  1Þðex  1Þ2 þ xex ðex  1Þ þ xex ðex  1  xÞ ðex  1  xÞ
+                                                                              
+                         þ ðex  1Þ e2x þ ex ðx2  4x  2Þ þ ð2x2 þ 4x þ 1Þ
+                                                              
+                   ¼ e2x þ ex ðx2 þ 2x þ 2Þ þ ð2x  1Þ ½ex  ð1 þ xÞ
+                                                                              
+                         þ ðex  1Þ e2x þ ex ðx2  4x  2Þ þ ð2x2 þ 4x þ 1Þ
+                   ¼ xe2x þ ðx3 þ 2xÞex  x
+                   sgn  2x                
+                   ¼  e  ðx2 þ 2Þex þ 1 :
+By regular derivative method, it is easy to show e2x  ðx2 þ 2Þex þ 1  0:                     w
+

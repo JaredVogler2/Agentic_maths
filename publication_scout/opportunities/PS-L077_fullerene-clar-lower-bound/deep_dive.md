@@ -54,8 +54,8 @@ Finding label `VERIFIED_FINITE_RESULT`; openness of the corrected question (C �
   2 753 isomers v ≤ 56, agrees with CP-SAT on every graph (`verification/crosscheck_small_56.out`).
 * `work/A2_cengine/clarbound.c`: DFS over resonant hexagon sets (resonance is closed under taking subsets) with
   incremental Edmonds matching. Exact mode agrees with CP-SAT on all 11 620 isomers v ≤ 64. Capped mode
-  (cap = ⌈(v−20)/10⌉+1) sweeps all isomers v = 20..110 (see `work/results/sweep_table.json`).
-* Result: violations at v = 44, 62, 68, 72, 74, 78, 80 only, with none for 82 ≤ v ≤ 110 (all 4 032 334 witnesses
+  (cap = ⌈(v−20)/10⌉+1) sweeps all isomers v = 20..112 (see `work/results/sweep_table.json`).
+* Result: violations at v = 44, 62, 68, 72, 74, 78, 80 only, with none for 82 ≤ v ≤ 112 (all 4 892 495 witnesses
   independently checked). The equality clause fails at every v ∈ {40, 50, …, 100} and holds at v = 110.
 
 ## 4. Scores (0–5, each with one evidence sentence)
@@ -65,7 +65,7 @@ Finding label `VERIFIED_FINITE_RESULT`; openness of the corrected question (C �
 | Significance | 4 | Refutes Conjecture 2.6 as quoted by Graver–Hartung 2022 (p. 641), which they called a "sharp lower bound". It is scored 4, not 5, because the data were already published; the corrected statement for v ≥ 82 is a natural successor question. |
 | Agent comparative advantage | 4 | Exhaustive enumeration plus exact certification across two literatures (math and chemistry) that did not cross-reference each other. |
 | Verification strength | 5 | Each Clar value has an explicit witness plus an exhaustive resonant-set refutation, checked in seconds by an independent verifier; there are three independent solvers. |
-| Compute feasibility | 5 | All isomers v ≤ 110 (≈ 3.5 M graphs) take about 1 CPU-hour on one core. |
+| Compute feasibility | 5 | All isomers v ≤ 112 (4.9 M graphs) take about 1.5 CPU-hours on one core, witness checks included. |
 | Data accessibility | 5 | buckygen is public, and everything else is synthetic. |
 | Time to first falsifiable result | 5 | A counterexample was found within 30 minutes. |
 | Path to MPU | 3 | A short note (counterexamples + exhaustive range + corrected conjecture + equality-case failures) fits MATCH or Discrete Applied Math; it may be judged too slight unless the corrected statement is extended or proved. |

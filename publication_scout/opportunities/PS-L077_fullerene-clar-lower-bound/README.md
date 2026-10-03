@@ -8,11 +8,11 @@ Discrete Optim. 13 (2014) 49–54.
 * Part (a) fails for 8 fullerenes, all with v ≤ 80: 44:38 (C = 2), 62:1824 (4), 68:6331 (4), 72:10482 (5),
   74:13295 (5), 74:13492 (5), 78:22010 (5), and icosahedral C80 80:31924 (C = 4 against the bound 6). See F01.
 * The equality clause fails at every v = 40, 50, …, 100 (F02).
-* For 82 ≤ v ≤ 110 every fullerene satisfies the bound (3 901 135 isomers), each with an independently checked
+* For 82 ≤ v ≤ 112 every fullerene satisfies the bound (4 761 296 isomers), each with an independently checked
   Clar-cover witness (F03). At v = 110 only the (5,0) tube attains equality.
 * The minimum Clar numbers per v were already published for n ≤ 84 (Fowler et al., ADAM 9 (2026) #P1.02, Table 1),
   but nobody connected them to the conjecture. Our contribution is a literature identification, a certified
-  recomputation, and the extension to v ≤ 110 (4 032 334 isomers for 20 ≤ v ≤ 110).
+  recomputation, and the extension to v ≤ 112 (4 892 495 isomers for 20 ≤ v ≤ 112).
 * Side result: the Witek–Kang 2020 ZZ polynomial for 44:38 has a spurious x³ term (F04).
 
 **Layout.**
@@ -22,7 +22,7 @@ Discrete Optim. 13 (2014) 49–54.
 * `literature/NOTES.md`: sources with inspection levels; PDFs/text of the open-access ones.
 * `work/buckygen/`: generator.
 * `work/A1_cpsat/`: CP-SAT solver, all isomers v ≤ 70.
-* `work/A2_cengine/`: C branch-and-bound + blossom sweep, v ≤ 110+, with witness checks in `wcheck/`.
+* `work/A2_cengine/`: C branch-and-bound + blossom sweep, v ≤ 112, with witness checks in `wcheck/`.
 * `work/A3_spiral/`: canonical spirals for labels.
 * `work/results/`: tables.
 * `verification/`: independent verifiers, controls and their outputs.
@@ -32,4 +32,4 @@ Discrete Optim. 13 (2014) 49–54.
 1. `make -C work/buckygen/buckygen-1.1`, then `gcc -O2 -o work/A2_cengine/clarbound work/A2_cengine/clarbound.c` and
    `gcc -O2 -o work/A3_spiral/spiralc work/A3_spiral/spiralc.c`.
 2. `cd verification && python3 verify_clar_value.py claims_violators.json` (about 3 min) and `python3 controls.py`.
-3. Sweep: `work/A2_cengine/run_witness.sh 82 84 … 110`.
+3. Sweep: `work/A2_cengine/run_witness.sh 82 84 … 112`.

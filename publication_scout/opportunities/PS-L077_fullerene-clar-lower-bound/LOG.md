@@ -39,3 +39,5 @@
   v = 110.
 * Removed downloaded PDFs (copyright, size); kept CC-BY text extracts and short excerpts.
 * 06:01: started v = 112 (T = 10) with the witness pass; see STATUS for whether it finished.
+* 06:28: v = 112 finished. 860 161 graphs, min C = 10 = T (7 graphs), no violators, all witnesses checked (27 min).
+  Stopped the chain before v = 114 because of the time budget. F03 renamed to 82-to-112.

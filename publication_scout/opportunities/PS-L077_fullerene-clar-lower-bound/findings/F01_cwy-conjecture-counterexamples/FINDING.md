@@ -5,7 +5,7 @@ Opportunity: PS-L077 · Date found: 2026-10-03 · Label: `VERIFIED_FINITE_RESULT
 ## Claim
 Computationally certified (exact, exhaustive). Take fullerene graphs (3-regular plane graphs whose faces are 12
 pentagons and v/2 − 10 hexagons) and the Clar number C(G) = max |H| over sets H of pairwise vertex-disjoint hexagonal
-faces for which G − V(H) has a perfect matching. Then exactly the following fullerenes with 20 ≤ v ≤ 110 satisfy
+faces for which G − V(H) has a perfect matching. Then exactly the following fullerenes with 20 ≤ v ≤ 112 satisfy
 C(G) < (v−20)/10. Labels n:p are ranks of the canonical general face spiral (Fowler–Manolopoulos convention, as in
 Fowler et al. 2026); "idx" is the 0-based position in buckygen 1.1 `-d` output.
 
@@ -24,7 +24,7 @@ So Conjecture 2.6 as quoted by Graver–Hartung (MATCH 87 (2022) p. 641: "Let G 
 Then C(G) ≥ (v−20)/10 …") is false. The smallest counterexample is 44:38; the most striking is icosahedral C80
 (80:31924, isolated-pentagon), with a deficit of 2. The six counterexamples with v ≢ 0 (mod 10) satisfy
 C = ⌊(v−20)/10⌋, so a floor reading would survive them; C80 Ih violates every rounding. In the swept range there is no
-counterexample for 82 ≤ v ≤ 110 (F03).
+counterexample for 82 ≤ v ≤ 112 (F03).
 
 ## Evidence
 * Search: `work/A2_cengine/clarbound.c` (sweep outputs `work/A2_cengine/out/v<v>.txt|.sum`); `work/A1_cpsat/clar_cpsat.py`

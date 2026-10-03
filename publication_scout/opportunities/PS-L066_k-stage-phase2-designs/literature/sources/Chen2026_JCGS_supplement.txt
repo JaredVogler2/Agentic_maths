@@ -1,0 +1,900 @@
+ Supplementary Mateirals of “Swarm-Based Search
+    Procedure for Finding Optimal Multi-Stage
+       Designs for Phase II Clinical Trials”
+
+
+
+S1      Mathematical Details and Recursive Algorithm for Computing
+        the Probability of Early Termination
+This section shows the detailed derivation and the recursive computation for the probability of
+early termination (PET) of the multi-stage design. Given a fixed number of stages K ≥ 2, a
+K-stage design is defined as
+                                     ψ = {r1 , n1 , r2 , n2 , . . . , rK , nK },               (S1)
+
+where nk is the number of patients enrolled at the kth stage, and the maximum sample size is
+
+       k=1 nk . Each rk is the incremental critical value for that stage, with 0 ≤ rk ≤ nk for
+    PK
+n =
+k = 1, . . . , K. Let xk , where 0 ≤ xk ≤ nk , denote the number of responses observed in stage k.
+The drug is rejected, and the study is terminated if:
+
+   • r1 or fewer responses are observed at the first stage (x1 ≤ r1 ), or
+
+   • r1 + r2 or fewer responses are observed at the second stage (x1 + x2 ≤ r1 + r2 ), or
+
+   • r1 + r2 + r3 or fewer responses are observed at the third stage (x1 + x2 + x3 ≤ r1 + r2 + r3 ),
+       or
+
+   • ...
+
+   •             or fewer responses are observed at the     stage (           k rk ).
+       P                                                           P        P
+            k rk                                        Kth         k x k ≤
+
+
+
+
+                                                         1
+Let b(xk , nk , p) be the probability mass function and B(xk , nk , p) be the cumulative distribution
+function of a Binomial random variable with parameters nk and p, where p ∈ [0, 1]. Following
+Simon (1989) and Chen (1997), the probability of early termination (PET) after the first stage is
+the cumulative probability of all possibilities that the drug is rejected at the first stage and it can
+be formulated by:
+                                                                                 X
+                                  P ET1 (p) = B(r1 , n1 , p) =                           b(x1 , n1 , p).
+                                                                                x1 ≤r1
+
+For k = 2, . . . , K, the probability of early termination (PET) at the kth stage is given by:
+
+                                      Uj               Uk−1
+                 U1 U2
+                                                                    "k−1                     #       k            k−1
+                                                                                                                                !
+                 X  X                 X                 X            Y                               X            X
+  P ETk (p) =                   ···            ···                            b (xs , ns , p) B            rs −         xs , nk , p , (S2)
+                x1 =L1 x2 =L2         xj =Lj         xk−1 =Lk−1         s=1                          s=1          s=1
+                |                     {z                       }
+                            k−1 Summations
+
+              n P          o
+where U1 = min n1 , ks=1 rs and L1 = r1 + 1. For j > 1,
+
+                                                        j−1                                  j                j−1
+                                  (        k
+                                                                    )
+                                           X            X                                    X                X
+                    Uj = min nj ,                rs −          xs           and Lj =               rs + 1 −         xs .             (S3)
+                                           s=1           s=1                                 s=1              s=1
+
+
+Here, Uj and Lj define the upper and lower limits for each summation, and the terms b(·) and
+B(·) denote the relevant probability functions.
+
+
+Mathematical Justification of Equations (S2) and (S3)
+   Equation (S2) gives the probability that the drug passes the first k − 1 stages and is rejected at
+the kth stage. The number of observed responses at stage j, denoted by xj , ranges from Lj to Uj
+for j = 1, . . . , k − 1. At each stage j < k, the drug must pass the stage, meaning the cumulative
+number of responses must exceed the cumulative threshold: js=1 xs > js=1 rs . This implies:
+                                                                P          P
+
+
+                            j−1            j                                       j                 j−1
+                            X              X                                       X                 X
+                     xj +         xs ≥           rs + 1        ⇒            xj ≥         rs + 1 −          xs = L j .
+                            s=1            s=1                                     s=1               s=1
+
+
+Additionally, we require 0 ≤ xj ≤ nj , and since the drug will ultimately be rejected at stage k,
+
+
+
+
+                                                                        2
+the total cumulative responses must satisfy                                  s=1 rs , which leads to:
+                                                      Pj                Pk
+                                                           s=1 xs ≤
+
+
+                                  j−1          k                             k               j−1
+                                  X            X                             X               X
+                           xj +         xs ≤         rs     ⇒       xj ≤              rs −         xs .
+                                  s=1          s=1                           s=1             s=1
+
+
+Hence,
+                                                                       j−1
+                                               (          k
+                                                                                  )
+                                                          X            X
+                                  xj ≤ min nj ,                 rs −         xs       = Uj .
+                                                          s=1          s=1
+
+
+
+
+Recursive Algorithm for Computing Equation (S2)
+   Similar formula of P ETk (p) can also be found in Liu (2022) and Schultz et al. (1973), where
+they suggested that the P ETk (p) values be computed recursively. Algorithms S1 and S2 show the
+detailed recursive algorithm for computing the P ETk (p).
+
+Algorithm S1 kStagePET(n, r, p, k): The main function of PET at stage k, 1 ≤ k ≤ K
+ 1: Input the following: k, the number of stages; n = (n1 , n2 , . . . , nK ), the vector of sample size
+    at each interim stage and the end; r = (r1 , r2 , . . . , rK ), the vector of incremental critical values;
+    p, response probability.
+ 2: if k == 1 then
+ 3:    Return B(r, n1 , p)
+ 4: else
+ 5:    Initialize j = 1, x = 0k
+ 6:    Return exactP rob(j, x, n, r, p, k), see Algorithm S2.
+ 7: end if
+
+
+
+Algorithm S2 exactP rob(j, x, n, r, p, k)
+ 1: if j < k then
+ 2:    Compute Lj , Uj by Equation (S3).
+ 3:    for v from Lj to Uj do
+ 4:      Set xj ← v
+ 5:      P ET ← P ET + exactP rob(j + 1, x, n, r, p, K)
+ 6:    end for
+ 7: else       hQ                    i                      
+       Return     k−1                        Pk−1
+ 8:               s=1 b (xs , ns , p) B rk −  s=1 xs , nk , p
+ 9: end if
+
+
+
+
+                                                                3
+S2      Additional Figures of PSO Parameters’ Tuning Results
+        of Finding Multi-stage Design
+Figures S1 to S6 display the results of the numerical experiments for the case of finding three- and
+four-stage optimal and minimax designs. To provide context, we consider a specific case where
+(p0 , p1 ) = (0.2, 0.4) and (α, β) = (0.1, 0.1). The swarm size is set to 2k + 5, where k = 1, . . . , K,
+while the maximum number of iterations is defined as 100×2k, where k = 0, . . . , K. All other PSO
+parameters are kept at their default values. Each configuration is evaluated using 100 replications
+on a computer equipped with an Intel Core i7-13700 at 2.10 GHz with 128 GB RAM. The figures
+show the PSO’s performances based on different swarm sizes, 32, 64 and 128 particles, and,
+different number of iterations, 100, 200 and 400 iterations.
+   Figures S1, S3 and S5 summarize the results of finding the three- to five-stage optimal designs.
+Its upper panel summarizes the 100 resulting designs’ criterion values found by PSO. The dots
+represent the median, the straight line shows the range from the first and third quantiles, and
+the triangles indicate the minimal value. Its middle panel uses bars to present the frequency of
+finding the optimal design, with minimal E(N | H0 ), in the 100 replications. We also present the
+frequencies of the PSO-generated designs meeting some certain level of E(N |H0 )-efficiency which
+is defined in Equation (10) of the main article. The orange line and the blue line indicate the
+frequency that the resulting design achieves at least 97% efficiency and 99% efficiency to the overall
+best design, respectively. The bottom panel presents the average computing time in seconds of
+the PSO search under each PSO configuration of swarm size and number of iterations.
+   Figures S2, S4 and S6 summarize the results of finding the three- to five-stage minimax designs.
+The interpretations for its upper and bottom panels follow Figure S1. For interpreting its middle
+panel, we show two bars to present the performance on finding the minimax design. The dark bars
+present the frequencies of finding the design with minimal maximum sample size, n = K k=1 nk , in
+                                                                                    P
+
+the 100 replications. The light bars present the frequency of finding minimax design with minimal
+E(N | H0 ) among all successes cases of identifying the minimal n. The orange and blue lines in
+this middle panel are the frequencies of the PSO-generated minimal-n designs reaching 97% and
+99% E(N |H0 )-efficiencies comparing to the overall best minimax design, respectively.
+
+
+
+
+                                                   4
+                                             25.0                                                                                    Median
+                                                                                                                                   | Q3−Q1
+                                             24.8                                                                                    Min.
+                   f_opt Obj. Func. Value
+
+
+
+
+                                             24.6
+
+
+                                             24.4
+
+
+                                             24.2
+
+
+                                             24.0
+
+
+
+                                             #Iter. 100 200 400 800 100 200 400 800 100 200 400 800 100 200 400 800
+                              #Swarm 32                   32    32    32    64    64    64    64    128 128 128 128 256 256 256 256
+                   Prop. Reaching the Best
+
+
+
+
+                                                          %(>97% Eff.)       %(>99% Eff.)
+
+                                        100%
+                                             80%
+                                             60%                                                                                              67
+                                                                                              49                      52                47
+                                             40%                      29                                        39                28
+                                                                                        22                23                21
+                                             20%                14                16
+                                                           3                3                       8
+                                                    1
+                                              0%
+
+                                              20
+                                                                                                                                              17.9
+                   CPU Time (s)
+
+
+
+
+                                              15
+
+                                              10                                                                      8.9               8.7
+
+                                               5                                              4.6               4.4               4.2
+                                                                      2.1               2.2               2.2               2.1
+                                                    0.3   0.5   1.0         0.5   1.1               1.1
+                                               0
+
+
+
+
+Figure S1: The performances of the three-stage optimal design search PSO algorithm using
+different configurations of swarm size and number of iterations. For each configuration, we conduct
+100 times of replications starting with different initial swarms.
+
+
+
+
+                                                                                              5
+                                         36.38
+                                                                                                                                    Median
+                                         36.36
+                                                                                                                                  | Q3−Q1
+                                                                                                                                    Min.
+                   f_mm Obj. Func. Value
+
+
+
+
+                                         36.34
+
+
+                                         36.32
+
+
+                                         36.30
+
+
+                                         36.28
+
+
+                                         36.26
+
+
+                                         36.24
+                                             #Iter. 100 200 400 800 100 200 400 800 100 200 400 800 100 200 400 800
+                              #Swarm 32                  32    32    32    64    64    64    64    128 128 128 128 256 256 256 256
+                   Prop. Reaching the Best
+
+
+
+
+                                                         %(>97% Eff.)       %(>99% Eff.)
+
+                                                   100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100
+                                        100%
+                                                                                                                95
+                                             80%                                                83          81
+                                             60%                               64           60
+                                             40%
+                                                                     35                38                                        38
+                                             20%               14                                        17
+                                                   0      2                1     5                 1                       1
+                                              0%
+
+                                              15
+                                                                                                                                             13.4
+                   CPU Time (s)
+
+
+
+
+                                              10
+
+                                                                                                                     6.4               6.3
+                                               5
+                                                                                             3.2               3.1               3.0
+                                                                     1.4               1.5               1.5               1.4
+                                                   0.2   0.3   0.7         0.3   0.7               0.7
+                                               0
+
+
+
+
+Figure S2: The performances of the three-stage minimax design search PSO algorithm using
+different configurations of swarm size and number of iterations. For each configuration, we conduct
+100 times of replications starting with different initial swarms.
+
+
+
+
+                                                                                             6
+                                                                                                                                                                                                Median
+                                                                                                                                                                                              | Q3−Q1
+                          24.5
+                                                                                                                                                                                                Min.
+f_opt Obj. Func. Value
+
+
+
+
+                          24.0
+
+
+
+                          23.5
+
+
+
+                          23.0
+
+
+
+                          #Iter.   100    200   400     800   1600   100     200   400   800    1600   100   200   400    800    1600   100   200    400    800    1600    100    200    400    800     1600
+      #Swarm 32                           32    32      32     32    64      64    64    64      64    128   128   128    128    128    256   256    256    256    256     512    512    512    512     512
+Prop. Reaching the Best
+
+
+
+
+                                         %(>97% Eff.)         %(>99% Eff.)
+
+                     100%
+                                                                                                                                                                    91                                   88
+                          80%                                                                                                                                                                    82
+                                                                                                                                  77                        78
+                          60%                                                                    69                                                                                      65
+                                                                                                                          59                         54
+                          40%                                  45                        46                                                                                       41
+                                                        23                         23                              33                         25
+                          20%                                                                                16                                                            16
+                                                 6                            6                                                         10
+                                   0       0                          0                                 3
+                            0%
+
+                           300                                                                                                                                                                          272.6
+                           250
+CPU Time (s)
+
+
+
+
+                           200
+                           150                                                                                                                                     140.2                        134.9
+
+                           100
+                                                                                                                                 64.8                       63.8                         61.8
+                            50                                                                  31.7                      31.2                       30.0                         29.3
+                                                3.2     6.9   15.3           3.3   7.1   14.4          3.1   6.6   14.2                 6.8   13.9                         13.7
+                                   0.7    1.4                        1.4
+                              0
+
+
+
+
+Figure S3: The performances of the four-stage optimal design search PSO algorithm using different
+configurations of swarm size and number of iterations. For each configuration, we conduct 100
+times of replications starting with different initial swarms.
+
+
+
+
+                                                                                                               7
+                      36.40
+                                                                                                                                                                                              Median
+                                                                                                                                                                                            | Q3−Q1
+                                                                                                                                                                                              Min.
+f_mm Obj. Func. Value
+
+
+
+
+                      36.35
+
+
+
+
+                      36.30
+
+
+
+
+                      36.25
+
+
+
+                          #Iter.   100    200   400     800   1600   100     200   400   800   1600   100   200      400   800    1600   100   200   400    800    1600   100   200    400    800    1600
+      #Swarm 32                           32    32      32     32    64      64    64    64     64    128   128      128   128    128    256   256   256    256    256    512   512    512    512    512
+Prop. Reaching the Best
+
+
+
+
+                                         %(>97% Eff.)         %(>99% Eff.)
+
+                                   100    100   100     100    100   100     100   100   100   100    100   100      100   100    100    100   100   100    100    100    100   100    100    100    100
+                     100%
+                          80%
+                          60%                                                                                                                                                                         67
+                          40%                                                                                                                                      48                         45
+                                                                                                                                   29                       28
+                                                                                                20                         18                                                          23
+                          20%                                                            10                                                          14
+                                                        5       6                  6                                                            5                                8
+                                   0       0     1                    0       0                        0     0       2                    0                                1
+                            0%
+
+                                                                                                                                                                                                     164.1
+                           150
+CPU Time (s)
+
+
+
+
+                           100
+                                                                                                                                                                   74.6                       77.8
+
+                            50                                                                                                    34.4                      34.1                       35.4
+                                                                                               16.8                        15.3                      14.9                       16.4
+                                          0.7   1.4     3.5    6.9   0.8     1.6   3.5   7.6          1.6   3.7      7.3                 3.4   7.2                        8.2
+                                   0.4
+                              0
+
+
+
+
+Figure S4: The performances of the four-stage minimax design search PSO algorithm using
+different configurations of swarm size and number of iterations. For each configuration, we conduct
+100 times of replications starting with different initial swarms.
+
+
+
+
+                                                                                                                 8
+                          24.5                                                                                                                                                                                                                                                        Median
+                                                                                                                                                                                                                                                                                    | Q3−Q1
+                          24.0
+                                                                                                                                                                                                                                                                                      Min.
+f_opt Obj. Func. Value
+
+
+
+
+                          23.5
+
+
+
+                          23.0
+
+
+
+                          22.5
+
+
+
+                     #Iter.      100    200    400    800     1600 3200     100   200    400    800    1600 3200    100   200    400    800    1600 3200      100    200    400    800    1600 3200        100    200   400    800     1600 3200        100    200    400     800     1600 3200
+   #Swarm 32                             32    32     32       32     32    64    64     64     64     64    64     128   128    128    128    128    128     256    256    256    256    256      256     512    512   512    512     512      512     1024 1024 1024 1024 1024 1024
+Prop. Reaching the Best
+
+
+
+
+                                       %(>97% Eff.)         %(>99% Eff.)
+
+                     100%
+                          80%
+                          60%                                                                                                                                                                                                                                                                   63
+                          40%                                                                                                                                                                                                           29                             27      40      45
+                                                                                                                                                       20                                          33                           25              37
+                          20%                                                                                                                  14                                          16                           15                                     18
+                                                                                                        8     6                         10                                   5      7                              6
+                                 0       0      0      1        3     4     0      1      0      1                   0     0      2                            0      2                                     0                                            4
+                           0%
+                          4000
+                                                                                                                                                                                                                                                                                               3404.7
+                          3000
+CPU Time (s)
+
+
+
+
+                          2000                                                                                                                                                                                                                 1691.8                                 1552.9
+                                                                                                                                                                                                  1024.1
+                          1000                                                                                                                                                                                                         733.5                                  763.7
+                                                                                                                                                      389.2                               380.4                                489.6                                  370.0
+                                                                                                           240.7                                                                                                  93.0 213.9
+                                 1.7     3.5   8.3    17.6    37.1 106.1    5.5   11.5   23.6   48.5 108.1       10.1     21.6   50.1 105.6 180.4             16.9   37.1   81.1 180.6                     43.7                                         74.7 172.9
+                            0
+
+
+
+
+Figure S5: The performances of the five-stage optimal design search PSO algorithm using different
+configurations of swarm size and number of iterations. For each configuration, we conduct 100
+times of replications starting with different initial swarms.
+
+
+                                                                                                                                                                                                                                                                                      Median
+                                                                                                                                                                                                                                                                                    | Q3−Q1
+                      36.35
+                                                                                                                                                                                                                                                                                      Min.
+f_mm Obj. Func. Value
+
+
+
+
+                      36.30
+
+
+
+
+                      36.25
+
+
+
+
+                     #Iter.      100    200    400    800     1600 3200     100   200    400    800    1600 3200    100   200    400    800    1600 3200      100    200    400    800    1600 3200        100    200   400    800     1600 3200        100    200    400     800     1600 3200
+   #Swarm 32                             32    32     32       32     32    64    64     64     64     64    64     128   128    128    128    128    128     256    256    256    256    256      256     512    512   512    512     512      512     1024 1024 1024 1024 1024 1024
+Prop. Reaching the Best
+
+
+
+
+                                       %(>97% Eff.)         %(>99% Eff.)
+
+                                 99     100    100    100      100   100    100   100    100    100    100   100    100   100    100    100    100    100     100    100    100    100    100      100     100    100   100    100     100      100     100    100    100     100      100      100
+                     100%
+                          80%
+                          60%
+                          40%
+                                                                                                                                                                                                                                                24                                     25       25
+                          20%                                                                                                                                                                      14                                   17
+                                                                                                                                                       6                                                                        9                                      8       11
+                                 0       0      0      0        1     1      0     0      0      0      0     4     0      0      0      1      5              0      0      0      4      4                0      0     4                               0      1
+                           0%
+
+                          2000                                                                                                                                                                                                                                                                 1848.0
+CPU Time (s)
+
+
+
+
+                          1500
+
+                          1000                                                                                                                                                                                                                 848.7                                  861.6
+
+                                                                                                                                                                                                  487.7
+                          500                                                                                                                                                                                                          371.1                                  376.6
+                                                                                                                                                      170.5                               166.3                                235.5                                  179.0
+                                 0.9     1.4   3.3    6.6     15.5   44.7   2.3   4.0    10.4   19.7   47.2 104.2   4.8   9.3    20.5   45.7   78.0           7.6    15.8   34.7   79.9                    19.4   39.3 100.0                            36.0   78.8
+                            0
+
+
+
+
+Figure S6: The performances of the five-stage minimax design search PSO algorithm using different
+configurations of swarm size and number of iterations. For each configuration, we conduct 100
+times of replications starting with different initial swarms.
+
+
+                                                                                                                                                      9
+S3      Additional Tables of the Catalogs of the Multi-stage Designs
+Here, we present new four- and five-stage designs found by our modified PSO algorithm for cases
+p1 − p0 = 0.15. The catalogs of the four- and five-stage designs for cases p1 − p0 = 0.2 can be
+found in the main article.
+   Table S1 provides PSO-generated four-stage designs for cases p1 − p0 = 0.15 with the error
+constraint (α, β) = (0.1, 0.1), (0.05, 0.2) and (0.05, 0.1).
+   Table S2 provides PSO-generated five-stage designs for cases p1 − p0 = 0.15 with the error
+constraint (α, β) = (0.1, 0.1).
+
+
+
+
+                                                   10
+Table S1: Catalog of PSO-Generated four-stage Designs (p1 − p0 = 0.15).             For each
+case of (p0 , p1 ), the table shows three resulting designs under error constraints (α, β) =
+(0.1, 0.1), (0.05, 0.2), (0.05, 0.1), respectively.
+
+  p0     p1                Optimal design     t1e   Power   E(N |H0 )              Minimax design      t1e   Power   E(N |H0 )
+ 0.05    0.2        0/13, 1/22, 2/32, 3/38   0.09    0.90      21.00        0/18, 1/26, 2/31, 3/32    0.07    0.90      24.77
+                    0/10, 1/19, 2/26, 3/31   0.05    0.80      15.55        0/14, 1/20, 2/26, 3/27    0.04    0.80      18.68
+                    0/14, 1/24, 2/30, 4/43   0.05    0.90      22.98        0/24, 1/30, 2/34, 4/38    0.04    0.90      30.93
+  0.1   0.25        0/12, 2/23, 4/36, 7/50   0.10    0.90      28.12        0/19, 2/28, 3/33, 6/40    0.10    0.90      32.24
+                    0/ 8, 2/20, 4/31, 8/53   0.05    0.80      21.01        0/13, 1/19, 3/28, 7/40    0.04    0.80      25.80
+                   1/17, 3/29, 6/47, 10/67   0.05    0.90      31.26        1/22, 3/33, 5/44, 9/55    0.04    0.90      36.31
+ 0.15    0.3       1/15, 4/28, 7/42, 12/62   0.10    0.90      33.91       2/23, 4/33, 6/40, 11/53    0.09    0.90      38.31
+                   1/12, 3/21, 7/36, 13/63   0.05    0.80      25.69       1/16, 3/24, 6/36, 11/48    0.04    0.80      30.47
+                  2/19, 6/37, 10/54, 17/84   0.05    0.90      38.03       3/31, 6/44, 9/55, 14/64    0.05    0.90      47.93
+  0.2   0.35      2/17, 5/28, 10/46, 17/68   0.10    0.90      38.62      3/24, 7/38, 10/48, 15/58    0.10    0.90      42.33
+                  1/11, 5/24, 11/45, 18/68   0.05    0.80      29.58       3/22, 6/32, 9/43, 15/53    0.05    0.80      36.55
+                  3/21, 7/35, 13/55, 24/93   0.05    0.90      43.57    16/65, 18/71, 19/72, 20/74    0.05    0.90      66.07
+ 0.25    0.4      4/21, 9/37, 14/50, 23/77   0.10    0.90      42.36      5/29, 9/40, 14/54, 20/64    0.10    0.90      48.49
+                  3/15, 7/27, 15/50, 25/80   0.05    0.80      32.40     6/27, 10/38, 14/48, 20/60    0.05    0.80      38.14
+                4/21, 11/42, 20/69, 32/103   0.05    0.90      47.90     8/44, 15/63, 20/74, 27/83    0.05    0.90      67.48
+  0.3   0.45     4/19, 10/34, 17/54, 28/79   0.10    0.90      45.07     8/32, 12/42, 18/56, 25/69    0.10    0.90      48.91
+                  3/14, 8/26, 17/50, 29/78   0.05    0.80      34.64     8/29, 13/40, 19/55, 25/65    0.05    0.80      40.51
+                6/24, 12/39, 23/68, 41/114   0.05    0.90      51.00    15/52, 23/72, 31/85, 33/88    0.05    0.90      66.05
+ 0.35    0.5     5/19, 12/35, 22/58, 35/87   0.10    0.90      46.63     9/33, 16/49, 23/62, 30/72    0.10    0.90      55.48
+                 4/14, 10/28, 21/53, 38/91   0.05    0.80      36.10    11/36, 15/42, 21/55, 29/66    0.05    0.80      47.51
+                8/26, 16/45, 27/69, 46/111   0.05    0.90      52.87    11/36, 19/54, 28/74, 40/94    0.05    0.90      60.24
+  0.4   0.55     6/19, 12/32, 23/54, 40/88   0.10    0.90      47.62     9/28, 16/43, 23/56, 34/73    0.10    0.90      52.26
+                 5/15, 12/29, 23/51, 43/92   0.05    0.80      36.55    12/32, 19/44, 31/65, 34/70    0.05    0.80      44.45
+               10/27, 21/50, 37/83, 55/119   0.05    0.90      53.76    14/44, 23/61, 33/79, 45/94    0.05    0.90      73.36
+ 0.45    0.6     9/23, 17/38, 29/60, 43/85   0.10    0.90      47.01    18/41, 35/69, 36/72, 38/74    0.10    0.90      55.43
+                 7/17, 14/30, 26/53, 45/86   0.05    0.80      36.50    20/45, 34/64, 36/67, 37/69    0.05    0.80      54.23
+               10/25, 22/47, 38/76, 61/119   0.05    0.90      53.48    24/55, 32/69, 47/90, 50/95    0.05    0.90      69.92
+  0.5   0.65     8/19, 16/33, 29/55, 48/86   0.09    0.90      46.33    13/31, 21/44, 29/57, 41/72    0.10    0.90      53.52
+                 6/14, 14/27, 28/51, 53/93   0.05    0.80      35.86    17/35, 26/48, 38/65, 40/68    0.05    0.80      45.57
+               11/24, 22/43, 38/70, 66/117   0.05    0.90      51.91    19/43, 31/63, 42/79, 54/93    0.05    0.90      68.69
+ 0.55    0.7     9/19, 17/32, 31/53, 48/79   0.10    0.90      43.59    23/43, 31/55, 36/60, 42/68    0.10    0.90      52.42
+                 7/14, 16/28, 30/50, 55/89   0.05    0.80      33.85    12/24, 25/44, 41/64, 42/66    0.05    0.80      42.86
+               11/22, 22/39, 41/69, 70/114   0.05    0.90      49.45    28/51, 41/70, 52/84, 56/89    0.05    0.90      63.11
+  0.6   0.75     9/17, 17/29, 30/48, 50/76   0.10    0.90      40.34    16/31, 24/42, 35/56, 43/64    0.10    0.90      50.06
+                 7/13, 16/26, 31/47, 53/79   0.05    0.80      31.40    16/28, 28/45, 40/58, 42/61    0.05    0.80      41.48
+                9/17, 22/36, 41/64, 70/105   0.05    0.90      45.88    28/46, 39/63, 50/75, 57/84    0.05    0.90      56.96
+ 0.65    0.8    10/17, 21/32, 34/49, 48/68   0.10    0.90      36.02    17/28, 25/38, 41/57, 42/59    0.10    0.90      41.70
+                 8/13, 19/28, 34/48, 50/69   0.05    0.80      28.19    12/21, 23/35, 33/47, 41/55    0.05    0.80      36.95
+                10/17, 22/33, 39/56, 70/98   0.05    0.90      40.99    21/36, 32/50, 44/64, 55/75    0.05    0.90      55.88
+  0.7   0.85     8/13, 20/28, 31/42, 44/58   0.10    0.90      30.71    15/23, 26/36, 36/47, 39/51    0.10    0.90      34.98
+                 5/ 8, 15/21, 27/36, 51/66   0.05    0.80      24.23    10/16, 18/26, 25/34, 39/49    0.05    0.80      29.81
+                 9/14, 23/32, 38/51, 63/82   0.05    0.90      35.07    18/27, 31/43, 50/64, 52/67    0.05    0.90      42.89
+ 0.75    0.9     5/ 8, 15/20, 25/32, 39/48   0.09    0.90      24.29    11/17, 19/26, 25/32, 33/40    0.10    0.90      29.13
+                 3/ 5, 14/18, 26/32, 42/51   0.05    0.80      19.22     8/12, 16/21, 25/31, 33/39    0.05    0.80      22.66
+                10/14, 20/26, 32/40, 51/62   0.05    0.90      27.68    10/15, 18/24, 29/37, 45/54    0.05    0.90      30.38
+  0.8   0.95     6/ 8, 14/17, 21/25, 30/35   0.10    0.90      16.43     1/ 3, 10/13, 17/20, 26/30    0.10    0.90      17.44
+                  1/ 2, 8/10, 18/21, 35/40   0.05    0.80      13.24       3/ 5, 7/ 9, 16/19, 26/29   0.05    0.80      14.36
+                 5/ 7, 13/16, 23/27, 41/47   0.05    0.90      18.64    12/16, 20/24, 31/35, 35/40    0.05    0.90      23.99
+
+
+
+
+                                                             11
+Table S2: Catalog of PSO-Generated five-stage Designs (p1 − p0 = 0.15). For each case of (p0 , p1 ),
+the table shows the resulting designs under error constraint (α, β) = (0.1, 0.1), respectively.
+
+  p0     p1                     Optimal design     t1e    Power    E(N |H0 )                     Minimax design      t1e   Power   E(N |H0 )
+ 0.05    0.2        0/13, 0/21, 1/22, 2/32, 3/38   0.09    0.90       21.00          0/18, 1/26, 1/30, 2/31, 3/32   0.07    0.90      24.77
+  0.1   0.25        0/12, 1/20, 2/23, 4/35, 7/51   0.10    0.90       27.46          0/19, 1/24, 2/29, 3/33, 6/40   0.10    0.90      31.77
+  0.2   0.35     2/18, 4/25, 8/38, 12/52, 17/69    0.10    0.90       37.81       3/24, 5/32, 7/39, 10/48, 15/58    0.10    0.90      41.76
+  0.3   0.45    4/19, 9/32, 14/46, 19/59, 28/79    0.10    0.90       44.09     9/34, 14/48, 17/54, 20/61, 25/69    0.10    0.90      49.00
+  0.4   0.55   6/19, 14/36, 20/48, 29/67, 41/91    0.10    0.90       46.33    13/36, 20/50, 26/63, 29/67, 34/73    0.10    0.90      52.59
+  0.5   0.65   9/21, 16/33, 25/48, 37/68, 49/89    0.10    0.90       45.10    17/37, 18/40, 27/54, 36/67, 41/72    0.10    0.90      53.97
+  0.7   0.85   8/13, 15/22, 21/30, 28/38, 44/58    0.10    0.90       29.74       2/ 6, 2/ 8, 25/35, 36/47, 39/51   0.10    0.90      37.74
+  0.8   0.95     4/ 6, 6/ 8, 14/17, 21/25, 30/35   0.10    0.90       15.74      4/ 6, 9/12, 13/16, 21/25, 27/31    0.09    0.90      15.97
+
+
+
+
+                                                              12
+S4      R Implementation of Multi-stage Designs
+We have developed R code to implement the generation process for multi-stage designs. To
+accelerate the recursive computation of the probability of early termination (PET), the core
+functions are written in C++ and integrated with R via the Rcpp package (Eddelbuettel and
+François, 2011). The code is provided in the ZIP file kStageSimon.zip, available in the supplementary
+materials.
+    To use our R code, first prepare the R environment by installing the required packages:
+Rcpp and RcppArmadillo for R/C++ integration, and globpso (Chen, 2025) for efficient
+Particle Swarm Optimization (PSO) computations. The globpso package, implemented in C++,
+significantly improves computation speed, especially for larger designs. The packages can be
+installed with:
+install . packages ( c ( " Rcpp " , " RcppArmadillo " ))
+install . packages ( " globpso " )
+
+    Next, unzip the kStageSimon.zip file. We recommend opening the R project file kStageSimon.Rproj
+in RStudio for convenient setup. Alternatively, set the working directory in R to the unzipped
+folder manually:
+setwd ( " / path / to / my / directory / kStageSimon / " )
+
+    The example script run_example.R illustrates the use of PSO to search for both optimal
+and minimax multi-stage designs.         The procedure begins by loading the local R source file
+genKStageDesign.R, which defines the main function for generating trial designs. Using a three-
+stage design as an example, the script first specifies the number of stages (K = 3) and sets the
+design requirements, p0 = 0.2, p1 = 0.4, α = 0.1, and β = 0.1, stored as an R list object.
+# ## Set required number of stages
+nStage <- 3
+# ## Set requirements of the clinical trial
+cliRequirement <- list (
+    p0 = 0.2 ,      # response rate in the null hypothesis
+    p1 = 0.4 ,      # response rate in the alternative hypothesis
+    alpha = 0.1 , # upper bound of type I error
+    beta = 0.1      # upper bound of type II error
+)
+
+
+                                                    13
+      To search for an optimal design, set designType = "optimal". Alternatively, set designType
+= "minimax" to search for a minimax design. The example below searches for the optimal design.
+The main function, genKStageDesign(), implements PSO to generate the design, with several
+customizable arguments. As described in Section 3.2, the search range for the maximum sample
+size n is specified by the lower and upper bounds ΩL and ΩU . In practice, trials often begin
+evaluation after enrolling at least m1 participants in the first stage (e.g., m1 = 10), and require at
+least mk = 1 participant in each subsequent stage. If constraints on the incremental critical value
+qk are desired, as in Section 4.2, these can be set by assigning a positive integer to the argument
+qk.
+      PSO configurations are specified as an R list through the psoSetting argument, which includes
+the swarm size (nSwarm) and the maximum number of iterations (maxIter). Table S3 summarizes
+all input arguments and output values of the genKStageDesign() function.
+
+
+genKStageDesign (
+       designType = " optimal " , # set " optimal " for searching for optimal design
+       nStage = nStage , # the required number of stages
+       cliRequirement = cliRequirement , # the clinical trial requirements
+       OmegaL = 30 , # the lower bound of the maximum sample size
+       OmegaU = 70 , # the upper bound of the maximum sample size
+       m1 = 10 ,       # the minimal sample size at the first stage
+       mk = 1 ,        # the minimal sample size at stages after the first stage
+       qk = 0 ,        # the minimum incremental critical value at each stage
+       psoSetting = list ( nSwarm = 128 , maxIter = 400) , # the PSO configurations
+       seed = 1 ,      # set Random seed for reproducibility
+       verbose = TRUE # print PSO progress and final results
+)
+
+      When verbose = TRUE, the genKStageDesign() function outputs three sections. First, it
+reports the problem setting, including trial requirements and error constraints. Second, it presents
+the resulting design in the format: critical value / cumulative sample size for each stage, along
+with the corresponding Type I and Type II error rates, expected sample size under H0 , maximum
+sample size, and probabilities of early termination at each stage. Finally, it displays the PSO
+configuration and the total computation time required to obtain the solution.
+
+
+                                                 14
+---- Optimal Design Problem Setting - - - - - - - - - - -
+ Trial Requirements :                  ( p0 , p1 ) = (0.200 , 0.400)
+ Error Constraints : ( alpha , beta ) = (0.100 , 0.100)
+
+
+---- Resulting Optimal Design - - - - - - - - - - - - - - - - -
+ rk / nk :              1 / 10 , 6 / 26 , 11 / 43
+ Type I Error : t1e = 0.0998
+ Type II Error : t2e = 0.0993
+ Expected Sample Size : E ( N | H0 ) = 23.8604
+ Maximum Sample Size :                      n = 43
+ probabilities of Early Termination
+ - Stage 1: 0.3758
+ - Stage 2: 0.7722
+
+
+---- PSO Performance - - - - - - - - - - - - - - - - - - - - - - - - - -
+ Swarm Size : 128
+ Iterations : 400
+ Elapse Time : 3.67 seconds
+
+
+
+
+                                                           15
+Table S3: Input and output description of the main function genKStageDesign() for generating
+the multi-stage clinical trial design using PSO.
+
+     Input Arguments   Description                                                    Default Value
+     designType        The type of the clinical trial design. Options include:        "optimal"
+                         • "optimal" for finding the optimal design, or
+                         • "minimax" for finding the minimax design.
+     nStage            Number of stages of the clinical trial design.                 3
+     cliRequirement    List of required trial information, e.g.,
+                       list(p0 = 0.2, p1 = 0.4, alpha = 0.1, beta = 0.1).
+                         • p0: response rate under null hypothesis.                   0.2
+                         • p1: response rate under alternative hypothesis.            0.4
+                         • alpha: upper bound of Type I error.                        0.1
+                         • beta: upper bound of Type II error.                        0.1
+     OmegaL            Lower bound of the maximum sample size.                        30
+     OmegaU            Upper bound of the maximum sample size.                        70
+     m1                Minimal sample size at the first stage.                        10
+     mk                Minimal sample size at later stages after the first stage.     1
+     qk                Minimal incremental critical value at each stage               0
+                       (require: qk ≤ mk).
+     psoSetting        List of PSO configurations, e.g.,
+                       list(nSwarm = 32, maxIter = 100).
+                         • nSwarm: swarm size.                                        32
+                         • maxIter: number of iterations.                             100
+     seed              Random seed for reproducibility.                               NULL
+     verbose           Boolean. Set TRUE to print PSO progress and final results.     TRUE
+
+     Outputs           Description
+     result$nseq       Sample size enrolled at each stage (n1 , . . . , nK ).
+     result$rseq       Incremental critical value at each stage (r1 , . . . , rK ).
+     result$t1e        Type I error of the resulting design.
+     result$t2e        Type II error of the resulting design.
+     result$en         Expected sample size under the null hypothesis.
+     result$pet_seq    Probability of early termination at each stage.
+     elapse            Computing time.
+
+
+
+
+                                                     16
+S5       Notations
+
+         Table S4: Definitions and corresponding sections for notations in the manuscript.
+
+                     Notation Definition                                                                                      Section
+                        p0       ∈ [0, 1]. The specified ineffective level of the true response rate in H0 .
+                        p1       ∈ [0, 1]. The desired effective level of the true response rate in H1 .
+                        α        ∈ [0, 1]. The specified nominal Type I error rate
+
+        Trial           β        ∈ [0, 1]. The specified nominal Type II error rate
+       Design           ψ        The K-stage design.                                                                            2
+       Setting
+                        K        The number of stages of the clinical trial design.
+                        nk       The sample size enrolled at the kth stage of the clinical trial, k = 1, . . . , K.
+                        n        The maximum sample size enrolled in the clinical trial.
+                        rk       The incremental critical value at the kth stage of the clinical trial, k = 1, . . . , K.
+                        xk       The number of observed responses at the kth stage of the clinical trial, k = 1, . . . , K.
+                                 The random variable representing the total number of patients needed for the trial,
+                        N
+                                 which depends on the stage at which the trial concludes.
+                       t1e       The Type I error rate computed based on given design.
+      Objective
+      Function         t2e       The Type II error rate computed based on given design.
+                                                                                                                                3.1
+        and             M        User-specified penalty coefficient for Type I and Type II error constraints.
+     Constraints
+                       mk        User-specified minimum sample size enrolled at the kth stage, k = 1, . . . , K.
+                        qk       User-specified minimum incremental critical value at the kth stage, k = 1, . . . , K.
+                        ξ        The reparameterized clinical trial design.
+                        Ω        The continuous representation of the parameter n.
+     Design             θk       ∈ [0, π/2] angular parameters as the representation of nk , k = 1, . . . , K − 1.
+                                                                                                                                3.2
+Reparameterization      ϕk       ∈ [0, 1] ratio parameters as the representation of rk , k = 1, . . . , K.
+                       ΩL        User-specified lower limit of the maximum sample size.
+                       ΩU        User-specified upper limit of the maximum sample size.
+                        ωk       Weight representation for reparameterizing nk , k = 1, . . . , K.
+                        υk       Cartesian coordinate representation of ωk , k = 1, . . . , K.
+                        S        The swarm size.
+                        (t)
+                       ξi        The ith particle’s position at iteration t.
+                        (t)
+                       ξi∗       The local best solution found by the ith particle up to iteration t.
+        PSO             (t)
+                       ξg        The global best solution found by the entire swarm up to iteration t.                          3.4
+     Parameters
+                         (t)
+                       Vi        The velocity of the ith particle at iteration t.
+                       w   (t)
+                                 The inertia weight in updating the velocity at iteration t.
+                      c1 , c2    The cognitive and social learning factors in updating the velocity.
+                      R1 , R2    Random vectors used in updating the velocity.
+
+
+
+
+                                                                 17
+References
+Chen, P.-Y. (2025). globpso: Swarm Intelligence Optimization. R package version 1.3.0.
+
+Chen, T. T. (1997). Optimal three-stage designs for phase II cancer clinical trials. Statistics in
+  Medicine, 16(23):2701–2711.
+
+Eddelbuettel, D. and François, R. (2011). Rcpp: Seamless R and C++ integration. Journal of
+  statistical software, 40:1–18.
+
+Liu, B. (2022). A Single-Arm Multi-Stage Design & a Flexible Pick-The-Winner Design for Phase
+  II Clinical Trials. PhD thesis, University of Kansas.
+
+Schultz, J. R., Nichol, F. R., Elfring, G. L., and Weeds, S. D. (1973). Multiple-stage procedures
+  for drug screening. Biometrics, 29:293–300.
+
+Simon, R. (1989). Optimal two-stage designs for phase II clinical trials. Controlled clinical trials,
+  10(1):1–10.
+
+
+
+
+                                                 18
+

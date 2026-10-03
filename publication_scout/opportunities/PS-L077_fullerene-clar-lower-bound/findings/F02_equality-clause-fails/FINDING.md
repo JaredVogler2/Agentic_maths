@@ -6,7 +6,7 @@ Opportunity: PS-L077 · Date found: 2026-10-03 · Label: `VERIFIED_FINITE_RESULT
 Computationally certified (exact, exhaustive over all isomers). Conjecture 2.6 (as quoted by Graver–Hartung 2022) says
 that equality C(G) = (v−20)/10 holds **iff** G has a non-trivial cyclic 5-edge-cut. For every v ∈ {40, 50, 60, 70,
 80, 90, 100} there are fullerenes with C(G) = (v−20)/10 and no non-trivial cyclic 5-edge-cut. The complete list of
-fullerenes attaining equality, 20 ≤ v ≤ 110:
+fullerenes attaining equality, 20 ≤ v ≤ 112:
 
 | v | (v−20)/10 | isomers with C = (v−20)/10 (label n:p) | with non-trivial cyclic 5-cut |
 |---|---|---|---|
