@@ -1,0 +1,40 @@
+C0  closed-form reset map vs event-driven simulation
+    resets compared: 3000
+C1  face step maps derived symbolically from the reset-map definition
+    step maps derived: 11
+C2  return maps and characteristic polynomials on the direction space
+    empty     period 1  chi_V(lam) = lam**3 + lam**2*r3 + lam*r2 + r1
+    one       period 4  chi_V(lam) = lam**2 - 2*lam*r1*r3 - lam*r2**2 + lam*r2*r3**2 + r1**2*r2
+    adjacent  period 4  chi_V(lam) = lam - r1*r3
+    opposite  period 2  chi_V(lam) = lam + r2
+C3  Lemma E_4 identities
+C4  exceptional orbits: fixed points of the return maps, closed forms, admissibility polynomials
+    empty     fixed point of the return map matches the closed form; all off-Z gaps certified > 0
+    one       fixed point of the return map matches the closed form; all off-Z gaps certified > 0
+    adjacent  fixed point of the return map matches the closed form; all off-Z gaps certified > 0
+    opposite  fixed point of the return map matches the closed form; all off-Z gaps certified > 0
+C5  exact rational true-map checks at 240 random strictly decreasing speed vectors
+    speed vectors: 240  regime points: 4805  Lemma 1/2 steps: 4962
+    random orbits (observed, cap 400 resets): {'STD': 959, 'EXC': 1, 'UNDECIDED': 0}  max resets to standard cycle: 74
+C6  example v = (4,3,2,1) and tie-speed scope check
+C7  negative controls (each checker must reject a planted error)
+
+Objects checked:
+  C0 resets compared (min formula vs event simulation)           3000
+  C1 face step maps derived and checked                          11
+  C2 return maps (class x phase) with verified charpoly          11
+  C3 identities                                                  5
+  C4 exceptional orbits (symbolic)                               4
+  C4 hand positivity decompositions verified                     7
+  C4 identities                                                  1
+  C4 orbit gaps proved positive                                  28
+  C5 exceptional orbits checked with the true map                960
+  C5 orbit steps checked for Lemma 1/Lemma 2                     4962
+  C5 regime points (face matrix == true map)                     4805
+  C5 speed vectors                                               240
+  C6 example orbits                                              4
+  C6 tie-family points (scope remark)                            39
+  C7 negative controls rejected                                  5
+  positivity certificates (alpha,beta,gamma substitution)        44
+Failures: 0
+PASS

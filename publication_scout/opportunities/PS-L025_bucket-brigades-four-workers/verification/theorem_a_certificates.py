@@ -37,12 +37,14 @@ except ImportError:  # fail loudly
 N4 = 4
 FAILS = []
 COUNT = {}
+QUIET = [False]  # set only while running planted negative controls (C7)
 
 
 def check(cond, msg):
     if not cond:
         FAILS.append(msg)
-        print("  FAIL:", msg)
+        if not QUIET[0]:
+            print("  FAIL:", msg)
 
 
 def bump(key, k=1):
@@ -475,7 +477,7 @@ for iv in range(NV):
                 check(gaps(true_map(d_to_x(d), v)) == dn, "C5 regime point mismatch Z=%s v=%s" % (sorted(Z), v))
                 regime_points += 1
     # (c) random orbits: Lemma 1 and Lemma 2 at every step; classification (observed only)
-    for _ in range(2):
+    for _ in range(4):
         x = rand_state(rng, rng.choice([7, 60, 997]))
         status = 'UNDECIDED'
         for step in range(400):
@@ -540,6 +542,60 @@ for k in range(1, 40):
           "C6 tie family a=%s" % a)
     bump("C6 tie-family points (scope remark)")
 check(sp.expand(EXPECTED['opposite'].subs({r2: 1})) == lam + 1, "C6 opposite multiplier -1 at r2 = 1")
+
+# ---------------------------------------------------------------------------------------------------------------
+print("C7  negative controls (each checker must reject a planted error)")
+nfails_before = len(FAILS)
+
+
+def rejects(fn):
+    """Run a checker on planted wrong input; it must record a failure (which is then removed)."""
+    k = len(FAILS)
+    saved = dict(COUNT)
+    QUIET[0] = True
+    fn()
+    QUIET[0] = False
+    COUNT.clear()
+    COUNT.update(saved)
+    caught = len(FAILS) > k
+    del FAILS[k:]
+    return caught
+
+
+# (i) a mixed-sign polynomial must fail the positivity certificate
+check(rejects(lambda: nonneg_certificate(r1 - 2 * r2 + r3, "planted")), "C7 certificate accepted r1-2r2+r3")
+# (ii) a wrong trace must fail the charpoly comparison
+Qp, _ = RET[('one', frozenset({4}))]
+wrong = lam ** 2 - (T_ + r1) * lam + D_
+check(rejects(lambda: check(sp.expand(sp.div(Qp.charpoly(lam).as_expr(), lam - 1, lam)[0] - wrong) == 0, "planted")),
+      "C7 wrong charpoly accepted")
+# (iii) a no-blocking map must disagree with the event simulation somewhere
+def noblock(x, v):
+    s = 1 - x[-1]
+    return [Fr(0)] + [min(x[i] + v[i] / v[-1] * s, Fr(1)) for i in range(len(x) - 1)]
+rngn = random.Random(5)
+dis = 0
+for _ in range(200):
+    v = [Fr(4), Fr(3), Fr(2), Fr(1)]
+    x = rand_state(rngn, 97)
+    dis += noblock(x, v) != event_map(x, v)
+check(dis > 0, "C7 no-blocking map not distinguished from event simulation")
+# (iv) a perturbed exceptional point (inside its face) is not periodic with the same period
+v = [Fr(4), Fr(3), Fr(2), Fr(1)]
+x = [Fr(0), Fr(4, 9) + Fr(1, 10 ** 6), Fr(7, 9), Fr(1)]
+y = x
+for _ in range(4):
+    y = true_map(y, v)
+check(y != x, "C7 perturbed one-zero point is 4-periodic")
+# (v) a wrong closed form (adjacent a with r1 and r3 swapped) must fail the true-map orbit test
+aw = Fr(2) * (4 - 1) / (4 * 2 - 1)
+x = [Fr(0), Fr(0), Fr(0), aw]
+y = x
+for _ in range(4):
+    y = true_map(y, v)
+check(y != x, "C7 wrong adjacent closed form passes")
+bump("C7 negative controls rejected", 5)
+check(len(FAILS) == nfails_before, "C7 negative-control bookkeeping")
 
 # ---------------------------------------------------------------------------------------------------------------
 print()
