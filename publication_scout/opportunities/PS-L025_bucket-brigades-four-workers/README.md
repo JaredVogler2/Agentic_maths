@@ -1,5 +1,7 @@
 # PS-L025 Bucket brigades with four or more workers: asymptotic dynamics
 
+> **2026-10-03 update (run v7iv3b): level 5, `INDEPENDENTLY_VERIFIED_CANDIDATE`.** Blind C8 reconstruction and comparison found no gap in Theorem A (n = 4, v1>v2>v3>v4); all four exceptional orbits always exist ([F06](findings/F06_exactly-four-exceptional-orbits/FINDING.md)); no prior art among the forward citations. Next: a self-contained write-up (level 6).
+
 **Status:** active · **Track(s):** P · **Ladder level:** 3 · **Label:** `OBSERVED_PATTERN` · **Portfolio role:** none
 
 ## The question
