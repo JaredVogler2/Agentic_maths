@@ -717,6 +717,45 @@
  {
   "canonical_paths": [],
   "created": "2026-10-03",
+  "field": "Dynamical systems / point-vortex dynamics (relative equilibria, computer-assisted proof)",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "VERIFIED_FINITE_RESULT",
+    "path": "findings/F01_certified-n5-morse-indices/FINDING.md",
+    "slug": "certified-n5-morse-indices",
+    "summary": "Krawczyk + certified inertia confirm Wang's five classes; with Wang's completeness and Roberts 2013, only Mayer's two configurations are stable (Kim Remark 1.5 holds); corollary-level, certified verification of a known claim.",
+    "title": "Ball-arithmetic certificates for the five N = 5 identical-vortex relative equilibria; certified Morse indices 0,0,1,2,3 (pentagon, centred square, E-, E+, collinear)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F02_multistart-reproduces-five-classes/FINDING.md",
+    "slug": "multistart-reproduces-five-classes",
+    "summary": "Rediscovery cross-check; not a completeness proof.",
+    "title": "Float multistart (4000 starts) finds exactly Wang's five N = 5 classes"
+   }
+  ],
+  "folder": "opportunities/PS-L044_five-vortex-relative-equilibria",
+  "id": "PS-L044",
+  "label": "PRIOR_ART_COLLISION",
+  "ladder_level": 1,
+  "next_gate": "Recommendation STOP (classification already published exactly: Faugere-Svartz ISSAC 2012; Wang arXiv:2610.00358, 2026-09-30, script re-run here, 6.4 s, all exact checks passed). Only residual: certify (ball arithmetic) that pentagon and centred square are nondegenerate minima and E-, E+, collinear are saddles (Morse index 1, 2, 3 in float pilot); with Roberts 2013 this settles Kim's Remark 1.5. Record as a finding; not a standalone publication. Orchestrator decides PARK/KILL.",
+  "origin": "lead",
+  "portfolio_role": "exploratory",
+  "slug": "five-vortex-relative-equilibria",
+  "status": "active",
+  "title": "Five identical point vortices: complete list of relative equilibria and their stability (Kim 2026 Remark 1.5 conjecture)",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-03",
   "field": "Health-care operations / hospital timetabling (surgical case planning, patient admission, nurse-to-room assignment)",
   "findings": [],
   "folder": "opportunities/PS-L057_ihtc2024-lower-bounds",
