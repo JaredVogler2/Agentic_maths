@@ -7,14 +7,18 @@
   "P"
  ],
  "status": "active",
- "portfolio_role": "none",
- "ladder_level": 3,
- "label": "OBSERVED_PATTERN",
+ "portfolio_role": "primary",
+ "ladder_level": 6,
+ "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
  "created": "2026-10-03",
  "updated": "2026-10-03",
  "origin": "lead",
- "next_gate": "Red team 2026-10-03 done (red_team/REDTEAM_2026-10-03.md: no gap in F03, all exact claims replicated, no refutation). Next: OpenAlex/Google Scholar forward-citation check of arXiv:2604.17127 (Semantic Scholar shows 0), human/expert reading of the F03 proof, measure-zero statement, and a tie-case statement that accounts for neutral families (F05)",
- "canonical_paths": [],
+ "next_gate": "Level 7: second independent referee of the revised write-up (incl. Theorem A' and the uniqueness proof of the blocking motion), statement-fidelity sign-off, then a CI gate running verification/theorem_a_certificates.py; human expert reading before level 8+.",
+ "canonical_paths": [
+  "manuscript/THEOREM_A_WRITEUP.md",
+  "red_team/REFEREE_WRITEUP_2026-10-03.md",
+  "verification/theorem_a_certificates.py"
+ ],
  "findings": [
   {
    "id": "F01",
@@ -59,6 +63,20 @@
    "path": "findings/F05_tie-case-neutral-families/FINDING.md",
    "summary": "Red team: at tied speeds v=(2,1,1,1) a continuum of neutral 4-cycles captures 20/40 exact orbits, so Theorem A (F03) needs strict speeds",
    "title": "Tie case v=(2,1,1,1): neutral 4-cycle families (Theorem A needs strict speeds)",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F06",
+   "slug": "exactly-four-exceptional-orbits",
+   "title": "For every v1>v2>v3>v4 all four exceptional periodic orbits exist (Theorem A holds with 'exactly four')",
+   "label": "PROOF_DRAFT",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F07",
+   "slug": "theorem-a-prime-weak-ties",
+   "title": "Theorem A' for v1>v2>=v3>=v4, v2>v4 (four exceptional orbits, three when v3=v4); v2=v3=v4 has a neutral family",
+   "label": "PROOF_DRAFT",
    "date": "2026-10-03"
   }
  ]

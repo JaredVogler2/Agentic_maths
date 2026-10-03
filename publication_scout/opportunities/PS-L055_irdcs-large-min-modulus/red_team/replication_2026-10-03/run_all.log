@@ -1,0 +1,27 @@
+== source examples, verbatim (manuscript typos expected to FAIL) ==
+[ok] expect FAIL: MPS p.4 length-47 example verbatim (16 classes) -> FAIL n=47 classes=16 minmod=10
+[ok] expect FAIL: MPS p.10 second length-43 example verbatim (with 'S(2,1)') -> FAIL n=43 classes=14 minmod=2
+== source examples, positive controls ==
+[ok] expect PASS: MPS p.10 first length-43 IRDCS -> PASS n=43 classes=7 minmod=2
+[ok] expect PASS: MPS p.4 example + S(31,15) (repair of the omitted class) -> PASS n=47 classes=17 minmod=10
+[ok] expect PASS: MPS p.10 second example with S(2,1) -> S(19,18) -> PASS n=43 classes=14 minmod=7
+[ok] expect FAIL: MPS p.10 x3 combination as printed (3a+1,3b+2,S(3,0)) on [1,129] (offset typo) -> FAIL n=129 classes=22 minmod=3
+[ok] expect PASS: MPS p.10 x3 combination as printed, on the shifted interval: checked as residues 3a-2,3b-1,0 on [1,129] -> PASS n=129 classes=22 minmod=3
+== boundary / negative controls ==
+[ok] expect FAIL: repeated modulus {S(2,1),S(2,2)} on [1,4] -> FAIL n=4 classes=2 minmod=2
+[ok] expect FAIL: modulus 1 {S(1,1)} on [1,3] -> FAIL n=3 classes=1 minmod=-1
+[ok] expect FAIL: class with one point: {S(2,1),S(4,2),S(5,4)} on [1,4] -> FAIL n=4 classes=3 minmod=2
+[ok] expect FAIL: overlap: p.10 A plus S(5,1) -> FAIL n=43 classes=8 minmod=2
+[ok] expect FAIL: shifted residue: p.10 A with S(24,1)->S(24,2) -> FAIL n=43 classes=7 minmod=2
+[ok] expect FAIL: wrong length: p.10 A on [1,45] -> FAIL n=45 classes=7 minmod=2
+[ok] expect FAIL: wrong length: repaired p.4 example on [1,46] -> FAIL n=46 classes=17 minmod=10
+[ok] expect FAIL: wrong length: repaired p.4 example on [1,48] -> FAIL n=48 classes=17 minmod=10
+== repo certificates ([first, modulus] pairs; data only) ==
+[ok] expect PASS: certificate_K61_t5.json -> PASS n=305 classes=140 minmod=78
+[ok] expect FAIL: certificate_K61_t5.json with class 0 residue shifted by +1 -> FAIL n=305 classes=140 minmod=78
+[ok] expect FAIL: certificate_K61_t5.json with n+1 -> FAIL n=306 classes=140 minmod=78
+[ok] expect PASS: certificate_K65_t5.json -> PASS n=325 classes=145 minmod=83
+[ok] expect FAIL: certificate_K65_t5.json with class 0 residue shifted by +1 -> FAIL n=325 classes=145 minmod=83
+[ok] expect FAIL: certificate_K65_t5.json with n+1 -> FAIL n=326 classes=145 minmod=83
+certificate min moduli / sizes printed above
+TOTAL expected-outcome checks: ok=21 unexpected=0

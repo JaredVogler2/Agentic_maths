@@ -1,0 +1,18 @@
+2026-09-27T12:38:44Z start K6 direct 3K2 (0-1 2-3 4-5)
+2026-09-27T12:39:09Z done K6 direct 3K2
+2026-09-27T12:39:09Z start K6 direct P3+K2 (0-1 2-3 4-1)
+2026-09-27T12:40:33Z done K6 direct P3+K2
+2026-09-27T12:40:33Z start K6 direct P4 (0-1 0-2 3-1)
+2026-09-27T12:41:25Z done K6 direct P4
+2026-09-27T12:41:25Z start K6 direct star (0-1 0-2 0-3)
+2026-09-27T12:41:28Z done K6 direct star
+2026-09-27T12:41:28Z start K6 direct triangle (0-1 1-2 0-2)
+2026-09-27T12:41:29Z done K6 direct triangle
+2026-09-27T12:41:29Z start K6 direct double+K2 (0-1 0-1 2-3)
+2026-09-27T12:42:57Z done K6 direct double+K2
+2026-09-27T12:42:57Z start K6 direct doubleP3 (0-1 0-1 1-2)
+2026-09-27T12:43:32Z done K6 direct doubleP3
+2026-09-27T12:43:32Z start K5 all double+K2 (0-1 0-1 2-3) limit 2000/10s
+2026-09-27T12:43:36Z queue script stopped after K6 doubleP3 started (K5 star/double reruns replaced by run_queue2.sh)
+2026-09-27T12:43:47Z K5 double+K2 (limit 2000/10s, pid 24107) stopped after a few seconds to keep 2 cores; replaced by the capped run in queue2
+2026-09-27T12:44:15Z correction: the queue script was stopped after K6 doubleP3 had finished (12:43:32) and the K5 double+K2 rerun had just started

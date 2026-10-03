@@ -1,0 +1,25 @@
+  Table1 order q=(0.68, 0.65, 0.62, 0.62): GPTA=3.8576 (paper 3.8576)  ONP=3.8576 (paper 3.8576)
+  Table1 order q=(0.68, 0.62, 0.65, 0.62): GPTA=3.8449 (paper 3.8449)  ONP=3.8454 (paper 3.8454)
+  Table1 order q=(0.68, 0.62, 0.62, 0.65): GPTA=3.8545 (paper 3.8545)  ONP=3.8754 (paper 3.8754)
+  Table1 order q=(0.65, 0.68, 0.62, 0.62): GPTA=3.8576 (paper 3.8576)  ONP=3.8691 (paper 3.8691)
+  Table1 order q=(0.65, 0.62, 0.68, 0.62): GPTA=3.8449 (paper 3.8449)  ONP=3.8454 (paper 3.8454)
+  Table1 order q=(0.65, 0.62, 0.62, 0.68): GPTA=3.8659 (paper 3.8659)  ONP=3.9054 (paper 3.9054)
+  Table1 order q=(0.62, 0.65, 0.68, 0.62): GPTA=3.8449 (paper 3.8449)  ONP=3.8655 (paper 3.8655)
+  Table1 order q=(0.62, 0.65, 0.62, 0.68): GPTA=3.8659 (paper 3.8659)  ONP=3.9255 (paper 3.9255)
+  Table1 order q=(0.62, 0.68, 0.65, 0.62): GPTA=3.8449 (paper 3.8449)  ONP=3.8610 (paper 3.861)
+  Table1 order q=(0.62, 0.68, 0.62, 0.65): GPTA=3.8545 (paper 3.8545)  ONP=3.8910 (paper 3.891)
+  Table1 order q=(0.62, 0.62, 0.68, 0.65): GPTA=3.8749 (paper 3.8749)  ONP=3.8736 (paper 3.8736)
+  Table1 order q=(0.62, 0.62, 0.65, 0.68): GPTA=3.8863 (paper 3.8863)  ONP=3.9036 (paper 3.9036)
+Table 1 reproduction: GPTA 12/12, ONP(Kurtz-Sidi) 12/12
+Negative control (mutant ONP without singleton tests) matches ENe column in 4/12 rows (must be < 12)
+Homogeneous controls ONP == GPTA: 32/32
+Out-of-range control p=1/10,N=6: ONP=2.9434 < GPTA=3.8500 (detected)
+F01 instance p=(3/10 x4, 3/8 x3): distinct value-orders checked: 35 (covers all 5040 labelled orders)
+  GPTA*  = 33135893/5120000 = 6.4718541016  (F01 claim 33135893/5120000: match)
+  ONP*   = min over orders of Kurtz-Sidi order-preserving optimum = 16621/2560 = 6.4925781250
+  argmin orders (as p): [('3/10', '3/8', '3/10', '3/10', '3/8', '3/10', '3/8'), ('3/10', '3/8', '3/10', '3/8', '3/10', '3/10', '3/8')]
+  OPT_nested (F01 claim, Sobel-Groll class) = 33126821/5120000 = 6.4700822266
+  GPTA* - ONP* = -106107/5120000 = -2.072e-02
+  ONP* - OPT   = 115179/5120000 = 2.250e-02
+RESULT: GPTA* < ONP*: under the order-preserving-comparator reading this instance is NOT a counterexample.
+Total assertions passed: 37

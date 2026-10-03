@@ -1,0 +1,55 @@
+self-test of the method:
+   selftest vs exact Fractions n=1 k=2: lo <= exact <= up: True, width 5.47e-61
+   selftest vs exact Fractions n=1 k=3: lo <= exact <= up: True, width 5.13e-61
+   selftest vs exact Fractions n=2 k=2: lo <= exact <= up: True, width 6.56e-60
+   selftest vs exact Fractions n=2 k=3: lo <= exact <= up: True, width 1.23e-59
+   selftest vs exact Fractions n=3 k=2: lo <= exact <= up: True, width 3.45e-59
+   selftest vs exact Fractions n=3 k=3: lo <= exact <= up: True, width 9.69e-59
+   selftest vs exact Fractions n=4 k=2: lo <= exact <= up: True, width 1.05e-58
+   selftest vs exact Fractions n=4 k=3: lo <= exact <= up: True, width 3.94e-58
+   selftest vs exact Fractions n=5 k=2: lo <= exact <= up: True, width 2.46e-58
+   selftest vs exact Fractions n=5 k=3: lo <= exact <= up: True, width 1.15e-57
+   selftest vs exact Fractions n=6 k=2: lo <= exact <= up: True, width 5.51e-58
+   selftest vs exact Fractions n=6 k=3: lo <= exact <= up: True, width 3.10e-57
+   selftest +-1 walk, P(+1)=1/3, E W^2 = 3: exact 3.00000000000000 in [3.00000000000000, 3.00000000000000] (width 3.83e-15): True
+   selftest +-1 walk, P(+1)=1/3, E W^3 = 13: exact 13.0000000000000 in [13.0000000000000, 13.0000000000000] (width 2.75e-14): True
+   selftest {+1,-2} walk, E W^2 = 1/(1-z)^2, z=(sqrt5-1)/2: exact [6.85410196624968 +/- 4.55e-15] in [6.85410196624968, 6.85410196624972] (width 3.22e-14): True
+   SELFTEST PASSED: True
+====================================================================================================
+(b)-lower, n = infinity: ca2=4 Ma=8 rho=3/4 cs2=1/2 (Ms=9/2 as in the n=2 claim; the claim at n=inf needs G in P(3/4,1/2,[0,rho*Ms]) for some Ms >= 13/6)
+  F=F_u  {3/7: 49/53, 8: 4/53}                         class check (True, [])
+  G      {3/7: 49/67, 13/8: 18/67}                     class check (True, [])
+  G_0    {0: 1/3, 9/8: 2/3}                            class check (True, [])
+----------------------------------------------------------------------------------------------------
+E[W^2](F_u, G) < E[W^2](F_u, G_0)
+  [smaller] N=3000 P=160 K=78400 L=56 D=3551 support=36157 missing mass=2.197e-41
+  [smaller] gamma=0.156347757622 (phi(gamma)<=1 certified) theta=0.072023510271 phi(theta)=[0.991686048166 +/- 1.57e-13]
+  [smaller] E[W_N^2] in [74.727838904053498936, +2.831e-34]; tail <= [2.5448e-9 +/- 4.69e-14]
+  [smaller] => E[W^2] in [74.727838904053499504, 74.727838906598252689]  (52.3s)
+  [larger ] N=3000 P=160 K=78400 L=56 D=159 support=35714 missing mass=2.654e-41
+  [larger ] gamma=0.157275054752 (phi(gamma)<=1 certified) theta=0.072271182340 phi(theta)=[0.991669794452 +/- 3.65e-13]
+  [larger ] E[W_N^2] in [76.920759761086230810, +1.158e-34]; tail <= [2.4010e-9 +/- 4.33e-14]
+  [larger ] => E[W^2] in [76.920759761086237611, 76.920759763487194382]  (53.0s)
+  claimed values: smaller ~ 74.72784, larger ~ 76.92076
+  claimed values inside enclosures: smaller True, larger True
+  CERTIFIED  E[W^2](smaller) <= 74.7278389065983  <  76.9207597610862 <= E[W^2](larger): True   (certified gap 2.19292)
+====================================================================================================
+(a)-upper, n = infinity: ca2=cs2=1/4 rho=3/4 Ma=Ms=9/4
+  F      {0: 1994/9975, 19/16: 2/95, 5/4: 19/25, 21/16: 2/105}        class check (True, [])
+  F_0    {0: 1/5, 5/4: 4/5}                                           class check (True, [])
+  G_0    {0: 1/5, 15/16: 4/5}                                         class check (True, [])
+----------------------------------------------------------------------------------------------------
+E[W^2](F_0, G_0) < E[W^2](F, G_0)
+  [smaller] N=800 P=200 K=6400 L=16 D=25 support=1856 missing mass=8.018e-56
+  [smaller] gamma=1.169090117976 (phi(gamma)<=1 certified) theta=0.592846908920 phi(theta)=[0.926955376445 +/- 6.33e-14]
+  [smaller] E[W_N^2] in [0.943768448818449568, +4.510e-50]; tail <= [1.2851e-26 +/- 3.61e-31]
+  [smaller] => E[W^2] in [0.94376844881844954583, 0.94376844881844954583]  (0.4s)
+  [larger ] N=800 P=200 K=6400 L=16 D=49875 support=1835 missing mass=4.106e-55
+  [larger ] gamma=1.169268781414 (phi(gamma)<=1 certified) theta=0.592921960408 phi(theta)=[0.926949103645 +/- 3.99e-13]
+  [larger ] E[W_N^2] in [0.943861930246697622, +2.310e-49]; tail <= [1.2778e-26 +/- 3.09e-31]
+  [larger ] => E[W^2] in [0.94386193024669758925, 0.94386193024669758925]  (0.6s)
+  claimed values: smaller ~ 0.943768449, larger ~ 0.94386193
+  claimed values inside enclosures: smaller True, larger True
+  CERTIFIED  E[W^2](smaller) <= 0.943768448818450  <  0.943861930246698 <= E[W^2](larger): True   (certified gap 9.34814e-5)
+====================================================================================================
+BOTH STEADY-STATE CLAIMS CERTIFIED: True

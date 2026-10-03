@@ -1,0 +1,20 @@
+[CTMC] FMI vs independent truncated CTMC: 3 instances, worst rel err 3.30e-11
+[F01] Osipova Fig.2: rho=0.9208 T^PS=3.8752 T^prio(c-mu)=3.7229
+[F01] VAB Ex.6.3: E[N]=9 at r=1, non-increasing in r, r=200 values match (7.106, 5.642, 6.038); 24 exact values
+[F01] M=2 closed-form dE[N]/dg equals exact implicit derivative on 200 random rational instances (exact equality)
+[F02] y1-y2=-6/149 (exact match); exact dE/dx = 0.0901077, 0.263891 (both > 0)
+[F02] y1-y2=-29003/2214200 (exact match); exact dE/dx = 0.0164251, 0.0963001 (both > 0)
+[F02] y1-y2=-30/1729 (exact match); exact dE/dx = 0.0109609, 0.0721919 (both > 0)
+[F02] 3 exact instances reproduced
+[F03] Step-6 polynomial identity holds on 64 grid points (=> identity)
+[F03/F04/F06] M=3: 300 random exact instances (g non-increasing), 600 exact partial derivatives, all >= 0
+[F03/F04/F06] M=4: 150 random exact instances (g non-increasing), 450 exact partial derivatives, all >= 0
+[F03/F04/F06] M=5: 40 random exact instances (g non-increasing), 160 exact partial derivatives, all >= 0
+[F05] M=3 grid: 120 instances, 4320 exact E[N] values, 7200 adjacent comparisons, 0 violations
+[F05] M=4 grid: 300 instances, 37500 exact E[N] values, 90000 adjacent comparisons, 0 violations
+[F06] Conjecture R float spot check M=5: 300 random instances, 24000 C^(s)_(m,l) values, worst relative value 4.66e-02 (no negative beyond roundoff)
+ALL RECHECKS PASSED; objects checked by category: {'ctmc_instances': 3, 'F01_published_values': 3, 'F01_VAB_values': 24, 'F01_M2_closed_form': 200, 'F02_instances': 3, 'F03_identity_points': 64, 'signs_M3_derivs': 600, 'signs_M3_instances': 300, 'signs_M4_derivs': 450, 'signs_M4_instances': 150, 'signs_M5_derivs': 160, 'signs_M5_instances': 40, 'conjR_M5_values': 24000}; total 25997
+
+real	0m14.285s
+user	0m14.120s
+sys	0m0.024s

@@ -1,0 +1,59 @@
+# PS-L023 status
+
+Track(s): P · Ladder level: 3 · Label: `PROOF_DRAFT` (part (i)); grids `VERIFIED_FINITE_RESULT` · Status: active ·
+Role: none · Lead class (brief §5.1): rank 4 (applied-probability / queueing conjecture), worked as rank 1 (exact
+re-check of a published claim)
+Responsible human: Jared Vogler · Conception record: n/a (track P)
+
+**Frozen statement (quote the source's wording):** Chen–Gayon–Lemaire, *Operations Research* 71(5) (2023),
+author version hal-03824928, §3, Conjecture 1: "(i) The set of conditions (C) is necessary for SP1 to be optimal for
+every initial state; (ii) The set of conditions (C) is sufficient for SP1 to be optimal for every initial state if
+the two types of jobs share at least one common parameter (µ1 = µ2 or γ1 = γ2 or w1 = w2)", with
+(C): w1µ1 ≥ w2µ2 and w1γ1/(µ2+γ1) ≥ w2γ2/(µ1+γ2). Full freeze, model wording and ambiguities: `deep_dive.md` §1. The
+w1 = w2 case of (ii) is Argon–Ziya–Righter (PEIS 2008) Conjecture 1.
+
+**Why an agent can win here (§5):** exponential lifetimes and service make the optimal index Δ(n1,n2) a finite
+rational recursion, so every claim on a finite domain is decidable exactly and cheaply. Explicit single-type formulas
+turn the asymptotic ("many jobs") part into closed forms (F04, F07).
+
+**Strongest prior art (with inspection level):** S1 (author version, full text; VoR blocked 403); S2 ROADEF 2021
+abstract (full text: unpublished proofs of "necessity with preemption" and "sufficiency for three jobs"); S3 AZR 2008
+(full text of §§1, 3–4: their Prop. 7 proves the w1 = w2 case on min(n1,n2) ≤ 1). Citing works S5–S9: passing
+citations only. Not read: Jacobson–Argon–Ziya 2012 and Jacobson's 2010 thesis (closed).
+
+**Attack strategies:** A1 exact DP grids: done (F01–F03, F05); A2 explicit necessity bound: proof draft of (i) (F04);
+A3 random rational boundary search: done (F06); A4 edge reduction for γ1 = γ2 to explicit sequences: identities
+proved and checked (F07); A5 (next) proof of the edge inequalities / interior structure. Ledger:
+`work/SEARCH_LEDGER.md`.
+
+**Kill criteria (pre-registered 2026-10-03):** (a) a prior published or posted proof or refutation of Conjecture 1(i)
+or (ii), found in Jacobson et al. 2012, the authors' later work or a thesis → PRIOR_ART_COLLISION for the affected
+part; (b) an error in F04's Lemmas A–E not repairable → F04 falsified; (c) for (ii), no proof progress on the edges
+within 3 further runs → PARK the proof attempt and keep only the finite results.
+
+**High-ceiling budget and milestones:** n/a (not a campaign).
+
+**High-value signal (brief §9.6):** 2026-10-03, F04: proof draft that Conjecture 1(i) (published as open in OR 2023)
+holds. Next milestone: separate red-team session on F04 plus a fully written Lemma E, then a statement-fidelity check.
+Flagged for the orchestrator. This run did not change the portfolio role.
+
+**Evidence so far:** F01 (Table 1 and Theorem 1 reproduced exactly). F02/F03/F05: exact grids of 8,017 points and
+51,142,320 exact Δ values, 0 counterexamples. F04: proof draft of (i); the bound was checked at 591 states and 4
+witnesses were confirmed by the verifier. F06: 4,000 random boundary points, 554 exact re-checks, 0 counterexamples.
+F07: edge identities exact at 322 + 690 checks; edge B proved; edge A symbolic for n ≤ 16. Spot certificates: 60
+grid certificates, 2,328 states, 0 failures. Verifier:
+`verification/verify_independent.py` (different algorithm), `verification/cross_check.py`.
+
+**Next gate:** red-team F04 and F07 in a separate session (write Lemma E with explicit constants; re-derive the
+edge-B induction). Then prove edge A for all n (γ1 = γ2), and check the general-rate edge-B formula noted in
+F07/DERIVATION.md. Done when F04/F07 survive the red team (level 4) or are falsified.
+
+**Human-only items:** expert review of F04; access to the OR version of record and Jacobson et al. 2012 (paywalled);
+authorship and AI-disclosure decision.
+
+## Level history
+| date | from → to | why (evidence) |
+|---|---|---|
+| 2026-10-03 | 0 → 1 | openness gate written (deep_dive §2), OPEN_CONFIRMED_AS_OF_20261003 |
+| 2026-10-03 | 1 → 2 | Table 1 and Theorem 1 reproduced exactly, independent verifier agrees (F01) |
+| 2026-10-03 | 2 → 3 | new signal: proof draft of Conjecture 1(i) (F04); exact grids for (ii) (F02, F03, F05) |

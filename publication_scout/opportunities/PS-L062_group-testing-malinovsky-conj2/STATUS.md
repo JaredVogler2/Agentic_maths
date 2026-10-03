@@ -1,0 +1,52 @@
+# PS-L062 status
+
+Track(s): P · Ladder level: 7 · Label: `INDEPENDENTLY_VERIFIED_CANDIDATE` · Status: active · Role: secondary · Lead class
+(brief §5.1): published small-community conjecture with an exactly checkable finite counterexample
+Responsible human: Jared Vogler · Conception record: `CONTRIBUTION_LOG.md` (not yet created)
+
+**Frozen statement (quote the source's wording):** Malinovsky 2020 (arXiv:1805.01345v3, p.12), Conjecture 2: "For all
+integer positive values of N and all p_i, i = 1,...,N in the interval [1 - 1/sqrt2, (3 - sqrt5)/2], the generalized
+pairwise testing algorithm is the optimal nested procedure (at the boundary values, GPTA is an optimal nested
+algorithm); that is, within the class of nested procedures, this approach minimizes the expected total number of
+tests with respect to all possible testing orders." GPTA = Def. 1 (p.9) with a "fixed initial order". Full
+definitions in `deep_dive.md` §1.
+
+**Why an agent can win here (§5):** an order-free exact nested DP plus an exhaustive simulator settles each instance;
+nobody had run it.
+
+**Strongest prior art (with inspection level):** Malinovsky-Skorniakov arXiv:2506.15797v1 (full text): proves
+Conjecture 1 and says Conjecture 2 is open. Published TIT 72 (2026) 1142-1148 text: metadata only.
+
+**Attack strategies:** A1 exact DP over all nested procedures vs brute-force GPTA over orders: violation at N=7
+(done). A2 independent exhaustive simulator on a decision-tree certificate: confirmed (done). A3 piecewise-polynomial
+region of violation / minimal N proof: not started. A4 adaptive-pairwise reformulation (F03): observation only.
+
+**Kill criteria (pre-registered 2026-10-03):** PRIOR_ART_COLLISION if a source already reports this; RETIRE_OR_REFRAME
+if the conjecture's author confirms an adaptive-order reading of GPTA.
+
+**High-value signal (brief §9.6):** 2026-10-03, F01 disproves a published conjecture (pending statement fidelity);
+next milestone: level 7 (correction note + second positivity certificate). Level 4 reached within 2 runs (time box met).
+
+**Evidence so far:** `verification/verify_cert_N7_A.out`, `verification/negative_controls.out` (44/44),
+`verification/exact_grid_*.out`, `work/gpta_readings.out`, `work/repro_example1.out`, `verification/manifest.sha256`.
+
+**Statement fidelity (2026-10-03, k2ueab):** FAITHFUL_UNDER_LITERAL_READING_ONLY (`red_team/STATEMENT_FIDELITY_2026-10-03.md`).
+Three readings must be reported: literal fixed order (violated, F01/F05), order-preserving comparator (not violated at
+F01), adaptive pairing (supported, F03). The withdrawn v1 sentence "empirically verified for N <= 10" must be disclosed.
+
+**Next gate:** level 8: owner reads the published IEEE TIT 2026 / ASMBI 2020 bodies + MathSciNet (≈10 min); level 9: clean-checkout
+gate green (being built 2026-10-03); F05 needs a second rigorous positivity certificate for the 33 non-minimal orders.
+
+**Human-only items:** MathSciNet/zbMATH check; expert confirmation of the fixed-order reading; any contact with the
+authors (not authorised).
+
+## Level history
+| date | from → to | why (evidence) |
+|---|---|---|
+| 2026-10-03 | 0 → 1 | Openness: M-S 2025 arXiv v1 "Conjecture 2 remains open"; searches (deep_dive.md §2) |
+| 2026-10-03 | 1 → 2 | Table 1 of Malinovsky 2020 reproduced exactly (F04) |
+| 2026-10-03 | 2 → 3 | Exact N=7 counterexample, checked independently (F01) |
+| 2026-10-03 | 3 → 4 | Hostile red team (4th OPT implementation in C, 13 GPTA variants, certificate legality): no flaw (k2ueab) |
+| 2026-10-03 | 4 → 5 | Blind replication in Node.js from the written statement only: exact agreement (k2ueab) |
+| 2026-10-03 | 5 → 6 | Mechanism stated precisely: F05 family theorem GPTA* - OPT >= a^2 b(1-a)(b-a) at N=7, polynomial identity for the two best orders confirmed by an independent SymPy derivation (k2ueab) |
+| 2026-10-03 | 6 → 7 | Finite claim F01 meets §11: definition-level checker, second implementation in another language (Node) and algorithm (C, multiset DP), negative controls, boundary/range check, statement-fidelity check done (§9.6). F05 remains PROOF_DRAFT (k2ueab) |

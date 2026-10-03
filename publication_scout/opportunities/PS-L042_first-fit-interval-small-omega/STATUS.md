@@ -1,6 +1,6 @@
 # PS-L042 status
 
-Track(s): P · Ladder level: 7 · Label: `VERIFIED_FINITE_RESULT` · Status: active · Role: finish · Lead class
+Track(s): P · Ladder level: 7 · Label: `PRIOR_ART_COLLISION` (statement; proof apparently first) · Status: parked · Role: none · Lead class
 (brief §5.1): finite exact-value question with certificate route
 Responsible human: Jared Vogler · Conception record: `CONTRIBUTION_LOG.md`
 
@@ -22,7 +22,7 @@ invariant certificate: done for w <= 4; A3 FF(5) via pruned/symmetric state spac
 label PRIOR_ART_COLLISION, PARK. K2 a flaw in Lemma C or any disagreement between implementations -> FALSIFIED,
 retract F02/F03. K3 no FF(5) progress in 2 work blocks -> finish the note at w <= 4.
 
-**High-value signal (brief §9.6):** 2026-10-03, F03 (FF(4) = 11, apparently not in the literature); next milestone:
+**PRIOR ART (2026-10-03, F04): Gyárfás–Lehel, J. Graph Theory 12 (1988) p. 223, state "f(4) = 11" (and f(2) = 4, f(3) = 7) without proof. K1 met → PRIOR_ART_COLLISION, PARK. F02/F03 are now a certified proof of stated values (novelty class: new proof of a known result).** Former high-value signal (withdrawn): 2026-10-03, F03 (FF(4) = 11, believed not in the literature); next milestone:
 human review of Lemma C + novelty re-audit (level 8).
 
 **Evidence so far:** F01 (lower-bound certificates, `verification/certs/w*.json`, checker
@@ -31,7 +31,7 @@ human review of Lemma C + novelty re-audit (level 8).
 `verification/check_invariant.c`; independent `verification/ff_upper_bfs2.cpp` agrees on the exact state count).
 Logs: `verification/logs/`. Original implementation reviews used one model family; the Codex review adds a different family and fresh execution. Human review remains outstanding.
 
-**Next gate:** Expert review of Lemma C and broader novelty audit, including possible later Li-Wu work; Smith thesis access restored and relevant sections inspected; full local reproduction gate passed (see expert_review/CODEX_REVIEW_2026-10-03.md).
+**Next gate:** owner decision under K1: PARK, or reframe as "first certified proof of f(4) <= 11, stated without proof in Gyárfás–Lehel 1988" (human MathSciNet/zbMATH check first). CI gate `verification/verify_publication.sh` + `.github/workflows/ps-l042-publication.yml` added 2026-10-03. Superseded: Expert review of Lemma C and broader novelty audit, including possible later Li-Wu work; Smith thesis access restored and relevant sections inspected; full local reproduction gate passed (see expert_review/CODEX_REVIEW_2026-10-03.md).
 
 **Human-only items:** expert review of Lemma C and the novelty conclusion; any external contact or submission decision. No need to fetch the Smith thesis now.
 
@@ -48,3 +48,4 @@ Logs: `verification/logs/`. Original implementation reviews used one model famil
 
 
 | 2026-10-03 | 7 → 7 | Codex proof audit, full regeneration/check, robust reproduction gate and targeted Smith-thesis inspection. No novelty or expert-review promotion. |
+| 2026-10-03 | 7 → 7 | level-8 novelty re-audit: PRIOR_ART_COLLISION (Gyárfás–Lehel 1988 state f(4)=11 without proof; literature/NOVELTY_REAUDIT_2026-10-03.md, skeptic pass concurs); one-command CI gate added; K1 → parked |

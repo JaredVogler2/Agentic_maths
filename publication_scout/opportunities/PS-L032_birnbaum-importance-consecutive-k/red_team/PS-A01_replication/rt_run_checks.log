@@ -1,0 +1,76 @@
+
+==============================================================================
+1. Cross-validation of BI computations
+==============================================================================
+  OK   N(m) table == brute-force string count for k=1..6, m=0..14
+  OK   definition-level brute force (difference quotient) == weighted DP in 405 cases (k=2..4, n<=9, p in {1/2,1/3,4/5})
+  OK   brute force == DP == closed form at p=1/2 in 680 cases (k=2..6, n=1..16, all i)
+  OK   DP == closed form for larger n (670 cases)
+  OK   symmetry I_n(i) = I_n(n+1-i)
+
+==============================================================================
+2. Claimed witnesses (k, n, i, j)
+==============================================================================
+  OK   k=3 n=72 i=36 j=34: closed: violation (strict reversal I_n(i) < I_n(j)); t=11; log10((I(j)-I(i))/I(j)) = -13.707039794987153 | DP agrees: True (0.0s)
+  OK   k=4 n=78 i=39 j=37: closed: violation (strict reversal I_n(i) < I_n(j)); t=9; log10((I(j)-I(i))/I(j)) = -13.834012805687465 | DP agrees: True (0.0s)
+  OK   k=5 n=96 i=48 j=46: closed: violation (strict reversal I_n(i) < I_n(j)); t=9; log10((I(j)-I(i))/I(j)) = -15.968188599198822 | DP agrees: True (0.0s)
+  OK   k=12 n=298 i=149 j=145: closed: violation (strict reversal I_n(i) < I_n(j)); t=12; log10((I(j)-I(i))/I(j)) = -44.19351722828574 | DP agrees: True (0.0s)
+  OK   k=40 n=3127 i=1563 j=1561: closed: violation (strict reversal I_n(i) < I_n(j)); t=39; log10((I(j)-I(i))/I(j)) = -463.53094705344523 | DP agrees: True (0.1s)
+
+==============================================================================
+3. k = 3: no violation for n <= 71, violation at n = 72
+==============================================================================
+  OK   n=71: exhaustive (t>=2, t*k+1 < i <= 35): 0 violations
+       pairs (t, i) tested at n=71: 145
+       violations at n=72 (t, j, i): [(11, 34, 36)]
+  OK   smallest n with a violation for k=3 is 72
+       DP: violations at first failing n: [(11, 34, 36)]
+  OK   DP-only method: smallest failing n for k=3 is 72
+
+==============================================================================
+4. Mutation tests (each must be REJECTED)
+==============================================================================
+  OK   mutant swap i and j (3, 72, 34, 36) rejected: j is not of the form t*k+1
+  OK   mutant n=71 (i leaves first half) (3, 71, 36, 34) rejected: i not in first half (need n >= 2i)
+  OK   mutant n=71, i=35 (3, 71, 35, 34) rejected: no violation: I_n(i) > I_n(j), i.e. i >c j holds
+  OK   mutant i=35 (3, 72, 35, 34) rejected: no violation: I_n(i) > I_n(j), i.e. i >c j holds
+  OK   mutant j=31 (t=10) (3, 72, 36, 31) rejected: no violation: I_n(i) > I_n(j), i.e. i >c j holds
+  OK   mutant j=33 not = 1 mod 3 (3, 72, 36, 33) rejected: j is not of the form t*k+1
+  OK   mutant i=37 beyond n/2 (3, 72, 37, 34) rejected: i not in first half (need n >= 2i)
+  OK   mutant t=1 (3, 20, 10, 4) rejected: t < 2
+  OK   mutant k=4 n=77 (4, 77, 38, 37) rejected: no violation: I_n(i) > I_n(j), i.e. i >c j holds
+  OK   mutant k=4 other j (4, 78, 39, 33) rejected: no violation: I_n(i) > I_n(j), i.e. i >c j holds
+  OK   mutant k=5 n=95 (5, 95, 47, 46) rejected: no violation: I_n(i) > I_n(j), i.e. i >c j holds
+  OK   mutant k=5 i=47 (5, 96, 47, 46) rejected: no violation: I_n(i) > I_n(j), i.e. i >c j holds
+  OK   mutant k=12 n=297 (12, 297, 148, 145) rejected: no violation: I_n(i) > I_n(j), i.e. i >c j holds
+  OK   mutant k=12 j=133 (12, 298, 149, 133) rejected: no violation: I_n(i) > I_n(j), i.e. i >c j holds
+  OK   mutant k=40 n=3126 (40, 3126, 1563, 1561) rejected: no violation: I_n(i) > I_n(j), i.e. i >c j holds
+  OK   mutant k=40 i=1562 (40, 3127, 1562, 1561) rejected: no violation: I_n(i) > I_n(j), i.e. i >c j holds
+  OK   mutant k=2 (claimed to hold) (2, 60, 30, 5) rejected: no violation: I_n(i) > I_n(j), i.e. i >c j holds
+  OK   positive control (3, 73, 36, 34) is also a violation: violation (strict reversal I_n(i) < I_n(j)); t=11; log10((I(j)-I(i))/I(j)) = -13.670659242807425
+
+==============================================================================
+5. Smallest failing n for k = 4, 5 by DP only
+==============================================================================
+       k=4: first failing n=78, violations [(9, 37, 39)]
+  OK   k=4: DP-only smallest failing n = 78 (claimed 78)
+       k=5: first failing n=96, violations [(9, 46, 48)]
+  OK   k=5: DP-only smallest failing n = 96 (claimed 96)
+
+==============================================================================
+6. Convention sensitivity: 'first half' = i <= ceil(n/2) (includes the middle component for odd n)
+==============================================================================
+  OK   ceil-reading witness (k,n,i,j)=(3, 65, 33, 31): i is the middle component, DP: I(i) < I(j) strictly: True; closed form agrees: True
+  OK   ceil-reading witness (k,n,i,j)=(3, 71, 36, 34): i is the middle component, DP: I(i) < I(j) strictly: True; closed form agrees: True
+  OK   ceil-reading witness (k,n,i,j)=(4, 77, 39, 37): i is the middle component, DP: I(i) < I(j) strictly: True; closed form agrees: True
+  OK   ceil-reading witness (k,n,i,j)=(5, 95, 48, 46): i is the middle component, DP: I(i) < I(j) strictly: True; closed form agrees: True
+  OK   ceil-reading witness (k,n,i,j)=(12, 297, 149, 145): i is the middle component, DP: I(i) < I(j) strictly: True; closed form agrees: True
+  OK   ceil reading, k=3: smallest failing n = 65 (vs 72 under n >= 2i)
+       ceil reading, k=3: non-failing n in [65, 80): [66, 67, 68, 69, 70]
+
+==============================================================================
+7. Lin/Con/k/n:G at p = 1/2 has the same BI as the F system (Yao states (2.34) for 'either F or G')
+==============================================================================
+  OK   G-system BI numerator == F-system BI numerator at p = 1/2 (k = 2..4, n <= 13, all i)
+
+SUMMARY: ALL CHECKS PASSED

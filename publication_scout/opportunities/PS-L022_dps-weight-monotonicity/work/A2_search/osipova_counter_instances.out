@@ -1,0 +1,10 @@
+tie mu1 = mu2: lam=['1/10', '3/10', '1/10'] mu=['1', '1', '1/2'] g=['1', '1/2', '1/4'] rho=3/5
+   y1 - y2 = -30/1729  (= -0.0173511)   y2 - y3 = 0.791643
+   dE/dx1 = 0.0109609  dE/dx2 = 0.0721919  (exact signs [1, 1])
+equal arrival rates (Osipova's setting), tie: lam=['1/5', '1/5', '1/5'] mu=['1', '1', '1/2'] g=['1', '1/2', '1/4'] rho=4/5
+   y1 - y2 = -6/149  (= -0.0402685)   y2 - y3 = 0.855705
+   dE/dx1 = 0.0901077  dE/dx2 = 0.263891  (exact signs [1, 1])
+strict mu1 > mu2: lam=['1/10', '3/10', '1/10'] mu=['1', '99/100', '1/2'] g=['1', '1/2', '1/2'] rho=199/330
+   y1 - y2 = -29003/2214200  (= -0.0130986)   y2 - y3 = 0.751797
+   dE/dx1 = 0.0164251  dE/dx2 = 0.0963001  (exact signs [1, 1])
+3 exact instances: y non-monotone (Osipova Lemma 7-8 route inapplicable) but both KK derivatives > 0

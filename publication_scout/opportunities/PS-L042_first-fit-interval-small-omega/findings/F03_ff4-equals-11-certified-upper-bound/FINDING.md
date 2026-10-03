@@ -32,7 +32,7 @@ cec137674fcae8b45f7eb83bce043ec6d0504d809bea89e24da911f386875588; regenerate wit
 Li-Wu 2012 slides (S2, slide 16) give "FF(4) >= 16 - 5 = 11", i.e. only a lower bound; general upper bound
 FF(4) <= 8*4 - 9 = 23. No source stating FF(4) = 11 or FF(4) <= 22 was found (WebSearch with "FF(4)", "clique size 4",
 Grundy-number phrasings; arXiv API; Crossref; 2026-10-03). Not inspected: Smith 2010 ASU thesis (PDF 404), any later
-Li-Wu paper (none located). Novelty class (§10): new result (provisional; re-audit at ladder level 8 required).
+Li-Wu paper (none located). Novelty class (§10): ~~new result~~ **new proof of a known result** (2026-10-03 re-audit, F04: Gyárfás–Lehel 1988, p. 223, state f(4) = 11 without proof; this certificate is apparently the first written proof of f(4) <= 11, pending specialist confirmation).
 
 ## Caveats and open questions
 * Lemma C needs a human check (it is the standard wall reduction plus its routine converse).

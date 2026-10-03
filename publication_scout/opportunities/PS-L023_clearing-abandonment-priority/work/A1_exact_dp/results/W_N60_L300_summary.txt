@@ -1,0 +1,28 @@
+{
+ "file": "results/W_N60_L300.jsonl",
+ "parameter_points": 2457,
+ "C_true": 1129,
+ "C_false": 1328,
+ "delta_values_checked": 11203920,
+ "verdicts": {
+  "VIOLATION_FOUND": 1328,
+  "SP1_OPTIMAL_ON_DOMAIN": 1129
+ },
+ "by_kind": {
+  "boundary+0/SP1_OPTIMAL_ON_DOMAIN": 39,
+  "boundary+0.001/SP1_OPTIMAL_ON_DOMAIN": 78,
+  "boundary+0.01/SP1_OPTIMAL_ON_DOMAIN": 78,
+  "boundary-0.01/VIOLATION_FOUND": 78,
+  "grid/SP1_OPTIMAL_ON_DOMAIN": 934,
+  "grid/VIOLATION_FOUND": 1250
+ },
+ "C_true_with_exact_zero": 78,
+ "C_true_min_positive": 9.875445938105643e-05,
+ "counterexamples_to_ii": [],
+ "C_false_without_violation_on_domain": 0,
+ "first_violation_location_C_false": {
+  "(1,1)": 1131,
+  "edge n1<=2": 197
+ }
+}
+necessity witnesses for C-false points without a violation on the domain:

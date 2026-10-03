@@ -6,14 +6,14 @@
  "tracks": [
   "P"
  ],
- "status": "active",
- "portfolio_role": "finish",
+ "status": "parked",
+ "portfolio_role": "none",
  "ladder_level": 7,
- "label": "VERIFIED_FINITE_RESULT",
+ "label": "PRIOR_ART_COLLISION",
  "created": "2026-10-03",
  "updated": "2026-10-03",
  "origin": "lead",
- "next_gate": "Expert review of Lemma C and broader novelty audit, including possible later Li-Wu work; Smith thesis access restored and relevant sections inspected; full local reproduction gate passed (see expert_review/CODEX_REVIEW_2026-10-03.md).",
+ "next_gate": "Owner decision (K1 met): PARK, or reframe F02/F03 as the first written certified proof of f(2)<=4, f(3)<=7, f(4)<=11, values stated without proof in Gyarfas-Lehel 1988 (J. Graph Theory 12, p. 223); human MathSciNet/zbMATH check for any earlier proof.",
  "canonical_paths": [
   "deep_dive.md",
   "verification/check_invariant.c",
@@ -22,7 +22,10 @@
   "verification/ff_upper_bfs2.cpp",
   "verification/certs/",
   "verification/verify_publication.py",
-  "expert_review/CODEX_REVIEW_2026-10-03.md"
+  "expert_review/CODEX_REVIEW_2026-10-03.md",
+  "verification/verify_publication.sh",
+  "verification/manifest.sha256",
+  "literature/NOVELTY_REAUDIT_2026-10-03.md"
  ],
  "findings": [
   {
@@ -44,6 +47,13 @@
    "slug": "ff4-equals-11-certified-upper-bound",
    "title": "FF(4)<=11 (so FF(4)=11) by complete search with invariant certificate",
    "label": "VERIFIED_FINITE_RESULT",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F04",
+   "slug": "gyarfas-lehel-1988-states-ff4-11",
+   "title": "Prior art: Gyarfas-Lehel 1988 state f(2)=4, f(3)=7, f(4)=11 (no proof given); F02/F03 become a certified proof of stated values",
+   "label": "PRIOR_ART_COLLISION",
    "date": "2026-10-03"
   }
  ]

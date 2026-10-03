@@ -1,0 +1,43 @@
+baseline t=5: checker PASS (ok) -> as expected
+  drop-one control t=5: 100/100 drops correctly rejected
+  shift-residue control t=5: 10 perturbations tested
+residue swap t=5: checker FAIL (coverage/disjointness fails at [24, 90, 159, 225] (mult [2, 0, 2, 0])) -> as expected
+baseline t=7: checker PASS (ok) -> as expected
+  drop-one control t=7: 140/140 drops correctly rejected
+  shift-residue control t=7: 10 perturbations tested
+residue swap t=7: checker FAIL (coverage/disjointness fails at [44, 80, 138, 174, 232] (mult [2, 0, 2, 0, 2])) -> as expected
+baseline t=11: checker PASS (ok) -> as expected
+  drop-one control t=11: 25/25 drops correctly rejected
+  shift-residue control t=11: 10 perturbations tested
+residue swap t=11: checker FAIL (not a full class: [62, 261] vs 62 mod 199 -> [62, 261, 460]...) -> as expected
+baseline t=25: checker PASS (ok) -> as expected
+  drop-one control t=25: 25/25 drops correctly rejected
+  shift-residue control t=25: 10 perturbations tested
+residue swap t=25: checker FAIL (not a full class: [411, 706, 1001] vs 116 mod 295 -> [116, 411, 706, 1001]...) -> as expected
+baseline t=49: checker PASS (ok) -> as expected
+  drop-one control t=49: 25/25 drops correctly rejected
+  shift-residue control t=49: 10 perturbations tested
+residue swap t=49: checker FAIL (coverage/disjointness fails at [76, 133, 1426, 1483] (mult [0, 2, 0, 2])) -> as expected
+baseline t=97: checker PASS (ok) -> as expected
+  drop-one control t=97: 25/25 drops correctly rejected
+  shift-residue control t=97: 10 perturbations tested
+residue swap t=97: checker FAIL (not a full class: [1528, 2945, 4362] vs 111 mod 1417 -> [111, 1528, 2945, 4362]...) -> as expected
+boundary probe t=1 (outside claim): checker PASS (ok)
+non-admissible t=3: checker FAIL (coverage/disjointness fails at [103, 104, 105, 106, 107] (mult [0, 0, 3, 0, 0])) -> as expected
+non-admissible t=9: checker FAIL (coverage/disjointness fails at [307, 308, 309, 310, 311] (mult [0, 0, 3, 0, 0])) -> as expected
+non-admissible t=15: checker FAIL (coverage/disjointness fails at [511, 512, 513, 514, 515] (mult [0, 0, 3, 0, 0])) -> as expected
+non-admissible t=21: checker FAIL (coverage/disjointness fails at [715, 716, 717, 718, 719] (mult [0, 0, 3, 0, 0])) -> as expected
+non-admissible t=27: checker FAIL (coverage/disjointness fails at [919, 920, 921, 922, 923] (mult [0, 0, 3, 0, 0])) -> as expected
+non-admissible t=4: checker FAIL (coverage/disjointness fails at [16, 20, 28, 36, 37] (mult [2, 0, 2, 0, 2])) -> as expected
+non-admissible t=6: checker FAIL (coverage/disjointness fails at [24, 30, 42, 54, 55] (mult [2, 0, 2, 0, 2])) -> as expected
+non-admissible t=8: checker FAIL (coverage/disjointness fails at [32, 40, 56, 72, 73] (mult [2, 0, 2, 0, 2])) -> as expected
+non-admissible t=10: checker FAIL (coverage/disjointness fails at [40, 50, 70, 90, 91] (mult [2, 0, 2, 0, 2])) -> as expected
+non-admissible t=12: checker FAIL (coverage/disjointness fails at [48, 60, 84, 108, 109] (mult [2, 0, 2, 0, 2])) -> as expected
+plan with (9,27) as Z-type, inequality failures: [('Z', 9, 27)]
+(9,27) as Z-type t=5: checker FAIL (not a full class: [48, 136] vs 48 mod 88 -> [48, 136, 224]...) -> as expected
+(9,27) as Z-type t=7: checker FAIL (not a full class: [67, 190] vs 67 mod 123 -> [67, 190, 313]...) -> as expected
+(9,27) as Z-type t=11: checker FAIL (not a full class: [105, 298] vs 105 mod 193 -> [105, 298, 491]...) -> as expected
+(9,27) as Z-type t=13: checker FAIL (not a full class: [124, 352] vs 124 mod 228 -> [124, 352, 580]...) -> as expected
+absorber X=13 t=5: checker FAIL (coverage/disjointness fails at [66, 67, 68, 69, 70] (mult [2, 2, 2, 2, 2])) -> as expected
+absorber X=13 t=7: checker FAIL (coverage/disjointness fails at [92, 93, 94, 95, 96] (mult [2, 2, 2, 2, 2])) -> as expected
+summary: 28 as expected, 0 unexpected
