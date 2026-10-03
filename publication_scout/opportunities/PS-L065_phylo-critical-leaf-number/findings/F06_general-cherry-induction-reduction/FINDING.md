@@ -1,6 +1,6 @@
 # F06 — General cherry-packing and (r−1)-leaf induction reduction
 
-Opportunity: PS-L065 · Date: 2026-10-03 · Label: `PROOF_DRAFT` · Track: P · Novelty: **UNVERIFIED**
+Opportunity: PS-L065 · Date: 2026-10-03 · Label: `PROOF_DRAFT` · Track: P · Novelty: **not claimed standalone; method has r=4/r=5 prior art**
 
 ## Result
 
@@ -76,9 +76,13 @@ See `work/check_cherry_packing.py` and `work/check_cherry_packing.out`.
 
 ## Prior-art status
 
-Same-day targeted searches for the formula `2r-3 cherries`, its spacing formulation, and a general r-state induction
-did not locate this general statement. That is **not** a sufficient novelty audit. Long–Wang (arXiv:2508.15533,
-Sec. 5.4–5.5) explicitly prove the r=5 instance: at least seven cherries force four suitably separated cherries, then
-delete four leaves and add one 5-state character. Bordewich–Semple (2015) supplies the lemmas used by their induction.
-The generalized statement must therefore remain `PROOF_DRAFT` until the 2015 full text and forward citations are
-checked specifically for this reduction.
+The claim-specific audit is now stronger. Bordewich–Semple (2015) was read in full in this run. Its **general-r
+Lemma 3.2** is exactly the inference engine used here, Lemma 5.2 supplies restriction lifting, and its proof of
+Theorem 1.2 already uses the same delete-separated-cherry-leaves / lift / add-one-character induction for **r=4**.
+Long–Wang (2025) explicitly carries the architecture to **r=5**.
+
+No direct statement of the simple `c >= 2r-3` cherry-packing corollary or a theorem phrased as the general induction
+lemma was found in the 2015 full text, and targeted same-day searches found no exact hit. But the abstraction is close
+enough to prior art that **F06 is not proposed as a standalone publication claim**. Its value is a proof-engineering
+reduction for the genuinely open r=6 target: trees with >=9 cherries are covered by the established architecture,
+leaving the <=8-cherry family plus n=22,23.
