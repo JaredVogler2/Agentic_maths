@@ -1,0 +1,19 @@
+params ('1', '1', '2', '1/4', '9/10', '1') | C1 margin -0.1, C2 margin 0.4
+   limit (w1mu1-w2mu2)/mu1 = -0.1;  B(n) at n=10,100,1000,3000: 0.185714, -0.0615385, -0.0960159, -0.0986684
+   first n with B(n) < 0: 37;  Delta(1,n) <= B(n) checked exactly for n <= 42: OK; Delta(1,first) = -0.00566946
+params ('1', '1', '4', '1/4', '9/10', '1') | C1 margin -0.1, C2 margin 0.52
+   limit (w1mu1-w2mu2)/mu1 = -0.1;  B(n) at n=10,100,1000,3000: 0.185714, -0.0615385, -0.0960159, -0.0986684
+   first n with B(n) < 0: 37;  Delta(1,n) <= B(n) checked exactly for n <= 42: OK; Delta(1,first) = -0.00350927
+params ('1/2', '1', '1', '1', '19/10', '1') | C1 margin -0.05, C2 margin 0.2833
+   limit (w1mu1-w2mu2)/mu1 = -0.1;  B(n) at n=10,100,1000,3000: 0.44052, 0.0765842, -0.0439711, -0.0676436
+   first n with B(n) < 0: 314;  Delta(1,n) <= B(n) checked exactly for n <= 319: OK; Delta(1,first) = -0.0224415
+params ('3', '2', '1', '1', '65/100', '1') | C1 margin -0.05, C2 margin -0.03333
+   limit (w1mu1-w2mu2)/mu1 = -0.0166667;  B(n) at n=10,100,1000,3000: 0.0730769, -0.00676756, -0.0156677, -0.0163334
+   first n with B(n) < 0: 59;  Delta(1,n) <= B(n) checked exactly for n <= 64: OK; Delta(1,first) = -0.0213203
+params ('99/100', '1', '3', '1', '1', '1') | C1 margin -0.01, C2 margin 0.2475
+   limit (w1mu1-w2mu2)/mu1 = -0.010101;  B(n) at n=10,100,1000,3000: 0.0836026, 0.000329026, -0.00902426, -0.00973789
+   first n with B(n) < 0: 104;  Delta(1,n) <= B(n) checked exactly for n <= 109: OK; Delta(1,first) = -0.000953769
+params ('0.3900', '0.3413', '0.7804', '0.6238', '0.7000', '0.8112') | C1 margin -0.003863, C2 margin -0.01213
+   limit (w1mu1-w2mu2)/mu1 = -0.009904;  B(n) at n=10,100,1000,3000: -0.000411239, -0.014749, -0.011791, -0.0109448
+   first n with B(n) < 0: 10;  Delta(1,n) <= B(n) checked exactly for n <= 15: OK; Delta(1,first) = -0.021163
+bound inequality checked at 591 states
