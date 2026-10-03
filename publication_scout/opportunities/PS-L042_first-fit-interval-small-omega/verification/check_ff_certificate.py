@@ -139,8 +139,9 @@ if __name__ == '__main__':
         print(f"wrote {len(cert['intervals'])} intervals to {sys.argv[3]}")
     elif sys.argv[1] == '--negative-controls':
         cert = json.load(open(sys.argv[2]))
-        check(cert)
-        negative_controls(cert)
+        ok, _, _ = check(cert)
+        sys.exit(0 if ok and negative_controls(cert) else 1)
     else:
         ok, _, _ = check(json.load(open(sys.argv[1])))
         sys.exit(0 if ok else 1)
+

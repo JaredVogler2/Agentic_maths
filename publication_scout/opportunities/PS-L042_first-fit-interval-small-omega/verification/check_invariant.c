@@ -19,6 +19,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
+#include <ctype.h>
+#include <errno.h>
 
 static int W, K;
 #define MAXK 20
@@ -48,25 +50,50 @@ static int has(const state *s) {
 }
 static int full(int c) { return (1 << (c - 1)) - 1; }
 
+static void bad(const char *why) { fprintf(stderr, "BAD INPUT: %s\n", why); exit(2); }
+static long number(char **p) {
+  char *end; errno = 0; long x = strtol(*p, &end, 10);
+  if (errno || end == *p) bad("integer expected");
+  *p = end; return x;
+}
 int main(int argc, char **argv) {
-  W = atoi(argv[1]); K = atoi(argv[2]);
-  FILE *f = fopen(argv[3], "r");
+  if (argc != 4) bad("usage: check_invariant W K FILE");
+  char *arg = argv[1]; long w = number(&arg); if (*arg) bad("W");
+  arg = argv[2]; long k = number(&arg); if (*arg) bad("K");
+  /* signed short stores masks: K <= 16 keeps every valid mask <= 32767. */
+  if (w < 1 || w > k || k > 16) bad("require 1 <= W <= K <= 16");
+  W = (int)w; K = (int)k;
+  FILE *f = fopen(argv[3], "r"); if (!f) bad("cannot open file");
   size_t n = 0; char line[4096];
-  while (fgets(line, sizeof line, f)) n++;
-  cap = 1; while (cap < 3 * n) cap <<= 1;
+  while (fgets(line, sizeof line, f)) {
+    if (!strchr(line, '\n') && !feof(f)) bad("overlong line");
+    n++;
+  }
+  if (ferror(f) || !n) bad("empty or unreadable invariant");
+  cap = 1; while (cap < 3 * n) { if (cap > SIZE_MAX / 2) bad("too many states"); cap <<= 1; }
   tab = malloc(cap * sizeof(state)); used = calloc(cap, 1);
-  rewind(f);
-  state *all = malloc(n * sizeof(state)); size_t idx = 0;
+  state *all = malloc(n * sizeof(state)); if (!tab || !used || !all) bad("allocation failed");
+  rewind(f); size_t idx = 0;
   while (fgets(line, sizeof line, f)) {
     state s; for (int c = 0; c <= MAXK; c++) s.m[c] = -1;
-    char *p = line; s.flag = (char)strtol(p, &p, 10);
-    int cnt = 0;
-    while (*p == ' ') { int c = (int)strtol(p, &p, 10); p++; int m = (int)strtol(p, &p, 10);
-      if (c < 1 || c > K || m < 0 || (m & ~full(c))) { printf("BAD LINE\n"); return 1; }
-      s.m[c] = (short)m; cnt++; }
-    if (cnt < 1 || cnt > W) { printf("BAD COLUMN SIZE\n"); return 1; }
+    char *p = line; long flag = number(&p);
+    if (flag != 0 && flag != 1) bad("flag must be 0 or 1");
+    s.flag = (char)flag; int cnt = 0;
+    while (*p) {
+      if (!isspace((unsigned char)*p)) bad("token separator");
+      while (isspace((unsigned char)*p)) p++;
+      if (!*p) break;
+      long c = number(&p); if (*p++ != ':') bad("colon expected");
+      long m = number(&p);
+      if (c < 1 || c > K || m < 0 || m > full((int)c)) bad("colour or mask out of range");
+      if (s.m[c] >= 0) bad("duplicate colour");
+      s.m[c] = (short)m; cnt++;
+    }
+    if (cnt < 1 || cnt > W) bad("column size");
     ins(&s); all[idx++] = s;
   }
+  if (ferror(f) || idx != n) bad("read failed");
+  fclose(f);
   printf("states loaded=%zu\n", n);
   long long checkedI = 0, checkedII = 0;
   /* (I) */
@@ -101,3 +128,4 @@ int main(int argc, char **argv) {
          W, K, checkedI, checkedII, n, K, W);
   return 0;
 }
+

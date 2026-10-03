@@ -24,3 +24,8 @@ Searches 2026-10-03 (session 2): WebSearch "first-fit coloring interval graphs e
 "Grundy number interval graphs clique size 4 maximum first-fit colors computer search"; "first-fit interval graphs clique
 size 4 exact number of colors 11". No source stating FF(4) = 11 or a proof of FF(3) <= 7. Smith 2010 thesis PDF
 (keep.lib.asu.edu .../Smith_asu_0010E_10043.pdf) and Trotter's 135-First-fit.pdf returned 404: NOT INSPECTED.
+
+
+## Codex access update, 2026-10-03 (supersedes the S9 access blocker above)
+
+S9 was recovered from the public ASU CloudFront object. Relevant results/wall sections and conclusion were inspected, with full-text searches; this was not a complete line-by-line reading. No FF(4)=11 claim was found in the inspected material. URL, checksum, page ranges and remaining novelty limits are in [the review memo](../expert_review/CODEX_REVIEW_2026-10-03.md). The owner no longer needs to obtain this PDF.

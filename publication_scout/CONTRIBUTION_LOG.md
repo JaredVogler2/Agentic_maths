@@ -50,3 +50,7 @@ certificates), F05 (cyclic class m ≤ 10); PS-L042 Lemma C (First-Fit on interv
 (FF(3) ≤ 7) and F03 (FF(4) ≤ 11, so FF(4) = 11); PS-L034 F02–F04 (certified reproductions, exhaustive small-L search,
 gap 11/10 instance). No human mathematical review yet; no person contacted; nothing public. Track P only; no invention
 element.
+
+
+## 2026-10-03 Codex targeted review
+The owner directed this work with "Proceed" after the repository review. Codex authored the PS-L042 proof-audit memo, reproduction wrapper and hardening changes, ran the computations, and recovered/inspected the Smith thesis. Existing mathematical construction and upper-bound search remain credited to their earlier records. Codex also corrected Kryptos R6.1 with an exact regression (PR #60). All of this review is AI-generated; no external human validation is asserted.
