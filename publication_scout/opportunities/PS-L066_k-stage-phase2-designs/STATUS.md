@@ -44,7 +44,7 @@ Outcome on 2026-10-03: 1 not triggered (search, see `literature/`); 2 open (main
   `verify_results_C.out` (108 rows, 278 designs, 2150 mutants, 5 negative controls), `verify_results_K3.out` (96 rows,
   1112 mutants, 6 published matches), `internal_consistency.out` (16 Table S2 rows, 5 inconsistencies).
 - `work/A1_exact_bnb/results_C.jsonl`, `timeouts_C.jsonl`, `summary_C.md`, `corrections.out`, `results_K3_grid.jsonl`,
-  `audit_p4.jsonl` (P4-gap audit; AUDIT_COUNTS_PLACEHOLDER).
+  `audit_p4.jsonl` (P4-gap audit; P4 audit: all 4 Simon rows, all 96 K = 3 rows and 100/108 class-C rows re-run with `kstage_p4`, all identical (status, exact EN, N, design set); 14 near-boundary events occurred (7 rows), none changed a result; NOT audited (certified modulo the P4 gap): K = 4 minimax (0.35, 0.05, 0.1), (0.5, 0.05, 0.1), (0.7, 0.05, 0.1); K = 4 optimal (0.45, 0.05, 0.1), (0.5, 0.05, 0.1); K = 5 optimal p0 = 0.3; K = 5 minimax p0 = 0.4, 0.7).
 - `work/A2_published_check/check_published.out` (112/112 exactly feasible, EN0 matches print).
 
 **Next gate:** (a) obtain and read the JCGS main text (owner/library) and record its search restrictions and its

@@ -89,8 +89,8 @@ See `work/A1_exact_bnb/` and `STATUS.md` evidence list. Summary of the method:
 
 5. **P4 tolerance gap (found and closed 2026-10-03, second session).** The float rule P4 could, in principle, record
    a final boundary whose exact alpha lies in (alpha, alpha + 1e-9] instead of the exactly feasible R_K + 1 with the same
-   EN. `kstage_p4.c` closes it; `audit_p4.py` re-ran recorded searches with it (identical results, near-boundary
-   event counts in `audit_p4.jsonl`; coverage in STATUS). Full validity argument: `work/A1_exact_bnb/README.md`.
+   EN. `kstage_p4.c` closes it; `audit_p4.py` re-ran 200 recorded searches with it (4 Simon, 96 K = 3, 100/108
+   class C): all identical; 14 near-boundary events, none consequential; 8 slow class-C rows unaudited. Full validity argument: `work/A1_exact_bnb/README.md`.
 
 ### Pilot results (2026-10-03)
 

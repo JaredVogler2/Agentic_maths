@@ -73,8 +73,9 @@ Because the float rule records the smallest R_K with float alpha <= a + 1e-9, a 
 (a, a + 1e-9] would be recorded instead of the exactly feasible design R_K + 1 with the same EN; `certify.py` would
 then reject it and could miss the R_K + 1 design. `kstage_p4.c` (identical otherwise) also records R_K + 1, R_K + 2,
 ... while the float alpha stays above a − 1e-10, and counts such events (`near=`). `audit_p4.py` re-runs recorded
-searches with it and asserts identical status, exact EN, N and design set. Results: `audit_p4.jsonl` (counts in the
-opportunity README / STATUS). Rows not audited remain certified only modulo this (very unlikely: it needs an exact
+searches with it and asserts identical status, exact EN, N and design set. Results (`audit_p4.jsonl`, `audit_p4_C.log`): all 4
+Simon rows, all 96 K = 3 rows and 100/108 class-C rows audited, all identical; 14 near-boundary events in 7 rows, none
+changed a result. The 8 unaudited class-C rows are listed in `../../STATUS.md`. Rows not audited remain certified only modulo this (very unlikely: it needs an exact
 alpha within 1e-9 above the level) gap and are flagged as such.
 
 ## 5. Cross-checks

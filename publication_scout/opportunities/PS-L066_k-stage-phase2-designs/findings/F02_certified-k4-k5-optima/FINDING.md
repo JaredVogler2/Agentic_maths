@@ -26,7 +26,8 @@ times: `work/A1_exact_bnb/results_C.jsonl`; readable table `work/A1_exact_bnb/su
 ## Evidence
 `work/A1_exact_bnb/` (kstage.c, certify.py, run_batch.py; total search time 3911 s on one core, max 523 s per point);
 validity argument for every pruning rule in `work/A1_exact_bnb/README.md` §2–§4; P4-tolerance audit
-`audit_p4.jsonl` (rows audited listed there; see STATUS for counts).
+`audit_p4.jsonl`: 100/108 rows re-run with the gap-free variant, all identical (14 near-boundary events, none
+consequential); the 8 slow rows not audited are certified modulo that gap (list in STATUS.md).
 
 ## Verification
 - `verification/verify_results.py C`: integer-arithmetic evaluator sharing no code with the search re-checks all 108

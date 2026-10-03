@@ -50,8 +50,9 @@ Explored regions, methods, and dead ends. Append-only.
 - Pruning-validity argument written (`A1_exact_bnb/README.md`). Self-review found the **P4 tolerance gap**: the float
   final-boundary rule could record an R_K whose exact alpha is in (alpha, alpha + 1e-9] and skip the exactly
   feasible R_K + 1 with the same EN. Closed by `kstage_p4.c` (records R_K + 1, ... while float alpha > alpha − 1e-10;
-  counts events). `audit_p4.py` re-runs recorded searches cheapest-first: all 4 Simon rows, all 96 K = 3 rows and the
-  class-C rows listed in `audit_p4.jsonl` — identical status, EN, N and design sets; 0 near-boundary events.
+  counts events). `audit_p4.py` re-ran recorded searches cheapest-first (about 30 min): all 4 Simon rows, all 96
+  K = 3 rows and 100/108 class-C rows — identical status, EN, N and design sets; 14 near-boundary events (7 rows),
+  none changed a result. 8 slow class-C rows not audited (list in STATUS.md).
 - `verify_results.py` gained a K3 mode and 5 negative controls; run on all 108 class-C rows and 96 K = 3 rows.
 - `internal_consistency.py`: Table S2 five-stage designs vs Table S1 four-stage designs embedded with a vacuous look
   (search-free): 5/8 minimax rows inconsistent (F04).
