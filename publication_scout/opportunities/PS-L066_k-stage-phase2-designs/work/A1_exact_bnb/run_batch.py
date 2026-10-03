@@ -30,14 +30,20 @@ for d in pub:
     if key in done:
         continue
     t0 = time.time()
-    if d['type'] == 'optimal':
-        Nmax = min(d['Nmax'] + SLACK, 380)
-        st, best, en, meta = optimal(d['K'], d['p0'], d['p1'], d['alpha'], d['beta'], Nmax, inccap, ub=d['EN_exact'])
-        N = best[0][1][-1][1] if best else None
-    else:
-        Nmax = d['Nmax']
-        st, best, en, meta, N = minimax(d['K'], d['p0'], d['p1'], d['alpha'], d['beta'], Nmax, inccap,
-                                        ub_at_Nmax=d['EN_exact'])
+    try:
+        if d['type'] == 'optimal':
+            Nmax = min(d['Nmax'] + SLACK, 380)
+            st, best, en, meta = optimal(d['K'], d['p0'], d['p1'], d['alpha'], d['beta'], Nmax, inccap, ub=d['EN_exact'])
+            N = best[0][1][-1][1] if best else None
+        else:
+            Nmax = d['Nmax']
+            st, best, en, meta, N = minimax(d['K'], d['p0'], d['p1'], d['alpha'], d['beta'], Nmax, inccap,
+                                            ub_at_Nmax=d['EN_exact'])
+    except Exception as e:   # subprocess timeout (CERT_TIMEOUT): recorded as NOT certified
+        print('TIMEOUT/ERROR', key, repr(e)[:200], flush=True)
+        with open(os.path.join(here, f'timeouts_{cls}.jsonl'), 'a') as f:
+            f.write(json.dumps(dict(key=key, err=repr(e)[:200], secs=round(time.time() - t0, 1))) + '\n')
+        continue
     rec = dict(K=d['K'], p0=d['p0'], p1=d['p1'], alpha=d['alpha'], beta=d['beta'], type=d['type'], cls=cls,
                Nmax_searched=Nmax, status=st, EN_exact=str(en) if en is not None else None,
                EN=float(en) if en is not None else None, N=N, designs=[fmt(b[1]) for b in best],

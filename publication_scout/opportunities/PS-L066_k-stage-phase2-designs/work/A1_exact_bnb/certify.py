@@ -30,7 +30,8 @@ def run(K, p0, p1, al, be, Nmin, Nmax, M, inccap, fixedN=None, ub=None):
     else:
         env.pop('KS_UB', None)
     args = [EXE, str(K), p0, p1, al, be, str(Nmin), str(Nmax), str(M)] + ([str(fixedN)] if fixedN else [])
-    out = subprocess.run(args, capture_output=True, text=True, env=env, check=True).stdout.splitlines()
+    tmo = float(os.environ.get('CERT_TIMEOUT', '0')) or None
+    out = subprocess.run(args, capture_output=True, text=True, env=env, check=True, timeout=tmo).stdout.splitlines()
     head = out[0]
     cands = []
     for line in out[1:]:
