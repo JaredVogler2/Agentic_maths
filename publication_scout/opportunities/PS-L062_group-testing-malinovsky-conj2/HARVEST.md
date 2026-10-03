@@ -10,7 +10,7 @@ Evidence levels used below:
 * **computationally certified** means an exact rational computation that is checked by a definition-level verifier
   and reproduced by at least two separately written implementations.
 * **computer-assisted proof (draft)** means a rigorous exact computation (polynomial identities plus exact interval
-  arithmetic) that covers a continuum of parameters. At least part of it rests on only one implementation.
+  arithmetic) that covers a continuum of parameters. For F05 the strict part is now proved by two independent exact methods (interval subdivision; Bernstein expansion, 2026-10-03).
 * **observed** means finite sampling only.
 
 ## Contributions

@@ -34,8 +34,11 @@ next milestone: level 7 (correction note + second positivity certificate). Level
 Three readings must be reported: literal fixed order (violated, F01/F05), order-preserving comparator (not violated at
 F01), adaptive pairing (supported, F03). The withdrawn v1 sentence "empirically verified for N <= 10" must be disclosed.
 
-**Next gate:** level 8: owner reads the published IEEE TIT 2026 / ASMBI 2020 bodies + MathSciNet (≈10 min); level 9: clean-checkout
-gate green (being built 2026-10-03); F05 needs a second rigorous positivity certificate for the 33 non-minimal orders.
+**Next gate:** level 8 is an owner action (~10 min): read the published IEEE TIT 2026 / ASMBI 2020 bodies and run a MathSciNet check. Work done ahead of it on 2026-10-03 (run 49ssgh):
+F05 has a second exact certificate (Bernstein expansion, 33/33 orders positive, exact minimum ≈ 0.0557, which corrects the earlier "> 0.28"),
+red team SURVIVES, F05 → `INDEPENDENTLY_VERIFIED_CANDIDATE`. Also: a clean-checkout gate (`verification/verify_publication.sh`, 8 stages, 201 s locally) with
+`.github/workflows/ps-l062-publication.yml`, a correction-note draft (`manuscript/note.md`), `HARVEST.md` and `expert_review/AUTHOR_BRIEF.md`. Levels 9–10 are recorded
+once level 8 is met (no skipping, §10).
 
 **Human-only items:** MathSciNet/zbMATH check; expert confirmation of the fixed-order reading; any contact with the
 authors (not authorised).

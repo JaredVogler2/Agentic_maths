@@ -29,3 +29,14 @@ negative results), commits, CI runs, and what is next.
 - Next: correction-note draft (manuscript/), second rigorous positivity certificate for the 33 non-minimal orders,
   owner reads the IEEE TIT 2026 / ASMBI 2020 bodies.
 - Level 6 -> 7 (same run): the finite headline F01 meets the §11 finite-claim minimums and the §9.6 fidelity check. Started the clean-checkout gate and correction-note draft (agents).
+
+## 2026-10-03 — run claude/jolly-faraday-49ssgh
+- F05: second, algorithmically different exact certificate (`verification/f05_bernstein_2026-10-03/`): Bernstein
+  coefficients of Q_o strictly positive on [29289/100000, 38197/100000]^2 for 33/33 orders, Q_o ≡ 0 for LHLHLLH and
+  HLLHLLH; 10/10 negative controls rejected; tree legality from 128 defect patterns. Corrected the FINDING's "> 0.28"
+  claim: the true minimum is ≈ 0.0557. Adversarial red team (`red_team/F05_second_cert_redteam_2026-10-03/`): own GPTA
+  simulator from Def. 1 re-read in arXiv v3, 70,000 exact spot evaluations, SURVIVES. F05 → INDEPENDENTLY_VERIFIED_CANDIDATE.
+- Part C ahead of level 8: `verification/check_definition.py` (stdlib, 14 negative controls), `verify_publication.sh`
+  (8 stages, manifest of 20 files, PASS last; 201 s locally), `.github/workflows/ps-l062-publication.yml`; C0
+  `HARVEST.md`; correction-note draft `manuscript/note.md`; `expert_review/AUTHOR_BRIEF.md`.
+- Level stays 7: level 8 needs the owner to read the published texts (IEEE/Wiley block the agent).

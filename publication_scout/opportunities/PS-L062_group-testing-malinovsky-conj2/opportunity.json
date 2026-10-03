@@ -13,7 +13,7 @@
  "created": "2026-10-03",
  "updated": "2026-10-03",
  "origin": "lead",
- "next_gate": "Level 8: owner reads the published IEEE TIT 72 (2026) 1142-1148 and ASMBI 36 (2020) bodies (agent gets IEEE 418 / Wiley 403) and a MathSciNet/zbMATH check, confirming no prior report and unchanged wording of Conjecture 2; level 9: clean-checkout gate green in CI (being built); level 10: correction note (draft in manuscript/)",
+ "next_gate": "Level 8 (owner, ~10 min): read the published IEEE TIT 72 (2026) 1142-1148 and ASMBI 36 (2020) bodies (agent gets IEEE 418 / Wiley 403) + MathSciNet/zbMATH, confirming no prior report and unchanged Conjecture 2 wording. Already done ahead of level 8: clean-checkout gate (verification/verify_publication.sh, workflow ps-l062-publication.yml; CI run on the 49ssgh PR), correction-note draft manuscript/note.md, HARVEST.md, AUTHOR_BRIEF.md",
  "canonical_paths": [],
  "findings": [
   {
@@ -48,7 +48,7 @@
    "id": "F05",
    "slug": "two-valued-family-region-theorem",
    "title": "N=7, p=(a x4, b x3): GPTA* - OPT >= a^2 b(1-a)(b-a) > 0 for all a<b in the range (computer-assisted exact interval proof)",
-   "label": "PROOF_DRAFT",
+   "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
    "date": "2026-10-03"
   },
   {
