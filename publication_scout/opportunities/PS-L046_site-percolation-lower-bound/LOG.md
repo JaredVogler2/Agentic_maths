@@ -1,0 +1,26 @@
+# PS-L046 log
+
+Append-only. One dated entry for every run that touched this folder: what was done, what was found (including
+negative results), commits, CI runs, and what is next.
+
+## 2026-10-03 (automated workflow run; orchestrator commits)
+- Did:
+  - Created the folder from the templates.
+  - Novelty gate: read vdBE 1996 in full via Ermakov's thesis; arXiv API (10+ queries); WebSearch; Riordan–Walters
+    2007, Georgakopoulos–Panagiotis 2021 and Virchenko–Cherkashin 2025 read in part. OpenAlex and Semantic Scholar
+    were rate-limited.
+  - Reproduced vdBE exactly (A0).
+  - Built the full-history growth-process comparison (A1), an exact-rational certificate (A2) and an exact-hull
+    cross-check (A3).
+  - Monte Carlo of p_c(L) (A4) and a gauge of the BBW route (A5).
+  - Brute-force history verifier (`verification/`).
+- Found:
+  - F02: the vdBE method gives exactly 0.5560829132.
+  - F01: certified p_c^site(Z^2) ≥ 0.556788 (proof draft).
+  - F03: the single-parent method is capped at 0.5567881; L-route ceiling ≈ 0.576 (MC); exact BBW route infeasible
+    (s ≈ 80 needed).
+  - No post-1996 rigorous lower bound found (OPEN_CONFIRMED_AS_OF_20261003, with the caveat that the citation APIs
+    were blocked).
+- Commits / CI: none (orchestrator commits).
+- Next: red-team the reduction lemma; forward-citation check; A6 multi-parent / adaptive exploration (K3: ≥ 0.5575
+  within 3 work blocks).

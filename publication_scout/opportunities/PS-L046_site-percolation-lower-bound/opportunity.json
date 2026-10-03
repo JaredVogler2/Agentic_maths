@@ -1,0 +1,47 @@
+{
+ "id": "PS-L046",
+ "slug": "site-percolation-lower-bound",
+ "title": "Rigorous lower bound for the square-lattice site percolation threshold (record 0.556, van den Berg-Ermakov 1996): full-history growth-process comparison certifies 0.556788",
+ "field": "Computational physics / rigorous numerics; percolation thresholds, Menshikov-Pelikh-van den Berg-Ermakov comparison, exact-rational certificates",
+ "tracks": [
+  "P"
+ ],
+ "status": "active",
+ "portfolio_role": "none",
+ "ladder_level": 4,
+ "label": "PROOF_DRAFT",
+ "created": "2026-10-03",
+ "updated": "2026-10-03",
+ "origin": "lead:PS-L046",
+ "next_gate": "Signal (§9.6). Level 5: independent replication from the written statement (done in part by red team: own exact certificate 0.556788, slack 1.6e-7); write the reduction lemma in full (history conditioning, every accepted vertex processed, missing children, root), state p_c(S)+p_c(S*)=1 + embedding explicitly, save exact certified boxes; forward-citation check of vdBE 1996 (owner: MathSciNet). Then A6 multi-parent exploration (target >= 0.5575).",
+ "canonical_paths": [],
+ "findings": [
+  {
+   "id": "F01",
+   "slug": "full-history-bound-0556788",
+   "label": "PROOF_DRAFT",
+   "path": "findings/F01_full-history-bound-0556788/FINDING.md",
+   "summary": "Full-history version of the vdBE growth-process comparison (history is a tree => exact BP; box post-fixed point) certifies p_c^site(Z^2) >= 0.556788 in exact rationals (vdBE method: 0.5560829)",
+   "title": "p_c^site(Z^2) >= 0.556788 via full-history vdBE comparison (computer-certified proof draft)",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F02",
+   "slug": "vdbe-0556-reproduced",
+   "label": "REPRODUCED_BASELINE",
+   "path": "findings/F02_vdbe-0556-reproduced/FINDING.md",
+   "summary": "All 13 vdBE table entries reproduced to 6 digits; brute force of Prop. 2.6 (1728 inequalities) gives the method's exact value 0.5560829132",
+   "title": "van den Berg-Ermakov 1996 bound reproduced exactly (0.5560829132)",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F03",
+   "slug": "method-ceilings",
+   "label": "OBSERVED_PATTERN",
+   "path": "findings/F03_method-ceilings/FINDING.md",
+   "summary": "Single-parent full-history method optimum 0.5567881 (exact hulls); MC p_c^site(L) ~ 0.424 so L-route ceiling ~0.576; exact BBW 1-independent route needs boxes s ~ 80 (infeasible)",
+   "title": "Ceilings of the available routes (growth method, L-lattice, exact BBW)",
+   "date": "2026-10-03"
+  }
+ ]
+}

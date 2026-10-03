@@ -30,3 +30,31 @@ arXiv API abs:"stable marriage" AND maximum AND "stable matchings" (metadata; no
 OpenAlex Thurber 2002 citing list (BLOCKED: rate limit after the work lookup).
 Not read: Thurber 2002 full text, Converse 1992 thesis, Gusfield-Irving 1989, Manlove 2013, the Ong et al. poster,
 the 2023 Biola project report.
+
+## Additions 2026-10-03 (novelty audit run v8tfe7; details in `NOVELTY_AUDIT_2026-10-03_v8tfe7.md`, raw search output in `novelty_audit_2026-10-03_v8tfe7/`)
+
+| # | authors | year | title | venue | id / URL | inspection | peer reviewed | relevance |
+|---|---|---|---|---|---|---|---|---|
+| S18 | R. W. Irving, P. Leather | 1986 | The complexity of counting stable marriages | SIAM J. Comput. 15:655-667 | doi:10.1137/0215048 | abstract (Crossref, zbMATH 0611.68015) + secondary (A005154, KOW, Cheng-Rosenbaum) | yes | rotation poset / ideals; IL family only for n = 2^t (1,2,10,268,195472); no odd-n construction |
+| S19 | D. Gusfield, R. W. Irving, P. Leather, M. Saks | 1987 | Every finite distributive lattice is a set of stable matchings for a small stable marriage instance | J. Combin. Theory Ser. A 44:304-309 | doi:10.1016/0097-3165(87)90037-9 | abstract + zbMATH review 0616.06009 (full text blocked: ScienceDirect challenge, CORE 403) | yes | size <= k^2-k+4 for a k-element LATTICE, <= n0^4/8; does NOT imply 2k+1-man realisation of H(2k^2;k,k+1) |
+| S20 | E. G. Thurber | 2002 | (= S8) | Discrete Math. 248:195-219 | doi:10.1016/S0012-365X(01)00194-7 | zbMATH review 0997.05002 + secondary; full text still unread (publisher blocked; Biola repository link dead) | yes | strict monotonicity + composition bounds (A357271) |
+| S21 | A. T. Benjamin, C. Converse, H. A. Krieger | 1995 | (= S9) | DAM 59:285-292 | doi:10.1016/0166-218X(95)80006-P | zbMATH review 0827.05004 | yes | Latin, even order only |
+| S22 | A. R. Karlin, S. Oveis Gharan, R. Weber | 2017/2018 | (= S12) | arXiv:1711.01032; STOC 2018 pp. 920-925, doi:10.1145/3188745.3188848 (per OEIS A005154) | https://arxiv.org/abs/1711.01032 | full text (sha256 cfa83be29dd2ded7...) | yes (conf.) | lower-bound survey; no small-n data |
+| S23 | C. Palmer, D. Pálvölgyi | 2020 | (= S13) | arXiv:2011.00915v2 | https://arxiv.org/abs/2011.00915 | full text (sha256 5848222ee06570ad...) + BIRS 22w2245 slides (full) | UNVERIFIED | tangled grid; poset <= n^2 elements; C. Thomas TG(n)=Ω(4.17^n) |
+| S24 | C. T. Cheng, W. Rosenbaum | 2020/2021 | Stable Matchings with Restricted Preferences: Structure and Complexity | arXiv:2008.08480v2 | https://arxiv.org/abs/2008.08480 | full text §1-2 (sha256 056159bc650c7d09...) | version-dependent | generic poset realisation with O(p+q) agents (4p single-colour); k-range O(kp); not compact enough to give 2k+1 |
+| S25 | C. Thomas | 2019 | A recurrence giving a lower bound for stable matchings | OEIS A005154 attachment | https://oeis.org/A005154/a005154.pdf | full text (sha256 073f4b563f741c54...) | no | IL recurrence asymptotics s≈2.280142 |
+| S26 | OEIS | — | A005154 a(n)=3a(n-1)^2-2a(n-2)^4 | OEIS | https://oeis.org/A005154 (`novelty_audit_2026-10-03_v8tfe7/A005154.txt`) | full text | no | IL power-of-2 lower bounds |
+| S27 | Y. Ishida | 2026 | (= S11) Regular anti-phase templates ... | arXiv:2607.10306v1 | https://arxiv.org/abs/2607.10306 | full text (sha256 042bd5b194c2b2c8...) | no | group templates; prime n gives exactly n; no large odd-n counts |
+| S28 | Y. Ishida | 2026 | A Quadratic Lower Bound for the Shield Number of the Stable Marriage Problem ... | arXiv:2609.17418v1 | https://arxiv.org/abs/2609.17418 | full text skim (sha256 9c863e094ffceda4...) | no | blocking pairs, not counts; also checked arXiv:2609.19237, 2607.03167 (irrelevant) |
+| S29 | C. En, Y. Faenza | 2025 | All finite lattices are stable matching lattices | arXiv:2504.17916v3 | https://arxiv.org/abs/2504.17916 | full text background (sha256 8d0c60641976e9f0...) | UNVERIFIED | GI 1989 realisation O(|X|^2) time; Blair 1984 |
+| S30 | M. Borodin et al. | 2021 | (= S10) Sequences of the Stable Matching Problem | arXiv:2201.00645 | https://arxiv.org/abs/2201.00645 | full text (sha256 fdad42b775ca9604...) | UNVERIFIED | Latin A069124 lower bounds only |
+| S31 | A. Fenoaltea et al. (authors UNVERIFIED_FROM_MEMORY) | 2021 | The Stable Marriage Problem: an Interdisciplinary Review from the Physicist's Perspective | arXiv:2103.11458 | https://arxiv.org/abs/2103.11458 | full text §5.3.1 (sha256 9c36a8747abce57e...) | UNVERIFIED | restates IL/Knuth/Thurber; Eilers f(4)=10 unique |
+| S32 | Semantic Scholar Graph API | 2026-10-03 | citations of Thurber 2002 (36), KOW (31), Palmer-Pálvölgyi (5), BCK (20), GILS (36), IL 1986 (250) | API | api.semanticscholar.org | metadata (2023-2026 items reviewed by title/abstract) | — | no new max-count constructions; OpenAlex BLOCKED (rate budget) |
+| S33 | J. Hidakatsu | 2016 | Structure of the Stable Marriage and Stable Roommate Problems and Applications (MA thesis, U. South Carolina) | thesis | https://people.math.sc.edu/czabarka/Theses/HidakatsuThesis.pdf | full text grep (sha256 ef1f50010cf8571a...) | no | irrelevant (k-optimal matchings) |
+
+Searches run (2026-10-03, run v8tfe7): 28 OEIS queries (helix diagonal and windows, 2848096, new-record variants with
+85/388/1790, fixed-k helix rows, keywords "two track", "rotation poset stable", "stable matchings", "stable marriage");
+5 arXiv API queries; about 12 web searches; zbMATH API (4 reviews); Semantic Scholar citations (6 seeds). No source contains
+85 (n=7), 388, 1790, 8048, 35525, 666498 or a helix/lag/two-track construction. Not read (blocked): full texts of
+IL 1986, GILS 1987, Thurber 2002, BCK 1995; Ong et al. poster (JSTOR); Weber 2020 thesis (proxy 502); "Eilers 2016"
+could not be identified (no such item found; OEIS cites Eilers 1999 ICC TR1999-2 via Thurber and an order-5 paper "in preparation").

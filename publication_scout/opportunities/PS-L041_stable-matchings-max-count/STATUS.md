@@ -74,3 +74,9 @@ question or M(6). Ladder stays 4 (this agent's own checks cannot raise it; F06 i
 
 High-value signal: 2026-10-03, F06 (helix family; certified 1790 / 8048 / 35525 / 666498 above published bounds),
 next milestone: red-team recount + proof of the family. MASTER_STATUS.md / report lines are left to the orchestrator.
+
+## Wave 3 update 2026-10-03 (Daily Discovery run, boundary-defect task)
+F09 (`findings/F09_swap-schedule-search/`, CANDIDATE_CONSTRUCTION): swap-schedule reformulation + annealing gives
+certified 420 (n = 9), 1855 (n = 11), 9936 (n = 13), 37622 (n = 15), all above F04/F06 and the published bounds
+(`verification/check_f09.py`: smp lattice + red-team DFS + red-team brute force for n <= 11, PASS). Boundary gadgets
+on a frozen helix gave no gain (negative, recorded in F09). Pending: red-team recount (next gate).

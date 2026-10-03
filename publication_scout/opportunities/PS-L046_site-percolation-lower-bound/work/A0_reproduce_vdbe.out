@@ -1,0 +1,20 @@
+Part 1: mu_hat of vdBE Prop. 2.10 at p = 0.444 vs pi_0.556 (paper Table, Sect. 4)
+  A1                 mu_hat=0.573647  pi_0.556=0.556000
+  A3                 mu_hat=0.602653  pi_0.556=0.556000
+  A1nA2              mu_hat=0.344268  pi_0.556=0.309136
+  A1nA3              mu_hat=0.335370  pi_0.556=0.309136
+  A1nA2nA3           mu_hat=0.195740  pi_0.556=0.171880
+  A1uA2              mu_hat=0.803026  pi_0.556=0.802864
+  A1uA3              mu_hat=0.840930  pi_0.556=0.802864
+  A1u(A2nA3)         mu_hat=0.713277  pi_0.556=0.693256
+  (A1nA2)uA3         mu_hat=0.751181  pi_0.556=0.693256
+  (A1nA2)u(A1nA3)    mu_hat=0.483898  pi_0.556=0.446392
+  (A1nA3)u(A2nA3)    mu_hat=0.475001  pi_0.556=0.446392
+  A1uA2uA3           mu_hat=0.930678  pi_0.556=0.912472
+  maj                mu_hat=0.623529  pi_0.556=0.583649
+  domination at p=0.444: True, min slack 1.622e-04, up-sets checked 18
+  critical p (mu_hat) in [0.4439170868, 0.4439170868] => lower bound 1-p* = 0.5560829132
+Part 2: brute force of Prop. 2.6 (2 configurations x 48 events x 18 up-sets)
+  p=0.444: inequalities checked 1728; min slack 1.622e-04 at conf I, E=('10', ('eta0', None), ('eta0', None)), A=[(0, 1, 0), (0, 1, 1), (1, 0, 0), (1, 0, 1), (1, 1, 0), (1, 1, 1)]
+  grid p=0.400..0.500 step 0.005, domination holds: 000000000111111111111
+  critical p (brute force, all 1248+ inequalities) in [0.4439170867, 0.4439170868] => lower bound 0.5560829132

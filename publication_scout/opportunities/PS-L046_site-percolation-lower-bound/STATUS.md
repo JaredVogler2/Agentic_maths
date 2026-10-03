@@ -1,0 +1,46 @@
+# PS-L046 status
+
+Track(s): P · Ladder level: 3 · Label: `PROOF_DRAFT` · Status: active · Role: none (GO queue) · Lead class
+(brief §5.1): C, rigorous numerics / certified constant bounds
+Responsible human: Jared Vogler · Conception record: `CONTRIBUTION_LOG.md`
+
+**Frozen statement (quote the source's wording):** van den Berg & Ermakov 1996, Theorem 2.1: "The critical
+probability for site percolation on the square lattice is larger than 0.556." Goal: a rigorous p_c^site(Z^2) ≥
+0.556 + δ. Any meaningful δ must beat the method's own value 0.5560829.
+
+**Why an agent can win here (§5):** the record rests on a hand-made 8-vertex comparison that its authors chose not
+to extend (Remark iv). Exact automated belief propagation over all histories, with rational certificates, is cheap.
+
+**Strongest prior art (with inspection level):** vdBE 1996 (full text, Ermakov thesis Ch. 2); Menshikov–Pelikh
+1989 (not read); Riordan–Walters 2007 (confidence intervals only; §I–II read); Oberly–Wierman 2024/25 (upper bounds;
+snippet and abstract). See `literature/SOURCES.md`.
+
+**Attack strategies:**
+* A0 reproduce vdBE: DONE (F02).
+* A1/A2 full-history single-parent comparison with box certificate: DONE, certified 0.556788 (F01). The method is
+  exhausted (F03.1).
+* A5 exact BBW 1-independent boxes: DEAD (F03.3).
+* A6 multi-parent / adaptive exploration with separator conditioning: NEXT.
+* A7 other comparison subgraphs of S* (ceiling ≈ 0.576 for L): idea only.
+
+**Kill criteria (pre-registered 2026-10-03):**
+* K1: a flaw in the F01 reduction ⇒ withdraw F01, PARK.
+* K2: a prior-art collision ⇒ PRIOR_ART_COLLISION.
+* K3: A6 fails to certify ≥ 0.5575 within 3 work blocks ⇒ stop extending; finish F01 as a short note or PARK.
+
+**High-value signal (brief §9.6):** none (small gain).
+
+**Evidence so far:**
+* `work/A0_reproduce_vdbe.out`, `work/A2_certify_box.out` (CERTIFIED 0.556788), `work/A3_polygon_float.out`.
+* `verification/check_histories_bruteforce.out`, `verification/manifest.sha256`.
+
+**Next gate:** red-team the reduction lemma and run the forward-citation check, then A6.
+
+**Human-only items:** none yet. A probabilist's review of the reduction lemma is needed before any external use.
+
+## Level history
+| date | from → to | why (evidence) |
+|---|---|---|
+| 2026-10-03 | 0 → 1 | Openness checked: no rigorous lower bound above 0.556 after 1996 (deep_dive §2; caveat: citation APIs blocked) |
+| 2026-10-03 | 1 → 2 | vdBE reproduced exactly (F02) |
+| 2026-10-03 | 2 → 3 | New signal: exact-rational certificate of p_c ≥ 0.556788 (F01) |

@@ -1,0 +1,133 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/LWoebGPEmAM83N2Ej/583JIlDAI</id>
+  <title>arXiv Query: search_query=abs:"stable matchings" AND abs:"maximum number"&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-10-03T20:30:06Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:%22stable+matchings%22+AND+abs:%22maximum+number%22&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>6</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2601.14195v2</id>
+    <title>A Minimax Perspective on Almost-Stable Matchings</title>
+    <updated>2026-09-02T14:29:46Z</updated>
+    <link href="https://arxiv.org/abs/2601.14195v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2601.14195v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Stability is crucial in matching markets, yet in many real-world settings - from hospital residency allocations to roommate assignments - full stability is either unachievable or comes at the cost of leaving agents unmatched. In these cases, algorithmicists and market designers face a critical question: how should instability be measured and distributed among participants? Existing approaches to "almost-stable" matchings focus on aggregate measures, minimising the number of blocking pairs or the count of agents involved in blocking pairs. However, these objectives can result in concentrated instability on a few agents, raising concerns about fairness and incentives to deviate. We introduce a fairness-oriented approach to approximate stability based on the minimax principle: we seek matchings that minimise the maximum number of blocking pairs any agent is in. Equivalently, we minimise the maximum number of agents that anyone has justified envy towards. This distributional objective protects the worst-off agents from bearing a disproportionate amount of instability.
+  We characterise the computational complexity of this notion across fundamental matching settings. Surprisingly, even very modest guarantees with respect to the distribution of instability prove computationally intractable: we show that it is NP-complete to decide whether a matching exists in which no agent is in more than one blocking pair, even when preference lists are bounded. This result applies to both Stable Roommates and maximum cardinality Stable Marriage. On the positive side, we provide polynomial-time algorithms when agents rank at most two others, and present approximation algorithms and integer programs for general settings. Our results map the algorithmic landscape and reveal fundamental trade-offs between distributional guarantees on justified envy and computational feasibility in matching market design.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-01-20T17:59:05Z</published>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Frederik Glitzner</name>
+    </author>
+    <author>
+      <name>David Manlove</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1910.07159v3</id>
+    <title>Envy-freeness and Relaxed Stability under lower quotas</title>
+    <updated>2020-05-16T12:01:01Z</updated>
+    <link href="https://arxiv.org/abs/1910.07159v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1910.07159v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider the problem of matchings under two-sided preferences in the presence of maximum as well as minimum quota requirements for the agents. This setting, studied as the Hospital Residents with Lower Quotas (HRLQ) in literature, models important real world problems like assigning medical interns (residents) to hospitals, and teaching assistants to instructors where a minimum guarantee is essential. When there are no minimum quotas, stability is the de-facto notion of optimality. However, in the presence of minimum quotas, ensuring stability and simultaneously satisfying lower quotas is not an attainable goal in many instances.
+  To address this, a relaxation of stability known as envy-freeness, is proposed in literature. In our work, we thoroughly investigate envy-freeness from a computational view point. Our results show that computing envy-free matchings that match maximum number of agents is computationally hard and also hard to approximate up to a constant factor. Additionally, it is known that envy-free matchings satisfying lower-quotas may not exist. To circumvent these drawbacks, we propose a new notion called relaxed stability. We show that relaxed stable matchings are guaranteed to exist even in the presence of lower-quotas. Despite the computational intractability of finding a largest matching that is feasible and relaxed stable, we give efficient algorithms that compute a constant factor approximation to this matching in terms of size.</summary>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-10-16T03:56:28Z</published>
+    <arxiv:comment>31 pages, 12 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.DS"/>
+    <author>
+      <name>Prem Krishnaa</name>
+    </author>
+    <author>
+      <name>Girija Limaye</name>
+    </author>
+    <author>
+      <name>Meghana Nasre</name>
+    </author>
+    <author>
+      <name>Prajakta Nimbhorkar</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1905.06626v3</id>
+    <title>Two-sided profile-based optimality in the stable marriage problem</title>
+    <updated>2020-09-11T07:03:23Z</updated>
+    <link href="https://arxiv.org/abs/1905.06626v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1905.06626v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the problem of finding "fair" stable matchings in the Stable Marriage problem with Incomplete lists (SMI). In particular, we seek stable matchings that are optimal with respect to profile, which is a vector that indicates the number of agents who have their first-, second-, third-choice partner, etc. In a rank maximal stable matching, the maximum number of agents have their first-choice partner, and subject to this, the maximum number of agents have their second-choice partner, etc., whilst in a generous stable matching $M$, the minimum number of agents have their $d$th-choice partner, and subject to this, the minimum number of agents have their $(d-1)$th-choice partner, etc., where $d$ is the maximum rank of an agent's partner in $M$. Irving et al. [18] presented an $O(nm^2\log n)$ algorithm for finding a rank-maximal stable matching, which can be adapted easily to the generous stable matching case, where $n$ is the number of men / women and $m$ is the number of acceptable man-woman pairs. An $O(n^{0.5}m^{1.5})$ algorithm for the rank-maximal stable matching problem was later given by Feder [7]. However these approaches involve the use of weights that are in general exponential in $n$. In this paper we present an $O(nm^2\log n)$ algorithm for finding a rank-maximal stable matching using a vector-based approach that involves weights that are polynomially-bounded in $n$. We conduct an empirical evaluation, and show how this approach has a far reduced memory requirement (an estimated $100$-fold improvement for instances with $100, 000$ men or women) when compared to Irving et al.'s algorithm above. Additionally, we show how to adapt our algorithm for the generous case. Finally, we examine the complexity of the problem of finding profile-based optimal stable matchings in the Stable Roommates problem (SR).</summary>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-05-16T09:53:23Z</published>
+    <arxiv:comment>40 pages including appendix, 16 figures, 6 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.DS"/>
+    <author>
+      <name>Frances Cooper</name>
+    </author>
+    <author>
+      <name>David Manlove</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1805.09887v4</id>
+    <title>Super-stability in the Student-Project Allocation Problem with Ties</title>
+    <updated>2020-08-03T15:30:28Z</updated>
+    <link href="https://arxiv.org/abs/1805.09887v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1805.09887v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Student-Project Allocation problem with lecturer preferences over Students (SPA-S) involves assigning students to projects based on student preferences over projects, lecturer preferences over students, and the maximum number of students that each project and lecturer can accommodate. This classical model assumes that each project is offered by one lecturer and that preference lists are strictly ordered. Here, we study a generalisation of SPA-S where ties are allowed in the preference lists of students and lecturers, which we refer to as the Student-Project Allocation problem with lecturer preferences over Students with Ties (SPA-ST). We investigate stable matchings under the most robust definition of stability in this context, namely super-stability. We describe the first polynomial-time algorithm to find a super-stable matching or to report that no such matching exists, given an instance of SPA-ST. Our algorithm runs in $O(L)$ time, where $L$ is the total length of all the preference lists. Finally, we present results obtained from an empirical evaluation of the linear-time algorithm based on randomly-generated SPA-ST instances. Our main finding is that, whilst super-stable matchings can be elusive when ties are present in the students' and lecturers' preference lists, the probability of such a matching existing is significantly higher if ties are restricted to the lecturers' preference lists.</summary>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-05-24T20:19:06Z</published>
+    <arxiv:comment>28 pages (including Appendix), 6 figures, 2 tables. A preliminary version of a part of this paper appeared in Proceedings of International Conference on Combinatorial Optimisation and Applications (COCOA) 2018. This paper has been accepted for publication in a special issue of Journal of Combinatorial Optimisation featuring selected papers from COCOA 2018</arxiv:comment>
+    <arxiv:primary_category term="cs.DS"/>
+    <author>
+      <name>Sofiat Olaosebikan</name>
+    </author>
+    <author>
+      <name>David Manlove</name>
+    </author>
+    <arxiv:doi>10.1007/978-3-030-04651-4_24</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/978-3-030-04651-4_24" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1804.09156v2</id>
+    <title>Robust and Approximately Stable Marriages under Partial Information</title>
+    <updated>2018-10-06T22:51:28Z</updated>
+    <link href="https://arxiv.org/abs/1804.09156v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1804.09156v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the stable marriage problem in the partial information setting where the agents, although they have an underlying true strict linear order, are allowed to specify partial orders. Specifically, we focus on the case where the agents are allowed to submit strict weak orders and we try to address the following questions from the perspective of a market-designer: i) How can a designer generate matchings that are robust? ii) What is the trade-off between the amount of missing information and the "quality" of solution one can get? With the goal of resolving these questions through a simple and prior-free approach, we suggest looking at matchings that minimize the maximum number of blocking pairs with respect to all the possible underlying true orders as a measure of "quality", and subsequently provide results on finding such matchings.
+  In particular, we first restrict our attention to matchings that have to be stable with respect to at least one of the completions and show that in this case arbitrarily filling-in the missing information and computing the resulting stable matching can give a non-trivial approximation factor for our problem in certain cases. We complement this result by showing that, even under severe restrictions on the preferences of the agents, the factor obtained is asymptotically tight in many cases. We then investigate a special case, where only agents on one side provide strict weak orders and all the missing information is at the bottom of their preference orders, and show that here the negative result mentioned above can be circumvented in order to get a much better approximation factor; this result, too, is tight in many cases. Finally, we move away from the restriction mentioned above and show a general hardness of approximation result and also discuss one possible approach that can lead us to a near-tight approximation bound.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-04-24T17:21:52Z</published>
+    <arxiv:comment>Fixed typos and improved the writing</arxiv:comment>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Vijay Menon</name>
+    </author>
+    <author>
+      <name>Kate Larson</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1711.01032v2</id>
+    <title>A Simply Exponential Upper Bound on the Maximum Number of Stable Matchings</title>
+    <updated>2017-11-08T05:50:38Z</updated>
+    <link href="https://arxiv.org/abs/1711.01032v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1711.01032v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Stable matching is a classical combinatorial problem that has been the subject of intense theoretical and empirical study since its introduction in 1962 in a seminal paper by Gale and Shapley. In this paper, we provide a new upper bound on $f(n)$, the maximum number of stable matchings that a stable matching instance with $n$ men and $n$ women can have. It has been a long-standing open problem to understand the asymptotic behavior of $f(n)$ as $n\to\infty$, first posed by Donald Knuth in the 1970s. Until now the best lower bound was approximately $2.28^n$, and the best upper bound was $2^{n\log n- O(n)}$. In this paper, we show that for all $n$, $f(n) \leq c^n$ for some universal constant $c$. This matches the lower bound up to the base of the exponent. Our proof is based on a reduction to counting the number of downsets of a family of posets that we call "mixing". The latter might be of independent interest.</summary>
+    <category term="cs.DM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-11-03T05:55:38Z</published>
+    <arxiv:primary_category term="cs.DM"/>
+    <author>
+      <name>Anna R. Karlin</name>
+    </author>
+    <author>
+      <name>Shayan Oveis Gharan</name>
+    </author>
+    <author>
+      <name>Robbie Weber</name>
+    </author>
+  </entry>
+</feed>

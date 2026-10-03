@@ -1,0 +1,39 @@
+HAND	n3_identical	3	1	1	1
+HAND	n3_cyclic_latin	3	3	3	3
+HAND	n2_textbook	2	2	2	-
+FORMAT	helix_n3	3	3	pref_lists=3	rank_vectors=1	rank_men_only=3	rank_women_only=1	blocks_swapped=3
+FORMAT	helix_n5	5	16	pref_lists=16	rank_vectors=4	rank_men_only=4	rank_women_only=5	blocks_swapped=16
+FORMAT	helix_n7	7	81	pref_lists=81	rank_vectors=4	rank_men_only=8	rank_women_only=7	blocks_swapped=81
+FORMAT	F03_n7_85	7	85	pref_lists=85	rank_vectors=6	rank_men_only=5	rank_women_only=5	blocks_swapped=85
+FORMAT	ong2025_n7	7	81	pref_lists=81	rank_vectors=3	rank_men_only=6	rank_women_only=6	blocks_swapped=81
+NEGCTRL	helix_n3	3	3	changed 5/6	M3:swap(1,2)->1;M2:swap(2,1)->2;W3:swap(2,1)->2;M3:swap(2,3)->3;M3:swap(1,3)->1;M3:swap(2,1)->1
+NEGCTRL	helix_n5	5	16	changed 6/6	M3:swap(3,5)->9;M3:swap(2,1)->13;W4:swap(3,1)->7;M1:swap(3,5)->8;W4:swap(2,5)->10;W4:swap(2,3)->10
+NEGCTRL	helix_n7	7	81	changed 6/6	M3:swap(2,7)->19;M5:swap(7,5)->58;M5:swap(1,5)->28;M4:swap(1,3)->58;M6:swap(2,7)->62;M6:swap(4,1)->33
+NEGCTRL	helix_n9	9	388	changed 6/6	W8:swap(9,4)->319;W7:swap(5,2)->268;M1:swap(6,1)->187;M8:swap(4,7)->187;M3:swap(8,9)->345;M5:swap(1,7)->105
+NEGCTRL	F03_n7_85	7	85	changed 6/6	M2:swap(6,2)->36;M7:swap(5,4)->72;W2:swap(1,6)->25;M6:swap(6,3)->44;W7:swap(2,7)->28;M3:swap(3,2)->69
+NEGCTRL	F03_n7_83_superseded	7	83	changed 6/6	W2:swap(1,6)->25;W1:swap(3,2)->65;M5:swap(3,1)->67;M7:swap(6,4)->52;M1:swap(1,6)->21;W2:swap(5,6)->64
+NEGCTRL	F04_n9	9	388	changed 6/6	M2:swap(1,7)->105;W4:swap(7,8)->340;W4:swap(9,6)->248;M2:swap(7,6)->340;W8:swap(6,3)->229;W6:swap(5,1)->229
+NEGCTRL	helix_n11	11	1790	changed 6/6	W7:swap(5,7)->1455;M7:swap(10,11)->1672;W8:swap(7,1)->776;M1:swap(7,10)->1171;M6:swap(2,10)->1629;M11:swap(4,9)->648
+NEGCTRL	helix_n13	13	8048	changed 6/6	M2:swap(2,3)->7619;W2:swap(9,13)->5906;W5:swap(13,11)->7535;M12:swap(2,3)->7344;W7:swap(1,6)->5321;M5:swap(4,10)->3388
+NEGCTRL	helix_n15	15	35525	changed 6/6	W15:swap(10,3)->17526;M8:swap(12,14)->33094;M5:swap(13,8)->20798;M10:swap(3,8)->19000;W11:swap(4,10)->18563;W1:swap(11,12)->32457
+NEGCTRL	ong2025_n7	7	81	changed 6/6	M3:swap(7,2)->22;W6:swap(2,7)->15;M2:swap(1,2)->76;M6:swap(3,7)->33;W7:swap(3,6)->37;W7:swap(3,1)->67
+NEGCTRL	ong2025_n9	9	365	changed 6/6	M6:swap(6,1)->180;M2:swap(7,2)->107;M8:swap(4,9)->144;W2:swap(3,2)->310;M1:swap(1,4)->270;M3:swap(3,4)->328
+NEGCTRL	ong2025_n11	11	1690	changed 6/6	W9:swap(2,10)->122;M8:swap(9,4)->963;W8:swap(6,8)->1271;W10:swap(4,6)->1301;M10:swap(4,6)->1318;W7:swap(8,2)->539
+NEGCTRL	ong2025_n13	13	7123	changed 6/6	W7:swap(2,5)->5539;W11:swap(2,13)->592;W11:swap(11,1)->1046;M10:swap(11,1)->2037;W7:swap(9,12)->5276;W6:swap(12,6)->3382
+NEGCTRL	ong2025_n15	15	27059	changed 5/6	M11:swap(12,3)->6800;W5:swap(6,7)->23628;W10:swap(15,14)->27059;M13:swap(6,11)->15163;M7:swap(4,9)->16939;M2:swap(7,13)->12339
+NEGCTRL_TOP2_M1	helix_n3	3	3	2	changed
+NEGCTRL_TOP2_M1	helix_n5	5	16	14	changed
+NEGCTRL_TOP2_M1	helix_n7	7	81	76	changed
+NEGCTRL_TOP2_M1	helix_n9	9	388	374	changed
+NEGCTRL_TOP2_M1	F03_n7_85	7	85	80	changed
+NEGCTRL_TOP2_M1	F03_n7_83_superseded	7	83	66	changed
+NEGCTRL_TOP2_M1	F04_n9	9	388	374	changed
+NEGCTRL_TOP2_M1	helix_n11	11	1790	1748	changed
+NEGCTRL_TOP2_M1	helix_n13	13	8048	7916	changed
+NEGCTRL_TOP2_M1	helix_n15	15	35525	35096	changed
+NEGCTRL_TOP2_M1	ong2025_n7	7	81	81	UNCHANGED
+NEGCTRL_TOP2_M1	ong2025_n9	9	365	346	changed
+NEGCTRL_TOP2_M1	ong2025_n11	11	1690	1624	changed
+NEGCTRL_TOP2_M1	ong2025_n13	13	7123	7123	UNCHANGED
+NEGCTRL_TOP2_M1	ong2025_n15	15	27059	26686	changed
+RANDOM_AGREE	60 random instances n in 3..7: clingo == pysat == brute on all
