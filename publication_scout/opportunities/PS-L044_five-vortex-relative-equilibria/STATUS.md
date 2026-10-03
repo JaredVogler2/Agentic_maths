@@ -1,6 +1,6 @@
 # PS-L044 status
 
-Track(s): P · Ladder level: 1 · Label: `PRIOR_ART_COLLISION` · Status: active · Role: exploratory (high-ceiling
+Track(s): P · Ladder level: 1 · Label: `PRIOR_ART_COLLISION` · Status: killed · Role: none (was high-ceiling
 probe) · Lead class (brief §5.1): complete classification with computer-assisted proof
 Responsible human: Jared Vogler · Conception record: `CONTRIBUTION_LOG.md` (not used; track P)
 
@@ -39,3 +39,5 @@ finding.
 | date | from → to | why (evidence) |
 |---|---|---|
 | 2026-10-03 | 0 → 1 | openness check written (deep_dive.md §2): PRIOR_ART_COLLISION (Wang 2026, Faugère-Svartz 2012) |
+
+**Decision 2026-10-03 (orchestrator, run ajtslt): KILL** by kill criterion 1 (exact classification published: Wang arXiv:2610.00358, 2026-09-30; Faugère–Svartz ISSAC 2012). What survives: F01 (ball-arithmetic Krawczyk certificates of the five classes and certified Morse indices 0,0,1,2,3; with Wang's completeness and Roberts 2013 only the pentagon and centred square are stable, i.e. Kim's Remark 1.5 holds), blindly REPLICATED by a second method (`red_team/REPLICATION_2026-10-03.md`; also N = 6 float search + certificates: 8 classes, stable = centred pentagon and hexagon, not a completeness claim). Novelty class of F01: certified verification of a known claim (corollary level, not a standalone paper). Lesson: two AI-assisted preprints on this exact question appeared in Sept 2026 (Kim; Wang); the area is contested.

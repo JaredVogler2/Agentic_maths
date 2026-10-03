@@ -6,7 +6,7 @@
 > n = 3 and the theorem statements do not depend on it. The current statements are in the write-up and F06/F07.
 
 
-Opportunity: PS-L025 · Date found: 2026-10-03 · Label: `PROOF_DRAFT` · Track(s): P
+Opportunity: PS-L025 · Date found: 2026-10-03 · Label: `INDEPENDENTLY_VERIFIED_CANDIDATE` (was `PROOF_DRAFT`; 2026-10-03 ajtslt: blind C8 reconstruction, F07 referee NO_GAP, CI gate run 37140337785) · Track(s): P
 
 ## Claim
 Setting: no-station bucket brigade, constant speeds, instantaneous walk-back, blocking (ADLM 2026, Sec. 1.2).

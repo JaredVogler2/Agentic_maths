@@ -16,3 +16,5 @@ negative results), commits, CI runs, and what is next.
 - Commits / CI: none (orchestrator commits).
 - Next: recommendation STOP; optional certified Morse-index finding, then park/kill.
 - Evidence: single model family (correlated).
+
+* 2026-10-03 run claude/jolly-faraday-ajtslt (high-ceiling probe, 3 agents): folder created; openness check found PRIOR_ART_COLLISION (Wang arXiv:2610.00358, exact 5-class classification, script re-run 6.4 s PASS; Faugère–Svartz 2012); F01 certified Morse indices (VERIFIED_FINITE_RESULT, certified verification of a known claim); F02 multistart rediscovery (OBSERVED_PATTERN); blind replication by a different method REPLICATED all claims. Probe outcome: no signal (prior art). KILLED.

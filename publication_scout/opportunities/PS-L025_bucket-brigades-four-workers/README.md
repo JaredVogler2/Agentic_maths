@@ -1,8 +1,10 @@
 # PS-L025 Bucket brigades with four or more workers: asymptotic dynamics
 
+> **2026-10-03 update (run ajtslt): level 9, `APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW`.** Statement fidelity FAITHFUL_WITH_QUALIFIERS; Theorem A′ refereed NO_GAP; novelty re-audit found no prior art; one-command gate `verification/verify_publication.sh` green in Actions (run 37140337785, commit fb14b7b). Scope: four workers, constant speeds, instantaneous walk-back, v1 > v2 ≥ v3 ≥ v4 with v2 > v4 (excludes v2 = v3 = v4 and v1 = v2). Next: expert-review package (Part C C10-C13).
+
 > **2026-10-03 update (run v7iv3b): level 6, `INDEPENDENTLY_VERIFIED_CANDIDATE`; self-contained write-up in [manuscript/THEOREM_A_WRITEUP.md](manuscript/THEOREM_A_WRITEUP.md); Theorem A′ for weak ties ([F07](findings/F07_theorem-a-prime-weak-ties/FINDING.md)).** Blind C8 reconstruction and comparison found no gap in Theorem A (n = 4, v1>v2>v3>v4); all four exceptional orbits always exist ([F06](findings/F06_exactly-four-exceptional-orbits/FINDING.md)); no prior art among the forward citations. Next: a self-contained write-up (level 6).
 
-**Status:** active · **Track(s):** P · **Ladder level:** 3 · **Label:** `OBSERVED_PATTERN` · **Portfolio role:** none
+**Status:** active · **Track(s):** P · **Ladder level:** 9 · **Label:** `APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW` · **Portfolio role:** primary
 
 ## The question
 For the Bartholdi-Eisenstein no-station bucket brigade (constant speeds v_1..v_n, blocking, instantaneous

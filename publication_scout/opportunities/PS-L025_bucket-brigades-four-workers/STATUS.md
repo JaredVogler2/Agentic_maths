@@ -1,6 +1,6 @@
 # PS-L025 status
 
-Track(s): P · Ladder level: 6 · Label: `INDEPENDENTLY_VERIFIED_CANDIDATE` (Theorem A, F03; write-up manuscript/THEOREM_A_WRITEUP.md; human reading pending) · Status: active · Role: primary · Lead class
+Track(s): P · Ladder level: 9 · Label: `APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW` (Theorem A, F06, A′; write-up manuscript/THEOREM_A_WRITEUP.md frozen at fb14b7b; gate run 37140337785 green; human reading pending) · Status: active · Role: primary (finish slot) · Lead class
 (brief §5.1): explicit open problem in a small community; exact piecewise-affine dynamics (computer-assisted case analysis)
 Responsible human: Jared Vogler · Conception record: `CONTRIBUTION_LOG.md`
 
@@ -41,7 +41,9 @@ unchecked. The red-team pass is evidence for level 4, but the ladder was left at
 
 **C8 blind reconstruction (2026-10-03, run v7iv3b):** red_team/C8_BLIND_RECONSTRUCTION_2026-10-03.md. A blind agent (did not read the proof) re-derived the map and proved Theorem A from scratch, verdict NO_GAP; exact-rational test of 4048 orbits over 16 speed vectors: 3013 standard cycle, 1003 exact landing on exceptional orbits, 32 near-tie orbits unresolved within 3000 steps (all exactly off their face candidate, consistent with the theorem). A comparison agent found the two proofs agree step by step (NO_GAP), hand-derived the one-zero-gap face map, replaced the from-memory Eneström–Kakeya citation by an elementary proof, and proved all four exceptional orbits always exist (F06). Forward-citation check (literature/FORWARD_CITATIONS_2026-10-03.md): 0 citers of ADLM in Semantic Scholar and OpenAlex; no n >= 4 prior art; K1 not met. All checks are one model family (correlated).
 
-**Next gate:** level 6: one self-contained write-up of Theorem A with F06 ("exactly four"); level 7: statement-fidelity check and a committed CAS/Lean certificate of the face polynomials. Superseded gate: independent re-derivation (red-team agent or human) of Theorem A's proof (F03), plus a citation-index
+**Run ajtslt (2026-10-03, level 6 → 9):** statement fidelity FAITHFUL_WITH_QUALIFIERS (red_team/STATEMENT_FIDELITY_2026-10-03.md; required edits applied to the write-up: no "resolves", exclusions v2=v3=v4 and v1=v2 named, ADLM Sec 3.1 is experimental, Sec 3-8 scope); F07 referee NO_GAP (red_team/REFEREE_F07_2026-10-03.md); novelty re-audit by substance: no prior art for Theorem A, F06, A′, F05 (literature/NOVELTY_REAUDIT_2026-10-03.md: 371 forward citers of BE96/BBE99 screened, zbMATH, Lim 2005 thesis, Childress 2005 notes = informal prior form of the reset map, now cited); one-command gate verification/verify_publication.sh (SPEC.md, stdlib-only check_minimal.py, 10 negative controls all rejected, manifest) green in Actions run 37140337785 on fb14b7b. Kill criterion 1 not met.
+
+**Next gate:** levels 10-11: manuscript (C10), expert packet (C11), author brief, venue fit, handoff checklist; tag `ps-l025-expert-review-v1` at fb14b7b (owner). Earlier gate (done): level 6: one self-contained write-up of Theorem A with F06 ("exactly four"); level 7: statement-fidelity check and a committed CAS/Lean certificate of the face polynomials. Superseded gate: independent re-derivation (red-team agent or human) of Theorem A's proof (F03), plus a citation-index
 forward-citation check of arXiv:2604.17127; done when a written red-team report finds no unrepairable gap and no
 prior art.
 
@@ -56,3 +58,6 @@ prior art.
 | 2026-10-03 | 3 → 4 | survived adversarial attack: earlier red team + comparison agent tried to break the weakest step (face polynomials) with 400 exact speed vectors, 0 mismatches |
 | 2026-10-03 | 4 → 5 | independently reproduced: blind C8 reconstruction from the definitions (own map, own proof, own exact-rational code), NO_GAP |
 | 2026-10-03 | 5 → 6 | mechanism stated precisely: self-contained write-up (manuscript/THEOREM_A_WRITEUP.md) with every step proved or exactly certified; certificate script verification/theorem_a_certificates.py PASS; hostile referee (red_team/REFEREE_WRITEUP_2026-10-03.md) found no fatal or major issue and listed 10 minor ones, all fixed (uniqueness of blocking motion now proved, fidelity scope stated); new F07 (Theorem A′, ties) not yet refereed |
+| 2026-10-03 | 6 → 7 | proof + certificates adequate: F07 refereed NO_GAP with own exact code; statement-fidelity check FAITHFUL_WITH_QUALIFIERS, required edits applied (run ajtslt) |
+| 2026-10-03 | 7 → 8 | novelty re-audited for this discovery by substance (literature/NOVELTY_REAUDIT_2026-10-03.md): APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW for Theorem A, F06, A′, F05; F02 PARTIAL_PRIOR_ART |
+| 2026-10-03 | 8 → 9 | clean-checkout reproduction package: verification/verify_publication.sh, Actions run 37140337785 green on fb14b7b05a5f |

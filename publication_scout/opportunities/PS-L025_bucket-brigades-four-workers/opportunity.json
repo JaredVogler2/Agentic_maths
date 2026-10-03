@@ -8,16 +8,24 @@
  ],
  "status": "active",
  "portfolio_role": "primary",
- "ladder_level": 6,
- "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
+ "ladder_level": 9,
+ "label": "APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW",
  "created": "2026-10-03",
  "updated": "2026-10-03",
  "origin": "lead",
- "next_gate": "Level 7: second independent referee of the revised write-up (incl. Theorem A' and the uniqueness proof of the blocking motion), statement-fidelity sign-off, then a CI gate running verification/theorem_a_certificates.py; human expert reading before level 8+.",
+ "next_gate": "Level 10-11 (Part C C10-C13): manuscript/MANUSCRIPT.md, expert_review/EXPERT_REVIEW_PACKET.md, AUTHOR_BRIEF.md, VENUE_FIT.md, HANDOFF_CHECKLIST.md on frozen commit fb14b7b (gate run 37140337785 green); then owner: tag + expert review + bibliographic check of blocked sources.",
  "canonical_paths": [
   "manuscript/THEOREM_A_WRITEUP.md",
   "red_team/REFEREE_WRITEUP_2026-10-03.md",
-  "verification/theorem_a_certificates.py"
+  "verification/theorem_a_certificates.py",
+  "verification/verify_publication.sh",
+  "verification/manifest.sha256",
+  "verification/SPEC.md",
+  "verification/check_minimal.py",
+  ".github/workflows/ps-l025-publication.yml (repo root)",
+  "red_team/STATEMENT_FIDELITY_2026-10-03.md",
+  "red_team/REFEREE_F07_2026-10-03.md",
+  "literature/NOVELTY_REAUDIT_2026-10-03.md"
  ],
  "findings": [
   {
@@ -41,9 +49,9 @@
   {
    "id": "F03",
    "slug": "decreasing-speeds-standard-cycle",
-   "label": "PROOF_DRAFT",
+   "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
    "path": "findings/F03_decreasing-speeds-standard-cycle/FINDING.md",
-   "summary": "Proof draft: for v1>v2>v3>v4 every orbit reaches the standard 4-cycle or lands on one of at most four exceptional periodic orbits; general n reduced to an expansion lemma (numerically true n<=7)",
+   "summary": "Proof draft: for v1>v2>v3>v4 every orbit reaches the standard 4-cycle or lands on one of at most four exceptional periodic orbits; general n reduced to an expansion lemma (numerically true n<=7) [superseded in part by F06 (exactly four) and the write-up]",
    "title": "Fastest-to-slowest four-worker teams: standard 4-cycle or one of at most four exceptional orbits (proof draft)",
    "date": "2026-10-03"
   },
@@ -69,14 +77,14 @@
    "id": "F06",
    "slug": "exactly-four-exceptional-orbits",
    "title": "For every v1>v2>v3>v4 all four exceptional periodic orbits exist (Theorem A holds with 'exactly four')",
-   "label": "PROOF_DRAFT",
+   "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
    "date": "2026-10-03"
   },
   {
    "id": "F07",
    "slug": "theorem-a-prime-weak-ties",
    "title": "Theorem A' for v1>v2>=v3>=v4, v2>v4 (four exceptional orbits, three when v3=v4); v2=v3=v4 has a neutral family",
-   "label": "PROOF_DRAFT",
+   "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
    "date": "2026-10-03"
   }
  ]
