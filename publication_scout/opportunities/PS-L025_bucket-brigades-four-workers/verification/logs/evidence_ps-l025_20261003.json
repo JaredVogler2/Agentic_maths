@@ -1,0 +1,118 @@
+{
+  "opportunity": "PS-L025_bucket-brigades-four-workers",
+  "claim": "Theorem A (n=4, v1>v2>v3>v4) and Theorem A' (v1>v2>=v3>=v4, v2>v4): every orbit reaches the standard 4-cycle or lands exactly on one of the exceptional periodic orbits (manuscript/THEOREM_A_WRITEUP.md)",
+  "status": "PASS",
+  "failed_stage": null,
+  "commit": "1cbbafe7aeb16ce9ddc5fef0970a3d4ad30edf15",
+  "worktree_dirty_in_opportunity": true,
+  "utc_finished": "2026-10-03T16:34:07Z",
+  "runtime_seconds": 31,
+  "toolchain": {
+    "python3": "3.11.15",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "platform": "Linux-6.18.44-fc-v64-x86_64-with-glibc2.39"
+  },
+  "stages": [
+    {
+      "stage": "S0_dependency_pins",
+      "result": "PASS",
+      "seconds": 1,
+      "checked": "8 tools; sympy 1.14.0, mpmath 1.3.0; check_minimal.py stdlib-only (4 import lines)"
+    },
+    {
+      "stage": "S1_theorem_a_certificates",
+      "result": "PASS",
+      "seconds": 13,
+      "checked": "26 count assertions (3000 C0 resets, 11 face maps, 11 return maps, 44 positivity certs, 1194 true-map orbits, 6372 regime points, 14482 Lemma 1/2 steps, 5 planted errors rejected)"
+    },
+    {
+      "stage": "S2_verify_all",
+      "result": "PASS",
+      "seconds": 1,
+      "checked": "V1 3000 + V2 3000 + V3 4 + V4 13 + V5 4 + V6 13 + V7 12000 objects; V1/V4/V7 controls rejected"
+    },
+    {
+      "stage": "S3_check_minimal",
+      "result": "PASS",
+      "seconds": 1,
+      "checked": "2000 resets, 98 speed vectors x (standard cycle, x*), 387 exceptional orbits + 387 return maps, 736 decided orbits (0 undecided), 9 scope points"
+    },
+    {
+      "stage": "S4_negative_controls",
+      "result": "PASS",
+      "seconds": 15,
+      "checked": "10 controls rejected: 7 check_minimal mutations (incl. 60/60 perturbed orbits), mutated sympy script, perturbed F02 cycle, tampered write-up"
+    },
+    {
+      "stage": "S5_manifest",
+      "result": "PASS",
+      "seconds": 0,
+      "checked": "8/8 files hash-identical"
+    },
+    {
+      "stage": "S6_evidence",
+      "result": "PASS",
+      "seconds": 0,
+      "checked": "evidence JSON"
+    }
+  ],
+  "counts": {
+    "python3": "3.11.15",
+    "cert C0 resets compared (min formula vs event simulation)": 3000,
+    "cert C1 face step maps derived and checked": 11,
+    "cert C2 return maps (class x phase) with verified charpoly": 11,
+    "cert C3 identities": 5,
+    "cert C4 exceptional orbits (symbolic)": 4,
+    "cert C4 hand positivity decompositions verified": 7,
+    "cert C4 identities": 1,
+    "cert C4 orbit gaps proved positive": 28,
+    "cert C4T gaps vanishing exactly as predicted (O_adj at v3 = v4)": 4,
+    "cert C4T tie-face certificates (positive)": 70,
+    "cert C5 exceptional orbits checked with the true map": 960,
+    "cert C5 orbit steps checked for Lemma 1/Lemma 2": 4962,
+    "cert C5 regime points (face matrix == true map)": 4805,
+    "cert C5 speed vectors": 240,
+    "cert C5N exceptional orbits checked with the true map": 160,
+    "cert C5N orbit steps checked for Lemma 1/Lemma 2": 3063,
+    "cert C5N regime points (face matrix == true map)": 1132,
+    "cert C5N speed vectors": 40,
+    "cert C5T exceptional orbits checked with the true map": 74,
+    "cert C5T orbit steps checked for Lemma 1/Lemma 2": 6457,
+    "cert C5T regime points (face matrix == true map)": 435,
+    "cert C5T speed vectors": 21,
+    "cert C6 example orbits": 4,
+    "cert C6 tie-family points (scope remark)": 39,
+    "cert C7 negative controls rejected": 5,
+    "cert positivity certificates (alpha,beta,gamma substitution)": 44,
+    "verify_all_V1_pairs": 3000,
+    "verify_all_V4_cycles": 13,
+    "verify_all_V7_steps": 12000,
+    "verify_all_V1_noblocking_disagreements": 811,
+    "verify_all_V7_negctl_decreases": 15,
+    "min Schur-Cohn self-tests": 5,
+    "min M1 resets: closed form == event simulation": 2000,
+    "min M2 speed vectors with exact standard 4-cycle": 98,
+    "min M3 balanced fixed point == ADLM p.3 formula": 98,
+    "min M3 degenerate O_adj (v3 = v4) on the standard cycle": 5,
+    "min M3 exceptional orbits exact (true map, event sim, zero sets, min period)": 387,
+    "min M4 return maps: affine, charpoly = (lam-1)chi, chi expanding (exact Schur-Cohn)": 387,
+    "min M5 orbits landing exactly on an exceptional orbit": 1,
+    "min M5 orbits reaching the standard cycle": 735,
+    "min M5 reset steps checked for Lemma 1": 3872,
+    "min M6 neutral-family points at v=(2,1,1,1) (scope: v2=v3=v4 excluded)": 9,
+    "negative_controls_rejected": 10,
+    "manifest_files_ok": 8
+  },
+  "sha256_manifest_files": {
+    "../manuscript/THEOREM_A_WRITEUP.md": "41e1e71445bf88c9eb69908173168d76c02a4fbfe7d63b6731ed37d7c237c0af",
+    "theorem_a_certificates.py": "6c6e8a13d247994dc8be1cac708f2c668e52dbd0cb31fc425adc37e6e67ad0c4",
+    "verify_all.py": "7407a53a2f5cf4cc7f1ccc562cfad1acb2177d64aed8202911c68a82739fcd11",
+    "event_sim.py": "fcd365f8646a4ab4ef1858b659a147d09b0fcd2ea09bfbd498f17dadf0a1d69d",
+    "check_minimal.py": "5737d93e108166693d59895eb9b0cd2148ec5299d01f7c0dbf508e2b9483e088",
+    "SPEC.md": "f48281fb985b0e63ccacb9346e79bea3b6faeaabece10dc3e814a9fde701fb19",
+    "verify_publication.sh": "89c84688e81c2b14b10622cfd746aef4e79d2bc52fa08be7d59164a8af2b45ca",
+    "../work/A1_exact_reset_map/certified_cycles4.json": "78d63b4855c64d8106c9bdbb8d5d5d5a4525422eaac9c3045991361ffe90974e"
+  },
+  "scope_note": "computational gate only; hand proofs, novelty and statement fidelity are not checked; all checkers were written by AI agents of one model family (correlated evidence)"
+}

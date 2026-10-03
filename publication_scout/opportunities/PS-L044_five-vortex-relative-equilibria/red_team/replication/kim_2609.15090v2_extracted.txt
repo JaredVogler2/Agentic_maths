@@ -1,0 +1,685 @@
+
+Classification of Stationary Configurations of Four Identical Point Vortices
+  // Restore the saved color scheme preference, or
+  // enact the browser preference if "automatic", 
+  // without expecting DOM load to have completed.
+  //
+  // Also restore any saved readingmode and ToC display preferences.
+  function initializeReadingPreferences() {
+    let saved_theme = localStorage.getItem("ar5iv_theme") || "automatic";
+    if (saved_theme === "automatic") {
+      if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        saved_theme = "dark";
+      }
+    }
+    if (saved_theme == "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+    const tocDisplay = localStorage.getItem('arxiv_html_paper_toc_display');
+    if (tocDisplay) {
+      document.documentElement.setAttribute("data-toc-display", tocDisplay);
+    }
+    const readingMode = localStorage.getItem('arxiv_html_paper_reading_mode');
+    if (readingMode) {
+      document.documentElement.setAttribute("data-reading-mode", readingMode);
+    }
+    // Pre-apply spinout-banner dismissal here, before the banner paints, so it
+    // never flashes in only to be hidden later by the deferred arxiv-header.js.
+    // Key matches arxiv-header.js: "arxiv-banner-dismissed:" + data-banner-name.
+    if (localStorage.getItem('arxiv-banner-dismissed:spinout-nonprofit')) {
+      document.documentElement.setAttribute("data-banner-dismissed", "");
+    }
+  }
+  // Run as soon as JS starts, to minimize repainting
+  initializeReadingPreferences();
+  /* Banner pre-dismissal (set above before paint -> no flash-then-hide) and
+     reading-mode chrome hiding. */
+  html[data-banner-dismissed] .ds-announcement { display: none; }
+  html[data-reading-mode="enabled"] .ds-announcement,
+  html[data-reading-mode="enabled"] .ds-site-footer { display: none; }
+  /* Keep the announcement text dark on the Open-Blue band in both colour themes
+     (otherwise it inherits the paper's warm-wash text in dark mode and washes out). */
+  .ds-announcement-text { color: var(--arxiv-ink, #1c1a17); }
+      Report GitHub Issue
+      ×
+      Title:
+      Content selection saved. Describe the issue below:
+      Description:
+      Submit without GitHub
+      Submit in GitHub
+    arXiv is now an independent nonprofit!
+    Learn more
+    ×
+      Back to arXiv
+    Why HTML?
+      Report Issue
+      Back to Abstract
+      Download PDF
+Abstract
+1 Introduction
+1.1 Point-vortex dynamics and relative equilibria
+1.2 Main result
+1.3 Previous works on vortex problems
+1.4 Organization of the paper
+2 Stationary Configurations of Identical Vortices
+3 Variational Formulation on the Reduced Phase Space
+3.1 Relative equilibria as critical points of the Hamiltonian
+3.2 Reduction of the phase space
+4 The Equivalent Three-point Problem via Hadamard Transformation
+4.1 Hadamard transformation
+4.2 Equivalent three-point formulation
+5 Determination of Relative Equilibria
+5.1 The case a​b​c=0: collinear and square configurations
+(1) θ=0
+(2) θ=π
+5.2 The case a​b​c≠0: equilateral triangle with a center
+(1) α=β≠γ
+(2) α=β=γ
+6 Variational Characterization of Relative Equilibria
+6.1 The global minimizer
+6.2 Saddle points
+7 Proof of the Main Theorem
+References
+    License: arXiv.org perpetual non-exclusive license
+arXiv:2609.15090v2 [math.DS] 19 Sep 2026
+Classification of Stationary Configurations of Four Identical Point Vortices
+Woojin Kim
+Abstract
+We find and classify every stationary configuration of the system of four identical point vortices in the plane.
+Up to the natural symmetries of the system, there are exactly three configurations, which are relative equilibria: a square, a collinear configuration, and an equilateral triangle with a central vortex.
+Among them, the square configuration is the global minimizer of the Hamiltonian, whereas the other two configurations are saddle points.
+In particular, the square is the unique stable configuration among the stationary configurations.
+Using the special algebraic structure of four points, we introduce a change of variables based on the Hadamard matrix of order four, which transforms the original four-vortex problem into an equivalent three-point problem.
+Keywords: Four-vortex system, Stationary Configuration, Relative equilibrium, Hadamard matrix.
+1 Introduction
+1.1 Point-vortex dynamics and relative equilibria
+The point-vortex model is a classical model in fluid dynamics that describes the motion of idealized vortices in a two-dimensional incompressible and inviscid fluid.
+The equations governing interacting point vortices originate in Helmholtz’s 1858 work on vortex motion and were subsequently formulated in Hamiltonian form by Kirchhoff.
+Definition 1.1.
+A configuration is a set of four distinct points in the plane, denoted by (z1,z2,z3,z4)∈ℂ4.
+Here zi=xi+i​yi represents the position (xi,yi) of the ith vortex, for i=1,2,3,4.
+For a configuration (z1,z2,z3,z4), let Γi be the intensity of the i-th vortex at zi.
+Then the system has a Hamiltonian W given by
+W(z1,z2,z3,z4)=−12​π∑1≤i<j≤4ΓiΓjlog|zi−zj|.
+The equations of motion of the system are given by the Kirchhoff equations:
+Γid​xid​t=∂W∂yi,Γid​yid​t=−∂W∂xi,i=1,2,3,4.
+In this paper, we consider the case of four identical vortices: Γi=Γ for 1≤i≤4.
+The initial motivation for this problem came from Mayer’s floating-magnet experiments in an external magnetic field.
+Mayer inserted magnetized needles into corks so that they floated vertically on water, with all needles oriented in the same direction.
+He then held a strong magnet above the water with the opposite pole facing the needles.
+In this arrangement, the needles repel one another while the external magnet attracts them toward the center.
+Mayer investigated the resulting equilibrium configurations, examples of which are shown in Figure 1.1.
+Figure 1.1: Selected configurations from Mayer’s floating-magnet experiments [7].
+This floating-magnet system is analogous to the point-vortex system considered by W. Thomson in his study of the stability of regular vortex n-gons.
+The static equilibria of the floating magnets correspond to relative equilibria of the point-vortex system; point-vortex dynamics therefore provides a model for the behavior of the floating magnets.
+We next define the center and impulse of a configuration, both of which are conserved quantities for the identical-vortex system.
+Definition 1.2.
+The center of the configuration z¯∈ℂ and the impulse of the configuration I∈ℝ+ are defined as
+z¯=14​∑i=14zi,I=∑i=14|zi−z¯|2.
+The main objects of study in this paper are stationary configurations and relative equilibria of the point-vortex system.
+We follow the definitions introduced by O’Neil [9].
+Definition 1.3 (O’Neil [9]).
+A configuration (z1,z2,z3,z4)∈ℂ4 is a stationary configuration if there exists a constant ω∈ℂ so that the velocities and positions satisfy
+zi˙−zj˙=ω⁡(zi−zj),1≤i<j≤4.
+In particular, a configuration is a relative equilibrium if there exist constants 0≠ω∈ℝ,z0∈ℂ, so that
+zi˙=i​ω​(zi−z0),1≤i≤4.
+The geometric meaning of a stationary configuration is a configuration that the shape of the arrangement of points is unchanging over time.
+1.2 Main result
+The central result of this paper is a purely analytical classification and complete variational characterization of stationary configurations of four identical point vortices.
+Up to symmetries, there are only three kinds of stationary configurations, which are relative equilibria: a square, a collinear, and an equilateral triangle with a center.
+Crucially, these configurations can be characterized by their energetic properties on the phase space constrained by the conserved quantities.
+For any given center and impulse, the square configuration is the global minimizer of the Hamiltonian.
+The other two configurations correspond to saddle points on this constrained energy landscape.
+Theorem 1.4.
+Let (z1​(t),z2​(t),z3​(t),z4​(t))∈ℂ4 be a configuration with center zc∈ℂ, impulse I∈ℝ+, and identical intensities Γ≠0.
+Let ω=3​Γπ​I. The configuration is a stationary configuration if and only if it belongs to one of the following three types, up to reindexing of vortices and a global spatial rotation about zc:
+1. 
+Square configuration (global minimizer):
+zj(t)=zc+12Iei​(ω​t+π2​(j−1)),j=1,2,3,4.
+2. 
+Collinear configuration (saddle point):
+zj​(t)
+=zc+12​3−6Iei⁡(ω​t+π⁡(j−1)),j=1,2,
+zj​(t)
+=zc+12​3+6Iei⁡(ω​t+π⁡(j−1)),j=3,4.
+3. 
+Equilateral triangle with a center configuration (saddle point):
+z1​(t)
+=zc,
+zj​(t)
+=zc+13Iei​(ω​t+2​π3​(j−2)),j=2,3,4.
+On the constrained phase space with fixed I, the square configuration is the unique global minimizer of the Hamiltonian, whereas the collinear and equilateral triangle configurations are saddle points.
+Figures 1.2, 1.3, and 1.4 illustrate the shapes of the three types of stationary configurations, respectively.
+(assuming IΓ=1 for simplicity).
+The explicit solutions in the Theorem 1.4 describe motions in which each shape shown in the figures has a fixed center and rotates at a specific angular velocity determined by the configuration’s size and the vortex intensity.
+xy−1212−1212
+Figure 1.2: Square configuration.
+xy−1212−1212
+Figure 1.3: Collinear configuration.
+xy−1212−1212
+Figure 1.4: Equilateral triangle with a center configuration.
+The maximizer of the Hamiltonian is not of interest, since the Hamiltonian diverges to +∞ when two vortices collide.
+We therefore exclude collision configurations and restrict our discussion to the region where the Hamiltonian is finite.
+The corresponding problem for three identical point vortices is much simpler, since the system is integrable.
+The relative equilibria of the identical three vortex problem consist of equilateral and collinear configurations, where the equilateral configuration is the global minimum and the collinear configuration is a saddle point. (The global minimality of the equilateral configuration can be easily shown by the AM-GM inequality.)
+Their classification and stability properties were developed in the works of Synge [13], Tavantzis and Ting [14], and Aref [1].
+However, the four-vortex problem is not integrable, and the classification of its relative equilibria is a more challenging problem.
+Determining the exact variational nature of these relative equilibria provides a fundamental step toward understanding the geometry of the underlying phase space.
+Characterizing all stationary configurations yields important information about the structure of its high-dimensional energy landscape.
+In particular, identifying the global minimizer is of special interest, as global optimization in such a high-dimensional nonlinear setting is generally a challenging problem.
+Remark 1.5 (Conjecture on five-vortex system).
+It is natural to expect that the two configurations that Mayer found on five magnets are the only stable configurations in the five-vortex system.
+The stability of the regular pentagon is well known, as we can see in the result of the Kurakin and Yodovich [6].
+The square with a center configuration belongs to the family consisting of a regular n-gon together with a central vortex, whose relative equilibria and stability were analyzed by Cabral and Schmidt [2].
+In particular, the square with a center configuration is a stable relative equilibrium of the five-vortex system.
+There may be other relative equilibria of the five-vortex system such as collinear configurations, but they are expected to be unstable saddle points.
+The distinctive contribution of this paper is twofold. First, we provide an independent, purely analytical classification of these configurations using a Hadamard-coordinate reduction, offering an elegant alternative to previous classifications that relied heavily on computational algebraic geometry. Second, and more importantly, we completely determine the variational nature of each configuration. By establishing the square as the unique global minimizer in the constrained Hamiltonian landscape, our results provide a rigorous mathematical justification for physical phenomena, such as the stable square patterns observed in Mayer’s floating-magnet experiments.
+1.3 Previous works on vortex problems
+Relative equilibria are among the simplest coherent motions of a vortex system and have been studied from dynamical, variational, topological, and algebraic points of view.
+The regular vortex polygon is the best-known family.
+The classical investigations of Thomson and Havelock initiated the study of its stability, and Kurakin and Yudovich proved nonlinear stability for the regular n-gon with identical circulations when n≤7 and instability when n≥8 [6].
+Polygonal configurations with an additional central vortex were studied by Cabral and Schmidt, who analyzed their Lyapunov stability and bifurcations [2].
+This latter family includes, when n=3, the equilateral triangle with a vortex at its center that appears in our classification.
+A complementary line of research treats relative equilibria as critical points of the Hamiltonian under conserved-quantity constraints.
+Palmore used critical-point and topological methods to obtain multiplicity results for positive circulations [11].
+Such results establish the existence of many relative equilibria, but they do not by themselves provide an explicit classification for a fixed number of vortices.
+The present paper addresses this more concrete classification problem in the special case of four identical circulations.
+The four-vortex problem has been studied directly by several algebraic and computational methods.
+O’Neil converted the equations for relative equilibria and collapse configurations into polynomial systems and obtained finiteness results and upper bounds for general circulations [10].
+Hampton and Moeckel subsequently proved finiteness results for relative equilibria, absolute equilibria, and rigidly translating configurations using exact symbolic computation and algebraic geometry [3].
+More recently, Yu established finiteness results for stationary configurations of the planar four-vortex problem, including rotating, translating, equilibrium, and collapse configurations [15].
+This comprehensive result provided a definitive mathematical proof that the total number of any such configurations is strictly bounded for arbitrary circulations.
+Our work pushes beyond finiteness to provide a complete and explicit geometric classification for the special case of identical vortices.
+Several works have also exploited partial equality among the circulations.
+Pérez-Chavela, Santoprete, and Tamayo studied symmetric relative equilibria when three circulations are equal, determining solution counts and bifurcation values as the fourth circulation varies [12].
+Menezes and Roberts classified collinear relative equilibria with three equal circulations and analyzed their bifurcations and linear stability [8].
+These studies show that equality of circulations creates additional symmetry that can substantially simplify the four-vortex equations.
+Recent work has further investigated the possible geometries of general four-vortex relative equilibria through a parameterized polynomial formulation [5].
+In that broader setting, the circulations are part of the configuration problem, whereas here all four circulations are fixed and identical.
+The specific case of four identical vorticities was previously analyzed as a subcase within a broader study by Hampton, Roberts, and Santoprete [4].
+They investigated the relative equilibria of the four-vortex problem where two pairs of vortices have equal strengths.
+Using techniques from computational algebraic geometry, such as Gröbner bases, they showed that when all four vorticities are equal, exactly three geometrically distinct configurations exist: a square, an equilateral triangle with a central vortex, and a collinear configuration.
+In contrast to their computational methods, our work introduces a purely mathematical approach by exploiting the special algebraic structure of the system, completely characterizing the variational nature of each configuration.
+1.4 Organization of the paper
+This paper is organized as follows. In Section 2, we narrow the problem using previous results.
+We formulate the precise problem in Section 3.
+In Section 4, we introduce the Hadamard transformation and reduce the four-vortex problem to an equivalent three-point problem.
+We find all possible stationary configurations in Section 5 and characterize their energetic properties in Section 6.
+Finally, we prove the main theorem in Section 7.
+2 Stationary Configurations of Identical Vortices
+In this section, we recall previous results on the classification of stationary configurations.
+These results substantially reduce the problem and allow us to focus on relative equilibria.
+Proposition 2.1.
+Let (z1,z2,z3,z4)∈ℂ4 be a configuration with identical intensities Γ≠0.
+Then the configuration is a stationary configuration if and only if it is a relative equilibrium.
+In [9], O’Neil proved that stationary configurations in the N-vortex problem can be classified into four types: equilibria, rigidly translating configurations, relative equilibria, and collapse configurations.
+The necessary conditions established by O’Neil are summarized
+in Table 1.
+σ=∑iΓi and L=∑i<jΓi​Γj are the total circulation and the total vortex angular momentum, respectively.
+Stationary Configuration Type
+Necessary Condition
+Equilibria
+L=0
+Rigidly translating configurations
+σ=0
+Relative equilibria
+None for L or σ (can exist for L≠0,σ≠0)
+Collapse configurations
+L=0
+Table 1: Necessary conditions for the four types of stationary configurations.
+Proof of Proposition 2.1.
+When the intensities are identical, with Γ≠0, we have σ=4​Γ and L=6​Γ2, both of which are nonzero.
+Thus, relative equilibria are the only possible type of stationary configuration in the identical-vortex system.
+By the classification of stationary configurations of O’Neil, the stationary configurations of the identical-vortex system are exactly the relative equilibria.
+∎
+3 Variational Formulation on the Reduced Phase Space
+3.1 Relative equilibria as critical points of the Hamiltonian
+It is a classical result in Hamiltonian dynamics that relative equilibria correspond to critical points of the Hamiltonian restricted to the level sets of conserved quantities (see, e.g., [11]).
+For completeness, we identify the Lagrange multipliers and establish a criterion for critical points on phase space.
+Let 𝐳=(z1,z2,z3,z4)∈ℂ4 be a relative equilibrium with center zc∈ℂ and impulse I∈ℝ+.
+By translational invariance, we can assume without loss of generality that zc=0, so that I=∑i=14|zi|2.
+When all vortex intensities are identical, with Γ≠0, the Hamiltonian simplifies to
+W=−12​πΓ2∑1≤i<j≤4log|zi−zj|
+A relative equilibrium 𝐳 (consider 𝐳=(x1,x2,x3,x4,y1,y2,y3,y4)∈ℝ8) rotates uniformly with constant angular velocity ω, so that 𝐳˙=ω​J​𝐳 where J=(0−I4I40).
+Comparing this with the Kirchhoff equations Γ𝐳˙=−J∇W(𝐳) and using ∇I​(𝐳)=2​𝐳, we obtain
+∇(W+12​Γ​ω​I)=0.
+By the Lagrange multiplier theorem, a critical point 𝐳∈𝒵 satisfies ∇W=λ1∇I+𝝀c for some λ1∈ℝ and 𝝀c∈ℝ2 associated with the center of the configuration constraints.
+Because W is translation-invariant, summing the components gives 𝝀c=0, leaving ∇W=2​λ1​𝐳 with ω=−2Γ​λ1.
+So a configuration is a relative equilibrium if and only if it is a critical point of the Hamiltonian.
+To compute the multiplier explicitly, let
+Gi:=∑j≠izi−zj|zi−zj|2,i=1,2,3,4.
+Then ∇ziW=−Γ22​π​Gi.
+The condition ∇W=2​λ1​𝐳 is equivalent to Gi=−4​π​λ1Γ2​zi.
+Taking the inner product with zi and summing over i, we have
+−4​π​λ1Γ2∑i=14|zi|2=∑i=14zi⋅Gi=∑1≤i<j≤4|zi−zj|2|zi−zj|2=6.
+Since ∑i=14|zi|2=I, we find λ1=−3​Γ22​π​I and the angular velocity ω=3​Γπ​I.
+Thus, we obtain the angular velocity of a relative equilibrium.
+Lemma 3.1.
+Let (z1,z2,z3,z4)∈ℂ4 be a relative equilibrium, with center zc∈ℂ, impulse I∈ℝ+, and identical intensity Γ≠0.
+Then the angular velocity of the configuration is ω=3​Γπ​I.
+Proof.
+The proof is a direct consequence of the above discussion.
+∎
+We also obtain a useful criterion for determining whether a
+configuration is a relative equilibrium.
+The lemma below is used to check candidate relative equilibria in later sections.
+Lemma 3.2 (Critical point criterion).
+A configuration 𝐳=(z1,z2,z3,z4)∈𝒵 with center 0∈ℂ and impulse I∈ℝ+ is a relative equilibrium if and only if it satisfies
+Gi=6Izi,i=1,2,3,4.
+Proof.
+From the above discussion, substituting λ1=−3​Γ22​π​I into Gi=−4​π​λ1Γ2zi,i=1,2,3,4, we have the desired result.
+∎
+Remark 3.3.
+In fact, the critical points of W on 𝒵 occur in orbits.
+Since we have not removed rotational symmetry in 𝒵, if 𝐳 is a critical point of W, every rotation of 𝐳 is also a critical point of W.
+It is natural since the relative equilibrium is a configuration that rotates uniformly, so the orbit of the configuration is also a relative equilibrium.
+3.2 Reduction of the phase space
+By Noether’s theorem, the invariance of the point-vortex Hamiltonian under spatial translations and rotations guarantees the conservation of the center z¯=14​∑i=14zi and the impulse I=∑i=14|zi−z¯|2, respectively.
+Due to the translational and scaling symmetries of the equations of motion, any relative equilibrium can be mapped to a canonical one by a suitable spatial translation, a scaling transformation, and a time reparameterization.
+Therefore, without loss of generality, it is sufficient to set Γ=1, z¯=0, and I=1.
+Under these normalizations, the search for relative equilibria is naturally restricted to the reduced phase space 𝒵, defined as
+𝒵={(z1,z2,z3,z4)∈ℂ4:∑i=14zi=0,∑i=14|zi−z¯|2=1,|zi−zj|>0 for all i≠j}
+|zi−zj|>0​ for all ​i≠j condition is added since otherwise the Hamiltonian diverges to +∞, which is not of interest.
+Once the relative equilibria in 𝒵 are classified, the complete set of solutions for arbitrary z¯,I, and Γ can be recovered by applying the corresponding inverse transformations.
+4 The Equivalent Three-point Problem via Hadamard Transformation
+We introduce a useful transformation using Hadamard matrix of order 4, which enables us to reduce the four-vortex problem to an equivalent three-point problem.
+This transformation separates the implicit constraint from the problem.
+4.1 Hadamard transformation
+In this section, we introduce a useful transformation of the coordinates of the four vortices.
+A Hadamard matrix of order 4 (𝐇4) is a 4×4 matrix whose entries are either +1 or −1, and whose rows are mutually orthogonal.
+Applying this linear transformation to z1,z2,z3,z4, we obtain a new set of coordinates.
+(0uvw)=𝐇4​(z1z2z3z4)=(111111−1−11−11−11−1−11)​(z1z2z3z4).
+The first coordinate is always 0 in 𝒵; thus we can isolate the constraint.
+We can express z1,z2,z3,z4 in terms of u,v,w as follows.
+z1=14​(u+v+w),z2=14​(u−v−w),z3=14​(−u+v−w),z4=14​(−u−v+w).
+We can now rewrite the constraints and the Hamiltonian in terms of u,v,w.
+First, the constraint from the translational symmetry is automatically satisfied.
+The normalization of the angular impulse can be rewritten as
+|u|2+|v|2+|w|2=𝐳∗​𝐇4∗​𝐇4​𝐳=4​𝐳∗​𝐳=4​(∑i=14|zi|2)=4.
+We used 𝐇4∗​𝐇4=4​𝐈.
+Rewriting the Hamiltonian in terms of u,v,w, we have
+W=−12​π​log⁡(164​|u2−v2|​|v2−w2|​|w2−u2|).
+This expression is obtained by substituting the expressions for z1,z2,z3,z4 in terms of u,v,w.
+The simplicity of the expression is also a crucial advantage of this transformation.
+4.2 Equivalent three-point formulation
+With the above transformation, we reduce the problem to a three-point problem.
+Set a=u2, b=v2, and c=w2. The three points a,b,c∈ℂ satisfy the constraint |a|+|b|+|c|=4.
+Thus, the Hamiltonian W and the state space ℳ can be rewritten as follows.
+W=−12​π​log⁡(164​|a−b|​|b−c|​|c−a|)
+ℳ={(a,b,c)∈ℂ3:|a|+|b|+|c|=4,|a−b||b−c||c−a|≠0}
+The problem is now converted to a three-point problem, which makes the analysis much easier.
+We work primarily with Π:=|a−b|​|b−c|​|c−a| instead of W.
+The critical point discussion of Π is equivalent to that of W in ℳ.
+𝒵
+ℳ
+Permutation of
+(z1,z2,z3,z4)
+Permutation of
+(a,b,c)
+Global rotation of ϕ
+Global rotation of 2​ϕ
+Reflection about the x-axis
+Reflection about the x-axis
+Table 2: Symmetry correspondence table
+Table 2 shows how the symmetries of 𝒵 correspond to those of the three-point problem in ℳ.
+The conversion of the permutation can be understood via the factor group isomorphism of S4/V4≅S3, where V4 is the Klein four-group.
+The Hamiltonian in ℳ has the same rotational and reflection symmetries as in 𝒵.
+We can transfer the critical-point condition from the original formulation.
+The following lemma establishes this transfer using the diffeomorphism defined by the transformation.
+Lemma 4.1.
+Let (z1,z2,z3,z4)∈𝒵 and (a,b,c)∈ℳ be the corresponding point.
+If a​b​c≠0, (z1,z2,z3,z4) is a critical point of W if and only if (a,b,c) is a critical point of Π in ℳ.
+Proof.
+Under the Hadamard transformation
+(0,u,v,w)t=H4​(z1,z2,z3,z4)t,
+define
+F:𝒵→ℳ,F⁡(z1,z2,z3,z4)=(u2,v2,w2)=(a,b,c).
+If a​b​c≠0, equivalently u​v​w≠0, then the Jacobian matrix of F is invertible.
+Thus, by the inverse function theorem, F is a local diffeomorphism.
+Therefore, the critical point condition of W on 𝒵 is equivalent to the that of Π on ℳ.
+∎
+5 Determination of Relative Equilibria
+We investigate two cases separately: a​b​c=0 and a​b​c≠0.
+By Lemma 4.1, finding critical points of Π in ℳ is equivalent to finding critical points of W in 𝒵 when a​b​c≠0.
+5.1 The case a​b​c=0: collinear and square configurations
+Without loss of generality, we can assume b=0,a≠0,c≠0.
+There is only one zero among a,b,c, since otherwise two points would coincide.
+(If we set a=0 or c=0 instead of b=0, this only permutes the points (z1,z2,z3,z4) and gives the same result.)
+Then we have |a|+|c|=4 and Π=|a|​|c|​|a−c|.
+From b=0, we obtain v=0, which gives the configuration a strong symmetry.
+v=z1−z2+z3−z4=0 and the constraint z1+z2+z3+z4=0 give z1+z3=z2+z4=0.
+We focus on the reduced state spaces under b=0, which are
+𝒵′:={(z1,z2,z3,z4)∈ℂ4:z1+z3=0,z2+z4=0,∑i=14|zi|2=1,|zi−zj|>0 for all i≠j}
+ℳ′:={(a,c)∈ℂ2:|a|+|c|=4,|a||c||a−c|>0}
+Since 𝒵′⊂𝒵,
+d​(W|𝒵)𝐳=0⟹d​(W|𝒵′)𝐳=0,
+We first find the critical points of W on 𝒵′ and then check whether they are also critical points of W on 𝒵.
+As in Lemma 4.1, we obtain a local diffeomorphism F′:𝒵′→ℳ′, defined by F′​(z1,z2,z3,z4)=(u2,w2)=(a,c).
+Thus, we can transfer the critical-point condition for W on 𝒵′ to that for Π on ℳ′.
+Let |a|=r∈(0,2], and let the angle between a and c be θ∈[0,π] so that (a,c)=(r,(4−r)​ei​θ).
+(We assume |a|≤|c| and a∈ℝ+ without loss of generality, since this only permutes the points or rotates the configuration.)
+Then Π=r⁡(4−r)​r2+(4−r)2−2​r​(4−r)​cos⁡θ.
+By taking the derivative of Π with respect to θ,
+∂Π∂θ=r⁡(4−r)​r⁡(4−r)​sin⁡θr2+(4−r)2−2​r​(4−r)​cos⁡θ=0
+and we get sin⁡θ=0, which gives θ=0 or θ=π.
+(1) θ=0
+If θ=0, then Π=r⁡(4−r)​|r−(4−r)|=r⁡(4−r)​(4−2​r).
+Taking the derivative of Π with respect to r,
+d​Πd​r=6​r2−24​r+16=0
+Thus we get r=2−23.
+This gives a stationary collinear configuration {(x1,0),(x2,0),(−x1,0),(−x2,0)} in 𝒵′, where x1=12​3−6 and x2=12​3+6.
+We get Gi=6​zi for i=1,2,3,4, and thus this configuration is indeed a critical point of W on 𝒵, by Lemma 3.2.
+The plot appears in Figure 5.1.
+xy12−1212−12
+Figure 5.1: Collinear configuration.
+(2) θ=π
+If θ=π, then Π=r⁡(4−r)​|r+(4−r)|=4​r​(4−r).
+Taking derivative of Π with respect to r,
+∂Π∂r=16−8​r=0
+and we get r=2.
+This gives a stationary square configuration {(12,0),(0,12),(−12,0),(0,−12)}.
+We get Gi=6​zi for i=1,2,3,4, and thus this configuration is indeed a critical point of W on 𝒵, by Lemma 3.2.
+The plot appears in Figure 5.2.
+xy12−1212−12
+Figure 5.2: Square configuration.
+5.2 The case a​b​c≠0: equilateral triangle with a center
+Lemma 5.1.
+Let S⁡(s)=|a−s|+|b−s|+|c−s| be a function of s∈ℂ, which is the sum of distances from s to three points a,b,c∈ℂ.
+If (a,b,c)∈ℳ is a critical point which satisfy a​b​c≠0, then s=0 is a critical point of S⁡(s), i.e., d​S0=0.
+Proof.
+We construct a path in ℳ passing through (a,b,c) using translation.
+Consider a slight translation of the three points, (a,b,c)↦(a−s,b−s,c−s) for some s∈ℂ.
+Since Π solely depends on the distances between points, the translation does not change Π.
+But this translation does not satisfy the constraint |a|+|b|+|c|=4, so we need to scale the points by a factor of λ⁡(s):=4|a−s|+|b−s|+|c−s|=4S⁡(s).
+This gives a path in ℳ passing through (a,b,c) in the direction s:
+t↦f⁡(t)=(λ⁡(t​s)​(a−t​s),λ⁡(t​s)​(b−t​s),λ⁡(t​s)​(c−t​s))
+where t∈ℝ.
+If we set Π0=Π⁡(a,b,c), then each point in the path has Π⁡(f⁡(t))=λ​(t​s)3​Π0.
+Since (a,b,c) is a critical point, the derivative of Π along any path passing through (a,b,c) is 0.
+Thus, we have d​Π​(f⁡(t))d​t|t=0=0. Then
+d​Π​(f⁡(t))d​t|t=0=dd​t​(λ​(t​s)3​Π0)|t=0=3​Π0​d​λ0​(s)=0.
+Since Π0≠0, we have d​λ0​(s)=0.
+Using λ⁡(s)=4S⁡(s) and S⁡(s)≠0, we obtain d​S0​(s)=0.
+The above argument is valid for every direction s, so s=0 is a critical point of S, i.e., d​S0=0.
+∎
+Using Lemma 5.1, we obtain a necessary condition for critical points when a​b​c≠0.
+d​S0=0 then ∇S​(0)=0, which is written as
+∇S​(0)=−(a|a|+b|b|+c|c|)=0.
+This means that the sum of the unit vectors from the origin to the three points is zero. Without loss of generality, we can assume that a,b,c have arguments 0,2​π3,4​π3, respectively.
+Let |a|=α,|b|=β,|c|=γ, where α,β,γ∈(0,4) and α+β+γ=4.
+Then Π2 can be written as
+Π2
+=(α2+α​β+β2)​(β2+β​γ+γ2)​(γ2+γ​α+α2)
+=s12​s22−s23−s13​s3
+=16​s22−s23−64​s3.
+where s1=α+β+γ=4, s2=α​β+β​γ+γ​α, and s3=α​β​γ.
+Using the Lagrange multiplier method subject to the constraint α+β+γ=4, we get
+{(α−β)​(A−64​γ)=0(β−γ)​(A−64​α)=0(γ−α)​(A−64​β)=0
+where A=32​s2−3​s22.
+The three values α,β,γ cannot all be distinct, since then A=64​α=64​β=64​γ, which is a contradiction.
+Thus we have two cases: (1) α=β≠γ and (2) α=β=γ.
+(1) α=β≠γ
+Let α=β=x and γ=4−2​x, where x∈(0,2).
+Here we get A−64​x=32​s2−3​s22−64​x=0, s2=−3​x2+8​x and hence
+A−64​x=−3​x​(3​x−4)​(3​x2−12​x+16)=0
+x cannot be 0, and the quadratic equation 3​x2−12​x+16=0 has no real solution.
+So we get x=43, which gives α=β=γ=43.
+This contradicts the assumption α=β≠γ, so there is no valid solution in this case.
+(2) α=β=γ
+We directly get α=β=γ=43, which gives a stationary configuration {(0,0),(13,0),(−12​3,12),(−12​3,−12)} in 𝒵.
+We get Gi=6​zi for i=1,2,3,4, and thus this configuration is indeed a critical point of W on 𝒵, by Lemma 3.2.
+The plot appears in Figure 5.3.
+xy12−1212−12
+Figure 5.3: Equilateral triangle with a center configuration.
+6 Variational Characterization of Relative Equilibria
+So far, we have found all possible relative equilibria of the four-vortex system.
+We now examine the nature of each configuration in the Hamiltonian landscape.
+By showing that the minimum of the Hamiltonian exists and must be a critical point, we can conclude that the square configuration is the unique global minimizer of the Hamiltonian.
+For the other two configurations, we show that they are saddle points of the Hamiltonian by finding two directions along which the Hamiltonian increases and decreases.
+6.1 The global minimizer
+Proposition 6.1.
+The square configuration, which has the smallest Hamiltonian value among all relative equilibria, is the unique global minimizer of the Hamiltonian W in 𝒵.
+Lemma 6.2.
+Let
+𝒳={(z1,z2,z3,z4)∈ℂ4:∑i=14zi=0,∑i=14|zi|2=1}.
+Then 𝒳 is a smooth and compact manifold.
+Proof.
+For the smoothness, we first consider the space without normalization,
+ℒ:={𝐳=(z1,z2,z3,z4)∈ℂ4:z1+z2+z3+z4=0}.
+ℒ is a complex linear subspace of ℂ4 of complex dimension 3, which is isomorphic to ℂ3 (or equivalently, to ℝ6).
+For a smooth function I⁡(𝐳)=∑i=14|zi|2 defined on ℒ, we have 𝒳=I−1​(1).
+It is enough to show that 1 is a regular value of I.
+For 𝐯∈T𝐳​ℒ=ℒ, we have
+d​I𝐳​(𝐯)=2​Re​∑i=14zi¯​vi
+If 𝐳∈I−1​(1), then d​I𝐳​(𝐳)=2​∑i=14|zi|2=2.
+Thus d​I𝐳 is surjective for every 𝐳∈I−1​(1).
+Hence, by the regular value theorem, 𝒳 is a smooth embedded submanifold of ℒ of real dimension dimℝ(𝒳)=dimℝℒ−1=6−1=5.
+In fact 𝒳 is diffeomorphic to the 5-dimensional sphere S5.
+𝒳=I−1​(1) is closed in ℒ, and ℒ is closed in ℂ4, so 𝒳 is closed in ℂ4.
+It is also bounded since ∑i=14|zi|2=1.
+Thus 𝒳 is compact by Heine-Borel theorem.
+∎
+The smoothness and compactness of 𝒳 are used in following lemmas.
+Lemma 6.3 (Existence of a minimizer).
+There exists 𝐳∗∈𝒵 that minimizes the Hamiltonian W in 𝒵.
+Proof.
+Since Π is continuous on 𝒳 and 𝒳 is compact, there exists a maximizer 𝐳∗∈𝒳 by the extreme value theorem.
+It is easy to see that Π⁡(𝐳∗)>0, since for instance, Π has a value of 16 at the square configuration.
+(Recall that we defined Π⁡(𝐳)=|a−b​‖b−c‖​c−a|=64​∏i<j|zi−zj|.)
+So we can write 𝐳∗∈𝒳∖Π−1​(0)=𝒵.
+In 𝒵, W is well-defined and continuous.
+In W=−12​π​log⁡(164​Π), the −log is a strictly decreasing function, so 𝐳∗ minimizes W in 𝒵.
+∎
+Lemma 6.4.
+If 𝐳∗∈𝒵 minimizes the Hamiltonian W in 𝒵, then 𝐳∗ is a critical point.
+Proof.
+Since 𝒵 is an open subset of the smooth manifold 𝒳, it is itself a smooth manifold, and W is smooth on it.
+𝐳∗ is a global minimizer of W on 𝒵, so it is in particular a local minimizer. Hence, by Fermat’s theorem on smooth manifolds,
+d​(W|𝒵)𝐳∗=0.
+Therefore, 𝐳∗ is a critical point of W on 𝒵.
+∎
+Proof of Proposition 6.1.
+By Lemmas 6.3 and 6.4, a minimizer of W in 𝒵 must be one of the critical points.
+The subscripts s, c, and e denote square, collinear, and an equilateral triangle with a center configurations, respectively.
+Πs=16, Πc=323​3, and Πe=643​3, so Πs>Πe>Πc.
+Then Ws<We<Wc, so the square configuration is a global minimizer of W in 𝒵.
+∎
+6.2 Saddle points
+Proposition 6.5.
+The collinear configuration and the equilateral triangle with a center configuration are saddle points of the Hamiltonian W in 𝒵.
+Proof.
+To show that a configuration is a saddle point of W in 𝒵, it suffices to find two paths in 𝒵 passing through the configuration, such that W is strictly increasing along one path and strictly decreasing along the other path.
+For the collinear configuration, we can parametrize a path in reduced space ℳ′ as (a,c)=(r,(4−r)​ei​θ) with r∈(0,2] and θ∈[0,π].
+Then
+Π⁡(r,θ)=r⁡(4−r)​r2+(4−r)2−2​r​(4−r)​cos⁡θ.
+The collinear configuration corresponds to (r,θ)=(r0,0), where r0=2−23.
+First, we keep θ=0 and vary r.
+Then
+Π=r⁡(4−r)​(4−2​r)=:g⁡(r)
+and we get g′​(r)=6​r2−24​r+16 and g′′​(r)=12​r−24.
+Since g′​(r0)=0 and g′′​(r0)=12​r0−24<0, Π⁡(r,0)<Π⁡(r0,0) for every r≠r0 near r0.
+Second, we keep r=r0 and vary θ.
+Then
+Π=r0​(4−r0)​(4−2​r0)2+2​r0​(4−r0)​(1−cos⁡θ).
+1−cos⁡θ has a local minimum at θ=0, so Π⁡(r0,θ)>Π⁡(r0,0) for every θ≠0 near 0.
+Thus, we have found two paths in ℳ′ passing through the collinear configuration, such that Π is strictly increasing along one path and strictly decreasing along the other path.
+Hence, the collinear configuration is a saddle point of Π in ℳ′.
+By the local diffeomorphism F′:𝒵′→ℳ′, the collinear configuration is a saddle point of W in 𝒵′ and hence in 𝒵.
+For the equilateral triangle with a center configuration, we can write the point in ℳ as (a0,b0,c0)=(ρ,ρ​ω,ρ​ω2) with ρ=43 and ω=ei​2​π3.
+The first path is t↦(at,bt,ct)=(ρ+t,(ρ−t)​ω,ρ​ω2) where t∈ℝ and |t|<ρ.
+Then
+Π​(at,bt,ct)2=|at−bt|2​|bt−ct|2​|ct−at|2=409627+t6
+and this is strictly greater than Π​(a0,b0,c0)2=409627 for every t≠0.
+The second path is similar to the path we used in Lemma 5.1.
+We construct t↦h⁡(t)=(λ⁡(t)​(a0−t),λ⁡(t)​(b0−t),λ⁡(t)​(c0−t)) in ℳ where λ⁡(t)=4S⁡(t)=4|a0−t|+|b0−t|+|c0−t| where t∈ℝ and |t|<ρ.
+For sufficiently small t≠0, it is easy to see that S⁡(t)>3​ρ=4.
+This gives λ⁡(t)<1 and hence Π⁡(h⁡(t))=λ​(t)3​Π​(a0,b0,c0)<Π⁡(a0,b0,c0), so Π strictly decreases along the path h⁡(t).
+Thus, the equilateral triangle with a center configuration is a saddle point of Π in ℳ.
+By the local diffeomorphism F:𝒵→ℳ, the equilateral triangle with a center configuration is a saddle point of W in 𝒵.
+∎
+7 Proof of the Main Theorem
+Proof.
+By Proposition 2.1, it suffices to find all relative equilibria in order to classify all stationary
+configurations of the four-identical-vortex system.
+We reduce the phase space to 𝒵 and then extend the discussion to the full phase space.
+Thus, the problem is formulated as finding critical points of the Hamiltonian on 𝒵.
+Using the Hadamard transformation, we convert the original problem into a three-point problem.
+We find solutions in the degenerate and nondegenerate cases, corresponding to a​b​c=0 and a​b​c≠0, respectively, yielding a total of three possible stationary configurations: a square, a collinear configuration, and an equilateral triangle with a center.
+Propositions 6.1 and
+6.5 determine the nature of each
+configuration in the Hamiltonian landscape.
+Specifically, the square configuration is a global minimizer of the Hamiltonian.
+We now return to general configurations in ℂ4.
+After the appropriate spatial translation and scaling, a stationary configuration has center zc∈ℂ, impulse I∈ℝ+, and identical intensity Γ≠0.
+By Lemma 3.1, its angular velocity is ω=3​Γπ​I.
+Hence, we obtain the three types of stationary configurations in ℂ4 listed in the theorem, completing the proof.
+∎
+This result can also explain the observation of Mayer in the floating magnet experiment.
+Our result shows that the square configuration is the only stable configuration.
+There are three possible stationary configurations, but with perturbations in the real world, every configuration may eventually reach the square configuration.
+This aligns with the Mayer’s experiment.
+The effectiveness of the reduction relies on the special algebraic structure of four points and, in particular, on the existence of the Hadamard matrix of order four.
+For this reason, the method in its present form is specific to the four-vortex problem.
+Nevertheless, the calculation illustrates how discrete symmetry and an appropriate choice of internal coordinates can simplify the classification and variational analysis of relative equilibria.
+Acknowledgements
+The author would like to thank Prof. In-Jee Jeong for proposing this research problem and for many helpful discussions throughout this work.
+This work was supported by Yonsei University under BRL for Kinetic Dynamics and Continuum Mechanics (Project RS-2024-00406821).
+Claude Fable 5 (Anthropic) was used during the initial exploration of a Hadamard-transformation-based reduction of the four-point problem to an equivalent three-point problem.
+The authors independently verified and developed all mathematical arguments presented in the manuscript and take full responsibility for its content.
+References
+[1]
+H. Aref (2009)
+Stability of relative equilibria of three vortices.
+Physics of Fluids 21 (9), pp. 094101.
+External Links: Document
+Cited by: §1.2.
+[2]
+H. E. Cabral and D. S. Schmidt (2000)
+Stability of relative equilibria in the problem of N+1 vortices.
+SIAM Journal on Mathematical Analysis 31 (2), pp. 231–250.
+External Links: Document
+Cited by: §1.3,
+Remark 1.5.
+[3]
+M. Hampton and R. Moeckel (2009)
+Finiteness of stationary configurations of the four-vortex problem.
+Transactions of the American Mathematical Society 361 (3), pp. 1317–1332.
+External Links: Document
+Cited by: §1.3.
+[4]
+M. Hampton, G. E. Roberts, and M. Santoprete (2014)
+Relative equilibria in the four-vortex problem with two pairs of equal vorticities.
+Journal of Nonlinear Science 24 (1), pp. 39–92.
+Cited by: §1.3.
+[5]
+S. S. Kallyadan and P. Shukla (2025)
+Geometries of four vortex relative equilibria.
+Physical Review Fluids 10 (8), pp. 084708.
+External Links: Document
+Cited by: §1.3.
+[6]
+L. G. Kurakin and V. I. Yudovich (2002)
+The stability of stationary rotation of a regular vortex polygon.
+Chaos 12 (3), pp. 574–595.
+External Links: Document
+Cited by: §1.3,
+Remark 1.5.
+[7]
+A. M. Mayer (1878)
+On the morphological laws of the configurations formed by magnets floating vertically and subjected to the attraction of a superposed magnet; with notes on some of the phenomena in molecular structure which these experiments may serve to explain and illustrate.
+American Journal of Science 16, pp. 247–256.
+Cited by: Figure 1.1,
+Figure 1.1.
+[8]
+B. Menezes and G. E. Roberts (2018)
+Existence and stability of four-vortex collinear relative equilibria with three equal vorticities.
+SIAM Journal on Applied Dynamical Systems 17 (1), pp. 1023–1051.
+External Links: Document
+Cited by: §1.3.
+[9]
+K. A. O’Neil (1987)
+Stationary configurations of point vortices.
+Transactions of the American Mathematical Society 302 (2), pp. 383–425.
+External Links: Document
+Cited by: §1.1,
+Definition 1.3,
+§2.
+[10]
+K. A. O’Neil (2007)
+Relative equilibrium and collapse configurations of four point vortices.
+Regular and Chaotic Dynamics 12 (2), pp. 117–126.
+External Links: Document
+Cited by: §1.3.
+[11]
+J. I. Palmore (1982)
+Relative equilibria of vortices in two dimensions.
+Proceedings of the National Academy of Sciences of the United States of America 79 (2), pp. 716–718.
+External Links: Document
+Cited by: §1.3,
+§3.1.
+[12]
+E. Pérez-Chavela, M. Santoprete, and C. Tamayo (2015)
+Symmetric relative equilibria in the four-vortex problem with three equal vorticities.
+Dynamics of Continuous, Discrete and Impulsive Systems, Series A: Mathematical Analysis 22, pp. 189–209.
+Cited by: §1.3.
+[13]
+J. L. Synge (1949)
+On the motion of three vortices.
+Canadian Journal of Mathematics 1 (3), pp. 257–270.
+External Links: Document
+Cited by: §1.2.
+[14]
+J. Tavantzis and L. Ting (1988)
+The dynamics of three vortices revisited.
+The Physics of Fluids 31 (6), pp. 1392–1409.
+External Links: Document
+Cited by: §1.2.
+[15]
+X. Yu (2023)
+Finiteness of stationary configurations of the planar four-vortex problem.
+Advances in Mathematics 435, pp. 109378.
+External Links: Document
+Cited by: §1.3.
+    Experimental support, please
+    view the build logs
+    for errors. Generated by
+        L
+        A
+        T
+        E
+      xml
+    .
+    Instructions for reporting errors
+    We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below:
+      Click the "Report Issue" (
+          ) button, located in the page header.
+    Tip: You can select the relevant text first, to include it in your report.
+    Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all.
+    Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.
+        We gratefully acknowledge support from
+        our major funders,
+        member institutions, ,
+        and all contributors.
+        About
+        ·
+        Help
+        ·
+        Contact
+        ·
+        Subscribe
+        ·
+        Copyright
+        ·
+        Privacy
+        ·
+        Accessibility
+        ·
+        Operational Status (opens in new tab)
+      Major funding support from

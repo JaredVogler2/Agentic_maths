@@ -133,90 +133,6 @@
   "updated": "2026-10-03"
  },
  {
-  "canonical_paths": [
-   "manuscript/THEOREM_A_WRITEUP.md",
-   "red_team/REFEREE_WRITEUP_2026-10-03.md",
-   "verification/theorem_a_certificates.py"
-  ],
-  "created": "2026-10-03",
-  "field": "Operations research / manufacturing flow lines; piecewise-affine dynamical systems",
-  "findings": [
-   {
-    "date": "2026-10-03",
-    "id": "F01",
-    "label": "REPRODUCED_BASELINE",
-    "path": "findings/F01_exact-map-baseline/FINDING.md",
-    "slug": "exact-map-baseline",
-    "summary": "Closed-form reset map min_{j>=i}(x_j + r_j(1-x_n)) verified against an event-driven simulator; ADLM 2026 Lemma 2.1/Thm 1.3 and BBE99's 89 Region-k cycle lengths reproduced",
-    "title": "Exact reset map for all n; 2-/3-worker baselines reproduced"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F02",
-    "label": "VERIFIED_FINITE_RESULT",
-    "path": "findings/F02_n4-attracting-cycles/FINDING.md",
-    "slug": "n4-attracting-cycles",
-    "summary": "Exactly certified attracting cycles for n = 4 with periods 2,5,6,8,9,14,23,39,65,184, coexisting attractors; the speed order does not determine the attractor",
-    "title": "Four workers: certified attracting cycles of many periods; order pattern does not determine the attractor"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F03",
-    "label": "PROOF_DRAFT",
-    "path": "findings/F03_decreasing-speeds-standard-cycle/FINDING.md",
-    "slug": "decreasing-speeds-standard-cycle",
-    "summary": "Proof draft: for v1>v2>v3>v4 every orbit reaches the standard 4-cycle or lands on one of at most four exceptional periodic orbits; general n reduced to an expansion lemma (numerically true n<=7)",
-    "title": "Fastest-to-slowest four-worker teams: standard 4-cycle or one of at most four exceptional orbits (proof draft)"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F04",
-    "label": "PROOF_DRAFT",
-    "path": "findings/F04_linear-stability-flip-hyperplane/FINDING.md",
-    "slug": "linear-stability-flip-hyperplane",
-    "summary": "Local stability region of the balanced fixed point for n = 4 (Jury); neutral 2-cycle families on v1+v3 = v2+v4",
-    "title": "Local stability of the balanced fixed point (n = 4) and neutral 2-cycle families on the flip hyperplane"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F05",
-    "label": "OBSERVED_PATTERN",
-    "path": "findings/F05_tie-case-neutral-families/FINDING.md",
-    "slug": "tie-case-neutral-families",
-    "summary": "Red team: at tied speeds v=(2,1,1,1) a continuum of neutral 4-cycles captures 20/40 exact orbits, so Theorem A (F03) needs strict speeds",
-    "title": "Tie case v=(2,1,1,1): neutral 4-cycle families (Theorem A needs strict speeds)"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F06",
-    "label": "PROOF_DRAFT",
-    "slug": "exactly-four-exceptional-orbits",
-    "title": "For every v1>v2>v3>v4 all four exceptional periodic orbits exist (Theorem A holds with 'exactly four')"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F07",
-    "label": "PROOF_DRAFT",
-    "slug": "theorem-a-prime-weak-ties",
-    "title": "Theorem A' for v1>v2>=v3>=v4, v2>v4 (four exceptional orbits, three when v3=v4); v2=v3=v4 has a neutral family"
-   }
-  ],
-  "folder": "opportunities/PS-L025_bucket-brigades-four-workers",
-  "id": "PS-L025",
-  "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
-  "ladder_level": 6,
-  "next_gate": "Level 7: second independent referee of the revised write-up (incl. Theorem A' and the uniqueness proof of the blocking motion), statement-fidelity sign-off, then a CI gate running verification/theorem_a_certificates.py; human expert reading before level 8+.",
-  "origin": "lead",
-  "portfolio_role": "primary",
-  "slug": "bucket-brigades-four-workers",
-  "status": "active",
-  "title": "Asymptotic dynamics of no-station bucket brigades with n >= 4 workers (constant speeds, blocking, instantaneous walk-back)",
-  "tracks": [
-   "P"
-  ],
-  "updated": "2026-10-03"
- },
- {
   "canonical_paths": [],
   "created": "2026-10-03",
   "field": "Stochastic and manufacturing systems / stochastic scheduling (MDP structural results with abandonment)",
@@ -741,22 +657,48 @@
     "label": "OBSERVED_PATTERN",
     "slug": "r6-n18-and-n23-sample",
     "title": "Pilot probes at tight values r = 6, n = 23 and r = 7, n = 27 (random + adversarial samples): no non-definable tree found"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F05",
+    "label": "CANDIDATE_CONSTRUCTION",
+    "slug": "r6-n21-all-definable",
+    "title": "r = 6, n = 21: every one of 23,846 binary tree shapes has a four-character certificate; 120 independently rechecked with 120 negative controls"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F06",
+    "label": "PROOF_DRAFT",
+    "slug": "general-cherry-induction-reduction",
+    "title": "General cherry-packing lemma and (r-1)-leaf induction reduction; for r=6 every tree with at least 9 cherries reduces n -> n-5, leaving the <=8-cherry class"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F07",
+    "label": "PROOF_DRAFT",
+    "slug": "bounded-cherry-skeleton-compression",
+    "title": "Trees with at most 8 cherries reduce to 12 reduced skeleton topologies with at most 13 positive-integer path-length parameters"
    }
   ],
   "folder": "opportunities/PS-L065_phylo-critical-leaf-number",
   "id": "PS-L065",
-  "label": "OPEN_CONFIRMED_AS_OF_20261003",
+  "label": "PROOF_DRAFT",
   "ladder_level": 3,
-  "next_gate": "Exhaustive r = 6 check of all shapes with n = 21, 22, 23 leaves (23846 + 52233 + 114796 shapes; ~3 CPU-hours, shardable); done when every shape has a closure certificate (or a tight-case non-definability witness is found and SAT-certified, which would disprove Li-Long Conjecture 7.1 at r = 6)",
+  "last_selection_seed": "22149cc07bce7cb6f83e931deedcde1486f730accaccc2a97bf7b61d6f60c85d",
+  "last_worked_at": "2026-10-03T20:21:30Z",
+  "next_gate": "Two-lane gate: (1) sharded exhaustive r=6 n=22 and n=23 with independent census/certificate checks; (2) solve the 12 reduced-skeleton topology families from F07 symbolically, deriving a uniform five-cut-edge construction or finite parameter exception sets. Bordewich-Semple 2015 is now fully audited; induction architecture is prior art, so publication value rests on closing r=6.",
   "origin": "lead",
-  "portfolio_role": "exploratory",
+  "portfolio_role": "none",
+  "selection_count": 1,
+  "selection_tracking_since": "2026-10-03T20:21:30Z",
   "slug": "phylo-critical-leaf-number",
   "status": "active",
   "title": "Critical leaf number n_r for defining binary phylogenetic trees with ceil((n-3)/(r-1)) convex r-state characters: n_6, n_7 (Li-Long Conjecture 7.1: n_r = 3r+1)",
   "tracks": [
    "P"
   ],
-  "updated": "2026-10-03"
+  "updated": "2026-10-03",
+  "work_blocks": 1
  },
  {
   "canonical_paths": [],
@@ -853,6 +795,103 @@
   "tracks": [
    "P",
    "O"
+  ],
+  "updated": "2026-10-03"
+ },
+ {
+  "canonical_paths": [
+   "manuscript/THEOREM_A_WRITEUP.md",
+   "red_team/REFEREE_WRITEUP_2026-10-03.md",
+   "verification/theorem_a_certificates.py",
+   "verification/verify_publication.sh",
+   "verification/manifest.sha256",
+   "verification/SPEC.md",
+   "verification/check_minimal.py",
+   ".github/workflows/ps-l025-publication.yml (repo root)",
+   "red_team/STATEMENT_FIDELITY_2026-10-03.md",
+   "red_team/REFEREE_F07_2026-10-03.md",
+   "literature/NOVELTY_REAUDIT_2026-10-03.md",
+   "manuscript/MANUSCRIPT.md",
+   "expert_review/EXPERT_REVIEW_PACKET.md",
+   "expert_review/AUTHOR_BRIEF.md",
+   "expert_review/VENUE_FIT.md",
+   "expert_review/HANDOFF_CHECKLIST.md"
+  ],
+  "created": "2026-10-03",
+  "field": "Operations research / manufacturing flow lines; piecewise-affine dynamical systems",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "REPRODUCED_BASELINE",
+    "path": "findings/F01_exact-map-baseline/FINDING.md",
+    "slug": "exact-map-baseline",
+    "summary": "Closed-form reset map min_{j>=i}(x_j + r_j(1-x_n)) verified against an event-driven simulator; ADLM 2026 Lemma 2.1/Thm 1.3 and BBE99's 89 Region-k cycle lengths reproduced",
+    "title": "Exact reset map for all n; 2-/3-worker baselines reproduced"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "VERIFIED_FINITE_RESULT",
+    "path": "findings/F02_n4-attracting-cycles/FINDING.md",
+    "slug": "n4-attracting-cycles",
+    "summary": "Exactly certified attracting cycles for n = 4 with periods 2,5,6,8,9,14,23,39,65,184, coexisting attractors; the speed order does not determine the attractor",
+    "title": "Four workers: certified attracting cycles of many periods; order pattern does not determine the attractor"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
+    "path": "findings/F03_decreasing-speeds-standard-cycle/FINDING.md",
+    "slug": "decreasing-speeds-standard-cycle",
+    "summary": "Proof draft: for v1>v2>v3>v4 every orbit reaches the standard 4-cycle or lands on one of at most four exceptional periodic orbits; general n reduced to an expansion lemma (numerically true n<=7) [superseded in part by F06 (exactly four) and the write-up]",
+    "title": "Fastest-to-slowest four-worker teams: standard 4-cycle or one of at most four exceptional orbits (proof draft)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F04",
+    "label": "PROOF_DRAFT",
+    "path": "findings/F04_linear-stability-flip-hyperplane/FINDING.md",
+    "slug": "linear-stability-flip-hyperplane",
+    "summary": "Local stability region of the balanced fixed point for n = 4 (Jury); neutral 2-cycle families on v1+v3 = v2+v4",
+    "title": "Local stability of the balanced fixed point (n = 4) and neutral 2-cycle families on the flip hyperplane"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F05",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F05_tie-case-neutral-families/FINDING.md",
+    "slug": "tie-case-neutral-families",
+    "summary": "Red team: at tied speeds v=(2,1,1,1) a continuum of neutral 4-cycles captures 20/40 exact orbits, so Theorem A (F03) needs strict speeds",
+    "title": "Tie case v=(2,1,1,1): neutral 4-cycle families (Theorem A needs strict speeds)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F06",
+    "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
+    "slug": "exactly-four-exceptional-orbits",
+    "title": "For every v1>v2>v3>v4 all four exceptional periodic orbits exist (Theorem A holds with 'exactly four')"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F07",
+    "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
+    "slug": "theorem-a-prime-weak-ties",
+    "title": "Theorem A' for v1>v2>=v3>=v4, v2>v4 (four exceptional orbits, three when v3=v4); v2=v3=v4 has a neutral family"
+   }
+  ],
+  "folder": "opportunities/PS-L025_bucket-brigades-four-workers",
+  "id": "PS-L025",
+  "label": "EXPERT_REVIEW_READY",
+  "ladder_level": 11,
+  "next_gate": "Owner: tag ps-l025-expert-review-v1 at fb14b7b; independent expert review (packet expert_review/EXPERT_REVIEW_PACKET.md, draft email NOT SENT); specialist bibliographic check of the blocked sources; authorship/AI-disclosure and venue decisions.",
+  "origin": "lead",
+  "portfolio_role": "none",
+  "slug": "bucket-brigades-four-workers",
+  "status": "awaiting_human",
+  "title": "Asymptotic dynamics of no-station bucket brigades with n >= 4 workers (constant speeds, blocking, instantaneous walk-back)",
+  "tracks": [
+   "P"
   ],
   "updated": "2026-10-03"
  },
@@ -1736,6 +1775,93 @@
   "slug": "appointment-dome-shape",
   "status": "parked",
   "title": "Dome shape of optimal inter-appointment times (one server, i.i.d. exponential service): certified check of the folklore",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-03",
+  "field": "Dynamical systems / point-vortex dynamics (relative equilibria, computer-assisted proof)",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "VERIFIED_FINITE_RESULT",
+    "path": "findings/F01_certified-n5-morse-indices/FINDING.md",
+    "slug": "certified-n5-morse-indices",
+    "summary": "Krawczyk + certified inertia confirm Wang's five classes; with Wang's completeness and Roberts 2013, only Mayer's two configurations are stable (Kim Remark 1.5 holds); corollary-level, certified verification of a known claim.",
+    "title": "Ball-arithmetic certificates for the five N = 5 identical-vortex relative equilibria; certified Morse indices 0,0,1,2,3 (pentagon, centred square, E-, E+, collinear)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F02_multistart-reproduces-five-classes/FINDING.md",
+    "slug": "multistart-reproduces-five-classes",
+    "summary": "Rediscovery cross-check; not a completeness proof.",
+    "title": "Float multistart (4000 starts) finds exactly Wang's five N = 5 classes"
+   }
+  ],
+  "folder": "opportunities/PS-L044_five-vortex-relative-equilibria",
+  "id": "PS-L044",
+  "label": "PRIOR_ART_COLLISION",
+  "ladder_level": 1,
+  "next_gate": "KILLED 2026-10-03 (kill criterion 1: exact classification published by Wang arXiv:2610.00358 and Faugere-Svartz ISSAC 2012). Survivors: F01 certified Morse indices (with Wang + Roberts 2013 they confirm Kim's Remark 1.5), blind replication REPLICATED. Revive only if Wang's proof is found faulty.",
+  "origin": "lead",
+  "portfolio_role": "none",
+  "slug": "five-vortex-relative-equilibria",
+  "status": "killed",
+  "title": "Five identical point vortices: complete list of relative equilibria and their stability (Kim 2026 Remark 1.5 conjecture)",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-03",
+  "field": "Discrete geometry / mathematical physics (energy minimisation on the sphere)",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "PRIOR_ART_COLLISION",
+    "path": "findings/F01_public-lean-proof-n7/FINDING.md",
+    "slug": "public-lean-proof-n7",
+    "summary": "The probe's target question has a public Lean proof (S4); the log and s = 2 cases also (S6); N = 8 is published (S3). Lead killed.",
+    "title": "The N = 7 Coulomb case is already claimed by a public machine-checked Lean 4 proof (Tran / Vals AI, snapshot 2026-09-27, unrefereed, AI-agent produced)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "VERIFIED_FINITE_RESULT",
+    "path": "findings/F02_pbp-certified-strict-local-minimum/FINDING.md",
+    "slug": "pbp-certified-strict-local-minimum",
+    "summary": "Verifier reproduces the published N = 4..7 energies and certifies local minimality (41 checks, controls pass); local results only, rediscovery of facts contained in S4/S6.",
+    "title": "Ball-arithmetic certificate: the PBP is a nondegenerate strict local minimum mod SO(3) of the Coulomb energy (lambda_min = 0.0091979...), E = 1/2 + (10 sqrt2 + sqrt(50-10 sqrt5) + sqrt(50+10 sqrt5))/2; saddle for Riesz s > 2"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "INFEASIBLE_WITH_CURRENT_RESOURCES",
+    "path": "findings/F03_bnb-cost-probe-infeasible/FINDING.md",
+    "slug": "bnb-cost-probe-infeasible",
+    "summary": "No signal: brute B&B cost is dominated by the PBP's soft k = 2 mode; the viable route (three-point SDP certificates) is the one the competing proofs already use.",
+    "title": "Schwartz-style interval branch and bound with first-order Taylor bounds: N = 4 closes at ~1e6 boxes, N = 7 needs at least ~2e13 boxes (Knuth estimate, a floor); certified local box only r = 1.2e-5"
+   }
+  ],
+  "folder": "opportunities/PS-L083_thomson-seven-points",
+  "id": "PS-L083",
+  "label": "PRIOR_ART_COLLISION",
+  "ladder_level": 1,
+  "next_gate": "Killed (high-ceiling probe, 2026-10-03): a public, unrefereed Lean 4 proof of the exact question (huwngtran/thomson-n7-lean, 2026-09-27, ten Claude Sonnet 5.5 agents) plus Lean proofs for N = 7 log and s = 2 (alejandrozarco/thomson-n7-log) and the published N = 8 method (arXiv:2609.22077). Revive only if that proof is found to be wrong or its statement unfaithful; residual side question (Riesz s-range of PBP optimality, PBP is a saddle for s > 2) needs its own novelty gate.",
+  "origin": "lead",
+  "portfolio_role": "exploratory",
+  "slug": "thomson-seven-points",
+  "status": "killed",
+  "title": "Thomson problem N = 7: certified proof that the pentagonal bipyramid uniquely minimises the Coulomb energy of 7 points on S^2",
   "tracks": [
    "P"
   ],
