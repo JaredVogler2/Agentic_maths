@@ -85,7 +85,21 @@ symbolic identity proof; the identity itself is derived in §1.)
 
 ## 5. M = 5 flint run (task part 3)
 
-M5_PLACEHOLDER
+`work/A4_symbolic/M5_flint_2026-10-03/run_m5_resumable.py` exec's the committed `positivity_flint.py` setup code
+verbatim (everything before its `ok = True` line) and loops over the same 81 polynomials in the same order (det +
+4 l x 4 m x 5 T-parts), writing one JSON per polynomial to `results/` and skipping finished ones (resumable); hard
+wall limit 40 min, one core. Outcome: **81 of 81 done, 0 negative coefficients, 0 identically-zero polynomials**,
+largest 9,217,249 terms, 1,466 s wall (16:06-16:31 UTC), not stopped for time. The first 27 term counts are
+identical to the committed partial log `positivity_flint_M5.log`. Only one implementation (flint) was run for M = 5;
+the sympy-ring version was not re-run (too slow), and the certificate-vs-definition point check (§3) was NOT done
+for M = 5. Had a negative coefficient appeared, it would NOT have been a counterexample (coefficient positivity is
+only sufficient). Read with §1 (the reduction is uniform in M), this is a computer-assisted certificate of the
+theta-ordered Kim-Kim statement for M = 5 at PROOF_DRAFT strength, pending a second-implementation re-expansion.
+
+Extra exact check, M = 5 (variant of `redteam_proof_checks.py` with the M loop set to (5,), n = 400, seed 5555,
+output `redteam_proof_checks_M5_n400_seed5555.out`): 1,600 cuts with the adjoint formula exactly equal to the
+dual-number derivative and >= 0; 400 global pairs ordered correctly; 1,600 F04 decompositions exact; 32,000 T-parts
+C^w >= 0; 85 instances with y non-monotone; 0 failures.
 
 ## Files
 `red_team/redteam_proof_checks.py`, `.out`, `_n1500_seed777.out`; `red_team/cert_vs_definitions.py`, `.out`;

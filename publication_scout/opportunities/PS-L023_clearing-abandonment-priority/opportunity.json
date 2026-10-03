@@ -8,12 +8,12 @@
  ],
  "status": "active",
  "portfolio_role": "none",
- "ladder_level": 4,
+ "ladder_level": 5,
  "label": "PROOF_DRAFT",
  "created": "2026-10-03",
  "updated": "2026-10-03",
  "origin": "lead",
- "next_gate": "Level 5: blind independent reproduction of F04 (part (i) necessity) from the written statement in another language; fold Lemma E' (explicit constants, red_team/REDTEAM_F04_F07_2026-10-03.md) into F04; then prove edge A for all n (betweenness of the (L,U) recursion). Owner: OR version of record + Jacobson et al. 2012 (paywalled)",
+ "next_gate": "Level 6/7: separate red team of F08 (first integral, (star) certificate, a = b+1 continuity, kappa_n <= 0 branch); then write the combined statement (necessity (i) in general + (ii) on both edges for gamma1 = gamma2) precisely and attack the interior for gamma1 = gamma2. Owner: OR version of record + Jacobson et al. 2012",
  "canonical_paths": [],
  "findings": [
   {
@@ -62,6 +62,13 @@
    "id": "F07",
    "slug": "common-lifetime-edge-reduction",
    "title": "gamma1 = gamma2: both edges reduce to explicit sequences; (ii) proved on the edge n2 = 1, symbolic proof of edge n1 = 1 for n2 <= 16 (all parameters)",
+   "label": "PROOF_DRAFT",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F08",
+   "slug": "edge-a-all-n",
+   "title": "gamma1 = gamma2: Conjecture 1(ii) holds on the whole edge n1 = 1 (all n2) via a first integral of the (L,U) recursion (proof draft)",
    "label": "PROOF_DRAFT",
    "date": "2026-10-03"
   }

@@ -53,3 +53,10 @@ and `python3 verification/check_certificate_consistency.py 4` (about 3.5 minutes
 
 ## Promotion
 Not promoted; part of the same minimum publishable unit as F03.
+
+**Red team 2026-10-03 (separate session, same model family - correlated evidence).** positivity_flint.py and
+positivity_ring.py re-run for M = 3, 4 with python-flint 0.9.0 / sympy 1.14.0: output identical to the committed
+logs (0 negative coefficients). Flint polynomials matched C^w * Lm * det/s_l computed from the definitions at 180
+random points (0 mismatches). M = 5 flint run completed: 81 of 81 polynomials, 0 negative coefficients
+(`work/A4_symbolic/M5_flint_2026-10-03/`; single implementation). The "second CAS still to do" caveat above is
+stale. See `red_team/REDTEAM_PROOF_2026-10-03.md`.
