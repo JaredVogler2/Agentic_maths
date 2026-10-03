@@ -1,6 +1,6 @@
 # PS-L055 status
 
-Track: P · Ladder level: 8 · Label: `PROOF_DRAFT` · Status: active · Claim owner: Jared Vogler (pending review)
+Track: P · Ladder level: 9 · Label: `PROOF_DRAFT` · Status: active · Claim owner: Jared Vogler (pending review)
 
 **Frozen statement:** Theorem M of `research/P05_MPS1_CONSTRUCTION_2026-10-02.md` (commit `aa1ff33`).
 
@@ -30,7 +30,7 @@ Conjecture 5.1 (length 4M − 3) or "every M is a minimum modulus"; cite as the 
 **Novelty re-audit (2026-10-03):** no prior answer found (verdict in `literature/PRIOR_ART_AUDIT_2026-10-03.md`).
 Residual gaps are owner actions: published DM version, Google Scholar/MathSciNet citers, GitHub-wide search.
 
-**Next gate:** clean-checkout reproduction package with CI green, and Lean formalisation of Lemmas 1–5 (level 9).
+**Next gate:** level 10: manuscript (C10) + expert-review packet (C11), then C12 freeze and C13 handoff checklist (level 11). Lean formalisation of Lemmas 1–5 optional.
 
 **Human-only items:** expert review; bibliographic confirmation; authorship and AI-disclosure decision.
 
@@ -39,6 +39,7 @@ Residual gaps are owner actions: published DM version, Google Scholar/MathSciNet
 |---|---|---|
 | 2026-10-02 | 0 → 7 | Theorem M proved and verified; agent red-team clean |
 | 2026-10-03 | 7 → 8 | statement fidelity confirmed (4 primary formulations + Emanuel's quote of the published version); substance audit found no prior answer (MO 499017 does not answer it). Caveats: published DM version, Google Scholar and MathSciNet blocked today (owner actions); agent audits are correlated |
+| 2026-10-03 | 8 → 9 | clean-checkout gate `verification/verify_publication.sh` green in GitHub Actions on commit `7b9dd28` (runs 37133102441 push, 37133112965 pull_request; 9 named stages, manifest 18 files, definition-level check of every admissible t ≤ 4000, negative controls, PASS last); also passed locally in 190 s (run 49ssgh) |
 
 
 ## Codex continuation, 2026-10-02

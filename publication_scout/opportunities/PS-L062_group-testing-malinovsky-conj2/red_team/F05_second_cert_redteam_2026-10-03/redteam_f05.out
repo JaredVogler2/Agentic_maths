@@ -1,0 +1,8 @@
+(a) box check: LO <= 1-1/sqrt2: True  HI >= (3-sqrt5)/2: True
+(b) random order [3, 1, 5, 2, 6, 4, 0] (LLHLHHL) at (31/100,36/100): E[GPTA] = 319430209913/48828125000 = 6.541931
+(b) random order [5, 1, 6, 3, 0, 4, 2] (HLHLLHL) at (31/100,36/100): E[GPTA] = 2549949529429/390625000000 = 6.527871
+(b) random order [1, 2, 5, 4, 3, 6, 0] (LLHHLHL) at (31/100,36/100): E[GPTA] = 319430209913/48828125000 = 6.541931
+(b) GPTA* at (3/10,3/8) over 5040 unit orders (35 value-orders; 200 random perms re-simulated): 33135893/5120000
+(c) tree: 127 test nodes; 128/128 patterns legal (Sobel-Groll), leaf-consistent (each leaf reached by one defect vector); E_tree == F05 polynomial; E_tree(3/10,3/8)=33126821/5120000
+(d) 35/35 orders divisible by (b-a) (checked by multiplying back); Q_o == 0 identically for ['HLLHLLH', 'LHLHLLH']
+(d) independent blossom-formula Bernstein coefficients: all > 0 on [LO,HI]^2 for 33/33 orders; smallest min coeff [(0.055726429042746, 'HLLLHLH'), (0.055726429042746, 'LHLLHLH')]
