@@ -132,3 +132,7 @@ negative results), commits, CI runs, and what is next.
   coverage was seen at every tested state. This is a candidate path to (ii) for γ1 = γ2, µ1 < µ2 at all states.
 - Compute: about 25 CPU-minutes, at most 2 cores.
 - Correlated same-model-family evidence. Not red-teamed.
+
+## 2026-10-03 (run claude/jolly-faraday-8pbn9a, orchestrator)
+- Applied F11's required edits 1–4 to manuscript/COMBINED_THEOREM.md; ladder 5 → 6 (combined statement after F08 red team F09) → 7 (headline Theorems 1–2 with red-teamed written proofs and blind replication; Theorem 4 and F12 remain drafts). Role: secondary (IE/OR).
+- Next: red team F12; the two open bands; owner: OR version of record + S15 sources.

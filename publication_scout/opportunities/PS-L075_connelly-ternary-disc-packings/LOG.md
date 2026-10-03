@@ -145,3 +145,7 @@ negative results), commits, CI runs, and what is next.
 - Next:
   * Owner task O1 (about 5 min): check the CG 115 counterexample list for 78, 123 and b2. If they are absent, the verdict becomes `APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW` (ladder 8).
   * O2 (optional): identify the 4th citer, by the owner or by the next run once the OpenAlex quota resets.
+
+## 2026-10-03 (run claude/jolly-faraday-8pbn9a, orchestrator)
+- Fixed red-team GAP-1c (density over squares) in manuscript/F01_proof.md §2; F04 → `INDEPENDENTLY_VERIFIED_CANDIDATE`; ladder 5 → 6 (mechanism, F04) → 7 (red-teamed proof + certificates, F06). F07 novelty re-audit label set to `OPENNESS_UNCONFIRMED` (verdict BLOCKED on the paywalled CG 2023 journal version; owner task O1). Role: secondary (signal).
+- Next: Part C prep (C0 harvest, pinned CI gate for verification/exact_algebraic/), O1.
