@@ -1,5 +1,6 @@
 # MASTER STATUS: publication_scout
 
+Last update: 2026-10-03 ~20:45 UTC, by `research/run-2026-10-03-202130` (randomized v1.3 rotation: PS-L065; stale n=21 result integrated; F06 general cherry-induction reduction drafted). Earlier updates follow below.
 Last update: 2026-10-03 ~19:40 UTC, by `claude/jolly-faraday-ajtslt` (PS-L025 → EXPERT_REVIEW_READY; PS-L044, PS-L083 probes killed by prior art); before that ~18:40 UTC by `claude/jolly-faraday-hmxakl` (PS-L041 helix family + odd-order bounds; PS-L024 counterexamples; PS-L026, PS-L047 parked); before that ~16:40 UTC by `claude/jolly-faraday-49ssgh` (PS-L055 → EXPERT_REVIEW_READY; PS-L062, PS-L023, PS-L022, PS-L057; stranded k2ueab/lg4yrx/7qhvlh integrated); before that ~16:20 UTC by `claude/jolly-faraday-v7iv3b` (PS-L042/L025/L056); before that ~11:00 UTC by `claude/jolly-faraday-7qhvlh` (PS-L075/L025/L060/L078); before that ~10:10 UTC by `claude/jolly-faraday-mlkaa9` (before that ~09:30 UTC by `claude/jolly-faraday-jywcwv`). Program phase: 1 Discovery.
 Commits: Agentic_maths main `6abf90b8` (before this run's merge); Agentic_solvers main `7513bd7`. Open program PRs: see
 the latest daily report (each run opens and merges its own).
@@ -86,6 +87,8 @@ Open high-value signals (§9.6): **2026-10-03, PS-L041 F03/F04/F06** (hmxakl): c
 | Agentic_maths | claude/jolly-faraday-9dbplb, -hmxakl, -49ssgh | e4e1c676, 5ef55069, 0dd5f1c4 | live at 16:22; left to their runs | 2026-10-03 (ajtslt) |
 
 ## Strongest surviving result
+**Randomized-run update (PS-L065):** the complete r=6,n=21 artifact was recovered into status: 23,846/23,846 shapes have four-character certificates, with 120 independent checks + 120 negative controls. New F06 reduces the generic r=6 induction to the <=8-cherry class: any tree with >=9 cherries has five pairwise 3-separated cherries and reduces n -> n-5. Ladder stays 3 pending hostile proof audit and prior-art review.
+
 Theorem M (PS-L055): candidate answer to MPS open problem (1), `EXPERT_REVIEW_READY` since 2026-10-03 (run 49ssgh), pending expert review.
 Newest terminal package: PS-L025 Theorem A/A′ (four-worker bucket brigades with decreasing speeds; partial answer to ADLM 2026 Sec. 3.3), `EXPERT_REVIEW_READY` 2026-10-03 (ajtslt).
 Newest: PS-L077 F01, the Carr–Wang–Ye Clar-number conjecture fails at v = 44..80 (incl. C80 Ih), blindly replicated.
@@ -129,6 +132,7 @@ cap interrupted four research agents on 2026-10-03 (resets after a few hours); w
 ## Reviews: weekly last none, next due 2026-10-09; monthly last none, next due 2026-11-01
 
 ## Next three actions
+(randomized 20:21 run) PS-L065 returns to the full pool. Its next substantive milestones are: compute n=22/23 in checkpointed shards; theory-compress the <=8-cherry skeleton into finitely many branch topologies; hostile-audit F06 / check Bordewich-Semple 2015 for the general reduction. Do not automatically select it next; v1.3 random rotation applies.
 (ajtslt) 1. PS-L056: chain write-up + Szeider α ≤ 2 (primary now that PS-L025 awaits the owner). 2. PS-L075 / PS-L077 signals toward level 6–7 (if unclaimed). 3. High-ceiling lane: pick a shortlist problem from papers active projects cite, with a same-day GitHub/arXiv-14-day competition check (REPO_LESSONS §12).
 0. (hmxakl) PS-L041: write the proof that S_k realises the helix poset H(2k²;k,k+1) (all k) and get an uncorrelated recount (MiniZinc stable-marriage model; transpose to rank tables) → level 5; then defect moves at n = 11, 13; read Thurber 2002 / Gusfield–Irving–Leather–Saks 1987 for the realisation prior art.
 1. PS-L023 (secondary, IE/OR, level 5): separate red team of F08 (edge A for all n); fold Lemma E′ into F04; state the combined theorem (level 6).
