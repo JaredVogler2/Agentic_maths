@@ -56,3 +56,19 @@ private.
 
 ## Promotion
 Not promoted. Together with F04 this could form the core of a note on Conjecture 1. Decide after the red team.
+
+## Red team 2026-10-03 (separate session; verdict SURVIVES; label not changed by the red team)
+A hostile red team re-derived the whole edge-B proof by hand: ψ(j) = µ1/(µ1+j+1), the Δ(n,1) identity, the Q and
+D recursions (forcing term a(b−a)/b), and the betweenness step (it reduces to 0 ≤ b(n−1)). It found no error, and no
+hidden assumption beyond γ1 = γ2 and positive rates. With its own exact DP (no shared code), it confirmed exactly:
+* the edge-A identity at 26,051 states, and the edge-B identity at 26,028 states (150 γ1 = γ2 sets, 50 of them
+  exactly on the (C) boundary, n ≤ 200);
+* Q betweenness at 30,000 (set, n) pairs;
+* M(n) by the U recursion against the direct distributional sum at 7,500 pairs (the U recursion was re-derived
+  independently);
+* the general-rate edge-B identity at 5,010 states;
+* Δ ≥ 0 on both edges for all 129 (C)-holding sets, up to n = 200.
+An independent symbolic re-implementation (sympy rational-function field) reproduces the n ≤ 16 certificates and
+extends them to **n ≤ 30** (59 identities; a run to n = 40 is recorded in the report). Edge A for all n remains
+open. Minor: the limit (b+1)M(n) → b/a is stated without proof; a short argument is in the report. Agreement comes
+from the same model family and is correlated evidence. Report: `red_team/REDTEAM_F04_F07_2026-10-03.md`.

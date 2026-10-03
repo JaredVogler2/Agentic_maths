@@ -51,3 +51,15 @@ necessity_bound.py` (~6 s). Disclosure status: private.
 Not promoted yet. If it survives red-team and expert review, a short note "necessity in the Chen–Gayon–Lemaire
 conjecture" could be a minimum publishable unit, more likely combined with F02/F03 or with a proof of (ii) on the
 strips min(n1, n2) ≤ 1.
+
+## Red team 2026-10-03 (separate session; verdict SURVIVES; label not changed by the red team)
+A hostile red team with its own exact DP (three transition-law methods, no shared code) found no error in
+Lemmas 0 and A–D, and found the same model as the source (reward at start, rates m_i γ_i, no uniformisation needed).
+Δ(1,n) ≤ w1 − w2 L(n) held exactly at 60,000 states: 300 random rational sets (including µ1 < µ2, w1 < w2, γ1 = γ2,
+and C1 failing by 0.1–30%), n ≤ 200. All 189 witnesses (1,n*) were confirmed. No hidden assumption (µ1 ≥ µ2 or
+w1 ≥ w2 not used), and uniformity in n is not needed. Lemma E was correct but only sketched. The red team gives an
+elementary replacement, Lemma E′: an error recursion D_n = (n/(n+α))D_{n−1} + a(1−a)/((n+α)(a+n−1)) with the
+explicit bound |L(n) − µ2/µ1| ≤ (a/α)((1+α)/(n+1+α))^α + a|1−a| Σ_{k≤n} ((k+1+α)/(n+1+α))^α/((k+α)(a+k−1)) → 0.
+The exact identity was checked 1,200 times. It should be copied into PROOF.md. The red team and the research agent
+are probably from the same model family, so their agreement is correlated evidence. Human expert review is still
+required. Report: `red_team/REDTEAM_F04_F07_2026-10-03.md`.
