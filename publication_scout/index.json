@@ -600,22 +600,41 @@
     "label": "OBSERVED_PATTERN",
     "slug": "r6-n18-and-n23-sample",
     "title": "Pilot probes at tight values r = 6, n = 23 and r = 7, n = 27 (random + adversarial samples): no non-definable tree found"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F05",
+    "label": "CANDIDATE_CONSTRUCTION",
+    "slug": "r6-n21-all-definable",
+    "title": "r = 6, n = 21: every one of 23,846 binary tree shapes has a four-character certificate; 120 independently rechecked with 120 negative controls"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F06",
+    "label": "PROOF_DRAFT",
+    "slug": "general-cherry-induction-reduction",
+    "title": "General cherry-packing lemma and (r-1)-leaf induction reduction; for r=6 every tree with at least 9 cherries reduces n -> n-5, leaving the <=8-cherry class"
    }
   ],
   "folder": "opportunities/PS-L065_phylo-critical-leaf-number",
   "id": "PS-L065",
-  "label": "OPEN_CONFIRMED_AS_OF_20261003",
+  "label": "PROOF_DRAFT",
   "ladder_level": 3,
-  "next_gate": "Exhaustive r = 6 check of all shapes with n = 21, 22, 23 leaves (23846 + 52233 + 114796 shapes; ~3 CPU-hours, shardable); done when every shape has a closure certificate (or a tight-case non-definability witness is found and SAT-certified, which would disprove Li-Long Conjecture 7.1 at r = 6)",
+  "last_selection_seed": "22149cc07bce7cb6f83e931deedcde1486f730accaccc2a97bf7b61d6f60c85d",
+  "last_worked_at": "2026-10-03T20:21:30Z",
+  "next_gate": "Two-lane gate: (1) sharded exhaustive r=6 n=22 and n=23 with independent census/certificate checks; (2) compress the infinite <=8-cherry internal-skeleton class into finite branch topologies with symbolic degree-2 path lengths and prove a uniform five-cut-edge construction. Before level 4, hostile-audit F06 and read Bordewich-Semple 2015 in full for prior art.",
   "origin": "lead",
-  "portfolio_role": "exploratory",
+  "portfolio_role": "none",
+  "selection_count": 1,
+  "selection_tracking_since": "2026-10-03T20:21:30Z",
   "slug": "phylo-critical-leaf-number",
   "status": "active",
   "title": "Critical leaf number n_r for defining binary phylogenetic trees with ceil((n-3)/(r-1)) convex r-state characters: n_6, n_7 (Li-Long Conjecture 7.1: n_r = 3r+1)",
   "tracks": [
    "P"
   ],
-  "updated": "2026-10-03"
+  "updated": "2026-10-03",
+  "work_blocks": 1
  },
  {
   "canonical_paths": [],
