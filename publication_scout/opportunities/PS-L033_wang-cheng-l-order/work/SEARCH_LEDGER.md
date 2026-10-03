@@ -18,8 +18,8 @@ D_v = sum_{v_i != 0} |a_i - a_1| + |sum v| |a_1| (scale-free, Omega > 0 iff W > 
 | A1-bal | `search3.py n 21 100 balanced` (only basic vectors with sum v = 0) | 3..10 | same | 100 s each | best Omega <= -0.086; 0 positive |
 | A1b | `cluster_scan.py 14` (multiple-outlier lam = (1^k1, c^k2, (cd)^k3), 18x18 grid c, d in [1.01, 60], 40 t in [1e-2, 30]) | 3..14 | grid | 900 s cap | max W/sum|a| = 0 (n=4..9) and +5.6e-17 / +6.6e-17 (n=10..14): see "float positives" below |
 | A2 | `A2_global_pairs/global_scan.py n 31 100` (random sorted lam, mu = lam + sum c_k v_k, 1..3 random basic vectors; d(t) = log f_lam - log f_mu on 3000-pt grid) | 6, 7, 8 | lognormal lam (sigma 0.3/1/2) | 100 s each | 142038 / 120371 / 113146 pairs; worst relative drop 1.0e-6 / 1.4e-7 / 1.3e-7: see "float positives" below |
-| A1-wide | `search4.py n 41 200 all 1e-7 8` (continuation run; wider gap box, t in [e^-12, e^8], points with lam_1 t > 300 not scored because S^2 underflows in float64) | 6, 7, 8, 10 | gaps [1e-7, e^8] | 200 s each | RESULTS_WIDE_ALL |
-| A1-wide-bal | `search4.py n 42 200 balanced 1e-7 8` | 6, 8 | same | 200 s each | RESULTS_WIDE_BAL |
+| A1-wide | `search4.py n 41 200 all 1e-7 8` (continuation run; wider gap box, t in [e^-12, e^8], points with lam_1 t > 300 not scored because S^2 underflows in float64) | 6, 7, 8, 10 | gaps [1e-7, e^8] | 200 s each | best Omega n=6: -0.06858, n=7: -0.05680, n=8: -0.04797 (all at the 1e-7 tie boundary, same limits as A1-s11); n=10: one float positive Omega = +1.0 (lam_1, lam_2 gap 3.8e-6, t = 1e-5, v = (1,-1,0,...)): cancellation artefact, arb gives v.a <= -7.7e-12 at that point and every basic v negative (see below) |
+| A1-wide-bal | `search4.py n 42 200 balanced 1e-7 8` | 6, 8 | same | 200 s each | best Omega n=6: -0.16596, n=8: -0.11395; 0 positive |
 
 Total A1/A2 compute: about 75 min (earlier agent) + about 20 min (continuation), one core.
 
@@ -29,6 +29,10 @@ Total A1/A2 compute: about 75 min (earlier agent) + about 20 min (continuation),
   `verification/arb_certify_candidates.py` re-evaluates every A1b maximum in arb with exact tie handling: see F02.
 * A2 relative drops 1e-6..1e-7: d(t) is computed as a difference of two nearly equal float64 logs; the arb re-check
   of the same pairs on the same two grids: see F02.
+* A1-wide n = 10 Omega = +1.0: at lam_2 - lam_1 = 3.8e-6 and t = 1e-5 the float64 a_1 - a_2 = +1.5e-11 is below the
+  rounding level of a_i ~ 0.55 (Omega = +-1 exactly whenever only a_1 - a_2 enters); at t = 1.01e-5 the float value is
+  already negative. arb (256 bits) at the recorded rational point: max over all basic v with nonzero net coefficient
+  <= -7.70e-12 (`verification/arb_certify_run.log`). Float artefact, kill criterion 3.
 * Smoke test of the continuation script (before the underflow guard) produced Omega = +0.0588, W = 0.5 at
   lam_1 t = 372 (float64 S^2 underflow to 0, i.e. division by zero). Not a candidate: the region lam_1 t > 300 is
   excluded from float scoring in `search4.py`; asymptotically a_1 -> -1 and a_i -> 0 (i >= 2) there when lam_1 < lam_2.

@@ -150,8 +150,8 @@ def main():
             continue
         for line in open(os.path.join(WORK, 'A1_infinitesimal_search', fn)):
             rec = json.loads(line)
-            if rec["n"] < 6 or rec["n"] > 8:       # n = 6..8 rechecked in full (n = 9, 10 are cheap too but slower)
-                continue
+            if (rec["n"] < 6 or rec["n"] > 8) and rec["best_Omega"] <= 0:
+                continue                           # n = 6..8 best points, plus every float-positive record (any n)
             st, up, v = max_va([Fr(x) for x in rec["lam"]], Fr(rec["t"]))
             report["part_I"].append({"src": fn, "n": rec["n"], "seed": rec["seed"], "float_best_Omega": rec["best_Omega"],
                                      "arb_status": st, "max_upper_bound_nonzero_v": up, "argmax_v": v})
@@ -194,6 +194,8 @@ def main():
     okI = all(r["arb_status"] == "ALL_NONPOSITIVE" for r in report["part_I"])
     okII = all(r["grid1"]["increments_neg"] == 0 and r["grid2"]["increments_neg"] == 0 for r in report["part_II"])
     okC = all(c["PASS"] for c in report["controls"])
+    assert report["part_I"] and report["part_II"] and report["controls"], "nothing checked"
+    print(f"objects checked: Part I {len(report['part_I'])} points, Part II {len(report['part_II'])} pairs x 2 grids, controls {len(report['controls'])}")
     print(f"Part I all certified W<=0: {okI}; Part II no certified decrease: {okII}; controls pass: {okC}")
 
 if __name__ == "__main__":

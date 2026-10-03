@@ -67,11 +67,40 @@ See `work/SEARCH_LEDGER.md` for the full list. Summary:
 * Exact verifier `verification/verify_lr_pair.py` reproduces DKR (n=2), Zhao–Balakrishnan (n=2), Yan–Da–Zhao (n=2),
   Mao–Hu (n=3) and two n = 5 cases of Theorem 2.1, and rejects five negative controls (11/11 as expected).
 * F01: exact infinitesimal reformulation; conjecture(n) iff W = max_{basic v} D_v Phi <= 0 on sorted x.
-* A1 adversarial search (Nelder–Mead on a scale-free ratio Omega, about 150 s per (n, seed), n = 2..10): RESULTS_A1.
-* A2/A1b: RESULTS_A2.
+* A1 adversarial search (Nelder–Mead on a scale-free ratio Omega, about 150 s per (n, seed), n = 2..10): best Omega
+  negative for every n (n = 6: -0.0686 ... n = 10: -0.0339), identical across seeds, always at a tie boundary.
+* A1-wide (continuation, 2026-10-03; gaps [1e-7, e^8], n = 6, 7, 8, 10 and balanced n = 6, 8): same limits; one float
+  positive at n = 10 (Omega = +1.0, cancellation at lam_2 - lam_1 = 3.8e-6, t = 1e-5) disposed of by arb.
+* A1b (clustered, n = 3..14) and A2 (375,555 random finite pairs, n = 6..8): only rounding-level positives, all
+  disposed of by arb (`verification/arb_certify_candidates.py`, 27 points + 3 pairs x 2 grids, 5/5 controls).
+* Outcome: F02 (`OBSERVED_PATTERN`): no counterexample in the searched region. Pre-registered kill criterion 2 is met.
+* Total compute: about 95 CPU-minutes for searches plus about 3 minutes of verification, one core. (The earlier
+  agent's searches started after the §2 audit was written, so the "novelty before compute" rule was respected.)
 
 ## 4. Scores (0–5, each with one evidence sentence)
-SCORES
+| # | criterion | score | evidence |
+|---|---|---|---|
+| 1 | Novelty opportunity | 4 | Posed as open in print (source p.3, p.7) with 0 citing works in GS / Crossref / OpenAlex (2026-10-03). |
+| 2 | Significance | 4 | A disproof would score 5 (published conjecture, Wang & Cheng 2022, eq. (2) p.3), but F02 makes that unlikely for n <= 10; the realistic target, the case n = 6, is a substantial special case of the open question (p.7). |
+| 3 | Comparative advantage | 2 | The cheap-to-check counterexample route found nothing where the authors also found nothing; what remains is a proof, which needs an idea, or a computer-assisted n = 6 proof over a non-compact 6-dimensional domain with degenerate tie boundaries (F02 caveats). |
+| 4 | Verification strength | 3 | Counterexamples would be exactly checkable (integer Wronskian, `verify_lr_pair.py`), but a computer-assisted proof would need delicate asymptotic lemmas that are hard to verify mechanically. |
+| 5 | Compute feasibility | 4 | Searches and arb checks run in minutes on one core; an interval B&B for n = 6 is plausibly hours. |
+| 6 | Data accessibility | 5 | No data; the source full text is author-posted. |
+| 7 | Time to first falsifiable result | 4 | The search gave a falsifiable signal within one work block (negative). |
+| 8 | Path to a publishable unit | 2 | Only a proof for n = 6 (thin note, given the authors' own n <= 10 simulations) or a general proof would publish. |
+| 9 | Prior-art saturation / competition | 4 | Small community, 0 citations, not on AI-targeted lists. |
+| 10 | Venue fit | 3 | Short note in Comm. Statist. Theory Methods / Statist. Probab. Lett. / PEIS if n = 6 were proved. |
+| 11 | Reproducibility | 4 | All scripts single-file, seeded, reproduced in this run. |
+| 12 | Human-expert dependency | 3 | A proof needs a probabilist's review; the negative search needs none. |
+
+Track-P gates: criterion 3 = 2 < 3, so the lead fails the comparative-advantage gate.
 
 ## 5. Decision
-DECISION
+**PARK.** The novelty gate is complete at the levels recorded in §2 (open as of 2026-10-03; residual risk from
+un-indexed venues and two unread items). The only route where an agent has a clear edge, a certified counterexample,
+produced nothing in a documented adversarial search of n = 2..10 (F02), matching the authors' own simulations, and
+pre-registered kill criterion 2 is met. The remaining routes (general proof; computer-assisted proof for n = 6, A3)
+fail the comparative-advantage gate (criterion 3 = 2) and lead at best to a thin note. Not KILL: the question is
+open and the exact verifier and reformulation (F01) are ready if an owner wants A3 or if a citing paper appears.
+Reopen triggers: a work citing doi:10.1080/03610926.2020.1866205; an owner request for A3 (kill A3 if the compact core
+for n = 6 is not closed within 4 CPU-hours, STATUS kill criterion 4).

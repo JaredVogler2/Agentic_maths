@@ -1,0 +1,48 @@
+{
+ "id": "PS-L066",
+ "slug": "k-stage-phase2-designs",
+ "title": "Certified optimal and minimax K-stage single-arm phase II futility designs; corrections to the JCGS 2026 PSO tables",
+ "field": "Biostatistics / clinical trial design (computational, exact binomial)",
+ "tracks": [
+  "P"
+ ],
+ "status": "active",
+ "portfolio_role": "secondary",
+ "ladder_level": 4,
+ "label": "VERIFIED_FINITE_RESULT",
+ "created": "2026-10-02",
+ "updated": "2026-10-03",
+ "origin": "lead",
+ "next_gate": "Read the JCGS main text for per-row search restrictions (owner/library); reproduce the certified optima on >= 20 points incl. all F03 rows with an independently written second search (level 5); finish the 4 uncertified K = 5 searches and class U",
+ "canonical_paths": [],
+ "findings": [
+  {
+   "id": "F01",
+   "slug": "baseline-simon-chen-k3-reproduced",
+   "title": "Exact evaluator and B&B reproduce Simon 1989, Chen 1997 (two designs via PASS) and the JCGS K = 3 example; 96 K = 3 searches certified",
+   "label": "REPRODUCED_BASELINE",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F02",
+   "slug": "certified-k4-k5-optima",
+   "title": "Certified optimal/minimax designs at 108 of 112 JCGS Table S1/S2 points (all 96 K = 4, 12/16 K = 5); published design certified optimal in 73",
+   "label": "VERIFIED_FINITE_RESULT",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F03",
+   "slug": "pso-table-designs-improvable",
+   "title": "35 published PSO optimal/minimax designs strictly improvable in their own class (EN0 savings up to 7.42; K = 5 p0 = 0.8 minimax N 31 -> 30)",
+   "label": "VERIFIED_FINITE_RESULT",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F04",
+   "slug": "table-s2-minimax-internal-inconsistency",
+   "title": "5 of 8 published five-stage minimax designs are beaten by the paper's own four-stage minimax designs plus one vacuous look (search-free)",
+   "label": "VERIFIED_FINITE_RESULT",
+   "date": "2026-10-03"
+  }
+ ]
+}

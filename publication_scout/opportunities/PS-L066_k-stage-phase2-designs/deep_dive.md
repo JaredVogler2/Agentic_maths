@@ -42,14 +42,14 @@ verification).
 | papers citing the strongest work | yes | OpenAlex / Crossref: is-referenced-by-count 0 (2026-10-03) | none |
 | exact equations / distinctive numbers searched | yes | "2/19" "1/13" "0/8"; Simon numbers; PSO design strings not searched individually | only the known sources |
 | equivalent formulations / older terminology | partly | "group sequential single-arm binary exact" (BinGSD, OptGS), "few-stage designs" (Hardwick & Stout 2002, two-population allocation — different problem), "curtailed designs" (Law et al.) | no certified K >= 4 Simon-class optima found |
-| recent preprints (last 24 months) | yes | arXiv API and WebSearch for multi-stage / swarm / exhaustive four-/five-stage | none found |
+| recent preprints (last 24 months) | yes | arXiv API and WebSearch for multi-stage / swarm / exhaustive four-/five-stage; second session: extended WebSearch "exhaustive search optimal multi-stage ... four-stage exact algorithm R package", "... branch and bound OR integer programming OR dynamic programming"; Inao & Yokota 2023 arXiv:2303.17091 (abstract) | none certifies K >= 4 Simon-class optima |
 | theses / dissertations | weak | WebSearch only; Bacanli 2006 "Optimal three stage design" (Hacettepe J. Math. Stat. 35:227–234, title only) | not inspected |
-| code and data repositories | yes | figshare (JCGS code kStageSimon.zip, read), CRAN listings (clinfun, mtdesign, OneArmPhaseTwoStudy two-stage only — snippet level), PASS three-stage module (doc) | PASS: exhaustive three-stage search exists commercially |
-| author pages / errata | no | — | not checked |
+| code and data repositories | yes | figshare (JCGS code kStageSimon.zip, read), CRAN listings (clinfun, mtdesign, OneArmPhaseTwoStudy two-stage only — snippet level), PASS three-stage module (doc); second session 2026-10-03: tsdf manual (opt.design, K <= 3, read), BinGSD, gsDesign::gsBinomialExact, OptGS (snippets), MetricGate Chen three-stage calculator (page read) | exhaustive K <= 3 tools exist (PASS, tsdf, MetricGate); none for certified K >= 4 Simon-class optima |
+| author pages / errata | partly | Crossref/OpenAlex cited-by 0; WebSearch for comment/erratum on the JCGS paper (2026-10-03) | none found; author pages not checked |
 | negative results that could rule out the idea | yes | — | none; JCGS states exhaustive K >= 3 search infeasible |
 | source that poses the question verbatim | yes | JCGS abstract: "Traditional exhaustive search methods lack scalability and quickly become computationally infeasible when the number of stages is three or more." | implicit open question: are the PSO designs optimal? |
 | competition / AI-assisted preprints | yes | WebSearch 2026-10-03 | none found |
-| "assume it is already solved" | partly | PASS (exhaustive K = 3), JCGS main text (not readable) | the JCGS main-text K = 3 comparison against Chen 1997 could not be read |
+| "assume it is already solved" | partly | PASS (exhaustive K = 3), JCGS main text (HTTP 403 again on 2026-10-03, second attempt) | the JCGS main-text K = 3 comparison against Chen 1997 and any per-row search restrictions could not be read |
 
 Openness label: `OPEN_CONFIRMED_AS_OF_20261003` for certified K = 4, 5 optima at the published points (agent search;
 main JCGS text unread — residual risk that the main text itself reports exhaustive checks for some K = 4 cells).
@@ -87,17 +87,36 @@ See `work/A1_exact_bnb/` and `STATUS.md` evidence list. Summary of the method:
    evaluator and checks that no one-step mutation (±1 on any R_k or N_k, staying in class) is feasible with smaller
    EN (negative controls / local optimality). All are agent-written: correlated evidence.
 
-RESULTS_PLACEHOLDER
+5. **P4 tolerance gap (found and closed 2026-10-03, second session).** The float rule P4 could, in principle, record
+   a final boundary whose exact alpha lies in (alpha, alpha + 1e-9] instead of the exactly feasible R_K + 1 with the same
+   EN. `kstage_p4.c` closes it; `audit_p4.py` re-ran recorded searches with it (identical results, near-boundary
+   event counts in `audit_p4.jsonl`; coverage in STATUS). Full validity argument: `work/A1_exact_bnb/README.md`.
+
+### Pilot results (2026-10-03)
+
+- **Baseline (F01).** Simon 1989 (4 designs), Chen 1997 (2 designs via PASS) and the JCGS S4 three-stage example are
+  reproduced exactly and returned as certified optima; K = 3 grid (p1 − p0 = 0.2, 8 p0 values x 3 error pairs x
+  optimal/minimax x classes C/U = 96 searches) all certified; classes C and U coincide at K = 3 on this grid.
+- **K = 4 / 5 (F02).** 108/112 Table S1/S2 searches certified (all 96 K = 4; 12/16 K = 5; 4 K = 5 searches exceeded
+  600 s per call). Published design = certified optimum in 73/108.
+- **Corrections (F03).** 35/108 published designs strictly improvable in class C (24 K = 4 minimax, 4 K = 4 optimal,
+  4 K = 5 minimax, 3 K = 5 optimal); savings 0.0024–7.42 patients in EN0; K = 5, p0 = 0.8 minimax N 31 → 30.
+- **Internal inconsistency (F04).** Independently of any search: 5/8 published five-stage minimax designs are beaten
+  by the paper's own four-stage minimax designs embedded with one vacuous look (incl. N = 30 vs 31 at p0 = 0.8).
+- **Feasibility.** All 112 published designs satisfy alpha and power exactly: no feasibility errata.
+- **Chen (1997).** Only two entries were accessible (via PASS); both are certified optimal/minimax. No Chen 1997
+  error found; the JCGS claim that PSO beat some Chen 1997 three-stage designs could not be checked (tables unread).
+
 
 ## 4. Scores (0–5, each with one evidence sentence)
 
 | criterion | score | evidence |
 |---|---|---|
 | Novelty opportunity | 3 | No certified K >= 4 Simon-class optima found in print; the JCGS paper (2026) explicitly calls exhaustive search infeasible; but the main JCGS text was unread. |
-| Significance / impact if correct | 2 | Corrects a minority of entries in a 2026 JCGS supplementary catalogue (EN gains 0.03–7.4 patients) and supplies certificates; practical use of K >= 4 single-arm designs is limited (scale: correction of a published table, not an open problem). |
+| Significance / impact if correct | 2 | Corrects a minority of entries in a 2026 JCGS supplementary catalogue (35/108 entries improvable, EN0 gains 0.0024–7.42 patients; 5/8 five-stage minimax entries internally inconsistent) and supplies certificates; practical use of K >= 4 single-arm designs is limited (scale: correction of a published table, not an open problem). |
 | Agent comparative advantage (§5) | 4 | Discovery-expensive/verification-cheap; OR-style bounds made the "infeasible" search take seconds to minutes per cell on one core. |
 | Verification strength | 5 | Every claim is a handful of integers whose alpha, power and EN are exact rationals checkable in milliseconds by any third party. |
-| Compute feasibility | 5 | All K = 4 cells in class C ran in under ~1 h on one core. |
+| Compute feasibility | 5 | All 96 K = 4 searches and 12/16 K = 5 searches in class C certified in 3911 s total on one core; 4 K = 5 searches exceed 600 s per call. |
 | Data accessibility | 5 | No data; published tables are open (figshare, CC BY-NC-ND article). |
 | Time to first falsifiable result | 5 | First improved design found within the first hour. |
 | Path to minimum publishable unit | 3 | A short communication / letter with certified tables and corrections is plausible; may be judged incremental. |
@@ -119,4 +138,22 @@ whether to keep it in a public repository).
 
 High-ceiling test: significance 2 — not high-ceiling.
 
-DECISION_PLACEHOLDER
+**Decision: GO** (secondary portfolio role, short-paper scale).
+
+Reasons: (1) verification strength is maximal and the results survived an independent integer re-check, local
+mutation controls, an unpruned brute-force cross-check, and a self-attack that found and closed one tolerance gap
+(P4); (2) the findings are a concrete correction of a 2026 JCGS supplementary catalogue (F03, F04), with F04 needing
+no search at all; (3) certified K = 4/5 optima appear unpublished; (4) the remaining work is small (four K = 5
+searches, class U, an independent second search, reading the JCGS main text). Against: significance is modest
+(score 2), most savings are fractions of a patient, and the unread main text might state search restrictions that
+explain part of F03 (not F04's p0 = 0.3–0.7 rows, whose first stages are 23–32).
+
+Kill / park triggers (pre-registered in STATUS.md): the JCGS main text or an erratum already reports these
+corrections or exhaustive K >= 4 checks (→ PRIOR_ART_COLLISION / PARK); the main text's stated restrictions explain
+all F03 and F04 discrepancies (→ PARK with a literature note); an independent second search disagrees with any
+certified optimum (→ suspend F02 until resolved).
+
+Venue (if GO survives the next gate): letter / comment in JCGS, or a short communication in Pharmaceutical
+Statistics or Contemporary Clinical Trials Communications. Human expert (biostatistician) review needed before any
+external use.
+

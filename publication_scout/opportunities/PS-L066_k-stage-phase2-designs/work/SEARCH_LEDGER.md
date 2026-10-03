@@ -38,3 +38,27 @@ Explored regions, methods, and dead ends. Append-only.
   with probability exactly cont0).
 - Timing probe: K = 5, (0.4,0.55,0.1,0.1), N <= 110 without an upper bound did not finish in 600 s
   (see LOG); runs use the published EN as a valid upper bound.
+
+## 2026-10-03 (second session, after the first was cut off by a usage limit)
+
+### State found
+- `run_batch.py C 5` had finished (12/16 K = 5 certified; 4 timeouts at 600 s: minimax p0 = 0.3, 0.5; optimal
+  p0 = 0.4, 0.5) and `run_batch.py C 4` was running (64/96 K = 4 rows at 08:30 UTC). Let it finish: completed
+  08:39:50 UTC, 96/96 K = 4 rows certified, no timeouts. Total class-C search time 3911 s.
+
+### New work
+- Pruning-validity argument written (`A1_exact_bnb/README.md`). Self-review found the **P4 tolerance gap**: the float
+  final-boundary rule could record an R_K whose exact alpha is in (alpha, alpha + 1e-9] and skip the exactly
+  feasible R_K + 1 with the same EN. Closed by `kstage_p4.c` (records R_K + 1, ... while float alpha > alpha − 1e-10;
+  counts events). `audit_p4.py` re-runs recorded searches cheapest-first: all 4 Simon rows, all 96 K = 3 rows and the
+  class-C rows listed in `audit_p4.jsonl` — identical status, EN, N and design sets; 0 near-boundary events.
+- `verify_results.py` gained a K3 mode and 5 negative controls; run on all 108 class-C rows and 96 K = 3 rows.
+- `internal_consistency.py`: Table S2 five-stage designs vs Table S1 four-stage designs embedded with a vacuous look
+  (search-free): 5/8 minimax rows inconsistent (F04).
+- First-stage restriction probe: K = 5, (0.8, 0.95, 0.1, 0.1), class C, N = 30, KS_M1 in {4, 5, 6, 10}: no feasible
+  design (list empty, no bound pruning active). So the N = 30 five-stage minimax needs n1 <= 3.
+- Web searches (see `../literature/LITERATURE_NOTES.md`, "Additional novelty searches").
+
+### Not done / open
+- Class U for K = 4, 5; the four uncertified K = 5 searches (need > 600 s per kstage call); P4 audit of the slow
+  rows (> 70 s recorded); an independently written second search.

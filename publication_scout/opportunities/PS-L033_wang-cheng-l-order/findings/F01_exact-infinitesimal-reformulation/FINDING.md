@@ -33,16 +33,26 @@ maximisation subject to #(+1) >= k.
 ## Verification
 * `work/A1_infinitesimal_search/check_phi_identity.py`: a_i(lam,t) (float64 closed form used by the search) agrees
   with d_i Phi(lam t) computed independently by mpmath (50 digits, numerical differentiation of Phi built from the
-  product formula for F) to 1e-15 relative on 24 random components (n = 2..6).
+  product formula for F) to 1e-15 relative on 24 random components (n = 2..6); re-run 2026-10-03: max rel. diff 9.8e-16.
 * The greedy rule (c) was checked against brute-force enumeration of all basic l-vectors on 24,000 random vectors
-  a (n = 1..8): 0 mismatches (command in `work/SEARCH_LEDGER.md`).
+  a (n = 1..8): 0 mismatches (`work/A1_infinitesimal_search/check_greedy.py`; re-run 2026-10-03: 24000 checked, 0 mismatches).
+* The continuation's arb verifier (`verification/arb_certify_candidates.py`) evaluates a_i from a sympy derivative of
+  log f, independent of the hand-derived formula in `lib.py`; at the 27 checked points the arb values agree in sign and
+  magnitude with the float search (see F02).
 * Agent-only check; correlated with the author of the proof. Needs a human read of the two-line argument in (b).
 
 ## Novelty
 The source proves n <= 5 through the reversed-hazard ratio (function U, p.3), a sufficient route. The equivalence
 (b) is elementary and probably known to specialists in this style (directional monotonicity along cone generators is
 a standard device, e.g. Schur-type arguments); not found stated for the l-order (only the source exists; 0 citing works,
-2026-10-03). Novelty class (§10): new result (lemma-level; not a minimum publishable unit).
+2026-10-03). Continuation check (2026-10-03, pages 2–3 of the source re-read from a rendered image): the source itself already
+uses a directional device: it shows psi'(t) >= 0 for the reversed-hazard ratio, i.e. Phi_WC(mu t) >= Phi_WC(lam t)
+with Phi_WC = sum b(x_i)d(x_i)/sum b(x_i), and states "it suffices to demonstrate that function U(x1, ..., xn) is
+increasing in l-vector directions" (p.3–4). That route is sufficient (reversed-hazard-ratio order implies lr here via
+Shaked–Shanthikumar Thm 1.C.4, as the source cites); F01 differs in being an exact equivalence for the lr order itself
+(using f'/f rather than the reversed hazard) plus the greedy worst-direction rule. The idea is therefore close to the
+source's own method; do not present it as a new technique.
+Novelty class (§10): new result (lemma-level, a minor variant of the source's device; not a minimum publishable unit).
 
 ## Caveats and open questions
 * Useful only as a tool: it turns the conjecture for fixed n into the nonpositivity of one explicit

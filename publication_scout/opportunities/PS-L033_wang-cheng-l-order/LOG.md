@@ -18,3 +18,23 @@ negative results), commits, CI runs, and what is next.
 - Commits / CI: none by this agent (orchestrator commits).
 - Next: parked; reopen only for an owner-approved n = 6 computer-assisted proof attempt (A3) or if a citing paper
   appears.
+
+## 2026-10-03 (continuation agent; the first run was cut off by a usage limit)
+- Did: read the whole folder. Re-downloaded the source PDF to the scratchpad (not the repo; sha256 56c967de...4bb735,
+  matches the entry above) and re-read pages 2–3 from rendered images: definition of basic l-vector / l-order and
+  eq. (2) confirmed with minus signs; fixed a hash typo in `literature/SOURCES.md`. Completed the novelty gate
+  (GS cited-by page: no citing articles; Crossref 0; OpenAlex 0, cites: query rate-limited; Semantic Scholar: not
+  found; extended web searches and arXiv API queries for 2023–2026: no resolution; Masoumifard 2025 ASMB seen as
+  snippet only). Ran A1-wide (`work/A1_infinitesimal_search/search4.py`, `run_wide.sh`: n = 6, 7, 8, 10 and balanced
+  n = 6, 8, gaps [1e-7, e^8], 200 s each, about 20 CPU-min). Wrote `verification/arb_certify_candidates.py` (arb,
+  sympy derivatives, independent of the search code) and ran it (27 points, 3 pairs x 2 grids, 5/5 negative and
+  positive controls; about 100 s). Re-ran `verify_lr_pair.py` (11/11), `check_phi_identity.py` (9.8e-16),
+  `check_greedy.py` (24000/0). Wrote `opportunity.json`, `work/SEARCH_LEDGER.md`, F02; completed `deep_dive.md`
+  §3–§5; updated README, STATUS, F01 (novelty note: the source itself uses an l-direction monotonicity device).
+- Found: no counterexample. Four float positives (A1b ~1e-17 at ties, A2 drops 1e-6..1e-7, A1-wide n = 10 Omega = +1
+  from cancellation, a smoke-test value in the float64 underflow regime) were all disposed of by ball arithmetic or
+  excluded as numerically invalid (kill criterion 3). Kill criterion 2 met.
+- Decision: PARK (comparative-advantage gate fails). Level stays 1; label `OPEN_CONFIRMED_AS_OF_20261003`.
+- Commits / CI: none (orchestrator commits).
+- Next: owner decision on A3 (n = 6 computer-assisted proof, 4 CPU-hour kill); optional owner fetch of Masoumifard
+  2025 (doi:10.1002/asmb.70008) and Kochar 2022 chapter to close the residual novelty risk.

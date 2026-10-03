@@ -20,7 +20,7 @@ rule, which supports adversarial search far beyond the authors' "simulations" (s
 proof for n <= 5, unpublished simulations "for n <= 10". No citing work (Google Scholar, OpenAlex, Crossref: 0
 citations, 2026-10-03).
 
-**Attack strategies:** A1 infinitesimal reformulation + adversarial Nelder–Mead search (n = 2..10): see F02;
+**Attack strategies:** A1 infinitesimal reformulation + adversarial Nelder–Mead search (n = 2..10; continuation A1-wide with gaps in [1e-7, e^8]): see F02;
 A2 finite-step random pair screen (n = 6..8): see F02/SEARCH_LEDGER; A3 (not started) computer-assisted proof for
 n = 6 via interval branch-and-bound on D_v Phi <= 0 over the sorted orthant plus asymptotic analysis of the
 boundary regions. Explored regions and dead approaches: `work/SEARCH_LEDGER.md`.
@@ -36,8 +36,16 @@ boundary regions. Explored regions and dead approaches: `work/SEARCH_LEDGER.md`.
 
 **High-value signal (brief §9.6):** none.
 
+**Kill-criteria outcome (2026-10-03):** criterion 1 not triggered (no resolution found, `deep_dive.md` §2);
+criterion 2 triggered (no Omega > 0 surviving ball arithmetic for n = 6..10 in the F02 region) → PARK; criterion 3
+applied to four float positives, all disposed of by `verification/arb_certify_candidates.py`; criterion 4 not
+applicable (A3 not started).
+
+**Deep-dive decision:** PARK (`deep_dive.md` §5): comparative-advantage gate fails (criterion 3 = 2).
+
 **Evidence so far:** `literature/SOURCES.md`; `verification/verify_lr_pair.py` (11/11 published and negative-control
-cases as expected); `work/A1_infinitesimal_search/` (search logs); findings F01, F02.
+cases as expected, re-run 2026-10-03); `verification/arb_certify_candidates.py` + `arb_certify_run.log` (27 points,
+3 pairs x 2 grids, 5/5 controls); `work/SEARCH_LEDGER.md`; findings F01 (`PROOF_DRAFT`), F02 (`OBSERVED_PATTERN`).
 
 **Next gate:** owner decision whether a computer-assisted proof for n = 6 (A3) is worth a work block; otherwise stays
 parked. Reopen if a citing paper appears.
@@ -49,3 +57,4 @@ alone would be publishable (short note) given the authors' own simulation claim 
 | date | from → to | why (evidence) |
 |---|---|---|
 | 2026-10-03 | 0 → 1 | definition and conjecture pinned from the full text; 0 citing works in Google Scholar / OpenAlex / Crossref; web searches found no resolution (`deep_dive.md` §2) |
+| 2026-10-03 | 1 → 1 (continuation) | novelty gate completed (GS cited-by page empty, 2023–2026 web/arXiv searches), definition re-confirmed from the rendered pages; widened search and arb disposal of float positives (F02); level 2 not claimed: only individual published instances were reproduced, not the n <= 5 theorem; status parked |

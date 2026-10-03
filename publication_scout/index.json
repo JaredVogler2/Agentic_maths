@@ -123,7 +123,7 @@
   "id": "PS-L056",
   "label": "VERIFIED_FINITE_RESULT",
   "ladder_level": 5,
-  "next_gate": "Referee leaf 11 (F02) and finish its CEGAR cross-check on the {CEGAR_REM} cases not reached on 2026-10-03; audit the t = 12/15 PROOF_DRAFTs; resolve the n <= 18 and alpha <= 2 inputs; then assemble one write-up of the whole order-19 chain",
+  "next_gate": "Referee leaf 11 (F02) and finish its CEGAR cross-check on the 99 cases not reached on 2026-10-03; audit the t = 12/15 PROOF_DRAFTs; resolve the n <= 18 and alpha <= 2 inputs; then assemble one write-up of the whole order-19 chain",
   "origin": "lead",
   "portfolio_role": "secondary",
   "slug": "earth-moon-n19",
@@ -173,8 +173,8 @@
   "folder": "opportunities/PS-L077_fullerene-clar-lower-bound",
   "id": "PS-L077",
   "label": "VERIFIED_FINITE_RESULT",
-  "ladder_level": 3,
-  "next_gate": "Statement fidelity against the original Carr-Wang-Ye 2014 text (owner obtains PDF) and blind replication of the 8 counterexample certificates; then extend the witness-checked sweep to v = 114..120",
+  "ladder_level": 5,
+  "next_gate": "Owner reads Carr-Wang-Ye 2014 original wording (kill criterion K1); then blind replication of F02 equality cases and an independent generator cross-check of F03 (e.g. v<=84 against Fowler et al. Table 1 via a non-buckygen generator); decide on a short note (literature identification + certified range 82..112)",
   "origin": "lead",
   "portfolio_role": "secondary",
   "slug": "fullerene-clar-lower-bound",
@@ -183,6 +183,55 @@
   "tracks": [
    "P",
    "O"
+  ],
+  "updated": "2026-10-03"
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-02",
+  "field": "Biostatistics / clinical trial design (computational, exact binomial)",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "REPRODUCED_BASELINE",
+    "slug": "baseline-simon-chen-k3-reproduced",
+    "title": "Exact evaluator and B&B reproduce Simon 1989, Chen 1997 (two designs via PASS) and the JCGS K = 3 example; 96 K = 3 searches certified"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "certified-k4-k5-optima",
+    "title": "Certified optimal/minimax designs at 108 of 112 JCGS Table S1/S2 points (all 96 K = 4, 12/16 K = 5); published design certified optimal in 73"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "pso-table-designs-improvable",
+    "title": "35 published PSO optimal/minimax designs strictly improvable in their own class (EN0 savings up to 7.42; K = 5 p0 = 0.8 minimax N 31 -> 30)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F04",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "table-s2-minimax-internal-inconsistency",
+    "title": "5 of 8 published five-stage minimax designs are beaten by the paper's own four-stage minimax designs plus one vacuous look (search-free)"
+   }
+  ],
+  "folder": "opportunities/PS-L066_k-stage-phase2-designs",
+  "id": "PS-L066",
+  "label": "VERIFIED_FINITE_RESULT",
+  "ladder_level": 4,
+  "next_gate": "Read the JCGS main text for per-row search restrictions (owner/library); reproduce the certified optima on >= 20 points incl. all F03 rows with an independently written second search (level 5); finish the 4 uncertified K = 5 searches and class U",
+  "origin": "lead",
+  "portfolio_role": "secondary",
+  "slug": "k-stage-phase2-designs",
+  "status": "active",
+  "title": "Certified optimal and minimax K-stage single-arm phase II futility designs; corrections to the JCGS 2026 PSO tables",
+  "tracks": [
+   "P"
   ],
   "updated": "2026-10-03"
  },
@@ -411,5 +460,40 @@
    "P"
   ],
   "updated": "2026-10-02"
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-03",
+  "field": "Probability / stochastic orders (reliability, order statistics)",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "PROOF_DRAFT",
+    "slug": "exact-infinitesimal-reformulation",
+    "title": "Exact infinitesimal reformulation: conjecture(n) iff max over basic l-vectors of the directional derivative of Phi(x) = 1 + f_x'(1)/f_x(1) is <= 0 on sorted x, with an exact greedy rule for the worst basic l-vector"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "OBSERVED_PATTERN",
+    "slug": "no-counterexample-searched-region",
+    "title": "Negative search result: no counterexample candidate in the adversarially searched region n = 2..10 (A1, A1-wide), clustered n <= 14 (A1b) and random finite pairs n = 6..8 (A2); all float positives disposed of by ball arithmetic"
+   }
+  ],
+  "folder": "opportunities/PS-L033_wang-cheng-l-order",
+  "id": "PS-L033",
+  "label": "OPEN_CONFIRMED_AS_OF_20261003",
+  "ladder_level": 1,
+  "next_gate": "Owner decision: either fund attack A3 (interval branch-and-bound certificate of W <= 0 for n = 6 on a compact core plus asymptotic boundary lemmas; kill if the core is not closed within 4 CPU-hours) or leave parked; reopen automatically if a work citing doi:10.1080/03610926.2020.1866205 appears",
+  "origin": "lead",
+  "portfolio_role": "none",
+  "slug": "wang-cheng-l-order",
+  "status": "parked",
+  "title": "Wang–Cheng l-order conjecture: l-order of hazard vectors implies lr order of exponential parallel systems (open for n >= 6)",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
  }
 ]
