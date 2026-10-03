@@ -1,0 +1,29 @@
+{
+ "id": "PS-L030",
+ "slug": "one-two-tsp-subtour-gap",
+ "title": "1,2-TSP subtour-LP 10/9 conjecture (Qian-Schalekamp-Williamson-van Zuylen): re-verify n <= 12 with complete vertex lists, extend to n >= 13",
+ "field": "Integer programming / combinatorial optimization; integrality gaps of the subtour LP (TSP with costs in {1,2})",
+ "tracks": [
+  "P"
+ ],
+ "status": "parked",
+ "portfolio_role": "none",
+ "ladder_level": 2,
+ "label": "VERIFIED_FINITE_RESULT",
+ "created": "2026-10-03",
+ "updated": "2026-10-03",
+ "origin": "lead:PS-L030",
+ "next_gate": "Parked (track-P gate fails: comparative advantage 2, no MPU). Optional cheap step: gap12 B 13 10 9 over all 1,050,837 CHP n=13 classes (~75 CPU-min); done = SUMMARY covering every class. Unpark only for a bundled note, a {1,2}-specific reduction reaching n=18, or an open sub-question found in Mnich-Momke full text.",
+ "canonical_paths": [],
+ "findings": [
+  {
+   "id": "F01",
+   "slug": "gap-le-10-9-complete-lists-n12",
+   "label": "VERIFIED_FINITE_RESULT",
+   "path": "findings/F01_gap-le-10-9-complete-lists-n12/FINDING.md",
+   "summary": "Over the complete CHP 2026 vertex lists, gap_n = 16/15,16/15,18/17,10/9,11/10,12/11,13/12 for n=6..12 (68,342 classes at n=12); no class at n=10..12 reaches 10/9; QSWV Table 1 unchanged by the 1+22 missing classes",
+   "title": "1,2-TSP subtour gap for n <= 12 recomputed on complete vertex lists (confirms QSWV)",
+   "date": "2026-10-03"
+  }
+ ]
+}

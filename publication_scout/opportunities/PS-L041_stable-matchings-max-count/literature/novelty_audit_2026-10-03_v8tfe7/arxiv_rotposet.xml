@@ -1,0 +1,108 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/7wvxHzF6qGMEUhCEdLNixBxwOF8</id>
+  <title>arXiv Query: search_query=abs:"rotation poset"&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-10-03T19:40:10Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:%22rotation+poset%22&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>5</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2607.07160v2</id>
+    <title>Stable Matchings with Minimum Utility Gap</title>
+    <updated>2026-10-01T05:22:18Z</updated>
+    <link href="https://arxiv.org/abs/2607.07160v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.07160v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We introduce the Stable Matching Problem with Minimum Utility Gap, which seeks a stable matching in which the utilities received by individual agents are as balanced as possible. Our framework can handle many-to-many matchings and general utility functions on partner sets that are consistent with the agents' preferences. We consider two measures for comparing agents' utilities: the difference between the maximum and minimum utilities, and their ratio.
+  We provide a polynomial-time algorithm for both versions. The algorithm exploits the rotation-poset representation of the set of stable matchings and, in particular, the fact that the rotations affecting each agent form a chain in this poset. To position our result, we also clarify its relation to existing frameworks: we show that our objectives are not captured by the recent minimum-cut representability framework, while identifying a special case that admits a submodular function minimization interpretation.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-08T08:52:28Z</published>
+    <arxiv:comment>v2: Minor revisions from v1. To appear in ISAAC 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Yao Sheng</name>
+    </author>
+    <author>
+      <name>Yu Yokoi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2505.13428v3</id>
+    <title>The Meta-rotation Poset for Student-Project Allocation</title>
+    <updated>2025-10-22T13:16:55Z</updated>
+    <link href="https://arxiv.org/abs/2505.13428v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2505.13428v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the Student Project Allocation problem with lecturer preferences over Students (SPA-S), an extension of the well-known Stable Marriage and Hospital Residents problem. In this model, students have preferences over projects, each project is offered by a single lecturer, and lecturers have preferences over students. The goal is to compute a stable matching which is an assignment of students to projects (and thus to lecturers) such that no student or lecturer has an incentive to deviate from their current assignment. While motivated by the university setting, this problem arises in many allocation settings where limited resources are offered by agents with their own preferences, such as in wireless networks.
+  We establish new structural results for the set of stable matchings in SPA-S by developing the theory of meta-rotations, a generalisation of the well-known notion of rotations from the Stable Marriage problem. Each meta-rotation corresponds to a minimal set of changes that transforms one stable matching into another within the lattice of stable matchings. The set of meta-rotations, ordered by their precedence relations, forms the meta-rotation poset. We prove that there is a one-to-one correspondence between the set of stable matchings and the closed subsets of the meta-rotation poset. By developing this structure, we provide a foundation for the design of efficient algorithms for enumerating and counting stable matchings, and for computing other optimal stable matchings, such as egalitarian or minimum-cost matchings, which have not been previously studied in SPA-S.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-05-19T17:55:10Z</published>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Peace Ayegba</name>
+    </author>
+    <author>
+      <name>Sofiat Olaosebikan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2305.12841v1</id>
+    <title>Marriage and Roommate</title>
+    <updated>2023-05-22T09:05:20Z</updated>
+    <link href="https://arxiv.org/abs/2305.12841v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2305.12841v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper has two objectives. One is to give a linear time algorithm that solves the stable roommates problem (i.e., obtains one stable matching) using the stable marriage problem. The idea is that a stable matching of a roommate instance $I$ is a stable matching (that however must satisfy a certain condition) of some marriage instance $I'$. $I'$ is obtained just by making two copies of $I$, one for the men's table and the other for the women's table. The second objective is to investigate the possibility of reducing the roommate problem to the marriage problem (with a one-to-one correspondence between their stable matchings) in polynomial time. For a given $I$, we construct the rotation POSET $P$ of $I'$ and then we ``halve'' it to obtain $P'$, by which we can forget the above condition and can use all the closed subsets of $P'$ for all the stable matchings of $I$. Unfortunately, this approach works (runs in polynomial time) only for restricted instances.</summary>
+    <category term="cs.CC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-05-22T09:05:20Z</published>
+    <arxiv:comment>accepted to IJFCS</arxiv:comment>
+    <arxiv:primary_category term="cs.CC"/>
+    <author>
+      <name>Kazuo Iwama</name>
+    </author>
+    <author>
+      <name>Shuichi Miyazaki</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2105.09602v1</id>
+    <title>Characterization of Super-stable Matchings</title>
+    <updated>2021-05-20T08:56:54Z</updated>
+    <link href="https://arxiv.org/abs/2105.09602v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2105.09602v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>An instance of the super-stable matching problem with incomplete lists and ties is an undirected bipartite graph $G = (A \cup B, E)$, with an adjacency list being a linearly ordered list of ties. Ties are subsets of vertices equally good for a given vertex. An edge $(x,y) \in E \backslash M$ is a blocking edge for a matching $M$ if by getting matched to each other neither of the vertices $x$ and $y$ would become worse off. Thus, there is no disadvantage if the two vertices would like to match up. A matching $M$ is super-stable if there is no blocking edge with respect to $M$. It has previously been shown that super-stable matchings form a distributive lattice and the number of super-stable matchings can be exponential in the number of vertices. We give two compact representations of size $O(m)$ that can be used to construct all super-stable matchings, where $m$ denotes the number of edges in the graph. The construction of the second representation takes $O(mn)$ time, where $n$ denotes the number of vertices in the graph, and gives an explicit rotation poset similar to the rotation poset in the classical stable marriage problem. We also give a polyhedral characterisation of the set of all super-stable matchings and prove that the super-stable matching polytope is integral, thus solving an open problem stated in the book by Gusfield and Irving .</summary>
+    <category term="cs.DM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-05-20T08:56:54Z</published>
+    <arxiv:primary_category term="cs.DM"/>
+    <author>
+      <name>Changyong Hu</name>
+    </author>
+    <author>
+      <name>Vijay K. Garg</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2008.08480v2</id>
+    <title>Stable Matchings with Restricted Preferences: Structure and Complexity</title>
+    <updated>2021-01-28T15:11:47Z</updated>
+    <link href="https://arxiv.org/abs/2008.08480v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2008.08480v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>It is well known that every stable matching instance $I$ has a rotation poset $R(I)$ that can be computed efficiently and the downsets of $R(I)$ are in one-to-one correspondence with the stable matchings of $I$. Furthermore, for every poset $P$, an instance $I(P)$ can be constructed efficiently so that the rotation poset of $I(P)$ is isomorphic to $P$. In this case, we say that $I(P)$ realizes $P$. Many researchers exploit the rotation poset of an instance to develop fast algorithms or to establish the hardness of stable matching problems.
+  In order to gain a parameterized understanding of the complexity of sampling stable matchings, Bhatnagar et al. [SODA 2008] introduced stable matching instances whose preference lists are restricted but nevertheless model situations that arise in practice. In this paper, we study four such parameterized restrictions; our goal is to characterize the rotation posets that arise from these models: $k$-bounded, $k$-attribute, $(k_1, k_2)$-list, $k$-range.
+  We prove that there is a constant $k$ so that every rotation poset is realized by some instance in the first three models for some fixed constant $k$. We describe efficient algorithms for constructing such instances given the Hasse diagram of a poset. As a consequence, the fundamental problem of counting stable matchings remains $\#$BIS-complete even for these restricted instances.
+  For $k$-range preferences, we show that a poset $P$ is realizable if and only if the Hasse diagram of $P$ has pathwidth bounded by functions of $k$. Using this characterization, we show that the following problems are fixed parameter tractable when parametrized by the range of the instance: exactly counting and uniformly sampling stable matchings, finding median, sex-equal, and balanced stable matchings.</summary>
+    <category term="cs.DM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-08-19T14:39:02Z</published>
+    <arxiv:comment>Various updates and improvements in response to reviewer comments</arxiv:comment>
+    <arxiv:primary_category term="cs.DM"/>
+    <author>
+      <name>Christine T. Cheng</name>
+    </author>
+    <author>
+      <name>Will Rosenbaum</name>
+    </author>
+  </entry>
+</feed>

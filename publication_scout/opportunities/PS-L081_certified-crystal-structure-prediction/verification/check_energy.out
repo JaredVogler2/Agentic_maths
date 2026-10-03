@@ -1,0 +1,11 @@
+V1 A1 optimum: checker E=-158.4196662083 (Coul -182.801179, Buck 24.381513, violations 0); A1 Emin=-158.4196662083; diff=2.84e-14
+    alpha-independence: E(alpha=3.5/L) - E(alpha=2.1/L) = -7.67e-13
+V2 SrTiO_1: 5 atoms, cell 3.9: checker E=-158.41966621, GULP single-point -158.42110134, diff -0.001435 eV; Coulomb constant that reconciles: 14.39975840
+V2 SrTiO_2: 40 atoms, cell 7.8: checker E=-1267.35732967, GULP single-point -1267.36881068, diff -0.011481 eV; Coulomb constant that reconciles: 14.39975840
+V2 SrTiO_3: 135 atoms, cell 11.7: checker E=-4277.33098763, GULP single-point -4277.36973605, diff -0.038748 eV; Coulomb constant that reconciles: 14.39975840
+V3 IP-convention energy of the optimum: -158.757846 (published IP objective -158.758 [ipcsp summary], -158.76 [arXiv:2604.23921]); true-energy minus IP-convention = 0.338180
+V4 second enumeration: configurations checked 2382660, min -158.4196662083, second level -153.550636, #optimal 1; A1: min -158.4196662083, second -153.550636
+N1 single-O moves from the optimum: 59 mutated allocations, 59 have higher energy or violate the closeness rule
+N2 Sr<->Ti swap: E=-123.309541 (> optimum: True)
+N3 wrong Coulomb constant (x1.001) changes E of the optimum by -0.1828 eV -> detectable: True
+objects checked: 7 energy checks + 60 negative-control allocations; ALL_PASS=True

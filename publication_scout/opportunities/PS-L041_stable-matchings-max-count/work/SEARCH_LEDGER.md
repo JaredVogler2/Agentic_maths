@@ -79,3 +79,37 @@ helix_build.py / helix_explicit.py: S_k for k = 1..9 (n = 3..19), counts = H(2k^
 35525, 154684, 666498. No repeated couple for k <= 40. helix_general.py: all lags a + b = n, n = 3..16 (node limit
 1e5): even n far below published; odd n best at (k, k+1). n = 21 (k = 10) not built as a file (rp MAXN = 20) and
 below A357271 anyway.
+
+## Wave 3 (2026-10-03, Daily Discovery run, boundary-defect task) — A8 swap-schedule search (`A8_boundary_defects/`)
+Reformulation: instance = swap schedule from M0 = identity (2- or 3-rotations, no repeated couple), canonical lists
+(F06 rule); count = DP over "stopped men" (600/600 random schedules agree with rp.c). Annealer `sa.c` / `sa3.c`.
+
+| n | start | mode | runs x moves | best | notes |
+|---|---|---|---|---|---|
+| 7 | random | 2-rot | 4 x 2M | 85 (3/4) | re-finds F03 |
+| 9 | random / helix | 2-rot | 22 x 3-10M / 2 x 3M | 416 (21/22 random) | |
+| 9 | random | 2+3-rot (P3 0.1/0.3) | 24 x 10-20M | **420** (16/24) | one 3-cycle |
+| 9 | helix, frozen [6,26) / [11,21) | 2-rot | 3 + 2 x 10M | 388 | boundary gadgets: no gain |
+| 11 | helix, frozen [8,42) / [17,33) | 2-rot | 3 + 3 x 20M | 1790 | boundary gadgets: no gain |
+| 11 | helix | 2-rot | 10 x 30M | 1825 | |
+| 11 | random | 2-rot | 15 x 30M + 12 x 60M | **1855** | rugged: 1698-1855 |
+| 11 | random / from 1838 / from 1855 | 2+3-rot | 12 + 8 + 6 x 40M | 1854 / 1838 / 1855 | |
+| 13 | helix | 2-rot | 10 x 30M | 9836 | |
+| 13 | from 9836 / random / from 9936 | 2+3-rot | 3 + 4 + 4 x 40M | **9936** / 9536 / 9936 | |
+| 15 | helix, then from 37508 | 2+3-rot (P3 0.05) | 2 x 20M | **37622** | |
+Certified in F09 (`verification/check_f09.py`). Not tried: n = 17, even n.
+
+### Wave 3 follow-up (2026-10-03, run v8tfe7 fix-up agent): new-seed annealer runs at n = 11, 13 (`A8_boundary_defects/runs_v8_sched/`)
+`sa3` unchanged, P3 = 0.1, T0 = 0.05, T1 = 0.001, one core (taskset), 15 runs, 1097 s in total. Scripts `run.sh`,
+`run2.sh`; per-run lines in `RUNS.log`; best schedules `n*_*_seed.s3`.
+
+| n | start | runs x moves | seeds | results | best |
+|---|---|---|---|---|---|
+| 11 | random | 4 x 30M | 400-403 | 1780, 1712, 1782, 1822 | 1822 |
+| 11 | random | 6 x 60M | 440-445 | 1845, 1815, 1780, 1838, 1838, 1854 | 1854 |
+| 11 | from 1855 | 2 x 30M | 410-411 | 1855, 1855 | 1855 |
+| 13 | from 9936 | 2 x 40M | 420-421 | 9936, 9936 | 9936 |
+| 13 | random | 1 x 40M | 430 | 9588 | 9588 |
+
+Outcome: **no improvement**; 1855 (n = 11) and 9936 (n = 13) did not move, and nothing was added to F09. Random
+starts at n = 11 stay rugged (1712-1854). Restarts from the records stay on them.
