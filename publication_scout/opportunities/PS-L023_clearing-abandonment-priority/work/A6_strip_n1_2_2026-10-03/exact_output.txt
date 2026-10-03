@@ -1,0 +1,10 @@
+lt (a<b)                     affine-form mismatches vs SP1 evaluation: 0
+lt (a<b)                     sets=27 states=13500  T>max(c0,c1): 0  strict-betweenness failures: 0  recurrence failures: 0  route failures (must be 0 in proven classes): 0  windows: 0  [affine ok 3257, step ok 10241] []
+gt proven: a>=b+2            affine-form mismatches vs SP1 evaluation: 0
+gt proven: a>=b+2            sets=23 states=11500  T>max(c0,c1): 0  strict-betweenness failures: 0  recurrence failures: 0  route failures (must be 0 in proven classes): 0  windows: 0  [affine ok 21, step ok 11477] []
+gt proven: b<a<=b+1, a>=1    affine-form mismatches vs SP1 evaluation: 0
+gt proven: b<a<=b+1, a>=1    sets=24 states=12000  T>max(c0,c1): 0  strict-betweenness failures: 0  recurrence failures: 0  route failures (must be 0 in proven classes): 0  windows: 0  [affine ok 4509, step ok 11976] []
+gt open A: b<a<1             affine-form mismatches vs SP1 evaluation: 0
+gt open A: b<a<1             sets=20 states=10000  T>max(c0,c1): 0  strict-betweenness failures: 0  recurrence failures: 0  route failures (must be 0 in proven classes): 0  windows: 21  [affine ok 35, step ok 9956] [('977/1000', '360513/1000000', 18), ('977/1000', '360513/1000000', 19), ('977/1000', '360513/1000000', 20)]
+gt open B: b+1<a<b+2         affine-form mismatches vs SP1 evaluation: 0
+gt open B: b+1<a<b+2         sets=20 states=10000  T>max(c0,c1): 0  strict-betweenness failures: 0  recurrence failures: 0  route failures (must be 0 in proven classes): 0  windows: 28  [affine ok 1337, step ok 9952] [('31539/1000', '61/2', 51), ('31539/1000', '61/2', 52), ('26197/9000', '55/36', 3)]

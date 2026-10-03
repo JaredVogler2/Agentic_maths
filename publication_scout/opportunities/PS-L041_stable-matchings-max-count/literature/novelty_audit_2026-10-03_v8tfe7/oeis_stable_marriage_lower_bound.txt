@@ -1,0 +1,240 @@
+# Greetings from The On-Line Encyclopedia of Integer Sequences! http://oeis.org/
+
+Search: stable marriage lower bound
+Showing 1-8 of 8
+
+%I A357271 #23 May 26 2025 15:56:20
+%S A357271 1,2,3,10,16,48,71,268,330,1000,1231,6472,6720,20176,25011,195472,
+%T A357271 200832,456300,637336,3419680,3506880,11221136,15481956,126112960,
+%U A357271 127885440,262860800,384418176,2000043808
+%N A357271 Lower bounds for the maximum number of stable matchings in the stable marriage problem based on composing smaller instances.
+%C A357271 a(n) is from Appendix C of Thurber's 2002 paper, using the maximum from each row. At the time of publication, the bounds were known to be exact up to n=4. A357269 shows that they are also exact for n=5. This sequence is not to be confused with A069156, also from Thurber's Appendix C, which uses only the first column, making for looser bounds for n > 11. a(6), a(8), a(10), a(12), and a(16) are also conjectured to be exact.
+%C A357271 Improved lower bounds for n=7, 9, 11, 13, 15 are shown in linked Ong et al. (2025) file.
+%H A357271 Ryan Ong, Bethany Ang, Abigail Ho, Dan Eilers, Justin Marks, and Genti Buzi, <a href="/A357271/a357271_1.txt">Improved lower bounds for n=7, 9, 11, 13, 15</a>, 2025.
+%H A357271 Ryan Ong, Bethany Ang, Abigail Ho, Dan Eilers, Justin Marks, and Genti Buzi, <a href="https://www.jstor.org/stable/community.39515645">Improved Hill Climbing for the Stable Marriage Problem</a> IFoRE 2024 Poster (2024).
+%H A357271 Peter J. Stuckey, Kim Marriott, and Guido Tack, <a href="https://docs.minizinc.dev/en/stable/modelling2.html#array-access-constraints">The MiniZinc Handbook, Listing 2.2.12, stable-marriage.mzn</a>, Version 2.9.2, 6 March 2025.
+%H A357271 E. G. Thurber, <a href="https://doi.org/10.1016/S0012-365X(01)00194-7">Concerning the maximum number of stable matchings in the stable marriage problem</a>, Discrete Math., 248 (2002), 195-219.
+%Y A357271 Cf. A357269, A069156.
+%K A357271 nonn
+%O A357271 1,2
+%A A357271 _Dan Eilers_, Sep 21 2022
+
+%I A344669 #27 Jan 01 2024 13:30:58
+%S A344669 1,2,1092,144,507254400
+%N A344669 a(n) is the number of preference profiles in the stable marriage problem with n men and n women that generate the maximum possible number of stable matchings.
+%C A344669 From _Dan Eilers_, Dec 23 2023: (Start)
+%C A344669 A357271 provides the best known lower bounds for the maximum number of stable matchings of order n.
+%C A344669 A357269 provides exact results. (End)
+%H A344669 Matvey Borodin, Eric Chen, Aidan Duncan, Tanya Khovanova, Boyan Litchev, Jiahe Liu, Veronika Moroz, Matthew Qian, Rohith Raghavan, Garima Rastogi, and Michael Voigt, <a href="https://arxiv.org/abs/2201.00645">Sequences of the Stable Matching Problem</a>, arXiv:2201.00645 [math.HO], 2021.
+%F A344669 a(n) = A368433(n) * A010790(n-1). - _Dan Eilers_, Dec 24 2023
+%e A344669 For n=2, there are 16 possible preference profiles: 14 of them generate one stable matching and 2 of them generate two stable matchings. Thus, a(2) = 2.
+%Y A344669 Cf. A069124, A185141, A344666, A344667, A344668, A357269, A357271, A368433.
+%K A344669 nonn,bref,more
+%O A344669 1,2
+%A A344669 _Tanya Khovanova_ and MIT PRIMES STEP Senior group, May 27 2021
+%E A344669 a(5) from _Dan Eilers_, Dec 23 2023
+
+%I A344668 #11 Feb 11 2022 12:13:25
+%S A344668 1,14,34080,65867261184
+%N A344668 a(n) is the number of preference profiles in the stable marriage problem with n men and n women that generate exactly 1 possible stable matching.
+%C A344668 A069124(n) provides the lower bound for the maximum number of stable matchings with n men and n women. It is exact for n below 5.
+%H A344668 Matvey Borodin, Eric Chen, Aidan Duncan, Tanya Khovanova, Boyan Litchev, Jiahe Liu, Veronika Moroz, Matthew Qian, Rohith Raghavan, Garima Rastogi, and Michael Voigt, <a href="https://arxiv.org/abs/2201.00645">Sequences of the Stable Matching Problem</a>, arXiv:2201.00645 [math.HO], 2021.
+%e A344668 For n=2, there are 16 possible preference profiles: 14 of them generate one stable matching and 2 of them generate two stable matchings. Thus, a(2) = 14.
+%Y A344668 Cf. A069124, A185141, A344666, A344667, A344669.
+%K A344668 nonn,more
+%O A344668 1,2
+%A A344668 _Tanya Khovanova_ and MIT PRIMES STEP Senior group, May 27 2021
+
+%I A351413 #17 Feb 28 2022 19:39:25
+%S A351413 1,2,3,10,9,48,61
+%N A351413 a(n) is the maximum number of stable matchings in the Latin Stable Marriage Problem of order n.
+%C A351413 In the Latin Stable Marriage Problem of order n, the sum of a man and woman's rankings of each other is n+1. This implies that the men's and women's ranking tables are Latin squares. As a subproblem of the Stable Marriage Problem, Latin instances provide lower bounds for the maximum number of stable matchings in the general problem, such as A005154 and A065982. For sizes 1 to 4, Latin instances provide exact bounds; they are conjectured to provide exact bounds for sizes a power of 2; they provide the best lower bounds known for sizes 6, 10, 12, and 24, of 48, 1000, 6472, and 126112960, respectively.
+%C A351413 The next term, a(8), is conjectured to be 268, consistent with A005154. The minimum number of stable matchings for Latin instances of order n is n, and is realized for the cyclic group of order n. The average number of stable matchings is 7 for n=4 (cf. A351430 showing an average of about 1.5 for the general problem), and benefits from avoidance of mutual first choices and more generally the lack of overlap between the men's and women's preferred matchings. The Latin squares of A005154 and A065982 can be interpreted as multiplication tables of groups, n-th powers of the cyclic group C2 and n-th dihedral groups, respectively.
+%C A351413 The sequence decreases from a(4)=10 to a(5)=9, in contrast to the corresponding sequence for the general problem, which Thurber showed to be strictly increasing. This has motivated the study of less restrictive subproblems, such as pseudo-Latin squares (A069124, A069156), Latin x Latin instances (A344664, A344665, A343697), instances where participants have different first choices (A343475, A343694, A343695), or instances with unspecified/tied/template rankings (A284458 with only first choices specified).
+%C A351413 The sequence is empirically derived, originally based on reduced Latin squares (A000315). There are fewer instances to try using RC-equivalent Latin squares (A123234) instead of reduced Latin squares.
+%D A351413 C. Converse, Lower bounds for the maximum number of stable pairings for the general marriage problem based on the latin marriage problem, Ph. D. Thesis, Claremont Graduate School, Claremont, CA (1992) [Examples are from 69-70].
+%H A351413 A. T. Benjamin, C. Converse, and H. A. Krieger, <a href="https://doi.org/10.1016/0166-218X(95)80006-P">Note. How do I marry thee? Let me count the ways</a>, Discrete Appl. Math. 59 (1995) 285-292.
+%H A351413 Matvey Borodin, Eric Chen, Aidan Duncan, Tanya Khovanova, Boyan Litchev, Jiahe Liu, Veronika Moroz, Matthew Qian, Rohith Raghavan, Garima Rastogi, and Michael Voigt, <a href="https://arxiv.org/abs/2201.00645">Sequences of the Stable Matching Problem</a>, arXiv:2201.00645 [math.HO], 2021 [Sections 3.7 and 4.2].
+%H A351413 J. S. Hwang, <a href="https://doi.org/10.1007/BFb0091807">Complete stable marriages and systems of I-M preferences</a>, In: McAvaney K.L. (eds) Combinatorial Mathematics VIII. Lecture Notes in Mathematics, vol 884. Springer, Berlin, Heidelberg (1981) 49-63.
+%H A351413 E. G. Thurber, <a href="https://doi.org/10.1016/S0012-365X(01)00194-7">Concerning the maximum number of stable matchings in the stable marriage problem</a>, Discrete Math., 248 (2002), 195-219.
+%e A351413 Maximal instance of order 2 with 2 stable matchings:
+%e A351413   12
+%e A351413   21
+%e A351413 Maximal instance of order 3 with 3 stable matchings:
+%e A351413   123
+%e A351413   231
+%e A351413   312
+%e A351413 Maximal instance of order 4 with 10 stable matchings (group C2xC2):
+%e A351413   1234
+%e A351413   2143
+%e A351413   3412
+%e A351413   4321
+%e A351413 Maximal instance of order 5 with 9 stable matchings:
+%e A351413   12345
+%e A351413   21453
+%e A351413   34512
+%e A351413   45231
+%e A351413   53124
+%e A351413 Maximal instance of order 6 with 48 stable matchings (Dihedral group):
+%e A351413   123456
+%e A351413   214365
+%e A351413   365214
+%e A351413   456123
+%e A351413   541632
+%e A351413   632541
+%e A351413 Maximal instance of order 7 with 61 stable matchings:
+%e A351413   1234567
+%e A351413   2316745
+%e A351413   3125476
+%e A351413   4657312
+%e A351413   5743621
+%e A351413   6471253
+%e A351413   7562134
+%Y A351413 Cf. A005154 (powers of 2), A065982 (multiples of 2), A069156 (not necessarily Latin), A000315 (reduced Latin squares), A123234 (RC-equivalent Latin squares).
+%K A351413 nonn,hard,more
+%O A351413 1,2
+%A A351413 _Dan Eilers_, Feb 10 2022
+
+%I A357269 #30 May 16 2025 00:53:10
+%S A357269 1,2,3,10,16
+%N A357269 Maximum number of stable matchings in the stable marriage problem of order n.
+%C A357269 Finding a(n) (denoted f(n) in the literature) is a research problem posed by Knuth in 1976 and reiterated by Gusfield and Irving in 1989.
+%C A357269 a(5)=16 was found by Eilers using a MiniZinc constraint satisfaction model, showing previous lower bound of Eilers reported by Thurber to be exact.
+%C A357269 A357271 gives lower bounds for a(n) reported by Thurber, previously known to be exact up to n=4, which is not to be confused with A069156 which gives looser lower bounds for n > 11.
+%C A357269 Thurber proved a(n) to be strictly increasing.
+%C A357269 There are 176130 reduced instances of order 5 with 16 stable matchings, and 498320 reduced instances with 15 stable matchings, compared with A351430 for order 4, and A369597 for order 3.
+%C A357269 The total number of reduced instances for order n is A351409(n), which is 214990848000000000 for order 5, so about one in 1.22*10^12 such instances are maximal.
+%C A357269 The maximum number of stable matchings for order 5, where the men's (or women's, respectively) ranking table is a latin square, is 14, with 300 such reduced instances, making order 5 the first order not containing any maximal instances where the men's ranking table is a Latin square.
+%D A357269 C. Converse, Lower bounds for the maximum number of stable pairings for the general marriage problem based on the latin marriage problem, Ph. D. Thesis, Claremont Graduate School, Claremont, CA (1992).
+%D A357269 D. R. Eilers, "The Maximum Number of Stable Matchings in the Stable Marriage Problem of Order 5 is 16". In preparation.
+%D A357269 D. Gusfield and R. W. Irving, The Stable Marriage Problem: Structure and Algorithms. MIT Press, 1989, (Open Problem #1).
+%H A357269 A. T. Benjamin, C. Converse, and H. A. Krieger, <a href="https://doi.org/10.1016/0166-218X(95)80006-P">Note. How do I marry thee? Let me count the ways</a>, Discrete Appl. Math. 59 (1995) 285-292.
+%H A357269 Matvey Borodin, Eric Chen, Aidan Duncan, Tanya Khovanova, Boyan Litchev, Jiahe Liu, Veronika Moroz, Matthew Qian, Rohith Raghavan, Garima Rastogi, and Michael Voigt, <a href="https://arxiv.org/abs/2201.00645">Sequences of the Stable Matching Problem</a>, arXiv:2201.00645 [math.HO], 2021, [Section 5, Distribution for the number of stable matchings].
+%H A357269 D. E. Knuth, <a href="https://www-cs-faculty.stanford.edu/~knuth/ms.html">Mariages Stables</a>, Presses Univ. de Montréal, 1976 (Research Problem #5).
+%H A357269 E. G. Thurber, <a href="https://doi.org/10.1016/S0012-365X(01)00194-7">Concerning the maximum number of stable matchings in the stable marriage problem</a>, Discrete Math., 248 (2002), 195-219.
+%Y A357269 Cf. A357271 and A069156 (lower bound of 16 for a(5)).
+%Y A357269 Cf. A351430 (order 4), A369597 (order 3).
+%Y A357269 Cf. A351409 (total number of reduced instances).
+%K A357269 nonn,more
+%O A357269 1,2
+%A A357269 _Dan Eilers_, Sep 21 2022
+
+%I A005154 M1992 #50 Oct 27 2023 08:21:07
+%S A005154 1,2,10,268,195472,104310534400,29722161121961969778688,
+%T A005154 2413441860555924454205324333893477339897004032,
+%U A005154 15913289476042091181119569948276231488639535067163704670852319029791565485433738366445158400
+%N A005154 a(0) = 1, a(1) = 2; thereafter a(n) = 3*a(n-1)^2 - 2*a(n-2)^4.
+%C A005154 A lower bound for maximal number of stable matchings (or marriages) possible with 2^n men and 2^n women for suitable preference ordering.
+%D A005154 D. Gusfield and R. W. Irving, The Stable Marriage Problem: Structure and Algorithms. MIT Press, 1989, p. 25.
+%D A005154 N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence).
+%H A005154 R. W. Irving and P. Leather, <a href="https://doi.org/10.1137/0215048">The complexity of counting stable marriages</a>, SIAM J. Computing 15 (1986), 655-667. [The sequence is v_n =g(2^n), where g(n) appears on page p. 657.]
+%H A005154 Anna R. Karlin, Shayan Oveis Gharan, and Robbie Weber, <a href="https://arxiv.org/abs/1711.01032">A Simply Exponential Upper Bound on the Maximum Number of Stable Matchings</a>, arXiv:1711.01032 [cs.DM], 2017.
+%H A005154 Anna R. Karlin, Shayan Oveis Gharan, and Robbie Weber, <a href="https://doi.org/10.1145/3188745.3188848">A Simply Exponential Upper Bound on the Maximum Number of Stable Matchings</a>, STOC 2018: Proceedings of the 50th Annual ACM SIGACT Symposium on Theory of Computing, June 2018, pp. 920-925.
+%H A005154 D. E. Knuth, <a href="https://www-cs-faculty.stanford.edu/~knuth/ms.html">Mariages Stables</a>, Presses Univ. de Montréal, 1976 (gives 10 matchings illustrating a(2)).
+%H A005154 J. C. Lagarias, J. H. Spencer and J. P. Vinson, <a href="https://doi.org/10.1016/S0012-365X(02)00508-3">Counting dyadic equipartitions of the unit square</a>, Discrete Math. 257 (2002), 481-499.
+%H A005154 Clayton Thomas, <a href="/A005154/a005154.pdf">A recurrence giving a lower bound for stable matchings</a> (analysis of the asymptotic behavior of a_n, with proof due to Peter Shor)
+%H A005154 E. G. Thurber, <a href="https://doi.org/10.1016/S0012-365X(01)00194-7">Concerning the maximum number of stable matchings in the stable marriage problem</a>, Discrete Math., 248 (2002), 195-219 (see Eq. (1)).
+%F A005154 a(n) ~ r*s^(2^n), where r = (sqrt(3)-1)/2 = 0.366025... and s = 2.28014... . - _Clayton Thomas_, Aug 09 2019
+%F A005154 The Karlin, Gharan, Weber upper bound is C^(2^n) for a large C. - _Domotor Palvolgyi_, Feb 09 2020
+%p A005154 A005154 := proc(n) option remember; if n <= 1 then n+1 else 3*A005154(n-1)^2-2*A005154(n-2)^4; fi; end;
+%t A005154 RecurrenceTable[{a[0]==1,a[1]==2,a[n]==3a[n-1]^2-2a[n-2]^4},a,{n,8}] (* _Harvey P. Dale_, Mar 19 2012 *)
+%o A005154 (Magma) I:=[1,2]; [m le 2 select I[m] else 3*Self(m-1)^2-2*Self(m-2)^4: m in [1..9]]; // _Marius A. Burtea_, Aug 09 2019
+%Y A005154 Recurrence is similar to A076725.
+%K A005154 nonn,easy
+%O A005154 0,2
+%A A005154 _N. J. A. Sloane_
+%E A005154 Formula and comment swapped by _N. J. A. Sloane_, Mar 01 2020
+
+%I A394485 #13 Mar 29 2026 15:53:23
+%S A394485 1,2,80,428032
+%N A394485 Number of horizontally symmetric reduced Latin squares of order 2n.
+%C A394485 The sum of symmetric elements a[i, j] and a[i, n+1-j] in a horizontally symmetric reduced Latin square of order n is constant and equal to n+1 for all pairs of elements (with rows and columns numbered from 1 to n and element values from 1 to n), based on the definition given in A287649 by Eduard I. Vatutin. Horizontal symmetry is of interest in the Latin stable marriage problem because the even-sized maximal examples given in A351413 have this property, as do the lower bounds preference profiles specified in A005154 and A065982.
+%H A394485 A. T. Benjamin, C. Converse, and H. A. Krieger, <a href="https://doi.org/10.1016/0166-218X(95)80006-P">Note. How do I marry thee? Let me count the ways</a>, Discrete Appl. Math. 59 (1995) 285-292 (Section 3 defines vertical reflection relation).
+%H A394485 E. G. Thurber, <a href="https://doi.org/10.1016/S0012-365X(01)00194-7">Concerning the maximum number of stable matchings in the stable marriage problem</a>, Discrete Math., 248 (2002), 195-219 (Section 10).
+%e A394485 For order 4, the a(2)=2 solutions are:
+%e A394485   1234...1234
+%e A394485   2143...2413
+%e A394485   3412...3142
+%e A394485   4321...4321
+%e A394485 For order 6, the example shown in A351413 is:
+%e A394485   123456
+%e A394485   214365
+%e A394485   365214
+%e A394485   456123
+%e A394485   541632
+%e A394485   632541
+%o A394485 (MiniZinc)
+%o A394485 int: n = 8;  %reduced Latin squares of even-size order n with horizonal symmetry
+%o A394485 % 1, 2, 80, 428032
+%o A394485 set of int: Elements = 1..n;
+%o A394485 array[Elements, Elements] of var Elements: L;  % the Latin square
+%o A394485 include "alldifferent.mzn";
+%o A394485 constraint forall(i in Elements) (  % Latin square constraint
+%o A394485   alldifferent([L[i, j] | j in Elements]) /\
+%o A394485   alldifferent([L[j, i] | j in Elements]));
+%o A394485 constraint forall(i in Elements) (  % reduced form
+%o A394485   L[1, i] = i /\
+%o A394485   L[i, 1] = i);
+%o A394485 constraint forall(r in Elements, i in 1..n div 2) ( % horizontal symmetry
+%o A394485   L[r, i] + L[r, n + 1 - i] = n + 1);
+%o A394485 solve satisfy;
+%Y A394485 Cf. A394486, A287649, A287650, A351413, A005154, A065982, A336412, A000315.
+%K A394485 nonn,more
+%O A394485 1,2
+%A A394485 _Dan Eilers_, Mar 22 2026
+
+%I A394486 #16 Mar 29 2026 15:55:35
+%S A394486 1,2,8,64,192,4960,15360
+%N A394486 Number of horizontally symmetric reduced Latin squares of order 2n representing groups.
+%C A394486 The sum of symmetric elements a[i, j] and a[i, n+1-j] in a horizontally symmetric reduced Latin square of order n is constant and equal to n+1 for all pairs of elements (with rows and columns numbered from 1 to n and element values from 1 to n), based on the definition given in A287649 by Eduard I. Vatutin. We restrict consideration to reduced Latin squares representing groups, that is, having the associative property. Horizontal symmetry is of interest in the Latin stable marriage problem restricted to groups, because the even-sized maximal examples given in A351413 have these properties, as do the lower bounds preference profiles specified in A005154 and A065982.
+%H A394486 A. T. Benjamin, C. Converse, and H. A. Krieger, <a href="https://doi.org/10.1016/0166-218X(95)80006-P">Note. How do I marry thee? Let me count the ways</a>, Discrete Appl. Math. 59 (1995) 285-292 (Section 3 defines vertical reflection relation).
+%H A394486 E. G. Thurber, <a href="https://doi.org/10.1016/S0012-365X(01)00194-7">Concerning the maximum number of stable matchings in the stable marriage problem</a>, Discrete Math., 248 (2002), 195-219 (Section 10).
+%e A394486 For order 4, the a(2)=2 solutions are:
+%e A394486   1234...1234
+%e A394486   2143...2413
+%e A394486   3412...3142
+%e A394486   4321...4321
+%e A394486 For order 6, 4 of the a(3)=8 solutions represent the cyclic group:
+%e A394486   123456    123456    123456    123456
+%e A394486   231645    236145    241635    246135
+%e A394486   312564    365214    315264    362514
+%e A394486   465213    412563    462513    415263
+%e A394486   546132    541632    536142    531642
+%e A394486   654321    654321    654321    654321
+%e A394486 and 4 represent the dihedral group:
+%e A394486   123456    123456    123456    123456
+%e A394486   214365    214365    231645    246135
+%e A394486   351624    365214    312564    351624
+%e A394486   462513    456123    456123    415263
+%e A394486   536142    541632    564312    564312
+%e A394486   645231    632541    645231    632541
+%e A394486 For order 6, the example shown in A351413 with 48 stable matchings is:
+%e A394486   123456
+%e A394486   214365
+%e A394486   365214
+%e A394486   456123
+%e A394486   541632
+%e A394486   632541
+%o A394486 (MiniZinc)
+%o A394486 int: n = 14;  %reduced Latin squares of even-size order n with horizonal symmetry
+%o A394486 % 1, 2, 8, 64, 192, 4960, 15360
+%o A394486 set of int: Elements = 1..n;
+%o A394486 array[Elements, Elements] of var Elements: L;  % the Latin square
+%o A394486 include "alldifferent.mzn";
+%o A394486 constraint forall(i in Elements) (  % Latin square constraint
+%o A394486     alldifferent([L[i, j] | j in Elements]) /\
+%o A394486     alldifferent([L[j, i] | j in Elements]));
+%o A394486 constraint forall(i in Elements) (  % reduced form
+%o A394486     L[1, i] = i /\
+%o A394486     L[i, 1] = i);
+%o A394486 constraint forall(i, j, k in Elements) ( % group; associativity: (a * b) * c = a * (b * c)
+%o A394486     L[L[i, j], k] = L[i, L[j, k]]);
+%o A394486 constraint forall(r in Elements, i in 1..n div 2) ( % horizontal symmetry
+%o A394486     L[r, i] + L[r, n + 1 - i] = n + 1);
+%o A394486 solve :: int_search([L[i, j] | i, j in Elements], input_order, indomain_min) satisfy;
+%Y A394486 Cf. A394485, A287649, A287650, A351413, A005154, A065982, A336412, A058161, A246137, A000315.
+%K A394486 nonn,more
+%O A394486 1,2
+%A A394486 _Dan Eilers_, Mar 22 2026
+
+# Content is available under The OEIS End-User License Agreement: http://oeis.org/LICENSE

@@ -2,6 +2,111 @@
  {
   "canonical_paths": [],
   "created": "2026-10-03",
+  "field": "Stochastic and manufacturing systems / stochastic scheduling (MDP structural results with abandonment)",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "REPRODUCED_BASELINE",
+    "slug": "table1-theorem1-reproduction",
+    "title": "Exact reproduction of CGL Table 1 (violation states (1,3),(1,3),(10,1)) and consistency with the proved Theorem 1 on 220 homogeneous points"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "common-lifetime-grid",
+    "title": "Conjecture 1(ii), gamma1 = gamma2: no counterexample on 3,090 exact grid points (box 80^2 + edges to 800)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "equal-reward-grid",
+    "title": "Conjecture 1(ii), w1 = w2 (= Argon-Ziya-Righter 2008 Conj. 1): no counterexample on 2,457 exact grid points (box 60^2 + edges to 300)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F04",
+    "label": "PROOF_DRAFT",
+    "slug": "necessity-part-i-proof",
+    "title": "Conjecture 1(i) holds: Delta(1,n) <= w1 - w2 L(n) with L(n) -> mu2/mu1 (proof draft, explicit witnesses)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F05",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "observation-o1-grid",
+    "title": "Observation O1 (w1 >= w2 and mu1 >= mu2 => (C) sufficient): no counterexample on 2,470 exact grid points (box 60^2 + edges to 300)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F06",
+    "label": "OBSERVED_PATTERN",
+    "slug": "random-boundary-search",
+    "title": "Seeded random rational search on/just inside the (C) boundary (float screen + exact re-check): no counterexample; Delta(1,n) -> 0+ on the C1 boundary"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F07",
+    "label": "PROOF_DRAFT",
+    "slug": "common-lifetime-edge-reduction",
+    "title": "gamma1 = gamma2: both edges reduce to explicit sequences; (ii) proved on the edge n2 = 1, symbolic proof of edge n1 = 1 for n2 <= 16 (all parameters)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F08",
+    "label": "PROOF_DRAFT",
+    "slug": "edge-a-all-n",
+    "title": "gamma1 = gamma2: Conjecture 1(ii) holds on the whole edge n1 = 1 (all n2) via a first integral of the (L,U) recursion (proof draft)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F09",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "redteam-f08-independent-dp",
+    "title": "Red team of F08 (separate session): SURVIVES; independent exact DP confirms edge A for gamma1 = gamma2 at 28,800 states (480 sets, n <= 60) plus an independent symbolic re-derivation"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F10",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "interior-reduction-gamma-common",
+    "title": "gamma1 = gamma2: interior of Conjecture 1(ii) reduced exactly to T(n1,n2) = B/L(n1) <= max(c0,c1); sufficient Lemma M (monotone in n2; 555,000 + 28,800 states) or, for mu1 > mu2, interchange Lemma D12 (251,100 states); five candidate lemmas refuted"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F11",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "redteam-f10-combined",
+    "title": "Red team of F10 and COMBINED_THEOREM.md (separate session): reduction SURVIVES an independent exact DP (160 gamma-common sets, n <= 40, 256,000 states; Lemma M at 249,600 pairs); one wording flaw (T = c1 at (1,1)) and two gaps (Lemma M => (ii) needs the sB limit for mu1 < mu2; sB a sketch)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F12",
+    "label": "PROOF_DRAFT",
+    "slug": "strip-n1-2-affine-reduction",
+    "title": "gamma1 = gamma2: B(n1,n2) is affine in F08's edge-A sequence L(n2-1; b, a) for every n1 (n2-recurrence derived); Conjecture 1(ii) proved (draft) on the strip n1 <= 2 for mu1 < mu2, mu1 >= mu2 + 2gamma, and mu2 < mu1 <= mu2 + gamma with mu1 >= gamma; bands mu2 < mu1 < gamma and mu2+gamma < mu1 < mu2+2gamma open (exact to n2 = 500)"
+   }
+  ],
+  "folder": "opportunities/PS-L023_clearing-abandonment-priority",
+  "id": "PS-L023",
+  "label": "PROOF_DRAFT",
+  "ladder_level": 7,
+  "next_gate": "Level 8: novelty re-audit for the combined result (owner: OR version of record + Jacobson et al. 2012 / 2010 thesis, S15); red team F12 (strip n1 <= 2); prove Lemma M or close the two bands; C0 harvest",
+  "origin": "lead",
+  "portfolio_role": "secondary",
+  "slug": "clearing-abandonment-priority",
+  "status": "active",
+  "title": "Chen-Gayon-Lemaire (OR 2023) Conjecture 1: strict-priority optimality in a two-type clearing system with abandonment and heterogeneous exponential service; part (i) proof draft, (ii) exact finite verification and a gamma-common edge proof",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-03",
   "field": "Biostatistics / group testing (generalized binomial nested procedures)",
   "findings": [
    {
@@ -57,6 +162,90 @@
   "slug": "group-testing-malinovsky-conj2",
   "status": "active",
   "title": "Malinovsky (2020) Conjecture 2 fails: GPTA in its best fixed order is not an optimal nested group-testing procedure (exact N=7 counterexample and a two-valued family)",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-03",
+  "field": "Discrete geometry / dense disc packings (computer-assisted)",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
+    "path": "findings/F01_cases-78-123-b2-flow-counterexamples/FINDING.md",
+    "slug": "cases-78-123-b2-flow-counterexamples",
+    "summary": "Cases 78 and 123 (open in Pchelina 2023 Sec. 5.1): binary packings from the b2 flows of Fernique 2022 have density >= 0.91159 / 0.91136, above a rigorous bound 0.91095 / 0.90945 on every triangulated packing; exact certificates, two verifiers, 12 negative controls; red team 2026-10-03: independent exact verifier + LP/dual-certificate bound (0.91095/0.90945, tighter 0.91021 for case 78 with unit coronas) SURVIVES",
+    "title": "Cases 78 and 123: b2-flow binary packings denser than every triangulated packing"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "REPRODUCED_BASELINE",
+    "path": "findings/F02_reproduction-baseline/FINDING.md",
+    "slug": "reproduction-baseline",
+    "summary": "Ternary densities of all 164 cases, the 9 binary densities and the case-73 counterexample (0.924545 > 0.920565) reproduced; flow sweep recovers all 45 published counterexamples",
+    "title": "Baseline reproduced: 164 ternary densities, 9 binary densities, case-73 counterexample"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F03_binary-flow-sweep-open-cases/FINDING.md",
+    "slug": "binary-flow-sweep-open-cases",
+    "summary": "Among the other 70 open cases no binary flow or small-cell binary packing found beats the ternary triangulated density (closest margins -2e-4); cases 16-18 are dominated by triangulated b4/b5, so there the conjecture reduces to b4/b5 optimality",
+    "title": "Binary-flow and small-cell sweep of the other open cases: no further refutation; cases 16-18 reduce to b4/b5"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F04",
+    "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
+    "path": "findings/F04_exact-algebraic-certificates-and-written-proof/FINDING.md",
+    "slug": "exact-algebraic-certificates-and-written-proof",
+    "summary": "Exact algebraic form of F01: competitor densities pi*alpha with alpha of degree 16 (case 78, 0.91158783183594559) and 88 (case 123, 0.91135784508098715); triangulated bounds pi*beta with beta of degree 4 (case 78, 0.91020792246961230) and 11 (case 123, = delta_T 0.90945486370380176); certified alpha > beta by exact rational isolating intervals; two independent exact implementations (python-flint tower, PARI/GP) give identical minimal polynomials; written proof manuscript/F01_proof.md (corona lemma + bundle counting with O(R) boundary terms, valid for all triangulated packings); all-three-sizes variant; 18 negative controls rejected; correlated AI-only evidence; red team F06 SURVIVES; GAP-1c (square density) fixed in manuscript §2 on 2026-10-03",
+    "title": "Cases 78 and 123: exact algebraic certificates and written proof of the refutation"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F05",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F05_ternary-small-cell-slp-sweep/FINDING.md",
+    "slug": "ternary-small-cell-slp-sweep",
+    "summary": "SLP (adaptive shrinking cell) sweep of the 70 remaining open cases over all non-unary cells with up to 4 discs plus the ternary cells with 5 discs (18,620 runs), and ternary flip-and-flow supercell restarts and ternary cells with 6 discs on 12 near-miss cases (1,284 runs): no packing beats delta_T by more than 1e-7. Calibrated: recovers b2 (6 discs) for 78/123, the case-73 counterexample, and delta_T in the 11 open cases whose triangulated cell has at most 5 discs. Case 57 has a non-triangulated 5-disc near-tie 8.9e-7 below delta_T. Floating point; correlated AI-only evidence",
+    "title": "Ternary small-cell SLP sweep and flip-and-flow restarts of the 70 remaining open cases: no further refutation"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F06",
+    "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
+    "path": "findings/F06_redteam-review-of-f01-written-proof/FINDING.md",
+    "slug": "redteam-review-of-f01-written-proof",
+    "summary": "Hostile red-team review of manuscript/F01_proof.md with new code (no project imports): statement fidelity, Lemmas 1-6/Theorem B, exact certificates and competitor all SURVIVE; Lemma 4 reproduced by unpruned enumeration (48,042 vectors), B78=0.91020792247/B123=delta_T re-derived via extreme rays of the incidence cone, competitor rebuilt from prose with tangency-free rational certificate (>=0.911587830/0.911357843); one minor text gap (density over squares, fixable); minpoly degrees consistency-checked only; csv rows 49/147 found inconsistent; correlated AI-only evidence",
+    "title": "Red-team review of the written proof of F01: survives, one minor text gap"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F07",
+    "label": "OPENNESS_UNCONFIRMED",
+    "path": "findings/F07_novelty-reaudit-cases-78-123/FINDING.md",
+    "slug": "novelty-reaudit-cases-78-123",
+    "summary": "Level-8 novelty re-audit of F01/F04: no prior-art collision in any readable source (thesis Thm 3.2/App. 3.B/Sec. 5.1 via HAL, S4 survey Feb 2026, arXiv 2211.02905 v1 only, S7, Connelly-Zhang DCG 2025, Pchelina slides through Feb 2026: all '45 counter examples', none from b2, 78/123 open; authors' repo unchanged at 9c0e7249; arXiv/web/number searches empty). BLOCKED only because the Comput. Geom. 115 (2023) 102032 full text could not be read (ScienceDirect/SSRN 403, no HAL/arXiv copy); owner task O1 (about 5 min) to lift to APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW; correlated AI-only evidence",
+    "title": "Novelty re-audit of cases 78 and 123: no collision found; blocked on the journal full text"
+   }
+  ],
+  "folder": "opportunities/PS-L075_connelly-ternary-disc-packings",
+  "id": "PS-L075",
+  "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
+  "ladder_level": 7,
+  "next_gate": "Level 8 blocked on owner task O1: read Comput. Geom. 115 (2023) 102032 (paywalled) and confirm cases 78/123 and b2 are not listed as counterexamples (F07 re-audit found no collision in every readable source); meanwhile Part C prep (C0 harvest, CI gate, manuscript)",
+  "origin": "lead",
+  "portfolio_role": "secondary",
+  "slug": "connelly-ternary-disc-packings",
+  "status": "active",
+  "title": "Connelly's conjecture for ternary triangulated disc packings: decide the 72 open cases (2 refuted here by certified b2-flow packings: cases 78, 123)",
   "tracks": [
    "P"
   ],
@@ -135,75 +324,148 @@
  {
   "canonical_paths": [],
   "created": "2026-10-03",
-  "field": "Stochastic and manufacturing systems / stochastic scheduling (MDP structural results with abandonment)",
+  "field": "Algorithmic game theory / combinatorics; stable marriage, extremal counts",
   "findings": [
    {
     "date": "2026-10-03",
     "id": "F01",
     "label": "REPRODUCED_BASELINE",
-    "slug": "table1-theorem1-reproduction",
-    "title": "Exact reproduction of CGL Table 1 (violation states (1,3),(1,3),(10,1)) and consistency with the proved Theorem 1 on 220 homogeneous points"
+    "path": "findings/F01_baselines-reproduced/FINDING.md",
+    "slug": "baselines-reproduced",
+    "summary": "All published instances (Latin 2..7, Ong et al. 7..15, G(8)=268) recounted by two independent counters; M(4)=10, M(5)>=16 re-found; CP-SAT INFEASIBLE for n=3 K=4 and n=4 K=11",
+    "title": "Published instances and small exact values reproduced"
    },
    {
     "date": "2026-10-03",
     "id": "F02",
-    "label": "VERIFIED_FINITE_RESULT",
-    "slug": "common-lifetime-grid",
-    "title": "Conjecture 1(ii), gamma1 = gamma2: no counterexample on 3,090 exact grid points (box 80^2 + edges to 800)"
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F02_order6-no-signal/FINDING.md",
+    "slug": "order6-no-signal",
+    "summary": "Order 6: annealing (22 restarts x 5M moves), S3/Z6-invariant enumeration and CP-SAT (K=49, 600 s) find nothing above 48; all 48-instances share the dihedral Latin structure",
+    "title": "Order 6: no instance above 48 found (negative probe)"
    },
    {
     "date": "2026-10-03",
     "id": "F03",
-    "label": "VERIFIED_FINITE_RESULT",
-    "slug": "equal-reward-grid",
-    "title": "Conjecture 1(ii), w1 = w2 (= Argon-Ziya-Righter 2008 Conj. 1): no counterexample on 2,457 exact grid points (box 60^2 + edges to 300)"
+    "label": "CANDIDATE_CONSTRUCTION",
+    "path": "findings/F03_order7-lower-bound/FINDING.md",
+    "slug": "order7-lower-bound",
+    "summary": "Explicit order-7 instances with exactly 85 and 83 stable matchings (brute force over 5040 matchings and lattice counter); best published lower bound 81 (Ong et al. 2025)",
+    "title": "Order-7 instance with 85 stable matchings (M(7) >= 85)"
    },
    {
     "date": "2026-10-03",
     "id": "F04",
-    "label": "PROOF_DRAFT",
-    "slug": "necessity-part-i-proof",
-    "title": "Conjecture 1(i) holds: Delta(1,n) <= w1 - w2 L(n) with L(n) -> mu2/mu1 (proof draft, explicit witnesses)"
+    "label": "CANDIDATE_CONSTRUCTION",
+    "path": "findings/F04_order9-lower-bound/FINDING.md",
+    "slug": "order9-lower-bound",
+    "summary": "Explicit order-9 instance with exactly 388 stable matchings (brute force over 9! matchings and lattice counter), derived by annealing from the published 365 instance",
+    "title": "Order-9 instance with 388 stable matchings (M(9) >= 388)"
    },
    {
     "date": "2026-10-03",
     "id": "F05",
-    "label": "VERIFIED_FINITE_RESULT",
-    "slug": "observation-o1-grid",
-    "title": "Observation O1 (w1 >= w2 and mu1 >= mu2 => (C) sufficient): no counterexample on 2,470 exact grid points (box 60^2 + edges to 300)"
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F05_regular-group-profiles/FINDING.md",
+    "slug": "regular-group-profiles",
+    "summary": "Exhaustive over profiles invariant under a regular group action: max 48 (S3) and 28 (Z6) at n=6; Z_p-invariant profiles have at most p stable matchings for p=3,5,7",
+    "title": "Regular-group-invariant profiles, orders 3-7"
    },
    {
     "date": "2026-10-03",
     "id": "F06",
-    "label": "OBSERVED_PATTERN",
-    "slug": "random-boundary-search",
-    "title": "Seeded random rational search on/just inside the (C) boundary (float screen + exact re-check): no counterexample; Delta(1,n) -> 0+ on the C1 boundary"
+    "label": "PROOF_DRAFT",
+    "path": "findings/F06_helix-family-odd-orders/FINDING.md",
+    "slug": "helix-family-odd-orders",
+    "summary": "Explicit swap-schedule instances of order 2k+1 whose rotation poset is the helix H(2k^2;k,k+1): 3,16,81,388,1790,8048,35525,154684,666498 stable matchings for n=3..19; exceeds published bounds at n=11 (1690), 13 (7123), 15 (27059), 19 (637336); explains Ong's 81 and our 388; recounted by lattice, red-team DFS and (n<=11) brute force; 2026-10-03 (v8tfe7): written proof for all k (PROOF_DRAFT; lemmas checked k<=40; red team SURVIVES), counts recounted by third-party clingo + PySAT/CaDiCaL",
+    "title": "Helix family of odd-order instances (M(11)>=1790, M(13)>=8048, M(15)>=35525, M(19)>=666498)"
    },
    {
     "date": "2026-10-03",
     "id": "F07",
-    "label": "PROOF_DRAFT",
-    "slug": "common-lifetime-edge-reduction",
-    "title": "gamma1 = gamma2: both edges reduce to explicit sequences; (ii) proved on the edge n2 = 1, symbolic proof of edge n1 = 1 for n2 <= 16 (all parameters)"
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F07_rotation-poset-counter-annealing/FINDING.md",
+    "slug": "rotation-poset-counter-annealing",
+    "summary": "Rotation-poset ideal counter (validated on 908 instances, ~50x faster); annealing from Ong 1690 reached 1733 and 1790 (a helix), from Ong 7123 and from the helix instances nothing better",
+    "title": "Fast rotation-poset counter and annealing at n = 11, 13"
    },
    {
     "date": "2026-10-03",
     "id": "F08",
-    "label": "PROOF_DRAFT",
-    "slug": "edge-a-all-n",
-    "title": "gamma1 = gamma2: Conjecture 1(ii) holds on the whole edge n1 = 1 (all n2) via a first integral of the (L,U) recursion (proof draft)"
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F08_lag-schedules-even-orders/FINDING.md",
+    "slug": "lag-schedules-even-orders",
+    "summary": "Generalised lag schedules (a,b), a+b=n, n=3..16: all 56 built instances realise H(R;a,b); even orders far below published bounds; helix growth per order falls to ~2.07 (k=10), so the family is a small-n phenomenon",
+    "title": "Generalised lag schedules: only consecutive lags at odd n are competitive"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F09",
+    "label": "CANDIDATE_CONSTRUCTION",
+    "path": "findings/F09_swap-schedule-search/FINDING.md",
+    "slug": "swap-schedule-search",
+    "summary": "Annealing over 2-/3-man swap schedules (F06 list rule): certified instances with 420 (n=9), 1855 (n=11), 9936 (n=13), 37622 (n=15) stable matchings, above published 365/1690/7123/27059 and F04/F06; red team SAT recount (CaDiCaL+Glucose) SURVIVES_WITH_FIXES; boundary gadgets on the helix: negative",
+    "title": "Swap-schedule search: M(9)>=420, M(11)>=1855, M(13)>=9936, M(15)>=37622"
    }
   ],
-  "folder": "opportunities/PS-L023_clearing-abandonment-priority",
-  "id": "PS-L023",
+  "folder": "opportunities/PS-L041_stable-matchings-max-count",
+  "id": "PS-L041",
+  "label": "CANDIDATE_CONSTRUCTION",
+  "ladder_level": 6,
+  "next_gate": "Level 7: red team of PROOF_realisation.md (F09 realisation rule, general) ; combined note draft (F06 theorem + F09 instances + F03); owner reads GILS 1987 / Irving-Leather 1986 / Thurber 2002 (T1 citation, prior art). Optional: larger search at n = 11, 13, 15 (runs vary).",
+  "origin": "lead",
+  "portfolio_role": "exploratory",
+  "slug": "stable-matchings-max-count",
+  "status": "active",
+  "title": "Maximum number of stable matchings for small n (Knuth's problem, OEIS A357269): M(6) and lower bounds for odd n",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-03",
+  "field": "Computational physics / rigorous numerics; percolation thresholds, Menshikov-Pelikh-van den Berg-Ermakov comparison, exact-rational certificates",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "PROOF_DRAFT",
+    "path": "findings/F01_full-history-bound-0556788/FINDING.md",
+    "slug": "full-history-bound-0556788",
+    "summary": "Full-history version of the vdBE growth-process comparison (history is a tree => exact BP; box post-fixed point) certifies p_c^site(Z^2) >= 0.556788 in exact rationals (vdBE method: 0.5560829)",
+    "title": "p_c^site(Z^2) >= 0.556788 via full-history vdBE comparison (computer-certified proof draft)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "REPRODUCED_BASELINE",
+    "path": "findings/F02_vdbe-0556-reproduced/FINDING.md",
+    "slug": "vdbe-0556-reproduced",
+    "summary": "All 13 vdBE table entries reproduced to 6 digits; brute force of Prop. 2.6 (1728 inequalities) gives the method's exact value 0.5560829132",
+    "title": "van den Berg-Ermakov 1996 bound reproduced exactly (0.5560829132)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F03_method-ceilings/FINDING.md",
+    "slug": "method-ceilings",
+    "summary": "Single-parent full-history method optimum 0.5567881 (exact hulls); MC p_c^site(L) ~ 0.424 so L-route ceiling ~0.576; exact BBW 1-independent route needs boxes s ~ 80 (infeasible)",
+    "title": "Ceilings of the available routes (growth method, L-lattice, exact BBW)"
+   }
+  ],
+  "folder": "opportunities/PS-L046_site-percolation-lower-bound",
+  "id": "PS-L046",
   "label": "PROOF_DRAFT",
   "ladder_level": 5,
-  "next_gate": "Level 6/7: separate red team of F08 (first integral, (star) certificate, a = b+1 continuity, kappa_n <= 0 branch); then write the combined statement (necessity (i) in general + (ii) on both edges for gamma1 = gamma2) precisely and attack the interior for gamma1 = gamma2. Owner: OR version of record + Jacobson et al. 2012",
-  "origin": "lead",
+  "next_gate": "Level 6: red team of PROOF_reduction.md (Theorem A) by a separate agent; owner/probabilist read. Level 7: Part C-style gate (check_boxes_exact.py in CI). Forward-citation check of vdBE 1996 (owner: MathSciNet). A6 multi-parent exploration for a larger gain (target >= 0.5575).",
+  "origin": "lead:PS-L046",
   "portfolio_role": "none",
-  "slug": "clearing-abandonment-priority",
+  "slug": "site-percolation-lower-bound",
   "status": "active",
-  "title": "Chen-Gayon-Lemaire (OR 2023) Conjecture 1: strict-priority optimality in a two-type clearing system with abandonment and heterogeneous exponential service; part (i) proof draft, (ii) exact finite verification and a gamma-common edge proof",
+  "title": "Rigorous lower bound for the square-lattice site percolation threshold (record 0.556, van den Berg-Ermakov 1996): full-history growth-process comparison certifies 0.556788",
   "tracks": [
    "P"
   ],
@@ -251,54 +513,6 @@
   "slug": "earth-moon-n19",
   "status": "active",
   "title": "Earth–Moon problem: every biplanar graph on 19 vertices is 9-colourable (N10 >= 20)",
-  "tracks": [
-   "P"
-  ],
-  "updated": "2026-10-03"
- },
- {
-  "canonical_paths": [],
-  "created": "2026-10-03",
-  "field": "Discrete geometry / dense disc packings (computer-assisted)",
-  "findings": [
-   {
-    "date": "2026-10-03",
-    "id": "F01",
-    "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
-    "path": "findings/F01_cases-78-123-b2-flow-counterexamples/FINDING.md",
-    "slug": "cases-78-123-b2-flow-counterexamples",
-    "summary": "Cases 78 and 123 (open in Pchelina 2023 Sec. 5.1): binary packings from the b2 flows of Fernique 2022 have density >= 0.91159 / 0.91136, above a rigorous bound 0.91095 / 0.90945 on every triangulated packing; exact certificates, two verifiers, 12 negative controls; red team 2026-10-03: independent exact verifier + LP/dual-certificate bound (0.91095/0.90945, tighter 0.91021 for case 78 with unit coronas) SURVIVES",
-    "title": "Cases 78 and 123: b2-flow binary packings denser than every triangulated packing"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F02",
-    "label": "REPRODUCED_BASELINE",
-    "path": "findings/F02_reproduction-baseline/FINDING.md",
-    "slug": "reproduction-baseline",
-    "summary": "Ternary densities of all 164 cases, the 9 binary densities and the case-73 counterexample (0.924545 > 0.920565) reproduced; flow sweep recovers all 45 published counterexamples",
-    "title": "Baseline reproduced: 164 ternary densities, 9 binary densities, case-73 counterexample"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F03",
-    "label": "OBSERVED_PATTERN",
-    "path": "findings/F03_binary-flow-sweep-open-cases/FINDING.md",
-    "slug": "binary-flow-sweep-open-cases",
-    "summary": "Among the other 70 open cases no binary flow or small-cell binary packing found beats the ternary triangulated density (closest margins -2e-4); cases 16-18 are dominated by triangulated b4/b5, so there the conjecture reduces to b4/b5 optimality",
-    "title": "Binary-flow and small-cell sweep of the other open cases: no further refutation; cases 16-18 reduce to b4/b5"
-   }
-  ],
-  "folder": "opportunities/PS-L075_connelly-ternary-disc-packings",
-  "id": "PS-L075",
-  "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
-  "ladder_level": 5,
-  "next_gate": "Level 6: exact algebraic (or certified-enclosure) form of the two competitor densities, written averaging argument periodic->general triangulated packings, figure; level 8: read the Computational Geometry 115 (2023) journal version's counterexample list; then broader sweeps (implicit binary flows, ternary flip-and-flow) on near-miss open cases",
-  "origin": "lead",
-  "portfolio_role": "none",
-  "slug": "connelly-ternary-disc-packings",
-  "status": "active",
-  "title": "Connelly's conjecture for ternary triangulated disc packings: decide the 72 open cases (2 refuted here by certified b2-flow packings: cases 78, 123)",
   "tracks": [
    "P"
   ],
@@ -428,99 +642,6 @@
  },
  {
   "canonical_paths": [],
-  "created": "2026-10-03",
-  "field": "Algorithmic game theory / combinatorics; stable marriage, extremal counts",
-  "findings": [
-   {
-    "date": "2026-10-03",
-    "id": "F01",
-    "label": "REPRODUCED_BASELINE",
-    "path": "findings/F01_baselines-reproduced/FINDING.md",
-    "slug": "baselines-reproduced",
-    "summary": "All published instances (Latin 2..7, Ong et al. 7..15, G(8)=268) recounted by two independent counters; M(4)=10, M(5)>=16 re-found; CP-SAT INFEASIBLE for n=3 K=4 and n=4 K=11",
-    "title": "Published instances and small exact values reproduced"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F02",
-    "label": "OBSERVED_PATTERN",
-    "path": "findings/F02_order6-no-signal/FINDING.md",
-    "slug": "order6-no-signal",
-    "summary": "Order 6: annealing (22 restarts x 5M moves), S3/Z6-invariant enumeration and CP-SAT (K=49, 600 s) find nothing above 48; all 48-instances share the dihedral Latin structure",
-    "title": "Order 6: no instance above 48 found (negative probe)"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F03",
-    "label": "CANDIDATE_CONSTRUCTION",
-    "path": "findings/F03_order7-lower-bound/FINDING.md",
-    "slug": "order7-lower-bound",
-    "summary": "Explicit order-7 instances with exactly 85 and 83 stable matchings (brute force over 5040 matchings and lattice counter); best published lower bound 81 (Ong et al. 2025)",
-    "title": "Order-7 instance with 85 stable matchings (M(7) >= 85)"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F04",
-    "label": "CANDIDATE_CONSTRUCTION",
-    "path": "findings/F04_order9-lower-bound/FINDING.md",
-    "slug": "order9-lower-bound",
-    "summary": "Explicit order-9 instance with exactly 388 stable matchings (brute force over 9! matchings and lattice counter), derived by annealing from the published 365 instance",
-    "title": "Order-9 instance with 388 stable matchings (M(9) >= 388)"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F05",
-    "label": "OBSERVED_PATTERN",
-    "path": "findings/F05_regular-group-profiles/FINDING.md",
-    "slug": "regular-group-profiles",
-    "summary": "Exhaustive over profiles invariant under a regular group action: max 48 (S3) and 28 (Z6) at n=6; Z_p-invariant profiles have at most p stable matchings for p=3,5,7",
-    "title": "Regular-group-invariant profiles, orders 3-7"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F06",
-    "label": "CANDIDATE_CONSTRUCTION",
-    "path": "findings/F06_helix-family-odd-orders/FINDING.md",
-    "slug": "helix-family-odd-orders",
-    "summary": "Explicit swap-schedule instances of order 2k+1 whose rotation poset is the helix H(2k^2;k,k+1): 3,16,81,388,1790,8048,35525,154684,666498 stable matchings for n=3..19; exceeds published bounds at n=11 (1690), 13 (7123), 15 (27059), 19 (637336); explains Ong's 81 and our 388; recounted by lattice, red-team DFS and (n<=11) brute force",
-    "title": "Helix family of odd-order instances (M(11)>=1790, M(13)>=8048, M(15)>=35525, M(19)>=666498)"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F07",
-    "label": "OBSERVED_PATTERN",
-    "path": "findings/F07_rotation-poset-counter-annealing/FINDING.md",
-    "slug": "rotation-poset-counter-annealing",
-    "summary": "Rotation-poset ideal counter (validated on 908 instances, ~50x faster); annealing from Ong 1690 reached 1733 and 1790 (a helix), from Ong 7123 and from the helix instances nothing better",
-    "title": "Fast rotation-poset counter and annealing at n = 11, 13"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F08",
-    "label": "OBSERVED_PATTERN",
-    "path": "findings/F08_lag-schedules-even-orders/FINDING.md",
-    "slug": "lag-schedules-even-orders",
-    "summary": "Generalised lag schedules (a,b), a+b=n, n=3..16: all 56 built instances realise H(R;a,b); even orders far below published bounds; helix growth per order falls to ~2.07 (k=10), so the family is a small-n phenomenon",
-    "title": "Generalised lag schedules: only consecutive lags at odd n are competitive"
-   }
-  ],
-  "folder": "opportunities/PS-L041_stable-matchings-max-count",
-  "id": "PS-L041",
-  "label": "CANDIDATE_CONSTRUCTION",
-  "ladder_level": 4,
-  "next_gate": "Red team for F06 (recount 1790/8048/35525/666498 with own code; statement fidelity) and a written proof that the explicit swap schedule S_k realises the helix poset H(2k^2;k,k+1) for all k (no repeated couple; only type-1 precedences); then try defect moves (cf. the non-helix 85 at n=7) at n=11,13. Level 5 still needs an uncorrelated counter (e.g. MiniZinc).",
-  "origin": "lead",
-  "portfolio_role": "exploratory",
-  "slug": "stable-matchings-max-count",
-  "status": "active",
-  "title": "Maximum number of stable matchings for small n (Knuth's problem, OEIS A357269): M(6) and lower bounds for n = 7..12",
-  "tracks": [
-   "P"
-  ],
-  "updated": "2026-10-03"
- },
- {
-  "canonical_paths": [],
   "created": "2026-10-02",
   "field": "Biostatistics / clinical trial design (computational, exact binomial)",
   "findings": [
@@ -600,22 +721,48 @@
     "label": "OBSERVED_PATTERN",
     "slug": "r6-n18-and-n23-sample",
     "title": "Pilot probes at tight values r = 6, n = 23 and r = 7, n = 27 (random + adversarial samples): no non-definable tree found"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F05",
+    "label": "CANDIDATE_CONSTRUCTION",
+    "slug": "r6-n21-all-definable",
+    "title": "r = 6, n = 21: every one of 23,846 binary tree shapes has a four-character certificate; 120 independently rechecked with 120 negative controls"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F06",
+    "label": "PROOF_DRAFT",
+    "slug": "general-cherry-induction-reduction",
+    "title": "General cherry-packing lemma and (r-1)-leaf induction reduction; for r=6 every tree with at least 9 cherries reduces n -> n-5, leaving the <=8-cherry class"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F07",
+    "label": "PROOF_DRAFT",
+    "slug": "bounded-cherry-skeleton-compression",
+    "title": "Trees with at most 8 cherries reduce to 12 reduced skeleton topologies with at most 13 positive-integer path-length parameters"
    }
   ],
   "folder": "opportunities/PS-L065_phylo-critical-leaf-number",
   "id": "PS-L065",
-  "label": "OPEN_CONFIRMED_AS_OF_20261003",
+  "label": "PROOF_DRAFT",
   "ladder_level": 3,
-  "next_gate": "Exhaustive r = 6 check of all shapes with n = 21, 22, 23 leaves (23846 + 52233 + 114796 shapes; ~3 CPU-hours, shardable); done when every shape has a closure certificate (or a tight-case non-definability witness is found and SAT-certified, which would disprove Li-Long Conjecture 7.1 at r = 6)",
+  "last_selection_seed": "22149cc07bce7cb6f83e931deedcde1486f730accaccc2a97bf7b61d6f60c85d",
+  "last_worked_at": "2026-10-03T20:21:30Z",
+  "next_gate": "Two-lane gate: (1) sharded exhaustive r=6 n=22 and n=23 with independent census/certificate checks; (2) solve the 12 reduced-skeleton topology families from F07 symbolically, deriving a uniform five-cut-edge construction or finite parameter exception sets. Bordewich-Semple 2015 is now fully audited; induction architecture is prior art, so publication value rests on closing r=6.",
   "origin": "lead",
-  "portfolio_role": "exploratory",
+  "portfolio_role": "none",
+  "selection_count": 1,
+  "selection_tracking_since": "2026-10-03T20:21:30Z",
   "slug": "phylo-critical-leaf-number",
   "status": "active",
   "title": "Critical leaf number n_r for defining binary phylogenetic trees with ceil((n-3)/(r-1)) convex r-state characters: n_6, n_7 (Li-Long Conjecture 7.1: n_r = 3r+1)",
   "tracks": [
    "P"
   ],
-  "updated": "2026-10-03"
+  "updated": "2026-10-03",
+  "work_blocks": 1
  },
  {
   "canonical_paths": [],
@@ -1458,6 +1605,36 @@
   ],
   "updated": "2026-10-03",
   "work_blocks": 1
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-03",
+  "field": "Integer programming / combinatorial optimization; integrality gaps of the subtour LP (TSP with costs in {1,2})",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "VERIFIED_FINITE_RESULT",
+    "path": "findings/F01_gap-le-10-9-complete-lists-n12/FINDING.md",
+    "slug": "gap-le-10-9-complete-lists-n12",
+    "summary": "Over the complete CHP 2026 vertex lists, gap_n = 16/15,16/15,18/17,10/9,11/10,12/11,13/12 for n=6..12 (68,342 classes at n=12); no class at n=10..12 reaches 10/9; QSWV Table 1 unchanged by the 1+22 missing classes",
+    "title": "1,2-TSP subtour gap for n <= 12 recomputed on complete vertex lists (confirms QSWV)"
+   }
+  ],
+  "folder": "opportunities/PS-L030_one-two-tsp-subtour-gap",
+  "id": "PS-L030",
+  "label": "VERIFIED_FINITE_RESULT",
+  "ladder_level": 2,
+  "next_gate": "Parked (track-P gate fails: comparative advantage 2, no MPU). Optional cheap step: gap12 B 13 10 9 over all 1,050,837 CHP n=13 classes (~75 CPU-min); done = SUMMARY covering every class. Unpark only for a bundled note, a {1,2}-specific reduction reaching n=18, or an open sub-question found in Mnich-Momke full text.",
+  "origin": "lead:PS-L030",
+  "portfolio_role": "none",
+  "slug": "one-two-tsp-subtour-gap",
+  "status": "parked",
+  "title": "1,2-TSP subtour-LP 10/9 conjecture (Qian-Schalekamp-Williamson-van Zuylen): re-verify n <= 12 with complete vertex lists, extend to n >= 13",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
  },
  {
   "canonical_paths": [],

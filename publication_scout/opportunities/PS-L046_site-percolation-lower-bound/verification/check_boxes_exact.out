@@ -1,0 +1,13 @@
+certificate file: /home/user/Agentic_maths/publication_scout/opportunities/PS-L046_site-percolation-lower-bound/verification/../findings/F01_full-history-bound-0556788/certified_boxes_0556788.json
+== certificates (each must PASS) ==
+  [cert] p = 110803/250000 (1-p = 0.556788): containments 218 ok / 0 fail; domination inequalities 599 ok / 0 fail; min non-root slack 1.6191934668502143e-07; root min slack 0.014645514334448866 => PASS
+  => CERTIFIED: p_c^site(Z^2) >= 139197/250000 = 0.556788 (given PROOF_reduction.md)
+  [cert] p = 22161/50000 (1-p = 0.556780): containments 218 ok / 0 fail; domination inequalities 599 ok / 0 fail; min non-root slack 1.575517706741857e-05; root min slack 0.01465057563138061 => PASS
+  => CERTIFIED: p_c^site(Z^2) >= 27839/50000 = 0.556780 (given PROOF_reduction.md)
+== negative controls (each must FAIL) ==
+  [NC1 cert boxes at 1-p=0.556789] p = 443211/1000000 (1-p = 0.556789): containments 120 ok / 98 fail; domination inequalities 595 ok / 4 fail; min non-root slack -1.7652061983101205e-06; root min slack 0.014644881670221155 => FAIL
+  [NC2 stored best-effort boxes] p = 443211/1000000 (1-p = 0.556789): containments 218 ok / 0 fail; domination inequalities 595 ok / 4 fail; min non-root slack -1.7872455408297298e-06; root min slack 0.014644881670221155 => FAIL
+  [NC3 shrunken boxes] 36 of 36 single-coordinate 1% shrinkings FAIL (the rest have slack in that coordinate)
+  [NC4 adjacency without diagonal] p = 110803/250000 (1-p = 0.556788): containments 66 ok / 152 fail; domination inequalities 31 ok / 568 fail; min non-root slack -0.05324604052713167; root min slack -0.08118959418935094 => FAIL
+negative controls behaving as expected: 4 of 4
+OVERALL: ALL CHECKS PASSED
