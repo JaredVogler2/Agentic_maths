@@ -1,0 +1,63 @@
+S1 F L=100 a=57 b=109 resid=7.83e-84 W(1)=1.0 imag=1.59e-76
+    E[W^1] = 0.6358454176407672845656195
+    E[W^2] = 1.314895219293520898431023
+    E[W^3] = 3.938483006079813334899443
+    E[W^4] = 15.65001494718194165977154
+S1 F0 L=100 a=56 b=109 resid=1.85e-83 W(1)=1.0 imag=4.07e-77
+    E[W^1] = 0.6290586332324401588365319
+    E[W^2] = 1.309076136214777325895205
+    E[W^3] = 3.925127052275976006881925
+    E[W^4] = 15.6169711403356063642385
+S1 Fu L=100 a=86 b=34 resid=1.7e-83 W(1)=1.0 imag=1.02e-75
+    E[W^1] = 0.6268291055325422142751969
+    E[W^2] = 0.9768248541526195482429402
+    E[W^3] = 2.258165259514606582122953
+    E[W^4] = 6.957691268267098571089838
+  S1 k=1 lower(Fu<=F) True  upper(F<=F0) False  claimed_violation=False
+  S1 k=2 lower(Fu<=F) True  upper(F<=F0) False  claimed_violation=True
+  S1 k=3 lower(Fu<=F) True  upper(F<=F0) False  claimed_violation=True
+  S1 k=4 lower(Fu<=F) True  upper(F<=F0) False  claimed_violation=True
+  ==> S1 upper k=2 violated: True
+  ==> S1 upper k=3 violated: True
+  ==> S1 upper k=4 violated: True
+S2 F L=40 a=45 b=37 resid=1.96e-84 W(1)=1.0 imag=8.34e-78
+    E[W^1] = 1.059263658550352578486748
+    E[W^2] = 3.137992384275799265238326
+    E[W^3] = 13.59241216667053225844867
+    E[W^4] = 78.41926224509607059937101
+S2 F0 L=40 a=44 b=45 resid=7.18e-85 W(1)=1.0 imag=8.3e-78
+    E[W^1] = 1.069976837535275097099407
+    E[W^2] = 3.212724799952807737349699
+    E[W^3] = 14.28223378218470483242102
+    E[W^4] = 84.34835788486958236169035
+S2 Fu L=40 a=48 b=25 resid=2.32e-84 W(1)=1.0 imag=2.14e-77
+    E[W^1] = 1.13708882524441475035113
+    E[W^2] = 3.190739437683979947683676
+    E[W^3] = 13.28578575040922861045695
+    E[W^4] = 73.73943134765117897756639
+  S2 k=1 lower(Fu<=F) False  upper(F<=F0) True  claimed_violation=False
+  S2 k=2 lower(Fu<=F) False  upper(F<=F0) True  claimed_violation=True
+  S2 k=3 lower(Fu<=F) True  upper(F<=F0) True  claimed_violation=False
+  S2 k=4 lower(Fu<=F) True  upper(F<=F0) True  claimed_violation=False
+  ==> S2 lower k=2 violated: True
+S3 F L=120 a=140 b=87 resid=1.68e-83 W(1)=1.0 imag=2.24e-74
+    E[W^1] = 1.116759741802847552188747
+    E[W^2] = 3.188456743756655982526617
+    E[W^3] = 13.46309203824131301705967
+    E[W^4] = 75.75935927948392342326548
+S3 F0 L=40 a=44 b=45 resid=7.18e-85 W(1)=1.0 imag=8.3e-78
+    E[W^1] = 1.069976837535275097099407
+    E[W^2] = 3.212724799952807737349699
+    E[W^3] = 14.28223378218470483242102
+    E[W^4] = 84.34835788486958236169035
+S3 Fu L=40 a=48 b=25 resid=2.32e-84 W(1)=1.0 imag=2.14e-77
+    E[W^1] = 1.13708882524441475035113
+    E[W^2] = 3.190739437683979947683676
+    E[W^3] = 13.28578575040922861045695
+    E[W^4] = 73.73943134765117897756639
+  S3 k=1 lower(Fu<=F) False  upper(F<=F0) False  claimed_violation=False
+  S3 k=2 lower(Fu<=F) False  upper(F<=F0) True  claimed_violation=True
+  S3 k=3 lower(Fu<=F) True  upper(F<=F0) True  claimed_violation=False
+  S3 k=4 lower(Fu<=F) True  upper(F<=F0) True  claimed_violation=False
+  ==> S3 lower k=2 violated: True
+steady-state claimed violations checked: 5

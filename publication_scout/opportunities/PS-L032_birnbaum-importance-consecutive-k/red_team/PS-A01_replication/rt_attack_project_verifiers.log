@@ -1,0 +1,23 @@
+json/gpvec certificate files consistent: True (38 records)
+t field == (j-1)/k in every JSON record: True
+genuine certificates accepted: {'py': True, 'js': True, 'gp': True}
+mutant swap i and j                                                           (3, 72, 34, 36) -> accepted by [] OK (rejected by all)
+mutant k=3 n=71 (i outside first half)                                        (3, 71, 36, 34) -> accepted by [] OK (rejected by all)
+mutant k=3 n=71 i=35 (no violation)                                           (3, 71, 35, 34) -> accepted by [] OK (rejected by all)
+mutant i=35 (no violation)                                                    (3, 72, 35, 34) -> accepted by [] OK (rejected by all)
+mutant j not = 1 mod k                                                        (3, 72, 36, 33) -> accepted by [] OK (rejected by all)
+mutant i > n/2                                                                (3, 72, 37, 34) -> accepted by [] OK (rejected by all)
+mutant t = 1                                                                  (3, 40, 20, 4) -> accepted by [] OK (rejected by all)
+mutant i = j                                                                  (3, 72, 34, 34) -> accepted by [] OK (rejected by all)
+mutant other j, no violation                                                  (3, 72, 36, 31) -> accepted by [] OK (rejected by all)
+mutant k=4 n=77                                                               (4, 77, 38, 37) -> accepted by [] OK (rejected by all)
+mutant k=2                                                                    (2, 60, 30, 5) -> accepted by [] OK (rejected by all)
+mutant k=40 n=3126 (i outside first half)                                     (40, 3126, 1563, 1561) -> accepted by [] OK (rejected by all)
+mutant k=40 i=1562 (no violation)                                             (40, 3127, 1562, 1561) -> accepted by [] OK (rejected by all)
+mutant ceil-reading witness (i = middle of odd n): must be rejected under n >= 2i (3, 65, 33, 31) -> accepted by [] OK (rejected by all)
+mixed file (37 genuine + 1 mutant) accepted by: none (OK)
+RESULT: all mutants rejected
+
+real	0m11.110s
+user	0m10.485s
+sys	0m0.361s
