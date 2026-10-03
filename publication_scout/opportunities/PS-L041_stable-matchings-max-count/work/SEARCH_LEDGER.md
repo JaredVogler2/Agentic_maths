@@ -98,3 +98,18 @@ Reformulation: instance = swap schedule from M0 = identity (2- or 3-rotations, n
 | 13 | from 9836 / random / from 9936 | 2+3-rot | 3 + 4 + 4 x 40M | **9936** / 9536 / 9936 | |
 | 15 | helix, then from 37508 | 2+3-rot (P3 0.05) | 2 x 20M | **37622** | |
 Certified in F09 (`verification/check_f09.py`). Not tried: n = 17, even n.
+
+### Wave 3 follow-up (2026-10-03, run v8tfe7 fix-up agent): new-seed annealer runs at n = 11, 13 (`A8_boundary_defects/runs_v8_sched/`)
+`sa3` unchanged, P3 = 0.1, T0 = 0.05, T1 = 0.001, one core (taskset), 15 runs, 1097 s in total. Scripts `run.sh`,
+`run2.sh`; per-run lines in `RUNS.log`; best schedules `n*_*_seed.s3`.
+
+| n | start | runs x moves | seeds | results | best |
+|---|---|---|---|---|---|
+| 11 | random | 4 x 30M | 400-403 | 1780, 1712, 1782, 1822 | 1822 |
+| 11 | random | 6 x 60M | 440-445 | 1845, 1815, 1780, 1838, 1838, 1854 | 1854 |
+| 11 | from 1855 | 2 x 30M | 410-411 | 1855, 1855 | 1855 |
+| 13 | from 9936 | 2 x 40M | 420-421 | 9936, 9936 | 9936 |
+| 13 | random | 1 x 40M | 430 | 9588 | 9588 |
+
+Outcome: **no improvement**; 1855 (n = 11) and 9936 (n = 13) did not move, and nothing was added to F09. Random
+starts at n = 11 stay rugged (1712-1854). Restarts from the records stay on them.

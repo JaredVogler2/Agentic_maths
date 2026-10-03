@@ -1,6 +1,6 @@
 # PS-L046 status
 
-Track(s): P · Ladder level: 4 · Label: `PROOF_DRAFT` · Status: active · Role: none (GO queue) · Lead class
+Track(s): P · Ladder level: 5 · Label: `PROOF_DRAFT` · Status: active · Role: none (GO queue) · Lead class
 (brief §5.1): C, rigorous numerics / certified constant bounds
 Responsible human: Jared Vogler · Conception record: `CONTRIBUTION_LOG.md`
 
@@ -45,6 +45,7 @@ snippet and abstract). See `literature/SOURCES.md`.
 | 2026-10-03 | 1 → 2 | vdBE reproduced exactly (F02) |
 | 2026-10-03 | 2 → 3 | New signal: exact-rational certificate of p_c ≥ 0.556788 (F01) |
 | 2026-10-03 | 3 → 4 | Red team (`red_team/RED_TEAM_L046-dive_2026-10-03_v8tfe7.md`): SURVIVES_WITH_FIXES; its own exact certificate (no shared code) certifies 0.556788 (slack 1.6e-7) and fails at 0.556789; 60026/60026 real Z² histories inside the boxes |
+| 2026-10-03 | 4 → 5 | independently reproduced: the red team's own exact certificate (no shared code) certifies 0.556788; self-contained exact checker `verification/check_boxes_exact.py` (218 containments, 599 inequalities, 4/4 negative controls fail); full reduction proof `findings/F01_full-history-bound-0556788/PROOF_reduction.md` (Theorem A, PROOF_DRAFT, not yet red-teamed); fidelity memo `verification/FIDELITY.md` |
 
 **High-value signal (brief §9.6):** 2026-10-03, F01 p_c^site(Z²) ≥ 0.556788 (first improvement of the 1996 rigorous lower
 bound 0.556 found; small), next milestone: full written reduction proof + self-contained exact box certificate (level 5–6),

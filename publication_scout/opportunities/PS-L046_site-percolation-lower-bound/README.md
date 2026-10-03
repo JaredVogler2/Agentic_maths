@@ -1,6 +1,6 @@
 # PS-L046 Rigorous lower bound for the square-lattice site percolation threshold
 
-**Status:** active · **Track(s):** P · **Ladder level:** 3 · **Label:** `PROOF_DRAFT` · **Portfolio role:** none (GO queue)
+**Status:** active · **Track(s):** P · **Ladder level:** 5 · **Label:** `PROOF_DRAFT` · **Portfolio role:** none (GO queue; open §9.6 signal)
 
 ## The question
 Raise the rigorous lower bound p_c^site(Z^2) > 0.556 of van den Berg & Ermakov (Random Struct. Alg. 8 (1996)
@@ -18,6 +18,7 @@ conditioning information would help but skipped it as too much work. Exact autom
 all histories costs seconds.
 
 ## Where things stand
+* **2026-10-03 (v8tfe7):** p_c^site(Z²) ≥ 0.556788 (F01), above the 1996 record 0.556 (van den Berg–Ermakov; their method's exact value 0.5560829). Exact-rational certificate, self-contained stdlib checker, independent red-team certificate, full written reduction (Theorem A, PROOF_DRAFT). Small gain; the single-parent method tops out at 0.5567881 (F03). Needs a probabilist's review.
 * **F01** (`PROOF_DRAFT`): p_c^site(Z^2) ≥ **0.556788**, certified in exact rationals. Method: the full-history
   version of the vdBE growth-process comparison. The history is a tree, so the posteriors are exact belief
   propagation; a box post-fixed point covers all reachable beliefs.

@@ -28,3 +28,4 @@ negative results), commits, CI runs, and what is next.
 ## 2026-10-03 ~21:15 UTC (run claude/jolly-faraday-v8tfe7, orchestrator)
 - Red team SURVIVES_WITH_FIXES (independent exact certificate). Level 3 → 4. Declared a §9.6 signal.
 - Wave 2 launched: full reduction proof, self-contained exact box checker, fidelity memo.
+- Wave 2 (~21:35 UTC): PROOF_reduction.md (Theorem A; fair processing order not needed; Fisher's inequality p_c(S)+p_c(S*) >= 1 = vdBE Thm 2.2 is the input), exact box file + stdlib checker PASS at 0.556788 and 0.556780, controls fail; FIDELITY.md. Level 4 → 5.

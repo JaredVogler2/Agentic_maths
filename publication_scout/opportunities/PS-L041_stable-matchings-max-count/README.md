@@ -1,6 +1,6 @@
 # PS-L041 Maximum number of stable matchings for small n (Knuth's problem, OEIS A357269)
 
-**Status:** active · **Track(s):** P · **Ladder level:** 5 · **Label:** `CANDIDATE_CONSTRUCTION` · **Portfolio role:** exploratory (open §9.6 signal)
+**Status:** active · **Track(s):** P · **Ladder level:** 6 · **Label:** `CANDIDATE_CONSTRUCTION` · **Portfolio role:** exploratory (open §9.6 signal)
 
 ## The question
 M(n) = maximum number of stable matchings of a stable marriage instance with n men and n women (complete strict

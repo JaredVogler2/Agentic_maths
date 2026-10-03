@@ -57,3 +57,4 @@ negative results), commits, CI runs, and what is next.
   boundary gadgets on the helix: negative (heuristic evidence).
 - Level 4 → 5 (third-party solver recount). Commits: see the daily report.
 - Next: realisation-rule proof for F09, fidelity memo, push n = 11/13/15, combined note (level 7).
+- Wave 2 (~21:35 UTC): PROOF_realisation.md (general rule), F09 fixes, FIDELITY_F06_F09.md; n = 11/13 reruns: no gain. Level 5 → 6.

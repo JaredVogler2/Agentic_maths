@@ -23,7 +23,9 @@ for f in sorted(os.listdir(H)):
     best = tr[-1].split()[-1] if tr else "?"
     k3 = sum(1 for x in rot if len(x.split()) == 3 and x.split()[2] != "-1")
     out.append(f"n={m[1]} {m[2]} P3=? seed {m[3]}: final best {best} L {L} [reconstructed from {f}; 3-rotations {k3}; iters/T0/T1/freeze unknown]")
-print(f"run files checked: {sum(1 for f in os.listdir(H) if re.match(r'n\d+_\w+?_\d+\.(s3|sch)$', f))}; log lines: {len(log)}; missing: {len(out)}")
+PAT = r'n\d+_\w+?_\d+\.(s3|sch)$'
+nfiles = sum(1 for f in os.listdir(H) if re.match(PAT, f))
+print(f"run files checked: {nfiles}; log lines: {len(log)}; missing: {len(out)}")
 for l in out: print(l)
 if "--append" in sys.argv and out:
     with open(logp, "a") as fh:

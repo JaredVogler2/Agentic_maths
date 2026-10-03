@@ -1,6 +1,6 @@
 # PS-L041 status
 
-Track(s): P · Ladder level: 5 · Label: `CANDIDATE_CONSTRUCTION` · Status: active · Role: exploratory (high-ceiling probe)
+Track(s): P · Ladder level: 6 · Label: `CANDIDATE_CONSTRUCTION` · Status: active · Role: exploratory (high-ceiling probe)
 · Lead class (brief §5.1): discovery expensive, verification cheap (explicit instances); exact value blocked by scale
 Responsible human: Jared Vogler · Conception record: `CONTRIBUTION_LOG.md`
 
@@ -57,6 +57,7 @@ authorization (§3.4).
 | 2026-10-03 | 2 → 3 | new signal: certified order-7 instance with 85 (and a second with 83) and order-9 instance with 388 stable matchings (F03, F04) |
 | 2026-10-03 | 3 → 4 | red team SURVIVES: independent DFS + C brute-force recount gives 85/83/388; controls, statement fidelity vs A357269 (red_team/RED_TEAM_REPORT_2026-10-03.md) |
 | 2026-10-03 | 4 → 5 | independently reproduced with third-party solvers: clingo 5.8.2 ASP enumeration and PySAT/CaDiCaL model enumeration from a definition-level encoding, written without reading project code, reproduce 85, 388, 1790, 8048, 35525, 154684, 666498 and the Ong baselines as identical matching sets (`verification/uncorrelated/RECOUNT.md`); F09 counts recounted by the red team's CaDiCaL+Glucose enumerator. Encodings AI-written (correlated at the modelling step, not at the counting engine) |
+| 2026-10-03 | 5 → 6 | mechanism stated precisely and proved (drafts): F06 theorem for all k (red team SURVIVES) and the general realisation rule behind F09 (`findings/F09_swap-schedule-search/PROOF_realisation.md`: any schedule of rotations of ≥ 2 men with no repeated couple + the list rule ⇒ rotation poset = precedence poset; checked on all 49,833 F09 ideals and 300 random schedules vs brute force). Fidelity memo `verification/FIDELITY_F06_F09.md` |
 
 ## Orchestrator update 2026-10-03 ~16:20 UTC (claude/jolly-faraday-hmxakl)
 Red team (separate agent, own counter/solver written without reading the discovery code; see
@@ -97,3 +98,4 @@ on a frozen helix gave no gain (negative, recorded in F09). Pending: red-team re
   (2k+1)-person realisation. Full texts of Irving–Leather 1986, GILS 1987, Thurber 2002, BCK 1995 not readable (owner task).
 * High-value signal continues (§9.6): next milestone level 6 (realisation rule for F09 proved; statement fidelity), then
   level 7 (combined note). Time box: reached level 4 within 2 runs; level 7 due within 8 runs.
+* Wave 2 (~21:35 UTC): realisation rule proved in general (PROOF_DRAFT, not yet red-teamed); F09 red-team items fixed (3-rotation direction, ALL_RUNS.log regenerated for 30 missing runs, gadget negative softened, exact percentages +15.07/+9.76/+39.49/+39.04 % vs published); fidelity memo; new annealer seeds at n = 11, 13 did not move 1855/9936. Level 5 → 6.
