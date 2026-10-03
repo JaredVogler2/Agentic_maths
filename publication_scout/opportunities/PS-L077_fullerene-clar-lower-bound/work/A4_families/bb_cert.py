@@ -60,7 +60,7 @@ class BB:
         self.M = Model(adj); self.C = C; self.verbose = verbose
         self.node_limit = node_limit; self.time_limit = time_limit
         M = self.M
-        h = highspy.Highs(); h.setOptionValue('output_flag', False)
+        h = highspy.Highs(); h.setOptionValue('output_flag', False); h.setOptionValue('presolve', 'off')
         for i in range(M.N): h.addVar(0, 1)
         h.changeColsCost(M.nx, np.arange(M.nx, dtype=np.int32), np.array([-1.0] * M.nx))
         for v in range(M.n):
@@ -105,7 +105,7 @@ class BB:
         M = self.M; h = self.h
         n = M.n
         if infeasible:
-            has, ray = h.getDualRay()
+            _st, has, ray = h.getDualRay()
             if not has: return None
             cands = [list(ray)]
             cands.append([-r for r in ray])
@@ -141,7 +141,7 @@ class BB:
             node = {'fix': {str(j): b for j, b in fix.items()}}
             if st == highspy.HighsModelStatus.kInfeasible:
                 cert = self.leaf_cert(lo, up, True)
-                if cert is None: raise RuntimeError('no Farkas certificate')
+                if cert is None: return 'no_farkas'
                 node.update(kind='infeasible', cert=cert); self.tree.append(node); continue
             assert st == highspy.HighsModelStatus.kOptimal, self.h.modelStatusToString(st)
             obj = -self.h.getInfo().objective_function_value
@@ -160,7 +160,7 @@ class BB:
                 obj = -self.h.getInfo().objective_function_value
             if self.h.getModelStatus() == highspy.HighsModelStatus.kInfeasible:
                 cert = self.leaf_cert(lo, up, True)
-                if cert is None: raise RuntimeError('no Farkas certificate')
+                if cert is None: return 'no_farkas'
                 node.update(kind='infeasible', cert=cert); self.tree.append(node); continue
             if obj < self.C + 1 - 1e-7:
                 cert = self.leaf_cert(lo, up, False)
