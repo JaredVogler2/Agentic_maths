@@ -1,0 +1,9 @@
+LIB "primdec.lib";
+ring R = 0, (x1,y1,x2,y2,x3,y3), dp;
+ideal I = x1^2+y1^2-1,x2^2+y2^2-1,x3^2+y3^2-1,-3752*y1*x2+3752*x1*y2+5025*y1*x3-5025*x1*y3+806*y1,-7504*y2*x1+7504*x2*y1-13571*y2*x3+13571*x2*y3-4649*y2,10050*y3*x1-10050*x3*y1-13571*y3*x2+13571*x3*y2-5472*y3;
+ideal G = std(I);
+print("dim=" + string(dim(G)));
+print("vdim=" + string(vdim(G)));
+ideal J = std(radical(I));
+print("vdimrad=" + string(vdim(J)));
+quit;

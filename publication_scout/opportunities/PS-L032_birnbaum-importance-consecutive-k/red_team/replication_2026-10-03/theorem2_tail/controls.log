@@ -1,0 +1,4 @@
+(1) k=2: (n,t) cases checked 556143, failures 0  [expected 0]
+(2) (k,n) pairs checked 3708; bound violations 0 [expected 0]; Delta>=0 for n>=N' : 0 [expected 0]
+(3) mutation (drop |a|,|b|): violations per k {3: 154, 4: 153, 5: 150, 6: 152, 7: 141, 8: 150, 9: 159, 10: 155, 11: 154, 12: 152, 20: 160, 40: 149}  [expected >0 somewhere]
+(4) mutation t=2: (k, e(2k), falsely certified?) [(3, -0.0008674673494525934, False), (4, -0.00021013580482731327, False), (5, -4.756434878778929e-05, False), (6, -1.0176556481503085e-05, False), (7, -2.066669103496733e-06, False), (8, -3.999814562722936e-07, False), (9, -7.412013971553319e-08, False), (10, -1.3216932692488368e-08, False), (11, -2.2790668996849463e-09, False), (12, -3.8175790046704916e-10, False), (20, -1.2143711054624152e-16, False), (40, -9.253491530559883e-34, False)]  [expected e<0 and False]

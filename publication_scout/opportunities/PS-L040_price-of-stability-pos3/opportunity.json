@@ -1,0 +1,24 @@
+{
+ "id": "PS-L040",
+ "slug": "price-of-stability-pos3",
+ "title": "Price of stability of 3-player undirected Shapley network design games: certified PoS(3) >= 4819/3062 ~ 1.57381 (imported PS-A03; parked by kill rule)",
+ "field": "Algorithmic game theory / Price of stability, network cost-sharing games; small-parameter worst-case instance search",
+ "tracks": ["P"],
+ "status": "parked",
+ "portfolio_role": "none",
+ "ladder_level": 3,
+ "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
+ "created": "2026-10-03",
+ "updated": "2026-10-03",
+ "origin": "lead",
+ "next_gate": "Parked (deep-dive kill criterion 2 met: nothing above ~1.58 on <= 6 vertices). Unpark only on an owner decision to write a short note bundled with k = 4, 5 tables (Q3) or an upper-bound idea (Q2); first gate then: read Bilo-Bove 2011 and Lee-Ligett EC 2013 in full and search ETH theses (novelty), and a hostile red-team pass (level 4).",
+ "canonical_paths": [],
+ "findings": [
+  {"id": "F01", "slug": "certified-instance-pos-1-5738", "title": "Explicit integer 3-player instance (5 vertices, 8 edges, unique NE) with PoS = 2409499999991081/1531000000000000 ~ 1.5738080 > 1769/1126", "label": "INDEPENDENTLY_VERIFIED_CANDIDATE", "date": "2026-09-27"},
+  {"id": "F02", "slug": "family-supremum-4819-3062", "title": "Affine one-parameter family with PoS = 4819/3062 - (8919/1531) delta on (0, 1e-4], so PoS(3) >= 4819/3062 as a supremum", "label": "CANDIDATE_CONSTRUCTION", "date": "2026-09-27"},
+  {"id": "F03", "slug": "dfkm-topology-supremum-1451-922", "title": "On the DFKM 7-edge topology the same construction has supremum 1451/922 ~ 1.5737527", "label": "CANDIDATE_CONSTRUCTION", "date": "2026-09-27"},
+  {"id": "F04", "slug": "small-graph-search-null", "title": "Negative: systematic search on <= 6 vertices found nothing above ~1.5738 (exhaustive only in parts); kill criterion 2 met", "label": "EXPERIMENTAL_SIGNAL", "date": "2026-09-27"},
+  {"id": "F05", "slug": "identical-pairs-pos-one", "title": "If all three players have the same terminal pair, PoS = 1 (two-line proof)", "label": "PROOF_DRAFT", "date": "2026-09-27"},
+  {"id": "F06", "slug": "extremal-structure-pattern", "title": "All patterns above 1.5737 on <= 5 vertices: terminal structure P3+K2, unshared direct-edge NE, Hamiltonian-path optimum, one tight Nash constraint", "label": "OBSERVED_PATTERN", "date": "2026-09-27"}
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "id": "PS-L071",
+ "slug": "kuramoto-n4-real-equilibria",
+ "title": "Maximum number of real equilibria of the K4 Kuramoto / lossless 4-bus PV power-flow system (Baillieul-Byrnes bound 20)",
+ "field": "Energy systems / nonlinear dynamics; real algebraic geometry of Kuramoto and power-flow equations",
+ "tracks": ["P"],
+ "status": "parked",
+ "portfolio_role": "none",
+ "ladder_level": 3,
+ "label": "CANDIDATE_COUNTEREXAMPLE",
+ "created": "2026-10-03",
+ "updated": "2026-10-03",
+ "origin": "lead",
+ "next_gate": "Decide whether zero-injection instances can have 20 real solutions via the exact MNMH sextic reduction (can the sextic have 6 positive roots?); done when either a certified 20-real instance exists or a proof/certified CAD shows the P = 0 cap is 18. Before that: novelty audit of the certified 18 (Lindberg PhD thesis, journal version of arXiv:2010.03069).",
+ "canonical_paths": [],
+ "findings": [
+  {"id": "F01", "slug": "question-as-worded-prior-art", "title": "Question as worded (14 = C(6,3)) already answered: C(6,3) = 20; 16 real published (2016), 18 reported (2020)", "label": "PRIOR_ART_COLLISION", "date": "2026-10-03"},
+  {"id": "F02", "slug": "certified-18-real-p0", "title": "Exactly certified K4 instance with 18 real equilibria (signed couplings, P = 0), contradicting the MNMH 2016 at-most-16 conjecture", "label": "CANDIDATE_COUNTEREXAMPLE", "date": "2026-10-03"},
+  {"id": "F03", "slug": "no-20-real-in-screening", "title": "Null screening: no 20-real instance; positive couplings max 16 found", "label": "OBSERVED_PATTERN", "date": "2026-10-03"},
+  {"id": "F04", "slug": "positive-coupling-16-real", "title": "Positive heterogeneous couplings on K4: certified instance with 16 real equilibria (uniform-coupling max is 10)", "label": "CANDIDATE_CONSTRUCTION", "date": "2026-10-03"}
+ ]
+}

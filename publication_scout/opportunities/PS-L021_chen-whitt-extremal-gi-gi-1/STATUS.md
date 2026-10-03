@@ -1,6 +1,6 @@
 # PS-L021 status
 
-Track: P · Ladder level: 5 · Label: `INDEPENDENTLY_VERIFIED_CANDIDATE` · Status: active · Claim owner: Jared Vogler (pending review)
+Track: P · Ladder level: 6 · Label: `INDEPENDENTLY_VERIFIED_CANDIDATE` · Status: active · Claim owner: Jared Vogler (pending review)
 
 **Frozen statement (2026-10-02).** Source: Chen & Whitt, "Applying optimization theory to study extremal GI/GI/1
 transient mean waiting times", author preprint dated April 4, 2021 (http://www.columbia.edu/~ww2040/Extremal_Opt_040421sub.pdf),
@@ -27,9 +27,15 @@ state (upper side k = 2, 3, 4; lower side k = 2; rigorous enclosures, F02). n = 
 
 **Why an agent can win here (§5):** exact rational evaluation + float screening over 2–3-point laws; see lead.md.
 
-**Strongest prior art (with inspection level):** the 2022 correction (full text): counterexample to Lemma 5 only;
-preprint S3 (full text): k = 1 counterexamples are known (Chen–Whitt 2021b, not read). Published 2021 paper:
-metadata only. See literature/SOURCES.md.
+**Strongest prior art (with inspection level):** 2026-10-03: the PUBLISHED QUESTA 97 paper was read in full (publisher PDF
+hosted by the author, columbia.edu/~ww2040/Extremal_T_Questa_pub.pdf); see literature/HYPOTHESIS_MATCH_2026-10-03.md.
+Published Theorem 1(a) is steady-state only (G fixed with finite mgf (9), F in P_{a,2}(1,c²,M_a), k >= 2); the transient
+claims are Theorem 3 (`<=_{2,2}` order of W_n, systems start empty, U_1 >=_{3-cx} U_2) and the authors' published
+restatement (QUESTA 101 (2022), Sect. 1, display (1), "bounded support", 1 <= n <= ∞, k >= 2). All of C1–C4, S1–S3 satisfy
+every stated hypothesis. Read in full as well: correction, cumulants WP (2022), 2021b WP, two-point WP, Yan Chen's
+2022 thesis (restates (1) as proved, no mention of the correction). None gives a k >= 2 counterexample. PARTIAL prior
+art: k = 1 counterexamples (cited in the paper itself) already contradict Theorem 3 as stated (F06), and at n = ∞
+moment failures can only occur on top of mean failures (F05) — this narrows the novelty margin.
 
 **Attack strategies:** A1 exact Lindley moments over 2–3-point F, G with float screen + exact confirmation: DONE
 (violations found); A2 steady state via rigorous lattice enclosures + Spitzer cross-check: DONE (violations
@@ -43,14 +49,19 @@ keep only as REPRODUCED_BASELINE).
 
 **Evidence so far:** verification/verify_transient.py (3 exact implementations agree), verification/monte_carlo.py,
 verification/smoothing_bound.py, verification/verify_steady_state.py (+ work/A2_steady_state/ss_certify.py),
-verification/ss_spitzer_check.py; one-command gate verification/verify_publication.sh (local run 2026-10-02; no CI).
+verification/ss_spitzer_check.py; one-command gate verification/verify_publication.sh (local run 2026-10-02; no CI). 2026-10-03: work/A4_hypothesis_match/ (exact hypothesis check of all certificates, swap-lemma check
+60/60 k>=2 comparisons ordered, cumulants of steady-state instances, re-scan of 119 screened violations).
 
-**Next gate:** obtain and read the published 2021 paper (Theorems 1–3 hypotheses) and the 2022 cumulants / 2021b
-working papers; done when each counterexample is either shown to satisfy every stated hypothesis or the hypotheses
-are recorded that exclude it (then search again within them).
+**Kill criteria applied 2026-10-03:** (a) NOT triggered (every stated hypothesis satisfied; no density/shape/n restriction
+in the published statements). (b) NOT triggered within sources read (gaps: Google Scholar cited-by, MathSciNet/zbMATH,
+van Eekelen–van Leeuwaarden 2022 full text).
 
-**Human-only items:** access to the paywalled QUESTA 97 paper and the Columbia working papers (library or author
-copy); expert review; MathSciNet/zbMATH check; any contact with the authors (not done; needs owner approval).
+**Next gate:** (level 7) targeted search for a transient instance with mean order intact but E[W_n^k] order violated
+(k >= 2), or a proof that none exists; second rigorous steady-state implementation; smoothing for C3/S1; human check of
+F05 and of the hypothesis match.
+
+**Human-only items:** (access to QUESTA 97 and the working papers: resolved 2026-10-03 via the author's site) Google Scholar
+cited-by check; expert review; MathSciNet/zbMATH check; any contact with the authors (not done; needs owner approval).
 
 ## Level history
 | date | from → to | why (evidence) |
@@ -60,3 +71,4 @@ copy); expert review; MathSciNet/zbMATH check; any contact with the authors (not
 | 2026-10-02 | 2 → 3 | New signal: exact violations of display (1) line 1 at n = 2 (work/A1_exact_lindley) |
 | 2026-10-02 | 3 → 4 | Survived self red-team (red_team/RT1): definitions, indexing, densities (smoothing bound), steady state, float artefacts |
 | 2026-10-02 | 4 → 5 | Independently reproduced: 3 exact implementations, Monte Carlo (z ≈ 17 for C1, C2), Spitzer cross-check of steady-state enclosures (agent-only; correlated-verification caveat) |
+| 2026-10-03 | 5 → 6 | Mechanism stated precisely and hypotheses matched: published Theorems 1/3 read in full, all 7 counterexamples satisfy every stated hypothesis (literature/HYPOTHESIS_MATCH_2026-10-03.md); n = ∞ mechanism F05 (k>=2 cumulants always ordered, so moment failure needs mean failure; proof draft, exact checks); n = 1 holds (F03); transient co-occurrence pattern F07 |

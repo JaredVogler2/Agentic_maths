@@ -1,0 +1,16 @@
+V1 Def.1 literal: larger-q tested, returned->front   min over 35 orders = 33135893/5120000 = 6.4718541016; best order LHLHLLH; min - OPT = 567/320000 (1.771875e-03) [consistent with Def.1 text]
+V1t tie-break free (equal-p pairs: either unit)      min over 35 orders = 33135893/5120000 = 6.4718541016; best order LHLHLLH; min - OPT = 567/320000 (1.771875e-03) [consistent; ties exchangeable]
+V2 returned unit -> end of queue                     min over 35 orders = 33212123/5120000 = 6.4867427734; best order LLLHLHH; min - OPT = 42651/2560000 (1.666055e-02) [possible reading of M-S 2025 'return to binomial set']
+V3 returned unit -> position 1 (or end)              min over 35 orders = 33135893/5120000 = 6.4718541016; best order LHLHLLH; min - OPT = 567/320000 (1.771875e-03) [fixed insertion rule]
+V3 returned unit -> position 2 (or end)              min over 35 orders = 33186293/5120000 = 6.4816978516; best order LHLHLLH; min - OPT = 3717/320000 (1.161562e-02) [fixed insertion rule]
+V3 returned unit -> position 3 (or end)              min over 35 orders = 33186293/5120000 = 6.4816978516; best order LHLHLLH; min - OPT = 3717/320000 (1.161562e-02) [fixed insertion rule]
+V4 insertion position = fixed function k(len(rest)): checked 720 rules x 35 orders; best = 33126821/5120000 (6.4700822266), rule (0, 0, 0, 0, 0, 3); min - OPT = 0 (0.000000e+00)
+V5 returned unit inserted anywhere (state-dependent) min over 35 orders = 33126821/5120000 = 6.4700822266; best order LHLHLLH; min - OPT = 0 (0.000000e+00) [NOT fixed-order: partner adapts]
+V6 smaller-q unit tested (contradicts Def.1)         min over 35 orders = 33506873/5120000 = 6.5443111328; best order LLLLHHH; min - OPT = 95013/1280000 (7.422891e-02) [inconsistent with Def.1]
+V7 first-in-queue unit tested (returned first)       min over 35 orders = 266203/40960 = 6.4990966797; best order LHLHLLH; min - OPT = 74277/2560000 (2.901445e-02) [inconsistent with Def.1 unless q order agrees]
+V8 second-in-queue unit tested                       min over 35 orders = 6673633/1024000 = 6.5172197266; best order HLHLLLH; min - OPT = 3771/80000 (4.713750e-02) [inconsistent with Def.1]
+V9 free choice of tested unit, returned->front       min over 35 orders = 33135893/5120000 = 6.4718541016; best order LHLHLLH; min - OPT = 567/320000 (1.771875e-03) [superset of V1/V6/V7/V8]
+V10 free tested unit + free insertion                min over 35 orders = 33126821/5120000 = 6.4700822266; best order LHLHLLH; min - OPT = 0 (0.000000e+00) [NOT fixed-order]
+V11 returned unit tested alone immediately           min over 35 orders = 1307/200 = 6.5350000000; best order LLLHLHH; min - OPT = 332379/5120000 (6.491777e-02) [not Def.1]
+V12 adaptive pairwise (partner chosen after each outcome; DIFFERENT reading) = 33126821/5120000 (6.4700822266); V12 - OPT = 0
+checked 15 variant values; variants with value == OPT: ['V4', 'V5 returned unit inserted anywhere (state-dependent)', 'V10 free tested unit + free insertion', 'V12']

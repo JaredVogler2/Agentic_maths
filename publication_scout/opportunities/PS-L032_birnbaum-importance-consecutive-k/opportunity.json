@@ -1,0 +1,27 @@
+{
+ "id": "PS-L032",
+ "slug": "birnbaum-importance-consecutive-k",
+ "title": "Birnbaum-importance pattern conjecture (2.34) for Lin/Con/k/n:F systems fails for every k >= 3 (imported PS-A01: proofs, certificates k=3..40, manuscript draft)",
+ "field": "Reliability engineering / Importance measures; consecutive-k-out-of-n systems (combinatorics of k-bonacci numbers)",
+ "tracks": ["P"],
+ "status": "awaiting_human",
+ "portfolio_role": "finish",
+ "ladder_level": 7,
+ "label": "OPENNESS_UNCONFIRMED",
+ "created": "2026-10-03",
+ "updated": "2026-10-03",
+ "origin": "lead",
+ "next_gate": "Human read of Chang-Chen-Hwang (2002, J. Combin. Optim. 6:183-197) and Zhu-Yao-Kuo (2012, IIE Trans. 44(4)) plus Kuo-Zhu 2012 book ch. 8 (all paywalled): confirm the exact wording of (2.34) and that no failure was reported. If confirmed -> novelty re-audit closes (level 8); then clean-checkout CI gate (level 9). If a qualifier or prior report is found -> PRIOR_ART_COLLISION or reframe.",
+ "canonical_paths": [],
+ "findings": [
+  {"id": "F01", "slug": "conj-234-fails-every-k-ge-3", "title": "Theorem 1: for every k >= 3 and infinitely many t, I_n(floor(n/2)) < I_n(tk+1) at p=1/2 for all large n, so (2.34) fails (both first-half readings)", "label": "PROOF_DRAFT", "date": "2026-09-27"},
+  {"id": "F02", "slug": "narrow-reading-fails", "title": "Theorem 1': (2.34) fails even for adjacent components, I_n(tk+2) < I_n(tk+1), for infinitely many t and all large n", "label": "PROOF_DRAFT", "date": "2026-09-27"},
+  {"id": "F03", "slug": "sharp-thresholds-k3-40", "title": "Theorem 2: exact failing sets of n for 3 <= k <= 40 under both readings (exact scan + Arb-certified tail bound)", "label": "PROOF_DRAFT", "date": "2026-09-27"},
+  {"id": "F04", "slug": "smallest-counterexamples-k3-40", "title": "Smallest counterexamples to (2.34) for k = 3..40 under both readings (38 + 38 exact certificates; e.g. k=3, n=72, i=36, j=34)", "label": "INDEPENDENTLY_VERIFIED_CANDIDATE", "date": "2026-09-27"},
+  {"id": "F05", "slug": "first-failing-t-pattern", "title": "First failing t equals the first t >= 2 with e(tk) > 0, and equals k-1 for 16 <= k <= 41", "label": "OBSERVED_PATTERN", "date": "2026-09-27"},
+  {"id": "F06", "slug": "exponentially-small-gaps", "title": "Violations are exponentially small: relative BI gap 10^-13.7 (k=3) to 10^-463.5 (k=40) at the smallest counterexample", "label": "VERIFIED_FINITE_RESULT", "date": "2026-09-27"},
+  {"id": "F07", "slug": "other-conjectures-no-failure", "title": "Negative: no exact failure of (2.32), (2.33), (2.35)-(2.39) for k <= 20, n <= 10k+1 and k <= 12, n <= min(30k+1, 400)", "label": "VERIFIED_FINITE_RESULT", "date": "2026-09-27"},
+  {"id": "F08", "slug": "small-p-asymptotic-failures-artifact", "title": "Negative: apparent small-p asymptotic failures of (2.35)-(2.39) were a cancellation artifact; exact checks show none", "label": "FALSIFIED", "date": "2026-09-27"},
+  {"id": "F09", "slug": "k2-holds-known", "title": "(2.34) holds for k = 2: correct but out of scope and already implied by Yao 2011 Lemma 1(ii)", "label": "PRIOR_ART_COLLISION", "date": "2026-09-27"}
+ ]
+}

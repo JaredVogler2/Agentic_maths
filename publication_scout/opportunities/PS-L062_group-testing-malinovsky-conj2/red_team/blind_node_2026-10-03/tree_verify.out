@@ -1,0 +1,39 @@
+Built tree: 127 test nodes, 128 leaves; saved opt_tree.json
+Brute force over 128 defect vectors: expected tests = 33126821/5120000 = 6.470082226562; misclassified vectors = 0; max tests on a path = 13
+PASS checked all 2^7 = 128 defect vectors
+PASS tree classifies every unit correctly on every defect vector
+PASS brute-force expected cost equals claimed OPT 33126821/5120000
+PASS brute-force expected cost equals DP OPT
+Nestedness replay: 128 root-to-leaf paths, 0 violations
+PASS tree is a nested (Sobel-Groll) procedure on every path
+Top of optimal tree (u1..u4 have p=3/10, u5..u7 have p=3/8):
+test {u1(p=3/10),u5(p=3/8)}
+  +: test {u1(p=3/10)}
+  +:   +: test {u2(p=3/10),u5(p=3/8)}
+  +:   +:   +: test {u2(p=3/10)}
+  +:   +:   -: test {u3(p=3/10),u6(p=3/8)}
+  +:   -: test {u2(p=3/10),u6(p=3/8)}
+  +:   -:   +: test {u2(p=3/10)}
+  +:   -:   -: test {u3(p=3/10),u4(p=3/10)}
+  -: test {u2(p=3/10),u6(p=3/8)}
+  -:   +: test {u2(p=3/10)}
+  -:   +:   +: test {u3(p=3/10),u6(p=3/8)}
+  -:   +:   -: test {u3(p=3/10),u4(p=3/10)}
+  -:   -: test {u3(p=3/10),u4(p=3/10)}
+  -:   -:   +: test {u3(p=3/10)}
+  -:   -:   -: test {u7(p=3/8)}
+PASS negative control: flipped leaf label detected (1 misclassified vectors)
+PASS negative control: skipped test detected (1 misclassified vectors)
+PASS negative control: non-nested test detected (2 violations)
+PASS negative control: claimed OPT + 1/5120000 rejected
+
+GPTA brute-force simulation over all 128 vectors (Def.1 variant, best order):
+PASS FRONT+smaller: simulation over 128 vectors reproduces recursion value 33135893/5120000 on 20 optimal orders, all classifications correct
+  GPTA* by pure simulation over 5040 orders x 128 vectors = 33135893/5120000
+PASS GPTA* by pure simulation equals claimed 33135893/5120000
+PASS END+smaller: simulation over 128 vectors reproduces recursion value 33212123/5120000 on 20 optimal orders, all classifications correct
+PASS FRONT+larger: simulation over 128 vectors reproduces recursion value 33506873/5120000 on 20 optimal orders, all classifications correct
+PASS END+larger: simulation over 128 vectors reproduces recursion value 33581663/5120000 on 20 optimal orders, all classifications correct
+PASS negative control: GPTA* != 33135894/5120000
+
+TOTAL FAILS: 0

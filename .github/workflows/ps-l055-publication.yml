@@ -1,0 +1,42 @@
+name: PS-L055 publication verification
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'publication_scout/opportunities/PS-L055_irdcs-large-min-modulus/**'
+      - 'research/P05_MPS1_CONSTRUCTION_2026-10-02.md'
+      - 'results/P05/mps1_construction/explicit_k45.py'
+      - 'results/P05/mps1_construction/certs_explicit/**'
+      - '.github/workflows/ps-l055-publication.yml'
+  pull_request:
+    paths:
+      - 'publication_scout/opportunities/PS-L055_irdcs-large-min-modulus/**'
+      - 'research/P05_MPS1_CONSTRUCTION_2026-10-02.md'
+      - 'results/P05/mps1_construction/explicit_k45.py'
+      - 'results/P05/mps1_construction/certs_explicit/**'
+      - '.github/workflows/ps-l055-publication.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.16'
+      - name: Publication verification
+        env:
+          PS_L055_EXPECT_PYTHON: '3.11.16'
+          PS_L055_EVIDENCE_DIR: ${{ runner.temp }}/ps-l055-evidence
+        run: bash publication_scout/opportunities/PS-L055_irdcs-large-min-modulus/verification/verify_publication.sh
+      - name: Preserve verification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ps-l055-verification-${{ github.sha }}
+          retention-days: 90
+          path: |
+            ${{ runner.temp }}/ps-l055-evidence/*.json
+            ${{ runner.temp }}/ps-l055-evidence/PASS.txt

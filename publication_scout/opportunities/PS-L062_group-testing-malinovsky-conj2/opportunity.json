@@ -1,0 +1,62 @@
+{
+ "id": "PS-L062",
+ "slug": "group-testing-malinovsky-conj2",
+ "title": "Malinovsky (2020) Conjecture 2 fails: GPTA in its best fixed order is not an optimal nested group-testing procedure (exact N=7 counterexample and a two-valued family)",
+ "field": "Biostatistics / group testing (generalized binomial nested procedures)",
+ "tracks": [
+  "P"
+ ],
+ "status": "active",
+ "portfolio_role": "secondary",
+ "ladder_level": 7,
+ "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
+ "created": "2026-10-03",
+ "updated": "2026-10-03",
+ "origin": "lead",
+ "next_gate": "Level 8: owner reads the published IEEE TIT 72 (2026) 1142-1148 and ASMBI 36 (2020) bodies (agent gets IEEE 418 / Wiley 403) and a MathSciNet/zbMATH check, confirming no prior report and unchanged wording of Conjecture 2; level 9: clean-checkout gate green in CI (being built); level 10: correction note (draft in manuscript/)",
+ "canonical_paths": [],
+ "findings": [
+  {
+   "id": "F01",
+   "slug": "n7-counterexample-conj2",
+   "title": "Exact N=7 counterexample to Malinovsky (2020) Conjecture 2: p=(3/10 x4, 3/8 x3), OPT_nested < min over orders GPTA by 567/320000",
+   "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F02",
+   "slug": "no-violation-n-le-6",
+   "title": "No violation for N<=6 on exact rational grids and random samples",
+   "label": "OBSERVED_PATTERN",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F03",
+   "slug": "opt-equals-adaptive-pairwise",
+   "title": "Optimal nested procedure equals the best adaptive pairwise (Result-2) procedure in every instance checked, N<=10",
+   "label": "OBSERVED_PATTERN",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F04",
+   "slug": "example1-baseline",
+   "title": "Malinovsky (2020) Table 1, Huffman bound and Yao-Hwang homogeneous optimality reproduced exactly",
+   "label": "REPRODUCED_BASELINE",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F05",
+   "slug": "two-valued-family-region-theorem",
+   "title": "N=7, p=(a x4, b x3): GPTA* - OPT >= a^2 b(1-a)(b-a) > 0 for all a<b in the range (computer-assisted exact interval proof)",
+   "label": "PROOF_DRAFT",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F06",
+   "slug": "violation-pattern-and-min-n",
+   "title": "No violation at N<=6 in 1.75e8 exact instances; at N=7 violation iff p_(4)<p_(5); two-valued rule h>=3 and j>h",
+   "label": "OBSERVED_PATTERN",
+   "date": "2026-10-03"
+  }
+ ]
+}

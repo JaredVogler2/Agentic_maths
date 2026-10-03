@@ -1,0 +1,92 @@
+== (3) Range endpoint checks (exact, by squaring) ==
+PASS 3/10 in [1-1/sqrt2, (3-sqrt5)/2]  (strictly interior: true)
+PASS 3/8 in [1-1/sqrt2, (3-sqrt5)/2]  (strictly interior: true)
+PASS negative control 29/100 rejected as outside the range
+PASS negative control 39/100 rejected as outside the range
+PASS negative control 1/4 rejected as outside the range
+PASS negative control 2/5 rejected as outside the range
+  floats: lo=0.292893218813 hi=0.381966011250
+  endpoint objects checked: 6
+
+== (1) Claimed instance N=7, p=(3/10 x4, 3/8 x3) ==
+OPT (multiset DP)   = 33126821/5120000 = 6.470082226562   [states F=19 G=99, 26 ms]
+OPT (bitmask x-chk) = 33126821/5120000 = 6.470082226562   [40 ms]
+PASS multiset DP and labelled bitmask DP agree on OPT
+GPTA* = 33135893/5120000 = 6.471854101562  (orders checked: 5040, optimal orders: 288, e.g. p-order 3/10,3/8,3/10,3/8,3/10,3/10,3/8)
+gap GPTA* - OPT = 567/320000 = 0.001771875000
+PASS GPTA* equals claimed 33135893/5120000
+PASS OPT equals claimed 33126821/5120000
+PASS gap equals claimed 567/320000
+PASS OPT < GPTA* strictly (Conjecture 2 fails at this p if the model is right)
+PASS negative control: OPT != claimed+1/5120000
+PASS negative control: GPTA* != claimed-1/5120000
+PASS negative control: gap != 567/320001
+distinct order patterns (a=3/10, b=3/8): 35; best 5:
+   ababaab  33135893/5120000 = 6.471854101562
+   baabaab  33135893/5120000 = 6.471854101562
+   abaabab  33162101/5120000 = 6.476972851562
+   baaabab  33162101/5120000 = 6.476972851562
+   abbaaab  6636049/1024000 = 6.480516601562
+   worst: bbbaaaa  33655541/5120000
+
+== (5) GPTA variants (min over all 5040 orders each) ==
+FRONT + test smaller p (Def.1): 33135893/5120000 = 6.471854101562  minus OPT = 567/320000  equalsOPT=false  (orders 5040, optimal orders 288)
+PASS variant FRONT + test smaller p (Def.1) >= OPT (it is a nested procedure)
+END   + test smaller p: 33212123/5120000 = 6.486742773437  minus OPT = 42651/2560000  equalsOPT=false  (orders 5040, optimal orders 576)
+PASS variant END   + test smaller p >= OPT (it is a nested procedure)
+FRONT + test larger  p: 33506873/5120000 = 6.544311132812  minus OPT = 95013/1280000  equalsOPT=false  (orders 5040, optimal orders 144)
+PASS variant FRONT + test larger  p >= OPT (it is a nested procedure)
+END   + test larger  p: 33581663/5120000 = 6.558918554687  minus OPT = 227421/2560000  equalsOPT=false  (orders 5040, optimal orders 144)
+PASS variant END   + test larger  p >= OPT (it is a nested procedure)
+
+== (2) Baselines ==
+PASS N=1: OPT = 1
+PASS N=1: GPTA* = 1
+PASS N=2 p=(1/3,1/3): OPT=17/9 hand=17/9
+PASS N=2 p=(3/10,3/8): OPT=149/80 hand=149/80
+PASS N=2 p=(1/10,1/2): OPT=33/20 hand=33/20
+PASS N=2 p=(1/2,1/2): OPT=2 hand=2
+PASS N=2 p=(7/10,1/5): OPT=49/25 hand=49/25
+PASS N=2 p=(3/10,3/10): OPT=181/100 hand=181/100
+  N=2 hand-check instances: 6
+PASS homogeneous p=1/3 N=2: OPT=17/9 GPTA=17/9 (bitmask agrees)
+PASS homogeneous p=1/3 N=3: OPT=77/27 GPTA=77/27 (bitmask agrees)
+PASS homogeneous p=1/3 N=4: OPT=305/81 GPTA=305/81 (bitmask agrees)
+PASS homogeneous p=1/3 N=5: OPT=1145/243 GPTA=1145/243 (bitmask agrees)
+PASS homogeneous p=1/3 N=6: OPT=4109/729 GPTA=4109/729 (bitmask agrees)
+PASS homogeneous p=1/3 N=7: OPT=14381/2187 GPTA=14381/2187 (bitmask agrees)
+PASS homogeneous p=1/3 N=8: OPT=49241/6561 GPTA=49241/6561
+PASS homogeneous p=3/10 N=2: OPT=181/100 GPTA=181/100 (bitmask agrees)
+PASS homogeneous p=3/10 N=3: OPT=2753/1000 GPTA=2753/1000 (bitmask agrees)
+PASS homogeneous p=3/10 N=4: OPT=36029/10000 GPTA=36029/10000 (bitmask agrees)
+PASS homogeneous p=3/10 N=5: OPT=451797/100000 GPTA=451797/100000 (bitmask agrees)
+PASS homogeneous p=3/10 N=6: OPT=5387421/1000000 GPTA=5387421/1000000 (bitmask agrees)
+PASS homogeneous p=3/10 N=7: OPT=62888053/10000000 GPTA=62888053/10000000 (bitmask agrees)
+PASS homogeneous p=3/10 N=8: OPT=716783629/100000000 GPTA=716783629/100000000
+PASS homogeneous p=3/8 N=2: OPT=127/64 GPTA=127/64 (bitmask agrees)
+PASS homogeneous p=3/8 N=3: OPT=1525/512 GPTA=1525/512 (bitmask agrees)
+PASS homogeneous p=3/8 N=4: OPT=16247/4096 GPTA=16247/4096 (bitmask agrees)
+PASS homogeneous p=3/8 N=5: OPT=162477/32768 GPTA=162477/32768 (bitmask agrees)
+PASS homogeneous p=3/8 N=6: OPT=1559199/262144 GPTA=1559199/262144 (bitmask agrees)
+PASS homogeneous p=3/8 N=7: OPT=14551781/2097152 GPTA=14551781/2097152 (bitmask agrees)
+PASS homogeneous p=3/8 N=8: OPT=133024135/16777216 GPTA=133024135/16777216
+PASS homogeneous p=7/20 N=2: OPT=771/400 GPTA=771/400 (bitmask agrees)
+PASS homogeneous p=7/20 N=3: OPT=23217/8000 GPTA=23217/8000 (bitmask agrees)
+PASS homogeneous p=7/20 N=4: OPT=615379/160000 GPTA=615379/160000 (bitmask agrees)
+PASS homogeneous p=7/20 N=5: OPT=15392073/3200000 GPTA=15392073/3200000 (bitmask agrees)
+PASS homogeneous p=7/20 N=6: OPT=368703051/64000000 GPTA=368703051/64000000 (bitmask agrees)
+PASS homogeneous p=7/20 N=7: OPT=8602060337/1280000000 GPTA=8602060337/1280000000 (bitmask agrees)
+PASS homogeneous p=7/20 N=8: OPT=196461215619/25600000000 GPTA=196461215619/25600000000
+PASS homogeneous p=8/25 N=2: OPT=1161/625 GPTA=1161/625 (bitmask agrees)
+PASS homogeneous p=8/25 N=3: OPT=43938/15625 GPTA=43938/15625 (bitmask agrees)
+PASS homogeneous p=8/25 N=4: OPT=1445554/390625 GPTA=1445554/390625 (bitmask agrees)
+PASS homogeneous p=8/25 N=5: OPT=45253707/9765625 GPTA=45253707/9765625 (bitmask agrees)
+PASS homogeneous p=8/25 N=6: OPT=1351780731/244140625 GPTA=1351780731/244140625 (bitmask agrees)
+PASS homogeneous p=8/25 N=7: OPT=39431836948/6103515625 GPTA=39431836948/6103515625 (bitmask agrees)
+PASS homogeneous p=8/25 N=8: OPT=1124580646884/152587890625 GPTA=1124580646884/152587890625
+  homogeneous instances checked: 35
+  outside-range control p=1/2 N=4: OPT=4 GPTA=73/16
+PASS negative control: homogeneous p=1/2 (outside range) gives OPT != GPTA
+PASS random in-range instances N=2..5 checked: 60 (OPT==bitmask and OPT<=GPTA* in all); OPT==GPTA* in 60/60
+
+TOTAL FAILS: 0

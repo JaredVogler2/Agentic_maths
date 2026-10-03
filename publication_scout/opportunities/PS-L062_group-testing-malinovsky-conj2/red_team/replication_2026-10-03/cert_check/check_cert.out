@@ -1,0 +1,20 @@
+N = 7 p = ['3/10', '3/10', '3/10', '3/10', '3/8', '3/8', '3/8']
+all p in [1-1/sqrt2, (3-sqrt5)/2]: True (0.29289321881345254, 0.3819660112501051)
+legality+determinacy: PASS; leaves = 128 internal nodes = 127
+E (leaf-sum)   = 33126821/5120000 6.4700822265625
+E (per-vector) = 33126821/5120000  depth histogram: {4: 2, 5: 9, 6: 15, 7: 23, 8: 31, 9: 20, 10: 14, 11: 11, 12: 1, 13: 2}
+E (int-weight) = 33126821/5120000
+claimed        = 33126821/5120000  match all three: True
+independent nested-optimum DP = 33126821/5120000 6.4700822265625  equals claimed: True  states: 2187
+--- negative controls ---
+  rejected OK: truncate at ppppppn -> leaf with unclassified units B=10001 D=0
+  rejected OK: truncate at pnpppppppp -> leaf with unclassified units B=10000 D=0
+  rejected OK: truncate at npppnpp -> leaf with unclassified units B=10000 D=0
+  rejected OK: truncate at nppppppp -> leaf with unclassified units B=0 D=110000
+  rejected OK: truncate at npp -> leaf with unclassified units B=110011 D=0
+  rejected OK: swap pos/neg at root -> test 100100 not a proper subset of D=1001000
+  rejected OK: mix D with B unit after positive -> test 1001 not a proper subset of D=1001000
+  rejected OK: retest all of D -> test 1001000 not a proper subset of D=1001000
+  positive control individual testing: accepted, E = 7 (expect 7) True
+  random test-set mutations: 193/200 rejected (rest legal-but-different trees)
+negative controls: 8/8 rejected as expected

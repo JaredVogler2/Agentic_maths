@@ -1,0 +1,28 @@
+
+ring r=0,(c1,s1,c2,s2,c3,s3),dp;
+option(redSB);
+LIB "primdec.lib";
+ideal I=(1)*c1^2+(1)*s1^2+(-1),(1)*c2^2+(1)*s2^2+(-1),(1)*c3^2+(1)*s3^2+(-1),(-471734)*c1*s2+(-6153543)*c1*s3+(471734)*s1*c2+(6153543)*s1*c3+(4424267)*s1,(235867)*c1*s2+(-235867)*s1*c2+(-1192072)*c2*s3+(1192072)*s2*c3+(982379)*s2,(6153543)*c1*s3+(-6153543)*s1*c3+(2384144)*c2*s3+(-2384144)*s2*c3+(-5726502)*s3;
+ideal G=std(I);
+int D=vdim(G);
+ideal R=std(radical(I));
+int Dr=vdim(R);
+ideal B=kbase(G);
+int n=size(B);
+print("VDIM "+string(D));
+print("VDIMRAD "+string(Dr));
+print("DIM "+string(dim(G)));
+// trace of multiplication by f
+proc tr(poly f, ideal G, ideal B)
+{
+  int n=size(B); number t=0; int k; int l; poly g; matrix cf;
+  for(k=1;k<=n;k++){
+    g=reduce(f*B[k],G);
+    if(g!=0){ cf=coef(g,c1*s1*c2*s2*c3*s3);
+      for(l=1;l<=ncols(cf);l++){ if(cf[1,l]==B[k]){ t=t+leadcoef(cf[2,l]); } } }
+  }
+  return(t);
+}
+int i; int j;
+for(i=1;i<=n;i++){ for(j=i;j<=n;j++){ print("H "+string(i)+" "+string(j)+" "+string(tr(B[i]*B[j],G,B))); } }
+quit;

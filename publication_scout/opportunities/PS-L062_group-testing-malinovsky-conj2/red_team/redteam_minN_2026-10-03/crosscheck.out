@@ -1,0 +1,8 @@
+cross-check: 113 instances (N=2..7), C int128 == Python A (bitmask DP) == Python C (multiset DP) for OPT, == Python A for GPTA* and ADAPT; violations among them: 2 (asserted: 0 for the 111 instances with N<=6, >0 for both N=7)
+control PASS: homogeneous p=3/10 N=6 (Yao-Hwang: pairwise optimal, gap must be 0): OPT=5.3874210000 GPTA*=5.3874210000 gap=0
+control PASS: homogeneous p=19/50 N=7 (gap must be 0): OPT=6.9827232705 GPTA*=6.9827232705 gap=0
+control PASS: homogeneous p=1/4 N=6 (outside range: pairwise must be strictly beaten): OPT=4.9758300781 GPTA*=5.0124511719 gap=75/2048
+control PASS: p=1/10 N=6 out of range (OPT must beat GPTA*): OPT=2.9434100000 GPTA*=3.8500490000 gap=906639/1000000
+control PASS: Malinovsky 2020 Ex.1 q=(.62,.62,.65,.68): OPT = GPTA* = 2403067/625000: OPT=3.8449072000 GPTA*=3.8449072000 gap=0
+control PASS: N=7 counterexample (3/10 x4, 3/8 x3): gap must be 567/320000: OPT=6.4700822266 GPTA*=6.4718541016 gap=567/320000
+controls: 6/6 passed
