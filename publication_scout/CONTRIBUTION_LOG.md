@@ -35,3 +35,7 @@ None yet. No person has been contacted. Outreach requires explicit authorization
 * Every claim that leaves the repository (manuscripts, expert-review packets, OEIS/MathOverflow posts).
 * The choice of authorship and the AI-use disclosure wording for each venue.
 * Any contact with external experts.
+
+
+## 2026-10-02: Codex continuation
+Jared directed a live review of Agentic_maths and Agentic_solvers and continued discovery. This Codex assistant adapted the existing coarse-plan search, found the 61t/65t plans, wrote the independent plan/definition checkers, derived their gadget-based proof application, and performed the targeted literature check. Existing gadget lemmas and generators are credited to the earlier repository work. No human mathematical review occurred, and no claim of human conception of the new plans is made. Unlike the earlier blanket description, this entry is Codex work, not a Claude Code session.

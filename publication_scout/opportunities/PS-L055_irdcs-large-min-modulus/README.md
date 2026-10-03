@@ -16,3 +16,7 @@ limit ≈ 3.871 (Theorem LB).
   65 ≤ n ≤ 202 and Conjecture C23 (`results/P05/mps1_pairs/`).
 
 Status: ladder level 7 (`PROOF_DRAFT` + `VERIFIED_FINITE_RESULT`). Next gate: novelty citation search; Lean.
+
+
+## Codex continuation, 2026-10-02
+F02 adds explicit families at lengths 61t and 65t, with minima (31t+1)/2 and (33t+1)/2 for admissible t. Exact plan checks and 102 instance checks per family pass. These extend the lengths reached, not the asymptotic efficiency; they remain PROOF_DRAFT and are not separate publication claims. See findings/F02_additional-length-families/FINDING.md. MathOverflow answer 499017 was successfully retrieved; the targeted novelty audit remains incomplete.
