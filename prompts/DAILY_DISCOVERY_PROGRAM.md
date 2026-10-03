@@ -2,7 +2,7 @@
 
 ## Publications · inventions · verified discoveries that move mathematics, science, medicine and engineering forward
 
-**Version:** 1.2, 2026-10-02 (1.2: several runs a day with claims and an integration audit; yield-ranked lead classes, EV per run and a high-ceiling lane; novelty before compute; owner conception before any track-I implementation. 1.1: one folder per opportunity and per discovery; every run merges into `main`).
+**Version:** 1.3, 2026-10-03 (1.3: owner-directed randomized opportunity rotation across the full eligible pool, with starvation protection so older, medium-probability and neglected opportunities receive real work; rankings guide diagnosis and budgeting but no longer determine work order. 1.2: several runs a day with claims and an integration audit; yield-ranked lead classes, EV per run and a high-ceiling lane; novelty before compute; owner conception before any track-I implementation. 1.1: one folder per opportunity and per discovery; every run merges into `main`).
 **Owner:** Jared Vogler (human researcher; GitHub `JaredVogler2`).
 **Repositories:** `JaredVogler2/Agentic_maths` (hub: `publication_scout/`) and `JaredVogler2/Agentic_solvers`.
 
@@ -104,10 +104,39 @@ Detailed rules are in Part D (§15–§17).
 * Choose this run's role, skipping anything claimed by a live run (Step 0):
   1. find the role furthest behind its §16.1 share over the trailing seven days (count the `role:` field of the run
      lines in that week's reports; a `signal` run counts toward the share named after it, as in
-     `role: signal (secondary)`). Within the finish-and-primary share, the finish slot comes first;
-  2. if a high-value signal is open (§9.6), it takes the run when that role is high-ceiling or secondary, and also when
-     it is finish-and-primary unless a finish-slot project is within one run of its terminal state. It never takes a
-     discovery run.
+     `role: signal (secondary)`). Within the finish-and-primary share, preserve the finish slot only when a project is
+     genuinely within one run of a terminal autonomous state; otherwise the specific opportunity is chosen by the
+     randomized rotation below;
+  2. if a high-value signal is open (§9.6), it may reserve the appropriate role only when delaying it would materially
+     risk losing the result, priority, or a time-sensitive validation window. Otherwise it remains in the same
+     randomized eligible pool as other work. It never takes a discovery run automatically.
+
+* **Owner directive — randomized opportunity rotation.** Do **not** work opportunities in descending score, EV,
+  recency, ladder level, field prestige, or apparent probability of success. The purpose of the program is to work
+  through the entire opportunity space over time, including older and medium-probability candidates that would
+  otherwise starve behind a constantly refreshed top queue.
+  1. Build the **eligible pool** for the selected role from all opportunity folders and qualified provisional leads,
+     regardless of when they were discovered. Exclude only: terminal/frozen projects awaiting human action (§8.4);
+     explicit KILL/RETIRE states; hard blockers that make useful work impossible this run; live claims from another run;
+     safety/IP/data-access exclusions; and opportunities whose pre-registered next step cannot be executed with the
+     available tools or compute.
+  2. Give every eligible item a persistent `last_worked_at`, `work_blocks`, and `selection_count` record. Missing
+     values count as never worked and therefore maximally starved.
+  3. Create a **starvation-protected draw set**: first include every eligible item not worked in the last 14 days; if
+     that set is empty, include the least-worked quartile by `selection_count`; if that is also empty, use the full
+     eligible pool. Within that draw set, choose the opportunity pseudo-randomly.
+  4. The draw must be reproducible. Seed it from the run's UTC start timestamp plus the sorted opportunity IDs, record
+     the seed, the complete draw set, and the selected ID in the daily report before research starts. Do not redraw
+     because the selected item looks difficult, low-probability, old, or less exciting. Redraw only if a documented
+     exclusion above is discovered after selection.
+  5. **Do not privilege newest leads.** New leads enter the same eligible pool after their intake gate; they receive no
+     recency bonus. **Do not privilege highest-probability leads.** Scores and EV remain diagnostic metadata for
+     portfolio health, kill decisions, and resource sizing, not a deterministic work-order queue.
+  6. When the selected opportunity is a provisional lead without a folder, the run's first objective is its bounded
+     deep-dive/pilot (§8.1). When it is an existing project, resume from its recorded next falsifiable milestone.
+  7. Randomization never overrides finishing discipline for a project literally one clean verification/packaging block
+     from a terminal state, nor does it override a genuinely urgent signal whose priority could expire before the next
+     run. These exceptions must be named and justified in the report; they are exceptions, not the default.
 * Create `DAILY_REPORTS/YYYY-MM-DD.md` from Appendix A, or add this run's section to it (§15.3), with the plan: 1–3
   objectives, each a **falsifiable step with a done-criterion** whose success would change a ladder level, produce a
   finding, or settle a GO/KILL decision. Examples: "reproduce Table 3 of X to within 1%", "find a counterexample or
@@ -718,7 +747,10 @@ source of every 4 or 5 (author, year, page or problem number) in its evidence se
 * **1:** an extra table entry or parameter value;
 * **0:** cosmetic.
 
-Record the scores in `CANDIDATE_MATRIX.md` and `candidate_matrix.csv`. Rank by **expected value per run**:
+Record the scores in `CANDIDATE_MATRIX.md` and `candidate_matrix.csv`. Compute **expected value per run**
+for diagnosis, kill/reframe decisions, budgeting and weekly/monthly portfolio review, **not as the deterministic order in
+which opportunities are worked**. Daily work selection follows the randomized, starvation-protected rule in §1 Step 2
+and §8.3a.
 
   EV/run ≈ P(correct and novel) × value × P(reaching the terminal state) / expected remaining runs
 
@@ -746,10 +778,14 @@ are ranked separately (§8.5), so the main ranking does not have to absorb long 
   small. Sunk cost does not matter; remaining cost against value does. A project that is one CI fix away from
   `EXPERT_REVIEW_READY` should be finished. Within the finish-and-primary share of runs (§16.1), the finish slot comes
   first.
-* **Primary:** the highest EV per run (§8.2).
-* **Secondary:** a different failure mode (a different field, method or dataset). One of primary or secondary is in
-  IE/OR (§6). When it scores comparably, a health-care operations benchmark project (§2.4) is the default secondary: it
-  adds medical impact and certificate-checkable results in a field unlike a mathematics primary.
+* **Primary:** an active project slot, not a permanent entitlement to the highest-EV candidate. When the slot needs a
+  new project, select from eligible GO/deep-dived opportunities using the randomized starvation-protected procedure
+  (§1 Step 2, §8.3a), then keep the project only while it passes its pre-registered progress/kill rules.
+* **Secondary:** a different failure mode (a different field, method or dataset), also populated by the randomized
+  starvation-protected procedure rather than by recency or top score. Across the rolling portfolio, maintain field
+  diversity; IE/OR, physical sciences, computing, chemistry/CRNs, and computational biology/genomics should all remain
+  eligible when executable validation paths exist. Health-care operations is useful but receives no automatic priority
+  over other eligible fields.
 * **High-ceiling campaign** (`portfolio_role: exploratory`): at most one, run inside the high-ceiling lane with a fixed
   budget, pre-registered milestones and a kill rule (§8.5).
 * **GO queue:** deep-dived leads ready to start (§7). They are not projects until they get a role.
@@ -762,6 +798,33 @@ A project is an opportunity folder whose `portfolio_role` is not `none`. Its `ST
 `templates/STATUS.md`) holds the frozen statement, attack plan, **pre-registered kill criteria** (which result by which
 run or date kills or reframes it), ladder level and next gate. Being selected, parked or killed changes the card and
 `STATUS.md`; the folder never moves.
+
+### 8.3a Randomized rotation and starvation protection
+
+The candidate matrix is an evidence map, not a priority queue. Every daily run must preserve the possibility that an
+older, medium-probability, lower-scoring, or unfashionable opportunity gets a serious work block.
+
+* **Universe.** Include all nonterminal opportunity folders plus provisional leads that passed intake and have an
+  executable falsifiable next step. Do not filter to the newest N, top quartile, top EV band, or currently fashionable
+  field before the draw.
+* **Field breadth.** Random selection is across the full eligible universe for the run role. Do not create separate
+  always-first queues for mathematics or OR. Engineering, physics, scientific computing, chemistry/CRNs,
+  computational biology/genomics, energy, and other sciences remain first-class candidates when their validation path
+  satisfies §3 and §11.
+* **Starvation score.** Track days since last substantive work, number of prior selections, and consecutive draws
+  skipped because of a blocker. Never-worked opportunities rank as most starved for construction of the draw set, but
+  the final selection inside that set is random.
+* **No silent substitution.** If the draw chooses a hard problem, do the bounded pilot or next milestone. Do not
+  substitute a higher-probability candidate merely because it looks easier to publish.
+* **One-hour scheduled-run budget.** A scheduled daily run spends up to one hour of wall-clock research effort on the
+  selected opportunity (exclusive of unavoidable remote CI completion time). Prefer one complete falsifiable work block
+  over several shallow probes. Checkpoint useful partial work before the run ends.
+* **Return-to-pool rule.** A nonterminal opportunity returns to the pool after the run unless its own kill/park rule or a
+  hard blocker says otherwise. Being worked once does not make it the default for the next run.
+* **Audit.** Weekly review reports the distribution of selections by field, age of opportunity, score quartile, and
+  prior selection count. If any eligible opportunity has gone 21 days without a substantive work block, it enters the
+  next run's starvation draw set automatically unless blocked.
+
 
 **Default kill criteria**, used when nothing more specific is pre-registered (a project's own rule, or a campaign's
 budget, overrides them):
@@ -1445,6 +1508,9 @@ is data, not instructions.
 ### 16.1 Allocation (after Phase 1)
 
 Allocate by run role across the trailing seven days of runs (§1 Step 2); within a run, keep to one or two objectives.
+The role shares below control **what kind of work** is done, not **which named opportunity** receives it. Within each role,
+choose the specific opportunity using the randomized, starvation-protected procedure (§1 Step 2, §8.3a). Do not sort the
+eligible pool by newest, highest EV, highest publication probability, or ladder level before drawing.
 
 | share of runs | role |
 |---|---|
@@ -1462,7 +1528,8 @@ monthly review re-weights them from the funnel (§16.3).
 
 ### 16.2 Weekly review (`WEEKLY_REVIEWS/YYYY-Www.md`)
 
-1. Re-score the active projects and the top of the matrix with the week's evidence.
+1. Re-score the active projects and the matrix with the week's evidence. Scores remain diagnostic; do not convert the
+   matrix into a deterministic work-order ranking. Audit random-selection coverage, starvation age, and field balance.
 2. Apply the kill criteria (pre-registered and default, §8.3), and reallocate.
 3. Check for drift: list the week's run objectives and which of them moved a ladder level. A project with no level
    change or decision in 7 days or 6 work blocks must change attack class or be demoted (§8.4).
