@@ -38,8 +38,32 @@ def load_all():
             except json.JSONDecodeError as e:
                 raise SystemExit(f"{f.name}:{n}: invalid JSON: {e}")
             rec["_file"] = f.name
+            normalize(rec)
             out.append(rec)
     return out
+
+
+# Field-name aliases used by later scout files (2026-10-02 onward, brief §7 schema) -> the original schema.
+ALIASES = {"likely_venue_type": "likely_publication_type", "verification_route": "independent_verification_possible"}
+
+
+def normalize(rec):
+    """Map newer scout keys onto the original schema without dropping anything."""
+    for new, old in ALIASES.items():
+        if not rec.get(old) and rec.get(new):
+            rec[old] = rec[new]
+    for s in rec.get("sources", []) or []:
+        if isinstance(s, dict):
+            if "citation" in s and not s.get("title"):
+                s["title"] = s["citation"]
+            if "inspection_level" in s and not s.get("inspection"):
+                s["inspection"] = s["inspection_level"]
+            if "date_checked" in s and not s.get("accessed"):
+                s["accessed"] = s["date_checked"]
+
+
+def rejected(rec):
+    return str(rec.get("safety_screen", "")).startswith("REJECTED_SAFETY")
 
 
 def is_ieor(rec):
@@ -63,6 +87,8 @@ def main():
     recs.sort(key=lambda r: r["lead_id"])
     problems = []
     for r in recs:
+        if rejected(r):
+            continue
         miss = [k for k in REQUIRED if not r.get(k)]
         if miss:
             problems.append(f"{r['lead_id']} ({r['_file']}): missing {miss}")
@@ -86,12 +112,15 @@ def main():
     L.append("|---|---|---|---|---|---|---|---|---|")
     for r in recs:
         L.append(f"| {r['lead_id']} | {r['title']} | {r.get('field','')} / {r.get('subfield','')} | {r.get('tier','')} | "
-                 f"`{r.get('initial_status','LEAD')}` | {r.get('scout_promise','')} | "
+                 f"`{'REJECTED_SAFETY' if rejected(r) else r.get('initial_status') or 'LEAD'}` | {r.get('scout_promise','')} | "
                  f"{str(r.get('competition_2024_2026',''))[:60]} | {'yes' if r.get('in_existing_repos') else 'no'} | "
                  f"`{r['_file']}` {r.get('scout_id','')} |")
     L.append("\n## Lead records\n")
     for r in recs:
         L.append(f"### {r['lead_id']} — {r['title']}\n")
+        if rejected(r):
+            L.append(f"* `REJECTED_SAFETY` (brief §3.1): {r.get('safety_screen','')}. No further record kept.\n")
+            continue
         L.append(f"* **Field:** {r.get('field','')} / {r.get('subfield','')} (tier {r.get('tier','')}). "
                  f"**Status:** `{r.get('initial_status','LEAD')}`. **Scout:** `{r['_file']}` {r.get('scout_id','')}; "
                  f"confidence open: {r.get('scout_confidence_open','')}; promise: {r.get('scout_promise','')}/5.")
@@ -104,6 +133,8 @@ def main():
                        ("literature_saturation", "Apparent literature saturation"),
                        ("competition_2024_2026", "Competition 2024–2026"),
                        ("likely_publication_type", "Likely publication type"),
+                       ("tracks", "Tracks"), ("agent_advantage", "Agent's comparative advantage (§5)"),
+                       ("safety_screen", "Safety screen"), ("ip_notes", "IP notes"), ("beneficiary", "Beneficiary"),
                        ("reasons_to_reject_quickly", "Reasons to reject quickly")]:
             L.append(f"* **{lab}:** {r.get(k,'')}")
         L.append("* **Sources** (date checked = `accessed`):")

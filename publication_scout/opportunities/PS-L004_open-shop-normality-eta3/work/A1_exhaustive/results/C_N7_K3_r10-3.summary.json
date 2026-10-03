@@ -1,0 +1,37 @@
+{
+ "class": {
+  "N_max_jobs": 7,
+  "K_max_op": 3,
+  "ratio_cut": "10/3",
+  "definition": "multisets of 1..N nonzero jobs in {0..K}^3 with Lmax/omax >= cut, up to machine permutation (canonical form)"
+ },
+ "screen": {
+  "tries": 60,
+  "seed": 1,
+  "python_recheck_sample_every": 10000,
+  "stderr": "N=7 K=3 ratio>=10/3 total=189918120 screened_normal=189918005 unresolved=115"
+ },
+ "counts": {
+  "total_canonical": 189918120,
+  "lines_written": 19106,
+  "screen_certified_normal": 18991,
+  "unresolved_to_cpsat": 115,
+  "cpsat_normal": 115,
+  "cpsat_abnormal": 0,
+  "cpsat_timeout": 0
+ },
+ "max_abnormal_ratio": null,
+ "max_abnormal_ratio_exact": null,
+ "extremal_instances": [],
+ "abnormal_instances": [],
+ "runtime_sec": {
+  "enumerate_and_screen": 479.5,
+  "python_recheck": 0.6,
+  "cpsat": 1.0
+ },
+ "sha256": {
+  "C_N7_K3_r10-3.screen.txt.gz": "7e80253b16e02e4a33869ec0cf1aac732b8fa818cb8e62927f1d5e24987d8c1c",
+  "C_N7_K3_r10-3.exact.jsonl": "e6141edcb895a4c66c01ac7e701704e1ccb8aa36d05e6f06d337e498513eab02",
+  "enum_screen.c": "2c46ceedb72803f91178b04388c691d63f786d82c7238ebf59093dab025b1a3e"
+ }
+}

@@ -1,0 +1,31 @@
+C1: side=upper n=2 k=2 domain_ok=True G_ok=True VIOLATION=True
+    E[W_n(F)^k]  = 50453/264500  ~ 0.1907485822
+    E[W_n(F0)^k] = 22771/121000  ~ 0.1881900826
+    E[W_n(Fu)^k] = 9321/49000  ~ 0.1902244898
+    negative control n=1: violation=False (expected False)
+    negative control mutated F: domain_ok=False (expected False)
+C2: side=lower n=2 k=2 domain_ok=True G_ok=True VIOLATION=True
+    E[W_n(F)^k]  = 257421/1369000  ~ 0.1880357925
+    E[W_n(F0)^k] = 22771/121000  ~ 0.1881900826
+    E[W_n(Fu)^k] = 9321/49000  ~ 0.1902244898
+    negative control n=1: violation=False (expected False)
+    negative control mutated F: domain_ok=False (expected False)
+C3a: side=upper n=2 k=3 domain_ok=True G_ok=True VIOLATION=True
+    E[W_n(F)^k]  = 1926546038567/10771326225000  ~ 0.1788587587
+    E[W_n(F0)^k] = 409097853/2287656250  ~ 0.1788283764
+    E[W_n(Fu)^k] = 484551126/7987890625  ~ 0.0606607112
+    negative control n=1: violation=False (expected False)
+    negative control mutated F: domain_ok=False (expected False)
+C3b: side=upper n=3 k=4 domain_ok=True G_ok=True VIOLATION=True
+    E[W_n(F)^k]  = 176140975801063605109/402444753214185000000  ~ 0.4376774064
+    E[W_n(F0)^k] = 19338100179071/44289025000000  ~ 0.4366341363
+    E[W_n(Fu)^k] = 5630010819561/57113417968750  ~ 0.0985759743
+    negative control n=1: violation=False (expected False)
+    negative control mutated F: domain_ok=False (expected False)
+C4: side=lower n=3 k=3 domain_ok=True G_ok=True VIOLATION=True
+    E[W_n(F)^k]  = 18982471340565153324736754209801/5851139637927168000000000000000  ~ 3.2442348867
+    E[W_n(F0)^k] = 78840043556010103/22062197265625000  ~ 3.5735354284
+    E[W_n(Fu)^k] = 16475446975345626037669/5076198708750000000000  ~ 3.2456268796
+    negative control n=1: violation=False (expected False)
+    negative control mutated F: domain_ok=False (expected False)
+ALL CHECKS PASSED

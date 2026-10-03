@@ -1,0 +1,2493 @@
+SS symmetry
+Article
+ZZ Polynomials for Isomers of (5,6)-Fullerenes Cn
+with n = 20–50
+Henryk A. Witek 1,2, *       and Jin-Su Kang 3
+  1    Department of Applied Chemistry and Institute of Molecular Science, National Chiao Tung University,
+      1001 Ta-Hsueh Road, Hsinchu 300092, Taiwan
+ 2    Center for Emergent Functional Matter Science, National Chiao Tung University, 1001 Ta-Hsueh Road,
+      Hsinchu 300092, Taiwan
+ 3    Institute of Business and Management, National Chiao Tung University, 118, Sec. 1, Chung-Hsiao W. Rd.,
+      Taipei City 100-44, Taiwan; jinsu.kang@g2.nctu.edu.tw
+ *    Correspondence: hwitek@mail.nctu.edu.tw
+                                                                                                     
+ Received: 31 July 2020; Accepted: 2 September 2020; Published: 9 September 2020                     
+
+
+ Abstract: A compilation of ZZ polynomials (aka Zhang–Zhang polynomials or Clar covering
+ polynomials) for all isomers of small (5,6)-fullerenes Cn with n = 20–50 is presented. The ZZ
+ polynomials concisely summarize the most important topological invariants of the fullerene isomers:
+ the number of Kekulé structures K, the Clar number Cl, the first Herndon number h1 , the total
+ number of Clar covers C, and the number of Clar structures. The presented results should be useful as
+ benchmark data for designing algorithms and computer programs aiming at topological analysis of
+ fullerenes and at generation of resonance structures for valence-bond quantum-chemical calculations.
+
+ Keywords: fullerene isomers; ZZ polynomials; Clar covers; Clar covering polynomials; Kekulé counts
+ and Clar numbers of fullerenes
+
+
+
+1. Introduction
+      A (5,6)-fullerene is a polyhedral carbon cage with n carbon atoms arranged in 12 pentagonal and
+n
+2 − 10 hexagonal faces [1]. The smallest (5,6)-fullerene consists of 20 carbon atoms and contains only
+pentagonal faces. The next smallest (5,6)-fullerenes are C24 and C26 , both possessing only a single
+isomer of point group symmetry D6d and D3h , respectively. All higher (5,6)-fullerenes Cn with n ≤ 28
+possess multiple isomers of various symmetry. The problem of generating all these isomers was solved
+first by introducing the ring spiral algorithm [2,3], valid for all the isomers of the (5,6)-fullerenes Cn
+up to at least n = 200 [4], and later by the top-down approach of Brinkmann and Dress [5,6], valid in
+general cases. An invaluable compendium of useful information about all the isomers of (5,6)-fullerenes
+Cn with n = 20–50 and so-called isolated pentagon rule (IPR) isomers of Cn with n = 60–100 was
+compiled by Fowler and Manolopoulos in a form of a fullerene atlas [3], where the definition of each
+isomer is given as a sequence of 12 numbers denoting the positions of pentagons in the ring spiral.
+We follow the isomer labeling convention introduced by Fowler and Manolopoulos [3] also in the
+current work. Molecular structures in a XYZ format of all the isomers appearing in the Fowler and
+Manolopoulos atlas can be downloaded from “Fullerene Structure Library” [7]. (The reader should be
+warned that, for some mysterious reasons, geometries for the following pairs of isomers: (170,196) of
+C48 and (44,178), (157,211), (27,59), and (115,170) of C50 are switched in this library.) The remaining
+isomers can be conveniently generated using Fullerene, a program for the topological analysis of
+fullerenes written by Schwerdtfeger, Wirz, and Avery [8]. A compendium of various physical and
+chemical properties for (5,6)-fullerene isomers of Cn with n = 20–42 were compiled previously by
+Małolepsza and collaborators [9,10], but this effort was discontinued once it was realized that for
+
+
+Symmetry 2020, 12, 1483; doi:10.3390/sym12091483                             www.mdpi.com/journal/symmetry
+Symmetry 2020, 12, 1483                                                                               2 of 47
+
+
+
+larger fullerene cages the differences between the studied properties are going to be minuscule, as they
+correlate mainly with local curvature of the fullerene cage rather than with the global topology of the
+carbon–carbon adjacency graph [11]. A wide-scope review summarizing many aspects of fullerene
+topology relevant in the context of the current report was given recently by Schwerdtfeger, Wirz, and
+Avery [12].
+      Various topological invariants of fullerene graphs received considerable attention in the
+literature [13–54]. Most studies focused on the determination of the Clar number of fullerenes and
+on the computation of their number of Kekulé structures. Clearly, such a scope was motivated by
+practical considerations. Soon after the experimental discovery of C60 , it was hypothesized [55]
+that the pronounced stability of the Ih isomer of C60 could be explained by a very large number
+of Kekulé structures that can be constructed for that isomer. This hypothesis was soon disproved,
+when Austin and collaborators discovered [1] that there exist 20 isomers of C60 surpassing the count
+of 12,500 Kekulé structures for icosahedral C60 (it might be relevant to mention here that only 158
+of these Kekulé structures are symmetry distinct, i.e., not related by any Ih point group symmetry
+operation [18]) and demonstrated the lack of obvious correlation between the raw Kekulé number K
+and other, quantum-chemical descriptors of its pronounced stability. We mention in passing that the
+isomer of C60 with maximal K has 16,501 Kekulé structures, which is considerably larger (by some
+30%) than for the Ih isomer. Interestingly, a recent accurate study of the thermodynamic stability for
+the isomers of C60 shows that the vast majority of the isomers with K > 12,500 belong to the most
+thermodynamically unstable isomers of C60 [48]. Only relatively recently was it understood that the
+correct perspective comes not only from looking at the number of Kekulé structures, but also at their
+Clar numbers, i.e., the maximal number of aromatic Clar sextets [56] that can be accommodated by the
+fullerene graph. Zhang and collaborators demonstrated [57] that the icosahedral C60 indeed has the
+highest Kekulé count among the isomers of C60 with the largest Clar number, Cl = 8. There exists 18
+of such isomers and the second highest Kekulé count among them is 11,259, about 10% lower than for
+the Ih isomer. One should not, however, overemphasize this results, as most likely the pronounced
+stability of the icosahedral C60 has not only thermodynamic but also kinetic provenance [58].
+      It would be also interesting to correlate topological indices of fullerene isomers with their
+thermodynamic stabilities for fullerenes other than C60 . The main problem for such a manifesto
+is the lack of data allowing for such comparisons. The main motivation for the current study is filling
+this gap by compiling a collection of topological indices for all the isomers of small (5,6)-fullerenes with
+n ≤ 50. The current work can be considered as an extention of the tabulation of matching polynomials
+given by Balasubramanian [14] We would be happy to extend this compilation also to larger fullerenes
+(particularly to the isomers of C60 , which occupy a pronounced position in practical considerations),
+but the spatial extent of such a tabulation would exceed any sensible length advisable for a scientific
+paper. The topological indices are given in the form of ZZ polynomials. This choice is rather clear, as
+ZZ polynomials are probably the most concise and robust form of presenting such invariants available
+in the literature, containing information about the number of Kekulé structures K, the Clar number Cl,
+the first Herndon number h1 , the total number of Clar covers C, and the number of Clar structures for
+each of the isomers, in addition to the number of Clar covers of each order. Detailed information about
+ZZ polynomials, their structure, and their way of determination are given in the next section.
+
+2. ZZ Polynomials
+     ZZ polynomials (aka Zhang–Zhang polynomials or Clar covering polynomials) were introduced
+to the field of chemical graph theory about 25 years ago by two Chinese mathematicians, Fuji Zhang,
+and Heping Zhang [59–62]. Formally speaking, a ZZ polynomial ZZ(B, x ) of some benzenoid structure
+B is a generating function for the sequence of the numbers of Clar covers of B of each order. Since
+this definition is not widely known among chemists, let us introduce here the concept of a ZZ
+polynomial on a simple example of benzo[e]pyrene. Figure 1 shows (in black) the molecular structure
+of benzo[e]pyrene together with the entire collection of Clar covers (in gray) that can be constructed
+Symmetry 2020, 12, 1483                                                                                         3 of 47
+
+
+
+for this molecule. A Clar cover is a generalized resonance structure, in which the tetravalent character
+of each carbon atom has been satisfied by distributing a certain number (say m) of double bonds and a
+certain number (say k) of aromatic Clar sextets. Since each double bond involves two carbon atoms
+and each aromatic sextets involves six carbon atoms, and since each carbon atom can be involved in
+only one of those structures, we have a natural connection between the number n of carbon atoms in B
+and the non-negative integers m and k, given by 2m + 6k = n. This condition shows that 0 ≤ k ≤ n6
+                                                                                                          
+
+and that m = n2 − 3k. It often happens in benzenoid hydrocarbons that the natural upper bound
+for k given by n6 is not achieved, as it is not possible to arrange the double bonds in a way that
+                  
+
+is compatible with n6 aromatic sextets. Benzo[e]pyrene consists of n = 20 carbon atoms and the
+                       
+
+number of aromatic sextets that can be accommodated in this molecule is 0 ≤ k ≤ 3. All of these
+possibilities are realized. Figure 1 shows that there exists exactly one Clar cover (usually referred to as
+the Clar structure or Clar formula) of benzo[e]pyrene with k = 3 aromatic sextets (depicted in a blue
+frame in Figure 1). Therefore, the Clar number Cl of this molecule is 3. Similarly, we can construct
+seven distinct Clar covers of order 2 (in the green frame in Figure 1), each of them comprising two
+aromatic sextets and four double bonds. The corresponding numbers of distinct Clar covers of order 1
+and 0 are 16 and 11, respectively. Clearly, the Clar covers of order 0 (in the orange frame in Figure 1)
+are simply the Kekulé structures of benzo[e]pyrene. Denoting by ci the number of Clar covers of
+order i, we obtain the following sequence of numbers of Clar covers [c0 , c1 , c2 , c3 ] = [11, 16, 7, 1] for
+benzo[e]pyrene, which most conveniently can be given in a form of generating function, referred to as
+the ZZ polynomial of benzo[e]pyrene
+
+                                                                             Cl
+                           ZZ(benzo[e]pyrene, x ) = ∑ ci xi = 11 + 16x + 7x2 + x3                                  (1)
+                                                                             i =0
+
+     Clearly, the ZZ polynomial of benzo[e]pyrene decodes its most important topological invariants:
+the number of Kekulé structures K = c0 , the Clar number Cl = degree(ZZ(benzo[e]pyrene, x )),
+the first Herndon number h1 = c1 [63], the total number of Clar covers C = ZZ(benzo[e]pyrene, 1),
+and the number of Clar structures is given by cCl .
+
+
+                                     𝒁𝒁(benzo[e]pyrene, 𝒙) = 𝟏𝟏 𝒙𝟎 + 𝟏𝟔 𝒙𝟏 + 𝟕 𝒙𝟐 + 𝟏 𝒙𝟑
+
+
+
+
+                                                                                      1 Clar cover of order 3
+                                                                                            (1 Clar formula)
+
+                                                                                    16 Clar covers of order 1
+
+
+
+
+                          11 Clar covers of order 0 (11 Kekulé structures)
+
+                          7 Clar covers of order 2
+
+
+
+
+     Figure 1. 35 Clar covers can be constructed in total for benze[e]pyrene: 11 of order 0 (orange), 16 of
+     order 1 (purple), 7 of order 2, and 1 of order 3 (blue). These numbers can be conveniently represented in
+     the form of a combinatorial polynomial usually referred to as a ZZ polynomial, ZZ(benzo[e]pyrene, x ).
+
+     The most attractive feature of ZZ polynomials is the robustness with which they can be determined.
+Computing a single coefficient in the ZZ polynomial or determination of the Clar number of a given
+benzenoid is a computationally complex problem. However, determination of the entire ZZ polynomial
+is much simpler owing to the convenient recursive properties it obeys. Zhang and Zhang in the original
+Symmetry 2020, 12, 1483                                                                           4 of 47
+
+
+
+paper [59] derived a number of decompositions (see Theorems 3–6 of [59]) allowing for computing
+the ZZ polynomial of a given benzenoid B as a weighted sum of its substructures. Building on
+this principle, it is possible to design a recursive algorithm, which performs such a decomposition
+multiple number of times and computes the final ZZ polynomials from the ZZ polynomials of
+the nodes of the recursive decomposition tree. Such an algorithm was first proposed by Gutman
+and collaborators [64] and the details and an actual robust implementation were provided by our
+group [65,66]. The original program, written in Fortran90, was soon accompanied by a graphical engine
+ZZDecomposer [67–69] allowing for visualizing in real time the recursive decomposition pathways and
+allowing for discovering closed-form ZZ polynomial formulas for the whole families of isostructural
+benzenoids [70]. At the moment, such closed-form ZZ polynomial formulas are known for almost all of
+the families of basic benzenoids [64,71–82] with the exception of hexagonal graphene flakes and oblate
+rectangles, which are the objects of current intensive research activity [83–85]. Another interesting
+property of ZZ polynomials is their equivalence to cube polynomials [42,86,87] and certain tiling
+polynomials [88].
+     The concept of a ZZ polynomial almost immediately can be generalized from benzenoid
+hydrocarbons to fullerenes. The only limitation to be imposed on the algorithm constructing the
+Clar covers of fullerenes is that the aromatic sextet—obviously—cannot be placed in any of the
+fullerene’s pentagons; the remaining rules for determination of ZZ polynomial coefficients are
+exactly the same as for benzenoid hydrocarbons. The results reported in the next section are
+computed using a stand-alone Fortran90 code [67] with executables included in every distribution
+of ZZDecomposer [68,69]. The source code of the program can be obtained from the authors upon
+request. Few of the computed ZZ polynomials have been verified by pencil-and-paper calculations to
+make sure that no programming errors are present in the used subroutines.
+
+3. List of ZZ Polynomials for Fullerene Isomers
+     The computed ZZ polynomials for all the isomers of (5,6)-fullerenes C20 –C50 are presented in
+Table 1. For each of the isomers, in addition to its point group symmetry designation, we give its
+two distinct definitions. The first definition is given in the form of an isomer number identical to
+the designation presented in “An atlas of fullerenes” compiled by Fowler and Manolopoulos [3].
+This reference also gives the ring spiral pentagon sequence for each isomer, which can be used to
+generate its geometry in the XYZ format with the Fullerene program [8]. The isomer number can be also
+used to extract the XYZ geometry of the isomer from the “Fullerene Structure Library” [7]. The second
+definition is given in the form of a Schlegel diagram, obtained by taking the optimized geometry of
+each isomer, projecting it in the surface of a unit sphere and subsequently projecting the thus produced
+points of the sphere to a 2D plane by a stereographic projection. The geometrical structures of all
+the fullerene isomers have been optimized using density-functional tight-binding code, like in our
+previous publications [9–11,89] on this topic.
+     It is interesting to note that all the ZZ polynomials presented here are distinct from each other.
+This is in clear contrast to single topological indices (e.g., the Clar number Cl or Kekulé count K) of
+these isomers, which often have the same value for different isomers.
+     Let us explain on the example of the isomer 22 of C50 —denoted further for convenience as
+C50 : 22—how various topological invariants of the isomers can be extracted from its ZZ polynomial.
+According to Table 1, the ZZ polynomial of C50 : 22 is given by the following expression:
+
+                     ZZ(C50 : 22, x ) = 2541 + 4820x + 3478x2 + 1222x3 + 216x4 + 16x5                (2)
+
+     The following topological invariants can be readily extracted from this expression:
+•     Kekulé count K is equal to the coefficient of x0 , so here we have K = 2541. Note that one can
+      alternatively evaluate the ZZ polynomial at x = 0 to obtain the same value.
+•     Clar number Cl is equal to the degree of the ZZ polynomial, so here we have Cl = 5.
+Symmetry 2020, 12, 1483                                                                                      5 of 47
+
+
+
+•      The total number C of Clar covers is equal to the sum of all the coefficients in the ZZ polynomial.
+       C is most conveniently computed by evaluating the ZZ polynomial at x = 1. For C50 : 22, we have
+       C = ZZ(C50 : 22, 1) = 12293.
+•      The number of Clar formulas, i.e., the number of Clar covers with the maximal number Cl of
+       aromatic sextets, is equal to the coefficient of xCl , which for C50 : 22 is equal to 16.
+•      The first Herndon number is equal to the coefficient of x1 , which for C50 : 22 is equal to 4820.
+
+
+       Table 1. Compilation of ZZ polynomials for all the isomers of small (5,6)-fullerenes Cn with n = 20–50.
+       The columns specify: the fullerene type, the isomer number (following the convention introduced
+       in [3]), point group symmetry, Schlegel diagram, The Kekulé count K, the ZZ polynomial, and the total
+       number C of Clar covers of a given isomer.
+
+    Fullerene Isomer      Symmetry Schlegel Diagram           ZZ Polynomial
+
+     C20         1          Ih                                36
+
+     C24         1         D6d                                54 + 8x + 2x2
+
+     C26         1         D3h                                63 + 12x
+
+     C28         1         D2                                 90 + 36x + 6x2
+
+     C28         2          Td                                75 + 24x
+
+     C30         1         D5h                                151 + 90x
+
+     C30         2         C2v                                117 + 58x + 8x2
+
+     C30         3         C2v                                107 + 52x + 6x2
+
+     C32         1         C2                                 168 + 110x + 19x2
+
+     C32         2         D2                                 184 + 132x + 28x2
+
+     C32         3         D3d                                180 + 132x + 30x2
+
+     C32         4         C2                                 151 + 98x + 19x2
+
+     C32         5         D3h                                150 + 108x + 30x2
+
+     C32         6         D3                                 144 + 84x + 15x2
+
+     C34         1         C2                                 212 + 154x + 28x2 + x3
+
+     C34         2          Cs                                219 + 160x + 24x2
+
+     C34         3          Cs                                196 + 142x + 31x2
+
+     C34         4         C2                                 229 + 188x + 48x2 + 4x3
+
+     C34         5         C2                                 204 + 146x + 28x2
+Symmetry 2020, 12, 1483                                                                    6 of 47
+
+
+
+                                              Table 1. Cont.
+
+  Fullerene Isomer        Symmetry Schlegel Diagram      ZZ Polynomial
+
+    C34          6         C3v                           195 + 141x + 27x2
+
+    C36          1         C2                            275 + 228x + 52x2 + 4x3
+
+    C36          2         D2                            319 + 300x + 76x2
+
+    C36          3         C1                            290 + 262x + 68x2 + 3x3
+
+    C36          4         Cs                            299 + 279x + 70x2
+
+    C36          5         D2                            270 + 248x + 88x2 + 12x3 + x4
+
+    C36          6         D2d                           283 + 280x + 120x2 + 24x3 + 2x4
+
+    C36          7         C1                            283 + 251x + 70x2 + 6x3
+
+    C36          8         Cs                            299 + 271x + 73x2 + 4x3
+
+    C36          9         C2v                           312 + 276x + 78x2 + 8x3
+
+    C36          10        C2                            266 + 220x + 48x2
+
+    C36          11        C2                            269 + 218x + 48x2
+
+    C36          12        C2                            289 + 238x + 52x2
+
+    C36          13        D3h                           364 + 364x + 104x2 + 8x3
+
+    C36          14        D2d                           288 + 232x + 56x2
+
+    C36          15        D6h                           272 + 184x + 22x2
+
+    C38          1         C2                            355 + 321x + 72x2 + 5x3
+
+    C38          2         D3h                           456 + 522x + 168x2 + 9x3
+
+    C38          3         C1                            353 + 336x + 92x2 + 3x3
+
+    C38          4         C1                            402 + 427x + 139x2 + 15x3
+
+    C38          5         C1                            375 + 382x + 129x2 + 14x3
+
+    C38          6         C2                            385 + 406x + 143x2 + 16x3
+
+    C38          7         C1                            367 + 360x + 107x2 + 7x3
+Symmetry 2020, 12, 1483                                                                    7 of 47
+
+
+
+                                              Table 1. Cont.
+
+  Fullerene Isomer        Symmetry Schlegel Diagram      ZZ Polynomial
+
+    C38          8         C1                            409 + 407x + 118x2 + 9x3
+
+    C38          9         D3                            468 + 522x + 168x2 + 15x3
+
+    C38          10        C2                            355 + 342x + 109x2 + 12x3
+
+    C38          11        C1                            360 + 332x + 82x2 + 2x3
+
+    C38          12        C2v                           360 + 350x + 102x2 + 6x3
+
+    C38          13        C2                            386 + 380x + 124x2 + 14x3
+
+    C38          14        C1                            377 + 346x + 95x2 + 6x3
+
+    C38          15        C2v                           365 + 316x + 60x2
+
+    C38          16        C3v                           378 + 324x + 72x2
+
+    C38          17        C2                            382 + 357x + 119x2 + 16x3
+
+    C40          1         D5d                           701 + 860x + 250x2
+
+    C40          2         C2                            493 + 546x + 206x2 + 42x3 + 3x4
+
+    C40          3         D2                            596 + 708x + 231x2 + 12x3 + x4
+
+    C40          4         C1                            508 + 614x + 273x2 + 49x3 + 3x4
+
+    C40          5         Cs                            536 + 713x + 389x2 + 96x3 + 8x4
+
+    C40          6         C1                            498 + 550x + 175x2 + 16x3
+
+    C40          7         Cs                            528 + 621x + 222x2 + 20x3
+
+    C40          8         C2v                           565 + 654x + 186x2
+
+    C40          9         C2                            535 + 672x + 316x2 + 62x3 + 4x4
+
+    C40          10        C1                            476 + 526x + 185x2 + 17x3
+
+    C40          11        C2                            533 + 656x + 286x2 + 48x3 + 3x4
+
+    C40          12        C1                            512 + 598x + 238x2 + 36x3 + 2x4
+
+    C40          13        Cs                            489 + 543x + 184x2 + 16x3
+Symmetry 2020, 12, 1483                                                                    8 of 47
+
+
+
+                                              Table 1. Cont.
+
+  Fullerene Isomer        Symmetry Schlegel Diagram      ZZ Polynomial
+
+    C40          14        Cs                            507 + 553x + 187x2 + 18x3
+
+    C40          15        C2                            542 + 598x + 196x2 + 14x3
+
+    C40          16        C2                            582 + 700x + 281x2 + 42x3 + x4
+
+    C40          17        C1                            540 + 601x + 200x2 + 19x3
+
+    C40          18        C2                            560 + 642x + 222x2 + 24x3 + x4
+
+    C40          19        C2                            524 + 568x + 180x2 + 12x3
+
+    C40          20        C3v                           432 + 396x + 81x2
+
+    C40          21        C2                            454 + 478x + 154x2 + 12x3
+
+    C40          22        C1                            474 + 506x + 166x2 + 15x3
+
+    C40          23        C2                            487 + 536x + 194x2 + 22x3 + 1x4
+
+    C40          24        Cs                            480 + 505x + 175x2 + 20x3
+
+    C40          25        C2                            500 + 544x + 188x2 + 18x3
+
+    C40          26        C1                            497 + 523x + 183x2 + 22x3
+
+    C40          27        C2                            496 + 534x + 182x2 + 20x3
+
+    C40          28        Cs                            541 + 630x + 270x2 + 54x3 + 5x4
+
+    C40          29        C2                            494 + 510x + 169x2 + 18x3 + x4
+
+    C40          30        C3                            483 + 486x + 135x2 + 6x3
+
+    C40          31        Cs                            520 + 566x + 226x2 + 45x3 + 5x4
+
+    C40          32        D2                            502 + 552x + 164x2 + 4x3
+
+    C40          33        D2h                           541 + 608x + 210x2 + 24x3 + x4
+
+    C40          34        C1                            494 + 510x + 163x2 + 15x3
+
+    C40          35        C2                            493 + 500x + 157x2 + 12x3
+
+    C40          36        C2                            473 + 454x + 135x2 + 12x3
+Symmetry 2020, 12, 1483                                                                       9 of 47
+
+
+
+                                              Table 1. Cont.
+
+  Fullerene Isomer        Symmetry Schlegel Diagram      ZZ Polynomial
+
+    C40          37        C2v                           513 + 564x + 252x2 + 62x3 + 7x4
+
+    C40          38        D2                            518 + 600x + 314x2 + 96x3 + 14x4
+
+    C40          39        D5d                           562 + 710x + 425x2 + 150x3 + 25x4
+
+    C40          40        Td                            576 + 636x + 234x2 + 36x3 + 3x4
+
+    C42          1         C2                            659 + 786x + 283x2 + 37x3
+
+    C42          2         C1                            696 + 902x + 388x2 + 61x3 + 2x4
+
+    C42          3         C1                            724 + 955x + 416x2 + 72x3 + 5x4
+
+    C42          4         C1                            675 + 841x + 317x2 + 35x3
+
+    C42          5         C2                            786 + 1075x + 466x2 + 70x3 + x4
+
+    C42          6         C2v                           641 + 788x + 332x2 + 60x3 + 4x4
+
+    C42          7         C2                            685 + 887x + 387x2 + 56x3
+
+    C42          8         C1                            655 + 810x + 324x2 + 41x3 + x4
+
+    C42          9         C1                            707 + 945x + 446x2 + 81x3 + 3x4
+
+    C42          10        C1                            668 + 853x + 374x2 + 64x3 + 5x4
+
+    C42          11        Cs                            749 + 1015x + 482x2 + 96x3 + 8x4
+
+    C42          12        Cs                            682 + 885x + 419x2 + 88x3 + 8x4
+
+    C42          13        C2v                           744 + 1072x + 602x2 + 170x3 + 21x4
+
+    C42          14        C1                            721 + 907x + 386x2 + 58x3
+
+    C42          15        C1                            711 + 879x + 339x2 + 39x3
+
+    C42          16        C2v                           812 + 1094x + 504x2 + 104x3 + 9x4
+
+    C42          17        C1                            700 + 847x + 304x2 + 30x3
+
+    C42          18        C1                            696 + 834x + 287x2 + 25x3
+
+    C42          19        Cs                            698 + 859x + 353x2 + 46x3
+Symmetry 2020, 12, 1483                                                                     10 of 47
+
+
+
+                                              Table 1. Cont.
+
+  Fullerene Isomer        Symmetry Schlegel Diagram      ZZ Polynomial
+
+    C42          20        C1                            692 + 828x + 306x2 + 32x3
+
+    C42          21        C2v                           660 + 782x + 318x2 + 48x3
+
+    C42          22        Cs                            622 + 718x + 238x2 + 16x3
+
+    C42          23        C2                            629 + 736x + 266x2 + 25x3
+
+    C42          24        C1                            657 + 806x + 336x2 + 49x3
+
+    C42          25        C1                            621 + 716x + 266x2 + 32x3
+
+    C42          26        C1                            631 + 754x + 280x2 + 30x3
+
+    C42          27        C2                            598 + 702x + 256x2 + 27x3
+
+    C42          28        C2                            678 + 834x + 327x2 + 39x3
+
+    C42          29        C1                            639 + 725x + 242x2 + 18x3
+
+    C42          30        C1                            657 + 764x + 269x2 + 25x3
+
+    C42          31        C2                            672 + 827x + 340x2 + 49x3
+
+    C42          32        C1                            644 + 749x + 293x2 + 39x3
+
+    C42          33        C1                            642 + 766x + 340x2 + 66x3 + 4x4
+
+    C42          34        C1                            658 + 763x + 280x2 + 31x3
+
+    C42          35        Cs                            655 + 770x + 320x2 + 48x3
+
+    C42          36        C1                            632 + 717x + 273x2 + 39x3 + 2x4
+
+    C42          37        C1                            681 + 814x + 324x2 + 46x3 + 2x4
+
+    C42          38        C2                            697 + 838x + 332x2 + 50x3 + 3x4
+
+    C42          39        C1                            672 + 800x + 335x2 + 53x3 + x4
+
+    C42          40        C2                            668 + 775x + 298x2 + 39x3 + x4
+
+    C42          41        C2                            662 + 776x + 301x2 + 37x3
+
+    C42          42        Cs                            681 + 832x + 400x2 + 96x3 + 10x4
+Symmetry 2020, 12, 1483                                                                           11 of 47
+
+
+
+                                              Table 1. Cont.
+
+  Fullerene Isomer        Symmetry Schlegel Diagram      ZZ Polynomial
+
+    C42          43        C2                            671 + 835x + 429x2 + 120x3 + 18x4 + x5
+
+    C42          44        C1                            642 + 747x + 322x2 + 63x3 + 5x4
+
+    C42          45        D3                            680 + 893x + 522x2 + 164x3 + 24x4 + x5
+
+    C44          1         C2                            892 + 1206x + 563x2 + 124x3 + 9x4
+
+    C44          2         D2                            1091 + 1552x + 694x2 + 116x3 + 12x4
+
+    C44          3         D3d                           1170 + 1758x + 831x2 + 132x3 + 9x4
+
+    C44          4         C2                            1080 + 1714x + 977x2 + 212x3 + 13x4
+
+    C44          5         C2                            1108 + 1846x + 1177x2 + 316x3 + 27x4
+
+    C44          6         C2                            1073 + 1698x + 975x2 + 220x3 + 14x4
+
+    C44          7         C1                            1036 + 1587x + 854x2 + 180x3 + 12x4
+
+    C44          8         C1                            920 + 1262x + 535x2 + 63x3
+
+    C44          9         C1                            959 + 1373x + 657x2 + 123x3 + 8x4
+
+    C44          10        C1                            1007 + 1493x + 761x2 + 157x3 + 11x4
+
+    C44          11        Cs                            924 + 1286x + 601x2 + 111x3 + 6x4
+
+    C44          12        C2                            911 + 1340x + 731x2 + 174x3 + 16x4
+
+    C44          13        C2v                           928 + 1352x + 686x2 + 136x3 + 10x4
+
+    C44          14        C2                            940 + 1354x + 693x2 + 148x3 + 14x4
+
+    C44          15        C1                            932 + 1358x + 726x2 + 167x3 + 14x4
+
+    C44          16        C1                            962 + 1423x + 774x2 + 176x3 + 14x4
+
+    C44          17        C1                            1052 + 1578x + 815x2 + 163x3 + 10x4
+
+    C44          18        C1                            930 + 1315x + 665x2 + 138x3 + 9x4
+
+    C44          19        C1                            950 + 1397x + 746x2 + 172x3 + 14x4
+
+    C44          20        C2                            965 + 1420x + 738x2 + 154x3 + 11x4
+Symmetry 2020, 12, 1483                                                                        12 of 47
+
+
+
+                                              Table 1. Cont.
+
+  Fullerene Isomer        Symmetry Schlegel Diagram      ZZ Polynomial
+
+    C44          21        C1                            869 + 1194x + 556x2 + 96x3 + 4x4
+
+    C44          22        C1                            984 + 1364x + 647x2 + 130x3 + 10x4
+
+    C44          23        C1                            962 + 1340x + 627x2 + 111x3 + 5x4
+
+    C44          24        D2                            1156 + 1732x + 884x2 + 184x3 + 17x4
+
+    C44          25        C1                            1000 + 1420x + 712x2 + 144x3 + 8x4
+
+    C44          26        C1                            940 + 1279x + 569x2 + 86x3 + 2x4
+
+    C44          27        C1                            939 + 1265x + 556x2 + 83x3 + 2x4
+
+    C44          28        Cs                            907 + 1185x + 510x2 + 76x3
+
+    C44          29        C1                            938 + 1282x + 624x2 + 130x3 + 10x4
+
+    C44          30        C1                            968 + 1419x + 821x2 + 231x3 + 26x4
+
+    C44          31        C1                            994 + 1436x + 748x2 + 165x3 + 13x4
+
+    C44          32        C2                            994 + 1506x + 938x2 + 292x3 + 39x4
+
+    C44          33        Cs                            893 + 1152x + 472x2 + 64x3
+
+    C44          34        C2                            961 + 1344x + 639x2 + 114x3 + 7x4
+
+    C44          35        D3                            1125 + 1746x + 939x2 + 186x3 + 9x4
+
+    C44          36        C2                            872 + 1072x + 384x2 + 36x3
+
+    C44          37        D3h                           780 + 978x + 417x2 + 66x3 + 3x4
+
+    C44          38        D3d                           765 + 888x + 267x2 + x3
+
+    C44          39        C2v                           872 + 1210x + 625x2 + 138x3 + 11x4
+
+    C44          40        C1                            877 + 1174x + 547x2 + 106x3 + 8x4
+
+    C44          41        C1                            860 + 1109x + 454x2 + 58x3 + x4
+
+    C44          42        C1                            847 + 1058x + 406x2 + 41x3
+
+    C44          43        C1                            869 + 1150x + 481x2 + 63x3 + x4
+Symmetry 2020, 12, 1483                                                                       13 of 47
+
+
+
+                                              Table 1. Cont.
+
+  Fullerene Isomer        Symmetry Schlegel Diagram      ZZ Polynomial
+
+    C44          44        C2                            826 + 1054x + 405x2 + 42x3 + x4
+
+    C44          45        C2                            814 + 1036x + 395x2 + 42x3 + x4
+
+    C44          46        C2                            929 + 1270x + 560x2 + 76x3 + x4
+
+    C44          47        C1                            892 + 1180x + 521x2 + 79x3
+
+    C44          48        C1                            917 + 1259x + 592x2 + 110x3 + 7x4
+
+    C44          49        C2                            900 + 1212x + 560x2 + 104x3 + 7x4
+
+    C44          50        C1                            880 + 1124x + 464x2 + 65x3 + 3x4
+
+    C44          51        C1                            898 + 1242x + 671x2 + 171x3 + 17x4
+
+    C44          52        C1                            914 + 1330x + 814x2 + 259x3 + 36x4
+
+    C44          53        C1                            936 + 1254x + 566x2 + 103x3 + 7x4
+
+    C44          54        Cs                            929 + 1369x + 849x2 + 274x3 + 38x4
+
+    C44          55        C2v                           920 + 1308x + 750x2 + 212x3 + 27x4
+
+    C44          56        C1                            882 + 1195x + 604x2 + 137x3 + 12x4
+
+    C44          57        C1                            881 + 1175x + 580x2 + 122x3 + 8x4
+
+    C44          58        C1                            861 + 1084x + 401x2 + 37x3
+
+    C44          59        C1                            858 + 1165x + 605x2 + 152x3 + 16x4
+
+    C44          60        C1                            912 + 1229x + 582x2 + 114x3 + 8x4
+
+    C44          61        C2                            862 + 1118x + 496x2 + 84x3 + 5x4
+
+    C44          62        C1                            839 + 1061x + 413x2 + 47x3
+
+    C44          63        C1                            881 + 1155x + 501x2 + 81x3 + 4x4
+
+    C44          64        C1                            873 + 1105x + 432x2 + 48x3
+
+    C44          65        C1                            885 + 1153x + 487x2 + 67x3 + 2x4
+
+    C44          66        C2                            894 + 1182x + 514x2 + 78x3 + 4x4
+Symmetry 2020, 12, 1483                                                                       14 of 47
+
+
+
+                                              Table 1. Cont.
+
+  Fullerene Isomer        Symmetry Schlegel Diagram      ZZ Polynomial
+
+    C44          67        C1                            830 + 1037x + 427x2 + 57x3
+
+    C44          68        C2                            874 + 1160x + 552x2 + 112x3 + 8x4
+
+    C44          69        C1                            896 + 1240x + 679x2 + 180x3 + 20x4
+
+    C44          70        Cs                            846 + 1061x + 426x2 + 52x3
+
+    C44          71        Cs                            898 + 1198x + 592x2 + 127x3 + 10x4
+
+    C44          72        D3h                           960 + 1362x + 774x2 + 216x3 + 27x4
+
+    C44          73         T                            864 + 1104x + 432x2 + 48x3
+
+    C44          74        C2                            882 + 1158x + 514x2 + 86x3 + 4x4
+
+    C44          75        D2                            924 + 1376x + 896x2 + 304x3 + 44x4
+
+    C44          76        C2                            891 + 1214x + 660x2 + 174x3 + 20x4
+
+    C44          77        C1                            840 + 1090x + 519x2 + 101x3 + 5x4
+
+    C44          78        C1                            856 + 1101x + 487x2 + 74x3
+
+    C44          79        C2                            850 + 1110x + 532x2 + 108x3 + 8x4
+
+    C44          80        D3                            846 + 1092x + 510x2 + 90x3 + 3x4
+
+    C44          81        C2                            870 + 1132x + 542x2 + 110x3 + 8x4
+
+    C44          82        S4                            804 + 960x + 354x2 + 36x3 + x4
+
+    C44          83        D2                            824 + 984x + 373x2 + 36x3 + x4
+
+    C44          84        Cs                            854 + 1057x + 432x2 + 56x3
+
+    C44          85        D2                            925 + 1252x + 650x2 + 156x3 + 16x4
+
+    C44          86        D3d                           900 + 1152x + 534x2 + 108x3 + 9x4
+
+    C44          87        C2                            864 + 1102x + 462x2 + 60x3
+
+    C44          88        C1                            828 + 1042x + 444x2 + 64x3
+
+    C44          89        D2                            868 + 1236x + 752x2 + 236x3 + 32x4
+Symmetry 2020, 12, 1483                                                                               15 of 47
+
+
+
+                                              Table 1. Cont.
+
+  Fullerene Isomer        Symmetry Schlegel Diagram      ZZ Polynomial
+
+    C46          1         C2                            1172 + 1693x + 836x2 + 196x3 + 21x4 + x5
+
+    C46          2         Cs                            1385 + 2173x + 1157x2 + 236x3 + 14x4
+
+    C46          3         C1                            1291 + 1992x + 1025x2 + 185x3 + 5x4
+
+    C46          4         C1                            1246 + 1873x + 925x2 + 164x3 + 7x4
+
+    C46          5         C1                            1380 + 2213x + 1225x2 + 269x3 + 18x4
+
+    C46          6         C1                            1274 + 1984x + 1068x2 + 230x3 + 18x4
+
+    C46          7         Cs                            1494 + 2459x + 1375x2 + 302x3 + 24x4
+
+    C46          8         Cs                            1373 + 2185x + 1210x2 + 278x3 + 24x4
+
+    C46          9         C2                            1322 + 2045x + 1085x2 + 263x3 + 32x4 + x5
+
+    C46          10        Cs                            1434 + 2483x + 1684x2 + 582x3 + 93x4 + 4x5
+
+    C46          11        Cs                            1119 + 1664x + 894x2 + 198x3 + 16x4
+
+    C46          12        C2                            1393 + 2377x + 1559x2 + 484x3 + 70x4 + 4x5
+
+    C46          13        Cs                            1266 + 1995x + 1141x2 + 260x3 + 16x4
+
+    C46          14        C1                            1305 + 2020x + 1078x2 + 217x3 + 11x4
+
+    C46          15        C1                            1231 + 1861x + 975x2 + 201x3 + 14x4
+
+    C46          16        C1                            1375 + 2184x + 1222x2 + 293x3 + 31x4 + x5
+
+    C46          17        C1                            1254 + 1889x + 995x2 + 212x3 + 16x4
+
+    C46          18        C1                            1322 + 2106x + 1198x2 + 295x3 + 29x4
+
+    C46          19        C1                            1212 + 1856x + 1003x2 + 221x3 + 16x4
+
+    C46          20        C2                            1232 + 1928x + 1078x2 + 262x3 + 30x4 + 2x5
+
+    C46          21        C1                            1164 + 1709x + 837x2 + 153x3 + 10x4
+
+    C46          22        C2                            1489 + 2381x + 1292x2 + 258x3 + 12x4
+
+    C46          23        C1                            1333 + 1991x + 983x2 + 189x3 + 15x4
+Symmetry 2020, 12, 1483                                                                               16 of 47
+
+
+
+                                              Table 1. Cont.
+
+  Fullerene Isomer        Symmetry Schlegel Diagram      ZZ Polynomial
+
+    C46          24        C1                            1265 + 1890x + 960x2 + 185x3 + 8x4
+
+    C46          25        C1                            1387 + 2152x + 1179x2 + 275x3 + 25x4
+
+    C46          26        C1                            1356 + 2078x + 1108x2 + 245x3 + 20x4
+
+    C46          27        C1                            1242 + 1852x + 1001x2 + 227x3 + 18x4
+
+    C46          28        Cs                            1329 + 2108x + 1277x2 + 362x3 + 46x4 + 2x5
+
+    C46          29        C1                            1272 + 1926x + 1059x2 + 242x3 + 18x4
+
+    C46          30        C1                            1291 + 1983x + 1143x2 + 303x3 + 34x4 + x5
+
+    C46          31        C1                            1322 + 1991x + 1003x2 + 174x3 + 5x4
+
+    C46          32        C2                            1338 + 2182x + 1395x2 + 426x3 + 57x4 + 2x5
+
+    C46          33        Cs                            1377 + 2168x + 1171x2 + 258x3 + 19x4
+
+    C46          34        C1                            1270 + 1941x + 1044x2 + 227x3 + 14x4
+
+    C46          35        C1                            1261 + 1877x + 964x2 + 189x3 + 9x4
+
+    C46          36        C1                            1281 + 1990x + 1181x2 + 348x3 + 52x4 + 3x5
+
+    C46          37        C1                            1218 + 1741x + 810x2 + 131x3 + 5x4
+
+    C46          38        Cs                            1216 + 1798x + 880x2 + 154x3 + 5x4
+
+    C46          39        C2v                           1346 + 2068x + 1103x2 + 252x3 + 25x4
+
+    C46          40        Cs                            1249 + 1856x + 1012x2 + 273x3 + 35x4
+
+    C46          41        Cs                            1273 + 1968x + 1179x2 + 370x3 + 60x4 + 3x5
+
+    C46          42        C2v                           1260 + 1902x + 1033x2 + 276x3 + 39x4 + 2x5
+
+    C46          43        C2                            1137 + 1594x + 718x2 + 101x3
+
+    C46          44        C1                            1191 + 1699x + 779x2 + 113x3
+
+    C46          45        C1                            1176 + 1712x + 867x2 + 185x3 + 19x4 + x5
+
+    C46          46        C1                            1181 + 1709x + 861x2 + 171x3 + 9x4
+Symmetry 2020, 12, 1483                                                                               17 of 47
+
+
+
+                                              Table 1. Cont.
+
+  Fullerene Isomer        Symmetry Schlegel Diagram      ZZ Polynomial
+
+    C46          47        C2                            1143 + 1644x + 775x2 + 128x3 + 5x4
+
+    C46          48        C1                            1199 + 1774x + 892x2 + 174x3 + 11x4
+
+    C46          49        C2                            1105 + 1546x + 679x2 + 98x3 + 5x4
+
+    C46          50        C1                            1171 + 1675x + 814x2 + 165x3 + 17x4 + x5
+
+    C46          51        C1                            1107 + 1502x + 626x2 + 77x3 + x4
+
+    C46          52        C1                            1164 + 1640x + 721x2 + 95x3
+
+    C46          53        C2                            1304 + 1998x + 1030x2 + 192x3 + 7x4
+
+    C46          54        C2                            1239 + 1832x + 915x2 + 162x3 + x4
+
+    C46          55        C1                            1225 + 1794x + 911x2 + 186x3 + 12x4
+
+    C46          56        C1                            1194 + 1734x + 857x2 + 164x3 + 10x4
+
+    C46          57        Cs                            1204 + 1752x + 927x2 + 206x3 + 16x4
+
+    C46          58        C1                            1229 + 1827x + 1005x2 + 236x3 + 20x4
+
+    C46          59        C1                            1224 + 1880x + 1150x2 + 353x3 + 55x4 + 3x5
+
+    C46          60        C1                            1192 + 1809x + 1071x2 + 295x3 + 32x4
+
+    C46          61        C1                            1151 + 1641x + 839x2 + 177x3 + 13x4
+
+    C46          62        C1                            1179 + 1658x + 778x2 + 123x3 + 3x4
+
+    C46          63        C1                            1158 + 1655x + 842x2 + 171x3 + 11x4
+
+    C46          64        C1                            1190 + 1705x + 833x2 + 146x3 + 5x4
+
+    C46          65        Cs                            1175 + 1738x + 913x2 + 182x3 + 6x4
+
+    C46          66        C2                            1179 + 1762x + 971x2 + 234x3 + 22x4 + x5
+
+    C46          67        C1                            1193 + 1872x + 1198x2 + 396x3 + 65x4 + 4x5
+
+    C46          68        C1                            1171 + 1712x + 894x2 + 189x3 + 11x4
+
+    C46          69        C1                            1193 + 1757x + 945x2 + 206x3 + 11x4
+Symmetry 2020, 12, 1483                                                                               18 of 47
+
+
+
+                                              Table 1. Cont.
+
+  Fullerene Isomer        Symmetry Schlegel Diagram      ZZ Polynomial
+
+    C46          70        C1                            1131 + 1602x + 805x2 + 167x3 + 13x4
+
+    C46          71        C1                            1133 + 1528x + 644x2 + 81x3
+
+    C46          72        C1                            1162 + 1622x + 742x2 + 112x3
+
+    C46          73        C1                            1166 + 1611x + 711x2 + 102x3
+
+    C46          74        C1                            1159 + 1671x + 883x2 + 226x3 + 31x4 + 2x5
+
+    C46          75        C1                            1159 + 1645x + 822x2 + 181x3 + 18x4
+
+    C46          76        C1                            1213 + 1768x + 885x2 + 173x3 + 10x4
+
+    C46          77        C2                            1240 + 1848x + 916x2 + 158x3 + 5x4
+
+    C46          78        C1                            1197 + 1695x + 806x2 + 134x3 + 2x4
+
+    C46          79        C1                            1140 + 1579x + 732x2 + 128x3 + 7x4
+
+    C46          80        C1                            1168 + 1618x + 708x2 + 97x3
+
+    C46          81        C1                            1140 + 1596x + 758x2 + 128x3 + 3x4
+
+    C46          82        C1                            1132 + 1604x + 768x2 + 139x3 + 8x4
+
+    C46          83        Cs                            1204 + 1738x + 858x2 + 161x3 + 8x4
+
+    C46          84        C2                            1211 + 1713x + 789x2 + 125x3 + 4x4
+
+    C46          85        C1                            1164 + 1701x + 920x2 + 212x3 + 15x4
+
+    C46          86        C1                            1195 + 1825x + 1090x2 + 311x3 + 40x4 + 2x5
+
+    C46          87        C1                            1177 + 1750x + 987x2 + 265x3 + 35x4 + 2x5
+
+    C46          88        C1                            1192 + 1769x + 993x2 + 250x3 + 24x4
+
+    C46          89        Cs                            1239 + 1797x + 880x2 + 155x3 + 6x4
+
+    C46          90        C1                            1133 + 1604x + 804x2 + 159x3 + 8x4
+
+    C46          91        C2v                           1281 + 1908x + 1012x2 + 242x3 + 28x4 + 2x5
+
+    C46          92        C2v                           1245 + 1920x + 1138x2 + 318x3 + 40x4 + 2x5
+Symmetry 2020, 12, 1483                                                                               19 of 47
+
+
+
+                                              Table 1. Cont.
+
+  Fullerene Isomer        Symmetry Schlegel Diagram      ZZ Polynomial
+
+    C46          93        C1                            1146 + 1633x + 790x2 + 136x3 + 2x4
+
+    C46          94        C3                            1140 + 1683x + 903x2 + 201x3 + 12x4
+
+    C46          95        C2                            1172 + 1664x + 748x2 + 104x3
+
+    C46          96        C2                            1162 + 1609x + 692x2 + 87x3
+
+    C46          97        C2                            1224 + 1773x + 889x2 + 179x3 + 12x4
+
+    C46          98        C1                            1152 + 1639x + 834x2 + 166x3 + 8x4
+
+    C46          99        Cs                            1183 + 1782x + 1046x2 + 285x3 + 30x4
+
+    C46         100        C1                            1182 + 1763x + 1001x2 + 255x3 + 24x4
+
+    C46         101        C1                            1168 + 1710x + 931x2 + 217x3 + 17x4
+
+    C46         102        C1                            1208 + 1869x + 1195x2 + 404x3 + 73x4 + 5x5
+
+    C46         103        C1                            1154 + 1728x + 1021x2 + 284x3 + 32x4
+
+    C46         104        C2                            1112 + 1537x + 726x2 + 115x3
+
+    C46         105        C1                            1130 + 1602x + 826x2 + 182x3 + 16x4
+
+    C46         106        Cs                            1168 + 1696x + 895x2 + 198x3 + 12x4
+
+    C46         107        Cs                            1225 + 2011x + 1448x2 + 571x3 + 118x4 + 10x5
+
+    C46         108        Cs                            1218 + 2011x + 1460x2 + 582x3 + 122x4 + 10x5
+
+    C46         109        C2                            1222 + 1992x + 1394x2 + 526x3 + 104x4 + 8x5
+
+    C46         110        C1                            1113 + 1597x + 840x2 + 191x3 + 16x4
+
+    C46         111        C1                            1137 + 1623x + 861x2 + 202x3 + 20x4
+
+    C46         112        C2                            1070 + 1398x + 590x2 + 74x3
+
+    C46         113        C2                            1158 + 1690x + 969x2 + 279x3 + 44x4 + 3x5
+
+    C46         114        C1                            1106 + 1595x + 856x2 + 205x3 + 19x4
+
+    C46         115        C3                            1032 + 1356x + 567x2 + 75x3
+Symmetry 2020, 12, 1483                                                                               20 of 47
+
+
+
+                                              Table 1. Cont.
+
+  Fullerene Isomer        Symmetry Schlegel Diagram      ZZ Polynomial
+
+    C46         116        C2                            1106 + 1591x + 832x2 + 173x3 + 8x4
+
+    C48          1         C2                            1532 + 2348x + 1228x2 + 286x3 + 24x4
+
+    C48          2         D2                            2024 + 3428x + 1974x2 + 484x3 + 57x4
+
+    C48          3         C1                            1937 + 3482x + 2246x2 + 590x3 + 51x4
+
+    C48          4         Cs                            1935 + 3482x + 2236x2 + 580x3 + 48x4
+
+    C48          5         C2                            1912 + 3426x + 2177x2 + 558x3 + 47x4
+
+    C48          6         C1                            1736 + 2927x + 1731x2 + 428x3 + 43x4
+
+    C48          7         C1                            1763 + 3033x + 1883x2 + 506x3 + 53x4 + x5
+
+    C48          8         C1                            1835 + 3116x + 1813x2 + 402x3 + 27x4
+
+    C48          9         C1                            2083 + 3711x + 2258x2 + 527x3 + 36x4
+
+    C48          10        C1                            1818 + 3032x + 1750x2 + 405x3 + 30x4
+
+    C48          11        C1                            1826 + 3171x + 2003x2 + 554x3 + 57x4 + x5
+
+    C48          12        C1                            1832 + 3227x + 2087x2 + 611x3 + 83x4 + 5x5
+
+    C48          13        C1                            1616 + 2613x + 1461x2 + 326x3 + 21x4
+
+    C48          14        C2                            1678 + 2670x + 1401x2 + 300x3 + 28x4
+
+                                                         1709 + 3276x + 2670x2 + 1156x3 + 280x4 + 36x5 +
+    C48          15        D2h
+                                                         2x6
+
+    C48          16        D2                            1610 + 2820x + 1967x2 + 692x3 + 140x4 + 16x5 + x6
+
+    C48          17        C2v                           1807 + 3342x + 2428x2 + 828x3 + 130x4 + 8x5
+
+    C48          18        C1                            1645 + 2708x + 1584x2 + 374x3 + 29x4
+
+    C48          19        C1                            1722 + 2862x + 1701x2 + 423x3 + 37x4
+
+    C48          20        C1                            1744 + 2927x + 1757x2 + 438x3 + 38x4
+
+    C48          21        C1                            1904 + 3412x + 2323x2 + 753x3 + 119x4 + 8x5
+
+    C48          22        C1                            1750 + 2904x + 1725x2 + 430x3 + 39x4
+Symmetry 2020, 12, 1483                                                                               21 of 47
+
+
+
+                                              Table 1. Cont.
+
+  Fullerene Isomer        Symmetry Schlegel Diagram      ZZ Polynomial
+
+    C48          23        C1                            1655 + 2748x + 1636x2 + 436x3 + 55x4 + 3x5
+
+    C48          24        C2                            1882 + 3570x + 2754x2 + 1104x3 + 236x4 + 22x5
+
+    C48          25        C1                            1831 + 3184x + 2026x2 + 568x3 + 66x4 + 2x5
+
+    C48          26        C1                            1562 + 2470x + 1312x2 + 265x3 + 17x4
+
+    C48          27        C2                            1754 + 3060x + 2028x2 + 644x3 + 102x4 + 6x5
+
+    C48          28        C1                            1758 + 2894x + 1653x2 + 375x3 + 27x4
+
+    C48          29        C1                            1636 + 2622x + 1445x2 + 311x3 + 21x4
+
+    C48          30        C1                            1695 + 2805x + 1619x2 + 377x3 + 30x4
+
+    C48          31        Cs                            1776 + 3096x + 2008x2 + 612x3 + 91x4 + 6x5
+
+    C48          32        C2                            2074 + 3596x + 2186x2 + 554x3 + 48x4
+
+    C48          33        C1                            1867 + 3072x + 1748x2 + 402x3 + 30x4
+
+    C48          34        C1                            1863 + 3090x + 1764x2 + 398x3 + 28x4
+
+    C48          35        C1                            1784 + 2899x + 1607x2 + 347x3 + 26x4
+
+    C48          36        C1                            1755 + 2839x + 1587x2 + 369x3 + 34x4
+
+    C48          37        C2                            1853 + 3132x + 1897x2 + 476x3 + 38x4
+
+    C48          38        C1                            1794 + 3101x + 2039x2 + 594x3 + 64x4
+
+    C48          39        Cs                            1808 + 2974x + 1725x2 + 384x3 + 20x4
+
+    C48          40        C2                            1952 + 3374x + 2124x2 + 570x3 + 52x4
+
+    C48          41        D2h                           1865 + 3368x + 2394x2 + 772x3 + 94x4
+
+    C48          42        C1                            1810 + 3156x + 2129x2 + 664x3 + 80x4
+
+    C48          43        C2                            1922 + 3434x + 2331x2 + 710x3 + 82x4
+
+    C48          44        C1                            1796 + 3032x + 1910x2 + 533x3 + 53x4
+
+    C48          45        C2                            1861 + 3260x + 2194x2 + 678x3 + 85x4
+Symmetry 2020, 12, 1483                                                                               22 of 47
+
+
+
+                                              Table 1. Cont.
+
+  Fullerene Isomer        Symmetry Schlegel Diagram      ZZ Polynomial
+
+    C48          46        C2                            1720 + 2852x + 1746x2 + 462x3 + 46x4
+
+    C48          47        C1                            1830 + 3107x + 1945x2 + 530x3 + 55x4 + x5
+
+    C48          48        C1                            1661 + 2636x + 1457x2 + 308x3 + 17x4
+
+    C48          49        C1                            1723 + 2784x + 1531x2 + 325x3 + 21x4
+
+    C48          50        C1                            1730 + 2783x + 1554x2 + 338x3 + 19x4
+
+    C48          51        C1                            1776 + 3044x + 2035x2 + 689x3 + 120x4 + 8x5
+
+    C48          52        C1                            1719 + 2786x + 1585x2 + 363x3 + 25x4
+
+    C48          53        C1                            1638 + 2578x + 1435x2 + 331x3 + 27x4
+
+    C48          54        C1                            1744 + 2989x + 1916x2 + 550x3 + 65x4 + 2x5
+
+    C48          55        C1                            1748 + 3046x + 2017x2 + 604x3 + 68x4
+
+    C48          56        C2v                           1824 + 3252x + 2209x2 + 680x3 + 75x4
+
+    C48          57        C1                            1821 + 3063x + 1764x2 + 387x3 + 24x4
+
+    C48          58        C2                            1755 + 2948x + 1872x2 + 564x3 + 86x4 + 6x5
+
+    C48          59        C2                            1651 + 2640x + 1442x2 + 298x3 + 18x4
+
+    C48          60        C1                            1772 + 2991x + 1932x2 + 608x3 + 96x4 + 6x5
+
+    C48          61        C2                            1609 + 2428x + 1208x2 + 240x3 + 25x4
+
+    C48          62        Cs                            1739 + 2864x + 1697x2 + 426x3 + 36x4
+
+    C48          63        C2                            1718 + 2788x + 1665x2 + 460x3 + 58x4 + 2x5
+
+    C48          64        C2                            1556 + 2408x + 1280x2 + 266x3 + 19x4
+
+    C48          65        C1                            1621 + 2600x + 1497x2 + 361x3 + 29x4
+
+    C48          66        C1                            1581 + 2474x + 1322x2 + 270x3 + 15x4
+
+    C48          67        C1                            1605 + 2475x + 1286x2 + 250x3 + 14x4
+
+    C48          68        C2                            1561 + 2470x + 1358x2 + 294x3 + 20x4
+Symmetry 2020, 12, 1483                                                                               23 of 47
+
+
+
+                                              Table 1. Cont.
+
+  Fullerene Isomer        Symmetry Schlegel Diagram      ZZ Polynomial
+
+    C48          69        C1                            1640 + 2636x + 1453x2 + 320x3 + 24x4
+
+    C48          70        C2                            1486 + 2246x + 1083x2 + 164x3 + 4x4
+
+    C48          71        C1                            1521 + 2259x + 1104x2 + 197x3 + 11x4
+
+    C48          72        C1                            1526 + 2245x + 1058x2 + 161x3 + x4
+
+    C48          73        C1                            1537 + 2352x + 1270x2 + 288x3 + 24x4
+
+    C48          74        Cs                            1590 + 2482x + 1348x2 + 298x3 + 21x4
+
+    C48          75        Cs                            1507 + 2261x + 1157x2 + 236x3 + 16x4
+
+    C48          76        C2                            1785 + 2952x + 1693x2 + 396x3 + 34x4
+
+    C48          77        C1                            1699 + 2673x + 1421x2 + 287x3 + 16x4
+
+    C48          78        C2                            1733 + 2838x + 1677x2 + 440x3 + 52x4 + 2x5
+
+    C48          79        C1                            1696 + 2766x + 1613x2 + 410x3 + 46x4 + 2x5
+
+    C48          80        C2h                           1732 + 2936x + 1898x2 + 560x3 + 66x4
+
+    C48          81        C2                            1736 + 2888x + 1797x2 + 492x3 + 50x4
+
+    C48          82        C2                            1724 + 2896x + 1868x2 + 546x3 + 61x4
+
+    C48          83        C2                            1717 + 3012x + 2157x2 + 758x3 + 114x4 + 2x5
+
+    C48          84        C2                            1609 + 2558x + 1442x2 + 318x3 + 20x4
+
+    C48          85        C1                            1634 + 2629x + 1574x2 + 413x3 + 42x4
+
+    C48          86        C1                            1567 + 2483x + 1465x2 + 384x3 + 42x4 + x5
+
+    C48          87        C1                            1658 + 2712x + 1674x2 + 463x3 + 49x4
+
+    C48          88        C1                            1566 + 2479x + 1455x2 + 377x3 + 38x4
+
+    C48          89        Cs                            1593 + 2527x + 1419x2 + 325x3 + 25x4
+
+    C48          90        C1                            1576 + 2437x + 1307x2 + 254x3 + 5x4
+
+    C48          91        C1                            1653 + 2858x + 2028x2 + 722x3 + 117x4 + 5x5
+Symmetry 2020, 12, 1483                                                                               24 of 47
+
+
+
+                                              Table 1. Cont.
+
+  Fullerene Isomer        Symmetry Schlegel Diagram      ZZ Polynomial
+
+    C48          92        C1                            1671 + 2855x + 1911x2 + 601x3 + 74x4
+
+    C48          93        C1                            1544 + 2450x + 1454x2 + 377x3 + 37x4 + x5
+
+    C48          94        C1                            1616 + 2650x + 1624x2 + 446x3 + 47x4
+
+    C48          95        C2                            1669 + 2848x + 1876x2 + 574x3 + 70x4
+
+    C48          96        Cs                            1616 + 2588x + 1451x2 + 312x3 + 18x4
+
+    C48          97        C2                            1662 + 2786x + 1742x2 + 484x3 + 52x4
+
+    C48          98        C1                            1617 + 2528x + 1324x2 + 248x3 + 10x4
+
+    C48          99        C1                            1586 + 2481x + 1381x2 + 318x3 + 25x4
+
+    C48         100        C1                            1614 + 2547x + 1417x2 + 328x3 + 27x4
+
+    C48         101        C1                            1574 + 2423x + 1284x2 + 273x3 + 21x4
+
+    C48         102        C1                            1550 + 2417x + 1371x2 + 342x3 + 40x4 + 2x5
+
+    C48         103        C1                            1622 + 2599x + 1502x2 + 358x3 + 27x4
+
+    C48         104        C1                            1548 + 2467x + 1467x2 + 386x3 + 38x4
+
+    C48         105        C1                            1550 + 2450x + 1375x2 + 322x3 + 28x4
+
+    C48         106        C1                            1586 + 2616x + 1694x2 + 530x3 + 75x4 + 3x5
+
+    C48         107        C2                            1572 + 2352x + 1131x2 + 194x3 + 12x4
+
+    C48         108        C1                            1665 + 2791x + 1867x2 + 654x3 + 121x4 + 8x5
+
+    C48         109        C1                            1753 + 2875x + 1676x2 + 413x3 + 40x4 + x5
+
+    C48         110        C1                            1617 + 2613x + 1612x2 + 495x3 + 78x4 + 5x5
+
+    C48         111        C1                            1648 + 2762x + 1831x2 + 626x3 + 113x4 + 8x5
+
+    C48         112        C1                            1586 + 2450x + 1278x2 + 258x3 + 16x4
+
+    C48         113        C1                            1652 + 2669x + 1580x2 + 424x3 + 47x4
+
+    C48         114        C1                            1605 + 2455x + 1262x2 + 248x3 + 14x4
+Symmetry 2020, 12, 1483                                                                               25 of 47
+
+
+
+                                              Table 1. Cont.
+
+  Fullerene Isomer        Symmetry Schlegel Diagram      ZZ Polynomial
+
+    C48         115        C2                            1648 + 2612x + 1462x2 + 348x3 + 38x4 + 2x5
+
+    C48         116        C1                            1574 + 2420x + 1299x2 + 285x3 + 23x4 + x5
+
+    C48         117        C1                            1552 + 2412x + 1342x2 + 314x3 + 24x4
+
+    C48         118        C1                            1563 + 2456x + 1430x2 + 380x3 + 42x4 + x5
+
+    C48         119        C1                            1535 + 2354x + 1255x2 + 276x3 + 23x4
+
+    C48         120        C1                            1637 + 2577x + 1417x2 + 322x3 + 26x4
+
+    C48         121        C1                            1634 + 2710x + 1771x2 + 582x3 + 93x4 + 5x5
+
+    C48         122        C2                            1654 + 2656x + 1512x2 + 356x3 + 29x4
+
+    C48         123        C1                            1670 + 2690x + 1539x2 + 382x3 + 39x4 + x5
+
+    C48         124        C1                            1492 + 2257x + 1178x2 + 252x3 + 24x4 + x5
+
+    C48         125        C2                            1536 + 2394x + 1288x2 + 278x3 + 22x4
+
+    C48         126        C1                            1611 + 2571x + 1414x2 + 299x3 + 18x4
+
+    C48         127        C1                            1544 + 2482x + 1499x2 + 416x3 + 46x4
+
+    C48         128        C1                            1584 + 2525x + 1452x2 + 359x3 + 33x4
+
+    C48         129        C1                            1446 + 2138x + 1049x2 + 185x3 + 7x4
+
+    C48         130        C1                            1648 + 2666x + 1588x2 + 407x3 + 38x4
+
+    C48         131        C1                            1594 + 2553x + 1520x2 + 389x3 + 35x4
+
+    C48         132        C1                            1572 + 2338x + 1118x2 + 166x3 + 2x4
+
+    C48         133        C1                            1674 + 2817x + 1849x2 + 574x3 + 73x4
+
+    C48         134        C2                            1672 + 2698x + 1561x2 + 374x3 + 31x4
+
+    C48         135        C1                            1616 + 2668x + 1689x2 + 490x3 + 55x4
+
+    C48         136        Cs                            1678 + 2731x + 1596x2 + 387x3 + 31x4
+Symmetry 2020, 12, 1483                                                                               26 of 47
+
+
+
+                                              Table 1. Cont.
+
+  Fullerene Isomer        Symmetry Schlegel Diagram      ZZ Polynomial
+
+    C48         137        C2                            1637 + 2646x + 1571x2 + 400x3 + 36x4
+
+    C48         138        C2v                           1702 + 2936x + 2005x2 + 650x3 + 85x4
+
+    C48         139        C1                            1578 + 2550x + 1575x2 + 439x3 + 46x4
+
+    C48         140        C1                            1600 + 2605x + 1598x2 + 445x3 + 53x4 + 2x5
+
+    C48         141        Cs                            1565 + 2542x + 1608x2 + 492x3 + 70x4 + 3x5
+
+    C48         142        Cs                            1570 + 2358x + 1158x2 + 200x3 + 5x4
+
+    C48         143        C1                            1812 + 3164x + 2170x2 + 716x3 + 101x4 + 2x5
+
+    C48         144        D2                            1892 + 3172x + 1873x2 + 448x3 + 35x4
+
+    C48         145        C1                            1544 + 2407x + 1310x2 + 271x3 + 13x4
+
+    C48         146        C1                            1631 + 2657x + 1574x2 + 400x3 + 37x4
+
+    C48         147        C1                            1521 + 2221x + 1016x2 + 146x3
+
+    C48         148        Cs                            1626 + 2701x + 1673x2 + 463x3 + 51x4
+
+    C48         149        C1                            1598 + 2680x + 1755x2 + 544x3 + 68x4
+
+    C48         150        C1                            1606 + 2710x + 1792x2 + 564x3 + 72x4
+
+    C48         151        C1                            1482 + 2208x + 1091x2 + 183x3 + 2x4
+
+    C48         152        C2                            1609 + 2672x + 1703x2 + 510x3 + 64x4
+
+    C48         153        C2                            1660 + 2754x + 1680x2 + 448x3 + 44x4
+
+    C48         154        C1                            1579 + 2397x + 1219x2 + 246x3 + 17x4
+
+    C48         155        C1                            1554 + 2351x + 1188x2 + 233x3 + 15x4
+
+    C48         156        C1                            1541 + 2422x + 1354x2 + 304x3 + 19x4
+
+    C48         157        C2                            1685 + 2660x + 1487x2 + 356x3 + 33x4
+
+    C48         158        C2                            1502 + 2332x + 1341x2 + 320x3 + 21x4
+
+    C48         159        C1                            1562 + 2478x + 1481x2 + 405x3 + 52x4 + 3x5
+
+    C48         160        C2                            1702 + 3102x + 2477x2 + 1068x3 + 239x4 + 22x5
+Symmetry 2020, 12, 1483                                                                               27 of 47
+
+
+
+                                              Table 1. Cont.
+
+  Fullerene Isomer        Symmetry Schlegel Diagram      ZZ Polynomial
+
+    C48         161        C2                            1722 + 3140x + 2491x2 + 1082x3 + 255x4 + 26x5
+
+    C48         162        C1                            1562 + 2559x + 1674x2 + 532x3 + 78x4 + 4x5
+
+    C48         163        C2                            1654 + 2868x + 2067x2 + 770x3 + 147x4 + 12x5
+
+    C48         164        C1                            1606 + 2555x + 1492x2 + 375x3 + 36x4 + x5
+
+    C48         165        C1                            1516 + 2406x + 1421x2 + 360x3 + 30x4
+
+    C48         166        C2                            1583 + 2670x + 1859x2 + 714x3 + 165x4 + 20x5 + x6
+
+    C48         167        C1                            1495 + 2374x + 1431x2 + 400x3 + 49x4 + 2x5
+
+    C48         168        Cs                            1568 + 2584x + 1738x2 + 623x3 + 125x4 + 10x5
+
+    C48         169        D2                            1532 + 2384x + 1403x2 + 384x3 + 49x4
+
+    C48         170        C2                            1576 + 2662x + 1915x2 + 786x3 + 196x4 + 24x5 + x6
+
+    C48         171        C2                            1513 + 2440x + 1517x2 + 424x3 + 44x4
+
+    C48         172        C1                            1544 + 2392x + 1351x2 + 317x3 + 23x4
+
+    C48         173        C1                            1611 + 2700x + 1843x2 + 645x3 + 115x4 + 8x5
+
+    C48         174        C1                            1526 + 2284x + 1167x2 + 220x3 + 11x4
+
+    C48         175        C2                            1590 + 2582x + 1655x2 + 528x3 + 87x4 + 6x5
+
+    C48         176        C1                            1520 + 2366x + 1370x2 + 344x3 + 31x4
+
+    C48         177        C2                            1584 + 2518x + 1497x2 + 400x3 + 46x4
+
+    C48         178        C1                            1494 + 2239x + 1160x2 + 226x3 + 13x4
+
+    C48         179        C1                            1477 + 2175x + 1088x2 + 195x3 + 8x4
+
+    C48         180        C2                            1581 + 2586x + 1687x2 + 550x3 + 91x4 + 6x5
+
+    C48         181        C1                            1556 + 2365x + 1257x2 + 253x3 + 13x4
+
+    C48         182        C1                            1596 + 2498x + 1419x2 + 336x3 + 30x4 + x5
+
+    C48         183        C2                            1508 + 2350x + 1345x2 + 330x3 + 29x4
+
+    C48         184        Cs                            1559 + 2427x + 1364x2 + 308x3 + 20x4
+Symmetry 2020, 12, 1483                                                                               28 of 47
+
+
+
+                                              Table 1. Cont.
+
+  Fullerene Isomer        Symmetry Schlegel Diagram      ZZ Polynomial
+
+    C48         185        C2                            1502 + 2380x + 1424x2 + 384x3 + 40x4
+
+                                                         1666 + 2992x + 2424x2 + 1184x3 + 365x4 + 60x5 +
+    C48         186        D6d
+                                                         4x6
+
+    C48         187        Cs                            1497 + 2399x + 1467x2 + 431x3 + 63x4 + 4x5
+
+    C48         188        D3                            1575 + 2710x + 1914x2 + 724x3 + 157x4 + 18x5 + x6
+
+    C48         189        D6d                           1782 + 2672x + 1268x2 + 216x3 + 12x4
+
+    C48         190        C2                            1644 + 2548x + 1369x2 + 292x3 + 24x4
+
+    C48         191        C2                            1621 + 2638x + 1653x2 + 484x3 + 65x4 + 2x5
+
+    C48         192        C2                            1510 + 2356x + 1380x2 + 352x3 + 31x4
+
+    C48         193        C1                            1532 + 2410x + 1427x2 + 376x3 + 39x4
+
+    C48         194        C2                            1466 + 2192x + 1157x2 + 234x3 + 9x4
+
+    C48         195        C1                            1460 + 2216x + 1180x2 + 239x3 + 8x4
+
+    C48         196        C1                            1560 + 2636x + 1781x2 + 578x3 + 77x4
+
+    C48         197        Cs                            1585 + 2711x + 1908x2 + 685x3 + 117x4 + 6x5
+
+    C48         198        D2                            1576 + 2536x + 1563x2 + 444x3 + 53x4
+
+    C48         199        C2                            1568 + 2660x + 1802x2 + 588x3 + 79x4
+
+    C50          1         D5h                           3376 + 6310x + 3785x2 + 730x3
+
+    C50          2         C2                            2105 + 3618x + 2292x2 + 732x3 + 119x4 + 8x5
+
+    C50          3         D3h                           3276 + 6624x + 4932x2 + 1734x3 + 303x4 + 18x5
+
+    C50          4         Cs                            2293 + 4192x + 2788x2 + 771x3 + 73x4
+
+    C50          5         Cs                            2263 + 4039x + 2551x2 + 638x3 + 50x4
+
+    C50          6         C2                            2342 + 4116x + 2358x2 + 429x3
+
+    C50          7         C1                            2579 + 5123x + 3904x2 + 1399x3 + 223x4 + 12x5
+
+    C50          8         Cs                            2330 + 4211x + 2698x2 + 697x3 + 59x4
+
+    C50          9         C1                            2468 + 4452x + 2801x2 + 720x3 + 70x4 + 2x5
+Symmetry 2020, 12, 1483                                                                               29 of 47
+
+
+
+                                              Table 1. Cont.
+
+  Fullerene Isomer        Symmetry Schlegel Diagram      ZZ Polynomial
+
+    C50          10        C1                            2432 + 4332x + 2650x2 + 636x3 + 49x4
+
+    C50          11        C1                            2663 + 5030x + 3395x2 + 988x3 + 117x4 + 3x5
+
+    C50          12        C1                            2403 + 4233x + 2563x2 + 608x3 + 44x4
+
+    C50          13        C2v                           2719 + 5606x + 4601x2 + 1896x3 + 359x4 + 22x5
+
+    C50          14        C1                            2515 + 4751x + 3320x2 + 1068x3 + 154x4 + 7x5
+
+    C50          15        C1                            2293 + 4116x + 2647x2 + 734x3 + 80x4 + 2x5
+
+    C50          16        C1                            2320 + 4262x + 2922x2 + 969x3 + 160x4 + 11x5
+
+    C50          17        C1                            2152 + 3689x + 2176x2 + 530x3 + 52x4
+
+    C50          18        C2                            2340 + 4308x + 2924x2 + 878x3 + 114x4 + 5x5
+
+    C50          19        C1                            2201 + 3825x + 2376x2 + 624x3 + 64x4 + 2x5
+
+    C50          20        C1                            2326 + 4180x + 2738x2 + 776x3 + 85x4 + 3x5
+
+    C50          21        C1                            2316 + 4144x + 2697x2 + 780x3 + 102x4 + 5x5
+
+    C50          22        C1                            2541 + 4820x + 3478x2 + 1222x3 + 216x4 + 16x5
+
+    C50          23        C1                            2348 + 4306x + 2998x2 + 993x3 + 159x4 + 10x5
+
+    C50          24        C2                            2431 + 4644x + 3365x2 + 1142x3 + 172x4 + 8x5
+
+    C50          25        C1                            2335 + 4348x + 3073x2 + 1034x3 + 166x4 + 10x5
+
+    C50          26        C1                            2488 + 4689x + 3338x2 + 1138x3 + 189x4 + 12x5
+
+    C50          27        C2                            2278 + 4137x + 2767x2 + 870x3 + 141x4 + 10x5
+
+    C50          28        C1                            2162 + 3789x + 2384x2 + 656x3 + 77x4 + 2x5
+
+    C50          29        C1                            2258 + 4014x + 2665x2 + 826x3 + 119x4 + 6x5
+
+    C50          30        C1                            2252 + 3956x + 2551x2 + 761x3 + 109x4 + 6x5
+
+    C50          31        C1                            2206 + 3752x + 2252x2 + 567x3 + 60x4 + 3x5
+
+    C50          32        Cs                            2243 + 3835x + 2234x2 + 490x3 + 28x4
+
+    C50          33        Cs                            2277 + 3895x + 2334x2 + 568x3 + 47x4
+Symmetry 2020, 12, 1483                                                                               30 of 47
+
+
+
+                                              Table 1. Cont.
+
+  Fullerene Isomer        Symmetry Schlegel Diagram      ZZ Polynomial
+
+    C50          34        C1                            2468 + 4323x + 2617x2 + 643x3 + 56x4 + x5
+
+    C50          35        C1                            2478 + 4335x + 2617x2 + 621x3 + 44x4
+
+    C50          36        C1                            2387 + 4239x + 2685x2 + 712x3 + 69x4 + x5
+
+    C50          37        C1                            2571 + 4598x + 2958x2 + 832x3 + 94x4 + 2x5
+
+    C50          38        C1                            2565 + 4790x + 3337x2 + 1062x3 + 148x4 + 6x5
+
+    C50          39        C1                            2355 + 4124x + 2608x2 + 683x3 + 59x4
+
+    C50          40        C1                            2306 + 4144x + 2796x2 + 827x3 + 89x4
+
+    C50          41        C1                            2383 + 4281x + 2841x2 + 863x3 + 114x4 + 3x5
+
+    C50          42        Cs                            2304 + 4058x + 2626x2 + 728x3 + 70x4
+
+    C50          43        C2v                           2436 + 4474x + 3058x2 + 902x3 + 96x4 + 2x5
+
+    C50          44        C1                            2374 + 4188x + 2708x2 + 755x3 + 75x4
+
+    C50          45        C1                            2592 + 4824x + 3335x2 + 1049x3 + 142x4 + 6x5
+
+    C50          46        C1                            2374 + 4337x + 3039x2 + 1003x3 + 154x4 + 8x5
+
+    C50          47        C1                            2326 + 4117x + 2676x2 + 753x3 + 79x4
+
+    C50          48        C1                            2253 + 3799x + 2163x2 + 457x3 + 22x4
+
+    C50          49        C1                            2174 + 3619x + 2107x2 + 504x3 + 44x4
+
+    C50          50        C1                            2306 + 4133x + 2834x2 + 958x3 + 167x4 + 12x5
+
+    C50          51        C1                            2402 + 4345x + 2912x2 + 879x3 + 112x4 + 5x5
+
+    C50          52        C1                            2444 + 4609x + 3494x2 + 1383x3 + 287x4 + 23x5
+
+    C50          53        C1                            2364 + 4355x + 3100x2 + 1059x3 + 172x4 + 10x5
+
+    C50          54        C1                            2264 + 3964x + 2515x2 + 671x3 + 60x4
+
+    C50          55        C1                            2498 + 4952x + 4040x2 + 1696x3 + 359x4 + 29x5
+
+    C50          56        C1                            2308 + 4050x + 2491x2 + 642x3 + 65x4 + 2x5
+
+    C50          57        C1                            2500 + 4587x + 3095x2 + 912x3 + 107x4 + 4x5
+Symmetry 2020, 12, 1483                                                                               31 of 47
+
+
+
+                                              Table 1. Cont.
+
+  Fullerene Isomer        Symmetry Schlegel Diagram      ZZ Polynomial
+
+    C50          58        C1                            2556 + 4922x + 3751x2 + 1425x3 + 269x4 + 18x5
+
+    C50          59        C1                            2412 + 4516x + 3244x2 + 1113x3 + 181x4 + 10x5
+
+    C50          60        C1                            2320 + 4104x + 2573x2 + 645x3 + 54x4 + x5
+
+    C50          61        C2                            2630 + 5113x + 3759x2 + 1252x3 + 170x4 + 6x5
+
+    C50          62        C1                            2344 + 4181x + 2730x2 + 783x3 + 91x4 + 3x5
+
+    C50          63        C1                            2268 + 4012x + 2675x2 + 829x3 + 119x4 + 6x5
+
+    C50          64        C2                            2157 + 3610x + 2141x2 + 531x3 + 57x4 + 3x5
+
+    C50          65        C1                            2314 + 4006x + 2426x2 + 598x3 + 50x4
+
+    C50          66        C1                            2439 + 4464x + 3072x2 + 966x3 + 130x4 + 5x5
+
+    C50          67        C2                            2959 + 5671x + 3988x2 + 1281x3 + 187x4 + 8x5
+
+    C50          68        C1                            2282 + 4014x + 2623x2 + 826x3 + 132x4 + 7x5
+
+    C50          69        Cs                            2496 + 4519x + 3030x2 + 917x3 + 108x4
+
+    C50          70        C1                            2332 + 4137x + 2704x2 + 804x3 + 102x4 + 3x5
+
+    C50          71        C1                            2332 + 4083x + 2469x2 + 590x3 + 46x4 + x5
+
+    C50          72        Cs                            2352 + 4216x + 2805x2 + 826x3 + 90x4
+
+    C50          73        C1                            2383 + 4293x + 2909x2 + 943x3 + 147x4 + 8x5
+
+    C50          74        C2                            2088 + 3582x + 2257x2 + 640x3 + 81x4 + 5x5
+
+    C50          75        C1                            2204 + 3755x + 2242x2 + 545x3 + 45x4
+
+    C50          76        C1                            2196 + 3735x + 2220x2 + 525x3 + 38x4
+
+    C50          77        C1                            2182 + 3676x + 2192x2 + 548x3 + 49x4
+
+    C50          78        C2                            2120 + 3632x + 2201x2 + 564x3 + 57x4 + x5
+
+    C50          79        C1                            2250 + 3908x + 2365x2 + 587x3 + 54x4 + x5
+
+    C50          80        C2                            1983 + 3241x + 1767x2 + 351x3 + 16x4
+
+    C50          81        C1                            2043 + 3329x + 1860x2 + 421x3 + 39x4 + 2x5
+Symmetry 2020, 12, 1483                                                                               32 of 47
+
+
+
+                                              Table 1. Cont.
+
+  Fullerene Isomer        Symmetry Schlegel Diagram      ZZ Polynomial
+
+    C50          82        C1                            2069 + 3457x + 2120x2 + 594x3 + 76x4 + 4x5
+
+    C50          83        C1                            2090 + 3508x + 2171x2 + 631x3 + 92x4 + 6x5
+
+    C50          84        C1                            2093 + 3408x + 1874x2 + 393x3 + 23x4
+
+    C50          85        C1                            2124 + 3601x + 2236x2 + 621x3 + 70x4
+
+    C50          86        Cs                            2214 + 3761x + 2183x2 + 474x3 + 23x4
+
+    C50          87        C1                            2089 + 3527x + 2174x2 + 607x3 + 81x4 + 5x5
+
+    C50          88        Cs                            2120 + 3607x + 2281x2 + 669x3 + 83x4
+
+    C50          89        C1                            2067 + 3410x + 1934x2 + 432x3 + 31x4
+
+    C50          90        C1                            2052 + 3274x + 1700x2 + 309x3 + 14x4
+
+    C50          91        Cs                            2106 + 3499x + 2071x2 + 523x3 + 49x4
+
+    C50          92        Cs                            2240 + 3773x + 2141x2 + 446x3 + 21x4
+
+    C50          93        C2                            2450 + 4370x + 2767x2 + 732x3 + 69x4 + x5
+
+    C50          94        C1                            2262 + 3844x + 2249x2 + 523x3 + 40x4
+
+    C50          95        C2                            2264 + 3806x + 2145x2 + 443x3 + 21x4
+
+    C50          96        C1                            2299 + 3902x + 2337x2 + 586x3 + 52x4
+
+    C50          97        C1                            2215 + 3793x + 2354x2 + 607x3 + 53x4
+
+    C50          98        C1                            2206 + 3826x + 2464x2 + 677x3 + 62x4
+
+    C50          99        C1                            2231 + 3775x + 2286x2 + 555x3 + 40x4
+
+    C50         100        Cs                            2208 + 3848x + 2523x2 + 726x3 + 73x4
+
+    C50         101        C1                            2101 + 3573x + 2254x2 + 617x3 + 61x4
+
+    C50         102        C1                            2104 + 3514x + 2097x2 + 512x3 + 42x4
+
+    C50         103        C1                            2110 + 3521x + 2061x2 + 480x3 + 30x4
+
+    C50         104        C1                            2116 + 3710x + 2523x2 + 800x3 + 103x4 + 2x5
+
+    C50         105        C1                            2163 + 3883x + 2771x2 + 985x3 + 172x4 + 11x5
+Symmetry 2020, 12, 1483                                                                               33 of 47
+
+
+
+                                              Table 1. Cont.
+
+  Fullerene Isomer        Symmetry Schlegel Diagram      ZZ Polynomial
+
+    C50         106        C1                            2268 + 4043x + 2705x2 + 822x3 + 110x4 + 6x5
+
+    C50         107        C1                            2250 + 4144x + 3083x2 + 1169x3 + 226x4 + 18x5
+
+    C50         108        C2                            2168 + 3905x + 2759x2 + 956x3 + 164x4 + 11x5
+
+    C50         109        C1                            2142 + 3643x + 2243x2 + 585x3 + 53x4
+
+    C50         110        C1                            2305 + 4211x + 2991x2 + 1039x3 + 181x4 + 12x5
+
+    C50         111        C1                            2277 + 4183x + 3038x2 + 1094x3 + 197x4 + 14x5
+
+    C50         112        C1                            2149 + 3619x + 2142x2 + 503x3 + 37x4
+
+    C50         113        C1                            2281 + 3947x + 2427x2 + 608x3 + 53x4 + 2x5
+
+    C50         114        C1                            2235 + 3945x + 2637x2 + 803x3 + 101x4 + 2x5
+
+    C50         115        C1                            2167 + 3802x + 2471x2 + 693x3 + 69x4
+
+    C50         116        C2                            2211 + 3961x + 2676x2 + 817x3 + 108x4 + 5x5
+
+    C50         117        C1                            2129 + 3674x + 2353x2 + 661x3 + 68x4
+
+    C50         118        C1                            2161 + 3634x + 2153x2 + 505x3 + 36x4
+
+    C50         119        C1                            2156 + 3633x + 2202x2 + 549x3 + 45x4
+
+    C50         120        C1                            2136 + 3661x + 2346x2 + 670x3 + 78x4 + 2x5
+
+    C50         121        C1                            2148 + 3856x + 2778x2 + 1008x3 + 184x4 + 13x5
+
+    C50         122        C1                            2119 + 3712x + 2549x2 + 879x3 + 161x4 + 13x5
+
+    C50         123        C1                            2055 + 3458x + 2149x2 + 579x3 + 60x4 + 2x5
+
+    C50         124        C1                            2166 + 3645x + 2149x2 + 501x3 + 32x4
+
+    C50         125        C2v                           2491 + 4304x + 2508x2 + 564x3 + 40x4
+
+    C50         126        C1                            2141 + 3517x + 1995x2 + 451x3 + 33x4
+
+    C50         127        C1                            2132 + 3546x + 2134x2 + 574x3 + 70x4 + 3x5
+
+    C50         128        C1                            2108 + 3496x + 2076x2 + 547x3 + 69x4 + 3x5
+
+    C50         129        C1                            2200 + 3658x + 2104x2 + 488x3 + 38x4
+Symmetry 2020, 12, 1483                                                                               34 of 47
+
+
+
+                                              Table 1. Cont.
+
+  Fullerene Isomer        Symmetry Schlegel Diagram      ZZ Polynomial
+
+    C50         130        C1                            2143 + 3600x + 2175x2 + 575x3 + 61x4
+
+    C50         131        C1                            2226 + 3693x + 2021x2 + 375x3 + 8x4
+
+    C50         132        C1                            2242 + 3905x + 2518x2 + 752x3 + 104x4 + 5x5
+
+    C50         133        C1                            2142 + 3619x + 2214x2 + 578x3 + 54x4
+
+    C50         134        C1                            2261 + 3828x + 2254x2 + 538x3 + 44x4
+
+    C50         135        C1                            2135 + 3707x + 2481x2 + 815x3 + 135x4 + 9x5
+
+    C50         136        C1                            2171 + 3643x + 2161x2 + 547x3 + 58x4 + 2x5
+
+    C50         137        C1                            2141 + 3679x + 2372x2 + 714x3 + 96x4 + 4x5
+
+    C50         138        C2                            2281 + 4019x + 2593x2 + 764x3 + 107x4 + 6x5
+
+    C50         139        C1                            2144 + 3672x + 2338x2 + 682x3 + 91x4 + 4x5
+
+    C50         140        C1                            2172 + 3694x + 2310x2 + 650x3 + 80x4 + 3x5
+
+    C50         141        C1                            2154 + 3673x + 2306x2 + 648x3 + 79x4 + 3x5
+
+    C50         142        C1                            2229 + 3844x + 2433x2 + 688x3 + 84x4 + 3x5
+
+    C50         143        C1                            2103 + 3508x + 2050x2 + 470x3 + 32x4
+
+    C50         144        C1                            2025 + 3310x + 1911x2 + 445x3 + 32x4
+
+    C50         145        C1                            2054 + 3424x + 2058x2 + 536x3 + 59x4 + 2x5
+
+    C50         146        C1                            2078 + 3434x + 1984x2 + 446x3 + 25x4
+
+    C50         147        C1                            2051 + 3425x + 2060x2 + 527x3 + 50x4
+
+    C50         148        C1                            2107 + 3455x + 1905x2 + 386x3 + 20x4
+
+    C50         149        C1                            2107 + 3571x + 2118x2 + 497x3 + 33x4
+
+    C50         150        C1                            2013 + 3352x + 2013x2 + 516x3 + 49x4 + x5
+
+    C50         151        C1                            2177 + 3764x + 2315x2 + 597x3 + 61x4 + 3x5
+
+    C50         152        C1                            2070 + 3505x + 2143x2 + 577x3 + 69x4 + 3x5
+
+    C50         153        C1                            2102 + 3832x + 2844x2 + 1113x3 + 233x4 + 20x5
+Symmetry 2020, 12, 1483                                                                               35 of 47
+
+
+
+                                              Table 1. Cont.
+
+  Fullerene Isomer        Symmetry Schlegel Diagram      ZZ Polynomial
+
+    C50         154        C1                            2121 + 3726x + 2481x2 + 790x3 + 124x4 + 8x5
+
+    C50         155        C1                            1998 + 3325x + 1963x2 + 490x3 + 45x4
+
+    C50         156        C2                            2153 + 3817x + 2490x2 + 747x3 + 105x4 + 5x5
+
+    C50         157        C3v                           2160 + 3678x + 2040x2 + 354x3
+
+    C50         158        Cs                            2153 + 3881x + 2724x2 + 966x3 + 180x4 + 14x5
+
+    C50         159        C1                            2093 + 3367x + 1778x2 + 330x3 + 11x4
+
+    C50         160        C1                            2164 + 3550x + 1919x2 + 367x3 + 13x4
+
+    C50         161        C1                            2157 + 3628x + 2145x2 + 545x3 + 62x4 + 4x5
+
+    C50         162        Cs                            2166 + 3689x + 2250x2 + 614x3 + 83x4 + 6x5
+
+    C50         163        C1                            2304 + 4148x + 2869x2 + 962x3 + 163x4 + 11x5
+
+    C50         164        C1                            2192 + 3869x + 2618x2 + 844x3 + 131x4 + 7x5
+
+    C50         165        C1                            2188 + 3703x + 2225x2 + 538x3 + 39x4
+
+    C50         166        C1                            2241 + 4003x + 2778x2 + 935x3 + 152x4 + 8x5
+
+    C50         167        C2                            2334 + 4150x + 2718x2 + 790x3 + 102x4 + 6x5
+
+    C50         168        Cs                            2300 + 3906x + 2342x2 + 553x3 + 35x4
+
+    C50         169        C1                            2112 + 3539x + 2144x2 + 542x3 + 46x4
+
+    C50         170        C1                            2106 + 3603x + 2316x2 + 666x3 + 73x4
+
+    C50         171        C1                            2198 + 3763x + 2314x2 + 576x3 + 43x4
+
+    C50         172        C1                            2247 + 4072x + 2912x2 + 1023x3 + 176x4 + 12x5
+
+    C50         173        C1                            2233 + 4009x + 2798x2 + 933x3 + 145x4 + 8x5
+
+    C50         174        C1                            2120 + 3623x + 2299x2 + 633x3 + 64x4
+
+    C50         175        C2                            2300 + 4003x + 2534x2 + 688x3 + 72x4 + 2x5
+
+    C50         176        C1                            2247 + 3850x + 2315x2 + 557x3 + 44x4
+
+    C50         177        C1                            2259 + 4145x + 3005x2 + 1079x3 + 197x4 + 17x5
+Symmetry 2020, 12, 1483                                                                               36 of 47
+
+
+
+                                              Table 1. Cont.
+
+  Fullerene Isomer        Symmetry Schlegel Diagram      ZZ Polynomial
+
+    C50         178        C1                            2255 + 3990x + 2596x2 + 731x3 + 78x4 + 2x5
+
+    C50         179        C2v                           2289 + 4196x + 2965x2 + 974x3 + 141x4 + 8x5
+
+    C50         180        C2                            2401 + 4228x + 2734x2 + 779x3 + 92x4 + 3x5
+
+    C50         181        D3                            2178 + 3672x + 2124x2 + 438x3 + 12x4
+
+    C50         182        C1                            2165 + 3771x + 2460x2 + 726x3 + 92x4 + 4x5
+
+    C50         183        C1                            2052 + 3429x + 2067x2 + 524x3 + 45x4
+
+    C50         184        C1                            2194 + 4006x + 2903x2 + 1055x3 + 192x4 + 14x5
+
+    C50         185        Cs                            2163 + 3638x + 2072x2 + 428x3 + 18x4
+
+    C50         186        C1                            2240 + 4037x + 2771x2 + 894x3 + 133x4 + 7x5
+
+    C50         187        C1                            2108 + 3594x + 2232x2 + 598x3 + 63x4 + 2x5
+
+    C50         188        C1                            2226 + 4051x + 2896x2 + 1018x3 + 176x4 + 12x5
+
+    C50         189        C1                            2210 + 4039x + 2923x2 + 1051x3 + 187x4 + 13x5
+
+    C50         190        C1                            2173 + 3723x + 2293x2 + 600x3 + 62x4 + 2x5
+
+    C50         191        C1                            2156 + 3887x + 2783x2 + 1015x3 + 194x4 + 15x5
+
+    C50         192        C1                            2115 + 3579x + 2158x2 + 541x3 + 48x4
+
+    C50         193        C1                            2109 + 3570x + 2216x2 + 639x3 + 88x4 + 5x5
+
+    C50         194        C1                            2145 + 3586x + 2135x2 + 563x3 + 68x4 + 4x5
+
+    C50         195        C1                            2224 + 4032x + 2835x2 + 980x3 + 169x4 + 12x5
+
+    C50         196        C1                            2048 + 3381x + 1953x2 + 465x3 + 40x4
+
+    C50         197        C1                            2149 + 3672x + 2265x2 + 591x3 + 53x4
+
+    C50         198        C1                            2126 + 3659x + 2322x2 + 644x3 + 65x4
+
+    C50         199        C1                            2196 + 4006x + 2886x2 + 1020x3 + 171x4 + 10x5
+
+    C50         200        C1                            2101 + 3642x + 2349x2 + 665x3 + 69x4
+
+    C50         201        C1                            2098 + 3653x + 2394x2 + 701x3 + 76x4
+Symmetry 2020, 12, 1483                                                                               37 of 47
+
+
+
+                                              Table 1. Cont.
+
+  Fullerene Isomer        Symmetry Schlegel Diagram      ZZ Polynomial
+
+    C50         202        C1                            2174 + 3999x + 2942x2 + 1060x3 + 174x4 + 8x5
+
+    C50         203        C2                            2254 + 4109x + 2867x2 + 936x3 + 135x4 + 6x5
+
+    C50         204        C1                            2149 + 3705x + 2332x2 + 636x3 + 65x4
+
+    C50         205        C2                            2281 + 4078x + 2679x2 + 775x3 + 96x4 + 5x5
+
+    C50         206        Cs                            2172 + 3636x + 2140x2 + 543x3 + 56x4
+
+    C50         207        Cs                            2274 + 4169x + 2954x2 + 1001x3 + 161x4 + 10x5
+
+    C50         208        C3                            2130 + 3729x + 2445x2 + 741x3 + 105x4 + 6x5
+
+    C50         209        C1                            2108 + 3506x + 2070x2 + 520x3 + 48x4 + x5
+
+    C50         210        C2                            2314 + 3873x + 2254x2 + 536x3 + 45x4
+
+    C50         211        C1                            2250 + 3901x + 2519x2 + 729x3 + 85x4
+
+    C50         212        C1                            2212 + 4013x + 2939x2 + 1086x3 + 204x4 + 15x5
+
+    C50         213        C1                            2233 + 4036x + 2954x2 + 1104x3 + 210x4 + 15x5
+
+    C50         214        C2                            2330 + 4316x + 3208x2 + 1202x3 + 232x4 + 20x5
+
+    C50         215        C1                            2170 + 3896x + 2797x2 + 995x3 + 175x4 + 12x5
+
+    C50         216        C1                            2134 + 3761x + 2613x2 + 868x3 + 129x4 + 6x5
+
+    C50         217        C1                            2103 + 3530x + 2153x2 + 550x3 + 47x4
+
+    C50         218        C1                            2134 + 3728x + 2538x2 + 870x3 + 164x4 + 13x5
+
+    C50         219        C1                            2057 + 3478x + 2202x2 + 604x3 + 59x4 + x5
+
+    C50         220        C1                            2068 + 3529x + 2291x2 + 691x3 + 97x4 + 5x5
+
+    C50         221        C1                            2096 + 3777x + 2719x2 + 947x3 + 146x4 + 6x5
+
+    C50         222        C1                            2118 + 3889x + 2926x2 + 1126x3 + 217x4 + 16x5
+
+    C50         223        C1                            2103 + 3540x + 2203x2 + 605x3 + 67x4
+
+    C50         224        C1                            2014 + 3329x + 2033x2 + 532x3 + 49x4
+
+    C50         225        C1                            2090 + 3696x + 2629x2 + 919x3 + 149x4 + 7x5
+Symmetry 2020, 12, 1483                                                                               38 of 47
+
+
+
+                                              Table 1. Cont.
+
+  Fullerene Isomer        Symmetry Schlegel Diagram      ZZ Polynomial
+
+    C50         226        C2                            2242 + 4268x + 3519x2 + 1643x3 + 447x4 + 55x5
+
+    C50         227        C1                            2031 + 3240x + 1770x2 + 357x3 + 17x4
+
+    C50         228        C1                            2084 + 3584x + 2360x2 + 711x3 + 92x4 + 4x5
+
+    C50         229        C2                            2067 + 3562x + 2387x2 + 736x3 + 90x4 + x5
+
+    C50         230        C1                            2124 + 3549x + 2139x2 + 556x3 + 60x4 + 2x5
+
+    C50         231        C1                            2122 + 3682x + 2434x2 + 761x3 + 116x4 + 6x5
+
+    C50         232        C1                            2088 + 3622x + 2433x2 + 783x3 + 120x4 + 6x5
+
+    C50         233        C1                            2030 + 3414x + 2125x2 + 573x3 + 55x4
+
+    C50         234        C2                            2167 + 3756x + 2506x2 + 808x3 + 130x4 + 8x5
+
+    C50         235        C1                            2138 + 3632x + 2276x2 + 631x3 + 73x4 + 2x5
+
+    C50         236        C1                            2056 + 3536x + 2343x2 + 725x3 + 100x4 + 5x5
+
+    C50         237        C1                            2126 + 3840x + 2769x2 + 996x3 + 177x4 + 12x5
+
+    C50         238        C2                            2140 + 3904x + 2963x2 + 1227x3 + 291x4 + 30x5
+
+    C50         239        C1                            2022 + 3396x + 2105x2 + 564x3 + 55x4
+
+    C50         240        C1                            2112 + 3760x + 2576x2 + 825x3 + 115x4 + 5x5
+
+    C50         241        C1                            2076 + 3641x + 2460x2 + 787x3 + 114x4 + 5x5
+
+    C50         242        C2v                           2128 + 3460x + 1894x2 + 346x3
+
+    C50         243        C1                            2018 + 3305x + 1915x2 + 452x3 + 36x4
+
+    C50         244        C1                            2097 + 3515x + 2142x2 + 572x3 + 63x4
+
+    C50         245        C1                            1973 + 3179x + 1782x2 + 388x3 + 24x4
+
+    C50         246        C1                            2060 + 3587x + 2411x2 + 743x3 + 87x4
+
+    C50         247        Cs                            2005 + 3352x + 2081x2 + 565x3 + 60x4 + 2x5
+
+    C50         248        C1                            2070 + 3635x + 2493x2 + 788x3 + 96x4
+
+    C50         249        C1                            2013 + 3381x + 2126x2 + 591x3 + 59x4
+Symmetry 2020, 12, 1483                                                                               39 of 47
+
+
+
+                                              Table 1. Cont.
+
+  Fullerene Isomer        Symmetry Schlegel Diagram      ZZ Polynomial
+
+    C50         250        C2                            2005 + 3201x + 1716x2 + 309x3
+
+    C50         251        C1                            2020 + 3376x + 2025x2 + 495x3 + 36x4
+
+    C50         252        C1                            2084 + 3577x + 2291x2 + 651x3 + 73x4 + 2x5
+
+    C50         253        Cs                            2160 + 3738x + 2395x2 + 670x3 + 70x4
+
+    C50         254        C2                            1982 + 3000x + 1441x2 + 224x3
+
+    C50         255        C2                            2059 + 3334x + 1939x2 + 505x3 + 53x4
+
+    C50         256        C2v                           2183 + 3756x + 2518x2 + 900x3 + 183x4 + 17x5
+
+    C50         257        C2                            2039 + 3139x + 1540x2 + 245x3
+
+    C50         258        C3                            1890 + 2823x + 1296x2 + 168x3
+
+    C50         259        C1                            2030 + 3380x + 2056x2 + 546x3 + 54x4
+
+    C50         260        C2                            2191 + 4162x + 3335x2 + 1379x3 + 279x4 + 20x5
+
+    C50         261        C2                            2245 + 4210x + 3307x2 + 1420x3 + 347x4 + 39x5
+
+    C50         262        Cs                            2297 + 4591x + 4043x2 + 1977x3 + 536x4 + 65x5
+
+    C50         263        C2                            2124 + 3944x + 2971x2 + 1069x3 + 154x4
+
+    C50         264        Cs                            2100 + 3863x + 2874x2 + 1028x3 + 152x4 + 2x5
+
+    C50         265        C2                            2006 + 3390x + 2141x2 + 590x3 + 57x4
+
+    C50         266        Cs                            2134 + 3986x + 3057x2 + 1150x3 + 190x4 + 6x5
+
+    C50         267        Cs                            2085 + 3767x + 2735x2 + 989x3 + 172x4 + 10x5
+
+    C50         268        C1                            2136 + 3876x + 2848x2 + 1063x3 + 198x4 + 14x5
+
+    C50         269        C2                            2099 + 3594x + 2279x2 + 631x3 + 66x4 + x5
+
+    C50         270        D3                            2136 + 3978x + 3021x2 + 1101x3 + 162x4
+
+    C50         271        D5h                           2343 + 4920x + 4625x2 + 2380x3 + 665x4 + 81x5
+Symmetry 2020, 12, 1483                                                                              40 of 47
+
+
+
+4. Discussion
+      Our main motivation here is to provide the chemical graph theory community with a
+compilation of reference data for graph-theoretical invariants of all isomers of small fullerenes C20 –C50 .
+However, having access to such a collection of data, we cannot resist—stimulated by a request of an
+anonymous referee—to show the correlations between the computed invariants and energetic stability
+of each isomer in spirit of numerous publications devoted to this topic [1,13,16,52,59,90–97]. To this
+end, we have optimized the geometry of each fullerene isomer using a density-functional tight-binding
+(DFTB) method [98] following the methodology of our previous papers [9–11]. To facilitate the
+comparisons between different fullerenes, each of the optimized energies is divided by the number of
+carbon atoms in this structure, obtaining a descriptor of thermodynamic stability of each isomer in a
+form of energy per carbon atom. The structure with the lowest energy corresponds to the most stable
+isomer of a given fullerene. The comparison between the energies (per atom) of each isomer and their
+Kekulé count K and Clar count C are given in Figures 2 and 3, respectively. Briefly summarizing these
+results, one can say that in general K and C are very loosely correlated with the computed energies.
+The isomers with the highest values of K for each fullerene usually correspond to thermodynamically
+unstable structures characterized often by the highest energies. Organic chemists often relate the
+stability of a given species to the number of resonance structures that can be drawn for it; structures
+with more resonance forms are thought to be more stable than those with less resonance forms.
+Apparently, this logic cannot be extended to the fullerene isomers, in agreement with previous
+observations made for C60 [1,48], as mentioned in Section 1. (Our results can be compared also
+with previous study of Manoharan and collaborators [99].) The most stable structure of a given
+isomer corresponds usually to an intermediate value of K. Similar observations can be made for the
+correlation between the computed energies of each isomer and their Clar count C. The main difference
+between the plots shown in Figures 2 and 3 concerns the vertical distribution of the circles; for K, they
+are negatively correlated with energies (i.e., a higher value of K corresponds to a higher, less-stable
+energy), while, for C, there seem to be no particular correlation of such a type.
+      We have mentioned previously in Section 1 that Zhang and collaborators demonstrated [57] that
+the most stable, icosahedral isomer of C60 maximizes the Kekulé count among the isomers of C60 with
+the largest Clar number, Cl = 8. It is indeed an interesting observation worth testing also for other
+fullerenes. Here, in Figure 4, we have performed an analogous analysis for two smaller fullerenes,
+C36 and C50 . Their DFTB energies per atom (multiplied by −1 and expressed in atomic units) are
+plotted as vertical bars with the position of each bar determined by the Clar number Cl and Kekulé
+count of a given isomer. To facilitate the comparisons, the three most stable isomers of each fullerene
+are designated with numbers 1 , 2 , and 3 . The most important observation concerning the presented
+data are that the performed analysis for C36 and C50 does not support the conclusion drawn by Zhang
+and collaborators [57] for C60 . The two most stable isomers of C36 have the smallest Clar number (equal
+to 2) among all the isomers of C36 and their Kekulé counts have intermediate values. The next most
+stable isomer has intermediate Clar number (equal to 3) and not the maximal Kekulé count among
+isomers with this Clar number. The isomer maximizing the Kekulé count among the isomers of C36
+with the largest Clar number, Cl = 4, has intermediate stability according to DFTB. For C50 , the most
+stable isomer indeed has the highest Clar number (equal to 5) among the isomers of C50 , but its Kekulé
+count has rather an intermediate value. The next two most stable isomers of C50 , with Clar numbers
+of 4 and 5, respectively, are characterized even by a smaller Kekulé count. The isomer maximizing
+the Kekulé count among the isomers of C50 with the largest Clar number, Cl = 5, actually belongs to
+the most unstable isomers of C50 . All these data suggest that the correlation between stability and the
+maximal Kekulé count among isomers with the highest Clar number observed for C60 by Zhang and
+collaborators has been rather accidental and cannot be immediately generalized to other fullerenes,
+but a definitive conclusion of that kind would require repeating the performed here analysis with
+more accurate quantum chemical technique than the inherently approximate DFTB method used here.
+Symmetry 2020, 12, 1483                                                                                      41 of 47
+
+
+
+
+                                                      C32                                       C34
+
+
+
+
+                                                      C36                                       C38
+              Energy per carbon atom
+
+
+
+
+                                                      C40                                       C42
+
+
+
+
+                                                      C44                                       C46
+
+
+
+
+                                                      C48                                       C50
+
+
+                                                      Kekulé count
+
+     Figure 2. A comparison between the optimized DFTB energy per carbon atom (in atomic units,
+     vertical axes) and the Kekulé count K (horizontal axes) represented in a form of scattered plot. Each blue
+     circle represents a single isomer. Similarly to C60 [1,48], the isomers with high values of K are usually
+     corresponding to the most unstable forms of a given fullerene. The most stable isomer is usually
+     characterized by an intermediate value of K.
+Symmetry 2020, 12, 1483                                                                                     42 of 47
+
+
+
+
+                                                      C32                                      C34
+
+
+
+
+                                                      C36                                      C38
+              Energy per carbon atom
+
+
+
+
+                                                      C40                                      C42
+
+
+
+
+                                                      C44                                      C46
+
+
+
+
+                                                      C48                                      C50
+
+                                                      Clar count
+
+     Figure 3. A comparison between the optimized DFTB energy per carbon atom (in atomic units,
+     vertical axes) and the Clar count C (horizontal axes) represented in a form of scattered plot. Each green
+     circle represents a single isomer. The most stable isomer is usually characterized by an intermediate
+     value of C.
+Symmetry 2020, 12, 1483                                                                                 43 of 47
+
+
+
+
+                                                                              
+                             
+                                                                                              
+
+
+
+
+                                         
+                                                                      
+
+
+
+
+     Figure 4. Energy per atom (negative, in atomic units) for all the isomers of C36 and C50 plotted as a
+     function of Clar number Cl and Kekulé number K. The three most stable isomers of each fullerene are
+     denoted with encircled symbols 1, 2, and 3. For a detailed discussion, see text.
+
+5. Conclusions
+      We have presented a short introduction to the theory of ZZ polynomials (aka Zhang–Zhang
+polynomials or Clar covering polynomials) accompanied by a compilation of ZZ polynomials for
+all the isomers of small (5,6)-fullerenes C20 –C50 . The ZZ polynomials concisely summarize the most
+important topological invariants of the fullerene isomers: the number of Kekulé structures K, the Clar
+number Cl, the first Herndon number h1 , the total number of Clar covers C, and the number of Clar
+structures. The results are presented in a form of an extended table, where every isomer is identified
+by giving a reference number corresponding to the fullerene atlas [3] and by its Schlegel diagram.
+We believe that the presented results should be useful as benchmark data for designing algorithms and
+computer programs aiming at topological analysis of fullerenes and upon the generation of resonance
+structures for valence-bond quantum-chemical calculations.
+
+Author Contributions: H.A.W.: Concept of the paper, computation of ZZ polynomials, writing manuscript;
+J.-S.K.: Analysis of data, comparisons of topological and quantum physical descriptors of isomers, preparing
+plots, cowriting manuscript. All authors have read and agreed to the published version of the manuscript
+Symmetry 2020, 12, 1483                                                                                         44 of 47
+
+
+
+Funding: This work was financially supported by Ministry of Science and Technology of Taiwan (Grant No.
+MOST108-2113-M-009-010-MY3) and the Center for Emergent Functional Matter Science of National Chiao Tung
+University from the Featured Areas Research Center Program within the framework of the Higher Education
+Sprout Project by the Ministry of Education (MOE), Taiwan.
+Acknowledgments: The authors would like to thank Y.-L. Zhong for the help in the initial stages of work on this
+paper. We thank Rafał Podeszwa for discovering the labeling inconsistences in Yoshida’s “Fullerene Structure
+Library” [7].
+Conflicts of Interest: The authors declare no conflict of interest.
+
+References
+1.    Austin, S.J.; Fowler, P.W.; Hansen, P.; Manolopoulos, D.E.; Zheng, M. Fullerene isomers of C60 . Kekulé
+      counts versus stability. Chem. Phys. Lett. 1994, 228, 478–484.
+2.    Manolopoulos, D.E.; May, J.C.; Down, S.E. Theoretical studies of the fullerenes: C34 to C70 . Chem. Phys. Lett.
+      1991, 181, 105–111.
+3.    Fowler, P.W.; Manolopoulos, D.E. An Atlas of Fullerenes; Dover: Mineola, NY, USA, 2006.
+4.    Manolopoulos, D.E.; Fowler, P.W. A fullerene without a spiral. Chem. Phys. Lett. 1993, 204, 1–7.
+5.    Brinkmann, G.; Dress, A.W. A Constructive Enumeration of Fullerenes. J. Algorithms 1997, 23, 345–358.
+6.    Brinkmann, G.; Dress, A.W. PentHex Puzzles: A Reliable and Efficient Top-Down Approach to
+      Fullerene-Structure Enumeration. Adv. Appl. Math. 1998, 21, 473–480.
+7.    Fullerene Structure Library by Mitsuho Yoshida Is Available Now as a FullereneLib.zip. Available online:
+      http://www.jcrystal.com/steffenweber/gallery/Fullerenes/Fullerenes.html (accessed on 30 July 2020).
+8.    52 Schwerdtfeger, P.; Wirz, L.; Avery, J. Fullerene—A Software Package for Constructing and Analyzing
+      Structures of Regular Fullerenes; Version 4.4. J. Comput. Chem. 2013, 34, 1508–1526.
+9.    Małolepsza, E.; Witek, H.A.; Irle, S. Comparison of Geometric, Electronic, and Vibrational Properties for
+      Isomers of small fullerenes C20 –C36 . J. Phys. Chem. A 2007, 111, 6649–6657.
+10.   Małolepsza, E.; Lee, Y.P.; Witek, H.A.; Irle, S.; Lin, C.F.; Hsieh, H.M. Comparison of geometric, electronic,
+      and vibrational properties for all pentagon/hexagon-bearing isomers of fullerenes C38 , C40 , and C42 . Int. J.
+      Quantum Chem. 2009, 109, 1999–2011.
+11.   Witek, H.A.; Irle, S. Diversity in electronic structure and vibrational properties of fullerene isomers correlates
+      with cage curvature. Carbon 2016, 100, 484–491.
+12.   Schwerdtfeger, P.; Wirz, L.; Avery, J. The topology of fullerenes. WIREs Comput. Mol. Sci. 2015, 5, 96–145.
+13.   Aihara, J.I. Topological resonance energies of fullerenes and their molecular ions. J. Mol. Struct. 1994,
+      311, 1–8.
+14.   Balasubramanian, K. Exhaustive Generation and Analytical Expressions of Matching Polynomials of
+      Fullerenes C20 –C50 . J. Chem. Inf. Comput. Sci. 1994, 34, 421–427.
+15.   Balaban, A.T.; Liu, X.; Klein, D.J.; Babics, D.; Schmalz, T.G.; Seitz, W.A.; Randić, M. Graph Invariants for
+      Fullerenes. J. Chem. Inf. Comput. Sci. 1995, 35, 396–404.
+16.   Rogers, K.M.; Fowler, P.W. Leapfrog fullerenes, Hückel bond order and Kekulé structures. J. Chem. Soc.
+      Perkin Trans. 2001, 2, 18–22.
+17.   Cvetković, D.; Stevanović, D. Spectral moments of fullerene graphs. MATCH Commun. Math. Comput. Chem.
+      2004, 50, 62–72.
+18.   Vukičević, D.; Kroto, H.W.; Randić, M. Atlas of Kekulé valence structures of buckminsterfullerene.
+      Croat. Chem. Acta 2005, 78, 223–234.
+19.   Graver, J.E. The independence numbers of fullerenes and benzenoids. Eur. J. Combin. 2006, 27, 850–863.
+20.   Diudea, M.V.; Vukičević, D. Kekulé Structure Count in Corazulenic Fullerenes. J. Nanosci. Nanotech. 2007,
+      7, 1321–1328.
+21.   Graver, J.E. Kekulé structures and the face independence number of a fullerene. European J. Combin. 2007,
+      28, 1115–1130.
+22.   Marušič, D. Hamilton cycles and paths in fullerenes. J. Chem. Inf. Model. 2007, 47, 732–736.
+23.   Došlić, T. Fullerene graphs with exponentially many perfect matchings. J. Math. Chem. 2007, 41, 183–192.
+24.   Randić, M.; Kroto, H.W.; Vukičević, D. Numerical Kekulé structures of fullerenes and partitioning of
+      π-electrons to pentagonal and hexagonal rings. J. Chem. Inf. Model. 2007, 47, 897–904.
+25.   Kutnar, K.; Marušič, D. On cyclic edge-connectivity of fullerenes. Discrete Appl. Math. 2008, 156, 1661–1669.
+Symmetry 2020, 12, 1483                                                                                     45 of 47
+
+
+
+26.   Došlić, T. Leapfrog fullerenes have many perfect matchings. J. Math. Chem. 2008, 44, 1–4.
+27.   Réti, T.; László, I. On the Combinatorial Characterization of Fullerene Graphs. Acta Polytech. Hung. 2009,
+      6, 85–93.
+28.   Došlić, T. Finding more matchings in leapfrog fullerenes. J. Math. Chem. 2009, 45, 1130–1136.
+29.   Ye, D.; Zhang, H. Extremal fullerene graphs with the maximum Clar number. Discrete Appl. Math. 2009,
+      157, 3152–3173.
+30.   Kardoš, F.; Král, D.; Miškufa, J.; Sereni, J.S. Fullerene graphs have exponentially many perfect matchings.
+      J. Math. Chem. 2009, 46, 443–447.
+31.   Zhang, H.; Ye, D.; Shiu, W.C. Forcing matching numbers of fullerene graphs. Discrete Appl. Math. 2010,
+      158, 573–582.
+32.   Klein, D.J.; Balaban, A.T. Clarology for conjugated carbon nano-structures: molecules, polymers, graphene,
+      defected graphene, fractal benzenoids, fullerenes, nano-tubes, nano-cones, nano-tori, etc. Open Org. Chem. J.
+      2011, 5, 27–61.
+33.   Yang, R.; Zhang, H. Hexagonal resonance of (3,6)-fullerenes. J. Math. Chem. 2012, 50, 261–273.
+34.   Andova, V.; Došlić, T.; Krnc, M.; Lužar, B.; Škrekovski, R. On the diameter and some related invariants of
+      fullerene graphs. MATCH Commun. Math. Comput. Chem. 2012, 68, 109–130.
+35.   Graver, J.E.; Hartung, E.J.; Souid, A.Y. Clar and Fries numbers for benzenoids. J. Math. Chem. 2013,
+      51, 1981–1989.
+36.   Hartung, E. Fullerenes with complete Clar structure. Discrete Appl. Math. 2013, 161, 2952–2957.
+37.   Andova, V.; Kardoš, F.; Škrekovski, R. Fullerene Graphs and Some Relevant Graph Invariants. In Topics in
+      Chemical Graph Theory; Gutman, I., Ed.; Mathematical Chemistry Monographs, University of Kragujevac and
+      Faculty of Science Kragujevac: Kragujevac, Serbia, 2014; pp. 39–54.
+38.   Carr, J.A.; Wang, X.; Ye, D. Packing resonant hexagons in fullerenes. Discret. Optim. 2014, 13, 49–54.
+39.   Gao, Y.; Zhang, H. The Clar number of fullerenes on surfaces. MATCH Commun. Math. Comput. Chem. 2014,
+      72, 411–426.
+40.   Gao, Y.; Zhang, H. Clar Structure and Fries Set of Fullerenes and (4,6)-Fullerenes on Surfaces. J. Appl. Math.
+      2014, 2014, 196792.
+41.   Yang, Q.; Zhang, H.; Lin, Y. On the anti-forcing number of fullerene graphs. MATCH Commun. Math.
+      Comput. Chem. 2015, 74, 673–692.
+42.   Berlic, M.; Tratnik, N.; Žigert Pleteršek, P. Equivalence of Zhang–Zhang polynomial and cube polynomial
+      for spherical benzenoid systems. MATCH Commun. Math. Comput. Chem. 2015, 73, 443–456.
+43.   Salami, M.; Ahmadi, M.B. A mathematical programming model for computing the Fries number of a
+      fullerene. Appl. Math. Model. 2015, 39, 5473–5479.
+44.   Tratnik, N.; Žigert Pleteršek, P. Resonance graphs of fullerenes. Ars Math. Contemp. 2016, 11, 425–435.
+45.   Ahmadi, M.B.; Farhadi, E.; Khorasani, V.A. On computing the Clar number of a fullerene using optimization
+      techniques. MATCH Commun. Math. Comput. Chem. 2016, 75, 695–701.
+46.   Gao, Y.; Li, Q.; Zhang, H. Fullerenes with the maximum Clar number. Discrete Appl. Math. 2016, 202, 58–69.
+47.   Došlic, T.; Tratnik, N.; Ye, D.; Žigert Pleteršek, P. On 2-cores of resonance graphs of fullerenes.
+      MATCH Commun. Math. Comput. Chem. 2017, 77, 729–736.
+48.   Sure, R.; Hansen, A.; Schwerdtfeger, P.; Grimme, S. Comprehensive theoretical study of all 1812 C60 isomers.
+      Phys. Chem. Chem. Phys. 2017, 19, 14296–14305.
+49.   Zhao, L.; Zhang, H. On Resonance of (4,5,6)-Fullerene Graphs. MATCH Commun. Math. Comput. Chem. 2018,
+      80, 227–244.
+50.   Bérczi-Kovács, E.R.; Bernáth, A. The complexity of the Clar number problem and an exact algorithm.
+      J. Math. Chem. 2018, 56, 597–605.
+51.   Shi, L.; Zhang, H. Counting Clar structures of (4,6)-fullerenes. Appl. Math. Comput. 2019, 346, 559–574.
+52.   Ahmadi, M.B.; Farhadi, E.; Ghavanloo, M. On the Stability of Fullerenes. Iranian J. Math. Chem. 2019,
+      10, 57–69.
+53.   Ghorbani, M.; Dehmer, M.; Zangi, S. On Certain Aspects of Graph Entropies of Fullerenes. MATCH Commun.
+      Math. Comput. Chem. 2019, 81, 163–174.
+54.   Balasubramanian, K.          Topological Peripheral Shapes and Distance-Based Characterization of
+      Fullerenes C20 –C720 : Existence of Isoperipheral Fullerenes.           Polycyclic Aromat. Compd. 2020,
+      doi:10.1080/10406638.2020.1802303 .
+Symmetry 2020, 12, 1483                                                                                     46 of 47
+
+
+
+55.   Kroto, H.W.; Heath, J.R.; O’Brien, S.C.; Curl, R.F.; Smalley, R.E. C60 : Buckminsterfullerene. Nature 1985,
+      318, 162–163.
+56.   Clar, E. The Aromatic Sextet; Wiley: New York, NY, USA, 1972.
+57.   Zhang, H.; Ye, D.; Liu, Y. A combination of Clar number and Kekulé count as an indicator of relative stability
+      of fullerene isomers of C60 . J. Math. Chem. 2010, 48, 733–740.
+58.   Fedorov, A.S.; Fedorov, D.A.; Kozubov, A.A.; Avramov, P.V.; Nishimura, Y.; Irle, S.; Witek, H.A. Relative
+      isomer abundance of fullerenes and carbon nanotubes correlates with kinetic stability. Phys. Rev. Lett. 2011,
+      107, 175506; Erratum in 2012, 108, 249902.
+59.   Zhang, F.; Zhang, H.; Liu, Y. The Clar covering polynomial of hexagonal systems. II. An application to
+      resonance energy of condensed aromatic hydrocarbons. Chin. J. Chem. 1996, 14, 321–325.
+60.   Zhang, H.; Zhang, F. The Clar covering polynomial of hexagonal systems I. Discret. Appl. Math. 1996,
+      69, 147–167.
+61.   Zhang, H. The Clar covering polynomial of hexagonal systems with an application to chromatic polynomials.
+      Discret. Math. 1997, 172, 163–173.
+62.   Zhang, H.; Zhang, F. The Clar covering polynomial of hexagonal systems III. Discr. Math. 2000, 212, 261–269.
+63.   Herndon, W.C. Thermochemical parameters for benzenoid hydrocarbons. Thermochim. Acta 1974, 8, 225–237.
+64.   Gutman, I.; Furtula, B.; Balaban, A.T. Algorithm for simultaneous calculations of Kekulé and Clar structure
+      counts, and Clar number of benzenoid molecules. Polycyclic Aromat. Compd. 2006, 26, 17–35.
+65.   Chou, C.P.; Witek, H.A. An algorithm and FORTRAN program for automatic calculations of the Zhang-Zhang
+      polynomial of benzenoids. MATCH Commun. Math. Comput. Chem. 2012, 68, 3–30.
+66.   Chou, C.P.; Witek, H.A.           Zhang-Zhang polynomials of various classes of benzenoid systems.
+      MATCH Commun. Math. Comput. Chem. 2012, 68, 31–64.
+67.   Chou, C.P.; Witek, H.A. ZZDecomposer: A Graphical Toolkit for Analyzing the Zhang-Zhang Polynomials
+      of Benzenoid Structures. MATCH Commun. Math. Comput. Chem. 2014, 71, 741–764.
+68.   Chou, C.P.; Witek, H.A. ZZDecomposer, 2017.                Available online: https://bitbucket.org/solccp/
+      zzdecomposer_binary/downloads/ (accessed on 30 July 2020).
+69.   Chen, H.; Chou, C.P.; Witek, H.A. ZZDecomposer, 2019. Available online: https://bitbucket.org/
+      peggydbc1217/zzdecomposer_hsi/downloads/ (accessed on 30 July 2020).
+70.   Chou, C.P.; Witek, H.A. Determination of Zhang-Zhang Polynomials for Various Classes of Benzenoid
+      Systems: Non-Heuristic Approach. MATCH Commun. Math. Comput. Chem. 2014, 72, 75–104.
+71.   Gutman, I.; Borovićanin, B. Zhang-Zhang polynomial of multiple linear hexagonal chains. Z. Naturforsch. A
+      2006, 61, 73–77.
+72.   Guo, Q.; Deng, H.; Chen, D. Zhang-Zhang polynomials of cyclo-polyphenacenes. J. Math. Chem. 2009,
+      46, 347–362.
+73.   Chou, C.P.; Witek, H.A. Comment on ‘Zhang–Zhang polynomials of cyclo polyphenacenes’ by Q. Guo, H.
+      Deng, and D. Chen. J. Math. Chem. 2012, 50, 1031–1033.
+74.   Chen, D.; Deng, H.; Guo, Q. Zhang-Zhang polynomials of a class of pericondensed benzenoid graphs.
+      MATCH Commun. Math. Comput. Chem. 2010, 63, 401–410.
+75.   Chou, C.P.; Witek, H.A. Closed-Form Formulas for the Zhang-Zhang Polynomials of Benzenoid Structures:
+      Chevrons and Generalized Chevrons. MATCH Commun. Math. Comput. Chem. 2014, 72, 105–124.
+76.   Chou, C.P.; Witek, H.A. Two Examples for the Application of the ZZDecomposer: Zigzag-Edge Coronoids
+      and Fenestrenes. MATCH Commun. Math. Comput. Chem. 2015, 73, 421–426.
+77.   Witek, H.A.; Moś, G.; Chou, C.P. Zhang-Zhang Polynomials of Regular 3- and 4-tier Benzenoid Strips.
+      MATCH Commun. Math. Comput. Chem. 2015, 73, 427–442.
+78.   Chou, C.P.; Kang, J.S.; Witek, H.A. Closed-form formulas for the Zhang–Zhang polynomials of benzenoid
+      structures: Prolate rectangles and their generalizations. Discr. Appl. Math. 2016, 198, 101–108.
+79.   Witek, H.A.; Langner, J.; Moś, G.; Chou, C.P. Zhang-Zhang Polynomials of Regular 5-tier Benzenoid Strips.
+      MATCH Commun. Math. Comput. Chem. 2017, 78, 487–504.
+80.   Langner, J.; Witek, H.A. Connectivity Graphs for Single Zigzag Chains and their Application for Computing
+      ZZ Polynomials. Croat. Chem. Acta 2017, 90, 391–400.
+81.   Langner, J.; Witek, H.A. Algorithm for generating generalized resonance structures of single zigzag chains
+      based on interface theory. J. Math. Chem. 2018, 56, 1393–1406.
+Symmetry 2020, 12, 1483                                                                                    47 of 47
+
+
+
+82.   Langner, J.; Witek, H.A.; Moś, G. Zhang-Zhang Polynomials of Multiple Zigzag Chains. MATCH Commun.
+      Math. Comput. Chem. 2018, 80, 245–265.
+83.   Langner, J.; Witek, H.A. Interface Theory of Benzenoids. MATCH Commun. Math. Comput. Chem. 2020,
+      84, 143–176.
+84.   Langner, J.; Witek, H.A. Interface Theory of Benzenoids: Basic applications. MATCH Commun. Math.
+      Comput. Chem. 2020, 84, 177–215.
+85.   He, B.H.; Witek, H.A. Clar theory for hexagonal benzenoids with corner defects. MATCH Commun. Math.
+      Comput. Chem. 2021, 85, in press.
+86.   Zhang, H.; Shiu, W.C.; Sun, P.K. A relation between Clar covering polynomial and cube polynomial.
+      MATCH Commun. Math. Comput. Chem. 2013, 70, 477–492.
+87.   Žigert Pleteršek, P. Equivalence of the Generalized Zhang-Zhang Polynomial and the Generalized Cube
+      Polynomial. MATCH Commun. Math. Comput. Chem. 2018, 80, 215–226.
+88.   Langner, J.; Witek, H.A. Equivalence between Clar Covering Polynomials of Single Zigzag Chains and Tiling
+      Polynomials of 2 × n Rectangles. Discr. Appl. Math. 2018, 243, 297–303.
+89.   Witek, H.A.; Irle, S.; Zheng, G.; de Jong, W.A.; Morokuma, K. Modeling carbon nanostructures with the
+      self-consistent charge density-functional tight-binding method: Vibrational spectra and electronic structure
+      of C28 , C60 , and C70 . J. Chem. Phys. 2006, 125, 214706.
+90.   Babić, D.; Ori, O. Matching polynomial and topological resonance energy of C70 . Chem. Phys. Lett. 1995,
+      234, 240–244.
+91.   Mishra, R.K.; Patra, S.M. Numerical Determination of the Kekulé Structure Count of Some Symmetrical
+      Polycyclic Aromatic Hydrocarbons and Their Relationship with π-Electronic Energy (A Computational
+      Approach). J. Chem. Inf. Comput. Sci. 1998, 38, 113–124.
+92.   Zhang, C.; Cao, Z.; Lin, C.; Zhang, Q. Qualitatively graph-theoretical study on stability and formation of
+      fullerenes and nanotubes. Sc. China Ser. B-Chem. 2003, 46, 513–520.
+93.   Gutman, I.; Gojak, S.; Furtula, B. Clar theory and resonance energy. Chem. Phys. Lett. 2005, 413, 396–399.
+94.   Gutman, I. Topology and stability of conjugated hydrocarbons. The dependence of total electron energy on
+      molecular topology. J. Serb. Chem. Soc. 2005, 70, 441–456.
+95.   Gutman, I.; Gojak, S.; Furtula, B.; Radenković, S.; Vodopivec, A. Relating Total π-Electron Energy
+      and Resonance Energy of Benzenoid Molecules with Kekulé- and Clar-Structure-Based Parameters.
+      Monatsh. Chem. 2006, 137, 1127–1138.
+96.   Gutman, I.; Radenković, S. A simple formula for calculating resonance energy of benzenoid hydrocarbons.
+      Bull. Chem. Technol. Macedonia 2006, 25, 17–21.
+97.   Yeh, C.N.; Chai, J.D. Role of Kekulé and Non-Kekulé Structures in the Radical Character of Alternant
+      Polycyclic Aromatic Hydrocarbons: A TAO-DFT Study. Sci. Rep. 2016, 6, 30562.
+98.   Elstner, M.; Porezag, D.; Jungnickel, G.; Elsner, J.; Haugk, M.; Frauenheim, T.; Suhai, S.; Seifert, G.
+      Self-consistent-charge density-functional tight-binding method for simulations of complex materials
+      properties. Phys. Rev. B 1998, 58, 7260–7268.
+99.   Manoharan, M.; Balakrishnarajan, M.M.; Venuvanalingam, P.; Balasubramanian, K. Topological resonance
+      energy predictions of the stability of fullerene clusters. Chem. Phys. Lett. 1994, 222, 95–100.
+
+                          © 2020 by the authors. Licensee MDPI, Basel, Switzerland. This article is an open access
+                          article distributed under the terms and conditions of the Creative Commons Attribution
+                          (CC BY) license (http://creativecommons.org/licenses/by/4.0/).
+

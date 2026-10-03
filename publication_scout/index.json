@@ -41,6 +41,55 @@
   "updated": "2026-10-02"
  },
  {
+  "canonical_paths": [],
+  "created": "2026-10-02",
+  "field": "Stochastic and manufacturing systems / queueing theory (extremal queues)",
+  "findings": [
+   {
+    "date": "2026-10-02",
+    "id": "F01",
+    "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
+    "slug": "transient-counterexamples-k2-k4",
+    "title": "Exact-rational counterexamples to display (1) line 1 at n=2,3 for k=2,3,4 (both sides)"
+   },
+   {
+    "date": "2026-10-02",
+    "id": "F02",
+    "label": "CANDIDATE_COUNTEREXAMPLE",
+    "slug": "steady-state-counterexamples",
+    "title": "Steady-state violations of display (1) line 1: upper side k=2,3,4, lower side k=2 (rigorous enclosures)"
+   },
+   {
+    "date": "2026-10-02",
+    "id": "F03",
+    "label": "PROOF_DRAFT",
+    "slug": "n1-ordering-holds",
+    "title": "n=1 ordering holds for all k>=2 and all G (proof sketch)"
+   },
+   {
+    "date": "2026-10-02",
+    "id": "F04",
+    "label": "OBSERVED_PATTERN",
+    "slug": "two-point-f-null-k3-k4",
+    "title": "Null searches: two-point F gives no k=3,4 violation at n=2,3; steady-state two-point screen null (partial)"
+   }
+  ],
+  "folder": "opportunities/PS-L021_chen-whitt-extremal-gi-gi-1",
+  "id": "PS-L021",
+  "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
+  "ladder_level": 5,
+  "next_gate": "Read the published QUESTA 97 Theorems 1-3 (hypotheses) and the Chen-Whitt 2021b/2022 working papers; done when every counterexample (C1-C4, S1-S3) is matched against each stated hypothesis or excluded by one",
+  "origin": "lead",
+  "portfolio_role": "secondary",
+  "slug": "chen-whitt-extremal-gi-gi-1",
+  "status": "active",
+  "title": "Extremal GI/GI/1 waiting-time moments given two interarrival moments: counterexamples to Chen-Whitt withdrawn Theorems 1-3 orderings",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-02"
+ },
+ {
   "canonical_paths": [
    "research/P03_STATUS.md",
    "research/P03_SMALL_ORDER_NOTES.md",
@@ -49,7 +98,8 @@
    "research/P03_LEAF16_REFEREE_2026-10-02.md",
    "results/P03/",
    "src/p03/",
-   "got-p03/"
+   "got-p03/",
+   "src/p03/leaf11/"
   ],
   "created": "2026-10-02",
   "field": "Graph theory / colouring of thickness-two graphs",
@@ -60,13 +110,20 @@
     "label": "VERIFIED_FINITE_RESULT",
     "slug": "leaf16-no-counterexample",
     "title": "n = 19, leaf 16 (all 9-critical subgraphs span G - T): no counterexample; alpha(J) <= 3 and an exact three-level enumeration"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "leaf11-no-counterexample",
+    "title": "n = 19, leaf 11 (Q = K6 v C5): no 19-vertex K9-free graph with min degree >= 9 and <= 102 edges containing K6 v C5 and a disjoint independent triple is 10-chromatic (299 orbits of G[W u I], exact SAT, DRAT, CEGAR cross-check)"
    }
   ],
   "folder": "opportunities/PS-L056_earth-moon-n19",
   "id": "PS-L056",
   "label": "VERIFIED_FINITE_RESULT",
   "ladder_level": 5,
-  "next_gate": "Close leaf 11 (K6 v C5 plus an attached independent triple) with exact colouring clauses over fixed G[W u I], or find a counterexample candidate and test thickness 2",
+  "next_gate": "Referee leaf 11 (F02) and finish its CEGAR cross-check on the 99 cases not reached on 2026-10-03; audit the t = 12/15 PROOF_DRAFTs; resolve the n <= 18 and alpha <= 2 inputs; then assemble one write-up of the whole order-19 chain",
   "origin": "lead",
   "portfolio_role": "secondary",
   "slug": "earth-moon-n19",
@@ -75,6 +132,368 @@
   "tracks": [
    "P"
   ],
+  "updated": "2026-10-03"
+ },
+ {
+  "canonical_paths": [
+   "publication_scout/opportunities/PS-L077_fullerene-clar-lower-bound/"
+  ],
+  "created": "2026-10-03",
+  "field": "Chemical graph theory / fullerene graphs, Clar number",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "cwy-conjecture-counterexamples",
+    "title": "Eight fullerenes with v <= 80 (44:38, 62:1824, 68:6331, 72:10482, 74:13295, 74:13492, 78:22010, 80:31924 Ih) have C(G) < (v-20)/10; values implicit in Fowler et al. 2026 Table 1, link to the conjecture unrecorded"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "equality-clause-fails",
+    "title": "Equality C(G) = (v-20)/10 is attained by fullerenes without a non-trivial cyclic 5-edge-cut for every v = 40, 50, ..., 100"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "bound-holds-82-to-112",
+    "title": "Every fullerene with 82 <= v <= 112 satisfies C(G) >= (v-20)/10 (exhaustive, witness-checked)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F04",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "witek-kang-44-38-zz-correction",
+    "title": "Witek-Kang 2020 ZZ polynomial of 44:38 has a spurious x^3 term (Clar number 2, not 3)"
+   }
+  ],
+  "folder": "opportunities/PS-L077_fullerene-clar-lower-bound",
+  "id": "PS-L077",
+  "label": "VERIFIED_FINITE_RESULT",
+  "ladder_level": 5,
+  "next_gate": "Owner reads Carr-Wang-Ye 2014 original wording (kill criterion K1); then blind replication of F02 equality cases and an independent generator cross-check of F03 (e.g. v<=84 against Fowler et al. Table 1 via a non-buckygen generator); decide on a short note (literature identification + certified range 82..112)",
+  "origin": "lead",
+  "portfolio_role": "secondary",
+  "slug": "fullerene-clar-lower-bound",
+  "status": "active",
+  "title": "Carr-Wang-Ye conjecture C(G) >= (v-20)/10 for fullerene Clar numbers: 8 certified counterexamples (v <= 80), bound holds for 82 <= v <= 112",
+  "tracks": [
+   "P",
+   "O"
+  ],
+  "updated": "2026-10-03"
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-02",
+  "field": "Biostatistics / clinical trial design (computational, exact binomial)",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "REPRODUCED_BASELINE",
+    "slug": "baseline-simon-chen-k3-reproduced",
+    "title": "Exact evaluator and B&B reproduce Simon 1989, Chen 1997 (two designs via PASS) and the JCGS K = 3 example; 96 K = 3 searches certified"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "certified-k4-k5-optima",
+    "title": "Certified optimal/minimax designs at 108 of 112 JCGS Table S1/S2 points (all 96 K = 4, 12/16 K = 5); published design certified optimal in 73"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "pso-table-designs-improvable",
+    "title": "35 published PSO optimal/minimax designs strictly improvable in their own class (EN0 savings up to 7.42; K = 5 p0 = 0.8 minimax N 31 -> 30)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F04",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "table-s2-minimax-internal-inconsistency",
+    "title": "5 of 8 published five-stage minimax designs are beaten by the paper's own four-stage minimax designs plus one vacuous look (search-free)"
+   }
+  ],
+  "folder": "opportunities/PS-L066_k-stage-phase2-designs",
+  "id": "PS-L066",
+  "label": "VERIFIED_FINITE_RESULT",
+  "ladder_level": 4,
+  "next_gate": "Read the JCGS main text for per-row search restrictions (owner/library); reproduce the certified optima on >= 20 points incl. all F03 rows with an independently written second search (level 5); finish the 4 uncertified K = 5 searches and class U",
+  "origin": "lead",
+  "portfolio_role": "secondary",
+  "slug": "k-stage-phase2-designs",
+  "status": "active",
+  "title": "Certified optimal and minimax K-stage single-arm phase II futility designs; corrections to the JCGS 2026 PSO tables",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-02",
+  "field": "Operations research / scheduling theory (open shop O3||Cmax, normality, vector summation)",
+  "findings": [
+   {
+    "date": "2026-10-02",
+    "id": "F07",
+    "label": "PROOF_DRAFT",
+    "slug": "merge-lemma",
+    "title": "Merge lemma: abnormality is inherited by job merges; extremal witnesses can be taken merge-irreducible"
+   }
+  ],
+  "folder": "opportunities/PS-L004_open-shop-normality-eta3",
+  "id": "PS-L004",
+  "label": "REPRODUCED_BASELINE",
+  "ladder_level": 2,
+  "next_gate": "In progress (2026-10-02): independent verification of the A1 classification (SPEC.md, Burnside count, stream checker, MILP cross-check)",
+  "origin": "lead",
+  "portfolio_role": "secondary",
+  "slug": "open-shop-normality-eta3",
+  "status": "active",
+  "title": "Open-shop normality threshold eta(3) (known 4 <= eta(3) <= 7): exhaustive certified classification of small integer O3||Cmax classes",
+  "tracks": [
+   "P"
+  ],
   "updated": "2026-10-02"
+ },
+ {
+  "canonical_paths": [
+   "research/P05_EXPERT_REVIEW_PACKET.md",
+   "research/P05_AUTONOMOUS_HANDOFF_CHECKLIST.md",
+   "research/P05_FINITE_LEMMA_SPEC.md",
+   "scripts/p05/",
+   "lean/P05/",
+   ".github/workflows/p05-publication.yml",
+   "results/P05/"
+  ],
+  "created": "2026-10-02",
+  "field": "Number theory / covering systems",
+  "findings": [
+   {
+    "date": "2026-10-02",
+    "id": "F01",
+    "label": "PROOF_DRAFT",
+    "slug": "minmod4-corollary",
+    "title": "Minimum-modulus >= 4 corollary (post-freeze side result)"
+   },
+   {
+    "date": "2026-10-02",
+    "id": "F02",
+    "label": "FORMALLY_VERIFIED_CANDIDATE",
+    "slug": "theorem-lb",
+    "title": "Theorem LB: upper bound on the minimum modulus of an IRDCS of length N (Lean-checked)"
+   },
+   {
+    "date": "2026-10-02",
+    "id": "F03",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "least-length-table",
+    "title": "Exact least-length table L(M) for M <= 95"
+   },
+   {
+    "date": "2026-10-02",
+    "id": "F04",
+    "label": "CONJECTURE",
+    "slug": "two-three-covers-c23",
+    "title": "{2,3}-covers and Conjecture C23 for MPS question (1)"
+   }
+  ],
+  "folder": "opportunities/PS-L049_p05-irdcs-min-modulus-3",
+  "id": "PS-L049",
+  "label": "EXPERT_REVIEW_READY",
+  "ladder_level": 11,
+  "next_gate": "Owner: create tag p05-expert-review-v1 at a2b0b34 and send research/P05_EXPERT_REVIEW_PACKET.md to an expert (post-handoff drift rule §8.4 applies).",
+  "origin": "repository:Agentic_maths/P05 (take2 T2-R05)",
+  "portfolio_role": "none",
+  "slug": "p05-irdcs-min-modulus-3",
+  "status": "awaiting_human",
+  "title": "IRDCS of every length n >= 17 with minimum modulus >= 3 (P05 Main Theorem)",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-02"
+ },
+ {
+  "canonical_paths": [
+   "Agentic_solvers:agentic_science/labeling_conjectures/EXPERT_REVIEW_PACKET.md",
+   "Agentic_solvers:agentic_science/labeling_conjectures/PUBLICATION_GATE_2026-09-26.md",
+   "Agentic_solvers:agentic_science/labeling_conjectures/"
+  ],
+  "created": "2026-10-02",
+  "field": "Graph theory / graph labelling",
+  "findings": [],
+  "folder": "opportunities/PS-L052_tree-labelling-certification",
+  "id": "PS-L052",
+  "label": "EXPERT_REVIEW_READY",
+  "ladder_level": 11,
+  "next_gate": "Owner: obtain the full text of the 2020 AKCE survey (doi 10.1080/09728600.2020.1832853) for expert question 4, then expert review.",
+  "origin": "repository:Agentic_solvers/agentic_science/labeling_conjectures",
+  "portfolio_role": "none",
+  "slug": "tree-labelling-certification",
+  "status": "awaiting_human",
+  "title": "Certified verification of tree-labelling conjectures (super edge-magic n <= 22, odd-graceful n <= 24)",
+  "tracks": [
+   "P",
+   "O"
+  ],
+  "updated": "2026-10-02"
+ },
+ {
+  "canonical_paths": [
+   "take2/T2-N01_irdcs-odd-and-divisible-moduli/"
+  ],
+  "created": "2026-10-02",
+  "field": "Number theory / covering systems",
+  "findings": [
+   {
+    "date": "2026-10-02",
+    "id": "F01",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "odd-irdcs-new-lengths",
+    "title": "Odd IRDCS certificates at lengths 102..106 and 314..349"
+   }
+  ],
+  "folder": "opportunities/PS-L050_odd-and-divisible-irdcs",
+  "id": "PS-L050",
+  "label": "VERIFIED_FINITE_RESULT",
+  "ladder_level": 3,
+  "next_gate": "Decide in the candidate matrix whether to package as a section of an IRDCS note (with PS-L055) or park; needs a dedicated novelty audit of Emanuel 2012 citers.",
+  "origin": "repository:Agentic_maths/take2/T2-N01",
+  "portfolio_role": "none",
+  "slug": "odd-and-divisible-irdcs",
+  "status": "parked",
+  "title": "Odd IRDCS at large lengths; IRDCS with every modulus divisible by 4 (take2 T2-N01)",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-02"
+ },
+ {
+  "canonical_paths": [
+   "take2/T2-N02_bulgarian-solitaire-basins/"
+  ],
+  "created": "2026-10-02",
+  "field": "Combinatorics / dynamics on partitions",
+  "findings": [
+   {
+    "date": "2026-10-02",
+    "id": "F01",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "colour-swap-counterexample",
+    "title": "c(BBWBWW)=30 differs from c(BBWWBW)=38"
+   }
+  ],
+  "folder": "opportunities/PS-L051_bulgarian-solitaire-basins",
+  "id": "PS-L051",
+  "label": "VERIFIED_FINITE_RESULT",
+  "ladder_level": 3,
+  "next_gate": "Candidate-matrix decision: short note (counterexample + growth data, proof for |P| = 4) vs park.",
+  "origin": "repository:Agentic_maths/take2/T2-N02",
+  "portfolio_role": "none",
+  "slug": "bulgarian-solitaire-basins",
+  "status": "parked",
+  "title": "Bulgarian solitaire basins: colour-swap clause of Pham's Conjecture 3.1.4 is false (take2 T2-N02)",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-02"
+ },
+ {
+  "canonical_paths": [
+   "research/CROSS_REPO_PUBLICATION_TRIAGE_2026-09-26.md",
+   "research/P04_CONGRUENCE_COVER_3_HITS/",
+   "research/P02_DIOPHANTINE_SEPTUPLE/"
+  ],
+  "created": "2026-10-02",
+  "field": "Number theory / combinatorics",
+  "findings": [],
+  "folder": "opportunities/PS-L054_side-results-p02-p04-p06",
+  "id": "PS-L054",
+  "label": "PROOF_DRAFT",
+  "ladder_level": 3,
+  "next_gate": "Dedicated novelty audit per item, then candidate-matrix decision (note vs park).",
+  "origin": "repository:Agentic_maths/research (cross-repo triage)",
+  "portfolio_role": "none",
+  "slug": "side-results-p02-p04-p06",
+  "status": "parked",
+  "title": "Side results awaiting decisions: P04 Theorems B/B6/C; P06 obstructions and BC14 Conj. 8.1 counterexample; P02 19/21 note",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-02"
+ },
+ {
+  "canonical_paths": [
+   "Agentic_solvers:agentic_science/CURRENT_STATE.md",
+   "Agentic_solvers:agentic_science/scout/dual_phosphorylation/TLE_PUBLICATION_PROGRAM.md",
+   "Agentic_solvers:agentic_science/scout/dual_phosphorylation/"
+  ],
+  "created": "2026-10-02",
+  "field": "Real algebraic geometry / optimization",
+  "findings": [
+   {
+    "date": "2026-10-02",
+    "id": "F01",
+    "label": "PRIOR_ART_COLLISION",
+    "slug": "dp-prior-art",
+    "title": "Negative: DP one-variable reduction is prior art (Feliu Thm 4.4)"
+   }
+  ],
+  "folder": "opportunities/PS-L053_tle-signomial-elimination",
+  "id": "PS-L053",
+  "label": "RETIRE_OR_REFRAME",
+  "ladder_level": 2,
+  "next_gate": "Apply the pre-registered kill rule in TLE_PUBLICATION_PROGRAM.md: novelty must survive the lattice-width / partial-minimisation audit, else kill.",
+  "origin": "repository:Agentic_solvers/agentic_science (TLE program)",
+  "portfolio_role": "none",
+  "slug": "tle-signomial-elimination",
+  "status": "parked",
+  "title": "Three-level elimination (TLE) for sparse signomial nonnegativity (Agentic_solvers)",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-02"
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-03",
+  "field": "Probability / stochastic orders (reliability, order statistics)",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "PROOF_DRAFT",
+    "slug": "exact-infinitesimal-reformulation",
+    "title": "Exact infinitesimal reformulation: conjecture(n) iff max over basic l-vectors of the directional derivative of Phi(x) = 1 + f_x'(1)/f_x(1) is <= 0 on sorted x, with an exact greedy rule for the worst basic l-vector"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "OBSERVED_PATTERN",
+    "slug": "no-counterexample-searched-region",
+    "title": "Negative search result: no counterexample candidate in the adversarially searched region n = 2..10 (A1, A1-wide), clustered n <= 14 (A1b) and random finite pairs n = 6..8 (A2); all float positives disposed of by ball arithmetic"
+   }
+  ],
+  "folder": "opportunities/PS-L033_wang-cheng-l-order",
+  "id": "PS-L033",
+  "label": "OPEN_CONFIRMED_AS_OF_20261003",
+  "ladder_level": 1,
+  "next_gate": "Owner decision: either fund attack A3 (interval branch-and-bound certificate of W <= 0 for n = 6 on a compact core plus asymptotic boundary lemmas; kill if the core is not closed within 4 CPU-hours) or leave parked; reopen automatically if a work citing doi:10.1080/03610926.2020.1866205 appears",
+  "origin": "lead",
+  "portfolio_role": "none",
+  "slug": "wang-cheng-l-order",
+  "status": "parked",
+  "title": "Wang–Cheng l-order conjecture: l-order of hazard vectors implies lr order of exponential parallel systems (open for n >= 6)",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03"
  }
 ]

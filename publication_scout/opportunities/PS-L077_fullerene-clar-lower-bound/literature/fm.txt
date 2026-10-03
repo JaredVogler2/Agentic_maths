@@ -1,0 +1,819 @@
+                                              ISSN 2590-9770
+                The Art of Discrete and Applied Mathematics 9 (2026) #P1.02
+                               https://doi.org/10.26493/2590-9770.1510.22d
+                                  (Also available at http://adam-journal.eu)
+
+
+
+          Clar and Fries structures for fullerenes
+                                      Patrick W. Fowler *
+           Department of Chemistry, University of Sheffield, Sheffield S3 7HF, UK
+                    Wendy Myrvold †              ,   Rebecca L. Vandenberg
+Department of Computer Science, University of Victoria, Victoria, BC, Canada V8W 3P6
+                                     Elizabeth J. Hartung
+  Department of Mathematics, Massachusetts College of Liberal Arts, North Adams, MA
+                                   01247, USA
+                                         Jack E. Graver
+    Department of Mathematics, Syracuse University, Syracuse, NY 13244-1150, USA
+     Received 4 December 2021, accepted 15 February 2022, published online 6 August 2025
+
+Abstract
+    Fries and Clar numbers are qualitative indicators of stability in conjugated π systems.
+For a given Kekulé structure, call any hexagon that contains three double bonds benzenoid.
+The Fries number is the maximum number of benzenoid hexagons, whereas the Clar num-
+ber is the maximum number of independent benzenoid hexagons, in each case taken over
+all Kekulé structures. A Kekulé structure that realises the Fries (Clar) number is a Fries
+(Clar) structure. For benzenoids, it is not known whether every Fries structure is also a
+Clar structure. For fullerenes Cn , it is known that some Clar structures in large examples
+correspond to no Fries structure. We show that Fries structures that are not Clar occur early:
+examples where some Fries structure is not Clar start at C34 , and examples where no Fries
+structure is Clar start at C48 . Hence, it is unsafe to use fullerene Fries structures as routes
+to the Clar number. However, Fries structures often describe the neutral fullerene better
+than a Clar structure, e.g. in rationalising bond lengths in the experimental isomer of C60 .
+Conversely, an extension of Clar sextet theory suggests the notion of anionic Clar number
+for fullerene anions, where both pentagons and hexagons may support sextets.
+Keywords: Chemical graph theory, fullerenes, benzenoids, Clar, Fries, Kekulé, perfect matching
+Math. Subj. Class.: 05C90, 05C92
+
+
+
+   * Corresponding author. PWF thanks the Leverhulme Trust for an Emeritus Fellowship.
+   † WM acknowledges funding by NSERC.
+
+     E-mail addresses: P.W.Fowler@sheffield.ac.uk (Patrick W. Fowler), wendym@uvic.ca (Wendy Myrvold),
+reb.vandenberg@gmail.com (Rebecca L. Vandenberg), E.Hartung@mcla.edu (Elizabeth J. Hartung),
+jegraver@syr.edu (Jack E. Graver)
+
+c b This work is licensed under https://creativecommons.org/licenses/by/4.0/
+2                           Art Discrete Appl. Math. 9 (2026) #P1.02
+
+
+1   Introduction
+Hexagonal rings are the main building blocks of π-conjugated carbon frameworks, where
+they play a major role in localised models of chemical bonding. The best known of these
+models is linked to the names of Kekulé, Fries and Clar [14,30,32,51]. This ‘KFC’ picture
+is based on essentially graph-theoretical concepts. It has generated a substantial textbook
+literature [13–19, 33, 37, 46, 62], and related ideas continue to inspire new descriptions of
+electronic structure [38, 44, 53–56].
+     Suppose G is the graph of the carbon skeleton of a conjugated system containing hexag-
+onal rings, in particular a benzenoid: a benzenoid hydrocarbon (or benzenoid, for short) has
+a carbon skeleton for which the molecular graph G is a simply connected subgraph of the
+infinite hexagonal lattice with no cut vertices, such that all internal faces are hexagons.
+The number of perfect matchings (Kekulé structures) of G is K(G). In a perfect matching
+(Kekulé structure) of G, a benzenoid hexagon is a hexagon that contains three double bonds
+(matched edges). The Fries number of a molecular graph, F (G), is the maximum number
+of benzenoid hexagons, taken over all perfect matchings of G. The Clar number, C(G), is
+the maximum number of independent benzenoid hexagons, taken over all perfect matchings
+of G. Although Fries [30] and Clar [14] concepts originated as purely qualitative indica-
+tions of thermodynamic and kinetic stability and reactivity of benzenoid hydrocarbons, and
+are still mainly applied to these molecules [11, 12, 26, 34, 36, 65], evaluation of Fries and
+Clar numbers has also been applied to carbon nanostructures of many other types [44], and
+in particular to the fullerenes [3, 31, 35, 40, 41, 57, 64, 66, 67].
+     A fullerene Cn is an n-vertex cubic polyhedral all-carbon cage with only pentagonal
+and hexagonal faces, and hence with exactly 12 pentagonal faces. All fullerenes have at
+least three perfect matchings [45], and in practice many more [20, 21, 43]. Fullerenes with
+disjoint (‘isolated’) pentagons are typically more stable than those where pentagons share
+edges, and there is a general tendency for the most stable bare fullerene molecules at each
+n to obey a rule of minimisation of pentagon adjacencies [4, 10, 24, 47, 58]. Exceptions
+are rare amongst neutral bare fullerenes [52], but common for anionic fullerenes, func-
+tionalised fullerenes [7, 48], and fullerenes that encapsulate electron-donating species [63].
+Fullerenes that have all pentagons pairwise disjoint are said to obey the isolated pentagon
+rule (IPR) [47, 58] and are called IPR fullerenes.
+     From the point of view of Hückel theory, which deals purely with π valence elec-
+trons, the most stable IPR fullerenes are those cages C3N that are constructed by leapfrog
+transformation of a smaller fullerene CN [24, 29]. This expansion operation can be de-
+scribed in various ways [28, 29]. One is that the leapfrog is constructed by taking the dual
+of the fullerene polyhedron and then making a shallow truncation at every vertex (omni-
+truncation). Another is that within each face of the fullerene a similar polygon locally ro-
+tated by π/2 is inserted, all vertices of the fullerene are replaced by hexagonal faces centred
+on the original vertex, and all original vertices and edges are deleted. A third formulation
+is that all edges of the fullerene are crossed at the midpoint by a short edge, all endpoints
+of new edges are joined to their neighbours within the original face, and all original edges
+and vertices of the fullerene are deleted.
+     The most abundant fullerene isomer, Ih -C60 , is the leapfrog of the smallest fullerene,
+dodecahedral C20 . However, the privileged position of leapfrog fullerenes in Hückel the-
+ory typically does not survive consideration of the full set of electrons: when both σ and
+π electrons are included, overall stability arises from a balance of steric and electronic ef-
+fects [4], and in many cases non-leapfrog isomers are predicted to be more stable overall.
+                  P. W. Fowler et al.: Clar and Fries structures for fullerenes               3
+
+
+There are experimentally identified fullerene isomers Cn for which n is a multiple of three,
+but although these obey the IPR, they are not necessarily leapfrog fullerenes [24, 25, 49].
+     Leapfrog fullerenes, C3N , have order 3N = n = 60 + 6k, with integer k ̸= 1, and have
+maximum possible Fries number, F (G) = n/3 [22]. They also tend to have large Clar
+numbers. (Leapfrog isomers have maximum Clar number for fullerenes with the given ver-
+tex count at n = 60, 72, 78, 84, 90, 96, for example.) Clar numbers of fullerenes, alone or
+in combination with total numbers of perfect matchings, have been invoked in describing
+the stability ranking of the isomers of C60 [67]. Clearly, maximisation of the number of
+perfect matchings alone is not an indicator of stability, even for C60 fullerenes [5]. How-
+ever, it happens that the experimental icosahedral isomer of C60 (Ih -C60 , 60:1812 in the
+face-spiral ordering [24]) has the largest number of perfect matchings amongst those C60
+fullerenes with maximum Clar number, C = 8 [67]. Unfortunately, the same logic of con-
+strained maximisation of the ‘bi-index’ [67], first for C then for K, would not pick out the
+experimental isomer of the next most abundant fullerene, C70 , or of any higher fullerene,
+as far as we know. (See discussion in Section 4, below.)
+     Perfect matchings that realise the Fries (Clar) number are called Fries (Clar) structures.
+For the benzenoids, construction of Fries structures has been suggested as an intermediate
+step in easy identification of Clar structures and Clar numbers [12]. The particular strategy
+proposed in [12] for constructing Fries structures was later found to be flawed [26], but the
+suggestion remains interesting as a rough rule of thumb. Two natural questions, given that
+the Clar problem has stronger conditions than the Fries problem and hence C(G) ≤ F (G)
+are the following [26]:
+     Q1: Is it true that for all Kekulean benzenoids G, for every perfect matching of G
+    with F (G) benzenoid hexagons there is a choice of C(G) independent benzenoid
+    hexagons?
+     Q2: Is it true that for all Kekulean benzenoids G, there exists some perfect matching
+    of G with F (G) benzenoid hexagons for which there is a choice of C(G) indepen-
+    dent benzenoid hexagons?
+For benzenoids, both questions are open in the general case. Q2 was shown to have an
+affirmative answer for catacondensed benzenoids, that is, benzenoids where all vertices ap-
+pear on the boundary [65]. Q1, and therefore Q2, have affirmative answers when restricted
+to a different class of benzenoids: those with the property that for each hexagon on the
+boundary, each path bounding the outside face and the hexagon has odd length [36].
+     Equivalent questions can be posed replacing ‘Kekulean benzenoids by ‘fullerenes’;
+these are the questions that will be studied here:
+     Q3: Is it true that for all fullerenes G, for every perfect matching of G with F (G)
+    benzenoid hexagons there is a choice of C(G) independent benzenoid hexagons?
+     Q4: Is it true that for all fullerenes G, there exists some perfect matching of G
+    with F (G) benzenoid hexagons for which there is a choice of C(G) independent
+    benzenoid hexagons?
+For fullerenes, it has been proved [35, 41, 42] that there are infinite series of large examples
+for which no perfect matching that realises the Fries number also realises the Clar number,
+hence giving a negative answer to both Q3 and Q4. The fullerenes in one such class have the
+surprising property that each set of F (G) benzenoid hexagons is completely disjoint from
+each set of C(G) independent benzenoid hexagons [35]. The published counterexamples
+are large (n > 500), and lie well beyond the current range of experimentally characterisable
+fullerene molecules.
+4                          Art Discrete Appl. Math. 9 (2026) #P1.02
+
+
+    In the present work, we generate minimum counterexamples to the conjectures implied
+by fullerene questions Q3 and Q4, within the set of general fullerenes, and also within the
+more experimentally relevant subset of IPR fullerenes. It turns out that these examples
+are small in the context of fullerene chemistry, indicating that what has been described as
+the ‘folklore’ assumption that Clar numbers can always be deduced from (fullerene) Fries
+structures is unsafe even within the size range of chemically realised fullerenes.
+
+2   Calculations
+Calculations proceeded by exhaustive consideration of two sets of fullerenes (all fullerenes
+Cn with n ≤ 84; all isolated-pentagon fullerenes Cn with n ≤ 100, with construction of
+all perfect matchings for each isomer). Complete sets of isomers can be generated with
+the fullgen program [8]. Isomers are ordered using the face-spiral construction [24, 50],
+which is complete for n ≤ 378 [9]. In what follows, the label n:p denotes a fullerene graph
+with n vertices that is pth in the lexicographic order of canonical face spirals for the set
+under consideration (either general or IPR, as will be clear from the context).
+    Methods are available for the determination of F (G) and C(G) in polynomial time for
+benzenoids [1, 2, 6, 39], but no polynomial-time algorithm is known for F (G) or C(G) in
+general fullerenes. In the present work, the Fries and Clar numbers of a fullerene graph G
+were determined straightforwardly by examining each of the K(G) perfect matchings of
+G. Simple statistics are gathered for each fullerene graph G. These are the Fries number,
+F (G); the Clar number, C(G); the total number of perfect matchings, K(G); KF (G) (the
+number of perfect matchings that realise F (G)); KC (G) (the number that realise C(G));
+and KB (G) (the number that realise both F (G) and C(G)).
+
+
+
+
+                                     C                C
+
+
+
+
+Figure 1: A Clar structure of the unique C44 fullerene with Clar number 2. The graph is
+shown in Schlegel-like projection, with one vertex at infinity. Bold (blue) edges represent
+fixed double bonds of the Kekulé structure, thin edges represent fixed single bonds, and
+fuzzy edges are switchable. Clar hexagons for this structure are indicated C. Isomer 44:38
+has F = 4, K = 765, 78 Fries and 570 Clar structures. Here, all Fries structures are Clar.
+
+
+    The results are shown overleaf in Table 1. They reveal problems with a previous eval-
+uation of fullerene Clar number [3]. See Figure 1 for an example, isomer 44:38, where
+we find C = 2, disproving a claimed minimum Clar number of 3 for fullerenes of order
+44 [3]. This fullerene has point group D3d , with hexagons in two orbits of six (a ‘tropical’
+set where each shares one edge with a ‘polar’ pentagon; an ‘equatorial’ ring of six). It is
+straightforward to show that all non-isomorphic choices of three independent hexagons are
+incompatible with a perfect matching for the remainder of the graph, and hence C ≤ 2.
+                 P. W. Fowler et al.: Clar and Fries structures for fullerenes          5
+
+
+
+
+             n     Niso                 K            F         C         Q3       Q4
+            24        1                 54            2         2         -        -
+            26        1                 63            1         1         -        -
+            28        2              75,90          1,4       1,2         -        -
+            30        3           107-151           2-4       1-2         -        -
+            32        6           144-184             4         2         -        -
+            34        6           195-229           4-5       2-3         1        -
+            36       15           266-364           4-8       2-4         -        -
+            38       17           353-468           4-6       2-3         -        -
+            40       40           432-701          4-10       2-4         6        -
+            42       45           598-812          5-10       3-5         7        -
+            44       89          765-1170          4-10      ∗2-4        15        -
+            46      116         1032-1494          6-10       3-5        18        -
+            48      199         1446-2083          6-12       3-6        26        1
+            50      271         1890-3376          6-12       3-5        67        2
+            52      437         2610-3862          7-12       4-6        86        9
+            54      580         3483-5488          7-14       4-7       124       14
+            56      924         4669-8874          8-14       4-6       209       12
+            58     1205         6188-9946          8-16      ∗4-7       234        9
+            60     1812        8562-16501          8-20       4-8       352       20
+            62     2385       11292-24420          8-16      ∗4-7       474       39
+            64     3465       15480-25732         10-18       5-8       542       39
+            66     4478       20648-35025          9-20       5-9       898       42
+            68     6332       26244-68085          8-18       4-8      1148       88
+            70     8149       35550-81251         10-20      ∗5-9      1333       81
+            72    11190      49542-101091         11-24     ∗5-10      2239      110
+            74    14246      64239-188352         10-20      ∗5-9      2472      166
+            76    19151      90401-187438         12-22      6-10      3481      214
+            78    24109     119305-306397         12-26     ∗5-11      4616      265
+            80    31924     140625-524250         10-22     ∗4-10      5609      393
+            82    39718     209075-529723         14-24      7-11      8139      635
+            84    51592     294080-748617         14-28      7-12     10805      719
+
+Table 1: Statistics for matchings of small fullerenes. The number of vertices of the
+fullerene graph is n, and Niso is the number of fullerene isomers for fixed n (counting
+enantiomeric pairs as single isomers). Columns K, F and C give respective ranges of the
+Kekulé count, Fries, and Clar numbers for the isomer set. The column Q3 gives the number
+of isomers for which some but not all Fries structures give Clar structures, and column Q4
+gives the number of isomers for which no Fries structure gives a Clar structure. Entries
+marked ∗ for n ≤ 70 disagree with Table 1 of [3], which is incorrect in these cases, and
+for n ≥ 72 disagree with Table 2 of the same paper, which was based on only a sample of
+cases. In all these examples, we find at least one fullerene isomer with Clar number below
+the reported minimum. As an example of the contradictions, Figure 1 shows isomer 44:38,
+the unique C44 fullerene with Clar number C = 2.
+6                            Art Discrete Appl. Math. 9 (2026) #P1.02
+
+
+3   Results and discussion
+From the survey of specialised matching numbers in Table 1, it can be seen that negative
+answers to Q3 occur as early as n = 34, where there is a fullerene isomer for which five
+out of the nine Fries structures fail to give a Clar structure. Even more disturbingly, soon
+after these are small examples of fullerenes where no perfect matching that realises F (G)
+also realises C(G), hence giving a negative answer to Q4. The smallest of these fullerenes
+has only 48 vertices. Properties of the small examples for Q3 and Q4 are listed in Table 2.
+
+     Type       n:p      G     K(G)      F (G)    C(G)      KF (G)      KC (G)   KB (G)
+      Q3       34:1     C2       212         4       3           9           8        4
+      Q3       40:2     C2       493         6       4          12          48       10
+      Q3      40:11     C2       533         6       4          14          48       12
+      Q3      40:16     C2       582         6       4          10          16        6
+      Q3      40:18     C2       560         6       4           6          16        4
+      Q3      40:29     C2       494         6       4           7          16        6
+      Q3      40:32     D2       502         4       3          49          24       16
+      Q4      48:15     C1      1482         7       4           6          24        0
+      Q4     50:203     C2      2254        10       5           1         128        0
+      Q4     50:225     C2      2090        10       5           1         112        0
+
+Table 2: Details of the smallest fullerenes for which some Fries structure fails to give a
+Clar structure. Type Q3 denotes isomers for which some but not all Fries structures give
+Clar structures, and Q4 denotes isomers for which no Fries structure gives a Clar structure.
+All examples with the two smallest values of n are given for each type. G is the point
+group of the fullerene. K(G), F (G) and C(G) are the Kekulé count, Fries number and
+Clar number for the isomer; KF (G) is the number of perfect matchings that realise F (G);
+KC (G) is the number that realise C(G); KB (G) is the number that realise both F (G) and
+C(G).
+
+    Understanding why a particular Fries structure is not optimal for the Clar criterion can
+be aided by constructing a new graph, which can be called a Fries dual. This graph is
+constructed as follows: for a given Fries structure, construct a graph that has a vertex for
+each benzenoid hexagon and put an edge between two vertices if the edge shared by the two
+hexagons is in the selected matching. The independence number for this graph (which is
+not necessarily connected) gives the maximum number of independent benzenoid hexagons
+that can be selected for this matching. In the examples that follow, we encountered Fries
+dual graphs with components drawn from the set of graphs in Figure 2, for which the
+independence numbers are available by inspection.
+    For question Q3, the smallest fullerene graph with at least one Fries structure that is not
+simultaneously a Clar structure has 34 vertices. This is isomer 34:1 (seven hexagons, 212
+perfect matchings, F = 4, C = 3). It has C2 point-group symmetry, with one hexagonal
+face on the twofold axis, shown as the infinite outer face in the Schlegel-diagram repre-
+sentation used in Figure 3. Of the nine Fries structures, five (F1 to F5) achieve the Fries
+number of 4 through their two disjoint naphthalenoid patches. As each such patch can
+support at most one independent Clar sextet, F1 to F5 must fall short of the Clar num-
+ber of three. The remaining four Fries structures (B1 to B4) have benzenoid hexagons
+arranged as a phenanthrenoid chain of three plus an isolated benzene ring, and hence
+                  P. W. Fowler et al.: Clar and Fries structures for fullerenes             7
+
+
+
+
+Figure 2: Components of Fries dual graphs representing clusters of Fries hexagons in Fries
+structures of small fullerenes. Black-filled circles indicate a maximum independent set in
+each graph, and hence sites for Clar hexagons. Graphs K2 , P3 and C5 are hexagonal duals
+of naphthalenoid, phenanthrenoid, and corannulenoid patches; H8 and H10 are hexagonal
+duals of patches appearing in IPR fullerenes 84:10 and 84:9, respectively.
+
+
+
+
+support 2 + 1 = 3 Clar sextets (marked C in the figure). The eight Clar structures of
+34:1 can be derived from any one of B1 to B4 by independent switching of the bonds in the
+three fixed Clar hexagons; four of the derived matchings contain four benzenoid hexagons
+(including exactly one of X and Y in the generic Clar structure shown in the figure) but the
+other four contain only three (with hexagons X and Y both non-benzenoid).
+    For question Q4, the smallest fullerene for which no Fries structure is also a Clar struc-
+ture is the C48 isomer 48:151 (14 hexagonal faces, F = 7, C = 4, C1 symmetry) pictured
+in Figure 4. All six Fries structures share a corannulenoid patch in which five benzenoid
+rings encircle a pentagon, and a naphthalenoid patch, corresponding to Fries-dual compo-
+nents C5 and K2 , respectively. The larger patch therefore has at most two independent
+hexagons, and the smaller patch at most one, creating a shortfall, as the Clar number is
+four. Figure 4 also shows one possible disposition of four Clar sextets and 12 double bonds
+for this isomer. Hexagons C1 and C2 are each benzenoid in some Fries structure but are
+not simultaneously benzenoid in any one.
+   The smallest isolated-pentagon fullerene where at least one Fries structure is not also
+a Clar structure is 80:1; and the next smallest cases are 82:9; 84:7; 84:8, 84:9, 84:10,
+84:13. The smallest examples of the more interesting case, where no Fries structure is a
+Clar structure of the fullerene are 84:9 and 84:10. The small cases are shown in Table 3.
+    Isomer 84:9 (32 hexagons, F = 20, C = 10, C2 symmetry) has a single Fries structure
+(Figure 5(a)). The benzenoid hexagons occur in two equivalent patches of ten hexagons
+enclosing three pentagons (with Fries dual component consisting of two copies of a graph
+with three fused five-cycles, H8 in Figure 2, which has independence number four. The
+Fries structure therefore supports only eight Clar sextets, falling short of the Clar number
+of ten, that is realised by the Clar structure given in Figure 5(c).
+    Isomer 84:10 (32 hexagons, F = 18, C = 9, Cs symmetry) has two symmetry-
+equivalent Fries structures (Figure 5(b)). Each contains two clusters of benzenoid hexagons
+that enclose two pentagons, and hence has a Fries dual component consisting of two copies
+of a graph with paired 5-cycles, H10 (Figure 2), that has independence number four. How-
+ever, a Clar structure with nine Clar sextets can be achieved, as shown in Figure 5(d).
+8                         Art Discrete Appl. Math. 9 (2026) #P1.02
+
+
+
+
+Figure 3: The smallest fullerene G for which some Fries structure has fewer than C(G)
+independent benzenoid hexagons is an isomer of C34 . Isomer 34:1 (F = 4, C = 3) has
+KF = 9, but KB = 4. The Fries structures are divided into five, F1 to F5, where only
+two independent Fries hexagons can be chosen, and four, B1 to B4, which have the full
+C(G) = 3 independent benzenoid hexagons. The structure labelled Clar shows the general
+form of the Clar structures for this isomer; X and Y are not simultaneously benzenoid in
+any Clar structure. Bold edges represent double bonds, thin edges represent single bonds,
+and fuzzy edges are switchable
+                     P. W. Fowler et al.: Clar and Fries structures for fullerenes                   9
+
+
+
+
+             F               F               F                   F           F               F
+
+                                                 F                               F       F
+                 F                                   F
+        F                            F   F                           F   F                       F
+                     F
+
+                     F                                   F                               F
+                 F1                                      F2                          F3
+
+
+
+             F                   F           F                   F           F               F
+
+                         F                                   F
+                             F                       F                               F
+         F                           F   F                           F   F       F               F
+
+
+                     F                                   F                               F
+                 F4                                      F5                          F6
+
+
+
+                                             C
+
+                                                          C1
+
+
+                                                         C2
+
+                                                          C
+                                                         Clar
+
+
+Figure 4: The smallest fullerene G for which no Fries structure has C(G) independent
+benzenoid hexagons is an isomer of C48 . The C48 isomer 48:151 (F = 7, C = 4) has
+KF = 6 but KB = 0. Edge style conventions are as in Figure 3. Comparison with the
+general Clar structure in the bottom row shows that two of the fixed Clar hexagons (marked
+C) are present in all six Fries structures F1 to F6, but each Fries structure contains at most
+one of the two Clar hexagons C1 and C2 , and hence no Fries structure of 48:151 is a Clar
+structure.
+10                                 Art Discrete Appl. Math. 9 (2026) #P1.02
+
+
+
+
+        n    N (Q4)           Isomers
+       84         2           9, 10
+       86         2           10, 13
+       88         9           6, 9, 16, 18, 19, 25, 26, 27, 28
+       90         1           9
+       92         4           15, 16, 22, 35
+       94         7           12, 14, 20, 45, 47, 51, 64
+       96         5           18, 20, 57, 82, 138
+       98         8           13, 22, 24, 26, 49, 50, 214, 215
+      100        24           6, 16, 35, 39, 68, 99, 100, 107, 117, 136, 184, 188, 222, 234,
+                              236, 275, 291, 295, 325, 368, 381, 390, 392, 413
+
+Table 3: Isolated-pentagon fullerenes (n ≤ 100) for which no Fries structure gives a Clar
+structure. N (Q4) is the number of such isomers at vertex count n.
+
+
+
+                                   F
+                                   F        F                     F                     F
+                                         F F                                    F
+                                                                           F
+                                         F                                         F
+                      F                              F                          F F
+                          FF              FF                               F
+                  F                              F                                  F
+                            F                                                   F           FF
+                          F F                                FF
+                              F                                       F             F
+                          F                                                F
+                              F
+                                                                           F
+
+                                   (a)                                    (b)
+
+
+
+                                             C                    C
+                                   C
+                                                                  C        C
+                               C         C
+                                             C                            C             C
+                          C
+                               C         C                    C       C                      C
+
+                          C         C                                      C
+
+
+
+                                   (c)                                    (d)
+
+
+Figure 5: The smallest IPR fullerenes G for which no Fries structure has C(G) indepen-
+dent benzenoid hexagons are two isomers of C84 . Schlegel-like representations are shown
+for (a) isomer 84:9 (with one edge extending to infinity) and (b) isomer 84:10. The clusters
+of Fries hexagons in Fries structures (a) and (b) do not allow the realisation of full Clar
+structures, which, as shown in panels (c) and (d), have respectively 10 and 9 independent
+Clar hexagons. Conventions for special hexagons and edges are as in Figures 3 and 4.
+                  P. W. Fowler et al.: Clar and Fries structures for fullerenes             11
+
+
+4   Conclusions
+Violations of the apparently plausible expectation that the Clar number of a fullerene should
+be derivable from its Fries structures occur for small examples, and these are easily un-
+derstood by considering how the hexagons of the fullerene are grouped in patches. This
+observation complements the known results for very large fullerenes. Even in the restricted
+size range of practical interest in chemistry and physics, if Clar numbers are required for
+fullerenes it is unsafe to start from Fries structures.
+    A by-product of the calculations reported here is that we are able to test the idea that
+consecutive maximisation of first Clar number and then Kekulé count might give a good
+indication of stability for the higher fullerenes [67]. As noted above, this ‘bi-index’ pro-
+cedure delivers the correct result for C60 . Unfortunately, this appears to be a coincidence.
+Pentagon adjacencies in small and higher fullerenes are known to attract a considerable en-
+ergy penalty [4, 10], and most of the predicted fullerenes have significantly more than the
+minimum number for the given vertex count (see Table 4). For example, the experimental
+isomer of C70 , 70:8149 (which is the only IPR isomer, and which has D5h symmetry),
+is surpassed in Kekulé count by 50 of the 267 C70 fullerenes that achieve the maximum
+Clar number of 9 for n = 70. The isomer that wins on the bi-index criterion is 70:13 (Ta-
+ble 4, Figure 6), which is very far from the best in stability. It has 13 pentagon adjacencies,
+whereas all pentagons in the most stable isomer of C70 are isolated. Likewise, although the
+most abundant experimental isomers of C84 attain the maximum Clar number of C = 12
+for fullerenes with 84 carbon atoms [67], our calculations show that the two experimental
+isomers [49] are beaten in terms of Kekulé count by many non-IPR isomers. Overall, the
+bi-index criterion predicts minimum pentagon adjacency for only four cases of fullerenes
+with more than one isomer (n > 26): for n = 42, 60, 78 and 90. The three IPR predictions
+are all leapfrogs. Only for n = 42 and n = 60 is the prediction the same as what is believed
+to be the most stable isomer overall.
+
+
+
+
+Figure 6: The unique isomer of C70 (70:13) that satisfies the proposed procedure [67]
+of maximisation of Clar number then Kekulé count. Grey shading shows the clusters of
+pentagonal faces, blue shading shows the nine Clar hexagons of the possible Clar structure
+with eight fixed double bonds as marked. The isomer 70:13 has 13 pentagon adjacencies,
+and five vertices that belong to triplets of fused pentagons. Hence it is severely compro-
+mised in overall stability compared to the IPR isomer. However, 70:13 has 66873 perfect
+matchings, whereas the stable IPR isomer 70:8149 has only 52168.
+12                         Art Discrete Appl. Math. 9 (2026) #P1.02
+
+
+          Isomer               Cmax       Kmax       Np     Np (min)   Outcome
+          28:1                    2          90      20     18
+          30:2                    2         117      18     17
+          32:2                    2         184      18     15
+          34:4                    3         229      15     14
+          36:6                    4         283      14     12
+          38:9                    3         468      15     11
+          40:3                    4         596      18     10
+          42:4                    5         680       9     9              ∗
+          44:3                    4        1170      18     8
+          46:1                    5        1434      13     8
+          48:1                    6        1709      14     7
+          50:3                    5        3276      18     5
+          52:106                  6        3770      13     5
+          54:410                  7        4219       8     4
+          56:3                    6        8874      18     4
+          58:122                  7        9655      10     3
+          60:1812 (60:1)          8       12500       0     0              ∗
+          62:2                    7       24420      18     3
+          64:434                  8       25272      13     2
+          66:2938                 9       27683       9     2
+          68:3                    8       68085      18     2
+          70:13                   9       66873      13     0
+          72:98                  10       80249      14     0
+          74:2                    9      188352      18     0
+          76:1382                10      181300      13     0
+          78:24108 (78:4)        11      195952       0     0              ∗
+          80:4                   10      524250      18     0
+          82:11                  11      485985      13     0
+          84:196                 12      585183      14     0
+          86:2                   11     1460121      18     0
+          88:3                   12     1321792      14     0
+          90:99888 (90:16)       13     1274641       0     0              *
+          92:3                   12     4062600      18     0
+          94:13                  13     3583018      13     0
+          96:368                 14     4323565      14     0
+          98:2                   13    11319903      18     0
+          100:5                  14     9819774      14     0
+
+Table 4: Predictions of a proposed criterion of stability [67] for the fullerenes Cn
+(n ≤ 100). ‘Isomer’ gives the spiral code number for the unique selected isomer at each
+order n, Cmax is the maximum Clar number, Kmax is the maximum Kekulé count for
+C = Cmax , and Np and Np (min) are the number of pentagon adjacencies in the predicted
+isomer Cn , and the minimum over all fullerenes of this order. A star in the final column
+marks orders where the criterion selects an isomer with the smallest possible number of
+pentagon adjacencies. If the selected isomer has isolated pentagons, general and IPR spiral
+code numbers are given.
+                  P. W. Fowler et al.: Clar and Fries structures for fullerenes                13
+
+
+    Finally, an interesting question is whether the concepts of Fries and Clar numbers and
+structures are entirely suitable for the description of fullerenes in their various charge states.
+The Fries and Clar accounts of resonance are different, in that Fries number emphasises the
+ability of a system to achieve a maximum number of shared double bonds, irrespective of
+their ability to shift, whereas Clar number emphasises contributions to resonance through
+delocalisation within hexagonal rings (and in Clar’s own view of his model, through mobil-
+ity of the sextet between rings). Both were developed with benzenoids in mind, and do not
+have anything to say about pentagonal rings. The Fries structure accounts well for the elec-
+tronic structure of the neutral fullerene, with its emphasis on sharing double bonds between
+hexagons leading to a tendency to exclude them from pentagons, and is in accord with ideas
+on fullerene reactivity proposed by pioneers in the fullerene field. Taylor [61] suggested
+that, for isolated-pentagon fullerenes, minimisation of π bond order in the pentagonal rings
+takes priority over maximisation of the number of benzenoid hexagons. Variations on this
+proposal led to our definition of ‘Taylor numbers’ for fullerenes [5].
+    However, the Fries scheme is less successful in describing anions. The pentagons in
+fullerenes play an important role in the typically electron-deficient chemistry of these sys-
+tems. Group-theoretical analysis of leapfrog fullerenes gives a generic model for fullerenes
+as having six frontier molecular orbitals of specific translational and rotational symmetries,
+that correlate with particular combinations of the HOMO bonding π orbitals of a set of
+12 non-interacting pentagons [23]. Formally speaking, these orbitals have the capacity to
+accept up to 12 electrons. In leapfrog fullerenes, they are in fact antibonding, but in typical
+fullerenes some of them may drop down into the range of formally bonding energies. In
+[27], a polyhedron is defined to be of Clar type if there exists a set of faces that covers each
+vertex exactly once. It is then shown that a fullerene is of Clar type if and only if it is a
+leapfrog transform of another fullerene. The set of faces covering the vertex set consists of
+those that correspond to the faces of the original fullerene and hence, the set contains 12
+pentagons. This gives an interpretation of the electron distribution of the dodeca-anion of
+the leapfrog fullerene, in which all pentagons are resonant and each pentagon carries one
+of the 12 excess electrons.
+    With this background in mind, we suggest that it may be more useful to consider Fries
+structures as models for neutral fullerenes, and to define an Anionic Clar Number to replace
+the usual Clar number for anionic fullerenes. An algorithm for this quantity that would
+allow for adjacent pentagons and for different charge states is as follows. Take a fullerene
+graph and remove an independent set of faces, say p pentagons and h hexagons. If the
+remaining graph is empty or has a perfect matching, then the fullerene has at least p + h
+resonant faces, and in this sextet-based model, it supports a charge corresponding to p
+extra electrons. The p-anionic Clar number is equal to p + h, where h is maximised over
+all choices of p independent pentagons that leave a perfect matching on deletion. Thus,
+a fullerene would have an anionic Clar number for each even value of p (p = 2, . . . , 12,
+where p is the number of pentagons in the resonant set). Note that the p-anionic Clar
+Number is zero if the fullerene has no set of p independent pentagons that leave a perfect
+matching on deletion. The ‘0-anionic Clar number’ simply recovers the Clar number.
+ Note Added In Proof (July, 2025): Aaron Slobodin’s Ph. D. thesis [59] provides a wealth
+of information about the p-anionic Clar number for fullerenes. Computations on small
+fullerenes were used to gain intuition. This led to the discovery of upper bounds for the
+p-anionic Clar number of a fullerene (for all values of n and all p > 0), and these bounds
+14                           Art Discrete Appl. Math. 9 (2026) #P1.02
+
+
+were shown to be tight by providing constructions for infinite families of fullerenes that
+achieve them [60]. Chemical aspects of the anionic Clar model and its utility are also
+investigated in the thesis.
+
+ORCID iDs
+Patrick W. Fowler https://orcid.org/0000-0003-2106-1104
+Wendy Myrvold https://orcid.org/0000-0002-0401-013X
+Elizabeth J. Hartung https://orcid.org/0000-0002-4041-1862
+Jack E. Graver https://orcid.org/0000-0003-1676-8789
+
+References
+ [1] H. Abeledo and G. Atkinson, The Clar and Fries problems for benzenoid hydrocarbons are lin-
+     ear programs, in: Discrete Mathematical Chemistry (New Brunswick, NJ, 1998), Amer. Math.
+     Soc., Providence, RI, volume 51 of DIMACS Ser. Discrete Math. Theoret. Comput. Sci., pp. 1–
+     8, 2000, doi:10.1090/dimacs/051/01, https://doi.org/10.1090/dimacs/051/01.
+ [2] H. Abeledo and G. W. Atkinson, Unimodularity of the Clar number problem, Linear Alge-
+     bra Appl. 420 (2007), 441–448, doi:10.1016/j.laa.2006.07.026, https://doi.org/10.
+     1016/j.laa.2006.07.026.
+ [3] M. B. Ahmadi, E. Farhadi and V. A. Khorasani, On computing the Clar number of a fullerene
+     using optimization techniques, MATCH Commun. Math. Comput. Chem. 75 (2016), 695–701,
+     https://match.pmf.kg.ac.rs/electronic_versions/Match75/n3/.
+ [4] E. Albertazzi, C. Domene, P. W. Fowler, T. Heine, G. Seifert, C. V. Alsenoy and F. Zerbetto,
+     Pentagon adjacency as a determinant of fullerene stability, Phys. Chem. Chem. Phys. 1 (1999),
+     2913–2918, doi:10.1039/a901600g, https://doi.org/10.1039/a901600g.
+ [5] S. J. Austin, P. W. Fowler, P. Hansen, D. E. Manolopoulos and M. Zheng, Fullerene isomers
+     of C60 : Kekulé counts versus stability, Chem. Phys. Lett. 228 (1994), 478–484, doi:10.1016/
+     0009-2614(94)00965-1, https://doi.org/10.1016/0009-2614(94)00965-1.
+ [6] E. R. Bérczi-Kovács and A. Bernáth, The complexity of the Clar number problem and an exact
+     algorithm, J. Math. Chem. 56 (2018), 597–605, doi:10.1007/s10910-017-0799-8, https:
+     //doi.org/10.1007/s10910-017-0799-8.
+ [7] O. V. Boltalina, V. Y. Markov, P. A. Troshin, A. D. Darwish, J. M. Street and
+     R. Taylor, C60 f20 : saturnene, an extraordinary squashed fullerene, Angew. Chem.
+     Int. Ed. 40 (2001), 787–789, doi:10.1002/1521-3773(20010216)40:4⟨787::AID-ANIE7870⟩
+     3.0.CO;2-5, https://doi.org/10.1002/1521-3773(20010216)40:4<787::
+     AID-ANIE7870>3.0.CO;2-5.
+ [8] G. Brinkmann and A. W. M. Dress, A constructive enumeration of fullerenes, J. Algorithms
+     23 (1997), 345–358, doi:10.1006/jagm.1996.0806, https://doi.org/10.1006/jagm.
+     1996.0806.
+ [9] G. Brinkmann, J. Goedgebeur and B. D. McKay, The smallest fullerene without a spiral, Chem.
+     Phys. Lett. 522 (2012), 54–55, doi:10.1016/j.cplett.2011.11.056, https://doi.org/10.
+     1016/j.cplett.2011.11.056.
+[10] E. E. B. Campbell, P. W. Fowler, D. Mitchell and F. Zerbetto, Increasing cost of pen-
+     tagon adjacency for larger fullerenes, Chem. Phys. Lett. 250 (1996), 544–548, doi:10.1016/
+     0009-2614(96)00055-3, https://doi.org/10.1016/0009-2614(96)00055-3.
+[11] J. Chapman, J. Foos, E. J. Hartung, A. Nelson and A. Williams, Pairwise disagreements of
+     Kekulé, Clar, and Fries numbers for benzenoids: a mathematical and computational investiga-
+                  P. W. Fowler et al.: Clar and Fries structures for fullerenes               15
+
+
+     tion, MATCH Commun. Math. Comput. Chem. 80 (2018), 189–206, https://match.pmf.
+     kg.ac.rs/electronic_versions/Match80/n1/.
+[12] A. Ciesielski, T. Krygowski and M. Cyrański, How to Find the Fries Structures for Benzenoid
+     Hydrocarbons, Symmetry 2 (2010), 1390–1400, doi:10.3390/sym2031390, https://doi.
+     org/10.3390/sym2031390.
+[13] E. Clar, Polycyclic Hydrocarbons, volume 1 and 2, Springer-Verlag, Berlin, 1964, https:
+     //link.springer.com/search?query=Polycyclic+Hydrocarbons.
+[14] E. Clar, The Aromatic Sextet, Wiley, London and New York, 1972, doi:10.1002/zfch.
+     19730130531, https://doi.org/10.1002/zfch.19730130531.
+[15] S. J. Cyvin, J. Brunvoll, R. S. Chen, B. N. Cyvin and F. J. Zhang, Theory of Coronoid Hydro-
+     carbons II, Springer, Berlin, 1994, doi:10.1007/978-3-642-50157-9, https://doi.org/
+     10.1007/978-3-642-50157-9.
+[16] S. J. Cyvin, J. Brunvoll and B. N. Cyvin, Theory of Coronoid Hydrocarbons,
+     Springer, Berlin, 1991, doi:10.1007/978-3-642-51110-3, https://doi.org/10.1007/
+     978-3-642-51110-3.
+[17] S. J. Cyvin and I. Gutman, Kekulé Structures in Benzenoid Hydrocarbons, Springer,
+     Berlin,  1988,    doi:10.1007/978-3-662-00892-8,  https://doi.org/10.1007/
+     978-3-662-00892-8.
+[18] J. R. Dias, Handbook of Polycyclic Hydrocarbons. Part A: Benzenoid Hydrocarbons, volume
+     30A, Elsevier, Amsterdam, 1987.
+[19] J. R. Dias, Handbook of Polycyclic Hydrocarbons. Part B: Polycyclic Isomers and Heteroatom
+     Analogs of Benzenoid Hydrocarbons, volume 30B, Elsevier, Amsterdam, 1988.
+[20] T. Došlić, Fullerene graphs with exponentially many perfect matchings, J. Math. Chem.
+     41 (2007), 183–192, doi:10.1007/s10910-006-9068-y, https://doi.org/10.1007/
+     s10910-006-9068-y.
+[21] T. Došlić, Leapfrog fullerenes have many perfect matchings, J. Math. Chem. 44
+     (2008),     1–4,   doi:10.1007/s10910-007-9287-x,  https://doi.org/10.1007/
+     s10910-007-9287-x.
+[22] P. Fowler, Localised models and leapfrog structures of fullerenes, J. Chem. Soc.
+     Perkin 2 (1992), 145–146, doi:10.1039/p29920000145, https://doi.org/10.1039/
+     p29920000145.
+[23] P. Fowler and A. Ceulemans, Electron deficiency of the fullerenes, J. Phys. Chem. 99 (1995),
+     508–510, doi:10.1021/j100002a010, https://doi.org/10.1021/j100002a010.
+[24] P. Fowler and D. Manolopoulos, An Atlas of Fullerenes, Dover books on chemistry, Dover
+     Publications, 2006.
+[25] P. W. Fowler, R. C. Batten and D. E. Manolopoulos, The higher fullerenes: A candi-
+     date for the structure of C78 , J. Chem. Soc., Faraday Trans. 87 (1991), 3103–3104, doi:
+     10.1039/ft9918703103, https://doi.org/10.1039/ft9918703103.
+[26] P. W. Fowler, W. Myrvold and W. H. Bird, Counterexamples to a proposed algorithm
+     for Fries structures of benzenoids, J. Math. Chem. 50 (2012), 2408–2426, doi:10.1007/
+     s10910-012-0039-1, https://doi.org/10.1007/s10910-012-0039-1.
+[27] P. W. Fowler and T. Pisanski, Leapfrog transformations and polyhedra of Clar type, J. Chem.
+     Soc. Faraday Trans. 90 (1994), 2865–2871, doi:10.1039/FT9949002865, https://doi.
+     org/10.1039/FT9949002865.
+16                           Art Discrete Appl. Math. 9 (2026) #P1.02
+
+
+[28] P. W. Fowler and D. B. Redmond, Symmetry aspects of bonding in carbon clusters: the leapfrog
+     transformation, Theor. chimica acta 83 (1992), 367–375, doi:10.1007/BF01113062, https:
+     //doi.org/10.1007/BF01113062.
+[29] P. W. Fowler and J. I. Steer, The leapfrog principle: A rule for electron counts of car-
+     bon clusters, J. Chem. Soc. Chem. Comm. (1987), 1403–1405, doi:10.1039/c39870001403,
+     https://doi.org/10.1039/c39870001403.
+[30] K. Fries, Über bicyclische Verbindungen und ihren Vergleich mit dem Naphtalin. III.
+     Mitteilung, Justus Liebigs Annalen der Chemie 454 (1927), 121–324, doi:10.1002/jlac.
+     19274540108, https://doi.org/10.1002/jlac.19274540108.
+[31] Y. Gao, Q. Li and H. Zhang, Fullerenes with the maximum Clar number, Discrete Appl. Math.
+     202 (2016), 58–69, doi:10.1016/j.dam.2015.08.007, https://doi.org/10.1016/j.
+     dam.2015.08.007.
+[32] A. Graovac, I. Gutman, M. Randić and N. Trinajstić, Kekulé index for valence bond struc-
+     tures of conjugated polycyclic systems, J. Am. Chem. Soc. 95 (1973), 6267–6273, doi:
+     10.1021/ja00800a019, https://doi.org/10.1021/ja00800a019.
+[33] A. Graovac, I. Gutman and N. Trinajstić, Topological Approach to the Chemistry of Conjugated
+     Molecules, volume 4, Springer, Cham, 1977, doi:10.1007/978-3-642-93069-0, https://
+     doi.org/10.1007/978-3-642-93069-0.
+[34] J. E. Graver and E. J. Hartung, Kekuléan benzenoids, J. Math. Chem. 52 (2014), 977–989, doi:
+     10.1007/s10910-013-0304-y, https://doi.org/10.1007/s10910-013-0304-y.
+[35] J. E. Graver and E. J. Hartung, The Clar and Fries structures of a fullerene. I, Discrete
+     Appl. Math. 215 (2016), 112–125, doi:10.1016/j.dam.2016.07.016, https://doi.org/
+     10.1016/j.dam.2016.07.016.
+[36] J. E. Graver, E. J. Hartung and A. Y. Souid, Clar and fries numbers for benzenoids, J. Math.
+     Chem. 51 (2013), 1981–1989, doi:10.1007/s10910-013-0193-0, https://doi.org/10.
+     1007/s10910-013-0193-0.
+[37] I. Gutman and S. J. Cyvin, Introduction to the Theory of Benzenoid Hydrocarbons,
+     Springer, Berlin, 1989, doi:10.1007/978-3-642-87143-6, https://doi.org/10.1007/
+     978-3-642-87143-6.
+[38] I. Gutman, Željko Tomović, K. Müllen and J. P. Rabe, On the distribution of π-electrons in
+     large polycyclic aromatic hydrocarbons, Chem. Phys. Lett. 397 (2004), 412–416, doi:10.1016/
+     j.cplett.2004.08.138, https://doi.org/10.1016/j.cplett.2004.08.138.
+[39] P. Hansen and M. L. Zheng, The Clar number of a benzenoid hydrocarbon and linear program-
+     ming, J. Math. Chem. 15 (1994), 93–107, doi:10.1007/BF01277551, https://doi.org/
+     10.1007/BF01277551.
+[40] E. Hartung, Fullerenes with complete Clar structure, Discrete Appl. Math. 161 (2013), 2952–
+     2957, doi:10.1016/j.dam.2013.06.009, https://doi.org/10.1016/j.dam.2013.
+     06.009.
+[41] E. J. Hartung, The Clar structure of fullerenes, Ph.D. thesis, Syracuse University, 2012,
+     https://surface.syr.edu/mat_etd/69/.
+[42] E. J. Hartung, Clar chains and a counterexample, J. Math. Chem. 52 (2014), 990–1006, doi:
+     10.1007/s10910-014-0305-5, https://doi.org/10.1007/s10910-014-0305-5.
+[43] F. Kardoš, D. Král’, J. Miškuf and J.-S. Sereni, Fullerene graphs have exponentially many
+     perfect matchings, J. Math. Chem. 46 (2009), 443–447, doi:10.1007/s10910-008-9471-7,
+     https://doi.org/10.1007/s10910-008-9471-7.
+                  P. W. Fowler et al.: Clar and Fries structures for fullerenes                   17
+
+
+[44] D. J. Klein and A. T. Balaban, Clarology for conjugated carbon nanostructures: Molecules,
+     polymers, graphene, defected graphene, fractal benzenoids, fullerenes, nanotubes, nano-
+     cones, nano-tori, etc., Open Chem. J. 5 (2011), 27–61, https://benthamopen.com/
+     ABSTRACT/TOOCJ-5-27.
+[45] D. J. Klein and X. Liu, Theorems for carbon cages, J. Math. Chem. 11 (1992), 199–205, doi:
+     10.1007/BF01164204, https://doi.org/10.1007/BF01164204.
+[46] J. V. Knop, W. R. Müller, K. Szymanski and N. Trinajstić, Computer Generation of Certain
+     Classes of Molecules, Editions Kemija u industriji, SKTH/Kemija u industriji (Association of
+     Chemists and Technologists of Croatia), Zagreb, 1985.
+[47] H. W. Kroto, The stability of the fullerenes Cn , with n = 24, 28, 32, 36, 50, 60 and 70, Nature
+     329 (1987), 529–531, doi:10.1038/329529a0, https://doi.org/10.1038/329529a0.
+[48] H. W. Kroto and D. R. M. Walton, Stable derivatives of small fullerenes, Chem. Phys.
+     Lett. 214 (1993), 353–356, doi:10.1016/0009-2614(93)85649-9, https://doi.org/10.
+     1016/0009-2614(93)85649-9.
+[49] D. Manolopoulos, P. Fowler, R. Taylor, H. Kroto and D. Walton, An end to the search for
+     the ground state of C84 , J. Chem. Soc. Faraday Trans. 88 (1992), 3117–3118, doi:10.1039/
+     ft9928803117, https://doi.org/10.1039/ft9928803117.
+[50] D. E. Manolopoulos, J. C. May and S. E. Down, Theoretical studies of the fullerenes: C34 to
+     C70 , Chem. Phys. Lett. 181 (1991), 105–111, doi:10.1016/0009-2614(91)90340-F, https:
+     //doi.org/10.1016/0009-2614(91)90340-F.
+[51] W. Marckwald, Ueber die constitution der ringsysteme, Liebigs Ann. 274 (1893), 331–376,
+     doi:10.1002/jlac.18932740307, https://doi.org/10.1002/jlac.18932740307.
+[52] A. S. Matı́as, R. W. A. Havenith, M. Alcamı́ and A. Ceulemans, Is C50 a superaromat? evidence
+     from electronic structure and ring current calculations, Phys. Chem. Chem. Phys. 18 (2016),
+     11653–11660, doi:10.1039/c5cp04970a, https://doi.org/10.1039/c5cp04970a.
+[53] M. Randić, Novel insight into Clar’s aromatic π-sextets, Chem. Phys. Lett. 601 (2014), 1–
+     5, doi:10.1016/j.cplett.2014.03.073, https://doi.org/10.1016/j.cplett.2014.
+     03.073.
+[54] M. Randić and A. T. Balaban, Local aromaticity and aromatic sextet theory beyond Clar, Int.
+     J. Quantum Chem. 118 (2018), doi:10.1002/qua.25657, https://doi.org/10.1002/
+     qua.25657.
+[55] M. Randić, H. W. Kroto and D. Vukičević, Numerical Kekulé structures of fullerenes and
+     partitioning of π electrons to pentagonal and hexagonal rings, J. Chem. Inf. Model. 47 (2007),
+     897–904, doi:10.1021/ci600484u, https://doi.org/10.1021/ci600484u.
+[56] M. Randić and D. Plavšić, Algebraic Clar Formulas – Numerical Representation of Clar Struc-
+     tural Formula, Acta Chim. Slov. 58 (2011), 448–457, http://acta-arhiv.chem-soc.
+     si/58/.
+[57] M. Salami and M. B. Ahmadi, A mathematical programming model for computing the Fries
+     number of a fullerene, Appl. Math. Modelling 39 (2015), 5473–5479, doi:10.1016/j.apm.2015.
+     01.005, https://doi.org/10.1016/j.apm.2015.01.005.
+[58] T. G. Schmalz, W. A. Seitz, D. J. Klein and G. E. Hite, C60 carbon cages, J. Am. Chem.
+     Soc. 110 (1988), 1113–1127, doi:10.1021/ja00212a020, https://doi.org/10.1021/
+     ja00212a020.
+[59] A. Slobodin, Graph-theoretic and chemical properties of anionic fullerenes, Phd thesis, Univer-
+     sity of Victoria, Victoria, BC, Canada, 2025, https://hdl.handle.net/1828/22133.
+18                            Art Discrete Appl. Math. 9 (2026) #P1.02
+
+
+[60] A. Slobodin, P. W. Fowler, W. Myrvold and G. MacGillivray, Tight upper bounds for the p-
+     anionic Clar number of fullerenes., Ars Math. Contemp. (2024), 28, doi:10.26493/1855-3974.
+     3282.6ea, https://doi.org/10.26493/1855-3974.3282.6ea.
+[61] R. Taylor, Rationalisation of the most stable isomer of a fullerene Cn , J. Chem. Soc.
+     Perkin Trans. 2 (1992), 3–4, doi:10.1039/p29920000003, https://doi.org/10.1039/
+     p29920000003.
+[62] N. Trinajstić, Chemical Graph Theory, Mathematical Chemistry Series, CRC Press, Boca Ra-
+     ton, FL, 2nd edition, 2000, doi:10.1201/9781315139111, https://doi.org/10.1201/
+     9781315139111.
+[63] Y. Wang, S. Dı́az-Tendero, M. Alcamı́ and F. Martı́n, Cage connectivity and frontier π orbitals
+     govern the relative stability of charged fullerene isomers, Nature Chem. 7 (2015), 92–934,
+     doi:10.1038/NCHEM.2363, https://doi.org/10.1038/NCHEM.2363.
+[64] D. Ye and H. Zhang, Extremal fullerene graphs with the maximum Clar number, Discrete
+     Appl. Math. 157 (2009), 3152–3173, doi:10.1016/j.dam.2009.06.007, https://doi.org/
+     10.1016/j.dam.2009.06.007.
+[65] S. Zhai, D. Alrowaili and D. Ye, Clar structures vs Fries structures in hexagonal systems, Appl.
+     Math. Comput. 329 (2018), 384–394, doi:10.1016/j.amc.2018.02.014, https://doi.org/
+     10.1016/j.amc.2018.02.014.
+[66] H. Zhang and D. Ye, An upper bound for the Clar number of fullerene graphs, J. Math.
+     Chem. 41 (2007), 123–133, doi:10.1007/s10910-006-9061-5, https://doi.org/10.
+     1007/s10910-006-9061-5.
+[67] H. Zhang, D. Ye and Y. Liu, A combination of Clar number and Kekulé count as an indicator
+     of relative stability of fullerene isomers of C60 , J. Math. Chem. 48 (2010), 733–740, doi:10.
+     1007/s10910-010-9706-2, https://doi.org/10.1007/s10910-010-9706-2.
+
