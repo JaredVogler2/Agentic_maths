@@ -14,3 +14,8 @@ negative results), commits, CI runs, and what is next.
   Peak-position extraction for F03: for each certified row, index of max(x) == len(x)-1.
 - Commits / CI: none by this agent (orchestrator commits).
 - Next: PARK. Reopen conditions are in deep_dive.md Sec. 5. The red team should attack F02 (see STATUS.md evidence).
+
+## 2026-10-03 ~16:20 UTC (claude/jolly-faraday-hmxakl, orchestrator after red team)
+- Red team (separate agent; `red_team/RED_TEAM_REPORT_2026-10-03.md`): SURVIVES. Card, STATUS and level history updated
+  by the orchestrator (correlated verification: same model family).
+- Level unchanged (0, OPENNESS_UNCONFIRMED, parked); F02 certification-radius wording corrected per red team.

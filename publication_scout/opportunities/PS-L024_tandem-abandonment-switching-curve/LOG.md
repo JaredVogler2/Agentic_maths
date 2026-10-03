@@ -18,3 +18,8 @@ negative results), commits, CI runs, and what is next.
 - Commits / CI: none by this agent (orchestrator commits). `python3 publication_scout/tools/build_index.py` run.
 - Next: red team (model reading, coupling lemma, independent recomputation of C1/C2); optionally an average-cost
   infinite-state argument; Ayhan (2022) note text if the owner can fetch it.
+
+## 2026-10-03 ~16:20 UTC (claude/jolly-faraday-hmxakl, orchestrator after red team)
+- Red team (separate agent; `red_team/RED_TEAM_REPORT_2026-10-03.md`): SURVIVES. Card, STATUS and level history updated
+  by the orchestrator (correlated verification: same model family).
+- Ladder 3 → 4; status parked (deep_dive decision PARK; owner may request a short correction note).

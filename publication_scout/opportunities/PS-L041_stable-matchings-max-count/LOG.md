@@ -17,3 +17,8 @@ negative results), commits, CI runs, and what is next.
 - Commits / CI: none by this agent (orchestrator commits).
 - Next: red team for F03/F04; then either a family search at n = 11, 13, 15 with a faster incremental counter, or an
   exact attack on M(6) (rotation-poset realizability; proof-logged SAT calibrated on M(5) = 16).
+
+## 2026-10-03 ~16:20 UTC (claude/jolly-faraday-hmxakl, orchestrator after red team)
+- Red team (separate agent; `red_team/RED_TEAM_REPORT_2026-10-03.md`): SURVIVES. Card, STATUS and level history updated
+  by the orchestrator (correlated verification: same model family).
+- Ladder 3 → 4; role exploratory probe; wave 2 follow-up (odd orders n = 11, 13) launched under kill criterion 4.
