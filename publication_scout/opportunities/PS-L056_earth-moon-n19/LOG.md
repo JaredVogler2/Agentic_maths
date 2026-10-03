@@ -45,3 +45,6 @@ negative results), commits, CI runs, and what is next.
   leaf-11 orbits now have two agreeing code bases (all UNSAT); cases 1–76 (|M| ≤ 4) remain for the second code base
   (each takes ~2–5 CPU-min). All 299 have DRAT-checked UNSAT from the first code base. Resume with the same command.
 * No referee agent yet for leaf 11 (usage cap); still correlated agent evidence only.
+
+* 2026-10-03 run claude/jolly-faraday-v7iv3b: referee audit of research/P03_N19_T12_T15_PROOF_DRAFT.md (red_team/T12_T15_AUDIT_2026-10-03.md): REPAIRABLE_GAP (wording only, G1–G4 + citation N1; repairs written), both hand proofs correct; independent SAT encoding UNSAT for K2 ∨ DG(7)_1..3 and all 10 SMS bases with positive/negative encoding controls. CEGAR cross-check of leaf-11 cases 1–76 run in two shards (see STATUS).
+* 2026-10-03 run claude/jolly-faraday-v7iv3b (later): CEGAR cross-check completed for all 299 leaf-11 cases (0 SAT, 0 disagreements; 300 records, 1 duplicate consistent). Repaired t=12/15 proof written as manuscript/T12_T15_PROOF_v2.md (G1–G4, N1; new exact g4_check.py). No ladder change (chain still has unaudited inputs: n<=18 claim, alpha<=2, human audit).

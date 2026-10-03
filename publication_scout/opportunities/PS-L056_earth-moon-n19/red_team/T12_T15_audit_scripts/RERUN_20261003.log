@@ -1,0 +1,120 @@
+# RERUN of the T12/T15 referee-audit scripts -- 2026-10-03 (repair pass for PS-L056, T12_T15_PROOF_v2.md)
+# Host: Linux 6.18.44-fc-v64 x86_64; Python 3.11.15; networkx 3.6.1
+# Each script run as: cd /home/user/Agentic_maths/publication_scout/opportunities/PS-L056_earth-moon-n19/red_team/T12_T15_audit_scripts && timeout 600 nice -n 19 taskset -c 0 python3 <script>   (single core, pinned to CPU 0)
+# Scripts run: arith.py, diamond.py, dg.py, w2.py, orbits.py, bases.py (bases.py finished in 13 s, so it was included).
+# NOT run: t15sat.py (end-to-end SAT; the audit reports 60-296 s per instance x 13 instances, i.e. > 10 min total)
+#          posctrl3.py (depends on t15sat.py; encoding controls). Their audit results are NOT re-confirmed by this rerun.
+# Scripts were run unmodified. Raw stdout/stderr follows verbatim.
+#
+===== arith.py (start 2026-10-03T15:30:28Z)
+f9(11..16) [50, 56, 61, 65, 68, 70] f7(13) 41
+KY(10,19) exact = 89 ceil 89  mindeg bound 86  6n-12= 102
+KY(9,11)=179/4; KY(9,12)=393/8; KY(9,13)=107/2; KY(9,14)=463/8; KY(9,15)=249/4; KY(9,16)=533/8; 
+KY(7,13)= 41 KY(6,12)= 159/5 KY(5,11)= 47/2 KY(4,10)= 16
+t 11 lb 97 slack 5
+t 12 lb 101 slack 1
+t 13 lb 103 slack -1
+t 14 lb 103 slack -1
+t 15 lb 101 slack 1
+t 16 lb 97 slack 5
+t15 options [(0, 0, 0), (0, 0, 1), (0, 1, 0), (1, 0, 0)]
+t 12 within budget: [(56, 5, ((4, 7),))] next: []
+t 15 within budget: [(68, 2, ((7, 13),))] next: [(71, 3, ((6, 12),)), (74, 4, ((5, 11),)), (76, 5, ((4, 10),))]
+===== arith.py exit=0 wall=0s
+===== diamond.py (start 2026-10-03T15:30:28Z)
+list assignments (|L(c1)|=3 fixed,{0,1,2}, palette 10): 243000 failures: 0
+===== diamond.py exit=0 wall=0s
+===== dg.py (start 2026-10-03T15:30:28Z)
+m=1: e=41, 7-critical OK, alpha=2, omega=6, #K6=4 [['p', 'x0', 'x1', 'x2', 'x3', 'x4'], ['q', 'x0', 'x1', 'x2', 'x3', 'x4'], ['y1', 'y2', 'y3', 'y4', 'y5', 'y6'], ['q', 'y2', 'y3', 'y4', 'y5', 'y6']]
+  s=x0: #6col partitions=120 forced=[('q', 'y1')] AR6=[['p', 'x1', 'x2', 'x3', 'x4', 'y1'], ['p', 'q', 'x1', 'x2', 'x3', 'x4'], ['y1', 'y2', 'y3', 'y4', 'y5', 'y6'], ['q', 'y2', 'y3', 'y4', 'y5', 'y6']]
+  s=x1: #6col partitions=120 forced=[('q', 'y1')] AR6=[['p', 'x0', 'x2', 'x3', 'x4', 'y1'], ['p', 'q', 'x0', 'x2', 'x3', 'x4'], ['y1', 'y2', 'y3', 'y4', 'y5', 'y6'], ['q', 'y2', 'y3', 'y4', 'y5', 'y6']]
+  s=x2: #6col partitions=120 forced=[('q', 'y1')] AR6=[['p', 'x0', 'x1', 'x3', 'x4', 'y1'], ['p', 'q', 'x0', 'x1', 'x3', 'x4'], ['y1', 'y2', 'y3', 'y4', 'y5', 'y6'], ['q', 'y2', 'y3', 'y4', 'y5', 'y6']]
+  s=x3: #6col partitions=120 forced=[('q', 'y1')] AR6=[['p', 'x0', 'x1', 'x2', 'x4', 'y1'], ['p', 'q', 'x0', 'x1', 'x2', 'x4'], ['y1', 'y2', 'y3', 'y4', 'y5', 'y6'], ['q', 'y2', 'y3', 'y4', 'y5', 'y6']]
+  s=x4: #6col partitions=120 forced=[('q', 'y1')] AR6=[['p', 'x0', 'x1', 'x2', 'x3', 'y1'], ['p', 'q', 'x0', 'x1', 'x2', 'x3'], ['y1', 'y2', 'y3', 'y4', 'y5', 'y6'], ['q', 'y2', 'y3', 'y4', 'y5', 'y6']]
+  s=y1: #6col partitions=120 forced=[('p', 'q')] AR6=[['p', 'x0', 'x1', 'x2', 'x3', 'x4'], ['q', 'x0', 'x1', 'x2', 'x3', 'x4'], ['p', 'y2', 'y3', 'y4', 'y5', 'y6'], ['q', 'y2', 'y3', 'y4', 'y5', 'y6']]
+  s=y2: #6col partitions=120 forced=[('p', 'q')] AR6=[['p', 'x0', 'x1', 'x2', 'x3', 'x4'], ['q', 'x0', 'x1', 'x2', 'x3', 'x4'], ['p', 'y1', 'y3', 'y4', 'y5', 'y6'], ['q', 'y1', 'y3', 'y4', 'y5', 'y6']]
+  s=y3: #6col partitions=120 forced=[('p', 'q')] AR6=[['p', 'x0', 'x1', 'x2', 'x3', 'x4'], ['q', 'x0', 'x1', 'x2', 'x3', 'x4'], ['p', 'y1', 'y2', 'y4', 'y5', 'y6'], ['q', 'y1', 'y2', 'y4', 'y5', 'y6']]
+  s=y4: #6col partitions=120 forced=[('p', 'q')] AR6=[['p', 'x0', 'x1', 'x2', 'x3', 'x4'], ['q', 'x0', 'x1', 'x2', 'x3', 'x4'], ['p', 'y1', 'y2', 'y3', 'y5', 'y6'], ['q', 'y1', 'y2', 'y3', 'y5', 'y6']]
+  s=y5: #6col partitions=120 forced=[('p', 'q')] AR6=[['p', 'x0', 'x1', 'x2', 'x3', 'x4'], ['q', 'x0', 'x1', 'x2', 'x3', 'x4'], ['p', 'y1', 'y2', 'y3', 'y4', 'y6'], ['q', 'y1', 'y2', 'y3', 'y4', 'y6']]
+  s=y6: #6col partitions=120 forced=[('p', 'q')] AR6=[['p', 'x0', 'x1', 'x2', 'x3', 'x4'], ['q', 'x0', 'x1', 'x2', 'x3', 'x4'], ['p', 'y1', 'y2', 'y3', 'y4', 'y5'], ['q', 'y1', 'y2', 'y3', 'y4', 'y5']]
+  s=p: #6col partitions=120 forced=[('q', 'y1')] AR6=[['x0', 'x1', 'x2', 'x3', 'x4', 'y1'], ['q', 'x0', 'x1', 'x2', 'x3', 'x4'], ['y1', 'y2', 'y3', 'y4', 'y5', 'y6'], ['q', 'y2', 'y3', 'y4', 'y5', 'y6']]
+  s=q: #6col partitions=600 forced=[] AR6=[['p', 'x0', 'x1', 'x2', 'x3', 'x4'], ['y1', 'y2', 'y3', 'y4', 'y5', 'y6']]
+  6-sets AR for >=2 s: [(['y1', 'y2', 'y3', 'y4', 'y5', 'y6'], 7), (['q', 'y2', 'y3', 'y4', 'y5', 'y6'], 7), (['p', 'x0', 'x1', 'x2', 'x3', 'x4'], 7), (['q', 'x0', 'x1', 'x2', 'x3', 'x4'], 7)]
+  D5: #sets 22 #K5 22 non-clique: []
+m=2: e=41, 7-critical OK, alpha=2, omega=6, #K6=3 [['p', 'x0', 'x1', 'x2', 'x3', 'x4'], ['q', 'x0', 'x1', 'x2', 'x3', 'x4'], ['y1', 'y2', 'y3', 'y4', 'y5', 'y6']]
+  s=x0: #6col partitions=192 forced=[] AR6=[['p', 'q', 'x1', 'x2', 'x3', 'x4'], ['y1', 'y2', 'y3', 'y4', 'y5', 'y6']]
+  s=x1: #6col partitions=192 forced=[] AR6=[['p', 'q', 'x0', 'x2', 'x3', 'x4'], ['y1', 'y2', 'y3', 'y4', 'y5', 'y6']]
+  s=x2: #6col partitions=192 forced=[] AR6=[['p', 'q', 'x0', 'x1', 'x3', 'x4'], ['y1', 'y2', 'y3', 'y4', 'y5', 'y6']]
+  s=x3: #6col partitions=192 forced=[] AR6=[['p', 'q', 'x0', 'x1', 'x2', 'x4'], ['y1', 'y2', 'y3', 'y4', 'y5', 'y6']]
+  s=x4: #6col partitions=192 forced=[] AR6=[['p', 'q', 'x0', 'x1', 'x2', 'x3'], ['y1', 'y2', 'y3', 'y4', 'y5', 'y6']]
+  s=y1: #6col partitions=120 forced=[('p', 'q')] AR6=[['p', 'x0', 'x1', 'x2', 'x3', 'x4'], ['q', 'x0', 'x1', 'x2', 'x3', 'x4'], ['p', 'y2', 'y3', 'y4', 'y5', 'y6'], ['q', 'y2', 'y3', 'y4', 'y5', 'y6']]
+  s=y2: #6col partitions=120 forced=[('p', 'q')] AR6=[['p', 'x0', 'x1', 'x2', 'x3', 'x4'], ['q', 'x0', 'x1', 'x2', 'x3', 'x4'], ['p', 'y1', 'y3', 'y4', 'y5', 'y6'], ['q', 'y1', 'y3', 'y4', 'y5', 'y6']]
+  s=y3: #6col partitions=120 forced=[('p', 'q')] AR6=[['p', 'x0', 'x1', 'x2', 'x3', 'x4'], ['q', 'x0', 'x1', 'x2', 'x3', 'x4'], ['p', 'y1', 'y2', 'y4', 'y5', 'y6'], ['q', 'y1', 'y2', 'y4', 'y5', 'y6']]
+  s=y4: #6col partitions=120 forced=[('p', 'q')] AR6=[['p', 'x0', 'x1', 'x2', 'x3', 'x4'], ['q', 'x0', 'x1', 'x2', 'x3', 'x4'], ['p', 'y1', 'y2', 'y3', 'y5', 'y6'], ['q', 'y1', 'y2', 'y3', 'y5', 'y6']]
+  s=y5: #6col partitions=120 forced=[('p', 'q')] AR6=[['p', 'x0', 'x1', 'x2', 'x3', 'x4'], ['q', 'x0', 'x1', 'x2', 'x3', 'x4'], ['p', 'y1', 'y2', 'y3', 'y4', 'y6'], ['q', 'y1', 'y2', 'y3', 'y4', 'y6']]
+  s=y6: #6col partitions=120 forced=[('p', 'q')] AR6=[['p', 'x0', 'x1', 'x2', 'x3', 'x4'], ['q', 'x0', 'x1', 'x2', 'x3', 'x4'], ['p', 'y1', 'y2', 'y3', 'y4', 'y5'], ['q', 'y1', 'y2', 'y3', 'y4', 'y5']]
+  s=p: #6col partitions=240 forced=[] AR6=[['q', 'x0', 'x1', 'x2', 'x3', 'x4'], ['y1', 'y2', 'y3', 'y4', 'y5', 'y6']]
+  s=q: #6col partitions=480 forced=[] AR6=[['p', 'x0', 'x1', 'x2', 'x3', 'x4'], ['y1', 'y2', 'y3', 'y4', 'y5', 'y6']]
+  6-sets AR for >=2 s: [(['y1', 'y2', 'y3', 'y4', 'y5', 'y6'], 7), (['p', 'x0', 'x1', 'x2', 'x3', 'x4'], 7), (['q', 'x0', 'x1', 'x2', 'x3', 'x4'], 7)]
+  D5: #sets 18 #K5 18 non-clique: []
+m=3: e=41, 7-critical OK, alpha=2, omega=6, #K6=3 [['p', 'x0', 'x1', 'x2', 'x3', 'x4'], ['q', 'x0', 'x1', 'x2', 'x3', 'x4'], ['y1', 'y2', 'y3', 'y4', 'y5', 'y6']]
+  s=x0: #6col partitions=216 forced=[] AR6=[['p', 'q', 'x1', 'x2', 'x3', 'x4'], ['y1', 'y2', 'y3', 'y4', 'y5', 'y6']]
+  s=x1: #6col partitions=216 forced=[] AR6=[['p', 'q', 'x0', 'x2', 'x3', 'x4'], ['y1', 'y2', 'y3', 'y4', 'y5', 'y6']]
+  s=x2: #6col partitions=216 forced=[] AR6=[['p', 'q', 'x0', 'x1', 'x3', 'x4'], ['y1', 'y2', 'y3', 'y4', 'y5', 'y6']]
+  s=x3: #6col partitions=216 forced=[] AR6=[['p', 'q', 'x0', 'x1', 'x2', 'x4'], ['y1', 'y2', 'y3', 'y4', 'y5', 'y6']]
+  s=x4: #6col partitions=216 forced=[] AR6=[['p', 'q', 'x0', 'x1', 'x2', 'x3'], ['y1', 'y2', 'y3', 'y4', 'y5', 'y6']]
+  s=y1: #6col partitions=120 forced=[('p', 'q')] AR6=[['p', 'x0', 'x1', 'x2', 'x3', 'x4'], ['q', 'x0', 'x1', 'x2', 'x3', 'x4'], ['p', 'y2', 'y3', 'y4', 'y5', 'y6'], ['q', 'y2', 'y3', 'y4', 'y5', 'y6']]
+  s=y2: #6col partitions=120 forced=[('p', 'q')] AR6=[['p', 'x0', 'x1', 'x2', 'x3', 'x4'], ['q', 'x0', 'x1', 'x2', 'x3', 'x4'], ['p', 'y1', 'y3', 'y4', 'y5', 'y6'], ['q', 'y1', 'y3', 'y4', 'y5', 'y6']]
+  s=y3: #6col partitions=120 forced=[('p', 'q')] AR6=[['p', 'x0', 'x1', 'x2', 'x3', 'x4'], ['q', 'x0', 'x1', 'x2', 'x3', 'x4'], ['p', 'y1', 'y2', 'y4', 'y5', 'y6'], ['q', 'y1', 'y2', 'y4', 'y5', 'y6']]
+  s=y4: #6col partitions=120 forced=[('p', 'q')] AR6=[['p', 'x0', 'x1', 'x2', 'x3', 'x4'], ['q', 'x0', 'x1', 'x2', 'x3', 'x4'], ['p', 'y1', 'y2', 'y3', 'y5', 'y6'], ['q', 'y1', 'y2', 'y3', 'y5', 'y6']]
+  s=y5: #6col partitions=120 forced=[('p', 'q')] AR6=[['p', 'x0', 'x1', 'x2', 'x3', 'x4'], ['q', 'x0', 'x1', 'x2', 'x3', 'x4'], ['p', 'y1', 'y2', 'y3', 'y4', 'y6'], ['q', 'y1', 'y2', 'y3', 'y4', 'y6']]
+  s=y6: #6col partitions=120 forced=[('p', 'q')] AR6=[['p', 'x0', 'x1', 'x2', 'x3', 'x4'], ['q', 'x0', 'x1', 'x2', 'x3', 'x4'], ['p', 'y1', 'y2', 'y3', 'y4', 'y5'], ['q', 'y1', 'y2', 'y3', 'y4', 'y5']]
+  s=p: #6col partitions=360 forced=[] AR6=[['q', 'x0', 'x1', 'x2', 'x3', 'x4'], ['y1', 'y2', 'y3', 'y4', 'y5', 'y6']]
+  s=q: #6col partitions=360 forced=[] AR6=[['p', 'x0', 'x1', 'x2', 'x3', 'x4'], ['y1', 'y2', 'y3', 'y4', 'y5', 'y6']]
+  6-sets AR for >=2 s: [(['y1', 'y2', 'y3', 'y4', 'y5', 'y6'], 7), (['p', 'x0', 'x1', 'x2', 'x3', 'x4'], 7), (['q', 'x0', 'x1', 'x2', 'x3', 'x4'], 7)]
+  D5: #sets 17 #K5 17 non-clique: []
+ALL OK
+===== dg.py exit=0 wall=4s
+===== w2.py (start 2026-10-03T15:30:32Z)
+m=1: #D(always-rainbow 5-sets)=22, feasible W2 triples=0
+m=2: #D(always-rainbow 5-sets)=18, feasible W2 triples=0
+m=3: #D(always-rainbow 5-sets)=17, feasible W2 triples=0
+===== w2.py exit=0 wall=1s
+===== orbits.py (start 2026-10-03T15:30:33Z)
+m=1: #nonedge orbits=3; K7-free=2 [(['p', 'y2'], 10, False), (['x0', 'y4'], 25, False), (['q', 'y1'], 2, True)]
+m=2: #nonedge orbits=5; K7-free=4 [(['x0', 'y1'], 10, False), (['p', 'y4'], 4, False), (['x0', 'y4'], 20, False), (['p', 'q'], 1, True), (['q', 'y2'], 2, False)]
+m=3: #nonedge orbits=3; K7-free=2 [(['x0', 'y4'], 30, False), (['p', 'y5'], 6, False), (['p', 'q'], 1, True)]
+K7-free DG_m+e up to isomorphism: 6
+===== orbits.py exit=0 wall=7s
+===== bases.py (start 2026-10-03T15:30:40Z)
+base15_0: e(H)=69, universal=2, e(R)=42, iso DG_m=[], contains DG_m (if 42)=[2], omega(H)=8, mindeg R=6
+base15_1: e(H)=69, universal=2, e(R)=42, iso DG_m=[], contains DG_m (if 42)=[3], omega(H)=8, mindeg R=6
+base15_2: e(H)=69, universal=2, e(R)=42, iso DG_m=[], contains DG_m (if 42)=[2, 3], omega(H)=8, mindeg R=6
+base15_3: e(H)=68, universal=2, e(R)=41, iso DG_m=[3], contains DG_m (if 42)=[], omega(H)=8, mindeg R=6
+base15_4: e(H)=69, universal=2, e(R)=42, iso DG_m=[], contains DG_m (if 42)=[], omega(H)=8, mindeg R=6
+base15_5: e(H)=69, universal=2, e(R)=42, iso DG_m=[], contains DG_m (if 42)=[1, 2], omega(H)=8, mindeg R=6
+base15_6: e(H)=68, universal=2, e(R)=41, iso DG_m=[2], contains DG_m (if 42)=[], omega(H)=8, mindeg R=6
+base15_7: e(H)=68, universal=2, e(R)=41, iso DG_m=[1], contains DG_m (if 42)=[], omega(H)=8, mindeg R=6
+base15_8: e(H)=69, universal=2, e(R)=42, iso DG_m=[], contains DG_m (if 42)=[2], omega(H)=8, mindeg R=6
+base15_9: e(H)=69, universal=2, e(R)=42, iso DG_m=[], contains DG_m (if 42)=[1], omega(H)=8, mindeg R=6
+===== bases.py exit=0 wall=13s
+DONE
+
+# ---------------------------------------------------------------------------------------------------
+# ADDITIONAL CHECK (repair item G4), written from scratch in this repair pass; it does not import dg.py.
+# Source code is reproduced verbatim in T12_T15_PROOF_v2.md, Appendix A.
+# Command: nice -n 19 taskset -c 0 python3 g4_check.py   (run from the session scratchpad)
+(i) 5-cliques of DG(7)_1 containing q: 10 = {(X-x0)+q : x0 in X} u {(Y2-y2*)+q : y2* in Y2}  OK
+(ii) case D=(X-x0)+q: 500 (x0,C_j cap V1,s,e) instances, each explicit PM valid and matches e outside D  OK
+(iii) case D=(Y2-y2*)+q: 500 instances, each explicit PM valid and matches e outside D  OK
+(iv) a PM matching e (in (C_j\D)-s) to a vertex outside D means e's colour class contains no vertex of D, so the colour set of C_j - s is not the colour set of D: matching condition violated.
+(v) k_i<=4, sum 10 over 3 sets -> max k_i >= 4: True ; multisets: [(2, 4, 4), (3, 3, 4)]
+G4 CHECK ALL OK
+===== g4_check.py exit=0
+
+# SUMMARY: all six audit scripts re-ran with exit 0 and reproduce the numbers recorded in
+# T12_T15_AUDIT_2026-10-03.md (f9 table, KY(10,19)=89, leaf lower bounds 97/101/103/103/101/97, decomposition table,
+# 243000/0 diamond list assignments, DG(7)_m facts ALL OK with #K6 = 4,3,3 and #K5 = 22,18,17, 0 feasible W2 triples
+# for m=1,2,3, 3+5+3 non-edge orbits with 8 K7-free giving 6 isomorphism classes, base15_* cross-check with
+# DG(7)_3, DG(7)_2, DG(7)_1 = base15_3, base15_6, base15_7 and base15_4 containing no DG(7)_m).
+# g4_check.py: all 1000 explicit-matching instances valid.

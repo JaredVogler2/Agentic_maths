@@ -13,3 +13,5 @@
 
 
 * 2026-10-03 Codex review (research/run-2026-10-03-codex-review): reviewed Lemma C; regenerated 66/7057/4876733-state unrestricted invariants; all passed. Added standard-library reproduction gate and independent lower-witness replay, repaired negative-control exit propagation and checker parsing. Retrieved Smith thesis and inspected relevant sections; no exact-value collision found in those sections. No ladder change. See expert_review/CODEX_REVIEW_2026-10-03.md.
+
+* 2026-10-03 run claude/jolly-faraday-v7iv3b: level-8 novelty re-audit by substance + skeptic pass → PRIOR_ART_COLLISION: Gyárfás–Lehel 1988 (JGT 12, p. 223) state f(2)=4, f(3)=7, f(4)=11 without proof (F04). K1 met → status parked, role none, label PRIOR_ART_COLLISION; F03 novelty class → new proof of a known result. Added one-command gate verification/verify_publication.sh (9 stages, PASS locally in 5m25s), manifest.sha256, evidence JSON and .github/workflows/ps-l042-publication.yml. Owner decision needed on reframing.

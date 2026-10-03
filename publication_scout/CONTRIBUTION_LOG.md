@@ -55,6 +55,16 @@ element.
 ## 2026-10-03 Codex targeted review
 The owner directed this work with "Proceed" after the repository review. Codex authored the PS-L042 proof-audit memo, reproduction wrapper and hardening changes, ran the computations, and recovered/inspected the Smith thesis. Existing mathematical construction and upper-bound search remain credited to their earlier records. Codex also corrected Kryptos R6.1 with an exact regression (PR #60). All of this review is AI-generated; no external human validation is asserted.
 
+## 2026-10-03: run claude/jolly-faraday-v7iv3b (Claude Code session, scheduled)
+The owner's standing instruction (the scheduled routine prompt) directed the run. The owner chose no problem and
+conceived no result. The agent took the finish-and-primary role on PS-L042, PS-L025 and PS-L056. Everything below is
+AI-originated (multi-agent workflow, one model family):
+* PS-L042: novelty re-audit finding Gyárfás–Lehel 1988 (F04, prior art); CI gate.
+* PS-L025: blind reconstruction and comparison of Theorem A; F06 (all four exceptional orbits exist); self-contained
+  write-up with certificate script; F07 (Theorem A′ for weak ties); referee report.
+* PS-L056: referee audit of the t = 12/15 drafts with repaired v2; CEGAR cross-check completed (299/299).
+No human mathematical review yet. Nobody was contacted and nothing was made public. Track P only; no invention element.
+
 ## 2026-10-03: run claude/jolly-faraday-49ssgh (Claude Code session, scheduled)
 The owner's standing instruction (scheduled routine prompt) directed the run; the owner chose no problem and conceived no
 result. The agent chose PS-L055, PS-L062, PS-L023, PS-L022 and PS-L057. All content is AI-originated (multi-agent

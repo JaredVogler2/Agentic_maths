@@ -34,3 +34,6 @@ negative results), commits, CI runs, and what is next.
   added; deep_dive significance lowered from 4 to 3, plus an addendum; SOURCES S11 and a search line added; F05 added;
   opportunity.json next_gate updated; README/STATUS updated. No label downgrades. Ladder unchanged (3).
 - **Next:** OpenAlex forward citations; expert reading of F03; measure-zero part; tie-case statement.
+
+* 2026-10-03 run claude/jolly-faraday-v7iv3b: blind C8 reconstruction (NO_GAP) + comparison agent (NO_GAP) + forward-citation check (no prior art). Level 3 → 4 → 5. New finding F06 (all four exceptional orbits exist for all strictly decreasing speeds; PROOF_DRAFT). F03 claim wording on periodic-orbit enumeration corrected. Role → primary.
+* 2026-10-03 run claude/jolly-faraday-v7iv3b (wave 2): self-contained write-up of Theorem A + certificate script (PASS); hostile referee MINOR_FIXES (10 minor issues), all applied; F07 Theorem A′ for weak ties (PROOF_DRAFT, unrefereed). Level 5 → 6.
