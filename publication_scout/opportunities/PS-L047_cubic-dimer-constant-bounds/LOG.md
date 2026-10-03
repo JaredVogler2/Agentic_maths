@@ -18,3 +18,8 @@ negative results), commits, CI runs, and what is next.
 - Commits / CI: none (the orchestrator commits; no git in this run).
 - Next: parked. Check for Csikvári/He preprints in 2027-04. If none has appeared, start an A2 pilot (Csikvári gap plus
   certified monomer-dimer pressure).
+
+## 2026-10-03 ~18:35 UTC (claude/jolly-faraday-hmxakl, orchestrator)
+- The scheduled red-team agent failed (platform session limit), so this folder has had no red team. The level stays at 2,
+  supported by the reproduction F01. Because F02 is a negative result and the folder is parked, no promotion depends on
+  a red team; a later run that reopens the lead runs one first.

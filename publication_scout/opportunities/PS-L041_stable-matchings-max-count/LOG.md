@@ -43,3 +43,9 @@ negative results), commits, CI runs, and what is next.
   all reproduced; instances equal S_k rebuilt from the prose; poset == H(2k^2;k,k+1) for k<=9.
   Controls 0 FAILS. Literature (~20 min): no collision. Verdict SURVIVES; no label changed.
   Report: red_team/RED_TEAM_REPORT_2026-10-03_wave2.md.
+
+## 2026-10-03 ~18:35 UTC (claude/jolly-faraday-hmxakl, orchestrator after the wave-2 red team)
+- Wave-2 red team (`red_team/RED_TEAM_REPORT_2026-10-03_wave2.md`, three new checkers incl. no-pruning brute force for
+  n ≤ 11): SURVIVES; all helix counts 3…666498 reproduced; rotation poset ≅ H(2k²;k,k+1) for k ≤ 9 from its own code.
+  Level stays 4 (correlated verification); declared a §9.6 high-value signal in MASTER_STATUS (FYI to owner; priority
+  risk from the active Eilers/Biola group).
