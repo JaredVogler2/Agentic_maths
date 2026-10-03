@@ -1,6 +1,6 @@
 # PS-L025 status
 
-Track(s): P · Ladder level: 5 · Label: `INDEPENDENTLY_VERIFIED_CANDIDATE` (Theorem A, F03; still PROOF_DRAFT pending human reading) · Status: active · Role: primary · Lead class
+Track(s): P · Ladder level: 6 · Label: `INDEPENDENTLY_VERIFIED_CANDIDATE` (Theorem A, F03; write-up manuscript/THEOREM_A_WRITEUP.md; human reading pending) · Status: active · Role: primary · Lead class
 (brief §5.1): explicit open problem in a small community; exact piecewise-affine dynamics (computer-assisted case analysis)
 Responsible human: Jared Vogler · Conception record: `CONTRIBUTION_LOG.md`
 
@@ -55,3 +55,4 @@ prior art.
 | 2026-10-03 | 2 → 3 | new signals: certified n = 4 attracting cycles (F02, VERIFIED_FINITE_RESULT); proof draft of an n = 4 fastest-to-slowest classification (F03) |
 | 2026-10-03 | 3 → 4 | survived adversarial attack: earlier red team + comparison agent tried to break the weakest step (face polynomials) with 400 exact speed vectors, 0 mismatches |
 | 2026-10-03 | 4 → 5 | independently reproduced: blind C8 reconstruction from the definitions (own map, own proof, own exact-rational code), NO_GAP |
+| 2026-10-03 | 5 → 6 | mechanism stated precisely: self-contained write-up (manuscript/THEOREM_A_WRITEUP.md) with every step proved or exactly certified; certificate script verification/theorem_a_certificates.py PASS; hostile referee (red_team/REFEREE_WRITEUP_2026-10-03.md) found no fatal or major issue and listed 10 minor ones, all fixed (uniqueness of blocking motion now proved, fidelity scope stated); new F07 (Theorem A′, ties) not yet refereed |

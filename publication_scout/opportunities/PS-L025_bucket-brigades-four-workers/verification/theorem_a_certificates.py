@@ -6,9 +6,14 @@ checked here. Nothing is imported from the project's other scripts.
 
 Sections
   C0  The closed-form reset map (min formula) agrees with an event-driven exact simulation of the ODE.
-  C1  Face step maps derived SYMBOLICALLY from the reset-map definition (branch choice justified by Lemma 1 / the
-      rigid-phase hypothesis), for every zero set Z with |Z| <= 2. Checks: agreement with the leader formula and the
-      hand-written matrices of the write-up, face invariance M_Z(F_Z) in F_{rot Z}, sum preservation.
+  C1  Face step maps computed SYMBOLICALLY from z_i = min(x_i + r_i s, z_{i+1}) for every zero set Z with |Z| <= 2,
+      resolving each min by the branch Lemma 1 (i in Z) or the rigid-phase hypothesis (i not in Z) dictates. For
+      i not in Z this simply sets z_i := x_i + r_i s, i.e. it ASSUMES the rigid-phase hypothesis; the "branch
+      certificate" for i in Z is a tautology on F_Z. So C1 recomputes the conclusion of Lemma 2 by a second route
+      under the same hypothesis (the matrices are not hard-coded); it is NOT an independent test of the branch
+      logic. The independent tests are C5(b) (face matrices vs the true min map at regime points: Lemma 3) and
+      C5(c) (Lemma 1/2 along true-map orbits). Checks: agreement with the leader formula and the hand-written
+      matrices of the write-up, face invariance M_Z(K_Z) in K_{rot Z}, sum preservation.
   C2  Return maps of the four rotation classes (every phase); characteristic polynomials on the direction space.
   C3  Lemma E_4 identities: (1-mu)q(mu); Schur-Cohn quantities D-1, 1+D-T, 1+D+T (hand identities and the
       substitution r3 = 1+g, r2 = r3+b, r1 = r2+a with nonnegative coefficients); r1 r3 - 1; r2 - 1.
@@ -19,6 +24,15 @@ Sections
       speed vectors: the four exceptional orbits are periodic with the right period and zero sets; the face matrices
       agree with the true map at random points of each regime; random orbits obey Lemma 1 and Lemma 2 at every step
       and are classified (observed only).
+  C4T Theorem A' (ties v1 > v2 >= v3 >= v4, v2 > v4): the Lemma E_4 quantities and every closed-form orbit gap are
+      re-certified on the boundary faces beta = 0 (v2 = v3) and gamma = 0 (v3 = v4) of the (alpha,beta,gamma)
+      substitution; expected: everything stays positive except the four O_adj gaps that carry the factor r3 - 1,
+      which vanish at gamma = 0 (O_adj degenerates onto the standard cycle).
+  C5N Near-tie true-map checks (added 2026-10-03 for referee issue 8): speed vectors whose consecutive ratios
+      v_j/v_{j+1} are drawn from {1 + 1e-3, 1 + 1e-6, 2} (at least one near-tie ratio) plus vectors with all
+      ratios 1 + k*1e-6; same tests (a), (b), (c) as C5 (orbit classification not attempted: near ties are slow).
+  C5T Exact true-map checks at tie speed vectors for Theorem A' (same tests as C5, with O_adj expected only when
+      v3 > v4).
   C6  Example v = (4,3,2,1) and the tie-speed scope remark (F05, v = (2,1,1,1)).
 Prints counts and PASS at the end; exits nonzero on any failure.
 Usage: python3 theorem_a_certificates.py [n_speed_vectors (default 240)]
@@ -398,6 +412,65 @@ for name, Z0 in CLASSREP.items():
     print("    %-9s fixed point of the return map matches the closed form; all off-Z gaps certified > 0" % name)
 
 # ---------------------------------------------------------------------------------------------------------------
+print("C4T Theorem A' tie faces: certificates restricted to beta = 0 (v2 = v3) and gamma = 0 (v3 = v4)")
+
+
+def tie_status(expr, zero_var):
+    """After SUB and zero_var = 0: return 'pos' if numerator and denominator are nonzero polynomials in the remaining
+    variables with same-sign coefficients (so expr > 0 when alpha > 0 and the other variable > 0), 'zero' if the
+    numerator vanishes identically (denominator still nonzero, same-sign), else 'bad'."""
+    num, den = sp.fraction(sp.together(sp.expand(expr)))
+    out = []
+    for part in (num, den):
+        P = sp.Poly(sp.expand(part.subs(SUB).subs(zero_var, 0)), al, be, ga)
+        if P.is_zero:
+            out.append(0)
+            continue
+        cs = P.coeffs()
+        out.append(1 if all(c >= 0 for c in cs) else (-1 if all(c <= 0 for c in cs) else None))
+    if out[1] in (0, None) or out[0] is None:
+        return 'bad'
+    if out[0] == 0:
+        return 'zero'
+    return 'pos' if out[0] == out[1] else 'bad'
+
+
+# Lemma E_4 quantities that must stay strictly positive on both tie faces
+for e, lab in [(r1 - r2, "r1 - r2"), (D_ - 1, "D-1"), (1 + D_ - T_, "1+D-T"), (1 + D_ + T_, "1+D+T"),
+               (r1 * r3 - 1, "r1 r3 - 1"), (r2 - 1, "r2 - 1"), (2 * r1 * r3 - r2 - 1, "2 r1 r3 - r2 - 1"),
+               (r1 - r3, "r1 - r3"), (r1 - 1, "r1 - 1")]:
+    for zv, zl in [(be, "beta=0"), (ga, "gamma=0")]:
+        check(tie_status(e, zv) == 'pos', "C4T Lemma E quantity %s not positive at %s" % (lab, zl))
+        bump("C4T tie-face certificates (positive)")
+# coefficients of (1-mu)q may vanish on a tie face but must stay >= 0 (already certified in C3); r1 - r2 stays > 0
+# every closed-form gap off Z: positive on both faces, except the O_adj gaps carrying r3 - 1, which vanish at gamma = 0
+vanish = []
+for name in CLOSED:
+    for t, ph in enumerate(CLOSED[name]):
+        Zt = CLASSREP[name]
+        for _ in range(t):
+            Zt = rot(Zt)
+        for k in range(N4):
+            if (k + 1) in Zt:
+                continue
+            for zv, zl in [(be, "beta=0"), (ga, "gamma=0")]:
+                st = tie_status(ph[k], zv)
+                check(st in ('pos', 'zero'), "C4T gap %s phase %d gap %d bad at %s" % (name, t, k + 1, zl))
+                if st == 'zero':
+                    vanish.append((name, t, k + 1, zl))
+                else:
+                    bump("C4T tie-face certificates (positive)")
+expected_vanish = [('adjacent', 0, 3, 'gamma=0'), ('adjacent', 1, 4, 'gamma=0'), ('adjacent', 2, 1, 'gamma=0'),
+                   ('adjacent', 3, 2, 'gamma=0')]
+check(sorted(vanish) == sorted(expected_vanish), "C4T unexpected vanishing pattern: %s" % vanish)
+bump("C4T gaps vanishing exactly as predicted (O_adj at v3 = v4)", len(vanish))
+# at r3 = 1 every O_adj phase collapses to a unit gap vector (a standard-cycle state)
+for t, ph in enumerate(CLOSED['adjacent']):
+    vals = [sp.simplify(sp.sympify(c).subs(r3, 1)) for c in ph]
+    check(sorted(vals) == [0, 0, 0, 1], "C4T O_adj phase %d at r3 = 1 is not a unit vector: %s" % (t, vals))
+print("    O_adj gaps vanishing at v3 = v4:", len(vanish), "(predicted 4); all other tie-face certificates positive")
+
+# ---------------------------------------------------------------------------------------------------------------
 NV = int(sys.argv[1]) if len(sys.argv) > 1 else 240
 print("C5  exact rational true-map checks at %d random strictly decreasing speed vectors" % NV)
 rng = random.Random(4321)
@@ -510,6 +583,111 @@ bump("C5 regime points (face matrix == true map)", regime_points)
 bump("C5 orbit steps checked for Lemma 1/Lemma 2", lemma_steps)
 print("    speed vectors:", NV, " regime points:", regime_points, " Lemma 1/2 steps:", lemma_steps)
 print("    random orbits (observed, cap 400 resets):", outcomes, " max resets to standard cycle:", maxsteps_std)
+
+
+
+def true_map_block(vlist, label, classes_expected, n_starts, max_steps, classify):
+    """Tests (a), (b), (c) of C5 at the given speed vectors (v4 = 1). classes_expected(v) -> the class names whose
+    closed-form orbit must exist (others must degenerate onto the standard cycle)."""
+    rngb = random.Random(97531)
+    nreg = nsteps = norb = 0
+    outc = {'STD': 0, 'EXC': 0, 'UNDECIDED': 0}
+    for v in vlist:
+        mats = numeric_mats(v)
+        exp_cls = classes_expected(v)
+        cands = {}
+        for name, Z0 in CLASSREP.items():
+            ph = closed_numeric(name, v)
+            if name not in exp_cls:
+                check(all(len(zset(d_to_x(q))) == 3 for q in ph), "%s degenerate %s not on standard cycle v=%s"
+                      % (label, name, v))
+                continue
+            p = len(ph)
+            x = d_to_x(ph[0])
+            y, Zt, good = x, Z0, True
+            for t in range(p):
+                good &= (zset(y) == Zt) and (gaps(y) == ph[t])
+                y = true_map(y, v)
+                Zt = rot(Zt)
+            good &= (y == x)
+            y = x
+            for t in range(1, p):
+                y = true_map(y, v)
+                good &= (y != x)
+            check(good, "%s exceptional orbit %s fails under the true map at v=%s" % (label, name, v))
+            norb += 1
+            for q in ph:
+                cands[zset(d_to_x(q))] = d_to_x(q)
+        for Z in ALLZ:
+            fr = [k for k in range(1, N4 + 1) if k not in Z]
+            for _ in range(3):
+                w = [Fr(rngb.randint(1, 50)) for _ in fr]
+                tot = sum(w)
+                d = [Fr(0)] * N4
+                for j, f in enumerate(fr):
+                    d[f - 1] = w[j] / tot
+                dn = step_numeric(mats, Z, d)
+                if all(dn[k - 1] > 0 for k in range(1, N4 + 1) if k not in rot(Z)):
+                    check(gaps(true_map(d_to_x(d), v)) == dn, "%s regime mismatch Z=%s v=%s" % (label, sorted(Z), v))
+                    nreg += 1
+        for _ in range(n_starts):
+            x = rand_state(rngb, rngb.choice([7, 60, 997]))
+            status = 'UNDECIDED'
+            for step in range(max_steps):
+                Z = zset(x)
+                if len(Z) == 3:
+                    status = 'STD'
+                    break
+                if Z in cands and cands[Z] == x:
+                    status = 'EXC'
+                    break
+                y = true_map(x, v)
+                Zy = zset(y)
+                check(Zy >= rot(Z), "%s Lemma 1 violated v=%s x=%s" % (label, v, x))
+                if len(Zy) == len(Z):
+                    check(gaps(y) == step_numeric(mats, Z, gaps(x)), "%s Lemma 2 violated v=%s x=%s" % (label, v, x))
+                nsteps += 1
+                x = y
+                if max(c.denominator for c in x) > 10 ** 400:
+                    break
+            outc[status] += 1
+    bump("%s speed vectors" % label, len(vlist))
+    bump("%s exceptional orbits checked with the true map" % label, norb)
+    bump("%s regime points (face matrix == true map)" % label, nreg)
+    bump("%s orbit steps checked for Lemma 1/Lemma 2" % label, nsteps)
+    print("    speed vectors:", len(vlist), " exceptional orbits:", norb, " regime points:", nreg,
+          " Lemma 1/2 steps:", nsteps)
+    if classify:
+        print("    random orbits (observed, cap %d resets):" % max_steps, outc)
+
+
+def from_ratios(rho):
+    """v4 = 1, v3 = rho3, v2 = rho2 rho3, v1 = rho1 rho2 rho3 (rho = (rho1, rho2, rho3) consecutive ratios)."""
+    v3 = rho[2]
+    v2 = rho[1] * v3
+    return [rho[0] * v2, v2, v3, Fr(1)]
+
+
+print("C5N near-tie true-map checks (consecutive speed ratios 1 + 1e-3, 1 + 1e-6)")
+RHO = [Fr(1001, 1000), Fr(1000001, 1000000), Fr(2)]
+near = [from_ratios(c) for c in product(RHO, repeat=3) if c != (Fr(2),) * 3]
+rngn5 = random.Random(8642)
+for _ in range(14):
+    near.append(from_ratios([1 + Fr(rngn5.randint(1, 9), 10 ** 6) for _ in range(3)]))
+true_map_block(near, "C5N", lambda v: set(CLASSREP), 2, 60, False)
+
+print("C5T tie speed vectors for Theorem A' (v1 > v2 >= v3 >= v4, v2 > v4)")
+ties = [[Fr(3), Fr(2), Fr(2), Fr(1)], [Fr(5), Fr(3, 2), Fr(3, 2), Fr(1)], [Fr(4), Fr(3), Fr(3), Fr(1)],
+        [Fr(3), Fr(2), Fr(1), Fr(1)], [Fr(5), Fr(3), Fr(1), Fr(1)], [Fr(7, 2), Fr(3, 2), Fr(1), Fr(1)],
+        [Fr(3), Fr(3, 2), Fr(1), Fr(1)], [Fr(1001, 1000), Fr(1000001, 1000000), Fr(1000001, 1000000), Fr(1)],
+        [Fr(1001, 1000), Fr(1000001, 1000000), Fr(1), Fr(1)]]
+rngt = random.Random(1357)
+for _ in range(12):
+    den = rngt.choice([7, 97, 1000])
+    a, b = sorted(rngt.sample(range(den + 1, 5 * den), 2), reverse=True)
+    ties.append([Fr(a, den), Fr(b, den), Fr(b, den), Fr(1)] if rngt.random() < 0.5
+                else [Fr(a, den), Fr(b, den), Fr(1), Fr(1)])
+true_map_block(ties, "C5T", lambda v: set(CLASSREP) - ({'adjacent'} if v[2] == v[3] else set()), 20, 400, True)
 
 # ---------------------------------------------------------------------------------------------------------------
 print("C6  example v = (4,3,2,1) and tie-speed scope check")

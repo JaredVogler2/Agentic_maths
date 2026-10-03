@@ -8,13 +8,17 @@
  ],
  "status": "active",
  "portfolio_role": "primary",
- "ladder_level": 5,
+ "ladder_level": 6,
  "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
  "created": "2026-10-03",
  "updated": "2026-10-03",
  "origin": "lead",
- "next_gate": "Level 6: one assembled, self-contained write-up of Theorem A (hand-derived face maps, elementary Z=empty proof, exactly-four exceptional orbits F06) with every step marked proved/certified; then statement-fidelity check vs ADLM Sec. 3.3 and Lean/sympy certificate for the face polynomials (level 7).",
- "canonical_paths": [],
+ "next_gate": "Level 7: second independent referee of the revised write-up (incl. Theorem A' and the uniqueness proof of the blocking motion), statement-fidelity sign-off, then a CI gate running verification/theorem_a_certificates.py; human expert reading before level 8+.",
+ "canonical_paths": [
+  "manuscript/THEOREM_A_WRITEUP.md",
+  "red_team/REFEREE_WRITEUP_2026-10-03.md",
+  "verification/theorem_a_certificates.py"
+ ],
  "findings": [
   {
    "id": "F01",
@@ -65,6 +69,13 @@
    "id": "F06",
    "slug": "exactly-four-exceptional-orbits",
    "title": "For every v1>v2>v3>v4 all four exceptional periodic orbits exist (Theorem A holds with 'exactly four')",
+   "label": "PROOF_DRAFT",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F07",
+   "slug": "theorem-a-prime-weak-ties",
+   "title": "Theorem A' for v1>v2>=v3>=v4, v2>v4 (four exceptional orbits, three when v3=v4); v2=v3=v4 has a neutral family",
    "label": "PROOF_DRAFT",
    "date": "2026-10-03"
   }
