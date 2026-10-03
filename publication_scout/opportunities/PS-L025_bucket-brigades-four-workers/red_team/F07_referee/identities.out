@@ -1,0 +1,15 @@
+charpolys verified for all 11 phases (leader-formula steps, own code)
+hand decompositions verified
+O_1 closed form re-derived by solving the {4} return map
+v2=v3>v4 (beta=0) {'r1-r2': 'pos', 'D-1': 'pos', 'G': 'pos', '1+D+T': 'pos', 'r1r3-1': 'pos', 'r2-1': 'pos', 'NG': 'pos', 'NB': 'pos', 'NC': 'pos', 'NE': 'pos', 'NF': 'pos', 'NH': 'pos', 'a_num r1(r3-1)': 'pos', '1-a num r1-1': 'pos'}
+v2>v3=v4 (gamma=0) {'r1-r2': 'pos', 'D-1': 'pos', 'G': 'pos', '1+D+T': 'pos', 'r1r3-1': 'pos', 'r2-1': 'pos', 'NG': 'pos', 'NB': 'pos', 'NC': 'pos', 'NE': 'pos', 'NF': 'pos', 'NH': 'pos', 'a_num r1(r3-1)': 'zero', '1-a num r1-1': 'pos'}
+   v2=v3>v4 (beta=0) NG = gamma**2
+   v2=v3>v4 (beta=0) NE = gamma**2*(alpha + gamma + 1)
+   v2=v3>v4 (beta=0) NH = gamma*(alpha + gamma)
+   v2=v3>v4 (beta=0) G = alpha**2*gamma + alpha**2 + 2*alpha*gamma**2 + 2*alpha*gamma + 2*gamma**3 + 3*gamma**2
+   v2>v3=v4 (gamma=0) NG = beta*(alpha + beta)
+   v2>v3=v4 (gamma=0) NE = beta*(alpha + beta)
+   v2>v3=v4 (gamma=0) NH = alpha*beta
+   v2>v3=v4 (gamma=0) G = alpha**2*beta + alpha**2 + 2*alpha*beta**2 + 4*alpha*beta + beta**3 + 2*beta**2
+neutral slice r2=r3=1: {'r1-r2': alpha, 'D-1': alpha*(alpha + 2), 'G': alpha**2, '1+D+T': (alpha + 2)**2, 'r1r3-1': alpha, 'r2-1': 0, 'NG': 0, 'NB': 0, 'NC': alpha**2, 'NE': 0, 'NF': alpha**2, 'NH': 0, 'a_num r1(r3-1)': 0, '1-a num r1-1': alpha}
+identities/certificates checked: 50

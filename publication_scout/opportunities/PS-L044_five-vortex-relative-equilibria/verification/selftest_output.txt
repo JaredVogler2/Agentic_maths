@@ -1,0 +1,10 @@
+re_check.py self-test (controls N=3, N=4, negative controls)
+N3 equilateral               N=3 krawczyk=PASS Delta=3.3750000000000000000(+/-4.1e-29) sum|z|^2=1.50000000000000 mu_in=[+/- 1.01e-30] MorseIndex(H|I,mod rot)=0 stable=True float_maxRe(lin)=0.0000
+N3 collinear                 N=3 krawczyk=PASS Delta=1.6875000000000000000(+/-1.9e-29) sum|z|^2=1.50000000000000 mu_in=[+/- 1.01e-30] MorseIndex(H|I,mod rot)=1 stable=False float_maxRe(lin)=3.4641
+N4 square                    N=4 krawczyk=PASS Delta=45.562500000000000000(+/-1.1e-27) sum|z|^2=3.00000000000000 mu_in=[+/- 1.01e-30] MorseIndex(H|I,mod rot)=0 stable=True float_maxRe(lin)=0.0000
+N4 triangle+centre           N=4 krawczyk=FAIL
+N4 collinear                 N=4 krawczyk=PASS Delta=6.7500000000000000000(+/-1.5e-28) sum|z|^2=3.00000000000000 mu_in=[+/- 1.01e-30] MorseIndex(H|I,mod rot)=2 stable=False float_maxRe(lin)=5.6569
+NEG N4 square perturbed 1e-6 N=4 krawczyk=FAIL
+NEG N3 triangle perturbed    N=3 krawczyk=FAIL
+note: N4 triangle+centre fails because it is degenerate mod rotation; Hessian test cannot decide its stability
+self-test passed: 7 objects checked (4 positive, 3 negative controls)

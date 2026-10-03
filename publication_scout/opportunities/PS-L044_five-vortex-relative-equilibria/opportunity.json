@@ -1,0 +1,38 @@
+{
+ "id": "PS-L044",
+ "slug": "five-vortex-relative-equilibria",
+ "title": "Five identical point vortices: complete list of relative equilibria and their stability (Kim 2026 Remark 1.5 conjecture)",
+ "field": "Dynamical systems / point-vortex dynamics (relative equilibria, computer-assisted proof)",
+ "tracks": [
+  "P"
+ ],
+ "status": "killed",
+ "portfolio_role": "none",
+ "ladder_level": 1,
+ "label": "PRIOR_ART_COLLISION",
+ "created": "2026-10-03",
+ "updated": "2026-10-03",
+ "origin": "lead",
+ "next_gate": "KILLED 2026-10-03 (kill criterion 1: exact classification published by Wang arXiv:2610.00358 and Faugere-Svartz ISSAC 2012). Survivors: F01 certified Morse indices (with Wang + Roberts 2013 they confirm Kim's Remark 1.5), blind replication REPLICATED. Revive only if Wang's proof is found faulty.",
+ "canonical_paths": [],
+ "findings": [
+  {
+   "id": "F01",
+   "slug": "certified-n5-morse-indices",
+   "title": "Ball-arithmetic certificates for the five N = 5 identical-vortex relative equilibria; certified Morse indices 0,0,1,2,3 (pentagon, centred square, E-, E+, collinear)",
+   "label": "VERIFIED_FINITE_RESULT",
+   "date": "2026-10-03",
+   "path": "findings/F01_certified-n5-morse-indices/FINDING.md",
+   "summary": "Krawczyk + certified inertia confirm Wang's five classes; with Wang's completeness and Roberts 2013, only Mayer's two configurations are stable (Kim Remark 1.5 holds); corollary-level, certified verification of a known claim."
+  },
+  {
+   "id": "F02",
+   "slug": "multistart-reproduces-five-classes",
+   "title": "Float multistart (4000 starts) finds exactly Wang's five N = 5 classes",
+   "label": "OBSERVED_PATTERN",
+   "date": "2026-10-03",
+   "path": "findings/F02_multistart-reproduces-five-classes/FINDING.md",
+   "summary": "Rediscovery cross-check; not a completeness proof."
+  }
+ ]
+}

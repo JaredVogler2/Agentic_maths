@@ -1,0 +1,101 @@
+SymPy 1.14.0 ; all proof computations over exact rationals.
+PART I. UNRESTRICTED COEFFICIENT ELIMINATION
+Chart a != 0, b != 0: normalize a=1; put B=b^2, k=d/b.
+Three primitive input polynomials:
+ F1 = 27*B**2*c + 3375*B**2*k**2 - 135*B**2*k - 2700*B*c**2*k - 144*B*c**2 + 12500*B*c*k**3 + 1500*B*c*k**2 + 495*B*c*k + 4*B*c - 5625*B*k**3 + 1125*B*k**2 - 36*B*k + 320*c**4 + 1600*c**3*k + 224*c**3 - 960*c**2*k - 12*c**2 + 108*c*k
+ F2 = 54*B**3 + 2250*B**2*c*k - 369*B**2*c + 6250*B**2*k**3 - 3375*B**2*k**2 + 195*B**2*k + 8*B**2 - 800*B*c**3 - 2800*B*c**2*k + 712*B*c**2 + 4000*B*c*k**2 + 220*B*c*k - 44*B*c - 900*B*k**2 + 36*B*k + 1280*c**4 - 512*c**3 + 48*c**2
+ F3 = -675*B**2*k + 351*B**2 + 180*B*c**2 + 7500*B*c*k**2 + 15600*B*c*k - 2067*B*c + 37500*B*k**3 - 37125*B*k**2 + 5085*B*k + 48*B - 2000*c**3*k - 5440*c**3 + 13800*c**2*k + 1968*c**2 - 5805*c*k - 216*c + 648*k
+
+Exact saturated projection:
+ I_sat = <P1, c-C1, k-K1> intersection <P2, c-C2, k-K2>.
+ P1 = 125*B**4 + 7900*B**3 - 37040*B**2 + 44608*B + 512
+ C1 = 3*(125*B**3 + 8020*B**2 - 16496*B + 4224)/57088
+ K1 = (75*B**3 + 4812*B**2 - 16320*B + 13952)/28544
+ P2 = 2500*B**4 - 114000*B**3 + 338925*B**2 - 11000*B + 6912
+ C2 = -(1250*B**3 - 69425*B**2 + 327305*B - 145296)/443535
+ K2 = -(28500*B**3 - 1287200*B**2 + 3884705*B - 1798816)/5913800
+The degree-eight eliminant is square-free; the factors are coprime.
+
+Exact dual-invariant identities, all with zero normal form:
+ delta*r2^2 = b^2*r3^3
+ delta*r1 = c*r3^2
+ delta*r0 = k*r3*r2
+For a physical solution y_i=kappa*conjugate(x_i), kappa>0,
+the first identity gives B=conjugate(B); Cj(B), Kj(B) are real.
+Thus p has real coefficients, or its roots become so after rotation by i.
+This proves reflection symmetry in the generic physical chart.
+
+PART II. ALL EXCEPTIONAL COEFFICIENT CHARTS
+
+a=1, b=0: saturated lexicographic basis
+  (27*s - 3125)/27
+  d
+  (20*c - 3)/20
+Only p=X^5+X^3+(3/20)X: all roots lie on the imaginary axis.
+
+a=0, b=1: saturated lexicographic basis
+  1
+No physical solution in this chart.
+
+a=0, b=0: saturated lexicographic basis
+  (256*c**5*s + 3125*d**4*s - 1)/3125
+  c*(256*c**5*s - 1)/256
+  c*d
+cd=0, delta!=0: regular pentagon or square with its center.
+
+EVERY PHYSICAL COLLISION-FREE EQUILIBRIUM IS REFLECTION-SYMMETRIC.
+
+PART III. REFLECTION-SYMMETRIC CLASSIFICATION AND DISCRIMINANTS
+ONE REAL POINT + TWO CONJUGATE PAIRS
+Exact lexicographic Groebner basis:
+  (552*d**2 + 2208*e**2 - 2450*h**10 + 14875*h**8 - 28975*h**6 + 12335*h**4 + 6975*h**2 - 5520)/2208
+  (2*d*e - 5*h**3 + 5*h)/2
+  -h*(780*d*h**9 - 4900*d*h**7 + 10025*d*h**5 - 6251*d*h**3 + 346*d*h - 138*e)/138
+  d*(552*d**2 + 4350*h**10 - 27725*h**8 + 59425*h**6 - 45145*h**4 + 11855*h**2 - 5520)/552
+  h*(276*d**2 + 2450*h**8 - 14875*h**6 + 28975*h**4 - 16475*h**2 - 1455)/276
+  h*(h - 1)*(h + 1)*(10*h**8 - 65*h**6 + 140*h**4 - 97*h**2 + 6)/10
+
+Verified all original stationary remainder equations on Q(H)=0.
+Nonclassical branch: Q(H)= 10*H**4 - 65*H**3 + 140*H**2 - 97*H + 6
+J(H)= -175*H**3/46 + 1775*H**2/92 - 1215*H/46 + 975/92
+
+Discriminant factors modulo Q:
+disc(q1)disc(q2)= -15*(610*H**3 - 2305*H**2 + 2750*H - 2777)/5888
+q1(h)q2(h)= 5*(70*H**3 - 355*H**2 + 670*H + 81)/368
+Res(q1,q2)= -5*(130*H**3 - 725*H**2 + 1310*H - 901)/368
+Delta(H)= -321987234375*H**3/192937984 + 2547927984375*H**2/385875968 - 1391385515625*H/192937984 + 1084589409375/385875968
+H interval: (68395128919/1000000000000, 1709878223/25000000000) ; rigorous Delta interval: (18119486512006364817034707762042081296967/7717519360000000000000000000000000000, 724779460482483219461655920698921211099151/308700774400000000000000000000000000000)
+H interval: (1214112777579/1000000000000, 60705638879/50000000000) ; rigorous Delta interval: (24744206456362846954151375332286115445563/30870077440000000000000000000000000000, 494884129133228194076991613608237957689463/617401548800000000000000000000000000000)
+
+THREE REAL POINTS + ONE CONJUGATE PAIR
+  -(-228*c + 130*u**7 - 625*u**5 + 1036*u**3 + 359*u)/228
+  (1690*u**8 - 8125*u**6 + 13810*u**4 + 3413*u**2 + 2736*v - 3420)/2736
+  u*(10*u**8 - 55*u**6 + 115*u**4 - 37*u**2 - 9)/10
+Nonzero u forces v<0, incompatible with a nonreal conjugate pair.
+u=0 yields the square with its center.
+
+CLASSICAL DISCRIMINANTS
+pentagon 3125 3125.00000000000000
+square + center 9765625/4096 2384.18579101562500
+collinear 84375/1024 82.3974609375000000
+
+NONCLASSICAL COORDINATES (illustrative decimals)
+H = 0.06839512891938995731488387 Delta = 2347.838167527395739013948
+real point: 0.2615246239255301
+pair: -0.8103785649594171 +/- i * 0.6884696494704391
+pair: 0.6796162529966521 +/- i * 0.9344625767870333
+H = 1.214112777579542784857451 Delta = 801.5595848312207120164600
+real point: 1.101867858492815
+pair: -0.3757025982709507 +/- i * 1.241309256513912
+pair: -0.1752313309754569 +/- i * 0.4245426706470560
+
+ALL EXACT CHECKS PASSED.
+
+FULL CLASSIFICATION: ALL EXACT CHECKS PASSED.
+Exactly five physical shapes, modulo rotations and permutations.
+Discriminant maximum at sum |z_i|^2=5: 3125, only the regular pentagon.
+Elapsed time: 6.384 seconds.
+
+real	0m6.759s
+user	0m6.627s
+sys	0m0.044s

@@ -1,0 +1,208 @@
+
+=== STAGE S0_dependency_pins: required tools present; pinned Python dependencies (sympy==1.14.0, mpmath==1.3.0)
+  assert tools found = 8
+  assert sympy version = 1.14.0
+  assert mpmath version = 1.3.0
+  assert check_minimal.py imports are stdlib (random, sys, fractions, itertools) only = 4
+bash:    5.2.21(1)-release
+python3: 3.11.15 (CI pin 3.11.16)
+uname:   Linux 6.18.44-fc-v64 x86_64
+commit:  5238dbc8d26aa78e123ef3c5253e4fd1fbf693c3
+--- STAGE S0_dependency_pins OK (1s): 8 tools; sympy 1.14.0, mpmath 1.3.0; check_minimal.py stdlib-only (4 import lines)
+
+=== STAGE S1_theorem_a_certificates: theorem_a_certificates.py (C0-C7, C4T, C5N, C5T; sympy symbolic + exact Fractions)
+C0  closed-form reset map vs event-driven simulation
+    resets compared: 3000
+C1  face step maps derived symbolically from the reset-map definition
+    step maps derived: 11
+C2  return maps and characteristic polynomials on the direction space
+    empty     period 1  chi_V(lam) = lam**3 + lam**2*r3 + lam*r2 + r1
+    one       period 4  chi_V(lam) = lam**2 - 2*lam*r1*r3 - lam*r2**2 + lam*r2*r3**2 + r1**2*r2
+    adjacent  period 4  chi_V(lam) = lam - r1*r3
+    opposite  period 2  chi_V(lam) = lam + r2
+C3  Lemma E_4 identities
+C4  exceptional orbits: fixed points of the return maps, closed forms, admissibility polynomials
+    empty     fixed point of the return map matches the closed form; all off-Z gaps certified > 0
+    one       fixed point of the return map matches the closed form; all off-Z gaps certified > 0
+    adjacent  fixed point of the return map matches the closed form; all off-Z gaps certified > 0
+    opposite  fixed point of the return map matches the closed form; all off-Z gaps certified > 0
+C4T Theorem A' tie faces: certificates restricted to beta = 0 (v2 = v3) and gamma = 0 (v3 = v4)
+    O_adj gaps vanishing at v3 = v4: 4 (predicted 4); all other tie-face certificates positive
+C5  exact rational true-map checks at 240 random strictly decreasing speed vectors
+    speed vectors: 240  regime points: 4805  Lemma 1/2 steps: 4962
+    random orbits (observed, cap 400 resets): {'STD': 959, 'EXC': 1, 'UNDECIDED': 0}  max resets to standard cycle: 74
+C5N near-tie true-map checks (consecutive speed ratios 1 + 1e-3, 1 + 1e-6)
+    speed vectors: 40  exceptional orbits: 160  regime points: 1132  Lemma 1/2 steps: 3063
+C5T tie speed vectors for Theorem A' (v1 > v2 >= v3 >= v4, v2 > v4)
+    speed vectors: 21  exceptional orbits: 74  regime points: 435  Lemma 1/2 steps: 6457
+    random orbits (observed, cap 400 resets): {'STD': 380, 'EXC': 0, 'UNDECIDED': 40}
+C6  example v = (4,3,2,1) and tie-speed scope check
+C7  negative controls (each checker must reject a planted error)
+
+Objects checked:
+  C0 resets compared (min formula vs event simulation)           3000
+  C1 face step maps derived and checked                          11
+  C2 return maps (class x phase) with verified charpoly          11
+  C3 identities                                                  5
+  C4 exceptional orbits (symbolic)                               4
+  C4 hand positivity decompositions verified                     7
+  C4 identities                                                  1
+  C4 orbit gaps proved positive                                  28
+  C4T gaps vanishing exactly as predicted (O_adj at v3 = v4)     4
+  C4T tie-face certificates (positive)                           70
+  C5 exceptional orbits checked with the true map                960
+  C5 orbit steps checked for Lemma 1/Lemma 2                     4962
+  C5 regime points (face matrix == true map)                     4805
+  C5 speed vectors                                               240
+  C5N exceptional orbits checked with the true map               160
+  C5N orbit steps checked for Lemma 1/Lemma 2                    3063
+  C5N regime points (face matrix == true map)                    1132
+  C5N speed vectors                                              40
+  C5T exceptional orbits checked with the true map               74
+  C5T orbit steps checked for Lemma 1/Lemma 2                    6457
+  C5T regime points (face matrix == true map)                    435
+  C5T speed vectors                                              21
+  C6 example orbits                                              4
+  C6 tie-family points (scope remark)                            39
+  C7 negative controls rejected                                  5
+  positivity certificates (alpha,beta,gamma substitution)        44
+Failures: 0
+PASS
+  assert count 'C0 resets compared (min formula vs event simulation)' = 3000
+  assert count 'C1 face step maps derived and checked' = 11
+  assert count 'C2 return maps (class x phase) with verified charpoly' = 11
+  assert count 'C3 identities' = 5
+  assert count 'C4 exceptional orbits (symbolic)' = 4
+  assert count 'C4 hand positivity decompositions verified' = 7
+  assert count 'C4 identities' = 1
+  assert count 'C4 orbit gaps proved positive' = 28
+  assert count 'C4T gaps vanishing exactly as predicted (O_adj at v3 = v4)' = 4
+  assert count 'C4T tie-face certificates (positive)' = 70
+  assert count 'C5 exceptional orbits checked with the true map' = 960
+  assert count 'C5 orbit steps checked for Lemma 1/Lemma 2' = 4962
+  assert count 'C5 regime points (face matrix == true map)' = 4805
+  assert count 'C5 speed vectors' = 240
+  assert count 'C5N exceptional orbits checked with the true map' = 160
+  assert count 'C5N orbit steps checked for Lemma 1/Lemma 2' = 3063
+  assert count 'C5N regime points (face matrix == true map)' = 1132
+  assert count 'C5N speed vectors' = 40
+  assert count 'C5T exceptional orbits checked with the true map' = 74
+  assert count 'C5T orbit steps checked for Lemma 1/Lemma 2' = 6457
+  assert count 'C5T regime points (face matrix == true map)' = 435
+  assert count 'C5T speed vectors' = 21
+  assert count 'C6 example orbits' = 4
+  assert count 'C6 tie-family points (scope remark)' = 39
+  assert count 'C7 negative controls rejected' = 5
+  assert count 'positivity certificates (alpha,beta,gamma substitution)' = 44
+--- STAGE S1_theorem_a_certificates OK (12s): 26 count assertions (3000 C0 resets, 11 face maps, 11 return maps, 44 positivity certs, 1194 true-map orbits, 6372 regime points, 14482 Lemma 1/2 steps, 5 planted errors rejected)
+
+=== STAGE S2_verify_all: verify_all.py (V1-V7, event-simulation verifier of F01-F05)
+V1: 3000 random (speeds,state) pairs, n=2..6, closed form == event sim; negative control (no blocking) disagreed on 811
+V2: 3000 checks of ADLM Lemma 2.1 formula against event sim
+V3: 4 speed vectors: standard 3-cycle and theta-cycle (0,th)->(ph,ph)->(th,1)->(0,th) confirmed exactly
+   V4 speeds=['4', '2', '1', '3'] period=65: closed, minimal, locally affine, ||J^3||<1
+   V4 speeds=['2', '4', '1', '3'] period=5: closed, minimal, locally affine, ||J^2||<1
+   V4 speeds=['3/2', '5/2', '1', '2'] period=9: closed, minimal, locally affine, ||J^1||<1
+   V4 speeds=['4', '3', '1', '2'] period=5: closed, minimal, locally affine, ||J^2||<1
+   V4 speeds=['5/2', '2', '1', '3/2'] period=39: closed, minimal, locally affine, ||J^1||<1
+   V4 speeds=['2', '5/2', '1', '3/2'] period=14: closed, minimal, locally affine, ||J^1||<1
+   V4 speeds=['8', '1', '2', '4'] period=6: closed, minimal, locally affine, ||J^2||<1
+   V4 speeds=['11/10', '13/10', '1', '6/5'] period=184: closed, minimal, locally affine, ||J^1||<1
+   V4 speeds=['1', '5/2', '3/2', '2'] period=23: closed, minimal, locally affine, ||J^6||<1
+   V4 speeds=['27', '3', '1', '9'] period=9: closed, minimal, locally affine, ||J^4||<1
+   V4 speeds=['27', '3', '1', '9'] period=8: closed, minimal, locally affine, ||J^4||<1
+   V4 speeds=['4', '1', '2', '3'] period=2: closed, minimal, locally affine, ||J^3||<1
+   V4 speeds=['9', '27', '1', '3'] period=8: closed, minimal, locally affine, ||J^3||<1
+V4: 13 certified attracting cycles re-verified
+V5: standard n-cycle confirmed for 4 values of n
+V6: 13 exact period-2 points on the segment fp + t*w checked for speeds (1,2,4,3)
+V7: 12000 exact reset steps with non-increasing speeds, glue count never decreased; negative control (speeds 1,3,2,5/2) decreased it in 15 of 300 cases
+TOTAL FAILURES: 0
+--- STAGE S2_verify_all OK (2s): V1 3000 + V2 3000 + V3 4 + V4 13 + V5 4 + V6 13 + V7 12000 objects; V1/V4/V7 controls rejected
+
+=== STAGE S3_check_minimal: check_minimal.py (stdlib-only definition-level checker written from SPEC.md)
+M1 closed form vs event simulation
+M2 standard cycle at 98 speed vectors
+M3 exceptional orbits at 98 speed vectors
+M4 return maps / charpolys / expansion
+M5 landing of random exact orbits
+    outcomes: {'STD': 735, 'EXC': 1, 'UNDECIDED': 0}
+M6 scope family at v = (2,1,1,1)
+Objects checked:
+  M1 resets: closed form == event simulation                                         2000
+  M2 speed vectors with exact standard 4-cycle                                       98
+  M3 balanced fixed point == ADLM p.3 formula                                        98
+  M3 degenerate O_adj (v3 = v4) on the standard cycle                                5
+  M3 exceptional orbits exact (true map, event sim, zero sets, min period)           387
+  M4 return maps: affine, charpoly = (lam-1)chi, chi expanding (exact Schur-Cohn)    387
+  M5 orbits landing exactly on an exceptional orbit                                  1
+  M5 orbits reaching the standard cycle                                              735
+  M5 reset steps checked for Lemma 1                                                 3872
+  M6 neutral-family points at v=(2,1,1,1) (scope: v2=v3=v4 excluded)                 9
+  Schur-Cohn self-tests                                                              5
+speed vectors: grid=84 near-tie=5 tie=9
+Failures: 0
+CHECK_MINIMAL PASS
+  assert count 'Schur-Cohn self-tests' = 5
+  assert count 'M1 resets: closed form == event simulation' = 2000
+  assert count 'M2 speed vectors with exact standard 4-cycle' = 98
+  assert count 'M3 balanced fixed point == ADLM p.3 formula' = 98
+  assert count 'M3 degenerate O_adj (v3 = v4) on the standard cycle' = 5
+  assert count 'M3 exceptional orbits exact (true map, event sim, zero sets, min period)' = 387
+  assert count 'M4 return maps: affine, charpoly = (lam-1)chi, chi expanding (exact Schur-Cohn)' = 387
+  assert count 'M5 orbits landing exactly on an exceptional orbit' = 1
+  assert count 'M5 orbits reaching the standard cycle' = 735
+  assert count 'M5 reset steps checked for Lemma 1' = 3872
+  assert count 'M6 neutral-family points at v=(2,1,1,1) (scope: v2=v3=v4 excluded)' = 9
+--- STAGE S3_check_minimal OK (1s): 2000 resets, 98 speed vectors x (standard cycle, x*), 387 exceptional orbits + 387 return maps, 736 decided orbits (0 undecided), 9 scope points
+
+=== STAGE S4_negative_controls: mutated inputs must be REJECTED (check_minimal --mutate x7; mutated certificate copy; mutated cycle data; tampered manifest)
+MUTATION speeds_order: REJECT (8 failed checks; first: M3 orbit one fails at v=[Fraction(4, 1), Fraction(2, 1), Fraction(3, 1), Fraction(1, 1)])
+  assert control speeds_order exit code (3 = rejected) = 3
+MUTATION speeds_guard: REJECT (1 failed checks; first: M3 input guard: v=[Fraction(4, 1), Fraction(2, 1), Fraction(3, 1), Fraction(1, 1)] violates v1>v2>=v3>=v4, v2>v4)
+  assert control speeds_guard exit code (3 = rejected) = 3
+perturbed orbits rejected: 60 of 60
+MUTATION orbit_point: REJECT (75 failed checks; first: M3 orbit empty fails at v=[Fraction(10, 1), Fraction(7, 1), Fraction(4, 1), Fraction(1, 1)])
+  assert control orbit_point exit code (3 = rejected) = 3
+MUTATION poly_coeff: REJECT (15 failed checks; first: M3 orbit one fails at v=[Fraction(10, 1), Fraction(7, 1), Fraction(4, 1), Fraction(1, 1)])
+  assert control poly_coeff exit code (3 = rejected) = 3
+MUTATION trace: REJECT (15 failed checks; first: M4 charpoly mismatch one v=[Fraction(10, 1), Fraction(7, 1), Fraction(4, 1), Fraction(1, 1)])
+  assert control trace exit code (3 = rejected) = 3
+MUTATION no_blocking: REJECT (361 failed checks; first: M1 closed form != event map v=[Fraction(167, 31), Fraction(41, 31), Fraction(160, 31), Fraction(4, 31), Fraction(136, 31)] x=[Fraction(0, 1), Fraction(2, 31), Fraction(3, 31), Fraction(4, 31), Fraction(12, 31)])
+  assert control no_blocking exit code (3 = rejected) = 3
+MUTATION schur: REJECT (60 failed checks; first: M4 not expanding empty v=[Fraction(10, 1), Fraction(7, 1), Fraction(4, 1), Fraction(1, 1)])
+  assert control schur exit code (3 = rejected) = 3
+  positivity certificates (alpha,beta,gamma substitution)        44
+Failures: 4
+FAIL
+  assert mutated certificate script exit code = 1
+perturbed start of certified cycle 0 speeds ['4', '2', '1', '3']
+FAIL: V4 not closed ['4', '2', '1', '3'] p=65
+FAIL: V4 Jacobian not locally constant ['4', '2', '1', '3'] p=65
+FAIL: V4 not contracting ['4', '2', '1', '3'] p=65
+  assert verify_all.py on perturbed cycle data exit code = 1
+../manuscript/THEOREM_A_WRITEUP.md: FAILED
+sha256sum: WARNING: 1 computed checksum did NOT match
+  assert negative controls rejected = 10
+--- STAGE S4_negative_controls OK (15s): 10 controls rejected: 7 check_minimal mutations (incl. 60/60 perturbed orbits), mutated sympy script, perturbed F02 cycle, tampered write-up
+
+=== STAGE S5_manifest: files the claim depends on match verification/manifest.sha256
+../manuscript/THEOREM_A_WRITEUP.md: OK
+theorem_a_certificates.py: OK
+verify_all.py: OK
+event_sim.py: OK
+check_minimal.py: OK
+SPEC.md: OK
+verify_publication.sh: OK
+../work/A1_exact_reset_map/certified_cycles4.json: OK
+  assert manifest files OK = 8
+  assert manifest entries = 8
+--- STAGE S5_manifest OK (0s): 8/8 files hash-identical
+
+=== STAGE S6_evidence: write /home/user/Agentic_maths/publication_scout/opportunities/PS-L025_bucket-brigades-four-workers/verification/evidence_ps-l025.json
+--- STAGE S6_evidence OK (0s): evidence JSON
+evidence written: /home/user/Agentic_maths/publication_scout/opportunities/PS-L025_bucket-brigades-four-workers/verification/evidence_ps-l025.json
+
+stages: S0_dependency_pins S1_theorem_a_certificates S2_verify_all S3_check_minimal S4_negative_controls S5_manifest S6_evidence 
+runtime: 31s
+PASS
