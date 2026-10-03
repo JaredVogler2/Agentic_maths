@@ -1,47 +1,51 @@
 {
- "id": "PS-L014",
- "slug": "cv-rcpsp-certified-closure",
- "title": "Certified closure of the CV RCPSP dataset (Coelho-Vanhoucke 2020) and RG30: only 4+4 instances remain open; killed",
- "field": "Scheduling / RCPSP; benchmark closure with certificates",
- "tracks": [
-  "P"
- ],
- "status": "killed",
- "portfolio_role": "none",
- "ladder_level": 2,
- "label": "RETIRE_OR_REFRAME",
- "created": "2026-10-03",
- "updated": "2026-10-03",
- "origin": "lead",
- "next_gate": "Killed (K1, K2, comparative-advantage gate; K3 for CP-SAT only; red team SURVIVES_WITH_CORRECTIONS). Reopen only if the owner asks for a track-O proof-logged re-closure of CV/RG30, or an in-repo proof-logged SAT/CP pipeline can be pointed at the 8 open instances for free; milestone then: close or improve >= 1 of the 8 within 4 CPU-hours.",
- "canonical_paths": [],
- "findings": [
-  {
-   "id": "F01",
-   "slug": "cv-rg30-open-count-identified",
-   "label": "OPEN_CONFIRMED_AS_OF_20261003",
-   "path": "findings/F01_cv-rg30-open-count-identified/FINDING.md",
-   "summary": "Coelho-Vanhoucke 2026 (Table 18), OR&S workbook v6 and the live SolutionsUpdate portal (2026-10-03) agree: 4/623 CV (cv108, cv365, cv373, cv542) and 4/1800 RG30 instances remain open; lead record stale (literature identification)",
-   "title": "Current open count: 4 CV and 4 RG30 instances",
-   "date": "2026-10-03"
-  },
-  {
-   "id": "F02",
-   "slug": "cpsat-cv-baseline-reproduced",
-   "label": "REPRODUCED_BASELINE",
-   "path": "findings/F02_cpsat-cv-baseline-reproduced/FINDING.md",
-   "summary": "CP-SAT (2 workers, 30 s) matches the known optimum as UB on 10/12 sampled closed CV instances and proves optimality on 3/12 (CaDiCaL SAT agrees on those 3 and proves 6/12; uncertified); 12 schedules pass two independent checkers, all mutations rejected",
-   "title": "CP-SAT baseline on closed CV instances reproduced",
-   "date": "2026-10-03"
-  },
-  {
-   "id": "F03",
-   "slug": "open-instances-no-progress-cpsat",
-   "label": "OBSERVED_PATTERN",
-   "path": "findings/F03_open-instances-no-progress-cpsat/FINDING.md",
-   "summary": "13 distinct decision problems (16 CP-SAT runs, 60 s; 13 SAT/CaDiCaL runs, 90 s) on the 8 open CV/RG30 instances (makespan <= UB-1, <= LB) all UNKNOWN: no improved bound (negative)",
-   "title": "No progress on the 8 open instances with cheap CP-SAT (negative)",
-   "date": "2026-10-03"
-  }
- ]
+  "id": "PS-L014",
+  "slug": "cv-rcpsp-certified-closure",
+  "title": "Certified closure of the CV RCPSP dataset (Coelho-Vanhoucke 2020) and RG30: only 4+4 instances remain open; killed",
+  "field": "Scheduling / RCPSP; benchmark closure with certificates",
+  "tracks": [
+    "P"
+  ],
+  "status": "killed",
+  "portfolio_role": "none",
+  "ladder_level": 2,
+  "label": "RETIRE_OR_REFRAME",
+  "created": "2026-10-03",
+  "updated": "2026-10-03",
+  "origin": "lead",
+  "next_gate": "Killed (K1, K2, comparative-advantage gate; K3 for CP-SAT only; red team SURVIVES_WITH_CORRECTIONS). Reopen only if the owner asks for a track-O proof-logged re-closure of CV/RG30, or an in-repo proof-logged SAT/CP pipeline can be pointed at the 8 open instances for free; milestone then: close or improve >= 1 of the 8 within 4 CPU-hours.",
+  "canonical_paths": [],
+  "findings": [
+    {
+      "id": "F01",
+      "slug": "cv-rg30-open-count-identified",
+      "label": "OPEN_CONFIRMED_AS_OF_20261003",
+      "path": "findings/F01_cv-rg30-open-count-identified/FINDING.md",
+      "summary": "Coelho-Vanhoucke 2026 (Table 18), OR&S workbook v6 and the live SolutionsUpdate portal (2026-10-03) agree: 4/623 CV (cv108, cv365, cv373, cv542) and 4/1800 RG30 instances remain open; lead record stale (literature identification)",
+      "title": "Current open count: 4 CV and 4 RG30 instances",
+      "date": "2026-10-03"
+    },
+    {
+      "id": "F02",
+      "slug": "cpsat-cv-baseline-reproduced",
+      "label": "REPRODUCED_BASELINE",
+      "path": "findings/F02_cpsat-cv-baseline-reproduced/FINDING.md",
+      "summary": "CP-SAT (2 workers, 30 s) matches the known optimum as UB on 10/12 sampled closed CV instances and proves optimality on 3/12 (CaDiCaL SAT agrees on those 3 and proves 6/12; uncertified); 12 schedules pass two independent checkers, all mutations rejected",
+      "title": "CP-SAT baseline on closed CV instances reproduced",
+      "date": "2026-10-03"
+    },
+    {
+      "id": "F03",
+      "slug": "open-instances-no-progress-cpsat",
+      "label": "OBSERVED_PATTERN",
+      "path": "findings/F03_open-instances-no-progress-cpsat/FINDING.md",
+      "summary": "13 distinct decision problems (16 CP-SAT runs, 60 s; 13 SAT/CaDiCaL runs, 90 s) on the 8 open CV/RG30 instances (makespan <= UB-1, <= LB) all UNKNOWN: no improved bound (negative)",
+      "title": "No progress on the 8 open instances with cheap CP-SAT (negative)",
+      "date": "2026-10-03"
+    }
+  ],
+  "last_worked_at": "2026-10-03",
+  "work_blocks": 1,
+  "selection_count": 1,
+  "last_selection": "randomized draw 2026-10-03T20:22Z seed 0b48b889e111ca4c (claude/jolly-faraday-rc4neg)"
 }
