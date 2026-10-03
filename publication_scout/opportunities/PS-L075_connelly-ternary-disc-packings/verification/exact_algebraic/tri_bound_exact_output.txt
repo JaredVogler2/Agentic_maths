@@ -1,0 +1,50 @@
+case 78: r = [0.7295935146369505532172414 +/- 1.64e-26], s = [0.5450691269332758983372058 +/- 3.22e-26]
+  centre 1: 2486 count vectors tested (arb), 2484 excluded; iv: 2486 tested, 2484 excluded; admissible (both): ['{11:2, 1s:2, rr:1, rs:2}', '{11:6}']
+  centre r: 1212 count vectors tested (arb), 1210 excluded; iv: 1212 tested, 1210 excluded; admissible (both): ['{rr:6}', '{1r:2, 1s:2, rr:1, ss:1}']
+  centre s: 741 count vectors tested (arb), 739 excluded; iv: 741 tested, 739 excluded; admissible (both): ['{ss:6}', '{11:1, 1r:2, rs:2}']
+    triangle 111  area [1.73205080756888 +/- 2.71e-15]  covered [1.57079632679490 +/- 3.39e-15]  density [0.906899682117 +/- 1.09e-13]
+    triangle 11r  area [1.41120293575169 +/- 3.83e-15]  covered [1.28247057180066 +/- 3.12e-15]  density [0.908778276540 +/- 3.14e-14]
+    triangle 11s  area [1.17781093856457 +/- 9.10e-16]  covered [1.07600261231125 +/- 4.17e-15]  density [0.913561401987 +/- 4.93e-13]
+    triangle 1rr  area [1.14413361277217 +/- 2.96e-15]  covered [1.03980813679002 +/- 3.33e-15]  density [0.908817051770 +/- 4.69e-13]
+    triangle 1rs  area [0.951096912654138 +/- 3.78e-16]  covered [0.867458366539617 +/- 4.87e-16]  density [0.912060963503 +/- 4.68e-13]
+    triangle 1ss  area [0.788023358363446 +/- 3.07e-16]  covered [0.720107733098455 +/- 2.61e-16]  density [0.913815213034 +/- 2.61e-13]
+    triangle rrr  area [0.921982243720868 +/- 1.87e-16]  covered [0.836145403748074 +/- 1.34e-16]  density [0.906899682117 +/- 1.09e-13]
+    triangle rrs  area [0.762576416309649 +/- 1.15e-16]  covered [0.692808911584860 +/- 2.20e-16]  density [0.908510802022 +/- 4.18e-13]
+    triangle rss  area [0.628052219810738 +/- 3.49e-16]  covered [0.570611579916513 +/- 4.59e-16]  density [0.908541617906 +/- 3.37e-13]
+    triangle sss  area [0.514592906577867 +/- 3.09e-16]  covered [0.466684143395187 +/- 7.47e-18]  density [0.906899682117 +/- 1.09e-13]
+  LP value (float, search only): all coronas 0.9102079225; r,s coronas only 0.9109483069
+     optimal support (all): {('1', '1', '1'), ('1', '1', 's'), ('1', 'r', 'r'), ('1', 'r', 's'), ('r', 'r', 'r'), ('r', 's', 's'), ('z', '1', (2, 0, 2, 1, 2, 0)), ('z', 'r', (0, 2, 2, 1, 0, 1)), ('z', 's', (1, 2, 0, 0, 2, 0))}
+  certificate lambda = 1821/2000 (0.9105000000) [clean]: PROVED  {'corona_checks': 6, 'triangle_checks': 10, 'worst_triangle_slack_arb': -0.00012551763903476424, 'worst_triangle_slack_iv': -0.00012551763903476422}
+  certificate lambda = 227551981/250000000 (0.9102079240) [tight]: PROVED  {'corona_checks': 6, 'triangle_checks': 10, 'worst_triangle_slack_arb': -1.559950720771255e-09, 'worst_triangle_slack_iv': -1.5599507207712548e-09}
+  certificate lambda = 91158783/100000000 (0.9115878300) [competitor]: PROVED  {'corona_checks': 6, 'triangle_checks': 10, 'worst_triangle_slack_arb': -0.0014521729034398883, 'worst_triangle_slack_iv': -0.0014521729034398883}
+  negative control: lambda 1e-6 below LP optimum must not certify: REJECTED as expected
+  negative control: y entry lowered by 10 must fail (C): REJECTED as expected
+  negative control: y[1@111] raised by 1/2 must fail (T): REJECTED as expected
+  negative control: clean y with lambda = 0.8 must fail (T): REJECTED as expected
+  [case 78: 0.3s]
+case 123: r = [0.7330462270808168158313928 +/- 2.52e-26], s = [0.5454801091844788832450650 +/- 3.22e-26]
+  centre 1: 2465 count vectors tested (arb), 2463 excluded; iv: 2465 tested, 2463 excluded; admissible (both): ['{1r:4, rr:1, rs:2}', '{11:6}']
+  centre r: 1227 count vectors tested (arb), 1225 excluded; iv: 1227 tested, 1225 excluded; admissible (both): ['{rr:6}', '{11:1, 1r:1, 1s:1, rs:3}']
+  centre s: 733 count vectors tested (arb), 731 excluded; iv: 733 tested, 731 excluded; admissible (both): ['{ss:6}', '{1r:2, rr:3}']
+    triangle 111  area [1.73205080756888 +/- 2.71e-15]  covered [1.57079632679490 +/- 3.39e-15]  density [0.906899682117 +/- 1.09e-13]
+    triangle 11r  area [1.41543252230513 +/- 2.92e-15]  covered [1.28623668023434 +/- 3.27e-15]  density [0.908723418436 +/- 1.85e-13]
+    triangle 11s  area [1.17835001925780 +/- 4.73e-15]  covered [1.07647669596601 +/- 3.98e-15]  density [0.913545787222 +/- 6.45e-14]
+    triangle 1rr  area [1.15116092630355 +/- 1.75e-15]  covered [1.04612959374404 +/- 4.06e-16]  density [0.908760512836 +/- 2.93e-13]
+    triangle 1rs  area [0.954513702215863 +/- 1.91e-16]  covered [0.870559456520208 +/- 2.65e-16]  density [0.912045007315 +/- 4.97e-13]
+    triangle 1ss  area [0.788772578168864 +/- 4.79e-16]  covered [0.720779377705213 +/- 3.75e-16]  density [0.913798726850 +/- 3.98e-13]
+    triangle rrr  area [0.930729229227968 +/- 3.89e-16]  covered [0.844078042123946 +/- 3.37e-16]  density [0.906899682117 +/- 1.09e-13]
+    triangle rrs  area [0.767871721253704 +/- 4.22e-16]  covered [0.697653097359307 +/- 3.48e-16]  density [0.908554225985 +/- 1.60e-13]
+    triangle rss  area [0.630750762926424 +/- 3.62e-16]  covered [0.573091497474757 +/- 3.70e-16]  density [0.908586292969 +/- 1.09e-13]
+    triangle sss  area [0.515369205479982 +/- 2.74e-16]  covered [0.467388168622742 +/- 4.20e-16]  density [0.906899682117 +/- 1.09e-13]
+  LP value (float, search only): all coronas 0.9094548637; r,s coronas only 0.9094548637
+     optimal support (all): {('1', '1', 'r'), ('1', 'r', 'r'), ('1', 'r', 's'), ('r', 'r', 's'), ('z', '1', (0, 4, 0, 1, 2, 0)), ('z', 'r', (1, 1, 1, 0, 3, 0)), ('z', 's', (0, 2, 0, 3, 0, 0))}
+  certificate lambda = 91/100 (0.9100000000) [clean]: PROVED  {'corona_checks': 6, 'triangle_checks': 10, 'worst_triangle_slack_arb': -0.0004069150633223825, 'worst_triangle_slack_iv': -0.0004069150633223825}
+  certificate lambda = 454727433/500000000 (0.9094548660) [tight]: PROVED  {'corona_checks': 6, 'triangle_checks': 10, 'worst_triangle_slack_arb': -2.301670453980387e-09, 'worst_triangle_slack_iv': -2.301670453980387e-09}
+  certificate lambda = 11391973/12500000 (0.9113578400) [competitor]: PROVED  {'corona_checks': 6, 'triangle_checks': 10, 'worst_triangle_slack_arb': -0.0019492824474091762, 'worst_triangle_slack_iv': -0.0019492824474091762}
+  negative control: lambda 1e-6 below LP optimum must not certify: REJECTED as expected
+  negative control: y entry lowered by 10 must fail (C): REJECTED as expected
+  negative control: y[1@111] raised by 1/2 must fail (T): REJECTED as expected
+  negative control: clean y with lambda = 0.8 must fail (T): REJECTED as expected
+  [case 123: 0.1s]
+control radii (1, r78, r2): admissible s-coronas ['{ss:6}', '{11:2, 1s:2, ss:1}']; LP value 0.9116274775 (delta(b2) = 0.9116274775); certificate at 0.9115: NOT PROVED (expected)
+checked 2 cases + 1 control

@@ -55,3 +55,37 @@ negative results), commits, CI runs, and what is next.
   F04 and F07 (`verification/blind_replication_2026-10-03/`). Level 4 → 5. New finding F08 (`PROOF_DRAFT`): edge A for
   all n when γ1 = γ2, via an exact linear first integral of the (L, U) recursion. 17 sympy identities; 122,785 exact
   identity checks and 89,500 inequality checks for n ≤ 500; negative controls. F08 still needs a separate red team.
+
+## 2026-10-03 (run claude/jolly-faraday-8pbn9a, red team of F08)
+- Hostile red team of F08 (edge A for all n, γ1 = γ2) in a separate session. No project code was imported. The DP
+  was written from deep_dive §1 with two transition-law methods, which agree on 980 Δ values.
+- Verdict **SURVIVES**. Every lemma was re-derived by hand and by independent sympy (23 identities). The first
+  integral holds in a stronger, identically vanishing form. (★) at a = b+1 was proved directly, so the continuity
+  argument is not needed.
+- Exact: 480 γ1 = γ2 sets with (C) true, 28,800 edge states (n ≤ 60). Δ ≥ 0, the identity and strict betweenness
+  hold with 0 failures, and 10,200 boundary sign predictions hold. Large n: 21,000 exact checks up to n = 1500.
+  Negative controls behave as predicted: 60/60, 60/60 (the exact first-violation index), 60/60 and 40/40.
+- Dependencies noted: F07's edge-A identity (a proof draft) for all n, and F04 for the threshold's ≥ half. Scope:
+  weak optimality on {min(n1, n2) ≤ 1}.
+- New record F09 (`VERIFIED_FINITE_RESULT`). Report `red_team/REDTEAM_F08_2026-10-03.md`. Correlated
+  same-model-family evidence; human review still needed.
+
+## 2026-10-03 (run claude/jolly-faraday-8pbn9a, theorist)
+- Level-6 deliverable written: `manuscript/COMBINED_THEOREM.md`. It states, with every hypothesis and quantifier
+  explicit and a fidelity note for each part:
+  - Theorem 1: (i) for all rates, F04;
+  - Theorem 2: (ii) for γ1 = γ2 on min(n1, n2) ≤ 1, F07 + F08, including "SP1 optimal on all of {n1 ≤ 1} ⇔ (C)";
+  - Proposition 3: finite certification;
+  - Theorem 4: the interior reduction, F10.
+  Each part carries its evidence label. Every proof is an agent `PROOF_DRAFT`, and none is expert-reviewed.
+- Interior attack for γ1 = γ2 (n1, n2 ≥ 2), recorded as new finding **F10** (`VERIFIED_FINITE_RESULT`):
+  - Exact reduction: G = w1 L(n1; a, b) − w2 B(n1, n2), with B in closed form (Beta law of the type-1 clearing
+    time), so (ii) for γ1 = γ2 ⇔ T = B/L(n1) ≤ max(c0, c1). The limit T → c0 as n2 → ∞ is a sketch.
+  - Sufficient Lemma M (T monotone in n2) holds at 555,000 exact + 28,800 arb states.
+  - For µ1 > µ2, interchange Lemma D12 (with G = D12 + E[G(K)], a proven identity) holds at 251,100 exact states.
+  - Refuted candidates: T monotone in n1; D12 for µ1 < µ2; E1 for µ1 < µ2; the D12 threshold between c0 and c1; a
+    parameter-uniform version of F08's Z/κ invariant for n1 ≥ 2. The n2-recurrence is first order with κ of degree
+    n1 (checked symbolically for n1 ≤ 3).
+- No proof of the interior. Blockers: no derivation of the n2-recurrence for general n1, and no structure for D12.
+- Compute: under 6 CPU-minutes in total, one core.
+- Correlated same-model-family evidence; F10 is not red-teamed.

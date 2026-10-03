@@ -44,7 +44,9 @@ F07: edge identities exact at 322 + 690 checks; edge B proved; edge A symbolic f
 grid certificates, 2,328 states, 0 failures. Verifier:
 `verification/verify_independent.py` (different algorithm), `verification/cross_check.py`.
 
-**Next gate:** red-team F08 (new edge-A proof draft for all n: first integral of the (L, U) recursion). Then state the combined result precisely (level 6): necessity (i) for general rates, and (ii) on both edges for γ1 = γ2. Then attack the interior for γ1 = γ2.
+**Combined statement (level 6, 2026-10-03, run 8pbn9a):** `manuscript/COMBINED_THEOREM.md`: Theorem 1 (F04) Conjecture 1(i) for all positive rates; Theorem 2 (F07 + F08, both red-teamed SURVIVES; F08 red team F09) for γ1 = γ2 under (C), SP1 is optimal (weakly) from every state with min(n1,n2) ≤ 1, sharp on {n1 ≤ 1}; Theorem 4 (F10, not red-teamed) the interior for γ1 = γ2 reduces to Lemma M (T = B/L monotone in n2), verified at 555,000 exact states. This answers (i) as stated and only a sub-case of (ii).
+
+**Next gate:** level 7: separate red team of F10 and of COMBINED_THEOREM.md; prove Lemma M or the strip n1 ≤ 2.
 
 **Human-only items:** expert review of F04; access to the OR version of record and Jacobson et al. 2012 (paywalled);
 authorship and AI-disclosure decision.
@@ -57,3 +59,4 @@ authorship and AI-disclosure decision.
 | 2026-10-03 | 2 → 3 | new signal: proof draft of Conjecture 1(i) (F04); exact grids for (ii) (F02, F03, F05) |
 | 2026-10-03 | 3 → 4 | hostile red team (run 49ssgh, own exact solver, 3 transition-law methods): F04 SURVIVES (60,000 exact states, n ≤ 200, 300 parameter sets incl. μ1<μ2, w1<w2; Lemma E replaced by Lemma E′ with explicit constants), F07 SURVIVES (edge identities at ~26,000 states each; n1 = 1 symbolic check extended n ≤ 16 → 40). `red_team/REDTEAM_F04_F07_2026-10-03.md`; correlated-evidence caveat |
 | 2026-10-03 | 4 → 5 | blind independent replication in Node.js with exact BigInt rationals, written only from deep_dive §1 and the Claim sections: F01 Table 1 (4,800 Δ values), F04 (60,000/60,000 exact checks, 333/333 predicted violations), F07 edge identities (14,139 checks), and an F02 slice (611,820 Δ values). 0 disagreements (`verification/blind_replication_2026-10-03/`) |
+| 2026-10-03 | 5 → 6 | F08 survived a separate hostile red team (F09: own sympy re-derivation of 23 identities, independent exact DP on 480 parameter sets, 28,800 edge states, n ≤ 1500 sequence checks, negative controls); combined result stated precisely with per-part labels and fidelity notes (`manuscript/COMBINED_THEOREM.md`, run 8pbn9a); correlated AI-only evidence |

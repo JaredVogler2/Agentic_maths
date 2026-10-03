@@ -80,6 +80,10 @@ ternary-disc work. An extended web search found nothing newer.
 Novelty class (§10): new result (pending expert review). Rediscovery risk: the authors may have noticed this privately.
 
 ## Caveats and open questions
+* Update 2026-10-03 (run claude/jolly-faraday-8pbn9a): the averaging step for general (non-periodic) triangulated
+  packings is now written out, and both densities and both bounds are given as exact algebraic numbers in F04
+  (`findings/F04_exact-algebraic-certificates-and-written-proof/FINDING.md`, `manuscript/F01_proof.md`). The two items
+  below about the averaging step and the closed form are addressed there.
 * The triangulated-packing bound relies on the definition "triangulated = contact graph is a triangulation", and on
   every triangle being three mutually tangent discs. The bundle argument is written for periodic packings. For a
   general triangulated packing a standard averaging over large regions is needed. That step is not written out.
@@ -94,3 +98,13 @@ Disclosure status: private.
 
 ## Promotion
 Not promoted. Together with any further cases, this could be a short note or a status-table update for the authors.
+
+## Red team (2026-10-03, run claude/jolly-faraday-8pbn9a, hostile referee of manuscript/F01_proof.md)
+The written proof survives a hostile reading and an independent re-computation; no FLAW was found. See
+`red_team/REDTEAM_F01_proof_2026-10-03.md` and F06.
+* Radii were re-derived from the FHS21 coronas.
+* Lemma 4 was re-run by unpruned enumeration.
+* Theorem B was re-derived via the extreme rays of the incidence cone.
+* The competitor was rebuilt from the prose and given a rational certificate.
+
+One minor text GAP remains: square-based density is not covered explicitly. Evidence is correlated (same model family).

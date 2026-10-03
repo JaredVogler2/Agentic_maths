@@ -7,13 +7,13 @@
   "P"
  ],
  "status": "active",
- "portfolio_role": "none",
- "ladder_level": 5,
+ "portfolio_role": "secondary",
+ "ladder_level": 6,
  "label": "PROOF_DRAFT",
  "created": "2026-10-03",
  "updated": "2026-10-03",
  "origin": "lead",
- "next_gate": "Level 6/7: separate red team of F08 (first integral, (star) certificate, a = b+1 continuity, kappa_n <= 0 branch); then write the combined statement (necessity (i) in general + (ii) on both edges for gamma1 = gamma2) precisely and attack the interior for gamma1 = gamma2. Owner: OR version of record + Jacobson et al. 2012",
+ "next_gate": "Level 7: separate red team of F10 (interior reduction G = w1 L - w2 B, Beta law of clearing times, D12 identity) and of manuscript/COMBINED_THEOREM.md; prove Lemma M (T monotone in n2) or derive the n1 = 2 recurrence (strip n1 <= 2). Owner: OR version of record + Jacobson et al. 2012",
  "canonical_paths": [],
  "findings": [
   {
@@ -70,6 +70,20 @@
    "slug": "edge-a-all-n",
    "title": "gamma1 = gamma2: Conjecture 1(ii) holds on the whole edge n1 = 1 (all n2) via a first integral of the (L,U) recursion (proof draft)",
    "label": "PROOF_DRAFT",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F09",
+   "slug": "redteam-F08-independent-dp",
+   "title": "Red team of F08 (separate session): SURVIVES; independent exact DP confirms edge A for gamma1 = gamma2 at 28,800 states (480 sets, n <= 60) plus an independent symbolic re-derivation",
+   "label": "VERIFIED_FINITE_RESULT",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F10",
+   "slug": "interior-reduction-gamma-common",
+   "title": "gamma1 = gamma2: interior of Conjecture 1(ii) reduced exactly to T(n1,n2) = B/L(n1) <= max(c0,c1); sufficient Lemma M (monotone in n2; 555,000 + 28,800 states) or, for mu1 > mu2, interchange Lemma D12 (251,100 states); five candidate lemmas refuted",
+   "label": "VERIFIED_FINITE_RESULT",
    "date": "2026-10-03"
   }
  ]

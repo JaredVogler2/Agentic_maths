@@ -32,3 +32,87 @@ negative results), commits, CI runs, and what is next.
   Geometry 115 (2023) 102032 (metadata only). csv rows 49, 147, 152 have inconsistent triangle counts (caveat on F02/F03).
   Significance score 4 -> 3 suggested. All evidence is AI-only and correlated.
 - Next: exact algebraic form of competitor densities; written averaging proof; read the CG 2023 journal version.
+
+## 2026-10-03 (run claude/jolly-faraday-8pbn9a, theorist + certificate agent)
+- Did: exact algebraic certification of F01 and a written proof. New code in `verification/exact_algebraic/`.
+  * Two independent exact implementations: a python-flint quadratic tower over Q(s), and PARI/GP absolute number
+    fields (installed pari-gp 2.15.4 via apt; python-flint, sympy, scipy via pip).
+  * Corona enumeration in arb and in mpmath.iv, without the parity filter.
+  * An LP with rational dual certificates; exact closure of the special coronas; minimal polynomials of the competitor
+    density (alpha) and of the bound (beta); comparison by exact rational isolating intervals and by flint root balls.
+  * An all-three-sizes variant and 18 negative controls plus 1 positive control.
+  * Wrote `manuscript/F01_proof.md`: definitions, the competitor, Lemma A1 (finite packing check), Lemma 2 (periodic
+    density), and Lemmas 1, 3–6 (non-crossing, sectors, admissible coronas, incidence identities with O(R) boundary
+    terms, bundle structure). Theorem B covers every triangulated packing; then the main theorem and the gaps G1–G5.
+  * Compute: under 25 CPU-minutes in total (PARI about 13 CPU-minutes on 2 threads).
+- Found (F04, `PROOF_DRAFT`):
+  * Competitor densities are pi*alpha, with alpha of degree 16 (case 78, 0.9115878318359455909) and degree 88
+    (case 123, 0.9113578450809871528).
+  * Triangulated bounds are pi*beta. Case 78: beta of degree 4 (6656X^4+1471488X^3+81951072X^2+807807744X-240959673),
+    B78 = 0.9102079224696123022, the red team's sharper LP value, now exact with a closed form. Case 123: beta of
+    degree 11, equal to the csv minpoly of delta_T, so B123 = delta_T = 0.9094548637038017570, attained (the ternary
+    packing is densest among triangulated packings).
+  * pi(alpha - beta) > 1.37e-3 and > 1.90e-3.
+  * r is in Q(s) in both cases. Each disc size admits exactly 2 coronas (hexagonal + 1 special); all 6 special coronas
+    close exactly.
+  * A packing using all three sizes (one unit disc shrunk to r per 9x9 / 8x8 block) still beats every triangulated packing.
+  * The two exact implementations agree on everything. All controls behaved as expected.
+- Problems: the first iv run used 15-digit endpoints (fixed; it had wrongly excluded a closing corona). One
+  wrong-target control (relabelling a disc that was already a unit disc in case 123) was fixed to relabel an s-disc.
+  The evidence is correlated: all agents are from the same model family.
+- Commits / CI: none by this agent (orchestrator commits).
+- Next: an independent red-team reading of `manuscript/F01_proof.md` (needed for level 7); a figure; read the
+  Comput. Geom. 2023 journal version (level 8).
+
+## 2026-10-03 (run claude/jolly-faraday-8pbn9a, discovery)
+- Did: a new optimiser, `work/A6_ternary_slp_search/`. Each step solves a linearised LP (HiGHS) and then rescales the
+  lattice so the configuration is feasible again; this is an adaptive-shrinking-cell scheme.
+  * Calibration: it recovers hexagonal packing, the case-73 counterexample, the 6-disc b2 competitors of 78/123 (which
+    the A4 SLSQP could not), and the triangulated cells of 82/87/134/127.
+  * Sweep: all 70 remaining open cases, every non-unary cell with 2-4 discs plus the ternary cells with 5 discs,
+    2N+2 deterministic starts each (18,620 runs).
+  * Phase 2 (ternary flip-and-flow) on 12 near-miss cases: supercells of the best cells with size flips, jitter and
+    expansion, plus ternary cells with 6 discs (1,284 runs).
+  * Pipeline controls: case 73 is flagged; case 53 is not.
+  * Compute: about 62 CPU-minutes on 2 cores.
+  * The b6 implicit-flow port was not attempted; its small-cell optimum is covered only if it fits in 4 discs.
+- Found (F05, `OBSERVED_PATTERN`): no open case has a found packing above δ_T + 1e-7. The only flag is case 16 (b4,
+  known from F03).
+  * δ_T is re-found in the 11 open cases whose triangulated cell has at most 5 discs.
+  * In 24 cases the best small cell equals the A1 binary-flow value.
+  * Case 57 has a non-triangulated 5-disc packing (13 contacts) at 0.909382320, which is 8.9e-7 below δ_T.
+  * No exact verification was needed, because there was no candidate. The verifiers support radii {1, s} only.
+- Problems: the evidence is a floating-point local search over a bounded cell size. The 5-disc recovery rate is low
+  (1 of 16 starts in one control). The evidence is correlated: same model family as the other agents.
+- Next: run SLP/flip moves starting from the authors' own triangulated packings (c/packings3discs.py); search cells of
+  6-12 discs on 57, 67, 87, 90; extend the verifiers to three radii before any ternary claim.
+
+## 2026-10-03 (run claude/jolly-faraday-8pbn9a, red team: hostile referee of manuscript/F01_proof.md)
+- Did:
+  * Read the primary sources myself (SoCG 2023 PDF, arXiv:2211.02905, arXiv:1808.10677v2 Annexe A, thesis §5.1 and
+    Thm 3.2).
+  * Wrote new code in `red_team/replication_F01proof/`, importing no project code:
+    * radii re-derived from the FHS21 coronas;
+    * unpruned corona enumeration (48,042 vectors, asin angle formula, arb at 400 bits);
+    * exact incidence cone and extreme rays for Theorem B;
+    * competitor rebuilt from the prose of §4, with a tangency-free exact rational certificate;
+    * consistency checks of the minimal polynomials;
+    * a 164-case soundness control.
+- Found (F06, `INDEPENDENTLY_VERIFIED_CANDIDATE`): all four items SURVIVE, with no FLAW.
+  * Lemma 4 is reproduced exactly.
+  * B78 = 0.9102079224696123022, and B123 = δ_T.
+  * δ − B = 1.3799e-3 and 1.9030e-3, certified in arb.
+  * The competitor tables match to 4e-30.
+  * Controls: 22/22 rejected.
+  * One minor text GAP: S1 and S2 define density over squares, and §2 only asserts that this is ≤ δ⁺. The averaging
+    paragraph in the report closes it.
+  * Minimal-polynomial degrees are consistency-checked only.
+  * Side observation: the csv rows of cases 49 and 147 are internally inconsistent, and their csv densities exceed the
+    incidence bound.
+  * Report: `red_team/REDTEAM_F01_proof_2026-10-03.md`. I appended "Red team" sections to F01 and F04.
+- Problems: the evidence is correlated, since the red team is the same model family as the authors. The 2026 survey
+  (S4) and the Comput. Geom. 2023 version were not read in this run.
+- Next:
+  * add the density-over-squares paragraph to `manuscript/F01_proof.md` §2 and Lemma 2;
+  * then move to ladder 7, with F04 labelled `INDEPENDENTLY_VERIFIED_CANDIDATE`;
+  * read the Comput. Geom. 2023 counterexample list (ladder 8).
