@@ -1,0 +1,34 @@
+mutant                                                                                          must reject  verdict    result
+M0 unmodified UF n=2 record (control)                                                           False        ACCEPTED   ok
+      | UF         n=2 k=2: E_viol = 3333766/4601025  E_ext = 1399/1936  (exact; rel 2.693 e-3)  VERIFIED
+      | ALL 1 FINITE-n CERTIFICATES VERIFIED (brute force, exact)
+      | ALL 0 STEADY-STATE CERTIFICATES VERIFIED (Wiener-Hopf, polroots 250 digits)
+M1 probabilities do not sum to 1                                                                True         REJECTED   ok
+      |   ***   at top-level: ...ady.gpdata"));for(i=1,#C,check(C[i]));printf("
+      |   ***                                             ^---------------------
+      |   ***   in function check: ...,2])<=0||vecmin(L[,1])<0,error("bad law in ",t
+M2 violating and extremal law swapped                                                           True         REJECTED   ok
+      |   ***   at top-level: ...ady.gpdata"));for(i=1,#C,check(C[i]));printf("
+      |   ***                                             ^---------------------
+      |   ***   in function check: ...e,n,k);if(sense*(v-e)<=0,error("no violation: 
+M3 F_ext replaced by F_u = {1/2: 4/5, 3: 1/5} (not F_0; same moments)                           True         ACCEPTED   VERIFIER GAP (identity of the extremal law not checked)
+      | UF         n=2 k=2: E_viol = 3333766/4601025  E_ext = 1818/3025  (exact; rel 2.056 e-1)  VERIFIED
+      | ALL 1 FINITE-n CERTIFICATES VERIFIED (brute force, exact)
+      | ALL 0 STEADY-STATE CERTIFICATES VERIFIED (Wiener-Hopf, polroots 250 digits)
+M4 b-upper: G replaced by G_u with M_s = 8 (atom 16/3 > rho*M_s = 25/6)                         True         ACCEPTED   VERIFIER GAP (support bound of the violating law not checked)
+      | b-upper    n=2 k=2: E_viol = 11260631/4326400  E_ext = 8861923919/3443342400  (exact; rel 1.132 e-2)  VERIFIED
+      | ALL 1 FINITE-n CERTIFICATES VERIFIED (brute force, exact)
+      | ALL 0 STEADY-STATE CERTIFICATES VERIFIED (Wiener-Hopf, polroots 250 digits)
+M5 UF: every service law scaled by 3/2 (mean 3/4, but the manuscript states rho = 1/2)          True         REJECTED   ok
+      |   ***   at top-level: ...ady.gpdata"));for(i=1,#C,check(C[i]));printf("
+      |   ***                                             ^---------------------
+      |   ***   in function check: ...e,n,k);if(sense*(v-e)<=0,error("no violation: 
+M5b UF: every service law scaled by 2 (rho = 1, unstable)                                       True         REJECTED   ok
+      |   ***   at top-level: ...ady.gpdata"));for(i=1,#C,check(C[i]));printf("
+      |   ***                                             ^---------------------
+      |   ***   in function check: ...e,n,k);if(sense*(v-e)<=0,error("no violation: 
+M6 LG: sense flipped (+1 instead of -1)                                                         True         REJECTED   ok
+      |   ***   at top-level: ...ady.gpdata"));for(i=1,#C,check(C[i]));printf("
+      |   ***                                             ^---------------------
+      |   ***   in function check: ...e,n,k);if(sense*(v-e)<=0,error("no violation: 
+verifier gaps found: 2

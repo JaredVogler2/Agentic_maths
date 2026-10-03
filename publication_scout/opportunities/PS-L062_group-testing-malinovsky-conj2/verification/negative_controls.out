@@ -1,0 +1,12 @@
+control 1 (N=6, expect no violation): no violation
+control 2a: test whole contaminated set: rejected=True; AssertionError: nested violation: test {3, 6} not a proper subset of contaminated {3, 6}
+control 2b: subtree cut: rejected=True; AssertionError: tree stopped with unclassified units B={0, 1, 4} D=set()
+control 2c: root branches swapped: rejected=True; AssertionError: retesting a classified unit
+p=1/4 N=3: OPT 2.515625 < pairwise 2.609375 (expected outside range)
+p=1/4 N=4: OPT 3.332031 < pairwise 3.355469 (expected outside range)
+p=1/4 N=5: OPT 4.157227 < pairwise 4.233398 (expected outside range)
+p=1/4 N=6: OPT 4.975830 < pairwise 5.012451 (expected outside range)
+p=1/4 N=7: OPT 5.799377 < pairwise 5.865662 (expected outside range)
+p=1/4 N=8: OPT 6.619217 < pairwise 6.663254 (expected outside range)
+p=1/4 N=9: OPT 7.441837 < pairwise 7.502560 (expected outside range)
+negative controls / baselines passed: 44/44

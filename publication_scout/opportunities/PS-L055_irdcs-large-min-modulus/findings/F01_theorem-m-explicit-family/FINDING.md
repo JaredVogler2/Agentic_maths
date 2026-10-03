@@ -16,7 +16,11 @@ Literal definition check for all admissible t ≤ 999 and t = 2003; `verifiers/p
 (166 t ≤ 500). Caveat: all checks were written by instances of the same LLM.
 
 ## Novelty
-Quick web searches 2026-10-02 (this run and the red-team): no answer found. Full citation audit pending.
+Quick web searches 2026-10-02 (this run and the red-team): no answer found. Re-audit 2026-10-03
+(`literature/PRIOR_ART_AUDIT_2026-10-03.md`): no prior answer found; closest prior is Emanuel's thesis Ch. 5 (finite
+examples to m₁ = 50). Statement fidelity confirmed (`literature/STATEMENT_FIDELITY_2026-10-03.md`): this answers the
+second part of MPS 2009 problem (1) (IWOCA 2007 (3); WCNT 006:13(iii)), not Conjecture 5.1 or the "every M" variant.
+Novelty class if it survives expert review: new result. Residual gaps: published DM version, Google Scholar/MathSciNet.
 
 ## Caveats and open questions
 Only lengths 45t (and 46t, 49t, 57t, 58t from other plans) are covered; all large n is open (Conjecture C23).
