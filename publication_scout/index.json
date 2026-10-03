@@ -170,6 +170,86 @@
  {
   "canonical_paths": [],
   "created": "2026-10-03",
+  "field": "Energy systems / nonlinear dynamics; real algebraic geometry of Kuramoto and power-flow equations",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "PRIOR_ART_COLLISION",
+    "slug": "question-as-worded-prior-art",
+    "title": "Question as worded (14 = C(6,3)) already answered: C(6,3) = 20; 16 real published (2016), 18 reported (2020)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "CANDIDATE_COUNTEREXAMPLE",
+    "slug": "certified-18-real-p0",
+    "title": "Exactly certified K4 instance with 18 real equilibria (signed couplings, P = 0), contradicting the MNMH 2016 at-most-16 conjecture"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "OBSERVED_PATTERN",
+    "slug": "no-20-real-in-screening",
+    "title": "Null screening: no 20-real instance; positive couplings max 16 found"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F04",
+    "label": "CANDIDATE_CONSTRUCTION",
+    "slug": "positive-coupling-16-real",
+    "title": "Positive heterogeneous couplings on K4: certified instance with 16 real equilibria (uniform-coupling max is 10)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F05",
+    "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
+    "slug": "twenty-real-positive-coupling",
+    "title": "Certified K4 Kuramoto instance with all 20 equilibria real (all couplings positive): Baillieul-Byrnes bound attained for n = 4"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F06",
+    "label": "PROOF_DRAFT",
+    "slug": "p0-conic-cubic-reduction",
+    "title": "Zero-injection K4 case reduced exactly to a conic-cubic intersection (explicit sextic) with a Heron-sign admissibility test"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F07",
+    "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
+    "slug": "positive-coupling-18-at-p0",
+    "title": "Positive couplings reach 18 real equilibria at zero injections (certified)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F08",
+    "label": "VERIFIED_FINITE_RESULT",
+    "slug": "integer-family-twenty-real",
+    "title": "Integer family b = N^3 + N*beta (positive), P = (6,9,-27): 20/20 real certified for N = 18..30 and larger samples; blow-up mechanism #real = 5 + n_A + n_B + n_C"
+   }
+  ],
+  "folder": "opportunities/PS-L071_kuramoto-n4-real-equilibria",
+  "id": "PS-L071",
+  "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
+  "ladder_level": 7,
+  "last_worked_at": "2026-10-03T21:22:58Z",
+  "next_gate": "Level 8: owner bibliographic checks T1 (Baillieul-Byrnes 1982 Q5.1 verbatim), T2 (IEEE TPWRS 2023 Lindberg et al.), T4 (MathSciNet/zbMATH forward citations of MNMH, LZBL, NNA). Meanwhile Part C: C0 harvest, verification/SPEC.md + minimal checker + CI gate for F05/F08, separate red team of F08, rigorous blow-up proof (all small s), short-note draft. Priority risk: Lindberg group active (owner decision on early preprint/expert contact).",
+  "origin": "lead",
+  "portfolio_role": "secondary",
+  "selection_count": 1,
+  "slug": "kuramoto-n4-real-equilibria",
+  "status": "active",
+  "title": "Maximum number of real equilibria of the K4 Kuramoto / lossless 4-bus PV power-flow system (Baillieul-Byrnes bound 20)",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-03",
+  "work_blocks": 2
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-03",
   "field": "Discrete geometry / dense disc packings (computer-assisted)",
   "findings": [
    {
@@ -367,79 +447,6 @@
    "P"
   ],
   "updated": "2026-10-03"
- },
- {
-  "canonical_paths": [],
-  "created": "2026-10-03",
-  "field": "Energy systems / nonlinear dynamics; real algebraic geometry of Kuramoto and power-flow equations",
-  "findings": [
-   {
-    "date": "2026-10-03",
-    "id": "F01",
-    "label": "PRIOR_ART_COLLISION",
-    "slug": "question-as-worded-prior-art",
-    "title": "Question as worded (14 = C(6,3)) already answered: C(6,3) = 20; 16 real published (2016), 18 reported (2020)"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F02",
-    "label": "CANDIDATE_COUNTEREXAMPLE",
-    "slug": "certified-18-real-p0",
-    "title": "Exactly certified K4 instance with 18 real equilibria (signed couplings, P = 0), contradicting the MNMH 2016 at-most-16 conjecture"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F03",
-    "label": "OBSERVED_PATTERN",
-    "slug": "no-20-real-in-screening",
-    "title": "Null screening: no 20-real instance; positive couplings max 16 found"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F04",
-    "label": "CANDIDATE_CONSTRUCTION",
-    "slug": "positive-coupling-16-real",
-    "title": "Positive heterogeneous couplings on K4: certified instance with 16 real equilibria (uniform-coupling max is 10)"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F05",
-    "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
-    "slug": "twenty-real-positive-coupling",
-    "title": "Certified K4 Kuramoto instance with all 20 equilibria real (all couplings positive): Baillieul-Byrnes bound attained for n = 4"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F06",
-    "label": "PROOF_DRAFT",
-    "slug": "p0-conic-cubic-reduction",
-    "title": "Zero-injection K4 case reduced exactly to a conic-cubic intersection (explicit sextic) with a Heron-sign admissibility test"
-   },
-   {
-    "date": "2026-10-03",
-    "id": "F07",
-    "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
-    "slug": "positive-coupling-18-at-p0",
-    "title": "Positive couplings reach 18 real equilibria at zero injections (certified)"
-   }
-  ],
-  "folder": "opportunities/PS-L071_kuramoto-n4-real-equilibria",
-  "id": "PS-L071",
-  "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
-  "ladder_level": 5,
-  "last_worked_at": "2026-10-03T21:22:58Z",
-  "next_gate": "High-value signal F05 (20/20 real, positive couplings): statement-fidelity check (done this run, see red_team/STATEMENT_FIDELITY_2026-10-03.md), mechanism / parametric family (level 6), owner reads BB 1982 Q5.1 + TPWRS 2023 Lindberg et al. + MathSciNet (level 8); then Part C short note.",
-  "origin": "lead",
-  "portfolio_role": "secondary",
-  "selection_count": 1,
-  "slug": "kuramoto-n4-real-equilibria",
-  "status": "active",
-  "title": "Maximum number of real equilibria of the K4 Kuramoto / lossless 4-bus PV power-flow system (Baillieul-Byrnes bound 20)",
-  "tracks": [
-   "P"
-  ],
-  "updated": "2026-10-03",
-  "work_blocks": 2
  },
  {
   "canonical_paths": [

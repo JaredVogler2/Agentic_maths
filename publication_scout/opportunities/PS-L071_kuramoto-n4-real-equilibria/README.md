@@ -1,6 +1,6 @@
 # PS-L071 Maximum number of real equilibria of the K4 Kuramoto / lossless 4-bus PV power-flow system
 
-**Status:** parked · **Track(s):** P · **Ladder level:** 3 · **Label:** `CANDIDATE_COUNTEREXAMPLE` · **Portfolio role:** none
+**Status:** active (high-value signal) · **Track(s):** P · **Ladder level:** 7 · **Label:** `INDEPENDENTLY_VERIFIED_CANDIDATE` · **Portfolio role:** secondary
 
 ## The question
 Equilibria of P_i = sum_k b_ik sin(theta_i - theta_k) on K4 (= lossless 4-bus PV power flow, |V| = 1). The complex
@@ -18,6 +18,14 @@ points? Bounds on operating points matter to power-system stability analysis and
 Discovery is a cheap-to-verify search: exact certificate (Groebner + Sturm, interval Krawczyk) in seconds per instance.
 
 ## Where things stand
+* **2026-10-03 (run 4236np): all 20 equilibria real.** F05: an exactly certified K4 instance with all couplings
+  positive and small nonzero natural frequencies has 20 real equilibria out of 20 (Groebner+Sturm, Krawczyk, arb,
+  msolve, independent Singular/PARI/msolve red team). F08: integer family b = N^3 + N·(-7,7,-8,7,-7,8), P = (6,9,-27),
+  certified 20/20 for N = 18..30 and larger samples (N = 20: b = (7860, 8140, 7840, 8140, 7860, 8160)); mechanism: blow-up
+  of the three crossing points of uniform K4's balanced set. Answers the open question in the NNA survey (arXiv:2302.08585)
+  and refutes the MNMH ≤ 16 conjecture; the zero-injection version (Lindberg et al.) stays open (F06: exact conic ∩ cubic
+  reduction; F07: positive couplings reach 18 at P = 0).
+* Earlier:
 * Question as worded: prior art (F01). 16 real published (MNMH 2016), 18 reported numerically (Lindberg et al. 2020).
 * F02: exactly certified 18-real instance at P = 0 (three methods), contradicting the MNMH "at most 16" conjecture.
 * F04: positive couplings: certified 16 real (uniform coupling max is 10).
@@ -30,6 +38,10 @@ Discovery is a cheap-to-verify search: exact certificate (Groebner + Sturm, inte
 | F02 | CANDIDATE_COUNTEREXAMPLE | certified 18 real at P = 0 (signed couplings) |
 | F03 | OBSERVED_PATTERN | screening null for 20 |
 | F04 | CANDIDATE_CONSTRUCTION | certified 16 real with all couplings positive |
+| F05 | INDEPENDENTLY_VERIFIED_CANDIDATE | **certified 20/20 real, all couplings positive** |
+| F06 | PROOF_DRAFT | P = 0: exact conic ∩ cubic reduction + Heron admissibility test |
+| F07 | INDEPENDENTLY_VERIFIED_CANDIDATE | positive couplings reach 18 at P = 0 |
+| F08 | VERIFIED_FINITE_RESULT | integer family with 20/20 real; blow-up mechanism |
 
 ## Next gate
-Exact study of the P = 0 sextic (MNMH): can it have 6 positive roots? Plus a novelty audit of F02/F04 (Lindberg thesis).
+Level 8: owner bibliographic checks (BB 1982 Q5.1 wording; TPWRS 2023 version of Lindberg et al.; MathSciNet). Part C in parallel: SPEC + minimal checker + CI gate, F08 red team, rigorous blow-up proof, short note. Priority risk: active competitors.

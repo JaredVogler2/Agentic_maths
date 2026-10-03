@@ -8,12 +8,12 @@
  ],
  "status": "active",
  "portfolio_role": "secondary",
- "ladder_level": 5,
+ "ladder_level": 7,
  "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
  "created": "2026-10-03",
  "updated": "2026-10-03",
  "origin": "lead",
- "next_gate": "High-value signal F05 (20/20 real, positive couplings): statement-fidelity check (done this run, see red_team/STATEMENT_FIDELITY_2026-10-03.md), mechanism / parametric family (level 6), owner reads BB 1982 Q5.1 + TPWRS 2023 Lindberg et al. + MathSciNet (level 8); then Part C short note.",
+ "next_gate": "Level 8: owner bibliographic checks T1 (Baillieul-Byrnes 1982 Q5.1 verbatim), T2 (IEEE TPWRS 2023 Lindberg et al.), T4 (MathSciNet/zbMATH forward citations of MNMH, LZBL, NNA). Meanwhile Part C: C0 harvest, verification/SPEC.md + minimal checker + CI gate for F05/F08, separate red team of F08, rigorous blow-up proof (all small s), short-note draft. Priority risk: Lindberg group active (owner decision on early preprint/expert contact).",
  "canonical_paths": [],
  "findings": [
   {
@@ -63,6 +63,13 @@
    "slug": "positive-coupling-18-at-p0",
    "title": "Positive couplings reach 18 real equilibria at zero injections (certified)",
    "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F08",
+   "slug": "integer-family-twenty-real",
+   "title": "Integer family b = N^3 + N*beta (positive), P = (6,9,-27): 20/20 real certified for N = 18..30 and larger samples; blow-up mechanism #real = 5 + n_A + n_B + n_C",
+   "label": "VERIFIED_FINITE_RESULT",
    "date": "2026-10-03"
   }
  ],
