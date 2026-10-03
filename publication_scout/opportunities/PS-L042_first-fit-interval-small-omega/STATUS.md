@@ -42,7 +42,7 @@ FF(4) = 11 is known (level 8); then clean-checkout reproduction script (level 9)
 | 2026-10-03 | 0 → 1 | literature audit (SOURCES.md, deep_dive §2): FF(4) only known >= 11 |
 | 2026-10-03 | 1 → 2 | lower-bound certificates re-checked (F01) |
 | 2026-10-03 | 2 → 3 | exhaustive search REJECT for (3,8) and (4,12) |
-| 2026-10-03 | 3 → 4 | negative controls on both checkers (logs/invariant_negative_controls_20261003.log, logs/cert_checks_20261003.log) |
-| 2026-10-03 | 4 → 5 | independent re-implementations (ff_upper_bfs.py, ff_upper_bfs2.cpp, closure_dump.py) reproduce exact state counts |
+| 2026-10-03 | 3 → 4 | negative controls on both checkers (logs/invariant_negative_controls_20261003.log, logs/cert_checks_20261003.log); separate red-team agent audited Lemma C line by line and found no error (red_team/RT_F02_2026-10-03.md) |
+| 2026-10-03 | 4 → 5 | independent re-implementations (ff_upper_bfs.py, ff_upper_bfs2.cpp, closure_dump.py) reproduce exact state counts; the red team's own replicator (red_team/F02_replicator/rt_ff.cpp, different representation, plus a backward-fixpoint algorithm for w <= 3) reproduces (2,5), (3,8) and, run by the orchestrator, (4,12): 4,876,733 states, REJECT; (4,11) ACCEPT (red_team/RT_F03_2026-10-03.md) |
 | 2026-10-03 | 5 → 6 | Lemma C written with proof (deep_dive §3) |
 | 2026-10-03 | 6 → 7 | inductive-invariant certificates checked by check_invariant.c from the automaton definition (F02, F03) |

@@ -37,3 +37,27 @@ controls rejected.
 
 ## 4. Scores
 (filled below in Section 5 with the decision)
+
+| criterion | score | evidence |
+|---|---|---|
+| Novelty opportunity | 4 | MIRDP open per Martinovic 2020/2022; no larger gap than 1.1795 found in citers (F01). |
+| Significance | 3 | A new record gap is publishable (JOGO 2019 published 1.1795); disproving MIRDP would be 5 but is unlikely. |
+| Agent comparative advantage | 3 | Compute-bound search with exact certification; record holders' tools are specialised. |
+| Verification strength | 5 | Certificates checked in < 1 s with exact rationals + CP-SAT (verification/). |
+| Compute feasibility | 3 | Python search plateaued at 1.1 in 10 CPU-min; C++ port needed. |
+| Data accessibility | 4 | Synthetic; record instance data behind paywall. |
+| Time to first falsifiable result | 4 | Hours. |
+| Path to minimum publishable unit | 2 | Only a record > 1.1795 (or constructions) is publishable. |
+| Prior-art saturation risk | 3 | Small community (Dresden, Ufa); two key full texts unread. |
+| Venue fit | 4 | JOGO, DAM, Optim. Lett., Pesquisa Op., ORL. |
+| Reproducibility | 5 | One command per certificate. |
+| Human-expert dependency | 4 | Full-text access only. |
+
+Gates: safety, data ethics, IP, licenses: pass (pure mathematics, synthetic data). Track-P gates: advantage 3,
+verification 5: pass. EV per run: moderate-low; P(record in <= 5 CPU-hours) estimated low (the field's specialised
+search reached 1.1795; ours reached 1.1).
+
+## 5. Decision
+KEEP_SCOUTING - the conjecture is open and certification is cheap, but a record needs (i) the published record
+instance and structured constructions (Pesquisa Op. 2019 full text) and (ii) a faster dominance-cut search; neither was
+possible in this run. Kill criteria K1-K3 in STATUS.md (PARK after 5 CPU-hours below 1.15).

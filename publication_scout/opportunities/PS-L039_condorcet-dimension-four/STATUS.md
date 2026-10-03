@@ -1,6 +1,6 @@
 # PS-L039 status
 
-Track(s): P · Ladder level: 3 · Label: `VERIFIED_FINITE_RESULT` (stepping stones; main question open) · Status: parked ·
+Track(s): P · Ladder level: 4 · Label: `VERIFIED_FINITE_RESULT` (stepping stones; main question open) · Status: parked ·
 Role: exploratory · Lead class (brief §5.1): high-ceiling probe
 Responsible human: Jared Vogler · Conception record: `CONTRIBUTION_LOG.md` (not created; track P only)
 
@@ -51,6 +51,7 @@ checked by `verification/check_tree.py`. Milestone M2 (structured class to m >= 
 | 2026-10-03 | 0 → 1 | openness confirmed (F01: Geist 2014, Epoch AI page, arXiv scan to 2026-09-28) |
 | 2026-10-03 | 1 → 2 | baseline reproduced (F02: Geist 6x6 profile dimension 3; method rediscovers dimension-3 profiles) |
 | 2026-10-03 | 2 → 3 | new signal: F03 correction (u*_k = 1/(k+1), non-implying) and F04 certified m <= 7 |
+| 2026-10-03 | 3 → 4 | separate red-team agents CONFIRMED F03 (red_team/RT_F03_2026-10-03.md: own verifier, 35,147 exact objects; wording refinement R1: the weak-duality inference is invalid, the bound alpha <= 2/k itself stays open for k >= 3) and F04 (red_team/RT_F04_2026-10-03.md: own tree checker accepts all three trees, 53/54 mutants rejected; independent MILP/DFS confirm m <= 6 only, m = 7 rests on the exact certificate). Novelty class of F04: stronger or certified verification (2604.19851 Table 3 already reports a floating-point upper bound 0.429 < 1/2 at m = 7). |
 | 2026-10-03 | 3 → 3 | continuation: F05 (cyclic class, m = 8-10, checked by fixed checker v2) and F06 (m = 8 incomplete + estimate) add stepping stones only; no level change |
 
 ## Draft owner-decision note: notify the authors of arXiv:2604.19851 about F03? (DRAFT, NOT SENT; decision is the owner's, §3.4)

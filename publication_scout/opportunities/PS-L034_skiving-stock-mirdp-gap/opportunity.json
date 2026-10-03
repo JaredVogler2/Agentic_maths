@@ -1,0 +1,48 @@
+{
+ "id": "PS-L034",
+ "slug": "skiving-stock-mirdp-gap",
+ "title": "MIRDP for the 1D skiving stock problem: instances with gap z_LP - z_IP above the largest known (1.1795)",
+ "field": "Operations research / cutting and packing (skiving stock, dual bin packing)",
+ "tracks": [
+  "P"
+ ],
+ "status": "active",
+ "portfolio_role": "exploratory",
+ "ladder_level": 2,
+ "label": "REPRODUCED_BASELINE",
+ "created": "2026-10-03",
+ "updated": "2026-10-03",
+ "origin": "lead",
+ "next_gate": "Obtain Kartak-Ripatti JOGO 2019 and Pesquisa Op. 2019 full texts (instance data; human library access) and re-certify the 1.1795 instance with verification/check_certificate.py; then a C++ port of the evaluator for a dominance-cut guided search; done when either a certified gap > 1.1795 exists or 5 CPU-hours of guided search stay below 1.15 (then PARK)",
+ "canonical_paths": [],
+ "findings": [
+  {
+   "id": "F01",
+   "slug": "openness-audit",
+   "title": "MIRDP open as of 2026-10-03; largest SSP gap in print found is 1.1795 (Kartak-Ripatti 2019), not 1.2",
+   "label": "OPEN_CONFIRMED_AS_OF_20261003",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F02",
+   "slug": "reproduce-remark1-gaps",
+   "title": "Exact certified reproduction of published SSP gaps 43/42 and 20/21",
+   "label": "REPRODUCED_BASELINE",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F03",
+   "slug": "no-gap-above-one-small-region",
+   "title": "No SSP instance with gap > 1 for L <= 16 and at most 8 items (single implementation)",
+   "label": "OBSERVED_PATTERN",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F04",
+   "slug": "annealing-gap-eleven-tenths",
+   "title": "Guided search reaches certified gap 11/10, below the record 1.1795",
+   "label": "VERIFIED_FINITE_RESULT",
+   "date": "2026-10-03"
+  }
+ ]
+}
