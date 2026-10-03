@@ -1,0 +1,47 @@
+{
+ "id": "PS-L075",
+ "slug": "connelly-ternary-disc-packings",
+ "title": "Connelly's conjecture for ternary triangulated disc packings: decide the 72 open cases (2 refuted here by certified b2-flow packings: cases 78, 123)",
+ "field": "Discrete geometry / dense disc packings (computer-assisted)",
+ "tracks": [
+  "P"
+ ],
+ "status": "active",
+ "portfolio_role": "none",
+ "ladder_level": 5,
+ "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
+ "created": "2026-10-03",
+ "updated": "2026-10-03",
+ "origin": "lead",
+ "next_gate": "Level 6: exact algebraic (or certified-enclosure) form of the two competitor densities, written averaging argument periodic->general triangulated packings, figure; level 8: read the Computational Geometry 115 (2023) journal version's counterexample list; then broader sweeps (implicit binary flows, ternary flip-and-flow) on near-miss open cases",
+ "canonical_paths": [],
+ "findings": [
+  {
+   "id": "F01",
+   "slug": "cases-78-123-b2-flow-counterexamples",
+   "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
+   "path": "findings/F01_cases-78-123-b2-flow-counterexamples/FINDING.md",
+   "summary": "Cases 78 and 123 (open in Pchelina 2023 Sec. 5.1): binary packings from the b2 flows of Fernique 2022 have density >= 0.91159 / 0.91136, above a rigorous bound 0.91095 / 0.90945 on every triangulated packing; exact certificates, two verifiers, 12 negative controls; red team 2026-10-03: independent exact verifier + LP/dual-certificate bound (0.91095/0.90945, tighter 0.91021 for case 78 with unit coronas) SURVIVES",
+   "title": "Cases 78 and 123: b2-flow binary packings denser than every triangulated packing",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F02",
+   "slug": "reproduction-baseline",
+   "label": "REPRODUCED_BASELINE",
+   "path": "findings/F02_reproduction-baseline/FINDING.md",
+   "summary": "Ternary densities of all 164 cases, the 9 binary densities and the case-73 counterexample (0.924545 > 0.920565) reproduced; flow sweep recovers all 45 published counterexamples",
+   "title": "Baseline reproduced: 164 ternary densities, 9 binary densities, case-73 counterexample",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F03",
+   "slug": "binary-flow-sweep-open-cases",
+   "label": "OBSERVED_PATTERN",
+   "path": "findings/F03_binary-flow-sweep-open-cases/FINDING.md",
+   "summary": "Among the other 70 open cases no binary flow or small-cell binary packing found beats the ternary triangulated density (closest margins -2e-4); cases 16-18 are dominated by triangulated b4/b5, so there the conjecture reduces to b4/b5 optimality",
+   "title": "Binary-flow and small-cell sweep of the other open cases: no further refutation; cases 16-18 reduce to b4/b5",
+   "date": "2026-10-03"
+  }
+ ]
+}

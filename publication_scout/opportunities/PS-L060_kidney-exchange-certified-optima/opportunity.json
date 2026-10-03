@@ -1,0 +1,21 @@
+{
+ "id": "PS-L060",
+ "slug": "kidney-exchange-certified-optima",
+ "title": "Kidney exchange: certified optima / bounds for the unsolved instances of the Barkel-Colley-Delorme-Manlove-Pettersson 4,320-instance KEP benchmark",
+ "field": "Health-care operations / kidney exchange programmes (cycle and chain packing ILPs)",
+ "tracks": ["P", "O"],
+ "status": "parked",
+ "portfolio_role": "none",
+ "ladder_level": 2,
+ "label": "REPRODUCED_BASELINE",
+ "created": "2026-10-03",
+ "updated": "2026-10-03",
+ "origin": "lead",
+ "next_gate": "Only if re-opened: obtain S1's per-instance unsolved list (owner decision) or an exact MIP proof-log toolchain, then close one S1-unsolved instance with a checker-verified primal and a certified bound",
+ "canonical_paths": [],
+ "findings": [
+  {"id": "F01", "slug": "open-instance-census", "title": "296-371 of 2,160 weighted instances lack a proven optimum from any method; no unweighted instance is open", "label": "OPEN_CONFIRMED_AS_OF_20261003", "path": "findings/F01_open-instance-census/FINDING.md", "summary": "Census of the public S1 results app over 432 groups: weighted open count in [296, 371], all at |R| >= 500; 25 groups solved by no method; unweighted all solved", "date": "2026-10-03"},
+  {"id": "F02", "slug": "reproduced-published-optima", "title": "Independent HiGHS reproduction of S1 group-mean optima on 50 solved instances", "label": "REPRODUCED_BASELINE", "path": "findings/F02_reproduced-published-optima/FINDING.md", "summary": "50/50 instances solved; S1 group means reproduced within app rounding; checker 84/84, negative controls 9/9, CP-SAT 20/20; 42/50 optima certified by exact LP duals", "date": "2026-10-03"},
+  {"id": "F03", "slug": "pilot-open-group-500", "title": "Pilot on the smallest open-candidate group (500 pairs, K=4, L=8, weighted): solver-claimed optima, certified gaps only", "label": "EXPERIMENTAL_SIGNAL", "path": "findings/F03_pilot-open-group-500/FINDING.md", "summary": "LP dive + RCVF + HiGHS MIP reaches HiGHS-claimed optima in ~10 min; certified intervals from exact LP duals (gap 25 on instance 0); which instance S1 left open is unknown", "date": "2026-10-03"}
+ ]
+}

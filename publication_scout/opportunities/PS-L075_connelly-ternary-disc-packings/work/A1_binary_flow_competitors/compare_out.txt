@@ -1,0 +1,82 @@
+Counter({'open_empty_polytope': 50, 'counterexample': 45, 'open_two_coronas': 18, 'proven_binary': 16, 'proven_ternary': 16, 'not_saturated': 15, 'open_mysterious': 4})
+proven_ternary         n= 16  binary-flow lower bound > delta_T in 0: []
+proven_binary          n= 16  binary-flow lower bound > delta_T in 16: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 19]
+counterexample         n= 45  binary-flow lower bound > delta_T in 45: [20, 25, 47, 51, 60, 63, 64, 70, 73, 80, 81, 84, 92, 95, 96, 97, 98, 99, 100, 104, 106, 110, 111, 117, 119, 126, 132, 133, 135, 136, 137, 138, 139, 141, 142, 151, 152, 153, 154, 159, 160, 161, 162, 163, 164]
+open_two_coronas       n= 18  binary-flow lower bound > delta_T in 4: [16, 17, 18, 78]
+open_empty_polytope    n= 50  binary-flow lower bound > delta_T in 1: [123]
+open_mysterious        n=  4  binary-flow lower bound > delta_T in 0: []
+not_saturated          n= 15  binary-flow lower bound > delta_T in 11: [24, 28, 29, 31, 33, 37, 39, 40, 41, 43, 44]
+
+Open cases sorted by margin (best competitor - delta_T):
+  17 open_two_coronas     r=0.545151 s=0.386106 dT=0.91560374 comp=0.92006347 (1:s, r5-1) margin=+4.46e-03
+  18 open_two_coronas     r=0.533296 s=0.386106 dT=0.91563775 comp=0.92006347 (1:s, r5-1) margin=+4.43e-03
+  16 open_two_coronas     r=0.414214 s=0.386106 dT=0.91800920 comp=0.92015118 (1:r, r8-r4) margin=+2.14e-03
+ 123 open_empty_polytope  r=0.733046 s=0.545480 dT=0.90945486 comp=0.91135784 (1:s, r2-1) margin=+1.90e-03
+  78 open_two_coronas     r=0.729594 s=0.545069 dT=0.90993077 comp=0.91158783 (1:s, r9-r2) margin=+1.66e-03
+  67 open_empty_polytope  r=0.824850 s=0.263856 dT=0.92483709 comp=0.92461805 (1:s, r8-r7) margin=-2.19e-04
+  87 open_empty_polytope  r=0.750644 s=0.356276 dT=0.91349025 comp=0.91321064 (1:s, rc-rb) margin=-2.80e-04
+  90 open_two_coronas     r=0.658088 s=0.330871 dT=0.91480824 comp=0.91451670 (1:s, r9-r6) margin=-2.92e-04
+  82 open_empty_polytope  r=0.666667 s=0.333333 dT=0.91629785 comp=0.91580731 (1:s, r9-r6) margin=-4.91e-04
+ 127 open_empty_polytope  r=0.591038 s=0.426704 dT=0.91321835 comp=0.91263195 (1:s, r4-r1) margin=-5.86e-04
+ 148 open_two_coronas     r=0.706662 s=0.432423 dT=0.91053120 comp=0.90957857 (1:s, r4-r1) margin=-9.53e-04
+ 157 open_two_coronas     r=0.473303 s=0.254205 dT=0.92277380 comp=0.92149841 (1:s, r8-r7) margin=-1.28e-03
+ 114 open_two_coronas     r=0.775589 s=0.496007 dT=0.91107101 comp=0.90974629 (r:s, r1-1) margin=-1.32e-03
+  85 open_empty_polytope  r=0.333333 s=0.215250 dT=0.93236447 comp=0.93097345 (1:s, r9-rc) margin=-1.39e-03
+  94 open_empty_polytope  r=0.485191 s=0.204000 dT=0.92140439 comp=0.91963062 (1:s, r8-r7) margin=-1.77e-03
+ 102 open_empty_polytope  r=0.661574 s=0.236587 dT=0.91975161 comp=0.91792019 (1:s, r8-r7) margin=-1.83e-03
+ 134 open_empty_polytope  r=0.787693 s=0.240919 dT=0.92039610 comp=0.91853352 (1:s, r8-r7) margin=-1.86e-03
+  69 open_empty_polytope  r=0.532020 s=0.225107 dT=0.92699284 comp=0.92500397 (1:s, rc-rb) margin=-1.99e-03
+  86 open_empty_polytope  r=0.823826 s=0.374715 dT=0.91763377 comp=0.91560414 (1:s, rb-ra) margin=-2.03e-03
+  48 open_empty_polytope  r=0.320328 s=0.294092 dT=0.92307425 comp=0.92100255 (1:s, r7-r3) margin=-2.07e-03
+  91 open_empty_polytope  r=0.464102 s=0.267949 dT=0.92860383 comp=0.92617359 (1:s, r8-r7) margin=-2.43e-03
+  57 open_two_coronas     r=0.838586 s=0.608353 dT=0.90938321 comp=0.90689968 (hex, hex) margin=-2.48e-03
+  52 open_two_coronas     r=0.711748 s=0.610306 dT=0.90970636 comp=0.90689968 (hex, hex) margin=-2.81e-03
+ 112 open_empty_polytope  r=0.835556 s=0.510373 dT=0.91002936 comp=0.90689968 (hex, hex) margin=-3.13e-03
+  58 open_two_coronas     r=0.755569 s=0.590997 dT=0.91010525 comp=0.90689968 (hex, hex) margin=-3.21e-03
+ 147 open_empty_polytope  r=0.415072 s=0.294233 dT=0.92417956 comp=0.92089694 (1:s, r7-r3) margin=-3.28e-03
+ 145 open_empty_polytope  r=0.438405 s=0.299248 dT=0.92087062 comp=0.91724429 (1:s, r7-r3) margin=-3.63e-03
+ 125 open_empty_polytope  r=0.610609 s=0.196786 dT=0.92539891 comp=0.92171957 (1:s, r8-r7) margin=-3.68e-03
+  89 open_empty_polytope  r=0.235076 s=0.167592 dT=0.94186041 comp=0.93812840 (1:s, r8-r7) margin=-3.73e-03
+  45 open_mysterious      r=0.699743 s=0.376571 dT=0.91790278 comp=0.91410120 (1:s, rb-ra) margin=-3.80e-03
+  83 open_empty_polytope  r=0.414214 s=0.249038 dT=0.92409763 comp=0.92015657 (1:s, r8-r7) margin=-3.94e-03
+  27 open_empty_polytope  r=0.414214 s=0.108194 dT=0.95692661 comp=0.95291215 (1:s, r9-r6) margin=-4.01e-03
+ 122 open_empty_polytope  r=0.513660 s=0.245949 dT=0.92356401 comp=0.91946781 (1:s, r8-r7) margin=-4.10e-03
+ 140 open_empty_polytope  r=0.728714 s=0.228714 dT=0.92612758 comp=0.92184081 (1:s, rc-rb) margin=-4.29e-03
+  74 open_empty_polytope  r=0.737453 s=0.253942 dT=0.92618266 comp=0.92185236 (r:s, r9-r6) margin=-4.33e-03
+ 144 open_mysterious      r=0.865150 s=0.484497 dT=0.91150094 comp=0.90689968 (hex, hex) margin=-4.60e-03
+ 149 open_empty_polytope  r=0.866147 s=0.496248 dT=0.91180131 comp=0.90689968 (hex, hex) margin=-4.90e-03
+ 124 open_empty_polytope  r=0.565683 s=0.440243 dT=0.91198887 comp=0.90689968 (hex, hex) margin=-5.09e-03
+ 155 open_two_coronas     r=0.643586 s=0.305050 dT=0.91845678 comp=0.91330430 (1:s, r7-r3) margin=-5.15e-03
+ 120 open_two_coronas     r=0.601778 s=0.483738 dT=0.91251504 comp=0.90689968 (hex, hex) margin=-5.62e-03
+ 107 open_empty_polytope  r=0.333333 s=0.166667 dT=0.94468716 comp=0.93888874 (1:s, r8-r7) margin=-5.80e-03
+ 130 open_empty_polytope  r=0.737119 s=0.477507 dT=0.91270846 comp=0.90689968 (hex, hex) margin=-5.81e-03
+ 128 open_empty_polytope  r=0.396019 s=0.309139 dT=0.91979947 comp=0.91385519 (1:r, r5-1) margin=-5.94e-03
+ 113 open_empty_polytope  r=0.463264 s=0.399158 dT=0.91794008 comp=0.91198712 (1:s, r5-1) margin=-5.95e-03
+  22 open_empty_polytope  r=0.637556 s=0.130952 dT=0.94399346 comp=0.93800334 (1:s, 0-r8 (b7-type)) margin=-5.99e-03
+  65 open_two_coronas     r=0.333333 s=0.224745 dT=0.93133740 comp=0.92533358 (1:s, rc-rb) margin=-6.00e-03
+ 158 open_two_coronas     r=0.282452 s=0.181116 dT=0.93661775 comp=0.93043099 (1:r, r7-r3) margin=-6.19e-03
+  75 open_mysterious      r=0.263299 s=0.166313 dT=0.94625718 comp=0.93918402 (1:s, r8-r7) margin=-7.07e-03
+  59 open_empty_polytope  r=0.618034 s=0.321758 dT=0.91720635 comp=0.90994249 (1:s, r9-r6) margin=-7.26e-03
+  72 open_empty_polytope  r=0.413348 s=0.203275 dT=0.92723836 comp=0.91980977 (1:s, r8-r7) margin=-7.43e-03
+  21 open_empty_polytope  r=0.280776 s=0.088796 dT=0.95728953 comp=0.94980365 (1:s, 0-r9 (b9-type)) margin=-7.49e-03
+ 121 open_empty_polytope  r=0.689842 s=0.311445 dT=0.91717591 comp=0.90930195 (1:s, r7-r3) margin=-7.87e-03
+  46 open_empty_polytope  r=0.457156 s=0.331151 dT=0.92259536 comp=0.91466246 (1:s, r9-r6) margin=-7.93e-03
+  50 open_empty_polytope  r=0.553553 s=0.351520 dT=0.91884837 comp=0.91085465 (1:s, rc-rb) margin=-7.99e-03
+  71 open_empty_polytope  r=0.188680 s=0.141340 dT=0.95135555 comp=0.94313374 (1:s, 0-r8 (b7-type)) margin=-8.22e-03
+  68 open_empty_polytope  r=0.335808 s=0.185857 dT=0.93507675 comp=0.92626785 (1:s, r8-r7) margin=-8.81e-03
+  88 open_empty_polytope  r=0.581455 s=0.307774 dT=0.92127126 comp=0.91238543 (r:s, r7-r3) margin=-8.89e-03
+ 101 open_empty_polytope  r=0.642794 s=0.233520 dT=0.92831613 comp=0.91796636 (1:s, rc-rb) margin=-1.03e-02
+ 105 open_empty_polytope  r=0.188927 s=0.117184 dT=0.95258683 comp=0.94209101 (1:s, r9-r6) margin=-1.05e-02
+ 109 open_empty_polytope  r=0.205569 s=0.123914 dT=0.94529634 comp=0.93475356 (1:s, r9-r6) margin=-1.05e-02
+ 150 open_empty_polytope  r=0.225947 s=0.181627 dT=0.93959757 comp=0.92851316 (1:s, r8-r7) margin=-1.11e-02
+ 156 open_two_coronas     r=0.175073 s=0.127732 dT=0.94866204 comp=0.93649264 (1:s, 0-r8 (b7-type)) margin=-1.22e-02
+  23 open_empty_polytope  r=0.101021 s=0.047574 dT=0.97474531 comp=0.96242993 (1:r, r9-r6) margin=-1.23e-02
+ 103 open_empty_polytope  r=0.457696 s=0.198015 dT=0.93376472 comp=0.92131453 (1:s, r8-r7) margin=-1.25e-02
+ 143 open_empty_polytope  r=0.635671 s=0.208266 dT=0.93484898 comp=0.92215078 (1:s, r9-rc) margin=-1.27e-02
+  61 open_empty_polytope  r=0.250000 s=0.187673 dT=0.93889798 comp=0.92539020 (1:s, r8-r7) margin=-1.35e-02
+  62 open_mysterious      r=0.261204 s=0.193001 dT=0.93815823 comp=0.92368316 (1:r, r8-r7) margin=-1.45e-02
+  26 open_empty_polytope  r=0.154701 s=0.062782 dT=0.97175550 comp=0.95030799 (1:r, r8-r7) margin=-2.14e-02
+  34 open_empty_polytope  r=0.349198 s=0.070465 dT=0.95646481 comp=0.93391769 (1:s, 0-r9 (b9-type)) margin=-2.25e-02
+  35 open_empty_polytope  r=0.078481 s=0.071797 dT=0.96846347 comp=0.94041428 (1:r, 0-r9 (b9-type)) margin=-2.80e-02
+  36 open_two_coronas     r=0.065979 s=0.057191 dT=0.97211575 comp=0.93058766 (1:r, 0-r9 (b9-type)) margin=-4.15e-02
+  49 open_two_coronas     r=0.693796 s=0.375661 dT=0.95889452 comp=0.91483447 (1:s, rb-ra) margin=-4.41e-02

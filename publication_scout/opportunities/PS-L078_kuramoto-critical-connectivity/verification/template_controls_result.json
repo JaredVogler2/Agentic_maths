@@ -1,0 +1,60 @@
+[
+ {
+  "name": "Canale template d=0.499 (c^2 > 2ad)",
+  "expect": true,
+  "ok": true,
+  "mu": 0.687375,
+  "gap": 4.76837158203125e-06,
+  "reason": ""
+ },
+ {
+  "name": "Canale template d=0.5 (degenerate, c^2 = 2ad)",
+  "expect": false,
+  "ok": false,
+  "mu": 0.6875,
+  "gap": null,
+  "reason": "class Hessian not certified PD at phi0"
+ },
+ {
+  "name": "Canale template d=0.501 (unstable)",
+  "expect": false,
+  "ok": false,
+  "mu": 0.687625,
+  "gap": null,
+  "reason": "class Hessian not certified PD at phi0"
+ },
+ {
+  "name": "S7 top weighted point (rationalised from its graph_spec.json)",
+  "expect": true,
+  "ok": true,
+  "mu": 0.6915537605671237,
+  "gap": 1.4210854715202004e-13,
+  "reason": ""
+ },
+ {
+  "name": "S7 mutated W[0][2]+=1/1000 (informational)",
+  "expect": null,
+  "ok": false,
+  "mu": 0.6915537605671237
+ },
+ {
+  "name": "S7 mutated W[0][1]+=1/100 (informational)",
+  "expect": null,
+  "ok": false,
+  "mu": 0.6915537605671237
+ },
+ {
+  "name": "S7 mutated W[2][3]+=-1/100 (informational)",
+  "expect": null,
+  "ok": false,
+  "mu": 0.6915537605671237
+ },
+ {
+  "name": "S7 template with all phases equal (synchronous; must be rejected)",
+  "expect": false,
+  "ok": false,
+  "mu": 0.6915537605671237,
+  "gap": 0.0390625,
+  "reason": ""
+ }
+]

@@ -1,0 +1,25 @@
+case78_r9-r2.json / shrink_1e-6:
+[/tmp/l075_negctl_shrink_1e-6.json] case 78: 31 pair/translate checks (K=None); REJECTED: overlap discs 0,1 translate (0,0)
+case78_r9-r2.json / dilate_2pct:
+[/tmp/l075_negctl_dilate_2pct.json] case 78: 750 pair/translate checks (K=3); packing OK (3 unit + 3 s-discs per cell, min squared slack 4.801e-02); delta_comp >= 0.8761897636, delta_T in [0.909930770270 +/- 1.76e-13]; NOT_DENSER
+case78_r9-r2.json / move_disc3:
+[/tmp/l075_negctl_move_disc3.json] case 78: 68 pair/translate checks (K=None); REJECTED: overlap discs 0,3 translate (-1,0)
+case78_r9-r2.json / grow_s_to_1:
+[/tmp/l075_negctl_grow_s_to_1.json] case 78: 31 pair/translate checks (K=None); REJECTED: overlap discs 0,1 translate (0,0)
+case78_r9-r2.json / empty:
+  -> assertion: empty certificate
+case78_r9-r2.json / wrong_s_bracket:
+  -> assertion: x: 0 roots in certified bracket
+case123_r2-1.json / shrink_1e-6:
+[/tmp/l075_negctl_shrink_1e-6.json] case 123: 31 pair/translate checks (K=None); REJECTED: overlap discs 0,1 translate (0,0)
+case123_r2-1.json / dilate_2pct:
+[/tmp/l075_negctl_dilate_2pct.json] case 123: 750 pair/translate checks (K=3); packing OK (3 unit + 3 s-discs per cell, min squared slack 4.808e-02); delta_comp >= 0.8759687075, delta_T in [0.909454863704 +/- 1.99e-13]; NOT_DENSER
+case123_r2-1.json / move_disc3:
+[/tmp/l075_negctl_move_disc3.json] case 123: 72 pair/translate checks (K=None); REJECTED: overlap discs 0,3 translate (0,-1)
+case123_r2-1.json / grow_s_to_1:
+[/tmp/l075_negctl_grow_s_to_1.json] case 123: 72 pair/translate checks (K=None); REJECTED: overlap discs 0,3 translate (0,-1)
+case123_r2-1.json / empty:
+  -> assertion: empty certificate
+case123_r2-1.json / wrong_s_bracket:
+  -> assertion: x: 0 roots in certified bracket
+negative controls: 12 mutated certificates, 12 rejected, 0 accepted

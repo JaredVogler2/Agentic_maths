@@ -1,0 +1,47 @@
+{
+ "id": "PS-L078",
+ "slug": "kuramoto-critical-connectivity",
+ "title": "Critical connectivity of homogeneous Kuramoto networks: raise the lower bound on mu_c (published 11/16; unrefereed public claims up to 0.69155)",
+ "field": "Network dynamics / extremal graph theory (Kuramoto energy landscape on dense graphs)",
+ "tracks": [
+  "P"
+ ],
+ "status": "parked",
+ "portfolio_role": "none",
+ "ladder_level": 2,
+ "label": "PARTIAL_PRIOR_ART",
+ "created": "2026-10-03",
+ "updated": "2026-10-03",
+ "origin": "lead",
+ "next_gate": "Parked. Revive only if a stronger outer optimiser first re-finds S7's basin from random starts (margin >= 1e-5 at mu0 = 0.69) and S7 has not moved past the new target; then search for a template with certified margin >= 1e-6 at mu0 >= 0.692. Red team 2026-10-03: findings survive; S7 author's new block-limit/graphon repos (S13, S14) partly trigger revival kill criterion (1), so lean toward KILL",
+ "canonical_paths": [],
+ "findings": [
+  {
+   "id": "F01",
+   "slug": "public-witnesses-above-11-16",
+   "title": "Public unrefereed GitHub catalog (ssiddhantsood/kuramoto-11-16-witness) already claims certified witnesses above 11/16, up to 0.691553760567",
+   "label": "PARTIAL_PRIOR_ART",
+   "date": "2026-10-03",
+   "path": "findings/F01_public-witnesses-above-11-16/FINDING.md",
+   "summary": "The lead's target is already claimed publicly (unrefereed, apparently AI-agent produced, Jul-Sep 2026); the effective baseline is 0.69155, not 11/16."
+  },
+  {
+   "id": "F02",
+   "slug": "verifiers-reproduce-canale-and-s7-template",
+   "title": "Rigorous verifiers reproduce Canale's 11/16 family (k = 4..68) and certify S7's best weighted template (mu = 0.691553760567, class gap >= 1.4e-13)",
+   "label": "REPRODUCED_BASELINE",
+   "date": "2026-10-03",
+   "path": "findings/F02_verifiers-reproduce-canale-and-s7-template/FINDING.md",
+   "summary": "Definition-level finite-graph and template certifiers (arb + Kantorovich), 19 controlled cases pass; template-level only for S7."
+  },
+  {
+   "id": "F03",
+   "slug": "template-search-no-signal",
+   "title": "Probe template search (m = 6-12): no template with margin >= 1e-6 at mu0 = 0.6916; the search failed its own calibration",
+   "label": "OBSERVED_PATTERN",
+   "date": "2026-10-03",
+   "path": "findings/F03_template-search-no-signal/FINDING.md",
+   "summary": "No signal; not evidence of a ceiling because the outer optimiser did not re-find S7's basin."
+  }
+ ]
+}
