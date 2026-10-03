@@ -17,3 +17,10 @@ Searches run 2026-10-03: WebSearch (several phrasings: "first-fit interval cliqu
 arXiv API abs:"first-fit" AND abs:"interval graphs" (3 hits: 2412.17193, 1506.00192, 1211.0297), Crossref queries
 "first-fit coloring interval", "grundy number interval graphs", "first-fit interval graph clique" (25 rows each).
 OpenAlex and Semantic Scholar APIs were rate-limited (no results). No PDFs committed.
+
+Session 2 (2026-10-03) additions:
+| S11 | X. Ye, Y. Xu, Z. Wang, J. Zheng, Y. Li, 2026 | FirstFit online coloring in the random order model | arXiv:2608.29603 | arXiv | abstract (via fetch summary) | random-order FirstFit; no small exact values for interval graphs |
+Searches 2026-10-03 (session 2): WebSearch "first-fit coloring interval graphs exact value clique number 3 FF(3) seven colors";
+"Grundy number interval graphs clique size 4 maximum first-fit colors computer search"; "first-fit interval graphs clique
+size 4 exact number of colors 11". No source stating FF(4) = 11 or a proof of FF(3) <= 7. Smith 2010 thesis PDF
+(keep.lib.asu.edu .../Smith_asu_0010E_10043.pdf) and Trotter's 135-First-fit.pdf returned 404: NOT INSPECTED.

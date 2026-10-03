@@ -1,0 +1,48 @@
+# PS-L042 status
+
+Track(s): P · Ladder level: 7 · Label: `VERIFIED_FINITE_RESULT` · Status: active · Role: finish · Lead class
+(brief §5.1): finite exact-value question with certificate route
+Responsible human: Jared Vogler · Conception record: `CONTRIBUTION_LOG.md`
+
+**Frozen statement (quote the source's wording):** Li-Wu 2012 talk slides (S2), slides 15-16: "FF(3) = 12 − 5 = 7",
+"FF(4) ≥ 16 − 5 = 11", where FF(k) is the maximum number of colours First-Fit uses on interval graphs with clique
+number k (over presentation orders). Question here: certify FF(3) <= 7, and decide whether FF(4) >= 12.
+
+**Why an agent can win here (§5):** a written reduction (deep_dive.md §3, Lemma C) turns the question into finite
+automaton reachability without length bound; exhaustive search + inductive-invariant certificate on one core.
+
+**Strongest prior art (with inspection level):** Kierstead-Smith-Trotter 2016 (full text sections 1-2); Li-Wu 2012
+slides (full text); Narayanaswamy-Babu 2008 (metadata). Smith 2010 thesis NOT inspected (PDF 404).
+
+**Attack strategies:** A1 SAT on bounded-length walls: superseded (bounded only); A2 automaton reachability with
+invariant certificate: done for w <= 4; A3 FF(5) via pruned/symmetric state space: not started. Ledger:
+`work/SEARCH_LEDGER.md`.
+
+**Kill criteria (pre-registered 2026-10-03):** K1 a source already proving FF(4) = 11 -> F03 becomes rediscovery,
+label PRIOR_ART_COLLISION, PARK. K2 a flaw in Lemma C or any disagreement between implementations -> FALSIFIED,
+retract F02/F03. K3 no FF(5) progress in 2 work blocks -> finish the note at w <= 4.
+
+**High-value signal (brief §9.6):** 2026-10-03, F03 (FF(4) = 11, apparently not in the literature); next milestone:
+human review of Lemma C + novelty re-audit (level 8).
+
+**Evidence so far:** F01 (lower-bound certificates, `verification/certs/w*.json`, checker
+`verification/check_ff_certificate.py`); F02 (FF(2)<=4, FF(3)<=7: invariants `verification/certs/invariant_w2k5.txt`,
+`invariant_w3k8.txt`); F03 (FF(4)<=11: 4,876,733-state invariant, regenerable, checked by
+`verification/check_invariant.c`; independent `verification/ff_upper_bfs2.cpp` agrees on the exact state count).
+Logs: `verification/logs/`. Correlated-verification caveat: all agent-written, same model family.
+
+**Next gate:** human check of Lemma C and check_invariant.c; read Smith 2010 thesis / ask Kierstead or Li-Wu whether
+FF(4) = 11 is known (level 8); then clean-checkout reproduction script (level 9).
+
+**Human-only items:** library access to Smith 2010 thesis; expert review of Lemma C; decision whether to write a note.
+
+## Level history
+| date | from → to | why (evidence) |
+|---|---|---|
+| 2026-10-03 | 0 → 1 | literature audit (SOURCES.md, deep_dive §2): FF(4) only known >= 11 |
+| 2026-10-03 | 1 → 2 | lower-bound certificates re-checked (F01) |
+| 2026-10-03 | 2 → 3 | exhaustive search REJECT for (3,8) and (4,12) |
+| 2026-10-03 | 3 → 4 | negative controls on both checkers (logs/invariant_negative_controls_20261003.log, logs/cert_checks_20261003.log) |
+| 2026-10-03 | 4 → 5 | independent re-implementations (ff_upper_bfs.py, ff_upper_bfs2.cpp, closure_dump.py) reproduce exact state counts |
+| 2026-10-03 | 5 → 6 | Lemma C written with proof (deep_dive §3) |
+| 2026-10-03 | 6 → 7 | inductive-invariant certificates checked by check_invariant.c from the automaton definition (F02, F03) |

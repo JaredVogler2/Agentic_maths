@@ -38,7 +38,9 @@ trees rejected (the accepted one drops a redundant row and is still valid). Aggr
 (either sigma or sigma^-1 is sound; 3 iso leaves need sigma^-1), strict 2*max < sum boundary, and the m=4 reduction
 all audited as sound. Second exact methods: full enumeration of all 1024 maps at m=5 gives alpha*(5,3) = 3/10
 exactly; a differently designed DFS (pair rows only, no iso) refutes all maps at m=5 and m=6 with exact integer
-Farkas certificates; MILP gives alpha* = 1/4, 3/10, 1/3 for m=4,5,6, matching 2604.19851v1 Table 3. Note for
+Farkas certificates; MILP gives alpha* = 1/4, 3/10, 1/3 for m=4,5,6, matching 2604.19851v1 Table 3. At m=7 the second methods were inconclusive (MILP hit its 20 min limit with dual bound
+0.5000 and an exact incumbent of 6/17; the DFS without aggregated rows timed out), so m=7 rests on the re-checked tree
+alone. Note for
 Novelty: that paper's Table 3 proved (floating-point Gurobi) upper bound 0.429 < 1/2 at m=7, k=3 already implies
 the claim numerically, so "stronger or certified verification" is the correct and only novelty class. Report:
 `red_team/RT_F04_2026-10-03.md`. Same-model-family caveat applies.

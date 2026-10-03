@@ -1,0 +1,61 @@
+== forward reachability (deficit-set encoding) ==
+mode=fwd w=1 k=1 variant=none alphabet=1 columns
+reachable_states=1 legal_transitions_from_reachable=1 result=ACCEPT
+witness_word(len=1): {1}
+mode=fwd w=1 k=2 variant=none alphabet=2 columns
+reachable_states=2 legal_transitions_from_reachable=3 result=REJECT
+mode=fwd w=2 k=4 variant=none alphabet=10 columns
+reachable_states=47 legal_transitions_from_reachable=218 result=ACCEPT
+witness_word(len=7): {1,2} {2,3} {1,3} {3,4} {1,4} {2,4} {1,2}
+mode=fwd w=2 k=5 variant=none alphabet=15 columns
+reachable_states=66 legal_transitions_from_reachable=260 result=REJECT
+mode=fwd w=3 k=7 variant=none alphabet=63 columns
+reachable_states=3903 legal_transitions_from_reachable=29322 result=ACCEPT
+witness_word(len=17): {1,2,3} {2,3,4} {3,4,5} {1,4,5} {4,5,6} {2,5,6} {1,2,6} {1,3,6} {3,6,7} {2,3,7} {1,2,7} {2,4,7} {4,5,7} {1,4,5} {3,4,5} {2,3,5} {1,2,3}
+mode=fwd w=3 k=8 variant=none alphabet=92 columns
+reachable_states=7057 legal_transitions_from_reachable=41022 result=REJECT
+== backward fixpoint over the whole state space (no forward search) ==
+total_states=2 winning_states=2 sweeps=2 start_states=1 winning_start_states=1 result=ACCEPT
+total_states=6 winning_states=3 sweeps=2 start_states=2 winning_start_states=0 result=REJECT
+total_states=42 winning_states=38 sweeps=4 start_states=6 winning_start_states=5 result=ACCEPT
+total_states=170 winning_states=110 sweeps=7 start_states=10 winning_start_states=5 result=ACCEPT
+total_states=682 winning_states=171 sweeps=5 start_states=15 winning_start_states=0 result=REJECT
+total_states=2730 winning_states=273 sweeps=5 start_states=21 winning_start_states=0 result=REJECT
+total_states=25050 winning_states=13178 sweeps=8 start_states=41 winning_start_states=25 result=ACCEPT
+total_states=199898 winning_states=52154 sweeps=13 start_states=63 winning_start_states=25 result=ACCEPT
+total_states=1598170 winning_states=122589 sweeps=10 start_states=92 winning_start_states=0 result=REJECT
+== invariant certificates checked with this code's transition function ==
+mode=inv w=2 k=5 variant=none alphabet=15 columns
+lines=66 parsed_states=66 malformed_or_duplicate=0 transitions_checked=260 fail_I=0 fail_II=0 fail_III=0
+own_reachable=66 file_minus_own=0 own_minus_file=0
+INVARIANT OK
+mode=inv w=3 k=8 variant=none alphabet=92 columns
+lines=7057 parsed_states=7057 malformed_or_duplicate=0 transitions_checked=41022 fail_I=0 fail_II=0 fail_III=0
+own_reachable=7057 file_minus_own=0 own_minus_file=0
+INVARIANT OK
+== negative controls: wrong models must ACCEPT ==
+reachable_states=15191 legal_transitions_from_reachable=477867 result=ACCEPT
+reachable_states=59554 legal_transitions_from_reachable=795772 result=ACCEPT
+reachable_states=107 legal_transitions_from_reachable=773 result=ACCEPT
+== negative controls: mutated certificates must FAIL ==
+INVARIANT FAIL
+INVARIANT FAIL
+INVARIANT FAIL
+INVARIANT FAIL
+INVARIANT FAIL
+INVARIANT FAIL
+== semantic checks ==
+(1) w2k4: 8 intervals, omega=2, FF colours used=4, FF matches word colours=True
+(1) w3k7: 19 intervals, omega=3, FF colours used=7, FF matches word colours=True
+(2) w=2: 20000 (family,order) pairs, Lemma-C word construction failures=0, max FF colours seen=4
+(2) w=3: 20000 (family,order) pairs, Lemma-C word construction failures=0, max FF colours seen=5
+(2-neg) supported([{1},{2}])= False  supported([{1,2},{2}])= True  supported([{2},{1,2}])= True
+(3) w=2: local search 5224 FF runs, max colours found=3 (claimed FF(2)=4; >bound would refute)
+(3) w=3: local search 9688 FF runs, max colours found=5 (claimed FF(3)=7; >bound would refute)
+w=1 k=1 maxlen=2: words checked=1 shortest=1 witness=[[1]]
+w=1 k=2 maxlen=6: words checked=126 shortest=None witness=None
+w=2 k=2 maxlen=4: words checked=3 shortest=1 witness=[[1, 2]]
+w=2 k=3 maxlen=7: words checked=185 shortest=3 witness=[[1, 2], [2, 3], [1, 3]]
+w=2 k=4 maxlen=6: words checked=1111110 shortest=None witness=None
+w=3 k=3 maxlen=4: words checked=7 shortest=1 witness=[[1, 2, 3]]
+w=3 k=4 maxlen=4: words checked=1189 shortest=3 witness=[[1, 2], [2, 3, 4], [1, 3, 4]]
