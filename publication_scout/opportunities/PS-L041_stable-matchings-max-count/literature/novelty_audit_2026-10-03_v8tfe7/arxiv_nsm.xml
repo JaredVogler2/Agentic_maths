@@ -1,0 +1,234 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/3rPWzGzGAwGk8bISsRkDo0A9Pg4</id>
+  <title>arXiv Query: search_query=abs:"number of stable matchings"&amp;id_list=&amp;start=0&amp;max_results=25</title>
+  <updated>2026-10-03T19:39:57Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:%22number+of+stable+matchings%22&amp;start=0&amp;max_results=25&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+  <opensearch:totalResults>12</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2607.10306v1</id>
+    <title>Regular anti-phase templates in the stable marriage problem: a generator criterion, its converse, and a counting bound</title>
+    <updated>2026-07-11T13:23:12Z</updated>
+    <link href="https://arxiv.org/abs/2607.10306v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.10306v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study a family of highly symmetric instances of the stable marriage problem built from regular actions of finite groups. Given a finite group G of order n and an ordering A of its elements, we define the regular anti-phase template P(G,A). These templates have n canonical stable matchings. We show that the anti-phase condition is canonical: among automorphism-maximal profiles, the anti-phase templates are exactly those satisfying a constant rank-sum identity. This gives a structural characterization rather than an ad hoc definition. We prove a generator criterion and its exact converse: the stable set has size n if and only if each adjacent quotient generates the group. This result holds for all finite groups and does not require commutativity. We further establish a counting lower bound for the number of stable matchings in terms of subgroup indices. The bound is sharp for groups of order at most 5 and for all groups of order 4; in particular, it yields at least 10 stable matchings for the Klein group, with equality confirmed by enumeration. Finally, we show that cyclic profiles do not always produce chains; the structure depends on the ordering. All computational claims are verified by an accompanying script.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-11T13:23:12Z</published>
+    <arxiv:comment>11 pages. Includes ancillary verification script</arxiv:comment>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Yoshiteru Ishida</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2507.20013v1</id>
+    <title>Generating Satisfiable Benchmark Instances for Stable Roommates Problems with Optimization</title>
+    <updated>2025-07-26T17:05:24Z</updated>
+    <link href="https://arxiv.org/abs/2507.20013v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2507.20013v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>While the existence of a stable matching for the stable roommates problem possibly with incomplete preference lists (SRI) can be decided in polynomial time, SRI problems with some fairness criteria are intractable. Egalitarian SRI that tries to maximize the total satisfaction of agents if a stable matching exists, is such a hard variant of SRI. For experimental evaluations of methods to solve these hard variants of SRI, several well-known algorithms have been used to randomly generate benchmark instances. However, these benchmark instances are not always satisfiable, and usually have a small number of stable matchings if one exists. For such SRI instances, despite the NP-hardness of Egalitarian SRI, it is practical to find an egalitarian stable matching by enumerating all stable matchings. In this study, we introduce a novel algorithm to generate benchmark instances for SRI that have very large numbers of solutions, and for which it is hard to find an egalitarian stable matching by enumerating all stable matchings.</summary>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-07-26T17:05:24Z</published>
+    <arxiv:primary_category term="cs.DS"/>
+    <arxiv:journal_ref>Theory and Practice of Logic Programming 25 (2025) 813-828</arxiv:journal_ref>
+    <author>
+      <name>Baturay Yılmaz</name>
+    </author>
+    <author>
+      <name>Esra Erdem</name>
+    </author>
+    <arxiv:doi>10.1017/S1471068425100240</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1017/S1471068425100240" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2507.14362v1</id>
+    <title>Stable matchings with switching costs</title>
+    <updated>2025-07-18T20:54:51Z</updated>
+    <link href="https://arxiv.org/abs/2507.14362v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2507.14362v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In a stable matching problem there are two groups of agents, with agents on one side having their individual preferences for agents on another side as a potential match. It is assumed silently that agents can freely and costlessly ``switch" partners. A matching is called stable if no two unmatched agents prefer each other to their matches. Half a century ago, for equinumerous sides, Knuth demonstrated existence of preferences for which there are exponentially many stable matchings, and he posed a problem of evaluating an expected number of stable matchings when the preferences are uniformly random and independent. It was shown later by Pittel that this expectation is quite moderate, asymptotic to $e^{-1}n\log n$, $n$ being the number of agents on each side. The proof used Knuth's integral formula for the expectation based on a classic inclusion-exclusion counting. In later papers by Pittel this and other integral formulas were obtained by generating preference lists via a pair of random matrices, with independently random, $[0,1]$-uniform entries, rather than from a progressively problematic counting approach. The novelty of this paper is that we view the matrix entries as a basis for cardinal utilities that each agent ascribes to the agents on the other side. Relaxing the notion of stability, we declare matching stable if no unmatched pair of agents {\it strongly\/} prefer each other to their partners, with ``strength'' measured by a parameter $\eps&gt;0$, $\eps=0$ corresponding to classic stability. We show that for $\eps$ of order $n^{-1}\log n$ the expected number of $\eps$-stable matchings is polynomially large, but for $\eps\gg n^{-1}\log n$ {\it however slightly\/} the expectation is suddenly super-polynomially large. This ``explosion'' phenomenon for a very small strength parameter $\eps$ continues to hold for imbalanced matchings, regardless of the imbalance size.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.OC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-07-18T20:54:51Z</published>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Boris Pittel</name>
+    </author>
+    <author>
+      <name>Kirill Rudov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2505.06717v3</id>
+    <title>Perspectives on Unsolvability in the Roommates Problem</title>
+    <updated>2026-10-01T10:20:36Z</updated>
+    <link href="https://arxiv.org/abs/2505.06717v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2505.06717v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Instances of the well-studied Stable Roommates problem need not admit stable matchings. A long-standing open question posed by Gusfield and Irving (1989) asks about the behaviour of the function Pn, which measures the likelihood that a random instance with n agents is solvable (i.e., admits at least one stable matching). While very recently resolved in the limit for the case where n is even and preferences are sampled uniformly at random, this paper provides a comprehensive analysis of the landscape surrounding this question, combining structural, probabilistic, and experimental perspectives.
+  We estimate Pn for instances with preferences sampled from diverse statistical distributions, for even and odd numbers of agents, examining problem sizes up to 5,001 agents, and considering important substructures. Our results reveal that while Pn tends to be low for most distributions, the number and lengths of "unstable" structures remain limited, suggesting that random instances are "close" to being solvable. Additionally, we present the first empirical study of the number of stable matchings and partitions that random instances admit. Our findings show that the solution sets are typically small, which suggests that many NP-hard problems related to computing optimal stable matchings and partitions become tractable in practice.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-05-10T17:52:07Z</published>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Frederik Glitzner</name>
+    </author>
+    <author>
+      <name>David Manlove</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2409.04885v2</id>
+    <title>A new approach to bipartite stable matching optimization</title>
+    <updated>2025-11-13T11:52:39Z</updated>
+    <link href="https://arxiv.org/abs/2409.04885v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2409.04885v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>As a common generalization of previously solved optimization problems concerning bipartite stable matchings, we describe a strongly polynomial network flow based algorithm for computing $\ell$ disjoint stable matchings with minimum total cost. The major observation behind the approach is that stable matchings, as edge sets, can be represented as certain cuts of an associated directed graph. This allows us to use results on disjoint cuts directly to answer questions about disjoint stable matchings. We also provide a construction that represents stable matchings as maximum-size antichains in a partially ordered set (poset), which enables us to apply the theorems of Dilworth, Mirsky, Greene and Kleitman directly to stable matchings. Another consequence of these approaches is a min-max formula for the minimum number of stable matchings covering all stable edges.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-09-07T18:44:18Z</published>
+    <arxiv:comment>38 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Tamás Fleiner</name>
+    </author>
+    <author>
+      <name>András Frank</name>
+    </author>
+    <author>
+      <name>Tamás Király</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2312.14813v2</id>
+    <title>Stable matchings with correlated Preferences</title>
+    <updated>2023-12-28T22:12:50Z</updated>
+    <link href="https://arxiv.org/abs/2312.14813v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2312.14813v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The stable matching problem has been the subject of intense theoretical and empirical study since the seminal 1962 paper by Gale and Shapley. The number of stable matchings for different systems of preferences has been studied in many contexts, going back to Donald Knuth in the 1970s. In this paper, we consider a family of distributions defined by the Mallows permutations and show that with high probability the number of stable matchings for these preferences is exponential in the number of people.</summary>
+    <category term="math.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-12-22T16:34:17Z</published>
+    <arxiv:comment>21 pages</arxiv:comment>
+    <arxiv:primary_category term="math.PR"/>
+    <author>
+      <name>Christopher Hoffman</name>
+    </author>
+    <author>
+      <name>Avi Levy</name>
+    </author>
+    <author>
+      <name>Elchanan Mossel</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2011.00915v2</id>
+    <title>At most $3.55^n$ stable matchings</title>
+    <updated>2021-06-03T20:08:54Z</updated>
+    <link href="https://arxiv.org/abs/2011.00915v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2011.00915v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We improve the upper bound for the maximum possible number of stable matchings among $n$ jobs and $n$ applicants from $131072^n+O(1)$ to $3.55^n+O(1)$. To establish this bound, we state a novel formulation of a certain entropy bound that is easy to apply and may be of independent interest in counting other combinatorial objects</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-11-02T11:51:40Z</published>
+    <arxiv:comment>Version v1 is full of mistakes</arxiv:comment>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Cory Palmer</name>
+    </author>
+    <author>
+      <name>Dömötör Pálvölgyi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2005.06691v1</id>
+    <title>One-sided version of Gale-Shapley proposal algorithm and its likely behavior under random preferences</title>
+    <updated>2020-05-14T02:17:28Z</updated>
+    <link href="https://arxiv.org/abs/2005.06691v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2005.06691v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>For a two-sided ($n$ men/$n$ women) stable matching problem) Gale and Shapley studied a proposal algorithm (men propose/women select, or the other way around), that determines a matching, not blocked by any unmatched pair. Irving used this algorithm as a first phase of his algorithm for one-sided (stable roommates) matching problem with $n$ agents. We analyze a fully extended version of Irving's proposal algorithm that runs all the way until either each agent holds a proposal or an agent gets rejected by everybody on the agent's preference list. It is shown that the terminal, directed, partnerships form a stable permutation with matched pairs remaining matched in any other stable permutation. A likely behavior of the proposal algorithm is studied under assumption that all $n$ rankings are independently uniform. It is proved that with high probability (w.h.p.) every agent has a partner, and that both the number of agents in cycles of length $\ge 3$ and the total number of stable matchings are bounded in probability. W.h.p. the total number of proposals is asymptotic to $0.5 n^{3/2}$.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-05-14T02:17:28Z</published>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Boris Pittel</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1911.07425v1</id>
+    <title>On random stable matchings: cyclic matchings with strict preferences and two-side matchings with partially ordered preferences</title>
+    <updated>2019-11-18T04:43:46Z</updated>
+    <link href="https://arxiv.org/abs/1911.07425v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1911.07425v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Consider a cyclically ordered collection of $r$ equinumerous agent sets with strict preferences of every agent over the agents from the next agent set. A weakly stable cyclic matching is a partition of the set of agents into disjoint union of $r$-long cycles, one agent from each set per cycle, such that there are no destabilizing $r$-long cycles, i.e. cycles in which every agent strictly prefers its successor to its successor in the matching. Assuming that the preferences are uniformly random and independent, we show that the expected number of stable matchings grows with $n$ (cardinality of each agent set) as $(n\log n)^{r-1}$. We also consider a bipartite stable matching problem where preference list of each agent forms a partially ordered set. Each partial order is an intersection of several, $k_i$ for side $i$, independent, uniformly random, strict orders. For $k_1+k_2&gt;2$, the expected number of stable matchings is analyzed for three, progressively stronger, notions of stability. The expected number of weakly stable matchings is shown to grow super-exponentially fast. In contrast, for $\min(k_1,k_2)&gt;1$, the fraction of instances with at least one strongly stable (super-stable) matching is super-exponentially small.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-11-18T04:43:46Z</published>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Boris Pittel</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1711.01032v2</id>
+    <title>A Simply Exponential Upper Bound on the Maximum Number of Stable Matchings</title>
+    <updated>2017-11-08T05:50:38Z</updated>
+    <link href="https://arxiv.org/abs/1711.01032v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1711.01032v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Stable matching is a classical combinatorial problem that has been the subject of intense theoretical and empirical study since its introduction in 1962 in a seminal paper by Gale and Shapley. In this paper, we provide a new upper bound on $f(n)$, the maximum number of stable matchings that a stable matching instance with $n$ men and $n$ women can have. It has been a long-standing open problem to understand the asymptotic behavior of $f(n)$ as $n\to\infty$, first posed by Donald Knuth in the 1970s. Until now the best lower bound was approximately $2.28^n$, and the best upper bound was $2^{n\log n- O(n)}$. In this paper, we show that for all $n$, $f(n) \leq c^n$ for some universal constant $c$. This matches the lower bound up to the base of the exponent. Our proof is based on a reduction to counting the number of downsets of a family of posets that we call "mixing". The latter might be of independent interest.</summary>
+    <category term="cs.DM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-11-03T05:55:38Z</published>
+    <arxiv:primary_category term="cs.DM"/>
+    <author>
+      <name>Anna R. Karlin</name>
+    </author>
+    <author>
+      <name>Shayan Oveis Gharan</name>
+    </author>
+    <author>
+      <name>Robbie Weber</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1701.08900v2</id>
+    <title>On likely solutions of the stable matching problem with unequal numbers of men and women</title>
+    <updated>2017-02-13T00:18:27Z</updated>
+    <link href="https://arxiv.org/abs/1701.08900v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1701.08900v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Following up a recent work by Ashlagi, Kanoria and Leshno, we study a stable matching problem with unequal numbers of men and women, and independent uniform preferences. The asymptotic formulas for the expected number of stable matchings, and for the probabilities of one point--concentration for the range of husbands' total ranks and for the range of wives' total ranks are obtained.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-01-31T02:52:09Z</published>
+    <arxiv:comment>This is a revised version of the initial submission. A new section has been added</arxiv:comment>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Boris Pittel</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1004.1836v4</id>
+    <title>The Complexity of Approximately Counting Stable Matchings</title>
+    <updated>2012-02-07T15:31:34Z</updated>
+    <link href="https://arxiv.org/abs/1004.1836v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1004.1836v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We investigate the complexity of approximately counting stable matchings in the $k$-attribute model, where the preference lists are determined by dot products of "preference vectors" with "attribute vectors", or by Euclidean distances between "preference points" and "attribute points". Irving and Leather proved that counting the number of stable matchings in the general case is $#P$-complete. Counting the number of stable matchings is reducible to counting the number of downsets in a (related) partial order and is interreducible, in an approximation-preserving sense, to a class of problems that includes counting the number of independent sets in a bipartite graph ($#BIS$). It is conjectured that no FPRAS exists for this class of problems. We show this approximation-preserving interreducibilty remains even in the restricted $k$-attribute setting when $k \geq 3$ (dot products) or $k \geq 2$ (Euclidean distances). Finally, we show it is easy to count the number of stable matchings in the 1-attribute dot-product setting.</summary>
+    <category term="cs.CC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2010-04-11T20:15:12Z</published>
+    <arxiv:comment>Fixed typos, small revisions for clarification, etc</arxiv:comment>
+    <arxiv:primary_category term="cs.CC"/>
+    <arxiv:journal_ref>TCS 2012</arxiv:journal_ref>
+    <author>
+      <name>Prasad Chebolu</name>
+    </author>
+    <author>
+      <name>Leslie Ann Goldberg</name>
+    </author>
+    <author>
+      <name>Russell Martin</name>
+    </author>
+    <arxiv:doi>10.1016/j.tcs.2012.02.029</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.tcs.2012.02.029" title="doi"/>
+  </entry>
+</feed>

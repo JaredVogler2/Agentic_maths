@@ -1,6 +1,6 @@
 # PS-L041 Maximum number of stable matchings for small n (Knuth's problem, OEIS A357269)
 
-**Status:** active · **Track(s):** P · **Ladder level:** 4 · **Label:** `CANDIDATE_CONSTRUCTION` · **Portfolio role:** none (high-ceiling probe, 2026-10-03)
+**Status:** active · **Track(s):** P · **Ladder level:** 6 · **Label:** `CANDIDATE_CONSTRUCTION` · **Portfolio role:** exploratory (open §9.6 signal)
 
 ## The question
 M(n) = maximum number of stable matchings of a stable marriage instance with n men and n women (complete strict
@@ -18,6 +18,11 @@ Counting the stable matchings of an explicit instance takes milliseconds, so low
 verification cheap". Exact M(6) is blocked by scale (order-6 profile space ~1e13 times order 5).
 
 ## Where things stand
+* **2026-10-03 (v8tfe7) — current best certified lower bounds from this project:** M(7) ≥ 85 (F03), **M(9) ≥ 420,
+  M(11) ≥ 1855, M(13) ≥ 9936, M(15) ≥ 37622** (F09, swap-schedule annealing; red team SURVIVES_WITH_FIXES), M(19) ≥ 666498
+  (F06). Published bests: 81, 365, 1690, 7123, 27059, 637336. F06 is now a written theorem for all k (PROOF_DRAFT, red
+  team SURVIVES). All record counts re-enumerated by third-party solvers (clingo, PySAT/CaDiCaL, Glucose) from
+  definition-level encodings → ladder 5. Lower bounds only; AI-written encodings (correlated modelling step).
 * **F06 (`CANDIDATE_CONSTRUCTION`, wave 2)**: an explicit "helix" family of odd-order instances whose rotation poset
   is H(2k^2; k, k+1) (rotation t covers t-k and t-k-1). Counts 3, 16, 81, 388, **1790**, **8048**, **35525**, 154684,
   **666498** for n = 3..19; bold = above the best published bound (1690, 7123, 27059 from Ong et al.; 637336 from

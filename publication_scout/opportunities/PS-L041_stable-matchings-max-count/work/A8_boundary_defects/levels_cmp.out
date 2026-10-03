@@ -1,0 +1,26 @@
+== ../A7_helix_family/helix_n7.txt: n=7 R=18 ideals=81 height=6
+ level 1 (3): 1a[m1-m2] covers -; 1b[m5-m6] covers -; 1c[m3-m4] covers -
+ level 2 (3): 2a[m1-m7] covers 1a; 2b[m5-m4] covers 1b,1c; 2c[m3-m2] covers 1a,1c
+ level 3 (3): 3a[m1-m6] covers 2a,1b; 3b[m5-m2] covers 2b,2c; 3c[m3-m7] covers 2a,2c
+ level 4 (3): 4a[m1-m4] covers 3a,2b; 4b[m5-m7] covers 3b,3c; 4c[m6-m3] covers 3a,3c
+ level 5 (3): 5a[m1-m2] covers 4a,3b; 5b[m4-m3] covers 4a,4c; 5c[m6-m5] covers 4b,4c
+ level 6 (3): 6a[m1-m7] covers 5a,4b; 6b[m2-m3] covers 5a,5b; 6c[m4-m5] covers 5b,5c
+== ../../findings/F03_order7-lower-bound/instance_n7_85.txt: n=7 R=20 ideals=85 height=7
+ level 1 (3): 1a[m2-m7] covers -; 1b[m6-m3] covers -; 1c[m5-m4] covers -
+ level 2 (3): 2a[m1-m2] covers 1a; 2b[m6-m4] covers 1b,1c; 2c[m5-m7] covers 1a,1c
+ level 3 (2): 3a[m1-m3] covers 2a,1b; 3b[m6-m2] covers 2a,2b
+ level 4 (3): 4a[m1-m4] covers 3a,2b; 4b[m7-m2] covers 2c,3b; 4c[m6-m3] covers 3a,3b
+ level 5 (3): 5a[m1-m2] covers 4a,4b; 5b[m7-m3] covers 4b,4c; 5c[m4-m5] covers 4a,2c
+ level 6 (3): 6a[m1-m3] covers 5a,5b; 6b[m5-m7] covers 5b,5c; 6c[m4-m6] covers 4c,5c
+ level 7 (3): 7a[m2-m7] covers 5a,6b; 7b[m3-m6] covers 6a,6c; 7c[m4-m5] covers 6b,6c
+== ../../findings/F09_swap-schedule-search/instance_n9_420.txt: n=9 R=33 ideals=420 height=10
+ level 1 (3): 1a[m1-m7-m6] covers -; 1b[m8-m4] covers -; 1c[m2-m5] covers -
+ level 2 (2): 2a[m1-m9] covers 1a; 2b[m3-m6] covers 1a
+ level 3 (4): 3a[m1-m4] covers 2a,1b; 3b[m8-m9] covers 2a,1b; 3c[m5-m6] covers 1c,2b; 3d[m2-m3] covers 1c,2b
+ level 4 (4): 4a[m9-m7] covers 3b; 4b[m6-m3] covers 3c,3d; 4c[m5-m2] covers 3c,3d; 4d[m4-m8] covers 3a,3b
+ level 5 (4): 5a[m1-m7] covers 3a,4a; 5b[m9-m3] covers 4a,4b; 5c[m2-m8] covers 4c,4d; 5d[m5-m4] covers 4c,4d
+ level 6 (4): 6a[m1-m3] covers 5a,5b; 6b[m8-m4] covers 5c,5d; 6c[m6-m7] covers 5a,4b; 6d[m2-m5] covers 5c,5d
+ level 7 (3): 7a[m1-m4] covers 6a,6b; 7b[m7-m9] covers 5b,6c; 7c[m6-m3] covers 6a,6c
+ level 8 (4): 8a[m1-m9] covers 7a,7b; 8b[m7-m8] covers 6b,7b; 8c[m2-m3] covers 6d,7c; 8d[m6-m5] covers 6d,7c
+ level 9 (4): 9a[m8-m4] covers 7a,8b; 9b[m2-m5] covers 8c,8d; 9c[m3-m6] covers 8c,8d; 9d[m7-m9] covers 8a,8b
+ level 10 (1): 10a[m1-m4] covers 8a,9a

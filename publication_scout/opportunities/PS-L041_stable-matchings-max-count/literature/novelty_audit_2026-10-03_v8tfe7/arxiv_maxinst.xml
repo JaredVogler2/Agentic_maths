@@ -1,0 +1,437 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/AlVpTvZ7NkuLHXv0vSAtOPeesNg</id>
+  <title>arXiv Query: search_query=abs:"stable matchings" AND abs:maximum AND abs:instance&amp;id_list=&amp;start=0&amp;max_results=20</title>
+  <updated>2026-10-03T19:40:01Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:%22stable+matchings%22+AND+(abs:maximum+AND+abs:instance)&amp;start=0&amp;max_results=20&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>20</opensearch:itemsPerPage>
+  <opensearch:totalResults>36</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2508.10129v1</id>
+    <title>FPT-Approximability of Stable Matching Problems</title>
+    <updated>2025-08-13T18:48:43Z</updated>
+    <link href="https://arxiv.org/abs/2508.10129v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2508.10129v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study parameterized approximability of three optimization problems related to stable matching: (1) Min-BP-SMI: Given a stable marriage instance and a number k, find a size-at-least-k matching that minimizes the number $β$ of blocking pairs; (2) Min-BP-SRI: Given a stable roommates instance, find a matching that minimizes the number $β$ of blocking pairs; (3) Max-SMTI: Given a stable marriage instance with preferences containing ties, find a maximum-size stable matching.
+  The first two problems are known to be NP-hard to approximate to any constant factor and W[1]-hard with respect to $β$, making the existence of an EPTAS or FPT-algorithms unlikely. We show that they are W[1]-hard with respect to $β$ to approximate to any function of $β$. This means that unless FPT=W[1], there is no FPT-approximation scheme for the parameter $β$. The last problem (Max-SMTI) is known to be NP-hard to approximate to factor-29/33 and W[1]-hard with respect to the number of ties. We complement this and present an FPT-approximation scheme for the parameter "number of agents with ties".</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-08-13T18:48:43Z</published>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Jiehua Chen</name>
+    </author>
+    <author>
+      <name>Sanjukta Roy</name>
+    </author>
+    <author>
+      <name>Sofia Simola</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.03638v2</id>
+    <title>Stability Notions for Hospital Residents with Sizes</title>
+    <updated>2026-08-08T07:53:48Z</updated>
+    <link href="https://arxiv.org/abs/2506.03638v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.03638v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Hospital Residents problem with sizes (HRS) is a generalisation of the well-studied hospital residents (HR) problem. In the HRS problem, an agent a has a size s(a) and the agent occupies s(a) many positions of the hospital h when assigned to h. The notion of stability in this setting is suitably modified, and it is known that deciding whether an HRS instance admits a stable matching is NP-hard under severe restrictions. In this work, we explore a variation of stability, which we term occupancy-based stability. This notion was defined by McDermid and Manlove (J. of Comb. Opt. 2010) but remained unexplored to the best of our knowledge. In our work, we show that every HRS instance admits an occupancy-stable matching. We further show that computing a maximum-size occupancy-stable matching is NP-hard, even in the presence of master list ordering. We complement our hardness result by providing an approximation algorithm with a guarantee strictly better than 3 for the max-size occupancy-stable matching problem.
+  Given that the classical notion of stability adapted for HRS is not guaranteed to exist in general, we show a practical restriction under which a stable matching is guaranteed to exist. We present an efficient algorithm to output a stable matching in the restricted HRS instances. We also provide an alternate NP-hardness proof for the decision version of the stable matching problem for HRS which imposes a severe restriction on the number of neighbours of non-unit sized agents.</summary>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-04T07:32:13Z</published>
+    <arxiv:primary_category term="cs.DS"/>
+    <author>
+      <name>Haricharan Balasundaram</name>
+    </author>
+    <author>
+      <name>J B Krishnashree</name>
+    </author>
+    <author>
+      <name>Girija Limaye</name>
+    </author>
+    <author>
+      <name>Meghana Nasre</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2504.17633v1</id>
+    <title>A general framework for finding diverse solutions via network flow and its applications</title>
+    <updated>2025-04-24T15:06:21Z</updated>
+    <link href="https://arxiv.org/abs/2504.17633v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2504.17633v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, we present a general framework for efficiently computing diverse solutions to combinatorial optimization problems. Given a problem instance, the goal is to find $k$ solutions that maximize a specified diversity measure; the sum of pairwise Hamming distances or the size of the union of the $k$ solutions. Our framework applies to problems satisfying two structural properties: (i) All solutions are of equal size and (ii) the family of all solutions can be represented by a surjection from the family of ideals of some finite poset. Under these conditions, we show that the problem of computing $k$ diverse solutions can be reduced to the minimum cost flow problem and the maximum $s$-$t$ flow problem. As applications, we demonstrate that both the unweighted minimum $s$-$t$ cut problem and the stable matching problem satisfy the requirements of our framework. By utilizing the recent advances in network flows algorithms, we improve the previously known time complexities of the diverse problems, which were based on submodular function minimization.</summary>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-04-24T15:06:21Z</published>
+    <arxiv:primary_category term="cs.DS"/>
+    <author>
+      <name>Yuni Iwamasa</name>
+    </author>
+    <author>
+      <name>Tomoki Matsuda</name>
+    </author>
+    <author>
+      <name>Shunya Morihira</name>
+    </author>
+    <author>
+      <name>Hanna Sumita</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2501.18343v2</id>
+    <title>Structural aspects of the Student Project Allocation problem</title>
+    <updated>2025-10-22T13:08:52Z</updated>
+    <link href="https://arxiv.org/abs/2501.18343v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2501.18343v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the Student Project Allocation problem with lecturer preferences over Students (SPA-S), which involves the assignment of students to projects based on student preferences over projects, lecturer preferences over students, and capacity constraints on both projects and lecturers. The goal is to find a stable matching that ensures no student and lecturer can mutually benefit by deviating from a given assignment to form an alternative arrangement involving some project. We explore the structural properties of SPA-S and characterise the set of stable matchings for an arbitrary SPA-S instance. We prove that, similar to the classical Stable Marriage problem (SM) and the Hospital Residents problem (HR), the set of all stable matchings in SPA-S forms a distributive lattice. In this lattice, the student-optimal and lecturer-optimal stable matchings represent the minimum and maximum elements, respectively. Finally, we introduce meta-rotations in the SPA-S setting using illustrations, demonstrating how they capture the relationships between stable matchings. These novel structural insights paves the way for efficient algorithms that address several open problems related to stable matchings in SPA-S.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-01-30T13:46:15Z</published>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Peace Ayegba</name>
+    </author>
+    <author>
+      <name>Sofiat Olaosebikan</name>
+    </author>
+    <author>
+      <name>David Manlove</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2411.10284v4</id>
+    <title>Optimal Capacity Modification for Stable Matchings with Ties</title>
+    <updated>2026-04-14T06:09:55Z</updated>
+    <link href="https://arxiv.org/abs/2411.10284v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2411.10284v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider the Hospitals/Residents (HR) problem in the presence of ties in hospital preferences. Among the three notions of stability, namely weak stability, strong stability, and super-stability, we focus on the notion of strong stability. Strong stability has many desirable properties, both theoretically and in practice; however, its existence is not guaranteed. In this paper, our objective is to optimally increase the quotas of hospitals to ensure that a strongly stable matching exists in the modified instance.
+  We explore two natural optimization criteria: (i) minimizing the total capacity increase across all hospitals (MINSUM) and (ii) minimizing the maximum capacity increase for any hospital (MINMAX). We show that the MINSUM problem admits a polynomial-time algorithm. We also establish an analog of the well-known rural hospitals theorem [Gale &amp; Sotomayor, 1985; Roth, 1986], adapted to the MINSUM augmentation setting.
+  We consider a generalization of the MINSUM problem in which each hospital incurs a cost per unit increase in its quota. We show that the cost version of the MINSUM problem is NP-hard and inapproximable within any multiplicative factor, even if the costs are zero or one. For the MINSUM objective with a set of forced edges, we give a polynomial-time algorithm.
+  In contrast to the above results for the MINSUM problem, we show that the MINMAX problem is NP-hard. When hospital preference lists have ties of length at most $\ell+1$, we give a polynomial-time algorithm that increases each hospital's quota by at most $\ell$, ensuring the resulting instance admits a strongly stable matching. Moreover, among all such augmentations, our algorithm outputs the best strongly stable matching from the residents' perspective.</summary>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-11-15T15:40:45Z</published>
+    <arxiv:comment>33 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.DS"/>
+    <author>
+      <name>Keshav Ranjan</name>
+    </author>
+    <author>
+      <name>Meghana Nasre</name>
+    </author>
+    <author>
+      <name>Prajakta Nimbhorkar</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2409.16173v3</id>
+    <title>Extending Stable and Popular Matching Algorithms from Bipartite to Arbitrary Instances</title>
+    <updated>2025-10-04T13:48:14Z</updated>
+    <link href="https://arxiv.org/abs/2409.16173v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2409.16173v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider stable and popular matching problems in arbitrary graphs, which are referred to as stable roommates instances. We extend the 3/2-approximation algorithm for the maximum size weakly stable matching problem to the roommates case, which solves a more than 20 year old open question of Irving and Manlove about the approximability of maximum size weakly stable matchings in roommates instances with ties [Irving and Manlove 2002] and has nice applications for the problem of matching residents to hospitals in the presence of couples. We also extend the algorithm that finds a maximum size popular matching in bipartite graphs in the case of strict preferences and the algorithm to find a popular matching among maximum weight matchings. While previous attempts to extend the idea of promoting the agents or duplicating the edges from bipartite instances to arbitrary ones failed, these results show that with the help of a simple observation, we can indeed bridge the gap and extend these algorithms</summary>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-09-24T15:15:43Z</published>
+    <arxiv:primary_category term="cs.DS"/>
+    <author>
+      <name>Gergely Csáji</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2409.10575v2</id>
+    <title>A Tie-breaking based Local Search Algorithm for Stable Matching Problems</title>
+    <updated>2025-08-23T14:18:02Z</updated>
+    <link href="https://arxiv.org/abs/2409.10575v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2409.10575v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The stable marriage problem with incomplete lists and ties (SMTI) and the hospitals/residents problem with ties (HRT) are important in matching theory with broad practical applications. In this paper, we introduce a tie-breaking based local search (TBLS) algorithm designed to achieve a weakly stable matching of maximum size for both the SMTI and HRT problems. TBLS begins by arbitrarily resolving all ties and iteratively refines the tie-breaking strategy by adjusting the relative order within ties based on preference ranks and the current stable matching. Additionally, we introduce TBLS-E, an equity-focused variant of TBLS, specifically designed for the SMTI problem. This variant maintains the objective of maximizing matching size, while enhancing equity through two simple modifications. In comparison with ten other approximation and local search algorithms, TBLS achieves the highest matching size, while TBLS-E exhibits the lowest sex equality cost. Significantly, TBLS-E preserves a matching size comparable to that of TBLS. Both our algorithms demonstrate faster computational speed than other local search algorithms in solving large-scale instances. Moreover, our scalability analysis shows that both algorithms maintain efficient performance as problem size increases.</summary>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.OC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-09-15T13:36:55Z</published>
+    <arxiv:comment>Submitted to Journal of Heuristics</arxiv:comment>
+    <arxiv:primary_category term="cs.DS"/>
+    <author>
+      <name>Junyuan Qiu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2310.12269v4</id>
+    <title>Weakly-Popular and Super-Popular Matchings with Ties and Their Connection to Stable Matchings</title>
+    <updated>2026-02-25T13:23:37Z</updated>
+    <link href="https://arxiv.org/abs/2310.12269v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2310.12269v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The efficient computation of large matchings with desirable guarantees is a crucial objective in market design. However, even in simple two-sided matching markets with weak ordinal preferences, finding a maximum-size stable matching is NP-hard. Alternatively, popular matchings can be of larger size, but their existence is not guaranteed. In this paper, we study a new definition of popularity with two-sided weak preferences, where agents are only indifferent between two matchings if they receive the same partner. We show that this alternative definition of popularity, which we call weak popularity, guarantees the existence of such matchings. Unfortunately, finding a maximum-size weakly popular matching turns out to be NP-hard even with one-sided ties. However, we provide a polynomial-time algorithm to find a weakly popular matching that has at least $\frac{3}{4}$ times the size of a maximum-size weakly popular matching. We complement our approximation results with an Integer Linear Programming formulation that solves the maximum-size weakly popular matching problem exactly. We evaluate our algorithms on both randomly generated and real-world instances. Our experiments demonstrate that weakly popular matchings can be significantly larger than stable matchings, often covering all agents. Furthermore, we show that our approximation algorithm performs nearly optimally in practice. Finally, we show that maximum-size weakly popular matchings can have very few blocking edges, suggesting that weak popularity offers a desirable trade-off between size and stability. We also study a model more general than weak popularity, where for each edge, we can specify for both agents the size of improvement the agent needs to vote in favor of a new matching. We show that even in this more general model, a so-called $γ$-popular matching always exists, and our approximation algorithm applies.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-10-18T19:10:50Z</published>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Gergely Csáji</name>
+    </author>
+    <author>
+      <name>Frederik Glitzner</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2208.09583v3</id>
+    <title>Maximum Stable Matching with Matroids and Partial Orders</title>
+    <updated>2024-09-09T21:14:57Z</updated>
+    <link href="https://arxiv.org/abs/2208.09583v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2208.09583v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Stable Marriage problem (SM), solved by the famous deferred acceptance algorithm of Gale and Shapley (GS), has many natural generalizations. If we allow ties in preferences, then the problem of finding a maximum stable matching becomes NP-hard, and the best known approximation ratio is 1.5 (McDermid 2009, Paluch 2011, Z. Király 2012), achievable by running GS on a cleverly constructed modified instance. Another elegant generalization of SM is the matroid kernel problem introduced by Fleiner (2001), which is solvable in polynomial time using an abstract matroidal version of GS.
+  Our main result is a simple 1.5-approximation algorithm for the matroid kernel problem when preferences are given as interval orders -- a broad subclass of partial orders that covers many applications beyond preferences with ties. In addition, for the bipartite matching case, we show that the output of our algorithm also 1.5-approximates the LP-optimum of the relaxation of the corresponding Integer Program, which shows that the integrality gap is at most 1.5 for the interval order case. To contrast this with hardness results, we show that if arbitrary partial orders are allowed in the preferences, then even in the bipartite matching case, the problem becomes hard to approximate within a factor better than 2 assuming the Unique Games Conjecture, and the integrality gap becomes 2.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-08-20T03:04:00Z</published>
+    <arxiv:comment>19 pages, 3 figures. Preliminary version appeared in SOSA 2023 under the title "Approximation Algorithms for Matroidal and Cardinal Generalizations of Stable Matching."</arxiv:comment>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Gergely Csáji</name>
+    </author>
+    <author>
+      <name>Tamás Király</name>
+    </author>
+    <author>
+      <name>Yu Yokoi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2205.02189v1</id>
+    <title>Maximum-utility popular matchings with bounded instability</title>
+    <updated>2022-05-04T17:08:04Z</updated>
+    <link href="https://arxiv.org/abs/2205.02189v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2205.02189v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In a graph where vertices have preferences over their neighbors, a matching is called popular if it does not lose a head-to-head election against any other matching when the vertices vote between the matchings. Popular matchings can be seen as an intermediate category between stable matchings and maximum-size matchings. In this paper, we aim to maximize the utility of a matching that is popular but admits only a few blocking edges.
+  For general graphs already finding a popular matching with at most one blocking edge is NP-complete. For bipartite instances, we study the problem of finding a maximum-utility popular matching with a bound on the number (or more generally, the cost) of blocking edges applying a multivariate approach. We show classical and parameterized hardness results for severely restricted instances. By contrast, we design an algorithm for instances where preferences on one side admit a master list, and show that this algorithm is optimal.</summary>
+    <category term="cs.DM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-05-04T17:08:04Z</published>
+    <arxiv:primary_category term="cs.DM"/>
+    <author>
+      <name>Ildikó Schlotter</name>
+    </author>
+    <author>
+      <name>Ágnes Cseh</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2112.15361v2</id>
+    <title>Preference Swaps for the Stable Matching Problem</title>
+    <updated>2022-11-15T12:11:01Z</updated>
+    <link href="https://arxiv.org/abs/2112.15361v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2112.15361v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>An instance $I$ of the Stable Matching Problem (SMP) is given by a bipartite graph with a preference list of neighbors for every vertex. A swap in $I$ is the exchange of two consecutive vertices in a preference list. A swap can be viewed as a smallest perturbation of $I$. Boehmer et al. (2021) designed a polynomial-time algorithm to find the minimum number of swaps required to turn a given maximal matching into a stable matching. We generalize this result to the many-to-many version of SMP. We do so first by introducing a new representation of SMP as an extended bipartite graph and subsequently by reducing the problem to submodular minimization. It is a natural problem to establish the computational complexity of deciding whether at most $k$ swaps are enough to turn $I$ into an instance where one of the maximum matchings is stable. Using a hardness result of Gupta et al. (2020), we prove that this problem is NP-hard and, moreover, this problem parameterised by $k$ is W[1]-hard. We also obtain a lower bound on the running time for solving the problem using the Exponential Time Hypothesis.</summary>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-12-31T09:37:21Z</published>
+    <arxiv:primary_category term="cs.DS"/>
+    <author>
+      <name>Eduard Eiben</name>
+    </author>
+    <author>
+      <name>Gregory Gutin</name>
+    </author>
+    <author>
+      <name>Philip R. Neary</name>
+    </author>
+    <author>
+      <name>Clément Rambaud</name>
+    </author>
+    <author>
+      <name>Magnus Wahlström</name>
+    </author>
+    <author>
+      <name>Anders Yeo</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2107.03076v2</id>
+    <title>An Approximation Algorithm for Maximum Stable Matching with Ties and Constraints</title>
+    <updated>2021-10-05T09:42:11Z</updated>
+    <link href="https://arxiv.org/abs/2107.03076v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2107.03076v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a polynomial-time $\frac{3}{2}$-approximation algorithm for the problem of finding a maximum-cardinality stable matching in a many-to-many matching model with ties and laminar constraints on both sides. We formulate our problem using a bipartite multigraph whose vertices are called workers and firms, and edges are called contracts. Our algorithm is described as the computation of a stable matching in an auxiliary instance, in which each contract is replaced with three of its copies and all agents have strict preferences on the copied contracts. The construction of this auxiliary instance is symmetric for the two sides, which facilitates a simple symmetric analysis. We use the notion of matroid-kernel for computation in the auxiliary instance and exploit the base-orderability of laminar matroids to show the approximation ratio.
+  In a special case in which each worker is assigned at most one contract and each firm has a strict preference, our algorithm defines a $\frac{3}{2}$-approximation mechanism that is strategy-proof for workers.</summary>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-07-07T08:46:03Z</published>
+    <arxiv:comment>19 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.DS"/>
+    <author>
+      <name>Yu Yokoi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2106.09917v5</id>
+    <title>Envy-freeness and Relaxed Stability for Lower-Quotas : A Parameterized Perspective</title>
+    <updated>2022-05-19T07:53:04Z</updated>
+    <link href="https://arxiv.org/abs/2106.09917v5" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2106.09917v5" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider the problem of assigning agents to resources under the two-sided preference list model where resources specify an upper-quota and a lower-quota, that is, respectively the maximum and minimum number of agents that can be assigned to it. Different notions of optimality including envy-freeness and relaxed stability are investigated for this setting and the goal is to compute a largest optimal matching. Krishnaa et al. [SAGT 2020] show that in this setting, the problem of computing a maximum size envy-free matching (MAXEFM) or a maximum size relaxed stable matching (MAXRSM) is not approximable within a certain constant factor unless P = NP. This work is the first investigation of parameterized complexity of MAXEFM and MAXRSM. We show that MAXEFM is W [1]-hard and MAXRSM is para-NP-hard when parameterized on several natural parameters derived from the instance. We present kernelization results and FPT algorithms for both problems parameterized on other relevant parameters.</summary>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-06-18T04:55:04Z</published>
+    <arxiv:comment>15 pages, 2 figures. improved presentation</arxiv:comment>
+    <arxiv:primary_category term="cs.DS"/>
+    <author>
+      <name>Girija Limaye</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2011.13248v2</id>
+    <title>Disjoint Stable Matchings in Linear Time</title>
+    <updated>2021-07-04T07:25:29Z</updated>
+    <link href="https://arxiv.org/abs/2011.13248v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2011.13248v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We show that given a SM instance G as input we can find a largest collection of pairwise edge-disjoint stable matchings of G in time linear in the input size. This extends two classical results:
+  1. The Gale-Shapley algorithm, which can find at most two ("extreme") pairwise edge-disjoint stable matchings of G in linear time, and
+  2. The polynomial-time algorithm for finding a largest collection of pairwise edge-disjoint perfect matchings (without the stability requirement) in a bipartite graph, obtained by combining König's characterization with Tutte's f-factor algorithm.
+  Moreover, we also give an algorithm to enumerate all maximum-length chains of disjoint stable matchings in the lattice of stable matchings of a given instance. This algorithm takes time polynomial in the input size for enumerating each chain. We also derive the expected number of such chains in a random instance of Stable Matching.</summary>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-11-26T11:39:30Z</published>
+    <arxiv:comment>Conference: International Workshop on Graph-Theoretic Concepts in Computer Science 2021 (https://wg2021.mimuw.edu.pl)</arxiv:comment>
+    <arxiv:primary_category term="cs.DS"/>
+    <author>
+      <name>Aadityan Ganesh</name>
+    </author>
+    <author>
+      <name>Vishwa Prakash HV</name>
+    </author>
+    <author>
+      <name>Prajakta Nimbhorkar</name>
+    </author>
+    <author>
+      <name>Geevarghese Philip</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2009.14171v2</id>
+    <title>A Fine-Grained View on Stable Many-To-One Matching Problems with Lower and Upper Quotas</title>
+    <updated>2021-03-02T11:06:31Z</updated>
+    <link href="https://arxiv.org/abs/2009.14171v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2009.14171v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In the Hospital Residents problem with lower and upper quotas ($HR-Q^U_L$), the goal is to find a stable matching of residents to hospitals where the number of residents matched to a hospital is either between its lower and upper quota or zero [Biró et al., TCS 2010]. We analyze this problem from a parameterized perspective using several natural parameters such as the number of hospitals and the number of residents. Moreover, we present a polynomial-time algorithm that finds a stable matching if it exists on instances with maximum lower quota two. Alongside $HR-Q^U_L$, we also consider two closely related models of independent interest, namely, the special case of $HR-Q^U_L$ where each hospital has only a lower quota but no upper quota and the variation of $HR-Q^U_L$ where hospitals do not have preferences over residents, which is also known as the House Allocation problem with lower and upper quotas. Lastly, we investigate how the parameterized complexity of these three models changes if preferences may contain ties.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-09-29T17:35:24Z</published>
+    <arxiv:comment>Accepted to WINE 2020</arxiv:comment>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Niclas Boehmer</name>
+    </author>
+    <author>
+      <name>Klaus Heeger</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1910.07159v3</id>
+    <title>Envy-freeness and Relaxed Stability under lower quotas</title>
+    <updated>2020-05-16T12:01:01Z</updated>
+    <link href="https://arxiv.org/abs/1910.07159v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1910.07159v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider the problem of matchings under two-sided preferences in the presence of maximum as well as minimum quota requirements for the agents. This setting, studied as the Hospital Residents with Lower Quotas (HRLQ) in literature, models important real world problems like assigning medical interns (residents) to hospitals, and teaching assistants to instructors where a minimum guarantee is essential. When there are no minimum quotas, stability is the de-facto notion of optimality. However, in the presence of minimum quotas, ensuring stability and simultaneously satisfying lower quotas is not an attainable goal in many instances.
+  To address this, a relaxation of stability known as envy-freeness, is proposed in literature. In our work, we thoroughly investigate envy-freeness from a computational view point. Our results show that computing envy-free matchings that match maximum number of agents is computationally hard and also hard to approximate up to a constant factor. Additionally, it is known that envy-free matchings satisfying lower-quotas may not exist. To circumvent these drawbacks, we propose a new notion called relaxed stability. We show that relaxed stable matchings are guaranteed to exist even in the presence of lower-quotas. Despite the computational intractability of finding a largest matching that is feasible and relaxed stable, we give efficient algorithms that compute a constant factor approximation to this matching in terms of size.</summary>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-10-16T03:56:28Z</published>
+    <arxiv:comment>31 pages, 12 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.DS"/>
+    <author>
+      <name>Prem Krishnaa</name>
+    </author>
+    <author>
+      <name>Girija Limaye</name>
+    </author>
+    <author>
+      <name>Meghana Nasre</name>
+    </author>
+    <author>
+      <name>Prajakta Nimbhorkar</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1907.10458v1</id>
+    <title>The stable marriage problem with ties and restricted edges</title>
+    <updated>2019-07-24T14:08:52Z</updated>
+    <link href="https://arxiv.org/abs/1907.10458v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1907.10458v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In the stable marriage problem, a set of men and a set of women are given, each of whom has a strictly ordered preference list over the acceptable agents in the opposite class. A matching is called stable if it is not blocked by any pair of agents, who mutually prefer each other to their respective partner. Ties in the preferences allow for three different definitions for a stable matching: weak, strong and super-stability. Besides this, acceptable pairs in the instance can be restricted in their ability of blocking a matching or being part of it, which again generates three categories of restrictions on acceptable pairs. Forced pairs must be in a stable matching, forbidden pairs must not appear in it, and lastly, free pairs cannot block any matching.
+  Our computational complexity study targets the existence of a stable solution for each of the three stability definitions, in the presence of each of the three types of restricted pairs. We solve all cases that were still open. As a byproduct, we also derive that the maximum size weakly stable matching problem is hard even in very dense graphs, which may be of independent interest.</summary>
+    <category term="cs.DM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-07-24T14:08:52Z</published>
+    <arxiv:primary_category term="cs.DM"/>
+    <author>
+      <name>Ágnes Cseh</name>
+    </author>
+    <author>
+      <name>Klaus Heeger</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1906.12274v5</id>
+    <title>Reaching Stable Marriage via Divorces is Hard</title>
+    <updated>2021-02-22T11:57:00Z</updated>
+    <link href="https://arxiv.org/abs/1906.12274v5" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1906.12274v5" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the Reaching Stable Marriage via Divorces (DivorceSM) problem of deciding, given a Stable Marriage instance and an initial matching $M$ , whether there exists a stable matching which is reachable from $M$ by divorce operations as introduced by Knuth [12]. Towards answering an open question of Manlove [13] and Cechlárová et al. [3], we show that for incomplete preferences without ties, DivorceSM is NP-hard. Our hardness reduction also implies that the problem remains parameterized intractable for the number $κ$ of allowed divorce operations. It remains NP-hard even if the maximum length $d$ of the preferences is a constant. For the combined parameter ($κ$, $d$), the problem is fixed-parameter tractable.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-06-28T15:45:31Z</published>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Jiehua Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1905.06626v3</id>
+    <title>Two-sided profile-based optimality in the stable marriage problem</title>
+    <updated>2020-09-11T07:03:23Z</updated>
+    <link href="https://arxiv.org/abs/1905.06626v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1905.06626v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the problem of finding "fair" stable matchings in the Stable Marriage problem with Incomplete lists (SMI). In particular, we seek stable matchings that are optimal with respect to profile, which is a vector that indicates the number of agents who have their first-, second-, third-choice partner, etc. In a rank maximal stable matching, the maximum number of agents have their first-choice partner, and subject to this, the maximum number of agents have their second-choice partner, etc., whilst in a generous stable matching $M$, the minimum number of agents have their $d$th-choice partner, and subject to this, the minimum number of agents have their $(d-1)$th-choice partner, etc., where $d$ is the maximum rank of an agent's partner in $M$. Irving et al. [18] presented an $O(nm^2\log n)$ algorithm for finding a rank-maximal stable matching, which can be adapted easily to the generous stable matching case, where $n$ is the number of men / women and $m$ is the number of acceptable man-woman pairs. An $O(n^{0.5}m^{1.5})$ algorithm for the rank-maximal stable matching problem was later given by Feder [7]. However these approaches involve the use of weights that are in general exponential in $n$. In this paper we present an $O(nm^2\log n)$ algorithm for finding a rank-maximal stable matching using a vector-based approach that involves weights that are polynomially-bounded in $n$. We conduct an empirical evaluation, and show how this approach has a far reduced memory requirement (an estimated $100$-fold improvement for instances with $100, 000$ men or women) when compared to Irving et al.'s algorithm above. Additionally, we show how to adapt our algorithm for the generous case. Finally, we examine the complexity of the problem of finding profile-based optimal stable matchings in the Stable Roommates problem (SR).</summary>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-05-16T09:53:23Z</published>
+    <arxiv:comment>40 pages including appendix, 16 figures, 6 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.DS"/>
+    <author>
+      <name>Frances Cooper</name>
+    </author>
+    <author>
+      <name>David Manlove</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1810.02711v2</id>
+    <title>Mathematical models for stable matching problems with ties and incomplete lists</title>
+    <updated>2019-03-17T16:18:22Z</updated>
+    <link href="https://arxiv.org/abs/1810.02711v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1810.02711v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present new integer linear programming (ILP) models for NP-hard optimisation problems in instances of the Stable Marriage problem with Ties and Incomplete lists (SMTI) and its many-to-one generalisation, the Hospitals / Residents problem with Ties (HRT). These models can be used to efficiently solve these optimisation problems when applied to (i) instances derived from real-world applications, and (ii) larger instances that are randomly-generated. In the case of SMTI, we consider instances arising from the pairing of children with adoptive families, where preferences are obtained from a quality measure of each possible pairing of child to family. In this case we seek a maximum weight stable matching. We present new algorithms for preprocessing instances of SMTI with ties on both sides, as well as new ILP models. Algorithms based on existing state-of-the-art models only solve 6 of our 22 real-world instances within an hour per instance, and our new models solve all 22 instances within a mean runtime of 60 seconds. For HRT, we consider instances derived from the problem of assigning junior doctors to foundation posts in Scottish hospitals. Here we seek a maximum size stable matching. We show how to extend our models for SMTI to the HRT case. For the real instances, we reduce the mean runtime from an average of 144 seconds when using state-of-the-art methods, to 3 seconds when using our new ILP-based algorithms. We also show that our models outperform considerably state-of-the-art models on larger randomly-generated instances of SMTI and HRT.</summary>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.OC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-10-05T14:23:31Z</published>
+    <arxiv:comment>31 pages, 11 tables, 1 figure</arxiv:comment>
+    <arxiv:primary_category term="cs.DS"/>
+    <author>
+      <name>Maxence Delorme</name>
+    </author>
+    <author>
+      <name>Sergio García</name>
+    </author>
+    <author>
+      <name>Jacek Gondzio</name>
+    </author>
+    <author>
+      <name>Joerg Kalcsics</name>
+    </author>
+    <author>
+      <name>David Manlove</name>
+    </author>
+    <author>
+      <name>William Pettersson</name>
+    </author>
+    <arxiv:doi>10.1016/j.ejor.2019.09.006</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.ejor.2019.09.006" title="doi"/>
+  </entry>
+</feed>

@@ -49,3 +49,12 @@ negative results), commits, CI runs, and what is next.
   n ≤ 11): SURVIVES; all helix counts 3…666498 reproduced; rotation poset ≅ H(2k²;k,k+1) for k ≤ 9 from its own code.
   Level stays 4 (correlated verification); declared a §9.6 high-value signal in MASTER_STATUS (FYI to owner; priority
   risk from the active Eilers/Biola group).
+
+## 2026-10-03 ~21:15 UTC (run claude/jolly-faraday-v8tfe7)
+- Did: workflow of 4 research agents + 2 red teams: family proof for S_k (all k), third-party recount (clingo, PySAT),
+  defect analysis of the 85 and swap-schedule annealing (A8), literature audit.
+- Found: F06 now PROOF_DRAFT for all k (red team SURVIVES); F09 records 420/1855/9936/37622 (red team SURVIVES_WITH_FIXES);
+  boundary gadgets on the helix: negative (heuristic evidence).
+- Level 4 → 5 (third-party solver recount). Commits: see the daily report.
+- Next: realisation-rule proof for F09, fidelity memo, push n = 11/13/15, combined note (level 7).
+- Wave 2 (~21:35 UTC): PROOF_realisation.md (general rule), F09 fixes, FIDELITY_F06_F09.md; n = 11/13 reruns: no gain. Level 5 → 6.
