@@ -30,9 +30,10 @@ def first_B_negative(p, nmax=2000000):
 def first_edgeB_violation(p, nmax=100000):
     """gamma1 = gamma2 only (F07): while SP1 is optimal below on the edge n2 = 1,
     Delta(n,1) = w2 (n/(a+n)) (r Q(n) - 1) with Q(n) = (a+n)[(n-1)Q(n-1) + a]/[(n+b)(a+n-1)], a = mu1/g, b = mu2/g.
-    Returns the first n with r Q(n) < 1 (searched with arb balls), confirmed by the exact DP on the strip [0..n]x[0..1]."""
+    Returns the first n with r Q(n) < 1 (arb balls; True only if certain), confirmed by the rigorous arb DP on the
+    edge strip [0..n]x[0..1] (solve_arb: the ball for Delta(n,1) must lie strictly below 0)."""
     import flint
-    from clearing_dp import solve_exact
+    from clearing_dp import solve_arb
     flint.ctx.prec = 256
     q = [to_q(v) for v in p]
     mu1, mu2, g1, g2, w1, w2 = q
@@ -45,10 +46,12 @@ def first_edgeB_violation(p, nmax=100000):
         if n > 1:
             Q = (a + n) * ((n - 1) * Q + a) / ((n + b) * (a + n - 1))
         if r * Q - 1 < 0:
-            D = solve_exact(p, n, 1)["Delta"]  # exact confirmation on the closed edge strip
-            first = min((m for m, d in D.items() if d < 0), key=lambda m: (m[0] + m[1], m), default=None)
-            return dict(state=list(first) if first else None, edge_formula_n=n,
-                        exact_value=str(D[first]) if first else None)
+            D = solve_arb(p, n, 1, prec=256)
+            neg = sorted((m for m, d in D.items() if d < 0), key=lambda m: (m[0] + m[1], m))
+            unresolved = sum(1 for d in D.values() if not (d < 0 or d >= 0))
+            return dict(state=list(neg[0]) if neg else None, edge_formula_n=n,
+                        arb_value=str(D[neg[0]]) if neg else None, strip_states=len(D),
+                        balls_not_sign_certified=unresolved)
     return None
 
 
@@ -73,9 +76,10 @@ def main():
     for r in unresolved:
         p = tuple(r["params"][k] for k in ("mu1", "mu2", "g1", "g2", "w1", "w2"))
         eb = first_edgeB_violation(p)
-        n = first_B_negative(p, nmax=200000)
+        n = first_B_negative(p, nmax=20000)
+        print("  witness search", p, "edge-B:", eb, "edge-A bound n*:", n, flush=True)
         closed.append(dict(params=r["params"], C1=r["C1"], C2=r["C2"],
-                           witness_edgeA_bound=[1, n] if n else "none with n <= 200000",
+                           witness_edgeA_bound=[1, n] if n else "none with n <= 20000",
                            witness_edgeB_exact=eb))
     out["C_false_without_violation_on_domain"] = len(unresolved)
     out["necessity_witnesses_from_bound"] = closed

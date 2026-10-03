@@ -25,7 +25,9 @@ still have to be written out.
 * Convergence of B(n) to (w1µ1 − w2µ2)/µ1 seen numerically up to n = 3000 (e.g. −0.09867 at n = 3000 against the
   limit −0.1). Convergence is not monotone in general.
 * The two homogeneous grid points of F01 with no violation inside the 30×30 box get certified witnesses: (1, 37)
-  for both (Δ(1,37) = −5.67e−3 and −3.51e−3).
+  for both (DP: Δ(1,37) = −5.67e−3 and −3.51e−3). The independent verifier confirms SP1 is strictly suboptimal there
+  (one-step deviation D(1,37) = −5.19e−3 and −3.40e−3), and also at the bound's witnesses (1,314) (γ-common) and
+  (1,104) (w-common) (`verification/f04_witness_certificates.json`, 4 certificates, 0 failures).
 * Not yet done: a separate red-team session on the proof; a written-out Gamma-ratio constant in Lemma E.
 
 ## Novelty

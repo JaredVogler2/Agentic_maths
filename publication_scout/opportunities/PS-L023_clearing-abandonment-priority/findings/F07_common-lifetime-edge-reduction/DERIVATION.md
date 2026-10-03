@@ -76,8 +76,18 @@ Q(n) ≥ min(a/b, (a+1)/(b+1)), so r Q(n) ≥ 1. By induction on n (the edge {n2
 Δ(1,1) ≥ 0 is C2), the formula Δ(n,1) = w2 (n/(a+n)) (r Q(n) − 1) ≥ 0 holds for every n. ∎
 
 ## Edge A: sign structure verified symbolically for small n (all parameters)
-For n = 1..5 (and further in `edgeA_symbolic.py`), sympy gives the exact factorisations
+For n = 1..16 (`edgeA_symbolic.py 16`, 31 identities), sympy gives the exact factorisations
 (b+1)M(n) − b/a = (a−b)·P_n/D1_n and (b+1)M(n) − (b+1)/(a+1) = (b−a)·R_n/D2_n, where P_n, R_n, D1_n, D2_n have only
 non-negative coefficients. So (b+1)M(n) lies between (b+1)/(a+1) and b/a for all a, b > 0 at these n, and the edge-A
 inequality holds there. A proof for all n, e.g. a betweenness invariant for the two-dimensional recursion
 (L(n), U(n)), is open.
+
+## Edge B for general γ1, γ2 (identity checked exactly; added late in the run)
+The edge-B derivation uses exchangeability only through E_B(n), and E_B(n) is simply the probability that the
+lone type-2 job is served under SP1 from (n,1). For general rates that probability is
+ψ(n−1) = Π_{i=0}^{n−1} (µ1 + iγ1)/(µ1 + iγ1 + γ2), by the same first-step argument. So, while SP1 is optimal below on
+the edge, Δ(n,1) = w1 L(n; µ1/γ1, µ2/γ1) − w2 [1 − ψ(n−1)] holds for all parameters. `edgeB_general.py` checks it
+against the exact DP at 372 edge states (40 random rational points plus CGL Table 1 row 3), and it is exact. It
+reproduces the Table 1 γ1 > γ2 counterexample: first negative at n = 10, value −7.954431e−06, the DP's Δ(10,1).
+Consequence: on the edge n2 = 1, SP1 is optimal iff w1 L(n; µ1/γ1, µ2/γ1) ≥ w2 [1 − ψ(n−1)] for all n, a
+one-dimensional criterion for every parameter vector. Its analysis for w1 = w2 (AZR) and in general is future work.

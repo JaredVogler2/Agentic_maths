@@ -16,17 +16,22 @@ Assume γ1 = γ2 (normalised to 1), r = w1/w2, a = µ1, b = µ2.
    L(n) = n(L(n−1) + b/(b+n−1))/(n+a) and U(n) = ((n−1)U(n−1) + b L(n−1))/(n+b) (L(0) = U(1) = 0).
    (b+1)M(1) = (b+1)/(a+1) (C2) and (b+1)M(n) → b/a (C1). So on edge A the conjecture is equivalent to
    (b+1)M(n) ≤ max(b/a, (b+1)/(a+1)) for all n.
-3. **Edge A evidence.** For n = 1..10 the sign structure (b+1)M(n) − b/a = (a−b)·(positive) and
+3. **Edge A evidence.** For n = 1..16 the sign structure (b+1)M(n) − b/a = (a−b)·(positive) and
    (b+1)M(n) − (b+1)/(a+1) = (b−a)·(positive) holds as an identity of rational functions with non-negative
-   coefficients, for **all** a, b > 0 (`edgeA_symbolic.py`). So the edge-A inequality is proved for n ≤ 10 and every
-   parameter value. A float64 screen over 380 (a, b) pairs (0.02..50) and n ≤ 600 found every threshold sequence
+   coefficients, for **all** a, b > 0 (`edgeA_symbolic.py`). So the edge-A inequality is proved for n ≤ 16 and every
+   parameter value (31 identities). A float64 screen over 380 (a, b) pairs (0.02..50) and n ≤ 600 found every threshold sequence
    monotone, with its supremum at an endpoint (max relative excess 2.2e−15, i.e. rounding).
+4. **Edge B for all parameters (identity).** Without γ1 = γ2: Δ(n,1) = w1 L(n; µ1/γ1, µ2/γ1) − w2 [1 − ψ(n−1)] with
+   ψ(n−1) = Π_{i<n} (µ1+iγ1)/(µ1+iγ1+γ2), up to the first violation on the edge. Exact at 372 edge states
+   (`edgeB_general.py`). It reproduces the Table 1 γ1 > γ2 counterexample at (10,1) exactly, so that published
+   counterexample is an edge-B phenomenon with an explicit formula.
 
 ## Evidence
 `DERIVATION.md` (this folder). `work/A4_strip_reduction/strip_formulas.py` (`check`: both edge identities equal the
 exact DP at 322 states; the edge-B closed form, the Q recursion and the Q bound: 690 exact checks; `scan_np 600`:
 float screen). `work/A4_strip_reduction/edgeA_symbolic.py` (sympy identities, output in LOG.md and
-`edgeA_symbolic_output.txt`).
+`edgeA_symbolic_output_n16.txt`). `work/A4_strip_reduction/edgeB_general.py` (general-rate edge-B identity, 372 exact
+checks).
 
 ## Verification
 Identities checked exactly against the full DP (a different computation). The induction for edge B was written by
@@ -46,7 +51,7 @@ review and the S15 gap (Jacobson et al. 2012 not read).
 
 ## Provenance
 Agent session 2026-10-03 (PS-L023 research agent). Reproduce: `cd work/A4_strip_reduction && python3
-strip_formulas.py check && python3 strip_formulas.py scan_np 600 && python3 edgeA_symbolic.py 10`. Disclosure status:
+strip_formulas.py check && python3 strip_formulas.py scan_np 600 && python3 edgeA_symbolic.py 16` (~3 min). Disclosure status:
 private.
 
 ## Promotion

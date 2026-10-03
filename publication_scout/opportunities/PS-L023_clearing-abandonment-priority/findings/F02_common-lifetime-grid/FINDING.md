@@ -15,8 +15,10 @@ rational arithmetic. 28,675,200 exact Δ values were computed in total.
 * (C)-false points (1,515): 1,502 have an exact violation in D. The first violating state (by n1+n2) is (1,1) for all
   1,318 points with C2 false, on an edge min(n1,n2) ≤ 2 for 177 points, and in the interior for 7. The remaining 13
   are boundary points with C1 violated by 1% and slow type-1 service (µ1 ∈ {1/8, 1/4, 1/3}); their violations lie
-  outside D. They exist by F04, and certified witness states are listed in `G_N80_L800_summary.json` where the search
-  for B(n) < 0 terminated.
+  outside D. For 11 of them a witness on the edge n2 = 1 was found with F07's edge formula and confirmed by the
+  rigorous arb DP on the edge strip, at states (1258,1) … (93652,1) with Δ ≈ −5e−6 … −4e−8 (`G_N80_L800_summary.txt`).
+  The 2 points with µ1 = 1/8 and µ2 ∈ {1/4, 1/3} have no witness with n ≤ 10^5, because Q(n) converges like
+  n^(−µ2/γ). Their violation follows from F04 (proof draft), not from a computed certificate.
 
 This is a statement about a finite domain and a finite parameter grid. It is not evidence about states outside D.
 Asymptotically, Δ(1,n) on the C1 boundary tends to 0 from above (F06), so a large-state counterexample cannot be
@@ -25,13 +27,14 @@ excluded by this computation.
 ## Evidence
 `work/A1_exact_dp/run_grid.py G 80 800` (954 s on one core); raw results `work/A1_exact_dp/results/G_N80_L800.jsonl`
 (one JSON line per point with exact (C) margins, number of negative and zero Δ, first violation with its exact value,
-minimum Δ and its location); summary `G_N80_L800_summary.json` (copied here).
+minimum Δ and its location); summaries `G_N80_L800_summary.json` and `G_N80_L800_summary.txt` (copied here).
 
 ## Verification
 * The DP was validated on Table 1 and Theorem 1 (F01). The independent verifier (different algorithm) agrees with it
   exactly on 120 random points, 1,870 states (`verification/cross_check.py`).
-* Spot re-verification of grid points by the independent verifier: see `verification/grid_spot_certificates.json`
-  (verifier output in LOG.md).
+* Spot re-verification by the independent verifier: 60 certificates drawn from the G, W and O grids (tightest (C)-true
+  points and ties on 8×8 boxes; (C)-false first violations) all pass, 2,328 states, 0 failures
+  (`verification/grid_spot_certificates.json`, output `verification/grid_spot_verification_output.txt`).
 * Correlated-verification caveat: all code was written by the same model family.
 
 ## Novelty

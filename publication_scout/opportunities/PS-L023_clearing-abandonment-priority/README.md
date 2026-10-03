@@ -26,10 +26,11 @@ asymptotics into closed forms that can be proved and then checked exactly agains
 * **F04 (`PROOF_DRAFT`): Conjecture 1(i) holds.** Elementary proof via Δ(1,n) ≤ w1 − w2 L(n) with
   L(n) → µ2/µ1. Not yet red-teamed or expert-reviewed.
 * **F07 (`PROOF_DRAFT` + finite):** for γ1 = γ2 both edges reduce to explicit sequences. (ii) is proved on the edge
-  n2 = 1. On the edge n1 = 1 it is proved for n1 = 1, n2 ≤ 10 and all parameters (symbolic), and screened to n2 = 600.
+  n2 = 1. On the edge n1 = 1 it is proved for n2 ≤ 16 and all parameters (symbolic), and screened to n2 = 600.
+  For general rates the edge-B value has a closed form that reproduces the published γ1 > γ2 counterexample at (10,1).
 * **F02, F03, F05 (`VERIFIED_FINITE_RESULT`):** exact grids with 0 counterexamples to (ii) and to observation O1:
   γ1 = γ2 (3,090 points, box 80² plus edges to 800), w1 = w2 (2,457 points, box 60² plus edges to 300), and w1 ≥ w2,
-  µ1 ≥ µ2 (2,487 points).
+  µ1 ≥ µ2 (2,470 points).
 * **F06:** seeded random rational points on or just inside the (C) boundary, screened in float64 with exact
   re-checks. No counterexample.
 * **F01 (`REPRODUCED_BASELINE`):** Table 1 and Theorem 1 reproduced exactly, including where the published
@@ -43,9 +44,9 @@ asymptotics into closed forms that can be proved and then checked exactly agains
 | F02 | VERIFIED_FINITE_RESULT | (ii), γ1 = γ2: no counterexample on 3,090 exact grid points |
 | F03 | VERIFIED_FINITE_RESULT | (ii), w1 = w2 (AZR 2008 conjecture): no counterexample on 2,457 exact grid points |
 | F04 | PROOF_DRAFT | Conjecture 1(i) (necessity) holds; explicit witnesses (1, n*) |
-| F05 | VERIFIED_FINITE_RESULT | observation O1 (w1 ≥ w2, µ1 ≥ µ2 ⇒ (C) sufficient): no counterexample on 2,487 points |
+| F05 | VERIFIED_FINITE_RESULT | observation O1 (w1 ≥ w2, µ1 ≥ µ2 ⇒ (C) sufficient): no counterexample on 2,470 points |
 | F06 | OBSERVED_PATTERN | random rational boundary search: no counterexample; Δ(1,n) → 0⁺ on the C1 boundary |
-| F07 | PROOF_DRAFT | γ1 = γ2: edge reduction; (ii) proved on the edge n2 = 1, symbolic for edge n1 = 1 with n2 ≤ 10 |
+| F07 | PROOF_DRAFT | γ1 = γ2: edge reduction; (ii) proved on the edge n2 = 1, symbolic for edge n1 = 1 with n2 ≤ 16 |
 
 ## Next gate
 A red-team session on F04 and F07, with an explicit-constant Lemma E. Then edge A for all n (a betweenness invariant

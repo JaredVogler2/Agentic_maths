@@ -20,7 +20,8 @@ summary `W_N60_L300_summary.json` (copied here).
 
 ## Verification
 Same DP as F02, validated in F01. Cross-checked against the independent verifier on random points
-(`verification/cross_check.py`) and on spot certificates drawn from this grid (`verification/grid_spot_certificates.json`).
+(`verification/cross_check.py`) and on spot certificates drawn from this grid (`verification/grid_spot_certificates.json`;
+60 certificates over the three grids, 0 failures).
 Correlated-verification caveat: same model family.
 
 ## Novelty

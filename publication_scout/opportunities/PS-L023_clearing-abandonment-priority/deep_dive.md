@@ -69,10 +69,12 @@ min(n1, n2) ≤ 1 (their Prop. 7) and when γi ≥ µi-type conditions hold (the
 contexts. This is a statement about the conjecture being open. It is not a novelty claim for anything computed here.
 
 ## 3. Feasibility pilot and attacks (2026-10-03)
-Total compute today: about 1 CPU-hour on one core (exact grids ~45 min; everything else seconds to minutes).
+Total compute today: about 1 CPU-hour on one core. The exact grids took ~33 min (954 + 659 + 355 s). A first exact
+witness search was killed after ~17 min and redone in ball arithmetic in ~1 min. The symbolic check took ~3 min;
+everything else ran in seconds.
 * **A1 exact DP** (`work/A1_exact_dp/clearing_dp.py`): the optimal-index recursion in gmpy2 rationals. It costs
   0.01–0.3 s for a 100×100 box with small-denominator parameters. It reproduces Table 1 exactly and agrees with
-  Theorem 1 at 220 homogeneous points (F01). Grids G, W, O cover 8,129 parameter points (F02, F03, F05).
+  Theorem 1 at 220 homogeneous points (F01). Grids G, W, O cover 8,017 distinct parameter points and 51,142,320 exact Δ values (F02, F03, F05).
 * **Independent verifier** (`verification/verify_independent.py`): SP1 policy evaluation with the paper's
   service-period transition law, an inclusion–exclusion closed form, in Python `Fraction`. It is a different
   algorithm and shares no code with A1. Cross-check: 120 random points, 1,870 exact comparisons, 0 mismatches.
@@ -82,7 +84,9 @@ Total compute today: about 1 CPU-hour on one core (exact grids ~45 min; everythi
   just inside the (C) boundary, screened in float64 (box 30² plus strips to n = 2000), every flagged point re-checked
   exactly (F06).
 * **A4 edge reduction** (`work/A4_strip_reduction/`): for γ1 = γ2 the two edges n1 = 1 and n2 = 1 reduce to explicit
-  one-variable sequences (F07). A float scan of their suprema against the (C) threshold is part of F07.
+  one-variable sequences (F07). The edge n2 = 1 is proved by induction on a first-order recursion. The edge n1 = 1 is
+  proved symbolically for n ≤ 16 and all parameters (31 identities) and screened in float64 for n ≤ 600 over 380
+  (µ1, µ2) pairs.
 Pilots are exploratory; only the exact computations count as results.
 
 ## 4. Scores (0–5, each with one evidence sentence)
@@ -93,7 +97,7 @@ Pilots are exploratory; only the exact computations count as results.
 | Significance / impact if correct | 5 | F04 answers Conjecture 1(i), a part named in print by Chen–Gayon–Lemaire (OR 71(5), 2023, §3), and F07 settles (ii) on the edge n2 = 1 for γ1 = γ2. (i) is the easier half; full (ii) remains open. |
 | Agent comparative advantage | 4 | The exact DP made the asymptotic mechanism visible within hours. F04 and F07 came from explicit formulas checked exactly against the DP at hundreds of states. Proving (ii) in the interior needs a structural idea. |
 | Verification strength | 4 | Exact rational certificates checked by a second algorithm (0 mismatches on 1,870 comparisons), symbolic identities, and short elementary proofs. The proofs still need human review. |
-| Compute feasibility | 5 | Every result ran on one core: three exact grids of 8,034 points (~45 min in total), everything else in seconds. |
+| Compute feasibility | 5 | Every result ran on one core: three exact grids of 8,017 points (~33 min in total), everything else in seconds to minutes. |
 | Data accessibility | 5 | Synthetic model; no data needed. |
 | Time to first falsifiable result | 5 | Table 1 was reproduced exactly within the first hour of the run. |
 | Path to minimum publishable unit | 4 | A note giving (i), the γ-common edge results and exact verification of (ii) is publishable without a full proof of (ii); F04 and F07 are separable findings. |
@@ -120,7 +124,7 @@ lead is a reasonable but not ideal high-ceiling target. Not added to the shortli
 decides.
 
 **GO** (track P; portfolio role left as `none` for the orchestrator; this run recommends `secondary`). Reason:
-conjecture part (i) has a proof draft (F04). Part (ii) holds on 8,034 exact grid points and 4,000 random rational
+conjecture part (i) has a proof draft (F04). Part (ii) holds on 8,017 exact grid points and 4,000 random rational
 boundary points with no counterexample (F02, F03, F05, F06). Its γ1 = γ2 case reduces on the edges to explicit
 sequences, with one edge proved (F07). The next steps are well-defined and cheap.
 Kill criteria: (a) prior published resolution of (i) or of the γ1 = γ2 edge results → PRIOR_ART_COLLISION for that

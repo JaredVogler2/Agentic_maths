@@ -37,12 +37,16 @@ within 3 further runs → PARK the proof attempt and keep only the finite result
 holds. Next milestone: separate red-team session on F04 plus a fully written Lemma E, then a statement-fidelity check.
 Flagged for the orchestrator. This run did not change the portfolio role.
 
-**Evidence so far:** F01 (Table 1 and Theorem 1 reproduced exactly), F02/F03/F05 (exact grids, 0 counterexamples),
-F04 (proof draft), F06 (random boundary search, 0 counterexamples), F07 (edge reduction). Verifier:
+**Evidence so far:** F01 (Table 1 and Theorem 1 reproduced exactly). F02/F03/F05: exact grids of 8,017 points and
+51,142,320 exact Δ values, 0 counterexamples. F04: proof draft of (i); the bound was checked at 591 states and 4
+witnesses were confirmed by the verifier. F06: 4,000 random boundary points, 554 exact re-checks, 0 counterexamples.
+F07: edge identities exact at 322 + 690 checks; edge B proved; edge A symbolic for n ≤ 16. Spot certificates: 60
+grid certificates, 2,328 states, 0 failures. Verifier:
 `verification/verify_independent.py` (different algorithm), `verification/cross_check.py`.
 
-**Next gate:** red-team F04 in a separate session and write Lemma E with explicit constants; then try to prove the
-two edge inequalities of F07 (γ1 = γ2). Done when F04 survives the red team (level 4) or is falsified.
+**Next gate:** red-team F04 and F07 in a separate session (write Lemma E with explicit constants; re-derive the
+edge-B induction). Then prove edge A for all n (γ1 = γ2), and check the general-rate edge-B formula noted in
+F07/DERIVATION.md. Done when F04/F07 survive the red team (level 4) or are falsified.
 
 **Human-only items:** expert review of F04; access to the OR version of record and Jacobson et al. 2012 (paywalled);
 authorship and AI-disclosure decision.
