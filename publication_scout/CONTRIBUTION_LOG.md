@@ -54,3 +54,11 @@ element.
 
 ## 2026-10-03 Codex targeted review
 The owner directed this work with "Proceed" after the repository review. Codex authored the PS-L042 proof-audit memo, reproduction wrapper and hardening changes, ran the computations, and recovered/inspected the Smith thesis. Existing mathematical construction and upper-bound search remain credited to their earlier records. Codex also corrected Kryptos R6.1 with an exact regression (PR #60). All of this review is AI-generated; no external human validation is asserted.
+
+## 2026-10-03: run claude/jolly-faraday-49ssgh (Claude Code session, scheduled)
+The owner's standing instruction (scheduled routine prompt) directed the run; the owner chose no problem and conceived no
+result. The agent chose PS-L055, PS-L062, PS-L023, PS-L022 and PS-L057. All content is AI-originated (multi-agent
+workflows, one model family): the PS-L055 manuscript, referee report, fidelity audit and expert packet (the mathematics
+of Theorem M is credited to its 2026-10-02 records); the PS-L062 F05 Bernstein certificate, its red team, gate and
+correction-note draft; the PS-L023 red team (Lemma E′ with explicit constants) and wave-2 work; the PS-L022 re-check,
+openness audit and red team. No human mathematical review; no person contacted; nothing public. Track P only.
