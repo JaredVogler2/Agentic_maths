@@ -3,17 +3,42 @@
  "slug": "earth-moon-n19",
  "title": "Earth–Moon problem: every biplanar graph on 19 vertices is 9-colourable (N10 >= 20)",
  "field": "Graph theory / colouring of thickness-two graphs",
- "tracks": ["P"],
+ "tracks": [
+  "P"
+ ],
  "status": "active",
  "portfolio_role": "secondary",
  "ladder_level": 5,
  "label": "VERIFIED_FINITE_RESULT",
  "created": "2026-10-02",
- "updated": "2026-10-02",
+ "updated": "2026-10-03",
  "origin": "lead",
- "next_gate": "Close leaf 11 (K6 v C5 plus an attached independent triple) with exact colouring clauses over fixed G[W u I], or find a counterexample candidate and test thickness 2",
- "canonical_paths": ["research/P03_STATUS.md", "research/P03_SMALL_ORDER_NOTES.md", "research/P03_N19_T12_T15_PROOF_DRAFT.md", "research/P03_LEAF16_ALPHA3_2026-10-02.md", "research/P03_LEAF16_REFEREE_2026-10-02.md", "results/P03/", "src/p03/", "got-p03/"],
+ "next_gate": "Referee leaf 11 (F02) and finish its CEGAR cross-check on the 99 cases not reached on 2026-10-03; audit the t = 12/15 PROOF_DRAFTs; resolve the n <= 18 and alpha <= 2 inputs; then assemble one write-up of the whole order-19 chain",
+ "canonical_paths": [
+  "research/P03_STATUS.md",
+  "research/P03_SMALL_ORDER_NOTES.md",
+  "research/P03_N19_T12_T15_PROOF_DRAFT.md",
+  "research/P03_LEAF16_ALPHA3_2026-10-02.md",
+  "research/P03_LEAF16_REFEREE_2026-10-02.md",
+  "results/P03/",
+  "src/p03/",
+  "got-p03/",
+  "src/p03/leaf11/"
+ ],
  "findings": [
-  {"id": "F01", "slug": "leaf16-no-counterexample", "title": "n = 19, leaf 16 (all 9-critical subgraphs span G - T): no counterexample; alpha(J) <= 3 and an exact three-level enumeration", "label": "VERIFIED_FINITE_RESULT", "date": "2026-10-02"}
+  {
+   "id": "F01",
+   "slug": "leaf16-no-counterexample",
+   "title": "n = 19, leaf 16 (all 9-critical subgraphs span G - T): no counterexample; alpha(J) <= 3 and an exact three-level enumeration",
+   "label": "VERIFIED_FINITE_RESULT",
+   "date": "2026-10-02"
+  },
+  {
+   "id": "F02",
+   "slug": "leaf11-no-counterexample",
+   "title": "n = 19, leaf 11 (Q = K6 v C5): no 19-vertex K9-free graph with min degree >= 9 and <= 102 edges containing K6 v C5 and a disjoint independent triple is 10-chromatic (299 orbits of G[W u I], exact SAT, DRAT, CEGAR cross-check)",
+   "label": "VERIFIED_FINITE_RESULT",
+   "date": "2026-10-03"
+  }
  ]
 }

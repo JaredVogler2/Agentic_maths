@@ -1,0 +1,18 @@
+/home/user/Agentic_maths/publication_scout/opportunities/PS-L033_wang-cheng-l-order/work/A2_global_pairs/global_scan.py:11: RuntimeWarning: overflow encountered in expm1
+  return np.log(-np.expm1(-x)).sum(0) + np.log((rates[:, None] / np.expm1(x)).sum(0))
+/home/user/Agentic_maths/publication_scout/opportunities/PS-L033_wang-cheng-l-order/work/A2_global_pairs/global_scan.py:11: RuntimeWarning: divide by zero encountered in log
+  return np.log(-np.expm1(-x)).sum(0) + np.log((rates[:, None] / np.expm1(x)).sum(0))
+/home/user/Agentic_maths/publication_scout/opportunities/PS-L033_wang-cheng-l-order/work/A2_global_pairs/global_scan.py:21: RuntimeWarning: invalid value encountered in subtract
+  drop = (np.maximum.accumulate(d) - d).max() / max(np.ptp(d), 1e-300)
+{"n": 6, "seed": 31, "pairs_tested": 142038, "secs": 100, "worst_relative_drop": 1.016943343899883e-06, "lam": [1.0, 2.5335062025906234, 5.736155345527386, 5.778962919097157, 132.98169769008305, 29066.553983387705], "mu": [1.000082457163836, 2.5335886597544595, 5.73607288836355, 5.778880461933321, 132.98169769008305, 29066.553983387705], "vs": [[1, 1, -1, -1, 0, 0]], "c": [8.245716383608086e-05]}
+/home/user/Agentic_maths/publication_scout/opportunities/PS-L033_wang-cheng-l-order/work/A2_global_pairs/global_scan.py:11: RuntimeWarning: overflow encountered in expm1
+  return np.log(-np.expm1(-x)).sum(0) + np.log((rates[:, None] / np.expm1(x)).sum(0))
+/home/user/Agentic_maths/publication_scout/opportunities/PS-L033_wang-cheng-l-order/work/A2_global_pairs/global_scan.py:11: RuntimeWarning: divide by zero encountered in log
+  return np.log(-np.expm1(-x)).sum(0) + np.log((rates[:, None] / np.expm1(x)).sum(0))
+/home/user/Agentic_maths/publication_scout/opportunities/PS-L033_wang-cheng-l-order/work/A2_global_pairs/global_scan.py:21: RuntimeWarning: invalid value encountered in subtract
+  drop = (np.maximum.accumulate(d) - d).max() / max(np.ptp(d), 1e-300)
+{"n": 7, "seed": 31, "pairs_tested": 120371, "secs": 100, "worst_relative_drop": 1.3565733521459308e-07, "lam": [1.0, 1.9194147356267126, 4.593863026251819, 6.3315974209544015, 14.85966270716946, 130.09444012667754, 46642.63458609473], "mu": [1.0038221456339198, 1.9194147356267126, 4.5900408806179, 6.3315974209544015, 14.85966270716946, 130.09444012667754, 46642.63458609473], "vs": [[1, 0, -1, 0, 0, 0, 0]], "c": [0.003822145633919852]}
+/home/user/Agentic_maths/publication_scout/opportunities/PS-L033_wang-cheng-l-order/work/A2_global_pairs/global_scan.py:11: RuntimeWarning: overflow encountered in expm1
+  return np.log(-np.expm1(-x)).sum(0) + np.log((rates[:, None] / np.expm1(x)).sum(0))
+{"n": 8, "seed": 31, "pairs_tested": 113146, "secs": 100, "worst_relative_drop": 1.2639053933319598e-07, "lam": [1.0, 12.436189335725448, 16.86018330928862, 22.40608266510217, 24.859099072184502, 69.17188223576656, 100.31826442859398, 197.68854905198472], "mu": [1.000000072302723, 12.43618940802817, 16.86018338159134, 22.40608266510217, 24.85909899988178, 69.17188216346383, 100.31826435629125, 197.68854905198472], "vs": [[1, 1, 1, 0, -1, -1, -1, 0]], "c": [7.230272285684126e-08]}
+CHAIN_DONE
