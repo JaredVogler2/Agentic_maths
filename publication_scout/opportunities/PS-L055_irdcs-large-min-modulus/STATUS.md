@@ -28,3 +28,7 @@ certificates; independent re-implementation (166 t ≤ 500); t-independent plan 
 | date | from → to | why (evidence) |
 |---|---|---|
 | 2026-10-02 | 0 → 7 | Theorem M proved and verified; agent red-team clean |
+
+
+## Codex continuation, 2026-10-02
+Level remains 7. F02: two additional length families, finite plan hypotheses checked exactly and 102 parameters per family checked from the definition. Six attempts at stronger asymptotic ratios timed out; none proves impossibility. Novelty and human-review gates remain. MathOverflow access succeeded using the direct answer URL; see literature/2026-10-02-codex-audit.md.

@@ -35,3 +35,10 @@ MathOverflow and some publisher sites are not reachable from the agent environme
 1. Citation search for MPS (1) prior answers; in parallel, PS-L056 leaf 11 (plan in `research/P03_LEAF16_ALPHA3_2026-10-02.md`).
 2. Lean formalisation of Theorem M.
 3. Phase 1 discovery intake per the program brief.
+
+
+## Latest continuation: Codex, 2026-10-02 America/New_York
+Branch research/2026-10-02-mps-extension; research and audit completed, integration tracked by its PR.
+PS-L055 F02 adds lengths 61t and 65t, with minima (31t+1)/2 and (33t+1)/2. Level remains 7; no efficiency improvement or standalone novelty claim. Six better-ratio searches returned UNKNOWN. Exact plan and definition checks pass.
+MathOverflow answer 499017 is reachable through its direct answer URL; the full citation audit is still outstanding.
+Other portfolio states above are unchanged. Highest-value next tasks remain novelty audit, Lean gadget formalization and P03 leaf 11. Open governance PR #134 was inspected but not merged by this block.
