@@ -19,6 +19,7 @@ correlated evidence, not independent human verification.
 | date (UTC) | agent / session | generated |
 |---|---|---|
 | 2026-09-27 | publication-scout session, branch `claude/relaxed-euler-glw42o` | repository audit and `REPO_LESSONS.md`; workspace skeleton |
+| 2026-10-03 | scheduled run `claude/jolly-faraday-jywcwv` (session_01XFgfegbKkgqnYHnHNqU61L) | PS-L077 (Clar-bound counterexamples, sweep v ≤ 112, red team), PS-L066 (exact B&B for K-stage designs; F03/F04 corrections), PS-L056 F02 (leaf 11), PS-L033 (PARK); all problem choices, code and verification agent-generated; the problems were posed by the cited published authors, not by the owner |
 
 ## External human collaborators
 
@@ -39,3 +40,13 @@ None yet. No person has been contacted. Outreach requires explicit authorization
 
 ## 2026-10-02: Codex continuation
 Jared directed a live review of Agentic_maths and Agentic_solvers and continued discovery. This Codex assistant adapted the existing coarse-plan search, found the 61t/65t plans, wrote the independent plan/definition checkers, derived their gadget-based proof application, and performed the targeted literature check. Existing gadget lemmas and generators are credited to the earlier repository work. No human mathematical review occurred, and no claim of human conception of the new plans is made. Unlike the earlier blanket description, this entry is Codex work, not a Claude Code session.
+
+## 2026-10-03: run claude/jolly-faraday-mlkaa9 (Claude Code session, scheduled)
+The owner's standing instruction (scheduled routine prompt) directed the run; the owner chose no problem and conceived no
+result. The agent chose leads PS-L039, PS-L042, PS-L034 (PS-L044 not started: usage cap). All mathematical content is
+AI-originated (multi-agent workflow, one model family): PS-L039 F03 (the simplified dual LP of arXiv:2604.19851 has value
+1/(k+1); its weak-duality implication is invalid), F04 (no dimension-4 election with ≤ 7 candidates, Farkas-tree
+certificates), F05 (cyclic class m ≤ 10); PS-L042 Lemma C (First-Fit on interval graphs ⇔ supported column words), F02
+(FF(3) ≤ 7) and F03 (FF(4) ≤ 11, so FF(4) = 11); PS-L034 F02–F04 (certified reproductions, exhaustive small-L search,
+gap 11/10 instance). No human mathematical review yet; no person contacted; nothing public. Track P only; no invention
+element.

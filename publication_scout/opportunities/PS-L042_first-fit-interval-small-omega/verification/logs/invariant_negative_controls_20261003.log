@@ -1,0 +1,43 @@
+--- C1 delete line 1 of 7057 (w=3,k=8)
+FAIL (II) successor missing (state 2, T=152)
+exit=1
+--- C1 delete line 2 of 7057 (w=3,k=8)
+FAIL (II) successor missing (state 2, T=88)
+exit=1
+--- C1 delete line 3 of 7057 (w=3,k=8)
+FAIL (II) successor missing (state 2, T=56)
+exit=1
+--- C1 delete line 1000 of 7057 (w=3,k=8)
+FAIL (II) successor missing (state 1000, T=112)
+exit=1
+--- C1 delete line 7057 of 7057 (w=3,k=8)
+FAIL (I) start state missing T=1
+exit=1
+--- C2 add accepting state
+FAIL (III) accepting state in invariant
+exit=1
+--- C3 w3k8 file checked as w=3,k=7
+BAD LINE
+exit=1
+--- C4 w3k8 file checked as w=4,k=8
+FAIL (I) start state missing T=15
+exit=1
+--- C5 empty invariant
+FAIL (I) start state missing T=1
+exit=1
+--- C6 delete line 2437001 (w=4,k=12)
+FAIL (II) successor missing (state 1920755, T=1808)
+exit=1
+--- C7 w4k12 file checked as w=4,k=11
+BAD LINE
+exit=1
+--- genuine w=3,k=8
+w=3 k=8 INVARIANT OK: start states checked=92, transitions checked=41022, states=7057 -> no wall with colour 8 and clique <= 3
+--- C8 full closure of w=3,k=7 (ACCEPT instance) as invariant
+FAIL (III) accepting state in invariant
+--- C9 same with accepting states removed
+FAIL (II) successor missing (state 81, T=19)
+--- C10 closure of w=3,k=8 recomputed by closure_dump.py (independent of ffauto), must be OK
+w=3 k=8 INVARIANT OK: start states checked=92, transitions checked=41022, states=7057 -> no wall with colour 8 and clique <= 3
+sorted-equal to ffauto invariant:
+IDENTICAL

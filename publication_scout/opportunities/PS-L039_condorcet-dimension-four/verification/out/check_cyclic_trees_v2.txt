@@ -1,0 +1,23 @@
+== cyc_k2_m5
+[v2] m=5 k=2: tree VALID; internal nodes=3, certificate leaves=7, each certificate checked on all 120 full rankings => no rotation-invariant profile on 5 candidates has Condorcet dimension >= 3
+[v2] negative controls: 12/12 mutated trees rejected
+elapsed 0s
+== cyc_k2_m6
+[v2] m=6 k=2: tree VALID; internal nodes=10, certificate leaves=31, each certificate checked on all 720 full rankings => no rotation-invariant profile on 6 candidates has Condorcet dimension >= 3
+[v2] negative controls: 12/12 mutated trees rejected
+elapsed 0s
+== cyc_k3_m8
+[v2] m=8 k=3: tree VALID; internal nodes=5, certificate leaves=21, each certificate checked on all 40320 full rankings => no rotation-invariant profile on 8 candidates has Condorcet dimension >= 4
+[v2] negative controls: 12/12 mutated trees rejected
+elapsed 0s
+== cyc_k3_m9
+[v2] m=9 k=3: tree VALID; internal nodes=7, certificate leaves=36, each certificate checked on all 362880 full rankings => no rotation-invariant profile on 9 candidates has Condorcet dimension >= 4
+  mutation mode 3 ACCEPTED (inspect: may be semantically equivalent)
+[v2] negative controls: 11/12 mutated trees rejected
+elapsed 2s
+== cyc_k3_m10
+[v2] m=10 k=3: tree VALID; internal nodes=5, certificate leaves=31, each certificate checked on all 3628800 full rankings => no rotation-invariant profile on 10 candidates has Condorcet dimension >= 4
+[v2] negative controls: 12/12 mutated trees rejected
+elapsed 22s
+[v2] candidate work/A4_cyclic_profiles/cyc_k2_m7.json.candidate.json: m=7, 14 distinct rankings (weights exact), rotation-invariant=True; 21/21 2-sets overthrown (threshold >= 1/2); 0 3-sets overthrown
+[v2] candidate has Condorcet dimension >= 3 (k+1 with k=2)

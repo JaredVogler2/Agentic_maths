@@ -1,0 +1,93 @@
+
+3 Computational experiments
+
+To demonstrate the feasibility and efficiency of our proposed model, it has been implemented
+on many fullerene isomers. We obtained the Clar numbers for all isomers of fullerenes C24-
+C70 and 3500 isomers of each fullerenes C72-C300 from our model using CPLEX 12.6 under
+Matlab (R2013 a) on an Intel Pentium Core i2 CPU running at 2.2 GHz with 4 KB cache and
+4 GB RAM under the Windows 7 operating system (64-bit). The results for C24-C70 are
+reported in table 1.
+   In table 1, column ‘min’ is the minimum Clar number over all isomers of fullerene graph.
+Similarly, column ‘max’ represents the maximum Clar number over all isomers of fullerene
+graph. Column ‘average time’ is average CPU time for computing the Clar number over all
+isomers of fullerene graph.
+                                                   -699-
+
+                                      Number                                average
+                         Fullerene   of isomers     Max         Min       time (sec.)
+                           C24           1           2           2          0.001
+                           C26           1           1           1          0.015
+                           C28           2           2           1          0.015
+                           C30           3           2           1          0.016
+                           C32           6           2           2          0.023
+                           C34           6           3           2          0.029
+                           C36          15           4           2          0.028
+                           C38          17           3           2          0.030
+                           C40          40           4           2          0.032
+                           C42          45           5           3          0.039
+                           C44          89           4           3          0.038
+                           C46          116          5           3          0.043
+                           C48          199          6           3          0.047
+                           C50          271          5           3          0.048
+                           C52          437          6           4          0.048
+                           C54          580          7           4          0.055
+                           C56          924          6           4          0.055
+                           C58         1205          7           5          0.070
+                           C60         1812          8           4          0.072
+                           C62         2385          7           5          0.078
+                           C64         3465          8           5          0.077
+                           C66         4478          9           5          0.085
+                           C68         6332          8           4          0.089
+                           C70         8149          9           6          0.151
+
+                   Table 1. The Clar number for fullerenes isomers C24-C70
+
+  Since there are too many isomers for each fullerene  ,  ≥ 72 , we obtained the Clar
+numbers for 3500 isomers of each fullerenes C72-C300. The results are reported in Table 2.
+
+
+                           average                              average                             average
+ Fullerene   max   min                 Fullerene   max    min              Fullerene    max   min
+                            time                                 time                                time
+   C72       10    6        0.162       C150       23     18    0.787        C226       35    29    2.421
+   C74       9     6        0.157       C152       22     18    0.827        C228       36    29    2.495
+   C76       10    6        0.146       C154       23     19    0.859        C230       35    29    2.930
+   C78       11    6        0.165       C156       24     19    0.855        C232       36    30    3.096
+   C80       10    6        0.190       C158       23     19    0.953        C234       37    30    2.677
+   C82       11    7        0.197       C160       24     19    0.961        C236       36    30    3.113
+   C84       12    7        0.222       C162       25     20    0.909        C238       37    31    2.691
+   C86       11    7        0.245       C164       24     20    0.997        C240       38    31    2.938
+   C88       12    8        0.244       C166       25     20    0.972        C242       37    31    3.302
+   C90       13    8        0.245       C168       26     21    1.003        C244       38    31    3.871
+   C92       12    8        0.281       C170       25     21    1.047        C246       38    32    3.191
+   C94       13    9        0.286       C172       26     21    1.174        C248       38    32    3.829
+   C96       14    9        0.297       C174       26     21    1.081        C250       39    32    3.799
+                                             -700-
+
+  C98        13     9    0.330      C176      26   22     1.290       C252     40    33    3.446
+  C100       14     10   0.342      C178      27   22     1.250       C254     39    33    3.620
+  C102       14     10   0.353      C180      28   22     1.265       C256     40    33    4.163
+  C104       14     10   0.414      C182      27   23     1.242       C258     41    33    4.625
+  C106       15     11   0.420      C184      28   23     1.364       C260     40    34    4.238
+  C108       16     11   0.395      C186      29   23     1.234       C262     41    34    4.393
+  C110       15     11   0.422      C188      28   23     1.412       C264     42    34    4.473
+  C112       16     12   0.432      C190      29   24     1.514       C266     41    35    4.523
+  C114       17     12   0.453      C192      30   24     1.539       C268     42    35    5.267
+  C116       16     12   0.485      C194      29   24     1.553       C270     42    35   187.127
+  C118       17     13   0.520      C196      30   25     1.638       C272     42    36    14.319
+  C120       18     13   0.507      C198      31   25     1.555       C274     42    36    45.758
+  C122       17     13   0.560      C200      30   25     1.661       C276     44    36    26.893
+  C124       18     14   0.576      C202      31   25     1.662       C278     42    36   102.866
+  C126       19     14   0.532      C204      32   26     1.797       C280     44    37    29.189
+  C128       18     14   0.603      C206      31   26     1.681       C282     44    37   195.805
+  C130       19     15   0.590      C208      32   26     1.930       C284     44    37    86.838
+  C132       20     15   0.590      C210      32   27     1.936       C286     44    37   389.084
+  C134       19     15   0.623      C212      32   27     2.212       C288     46    38    51.083
+  C136       20     16   0.678      C214      33   27     1.953       C290     44    38    23.667
+  C138       20     16   0.673      C216      34   27     2.192       C292     46    38    99.778
+  C140       20     16   0.749      C218      33   28     2.217       C294     46    39    95.154
+  C142       21     17   0.745      C220      34   28     2.143       C296     46    39   141.220
+  C144       22     17   0.718      C222      35   28     2.153       C298     46    39   237.279
+  C146       21     17   0.735      C224      34   29     2.454       C300     48    40    41.816
+  C148       22     18   0.778
+

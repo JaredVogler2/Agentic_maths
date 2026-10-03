@@ -1,0 +1,17 @@
+=== C60 Ih control (published C=8)  v=60  spiral=[1, 7, 9, 11, 13, 15, 18, 20, 22, 24, 26, 32]  claimed C=8
+  fullerene OK: cubic, 3-connected, planar, faces 12 pentagons + 20 hexagons (= v/2-10 = 20); embedding faces == spiral faces
+  pentagon adjacencies=0  |Aut|=120
+  #spirals found=360 (of 360 starts); canonical spiral=[1, 7, 9, 11, 13, 15, 18, 20, 22, 24, 26, 32]; matches input: True
+  ENUM: resonant sets per size {0: 1, 1: 20, 2: 160, 3: 660, 4: 1510, 5: 1912, 6: 1240, 7: 320, 8: 5}; max size (cap C+1=9) = 8
+  SAT: cover with >= 8: True (model check True); with >= 9: False
+  Kekule count = 12500
+  C=8  (v-20)/10=4.0  violates: False   VERDICT=CONFIRMED  [5.4s]
+=== C70 D5h control (published C=9)  v=70  spiral=[1, 7, 9, 11, 13, 15, 27, 29, 31, 33, 35, 37]  claimed C=9
+  fullerene OK: cubic, 3-connected, planar, faces 12 pentagons + 25 hexagons (= v/2-10 = 25); embedding faces == spiral faces
+  pentagon adjacencies=0  |Aut|=20
+  #spirals found=420 (of 420 starts); canonical spiral=[1, 7, 9, 11, 13, 15, 27, 29, 31, 33, 35, 37]; matches input: True
+  ENUM: resonant sets per size {0: 1, 1: 25, 2: 255, 3: 1355, 4: 3940, 5: 5958, 6: 4715, 7: 2065, 8: 375, 9: 25}; max size (cap C+1=10) = 9
+  SAT: cover with >= 9: True (model check True); with >= 10: False
+  C=9  (v-20)/10=5.0  violates: False   VERDICT=CONFIRMED  [25.4s]
+NEG control: claimed C(C60)=7 -> found resonant set of size 8 -> claim rejected: True
+NEG control: windup of non-fullerene spiral raises: yes: SpiralError multi-edge/loop
