@@ -82,13 +82,14 @@ We show by downward induction on i that on [0, T]
 and that y_i is concave and piecewise linear. For i = n this holds, since y_n is linear.
 
 Assume it for i+1 and put h(t) := y_{i+1}(t) − x_i − v_i t. This h is concave, and h(0) = x_{i+1} − x_i ≥ 0. By
-concavity, {t ∈ [0,T] : h(t) ≥ 0} is an interval containing 0. Let τ := sup{t : h ≥ 0 on [0,t]}.
+concavity, {t ∈ [0,T] : h(t) ≥ 0} is a closed interval [0, τ]. On (τ, T] we have h < 0.
 
-- On [0, τ), worker i is either strictly behind worker i+1, and then it walks at v_i, or it touches with
-  y'_{i+1} ≥ v_i, and then it moves at min(v_i, y'_{i+1}) = v_i. Either way y_i(t) = x_i + v_i t = w_i(t).
-- If τ < T, then worker i has caught up with worker i+1 at τ. Concavity of h, together with h ≥ 0 before τ and h < 0
-  somewhere after it (or h ≡ 0 to the right), gives right derivative h' ≤ 0 on [τ, T]. So y'_{i+1} ≤ v_i there, and the
-  blocking rule keeps worker i glued to worker i+1. Hence y_i = y_{i+1} = w_i on [τ, T].
+- On [0, τ), the right derivative of h is ≥ 0 wherever h = 0 (h stays ≥ 0 to the right). So whenever worker i touches
+  worker i+1 there, y'_{i+1} ≥ v_i, and worker i moves at min(v_i, y'_{i+1}) = v_i. Elsewhere it is strictly behind and
+  free. Hence y_i(t) = x_i + v_i t = w_i(t) on [0, τ].
+- If τ < T, then h(τ) = 0, and h < 0 just after τ, so the right derivative of h at τ is ≤ 0. By concavity it stays
+  ≤ 0 on [τ, T], so y'_{i+1} ≤ v_i there. The blocking rule therefore keeps worker i glued to worker i+1, and
+  y_i = y_{i+1} = w_i on [τ, T].
 
 Finally, w_i is the minimum of a line and a concave function, so it is concave.
 
@@ -281,9 +282,9 @@ D−1, 1+D−T and 1+D+T have only nonnegative coefficients and are nonzero, whi
 
 *Adjacent.* λ = r_1 r_3 > 1. *Opposite.* λ = −r_2, and |λ| = r_2 > 1. ∎
 
-**Where strictness is used.** The empty case needs r_3 > 1 for the argument step (it also needs the coefficients
-nonnegative). The one-zero case uses r_2 > 1 and r_1 > r_3. The opposite case needs r_2 > 1. At v = (2,1,1,1) the
-opposite multiplier is exactly −1, and Theorem A fails (Section 9).
+**Where strictness is used.** The empty case uses r_1 > r_2 > r_3 > 1 (strictly positive coefficients of (1−μ)q, and in particular r_3 > 1 in
+the equality step). The one-zero case uses r_2 > 1 and r_1 > r_3. The opposite case needs r_2 > 1. At v = (2,1,1,1) the
+opposite multiplier is exactly −1, and Theorem A fails (Section 10).
 
 ## 6. Exactness: a bounded orbit of an expanding affine map is its fixed point
 
