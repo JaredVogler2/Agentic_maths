@@ -48,3 +48,18 @@ negative results), commits, CI runs, and what is next.
 - Ladder: remains 3. F06 is a proof draft but has not yet had an independent hostile proof audit; no level inflation.
 - Next: compute lane n=22/23; theory lane enumerate <=8-cherry internal-skeleton topologies with symbolic degree-2
   path lengths and attempt a uniform five-cut-edge construction.
+
+
+### Addendum — prior-art audit and second structural reduction
+- Retrieved and read the full Bordewich-Semple 2015 SIAM JDM paper from the author's Canterbury page. Lemma 3.2 is
+  general in r, Lemma 5.2 supplies lifting from restrictions, and the Theorem 1.2 proof is already the r=4
+  separated-cherry deletion/lift/add-one-character induction. Long-Wang 2025 is the r=5 analogue. F06 is therefore
+  retained as a useful r=6 reduction, **not** a standalone novelty claim.
+- Added F07: strip taxa, suppress degree-2 internal vertices. A c-cherry tree becomes a reduced degree-{1,3} skeleton
+  with c leaves, c-2 branch vertices, 2c-3 edges and positive integer path lengths satisfying
+  n=2c+sum(l_e-1). For c<=8 there are exactly **12** unlabelled reduced topology types (counts 1,1,1,1,2,2,4 for
+  c=2..8), with at most 13 length parameters.
+- Independent regression `work/check_reduced_skeletons.py` checked the structural formulas on all 4,642 unlabelled
+  binary tree shapes n=4..18. All passed.
+- Revised next theory milestone: do not enumerate full n-leaf shapes; solve the 12 symbolic skeleton families or reduce
+  each to finite parameter exceptions.
