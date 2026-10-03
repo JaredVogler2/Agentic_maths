@@ -36,6 +36,23 @@ exist, and at k = 2 it would give alpha*_2 <= 1/3, contradicting the existence o
 3 <= m <= 7 and every 1 <= k < m; HiGHS floating optimum agrees (m <= 6). Literal-(14) reading checked at m=4, k=2.
 Correlated-verification caveat: same agent wrote proof and check.
 
+**Red team, 2026-10-03: CONFIRMED.** The red team re-fetched arXiv:2604.19851v1 and quotes eqs. (1), (10)-(15),
+Conjectures 5.1/5.2 and Table 3 verbatim in `red_team/RT_F03_2026-10-03.md`. It then wrote its own verifier without
+reading A2's code (`red_team/F03_replicator/rt_verify.py`: position-vector representation, exact Fractions, HiGHS
+threads=1, negative controls).
+
+- Items 1-3 were reproduced:
+  - exact certificates for 2 ≤ m ≤ 7 and all k < m (35147 objects);
+  - LP optima equal to 1/(k+1) for m ≤ 6;
+  - literal c ∈ C reading gives 0.
+- α* > u*_k was shown exactly for k = 1 (2/3 > 1/2), for k = 2 (α*(4,2) = 2/5 > 1/3, matching the paper's Table 3)
+  and for k = 3 (cyclic m = 7: 2/7 > 1/4).
+- Wording refinement R1: call the weak-duality *inference* invalid. Do not suggest that α ≤ 2/k is false; that
+  bound is open for k ≥ 3.
+- Extra observation O1: the paper's §5.2 premise that the LP relaxation value is independent of large Q fails for
+  m − k ≥ 2 (the value grows linearly in Q). This is not part of F03.
+- Same-model-family correlated-verification caveat applies.
+
 ## Novelty
 Read arXiv:2604.19851v1 in full (2026-10-03). Its only citing paper (2608.27653) cites it for computational evidence
 only. No erratum or v2 found on arXiv (API, 2026-10-03). Novelty class: correction of a published claim.

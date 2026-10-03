@@ -1,0 +1,62 @@
+{
+ "id": "PS-L039",
+ "slug": "condorcet-dimension-four",
+ "title": "Is there an election of Condorcet dimension 4? (certified small-m and cyclic-class stepping stones)",
+ "field": "Computational social choice / multiwinner voting",
+ "tracks": [
+  "P"
+ ],
+ "status": "parked",
+ "portfolio_role": "exploratory",
+ "ladder_level": 3,
+ "label": "VERIFIED_FINITE_RESULT",
+ "created": "2026-10-03",
+ "updated": "2026-10-03",
+ "origin": "lead",
+ "next_gate": "Run the orbit-pruned m = 8 general search split into <= 20-min jobs per depth-1 orbit representative (~40 CPU-min estimated, F06) and check the merged tree with verification/check_tree.py; red-team verdict on F04; owner decision on notifying the authors of arXiv:2604.19851 about F03",
+ "canonical_paths": [],
+ "findings": [
+  {
+   "id": "F01",
+   "slug": "dimension-four-open-as-of-20261003",
+   "title": "Existence of an election of Condorcet dimension >= 4 is open as of 2026-10-03",
+   "label": "OPEN_CONFIRMED_AS_OF_20261003",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F02",
+   "slug": "geist-dimension-three-profile-reproduced",
+   "title": "Definition-level checker reproduces Geist's 6x6 dimension-3 profile; search method rediscovers one",
+   "label": "REPRODUCED_BASELINE",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F03",
+   "slug": "simplified-dual-conjecture-trivial-and-non-implying",
+   "title": "Simplified dual conjecture of arXiv:2604.19851 has value 1/(k+1) and does not imply size-k Condorcet winning sets",
+   "label": "PROOF_DRAFT",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F04",
+   "slug": "no-dimension-four-up-to-seven-candidates-certified",
+   "title": "Every election with at most 7 candidates has a Condorcet winning set of size 3 (exact certificate)",
+   "label": "VERIFIED_FINITE_RESULT",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F05",
+   "slug": "cyclic-profiles-no-dimension-four-up-to-ten-candidates",
+   "title": "No rotation-invariant (cyclic) profile on 8, 9 or 10 candidates has Condorcet dimension >= 4; cyclic dimension-3 profile on 7 candidates",
+   "label": "VERIFIED_FINITE_RESULT",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F06",
+   "slug": "m8-general-search-incomplete",
+   "title": "General m = 8 search: no certificate yet (run killed at ~30 CPU-min); orbit pruning estimated to cut the tree ~6x, to ~2.4e4 nodes",
+   "label": "EXPERIMENTAL_SIGNAL",
+   "date": "2026-10-03"
+  }
+ ]
+}

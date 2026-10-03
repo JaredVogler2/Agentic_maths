@@ -41,7 +41,11 @@ a proof of the 2/k bound. Their §5 simplified-dual conjecture turns out trivial
 - A1 `verification/cws_checker.py`: Geist profile has dimension 3 (F02).
 - A2 `work/A2_dual_conjecture_lp/dual_lp.py`: u*_k(m) = 1/(k+1) for all 3<=m<=7 (F03), 2 s.
 - A3 `work/A3_farkas_branch_search/search2.py`: certified dimension <= 3 for m <= 7 (F04; m=7 tree in 3.5 s, 529
-  nodes); m = 8 run in progress/limited (F05). Positive control k=2 reproduces Geist at m=6.
+  nodes); m = 8 run killed at ~30 CPU-min, 15000 nodes, no tree (F06). Positive control k=2 reproduces Geist at m=6.
+- A4 `work/A4_cyclic_profiles/search_cyclic.py`: rotation-invariant profiles, m = 8, 9, 10 refuted in <= 20 s each;
+  m = 7, k = 2 cyclic dimension-3 profile; m = 11 (604800 prefix orbits) produced no output (F05).
+- A5 `work/A5_m8_orbit_pruning/knuth_orbit.py`: orbit pruning + Knuth estimator, m = 8 orbit-pruned tree ~2.4e4
+  nodes vs ~1.45e5 plain (F06).
 
 ## 4. Scores (0–5)
 | criterion | score | evidence |
@@ -65,10 +69,15 @@ sufficing), modest value of stepping stones.
 
 ## 5. Decision
 Gates: safety pass; no human data; no IP issues; licenses n/a.
-High-ceiling test: significance 5 holds; comparative advantage and compute fail.
-**Decision: PARK.** Reason: openness confirmed; the cheap stepping stones are done (F02–F04) and F03 is a genuine
-correction worth sending to the authors; the main construction question has no visible agent advantage (MILP and
-SAT groups plus AI labs searching), and certified non-existence beyond m = 8 needs a stronger symmetry/relaxation
-idea. Kill criteria: kill if m = 8 and m = 9 are certified with no structural insight emerging, or if a resolution
-appears in print. Unpark trigger: a new relaxation that makes m >= 9 certified search cheap, or a structured family
-(e.g. cyclic / Z_m-invariant profiles) where m can be pushed to 15+.
+High-ceiling test: significance 5 holds; comparative advantage and compute fail for the main question.
+Update 2026-10-03 (continuation): the cyclic class (F05) ran out at m = 10 (the m = 11 run, 604800 prefix orbits, produced no output), so milestone M2
+(structured class to m >= 12) is not met and that kill criterion is close to triggering. Orbit pruning (F06) makes the
+m = 8 general certificate look affordable (~40 CPU-min, estimate), so milestone M1 is reachable in run 2. Neither
+changes the outlook for the main question: all certified evidence (m <= 7 general, cyclic m <= 10) points to size 3
+sufficing, and no agent advantage at the m where a counterexample could live.
+**Decision: PARK.** Reason: openness confirmed; the cheap stepping stones are done (F02-F05), and F03 is a
+red-team-confirmed correction for the owner to decide on; the main construction question has no visible agent
+advantage, and the remaining computational step (m = 8 general, F06) is a ~1 CPU-hour job that adds one table row.
+Kill criteria: kill if m = 8 and m = 9 are certified with no structural insight emerging, if no symmetry class reaches
+m >= 12 in one further run, or if a resolution appears in print. Unpark trigger: owner wants the F04-F06 note, so the
+split orbit-pruned m = 8 run is scheduled, or a new relaxation that makes m >= 9 certified search cheap.

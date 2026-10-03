@@ -31,6 +31,18 @@ Completeness argument: root fixes f({0,1,2}) = 3 by renaming candidates; every i
 challengers of the chosen committee; so every map f extending the root is covered.
 Correlated-verification caveat: search and checker written by the same agent on the same day.
 
+Red team 2026-10-03 (independent replicator; did not read search2.py / check_tree.py): verdict **CONFIRMED**.
+Own checker `red_team/F04_replicator/rt_check_tree.py` (position-vector representation, all m! rankings, exact
+int64) accepts tree2_m5/m6/m7 (m=7: 390 certificates x 5040 rankings, 132 internal, 7 iso leaves); 53/54 mutated
+trees rejected (the accepted one drops a redundant row and is still valid). Aggregated rows, root WLOG, iso reuse
+(either sigma or sigma^-1 is sound; 3 iso leaves need sigma^-1), strict 2*max < sum boundary, and the m=4 reduction
+all audited as sound. Second exact methods: full enumeration of all 1024 maps at m=5 gives alpha*(5,3) = 3/10
+exactly; a differently designed DFS (pair rows only, no iso) refutes all maps at m=5 and m=6 with exact integer
+Farkas certificates; MILP gives alpha* = 1/4, 3/10, 1/3 for m=4,5,6, matching 2604.19851v1 Table 3. Note for
+Novelty: that paper's Table 3 proved (floating-point Gurobi) upper bound 0.429 < 1/2 at m=7, k=3 already implies
+the claim numerically, so "stronger or certified verification" is the correct and only novelty class. Report:
+`red_team/RT_F04_2026-10-03.md`. Same-model-family caveat applies.
+
 ## Novelty
 Zilberstein et al. (arXiv:2604.19851v1) Table 3 reports, from Gurobi with a 720 s timeout, alpha*(m=7,k=3) in
 [0.345, 0.429] (floating point, no certificate) and exact MILP values for m <= 6; Geist (2014) SAT only for fixed small n.
