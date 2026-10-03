@@ -1,5 +1,9 @@
 # Mandatory Novelty and Openness Gate
 
+> **Superseded 2026-10-02.** Autonomous and scheduled runs follow `prompts/DAILY_DISCOVERY_PROGRAM.md`. This file is
+> kept for history and as a methods reference; where it conflicts with that brief, the brief wins. Do not use its output
+> paths, labels, allocation or resume files.
+
 Run this protocol BEFORE expensive computation and AGAIN before reporting a discovery.
 
 ## 1. Freeze the statement

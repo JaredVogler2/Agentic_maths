@@ -1,5 +1,9 @@
 # P05 — Exact Congruence Covers with Minimum Modulus >= 3
 
+> **Superseded 2026-10-02.** Autonomous and scheduled runs follow `prompts/DAILY_DISCOVERY_PROGRAM.md`. This file is
+> kept for history and as a methods reference; where it conflicts with that brief, the brief wins. Do not use its output
+> paths, labels, allocation or resume files.
+
 ## Mission
 Investigate the question recorded in the computational-open-problems discussion: for every n >= 17, is there an exact cover of [n] by distinct-modulus congruence classes, each class hitting at least two interval elements, with smallest modulus m1 >= 3?
 

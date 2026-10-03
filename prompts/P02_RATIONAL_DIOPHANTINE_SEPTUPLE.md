@@ -1,5 +1,9 @@
 # P02 — Rational Diophantine Septuple
 
+> **Superseded 2026-10-02.** Autonomous and scheduled runs follow `prompts/DAILY_DISCOVERY_PROGRAM.md`. This file is
+> kept for history and as a methods reference; where it conflicts with that brief, the brief wins. Do not use its output
+> paths, labels, allocation or resume files.
+
 ## Mission
 Construct seven pairwise distinct nonzero rational numbers a1,...,a7 such that for every i<j, ai*aj+1 is a square in Q. Confirm the exact sign/positivity convention in the current authoritative problem statement before search and follow that convention.
 

@@ -1,5 +1,9 @@
 # Agentic Maths Research Lab
 
+> **Current program (2026-10-02):** `prompts/DAILY_DISCOVERY_PROGRAM.md`. Hub: `publication_scout/`. Resume at
+> `publication_scout/MASTER_STATUS.md`; index of every opportunity and finding: `publication_scout/INDEX.md`. The
+> portfolio and operating prompts below describe cycle 1 (2026-09-23) and are historical.
+
 A reproducible, agent-oriented research program for attacking **open mathematics problems that are computationally searchable and independently verifiable**.
 
 ## Objective

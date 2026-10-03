@@ -1,5 +1,9 @@
 # P01 — Find a Baillie–PSW Pseudoprime
 
+> **Superseded 2026-10-02.** Autonomous and scheduled runs follow `prompts/DAILY_DISCOVERY_PROGRAM.md`. This file is
+> kept for history and as a methods reference; where it conflicts with that brief, the brief wins. Do not use its output
+> paths, labels, allocation or resume files.
+
 ## Mission
 Find an odd **composite** integer that passes the standard Baillie–PSW probable-prime test: strong Miller–Rabin base 2 plus the strong Lucas probable-prime test using Selfridge Method A.
 
