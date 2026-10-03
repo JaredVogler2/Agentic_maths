@@ -7,13 +7,13 @@
   "P"
  ],
  "status": "active",
- "portfolio_role": "none",
- "ladder_level": 5,
+ "portfolio_role": "secondary",
+ "ladder_level": 7,
  "label": "PROOF_DRAFT",
  "created": "2026-10-03",
  "updated": "2026-10-03",
  "origin": "lead",
- "next_gate": "Level 6/7: separate red team of F08 (first integral, (star) certificate, a = b+1 continuity, kappa_n <= 0 branch); then write the combined statement (necessity (i) in general + (ii) on both edges for gamma1 = gamma2) precisely and attack the interior for gamma1 = gamma2. Owner: OR version of record + Jacobson et al. 2012",
+ "next_gate": "Level 8: novelty re-audit for the combined result (owner: OR version of record + Jacobson et al. 2012 / 2010 thesis, S15); red team F12 (strip n1 <= 2); prove Lemma M or close the two bands; C0 harvest",
  "canonical_paths": [],
  "findings": [
   {
@@ -69,6 +69,34 @@
    "id": "F08",
    "slug": "edge-a-all-n",
    "title": "gamma1 = gamma2: Conjecture 1(ii) holds on the whole edge n1 = 1 (all n2) via a first integral of the (L,U) recursion (proof draft)",
+   "label": "PROOF_DRAFT",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F09",
+   "slug": "redteam-f08-independent-dp",
+   "title": "Red team of F08 (separate session): SURVIVES; independent exact DP confirms edge A for gamma1 = gamma2 at 28,800 states (480 sets, n <= 60) plus an independent symbolic re-derivation",
+   "label": "VERIFIED_FINITE_RESULT",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F10",
+   "slug": "interior-reduction-gamma-common",
+   "title": "gamma1 = gamma2: interior of Conjecture 1(ii) reduced exactly to T(n1,n2) = B/L(n1) <= max(c0,c1); sufficient Lemma M (monotone in n2; 555,000 + 28,800 states) or, for mu1 > mu2, interchange Lemma D12 (251,100 states); five candidate lemmas refuted",
+   "label": "VERIFIED_FINITE_RESULT",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F11",
+   "slug": "redteam-f10-combined",
+   "title": "Red team of F10 and COMBINED_THEOREM.md (separate session): reduction SURVIVES an independent exact DP (160 gamma-common sets, n <= 40, 256,000 states; Lemma M at 249,600 pairs); one wording flaw (T = c1 at (1,1)) and two gaps (Lemma M => (ii) needs the sB limit for mu1 < mu2; sB a sketch)",
+   "label": "VERIFIED_FINITE_RESULT",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F12",
+   "slug": "strip-n1-2-affine-reduction",
+   "title": "gamma1 = gamma2: B(n1,n2) is affine in F08's edge-A sequence L(n2-1; b, a) for every n1 (n2-recurrence derived); Conjecture 1(ii) proved (draft) on the strip n1 <= 2 for mu1 < mu2, mu1 >= mu2 + 2gamma, and mu2 < mu1 <= mu2 + gamma with mu1 >= gamma; bands mu2 < mu1 < gamma and mu2+gamma < mu1 < mu2+2gamma open (exact to n2 = 500)",
    "label": "PROOF_DRAFT",
    "date": "2026-10-03"
   }

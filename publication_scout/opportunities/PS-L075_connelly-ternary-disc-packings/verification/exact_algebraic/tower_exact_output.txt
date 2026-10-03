@@ -1,0 +1,27 @@
+case 78: s minpoly 9*s**4 - 108*s**3 + 390*s**2 - 492*s + 169  irreducible(flint,sympy)=(True,True)  4 real roots; isolating interval width 1.5e-41, s ~ 0.54506912693327589833720576789560628
+case 78: r minpoly 9*r**4 - 180*r**3 + 174*r**2 - 36*r + 1  irreducible(flint,sympy)=(True,True)  4 real roots; isolating interval width 1.3e-41, r ~ 0.72959351463695055321724138361328957
+  s enclosure radius < 1e-1231 (flint, inside the sympy isolating interval)
+  tower: 3 quadratic extensions over Q(s); sticks: d2:(d0,d1) d3:(d2,d1) d4:(d2,d3) d5:(d3,d1) d6=d0+u:(d4,d5) d7=d5+v:(d0,d4)
+  lattice: lambda_min(Gram) >= 7.7426, max|p_i-p_j| <= 3.0491 -> translates |k|,|l| <= 2
+  packing check: 318 ordered (i,j,w) pairs in range; exact contacts (normal form 0): 30 ordered = 15 per cell; 288 certified positive (arb), min squared gap > 7.125e-04; overlaps: 0
+  contacts whose normal form was not 0 and were proved = 0 by the charpoly/factor certificate: 0 ordered []
+  density/pi alpha in [0.290167418998228351522135702816 +/- 2.86e-32];  density in [0.9115878318359455909055547 +/- 4.30e-26]
+  char poly of alpha over Q: degree 32 (0.0s)
+  factor degrees [16, 16]; minimal polynomial of alpha has degree 16
+  alpha isolated: sympy interval [0.290167418998228351522135702815971492, 0.290167418998228351522135702815971498] (width 5.3e-36), unique real root of the minpoly overlapping the arb ball; f has 10 real roots
+  |det(u,v)| = cell area: minimal polynomial degree 16, value [13.4105375194834319367120268738 +/- 4.11e-29]
+  [case 78 done in 0.9s]
+case 123: s minpoly s**11 + 39*s**10 + 164*s**9 + 540*s**8 + 1390*s**7 + 2450*s**6 + 2884*s**5 + 1644*s**4 + 89*s**3 - 769*s**2 - 176*s - 64  irreducible(flint,sympy)=(True,True)  3 real roots; isolating interval width 3.4e-41, s ~ 0.54548010918447888324506503217701053
+case 123: r minpoly 8*r**11 + 67*r**10 + 160*r**9 + 40*r**8 - 104*r**7 + 78*r**6 - 256*r**5 + 496*r**3 - 633*r**2 + 336*r - 64  irreducible(flint,sympy)=(True,True)  3 real roots; isolating interval width 3.2e-41, r ~ 0.73304622708081681583139277480282152
+  s enclosure radius < 1e-1231 (flint, inside the sympy isolating interval)
+  tower: 4 quadratic extensions over Q(s); sticks: d2:(d0,d1) d3:(d2,d1) d4:(d3,d1) d5:(d3,d4) d6=d2+u:(d5,d4) d7=d0+v:(d3,d5)
+  lattice: lambda_min(Gram) >= 7.7472, max|p_i-p_j| <= 3.9884 -> translates |k|,|l| <= 3
+  packing check: 462 ordered (i,j,w) pairs in range; exact contacts (normal form 0): 30 ordered = 15 per cell; 432 certified positive (arb), min squared gap > 4.796e-03; overlaps: 0
+  contacts whose normal form was not 0 and were proved = 0 by the charpoly/factor certificate: 4 ordered [(0, 4, -1, 0, 176), (1, 5, 0, -1, 176), (4, 0, 1, 0, 176), (5, 1, 0, 1, 176)]
+  density/pi alpha in [0.290094211940433751723113524891 +/- 5.98e-32];  density in [0.9113578450809871527661764 +/- 6.69e-27]
+  char poly of alpha over Q: degree 176 (0.5s)
+  factor degrees [88, 88]; minimal polynomial of alpha has degree 88
+  alpha isolated: sympy interval [0.290094211940433751723113524890940278, 0.290094211940433751723113524890940283] (width 5.0e-36), unique real root of the minpoly overlapping the arb ball; f has 8 real roots
+  |det(u,v)| = cell area: minimal polynomial degree 88, value [13.4185567595779060031880479794 +/- 3.87e-29]
+  [case 123 done in 5.1s]
+checked 2 competitor packings (cases 78, 123)

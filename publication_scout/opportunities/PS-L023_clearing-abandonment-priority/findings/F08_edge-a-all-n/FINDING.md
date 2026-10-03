@@ -61,3 +61,24 @@ which was then proved by induction. Reproduce: `cd work/A_edgeA_2026-10-03 && py
 ## Promotion
 Not promoted. With F04 (necessity) and F07 (edge B), this completes "Conjecture 1 on the edges for γ1 = γ2", a
 natural core for a short note. Decide after a red team.
+
+## Red team 2026-10-03 (separate session, run claude/jolly-faraday-8pbn9a; verdict SURVIVES; label not changed by the red team)
+A hostile red team re-derived every step by hand and with its own sympy code: Lemmas 1–4, homogeneity, the first
+integral, (★), Cor. 7′, both branches of the lower bound (κ_n > 0 and κ_n ≤ 0), the upper bound with strictness,
+and the Corollary's induction. It found **no flaw and no gap that affects a claim**. Its exact DP was written from
+deep_dive §1 with no project code, using two transition-law methods that agree on 980 Δ values. It checked
+480 random γ1 = γ2 sets with (C) true, n ≤ 60 (28,800 edge states). Of these sets, 170 lie exactly on the (C)
+boundary, 210 have µ1 < µ2, 175 have w1 < w2, 104 have κ ≤ 0, and the categories a = b+1, a = b and extreme γ were
+included. Results: Δ(1,n) ≥ 0; the F07 identity is exact; strict betweenness holds; and on the boundary the exact
+sign pattern Theorem A predicts holds at 10,200 states. 0 failures. Negative controls: C2 violated gives Δ(1,1) < 0
+in 60/60 sets. With C1 violated and C2 true, the first violation sits exactly at the index predicted from X in 60/60
+sets. Dropping U breaks the identity in 60/60 sets, and γ1 ≠ γ2 breaks it in 40/40. Large n: the first integral and
+strict betweenness are exact for n ≤ 1500 at 14 extreme (a, b) pairs, including κ crossing zero at n = 495 and 500.
+Presentation points:
+(1) the first integral holds in the stronger form (n+b−1)Y_n ≡ (n−1)Y_{n−1}, identically in (L(n−1), U(n−1));
+(2) (★) at a = b+1 can be proved directly, so the continuity argument is correct but not needed;
+(3) the Corollary for all n still rests on F07's edge-A identity (a proof draft), and the "= max(c0, c1)" half
+rests on F04;
+(4) the combined claim is (ii) on {min(n1, n2) ≤ 1} with weak optimality. At a = b and r = 1, Δ ≡ 0 on edge A.
+Same-model-family caveat: this is correlated evidence and needs human review. Report:
+`red_team/REDTEAM_F08_2026-10-03.md`; code `red_team/redteam_F08_2026-10-03/`; record F09.
