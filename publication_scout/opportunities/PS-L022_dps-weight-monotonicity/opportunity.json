@@ -1,0 +1,62 @@
+{
+ "id": "PS-L022",
+ "slug": "dps-weight-monotonicity",
+ "title": "Kim-Kim conjecture: monotonicity of the mean number in system of M/M/1 DPS in the weight-ratio order",
+ "field": "Applied probability / queueing theory (discriminatory processor sharing)",
+ "tracks": [
+  "P"
+ ],
+ "status": "active",
+ "portfolio_role": "none",
+ "ladder_level": 3,
+ "label": "PROOF_DRAFT",
+ "created": "2026-10-03",
+ "updated": "2026-10-03",
+ "origin": "lead",
+ "next_gate": "Red team + blind replication of F03 (M=3 proof) and F04 (M=4 certificate); owner fetch of S1 (Kim 2022, Queueing Systems) for the novelty gate",
+ "canonical_paths": [],
+ "findings": [
+  {
+   "id": "F01",
+   "slug": "baseline-reproduction",
+   "title": "Baseline reproduced: exact FMI solver validated; published M = 2 theorem and published figures reproduced",
+   "label": "REPRODUCED_BASELINE",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F02",
+   "slug": "osipova-route-fails",
+   "title": "Osipova's sufficient condition (monotone adjoint vector y) fails for M = 3, although the conjecture holds there",
+   "label": "VERIFIED_FINITE_RESULT",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F03",
+   "slug": "m3-proof-draft",
+   "title": "Proof draft: the Kim-Kim conjecture holds for three classes (M = 3)",
+   "label": "PROOF_DRAFT",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F04",
+   "slug": "m4-certificate",
+   "title": "Computer-assisted certificate: the Kim-Kim conjecture holds for four classes (M = 4), and again for M = 3",
+   "label": "PROOF_DRAFT",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F05",
+   "slug": "exact-grids-and-search",
+   "title": "No violation: exact rational grids (M = 3, 4) and float searches (M = 3, 4, 5)",
+   "label": "VERIFIED_FINITE_RESULT",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F06",
+   "slug": "general-m-reduction",
+   "title": "General-M reduction to inequalities for a reversible killed Markov chain, with numerical evidence to M = 6",
+   "label": "OBSERVED_PATTERN",
+   "date": "2026-10-03"
+  }
+ ]
+}
