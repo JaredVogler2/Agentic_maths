@@ -6,7 +6,7 @@ orders). Known: 4w-5 <= FF(w) <= 8w-9 (Li-Wu 2012 slides), lim FF(w)/w in [5, 8]
 This folder establishes, by a written reduction (deep_dive.md §3, Lemma C) plus exhaustive automaton search with
 independently checked inductive-invariant certificates:
 * FF(2) = 4, FF(3) = 7 (F01, F02; FF(3)=7 was stated without proof in Li-Wu's 2012 slides),
-* FF(4) = 11 (F01, F03; previously only FF(4) >= 11 was stated).
+* FF(4) = 11 (F01, F03; sources inspected before this result stated only FF(4) >= 11; broader novelty audit remains open).
 
 Layout: `literature/SOURCES.md` (sources), `deep_dive.md` (lemma, proofs, scores, decision), `findings/` (F01-F03),
 `verification/` (checkers, certificates, logs), `work/` (search code; A1 SAT, A2 automaton), `work/SEARCH_LEDGER.md`.
@@ -19,4 +19,11 @@ gcc -O2 -o /tmp/chkinv verification/check_invariant.c
 /tmp/chkinv 4 12 /tmp/inv_w4k12.txt                # INVARIANT OK
 python3 verification/check_ff_certificate.py verification/certs/w4k11_min.json   # ACCEPT
 ```
-Caveat: all code and the reduction proof are agent-written (same model family); human review pending.
+Caveat: all code and the reduction proof are agent-written; the Codex cross-model review and reproduction add evidence, but human review is pending.
+
+
+## Reproduction gate and review
+
+Run `python3 verification/verify_publication.py` from this folder. Requires Python 3, gcc and g++; no network or Python packages. Full mode regenerates and checks all three invariants, lower-bound witnesses and controls. `--quick` omits the width-4 upper bound and is not a substitute. Allow several minutes and roughly 1 GB RAM.
+
+[Codex audit](expert_review/CODEX_REVIEW_2026-10-03.md): Lemma C survived review; the Smith thesis is accessible; broader novelty remains provisional. Level stays 7.

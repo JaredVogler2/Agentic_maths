@@ -12,7 +12,7 @@ number k (over presentation orders). Question here: certify FF(3) <= 7, and deci
 automaton reachability without length bound; exhaustive search + inductive-invariant certificate on one core.
 
 **Strongest prior art (with inspection level):** Kierstead-Smith-Trotter 2016 (full text sections 1-2); Li-Wu 2012
-slides (full text); Narayanaswamy-Babu 2008 (metadata). Smith 2010 thesis NOT inspected (PDF 404).
+slides (full text); Narayanaswamy-Babu 2008 (metadata). Smith 2010 thesis accessed in the Codex review; results/wall sections and conclusion inspected, no FF(4)=11 statement found there.
 
 **Attack strategies:** A1 SAT on bounded-length walls: superseded (bounded only); A2 automaton reachability with
 invariant certificate: done for w <= 4; A3 FF(5) via pruned/symmetric state space: not started. Ledger:
@@ -29,12 +29,11 @@ human review of Lemma C + novelty re-audit (level 8).
 `verification/check_ff_certificate.py`); F02 (FF(2)<=4, FF(3)<=7: invariants `verification/certs/invariant_w2k5.txt`,
 `invariant_w3k8.txt`); F03 (FF(4)<=11: 4,876,733-state invariant, regenerable, checked by
 `verification/check_invariant.c`; independent `verification/ff_upper_bfs2.cpp` agrees on the exact state count).
-Logs: `verification/logs/`. Correlated-verification caveat: all agent-written, same model family.
+Logs: `verification/logs/`. Original implementation reviews used one model family; the Codex review adds a different family and fresh execution. Human review remains outstanding.
 
-**Next gate:** human check of Lemma C and check_invariant.c; read Smith 2010 thesis / ask Kierstead or Li-Wu whether
-FF(4) = 11 is known (level 8); then clean-checkout reproduction script (level 9).
+**Next gate:** Expert review of Lemma C and broader novelty audit, including possible later Li-Wu work; Smith thesis access restored and relevant sections inspected; full local reproduction gate passed (see expert_review/CODEX_REVIEW_2026-10-03.md).
 
-**Human-only items:** library access to Smith 2010 thesis; expert review of Lemma C; decision whether to write a note.
+**Human-only items:** expert review of Lemma C and the novelty conclusion; any external contact or submission decision. No need to fetch the Smith thesis now.
 
 ## Level history
 | date | from → to | why (evidence) |
@@ -46,3 +45,6 @@ FF(4) = 11 is known (level 8); then clean-checkout reproduction script (level 9)
 | 2026-10-03 | 4 → 5 | independent re-implementations (ff_upper_bfs.py, ff_upper_bfs2.cpp, closure_dump.py) reproduce exact state counts; the red team's own replicator (red_team/F02_replicator/rt_ff.cpp, different representation, plus a backward-fixpoint algorithm for w <= 3) reproduces (2,5), (3,8) and, run by the orchestrator, (4,12): 4,876,733 states, REJECT; (4,11) ACCEPT (red_team/RT_F03_2026-10-03.md) |
 | 2026-10-03 | 5 → 6 | Lemma C written with proof (deep_dive §3) |
 | 2026-10-03 | 6 → 7 | inductive-invariant certificates checked by check_invariant.c from the automaton definition (F02, F03) |
+
+
+| 2026-10-03 | 7 → 7 | Codex proof audit, full regeneration/check, robust reproduction gate and targeted Smith-thesis inspection. No novelty or expert-review promotion. |

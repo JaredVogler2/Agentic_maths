@@ -10,3 +10,6 @@
   (logs/invariant_negative_controls_20261003.log); brief novelty re-check (WebSearch: FF(3)/FF(4)/Grundy phrasings;
   arXiv:2608.29603 abstract; Smith thesis still 404). Findings F01-F03, status files. Decision GO (finish).
   CPU used this session: about 10 CPU-minutes.
+
+
+* 2026-10-03 Codex review (research/run-2026-10-03-codex-review): reviewed Lemma C; regenerated 66/7057/4876733-state unrestricted invariants; all passed. Added standard-library reproduction gate and independent lower-witness replay, repaired negative-control exit propagation and checker parsing. Retrieved Smith thesis and inspected relevant sections; no exact-value collision found in those sections. No ladder change. See expert_review/CODEX_REVIEW_2026-10-03.md.
