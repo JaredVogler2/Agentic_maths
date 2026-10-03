@@ -5,7 +5,7 @@ import numpy as np
 import highspy
 from clar_tools import hexes_edges
 
-def mip_clar(adj, tl=600, threads=1, lower_cut=None):
+def mip_clar(adj, tl=600, threads=1, lower_cut=None, return_solution=False):
     n = len(adj); faces, hexes, edges = hexes_edges(adj)
     h = highspy.Highs(); h.setOptionValue('output_flag', False); h.setOptionValue('time_limit', float(tl))
     h.setOptionValue('threads', threads)
@@ -28,6 +28,13 @@ def mip_clar(adj, tl=600, threads=1, lower_cut=None):
     info = h.getInfo()
     st = h.modelStatusToString(h.getModelStatus())
     val = -info.objective_function_value if info.primal_solution_status else None
+    if return_solution:
+        H = M = None
+        if val is not None:
+            x = h.getSolution().col_value
+            H = [hexes[i] for i in range(nx_) if x[i] > 0.5]
+            M = [edges[j] for j in range(ne) if x[nx_ + j] > 0.5]
+        return st, (round(val) if val is not None else None), -info.mip_dual_bound, round(time.time() - t, 1), H, M
     return st, (round(val) if val is not None else None), -info.mip_dual_bound, round(time.time() - t, 1)
 
 if __name__ == '__main__':

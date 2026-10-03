@@ -189,3 +189,18 @@ if __name__ == '__main__':
     h, k = int(sys.argv[1]), int(sys.argv[2])
     g = gc_transform(dodecahedron(), h, k)
     print(validate_fullerene(g), map_automorphisms(g))
+
+def planar_code(adj):
+    """buckygen-style planar_code bytes (1-byte entries, n < 256) for the rotation system."""
+    assert len(adj) < 256
+    b = bytearray(b'>>planar_code<<'); b.append(len(adj))
+    for r in adj:
+        b += bytes(x + 1 for x in r); b.append(0)
+    return bytes(b)
+
+def canonical_spiral(adj):
+    """Canonical general face spiral (pentagon positions) via work/A3_spiral/spiralc (v <= 256)."""
+    import subprocess
+    S = __file__.rsplit('/', 2)[0] + '/A3_spiral/spiralc'
+    r = subprocess.run([S], input=planar_code(adj), capture_output=True)
+    return list(map(int, r.stdout.split()))

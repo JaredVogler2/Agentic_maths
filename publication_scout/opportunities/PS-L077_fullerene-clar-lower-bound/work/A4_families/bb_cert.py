@@ -183,7 +183,7 @@ class BB:
         return True
 
     def export(self):
-        return {'C': self.C, 'n': self.M.n, 'cuts': [S for S, _, _, _ in self.M.cuts], 'tree': self.tree}
+        return {'C': self.C, 'n': self.M.n, 'hexes': self.M.hexes, 'edges': self.M.edges, 'cuts': [S for S, _, _, _ in self.M.cuts], 'tree': self.tree}
 
 def check_tree(adj, data):
     """Independent re-check of a stored tree certificate. Returns (ok, n_leaves, n_nodes)."""
