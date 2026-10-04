@@ -1,0 +1,14 @@
+# PS-L068 search ledger
+
+| date | what | range / parameters | outcome | where |
+|---|---|---|---|---|
+| 2026-10-04 | novelty searches (web + PubMed) | see literature/sources.md | no sampled, multi-paper, multi-pipeline recomputation audit of published FAERS signals found | literature/sources.md, findings/F01 |
+| 2026-10-04 | pre-registration v1 + amendment 1 | sha256 in work/PREREGISTRATION.sha256 | frozen 04:29:41Z, amended 04:34:03Z, before any recomputation | work/PREREGISTRATION.md |
+| 2026-10-04 | sampling | PubMed query (2025, PMC, FAERS + disproportionality) = 484 PMIDs, seed 20261004 | screened 5, included 3 | work/A1_pilot |
+| 2026-10-04 | P1 openFDA full paper windows | 15 signals x {generic exact, wide}; + tokenized carbidopa (exploratory) | restated after red_team/RT01 C3: 15/15 threshold agreement (uninformative, F02); 1/15 within strict tolerance (S2.3, fortuitous: unit mismatch); 2/15 not evaluable (S3.2, S3.4: exposure mismatch, single-ingredient carbidopa); 5/15 paper's IBD cohort not applied by design (S5.x). Raw pre-registered class counts: 1 REPRODUCED, 14 QUALITATIVELY_REPRODUCED, 0 NOT_REPRODUCED | work/A2_P1_openfda, work/A3_agreement/p1_agreement.csv |
+| 2026-10-04 | P2 ASCII sub-windows | 2023Q2-2024Q3 (6 quarters downloaded, /tmp/claude-0/faers, sha256 in work/A4_P2_ascii/zips.sha256) | pre-registered exact prod_ai rule fails for salts/combination products; whole-word match agrees with P1 within a-ratio 0.70-1.14, ROR-ratio 0.89-1.67 | work/A4_P2_ascii, work/A3_agreement/pipeline_compare.csv |
+| 2026-10-04 | implied-2x2 inference (exploratory) | 10 signals with a, ROR, PRR, chi2 printed | papers 40773444 and 40008128 appear to use report-PT rows as the unit | work/A3_agreement/paper_implied_tables.csv |
+| 2026-10-04 | P2 full window, paper 40008128 (exploratory, Amendment 2) | 2019Q3-2024Q1, 19 quarters, 7,162,248 dedup cases | with IBD restriction ROR x0.58-1.56 of published, CI overlap 5/5; bug in deleted-list parsing found by verifier and fixed | work/A4_P2_ascii, work/A3_agreement/p2_paper5_full_agreement.csv |
+| 2026-10-04 | red team RT01 (independent awk P2 + awk stats + live openFDA re-query + sample redraw + closed-form M5 + 6 PubMed/web searches) | 55 integers, 32 rows, 9 totals, 484 PMIDs | SURVIVES_WITH_CORRECTIONS; 0 numeric mismatches; no prior-art collision | red_team/RT01_20261004.md, verification/red_team_RT01/ |
+| 2026-10-04 | integrator: pre-registered M5 in exact rationals (interval form) | 50 hypothesis x signal evaluations | osilodrostat D=1,078: 0/20 PRR-compatible, D=3,744: 20/20; upadacitinib paper's own D=1,917 and D=37,822 at N=7,037,004: 0/5 each | verification/integrator/m5_exact_interval.out, findings/F07 |
+| not yet | full-window P2 (2004Q1-2025Q4), IC/EBGM recomputation, negative controls | | | |

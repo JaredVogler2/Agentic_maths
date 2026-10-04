@@ -1,0 +1,6 @@
+formula sanity: G(x,0) closed form and acb closed form vs quadrature OK
+T=+d: region B s in [1/200, 1/sqrt3]: 2454 boxes, largest upper bound -0.00028; s in [0,1/200]: 11 x-boxes certified via Taylor bound
+T=-d: region B s in [1/200, 1/sqrt3]: 22975 boxes, largest upper bound -0.00001; s in [0,1/200]: 21 x-boxes certified via Taylor bound
+brute force: 558 random 3-state (Q,f), 10 speeds each: max normalised D = -4.887e-03 (trapezoid, 401 nodes)
+Nelder-Mead (8 restarts x 300 it): max normalised D found = -1.150e-03
+CHECKED: 25461 interval boxes; 558 random environments; 8 optimisation runs

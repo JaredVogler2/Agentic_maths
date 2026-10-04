@@ -1,0 +1,15 @@
+
+== cycle28 eta=1e-4 Erlang-200: m=28, Erlang-200, c1=32.82, c2=35.94, Nmax=1000
+ eps=1e-02  w(c1)=1.025653261537489e-02  w(c2)=1.025653663609112e-02  w(c2)-w(c1)=+4.020716e-09  /eps^2=+4.020716e-05  [resid 1.9e-14, top-k mass 3.5e-11, states 28028]
+ eps=3e-03  w(c1)=3.033326614092223e-03  w(c2)=3.033327268748933e-03  w(c2)-w(c1)=+6.546567e-10  /eps^2=+7.273963e-05  [resid 1.4e-14, top-k mass 7.8e-14, states 28028]
+ eps=1e-03  w(c1)=1.007028143877474e-03  w(c2)=1.007028225807273e-03  w(c2)-w(c1)=+8.192980e-11  /eps^2=+8.192980e-05  [resid 1.9e-14, top-k mass 3.1e-16, states 28028]
+
+== NEG cycle28 Exp service: m=28, Erlang-1, c1=32.82, c2=35.94, Nmax=60
+ eps=1e-02  w(c1)=2.040978985522271e-02  w(c2)=2.040958644011037e-02  w(c2)-w(c1)=-2.034151e-07  /eps^2=-2.034151e-03  [resid 1.8e-14, top-k mass 6.4e-101, states 1708]
+ eps=1e-03  w(c1)=2.004024143089288e-03  w(c2)=2.004022120640415e-03  w(c2)-w(c1)=-2.022449e-09  /eps^2=-2.022449e-03  [resid 1.9e-14, top-k mass 6.5e-160, states 1708]
+
+== NEG reversible cycle28 Erlang-200: m=28, Erlang-200, c1=32.82, c2=35.94, Nmax=1000
+ eps=1e-02  w(c1)=1.027538344408313e-02  w(c2)=1.027490703664472e-02  w(c2)-w(c1)=-4.764074e-07  /eps^2=-4.764074e-03  [resid 3.9e-15, top-k mass 6.8e-11, states 28028]
+ eps=1e-03  w(c1)=1.007208928413624e-03  w(c2)=1.007204532163717e-03  w(c2)-w(c1)=-4.396250e-09  /eps^2=-4.396250e-03  [resid 6.6e-15, top-k mass 5.9e-16, states 28028]
+
+CHECKED 16 stationary solves (each a full truncated CTMC); all expected signs observed

@@ -1,0 +1,68 @@
+{
+  "id": "PS-L048",
+  "slug": "klarner-constant-upper-bound",
+  "title": "Klarner's constant (polyomino growth constant): rigorous upper bound below 4.5238 via Bui's convolution recurrences with exact initial terms",
+  "field": "Combinatorics / lattice animals; polyomino growth constant, rigorous numerics",
+  "tracks": [
+    "P"
+  ],
+  "status": "active",
+  "portfolio_role": "secondary",
+  "ladder_level": 3,
+  "label": "PROOF_DRAFT",
+  "created": "2026-10-04",
+  "updated": "2026-10-04",
+  "origin": "lead",
+  "next_gate": "(a) Independent line-by-line read of Bui's Lemma 'full' appendix (case analysis); (b) second-algorithm count of N_T(19), N_T(20); (c) counts to N>=22 and a certificate <= 4.4870 (falsifiable: if the float threshold at N=22 is not below 4.4870, the ~0.0029/term trend of F05 is wrong).",
+  "canonical_paths": [],
+  "findings": [
+    {
+      "id": "F01",
+      "slug": "openness-and-competition-gate",
+      "title": "Openness and competition gate for the Klarner upper bound",
+      "label": "OPEN_CONFIRMED_AS_OF_20261004",
+      "date": "2026-10-04",
+      "path": "findings/F01_openness-and-competition-gate/FINDING.md"
+    },
+    {
+      "id": "F02",
+      "slug": "bui-baselines-reproduced",
+      "title": "Bui's bounds 2+2sqrt2, 4.63, 4.5238 and A001168 (n<=18) reproduced exactly",
+      "label": "REPRODUCED_BASELINE",
+      "date": "2026-10-04",
+      "path": "findings/F02_bui-baselines-reproduced/FINDING.md"
+    },
+    {
+      "id": "F03",
+      "slug": "bui-inequalities-hold-n-le-18",
+      "title": "Bui's neighbourhood inequalities hold exactly for all n<=18",
+      "label": "VERIFIED_FINITE_RESULT",
+      "date": "2026-10-04",
+      "path": "findings/F03_bui-inequalities-hold-n-le-18/FINDING.md"
+    },
+    {
+      "id": "F04",
+      "slug": "initial-terms-certified-bound-4p4980",
+      "title": "Exact initial terms in Bui's 17-type system certify lambda <= 4.4980 (conditional on Bui's Lemma 'full')",
+      "label": "PROOF_DRAFT",
+      "date": "2026-10-04",
+      "path": "findings/F04_initial-terms-certified-bound-4p4980/FINDING.md"
+    },
+    {
+      "id": "F05",
+      "slug": "bound-vs-depth-trend",
+      "title": "Bound vs number of exact initial terms: ~0.003 decrease per term at N=18",
+      "label": "OBSERVED_PATTERN",
+      "date": "2026-10-04",
+      "path": "findings/F05_bound-vs-depth-trend/FINDING.md"
+    },
+    {
+      "id": "F06",
+      "slug": "certified-bound-4p4922-n20",
+      "title": "With N=20 exact initial terms: certified lambda <= 4.4922 (conditional on Bui's Lemma 'full'; n=19,20 counts single-implementation)",
+      "label": "PROOF_DRAFT",
+      "date": "2026-10-04",
+      "path": "findings/F06_certified-bound-4p4922-n20/FINDING.md"
+    }
+  ]
+}
