@@ -4,7 +4,7 @@ DRAFT, 2026-10-04 (run claude/jolly-faraday-ydip6g). **Proposed result pending i
 specialist bibliographic confirmation.** Private; not for circulation without the owner's decision (brief §3.4).
 Authors: to be decided by the owner (AI systems cannot be authors).
 
-Claim tags: [PROVED] = written proof in this note, from published theorems; [CERT] = computationally certified (two
+Claim tags: [PROVED] = written proof in this note, from published theorems; a fully expanded proof is in `THEOREM_PROOF.md`; [CERT] = computationally certified (two
 independent exact or exactly-checked implementations, negative controls); [PUB] = taken from a published result.
 
 ## Abstract
@@ -33,18 +33,13 @@ Previously known: 29 ≤ M(4,6) ≤ 33 (lower bound [S1, (16)] with k = 3; upper
 
 ## 2. Proof architecture
 
-**Step 1 (reduction to simple 4-polytopes with at most 10 facets).** [PROVED, from PUB S2 Lemma 3] Nondegeneracy is
-equivalent to: no x ∈ P has more than 4 labels [S1 p.7; S2 Lemma 3(b)]. Hence P is a simple 4-polytope (full-dimensional
-and bounded, since it contains 0 and small multiples of each eᵢ, and B > 0), and every inequality is either
-facet-defining or never binding [S2 Lemma 3(c)]. So P has f ≤ 10 facets.
+**Step 1 (reduction to simple 4-polytopes with at most 10 facets).** [PROVED, from PUB S2 Lemma 3] Add a sufficiently large scalar to every entry of each payoff matrix; this preserves all best responses and nondegeneracy and gives B > 0. Then P is full-dimensional because a sufficiently small strictly positive vector satisfies every inequality strictly, and bounded because B_ij x_i ≤ (Bᵀx)_j ≤ 1. Nondegeneracy is equivalent to no x ∈ P having more than 4 labels [S1 p.7; S2 Lemma 3(b)]. Hence P is a simple 4-polytope, and every redundant inequality is never binding [S2 Lemma 3(c)]. Thus P has f ≤ 10 facets.
 
 **Step 2 (f ≤ 9).** [PROVED, from PUB UBT] By the Upper Bound Theorem [S1 Thm 1] P has at most g(4,5) = 27 vertices.
 In a nondegenerate game each equilibrium uses a distinct vertex of P [S1 p.8], so there are at most 27 equilibria,
 hence (parity) at most 26 equilibria and 25 Nash equilibria.
 
-**Step 3 (f = 10).** [PROVED from PUB S2 Thm 3 + PUB S3 + CERT] P is the polar of a simplicial 4-polytope with 10
-vertices, i.e. one of the 162,004 combinatorial types of [S3]; the graph of P is the facet-ridge graph of that
-polytope. By the stable-set bound [S2 Thm 3], the game has at most 2k equilibria (artificial one included), where k is
+**Step 3 (f = 10).** [PROVED from PUB S2 Thm 3 + PUB S3 + CERT] The combinatorial dual of P is a simplicial 4-polytope with 10 vertices, i.e. one of the 162,004 combinatorial types of [S3]; the graph of P is the facet-ridge graph of that dual polytope. By the stable-set bound [S2 Thm 3], the game has at most 2k equilibria (artificial one included), where k is
 the largest size of two disjoint stable sets of equal size in that graph. Computation (§3): k ≤ 15 for all 162,004
 types, with k = 15 for exactly 3 types. Hence at most 30 equilibria, i.e. at most 29 Nash equilibria.
 
@@ -90,8 +85,7 @@ only download and hash them).
   bound for P alone is already tight, so no labelling search and no 6-polytope data are needed.
 - Uniqueness: three combinatorial types of P (including C4(10)^Δ) have stable-set bound 30; whether the other two
   admit a 30-equilibrium game is open. So "only dual cyclic pairs attain 29" is not claimed.
-- All verification was done by AI agents of one model family (correlated). An independent human or other-family
-  replication is pending (ladder level 5 not yet reached).
+- Blind replication and hostile internal referee checks have been completed, but all remain AI-generated and therefore correlated evidence. Independent human expert review and specialist bibliographic confirmation remain pending.
 
 ## 6. Draft AI-use disclosure
 "The computations, code and a first draft of this note were produced by an AI system (Anthropic Claude, used as an
