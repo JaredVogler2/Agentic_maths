@@ -16,3 +16,6 @@ K3: after one exact-method block, PARK if no lower-bound improvement or reproduc
 
 ## Next gate
 Independent foss_poly_1 baseline reproduction and certificate-oriented lower-bound pilot.
+
+## F02 checkpoint
+A public apparent objective 20,290.996 was adversarially checked and rejected: hydraulic con2 residual 0.68126928 on arc (29,30). Current benchmark UB remains 27,051.
