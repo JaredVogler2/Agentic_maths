@@ -136,6 +136,7 @@ def main() -> int:
         "source_repo": manifest["source_repo"],
         "packaging_commit": actual,
         "frozen_claim_commit": frozen,
+        "theorem_artifact_commit": manifest.get("theorem_artifact_commit"),
         "freeze_paths_verified_unchanged": freeze_paths,
     }
     (out / "PACKAGE_PROVENANCE.json").write_text(
