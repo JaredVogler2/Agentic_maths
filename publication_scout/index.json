@@ -168,7 +168,13 @@
   "updated": "2026-10-03"
  },
  {
-  "canonical_paths": [],
+  "canonical_paths": [
+   "expert_review/HANDOFF_CHECKLIST.md",
+   "verification/SPEC.md",
+   "verification/manifest.sha256",
+   "verification/minimal_checker.py",
+   "verification/verify_publication.sh"
+  ],
   "created": "2026-10-03",
   "field": "Energy systems / nonlinear dynamics; real algebraic geometry of Kuramoto and power-flow equations",
   "findings": [
@@ -227,6 +233,15 @@
     "label": "VERIFIED_FINITE_RESULT",
     "slug": "integer-family-twenty-real",
     "title": "Integer family b = N^3 + N*beta (positive), P = (6,9,-27): 20/20 real certified for N = 18..30 and larger samples; blow-up mechanism #real = 5 + n_A + n_B + n_C"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F09",
+    "label": "VERIFIED_FINITE_RESULT",
+    "path": "findings/F09_stdlib-definition-level-recheck/FINDING.md",
+    "slug": "stdlib-definition-level-recheck",
+    "summary": "verification/minimal_checker.py (stdlib only): F05 D=20 squarefree 20 real; F08 N=18,20,30 20 real; controls 16/18/16/14/18 as recorded; tampered GB/RUR rejected",
+    "title": "Standard-library definition-level checker reproduces F05 (20/20 real) and F08 members exactly; negative controls and tamper tests behave"
    }
   ],
   "folder": "opportunities/PS-L071_kuramoto-n4-real-equilibria",
@@ -234,7 +249,7 @@
   "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
   "ladder_level": 7,
   "last_worked_at": "2026-10-03T21:22:58Z",
-  "next_gate": "Level 8: owner bibliographic checks T1 (Baillieul-Byrnes 1982 Q5.1 verbatim), T2 (IEEE TPWRS 2023 Lindberg et al.), T4 (MathSciNet/zbMATH forward citations of MNMH, LZBL, NNA). Meanwhile Part C: C0 harvest, verification/SPEC.md + minimal checker + CI gate for F05/F08, separate red team of F08, rigorous blow-up proof (all small s), short-note draft. Priority risk: Lindberg group active (owner decision on early preprint/expert contact).",
+  "next_gate": "Level 8: owner bibliographic checks T1 (Baillieul-Byrnes 1982 Q5.1 verbatim), T2 (IEEE TPWRS 2023 Lindberg et al.), T4 (MathSciNet/zbMATH forward citations of MNMH, LZBL, NNA). Level 9: CI gate .github/workflows/ps-l071-publication.yml green on GitHub (C4-C6 done locally 2026-10-03: verification/verify_publication.sh PASS). Remaining Part C: C0 harvest, C2/C3 written argument + hostile pass, separate red team of F08 (C8), rigorous blow-up proof, short-note draft. Priority risk: Lindberg group active (owner decision on early preprint/expert contact).",
   "origin": "lead",
   "portfolio_role": "secondary",
   "selection_count": 1,
@@ -1691,6 +1706,137 @@
  {
   "canonical_paths": [],
   "created": "2026-10-03",
+  "field": "Fair division / maximin share allocations of indivisible items; small-instance negative examples",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "OPEN_CONFIRMED_AS_OF_20261003",
+    "path": "findings/F01_openness-and-competition-gate/FINDING.md",
+    "slug": "openness-and-competition-gate",
+    "summary": "No reported 3-agent instance beats 39/40 or 44/43; Ezra-Garbuz (Sept 2026) already beat the universal bound with n = 4, so an n = 3 result would only narrow delta_3",
+    "title": "Openness and competition gate for delta_3 as of 2026-10-03"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "REPRODUCED_BASELINE",
+    "path": "findings/F02_fst-instances-reproduced-exactly/FINDING.md",
+    "slug": "fst-instances-reproduced-exactly",
+    "summary": "FST goods (MMS 40, best 39/40) and chores (MMS 43, best 44/43) instances reproduced by exhaustive enumeration of 19,683 allocations in two implementations; 12/12 substantive mutation controls rejected (2 further controls are vacuous; red team)",
+    "title": "FST 9-item instances reproduced exactly"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F03_fst-instance-isolated-and-random-annealing-fails/FINDING.md",
+    "slug": "fst-instance-isolated-and-random-annealing-fails",
+    "summary": "All 12 single-entry mutations of the FST instances admit an exact MMS allocation; annealing fails to rediscover any negative example at m = 9 and never improves on scaled FST seeds at m = 10-11",
+    "title": "FST instance isolated; soft-max annealing finds nothing below 39/40"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F04",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F04_milp-cutgen-does-not-converge-on-fst-class/FINDING.md",
+    "slug": "milp-cutgen-does-not-converge-on-fst-class",
+    "summary": "HiGHS big-M lazy-constraint MILP over the fixed FST partition structure stays at its 0.25 bound after 320 cuts in about 6 min; calibration failed",
+    "title": "Big-M lazy-cut MILP does not converge on the FST class"
+   }
+  ],
+  "folder": "opportunities/PS-L038_mms-three-agents-impossibility",
+  "id": "PS-L038",
+  "label": "REPRODUCED_BASELINE",
+  "ladder_level": 2,
+  "last_selection": "randomized draw 2026-10-03 (claude/jolly-faraday-tnc5k0)",
+  "last_worked_at": "2026-10-04",
+  "next_gate": "Unpark only with a structure-enumerating exact method (FST-style per-class LP, or CP-SAT) that first rediscovers delta = 1/40 at m = 9 from scratch within 20 min on 2 cores; then run m = 10. If the calibration fails in one work block, KILL.",
+  "origin": "lead",
+  "portfolio_role": "none",
+  "selection_count": 1,
+  "slug": "mms-three-agents-impossibility",
+  "status": "parked",
+  "title": "MMS impossibility for three agents with 10-12 items: beat Feige-Sapir-Tauber 39/40 (goods) or 44/43 (chores)",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-04",
+  "work_blocks": 1
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-03",
+  "field": "Combinatorics / statistical mechanics; self-avoiding walks, connective constants, rigorous numerics",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "PRIOR_ART_COLLISION",
+    "path": "findings/F01_openness-and-competition-gate/FINDING.md",
+    "slug": "openness-and-competition-gate",
+    "summary": "Openness REFUTED by red team: MacDonald et al., J. Phys. A 33 (2000) 5973, abstract: rigorous mu(Z^3) < 4.7114, below PT's 4.7387 and below F03; Kim-Pinna 2025 and MathWorld overlooked it",
+    "title": "Openness and competition gate for the Z^3 SAW upper bound"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "REPRODUCED_BASELINE",
+    "path": "findings/F02_pt-table2-reproduced/FINDING.md",
+    "slug": "pt-table2-reproduced",
+    "summary": "All 16 entries (d=2 k<=22, d=3 k<=14) reproduced; certified 4.7386307 <= mu(3,14) <= 4.7386308, so 4.7387/4.73871 are valid",
+    "title": "Pönitz–Tittmann Table 2 reproduced exactly"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "PRIOR_ART_COLLISION",
+    "path": "findings/F03_cubic-memory16-certified-bound/FINDING.md",
+    "slug": "cubic-memory16-certified-bound",
+    "summary": "Certified mu(3,16) <= 79388253/2^24 = 4.7319086194 (re-derived by red team with fresh code + brute-force semantics check) is a valid but NOT new bound on mu(Z^3): MacDonald et al. 2000 published mu < 4.7114. Signal withdrawn",
+    "title": "Certified memory-16 bound mu(Z^3) <= 4.7319086194 (valid, superseded by the published 4.7114)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F04",
+    "label": "CANDIDATE_COUNTEREXAMPLE",
+    "path": "findings/F04_pt-abstract-value-below-mu-2-22/FINDING.md",
+    "slug": "pt-abstract-value-below-mu-2-22",
+    "summary": "Certified 2.6791925998 <= mu(2,22) <= 2.6791927814, so the 9-digit 2D bound in PT's abstract (repeated by Couronné 2022, MathWorld) is not produced by their method; the 4-digit 2.6792 is fine",
+    "title": "PT abstract value 2.679192495 is below their memory-22 constant"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F05",
+    "label": "INFEASIBLE_WITH_CURRENT_RESOURCES",
+    "path": "findings/F05_cubic-k18-infeasible-current-implementation/FINDING.md",
+    "slug": "cubic-k18-infeasible-current-implementation",
+    "summary": "k=18 needs about 2e8 states (~13-15 GB); not run; extrapolation suggests mu(3,18) about 4.727 (uncertified)",
+    "title": "Z^3 memory 18 not reachable with the current implementation"
+   }
+  ],
+  "folder": "opportunities/PS-L045_saw-connective-constant-cubic",
+  "id": "PS-L045",
+  "label": "PRIOR_ART_COLLISION",
+  "ladder_level": 2,
+  "last_selection": "randomized draw 2026-10-03 (claude/jolly-faraday-tnc5k0)",
+  "last_worked_at": "2026-10-03",
+  "next_gate": "PARKED under pre-registered K1 (red team 2026-10-03c): MacDonald, Joseph, Hunter, Moseley, Jan, Guttmann, J. Phys. A 33 (2000) 5973-5983 (doi:10.1088/0305-4470/33/34/303) state 'A new, improved rigorous upper bound for the connective constant mu<4.7114 is obtained', which is below F03's 4.7319. Reopen only as a reframe: read MacDonald et al. 2000 (method, rigour) and check whether memory-k plus Alm-type or Couronne-type refinements in Z^3 can beat 4.7114; owner decision.",
+  "origin": "lead",
+  "portfolio_role": "none",
+  "selection_count": 1,
+  "slug": "saw-connective-constant-cubic",
+  "status": "parked",
+  "title": "Tighten the rigorous upper bound on the self-avoiding-walk connective constant of the simple cubic lattice (4.7387, Pönitz–Tittmann 2000) with an exactly certified Perron-root bound",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-04",
+  "work_blocks": 2
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-03",
   "field": "Combinatorics / statistical mechanics; dimer model on Z^3, transfer-matrix Perron-root bounds",
   "findings": [
    {
@@ -1816,6 +1962,68 @@
    "O"
   ],
   "updated": "2026-10-03"
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-03",
+  "field": "Transportation science / OR; Periodic Event Scheduling Problem, MIP dual bounds",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "OPEN_CONFIRMED_AS_OF_20261003",
+    "path": "findings/F01_openness-and-stale-lb-column/FINDING.md",
+    "slug": "openness-and-stale-lb-column",
+    "summary": "No PESPlib instance proven optimal; best known dual bounds leave 30-50% gaps (BL1 split-closure 4,252,778 vs primal 6,134,104); split-closure values are best only for BL1-BL4 and R4L4v (railway: Masing et al. 2023 / Lindner et al. 2021); the PESPlib page LB column is stale for 20 of 22 instances (BL1 3,668,148) and the lead's 'bus instances neglected' premise is stale",
+    "title": "Openness gate: dual bounds open; PESPlib LB column stale"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "REPRODUCED_BASELINE",
+    "path": "findings/F02_published-solutions-verified/FINDING.md",
+    "slug": "published-solutions-verified",
+    "summary": "Six best published solutions (BL1-BL4, R1L1; Ramos 2026) match their objectives under two checkers; BL files omit zero-weight span-58 activities, so the official verifier flags all five BL files infeasible while printing the right objective; feasible after completion (own + red-team checker)",
+    "title": "Best published BL1-BL4 and R1L1 solutions verified; BL files omit zero-weight activities"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F03_lagrangian-fundamental-cycles-weak/FINDING.md",
+    "slug": "lagrangian-fundamental-cycles-weak",
+    "summary": "Negative: Lagrangian decomposition over one fundamental cycle basis reaches only ~70k on BL1 (1.7% of the best known bound)",
+    "title": "Lagrangian decomposition on one cycle basis is weak (negative)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F04",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F04_cycle-cut-lp-certified-baseline/FINDING.md",
+    "slug": "cycle-cut-lp-certified-baseline",
+    "summary": "Negative: exactly certified cycle-inequality LP bounds (BL1 3,636,152 in 18 min; BL2-BL4 and R1L1 in 8-14 min) reach 70-86% of the best literature dual bounds and stay below even the stale page column",
+    "title": "Exactly certified cycle-inequality LP bounds stay below published dual bounds (negative)"
+   }
+  ],
+  "folder": "opportunities/PS-L072_pesplib-dual-bounds",
+  "id": "PS-L072",
+  "label": "REPRODUCED_BASELINE",
+  "ladder_level": 2,
+  "last_selection": "randomized draw 2026-10-03 (claude/jolly-faraday-tnc5k0)",
+  "last_worked_at": "2026-10-03",
+  "next_gate": "Parked (comparative advantage 1 < 3). Unpark for track O only on owner request (maintainers' note on stale LB column and solution-file convention: public action). For track P, K1: a 2-core <= 4 h certified run must reach the split-closure value 4,252,778 on BL1, else KILL.",
+  "origin": "lead",
+  "portfolio_role": "none",
+  "selection_count": 1,
+  "slug": "pesplib-dual-bounds",
+  "status": "parked",
+  "title": "PESPlib periodic timetabling: certified dual (lower) bounds for the open BL and R*L* instances",
+  "tracks": [
+   "P",
+   "O"
+  ],
+  "updated": "2026-10-03",
+  "work_blocks": 1
  },
  {
   "canonical_paths": [],

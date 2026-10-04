@@ -43,3 +43,12 @@ negative results), commits, CI runs, and what is next.
 - Local gate run 2026-10-03: PS_L071_PUBLICATION_VERIFY_PASS in 678 s (4 CPUs shared; `verification/verify_publication_local_2026-10-03.log`).
 - Ladder: stays 7. Commits / CI: none by this agent (orchestrator commits; CI green on GitHub not yet observed).
 - Next: orchestrator push + check the CI run (level 9 condition); C0 harvest, C2/C3 written argument, F08 red team (C8).
+
+## 2026-10-04 red team 2026-10-03c (Part C, independent agent)
+- Attacked the F05 headline, the bijection and the dropped E4, F08 at N = 17/18/20/30, the local gate and F09. Used a fresh
+  method with no project code: interval Krawczyk in angle variables (mpmath.iv) for the lower bound, and sympy F5B with a
+  different variable order for the upper bound D = 20. Result: F05 has exactly 20 solutions, all real and simple. F08 at
+  N = 18/20/30 has 20 real; at N = 17 it has ≥ 18 certified, and uncertified complex Newton finds 2 non-real. The manifest
+  gives 17/17 OK, and the minimal checker rerun exits 0. arXiv:2603.05673 brings no new collision (already in the audit).
+- All claims SURVIVE. No corrections; level 7 unchanged. Report: red_team/REDTEAM_2026-10-03c_partC.md; code:
+  red_team/rt_2026-10-03c/.

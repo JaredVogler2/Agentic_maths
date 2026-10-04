@@ -34,7 +34,7 @@ six defining equations exact, 20 real (Sturm + 20 isolating intervals), ~106 s o
 (finding F09). C6: `verification/verify_publication.sh` (stages S0 pinned deps, S1 manifest, S2 minimal checker, S3
 cross-implementation, S4 negative controls, S5 assumption audit, S6 family stress, S7 evidence JSON, S8 PASS) passed
 locally (`verification/verify_publication_local_2026-10-03.log`); workflow `.github/workflows/ps-l071-publication.yml`.
-Checklist: `expert_review/HANDOFF_CHECKLIST.md`. Level stays 7 (8 = owner bibliographic checks; 9 needs the CI gate
+Checklist: `expert_review/HANDOFF_CHECKLIST.md`. Red team 2026-10-03c (`red_team/REDTEAM_2026-10-03c_partC.md`, Krawczyk + sympy F5B, no project code): all Part C claims survive. Level stays 7 (8 = owner bibliographic checks; 9 needs the CI gate
 green on GitHub).
 
 **Evidence so far:** verification/minimal_checker.py + verify_publication.sh (Part C gate), verification/exact_count.py (+ mnmh_table1_reproduction.out), verification/krawczyk_angles.py,
