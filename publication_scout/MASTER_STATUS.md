@@ -284,3 +284,6 @@ Ladder **1 -> 4**; label **VERIFIED_FINITE_RESULT**. Exact fixed-design recovery
 
 ## F06 current dual baseline
 MINLPLib now displays SCIP dual 26,582.03556, stronger than March-2026 BARON 25,709. Nominal gap to CVD 27,051 is ~1.73% conditional on primal certification. Next lower-bound gate is reproduction/certification of 26,582.03556, not 25,709.
+
+## 2026-10-04 22:21 UTC — PS-L063 randomized deep dive
+Selection seed `d212b83f3ce0beda9a237449b0936da3d5376ff1a1268bff6a5c1b75dd6658a7`; draw set [PS-L057, PS-L063, PS-L067]; selected PS-L063; no redraw. Deep dive narrowed the target to the source-stated 19-network Banaji–Boros Remark 4.8 residue. Current bounded literature audit found no explicit closure. Independent exact audit reproduced structural validity of all 87 public Hopf dataset rows. **PS-L063 level 0 -> 2, REPRODUCED_BASELINE, GO.** Next gate: reconstruct/provenance the exact 19 and independently reproduce their 15/4 split plus defining spectral/Hopf-obstruction properties.
