@@ -134,3 +134,15 @@ artifacts), `a226eeab` (F05–F07), `45cbe44f` (F08). No human review yet. Nobod
 
 ### 2026-10-03/04, run claude/jolly-faraday-03q2px (randomized draw PS-L069, PS-L059, PS-L079)
 All work is agent-originated (AI-core, track P/O only, no invention angle): deep dives, pilots and checkers by the three discovery agents; red-team replications (separately written checkers; PS-L079 Krawczyk certifier) by the three red-team agents; corrections by the finalizers, all in one workflow. PS-L059 F02 (benchmark model mismatch) was found by the discovery agent and confirmed by the red team against the Bachmann 2011 SBML. First commit containing it: this run's research commit on `claude/jolly-faraday-03q2px`. No human review yet. Nobody contacted; nothing made public.
+
+
+## 2026-10-04 — run research/run-2026-10-04-1140 (owner-directed finish)
+The owner directed this live session to advance the previously identified findings toward publication. The owner did
+not contribute the mathematical proof or verification content. This run selected PS-L037 because its next autonomous
+gates were the closest high-value publication steps. Agent-originated work: the self-contained theorem proof
+(`manuscript/THEOREM_PROOF.md`), the hostile-referee objection ledger and verdict
+(`expert_review/HOSTILE_REFEREE_2026-10-04.md`), the proof corrections (positive-payoff normalization,
+bounded/full-dimensional best-response polytope, combinatorial-dual wording, and total-vs-Nash counting), and the
+publication verification wrapper/CI. These additions package and audit the already-recorded AI-originated F03 result;
+they do not change its provenance. Ladder state advanced 5 → 7. No human mathematical review has occurred, nobody was
+contacted, and nothing was publicly disclosed. Track P only; no invention claim.
