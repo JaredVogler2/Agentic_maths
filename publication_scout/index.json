@@ -1531,7 +1531,11 @@
    "scripts/p05/",
    "lean/P05/",
    ".github/workflows/p05-publication.yml",
-   "results/P05/"
+   "results/P05/",
+   "publication_scout/opportunities/PS-L049_p05-irdcs-min-modulus-3/expert_review/REVIEW_PACKAGE_MANIFEST.json",
+   "publication_scout/opportunities/PS-L049_p05-irdcs-min-modulus-3/expert_review/REVIEW_GUIDE.md",
+   "publication_scout/opportunities/PS-L049_p05-irdcs-min-modulus-3/expert_review/RESEARCH_PROVENANCE.md",
+   "publication_scout/opportunities/PS-L049_p05-irdcs-min-modulus-3/expert_review/OUTREACH_STATE.json"
   ],
   "created": "2026-10-02",
   "field": "Number theory / covering systems",
@@ -1569,16 +1573,16 @@
   "id": "PS-L049",
   "label": "EXPERT_REVIEW_READY",
   "ladder_level": 11,
-  "next_gate": "Owner: create tag p05-expert-review-v1 at a2b0b34 and send research/P05_EXPERT_REVIEW_PACKET.md to an expert (post-handoff drift rule §8.4 applies).",
+  "next_gate": "Create the private standalone review repository from expert_review/REVIEW_PACKAGE_MANIFEST.json; verify frozen-claim drift and package hashes; connect an owner-authorized mail transport; then identify 3-5 covering-system experts and begin automated outreach under publication_scout/HUMAN_HANDOFF_POLICY.md.",
   "origin": "repository:Agentic_maths/P05 (take2 T2-R05)",
   "portfolio_role": "none",
   "slug": "p05-irdcs-min-modulus-3",
-  "status": "awaiting_human",
+  "status": "handoff_staged",
   "title": "IRDCS of every length n >= 17 with minimum modulus >= 3 (P05 Main Theorem)",
   "tracks": [
    "P"
   ],
-  "updated": "2026-10-02"
+  "updated": "2026-10-04"
  },
  {
   "canonical_paths": [
