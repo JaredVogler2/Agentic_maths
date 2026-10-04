@@ -37,20 +37,20 @@ supplements or the unreachable PrecPack repo). See F01.
   on Otto instance_n=1000_26 (2013: LB 515, UB 532), 1200 s limit, 1 core; stopped at 428 CPU-s (state space exhausted), LB 515 unchanged. See F04.
 
 ## 4. Scores
-| # | criterion | score | evidence |
-|---|---|---|---|
-| 1 | Novelty opportunity | 2 | ~175 Otto-1000 instances are open per S1 Table 3, but no per-instance list is public to us and a 3-week-old open-source solver targets exactly this set. |
-| 2 | Significance | 2 | Closing benchmark instances is an extra table entry unless backed by a new bounding method (lead record; S1 calls Otto-1000 "areas for further improvement", not an open question). |
-| 3 | Agent comparative advantage | 1 | Specialist C++ BBR/BCP codes with years of tuning exist (S1 Table 1); our pilot CP-SAT model could not even close an n=100 instance (instance_n=100_430, gap 52..57 after 30 s). |
-| 4 | Verification strength | 3 | Feasible assignments check trivially (F02), but optimality claims need BBR/LP-dual certificates that are not compact proofs. |
-| 5 | Compute feasibility | 1 | BBR14 used 3600 s and memory limits per Otto-1000 instance (S1 App. C); our BBR attempt (1200 s budget) exhausted its 2e7-state space after 428 CPU-s with no LB progress on one instance (F04). |
-| 6 | Data accessibility | 4 | Otto data downloaded (sha256 recorded); no explicit license, so not redistributed; Kramer sets not located. |
-| 7 | Time to first falsifiable result | 2 | A single closure attempt takes hours; first-day run produced no closure (F04). |
-| 8 | Path to MPU | 1 | Lead record: "pure closure without a method is unlikely to be publishable given PrecPack". |
-| 9 | Prior-art saturation / competition | 1 | PrecPack (2026-09), R-BBR23, BBR14, Li et al. 2020, BCP22, SALBP-2 BBR 2024: crowded and active. |
-| 10 | Venue fit | 2 | C&OR / EJOR / IJOC accept only with a methodological contribution. |
-| 11 | Reproducibility | 4 | Public data and an MIT solver; our checker and scripts rerun in minutes. |
-| 12 | Human-expert dependency | 3 | A new bounding method for SALBP would need OR expertise to position. |
+| criterion | score | evidence |
+|---|---|---|
+| Novelty opportunity | 2 | ~175 Otto-1000 instances are open per S1 Table 3, but no per-instance list is public to us and a 3-week-old open-source solver targets exactly this set. |
+| Significance | 2 | Closing benchmark instances is an extra table entry unless backed by a new bounding method (lead record; S1 calls Otto-1000 "areas for further improvement", not an open question). |
+| Agent comparative advantage | 1 | Specialist C++ BBR/BCP codes with years of tuning exist (S1 Table 1); our pilot CP-SAT model could not even close an n=100 instance (instance_n=100_430, gap 52..57 after 30 s). |
+| Verification strength | 3 | Feasible assignments check trivially (F02), but optimality claims need BBR/LP-dual certificates that are not compact proofs. |
+| Compute feasibility | 1 | BBR14 used 3600 s and memory limits per Otto-1000 instance (S1 App. C); our BBR attempt (1200 s budget) exhausted its 2e7-state space after 428 CPU-s with no LB progress on one instance (F04). |
+| Data accessibility | 4 | Otto data downloaded (sha256 recorded); no explicit license, so not redistributed; Kramer sets not located. |
+| Time to first falsifiable result | 2 | A single closure attempt takes hours; first-day run produced no closure (F04). |
+| Path to MPU | 1 | Lead record: "pure closure without a method is unlikely to be publishable given PrecPack". |
+| Prior-art saturation / competition | 1 | PrecPack (2026-09), R-BBR23, BBR14, Li et al. 2020, BCP22, SALBP-2 BBR 2024: crowded and active. |
+| Venue fit | 2 | C&OR / EJOR / IJOC accept only with a methodological contribution. |
+| Reproducibility | 4 | Public data and an MIT solver; our checker and scripts rerun in minutes. |
+| Human-expert dependency | 3 | A new bounding method for SALBP would need OR expertise to position. |
 
 Lead class (§5.1): benchmark closure in a crowded, actively engineered niche. Track-P gates: comparative advantage 1 < 3
 -> FAIL. EV per run: P(correct and novel) low (needs new method), value low-moderate, P(terminal) very low on 4 CPUs;
