@@ -87,7 +87,7 @@ Current backlog:
 | [PS-L048 Klarner's constant upper bound](opportunities/PS-L048_klarner-constant-upper-bound/README.md) | secondary (signal) | P | 3 | `PROOF_DRAFT` (F04 λ ≤ 4.4980, F06 λ ≤ 4.4922; conditional on Bui's Lemma 'full') | line-by-line audit of Bui's Lemma 'full'; second-algorithm counts n = 19, 20; N ≥ 22 certificate ≤ 4.487 | in STATUS.md (2026-10-04) |
 | [PS-L027 Ross's 2nd conjecture, small environments](opportunities/PS-L027_ross-second-conjecture-small-environments/README.md) | none (KEEP_SCOUTING) | P | 3 | `CANDIDATE_COUNTEREXAMPLE` (F04 24 states; F07 3-state `PROOF_DRAFT`) | one block: 4-state second-order proof or reversal with 17 ≤ n ≤ 23; else PARK (K3) | K1–K3 in STATUS.md (2026-10-04) |
 | [PS-L068 FAERS reproducibility audit](opportunities/PS-L068_faers-disproportionality-reproducibility-audit/README.md) | none (KEEP_SCOUTING) | P, O | 1 | `OPEN_CONFIRMED_AS_OF_20261004` (pilot findings `OBSERVED_PATTERN`) | finish §12 step 11 (Khouri 2021, faers preprint); pre-register M5 on v2 sample; PREREGISTRATION v2 | K1–K3 in STATUS.md (2026-10-04) |
-| [PS-L037 Max Nash equilibria, 4×6 bimatrix = 29](opportunities/PS-L037_bimatrix-max-nash-equilibria/README.md) | secondary (signal) | P | 7 | `INDEPENDENTLY_VERIFIED_CANDIDATE` (F03; red team + blind replication) | level 8: specialist bibliographic checks + owner priority/contact decision; rerun publication wrapper when Actions recovers | K1–K3 in STATUS.md (2026-10-04) |
+| [PS-L037 Max Nash equilibria, 4×6 bimatrix = 29](opportunities/PS-L037_bimatrix-max-nash-equilibria/README.md) | secondary (signal) | P | 5 | `INDEPENDENTLY_VERIFIED_CANDIDATE` (F03; red team + blind replication) | written proof + hostile referee (L6–7); owner priority decision; Part C gate | K1–K3 in STATUS.md (2026-10-04) |
 | [PS-L043 Equal-mass central configurations n = 8](opportunities/PS-L043_equal-mass-central-configurations/README.md) | none (parked) | P | 2 | `OPEN_CONFIRMED_AS_OF_20261004` | revive only with a compiled symmetric-subclass pilot under K2 or a new exclusion method | K1–K3 (2026-10-04) |
 | [PS-L015 SALBP open instances](opportunities/PS-L015_salbp-open-instances/README.md) | none (parked) | P, O | 2 | `REPRODUCED_BASELINE` | revive only with a per-instance open list + new bounding idea | track-P gate fails (2026-10-04) |
 | Agentic_solvers tree-labelling certification ([PS-L052](opportunities/PS-L052_tree-labelling-certification/README.md)) | none (awaiting_human) | P | 11 | `EXPERT_REVIEW_READY` | expert question 4 needs journal access | — |
@@ -257,3 +257,16 @@ free GO-queue/probe candidates; PS-L041 is now an active probe with an open sign
 
 ## Codex targeted review, 2026-10-03
 PS-L042: level remains 7; full reproduction gate passed, parser/exit handling hardened, targeted thesis review completed. [Report](DAILY_REPORTS/2026-10-03_CODEX_REVIEW.md). PS-L055 and PS-L075 were left to their live claim owners (k2ueab and 1rh1ns); no takeover or extra scouting. Kryptos R6.1 correction merged in PR #60.
+
+
+### 2026-10-04 20:40 UTC — PS-L073 randomized deep dive
+PS-L073 water-network design certified optima: **GO, ladder 1, OPEN_CONFIRMED_AS_OF_20261004**. March-2026 CVD/BARON work supersedes the intake numerical baseline but leaves foss_poly_1 (LB 25,709 / UB 27,051), Pescara (LB 1,663,840 / UB 1,812,564), and Modena (LB 2,130,040 / UB 2,539,446) globally open. Next falsifiable milestone: independently reproduce the foss_poly_1 2026 baseline, then test certificate-oriented exact strengthening. Selection seed `2026-10-04T20:40:00Z|PS-L061,PS-L073,PS-L080`, SHA prefix `a90707a1592492e9`; draw PS-L073; no redraw.
+
+## 2026-10-04 F04 promotion
+Ladder **1 -> 4**; label **VERIFIED_FINITE_RESULT**. Exact fixed-design recovery rejects all six low-cost MINLPLib points and accepts p4 positive control. Next gate: independent implementation/red team plus CVD-27,051 design recovery.
+
+## Hostile numerical referee
+**SURVIVES_WITH_SCOPE_LIMITS; ladder 4 -> 5.** Equation checksum reproduces MINLPLib p7 residual; p4 positive control passes; two nonlinear algorithms agree; 10 perturbed starts agree; p7 Jacobian condition number ~1.41e8. Still requires uncorrelated implementation/interval certificate before stronger promotion.
+
+## F06 current dual baseline
+MINLPLib now displays SCIP dual 26,582.03556, stronger than March-2026 BARON 25,709. Nominal gap to CVD 27,051 is ~1.73% conditional on primal certification. Next lower-bound gate is reproduction/certification of 26,582.03556, not 25,709.
