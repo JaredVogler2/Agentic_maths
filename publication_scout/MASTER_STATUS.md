@@ -265,3 +265,6 @@ Ladder **1 -> 4**; label **VERIFIED_FINITE_RESULT**. Exact fixed-design recovery
 
 ## Hostile numerical referee
 **SURVIVES_WITH_SCOPE_LIMITS; ladder 4 -> 5.** Equation checksum reproduces MINLPLib p7 residual; p4 positive control passes; two nonlinear algorithms agree; 10 perturbed starts agree; p7 Jacobian condition number ~1.41e8. Still requires uncorrelated implementation/interval certificate before stronger promotion.
+
+## F06 current dual baseline
+MINLPLib now displays SCIP dual 26,582.03556, stronger than March-2026 BARON 25,709. Nominal gap to CVD 27,051 is ~1.73% conditional on primal certification. Next lower-bound gate is reproduction/certification of 26,582.03556, not 25,709.
