@@ -255,3 +255,7 @@ free GO-queue/probe candidates; PS-L041 is now an active probe with an open sign
 
 ## Codex targeted review, 2026-10-03
 PS-L042: level remains 7; full reproduction gate passed, parser/exit handling hardened, targeted thesis review completed. [Report](DAILY_REPORTS/2026-10-03_CODEX_REVIEW.md). PS-L055 and PS-L075 were left to their live claim owners (k2ueab and 1rh1ns); no takeover or extra scouting. Kryptos R6.1 correction merged in PR #60.
+
+
+### 2026-10-04 20:40 UTC — PS-L073 randomized deep dive
+PS-L073 water-network design certified optima: **GO, ladder 1, OPEN_CONFIRMED_AS_OF_20261004**. March-2026 CVD/BARON work supersedes the intake numerical baseline but leaves foss_poly_1 (LB 25,709 / UB 27,051), Pescara (LB 1,663,840 / UB 1,812,564), and Modena (LB 2,130,040 / UB 2,539,446) globally open. Next falsifiable milestone: independently reproduce the foss_poly_1 2026 baseline, then test certificate-oriented exact strengthening. Selection seed `2026-10-04T20:40:00Z|PS-L061,PS-L073,PS-L080`, SHA prefix `a90707a1592492e9`; draw PS-L073; no redraw.
