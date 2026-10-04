@@ -34,6 +34,13 @@ word (nothing here goes beyond the quoted words):
   run `claude/jolly-faraday-8pbn9a`, 2026-10-04 01:57 UTC: for that session, work was chosen by probability and
   closeness of the next ladder move instead of the v1.3 randomized draw; see DAILY_REPORTS/2026-10-04.md).
 
+The owner gave these instructions in the live ChatGPT session on 2026-10-04 (EDT), copied word for word:
+
+* "I want to set this discovery+publication workflow to auto send emails and replies when needed to continue with research (finding collaborators, expert human review, finding people to take ownership and just list me as a co-author. I do not want to be a primary author I just want to keep discovering breakthroughs."
+* "Proceed with this set up now"
+
+Implementation note: the program interprets "list me as a co-author" only subject to actual scholarly contribution and venue authorship standards; it must not seek honorary authorship. Automated expert outreach is authorized only under `publication_scout/HUMAN_HANDOFF_POLICY.md`.
+
 ## Agent acknowledgements
 
 * 2026-10-02 (scheduled run, session_01QqUN5gzN9GHQqX4A4FHaJ3): file created; no owner entries to acknowledge.
@@ -45,3 +52,5 @@ word (nothing here goes beyond the quoted words):
 * 2026-10-04 (run claude/jolly-faraday-8pbn9a): no new owner-written entries; relayed the owner's 2026-10-04 live instruction above.
 * 2026-10-04 (scheduled run claude/jolly-faraday-7vsbpx): no new owner-written entries; acknowledged the relayed 2026-10-04 live instruction; scheduled run kept the v1.3 draw and asked the owner whether the instruction should apply to scheduled runs (report, Action needed).
 * 2026-10-04 (scheduled run claude/jolly-faraday-ydip6g): no new owner entries; relayed instructions unchanged.
+
+* 2026-10-04 (publication handoff setup): recorded the owner's autonomous expert-outreach instruction; created the handoff policy and staged PS-L049's claim-specific review package. Mail transport and standalone repository creation remain external setup steps.
