@@ -14,9 +14,9 @@ usage: cutgen.py structure.json name
 import itertools, json, sys, time
 import numpy as np, highspy
 
-def solve(P, m, CAP=3.3, maxit=400, per_it=40, tlim=600, verbose=True):
+def solve(P, m, CAP=3.3, maxit=400, per_it=40, tlim=330, verbose=True):
     n = 3
-    h = highspy.Highs(); h.setOptionValue("output_flag", False); h.setOptionValue("mip_rel_gap", 1e-7)
+    h = highspy.Highs(); h.setOptionValue("output_flag", False); h.setOptionValue("mip_rel_gap", 1e-7); h.setOptionValue("time_limit", 60.0)
     inf = highspy.kHighsInf
     # columns: x[i][j] -> i*m+j ; delta -> 3m
     for i in range(n):

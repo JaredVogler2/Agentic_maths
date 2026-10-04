@@ -12,13 +12,14 @@ current LP slack and solved by HiGHS 1.15.1 (2 threads, seed 1, wall time as lis
 |---|---|---|---|---|---|
 | BL1 | 1,080 s | 3,636,152 | 3,668,148 | 4,252,778 | 85.5% |
 | BL2 | 480 s | 3,495,468 | 3,943,811 | 4,299,517 | 81.3% |
-| BL3 | 480 s | {BL3} | 3,571,976 | 4,290,946 | {BL3P} |
-| BL4 | 480 s | {BL4} | 3,131,491 | 3,923,974 | {BL4P} |
+| BL3 | 480 s | 3,131,082 | 3,571,976 | 4,290,946 | 73.0% |
+| BL4 | 480 s | 2,825,542 | 3,131,491 | 3,923,974 | 72.0% |
 | R1L1 | 840 s | 14,568,537 | 20,230,655 | 20,901,883 | 69.7% |
 
 No certified value exceeds the best literature bound; this is a negative result for the "beat the published LB" goal,
 and a positive result only as an independently checkable reproduction of nontrivial bounds of the right order.
-{PAGECMP}
+All certified values are also below the stale page column (BL1 is closest: 99.1% of the page's 3,668,148 from
+Borndörfer, Lindner and Roth 2020; BL2 88.6%, BL3 87.7%, BL4 90.2%, R1L1 72.0%).
 The BL1 LP was still rising when stopped (3.15 M at 312 s, 3.40 M at 597 s, 3.64 M at 1,080 s; 343 new cuts in the
 last round), so these are budget-limited values, not the simple-cycle closure.
 

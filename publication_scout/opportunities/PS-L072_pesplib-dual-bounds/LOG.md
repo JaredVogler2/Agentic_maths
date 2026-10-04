@@ -12,5 +12,9 @@ Append-only. One dated entry for every run that touched this folder.
 - Pilots: A1 Lagrangian decomposition on one fundamental basis (weak, F03); A2 cutting-plane LP with simple cycle
   inequalities (HiGHS) with exact rational certificate verifier, brute-force soundness tests and negative controls
   (F04); A3 flip-inequality separation by residue DP (40 s test only, certified, slower per second than A2).
-- Compute: about 1.6 CPU-hours on <= 2 cores, no job over 20 minutes.
-- Decision: see deep_dive.md §5 / STATUS.md.
+- Compute: about 1.2 CPU-hours on <= 2 cores, no job over 20 minutes.
+- Certified (exact) LBs: BL1 3,636,152; BL2 3,495,468; BL3 3,131,082; BL4 2,825,542; R1L1 14,568,537 (70-86% of
+  the best literature bounds; no signal).
+- Data: kept only the five used instance files, six solutions and the official verifier (tarballs deleted;
+  hashes in `data_manifest.sha256`, `data_extracted_manifest.sha256`).
+- Decision: PARK (comparative advantage 1 < 3; deep_dive.md §5). Level 0 -> 2 (primal baseline reproduced).

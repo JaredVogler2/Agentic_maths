@@ -48,13 +48,45 @@ narrow δ3 (the question FST pose verbatim). This lowers significance relative t
 Openness label: `OPEN_CONFIRMED_AS_OF_20261003` (search-level; theses and author pages not yet checked).
 
 ## 3. Feasibility pilot
-See `work/SEARCH_LEDGER.md`, `verification/`, `reproduction/REPRODUCTION.md` and findings F01-F03 (filled in below
-after the pilot).
+See `work/SEARCH_LEDGER.md`, `verification/`, `reproduction/REPRODUCTION.md` and findings F01-F04.
 
-PILOT_PLACEHOLDER
+- Reproduction (F02): `verification/mms_exact.py` on `verification/instances_fst.json`: goods MMS 40/40/40, best
+  ratio 39/40; chores MMS 43/43/43, best 44/43; 19,683 allocations each; 0.3 s. C evaluator agrees. 14/14 negative
+  controls rejected; all 12 single-entry mutations give ratio 1.
+- A1 (`work/A1_soft_annealing/mms_sa.c`, soft-max SA): random starts at m = 9 never find a negative example
+  (4 x 40 s); from scaled FST seeds at m = 10, 11 (goods and chores, 5 x 90 s) never improve on the seed (F03).
+- A2 (`work/A2_milp_cutgen/cutgen.py`, HiGHS big-M lazy cuts, FST partition structure, m = 9): delta stuck at its
+  0.25 bound after 320 cuts; not converged in about 6 minutes (F04).
+- Total compute about 0.3 CPU-hours on <= 2 cores. The pilot's falsifiable signal is negative: both search methods
+  failed calibration, so the null at m = 10-11 says nothing about whether Gap(3, 10) > 1/40.
 
 ## 4. Scores (0-5, each with one evidence sentence)
-SCORES_PLACEHOLDER
+| criterion | score | evidence |
+|---|---|---|
+| Novelty opportunity | 4 | FST §7 poses δ3 verbatim; no citer (114 checked by title) reports progress (F01). |
+| Significance | 3 | Narrows a named constant δ3; no longer moves the universal bound after Ezra-Garbuz 20/21 (F01). |
+| Agent comparative advantage | 3 | Exact checks are cheap, but negative examples are isolated (F03) and generic search failed calibration. |
+| Verification strength | 5 | An instance is certified by exhaustive enumeration in seconds with exact integers (F02). |
+| Compute feasibility | 3 | Evaluation is ms per instance at m = 12, but the structure space is large and naive MILP stalls (F04). |
+| Data accessibility | 5 | Synthetic; no data needed. |
+| Time to first falsifiable result | 4 | Calibration of a new method at m = 9 is a one-block test (K1). |
+| Path to minimum publishable unit | 2 | A null over a structured class is weak; a positive instance is all-or-nothing. |
+| Prior-art saturation risk (5 = low) | 3 | Few papers on negative examples, but two Sept 2026 groups use computer checks nearby (F01). |
+| Venue fit | 3 | Short note (IPL, ORL, SAGT/WINE) if an instance is found. |
+| Reproducibility | 5 | One-command exact verifier. |
+| Human-expert dependency (5 = low) | 4 | Claim is a finite certificate; expert needed only for framing. |
+
+Competition (checked 2026-10-03): moderate-high (Ezra-Garbuz 14 Sep 2026; Gölz 8 Sep 2026; Feige group owns n = 3).
+Lead class: finite construction / extremal small instance. Gates: comparative advantage 3 ≥ 3, verification 5 ≥ 3:
+pass. EV per run: low-moderate: P(an instance with gap > 1/40 exists at m ≤ 12 and we find it) is unknown and
+probably small (FST's tight-at-m=9 analysis and the isolation of extremal instances), value moderate (significance 3).
 
 ## 5. Decision
-DECISION_PLACEHOLDER
+Gates: safety pass (pure mathematics); data ethics n/a; IP/employment n/a; licences: arXiv PDF not committed.
+High-ceiling test: significance 3, not added to the high-ceiling shortlist.
+
+**PARK.** Reason: the frozen question is open and cheaply verifiable, but this run's two search methods both failed
+calibration (neither could rediscover the known 1/40 gap at m = 9), so further compute with them is wasted; a working
+method needs an FST-style per-class LP or CP-SAT formulation, which is a fresh work block with uncertain payoff, and the
+significance dropped once Ezra-Garbuz moved the universal bound with n = 4. Unpark test and kill criteria: STATUS.md
+K1-K3 (K1: the new method must rediscover 1/40 at m = 9 from scratch within 20 minutes on 2 cores, else KILL).

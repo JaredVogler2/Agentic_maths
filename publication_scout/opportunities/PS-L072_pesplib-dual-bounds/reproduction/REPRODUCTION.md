@@ -5,7 +5,8 @@ Python 3.11.15, numpy 2.4.6, highspy 1.15.1, g++ 13.3.0 (official verifier compi
 
 ## Sources and versions
 * Instances: `set-01.tar.gz`, `set-02.tar.gz`, `set-03.tar.gz` from https://timpasslib.aalto.fi/data/pesplib/,
-  downloaded 2026-10-03; SHA-256 in `data_manifest.sha256`. No license text on the page (redistribution not checked;
+  downloaded 2026-10-03; SHA-256 in `data_manifest.sha256` (tarballs then deleted; the five used instance files are
+  kept in `data/`, hashes in `data_extracted_manifest.sha256`). No license text on the page (redistribution not checked;
   the files are kept only in this private folder).
 * Solutions: BL1-6134104, BL1-6205768, BL2-6282830, BL3-6337431, BL4-5775151, R1L1-29824049 (`.sol`, same site).
 * Published dual bounds: PESPlib page column (2026-10-03) and Lindner & Masing arXiv:2306.02746 v1 Tables 3-4.
@@ -16,7 +17,8 @@ Python 3.11.15, numpy 2.4.6, highspy 1.15.1, g++ 13.3.0 (official verifier compi
    R1L1, which also reproduces the BL1 objective but flags the omitted zero-weight activities).
 2. **Dual side:** a certified lower bound from simple cycle inequalities separated on minimum-spanning-tree
    fundamental cycles (A2), checked by an exact rational verifier written separately (`verification/`); values in
-   F04. The published nontrivial bounds are not reproduced in full (see F04 for the comparison).
+   F04 (BL1 3,636,152 ... R1L1 14,568,537). The published nontrivial dual bounds are NOT reproduced: ours reach
+   70-86% of the best literature values and 72-99% of the stale page column.
 
 ## Exact-arithmetic policy
 Feasibility/objective: Python integers. Lower bounds: the LP is solved in floating point (HiGHS), but acceptance is

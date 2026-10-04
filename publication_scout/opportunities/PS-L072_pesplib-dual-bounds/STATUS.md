@@ -46,4 +46,4 @@ convention in the BL solution files (public contact, owner approval required).
 | date | from → to | why (evidence) |
 |---|---|---|
 | 2026-10-03 | 0 → 1 | openness/competition gate (F01, deep_dive.md §2) |
-| 2026-10-03 | 1 → 2 | published primal values reproduced exactly by two checkers (F02); certified nontrivial dual bounds of the published order (F04, below the best ones) |
+| 2026-10-03 | 1 → 2 | published primal values reproduced exactly by two checkers (F02); published dual bounds NOT reproduced (own certified bounds reach 70-86% of them, F04) |

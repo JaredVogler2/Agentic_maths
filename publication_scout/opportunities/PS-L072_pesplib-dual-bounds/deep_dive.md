@@ -62,7 +62,7 @@ dissertation unchecked, so the exact best LB could be higher than listed).
 
 ## 3. Feasibility pilot
 All code under `work/`, verifiers under `verification/` (SPEC.md has the written validity proof). Seed 1, HiGHS
-1.15.1, at most 2 cores, every job <= 20 minutes. Total about 1.6 CPU-hours.
+1.15.1, at most 2 cores, every job <= 20 minutes. Total about 1.2 CPU-hours.
 
 * **A0 primal check (F02):** six best published solutions verified exactly (two independent checkers).
 * **A1 Lagrangian decomposition on one fundamental cycle basis (F03):** BL1 float bound <= 70,439 after 120
@@ -71,7 +71,11 @@ All code under `work/`, verifiers under `verification/` (SPEC.md has the written
 
   | instance | run | certified integer LB (this run) | page LB | best literature LB | best primal |
   |---|---|---|---|---|---|
-  {TABLE}
+  | BL1 | A2, 1,080 s | 3,636,152 | 3,668,148 | 4,252,778 | 6,134,104 |
+  | BL2 | A2, 480 s | 3,495,468 | 3,943,811 | 4,299,517 | 6,282,830 |
+  | BL3 | A2, 480 s | 3,131,082 | 3,571,976 | 4,290,946 | 6,337,431 |
+  | BL4 | A2, 480 s | 2,825,542 | 3,131,491 | 3,923,974 | 5,775,151 |
+  | R1L1 | A2, 840 s | 14,568,537 | 20,230,655 | 20,901,883 | 29,824,049 |
 
   The certified values are checked by `verification/check_lb_certificate.py` in exact rationals; the verifier is
   sound on 60 brute-forced random instances (simple and flip cuts) and rejects 5/5 mutated certificates.
@@ -79,7 +83,7 @@ All code under `work/`, verifiers under `verification/` (SPEC.md has the written
   flipped arcs); slower per second than A2 in this implementation; not run longer.
 
 What the pilot shows: the certified simple-cycle LP climbs fast at first and then slows sharply (BL1: 2.81 M after
-65 s, 3.15 M after 312 s, {BL1_FINAL} after 1,080 s), staying below the page's stale 2020 value for BL1 and far below
+65 s, 3.15 M after 312 s, 3.64 M after 1,080 s), staying below the page's stale 2020 value for BL1 and far below
 the 2023 split-closure bound. Matching or beating 4,252,778 would require at least the full flip/split closure
 (4 h of SCIP in the source) plus something stronger than rank-1 split cuts, which the source shows still leaves a
 ~33% gap.

@@ -22,8 +22,8 @@ lines). Data hashes: `data_manifest.sha256`.
 
 ## Verification
 Two implementations with different algorithms: own BFS-potential checker (Python, integers) and the official
-Kruskal/fundamental-cycle checker (C++). Negative controls: `verification/test_solution_checker.py` rejects 21/21
-mutated R1L1 solutions (single-duration shifts, out-of-bound durations, a dropped line).
+Kruskal/fundamental-cycle checker (C++). Negative controls: `verification/test_solution_checker.py` rejects 20/20
+mutated R1L1 solutions (single-duration shifts, out-of-bound durations, a dropped line); `verification/check_solution.out`.
 
 ## Novelty
 Novelty class (§10): stronger or certified verification of a known claim (the primal values are published; the
