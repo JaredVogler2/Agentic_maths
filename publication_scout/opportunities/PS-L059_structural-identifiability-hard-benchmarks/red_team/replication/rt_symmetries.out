@@ -1,0 +1,11 @@
+PASS: JAKSTAT2 ref t8 (EpoRCISInh): symmetry holds=True (expected True); equations checked 39; moved params ['EpoRCISInh']
+PASS: JAKSTAT2 ref t25 (init_EpoRJAK2): symmetry holds=True (expected True); equations checked 39; moved params ['init_EpoRJAK2']
+PASS: JAKSTAT2 SIjl t8: symmetry holds=True (expected True); equations checked 39; moved params ['t8']
+PASS: JAKSTAT2 SIjl t25,t9,t12,t22,t21: symmetry holds=True (expected True); equations checked 39; moved params ['t12', 't21', 't22', 't25', 't9']
+PASS: NFKB1 c4,k2: symmetry holds=True (expected True); equations checked 21; moved params ['c4', 'k2']
+PASS: NFKB1 c_1c,c_2c,c_3c (scale x15 and c_1c,c_2c): symmetry holds=True (expected True); equations checked 21; moved params ['c_1c', 'c_2c']
+NFKB1: x15 appears in other RHS/outputs: False ; c_1c,c_2c,c_3c appear outside x15': False
+PASS: NEG ctrl: ref t25 symmetry applied to SIjl text (must fail): symmetry holds=False (expected False); equations checked 39; moved params ['t25']
+PASS: NEG ctrl: ref, move t7 with x6 (must fail): symmetry holds=False (expected False); equations checked 39; moved params ['EpoRActJAK2']
+PASS: NEG ctrl: NFKB1 c4 alone (must fail): symmetry holds=False (expected False); equations checked 21; moved params ['c4']
+checks: 9, all as expected: True

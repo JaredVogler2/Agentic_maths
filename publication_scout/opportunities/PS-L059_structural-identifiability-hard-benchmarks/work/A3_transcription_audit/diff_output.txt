@@ -1,0 +1,18 @@
+STRIKE-GOLDD file: 25 states, 27 params, 5 inputs, 14 outputs
+hand re-transcription vs direct parse of STRIKE-GOLDD file: mismatches = [] (checked 25 RHS + 14 outputs)
+
+== SIAN / SI.jl / SIAN webapp shared transcription (models/JAKSTAT2.jl)
+  RHS x5 differs: benchmark - reference = -3*t15*t7*x3/((t15 + t17*x25)*(t8*x6 + 1))
+  RHS x9 differs: benchmark - reference = -(16*t1**2*t15*t21*x3**2*x9 + 32*t1**2*t15*t21*x3*x5*x9 + 16*t1**2*t15*t21*x5**2*x9 + 16*t1*t15*t21*x3**2*x9 + 32*t1*t15*t21*x3*x5*x9 + 16*t1*t15*t21*x5**2*x9 + t1*t15*t23*t25**2*t3*x11*x18 + t1*t17*t23*t25**2*t3*x11*x18*x25 + 16*t15*t21*t3*x18*x3**2*x9 + 32*t15*t21*t3*x18*x3*x5*x9 + 16*t15*t21*t3*x18*x5**2*x9 + t15*t23*t25**2*t3**2*x11*x18**2 + t17*t23*t25**2*t3**2*x11*x18**2*x25)/(16*t25**2*t3*x18*(t1 + t3*x18)*(t15 + t17*x25))
+  RHS x10 differs: benchmark - reference = t17*t22*x25*x9*(2*t15 + t17*x25)*(x2 + x3 + x4 + x5)/(t15*t25*(t15 + t17*x25))
+  RHS x11 differs: benchmark - reference = 8*t24*x10/55
+  RHS x17 differs: benchmark - reference = -t4*x16/16
+  RHS x24 differs: benchmark - reference = -t18*x23/16
+  output 1 (t25*(2*x2 + 2*x3 + 2*x4 + 2*x5)) has no equal reference output
+  output 2 (t25*(16*x3 + 16*x4 + 16*x5)) has no equal reference output
+  output 3 (t1*x18) has no equal reference output
+  output 4 (x25/t14) has no equal reference output
+  output 6 (t27*x10) has no equal reference output
+  output 14 ((x7 + x8)*(t27*u4 + 1)/t26) has no equal reference output
+  reference outputs not present: [(2*x2 + 2*x3 + 2*x4 + 2*x5)/t25, (16*x3 + 16*x4 + 16*x5)/t25, x25/t15, x10/t27, (x7 + x8)*(t14*u4 + 1)/t26, x18/t1]
+  25 RHS and 14 outputs compared; 12 differences (numeric-constant-only differences included)

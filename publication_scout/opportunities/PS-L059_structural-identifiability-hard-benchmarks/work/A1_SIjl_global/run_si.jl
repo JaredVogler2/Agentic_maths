@@ -1,0 +1,16 @@
+# usage: julia run_si.jl MODEL.jl OUTPREFIX   (runs assess_local_identifiability, assess_identifiability(prob=0.99),
+# find_identifiable_functions(prob=0.99, with_states=false); writes OUTPREFIX.txt as it goes)
+using StructuralIdentifiability, Logging
+global_logger(Logging.SimpleLogger(stderr, Logging.Warn))
+src = read(ARGS[1], String)
+m = match(r"@ODEmodel\((.*)\n\)"s, src)
+ode = eval(Meta.parse("@ODEmodel(" * m.captures[1] * "\n)"))
+out = open(ARGS[2] * ".txt", "w")
+println(out, "model: ", ARGS[1], "\nSI.jl version: ", pkgversion(StructuralIdentifiability)); flush(out)
+t = @elapsed loc = assess_local_identifiability(ode; prob_threshold = 0.99)
+println(out, "\n== assess_local_identifiability (prob 0.99) [", round(t, digits=1), " s]"); for (k,v) in loc; println(out, k, " => ", v); end; flush(out)
+t = @elapsed gl = assess_identifiability(ode; prob_threshold = 0.99)
+println(out, "\n== assess_identifiability (global, prob 0.99) [", round(t, digits=1), " s]"); for (k,v) in gl; println(out, k, " => ", v); end; flush(out)
+t = @elapsed fns = find_identifiable_functions(ode; prob_threshold = 0.99)
+println(out, "\n== find_identifiable_functions (prob 0.99) [", round(t, digits=1), " s]"); for f in fns; println(out, f); end; flush(out)
+close(out)

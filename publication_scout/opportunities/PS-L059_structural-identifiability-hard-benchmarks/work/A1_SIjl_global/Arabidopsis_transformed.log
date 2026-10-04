@@ -1,0 +1,70 @@
+
+[6929] signal 15: Terminated
+in expression starting at /home/user/Agentic_maths/publication_scout/opportunities/PS-L059_structural-identifiability-hard-benchmarks/work/A1_SIjl_global/run_si.jl:12
+_fmpz_mpoly_mul_johnson at /workspace/srcdir/flint-3.6.0/src/fmpz_mpoly/mul_johnson.c:396
+_fmpz_mpoly_mul_johnson_maxfields at /workspace/srcdir/flint-3.6.0/src/fmpz_mpoly/mul_johnson.c:543
+fmpz_mpoly_mul at /workspace/srcdir/flint-3.6.0/src/fmpz_mpoly/mul.c:358
+mul! at /home/user/Agentic_maths/publication_scout/opportunities/PS-L059_structural-identifiability-hard-benchmarks/work/julia_depot/packages/Nemo/XTmgX/src/flint/fmpq_mpoly.jl:654
+* at /home/user/Agentic_maths/publication_scout/opportunities/PS-L059_structural-identifiability-hard-benchmarks/work/julia_depot/packages/Nemo/XTmgX/src/flint/fmpq_mpoly.jl:268 [inlined]
+* at ./operators.jl:596 [inlined]
+det_minor_expansion_inner at /home/user/Agentic_maths/publication_scout/opportunities/PS-L059_structural-identifiability-hard-benchmarks/work/julia_depot/packages/StructuralIdentifiability/spVk8/src/elimination.jl:24
+unknown function (ip: 0x7f20bef26e22)
+det_minor_expansion_inner at /home/user/Agentic_maths/publication_scout/opportunities/PS-L059_structural-identifiability-hard-benchmarks/work/julia_depot/packages/StructuralIdentifiability/spVk8/src/elimination.jl:24
+det_minor_expansion at /home/user/Agentic_maths/publication_scout/opportunities/PS-L059_structural-identifiability-hard-benchmarks/work/julia_depot/packages/StructuralIdentifiability/spVk8/src/elimination.jl:43
+eliminate_var at /home/user/Agentic_maths/publication_scout/opportunities/PS-L059_structural-identifiability-hard-benchmarks/work/julia_depot/packages/StructuralIdentifiability/spVk8/src/elimination.jl:392
+unknown function (ip: 0x7f20bef54932)
+find_ioprojections at /home/user/Agentic_maths/publication_scout/opportunities/PS-L059_structural-identifiability-hard-benchmarks/work/julia_depot/packages/StructuralIdentifiability/spVk8/src/io_equation.jl:312
+#_find_ioequations#387 at /home/user/Agentic_maths/publication_scout/opportunities/PS-L059_structural-identifiability-hard-benchmarks/work/julia_depot/packages/StructuralIdentifiability/spVk8/src/io_equation.jl:375
+_find_ioequations at /home/user/Agentic_maths/publication_scout/opportunities/PS-L059_structural-identifiability-hard-benchmarks/work/julia_depot/packages/StructuralIdentifiability/spVk8/src/io_equation.jl:359 [inlined]
+macro expansion at ./timing.jl:421 [inlined]
+#initial_identifiable_functions#438 at /home/user/Agentic_maths/publication_scout/opportunities/PS-L059_structural-identifiability-hard-benchmarks/work/julia_depot/packages/StructuralIdentifiability/spVk8/src/global_identifiability.jl:97
+initial_identifiable_functions at /home/user/Agentic_maths/publication_scout/opportunities/PS-L059_structural-identifiability-hard-benchmarks/work/julia_depot/packages/StructuralIdentifiability/spVk8/src/global_identifiability.jl:87 [inlined]
+#check_identifiability#459 at /home/user/Agentic_maths/publication_scout/opportunities/PS-L059_structural-identifiability-hard-benchmarks/work/julia_depot/packages/StructuralIdentifiability/spVk8/src/global_identifiability.jl:202
+check_identifiability at /home/user/Agentic_maths/publication_scout/opportunities/PS-L059_structural-identifiability-hard-benchmarks/work/julia_depot/packages/StructuralIdentifiability/spVk8/src/global_identifiability.jl:181 [inlined]
+#assess_global_identifiability#476 at /home/user/Agentic_maths/publication_scout/opportunities/PS-L059_structural-identifiability-hard-benchmarks/work/julia_depot/packages/StructuralIdentifiability/spVk8/src/global_identifiability.jl:301
+assess_global_identifiability at /home/user/Agentic_maths/publication_scout/opportunities/PS-L059_structural-identifiability-hard-benchmarks/work/julia_depot/packages/StructuralIdentifiability/spVk8/src/global_identifiability.jl:289 [inlined]
+macro expansion at ./timing.jl:421 [inlined]
+#_assess_identifiability#683 at /home/user/Agentic_maths/publication_scout/opportunities/PS-L059_structural-identifiability-hard-benchmarks/work/julia_depot/packages/StructuralIdentifiability/spVk8/src/StructuralIdentifiability.jl:227
+_assess_identifiability at /home/user/Agentic_maths/publication_scout/opportunities/PS-L059_structural-identifiability-hard-benchmarks/work/julia_depot/packages/StructuralIdentifiability/spVk8/src/StructuralIdentifiability.jl:193 [inlined]
+#679 at /home/user/Agentic_maths/publication_scout/opportunities/PS-L059_structural-identifiability-hard-benchmarks/work/julia_depot/packages/StructuralIdentifiability/spVk8/src/StructuralIdentifiability.jl:174
+with_logstate at ./logging/logging.jl:524
+with_logger at ./logging/logging.jl:635 [inlined]
+#assess_identifiability#678 at /home/user/Agentic_maths/publication_scout/opportunities/PS-L059_structural-identifiability-hard-benchmarks/work/julia_depot/packages/StructuralIdentifiability/spVk8/src/StructuralIdentifiability.jl:172
+assess_identifiability at /home/user/Agentic_maths/publication_scout/opportunities/PS-L059_structural-identifiability-hard-benchmarks/work/julia_depot/packages/StructuralIdentifiability/spVk8/src/StructuralIdentifiability.jl:163
+unknown function (ip: 0x7f20bf3d73b6)
+top-level scope at ./timing.jl:421
+jl_toplevel_eval_flex at /cache/build/builder-demeter6-3/julialang/julia-release-1-dot-11/src/toplevel.c:934
+jl_toplevel_eval_flex at /cache/build/builder-demeter6-3/julialang/julia-release-1-dot-11/src/toplevel.c:886
+ijl_toplevel_eval_in at /cache/build/builder-demeter6-3/julialang/julia-release-1-dot-11/src/toplevel.c:994
+eval at ./boot.jl:430 [inlined]
+include_string at ./loading.jl:2734
+_include at ./loading.jl:2794
+include at ./Base.jl:562
+jfptr_include_46986.1 at /home/user/Agentic_maths/publication_scout/opportunities/PS-L059_structural-identifiability-hard-benchmarks/work/julia_dl/julia-1.11.7/lib/julia/sys.so (unknown line)
+exec_options at ./client.jl:323
+_start at ./client.jl:531
+jfptr__start_73684.1 at /home/user/Agentic_maths/publication_scout/opportunities/PS-L059_structural-identifiability-hard-benchmarks/work/julia_dl/julia-1.11.7/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/builder-demeter6-3/julialang/julia-release-1-dot-11/src/julia.h:2157 [inlined]
+true_main at /cache/build/builder-demeter6-3/julialang/julia-release-1-dot-11/src/jlapi.c:900
+jl_repl_entrypoint at /cache/build/builder-demeter6-3/julialang/julia-release-1-dot-11/src/jlapi.c:1059
+main at /cache/build/builder-demeter6-3/julialang/julia-release-1-dot-11/cli/loader_exe.c:58
+unknown function (ip: 0x7f20e7a2a1c9)
+__libc_start_main at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+unknown function (ip: 0x4010b8)
+unknown function (ip: (nil))
+Allocations: 129430468 (Pool: 129428028; Big: 2440); GC: 294
+
+[6929] signal 11 (128): Segmentation fault
+in expression starting at /home/user/Agentic_maths/publication_scout/opportunities/PS-L059_structural-identifiability-hard-benchmarks/work/A1_SIjl_global/run_si.jl:12
+_fmpz_clear_mpz at /workspace/srcdir/flint-3.6.0/src/fmpz/fmpz.c:153
+_fmpz_demote at /workspace/srcdir/flint-3.6.0/src/fmpz.h:52 [inlined]
+fmpz_mpoly_clear at /workspace/srcdir/flint-3.6.0/src/fmpz_mpoly/clear.c:20
+fmpq_mpoly_clear at /workspace/srcdir/flint-3.6.0/src/fmpq_mpoly.h:145
+_fmpq_mpoly_clear_fn at /home/user/Agentic_maths/publication_scout/opportunities/PS-L059_structural-identifiability-hard-benchmarks/work/julia_depot/packages/Nemo/XTmgX/src/flint/FlintTypes.jl:5206
+unknown function (ip: 0x7f20e0157502)
+run_finalizer at /cache/build/builder-demeter6-3/julialang/julia-release-1-dot-11/src/gc.c:303
+jl_gc_run_finalizers_in_list at /cache/build/builder-demeter6-3/julialang/julia-release-1-dot-11/src/gc.c:393
+run_finalizers at /cache/build/builder-demeter6-3/julialang/julia-release-1-dot-11/src/gc.c:439
+ijl_atexit_hook at /cache/build/builder-demeter6-3/julialang/julia-release-1-dot-11/src/init.c:299
+jl_exit_thread0_cb at /cache/build/builder-demeter6-3/julialang/julia-release-1-dot-11/src/signals-unix.c:517
+Allocations: 129430468 (Pool: 129428028; Big: 2440); GC: 294

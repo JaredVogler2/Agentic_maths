@@ -1,0 +1,699 @@
+ 
+  Original Research Article 
+  Peer Reviewed Conference Proceeding 
+ESCAPE 36 - European Symposium on Computer Aided Process Engineering 
+Sheffield, UK. 21-24 June 2026 
+https://doi.org/10.69997/sct.151562  Syst Control Trans 5:602-609 (2026) 602 
+Global Optimization of Robust AC OPF 
+Yuhui Yin and Vassilis M. Charitopoulos* 
+Department of Chemical Engineering, Sargent Centre for Process Systems Engineering, UCL (University College London), Torring-
+ton Place, London WC1E 7JE, UK 
+* Corresponding Author: v.charitopoulos@ucl.ac.uk 
+ABSTRACT 
+Ensuring reliable operations of modern power systems under uncertainty remains a key challenge, 
+particularly due to the non -convex nature of Alternating Current (AC) power flow equations and 
+the presence of high-impact disturbances from load and renewable generation fluctuations. In this 
+work, we address the robust AC Optimal Power Flow (AC OPF) problem by developing a robust 
+spatial branch-and-bound (RsBB) algorithm. Robustness is achieved by identifying worst-case un-
+certainty realizations and iteratively incorporating robust cuts to eliminate constraint violations. To 
+accelerate convergence and tighten bounds , Optimization-Based Bound Tightening (OBBT) and 
+Feasibility-Based Bound Tightening (FBBT) techniques are integrated into the framework. The 
+proposed method yields global robust solutions with certified optimality gaps below 0.01% across 
+standard PGLib test cases. 
+Keywords: Nonconvex Robust Optimization, AC OPF, Cutting planes, Bound Tightening, Uncertainty, Global 
+Optimization 
+INTRODUCTION 
+The AC optimal power flow (ACOPF) problem is a 
+fundamental tool in power-system operations, computing 
+minimum cost dispatch subject to power  balance equa-
+tions and network limits (e.g. , voltage and thermal con-
+straints) [1]. In practice, ACOPF is often solved determin-
+istically using forecasts of demand and renewable injec-
+tions. With the growing penetration of wind and solar , 
+forecast errors can be substantial, so a deterministic op-
+erating point may violate constraints in real time (e.g., line 
+overloads or voltage excursions) [ 2, 3]. Such violations 
+jeopardize security and reliability and may push the sys-
+tem outside its secure operating limits. This motivates ro-
+bust OPF formulations that remain feasible for all realiza-
+tions of uncertainty within a prescribed set [4]. 
+Existing OPF methods address uncertainty mainly 
+via: (i) stochastic programming , which optimizes over 
+sampled scenarios but can become computationally pro-
+hibitive as the number of scenarios grows , and is sensi-
+tive to scenario-generation and reduction errors [5, 6]; (ii) 
+chance-constrained and distributionally robust chance -
+constrained models, which provide probabilistic security 
+but typically rely on DC approximations or convex relax-
+ations to gain tractability , thereby sacrificing exact AC 
+feasibility and certifiable global optimality for the original 
+nonconvex AC  OPF [7, 8]; and (iii) robust optimization , 
+which enforces feasibility for all uncertainty realizations , 
+but in AC settings is still predominantly relaxation-based 
+(SOCP/SDP/DC or convex restrictions) , leading to con-
+servatism and again losing guarantees of global optimal-
+ity and exact AC feasibility [9-11]. 
+Despite this progress, to the best of our knowledge 
+there is still no method that simultaneously guarantees 
+(a) robust feasibility for all values in a continuous uncer-
+tainty set and (b) certifiable global optimality for the full 
+nonconvex ACOPF. Prior approaches either relax the  AC 
+physics or robustness to obtain tractability , or provide 
+only scenario-based or probabilistic guarantees that do 
+not cover the entire uncertainty set.  This gap motivates 
+the development of global -optimization framework tai-
+lored to robust ACOPF.  
+Such framework draws on several complementary 
+lines of work. In semi -infinite global optimization , re-
+striction and outer-approximation ideas provide a princi-
+pled way to enforce constraints over continuous param-
+eter domains [12]. In nonlinear robust optimization , gen-
+eralized cutting-set procedures similarly generate many 
+worst-case scenarios to certify feasibility over uncer-
+tainty sets [13]. On the algorithmic side , global solvers 
+rely on systematic strengthening methods , including 
+convex underestimators for trigonometric nonlinearities  
+ 
+Yin et al. / LAPSE:2026.0277 Syst Control Trans 5:602-609 (2026) 603  
+[14] and optimality-based domain reduction to contract 
+variable bounds during the search [15]. Complementing 
+these methodological advances , recent power -system 
+studies demonstrate that tailored global/MINLP strate-
+gies can be made effective at scale , e.g., for security-
+constrained unit commitment [16]. Together with broader 
+developments in global optimization for MINLP  [17], 
+these ingredients provide the foundation for our robust 
+spatial branch-and-cut approach for certifiable global ro-
+bust ACOPF. 
+In this paper, we build on our previous work [18] and 
+present a framework to globally solve the robust ACOPF 
+via bound tightening and robust spatial branch- and-cut. 
+The main contributions are as follows: 
+• BT–RsBB for global robust ACOPF: a robust spatial 
+branch-and-cut scheme that iteratively refines convex 
+relaxations while branching over the nonconvex region , 
+converging to a globally robust optimal solution. 
+• Integrated bound tightening: a combination of op-
+timization-based bound tightening (OBBT) and feasibil-
+ity-based bound tightening (FBBT) , where FBBT is ap-
+plied within OBBT iterations to strengthen relaxations and 
+shrink the search space at low overhead. 
+• Efficient trigonometric relaxations: an improved 
+relaxation strategy that leverages precomputed sine-en-
+velope parameters to rapidly generate tight linear relax-
+ations of trigonometric constraints during the search. 
+• Parallel cut generation: concurrent generation of 
+multiple cutting planes at nodes with uncertainty viola-
+tions, improving node relaxations and accelerating prun-
+ing of robust-infeasible regions. 
+The remainder of the paper is organized as follows. 
+Section II presents the ACOPF formulation and the relax-
+ations used in the global algorithm. Section III details the 
+robust spatial branch- and-cut procedure , including in-
+feasibility testing, branching, cut generation, and bound 
+tightening. Section IV reports numerical results and com-
+parisons. Section V concludes.  
+PROBLEM FORMULATION 
+Deterministic AC-OPF (Polar Formulation) 
+We consider the standard AC optimal power flow 
+(ACOPF) in polar coordinates, where each bus 𝑘𝑘 ∈ ℬ has 
+voltage magnitude 𝑉𝑉 �and phase angle 𝜃𝜃�, and each gen-
+erator 𝑖𝑖 ∈ 𝒢𝒢  controls real and reactive outputs �𝑃𝑃�
+�, 𝑄𝑄�
+�
+� . 
+Let (𝑃𝑃��, 𝑄𝑄��)  denote the sending -end real/reactive line 
+flows on branch (𝑘𝑘, 𝑚𝑚) ∈ ℒ , with line parameters 
+(𝐺𝐺��, 𝐵𝐵��, 𝐵𝐵��
+� )[19]. The deterministic ACOPF minimizes a 
+quadratic generation cost subject to (i) nodal real/reac-
+tive power balance (eq. 1b – 1c), (ii) voltage and generator 
+operating limits (eq. 1d – 1f), (iii) nonlinear AC power-flow 
+relations in polar form  (eq. 1g) , (iv) angle -difference 
+bounds (eq. 1h), and (v) apparent-power (thermal) limits 
+(eq. 1i). For compactness, we refer the interested read for 
+the full formulation in [19-22], and succinctly present the 
+problem below: 
+min ��𝑐𝑐2��𝑃𝑃�
+�
+�
+2
++ 𝑐𝑐1�𝑃𝑃�
+� + 𝑐𝑐0��
+�∈�
+ (1a) 
+s. t. � 𝑃𝑃�
+� − 𝑃𝑃�
+� − 𝐺𝐺�𝑉𝑉�
+2
+�∈�(�)
+= 
+� 𝑃𝑃��
+��∈ℒ+(�)
++ �  𝑃𝑃��
+��∈ℒ−(�)
+, ∀𝑘𝑘 ∈ ℬ 
+(1b) 
+ 
+ 
+� 𝑄𝑄�
+�
+�∈�(�)
+− 𝑄𝑄�
+� + 𝐵𝐵�𝑉𝑉�
+2 = 
+� 𝑄𝑄��
+��∈ℒ+(�)
++ � 𝑄𝑄��
+��∈ℒ−(�)
+, ∀𝑘𝑘 ∈ ℬ 
+ 
+(1c) 
+ 𝑉𝑉̲ � ≤ |𝑉𝑉 �| ≤ 𝑉𝑉̄ �, ∀𝑘𝑘 ∈ ℬ (1d) 
+ 𝑃𝑃̲� ≤ 𝑃𝑃�
+�
+≤ 𝑃𝑃̄�, ∀𝑖𝑖 ∈ 𝒢𝒢 (1e) 
+ 𝑄𝑄̲ � ≤ 𝑄𝑄�
+�
+≤ 𝑄𝑄̄�, ∀𝑖𝑖 ∈ 𝒢𝒢 (1f) 
+ 𝑐𝑐�� =  𝑉𝑉 �𝑉𝑉�𝑐𝑐𝑐𝑐𝑐𝑐(𝜃𝜃� − 𝜃𝜃�), ∀(𝑘𝑘, 𝑚𝑚)
+∈ ℒ (1g.1) 
+ 𝑐𝑐�� =  𝑉𝑉 �𝑉𝑉�𝑐𝑐𝑖𝑖𝑠𝑠(𝜃𝜃� − 𝜃𝜃�), ∀(𝑘𝑘, 𝑚𝑚)
+∈ ℒ  
+ 
+𝑃𝑃�� = 𝐺𝐺��𝑉𝑉�
+2 − 𝐺𝐺��𝑐𝑐�� − 
+𝐵𝐵��𝑐𝑐��, ∀(𝑘𝑘, 𝑚𝑚) ∈ ℒ 
+(1g.2) 
+ 
+𝑄𝑄�� =  −(𝐵𝐵�� +  𝐵𝐵��
+� )𝑉𝑉�
+2 − 
+𝐺𝐺��𝑐𝑐�� + 𝐵𝐵��𝑐𝑐��, ∀(𝑘𝑘, 𝑚𝑚) ∈ ℒ 
+(1g.3) 
+ 
+𝑃𝑃�� =  𝐺𝐺��𝑉𝑉�
+2 − 𝐺𝐺��𝑐𝑐�� + 
+𝐵𝐵��𝑐𝑐��, ∀(𝑘𝑘, 𝑚𝑚) ∈ ℒ 
+(1g.4) 
+ 
+𝑄𝑄�� =  −(𝐵𝐵�� +  𝐵𝐵��
+� )𝑉𝑉�
+2 + 
+𝐺𝐺��𝑐𝑐�� + 𝐵𝐵��𝑐𝑐��, ∀(𝑘𝑘, 𝑚𝑚) ∈ ℒ 
+(1g.5) 
+ 𝜃𝜃� − 𝜃𝜃� ∈  �𝜃𝜃̲ ��, 𝜃𝜃̄���, ∀(𝑘𝑘, 𝑚𝑚) ∈ ℒ (1h) 
+ 𝑃𝑃��
+2 +  𝑄𝑄��
+2 ≤  (𝑆𝑆̄��)
+2
+, ∀(𝑘𝑘, 𝑚𝑚) ∈ ℒ (1i.1) 
+ 𝑃𝑃��
+2 +  𝑄𝑄��
+2 ≤  (𝑆𝑆̄��)
+2
+, ∀(𝑘𝑘, 𝑚𝑚) ∈ ℒ (1i.2) 
+Note that, a reference angle constraint 𝜃𝜃ref = 0  is im-
+posed to ensure uniqueness of the polar representation 
+[23]. 
+Convex Relaxations for Global Optimization 
+We employ convex relaxations to provide valid lower 
+ 
+Yin et al. / LAPSE:2026.0277 Syst Control Trans 5:602-609 (2026) 604  
+bounds within branch-and-bound. We adopt a quadratic-
+convex (QC) relaxation of the polar ACOPF [20 , 22, 24]. 
+The key idea is to lift the nonconvex bilinear and trigono-
+metric terms and replace them with convex envelopes. In 
+particular, we introduce lifted variables: 
+𝑉𝑉 �� ≈  𝑉𝑉 �𝑉𝑉�, 𝑉𝑉 �� ≈  𝑉𝑉�
+2, cos�� ≈ cos(𝜃𝜃��) (2) 
+sin�� ≈ sin(𝜃𝜃��) , 𝜃𝜃��: =  𝜃𝜃� − 𝜃𝜃� (3) 
+We further define 𝛽𝛽��and 𝛾𝛾��to represent the lifted 
+products 𝑉𝑉 ��cos �� and 𝑉𝑉 ��sin �� , respectively. Each 
+lifted relation is relaxed using: (i) McCormick envelopes 
+for bilinear products, (ii) convex quadratic envelopes for 
+𝑉𝑉�
+2 , and (iii) convex/concave envelopes for sin (⋅)  and 
+cos (⋅)  over the phase angle difference  interval 𝜃𝜃�� ∈
+[𝜃𝜃��
+� , 𝜃𝜃��
+� ]. Collectively, these constraints define a relaxa-
+tion set ℰMC/QC(𝑉𝑉 �, 𝑉𝑉 �, 𝜃𝜃�, 𝜃𝜃�). To further tighten the QC re-
+laxation, we include a standard second-order cone (SOC) 
+constraint  
+𝛽𝛽��
+2 + 𝛾𝛾��
+2 ≤  𝑉𝑉 ��𝑉𝑉��, (𝑘𝑘, 𝑚𝑚) ∈ ℒ (4) 
+which couples the lifted terms and strengthens the QC 
+bound. 
+Improved Trigonometric Relaxation 
+The tightness of the QC relaxation is often domi-
+nated by the quality of the envelopes related to the trig-
+onometric functions present. Instead of a single generic 
+sine envelope, we use a tighter piecewise outer approxi-
+mation of sin (𝜃𝜃) over �𝜃𝜃��
+� , 𝜃𝜃��
+� � that adapts to the interval 
+sign pattern. Let the secant and tangent (supporting) 
+lines be: 
+𝑓𝑓sec�θl, θu�: =  �sin(θu) − sin�θl�
+θu − θl � �θ − θl�
++ sin�θl� 
+(5) 
+𝑓𝑓tan(t): = sin(t) + cos(t) (θ −  t) (6) 
+ If the interval does not cross zero, the global con-
+vexity/concavity of sin (⋅)yields a strong two-sided enve-
+lope. If 𝜃𝜃��
+� < 0 < 𝜃𝜃��
+� , we combine a secant with a small 
+set of tangent supports (e.g., at an endpoint and a mid-
+point on each active side) to obtain a strictly tighter pol-
+yhedral outer approximation: 
+sinkm ≤  𝑓𝑓sec�θkm
+l , θkm
+u �,  
+sinkm ≥ max{ 𝑓𝑓tan(t): t ∈  𝑇𝑇km} 
+(7) 
+(or the symmetric variant with reversed inequalities, de-
+pending on the interval regime). For efficiency within 
+RsBB, the tangent locations 𝑇𝑇�� and any regime-depend-
+ent transition parameters are precomputed and stored; 
+during branching and bound s tightening, only the active 
+constraints for the detected regi on are enforced, while 
+interval bounds are updated via mutable parameters. 
+This construction yields tighter node relaxations and ac-
+celerates convergence by reducing feasible domains and 
+strengthening lower bounds. 
+ROBUST OPTIMIZATION METHODOLOGY 
+We consider the  original nonconvex robust optimi-
+zation problem 
+ 
+Figure 1. Illustration of the relationship between robust optimization and bound tightening: (a) original domains 
+showing the nominal and robust feasible regions; (b) reduced domains after bound tightening, where the shaded 
+region indicates the eliminated search space. 
+
+ 
+Yin et al. / LAPSE:2026.0277 Syst Control Trans 5:602-609 (2026) 605  
+min
+�∈�
+𝑓𝑓(𝑥𝑥)  s. t. 𝑔𝑔(𝑥𝑥, 𝑢𝑢) ≤ 0, ∀𝑢𝑢 ∈ 𝒰𝒰,  (8) 
+where 𝑥𝑥 denotes the decision variables , 𝒳𝒳 is a bounded 
+feasible region, 𝑢𝑢 is an uncertain parameter lying in a pre-
+scribed uncertainty set 𝒰𝒰, and 𝑔𝑔(⋅,⋅) collects the uncertain 
+constraints. Since global solution of (8) is challenging for 
+nonconvex models, we adopt the robust spatial branch -
+and-bound (RsBB) framework in [ 25], which provides fi-
+nite convergence to a globally robust optimal solution un-
+der standard regularity assumptions (boundedness, con-
+tinuity, and tractability of the inner maximization).  
+RsBB Framework: Master Problems and 
+Infeasibility Test 
+At each spatial branch- and-bound node , RsBB 
+maintains: (i) a nonconvex master problem that enforces 
+robustness over a current finite subset of uncertainty re-
+alizations, and (ii)  a convex relaxation that yields valid 
+lower bounds. Specifically, for a cutting -set 𝒰𝒰̂ ⊆ 𝒰𝒰 , the 
+node master is 
+(𝑃𝑃nonc) min
+�∈�
+𝑓𝑓(𝑥𝑥)  s. t. 𝑔𝑔(𝑥𝑥, 𝑢𝑢) ≤ 0, ∀𝑢𝑢 ∈ 𝒰𝒰̂,  (9) 
+whose robust-feasible solutions provide incumbents (up-
+per bounds). Next, we solve a convex relaxation 
+(𝑃𝑃conv) min
+�∈�
+𝑓𝑓conv(𝑥𝑥)  s. t. 𝑔𝑔conv(𝑥𝑥, 𝑢𝑢) ≤ 0, ∀𝑢𝑢 ∈
+𝒰𝒰̂,  
+(10) 
+where 𝑓𝑓conv  and 𝑔𝑔conv  are convex relaxations of 𝑓𝑓  and 𝑔𝑔 . 
+The optimal value of 𝑃𝑃conv  is a valid node lower bound , 
+and the global lower bound is the minimum across open 
+nodes, as in standard spatial B&B [25]. 
+Robust feasibility of a candidate 𝑥𝑥∗  from 𝑃𝑃nonc  is 
+checked by an infeasibility test (inner maximization) 
+(𝑃𝑃it) ma𝑥𝑥
+�∈�
+𝑔𝑔(𝑥𝑥∗, 𝑢𝑢),  (11) 
+which returns a worst -case realization 𝑢𝑢∗ . If 𝑔𝑔(𝑥𝑥∗, 𝑢𝑢∗) >
+ 𝜀𝜀it, then 𝑥𝑥∗ is not robustly feasible and the violating sce-
+nario 𝑢𝑢∗ is added to 𝒰𝒰̂ (equivalently, we append the cut  
+𝑔𝑔(𝑥𝑥, 𝑢𝑢∗) ≤ 0 to both 𝑃𝑃nonc and 𝑃𝑃conv at the node). This cut-
+ting-set loop is repeated until no violation is found 
+(within 𝜀𝜀it), after which the resulting 𝑥𝑥∗ is robust-feasible 
+over 𝒰𝒰 up to tolerance. The outer spatial branching loop 
+guarantees global optimality by maintaining valid bounds 
+and partitioning variable domains; full algorithmic details 
+and convergence arguments follow [25]. 
+Uncertainty in AC OPF 
+ In this work, uncertainty enters through bus 
+Table 1: Quality and runtime results of robust ACOPF ( optimality gaps are expressed in %). Results are obtained 
+under a 1% perturbation. Times are CPU seconds. For BT –RsBB, the reported time is shown as the summation of 
+bound-tightening time and subsequent RsBB time. IR denotes the improved relaxation and RR denotes the ref er-
+ence relaxation. 
+Box uncertainty 
+Case 
+Optimality gap (%) CPU (s) 
+RsBB BT-RsBB RsBB BT-RsBB 
+IR RR IR RR IR RR IR RR 
+case_Imbd        13.4 
+Case_pjm        7200.0 
+case ieee        26.2 
+case as        3305.2 
+case ieee 
+rts 
+       246.7 
+case snem        7200.0 
+ 
+Polyhedral uncertainty 
+Case 
+Optimality gap (%) CPU (s) 
+RsBB BT-RsBB RsBB BT-RsBB 
+IR RR IR RR IR RR IR RR 
+case_Imbd        17.8 
+Case_pjm        7200.0 
+case ieee        29.8 
+case as        3330.7 
+case ieee 
+rts 
+       245.6 
+case snem        7200.4 
+ 
+ 
+Yin et al. / LAPSE:2026.0277 Syst Control Trans 5:602-609 (2026) 606  
+demands. Let (𝑃𝑃�,nom
+� , 𝑄𝑄�,nom
+� ) be nominal loads and define 
+𝑃𝑃̃�
+� = (1 + 𝜉𝜉�)𝑃𝑃�,nom
+� ,  𝑄𝑄̃�
+� = (1 + 𝜉𝜉�)𝑄𝑄�,nom
+� , 𝜉𝜉 ∈ 𝒰𝒰. (9) 
+We consider standard convex uncertainty sets , either a 
+box 𝒰𝒰box = {𝜉𝜉 ∶ |𝜉𝜉�| ≤ Ψ�, ∀𝑘𝑘} , or a budgeted polyhedral 
+set 𝒰𝒰poly = {𝜉𝜉 ∶ |𝜉𝜉�| ≤ Ψ�, ∀𝑘𝑘, ∑�∈ℬ|𝜉𝜉�| ≤ Γ} . Robustness is 
+enforced by replacing the (deterministic) active/reactive 
+power-balance equalities in  (1) with robust constraints 
+∀𝜉𝜉 ∈ 𝒰𝒰 , and update violated constraints via  𝑃𝑃��  as de-
+scribed above. In our implementation , the inner maximi-
+zation is solved using the current candidate operating 
+point (𝑃𝑃�∗ , 𝑄𝑄�∗ , 𝑉𝑉 ∗, 𝜃𝜃∗, . . . ), and any violating realization 𝜉𝜉∗ 
+generates a cut corresponding to the power -balance 
+constraint at 𝜉𝜉∗. 
+Bounds Tightening 
+To accelerate RsB B on the nonconvex AC  OPF, we 
+apply bound tightening to strengthen relaxations without 
+materially increasing model size. As shown in Fig ure. 1, 
+tightening contracts the variable domains and removes 
+portions of the search space that cannot contain feasible 
+solutions, thereby improve relaxation strength and re-
+duce the need for branching. We use:  
+ Feasibility-based bound tightening (FBBT): 
+inexpensive constraint propagation applied to the 
+relaxation to remove infeasible portions of variable 
+domains.  
+ Optimization-based bound tightening (OBBT): 
+stronger tightening obtained by solving auxiliary 
+minimization/maximization subproblems over the 
+current convex relaxation to contract selected 
+variable bounds (here, primarily 𝑉𝑉 � and 𝜃𝜃��).  
+FBBT is applied as preprocessing and after OBBT to 
+propagate improvements through the constraint set. The 
+resulting tighter bounds improve the quality of QC relax-
+ations, reduce branching, and speed up convergence of 
+the robust global algorithm. 
+NUMERICAL RESULTS 
+We evaluate the proposed robust ACOPF framework 
+on benchmark networks and study three factors: (i) the 
+effect of uncertainty set choice (nominal vs. box vs. pol-
+yhedral), (ii) the impact of bound tightening (RsBB vs. BT–
+RsBB), and (iii) the benefit of the improved trigonometric 
+relaxation relative to a reference sine relaxation.  
+Test Cases and Computational Setting 
+ Experiments are conducted on 17 test cases from 
+PGLib-OPF [26] with fewer than 500  buses. Active and 
+reactive demands are perturbed by 𝜉𝜉�  ∈  [−0.01, 0.01] (1% 
+level). We consider box 𝒰𝒰��� = {𝜉𝜉 ∶ |𝜉𝜉�| ≤ 𝛹𝛹�, ∀𝑘𝑘} and pol-
+yhedral set 𝒰𝒰poly = {𝜉𝜉 ∶ |𝜉𝜉�| ≤ Ψ�, ∀𝑘𝑘, ∑�∈ℬ|𝜉𝜉�| ≤ Γ} , and 
+also report the deterministic nominal case. All models are 
+implemented in Pyomo 6.9.2  (Python 3.10.18). Noncon-
+vex NLP sub-problems are solved with IPOPT (tolerance 
+10−8). The infeasibility test uses 𝜀𝜀it = 10−4, and RsBB ter-
+mination/fathoming uses a global relative tolerance 𝜀𝜀 =
+10−4. Bound tightening uses a hybrid FBBT  + OBBT pro-
+cedure with 𝜀𝜀bt = 10−2  and at most 10 iterations; OBBT 
+subproblems are run in parallel on 16 cores. Each RsBB 
+ 
+Figure 2. Voltage magnitude profiles for case240_pserc: (a) nominal ACOPF solution without uncertainty, (b) 
+robust ACOPF under polyhedral uncertainty, and (c) robust ACOPF under box uncertainty, obtained by BT –RsBB 
+with the improved relaxation. Bus colors indicate voltage bins (p.u). 
+
+ 
+Yin et al. / LAPSE:2026.0277 Syst Control Trans 5:602-609 (2026) 607  
+run has a 2 h time limit.  Experiments are executed on a 
+Windows workstation (Intel Core Ultra 7, 32GB).  
+Robust Operating Points and Computational 
+Tractability  
+Table 1 reports robust AC  OPF benchmark results 
+under a 1% demand perturbation ( 𝜉𝜉 = 0.01) for both box 
+and polyhedral uncertainty sets. For each test case , we 
+compare RsBB against BT–RsBB (with FBBT+OBBT), and 
+we also compare the improved relaxation (IR) with the 
+reference relaxation (RR). Reported gaps are relative ro-
+bust optimality gaps (in %) , and times are CPU seconds 
+(stopped at the 2h limit). 
+Overall, BT–RsBB consistently yields smaller gaps 
+and/or more solved instances within the time limit than 
+pure RsBB, confirming that bound tightening strengthens 
+the relaxations and reduces the required branching ef-
+fort. Across both uncertainty sets , IR tends to achieve 
+smaller final gaps than RR for comparable runtimes , or 
+reaches similar gaps faster , indicating that tighter 
+trigonometric envelopes improve lower bounds and ac-
+celerate convergence. Finally , polyhedral uncertainty is 
+generally easier than box uncertainty, since the budgeted 
+structure is less conservative and typically produces  
+weaker worst -case violations , leading to a smaller and 
+faster global search. 
+Figure 2 illustrates the voltage magnitude profile for 
+case240_pserc under: (a) nominal ACOPF, (b) polyhedral 
+robustness, and (c) box robustness (BT –RsBB with the 
+improved relaxation). Compared with the nominal dis-
+patch, robust solutions reshape the voltage profile to 
+preserve feasibility under demand deviations. The box  
+robust solution is visibly more conservative than the pol-
+yhedral one , consistent with the fact that 𝒰𝒰box  allows 
+simultaneous worst -case deviations at all buses , while 
+𝒰𝒰poly limits the deviation via a budget 𝛤𝛤. 
+Figure 3 reports empirical solve -rate curves (frac-
+tion of instances certified globally optimal within a given 
+CPU time, log-scale) for RsBB and BT –RsBB under both 
+uncertainty sets, using either the improved relaxation (IR) 
+ 
+Figure 3. Percentage of instances certified within a given CPU time (log -scale) under a 2h time limit (7200 s). 
+Curves compare RsBB vs. BT–RsBB with the improved relaxation (IR) and the reference relaxation (RR). 
+ 
+
+ 
+Yin et al. / LAPSE:2026.0277 Syst Control Trans 5:602-609 (2026) 608  
+or the reference relaxation (RR).  
+Three trends are consistent across the benchmark 
+suite:  
+ Bound tightening is the main accelerator. BT–
+RsBB solves substantially more instances than 
+baseline RsBB within the 2 h limit. Tightened 
+bounds shrink the search space and strengthen 
+node relaxations, leading to fewer branch-and-
+bound nodes and faster gap closure. 
+ Improved trigonometric relaxation provides 
+additional speedups. IR yields systematically 
+faster convergence than RR, reflecting tighter 
+lower bounds and reduced relaxation error in the 
+lifted sine/cosine constraints. The effect is 
+moderate on the log-time plot but corresponds to 
+noticeable reductions in wall-clock time on solved 
+cases.  
+ Polyhedral uncertainty is less conservative and 
+easier computationally than box uncertainty. 
+Under Upoly, more instances are certified within 
+the time limit. The budget constraint limits 
+extremal scenarios, typically requiring fewer 
+robust cuts and producing smaller search trees 
+than the harsher Ubox setting. Overall, the 
+numerical results indicate that combining RsBB 
+with hybrid bound tightening is critical for 
+scalability on robust ACOPF, while tighter 
+trigonometric envelopes further improve 
+performance. The choice of uncertainty set 
+strongly affects both conservatism and 
+computational difficulty, with box uncertainty 
+being the most demanding.  
+CONCLUSION 
+In this paper, we developed an enhanced BT –RsBB 
+framework to compute globally robust optimal solutions 
+for nonconvex ACOPF under uncertainty. Building on the 
+RsBB methodology, we improve practical efficiency via (i) 
+parallel robust-cut generation in the infeasibility test, (ii) 
+a hybrid bound- tightening module combining FBBT and 
+OBBT, and (iii) a tighter trigonometric relaxation based on 
+a precomputed mapping that strengthens node relaxa-
+tions without substantially increasing model size.  
+We evaluate the method on 48 PGLib -OPF bench-
+mark networks under three operating conditions (TYP , 
+API, SAD) with both box and budgeted polyhedral uncer-
+tainty sets. The results show that BT –RsBB consistently 
+outperforms baseline RsBB: bound tightening signifi-
+cantly contracts variable domains , strengthens relaxa-
+tions, and accelerates robust gap closure , yielding more 
+certified solutions within a two- hour limit. The improved 
+sine relaxation further reduces runtimes by tightening 
+lower bounds and decreasing the number of explored 
+nodes.  
+The study also reveals strong sensitivity to operat-
+ing conditions and uncertainty set geometry. Box uncer-
+tainty is systematically more conservative—and typically 
+harder—than polyhedral uncertainty because it permits 
+simultaneous worst-case deviations at all buses. Overall, 
+our results provide a rigorous global benchmark for ro-
+bust ACOPF with certified bounds and transparent con-
+vergence behaviour. Future work will target scalability 
+through adaptive bound tightening , stronger branching 
+and range-reduction strategies, and learning-based ac-
+celeration for cut selection , node selection, and relaxa-
+tion refinement.  
+DATA AVAILABILITY 
+The data underlying this article will be shared on 
+reasonable request to the corresponding author. 
+ACKNOWLEDGEMENTS 
+Financial support from EPSRC grants EP/T022930/1, 
+EP/W003317/1 and EP/V051008/1 and UCL’s Research  
+Excellence Scholarship is gratefully acknowledged. 
+AUTHOR IDENTIFIERS 
+Author ORCIDs: 
+Charitopoulos VM: 0000-0001-9051-917X 
+Yuhui Y: 0009-0000-5360-720X 
+REFERENCES 
+1. Carpentier J. Contribution à l’étude du dispatching 
+économique. Bulletin de la Société Française des 
+Électriciens 3(1):431–447 (1962). 
+2. Phan D, Ghosh S. Two-stage stochastic 
+optimization for optimal power flow under 
+renewable generation uncertainty. ACM Trans. 
+Model. Comput. Simul. 24:1-22 (2014). 
+https://doi.org/10.1145/2553084 
+3. Louca R, Bitar E. Robust AC optimal power flow. 
+IEEE Trans. Power Syst. 34:1669-1681 (2019). 
+https://doi.org/10.1109/tpwrs.2018.2849581 
+4. Lee D, Turitsyn K, Molzahn DK, Roald LA. Robust 
+AC optimal power flow with robust convex 
+restriction. IEEE Trans. Power Syst. 36:4953-4966 
+(2021). https://doi.org/10.1109/tpwrs.2021.3075925 
+5. Papavasiliou A, Oren SS, O'Neill RP. Reserve 
+requirements for wind power integration: a 
+scenario-based stochastic programming 
+framework. IEEE Trans. Power Syst. 26:2197-2206 
+(2011). https://doi.org/10.1109/tpwrs.2011.2121095 
+6. Marley JF, Vrakopoulou M, Hiskens IA. An AC-QP 
+optimal power flow algorithm considering wind 
+ 
+Yin et al. / LAPSE:2026.0277 Syst Control Trans 5:602-609 (2026) 609  
+forecast uncertainty. 2016 IEEE Innovative Smart 
+Grid Technologies - Asia (ISGT-Asia) :317-323 
+(2016). https://doi.org/10.1109/isgt-
+asia.2016.7796405 
+7. Venzke A, Halilbasic L, Markovic U, Hug G, 
+Chatzivasileiadis S. Convex relaxations of chance 
+constrained AC optimal power flow. IEEE Trans. 
+Power Syst. 33:2829-2841 (2018). 
+https://doi.org/10.1109/tpwrs.2017.2760699 
+8. Arab A, Tate JE. Distributionally robust optimal 
+power flow via ellipsoidal approximation. IEEE 
+Trans. Power Syst. 38:4826-4839 (2023). 
+https://doi.org/10.1109/tpwrs.2022.3217941 
+9. Bai X, Qu L, Qiao W. Robust AC optimal power flow 
+for power networks with wind power generation. 
+IEEE Trans. Power Syst. 31:4163-4164 (2016). 
+https://doi.org/10.1109/tpwrs.2015.2493778 
+10. Louca R, Bitar E. Robust AC optimal power flow. 
+IEEE Trans. Power Syst. 34:1669-1681 (2019). 
+https://doi.org/10.1109/tpwrs.2018.2849581 
+11. Yang H, Morton DP, Bandi C, Dvijotham K. Robust 
+optimization for electricity generation. INFORMS 
+Journal on Computing 33:336-351 (2021). 
+https://doi.org/10.1287/ijoc.2020.0956 
+12. Mitsos A. Global optimization of semi-infinite 
+programs via restriction of the right-hand side. 
+Optimization 60:1291-1308 (2011). 
+https://doi.org/10.1080/02331934.2010.527970 
+13. Isenberg NM, Akula P, Eslick JC, Bhattacharyya D, 
+Miller DC, Gounaris CE. A generalized cutting?set 
+approach for nonlinear robust optimization in 
+process systems engineering. AIChE Journal 67: 
+(2021). https://doi.org/10.1002/aic.17175 
+14. Caratzoulas S, Floudas CA. Trigonometric convex 
+underestimator for the base functions in fourier 
+space. J Optim Theory Appl 124:339-362 (2005). 
+https://doi.org/10.1007/s10957-004-0940-2 
+15. Zhang Y, Sahinidis NV, Nohra C, Rong G. 
+Optimality-based domain reduction for inequality-
+constrained NLP and MINLP problems. J Glob 
+Optim 77:425-454 (2020). 
+https://doi.org/10.1007/s10898-020-00886-z 
+16. Castelli, A. F., Harjunkoski, I., Poland, J., Giuntoli, 
+M., Martelli, E., & Grossmann, I. E. (2024). Solving 
+the security constrained unit commitment problem: 
+Three novel approaches. Int. J. Electr. Pow. Energy 
+Sys., 162, 110213. 
+17. Boukouvala F, Misener R, Floudas CA. Global 
+optimization advances in mixed-integer nonlinear 
+programming, MINLP, and constrained derivative-
+free optimization, CDFO. European Journal of 
+Operational Research 252:701-727 (2016). 
+https://doi.org/10.1016/j.ejor.2015.12.018 
+18. Marousi A, Charitopoulos VM. Global robust 
+optimisation for non-convex quadratic programs: 
+application to pooling problems. Systems and 
+Control Transactions 4:1592-1597 (2025). 
+https://doi.org/10.69997/sct.168949 
+19. Zimmerman RD, Murillo-Sánchez CE. MATPOWER 
+user’s manual. Power Systems Engineering 
+Research Center (2016). [Online]. 
+20. Available: https://matpower.org/docs/MATPOWER-
+manual.pdf 
+https://doi.org/10.5281/zenodo.3236519 
+21. Coffrin C, Hijazi HL, Van Hentenryck P. 
+Strengthening the SDP relaxation of AC power 
+flows with convex envelopes, bound tightening, 
+and valid inequalities. IEEE Trans. Power Syst. 
+32:3549-3558 (2017). 
+https://doi.org/10.1109/tpwrs.2016.2634586 
+22. Taylor JA. Convex optimization of power systems. 
+Cambridge University Press (2015). 
+23. Coffrin C, Hijazi HL, Van Hentenryck P. The QC 
+relaxation: a theoretical and computational study 
+on optimal power flow. IEEE Trans. Power Syst. 
+31:3008-3018 (2016). 
+https://doi.org/10.1109/tpwrs.2015.2463111 
+24. Bynum M, Castillo A, Watson JP, Laird CD. 
+Tightening mccormick relaxations toward global 
+solution of the ACOPF problem. IEEE Trans. Power 
+Syst. 34:814-817 (2019). 
+https://doi.org/10.1109/tpwrs.2018.2877099 
+25. Chen C, Atamturk A, Oren SS. Bound tightening for 
+the alternating current optimal power flow problem. 
+IEEE Trans. Power Syst. 31:3729-3736 (2016). 
+https://doi.org/10.1109/tpwrs.2015.2497160 
+26. Marousi A, Charitopoulos VM. Global and robust 
+optimisation for non-convex quadratic programs. 
+arXiv preprint (2025). 
+https://arxiv.org/abs/2503.07310 
+27. Babaeinejadsarookolaee S, Birchfield A, Christie 
+RD, Coffrin C, DeMarco C, Diao R, Ferris M, 
+Fliscounakis S, Greene S, Huang R, et al. The power 
+grid library for benchmarking AC optimal power 
+flow algorithms. arXiv preprint(2019). 
+https://arxiv.org/abs/1908.02788 
+© 2026 by the authors. Licensed to PSEcommunity.org and PSE 
+Press. This is an open access article under the creative com-
+mons CC-BY-SA licensing terms. Credit must be given to creator 
+and adaptations must be shared under the same terms. See 
+https://creativecommons.org/licenses/by-sa/4.0/  
+ 

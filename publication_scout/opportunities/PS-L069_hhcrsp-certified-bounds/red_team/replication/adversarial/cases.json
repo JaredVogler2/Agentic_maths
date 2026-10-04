@@ -1,0 +1,58 @@
+{
+ "G0_good": {
+  "expected_feasible": true,
+  "instance": "inst_base.json"
+ },
+ "M1_same_caregiver_both_services": {
+  "expected_feasible": false,
+  "instance": "inst_base.json"
+ },
+ "M2_second_before_first": {
+  "expected_feasible": false,
+  "instance": "inst_base.json"
+ },
+ "M3_start_before_e_by_1e-4": {
+  "expected_feasible": false,
+  "instance": "inst_base.json"
+ },
+ "M4_gap_exceeds_dmax_by_1e-4": {
+  "expected_feasible": false,
+  "instance": "inst_base.json"
+ },
+ "M5_empty_routes": {
+  "expected_feasible": false,
+  "instance": "inst_base.json"
+ },
+ "M6_departure_ne_start_plus_default_duration": {
+  "expected_feasible": false,
+  "instance": "inst_base.json"
+ },
+ "M7_extra_unrequired_service": {
+  "expected_feasible": false,
+  "instance": "inst_base.json"
+ },
+ "M8_travel_violation_by_1e-4": {
+  "expected_feasible": false,
+  "instance": "inst_base.json"
+ },
+ "M9_duplicate_caregiver_route": {
+  "expected_feasible": false,
+  "instance": "inst_base.json"
+ },
+ "M10_unknown_caregiver_empty_route": {
+  "expected_feasible": false,
+  "instance": "inst_base.json"
+ },
+ "G1_late_allowed_cost_check": {
+  "expected_feasible": true,
+  "instance": "inst_base.json"
+ },
+ "M11_skill_missing": {
+  "expected_feasible": false,
+  "instance": "inst_c2_no_s2.json"
+ },
+ "M12_wrong_departure_hides_travel_violation": {
+  "expected_feasible": false,
+  "instance": "inst_base.json"
+ }
+}

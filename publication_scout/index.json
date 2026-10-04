@@ -2001,6 +2001,166 @@
  {
   "canonical_paths": [],
   "created": "2026-10-03",
+  "field": "Systems biology / biostatistics; a priori structural identifiability of ODE models",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "PRIOR_ART_COLLISION",
+    "path": "findings/F01_pk2-settled-prior-art/FINDING.md",
+    "slug": "pk2-settled-prior-art",
+    "summary": "Scope restricted after red team I1: for the SI.jl/SIAN-Julia/DAISY/EAR/GenSSI variant, Demin-Pogudin arXiv:2602.10878 v4 (Pharm) give generators n, ka, kc, b1, b2, a1, a2; reproduced with SI.jl 0.5.34 (global 393 s; identifiable functions 378 s), own mod-p (11/11) and red-team test (11/11). The a1-only variant given to STRIKE-GOLDD/ORC-DF/ObservabilityTest/SIAN-Maple/webapp is not covered (literature identification)",
+    "title": "PK 2 (SI.jl/Pharm 7-parameter variant) already settled: all parameters globally identifiable"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "VERIFIED_FINITE_RESULT",
+    "path": "findings/F02_jakstat2-inputs-differ-across-tools/FINDING.md",
+    "slug": "jakstat2-inputs-differ-across-tools",
+    "summary": "Two independent exact diffs (43 objects): SI.jl/SIAN/webapp JAK-STAT 2 differs from STRIKE-GOLDD/RORC-DF in x5', x9', x10' and 6 of 14 outputs; curated Bachmann 2011 SBML matches STRIKE-GOLDD on every disputed point (K2 resolved). Non-id set {t8,t25} (reference, time-varying inputs; {t8,t11,t14,t25,t26} with constant inputs, probabilistic) vs {t8,t9,t12,t21,t22,t25} (SI.jl text, exact symmetries). PK 2 also given in two variants (a2 absent in 5 tools). Causal link to the 2023 'no clear majority' plausible, not demonstrated (correction of a published claim, audit incomplete)",
+    "title": "Benchmark tools were given different models: JAK-STAT 2 (SI.jl/SIAN text vs Bachmann-faithful STRIKE-GOLDD text) and PK 2"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "EXPERIMENTAL_SIGNAL",
+    "path": "findings/F03_hard-models-nonid-sets-two-methods/FINDING.md",
+    "slug": "hard-models-nonid-sets-two-methods",
+    "summary": "NFkB 1 {c4,k2,c_1c,c_2c,c_3c}, JAK-STAT 2 reference {t8,t25} (time-varying inputs) proved by exact symmetries; complements locally identifiable by three agent implementations (SI.jl local, own mod-p, red-team GF(p) jets; correlated). Constant inputs change the reference set to {t8,t11,t14,t25,t26} (probabilistic). NFkB 1 likely covered by IEEE Access 2023 (unread; K1 not cleared)",
+    "title": "Exact non-identifiable sets for NFkB 1 and JAK-STAT 2 (both texts); complement locally identifiable; global open"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F04",
+    "label": "PROOF_DRAFT",
+    "path": "findings/F04_competition-all-params-nonidentifiable/FINDING.md",
+    "slug": "competition-all-params-nonidentifiable",
+    "summary": "Exact log change of variables; IO equation z1''+(b11+b22)z1'+(b11b22-b12b21)z1 = a1b22-a2b12; two explicit output-preserving families move every parameter; SI.jl agrees. Novelty class: probable rediscovery (S1 already had a reference answer)",
+    "title": "Competition model: all 6 parameters non-identifiable"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F05",
+    "label": "EXPERIMENTAL_SIGNAL",
+    "path": "findings/F05_athaliana-three-scaling-symmetries/FINDING.md",
+    "slug": "athaliana-three-scaling-symmetries",
+    "summary": "Three exact scalings (symbolic Hill exponent) make 16 of 28 parameters non-identifiable, also in the STRIKE-GOLDD known-zero-IC setting (p2 IS listed there; earlier claim corrected, red team I3); 12 locally identifiable via rational lift + chain rule (rank 32/35, single implementation for the transfer)",
+    "title": "A. thaliana: 16 of 28 parameters non-identifiable via 3 exact scalings; 12 locally identifiable"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F06",
+    "label": "INFEASIBLE_WITH_CURRENT_RESOURCES",
+    "path": "findings/F06_sijl-global-infeasible-14gb/FINDING.md",
+    "slug": "sijl-global-infeasible-14gb",
+    "summary": "Negative: SI.jl 0.5.34 global step OOM-killed for NFkB 1 (3x, up to 13.9 GB, also on the symmetry quotient) and the JAK-STAT 2 reference (12.6 GB); A. thaliana lift timed out (20 min, 10.6 GB); SIAN not tried, so K4 has not fired",
+    "title": "SI.jl global step infeasible on a 14 GB machine for NFkB 1, JAK-STAT 2 reference, A. thaliana lift"
+   }
+  ],
+  "folder": "opportunities/PS-L059_structural-identifiability-hard-benchmarks",
+  "id": "PS-L059",
+  "label": "EXPERIMENTAL_SIGNAL",
+  "ladder_level": 1,
+  "last_selection": "randomized draw 2026-10-03T22:21Z seed 38d739bc2577a3f6 (claude/jolly-faraday-03q2px)",
+  "last_worked_at": "2026-10-03",
+  "next_gate": "KEEP_SCOUTING (parked; red team SURVIVES_WITH_CORRECTIONS). Gate to reach level 2 again: read the IEEE Access 11:65457 (2023) full text (owner action; PDF blocked here) and date the openness of F02/F03 (K1). Then: global verdicts for NFkB 1 / JAK-STAT 2 reference via SIAN-Julia or a >= 32 GB runner (K4), a symmetry proof or refutation for the constant-input JAK-STAT 2 set {t8,t11,t14,t25,t26}, and the input-variant audit of the other 23 benchmark cases (K3: >= 3 of 25 cases with an input mismatch or a resolved disagreement, else KILL and offer F02 as a track-O erratum).",
+  "origin": "lead",
+  "portfolio_role": "none",
+  "selection_count": 1,
+  "slug": "structural-identifiability-hard-benchmarks",
+  "status": "parked",
+  "title": "Structural identifiability of the hard cases of the Rey Barreiro-Villaverde 2023 benchmark: tool inputs differ for JAK-STAT 2 and PK 2; exact non-identifiable sets; global verdicts open",
+  "tracks": [
+   "P",
+   "O"
+  ],
+  "updated": "2026-10-03",
+  "work_blocks": 1
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-03",
+  "field": "Energy systems / power distribution; OR (network reconfiguration)",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "PARTIAL_PRIOR_ART",
+    "path": "findings/F01_33bus-enumeration-prior-art/FINDING.md",
+    "slug": "33bus-enumeration-prior-art",
+    "summary": "33-bus brute-force enumeration of all 50,751 trees is published twice: Morton & Mareels 2000 (via arXiv:1711.03517, full text) and Bohigas-Daranas et al. arXiv:2511.22957 (2026, full text, 139.55 kW, float only); no all-solution rigorous certificate found (literature identification)",
+    "title": "33-bus exhaustive enumeration is prior art"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "REPRODUCED_BASELINE",
+    "path": "findings/F02_33bus-baseline-two-solvers/FINDING.md",
+    "slug": "33bus-baseline-two-solvers",
+    "summary": "case33bw: 50,751 spanning trees (enumeration = exact matrix-tree count); BFS and polar NR agree to 2.1e-7 kW on 44,635 common trees; optimum {7,9,14,32,37} 139.5513 kW, base 202.6771 kW; replicated blind by the red team (same tree set, same top 10)",
+    "title": "33-bus baseline reproduced with two load flows"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "VERIFIED_FINITE_RESULT",
+    "path": "findings/F03_33bus-optimum-interval-certified/FINDING.md",
+    "slug": "33bus-optimum-interval-certified",
+    "summary": "Ball-arithmetic certificate, two implementations (Brouwer on sweep map; red-team Krawczyk + own LB): {7,9,14,32,37} is the unique loss-minimising tree of case33bw over all 50,751 trees and all AC solutions; optimal loss in [139.551347221053, 139.551347231650] kW (certified verification of a known claim; bounding technique is known, Chiang-Baran 1990 family)",
+    "title": "33-bus optimum certified for all AC solutions"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F04",
+    "label": "VERIFIED_FINITE_RESULT",
+    "path": "findings/F04_33bus-voltage-limit-infeasibility/FINDING.md",
+    "slug": "33bus-voltage-limit-infeasibility",
+    "summary": "case33bw: 6,071 trees certified to have no AC solution (exactly the NR failures; BFS fails on these plus 45 solvable trees at its iteration cap); no tree admits min|V| >= 0.95 p.u. (largest bound 0.941287 at {7,9,14,28,32}); replicated by the red team",
+    "title": "No 33-bus configuration meets a 0.95 p.u. limit"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F05",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F05_published-value-discrepancies/FINDING.md",
+    "slug": "published-value-discrepancies",
+    "summary": "Gautam et al. (arXiv:2008.07908) report 139.1 kW / base 202.3 kW, below the certified 139.5513 / 202.6771 kW for MATPOWER data (data variant, model, or reporting/solver error; no tested variant reproduces both); arXiv:1711.03517 values agree to <= 0.007 kW; 69-bus not checked",
+    "title": "Published 33/69-bus loss values inconsistent across data variants"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F06",
+    "label": "OPENNESS_UNCONFIRMED",
+    "path": "findings/F06_k1-sources-unreadable-openness-unconfirmed/FINDING.md",
+    "slug": "k1-sources-unreadable-openness-unconfirmed",
+    "summary": "Negative: openness of the residual (rigorous all-solution certificates for 33-136-bus) unconfirmed; Hijazi-Thiebaux 2014 (abstract claims provable gaps, some global optima), Taylor-Hover 2012, Jabr 2012 not readable; no interval-certified DNR paper found",
+    "title": "Residual openness unconfirmed: K1 sources unread"
+   }
+  ],
+  "folder": "opportunities/PS-L079_dnr-exact-ac-certified-optima",
+  "id": "PS-L079",
+  "label": "PARTIAL_PRIOR_ART",
+  "ladder_level": 1,
+  "last_selection": "randomized draw 2026-10-03T22:21Z seed 38d739bc2577a3f6 (claude/jolly-faraday-03q2px)",
+  "last_worked_at": "2026-10-03",
+  "next_gate": "KEEP_SCOUTING (parked; red team SURVIVES_WITH_CORRECTIONS, all corrections applied). Next block: (1) K1 - read Hijazi-Thiebaux PSCC 2014, Taylor-Hover 2012, Jabr-Singh-Pal 2012 in full (library access helps); KILL or PARK-as-track-O if they give zero-gap exact-AC optima for 33/69/119-bus; (2) K2 - pin citable 69/84/119/136-bus data (try arXiv:2511.22957's DNRlib) and make the kW unit explicit in work/common/mpcase.py; (3) K3 - certify the 69-bus by enumeration + LB and attempt a 119-bus tree B&B within 4 CPU-hours. Milestone for level 2->3 on the residual: one certified non-33-bus optimum.",
+  "origin": "lead",
+  "portfolio_role": "none",
+  "selection_count": 1,
+  "slug": "dnr-exact-ac-certified-optima",
+  "status": "parked",
+  "title": "Certified exact-AC optima for distribution-network reconfiguration benchmarks and an audit of published loss values",
+  "tracks": [
+   "P",
+   "O"
+  ],
+  "updated": "2026-10-03",
+  "work_blocks": 1
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-03",
   "field": "Operations research / health-care appointment scheduling; transient single-server queues",
   "findings": [
    {
@@ -2045,6 +2205,68 @@
    "P"
   ],
   "updated": "2026-10-03"
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-03",
+  "field": "Health-care operations / vehicle routing with synchronisation",
+  "findings": [
+   {
+    "date": "2026-10-03",
+    "id": "F01",
+    "label": "OPENNESS_UNCONFIRMED",
+    "path": "findings/F01_mankowska-open-list-identified/FINDING.md",
+    "slug": "mankowska-open-list-identified",
+    "summary": "Per Montemanni-Ceschia-Schaerf EJCO 2025 Tables 3-4 (full text): B6, B9, B10 and all 50 C-G instances lack proven optima (C-G gaps 14.0-61.6 %; C8/C4 closest); Ceschia et al. ITOR 2026 (same group) agrees on 3/10 of B; Reula et al. EJOR 2025 (claims more optima) unread (literature identification)",
+    "title": "Mankowska benchmark: instances without proven optima (as far as readable)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F02",
+    "label": "REPRODUCED_BASELINE",
+    "path": "findings/F02_set-a-and-bks-reproduced/FINDING.md",
+    "slug": "set-a-and-bks-reproduced",
+    "summary": "On the IOLab 3-decimal instance version: all 70 BKS feasible under an exact checker (and an independent red-team checker), costs match published MN-SA; set A optima reproduced by CP-SAT, HiGHS, SCIP and a red-team CP-SAT model (uncertified); 158/158 mutants and 14/14 adversarial cases handled (rediscovery)",
+    "title": "Baseline reproduced: 70 BKS verified (IOLab version), set A optima by three solvers"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F03",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F03_b-open-no-progress-cpsat/FINDING.md",
+    "slug": "b-open-no-progress-cpsat",
+    "summary": "CP-SAT (2 workers, 450 s) on open B6/B9/B10: LBs 153.5/160.7/282.0 vs published 405.6/330.3/421.0; UBs 441.70/403.73/462.75 vs best known 440.9/402.7/462.7; an independent red-team CP-SAT model is equally weak (B6 LB 144.3, UB 440.93 = rediscovery of S1); no progress (negative)",
+    "title": "No progress on open 25-patient instances with 2-worker CP-SAT (negative)"
+   },
+   {
+    "date": "2026-10-03",
+    "id": "F04",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F04_iolab-distance-rounding-version/FINDING.md",
+    "slug": "iolab-distance-rounding-version",
+    "summary": "IOLab JSON rounds original Mankowska distances to 3 decimals (max error 1/2000 over 91,740 A-D entries; E-G = Euclidean rounded); under original distances 0/40 A-D BKS strictly feasible (violations < 5e-4); exact claims must name the instance version",
+    "title": "IOLab instances are a 3-decimal rounded version of the Mankowska data"
+   }
+  ],
+  "folder": "opportunities/PS-L069_hhcrsp-certified-bounds",
+  "id": "PS-L069",
+  "label": "OPENNESS_UNCONFIRMED",
+  "ladder_level": 0,
+  "last_selection": "randomized draw 2026-10-03T22:21Z seed 38d739bc2577a3f6 (claude/jolly-faraday-03q2px)",
+  "last_worked_at": "2026-10-03",
+  "next_gate": "Zero further agent compute. Owner reads Reula et al. EJOR 2025 (doi 10.1016/j.ejor.2025.05.055) per-instance tables: if B6, B9, B10 are proven optimal -> KILL (K1); otherwise KILL (K3) unless the owner explicitly asks for an A2 branch-and-price implementation (budget 4 CPU-hours, K2; milestone: raise a B6/B9/B10 LB above the published LB). Red team 2026-10-03: SURVIVES_WITH_CORRECTIONS.",
+  "origin": "lead",
+  "portfolio_role": "none",
+  "selection_count": 1,
+  "slug": "hhcrsp-certified-bounds",
+  "status": "parked",
+  "title": "HHCRSP Mankowska benchmark: B6/B9/B10 + all 50-300-patient instances open per EJCO 2025 (Reula 2025 unread); baseline reproduced; 2-core CP-SAT no progress; parked",
+  "tracks": [
+   "P",
+   "O"
+  ],
+  "updated": "2026-10-03",
+  "work_blocks": 1
  },
  {
   "canonical_paths": [],

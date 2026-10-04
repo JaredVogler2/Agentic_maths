@@ -131,3 +131,6 @@ and the certified 20-real instances, research agent A3), F06 (conic ∩ cubic re
 F07 (positive 18 at P = 0, A2 red-team agent), F08 (blow-up mechanism and integer family, mechanism agent). Methodological
 prior art acknowledged: Lindberg 2022 thesis heuristic (near-equal susceptances). First commits: `fd5e8e57` (raw
 artifacts), `a226eeab` (F05–F07), `45cbe44f` (F08). No human review yet. Nobody contacted; nothing made public.
+
+### 2026-10-03/04, run claude/jolly-faraday-03q2px (randomized draw PS-L069, PS-L059, PS-L079)
+All work is agent-originated (AI-core, track P/O only, no invention angle): deep dives, pilots and checkers by the three discovery agents; red-team replications (separately written checkers; PS-L079 Krawczyk certifier) by the three red-team agents; corrections by the finalizers, all in one workflow. PS-L059 F02 (benchmark model mismatch) was found by the discovery agent and confirmed by the red team against the Bachmann 2011 SBML. First commit containing it: this run's research commit on `claude/jolly-faraday-03q2px`. No human review yet. Nobody contacted; nothing made public.

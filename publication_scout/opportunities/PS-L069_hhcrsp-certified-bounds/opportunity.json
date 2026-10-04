@@ -1,0 +1,61 @@
+{
+ "id": "PS-L069",
+ "slug": "hhcrsp-certified-bounds",
+ "title": "HHCRSP Mankowska benchmark: B6/B9/B10 + all 50-300-patient instances open per EJCO 2025 (Reula 2025 unread); baseline reproduced; 2-core CP-SAT no progress; parked",
+ "field": "Health-care operations / vehicle routing with synchronisation",
+ "tracks": [
+  "P",
+  "O"
+ ],
+ "status": "parked",
+ "portfolio_role": "none",
+ "ladder_level": 0,
+ "label": "OPENNESS_UNCONFIRMED",
+ "created": "2026-10-03",
+ "updated": "2026-10-03",
+ "origin": "lead",
+ "next_gate": "Zero further agent compute. Owner reads Reula et al. EJOR 2025 (doi 10.1016/j.ejor.2025.05.055) per-instance tables: if B6, B9, B10 are proven optimal -> KILL (K1); otherwise KILL (K3) unless the owner explicitly asks for an A2 branch-and-price implementation (budget 4 CPU-hours, K2; milestone: raise a B6/B9/B10 LB above the published LB). Red team 2026-10-03: SURVIVES_WITH_CORRECTIONS.",
+ "canonical_paths": [],
+ "findings": [
+  {
+   "id": "F01",
+   "slug": "mankowska-open-list-identified",
+   "label": "OPENNESS_UNCONFIRMED",
+   "path": "findings/F01_mankowska-open-list-identified/FINDING.md",
+   "summary": "Per Montemanni-Ceschia-Schaerf EJCO 2025 Tables 3-4 (full text): B6, B9, B10 and all 50 C-G instances lack proven optima (C-G gaps 14.0-61.6 %; C8/C4 closest); Ceschia et al. ITOR 2026 (same group) agrees on 3/10 of B; Reula et al. EJOR 2025 (claims more optima) unread (literature identification)",
+   "title": "Mankowska benchmark: instances without proven optima (as far as readable)",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F02",
+   "slug": "set-a-and-bks-reproduced",
+   "label": "REPRODUCED_BASELINE",
+   "path": "findings/F02_set-a-and-bks-reproduced/FINDING.md",
+   "summary": "On the IOLab 3-decimal instance version: all 70 BKS feasible under an exact checker (and an independent red-team checker), costs match published MN-SA; set A optima reproduced by CP-SAT, HiGHS, SCIP and a red-team CP-SAT model (uncertified); 158/158 mutants and 14/14 adversarial cases handled (rediscovery)",
+   "title": "Baseline reproduced: 70 BKS verified (IOLab version), set A optima by three solvers",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F03",
+   "slug": "b-open-no-progress-cpsat",
+   "label": "OBSERVED_PATTERN",
+   "path": "findings/F03_b-open-no-progress-cpsat/FINDING.md",
+   "summary": "CP-SAT (2 workers, 450 s) on open B6/B9/B10: LBs 153.5/160.7/282.0 vs published 405.6/330.3/421.0; UBs 441.70/403.73/462.75 vs best known 440.9/402.7/462.7; an independent red-team CP-SAT model is equally weak (B6 LB 144.3, UB 440.93 = rediscovery of S1); no progress (negative)",
+   "title": "No progress on open 25-patient instances with 2-worker CP-SAT (negative)",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "F04",
+   "slug": "iolab-distance-rounding-version",
+   "label": "OBSERVED_PATTERN",
+   "path": "findings/F04_iolab-distance-rounding-version/FINDING.md",
+   "summary": "IOLab JSON rounds original Mankowska distances to 3 decimals (max error 1/2000 over 91,740 A-D entries; E-G = Euclidean rounded); under original distances 0/40 A-D BKS strictly feasible (violations < 5e-4); exact claims must name the instance version",
+   "title": "IOLab instances are a 3-decimal rounded version of the Mankowska data",
+   "date": "2026-10-03"
+  }
+ ],
+ "last_worked_at": "2026-10-03",
+ "work_blocks": 1,
+ "selection_count": 1,
+ "last_selection": "randomized draw 2026-10-03T22:21Z seed 38d739bc2577a3f6 (claude/jolly-faraday-03q2px)"
+}
