@@ -25,7 +25,7 @@ scored so that 5 = low risk / low dependency.
 | [PS-L032](opportunities/PS-L032_birnbaum-importance-consecutive-k/README.md) | awaiting_human | 7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | [PS-L033](opportunities/PS-L033_wang-cheng-l-order/README.md) | parked | 1 | PARK |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | [PS-L034](opportunities/PS-L034_skiving-stock-mirdp-gap/README.md) | active | 2 | KEEP_SCOUTING | 4 | 3 | 3 | 5 | 3 | 4 | 4 | 2 | 3 | 4 | 5 | 4 | pass |
-| [PS-L037](opportunities/PS-L037_bimatrix-max-nash-equilibria/README.md) | active | 5 | GO | 4 | 4 | 4 | 4 | 5 | 5 | 5 | 3 | 2 | 3 | 5 | 3 | pass |
+| [PS-L037](opportunities/PS-L037_bimatrix-max-nash-equilibria/README.md) | active | 7 | GO | 4 | 4 | 4 | 4 | 5 | 5 | 5 | 3 | 2 | 3 | 5 | 3 | pass |
 | [PS-L038](opportunities/PS-L038_mms-three-agents-impossibility/README.md) | parked | 2 | PARK | 4 | 3 | 3 | 5 | 3 | 5 | 4 | 2 | 3 | 3 | 5 | 4 | pass |
 | [PS-L039](opportunities/PS-L039_condorcet-dimension-four/README.md) | parked | 4 | PARK | 4 | 5 | 2 | 5 | 2 | 5 | 5 | 2 | 3 | 3 | 5 | 4 | fail |
 | [PS-L040](opportunities/PS-L040_price-of-stability-pos3/README.md) | parked | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
