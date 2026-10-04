@@ -1,6 +1,6 @@
 # PS-L049: IRDCS of every length n >= 17 with minimum modulus >= 3 (P05 Main Theorem)
 
-Track P · Ladder level 11 · Label `EXPERT_REVIEW_READY` · Status `handoff_staged` · Role `none`
+Track P · Ladder level 11 · Label `EXPERT_REVIEW_READY` · Status `awaiting_human` (external handoff package staged) · Role `none`
 
 Computer-assisted theorem answering MathOverflow 462981 Q2: for every n >= 17 there is an irredundant disjoint covering system (IRDCS) of [1, n] with minimum modulus >= 3. Frozen theorem-artifact commit a2b0b34; publication gate run 36286192721; Lean run 36286198824 (as recorded in the brief §4; not re-queried in this block).
 
