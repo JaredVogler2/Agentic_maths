@@ -21,6 +21,13 @@ Lives in `expert_review/HANDOFF_CHECKLIST.md`. Every checked box cites its evide
 - [ ] Harvest done: every separable contribution recorded as a finding, headline first (C0)
 - [ ] Manuscript in `manuscript/` consistent, with claim types marked (C10)
 - [ ] Expert packet complete (C11); author-readiness brief (§3.6); venue fit (§14)
+### External review package and outreach readiness
+- [ ] One claim-specific review-package manifest exists; it is allow-list based and records the frozen scientific commit
+- [ ] Review guide and research-provenance note are complete and conservative
+- [ ] External package excludes unrelated research, internal prompts, private contact data, credentials and invention material
+- [ ] Global contact ledger checked; per-opportunity outreach state created
+- [ ] Outreach is permitted by `publication_scout/HUMAN_HANDOFF_POLICY.md`; any project-specific blocker is recorded
+
 ### Freeze
 - [ ] Commit SHA and CI run recorded; tag created or handed to the owner (C12)
 - [ ] If this package shares technical content with an `INVENTION_CANDIDATE`: the filing-sequence question is under
