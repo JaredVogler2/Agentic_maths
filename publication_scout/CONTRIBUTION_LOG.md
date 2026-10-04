@@ -157,3 +157,7 @@ AI-originated work in this run:
 The underlying exact certificate and independent red-team certifier pre-existed this run and were not re-executed here. No human mathematical review, public disclosure, contact or submission occurred. Track P only.
 
 - 2026-10-04 PS-L076/F01: negative discovery / prior-art collision. Randomized novelty gate identified Chen & Ran's August 2026 rigorous ice-I proton-configurational entropy certificate package as directly occupying the proposed contribution. No novelty claim; lead killed before compute.
+
+
+## 2026-10-04: PS-L037 level-7 finish/integration
+Live owner instruction: advance the strongest existing findings toward publication. The owner did not provide the proof or computational result. AI-core work completed a self-contained proof package for the candidate exact value M(4,6)=29, adversarial referee audit/fixes, publication wrapper, and internal ladder promotion 5 → 7. Because the original branch later diverged behind concurrent research, only PS-L037-specific artifacts were imported onto current main. No human mathematical review, public disclosure, contact or submission occurred. Track P only.
