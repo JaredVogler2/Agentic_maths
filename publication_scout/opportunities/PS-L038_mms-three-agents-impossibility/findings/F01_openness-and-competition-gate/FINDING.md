@@ -6,7 +6,8 @@ Opportunity: PS-L038 · Date found: 2026-10-03 · Label: `OPEN_CONFIRMED_AS_OF_2
 No work found (search level, 2026-10-03) reports a 3-agent additive instance with MMS gap > 1/40 (goods) or > 1/43
 (chores) for any number of items. FST (arXiv:2104.04977v2 §7, full text) pose determining δ3 as open, with
 1/40 ≤ δ3 ≤ 1/9 at the time; Feige-Norkin (arXiv:2205.05363, abstract) improved the upper bound to δ3 ≤ 1/12.
-Ezra-Garbuz (arXiv:2609.15085, 14 Sep 2026, full text via HTML) improve the universal bound with n = 4 (20/21, 31/30)
+Ezra-Garbuz (arXiv:2609.15085, 14 Sep 2026, full text via HTML summary; red team re-read the full PDF 2026-10-04 and confirmed it
+has no n = 3 analysis) improve the universal bound with n = 4 (20/21, 31/30)
 and do not analyse n = 3. Consequence for framing: a 3-agent result would narrow δ3 only, not the universal constant.
 
 ## Evidence

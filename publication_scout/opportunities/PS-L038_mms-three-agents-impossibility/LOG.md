@@ -11,3 +11,11 @@ Append-only. One dated entry for every run that touched this folder.
 - Found: F01-F04. No instance below 39/40 or above 44/43.
 - Decision: PARK (ladder 0 -> 2).
 - Next: K1 calibration of a per-class LP / CP-SAT method at m = 9.
+
+## 2026-10-04 (red team 2026-10-03c, independent agent)
+- Did: rebuilt the FST checks in numpy from values re-transcribed from the PDF. Scanned all 216 single-entry mutations,
+  re-ran the C evaluator, re-evaluated the A1 outputs, read the Ezra-Garbuz PDF in full and re-verified its 4-agent
+  instances, and ran an arXiv/web collision search.
+- Found: claims 1, 3 and 4 survive; claims 2 and 5 survive with corrections. "14/14 controls" is really 12 substantive.
+  The EG "missing rows" gap was spurious (two valuation types). The 6-minute MILP time is not in the log.
+- Report: `red_team/REDTEAM_2026-10-03c_baseline-and-eg.md`. No change to the label, level or PARK decision.

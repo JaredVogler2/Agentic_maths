@@ -7,7 +7,8 @@ Observed: the HiGHS lazy-constraint MILP of `work/A2_milp_cutgen/cutgen.py` (var
 partitions fixed to the FST structure rows / columns / pair-diagonal-quadruple; per violated allocation 3 binaries
 and a big-M disjunction; 40 cuts per round) kept the upper bound delta = 0.25 (its box bound) through 320 cuts (9 rounds)
 while thousands of allocations remained violated, with per-round MILP time rising from about 1 s to about 45 s. It did not
-reach the known value delta = 1/40 for this class before it was stopped (about 6 minutes wall, shared CPU). Calibration of this attack: FAILED.
+reach the known value delta = 1/40 for this class before it was stopped (about 6 minutes wall, shared CPU; red-team note: `run_fst9.log` only records 123.4 s elapsed at its last logged
+round, it 8, and repeats the lines for it 2-4; the 6-minute figure is not in the log). Calibration of this attack: FAILED.
 
 ## Evidence
 `work/A2_milp_cutgen/cutgen.py`, `structures.json`, `run_fst9.log`.

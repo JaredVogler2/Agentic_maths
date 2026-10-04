@@ -22,7 +22,7 @@
       "slug": "openness-and-stale-lb-column",
       "label": "OPEN_CONFIRMED_AS_OF_20261003",
       "path": "findings/F01_openness-and-stale-lb-column/FINDING.md",
-      "summary": "No PESPlib instance proven optimal; best dual bounds found are 2023 split-closure values (BL1 4,252,778 vs primal 6,134,104); the PESPlib page LB column is stale (BL1 3,668,148) and the lead's 'bus instances neglected' premise is stale",
+      "summary": "No PESPlib instance proven optimal; best known dual bounds leave 30-50% gaps (BL1 split-closure 4,252,778 vs primal 6,134,104); split-closure values are best only for BL1-BL4 and R4L4v (railway: Masing et al. 2023 / Lindner et al. 2021); the PESPlib page LB column is stale for 20 of 22 instances (BL1 3,668,148) and the lead's 'bus instances neglected' premise is stale",
       "title": "Openness gate: dual bounds open; PESPlib LB column stale",
       "date": "2026-10-03"
     },
@@ -31,7 +31,7 @@
       "slug": "published-solutions-verified",
       "label": "REPRODUCED_BASELINE",
       "path": "findings/F02_published-solutions-verified/FINDING.md",
-      "summary": "Six best published solutions (BL1-BL4, R1L1; Ramos 2026) verified exactly by two checkers; BL files omit zero-weight span-58 activities, so the official verifier reports BL1 infeasible while printing the right objective",
+      "summary": "Six best published solutions (BL1-BL4, R1L1; Ramos 2026) match their objectives under two checkers; BL files omit zero-weight span-58 activities, so the official verifier flags all five BL files infeasible while printing the right objective; feasible after completion (own + red-team checker)",
       "title": "Best published BL1-BL4 and R1L1 solutions verified; BL files omit zero-weight activities",
       "date": "2026-10-03"
     },

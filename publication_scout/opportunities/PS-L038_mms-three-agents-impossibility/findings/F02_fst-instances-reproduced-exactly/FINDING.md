@@ -14,7 +14,10 @@ agent has MMS 43 and the best allocation gives max_i c_i(A_i)/MMS_i = 44/43 exac
 ## Verification
 Two implementations (Python `itertools.product` + Fraction; C recursive evaluator with integer cross-multiplication in
 `work/A1_soft_annealing/mms_sa.c`) agree. Each check enumerates 19,683 allocations (asserted). Negative controls:
-14 run, 14 rejected (`verification/negative_controls.out`). Correlated: both written by the same agent session.
+14 run, 14 rejected (`verification/negative_controls.out`); red-team correction 2026-10-04: only the 12 mutation
+controls are substantive; the 2 "wrong claim must be rejected" controls assert a tautology (claim + 1/den != r when
+r == claim) and never exercise the verifier's MISMATCH path. Red-team independent numpy re-implementation
+(`red_team/rt_2026-10-03c/rt_verify.py`, values re-transcribed from the FST PDF) reproduces both values. Correlated: both written by the same agent session.
 
 ## Novelty
 Novelty class (§10): stronger or certified verification of a known claim (minor; FST give a hand proof for goods and

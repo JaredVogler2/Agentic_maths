@@ -18,3 +18,10 @@ Append-only. One dated entry for every run that touched this folder.
 - Data: kept only the five used instance files, six solutions and the official verifier (tarballs deleted;
   hashes in `data_manifest.sha256`, `data_extracted_manifest.sha256`).
 - Decision: PARK (comparative advantage 1 < 3; deep_dive.md §5). Level 0 -> 2 (primal baseline reproduced).
+
+## 2026-10-03 red team c (independent re-check)
+- Fresh checkers (`red_team/rt_2026-10-03c/`): all six primal objectives reproduced; all seven certificates reproduce
+  the same integer LBs; random-certificate brute-force soundness test passed with 0/1,939 violations (mutation control 126/657).
+- Corrections: F01 gap range 30-36% -> 30-50%, and split-closure values are best only for BL1-BL4 and R4L4v; F02 "two checkers" scope
+  (objectives yes; BL feasibility only after completion). README, deep_dive, STATUS and opportunity.json updated. Level, label and
+  decision unchanged. Report: `red_team/REDTEAM_2026-10-03c_independent-recheck.md`.

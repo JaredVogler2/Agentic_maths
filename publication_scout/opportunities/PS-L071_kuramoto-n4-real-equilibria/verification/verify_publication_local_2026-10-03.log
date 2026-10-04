@@ -26,3 +26,58 @@ publication_scout/opportunities/PS-L071_kuramoto-n4-real-equilibria/verification
 manifest: 17 files, all hashes match
 
 === [S2_minimal_checker] reviewer-sized stdlib checker from the definition (SPEC.md): F05 and F08(N=20) must give D = 20, squarefree, 20 real (0s elapsed)
+{"D": 20, "groebner_basis_size": 21, "spairs_audited": 210, "chi_degree": 20, "squarefree": true, "back_substitution_ok": true, "n_real": 20, "n_complex_distinct": 20, "u_coeffs": [3, -7, 5, 11, -2, 13], "real_isolating_intervals": 20, "seconds": 99.35, "params": "publication_scout/opportunities/PS-L071_kuramoto-n4-real-equilibria/findings/F05_twenty-real-positive-coupling/certificate_params.json", "expected_real": 20, "ok": true}
+{"D": 20, "groebner_basis_size": 21, "spairs_audited": 210, "chi_degree": 20, "squarefree": true, "back_substitution_ok": true, "n_real": 20, "n_complex_distinct": 20, "u_coeffs": [3, -7, 5, 11, -2, 13], "real_isolating_intervals": 20, "seconds": 23.54, "params": "publication_scout/opportunities/PS-L071_kuramoto-n4-real-equilibria/findings/F08_integer-family-twenty-real/family_N20.json", "expected_real": 20, "ok": true}
+objects checked: 2 parameter files; mismatches: 0
+  assert minimal_checker.json[objects_checked] == 2: ok
+  assert minimal_checker.json[mismatches] == []: ok
+  assert minimal_checker.json[results.0.D] == 20: ok
+  assert minimal_checker.json[results.0.squarefree] == True: ok
+  assert minimal_checker.json[results.0.back_substitution_ok] == True: ok
+  assert minimal_checker.json[results.0.n_real] == 20: ok
+  assert minimal_checker.json[results.0.real_isolating_intervals] == 20: ok
+  assert minimal_checker.json[results.1.D] == 20: ok
+  assert minimal_checker.json[results.1.squarefree] == True: ok
+  assert minimal_checker.json[results.1.back_substitution_ok] == True: ok
+  assert minimal_checker.json[results.1.n_real] == 20: ok
+  assert minimal_checker.json[results.1.real_isolating_intervals] == 20: ok
+
+=== [S3_cross_implementation] AI-written algorithmic cross-checks: sympy/flint Groebner+Sturm (2 forms), Krawczyk in angles + arb (123s elapsed)
+{"params": "certificate_params.json", "forms": 2, "n_real": [20, 20], "ok": true}
+{"params": "certificate_params.json", "krawczyk_certified_boxes": 20, "arb_certified_nonreal": 0, "ok": true}
+{"params": "family_N20.json", "forms": 2, "n_real": [20, 20], "ok": true}
+{"params": "family_N20.json", "krawczyk_certified_boxes": 20, "arb_certified_nonreal": 0, "ok": true}
+cross-implementation objects checked: 4; problems: 0
+  assert crosscheck.json[objects_checked] == 4: ok
+
+=== [S4_negative_controls] known 16/18/16/14-real instances reported as such; b12 mutation not 20; tampered GB / RUR rejected (145s elapsed)
+{"name": "F05 rounded to 1e-4 (cand20_pos_den10000)", "path": "work/A3_discriminant_search/cert/cand20_pos_den10000.json", "expected_real": 16, "D": 20, "n_real": 16, "ok": true, "seconds": 52.22}
+{"name": "F02 certified 18 (P = 0, signed)", "path": "findings/F02_certified-18-real-p0/certificate_params.json", "expected_real": 18, "D": 20, "n_real": 18, "ok": true, "seconds": 138.39}
+{"name": "F04 certified 16 (positive)", "path": "findings/F04_positive-coupling-16-real/certificate_params.json", "expected_real": 16, "D": 20, "n_real": 16, "ok": true, "seconds": 130.11}
+{"name": "third20 rounded to 1e-3", "path": "work/A3_discriminant_search/cert/third20_posP_s22_maxcv_den1000.json", "expected_real": 14, "D": 20, "n_real": 14, "ok": true, "seconds": 41.77}
+{"name": "F05 with b12 doubled", "D": 20, "n_real": 10, "rejected_as_20": true}
+{"mode": "drop_gb", "assertion": "S-pair (6,0) does not reduce to 0", "rejected": true}
+{"mode": "rur", "assertion": "an input equation does not vanish on V(chi)", "rejected": true}
+stage controls: objects checked: 7; unexpected: []
+  assert negative_controls.json[unexpected] == []: ok
+  assert negative_controls.json[objects_checked] == 7: ok
+
+=== [S5_assumption_audit] gauge / dropped 4th equation identity, coupling positivity, F08 file == formula (603s elapsed)
+stage audit: objects checked: 4; unexpected: []
+  assert audit.json[unexpected] == []: ok
+  assert audit.json[objects_checked] == 4: ok
+
+=== [S6_stress_family] F08 formula rebuilt from the definition beyond the frozen file: N = 17 (18 real), N = 18 and 30 (20 real) (603s elapsed)
+{"N": 17, "expected_real": 18, "D": 20, "n_real": 18, "ok": true, "seconds": 23.23}
+{"N": 18, "expected_real": 20, "D": 20, "n_real": 20, "ok": true, "seconds": 22.98}
+{"N": 30, "expected_real": 20, "D": 20, "n_real": 20, "ok": true, "seconds": 29.12}
+stage family: objects checked: 3; unexpected: []
+  assert family.json[unexpected] == []: ok
+  assert family.json[objects_checked] == 3: ok
+
+=== [S7_evidence] evidence JSON (678s elapsed)
+{"manifest_files": 17, "minimal_checker": [{"params": "publication_scout/opportunities/PS-L071_kuramoto-n4-real-equilibria/findings/F05_twenty-real-positive-coupling/certificate_params.json", "D": 20, "squarefree": true, "back_substitution_ok": true, "n_real": 20, "spairs_audited": 210, "seconds": 99.35}, {"params": "publication_scout/opportunities/PS-L071_kuramoto-n4-real-equilibria/findings/F08_integer-family-twenty-real/family_N20.json", "D": 20, "squarefree": true, "back_substitution_ok": true, "n_real": 20, "spairs_audited": 210, "seconds": 23.54}], "total_seconds": 678}
+
+=== [S8_verdict] all stages passed (678s elapsed)
+total runtime: 678s
+PS_L071_PUBLICATION_VERIFY_PASS

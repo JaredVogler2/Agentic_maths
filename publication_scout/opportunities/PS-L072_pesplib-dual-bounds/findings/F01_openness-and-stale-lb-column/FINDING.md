@@ -4,7 +4,9 @@ Opportunity: PS-L072 · Date found: 2026-10-03 · Label: `OPEN_CONFIRMED_AS_OF_2
 
 ## Claim
 (a) As of 2026-10-03 no PESPlib instance is proven optimal, and the best published dual bounds found leave gaps of
-about 30-36% (BL1 4,252,778 vs primal 6,134,104; R4L4v 38,307,814 vs 60,097,211). (b) The "Best lower bound" column of
+about 30-50% (BL1 4,252,778 vs primal 6,134,104, 30.7%; R4L4v 38,307,814 vs 60,097,211, 36.3%; R4L4 17,961,400 vs
+35,799,285, 49.8%) [red team 2026-10-03c: was "about 30-36%"; per-instance table in
+`red_team/rt_2026-10-03c/gaps.out`]. (b) The "Best lower bound" column of
 the PESPlib page (https://timpasslib.aalto.fi/pesplib.html, read in full 2026-10-03) is stale: it lists BL1 3,668,148,
 BL2 3,943,811, BL3 3,571,976, BL4 3,131,491, R4L4v 32,296,041, while Lindner & Masing (arXiv:2306.02746 v1, Tables 3-4,
 full text read 2026-10-03) report 4,252,778, 4,299,517, 4,290,946, 3,923,974 and 38,307,814, and also cite higher
@@ -12,6 +14,10 @@ railway bounds from Masing et al. (2023) (e.g. R1L2 19,886,799 vs page 19,414,80
 R1L1 (20,901,883 vs page 20,230,655). The page itself says "Lower bounds are not verified." (c) The lead's premise
 that the bus instances received the least dual-bound attention is stale: the 2023 split-closure paper improved
 exactly BL1-BL4.
+
+Red-team note (2026-10-03c): the split-closure values are the best known dual bounds only for BL1-BL4 and R4L4v;
+for R1L1-R4L3 the best are the Masing et al. (2023) / N. Lindner et al. (2021) values cited in Table 4, and for
+R4L4 and R1L1v the page value. The page column is below the literature for 20 of the 22 instances.
 
 ## Evidence
 `literature/pesplib.html`, `literature/pesplib_text_20261003.txt`, `literature/lm2306.txt` (lines ~1810-1890),

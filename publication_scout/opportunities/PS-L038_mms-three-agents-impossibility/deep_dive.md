@@ -51,7 +51,7 @@ Openness label: `OPEN_CONFIRMED_AS_OF_20261003` (search-level; theses and author
 See `work/SEARCH_LEDGER.md`, `verification/`, `reproduction/REPRODUCTION.md` and findings F01-F04.
 
 - Reproduction (F02): `verification/mms_exact.py` on `verification/instances_fst.json`: goods MMS 40/40/40, best
-  ratio 39/40; chores MMS 43/43/43, best 44/43; 19,683 allocations each; 0.3 s. C evaluator agrees. 14/14 negative
+  ratio 39/40; chores MMS 43/43/43, best 44/43; 19,683 allocations each; 0.3 s. C evaluator agrees. 12/12 substantive (14 counted, 2 vacuous; red team 2026-10-04) negative
   controls rejected; all 12 single-entry mutations give ratio 1.
 - A1 (`work/A1_soft_annealing/mms_sa.c`, soft-max SA): random starts at m = 9 never find a negative example
   (4 x 40 s); from scaled FST seeds at m = 10, 11 (goods and chores, 5 x 90 s) never improve on the seed (F03).

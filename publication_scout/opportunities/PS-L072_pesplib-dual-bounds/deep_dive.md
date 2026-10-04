@@ -64,7 +64,7 @@ dissertation unchecked, so the exact best LB could be higher than listed).
 All code under `work/`, verifiers under `verification/` (SPEC.md has the written validity proof). Seed 1, HiGHS
 1.15.1, at most 2 cores, every job <= 20 minutes. Total about 1.2 CPU-hours.
 
-* **A0 primal check (F02):** six best published solutions verified exactly (two independent checkers).
+* **A0 primal check (F02):** six best published solutions verified exactly (two independent checkers for the objectives; BL feasibility only after completing omitted zero-weight activities, which the official verifier does not do).
 * **A1 Lagrangian decomposition on one fundamental cycle basis (F03):** BL1 float bound <= 70,439 after 120
   supergradient iterations. Dead end as implemented.
 * **A2 cutting-plane LP, simple cycle inequalities, exact certificate (F04):**
@@ -92,7 +92,7 @@ the 2023 split-closure bound. Matching or beating 4,252,778 would require at lea
 
 | criterion | score | evidence |
 |---|---|---|
-| Novelty opportunity | 3 | Gaps of 30-36% are open and the last full-instance dual improvement found is 2023 (F01). |
+| Novelty opportunity | 3 | Gaps of 30-50% are open [red team 2026-10-03c: was "30-36%"; R4L4 49.8%, R3L4 44.8%] and the last full-instance dual improvement found is 2023 (F01). |
 | Significance / impact | 2 | A better dual bound on a maintained benchmark table is a modest, incremental OR result (ATMOS-type). |
 | Agent comparative advantage (§5) | 1 | ZIB already optimises over the whole split closure in 4 h per instance; our 18-minute certified LP is below even the stale page value (F04). |
 | Verification strength | 4 | Cycle-inequality certificates are exactly checkable in < 1 s (verification/, F04). |

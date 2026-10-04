@@ -14,6 +14,13 @@ omitted activity with the unique feasible duration implied by the listed activit
 gives a feasible timetable. Minor discrepancy: the page lists BL1 with 7,988 activities and R1L1 with 6,386; the
 instance files contain 7,985 and 6,385.
 
+Red-team corrections (2026-10-03c): "verified by two checkers" holds for the objective values; feasibility of the
+five BL files is established only after completing omitted activities, which the official verifier does not do (it
+flags all five BL files: BL2 1,881/1,927, BL3 2,256/2,297, BL4 3,715/3,715 edge/cycle lines). The folder stored
+official-verifier output for 2 of 6 files; the red team re-ran it on all six (`red_team/rt_2026-10-03c/official_verifier_rerun.out`)
+and an independent union-find checker confirmed feasibility after completion. The page/file activity-count mismatch
+holds for all four BL instances (page 7,988/7,488/9,311/13,502 vs files 7,985/7,485/9,308/13,499) and R1L1.
+
 ## Evidence
 `verification/check_solution.py` (run with `--complete-zero-weight`): "checked 7985 activities, 2688 events; feasible;
 weighted slack = 6134104" and analogous lines for the other five files; `work/A0_official_verifier/*.summary.txt`

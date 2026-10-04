@@ -27,7 +27,17 @@ A2 exact analysis of the P = 0 case: done 2026-10-03 (F06 reduction; cap conject
 Statement fidelity (red_team/STATEMENT_FIDELITY_2026-10-03.md): answers exactly the open question in Bates–Breiding–Chen–Hauenstein–Leykin–Sottile, arXiv:2302.08585 ("It remains unknown if all 20 complex equilibria can be real"); answers for n = 4 the question Coss et al. (arXiv:1705.06568) attribute to Baillieul–Byrnes Q5.1; refutes the MNMH (arXiv:1603.05908) at-most-16 conjecture as stated (nonzero P and either sign allowed there). Does NOT answer Lindberg et al. (arXiv:2010.03069) Question 1 as worded (zero injections); at P = 0 the cap may be 18 (F06, Conjecture C class-2 part, open).
 Kill-rule status: the pre-registered rule (retire the 20 target if A2 proves an 18 cap at P = 0 and A3 finds no 20) is moot: A3 found and certified 20.
 
-**Evidence so far:** verification/exact_count.py (+ mnmh_table1_reproduction.out), verification/krawczyk_angles.py,
+**Part C progress (2026-10-03, claude/jolly-faraday-tnc5k0): C4–C6 done locally, CI not yet observed.** C4:
+`verification/manifest.sha256` (17 frozen files). C5: `verification/SPEC.md` + `verification/minimal_checker.py`
+(standard library only, independent of project code): F05 -> D = 20, squarefree, back-substitution of the RUR into all
+six defining equations exact, 20 real (Sturm + 20 isolating intervals), ~106 s on one core; F08 N = 20 -> 20 real
+(finding F09). C6: `verification/verify_publication.sh` (stages S0 pinned deps, S1 manifest, S2 minimal checker, S3
+cross-implementation, S4 negative controls, S5 assumption audit, S6 family stress, S7 evidence JSON, S8 PASS) passed
+locally (`verification/verify_publication_local_2026-10-03.log`); workflow `.github/workflows/ps-l071-publication.yml`.
+Checklist: `expert_review/HANDOFF_CHECKLIST.md`. Level stays 7 (8 = owner bibliographic checks; 9 needs the CI gate
+green on GitHub).
+
+**Evidence so far:** verification/minimal_checker.py + verify_publication.sh (Part C gate), verification/exact_count.py (+ mnmh_table1_reproduction.out), verification/krawczyk_angles.py,
 findings/F02, F04 certificate_params.json + exact_count.out + independent_checks.out.
 
 **Next gate:** see opportunity.json next_gate.

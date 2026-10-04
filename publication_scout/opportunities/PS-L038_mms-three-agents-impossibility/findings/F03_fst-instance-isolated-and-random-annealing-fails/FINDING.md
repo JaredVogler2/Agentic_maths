@@ -33,3 +33,9 @@ Run claude/jolly-faraday-tnc5k0, 2026-10-03/04. Private.
 
 ## Promotion
 Not promoted.
+
+## Red-team note (2026-10-04)
+Independent exhaustive scan (`red_team/rt_2026-10-03c/rt_verify.py`): all 3 x 9 x 4 = 108 single-entry ±1/±2 mutations
+of each FST instance (216 in all) admit an MMS allocation, which strengthens (a). "Ratio exactly 1" does not generalise:
+8 chores mutations (decreasing one entry by 2) give best ratio 42/43 < 1. The m = 10-11 seeds are 9-item instances padded
+with zero-valued items, and every run ended at its seed, so no instance with 10 or more non-zero items was ever the best one found.

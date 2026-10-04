@@ -13,7 +13,8 @@
   39/40 and 44/43 (see `work/SEARCH_LEDGER.md`, row R0). Not fully independent: same author/session (correlated).
 - Negative controls: `verification/negative_controls.py` -> `negative_controls.out`: 12 random single-entry ±1/±2
   mutations all change the ratio (all become 1, i.e. an MMS allocation appears), and a wrong claim is rejected;
-  14 controls, 14 rejected.
+  14 controls, 14 rejected (red-team note 2026-10-04: the wrong-claim control is a tautological assert and
+  does not exercise the verifier; count it as 12 substantive controls).
 - Discrepancies: none. FST's own computer-assisted parts (Theorem 3 LP classes; 9-chore optimality) were not
   reproduced.
 - Trust: strong enough to build searches on.

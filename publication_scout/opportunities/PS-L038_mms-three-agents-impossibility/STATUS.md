@@ -15,7 +15,7 @@ examples are isolated (F03), so generic local search does not work; and since Ez
 universal bound with n = 4, an n = 3 result only narrows δ3 (lower significance than the lead assumed).
 
 **Strongest prior art:** FST 2021 (full text); Feige-Norkin 2022 (abstract; δ3 ≤ 1/12); Ezra-Garbuz arXiv:2609.15085
-(full text via HTML); Hummel arXiv:2302.00264 (abstract). See `deep_dive.md` §2.
+(full text; red team re-read the PDF 2026-10-04); Hummel arXiv:2302.00264 (abstract). See `deep_dive.md` §2.
 
 **Attack strategies:** A1 soft-max simulated annealing on integer values (done; null, F03); A2 big-M lazy-cut MILP over
 fixed MMS-partition structure (done; did not converge, F04); A3 (not started) FST-style per-class pure LP: enumerate
@@ -32,7 +32,7 @@ started) n = 4 search around Ezra-Garbuz's instance. Ledger: `work/SEARCH_LEDGER
 **High-value signal (brief §9.6):** none.
 
 **Evidence so far:** F01 (openness and competition gate), F02 (FST instances reproduced exactly, two implementations,
-14/14 negative controls rejected), F03 (negative: FST instance isolated; annealing null at m = 9-11), F04 (negative:
+12/12 substantive mutation controls rejected; the 2 "wrong-claim" controls are vacuous, see red_team/REDTEAM_2026-10-03c_baseline-and-eg.md), F03 (negative: FST instance isolated; annealing null at m = 9-11), F04 (negative:
 big-M MILP does not converge). All checks agent-written: correlated evidence, no human review.
 
 **Decision:** PARK (see `deep_dive.md` §5).

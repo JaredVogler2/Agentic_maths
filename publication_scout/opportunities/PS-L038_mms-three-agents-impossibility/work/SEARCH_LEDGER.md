@@ -20,5 +20,7 @@ Outcomes for R2 and R3 (filled 2026-10-04):
 Dead approaches (do not retry as is): generic integer local search on values (R1, R2); big-M disjunctive MILP with
 lazy allocation cuts (R3).
 Untried: FST-style per-class LP (fix MMS partitions plus which agent blocks each candidate partition, pure LP);
-CP-SAT with integer values; n = 4 search around Ezra-Garbuz's 11-item instance (only 2 of 4 valuation rows were
-returned by the WebFetch summary; full table not transcribed).
+CP-SAT with integer values; n = 4 search around Ezra-Garbuz's 11-item instance (red-team correction 2026-10-04: the
+EG instances have only two distinct valuation rows, each held by two agents, so nothing was missing; goods v1 =
+(1,17,3,10,1,10,7,7,7,3,18), v2 = (1,14,5,10,1,9,6,7,7,5,19); chores c1 = (19,40,31,37,16,37,25,40,25,31,59),
+c2 = (21,45,27,39,15,39,24,45,24,27,54); re-verified 20/21 and 31/30 in `red_team/rt_2026-10-03c/rt_eg4.py`).

@@ -13,8 +13,14 @@
  "created": "2026-10-03",
  "updated": "2026-10-03",
  "origin": "lead",
- "next_gate": "Level 8: owner bibliographic checks T1 (Baillieul-Byrnes 1982 Q5.1 verbatim), T2 (IEEE TPWRS 2023 Lindberg et al.), T4 (MathSciNet/zbMATH forward citations of MNMH, LZBL, NNA). Meanwhile Part C: C0 harvest, verification/SPEC.md + minimal checker + CI gate for F05/F08, separate red team of F08, rigorous blow-up proof (all small s), short-note draft. Priority risk: Lindberg group active (owner decision on early preprint/expert contact).",
- "canonical_paths": [],
+ "next_gate": "Level 8: owner bibliographic checks T1 (Baillieul-Byrnes 1982 Q5.1 verbatim), T2 (IEEE TPWRS 2023 Lindberg et al.), T4 (MathSciNet/zbMATH forward citations of MNMH, LZBL, NNA). Level 9: CI gate .github/workflows/ps-l071-publication.yml green on GitHub (C4-C6 done locally 2026-10-03: verification/verify_publication.sh PASS). Remaining Part C: C0 harvest, C2/C3 written argument + hostile pass, separate red team of F08 (C8), rigorous blow-up proof, short-note draft. Priority risk: Lindberg group active (owner decision on early preprint/expert contact).",
+ "canonical_paths": [
+  "expert_review/HANDOFF_CHECKLIST.md",
+  "verification/SPEC.md",
+  "verification/manifest.sha256",
+  "verification/minimal_checker.py",
+  "verification/verify_publication.sh"
+ ],
  "findings": [
   {
    "id": "F01",
@@ -71,6 +77,15 @@
    "title": "Integer family b = N^3 + N*beta (positive), P = (6,9,-27): 20/20 real certified for N = 18..30 and larger samples; blow-up mechanism #real = 5 + n_A + n_B + n_C",
    "label": "VERIFIED_FINITE_RESULT",
    "date": "2026-10-03"
+  },
+  {
+   "id": "F09",
+   "slug": "stdlib-definition-level-recheck",
+   "title": "Standard-library definition-level checker reproduces F05 (20/20 real) and F08 members exactly; negative controls and tamper tests behave",
+   "label": "VERIFIED_FINITE_RESULT",
+   "date": "2026-10-03",
+   "path": "findings/F09_stdlib-definition-level-recheck/FINDING.md",
+   "summary": "verification/minimal_checker.py (stdlib only): F05 D=20 squarefree 20 real; F08 N=18,20,30 20 real; controls 16/18/16/14/18 as recorded; tampered GB/RUR rejected"
   }
  ],
  "last_worked_at": "2026-10-03T21:22:58Z",
