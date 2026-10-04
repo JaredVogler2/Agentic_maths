@@ -29,7 +29,7 @@ scored so that 5 = low risk / low dependency.
 | [PS-L038](opportunities/PS-L038_mms-three-agents-impossibility/README.md) | parked | 2 | PARK | 4 | 3 | 3 | 5 | 3 | 5 | 4 | 2 | 3 | 3 | 5 | 4 | pass |
 | [PS-L039](opportunities/PS-L039_condorcet-dimension-four/README.md) | parked | 4 | PARK | 4 | 5 | 2 | 5 | 2 | 5 | 5 | 2 | 3 | 3 | 5 | 4 | fail |
 | [PS-L040](opportunities/PS-L040_price-of-stability-pos3/README.md) | parked | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| [PS-L041](opportunities/PS-L041_stable-matchings-max-count/README.md) | active | 6 | GO | 3 | 3 | 4 | 5 | 4 | 5 | 5 | 2 | 3 | 2 | 5 | 4 | pass |
+| [PS-L041](opportunities/PS-L041_stable-matchings-max-count/README.md) | active | 7 | GO | 3 | 3 | 4 | 5 | 4 | 5 | 5 | 2 | 3 | 2 | 5 | 4 | pass |
 | [PS-L042](opportunities/PS-L042_first-fit-interval-small-omega/README.md) | parked | 7 | GO | 3 | 2 | 4 | 4 | 4 | 5 | 5 | 3 | 3 | 3 | 5 | 4 | pass |
 | [PS-L043](opportunities/PS-L043_equal-mass-central-configurations/README.md) | parked | 2 | PARK | 3 | 3 | 3 | 4 | 2 | 5 | 4 | 2 | 2 | 3 | 4 | 3 | pass |
 | [PS-L044](opportunities/PS-L044_five-vortex-relative-equilibria/README.md) | killed | 1 | PARK | 0.5 | 1 | 1 | 5 | 5 | 5 | 5 | 1 | 0 | 1 | 5 | 4 | fail |
