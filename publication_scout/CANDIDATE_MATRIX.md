@@ -10,6 +10,7 @@ scored so that 5 = low risk / low dependency.
 | id | status | level | dive decision | novelty | significance | advantage | verification | compute | data | time_to_signal | path_to_mpu | saturation | venue | reproducibility | expert_dependency | gate P |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | [PS-L004](opportunities/PS-L004_open-shop-normality-eta3/README.md) | active | 2 | GO | 4 | 3 | 2 | 5 | 4 | 5 | 5 | 2 | 3 | 3 | 5 | 2 | fail |
+| [PS-L005](opportunities/PS-L005_open-shop-three-halves-m4/README.md) | parked | 2 | PARK | 3 | 3 | 2 | 4 | 3 | 5 | 5 | 2 | 4 | 2 | 5 | 3 | fail |
 | [PS-L007](opportunities/PS-L007_online-bin-stretching-bounds/README.md) | parked | 2 | PARK | 2 | 1 | 1 | 4 | 2 | 5 | 4 | 1 | 1 | 3 | 4 | 4 | fail |
 | [PS-L014](opportunities/PS-L014_cv-rcpsp-certified-closure/README.md) | killed | 2 | KILL | 1 | 1 | 1 | 4 | 1 | 5 | 4 | 1 | 2 | 2 | 5 | 4 | fail |
 | [PS-L021](opportunities/PS-L021_chen-whitt-extremal-gi-gi-1/README.md) | active | 6 | GO | 4 | 3 | 5 | 5 | 5 | 5 | 5 | 4 | 4 | 4 | 5 | 3 | pass |
@@ -22,11 +23,13 @@ scored so that 5 = low risk / low dependency.
 | [PS-L032](opportunities/PS-L032_birnbaum-importance-consecutive-k/README.md) | awaiting_human | 7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | [PS-L033](opportunities/PS-L033_wang-cheng-l-order/README.md) | parked | 1 | PARK |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | [PS-L034](opportunities/PS-L034_skiving-stock-mirdp-gap/README.md) | active | 2 | KEEP_SCOUTING | 4 | 3 | 3 | 5 | 3 | 4 | 4 | 2 | 3 | 4 | 5 | 4 | pass |
+| [PS-L038](opportunities/PS-L038_mms-three-agents-impossibility/README.md) | parked | 2 | PARK | 4 | 3 | 3 | 5 | 3 | 5 | 4 | 2 | 3 | 3 | 5 | 4 | pass |
 | [PS-L039](opportunities/PS-L039_condorcet-dimension-four/README.md) | parked | 4 | PARK | 4 | 5 | 2 | 5 | 2 | 5 | 5 | 2 | 3 | 3 | 5 | 4 | fail |
 | [PS-L040](opportunities/PS-L040_price-of-stability-pos3/README.md) | parked | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | [PS-L041](opportunities/PS-L041_stable-matchings-max-count/README.md) | active | 6 | GO | 3 | 3 | 4 | 5 | 4 | 5 | 5 | 2 | 3 | 2 | 5 | 4 | pass |
 | [PS-L042](opportunities/PS-L042_first-fit-interval-small-omega/README.md) | parked | 7 | GO | 3 | 2 | 4 | 4 | 4 | 5 | 5 | 3 | 3 | 3 | 5 | 4 | pass |
 | [PS-L044](opportunities/PS-L044_five-vortex-relative-equilibria/README.md) | killed | 1 | PARK | 0.5 | 1 | 1 | 5 | 5 | 5 | 5 | 1 | 0 | 1 | 5 | 4 | fail |
+| [PS-L045](opportunities/PS-L045_saw-connective-constant-cubic/README.md) | parked | 2 | GO | 4 | 2 | 4 | 4 | 4 | 5 | 5 | 3 | 3 | 3 | 5 | 4 | pass |
 | [PS-L046](opportunities/PS-L046_site-percolation-lower-bound/README.md) | active | 5 | GO | 4 | 3 | 4 | 4 | 5 | 5 | 5 | 3 | 4 | 3 | 5 | 3 | pass |
 | [PS-L047](opportunities/PS-L047_cubic-dimer-constant-bounds/README.md) | parked | 2 | PARK | 3 | 3 | 2 | 5 | 1 | 5 | 4 | 1 | 2 | 3 | 5 | 4 | fail |
 | [PS-L049](opportunities/PS-L049_p05-irdcs-min-modulus-3/README.md) | awaiting_human | 11 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -38,18 +41,26 @@ scored so that 5 = low risk / low dependency.
 | [PS-L055](opportunities/PS-L055_irdcs-large-min-modulus/README.md) | awaiting_human | 11 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | [PS-L056](opportunities/PS-L056_earth-moon-n19/README.md) | active | 5 | GO | 4 | 3 | 4 | 4 | 5 | 5 | 5 | 3 | 3 | 3 | 4 | 2 | pass |
 | [PS-L057](opportunities/PS-L057_ihtc2024-lower-bounds/README.md) | active | 0 | GO |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| [PS-L059](opportunities/PS-L059_structural-identifiability-hard-benchmarks/README.md) | parked | 1 | KEEP_SCOUTING | 2 | 2 | 4 | 3 | 4 | 5 | 5 | 3 | 3 | 3 | 5 | 3 | pass |
 | [PS-L060](opportunities/PS-L060_kidney-exchange-certified-optima/README.md) | parked | 2 | PARK | 3 | 2 | 2 | 3 | 2 | 5 | 4 | 2 | 3 | 2 | 4 | 3 | fail |
 | [PS-L062](opportunities/PS-L062_group-testing-malinovsky-conj2/README.md) | active | 7 | GO | 4 | 5 | 4 | 5 | 5 | 5 | 5 | 4 | 4 | 4 | 5 | 3 | pass |
+| [PS-L063](opportunities/PS-L063_crn-bimolecular-hopf-classification/README.md) | active | 0 | GO |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| [PS-L064](opportunities/PS-L064_platelet-inventory-mdp-exact/README.md) | active | 4 | GO | 3 | 2 | 4 | 4 | 5 | 5 | 5 | 3 | 3 | 3 | 5 | 4 | pass |
 | [PS-L065](opportunities/PS-L065_phylo-critical-leaf-number/README.md) | active | 3 | GO | 4 | 4 | 4 | 4 | 4 | 5 | 5 | 3 | 2 | 4 | 5 | 3 | pass |
 | [PS-L066](opportunities/PS-L066_k-stage-phase2-designs/README.md) | active | 4 | GO | 3 | 2 | 4 | 5 | 5 | 5 | 5 | 3 | 3 | 3 | 5 | 4 | pass |
-| [PS-L071](opportunities/PS-L071_kuramoto-n4-real-equilibria/README.md) | parked | 3 | PARK | 3 | 3 | 3 | 5 | 4 | 5 | 5 | 2 | 3 | 3 | 5 | 4 | pass |
+| [PS-L067](opportunities/PS-L067_eterna100-vienna2-designability/README.md) | active | 0 | GO |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| [PS-L069](opportunities/PS-L069_hhcrsp-certified-bounds/README.md) | parked | 0 | PARK | 2 | 1 | 1 | 3 | 1 | 5 | 4 | 1 | 1 | 2 | 5 | 4 | fail |
+| [PS-L071](opportunities/PS-L071_kuramoto-n4-real-equilibria/README.md) | active | 7 | PARK | 3 | 3 | 3 | 5 | 4 | 5 | 5 | 2 | 3 | 3 | 5 | 4 | pass |
+| [PS-L072](opportunities/PS-L072_pesplib-dual-bounds/README.md) | parked | 2 | PARK | 3 | 2 | 1 | 4 | 1 | 5 | 5 | 1 | 2 | 3 | 5 | 3 | fail |
 | [PS-L075](opportunities/PS-L075_connelly-ternary-disc-packings/README.md) | active | 7 | GO | 4 | 4 | 4 | 5 | 5 | 4 | 5 | 3 | 4 | 3 | 5 | 4 | pass |
 | [PS-L077](opportunities/PS-L077_fullerene-clar-lower-bound/README.md) | active | 5 | GO | 2 | 4 | 4 | 5 | 5 | 5 | 5 | 3 | 3 | 4 | 5 | 4 | pass |
 | [PS-L078](opportunities/PS-L078_kuramoto-critical-connectivity/README.md) | parked | 2 | PARK | 2 | 4 | 2 | 4 | 4 | 5 | 4 | 2 | 1 | 3 | 4 | 4 | fail |
+| [PS-L079](opportunities/PS-L079_dnr-exact-ac-certified-optima/README.md) | parked | 1 | KEEP_SCOUTING | 2 | 2 | 4 | 5 | 4 | 3 | 5 | 3 | 2 | 3 | 5 | 4 | pass |
 | [PS-L081](opportunities/PS-L081_certified-crystal-structure-prediction/README.md) | parked | 2 | PARK | 1 | 2 | 3 | 4 | 3 | 5 | 4 | 2 | 2 | 2 | 5 | 2 | pass |
+| [PS-L082](opportunities/PS-L082_pglib-opf-certified-optima/README.md) | parked | 2 | PARK | 1 | 1 | 2 | 4 | 4 | 5 | 5 | 2 | 1 | 2 | 5 | 3 | fail |
 | [PS-L083](opportunities/PS-L083_thomson-seven-points/README.md) | killed | 1 | KILL | 0 | 4 | 0 | 5 | 1 | 5 | 5 | 0 | 0 | 1 | 5 | 4 | fail |
 
-Opportunities: 39; with a full set of 12 scores: 27.
+Opportunities: 50; with a full set of 12 scores: 36.
 
 ## High-ceiling shortlist
 
