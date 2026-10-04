@@ -26,30 +26,39 @@ checked against public files. See `lead.md`.
 
 ## Where things stand
 Pilot of 3 randomly sampled 2025 papers (5 screened), 15 signals, pipelines P1 (openFDA) and P2 (FAERS ASCII with FDA
-deduplication). Under the pre-registered tolerance only 1/15 signals is REPRODUCED and 14/15 are
-QUALITATIVELY_REPRODUCED. Threshold agreement is 15/15, but that metric tells us little here because the
-pre-registered rule picked the strongest signals. The magnitudes diverge in ways that can be traced to specific
-choices: two papers' printed statistics imply report–PT rows as the counting unit (F03), an unstated indication
-restriction accounts for most of one paper's ROR inflation (F05), and for levodopa combinations, drug naming and role
-coding swamp everything else (F04, F06). The pre-registered drug-matching rules failed on salts and combinations
-(F02). Verification: an independent streaming re-implementation of P2 (0/48 mismatches) and scipy cross-checks.
+deduplication). Restated after the red team (RT01, SURVIVES_WITH_CORRECTIONS; F08): threshold agreement 15/15
+(uninformative, because the pre-registered rule picked the strongest signals); 1/15 within the strict tolerance
+(fortuitous, unit mismatch); 2/15 not evaluable (exposure mismatch, carbidopa); 5/15 compared without the paper's IBD
+cohort by design. With that cohort applied (exploratory P2), all 5 CIs overlap but 0/5 are strict. The pre-registered
+internal-consistency check M5 (F07, exact rationals) shows that two papers' printed statistics do not fit the
+report-level margins they print. For osilodrostat they fit the paper's AE (report–PT row) count instead. The
+pre-registered drug-matching rules failed on salts and combinations (F02). Deviations from the lead statement: the
+frame is 2025 only, and the headline uses openFDA rather than the quarterly files (disclosed in F02).
+Verification: independent P2 re-implementations (Python 48/48 + 40/40; RT01 awk 55/55), stats 32/32 (scipy and awk),
+live openFDA re-query 9/9, sample redraw identical.
 Closest prior art: Khouri et al. 2021 (reporting audit), Khouri et al. 2021 Front Pharmacol (analytic variability on a
-reference set), Fusaroli et al. 2023, READUS-PV 2024, and the faers R package (2026 preprint, 2 replications).
+reference set), Fusaroli et al. 2023, READUS-PV 2024, Jiao et al. 2025 (counting-unit heterogeneity, reporting level),
+the faers R package (2026 preprint, 2 replications) and an openFDA-accuracy paper (snippet only).
 
 ## Findings
 | finding | label | one-line claim |
 |---|---|---|
-| F01 | `OPEN_CONFIRMED_AS_OF_20261004` | No sampled multi-paper recomputation audit found (search + abstract level; step 11 open) |
+| F01 | `OPEN_CONFIRMED_AS_OF_20261004` | No sampled multi-paper recomputation audit found (search + abstract level, corroborated by RT01; step 11 open) |
 | F02 | `OBSERVED_PATTERN` | Pre-registration hashed before outcomes; exact name rules fail on salts/combinations; first-5-rows rule makes threshold agreement uninformative |
-| F03 | `OBSERVED_PATTERN` | Osilodrostat paper: ROR ×1.23–1.31 under P1; printed stats imply report–PT-row unit |
-| F04 | `OBSERVED_PATTERN` | Benserazide/carbidopa paper: a ×0.06–4.86, ROR ×0.90–2.70; cohort/role/naming dominate |
+| F03 | `OBSERVED_PATTERN` | Osilodrostat paper: ROR ×1.23–1.31 under P1; printed stats imply report–PT-row unit (confirmed by M5, F07) |
+| F04 | `OBSERVED_PATTERN` | Benserazide/carbidopa paper: CI overlap 0/3 evaluable + 2 exposure-mismatched; cohort/role/naming dominate |
 | F05 | `OBSERVED_PATTERN` | Upadacitinib-IBD paper: unrestricted ROR ×0.08–0.47; with IBD restriction ×0.58–1.56, CI overlap 5/5 |
 | F06 | `OBSERVED_PATTERN` | openFDA vs ASCII on identical windows: close for single-ingredient drugs (ROR ×0.89–1.17), far for combinations |
+| F07 | `OBSERVED_PATTERN` | Pre-registered M5: 2 of 3 papers' printed statistics are inconsistent with their own printed report-level margins |
+| F08 | `OBSERVED_PATTERN` | Pilot outcome restated: 15/15 threshold agreement uninformative; 1/15 strict (fortuitous); 7/15 not like-for-like |
 
 ## Next gate
-Finish §12 step 11 (full texts of Khouri 2021 and the faers preprint replication section; citation chase of READUS-PV), then write
-PREREGISTRATION v2 (ingredient normalisation, random PT-row sampling, N = 30) and build full-window P2. Owner decision
-on a pharmacovigilance co-author (kill criterion K3).
+Finish §12 step 11 (full texts of Khouri 2021 and the faers preprint replication section; citation chase of
+READUS-PV and Jiao 2025; read the openFDA-accuracy paper). If this is not done in the next run, F01 is downgraded to
+OPENNESS_UNCONFIRMED and the ladder to 0. Then run the cheapest falsifiable test, pre-registered M5 on the v2 sample,
+which needs no FAERS download. Write PREREGISTRATION v2 (2023–2026 frame, ingredient normalisation, random PT-row
+sampling, a NOT_EVALUABLE class, P2 as primary, N = 30) and build the full-window P2. The owner decides on a
+pharmacovigilance co-author (K3).
 
 ## Existing material elsewhere in the repositories
 None. Raw FAERS zips are kept outside the repository (`/tmp/claude-0/faers/`, SHA-256 in

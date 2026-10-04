@@ -35,5 +35,19 @@ FAERS papers makes the topic visible. Re-check before any manuscript work.
 ## Provenance
 claude/jolly-faraday-koc9k0, 2026-10-04 ~04:21–04:28 UTC, autonomous run. Private.
 
+## Red team
+Source: `red_team/RT01_20261004.md` (verdict SURVIVES_WITH_CORRECTIONS); integrator response `red_team/INTEGRATOR_RESPONSE_20261004.md`.
+* RT01 ran an independent collision search with different terminology (6 PubMed queries, 14 titles; web searches on
+  analytical flexibility, recomputation, openFDA vs quarterly files): no sampled multi-paper recomputation audit found,
+  so K1 is not triggered.
+* Added sources: Jiao et al. 2025 (Eur J Clin Pharmacol 81:309, PMID 39690247; abstract) documents heterogeneity in
+  counting unit, drug role and drug-name standardisation across 33 pregnancy DA studies; partial prior art for the
+  F03/F06/F07 observations as reporting findings (no recomputation). "Investigating the accuracy of the openFDA API
+  using FAERS" (snippet only; authors/year UNVERIFIED) is prior art for the topic of F06. See literature L20–L23.
+* Label kept as `OPEN_CONFIRMED_AS_OF_20261004` with the qualifier "search and abstract level". Pre-committed
+  downgrade: if §12 step 11 (Khouri 2021 J Clin Epidemiol full text, faers preprint replication section, forward
+  citation chase of READUS-PV and Jiao 2025) is not finished in the next run on this lead, F01 becomes
+  `OPENNESS_UNCONFIRMED` and the ladder returns to 0.
+
 ## Promotion
 Not promoted.

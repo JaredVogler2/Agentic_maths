@@ -31,3 +31,17 @@ negative results), commits, CI runs, and what is next.
 - Decision: KEEP_SCOUTING (see deep_dive.md §5). Ladder 0 → 1.
 - Next: §12 step 11 full texts and citation chase; PREREGISTRATION v2; full-window P2 build; owner decision on a
   pharmacovigilance co-author.
+- Integrator (same run, after red team RT01, ~06:25 UTC):
+  - RT01 verdict was SURVIVES_WITH_CORRECTIONS. It found 0 numeric mismatches: awk P2 55/55, stats 32/32, openFDA
+    9/9, sample redraw identical. Its independent search found no collision.
+  - Applied C1: verified Table 4 of 40115262 in the PMC XML and corrected the screening log. No numeric change.
+  - Applied C2: computed the pre-registered M5 independently in exact rationals
+    (`verification/integrator/m5_exact_interval.py`, 100 evaluations). The result is new finding F07. Osilodrostat:
+    D = 1,078 is compatible 0/20, D = 3,744 is compatible 20/20 (PRR form). Upadacitinib's own margins are compatible
+    0/5. Added calibration ratios ×1.018, ×1.075 and ×1.56 to F05.
+  - Applied C3: restated the pilot headline as new finding F08. S3.2 and S3.4 are now NOT_EVALUABLE.
+  - Applied C4: disclosed the deviations from the lead statement.
+  - Applied C5: fixed stale caveats and the significance evidence. Added sources L20–L23.
+  - Added "## Red team" notes to F01–F06. Wrote `red_team/INTEGRATOR_RESPONSE_20261004.md`.
+  - Labels unchanged. Ladder stays 1. A downgrade of F01 is pre-committed if step 11 is not done next run.
+  - Final decision: KEEP_SCOUTING. build_index.py reports OK.

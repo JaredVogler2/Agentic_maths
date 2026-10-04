@@ -23,7 +23,8 @@ insufficiency, Decreased appetite; window 2004Q1–2024Q3; primary suspect; FDA 
 
 ## Verification
 ROR/CI cross-checked with scipy for all 32 P1 rows (`verification/verify_stats_scipy.out`). The implied-table fit is
-numerical (least squares on printed, rounded values); the drug total is well identified through the CI width, the
+numerical (least squares on printed, rounded values); the drug total was described here as identified through the CI width; RT01 showed (and F07 confirms in exact
+arithmetic) that the PRR/ROR ratio is what pins it down, the CI being only weakly informative. The
 event total and N are weakly identified and not used.
 
 ## Novelty
@@ -37,6 +38,16 @@ EBGM parts of the paper's signal criterion were not recomputed (Amendment A1.4).
 ## Provenance
 claude/jolly-faraday-koc9k0, 2026-10-04. `python3 work/A2_P1_openfda/p1_openfda.py primary,wide` then
 `python3 work/A3_agreement/agreement.py ../A2_P1_openfda/p1_counts.csv p1_agreement.csv` (from work/A3_agreement).
+
+## Red team
+Source: `red_team/RT01_20261004.md` (verdict SURVIVES_WITH_CORRECTIONS); integrator response `red_team/INTEGRATOR_RESPONSE_20261004.md`.
+* C2: the unit inference survives and is strengthened. Pre-registered M5 (F07, exact rationals, interval form):
+  with the paper's 1,078 reports as drug total, the printed ROR implies a PRR incompatible with the printed PRR for
+  5/5 rows at every N in 12M–60M (0/20 compatible; predicted PRR about 3–10% low, e.g. Nausea 2.89 vs 3.10); with the
+  paper's 3,744 AEs as drug total, 20/20 compatible.
+* C3: the single REPRODUCED class (S2.3, Nausea) is fortuitous: P1 counts reports with any role, the paper counts
+  report–PT rows with PS role, and r_ROR = 1.226 is just inside the 1.25 bound. It is not evidence of reproduction.
+* Prior art: Jiao et al. 2025 (L20) documents counting-unit heterogeneity as a reporting finding.
 
 ## Promotion
 Not promoted.

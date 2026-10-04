@@ -47,5 +47,19 @@ claude/jolly-faraday-koc9k0, 2026-10-04. From work/A4_P2_ascii: `python3 p2_asci
 2019Q3,...,2024Q1 UPADACITINIB S5.1,S5.2,S5.3,S5.4,S5.5 "colitis ulcerative|crohn's disease|inflammatory bowel disease"`
 (raw files from fis.fda.gov, hashes in zips.sha256).
 
+## Red team
+Source: `red_team/RT01_20261004.md` (verdict SURVIVES_WITH_CORRECTIONS); integrator response `red_team/INTEGRATOR_RESPONSE_20261004.md`.
+* C2 (pre-registered M5, computed in F07): the paper's own Table 1 margins (N = 7,037,004 reports; 37,822 PS
+  upadacitinib reports; 1,917 IBD reports) do not reproduce its printed statistics: with D = 1,917 or D = 37,822 the
+  PRR implied by the printed ROR is incompatible with the printed PRR for 5/5 rows each (exact interval check; e.g.
+  S5.2 predicted 68.24–68.25 vs printed 69.39). The printed statistics therefore do not come from the paper's own
+  fourfold table, consistent with row-level counting.
+* Calibration against the paper's own margins: P2 N 7,162,248 vs 7,037,004 (×1.018); P2 PS upadacitinib 40,648
+  vs 37,822 (×1.075); P2 IBD 2,982 vs 1,917 (×1.56). Window and deduplication explain at most ≈×1.08, so the
+  remaining exposure gap sits mainly in indication matching, not in dedup scope (listed above as an untested
+  candidate; now unlikely to be the main driver).
+* C3: under P1 the five S5.x signals were run without the paper's IBD cohort by pre-registered design (A1.5); the
+  P1 ROR gap ×0.08–0.47 is a design difference, not evidence about the paper.
+
 ## Promotion
 Not promoted.

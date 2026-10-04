@@ -38,5 +38,20 @@ A v2 protocol for the full study must: normalise ingredients (salt stripping + w
 ## Provenance
 claude/jolly-faraday-koc9k0, 2026-10-04. Private.
 
+## Red team
+Source: `red_team/RT01_20261004.md` (verdict SURVIVES_WITH_CORRECTIONS); integrator response `red_team/INTEGRATOR_RESPONSE_20261004.md`.
+* C1 (screening error): paper 40115262 does have a qualifying PT table (Table 4: N, ROR (95% CI), IC, EBGM per PT for
+  BSZ and CD), confirmed by the integrator in the PMC XML (PMC11922873, efetch 2026-10-04). Amendment A1.1 (signals
+  from Results text) was invoked in error. The first 5 drug–PT cells of Table 4 in row-major order are exactly
+  S3.1–S3.5, so no number changes. `work/A1_pilot/screening_log.csv` is corrected in place, with a note. The v2
+  protocol must say whether a table row with two drug columns is one signal or two.
+* C4 (deviations of the pilot from the lead's frozen statement; allowed for a pilot, now disclosed): (1) the lead
+  says "recent (2023–2026)" papers, the pilot sampling frame is 2025 only; (2) the lead says signals are recomputed
+  "from the public FAERS quarterly files under two or more independent pipelines", but the headline paper-vs-pipeline
+  comparison uses P1 (openFDA) only; P2 (quarterly files) was compared with a paper for 5 signals only, exploratorily
+  (Amendment 2). Pre-registered metric M5 (internal consistency) was skipped by discovery; computed now in F07.
+* The pre-registration timestamps are self-recorded (hash + mtime written by the agent); nothing anchors them
+  externally before the orchestrator's commit. Already disclosed above.
+
 ## Promotion
 Not promoted.

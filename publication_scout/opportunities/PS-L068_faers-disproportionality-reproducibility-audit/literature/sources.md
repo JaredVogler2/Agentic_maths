@@ -49,3 +49,11 @@ metadata only. No copyrighted full texts are stored here.
 | 40115262 | PMC11922873 | Front Pharmacol 2025, benserazide vs carbidopa motor complications, doi:10.3389/fphar.2025.1529932 | included |
 | 40888754 | PMC12629535 | Oncologist 2025, ADC-associated ILD, doi:10.1093/oncolo/oyaf228 | excluded (E2) |
 | 40008128 | PMC11851071 | Front Pharmacol 2025, upadacitinib in IBD, doi:10.3389/fphar.2025.1436183 | included |
+
+## Added by integrator after red_team/RT01 (2026-10-04)
+| id | source | type | level (access 2026-10-04) | relevance |
+|---|---|---|---|---|
+| L20 | Jiao XF, Zhang Z, ... Zhang L. The quantity, reliability, transparency, reporting, and interpretation of pharmacovigilance signal detection studies in pregnancy: a meta-epidemiological study. Eur J Clin Pharmacol 2025;81(2):309-319, doi:10.1007/s00228-024-03790-7, PMID 39690247 (author list abbreviated as in RT01; not re-read by integrator) | peer reviewed | ABS (via RT01 PubMed efetch) | 33 studies; reports heterogeneity in data processing (population restriction, comparator, drug-name standardisation, drug role, counting unit). Partial prior art for the F03/F06 "unit / role / naming" observations as a reporting finding; no recomputation |
+| L21 | "Investigating the accuracy of the openFDA API using the FDA Adverse Event Reporting System (FAERS)" (ResearchGate 282199989) | unknown | SN only (page 403); authors and year UNVERIFIED | direct prior art for the topic of F06 (openFDA vs FAERS files); must be read before F06 is used anywhere |
+| L22 | Khouri C, Fusaroli M, Joshi N, Salvo F, Bate A, Pariente A, Raschi E, et al. Zenodo record 17116885 (14 Sep 2025), preprint of L19 | preprint | FTS (RT01 WebFetch summary) | per the summary, no systematic recomputation; same group, competition risk |
+| L23 | Annals of Pharmacotherapy 2025 letter and reply on a TMP/SMX FAERS study (PMC12541101) | letter | FTS (RT01) | single-paper critique; no recomputation |

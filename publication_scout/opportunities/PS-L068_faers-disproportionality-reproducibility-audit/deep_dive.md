@@ -47,9 +47,15 @@ threads (`work/A4_P2_ascii/`, ~15–20 s per 4-quarter run), agreement in exact 
 
 Results (details in findings F03–F06):
 * Paper vs P1 (full paper windows, 15 signals): REPRODUCED 1, QUALITATIVELY_REPRODUCED 14, NOT_REPRODUCED 0,
-  UNDER_SPECIFIED 0. Threshold agreement 15/15 is uninformative (the rule picked the strongest signals, F02);
+  UNDER_SPECIFIED 0 (raw pre-registered classes). Restated after red_team/RT01 C3 (F08): 15/15 threshold agreement
+  is uninformative; the 1 strict match is fortuitous (unit mismatch); 2/15 are not evaluable (exposure mismatch,
+  carbidopa); 5/15 were run without the paper's IBD cohort by design. Threshold agreement is uninformative because
+  the rule picked the strongest signals (F02);
   magnitudes: paper 40773444 a-ratio 1.07–1.19, ROR-ratio 1.23–1.31; paper 40115262 a-ratio 0.06–4.86, ROR-ratio
   0.90–2.70; paper 40008128 a-ratio 2.0–10.75, ROR-ratio 0.10–0.45.
+* Pre-registered M5 (F07, computed by the integrator after RT01 C2, exact rationals): osilodrostat D = 1,078 reports
+  is PRR-incompatible with the printed statistics 0/20, while D = 3,744 AEs is compatible 20/20. Upadacitinib's own
+  Table 1 margins are compatible 0/5.
 * Implied-table inference (exploratory): two papers' printed a/ROR/CI/PRR/chi-square imply report–PT rows as the
   contingency unit (implied drug totals ≈ their AE counts, not their report counts).
 * Pipeline vs pipeline on the same 4 quarters (F06): for single-ingredient drugs, openFDA (receiptdate) and ASCII
@@ -65,7 +71,7 @@ Results (details in findings F03–F06):
 | criterion | score | evidence |
 |---|---|---|
 | Novelty opportunity | 3 | No sampled multi-paper recomputation audit found in ~10 web and 3 PubMed searches (F01), but step 11 full-text checks are open and the topic is visible. |
-| Significance / impact if correct | 3 | A reproduction study that changes cited numbers (brief §8.2 scale 3); the pilot already shows ROR differences of ×0.1–×2.7 against published values for 2 of 3 papers. |
+| Significance / impact if correct | 3 | A reproduction study that changes cited numbers (brief §8.2 scale 3). Corrected after RT01 C5: like-for-like ROR gaps are ×1.28–1.31 (osilodrostat) and ×0.58–1.42 (upadacitinib with the paper's cohort, exploratory P2). The wider ×0.1–2.7 range came mostly from P1 design mismatches. M5 (F07) shows that 2 of 3 papers' statistics do not fit their own printed margins. |
 | Agent comparative advantage (§5) | 4 | Levers 2 and 4: one pipeline recomputes a signal in seconds (P2 4-quarter run 15–20 s) while the field publishes hundreds of unrecomputed FAERS papers a year. |
 | Verification strength | 4 | Counts are integers from public files, re-derived by an independent implementation with 0/48 mismatches; ROR is an exact rational. |
 | Compute feasibility | 4 | 6 quarters (400 MB zipped) processed in seconds on 2 threads; the full 2004–2025 history (~90 quarters, ~6 GB zipped) is a one-day, checkpointed job. |
@@ -106,3 +112,28 @@ K2 under the v2 protocol, fewer than 1 in 4 screened papers is includable, or fe
 be run under P2 → PARK (infeasible at scale).
 K3 the owner declines to seek a domain co-author → PARK for track P; consider track O (open pipeline release) only.
 K4 full-window P2 cannot be built within 2 runs on this machine → PARK.
+
+## 6. Red team and final decision (integrator, 2026-10-04)
+Red team RT01 (`red_team/RT01_20261004.md`) gave the verdict SURVIVES_WITH_CORRECTIONS.
+* All numbers stand: awk P2 55/55, awk stats 32/32, openFDA re-query 9/9, sample redraw identical.
+* Its independent collision search found no collision.
+* Corrections applied:
+  - C1: the screening log for 40115262 now cites Table 4; no numeric change.
+  - C2: the pre-registered M5 was computed (F07, verified independently of RT01's code).
+  - C3: the headline was restated (F08) and S3.2/S3.4 reclassified as NOT_EVALUABLE.
+  - C4: the deviations from the lead statement are disclosed (F02, STATUS).
+  - C5: stale caveats and the significance evidence were fixed.
+  - New sources L20–L23 were added.
+* No refutation was rejected; the integrator's response is in `red_team/INTEGRATOR_RESPONSE_20261004.md`.
+* Scores are unchanged. Significance stays 3: the impact evidence is now narrower, but M5 adds a cheap and
+  falsifiable route.
+
+Reasons:
+* Not GO: novelty step 11 is unfinished; there is no reproduced baseline; the v2 protocol is unwritten; and the
+  co-author question (K3) is open.
+* Not PARK or KILL: no kill criterion has fired, and the pilot found attributable, verifiable divergences, including
+  internal inconsistencies in 2 of 3 papers (F07).
+* Pre-committed: if step 11 is not done in the next run on this lead, F01 becomes OPENNESS_UNCONFIRMED and the ladder
+  goes to 0.
+
+**Final decision: KEEP_SCOUTING** (ladder 1, label `OPEN_CONFIRMED_AS_OF_20261004` at search and abstract level).

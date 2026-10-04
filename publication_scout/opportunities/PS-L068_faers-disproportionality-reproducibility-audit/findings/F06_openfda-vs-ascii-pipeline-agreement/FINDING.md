@@ -46,5 +46,13 @@ differ from FAERS quarter membership (version receipt); openFDA snapshot last_up
 ## Provenance
 claude/jolly-faraday-koc9k0, 2026-10-04. From work/A3_agreement: `python3 pipeline_compare.py`.
 
+## Red team
+Source: `red_team/RT01_20261004.md` (verdict SURVIVES_WITH_CORRECTIONS); integrator response `red_team/INTEGRATOR_RESPONSE_20261004.md`.
+* RT01 confirmed the indication-restriction multiplier exactly (1.95, 3.20, 4.45, 4.64, 5.07) and re-derived all P2
+  counts behind this finding with independent awk code (55/55 integers), sharing the same reading of the FDA dedup
+  rules (independent in code, not in specification).
+* Prior art for the topic: "Investigating the accuracy of the openFDA API using FAERS" (L21, snippet only,
+  authors/year UNVERIFIED) and openFDA/OpenVigil caveats. Any novelty statement for F06 waits until L21 is read.
+
 ## Promotion
 Not promoted.
