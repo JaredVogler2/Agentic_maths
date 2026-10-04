@@ -1,0 +1,22 @@
+C  v=0.347738726  slack(i)=2.806e-02  slack(ii)=9.999e-10
+D  v=0.427585999  slack(i)=5.915e-02  slack(ii)=1.000e-09
+E  v=0.564769383  slack(i)=1.234e-01  slack(ii)=1.001e-09
+F  v=1.551590525  slack(i)=5.426e-01  slack(ii)=1.000e-09
+G  v=0.927751618  slack(i)=2.600e-01  slack(ii)=9.990e-10
+H  v=0.727224819  slack(i)=1.590e-01  slack(ii)=1.000e-09
+P  v=0.623838906  slack(i)=2.826e-01  slack(ii)=9.979e-10
+Q  v=0.362982234  slack(i)=1.367e-01  slack(ii)=9.999e-10
+R  v=0.234061378  slack(i)=6.310e-02  slack(ii)=1.000e-09
+S  v=0.299638819  slack(i)=9.986e-02  slack(ii)=9.998e-10
+T  v=0.283305451  slack(i)=8.913e-02  slack(ii)=1.000e-09
+U  v=0.486986728  slack(i)=1.929e-01  slack(ii)=9.987e-10
+Traceback (most recent call last):
+  File "/home/user/Agentic_maths/publication_scout/opportunities/PS-L048_klarner-constant-upper-bound/verification/check_cert_v1_preC1.py.txt", line 49, in <module>
+    Pz=ev(P[k],v,z); Tz=ev(trunc,v,z); Rz=ev(rhs[k],v,z)
+                                          ^^^^^^^^^^^^^^
+  File "/home/user/Agentic_maths/publication_scout/opportunities/PS-L048_klarner-constant-upper-bound/verification/check_cert_v1_preC1.py.txt", line 41, in ev
+    return Fr(str(sp.nsimplify(expr.subs({**{syms[k]:sp.Rational(val[k].numerator,val[k].denominator) for k in names}, zeta:sp.Rational(zv.numerator,zv.denominator)})))) 
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/fractions.py", line 115, in __new__
+    raise ValueError('Invalid literal for Fraction: %r' %
+ValueError: Invalid literal for Fraction: '5*2**(211/652)*3**(269/326)*5**(267/652)*7**(106/163)/882'

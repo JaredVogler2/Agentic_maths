@@ -1,0 +1,60 @@
+{
+  "id": "PS-L015",
+  "slug": "salbp-open-instances",
+  "title": "Close open SALBP-1 / SALBP-2 instances of the Otto et al. (2013) benchmark (n = 20..1000) and the Kramer et al. (2017) extensions",
+  "field": "Scheduling and sequencing; assembly-line balancing (SALBP-1, SALBP-2), benchmark closure",
+  "tracks": [
+    "P"
+  ],
+  "status": "parked",
+  "portfolio_role": "none",
+  "ladder_level": 2,
+  "label": "REPRODUCED_BASELINE",
+  "created": "2026-10-04",
+  "updated": "2026-10-04",
+  "origin": "lead",
+  "next_gate": "PARKED (track-P gate: comparative advantage 1). Reopen only if the owner obtains per-instance results (PrecPack repo / 2014 and 2024 supplements) AND a new certified lower-bound idea raises the LB on >= 5 of 20 unproved Otto-1000 instances within 1 CPU-hour each; kill criteria K1-K3 in STATUS.md.",
+  "canonical_paths": [],
+  "findings": [
+    {
+      "id": "F01",
+      "slug": "openness-and-competition-gate",
+      "label": "OPEN_CONFIRMED_AS_OF_20261004",
+      "path": "findings/F01_openness-and-competition-gate/FINDING.md",
+      "summary": "At most about 175 of 525 Otto-1000 SALBP-1 instances lack a published optimality proof (best single-method count 350, BBR14/Li 2020; PrecPack 306; Pereira 2015 also names 175 open); no per-instance list reachable; active competitors PrecPack (2026-09) and massively parallel DIDP (ZIB 26-03, 2026-04)",
+      "title": "Openness and competition gate for SALBP-1/2 Otto-benchmark closure",
+      "date": "2026-10-04"
+    },
+    {
+      "id": "F02",
+      "slug": "baseline-reproduced-two-solvers",
+      "label": "REPRODUCED_BASELINE",
+      "path": "findings/F02_baseline-reproduced-two-solvers/FINDING.md",
+      "summary": "20 Otto instances (n=20,100): CP-SAT and public BBR agree on all 16 common optima; 40 assignments checked independently; 83/83 negative controls rejected",
+      "title": "Known Otto optima reproduced with two solvers and an independent checker",
+      "date": "2026-10-04"
+    },
+    {
+      "id": "F03",
+      "slug": "otto-2013-open-list-stale",
+      "label": "VERIFIED_FINITE_RESULT",
+      "path": "findings/F03_otto-2013-open-list-stale/FINDING.md",
+      "summary": "2013 xlsx flags 4/170/339 open at n=20/100/1000; the 4 flagged n=20 instances solve in <0.5 s to 15,13,13,14 (two solvers)",
+      "title": "The only public per-instance Otto table (2013 xlsx) is stale",
+      "date": "2026-10-04"
+    },
+    {
+      "id": "F04",
+      "slug": "otto1000-26-bbr-20min-no-closure",
+      "label": "INFEASIBLE_WITH_CURRENT_RESOURCES",
+      "path": "findings/F04_otto1000-26-bbr-20min-no-closure/FINDING.md",
+      "summary": "BBR-bt exhausted 2e7 states after 428 CPU-s; LB 515 unchanged; claimed 531 not certified; checked assignment 540",
+      "title": "Public BBR (20-minute budget) does not close Otto instance_n=1000_26",
+      "date": "2026-10-04"
+    }
+  ],
+  "last_worked_at": "2026-10-04",
+  "work_blocks": 1,
+  "selection_count": 1,
+  "last_selection": "deep dive 2026-10-04 (claude/jolly-faraday-ydip6g)"
+}
