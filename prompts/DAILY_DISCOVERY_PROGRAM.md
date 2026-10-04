@@ -78,7 +78,7 @@ candidate in each of these newly explicit areas: advanced physics, nuclear physi
 quantum chemistry, quantum physics, quantum computing, advanced engineering and abstract/foundational sciences.
 A literature list alone does not satisfy the bootstrap. Each area needs a candidate with an executable validation
 path, a documented novelty kill, or a documented reason the sampled subarea does not yet yield an agent-sized target.
-This bootstrap seeds the eligible pool; it does **not** give those leads a permanent ranking advantage once admitted.
+This bootstrap seeds the eligible pool; it does **not** give those leads a permanent ranking advantage once admitted. Track completion in `publication_scout/NEW_DOMAIN_BOOTSTRAP.md`; every scheduled scout/deep-dive that touches one of these domains updates that file in the same PR.
 
 **Domain diversity is a constraint, not a ranking bonus.** Within the eligible pool, §8.3's randomized,
 starvation-protected opportunity selection still governs scheduled work. Do not replace it with deterministic
@@ -2064,7 +2064,9 @@ computing, quantum chemistry, nuclear physics, nuclear chemistry/radiochemistry,
 abstract/foundational sciences in addition to the existing mathematics, chemistry, energy, photonics, computing and
 natural-science portfolio. Apply the v1.5 seven-day new-domain coverage bootstrap until it is complete; thereafter use
 the normal randomized, starvation-protected rotation. Nuclear work is limited to safe peaceful theoretical,
-computational, observational and safety-oriented questions under §0.1/§3. In this block: integrate stranded program branches first (§1 Step 0); claim your work in your
+computational, observational and safety-oriented questions under §0.1/§3.
+
+In this block: integrate stranded program branches first (§1 Step 0); claim your work in your
 plan commit subject and leave work claimed by a live run alone; take your role per §1 Step 2 (the role furthest behind
 its §16.1 share, finish slot first within its share, high-ceiling lane included; an open high-value signal takes the
 runs of the shares §9.6 gives it, never a discovery run); check novelty before spending more than about 1 CPU-hour
