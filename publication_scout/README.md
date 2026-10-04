@@ -34,6 +34,7 @@ place through `canonical_paths`; it is never moved when CI, manifests or Lean bu
 | `HUMAN_INPUT.md` | the owner's decisions and feedback |
 | `HUMAN_HANDOFF_POLICY.md` | guarded autonomous expert outreach, reply, authorship-integrity and escalation policy |
 | `CONTACT_LEDGER.csv` | global cross-project researcher contact/follow-up/do-not-contact ledger |
+| `email_bot/` | Titan IMAP/SMTP transport; outbound queue plus strict tracked-thread inbound gate (never a general inbox agent) |
 | `DAILY_REPORTS/`, `WEEKLY_REVIEWS/` | one report per day, one review per week |
 | `REPO_LESSONS.md` | reusable methods, infrastructure and failure lessons from both earlier repositories |
 | `SEARCH_LOG.md` | every literature/web search: date, query or source, what was read, outcome |
