@@ -1,6 +1,6 @@
-# F01 Full-history version of the van den Berg–Ermakov comparison: p_c^site(Z^2) ≥ 0.556788 (computer-certified, proof draft)
+# F01 Full-history van den Berg–Ermakov comparison: p_c^site(Z^2) ≥ 0.556788 (computer-certified candidate)
 
-Opportunity: PS-L046 · Date found: 2026-10-03 · Label: `PROOF_DRAFT` · Track(s): P
+Opportunity: PS-L046 · Date found: 2026-10-03 · Label: `INDEPENDENTLY_VERIFIED_CANDIDATE` · Track(s): P
 
 ## Claim
 For independent site percolation on the square lattice Z^2,
@@ -8,10 +8,11 @@ For independent site percolation on the square lattice Z^2,
   **p_c^site(Z^2) ≥ 0.556788** (certified at p = 443212/10^6, i.e. 1 − p = 0.556788; safer margin 0.55678 at
   p = 44322/10^5, min slack 1.6·10^-5),
 
-improving van den Berg–Ermakov (1996), whose method gives exactly 0.5560829 (F02). Status: a computer-assisted
-**proof draft**. The finite part is checked in exact rational arithmetic. The reduction from the theorem to that
-finite check is a short argument written by the agent; no human has reviewed it. The method's own optimum is
-0.5567880904 (F03), so this is the most the full-history version can give.
+improving van den Berg–Ermakov (1996), whose method gives exactly 0.5560829 (F02). Status: a computer-assisted theorem candidate. The finite certificate is checked in exact rational arithmetic and
+was independently reimplemented by the red team. The complete reduction is written in `PROOF_reduction.md` and
+survived a 2026-10-04 hostile referee after two write-up defects were repaired. No human probabilist has reviewed it.
+F03's 0.5567880904 is an observed ceiling of the abstract single-parent box model, not a proved ceiling for every
+single-parent construction on the actual lattice.
 
 Gain over the record: +0.000788 over the stated 0.556 and +0.000705 over the method's true value 0.5560829.
 Numerically p_c ≈ 0.5927460 (search snippets quote 0.59274605079210(2) from the graph-polynomial method, attributed
@@ -62,15 +63,17 @@ to Jacobsen; UNVERIFIED_FROM_MEMORY), so the gap shrinks from 0.0367 to 0.0360.
 * The model conventions are validated by F02: the same ε-adjacency reproduces all 13 table entries of vdBE to 6
   digits. Negative control: deleting the diagonal edges of L makes the vdBE check fail (`work/neg_control_eta.out`,
   slack −0.0657).
-* Caveat: every check here was done by agents in one session, so the checks are correlated. The reduction in step 2
-  needs an independent written proof and a review by a percolation expert.
+* Caveat: all verification remains AI-mediated. The exact certificate has a separately written red-team implementation,
+and the complete reduction has an independent hostile internal review, but a percolation expert should still review
+the adaptive-history and coupling lemmas.
 
 ## Novelty
 Searched on 2026-10-03; see `../../literature/SOURCES.md` and `../../deep_dive.md` §2. No rigorous lower bound
 above 0.556 was found. The upper-bound work (Wierman 1995; Oberly–Wierman 2024/25) is upper bounds only. Riordan–
 Walters 2007 and BBW give confidence intervals, not bounds. Georgakopoulos–Panagiotis 2021 gives Z^3 only, and
-Virchenko–Cherkashin 2025 gives 0.34–0.38. The forward-citation list of vdBE could not be checked (OpenAlex and
-Semantic Scholar were rate-limited), so this is an open red-team item.
+Virchenko–Cherkashin 2025 gives 0.34–0.38. A refreshed 2026-10-04 search found no collision; Oberly–Wierman's 2024 bounds article explicitly describes the
+0.556 lower bound as unchanged since 1996 while improving the upper bound. A full MathSciNet/zbMATH/Google-Scholar
+forward-citation audit remains a human bibliography gate; see `../../literature/NOVELTY_AUDIT_2026-10-04.md`.
 Novelty class (§10): new result (a small improvement of a published bound, by extending the published method).
 
 ## Caveats and open questions
@@ -87,4 +90,6 @@ Found by the agent session for PS-L046 on 2026-10-03 (Daily Discovery Program, a
 Reproduce with `cd work && python3 A2_certify_box.py 443212 1000000` (under 1 s). Disclosure status: private.
 
 ## Promotion
-Not promoted. This is the headline of PS-L046.
+Promoted internally to ladder level 7 on 2026-10-04 after the full reduction survived hostile review with fixes,
+the exact certificate remained independently reproduced, and the novelty audit found no collision. Not for external
+circulation until human probabilist and bibliography review.
