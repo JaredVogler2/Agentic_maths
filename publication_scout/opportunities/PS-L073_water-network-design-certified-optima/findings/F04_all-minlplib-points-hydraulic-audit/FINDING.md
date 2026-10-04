@@ -1,6 +1,6 @@
 # F04 — all six low-cost MINLPLib foss_poly_1 points fail exact fixed-design hydraulics; p4 positive control survives
 
-**Label:** INDEPENDENTLY_VERIFIED_CANDIDATE  
+**Label:** VERIFIED_FINITE_RESULT  
 **Date:** 2026-10-04
 
 The fixed-design hydraulic audit was extended from p7 to every MINLPLib `waternd_fosspoly1` point p1–p7. For each point, its discrete diameter vector x96–x153 was fixed and the 36 conservation equations plus 58 Hazen-Williams equations and reservoir head were solved to ~1e-14 residual.
