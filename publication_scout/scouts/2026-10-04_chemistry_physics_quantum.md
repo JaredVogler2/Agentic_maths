@@ -94,3 +94,8 @@ Highest immediate expected research value:
 
 ## Exclusions
 No energetic-materials/explosives optimization, wet-lab-only discovery, unsafe synthesis, or claims based only on simulation. Broad topics such as high-Tc mechanism and general 2D area laws were not promoted because they lack a one-run falsifiable stepping stone with strong agent comparative advantage.
+
+## Follow-up novelty corrections
+- PS-L106 remains open at the parent level, but the obvious linear/minimal-support and F4-linear stabilizer subclasses have already been exhausted in 2026 work. Therefore its first pilot must target a genuinely nonadditive/non-minimal-support ansatz; repeating linear-code search is rejected as prior art.
+- PS-L107 strengthened: the July 2026 paper reports random-state simulations in d=3 and d=5 with no contradiction, making a rigorous low-dimensional/restricted-family closure a natural agent-sized next step rather than another Monte Carlo sweep.
+- PS-L108 strengthened: current open-problem tracking records d<=183 from the conjugate random-channel ensemble and still asks for a practically computable explicit finite-dimensional pair. A useful first publication target is therefore an explicit certified pair, even without determining the exact threshold.
