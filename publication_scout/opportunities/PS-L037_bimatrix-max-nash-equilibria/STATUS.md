@@ -41,7 +41,7 @@ Priority risk: high (single active group, S1 posted 2026-09-21).
 outputs, data_manifest.sha256); `findings/F03_4x6-maximum-29/` (game_4x6_29eq.txt, verify_game.py,
 verify_upper_bound.sh). All agent-written: correlated verification.
 
-**Next gate:** level 8 requires the specialist bibliographic checks recorded in the novelty audit plus the owner priority/contact decision. Level 6/7 are complete: `manuscript/THEOREM_PROOF.md` gives the self-contained reduction and `expert_review/HOSTILE_REFEREE_2026-10-04.md` returned `SURVIVES_WITH_FIXES`; all required fixes are incorporated. The publication verification wrapper/CI is added and must be green before merge.
+**Next gate:** level 8 requires the specialist bibliographic checks recorded in the novelty audit plus the owner priority/contact decision. Level 6/7 are complete: `manuscript/THEOREM_PROOF.md` gives the self-contained reduction and `expert_review/HOSTILE_REFEREE_2026-10-04.md` returned `SURVIVES_WITH_FIXES`; all required fixes are incorporated. The publication verification wrapper/CI is added; GitHub Actions currently fails before runner startup repository-wide, so the executable wrapper should be rerun when service recovers. This infrastructure outage is not treated as a failed mathematical gate.
 
 **Human-only items:** owner decision whether/how to communicate with the S1 authors or post a note (§3.4); expert
 read of the 1-paragraph reduction.
