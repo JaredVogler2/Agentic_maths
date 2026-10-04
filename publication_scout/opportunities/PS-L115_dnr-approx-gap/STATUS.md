@@ -6,3 +6,9 @@ Exact integer spanning-tree evaluator implemented. Cycle family closed form prov
 
 ## 2026-10-04 freshness correction
 Wallisch et al. (arXiv:2607.07600) now prove APX-hardness for 1-DNR and an O(sqrt(n)) approximation for uniform resistances; September 2026 grid work also closes generic grid NP-hardness. Therefore generic 1-DNR/grid hardness is excluded from novelty. The surviving target is specifically **exact extremal integrality gaps for the chosen splittable quadratic relaxation**, with a certified parametric family if one exists.
+
+
+## 2026-10-04 F02 — explicit gap family
+Exact rational graph mining found a K_{2,2}-core family G_k with k leaves attached to the nonroot core vertex. A direct proof gives
+OPT_tree=(k+2)(2k+3), OPT_split=k^2+5k+5,
+so the splittable quadratic/electrical-flow relaxation has integrality gap tending to **2** from below. Exact checks k=0..8 agree. Promote to Level 3 PROOF_DRAFT, conditional on a full-text novelty check against Wallisch et al. 2026 and Gupta et al. 2022; abstract/search-level checks found their approximation/hardness results but did not expose this explicit gap-2 family.

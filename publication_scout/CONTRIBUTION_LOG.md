@@ -179,3 +179,6 @@ The owner's standing scheduled-run instruction triggered the run; randomized sta
 
 ## 2026-10-04 — latest discovery cohort completion sweep
 Owner requested immediate advancement of the newest discovery opportunities. AI-core independently re-derived PS-L111's singleton-collapse proof, performed current literature gates, identified the PS-L108 constructive-target prior-art collision, narrowed PS-L115, reconfirmed PS-L112 openness, and parked PS-L119's generic route. The owner supplied no mathematical result. No human review, external contact, public disclosure or invention claim.
+
+## 2026-10-04 — all-live recent opportunity continuation
+AI-core executed exact DNR graph/relaxation mining and derived/proved the PS-L115 G_k gap family; independently derived the PS-L111 fixed-parameter consequence. Owner directed continuation but supplied no mathematical result. Remaining candidates were held to their source/certificate gates rather than promoted on heuristic evidence. No external contact.

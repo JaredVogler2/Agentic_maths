@@ -298,3 +298,11 @@ Owner-directed sweep covered PS-L108–PS-L119 so feeder/card numbering ambiguit
 - PS-L114 remains KILL; PS-L117/118 remain PARK. PS-L109/110 remain feeder/intake records without promoted executable claims. PS-L113 remains active but cannot promote from a negative heuristic rank-25 search. PS-L116 remains gated on exact source-hypothesis reconstruction.
 Full audit: publication_scout/LATEST_COHORT_COMPLETION_2026-10-04.md.
 No external contact or invention disclosure.
+
+## All-live recent continuation — 2026-10-04
+Owner-directed pass over every recent non-killed opportunity.
+- PS-L115: NEW theorem candidate. Exact rational miner discovered G_k = K2,2 core plus k leaves at the nonroot core vertex. Proved OPT_tree=(k+2)(2k+3), OPT_split=k^2+5k+5, hence exact relaxation gap -> 2. Exact k=0..8 checks pass. Novelty remains conditional on full-text DNR audit.
+- PS-L111: derived rigorous FPT-by-number-of-species consequence from singleton characterization via fixed-dimensional ILP.
+- PS-L105/106/108/112/113/116 retain explicit falsifiable gates; no unsupported promotion.
+- PS-L117/118/119 remain PARKED under their reopen criteria.
+Full checkpoint: publication_scout/ALL_LIVE_RECENT_CONTINUATION_2026-10-04.md.
