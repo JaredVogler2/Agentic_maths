@@ -1,0 +1,56 @@
+{
+  "id": "PS-L037",
+  "slug": "bimatrix-max-nash-equilibria",
+  "title": "Maximum number of Nash equilibria of nondegenerate d x n bimatrix games for the smallest open sizes (4x6, 5x6, 6x6, 4xn)",
+  "field": "Algorithmic game theory / polytope combinatorics",
+  "tracks": [
+    "P"
+  ],
+  "status": "active",
+  "portfolio_role": "secondary",
+  "ladder_level": 4,
+  "label": "VERIFIED_FINITE_RESULT",
+  "created": "2026-10-04",
+  "updated": "2026-10-04",
+  "origin": "lead",
+  "next_gate": "Level 5: blind replication from the written statement (other model family or human) of the stable-set bound <= 30 over Firsching's 162,004 types; owner decision on priority (contact S1 authors / short note). Red team 2026-10-04 survived (red_team/RED_TEAM_2026-10-04.md). Kill if K1-K3 in STATUS.md trigger.",
+  "canonical_paths": [],
+  "findings": [
+    {
+      "id": "F01",
+      "slug": "openness-and-competition-gate",
+      "label": "OPEN_CONFIRMED_AS_OF_20261004",
+      "path": "findings/F01_openness-and-competition-gate/FINDING.md",
+      "summary": "Before this run only d<=3, n x n (n<=5) and 4x5=17 were settled; 4x6 in [29,33]; Conjecture 16 predicts 29; single-group active race (S1 posted 2026-09-21)",
+      "title": "Openness and competition gate: 4x6, 4xn, 5x6, 6x6 maxima",
+      "date": "2026-10-04"
+    },
+    {
+      "id": "F02",
+      "slug": "baselines-reproduced",
+      "label": "REPRODUCED_BASELINE",
+      "path": "findings/F02_baselines-reproduced/FINDING.md",
+      "summary": "Two exact enumerators reproduce 7, 15, 13 (S1 eq.7), cyclic 15/17/29/31/47/75; stable-set maxima 16 (3 types, 8 facets) and 20 (39 types, 9 facets) as in S1",
+      "title": "Published equilibrium counts and stable-set statistics reproduced",
+      "date": "2026-10-04"
+    },
+    {
+      "id": "F03",
+      "slug": "4x6-maximum-29",
+      "label": "VERIFIED_FINITE_RESULT",
+      "path": "findings/F03_4x6-maximum-29/FINDING.md",
+      "summary": "Stable-set bound <= 30 for all 162,004 simple 4-polytopes with 10 facets (CP-SAT + SAT; red team: exact GMP facets + solver-free pair test, 162,004 distinct types); explicit nondegenerate game with 29; conditional on S2 Thm 3 and Firsching's classification count; red team SURVIVES",
+      "title": "Nondegenerate 4x6 games have at most 29 Nash equilibria, attained",
+      "date": "2026-10-04"
+    },
+    {
+      "id": "F04",
+      "slug": "three-4polytopes-attain-bound-30",
+      "label": "OBSERVED_PATTERN",
+      "path": "findings/F04_three-4polytopes-attain-bound-30/FINDING.md",
+      "summary": "i190611, i202437, i242395 (the last is C4(10)^Delta), checked over all types incl. 30-31 facets by red team; whether the other two support 29 equilibria is open",
+      "title": "Exactly three simple 4-polytopes with 10 facets reach stable-set bound 30",
+      "date": "2026-10-04"
+    }
+  ]
+}
