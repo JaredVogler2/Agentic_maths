@@ -1,0 +1,1542 @@
+                                            THE SMALLEST BIMOLECULAR MASS ACTION REACTION NETWORKS
+                                                     ADMITTING ANDRONOV–HOPF BIFURCATION
+
+
+
+
+                                                                                        MURAD BANAJI
+arXiv:2207.04971v3 [math.DS] 15 Jan 2023
+
+
+
+
+                                                  Department of Design Engineering and Mathematics, Middlesex University London
+
+
+
+
+                                                                                         BALÁZS BOROS
+
+
+                                                                     Department of Mathematics, University of Vienna
+
+
+                                                  Abstract. We address the question of which small, bimolecular, mass action chemical reaction
+                                                  networks (CRNs) are capable of Andronov–Hopf bifurcation (from here on abbreviated to “Hopf
+                                                  bifurcation”). It is easily shown that any such network must have at least three species and at
+                                                  least four irreversible reactions, and one example of such a network with exactly three species and
+                                                  four reactions was previously known due to Wilhelm. In this paper, we develop both theory and
+                                                  computational tools to fully classify three-species, four-reaction, bimolecular CRNs, according to
+                                                  whether they admit or forbid Hopf bifurcation. We show that there are, up to a natural equiva-
+                                                  lence, 86 minimal networks which admit nondegenerate Hopf bifurcation. Amongst these, we are
+                                                  able to decide which admit supercritical and subcritical bifurcations. Indeed, there are 25 networks
+                                                  which admit both supercritical and subcritical bifurcations, and we can confirm that all 25 admit a
+                                                  nondegenerate Bautin bifurcation. A total of 31 networks can admit more than one nondegenerate
+                                                  periodic orbit. Moreover, 29 of these networks admit the coexistence of a stable equilibrium with
+                                                  a stable periodic orbit. Thus, fairly complex behaviours are not very rare in these small, bimolec-
+                                                  ular networks. Finally, we can use previously developed theory on the inheritance of dynamical
+                                                  behaviours in CRNs to predict the occurrence of Hopf bifurcation in larger networks which include
+                                                  the networks we find here as subnetworks in a natural sense.
+
+
+
+
+                                                                                        1. Introduction
+
+
+                                           1.1. Oscillation in chemical reaction networks. Chemical reaction networks (CRNs) are in-
+                                           teresting from both a practical and a theoretical point of view. They are central to many models
+                                           in biology, and also play an important role in other areas of science and engineering. A number of
+                                           powerful results, both classical and more recent, tell us about features of the dynamics of a CRN
+                                           based on its combinatorial structure.
+                                             Key words and phrases. chemical reaction networks, bimolecular networks, Hopf bifurcation, Bautin bifurcation.
+                                             BB’s work was supported by the Austrian Science Fund (FWF), project P32532.
+                                                                                                   1
+2   THE SMALLEST BIMOLECULAR MASS ACTION CRNS ADMITTING ANDRONOV–HOPF BIFURCATION
+
+Oscillation in CRNs has been of great interest at least since the pioneering experimental work of
+Belousov and Zhabotinsky [1, 2] in the 1950s and 1960s. However, the mathematical techniques
+available for determining whether a given CRN admits a (nonconstant) periodic orbit tend to be
+more limited than those for determining the number and nature of its equilibria. Nevertheless,
+there is a considerable theoretical literature on oscillation in CRNs. Papers include both those
+using analysis and numerics to study particular classes of networks of practical importance ([3, 4,
+5, 6, 7, 8, 9, 10] are just a few of many examples); and those providing more general conditions
+which rule out or guarantee oscillation (examples include the original results of deficiency theory
+[11] and more recent work such as [12, 13, 14, 15, 16, 17]).
+
+Hopf bifurcation provides a natural sufficient condition for oscillation, and consequently figures
+often in the work referenced above. Determining the capacity of a network for Hopf bifurcation
+is essentially a local problem, and potentially more tractable than other approaches to finding
+oscillation. Although still often challenging, the powerful machinery of bifurcation theory is at our
+disposal.
+
+Here we concern ourselves with finding the smallest bimolecular CRNs capable of Hopf bifurcation.
+By this we mean bimolecular networks having fewest species and reactions amongst all bimolecular
+networks admitting Hopf bifurcation; but we note that alternative characterisations of minimality
+are possible. This is discussed further in Section 1.2 below.
+
+By applying a range of different approaches, we are able to write down all bimolecular CRNs which
+are of minimal size in the above sense and admit Hopf bifurcation. We are also able to find which
+of these networks admit bifurcations of higher codimension, and prove the existence of more than
+one periodic orbit in several of these networks.
+
+Some of the techniques and symbolic computations we use to analyse small networks in this paper
+rapidly grow in complexity with network size. However, results on small networks can naturally
+be combined with inheritance results, such as those gathered and developed in [18], which tell us
+under what circumstances dynamical behaviours including oscillation in a CRN can be inferred
+from an analysis of its subnetworks. In the concluding section we illustrate how the results of
+this paper can be combined with inheritance results to make predictions about Hopf bifurcation in
+larger networks.
+
+
+1.2. Outline of the results. We first present the main results informally, with more precise
+statements and definitions to follow later.
+
+A key feature of any reaction network is its rank, namely, the dimension of the linear subspace
+spanned by its reaction vectors. Given a CRN of rank r, all nontrivial dynamics (if any), occurs
+on invariant sets of dimension at most r. For this reason, it is trivial that any autonomous ODE
+model of a CRN satisfying conditions for uniqueness of solutions, and with rank less than 2, cannot
+have a nonconstant periodic orbit, and hence is incapable of nondegenerate Hopf bifurcation.
+
+Our interest here is in CRNs with mass action kinetics and which admit nondegenerate oscillation,
+namely periodic orbits which have exactly one Floquet multiplier equal to 1 relative to their sto-
+ichiometric class (see [17, Section 2] for more detail). There are many examples of rank-2 mass
+action CRNs admitting nondegenerate oscillation [19, 20, 21, 22, 23, 24]; however if we restrict
+    THE SMALLEST BIMOLECULAR MASS ACTION CRNS ADMITTING ANDRONOV–HOPF BIFURCATION                     3
+
+attention to bimolecular CRNs, which are often regarded as physically more realistic [25], then the
+possibilities are more limited.
+
+While rank-2, bimolecular, mass action CRNs can admit periodic orbits, with well-known examples
+such as the Lotka reactions (see Remark 4.3) and the Ivanova reactions, from the proof of Theorem 6
+in [24] we can conclude that Hopf bifurcation is ruled out in these systems (see also [26, 27]).
+
+As a result, the smallest bimolecular mass action networks admitting Hopf bifurcation must have at
+least three species and rank at least three. They must also have at least four (irreversible) reactions
+by easy arguments to follow later (see Lemma 2.3). Consequently, the study of Hopf bifurcation in
+bimolecular mass action CRNs begins with networks involving 3 species and 4 irreversible reactions
+and having rank 3. We will refer to such networks as (3, 4, 3) networks.
+
+At this point we remark that Wilhelm and Heinrich [28, 29] used a somewhat different notion
+of “smallest” when studying a small bimolecular CRN admitting Hopf bifurcation: they gave
+minimality of the number of quadratic terms in the mass action ODEs higher importance than
+minimality of the number of reactions. The CRN they studied included five chemical reactions on
+three chemical species and consequently does not fall amongst those we focus on here; however the
+resulting differential equations included only one quadratic term which is, indeed, fewer than in
+any bimolecular (3, 4, 3) networks admitting Hopf bifurcation that we study here.
+
+In later work dating to 2009, Wilhelm [30] adopted a definition of “smallest” close to the one used
+here. In that paper he described a bimolecular (3, 4, 3) CRN admitting Hopf bifurcation with mass
+action kinetics (see the discussion section in [30] and also [31, Section 5] for further analysis of
+this network). Wilhelm’s example demonstrated that the set of bimolecular (3, 4, 3) mass action
+networks admitting Hopf bifurcation is nonempty. However, there are, up to isomorphism, 14670
+bimolecular (3, 4, 3) networks which admit positive equilibria. The question we aim to answer is:
+how many of these networks admit Hopf bifurcation with mass action kinetics?
+
+We will show that Wilhelm’s example is far from being unique. In fact, exactly 136 bimolecular
+(3, 4, 3) networks admit nondegenerate Hopf bifurcation on the positive orthant, and these fall
+into 86 distinct equivalence classes, in a sense to be made precise later. Out of 86 networks
+which represent these 86 classes, we find that 57 admit a supercritical Hopf bifurcation; 54 admit
+a subcritical Hopf bifurcation, and 25 admit both. These 25 networks also admit a so-called
+Bautin bifurcation, which guarantees the existence of two periodic orbits at some values of the
+rate constants. In total, a stable equilibrium and a stable periodic orbit can coexist in 29 of the
+networks, while an unstable equilibrium and an unstable periodic orbit can coexist in 2 of the
+networks. These claims are the content of Theorems 4.6, 5.2 and 7.1 below.
+
+There is also (up to equivalence) a single, exceptional, bimolecular (3, 4, 3) network which does not
+admit nondegenerate Hopf bifurcation, but robustly admits a degenerate Hopf bifurcation. This
+remarkable network is discussed briefly in the concluding section and explored further in [32].
+
+
+
+                                         2. Preliminaries
+
+
+We collect basic notation and definitions needed later.
+4   THE SMALLEST BIMOLECULAR MASS ACTION CRNS ADMITTING ANDRONOV–HOPF BIFURCATION
+
+Points and sets in Rn are referred to as positive if they lie in the positive orthant Rn+ :=
+{x ∈ Rn : xi > 0, i = 1, . . . , n}, and nonnegative if they lie in the nonnegative orthant
+Rn≥0 := {x ∈ Rn : xi ≥ 0, i = 1, . . . , n}.
+
+We denote a vector of ones, whose length is inferred from the context, by 1.
+
+Given a nonnegative integer vector a = (a1 , . . . , an ), we adopt the standard convention that xa
+is an abbreviation for the monomial xa11 xa22 · · · xann , while if A is an m × n nonnegative integer
+matrix with rows A1 , . . . , Am , then xA denotes the vector of monomials (xA1 , xA2 , . . . , xAm )t .
+The notation clearly extends to the case where A is any real matrix, and in this case we obtain a
+vector of generalised monomials.
+
+
+2.1. Matrices. We need several notions from linear algebra and the theory of matrices.
+
+We will denote by a ◦ b the entrywise product of two matrices or vectors a and b of the same
+dimensions. It is also convenient to denote by a/b the entrywise quotient (provided that no
+entry of b is zero). We assume that ordinary matrix multiplication takes precedence over entrywise
+operations and so, for example, an expression such as “k ◦ AB” is to be interpreted as “k ◦ (AB)”.
+
+We apply the logarithm and square root to positive vectors with the understanding that the
+function is applied to each entry.
+
+If v ∈ Rn , we denote by ∆v the diagonal matrix whose (i, i)th entry is vi .
+
+Given an n × m matrix M , and nonempty sets α ⊆ {1, . . . , n}, β ⊆ {1, . . . , m} we write M (α|β)
+for the submatrix of M with rows from α and columns from β. If |α| = |β| we write M [α|β] for
+the minor det M (α|β). The minor M [α|α] is a principal minor of M .
+
+An n × n matrix M is sign-symmetric [33] if oppositely placed minors cannot have opposite signs,
+namely, M [α|β] M [β|α] ≥ 0 whenever α, β ⊆ {1, . . . , n} and |α| = |β| =
+                                                                         6 0.
+
+The Cauchy–Binet formula [34] tells us how to compute minors of a product of matrices. Given
+an n×k matrix A, a k×m matrix B, and α ⊆ {1, . . . , n} and β ⊆ {1, . . . , m} satisfying |α| = |β| =
+                                                                                                    6 0,
+we have:                                    X
+                               (AB)[α|β] =         A[α|γ]B[γ|β]
+                                                      γ
+where γ ranges over all subsets of {1, . . . , k} of size |α|.
+
+A P0 matrix is a square matrix all of whose principal minors are nonnegative. A P0 matrix cannot
+have negative real eigenvalues [35].
+
+We refer to square matrices whose eigenvalues all have negative real parts as Hurwitz matrices.
+The closure of the set of n × n Hurwitz matrices consists of matrices whose eigenvalues all have
+non-positive real parts.
+
+In this paper, we refer to an n×n matrix M , not necessarily symmetric, as negative semidefinite
+if xt M x ≤ 0 for all x ∈ Rn . The matrix M is negative semidefinite if and only if −(M + M t ) is
+    THE SMALLEST BIMOLECULAR MASS ACTION CRNS ADMITTING ANDRONOV–HOPF BIFURCATION                      5
+
+a P0 matrix. It is easily seen that negative semidefinite matrices lie in the closure of the Hurwitz
+matrices.
+
+Given a square matrix M , we denote by M [2] its second additive compound [36]. An explicit
+formula for the additive compound matrix can be found in [37]. In the case of greatest interest
+here, namely for a 3 × 3 matrix M = (mij ), we have
+                                                                  
+                                  m11 + m22      m23       −m13
+                        M [2] =     m32      m11 + m33     m12    .
+                                    −m31         m21     m22 + m33
+
+Additive compound matrices play an important role in the study of Hopf bifurcation [38, 14]. The
+key property of second additive compound matrices used here is that the eigenvalues of M [2] are
+the sums of pairs of eigenvalues of M , counted with multiplicity. In particular, if M has a pair of
+purely imaginary eigenvalues, then M [2] is singular.
+
+
+
+2.2. Chemical reaction networks. We summarise briefly the key notions associated with CRNs
+needed here, and refer the reader to [16, 17] for more detail.
+                                                                                  P
+Given chemical species X1 , . . . , Xn , a complex is a formal sum of the form       ai Xi , where we
+assume here that the coefficients ai are nonnegative integers. The coefficient ai in
+                                                                                   Psuch a complex
+is termed the stoichiometric
+               P                   coefficient of Xi in that complex. A complex       ai Xi is termed
+bimolecular if    ai ≤ 2. We remark that it would seem more accurate to refer to such complexes
+as “at most bimolecular”; however, for brevity we refer to them simply as “bimolecular”. Note that
+such complexes are termed “short complexes” in [39].
+
+An (irreversible) chemical reaction involves the interconversion of one complex, termed the re-
+actant complex, into another, termed the product complex. In this paper, a reaction will
+always mean an irreversible reaction. A reaction is termed bimolecular if its reactant and product
+complexes are both bimolecular.
+
+A CRN is simply a set of chemical reactions on some set of species. It is termed bimolecular if all
+its reactions are bimolecular.
+
+For the remainder of this section we consider an arbitrary CRN involving n chemical species and
+m reactions. We assume a fixed, but arbitrary ordering on species and reactions. Associated with
+the CRN is an n × m stoichiometric matrix, whose (i, j)th entry tells us the net production of
+the ith species in the jth reaction. Each column of the stoichiometric matrix is termed a reaction
+vector. The stoichiometric subspace is the span of the reaction vectors, and the rank of the
+CRN is the rank of its stoichiometric matrix, i.e., the dimension of the stoichiometric subspace.
+
+We will refer to a CRN with n species, m reactions, and rank r as an (n, m, r) CRN. Note that
+r ≤ min{n, m}.
+
+We define the left stoichiometric matrix of a CRN to be the nonnegative integer matrix whose
+(i, j)th element is the stoichiometric coefficient of the ith species in the reactant complex of the jth
+reaction.
+6     THE SMALLEST BIMOLECULAR MASS ACTION CRNS ADMITTING ANDRONOV–HOPF BIFURCATION
+
+In this paper we are concerned with CRNs with mass action kinetics, which we will refer to as
+“mass action CRNs”. A mass action CRN gives rise to a polynomial ODE on Rn which can be
+                                                                           t
+written compactly, using the notation developed above, as ẋ = Γ(κ ◦ xΓl ). Here x is the vector of
+species concentrations, κ is a positive vector of rate constants, Γ is the stoichiometric matrix, and
+                                                         t
+Γl is the left stoichiometric matrix. The vector κ ◦ xΓl is termed the rate vector of the CRN. A
+bimolecular mass action CRN gives rise to an ODE system which is at most quadratic. In practice,
+we are interested in the evolution of species concentrations on Rn≥0 .
+
+Two CRNs are termed isomorphic if there is a relabelling/reordering of the species and/or reac-
+tions of one which gives us the other.
+
+Two CRNs are termed dynamically equivalent if, perhaps after relabelling of species, they
+give rise to the same set of mass action differential equations (a precise definition is given in
+Appendix A). Such CRNs are termed “unconditionally confoundable” in [40], where a criterion
+for such equivalence is given. Non-isomorphic CRNs may be dynamically equivalent as we see in
+Example 2.1 below.
+Example 2.1 (Dynamically equivalent, but non-isomorphic, CRNs). Consider the pair of networks
+                                     0 → X,    2X → 2Y,     Y→0
+and
+                                  0 → X, 2X → X + Y, Y → 0 .
+It is easily seen that these CRNs are not isomorphic; they do, however, give rise to the same set of
+mass action differential equations and are thus dynamically equivalent in the sense used here. In
+fact they are equivalent in an even simpler sense described in Appendix A.
+Remark 2.2 (More subtle equivalences between networks). Two networks may fail to be dynam-
+ically equivalent in the sense used here, but nevertheless give rise to the same set of differential
+equations after some natural recoordinatisation. More details and an example are in Appendix A.1.
+
+
+We refer to a CRN with stoichiometric matrix Γ ∈ Rn×m as dynamically nontrivial if ker Γ ∩ Rm   +
+is nonempty, and dynamically trivial otherwise. It is easily shown that dynamically trivial CRNs
+can have no limit sets intersecting the positive orthant [41] for mass action kinetics or, indeed,
+under much weaker assumptions on the kinetics. Thus whenever our goal is to find CRNs with
+interesting positive limit sets, we can restrict attention to dynamically nontrivial CRNs.
+Lemma 2.3. Any bimolecular, 3-species, mass action CRN with the capacity for Hopf bifurcation
+must have at least 4 reactions.
+
+
+Proof. First, we can rule out Hopf bifurcation on the boundary of R3≥0 in a 3-species bimolecular
+mass action network. By elementary arguments, any boundary equilibrium must occur on an
+invariant face of R3≥0 ; however, restricted to such a face, the network takes the form of a bimolecular
+CRN of rank less than 3, and Hopf bifurcation is ruled out by Theorem 6 in [24]. So Hopf bifurcation
+in a 3-species bimolecular mass action network must occur on the positive orthant.
+
+We have already observed that by Theorem 6 in [24] any bimolecular CRN capable of Hopf bifur-
+cation must have rank at least 3 and hence at least 3 reactions. On the other hand any (3, 3, 3)
+CRN (indeed, any CRN with rank equal to the number of reactions) has stoichiometric matrix
+with trivial kernel, and hence is dynamically trivial; this rules out positive equilibria, and Hopf
+      THE SMALLEST BIMOLECULAR MASS ACTION CRNS ADMITTING ANDRONOV–HOPF BIFURCATION                    7
+
+bifurcation on the positive orthant. We arrive at the conclusion that a 3-species, mass action CRN
+allowing Hopf bifurcation can have no fewer than four reactions.                                 
+
+
+Using the algorithmic approaches described in [41], we can enumerate bimolecular (n, m, r) CRNs
+with specified properties for sufficiently small n and m. From such enumeration, we obtain:
+Lemma 2.4. Up to isomorphism, there are 14670 dynamically nontrivial, bimolecular (3, 4, 3)
+networks. These fall into 9259 dynamically non-equivalent classes.
+
+
+Code and scripts to carry out the enumeration of CRNs, and other analysis to follow, are available
+on GitHub [42, 43].
+
+Ruling out Hopf bifurcation in the great majority of the (3, 4, 3) networks in Lemma 2.4 becomes
+straightforward once we have developed a little technical machinery.
+
+
+2.3. Equilibria and Jacobian matrices of mass action networks. Recall that a mass action
+CRN gives rise to an ODE of the form:
+                                                          t
+(1)                                        ẋ = Γ(κ ◦ xΓl ) .
+We assume that the CRN giving rise to this ODE is a dynamically nontrivial (n, m, r) CRN, so that
+                                                                                           Γt
+ker+ Γ := ker Γ∩Rm
+                 + is nonempty. For any fixed κ, a positive equilibrium x0 satisfies κ◦x0 ∈ ker+ Γ.
+                                                                                         l
+
+On the other hand, given any y ∈ ker+ Γ, and any positive x0 , setting
+                                                       −Γtl
+                                             κ = y ◦ x0
+                  Γt
+ensures that κ ◦ x0 l = y, i.e., with this choice of rate constants, x0 is an equilibrium of the system
+and the rate vector at x0 is precisely y.
+
+Let K be the closure of ker+ Γ. The set K is an (m − r)-dimensional, pointed, polyhedral cone
+in Rm with relative interior ker+ Γ. Let K have, up to positive scaling, k extreme vectors, say
+u1 , . . . , uk , so that we can write any element of ker+ Γ as kj=1 µj uj where µj > 0. Then ker+ Γ is
+                                                                P
+
+parameterised by the parameter µ := (µ1 , . . . , µk )t ∈ Rk+ . Observe that if dim K = m − r ≤ 2, then
+in fact k = m − r, and so the µj are uniquely defined for each point in ker+ Γ; but if m − r ≥ 3,
+then it is possible that k > m − r, in which case the µj are not uniquely defined.
+
+On the positive orthant the ODE (1) has Jacobian matrix
+(2)                                        Γ∆v(x,κ) Γtl ∆1/x ,
+                                                                                                 t
+where ∆v(x,κ) is a diagonal matrix whose diagonal entries are the entries of v(x, κ) := κ ◦ xΓl , and
+∆1/x is a diagonal matrix whose diagonal entries are 1/xi .
+
+We say that an equilibrium of a CRN is nondegenerate (resp., degenerate), if it is nondegenerate
+(resp., degenerate) relative to the stoichiometric subspace of the CRN (see Section 2.2 in [44] for a
+variety of equivalent formulations of this condition). In the mass action case, a positive equilibrium,
+say x0 , of (1) with rate constants κ0 is nondegenerate if and only if rank (Γ∆v(κ0 ,x0 ) Γtl ∆1/x0 Γ) =
+rank Γ, i.e., the Jacobian matrix evaluated at the equilibrium acts as a nonsingular transformation
+on the stoichiometric subspace. If rank Γ is equal to the number of species, then this condition
+8     THE SMALLEST BIMOLECULAR MASS ACTION CRNS ADMITTING ANDRONOV–HOPF BIFURCATION
+
+for nondegeneracy of x0 becomes simply that the Jacobian matrix Γ∆v(κ0 ,x0 ) Γtl ∆1/x0 has maximal
+rank.
+
+Let us now assume that the extreme vectors ui of K have been chosen and fixed. Using (2) and the
+previous remarks, the set of Jacobian matrices of the network at positive equilibria can be written
+(3)                            J := {Γ∆P µj uj Γtl ∆z : z ∈ Rn+ , µ ∈ Rk+ }
+where we have set zi = 1/xi , and ∆P µj uj is the diagonal matrix whose (i, i)th entry is the ith
+entry of kj=1 µj uj . Note that each diagonal entry of ∆P µj uj is a homogeneous linear form in
+         P
+
+the variables µ = (µ1 , . . . , µk ). It is straightforward that each matrix in J is indeed the Jacobian
+matrix of (1) at some equilibrium for some choice of rate constants: given any z ∈ Rn+ , µ ∈ Rk+ ,
+                                            t             t
+set x = 1/z and κ = ( µj uj ) ◦ x−Γl ; then κ ◦ xΓl =
+                        P                                    P
+                                                                µj uj , and x is thus an equilibrium of the
+system with Jacobian matrix Γ∆P µj uj Γtl ∆z . The set of Jacobian matrices of (1) at equilibria is
+thus parameterised by n + k positive parameters z1 , . . . , zn and µ1 , . . . , µk .
+Remark 2.5 (Positive homogeneity of the set of Jacobian matrices). Note that the family of Ja-
+cobian matrices in (3) is overparameterised, being homogeneous (under positive scaling) in both z
+and µ. I.e., setting J(z, µ) := Γ∆P µj uj Γtl ∆z , and choosing s, t to be any positive real numbers, we
+have J(sz, tµ) = stJ(z, µ). Thus we can always reduce the number of parameters in the parame-
+terisation of the Jacobian matrices by 1; and if we are interested only in properties of J which are
+invariant under scaling, then we can reduce it by 2. For example, in the case where n = 3 and
+dim (ker Γ) = 1, we have, up to positive scaling, only a two-parameter family of Jacobian matrices
+at equilibria.
+
+
+                       3. Dynamically nontrivial (n, n + 1, n) networks
+
+
+Let us now consider CRNs in the class of most interest here: dynamically nontrivial (n, n + 1, n)
+networks. Analysis of these networks is considerably simpler than the general case. Unless explicitly
+stated otherwise, the results in Sections 3 and 4 do not assume bimolecularity of the CRNs involved.
+
+First, we observe that checking dynamical equivalence is straightforward for these networks. This
+is because amongst dynamically nontrivial (n, n + 1, n) CRNs for any fixed n, dynamical equiva-
+lence reduces to a simpler, easily checked, condition. The claim about dynamical equivalence in
+Lemma 2.4 takes advantage of this simplification. The details are in Appendix A.
+
+Second, the parameterisation of the set of Jacobian matrices at equilibria given in (3) simplifies
+for dynamically nontrivial (n, n + 1, n) networks because ker Γ is one dimensional and includes a
+strictly positive vector. Let u be some positive vector in ker Γ, so that ker+ Γ = {µ u : µ > 0}.
+Each Jacobian matrix appearing in (3) now has the form µ Q ∆z , where Q := Γ∆u Γtl is a real n × n
+matrix. The set of Jacobian matrices evaluated at equilibria is then simply
+(4)                                     J = {Q ∆z : z ∈ Rn+ } .
+Note that the parameter µ has disappeared altogether, which can be seen as a consequence of
+Remark 2.5. The Jacobian matrices thus form an n-parameter family of homogeneous polynomial
+matrices with a constant first factor and a second factor which is a diagonal matrix of positive
+unknowns. As we shall see, several properties of the matrices in J can be inferred from the
+constant matrix Q alone.
+      THE SMALLEST BIMOLECULAR MASS ACTION CRNS ADMITTING ANDRONOV–HOPF BIFURCATION                   9
+
+3.1. Degenerate and nondegenerate (n, n+1, n) networks. We next prove that dynamically
+nontrivial, mass action, (n, n + 1, n) networks fall into two categories: “nondegenerate” networks
+which admit a single nondegenerate positive equilibrium for all values of rate constants; and “de-
+generate” networks which admit no positive equilibria for some values of rate constants and a
+continuum of degenerate positive equilibria for other values of the rate constants.
+
+Given an (n, n + 1, n) CRN having left stoichiometric matrix Γl , define the condition
+(ND)                                   rank [Γtl | − 1] = n + 1.
+We define a dynamically nontrivial, (n, n+1, n), mass action CRN to be nondegenerate if it satisfies
+condition (ND), and to be degenerate otherwise. This is justified by the following lemma.
+Lemma 3.1. Let R be a dynamically nontrivial, (n, n + 1, n), mass action CRN. Then
+
+(1) If R satisfies condition (ND) then it admits a single positive equilibrium for all positive rate
+    constants, and this equilibrium is nondegenerate.
+(2) If R fails condition (ND) then it admits no positive equilibria for almost all positive rate con-
+    stants and a continuum of positive equilibria, all of which are degenerate, for an exceptional
+    set of rate constants.
+
+
+Proof. Let R have stoichiometric matrix Γ and left stoichiometric matrix Γl . Recall that for given
+rate constants κ ∈ Rn+1                 n
+                    + , the point x ∈ R+ is an equilibrium of R if and only if there exists µ > 0
+such that
+                                                  t
+(5)                                         κ ◦ xΓl = µu ,
+where u is some arbitrary but fixed positive element in ker Γ. Taking logarithms and rearranging,
+(5) is satisfied if and only if there exist x ∈ Rn+ , µ > 0 such that Γtl ln x = ln(µ)1 + ln u − ln κ,
+namely,
+                                                    
+                                     t          ln x
+(6)                                [Γl | − 1]          = ln u − ln κ .
+                                                ln µ
+
+Let us now show that the condition (ND) is equivalent to nondegeneracy of all positive equilibria.
+Recall that each Jacobian matrix at a positive equilibrium has the form J = Q∆z where Q := Γ∆u Γtl
+and z ∈ Rn+ . Clearly, nonsingularity of J does not depend on z: i.e., J is nonsingular if and only if
+Q is nonsingular. This, in turn, is equivalent to (ND). To see this we note that rank [Γtl | −1] < n+1
+implies either that rank Γtl < n which immediately implies that Q is singular; or that 1 ∈ im Γtl , in
+which case Q is again singular because ∆u Γtl maps some nonzero vector v to u, which in turn lies
+in ker Γ; and thus v ∈ ker Q. On the other hand, if rank [Γtl | − 1] = n + 1, then (i) rank ∆u Γtl = n,
+and (ii) im (∆u Γtl ) ∩ ker Γ = {0}; and so Q (and hence J) must be nonsingular.
+
+We now show that nondegenerate and degenerate networks indeed have the properties claimed.
+
+(1) Nondegenerate networks. Suppose (ND) holds, so that [Γtl | − 1] has rank n + 1 and is
+    hence invertible. For each κ ∈ Rn+1
+                                      + , we can then solve (6) to find ln x and ln µ (and hence
+    positive x and µ) satisfying (6):
+                                                               
+               ln x               −1                           x              t      −1
+(7)                        t
+                      = [Γl | − 1] (ln u − ln κ) , namely            = (u/κ)[Γl | −1] .
+               ln µ                                            µ
+10   THE SMALLEST BIMOLECULAR MASS ACTION CRNS ADMITTING ANDRONOV–HOPF BIFURCATION
+
+    Since the solution is unique, the system has a unique positive equilibrium for any positive κ.
+    From the discussion of the Jacobian matrices above, this equilbrium is nondegenerate.
+(2) Degenerate networks. Suppose (ND) fails, so that rank [Γtl | − 1] < n + 1. If we choose
+    κ such that ln u − ln κ 6∈ im [Γtl | − 1], which is the case for almost all κ as ln κ varies over
+    all of Rn+1 , then (6) cannot be satisfied and the network has no positive equilibria. On the
+    other hand, consider any κ such that ln u − ln κ ∈ im [Γtl | − 1], i.e., such that there exist (x, µ)
+    satisfying (6). Then we can add to (ln x, ln µ)t any element of ker [Γtl | − 1] and again satisfy
+    (6) with the same rate constants κ. Since any nonzero element of ker [Γtl | − 1] must have at
+    least one nonzero entry in its first n entries, there is clearly a continuum of positive equilibria
+    of the system for such values of κ. From the discussion of Jacobian matrices above, every such
+    equilibrium must be degenerate.
+
+This concludes the proof.                                                                              
+
+Remark 3.2 (The condition for nondegeneracy). We observe that condition (ND) is equivalent
+to affine independence of the reactant complexes of an (n, n + 1, n) CRN. We also observe from
+the proof of Lemma 3.1 that for a dynamically nontrivial (n, n + 1, n) network condition (ND) is
+equivalent to nonsingularity of the matrix Q = Γ∆u Γtl , where u is any element of ker+ Γ.
+
+Remark 3.3 (Degenerate CRNs). Going beyond (n, n + 1, n) networks, it is natural to refer to
+any dynamically nontrivial, mass action CRN all of whose positive equilibria are degenerate as a
+degenerate network. Clearly a sufficient (but not necessary) condition for a dynamically nontrivial
+CRN to be degenerate is if rank Γl < rank Γ.
+
+
+It is algorithmically straightforward to check condition (ND) and find out if an (n, n + 1, n) network
+is degenerate. Consequently, we find the following:
+
+Lemma 3.4. Out of the 14670 dynamically nontrivial, bimolecular (3, 4, 3) CRNs (Lemma 2.4),
+exactly 10853 are nondegenerate. These fall into 6486 dynamically non-equivalent classes.
+
+
+We illustrate some of the computations described above via an example.
+
+Example 3.5 (Basic analysis of a network). Consider the following CRN:
+
+                        X → 2X,     X + Y → 2Z,     X + Z → Y,     Y+Z → Y.
+
+The stoichiometric matrix and left stoichiometric matrix of the network are
+                                                                       
+                          1 −1 −1         0                    1 1 1 0
+                   Γ =  0 −1        1    0  and Γl =  0 1 0 1  .
+                          0    2 −1 −1                         0 0 1 1
+
+As Γ has rank 3, this is a (3, 4, 3) network. Choosing u = (2, 1, 1, 1)t ∈ ker Γ, we see that the
+network is dynamically nontrivial. The matrix
+                                                          
+                                                  1 0 0 −1
+                                                 1 1 0 −1 
+                                  [Γtl | − 1] =           
+                                                 1 0 1 −1 
+                                                  0 1 1 −1
+    THE SMALLEST BIMOLECULAR MASS ACTION CRNS ADMITTING ANDRONOV–HOPF BIFURCATION                               11
+
+is easily checked to have rank 4, confirming that the network is nondegenerate. With u = (2, 1, 1, 1)t ,
+we obtain Q and the general expression for the Jacobian matrix in terms of the variables zi = 1/xi :
+                                                                                
+                                  0 −1 −1                           0 −z2 −z3
+               Q = Γ∆u Γtl =  0 −1        1  , J = Q ∆z =  0 −z2            z3  .
+                                  1    1 −2                         z1 z2 −2z3
+
+
+3.2. A natural recoordinatisation. From the proof of Lemma 3.1, we observe that in nonde-
+generate, dynamically nontrivial, (n, n + 1, n), mass action networks, we can easily pass between
+expressions for the Jacobian matrices at equilibria in terms of variables xi (or their inverses zi ),
+and in terms of the rate constants κ. Defining G := [Γtl | − 1]−1 , we found that
+                                                                 
+                      x            G                            z
+                           = (u/κ) , or, equivalently                 = (κ/u)G .
+                      µ                                       µ−1
+Thus we can, if desired, substitute zi = ((κ/u)G )i , i = 1, . . . , n in the expression for a general
+Jacobian matrix of the system at an equilbrium, namely J = Q∆z , to obtain this matrix in terms
+of the rate constants.
+
+These observations lead to a natural recoordinatisation which brings the unique equilibrium to
+1. The recoordinatised form considerably simplifies some of the analysis of bifurcations in these
+networks. Define x∗ , µ∗ via                ∗ 
+                                              x
+                                                    = (u/κ)G ,
+                                              µ∗
+and define new variables X = x/x∗ ∈ Rn+ . Define G0 = G({1, . . . , n}|{1, . . . , n + 1}) (i.e., G0 is the
+top n rows of G), and note that Γtl G0 = I + 1v t , where I is the (n + 1) × (n + 1) identity matrix, and
+v t is the last row of G. (The product 1v t is a rank one (n + 1) × (n + 1) matrix.) Set G00 = G0 − 1v t ,
+i.e., subtract the last row of G from each of the first n rows of G to get the n × (n + 1) matrix G00 .
+                                                                                                      t
+With these preliminaries we can now write the differential equation (1), namely ẋ = Γ(κ ◦ xΓl ), in
+terms of the new variables X:
+                  1         1                    t
+            Ẋ = ∗ ẋ =        ◦ Γ(κ ◦ (x∗ ◦ X)Γl )
+                  x         x∗
+                                   0                0  t      t
+                        = (κ/u)G ◦ Γ(κ ◦ ((u/κ)G )Γl ◦ X Γl )
+                                   0                  t       0       t
+                        = (κ/u)G ◦ Γ(κ ◦ (u/κ)Γl G ◦ X Γl )
+                                   0                                  t       t
+                        = (κ/u)G ◦ Γ(κ ◦ (u/κ) ◦ (u/κ)1v ◦ X Γl )                  (using Γtl G0 = I + 1v t )
+                                   0                      t               t
+                        = (κ/u)G ◦ Γ(u ◦ ((u/κ)v )1 ◦ X Γl )
+                                   t        0                     t
+                        = (u/κ)v (κ/u)G ◦ Γ(u ◦ X Γl )
+                                   00           t
+                        = (κ/u)G ◦ Γ(u ◦ X Γl ) .
+                   00
+Note that (κ/u)G is a vector of homogeneous generalised monomials in κ. Note also that 1 is
+now clearly an equilibrium of the network, since Γu = 0. Since G00 has rank n and hence defines
+                                                                               00
+a surjective linear transformation, it easily follows that the map κ 7→ (κ/u)G is surjective when
+                                                                                              00
+regarded as a map from Rn+1 +   to Rn+ . In other words, if we consider the elements of (κ/u)G as
+new parameters, then these vary over Rn+ .
+Example 3.6 (Illustrating the natural coordinate transformation). We return to the nondegener-
+ate, dynamically nontrivial (3, 4, 3) network in Example 3.5, namely
+                         X → 2X,        X + Y → 2Z,           X + Z → Y,          Y+Z → Y.
+12   THE SMALLEST BIMOLECULAR MASS ACTION CRNS ADMITTING ANDRONOV–HOPF BIFURCATION
+
+The network gives rise to the mass action ODE system
+                                                             
+                                                κ1 x   
+                            ẋ       1 −1 −1  0 
+                           ẏ  =  0 −1          κ2 xy 
+                                           1  0 
+                                                  κ3 xz  ,
+                                                         
+                            ż       0  2 −1 −1
+                                                   κ4 yz
+where x, y and z are the concentrations of X, Y and Z respectively. To obtain the recoordinatised
+system, we calculate
+                                               
+                                 −1 1 1 −1                                        
+                                                                    1   0    0 0
+                                 −1 1 0       0 
+           G = [Γtl | − 1]−1 =                     and G00 =  1
+                                               
+                                −1 0 1                                 0 −1 1  .
+                                              0 
+                                                                    1 −1     0 1
+                                 −2 1 1 −1
+Choosing u = (2, 1, 1, 1)t ∈ ker Γ, the recoordinatised system takes the form
+                                                                              
+                                                                      2X
+                    Ẋ               κ1 /2           1 −1 −1        0     XY 
+                 Ẏ  =  κ1 κ4 /(2κ3 )  ◦  0 −1            1    0   XZ  .
+                                                                               
+                    Ż           κ1 κ4 /(2κ2 )       0    2 −1 −1
+                                                                            YZ
+where X, Y and Z are the rescaled concentrations of X, Y and Z respectively.
+
+
+                            4. Conditions for Hopf bifurcation
+
+
+We next turn to the task of writing down conditions which rule out Hopf bifurcation in the great
+majority of systems of interest to us here. We begin in some generality.
+
+
+4.1. Necessary conditions for Hopf bifurcation. Two necessary conditions for nondegenerate
+Hopf bifurcation in a family of ODEs are:
+
+H1. The family admits nondegenerate equilibria.
+H2. The Jacobian matrices of the family, evaluated at nondegenerate equilibria, admit nonreal
+   eigenvalues with negative, zero and positive real parts.
+Remark 4.1. Conditions H1 and H2 above are clearly not sufficient for nondegenerate Hopf bifur-
+cation: for this, we also need to confirm the nondegeneracy and transversality conditions associated
+with the bifurcation, discussed further in Section 5. But, to preview what we will show: amongst
+bimolecular, (3, 4, 3), mass action CRNs, conditions H1 and H2 are almost sufficient to guarantee
+nondegenerate Hopf bifurcation. Remarkably, of the 6486 dynamically non-equivalent, nondegen-
+erate, dynamically nontrivial, bimolecular (3, 4, 3) networks (see Lemma 3.4), there is precisely
+one which satisfies H1 and H2 but fails to admit nondegenerate Hopf bifurcation with mass action
+kinetics.
+
+
+We now write down conditions, termed N1–N4 below, which allow us to rule out H2. We first present
+the conditions in generality, before observing how they can simplify in the case of nondegenerate
+(n, n + 1, n) CRNs.
+      THE SMALLEST BIMOLECULAR MASS ACTION CRNS ADMITTING ANDRONOV–HOPF BIFURCATION                    13
+
+Consider a parameterised ODE system
+
+(8)                                          ẋ = f (x, α) .
+
+We assume that the variables x and the parameters α vary on Rn+ and Rk+ respectively, and that f is
+C 1 on Rn+ ×Rk+ . Since we are thinking of α as rate constants, we also assume that f (x, cα) = cf (x, α)
+for any c > 0. Note that this condition implies that if f (x, α) = 0, then f (x, cα) = 0 for any positive
+c.
+
+Let Dx f (x, α) be the Jacobian matrix of (8), and note that we can regard Dx f (·, ·) as a continuous
+function on Rn+ × Rk+ with image in Rn×n . Let E ⊆ Rn+ × Rk+ be the set of positive equilibria of
+(8), and write J := Dx f |E . For J (or any other such function) we abuse terminology and say that
+J belongs to M ⊆ Rn×n if im J ⊆ M. For example, we may say that “J is nonsingular” to mean
+that all matrices in the image of J are nonsingular. We may also write det J 6= 0 to mean the same
+thing.
+
+The following are computable conditions sufficient to guarantee that condition H2 cannot be sat-
+isfied, and thus to rule out Hopf bifurcation in (8). The list is not exhaustive, but these are the
+conditions which prove most useful here.
+
+
+N1. J lies in the closure of the Hurwitz matrices, namely J has no eigenvalues with positive real
+   parts. In general, this may be hard to confirm; but here we find that J frequently satisfies a
+   simple condition which guarantees that this holds.
+N2. J 2 is a P0 matrix. As P0 matrices have no negative real eigenvalues, and the eigenvalues of J 2
+   are the squares of those of J, this means that J cannot have a nonzero imaginary eigenvalue.
+N3. J [2] , the second additive compound matrix of J, is nonsingular; or n ≤ 3 and J [2] is identically
+   singular. Recall that if J [2] is nonsingular then no pair of eigenvalues can sum to zero and,
+   in particular, J cannot have a nonzero imaginary eigenvalue. If n ≤ 3 and J [2] is identically
+   singular, then this too is sufficient to rule out Hopf bifurcation; for in this case although a pair
+   of imaginary eigenvalues might occur, the passage of a pair of nonreal eigenvalues through the
+   imaginary axis is forbidden.
+N4. det(J 2 +I) is positive. Note that det(J 2 +I) is the sum of the squares of the real and imaginary
+   parts of det(J +iI) and so is automatically nonnegative. The condition that it is positive is thus
+   precisely the condition that J cannot have a pair of eigenvalues ±i. This is sufficient to rule out
+   Hopf bifurcation, in light of our assumption that f (and hence J) is positively homogeneous in
+   α.
+
+Remark 4.2. Condition N2 implies condition N4, but not vice versa; we list both conditions,
+because condition N2 can be considerably easier to check than condition N4. As we will see below,
+for the networks we treat here, N2 can be checked using arithmetic alone.
+
+Remark 4.3. A network may satisfy some of the conditions N1–N4, forbidding Hopf bifurcation,
+but nevertheless permit degenerate oscillation. The best-known example is the Lotka reactions X →
+2X, X + Y → 2Y, Y → 0: the mass action Jacobian matrix J at the unique positive equilibrium lies
+in the closure of the Hurwitz matrices, and J [2] is identically singular; but for all values of the rate
+constants, the corresponding mass action system has a first integral and all nonconstant solutions
+are periodic.
+14   THE SMALLEST BIMOLECULAR MASS ACTION CRNS ADMITTING ANDRONOV–HOPF BIFURCATION
+
+4.2. Conditions for Hopf bifurcation in (n, n + 1, n) networks. Let us now turn to the special
+case of nondegenerate (n, n + 1, n) networks. In this case, some of the conditions N1–N4 ruling out
+Hopf bifurcation take a simpler form.
+
+Recall, from (4), that the mass action Jacobian matrix at equilibria of a nondegenerate (n, n + 1, n)
+CRN takes the form J = Q∆z with Q a constant matrix. In fact, we can always choose Q to be
+an integer matrix. We have the following lemma.
+Lemma 4.4. Consider a nondegenerate (n, n + 1, n) CRN. Then
+
+     (1) If Q is negative semidefinite, then J lies in the closure of the Hurwitz matrices, and hence
+         nondegenerate Hopf bifurcation is ruled out.
+     (2) The matrix J 2 is a P0 matrix if and only if Q is sign-symmetric. In this case, nondegenerate
+         Hopf bifurcation is again ruled out.
+
+
+Proof. Let J = Q∆z where z ∈ Rn+ .
+
+(1) If Q is negative semidefinite, then clearly ∆√z Q ∆√z is negative semidefinite for all z ∈ Rn+ ,
+    and hence ∆√z Q ∆√z has no eigenvalues with positive real part. However
+                                     Q∆z = ∆1/√z ∆√z Q ∆√z ∆√z
+    is similar to ∆√z Q ∆√z ; hence Q∆z can have no eigenvalue with positive real part.
+(2) Observe that J[α|β] = Q[α|β] ∆z [β|β], as ∆z is a diagonal matrix and hence all minors of the
+    form ∆z [γ|β] other than ∆z [β|β] are zero. Hence, by the Cauchy–Binet formula,
+                              X                         X
+                  J 2 [α|α] =   J[α|β]J[β|α] = ∆z [α|α]    Q[α|β] ∆z [β|β] Q[β|α] .
+                               β                             β
+
+     It is now clear that if J 2 [α|α] fails to be nonnegative for some α, then (since ∆z [β|β] > Q
+                                                                                                  0 for all
+     β) there must exist β such that Q[α|β]Q[β|α] < 0. In the other direction, as ∆z [β|β] = i∈β zi ,
+                                                                            n
+     if Q[α|β]Q[β|α] < 0 for some α, β, then provided  P we choose z̃ ∈ R+ , such that z̃i = 1 for i ∈ β
+     and zi is sufficiently small for i 6∈ β, then β Q[α|β] ∆z̃ [β|β] Q[β|α] < 0, and consequently
+     J 2 [α|α] fails to be nonnegative for this choice of z̃ ∈ Rn+ .
+
+This completes the proof.                                                                                
+Remark 4.5 (Conditions N1–N4 in the case of (n, n + 1, n) CRNs). From Lemma 4.4, if −(Q +
+Qt ) is a P0 matrix, then condition N1 holds, while condition N2 is equivalent to sign-symmetry
+of Q. Both of these conditions involve only arithmetic computations. For (n, n + 1, n) CRNs,
+det J [2] is a homogeneous polynomial of degree n in the n positive indeterminates zi ; when n = 3
+confirming whether det J [2] has constant sign (condition N3) is, for most networks, a rapid and
+trivial computation. Finally, for (n, n + 1, n) CRNs, det(J 2 + I) is a polynomial of degree 2n in the
+n positive indeterminates zi : in the case n = 3 confirming either that this polynomial is positive
+on Rn+ (condition N4), or that it can take the value 0, is often rapid. However, in some cases, this
+computation requires more effort.
+
+
+Computational implementation of the conditions detailed above gives us the following theorem
+about bimolecular (3, 4, 3) systems. The code for the computations is available at [42].
+   THE SMALLEST BIMOLECULAR MASS ACTION CRNS ADMITTING ANDRONOV–HOPF BIFURCATION                    15
+
+Theorem 4.6. Checking conditions N1–N4 as outlined in Remark 4.5 we find that:
+
+   (A) Out of the 10853 nondegenerate bimolecular (3, 4, 3) CRNs identified in Lemma 3.4, Q fails
+       to be negative semidefinite in 1599. These fall into 1051 dynamically non-equivalent classes.
+   (B) Out of the 1599 (3, 4, 3) CRNs identified in (A), in 779 Q fails to be sign symmetric, and
+       hence J 2 fails to be a P0 matrix. These fall into 513 dynamically non-equivalent classes.
+   (C) Out of the 779 (3, 4, 3) CRNs identified in (B), in 231 we find that det J [2] fails to have
+       constant sign. These fall into 149 dynamically non-equivalent classes.
+   (D) Out of the 231 (3, 4, 3) CRNs identified in (C), in 138 we are unable to confirm that det(J 2 +
+       I) > 0 on the positive orthant. Moreover, for these 138 we can easily confirm that det(J 2 +
+       I) = 0 occurs somewhere on the positive orthant. These fall into 87 dynamically non-
+       equivalent classes.
+
+
+We illustrate the computations behind Theorem 4.6 via a sequence of examples.
+Example 4.7 (Ruling out Hopf bifurcation in bimolecular (3, 4, 3) networks). We present four
+examples of nondegenerate, bimolecular, (3, 4, 3), mass action CRNs, for which Hopf bifurcation is
+ruled out at stages (A), (B), (C) and (D) respectively in Theorem 4.6.
+
+(A) A network where Q is negative semidefinite.
+                       X → X + Y,     X + Y → Z,     Y + Z → 2Z,     2Z → X .
+   We have
+                                                                                  
+         0 −1  0  1                       1 1 0 0                             −1 −1  2
+   Γ =  1 −1 −1  0 ,             Γl =  0 1 1 0  ,         Q = Γ ∆u Γtl =  1 −2 −1 
+         0  1  1 −2                       0 0 1 2                              1  2 −3
+    (using u := (2, 1, 1, 1)t ∈ ker Γ). We can now easily check that −(Q + Qt ) is a P0 matrix, and
+    hence that Q is negative semidefinite. Hopf bifurcation is ruled out.
+(B) A network where Q is sign-symmetric.
+                       0 → X,    X + Y → 2Y,     2X → X + Z,     Y + Z → X.
+   We have
+                                                                                  
+         1 −1 −1  1                       0 1 2 0                             −3  0  1
+   Γ= 0    1  0 −1  ,            Γl =  0 1 0 1  ,         Q = Γ ∆u Γtl =  1  0 −1 
+         0  0  1 −1                       0 0 0 1                              2 −1 −1
+    (using u := (1, 1, 1, 1)t ∈ ker Γ). In this case, −(Q + Qt ) fails to be a P0 matrix; however Q is
+    sign-symmetric and consequently, for any positive diagonal matrix ∆, (Q∆)2 is a P0 matrix.
+    Hopf bifurcation is ruled out.
+(C) A network where det J [2] is signed.
+                          0 → X,    X + Y → 2Y,     Y → Z,     Y + Z → 0.
+   We have
+                                                                                  
+         1 −1  0  0                       0 1 0 0                             −2 −2  0
+   Γ= 0    1 −1 −1  ,            Γl =  0 1 1 1  ,         Q = Γ ∆u Γtl =  2  0 −1 
+         0  0  1 −1                       0 0 0 1                              0  0 −1
+16    THE SMALLEST BIMOLECULAR MASS ACTION CRNS ADMITTING ANDRONOV–HOPF BIFURCATION
+
+      (using u := (2, 2, 1, 1)t ∈ ker Γ). In this case, −(Q + Qt ) fails to be a P0 matrix and Q fails to
+      be sign-symmetric. However, we can compute
+                                                                                             
+                       −2z1 −2z2         0                              −2z1       −z3       0
+      J = Q ∆z =  2z1            0    −z3  and hence J [2] =  0              −2z1 − z3 −2z2  .
+                          0       0    −z3                                 0       2z1      −z3
+   We calculate that det J [2] = −2z1 (z32 + 2z1 z3 + 4z1 z2 ) which is clearly negative on R3+ . Hopf
+   bifurcation is ruled out.
+(D) A network where det (J 2 + I) is positive.
+                            0 → X,     X + Y → 2Z,      Y + Z → 2Y,      2Z → Z .
+      We have
+                                                                                         
+            1 −1  0  0                        0 1 0 0                                −1 −1  0
+      Γ =  0 −1  1  0 ,              Γl =  0 1 1 0  ,           Q = Γ ∆u Γtl =  −1  0  1 
+            0  2 −1 −1                        0 0 1 2                                 2  1 −3
+      (using u := (1, 1, 1, 1)t ∈ ker Γ). In this case, −(Q + Qt ) fails to be a P0 matrix, and Q fails to
+      be sign-symmetric. We can compute
+                                                                                              
+                        −z1 −z2        0                                 −z1        z3       0
+       J = Q ∆z =  −z1          0     z3  and hence J [2] =  z2              −z1 − 3z3 −z2  .
+                        2z1 z2 −3z3                                     −2z1       −z1     −3z3
+      But det J [2] = 3z2 z32 − 9z1 z32 + 2z1 z2 z3 − 3z12 z3 + z12 z2 can take all signs on R3+ . However, we
+      find that
+                    det (J 2 + I) = (3z1 z3 − z1 z2 − z2 z3 − 1)2 + (2z1 z2 z3 + z1 + 3z3 )2
+      which is clearly positive on R3+ (one of the squares contains only positive terms). Hopf bifur-
+      cation is ruled out.
+Remark 4.8 (Networks where Hopf bifurcation is ruled out, but oscillation occurs). Up to dynam-
+ical equivalence, there are 19 bimolecular (3, 4, 3) networks where nondegenerate Hopf bifurcation is
+ruled out but an equilibrium can still have a pair of purely imaginary eigenvalues, and degenerate
+periodic orbits can occur. 15 of these networks are nondegenerate, while four are degenerate. These
+networks will be examined further in future work.
+
+
+                      5. Confirming Hopf bifurcation in (3, 4, 3) networks
+
+
+The analysis so far has allowed us to rule out Hopf bifurcation in the great majority of bimolecular
+(3, 4, 3) networks. We now turn our attention to the 87 dynamically non-equivalent CRNs with the
+potential for Hopf bifurcation identified in Theorem 4.6. We wish to know which of these networks
+admit nondegenerate Hopf bifurcation, unfolded by the rate constants; and amongst these, which
+networks admit a supercritical bifurcation, subcritical bifurcation, or both.
+
+We outline the theory only briefly, focussed on the case of interest here, and referring the reader to
+[45] for the details. Let U ⊆ Rn be open and consider the parameterised system
+(9)                                    ẋ = f (x, α),   x ∈ U, α ∈ R .
+Assume that f is sufficiently smooth, that f (0, 0) = 0, and that Dx f (0, 0) has a pair of nonzero
+imaginary eigenvalues. To simplify matters, we also assume that all other eigenvalues of Dx f (0, 0)
+    THE SMALLEST BIMOLECULAR MASS ACTION CRNS ADMITTING ANDRONOV–HOPF BIFURCATION                         17
+
+have negative real parts, as this is the situation which must occur, for reasons discussed further
+below, in all 3-species, 4-reaction, bimolecular, mass action networks with potential Hopf bifurca-
+tion. Since the origin is a nondegenerate equilibrium when α = 0, we may also assume, without
+loss of generality (i.e., via application of the implicit function theorem), that f (0, α) = 0 for all α
+sufficiently close to 0.
+
+Confirming that a nondegenerate Hopf bifurcation indeed occurs at (0, 0) and is unfolded by the
+parameter α requires us to show two things:
+
+(1) Nondegeneracy. The first Lyapunov coefficient, denoted by l1 (0) and to be defined in Sec-
+    tion 5.1, is nonzero.
+(2) Transversality. A pair of eigenvalues of Dx f (0, α) moves with nonzero speed through the
+    imaginary axis as α crosses 0.
+
+If these conditions are met, then there exists α0 > 0 such that, after sending α 7→ −α if necessary,
+one of the following two situations occurs:
+
+• A supercritical Hopf bifurcation. If l1 (0) < 0, then for −α0 < α ≤ 0 the equilibrium
+  at the origin is asymptotically stable; for 0 < α < α0 it is unstable, and there exists a small
+  asymptotically stable periodic orbit close to the origin.
+• A subcritical Hopf bifurcation. If l1 (0) > 0, then for 0 ≤ α < α0 the equilibrium at the
+  origin is unstable; for −α0 < α < 0 it is asymptotically stable, while nearby is a small unstable
+  periodic orbit.
+Remark 5.1 (Transversality in the case of several parameters). In the case that there are several
+parameters, let us say α1 , . . . , αk , in (9) we say that the bifurcation is unfolded by the parameters if
+it is unfolded by some αi . We can also often phrase the condition for transversality in a practically
+useful way in terms of the regularity of a map. Suppose x ∈ U ⊆ Rn , α ∈ V ⊆ Rk (U and V are
+assumed to be open) and we have a sufficiently smooth parameterised ODE system ẋ = f (x, α) on
+U . Define H to be the set of points in U × V satisfying the basic conditions for Hopf bifurcation: (i)
+f (x, α) = 0, and (ii) Dx f (x, α) has a pair of imaginary eigenvalues and no other eigenvalues on the
+imaginary axis. Suppose also that we can write down a (sufficiently smooth) function g : U ×V → R
+such that any (x̃, α̃) ∈ H has some neighbourhood in which H coincides with f −1 (0) ∩ g −1 (0); and
+such that g changes sign on f −1 (0) if and only if a pair of eigenvalues of Dx f (x, α) cross the
+imaginary axis. Then the parameters α unfold the bifurcation at (x̃, α̃) if and only if the map
+(x, α) 7→ (f (x, α), g(x, α)) is regular at (x̃, α̃). A natural choice for the function g is given in
+Lemma 5.3 below.
+
+We now turn back to the 87 non-equivalent bimolecular (3, 4, 3) CRNs with the potential for
+                                                                              t
+Hopf bifurcation. Consider the ODE system ẋ = f (x, κ) := Γ(κ ◦ xΓl ) associated with one of
+these networks. The Hopf set for the network will mean the subset of R3+ × R4+ satisfying (i)
+f (x, κ) = 0, and (ii) Dx f (x, κ) has a pair of nonzero imaginary eigenvalues. In Theorem 4.6 we
+have already confirmed that all 87 networks have nonempty Hopf set. Further, all the networks are
+nondegenerate, and so, by Lemma 3.1, all equilibria associated with the Hopf set of each network
+are nondegenerate. Moreover, in every case, Dx f (x, κ) has a real, negative eigenvalue on the Hopf
+set. That this must occur follows immediately from the facts that the divergence of a bimolecular
+mass action system is nonpositive at any positive equilibrium (see the proof of Theorem 6 in [24]),
+and that Dx f (x, κ) is nonsingular. In fact, as the eigenvalues of Dx f (x, κ) depend continuously on
+18   THE SMALLEST BIMOLECULAR MASS ACTION CRNS ADMITTING ANDRONOV–HOPF BIFURCATION
+
+(x, κ), and Dx f (x, κ) is nonsingular at positive equilbria, it must have a real negative eigenvalue
+at each positive equilibrium, whether on the Hopf set or not.
+
+In order to decide whether a nondegenerate Hopf bifurcation can occur in each of the 87 networks,
+we compute, using symbolic algebra as described in Section 5.1, the first Lyapunov coefficient at
+each point on the Hopf set for each network. (Recall that for a nondegenerate Hopf bifurcation to
+occur we require the first Lyapunov coefficient to be nonzero.) We also check, as described in more
+detail in Section 5.2 below, that the rate constants unfold the bifurcation.
+
+To following theorem summarises the outcome of this process. The full code and detailed output
+of the computations are available on GitHub [43, 42].
+
+Theorem 5.2. Nondegenerate Hopf bifurcations occur in 86 of the 87 dynamically non-equivalent,
+bimolecular 3-species, 4-reaction CRNs with the potential for Hopf bifurcation identified in The-
+orem 4.6. A nondegenerate supercritical Hopf bifurcation occurs in 57 of these 86 networks; a
+nondegenerate subcritical Hopf bifurcation occurs in 54 of these 86 networks; and both supercritical
+and subcritical bifurcations occur in 25 of the networks. The single remaining network does not
+admit a nondegenerate Hopf bifurcation: the first Lyapunov coefficient is identically zero on the
+Hopf set. All the Hopf bifurcations, both nondegenerate and degenerate, are unfolded by the rate
+constants.
+
+
+The full list of networks admitting nondegenerate Hopf bifurcation in Theorem 5.2 appears in
+Appendix B. It is helpful to classify the 86 non-equivalent CRNs capable of nondegenerate Hopf
+bifurcation into groups. As expected, all of these networks have 4 distinct reactant complexes
+(see Remark 3.2), and we can group the networks according to the molecularities of these reactant
+complexes. A network whose reactant complexes have molecularities a, b, c and d will be said to
+have reactant molecularity (a, b, c, d), where we assume that a ≤ b ≤ c ≤ d.
+
+There are four reactant molecularities which occur amongst the 86 networks admitting nondegen-
+erate Hopf bifurcation: (0, 1, 2, 2), i.e., one constant, one linear and two quadratic reaction rates;
+(1, 1, 2, 2), i.e., two linear and two quadratic reaction rates; (0, 2, 2, 2), i.e., one constant and three
+quadratic reaction rates; and (1, 2, 2, 2), i.e., one linear and three quadratic reaction rates. In Ta-
+ble 1, we present a classification of these 86 networks according to reactant molecularity and the
+signs that the first Lyapunov coefficient, denoted by L1 , can take on the Hopf set.
+
+We also observe that the exceptional network admitting only degenerate Hopf bifurcation has reac-
+tant molecularity (0, 2, 2, 2). There can thus be no Hopf bifurcation, degenerate or nondegenerate,
+in a bimolecular (3, 4, 3) mass action system with only a single quadratic term in its ODEs. This is
+consistent with the results of Wilhelm and Heinrich [28, 29], who found that the smallest bimolecu-
+lar, 3-species, mass action system admitting Hopf bifurcation, and having only one quadratic term
+in its ODEs, must have five reactions.
+
+
+
+
+5.1. Nondegeneracy of Hopf bifurcations. We outline the computation of the first Lyapunov
+coefficient l1 (0) for (9) following [45]. Denote by A(α) ∈ Rn×n the Jacobian matrix Dx f (0, α). We
+assume that eigenvalues of A(0) include the purely imaginary pair ±iω where ω > 0. We can write
+    THE SMALLEST BIMOLECULAR MASS ACTION CRNS ADMITTING ANDRONOV–HOPF BIFURCATION                        19
+
+
+                                                Reactant molecularity
+                                (0, 1, 2, 2)   (1, 1, 2, 2)   (0, 2, 2, 2)   (1, 2, 2, 2)
+                     L1 < 0           5             8              5              14
+                     L1 R 0           1             6              0              18
+                     L1 > 0           1             7              0              15
+                     L1 ≥ 0           6             0              0              0
+
+        Table 1. Total numbers of non-equivalent bimolecular (3, 4, 3) networks admitting
+        nondegenerate Hopf bifurcation, classified according to reactant molecularity and
+        the signs that the first Lyapunov coefficient can take at bifurcation. We see, for
+        example, that there are 6 networks with reactant molecularity (1, 1, 2, 2) (i.e., two
+        linear and two quadratic reaction rates) which additionally have the property that
+        L1 can take all signs (i.e., both supercritical and subcritical bifurcations can occur).
+        The networks themselves falling into each category are listed in Appendix B.
+
+the Taylor expansion of f (x, 0) as
+                                            1            1
+                      f (x, 0) = A(0)x + B(x, x) + C(x, x, x) + O(kxk4 ),
+                                            2            6
+           n       n    n               n  n      n      n
+where B : R × R → R and C : R × R × R → R are the multilinear functions
+                      n                                          n
+                      X   ∂ 2 fj (ξ, 0)                          X ∂ 3 fj (ξ, 0)
+          Bj (x, y) =                     xk yl , Cj (x, y, z) =                   x k yl z m
+                            ∂ξk ∂ξl ξ=0                            ∂ξk ∂ξl ∂ξm ξ=0
+                      k,l=1                                        k,l,m=1
+
+for j = 1, . . . , n. Further, let p, q ∈ Cn be left and right eigenvectors of A(0) satisfying
+                              A(0)q = ωiq,     A(0)t p = −ωip,      hp, qi = 1.
+Here, h·, ·i : Cn × Cn → C is the standard scalar product in Cn . With all this preparation, the first
+Lyapunov coefficient, l1 (0), is given by
+                  1
+                    Re p, C(q, q, q) + 2B q, (−A(0))−1 B(q, q) + B q, (2ωiI − A(0))−1 B(q, q) ,
+                                                                                              
+(10) l1 (0) =
+                 2ω
+where I is the n by n identity matrix.
+
+A concrete example of the calculation of l1 (0) is presented in Section 6.
+
+
+5.2. Transversality of Hopf bifurcations. All of the nondegenerate Hopf bifurcations described
+above in bimolecular (3, 4, 3) networks, and the single degenerate Hopf bifurcation too, are easily
+checked to be unfolded by the rate constants. Confirming this is facilitated by the following lemma.
+Lemma 5.3. Consider a nondegenerate, dynamically nontrivial, (n, n + 1, n) CRN giving rise to
+                                                   t
+the differential equation ẋ = f (x, κ) := Γ(κ ◦ xΓl ). Suppose that (x̃, κ̃) satisfies:
+
+     • x̃ is a nondegenerate equilibrium of ẋ = f (x, κ̃), i.e., f (x̃, κ̃) = 0 and det Dx f (x̃, κ̃) 6= 0.
+     • Dx f (x̃, κ̃) has a pair of nonzero imaginary eigenvalues, and all other eigenvalues of Dx f (x̃, κ̃)
+       have negative real parts.
+20   THE SMALLEST BIMOLECULAR MASS ACTION CRNS ADMITTING ANDRONOV–HOPF BIFURCATION
+
+Fix some positive u ∈ ker Γ and define g(x) := det (Γ∆u Γtl ∆1/x )[2] . Then the bifurcation at (x̃, κ̃)
+is unfolded by the rate constants κ if and only if g is regular at x̃, i.e., Dg(x̃) 6= 0.
+
+
+
+Proof. Let (x̃, κ̃) satisfy the conditions of the lemma. Observe that the Hopf set is defined, in some
+neighbourhood of (x̃, κ̃), by the conditions f (x, κ) = 0 and G(x, κ) := det ((Dx f (x, κ))[2] ) = 0,
+where Dx f (x, κ) = µ(κ)Γ∆u Γtl ∆1/x . Here µ(κ) is the positive scalar function of the rate constants
+obtained by solving (7). Moreover G changes sign on f −1 (0) if and only if a pair of eigenvalues
+cross the imaginary axis. The same observations clearly hold for g(x) := G(x, κ)/µ(κ). Thus
+transversality of the Hopf bifurcation at (x̃, κ̃) is equivalent to regularity of h(x, κ) := (f (x, κ), g(x))
+at (x̃, κ̃) (see Remark 5.1).
+
+The Jacobian matrix of h has dimensions (n + 1) × (2n + 1) and takes the form
+
+                                                                      µ(κ̃)Γ∆u Γtl ∆1/x̃ µ(κ̃)Γ∆u/κ̃
+                                                                                                    
+                   Dx f   Dκ f
+       Dh :=                         ,   so that   Dh(x̃, κ̃) =                                            .
+                   Dg      0                                               Dg(x̃)             0
+
+Since the network is nondegenerate by assumption, Dx f (x, κ) = µ(κ̃)Γ∆u Γtl ∆1/x̃ has rank n. On
+the other hand, the n × (n + 1) matrix µ(κ̃)Γ∆u/κ̃ clearly has rank n, being the product of Γ, which
+has rank n, and a positive diagonal matrix. We can conclude that Dh(x̃, κ̃) has rank n + 1 if and
+only if Dg(x̃) 6= 0. In one direction this is trivial since if Dg(x̃) = 0, then rank Dh(x̃, κ̃) < n + 1. In
+the other direction, if Dg(x̃) 6= 0, the bottom row of Dh(x̃, κ̃) clearly cannot be a linear combination
+of the remaining rows, as µ(κ̃)Γ∆u/κ̃ has rank n; hence rank Dh(x̃, κ̃) = n + 1.                         
+
+Remark 5.4. Note that the transversality condition in Lemma 5.3 does not depend directly on the
+rate constants κ at all. Moreover, we do not require the bifurcation to be nondegenerate, beyond the
+requirement that the equilibrium itself is nondegenerate.
+
+
+In the light of Lemma 5.3, for any nondegenerate (n, n + 1, n) CRN, we define g(z) := det (Q∆z )[2] ,
+where, as usual, we have chosen some positive u ∈ ker Γ, and set Q = Γ∆u Γtl . We can now
+confirm, for each of the 87 bimolecular (3, 4, 3) networks admitting Hopf bifurcation, including the
+exceptional network admitting only a degenerate bifurcation, that g(z) is regular on R3+ . The code
+used to confirm this is on GitHub [42]. Thus in all cases the bifurcations are unfolded by the rate
+constants.
+
+An example illustrating the nondegeneracy and transversality calculations is presented next.
+
+
+
+
+                                           6. A worked example
+
+
+We consider the bimolecular (3, 4, 3) network
+                            κ1             κ2               κ
+                                                            3                    κ
+                                                                                 4
+                          0 −→ X,        X −→ Y,     Y + Z −→ 2Z,         X + Z −→ 0,
+
+with mass action rate constants κ1 , κ2 , κ3 and κ4 as shown. This is network 1a listed in Appendix B.
+    THE SMALLEST BIMOLECULAR MASS ACTION CRNS ADMITTING ANDRONOV–HOPF BIFURCATION                      21
+
+6.1. The original and the recoordinatised ODE. The network gives rise to the system of
+ODEs
+                                ẋ = κ1 − κ2 x − κ4 xz,
+(11)                             ẏ = κ2 x − κ3 yz,
+                                 ż = κ3 yz − κ4 xz ,
+where x, y and z are the concentrations of X, Y and Z respectively. The recoordinatisation described
+in Section 3.2 transforms (11) into
+                                          u̇ = α(2 − u − uw),
+(12)                                      v̇ = β(u − vw),
+                                         ẇ = γ(vw − uw),
+where α = κ2 , β = κκ2 κ4 3 , γ = κ2κ
+                                    1 κ4
+                                       2
+                                         , and u, v and w are the rescaled concentrations of X, Y and
+Z respectively. The Jacobian matrix of (12) evaluated at the unique positive equilibrium (1, 1, 1)
+equals
+                                                               
+                                                −2α      0 −α
+                                         A=        β −β −β  .
+                                                  −γ    γ     0
+Since det A = −2αβγ < 0, the unique positive equilibrium is nondegenerate, and the matrix A
+always has a negative real eigenvalue.
+
+
+6.2. The Hopf set. The characteristic polynomial of A is
+                           λ3 + (2α + β)λ2 + (2αβ − αγ + βγ)λ + 2αβγ.
+We can calculate that A has a pair of nonzero imaginary eigenvalues if and only if
+                                                                               
+                                           3                     2αβ(2α + β)
+             (α, β, γ) ∈ H := (α, β, γ) ∈ R+ : β < 2α and γ =                      .
+                                                               (α + β)(2α − β)
+Note that the Hopf set of (12) is, strictly speaking, {(1, 1, 1)t } × H; but it should cause no confusion
+to refer to H as the Hopf set.
+
+To simplify some calculations, we can, without loss of generality, set α = 1; this is equivalent to
+rescaling time t 7→ κ2 t, and redefining β = κκ34 and γ = κ2κ
+                                                            1 κ4
+                                                               2 . The section of H satisfying α = 1 is
+                                                               2
+                                                                               
+                                          2                        2β(β + 2)
+(13)                    H := (β, γ) ∈ R+ : β < 2 and γ =
+                        b                                                         .
+                                                                 (β + 1)(2 − β)
+
+
+6.3. Nondegeneracy of the bifurcation. We carry out the computations detailed in Section 5.1.
+The goal is to calculate the first Lyapunov coefficient, denoted by L1 , at an arbitrary point on the
+Hopf set. After shifting the equilibrium (1, 1, 1) of (12) to the origin, the differential equation
+becomes
+                                                                
+                                  u̇         u              −αuw
+(14)                           v̇  = A  v  +           −βvw     
+                                  ẇ         w            γvw − γuw
+22      THE SMALLEST BIMOLECULAR MASS ACTION CRNS ADMITTING ANDRONOV–HOPF BIFURCATION
+
+where we have kept the notation u, v, w for the shifted variables. Now let B : R3 × R3 → R3 be the
+symmetric bilinear function for which the quadratic terms in the r.h.s. of the differential equation
+(14) equals
+                                              
+                                               u      u
+                                       1    
+                                         B     v , v       ,
+                                       2       w      w
+i.e.,
+                                                                              
+                            x1      y1                 −α(x1 y3 + x3 y1 )
+                      B : x2  , y2  7→          −β(x2 y3 + x3 y2 )            .
+                            x3      y3         γ(x2 y3 + x3 y2 ) − γ(x1 y3 + x3 y1 )
+Notice that due to the bimolecularity of the mass action system (11), there are no cubic or higher
+order terms on the r.h.s. of (14), and hence the multilinear function C which figures in (10) is
+zero.qWhen the eigenvalues of A are of the form {ωi, −ωi, %} for some ω > 0 and % < 0, we have
+          det A               3
+ω=         tr A . Let p, q ∈ C be left and right eigenvectors of A satisfying
+
+                                   Aq = ωiq,     At p = −ωip,    hp, qi = 1 .
+Using the general formula in (10), the first Lyapunov coefficient is now, up to positive scaling,
+               L1 = Re p, 2B q, (−A)−1 B(q, q) + B q, (2ωiI − A)−1 B(q, q) .
+                                                                               
+
+(The dependence on α, β and γ has been suppressed for notational convenience.)
+
+In order to determine the sign of L1 on the Hopf set, we only need to determine its sign on H.
+                                                                                            b
+Computing ω and eigenvectors p and q in terms of β and γ, we find that on H,
+                                                                           b L1 equals, up to
+scaling,
+                  9216β 11 (β + 2)4 (3 − β)2 (β 6 + 15β 5 − 106β 4 − 8β 3 + 320β 2 + 176β + 96)
+              −                                                                                 .
+                                                  (β − 2)9 (β + 1)8
+We find that L1 |H
+                 b is negative for all 0 < β < 2, and hence the same holds for L1 on all of H. It
+follows that the equilibrium (1, 1, 1) of (12) is asymptotically stable for all the parameters on H.
+                                            2αβ(2α+β)
+Furthermore, for γ slightly larger than (α+β)(2α−β)   , a stable limit cycle, born via a supercritical
+Hopf bifurcation, exists on the unstable manifold of (1, 1, 1).
+Remark 6.1 (A minimal parameterisation of nondegenerate (n, n+1, n) networks). For all nonde-
+generate (n, n + 1, n) networks, the coordinate change carried out above (see Section 3.2), followed
+by the rescaling of time which led to the fixing of one parameter, are both possible. We may thus
+consider nondegenerate, (3, 4, 3), mass action networks to be parameterised by exactly two parame-
+ters, and for any such network, we can reasonably consider the Hopf set projected onto parameter
+space as a “Hopf curve”, such as H b in (13) above, in a two dimensional parameter space consisting
+of two of the three parameters α, β and γ.
+
+
+6.4. Unfolding by the rate constants. Next, we use this example to illustrate the application
+of Lemma 5.3 to prove that the Hopf bifurcation is unfolded by the rate constants. In this case the
+stoichiometric matrix Γ, and left stoichiometric matrix Γl are
+                                                                        
+                           1 −1       0 −1                     0 1 0 1
+                   Γ= 0        1 −1       0  and Γl =  0 0 1 0  .
+                           0    0     1 −1                     0 0 1 1
+    THE SMALLEST BIMOLECULAR MASS ACTION CRNS ADMITTING ANDRONOV–HOPF BIFURCATION                          23
+
+We can choose u = (2, 1, 1, 1)t ∈ ker Γ, and set z = 1/x to obtain
+                                                                                   
+                     −2z1       0    −z3                           −2z1 − z2 −z3  z3
+      Γ∆u Γtl ∆z =  z1        −z2 −z3  , (Γ∆u Γtl ∆z )[2] =        z2     −2z1  0 
+                      −z1       z2    0                               z1      z1  −z2
+and hence g(z) = det ((Γ∆u Γtl ∆z )[2] ) = −4z12 z2 + z3 z1 z2 − z3 z22 − 2z1 z22 + 2z3 z12 . What remains to
+be shown is that g, regarded as a map from R3+ to R, is everywhere regular. This is easily shown,
+                             2  2   2
+                               ∂g          ∂g          ∂g
+for example by proving that ∂z   1
+                                        + ∂z 2
+                                                  + ∂z   3
+                                                              is (strictly) positive on R3+ .
+
+We have thus shown that this network undergoes a supercritical bifurcation at each point on its
+Hopf set, and that this bifurcation is unfolded by the rate constants.
+
+We obtain the results of Theorem 5.2 precisely by carrying out such computations on each of the
+87 non-equivalent networks given by Theorem 4.6. The networks themselves, and the outcomes of
+the calculations of the first Lyapunov coefficient, are in Appendix B. The code used to carry out
+the computations is on GitHub [43, 42].
+
+
+7. Bifurcations of higher codimension and the creation of multiple periodic orbits
+
+
+In this section, we briefly discuss bifurcations of higher codimension in the 86 bimolecular (3, 4, 3)
+networks which admit nondegenerate Hopf bifurcation with mass action kinetics. We first note that
+none of the 86 networks can admit a Bogdanov–Takens bifurcation, as equilibria of these networks
+are all nondegenerate. Indeed, in light of the dichotomy in Lemma 3.1, (n, n + 1, n) CRNs cannot
+admit even fold bifurcations.
+
+So when considering bifurcations of codimension 2, the possibility of interest is a generalised Hopf
+bifurcation, also known as a Bautin bifurcation [45, Section 8.3]. In particular we would like to
+know: can any of the networks have multiple periodic orbits for some values of the rate constants?
+And can a stable equilibrium coexist with a stable periodic orbit?
+
+The main bifurcation condition for a Bautin bifurcation is that the first Lyapunov coefficient, which
+we denoted by L1 , must vanish at a point on the Hopf set. But this condition alone is not sufficient
+to guarantee that a nondegenerate Bautin bifurcation occurs and is unfolded by the rate constants:
+we must additionally confirm nondegeneracy and transversality conditions.
+
+We omit most of the detail, but observe that the nondegeneracy condition corresponds to the nonva-
+nishing of the second Lyapunov coefficient, denoted L2 , whose derivation for systems of dimension
+greater than 2 is detailed in [45, Sections 8.7.1 and 8.7.3]. The transversality condition can, as
+usual, be phrased in terms of regularity of a certain map.
+
+We were able to confirm the basic Bautin bifurcation condition, namely the vanishing of L1 on the
+Hopf set, in 31 of the 86 networks admitting Hopf bifurcation. Let us say that these 31 networks
+display “potential Bautin bifurcation”, and refer to the subset of the Hopf set where L1 = 0 as the
+Bautin set. Out of the 31 networks with potential Bautin bifurcation, L1 can take all signs in 25
+(the networks in the second row in Tables 1 and 2); and L1 is nonnegative, but can definitely be
+zero, in the remaining 6 (the final row in Tables 1 and 2).
+24   THE SMALLEST BIMOLECULAR MASS ACTION CRNS ADMITTING ANDRONOV–HOPF BIFURCATION
+
+For all 31 networks with potential Bautin bifurcation, we were able to confirm that L2 is always
+nonzero on the Bautin set, so the main nondegeneracy condition for Bautin bifurcation is satisfied.
+In 29 of the networks (including one network where the Bautin set has two distinct components –
+see Note B.3 in Appendix B), L2 < 0 on the Bautin set. In the remaining two networks L2 > 0 on
+the Bautin set. The Mathematica code for all of these computations is available on GitHub [43].
+
+For the six networks where L1 ≥ 0, it is immediate that the potential Bautin bifurcation cannot
+be unfolded by the rate constants (no supercritical Hopf bifurcations can occur nearby). In the
+remaining 25 networks, we were able to confirm the transversality condition, i.e., the Bautin bi-
+furcation is, indeed, unfolded by the rate constants. Altogether, we are able to make the following
+claims.
+
+Theorem 7.1. Up to dynamical equivalence, there are 31 bimolecular 3-species, 4-reaction mass
+action networks with potential Bautin bifurcation. Of these, 25 admit a nondegenerate Bautin
+bifurcation: amongst the behaviours which must occur in these networks is the creation of a stable
+and unstable periodic orbit in a fold bifurcation. The remaining 6 networks, where L1 is nonnegative,
+also admit multiple periodic orbits for some choices of rate constants. Further,
+
+
+(1) For 29 networks where L2 < 0 on the Bautin set, there exist rate constants such that a linearly
+    stable equilibrium coexists with a linearly stable periodic orbit. In particular, for some rate con-
+    stants, there exists a locally invariant two dimensional manifold containing an asymptotically
+    stable equilibrium surrounded by two periodic orbits: the inner one is repelling, and the outer
+    one is attracting.
+(2) For 2 networks where L2 > 0 on the Bautin set, there exist rate constants where an unsta-
+    ble equilibrium coexists with a linearly stable periodic orbit and an unstable periodic orbit. In
+    particular, for some rate constants, there exists a locally invariant two dimensional manifold
+    containing an unstable equilibrium surrounded by two periodic orbits: the inner one is attract-
+    ing, and the outer one is repelling.
+
+
+The networks which display these behaviours are listed in Note B.5 in Appendix B.
+
+
+For the 25 networks which admit a nondegenerate Bautin bifurcation, the claims in Theorem 7.1
+follow immediately from standard theory (see [45, Section 8.3]). For the remaining six networks, the
+claims again largely follow constructions in [45]. We omit a full proof, but sketch the arguments.
+Note first that in all six of these cases, L2 < 0 on the Bautin set. Fix a network with potential
+Bautin bifurcation, let H be the Hopf set, and let (x0 , κ0 ) ∈ B ⊆ H, where B is the Bautin set (on
+which we assume L2 < 0). The key step is then to show, from careful examination of the Poincaré
+map associated with the normal form of the system on the parameter dependent center manifold
+of (x0 , κ0 ), that for any (x1 , κ1 ) ∈ H sufficiently close to (x0 , κ0 ) and satisfying L1 > 0, the center
+manifold of x1 includes a linearly stable periodic orbit, say Os , surrounding x1 . On the other hand,
+a standard subcritical Hopf bifurcation occurs at (x1 , κ1 ), i.e., (x1 , κ1 ) has a neighbourhood, say
+V , which includes points (x2 , κ2 ) where now x2 is linearly stable and is surrounded by an unstable
+periodic orbit, say Ou . Provided V is small enough, Os continues to exist at rate constants κ2 .
+Thus we obtain, on the parameter dependent center manifold, a stable equilibrium x2 , an unstable
+periodic orbit Ou , and a stable periodic orbit Os , for some choices of parameters close to κ0 ,
+provided (x0 , κ0 ) has a neighbourhood in H which includes points where L1 > 0.
+   THE SMALLEST BIMOLECULAR MASS ACTION CRNS ADMITTING ANDRONOV–HOPF BIFURCATION                    25
+
+Example 7.2 (Coexistence of a stable equilibrium and a stable periodic orbit). We consider the
+following mass action network
+                            κ
+                            1               2κ            κ
+                                                          3            κ
+                                                                       4
+                         X −→ 2X,    X + Z −→ 2Y,      Y −→ Z,     2Z −→ 0,
+giving rise to the ODE
+                                                           
+                                                 κ1 x
+                             ẋ       1 −1  0  0    κ2 xz 
+                            ẏ  =  0  2 −1  0  κ3 y  ,
+                                                            
+                             ż       0 −1  1 −2
+                                                     κ4 z 2
+where x, y and z are, respectively, the concentrations of X, Y and Z. This is network 23a in
+Appendix B. The Hopf set in parameter space is given by:
+                      H = (α, β, γ) ∈ R3+ : α = β(β + 3γ)/(2β + 3γ) ,
+                           
+
+where α = κ1 , β = κ3 , γ = 2κ1 κ4 /κ2 . In this network, the first Lyapunov coefficient, L1 , is able
+to take all signs on H. We are able to find values of the rate constants at which there appear, in
+numerical simulations, to be both a stable periodic orbit and a stable equilibrium, as predicted by
+Theorem 7.1 (see Figure 1). The rate constants are chosen following the theory as described above:
+beginning with a point on the Bautin set, we first move into a region where L1 > 0, while remaining
+on the Hopf set; we then move off the Hopf set so as to create an unstable periodic orbit. In the
+simulations we find that orbits rapidly converge to a two dimensional surface; and then (generically)
+spiral slowly towards either the stable equilibrium or the stable periodic orbit. Between the two is
+an unstable periodic orbit, whose stable manifold appears to separate the basins of attraction of the
+equilibrium and the stable periodic orbit.
+
+
+
+
+       Figure 1. Numerical simulations of network 23a. The same plot is shown from two
+       different angles. We set rate constants κ1 = 0.65255, κ2 = 1.0, κ3 = 0.9 and κ4 =
+       0.38312. At these values of the rate constants the system appears to have two stable
+       omega-limit sets: an equilibrium and a periodic orbit (shown in blue). Simulations
+       show trajectories rapidly converging to what appears to be a two dimensional surface
+       (shown in grey), and then slowly spiralling along the surface towards one of these
+       sets. Apart from these two sets, the surface appears to include an unstable periodic
+       orbit (shown in red).
+26   THE SMALLEST BIMOLECULAR MASS ACTION CRNS ADMITTING ANDRONOV–HOPF BIFURCATION
+
+                                 8. Discussion and conclusions
+
+
+We remarked in the introduction that it was already observed by Wilhelm in [30] that 3-species,
+4-reaction bimolecular networks are capable of Hopf bifurcation with mass action kinetics. In fact
+the network analysed by Wilhelm is the network numbered 40a in Appendix B.
+
+We were able to go further and fully classify the smallest bimolecular CRNs with the capacity for
+Hopf bifurcation, i.e., those with three species and four reactions. We found that, up to dynamical
+equivalence, 86 out of 6486 (3, 4, 3) CRNs which admit nondegenerate equilibria, actually admit
+nondegenerate Hopf bifurcation. Moreover, 54 of these networks admit a supercritical bifurcation
+resulting in the creation of a stable periodic orbit.
+
+We also find: (i) nondegenerate Bautin bifurcation in 25 networks; (ii) 31 networks which admit
+two nondegenerate periodic orbits; and (iii) 29 networks which admit a stable periodic orbit which
+coexists with a stable equilbrium.
+
+We find that easily checked necessary conditions for Hopf bifurcation completely determine the ca-
+pacity of 3-species, 4-reaction, bimolecular, mass action networks for Hopf bifurcation, and almost
+completely determine their capacity for nondegenerate Hopf bifurcation. Up to dynamical equiva-
+lence, only a single exceptional network satisfies the necessary conditions, but fails conditions for
+nondegeneracy of the bifurcation.
+
+The exceptional network
+                       0 → 2X,    X + Y → 2Y,      Y + Z → 2Z,           X+Z→0
+is a nondegenerate network which robustly undergoes a degenerate Hopf bifurcation at all points on
+the bifurcation set. In fact, at bifurcation, the unique equilibrium is a center, and it can be proved
+that it has a unique, global center manifold: an unbounded two dimensional surface foliated by
+periodic orbits. This network thus admits a so-called vertical Hopf bifurcation. A detailed analysis
+of its dynamics can be found in [32].
+
+The work in this paper highlights why theoretical approaches are required for the study of oscillation
+in reaction networks. For example, stable oscillation in the “fully open” CRN
+                      X + Z → 2Y,    Y + Z → 2Z,      0        X,   0        Y,   0       Z
+was found to occur in numerical simulations in [16], and indeed must occur based on the theory
+in that paper because of the presence of network 11a in Appendix B as a subnetwork of maximal
+rank. The same theory implies that the fully open CRN
+                         X + Z → Y + Z → 2Z,      0       X,    0       Y,    0       Z
+must admit a nondegenerate, stable periodic orbit with mass action kinetics as it includes network
+10a in Appendix B as a subnetwork of maximal rank. However, numerical simulations in [16] failed
+to identify this network as admitting stable oscillation with mass action kinetics, perhaps because
+stable oscillation occurs in a relatively small region of parameter space.
+
+A natural question is to what extent bimolecular (3, 4, 3) mass action networks admitting Hopf
+bifurcation can be characterised by their network structure, described in graph theoretic terms. It is
+true that many of the networks capable of nondegenerate Hopf bifurcation presented in Appendix B
+      THE SMALLEST BIMOLECULAR MASS ACTION CRNS ADMITTING ANDRONOV–HOPF BIFURCATION                  27
+
+have similar graphical representations, for example in terms of their Petri net graphs or DSR
+graphs. And it is known that such graphs can, indeed, encode important information about allowed
+dynamics [46, 47, 14, 48]. We present three examples to show, however, that any graph-theoretical
+characterisation of bimolecular (3, 4, 3) mass action networks admitting Hopf bifurcation is likely
+to run into some complications. In each case, we present a pair of CRNs, where the second CRN
+differs from the first only in one stoichiometric coefficient in the product complex of one reaction.
+In each case both members of the pair are very similar in their various graphical representations,
+and in their associated differential equations; but the small change leads to significant changes in
+dynamical behaviour.
+Example 8.1. A small change makes the network dynamically trivial. Consider the
+following pair of bimolecular (3, 4, 3) networks:
+                          X → 2X,     X + Z → 2Y,     X + Y → Z,     Z→0
+and
+                           X → 2X,    X + Z → Y,     X + Y → Z,     Z → 0.
+The first appears as Network 21 in Appendix B, while the second is obtained from the first via a slight
+modification of the product complex of the second reaction. While the first admits a supercritical
+Hopf bifurcation, the second is dynamically trivial, and admits no positive limit sets at all.
+
+
+While the situation in the previous example occurs frequently, it is also true that minor modi-
+fications can affect the capacity of a network for Hopf bifurcation, even if the network remains
+dynamically nontrivial.
+Example 8.2. A small change leads to the loss of Hopf bifurcation. Consider the following
+pair of bimolecular (3, 4, 3) networks:
+                           X → 2X,     2X → 2Y,     Y → 2Z,    X+Z→0
+and
+                            X → 2X,    2X → 2Y,     Y → Z,    X + Z → 0.
+The first appears as Network 26a in Appendix B, while the second is obtained from the first via a
+change to the product complex of the third reaction. The first network, with mass action kinetics,
+admits a supercritical Hopf bifurcation and, in fact, a nondegenerate Bautin bifurcation; while the
+second network admits no bifurcations of positive equilibria at all: the unique positive equilibrium
+of the second network is asymptotically stable for all choices of rate constants.
+
+
+In the opposite direction to the previous example, minor changes to a network can introduce more
+complex behaviours even amongst networks admitting Hopf bifurcation.
+Example 8.3. A small change introduces a codimension 2 bifurcation. Consider the
+following pair of bimolecular (3, 4, 3) networks:
+                           0 → X,     X + Y → 2Y,    Y → Z,     X+Z→0
+and
+                          0 → X,     X + Y → 2Y,    Y → 2Z,     X + Z → 0.
+These appear as Networks 3a and 6a in Appendix B. Both are capable of nondegenerate Hopf
+bifurcation. However, the second admits a nondegenerate Bautin bifurcation, while the first does
+not.
+28   THE SMALLEST BIMOLECULAR MASS ACTION CRNS ADMITTING ANDRONOV–HOPF BIFURCATION
+
+Finally, we can combine the approach taken in this paper with theory on the inheritance of non-
+degenerate behaviours in CRNs summarised in [18] to make claims about larger networks with the
+potential for Hopf bifurcation. We mention just two of many possible results we can obtain from
+this process, and defer further analysis to future work.
+
+(1) Using the theory developed in [17] (see Remark 6 in [17]), we find that, up to isomorphism,
+    264 bimolecular (4, 4, 3) CRNs, falling into 198 dynamically non-equivalent classes admit non-
+    degenerate Hopf bifurcation simply because they include one of the bimolecular (3, 4, 3) CRNs
+    which admits nondegenerate Hopf bifurcation as a subnetwork in a natural sense.
+(2) Using theory in [16] (see Remark 4.3 in [16]), we find that nondegenerate Hopf bifurcation can be
+    predicted in 11192 non-isomorphic bimolecular (3, 5, 3) CRNs, as a consequence of a bimolecular
+    (3, 4, 3) subnetwork admitting nondegenerate Hopf bifurcation. These (3, 5, 3) CRNs fall into
+    6176 dynamically non-equivalent classes, of which 6129 are not equivalent to any CRN with
+    fewer reactions.
+
+The code used to arrive at these numbers is available on GitHub [42].
+
+
+Acknowledgements. We would like to thank Josef Hofbauer, and the anonymous reviewers of
+this paper, for useful comments and suggestions which helped us to improve the paper.
+
+
+
+
+     Appendix A. Dynamical equivalence of dynamically nontrivial, bimolecular,
+                                     (n, n + 1, n) networks
+
+
+Recall that we refer to two CRNs as dynamically equivalent if we can relabel their species in
+such a way that they give rise to the same set of differential equations under the assumption of mass
+action kinetics. More precisely, consider two CRNs, say R1 and R2 , on n chemical species X1 , . . . , Xn
+and having, respectively k1 and k2 reactions. Suppose that they give rise to parameterised families
+of vector fields f1 (x, κ) and f2 (x, ν) under the assumption of mass action kinetics. Here x ∈ Rn+ is
+the vector of species concentrations, and κ ∈ Rk+1 and ν ∈ Rk+2 are the vectors of rate constants of
+R1 and R2 respectively. Then R1 and R2 are dynamically equivalent if, perhaps after permuting
+the species of one network,
+                                 {f1 (·, κ) : κ ∈ Rk+1 } = {f2 (·, ν) : ν ∈ Rk+2 } .
+In other words,
+
+     (1) for each κ̃ ∈ Rk+1 , there exists ν̃ ∈ Rk+2 such that f1 (x, κ̃) = f2 (x, ν̃) for all x ∈ Rn+ ; and
+     (2) for each ν̃ ∈ Rk+2 , there exists κ̃ ∈ Rk+1 such that f1 (x, κ̃) = f2 (x, ν̃) for all x ∈ Rn+ .
+
+Dynamically equivalent CRNs are termed “unconditionally confoundable” in [40] where a necessary
+and sufficient condition for such equivalence is given.
+
+We wish to show that for the CRNs of interest to us in this paper, dynamical equivalence is itself
+equivalent to a simpler condition, which we term “simple equivalence”.
+    THE SMALLEST BIMOLECULAR MASS ACTION CRNS ADMITTING ANDRONOV–HOPF BIFURCATION                               29
+
+We will refer to two CRNs, say R1 and R2 , as simply equivalent if, perhaps after relabelling/reordering
+species and reactions, the following conditions hold:
+
+    (1) They both have the same set of species, and the same number of reactions.
+    (2) The ith reactions of R1 and R2 have the same reactant complex.
+    (3) The ith reaction vector of R1 is a positive multiple of the ith reaction vector of R2 .
+
+We need two lemmas.
+Lemma A.1. In a dynamically nontrivial (n, n + 1, n) CRN, no set of k reaction vectors can be
+linearly dependent for any k ≤ n.
+
+
+Proof. Let Γ be the stoichiometric matrix of an (n, n + 1, n) CRN. Suppose that reactions i1 , . . . , ik
+are linearly dependent for some k ≤ n. Then there exists a vector v ∈ ker Γ with support on this
+set, i.e., vj 6= 0 if and only if j ∈ {i1 , . . . , ik }. But ker Γ is one dimensional, so all vectors in ker Γ are
+multiples of v. Hence ker Γ can include no positive vector, and the network cannot be dynamically
+nontrivial.                                                                                                      
+Lemma A.2. Let n ≥ 2, and let R be a dynamically nontrivial (n, n + 1, n) CRN. If R is nonde-
+generate, it must have n + 1 distinct reactant complexes. If R is bimolecular, then it must have at
+least 2 distinct reactant complexes.
+
+
+Proof. The first claim is an immediate consequence of the affine independence of the reactant
+complexes of a nondegenerate, dynamically nontrivial, (n, n + 1, n) network (see Remark 3.2).
+
+Suppose R is bimolecular and has stoichiometric matrix Γ. Note that the positive span of the
+reaction vectors of a dynamically nontrivial (n, n + 1, n) CRN must be Rn : we can solve any
+equation of the form Γ v = w for v as Γ has rank n; and, moreover, we can assume without loss of
+generality that the solution v is positive, by adding to v if necessary an arbitrary multiple of some
+element of ker+ Γ. On the other hand, all possible bimolecular complexes on n ≥ 2 species lie on
+the boundary of their convex hull in Rn , and so it is immediate that the positive span of any set
+of reaction vectors attached to one of these complexes, and terminating on these complexes, is at
+most a half-space in Rn .                                                                           
+
+
+We are now able to claim that for the networks we consider here, dynamical equivalence and simple
+equivalence coincide.
+Theorem A.3. Let R1 and R2 be two CRNs, and let n ∈ N.
+
+    (1) If R1 and R2 are simply equivalent, then they are dynamically equivalent.
+    (2) If R1 and R2 are dynamically nontrivial, dynamically equivalent, (n, n + 1, n) CRNs which
+        are either nondegenerate or bimolecular, then they are simply equivalent.
+
+
+Proof. (1) Suppose R1 and R2 are simply equivalent. After renaming and reordering species and
+reactions if necessary, R1 and R2 have the same left stoichiometric matrix, say Γl . Moreover, by
+definition, their stoichiometric matrices, say Γ1 and Γ2 , are related via Γ2 = Γ1 ∆ where ∆ is a
+                                                                                      t
+positive diagonal matrix. They thus give rise to sets of dynamical systems {Γ1 (κ ◦ xΓl ) : κ ∈ Rm
+                                                                                                 +}
+                  t
+and {Γ1 ∆(κ ◦ xΓl ) : κ ∈ Rm+ } respectively, which are clearly identical.
+30    THE SMALLEST BIMOLECULAR MASS ACTION CRNS ADMITTING ANDRONOV–HOPF BIFURCATION
+
+(2) Now fix n ≥ 1 and suppose that R1 and R2 are dynamically nontrivial, nondegenerate, (n, n +
+1, n) CRNs, which are also dynamically equivalent. We know from the proof of Theorem 4.4 in
+[40] that two CRNs are dynamically equivalent if and only if (perhaps after permuting species)
+they share the same reactant complexes and, for each reactant complex, the cones spanned by the
+reaction vectors associated with this complex are identical in both networks. We want to show that
+R1 and R2 are simply equivalent.
+
+The claim is trivial in the case n = 1, so we assume n ≥ 2.
+
+      (i) By Lemma A.1, in a dynamically nontrivial (n, n + 1, n) CRN, the only set of linearly
+          dependent reaction vectors is the full set containing all n + 1 reaction vectors.
+     (ii) By Lemma A.2, CRNs satisfying the hypotheses of the theorem must have at least two
+          reactant complexes. So, each reactant complex is the source for at most n reactions in the
+          network.
+
+Combining these two observations, the reaction vectors associated with any reactant complex must
+be linearly independent. They thus span a simplicial cone whose generators are, up to positive
+scaling, unique. Since R1 and R2 are dynamically equivalent, the sets of reacti
