@@ -55,3 +55,6 @@ negative results), commits, CI runs, and what is next.
 
 ## 2026-10-04 (claude/jolly-faraday-tnc5k0, orchestrator)
 CI: `.github/workflows/ps-l071-publication.yml` ran green on GitHub (run 37165915448, commit `d2ca44ae`, push event). C6 satisfied on that commit; level stays 7 because level 8 (owner bibliographic checks T1/T2/T4) cannot be skipped. A later run (37167401494, merge commit `3bde2e24`) was in progress when this entry was written; see the daily report.
+
+## 2026-10-04 finish run
+Publication-facing short-note draft and pre-submission review packet added. The finite F05 theorem is deliberately separated from the still-unproved asymptotic blow-up mechanism. Ladder remains 7 because level 8 is the human primary-source bibliography gate; CI is already green and becomes usable immediately after that gate.
