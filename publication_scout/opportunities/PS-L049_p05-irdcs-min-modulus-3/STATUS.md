@@ -1,6 +1,6 @@
 # PS-L049 status
 
-Track: P · Ladder level: 11 · Label: `EXPERT_REVIEW_READY` · Status: awaiting_human · Claim owner: Jared Vogler (pending review)
+Track: P · Ladder level: 11 · Label: `EXPERT_REVIEW_READY` · Status: awaiting_human (external handoff package staged) · Claim owner: Jared Vogler (pending review)
 
 **Frozen statement:** see the canonical files listed in README.md.
 
@@ -14,9 +14,9 @@ Track: P · Ladder level: 11 · Label: `EXPERT_REVIEW_READY` · Status: awaiting
 
 **Evidence so far:** canonical files (README.md).
 
-**Next gate:** Owner: create tag p05-expert-review-v1 at a2b0b34 and send research/P05_EXPERT_REVIEW_PACKET.md to an expert (post-handoff drift rule §8.4 applies).
+**Next gate:** private standalone package creation + verification, owner-authorized mail connection, then automated first-wave expert outreach under the global handoff policy.
 
-**Human-only items:** expert review; authorship and AI-disclosure decision; venue.
+**External/human items:** independent expert review and specialist bibliographic confirmation. **Owner-only commitments:** authorship order/guarantees, corresponding-author role, public release, venue/submission, IP/legal/financial terms.
 
 ## Level history
 | date | from → to | why (evidence) |

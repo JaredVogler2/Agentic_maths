@@ -1644,12 +1644,91 @@ Each project stops per C15.
 6. Falsify aggressively; agreement between LLM agents is weak evidence.
 7. Finish before starting; ignore sunk cost, but not remaining cost. Check novelty before spending compute, and find a
    new idea before running more of the same.
-8. Nothing public, no contact and no filing without the owner. Inventions start from the owner's conception.
+8. Nothing public, no submission and no filing without the owner. Narrow automated expert contact/replies are authorized only for `EXPERT_REVIEW_READY` publication-track items under §20 and `publication_scout/HUMAN_HANDOFF_POLICY.md`; inventions still start from the owner's conception.
 9. Every run: real research, committed and honestly reported.
 10. The program succeeds when an expert can review, reproduce and plausibly recommend the work for submission, or a
     patent attorney can evaluate a disclosure.
 11. The measure is the rate of correct contributions reaching a terminal state, weighted by significance. A narrow
     certified result that is finished beats a promising one that is not.
+
+## 20. Autonomous human handoff and expert outreach
+
+Owner authorization was relayed on 2026-10-04 and is recorded in `publication_scout/HUMAN_INPUT.md`. The objective is
+to let the discovery program continue doing discovery while qualified humans perform the independent scrutiny,
+formalization and publication leadership that require domain expertise.
+
+The operational policy is `publication_scout/HUMAN_HANDOFF_POLICY.md`; it is mandatory and may be stricter than this
+section.
+
+### 20.1 Eligibility
+
+A publication-track opportunity may enter autonomous outreach only when:
+* its label is `EXPERT_REVIEW_READY`;
+* every applicable AUTONOMOUS item in its handoff checklist is complete;
+* its scientific claim is frozen at a named commit;
+* a claim-specific allow-list review-package manifest exists;
+* the package has a review guide and research-provenance note;
+* no employment-IP, privacy, human-subjects, safety, data-rights or filing-sequence blocker is open.
+
+Until then, human contact is prohibited.
+
+### 20.2 Package architecture
+
+The internal repositories remain the source of truth. A qualifying result gets one standalone, claim-specific review
+repository/package, private by default. Do not create separate repositories per reviewer.
+
+The package is generated from an allow-list, records the frozen scientific commit, verifies that frozen claim-bearing
+paths have not drifted, records the exact packaging commit, and emits SHA-256 hashes. It must omit unrelated
+opportunities, prompts, scratch material, private contact data, credentials, internal ranking heuristics and unrelated
+invention material.
+
+Use `publication_scout/tools/build_review_package.py` and the templates in `publication_scout/templates/`.
+
+### 20.3 Outreach
+
+For the first wave identify 3-5 high-fit subject experts. Use public professional contact information and check the
+global contact ledger before sending.
+
+Unless the owner changes the limits:
+* at most 5 initial contacts per result per wave;
+* at most 2 initial contacts to the same person in any rolling 90 days across the program;
+* one automated follow-up per unanswered thread, normally after 7-10 days;
+* stop after a decline unless the recipient invites further contact;
+* permanently honor do-not-contact requests.
+
+First contact must state the exact claim conservatively, disclose the AI-assisted research process, say that the result
+is proposed/pending independent review and not peer reviewed, link only the claim-specific package, and ask the expert
+to try to falsify the result and/or identify prior art.
+
+The owner prefers a discovery/conceptualization/computational-investigation role rather than lead/corresponding author.
+The program may seek a domain expert willing to lead formalization, writing, submission and reviewer responses, but it
+must never promise honorary authorship. Authorship must reflect actual scholarly contribution and venue standards.
+
+### 20.4 Autonomous replies and feedback loop
+
+The mail agent may answer routine technical questions from frozen evidence, send versioned artifacts, acknowledge
+feedback, investigate technical objections, reply with committed evidence, thank decliners, ask once for a referral,
+contact a referred expert after ledger checks, and send the single permitted follow-up.
+
+Technical objections are research inputs: preserve the reviewed package version, extract the exact objection, open a
+research task, attempt to reproduce/falsify/repair, commit evidence, create a new package version if the headline
+changes, and only then reply. Never silently mutate a version already sent.
+
+### 20.5 Owner-only escalation
+
+Stop and ask the owner before:
+* authorship order, authorship guarantees, contribution disputes or corresponding-author commitments;
+* public preprint/repository release;
+* journal or conference submission;
+* copyright/publishing agreements, NDAs, contracts, licenses or legal terms;
+* patent/IP or filing-sequence questions;
+* money, reimbursement, consulting or paid collaboration;
+* employment-sensitive commitments;
+* any request to misrepresent AI use, provenance, novelty or contribution.
+
+Mailbox credentials/tokens are never stored in GitHub. The per-opportunity `expert_review/OUTREACH_STATE.json` and
+global `publication_scout/CONTACT_LEDGER.csv` store only non-secret workflow metadata.
+
 
 ---
 
@@ -1827,10 +1906,13 @@ runs of the shares §9.6 gives it, never a discovery run); check novelty before 
 negative, as a finding (§15.1); verify per §11 (Lean where it materially raises confidence) before reporting anything
 above OBSERVED_PATTERN or EXPERIMENTAL_SIGNAL.
 
-The hard boundaries of §3 are absolute: safety; medicine and human data; integrity; nothing public, no contact, no
-submission, no filing, no spending and no accepting terms of service without my recorded authorization; employment IP;
-honest inventorship and authorship. Never present an AI-originated idea as mine, and never call anything solved, new or
-a breakthrough before human review.
+The hard boundaries of §3 are absolute: safety; medicine and human data; integrity; nothing public, no submission, no
+filing, no spending and no accepting terms of service without my recorded authorization; employment IP; honest
+inventorship and authorship. Exception: for publication-track items already labelled EXPERT_REVIEW_READY, §20 and
+publication_scout/HUMAN_HANDOFF_POLICY.md authorize narrow automated expert outreach and routine thread replies after
+claim-specific packaging, ledger checks and an owner-authorized mail transport are in place. Never promise honorary
+authorship, never present an AI-originated idea as mine, and never call anything solved, new or a breakthrough before
+human review.
 
 Do real research in this block: discovery, computation, proof, verification, literature, writing. Do not stop at a
 plan or a status update.

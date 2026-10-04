@@ -32,6 +32,8 @@ place through `canonical_paths`; it is never moved when CI, manifests or Lean bu
 | `templates/` | templates for the files in an opportunity folder |
 | `MASTER_STATUS.md` | single resume point: state, commits, counts, blockers, next three actions |
 | `HUMAN_INPUT.md` | the owner's decisions and feedback |
+| `HUMAN_HANDOFF_POLICY.md` | guarded autonomous expert outreach, reply, authorship-integrity and escalation policy |
+| `CONTACT_LEDGER.csv` | global cross-project researcher contact/follow-up/do-not-contact ledger |
 | `DAILY_REPORTS/`, `WEEKLY_REVIEWS/` | one report per day, one review per week |
 | `REPO_LESSONS.md` | reusable methods, infrastructure and failure lessons from both earlier repositories |
 | `SEARCH_LOG.md` | every literature/web search: date, query or source, what was read, outcome |
@@ -40,7 +42,7 @@ place through `canonical_paths`; it is never moved when CI, manifests or Lean bu
 | `CANDIDATE_MATRIX.md`, `candidate_matrix.csv` | evidence-backed 12-criterion scores for the deep-dive candidates |
 | `LITERATURE/` | field-wide scouting reports and source notes (with URLs, access dates, inspection level) |
 | `CONTRIBUTION_LOG.md` | who directed / generated / must take responsibility for what |
-| `tools/` | `build_leads.py` (lead pool), `build_index.py` and its tests (opportunity index) |
+| `tools/` | `build_leads.py` (lead pool), `build_index.py` and its tests (opportunity index), `build_review_package.py` (allow-list external review-package exporter) |
 
 `DEEP_DIVES/pilots/` is left over from the earlier layout; bootstrap (brief §17 step 4) moves its two pilots into their
 opportunity folders.

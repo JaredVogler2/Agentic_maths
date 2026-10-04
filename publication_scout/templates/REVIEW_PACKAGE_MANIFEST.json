@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "opportunity_id": "PS-L000",
+  "title": "Claim title",
+  "source_repo": "JaredVogler2/Agentic_maths",
+  "source_commit": "HEAD",
+  "package_version": "v0.1-review",
+  "intended_external_repo": "JaredVogler2/review-PS-L000-short-slug",
+  "visibility": "private",
+  "headline_label": "EXPERT_REVIEW_READY",
+  "include": [
+    {
+      "source": "path/in/source/repo.md",
+      "dest": "manuscript/source.md"
+    }
+  ],
+  "exclude_patterns": [
+    "prompts/",
+    "publication_scout/CONTACT_LEDGER.csv",
+    "**/*secret*",
+    "**/*token*"
+  ],
+  "required_root_files": [
+    "README.md",
+    "REVIEW_GUIDE.md",
+    "RESEARCH_PROVENANCE.md"
+  ],
+  "checks": [
+    "builder verifies freeze_paths are unchanged from frozen_claim_commit",
+    "all include paths resolve",
+    "no file outside allow-list exported",
+    "verification command succeeds",
+    "package provenance and SHA-256 manifest generated"
+  ],
+  "frozen_claim_commit": "<frozen scientific commit SHA>",
+  "freeze_paths": [
+    "path/to/frozen/manuscript_or_proof",
+    "path/to/frozen/verification"
+  ],
+  "theorem_artifact_commit": "<optional separately validated theorem/evidence commit SHA>"
+}
