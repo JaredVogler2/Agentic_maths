@@ -262,3 +262,6 @@ PS-L073 water-network design certified optima: **GO, ladder 1, OPEN_CONFIRMED_AS
 
 ## 2026-10-04 F04 promotion
 Ladder **1 -> 4**; label **VERIFIED_FINITE_RESULT**. Exact fixed-design recovery rejects all six low-cost MINLPLib points and accepts p4 positive control. Next gate: independent implementation/red team plus CVD-27,051 design recovery.
+
+## Hostile numerical referee
+**SURVIVES_WITH_SCOPE_LIMITS; ladder 4 -> 5.** Equation checksum reproduces MINLPLib p7 residual; p4 positive control passes; two nonlinear algorithms agree; 10 perturbed starts agree; p7 Jacobian condition number ~1.41e8. Still requires uncorrelated implementation/interval certificate before stronger promotion.
