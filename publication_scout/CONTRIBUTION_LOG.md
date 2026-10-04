@@ -167,3 +167,7 @@ Reconstructed MINLPLib equations and audited p1-p7. p1-p3,p5-p7 fail exact hydra
 
 ## 2026-10-04 — F06
 Refreshed dual baseline: current MINLPLib SCIP 26,582.03556 supersedes March-2026 BARON 25,709.
+
+
+## 2026-10-04: PS-L037 level-7 finish/integration
+Live owner instruction: advance the strongest existing findings toward publication. The owner did not provide the proof or computational result. AI-core work completed a self-contained proof package for the candidate exact value M(4,6)=29, adversarial referee audit/fixes, publication wrapper, and internal ladder promotion 5 → 7. Because the original branch later diverged behind concurrent research, only PS-L037-specific artifacts were imported onto current main. No human mathematical review, public disclosure, contact or submission occurred. Track P only.

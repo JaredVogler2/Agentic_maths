@@ -2,6 +2,8 @@ Last update: 2026-10-04 ~20:36 UTC, by `research/run-2026-10-04-2036-psl076` (ra
 
 # MASTER STATUS: publication_scout
 
+Last update: 2026-10-04 ~21:00 UTC, by `research/integrate-psl037-level7-final` (clean current-main integration: **PS-L037 level 5 → 7**, theorem proof + hostile referee `SURVIVES_WITH_FIXES` + publication wrapper; stale PR #161/#168 excluded. Level 8 is specialist bibliography + owner priority/contact decision).
+
 Last update: 2026-10-04 ~20:45 UTC, by `research/run-2026-10-04-2030-psl046` (owner-directed finish: **PS-L046 level 5 → 7**, full square-site percolation reduction hostile-refereed SURVIVES_WITH_FIXES; adaptive product coupling made blockwise rigorous; refreshed novelty search found no post-1996 lower-bound collision; private note drafted. Next gate human probabilist/bibliography review).
 
 Last update: 2026-10-04 ~20:30 UTC, by `research/run-2026-10-04-2018-psl041` (owner-directed finish: **PS-L041 level 6 → 7**, F09/F06 schedule-realisation proof hostile-refereed SURVIVES_WITH_FIXES; classical Irving–Leather/Gusfield–Irving dependency identified; combined private note drafted; next gate human bibliography/priority review. GitHub Actions currently failing repository-wide before job startup).
