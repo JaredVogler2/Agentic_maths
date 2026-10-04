@@ -9,6 +9,9 @@ on:
     paths:
       - 'publication_scout/opportunities/PS-L037_bimatrix-max-nash-equilibria/**'
       - '.github/workflows/ps-l037-publication.yml'
+concurrency:
+  group: ps-l037-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
