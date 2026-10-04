@@ -1,0 +1,2849 @@
+Approximability of Electrical Distribution Network
+Reconfiguration for General Graphs
+Christian Wallisch1,2, Andrea Benigni 1,3,4, Carsten Hartmann 1,3, and
+Leon Kellerhals 5
+1Energy Systems Engineering (ICE-1), Institute of Climate and Energy Systems,
+Forschungszentrum Jülich, Germany
+2Hasso Plattner Institute, University of Potsdam, Germany
+3RWTH Aachen University, Germany
+4JARA-Energy, Jülich, Germany
+5TU Clausthal, Germany
+Abstract
+Electrical distribution networks are regional, medium- and low-voltage power grids
+connecting energy sources to individual households and businesses with given power
+demands. While these networks contain redundant power lines for reliability, they are
+typically operated in a radial (spanning tree) configuration by opening and closing
+switches on the lines. The challenge is to find a spanning tree that minimizes the sum
+of the resistive power losses: The power loss of a linee is its resistancer(e)times the
+squared currentf(e) 2 flowing across the line.
+We study approximation algorithms for this problem, known asDistribution
+Network Reconfiguration (DNR). We give ann-approximation algorithm and,
+via a new NP-hardness for planarBalanced Connected Partitionwith a fixed
+number of parts, show that non1−ε-approximation is possible even on planar graphs
+unlessP = NP, for anyε> 0. Since the approximation hardness holds only if there
+are many sources, we focus onk-DNRwith k sources; this is motivated by traditional
+distribution networks, where oftentimesk = 1. For2-DNR, we give an approximation
+lower bound ofΩ(log2n)conditioned onP ̸= NP. For1-DNR, which is equivalent to
+finding an uncapacitated confluent flow minimizing the squared Euclidean norm, we
+prove APX-hardness and give anO(√n)-approximation for uniform line resistances,
+answering an open question by Gupta et al. [2323].
+1 Introduction
+When electric current flows through a power line, some power is converted into heat and
+thereby lost. This is captured by Joule’s law: The power loss on a line is the product
+of the line’s resistance and the square of the current flowing through it. This means
+that heavily loaded lines incur disproportionately large losses. It is therefore essential to
+avoid heavy loads on lines when distributing energy to households and businesses. While
+distribution networks (interpreted as undirected graphs whose edges are power lines) offer
+many connections to the consumers not least to offer redundancy [2222], they are typically
+operated in a radial configuration: among all available lines, the active ones must form a
+spanning tree. For any such radial configuration, the production (negative demands) and
+1
+arXiv:2607.07600v1  [cs.DS]  8 Jul 2026
+consumption (positive demands) at the network vertices uniquely determine the flow on
+each active line, and hence the total power loss, which should be minimized. Formally, this
+is captured by the following optimization problem.
+Distribution Network Reconfiguration (DNR)
+Input: A connected undirected graphG = (V,E ), a demand function
+d:V→R satisfyingP
+x∈V d(x) = 0, and a resistance function
+r:E→R ≥0.
+Solution:A spanning treeTofG.
+Objective:MinimizeL(T) :=
+X
+{x,y}∈E(T)
+r({x,y})
+
+ X
+v∈V(T x\y)
+d(v)
+
+
+2
+.
+Herein, for an edge{x,y}, the treesTx\y and Ty\x are the unique components obtained by
+removing{x,y} from T, withx∈V (Tx\y)and y∈V (Ty\x). Notably, it does not matter
+whether we pickTx\y or Ty\x in LT: asG is connected and the sum of the demands is0,
+we haveP
+v∈V(T x\y)d(v) =− P
+v∈V(T y\x)d(v).
+The necessity of finding an energy-efficient radial configuration is evident. A recent
+CEER report [1616] illustrates the scale: across 33 European countries, reported distribution
+losses ranged from 1.95% to 22.63%, with a median of 6.31%.11 Moreover, temporal variability
+is becoming more pronounced as low-carbon technologies such as solar panels, electric
+vehicles, and heat pumps increase network utilization and make demand and generation
+patterns more irregular [1717]; therefore, modern distribution networks have remote-controlled
+switches, enabling frequent reconfiguration in response to load variations on short time
+scales [66]. In this temporally demanding setting, the challenge now is to quickly find an
+efficient reconfiguration.
+A recent review [66] reports that hundreds of papers on distribution network recon-
+figuration appear each year, with loss minimization as the most studied objective and
+most papers contributing heuristic approaches. Curiously, while the first work onDNR
+dates back to 1975 [3333], its NP-hardness was only established in 2018 [2828]. More recently,
+Gupta et al. [2323] and Ito et al. [2626] devised the first (polynomial-time) approximation
+algorithms for the special case1-DNR, where we have a single power source (i.e., one
+vertex with negative demand); among them anO(n)-approximation for general graphs and
+aO(√n)-approximation for grid graphs with uniform resistances [2323]. Our work continues
+the study of the approximability forDNR.
+1.1 Our contributions
+Our contributions can be divided into two parts; an overview is given in Fig.11.
+First, we continue the study of approximability of1-DNR(Section33). As our main
+result, we show that1-DNRadmits a polynomial-timeO(√n)-approximation algorithm
+on general graphs with uniform resistances; thereby resolving an open question by Gupta
+et al. [2323]. Our result makes use of an equivalent (known) flow formulation ofDNRand
+the fact that1-DNRis equivalent to aconfluent flowproblem. This paves the way for a
+randomized rounding-based approach. As soon as we allow non-uniform resistances, we
+can show1-DNRto not admit a PTAS unlessP =NP; this result holds even for binary
+resistances (r(e)∈{0,1}for alle∈E) and polynomial demands.
+1Because of accounting difficulties, these values should be understood as upper bounds.
+2
+1-DNR 2-DNR DNR
+n-approximation [2323] n-approximation (Section4.14.1)
+Non 1−ε-approximation
+even on planar graphs
+(Section 4.2.24.2.2)
+O(√n)-approximation
+if resistances are
+uniform (Section3.13.1)
+No(clog 2n)-approx.
+(Section 4.2.34.2.3)
+No PTAS
+(Section 3.23.2)
+No FPTAS even on
+grid graphs [2525]
+Approximation Quality
+Figure 1: Approximation Landscape. The three columns show results for the single-source,
+the two-source, and the generalDNRproblem.
+Second, we extend the approximability analysis toDNRwith more than one source
+(Section 44). This perspective is especially relevant today, as distributed energy resources
+that support decarbonization , such as solar panels and battery storage, are integrated into
+distribution networks [3535]. Here, we show that any acyclic22 flow routing the demand is an
+n-approximation forDNR. Moreover, we show that, even on planar graphs, a polynomial-
+timen1−ε-approximation algorithm forDNRimpliesP = NP for anyε> 0, even for binary
+resistances and polynomial demands. To obtain the hardness, we establish theNP-hardness
+of a balanced graph partitioning problem on planar graphs which was conjectured by Dyer
+and Frieze [1919] in 1985. Finally, we provide anΩ(log2n)approximation lower bound for
+2-DNR, again conditioned onP̸= NP and even for binary resistances and polynomial
+demands.
+1.2 Related work
+Network reconfiguration.Motivated by the 1973 oil crisis, Merlin and Back [ 3333]
+initiated the study ofDNR. Early work established heuristics [44, 1515, 3333, 3838], which was
+later complemented by various metaheuristic approaches [1010, 3434, 3636, 3737, 4040], as well as
+approaches based on mathematical programming [22], machine learning [2929], and quantum
+computing [3939].
+Despite the sustained interest from the engineering and heuristics communities, the-
+oretical work onDNRremains comparatively sparse. The first explicit hardness result
+was given by Khodabakhsh et al. [2828], showing that1-DNRis strongly NP-hard even for
+uniform demands and resistances, which rules out an FPTAS unlessP =NP. Gupta et al.
+[2323], in addition to their above-mentioned results, give a2-approximation algorithm on grid
+graphs with uniform demands and resistances. Ito et al. [2626] improve the asymptotic factor
+from2to9 /8. Moreover, they show that1-DNRis weakly NP-hard on grid graphs of
+2By acyclic, we mean free ofundirectedcycles.
+3
+height three, and stronglyNP-hard on arbitrary grid graphs.
+Further results with guaranteed error bounds are given by Inoue et al. [2424], who present
+an exponential-time algorithm forDNR, and by Khodabakhsh et al. [2828], who give an
+algorithm for1-DNRwhose guarantee is stated relative to an upper bound on the objective
+value rather than to the optimum.
+Transshipment and confluent flows.As we will show in Section22,DNRis equiva-
+lent to the problem of finding an acyclic flowf routing the demands so as to minimizeP
+{x,y}∈Er({x,y} )f(x,y )2 (assuming skew symmetry, i.e.,f(x,y ) =−f(y,x )).DNRthere-
+fore has two features that distinguish it from theTransshipmentproblem,33 which is
+solvable in almost-linear time [88, 1313]. These features are the quadratic (instead of linear)
+costs and the acyclicity constraint. Notably, one can evade theNP-hardness by dropping
+one of the two distinguishing features: Dropping the acyclicity constraint (i.e., allowing flow
+on all lines) yields the electrical flow problem, which can be solved (exactly) through convex
+quadratic programming [3030] and can be approximated to arbitrary precision in almost
+linear time [1414]. Replacing the quadratic with linear costs is a well-known polynomial-time
+solvable variant ofTransshipment[ 11, Chapter 11.2].
+A flow isconfluentif every vertex sends out flow over at most one edge. Earlier work
+studied the problem of finding a confluent flow minimizing the congestion, i.e., the maximum
+of the flows over edges. In particular, the foundational paper by Chen, Rajaraman, and
+Sundaram [1212] gives aeO(√n)-approximation algorithm based on randomized rounding
+for uniform supplies and capacities, where capacities are the inverse of resistances in
+our model.44 For arbitrary supplies and uniform capacities, Chen et al. [1111] essentially
+settle the approximability of minimum-congestion confluent flow: they present a(1 +lnk )-
+approximation algorithm and prove NP-hardness withinlog2k, wherek is the number of
+sink-adjacent vertices.1-DNRis equivalent to finding a confluent flow with a quadratic
+objective, which has not been studied previously to the best of our knowledge.
+1.3 An Engineer’s Perspective
+This work is a study ofDNRin its most elementary form, matching the formalizations
+used by the above-mentioned theoretical works [2323, 2525]. We highlight three aspects in
+which this model differs from its real-world counterpart. First, we replace a full load-flow
+model with a linearized, resistance-only surrogate: reactive power is neglected and voltages
+are treated as fixed at nominal, so that the flow across a line is determined solely by the
+downstream demand it serves. Second, we account for losses in the objective but not in the
+flow-conservation constraints; the additional injection needed to compensate for a resistive
+loss, which would itself flow upstream and incur further losses, is a second-order term that
+we omit. Third, we assume that every line is switchable, as is common in formulations
+of radiality-constrained DNR problems [3131, 4242], whereas in practice only a fraction of
+the lines can be switched [99], so that only a subset of the spanning trees is realizable.
+These simplifications mean that the inapproximability (but not the approximability) results
+presented in this work carry over to the real-world setting.
+3Also known asUncapacitated Min-Cost Flow; see Section4.14.1 for a definition.
+4In electrical networks, the inverse of resistance is known as conductance.
+4
+2 Preliminaries
+Let G = (V,E )be an undirected, connected graph with an electricalresistancer(e)∈R≥0
+for each edgee∈E and demandsd:V→R satisfyingP
+x∈V d(x) = 0. LetA :={(x,y )∈
+V×V|{x,y}∈E} be the set of oriented edges ofG. Aflowsatisfying d is an assignment
+f:A→Rsuch that
+X
+x∈NG(y)
+f(x,y) =d(y)for ally∈V(flow conservation), and
+f(x,y) =−f(y,x)for all(x,y)∈A(skew symmetry).
+Thesupport Gf = (V,Ef)of a flowf is the subgraph ofG containing all edges with nonzero
+flow, i.e.,Ef :={{x,y}∈E|f(x,y)̸= 0}. A flowfisacyclicif its supportG f is acyclic.
+Thepower lossof a flowfis
+L(f) :=
+X
+{x,y}∈E
+r({x,y})·
+ 
+f(x,y)
+2.
+Note that the power loss is well-defined becausef(x,y)2 =f(y,x) 2 by skew symmetry.
+Observe that a spanning treeTofGuniquely determines a flowf T, with
+fT (x,y) :=
+X
+v∈V(T y\x)
+d(v) =−
+X
+v∈V(T x\y)
+d(v)
+for every{x,y}∈E (T ), andfT (x,y ) := 0for every{x,y}/∈E (T ). Note thatfT satisfies
+the demands and its support is a subgraph ofT, andL(T) =L(fT ).
+Conversely, the supportGf of any acyclic flowf can be extended to a spanning tree by
+adding edges to connect the components ofGf.
+3 Single-Source Networks
+3.1 A Single-Source Approximation Algorithm
+Gupta et al. [2323] provide anO(√n)-approximation algorithm for1-DNRon grid graphs
+with uniform resistances (and the source located in a corner). They discuss the challenge
+of generalizing their result to planar graphs. In this section, we provide an O(√n)-
+approximation algorithm that even works on general graphs. We achieve this by a largely
+independent approach based on randomized rounding.
+Theorem 1.There is a randomizedO(√n)-approximation algorithm for1-DNRwith
+uniform resistances.
+We will interpret1-DNRas a confluent flow problem. We say that a flowf isconfluent
+if every vertex sends out flow over at most one edge, that is, for everyx∈V , there is at
+most oney∈N G(x)with f(x,y )> 0. In the literature on confluent flows, the standard
+assumption is that the network contains a single sink instead of a single source. These
+settings are equivalent by multiplication of all demands by−1. To match the terminology
+of the literature, we assume to have a single sink.
+Next, we describe the close relationship between solutions to the1-DNRproblem and
+confluent flows. In a spanning tree, each source has a unique path to the sink. Hence,
+5
+if a distribution network is in a spanning tree configuration, then each source sends out
+electrical current over exactly one edge, which means that the flow is confluent.
+Conversely, each confluent flow becomes an acyclic flow by removing directed flow cycles;
+see the textbook by Ahuja, Magnanti, and Orlin [11, Chapter 3.5] for details on directed
+flow cycle removal. Note that a flow cycle with opposed flow directions cannot occur in
+a confluent flow, since otherwise some vertex on the cycle would send out flow over two
+edges. Moreover, directed flow cycle removal can be performed in polynomial time and only
+decreases the flow over the edges it modifies, which implies that the power loss does not
+increase.
+When resistances are uniform (r≡ 1), then1-DNRminimizes the squared Euclidean
+norm of the flow on the edges. Hence, under the above considerations,1-DNRwith uniform
+resistances is the problem of finding an optimal confluent flow under the squared Euclidean
+norm.
+In contrast to confluent flows, we refer to general flows, which may split at vertices,
+assplittable. As noted by Gupta et al. [2323], the gap between the minimum power loss of
+a splittable flow and that of a confluent flow can be as large asΩ(n). This presents a
+significant obstacle to the use of splittable-flow relaxations. The same difficulty arises when
+minimizing the congestion, i.e., theℓ∞-norm [1212, 3232]. Addressing this, Chen, Rajaraman,
+and Sundaram [1212] make a crucial observation regarding confluent flows: since the entire
+outflow of each vertex is carried by a single edge, the vertex outflows directly correspond to
+the edge flows. This enables us to adopt a helpful vertex-centric view.
+We remark that Chen, Rajaraman, and Sundaram [1212] present a randomized rounding
+algorithm for theℓ∞-norm that closely resembles our algorithm. The analyses, however,
+differ fundamentally: they bound higher moments of the rounded flow through each vertex,
+whereas we use a coupling argument. It is not clear how to extend their analysis to the
+squared Euclidean norm. Moreover, they assume uniform demands at the sources and
+obtain an approximation ratio that is larger by a polylogarithmic factor.
+We proceed with the description of our algorithm. LetI = (G = (V,E ),d,r )be an
+instance of1-DNRwith r≡ 1. Lett∈V be the single sink. Given a flowf, theoutflow
+of a vertexx∈Vis
+f out(x) :=
+X
+y∈NG(x)
+max(0,f(x,y)).
+Iffis a confluent flow, then the vertex outflows determine the loss:
+L(f) =
+X
+x∈V
+ 
+f out(x)
+2.
+Let A :={(x,y )∈V×V|{x,y}∈E} be the set of oriented edges ofG. We consider
+the following splittable-flow relaxation:
+minimize
+X
+x∈V
+ 
+f out(x)
+2
+subject to
+X
+x∈NG(y)
+f(x,y) =d(y)for ally∈V(flow conservation), and
+f(x,y) =−f(y,x)for all(x,y)∈A(skew symmetry),
+wheref(x,y)is a variable for each(x,y)∈A, and
+f out(x) :=
+X
+y∈NG(x)
+max(0,f(x,y)).
+6
+Using a standard transformation, we obtain an equivalent quadratic program (QP). More
+precisely, we makef out(x)a variable for eachx∈V , introduce a variablef max(x,y )for
+each(x,y)∈A, and add the constraints
+f max(x,y)≥f(x,y)for all(x,y)∈A,
+f max(x,y)≥0for all(x,y)∈A, and
+f out(x)≥
+X
+y∈NG(x)
+f max(x,y)for allx∈V.
+Letfsplit be an optimal splittable flow solving the above QP relaxation. Since the QP is
+convex, we can computefsplit in polynomial time [3030]. Moreover,fsplit contains no directed
+flow cycles because of its optimality.
+Next, we describe the randomized rounding procedure for obtaining a confluent flow
+fromfsplit. LetS′ :={x∈V|f out
+split(x)> 0} be the set of vertices with positive outflow. We
+define the graphG′ := (V′,A′)where V′ :=S′∪{t} andA′ :={(x,y )∈A|f split(x,y )> 0}.
+Sincefsplit contains no directed flow cycles,G′ is a directed acyclic graph (DAG). Moreover,
+each vertex ofS′ has at least one outgoing arc inG′ because of flow conservation. Note
+that every vertex that is contained inG but not inG′ has an outflow of zero and hence
+zero demand.
+To obtain a confluent flow, we select one outgoing arc for each vertexx∈S ′: we choose
+the arc(x,y)∈A ′ with probability
+px(y) := fsplit(x,y)
+f out
+split(x) .
+Note thatpx is indeed a probability distribution.
+Since G′ is a DAG, no cycles are formed: the chosen arcs form a spanning arborescence
+(i.e., a rooted tree in which every directed edge points to the root) ofG′ directed toward
+the sinkt. This spanning arborescence induces a unique confluent flowfconf overG′. AsG
+and G′ differ only by demand-0vertices,fconf is also a confluent flow overG. (Recall that
+every vertex must send out flow overat mostone edge.) We returnfconf as the result.
+Algorithm 1(Summary).Input:An instanceI= (G= (V,E),d,r≡1)of1-DNR.
+1. Compute an optimal splittable flowfsplit solving the quadratic program corre-
+sponding toI.
+2. Use randomized rounding to obtain a confluent flowfconf from fsplit: for each
+vertex with positive outflow, choose one outgoing arc with probability proportional
+to the flow it carries.
+3. Returnf conf.
+We regard the output of the algorithm as a random confluent flowFconf, where the
+randomness is in the selection of the outgoing arcs. We claim that the rounding degrades
+the quality by a factor of at most√nin expectation. Formally, we argue that
+E
+
+L(Fconf)
+
+≤√n
+X
+x∈V
+ 
+f out
+split(x)
+2≤√nOPT(I),
+7
+where the second inequality follows immediately becausefsplit solves the QP relaxation
+ofI. It remains to show the first inequality.
+For eachx∈V ′, letPx denote the random path fromx to the sinkt formed by the
+selected outgoing arcs. Thus,Fconf andPx are determined by the same random choices and
+thereby generally dependent. We may interpretPx as a random walk taken by a unit of flow
+starting at vertexx. We will use the linearity of expectation to decompose the expected
+lossE
+
+L(Fconf)
+
+into pairwise contributions arising from dependent random paths.
+Forv,x∈V ′, the indicator variable1[v∈P x]is1if Px visits v, and0otherwise. Using
+this notation, we have
+F out
+conf(v) =
+X
+x∈S′
+−d(x)1[v∈P x]
+since each vertexx∈S ′ contributes−d(x)units of flow wheneverPx visits v. Squaring
+yields
+ 
+F out
+conf(v)
+2 =
+ X
+x∈S′
+−d(x)1[v∈P x]
+! X
+x∈S′
+−d(x)1[v∈P x]
+!
+=
+X
+x∈S′
+X
+y∈S′
+d(x)d(y)1[v∈P x]1[v∈P y].
+This allows us to rewrite the expected loss as
+E[L(Fconf)] =E
+"X
+v∈S′
+ 
+F out
+conf(v)
+2
+#
+=E
+
+X
+v∈S′
+X
+x∈S′
+X
+y∈S′
+d(x)d(y)1[v∈P x]1[v∈P y]
+
+
+=E
+
+X
+x∈S′
+X
+y∈S′
+d(x)d(y)
+X
+v∈S′
+1[v∈P x]1[v∈P y]
+
+
+=
+X
+x∈S′
+X
+y∈S′
+d(x)d(y)E
+"X
+v∈S′
+1[v∈P x]1[v∈P y]
+#
+,
+where the last equality is due to the linearity of expectation.
+Note thatE
+P
+v∈S′ 1[v∈P x]1[v∈P y]
+
+is the expected length of the overlap betweenPx
+and Py. The challenge is thatPx and Py are generally dependent. We overcome this by
+conditioning on the first meeting point. For allx,y∈S ′, letMx,y be a random variable
+representing the vertexv∈V ′ at whichPx and Py meet for the first time. If two random
+paths meet at the same vertexv, then they take the same route fromv onward; this is
+because each vertex of the rounded flow has at most one outgoing arc. We denote the
+8
+(random) length of a (random) pathPby|P|. Using the law of total expectation, we get
+E
+"X
+v∈S′
+1[v∈P x]1[v∈P y]
+#
+=
+X
+u∈V′
+Pr(Mx,y =u)E
+"X
+v∈S′
+1[v∈P x]1[v∈P y]
+Mx,y =u
+#
+=
+X
+u∈V′
+Pr(Mx,y =u)E
+"X
+v∈S′
+1[v∈P u]
+#
+=
+X
+u∈V′
+Pr(Mx,y =u)E[|P u|]
+We have
+E[|Pu|] =E
+"X
+v∈S′
+1[v∈P u]
+#
+=
+X
+v∈S′
+Pr(v∈P u).
+Squaring yields
+E[|Pu|]2 =
+ X
+v∈S′
+Pr(v∈P u)
+!2
+≤n
+X
+v∈S′
+Pr(v∈P u)2,
+where the inequality is due to Cauchy-Schwarz. By taking the square root, we get
+E[|Pu|]≤ √n
+sX
+v∈S′
+Pr(v∈P u)2≤√n
+X
+v∈S′
+Pr(v∈P u)2,
+where the second inequality holds because ofP
+v∈S′ Pr(v∈P u)2≥Pr (u∈P u)2 = 1if
+u∈S ′, and because ofE[|Pt|] = 0ifu=t.
+For eachx∈V ′, let P′
+x and P′′
+x be independently sampled copies ofPx; they are
+independent of all other random paths and of each other. We find that
+E[|Pu|]≤ √n
+X
+v∈S′
+Pr(v∈P u)2
+=√n
+X
+v∈S′
+Pr(v∈P ′
+u) Pr(v∈P ′′
+u )
+=√n
+X
+v∈S′
+E
+
+1[v∈P ′
+u]
+
+E
+
+1[v∈P ′′
+u ]
+
+=√nE
+"X
+v∈S′
+1[v∈P ′
+u]1[v∈P ′′
+u ]
+#
+,
+where the last equality uses the independence ofP′
+u andP ′′
+u.
+Forx,y∈S ′, letM′
+x,y be a random variable representing the vertex at whichP′
+x and
+P′′
+y first meet. We claim thatPr(Mx,y =u) = Pr(M′
+x,y =u)for all x,y∈S ′ and u∈V ′.
+The random pathsPx and Py are dependent because they take the same route after they
+first meet. The decision which outgoing arc to choose, however, is made independently at
+random for each vertex. Hence, until their first meeting,Px and Py evolve independently,
+making their joint behavior indistinguishable from the pairP′
+x, P′′
+y. This shows that the
+claim holds.
+9
+We now derive a useful upper bound for the expected overlap ofPx andP y.
+E
+"X
+v∈S′
+1[v∈P x]1[v∈P y]
+#
+=
+X
+u∈V′
+Pr(Mx,y =u)E[|P u|]
+≤√n
+X
+u∈V′
+Pr(Mx,y =u)E
+"X
+v∈S′
+1[v∈P ′
+u]1[v∈P ′′
+u ]
+#
+=√n
+X
+u∈V′
+Pr(M′
+x,y =u)E
+"X
+v∈S′
+1[v∈P ′
+x]1[v∈P ′′
+y ]
+M′
+x,y =u
+#
+=√nE
+"X
+v∈S′
+1[v∈P ′
+x]1[v∈P ′′
+y ]
+#
+To complete the proof, we need the following lemma, which states that the expected
+outflow ofF conf matches the outflow offsplit at each vertex.
+Lemma 2.For eachv∈S ′, we haveE[F out
+conf(v)] =f out
+split(v).
+The proof of the lemma is by induction over a topological ordering of the vertices ofG′;
+we defer it to the end of this section. Finally, we find that
+E[L(Fconf)] =
+X
+x∈S′
+X
+y∈S′
+d(x)d(y)E
+"X
+v∈S′
+1[v∈P x]1[v∈P y]
+#
+≤
+X
+x∈S′
+X
+y∈S′
+d(x)d(y)√nE
+"X
+v∈S′
+1[v∈P ′
+x]1[v∈P ′′
+y ]
+#
+=√n
+X
+v∈S′
+E
+
+X
+x∈S′
+−d(x)1[v∈P ′
+x]
+
+ E
+
+X
+y∈S′
+−d(y)1[v∈P ′′
+y ]
+
+
+=√n
+X
+v∈S′
+ 
+E[F out
+conf(v)]
+2
+=√n
+X
+v∈S′
+ 
+f out
+split(v)
+2
+≤√nOPT(I).
+We conclude that Algorithm11 is a randomizedO(√n)-approximation algorithm for
+1-DNR.
+Proof of Lemma22. We use induction along a topological ordering of the vertices ofG′.
+For the base case, letv∈S ′ be a vertex without incoming arcs. Then, the outflow ofv
+equals−d(v), and henceE[F out
+conf(v)] =−d(v) =f out
+split(v).
+We proceed to the induction step. Letv∈S ′ and assume that the induction hypothesis
+10
+holds for all predecessors ofv. We find that
+E[F out
+conf(v)] =−d(v) +
+X
+u: (u,v)∈A′
+E[F out
+conf(u)]pu(v)
+=−d(v) +
+X
+u: (u,v)∈A′
+f out
+split(u)pu(v)
+=−d(v) +
+X
+u: (u,v)∈A′
+fsplit(u,v)
+=f out
+split(v).
+3.2 Single-Source Hardness
+In this section, we prove the following.
+Theorem 3.1-DNRis APX-hard, even if each resistance is either0or1and all demands
+are polynomially bounded in the instance size.
+We perform an L-reduction from the following problem.
+Quadratic Load Balancing (QLB)
+Input: A setJ of jobs, a setM of machines, job weightsw:J→N ,
+and a mappingA:J→ 2M that assigns to each jobj∈J a
+nonempty setA(j)of available machines.
+Solution:An assignmentσ:J→Mwithσ(j)∈A(j)for everyj∈J.
+Objective:Minimize the costC(σ) :=
+X
+i∈M
+
+ X
+j:σ(j)=i
+w(j)
+
+
+2
+.
+TheQLBproblem is APX-hard even if each job weight is either1or3[ 33]. For an
+L-reduction, we must provide two polynomial-time mappings. First, a “forward” mapping
+that maps aQLBinstance I to a1-DNRinstance I′ such that OPT(I′)≤αOPT (I)
+for some constantα. Second, a “backward” mapping that maps a solutionT forI′ to a
+solution σ forI such thatC(σ)−OPT (I)≤β (L(T )−OPT (I′))for some constantβ. We
+will prove these inequalities forα=β= 1.
+Construction 1(Forward Mapping).Let I = (J,M,w,A )be an instance ofQLB. We
+construct an instanceI′ = (G = (V,E ),d,r )of1-DNRas follows (see Fig. 22 for an
+illustration).
+LetV :={s}∪J∪M . LetEs :={{s,i}|i∈M} ,EA :={{i,j}|j∈J, i∈A (j)}, and
+E :=Es∪EA. Moreover, letd(j) :=w(j)for each j∈J , d(i) := 0for each i∈M , and
+d(s) :=− P
+j∈Jw(j). Finally, letr(e) := 1ife∈E s, andr(e) := 0otherwise.⋄
+Note thatG is connected and thatP
+v∈V d(v) = 0. Moreover, all demands are polynomi-
+ally bounded in the instance size. LetI be an instance ofQLB, and letI′ be the correspond-
+ing instance of1-DNR. We show thatOPT(I′)≤OPT (I). Letσ∗ :J→M be an optimal
+assignment forI. Note thatT∗ := (V,E∗)with E∗ :=Es∪{{i,j}|j∈J, i =σ∗(j)} is a
+11
+s −
+X
+j∈J
+w(j)
+···
+i∈A(j ′)i∈A(j ′)i∈A(j ′)i∈A(j ′)i∈A(j ′)i∈A(j ′)i∈A(j ′)i∈A(j ′)i∈A(j ′)i∈A(j ′)i∈A(j ′)i∈A(j ′)i∈A(j ′)i∈A(j ′)i∈A(j ′)i∈A(j ′)i∈A(j ′)i∈A(j ′)i∈A(j ′)i∈A(j ′)i∈A(j ′)i∈A(j ′)i∈A(j ′)i∈A(j ′)i∈A(j ′)i∈A(j ′)i∈A(j ′)i∈A(j ′)i∈A(j ′)i∈A(j ′)i∈A(j ′)i∈A(j ′)i∈A(j ′)
+···
+i′∈A(j′)i′∈A(j′)i′∈A(j′)i′∈A(j′)i′∈A(j′)i′∈A(j′)i′∈A(j′)i′∈A(j′)i′∈A(j′)i′∈A(j′)i′∈A(j′)i′∈A(j′)i′∈A(j′)i′∈A(j′)i′∈A(j′)i′∈A(j′)i′∈A(j′)i′∈A(j′)i′∈A(j′)i′∈A(j′)i′∈A(j′)i′∈A(j′)i′∈A(j′)i′∈A(j′)i′∈A(j′)i′∈A(j′)i′∈A(j′)i′∈A(j′)i′∈A(j′)i′∈A(j′)i′∈A(j′)i′∈A(j′)i′∈A(j′)
+···
+j
++w(j)
+···
+j′
++w(j′)
+···
+j′′
++w(j′′)
+Es
+M
+EA
+J
+Figure 2: Illustration of Construction11. Demands are shown in gray. Thick edges have unit
+resistance, while thin edges have zero resistance. The illustration shows example machinesi
+andi′, as well as example jobsj,j′, andj′′. The jobj′ can be processed on either machinei
+ori′.
+spanning tree ofG. We find that
+L(T∗) =
+X
+{s,i}∈Es
+ 
+fT∗(s,i)
+2 =
+X
+{s,i}∈Es
+
+ X
+{i,j}∈E∗∩EA
+d(j)
+
+
+2
+=
+X
+i∈M
+
+ X
+j:σ ∗(j)=i
+w(j)
+
+
+2
+=C(σ ∗).
+Hence,OPT(I ′)≤L(T ∗) =C(σ ∗) = OPT(I).
+Construction 2(Backward Mapping).Let T⊆G be a solution toI′. We construct a
+solution σ:J→M toI as follows. For eachj∈J there exists a unique(j,s )-path inT;
+let{j,i j}be the first edge on this path. Then, letσ(j):=i j for eachj∈J.⋄
+Let T = (V,E′)⊆G be a solution toI′, and letσ:J→M be the corresponding
+solution toI. We first show thatC(σ)≤L (T ). Consider an edge{s,i}∈E s∩E (T ). The
+removal of{s,i} splits T into two components; letVi be the vertex set of the component
+containingi. We get
+C(σ) =
+X
+i∈M
+
+ X
+j:σ(j)=i
+w(j)
+
+
+2
+=
+X
+{s,i}∈E′
+X
+h∈Vi∩M
+
+ X
+j:σ(j)=h
+w(j)
+
+
+2
+≤
+X
+{s,i}∈E′
+
+ X
+h∈Vi∩M
+X
+j:σ(j)=h
+w(j)
+
+
+2
+=
+X
+{s,i}∈E′
+
+ X
+j∈Vi∩J
+w(j)
+
+
+2
+=
+X
+{s,i}∈E′
+(fT (s,i)) 2 =L(T),
+where the second equality follows since each machine appears in exactly one component of
+T−{s} , and the third-to-last equality follows becauseσ assigns each job to exactly one
+machine. Using OPT(I′)≤OPT (I), we conclude thatC(σ)−OPT (I)≤L (T )−OPT (I′).
+Therefore, the mappings satisfy the required inequalities and Theorem33 holds.
+12
+4 Multi-Source Networks
+4.1 A Multi-Source Approximation Algorithm
+We provide an(n− 1)-approximation algorithm forDNRby a relaxation to theTrans-
+shipmentproblem, also known asUncapacitated Minimum Cost Flow.
+Transshipment
+Input: A connected undirected graphG = (V,E ), a demand function
+d:V→R satisfyingP
+x∈V d(x) = 0, and a cost functionc:E→
+R≥0.
+Solution:A flowfsatisfyingd.
+Objective:Minimize P
+{x,y}∈Ec({x,y})·
+f(x,y)
+.
+It is well-known that every instance of theTransshipmentproblem has an optimal
+solution that induces a forest and can be found in polynomial time [11, Chapter 11.2]. Hence,
+the relevant difference betweenTransshipmentandDNRlies in their objective functions:
+edge flows appear linearly in the former and quadratically in the latter. We claim that the
+following algorithm is an(n−1)-approximation algorithm forDNR.
+Algorithm 2.Input:An instanceI= (G= (V,E),d,r)ofDNR.
+1. Construct an instanceI′ = (G = (V,E ),d,c )ofTransshipmentthat has G
+anddin common withIand hasc(e) :=
+p
+r(e)for eache∈E.
+2. Compute an optimal acyclic flow solutionftoI′.
+3. Returnf.
+Theorem 4.Algorithm 22 is an(n−1)-approximation algorithm forDNR.
+Proof. Let f be any acyclic flow overG satisfying d. For every edge{x,y}∈E , de-
+fine the auxiliary quantity wf({x,y} ) :=
+p
+r({x,y})·|f (x,y )|. The cost of f in the
+context ofTransshipmentis C(f) :=P
+e∈Ewf(e), whereas the power loss isL(f) =P
+{x,y}∈Er({x,y} )·f (x,y )2 =P
+e∈Ewf(e)2. Sincef is acyclic, at mostn− 1values of wf
+are nonzero. Hence, we have
+X
+e∈E
+wf(e)2≤
+ X
+e∈E
+wf(e)
+!2
+≤(n−1)
+X
+e∈E
+wf(e)2,
+where the first inequality follows from the nonnegativity ofwf and the second inequality
+is due to Cauchy-Schwarz. Equivalently,L(f)≤C (f)2≤ (n− 1)·L (f). Let ˆf be an
+optimal acyclicTransshipmentflow, and let f∗ be an optimalDNRflow. We find that
+L( ˆf)≤C ( ˆf)2≤C (f∗)2≤ (n−1)·L(f∗). Therefore, Algorithm22isan( n−1)-approximation
+algorithm.
+13
+4.2 Multi-Source Hardness
+We prove two inapproximability results for multi-source networks. First, on planar graphs
+with an unrestricted number of sources,DNRcannot be approximated within a factor of
+n1−ε for anyε> 0unlessP = NP. We obtain this result by a reduction from a special case
+ofPerfectly Balanced Connected Partition, which we prove NP-hard beforehand.
+Second, we consider networks containing only two sources: on general graphs,2-DNR
+cannot be approximated within a factor ofclog 2n for some constantc> 0unlessP = NP.
+4.2.1 Hardness of Perfectly Balanced Connected Partition
+We prove a conjecture of Dyer and Frieze [1919] on the complexity of partitioning the vertex
+set of a graph into equally sized connected parts.
+Perfectly Balanced Connected Partition (BCP)
+Input:A graphG= (V,E)and a positive integerk.
+Question: Is there a partition ofV into setsV1,...,V k such that the in-
+duced subgraph G[Vi]is connected and |Vi| =|V|/k for each
+i∈{1,...,k}?
+Dyer and Frieze [1919] established two separate hardness results for this problem. First,
+they proved NP-hardness on planar graphs. Second, they proved NP-hardness for every
+fixed numberk≥ 2of parts. They conjectured that the problem remains NP-hard even
+when these two restrictions are imposed simultaneously. Subsequent work continues to cite
+the hardness on planar graphs and for fixedk≥ 2as separate facts [77, 2020, 4141], suggesting
+that the conjecture is still open. When vertices have weights, the problem is known to be
+weakly NP-hard for every fixedk≥ 2on grid graphs of height three [55] and on series-parallel
+graphs [2727]. We first prove the conjecture fork = 2. The full conjecture then follows as a
+corollary and implies strong NP-hardness for the vertex-weighted setting.
+Theorem 5.BCPis NP-hard on planar graphs withk= 2.
+We perform a polynomial-time reduction from a variant of the following problem, which
+asks whether a partial 2-coloring of a graph can be extended so that the vertices of each of
+the two colors induce a connected subgraph.
+2-Disjoint Connected Subgraphs (2DCS)
+Input:A graphG= (V,E)and disjoint setsR,B⊆V.
+Question: Are there disjoint setsR′,B′⊆V such thatR′⊇R , B′⊇B ,
+and bothG[R′]andG[B ′]are connected?
+We refer to the vertices inR as red, the vertices inB as blue, and the remaining vertices
+as white. Gray et al. [2121] prove that2DCSis NP-hard on planar graphs. By inspecting
+their reduction, we find that the constructed instance is a connected graph with a planar
+embedding in which the boundary of some face contains both a red and a blue vertex.
+(Each “inverter gadget” in their proof has such a face.)
+Fact 6([2121]).2DCSis NP-hard on connected planar graphs, even if each instance comes
+with a planar embedding containing a face whose boundary includes both a red and a blue
+vertex.
+14
+We use this as the source problem in our reduction. The idea is to copy the graph of
+the2DCSinstance and simulate vertex weights by attaching pendant vertices (vertices of
+degree one) to red and blue vertices. Red vertices receive many pendants, most blue vertices
+receive a moderate number of pendants, and white vertices receive none. A distinguished red
+vertexvr and a distinguished blue vertexvb receive specially chosen numbers of pendants
+so that the total pendant weight of the red vertices equals that of the blue vertices. This
+will force any feasible partition to separate the red and blue vertices.
+Construction 3.Let I = (G,R,B )be an instance of2DCSwhere G is a connected
+planar graph. Fix a planar embedding ofG with a facef whose boundary contains both a
+red vertexvr∈R and a blue vertexvb∈B . Construct an instanceI′ = (G′,k )ofBCP
+withk= 2as follows.
+Let G′ initially be a copy ofG, and letn :=|V (G)|. Attach100n2 pendant vertices to
+each vertex inR\{v r}. Attach10n pendant vertices to each vertex inB\{v b}. Attach
+100n2 +|B|· 10n pendant vertices tovr, and|R|· 100n2 +10n pendant vertices tovb. Finally,
+add a new(vr,vb)-pathP rb withninternal vertices, drawn in the interior off.⋄
+The graphG′ is planar by construction and has|R|· 200n2 +|B|· 20n + 2n vertices.
+Hence, for any solutionV1,V 2 toI ′, we have|V1|=|V 2|=|R|·100n 2 +|B|·10n+n.
+For each original vertexv∈V (G), let pen(v)⊆V (G′)denote the pendant vertices
+attached tovin the construction, and letpen[v] := pen(v)∪{v}.
+Observation 7.Let V1,V 2 be any solution toI′. For each vertexv∈V (G), we have either
+pen[v]⊆V 1 orpen[v]⊆V 2.
+Proof. Assume for contradiction thatv∈V 1 and some pendant vertexp∈pen (v)is
+contained inV2. Then,p is isolated inG′[V2]. Since|V2|> 1, we conclude thatG′[V2]is
+not connected, a contradiction.
+Lemma 8.Instance I = (G,R,B )of2DCSis a yes-instance if and only if the instance
+I′ = (G′,k= 2)ofBCPobtained fromIis ayes-instance.
+Proof. (⇒) LetR′,B′ be a solution toI and arbitrarily extendR′ and B′ to a partition
+R′′,B′′ of V (G)such that G[R′′]and G[B′′]are connected. We construct a partitionV1,V 2
+of V (G′). Initially, letV1 :=S
+v∈R′′ pen[v]and V2 :=S
+v∈B′′ pen[v]. This leaves only the
+interior vertices of the pathPrb unassigned. We assign toV1 the|B′′| interior vertices of
+Prb that are closest tovr, and toV2 the|R′′| interior vertices ofPrb that are closest tovb.
+Note that bothG′[V1]and G′[V2]are connected. Moreover, V1 contains|B′′| vertices ofPrb,
+|R′′|vertices ofG, and all pendants attached to red vertices. Hence, we have
+|V1|=|R ′′|+|B ′′|+ (|R|−1)·100n 2 + 100n2 +|B|·10n
+=n+|R|·100n 2 +|B|·10n
+=|V(G ′)|/2.
+Since V1,V 2 is a partition ofV (G′), this implies that|V1| =|V2|. Thus,V1,V 2 is a solution
+toI ′.
+(⇐) LetV1,V 2 be a solution toI′ and assume without loss of generality (by symmetry)
+that vb∈V 2. First, we show that every red vertex is contained inV1. Suppose that there is
+a red vertexv∈Rwithv∈V 2. Then, we obtain the contradiction
+|V2|≥|pen[v b]|+|pen[v]|>|R|·100n 2 + 100n2>|R|·100n 2 +|B|·10n+n=|V 2|,
+15
+where we use|B|≤nin the third inequality.
+Next, we show that every blue vertex is contained inV2. Assume for contradiction
+that there is a blue vertexv∈B with v /∈V2. Hence, apart fromvb, at most|B|− 2blue
+vertices are contained inV2. Moreover,G′ contains at most2n non-pendant vertices, and
+recall thatV 2 contains no red vertices. We obtain the contradiction
+|V2|≤|pen(v b)|+ (|B|−2)·10n+ 2n
+=|R|·100n 2 + (|B|−1)·10n+ 2n
+<|R|·100n 2 +|B|·10n+n
+=|V 2|.
+In summary, every red vertex lies inV1, and every blue vertex lies inV2. Now, let
+R′ :=V 1∩V(G)andB ′ :=V 2∩V(G), and note thatR′,B′ is a solution toI.
+This concludes the proof of Theorem55. The NP-hardness for every fixedk≥ 2follows
+by a simple reduction from thek = 2case first used by Dyer and Frieze [1919]. We sketch it
+here.
+Corollary 9.BCPis NP-hard on planar graphs for every fixedk≥2.
+Proof. Given an instance(G, 2)ofBCPwith n :=|V (G)|, attach a path consisting of
+(k− 2)·⌊n/ 2⌋ new vertices to some vertex ofG. LetG′ be the resulting graph. Then, any
+feasible partition ofG′ intok equally sized parts must consist of two parts dividing the
+original graphG and k− 2parts dividing the new path. Hence,(G′,k )is equivalent to
+(G,2).
+This resolves the conjecture of Dyer and Frieze [1919]. For the reduction toDNRin
+the next section, we consider an extension ofBCPin which each part must contain a
+prescribed terminal vertex: the input contains pairwise distinct terminal verticesv1,...,v k,
+and a feasible partitionV1,...,V k must satisfyvi∈V i for eachi∈{ 1,...,k} . We obtain
+the following corollary.
+Corollary 10.The prescribed-terminal variant ofBCPis NP-hard on connected planar
+graphs withk= 2, even if the two terminals lie on the boundary of the outer face.
+Proof. We have seen that every solution to the instance obtained by Construction33separates
+the red and the blue vertices. Hence, the problem remains NP-hard if we prescribevr
+and vb as terminals. The constructed graph is planar and connected, and sincevr and vb
+lie on the boundary of a common face even after adding the pathPrb, we may choose an
+embedding where this face is the outer face.
+4.2.2 Hardness of Multi-Source Distribution Network Reconfiguration
+Next, we show that, for everyε> 0,DNRon planar graphs cannot be approximated within
+a factor ofn1−ε unlessP = NP. First, we prove the following somewhat weaker theorem,
+which establishes inapproximability for every constant approximation factor. We will later
+derive the stronger statement as a corollary.
+Theorem 11.For every ρ> 1, there is noρ-approximation algorithm forDNRon planar
+graphs unlessP = NP. This holds even if each resistance is either0or1and all demands
+are polynomially bounded in the instance size.
+16
+G1 G2 ··· Gρ
+a
+−ρ
+b1 −ρN
+2 + 1−ρN
+2 + 1−ρN
+2 + 1−ρN
+2 + 1−ρN
+2 + 1−ρN
+2 + 1−ρN
+2 + 1−ρN
+2 + 1−ρN
+2 + 1−ρN
+2 + 1−ρN
+2 + 1−ρN
+2 + 1−ρN
+2 + 1−ρN
+2 + 1−ρN
+2 + 1−ρN
+2 + 1−ρN
+2 + 1−ρN
+2 + 1−ρN
+2 + 1−ρN
+2 + 1−ρN
+2 + 1−ρN
+2 + 1−ρN
+2 + 1−ρN
+2 + 1−ρN
+2 + 1−ρN
+2 + 1−ρN
+2 + 1−ρN
+2 + 1−ρN
+2 + 1−ρN
+2 + 1−ρN
+2 + 1−ρN
+2 + 1−ρN
+2 + 1 b2 −ρN
+2 + 1 ··· bρ −ρN
+2 + 1 ccccccccccccccccccccccccccccccccc −ρ2N
+2
+x1 +ρ x2 +ρ xρ +ρ
+y1 +ρ y2 +ρ yρ +ρ
+Figure 3: Illustration of Construction44. Demands are shown in gray. Thick edges have
+unit resistance, while thin edges have zero resistance.
+We perform a gap-introducing reduction from the prescribed-terminal variant ofBCP
+on connected planar graphs with the two terminals on the boundary of the outer face (see
+Corollary 1010). A gap-introducing reduction mapsyes-instances to instances with small
+optimum value andno-instances to instances with large optimum value in polynomial time.
+An approximation algorithm that bridges the gap would distinguish the two cases. We may
+assume that the number of vertices in theBCPinstance is even since this only discards
+trivialno-instances.
+Construction 4.Fix ρ > 1and let I = (G,x,y )be an instance ofBCPwhere G is
+connected, planar, and has prescribed terminal verticesx,y on the boundary of its outer
+face. Construct an instanceI′ = (G′,d,r )ofDNRas follows (see Fig. 33 for an illustration).
+Let G′ initially be empty, and letN =|V (G)|. If ρ is not an integer, then replace it
+by⌈ρ⌉. Createρ copies ofG, namedG1,...,G ρ, and add them toG′. We refer to the copy
+of vertexx in graphGi as xi for eachi∈{ 1,...,ρ} , and use analogous notation for the
+copies ofy. Add the verticesa,c, and, for eachi∈{ 1,...,ρ} , a vertexbi. Add the edge
+setsE a :={{a,c}}∪ Sρ
+i=1{{a,bi}},E B :=Sρ
+i=1{{bi,xi}}, andEc :=Sρ
+i=1{{c,yi}}.
+Choose d(a) :=−ρ, d(bi) :=−ρN/2 + 1for every i∈{ 1,...,ρ} , d(c) :=−ρ2N/2,
+and d(v) := ρ for everyv∈ Sρ
+i=1V (Gi). Finally, letr(e) := 1if e∈E a, andr(e) := 0
+otherwise. ⋄
+Proof of Theorem1111. It is straightforward to verify thatP
+v∈V(G′)d(v) = 0. As evident
+from Fig.33,G′ is connected and planar. Moreover, for fixedρ, all demands are polynomially
+bounded in the instance size. We establish the following gap: ifI is a yes-instance, then
+OPT(I′)≤ρ, whereas ifIis ano-instance, thenOPT(I ′)≥ρ 2.
+We first consider the case thatI is a yes-instance. Then, there exists a solutionVx,Vy
+toI. We may assume thatx∈V x and y∈V y. Let Tx be a spanning tree ofG[Vx]and
+let Ty be a spanning tree ofG[Vy]. For eachi∈{ 1,...,ρ} , letTi
+x, Ti
+y denote the copies
+of Tx and Ty in Gi. Now, letE′ :=Ea∪EB∪Ec∪Sρ
+i=1(E(Ti
+x)∪E (Ti
+y))and let T′ be the
+subgraph ofG′ induced byE′. Note thatT′ is a spanning tree ofG′ and hence a solution to
+17
+I′. We havefT′(a,bi) =d(bi) +P
+v∈V(T ix)d(v) =−ρN
+2 + 1 +ρN
+2 = 1for each i∈{ 1,...,ρ} ,
+andfT′(a,c ) =d(c) +Pρ
+i=1
+P
+v∈V(T iy)d(v) =−ρ2N
+2 + ρ2N
+2 = 0. Since only edges inEa have
+nonzero resistance, we conclude thatL(T′) =ρ. Therefore,OPT(I ′)≤ρ.
+We now turn to the case thatI is a no-instance. The sourcea emits ρ units of flow.
+If only one edge carries flow away froma, then this edge alone produces a loss of at
+least ρ2. Hence, from now on, assume that at least two edges carry flow away froma.
+Let T′ be a spanning tree ofG′ and assume for contradiction thatL(T′) < ρ2. Let
+{a,bi}∈E (T′)be one of the edges carrying flow away froma. The flow on this edge must
+satisfy1≤f T′(a,bi)<ρ.
+Let T′
+i be the component ofT′−{a} that contains bi. We claim that c∈V (T′
+i).
+Suppose not. Since botha and c are missing fromT′
+i, we haveV (T′
+i) ={bi}∪V x for some
+Vx⊆V(G i). We find that
+fT′(a,bi) =d(b i) +
+X
+v∈Vx
+d(v) =− ρN
+2 + 1 +ρ|Vx|= 1 +ρ
+
+|Vx|− N
+2
+
+.
+The constraint1 ≤f T′(a,bi) < ρ forces|Vx| = N/2. Let Vy := V (Gi)\V x. Clearly,
+xi∈V x. Moreover,yi∈V y holds becauseVy consists of sinks and{yi,c} is the only edge
+available to connect them to a source for flow conservation. Overall, note thatVx,Vy directly
+corresponds to a solution toI, a contradiction. This proves the claim thatc∈V(T′
+i).
+Now, consider a second edge carrying flow away froma. If it is{a,c}, then{a,bi}, the
+(bi,c )-path inT′
+i, and{a,c} form a cycle inT′. If it is{a,bj} for somej̸ = i, then the
+claim places bothbi and bj in the component ofT′−{a} containingc. Hence,{a,bi}, the
+(bi,bj)-path, and{a,bj} form a cycle inT′. Either way,T′ is not a tree, a contradiction.
+We conclude thatL(T′)≥ρ 2, and henceOPT(I′)≥ρ 2.
+The parameterρ does not need to be a constant: the construction can still be performed
+in polynomial time ifρ is polynomially bounded in the size of theBCPinstance. Using
+this observation, we obtain the following stronger result, wheren denotes the number of
+vertices of theDNRinstance.
+Corollary 12.For every ε> 0, there is non1−ε-approximation algorithm forDNRon
+planar graphs unlessP = NP. This holds even if each resistance is either0or1and all
+demands are polynomially bounded in the instance size.
+Proof. It suffices to consider0<ε≤ 1. Choose a constantδ >1/ε. Note thatδ >1and
+δε> 1. Recall thatN denotes the number of vertices in theBCPinstance. Letρ :=Nδ−1.
+We find that
+n=⌈ρ⌉(N+ 1) + 2<2ρN <(2N) δ,
+where the first inequality holds for sufficiently largeN. Moreover, we have
+ρ=N δ−1 >(2N) δ−δε =
+
+(2N)δ
+1−ε
+>n 1−ε,
+where the first inequality again holds for sufficiently largeN. Hence, by the same arguments
+as in the proof of Theorem1111, we obtain an asymptotic gap ofρ>n1−ε.
+The constructed instance has⌈ρ⌉ + 2sources. Thus, Theorem 1111 gives constant-factor
+inapproximability for a constant number of sources, where the number of sources depends
+18
+on the factor. Corollary1212 yields superconstant inapproximability, but the requiredρ, and
+hence the number of sources, grow with the instance size. Next, we show that superconstant
+inapproximability already holds for two sources.
+4.2.3 Hardness of Two-Source Distribution Network Reconfiguration
+We prove the following theorem.
+Theorem 13.There is a constantc> 0such that2-DNRcannot be approximated within
+a factor ofclog 2n unlessP = NP. This holds even if each resistance is either0or1and
+all demands are polynomially bounded in the instance size.
+We perform an approximation-preserving reduction fromSet Cover. We remark that
+this is not an L-reduction: the hardness transfer is nonlinear and hence requires a more
+tailored approach.
+Set Cover
+Input: A ground set U = {u1,...,u ν} and a collection of subsets
+S={S 1,...,S µ}withS i⊆Ufor everyi∈{1,...,µ}.
+Solution: A subcollectionS′⊆S that covers every element of the ground
+set, that is,S
+S∈S′S=U.
+Objective:Minimize|S ′|.
+There is a constantc> 0such thatSet Covercannot be approximated within a factor
+of clog (ν +µ)unlessP = NP [1818, Chapter 8.8]. We restrict our attention to nontrivial
+instances ofSet Cover. These are instances with U̸ =∅ that have a solution, that is,
+each element ofUappears in at least one subset ofS.
+We first present the forward mapping that transforms any instanceI ofSet Cover
+into an instanceI′ of2-DNR. In the following, we construct a graph containingµ copies,
+indexed byℓ, of theSet Cover-instance. The two sourcesa and b do not belong to any
+particular copy.
+Construction 5(Forward Mapping).Let I = (U,S )be an instance ofSet Coverwith
+U ={u1,...,u ν} andS ={S1,...,S µ}. We construct an instanceI′ = (G = (V,E ),d,r )
+of2-DNRas follows (see Fig. 44 for an illustration).
+Let Vℓ
+S := Sµ
+i=1{sℓ
+i} for each ℓ∈{ 1,...,µ} , and letVS := Sµ
+ℓ=1Vℓ
+S. Similarly, let
+Vℓ
+U :=Sν
+j=1{uℓ
+j} for eachℓ∈{ 1,...,µ} , and letVU :=Sµ
+ℓ=1Vℓ
+U. LetV :={a,b}∪V S∪VU
+be the full vertex set. LetEa :={{a,v}|v∈V S} and Eb :={{b,v}|v∈V S}. The edge
+set ESU :=Sµ
+ℓ=1{{sℓ
+i,uℓ
+j}|u j∈S i} encodes membership of the elements of the ground
+set U within the subsets in the collectionS. LetE :={{a,b}}∪E a∪Eb∪ESU be the full
+edge set.
+Let a and b be sources withd(a) :=−µ2 and d(b) :=−νµ3. Let all other vertices be
+sinks withd(v) := 1for every v∈V S, andd(v) :=µ2 for everyv∈V U. Finally, letr(e) := 1
+ife∈E a∪{{a,b}}, andr(e) := 0otherwise.⋄
+We have|VS| =µ2,|VU| =νµ, and|V| =µ2 +νµ + 2. Note thatG is connected and
+thatP
+v∈V d(v) = 0. Moreover, all demands are polynomially bounded in the instance size.
+The idea behind the construction is the following. Only the edges incident to sourcea
+have nonzero resistance. To minimize loss, we would like to distribute the flow originating
+at a to its neighbors, the vertex setVS∪{b} , as evenly as possible. However, sourceb
+19
+s1
+1
++1
+s1
+1
++1
+s1
+1
++1
+s1
+1
++1
+s1
+1
++1
+s1
+1
++1
+s1
+1
++1
+s1
+1
++1
+s1
+1
++1
+s1
+1
++1
+s1
+1
++1
+s1
+1
++1
+s1
+1
++1
+s1
+1
++1
+s1
+1
++1
+s1
+1
++1
+s1
+1
++1
+s1
+1
++1
+s1
+1
++1
+s1
+1
++1
+s1
+1
++1
+s1
+1
++1
+s1
+1
++1
+s1
+1
++1
+s1
+1
++1
+s1
+1
++1
+s1
+1
++1
+s1
+1
++1
+s1
+1
++1
+s1
+1
++1
+s1
+1
++1
+s1
+1
++1
+s1
+1
++1
+s1
+2
++1
+s1
+2
++1
+s1
+2
++1
+s1
+2
++1
+s1
+2
++1
+s1
+2
++1
+s1
+2
++1
+s1
+2
++1
+s1
+2
++1
+s1
+2
++1
+s1
+2
++1
+s1
+2
++1
+s1
+2
++1
+s1
+2
++1
+s1
+2
++1
+s1
+2
++1
+s1
+2
++1
+s1
+2
++1
+s1
+2
++1
+s1
+2
++1
+s1
+2
++1
+s1
+2
++1
+s1
+2
++1
+s1
+2
++1
+s1
+2
++1
+s1
+2
++1
+s1
+2
++1
+s1
+2
++1
+s1
+2
++1
+s1
+2
++1
+s1
+2
++1
+s1
+2
++1
+s1
+2
++1 ··· s1
+µ
++1
+s1
+µ
++1
+s1
+µ
++1
+s1
+µ
++1
+s1
+µ
++1
+s1
+µ
++1
+s1
+µ
++1
+s1
+µ
++1
+s1
+µ
++1
+s1
+µ
++1
+s1
+µ
++1
+s1
+µ
++1
+s1
+µ
++1
+s1
+µ
++1
+s1
+µ
++1
+s1
+µ
++1
+s1
+µ
++1
+s1
+µ
++1
+s1
+µ
++1
+s1
+µ
++1
+s1
+µ
++1
+s1
+µ
++1
+s1
+µ
++1
+s1
+µ
++1
+s1
+µ
++1
+s1
+µ
++1
+s1
+µ
++1
+s1
+µ
++1
+s1
+µ
++1
+s1
+µ
++1
+s1
+µ
++1
+s1
+µ
++1
+s1
+µ
++1
+u1
+1
++µ2
+u1
+1
++µ2
+u1
+1
++µ2
+u1
+1
++µ2
+u1
+1
++µ2
+u1
+1
++µ2
+u1
+1
++µ2
+u1
+1
++µ2
+u1
+1
++µ2
+u1
+1
++µ2
+u1
+1
++µ2
+u1
+1
++µ2
+u1
+1
++µ2
+u1
+1
++µ2
+u1
+1
++µ2
+u1
+1
++µ2
+u1
+1
++µ2
+u1
+1
++µ2
+u1
+1
++µ2
+u1
+1
++µ2
+u1
+1
++µ2
+u1
+1
++µ2
+u1
+1
++µ2
+u1
+1
++µ2
+u1
+1
++µ2
+u1
+1
++µ2
+u1
+1
++µ2
+u1
+1
++µ2
+u1
+1
++µ2
+u1
+1
++µ2
+u1
+1
++µ2
+u1
+1
++µ2
+u1
+1
++µ2
+u1
+2
++µ2
+u1
+2
++µ2
+u1
+2
++µ2
+u1
+2
++µ2
+u1
+2
++µ2
+u1
+2
++µ2
+u1
+2
++µ2
+u1
+2
++µ2
+u1
+2
++µ2
+u1
+2
++µ2
+u1
+2
++µ2
+u1
+2
++µ2
+u1
+2
++µ2
+u1
+2
++µ2
+u1
+2
++µ2
+u1
+2
++µ2
+u1
+2
++µ2
+u1
+2
++µ2
+u1
+2
++µ2
+u1
+2
++µ2
+u1
+2
++µ2
+u1
+2
++µ2
+u1
+2
++µ2
+u1
+2
++µ2
+u1
+2
++µ2
+u1
+2
++µ2
+u1
+2
++µ2
+u1
+2
++µ2
+u1
+2
++µ2
+u1
+2
++µ2
+u1
+2
++µ2
+u1
+2
++µ2
+u1
+2
++µ2 ··· u1
+ν
++µ2
+u1
+ν
++µ2
+u1
+ν
++µ2
+u1
+ν
++µ2
+u1
+ν
++µ2
+u1
+ν
++µ2
+u1
+ν
++µ2
+u1
+ν
++µ2
+u1
+ν
++µ2
+u1
+ν
++µ2
+u1
+ν
++µ2
+u1
+ν
++µ2
+u1
+ν
++µ2
+u1
+ν
++µ2
+u1
+ν
++µ2
+u1
+ν
++µ2
+u1
+ν
++µ2
+u1
+ν
++µ2
+u1
+ν
++µ2
+u1
+ν
++µ2
+u1
+ν
++µ2
+u1
+ν
++µ2
+u1
+ν
++µ2
+u1
+ν
++µ2
+u1
+ν
++µ2
+u1
+ν
++µ2
+u1
+ν
++µ2
+u1
+ν
++µ2
+u1
+ν
++µ2
+u1
+ν
++µ2
+u1
+ν
++µ2
+u1
+ν
++µ2
+u1
+ν
++µ2
+sµ
+1
++1
+sµ
+1
++1
+sµ
+1
++1
+sµ
+1
++1
+sµ
+1
++1
+sµ
+1
++1
+sµ
+1
++1
+sµ
+1
++1
+sµ
+1
++1
+sµ
+1
++1
+sµ
+1
++1
+sµ
+1
++1
+sµ
+1
++1
+sµ
+1
++1
+sµ
+1
++1
+sµ
+1
++1
+sµ
+1
++1
+sµ
+1
++1
+sµ
+1
++1
+sµ
+1
++1
+sµ
+1
++1
+sµ
+1
++1
+sµ
+1
++1
+sµ
+1
++1
+sµ
+1
++1
+sµ
+1
++1
+sµ
+1
++1
+sµ
+1
++1
+sµ
+1
++1
+sµ
+1
++1
+sµ
+1
++1
+sµ
+1
++1
+sµ
+1
++1
+sµ
+2
++1
+sµ
+2
++1
+sµ
+2
++1
+sµ
+2
++1
+sµ
+2
++1
+sµ
+2
++1
+sµ
+2
++1
+sµ
+2
++1
+sµ
+2
++1
+sµ
+2
++1
+sµ
+2
++1
+sµ
+2
++1
+sµ
+2
++1
+sµ
+2
++1
+sµ
+2
++1
+sµ
+2
++1
+sµ
+2
++1
+sµ
+2
++1
+sµ
+2
++1
+sµ
+2
++1
+sµ
+2
++1
+sµ
+2
++1
+sµ
+2
++1
+sµ
+2
++1
+sµ
+2
++1
+sµ
+2
++1
+sµ
+2
++1
+sµ
+2
++1
+sµ
+2
++1
+sµ
+2
++1
+sµ
+2
++1
+sµ
+2
++1
+sµ
+2
++1 ··· sµ
+µ
++1
+sµ
+µ
++1
+sµ
+µ
++1
+sµ
+µ
++1
+sµ
+µ
++1
+sµ
+µ
++1
+sµ
+µ
++1
+sµ
+µ
++1
+sµ
+µ
++1
+sµ
+µ
++1
+sµ
+µ
++1
+sµ
+µ
++1
+sµ
+µ
++1
+sµ
+µ
++1
+sµ
+µ
++1
+sµ
+µ
++1
+sµ
+µ
++1
+sµ
+µ
++1
+sµ
+µ
++1
+sµ
+µ
++1
+sµ
+µ
++1
+sµ
+µ
++1
+sµ
+µ
++1
+sµ
+µ
++1
+sµ
+µ
++1
+sµ
+µ
++1
+sµ
+µ
++1
+sµ
+µ
++1
+sµ
+µ
++1
+sµ
+µ
++1
+sµ
+µ
++1
+sµ
+µ
++1
+sµ
+µ
++1
+uµ
+1
++µ2
+uµ
+1
++µ2
+uµ
+1
++µ2
+uµ
+1
++µ2
+uµ
+1
++µ2
+uµ
+1
++µ2
+uµ
+1
++µ2
+uµ
+1
++µ2
+uµ
+1
++µ2
+uµ
+1
++µ2
+uµ
+1
++µ2
+uµ
+1
++µ2
+uµ
+1
++µ2
+uµ
+1
++µ2
+uµ
+1
++µ2
+uµ
+1
++µ2
+uµ
+1
++µ2
+uµ
+1
++µ2
+uµ
+1
++µ2
+uµ
+1
++µ2
+uµ
+1
++µ2
+uµ
+1
++µ2
+uµ
+1
++µ2
+uµ
+1
++µ2
+uµ
+1
++µ2
+uµ
+1
++µ2
+uµ
+1
++µ2
+uµ
+1
++µ2
+uµ
+1
++µ2
+uµ
+1
++µ2
+uµ
+1
++µ2
+uµ
+1
++µ2
+uµ
+1
++µ2
+uµ
+2
++µ2
+uµ
+2
++µ2
+uµ
+2
++µ2
+uµ
+2
++µ2
+uµ
+2
++µ2
+uµ
+2
++µ2
+uµ
+2
++µ2
+uµ
+2
++µ2
+uµ
+2
++µ2
+uµ
+2
++µ2
+uµ
+2
++µ2
+uµ
+2
++µ2
+uµ
+2
++µ2
+uµ
+2
++µ2
+uµ
+2
++µ2
+uµ
+2
++µ2
+uµ
+2
++µ2
+uµ
+2
++µ2
+uµ
+2
++µ2
+uµ
+2
++µ2
+uµ
+2
++µ2
+uµ
+2
++µ2
+uµ
+2
++µ2
+uµ
+2
++µ2
+uµ
+2
++µ2
+uµ
+2
++µ2
+uµ
+2
++µ2
+uµ
+2
++µ2
+uµ
+2
++µ2
+uµ
+2
++µ2
+uµ
+2
++µ2
+uµ
+2
++µ2
+uµ
+2
++µ2 ··· uµ
+ν
++µ2
+uµ
+ν
++µ2
+uµ
+ν
++µ2
+uµ
+ν
++µ2
+uµ
+ν
++µ2
+uµ
+ν
++µ2
+uµ
+ν
++µ2
+uµ
+ν
++µ2
+uµ
+ν
++µ2
+uµ
+ν
++µ2
+uµ
+ν
++µ2
+uµ
+ν
++µ2
+uµ
+ν
++µ2
+uµ
+ν
++µ2
+uµ
+ν
++µ2
+uµ
+ν
++µ2
+uµ
+ν
++µ2
+uµ
+ν
++µ2
+uµ
+ν
++µ2
+uµ
+ν
++µ2
+uµ
+ν
++µ2
+uµ
+ν
++µ2
+uµ
+ν
++µ2
+uµ
+ν
++µ2
+uµ
+ν
++µ2
+uµ
+ν
++µ2
+uµ
+ν
++µ2
+uµ
+ν
++µ2
+uµ
+ν
++µ2
+uµ
+ν
++µ2
+uµ
+ν
++µ2
+uµ
+ν
++µ2
+uµ
+ν
++µ2
+a
+−µ2
+b
+−νµ3
+···
+Figure 4: Illustration of Construction55. Demands are shown in gray. Thick edges have unit
+resistance, while thin edges have zero resistance. Each framed part represents one copy.
+emits a much larger quantity of flow, most of which must be routed to the high-demand
+sinks inVU. To reach the vertices inVU, the flow originating atb must pass through some
+vertices inVS. Because of the required acyclicity, these pass-through vertices inVS cannot,
+with the exception of at most one, be adjacent toa in a spanning tree solution. Therefore,
+minimizing loss is directly related to minimizing the number of pass-through vertices, which
+need to “cover” the vertices inVU. This establishes, on a high level, the correspondence to
+theSet Coverproblem.
+We remark that the purpose of having multiple copies of the same structure is to amplify
+the loss penalty incurred by pass-through vertices. This sharpens the loss gap between
+solutions of different quality, especially when the number of pass-through vertices is small.
+Next, we present the backward mapping. Given a treeT, let Int(T )⊆V (T )denote the
+internal (non-leaf) vertices ofT. Recall that every solutionx′ toI′ is a tree. Intuitively, for
+a specific solutionx′, the setVS∩Int (x′)contains the pass-through vertices. The reason is
+that, in low-cost solutions, vertices inVS that have no pass-through role are leaves attached
+to sourcea.
+Construction 6(Backward Mapping).Let x′ be a solution toI′. We construct a solution
+x toI. Choose an indexℓ∈{ 1,...,µ} such that the size ofVℓ
+S∩Int (x′)is minimal. Then,
+put the elements ofS corresponding to the vertices inVℓ
+S∩Int (x′)into the solutionx, that
+is, letx :={S i⊆S|s ℓ
+i∈V ℓ
+S∩Int(x′)}.⋄
+We now show thatx is a solution toI. Assume for contradiction thatx is not a solution
+toI. Then, some elementuj∈U is not covered byx, that is,uj /∈Si for everySi∈x .
+Recall thatESU =Sµ
+ℓ=1{{sℓ
+i,uℓ
+j}|u j∈S i}. Let ℓ∈{ 1,...,µ} be the index chosen by
+the backward mapping. For each vertexsℓ
+i∈V ℓ
+S with{sℓ
+i,uℓ
+j}∈E SU, we haveuj∈S i
+by the definition ofESU, which impliesSi /∈xby the definition ofuj, and finally implies
+sℓ
+i /∈Int(x′)by the definition ofx. Every path in the treex′ starting atuℓ
+j begins with
+some edge{uℓ
+j,sℓ
+i}∈E SU, and must end atsℓ
+i since sℓ
+i /∈Int(x′). In particular, there is no
+path fromuℓ
+j to any of the sourcesa and b in x′, implying thatx′ is not a spanning tree
+ofG, a contradiction.
+The following lemma shows that pass-through vertices contribute to loss. Specifically,
+the square of the number of pass-through vertices is a lower bound on the loss.
+20
+Lemma 14.Letx ′ be a solution toI′. Then,L(x′)≥|V S∩Int(x′)|2.
+Proof. Let T1,...,T k be the components ofx′−{a} , and letC :={T1,...,T k}. Since
+exactly the edges incident toahave nonzero resistance, we have
+L(x′) =
+X
+{a,v}∈E(x′)
+ 
+fx′(a,v)
+2 =
+X
+T∈C
+
+ X
+v∈V(T)
+d(v)
+
+
+2
+.
+LetT b∈Cbe the component containingb. We distinguish between two cases.
+First, consider the case that everyv∈V U is contained inTb. By construction, each
+vertex inVS has the following neighbors in the full graphG: the sourcesa,b, and some
+vertices fromVU. Each vertex inInt(x′)has a degree of at least two inx′, and hence a
+degree of at least one inx′−{a}. We conclude that each vertex inVS∩Int (x′)is adjacent
+to b or some vertex ofVU in x′−{a}. Sinceb and every vertex inVU are contained inTb,
+this implies that all vertices inVS∩Int (x′)are also contained inTb. In summary, we have
+{b}∪
+ 
+VS∩Int(x′)
+
+∪VU⊆V(T b). Using this, we get
+X
+v∈V(T b)
+d(v)≥d(b) +|V S∩Int(x′)|·1 +|V U|·µ 2
+=−νµ 3 +|VS∩Int(x′)|+νµ 3
+=|VS∩Int(x′)|,
+where the inequality holds because all vertices ofTb other thanb have positive demand.
+We find that
+L(x′) =
+X
+T∈C
+
+ X
+v∈V(T)
+d(v)
+
+
+2
+≥
+
+ X
+v∈V(T b)
+d(v)
+
+
+2
+≥|VS∩Int(x′)|2.
+Now, consider the case that somev∈V U is not contained inTb. In other words, there
+is a componenteT∈C\{T b}and a vertex˜v∈V U such that˜v∈V( eT). We have
+X
+v∈V( eT)
+d(v) =d(˜v) +
+X
+v∈V( eT)
+v/∈{a,b,˜v}
+d(v)≥d(˜v) =µ 2.
+Finally,
+L(x′) =
+X
+T∈C
+
+ X
+v∈V(T)
+d(v)
+
+
+2
+≥
+
+ X
+v∈V( eT)
+d(v)
+
+
+2
+≥(µ 2)2 =|VS|2≥|VS∩Int(x′)|2.
+The next lemma bounds the optimal loss of the constructed instanceI′ in terms of the
+optimal size of a set cover forI.
+Lemma 15.The optimal values ofIandI ′ satisfyOPT(I ′)≤2µ 2 OPT(I) 2.
+Proof. Let x be an optimal solution toI. We prove the claim by constructing a solutionx′
+toI ′ such thatL(x′)≤2µ 2|x|2.
+21
+Let E′
+a :=Sµ
+ℓ=1{{a,sℓ
+i}|S i /∈x}and E′
+b :=Sµ
+ℓ=1{{b,sℓ
+i}|S i∈x} . Let g:U→x be
+an auxiliary function that maps each elementu∈U to a subsetS∈x such thatu∈S .
+Such a function exists sincex is a solution toI. LetE′
+SU :=Sµ
+ℓ=1{{sℓ
+i,uℓ
+j}|S i =g(uj)}.
+Finally, letE′ :={{a,b}}∪E ′
+a∪E′
+b∪E′
+SU and letx′ be the subgraph ofG induced byE′.
+We argue thatx′ is a spanning tree. First,x′ is connected: vertexa is adjacent to
+vertexb, each vertex inVS is adjacent toa orb, and each vertex inVU is adjacent to a vertex
+inVS. Second,x′ has|V|− 1edges: |E′| = 1+|E′
+a|+|E′
+b|+|E′
+SU| = 1+|VS|+|VU| =|V|− 1.
+Hence,x′ is a solution toI′.
+Next, we show thatL(x′)≤ 2µ2|x|2. It suffices to consider the edges inE′
+a and the
+edge{a,b} since only these edges ofx′ have nonzero resistance. We begin withE′
+a. Let
+{a,sℓ
+i}∈E ′
+a. By definition ofE′
+a, we haveSi /∈x. Thus, applying the definitions ofE′
+b and
+E′
+SU, we find thatsℓ
+i is adjacent only toa. Therefore,fx′(a,sℓ
+i) =d(sℓ
+i) = 1holds for every
+edge{a,s ℓ
+i}∈E ′
+a. Moreover, by flow conservation we have
+fx′(a,b) =−
+
+d(a) +
+X
+sℓ
+i :{a,s ℓ
+i}∈E′a
+d(sℓ
+i)
+
+ =µ 2−|E′
+a|.
+We find that
+L(x′) =
+ 
+fx′(a,b)
+2 +
+X
+{a,sℓ
+i}∈E′a
+ 
+fx′(a,sℓ
+i)
+2
+=
+ 
+µ2−|E′
+a|
+2 +|E′
+a|
+=
+ 
+µ2−µ 2 +µ|x|
+2 +µ 2−µ|x|
+=µ 2|x|2 +µ 2−µ|x|
+≤2µ 2|x|2,
+where the third equality uses|E′
+a| =µ(µ−|x| ) =µ2−µ|x| and the inequality uses that
+|x|≥1for nontrivial instances ofSet Cover.
+Finally, note thatOPT(I′)≤L(x ′)≤2µ 2|x|2 = 2µ2 OPT(I) 2.
+We prove the key lemma next. It states that ifx′ is a low-loss solution, thenx is of
+small size.
+Lemma 16.Let x′ be a solution toI′. Letx be a solution toI obtained fromx′ by the
+backward mapping. IfL(x′)≤ρOPT(I ′)for someρ≥1, then|x|≤ √2ρOPT(I).
+Proof.
+|x|=
+µ
+min
+ℓ=1
+|Vℓ
+S∩Int(x′)|(Construction 66)
+≤ 1
+µ|VS∩Int(x′)|
+≤ 1
+µ
+p
+L(x′)(Lemma 1414)
+≤ 1
+µ
+p
+ρOPT(I′)
+≤ 1
+µ
+p
+2ρµ2 OPT(I) 2 (Lemma 1515)
+=
+p
+2ρOPT(I)
+22
+Notably, the gap to the optimum tightens: ifx′ deviates from the optimum by a factor
+of at mostρ, thenx deviates from the optimum by a factor of at most√2ρ. We use this to
+prove the theorem.
+Proof of Theorem1313. Assume for contradiction that a (clog 2n)-approximation algorithm
+for2-DNRexists for every c > 0. Consider some c > 0. Given an instanceI ofSet
+Cover, we do the following. First, we use the polynomial-time forward mapping to produce
+an instanceI′ of2-DNR. Then, we use the (clog 2n)-approximation algorithm to compute
+a solutionx′ toI′ with L(x′)≤ (clog 2n)·OPT (I′)in polynomial time. Finally, we run
+the polynomial-time backward mapping to transformx′ into a solutionx toI. Note that
+executing the entire sequence of steps only takes polynomial time.
+By Lemma1616, we have
+|x|≤
+q
+2clog 2n·OPT(I)
+=
+√
+2c·log(n)·OPT(I)
+=
+√
+2c·log(µ 2 +νµ+ 2)·OPT(I)
+<3
+√
+2c·log(ν+µ)·OPT(I),
+where the last inequality usesν≥ 1and µ≥ 1. By appropriately choosingc >0, the
+term3
+√
+2c can be made arbitrarily close to zero. This implies thatSet Covercan
+be approximated within a factor of˜clog(ν +µ)for any ˜c >0, a contradiction unless
+P = NP.
+5 Outlook
+We extended the approximability study ofDNRin two directions. For the single-source
+setting and uniform resistances, we improved the best known approximation bound from
+O(n)to O(√n). The large gap to the lower bound in this setting underlines the need
+for further research. Moreover, we provided the first approximability for the multi-source
+settings. Here, the approximation gap is closed, with the lower bound holding even for planar
+graphs. Further analyzing the bounds of tractability ofDNRwith respect to structural
+graph parameters such as the treewidth or feedback edge number would nicely complement
+the theoretical contributions toDNR, not least because the number of switchable edges
+beyond a spanning three is small in practice. Further, to get closer to the real-world scenario,
+one could add operational constraints such as thermal line limits (edge capacities) or lower
+bounds on the voltage of the vertices (derivable from the flow). Finally, one may ask not
+for a loss-minimal configuration but for a sequence of single switching actions transforming
+a given configuration into a target one, with every intermediate configuration feasible (e.g.
+line and voltage limits satisfied).
+Acknowledgments
+We thank Aikaterini Niklanovits and Stefan Schmid for helpful discussions and comments.
+This paper was written as part of the project “Quantum-based Energy Grids (QuGrids)”,
+which receives funding from the program “Profilbildung 2022”, an initiative of the Ministry
+of Culture and Science of the State of North Rhine-Westphalia.
+23
+References
+[1] Ravindra K. Ahuja, Thomas L. Magnanti, and James B. Orlin.Network Flows:
+Theory, Algorithms, and Applications. Prentice Hall, 1993 (cit. on pp.44, 66, 1313).
+[2] K. Aoki, T. Ichimori, and M. Kanezashi. “Normal state optimal load allocation in
+distribution systems”.IEEE Transactions on Power Delivery2.1 (1987), pp. 147–155.
+(cit. on p.33).
+[3] Yossi Azar, Leah Epstein, Yossi Richter, and Gerhard J. Woeginger. “All-norm
+approximation algorithms”.Journal of Algorithms52.2 (2004), pp. 120–133. (cit. on
+p. 1111).
+[4] Mesut E. Baran and Felix F. Wu. “Network reconfiguration in distribution systems
+for loss reduction and load balancing”.IEEE Transactions on Power Delivery4.2
+(1989), pp. 1401–1407. (cit. on p.33).
+[5] Ronald Becker, Isabella Lari, Mario Lucertini, and Bruno Simeone. “Max-min parti-
+tioning of grid graphs into connected components”.Networks32.2 (1998), pp. 115–125.
+(cit. on p.1414).
+[6] Milad Rahimipour Behbahani, Alireza Jalilian, Alireza Bahmanyar, and Damien Ernst.
+“Comprehensive Review on Static and Dynamic Distribution Network Reconfiguration
+Methodologies”.IEEE Access12 (2024), pp. 9510–9525. (cit. on p.22).
+[7] Václav Blažej, Dušan Knop, Jan Pokorný, and Šimon Schierreich. “Equitable Con-
+nected Partition and Structural Parameters Revisited: N-Fold Beats Lenstra”. In:
+Proceedings of the Forty-Ninth International Symposium on Mathematical Foundations
+of Computer Science. 2024, 29:1–29:16. (cit. on p.1414).
+[8] Jan van den Brand, Li Chen, Rasmus Kyng, Yang P. Liu, Richard Peng, Maximilian
+Probst Gutenberg, Sushant Sachdeva, and Aaron Sidford. “A Deterministic Almost-
+Linear Time Algorithm for Minimum-Cost Flow”. In:Proceedings on the Sixty-Fourth
+IEEE Annual Symposium on Foundations of Computer Science. 2023, pp. 503–514.
+(cit. on p.44).
+[9] Gianni Celli, Fabrizio Pilo, Giuditta Pisano, Vittorio Allegranza, Rocco Cicoria, and
+Adriano Iaria. “Meshed vs. Radial MV Distribution Network in Presence of Large
+Amount of DG”. In:Proceedings of the IEEE PES Power Systems Conference and
+Exposition. 2004, pp. 709–714. (cit. on p.44).
+[10] Hong-Chan Chang and Cheng-Chien Kuo. “Network reconfiguration in distribution
+systems using simulated annealing”.Electric Power Systems Research29.3 (1994),
+pp. 227–238. (cit. on p.33).
+[11] Jiangzhuo Chen, Robert D. Kleinberg, László Lovász, Rajmohan Rajaraman, Ravi
+Sundaram, and Adrian Vetta. “(Almost) Tight bounds and existence theorems for
+single-commodity confluent flows”.Journal of the ACM54.4 (2007). (cit. on p.44).
+[12] Jiangzhuo Chen, Rajmohan Rajaraman, and Ravi Sundaram. “Meet and merge:
+Approximation algorithms for confluent flows”.Journal of Computer and System
+Sciences72.3 (2006), pp. 468–489. (cit. on pp.44, 66).
+[13] Li Chen, Rasmus Kyng, Yang Liu, Richard Peng, Maximilian Probst Gutenberg, and
+Sushant Sachdeva. “Maximum Flow and Minimum-Cost Flow in Almost-Linear Time”.
+In: vol. 72. 3. 2025, 19. (cit. on p.44).
+24
+[14] Paul F. Christiano, Jonathan A. Kelner, Aleksander Madry, Daniel A. Spielman, and
+Shang-Hua Teng. “Electrical flows, laplacian systems, and faster approximation of
+maximum flow in undirected graphs”. In:Proceedings of the 43rd ACM Symposium
+on Theory of Computing (STOC). ACM, 2011, pp. 273–282.(cit. on p.44).
+[15] S. Civanlar, J.J. Grainger, H. Yin, and S.S.H. Lee. “Distribution feeder reconfiguration
+for loss reduction”.IEEE Transactions on Power Delivery3.3 (1988), pp. 1217–1223.
+(cit. on p.33).
+[16] Council of European Energy Regulators.3rd CEER Report on Power Losses. Report
+C24-EQS-106-03. Brussels, Belgium: Council of European Energy Regulators, Feb. 11,
+2025 (cit. on p.22).
+[17] Nikolaos Damianakis, Gautham Ram Chandra Mouli, and Pavol Bauer. “Grid impact
+of photovoltaics, electric vehicles and heat pumps on distribution grids — An overview”.
+Applied Energy380 (2025), p. 125000. (cit. on p.22).
+[18] Erik D. Demaine, William Gasarch, and Mohammad T. Hajiaghayi.Computational
+Intractability: A Guide to Algorithmic Lower Bounds. MIT Press, 2026 (cit. on p.1919).
+[19] Martin E. Dyer and Alan M. Frieze. “On the complexity of partitioning graphs into
+connected subgraphs”.Discrete Applied Mathematics10.2 (1985), pp. 139–153.
+(cit. on pp.33, 1414, 1616).
+[20] Rosa Enciso, Michael R. Fellows, Jiong Guo, Iyad Kanj, Frances Rosamond, and
+Ondřej Suchý. “What Makes Equitable Connected Partition Easy”. In:Proceedings of
+the Fourth International Symposium on Parameterized and Exact Computation. 2009,
+pp. 122–133. (cit. on p.1414).
+[21] Chris Gray, Frank Kammer, Maarten Löffler, and Rodrigo I. Silveira. “Removing local
+extrema from imprecise terrains”.Computational Geometry45.7 (2012), pp. 334–349.
+(cit. on p.1414).
+[22] Rui Guo, Simon Meunier, Christina Protopapadaki, and Dirk Saelens. “A review
+of European low-voltage distribution networks”.Renewable and Sustainable Energy
+Reviews173, 113056 (2023). (cit. on p.11).
+[23] Swati Gupta, Ali Khodabakhsh, Hassan Mortagy, and Evdokia Nikolova. “Electrical
+flows over spanning trees”.Mathematical Programming196.1 (2022), pp. 479–519.
+(cit. on pp.11–66).
+[24] Takeru Inoue, Keiji Takano, Takayuki Watanabe, Jun Kawahara, Ryo Yoshinaka,
+Akihiro Kishimoto, Koji Tsuda, Shin-ichi Minato, and Yasuhiro Hayashi. “Distribution
+Loss Minimization With Guaranteed Error Bound”.IEEE Transactions on Smart
+Grid5.1 (2014), pp. 102–111. (cit. on p.44).
+[25] Takehiro Ito, Naonori Kakimura, Naoyuki Kamiyama, Yusuke Kobayashi, and Yoshio
+Okamoto.Loss Minimization for Electrical Flows over Spanning Trees on Grids. 2024.
+arXiv: 2412.14583[cs.DS]2412.14583[cs.DS] (cit. on pp.33, 44).
+[26] Takehiro Ito, Naonori Kakimura, Naoyuki Kamiyama, Yusuke Kobayashi, and Yoshio
+Okamoto. “Loss minimization for electrical flows over spanning trees on grids”.Theo-
+retical Computer Science1083 (2026), p. 116132. (cit. on pp.22, 33).
+[27] Takehiro Ito, Xiao Zhou, and Takao Nishizeki. “Partitioning a graph of bounded tree-
+width to connected subgraphs of almost uniform size”.Journal of Discrete Algorithms
+4.1 (2006), pp. 142–154. (cit. on p.1414).
+25
+[28] Ali Khodabakhsh, Ger Yang, Soumya Basu, Evdokia Nikolova, Michael Carama-
+nis, Thanasis Lianeas, and Emmanouil Pountourakis. “A Submodular Approach for
+Electricity Distribution Network Reconfiguration”. In:Proceedings of the Fifty-First
+Hawaii International Conference on System Sciences. 2018, pp. 2717–2726.(cit. on
+pp. 22–44).
+[29] Hoyong Kim, Yunseok Ko, and Kyung-Hee Jung. “Artificial neural-network based
+feeder reconfiguration for loss reduction in distribution systems”.IEEE Transactions
+on Power Delivery8.3 (1993), pp. 1356–1366. (cit. on p.33).
+[30] M.K. Kozlov, S.P. Tarasov, and L.G. Khachiyan. “The polynomial solvability of
+convex quadratic programming”.USSR Computational Mathematics and Mathematical
+Physics20.5 (1980), pp. 223–228. (cit. on pp.44, 77).
+[31] Marina Lavorato, John F. Franco, Marcos J. Rider, and Rubén Romero. “Impos-
+ing Radiality Constraints in Distribution System Optimization Problems”.IEEE
+Transactions on Power Systems27.1 (2012), pp. 172–180. (cit. on p.44).
+[32] Dean H. Lorenz, Ariel Orda, Danny Raz, and Yuval Shavitt.How good can IP routing
+be?Tech. rep. 2001-17. DIMACS, 2001 (cit. on p.66).
+[33] A. Merlin and H. Back. “Search for a minimal-loss operating spanning tree config-
+uration in an urban power distribution system”. In:Proceedings of the Fifth Power
+Systems Computation Conference. 1975, pp. 1–18 (cit. on pp.22, 33).
+[34] Koichi Nara, Atsushi Shiose, Minoru Kitagawa, and Toshihisa Ishihara. “Implemen-
+tation of genetic algorithm for distribution systems loss minimum re-configuration”.
+IEEE Transactions on Power Systems7.3 (1992), pp. 1044–1051. (cit. on p.33).
+[35] Thomas Navidi, Abbas El Gamal, and Ram Rajagopal. “Coordinating distributed
+energyresourcesforreliabilitycansignificantlyreducefuturedistributiongridupgrades
+and peak load”.Joule7.8 (2023), pp. 1769–1792. (cit. on p.33).
+[36] Thuan Thanh Nguyen and Anh Viet Truong. “Distribution network reconfiguration
+for power loss minimization and voltage profile improvement using cuckoo search
+algorithm”.International Journal of Electrical Power & Energy Systems68 (2015),
+pp. 233–242. (cit. on p.33).
+[37] R. Srinivasa Rao, K. Ravindra, K. Satish, and S. V. L. Narasimham. “Power Loss
+Minimization in Distribution System Using Network Reconfiguration in the Presence of
+Distributed Generation”.IEEE Transactions on Power Systems28.1 (2013), pp. 317–
+325. (cit. on p.33).
+[38] Dariush Shirmohammadi and H. Wayne Hong. “Reconfiguration of electric distribution
+networks for resistive line losses reduction”.IEEE Transactions on Power Delivery
+4.2 (1989), pp. 1492–1498. (cit. on p.33).
+[39] Filipe F. C. Silva, Pedro M. S. Carvalho, and Luís A. F. M. Ferreira. “A quantum
+computing approach for minimum loss problems in electrical distribution networks”.
+Scientific Reports13, 10777 (2023). (cit. on p.33).
+[40] Ching-Tzong Su, Chung-Fu Chang, and Ji-Pyng Chiou. “Distribution network recon-
+figuration for loss reduction by ant colony search algorithm”.Electric Power Systems
+Research75.2 (2005), pp. 190–199. (cit. on p.33).
+[41] Hamidreza Validi and Austin Buchanan. “Political districting to minimize cut edges”.
+Mathematical Programming Computation14.4 (2022), pp. 623–672. (cit. on p.1414).
+26
+[42] Ying Wang, Yin Xu, Jiaxu Li, Jinghan He, and Xiaojun Wang. “On the Radiality
+Constraints for Distribution System Restoration and Reconfiguration Problems”.
+IEEE Transactions on Power Systems35.4 (2020), pp. 3294–3296. (cit. on p.44).
+27

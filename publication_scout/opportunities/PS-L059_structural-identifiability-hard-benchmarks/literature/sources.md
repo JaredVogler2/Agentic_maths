@@ -1,0 +1,13 @@
+# PS-L059 sources (accessed 2026-10-03 unless stated)
+
+| # | source | inspection level | notes |
+|---|---|---|---|
+| S1 | Rey Barreiro X., Villaverde A.F., Benchmarking tools for a priori identifiability analysis, Bioinformatics 39(2) btad065 (2023), PMC9913045 | full text (Europe PMC JATS XML, `PMC9913045.xml`, text `PMC9913045.txt`) | Table 2 (models), Table 3 (runtimes, * = wrong, diamond = unclear, L = local only), Sec. 3.3.1. Per-parameter verdicts are not in the main text; supplementary not retrieved. |
+| S2 | Benchmarking_files repository, git commit 914ab262b4aceac48066e9e0871f96826672c83f (2024-08-02) | full (git clone) | inputs for 13 tools; no output files. Hard-model inputs copied with sha256 to `work/models/`. No license file seen. |
+| S3 | Demin A., Pogudin G., Simple generators of rational function fields, arXiv:2602.10878 v4 (24 Sep 2026) | full text (`arxiv_2602.10878.pdf/.txt`) | Table 4 + Appendix: "Pharm [32]" (= PK 2) -> n, ka, kc, b1, b2, a1, a2; "JAK-STAT [109] with modifications in [111]" has 22 indeterminates (= JAK-STAT 1). No NFkB 1, A. thaliana, Competition, JAK-STAT 2 found by grep. |
+| S4 | StructuralIdentifiability.jl benchmarking/benchmarks.jl at tag v0.5.18 (raw.githubusercontent.com) | full (`SIjl_v0.5.18_benchmarks.jl`) | contains Pharm (identical to PK2.jl), JAK-STAT 1, NFkB (= NFkB 2 with fixed values). No JAK-STAT 2 / NFkB 1 / A. thaliana / Competition. |
+| S5 | Alsammani A., A Tutorial on Symbolic Structural Identifiability Analysis of ODE Models in Julia, arXiv:2605.18910 v1 (May 2026) | full text (grep) | seven tutorial case studies; no Bachmann/Lipniacki/Locke/Coleman models found by grep. |
+| S6 | Local-Global-Models repository (Xabo-RB), commit b85ed72b5c94f115a9fa755c6611bd132bd0bccb (2026-08-31) | full (git clone) | model list for the IEEE Access 2023 SLING paper; lists NFKB1, PK2, Competition in README but only NFKB2/PK2/JAKSTAT1 files are present; no result tables. |
+| S7 | Rey Barreiro & Villaverde, On the Origins and Rarity of Locally but Not Globally Identifiable Parameters in Biological Modeling, IEEE Access 11:65457-65467 (2023), doi 10.1109/ACCESS.2023.3288998 | snippet/abstract (web search) | 102 models, 763 parameters, ~5% SLING. Full text NOT read: per-model verdicts for NFkB 1 / PK 2 / Competition may be in it (audit gap). |
+| S8 | Semantic Scholar citations list of S1 (59 citing records) | listing | titles screened; candidates read: S3. "Assessment of Computational Tools for Analysing the Observability and Accessibility of Nonlinear Models" (2025) and "Comparativa de metodologias ..." (2025) not read (titles only). |
+| S9 | Web searches (2 queries, see work/SEARCH_LEDGER.md) | snippet | no 2024-2026 re-benchmark of JAK-STAT 2 / A. thaliana found. |

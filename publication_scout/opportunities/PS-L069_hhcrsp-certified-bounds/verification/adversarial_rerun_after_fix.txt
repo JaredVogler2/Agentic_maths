@@ -1,0 +1,15 @@
+G0_good                                       expected=True rt=True(ok) disc=True(ok) rt_cost=10.000000 disc_out=FEASIBLE
+M1_same_caregiver_both_services               expected=False rt=False(ok) disc=False(ok) rt_cost=10.000000 disc_out=INFEASIBLE (1 violations)
+M2_second_before_first                        expected=False rt=False(ok) disc=False(ok) rt_cost=10.000000 disc_out=INFEASIBLE (2 violations)
+M3_start_before_e_by_1e-4                     expected=False rt=False(ok) disc=False(ok) rt_cost=10.000000 disc_out=INFEASIBLE (1 violations)
+M4_gap_exceeds_dmax_by_1e-4                   expected=False rt=False(ok) disc=False(ok) rt_cost=10.000000 disc_out=INFEASIBLE (1 violations)
+M5_empty_routes                               expected=False rt=False(ok) disc=False(ok) rt_cost=0.000000 disc_out=INFEASIBLE (3 violations)
+M6_departure_ne_start_plus_default_duration   expected=False rt=False(ok) disc=False(ok) rt_cost=10.000000 disc_out=INFEASIBLE (1 violations)
+M7_extra_unrequired_service                   expected=False rt=False(ok) disc=False(ok) rt_cost=10.000000 disc_out=INFEASIBLE (1 violations)
+M8_travel_violation_by_1e-4                   expected=False rt=False(ok) disc=False(ok) rt_cost=10.000000 disc_out=INFEASIBLE (1 violations)
+M9_duplicate_caregiver_route                  expected=False rt=False(ok) disc=False(ok) rt_cost=13.333333 disc_out=INFEASIBLE (1 violations)
+M10_unknown_caregiver_empty_route             expected=False rt=False(ok) disc=False(ok) rt_cost=10.000000 disc_out=INFEASIBLE (1 violations)
+G1_late_allowed_cost_check                    expected=True rt=True(ok) disc=True(ok) rt_cost=16.666667 disc_out=FEASIBLE
+M11_skill_missing                             expected=False rt=False(ok) disc=False(ok) rt_cost=10.000000 disc_out=INFEASIBLE (1 violations)
+M12_wrong_departure_hides_travel_violation    expected=False rt=False(ok) disc=False(ok) rt_cost=10.000000 disc_out=INFEASIBLE (2 violations)
+CASES 14, both checkers correct on 14
