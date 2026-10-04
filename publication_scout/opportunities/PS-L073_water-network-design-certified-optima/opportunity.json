@@ -9,15 +9,15 @@
   ],
   "status": "go",
   "portfolio_role": "primary",
-  "ladder_level": 4,
+  "ladder_level": 5,
   "label": "VERIFIED_FINITE_RESULT",
   "created": "2026-10-04",
   "updated": "2026-10-04",
   "origin": "lead:PS-L073",
-  "last_worked_at": "2026-10-04T21:10:00Z",
-  "work_blocks": 3,
+  "last_worked_at": "2026-10-04T21:20:00Z",
+  "work_blocks": 4,
   "selection_count": 1,
-  "next_gate": "Independent reimplementation/red-team of F04; obtain or reconstruct the March-2026 CVD 27,051 diameter vector and subject it to fixed-design hydraulic recovery; in parallel reproduce the strongest rigorous dual bound.",
+  "next_gate": "Uncorrelated reimplementation or interval/Newton certificate; recover and audit the March-2026 CVD 27,051 diameter vector; then certified primal/dual benchmark note.",
   "canonical_paths": [],
   "findings": [
     {
@@ -54,6 +54,15 @@
       "path": "findings/F04_all-minlplib-points-hydraulic-audit/FINDING.md",
       "summary": "p1-p3,p5-p7 all fail exact fixed-design hydraulics; strict-feasible p4 passes as positive control.",
       "title": "All six low-cost MINLPLib points fail exact hydraulics; p4 passes",
+      "date": "2026-10-04"
+    },
+    {
+      "id": "F05",
+      "slug": "conditioning-residual-amplification",
+      "label": "VERIFIED_FINITE_RESULT",
+      "path": "findings/F05_conditioning-residual-amplification/FINDING.md",
+      "summary": "p7 fixed-design hydraulic Jacobian condition number ~1.41e8; second nonlinear solver agrees with recovered state.",
+      "title": "Conditioning explains residual-to-pressure amplification",
       "date": "2026-10-04"
     }
   ]
