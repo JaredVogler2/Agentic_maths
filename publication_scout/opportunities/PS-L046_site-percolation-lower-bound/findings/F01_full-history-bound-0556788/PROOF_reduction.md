@@ -108,7 +108,9 @@ states of (v,0) and (v,1).
 
 *Proof.*
 * **Assume the contrary.** Suppose p_c(S) < q.
-* **Then S\* percolates at p.** θ_S is non-decreasing, so θ_S(q) > 0. Hence θ_{S\*}(p) > 0 and p_c(S\*) ≤ p.
+* **Then S\* percolates at p.** Since p_c(S) < q and p_c(S) is the infimum of parameters with positive
+  percolation probability, there exists r < q with θ_S(r) > 0. Monotonicity gives θ_S(q) > 0. Hence
+  θ_{S\*}(p) > 0 and p_c(S\*) ≤ p.
 * **Contradiction.** Then p_c(S) + p_c(S\*) < q + p = 1. This contradicts **Fisher's inequality p_c(S) + p_c(S\*) ≥ 1**
   (Fisher, J. Math. Phys. 2 (1961) 620–627, using arguments of Harris, Proc. Cambridge Philos. Soc. 56 (1960)
   13–20).
