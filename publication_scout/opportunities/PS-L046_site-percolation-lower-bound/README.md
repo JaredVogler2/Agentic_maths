@@ -39,4 +39,4 @@ all histories costs seconds.
 ## Next gate
 Level 8: independent human/probabilist review of the adaptive-history lemma, blockwise Strassen coupling and cavity-box induction; primary-source / citation-chain review of Menshikov–Pelikh, van den Berg–Ermakov forward citations and method-adjacent Yu–Wierman work. A6 remains a research extension target (≥ 0.5575), but it is no longer required to validate the current short-note contribution. Clean CI should be rerun when repository-wide GitHub Actions recovers.
 
-Reproduce: `cd work && python3 A2_certify_box.py 443212 1000000`.
+Reproduce the publication gate: `bash publication_scout/opportunities/PS-L046_site-percolation-lower-bound/verification/verify_publication.sh`. The original search-side reproducer remains `cd work && python3 A2_certify_box.py 443212 1000000`.
