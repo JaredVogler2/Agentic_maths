@@ -309,23 +309,31 @@ For x never examined, set ω(x) = ζ_x.
 
 **Lemma 4.2 (ω is Bernoulli(q) site percolation on S).** The field (ω(x))_{x∈Z^2} is i.i.d. Bernoulli(q).
 
-*Proof.* Fix a finite B ⊆ Z^2 and functions g_x : {0,1} → [0,1], x ∈ B. Write ḡ_x = q g_x(1) + (1−q) g_x(0). List
-the examined vertices in order of examination: by step, and within a step by slot order. Let R_j be the set of
-x ∈ B whose ω-value has been assigned after the j-th assignment. Define
+*Proof.* Fix a finite B ⊆ Z^2 and functions g_x : {0,1} → [0,1], x ∈ B. Write ḡ_x = q g_x(1) + (1−q) g_x(0).
+
+The clean filtration is **blockwise**, not sibling-by-sibling. Treat the root as one block and, for each processing
+step n, treat K_n as one block. This matters because after ξ|_{K_n} is revealed the conditional coordinates of
+ω|_{K_n} need not be independent; what the Strassen kernel guarantees is that after integrating over ξ|_{K_n},
+the whole ω-vector has product law conditional on the pre-step history:
+
+    Law(ω|_{K_n} | F_{n−1}) = Σ_ξ μ_h(ξ) κ_h(·|ξ) = π_q^{⊗ K_n}.       (4.1)
+
+Let R_j be the set of vertices of B assigned after j completed blocks and set
 
     M_j = ∏_{x ∈ R_j} g_x(ω(x)) · ∏_{x ∈ B \ R_j} ḡ_x.
 
-Two facts make M a martingale for the filtration of assignments:
-* **Root.** P(ω(0) = 1) = (1 − q²) · q/(1 − q²) = q.
-* **Children.** At step n, given F_{n−1}, the vector ω|_{K_n} has law Σ_ξ μ_h(ξ) κ_h(· | ξ) = π_q. So each child's
-  ω-value is Bernoulli(q) given F_{n−1} and its earlier siblings' values.
+For the root block, P(ω(0)=1)=q. For a child block K_n, (4.1) gives, conditional on F_{n−1},
 
-M is bounded, so it converges a.s. If the process stops, or never reaches some x ∈ B, the remaining coordinates are
-filled by the independent ζ_x. This preserves the expectation, conditionally on the past. Hence
+    E[ ∏_{x∈B∩K_n} g_x(ω(x)) | F_{n−1} ] = ∏_{x∈B∩K_n} ḡ_x.
 
-    E ∏_{x∈B} g_x(ω(x)) = M_0 = ∏_{x∈B} ḡ_x.
+Thus (M_j) is a bounded martingale at block boundaries. If the exploration stops, or if it runs forever while
+leaving some x∈B unexamined, those never-examined coordinates are assigned the independent ζ_x coins. Conditional
+on the entire exploration, each such ζ_x has mean functional ḡ_x and the ζ_x are mutually independent, so this
+final completion preserves the same product expectation. Therefore
 
-So the finite-dimensional marginals of ω are product Bernoulli(q). ∎
+    E ∏_{x∈B} g_x(ω(x)) = ∏_{x∈B} ḡ_x.
+
+Since B and the g_x were arbitrary, every finite-dimensional marginal is product Bernoulli(q). ∎
 
 **Lemma 4.3 (domination on examined vertices).** For every examined x, ω(x) ≤ ξ(x).
 
