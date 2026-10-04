@@ -39,6 +39,7 @@ place through `canonical_paths`; it is never moved when CI, manifests or Lean bu
 | `REPO_LESSONS.md` | reusable methods, infrastructure and failure lessons from both earlier repositories |
 | `SEARCH_LOG.md` | every literature/web search: date, query or source, what was read, outcome |
 | `FIELD_MAP.md` | subfields searched, sources per field, lead counts |
+| `NEW_DOMAIN_BOOTSTRAP.md` | v1.5 seven-day coverage tracker for newly explicit advanced/quantum/nuclear/engineering/abstract sciences |
 | `RAW_LEADS.md`, `raw_leads.json` | the broad lead pool |
 | `CANDIDATE_MATRIX.md`, `candidate_matrix.csv` | evidence-backed 12-criterion scores for the deep-dive candidates |
 | `LITERATURE/` | field-wide scouting reports and source notes (with URLs, access dates, inspection level) |
