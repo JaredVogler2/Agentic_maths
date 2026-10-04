@@ -8,7 +8,8 @@ ROOT="$(cd "$OPP/../../.." && pwd)"
 cd "$ROOT"
 REL="publication_scout/opportunities/PS-L037_bimatrix-max-nash-equilibria"
 EV="${PS_L037_EVIDENCE_DIR:-$VER/evidence}"
-mkdir -p "$EV"; rm -f "$EV"/*.log "$EV"/PASS.txt
+REDTEAM_DATA="${PS_L037_REDTEAM_DATA_DIR:-/tmp/ps-l037-redteam-data}"
+mkdir -p "$EV" "$REDTEAM_DATA"; rm -f "$EV"/*.log "$EV"/PASS.txt
 
 echo "PS-L037 publication verification"
 python3 "$REL/findings/F03_4x6-maximum-29/verify_game.py" | tee "$EV/lower_bound.log"
