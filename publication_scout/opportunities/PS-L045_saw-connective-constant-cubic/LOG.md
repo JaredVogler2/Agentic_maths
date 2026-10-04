@@ -13,5 +13,7 @@ Append-only. One dated entry for every run that touched this folder.
   is below the certified mu(2,22) >= 2.6791925998; F05 k = 18 infeasible here (~2e8 states).
 - Compute: about 0.4 CPU-hours, at most 2 cores. Large binaries (about 1 GB) moved outside the repo, SHA-256 in
   `verification/manifest_bin.sha256`.
+- Second implementation (age-set C++) at k = 16 agrees exactly (states, nonzeros, bracket) and independently
+  certifies rho <= 4.7319086790; it is algorithmically equivalent, so it is a code-level check only.
 - Decision: GO (signal).
 - Next: red team + algorithm-level independent re-derivation of F03; read Madras–Slade / Guttmann (2009); k = 18.

@@ -1,0 +1,610 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/qjjlypVFZCEbt4XNNEfWMk/RRoo</id>
+  <title>arXiv Query: search_query=all:"maximin share" AND all:three AND all:agents&amp;id_list=&amp;start=0&amp;max_results=40</title>
+  <updated>2026-10-03T23:58:19Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22maximin+share%22+AND+(all:three+AND+all:agents)&amp;start=0&amp;max_results=40&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>40</opensearch:itemsPerPage>
+  <opensearch:totalResults>27</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2609.15841v1</id>
+    <title>On the Hardness of Maximin Share Allocations</title>
+    <updated>2026-09-14T16:38:37Z</updated>
+    <link href="https://arxiv.org/abs/2609.15841v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.15841v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The maximin share (MMS) guarantee is a central fairness benchmark for allocating indivisible items. Since Kurokawa, Procaccia and Wang [EC'14, JACM'18] showed that exact MMS allocations need not exist, much work has studied existence and computation of approximate MMS allocations. In contrast, a basic complexity question posed more than a decade ago by Bouveret and Lemaître [JAAMAS'16] has remained unresolved: how hard is it to decide whether an exact MMS allocation exists?
+  For additive valuations, Lonc and Truszczynski [JAIR'20] showed membership in $Δ_2^P$ (also known as $P^{NP}$), but no hardness result was known. For the more general class of 2-additive valuations, Bouveret and Lemaître established NP-hardness, leaving a substantial gap to the $Δ_2^P$ upper bound. Moreover, the (precise) complexity of MMS existence in additive and $k$-additive settings was posed as an open question.
+  We make progress on all of these fronts: (1) For additive goods, we prove that deciding MMS existence is $D^P$-hard, giving the first hardness result for this longstanding problem. (2) For 2-additive valuations, we close the complexity gap by proving $Δ_2^P$-completeness on a class of instances of monotone submodular goods. To the best of our knowledge this is the first result of this kind.
+  We also prove weak coNP-hardness for three agents, thereby establishing a precise dichotomy with the known existence guarantee for two agents; and strong coNP-hardness when the number of agents is unrestricted. Moreover, the strong hardness construction produces an inverse-polynomial gap in the optimal MMS approximation ratio, ruling out an FPTAS for approximating this ratio unless P=NP. Finally, we show that all these results for goods extend to the chores setting through a polynomial-time transformation that preserves MMS existence.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-14T16:38:37Z</published>
+    <arxiv:comment>72 pages; abstract shortened due to arXiv requirements</arxiv:comment>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Sushmita Gupta</name>
+    </author>
+    <author>
+      <name>Sanjay Seetharaman</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.10960v1</id>
+    <title>MMS Allocation for Chores with Online Agent Arrivals</title>
+    <updated>2026-09-10T01:29:37Z</updated>
+    <link href="https://arxiv.org/abs/2609.10960v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.10960v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the fair allocation of $m$ indivisible chores to $n$ agents with subadditive cost functions arriving online in an arbitrary order. Upon an agent's arrival, we are informed of her cost function and must irrevocably assign her a set of chores. We focus on the Maximin Share (MMS) fairness notion and aim to compute an allocation in which all items are assigned, and no agent incurs a cost more than $α$ times her MMS.
+  Without any prior information about the instance (other than $n$ and $m$), we design an algorithm with a competitive ratio of $O(\min\{n, k\log^{1+ε}k, \log m\})$ for any constant $ε&gt; 0$, where $k$ denotes the number of cost function types. Our bound matches the best known offline approximation guarantees for MMS under subadditive costs and is nearly optimal with respect to all three parameters: we show that even for binary additive cost functions, no online algorithm can achieve a competitive ratio of $o(\min\{n, k\log k, \log m\})$.
+  We then consider the setting in which the $k$ cost function types are known in advance (though the realized types of arriving agents are not). For additive cost functions, we provide an algorithm with a competitive ratio of $O(\min\{\log k, \log(kn)/\log\log(kn)\})$, and show that constant-competitive algorithms do not exist for general $k$, even for the binary additive setting. For binary additive functions when $k \le n$, we propose a $3$-competitive algorithm and establish a lower bound of $2$.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-10T01:29:37Z</published>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Haolong Li</name>
+    </author>
+    <author>
+      <name>Zehan Lin</name>
+    </author>
+    <author>
+      <name>Huahua Miao</name>
+    </author>
+    <author>
+      <name>Xiaowei Wu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.08687v1</id>
+    <title>Comparison-Based Fair Division of Indivisible Chores</title>
+    <updated>2026-09-08T12:55:14Z</updated>
+    <link href="https://arxiv.org/abs/2609.08687v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.08687v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We investigate the query complexity of fairly allocating $m$ indivisible chores among $n$ agents with additive cost functions. We depart from the standard cardinal model and assume only comparison access: an algorithm may ask an agent which of two bundles is less costly, but never observes numerical costs. Our first results concern proportionality up to one item (PROP1). We design comparison-based algorithms that compute PROP1 allocations using $O(n^3\log m)$ comparison queries. When the chores are arranged in a fixed order and allocations are required to be contiguous, we compute a contiguous PROP1 allocation using $O(n^3 \log^2 m)$ comparison queries. Our main result concerns the maximin share (MMS) guarantee. We show that for any fixed number of agents $n$ and constant $\varepsilon&gt;0$, a $\left(13/11 +\varepsilon\right)$-MMS allocation can be computed with a comparison complexity logarithmic in $m$. Remarkably, comparison access suffices to match the state-of-the-art $13/11$ cardinal-access guarantee of Huang and Segal-Halevi up to an arbitrarily small loss. Furthermore, our result implies that the MMS distortion of comparison access (i.e., the worst-case multiplicative loss in MMS fairness incurred by observing only comparisons rather than numerical costs) is at most $13/11$. Finally, we show that, for three agents, an allocation satisfying envy-freeness up to one item (EF1) can be computed using $O(\log m)$ comparison queries.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-08T12:55:14Z</published>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Zehan Lin</name>
+    </author>
+    <author>
+      <name>Shengxin Liu</name>
+    </author>
+    <author>
+      <name>Biaoshuai Tao</name>
+    </author>
+    <author>
+      <name>Shengwei Zhou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.30267v1</id>
+    <title>The Exact MMS Guarantees of EFX and PMMS</title>
+    <updated>2026-08-31T05:17:47Z</updated>
+    <link href="https://arxiv.org/abs/2608.30267v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.30267v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Envy-freeness up to any good (EFX) and pairwise maximin share (PMMS) are standard local fairness criteria for indivisible goods, whereas maximin share (MMS) is a global benchmark. We determine the exact quantitative relationship between these local fairness notions and the global MMS guarantee under nonnegative additive valuations. We show that the optimal universal factor for both notions is $ρ^{\mathrm{EFX}\to\mathrm{MMS}}=ρ^{\mathrm{PMMS}\to\mathrm{MMS}}=\frac{10}{17}$. We prove the lower bound by a combinatorial charging argument. After an initial reduction, both EFX and PMMS imply the same local condition on every foreign bundle from the perspective of a focal agent: deleting its least valuable good leaves value at most the focal bundle. A three-piece concave weight function translates this local condition into the global $10/17$ guarantee. We then construct an explicit family of complete allocations that are simultaneously PMMS and EFX$_0$, whose MMS ratios converge to $10/17$, showing that both constants are tight even in the presence of zero-valued goods. The argument also gives $α$-EFX $\Rightarrow (10α/17)$-MMS. Finally, we establish an exact correspondence between these fair-division guarantees and scheduling equilibria. For every fixed number of agents $n$, the EFX-to-MMS extremal ratio equals the reciprocal of the pure price of anarchy for selfish identical-machine covering. Similarly, the PMMS-to-MMS ratio equals the reciprocal of a locality gap based on exact pairwise machine repartition. These correspondences explain why the constant $10/17$ governs both problems.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-31T05:17:47Z</published>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Qinghua Qin</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.30257v1</id>
+    <title>Residual Maximin Share: Exact Finite-Agent Frontier, Sparse Extremizers, and Threshold Cuts</title>
+    <updated>2026-08-31T05:07:04Z</updated>
+    <link href="https://arxiv.org/abs/2608.30257v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.30257v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Residual maximin share (RMMS) is the largest share threshold that remains guaranteeable throughout dynamic allocation processes, even after previously allocated, lower-valued bundles are removed from the item pool. For additive valuations, recent density-balance analyses established finite-agent lower bounds comparing RMMS with the classical maximin share (MMS). In this paper, we prove that these finite-agent lower bounds are exact. Specifically, if $d_n$ denotes the largest odd integer at most $n$, the worst-case ratio satisfies $\inf_{M,v:\operatorname{MMS}&gt;0}\frac{\operatorname{RMMS}(M,v,n)}{\operatorname{MMS}(M,v,n)}=\frac{2d_n}{3d_n-1}$. Consequently, the exact additive frontier forms consecutive odd-even plateaus and converges monotonically to $2/3$. We then investigate the combinatorial structure of extremal instances. While naive witnesses require $Θ(n^2)$ items, we construct an explicit three-valued family achieving the exact boundary with only linear support: $(5n-3)/2$ items for odd $n$ and $(5n-4)/2$ items for even $n$. Its low-valued block supports two exact partitions that simultaneously certify the MMS benchmark and the residual obstruction. By modeling these dual partitions as a bipartite transportation graph, we prove that this block attains the absolute minimum support $q+d-1=3q$. At minimum support, any two-valued filler is uniquely rigid up to relabeling. Finally, we establish structural characterizations of RMMS. A general min--max representation applies to all finite monotone valuations. For integer additive valuations, we prove that a threshold $T$ is residual self-feasible if and only if every subset cut satisfies a packing-covering condition. Because RMMS is pointwise maximal among residual self-feasible shares, these exact constants establish a tight limitation on the fairness guarantees achievable by share-based lone-divider algorithms.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-31T05:07:04Z</published>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Qinghua Qin</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.24600v1</id>
+    <title>Fair Allocation with Optional Selling</title>
+    <updated>2026-08-25T14:20:23Z</updated>
+    <link href="https://arxiv.org/abs/2608.24600v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.24600v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider fair allocation of indivisible goods in a setting in which agents have subjective valuation functions over the set of goods, and in addition, goods may be sold at given market prices. In this setting, a fair allocation involves {deciding which goods to sell, how to allocate the unsold goods, and how to divide the money received from the sold goods.} We adapt to this setting the definitions of share-based fairness notions, such as the maximin share (MMS) and the truncated proportional share (TPS), and comparison-based fairness notions such as EF1 and EFX (which we adapt to SEF1 and SEFX). We show the following results when the utility of each agent is additive both over goods and over money. With two agents, there are allocations that are simultaneously MMS and SEFX. With three agents, there are instances in which no allocation gives every agent more than $\frac{11}{12}$-MMS. With any number of agents, there are $\frac{2}{3}$-MMS allocations. There also are allocations that are simultaneously SEFX and $\frac{n}{2n-1}$-TPS. This latter ratio is best possible, even without the SEFX requirement.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="econ.TH" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-25T14:20:23Z</published>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Uriel Feige</name>
+    </author>
+    <author>
+      <name>Yotam Gafni</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.10397v2</id>
+    <title>To EFX OR to MMS, That is the Question</title>
+    <updated>2026-09-15T11:54:42Z</updated>
+    <link href="https://arxiv.org/abs/2608.10397v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.10397v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the agent-wise disjunction of two central fairness notions for indivisible items, where every agent must be either envy-free up to any item (EFX) or maximin-share (MMS) satisfied. One might expect that having a flexible fairness requirement for individual agents will restore existence, especially because the existence of EFX itself resisted resolution for nearly a decade. Surprisingly, it does not. We construct counterexamples with three agents and eight submodular goods, and with three agents and seven submodular chores, significantly strengthening recent EFX impossibility results. On the positive side, we prove existence for additive mixed items with at most three valuation types when one type is a singleton. Additionally, we obtain polynomial-time approximation schemes for additive goods-only and chores-only instances. We also identify a clean separation between the disjunction and its constituents: For additive chores with two valuation types, EFX and MMS are both known to fail, whereas an EFX $\vee$ MMS allocation always exists. Finally, we show that identical additive valuations even admit the conjunction EFX $\wedge$ MMS for mixed items. Overall, our results show that allowing flexibility in choosing agent-specific fairness certificates expands the frontier of fair solutions while also uncovering surprising impossibilities.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-11T02:45:35Z</published>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Hadi Hosseini</name>
+    </author>
+    <author>
+      <name>Payas Khurana</name>
+    </author>
+    <author>
+      <name>Shraddha Pathak</name>
+    </author>
+    <author>
+      <name>Rohit Vaish</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.18139v1</id>
+    <title>1-out-of-5 Maximin-Share Allocations Always Exist for Four Agents</title>
+    <updated>2026-07-20T16:32:37Z</updated>
+    <link href="https://arxiv.org/abs/2607.18139v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.18139v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>For four agents with nonnegative additive valuations, a complete 1-out-of-5 maximin-share allocation always exists, improving the previous 1-out-of-6 guarantee. Together with known exact-MMS counterexamples, this completely characterizes the four-agent case: the guarantee holds exactly for $d\geq5$. The main technical contribution is a balanced-residual partition lemma: removing rejected bundles with one of the four highest-ranked goods apiece leaves a remainder that still admits the required number of unit-valued balanced bundles. In its central $2+2$ case, three unit bundles repair two pairs of colliding high-valued goods. The theorem is machine-checked in Lean 4.</summary>
+    <category term="econ.TH" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-20T16:32:37Z</published>
+    <arxiv:comment>8 pages. The complete Lean 4 formalization (kernel-checked; axioms: propext, Classical.choice, Quot.sound) is included in the ancillary files</arxiv:comment>
+    <arxiv:primary_category term="econ.TH"/>
+    <author>
+      <name>Christoph Schwerdtfeger</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.15613v1</id>
+    <title>Fair Allocation of Divisible Goods under Non-Linear Valuations</title>
+    <updated>2026-07-17T04:23:13Z</updated>
+    <link href="https://arxiv.org/abs/2607.15613v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.15613v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the problem of dividing homogeneous divisible goods among agents with non-linear valuations. Specifically, the value that an agent gains from a given good depends only on the amount of the good they receive, and is not necessarily linear with respect to the amount. For instance, under one-breakpoint piecewise-constant valuations, each agent specifies a threshold for each good such that this agent receives utility zero (resp., full utility of the good) when getting an amount below (resp., at least) the threshold. Given non-linear valuations that are additive across the goods, we focus on designing fair allocation algorithms and consider two well-known fairness properties: the maximin share (MMS) guarantee and envy-freeness (EF). For MMS, we devise an algorithm which always produces a $\frac{1}{2n-1}$-MMS allocation for $n$ agents with arbitrary non-decreasing valuations. It is worth noting that this algorithmic result is almost tight as we give an impossibility of guaranteeing more than $1/n$ approximation to MMS, even when agents have one-breakpoint piecewise-constant valuations. For $n \leq 3$ agents, we show the ratio $1/n$ is tight. Regarding envy-freeness, we show it is NP-hard to check the existence of an EF and Pareto optimal (PO) allocation for $n$ agents and at least three goods, even when agents have one-breakpoint piecewise-constant valuations. We complement the hardness result by considering the case with a single divisible good, and devising a polynomial-time algorithm to check whether an EF and PO allocation exists or not for agents with piecewise-linear valuations.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-17T04:23:13Z</published>
+    <arxiv:comment>Appears in the 24th International Conference on Autonomous Agents and Multiagent Systems (AAMAS), 2025</arxiv:comment>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Haris Aziz</name>
+    </author>
+    <author>
+      <name>Zixu He</name>
+    </author>
+    <author>
+      <name>Xinhang Lu</name>
+    </author>
+    <author>
+      <name>Kaiyang Zhou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.18921v1</id>
+    <title>Epistemic Pairwise Maximin Share</title>
+    <updated>2026-06-17T10:49:49Z</updated>
+    <link href="https://arxiv.org/abs/2606.18921v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.18921v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We introduce epistemic pairwise maximin share (EPMMS), a new fairness notion for fair division of indivisible goods. Two fundamental notions in this setting are envy-freeness up to any item (EFX) and pairwise maximin share (PMMS), with PMMS being stronger than EFX. While EFX has been extensively studied, far less is known about PMMS. Recent work shows that relaxing EFX via an epistemic perspective leads to substantial progress on the EFX problem, raising the question of whether a similar approach can advance our understanding of PMMS. Motivated by this, we initiate the study of EPMMS, the epistemic relaxation of PMMS. EPMMS is more challenging than EEFX: the key approaches underlying recent progress on epistemic EFX inherently fail to extend to EPMMS.
+  We establish the following results. (1) For additive valuations, $4/5$-EPMMS allocations exist and can be efficiently computed. (2) For bivalued valuations, EPMMS allocations exist and can be efficiently computed; in fact, we obtain the stronger guarantee of epistemic groupwise maximin share (EGMMS), which also strengthens the existence of MMS allocations for this setting. (3) We prove that EPMMS allocations exist in two settings where MMS allocations need not exist: instances with three additive agents or two types of additive agents.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-17T10:49:49Z</published>
+    <arxiv:comment>41 pages, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Michal Feldman</name>
+    </author>
+    <author>
+      <name>Amos Fiat</name>
+    </author>
+    <author>
+      <name>Yael Nissan</name>
+    </author>
+    <author>
+      <name>Tomasz Ponitka</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.04731v2</id>
+    <title>Improved Approximation Guarantees for Groupwise Maximin Share Fairness</title>
+    <updated>2026-07-22T10:02:41Z</updated>
+    <link href="https://arxiv.org/abs/2606.04731v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.04731v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the problem of fairly allocating a set of indivisible goods to a set of $n$ agents with additive valuation functions. We focus on the very demanding notion of \textit{groupwise maximin share fairness} (GMMS), which requires that each agent $i$ receives value comparable to their maximin share, where the latter is computed \textit{with respect to any subset of agents that contains $i$}. We show that it is possible to compute $(φ-1)$-approximate GMMS allocations in polynomial time, where $φ\approx 1.618$ is the golden ratio). This improves on the previously known guarantee of $4/7$ of Chaudhury et al. [SICOMP; 2021] and Amanatidis et al. [TCS; 2020]. We propose a simple algorithm that maintains the same main properties as the Draft-and-Eliminate algorithm of Amanatidis et al. [TCS, 2020] and we improve on the approximation guarantee analysis by carefully bounding the relevant value within any subinstance induced by the restriction of our allocation to a subset of agents. Our analysis is asymptotically tight for algorithms that share these properties and has the additional benefit of giving improved guarantees for restricted settings; in particular, when the agents agree on the top $n$ goods or when the number of agents is small. To illustrate the challenges of going beyond the guarantees of our algorithm, we also present a variant with an improved approximation of $(\sqrt{10}-1)/3 \approx 0.72$ for the case of three agents. To achieve this improvement we partially characterize the maximin share guarantees of short picking sequences for a small number of goods.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-03T11:15:24Z</published>
+    <arxiv:comment>Accepted to the 19th International Symposium on Algorithmic Game Theory (SAGT 2026)</arxiv:comment>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Georgios Amanatidis</name>
+    </author>
+    <author>
+      <name>Anna Korfiati</name>
+    </author>
+    <author>
+      <name>Evangelos Markakis</name>
+    </author>
+    <author>
+      <name>Christodoulos Santorinaios</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.14668v2</id>
+    <title>Near-Optimal Best-of-Both-Worlds Fairness for Few Agents</title>
+    <updated>2026-07-06T20:42:11Z</updated>
+    <link href="https://arxiv.org/abs/2602.14668v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.14668v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider the problem of fair allocation of indivisible goods among agents with additive valuations, aiming for Best-of-Both-Worlds (BoBW) fairness: a distribution over allocations that is ex-ante fair, and additionally, it is supported only on deterministic allocations that are ex-post fair. Existing BoBW algorithms are far from achieving the best possible ex-post fairness guarantees, even in the well studied special case when there are only few agents. We focus on BoBW for few agents, and our main result is the design of the first poly-time BoBW algorithms achieving near-optimal fairness for three agents. We also present optimal poly-time BoBW results for two agents. For three agents, we prove that there exists an ex-ante proportional distribution over at most six allocations, each of which is Epistemic EFX (EEFX) and gives every agent at least $\tfrac{9}{10}$ of her maximin share (MMS). Since MMS allocations need not exist, some agent may fall below her MMS; we guarantee that any such agent is EFX-satisfied -- a new criterion we call "Individually MMS-satisfying or EFX-satisfying (IMMX)". We complement this with an FPTAS preserving all envy-based guarantees, and also preserving all value-based guarantees up to $(1-\varepsilon)$. Furthermore, we present an FPTAS which guarantees exact ex-ante proportionality, while guaranteeing each agent receives $(1-\varepsilon)$ of her MMS or is EFX-satisfied ex-post -- notable, as computing EFX allocations in polynomial time is open even without BoBW constraints. For two agents, we give an FPTAS that is ex-ante envy-free, ex-post EFX, and guarantees each agent $(1-\varepsilon)$ of her MMS, matching the strongest guarantees achievable in polynomial time.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-16T11:46:48Z</published>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Moshe Babaioff</name>
+    </author>
+    <author>
+      <name>Gefen Frosh</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2511.21099v1</id>
+    <title>Cycle Cancellation for Submodular Fractional Allocations and Applications</title>
+    <updated>2025-11-26T06:36:23Z</updated>
+    <link href="https://arxiv.org/abs/2511.21099v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2511.21099v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider discrete allocation problem where $m$ indivisible goods are to be divided among $n$ agents. When agents' valuations are additive, the well-known cycle cancelling lemma by Lenstra, Shmoys, and Tardos plays a key role in design and analysis of rounding algorithms.
+  In this paper, we prove an analogous lemma for the case of submodular valuations. Our algorithm removes cycles in the support graph of a fractional allocation while guaranteeing that each agent's value, measured using the multilinear extension, does not decrease.
+  We demonstrate applications of the cycle-canceling algorithm, along with other ideas, to obtain new algorithms and results for three well-studied allocation objectives: max-min (Santa Claus problem), Nash social welfare (NSW), and maximin-share (MMS). For the submodular NSW problem, we obtain a $\frac{1}{5}$-approximation; for the MMS problem, we obtain a $\frac{1}{2}(1-1/e)$-approximation through new simple algorithms. For various special cases where the goods are "small" valued or the number of agents is constant, we obtain tight/best-known approximation algorithms. All our results are in the value-oracle model.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-11-26T06:36:23Z</published>
+    <arxiv:comment>20 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Chandra Chekuri</name>
+    </author>
+    <author>
+      <name>Pooja Kulkarni</name>
+    </author>
+    <author>
+      <name>Ruta Mehta</name>
+    </author>
+    <author>
+      <name>Jan Vondrak</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2503.02089v1</id>
+    <title>Improved MMS Approximations for Few Agent Types</title>
+    <updated>2025-03-03T22:14:27Z</updated>
+    <link href="https://arxiv.org/abs/2503.02089v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2503.02089v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study fair division of indivisible goods under the maximin share (MMS) fairness criterion in settings where agents are grouped into a small number of types, with agents within each type having identical valuations. For the special case of a single type, an exact MMS allocation is always guaranteed to exist. However, for two or more distinct agent types, exact MMS allocations do not always exist, shifting the focus to establishing the existence of approximate-MMS allocations. A series of works over the last decade has resulted in the best-known approximation guarantee of $\frac{3}{4} + \frac{3}{3836}$.
+  In this paper, we improve the approximation guarantees for settings where agents are grouped into two or three types, a scenario that arises in many practical settings. Specifically, we present novel algorithms that guarantee a $\frac{4}{5}$-MMS allocation for two agent types and a $\frac{16}{21}$-MMS allocation for three agent types. Our approach leverages the MMS partition of the majority type and adapts it to provide improved fairness guarantees for all types.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-03-03T22:14:27Z</published>
+    <arxiv:comment>27 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Jugal Garg</name>
+    </author>
+    <author>
+      <name>Parnian Shahkar</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2502.05141v1</id>
+    <title>Maximin Share Guarantees for Few Agents with Subadditive Valuations</title>
+    <updated>2025-02-07T18:16:06Z</updated>
+    <link href="https://arxiv.org/abs/2502.05141v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2502.05141v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the problem of fairly allocating a set of indivisible items among a set of agents. We consider the notion of (approximate) maximin share (MMS) and we provide an improved lower bound of $1/2$ (which is tight) for the case of subadditive valuations when the number of agents is at most four. We also provide a tight lower bound for the case of multiple agents, when they are equipped with one of two possible types of valuations. Moreover, we propose a new model that extends previously studied models in the area of fair division, which will hopefully give rise to further research. We demonstrate the usefulness of this model by employing it as a technical tool to derive our main result, and we provide a thorough analysis for this model for the case of three agents. Finally, we provide an improved impossibility result for the case of three submodular agents.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-02-07T18:16:06Z</published>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>George Christodoulou</name>
+    </author>
+    <author>
+      <name>Vasilis Christoforidis</name>
+    </author>
+    <author>
+      <name>Symeon Mastrakoulis</name>
+    </author>
+    <author>
+      <name>Alkmini Sgouritsa</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2410.12347v1</id>
+    <title>Guaranteeing MMS for All but One Agent When Allocating Indivisible Chores</title>
+    <updated>2024-10-16T08:07:31Z</updated>
+    <link href="https://arxiv.org/abs/2410.12347v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2410.12347v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the problem of allocating $m$ indivisible chores to $n$ agents with additive cost functions under the fairness notion of maximin share (MMS). In this work, we propose a notion called $α$-approximate all-but-one maximin share ($α$-AMMS) which is a stronger version of $α$-approximate MMS. An allocation is called $α$-AMMS if $n-1$ agents are guaranteed their MMS values and the remaining agent is guaranteed $α$-approximation of her MMS value. We show that there exist $α$-AMMS allocations, with $α= 9/8$ for three agents; $α= 4/3$ for four agents; and $α= (n+1)^2/4n$ for $n\geq 5$ agents.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-10-16T08:07:31Z</published>
+    <arxiv:comment>18 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Jiawei Qiu</name>
+    </author>
+    <author>
+      <name>Xiaowei Wu</name>
+    </author>
+    <author>
+      <name>Cong Zhang</name>
+    </author>
+    <author>
+      <name>Shengwei Zhou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2404.18133v2</id>
+    <title>Logarithmic Comparison-Based Query Complexity for Fair Division of Indivisible Goods</title>
+    <updated>2025-08-04T02:33:23Z</updated>
+    <link href="https://arxiv.org/abs/2404.18133v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2404.18133v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the problem of fairly allocating $m$ indivisible goods to $n$ agents, where agents may have different preferences over the goods. In the traditional setting, agents' valuations are provided as inputs to the algorithm. In this paper, we adopt the query model, which has been widely considered for other similar problems (such as matching [Nis21], graph isomorphism [OS18], and equilibrium in game [Bab16]), and apply it to the fair division problem. In particular, we consider a new \emph{comparison-based query model}, where the algorithm presents two bundles of goods to an agent and the agent responds by telling the algorithm which bundle she prefers. We investigate the query complexity for computing allocations with several fairness notions, including \emph{proportionality up to one good} (PROP1), \emph{envy-freeness up to one good} (EF1), and \emph{maximin share} (MMS). Our main result is an algorithm that computes an allocation that satisfies both PROP1 and $\frac12$-MMS within $O(\log m)$ queries with a constant number of $n$ agents. For identical and additive valuation, we present an algorithm for computing an EF1 allocation within $O(\log m)$ queries with a constant number of $n$ agents. To complement the positive results, we show that the lower bound of the query complexity for any of the three fairness notions is $Ω(\log m)$ even with two agents.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-04-28T10:04:47Z</published>
+    <arxiv:comment>Accepted by WINE'2024, 22 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Xiaolin Bu</name>
+    </author>
+    <author>
+      <name>Zihao Li</name>
+    </author>
+    <author>
+      <name>Shengxin Liu</name>
+    </author>
+    <author>
+      <name>Jiaxin Song</name>
+    </author>
+    <author>
+      <name>Biaoshuai Tao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2312.13791v1</id>
+    <title>Parameterized Guarantees for Almost Envy-Free Allocations</title>
+    <updated>2023-12-21T12:27:01Z</updated>
+    <link href="https://arxiv.org/abs/2312.13791v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2312.13791v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study fair allocation of indivisible goods among agents with additive valuations. We obtain novel approximation guarantees for three of the strongest fairness notions in discrete fair division, namely envy-free up to the removal of any positively-valued good (EFx), pairwise maximin shares (PMMS), and envy-free up to the transfer of any positively-valued good (tEFx). Our approximation guarantees are in terms of an instance-dependent parameter $γ\in (0,1]$ that upper bounds, for each indivisible good in the given instance, the multiplicative range of nonzero values for the good across the agents.
+  First, we consider allocations wherein, between any pair of agents and up to the removal of any positively-valued good, the envy is multiplicatively bounded. Specifically, the current work develops a polynomial-time algorithm that computes a $\left( \frac{2γ}{\sqrt{5+4γ}-1}\right)$-approximately EFx allocation for any given fair division instance with range parameter $γ\in (0,1]$. For instances with $γ\geq 0.511$, the obtained approximation guarantee for EFx surpasses the previously best-known approximation bound of $(φ-1) \approx 0.618$, here $φ$ denotes the golden ratio.
+  Furthermore, for $γ\in (0,1]$, we develop a polynomial-time algorithm for finding allocations wherein the PMMS requirement is satisfied, between every pair of agents, within a multiplicative factor of $\frac{5}{6} γ$. En route to this result, we obtain novel existential and computational guarantees for $\frac{5}{6}$-approximately PMMS allocations under restricted additive valuations.
+  Finally, we develop an algorithm that efficiently computes a $2γ$-approximately tEFx allocation. Specifically, we obtain existence and efficient computation of exact tEFx allocations for all instances with $γ\in [0.5, 1]$.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-12-21T12:27:01Z</published>
+    <arxiv:comment>28 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Siddharth Barman</name>
+    </author>
+    <author>
+      <name>Debajyoti Kar</name>
+    </author>
+    <author>
+      <name>Shraddha Pathak</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2312.08509v1</id>
+    <title>Approximating APS under Submodular and XOS valuations with Binary Marginals</title>
+    <updated>2023-12-13T20:46:22Z</updated>
+    <link href="https://arxiv.org/abs/2312.08509v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2312.08509v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the problem of fairly dividing indivisible goods among a set of agents under the fairness notion of Any Price Share (APS). APS is known to dominate the widely studied Maximin share (MMS). Since an exact APS allocation may not exist, the focus has traditionally been on the computation of approximate APS allocations. Babaioff et al. studied the problem under additive valuations, and asked (i) how large can the APS value be compared to the MMS value? and (ii) what guarantees can one achieve beyond additive functions. We partly answer these questions by considering valuations beyond additive, namely submodular and XOS functions, with binary marginals.
+  For the submodular functions with binary marginals, also known as matroid rank functions (MRFs), we show that APS is exactly equal to MMS. Consequently, we get that an exact APS allocation exists and can be computed efficiently while maximizing the social welfare. Complementing this result, we show that it is NP-hard to compute the APS value within a factor of 5/6 for submodular valuations with three distinct marginals of {0, 1/2, 1}.
+  We then consider binary XOS functions, which are immediate generalizations of binary submodular functions in the complement free hierarchy. In contrast to the MRFs setting, MMS and APS values are not equal under this case. Nevertheless, we show that under binary XOS valuations, $MMS \leq APS \leq 2 \cdot MMS + 1$. Further, we show that this is almost the tightest bound we can get using MMS, by giving an instance where $APS \geq 2 \cdot MMS$. The upper bound on APS, implies a ~0.1222-approximation for APS under binary XOS valuations. And the lower bound implies the non-existence of better than 0.5-APS even when agents have identical valuations, which is in sharp contrast to the guaranteed existence of exact MMS allocation when agent valuations are identical.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-12-13T20:46:22Z</published>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Pooja Kulkarni</name>
+    </author>
+    <author>
+      <name>Rucha Kulkarni</name>
+    </author>
+    <author>
+      <name>Ruta Mehta</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2310.00976v2</id>
+    <title>Fair Division with Subjective Divisibility</title>
+    <updated>2024-11-14T12:37:27Z</updated>
+    <link href="https://arxiv.org/abs/2310.00976v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2310.00976v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The classic fair division problems assume the resources to be allocated are either divisible or indivisible, or contain a mixture of both, but the agents always have a predetermined and uncontroversial agreement on the (in)divisibility of the resources. In this paper, we propose and study a new model for fair division in which agents have their own subjective divisibility over the goods to be allocated. That is, some agents may find a good to be indivisible and get utilities only if they receive the whole good, while others may consider the same good to be divisible and thus can extract utilities according to the fraction of the good they receive. We investigate fairness properties that can be achieved when agents have subjective divisibility. First, we consider the maximin share (MMS) guarantee and show that the worst-case MMS approximation guarantee is at most $2/3$ for $n \geq 2$ agents and this ratio is tight in the two- and three-agent cases. This is in contrast to the classic fair division settings involving two or three agents. We also give an algorithm that produces a $1/2$-MMS allocation for an arbitrary number of agents. Second, we study a hierarchy of envy-freeness relaxations, including EF1M, EFM and EFXM, ordered by increasing strength. While EF1M is compatible with non-wastefulness (an economic efficiency notion), this is not the case for EFM, even for two agents. Nevertheless, an EFXM and non-wasteful allocation always exists for two agents if at most one good is discarded.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-10-02T08:37:42Z</published>
+    <arxiv:comment>Appears in the 19th Conference on Web and Internet Economics (WINE), 2023</arxiv:comment>
+    <arxiv:primary_category term="cs.GT"/>
+    <arxiv:journal_ref>Games and Economic Behavior (GEB), 151:127-147, 2025</arxiv:journal_ref>
+    <author>
+      <name>Xiaohui Bei</name>
+    </author>
+    <author>
+      <name>Shengxin Liu</name>
+    </author>
+    <author>
+      <name>Xinhang Lu</name>
+    </author>
+    <arxiv:doi>10.1016/j.geb.2025.03.004</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.geb.2025.03.004" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2304.13405v1</id>
+    <title>Multi-agent Online Scheduling: MMS Allocations for Indivisible Items</title>
+    <updated>2023-04-26T09:30:26Z</updated>
+    <link href="https://arxiv.org/abs/2304.13405v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2304.13405v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider the problem of fairly allocating a sequence of indivisible items that arrive online in an arbitrary order to a group of n agents with additive normalized valuation functions. We consider both the allocation of goods and chores and propose algorithms for approximating maximin share (MMS) allocations. When agents have identical valuation functions the problem coincides with the semi-online machine covering problem (when items are goods) and load balancing problem (when items are chores), for both of which optimal competitive ratios have been achieved. In this paper, we consider the case when agents have general additive valuation functions. For the allocation of goods, we show that no competitive algorithm exists even when there are only three agents and propose an optimal 0.5-competitive algorithm for the case of two agents. For the allocation of chores, we propose a (2-1/n)-competitive algorithm for n&gt;=3 agents and a square root of 2 (approximately 1.414)-competitive algorithm for two agents. Additionally, we show that no algorithm can do better than 15/11 (approximately 1.364)-competitive for two agents.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-04-26T09:30:26Z</published>
+    <arxiv:comment>29 pages, 1 figure (to appear in ICML 2023)</arxiv:comment>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Shengwei Zhou</name>
+    </author>
+    <author>
+      <name>Rufan Bai</name>
+    </author>
+    <author>
+      <name>Xiaowei Wu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2302.13224v1</id>
+    <title>MMS Allocations of Chores with Connectivity Constraints: New Methods and New Results</title>
+    <updated>2023-02-26T03:37:19Z</updated>
+    <link href="https://arxiv.org/abs/2302.13224v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2302.13224v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the problem of allocating indivisible chores to agents under the Maximin share (MMS) fairness notion. The chores are embedded on a graph and each bundle of chores assigned to an agent should be connected. Although there is a simple algorithm for MMS allocations of goods on trees, it remains open whether MMS allocations of chores on trees always exist or not, which is a simple but annoying problem in chores allocation. In this paper, we introduce a new method for chores allocation with connectivity constraints, called the group-satisfied method, that can show the existence of MMS allocations of chores on several subclasses of trees. Even these subcases are non-trivial and our results can be considered as a significant step to the open problem. We also consider MMS allocations of chores on cycles where we get the tight approximation ratio for three agents. Our result was obtained via the linear programming (LP) method, which enables us not only to compute approximate MMS allocations but also to construct tight examples of the nonexistence of MMS allocations without complicated combinatorial analysis. These two proposed methods, the group-satisfied method and the LP method, have the potential to solve more related problems.</summary>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-02-26T03:37:19Z</published>
+    <arxiv:primary_category term="cs.DS"/>
+    <author>
+      <name>Mingyu Xiao</name>
+    </author>
+    <author>
+      <name>Guoliang Qiu</name>
+    </author>
+    <author>
+      <name>Sen Huang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2212.01031v1</id>
+    <title>Fair Graphical Resource Allocation with Matching-Induced Utilities</title>
+    <updated>2022-12-02T08:56:52Z</updated>
+    <link href="https://arxiv.org/abs/2212.01031v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2212.01031v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Motivated by real-world applications, we study the fair allocation of graphical resources, where the resources are the vertices in a graph. Upon receiving a set of resources, an agent's utility equals the weight of a maximum matching in the induced subgraph. We care about maximin share (MMS) fairness and envy-freeness up to one item (EF1). Regarding MMS fairness, the problem does not admit a finite approximation ratio for heterogeneous agents. For homogeneous agents, we design constant-approximation polynomial-time algorithms, and also note that significant amount of social welfare is sacrificed inevitably in order to ensure (approximate) MMS fairness. We then consider EF1 allocations whose existence is guaranteed. However, the social welfare guarantee of EF1 allocations cannot be better than $1/n$ for the general case, where $n$ is the number of agents.Fortunately, for three special cases, binary-weight, two-agents and homogeneous-agents, we are able to design polynomial-time algorithms that also ensure a constant fractions of the maximum social welfare.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-12-02T08:56:52Z</published>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Zheng Chen</name>
+      <arxiv:affiliation>Colleage of Computer Science, Zhejiang University, Hangzhou</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Bo Li</name>
+      <arxiv:affiliation>Department of Computing, The Hong Kong Polytechnic University, Hong Kong</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Minming Li</name>
+      <arxiv:affiliation>Department of Computer Science, City University of Hong Kong</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Guochuan Zhang</name>
+      <arxiv:affiliation>Colleage of Computer Science, Zhejiang University, Hangzhou</arxiv:affiliation>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2205.05363v1</id>
+    <title>Improved maximin fair allocation of indivisible items to three agents</title>
+    <updated>2022-05-11T09:19:04Z</updated>
+    <link href="https://arxiv.org/abs/2205.05363v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2205.05363v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider the problem of approximate maximin share (MMS) allocation of indivisible items among three agents with additive valuation functions. For goods, we show that an $\frac{11}{12}$ - MMS allocation always exists, improving over the previously known bound of $\frac{8}{9}$ . Moreover, in our allocation, we can prespecify an agent that is to receive her full proportional share (PS); we also present examples showing that for such allocations the ratio of $\frac{11}{12}$ is best possible. For chores, we show that a $\frac{19}{18}$-MMS allocation always exists. Also in this case, we can prespecify an agent that is to receive no more than her PS, and we present examples showing that for such allocations the ratio of $\frac{19}{18}$ is best possible.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-05-11T09:19:04Z</published>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Uriel Feige</name>
+    </author>
+    <author>
+      <name>Alexey Norkin</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2203.03751v1</id>
+    <title>Class Fairness in Online Matching</title>
+    <updated>2022-03-07T22:26:11Z</updated>
+    <link href="https://arxiv.org/abs/2203.03751v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2203.03751v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In the classical version of online bipartite matching, there is a given set of offline vertices (aka agents) and another set of vertices (aka items) that arrive online. When each item arrives, its incident edges -- the agents who like the item -- are revealed and the algorithm must irrevocably match the item to such agents. We initiate the study of class fairness in this setting, where agents are partitioned into a set of classes and the matching is required to be fair with respect to the classes. We adopt popular fairness notions from the fair division literature such as envy-freeness (up to one item), proportionality, and maximin share fairness to our setting. Our class versions of these notions demand that all classes, regardless of their sizes, receive a fair treatment. We study deterministic and randomized algorithms for matching indivisible items (leading to integral matchings) and for matching divisible items (leading to fractional matchings). We design and analyze three novel algorithms. For matching indivisible items, we propose an adaptive-priority-based algorithm, MATCH-AND-SHIFT, prove that it achieves 1/2-approximation of both class envy-freeness up to one item and class maximin share fairness, and show that each guarantee is tight. For matching divisible items, we design a water-filling-based algorithm, EQUAL-FILLING, that achieves (1-1/e)-approximation of class envy-freeness and class proportionality; we prove (1-1/e) to be tight for class proportionality and establish a 3/4 upper bound on class envy-freeness. Finally, we build upon EQUAL-FILLING to design a randomized algorithm for matching indivisible items, EQAUL-FILLING-OCS, which achieves 0.593-approximation of class proportionality. The algorithm and its analysis crucially leverage the recently introduced technique of online correlated selection (OCS) [Fahrbach et al., 2020].</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="econ.TH" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-03-07T22:26:11Z</published>
+    <arxiv:comment>31 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Hadi Hosseini</name>
+    </author>
+    <author>
+      <name>Zhiyi Huang</name>
+    </author>
+    <author>
+      <name>Ayumi Igarashi</name>
+    </author>
+    <author>
+      <name>Nisarg Shah</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2104.04977v2</id>
+    <title>A tight negative example for MMS fair allocations</title>
+    <updated>2021-10-19T16:50:18Z</updated>
+    <link href="https://arxiv.org/abs/2104.04977v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2104.04977v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider the problem of allocating indivisible goods to agents with additive valuation functions. Kurokawa, Procaccia and Wang {[JACM, 2018]} present instances for which every allocation gives some agent less than her maximin share. We present such examples with larger gaps. For three agents and nine items, we design an instance in which at least one agent does not get more than a $\frac{39}{40}$ fraction of her maximin share. {Moreover, we show that there is no negative example in which the difference between the number of items and the number of agents is smaller than six, and that the gap (of $\frac{1}{40}$) of our example is worst possible among all instances with nine items.}
+  For $n \ge 4$ agents, we show examples in which at least one agent does not get more than a $1 - \frac{1}{n^4}$ fraction of her maximin share. {In the instances designed by Kurokawa, Procaccia and Wang, the gap is exponentially small in $n$.}
+  Our proof techniques extend to allocation of chores (items of negative value), though the quantitative bounds for chores are different from those for goods. For three agents and nine chores, we design an instance in which the MMS gap is $\frac{1}{43}$.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-04-11T10:01:16Z</published>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Uriel Feige</name>
+    </author>
+    <author>
+      <name>Ariel Sapir</name>
+    </author>
+    <author>
+      <name>Laliv Tauber</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1908.05433v3</id>
+    <title>The Price of Connectivity in Fair Division</title>
+    <updated>2022-04-01T07:23:51Z</updated>
+    <link href="https://arxiv.org/abs/1908.05433v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1908.05433v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the allocation of indivisible goods that form an undirected graph and quantify the loss of fairness when we impose a constraint that each agent must receive a connected subgraph. Our focus is on well-studied fairness notions including envy-freeness and maximin share fairness. We introduce the price of connectivity to capture the largest gap between the graph-specific and the unconstrained maximin share, and derive bounds on this quantity which are tight for large classes of graphs in the case of two agents and for paths and stars in the general case. For instance, with two agents we show that for biconnected graphs it is possible to obtain at least $3/4$ of the maximin share with connected allocations, while for the remaining graphs the guarantee is at most $1/2$. In addition, we determine the optimal relaxation of envy-freeness that can be obtained with each graph for two agents, and characterize the set of trees and complete bipartite graphs that always admit an allocation satisfying envy-freeness up to one good (EF1) for three agents. Our work demonstrates several applications of graph-theoretic tools and concepts to fair division problems.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-08-15T06:12:43Z</published>
+    <arxiv:comment>Appears in the 35th AAAI Conference on Artificial Intelligence (AAAI), 2021</arxiv:comment>
+    <arxiv:primary_category term="cs.GT"/>
+    <arxiv:journal_ref>SIAM Journal on Discrete Mathematics, 36(2):1156-1186 (2022)</arxiv:journal_ref>
+    <author>
+      <name>Xiaohui Bei</name>
+    </author>
+    <author>
+      <name>Ayumi Igarashi</name>
+    </author>
+    <author>
+      <name>Xinhang Lu</name>
+    </author>
+    <author>
+      <name>Warut Suksompong</name>
+    </author>
+    <arxiv:doi>10.1137/20M1388310</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1137/20M1388310" title="doi"/>
+  </entry>
+</feed>

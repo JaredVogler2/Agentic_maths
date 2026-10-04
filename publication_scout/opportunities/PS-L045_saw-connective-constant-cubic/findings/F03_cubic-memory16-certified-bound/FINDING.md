@@ -43,8 +43,10 @@ human. Ladder level 3.
 - Independent Python window automaton (no trimming, no symmetry; different algorithm) agrees with the builder on counts
   and mu(d,k) for small k (`verification/independent_window.out`); it cannot reach k = 16 (c_15 ~ 2e10 states).
 - Separate C++ implementation with a different state representation (`verification/indep_ageset.cpp`: sets of
-  (position, age) pairs, string keys, its own canonicalisation and certificate) — see `verification/indep_ageset.out`
-  for the k = 16 result. Caveat: it turned out to be algorithmically equivalent (relevant vertices always form a
+  (position, age) pairs, string keys, its own canonicalisation and certificate), run at k = 16 (1083 s, 3.6 GB):
+  12,994,574 states, 53,163,324 nonzeros (identical), power bracket [4.731908554498, 4.731908554507] (identical),
+  its own exact i128 certificate rho <= 79388254/2^24 = 4.7319086790 with 0 bad rows, and counts f_16(n), n <= 16,
+  equal to A001412 (`verification/indep_ageset.out`). Caveat: it turned out to be algorithmically equivalent (relevant vertices always form a
   suffix, by step 2(a)), so it is a code-level, not an algorithm-level, independent check.
 - All checks were written by one agent: correlated verification. No human review.
 

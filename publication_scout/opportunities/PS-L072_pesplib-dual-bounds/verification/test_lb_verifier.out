@@ -1,0 +1,8 @@
+soundness: 60 feasible random instances checked against brute force (60 with simple-cycle LB>0; flip LB > simple LB on 29; flip LB = OPT on 59; 64 infeasible skipped), all LB <= OPT
+rejected (drop arc (open walk)): cut 0: walk not closed
+rejected (flip orientation of one arc): cut 0: walk broken at activity 615
+rejected (negative multiplier): cut 1: negative multiplier
+rejected (repeat arc): cut 2: activity 2625 used twice
+rejected (unknown activity): cut 0: unknown activity 1000000000
+inflated multipliers x3: certified 0 vs base 3636152 (penalty form must not exceed LP)
+negative controls: 5/5 mutated certificates rejected
