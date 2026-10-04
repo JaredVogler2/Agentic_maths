@@ -14,10 +14,10 @@
   "created": "2026-10-04",
   "updated": "2026-10-04",
   "origin": "lead:PS-L073",
-  "last_worked_at": "2026-10-04T21:20:00Z",
-  "work_blocks": 4,
+  "last_worked_at": "2026-10-04T21:30:00Z",
+  "work_blocks": 5,
   "selection_count": 1,
-  "next_gate": "Uncorrelated reimplementation or interval/Newton certificate; recover and audit the March-2026 CVD 27,051 diameter vector; then certified primal/dual benchmark note.",
+  "next_gate": "Uncorrelated/interval verification of F04; recover and audit CVD 27,051 design; independently reproduce/certify current SCIP dual >= 26,582.03556.",
   "canonical_paths": [],
   "findings": [
     {
@@ -63,6 +63,15 @@
       "path": "findings/F05_conditioning-residual-amplification/FINDING.md",
       "summary": "p7 fixed-design hydraulic Jacobian condition number ~1.41e8; second nonlinear solver agrees with recovered state.",
       "title": "Conditioning explains residual-to-pressure amplification",
+      "date": "2026-10-04"
+    },
+    {
+      "id": "F06",
+      "slug": "current-dual-baseline",
+      "label": "REPRODUCED_BASELINE",
+      "path": "findings/F06_current-dual-baseline/FINDING.md",
+      "summary": "Current MINLPLib SCIP dual 26,582.03556 supersedes March-2026 BARON LB 25,709; nominal gap to 27,051 is ~1.73% if that design is certified.",
+      "title": "Current MINLPLib dual baseline is stronger than March-2026 BARON bound",
       "date": "2026-10-04"
     }
   ]
