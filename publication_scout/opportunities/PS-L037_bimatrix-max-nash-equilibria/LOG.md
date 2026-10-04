@@ -44,3 +44,10 @@ Append-only. One dated entry for every run that touched this folder.
 
 ## 2026-10-04 run claude/jolly-faraday-ydip6g (orchestrator)
 - Blind replicator (did not read this folder) reproduced the 4x6 maximum 29 from scratch; statement-fidelity check and novelty audit written; ladder 4 → 5, label INDEPENDENTLY_VERIFIED_CANDIDATE (F03 too). Correlated verification (one model family).
+
+## 2026-10-04 run research/run-2026-10-04-1140 (owner-directed finish)
+- Owner instruction: advance the previously identified high-value findings toward publication; PS-L037 selected because its level-6/7 gates were autonomous and unclaimed.
+- Wrote `manuscript/THEOREM_PROOF.md`: a self-contained reduction from an arbitrary nondegenerate 4×6 game to the finite 162,004-type stable-set computation, with published inputs and certified inputs separated.
+- Hostile referee `expert_review/HOSTILE_REFEREE_2026-10-04.md`: SURVIVES_WITH_FIXES. Fixed three issues before promotion: explicit positivity/boundedness/full-dimensionality; combinatorial-dual wording instead of a casual polar at the origin; total-equilibrium vs Nash-equilibrium off-by-one wording in the ≤9-facet branch.
+- Added `verification/verify_publication.sh` and `.github/workflows/ps-l037-publication.yml` to rerun the exact lower-bound witness, primary upper-bound computation, independent GMP red team, pinned public-data hash, and preserve evidence.
+- Ladder 5 → 6 (written proof) → 7 (hostile referee). Level 8 remains a human/specialist bibliographic gate; no public contact or disclosure was made.
