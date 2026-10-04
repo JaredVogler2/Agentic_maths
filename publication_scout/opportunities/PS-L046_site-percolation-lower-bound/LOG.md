@@ -29,3 +29,9 @@ negative results), commits, CI runs, and what is next.
 - Red team SURVIVES_WITH_FIXES (independent exact certificate). Level 3 → 4. Declared a §9.6 signal.
 - Wave 2 launched: full reduction proof, self-contained exact box checker, fidelity memo.
 - Wave 2 (~21:35 UTC): PROOF_reduction.md (Theorem A; fair processing order not needed; Fisher's inequality p_c(S)+p_c(S*) >= 1 = vdBE Thm 2.2 is the input), exact box file + stdlib checker PASS at 0.556788 and 0.556780, controls fail; FIDELITY.md. Level 4 → 5.
+
+## 2026-10-04 owner-directed finish run
+- Hostile-refereed F01 `PROOF_reduction.md` across 20 explicit failure modes: `SURVIVES_WITH_FIXES`; no theorem-breaking gap found.
+- Promoted ladder 5 → 6. The adaptivity/tree-posterior, global iid coupling, cavity induction, and corner-reduction steps were explicitly challenged and survived.
+- Added `verification/verify_publication.sh` and `.github/workflows/ps-l046-publication.yml`; level 7 is withheld until the clean CI execution is green.
+- Novelty remains conditional: do not call the 0.556788 bound a record until forward-citation/specialist bibliography is closed. Human probabilist review remains required before external use.
