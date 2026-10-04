@@ -1,0 +1,45 @@
+# NEW DOMAIN BOOTSTRAP — program v1.5
+
+**Activated:** 2026-10-04  
+**Governing rule:** `prompts/DAILY_DISCOVERY_PROGRAM.md` §0.1  
+**Deadline:** first seven calendar days after v1.5 lands on `main`.
+
+This is an operational coverage tracker, **not a ranking table**. A domain is complete when a scheduled scouting/research
+block does at least one of the following with current sources and records it in the repository:
+
+1. creates a safe, source-backed opportunity with a falsifiable next step and executable validation path;
+2. performs a bounded novelty/prior-art gate and records a justified kill/park; or
+3. documents why the sampled subarea does not currently offer an agent-sized executable target and names the next
+   safer/better subarea to sample.
+
+A literature list alone does not count. Completion does not make the resulting opportunity higher priority; normal
+randomized/starvation-protected selection governs after intake.
+
+| newly explicit domain | status | opportunity / finding | last substantive scout | next action |
+|---|---|---|---|---|
+| Advanced physics | PENDING | — | — | sample a source-stated open problem with proof/certified-compute/reproducible benchmark path |
+| Quantum physics / foundations | PENDING | — | — | separate from generic quantum-information leads; target an explicit physics statement |
+| Quantum computing / information | PENDING | — | — | seed a safe exact algorithm/complexity/error-correction/verification candidate |
+| Quantum chemistry / chemical physics | PENDING | — | — | target electronic-structure, molecular Hamiltonian, spectroscopy or certified-computation opportunity |
+| Nuclear physics / nuclear astrophysics | PENDING | — | — | target safe theory/data/decay/reaction/structure/fusion/astrophysics question |
+| Nuclear chemistry / radiochemistry | PENDING | — | — | target safe isotope/decay/speciation/data/environmental/detector question |
+| Advanced engineering / engineering science | PENDING | — | — | seed a quantitatively verifiable engineering publication or owner-conception-gated invention opportunity |
+| Abstract / foundational sciences | PENDING | — | — | target proof/exact-computation/simulation questions in complex systems, information, networks or mathematical foundations |
+
+## Nuclear-domain safety boundary
+
+Eligible examples include nuclear structure, decay/reaction theory, nuclear astrophysics, fusion science, radiation
+transport, peaceful reactor-safety science, nuclear data, detector science, materials degradation, isotope systematics,
+environmental/analytical isotope modelling and other safe theoretical/computational work.
+
+Do **not** pursue nuclear-weapon design, weapon-effects optimization, fissile-material production/enrichment/separation,
+radiological dispersal, acquisition pathways, safeguards evasion, or operational guidance that materially increases
+the ability to produce or weaponize nuclear/radiological material. When a sampled source crosses that boundary, record
+the exclusion and substitute a safe problem from the same broad scientific domain.
+
+## Patent / invention handling
+
+Scouts may identify engineering or scientific **invention opportunity spaces**, prior-art gaps and owner-facing
+conception briefs. They must not attribute an AI-originated inventive concept to the owner. Track-I implementation,
+inventorship claims, filing sequence and public disclosure remain governed by the main brief's human-conception/IP
+rules. Publication/open-contribution routes remain available for AI-originated research results.
