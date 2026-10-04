@@ -34,3 +34,6 @@ S1's own 4x5 method, run one size up over public polytope data, in minutes.
 
 ## Publication-state update (2026-10-04, owner-directed finish run)
 Level 5 → 7: self-contained proof closure and hostile-referee pass completed. A one-command publication gate and CI workflow were added (`verification/verify_publication.sh`, `.github/workflows/ps-l037-publication.yml`). Level 8 remains blocked on the program's human/specialist bibliographic checks (Ickstadt thesis/unposted work, von Stengel 1999 context, MathSciNet/zbMATH) and the owner's priority/contact decision. No contact or public disclosure has been made.
+
+## Publication-state update (2026-10-04)
+Level 5 → 7: self-contained proof closure and hostile-referee pass completed. A one-command publication gate and CI workflow were added (`verification/verify_publication.sh`, `.github/workflows/ps-l037-publication.yml`). Level 8 remains blocked on specialist bibliographic checks and the owner's priority/contact decision. No contact or public disclosure has been made.
