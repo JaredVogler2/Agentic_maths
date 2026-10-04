@@ -1,0 +1,97 @@
+{
+ "id": "PS-L068",
+ "slug": "faers-disproportionality-reproducibility-audit",
+ "title": "Pre-registered meta-reproducibility audit of published FAERS disproportionality signals (computational reproducibility of published statistics; not a drug-safety assessment)",
+ "field": "Pharmacovigilance / biostatistics; research reproducibility (meta-research)",
+ "tracks": [
+  "P",
+  "O"
+ ],
+ "status": "active",
+ "portfolio_role": "none",
+ "ladder_level": 1,
+ "label": "OPEN_CONFIRMED_AS_OF_20261004",
+ "created": "2026-10-04",
+ "updated": "2026-10-04",
+ "origin": "lead",
+ "next_gate": "KEEP_SCOUTING. Next run on this lead, in order: (1) finish novelty step 11 (Khouri 2021 J Clin Epidemiol full text, faers preprint replication section, forward citation chase of READUS-PV and Jiao 2025, read the openFDA-accuracy paper); if not done next run, F01 -> OPENNESS_UNCONFIRMED and ladder -> 0; K1 kills if a >=10-paper recomputation audit exists. (2) Cheapest falsifiable test, no FAERS download: pre-register and run M5 (PRR and CI form) on the v2 sample of papers that print margins; the row-unit hypothesis is falsified if fewer than 1/3 of such papers are inconsistent with their own margins. (3) PREREGISTRATION v2 (2023-2026 frame per the lead, salt/combination-aware ingredient matching, random PT-row sampling, NOT_EVALUABLE/EXPOSURE_MISMATCH class, P2 as primary pipeline, N=30). (4) Full-window P2 2004Q1-2025Q4 checkpointed by quarter. (5) Owner decision on a pharmacovigilance co-author (K3).",
+ "canonical_paths": [],
+ "findings": [
+  {
+   "id": "F01",
+   "slug": "openness-and-competition-gate",
+   "title": "Openness and competition gate: no sampled multi-paper recomputation audit of published FAERS signals found",
+   "label": "OPEN_CONFIRMED_AS_OF_20261004",
+   "date": "2026-10-04",
+   "path": "findings/F01_openness-and-competition-gate/FINDING.md",
+   "summary": "Search + abstract level; reporting audits (Khouri 2021, Fusaroli 2023), READUS-PV, single-paper re-checks and a 2-study package validation exist; Grenoble-Bologna group is the main competition risk; step 11 open; RT01 independent search (different terms) found no collision; added Jiao 2025 (partial prior art) and an openFDA-accuracy paper (snippet); downgrade to OPENNESS_UNCONFIRMED if step 11 not done next run"
+  },
+  {
+   "id": "F02",
+   "slug": "preregistration-and-design-flaws",
+   "title": "Pre-registration v1 + amendments, and two protocol flaws exposed by the pilot",
+   "label": "OBSERVED_PATTERN",
+   "date": "2026-10-04",
+   "path": "findings/F02_preregistration-and-design-flaws/FINDING.md",
+   "summary": "Plan hashed 04:29:41Z before any recomputation; exact prod_ai/generic_name matching fails on salts and combinations (15 vs 486 osilodrostat cases); first-5-rows rule picks strong signals so threshold agreement is uninformative; RT01: screening error on 40115262 (Table 4 qualifies, no numeric impact) and pilot deviations from the lead statement (2025-only frame; headline via openFDA) disclosed"
+  },
+  {
+   "id": "F03",
+   "slug": "osilodrostat-paper-reproduction",
+   "title": "PMID 40773444: threshold-level agreement only (the one strict match is fortuitous); printed statistics imply report-PT rows as the unit",
+   "label": "OBSERVED_PATTERN",
+   "date": "2026-10-04",
+   "path": "findings/F03_osilodrostat-paper-reproduction/FINDING.md",
+   "summary": "P1: a-ratio 1.07-1.19, ROR-ratio 1.23-1.31; S2.3 strict match fortuitous (unit mismatch); M5 (F07): D=1,078 reports PRR-incompatible 0/20, D=3,744 AEs compatible 20/20"
+  },
+  {
+   "id": "F04",
+   "slug": "benserazide-carbidopa-paper-reproduction",
+   "title": "PMID 40115262: direction reproduced, magnitudes not; cohort, role and naming choices dominate",
+   "label": "OBSERVED_PATTERN",
+   "date": "2026-10-04",
+   "path": "findings/F04_benserazide-carbidopa-paper-reproduction/FINDING.md",
+   "summary": "P1: a-ratio 0.06-4.86, ROR-ratio 0.90-2.70; CI overlap 0/3 evaluable + 2 exposure-mismatched (carbidopa rows NOT_EVALUABLE); signal set from Table 4 (screening log corrected); benserazide never primary suspect in 2023Q3-2024Q2"
+  },
+  {
+   "id": "F05",
+   "slug": "upadacitinib-ibd-paper-reproduction",
+   "title": "PMID 40008128: unrestricted pipelines miss by x0.08-0.47 in ROR; applying the paper's IBD restriction gives x0.58-1.56 with 5/5 CI overlap",
+   "label": "OBSERVED_PATTERN",
+   "date": "2026-10-04",
+   "path": "findings/F05_upadacitinib-ibd-paper-reproduction/FINDING.md",
+   "summary": "P1 (no IBD cohort, by design): ROR-ratio 0.10-0.45; exploratory full-window P2 with IBD indication: a-ratio 1.0-2.4, ROR-ratio 0.58-1.42 (rows 0.65-1.56), CI overlap 5/5, 0/5 strict; paper's own Table 1 margins fail M5 (F07); calibration N x1.018, PS drug x1.075, IBD x1.56 -> indication matching, not dedup, is the main gap"
+  },
+  {
+   "id": "F06",
+   "slug": "openfda-vs-ascii-pipeline-agreement",
+   "title": "openFDA vs FAERS ASCII (FDA dedup) on identical windows: close for single-ingredient drugs, far apart for levodopa combinations",
+   "label": "OBSERVED_PATTERN",
+   "date": "2026-10-04",
+   "path": "findings/F06_openfda-vs-ascii-pipeline-agreement/FINDING.md",
+   "summary": "Single-ingredient: a-ratio 0.77-1.04, ROR-ratio 0.89-1.17 (receiptdate); indication restriction x1.9-5.1 on ROR; combinations: ROR-ratio 0.07-9.7; P2 re-derived by independent code (48/48 integers); RT01 awk re-derivation 55/55 integers; topic prior art L21 (snippet) to be read"
+  },
+  {
+   "id": "F07",
+   "slug": "m5-internal-consistency",
+   "title": "Pre-registered M5: printed statistics of 2 of 3 included papers are inconsistent with their own printed report-level margins",
+   "label": "OBSERVED_PATTERN",
+   "date": "2026-10-04",
+   "path": "findings/F07_m5-internal-consistency/FINDING.md",
+   "summary": "Exact rationals: osilodrostat D=1,078 PRR-compatible 0/20 vs D=3,744 20/20 (CI form 0/20 vs 16/20); upadacitinib D=1,917 and D=37,822 at N=7,037,004: 0/5 each; 100 evaluations"
+  },
+  {
+   "id": "F08",
+   "slug": "pilot-outcome-restated",
+   "title": "Pilot outcome restated after red team: 15/15 threshold agreement uninformative; 1/15 strict (fortuitous); 2/15 exposure mismatch; 5/15 cohort not applied",
+   "label": "OBSERVED_PATTERN",
+   "date": "2026-10-04",
+   "path": "findings/F08_pilot-outcome-restated/FINDING.md",
+   "summary": "Raw classes 1 REPRODUCED / 14 QUALITATIVELY_REPRODUCED / 0 NOT_REPRODUCED restated per RT01 C3; no reproduced baseline, ladder stays 1"
+  }
+ ],
+ "last_worked_at": "2026-10-04",
+ "work_blocks": 1,
+ "selection_count": 1,
+ "last_selection": "orchestrated deep dive 2026-10-04 (claude/jolly-faraday-koc9k0)"
+}

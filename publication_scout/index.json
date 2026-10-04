@@ -739,6 +739,13 @@
     "label": "PROOF_DRAFT",
     "slug": "m5-certificate",
     "title": "M = 5: all 81 certificate polynomials of the F04 reduction have no negative coefficient (flint, single implementation)"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F08",
+    "label": "OBSERVED_PATTERN",
+    "slug": "unordered-m3-falsification-pilot",
+    "title": "Unordered-weight M = 3 falsification pilot: 300,000 float instances and 20,250 exact comparisons, no violation"
    }
   ],
   "folder": "opportunities/PS-L022_dps-weight-monotonicity",
@@ -804,6 +811,176 @@
    "P"
   ],
   "updated": "2026-10-03"
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-04",
+  "field": "Stochastic and manufacturing systems / queueing theory: Markov-modulated (Cox) arrivals, stochastic comparison",
+  "findings": [
+   {
+    "date": "2026-10-04",
+    "id": "F01",
+    "label": "OPEN_CONFIRMED_AS_OF_20261004",
+    "path": "findings/F01_openness-and-competition-gate/FINDING.md",
+    "slug": "openness-and-competition-gate",
+    "summary": "Minimum-state question unaddressed in print (not posed); no counterexample with < 64 states and no lower bound beyond CCP/Bauerle-Rolski classes found (2026-10-04); theses/OpenAlex gaps; Shmalo's AI pipeline is an active competitor",
+    "title": "Openness and competition gate for the minimum-state question"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F02",
+    "label": "PRIOR_ART_COLLISION",
+    "path": "findings/F02_two-state-case-already-settled/FINDING.md",
+    "slug": "two-state-case-already-settled",
+    "summary": "Every 2-state environment satisfies the ordering at all traffic levels (Chang-Chao-Pinedo 1991; Bauerle-Rolski 1998, as stated by Leskela 2022): literature identification",
+    "title": "The 2-state case is already settled in the literature"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F03",
+    "label": "REPRODUCED_BASELINE",
+    "path": "findings/F03_baseline-shmalo-reproduced/FINDING.md",
+    "slug": "baseline-shmalo-reproduced",
+    "summary": "7 rational identities exact; G(d*) = 0.0044081 > 1/320; 64x64 generator coefficient gap matches closed form to 1.5e-15",
+    "title": "Shmalo's 64-state certificate numbers reproduced"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F04",
+    "label": "CANDIDATE_COUNTEREXAMPLE",
+    "path": "findings/F04_cycle24-light-traffic-reversal/FINDING.md",
+    "slug": "cycle24-light-traffic-reversal",
+    "summary": "Directed 24-cycle + refresh 1/10000, deterministic or U[0.995,1.005] service: w(30.4) > w(29) for eps <= 2^-22 (Delta = 1.0121e-5, arb); robust 28-state Erlang-200 exact-rational version; relies on Shmalo Thm 2.1; fragile (needs near-deterministic service); high-value flag withdrawn after RT01",
+    "title": "Certified 24-state counterexample to Leskela's Problem 1"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F05",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F05_small-n-search-negative/FINDING.md",
+    "slug": "small-n-search-negative",
+    "summary": "Single-mode threshold d* = 0.133482 (re-confirmed; RT01 0.133467 rejected as grid artifact) => cycles need m >= 24; searches n in {3,4,6,19..23} and non-uniform cycles 20..23 found nothing",
+    "title": "No second-order reversal found below 24 states; cyclic family threshold m = 24"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F06",
+    "label": "PROOF_DRAFT",
+    "path": "findings/F06_service-law-reduction/FINDING.md",
+    "slug": "service-law-reduction",
+    "summary": "H_B is linear in the law of B and H_b(s) = b^2 H_1(bs), so a second-order reversal for some service law exists iff Var of the window average is non-monotone",
+    "title": "At second order the service law is WLOG deterministic"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F07",
+    "label": "PROOF_DRAFT",
+    "path": "findings/F07_three-state-second-order-monotone/FINDING.md",
+    "slug": "three-state-second-order-monotone",
+    "summary": "For every 3-state environment and service law the light-traffic coefficient is nonincreasing in c: Bochner + elementary sector bound b <= a/sqrt3 + 439-box arb certificate; red-team re-certified RT01 (same model family, 25,461 boxes)",
+    "title": "Three-state environments never reverse at second order"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F08",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F08_three-state-finite-traffic-probe/FINDING.md",
+    "slug": "three-state-finite-traffic-probe",
+    "summary": "368 random 3-state environments x peak loads 0.3/0.6/0.9 (Erlang-10, adaptive truncation): w(c) nonincreasing on a 25-point c-grid in all 1104 cases; v1 truncation artifact discarded",
+    "title": "Three-state finite-traffic probe (truncated CTMC)"
+   }
+  ],
+  "folder": "opportunities/PS-L027_ross-second-conjecture-small-environments",
+  "id": "PS-L027",
+  "label": "CANDIDATE_COUNTEREXAMPLE",
+  "ladder_level": 3,
+  "last_selection": "orchestrated deep dive 2026-10-04 (claude/jolly-faraday-koc9k0)",
+  "last_worked_at": "2026-10-04",
+  "next_gate": "KEEP_SCOUTING (1 more block; RT01 done, SURVIVES_WITH_CORRECTIONS): (i) second-order proof for n = 4 (multi-mode Bochner) or certified reversal with n <= 23; (ii) certified finite-traffic (G-matrix) search n = 3..6; (iii) read Burman-Smith 1986, Daley-Rolski, theses. K3: none of (i)/(ii) after one block -> PARK.",
+  "origin": "lead",
+  "portfolio_role": "none",
+  "red_team": [
+   "red_team/RT01_20261004.md",
+   "red_team/RT01_integrator_response.md"
+  ],
+  "selection_count": 1,
+  "slug": "ross-second-conjecture-small-environments",
+  "status": "active",
+  "title": "Ross's second queueing conjecture after the 2026 finite-state counterexamples: smallest counterexample environment and small-environment monotonicity",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-04",
+  "work_blocks": 1
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-04",
+  "field": "Combinatorics / lattice animals; polyomino growth constant, rigorous numerics",
+  "findings": [
+   {
+    "date": "2026-10-04",
+    "id": "F01",
+    "label": "OPEN_CONFIRMED_AS_OF_20261004",
+    "path": "findings/F01_openness-and-competition-gate/FINDING.md",
+    "slug": "openness-and-competition-gate",
+    "title": "Openness and competition gate for the Klarner upper bound"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F02",
+    "label": "REPRODUCED_BASELINE",
+    "path": "findings/F02_bui-baselines-reproduced/FINDING.md",
+    "slug": "bui-baselines-reproduced",
+    "title": "Bui's bounds 2+2sqrt2, 4.63, 4.5238 and A001168 (n<=18) reproduced exactly"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F03",
+    "label": "VERIFIED_FINITE_RESULT",
+    "path": "findings/F03_bui-inequalities-hold-n-le-18/FINDING.md",
+    "slug": "bui-inequalities-hold-n-le-18",
+    "title": "Bui's neighbourhood inequalities hold exactly for all n<=18"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F04",
+    "label": "PROOF_DRAFT",
+    "path": "findings/F04_initial-terms-certified-bound-4p4980/FINDING.md",
+    "slug": "initial-terms-certified-bound-4p4980",
+    "title": "Exact initial terms in Bui's 17-type system certify lambda <= 4.4980 (conditional on Bui's Lemma 'full')"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F05",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F05_bound-vs-depth-trend/FINDING.md",
+    "slug": "bound-vs-depth-trend",
+    "title": "Bound vs number of exact initial terms: ~0.003 decrease per term at N=18"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F06",
+    "label": "PROOF_DRAFT",
+    "path": "findings/F06_certified-bound-4p4922-n20/FINDING.md",
+    "slug": "certified-bound-4p4922-n20",
+    "title": "With N=20 exact initial terms: certified lambda <= 4.4922 (conditional on Bui's Lemma 'full'; n=19,20 counts single-implementation)"
+   }
+  ],
+  "folder": "opportunities/PS-L048_klarner-constant-upper-bound",
+  "id": "PS-L048",
+  "label": "PROOF_DRAFT",
+  "ladder_level": 3,
+  "next_gate": "(a) Independent line-by-line read of Bui's Lemma 'full' appendix (case analysis); (b) second-algorithm count of N_T(19), N_T(20); (c) counts to N>=22 and a certificate <= 4.4870 (falsifiable: if the float threshold at N=22 is not below 4.4870, the ~0.0029/term trend of F05 is wrong).",
+  "origin": "lead",
+  "portfolio_role": "secondary",
+  "slug": "klarner-constant-upper-bound",
+  "status": "active",
+  "title": "Klarner's constant (polyomino growth constant): rigorous upper bound below 4.5238 via Bui's convolution recurrences with exact initial terms",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-04"
  },
  {
   "canonical_paths": [],
@@ -956,6 +1133,104 @@
    "P"
   ],
   "updated": "2026-10-03"
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-04",
+  "field": "Pharmacovigilance / biostatistics; research reproducibility (meta-research)",
+  "findings": [
+   {
+    "date": "2026-10-04",
+    "id": "F01",
+    "label": "OPEN_CONFIRMED_AS_OF_20261004",
+    "path": "findings/F01_openness-and-competition-gate/FINDING.md",
+    "slug": "openness-and-competition-gate",
+    "summary": "Search + abstract level; reporting audits (Khouri 2021, Fusaroli 2023), READUS-PV, single-paper re-checks and a 2-study package validation exist; Grenoble-Bologna group is the main competition risk; step 11 open; RT01 independent search (different terms) found no collision; added Jiao 2025 (partial prior art) and an openFDA-accuracy paper (snippet); downgrade to OPENNESS_UNCONFIRMED if step 11 not done next run",
+    "title": "Openness and competition gate: no sampled multi-paper recomputation audit of published FAERS signals found"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F02",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F02_preregistration-and-design-flaws/FINDING.md",
+    "slug": "preregistration-and-design-flaws",
+    "summary": "Plan hashed 04:29:41Z before any recomputation; exact prod_ai/generic_name matching fails on salts and combinations (15 vs 486 osilodrostat cases); first-5-rows rule picks strong signals so threshold agreement is uninformative; RT01: screening error on 40115262 (Table 4 qualifies, no numeric impact) and pilot deviations from the lead statement (2025-only frame; headline via openFDA) disclosed",
+    "title": "Pre-registration v1 + amendments, and two protocol flaws exposed by the pilot"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F03",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F03_osilodrostat-paper-reproduction/FINDING.md",
+    "slug": "osilodrostat-paper-reproduction",
+    "summary": "P1: a-ratio 1.07-1.19, ROR-ratio 1.23-1.31; S2.3 strict match fortuitous (unit mismatch); M5 (F07): D=1,078 reports PRR-incompatible 0/20, D=3,744 AEs compatible 20/20",
+    "title": "PMID 40773444: threshold-level agreement only (the one strict match is fortuitous); printed statistics imply report-PT rows as the unit"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F04",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F04_benserazide-carbidopa-paper-reproduction/FINDING.md",
+    "slug": "benserazide-carbidopa-paper-reproduction",
+    "summary": "P1: a-ratio 0.06-4.86, ROR-ratio 0.90-2.70; CI overlap 0/3 evaluable + 2 exposure-mismatched (carbidopa rows NOT_EVALUABLE); signal set from Table 4 (screening log corrected); benserazide never primary suspect in 2023Q3-2024Q2",
+    "title": "PMID 40115262: direction reproduced, magnitudes not; cohort, role and naming choices dominate"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F05",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F05_upadacitinib-ibd-paper-reproduction/FINDING.md",
+    "slug": "upadacitinib-ibd-paper-reproduction",
+    "summary": "P1 (no IBD cohort, by design): ROR-ratio 0.10-0.45; exploratory full-window P2 with IBD indication: a-ratio 1.0-2.4, ROR-ratio 0.58-1.42 (rows 0.65-1.56), CI overlap 5/5, 0/5 strict; paper's own Table 1 margins fail M5 (F07); calibration N x1.018, PS drug x1.075, IBD x1.56 -> indication matching, not dedup, is the main gap",
+    "title": "PMID 40008128: unrestricted pipelines miss by x0.08-0.47 in ROR; applying the paper's IBD restriction gives x0.58-1.56 with 5/5 CI overlap"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F06",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F06_openfda-vs-ascii-pipeline-agreement/FINDING.md",
+    "slug": "openfda-vs-ascii-pipeline-agreement",
+    "summary": "Single-ingredient: a-ratio 0.77-1.04, ROR-ratio 0.89-1.17 (receiptdate); indication restriction x1.9-5.1 on ROR; combinations: ROR-ratio 0.07-9.7; P2 re-derived by independent code (48/48 integers); RT01 awk re-derivation 55/55 integers; topic prior art L21 (snippet) to be read",
+    "title": "openFDA vs FAERS ASCII (FDA dedup) on identical windows: close for single-ingredient drugs, far apart for levodopa combinations"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F07",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F07_m5-internal-consistency/FINDING.md",
+    "slug": "m5-internal-consistency",
+    "summary": "Exact rationals: osilodrostat D=1,078 PRR-compatible 0/20 vs D=3,744 20/20 (CI form 0/20 vs 16/20); upadacitinib D=1,917 and D=37,822 at N=7,037,004: 0/5 each; 100 evaluations",
+    "title": "Pre-registered M5: printed statistics of 2 of 3 included papers are inconsistent with their own printed report-level margins"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F08",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F08_pilot-outcome-restated/FINDING.md",
+    "slug": "pilot-outcome-restated",
+    "summary": "Raw classes 1 REPRODUCED / 14 QUALITATIVELY_REPRODUCED / 0 NOT_REPRODUCED restated per RT01 C3; no reproduced baseline, ladder stays 1",
+    "title": "Pilot outcome restated after red team: 15/15 threshold agreement uninformative; 1/15 strict (fortuitous); 2/15 exposure mismatch; 5/15 cohort not applied"
+   }
+  ],
+  "folder": "opportunities/PS-L068_faers-disproportionality-reproducibility-audit",
+  "id": "PS-L068",
+  "label": "OPEN_CONFIRMED_AS_OF_20261004",
+  "ladder_level": 1,
+  "last_selection": "orchestrated deep dive 2026-10-04 (claude/jolly-faraday-koc9k0)",
+  "last_worked_at": "2026-10-04",
+  "next_gate": "KEEP_SCOUTING. Next run on this lead, in order: (1) finish novelty step 11 (Khouri 2021 J Clin Epidemiol full text, faers preprint replication section, forward citation chase of READUS-PV and Jiao 2025, read the openFDA-accuracy paper); if not done next run, F01 -> OPENNESS_UNCONFIRMED and ladder -> 0; K1 kills if a >=10-paper recomputation audit exists. (2) Cheapest falsifiable test, no FAERS download: pre-register and run M5 (PRR and CI form) on the v2 sample of papers that print margins; the row-unit hypothesis is falsified if fewer than 1/3 of such papers are inconsistent with their own margins. (3) PREREGISTRATION v2 (2023-2026 frame per the lead, salt/combination-aware ingredient matching, random PT-row sampling, NOT_EVALUABLE/EXPOSURE_MISMATCH class, P2 as primary pipeline, N=30). (4) Full-window P2 2004Q1-2025Q4 checkpointed by quarter. (5) Owner decision on a pharmacovigilance co-author (K3).",
+  "origin": "lead",
+  "portfolio_role": "none",
+  "selection_count": 1,
+  "slug": "faers-disproportionality-reproducibility-audit",
+  "status": "active",
+  "title": "Pre-registered meta-reproducibility audit of published FAERS disproportionality signals (computational reproducibility of published statistics; not a drug-safety assessment)",
+  "tracks": [
+   "P",
+   "O"
+  ],
+  "updated": "2026-10-04",
+  "work_blocks": 1
  },
  {
   "canonical_paths": [],

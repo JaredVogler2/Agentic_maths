@@ -1,0 +1,100 @@
+{
+  "id": "PS-L027",
+  "slug": "ross-second-conjecture-small-environments",
+  "title": "Ross's second queueing conjecture after the 2026 finite-state counterexamples: smallest counterexample environment and small-environment monotonicity",
+  "field": "Stochastic and manufacturing systems / queueing theory: Markov-modulated (Cox) arrivals, stochastic comparison",
+  "tracks": [
+    "P"
+  ],
+  "status": "active",
+  "portfolio_role": "none",
+  "ladder_level": 3,
+  "label": "CANDIDATE_COUNTEREXAMPLE",
+  "created": "2026-10-04",
+  "updated": "2026-10-04",
+  "origin": "lead",
+  "next_gate": "KEEP_SCOUTING (1 more block; RT01 done, SURVIVES_WITH_CORRECTIONS): (i) second-order proof for n = 4 (multi-mode Bochner) or certified reversal with n <= 23; (ii) certified finite-traffic (G-matrix) search n = 3..6; (iii) read Burman-Smith 1986, Daley-Rolski, theses. K3: none of (i)/(ii) after one block -> PARK.",
+  "canonical_paths": [],
+  "findings": [
+    {
+      "id": "F01",
+      "slug": "openness-and-competition-gate",
+      "title": "Openness and competition gate for the minimum-state question",
+      "label": "OPEN_CONFIRMED_AS_OF_20261004",
+      "date": "2026-10-04",
+      "path": "findings/F01_openness-and-competition-gate/FINDING.md",
+      "summary": "Minimum-state question unaddressed in print (not posed); no counterexample with < 64 states and no lower bound beyond CCP/Bauerle-Rolski classes found (2026-10-04); theses/OpenAlex gaps; Shmalo's AI pipeline is an active competitor"
+    },
+    {
+      "id": "F02",
+      "slug": "two-state-case-already-settled",
+      "title": "The 2-state case is already settled in the literature",
+      "label": "PRIOR_ART_COLLISION",
+      "date": "2026-10-04",
+      "path": "findings/F02_two-state-case-already-settled/FINDING.md",
+      "summary": "Every 2-state environment satisfies the ordering at all traffic levels (Chang-Chao-Pinedo 1991; Bauerle-Rolski 1998, as stated by Leskela 2022): literature identification"
+    },
+    {
+      "id": "F03",
+      "slug": "baseline-shmalo-reproduced",
+      "title": "Shmalo's 64-state certificate numbers reproduced",
+      "label": "REPRODUCED_BASELINE",
+      "date": "2026-10-04",
+      "path": "findings/F03_baseline-shmalo-reproduced/FINDING.md",
+      "summary": "7 rational identities exact; G(d*) = 0.0044081 > 1/320; 64x64 generator coefficient gap matches closed form to 1.5e-15"
+    },
+    {
+      "id": "F04",
+      "slug": "cycle24-light-traffic-reversal",
+      "title": "Certified 24-state counterexample to Leskela's Problem 1",
+      "label": "CANDIDATE_COUNTEREXAMPLE",
+      "date": "2026-10-04",
+      "path": "findings/F04_cycle24-light-traffic-reversal/FINDING.md",
+      "summary": "Directed 24-cycle + refresh 1/10000, deterministic or U[0.995,1.005] service: w(30.4) > w(29) for eps <= 2^-22 (Delta = 1.0121e-5, arb); robust 28-state Erlang-200 exact-rational version; relies on Shmalo Thm 2.1; fragile (needs near-deterministic service); high-value flag withdrawn after RT01"
+    },
+    {
+      "id": "F05",
+      "slug": "small-n-search-negative",
+      "title": "No second-order reversal found below 24 states; cyclic family threshold m = 24",
+      "label": "OBSERVED_PATTERN",
+      "date": "2026-10-04",
+      "path": "findings/F05_small-n-search-negative/FINDING.md",
+      "summary": "Single-mode threshold d* = 0.133482 (re-confirmed; RT01 0.133467 rejected as grid artifact) => cycles need m >= 24; searches n in {3,4,6,19..23} and non-uniform cycles 20..23 found nothing"
+    },
+    {
+      "id": "F06",
+      "slug": "service-law-reduction",
+      "title": "At second order the service law is WLOG deterministic",
+      "label": "PROOF_DRAFT",
+      "date": "2026-10-04",
+      "path": "findings/F06_service-law-reduction/FINDING.md",
+      "summary": "H_B is linear in the law of B and H_b(s) = b^2 H_1(bs), so a second-order reversal for some service law exists iff Var of the window average is non-monotone"
+    },
+    {
+      "id": "F07",
+      "slug": "three-state-second-order-monotone",
+      "title": "Three-state environments never reverse at second order",
+      "label": "PROOF_DRAFT",
+      "date": "2026-10-04",
+      "path": "findings/F07_three-state-second-order-monotone/FINDING.md",
+      "summary": "For every 3-state environment and service law the light-traffic coefficient is nonincreasing in c: Bochner + elementary sector bound b <= a/sqrt3 + 439-box arb certificate; red-team re-certified RT01 (same model family, 25,461 boxes)"
+    },
+    {
+      "id": "F08",
+      "slug": "three-state-finite-traffic-probe",
+      "title": "Three-state finite-traffic probe (truncated CTMC)",
+      "label": "OBSERVED_PATTERN",
+      "date": "2026-10-04",
+      "path": "findings/F08_three-state-finite-traffic-probe/FINDING.md",
+      "summary": "368 random 3-state environments x peak loads 0.3/0.6/0.9 (Erlang-10, adaptive truncation): w(c) nonincreasing on a 25-point c-grid in all 1104 cases; v1 truncation artifact discarded"
+    }
+  ],
+  "last_worked_at": "2026-10-04",
+  "work_blocks": 1,
+  "selection_count": 1,
+  "last_selection": "orchestrated deep dive 2026-10-04 (claude/jolly-faraday-koc9k0)",
+  "red_team": [
+    "red_team/RT01_20261004.md",
+    "red_team/RT01_integrator_response.md"
+  ]
+}
