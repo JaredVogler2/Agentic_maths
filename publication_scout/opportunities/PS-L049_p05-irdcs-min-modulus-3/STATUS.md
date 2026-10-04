@@ -1,6 +1,6 @@
 # PS-L049 status
 
-Track: P · Ladder level: 11 · Label: `EXPERT_REVIEW_READY` · Status: handoff_staged · Claim owner: Jared Vogler (pending review)
+Track: P · Ladder level: 11 · Label: `EXPERT_REVIEW_READY` · Status: awaiting_human (external handoff package staged) · Claim owner: Jared Vogler (pending review)
 
 **Frozen statement:** see the canonical files listed in README.md.
 
