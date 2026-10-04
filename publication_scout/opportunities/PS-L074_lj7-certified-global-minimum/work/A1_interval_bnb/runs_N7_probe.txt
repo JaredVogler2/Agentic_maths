@@ -1,0 +1,6 @@
+# N=7 probe (verbatim console output, 2026-10-04 ~01:25-01:38Z). EXPLORATORY: L1 = -12.722062 = (KS/BARON V*_6) - 0.01,
+# i.e. conditional on S1's non-rounding-safe N=6 result; L2 = -9.113852 (F02). T = -16.505384 - 1.0. Node cap 1.5e9.
+N=7 D=5 T=-17.505384000 L1=-12.722062000 L2=-9.113852000 nodes=1500000001 leaves_bound=590491408 leaves_infeasible=159508570 leaves_mv=0 unresolved=0 maxdepth=98 aborted=1 cpu_s=731.05
+# => eps = 1 does NOT close within 1.5e9 nodes (731 CPU-s): N7/N6 node ratio at eps = 1 exceeds 1.5e9 / 7.56e6 = 198.
+# rate measurement (cap 5e7):
+N=7 D=5 T=-17.505384000 L1=-12.722062000 L2=-9.113852000 nodes=50000001 leaves_bound=23299558 leaves_infeasible=1700423 leaves_mv=0 unresolved=0 maxdepth=85 aborted=1 cpu_s=25.14

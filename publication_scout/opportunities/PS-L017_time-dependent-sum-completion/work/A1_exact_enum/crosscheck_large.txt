@@ -1,0 +1,7 @@
+mode=int99 seed=11 instances_checked=30 brute_forced=30 disagreements=0 theorem3_or_optVII_issues=0
+mode=int99 seed=12 instances_checked=150 brute_forced=0 disagreements=0 theorem3_or_optVII_issues=0
+mode=int2_20 seed=13 instances_checked=150 brute_forced=0 disagreements=0 theorem3_or_optVII_issues=0
+mode=rat seed=14 instances_checked=100 brute_forced=0 disagreements=0 theorem3_or_optVII_issues=0
+# (a first near-mode run with D=1000, N=10..14 crashed on C overflow-guard refusals; crosscheck.py was patched to skip refused lines and rerun as near100 / near N<=12 below)
+mode=near100 seed=15 instances_checked=100 brute_forced=0 disagreements=0 theorem3_or_optVII_issues=0 refused_by_C_overflow_guard=0
+mode=near seed=16 instances_checked=60 brute_forced=0 disagreements=0 theorem3_or_optVII_issues=0 refused_by_C_overflow_guard=0

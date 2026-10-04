@@ -1,0 +1,28 @@
+# N=5 runs of ljbb (deterministic; lines copied verbatim from the session console, 2026-10-04 01:12-01:24Z).
+# args: N D T L1 L2 maxnodes cert [minwidth [mvwidth]]; T = -9.103852 - eps. Plain double, margin 1e-9 (search side only).
+# eps=1.0 (trivial: pair floor -10 > T)
+N=5 D=3 T=-10.103852000 L1=-6.000000000 L2=-3.000000000 nodes=1 leaves_bound=1 leaves_infeasible=0 unresolved=0 maxdepth=0 aborted=0 cpu_s=0.00
+# eps=0.3
+N=5 D=3 T=-9.403852000 L1=-6.000000000 L2=-3.000000000 nodes=424849 leaves_bound=138338 leaves_infeasible=74087 unresolved=0 maxdepth=52 aborted=0 cpu_s=0.09
+# eps=0.1
+N=5 D=3 T=-9.203852000 L1=-6.000000000 L2=-3.000000000 nodes=1087281 leaves_bound=351664 leaves_infeasible=191977 unresolved=0 maxdepth=61 aborted=0 cpu_s=0.28
+# eps=0.03
+N=5 D=3 T=-9.133852000 L1=-6.000000000 L2=-3.000000000 nodes=2091695 leaves_bound=681624 leaves_infeasible=364224 unresolved=0 maxdepth=73 aborted=0 cpu_s=0.51
+# eps=0.01
+N=5 D=3 T=-9.113852000 L1=-6.000000000 L2=-3.000000000 nodes=4053893 leaves_bound=1330081 leaves_infeasible=696866 unresolved=0 maxdepth=87 aborted=0 cpu_s=0.98
+# eps=0.003
+N=5 D=3 T=-9.106852000 L1=-6.000000000 L2=-3.000000000 nodes=13935433 leaves_bound=4693028 leaves_infeasible=2274689 unresolved=0 maxdepth=103 aborted=0 cpu_s=3.35
+# eps=0.001
+N=5 D=3 T=-9.104852000 L1=-6.000000000 L2=-3.000000000 nodes=119135667 leaves_bound=44640590 leaves_infeasible=14927244 unresolved=0 maxdepth=116 aborted=0 cpu_s=27.25
+# eps=0.0003: killed by `timeout 600` after 600 s wall (~8.4 min CPU); no completion (> ~2e9 nodes at the observed ~4.4e6 nodes/s)
+# eps=0.001 with the mean-value bound tried on boxes of width <= mvwidth (0.003 / 0.01 / 0.03):
+N=5 D=3 T=-9.104852000 L1=-6.000000000 L2=-3.000000000 nodes=86098289 leaves_bound=27100445 leaves_infeasible=11140934 leaves_mv=4807766 unresolved=0 maxdepth=111 aborted=0 cpu_s=48.60
+N=5 D=3 T=-9.104852000 L1=-6.000000000 L2=-3.000000000 nodes=86047217 leaves_bound=27060220 leaves_infeasible=11132582 leaves_mv=4830807 unresolved=0 maxdepth=111 aborted=0 cpu_s=60.46
+N=5 D=3 T=-9.104852000 L1=-6.000000000 L2=-3.000000000 nodes=86047213 leaves_bound=27060218 leaves_infeasible=11132580 leaves_mv=4830809 unresolved=0 maxdepth=111 aborted=0 cpu_s=65.01
+# eps=0.01 with leaf histogram of E(box centre) - T (LJBB_HIST=1, mvwidth 0.03):
+N=5 D=3 T=-9.113852000 L1=-6.000000000 L2=-3.000000000 nodes=4053893 leaves_bound=1330081 leaves_infeasible=696866 leaves_mv=0 unresolved=0 maxdepth=87 aborted=0 cpu_s=1.47
+hist E(center)-T of closed leaves: <0:0 [0,.003):0 [.003,.01):0 [.01,.03):3229 [.03,.1):132649 [.1,.3):229726 [.3,1):258964 >=1:705513
+# ablation eps=0.1: subset terms off (L1=L2=-1e9): identical node count 1087281 (for N=5, L1 = V*_4 = -6 equals the pair floor, so the subset term is inert)
+# added 01:29Z: eps=0.5 and eps=0.9 (ljbb_h = same source with the histogram option, not enabled)
+N=5 D=3 T=-9.603852000 L1=-6.000000000 L2=-3.000000000 nodes=182137 leaves_bound=61819 leaves_infeasible=29250 leaves_mv=0 unresolved=0 maxdepth=50 aborted=0 cpu_s=0.04
+N=5 D=3 T=-10.003852000 L1=-6.000000000 L2=-3.000000000 nodes=1 leaves_bound=1 leaves_infeasible=0 leaves_mv=0 unresolved=0 maxdepth=0 aborted=0 cpu_s=0.00

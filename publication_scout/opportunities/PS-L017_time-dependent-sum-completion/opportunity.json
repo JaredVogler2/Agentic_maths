@@ -1,0 +1,87 @@
+{
+ "id": "PS-L017",
+ "slug": "time-dependent-sum-completion",
+ "title": "1|p_j(t)=1+alpha_j t|sum C_j (open since 1991): S1 examples reproduced exactly; Table 1 cell anomaly; heuristic local optima; conjecture P4 with partial proof; parked",
+ "field": "Scheduling / time-dependent scheduling (deteriorating jobs)",
+ "tracks": [
+  "P"
+ ],
+ "status": "parked",
+ "portfolio_role": "none",
+ "ladder_level": 2,
+ "label": "REPRODUCED_BASELINE",
+ "created": "2026-10-04",
+ "updated": "2026-10-04",
+ "origin": "lead",
+ "next_gate": "Owner reads Ocetkiewicz 2013 (Optimization 62:1341-1356) and Gawiejnowicz-Kurc-Pankowska DAM 2006 for P4 and the regular-family pattern (K1). If absent: one bounded run for a general proof of P4 (K3: no proof -> KILL); if present: KILL.",
+ "canonical_paths": [],
+ "findings": [
+  {
+   "id": "F01",
+   "slug": "open-status-and-equivalent-forms",
+   "label": "OPEN_CONFIRMED_AS_OF_20261004",
+   "path": "findings/F01_open-status-and-equivalent-forms/FINDING.md",
+   "summary": "S1 (2020, full text) and Atsmony-Mosheiov (2022, abstract) state the complexity open; no citing work (7+14+16 screened) claims resolution; (P) = min sum of contiguous-block products = ordering of 3x3 nonnegative upper-triangular matrices (Kubo-Makino-Sakamoto NP-hardness covers the general class only) (literature identification; S4-S6 unread)",
+   "title": "Complexity of (P) still stated open; window-sum and 3x3 matrix forms",
+   "date": "2026-10-04"
+  },
+  {
+   "id": "F02",
+   "slug": "s1-examples-reproduced",
+   "label": "REPRODUCED_BASELINE",
+   "path": "findings/F02_s1-examples-reproduced/FINDING.md",
+   "summary": "All 25 published example numbers (optima, |V_I|, |V_II| = 20/1066/2060/1214/3380) and the 10 optimal sequences reproduced in exact integers by Python and C; Properties 1-3, Thm 1(i), Thm 3(i) hold on 990 instances (430 brute-forced); Thm 3 statement too broad, Ex. 2 typo (stronger or certified verification)",
+   "title": "S1 Examples 1-5 and Properties/Theorems reproduced exactly",
+   "date": "2026-10-04"
+  },
+  {
+   "id": "F03",
+   "slug": "table1-n12-anomaly",
+   "label": "OBSERVED_PATTERN",
+   "path": "findings/F03_table1-n12-anomaly/FINDING.md",
+   "summary": "Average r_II = 12.51 vs sampling mean 21.7-22.1 (sd 3.3-3.8); 0 of 10^6 resampled 15-means reach it in either pool; other 21 cells consistent; instances unpublished, so statistical only (candidate correction, minor)",
+   "title": "S1 Table 1 cell n=12, k=15 statistically implausible",
+   "date": "2026-10-04"
+  },
+  {
+   "id": "F04",
+   "slug": "cyclic-shift-local-optima",
+   "label": "VERIFIED_FINITE_RESULT",
+   "path": "findings/F04_cyclic-shift-local-optima/FINDING.md",
+   "summary": "Example 1: (10,9,8,4,2,3,5,6,7) = 481,810 vs optimum 473,945 (+1.66 %) is local for all cyclic shifts; Example 4 has 82 such; 297/300 random instances have flip-local traps (new result, minor; S1 makes no exactness claim)",
+   "title": "S1's suggested cyclic-shift descent has non-optimal local optima",
+   "date": "2026-10-04"
+  },
+  {
+   "id": "F05",
+   "slug": "regular-family-period4",
+   "label": "VERIFIED_FINITE_RESULT",
+   "path": "findings/F05_regular-family-period4/FINDING.md",
+   "summary": "Optimum unique up to mirror with rank pattern R L L R R L L ... for every N = 5..27 (C; Python re-check N <= 23); novelty unknown (GKP 2006, books unread)",
+   "title": "Regular family a=(N+1..2): certified optima N=5..27, period-4 pattern",
+   "date": "2026-10-04"
+  },
+  {
+   "id": "F06",
+   "slug": "p4-two-largest-at-ends",
+   "label": "CONJECTURE",
+   "path": "findings/F06_p4-two-largest-at-ends/FINDING.md",
+   "summary": "0 violations in >27,000 exact optimal sequences (>5,900 instances outside the proved range); Lemma L1 (exchange argument, exact identities checked with negative controls) proves P4 when n - 3 <= c_1 (new result pending novelty check of Ocetkiewicz 2013 / GKP 2006)",
+   "title": "Conjecture P4: two largest of a_1..a_n at the ends; Lemma L1 proves it when n <= c_1 + 3",
+   "date": "2026-10-04"
+  },
+  {
+   "id": "F07",
+   "slug": "falsified-rank-rules",
+   "label": "FALSIFIED",
+   "path": "findings/F07_falsified-rank-rules/FINDING.md",
+   "summary": "Period-4 always optimal (101/300), no 3 consecutive ranks on a branch (fails 12/400 log-uniform), level-k pairs = ranks {2k-1,2k} (fails 374/8004); counterexamples brute-force verified (negative)",
+   "title": "Three rank-pattern rules for optimal V-shapes are false",
+   "date": "2026-10-04"
+  }
+ ],
+ "last_worked_at": "2026-10-04",
+ "work_blocks": 1,
+ "selection_count": 1,
+ "last_selection": "randomized draw 2026-10-04T00:21Z seed 6bd19ff748313cd5 (claude/jolly-faraday-q88f9i)"
+}

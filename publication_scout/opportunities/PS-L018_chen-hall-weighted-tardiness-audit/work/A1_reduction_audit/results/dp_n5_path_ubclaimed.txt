@@ -1,0 +1,5 @@
+exit 143 wall 168s (ulimit -v 6GB, timeout 1200s)
+layer 18 masks 742900 states 742900
+layer 19 masks 2674440 states 2674440
+layer 20 masks 9694845 states 9694845
+Stopped manually at layer 20 (9,694,845 masks, 2.4 GB RSS, ~160 s) to respect the 2-core budget; growth x3.6 per layer -> exceeds the 6 GB cap well before layer 50. K2: exact DP limited to n <= 4.
