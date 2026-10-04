@@ -35,7 +35,8 @@ The proof uses:
 ## Frozen evidence
 
 - Source repository: `JaredVogler2/Agentic_maths`
-- Frozen source commit: `a2b0b34`
+- Validated theorem-artifact commit: `a2b0b34e0e4da4fc1e6237d85ee386ab6fec6cd5`
+- Frozen review-package source snapshot: `9da8802e16cba46a141d63254a62b74eb0071f5b`
 - Review package: `v0.1-review`
 - Recorded publication gate: GitHub Actions run 36286192721
 - Recorded Lean run: GitHub Actions run 36286198824
