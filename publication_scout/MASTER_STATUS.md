@@ -152,6 +152,14 @@ PS-L042 FF(4) = 11 (2026-10-03, v7iv3b): not new as a value; Gyárfás–Lehel 1
 PS-L033 (Wang–Cheng l-order): no counterexample for n = 2..10 (arb-certified candidates all negative); remaining route is a
 proof, below the comparative-advantage gate → PARK (2026-10-03).
 
+## Titan research email transport
+
+Configured in `publication_scout/email_bot/` with scheduled workflow
+`.github/workflows/titan-research-emailer.yml`. Policy: only replies to bot-initiated tracked research threads are
+eligible; arbitrary/new-thread inbound and Spam/Junk are ignored. Activation requires repository Actions secrets
+`TITAN_EMAIL`, `TITAN_APP_PASSWORD`, and `TITAN_EMAILER_ENABLED=true`, followed by a manual
+`test-connection` workflow run.
+
 ## Awaiting the owner
 * **NEW (7vsbpx), PS-L064 decision:** private note to the IJOC 2025 authors about the Monte Carlo defect F05 (one shelf-life draw reused) once its impact is measured? Nothing sent. Optional ~10-min reads T1–T4 in the folder.
 * **NEW (7vsbpx), decision:** should the relayed live instruction of 2026-10-04 ("highest probability closest to move") override the v1.3 randomized rotation for scheduled runs? If yes, write it as a HUMAN_INPUT.md entry. Scheduled runs keep the random draw until then.
