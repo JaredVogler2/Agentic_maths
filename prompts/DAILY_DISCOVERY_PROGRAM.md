@@ -1700,6 +1700,12 @@ First contact must state the exact claim conservatively, disclose the AI-assiste
 is proposed/pending independent review and not peer reviewed, link only the claim-specific package, and ask the expert
 to try to falsify the result and/or identify prior art.
 
+When the Titan transport is active, do not send mail directly from an agent. Create a queue item from
+`publication_scout/email_bot/QUEUE_TEMPLATE.json` in `publication_scout/email_bot/outbox/pending/`. Use
+`kind = "initial"` for first contact and `kind = "followup"` for the single permitted unanswered-thread follow-up.
+The transport independently checks `EXPERT_REVIEW_READY`, contact caps, do-not-contact state and follow-up timing
+before SMTP transmission.
+
 The owner prefers a discovery/conceptualization/computational-investigation role rather than lead/corresponding author.
 The program may seek a domain expert willing to lead formalization, writing, submission and reviewer responses, but it
 must never promise honorary authorship. Authorship must reflect actual scholarly contribution and venue standards.
