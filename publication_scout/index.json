@@ -520,6 +520,63 @@
  },
  {
   "canonical_paths": [],
+  "created": "2026-10-04",
+  "field": "Algorithmic game theory / polytope combinatorics",
+  "findings": [
+   {
+    "date": "2026-10-04",
+    "id": "F01",
+    "label": "OPEN_CONFIRMED_AS_OF_20261004",
+    "path": "findings/F01_openness-and-competition-gate/FINDING.md",
+    "slug": "openness-and-competition-gate",
+    "summary": "Before this run only d<=3, n x n (n<=5) and 4x5=17 were settled; 4x6 in [29,33]; Conjecture 16 predicts 29; single-group active race (S1 posted 2026-09-21)",
+    "title": "Openness and competition gate: 4x6, 4xn, 5x6, 6x6 maxima"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F02",
+    "label": "REPRODUCED_BASELINE",
+    "path": "findings/F02_baselines-reproduced/FINDING.md",
+    "slug": "baselines-reproduced",
+    "summary": "Two exact enumerators reproduce 7, 15, 13 (S1 eq.7), cyclic 15/17/29/31/47/75; stable-set maxima 16 (3 types, 8 facets) and 20 (39 types, 9 facets) as in S1",
+    "title": "Published equilibrium counts and stable-set statistics reproduced"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F03",
+    "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
+    "path": "findings/F03_4x6-maximum-29/FINDING.md",
+    "slug": "4x6-maximum-29",
+    "summary": "Stable-set bound <= 30 for all 162,004 simple 4-polytopes with 10 facets (CP-SAT + SAT; red team: exact GMP facets + solver-free pair test, 162,004 distinct types); explicit nondegenerate game with 29; conditional on S2 Thm 3 and Firsching's classification count; red team SURVIVES",
+    "title": "Nondegenerate 4x6 games have at most 29 Nash equilibria, attained"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F04",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F04_three-4polytopes-attain-bound-30/FINDING.md",
+    "slug": "three-4polytopes-attain-bound-30",
+    "summary": "i190611, i202437, i242395 (the last is C4(10)^Delta), checked over all types incl. 30-31 facets by red team; whether the other two support 29 equilibria is open",
+    "title": "Exactly three simple 4-polytopes with 10 facets reach stable-set bound 30"
+   }
+  ],
+  "folder": "opportunities/PS-L037_bimatrix-max-nash-equilibria",
+  "id": "PS-L037",
+  "label": "INDEPENDENTLY_VERIFIED_CANDIDATE",
+  "ladder_level": 5,
+  "next_gate": "Level 6/7: write the reduction (steps 1-3) as a self-contained proof and hostile-referee it (C3); level 8 needs owner bibliographic checks (Ickstadt thesis / von Stengel 1999 / MathSciNet). Owner decision on priority (S1 authors active). Blind replication done 2026-10-04 (replication/BLIND_2026-10-04/REPORT.md); statement fidelity done (expert_review/STATEMENT_FIDELITY.md); note draft manuscript/NOTE_draft.md.",
+  "origin": "lead",
+  "portfolio_role": "secondary",
+  "slug": "bimatrix-max-nash-equilibria",
+  "status": "active",
+  "title": "Maximum number of Nash equilibria of nondegenerate d x n bimatrix games for the smallest open sizes (4x6, 5x6, 6x6, 4xn)",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-04"
+ },
+ {
+  "canonical_paths": [],
   "created": "2026-10-03",
   "field": "Computational physics / rigorous numerics; percolation thresholds, Menshikov-Pelikh-van den Berg-Ermakov comparison, exact-rational certificates",
   "findings": [
@@ -1950,6 +2007,67 @@
  },
  {
   "canonical_paths": [],
+  "created": "2026-10-04",
+  "field": "Scheduling and sequencing; assembly-line balancing (SALBP-1, SALBP-2), benchmark closure",
+  "findings": [
+   {
+    "date": "2026-10-04",
+    "id": "F01",
+    "label": "OPEN_CONFIRMED_AS_OF_20261004",
+    "path": "findings/F01_openness-and-competition-gate/FINDING.md",
+    "slug": "openness-and-competition-gate",
+    "summary": "At most about 175 of 525 Otto-1000 SALBP-1 instances lack a published optimality proof (best single-method count 350, BBR14/Li 2020; PrecPack 306; Pereira 2015 also names 175 open); no per-instance list reachable; active competitors PrecPack (2026-09) and massively parallel DIDP (ZIB 26-03, 2026-04)",
+    "title": "Openness and competition gate for SALBP-1/2 Otto-benchmark closure"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F02",
+    "label": "REPRODUCED_BASELINE",
+    "path": "findings/F02_baseline-reproduced-two-solvers/FINDING.md",
+    "slug": "baseline-reproduced-two-solvers",
+    "summary": "20 Otto instances (n=20,100): CP-SAT and public BBR agree on all 16 common optima; 40 assignments checked independently; 83/83 negative controls rejected",
+    "title": "Known Otto optima reproduced with two solvers and an independent checker"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F03",
+    "label": "VERIFIED_FINITE_RESULT",
+    "path": "findings/F03_otto-2013-open-list-stale/FINDING.md",
+    "slug": "otto-2013-open-list-stale",
+    "summary": "2013 xlsx flags 4/170/339 open at n=20/100/1000; the 4 flagged n=20 instances solve in <0.5 s to 15,13,13,14 (two solvers)",
+    "title": "The only public per-instance Otto table (2013 xlsx) is stale"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F04",
+    "label": "INFEASIBLE_WITH_CURRENT_RESOURCES",
+    "path": "findings/F04_otto1000-26-bbr-20min-no-closure/FINDING.md",
+    "slug": "otto1000-26-bbr-20min-no-closure",
+    "summary": "BBR-bt exhausted 2e7 states after 428 CPU-s; LB 515 unchanged; claimed 531 not certified; checked assignment 540",
+    "title": "Public BBR (20-minute budget) does not close Otto instance_n=1000_26"
+   }
+  ],
+  "folder": "opportunities/PS-L015_salbp-open-instances",
+  "id": "PS-L015",
+  "label": "REPRODUCED_BASELINE",
+  "ladder_level": 2,
+  "last_selection": "deep dive 2026-10-04 (claude/jolly-faraday-ydip6g)",
+  "last_worked_at": "2026-10-04",
+  "next_gate": "PARKED (track-P gate: comparative advantage 1). Reopen only if the owner obtains per-instance results (PrecPack repo / 2014 and 2024 supplements) AND a new certified lower-bound idea raises the LB on >= 5 of 20 unproved Otto-1000 instances within 1 CPU-hour each; kill criteria K1-K3 in STATUS.md.",
+  "origin": "lead",
+  "portfolio_role": "none",
+  "selection_count": 1,
+  "slug": "salbp-open-instances",
+  "status": "parked",
+  "title": "Close open SALBP-1 / SALBP-2 instances of the Otto et al. (2013) benchmark (n = 20..1000) and the Kramer et al. (2017) extensions",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-04",
+  "work_blocks": 1
+ },
+ {
+  "canonical_paths": [],
   "created": "2026-10-03",
   "field": "Integer programming / combinatorial optimization; integrality gaps of the subtour LP (TSP with costs in {1,2})",
   "findings": [
@@ -2033,6 +2151,67 @@
   "slug": "mms-three-agents-impossibility",
   "status": "parked",
   "title": "MMS impossibility for three agents with 10-12 items: beat Feige-Sapir-Tauber 39/40 (goods) or 44/43 (chores)",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-04",
+  "work_blocks": 1
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-04",
+  "field": "Celestial mechanics / dynamical systems; central configurations, interval Krawczyk computer-assisted proofs",
+  "findings": [
+   {
+    "date": "2026-10-04",
+    "id": "F01",
+    "label": "OPEN_CONFIRMED_AS_OF_20261004",
+    "path": "findings/F01_openness-and-competition-gate/FINDING.md",
+    "slug": "openness-and-competition-gate",
+    "summary": "No rigorous planar n=8 (or spatial n=7, or symmetric n=8..10) equal-mass CC listing found as of 2026-10-04; MZ 2019 state n=8 was out of reach; best n=8 count is non-rigorous 20 (Doicu-Zhao-Doicu); incumbents active 2026",
+    "title": "Openness and competition gate for rigorous equal-mass CC listings"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F02",
+    "label": "REPRODUCED_BASELINE",
+    "path": "findings/F02_mz2019-lists-reproduced-krawczyk/FINDING.md",
+    "slug": "mz2019-lists-reproduced-krawczyk",
+    "summary": "Multistart finds 2, 4, 5, 9, 14 classes for n=3..7, all 34 certified by arb Krawczyk and matching MZ 2019's P values; completeness not certified",
+    "title": "Moczurad-Zgliczynski planar lists n=3..7 reproduced with arb Krawczyk certificates"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F03",
+    "label": "REPRODUCED_BASELINE",
+    "path": "findings/F03_n8-twenty-classes-certified-existence/FINDING.md",
+    "slug": "n8-twenty-classes-certified-existence",
+    "summary": "n=8: 20 Krawczyk-certified classes (18 numerically symmetric, 2 asymmetric = MZ App. A.3.1), pairwise distinct by disjoint interval P enclosures (red team, independent mpmath.iv), equal to the non-rigorous count 20; existence only, not completeness",
+    "title": "n = 8: 20 certified classes (existence), matching the non-rigorous count"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F04",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F04_symmetric-exclusion-cost-pilot/FINDING.md",
+    "slug": "symmetric-exclusion-cost-pilot",
+    "summary": "Naive interval bisection (natural extension only) on the reduced symmetric system: n=5 subclass 9e6 boxes/539 s with near-collision residue. Red team 2026-10-04: does not bound the cost of MZ-type methods; S1 Table 4 interpolation suggests ~1 CPU-h per 8-dim subclass, so cost is undetermined (~1-100 CPU-h), infeasibility not established",
+    "title": "Symmetric-class exclusion search: naive-method cost pilot (cost of the symmetric n = 8 unit undetermined)"
+   }
+  ],
+  "folder": "opportunities/PS-L043_equal-mass-central-configurations",
+  "id": "PS-L043",
+  "label": "OPEN_CONFIRMED_AS_OF_20261004",
+  "ladder_level": 2,
+  "last_selection": "orchestrated run 2026-10-04 (claude/jolly-faraday-ydip6g)",
+  "last_worked_at": "2026-10-04",
+  "next_gate": "PARKED (owner decision; red team 2026-10-04: PARK rests on the full-n=8 exclusion gap and K3 publishability, not on F04 cost). Reopen with a compiled (directed-rounding) interval B&B + Krawczyk exclusion pilot for the n = 8 symmetric subclass (a,p) = (6,1); kill the symmetric unit if it extrapolates to > 200 CPU-hours (K2), if a rigorous n = 8 / symmetric listing appears in print (K1), or if the owner judges it unpublishable (K3).",
+  "origin": "lead",
+  "portfolio_role": "none",
+  "selection_count": 1,
+  "slug": "equal-mass-central-configurations",
+  "status": "parked",
+  "title": "Rigorous computer-assisted listing of planar central configurations of 8 equal masses (weaker unit: all reflection-symmetric CCs for n = 8..10)",
   "tracks": [
    "P"
   ],

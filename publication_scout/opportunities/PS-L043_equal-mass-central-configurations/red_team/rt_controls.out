@@ -1,0 +1,37 @@
+Negative controls (mutated n=8 inputs must be rejected):
+  [PASS] class 0 body 2 x shifted by 0.001: certified=False (K not in int(X)), expected False
+  [PASS] class 0 body 2 x shifted by 1e-06: certified=False (K not in int(X)), expected False
+  [PASS] class 0 body 2 x shifted by 1e-08: certified=False (K not in int(X)), expected False
+  [PASS] class 0 scaled by 1.0001: certified=False (K not in int(X)), expected False
+  [PASS] class 0 two bodies swapped then one moved by 0.05: certified=False (x_k not positive), expected False
+  [PASS] class 5 body 3 x shifted by 0.001: certified=False (K not in int(X)), expected False
+  [PASS] class 5 body 3 x shifted by 1e-06: certified=False (K not in int(X)), expected False
+  [PASS] class 5 body 3 x shifted by 1e-08: certified=False (K not in int(X)), expected False
+  [PASS] class 5 scaled by 1.0001: certified=False (K not in int(X)), expected False
+  [PASS] class 5 two bodies swapped then one moved by 0.05: certified=False (K not in int(X)), expected False
+  [PASS] class 12 body 3 x shifted by 0.001: certified=False (K not in int(X)), expected False
+  [PASS] class 12 body 3 x shifted by 1e-06: certified=False (K not in int(X)), expected False
+  [PASS] class 12 body 3 x shifted by 1e-08: certified=False (K not in int(X)), expected False
+  [PASS] class 12 scaled by 1.0001: certified=False (K not in int(X)), expected False
+  [PASS] class 12 two bodies swapped then one moved by 0.05: certified=False (K not in int(X)), expected False
+  [PASS] class 13 body 6 x shifted by 0.001: certified=False (K not in int(X)), expected False
+  [PASS] class 13 body 6 x shifted by 1e-06: certified=False (K not in int(X)), expected False
+  [PASS] class 13 body 6 x shifted by 1e-08: certified=False (K not in int(X)), expected False
+  [PASS] class 13 scaled by 1.0001: certified=False (K not in int(X)), expected False
+  [PASS] class 13 two bodies swapped then one moved by 0.05: certified=False (K not in int(X)), expected False
+  [PASS] random 8-point configuration 0: certified=False (K not in int(X)), expected False
+  [PASS] random 8-point configuration 1: certified=False (K not in int(X)), expected False
+  [PASS] random 8-point configuration 2: certified=False (K not in int(X)), expected False
+  [PASS] random 8-point configuration 3: certified=False (K not in int(X)), expected False
+  [PASS] random 8-point configuration 4: certified=False (K not in int(X)), expected False
+Positive controls (known CCs, built from formulas, must be accepted):
+  [PASS] regular 8-gon: certified=True (ok), expected True
+     P in [63.46686911, 63.46686914]
+  [PASS] regular 7-gon + centre: certified=True (ok), expected True
+     P in [61.20510192, 61.20510195]
+Duplicate detection (rotated+reflected+permuted copy must give overlapping P enclosure):
+  [PASS] copy certified=True, P enclosures overlap=True
+Independent reflection-symmetry count (float, tol 1e-7), n=8:
+  axes per class: [2, 1, 1, 1, 2, 0, 1, 4, 1, 1, 8, 1, 1, 0, 4, 1, 1, 2, 2, 7]
+  symmetric classes: 18, asymmetric: 2; reported axes agree: True
+checked objects: 28 certification controls, 0 control failures; 20 classes symmetry-checked

@@ -1,0 +1,60 @@
+{
+  "id": "PS-L043",
+  "slug": "equal-mass-central-configurations",
+  "title": "Rigorous computer-assisted listing of planar central configurations of 8 equal masses (weaker unit: all reflection-symmetric CCs for n = 8..10)",
+  "field": "Celestial mechanics / dynamical systems; central configurations, interval Krawczyk computer-assisted proofs",
+  "tracks": [
+    "P"
+  ],
+  "status": "parked",
+  "portfolio_role": "none",
+  "ladder_level": 2,
+  "label": "OPEN_CONFIRMED_AS_OF_20261004",
+  "created": "2026-10-04",
+  "updated": "2026-10-04",
+  "origin": "lead",
+  "next_gate": "PARKED (owner decision; red team 2026-10-04: PARK rests on the full-n=8 exclusion gap and K3 publishability, not on F04 cost). Reopen with a compiled (directed-rounding) interval B&B + Krawczyk exclusion pilot for the n = 8 symmetric subclass (a,p) = (6,1); kill the symmetric unit if it extrapolates to > 200 CPU-hours (K2), if a rigorous n = 8 / symmetric listing appears in print (K1), or if the owner judges it unpublishable (K3).",
+  "canonical_paths": [],
+  "findings": [
+    {
+      "id": "F01",
+      "slug": "openness-and-competition-gate",
+      "label": "OPEN_CONFIRMED_AS_OF_20261004",
+      "path": "findings/F01_openness-and-competition-gate/FINDING.md",
+      "summary": "No rigorous planar n=8 (or spatial n=7, or symmetric n=8..10) equal-mass CC listing found as of 2026-10-04; MZ 2019 state n=8 was out of reach; best n=8 count is non-rigorous 20 (Doicu-Zhao-Doicu); incumbents active 2026",
+      "title": "Openness and competition gate for rigorous equal-mass CC listings",
+      "date": "2026-10-04"
+    },
+    {
+      "id": "F02",
+      "slug": "mz2019-lists-reproduced-krawczyk",
+      "label": "REPRODUCED_BASELINE",
+      "path": "findings/F02_mz2019-lists-reproduced-krawczyk/FINDING.md",
+      "summary": "Multistart finds 2, 4, 5, 9, 14 classes for n=3..7, all 34 certified by arb Krawczyk and matching MZ 2019's P values; completeness not certified",
+      "title": "Moczurad-Zgliczynski planar lists n=3..7 reproduced with arb Krawczyk certificates",
+      "date": "2026-10-04"
+    },
+    {
+      "id": "F03",
+      "slug": "n8-twenty-classes-certified-existence",
+      "label": "REPRODUCED_BASELINE",
+      "path": "findings/F03_n8-twenty-classes-certified-existence/FINDING.md",
+      "summary": "n=8: 20 Krawczyk-certified classes (18 numerically symmetric, 2 asymmetric = MZ App. A.3.1), pairwise distinct by disjoint interval P enclosures (red team, independent mpmath.iv), equal to the non-rigorous count 20; existence only, not completeness",
+      "title": "n = 8: 20 certified classes (existence), matching the non-rigorous count",
+      "date": "2026-10-04"
+    },
+    {
+      "id": "F04",
+      "slug": "symmetric-exclusion-cost-pilot",
+      "label": "OBSERVED_PATTERN",
+      "path": "findings/F04_symmetric-exclusion-cost-pilot/FINDING.md",
+      "summary": "Naive interval bisection (natural extension only) on the reduced symmetric system: n=5 subclass 9e6 boxes/539 s with near-collision residue. Red team 2026-10-04: does not bound the cost of MZ-type methods; S1 Table 4 interpolation suggests ~1 CPU-h per 8-dim subclass, so cost is undetermined (~1-100 CPU-h), infeasibility not established",
+      "title": "Symmetric-class exclusion search: naive-method cost pilot (cost of the symmetric n = 8 unit undetermined)",
+      "date": "2026-10-04"
+    }
+  ],
+  "last_worked_at": "2026-10-04",
+  "work_blocks": 1,
+  "selection_count": 1,
+  "last_selection": "orchestrated run 2026-10-04 (claude/jolly-faraday-ydip6g)"
+}
