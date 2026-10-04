@@ -259,3 +259,6 @@ PS-L042: level remains 7; full reproduction gate passed, parser/exit handling ha
 
 ### 2026-10-04 20:40 UTC — PS-L073 randomized deep dive
 PS-L073 water-network design certified optima: **GO, ladder 1, OPEN_CONFIRMED_AS_OF_20261004**. March-2026 CVD/BARON work supersedes the intake numerical baseline but leaves foss_poly_1 (LB 25,709 / UB 27,051), Pescara (LB 1,663,840 / UB 1,812,564), and Modena (LB 2,130,040 / UB 2,539,446) globally open. Next falsifiable milestone: independently reproduce the foss_poly_1 2026 baseline, then test certificate-oriented exact strengthening. Selection seed `2026-10-04T20:40:00Z|PS-L061,PS-L073,PS-L080`, SHA prefix `a90707a1592492e9`; draw PS-L073; no redraw.
+
+## 2026-10-04 F04 promotion
+Ladder **1 -> 4**; label **VERIFIED_FINITE_RESULT**. Exact fixed-design recovery rejects all six low-cost MINLPLib points and accepts p4 positive control. Next gate: independent implementation/red team plus CVD-27,051 design recovery.
