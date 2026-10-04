@@ -9,9 +9,22 @@
   "target_wave_size": 5,
   "followup_after_days": 8,
   "max_followups_per_thread": 1,
-  "targets": [],
+  "targets": [
+    {
+      "candidate_id": "R-P05-001",
+      "status": "selected_pending_package_and_mail_activation"
+    },
+    {
+      "candidate_id": "R-P05-002",
+      "status": "selected_pending_package_and_mail_activation"
+    },
+    {
+      "candidate_id": "R-P05-003",
+      "status": "selected_pending_package_and_mail_activation"
+    }
+  ],
   "threads": [],
-  "next_action": "Owner adds TITAN_EMAIL, TITAN_APP_PASSWORD and TITAN_EMAILER_ENABLED=true as GitHub Actions secrets and runs the Titan research emailer test-connection workflow. Separately create the private standalone review repository; after both are live, identify 3-5 subject experts and queue the first outreach wave under publication_scout/HUMAN_HANDOFF_POLICY.md.",
+  "next_action": "Create/share the private P05 review repository and activate Titan. Then personalize and queue one email each to the three currently selected reviewers; immediately before queueing, rerun public-contact verification and CONTACT_LEDGER clearance. Continue researcher discovery toward 8-12 candidates in parallel so replacements are available for declines/non-response.",
   "escalate_for": [
     "authorship commitments",
     "public release",
@@ -24,5 +37,10 @@
   "frozen_review_package_source": "9da8802e16cba46a141d63254a62b74eb0071f5b",
   "mail_transport_path": "publication_scout/email_bot/",
   "inbound_policy": "reply_only_to_bot_initiated_tracked_threads",
-  "raw_inbox_access": false
+  "raw_inbox_access": false,
+  "researcher_discovery_status": "first_wave_selected",
+  "researcher_candidates_file": "RESEARCHER_CANDIDATES.json",
+  "selected_reviewers_file": "SELECTED_REVIEWERS.json",
+  "candidates_researched": 5,
+  "current_send_eligible_candidates": 3
 }

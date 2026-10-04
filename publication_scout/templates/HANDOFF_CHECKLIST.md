@@ -25,7 +25,13 @@ Lives in `expert_review/HANDOFF_CHECKLIST.md`. Every checked box cites its evide
 - [ ] One claim-specific review-package manifest exists; it is allow-list based and records the frozen scientific commit
 - [ ] Review guide and research-provenance note are complete and conservative
 - [ ] External package excludes unrelated research, internal prompts, private contact data, credentials and invention material
-- [ ] Global contact ledger checked; per-opportunity outreach state created
+- [ ] Researcher-discovery profile created from the frozen claim and canonical prior literature
+- [ ] 8–20 plausible reviewers/collaborators researched where the field supports that many
+- [ ] Every selected contact has topical-fit evidence plus a current public professional email source URL/date; no guessed/data-broker address
+- [ ] Candidate ranking validated; historical/stale contacts held for reverification
+- [ ] Global contact ledger explicitly cleared the selected candidates
+- [ ] First wave of 3–5 selected (or documented reason fewer qualified candidates exist); one-recipient Titan queue ready once package URL/mail transport are live
+- [ ] Per-opportunity outreach state created
 - [ ] Outreach is permitted by `publication_scout/HUMAN_HANDOFF_POLICY.md`; any project-specific blocker is recorded
 
 ### Freeze

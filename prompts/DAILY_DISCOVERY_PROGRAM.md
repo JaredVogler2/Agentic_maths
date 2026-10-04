@@ -90,6 +90,12 @@ Detailed rules are in Part D (§15–§17).
 * Query real external state through the GitHub tools available to the session (cloud sessions have no `gh` CLI):
   Actions runs started by earlier runs (their current status, not what the notes say), outputs of long jobs, review
   comments on program PRs, and new owner input (`HUMAN_INPUT.md`, owner comments on the report issue).
+* **External-handoff backlog.** Before drawing a new research opportunity, scan `INDEX.md` for
+  `EXPERT_REVIEW_READY` items whose `expert_review/RESEARCHER_DISCOVERY.json` is absent or not yet at
+  `first_wave_selected`, and scan `email_bot/inbox/eligible/` for new replies. Progress at least one unblocked
+  handoff/reply item in the run. This does not consume the randomized research selection: it is completion work for
+  discoveries already at the human-review boundary. If the private package or Titan credentials are the only blocker,
+  leave the candidate research/selection complete and record the exact activation gate.
 * Decide the run type: **bootstrap** (§17) until `MASTER_STATUS.md` contains the line "Bootstrap: 7 of 7 steps done"
   (a missing Bootstrap line means bootstrap is still open); **weekly review** (§16.2) if ≥ 7 days have passed since the
   last one; **monthly re-scout** (§16.3) if ≥ 30 days have passed (for either review, if there has been none, count
@@ -1684,10 +1690,37 @@ invention material.
 
 Use `publication_scout/tools/build_review_package.py` and the templates in `publication_scout/templates/`.
 
-### 20.3 Outreach
+### 20.3 Researcher discovery, contact verification and outreach
 
-For the first wave identify 3-5 high-fit subject experts. Use public professional contact information and check the
-global contact ledger before sending.
+**Event-driven trigger.** The moment a publication-track opportunity first reaches `EXPERT_REVIEW_READY`, continue
+through the external-handoff pipeline before treating the opportunity as merely "awaiting human". This handoff work is
+not subject to the randomized research rotation and does not require the opportunity to be selected again.
+
+Use `publication_scout/researcher_discovery/` as the protocol and deterministic validation layer:
+
+1. derive a researcher-search profile from the exact frozen claim, methods, canonical prior work and novelty risks;
+2. search the exact/source literature first: original problem/paper authors and direct follow-on authors;
+3. search recent adjacent literature and current specialist pages to broaden to roughly 8–20 plausible candidates
+   where the field supports that many;
+4. for every candidate, record topical-fit source URLs and why the source establishes reviewer competence;
+5. find a **public professional email** from a current institutional profile, author-maintained academic/professional
+   page, public ORCID/researcher profile, or recent publication/corresponding-author page;
+6. never guess an email address, infer an institutional pattern, or use people-search/data-broker/private-contact data;
+7. historical publication emails may identify a candidate but are `needs_contact_reverification` until a current
+   public source confirms the address;
+8. populate the per-opportunity `expert_review/RESEARCHER_CANDIDATES.json`;
+9. run `publication_scout/researcher_discovery/rank_candidates.py <file> --write`;
+10. run `publication_scout/researcher_discovery/clear_contact_ledger.py <file> --write`, then rerun the ranker;
+11. run `publication_scout/researcher_discovery/select_wave.py` to choose the top 3–5 ledger-cleared candidates,
+    with useful domain/method diversity where possible;
+12. re-check the selected public contact source immediately before outreach;
+13. personalize **one email per researcher** using their actual relevant work; do not fabricate familiarity or praise;
+14. create one-recipient Titan queue items from `publication_scout/email_bot/QUEUE_TEMPLATE.json`.
+
+Scoring is 100 points: topical fit 30, direct prior work 25, method fit 15, current activity 10, public-contact confidence
+10, review/collaboration fit 10. A score is diagnostic, not permission. Automatic sending requires a verified current
+public contact source, score >= 65, explicit `ledger_status = "clear"`, a shareable private review package, the
+opportunity still labelled `EXPERT_REVIEW_READY`, and no owner-only blocker.
 
 Unless the owner changes the limits:
 * at most 5 initial contacts per result per wave;
@@ -1700,11 +1733,8 @@ First contact must state the exact claim conservatively, disclose the AI-assiste
 is proposed/pending independent review and not peer reviewed, link only the claim-specific package, and ask the expert
 to try to falsify the result and/or identify prior art.
 
-When the Titan transport is active, do not send mail directly from an agent. Create a queue item from
-`publication_scout/email_bot/QUEUE_TEMPLATE.json` in `publication_scout/email_bot/outbox/pending/`. Use
-`kind = "initial"` for first contact and `kind = "followup"` for the single permitted unanswered-thread follow-up.
-The transport independently checks `EXPERT_REVIEW_READY`, contact caps, do-not-contact state and follow-up timing
-before SMTP transmission.
+When the Titan transport is active, do not send mail directly from an agent. The Titan transport independently checks
+`EXPERT_REVIEW_READY`, contact caps, do-not-contact state and follow-up timing before SMTP transmission.
 
 The owner prefers a discovery/conceptualization/computational-investigation role rather than lead/corresponding author.
 The program may seek a domain expert willing to lead formalization, writing, submission and reviewer responses, but it

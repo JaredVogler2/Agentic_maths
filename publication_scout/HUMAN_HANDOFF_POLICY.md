@@ -37,11 +37,40 @@ For each qualifying result create one standalone review repository/package, not 
 Recommended external repository name:
 `review-<opportunity-id>-<short-slug>`
 
-## Researcher selection
+## Researcher discovery and selection
 
-Select 3-5 high-fit experts for the first wave, based on recent subject-matter work, methodological fit and ability to evaluate the exact claim. Prefer public professional/institutional contact information.
+Researcher/contact discovery is a required autonomous stage after `EXPERT_REVIEW_READY`; it is not an owner task.
 
-Do not mass-email. Do not infer private addresses. Do not contact the same person repeatedly across projects without checking the global contact ledger.
+Use `publication_scout/researcher_discovery/` as the protocol and deterministic validation layer. For each qualifying
+opportunity:
+
+1. derive a search profile from the exact frozen claim, methods, canonical prior work and known novelty risks;
+2. search direct literature first (original problem/paper authors, follow-up authors), then recent adjacent literature
+   and current specialist pages;
+3. collect roughly 8–20 plausible candidates before selecting the first wave;
+4. record topical-fit evidence with source URLs;
+5. locate a **public professional email** and record the exact source URL/date;
+6. never guess an email address and never use people-search/data-broker/private-contact sources;
+7. treat historical publication emails as `needs_contact_reverification` unless a current public source confirms them;
+8. run `researcher_discovery/rank_candidates.py --write`;
+9. run `researcher_discovery/clear_contact_ledger.py --write`, then rerun the ranker so only explicitly ledger-cleared
+   candidates become send-eligible;
+10. select the top 3–5 with `researcher_discovery/select_wave.py`, preserving useful methodological/domain diversity;
+11. personalize one email per selected researcher and create one-recipient Titan queue items.
+
+Selection score (100): topical fit 30, direct prior work 25, method fit 15, current activity 10, public-contact
+confidence 10, review/collaboration fit 10. Score is diagnostic, not permission.
+
+Automatic outreach requires all of:
+- public contact source verified;
+- score >= 65;
+- global ledger status `clear`;
+- opportunity still `EXPERT_REVIEW_READY`;
+- private review package shareable;
+- no owner-only blocker.
+
+Select 3–5 high-fit experts for the first wave. Do not mass-email. Do not infer private addresses. Do not contact the
+same person repeatedly across projects without checking the global contact ledger.
 
 Global limits unless the owner changes them:
 - maximum 5 initial contacts per result per wave;
