@@ -1,6 +1,6 @@
 # PS-L041 status
 
-Track(s): P · Ladder level: 6 · Label: `CANDIDATE_CONSTRUCTION` · Status: active · Role: exploratory (high-ceiling probe)
+Track(s): P · Ladder level: 7 · Label: `INDEPENDENTLY_VERIFIED_CANDIDATE` · Status: active · Role: exploratory (high-ceiling probe)
 · Lead class (brief §5.1): discovery expensive, verification cheap (explicit instances); exact value blocked by scale
 Responsible human: Jared Vogler · Conception record: `CONTRIBUTION_LOG.md`
 
@@ -38,9 +38,7 @@ about 3; M(6) itself remains untouched.) MASTER_STATUS.md / daily report lines a
 `verification/verify_all.py` (V1-V4 PASS, outputs `verification/verify_all.out`); `reproduction/build_baselines.out`.
 No CI.
 
-**Next gate (wave 2, supersedes the one below):** red team recounts F06 (1790, 8048, 35525, 666498) with its own
-code and checks statement fidelity; a written proof that the explicit schedule S_k realises H(2k^2; k, k+1) for every
-k; done when both are in this folder.
+**Next gate:** level 8 requires human/specialist bibliography and priority checks: primary Irving–Leather / Gusfield–Irving rotation theorem, Thurber 2002 context, and any current/unpublished Eilers/Biola records. Then package the combined note for independent expert review. A clean GitHub Actions publication gate is pending because Actions are currently failing repository-wide before any job starts.
 
 **Previous next gate (done by the red team, 2026-10-03):** red team recounts `findings/F03_order7-lower-bound/instance_n7_85.txt` (85) and
 `findings/F04_order9-lower-bound/instance_n9.txt` (388) with independent code and searches for prior instances >= these
@@ -99,3 +97,11 @@ on a frozen helix gave no gain (negative, recorded in F09). Pending: red-team re
 * High-value signal continues (§9.6): next milestone level 6 (realisation rule for F09 proved; statement fidelity), then
   level 7 (combined note). Time box: reached level 4 within 2 runs; level 7 due within 8 runs.
 * Wave 2 (~21:35 UTC): realisation rule proved in general (PROOF_DRAFT, not yet red-teamed); F09 red-team items fixed (3-rotation direction, ALL_RUNS.log regenerated for 30 missing runs, gadget negative softened, exact percentages +15.07/+9.76/+39.49/+39.04 % vs published); fidelity memo; new annealer seeds at n = 11, 13 did not move 1855/9936. Level 5 → 6.
+
+
+## 2026-10-04 owner-directed finish run
+- F09 general realisation proof hostile-refereed: **SURVIVES_WITH_FIXES** (`red_team/HOSTILE_REFEREE_2026-10-04.md`).
+- Closed E1 bibliographic ambiguity: the reachability/downset theorem is identified as the classical Irving–Leather / Gusfield–Irving rotation result (`literature/ROTATION_THEOREM_CHECK_2026-10-04.md`).
+- Combined private publication draft: `manuscript/NOTE_draft.md`.
+- Ladder 6 → 7. Label → `INDEPENDENTLY_VERIFIED_CANDIDATE`.
+- Important scope discipline: F09 numbers are lower bounds only; the helix family is not presented as an asymptotic improvement.
