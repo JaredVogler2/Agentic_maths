@@ -2,7 +2,7 @@
 
 ## Publications · inventions · verified discoveries that move mathematics, science, medicine and engineering forward
 
-**Version:** 1.3, 2026-10-03 (1.3: owner-directed randomized opportunity rotation across the full eligible pool, with starvation protection so older, medium-probability and neglected opportunities receive real work; rankings guide diagnosis and budgeting but no longer determine work order. 1.2: several runs a day with claims and an integration audit; yield-ranked lead classes, EV per run and a high-ceiling lane; novelty before compute; owner conception before any track-I implementation. 1.1: one folder per opportunity and per discovery; every run merges into `main`).
+**Version:** 1.4, 2026-10-04 (1.4: protected cross-domain discovery rotation explicitly covers quantum science, chemistry, electricity/power, physics, photonics/optics/lasers, computing, and lesser-studied sciences; weekly domain-diversity audits and domain-starvation correction prevent mathematics, AI, or any fashionable field from crowding them out. 1.3: owner-directed randomized opportunity rotation across the full eligible pool, with starvation protection so older, medium-probability and neglected opportunities receive real work; rankings guide diagnosis and budgeting but no longer determine work order. 1.2: several runs a day with claims and an integration audit; yield-ranked lead classes, EV per run and a high-ceiling lane; novelty before compute; owner conception before any track-I implementation. 1.1: one folder per opportunity and per discovery; every run merges into `main`).
 **Owner:** Jared Vogler (human researcher; GitHub `JaredVogler2`).
 **Repositories:** `JaredVogler2/Agentic_maths` (hub: `publication_scout/`) and `JaredVogler2/Agentic_solvers`.
 
@@ -14,6 +14,64 @@ This brief combines two earlier ones and widens them:
 * the P05 finishing brief ("Finish P05 to EXPERT_REVIEW_READY"), generalized into a protocol (Part C) that any project
   can follow to the point where the owner's only remaining step is independent expert review;
 * daily operation: several sessions a day, each resuming from the repository, doing real research and reporting back.
+
+### 0.1 Protected cross-domain discovery mandate (v1.4)
+
+The opportunity universe is deliberately broader than mathematics, operations research, AI and the currently strongest
+portfolio. **Discovery must continuously search across disciplines**, including fields that are less fashionable,
+less digitized, or historically underrepresented in the repository. Current portfolio strength never justifies starving
+another eligible scientific domain.
+
+The protected domain families are:
+
+1. **Mathematics, statistics, operations research and theoretical computer science** — including discrete mathematics,
+   optimization, probability, algorithms, complexity, numerical analysis and scientific computing.
+2. **Quantum science** — quantum information, quantum computation, quantum foundations, quantum control, quantum
+   many-body theory and mathematically certifiable quantum-device questions.
+3. **Chemistry and chemical sciences** — theoretical/computational chemistry, chemical reaction networks, kinetics,
+   thermodynamics, statistical mechanics, safe materials theory and other non-hazardous computational questions.
+4. **Electricity, electromagnetism and power/energy systems** — circuits, networks, power flow, grid optimization,
+   electromagnetics, energy conversion and mathematically testable control/estimation questions.
+5. **Physics** — mathematical, condensed-matter, statistical, computational, fluid/continuum, acoustical and other
+   physics where a finite proof, counterexample, certified computation or reproducible benchmark is possible.
+6. **Photonics, optics and lasers** — photonic structures, Maxwell models, resonances/BICs, coupled-mode systems,
+   information/communications optics and laser dynamics. Safety rules still exclude hazardous experimental or
+   high-power construction guidance.
+7. **Computing and information sciences** — algorithms, circuit complexity, coding, formal methods, computer
+   arithmetic, distributed systems and other questions with exact or reproducible verification routes.
+8. **Life, earth and other natural sciences** — genetics/genomics/bioinformatics where permitted, ecology,
+   geophysics, climate/atmospheric science, ocean science, astronomy/astrophysics and related quantitative sciences.
+9. **Lesser-studied sciences and interfaces** — deliberately scout areas that receive little attention in the current
+   portfolio: acoustics, tribology, rheology, metrology, geodesy, crystallography, soil science, limnology,
+   electrochemistry, plasma science, magnetics, vacuum science, fracture/fatigue theory, transport phenomena,
+   networked biological/chemical systems, and cross-disciplinary problems not captured above. This list is illustrative,
+   not exhaustive.
+
+**Domain diversity is a constraint, not a ranking bonus.** Within the eligible pool, §8.3's randomized,
+starvation-protected opportunity selection still governs scheduled work. Do not replace it with deterministic
+round-robin selection or cherry-picking the highest-EV domain. Instead:
+
+* Every scheduled run keeps opportunities from all protected domains eligible when they have an executable validation
+  path and are not blocked by safety, IP, data access or terminal status.
+* Discovery/scouting work must add or refresh leads in underrepresented protected domains rather than repeatedly
+  replenishing only mathematics/AI/OR.
+* **Domain starvation rule:** if a protected domain family has had no substantive scout/deep-dive/work block in the
+  preceding 14 days, it enters the next applicable scouting/work draw as a protected starvation domain. Select from
+  its eligible opportunities before returning to unrestricted cross-domain draws, unless no safe executable candidate
+  exists; document that exception and scout for one.
+* **Lesser-studied-science rule:** at least once in every rolling 7-day period, one substantive discovery block must
+  deliberately search outside the repository's dominant domains. A literature list alone does not satisfy this: the
+  block must produce a falsifiable candidate, a novelty kill, a reproduction, a theorem/computation attempt, or a
+  documented reason that the sampled area currently lacks an executable agent-sized target.
+* **Weekly diversity audit:** report work blocks and newly scouted leads by protected domain family, identify domains
+  with zero or low coverage, list the oldest last-worked date for each, and state the corrective domains for the next
+  week. Keep this audit in the weekly program report/MASTER_STATUS rather than relying on memory.
+* These coverage rules do **not** lower the novelty or rigor threshold. A weak lead in an underrepresented field is
+  killed or parked exactly as a weak mathematics lead would be. Diversity changes where we look, not what counts as a
+  discovery.
+* Safety remains controlling. Do not pursue hazardous synthesis, energetic materials, weapons-adjacent optimization,
+  unsafe laser construction, or other excluded work merely to satisfy domain coverage. Replace it with a safe
+  theoretical/computational question from that domain.
 
 > **Repository state is the source of truth.** If this brief conflicts with what you find in the repositories, trust
 > the repositories, record the conflict in the daily report, and continue.
@@ -827,9 +885,12 @@ older, medium-probability, lower-scoring, or unfashionable opportunity gets a se
   over several shallow probes. Checkpoint useful partial work before the run ends.
 * **Return-to-pool rule.** A nonterminal opportunity returns to the pool after the run unless its own kill/park rule or a
   hard blocker says otherwise. Being worked once does not make it the default for the next run.
-* **Audit.** Weekly review reports the distribution of selections by field, age of opportunity, score quartile, and
-  prior selection count. If any eligible opportunity has gone 21 days without a substantive work block, it enters the
-  next run's starvation draw set automatically unless blocked.
+* **Audit.** Weekly review reports the distribution of selections by field, **protected domain family**, age of opportunity,
+  score quartile, and prior selection count. It must also execute the §0.1 weekly diversity audit, flag any protected
+  domain with no substantive work in 14 days, and verify that at least one lesser-studied-science discovery block
+  occurred in the rolling 7-day window. If any eligible opportunity has gone 21 days without a substantive work block,
+  it enters the next run's opportunity-starvation draw set automatically unless blocked. Domain starvation and
+  opportunity starvation are cumulative safeguards: satisfying one does not cancel the other.
 
 
 **Default kill criteria**, used when nothing more specific is pre-registered (a project's own rule, or a campaign's
