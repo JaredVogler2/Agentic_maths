@@ -171,3 +171,5 @@ Refreshed dual baseline: current MINLPLib SCIP 26,582.03556 supersedes March-202
 
 ## 2026-10-04: PS-L037 level-7 finish/integration
 Live owner instruction: advance the strongest existing findings toward publication. The owner did not provide the proof or computational result. AI-core work completed a self-contained proof package for the candidate exact value M(4,6)=29, adversarial referee audit/fixes, publication wrapper, and internal ladder promotion 5 → 7. Because the original branch later diverged behind concurrent research, only PS-L037-specific artifacts were imported onto current main. No human mathematical review, public disclosure, contact or submission occurred. Track P only.
+
+2026-10-04 targeted chemistry/physics/quantum scout: no new contribution claimed. PS-L107 intake records only an OPEN_CONFIRMED lead; PS-L105/106/108/109/110 are provisional scout candidates. This entry prevents lead intake from being mistaken for discovery credit.
