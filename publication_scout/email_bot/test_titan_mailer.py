@@ -55,6 +55,32 @@ def main():
     assert tm.inbound_is_thread_reply(autoresponder, state, "me@example.com") == (False, None)
 
     assert tm.deterministic_message_id("abc", "me@example.com") == tm.deterministic_message_id("abc", "me@example.com")
+
+    follow_state = {
+        "outbound": {
+            "<m1@example.com>": {
+                "to": ["expert@uni.edu"],
+                "cc": [],
+                "opportunity_id": "PS-L049"
+            }
+        }
+    }
+    tm.validate_followup_item(
+        {"opportunity_id": "PS-L049", "in_reply_to": "<m1@example.com>"},
+        follow_state,
+        "expert@uni.edu",
+    )
+    try:
+        tm.validate_followup_item(
+            {"opportunity_id": "PS-L049", "in_reply_to": "<m1@example.com>"},
+            follow_state,
+            "other@uni.edu",
+        )
+    except RuntimeError:
+        pass
+    else:
+        raise AssertionError("follow-up to an untracked recipient should be rejected")
+
     print("PASS")
 
 
