@@ -25,6 +25,9 @@ Novelty class: stronger verification of a known claim (reproduction only).
 The analytic parts of Shmalo's proof (Thm 2.1 remainder bound, Lemma 3.3) were read, not re-proved. F04 relies on
 Thm 2.1 / Cor 2.4 for the passage from Δ > 0 to a finite-traffic workload reversal.
 
+## Red team
+RT01 (`red_team/RT01_20261004.md`): consistent. The DFT closed form gives m = 64 Δ = 0.004397 > 1/320. No change.
+
 ## Provenance
 claude/jolly-faraday-koc9k0, 2026-10-04. `python3 work/A0_baseline/reproduce_shmalo.py`. Private.
 

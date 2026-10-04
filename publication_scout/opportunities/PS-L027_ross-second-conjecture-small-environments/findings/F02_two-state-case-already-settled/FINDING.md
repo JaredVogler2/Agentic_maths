@@ -27,6 +27,9 @@ Novelty class (§10): literature identification. The lead's option (a) ("a proof
 ## Caveats and open questions
 3-state environments: not covered by CCP/BR unless of the α_i form or (reversible and monotone). Open (see F05, F07).
 
+## Red team
+RT01 (`red_team/RT01_20261004.md`): label correct; no change.
+
 ## Provenance
 claude/jolly-faraday-koc9k0, 2026-10-04. Private.
 

@@ -823,7 +823,7 @@
     "label": "OPEN_CONFIRMED_AS_OF_20261004",
     "path": "findings/F01_openness-and-competition-gate/FINDING.md",
     "slug": "openness-and-competition-gate",
-    "summary": "No counterexample with < 64 states and no lower bound beyond CCP/Bauerle-Rolski classes found (2026-10-04); Shmalo's AI pipeline is an active competitor",
+    "summary": "Minimum-state question unaddressed in print (not posed); no counterexample with < 64 states and no lower bound beyond CCP/Bauerle-Rolski classes found (2026-10-04); theses/OpenAlex gaps; Shmalo's AI pipeline is an active competitor",
     "title": "Openness and competition gate for the minimum-state question"
    },
    {
@@ -850,7 +850,7 @@
     "label": "CANDIDATE_COUNTEREXAMPLE",
     "path": "findings/F04_cycle24-light-traffic-reversal/FINDING.md",
     "slug": "cycle24-light-traffic-reversal",
-    "summary": "Directed 24-cycle + refresh 1/10000, deterministic or U[0.995,1.005] service: w(30.4) > w(29) for eps <= 2^-22 (Delta = 1.0121e-5, arb); 28-state Erlang-200 exact-rational version; independent quadrature + CTMC checks; relies on Shmalo Thm 2.1",
+    "summary": "Directed 24-cycle + refresh 1/10000, deterministic or U[0.995,1.005] service: w(30.4) > w(29) for eps <= 2^-22 (Delta = 1.0121e-5, arb); robust 28-state Erlang-200 exact-rational version; relies on Shmalo Thm 2.1; fragile (needs near-deterministic service); high-value flag withdrawn after RT01",
     "title": "Certified 24-state counterexample to Leskela's Problem 1"
    },
    {
@@ -859,7 +859,7 @@
     "label": "OBSERVED_PATTERN",
     "path": "findings/F05_small-n-search-negative/FINDING.md",
     "slug": "small-n-search-negative",
-    "summary": "Single-mode threshold d* = 0.13348 => cycles need m >= 24; searches n in {3,4,6,19..23} and non-uniform cycles 20..23 found nothing",
+    "summary": "Single-mode threshold d* = 0.133482 (re-confirmed; RT01 0.133467 rejected as grid artifact) => cycles need m >= 24; searches n in {3,4,6,19..23} and non-uniform cycles 20..23 found nothing",
     "title": "No second-order reversal found below 24 states; cyclic family threshold m = 24"
    },
    {
@@ -877,7 +877,7 @@
     "label": "PROOF_DRAFT",
     "path": "findings/F07_three-state-second-order-monotone/FINDING.md",
     "slug": "three-state-second-order-monotone",
-    "summary": "For every 3-state environment and service law the light-traffic coefficient is nonincreasing in c: Bochner + elementary sector bound b <= a/sqrt3 + 439-box arb certificate",
+    "summary": "For every 3-state environment and service law the light-traffic coefficient is nonincreasing in c: Bochner + elementary sector bound b <= a/sqrt3 + 439-box arb certificate; red-team re-certified RT01 (same model family, 25,461 boxes)",
     "title": "Three-state environments never reverse at second order"
    },
    {
@@ -896,9 +896,13 @@
   "ladder_level": 3,
   "last_selection": "orchestrated deep dive 2026-10-04 (claude/jolly-faraday-koc9k0)",
   "last_worked_at": "2026-10-04",
-  "next_gate": "KEEP_SCOUTING (1 more block): red-team F04 (24-state certificate) and F07 (3-state second-order proof); then either a second-order proof for n = 4 (multi-mode Bochner analysis) or a certified reversal with n <= 23, or a certified moderate-traffic reversal with n <= 6. Pre-registered K3: none of these after one block -> PARK.",
+  "next_gate": "KEEP_SCOUTING (1 more block; RT01 done, SURVIVES_WITH_CORRECTIONS): (i) second-order proof for n = 4 (multi-mode Bochner) or certified reversal with n <= 23; (ii) certified finite-traffic (G-matrix) search n = 3..6; (iii) read Burman-Smith 1986, Daley-Rolski, theses. K3: none of (i)/(ii) after one block -> PARK.",
   "origin": "lead",
   "portfolio_role": "none",
+  "red_team": [
+   "red_team/RT01_20261004.md",
+   "red_team/RT01_integrator_response.md"
+  ],
   "selection_count": 1,
   "slug": "ross-second-conjecture-small-environments",
   "status": "active",

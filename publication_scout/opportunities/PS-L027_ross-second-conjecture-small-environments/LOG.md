@@ -23,3 +23,21 @@ negative results), commits, CI runs, and what is next.
   scan3_v1_TRUNCATION_ARTIFACT.out, not used.
 - Commits / CI: none by this agent (orchestrator commits).
 - Next: red-team F04/F07; n = 4 second order; certified moderate-traffic search n = 3..6 (STATUS.md next gate, K3).
+
+## 2026-10-04 (claude/jolly-faraday-koc9k0, run started 04:21 UTC): red team + integration
+- **Red team:** RT01 (`red_team/RT01_20261004.md`) returned SURVIVES_WITH_CORRECTIONS. Its independent DFT closed
+  form, truncation-free G-matrix and 25,461-box F07 re-certification all agree with discovery.
+- **Integrator corrections:**
+  - F04: Remark 3.4 quote made exact, tan(π/23) = 0.137447, CTMC speed mismatch noted (Δ = 8.6507e-5 at the CTMC
+    speeds), fragility caveat added, high-value-signal flag withdrawn (also in STATUS.md);
+  - F01: wording changed to "unaddressed, not posed", search gaps listed, and Shmalo v1 date corrected to
+    2026-09-19 (also in deep_dive.md);
+  - F07: noted "red-team re-certified (RT01)";
+  - "## Red team" notes added to F01–F08.
+- **Rejected:** RT01's d* = 0.1334670. A new check, `verification/int01_dstar_closedform.py/.out` (600,000-point grid,
+  42 evaluations of max D, 3 quadrature cross-checks), gives d* = 0.1334820856. RT01's 1/20 grid misses a spike
+  about 0.015 wide at c ≈ 7.683, where D = +5.8e-5 at d = 0.13348. Reasons are in
+  `red_team/RT01_integrator_response.md`.
+- **No discovery bug found**, so no discovery check was re-run.
+- **Decision:** KEEP_SCOUTING, level 3 kept (based mainly on F07), K3 next block.
+- **Commits:** none by this agent.

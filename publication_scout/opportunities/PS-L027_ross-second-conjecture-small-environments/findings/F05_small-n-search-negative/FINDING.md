@@ -5,7 +5,7 @@ Opportunity: PS-L027 · Date found: 2026-10-04 · Label: `OBSERVED_PATTERN` · T
 ## Claim (observed, floating point; not proved)
 (a) For a single covariance mode K(t) = e^{−d|t|} cos t, the unit-service second-order coefficient
 I_d(c) = ∫₀¹(1−u)e^{−dcu}cos(cu)du is non-monotone in c iff d < d* ≈ 0.133482 (bisection on c ∈ (0, 400]).
-Directed m-cycles (Shmalo's family with η → 0) have d = tan(π/m): tan(π/23) = 0.13685 > d* > tan(π/24) = 0.13165,
+Directed m-cycles (Shmalo's family with η → 0) have d = tan(π/m): tan(π/23) = 0.137447 > d* > tan(π/24) = 0.131653,
 so the family produces a light-traffic reversal exactly for m ≥ 24 (F04 certifies m = 24). With Erlang-k service the
 family needs m ≥ 25 (k = 1000), 26 (k = 400), 27–28 (k = 200), 30–32 (k = 100).
 (b) Allowing a phase, K(t) = e^{−dt}cos(t − φ) with Bochner positivity, the largest damping with a reversal found on a
@@ -34,6 +34,19 @@ Not found in S1 (which uses m = 64 and does not discuss the threshold). Novelty 
 ## Caveats and open questions
 Whether some non-normal n-state chain with n ≤ 23 can reverse at second order is open; the phase-shift analysis (b)
 says single-mode arguments cannot exclude n ≥ 17. Finite traffic for small n: F08.
+
+## Red team
+RT01 (`red_team/RT01_20261004.md`) independently confirmed the cycle-family threshold m = 24 with a DFT closed-form
+scan. The largest increase of A was negative for m = 20–23 and +2.86e-6 for m = 24. RT01 also corrected tan(π/23),
+which is now fixed above.
+
+RT01 proposed d* = 0.1334670. I **rejected** this:
+- RT01's c-grid (step 1/20) misses the narrow positive spike of D at c ≈ 7.683. At d = 0.13348, D(7.683) = +5.8e-5
+  (mpmath, 30 digits).
+- A re-check with a 600,000-point grid (`verification/int01_dstar_closedform.py/.out`) gives d* = 0.1334820856.
+- The full reasoning is in `red_team/RT01_integrator_response.md`.
+
+The label is unchanged.
 
 ## Provenance
 claude/jolly-faraday-koc9k0, 2026-10-04. Private.

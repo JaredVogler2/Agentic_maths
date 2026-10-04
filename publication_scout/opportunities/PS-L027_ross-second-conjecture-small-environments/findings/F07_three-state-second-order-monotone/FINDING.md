@@ -55,6 +55,20 @@ in [4, 24]; the minimal number for an all-traffic counterexample lies in [3, 24]
 (3) 4-state chains have a sector ratio up to tan(π/4)=1 and more modes; the same method needs a multi-mode Bochner
 analysis.
 
+## Red team
+**Red-team re-certified (RT01, same model family).** `verification/rt01_three_state_check.py/.out` used a different
+interval formulation.
+- **Formulation:** a complex closed form evaluated in acb on 25,461 boxes for 9/5 ≤ x ≤ 20 and both signs of T, plus
+  a Taylor bound |G(x, s) − G(x, 0)| ≤ 2s²x that RT01 derived for s ≤ 1/200.
+- **Interval result:** largest upper bounds −2.8e-4 (T = +d) and −1e-5 (T = −d).
+- **Hand checks:** RT01 re-checked the real-spectrum Bochner argument, the pairing identity, the sector bound
+  b ≤ a/√3, the region-A constants and the region-C bookkeeping.
+- **Adversarial search:** 558 random 3-state chains plus 8 Nelder–Mead restarts found no reversal (maximum
+  normalised D = −1.15e-3).
+
+No error was found. The label stays `PROOF_DRAFT`. It is not INDEPENDENTLY_VERIFIED_CANDIDATE, because the red team is
+the same model family. A human or different-family check is still needed.
+
 ## Provenance
 claude/jolly-faraday-koc9k0, 2026-10-04. Private. Reproduce: `python3 work/A4_three_state_second_order/complex_case_interval_proof.py` (< 1 s).
 

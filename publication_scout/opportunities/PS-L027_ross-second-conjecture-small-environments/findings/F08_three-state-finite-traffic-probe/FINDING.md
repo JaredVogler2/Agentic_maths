@@ -30,6 +30,9 @@ Observation only.
 Peak load < 1 excludes environments with locally unstable states (allowed by Leskelä's Problem 1, which only needs
 overall stability); those need a different numerical method (larger truncation or matrix-analytic G-matrix).
 
+## Red team
+RT01 (`red_team/RT01_20261004.md`): a truncation-free spot check (`verification/rt01_three_state_finite.py/.out`) covered 60 environments × Erlang-1 and Erlang-10 × 12 speeds, 1,440 evaluations in all. w was never increasing (largest relative step −7.4e-6), which is consistent with F08. No change.
+
 ## Provenance
 claude/jolly-faraday-koc9k0, 2026-10-04. Private.
 

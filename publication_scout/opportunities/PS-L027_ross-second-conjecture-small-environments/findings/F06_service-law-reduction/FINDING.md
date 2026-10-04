@@ -32,6 +32,9 @@ known-type fact*; not claimed as new.
 ## Caveats and open questions
 Second order only; says nothing about moderate/heavy traffic.
 
+## Red team
+RT01 (`red_team/RT01_20261004.md`): correct, though probably implicit in Shmalo Thm 6.2 and §7 (F06 already says so). No change.
+
 ## Provenance
 claude/jolly-faraday-koc9k0, 2026-10-04. Private.
 

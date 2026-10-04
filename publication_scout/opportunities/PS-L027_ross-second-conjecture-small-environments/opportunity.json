@@ -13,7 +13,7 @@
   "created": "2026-10-04",
   "updated": "2026-10-04",
   "origin": "lead",
-  "next_gate": "KEEP_SCOUTING (1 more block): red-team F04 (24-state certificate) and F07 (3-state second-order proof); then either a second-order proof for n = 4 (multi-mode Bochner analysis) or a certified reversal with n <= 23, or a certified moderate-traffic reversal with n <= 6. Pre-registered K3: none of these after one block -> PARK.",
+  "next_gate": "KEEP_SCOUTING (1 more block; RT01 done, SURVIVES_WITH_CORRECTIONS): (i) second-order proof for n = 4 (multi-mode Bochner) or certified reversal with n <= 23; (ii) certified finite-traffic (G-matrix) search n = 3..6; (iii) read Burman-Smith 1986, Daley-Rolski, theses. K3: none of (i)/(ii) after one block -> PARK.",
   "canonical_paths": [],
   "findings": [
     {
@@ -23,7 +23,7 @@
       "label": "OPEN_CONFIRMED_AS_OF_20261004",
       "date": "2026-10-04",
       "path": "findings/F01_openness-and-competition-gate/FINDING.md",
-      "summary": "No counterexample with < 64 states and no lower bound beyond CCP/Bauerle-Rolski classes found (2026-10-04); Shmalo's AI pipeline is an active competitor"
+      "summary": "Minimum-state question unaddressed in print (not posed); no counterexample with < 64 states and no lower bound beyond CCP/Bauerle-Rolski classes found (2026-10-04); theses/OpenAlex gaps; Shmalo's AI pipeline is an active competitor"
     },
     {
       "id": "F02",
@@ -50,7 +50,7 @@
       "label": "CANDIDATE_COUNTEREXAMPLE",
       "date": "2026-10-04",
       "path": "findings/F04_cycle24-light-traffic-reversal/FINDING.md",
-      "summary": "Directed 24-cycle + refresh 1/10000, deterministic or U[0.995,1.005] service: w(30.4) > w(29) for eps <= 2^-22 (Delta = 1.0121e-5, arb); 28-state Erlang-200 exact-rational version; independent quadrature + CTMC checks; relies on Shmalo Thm 2.1"
+      "summary": "Directed 24-cycle + refresh 1/10000, deterministic or U[0.995,1.005] service: w(30.4) > w(29) for eps <= 2^-22 (Delta = 1.0121e-5, arb); robust 28-state Erlang-200 exact-rational version; relies on Shmalo Thm 2.1; fragile (needs near-deterministic service); high-value flag withdrawn after RT01"
     },
     {
       "id": "F05",
@@ -59,7 +59,7 @@
       "label": "OBSERVED_PATTERN",
       "date": "2026-10-04",
       "path": "findings/F05_small-n-search-negative/FINDING.md",
-      "summary": "Single-mode threshold d* = 0.13348 => cycles need m >= 24; searches n in {3,4,6,19..23} and non-uniform cycles 20..23 found nothing"
+      "summary": "Single-mode threshold d* = 0.133482 (re-confirmed; RT01 0.133467 rejected as grid artifact) => cycles need m >= 24; searches n in {3,4,6,19..23} and non-uniform cycles 20..23 found nothing"
     },
     {
       "id": "F06",
@@ -77,7 +77,7 @@
       "label": "PROOF_DRAFT",
       "date": "2026-10-04",
       "path": "findings/F07_three-state-second-order-monotone/FINDING.md",
-      "summary": "For every 3-state environment and service law the light-traffic coefficient is nonincreasing in c: Bochner + elementary sector bound b <= a/sqrt3 + 439-box arb certificate"
+      "summary": "For every 3-state environment and service law the light-traffic coefficient is nonincreasing in c: Bochner + elementary sector bound b <= a/sqrt3 + 439-box arb certificate; red-team re-certified RT01 (same model family, 25,461 boxes)"
     },
     {
       "id": "F08",
@@ -92,5 +92,9 @@
   "last_worked_at": "2026-10-04",
   "work_blocks": 1,
   "selection_count": 1,
-  "last_selection": "orchestrated deep dive 2026-10-04 (claude/jolly-faraday-koc9k0)"
+  "last_selection": "orchestrated deep dive 2026-10-04 (claude/jolly-faraday-koc9k0)",
+  "red_team": [
+    "red_team/RT01_20261004.md",
+    "red_team/RT01_integrator_response.md"
+  ]
 }

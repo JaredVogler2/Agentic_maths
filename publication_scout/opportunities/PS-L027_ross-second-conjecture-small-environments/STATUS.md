@@ -35,19 +35,25 @@ proved (draft), complex case numerical (F07). Ledger: `work/SEARCH_LEDGER.md`.
 
 **High-ceiling budget and milestones:** n/a.
 
-**High-value signal (brief §9.6):** 2026-10-04, F04 (certified 24-state counterexample < published 64). Caveat: a
-parameter instance of the published construction; next milestone: red team + statement-fidelity check, and a lower
-bound (F07) to make it a publishable unit.
+**High-value signal (brief §9.6):** none. A flag was raised on 2026-10-04 for F04 and **withdrawn after RT01**:
+- §9.6 requires significance 4–5, and this project scores 3.
+- F04 is a parameter instance of Shmalo's Lemma 3.1 family.
 
 **Evidence so far:** `work/A0_baseline/`, `work/A1_lighttraffic_search/`, `work/A2_certify/`,
 `work/A3_finite_traffic_small_n/`, `work/A4_three_state_second_order/`, `verification/independent_ctmc_check.py/.out`,
 `verification/independent_A_quadrature.py/.out`, `findings/F04_cycle24-light-traffic-reversal/certificate_cycle24.txt`.
-All agent-written; correlated verification.
+All agent-written; correlated verification. Red team: `red_team/RT01_20261004.md` (SURVIVES_WITH_CORRECTIONS),
+`red_team/RT01_integrator_response.md`, and the `verification/rt01_*`, `verification/int01_*` files.
 
-**Next gate:** rigorous (interval-arithmetic) proof of the 3-state complex-pair case of F07 → then "no 3-state
-environment reverses at second order" is a PROOF_DRAFT for n = 3; plus a moderate-traffic search for n = 3..6 with
-certified truncation (done-criterion: either a certified finite-traffic reversal with n ≤ 6 or a documented null
-over a pre-registered grid).
+**Next gate (one block; K3 applies):**
+- (i) A second-order proof for n = 4 (multi-mode Bochner analysis; sector ratio ≤ 1, two oscillating modes), or a
+  certified second-order reversal with n ≤ 23.
+- (ii) A certified finite-traffic search for n = 3..6, using the truncation-free G-matrix method of RT01.
+- (iii) Read Burman–Smith 1986 and the Daley–Rolski light-traffic papers in full, and search theses.
+
+Done-criterion: (i) or (ii) yields a result, or a documented null over a pre-registered grid triggers PARK under K3.
+The 3-state complex-pair case of F07 is now interval-certified twice: once by discovery and once by RT01 with a
+different formulation.
 
 **Human-only items:** expert judgement on whether "24 vs 64 states" plus a 3-state light-traffic theorem is a note.
 
@@ -57,3 +63,4 @@ over a pre-registered grid).
 | 2026-10-04 | 0 → 1 | openness of the minimum-state question checked, dated (F01); 2-state case found settled (F02) |
 | 2026-10-04 | 1 → 2 | Shmalo's 64-state numbers reproduced (F03) |
 | 2026-10-04 | 2 → 3 | certified 24-state light-traffic counterexample (F04), independent checks |
+| 2026-10-04 | 3 (kept) | RT01 SURVIVES_WITH_CORRECTIONS. Level 3 now rests mainly on F07 (3-state second-order theorem, re-certified by RT01), supported by F04 (a small instance of Shmalo's family) |

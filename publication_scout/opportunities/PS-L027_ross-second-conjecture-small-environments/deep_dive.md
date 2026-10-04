@@ -53,7 +53,7 @@ states" counts states of X or distinct values of F: both coincide in every examp
 | author pages / errata | partial | arXiv abs pages (v1 only for both papers) | no revisions |
 | negative results that could rule out the idea | yes | Bäuerle–Rolski 1998 (abstract), Leskelä 2022 (full) | rule out: reversible + stochastically monotone chains (all 2-state chains, birth–death chains) at **all** traffic levels |
 | source that poses the question verbatim | yes | Leskelä 2022 Problems 1–3 (quoted §1); Shmalo §9 / Remark 3.4 (minimality not asserted) | min-state question is raised implicitly by Shmalo, not posed as a numbered problem |
-| competition | yes (2026-10-04) | Shmalo's paper is AI-generated ("Math Brain" project; Claude- and ChatGPT-based agents named in acknowledgments), posted 2026-09-18 | **high**: the same pipeline can trivially rerun its own family at smaller m |
+| competition | yes (2026-10-04) | Shmalo's paper is AI-generated ("Math Brain" project; Claude- and ChatGPT-based agents named in acknowledgments), posted 2026-09-19 (v1; corrected after RT01) | **high**: the same pipeline can trivially rerun its own family at smaller m |
 | "assume already solved" | partial | Leskelä full; Shmalo full; Bäuerle–Rolski/CCP only abstracts | 2-state case is settled in the literature (F02) |
 
 **Openness label:** `OPEN_CONFIRMED_AS_OF_20261004` for the minimum-state question (Q2) — as far as found, no
@@ -71,7 +71,8 @@ All code under `work/`, outputs next to the scripts; ledger `work/SEARCH_LEDGER.
    law of B and H_b(s) = b² H_1(bs), so a second-order reversal exists for some service law iff one exists for unit
    deterministic service, i.e. iff c ↦ Var(F̄_c) is not nonincreasing (Shmalo Prop. 7.1).
 3. **Threshold for Shmalo's family (F05).** For K(t) = e^{−d|t|}cos t the coefficient I_d(c) is non-monotone iff
-   d < d* ≈ 0.13348 (float bisection). Pure cycles have d = tan(π/m) (+η), so the cycle family works iff m ≥ 24.
+   d < d* ≈ 0.133482 (float bisection; re-confirmed in `verification/int01_dstar_closedform.out` after RT01
+   proposed 0.1334670, which was rejected because of a grid artifact). Pure cycles have d = tan(π/m) (+η), so the cycle family works iff m ≥ 24.
 4. **Certified 24-state counterexample (F04).** Directed 24-cycle with rate-1 forward jumps and uniform refresh
    η = 1/10000 (all off-diagonal rates positive, all rational), f rational (6-decimal cosine), deterministic unit
    service: Δ = A(152/5) − A(29) ∈ [1.012142245609679e-5 ± 3e-30] (arb, 256 bits) ⇒ by Shmalo Cor. 2.4,
@@ -79,7 +80,10 @@ All code under `work/`, outputs next to the scripts; ledger `work/SEARCH_LEDGER.
    Δ ≥ 5.95e-6 > 0, valid for ε ≤ 2⁻²³. Independent recomputation by quadrature (mpmath, different algorithm)
    agrees to < 1e-18. Fully rational variant with continuous Erlang-200 service on a 28-cycle: Δ = 8.6492e-5 exactly
    rational, ε ≤ 2⁻¹⁹; an independent definition-level CTMC solve (no expansion used) shows w(35.94) > w(32.82) at
-   ε = 1e-2, 3e-3, 1e-3 with (w2−w1)/ε² = 4.02e-5, 7.27e-5, 8.19e-5 → extrapolates to 8.65e-5.
+   ε = 1e-2, 3e-3, 1e-3 with (w2−w1)/ε² = 4.02e-5, 7.27e-5, 8.19e-5 → extrapolates to 8.65e-5. Those CTMC speeds differ from the certificate's, and the light-traffic
+   Δ at the CTMC speeds is 8.6507e-5 (RT01). RT01's truncation-free G-matrix gives 8.6446e-5 at ε = 1e-5, at the
+   certificate speeds. Fragility (RT01): the 24-state example needs almost deterministic service (Erlang-1000 gives
+   Δ < 0).
 5. **Search below 24 (F05).** Light-traffic searches over general n-state generators (n = 3, 4, 6 random restarts +
    Nelder–Mead/Powell on a c-grid; n = 19–23 L-BFGS-B with free c1, c2; n = 20–23 non-uniform directed cycles):
    no second-order reversal found below n = 24. Exploration only, not a proof.
@@ -126,3 +130,38 @@ analysis; numerics suggest no reversal); (iii) a search for 17 ≤ n ≤ 23 with
 phase-shifted mode might lower the threshold (single-mode analysis: feasible damping up to ≈ 0.19, i.e. n ≥ 17);
 (iv) a certified moderate-traffic search for n = 3..6 (F08). Competition (an AI pipeline that owns the construction)
 keeps this below GO. Kill criteria are in STATUS.md.
+
+## 6. Red team outcome and final decision (integrator, 2026-10-04)
+
+**Red team.** RT01 (`red_team/RT01_20261004.md`) returned **SURVIVES_WITH_CORRECTIONS**. It independently
+recomputed:
+- Δ by a DFT closed form;
+- finite traffic by a truncation-free G-matrix method;
+- F07 by a different interval formulation (25,461 boxes).
+
+It found no mathematical error.
+
+**Corrections applied:**
+- the Remark 3.4 quotation;
+- tan(π/23) = 0.137447;
+- Shmalo v1 date 2026-09-19;
+- the CTMC speed mismatch;
+- the F04 fragility caveat;
+- the high-value-signal flag, withdrawn;
+- F01 wording changed to "unaddressed, not posed", with the search gaps listed.
+
+**Rejected:** RT01's d* = 0.1334670 is a grid artifact, and d* = 0.133482 stands
+(`red_team/RT01_integrator_response.md`).
+
+**Scores after RT01.** All §4 scores are unchanged, except one revision: Novelty opportunity drops from 3 to 2. The
+24-state object can be read off Shmalo's Lemma 3.1 with a one-variable check, so the only novel component is F07.
+
+**Ladder.** Level 3 is kept, now resting mainly on F07.
+
+**Final decision: KEEP_SCOUTING** (one more block, then K3).
+
+**Reason:** the evidence is correct but small.
+- F04 alone is not a publishable unit.
+- F07 (n = 3 never reverses at second order) is a genuine small new result, but leaves the gap [4, 24].
+- A note becomes plausible only if the next block narrows that gap or finds a finite-traffic reversal with n ≤ 6.
+- Otherwise K3 → PARK.
