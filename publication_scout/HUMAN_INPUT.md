@@ -65,3 +65,10 @@ contacts; Spam/Junk is never scanned.
 * 2026-10-04 (publication handoff setup): recorded the owner's autonomous expert-outreach instruction; created the handoff policy and staged PS-L049's claim-specific review package. Mail transport and standalone repository creation remain external setup steps.
 
 * 2026-10-04 (Titan emailer setup): recorded the owner's spam-avoidance/thread-only reply instruction; implemented the strict header-first thread gate in `publication_scout/email_bot/` and the scheduled GitHub Actions transport. Activation awaits owner-managed Titan credentials in GitHub Actions secrets.
+
+
+The owner gave this instruction in the live ChatGPT session on 2026-10-04 (EDT), copied word for word:
+
+* "I want to add advanced physics, quantum, nuclear physics, nuclear chemistry, quantum chemistry, quantum physics, quantum computing, advanced engineering and abstract sciences to the list of explored sciences for novel breakthroughs and publication, patent, invention opportunities. Update github wherever necessary to advance the scheduled routine prompts and md files accordingly."
+
+Implementation interpretation: `prompts/DAILY_DISCOVERY_PROGRAM.md` v1.5 makes these explicit protected discovery domains, adds a seven-day scouting bootstrap for the newly explicit areas, preserves randomized/starvation-protected research selection after intake, and keeps nuclear-domain work within safe peaceful theoretical/computational/observational/safety-oriented boundaries. Patent/invention scouting remains subject to the program's inventorship, employment-IP, filing and public-disclosure rules.

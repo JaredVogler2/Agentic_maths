@@ -89,3 +89,23 @@ Generated 2026-10-03 03:23 UTC by `tools/build_leads.py`.
 
 **Totals:** 84 leads, 48 fields, 82 field/subfield pairs, 50 IE/OR, 78 new (not in earlier repositories).
 
+
+
+## Protected scouting coverage added by program v1.5 (2026-10-04)
+
+The historical table above is a lead-count map, not a limit on future scouting. The governing brief now requires
+explicit ongoing coverage of the following additional/expanded families even when the current lead count is zero:
+
+- advanced physics (including particle/high-energy, condensed matter, relativity/gravity, plasma, nonlinear and mathematical physics);
+- quantum physics and quantum foundations;
+- quantum computing and quantum information;
+- quantum chemistry and chemical physics;
+- nuclear physics and nuclear astrophysics;
+- nuclear chemistry/radiochemistry, restricted to safe peaceful theoretical/computational/analytical questions;
+- advanced engineering and engineering science (aerospace, mechanical, electrical, systems/control, materials, manufacturing, thermal/fluids, structural, reliability and safe nuclear engineering);
+- abstract/foundational sciences (complex systems, network science, information theory, dynamical systems, mathematical foundations and abstract cross-disciplinary models).
+
+Per `prompts/DAILY_DISCOVERY_PROGRAM.md` v1.5, the first seven days after adoption must seed or explicitly novelty-kill
+at least one safe falsifiable candidate in each newly explicit area. After intake, candidates receive no field-prestige
+or recency bonus; normal randomized/starvation-protected selection applies. Nuclear-domain exclusions in §0.1 are
+controlling.
