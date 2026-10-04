@@ -14,8 +14,8 @@
   "created": "2026-10-04",
   "updated": "2026-10-04",
   "origin": "lead:PS-L073",
-  "last_worked_at": "2026-10-04T20:40:00Z",
-  "work_blocks": 1,
+  "last_worked_at": "2026-10-04T20:50:00Z",
+  "work_blocks": 2,
   "selection_count": 1,
   "next_gate": "Reproduce the March-2026 CVD/BARON baseline on foss_poly_1 from the public MINLPLib/benchmark data; independently validate a feasible design <= 27,051 and a rigorous lower bound >= 25,709, then test stronger exact-MICP/OBBT cuts. Kill/PARK if the published baseline cannot be reproduced under the identical benchmark definition.",
   "canonical_paths": [],
@@ -27,6 +27,15 @@
       "path": "findings/F01_2026-baseline-openness/FINDING.md",
       "summary": "March 2026 work improves feasible solutions but leaves foss_poly_1, Pescara and Modena with material certified gaps; the benchmark-closure target remains open but the 2020 baseline in the intake card is stale.",
       "title": "2026 benchmark refresh leaves certified global-optimality gaps open",
+      "date": "2026-10-04"
+    },
+    {
+      "id": "F02",
+      "slug": "public-20291-solution-infeasible",
+      "label": "NEGATIVE_RESULT",
+      "path": "findings/F02_public-20291-solution-infeasible/FINDING.md",
+      "summary": "A public apparent UB 20,290.996 fails its own hydraulic con2 check with residual 0.68126928 on arc (29,30); rejected as infeasible.",
+      "title": "Apparent 20,291 foss_poly_1 solution fails hydraulic feasibility",
       "date": "2026-10-04"
     }
   ]
