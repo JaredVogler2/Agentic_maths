@@ -4,7 +4,7 @@
 set -u
 H=$(cd "$(dirname "$0")/.." && pwd)
 S=${1:-/tmp}
-B=$H/work/A1_interval_bnb/ljbb
+B=$S/ljbb_nc; gcc -O2 -o $B $H/work/A1_interval_bnb/ljbb.c -lm
 C=$H/verification/check_cert.py
 $B 5 3 -9.403852 -6 -3 100000000 $S/nc_base.bin >/dev/null
 pass=0; fail=0

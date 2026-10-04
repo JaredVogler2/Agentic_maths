@@ -122,7 +122,7 @@ This puts N = 7 above pre-registered K2 (2,000 CPU-hours). The best single bound
 With (1) achieving 100x and (2) working, N = 7 would be about 50 CPU-hours, i.e. sharded Actions territory. That
 multiplier is a hope, not a measurement.
 
-Total compute for this lead: about 35 CPU-minutes (largest single job: the N = 7 probe, 12.2 CPU-min).
+Total compute for this lead: about 40 CPU-minutes including verification reruns (largest single job: the N = 7 probe, 12.2 CPU-min).
 
 ## 4. Scores (0-5)
 | criterion | score | evidence |

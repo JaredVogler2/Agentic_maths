@@ -180,12 +180,16 @@ fn p4hunt(seed: u64, iters: usize, nmin: usize, nmax: usize, restarts: usize) {
     for rs in 0..restarts {
         let n = nmin + (rng.below((nmax - nmin + 1) as u64) as usize);
         // random family: mixture of scales
-        let mode = rng.below(4);
+        let mode = rng.below(6);
         let mut a: Vec<f64> = (0..n).map(|_| match mode {
             0 => 1.0 + 0.5 * rng.unif(),
             1 => 1.0 + 3.0 * rng.unif(),
             2 => (rng.unif() * 3.0).exp(),
-            _ => 1.0 + 0.05 * rng.unif() + if rng.below(3) == 0 { 1.0 * rng.unif() } else { 0.0 },
+            3 => 1.0 + 0.05 * rng.unif() + if rng.below(3) == 0 { 1.0 * rng.unif() } else { 0.0 },
+            // targeted at the region not covered by the strengthened L1 (min rate near 1, many near-1 rates,
+            // a few mid-size rates): u close to 1 and c1 < sum_t u^-t
+            4 => if rng.below(2) == 0 { 1.0 + 0.002 * rng.unif() } else { 1.5 + 2.0 * rng.unif() },
+            _ => 1.0 + 0.0005 * rng.unif() + (rng.below(n as u64) as f64) * 0.3 * rng.unif(),
         }).collect();
         a.sort_by(|x, y| x.partial_cmp(y).unwrap());
         let gap = |a: &Vec<f64>| -> f64 { let (ok, bad) = p4_eval(a); (bad - ok) / ok };
@@ -205,8 +209,9 @@ fn p4hunt(seed: u64, iters: usize, nmin: usize, nmax: usize, restarts: usize) {
             if it % 200 == 199 { step *= 0.8; if step < 0.01 { step = 0.3; } }
         }
         if g < global_best { global_best = g; }
-        let c1 = a[n - 1];
-        println!("restart={} n={} mode={} final_gap={:.6e} c1={:.4} n-3>c1={} rates={}", rs, n, mode, g, c1, (n as f64 - 3.0) > c1,
+        let c1 = a[n - 1]; let u = a[0];
+        let mut sb = 0.0; let mut q = 1.0; for _ in 0..(n.saturating_sub(3)) { q /= u; sb += q; }
+        println!("restart={} n={} mode={} final_gap={:.6e} c1={:.4} n-3>c1={} outside_strengthenedL1={} rates={}", rs, n, mode, g, c1, (n as f64 - 3.0) > c1, c1 < sb,
                  a.iter().map(|x| format!("{:.6}", x)).collect::<Vec<_>>().join(","));
         if g <= 0.0 { println!("CANDIDATE_P4_VIOLATION (float) restart={}", rs); }
     }

@@ -23,7 +23,7 @@ negative results), commits, CI runs, and what is next.
   - Audit note: Charibde's LJ5 domain [-1.2,1.2]^3 and "fourth atom in the first octant" gauge are not justified in
     thesis Ch. 7 (GECCO paper unread).
   - Decision: PARK (K2 fired).
-- Compute: about 35 CPU-minutes in total, at most 2 cores.
+- Compute: about 40 CPU-minutes in total, at most 2 cores.
 - Commits / CI: none by this agent (the orchestrator commits).
 - Next: none scheduled. Reopen conditions are in STATUS.md. Owner tasks: read the S7 GECCO 2014 paper for the
   domain-justification audit; optionally the AIChE 2022 abstract.
