@@ -12,3 +12,13 @@ Wallisch et al. (arXiv:2607.07600) now prove APX-hardness for 1-DNR and an O(sqr
 Exact rational graph mining found a K_{2,2}-core family G_k with k leaves attached to the nonroot core vertex. A direct proof gives
 OPT_tree=(k+2)(2k+3), OPT_split=k^2+5k+5,
 so the splittable quadratic/electrical-flow relaxation has integrality gap tending to **2** from below. Exact checks k=0..8 agree. Promote to Level 3 PROOF_DRAFT, conditional on a full-text novelty check against Wallisch et al. 2026 and Gupta et al. 2022; abstract/search-level checks found their approximation/hardness results but did not expose this explicit gap-2 family.
+
+
+## 2026-10-04 constraint-for-constraint audit — broad gap target COLLIDES
+Full formulation comparison with Gupta et al. establishes that our exact rational `OPT_split` is their P2 flow relaxation exactly: minimize f^T R f subject to Bf=b after dropping P0's acyclic-support constraint. Our unit instances simply set R=I and nonroot demands to one.
+
+Gupta et al. already state a Theta(Delta) separation between optimal tree energy and P2 on general graphs, with Delta potentially linear in n. Therefore neither the gap-2 family nor a generalized Omega(n) family is novel in asymptotic order. Preserve them as exact verification/examples, but **withdraw the broad integrality-gap novelty promotion**.
+
+Wallisch et al.'s 2026 O(sqrt(n)) result concerns approximating the 1-DNR/confluent-flow problem itself for uniform resistances. It does not upper-bound the P2 integrality gap and is compatible with Gupta's linear general-graph separation.
+
+Status returns to Level 2 REPRODUCED_BASELINE for the broad claim. Surviving research target: exact extremal characterization on a sharply restricted graph family, only after reconstructing Gupta's original Theta(Delta) example side-by-side.
