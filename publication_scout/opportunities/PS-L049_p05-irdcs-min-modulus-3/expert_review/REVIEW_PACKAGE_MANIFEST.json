@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "opportunity_id": "PS-L049",
+  "title": "IRDCS of every length n >= 17 with minimum modulus >= 3",
+  "source_repo": "JaredVogler2/Agentic_maths",
+  "source_commit": "a2b0b34",
+  "package_version": "v0.1-review",
+  "intended_external_repo": "JaredVogler2/review-PS-L049-p05-irdcs-min-modulus-3",
+  "visibility": "private",
+  "headline_label": "EXPERT_REVIEW_READY",
+  "include": [
+    {"source": "publication_scout/opportunities/PS-L049_p05-irdcs-min-modulus-3/expert_review/EXTERNAL_README.md", "dest": "README.md"},
+    {"source": "publication_scout/opportunities/PS-L049_p05-irdcs-min-modulus-3/expert_review/REVIEW_GUIDE.md", "dest": "REVIEW_GUIDE.md"},
+    {"source": "publication_scout/opportunities/PS-L049_p05-irdcs-min-modulus-3/expert_review/RESEARCH_PROVENANCE.md", "dest": "RESEARCH_PROVENANCE.md"},
+    {"source": "research/P05_PAPER_DRAFT.md", "dest": "manuscript/P05_PAPER_DRAFT.md"},
+    {"source": "research/P05_PROOF.md", "dest": "proof/P05_PROOF.md"},
+    {"source": "research/P05_EXPERT_REVIEW_PACKET.md", "dest": "review/P05_EXPERT_REVIEW_PACKET.md"},
+    {"source": "research/P05_FINITE_LEMMA_SPEC.md", "dest": "verification/P05_FINITE_LEMMA_SPEC.md"},
+    {"source": "research/P05_NOVELTY_MATRIX_EXPERT_2026-09-26.md", "dest": "literature/P05_NOVELTY_MATRIX_EXPERT_2026-09-26.md"},
+    {"source": "research/P05_PRIOR_ART_SEARCH_2026-09-26.md", "dest": "literature/P05_PRIOR_ART_SEARCH_2026-09-26.md"},
+    {"source": "research/PRIOR_ART_AUDIT_2026-09-25.md", "dest": "literature/PRIOR_ART_AUDIT_2026-09-25.md"},
+    {"source": "research/P05_LEAN_FORMALISATION_2026-09-26.md", "dest": "verification/P05_LEAN_FORMALISATION_2026-09-26.md"},
+    {"source": "lean/P05", "dest": "lean/P05"},
+    {"source": "verifiers/p05_verify.py", "dest": "verification/p05_verify.py"},
+    {"source": "verifiers/p05_verify.c", "dest": "verification/p05_verify.c"},
+    {"source": "verifiers/P05_VERIFIERS.md", "dest": "verification/P05_VERIFIERS.md"},
+    {"source": "scripts/p05/verify_publication.sh", "dest": "verification/verify_publication.sh"},
+    {"source": "results/P05/verification/H351_manifest.sha256", "dest": "verification/H351_manifest.sha256"},
+    {"source": "results/P05/base/P", "dest": "certificates/P"},
+    {"source": "results/P05/base/N3", "dest": "certificates/N3"},
+    {"source": "results/P05/base/M3", "dest": "certificates/M3"}
+  ],
+  "exclude_patterns": [
+    "prompts/",
+    "publication_scout/CONTACT_LEDGER.csv",
+    "publication_scout/DAILY_REPORTS/",
+    "publication_scout/RAW_LEADS.md",
+    "publication_scout/raw_leads.json",
+    "research/P05_*SIDE*",
+    "**/*secret*",
+    "**/*token*"
+  ],
+  "required_root_files": [
+    "README.md",
+    "REVIEW_GUIDE.md",
+    "RESEARCH_PROVENANCE.md"
+  ],
+  "checks": [
+    "checkout exactly a2b0b34 before export",
+    "bash verification/verify_publication.sh succeeds after path adaptation if needed",
+    "cd lean/P05 && lake build succeeds",
+    "definitions in lean/P05/P05/Core.lean are human-readable and match the intended IRDCS notion",
+    "package SHA-256 manifest generated",
+    "external repository remains private until owner authorizes public release"
+  ]
+}
