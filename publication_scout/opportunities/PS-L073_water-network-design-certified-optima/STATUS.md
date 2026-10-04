@@ -19,3 +19,6 @@ Independent foss_poly_1 baseline reproduction and certificate-oriented lower-bou
 
 ## F02 checkpoint
 A public apparent objective 20,290.996 was adversarially checked and rejected: hydraulic con2 residual 0.68126928 on arc (29,30). Current benchmark UB remains 27,051.
+
+## 2026-10-04 F04 promotion
+Ladder **1 -> 4**; label **VERIFIED_FINITE_RESULT**. Exact fixed-design recovery rejects all six low-cost MINLPLib points and accepts p4 positive control. Next gate: independent implementation/red team plus CVD-27,051 design recovery.
