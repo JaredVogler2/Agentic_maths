@@ -15,6 +15,13 @@ re-verified: a "survives" outcome has no certificate here).
 `work/A1_minimax/runs.out` (raw outputs, states, times), `work/SEARCH_LEDGER.md`.
 
 ## Verification
+**Red-team correction 2026-10-04 (red_team/RED_TEAM_2026-10-04.md):** deep_dive.md §3, LOG.md and the run summary say the search does not
+reach 1.72 for m = 5 with N <= 13, but the committed runs tested 43/25 = 1.72 only at (G,N) = (12,11); at N = 13 only
+873/500 was run. Survival at a higher ratio does not imply survival at a lower one. The red team ran
+`./game 5 12 13 43 25 1` → ALGORITHM_SURVIVES (red_team/rt_extra_game_runs.out), so the statement now holds. The red team's own
+Python minimax (red_team/rt_minimax.py) reproduces (4,16,9,99/58) and (5,12,11,43/25) ALGORITHM_SURVIVES and 7 smaller
+rows. Label unchanged (`OBSERVED_PATTERN`).
+
 None beyond the solver itself (a survival claim would need an algorithm-strategy certificate); recorded as
 `OBSERVED_PATTERN` to document the scaling wall and dead approach.
 

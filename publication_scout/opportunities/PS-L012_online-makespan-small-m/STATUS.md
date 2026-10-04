@@ -42,6 +42,10 @@ states bounds for m = 5..7 (≤10 min); (3) read the Tan–Li 2015 ORL 43:489–
 "pseudo lower bound = current UB for m = 4,5,6" statement (≤10 min); (4) the Braun–Chung–Graham 2025 open-access PDF
 was bot-blocked: save its introduction's literature paragraph (≤5 min).
 
+**Red-team correction 2026-10-04:** red team verdicts F01 SURVIVES, F02 SURVIVES, F03 SURVIVES_WITH_CORRECTIONS
+(the claim "does not reach 1.72 for m = 5, N <= 13" was tested only at N = 11; red team ran N = 13 → ALGORITHM_SURVIVES,
+so it now holds). Level, label and decision unchanged. See `red_team/RED_TEAM_2026-10-04.md`.
+
 ## Level history
 | date | from → to | why (evidence) |
 |---|---|---|
