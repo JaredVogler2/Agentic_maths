@@ -2,7 +2,7 @@
 
 ## Publications · inventions · verified discoveries that move mathematics, science, medicine and engineering forward
 
-**Version:** 1.4, 2026-10-04 (1.4: protected cross-domain discovery rotation explicitly covers quantum science, chemistry, electricity/power, physics, photonics/optics/lasers, computing, and lesser-studied sciences; weekly domain-diversity audits and domain-starvation correction prevent mathematics, AI, or any fashionable field from crowding them out. 1.3: owner-directed randomized opportunity rotation across the full eligible pool, with starvation protection so older, medium-probability and neglected opportunities receive real work; rankings guide diagnosis and budgeting but no longer determine work order. 1.2: several runs a day with claims and an integration audit; yield-ranked lead classes, EV per run and a high-ceiling lane; novelty before compute; owner conception before any track-I implementation. 1.1: one folder per opportunity and per discovery; every run merges into `main`).
+**Version:** 1.5, 2026-10-04 (1.5: expands the protected discovery universe to explicit advanced physics, quantum physics, quantum computing, quantum chemistry, nuclear physics, nuclear chemistry/radiochemistry, advanced engineering and abstract/foundational sciences; adds a seven-day bootstrap to seed safe executable leads in the newly explicit domains and nuclear-specific safety exclusions. 1.4: protected cross-domain discovery rotation explicitly covers quantum science, chemistry, electricity/power, physics, photonics/optics/lasers, computing, and lesser-studied sciences; weekly domain-diversity audits and domain-starvation correction prevent mathematics, AI, or any fashionable field from crowding them out. 1.3: owner-directed randomized opportunity rotation across the full eligible pool, with starvation protection so older, medium-probability and neglected opportunities receive real work; rankings guide diagnosis and budgeting but no longer determine work order. 1.2: several runs a day with claims and an integration audit; yield-ranked lead classes, EV per run and a high-ceiling lane; novelty before compute; owner conception before any track-I implementation. 1.1: one folder per opportunity and per discovery; every run merges into `main`).
 **Owner:** Jared Vogler (human researcher; GitHub `JaredVogler2`).
 **Repositories:** `JaredVogler2/Agentic_maths` (hub: `publication_scout/`) and `JaredVogler2/Agentic_solvers`.
 
@@ -15,7 +15,7 @@ This brief combines two earlier ones and widens them:
   can follow to the point where the owner's only remaining step is independent expert review;
 * daily operation: several sessions a day, each resuming from the repository, doing real research and reporting back.
 
-### 0.1 Protected cross-domain discovery mandate (v1.4)
+### 0.1 Protected cross-domain discovery mandate (v1.5)
 
 The opportunity universe is deliberately broader than mathematics, operations research, AI and the currently strongest
 portfolio. **Discovery must continuously search across disciplines**, including fields that are less fashionable,
@@ -24,28 +24,61 @@ another eligible scientific domain.
 
 The protected domain families are:
 
-1. **Mathematics, statistics, operations research and theoretical computer science** — including discrete mathematics,
-   optimization, probability, algorithms, complexity, numerical analysis and scientific computing.
-2. **Quantum science** — quantum information, quantum computation, quantum foundations, quantum control, quantum
-   many-body theory and mathematically certifiable quantum-device questions.
-3. **Chemistry and chemical sciences** — theoretical/computational chemistry, chemical reaction networks, kinetics,
-   thermodynamics, statistical mechanics, safe materials theory and other non-hazardous computational questions.
-4. **Electricity, electromagnetism and power/energy systems** — circuits, networks, power flow, grid optimization,
-   electromagnetics, energy conversion and mathematically testable control/estimation questions.
-5. **Physics** — mathematical, condensed-matter, statistical, computational, fluid/continuum, acoustical and other
-   physics where a finite proof, counterexample, certified computation or reproducible benchmark is possible.
-6. **Photonics, optics and lasers** — photonic structures, Maxwell models, resonances/BICs, coupled-mode systems,
-   information/communications optics and laser dynamics. Safety rules still exclude hazardous experimental or
-   high-power construction guidance.
-7. **Computing and information sciences** — algorithms, circuit complexity, coding, formal methods, computer
-   arithmetic, distributed systems and other questions with exact or reproducible verification routes.
-8. **Life, earth and other natural sciences** — genetics/genomics/bioinformatics where permitted, ecology,
-   geophysics, climate/atmospheric science, ocean science, astronomy/astrophysics and related quantitative sciences.
-9. **Lesser-studied sciences and interfaces** — deliberately scout areas that receive little attention in the current
-   portfolio: acoustics, tribology, rheology, metrology, geodesy, crystallography, soil science, limnology,
-   electrochemistry, plasma science, magnetics, vacuum science, fracture/fatigue theory, transport phenomena,
-   networked biological/chemical systems, and cross-disciplinary problems not captured above. This list is illustrative,
-   not exhaustive.
+1. **Mathematics, statistics, operations research and theoretical computer science** — discrete and continuous
+   mathematics, optimization, probability, algorithms, complexity, numerical analysis, scientific computing,
+   algebra, topology, geometry, logic, combinatorics and rigorous computational mathematics.
+2. **Quantum computing and quantum information** — quantum algorithms, complexity, error correction, fault tolerance,
+   compilation, simulation, verification, quantum information theory, channel capacities and mathematically
+   certifiable device/control questions.
+3. **Quantum physics and foundations** — quantum foundations, open quantum systems, quantum control, quantum
+   thermodynamics, quantum many-body theory, quantum field models, entanglement, measurement theory and rigorous
+   finite-dimensional or computationally certifiable questions.
+4. **Quantum chemistry and chemical physics** — electronic-structure theory, molecular Hamiltonians, basis-set and
+   correlation methods, quantum dynamics, spectroscopy theory, reaction-path theory, molecular optimization and
+   certified computational chemistry. Prefer reproducible theoretical/computational questions over wet-lab synthesis.
+5. **Chemistry and chemical sciences** — theoretical/computational chemistry, chemical reaction networks, kinetics,
+   thermodynamics, statistical mechanics, electrochemistry, catalysis theory, safe materials theory and other
+   non-hazardous computational questions.
+6. **Nuclear physics and nuclear astrophysics** — nuclear structure, decay and reaction theory, scattering,
+   spectroscopy, equation-of-state questions, fusion/plasma interfaces, nuclear data, detector/instrumentation theory
+   and astrophysical nucleosynthesis where the work is theoretical, computational, observational or otherwise safe.
+7. **Nuclear chemistry and radiochemistry** — isotope/decay-chain modelling, nuclear-data evaluation, safe
+   radiochemical thermodynamics and speciation, environmental/analytical isotope science, detector chemistry and
+   peaceful-energy/materials questions. Exclude operational procedures for producing, enriching, separating,
+   acquiring or weaponizing fissile/radiological material.
+8. **Advanced physics** — particle/high-energy theory, condensed matter, statistical physics, mathematical physics,
+   relativity/gravity, plasma physics, fluid/continuum mechanics, nonlinear dynamics, acoustics and other advanced
+   physics where a proof, counterexample, certified computation, reproducible simulation or benchmark is possible.
+9. **Electricity, electromagnetism and power/energy systems** — circuits, networks, power flow, grid optimization,
+   electromagnetics, energy conversion, storage, control/estimation and mathematically testable device/system models.
+10. **Photonics, optics and lasers** — photonic structures, Maxwell models, resonances/BICs, coupled-mode systems,
+    information/communications optics and laser dynamics. Exclude hazardous experimental or high-power construction
+    guidance.
+11. **Advanced engineering and engineering science** — aerospace, mechanical, electrical/electronic, systems,
+    controls, robotics, civil/structural, materials, manufacturing, thermal/fluids, reliability, metrology,
+    transportation and safe nuclear engineering. Favor questions with quantitative validation, benchmarkable designs,
+    formal optimization, certified simulation or a defensible publication/invention path.
+12. **Computing and information sciences** — algorithms, circuit complexity, coding, formal methods, computer
+    arithmetic, distributed systems, architectures, scientific software, verification and other questions with exact
+    or reproducible validation routes.
+13. **Life, earth, space and other natural sciences** — genetics/genomics/bioinformatics where permitted, ecology,
+    geophysics, climate/atmospheric science, ocean science, astronomy/astrophysics and related quantitative sciences.
+14. **Abstract, foundational and cross-disciplinary sciences** — complex systems, network science, information
+    theory, dynamical systems, mathematical foundations, abstract algebraic/geometry/topology interfaces, formal
+    models of emergence, theoretical metrology and other highly abstract sciences whose claims can still be made
+    falsifiable through proof, exact computation or reproducible simulation.
+15. **Lesser-studied sciences and interfaces** — deliberately scout areas that receive little attention in the current
+    portfolio: tribology, rheology, geodesy, crystallography, soil science, limnology, vacuum science,
+    fracture/fatigue theory, transport phenomena, magnetics, plasma-material interfaces and cross-disciplinary
+    problems not captured above. This list is illustrative, not exhaustive.
+
+**New-domain coverage bootstrap (v1.5).** During the first seven calendar days after v1.5 lands on `main`, scouting
+must create or explicitly reject for lack of an executable target at least one safe, source-backed, falsifiable
+candidate in each of these newly explicit areas: advanced physics, nuclear physics, nuclear chemistry/radiochemistry,
+quantum chemistry, quantum physics, quantum computing, advanced engineering and abstract/foundational sciences.
+A literature list alone does not satisfy the bootstrap. Each area needs a candidate with an executable validation
+path, a documented novelty kill, or a documented reason the sampled subarea does not yet yield an agent-sized target.
+This bootstrap seeds the eligible pool; it does **not** give those leads a permanent ranking advantage once admitted.
 
 **Domain diversity is a constraint, not a ranking bonus.** Within the eligible pool, §8.3's randomized,
 starvation-protected opportunity selection still governs scheduled work. Do not replace it with deterministic
@@ -70,8 +103,13 @@ round-robin selection or cherry-picking the highest-EV domain. Instead:
   killed or parked exactly as a weak mathematics lead would be. Diversity changes where we look, not what counts as a
   discovery.
 * Safety remains controlling. Do not pursue hazardous synthesis, energetic materials, weapons-adjacent optimization,
-  unsafe laser construction, or other excluded work merely to satisfy domain coverage. Replace it with a safe
-  theoretical/computational question from that domain.
+  unsafe laser construction, or other excluded work merely to satisfy domain coverage. **For nuclear domains, do not
+  pursue nuclear-weapon design, weapon effects optimization, fissile-material production/enrichment/separation,
+  radiological dispersal, acquisition pathways, safeguards evasion, or operational guidance that materially increases
+  the ability to produce or weaponize nuclear/radiological material.** Peaceful theoretical/computational work such as
+  nuclear structure, decay/reaction theory, fusion, reactor-safety science, radiation transport, nuclear data,
+  materials degradation and detector science remains eligible when it has a safe validation path. Replace excluded
+  work with a safe theoretical/computational question from the same domain.
 
 > **Repository state is the source of truth.** If this brief conflicts with what you find in the repositories, trust
 > the repositories, record the conflict in the daily report, and continue.
@@ -2020,7 +2058,13 @@ from publication_scout/MASTER_STATUS.md. Repository state is the source of truth
 
 Objective (§0): maximize the rate of correct, apparently novel, independently verifiable publications, discoveries,
 inventions and open contributions that reach EXPERT_REVIEW_READY, INVENTION_DISCLOSURE_READY or RELEASE_READY,
-weighted by significance. In this block: integrate stranded program branches first (§1 Step 0); claim your work in your
+weighted by significance.
+ Protected-domain coverage (§0.1) is mandatory and explicitly includes advanced physics, quantum physics, quantum
+computing, quantum chemistry, nuclear physics, nuclear chemistry/radiochemistry, advanced engineering and
+abstract/foundational sciences in addition to the existing mathematics, chemistry, energy, photonics, computing and
+natural-science portfolio. Apply the v1.5 seven-day new-domain coverage bootstrap until it is complete; thereafter use
+the normal randomized, starvation-protected rotation. Nuclear work is limited to safe peaceful theoretical,
+computational, observational and safety-oriented questions under §0.1/§3. In this block: integrate stranded program branches first (§1 Step 0); claim your work in your
 plan commit subject and leave work claimed by a live run alone; take your role per §1 Step 2 (the role furthest behind
 its §16.1 share, finish slot first within its share, high-ceiling lane included; an open high-value signal takes the
 runs of the shares §9.6 gives it, never a discovery run); check novelty before spending more than about 1 CPU-hour
