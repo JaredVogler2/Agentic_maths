@@ -78,3 +78,7 @@ attempt k = 18 with a memory-lean store and/or Couronné's small-bridge simplifi
 Kill criteria: K1 a published or posted Z^3 bound <= 4.7319 found -> KILL (PRIOR_ART_COLLISION, record as
 rediscovery); K2 the red team finds a flaw in the superset argument or the certificate -> FALSIFIED; K3 if after 2
 more runs neither k = 18 nor a simplification improves on 4.73191 and the owner sees no venue for a k = 16 note -> PARK.
+
+## 6. Red-team addendum (2026-10-03c)
+The §2 audit missed MacDonald, Joseph, Hunter, Moseley, Jan, Guttmann, "Self-avoiding walks on the simple cubic lattice", J. Phys. A 33 (2000) 5973-5983, doi:10.1088/0305-4470/33/34/303 (abstract: rigorous mu < 4.7114). The GO decision in §5 rested on F03 beating the
+published state of the art; it does not. Decision revised: PARK (`PRIOR_ART_COLLISION`, pre-registered K1).

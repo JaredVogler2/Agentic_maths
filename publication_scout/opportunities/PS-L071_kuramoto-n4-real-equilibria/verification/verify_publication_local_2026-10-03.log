@@ -1,0 +1,28 @@
+PS-L071 publication verification; repository: /home/user/Agentic_maths; evidence: /home/user/Agentic_maths/publication_scout/opportunities/PS-L071_kuramoto-n4-real-equilibria/verification/evidence
+
+=== [S0_dependencies] python3, sha256sum; pinned sympy==1.13.3 python-flint==0.7.1 mpmath==1.3.0 numpy==2.2.6 (all mandatory) (0s elapsed)
+{"python": "3.11.15", "platform": "Linux-6.18.44-fc-v64-x86_64-with-glibc2.39", "cpus": 4, "pinned_versions_found": {"sympy": "1.13.3", "flint": "0.7.1", "mpmath": "1.3.0", "numpy": "2.2.6"}, "minimal_checker_dependencies": "python standard library only"}
+
+=== [S1_manifest] frozen claim dependency: hashes, file count, filename <-> parameter consistency (0s elapsed)
+publication_scout/opportunities/PS-L071_kuramoto-n4-real-equilibria/findings/F05_twenty-real-positive-coupling/certificate_params.json: OK
+publication_scout/opportunities/PS-L071_kuramoto-n4-real-equilibria/findings/F05_twenty-real-positive-coupling/certificate.exact_count.out: OK
+publication_scout/opportunities/PS-L071_kuramoto-n4-real-equilibria/findings/F05_twenty-real-positive-coupling/certificate.krawczyk.out: OK
+publication_scout/opportunities/PS-L071_kuramoto-n4-real-equilibria/findings/F05_twenty-real-positive-coupling/certificate.msolve_summary.out: OK
+publication_scout/opportunities/PS-L071_kuramoto-n4-real-equilibria/findings/F08_integer-family-twenty-real/family_N20.json: OK
+publication_scout/opportunities/PS-L071_kuramoto-n4-real-equilibria/findings/F08_integer-family-twenty-real/family_N20.exact_count.out: OK
+publication_scout/opportunities/PS-L071_kuramoto-n4-real-equilibria/findings/F08_integer-family-twenty-real/family_N20.krawczyk.out: OK
+publication_scout/opportunities/PS-L071_kuramoto-n4-real-equilibria/findings/F08_integer-family-twenty-real/family_N20.msolve.out: OK
+publication_scout/opportunities/PS-L071_kuramoto-n4-real-equilibria/work/A3_discriminant_search/cert/cand20_pos_den10000.json: OK
+publication_scout/opportunities/PS-L071_kuramoto-n4-real-equilibria/work/A3_discriminant_search/cert/third20_posP_s22_maxcv_den1000.json: OK
+publication_scout/opportunities/PS-L071_kuramoto-n4-real-equilibria/findings/F02_certified-18-real-p0/certificate_params.json: OK
+publication_scout/opportunities/PS-L071_kuramoto-n4-real-equilibria/findings/F04_positive-coupling-16-real/certificate_params.json: OK
+publication_scout/opportunities/PS-L071_kuramoto-n4-real-equilibria/verification/SPEC.md: OK
+publication_scout/opportunities/PS-L071_kuramoto-n4-real-equilibria/verification/minimal_checker.py: OK
+publication_scout/opportunities/PS-L071_kuramoto-n4-real-equilibria/verification/negative_controls.py: OK
+publication_scout/opportunities/PS-L071_kuramoto-n4-real-equilibria/verification/exact_count.py: OK
+publication_scout/opportunities/PS-L071_kuramoto-n4-real-equilibria/verification/krawczyk_angles.py: OK
+  certificate_params.json <-> certificate.exact_count.out: parameters identical, recorded D = 20, real = 20 (2 forms)
+  family_N20.json <-> family_N20.exact_count.out: parameters identical, recorded D = 20, real = 20 (2 forms)
+manifest: 17 files, all hashes match
+
+=== [S2_minimal_checker] reviewer-sized stdlib checker from the definition (SPEC.md): F05 and F08(N=20) must give D = 20, squarefree, 20 real (0s elapsed)

@@ -321,16 +321,29 @@ def sturm_real_roots(p):
     return var(at_minf) - var(at_pinf), seq
 
 
-def sturm_count_interval(seq, lo, hi):
-    def ev(q, x):
-        v = Fraction(0)
-        for c in reversed(q):
-            v = v * x + c
-        return v
+def positive_integer_multiple(q):
+    """q times a POSITIVE rational, with coprime integer coefficients (same sign everywhere as q)."""
+    den = 1
+    for c in q:
+        den = den * c.denominator // math.gcd(den, c.denominator)
+    z = [int(c * den) for c in q]
+    g = 0
+    for c in z:
+        g = math.gcd(g, c)
+    return [c // g for c in z]
 
+
+def sturm_count_interval(iseq, lo, hi):
+    """Distinct roots of the Sturm sequence's first member in (lo, hi]; iseq = integer-coefficient Sturm sequence,
+    lo and hi Fractions; evaluation in exact integer arithmetic (x = n/d scaled by d^deg > 0)."""
     def var(x):
-        s = [sign(ev(q, x)) for q in seq]
-        s = [t for t in s if t != 0]
+        n, d = x.numerator, x.denominator
+        s = []
+        for q in iseq:
+            deg = len(q) - 1
+            v = sum(c * n ** i * d ** (deg - i) for i, c in enumerate(q))
+            if v:
+                s.append(1 if v > 0 else -1)
         return sum(1 for a, b in zip(s, s[1:]) if a != b)
     return var(lo) - var(hi)
 
@@ -427,13 +440,16 @@ def eval_poly_in_u(p, G_u, chi):
     return umod(acc, chi)
 
 
-def certify(b, P, u_coeffs=(3, -7, 5, 11, -2, 13), verbose=True):
+def certify(b, P, u_coeffs=(3, -7, 5, 11, -2, 13), verbose=True, tamper=None):
+    """tamper (negative controls only): 'drop_gb' removes one Groebner element, 'rur' perturbs g_1."""
     t0 = time.time()
     F = system_rational(b, P)
     Fint = [to_integer_poly(f) for f in F]
     # S1
     G = buchberger(Fint)
     G = interreduce(G)
+    if tamper == 'drop_gb':
+        G = G[:-1]
     LM = [lead(g) for g in G]
     # S2: audit of G, every S-pair (no criterion) and every input reduces to zero
     n_spairs = 0
@@ -487,6 +503,8 @@ def certify(b, P, u_coeffs=(3, -7, 5, 11, -2, 13), verbose=True):
     a = sols[0]
     chi = [-x for x in a] + [Fraction(1)]  # u^D - sum a_k u^k
     G_u = [utrim(s) for s in sols[1:]]
+    if tamper == 'rur':
+        G_u[0] = uadd(G_u[0], [Fraction(0), Fraction(1, 10 ** 30)])
     # S5
     g = ugcd(chi, uderiv(chi))
     squarefree = (len(g) == 1)
@@ -500,26 +518,26 @@ def certify(b, P, u_coeffs=(3, -7, 5, 11, -2, 13), verbose=True):
     # S7
     n_real, seq = sturm_real_roots(chi)
     # isolate real roots (bisection with Sturm counts) and report angles numerically (illustration only)
-    bnd = 1 + max(abs(c) for c in chi[:-1])
+    iseq = [positive_integer_multiple(q) for q in seq]
+    bnd = 1 + max(abs(c) for c in chi[:-1])          # Cauchy bound on |roots| (chi monic)
     intervals = []
     stack = [(Fraction(-bnd), Fraction(bnd))]
     while stack:
         lo, hi = stack.pop()
-        k = sturm_count_interval(seq, lo, hi)
+        k = sturm_count_interval(iseq, lo, hi)
         if k == 0:
             continue
-        if k == 1 and hi - lo < Fraction(1, 10 ** 12):
+        if k == 1 and hi - lo < Fraction(1, 10 ** 7):
             intervals.append((lo, hi))
             continue
         mid = (lo + hi) / 2
-        while any(sign(sum(c * mid ** i for i, c in enumerate(q))) == 0 for q in seq[:1]):
-            mid += (hi - lo) / 1000
         stack += [(lo, mid), (mid, hi)]
+    # Sturm's theorem counts roots in (lo, hi]; a root exactly at a midpoint is counted once in the left half.
     angles = []
     for lo, hi in sorted(intervals):
         r = (lo + hi) / 2
         pt = [float(sum(c * r ** i for i, c in enumerate(gj))) for gj in G_u]
-        angles.append([round(math.atan2(pt[2 * i], pt[2 * i + 1]), 9) for i in range(3)])
+        angles.append([round(math.atan2(pt[2 * i], pt[2 * i + 1]), 6) for i in range(3)])
     assert len(intervals) == n_real
     res = {
         'D': D, 'groebner_basis_size': len(G), 'spairs_audited': n_spairs, 'chi_degree': len(chi) - 1,

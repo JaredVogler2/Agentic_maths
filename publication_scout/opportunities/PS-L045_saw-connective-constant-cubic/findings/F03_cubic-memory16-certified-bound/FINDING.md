@@ -1,8 +1,16 @@
 # F03 Certified bound mu(Z^3) <= 79388253/2^24 = 4.7319086194 from the memory-16 automaton
 
-Opportunity: PS-L045 · Date found: 2026-10-03 · Label: `CANDIDATE_CONSTRUCTION` · Track(s): P
+Opportunity: PS-L045 · Date found: 2026-10-03 · Label: `PRIOR_ART_COLLISION` (was `CANDIDATE_CONSTRUCTION`; changed by red team 2026-10-03c) · Track(s): P
 
-## Claim
+## Red-team correction (2026-10-03c)
+The certificate and the superset argument SURVIVE (fresh red-team builder with a different canonicalisation and
+its own exact certificate reproduces 12,994,574 orbits, 53,163,324 nonzeros and P = 79388253; a definition-level
+brute-force count agrees with the automaton beyond n = k+1). But the bound is NOT an improvement: MacDonald, Joseph, Hunter, Moseley, Jan, Guttmann, "Self-avoiding walks on the simple cubic lattice", J. Phys. A 33 (2000) 5973-5983, doi:10.1088/0305-4470/33/34/303
+published a rigorous mu(Z^3) < 4.7114, which is 0.0205 below 4.7319. "0.00679 below the published 4.7387" is
+therefore not a state-of-the-art improvement. Novelty class: stronger/certified verification at best (the memory-16
+constant itself was not published), not a new result on mu(Z^3). Signal withdrawn.
+
+## Claim (original; the comparison with 4.7387 as state of the art is superseded)
 mu(Z^3) <= mu(3,16) <= 79388253 / 2^24 = 4.731908619404..., where mu(3,16) is the growth constant of walks on Z^3
 with no loop of length <= 16. This is 0.00679 below the published 4.7387 (Pönitz–Tittmann 2000, k = 14; quoted as
 4.73871 in 2025). Also certified: mu(3,16) >= 5080848063 / 2^30 = 4.7319084992, so the method at k = 16 gives

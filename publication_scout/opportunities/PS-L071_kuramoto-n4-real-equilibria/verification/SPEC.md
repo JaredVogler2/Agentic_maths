@@ -80,8 +80,9 @@ separating the solve in S4 fails loudly (no silent fallback); a different u can 
 | `findings/F04_positive-coupling-16-real/certificate_params.json` | D = 20, 16 real | F04 |
 | `work/A3_discriminant_search/cert/third20_posP_s22_maxcv_den1000.json` | D = 20, 14 real | A3 rounding control |
 | F08 formula at N = 17 (built in the gate) | D = 20, 18 real | F08 family scan |
-| F05 with b12 replaced by 2*b12 (built in the gate) | count != 20 accepted only as reported | mutation |
-| mutated RUR (one coefficient of g_1 changed) | S6 must fail | certificate mutation |
+| F05 with b12 replaced by 2*b12 (built in the gate) | must not be reported as 20 real (observed: 10) | mutation |
+| tamper `rur`: g_1 + 10^-30 T | S6 assertion must fire | certificate mutation |
+| tamper `drop_gb`: last element of the minimal Groebner basis removed | S2 assertion must fire | certificate mutation |
 
 ## 4. Cross-implementation checks (AI-written algorithmic cross-checks, not independent human verification)
 
@@ -93,9 +94,10 @@ separating the solve in S4 fails loudly (no silent fallback); a different u can 
 
 ## 5. Hidden assumptions audited
 
-* theta_4 = 0 gauge and dropping the i = 4 equation: justified in §1; the gate checks sum(P) convention by recomputing
-  P_4 and the antisymmetry identity symbolically (sum_i E_i + sum_i P_i == 0 as polynomials when the fourth equation
-  is included).
+* theta_4 = 0 gauge and dropping the i = 4 equation: justified in §1; the gate (`negative_controls.py --stage audit`)
+  builds E_4 from the definition with P_4 = -(P_1 + P_2 + P_3) and checks E_1 + E_2 + E_3 + E_4 == 0 identically as
+  a polynomial.
+* F08: the frozen file `family_N20.json` is checked to equal the formula at N = 20.
 * Positivity of the couplings is checked exactly from the JSON (all six b_ik > 0).
 * The F05 instance is near a fold (smallest Jacobian singular value ~3e-5): any re-implementation must use the exact
   rationals; the minimal checker never rounds.

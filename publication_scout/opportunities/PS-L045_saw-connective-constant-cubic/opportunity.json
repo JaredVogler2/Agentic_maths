@@ -6,22 +6,22 @@
   "tracks": [
     "P"
   ],
-  "status": "active",
-  "portfolio_role": "secondary",
-  "ladder_level": 3,
-  "label": "CANDIDATE_CONSTRUCTION",
+  "status": "parked",
+  "portfolio_role": "none",
+  "ladder_level": 2,
+  "label": "PRIOR_ART_COLLISION",
   "created": "2026-10-03",
-  "updated": "2026-10-03",
+  "updated": "2026-10-04",
   "origin": "lead",
-  "next_gate": "Red team + algorithm-level independent re-derivation of F03 (mu(Z^3) <= 4.7319086194); read Madras–Slade and Guttmann (2009) tables for a missed Z^3 bound; then attempt k=18 with a memory-lean store or Couronné small-bridge simplification. Kill if a published Z^3 bound <= 4.7319 is found or the superset argument fails.",
+  "next_gate": "PARKED under pre-registered K1 (red team 2026-10-03c): MacDonald, Joseph, Hunter, Moseley, Jan, Guttmann, J. Phys. A 33 (2000) 5973-5983 (doi:10.1088/0305-4470/33/34/303) state 'A new, improved rigorous upper bound for the connective constant mu<4.7114 is obtained', which is below F03's 4.7319. Reopen only as a reframe: read MacDonald et al. 2000 (method, rigour) and check whether memory-k plus Alm-type or Couronne-type refinements in Z^3 can beat 4.7114; owner decision.",
   "canonical_paths": [],
   "findings": [
     {
       "id": "F01",
       "slug": "openness-and-competition-gate",
-      "label": "OPEN_CONFIRMED_AS_OF_20261003",
+      "label": "PRIOR_ART_COLLISION",
       "path": "findings/F01_openness-and-competition-gate/FINDING.md",
-      "summary": "Best published rigorous bound found: 4.7387 (Pönitz–Tittmann 2000, k=14), quoted as 4.73871 in Sept 2025; no post-2000 Z^3 improvement found; S1-citer list blocked",
+      "summary": "Openness REFUTED by red team: MacDonald et al., J. Phys. A 33 (2000) 5973, abstract: rigorous mu(Z^3) < 4.7114, below PT's 4.7387 and below F03; Kim-Pinna 2025 and MathWorld overlooked it",
       "title": "Openness and competition gate for the Z^3 SAW upper bound",
       "date": "2026-10-03"
     },
@@ -37,10 +37,10 @@
     {
       "id": "F03",
       "slug": "cubic-memory16-certified-bound",
-      "label": "CANDIDATE_CONSTRUCTION",
+      "label": "PRIOR_ART_COLLISION",
       "path": "findings/F03_cubic-memory16-certified-bound/FINDING.md",
-      "summary": "Exact integer Collatz–Wielandt certificate on a 12,994,574-state quotient automaton: mu(Z^3) <= 79388253/2^24 = 4.7319086194 < 4.7387; red team pending",
-      "title": "Certified bound mu(Z^3) <= 4.7319086194 from the memory-16 automaton",
+      "summary": "Certified mu(3,16) <= 79388253/2^24 = 4.7319086194 (re-derived by red team with fresh code + brute-force semantics check) is a valid but NOT new bound on mu(Z^3): MacDonald et al. 2000 published mu < 4.7114. Signal withdrawn",
+      "title": "Certified memory-16 bound mu(Z^3) <= 4.7319086194 (valid, superseded by the published 4.7114)",
       "date": "2026-10-03"
     },
     {

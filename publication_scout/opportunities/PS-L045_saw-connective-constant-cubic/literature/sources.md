@@ -14,3 +14,5 @@ Copyrighted PDFs were read from a scratch directory and are NOT stored here; SHA
 | S8 | arXiv API listing, abstracts containing "connective constant", newest 40 (to 2026-09-23) | export.arxiv.org | metadata | - | No 2023-2026 preprint on unweighted Z^3 SAW upper bounds; Z^3-relevant only S3, S4. |
 
 Blocked: Semantic Scholar API (429 after first call), OpenAlex (daily budget exhausted), Alm's author page (503). Recorded as blocked, not passed.
+
+Red team 2026-10-03c addition: | S9 | MacDonald, Joseph, Hunter, Moseley, Jan, Guttmann, "Self-avoiding walks on the simple cubic lattice", J. Phys. A 33 (2000) 5973-5983, doi:10.1088/0305-4470/33/34/303 | doi:10.1088/0305-4470/33/34/303 | abstract (Crossref/OpenAlex) | yes | "A new, improved rigorous upper bound for the connective constant µ<4.7114 is obtained." Supersedes S1 for Z^3. |
