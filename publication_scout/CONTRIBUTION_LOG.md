@@ -144,3 +144,14 @@ AI-originated work in this run:
 - combined private manuscript draft framing the certified 420/1855/9936/37622 instances as lower bounds only;
 - ladder promotion 6 → 7 based on proof closure + adversarial review.
 No human mathematical review, public disclosure, contact, OEIS edit, or submission occurred. Track P only.
+
+
+## 2026-10-04: research/run-2026-10-04-2030-psl046 (owner-directed finish run)
+The owner instructed the system in live chat to continue advancing strong existing findings toward publication. The owner did not supply the percolation proof, bound, certificate, or novelty argument. The assistant selected PS-L046 after merging the PS-L041 level-7 package.
+AI-originated work in this run:
+- hostile line-by-line audit of the full reduction for the 0.556788 candidate bound;
+- repair of two proof-writing defects (critical-threshold infimum step; blockwise adaptive product coupling);
+- refreshed novelty/priority audit through 2026;
+- private publication-facing theorem draft;
+- ladder promotion 5 → 7.
+The underlying exact certificate and independent red-team certifier pre-existed this run and were not re-executed here. No human mathematical review, public disclosure, contact or submission occurred. Track P only.
