@@ -18,3 +18,7 @@ Do not attack the full conjecture first. Find the smallest nontrivial state fami
 K1: chosen family already follows directly from Iqbal/Coles-Piani -> choose another family.
 K2: no uncovered low-dimensional family with <=6 real parameters after literature audit -> PARK.
 K3: interval global optimization cannot close a candidate family within two work blocks -> PARK or narrow.
+
+
+## 2026-10-04 novelty re-audit — KILL
+August 2026 prior art supersedes this opportunity. Wang–Wang–Chen construct CQC counterexamples for every d≥3, and their companion paper proves the CQC inequality for every two-qubit state. Qian independently gives broad separable counterexamples including qubit–qudit cases. The proposed low-dimensional/restricted-family closure is therefore occupied or substantially dominated. No compute performed after collision discovery.
