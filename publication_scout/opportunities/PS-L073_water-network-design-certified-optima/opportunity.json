@@ -9,15 +9,15 @@
   ],
   "status": "go",
   "portfolio_role": "primary",
-  "ladder_level": 1,
-  "label": "OPEN_CONFIRMED_AS_OF_20261004",
+  "ladder_level": 5,
+  "label": "VERIFIED_FINITE_RESULT",
   "created": "2026-10-04",
   "updated": "2026-10-04",
   "origin": "lead:PS-L073",
-  "last_worked_at": "2026-10-04T20:40:00Z",
-  "work_blocks": 1,
+  "last_worked_at": "2026-10-04T21:20:00Z",
+  "work_blocks": 4,
   "selection_count": 1,
-  "next_gate": "Reproduce the March-2026 CVD/BARON baseline on foss_poly_1 from the public MINLPLib/benchmark data; independently validate a feasible design <= 27,051 and a rigorous lower bound >= 25,709, then test stronger exact-MICP/OBBT cuts. Kill/PARK if the published baseline cannot be reproduced under the identical benchmark definition.",
+  "next_gate": "Uncorrelated reimplementation or interval/Newton certificate; recover and audit the March-2026 CVD 27,051 diameter vector; then certified primal/dual benchmark note.",
   "canonical_paths": [],
   "findings": [
     {
@@ -27,6 +27,42 @@
       "path": "findings/F01_2026-baseline-openness/FINDING.md",
       "summary": "March 2026 work improves feasible solutions but leaves foss_poly_1, Pescara and Modena with material certified gaps; the benchmark-closure target remains open but the 2020 baseline in the intake card is stale.",
       "title": "2026 benchmark refresh leaves certified global-optimality gaps open",
+      "date": "2026-10-04"
+    },
+    {
+      "id": "F02",
+      "slug": "public-20291-solution-infeasible",
+      "label": "NEGATIVE_RESULT",
+      "path": "findings/F02_public-20291-solution-infeasible/FINDING.md",
+      "summary": "A public apparent UB 20,290.996 fails its own hydraulic con2 check with residual 0.68126928 on arc (29,30); rejected as infeasible.",
+      "title": "Apparent 20,291 foss_poly_1 solution fails hydraulic feasibility",
+      "date": "2026-10-04"
+    },
+    {
+      "id": "F03",
+      "slug": "minlplib-p7-fixed-design-hydraulic-audit",
+      "label": "VERIFIED_FINITE_RESULT",
+      "path": "findings/F03_minlplib-p7-fixed-design-hydraulic-audit/FINDING.md",
+      "summary": "p7's 7.79e-7 algebraic residual refines to exact hydraulics with pressure deficits up to 5.99 m.",
+      "title": "MINLPLib p7 small residual masks large pressure violations",
+      "date": "2026-10-04"
+    },
+    {
+      "id": "F04",
+      "slug": "all-minlplib-points-hydraulic-audit",
+      "label": "VERIFIED_FINITE_RESULT",
+      "path": "findings/F04_all-minlplib-points-hydraulic-audit/FINDING.md",
+      "summary": "p1-p3,p5-p7 all fail exact fixed-design hydraulics; strict-feasible p4 passes as positive control.",
+      "title": "All six low-cost MINLPLib points fail exact hydraulics; p4 passes",
+      "date": "2026-10-04"
+    },
+    {
+      "id": "F05",
+      "slug": "conditioning-residual-amplification",
+      "label": "VERIFIED_FINITE_RESULT",
+      "path": "findings/F05_conditioning-residual-amplification/FINDING.md",
+      "summary": "p7 fixed-design hydraulic Jacobian condition number ~1.41e8; second nonlinear solver agrees with recovered state.",
+      "title": "Conditioning explains residual-to-pressure amplification",
       "date": "2026-10-04"
     }
   ]

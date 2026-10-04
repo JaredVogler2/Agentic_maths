@@ -14,3 +14,6 @@ The most bounded next target is **foss_poly_1**: smallest residual gap and a pub
 Reproduce the 2026 foss_poly_1 baseline under the identical benchmark definition and independently verify both sides: feasible design <= 27,051 and rigorous lower bound >= 25,709. Then test exact-MICP/OBBT/cut strengthening. If the baseline cannot be reproduced from public artifacts, PARK and record the missing artifact/definition precisely.
 
 No public disclosure or external contact occurred.
+
+## Fixed-design certification result (F03/F04)
+The research target changed materially after exact auditing. MINLPLib's six low-cost points p1-p3 and p5-p7 all fail minimum-head constraints after their diameter choices are fixed and the hydraulic equations are solved to ~1e-14 residual; deficits reach 8.47 m. The only strict-feasible listed point, p4 (objective 322,922.2382), passes the same audit as a positive control. PS-L073 is therefore ladder 4 / VERIFIED_FINITE_RESULT. See F03/F04 and `verification/audit_known_points.py`.
