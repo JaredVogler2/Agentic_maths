@@ -106,7 +106,8 @@
     "RESEARCH_PROVENANCE.md"
   ],
   "checks": [
-    "builder verifies every freeze_path is unchanged from frozen_claim_commit a2b0b34",
+    "builder verifies every freeze_path is unchanged from frozen_claim_commit 9da8802e16cba46a141d63254a62b74eb0071f5b",
+    "the theorem's separately validated artifact commit remains a2b0b34e0e4da4fc1e6237d85ee386ab6fec6cd5 (publication and Lean CI recorded green there)",
     "run the package reproduction gate in the exported layout",
     "cd lean/P05 && lake build succeeds",
     "definitions in lean/P05/P05/Core.lean are human-readable and match the intended IRDCS notion",
@@ -114,7 +115,7 @@
     "PACKAGE_SHA256SUMS.txt generated",
     "external repository remains private until owner authorizes public release"
   ],
-  "frozen_claim_commit": "a2b0b34",
+  "frozen_claim_commit": "9da8802e16cba46a141d63254a62b74eb0071f5b",
   "freeze_paths": [
     "research/P05_PAPER_DRAFT.md",
     "research/P05_PROOF.md",
@@ -133,5 +134,6 @@
     "results/P05/base/P",
     "results/P05/base/N3",
     "results/P05/base/M3"
-  ]
+  ],
+  "theorem_artifact_commit": "a2b0b34e0e4da4fc1e6237d85ee386ab6fec6cd5"
 }
