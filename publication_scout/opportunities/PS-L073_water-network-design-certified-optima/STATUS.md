@@ -1,0 +1,18 @@
+# Status — PS-L073
+
+- Decision: **GO**
+- Ladder: **1**
+- Label: `OPEN_CONFIRMED_AS_OF_20261004`
+- Last worked: 2026-10-04 20:40 UTC
+- Work blocks / selections: 1 / 1
+
+## Evidence
+Current-literature refresh found no global closure of foss_poly_1, Pescara, or Modena. March-2026 work materially changes the numerical baseline and therefore supersedes the intake card's 2020 bounds.
+
+## Kill / park rules
+K1: PARK if the March-2026 foss_poly_1 baseline cannot be reproduced under an identical benchmark definition with public artifacts.
+K2: KILL if a current source is found proving global optimality at or better than the target bound.
+K3: after one exact-method block, PARK if no lower-bound improvement or reproducible strengthening mechanism is obtained.
+
+## Next gate
+Independent foss_poly_1 baseline reproduction and certificate-oriented lower-bound pilot.
