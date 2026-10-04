@@ -22,3 +22,7 @@ Gupta et al. already state a Theta(Delta) separation between optimal tree energy
 Wallisch et al.'s 2026 O(sqrt(n)) result concerns approximating the 1-DNR/confluent-flow problem itself for uniform resistances. It does not upper-bound the P2 integrality gap and is compatible with Gupta's linear general-graph separation.
 
 Status returns to Level 2 REPRODUCED_BASELINE for the broad claim. Surviving research target: exact extremal characterization on a sharply restricted graph family, only after reconstructing Gupta's original Theta(Delta) example side-by-side.
+
+
+## 2026-10-04 fixed-(n,Delta) completion
+Exact enumeration through n=6 plus a complete 31,744-graph n=7 degree-(n-2)-hub slice was performed. The initial H(1,m) extremal conjecture is falsified at n=7. The maximizing n=7 slice graph is nevertheless H(k,m) with k=2,m=3, ratio 29/17. General exact formulas are T=2k^2+7k+m+4 and P2=3k+2+m+2(k+1)^2/m. Optimizing within H at fixed n favors balanced k,m and gives Theta(n), matching Gupta's known Theta(Delta) order. Verdict: no publication-grade novelty established; keep PS-L115 at Level 2 only for the narrower exact fixed-(n,Delta) extremal characterization. Broad gap target closed by prior art.
