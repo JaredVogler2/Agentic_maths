@@ -1,0 +1,60 @@
+{
+  "id": "PS-L038",
+  "slug": "mms-three-agents-impossibility",
+  "title": "MMS impossibility for three agents with 10-12 items: beat Feige-Sapir-Tauber 39/40 (goods) or 44/43 (chores)",
+  "field": "Fair division / maximin share allocations of indivisible items; small-instance negative examples",
+  "tracks": [
+    "P"
+  ],
+  "status": "parked",
+  "portfolio_role": "none",
+  "ladder_level": 2,
+  "label": "REPRODUCED_BASELINE",
+  "created": "2026-10-03",
+  "updated": "2026-10-04",
+  "origin": "lead",
+  "next_gate": "Unpark only with a structure-enumerating exact method (FST-style per-class LP, or CP-SAT) that first rediscovers delta = 1/40 at m = 9 from scratch within 20 min on 2 cores; then run m = 10. If the calibration fails in one work block, KILL.",
+  "canonical_paths": [],
+  "findings": [
+    {
+      "id": "F01",
+      "slug": "openness-and-competition-gate",
+      "label": "OPEN_CONFIRMED_AS_OF_20261003",
+      "path": "findings/F01_openness-and-competition-gate/FINDING.md",
+      "summary": "No reported 3-agent instance beats 39/40 or 44/43; Ezra-Garbuz (Sept 2026) already beat the universal bound with n = 4, so an n = 3 result would only narrow delta_3",
+      "title": "Openness and competition gate for delta_3 as of 2026-10-03",
+      "date": "2026-10-03"
+    },
+    {
+      "id": "F02",
+      "slug": "fst-instances-reproduced-exactly",
+      "label": "REPRODUCED_BASELINE",
+      "path": "findings/F02_fst-instances-reproduced-exactly/FINDING.md",
+      "summary": "FST goods (MMS 40, best 39/40) and chores (MMS 43, best 44/43) instances reproduced by exhaustive enumeration of 19,683 allocations in two implementations; 12/12 substantive mutation controls rejected (2 further controls are vacuous; red team)",
+      "title": "FST 9-item instances reproduced exactly",
+      "date": "2026-10-03"
+    },
+    {
+      "id": "F03",
+      "slug": "fst-instance-isolated-and-random-annealing-fails",
+      "label": "OBSERVED_PATTERN",
+      "path": "findings/F03_fst-instance-isolated-and-random-annealing-fails/FINDING.md",
+      "summary": "All 12 single-entry mutations of the FST instances admit an exact MMS allocation; annealing fails to rediscover any negative example at m = 9 and never improves on scaled FST seeds at m = 10-11",
+      "title": "FST instance isolated; soft-max annealing finds nothing below 39/40",
+      "date": "2026-10-03"
+    },
+    {
+      "id": "F04",
+      "slug": "milp-cutgen-does-not-converge-on-fst-class",
+      "label": "OBSERVED_PATTERN",
+      "path": "findings/F04_milp-cutgen-does-not-converge-on-fst-class/FINDING.md",
+      "summary": "HiGHS big-M lazy-constraint MILP over the fixed FST partition structure stays at its 0.25 bound after 320 cuts in about 6 min; calibration failed",
+      "title": "Big-M lazy-cut MILP does not converge on the FST class",
+      "date": "2026-10-04"
+    }
+  ],
+  "last_worked_at": "2026-10-04",
+  "work_blocks": 1,
+  "selection_count": 1,
+  "last_selection": "randomized draw 2026-10-03 (claude/jolly-faraday-tnc5k0)"
+}

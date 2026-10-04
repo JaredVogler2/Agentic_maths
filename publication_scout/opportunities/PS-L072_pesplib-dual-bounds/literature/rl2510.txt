@@ -1,0 +1,2429 @@
+Column Generation for Periodic Timetabling
+Stephanie Riedm¨ uller∗1 and Niels Lindner †1,2
+1Zuse Institute Berlin, Berlin, Germany
+2Freie Universtit¨ at Berlin, Berlin, Germany
+October 15, 2025
+Abstract
+Periodic timetabling for public transportation networks is typically modelled as a Periodic Event
+Scheduling Problem (PESP). Solving instances of the benchmark library PESPlib to optimality contin-
+ues to pose a challenge. As a further approach towards this goal, we remodel the problem by a time
+discretization of the underlying graph and consider arc-based as well as path-based integer programming
+formulations. For the path-based case, we use cycles on the graph expansion of the operational lines as
+variables and, therefore, include more of the problem inherent structure into the model. A consequence is
+the validity of several known inequalities and a lower bound on the LP-relaxation, that is the best known
+to date. As an extension we integrate passenger routing into the new model. The proposed models have
+an advantage in the linear programming relaxation, on the one hand, but have an increased problem
+size, on the other hand. We define the corresponding pricing problems for the use of column generation
+to handle the size. Both models are practically tested on different problem instances.
+Keywords:column generation, periodic timetabling, passenger routing, graph expansion, time dis-
+cretization
+1 Introduction
+The timetable is the backbone of a public transportation network. A careful timetable design is hence
+key to offer attractive service, to enable efficient operation, and to contribute towards more sustainable
+mobility. The optimization of timetables however remains to be a challenging planning step. The goal is
+often a periodic timetable, i.e., a repeating schedule for a specific time period. There are several techniques
+available to optimize periodic timetables, all of which struggle when applied to large data sets. It is therefore
+an ongoing topic of interest to find new computational perspectives.
+The most common model for periodic timetabling is the Periodic Event Scheduling Problem (PESP), first
+described for a periodic scheduling problem in terms of job shops by Serafini and Ukovich (1989). A variety
+of integer programming formulations are available for PESP (Liebchen 2006), leading to success stories,
+e.g., the first mathematically optimized timetable in practice (Liebchen 2008). On the downside, computing
+optimal timetables for large instances continues to pose challenges: The instances of the benchmark library
+PESPlib (https://timpasslib.aalto.fi/pesplib.html) remain to be unsolved for more than a decade
+despite several attempts.
+It is therefore natural to ask for reformulations. Our contribution is influenced by two approaches: In ape-
+riodic railway timetabling, it is common to work on time-expanded networks (Br¨ annlund et al. 1998, Caprara
+et al. 2002, Schlechte 2012). Another theme, which is also common practice independent of timetabling, is to
+transform arc-based models into path-based formulations in connection with column generation techniques
+(Barnhart et al. 1998, Bornd¨ orfer et al. 2007, Cacchiani et al. 2008).
+∗riedmueller@zib.de,
+ 0009-0006-4508-4262
+†lindner@zib.de,
+ 0000-0002-8337-4387
+1
+arXiv:2510.12466v1  [math.OC]  14 Oct 2025
+We transfer these ideas to the Periodic Event Scheduling Problem. On the basis of the XPESP model
+introduced by Kinder (2008), we apply a time discretization to the underlying event-activity network of
+PESP and contribute new integer programming models based both on arcs and on paths (cXPESP). Due
+to the periodicity of the problem, the occurring paths are mostly cycles. The increase of variables, resulting
+from the large number of possible cycles, is compensated by inclusion of the inherent problem structure,
+which is not present in traditional methods, and allows for stronger dual bounds of the linear programming
+relaxation. Moreover, we cope with the problem size by analyzing column generation methods, and show
+that the resulting pricing problems can be solved via shortest path computations on directed acyclic graphs.
+Furthermore, timetabling and passenger routing affect each other in the process of optimizing public
+transport. Most models are based on the assumption that the chosen routes of passengers are independent of
+the timetable (Liebchen (2006), Lindner (2000)). We will follow instead an integrated approach, extending
+Bornd¨ orfer et al. (2017), and show that passenger routing integrates seamlessly into our time-expanded
+timetabling model (cXTTP) and the column generation process.
+Finally, we evaluate our models and techniques computationally. We start with solving the linear pro-
+gramming relaxation of cXPESP. First, we investigate the integrality gap between its optimal solution and
+the optimal solution of the PESP integer program. Next, we compare different variants of cXPESP in terms
+of the number of pricing rounds, generated variables, and computation time, including the portion spent on
+pricing. Furthermore, we solve the integer program of the best-performing cXPESP variant and compare
+its performance to state-of-the-art PESP formulations. In addition to the mentioned pricing statistics, we
+also evaluate the number of nodes explored in the branch-and-bound tree. For the case of integrated pas-
+senger routing, we analyze the linear programming relaxation of cXTTP regarding its integrality gap, and
+the pricing behavior for cycles and passenger paths.
+The paper is structured as follows. We review related literature in Section 2. In Section 3, we recall
+PESP and its typical underlying event-activity networks. We describe in Section 4 an expansion of the event-
+activity network based on a time discretization and a reformulation of PESP on this graph based on arcs.
+In Section 5, we introduce the novel path-based formulation. After a description of the models and their
+linear programming formulation, we investigate the polyhedral structure of the solution space and compare
+it to PESP. Due to the increasing model size, we look into column generation and its model specific pricing
+problem. In Section 7, we integrate passenger routing into the model and state its corresponding pricing
+problem. Section 8 is dedicated to a computational investigation, before we conclude the paper in Section 9.
+2 Literature Review
+The basis of our considerations is thePeriodic Event Scheduling Problem(PESP), as introduced by Serafini
+and Ukovich (1989). The literature on PESP is rich, and we refer to Nachtigall (1998) and Liebchen (2006)
+for a general overview.
+As finding feasible solutions is already NP-hard for a fixed period time (Odijk 1994) or on series-parallel
+graphs (Lindner and Reisch 2022), starting heuristics based on SAT techniques (Großmann et al. 2012)
+and mimicking the Phase I of the simplex method have been developed (Goerigk et al. 2021). A plenty of
+improving heuristics are available as well: The polyhedral structure of PESP is exploited by the modulo
+network simplex heuristic (Nachtigall and Opitz 2008, Goerigk and Sch¨ obel 2013) and tropical neighborhood
+search (Bortoletto et al. 2022). Further approaches include, e.g., maximum cuts (Lindner and Liebchen 2019),
+multi-agent reinforcement learning (Matos et al. 2021), solution merging (Lindner and Liebchen 2022), and
+line-based decomposition approaches (P¨ atzold and Sch¨ obel 2016, Lindner and Liebchen 2023). The currently
+best known primal bounds on the PESPlib instances have been achieved by a combination of many of these
+approaches (Bornd¨ orfer et al. 2020).
+Providing good dual bounds is notoriously hard. Several types of cutting planes are known, e.g., the cycle
+inequalities Odijk (1994), and the change-cycle inequalities by Nachtigall (1996). The best-performing cutting
+plane technique relies on the separation of the more general class of flip inequalities, that are equivalent to
+split cuts (Lindner and Masing 2025).
+A time-expanded version of PESP has been developed by Kinder (2008), leading to an arc-based inte-
+ger programming formulation. One advantage is that this expansion provides a natural linearization when
+integrating passenger routing, as observed by Bornd¨ orfer et al. (2017), while using the standard PESP for-
+2
+mulation leads to a more compact, but quadratic problem (L¨ ubbe 2009). The integrated periodic timetabling
+and passenger routing problem is an active research topic (Schmidt and Sch¨ obel 2015, Bornd¨ orfer et al. 2017,
+Schiewe 2020, L¨ obel et al. 2020, L¨ obel and Lindner 2025). Recently, the benchmarking library TimPassLib1
+has been established (Schiewe et al. 2023).
+Martin-Iradi and Ropke (2022) describe a time-expanded path-based integer programming formulation
+for periodic timetabling, but with a narrower scope than PESP, and targeted at conflict-free symmetric
+railway timetables. Their model includes passenger routing, column generation, and Benders decomposition.
+Concerning aperiodic timetabling, time-space networks are the foundation for the influential integer
+programming models by Br¨ annlund et al. (1998) and Caprara et al. (2002). The transformation of arc-based
+models to path-based formulations, often in conjunction with column generation, has been investigated not
+only in railway timetabling (Cacchiani et al. 2008, Schlechte 2012, Min et al. 2011), but also in other fields
+of public transport optimization, e.g., line planning (Bornd¨ orfer et al. 2007), vehicle scheduling (Ribeiro and
+Soumis 1994), and crew scheduling (Barnhart et al. 1998).
+3 The Periodic Event Scheduling Problem
+The Periodic Event Scheduling Problem (PESP) is based on anevent-activity network. In this section, we
+recall the definition both of the graph structure and of PESP, which will function as a basis for further intro-
+ductions and as a reference model. To simplify notation, we will assume that all graphs under consideration
+are simple.
+3.1 The Event-Activity Network
+The underlying graph in PESP is anevent-activity networkN, which is a directed graph, whose vertices are
+calledeventsand whose edges are calledactivities. Aline networkis an undirected graphG, together with
+a setLoflines, where each line is a path inG. In public transportation, determining the line network is
+typically preceding the timetabling phase (see, e.g., Bussieck et al. 1997). We will consider event-activity
+networksNconstructed as follows, as in Masing et al. (2023):
+•For each lineL∈Land each edge{v,w}∈E(L) adddeparture events(v,L,dep,+) and (w,L,dep,−)
+andarrival events(w,L,arr,+) and (v,L,arr,−) toV(N). Furthermore, adddriving activities
+((v,L,dep,+),(w,L,arr,+)) and ((w,L,dep,−),(v,L,arr,−)) toE(N).
+•For each lineL∈Land each stopv∈V(L) addwaiting activities((v,L,arr,+),(v,L,dep,+)) and
+((v,L,arr,−),(v,L,dep,−)) toE(N) if the corresponding events exist.
+•For each lineL∈ Land for the first and last stopv s,vt ∈V(L) ofLaddturnaround activities
+((vs,L,arr,−),(v s,L,dep,+)) and ((v t,L,arr,+),(v t,L,dep,−)) toE(N).
+•For eachv∈V(G) and each pair (L,L ′) of distinct lines withv∈V(L)∩V(L ′) and fors 1,s 2∈{+,−}
+add atransfer activity((v,L,arr,s 1),(v,L′,dep,s 2)) toE(N) if both events exist.
+For an undirected lineL= (v 1,...,v n)∈LinG, we define the directed path
+((v1,L,dep,+),(v 2,L,arr,+),(v 2,L,dep,+),...,(v n−1,L,dep,+),(v n,L,arr,+))
+as theforward directionofLinNand
+((vn,L,dep,−),(v n−1,L,arr,−),(v n−1,L,dep,−),...,(v n−1,L,dep,−),(v 1,L,arr,−))
+as thebackward directionofLinN. For a given lineLin the event-activity networkN, we call the closed
+path consisting of the forward and backward direction ofLtogether with its turnaround activities theline
+cycleofL. We consider thefrequencyof each line, that is, how often a line is served by a vehicle in a given
+time frame, to be fixed to one for the purpose of simplification.
+1https://timpasslib.aalto.fi
+3
+3.2 Problem Definition
+Given an event-activity networkN, lower and upper boundsl,u∈Z A(N),l≤u, weightsω∈Q A(N) and
+aperiod timeT∈Nwith [T] ={0,...,T−1}, thePeriodic Event Scheduling Problem (PESP)is to find
+π∈[T] V(N) andx∈Z A(N) such that
+•∀(v,w)∈A(N) :x vw≡π w−πv modT,
+•l≤x≤u,
+•ω Txis minimal,
+or decide that suchπdoes not exist. The resulting vectorπ∈[T] V(N) is called aperiodic timetable. The
+periodic timetable assigns to each eventv∈V(N) apotentialπ v∈[T], that can be interpreted as the time
+at which a vehicle arrives at or departs from a station in the given period. Theperiodic tensionx∈Z A(N)
+represents the duration of the activities. We assume the periodic tension and periodic timetable to be
+integral.
+There are several integer programming formulations for PESP available. The following formulation
+models the modulo operator with a vectorp∈Z A(N):
+min
+X
+α=(v,w)∈A(N)
+ωα(πw−πv +Tp α) PESP
+πw−πv +Tp α≥l α ∀α∈A(N) (1)
+πw−πv +Tp α≤u α ∀α∈A(N) (2)
+0≤π v≤T−1∀v∈V(N) (3)
+πv∈Z∀v∈V(N) (4)
+pα∈Z∀α∈A(N).(5)
+The periodic tension is included only implicitly: Forα= (v,w)∈A(N), we havex α =π w−πv +Tp α. For
+the purpose of comparison to other models, we define the following solution polytopes:
+Definition 3.1.Denote by
+PIP (PESP) := conv{(π,p)∈Z V(N) ×ZA(N)|(π,p)satisfies(1)−(5)},
+PLP (PESP) :={(π,p)∈Q V(N) ×QA(N)|(π,p)satisfies(1)−(3)}
+the polyhedra associated to the integer program and linear programming relaxation for PESP, respectively.
+4 The Expanded Periodic Event Scheduling Problem
+Requiring timetables to attain integer values, the event-activity networkNcan be expanded by a time
+discretization, which will be the underlying graph of further models in this work.
+4.1 Expansion of the Event-activity Network
+LetT∈Nbe a fixed period time. Theexpanded event-activity networkDfor a time periodTis constructed
+by (Kinder 2008):
+•For each eventv∈V(N) and for each time stept∈[T] add a nodev[t] toV(D).
+•For each activityα= (v,w)∈A(N) add toA(D) all arcs of the set
+A(α) ={(v[t],w[t ′])∈V(D)×V(D)|t,t ′∈[T],(t ′−t−l α) modT≤u α−lα}.
+4
+(a) Line graphG.
+[1,1] [0,1] [1,1]
+[2,3]
+[1,1][0,1][1,1]
+[2,3]
+[1,1] [0,1] [1,1]
+[2,3]
+[1,1][0,1][1,1]
+[2,3]
+[0,1] [0,1]
+[0,1]
+[0,1][0,1]
+[0,1]
+[0,1] [0,1]
+(b) Event-activity networkN.
+1
+0
+1
+0
+1
+0
+1
+0
+1
+0
+1
+0
+1
+0
+1
+0
+1
+0
+1
+0
+1
+0
+1
+0
+1
+0
+1
+0
+1
+0
+1
+0
+(c) Expanded event-activity networkD.
+Figure 1: Exemplary graph expansion. (a) The line networkGof a two-line example with driving activity
+bounds fixed to 1. (b) The corresponding event-activity networkNwith exemplary bounds for waiting,
+transfer, and turnaround activities. (c) The corresponding expanded event-activity networkDfor period
+T= 2. For each event, the different time steps are marked by the numbers in the nodes.
+Each arca∈A(D) has a fixeddurationgiven byτ a := (t′−t−l α) modT+l α. Consequently, all arcs in the
+expanded event-activity networkDrepresent feasible activities, since they obey the lower and upper bounds
+of the input data. Hence, a feasible solution to a given PESP instance corresponds to a subgraph of the
+expanded event-activity network: The tension of a given activityαin PESP is represented by the choice of
+exactly one arc inA(α). The value of the timetable at a given eventv∈V(N) is determined by the choice
+of exactly onev[t]∈V(D). An illustration of an exemplary graph expansion can be found in Figure 1.
+For a line cycle (v 1,...,v n) inN, we callDrestricted to the node set
+{v[t]|v∈{v 1,...,v n},t∈[T]}
+anexpanded line cycle. See, for example, the blue colored expanded line cycle in Figure 1c.
+We denote byX(N)⊆A(N) the set ofvehicle activities(driving, waiting, and turnaround activities),
+and byZ(N)⊆A(N) the set of transfer activities, so thatA(N) =X(N)∪Z(N). Analogously, we denote
+byX(D)⊆A(D) the set of arcs belonging to expanded line cycles and byZ(D)⊆A(D) the set of transfer
+arcs, so thatA(D) =X(D)∪Z(D).
+The construction of the expanded event-activity network results in|V(D)|=|V(N)|·Tnodes. For each
+activityα∈A(N) there are (u α−lα + 1 modT)·Tarcs inA(D), and, therefore,
+|A(D)|=T·
+X
+α∈A(N)
+(uα−lα + 1 modT)≤T·
+X
+α∈A(N)
+(T−1)∈O(T 2|A(N)|).(6)
+4.2 XPESP: An Arc-based Model
+Several integer programming formulations for arc-based models on an expanded event-activity network are
+provided by Kinder (2008), one of them is the following: For each transfer arca∈Z(D), we introduce a
+binary variablez a∈{0,1}and for each arca∈X(D) a binary variablex a∈{0,1}that models if the arc
+is present in the chosen subgraph. For the objective we consider for each arca∈A(D) its weightω a∈Q
+multiplied by its durationτ a ∈Q. Denote byδ +/−
+S (v) the outgoing/ingoing arcs of a nodev∈V(D),
+respectively, restricted to the setS⊆A(D). For each activityα∈A(N) and each arca∈A(α), the lower
+5
+and upper bound is given by [l a,ua] = [lα,uα], and we assumeω a =ω α fora∈A(α).
+min
+X
+a∈X(D)
+ωaτaxa +
+X
+a∈Z(D)
+ωaτaza XPESP
+X
+a∈A(α)
+xa = 1∀α∈X(N) (7)
+X
+a∈δ−
+X(D)(v)
+xa−
+X
+a∈δ+
+X(D)(v)
+xa = 0∀v∈V(D) (8)
+X
+a∈δ−
+X(D)(v[t])
+xa−
+X
+a∈δ+
+A(α)(v[t])
+za = 0∀α= (v,w)∈Z(N),t∈[T] (9)
+X
+a∈δ+
+X(D)(w[t′])
+xa−
+X
+a∈δ−
+A(α)(w[t′])
+za = 0∀α= (v,w)∈Z(N),t ′∈[T] (10)
+0≤x a≤1∀a∈X(D) (11)
+0≤z a≤1∀a∈Z(D) (12)
+xa∈Z∀a∈X(D) (13)
+za∈Z∀a∈Z(D) (14)
+XPESP is formulated similar to a min cost flow problem. Constraint (7) partitions the flow overA(α) to
+exactly one arca∈A(α), Constraint (8) ensures flow conservation on nodes of an expanded line cycle and
+Constraints (9) and (10) are coupling constraints for the transfers between lines.
+For the remainder of this section, we include the following definition and lemma, which we will encounter
+in later chapters:
+Definition 4.1.Denote by
+PIP (XPESP) = conv{(x,z)∈Z X×ZZ|(x,z)satisfies(7)−(14)},
+PLP (XPESP) ={(x,z)∈Q X×QZ|(x,z)satisfies(7)−(12)}
+the polyhedra associated to the integer and linear program for XPESP, respectively.
+Lemma 4.2.The optimal solution value to the linear programming relaxation of XPESP is the weighted
+sum of lower bounds on the activities X
+α∈A(N)
+ωαlα.
+Kinder (2008) proves the lower bound for XPESP to be zero, if the objective function minimizes the
+slack, i.e., the difference of the tensions to the lower bounds on the activities. Lemma 4.2 follows directly
+from that proof.
+Remark 4.3.We useω a =ω α fora∈ A(α)only for convenience. The XPESP model and our later
+developments do work with arbitrary arc weightsω a in the expanded networkD, and can hence model non-
+linear objective functions in terms of the periodic tensions of the activities inNas well.
+5 cXPESP: A Path-based Model
+In contrast to Kinder’s arc-based model, we introduce the new path-based model cXPESP, which provably
+includes more of the problem-inherent structure than PESP and XPESP by exploiting the expanded line
+cycles. This arises to be especially beneficial when dealing with its linear programming relaxation. To that
+end, we introduce the notion of acyclein an expanded line as illustrated in Figure 2.
+Definition 5.1.Letγ L be the line cycle of a lineL∈Lin the event-activity networkNand letc L be the
+corresponding expanded line cycle in the expanded event-activity networkD. We call a closed pathcinc L
+a cycle if|V(c)|=|V(γ L)|. We denote byC L the set of cycles in the expanded line cyclec L for lineL∈L
+and byCthe set of all cyclesC= S
+L∈LCL.
+6
+2
+1
+0
+2
+1
+0
+2
+1
+0
+2
+1
+0
+2
+1
+0
+2
+1
+0
+2
+1
+0
+2
+1
+0
+Figure 2: A cycle (blue) in an expanded line cycle. The closed walk colored in red does not fulfill the
+definition of a cycle due to the cardinality of its node set.
+The goal is again to determine an optimal subgraph of the expanded event-activity network. For each
+lineLand for each possible cyclec∈C L, we introduce a variable
+xc =
+(
+1 if line cyclecis selected,
+0 otherwise.
+The model inherits the variablesz a∈{0,1}for transfer arcsa∈Z(D) from XPESP. Further,τ a andτ c
+denote the duration for each arca= (v[t],w[t ′])∈A(D) and for each cyclec∈C, respectively. The durations
+are computed by
+τa := (t′−t−l a) modT+l a andτ c :=
+X
+a∈c
+τa.
+Note thatτ c is necessarily an integer multiple ofT. As before, we denote the weight of an arca∈A(D) as
+ωa. We further write
+ϑc :=
+X
+a∈A(c)
+ωaτa
+for the weighted duration of a cyclec∈Cwith arc setA(c).
+We define cXPESP to be formulated as
+min
+X
+c∈C
+ϑcxc +
+X
+a∈Z(D)
+ωaτaza cXPESP
+X
+c∈CL
+xc = 1∀L∈L(15)
+X
+c∈C:v[t]∈c
+xc−
+X
+a∈δ+
+A(α)(v[t])
+za = 0∀α= (v,w)∈Z(N),t∈[T] (16)
+X
+c∈C:w[t′]∈c
+xc−
+X
+a∈δ−
+A(α)(w[t′])
+za = 0∀α= (v,w)∈Z(N),t ′∈[T] (17)
+xc≥0∀c∈C(18)
+za≥0∀a∈Z(D) (19)
+xc∈Z∀c∈C(20)
+za∈Z∀a∈Z(D).(21)
+The partitioning constraint (15) ensures the resulting subgraph to include exactly one cycle per line. The
+coupling constraints (16) and (17) describe flow conservation at each node of an expanded line cycle, where
+at least one outgoing arc is a transfer arc, as illustrated in Figure 3. Note that a coupling constraint is
+necessary for each node and pair of lines with a possible transfer. All variables are implicitly binary, since
+eachx c is at most 1 due to Constraint (15) and eachz a is at most 1 due to
+za≤
+X
+a∈δ+
+A(α)(v[t])
+za
+(16)
+=
+X
+c∈C:v[t]∈c
+xc≤
+X
+c∈CL
+xc
+(15)
+= 1,
+7
+v w
+Figure 3: Illustration of the coupling constraints (16) and (17) in cXPESP. The summed values of the
+identically colored arc variables equal the summed values of the correspondingly colored cycle variables.
+Table 1: Comparison of problem sizes.
+no. variables no. constraints
+PESP|A(N)|+|V(N)| O(|A(N)|)
+XPESPO(T 2|A(N)|)O(T(|A(N)|+|V(N)|))
+cXPESPO(T k|L|+T 2|Z(N)|)O(|L|+T|Z(N)|)
+wherea= (v[t],w[t]) andLis the line throughv.
+Definition 5.2.Denote by
+PIP (cXPESP) = conv{(x,z)∈Z C×ZZ|(x,z)satisfies(15)−(21)},
+PLP (cXPESP) ={(x,z)∈Q C×QZ|(x,z)satisfies(15)−(19)}
+the polyhedra associated to the integer program and linear programming relaxation for cXPESP, respectively.
+5.1 Comparison of Problem Size
+The maximal number of variables and constraints across the different models is described in Table 1 depen-
+dent on the size of the event-activity networkN, the periodT, and the line setL. We do not count upper and
+lower bound constraints. The number of nodes in the longest line cycle is denoted byk := maxL∈L|V(CL)|.
+In PESP, there are exactly one variable and two constraints for each activity inA(N), plus the potential
+variables for each event inV(N). XPESP involves one variable for each arc inA(D) as well as one constraint
+for each activityα∈X(N), 2Tconstraints for each activityα∈Z(N), and one constraint for each node
+v[t]∈V(D). In total, we obtain|A(D)|∈O(T 2|A(N)|) variables (see (6)), and
+|X(N)|+ 2T·|Z(N)|+T·|V(N)|∈O(T·(|A(N)|+|V(N)|))
+constraints.
+In cXPESP, there are at mostT k possible cycles in each expanded line cycle for each line inL. We have
+further one variable for each transfer arc in|Z(D)|and|Z(D)|≤T 2·|Z(N)|. There is one constraint for
+each line inLand 2Tconstraints for each activity inZ(N).
+Table 1 shows that XPESP and cXPESP have significantly larger size than PESP. While XPESP has
+the largest number of constraints, cXPESP shows the largest number of variables due to the exponential
+number of possible cycles in an expanded line cycle.
+5.2 Comparison of Solution Polytopes
+The increased number of variables in cXPESP provides a richer structure and we therefore investigate the
+relationship between the linear programming relaxations of PESP, XPESP and cXPESP. Since the solution
+spaces of these three relaxations differ in dimension, statements must be given under linear transformation.
+8
+Definition 5.3.Defineψto be the linear transformation
+ψ:Q X(D)×QZ(D)→Q V(N) ×QA(N)
+cx
+z
+
+7→
+cΠ 0
+P
+
+·
+cx
+z
+
+,
+where
+Π∈Q V(N)×X(D) Π =SR,
+R∈Q V(D)×X(D) Rv,a =
+(
+tifa= (v[t],w[t ′])∈δ +
+X(v),
+0otherwise,
+S∈{0,1} V(N)×V(D) Sv,w =
+(
+1ifw=v[t]for somet,
+0otherwise,
+P∈Q A(N)×A(D) Pα,a =
+(
+0ifa= (v[t],w[t ′])∈A(α)andt≤t ′,
+1otherwise.
+and defineφto be the linear transformation
+φ:Q C×QZ(D)→Q X(D)×QZ(D)
+cx
+z
+
+7→
+ccMC 0
+0I
+
+·
+cx
+z
+
+,
+where
+MC = (mac)a∈X(D),c∈C, m ac =
+(
+1ifa∈c,
+0otherwise.
+Theorem 5.4.The linear transformationsψandφhave the property:
+ψ(φ(PLP (cXPESP)))⊆ψ(P LP (XPESP))⊆P LP (PESP).
+Proof.Proofφ(P LP (cXPESP))⊆P LP (XPESP):
+Let (x◦,z◦)∈P LP (cXPESP). We show (¯x,¯z):=φ(x◦,z◦)∈P LP (XPESP). Note that for anya∈X(D)
+holds
+¯xa =
+X
+c∈C:a∈c
+x◦
+c.(22)
+•(7) Letα∈X(N) be an activity of lineL∈L. Then
+X
+a∈A(α)
+¯xa
+(22)
+=
+X
+a∈A(α)
+X
+c∈C:a∈c
+x◦
+c =
+X
+c∈CL
+x◦
+c
+(15)
+= 1.
+•(8) Letv∈V(D). Then
+X
+a∈δ−
+X(D)(v)
+¯xa
+(22)
+=
+X
+a∈δ−
+X(D)(v)
+X
+c∈C:a∈c
+x◦
+c =
+X
+c∈C:v∈c
+x◦
+c =
+X
+a∈δ+
+X(D)
+X
+c∈C:a∈c
+x◦
+c
+(22)
+=
+X
+a∈δ+
+X(D)(v)
+¯xa.
+•(9) and analogously (10) Letα= (v,w)∈Z(N) andt∈[T]. Then
+X
+a∈δ+
+A(α)(v[t])
+¯za =
+X
+a∈δ+
+A(α)(v[t])
+z◦
+a
+(16)
+=
+X
+c∈C:v[t]∈c
+x◦
+c =
+X
+a∈δ−
+X(v[t])
+X
+c∈C:a∈c
+x◦
+c
+(22)
+=
+X
+a∈δ−
+X(D)(v[t])
+¯xa.
+9
+•(11) Leta∈X(D). Then, for a uniqueL∈L,
+0≤¯xa =
+X
+c∈C:a∈c
+x◦
+c≤
+X
+c∈CL
+x◦
+c
+(15)
+= 1.
+•(12) Leta= (v[t],w[t ′])∈Z(N). Then, for an uniqueL∈L,
+0≤¯za =z◦
+a≤
+X
+a∈δ+
+A((v,w))(v[t])
+z◦
+a
+(16)
+=
+X
+c∈C:v[t]∈c
+x◦
+c≤
+X
+c∈CL
+x◦
+c
+(15)
+= 1.
+The inclusionψ(P LP (XPESP))⊆P LP (PESP) has been proven by Kinder (2008) assumingl α < Tfor all
+α∈A(N).
+Theorem 5.5.The linear transformationsψandφhave the property:
+ψ(φ(PIP (cXPESP))) =ψ(P IP (XPESP)) =P IP (PESP).
+Proof.Proofφ(P IP (cXPESP)) =P IP (XPESP):
+Notice that an integral solution (x◦,z◦)∈Z C×ZZ(D) is mapped to an integral solution (¯x,¯z) =φ(x◦,z◦)∈
+PLP (XPESP)∈Z X(D)×ZZ(D), since the defining matrices have exclusively integer entries. As linear maps
+preserve convex combinations,φ(P IP (cXPESP))⊆P IP (XPESP) holds. For the reverse inclusion, we show
+that the restricted map
+φIP :P IP (cXPESP)→P IP (XPESP)
+is surjective on integer points. Let (¯x,¯z)∈PIP (XPESP)∩(ZX(D)×ZZ(D)) be an integer point. We construct
+(x◦,z◦)∈P IP (cXPESP) such that (¯x,¯z) =φIP (x◦,z◦) by setting
+x◦
+c :=
+(
+1 if ¯x a = 1 for alla∈c,
+0 otherwise, andz ◦
+a := ¯za
+for allc∈Canda∈Z, respectively. Intuitively, ¯xis supported on exactly one cycle per expanded line
+cycle, and we select precisely those cycles forx ◦. It remains to check the formal details.
+First, we show that (x◦,z◦) is indeed an element ofP IP (cXPESP):
+•Constraint (15) can be validated by a proof of contradiction using case distinction to contradict Con-
+straint (7) and Constraint (8).
+•By case distinction, P
+c∈C:v[t]∈cx◦
+c =P
+a∈δ+
+X(v[t]) ¯xa holds fort∈[T] and, therefore, Constraints (16)
+and (17).
+Second, we show that (x◦,z◦) is indeed mapped to (¯x,¯z) by case distinction. Leta∈Z(D).
+•Let ¯xa = 0. Sincex ◦
+c = 0 for allccontaininga, we obtain
+φa(x◦,z◦)a =
+X
+c∈C:a∈c
+x◦
+c = 0 = ¯xa.
+•Let ¯xa = 1. Ifx ◦
+c = 0 for allccontaininga, we obtain a contradiction to the flow conservation
+constraints in XPESP. Ifx ◦
+c = 1 for someccontaininga, thencis uniquely determined. Otherwise,
+Constraint (15) would be violated. Therefore,
+φa(x◦,z◦)a =
+X
+c∈C:a∈c
+x◦
+c = 1 = ¯xa.
+The identityψ(P IP (XPESP)) =P IP (PESP) has been proven by Kinder (2008) assumingl α <Tfor all
+α∈A(N).
+10
+v0 v1
+v2v3
+[1,1]
+[1,1]
+[1,2][1,2]
+(a) PESP: Line graph G.
+2
+1
+0
+2
+1
+0
+2
+1
+0
+2
+1
+0
+1
+3
+1
+6
+(b) XPESP: Solution to LP relaxation.
+2
+1
+0
+2
+1
+0
+2
+1
+0
+2
+1
+0
+c2
+c3
+c1
+(c) cXPESP: Possible cycles.
+Figure 4: Illustration of counterexample in Remark 5.7.
+Corollary 5.6.There is a one-to-one correspondence between the integer solutions of PESP, XPESP and
+cXPESP. In particular, XPESP and cXPESP are correct.
+Proof.Proof While the one-to-one correspondence between the integer solutions of PESP and XPESP has
+been proven by Kinder (2008), the one-to-one correspondence between the integer solutions of XPESP and
+cXPESP follows from Theorem 5.5 by injectivity of the restricted mapφ IP on integer points. Assume for
+the sake of contradiction (x◦
+1,z◦
+1)̸= (x◦
+2,z◦
+2)∈P IP (cXPESP) such that (¯x,¯z) =φIP (x◦
+1,z◦
+1) =φ IP (x◦
+2,z◦
+2).
+For all activitiesα∈X(N), there is exactly one arca∈A(α) with ¯x a = 1. Thus, for all line cyclesC, there
+is exactly one cyclec∈Cincluding those non-zero arcs and hencex ◦
+1c =x◦
+2c = 1. As we must have that
+z◦
+1 =z◦
+2 by definition ofφ IP , we conclude that (x◦
+1,z◦
+1) = (x◦
+2,z◦
+2).
+Remark 5.7.In general,φ(P LP (cXPESP)) =P LP (XPESP)andψ(P LP (XPESP)) =P LP (PESP)do not
+hold. By counterexample: For the first equation, consider the expanded event-activity network in Figure 4
+consisting of a single expanded line cycle with a fixed driving time of1, a turnaround time in[1,2]and period
+T= 3. Consider(¯x,¯z)∈P LP (XPESP)such that
+¯x= (¯xa)a∈A(D),¯x a :=
+(
+1
+3 ifa∈A(α),α∈X(N)driving activity,
+1
+6 ifa∈A(α),α∈X(N)turnaround activity.
+Letc 1,c 2,c 3 denote the possible cycles in the expanded line cycle. We show that there is nox ◦ ∈
+PLP (cXPESP)such thatφ(x ◦) = ¯x. Assume there is such an elementx◦ = (x◦
+c1,x◦
+c2,x◦
+c3)⊤∈P LP (cXPESP).
+Then the following equation must hold, considering the rows corresponding to the arcs(v 0[0],v 1[1])and
+(v1[1],v 2[0]):
+φ
+
+
+cx◦
+c1
+x◦
+c2
+x◦
+c3
+
+ =
+
+
+ccc ...
+0 0 1
+0 0 1
+...
+
+
+·
+
+
+cx◦
+c1
+x◦
+c2
+x◦
+c3
+
+ =
+
+
+c...
+x◦
+c3
+x◦
+c3
+...
+
+
+=
+
+
+c...
+1/3
+1/6
+...
+
+
+=
+
+
+ccc...
+¯x(v0[0],v1[1])
+¯x(v1[1],v2[0])
+...
+
+
+= ¯x.
+This is a contradiction, for example by1/6 =x ◦
+c3 = 1/3. Hence,φ(P LP (cXPESP))̸=P LP (XPESP). A
+counterexample for the second identity is given by Kinder (2008).
+This result shows that the linear programming relaxation of cXPESP can indeed be stronger than the
+linear programming relaxation of XPESP and PESP, while having the same integer solution space. We
+claim that the relaxation of cXPESP, furthermore, gives an advantage for the optimal value. Recall from
+Lemma 4.2 that the optimal value to XPESP is the weighted sum of lower bounds on the activities. This is
+not necessarily the case for cXPESP and we can construct a counterexample.
+Example 5.8.Again, consider the example given in Figure 4. There are three different possible cycles in
+the expanded line cycle and all of them have duration6> P
+a∈A(N)la = 4.
+11
+Remark 5.9.The concatenationφ◦ψof the transformations given in Definition 5.3 can be used to project
+a solution to cXPESP to a corresponding solution to PESP. If one is solely interested in the tensions of the
+projection onto PESP, a single periodic tension for someα∈X(N)is given by
+xα =
+X
+a∈A(α)
+τa·
+ X
+c∈CL:a∈c
+x◦
+c
+!
+and for someα∈Z(N)by
+xα =
+X
+a∈A(α)
+τaz◦
+a.
+5.3 Valid Inequalities
+Since cXPESP includes more of the problem structure than other PESP variants, we show that there exist
+additional valid cuts. The following theorem holds for solutions to cXPESP with a focus on single line cycles.
+Theorem 5.10.Let(x ◦,z◦)∈P LP (cXPESP)and(π,p) =ψ◦φ((x ◦,z◦))∈P LP (PESP). LetT∈Nbe
+a fixed period, letl,u∈Z A be the lower and upper bounds and denote byΓthe set of line cycles in the
+event-activity networkN. Ifxis the tension corresponding to(π,p), then
+x∈
+\
+γ∈Γ
+conv
+
+y∈Z A(N)|l≤y≤u, γTy
+T ∈Z
+
+.
+Proof.Proof
+Letα= (v,w)∈A(N) be an arbitrary activity in the event-activity networkN. Let (x ◦,z◦)∈
+PLP (cXPESP), (¯x,¯z)∈PLP (XPESP) and (π,p)∈P LP (PESP) such that
+(π,p) =ψ((¯x,¯z)) =ψ◦φ((x ◦,z◦)).
+Using the definition of the transformationψ, the periodic tensionxfor an activityαin the given solution
+(π,p) is computed by
+xα =π w−πv +Tp α
+=
+X
+a=(v[t],w[t′])∈A(α)
+t′¯xa−
+X
+a=(v[t],w[t′])∈A(α)
+t¯xa +T·
+X
+a=(v[t],w[t′])∈A(α),t>t′
+¯xa
+=
+X
+a∈A(α)
+βa¯xa (23)
+with
+βa =β (v[t],w[t′]) :=
+(
+t′−t+Tift>t ′,
+t′−totherwise.
+Consider a line cycleγ∈Γ and denote byCthe expansion ofγin the expanded event-activity networkD.
+Then
+(xα)α∈γ
+(23)
+=
+
+ X
+a∈A(α)
+βa¯xa
+
+
+α∈γ
+(16)
+=
+
+ X
+a∈A(α)
+βa
+X
+c∈C:a∈c
+x◦
+c
+
+
+α∈γ
+=
+
+X
+c∈C
+
+ X
+a∈A(α)∩c
+βa
+
+x◦
+c
+
+
+α∈γ
+=
+ X
+c∈C
+yαx◦
+c
+!
+α∈γ
+=
+X
+c∈C
+x◦
+c (yα)α∈γ,
+wherey α :=P
+a∈A(α)∩cβa∈Z≥0. Since P
+c∈Cx◦
+c = 1 due to Constraint (7), it remains to check that the
+vectoryis a feasible periodic tension. Indeed,A(α)∩ccontains a unique arc, and the collection of these
+12
+arcs forα∈γis precisely the arc set ofc. Hencey α∈[l α,uα] and
+γ⊤y
+T = 1
+T
+X
+α∈γ
+X
+a∈A(α)∩c
+βa = 1
+T
+X
+a∈c
+βa∈Z,
+resolving the telescoping sum in the definition ofβ a.
+We use this result to see that some known inequalities are valid for the projection of a cXPESP solution
+to a PESP solution. To that end, we recall the following established results, where eachγis considered to
+be a vector in{0,−1,1} X(N) . The entries in the vector represent if an activity is present in the oriented
+cycle and determine its direction. Decompose the cycle into positive and negative directionsγ=γ +−γ−
+and note thatγ=γ + ifγis a line cycle.
+Lemma 5.11(Odijk 1994).Letγbe an oriented cycle,(π,p)∈P IP (PESP)andxthe corresponding periodic
+tension. Then, the cycle inequality
+γT
++l−γ T
+−u
+T
+
+≤ γTx
+T ≤
+γT
++u−γ T
+−l
+T
+
+is valid.
+Lemma 5.12(Nachtigall 1996).Letγbe an oriented cycle,(π,p)∈P IP (PESP)andxthe corresponding
+periodic tension. Then the change-cycle-inequality
+(T−ξ)γ T
++(x−l) +ξγ T
+−(x−l)≥ξ(T−ξ), ξ= [−γ Tl]T
+is valid.
+Lemma 5.13(Lindner and Liebchen 2020).LetF⊆A,γbe an oriented cycle,(π,p)∈P IP (PESP)andx
+the corresponding periodic tension. Then the flip-cycle inequality
+(T−ξ F )
+X
+a∈A\F:γa=1
+(xa−la) +ξF
+X
+a∈A\F:γa=−1
+(xa−la)
++ξF
+X
+a∈F:γa=1
+(ua−xa) + (T−ξ F )
+X
+a∈F:γa=−1
+(ua−xa)≥ξ F (T−ξ F ),
+where
+ξF =
+
+−
+X
+a∈A\F
+γala−
+X
+a∈F
+γaua
+
+
+T
+is valid.
+The stated Lemmata and Theorem 5.10 yield the following theorem.
+Theorem 5.14.Let(x ◦,z◦)∈P LP (cXPESP)and(π,p) =ψ◦φ((x ◦,z◦))∈P LP (PESP). Denote byΓthe
+set of line cycles in the event-activity networkN. Ifxis the periodic tension corresponding to(π,p), then
+1. the cycle inequality,
+2. the change-cycle-inequality, and
+3. the flip-cycle inequality
+hold for eachγ∈Γ.
+Proof.Proof Letxbe the periodic tension corresponding to (π,p). Theorem 5.10 has an interpretation in
+terms of split inequalities (Cook et al. 1990): It implies thatxsatisfies all split inequalities forP LP (PESP)
+with respect to all split disjunctions given by cycles in Γ. However, split inequalities are the same as flip-cycle
+inequalities (Lindner and Masing 2025, Theorem 3.1), of which the cycle and change-cycle inequalities are
+special cases (Lindner and Liebchen 2020).
+13
+3
+2
+1
+0
+3
+2
+1
+0
+3
+2
+1
+0
+3
+2
+1
+0
+3
+2
+1
+0
+3
+2
+1
+0
+3
+2
+1
+0
+3
+2
+1
+0
+3
+2
+1
+0
+3
+2
+1
+0
+3
+2
+1
+0
+3
+2
+1
+0
+3
+2
+1
+0
+3
+2
+1
+0
+3
+2
+1
+0
+3
+2
+1
+0
+1
+2
+1
+2
+1
+2
+1
+2
+1
+2
+(a) Solution to cXPESP.
+1 0 1
+2
+101
+2
+1 0 1
+2
+101
+2
+1
+(b) Projection onto
+PESP.
+1
+2
+1
+1
+1
+2
+1
+1
+(c) Cycleγin PESP.
+3
+2
+1
+0
+3
+2
+1
+0
+3
+2
+1
+0
+3
+2
+1
+0
+3
+2
+1
+0
+3
+2
+1
+0
+3
+2
+1
+0
+3
+2
+1
+0
+1
+2
+1
+2
+1
+2
+1
+2
+1
+2
+(d) Preimage in cXPESP.
+Figure 5: Counterexample for Theorem 5.10 for arbitrary cycles.
+Remark 5.15.Notice that there are exponentially many flip-cycle inequalities due to the choice ofF⊆
+A(N).
+Theorem 5.14 shows that cXPESP includes an exponential number of cuts and therefore has a large
+benefit over PESP and XPESP. However, the inequalities are only true for line cycles and do not hold for
+arbitrary cycles in general, as is illustrated by the following example.
+Example 5.16.Consider the ongoing two-line example for periodT= 4. Figure 5a shows a possible
+solution to the linear programming relaxation of cXPESP and Figure 5b shows the corresponding projection
+onto PESP with its tensionsx. In Figure 5c we have chosen a cycleγin the event-activity networkNthat
+is not a line cycle and Figure 5d shows the preimage of that cycle under the projection.
+Assume that
+γ⊤x∈conv
+
+y∈Z A(N)|l≤y≤u, γTy
+T ∈Z
+
+.
+Due to the choice of bounds (see Figure 1b) andT= 4, the only feasible periodic tensions arey=lwith
+γ⊤l
+T = 2andy=uwith γ⊤u
+T = 3. However,x α =l α = 2<3 =u α for the turnaround activitiesα, and
+xα =u α = 1>0 =l α for the gray transfer activitiesα, so thatxcannot be a convex combination ofland
+u. We therefore conclude thatxviolates a split inequality forγ, which translates to violating a flip-cycle
+inequality forγ(Lindner and Masing 2025, Theorem 3.1).
+In fact, consider the setFconsisting of the two gray turnaround activities, at whichxis the upper bound
+u. For the flip-cycle inequality with respect toγandF, we findξ F = 2,x α =l α for allα∈A(γ)\Fand
+xα =u α for allα∈F. Note that alsoγ α = 1for allα∈A(γ). The flip-cycle inequality (see Lemma 5.13)
+then reads as
+0 = (4−2)·0 + 2·0≥2(4−2) = 4,
+and is clearly violated.
+A look at the corresponding cXPESP solution in the expanded event-activity networkDreveals that the
+reason is a cycle in the cXPESP solution that includes nodes from the same event at more than one time
+step.
+For the remainder of this section, the focus lies on computing a lower bound for the linear programming
+relaxation of cXPESP. To that end, we consider single line cycles with the help of the so-calledflip polytope.
+Definition 5.17.Denote byxthe (fractional) periodic tension corresponding to(π,p)∈P LP (PESP)and
+byΓthe set of oriented cycles. The flip polytope is defined as
+Pflip ={(π,p)∈P LP (PESP)|xsatisfies the flip inequality forF⊆A,γ∈Γ}.
+14
+1
+1
+33
+(a) PESP IP.
+1
+1
+22
+(b) PESP LP.
+3
+2
+1
+0
+3
+2
+1
+0
+3
+2
+1
+0
+3
+2
+1
+0
+(c) cXPESP LP.
+Figure 6: cXPESP for a single line cycle. For a single line cycle, the objective value of the linear programming
+relaxation of cXPESP equals the objective value of PESP.
+Theorem 5.18(Lindner and Liebchen 2020).Suppose that each activityα∈A(N)is contained in at most
+one (undirected) cycle. ThenP flip =P IP (PESP).
+Theorem 5.18 yields the following result for cXPESP:
+Lemma 5.19.If the event-activity networkNconsists of exactly one line cycle, thenP IP (PESP) =
+ψ(φ(PLP (cXPESP))).
+Proof.Proof For the first inclusion, notice that
+PIP (PESP) =ψ(φ(P IP (cXPESP)))⊆ψ(φ(P LP (cXPESP)))
+due to Theorem 5.5. For the other inclusion, let (π,p)∈ψ(φ(P LP (cXPESP)))⊆P LP (PESP) and letxbe
+the corresponding, (possibly fractional) periodic tension. Denote the unique line cycle ofNbyγ. Then the
+flip inequalities hold forxandγdue to Theorem 5.14. Hence, (π,p)∈P flip per definition and the result is
+a direct consequence of Theorem 5.18.
+Example 5.20.Figure 6 shows an examples for the statement of Lemma 5.19, where the event-activity
+networkNconsists of exactly one line cycle. We setT= 4, the bounds for driving activities are fixed to 1
+and the bounds of turnaround activities are[l α,uα] = [2,3]. An optimal solution to PESP (Figure 6a), its
+linear programming relaxation (Figure 6b) and the linear programming relaxation of cXPESP (Figure 6c)
+are colored in red. We denote them byo(PESP IP),o(PESP LP)ando(cXPESP LP), respectively. It is
+6 =o(PESP LP)<o(PESP IP) =o(cXPESP LP) = 8.
+Lemma 5.19 gives an indication for a bound on the integrality gap for cXPESP:
+Remark 5.21.Note that the optimal objective value of the linear programming relaxation of cXPESP
+decomposes into the contribution of the cycle variables and of the transfer arc variables, and the cycle variables
+can be grouped into the lines. Since the transfer arc variables in cXPESP are modeled identically to XPESP,
+Lemma 4.2 yields
+o⋆(cXPESPLP ) =
+X
+c∈C
+ϑcxc +
+X
+a∈Z
+ωaτaza≥
+X
+L∈L
+X
+c∈CL
+ϑcxc +
+X
+α∈Z(N)
+ωαlα.
+By Lemma 5.19, the optimal value to the problem restricted toL∈ Lcoincides with the optimal value
+of its integer solution. Denote byo(cXPESP IP )L the optimal value of the restricted problem. Note that
+o⋆(cXPESPLP )does not have to include the optimal solution for each individual line. Insteado ⋆(cXPESPLP )
+is bounded by them from below such that
+o⋆(cXPESPIP )≥o ⋆(cXPESPLP )≥
+X
+L∈L
+o(cXPESPIP )L +
+X
+α∈Z(N)
+ωαlα.
+15
+✂
+ˆv
+2
+1
+0
+2
+1
+0
+2
+1
+0
+2
+1
+0
+2
+1
+0
+2
+1
+0
+2
+1
+0
+2
+1
+0
+(a)
+ˆv
+2
+1
+0
+ˆv′
+2
+1
+0
+2
+1
+0
+2
+1
+0
+2
+1
+0
+2
+1
+0
+2
+1
+0
+2
+1
+0
+2
+1
+0
+(b)
+Figure 7: Cutting a graph at an arbitrary event.
+5.4 Column Generation
+Solving an integer program typically starts by solving the linear programming relaxation. While we have
+shown in this section that the linear programming relaxation is stronger in cXPESP in comparion to PESP
+and XPESP, the disadvantage of the introduced model lies in the increased number of variables. We deal
+with this increased size through the use of column generation. In the following, we discuss the pricing
+problems for the line cycle variablesx c and the transfer arc variablesz a.
+By theprimal program, we denote the linear programming relaxation of cXPESP, that is, cXPESP
+without the integer constraints (20) and (21). For thedual program, we introduce a dual variableµ l for each
+partitioning constraint (15), that is, for eachl∈L. For each coupling constraint (16) at a transfer activity
+(v,w)∈Z(N) andt∈[T] introduce a dual variableν v[t],w. For each coupling constraint (17) at a transfer
+activity (v,w)∈Z(N) andt ′∈[T] introduce a dual variableρ v,w[t′]. The dual program then is
+max
+X
+L∈L
+µL dual
+µL +
+X
+u∈δ+
+Z(N) (v)
+X
+v[t]∈c
+νv[t],u +
+X
+u∈δ−
+Z(N) (w)
+X
+w[t′]∈c
+ρu,w[t′]≤ϑ c ∀c∈C L,∀L∈L(24)
+−νv[t],w−ρv,w[t′]≤ω aτa ∀a= (v[t],w[t ′]).(25)
+5.4.1 Pricing cycle variables
+The aim is to find a cycle that violates constraint (24), i.e., to findc∈Csuch that
+µL >ϑ c−
+X
+u∈δ+
+Z(N) (v)
+X
+v[t]∈c
+νv[t],u−
+X
+u∈δ−
+Z(N) (w)
+X
+w[t′]∈c
+ρu,w[t′].
+This could be solved for eachL∈Lindividually by solving
+min
+c∈CL
+ϑc−
+X
+u∈δ+
+Z(N) (v)
+X
+v[t]∈c
+νv[t],u−
+X
+u∈δ−
+Z(N) (w)
+X
+w[t′]∈c
+ρu,w[t′] (26)
+and checking if the optimal value is smaller thanµ L.
+Lemma 5.22.The pricing problem for a cycle variablex c in the expanded line cycle of a given lineLin
+cXPESP is a set ofTshortest path problems in an acyclic graph.
+Proof.Proof LetLbe a line inG. The aim is to find new cycles in the expanded line cycle ofL. Recall
+cycles to be of fixed length to avoid closed paths that pass the same event more than once, compare Figure 2.
+We avoid the longer closed paths by cutting the expanded line cycles: Choose an arbitrary event ˆv∈V(N),
+16
+duplicate all nodes ˆv[t] fort∈[T], denote them by ˆv[t]′, and thereby cut the expanded line cycle as depicted
+in Figure 7. The resulting graphC L,ˆvis acyclic.
+For each arca= (v[t],w[t ′]) in the subgraphC L of the expanded event-activity networkD, define the
+reduced arc cost as
+ca :=ω aτa−
+X
+u∈δ+
+Z(N) (v)
+νv[t],u−
+X
+u∈δ−
+Z(N) (w)
+ρu,w[t′],
+which represents the objective in (26) restricted to each arc of a cycle. Using the reduced arc costs ca for
+eacha∈X(C L) as weight, we can find a cycle passing throughv[t] for somet∈[T] by solving a shortest
+path problem inC L,ˆvwith ˆv[t] as source and ˆv′[t] as target. Since we want to check the cycles for each
+t∈[T], we need to solveTshortest path problems per line.
+SinceC L,ˆvis acyclic, we can apply topological search to find shortest paths, and hence solve the pricing
+problem for line cycles of lineLwithin a time complexity of
+O(T·(|V(C L,ˆv)|+|A(C L,ˆv)|)) =O(T·|A(C L)|).
+5.4.2 Pricing for transfer variables
+The aim is to find a transfer arc, that violates Constraint (25), i.e. finda= (v[t],w[t ′])∈Zsuch that
+−νv[t],w−ρv,w[t′] >ω aτa.
+This could be solved by
+min
+a=(v[t],w[t′])
+ωaτa +νv[t],w +ρv,w[t′],
+which could be simply approached by enumerating theT·(u α−lα modT) arcs per transfer activityα∈
+Z(N). This sums up toT· P
+α∈Z(N) (uα−l α modT), so that there are in totalO(T 2) many arcs to
+enumerate for each transfer activity.
+6 cXPESP w: Linearizing the Number of Expanded Transfer Arcs
+While cXPESP has beneficial theoretical properties, one of its drawbacks is that each transfer activity
+α∈Z(N) produces up toT 2 expanded transfer arcs inZ(D). We therefore formulate a variation of
+cXPESP, called cXPESPw, that only introducesTtransfer arcs, at the cost of introducingTadditional
+waiting arcs, that link departure nodes. This has already been suggested by Bornd¨ orfer et al. (2017).
+2
+1
+0
+2
+1
+0
+(a) The standard expanded event-activity network at
+a transfer activity, withT 2 = 9 expanded transfer arcs
+in blue.
+2
+1
+0
+2
+1
+0
+(b) The network at a transfer activityαwithl α = 1
+for the waiting arc transfer model. TheT= 3 transfer
+arcs are blue, theT= 3 waiting arcs are orange.
+Figure 8: Graph structure for different transfer models, visualized forT= 3.
+The idea is visualized in Figure 8. For each transfer activityα= (v,w)∈Z(N) in the PESP instance,
+we only construct theTexpanded arcs (v[t],w[(t+l α) modT]) fort∈[T]. To model that a transfer activity
+17
+might take longer than its lower bound, we add waiting arcs (w[t],w[(t+ 1) modT]) fort∈[T] that allow
+waiting at the expanded departure nodes. We setτ a := 1 andω a :=τ α for each waiting arcaarising from a
+transfer activityα. This way, we can model a transfer fromvtowat timetof durationℓ α +kby a path
+comprised of the expanded transfer arc (v[t],w[t+l α]), and thekwaiting arcs
+(w[t+l α],w[t+l α + 1]),...,(w[t+l α +k−1],w[t+l α +k]).
+We omit the moduloTexpressions in the time indices for better readability. We denote the union of the
+set of reduced transfer activities and the set of waiting arcs byZ w(D). The modified model, that we call
+cXPESPw, is as follows:
+min
+X
+c∈C
+ωcτcxc +
+X
+a∈Zw(D)
+ωaτaza cXPESPw
+X
+c∈CL
+xc = 1∀L∈L(27)
+X
+c:v[t]∈c
+xc−z (v[t],w[t]) = 0∀α= (v,w)∈Z(N),t∈[T] (28)
+X
+c:w[t]∈c
+xc +z (w[t],w[t+1])−z (w[t−1],w[t])−z (v[t−lα],w[t]) = 0∀α= (v,w)∈Z(N),t∈[T] (29)
+T−1X
+t=0
+zw[t],w[t+1]≤u α−lα ∀α= (v,w)∈Z(N) (30)
+xc≥0 ∀c∈C(31)
+za≥0∀a∈Z w(D) (32)
+xc∈Z ∀c∈C(33)
+za∈Z∀a∈Z w(D).(34)
+Comparing to the cXPESP model, we can replace the sum over the transfer arcs in (16) by a single variable
+to obtain (28). Constraint (29) ensures flow conservation, replacing (17). The constraint (30) ensures that
+transferring and waiting do not exceed the upper bounduα of the original transfer activityα. This constraint
+can be removed wheneverαis free, i.e.,u α−lα≥T−1. In this case, we obtain an equally strong linear
+programming relaxation:
+Theorem 6.1.Leto(cXPESP LP)ando(cXPESP w LP)denote the optimal values of the LP relaxations
+of cXPESP and cXPESP w, respectively. Theno(cXPESP LP)≥o(cXPESP w LP)and equality holds if all
+transfer activities are free.
+Proof.Proof For a given transfer activityα= (v,w)∈Z(N), we consider the expanded transfer subgraph
+as a flow network: Eachv[t] represents a source andw[t ′] a sink, so that thez-variables describe a multi-
+commodity flow.
+Now let (x,z)∈P LP(cXPESP) be optimal. To construct a point ofP LP(cXPESPw), the polyhedron
+associated to the LP relaxation of cXPESPw, we proceed as follows: We leavexunchanged. For all transfer
+arcsa= (v[t],w[t ′])∈Z(D)\Z w(D), we addz a units of flow on thev[t]-w[t ′]-path consisting of the
+transfer arc (v[t],w[t+l α]) and thew[t+l α]-w[t′]-path alongτ a−lα waiting arcs. This procedure leaves
+the objective value unchanged, conserves the flow (28) and (29), and adheres to upper bounds (30). We
+concludeo(cXPESP LP)≥o(cXPESP w LP).
+To prove equality whenαis free, let (x w,zw)∈P LP(cXPESPw) be optimal. We construct (x,z)∈
+PLP(cXPESP) with the same objective value. We apply flow decomposition toz w. As (x w,zw) is optimal,
+we can assume that this decomposition contains no cycles, but onlyv[t]-w[t ′] paths. For each of these
+paths, we add its amount of flow to the value ofz v[t],w[t′]. We can guarantee that the expanded transfer arc
+(v[t],w[t′]) exists, sinceαis free. Again, the objective value is not modified by this procedure.
+Remark 6.2.In the context of column generation, the pricing problem for the cycle variables remains
+unchanged, and can be solved with the same strategies as described in Section 5.4.1.
+18
+7 cXTTP: Integrated Periodic Timetabling and Passenger Rout-
+ing
+Since timetabling and passenger routing affect each other in the process of optimizing public transport, we
+will apply the integration of timetabling and passenger routing to cXPESP in this section.
+7.1 Model Description
+We first recall PESP and XPESP with integrated passenger routing. Given a graph (V,A) anorigin-
+destination-matrix (OD-matrix)is aV×V-matrix (d st)(s,t)∈V×V , whered st is a non-negative integer that
+describes the demand from nodesto nodet. AnOD-pairis a tuple of nodes (s,t)∈V×Vsuch thatd st >0.
+We denote the set of OD-pairs byOD. Furthermore,P st denotes the set of possible paths between nodess
+andt. Note that it is not always clear which line is taken by a passenger traveling from a starting location
+sof an OD-pair. It is, therefore, recommended to add artificial nodesv s andv t and corresponding arcs to
+the underlying network for possible OD-pair nodes.
+In addition to the variables in PESP and XPESP, we introduce for each (s,t)∈ODand for eachs-t-path
+p∈P st the variableyp∈Q +, representing the passenger flow on pathp. For PESP with integrated passenger
+routing, we use a mixed integer programming formulation inspired by Bornd¨ orfer et al. (2017):
+min
+X
+st∈OD
+X
+p∈Pst
+X
+a=(v,w)∈p
+dstypωa(πw−πv +Tp a) TTP
+πw−πv +Tp a≥l a ∀a= (v,w)∈A
+πw−πv +Tp a≤u a ∀a= (v,w)∈A
+0≤π v≤T−1∀v∈V
+πv∈Z∀v∈V
+pa∈Z∀a∈A
+X
+p∈Pst
+yp = 1∀(s,t)∈OD(35)
+yp≥0∀p∈P st,∀(s,t)∈OD.
+This mixed integer program is called TTP as suggested in Bornd¨ orfer et al. (2017), where also another
+formulation based on cycle bases is introduced. Here we use a formulation that is more similar to the PESP
+version we used before. In addition to the known constraints from PESP, we add Constraint (35) to model
+a total passenger flow of one from nodesto nodet. Note that the objective of TTP is not linear.
+Now denote for each pathp∈P st byτ p =P
+a∈pτa its duration. For XPESP with integrated passenger
+routing (XTTP), we use the formulation based on Bornd¨ orfer et al. (2017):
+min
+X
+st∈OD
+X
+p∈Pst
+dstτpyp +
+X
+a∈X(D)
+ωaτaxa XTTP
+X
+a∈A(α)
+xa = 1∀α∈X(D) (36)
+X
+a∈δ−
+X(v)
+xa−
+X
+a∈δ+
+X(v)
+xa = 0∀v∈V(D) (37)
+xa−
+X
+p∈Pst:a∈p
+yp≥0∀(s,t)∈OD,∀a∈X(D) (38)
+X
+p∈Pst
+yp = 1∀(s,t)∈OD(39)
+0≤x a≤1∀a∈X(D) (40)
+xa∈Z∀a∈X(D) (41)
+yp≥0∀p∈P st,∀(s,t)∈OD.(42)
+19
+In contrast to the formulation in Bornd¨ orfer et al. (2017), we omit the transfer arcs, since the relevant
+transfers are already included in the passenger paths. Furthermore, we want to optimize not only the
+passenger flow variables but additionally the duration on the line cycles. We therefore add the arc variables
+to the objective. Moreover, we add a coupling Constraint (38), such that there can be passenger flow on an
+arc only if the arc belongs to the subgraph of the solution.
+The approach of integrating passenger routing can be transferred to cXPESP. Then we call cXPESP with
+integrated passenger routing cXTTP defined by the following mixed integer programming formulation:
+min
+X
+st∈D
+X
+p∈Pst
+dstτpyp +
+X
+c∈C
+ϑcxc cXTTP
+X
+c∈CL
+xc = 1∀L∈L(43)
+X
+p∈Pst
+yp = 1∀(s,t)∈OD(44)
+X
+c∈C:a∈c
+xc−
+X
+p∈Pst:a∈p
+yp≥0∀a∈X(D),∀(s,t)∈OD(45)
+xc≥0∀c∈C(46)
+yp≥0∀p∈P st,∀(s,t)∈OD(47)
+xc∈Z∀c∈C.(48)
+Constraints (43) is inherited from cXPESP. Constraint (44) is a partitioning constraint that defines the
+total flow between the nodes of an OD-pair to be one. The aim of Constraint (45) is again a coupling
+between variables. There should only be a positive passenger flow on an arc if the arc is part of the resulting
+subgraph. We want to minimize the duration both of passenger paths and of cycles. Notice that we omit
+again the transfer variables, but a minimization of path durations automatically is a minimization of transfer
+durations. Thus, we obtain a comparability of the objectives of XTTP and cXTTP.
+Remark 7.1.Relaxing the integrality constraints in the TTP model yields a quadratic program, whose
+optimal objective value is always the weighted sum taken over all OD-pairs(s,t)∈OD, where each summand
+is obtained as demandd st times the cost of a shortests-t-path w.r.t. the lower boundsl. Since cXTTP inherits
+the cycle variables from cXPESP, we expect by Example 5.8 better LP relaxations as well.
+7.2 Comparison of Solution Polytopes
+Since the objective of TTP is not linear, we restrict the comparison between the integrated models to XTTP
+and cXTTP.
+Definition 7.2.Denote by
+PMIP (XTTP) = conv{(x,y)∈Z X(D)×QP|(x,y)satisfies(36)−(42)},
+PLP (XTTP) ={(x,y)∈Q X(D)×QP|(x,y)satisfies(36)−(40),(42)},
+PMIP (cXTTP) = conv{(x,y)∈Z C×QP|(x,y)satisfies(43)−(48)},
+PLP (cXTTP) ={(x,y)∈Q C×QP|(x,y)satisfies(43)−(47)}
+the solution spaces of the integer program and linear program relaxation for TTP, XTTP and cXTTP. Define
+the linear transformation
+ϕ:Q C×QP→Q X(D)×QP
+cx
+y
+
+7→
+ccMC 0
+0I
+
+·
+cx
+y
+
+,
+where
+MC = (mac)a∈X(D),c∈C, m ac =
+(
+1ifa∈c,
+0otherwise.
+20
+As for cXPESP, the following theorem shows that cXTTP has a tighter linear programming relaxation
+as XTTP.
+Theorem 7.3.The linear transformationϕhas the property:
+ϕ(PMIP (cXTTP)) =P MIP (XTTP),
+ϕ(PLP (cXTTP))⊆P LP (XTTP).
+Proof.Proofϕ(P LP (cXTTP))⊆P LP (XTTP):
+Let (x◦,y◦)∈P LP (cXTTP). We show that (¯x,¯y) =ϕ(x◦,y◦)∈P LP (XTTP). Note that this transformation
+equals the transformation in Definition 5.3 when both are restricted toQ C. Thus, Constraints (36), (37),
+and (40) are already proven. Furthermore,ϕrestricted toQ P is the identity and, hence, Constraints (39)
+and (42) hold. It remains to show Constraint (38): Leta∈X(D) and (s,t)∈OD. Then
+¯xa =
+X
+c∈C:a∈c
+x◦
+c
+(45)
+≥
+X
+p∈Pst:a∈p
+y◦
+p =
+X
+p∈Pst:a∈p
+¯yp.
+ϕ(PMIP (cXTTP)) =P MIP (XTTP) follows from the proof of Theorem 5.5.
+Remark 7.4.In general, the inclusion in Theorem 7.3 is not an equality. Consider again the example in
+Remark 5.7, where the set of OD-pairs is empty.
+7.3 Column Generation
+The advantage of cXTTP in comparison to XTTP lies in its possibly tighter linear programming relaxation.
+As for cXPESP, this is again rooted in the richer structure of the formulation, which includes information
+about the lines. However, the same disadvantage appears in the huge amount of cycle variables. Hence, here
+too, we consider column generation to deal with the large number of variables.
+Consider theprimal programto be cXTTP with relaxed integrality constraint, that is, omit Con-
+straints (48). For thedual program, we introduce for eachL∈La dual variableµ L, for (s,t)∈ODa
+dual variableνst and for each (s,t)∈ODanda∈Xa dual variableρ st
+a . Then the dual linear program reads
+max
+X
+L∈L
+µL +
+X
+(s,t)∈OD
+νst dual
+µL +
+X
+(s,t)∈OD
+X
+a∈c
+ρst
+a ≤ϑ c ∀c∈C L,∀L∈L(49)
+νst−
+X
+a∈p
+ρst
+a ≤d stτp ∀p∈P st,∀(s,t)∈OD(50)
+ρst
+a ≥0∀a∈X,∀(s,t)∈OD.
+7.3.1 Pricing Cycle Variables
+For pricing cycle variables, find a cycle that violates Constraint (49), that is, findc∈Csuch that
+µL >ϑ c−
+X
+(s,t)∈OD
+X
+a∈c
+ρst
+a.
+This can be solved for eachLindividually by
+min
+c∈CL
+ϑc−
+X
+(s,t)∈OD
+X
+a∈c
+ρst
+a
+and checking if the minimal value is smaller thanµ L. Define for each arcain the subgraphC L the reduced
+costs by
+ca :=ω aτa−
+X
+(s,t)∈OD
+ρst
+a.
+21
+Then the pricing problem can be solved as a sequence ofTshortest path problems on a directed acyclic
+graph as in Lemma 5.22.
+7.3.2 Pricing Passenger Flow Variables
+For pricing passenger flow variables, find a passenger flow path that violates Constraint (50), that is, find a
+pathpsuch that
+νst >d s,tτp +
+X
+a∈p
+ρst
+a,
+which could be solved for each (s,t)∈Dindividually by
+min
+p∈Ps,t
+ds,tτp +
+X
+a∈p
+ρst
+a.
+Note thatsandtare determined byp∈P. Then define for each arca∈pthe reduced costs by
+ca :=d stτa +ρst
+a.
+This is again a shortest path problem, but with the disadvantage that solving the problem for each (s,t)∈OD
+still involves the whole expanded event-activity network, in contrast to the pricing of cycle variables, where
+the problem only makes use of an acyclic subgraph. As the reduced costs are non-negative, the shortest path
+problem can be solved by the Dijkstra algorithm with a time complexity ofO(|V(D)|log|V(D)|+|A(D)|).
+Observe that, different from the cycle variables, it is not necessary to solve the pricing problem for each
+t∈[T].
+8 Computational Experiments
+In this section, we will assess the computational power of the optimization models presented in Section 5
+and Section 7. We will first describe our instances in Section 8.1, then describe our experimental setup in
+Section 8.2, and finally evaluate the cXPESP and cXTTP models in Section 8.3.
+8.1 Instances
+We consider four sets of instances:2linecross,3berlin,berlin, andR1L1. The instance 2linecross is a toy
+instance with 2 lines. The instances 3berlin and berlin are derived from the Berlin subway network, where
+3berlin is a restriction to 3 lines, and berlin is the full network. For 2linecross and 3berlin, we consider
+varying period times from 5 to 60, and for berlin, there is a version withT= 5 and one withT= 10.
+Finally, the R1L1 instances are subinstances of the smallest PESPlib instance, comprising 1, 2, 5, and 10
+lines according to the sorting procedure described in Lindner and Liebchen (2023). We consider the R1L1
+instances with their original period timeT= 60. The line networks of the instances are depicted in Figure 9,
+and some characteristics are collected in Table 2.
+We finally remark that all considered instances have exclusively free transfer activities, so that the LP
+relaxations of cXPESP and cXPESPw will have the same optimal values by Theorem 6.1.
+8.2 Experimental Setup
+We have implemented our new models cXPESP, cXPESPw, and cXTTP inside the ConcurrentPESP frame-
+work (Bornd¨ orfer et al. 2020), which already features various PESP models, heuristics, and preprocessing
+techniques. To our time-expanded models, we apply the following two preprocessing steps:
+•The inherent symmetry of periodic timetables allows to fix a single eventv∈V(N) to timeπ v = 0
+(see, e.g., Liebchen 2006). We choose an eventvof maximum degree inN, create only the expanded
+nodev[0], and deletev[t] for allt∈{1,...,T−1}.
+22
+21 3
+4
+5
+(a) 2linecross
+Krumme Lanke Rathaus Steglitz Alt Mariendorf
+Spichernstr Hallesches Tor Warschauer Str
+Leopoldplatz
+Alt Tegel
+Osloer Str
+9
+11
+2
+13
+12
+13
+19
+12 9
+(b) 3berlin
+K Rz Mf R
+Sn
+U H
+Mi
+UD A
+PA
+H¨ o
+Me
+WA
+Lp
+Tg
+WI
+Ol
+Kf
+ZBmRl
+RSp
+Wt N
+Bp
+Ip
+G
+HBF
+M Kb
+Hp
+HMS
+Fp Be
+7
+2
+1
+2
+9
+2
+13
+8
+2
+2
+2
+11
+16
+3
+3
+2 4 1 2 4 51 1 2 4
+1 2 4 5
+3
+3
+11
+11
+6
+4
+4
+3344
+11
+9
+5
+41
+3
+4
+10
+17
+5
+3
+2
+6
+2
+5
+17
+(c) berlin
+2
+3456
+12
+13
+14
+15
+16
+17
+18
+19
+20 21
+22
+23 24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+37
+38
+39
+40
+41
+42
+43
+44
+45
+47
+51
+56
+57 58
+61 62 63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+79
+80
+81
+82
+86
+88
+89
+90
+95
+96
+9899
+100 101
+102
+103
+104
+105
+106
+107
+108
+111112
+114
+115
+116
+117
+118
+119
+120
+122
+123
+124
+125
+126
+127
+128
+129
+130
+136
+137
+138
+139
+140
+150
+155
+163
+164
+165
+166
+181
+182
+183
+184
+185
+186
+187
+188
+189
+190
+193
+204
+205
+206
+212
+213
+214
+215
+216
+238
+239
+240
+241
+242
+243
+244
+246
+247
+248
+249
+250 (d) R1L1-10
+Figure 9: Line networks of the instances.
+23
+Table 2: Instance characteristics
+Line NetworkG Event-Activity NetworkN Expanded NetworkD
+Instance Period Lines Stations Events Activities Nodes Arcs Arcs w
+T |L| |V(G)| |V(N)| |A(N)| |V(D)| |A(D)| |A(D)|
+2linecross 5
+2 5 8 16
+40 360 200
+2linecross 10 80 1320 600
+2linecross 15 120 2880 1200
+2linecross 20 160 5040 2000
+2linecross 30 240 11160 4200
+2linecross 40 320 19680 7200
+2linecross 50 400 30600 11000
+2linecross 60 480 43920 15600
+3berlin 5
+3 9 36 60
+120 960 480
+3berlin 10 240 3420 1260
+3berlin 15 360 7380 2340
+3berlin 20 480 12840 3720
+3berlin 30 720 28260 7380
+3berlin 40 960 49680 12240
+3berlin 50 1200 77100 18300
+3berlin 60 1440 110520 25560
+berlin 5 9 35 220 502 960 9290 3650
+berlin 10 1920 33580 8200
+R1L1-1 60 1 26 100 100 120 3600 3600
+R1L1-2 60 2 43 172 183 900 63180 24240
+R1L1-5 60 5 79 360 424 4920 302400 75840
+R1L1-10 60 10 139 718 1013 13080 1014660 189840
+•Before building the expanded network, we contract all events of degree 2 inN. For baseline PESP, this
+leads to an objective function which is only piecewise linear (see, e.g., Goerigk and Liebchen 2017).
+However, the time expansion provides a linearization, cf. Remark 4.3, so that the contraction is exact.
+Due to the size of the time-expanded models (cf. Table 2), we resort to column generation. As we want
+to have a full and flexible control of the column generation process, we choose SCIP 8.0.3 (Bestuzheva et al.
+2021) as branch-cut-and-price engine, with Gurobi 10 (Gurobi Optimization, LLC 2024) as underlying LP
+solver. The pricing problem for cycle variables is delegated to a custom implementation that uses topological
+search on directed acyclic graphs as described in Section 5.4.1, while for the transfer arc variables, we resort
+to SCIP’s built-in variable pricer. We enhance the column generation process by a dual smoothing technique
+using stabilization centers along the lines of Pessoa et al. (2010).
+Concerning passenger routing within the cXTTP model, we restrict ourselves to the two smallest instance
+sets2linecrossand3berlin. For each set, we generate a dense random OD-matrix, resulting in 20 and 72
+OD-pairs, respectively. We again fix a single eventvto timeπ v = 0. For the passenger paths, for each
+OD-pair (s,t), we first enumerate all paths on the original event-activity networkNthat can potentially be
+a shortest path (Karasan et al. 2001, Proposition 2.3; Masing et al. 2025, Theorem 5). We then expand these
+paths toD, and use the union of all these paths as a routing graph for passengers fromstot, implicitly
+defining the setPst. The pricing routine for the passenger path variablesy p (cf. Section 7.3.2) is implemented
+using Dijkstra’s algorithm on the corresponding routing graph. In each pricing round, we first price cycles
+as for cXPESP, and then paths for each OD-pair.
+All experiments are run on an Intel Xeon E3-1270 v6 CPU running at 3.8 GHz with 32 GB RAM.
+8.3 Results
+Quality of the LP relaxation.We first evaluate the integrality gap of cXPESP by comparing the LP
+relaxation of cXPESP to the optimal objective value of the integer program, the latter being the same as
+24
+Table 3: Optimal objective values in terms of weighted slack for the LP relaxation of the cXPESP model,
+the IP, and the closed gap. The instancesberlin(forT= 10) andR1L1-10could not be solved to optimality
+within 24 hours, and the best dual and primal bounds are given as an interval.
+InstanceTWeighted slack (cxPESP-LP) Weighted slack (IP) Closed gap [%]
+2linecross 5 4.00 4 100.00
+2linecross 10 17.00 24 70.83
+2linecross 15 34.13 44 77.57
+2linecross 20 51.33 64 80.20
+2linecross 30 86.18 104 82.87
+2linecross 40 121.13 144 84.12
+2linecross 50 156.10 184 84.84
+2linecross 60 191.08 224 85.30
+3berlin 5 31.67 45 70.38
+3berlin 10 77.00 106 72.64
+3berlin 15 135.24 144 93.92
+3berlin 20 182.40 300 60.80
+3berlin 30 309.70 392 79.01
+3berlin 40 389.33 568 68.54
+3berlin 50 534.50 902 59.26
+3berlin 60 684.78 1064 64.36
+berlin 5 68.80 459 14.99
+berlin 10 156.40 [1262, 1369] [11.42, 12.39]
+R1L1-1 60 0.00 0 –
+R1L1-2 60 120057.00 159586 75.23
+R1L1-5 60 627475.00 1601566 39.18
+R1L1-10 60 1707740.90 [6460165, 6963841] [24.52, 26.43]
+for the standard PESP model. Instead of the weighted periodic tensionsω Tx, we measure the gap in terms
+of weighted periodic slacksω T (x−l) by subtracting the sum of weighted lower bounds of all activities in
+N, so that the LP relaxations of both the standard PESP model and the XPESP model have an optimal
+objective value of 0 (cf. Lemma 4.2). Table 3 shows that the cXPESP formulation is indeed able to close a
+significant amount of the integrality gap. The closed gap is stable across different periods, but decreases for
+larger instances.
+Computation times and pricing statistics.Having obtained a convincing quality of the LP relaxations,
+we now turn to a quantitative evaluation of computation times and the column generation process, comparing
+the pure cXPESP model, the slimmer cXPESPw reformulation, and cXPESPw with additional stabilization.
+Table 4 shows for each instance the number of pricing rounds, the total number of added cycle variablesx c,
+the total time spent in pricing, and the total computation time for solving the LP at the root node. We
+have experimented with several stabilization factorsζ∈(0,1], using convex combinations of the current dual
+solution with a weight ofζand a stability center with a weight of 1−ζ, so thatζ= 1 corresponds to no
+stabilization. In Table 4, we indicate the best performing value forζin terms of total computation time.
+Indeed, the cXPESPw model requires much less variables, which has a very positive impact on computation
+times in comparison to cXPESP, while the pricing effort is comparable. The number of priced variables
+first of all does not explode, and can be significantly reduced with stabilization techniques. For the larger
+instances, pricing is not the bottleneck, but solving the LP is, and stabilization is indispensable to obtain
+a solution within a reasonable amount of time at all. However, a good stabilization factor seems hard to
+predict.
+25
+Table 4: Pricing statistics. Depicted are the number of pricing rounds, number of priced cycle variables, total pricing time and total computation
+time for the LP relaxations of cXPESP, cXPESP w and cXPESPw with best performing stabilization factorζ.
+cXPESP-LP cXPESP w-LP cXPESP w-LP with stabilization
+InstanceT Rounds Cycles Pricing [s] Total [s] Rounds Cycles Pricing [s] Total [s] Rounds Cycles Pricing [s] Total [s] Factor
+2linecross 5 6 27 0.014 0.113 5 32 0.015 0.063 5 32 0.015 0.063 1.0
+2linecross 10 16 63 0.004 0.046 10 52 0.028 0.080 12 39 0.025 0.073 0.5
+2linecross 15 20 112 0.027 0.079 17 152 0.050 0.123 17 152 0.050 0.123 1.0
+2linecross 20 22 255 0.054 0.118 21 265 0.090 0.173 23 247 0.097 0.171 0.7
+2linecross 30 38 592 0.270 0.473 37 603 0.317 0.440 32 412 0.288 0.387 0.9
+2linecross 40 49 460 0.710 1.093 47 860 0.742 0.885 47 473 0.725 0.845 0.4
+2linecross 50 57 697 1.536 2.238 59 1235 1.608 1.875 55 784 1.473 1.685 0.9
+2linecross 60 74 953 3.330 4.550 67 1382 2.927 3.167 62 1285 2.774 3.016 0.8
+3berlin 5 31 200 0.020 0.107 34 242 0.078 0.228 24 195 0.061 0.176 0.9
+3berlin 10 44 547 0.088 0.474 48 577 0.158 0.475 37 463 0.145 0.386 0.6
+3berlin 15 51 702 0.234 1.263 46 729 0.281 0.652 40 696 0.262 0.600 0.9
+3berlin 20 76 1564 0.661 4.088 108 1747 1.045 2.590 65 1050 0.675 1.595 0.3
+3berlin 30 75 2682 1.705 11.406 67 2311 1.586 3.426 64 1767 1.553 2.956 0.3
+3berlin 40 95 3736 4.214 30.458 82 3541 3.549 7.313 71 3143 3.210 6.441 0.8
+3berlin 50 118 7034 9.288 65.237 132 7813 9.900 26.213 87 5877 6.784 15.281 0.3
+3berlin 60 132 8131 16.598 122.47 135 8015 16.523 32.015 105 7210 13.054 24.421 0.8
+berlin 5 448 7430 3.231 212.201 413 7044 3.004 123.391 239 1360 1.835 19.232 0.01
+berlin 10 192 8575 4.424 2200.058 355 10924 7.947 1122.544 242 3962 5.999 253.817 0.05
+R1L1-1 60 0 0 0.000 0.075 0 0 0.000 0.055 0 0 0.000 0.055 1.0
+R1L1-2 60 25 520 3.130 3.805 55 1480 7.544 9.572 55 1480 7.544 9.572 1.0
+R1L1-5 60 125 27253 85.557 2189.128 143 24821 98.305 205.493 120 20614 84.523 144.486 0.2
+R1L1-10 60 – – –≥24h – – –≥24h 321 117934 696.124 17000.746 0.5
+26
+Branch-cut-price.Beyond LP relaxations, we attempt to solve cXPESP w as an integer program using
+column generation. We compare cXPESP w (with stabilization) to the standard incidence-based integer
+programming formulation of PESP as presented in Section 3, and to the common cycle-based formulation
+using a fundamental cycle basis from a minimum spanning tree (see, e.g., Nachtigall 1998 and Liebchen
+2006). The PESP models are solved with SCIP using default settings, still with Gurobi as LP solver.
+Table 5 collects the total running time and the number of nodes of the branch-and-bound tree for cXPESPw
+and the two compact PESP formulations. For cXPESP w, we also list the total number of pricing rounds,
+the total number of added cycle variables, and the total pricing time, summed over all branch-and-bound
+nodes. The upshot is that cXPESP w is impractical to solve PESP instances to optimality, although the
+method works in principle. The pricing time becomes much more dominant in comparison to the LP time
+in a branch-and-bound context. Although there is an advantage in terms of the number of required nodes
+for quite some instances, the overall process is too slow to be competitive. Moreover, it is striking that the
+cycle-based formulation for PESP performs much better than the incidence-based formulation, e.g., by one
+order of magnitude in terms of computation time and nodes for the 3berlin instances.
+Integrating passenger routing.The quality of the LP relaxation given by cXTTP is convincing: For
+2linecrossand all considered period times, the gap is always closed at the root node, as is for3berlinand
+T= 40. Otherwise, higherTseem to imply a tighter gap, see Table 6. Examinating the pricing statistics in
+Table 7, we note that cXTTP requires more cycles than cXPESP, the number of cycles is roughly comparable
+to the number of paths, and that the pricing procedure for paths is faster. What is however striking is the
+large amount of time required to solve the arising linear programs: For example,3berlin-40spends almost
+12 hours in LP, while all pricing steps together take in total less than 90 seconds. The huge computational
+demand for LP solving makes it practically impossible to solve larger instances, and this is why we restrict
+to only two instances, and omit a detailed analysis of branch-and-cut experiments for the IP. While the
+number of nodes is smaller – the IP is solved at the root node for2linecrossand3berlin-40– computation
+times explode even further, while SCIP with Gurobi as LP solver always manages to solve the bilinear TTP
+integer program for2linecrossand3berlinin less than 60 seconds per instance.
+9 Conclusions
+We presented a new model for periodic timetabling based on a graph expansion of the event-activity network
+used in PESP. For this new model, we introduced a novel path-based (cXPESP) integer programming
+formulation. We demonstrated that the solution space of the integer program of cXPESP is identical to
+the corresponding solution space for PESP, while providing a tighter linear programming relaxation. The
+resulting lower bound on the linear programming relaxation to cXPESP is, to our knowledge, the best known
+to date, which is supported by the validity of cycle, change cycle, and flip-cycle inequalities on the line cycles
+of the underlying network. This effect is a result of including more of the problem’s inherent structure into the
+programming formulation for the operated lines. The enhanced structure comes with an increased number
+of variables. We handled the increased size with the use of column generation and, therefore, introduced
+the pricing problems for different variable types in cXPESP and gave a suggestion on how to solve them.
+The pricing of cycle variables results in a set of shortest path problems on an acyclic graph. We further
+described an alternative linearization of the transfer arcs to deal with their number, which comes with a
+slightly weaker LP relaxation.
+Computational experiments confirmed that solving the linear programming of cXPESP closes a large
+part of the integrality gap. The column generation procedure effectively controls the number of generated
+variables. The linearization of the transfer arcs further reduces the number of variables. However, even for
+small instances, the bottleneck lies in solving the linear program rather than the pricing. While solving the full
+model to integrality reduces the number of nodes in the branch-and-bound tree, it remains computationally
+intensive.
+Finally, we extended the path-based timetabling model to integrate passenger routing (cXTTP), which
+inherits the advantages of cXPESP. Again, we tackled the increased problem size by the use of column
+generation. The pricing problem for the passenger flow variables results in a shortest path problem on the
+expanded event-activity network. While the pricing itself scales reasonably, solving the linear programs is
+27
+Table 5: Branch-cut-price statistics. Depicted are the total number of pricing rounds, the number of priced
+cycle variables, and the pricing time for solving cXPESPw as an IP. Furthermore, the total computation time
+and the number of branch-and-bound nodes for cXPESPw-IP, for a cycle-based, and for the incidence-based
+IP formulation for PESP.
+cXPESPw-IP PESP-IP (cycle) PESP-IP (incidence)
+InstanceT Rounds Cycles Pricing [s] Total [s] Nodes Total [s] Nodes Total[s] Nodes
+2linecross 5 5 32 0.015 0.095 1 0.115 1 0.11 1
+2linecross 10 60 109 0.064 0.293 19 0.102 14 0.18 179
+2linecross 15 191 510 0.362 0.991 70 0.103 1 0.12 34
+2linecross 20 315 918 0.994 2.083 119 0.096 1 0.14 160
+2linecross 30 678 2096 5.141 7.863 219 0.090 1 0.13 100
+2linecross 40 886 3971 13.135 17.544 319 0.105 1 0.15 115
+2linecross 50 1582 6333 41.400 51.265 419 0.096 1 0.16 57
+2linecross 60 1683 8461 73.452 85.963 519 0.097 1 0.16 188
+3berlin 5 151 570 0.226 1.001 18 0.601 287 1.26 1051
+3berlin 10 297 1525 0.845 3.084 18 0.301 119 3.77 1492
+3berlin 15 263 1696 1.471 4.169 13 0.301 22 2.15 1339
+3berlin 20 881 5646 8.272 24.267 95 0.599 295 7.58 5056
+3berlin 30 569 6442 13.025 36.941 35 0.405 77 2.13 1127
+3berlin 40 894 11520 37.415 93.951 62 0.604 181 4.08 1398
+3berlin 50 4012 37089 271.431 811.713 322 0.706 352 9.93 5154
+3berlin 60 2007 31472 234.081 511.205 126 0.489 273 8.86 3242
+berlin 5 – – – – – – – – –
+berlin 10 – – – – – – – – –
+R1L1-1 60 0 0 0.000 0.055 1 0.125 1 0.01 1
+R1L1-2 60 145 1770 18.423 24.046 33 0.142 7 3.38 3265
+R1L1-5 60 – – – – – 8.026 1792 – –
+R1L1-10 60 – – – – – – – – –
+Table 6: Optimal objective values for the trivial QP relaxation of the TTP model, for the LP relax-
+ation of the cXTTP model, the IP, and the closed gap. The closed gap is computed as (IP obj.−
+TTP-QP obj.)/(cXTTP-LP obj.−TTP-QP obj.). The cXTTP root LP computation did not terminate
+within 24 hours for3berlin-50and stopped early after approximately 19 hours due to numerical troubles for
+3berlin-60.
+InstanceTObjective (TTP-QP) Objective (cXTTP-LP) Objective (IP) Closed gap [%]
+2linecross 5
+132
+143 143 100.00
+2linecross 10 162 162 100.00
+2linecross 15 182 182 100.00
+2linecross 20 202 202 100.00
+2linecross 30 242 242 100.00
+2linecross 40 282 282 100.00
+2linecross 50 322 322 100.00
+2linecross 60 362 362 100.00
+3berlin 5
+5632
+5694.60 5765 47.07
+3berlin 10 5764.80 5820 70.64
+3berlin 15 5863.93 5915 81.96
+3berlin 20 5945.33 5990 87.52
+3berlin 30 6036.00 6040 99.02
+3berlin 40 6050.00 6050 100.00
+3berlin 50 – 6080 –
+3berlin 60 – 6090 –
+28
+Table 7: Pricing statistics. The table shows the number of pricing rounds, priced cycle and passenger path
+variables, total pricing time for cycles and paths, and total computation time for the LP relaxation of cXTTP
+using column generation.
+cXTTP-LP
+InstanceT Rounds Cycles Paths Cycle pricing [s] Path pricing [s] Total [s]
+2linecross 5 20 80 142 0.017 0.007 0.074
+2linecross 10 34 232 277 0.090 0.034 0.390
+2linecross 15 48 403 392 0.246 0.086 1.110
+2linecross 20 54 317 406 0.459 0.139 1.651
+2linecross 30 64 724 636 1.272 0.319 4.925
+2linecross 40 107 1822 1060 4.026 0.849 18.226
+2linecross 50 126 2523 1279 7.525 1.365 31.006
+2linecross 60 409 3400 1798 36.881 6.431 107.381
+3berlin 5 42 387 846 0.235 0.108 3.660
+3berlin 10 75 1305 1975 1.153 0.550 60.119
+3berlin 15 120 3021 3055 3.466 2.289 388.485
+3berlin 20 137 4320 4316 6.23 3.968 1750.609
+3berlin 30 204 8106 6880 18.976 11.189 12310.673
+3berlin 40 360 13742 9337 56.958 32.002 41456.027
+3berlin 50 – – – – –≥24h
+3berlin 60 – – – – – –
+even more tedious than in the cXPESP case, prohibiting successful computations for meaningful cXTTP
+instances. However, the theoretical strengths are worth mentioning: Once the LP relaxation has been
+computed, the remaining integrality gap is small.
+In summary, the proposed path-based timetabling model and its passenger-flow-integrated variant demon-
+strate theoretical advantages and also improvements in closing the integrality gap. While column generation
+effectively mitigates the growth in model size, solving the integer programming formulation remains compu-
+tationally challenging and not competitive in practice. The contribution is therefore mostly on theory. A
+potential direction for future is to further exploit the inherent symmetries of the problem to get a better
+control of the number of generated columns and hence to accelerate solving times.
+Acknowledgement
+The work for this article has been conducted in the Research Campus MODAL funded by the Federal
+Ministry of Research, Technology and Space (BMFTR) (fund numbers 05M14ZAM, 05M20ZBM, 05M2025).
+References
+C. Barnhart, E. L. Johnson, G. L. Nemhauser, M. W. Savelsbergh, and P. H. Vance. Branch-and-price: Column
+generation for solving huge integer programs.Operations Research, 46(3):316–329, 1998. doi: 10.1287/opre.46.
+3.316.
+K. Bestuzheva, M. Besan¸ con, W.-K. Chen, A. Chmiela, T. Donkiewicz, J. van Doornmalen, L. Eifler, O. Gaul,
+G. Gamrath, A. Gleixner, L. Gottwald, C. Graczyk, K. Halbig, A. Hoen, C. Hojny, R. van der Hulst, T. Koch,
+M. L¨ ubbecke, S. J. Maher, F. Matter, E. M¨ uhmer, B. M¨ uller, M. E. Pfetsch, D. Rehfeldt, S. Schlein, F. Schl¨ osser,
+F. Serrano, Y. Shinano, B. Sofranac, M. Turner, S. Vigerske, F. Wegscheider, P. Wellner, D. Weninger, and
+J. Witzig. The SCIP Optimization Suite 8.0. Technical report, Optimization Online, 2021. URLhttp:
+//www.optimization-online.org/DB_HTML/2021/12/8728.html.
+R. Bornd¨ orfer, H. Hoppmann, and M. Karbstein. Umsteigen ohne Warten. InHEUREKA 2017, 2017.
+R. Bornd¨ orfer, M. Gr¨ otschel, and M. E. Pfetsch. A Column-Generation Approach to Line Planning in Public
+Transport.Transportation Science, 41(1):123–132, Feb. 2007. ISSN 0041-1655. doi: 10.1287/trsc.1060.0161.
+URLhttps://pubsonline.informs.org/doi/abs/10.1287/trsc.1060.0161. Publisher: INFORMS.
+29
+R. Bornd¨ orfer, H. Hoppmann, and M. Karbstein. Passenger routing for periodic timetable optimization.Public
+Transport, 9(1):115–135, July 2017. ISSN 1613-7159. doi: 10.1007/s12469-016-0132-0. URLhttps://doi.
+org/10.1007/s12469-016-0132-0.
+R. Bornd¨ orfer, N. Lindner, and S. Roth. A concurrent approach to the periodic event scheduling problem.Journal
+of Rail Transport Planning & Management, 15:100175, Sept. 2020. ISSN 2210-9706. doi: 10.1016/j.jrtpm.2019.
+100175. URLhttp://www.sciencedirect.com/science/article/pii/S2210970619300769.
+E. Bortoletto, N. Lindner, and B. Masing. Tropical Neighbourhood Search: A New Heuristic for Periodic Timetabling.
+In22nd Symposium on Algorithmic Approaches for Transportation Modelling, Optimization, and Systems (AT-
+MOS 2022). Schloss Dagstuhl - Leibniz-Zentrum f¨ ur Informatik, 2022. doi: 10.4230/OASIcs.ATMOS.2022.3.
+URLhttps://drops.dagstuhl.de/opus/volltexte/2022/17107/.
+U. Br¨ annlund, P. O. Lindberg, A. N˜ ou, and J.-E. Nilsson. Railway Timetabling Using Lagrangian Relaxation.
+Transportation Science, 32(4):358–369, Nov. 1998. ISSN 0041-1655. doi: 10.1287/trsc.32.4.358. URLhttps:
+//pubsonline.informs.org/doi/10.1287/trsc.32.4.358. Publisher: INFORMS.
+M. Bussieck, T. Winter, and U. Zimmermann. Discrete optimization in public rail transport.Mathematical Program-
+ming, 79:415–444, 1997. doi: 10.1007/BF02614327.
+V. Cacchiani, A. Caprara, and P. Toth. A column generation approach to train timetabling on a corridor.4OR, 6
+(2):125–142, June 2008. ISSN 1614-2411. doi: 10.1007/s10288-007-0037-5. URLhttps://doi.org/10.1007/
+s10288-007-0037-5.
+A. Caprara, M. Fischetti, and P. Toth. Modeling and Solving the Train Timetabling Problem.Operations Research, 50
+(5):851–861, Oct. 2002. ISSN 0030-364X, 1526-5463. doi: 10.1287/opre.50.5.851.362. URLhttp://pubsonline.
+informs.org/doi/abs/10.1287/opre.50.5.851.362.
+W. Cook, R. Kannan, and A. Schrijver. Chv´ atal closures for mixed integer programming problems.Mathematical
+Programming, 47(1):155–174, May 1990. ISSN 1436-4646. doi: 10.1007/BF01580858. URLhttps://doi.org/
+10.1007/BF01580858.
+M. Goerigk and C. Liebchen. An Improved Algorithm for the Periodic Timetabling Problem. In G. D’Angelo and
+T. Dollevoet, editors,17th Workshop on Algorithmic Approaches for Transportation Modelling, Optimization,
+and Systems (ATMOS 2017), volume 59 ofOpenAccess Series in Informatics (OASIcs), pages 12:1–12:14,
+Dagstuhl, Germany, 2017. Schloss Dagstuhl–Leibniz-Zentrum fuer Informatik. ISBN 978-3-95977-042-2. doi:
+10.4230/OASIcs.ATMOS.2017.12. URLhttp://drops.dagstuhl.de/opus/volltexte/2017/7892. ISSN: 2190-
+6807.
+M. Goerigk and A. Sch¨ obel. Improving the modulo simplex algorithm for large-scale periodic timetabling.Computers
+& Operations Research, 40(5):1363–1370, May 2013. ISSN 0305-0548. doi: 10.1016/j.cor.2012.08.018. URL
+https://www.sciencedirect.com/science/article/pii/S0305054812001918.
+M. Goerigk, A. Sch¨ obel, and F. Sp¨ uhler. A Phase I Simplex Method for Finding Feasible Periodic Timetables. In
+M. M¨ uller-Hannemann and F. Perea, editors,21st Symposium on Algorithmic Approaches for Transportation
+Modelling, Optimization, and Systems (ATMOS 2021), volume 96 ofOpen Access Series in Informatics (OA-
+SIcs), pages 6:1–6:13, Dagstuhl, Germany, 2021. Schloss Dagstuhl – Leibniz-Zentrum f¨ ur Informatik. ISBN 978-
+3-95977-213-6. doi: 10.4230/OASIcs.ATMOS.2021.6. URLhttps://drops.dagstuhl.de/entities/document/
+10.4230/OASIcs.ATMOS.2021.6. ISSN: 2190-6807.
+P. Großmann, S. H¨ olldobler, N. Manthey, K. Nachtigall, J. Opitz, and P. Steinke. Solving Periodic Event Scheduling
+Problems with SAT. In H. Jiang, W. Ding, M. Ali, and X. Wu, editors,Advanced Research in Applied Artificial
+Intelligence, Lecture Notes in Computer Science, pages 166–175, Berlin, Heidelberg, 2012. Springer. ISBN
+978-3-642-31087-4. doi: 10.1007/978-3-642-31087-4 18.
+Gurobi Optimization, LLC. Gurobi Optimizer Reference Manual, 2024. URLhttps://www.gurobi.com.
+O. E. Karasan, M. Pinar, and H. Yaman. The robust shortest path problem with interval data. Technical report,
+Bilkent University, 2001.
+M. Kinder. Models for periodic timetabling. Diploma thesis, Technische Universit¨ at Berlin, 2008.
+C. Liebchen. Periodic timetable optimization in public transport. InOperation Research Proceedings 2006, 2006.
+C. Liebchen. The First Optimized Railway Timetable in Practice.Transportation Science, 42(4):420–435, Oct.
+2008. ISSN 0041-1655. doi: 10.1287/trsc.1080.0240. URLhttps://pubsonline.informs.org/doi/abs/10.
+1287/trsc.1080.0240. Publisher: INFORMS.
+N. Lindner and C. Liebchen. New Perspectives on PESP: T-Partitions and Separators. In V. Cacchiani and
+A. Marchetti-Spaccamela, editors,19th Symposium on Algorithmic Approaches for Transportation Modelling,
+Optimization, and Systems (ATMOS 2019), volume 75 ofOpenAccess Series in Informatics (OASIcs), pages
+30
+2:1–2:18, Dagstuhl, Germany, 2019. Schloss Dagstuhl–Leibniz-Zentrum fuer Informatik. ISBN 978-3-95977-
+128-3. doi: 10.4230/OASIcs.ATMOS.2019.2. URLhttp://drops.dagstuhl.de/opus/volltexte/2019/11414.
+ISSN: 2190-6807.
+N. Lindner and C. Liebchen. Determining All Integer Vertices of the PESP Polytope by Flipping Arcs. In D. Huis-
+man and C. D. Zaroliagis, editors,20th Symposium on Algorithmic Approaches for Transportation Modelling,
+Optimization, and Systems (ATMOS 2020), volume 85 ofOpenAccess Series in Informatics (OASIcs), pages
+5:1–5:18, Dagstuhl, Germany, 2020. Schloss Dagstuhl–Leibniz-Zentrum f¨ ur Informatik. ISBN 978-3-95977-170-2.
+doi: 10.4230/OASIcs.ATMOS.2020.5. URLhttps://drops.dagstuhl.de/opus/volltexte/2020/13141. ISSN:
+2190-6807.
+N. Lindner and C. Liebchen. Timetable merging for the periodic event scheduling problem.EURO Journal on
+Transportation and Logistics, 11:100081, 2022. doi: 10.1016/j.ejtl.2022.100081.
+N. Lindner and C. Liebchen. Incremental Heuristics for Periodic Timetabling. Sept. 2023. ISSN 1438-0064. URL
+https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/9230.
+N. Lindner and B. Masing. On the split closure of the periodic timetabling polytope.Mathematical Programming,
+Apr. 2025. ISSN 1436-4646. doi: 10.1007/s10107-025-02220-5. URLhttps://doi.org/10.1007/s10107-025-
+02220-5.
+N. Lindner and J. Reisch. An analysis of the parameterized complexity of periodic timetabling.Journal of Scheduling,
+25(2):157–176, Apr. 2022. ISSN 1099-1425. doi: 10.1007/s10951-021-00719-1. URLhttps://doi.org/10.1007/
+s10951-021-00719-1.
+T. Lindner.Train Schedule Optimization in Public Rail Transport. PhD thesis, Technische Universit¨ at Braunschweig,
+2000.
+F. L¨ obel and N. Lindner. A geometric approach to integrated periodic timetabling and passenger routing, 2025.
+to appear in 25th Symposium on Algorithmic Approaches for Transportation Modelling, Optimization, and
+Systems (ATMOS 2025).
+F. L¨ obel, N. Lindner, and R. Bornd¨ orfer. The Restricted Modulo Network Simplex Method for Integrated Periodic
+Timetabling and Passenger Routing. In J. S. Neufeld, U. Buscher, R. Lasch, D. M¨ ost, and J. Sch¨ onberger,
+editors,Operations Research Proceedings 2019, Operations Research Proceedings, pages 757–763, Cham, 2020.
+Springer International Publishing. ISBN 978-3-030-48439-2. doi: 10.1007/978-3-030-48439-2 92.
+J. L¨ ubbe. Passagierrouting und taktfahrplanoptimierung. Master’s thesis, Technische Universit¨ at Berlin, 2009.
+B. Martin-Iradi and S. Ropke. A column-generation-based matheuristic for periodic and symmetric train timetabling
+with integrated passenger routing.European Journal of Operational Research, 297(2):511–531, Mar. 2022.
+ISSN 0377-2217. doi: 10.1016/j.ejor.2021.04.041. URLhttps://www.sciencedirect.com/science/article/
+pii/S0377221721003763.
+B. Masing, N. Lindner, and P. Ebert. Forward and Line-Based Cycle Bases for Periodic Timetabling.Operations
+Research Forum, 4(3):53, June 2023. ISSN 2662-2556. doi: 10.1007/s43069-023-00229-0. URLhttps://doi.
+org/10.1007/s43069-023-00229-0.
+B. Masing, N. Lindner, and E. Bortoletto. Computing all shortest passenger routes with a tropical dijkstra algorithm.
+EURO Journal on Transportation and Logistics, 14:100163, 2025. ISSN 2192-4376. doi: https://doi.org/10.
+1016/j.ejtl.2025.100163. URLhttps://www.sciencedirect.com/science/article/pii/S2192437625000123.
+G. P. Matos, L. M. Albino, R. L. Saldanha, and E. M. Morgado. Solving periodic timetabling problems with SAT
+and machine learning.Public Transport, 13(3):625–648, Oct. 2021. ISSN 1613-7159. doi: 10.1007/s12469-020-
+00244-y. URLhttps://doi.org/10.1007/s12469-020-00244-y.
+Y.-H. Min, M.-J. Park, S.-P. Hong, and S.-H. Hong. An appraisal of a column-generation-based algorithm for
+centralized train-conflict resolution on a metropolitan railway network.Transportation Research Part B:
+Methodological, 45(2):409–429, Feb. 2011. ISSN 0191-2615. doi: 10.1016/j.trb.2010.08.001. URLhttps:
+//www.sciencedirect.com/science/article/pii/S0191261510001025.
+K. Nachtigall. Cutting planes for a polyhedron associated with a periodic network. Technical Report Institutsbericht
+IB 112-96/17, Deutsche Forschungsanstalt f¨ ur Luft- und Raumfahrt e.V., 1996.
+K. Nachtigall.Periodic Network Optimization and Fixed Interval Timetables. Habilitation Thesis, Universit¨ at
+Hildesheim, 1998.
+K. Nachtigall and J. Opitz. Solving Periodic Timetable Optimisation Problems by Modulo Simplex Calculations. In
+M. Fischetti and P. Widmayer, editors,8th Workshop on Algorithmic Approaches for Transportation Modeling,
+Optimization, and Systems (ATMOS’08), volume 9 ofOpenAccess Series in Informatics (OASIcs), Dagstuhl,
+Germany, 2008. Schloss Dagstuhl–Leibniz-Zentrum fuer Informatik. ISBN 978-3-939897-07-1. doi: 10.4230/
+OASIcs.ATMOS.2008.1588. URLhttp://drops.dagstuhl.de/opus/volltexte/2008/1588. ISSN: 2190-6807.
+31
+M. A. Odijk. Construction of periodic timetables, part 1: A cutting plane algorithm. Technical Report 94-61, TU
+Delft, 1994.
+A. Pessoa, E. Uchoa, M. P. de Arag˜ ao, and R. Rodrigues. Exact algorithm over an arc-time-indexed formulation
+for parallel machine scheduling problems.Mathematical Programming Computation, 2(3):259–290, Dec. 2010.
+ISSN 1867-2957. doi: 10.1007/s12532-010-0019-z. URLhttps://doi.org/10.1007/s12532-010-0019-z.
+J. P¨ atzold and A. Sch¨ obel. A Matching Approach for Periodic Timetabling. In M. Goerigk and R. Werneck, editors,
+16th Workshop on Algorithmic Approaches for Transportation Modelling, Optimization, and Systems (ATMOS
+2016), volume 54 ofOpenAccess Series in Informatics (OASIcs), pages 1:1–1:15, Dagstuhl, Germany, 2016.
+Schloss Dagstuhl–Leibniz-Zentrum fuer Informatik. ISBN 978-3-95977-021-7. doi: 10.4230/OASIcs.ATMOS.
+2016.1. URLhttp://drops.dagstuhl.de/opus/volltexte/2016/6525. ISSN: 2190-6807.
+C. C. Ribeiro and F. Soumis. A Column Generation Approach to the Multiple-Depot Vehicle Scheduling Problem.
+Operations Research, 42(1):41–52, Feb. 1994. ISSN 0030-364X. doi: 10.1287/opre.42.1.41. URLhttps://
+pubsonline.informs.org/doi/10.1287/opre.42.1.41. Publisher: INFORMS.
+P. Schiewe.Integrated Optimization in Public Transport Planning. Springer Optimization and Its Applications.
+Springer, 2020.
+P. Schiewe, M. Goerigk, and N. Lindner. Introducing TimPassLib – A Library for Integrated Periodic Timetabling
+and Passenger Routing.Operations Research Forum, 4(3):64, Aug. 2023. ISSN 2662-2556. doi: 10.1007/s43069-
+023-00244-1. URLhttps://doi.org/10.1007/s43069-023-00244-1.
+T. Schlechte.Railway Track Allocation: Models and Algorithms. PhD thesis, Technische Universit¨ at Berlin, Mar.
+2012. URLhttps://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/1489. ISBN: 9783838132228.
+M. Schmidt and A. Sch¨ obel. Timetabling with passenger routing.OR Spectrum, 37(1):75–97, Jan. 2015. ISSN
+1436-6304. doi: 10.1007/s00291-014-0360-0. URLhttps://doi.org/10.1007/s00291-014-0360-0.
+P. Serafini and W. Ukovich. A mathematical model for periodic scheduling problems.SIAM Journal on Discrete
+Mathematics, 2(4):550–581, 1989. doi: 10.1137/0402049.
+32

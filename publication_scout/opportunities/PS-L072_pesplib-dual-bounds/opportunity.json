@@ -1,0 +1,61 @@
+{
+  "id": "PS-L072",
+  "slug": "pesplib-dual-bounds",
+  "title": "PESPlib periodic timetabling: certified dual (lower) bounds for the open BL and R*L* instances",
+  "field": "Transportation science / OR; Periodic Event Scheduling Problem, MIP dual bounds",
+  "tracks": [
+    "P",
+    "O"
+  ],
+  "status": "parked",
+  "portfolio_role": "none",
+  "ladder_level": 2,
+  "label": "REPRODUCED_BASELINE",
+  "created": "2026-10-03",
+  "updated": "2026-10-03",
+  "origin": "lead",
+  "next_gate": "Parked (comparative advantage 1 < 3). Unpark for track O only on owner request (maintainers' note on stale LB column and solution-file convention: public action). For track P, K1: a 2-core <= 4 h certified run must reach the split-closure value 4,252,778 on BL1, else KILL.",
+  "canonical_paths": [],
+  "findings": [
+    {
+      "id": "F01",
+      "slug": "openness-and-stale-lb-column",
+      "label": "OPEN_CONFIRMED_AS_OF_20261003",
+      "path": "findings/F01_openness-and-stale-lb-column/FINDING.md",
+      "summary": "No PESPlib instance proven optimal; best known dual bounds leave 30-50% gaps (BL1 split-closure 4,252,778 vs primal 6,134,104); split-closure values are best only for BL1-BL4 and R4L4v (railway: Masing et al. 2023 / Lindner et al. 2021); the PESPlib page LB column is stale for 20 of 22 instances (BL1 3,668,148) and the lead's 'bus instances neglected' premise is stale",
+      "title": "Openness gate: dual bounds open; PESPlib LB column stale",
+      "date": "2026-10-03"
+    },
+    {
+      "id": "F02",
+      "slug": "published-solutions-verified",
+      "label": "REPRODUCED_BASELINE",
+      "path": "findings/F02_published-solutions-verified/FINDING.md",
+      "summary": "Six best published solutions (BL1-BL4, R1L1; Ramos 2026) match their objectives under two checkers; BL files omit zero-weight span-58 activities, so the official verifier flags all five BL files infeasible while printing the right objective; feasible after completion (own + red-team checker)",
+      "title": "Best published BL1-BL4 and R1L1 solutions verified; BL files omit zero-weight activities",
+      "date": "2026-10-03"
+    },
+    {
+      "id": "F03",
+      "slug": "lagrangian-fundamental-cycles-weak",
+      "label": "OBSERVED_PATTERN",
+      "path": "findings/F03_lagrangian-fundamental-cycles-weak/FINDING.md",
+      "summary": "Negative: Lagrangian decomposition over one fundamental cycle basis reaches only ~70k on BL1 (1.7% of the best known bound)",
+      "title": "Lagrangian decomposition on one cycle basis is weak (negative)",
+      "date": "2026-10-03"
+    },
+    {
+      "id": "F04",
+      "slug": "cycle-cut-lp-certified-baseline",
+      "label": "OBSERVED_PATTERN",
+      "path": "findings/F04_cycle-cut-lp-certified-baseline/FINDING.md",
+      "summary": "Negative: exactly certified cycle-inequality LP bounds (BL1 3,636,152 in 18 min; BL2-BL4 and R1L1 in 8-14 min) reach 70-86% of the best literature dual bounds and stay below even the stale page column",
+      "title": "Exactly certified cycle-inequality LP bounds stay below published dual bounds (negative)",
+      "date": "2026-10-03"
+    }
+  ],
+  "last_worked_at": "2026-10-03",
+  "work_blocks": 1,
+  "selection_count": 1,
+  "last_selection": "randomized draw 2026-10-03 (claude/jolly-faraday-tnc5k0)"
+}

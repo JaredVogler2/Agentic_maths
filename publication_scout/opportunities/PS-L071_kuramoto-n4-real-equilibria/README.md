@@ -25,6 +25,10 @@ Discovery is a cheap-to-verify search: exact certificate (Groebner + Sturm, inte
   of the three crossing points of uniform K4's balanced set. Answers the open question in the NNA survey (arXiv:2302.08585)
   and refutes the MNMH ≤ 16 conjecture; the zero-injection version (Lindberg et al.) stays open (F06: exact conic ∩ cubic
   reduction; F07: positive couplings reach 18 at P = 0).
+* **2026-10-03 (run tnc5k0): Part C C4–C6.** Standard-library definition-level checker (`verification/minimal_checker.py`,
+  spec `verification/SPEC.md`) re-certifies F05 20/20 real and F08 N = 18, 20, 30 (F09); negative controls give their
+  recorded 16/18/16/14; tampered certificates rejected. One-command gate `verification/verify_publication.sh` passes
+  locally; CI workflow `ps-l071-publication.yml` written (green run on GitHub not yet observed).
 * Earlier:
 * Question as worded: prior art (F01). 16 real published (MNMH 2016), 18 reported numerically (Lindberg et al. 2020).
 * F02: exactly certified 18-real instance at P = 0 (three methods), contradicting the MNMH "at most 16" conjecture.
@@ -42,6 +46,7 @@ Discovery is a cheap-to-verify search: exact certificate (Groebner + Sturm, inte
 | F06 | PROOF_DRAFT | P = 0: exact conic ∩ cubic reduction + Heron admissibility test |
 | F07 | INDEPENDENTLY_VERIFIED_CANDIDATE | positive couplings reach 18 at P = 0 |
 | F08 | VERIFIED_FINITE_RESULT | integer family with 20/20 real; blow-up mechanism |
+| F09 | VERIFIED_FINITE_RESULT | stdlib definition-level checker reproduces F05/F08 exactly; controls behave |
 
 ## Next gate
-Level 8: owner bibliographic checks (BB 1982 Q5.1 wording; TPWRS 2023 version of Lindberg et al.; MathSciNet). Part C in parallel: SPEC + minimal checker + CI gate, F08 red team, rigorous blow-up proof, short note. Priority risk: active competitors.
+Level 8: owner bibliographic checks (BB 1982 Q5.1 wording; TPWRS 2023 version of Lindberg et al.; MathSciNet). Part C: C4–C6 done locally (CI green on GitHub pending); remaining: F08 red team, rigorous blow-up proof, short note. Priority risk: active competitors.

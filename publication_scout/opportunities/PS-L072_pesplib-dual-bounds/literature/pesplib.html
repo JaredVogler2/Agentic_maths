@@ -1,0 +1,1783 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/custom.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TimPassLib</title>
+  </head>
+  <body>
+    <div class="container text-center">
+        <div class="row pb-5">
+              <div class="col">
+                  <h1>PESPlib</h1>
+                  <h2>A benchmark library for Periodic Event Scheduling Problems</h2>
+              </div>
+          </div>
+          <div class="row pb-5">
+            <div class="col">
+              <nav class="navbar navbar-expand-sm bg-body-tertiary">
+                <div class="container-fluid">
+                  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                  </button>
+                  <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                      <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home TimPassLib</a>
+                      </li>
+                      <li class="nav-item">
+                        <a class="nav-link" href="solutions.html">Solution Information TimPassLib</a>
+                      </li>
+                      <li class="nav-item">
+                        <a class="nav-link" href="format.html">Data Format TimPassLib</a>
+                      </li>
+                      <li class="nav-item">
+                        <a class="nav-link active" aria-current="page"  href="pesplib.html">PESPlib</a>
+                      </li>
+                      <li class="nav-item">
+                        <a class="nav-link" href="submit.html">Submit Solutions</a>
+                      </li>
+                      <li class="nav-item">
+                        <a class="nav-link" href="impressum.html">Privacy Policy</a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </nav>
+            </div>
+          </div>
+
+
+
+
+<div class="row pb-5 text-start">
+ <div class="col">
+ <h2>Problem Description</h2>
+This is a benchmark library for Periodic Event Scheduling Problems as introduced by <b>P. Serafini and W. Ukovich: A mathematical model for periodic scheduling
+problems. SIAM J. Disc. Math., pages 550-581, 1989,</b> which are frequently encountered in timetabling problems.
+</div>
+</div>
+
+
+<div class="row pb-5 text-start">
+ <div class="col">
+ <h2>Instance and Solution Format</h2>
+Instances are given in csv format. For a line<br><br>
+
+<font size="3"><b>N; O; T; L; U; W</b></font><br><br>
+
+<ul class="linkmenu">
+<li>N is the activity number,</li>
+<li>O is the activity origin,</li>
+<li>T is the activity target,</li>
+<li>L is the lower bound of the activity,</li>
+<li>U its upper bound,</li>
+<li>and W the weight.</li>
+</ul>
+
+The periodid is given by T=60 in all cases.<br>
+
+Solutions should be given in the format<br><br>
+
+<font size="3"><b>N; D</b></font><br><br>
+<ul class="linkmenu">
+<li>where N is the activity number,</li>
+<li>and D its duration.</li>
+</ul>
+
+Comments must be preceeded by "#". We seek to minimize the <b>weighted slack</b>.
+
+<br><br>
+
+<h2>Example</h2>
+
+For an instance<br>
+
+<pre><code>
+#instance example
+1; 1; 2; 50; 55; 10
+2; 2; 3; 40; 50; 20
+3; 1; 3; 30; 40; 15
+</code></pre>
+
+an optimal solution is given by<br>
+
+<pre><code> 
+#solution example
+1; 50
+2; 40
+3; 30
+</code></pre>
+
+with objective value 0.
+
+</div>
+</div>
+
+
+
+<div class="row pb-5 text-start">
+ <div class="col">
+
+<h2>Verification Program</h2>
+
+A small C++ program checking the feasibility and objective value of a solution can be downloaded here:<br><br>
+<ul class="linkmenu">
+  <li><a href="data/verification.cpp">verification.cpp</a></li>
+</ul>
+The current version is still quite slow.
+
+
+</div>
+</div>
+
+
+<!-- <br><br><br> -->
+
+
+<div class="row pb-5 text-start">
+ <div class="col">
+
+<h2>Citations</h2>
+
+Instances are based on the
+<a href="https://lintim.net/">LinTim software project</a>. When citing LinTim, please use the paper <b>M. Goerigk, M. Schachtebeck, A. Sch&ouml;bel. <a href="http://link.springer.com/article/10.1007/s12469-013-0072-x">Evaluating Line Concepts using Travel Times and Robustness: Simulations with the Lintim toolbox.</a> Public Transport. Volume 5, Issue 3, October 2013, pp 267-284.</b><br><br>
+
+The railway instances presented here were first used in <b>M. Goerigk, A. Sch&ouml;bel. <a href="http://dx.doi.org/10.1016/j.cor.2012.08.018">Improving the Modulo Simplex Algorithm for Large-Scale Periodic Timetabling.</a> Computers &amp; Operations Research. Volume 40, Issue 5, May 2013, Pages 1363-1370.</b>
+
+</div>
+</div>
+
+
+
+<div class="row pb-5 text-start">
+ <div class="col">
+
+<h2>Instances</h2>
+
+Lower bounds are not verified.<br><br>
+
+<div class="row pb-5">
+ <div class="col">
+ <h3>Set-01</h3>
+<table class="table table-hover table-sm"><thead>
+
+Railway timetabling instances
+
+<br><br>
+
+<a href="data/pesplib/set-01.tar.gz">Download instance set.</a>
+
+
+<table class="table table-hover table-sm"><thead>
+  <tr>
+    <td width="50"><b>Name</b></td>
+    <td width="90"><b>Events</b></td>
+    <td width="90"><b>Activities</b></td>
+    <td width="130"><b>Best objective (weighted slack)</b></td>
+    <td width="200"><b>Author, Date</b></td>
+    <td width="150"><b>Best lower bound</b></td>
+  </tr>
+</thead>
+<tbody><tr>
+<tr>
+    <td>R1L1</td>
+    <td>3664</td>
+    <td>6386</td>
+    <td><a href="data/pesplib/R1L1-39656259.sol">39,656,259</a></td>
+    <td>Goerigk 12/05/2017</td>
+    <!--19,878,200-->
+    <td>20,230,655</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>39,539,519</td>
+    <td>Goerigk 14/06/2012</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>39,216,699</td>
+    <td>Grossmann 14/09/2012</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>38,384,557</td>
+    <td>P&auml;tzold 04/07/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>37,338,904</td>
+    <td>Herrigel 04/06/2013</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>33,711,523</td>
+    <td>Liebchen 20/04/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R1L1-31838103.sol">31,838,103</a></td>
+    <td>Goerigk &amp; Liebchen 08/05/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R1L1-31194961.sol">31,194,961</a></td>
+    <td>Goerigk &amp; Liebchen 25/06/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R1L1-31099786.sol">31,099,786</a></td>
+    <td>Goerigk &amp; Liebchen 19/05/2017</td>
+    <td></td>
+  </tr>
+    <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>30,780,097</td>
+    <td>P&auml;tzold 11/10/2018</td>
+    <td></td>
+  </tr>
+    <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>30,463,638</td>
+    <td>Lindner &amp; Roth 30/01/2019</td>
+    <td></td>
+  </tr>
+  </tr>
+    <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>30,415,672</td>
+    <td>Lindner 23/10/2018</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R1L1-29894745.sol">29,894,745</a></td>
+    <td>Lindner &amp; Liebchen 24/02/2021</td>
+    <td></td>
+  </tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R1L1-29824049.sol">29,824,049</a></td>
+    <td>Ramos 02/08/2026</td>
+    <td></td>
+</tr>
+  <tr>
+  </tr>
+  <tr>
+    <td>R1L2</td>
+    <td>3668</td>
+    <td>6544</td>
+    <td><a href="data/pesplib/R1L2-39292048.sol">39,292,048</a></td>
+    <td>Goerigk 12/05/2017</td>
+    <td>19,414,800</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>38,313,354</td>
+    <td>P&auml;tzold 04/07/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>38,248,408</td>
+    <td>Goerigk 14/06/2012</td>
+    <td></td>
+  </tr>
+    <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>34,330,602</td>
+    <td>P&auml;tzold 11/10/2018</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R1L2-31682263.sol">31,682,263</a></td>
+    <td>Goerigk &amp; Liebchen 25/06/2017</td>
+    <td></td>
+  </tr>
+  </tr>
+    <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>30,507,180</td>
+    <td>Lindner &amp; Roth 30/01/2019</td>
+    <td></td>
+  </tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R1L2-30186074.sol">30,186,074</a></td>
+    <td>Ramos 02/08/2026</td>
+    <td></td>
+</tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R1L2-30055723.sol">30,055,723</a></td>
+    <td>Ramos 13/08/2026</td>
+    <td></td>
+</tr>
+  <tr>
+    <td>R1L3</td>
+    <td>4184</td>
+    <td>7032</td>
+    <td><a href="data/pesplib/R1L3-40180266.sol">40,180,266</a></td>
+    <td>Goerigk 12/05/2017</td>
+    <td>18,786,300</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>38,612,098</td>
+    <td>Goerigk 14/06/2012</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>38,160,248</td>
+    <td>Matos &amp; Albino 03/10/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>35,185,628</td>
+    <td>P&auml;tzold 04/07/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R1L3-30535261.sol">30,535,261</a></td>
+    <td>Goerigk &amp; Liebchen 25/06/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>30,307,719</td>
+    <td>P&auml;tzold 11/10/2018</td>
+    <td></td>
+  </tr>
+  </tr>
+    <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>29,319,593</td>
+    <td>Lindner &amp; Roth 30/01/2019</td>
+    <td></td>
+  </tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R1L3-28362909.sol">28,362,909</a></td>
+    <td>Ramos 02/08/2026</td>
+    <td></td>
+</tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R1L3-28339653.sol">28,339,653</a></td>
+    <td>Ramos 13/08/2026</td>
+    <td></td>
+</tr>
+
+  <tr>
+    <td>R1L4</td>
+    <td>4760</td>
+    <td>8529</td>
+    <td>36,576,079</td>
+    <td>Goerigk 14/06/2012</td>
+    <td>16,822,200</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R1L4-35955823.sol">35,955,823</a></td>
+    <td>Goerigk 12/05/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>33,777,047</td>
+    <td>P&auml;tzold 04/07/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R1L4-27893098.sol">27,893,098</a></td>
+    <td>Goerigk &amp; Liebchen 25/06/2017</td>
+    <td></td>
+  </tr>
+    <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>27,326,571</td>
+    <td>P&auml;tzold 11/10/2018</td>
+    <td></td>
+  </tr>
+    <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>26,516,727</td>
+    <td>Lindner &amp; Roth 30/01/2019</td>
+    <td></td>
+  </tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R1L4-25965258.sol">25,965,258</a></td>
+    <td>Ramos 02/08/2026</td>
+    <td></td>
+</tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R1L4-25877852.sol">25,877,852</a></td>
+    <td>Ramos 13/08/2026</td>
+    <td></td>
+</tr>
+
+
+  <tr>
+    <td>R2L1</td>
+    <td>4156</td>
+    <td>7362</td>
+    <td>53,928,689</td>
+    <td>Goerigk 14/06/2012</td>
+    <td>25,082,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R2L1-53708802.sol">53,708,802</a></td>
+    <td>Goerigk 12/05/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>52,501,839</td>
+    <td>Matos &amp; Albino 03/10/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>48,729,230</td>
+    <td>P&auml;tzold 04/07/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>43,316,018</td>
+    <td>P&auml;tzold 11/10/2018</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R2L1-42502069.sol">42,502,069</a></td>
+    <td>Goerigk &amp; Liebchen 25/06/2017</td>
+    <td></td>
+  </tr>
+    <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>42,422,038</td>
+    <td>Lindner &amp; Roth 30/01/2019</td>
+    <td></td>
+  </tr>
+    <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R2L1-41730227.sol">41,730,227</a></td>
+    <td><a href="https://www.zib.de/lindner/incremental_preprint.pdf">Lindner &amp; Liebchen 05/09/2023</a></td>
+    <td></td>
+  </tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R2L1-40279512.sol">40,279,512</a></td>
+    <td>Ramos 02/08/2026</td>
+    <td></td>
+</tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R2L1-39943601.sol">39,943,601</a></td>
+    <td>Ramos 13/08/2026</td>
+    <td></td>
+</tr>
+
+  <tr>
+    <td>R2L2</td>
+    <td>4204</td>
+    <td>7564</td>
+    <td>51,605,192</td>
+    <td>Goerigk 14/06/2012</td>
+    <td>24,867,400</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>49,022,206</td>
+    <td>P&auml;tzold 04/07/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R2L2-47836571.sol">47,836,571</a></td>
+    <td>Goerigk 12/05/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R2L2-43068782.sol">43,068,782</a></td>
+    <td>Goerigk &amp; Liebchen 25/06/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>41,534,563</td>
+    <td>P&auml;tzold 11/10/2018</td>
+    <td></td>
+  </tr>
+    <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>40,642,186</td>
+    <td>Lindner &amp; Roth 30/01/2019</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R2L2-40424788.sol">40,424,788</a></td>
+    <td><a href="https://www.zib.de/userpage//lindner/OR_2024_paper_046.pdf">Ebert, Masing, Lindner &amp; Gleixner 18/09/2024</a></td>
+    <td></td>
+    </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R2L2-39490678.sol">39,490,678</a></td>
+      <td><a href="https://github.com/felix1717-r/PESP_solver">Heidemann 25/01/2026</a></td>
+    <td></td>
+  </tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R2L2-38953412.sol">38,953,412</a></td>
+    <td>Ramos 02/08/2026</td>
+    <td></td>
+</tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R2L2-38783647.sol">38,783,647</a></td>
+    <td>Ramos 13/08/2026</td>
+    <td></td>
+</tr>
+
+  <tr>
+    <td>R2L3</td>
+    <td>5048</td>
+    <td>8287</td>
+    <td>46,777,845</td>
+    <td>Goerigk 14/06/2012</td>
+    <td>23,152,300</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R2L3-46530294.sol">46,530,294</a></td>
+    <td>Goerigk 12/05/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>45,861,236</td>
+    <td>P&auml;tzold 04/07/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>40,873,361</td>
+    <td>P&auml;tzold 11/10/2018</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R2L3-39942656.sol">39,942,656</a></td>
+    <td>Goerigk &amp; Liebchen 25/06/2017</td>
+    <td></td>
+  </tr>
+    <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>38,558,371</td>
+    <td>Lindner &amp; Roth 30/01/2019</td>
+    <td></td>
+  </tr>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td><a href="data/pesplib/R2L3-37952185.sol">37,952,185</a></td>
+<td><a href="https://www.zib.de/lindner/incremental_preprint.pdf">Lindner &amp; Liebchen 05/09/2023</a></td>
+<td></td>
+</tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R2L3-37009929.sol">37,009,929</a></td>
+    <td>Ramos 02/08/2026</td>
+    <td></td>
+</tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R2L3-36765606.sol">36,765,606</a></td>
+    <td>Ramos 13/08/2026</td>
+    <td></td>
+</tr>
+
+  <tr>
+    <td>R2L4</td>
+    <td>7660</td>
+    <td>13174</td>
+    <td>43,087,921</td>
+    <td>Goerigk 14/06/2012</td>
+    <td>18,941,500</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R2L4-42848107.sol">42,848,107</a></td>
+    <td>Goerigk 12/05/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>42,429,329</td>
+    <td>Matos &amp; Albino 03/10/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>39,807,766</td>
+    <td>P&auml;tzold 04/07/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>33,137,957</td>
+    <td>P&auml;tzold 11/10/2018</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R2L4-33063475.sol">33,063,475</a></td>
+    <td>Goerigk &amp; Liebchen 25/06/2017</td>
+    <td></td>
+  </tr>
+    <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>32,483,894</td>
+    <td>Lindner &amp; Roth 30/01/2019</td>
+    <td></td>
+  </tr>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td><a href="data/pesplib/R2L4-32307020.sol">32,307,020</a></td>
+<td><a href="https://www.zib.de/lindner/incremental_preprint.pdf">Lindner &amp; Liebchen 05/09/2023</a></td>
+<td></td>
+</tr>
+<tr>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td><a href="data/pesplib/R2L4-32286164.sol">32,286,164</a></td>
+  <td><a href="https://www.zib.de/userpage//lindner/OR_2024_paper_046.pdf">Ebert, Masing, Lindner &amp; Gleixner 18/09/2024</a></td>
+  <td></td>
+  </tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R2L4-31497313.sol">31,497,313</a></td>
+    <td>Ramos 02/08/2026</td>
+    <td></td>
+</tr>
+
+  <tr>
+    <td>R3L1</td>
+    <td>4516</td>
+    <td>9146</td>
+    <td>53,602,675</td>
+    <td>Goerigk 14/06/2012</td>
+    <td>25,077,800</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R3L1-53299647.sol">53,299,647</a></td>
+    <td>Goerigk 12/05/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>52,014,295</td>
+    <td>P&auml;tzold 04/07/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R3L1-45483668.sol">45,483,668</a></td>
+    <td>Goerigk &amp; Liebchen 25/06/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>44,396,635</td>
+    <td>P&auml;tzold 11/10/2018</td>
+    <td></td>
+  </tr>
+    <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>43,271,824</td>
+    <td>Lindner &amp; Roth 30/01/2019</td>
+    <td></td>
+  </tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R3L1-42233987.sol">42,233,987</a></td>
+    <td>Ramos 02/08/2026</td>
+    <td></td>
+</tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R3L1-42089847.sol">42,089,847</a></td>
+    <td>Ramos 13/08/2026</td>
+    <td></td>
+</tr>
+
+  <tr>
+    <td>R3L2</td>
+    <td>4452</td>
+    <td>9252</td>
+    <td>55,959,006</td>
+    <td>Goerigk 14/06/2012</td>
+    <td>25,272,600</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>54,671,910</td>
+    <td>P&auml;tzold 04/07/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R3L2-53441333.sol">53,441,333</a></td>
+    <td>Goerigk 12/05/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R3L2-46228200.sol">46,228,200</a></td>
+    <td>Goerigk &amp; Liebchen 25/06/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>46,048,483</td>
+    <td>P&auml;tzold 11/10/2018</td>
+    <td></td>
+  </tr>
+    <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>45,220,083</td>
+    <td>Lindner &amp; Roth 30/01/2019</td>
+    <td></td>
+  </tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R3L2-43440179.sol">43,440,179</a></td>
+    <td>Ramos 02/08/2026</td>
+    <td></td>
+</tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R3L2-43281389.sol">43,281,389</a></td>
+    <td>Ramos 13/08/2026</td>
+    <td></td>
+</tr>
+
+  <tr>
+    <td>R3L3</td>
+    <td>5724</td>
+    <td>11170</td>
+    <td>52,896,725</td>
+    <td>Goerigk 14/06/2012</td>
+    <td>21,642,500</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R3L3-48707212.sol">48,707,212</a></td>
+    <td>Goerigk 12/05/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>45,613,859</td>
+    <td>P&auml;tzold 04/07/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R3L3-43039089.sol">43,039,089</a></td>
+    <td>Goerigk &amp; Liebchen 25/06/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>42,833,223</td>
+    <td>P&auml;tzold 11/10/2018</td>
+    <td></td>
+  </tr>
+    <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>40,849,585</td>
+    <td>Lindner &amp; Roth 30/01/2019</td>
+    <td></td>
+  </tr>
+          <tr><td></td><td></td><td></td>
+      <td><a href="data/pesplib/R3L3-40483617.sol">40,483,617</a></td>
+    <td>Bortoletto, Lindner &amp; Masing 08/07/2022</td>
+    <td></td>
+    </tr>
+    <tr>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td><a href="data/pesplib/R3L3-40424380.sol">40,424,380</a></td>
+      <td><a href="https://www.zib.de/lindner/incremental_preprint.pdf">Lindner &amp; Liebchen 05/09/2023</a></td>
+      <td></td>
+      </tr>
+    <tr>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td><a href="data/pesplib/R3L3-39674349.sol">39,674,349</a></td>
+      <td><a href="https://www.zib.de/userpage//lindner/OR_2024_paper_046.pdf">Ebert, Masing, Lindner &amp; Gleixner 18/09/2024</a></td>
+      <td></td>
+      </tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R3L3-38764489.sol">38,764,489</a></td>
+    <td><a href="https://github.com/felix1717-r/PESP_solver">Heidemann 06/01/2026</a></td>
+    <td></td>
+</tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R3L3-38128652.sol">38,128,652</a></td>
+    <td>Ramos 02/08/2026</td>
+    <td></td>
+</tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R3L3-37654146.sol">37,654,146</a></td>
+    <td>Ramos 13/08/2026</td>
+    <td></td>
+</tr>
+
+  <tr>
+    <td>R3L4</td>
+    <td>8180</td>
+    <td>15658</td>
+    <td>41,280,091</td>
+    <td>Goerigk 14/06/2012</td>
+    <td>16,479,500</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R3L4-40597536.sol">40,597,536</a></td>
+    <td>Goerigk 12/05/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>39,314,628</td>
+    <td>P&auml;tzold 04/07/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R3L4-35547064.sol">35,547,064</a></td>
+    <td>Goerigk &amp; Liebchen 25/06/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>34,694,043</td>
+    <td>P&auml;tzold 11/10/2018</td>
+    <td></td>
+  </tr>
+    <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>33,335,852</td>
+    <td>Lindner &amp; Roth 30/01/2019</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R3L4-32958155.sol">32,958,155</a></td>
+    <td><a href="https://www.zib.de/userpage//lindner/OR_2024_paper_046.pdf">Ebert, Masing, Lindner &amp; Gleixner 18/09/2024</a></td>
+    <td></td>
+    </tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R3L4-31872055.sol">31,872,055</a></td>
+    <td>Ramos 02/08/2026</td>
+    <td></td>
+</tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R3L4-31553558.sol">31,553,558</a></td>
+    <td>Ramos 13/08/2026</td>
+    <td></td>
+</tr>
+
+
+  <tr>
+    <td>R4L1</td>
+    <td>4932</td>
+    <td>10263</td>
+    <td>60,904,741</td>
+    <td>Goerigk 14/06/2012</td>
+    <td>27,243,900</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R4L1-59225243.sol">59,225,243</a></td>
+    <td>Goerigk 12/05/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>58,175,389</td>
+    <td>P&auml;tzold 04/07/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>52,271,661</td>
+    <td>P&auml;tzold 11/10/2018</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R4L1-51650471.sol">51,650,471</a></td>
+    <td>Goerigk &amp; Liebchen 25/06/2017</td>
+    <td></td>
+  </tr>
+    <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>49,426,919</td>
+    <td>Lindner &amp; Roth 30/01/2019</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R4L1-48939815.sol">48,939,815</a></td>
+    <td><a href="https://www.zib.de/lindner/incremental_preprint.pdf">Lindner &amp; Liebchen 05/09/2023</a></td>
+    <td></td>
+    </tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R4L1-48698746.sol">48,698,746</a></td>
+    <td><a href="https://github.com/felix1717-r/PESP_solver">Heidemann 06/01/2026</a></td>
+    <td></td>
+</tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R4L1-46744704.sol">46,744,704</a></td>
+    <td>Ramos 02/08/2026</td>
+    <td></td>
+</tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R4L1-46345944.sol">46,345,944</a></td>
+    <td>Ramos 13/08/2026</td>
+    <td></td>
+</tr>
+
+  <tr>
+    <td>R4L2</td>
+    <td>5048</td>
+    <td>10755</td>
+    <td>63,744,148</td>
+    <td>Goerigk 14/06/2012</td>
+    <td>26,368,200</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R4L2-59292152.sol">59,292,152</a></td>
+    <td>Goerigk 12/05/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>55,483,714</td>
+    <td>P&auml;tzold 04/07/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R4L2-51965758.sol">51,965,758</a></td>
+    <td>Goerigk &amp; Liebchen 25/06/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>49,579,843</td>
+    <td>P&auml;tzold 11/10/2018</td>
+    <td></td>
+  </tr>
+    <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>48,764,793</td>
+    <td>Lindner &amp; Roth 30/01/2019</td>
+    <td></td>
+  </tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R4L2-47599692.sol">47,599,692</a></td>
+    <td><a href="https://github.com/felix1717-r/PESP_solver">Heidemann 06/01/2026</a></td>
+    <td></td>
+</tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R4L2-46361070.sol">46,361,070</a></td>
+    <td>Ramos 02/08/2026</td>
+    <td></td>
+</tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R4L2-46062018.sol">46,062,018</a></td>
+    <td>Ramos 13/08/2026</td>
+    <td></td>
+</tr>
+
+  <tr>
+    <td>R4L3</td>
+    <td>6368</td>
+    <td>13239</td>
+    <td>55,435,561</td>
+    <td>Goerigk 14/06/2012</td>
+    <td>22,701,400</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R4L3-54975374.sol">54,975,374</a></td>
+    <td>Goerigk 12/05/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>51,592,561</td>
+    <td>P&auml;tzold 04/07/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>48,071,296</td>
+    <td>P&auml;tzold 11/10/2018</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R4L3-45881499.sol">45,881,499</a></td>
+    <td>Goerigk &amp; Liebchen 25/06/2017</td>
+    <td></td>
+  </tr>
+    <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>45,493,081</td>
+    <td>Lindner &amp; Roth 30/01/2019</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R4L3-45177738.sol">45,177,738</a></td>
+    <td><a href="https://www.zib.de/lindner/incremental_preprint.pdf">Lindner &amp; Liebchen 05/09/2023</a></td>
+    <td></td>
+    </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R4L3-45138727.sol">45,138,727</a></td>
+    <td><a href="https://www.zib.de/userpage//lindner/OR_2024_paper_046.pdf">Ebert, Masing, Lindner &amp; Gleixner 18/09/2024</a></td>
+    <td></td>
+    </tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R4L3-45037311.sol">45,037,311</a></td>
+    <td><a href="https://github.com/felix1717-r/PESP_solver">Heidemann 06/01/2026</a></td>
+    <td></td>
+</tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R4L3-43587575.sol">43,587,575</a></td>
+    <td>Ramos 02/08/2026</td>
+    <td></td>
+</tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R4L3-43245224.sol">43,245,224</a></td>
+    <td>Ramos 13/08/2026</td>
+    <td></td>
+</tr>
+
+  <tr>
+    <td>R4L4</td>
+    <td>8384</td>
+    <td>17755</td>
+    <td>47,283,768</td>
+    <td>Goerigk 14/06/2012</td>
+    <!--15,840,600-->
+    <td>17,961,400</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R4L4-47140800.sol">47,140,800</a></td>
+    <td>Goerigk 12/05/2017</td>
+    <td></td>
+  </tr>
+   <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>43,234,156</td>
+    <td>Liebchen 20/04/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>42,342,999</td>
+    <td>P&auml;tzold 04/07/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R4L4-40608497.sol">40,608,497</a></td>
+    <td>Goerigk &amp; Liebchen 12/05/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>39,686,936</td>
+    <td>P&auml;tzold 11/10/2018</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R4L4-38836756.sol">38,836,756</a></td>
+    <td>Liebchen 29/08/2017</td>
+    <td></td>
+  </tr>
+    <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>38,381,922</td>
+    <td>Lindner &amp; Roth 30/01/2019</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R4L4-36728402.sol">36,728,402</a></td>
+    <td>Lindner &amp; Liebchen 24/02/2021</td>
+    <td></td>
+  </tr>
+            <tr><td></td><td></td><td></td>
+      <td><a href="data/pesplib/R4L4-36703391.sol">36,703,391</a></td>
+    <td>Bortoletto, Lindner &amp; Masing 08/07/2022</td>
+    <td></td>
+    </tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R4L4-35972635.sol">35,972,635</a></td>
+    <td>Ramos 02/08/2026</td>
+    <td></td>
+</tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R4L4-35799285.sol">35,799,285</a></td>
+    <td>Ramos 13/08/2026</td>
+    <td></td>
+</tr>
+</tbody>
+  </table>
+</div>
+</div>
+
+
+
+<div class="row pb-5">
+ <div class="col">
+ <h3>Set-02</h3>
+<table class="table table-hover table-sm"><thead>
+
+Bus timetabling instances
+
+<br><br>
+
+<a href="data/pesplib/set-02.tar.gz">Download instance set.</a>
+
+<table class="table table-hover table-sm"><thead>
+<tr>
+    <td width="50"><b>Name</b></td>
+    <td width="90"><b>Events</b></td>
+    <td width="90"><b>Activities</b></td>
+    <td width="130"><b>Best objective (weighted slack)</b></td>
+    <td width="200"><b>Author, Date</b></td>
+    <td width="150"><b>Best lower bound</b></td>
+  </tr>
+</thead>
+<tbody><tr>
+
+  <tr>
+    <td>BL1</td>
+    <td>2688</td>
+    <td>7988</td>
+    <td>7,670,068</td>
+    <td>Goerigk 15/06/2012</td>
+    <td>3,668,148</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/BL1-7440845.sol">7,440,845</a></td>
+    <td>Goerigk 12/05/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>7,387,963</td>
+    <td>Matos &amp; Albino 03/10/2017</td>
+    <td></td>
+  </tr>
+    <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>6,333,641</td>
+    <td>Lindner &amp; Roth 30/01/2019</td>
+    <td></td>
+  </tr>
+    <tr>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><a href="data/pesplib/BL1-6205768.sol">6,205,768</a></td>
+        <td>Ramos 02/08/2026</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><a href="data/pesplib/BL1-6134104.sol">6,134,104</a></td>
+        <td>Ramos 13/08/2026</td>
+        <td></td>
+    </tr>
+
+  <tr>
+    <td>BL2</td>
+    <td>2606</td>
+    <td>7488</td>
+    <td>8,691,995</td>
+    <td>Goerigk 15/06/2012</td>
+    <td>3,943,811</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/BL2-8288126.sol">8,288,126</a></td>
+    <td>Goerigk 12/05/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>8,143,507</td>
+    <td>Matos &amp; Albino 03/10/2017</td>
+    <td></td>
+  </tr>
+    <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>6,799,331</td>
+    <td>Lindner &amp; Roth 30/01/2019</td>
+    <td></td>
+  </tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/BL2-6421362.sol">6,421,362</a></td>
+    <td>Ramos 02/08/2026</td>
+    <td></td>
+</tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/BL2-6282830.sol">6,282,830</a></td>
+    <td>Ramos 13/08/2026</td>
+    <td></td>
+</tr>
+
+  <tr>
+    <td>BL3</td>
+    <td>3044</td>
+    <td>9311</td>
+    <td>8,009,746</td>
+    <td>Goerigk 15/06/2012</td>
+    <td>3,571,976</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/BL3-7983383.sol">7,983,383</a></td>
+    <td>Goerigk 12/05/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>7,826,762</td>
+    <td>Matos &amp; Albino 03/10/2017</td>
+    <td></td>
+  </tr>
+    <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>6,999,313</td>
+    <td>Lindner &amp; Roth 30/01/2019</td>
+    <td></td>
+  </tr>
+        <tr><td></td><td></td><td></td>
+      <td><a href="data/pesplib/BL3-6675098.sol">6,675,098</a></td>
+    <td>Bortoletto, Lindner &amp; Masing 08/07/2022</td>
+    <td></td>
+    </tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/BL3-6347714.sol">6,347,714</a></td>
+    <td>Ramos 02/08/2026</td>
+    <td></td>
+</tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/BL3-6337431.sol">6,337,431</a></td>
+    <td>Ramos 13/08/2026</td>
+    <td></td>
+</tr>
+
+    <tr>
+    <td>BL4</td>
+    <td>3816</td>
+    <td>13502</td>
+    <td>10,263,808</td>
+    <td>Goerigk 15/06/2012</td>
+    <td>3,131,491</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/BL4-9435913.sol">9,435,913</a></td>
+    <td>Goerigk 12/05/2017</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>7,359,779</td>
+    <td>Matos &amp; Albino 03/10/2017</td>
+    <td></td>
+  </tr>
+    <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>6,562,147</td>
+    <td>Lindner &amp; Roth 30/01/2019</td>
+    <td></td>
+  </tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/BL4-5841408.sol">5,841,408</a></td>
+    <td>Ramos 02/08/2026</td>
+    <td></td>
+</tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/BL4-5775151.sol">5,775,151</a></td>
+    <td>Ramos 13/08/2026</td>
+    <td></td>
+</tr>
+</tbody>
+  </table>
+
+</div>
+</div>
+
+
+
+
+<div class="row pb-5">
+ <div class="col">
+ <h3>Set-03</h3>
+<table class="table table-hover table-sm"><thead>
+
+Instance variants, submitted by Niels Lindner, Christian Liebchen, Berenike Masing, based on
+<a href="https://nbn-resolving.org/urn:nbn:de:0297-zib-82756">this paper</a>.
+
+<br><br>
+
+<a href="data/pesplib/set-03.tar.gz">Download instance set.</a>
+
+<table class="table table-hover table-sm"><thead>
+<tr>
+    <td width="50"><b>Name</b></td>
+    <td width="90"><b>Events</b></td>
+    <td width="90"><b>Activities</b></td>
+    <td width="130"><b>Best objective (weighted slack)</b></td>
+    <td width="200"><b>Author, Date</b></td>
+    <td width="150"><b>Best lower bound</b></td>
+  </tr>
+</thead>
+<tbody><tr>
+
+<tr>
+    <td>R1L1v</td>
+    <td>3664</td>
+    <td>6495</td>
+    <td><a href="data/pesplib/R1L1v-42667746.sol">42,667,746</a></td>
+    <td>Lindner, Liebchen &amp; Masing 06/07/2021</td>
+    <td>29,620,775</td>
+  </tr>
+  <tr><td></td><td></td><td></td>
+      <td><a href="data/pesplib/R1L1v-42591141.sol">42,591,141</a></td>
+    <td>Bortoletto, Lindner &amp; Masing 08/07/2022</td>
+    <td></td>
+    </tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R1L1v-42509518.sol">42,509,518</a></td>
+    <td>Ramos 02/08/2026</td>
+    <td></td>
+</tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R1L1v-42391128.sol">42,391,128</a></td>
+    <td>Ramos 13/08/2026</td>
+    <td></td>
+</tr>
+
+    <tr>
+    <td>R4L4v</td>
+    <td>8384</td>
+    <td>18020</td>
+    <td><a href="data/pesplib/R4L4v-64327217.sol">64,327,217</a></td>
+    <td>Lindner, Liebchen &amp; Masing 06/07/2021</td>
+    <td>32,296,041</td>
+  </tr>
+    <tr><td></td><td></td><td></td>
+      <td><a href="data/pesplib/R4L4v-61968380.sol">61,968,380</a></td>
+    <td>Bortoletto, Lindner &amp; Masing 08/07/2022</td>
+    <td></td>
+    </tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="data/pesplib/R4L4v-60097211.sol">60,097,211</a></td>
+    <td>Ramos 02/08/2026</td>
+    <td></td>
+</tr>
+</tbody>
+  </table>
+
+</div>
+</div>
+
+
+  </div>
+  </body>
+  <script src="js/bootstrap.bundle.min.js"></script>
+</html>

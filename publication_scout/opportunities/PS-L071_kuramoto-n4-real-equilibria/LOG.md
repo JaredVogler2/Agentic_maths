@@ -26,3 +26,32 @@ negative results), commits, CI runs, and what is next.
 - Ladder 3 → 7 (see STATUS level history). Level 8 blocked on owner bibliographic tasks T1/T2/T4.
 - Commits: fd5e8e57, a226eeab and this run's final commit; owner notified by push notification.
 - Next: Part C (SPEC.md + minimal checker + CI gate on F05/F08), separate red team of F08, rigorous blow-up proof.
+
+## 2026-10-03 (claude/jolly-faraday-tnc5k0)
+- Did: Part C steps C4–C6 for the headline F05 (+ F08 secondary). Wrote `verification/SPEC.md` (system from the
+  definition, gauge, meaning of equilibrium/real, counting method in pseudocode); `verification/minimal_checker.py`
+  (standard library only, no project imports: fraction-free Buchberger, full S-pair audit of the final basis, standard
+  monomials, Krylov minimal polynomial + RUR, squarefree test, exact back-substitution of the RUR into all six
+  equations, Sturm count + exact isolation); `verification/negative_controls.py` (controls, tamper tests, assumption
+  audit, family stress); `verification/manifest.sha256` (17 files); `verification/verify_publication.sh` (named stages
+  S0–S8, pinned sympy 1.13.3 / python-flint 0.7.1 / mpmath 1.3.0 / numpy 2.2.6 mandatory, evidence JSON, PASS last);
+  `.github/workflows/ps-l071-publication.yml` (path-filtered); `expert_review/HANDOFF_CHECKLIST.md`.
+- Found (F09): the stdlib checker gives F05 D = 20, squarefree, 20 real (~106 s); F08 N = 20, 18, 30: 20 real; N = 17:
+  18; controls cand20_pos_den10000 16, F02 18, F04 16, third20_den1000 14 (all equal to the earlier records); F05 with
+  b12 doubled: 10; dropped Groebner element and perturbed RUR rejected. A first draft spent 9.5 min on float-free
+  Fraction bisection; replaced by integer-homogenised Sturm evaluation (no change to any count).
+- Local gate run 2026-10-03: PS_L071_PUBLICATION_VERIFY_PASS in 678 s (4 CPUs shared; `verification/verify_publication_local_2026-10-03.log`).
+- Ladder: stays 7. Commits / CI: none by this agent (orchestrator commits; CI green on GitHub not yet observed).
+- Next: orchestrator push + check the CI run (level 9 condition); C0 harvest, C2/C3 written argument, F08 red team (C8).
+
+## 2026-10-04 red team 2026-10-03c (Part C, independent agent)
+- Attacked the F05 headline, the bijection and the dropped E4, F08 at N = 17/18/20/30, the local gate and F09. Used a fresh
+  method with no project code: interval Krawczyk in angle variables (mpmath.iv) for the lower bound, and sympy F5B with a
+  different variable order for the upper bound D = 20. Result: F05 has exactly 20 solutions, all real and simple. F08 at
+  N = 18/20/30 has 20 real; at N = 17 it has ≥ 18 certified, and uncertified complex Newton finds 2 non-real. The manifest
+  gives 17/17 OK, and the minimal checker rerun exits 0. arXiv:2603.05673 brings no new collision (already in the audit).
+- All claims SURVIVE. No corrections; level 7 unchanged. Report: red_team/REDTEAM_2026-10-03c_partC.md; code:
+  red_team/rt_2026-10-03c/.
+
+## 2026-10-04 (claude/jolly-faraday-tnc5k0, orchestrator)
+CI: `.github/workflows/ps-l071-publication.yml` ran green on GitHub (run 37165915448, commit `d2ca44ae`, push event). C6 satisfied on that commit; level stays 7 because level 8 (owner bibliographic checks T1/T2/T4) cannot be skipped. A later run (37167401494, merge commit `3bde2e24`) was in progress when this entry was written; see the daily report.

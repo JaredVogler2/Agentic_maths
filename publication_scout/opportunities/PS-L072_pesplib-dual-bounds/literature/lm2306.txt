@@ -1,0 +1,2026 @@
+On the Split Closure of the Periodic Timetabling Polytope
+Niels Lindner* Berenike Masing†
+Freie Universit¨at Berlin Zuse Institute Berlin
+lindner@zib.de masing@zib.de
+June 6, 2023
+Abstract
+The Periodic Event Scheduling Problem (PESP) is the central mathematical tool for pe-
+riodic timetable optimization in public transport. PESP can be formulated in several ways
+as a mixed-integer linear program with typically general integer variables. We investi-
+gate the split closure of these formulations and show that split inequalities are identical
+with the recently introduced flip inequalities. While split inequalities are a general mixed-
+integer programming technique, flip inequalities are defined in purely combinatorial terms,
+namely cycles and arc sets of the digraph underlying the PESP instance. It is known that
+flip inequalities can be separated in pseudo-polynomial time. We prove that this is best
+possible unless P = NP , but also observe that the complexity becomes linear-time if the
+cycle defining the flip inequality is fixed. Moreover, introducing mixed-integer-compatible
+maps, we compare the split closures of different formulations, and show that reformulation
+or binarization by subdivision do not lead to stronger split closures. Finally, we estimate
+computationally how much of the optimality gap of the instances of the benchmark library
+PESPlib can be closed exclusively by split cuts, and provide better dual bounds for five
+instances.
+Keywords: Periodic Event Scheduling Problem, Periodic Timetabling, Split Closure, Mixed-
+Integer Programming
+Mathematics Subject Classification (MSC2020): 90C11, 90C35, 90B35, 90B20
+1 Introduction
+The timetable is the core of a public transportation system. It serves as a basis for cost-sensitive
+tasks such as vehicle and crew scheduling, and is required for accurate planning of passenger
+routes. A high-quality timetable is thus of utmost importance for a well-planned transporta-
+tion system. Particularly in the context of urban traffic, a large number of transportation net-
+works are operated with a periodic pattern, creating the demand to optimize periodic timeta-
+bles. The standard mathematical model for this task is the Periodic Event Scheduling Problem
+(PESP) introduced by Serafini and Ukovich (1989). PESP is a combinatorial optimization prob-
+lem on a digraph with respect to a certain period time, and it is notoriously hard: Deciding
+whether a feasible periodic timetable exists is NP-complete for any fixed period time T≥ 3
+(Odijk, 1994). The feasibility problem remains NP-hard on graphs with bounded treewidth
+*
+ 0000-0002-8337-4387
+†
+ 0000-0001-7201-2412
+1
+arXiv:2306.02746v1  [math.OC]  5 Jun 2023
+(N. Lindner & Reisch, 2022). The difficulty of PESP is also reflected in the fact that since its
+establishment in 2012, none of the instances of the benchmark library PESPlib could be solved
+to proven optimality up to date (Goerigk, 2022). Nevertheless, many primal heuristics have
+been developed (Bornd ¨orfer, Lindner, & Roth, 2020; Goerigk & Liebchen, 2017; Großmann et
+al., 2012; N. Lindner & Liebchen, 2022; Nachtigall & Opitz, 2008; P¨atzold & Sch¨obel, 2016), and
+there are success stories concerning the implementation of mathematically optimized timeta-
+bles in practice (Kroon et al., 2009; Liebchen, 2008).
+PESP can be formulated as a mixed-integer linear program (MIP) in a multitude of ways
+(Liebchen, 2006). Several studies of the periodic timetabling polytope have been conducted,
+leading to the discovery of families of cutting planes, such as, e.g., cycle inequalities (Odijk,
+1994), change-cycle inequalities (Nachtigall, 1996), and more recently, flip inequalities(N. Lindner
+& Liebchen, 2020). The separation of cycle and change-cycle inequalities is known to be NP-
+hard (Bornd¨orfer, Hoppmann, Karbstein, & Lindner, 2020), and flip inequalities are a superset
+of both cycle and change-cycle inequalities (N. Lindner & Liebchen, 2020). A common theme
+that cycle, change-cycle and flip inequalities share as well with other families of cutting planes
+(T. Lindner, 2000; Nachtigall, 1996) is that they are all described in purely combinatorial terms.
+For example, flip inequalities are determined by a cycle and a set of arcs of the underlying
+digraph of the PESP instance.
+In this paper, we pursue a somewhat opposite strategy: Rather than starting with a com-
+binatorial analysis, we investigate split inequalities, a general-purpose tool for treating MIPs
+introduced by Cook, Kannan, and Schrijver (1990) as an analogon to the Chv ´atal closure for
+pure integer programs. The split closure given by these inequalities has several nice properties:
+It is a polyhedron (Conforti, Cornu ´ejols, & Zambelli, 2010; Cook et al., 1990), coincides with
+the closure given by mixed-integer rounding and Gomory mixed-integer cuts (Cornu ´ejols &
+Li, 2001; Nemhauser & Wolsey, 1990), and leads to finite cutting plane algorithms for binary
+MIPs (Balas, Ceria, & Cornu´ejols, 1993).
+While the second Chv ´atal closure for a pure IP formulation has already been investigated
+by Liebchen and Swarat (2008), we apply split closure techniques to proper mixed-integer
+formulations of PESP . Our first result is the following correspondence (Theorem 3.1): Every
+non-trivial split inequality is a non-trivial flip inequality, and vice versa. The split closure
+of the periodic timetabling polytope is therefore identical with the closure given by the flip
+inequalities. Moreover, the split inequalities coming from split disjunctions, where one of the
+two sides of the split is empty, coincide with Odijk’s cycle inequalities (Theorem 3.3).
+In general, the separation of split inequalities is NP-hard (Caprara & Letchford, 2003).
+In the periodic timetabling situation, we show in Theorem 4.4 that it is weakly NP-hard to
+separate maximally violated split/flip inequalities. This is best possible unless P = NP , as
+N. Lindner and Liebchen (2020) have already outlined a pseudo-polynomial-time algorithm.
+The separation problem can however by solved by a parametric IP in the spirit of Balas and
+Saxena (2008) and Bonami (2012), which in the special case of PESP boils down to a sequence
+of⌊T/2⌋− 1 standard IPs (Theorem 4.5). In the event that the cycle defining a flip inequality
+is fixed, the separation becomes linear-time (Theorem 4.7).
+So far, the results on the split closure of the periodic timetabling polytope apply for the
+cycle-based MIP formulation of PESP (Liebchen & Peeters, 2009; Nachtigall, 1996). Another
+popular formulation is the incidence-based formulation that is straightforward from the orig-
+inal problem definition by Serafini and Ukovich (1989). In order to compare the split closures
+of two different MIP formulations, we introducemixed-integer-compatible maps, i.e., affine maps
+that map mixed-integer points to mixed-integer points. These maps have the general property
+that they map split closures into split closures (Theorem 5.3). For PESP , the polytope defined
+by the cycle-based formulation turns out to be a mixed-integer-compatible projection of the
+2
+polytope defined by the incidence-based formulation. However, we show that the restriction
+of this projection to split closures is surjective, so that there is no gain in information concern-
+ing split cuts when switching to a different formulation (Theorem 5.11). More results that can
+be proven using mixed-integer-compatible maps are the following: The split closure commutes
+with Cartesian products (Theorem 5.5). This enables us to show that the split closure of PESP
+instances on cactus graphs is exact (Theorem 5.6).
+The behavior of split or lift-and-project closures with respect to binarizations, i.e., MIP re-
+formulations with only binary integer variables, have received some attention lately (Aprile,
+Conforti, & Di Summa, 2021; Dash, G ¨unl ¨uk, & Hildebrand, 2018). In the context of PESP , the
+incidence-based MIP formulation can be binarized in a combinatorial manner by subdivision
+of arcs. Although split closures of binary MIPs are known to be much better behaved (Balas et
+al., 1993), we prove by another application of mixed-integer-compatible maps that this bina-
+rization procedure does also not lead to stronger split closures (Theorem 5.15).
+Finally, we evaluate split closures in practice. To this end, we consider the 22 PESPlib in-
+stances and some derived subinstances. We devise an algorithmic procedure to optimize over
+the split closure making use of our theoretical insights. Our separation algorithm consists of
+a heuristic and an exact part. The outcome is that although the split closure closes a signif-
+icant part of the primal-dual gap, it is almost never exact. However, our separation method
+produces incumbent dual bounds for 5 of the PESPlib instances.
+The paper is structured as follows: We summarize the relevant definitions and notions for
+PESP in Section 2. The correspondence between split and flip inequalities follows in Section 3.
+The subsequent Section 4 is devoted to separation of split/flip inequalities. Mixed-integer
+compatible maps and the results on comparing split closures of different formulations are pre-
+sented in Section 5. Our computational results can be found in Section 6. We conclude the
+paper in Section 7.
+2 Periodic Event Scheduling
+The Periodic Event Scheduling Problem has originally been introduced by Serafini and Ukovich
+(1989), and has gained much attention ever since. In this chapter, we establish the basics, for-
+mally state the problem, introduce two equivalent model formulations and introduce our main
+object of interest, the periodic timetabling polytope.
+2.1 Problem Definition
+An instance of the Periodic Event Scheduling Problem (PESP) is given by a 5-tuple (G, T, ℓ, u, w),
+where
+• G = (V, A) is a directed graph,
+• T∈ N, T≥ 2, is a period time,
+• ℓ∈ ZA is a vector of lower bounds,
+• u∈ ZA is a vector of upper bounds,
+• w∈ RA is a vector of weights.
+A periodic tension is a vector x∈ RA with ℓ≤ x≤ u such that
+∃ π∈ [0, T)V : ∀a = (i, j)∈ A : xa≡ πj− πi mod T. (1)
+3
+In this case, the vectorπ is called aperiodic timetable. In the context of periodic timetabling in
+public transport, the vertices ofG typically correspond to arrival or departureevents of vehicles
+at some station. The arcs of G are activities; they model relations between the events such as,
+e.g., driving between two stations, dwelling at a station, or passenger transfers (Liebchen &
+M¨ohring, 2007). A periodic timetable π thus assigns timings in [0, T) to each event, repeating
+periodically with period T. The periodic tension x collects the activity durations, which are
+supposed to lie within the feasible interval [ℓ, u]. A typical source for the weight of an arc is
+the estimated number of passengers using the corresponding activity. A reasonable quality
+indicator of a periodic timetable is hence w⊤x, the total travel time of all passengers.
+Definition 2.1 (Serafini and Ukovich 1989) . Given (G, T, ℓ, u, w) as above, the Periodic Event
+Scheduling Problem is to find a periodic tension x such that w⊤x is minimum, or to decide that
+none exists.
+Example 2.2. Figure 1 shows a small PESP instance together with an optimal periodic tension
+and a compatible periodic timetable.
+0 1 4 5
+9 8 5 4
+[1, 2], 11
+1
+[3, 6], 11
+3
+[1, 2], 11
+1
+[1, 2], 11
+1
+[3, 6], 11
+3
+[1, 2], 11
+1
+[1, 10], 10
+9
+[1, 10], 10
+1
+[3, 12], 0
+3
+[3, 12], 0
+11
+Figure 1: A PESP instance on a digraph G = ( V, A) with T = 10. The upper label of an arc
+a∈ A is [ℓa, ua], wa. The blue lower arc labels indicate a periodic tension x compatible with the
+periodic timetable π as given by the vertex labels.
+Remark 2.3. As described, e.g., by Liebchen (2006), any PESP instance can be preprocessed in
+such a way that G contains no loops and is weakly connected, 0≤ ℓ < T and ℓ≤ u < ℓ + T.
+2.2 Mixed-Integer Programming Formulations
+PESP can be formulated as a mixed-integer linear program in several ways (Liebchen, 2006).
+The incidence-based model is a straightforward interpretation of the problem definition, intro-
+ducing auxiliary integer periodic offsets to resolve the modulo constraints (1):
+Minimize w⊤x
+s.t. xa = πj− πi + Tp a a = (i, j)∈ A
+ℓa≤ xa≤ ua, a∈ A
+0≤ πi≤ T− 1, i∈ V,
+pa integer, a∈ A.
+(2)
+When all periodic offsets pa are fixed, (2) becomes a linear program with a totally unimod-
+ular constraint matrix. It is hence no restriction to assume that x and π are integral, so that
+the bound π < T in (1) can safely be replaced with π≤ T− 1. For the purpose of this pa-
+per, we will however not treat (2) as a pure integer program, as was done by Liebchen and
+Swarat (2008). We will instead investigate proper mixed-integer formulations, where the pe-
+riodic tension variables x and the periodic timetable variables π are considered as continuous
+variables.
+4
+An alternative MIP formulation for PESP is the cycle-based formulation, which has been re-
+ported to be computationally beneficial (see., e.g., Bornd¨orfer, Lindner, and Roth 2020; Liebchen
+2008; Liebchen and Peeters 2009; Peeters 2003; Schiewe and Sch¨obel 2020):
+Minimize w⊤x
+s.t. Γx = Tz,
+ℓ≤ x≤ u,
+z integer.
+(3)
+In (3), x represents a periodic tension, and z is an integral cycle offset. A periodic timetable
+π can be recovered from x by a graph traversal.
+To explain the further ingredients of the formulation (3), we will require more definitions
+about cycles, cycle spaces and cycle bases, see Kavitha et al. (2009) for an overview. The cycle
+spaceC of G is the abelian group
+C :=
+(
+γ∈ ZA
+∀i∈ V : ∑
+a∈δ+(i)
+γa = ∑
+a∈δ−(i)
+γa
+)
+.
+In terms of linear algebra, C is the kernel over the integers of the incidence matrix of G; in
+the language of network flows, C is the space of all integer-valued (and arbitrarily signed)
+circulations in G. The rank of C is the cyclomatic number µ of G. We assume that G is weakly
+connected (Remark 2.3), so that µ =|A|−| V| + 1.
+A vector γ∈C∩{− 1, 0, 1}A will be called an oriented cycle. When ignoring arc directions,
+the support{a∈ A| γa̸= 0} makes up a possibly non-simple cycle in G. We call arcs a with
+γa > 0 forward and those with γa < 0 backward. Any γ∈C can be decomposed into its positive
+resp. negative part γ+ resp. γ−, i.e., γ+ := max(γ, 0) and γ− := max(−γ, 0). The length of an
+oriented cycle γ is|γ| :=|{a∈ A| γa̸= 0}|.
+A set B of µ oriented cycles is called an integral cycle basis of G if B is a basis for C as an
+abelian group, i.e., if every element of the cycle space C can be written as a unique integral
+linear combination of the oriented cycles in B. A particular class of integral cycle bases are
+the (strictly) fundamental cycle bases: LetT be some spanning tree of G. Then the fundamental
+cycle induced by the co-tree arc a ofT is the unique cycle γ obtained by adding a toT with
+the convention that γa = 1. A fundamental cycle basis is then given by the collection of µ
+fundamental cycles ofT . Arranging the oriented cycles of an integral cycle basis B as rows of
+a matrix, we obtain a cycle matrix Γ∈{− 1, 0, 1}B×A.
+Example 2.4. In the example from Figure 1, we haveµ = 3. An integral cycle basisB is outlined
+in Figure 2.
+The following theorem shows that the MIP (3) is indeed a valid formulation of PESP .
+Theorem 2.5 (Cycle periodicity property, Liebchen & Peeters, 2009) . For a vector x ∈ RA, the
+following are equivalent:
+(a) x satisfies condition (1),
+(b) γ⊤x≡ 0 mod T for all γ∈C ,
+(c) Γx≡ 0 mod T for the cycle matrix Γ of an integral cycle basis of G.
+In the sequel, we will focus on the cycle-based formulation (3), which is justified by the
+following remark.
+5
+0 1 4 5
+9 8 5 4
+[1, 2], 11
+1
+[3, 6], 11
+3
+[1, 2], 11
+1
+[1, 2], 11
+1
+[3, 6], 11
+3
+[1, 2], 11
+1
+[1, 10], 10
+9
+[1, 10], 10
+1
+[3, 12], 0
+3
+[3, 12], 0
+11γ1 γ2 γ3
+Figure 2: In the instance from Figure 1, the oriented cyclesγ1, γ2, γ3 constitute an integral cycle
+basis, as they are the fundamental cycles of the highlighted spanning tree. The cycle γ2 uses
+only forward arcs, while γ1 and γ3 have both forward and backward arcs. The tension γ⊤
+3 x
+along γ3 is 1 + 1 + 9− 1 = 10≡ 0 mod 10, and γ⊤
+1 x and γ⊤
+2 x are integer multiples of T = 10
+as well.
+Remark 2.6. The incidence-based formulation (2) is a particular incarnation of the cycle-based
+formulation (3) in the following sense: Let I = ( G, T, ℓ, u, w) be a PESP instance. We can
+augment I to an instance I′ such that the incidence-based MIP formulation (2) for I coincides
+with the cycle-based MIP formulation (3) for I′ for a certain integral cycle basis B with cycle
+matrix Γ. To this end, we add a new vertex s and connect it to every original vertex i∈ V. Set
+ℓsi := 0, usi := T− 1, wsi := 0. The subgraph T on the arcs{(s, i)| i∈ V} is a spanning tree
+of the augmented graph. Each fundamental cycle has the vertex sequence (s, i, j, s) for some
+arc a = ( i, j)∈ A; we assume that the arcs (s, i) and (i, j) are forward, and that the arc (s, j)
+is backward. The constraint in (3) for the cycle (s, i, j, s) is then given by xsi + xa− xsj = Tza.
+Relabeling xsi as πi for i∈ V and za as pa for a∈ A, the formulation (3) for the augmented
+instance and the cycle matrix Γ given by the fundamental cycle basis with respect toT indeed
+turns out to be the same as the formulation (2) for the original instance I. In particular, the
+PESP instances I and I′ can be considered equivalent.
+Example 2.7. Figure 3 shows the augmented instance I′ obtained from the instance I from
+Figure 1 according to Remark 2.6.
+0
+0 1 4 5
+9 8 5 4
+[1, 2], 11
+1
+[3, 6], 11
+3
+[1, 2], 11
+1
+[1, 2], 11
+1
+[3, 6], 11
+3
+[1, 2], 11
+1
+[1, 10], 10
+9
+[1, 10], 10
+1
+[3, 12], 0
+3
+[3, 12], 0
+11
+Figure 3: Augmentation of the instance in Figure 1 according to Remark 2.6. The new vertex s
+and the new arcs (s, i) are highlighted in green. The highlighted arcs form a spanning tree of
+the augmented instance. The periodic tension xsi of a highlighted arc (s, i) can be read off the
+timetable value πi given as vertex label at the gray vertex i.
+6
+2.3 The Periodic Timetabling Polytope
+Before analyzing the split closure, we need to understand the geometric object behind the
+feasible region of a PESP instance, and also of its natural LP relaxation.
+Definition 2.8. For a PESP instance (G, T, ℓ, u, w) and a cycle matrix Γ of an integral cycle basis
+B, define
+P :={(x, z)∈ RA× RB| Γx = Tz, ℓ≤ x≤ u},
+PI := conv{(x, z)∈ RA× ZB| Γx = Tz, ℓ≤ x≤ u}.
+We will callP the fractional periodic timetabling polytope andPI the integer periodic timetabling
+polytope.
+PI is the convex hull of the feasible solutions to (3), and the fractional periodic timetabling
+polytopeP is the polyhedron associated to the natural linear programming relaxation of (3).
+Observe that this relaxation is very weak:P is combinatorially equivalent to the hyperrectan-
+gle ∏a∈A[ℓa, ua], and an optimal vertex of the LP relaxation of (3) is given by (ℓ, Γℓ/T).
+Remark 2.9. The choice of a cycle basis Γ is not essential for the definition ofP andPI: If Γ′ is
+the cycle matrix of another integral cycle basis, then there is a unimodular matrix U such that
+Γ′ = UΓ, and (x, z)7→ (x, Uz) is a Z-linear isomorphism.
+Several classes of valid inequalities forPI are known (N. Lindner & Liebchen, 2020; T. Lind-
+ner, 2000; Nachtigall, 1996, 1998; Odijk, 1994). We will focus on those that are defined in terms
+of elements of the cycle space C. The cycle periodicity property (Theorem 2.5) immediately
+shows:
+Theorem 2.10 (Odijk, 1994). Let γ∈C . Then the followingcycle inequality holds for all(x, z)∈P I:
+&
+γ⊤
++ℓ− γ⊤
+−u
+T
+’
+≤ γ⊤x
+T ≤
+$
+γ⊤
++u− γ⊤
+−ℓ
+T
+%
+. (4)
+Since the rows of the cycle matrix Γ are oriented cycles, Theorem 2.10 implies bounds on
+the z-variables in Definition 2.8 as well, so thatP andPI are indeed polytopes.
+Let [·]T denote the modulo T operator with values in [0, T). Another well-known class of
+inequalities is the following:
+Theorem 2.11 (Nachtigall, 1996). Let γ∈C and αγ := [−γ⊤ℓ]T. Then the following change-cycle
+inequality holds for all (x, z)∈P I:
+(T− αγ)γ⊤
++(x− ℓ) + αγγ⊤
+−(x− ℓ)≥ αγ(T− αγ). (5)
+A class generalizing both cycle and change-cycle inequalities are the flip inequalities intro-
+duced by N. Lindner and Liebchen (2020). Let I be a PESP instance and let F ⊆ A be an
+arbitrary subset of arcs. We construct a new PESP instance IF from I by “flipping” the arcs
+in F: We replace each arc a = ( i, j)∈ F by an arc a = ( j, i), and set ℓa :=−ua, ua :=−ℓa,
+and wa :=−wa. From any periodic tension x for I, we obtain a periodic tension xF for IF by
+defining xF,a := xa for a∈ A\ F, and xF,a :=−xa for a∈ F. In particular, I is feasible if and
+only if IF is feasible, and in case of feasibility, both I and IF have the same optimal objective
+value. Moreover, for any γ∈C , we obtain an element γF in the cycle space of IF by setting
+γF,a := γa for a∈ A\ F, and γF,a :=−γa for a∈ F. We can hence consider the change-cycle
+inequality for γF on IF and transform it back to I:
+7
+Theorem 2.12 (N. Lindner & Liebchen, 2020). Let γ∈C and F⊆ A. Set
+αγ,F :=
+"
+− ∑
+a∈A\F
+γaℓa− ∑
+a∈F
+γaua
+#
+T
+.
+Then the following flip inequality holds for all (x, z)∈P I:
+(T− αγ,F) ∑
+a∈A\F:
+γa>0
+γa(xa− ℓa) + αγ,F ∑
+a∈A\F:
+γa<0
+(−γa)(xa− ℓa)
++ αγ,F ∑
+a∈F:
+γa>0
+γa(ua− xa) + (T− αγ,F) ∑
+a∈F:
+γa<0
+(−γa)(ua− xa) ≥ αγ,F(T− αγ,F).
+(6)
+Remark 2.13. The flip inequalities (6) for F = ∅ give exactly the change-cycle inequalities (5).
+Moreover, by flipping all backward resp. all forward arcs of some γ∈C , we obtain Odijk’s
+cycle inequalities (4). Since the left-hand side of (6) is always non-negative for (x, z)∈P , flip
+inequalities with αγ,F = 0 are trivial. Due to symmetry reasons, the flip inequalities for (γ, F)
+and (−γ, F) coincide, and αγ,F = T− α−γ,F when αγ,F≥ 1.
+Definition 2.14. We define the flip polytope as
+Pflip :={(x, z)∈P| (x, z) satisfies the flip inequality for all γ∈C and F⊆ A}.
+Apart from the trivial relation PI ⊆ Pflip ⊆ P, the flip polytope has some interesting
+properties (N. Lindner & Liebchen, 2020): Every vertex ofPI is a vertex ofPflip, but in general
+not a vertex ofP. Moreover, if G is a cactus graph, i.e., every arc is contained in at most one
+simple cycle, thenPflip =PI. However, there are PESP instances with µ = 2 andPflip̸=PI.
+3 The Split Closure of the Periodic Timetabling Polyhedron
+The relation between the periodic timetabling polytope and the flip polytope seems close and
+deserves more attention. In fact, in this section, we will establish that the flip polytope can be
+identified with the split closure.
+3.1 Preliminaries
+We will now recall the definition of split inequalities, split disjunctions, and the split closure,
+following the treatment by Conforti, Cornu ´ejols, and Zambelli (2014). To two matrices AC∈
+Qm×n, AI∈ Qm×p and a vector b∈ Qp, we associate the mixed-integer set
+S :={(x, z)∈ Rn× Zp| ACx + AIz≤ b},
+and the two polyhedra
+P :={(x, z)∈ Rn× Rp| ACx + AIz≤ b}, PI := conv(S).
+A split is a pair (β, β0)∈ Zp× Z. The disjunction
+β⊤z≤ β0 ∨ β⊤z≥ β0 + 1
+is satisfied for all (x, z)∈ conv(S) and is called a split disjunction. In particular, the polyhedron
+P(β,β0) := conv({(x, z)∈ P| β⊤z≤ β0}∪{ (x, z)∈ P| β⊤z≥ β0 + 1})
+8
+contains conv(S). The split closure is now defined as
+Psplit :=
+\
+(β,β0)∈Zp×Z
+P(β,β0) =
+\
+β∈Zp
+conv({(x, z)∈ P| β⊤z∈ Z}). (7)
+The split closure Psplit is a polyhedron (Cook et al., 1990) with the property that conv(S)⊆
+Psplit⊆ P. It is identical to the closure given by Gomory’s mixed-integer (GMI) cuts or mixed-
+integer rounding (MIR) cuts (Nemhauser & Wolsey, 1990). On the downside, optimization and
+hence separation are in general NP-hard (Caprara & Letchford, 2003).
+The split closure can be described as well in terms of defining inequalities: Define
+Λ :=
+
+λ∈ Rm
+
+λ⊤AC = 0, λ⊤AI∈ Zp, λ⊤b /∈ Z, and the rows of (AC AI)
+corresponding to non-zero entries of λ are linearly independent
+
+.
+Each multiplier vector λ∈ Λ defines the split inequality
+λ⊤
++(b− ACx− AIz)
+[λ⊤b]1
++ λ⊤
+−(b− ACx− AIz)
+1− [λ⊤b]1
+≥ 1. (8)
+Here, we decompose λ into its positive part λ+ and negative part λ−, and denote by [·]1 the
+fractional part in [0, 1). The split inequality (8) for λ∈ Λ is valid for P(λ⊤ AI,⌊λ⊤b⌋). Conversely,
+any facet of P(β,β0) is defined by an inequality of the form (8) for some λ∈ Λ with λ⊤AI = β
+and⌊λ⊤b⌋ = β0. Consequently,
+Psplit ={(x, z)∈ P| (x, z) satisfies the split inequality (8) for all λ∈ Λ}.
+3.2 Flipping is Splitting for Periodic Timetabling
+We investigate now the split closure for the cycle-based MIP formulation (3) for the Periodic
+Event Scheduling Problem. Thus let (G = ( V, A), T, ℓ, u, w) be a PESP instance, and let B be
+an integral cycle basis of G with cycle matrix Γ. Rewriting in the form ACx + AIz≤ b, the
+fractional periodic timetabling polytopeP is defined by
+
+
+Γ
+−Γ
+I
+−I| {z }
+AC
+−TI
+TI
+0
+0
+
+
+| {z }
+AI
+x
+z
+
+≤
+
+
+0
+0
+u
+−ℓ
+
+ , (9)
+where I denotes the identity matrix. We will write a multiplier vector λ∈ Λ as
+λ = ( λ1, λ2, λ3, λ4)∈ RB× RB× RA× RA
+corresponding to the four row blocks in (9).
+Theorem 3.1. Every flip inequality with αγ,F̸= 0 is a split inequality for the cycle-based MIP formu-
+lation of PESP (3) and vice versa. In particular,Psplit =Pflip.
+Proof. We analyze the set Λ for the MIP (3). For λ∈ Λ, we have
+λ⊤AC = ( λ1− λ2)⊤Γ + (λ3− λ4)⊤ and λ⊤AI =−T(λ1− λ2)⊤.
+As λT AI is integer, we find that γ := T(λ1− λ2)⊤Γ is an integer linear combination of the
+rows of the cycle matrix Γ, so that γ∈C . From λT AC = 0 we infer that λ3− λ4 =−γ/T. By
+9
+the linear independence condition, for an arc a∈ A, not both of λ3,a and λ4,a can be non-zero.
+Hence, when we set F :={a∈ A| λ3,a̸= 0}, we have
+λ3,a =
+(
+−γa/T if a∈ F,
+0 if a∈ A\ F, and λ4,a =
+(
+γa/T if a∈ A\ F,
+0 if a∈ F. (10)
+With that, the fractional part [λ⊤b]1 evaluates to
+[λ⊤b]1 = [ λ⊤
+3 u− λ⊤
+4 ℓ]1 =
+"
+− ∑
+a∈F
+γaua
+T − ∑
+a∈A\F
+γaℓa
+T
+#
+1
+.
+Observe that for any y∈ R, we have
+T
+h y
+T
+i
+1
+= T
+ y
+T−
+j y
+T
+k
+= y− T
+j y
+T
+k
+= [y]T,
+so that
+T[λ⊤b]1 = T[λ⊤
+3 u− λ⊤
+4 ℓ]1 = αγ,F, (11)
+where αγ,F is as in Theorem 2.12, and we have αγ,F̸= 0 because λ⊤b /∈ Z.
+We now consider the expressions λ⊤
+±(b− ACx− AIz). Since for (x, z)∈P ,
+b− ACx− AIz = (−Γx + Tz, Γx− Tz, u− x, x− ℓ)⊤ = (0, 0,u− x, x− ℓ)⊤,
+we have
+λ⊤
++(b− ACx− AIz) = 1
+T ∑
+a∈F
+γa<0
+γa(ua− xa) + 1
+T ∑
+a∈A\F
+γa>0
+γa(xa− ℓa),
+λ⊤
+−(b− ACx− AIz) = 1
+T ∑
+a∈F
+γa>0
+γa(ua− xa) + 1
+T ∑
+a∈A\F
+γa<0
+γa(xa− ℓa).
+(12)
+It is now evident from (11) and (12) that multiplying the split inequality (8) forλ with αγ,F(T−
+αγ,F) yields the flip inequality (6) for (γ, F).
+To prove the converse, starting from γ∈C and F⊆ A with αγ,F̸= 0, we define λ3 and λ4
+as in (10), so that λ3− λ4 =−γ/T. Moreover, as (11) holds, we have thatλ⊤b is not an integer.
+Since γ∈C , there is an integral vector η∈ ZB with η⊤Γ = γ. Then λ := ( η/T, 0,λ3, λ4)∈ Λ,
+and the split inequality for λ is equivalent to the flip inequality for (γ, F).
+N. Lindner and Liebchen (2020) proved thatPflip =PI if the cyclomatic number µ of G is
+at most one by analyzing the combinatorial structure ofPflip. In terms of the split closure, this
+result becomes almost trivial:
+Corollary 3.2. Suppose that µ≤ 1. ThenPsplit =PI.
+Proof. This is clear for µ =|B| = 0, as
+P =Psplit =PI ={(x, z)∈ RA| ℓ≤ x≤ u}.
+For µ =|B| = 1, there is only a single integer variable z, and by virtue of (7),
+Psplit =
+\
+β∈Z
+conv{(x, z)∈P | βz∈ Z} = conv{(x, z)∈P | z∈ Z} =PI.
+10
+3.3 Chv´ atal Closure
+For any mixed-integer set S defined by (AC, AI, b) with associated polyhedron P, one can
+define the Chv´ atal closureas a “one-side split closure” by
+PCh :=
+\n
+P(β,β0)
+(β, β0)∈ Zp× Z s.t. P∩{ β⊤z≤ β0} = ∅ or P∩{ β⊤z≥ β0 + 1} = ∅
+o
+,
+see, e.g., Conforti et al. (2010, 2014). It is clear that Psplit ⊆ PCh ⊆ P. For Periodic Event
+Scheduling, we find:
+Theorem 3.3. The Chv´ atal closure of the MIP(3) is given by
+PCh ={(x, z)∈P| (x, z) satisfies the cycle inequality (4) for all γ∈C} .
+Proof. We need to determine those (β, β0)∈ ZB× Z for which one of P∩{ β⊤z≤ β0} or
+P∩{ β⊤z≥ β0 + 1} is empty. Since Γx = Tz holds for all (x, z)∈P , we have β⊤z = γ⊤x
+T for
+γ := β⊤Γ∈C for an arbitrary choice of β∈ ZB. Let
+k1 :=
+
+min
+ γ⊤x
+T
+ (x, z)∈P
+
+=
+&
+γ⊤
++ℓ− γ⊤
+−u
+T
+’
+,
+k2 :=
+
+max
+ γ⊤x
+T
+ (x, z)∈P
+
+=
+$
+γ⊤
++u− γ⊤
+−ℓ
+T
+%
+.
+ThenP∩{ γ⊤x
+T ≤ β0} = ∅ for all β0≤ k1− 1 andP∩{ γ⊤x
+T ≥ β0 + 1} = ∅ for β0≥ k2. If
+k1≥ k2 + 1, thenPCh = ∅, and no (x, z)∈P satisfies the cycle inequality (4) for γ. Otherwise,
+both polyhedraP∩{ γ⊤x
+T ≥ k1} andP∩{ γ⊤x
+T ≤ k2} are non-empty, and they are defined by
+P and Odijk’s cycle inequalities (4).
+Moreover, sinceP∩{ γ⊤x
+T ≥ k1}⊆P∩{ γ⊤x
+T ≥ β0} for any β0≤ k1 andP∩{ γ⊤x
+T ≤ k2}⊆
+P∩{ γ⊤x
+T ≤ β0} for β0≥ k2, we can conclude that
+\
+β0≤k1−1
+P(β,β0) = P(β,k1−1) and
+\
+β0≥k2
+P(β,β0) = P(β,k2).
+We conclude that for each β∈ ZB and k1 and k2 as above,
+\n
+P(β,β0)
+β0∈ Z s.t. P∩{ β⊤z≤ β0} = ∅ or P∩{ β⊤z≥ β0 + 1} = ∅
+o
+= P(β,k1−1)∩ P(β,k2),
+from which the claim follows.
+4 Separation of Split Cuts
+From a practical point of view, the split closure can be a valuable tool to provide dual bounds
+for mixed integer programs. Of course, this requires efficient separation methods. As we have
+established that the split closure is of a specific form in the case of periodic timetabling, we can
+make use of the combinatorial structure behind flip inequalities to separate cuts.
+11
+4.1 Simple Cycles
+We show at first that for separating split/flip inequalities, it suffices to considersimple oriented
+cycles, i.e., oriented cycles γ∈ C∩{−1, 0, 1}A that yield a simple cycle on the underlying
+undirected graph of G.
+Lemma 4.1 (Orientation-preserving cycle decomposition) . Let γ ∈ C. Then there are simple
+oriented cycles δ1, . . . ,δr∈C such that γ = ∑r
+k=1 δk, γ+ = ∑r
+k=1 δk,+, and γ− = ∑r
+k=1 δk,−.
+Proof. Let A+ :={a∈ A| γa > 0} and A− :={a∈ A| γa < 0} be the set of forward and
+backward arcs of γ, respectively. Construct a digraph Gγ, whose set of arcs Aγ is given by
+Aγ := A+∪{ (j, i)| (i, j)∈ A−}.
+Define gij := γij if (i, j)∈ A+ and gji :=−γij if (i, j)∈ A−. Then g≥ 0 is a circulation in Gγ,
+so that it decomposes into simple directed cycles d1, . . . ,dr. Finally set δk,ij := dk,ij if (i, j)∈ A+
+and δk,ij :=−dk,ji if (i, j)∈ A−.
+Theorem 4.2. Let F⊆ A and (x, z)∈P . If (x, z) satisfies all flip inequalities w.r.t. F and all simple
+oriented cycles γ, then it satisfies all flip inequalities w.r.t. F and all γ∈C . In particular,
+Psplit =Pflip =
+
+(x, z)∈P
+
+(x, z) satisfies the flip inequality
+for all simple oriented cycles γ∈C and all F⊆ A
+
+.
+Proof. The inclusion (⊆) is clear, it remains to show (⊇). Suppose that (x, z) satisfies the flip
+inequalities w.r.t. F and all simple oriented cycles. Moving to the flipped instance IF as in
+Section 2.3, we can assume thatF = ∅, so that it suffices to consider the change-cycle inequality
+(5) for an arbitrary γ∈C . Let γ = δ1 +··· + δr be an orientation-preserving decomposition as
+in Lemma 4.1. We proceed by induction on r.
+If r≤ 1, then γ = 0 or γ is simple, and there is nothing to show.
+Now assume r≥ 2. There is nothing to show if αγ = 0, as the left-hand side of the change-
+cycle inequality is always non-negative. We hence assume αγ > 0.
+By induction hypothesis, (x, z) satisfies the change-cycle inequality for the cycles δ := δ1
+and ε := δ2 +··· + δr. If αδ = 0 resp. αε = 0, then we have αγ = αε resp. αγ = αδ, as
+αγ = [ αδ + αε]T. The validity of the change-cycle inequality for γ then follows immediately
+because the right-hand side equals the one for ε resp. δ, while the left-hand side can only
+become larger.
+We are hence left with the case αγ, αδ, αε > 0. In this case we can rewrite the change-cycle
+inequality (5) so that it is of the form
+γ⊤
++(x− ℓ)
+αγ
++ γ⊤
+−(x− ℓ)
+T− αγ
+≥ 1,
+which will be the key ingredient in our argumentation. Define
+κδ := min
+ αδ
+αγ
+, T− αδ
+T− αγ
+
+and κε := min
+ αε
+αγ
+, T− αε
+T− αγ
+
+.
+12
+With y := x− ℓ, using that (x, z) satisfies the change-cycle inequality w.r.t. bothδ and ε,
+γ⊤
++y
+αγ
++ γ⊤
+−y
+T− αγ
+= δ⊤
++y
+αγ
++ δ⊤
+−y
+T− αγ
++ ε⊤
++y
+αγ
++ ε⊤
+−y
+T− αγ
+= αδ
+αγ
+δ⊤
++y
+αδ
++ T− αδ
+T− αγ
+δ⊤
+−y
+T− αδ
++ αε
+αγ
+ε⊤
++y
+αε
++ T− αε
+T− αγ
+ε⊤
+−y
+T− αε
+≥ κδ
+ 
+δ⊤
++y
+αδ
++ δ⊤
+−y
+T− αδ
+!
++ κε
+ 
+ε⊤
++y
+αε
++ ε⊤
+−y
+T− αε
+!
+≥ κδ + κε,
+Claim. κδ + κε = 1.
+If the claim holds, then the change-cycle inequality w.r.t.γ holds for (x, z), and we are done.
+Recall that αγ = [ αδ + αε]T, so that
+αγ =
+(
+αδ + αε if αδ + αε < T,
+αδ + αε− T otherwise.
+If αδ + αε < T, then αγ = αδ + αε, hence αδ≤ αγ and T− αγ = T− αδ− αε≤ T− αδ, so that
+κδ = αδ/αγ. Analogously, κε = αε/αγ, so that κδ + κε = 1.
+In the other case, we have αγ = αδ + αε− T. From this, we infer αδ = αγ + T− αε≥ αγ
+and T− αγ = 2T− αδ− αε≥ (T− αδ) + (T− αε)≥ T− αδ, so that κδ = ( T− αδ)/(T− αγ).
+Analogously, κε = ( T− αε)/(T− αγ), so that again κδ + κε = 1.
+Using Theorem 3.3 and Remark 2.13, Theorem 4.2 implies the analogous result for the
+Chv´atal split closure and the cycle inequalities:
+Corollary 4.3. Let (x, z)∈P . If (x, z) satisfies all cycle inequalities w.r.t. all simple oriented cyclesγ,
+then it satisfies all cycle inequalities for all γ∈C . In particular,
+PCh =
+
+(x, z)∈P
+
+(x, z) satisfies the cycle inequality
+for all simple oriented cycles γ∈C
+
+.
+4.2 Separation Hardness
+N. Lindner and Liebchen (2020) outline a pseudo-polynomial time algorithm based on the
+dynamic program by Bornd¨orfer, Hoppmann, et al. (2020) that finds a maximally violated flip
+inequality (if there is any), i.e., a simple cycle γ and a set F⊆ A such that the difference of
+the right-hand and left-hand sides of (6) is maximum. We prove here that pseudo-polynomial
+time is best possible unless P = NP:
+Theorem 4.4. Given (x, z)∈P and M ≥ 0, it is weakly NP-hard to decide whether there exist a
+simple cycle γ and a subset F⊆ A such that (x, z) violates the flip inequality for (γ, F) by at least M.
+Proof. We reduce the weakly NP-hard Ternary Partition Problem (Bornd ¨orfer, Hoppmann, et
+al., 2020): Given m∈ N and c∈ Nm, is there a∈{− 1, 0, 1}m such that ∑m
+i=1 aici =± 1
+2 ∑m
+i=1 ci?
+For a Ternary Partition intance (m, c), we define a PESP instance (G, T, ℓ, u, w) as follows: The
+digraph G = (V, A) is given by a complete directed graph on the vertex set
+V :={1+, 1−, 2+, 2−, . . . ,m+, m−},
+13
+where we delete the arcs (1−, 1+), (2−, 2+), . . . ,(m−, m+). We set T := ∑m
+i=1 ci and
+ℓi+i− := ci, ui+i− := T, wi+i− := 1 for all i∈{ 1, . . . ,m}.
+For all other arcs a, we set ℓa := ua := wa := 0. As for any PESP instance, the optimal solution
+to the LP relaxation of (3) is given by x∗ = ℓ.
+Suppose now that x∗ = ℓ violates some flip inequality (6) for some simple oriented cycle γ
+and some F⊆ A by at least M := T2
+4 . Since x∗ = ℓ, only arcs in F contribute non-trivially to
+the left-hand side of (6), moreover, these arcs are all of the form (i+, i−). We hence obtain
+αγ,F ∑
+(i+,i−)∈F,γi+i− =1
+(T− ci) + (T− αγ,F) ∑
+(i+,i−)∈F,γi+i− =−1
+(T− ci)≤ αγ,F(T− αγ,F)− M, (13)
+where αγ,F = [− ∑(i+,i−)/∈F γi+i−ci]T. As the left-hand side of (6) is non-negative, we have that
+αγ,F(T− αγ,F)≥ M = T2/4, which implies αγ,F = T/2. Set ai :=−γi+,i− for all i∈{ 1, . . . ,m}.
+Then [∑m
+i=1 aici]T = αγ,F = T/2, and as−T≤ ∑m
+i=1 aici≤ T, we find that ∑m
+i=1 aici =±T/2. In
+particular, a violated flip inequality leads to a positive answer to the Ternary Partition instance.
+Conversely, suppose that there is a∈{− 1, 0, 1}m such that ∑m
+i=1 aici =±T/2. Construct
+a simple oriented cycle γ with γi+i− :=−ai for all i∈{ 1, . . . ,m}. Then αγ,∅ = T/2, and the
+flip inequality for γ and F = ∅ (i.e., the change-cycle inequality for γ) is violated by at least
+T2/4 = M, because the left-hand side of (13) vanishes.
+In practice, the dynamic program indicated in (N. Lindner & Liebchen, 2020) consumes
+too much memory. It is therefore advantageous to switch to a cut-generating MIP . Balas and
+Saxena (2008) describe a parametric MIP with a single parameter θ∈ [0, 1] for this purpose.
+We are however in a better situation: Translating to periodic timetabling via Theorem 3.1, the
+parameter θ essentially corresponds to αγ,F, which is always an integer between 0 and T− 1.
+This means that the parametric MIP can be replaced by a finite sequence of standard IPs for
+each such integer αγ,F. The formulation of the IP (14) is straightforward from the definition (6)
+of flip inequalities:
+Theorem 4.5. Let (x, z)∈P\P flip and α∈{ 1, . . . ,T}. Then a maximally violated flip inequality
+w.r.t. (x, z) with αγ,F = α among all oriented cycles γ and all F⊆ A is found by the following integer
+program:
+Minimize (T− α) ∑
+a∈A
+(xa− ℓa)y+
+a + α ∑
+a∈A
+(xa− ℓa)y−
+a
++α ∑
+a∈A
+(xa− ℓa) f +
+a + (T− α) ∑
+a∈A
+(ua− xa) f−
+a
+s.t. ∑
+a∈A
+ℓa(y−
+a− y+
+a ) + ∑
+a∈A
+ua( f−
+a − f +
+a ) + kT = α
+∑
+a∈δ+(v)
+γa− ∑
+a∈δ−(v)
+γa = 0, v∈ V,
+f +− f− + y+− y− = γ,
+0≤ f + + f− + y+ + y−≤ 1,
+f +, f−, y+, y−∈{ 0, 1}A,
+γ∈{− 1, 0, 1}A,
+k∈ Z.
+(14)
+Any feasible solution of (14) with objective value less thanα(T− α) will produce a violated
+flip inequality. Recall from Remark 2.13 that flip inequalities with αγ,F = 0 are trivial and
+cannot be violated, and that due to symmetry, it is not necessary to consider the IP (14) for
+α≥ T/2.
+14
+4.3 Separation for a Fixed Cycle
+We discuss now how to find a maximally violated flip inequality in linear time when the cycle
+γ is already fixed. To this end, we take the perspective of split cuts. Consider again a mixed-
+integer set defined by (AC, AI, b) and the associated polyhedron P ={ACx + AIz≤ b}. When
+a split (β, β0) is fixed, then the separation problem on P(β,β0) can be solved as follows (Balas
+et al., 1993; Bonami, 2012; Conforti et al., 2014): Given (x, z)∈ P, check whether β⊤z≤ β0 or
+β⊤z≥ β0 + 1. If yes, then (x, z)∈ P(β,β0). Otherwise, solve the linear program
+Minimize (s− t)⊤b + 1
+β⊤z− β0
+· t⊤(b− ACx− AIz)
+s.t. (s− t)⊤AC = 0
+(s− t)⊤AI = β⊤
+s, t≥ 0.
+(15)
+If the value of (15) is at least β0 + 1, then (x, z)∈ P(β,β0), otherwise it is not. In the latter case,
+if we take a basic optimal solution (s∗, t∗), then (x, z) is separated by the split inequality w.r.t.
+s∗− t∗. This cut-generating LP (15) finds a maximally violated split inequality in the following
+sense:
+Lemma 4.6. Suppose that (x, z) ∈ P\ P(β,β0). Let (s∗, t∗) be an optimal basic solution of (15),
+λ∗ := s∗− t∗. Then
+[λ∗⊤b]1(1− [λ∗⊤b]1)− (1− [λ∗⊤b]1)λ∗⊤
++ (b− ACx− AIz)− [λ∗⊤b]1λ∗⊤
+− (b− ACx− AIz) (16)
+is maximum among all λ = s− t such that (s, t) is feasible for (15) and λ⊤b∈ [β0, β0 + 1).
+Proof. Since (s∗, t∗) is basic, we have λ∗
++ = s and λ∗
+− = t. As (x, z)∈ P\ P(β,β0), β⊤z− β0 > 0.
+Then λ∗ maximizes
+−(β⊤z− β0)λ⊤b− λ⊤
+−(b− ACx− AIz).
+Adding a constant term, λ∗ also maximizes
+(β⊤z− β0)(β0 + 1)− (β⊤z− β0)λ⊤b− λ⊤
+−(b− ACx− AIz)
+= ( β⊤z− β0)(β0 + 1− λ⊤b)− λ⊤
+−(b− ACx− AIz).
+Observing that λ⊤(b− ACx− AIz) = λ⊤b− β⊤z, this is the same as
+= ( λ⊤b− λ⊤(b− ACx− AIz)− β0)(β0 + 1− λ⊤b)− λ⊤
+−(b− ACx− AIz)
+= ( λ⊤b− β0)(β0 + 1− λ⊤b)− (β0 + 1− λ⊤b)λ⊤(b− ACx− AIz)− λ⊤
+−(b− ACx− AIz)
+= ( λ⊤b− β0)(β0 + 1− λ⊤b)− (β0 + 1− λ⊤b)λ⊤
++(b− ACx− AIz)
+− (λ⊤b− β0)λ⊤
+−(b− ACx− AIz).
+Since λ⊤b∈ [β0, β0 + 1), [λ⊤b]1 = λ⊤b− β0 and 1− [λ⊤b]1 = β0 + 1− λ⊤b, and we arrive at
+(16).
+Note that the condition λ⊤b∈ [β0, β0 + 1) in Lemma 4.6 is no restriction, since it suffices
+to consider λ for which⌊λ⊤b⌋ = β0 (cf. Section 3). We obtain the following in the context of
+periodic timetabling:
+15
+Theorem 4.7. LetP be a fractional periodic timetabling polytope. Let (x, z) ∈ P, γ ∈ Cwith
+γ⊤x /∈ TZ, and set g := T/[−γ⊤x]T. Then the flip inequality w.r.t. γ and
+F :={a∈ A| γa > 0 and ua− ℓa≥ g(ua− xa)}∪{ a∈ A| γa < 0 and ua− ℓa≤ g(xa− ℓa)}
+is maximally violated by (x, z) among the flip inequalities w.r.t. γ. In particular, a maximally violated
+flip inequality w.r.t. γ can be found in O(|γ|) time.
+Proof. We first write down the cut-generating LP (15) for the PESP situation (9):
+Minimize s⊤
+3 u− t⊤
+3 u− s⊤
+4 ℓ + t⊤
+4 ℓ + 1
+β⊤z− β0
+· (t⊤
+3 (u− x) + t⊤
+4 (x− ℓ))
+s.t. (s1− t1− s2 + t2)⊤Γ + s⊤
+3− t⊤
+3− s⊤
+4 + t⊤
+4 = 0,
+−s1 + t1 + s2− t2 = β
+T ,
+s1, s2, s3, s4, t1, t2, t3, t4≥ 0.
+Recall from Theorem 3.1 that a flip inequality w.r.t.γ corresponds to a split inequality derived
+from P(β,β0) with β⊤Γ =−γ. Since (x, z)∈P , we have β0 =⌊β⊤z⌋ =⌊−γ⊤x/T⌋. Eliminating
+the variables s1, s2, t1, t2, and setting
+g := 1
+β⊤z− β0
+= 1
+[β⊤z]1
+= 1
+[β⊤Γx/T]1
+= 1
+[−γ⊤x/T]1
+= T
+[−γ⊤x]T
+,
+this becomes
+Minimize s⊤
+3 u− t⊤
+3 u− s⊤
+4 ℓ + t⊤
+4 ℓ + g· (t⊤
+3 (u− x) + t⊤
+4 (x− ℓ))
+s.t. s3− t3− s4 + t4 =− γ
+T ,
+s3, s4, t3, t4≥ 0.
+This linear program is trivial to solve: In each basic solution, for each arc a∈ A at most one of
+s3,a, s4,a, t3,a, t4,a will be non-zero, and s3,a = s4,a = t3,a = t4,a = 0 for all a∈ A with γa = 0. We
+examine the contribution to the objective for each arc a in γ in such a basic solution:
+If γa > 0, then either t3,a > 0 or s4,a > 0. In the first case, the contribution to the objective is
+γa(g(ua− xa)− ua)/T, otherwise−γaℓa/T. Otherwise, if γa < 0, then either s3,a > 0 or t4,a >
+0, the contribution being −γaua/T resp.−γa(ℓa + g(xa− ℓa))/T. In particular, an optimal
+solution is given by
+t3,a := γa
+T for all a s.t. γa > 0 and− ℓa≥ g(ua− xa)− ua,
+s4,a := γa
+T for all a s.t. γa > 0 and− ℓa < g(ua− xa)− ua,
+s3,a :=− γa
+T for all a s.t. γa < 0 and ua≤ g(xa− ℓa) + ℓa,
+t4,a :=− γa
+T for all a s.t. γa < 0 and ua > g(xa− ℓa) + ℓa,
+and s3,a := s4,a := t3,a := t4,a := 0 otherwise. The cut derived from this solution is the split
+inequality for λ = s− t, which by Theorem 3.1 corresponds to the flip inequality for γ and
+F ={a∈ A| λ3,a̸= 0}
+={a∈ A| γa > 0 and ua− ℓa≥ g(ua− xa)}∪{ a∈ A| γa < 0 and ua− ℓa≤ g(xa− ℓa)}.
+Observe that by (11), T[λ⊤b]1 = αγ,F. Using (12) and multiplying (16) with T2 therefore yields
+the violation of the flip inequality w.r.t. (γ, F). By Lemma 4.6, we conclude that the violation
+is indeed maximal.
+16
+5 Comparing Split Closures
+Recall that the Periodic Event Scheduling Problem can be formulated in two ways as a MIP ,
+where the incidence-based formulation (2) is essentially a special case of the cycle-based for-
+mulation (3) by virtue of Remark 2.6. The methods of Section 3 therefore apply to both formu-
+lations, and the question arises whether one of the two split closures is stronger. We will show
+that both closures are in fact of the same strength in Section 5.3.
+Typically, the integer variables in both formulations are general. However, under certain
+circumstances, the periodic offset variables pa in (2) can be assumed to be binary (Liebchen,
+2006). We will discuss Section 5.4 how to achieve binary variables by a subdivision procedure.
+We will show that this binarization approach does not lead to a stronger split closure.
+We show in Section 5.2 that split closures commute with Cartesian products, which means
+in the PESP situation that the split closures can be considered on blocks of G individually.
+However, to be able to compare split closures of different polyhedra, we need to develop a
+few technicalities first in Section 5.1.
+5.1 Mixed-Integer-Compatible Maps
+We begin with two mixed-integer sets
+Si :={(x, z)∈ Rni× Zpi| Ai
+Cx + Ai
+Iz≤ bi}, i∈{ 1, 2},
+and the associated polyhedra
+Pi :={(x, z)∈ Rni× Rpi| Ai
+Cx + Ai
+Iz≤ bi}, (Pi)I := conv(Si), i∈{ 1, 2}.
+Definition 5.1. A map φ : Rn1× Rp1→ Rn2× Rp2 is mixed-integer-compatible if φ is affine and
+φ(Rn1× Zp1)⊆ Rn2× Zp2.
+In particular, if φ(P1)⊆ P2 for a mixed-integer-compatible map φ, then φ(S1)⊆ S2 and
+φ((P1)I)⊆ (P2)I.
+Lemma 5.2. Let ψ : Rn1× Rp1→ Rn2× Rp2 be a linear map and let ψ∗ : Rn2× Rp2→ Rn1× Rp1
+be the corresponding dual linear map, identifying dual vector spaces choosing standard bases. Then the
+following are equivalent:
+(1) ψ is mixed-integer-compatible.
+(2) ψ(Rn1×{ 0})⊆ Rn2×{ 0} and ψ∗({0}× Zp2)⊆{ 0}× Zp1.
+Proof. (1)⇒ (2): For the first statement consider for i∈ [n1] the i-th standard basis vector
+ei∈ Rn1. Then ψ(ei, 0) = ( x, z) for some x∈ Rn2 and z∈ Rp2. But as ψ is linear and mixed-
+integer-compatible, ψ(λei, 0) = ( λx, λz) with λz∈ Zp2 for all λ∈ R, so that z = 0.
+For the second statement, consider for j∈ [p2] the j-th standard basis vector ej. Then for
+i∈ [n1], the i-th coordinate of ψ∗(0, ej) is given by (0, ej)⊤ψ(ei, 0) = 0 by the first statement.
+For i∈ [p1], the (n1 + i)-th coordinate of ψ∗(0, ej) is given by (0, ej)⊤ψ(0, ei), which is integral
+as ψ is mixed-integer-compatible.
+(2)⇒ (1): Let (x, z)∈ Rn1× Zp1. Then ψ(x, z) = ψ(x, 0) + ψ(0, z), so using linearity
+and the first statement in (2), it suffices to consider ψ(0, ei) for i∈ [p1]. But now for j∈ [p2],
+the (n1 + i)-th coordinate of ψ∗(0, ej) is integral by the second statement in (2), and since it
+is given by (0, ej)⊤ψ(0, ei), we conclude that the (n2 + j)-th coordinate of ψ(0, ei) is integer.
+Consequently, ψ must be mixed-integer-compatible.
+17
+The following is a generalization of Theorem 1 in (Dash et al., 2018).
+Theorem 5.3. Let φ be a mixed-integer-compatible map with φ(P1) ⊆ P2. Then φ((P1)split) ⊆
+(P2)split.
+Proof. Consider (x1, z1)∈ (P1)split and β2∈ Zp2. We need to show that φ(x1, z1) is a convex
+combination of points (xi
+2, zi
+2)∈ P2 with β⊤
+2 zi
+2 integral. Since φ is mixed-integer-compatible,
+the last p2 entries of φ(0, 0) are integral, and so the linear map ψ := φ− φ(0, 0) is mixed-
+integer-compatible as well. By Lemma 5.2, ψ∗(0, β2) = ( 0, β1) for some β1 ∈ Zp1. Since
+(x1, z1)∈ (P1)split, it is a convex combination of (xi
+1, zi
+1)∈ P1 with β⊤
+1 zi
+1∈ Z. Write
+(xi
+2, zi
+2) := φ(xi
+1, zi
+1) = ψ(xi
+1, zi
+1) + φ(0, 0)∈ P2.
+Then
+β⊤
+2 zi
+2 = (0, β2)⊤(xi
+2, zi
+2) = ( 0, β2)⊤ψ(xi
+1, zi
+1) + (0, β2)⊤ φ(0, 0)
+= ψ∗(0, β2)⊤(xi
+1, zi
+1) + (0, β2)⊤ φ(0, 0)
+= (0, β1)⊤(xi
+1, zi
+1) + (0, β2)⊤ φ(0, 0)
+= β⊤
+1 zi
+1 + (0, β2)⊤ φ(0, 0)
+∈ Z.
+As φ is affine and hence preserve convex combinations, φ(x1, z1) is a convex combination of
+the (xi
+2, zi
+2)∈ P2.
+Example 5.4. An example for a mixed-integer-compatible map is provided by the change of
+the cycle basis in the context of periodic timetabling. Let I = ( G, T, ℓ, u, w) be a PESP instance
+and let Γ, Γ′ be two cycle matrices of integral cycle bases of G. As in Remark 2.9, there is an
+unimodular matrix U such that Γ′ = UΓ. The map φ : (x, z)7→ (x, Uz) maps the fractional
+periodic timetabling polytopeP1 defined by Γ to the fractional periodic timetabling polytope
+P2 defined by Γ′. The map φ is clearly linear and maps mixed-integer points to mixed-integer
+points, so that φ is mixed-integer-compatible by definition. We conclude that φ((P1)split)⊆
+(P2)split. Since U is unimodular, φ has a mixed-integer compatible inverse, so that φ provides
+a “mixed-integer” isomorphism of (P1)split with (P2)split.
+5.2 Split Closure of Cartesian Products
+As first application of mixed-integer-compatible maps, we prove that split closures are com-
+patible with Cartesian products.
+Theorem 5.5. Consider two mixed-integer sets
+Si ={(x, z)∈ Rni× Zpi| Ai
+Cx + Ai
+Iz≤ bi}, i∈{ 1, 2},
+and the associated polyhedra
+Pi :={(x, z)∈ Rni× Rpi| Ai
+Cx + Ai
+Iz≤ bi}, i∈{ 1, 2}.
+Then (P1× P2)split = ( P1)split× (P2)split.
+18
+Proof. We first prove (P1)split× (P2)split⊆ (P1× P2)split using the characterization (7):
+(P1)split× (P2)split
+=
+
+ \
+β1∈Zp1
+conv({(x1, z1)∈ P1| β⊤
+1 z1∈ Z})
+
+×
+
+ \
+β2∈Zp2
+conv({(x2, z2)∈ P2| β⊤
+2 z2∈ Z})
+
+
+=
+\
+β1∈Zp1
+\
+β2∈Zp2
+
+conv({(x1, z1)∈ P1| β⊤
+1 z1∈ Z})× conv({(x2, z2)∈ P2| β⊤
+2 z2∈ Z})
+
+=
+\
+(β1,β2)∈Zp1×Zp2
+conv({(x1, z1)∈ P1| β⊤
+1 z1∈ Z}×{ (x2, z2)∈ P2| β⊤
+2 z2∈ Z})
+=
+\
+(β1,β2)∈Zp1×Zp2
+conv({(x1, z1, x2, z2)∈ P1× P2| β⊤
+1 z1∈ Z, β⊤
+2 z2∈ Z})
+⊆
+\
+(β1,β2)∈Zp1×Zp2
+conv({(x1, z1, x2, z2)∈ P1× P2| (β1, β2)⊤(z1, z2)∈ Z})
+= ( P1× P2)split.
+To show the reverse inclusion, we consider the natural projections φi : P1× P2 → Pi for
+i∈{ 1, 2}. Both φi are mixed-integer-compatible, so that by Theorem 5.3, φi((P1× P2)split)⊆
+(Pi)split. In particular, the map (φ1, φ2), which is the identity map, maps (P1× P2)split into
+(P1)split× (P2)split.
+We apply now Theorem 5.5 to periodic timetabling. Consider for an arbitrary digraph G
+its decomposition into blocks. Since each cycle is part of a unique block, the cycle space of G
+decomposes into the direct sum of the cycle spaces of its blocks. This has the consequence that
+any cycle matrix Γ of G has a block structure as well, so that the fractional periodic timetabling
+polytopeP is the Cartesian product of the fractional periodic timetabling polytopes associated
+to the subinstances of each block.
+Theorem 5.6 (cf. N. Lindner & Liebchen, 2020) . If G1, . . . ,Gk are the blocks of G and P1, . . . ,Pk
+are the fractional periodic timetabling polytopes of the subinstances of G1, . . . ,Gk, respectively, then
+Psplit = (P1)split×···× (Pk)split.
+In particular, if G is a cactus graph, thenPsplit =PI.
+Proof. By the above discussion, this is a direct consequence of Theorem 5.5. If G is a cactus
+graph, then each block satisfies µ≤ 1. It remains to apply Corollary 3.2.
+5.3 Incidence-Based vs. Cycle-Based Formulation
+Recall from Remark 2.6 that the incidence-based formulation (2) of a PESP instance is identical
+to a particular cycle-based formulation (3) of an augmented instance, where the augmentation
+consists in successively adding arcs a with ℓa = 0 and ua = T− 1. Such arcs with ua− ℓa =
+T− 1 are sometimes called free (e.g., Goerigk and Liebchen 2017), as they do not impact the
+feasibility of a PESP instance. The augmentation procedure in Remark 2.6 hence decomposes
+as a sequence of|V| simple free augmentations, which we formally define as follows:
+Definition 5.7. Let I = ( G, T, ℓ, u, w) be a PESP instance. Let I′ = ( G′, T, ℓ′, u′, w′) be a PESP
+instance such that I arises from I′ by deleting a free arc a, i.e., u′
+a− ℓ′
+a = T− 1. We say that I′ is
+a simple free augmentation of I by a.
+19
+We will first investigate a trivial case of a simple augmentation I′ of I by a: If a is a bridge,
+then a constitutes a block of G′, so that we conclude by Theorem 5.6 that
+P′
+split =Psplit× [ℓ′
+a, u′
+a]split =Psplit× [ℓ′
+a, u′
+a], (17)
+whereP andP′ are the fractional periodic tension polytopes of I and I′, respectively. Since a
+is a bridge, any cycle basis for G is a cycle basis for G′, so that the choice of any integral cycle
+basis yields a natural projection P′
+split→P split, (x, xa, z)7→ (x, z), which is well-defined and
+surjective by (17). Thus any split inequality for I′ is trivially a split inequality for I and vice
+versa.
+We will hence turn our interest to the more interesting case that a is not a bridge. We start
+with an observation about cycle bases:
+Lemma 5.8. Let I′ be a simple free augmentation of I by a such that a is not a bridge of G′. Then there
+is an integral cycle basis B of G and an oriented cycle γ such that B′ := B∪{ γ} is an integral cycle
+basis of G′ and a∈ γ.
+Proof. Since a is not a bridge, G and G′ have the same set of nodes, so that any spanning tree
+of G is a spanning tree of G′. Hence, if B is any fundamental cycle basis of G, we can augment
+B by the fundamental cycle γ induced by a in G′.
+Choose cycle bases B, B′ and an oriented cycle γ as in Lemma 5.8. We assume that P is
+defined using the cycle matrix Γ of B, and thatP′ is defined using the cycle matrix Γ′ of B′, so
+that Γ′ arises from Γ by appending the row γ⊤.
+Lemma 5.9. Let I′ be a simple free augmentation of I by a such that a is not a bridge of G ′. The
+natural projection φ :P′ → P, (x, xa, z, zγ)7→ (x, z) is mixed-integer-compatible. In particular,
+φ(P′
+split)⊆P split.
+Proof. The map φ is linear and maps mixed-integer points to mixed-integer points. That φ
+descends to split closures follows from Theorem 5.3.
+In view of Lemma 5.9, the split closure of the simple free augmentation is hence never
+worse, but could provide a potentially tighter relaxation by additional “projected split inequal-
+ities”. We show now that this is not the case.
+Lemma 5.10. Let φ :P′→P denote the natural projection as in Lemma 5.9. Thenφ(P′
+split) =Psplit.
+Proof. Since I′ is an augmentation of I by a, we note at first, using the interpretation of split
+inequalities as flip inequalities from Theorem 3.1, that the set of defining inequalities of P′
+split
+can be partitioned into the set of defining inequalities ofPsplit, which cannot contain the vari-
+able xa, and a remaining set of inequalities, which do all contain xa. The image of φ(P′
+split)
+can be described by Fourier-Motzkin elimination of the variable xa. It is therefore sufficient
+to show that all inequalities generated by the Fourier-Motzkin procedure are redundant for
+Psplit. Since the redundancy is clear for those inequalities that do not contain xa, we will hence
+consider only the remaining inequalities where xa has a non-zero coefficient.
+Among the defining inequalities ofP′
+split, xa occurs precisely in the bound inequalitiesxa≥
+ℓ′
+a and xa ≤ u′
+a, and in the flip inequalities of simple cycles containing a. Fourier-Motzkin
+considers pairs of these inequalities, one of them giving a lower bound, and the other an upper
+bound on xa. That is, the following types of pairs have to be considered:
+(1) xa≥ ℓ′
+a and xa≤ u′
+a,
+20
+(2) xa≥ ℓ′
+a and a flip inequality for (γ, F) with a∈ γ and a∈ F,
+(3) xa≤ u′
+a and a flip inequality for (γ, F) with a∈ γ and a /∈ F,
+(4) two flip inequalities for (γ, Fγ) and (δ, Fδ) with a∈ γ, a /∈ Fγ, a∈ δ, a∈ Fδ.
+In all those flip inequalities, we can assume that the cycles are simple and that the parameterα
+is at least 1. Moreover, using the symmetry in Remark 2.13, we can without loss of generality
+fix the direction of a as forward or backward, replacing γ by−γ if necessary. Let us proceed
+with Fourier-Motzkin:
+(1) Elimination yields ℓ′
+a≤ u′
+a, which is trivially true.
+(2) Assume that a is forward in γ. Then we can write the flip inequality (6) for (γ, F) with
+α := αγ,F≥ 1 as
+α(u′
+a− xa) + f (x)≥ α(T− α),
+where f (x)≥ 0 for all (x, z)∈P . Fourier-Motzkin elimination with xa≥ ℓ′
+a yields
+αu′
+a + f (x)≥ α(T− α) + αℓ′
+a,
+or equivalently, recalling that u′
+a− ℓ′
+a = T− 1,
+f (x)≥ α(T− α− u′
+a + ℓ′
+a) = α(1− α),
+but this is redundant forPsplit, since (x, z)∈P and α≥ 1 imply f (x)≥ 0≥ α(1− α).
+(3) is analogous to (2).
+(4) This is the most tedious part. We assume without loss of generality that a is backward
+in γ and forward in δ. We will show that the Fourier-Motzkin inequality is valid for all
+points (x, z)∈P with (γ + δ)⊤x∈ TZ. Since γ + δ is an element of the cycle space C of
+G, the Fourier-Motzkin inequality is hence valid for the convex hull of those points and in
+particular forPsplit by virtue of (7).
+We first write down the flip inequalities, omitting Fγ and Fδ in the subscripts of α:
+αγ(xa− ℓ′
+a) + f (x)≥ αγ(T− αγ),
+αδ(u′
+a− xa) + g(x)≥ αδ(T− αδ),
+where f (x), g(x)≥ 0 for all (x, z)∈P . Elimination produces
+αδ f (x) + αγg(x)≥ αγαδ(2T− αγ− αδ− u′
+a + ℓ′
+a) = αγαδ(T + 1− αγ− αδ). (18)
+The inequality (18) is trivially redundant if αγ + αδ≥ T + 1. We hence assume from now
+on αγ + αδ≤ T. Let (x, z)∈P with (γ + δ)⊤x∈ TZ. Then
+∑
+a∈A\Fγ
+γaxa + ∑
+a∈Fγ
+γaxa + ∑
+a∈A\Fδ
+δaxa + ∑
+a∈Fδ
+δaxa≡ 0 mod T.
+Since γa + δa = 0, a /∈ Fγ, a∈ Fδ, this implies
+∑
+a∈A\(Fγ∪{a})
+γaxa + ∑
+a∈Fγ
+γaxa + ∑
+a∈A\Fδ
+δaxa + ∑
+a∈Fδ\{a}
+δaxa≡ 0 mod T,
+21
+so that, using the definition of αγ, αδ (cf. Theorem 2.12),
+∑
+a∈A\(Fγ∪{a})
+γa(xa− ℓa)− ∑
+a∈Fγ
+γa(ua− xa) + ∑
+a∈A\Fδ
+δa(xa− ℓa)− ∑
+a∈Fδ\{a}
+δa(ua− xa)
+≡− ∑
+a∈A\(Fγ∪{a})
+γaℓa− ∑
+a∈Fγ
+γaua− ∑
+a∈A\Fδ
+δaℓa− ∑
+a∈Fδ\{a}
+δaua mod T
+≡ αγ + αδ + u′
+a− ℓ′
+a mod T
+≡ αγ + αδ− 1 mod T
+As we can assume αγ, αδ≥ 1, we have that α := αγ + αδ− 1≥ 0. This implies that
+D := ∑
+a∈A\(Fγ∪{a})
+γa(xa− ℓa)− ∑
+a∈Fγ
+γa(ua− xa) + ∑
+a∈A\Fδ
+δa(xa− ℓa)− ∑
+a∈Fδ\{a}
+δa(ua− xa)
+is either≤ α− T (a) or≥ α (b). Before showing that (18) is redundant in both cases, we
+write down the left-hand side of (18) explicitly:
+αδ f (x) + αγg(x)
+= αδ(T− αγ) ∑
+a∈A\(Fγ∪{a}),γa=1
+(xa− ℓa) + αδαγ ∑
+a∈A\(Fγ∪{a}),γa=−1
+(xa− ℓa)
++ αδαγ ∑
+a∈Fγ,γa=1
+(ua− xa) + αδ(T− αγ) ∑
+a∈Fγ,γa=−1
+(ua− xa)
++ αγ(T− αδ) ∑
+a∈A\Fδ,δa=1
+(xa− ℓa) + αγαδ ∑
+a∈A\Fδ,δa=−1
+(xa− ℓa)
++ αγαδ ∑
+a∈Fδ\{a},δa=1
+(ua− xa) + αγ(T− αδ) ∑
+a∈Fδ\{a},δa=−1
+(ua− xa).
+(19)
+(a) Expanding αδ(T− αγ) and αγ(T− αδ) in (19), and then bounding all summands with
+T as a factor by 0 from below, we obtain
+αδ f (x) + αγg(x)≥− αγαδD≥− αγαδ(α− T) = αγαδ(T + 1− αγ− αδ).
+Hence (18) holds in the case that D≤ α− T.
+(b) Let ν := min(αγ, αδ). Expanding αδ(T− αγ) and αγ(T− αδ) in (19), bounding Tαγ, Tαδ
+from below by Tν, we find
+αδ f (x) + αγg(x)≥ (Tν− αγαδ)D.
+Since ν is one of αγ, αδ and αγ, αδ≤ T− 1, we have Tν− αγαδ≥ 0. This implies with
+D≥ α that
+αδ f (x) + αγg(x)
+≥ (Tν− αγαδ)α
+= ( Tν− αγαδ)(αγ + αδ− 1)
+= Tν(αγ + αδ− 1) + αγαδ(1− αγ− αγ)
+= Tν(αγ + αδ− 1)− Tαγαδ + αγαδ(T + 1− αγ− αγ)
+It remains to show that Tν(αγ + αδ− 1)− Tαγαδ ≥ 0. This is true since ν is one of
+αγ, αδ≥ 1.
+22
+We conclude that the image φ(P′
+split) is fully described by the flip inequalities of cycles not
+containing a and the variable bounds for all arcs except a. Hence φ(P′
+split) =Psplit.
+As a corollary to Lemma 5.10, we obtain the following result.
+Theorem 5.11. Let I and I′ be PESP instances with fractional periodic timetabling polyhedra P and
+P′, respectively. Suppose that I′ arises from I by a sequence of simple free augmentations. If φ :P′→
+P denotes the natural projection, then φ(P′
+split) =Psplit.
+In particular, recalling Remark 2.6, the incidence-based formulation (2) is not stronger than
+the cycle-based formulation (3) in terms of split closures. Consequently, it is of no use to
+develop methods which augment an instance by a free arc, obtain a flip/split inequality and
+project down again, as this will not lead to information which cannot already be obtained from
+the split closure of the original instance.
+5.4 Binarization by Subdivision
+A reformulation of a MIP general variables into one with binary variables can exhibit stronger
+split closures (Dash et al., 2018) or lift-and-project closures (Aprile et al., 2021). For the applica-
+tion of periodic timetabling, there is a combinatorial binarization method: LetI = ( G, T, ℓ, u, w)
+be a PESP instance, G = ( V, A). We assume that 0 ≤ ℓ < T and ℓ≤ u < ℓ + T by prepro-
+cessing (see Remark 2.3), so that the integer periodic offset variables pa in the incidence-based
+formulation (2) of PESP can only take values in{0, 1, 2}. Moreover, if ua≤ T for some a∈ A,
+then pa∈{ 0, 1} for any integer feasible solution (x, π, p) (Liebchen, 2006).
+Definition 5.12. Let I′ = ( G′, T, ℓ′, u′, w′) be a PESP instance that arises from I by subdividing
+an arc a∈ A with ℓa < ua into two new arcs a1, a2 such that:
+0≤ ℓ′
+a1≤ u′
+a1,
+0≤ ℓ′
+a2≤ u′
+a2,
+ℓ′
+a1 + ℓ′
+a2 = ℓa,
+u′
+a1 + u′
+a2 = ua,
+w′
+a1 = w′
+a2 = wa.
+We call I′ a simple subdivision of I at a.
+Observe that if the bounds on the arc a are such that ua > T, one can always construct a
+simple subdivision I′ of I at a such that u′
+ai− ℓ′
+ai > 0 and u′
+ai ≤ T for i∈{ 1, 2}, due to the
+assumption that ℓ < T and u < ℓ + T. As a result, for the instance I′ arising from subdividing
+each arc a with ua > T as above, the incidence-based MIP formulation (2) will then have
+exclusively binary variables.
+Example 5.13. Figure 4 shows the instance obtained from the instance I from Figure 1 by
+subdividing every arc with ua > T.
+Let I′ be a simple subdivision of a PESP instanceI at a, introducing new arcs a1 and a2. The
+cycle spaces of G and G′ are isomorphic: If γ is an element of the cycle space ofG, then γ′ with
+γ′
+a :=
+(
+γa if a∈{ a1, a2},
+γa if a /∈{ a1, a2},
+23
+0 1 4 5
+9 8 5 4
+0 9
+[1, 2], 11
+1
+[3, 6], 11
+3
+[1, 2], 11
+1
+[1, 2], 11
+1
+[3, 6], 11
+3
+[1, 2], 11
+1
+[1, 10], 10
+9
+[1, 10], 10
+1
+[2, 6], 0
+2
+[1, 6], 0
+1
+[2, 6], 0
+5
+[1, 6], 0
+6
+Figure 4: Subdivision of the instance in Figure 1 obtained from two simple subdivisions such
+that ua≤ T for all arcs a.
+defines an element of the cycle space of G′, and the whole cycle space of G′ arises this way.
+We can therefore associate to an integral cycle basis B ={γ1, . . . ,γµ} of G the integral cycle
+basis B′ ={γ′
+1, . . . ,γ′
+µ}. Then any cycle offset z in (3) w.r.t. B defines a cycle offset z′ w.r.t. B′
+by z′
+γ′ := zγ, so that cycle offsets are essentially the same. We will useΓ and Γ′ to defineP and
+P′, the fractional periodic tension polytopes of I′ and I, respectively.
+Lemma 5.14. Consider a simple subdivision I′ of I at an arc a with notation as above.
+(1) The map ρ : P′ → P, (x, xa1, xa2, z) 7→ (x, xa1 + xa2, z) is well-defined and mixed-integer-
+compatible.
+(2) The map s :P→P ′, (x, xa, z)7→
+
+x, ℓ′
+a1 +
+u′
+a1−ℓ′
+a1
+ua−ℓa
+(xa− ℓa), ℓ′
+a2 +
+u′
+a2−ℓ′
+a2
+ua−ℓa
+(xa− ℓa), z
+
+is well-
+defined and mixed-integer-compatible.
+(3) ρ◦ s :P→P is the identity map.
+(4) ρ(P′
+split ) =Psplit.
+Proof. (1) The map is well-defined: The hypothesis ℓ′
+a1 + ℓ′
+a2 = ℓa and u′
+a1 + u′
+a2 = ua implies
+that ℓa≤ xa1 + xa2≤ ua holds for all (x, xa1, xa2, z)∈P ′. As ρ is linear and does not affect
+the integrality of z, it is mixed-integer-compatible.
+(2) The map is well defined: Due to the assumption of subdividing arcs with ua > T only, we
+have ua− ℓa > 0 and u′
+a1− ℓ′
+a1≥ 0. Since xa− ℓa≥ 0 for all (x, xa, z)∈P , we conclude
+ℓ′
+a1 = ℓ′
+a1 + u′
+a1− ℓ′
+a1
+ua− ℓa
+(ℓa− ℓa)≤ ℓ′
+a1 + u′
+a1− ℓ′
+a1
+ua− ℓa
+(xa− ℓa)≤ ℓ′
+a1 + u′
+a1− ℓ′
+a1
+ua− ℓa
+(ua− ℓa) = u′
+a1.
+The argument for the xa2 entry is analogous. We note that s is affine and maps point with
+integral z to points with integral z, so that s is mixed-integer-compatible.
+(3) This follows since
+ℓ′
+a1 + u′
+a1− ℓ′
+a1
+ua− ℓa
+(xa− ℓa) + ℓ′
+a2 + u′
+a2− ℓ′
+a2
+ua− ℓa
+(xa− ℓa) = ℓa + ua− ℓa
+ua− ℓa
+(xa− ℓa) = xa.
+24
+(4) Since ρ and s are mixed-integer compatible, ρ(P′
+split)⊆P split and s(Psplit)⊆P ′
+split. The
+composition ρ|P′
+split
+◦ s|Psplit of the restrictions to split closures is hence well-defined, and by
+(3), it is the identity map onPsplit. We conclude that ρ|P′
+split
+is surjective.
+A repeated application of Lemma 5.14 together with Theorem 5.11 yields:
+Theorem 5.15. Let I and I′ be PESP instances with fractional periodic timetabling polyhedra P and
+P′, respectively. Suppose that I ′ arises from I by a sequence of simple subdivisions and simple free
+augmentations. If ψ :P′→P denotes the composition of the summation mapsρ in Lemma 5.14 (1) for
+the subdivisions and the projection maps φ in Lemma 5.9 for the free augmentations, then ψ(P′
+split) =
+Psplit.
+In particular, when we binarize the MIP (3) by first performing simple subdivisions and
+then move to the formulation (2), we gain no further insight about split inequalities.
+6 Computational Experiments
+We want to assess how useful the split closure is for obtaining dual bounds for PESP in practice.
+To that end we introduce a procedure, which exploits Theorem 4.7 in a heuristic way, and
+proceeds to find cuts systematically once the heuristic fails, such that we optimize over the
+entire split closure by means of Theorem 4.5. We will also examine the performance of the
+heuristic in comparison to the systematic exploration.
+6.1 Separation Procedure
+Our goal is to optimize over the entire split closure. We do so with our custom separator which
+proceeds as illustrated by the flowchart in Figure 5: At first, it tries to heuristically generate
+violated flip inequalities (highlighted in blue in the chart): We compute a minimum spanning
+tree with respect to the periodic slackx− ℓ of the current LP solution(x, z)∈P , and determine
+a most violated flip inequality for the fundamental cycles of that tree by Theorem 4.7. When
+no more heuristic cuts are found, the parametric IP (14) as in Theorem 4.5 is solved. During the
+solution process of the IP , a callback retrieves intermediate incumbent solutions and generates
+the corresponding cuts. The procedure terminates when no more violated cuts can be found,
+or the time limit is hit. Since the amount of cuts found by the heuristic is rather larger in the
+beginning, we apply the filtering mechanisms of SCIP to detect effective cuts. However, cuts
+found by the parametric IP will always be enforced, so that the whole procedure is correct
+up to numerical tolerances: If the procedure terminates because no more violated cuts can be
+detected, then the optimal solution over the split closure has been found.
+6.2 Methodology
+To conduct our computational experiments, we use the benchmark library PESPlib (Goerigk,
+2022), whose instances are derived from real-world scenarios. Although significant process
+has been made in the past, no instance could be solved to proven optimality up to date.
+Since the PESPlib instances are computationally very hard, we consider not only the full
+instances, but also two subinstances per instance whose cyclomatic number µ has been re-
+stricted to 25, and 100, respectively. Note that µ is the number of integer variables in (3). The
+restriction procedure for an instance(G, T, ℓ, u, w) works by iteratively removing arcs, deleting
+in each step one arc a with highest span ua− ℓa and breaking ties by preferring lowest weight
+25
+Initialize the LP . Setα =⌊T/2⌋.
+Solve LP .
+Is z integral?
+Compute minimum spanning
+tree of G w.r.t.x− ℓ.
+Compute maximally violated flip inequality
+w.r.t.γ1, . . . ,γµ and (x, z) via Theorem 4.7.
+Are there
+flip inequalities that
+cut off (x, z)?
+Add violated flip
+inequalities to LP .
+Solve IP (14) w.r.t.α and (x, z).
+Are there
+flip inequalities that
+cut off (x, z)?
+Add violated flip
+inequalities to LP .
+Decrease α.
+Decrease α.
+Has IP (14)
+for α and (x, z)
+been considered
+before?
+Stop.
+Stop.
+LP relaxation of (3)
+solution (x, z)∈P
+no
+fund. cycles γ1, . . . ,γµ
+flip inequalities
+yes
+no
+flip inequalities
+yes
+no
+no yes
+yes
+Figure 5: Flowchart of the split cut generation procedure. “Decreaseα” means to set α := α− 1
+if α≥ 2 and α :=⌊T/2⌋ otherwise. We start with α =⌊T/2⌋, as this is likely to produce cuts
+with large violation.
+26
+wa (cf. Goerigk and Liebchen 2017). In contrast to the full PESPlib instances, these restricted
+variants can be solved to optimality within a reasonable amount of time.
+We first preprocess each instance, so that in particular the assumptions as in Remark 2.3
+hold. For each instance I = ( G, T, ℓ, u, w), we consider the cycle-based formulation (3) using
+an integral cycle basis B that minimizes ∑γ∈B ∑a∈γ(ua− ℓa). This choice of cycle basis is moti-
+vated by its good performance for computing dual bounds (Bornd¨orfer, Lindner, & Roth, 2020;
+Masing, Lindner, & Ebert, 2023). By Theorem 5.11, the cycle-based formulation is not weaker
+than the incidence-based formulation, and by Remark 2.6, it is more compact. We then invoke
+the branch-cut-and-price framework SCIP (Achterberg, 2009). The advantage of using SCIP is
+that it is highly customizable and we can disable everything that does not come from split cuts:
+We disable the built-in presolving, branching, heuristics, propagators separators and merely
+call a custom separation callback during the cutting loop at the root node.
+In all experiments, we use SCIP 8.0.3 (Bestuzheva et al., 2021) with Gurobi 9.5.2 (Gurobi
+Optimization, LLC, 2023) as LP solver. We also use Gurobi to solve the parametric IP from
+Theorem 4.5. Gurobi is allowed to use 6 threads on an Intel Xeon E3-1270 v6 CPU running at
+3.8 GHz with 32 GB RAM. The time limit has been set to 4 hours wall time for each instance.
+6.3 Results
+6.3.1 Restriction to µ = 25
+Table 1 shows the results for the restrictions of the PESPlib instances to the cyclomatic number
+µ = 25. For all but one instance, the cut generation procedure of Section 6.2 terminates within
+22 minutes, only R1L1v hits the time limit due to a hard parametric IP (14). Optimizing over
+the split closure is exact for R4L1 and R4L4v, but R4L4v is trivial in the sense that x = ℓ is
+an optimal solution. The average relative optimality gap with respect to the optimal objective
+value in terms of weighted slack w⊤(x− ℓ) and the best bound obtained by split cuts, taken
+over all 22 instances, is 6.61 %.
+6.3.2 Restriction to µ = 100
+The results for the restriction to µ = 100 are summarized in Table 2. Again, we can determine
+the optimal solution of (3) for all these restricted instances. The cut generation procedure of
+Section 6.2 terminates within the time limit for 20 out of 22 instances. R4L4v is again almost
+trivial to solve, because two cuts suffice to produce an integral solution. The second smallest
+gap is at R1L1v, although the time limit is hit. The average optimality gap is 13.37 %, which is
+about twice as much as in the case µ = 25.
+6.3.3 Full instances
+Finally, the results for the full PESPlib instances are given in Table 3 in comparison to the
+best known primal bounds and in Table 4 in comparison to the best known dual bounds. All
+instances hit the time limit. Compared to the restricted instances, relatively few cuts are gen-
+erated by the IP (14), which is both due to the large supply of heuristically generated cuts, and
+the difficulty of the IP . The time limit is not sufficient to unfold the power of the IP , on the other
+hand, increasing the time limit to 8 or 24 hours empirically produced only marginal improve-
+ments. This effect is also illustrated in Figure 6: The plot shows an exemplary progression of
+the dual bound and the number of applied cuts for the instance R2L1 with a logarithmic time
+axis. The heuristic separation procedure finds no more cuts for the first time after roughly 45
+minutes (about 10 3.43 seconds), and then the parametric IP takes over, causing a sudden and
+27
+Instance µ Opt. Val. (PI) Dual Bd. ( Psplit) Gap [%] Cuts IP Cuts Time [s]
+BL1 25 479 501 455 492 5.01 114 33 98
+BL2 25 582 203 529 247 9.10 128 32 116
+BL3 25 614 544 513 344 16.47 122 28 197
+BL4 25 581 688 507 168 12.81 176 65 106
+R1L1 25 1 469 763 1 314 105 10.59 284 123 747
+R1L2 25 1 271 066 1 235 774 2.78 226 96 857
+R1L3 25 1 704 349 1 693 441 0.64 238 114 1 281
+R1L4 25 1 543 182 1 429 795 7.35 294 118 936
+R2L1 25 2 598 725 2 171 855 16.43 212 83 255
+R2L2 25 2 726 109 2 471 181 9.35 238 75 335
+R2L3 25 1 698 794 1 661 074 2.22 116 12 91
+R2L4 25 2 417 447 2 325 110 3.82 244 64 119
+R3L1 25 1 110 721 1 055 499 4.97 170 83 513
+R3L2 25 1 283 884 1 148 551 10.54 152 67 201
+R3L3 25 1 617 501 1 478 034 8.62 196 58 389
+R3L4 25 1 063 438 987 067 7.18 143 56 399
+R4L1 25 1 053 623 1 053 623 0.00 102 14 205
+R4L2 25 1 394 526 1 313 700 5.80 136 39 231
+R4L3 25 1 718 591 1 648 388 4.08 148 47 213
+R4L4 25 498 913 488 043 2.18 171 60 701
+R1L1v 25 1 741 592 1 645 779 5.50 128 58 14 400
+R4L4v 25 3 660 000 3 660 000 0.00 0 0 0
+Table 1: Results for the PESPlib instances restricted toµ = 25. The table lists the optimal objec-
+tive value of the MIP (3) in terms of weighted slack w⊤(x− ℓ), the best dual bound obtained
+by split cuts, the primal-dual gap, the total number of applied split cuts, the number of cuts
+provided by the parametric IP (14), and the running time in seconds.
+28
+Instance µ Opt. Val. (PI) Dual Bd. ( Psplit) Gap [%] Cuts IP Cuts Time [s]
+BL1 100 1 341 151 1 216 355 9.31 1 092 357 954
+BL2 100 1 733 429 1 451 049 16.29 910 307 1 287
+BL3 100 1 747 063 1 461 798 16.33 922 304 1 864
+BL4 100 1 605 968 1 427 228 11.13 975 349 1 399
+R1L1 100 5 481 154 4 582 018 16.40 1 300 493 6 903
+R1L2 100 4 873 559 3 952 695 18.90 1 138 348 7 453
+R1L3 100 6 256 521 5 151 095 17.67 998 324 4 742
+R1L4 100 5 008 640 4 202 959 16.09 1 407 415 6 184
+R2L1 100 8 284 107 6 881 776 16.93 1 021 294 2 453
+R2L2 100 7 099 578 6 244 993 12.04 1 366 406 4 648
+R2L3 100 6 722 776 5 982 798 11.01 1 102 342 6 038
+R2L4 100 5 516 243 4 996 368 9.42 1 217 317 3 242
+R3L1 100 4 366 123 3 770 709 13.64 927 355 7 180
+R3L2 100 4 666 798 3 796 483 18.65 764 253 8 554
+R3L3 100 4 719 345 3 890 774 17.56 921 301 7 492
+R3L4 100 2 950 612 2 730 898 7.45 885 348 11 242
+R4L1 100 4 428 800 3 715 032 16.12 717 179 2 947
+R4L2 100 4 101 438 3 492 759 14.84 789 236 14 400
+R4L3 100 4 302 565 3 740 673 13.06 875 226 8 785
+R4L4 100 1 994 572 1 676 547 15.94 607 184 7 448
+R1L1v 100 10 253 906 9 715 723 5.25 191 0 14 400
+R4L4v 100 14 880 000 14 880 000 0.00 2 0 1
+Table 2: Results for the PESPlib instances restricted to µ = 100. The table lists the optimal ob-
+jective value of the MIP (3) in terms of weighted slackw⊤(x− ℓ), the best dual bound obtained
+by split cuts, the primal-dual gap, the total number of applied split cuts, the number of cuts
+provided by the parametric IP (14), and the running time in seconds.
+29
+persisting drop in performance. We can observe that once the parametric IP came into effect,
+the heuristic stage provides only few further cuts. This could be due to the initial high quality
+results provided by the heuristic, such that the improvement through a cut from the parametric
+IP results in only a marginal change in the new solution. The subsequent spanning tree in the
+following heuristic stage could then be similar to the previous one, such that from this point
+on, only little to no improvement is found in the heuristic stage; and the costly parametric IP
+is the main contributor.
+With respect to all instances, the average optimality gap is 40.83 %. As expected, the quality
+of the results obtained by our method is dependent on the problem size. In particular for the
+16 RiLj instances there is a strong correlation between the size of µ and the optimality gap.
+This is also evidenced by the Pearson correlation coefficient, which is approximately 95 %.
+On the dual side, the split closure provides at least 91.10 % of the currently best known dual
+bound. This underlines the good performance of our method – most of the incumbent dual
+bounds have been obtained by longer computation times, and in contrast to our study, neither
+branching nor other types of cutting planes apart from split cuts have been forbidden. Despite
+being at a disadvantage in this regard, our method provides better dual bounds for five out of
+the 22 instances, with improvements up to 25 %. Other bounds have been obtained with the
+help of heuristically separated flip inequalities as well, by, e.g., Bornd¨orfer, Lindner, and Roth
+(2020); N. Lindner and Liebchen (2020); N. Lindner, Liebchen, and Masing (2021); Masing et
+al. (2023), such that our procedure can be seen as an advancement of previous methods in the
+sense that our heuristic unlocks more potential due to exploiting Theorem 4.7.
+6.4 Insights
+From our experiments we have gained two main insights: On one hand, we have seen that
+our procedure is indeed useful in computing qualitative dual bounds, as we were able to im-
+prove five instances of the benchmarking library PESPlib significantly. But also for the other
+instances, some of which have been treated excessively in the past, a high percentage of the
+bound could be reached in comparably little time by our procedure.
+On the other hand, our tests help us to assess the quality of the split closure for computing
+the lower bounds independent of the procedure chosen: The instances where the optimal so-
+lution could be obtained and our procedure terminates give an indication of how well suited
+the split closure is for dual bounds in the context of PESP . Here, we were able to observe that
+the split closure provided fairly low optimality gaps on average, and even certified optimality
+in three cases, a non-negligible gap remains: E.g., in the worst case, namely for R1L2 with
+µ = 100, there is a gap of 18.9 % between the optimal dual bound of the split closure and the
+optimal solution. We reach the conclusion that the split closure is essential for raising the dual
+bound. However, in order to close the primal-gap entirely, further methods, e.g., higher rank
+split cuts, will have to be applied.
+Considering that usuallyPI ⊊Psplit, such that any bound obtained from the split closure
+will not be sufficient to prove optimality, one could ask the question, whether it is worth it
+to explore it to its full extent, or whether the fast, heuristic section of our procedure would be
+sufficient. For an indication, we analyzed the instances where our procedure terminated before
+the time limit was reached: We found that the best bound before the parametric IP came into
+effect reached at least 89.1 %, and on average even 95.6 % of the final dual bound. We conclude
+that indeed the heuristic approach of separating flip inequalities is quite effective, as it is able
+to cover the majority of the dual bound that can be obtained from the split closure quickly. In
+our case, the addition of the parametric IP in the procedure was essential for the assessment
+of the split closure and might be helpful to find new cuts, so that the heuristic can produce
+30
+Instance µ Primal Bd. (PI) Dual Bd. ( Psplit) Gap [%] Cuts IP Cuts Time [s]
+BL1 5 298 6 333 641 4 252 778 32.85 42 927 15 14 400
+BL2 4 880 6 799 331 4 299 517 36.77 37 498 84 14 400
+BL3 6 265 6 675 098 4 290 946 35.72 58 628 20 14 400
+BL4 9 684 6 562 147 3 923 974 40.20 88 640 265 14 400
+R1L1 2 722 29 894 745 19 041 890 36.30 21 965 60 14 400
+R1L2 2 876 30 507 180 19 059 669 37.52 23 767 45 14 400
+R1L3 2 848 29 319 593 18 193 974 37.95 23 468 61 14 400
+R1L4 3 769 26 516 727 16 441 121 38.00 30 460 18 14 400
+R2L1 3 206 42 422 038 24 806 675 41.52 27 739 163 14 400
+R2L2 3 360 40 642 186 24 464 467 39.81 28 842 159 14 400
+R2L3 3 239 38 558 371 22 645 939 41.27 28 816 95 14 400
+R2L4 5 514 32 483 894 19 102 410 41.19 47 958 0 14 400
+R3L1 4 630 43 271 824 25 343 534 41.43 38 725 17 14 400
+R3L2 4 800 45 220 083 25 963 773 42.58 41 951 19 14 400
+R3L3 5 446 40 483 617 22 273 090 44.98 46 099 6 14 400
+R3L4 7 478 33 335 852 17 027 192 48.92 46 773 0 14 400
+R4L1 5 331 49 426 919 27 938 824 43.47 42 505 6 14 400
+R4L2 5 688 48 764 793 27 585 028 43.43 45 946 7 14 400
+R4L3 6 871 45 493 081 23 849 465 47.58 46 277 0 14 400
+R4L4 9 371 36 703 391 16 488 684 55.08 42 579 0 14 400
+R1L1v 2 832 42 591 141 28 544 123 32.98 20 326 22 14 400
+R4L4v 9 637 61 968 380 38 307 814 38.18 45 916 0 14 400
+Table 3: Results for the full PESPlib instances. The table lists the best known primal bound for
+the MIP (3) in terms of weighted slack w⊤(x− ℓ) according to (Goerigk, 2022), the best dual
+bound obtained by split cuts, the primal-dual gap, the total number of applied split cuts, the
+number of cuts provided by the parametric IP (14), and the running time in seconds.
+31
+0.0 0.5 1.0 1.5 2.0 2.5 3.0 3.5 4.0
+log time [s]
+0.5
+1.0
+1.5
+2.0
+2.5weighted slack
+1e7 R2L1-full-closure-greedy
+0
+5000
+10000
+15000
+20000
+25000
+cuts
+Figure 6: Evolution of the dual bound in terms of weighted slack w⊤(x− ℓ) (blue, left axis)
+and the number of applied split cuts (grey, right axis) for the instance R2L1. Green markers
+correspond to cuts obtained from the heuristic, orange to cuts from the parametric IP . The time
+axis is logarithmic.
+32
+Instance µ Dual Bd. (PI) Dual Bd. ( Psplit) Gap [%] Dual Bd. Source
+BL1 5 298 3 668 148 4 252 778 −15.94 Bornd ¨orfer, Lindner, and Roth (2020)
+BL2 4 880 3 943 811 4 299 517 −9.02 Bornd ¨orfer, Lindner, and Roth (2020)
+BL3 6 265 3 571 976 4 290 946 −20.13 Bornd ¨orfer, Lindner, and Roth (2020)
+BL4 9 684 3 131 491 3 923 974 −25.31 Bornd ¨orfer, Lindner, and Roth (2020)
+R1L1 2 722 20 901 883 19 041 890 8.90 N. Lindner et al. (2021)
+R1L2 2 876 19 886 799 19 059 669 4.16 Masing et al. (2023)
+R1L3 2 848 19 323 821 18 193 974 5.85 Masing et al. (2023)
+R1L4 3 769 17 283 850 16 441 121 4.88 Masing et al. (2023)
+R2L1 3 206 25 929 643 24 806 675 4.33 Masing et al. (2023)
+R2L2 3 360 25 642 692 24 464 467 4.59 Masing et al. (2023)
+R2L3 3 239 23 941 492 22 645 939 5.41 Masing et al. (2023)
+R2L4 5 514 19 793 447 19 102 410 3.49 Masing et al. (2023)
+R3L1 4 630 26 825 864 25 343 534 5.53 Masing et al. (2023)
+R3L2 4 800 27 178 406 25 963 773 4.47 Masing et al. (2023)
+R3L3 5 446 23 007 043 22 273 090 3.19 Masing et al. (2023)
+R3L4 7 478 17 432 725 17 027 192 2.33 Masing et al. (2023)
+R4L1 5 331 29 174 444 27 938 824 4.24 Masing et al. (2023)
+R4L2 5 688 28 664 399 27 585 028 3.77 Masing et al. (2023)
+R4L3 6 871 24 293 621 23 849 465 1.83 Masing et al. (2023)
+R4L4 9 371 17 961 400 16 488 684 8.20 N. Lindner and Liebchen (2020)
+R1L1v 2 832 29 620 775 28 544 123 3.63 Goerigk (2022)
+R4L4v 9 637 32 296 041 38 307 814 −18.61 Goerigk (2022)
+Table 4: Comparison of dual bounds for the full PESPlib instances. The table lists the best
+known dual bound for the MIP (3) in terms of weighted slack w⊤(x− ℓ) according to the
+source in the last column, the best dual bound obtained by split cuts, and the primal-dual gap.
+33
+effective cuts again. However for practical purposes, particularly when other methods aimed
+at improving the dual bounds are used in parallel, the time-consuming parametric IP might
+be too costly. The heuristic part could be sufficient, particularly in light of the realization that
+– also in practice – the split closure is not enough to close the dual gap entirely.
+7 Conclusion
+We have shown that in the context of periodic timetabling, the split closure can be expressed in
+combinatorial terms, namely via flip inequalities with respect to simple cycles. Consequently,
+this means that a dual bound obtained from flip inequalities is as good as from split cuts.
+However, flip inequalities are – in a way – easier to grasp: We show that for a fixed cycle, a
+separating flip inequality can be found in linear time. This can be used to obtain a heuristic,
+which turned out to be powerful in practice. In combination with a systematic exploration
+of violated flip inequalities, we were able to improve the dual bounds of five instances of the
+benchmark library PESPlib – proving both the effectiveness of our approach, but also of the
+benefit of the split closure in the context of PESP . One of our main contributions is also in
+the insight that the split closures of various equivalent PESP formulations are all equivalent
+as well, meaning that neither the specific MIP formulation, nor any amount of subdivision or
+augmentation will lead to a stronger split closure.
+Our computational experiments also indicate that even with a full exploration of the flip
+polytope, a certain gap will remain. To close the primal-dual gap entirely, further research into
+stronger cuts is needed, which will have to be different from first-order split cuts.
+References
+Achterberg, T. (2009). SCIP: solving constraint integer programs. Mathematical Programming
+Computation, 1(1), 1–41. doi: 10.1007/s12532-008-0001-1
+Aprile, M., Conforti, M., & Di Summa, M. (2021). Binary extended formulations and sequential
+convexification. arXiv. (arXiv:2106.00354 [cs, math])
+Balas, E., Ceria, S., & Cornu´ejols, G. (1993). A lift-and-project cutting plane algorithm for mixed
+0–1 programs. Mathematical Programming, 58(1), 295–324. doi: 10.1007/BF01581273
+Balas, E., & Saxena, A. (2008). Optimizing over the split closure. Mathematical Programming,
+113(2), 219–240. doi: 10.1007/s10107-006-0049-5
+Bestuzheva, K., Besanc ¸on, M., Chen, W.-K., Chmiela, A., Donkiewicz, T., Doornmalen, J. v., . . .
+Witzig, J. (2021). The SCIP Optimization Suite 8.0 (ZIB-Report No. 21-41). Zuse Institute
+Berlin. Retrieved from http://nbn-resolving.de/urn:nbn:de:0297-zib-85309
+Bonami, P . (2012). On optimizing over lift-and-project closures. Mathematical Programming
+Computation, 4(2), 151–179. doi: 10.1007/s12532-012-0037-0
+Bornd¨orfer, R., Hoppmann, H., Karbstein, M., & Lindner, N. (2020). Separation of cycle
+inequalities in periodic timetabling. Discrete Optimization , 35, 100552. doi: 10.1016/
+j.disopt.2019.100552
+Bornd¨orfer, R., Lindner, N., & Roth, S. (2020). A concurrent approach to the peri-
+odic event scheduling problem. Journal of Rail Transport Planning & Management , 15,
+100175. doi: 10.1016/j.jrtpm.2019.100175
+Caprara, A., & Letchford, A. N. (2003). On the separation of split cuts and related inequalities.
+Mathematical Programming, 94(2), 279–294. doi: 10.1007/s10107-002-0320-3
+Conforti, M., Cornu ´ejols, G., & Zambelli, G. (2010). Polyhedral Approaches to Mixed Integer
+Linear Programming. In M. J¨unger et al. (Eds.),50 Years of Integer Programming 1958-2008:
+34
+From the Early Years to the State-of-the-Art(pp. 343–385). Berlin, Heidelberg: Springer. doi:
+10.1007/978-3-540-68279-0 11
+Conforti, M., Cornu ´ejols, G., & Zambelli, G. (2014). Integer Programming (Vol. 271). Cham:
+Springer International Publishing. doi: 10.1007/978-3-319-11008-0
+Cook, W., Kannan, R., & Schrijver, A. (1990). Chv´atal closures for mixed integer programming
+problems. Mathematical Programming, 47(1), 155–174. doi: 10.1007/BF01580858
+Cornu´ejols, G., & Li, Y. (2001). Elementary closures for integer programs. Operations Research
+Letters, 28(1), 1–8. doi: 10.1016/S0167-6377(00)00067-5
+Dash, S., G ¨unl ¨uk, O., & Hildebrand, R. (2018). Binary extended formulations of polyhedral
+mixed-integer sets. Mathematical Programming, 170(1), 207–236. doi: 10.1007/s10107-018
+-1294-0
+Goerigk, M. (2022). PESPlib – A benchmark library for periodic event scheduling. (http://num
+.math.uni-goettingen.de/~m.goerigk/pesplib/, last update on 11/07/2022)
+Goerigk, M., & Liebchen, C. (2017). An Improved Algorithm for the Periodic Timetabling
+Problem. In G. D’Angelo & T. Dollevoet (Eds.), 17th Workshop on Algorithmic Approaches
+for Transportation Modelling, Optimization, and Systems (ATMOS 2017) (Vol. 59, pp. 12:1–
+12:14). Dagstuhl, Germany: Schloss Dagstuhl–Leibniz-Zentrum fuer Informatik. (ISSN:
+2190-6807) doi: 10.4230/OASIcs.ATMOS.2017.12
+Großmann, P ., H¨olldobler, S., Manthey, N., Nachtigall, K., Opitz, J., & Steinke, P . (2012). Solving
+Periodic Event Scheduling Problems with SAT. In H. Jiang, W. Ding, M. Ali, & X. Wu
+(Eds.), Advanced Research in Applied Artificial Intelligence(pp. 166–175). Berlin, Heidelberg:
+Springer. doi: 10.1007/978-3-642-31087-4 18
+Gurobi Optimization, LLC. (2023). Gurobi Optimizer Reference Manual. Retrieved from
+https://www.gurobi.com
+Kavitha, T., Liebchen, C., Mehlhorn, K., Michail, D., Rizzi, R., Ueckerdt, T., & Zweig, K. A.
+(2009). Cycle bases in graphs characterization, algorithms, complexity, and applications.
+Computer Science Review, 3(4), 199–243. doi: 10.1016/j.cosrev.2009.08.001
+Kroon, L., Huisman, D., Abbink, E., Fioole, P.-J., Fischetti, M., Mar´oti, G., . . . Ybema, R. (2009).
+The New Dutch Timetable: The OR Revolution. Interfaces, 39(1), 6–17. doi: 10.1287/
+inte.1080.0409
+Liebchen, C. (2006). Periodic timetable optimization in public transport (Unpublished doctoral
+dissertation). Technische Universit¨at Berlin.
+Liebchen, C. (2008). The First Optimized Railway Timetable in Practice. Transportation Science,
+42(4), 420–435. (Publisher: INFORMS) doi: 10.1287/trsc.1080.0240
+Liebchen, C., & M ¨ohring, R. H. (2007). The Modeling Power of the Periodic Event Schedul-
+ing Problem: Railway Timetables — and Beyond. In F. Geraets, L. Kroon, A. Schoebel,
+D. Wagner, & C. D. Zaroliagis (Eds.), Algorithmic Methods for Railway Optimization (pp.
+3–40). Berlin, Heidelberg: Springer. doi: 10.1007/978-3-540-74247-0 1
+Liebchen, C., & Peeters, L. (2009). Integral cycle bases for cyclic timetabling. Discrete Optimiza-
+tion, 6(1), 98–109. doi: 10.1016/j.disopt.2008.09.003
+Liebchen, C., & Swarat, E. (2008). The Second Chvatal Closure Can Yield Better Railway
+Timetables. In M. Fischetti & P . Widmayer (Eds.),8th Workshop on Algorithmic Approaches
+for Transportation Modeling, Optimization, and Systems (ATMOS’08) (Vol. 9). Dagstuhl,
+Germany: Schloss Dagstuhl–Leibniz-Zentrum fuer Informatik. (ISSN: 2190-6807) doi:
+10.4230/OASIcs.ATMOS.2008.1580
+Lindner, N., & Liebchen, C. (2020). Determining All Integer Vertices of the PESP Polytope by
+Flipping Arcs. In D. Huisman & C. D. Zaroliagis (Eds.), 20th Symposium on Algorithmic
+Approaches for Transportation Modelling, Optimization, and Systems (ATMOS 2020) (Vol. 85,
+pp. 5:1–5:18). Dagstuhl, Germany: Schloss Dagstuhl–Leibniz-Zentrum f ¨ur Informatik.
+35
+(ISSN: 2190-6807) doi: 10.4230/OASIcs.ATMOS.2020.5
+Lindner, N., & Liebchen, C. (2022). Timetable merging for the Periodic Event Scheduling
+Problem. EURO Journal on Transportation and Logistics, 11, 100081. doi: 10.1016/j.ejtl.2022
+.100081
+Lindner, N., Liebchen, C., & Masing, B. (2021). Forward Cycle Bases and Periodic Timetabling.
+In M. M ¨uller-Hannemann & F. Perea (Eds.),21st Symposium on Algorithmic Approaches for
+Transportation Modelling, Optimization, and Systems (ATMOS 2021) (Vol. 96, pp. 2:1–2:14).
+Dagstuhl, Germany: Schloss Dagstuhl – Leibniz-Zentrum f ¨ur Informatik. (ISSN: 2190-
+6807) doi: 10.4230/OASIcs.ATMOS.2021.2
+Lindner, N., & Reisch, J. (2022). An analysis of the parameterized complexity of periodic
+timetabling. Journal of Scheduling, 25(2), 157–176. doi: 10.1007/s10951-021-00719-1
+Lindner, T. (2000). Train Scheduling in Public Rail Transport(Unpublished doctoral dissertation).
+Technische Universit¨at Braunschweig.
+Masing, B., Lindner, N., & Ebert, P . (2023). Forward and Line-Based Cycle Bases for Periodic
+Timetabling (ZIB-Report No. 23-05). Zuse Institute Berlin. Retrieved from https://nbn
+-resolving.org/urn:nbn:de:0297-zib-89731
+Nachtigall, K. (1996). Cutting Planes for a Polyhedron Associated with a Periodic Network. (Tech.
+Rep. No. IB 112-96/17). Deutsches Zentrum f ¨ur Luft- und Raumfahrt e. V .
+Nachtigall, K. (1998). Periodic Network Optimization and Fixed Interval Timetables (Habilitation
+Thesis). Universit ¨at Hildesheim.
+Nachtigall, K., & Opitz, J. (2008). Solving Periodic Timetable Optimisation Problems by Mod-
+ulo Simplex Calculations. In M. Fischetti & P . Widmayer (Eds.),8th Workshop on Algorith-
+mic Approaches for Transportation Modeling, Optimization, and Systems (ATMOS’08)(Vol. 9).
+Dagstuhl, Germany: Schloss Dagstuhl–Leibniz-Zentrum fuer Informatik. (ISSN: 2190-
+6807) doi: 10.4230/OASIcs.ATMOS.2008.1588
+Nemhauser, G. L., & Wolsey, L. A. (1990). A recursive procedure to generate all cuts for
+0–1 mixed integer programs. Mathematical Programming, 46(1), 379–390. doi: 10.1007/
+BF01585752
+Odijk, M. A. (1994). Construction of periodic timetables, Part 1: A cutting plane algorithm (Tech.
+Rep. No. 94-61). TU Delft.
+Peeters, L. (2003). Cyclic Railway Timetable Optimization (Unpublished doctoral dissertation).
+Erasmus Universiteit Rotterdam.
+P¨atzold, J., & Sch ¨obel, A. (2016). A Matching Approach for Periodic Timetabling. In M. Go-
+erigk & R. Werneck (Eds.), 16th Workshop on Algorithmic Approaches for Transportation
+Modelling, Optimization, and Systems (ATMOS 2016) (Vol. 54, pp. 1:1–1:15). Dagstuhl,
+Germany: Schloss Dagstuhl–Leibniz-Zentrum fuer Informatik. (ISSN: 2190-6807) doi:
+10.4230/OASIcs.ATMOS.2016.1
+Schiewe, P ., & Sch ¨obel, A. (2020). Periodic Timetabling with Integrated Routing: Toward
+Applicable Approaches. Transportation Science, 54(6), 1714–1731. (Publisher: INFORMS)
+doi: 10.1287/trsc.2019.0965
+Serafini, P ., & Ukovich, W. (1989). A Mathematical Model for Periodic Scheduling Problems.
+SIAM Journal on Discrete Mathematics, 2(4), 550–581. (Publisher: Society for Industrial and
+Applied Mathematics) doi: 10.1137/0402049
+36

@@ -1,0 +1,18 @@
+# PS-L045 sources (accessed 2026-10-03 unless stated)
+
+Copyrighted PDFs were read from a scratch directory and are NOT stored here; SHA-256 of the fetched files recorded.
+
+| id | authors, year, title | venue / id | inspection | peer reviewed | relevance |
+|---|---|---|---|---|---|
+| S1 | A. Pönitz, P. Tittmann (2000), "Improved Upper Bounds for Self-Avoiding Walks in Z^d" | Electron. J. Combin. 7 (2000) #R21; https://www.combinatorics.org/ojs/index.php/eljc/article/download/v7i1r21/pdf (sha256 ccd467b2...6224f) | full text (pdftotext) | yes | Source of the Z^3 bound. Table 2 prints mu(3,14) = 4.7387 (4 decimals; "The values shown are true upper bounds"); 2D k=22: 2.6792 (abstract: 2.679192495). Method: automaton for walks with no loop of length <= k; Perron root by power iteration (no certificate described). |
+| S2 | O. Couronné (2022), "New upper bound for the connective constant for square-lattice self-avoiding walks" | arXiv:2211.16146v2 (6 Dec 2022), no journal ref listed (sha256 8e3d98d2...1058) | full text | unknown | Z^2 only: mu2 <= 2.662342426 (k=26, 430M states, 1 week, 32 GB). Last section: in Z^3 only "deletion of old vertices and the simplification of small bridges apply". Eigenvector "approximated by iteration"; no exact certificate described. |
+| S3 | S. W. P. Kim, G. Pinna (2025), "Existence and bounds of growth constants for restricted walks, surfaces, and generalisations" | arXiv:2509.04568v1 (4 Sep 2025) | full text (pdftotext, grep of relevant passages) | unknown | Quote: "Current state-of-the-art for rigorous bounds for connective constants for SAWs is 2.62002 <= mu <= 2.66235 on the square lattice (Couronné, 2022), and 4.57213 <= mu <= 4.73871 for the cubic lattice (Hara et al., 1993, Pönitz and Tittmann, 2000)." Note 4.73871 has one more digit than S1 prints. Only citer of S2 in Semantic Scholar (checked 2026-10-03). |
+| S4 | Q. He (2025), "Upper bounds for the connective constant of weighted self-avoiding walks" | arXiv:2508.01993v3; code github.com/qhe28/weighted_connective_constant (MIT, Python) | abstract/HTML summary via fetch | unknown | Weighted SAW bounds (Alm method); no unweighted Z^3 improvement. |
+| S5 | S. E. Alm (1993), "Upper bounds for the connective constant of self-avoiding walks" | Combin. Probab. Comput. 2 (1993) 115-136 | snippet (search result); author page returned 503 | yes | Z^3 4.756, Z^2 2.696 (snippet values; UNVERIFIED at full text). |
+| S6 | J. Noonan (1998), "New upper bounds for the connective constants of self-avoiding walks" | J. Stat. Phys. 91 (1998) 871-888 | cited in S1 only (not read) — UNVERIFIED_FROM_SOURCE_S1 | yes | 2.6939 (Z^2), 4.7476 (Z^3) via Goulden-Jackson cluster method (as quoted by S1). |
+| S7 | N. Clisby (2013), "Calculation of the connective constant for self-avoiding walks via the pivot algorithm" | arXiv:1302.2106 / J. Phys. A 46 (2013) 245001 | snippet | yes | Estimate mu(Z^3) = 4.684039931(27). |
+| S8 | arXiv API listing, abstracts containing "connective constant", newest 40 (to 2026-09-23) | export.arxiv.org | metadata | - | No 2023-2026 preprint on unweighted Z^3 SAW upper bounds; Z^3-relevant only S3, S4. |
+
+Blocked: Semantic Scholar API (429 after first call), OpenAlex (daily budget exhausted), Alm's author page (503). Recorded as blocked, not passed.
+
+Red team 2026-10-03c addition: | S9 | MacDonald, Joseph, Hunter, Moseley, Jan, Guttmann, "Self-avoiding walks on the simple cubic lattice", J. Phys. A 33 (2000) 5973-5983, doi:10.1088/0305-4470/33/34/303 | doi:10.1088/0305-4470/33/34/303 | abstract (Crossref/OpenAlex) | yes | "A new, improved rigorous upper bound for the connective constant µ<4.7114 is obtained." Supersedes S1 for Z^3. |

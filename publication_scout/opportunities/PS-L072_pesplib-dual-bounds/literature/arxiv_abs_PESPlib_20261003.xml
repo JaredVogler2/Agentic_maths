@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/vlvLiSHQkJdo3QWITIKa7vUN8WM</id>
+  <title>arXiv Query: search_query=abs:PESPlib&amp;id_list=&amp;start=0&amp;max_results=40</title>
+  <updated>2026-10-03T23:26:56Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:PESPlib&amp;start=0&amp;max_results=40&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>40</opensearch:itemsPerPage>
+  <opensearch:totalResults>2</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2510.12466v1</id>
+    <title>Column Generation for Periodic Timetabling</title>
+    <updated>2025-10-14T12:55:47Z</updated>
+    <link href="https://arxiv.org/abs/2510.12466v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.12466v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Periodic timetabling for public transportation networks is typically modelled as a Periodic Event Scheduling Problem (PESP). Solving instances of the benchmark library PESPlib to optimality continues to pose a challenge. As a further approach towards this goal, we remodel the problem by a time discretization of the underlying graph and consider arc-based as well as path-based integer programming formulations. For the path-based case, we use cycles on the graph expansion of the operational lines as variables and, therefore, include more of the problem inherent structure into the model. A consequence is the validity of several known inequalities and a lower bound on the LP-relaxation, that is the best known to date. As an extension we integrate passenger routing into the new model. The proposed models have an advantage in the linear programming relaxation, on the one hand, but have an increased problem size, on the other hand. We define the corresponding pricing problems for the use of column generation to handle the size. Both models are practically tested on different problem instances.</summary>
+    <category term="math.OC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-14T12:55:47Z</published>
+    <arxiv:primary_category term="math.OC"/>
+    <author>
+      <name>Stephanie Riedmüller</name>
+    </author>
+    <author>
+      <name>Niels Lindner</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2306.02746v1</id>
+    <title>On the Split Closure of the Periodic Timetabling Polytope</title>
+    <updated>2023-06-05T09:58:20Z</updated>
+    <link href="https://arxiv.org/abs/2306.02746v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2306.02746v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Periodic Event Scheduling Problem (PESP) is the central mathematical tool for periodic timetable optimization in public transport. PESP can be formulated in several ways as a mixed-integer linear program with typically general integer variables. We investigate the split closure of these formulations and show that split inequalities are identical with the recently introduced flip inequalities. While split inequalities are a general mixed-integer programming technique, flip inequalities are defined in purely combinatorial terms, namely cycles and arc sets of the digraph underlying the PESP instance. It is known that flip inequalities can be separated in pseudo-polynomial time. We prove that this is best possible unless P $=$ NP, but also observe that the complexity becomes linear-time if the cycle defining the flip inequality is fixed. Moreover, introducing mixed-integer-compatible maps, we compare the split closures of different formulations, and show that reformulation or binarization by subdivision do not lead to stronger split closures. Finally, we estimate computationally how much of the optimality gap of the instances of the benchmark library PESPlib can be closed exclusively by split cuts, and provide better dual bounds for five instances.</summary>
+    <category term="math.OC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-06-05T09:58:20Z</published>
+    <arxiv:primary_category term="math.OC"/>
+    <author>
+      <name>Niels Lindner</name>
+    </author>
+    <author>
+      <name>Berenike Masing</name>
+    </author>
+  </entry>
+</feed>
