@@ -157,3 +157,5 @@ AI-originated work in this run:
 The underlying exact certificate and independent red-team certifier pre-existed this run and were not re-executed here. No human mathematical review, public disclosure, contact or submission occurred. Track P only.
 
 - 2026-10-04 PS-L076/F01: negative discovery / prior-art collision. Randomized novelty gate identified Chen & Ran's August 2026 rigorous ice-I proton-configurational entropy certificate package as directly occupying the proposed contribution. No novelty claim; lead killed before compute.
+
+- 2026-10-04 20:40 UTC — PS-L073 F01: current-literature baseline refresh; canonical water-network global-optimality gaps remain open after March-2026 CVD work. GO, ladder 1. No new bound claimed.
