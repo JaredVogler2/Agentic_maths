@@ -310,3 +310,7 @@ Full checkpoint: publication_scout/ALL_LIVE_RECENT_CONTINUATION_2026-10-04.md.
 
 ## PS-L115 Gupta/Wallisch exact relaxation audit
 Constraint-level comparison establishes our splittable solver = Gupta P2 exactly (quadratic electrical energy subject only to flow conservation). Gupta already records Theta(Delta) general-graph tree/P2 gaps, Delta up to linear in n, so the broad asymptotic gap target is a PRIOR_ART_COLLISION and PS-L115 returns to Level 2 for that claim. Wallisch 2026 instead approximates the confluent/tree 1-DNR problem; its O(sqrt(n)) guarantee does not bound P2's integrality gap. Surviving target is only a genuinely new exact extremal characterization on a restricted graph class after reconstructing Gupta's example.
+
+
+## 2026-10-04 fixed-(n,Delta) completion
+Exact enumeration through n=6 plus a complete 31,744-graph n=7 degree-(n-2)-hub slice was performed. The initial H(1,m) extremal conjecture is falsified at n=7. The maximizing n=7 slice graph is nevertheless H(k,m) with k=2,m=3, ratio 29/17. General exact formulas are T=2k^2+7k+m+4 and P2=3k+2+m+2(k+1)^2/m. Optimizing within H at fixed n favors balanced k,m and gives Theta(n), matching Gupta's known Theta(Delta) order. Verdict: no publication-grade novelty established; keep PS-L115 at Level 2 only for the narrower exact fixed-(n,Delta) extremal characterization. Broad gap target closed by prior art.
