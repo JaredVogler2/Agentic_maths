@@ -1,0 +1,60 @@
+{
+  "id": "PS-L048",
+  "slug": "klarner-constant-upper-bound",
+  "title": "Klarner's constant (polyomino growth constant): rigorous upper bound below 4.5238 via Bui's convolution recurrences with exact initial terms",
+  "field": "Combinatorics / lattice animals; polyomino growth constant, rigorous numerics",
+  "tracks": [
+    "P"
+  ],
+  "status": "active",
+  "portfolio_role": "secondary",
+  "ladder_level": 3,
+  "label": "PROOF_DRAFT",
+  "created": "2026-10-04",
+  "updated": "2026-10-04",
+  "origin": "lead",
+  "next_gate": "Red team F04 (argument steps 1-4 and counts) plus a second-algorithm count for n=13..18; then counts to N>=20 and a certificate <= 4.49 (falsifiable: float threshold at N=20 must be < 4.4925).",
+  "canonical_paths": [],
+  "findings": [
+    {
+      "id": "F01",
+      "slug": "openness-and-competition-gate",
+      "title": "Openness and competition gate for the Klarner upper bound",
+      "label": "OPEN_CONFIRMED_AS_OF_20261004",
+      "date": "2026-10-04",
+      "path": "findings/F01_openness-and-competition-gate/FINDING.md"
+    },
+    {
+      "id": "F02",
+      "slug": "bui-baselines-reproduced",
+      "title": "Bui's bounds 2+2sqrt2, 4.63, 4.5238 and A001168 (n<=18) reproduced exactly",
+      "label": "REPRODUCED_BASELINE",
+      "date": "2026-10-04",
+      "path": "findings/F02_bui-baselines-reproduced/FINDING.md"
+    },
+    {
+      "id": "F03",
+      "slug": "bui-inequalities-hold-n-le-18",
+      "title": "Bui's neighbourhood inequalities hold exactly for all n<=18",
+      "label": "VERIFIED_FINITE_RESULT",
+      "date": "2026-10-04",
+      "path": "findings/F03_bui-inequalities-hold-n-le-18/FINDING.md"
+    },
+    {
+      "id": "F04",
+      "slug": "initial-terms-certified-bound-4p4980",
+      "title": "Exact initial terms in Bui's 17-type system certify lambda <= 4.4980 (conditional on Bui's Lemma 'full')",
+      "label": "PROOF_DRAFT",
+      "date": "2026-10-04",
+      "path": "findings/F04_initial-terms-certified-bound-4p4980/FINDING.md"
+    },
+    {
+      "id": "F05",
+      "slug": "bound-vs-depth-trend",
+      "title": "Bound vs number of exact initial terms: ~0.003 decrease per term at N=18",
+      "label": "OBSERVED_PATTERN",
+      "date": "2026-10-04",
+      "path": "findings/F05_bound-vs-depth-trend/FINDING.md"
+    }
+  ]
+}

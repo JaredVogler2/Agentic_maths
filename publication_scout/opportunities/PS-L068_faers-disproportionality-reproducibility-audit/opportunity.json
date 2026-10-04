@@ -1,0 +1,79 @@
+{
+ "id": "PS-L068",
+ "slug": "faers-disproportionality-reproducibility-audit",
+ "title": "Pre-registered meta-reproducibility audit of published FAERS disproportionality signals (computational reproducibility of published statistics; not a drug-safety assessment)",
+ "field": "Pharmacovigilance / biostatistics; research reproducibility (meta-research)",
+ "tracks": [
+  "P",
+  "O"
+ ],
+ "status": "active",
+ "portfolio_role": "none",
+ "ladder_level": 1,
+ "label": "OPEN_CONFIRMED_AS_OF_20261004",
+ "created": "2026-10-04",
+ "updated": "2026-10-04",
+ "origin": "lead",
+ "next_gate": "KEEP_SCOUTING: (1) finish novelty step 11 (full text of Khouri 2021 J Clin Epidemiol and the faers preprint replication section; citation chase of READUS-PV; READUS-PV statement/E&E and Fusaroli 2023 already scanned); K1 kills if a >=10-paper recomputation audit exists. (2) Write PREREGISTRATION v2 (salt/combination-aware ingredient matching, random PT-row sampling, N=30). (3) Build full-window P2 2004Q1-2025Q4 checkpointed by quarter. (4) Owner decision on a pharmacovigilance co-author (K3).",
+ "canonical_paths": [],
+ "findings": [
+  {
+   "id": "F01",
+   "slug": "openness-and-competition-gate",
+   "title": "Openness and competition gate: no sampled multi-paper recomputation audit of published FAERS signals found",
+   "label": "OPEN_CONFIRMED_AS_OF_20261004",
+   "date": "2026-10-04",
+   "path": "findings/F01_openness-and-competition-gate/FINDING.md",
+   "summary": "Search + abstract level; reporting audits (Khouri 2021, Fusaroli 2023), READUS-PV, single-paper re-checks and a 2-study package validation exist; Grenoble-Bologna group is the main competition risk; step 11 open"
+  },
+  {
+   "id": "F02",
+   "slug": "preregistration-and-design-flaws",
+   "title": "Pre-registration v1 + amendments, and two protocol flaws exposed by the pilot",
+   "label": "OBSERVED_PATTERN",
+   "date": "2026-10-04",
+   "path": "findings/F02_preregistration-and-design-flaws/FINDING.md",
+   "summary": "Plan hashed 04:29:41Z before any recomputation; exact prod_ai/generic_name matching fails on salts and combinations (15 vs 486 osilodrostat cases); first-5-rows rule picks strong signals so threshold agreement is uninformative"
+  },
+  {
+   "id": "F03",
+   "slug": "osilodrostat-paper-reproduction",
+   "title": "PMID 40773444: qualitatively reproduced; printed statistics imply report-PT rows as the unit",
+   "label": "OBSERVED_PATTERN",
+   "date": "2026-10-04",
+   "path": "findings/F03_osilodrostat-paper-reproduction/FINDING.md",
+   "summary": "P1: 1 REPRODUCED + 4 QUALITATIVELY_REPRODUCED; a-ratio 1.07-1.19, ROR-ratio 1.23-1.31; implied drug total 3,415-3,970 ~ the paper's 3,744 AEs, not its 1,078 reports"
+  },
+  {
+   "id": "F04",
+   "slug": "benserazide-carbidopa-paper-reproduction",
+   "title": "PMID 40115262: direction reproduced, magnitudes not; cohort, role and naming choices dominate",
+   "label": "OBSERVED_PATTERN",
+   "date": "2026-10-04",
+   "path": "findings/F04_benserazide-carbidopa-paper-reproduction/FINDING.md",
+   "summary": "P1: 5 QUALITATIVELY_REPRODUCED, a-ratio 0.06-4.86, ROR-ratio 0.90-2.70, CI overlap 2/5; benserazide never primary suspect in 2023Q3-2024Q2"
+  },
+  {
+   "id": "F05",
+   "slug": "upadacitinib-ibd-paper-reproduction",
+   "title": "PMID 40008128: unrestricted pipelines miss by x0.08-0.47 in ROR; applying the paper's IBD restriction gives x0.58-1.56 with 5/5 CI overlap",
+   "label": "OBSERVED_PATTERN",
+   "date": "2026-10-04",
+   "path": "findings/F05_upadacitinib-ibd-paper-reproduction/FINDING.md",
+   "summary": "P1: 5 QUALITATIVELY_REPRODUCED, ROR-ratio 0.10-0.45; exploratory full-window P2 (19 quarters, 7.16M dedup cases) with IBD indication: a-ratio 1.0-2.4, ROR-ratio 0.58-1.42 (rows: 0.65-1.56), CI overlap 5/5, 0/5 strict"
+  },
+  {
+   "id": "F06",
+   "slug": "openfda-vs-ascii-pipeline-agreement",
+   "title": "openFDA vs FAERS ASCII (FDA dedup) on identical windows: close for single-ingredient drugs, far apart for levodopa combinations",
+   "label": "OBSERVED_PATTERN",
+   "date": "2026-10-04",
+   "path": "findings/F06_openfda-vs-ascii-pipeline-agreement/FINDING.md",
+   "summary": "Single-ingredient: a-ratio 0.77-1.04, ROR-ratio 0.89-1.17 (receiptdate); indication restriction x1.9-5.1 on ROR; combinations: ROR-ratio 0.07-9.7; P2 re-derived by independent code (48/48 integers)"
+  }
+ ],
+ "last_worked_at": "2026-10-04",
+ "work_blocks": 1,
+ "selection_count": 1,
+ "last_selection": "orchestrated deep dive 2026-10-04 (claude/jolly-faraday-koc9k0)"
+}
