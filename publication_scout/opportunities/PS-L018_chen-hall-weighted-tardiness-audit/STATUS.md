@@ -21,6 +21,8 @@ Theorem 2 is a universally quantified inequality, so it can be enumerated. But a
 - Gafarov et al. 2020 (abstract).
 - van den Akker et al. 2010 (abstract).
 - No independent audit was found (OpenAlex: 0 citations).
+- Missed by the discovery run, found by the red team: Bouma 2009 MSc thesis (snippet) claiming polynomial solvability
+  (F06); arXiv:2405.18789 (full text, red team); Kühn et al. 2024 (abstract, red team: still open).
 - The 2026 MDPI survey is unread (403).
 
 **Attack strategies:**
@@ -53,6 +55,7 @@ Theorem 2 is a universally quantified inequality, so it can be enumerated. But a
 - `work/A1_reduction_audit/results/` (tables, SUMMARY.txt, canonical_sweep.txt, magnitudes.txt, dp_n5_path_ubclaimed.txt).
 - `work/A2_phase_grid_audit/results/` (exhaustive and random outputs, python_reference.txt, negative_controls.txt).
 - `reproduction/REPRODUCTION.md`.
+- `red_team/RED_TEAM_2026-10-04.md`: SURVIVES_WITH_CORRECTIONS (integrated as F06 by the salvage run).
 - No CI.
 
 **Next gate:** none (killed). The project reopens only if:
@@ -65,7 +68,8 @@ Theorem 2 is a universally quantified inequality, so it can be enumerated. But a
   check agrees;
 - read Vakhania-Werner-Ramirez-Fuentes, Algorithms 19(1):38 (2026), doi:10.3390/a19010038, for the pre-2026-09 status
   (MDPI blocked from the container, about 10 min);
-- an expert reading of Proposition 1 / Lemma 4 is the only way to settle correctness.
+- an expert reading of Proposition 1 / Lemma 4 is the only way to settle correctness;
+- (about 30 min) obtain the Bouma 2009 thesis (Groningen) and read its model chapter (F06).
 
 ## Level history
 | date | from → to | why (evidence) |
@@ -73,3 +77,4 @@ Theorem 2 is a universally quantified inequality, so it can be enumerated. But a
 | 2026-10-04 | 0 → 1 | paper exists (v1), read in full; no independent audit found (F01, deep_dive §2) |
 | 2026-10-04 | 1 → 2 | the paper's explicit objects (reference schedule cost K, Lemma 1 margins, canonical identity (29), Prop. 3 family) reproduced exactly (`reproduction/REPRODUCTION.md`) |
 | 2026-10-04 | 2 → 2 (killed) | no new signal: every exact check agrees with the paper (F02-F04); K1 triggered |
+| 2026-10-04 | 2 → 2 (killed) | red-team report integrated by salvage run claude/jolly-faraday-yp0iq0 (F06); no level change |

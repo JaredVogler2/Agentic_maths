@@ -1,67 +1,47 @@
-# Deep-dive template (`prompts/DAILY_DISCOVERY_PROGRAM.md` §8.1, §8.2, §12)
+# PS-L063 deep dive (`prompts/DAILY_DISCOVERY_PROGRAM.md` §8.1, §8.2, §12)
 
-One file per opportunity: `opportunities/<PS-Lnnn>_<slug>/deep_dive.md`. Every score needs one sentence of evidence
-that cites a source, a pilot or a computation. Scores without evidence are not allowed.
+Status of this file: started by run claude/jolly-faraday-0vi36n, which died before writing anything beyond the
+template. Filled with what the folder actually establishes by salvage run claude/jolly-faraday-yp0iq0 on 2026-10-04.
+No new research was done by the salvage run beyond reading passages of the already-downloaded S1.
 
 ## 1. Frozen statement
-Exact question, definitions, quantifiers, parameter ranges, and what counts as a solution / partial result.
+Provisional (from the lead record and S1, not yet frozen by a discovery run). Bimolecular mass-action CRNs with n
+species, m irreversible reactions and rank r, written (n, m, r). S1 classifies all bimolecular (3,4,3) networks: 14670
+dynamically nontrivial, 10853 nondegenerate, 6486 dynamically non-equivalent classes (Lemma 3.4); 86 classes admit
+nondegenerate Hopf bifurcation (57 supercritical, 54 subcritical, 25 both/Bautin; stable equilibrium + stable orbit in
+29). Candidate targets: (a) the 19 classes of Remark 4.8 (nondegenerate Hopf ruled out, purely imaginary eigenvalues and
+degenerate periodic orbits possible); (b) a certified census of (3,5,3) or (4,4,3) bimolecular networks for nondegenerate
+Hopf. A solution for (b) is a complete list with an exact witness for every "Hopf" verdict and a machine-checkable
+certificate for every "no Hopf" verdict.
 
 ## 2. Prior-art audit (§12)
 | step | done? | what was searched / read (inspection level, date) | finding |
 |---|---|---|---|
-| earliest relevant work | | | |
-| strongest current work | | | |
-| papers citing the strongest work (OpenAlex/Semantic Scholar list checked) | | | |
-| exact equations / distinctive numbers searched | | | |
-| equivalent formulations / older terminology | | | |
-| recent preprints (last 24 months) | | | |
-| theses / dissertations | | | |
-| code and data repositories | | | |
-| author pages / errata | | | |
-| negative results that could rule out the idea | | | |
-| source that poses the question verbatim (quote it) | | | |
-| competition: the list's forum and AI-contribution pages, recent AI-assisted preprints (date checked) | | | |
-| "assume it is already solved": the 2–3 most likely theses, proceedings or surveys read in full | | | |
+| earliest relevant work | partial | Wilhelm's (3,4,3) example cited in S1 abstract (S1 passage, 2026-10-04) | the single example known before S1 |
+| strongest current work | partial | S1 arXiv:2207.04971v3: PDF downloaded by 0vi36n; passages read by salvage run in the text extraction (2026-10-04) | counts and Remark 4.8 quoted in `literature/SOURCES.md` |
+| papers citing the strongest work | no | - | - |
+| exact equations / distinctive numbers searched | no | - | - |
+| equivalent formulations / older terminology | no | - | - |
+| recent preprints (last 24 months) | no | arXiv:2609.07265 named in lead record, not read | - |
+| theses / dissertations | no | - | - |
+| code and data repositories | no | - | - |
+| author pages / errata | no | - | - |
+| negative results that could rule out the idea | no | - | - |
+| source that poses the question verbatim | yes | S1 Remark 4.8 (quoted in SOURCES.md) and "defer further analysis to future work" (S1 text line 1425) | posed in print, 2023 |
+| competition | no | lead record only (2026-10-02): one active group, 2024-2026 papers | high priority risk |
+| "assume it is already solved" | no | - | - |
 
-Openness label: `OPEN_CONFIRMED_AS_OF_YYYYMMDD` / `OPENNESS_UNCONFIRMED` / `PRIOR_ART_COLLISION`. This audit is done
-before the pilot spends more than one work block or about 1 CPU-hour (brief §8.1).
+Openness label: `OPENNESS_UNCONFIRMED` (the gap was posed in 2023; follow-ups 2023-2026 unread).
 
 ## 3. Feasibility pilot
-What was run (script path under this folder's `work/`, parameters, seed, runtime) and what it showed. Pilots are
-exploratory, never results.
+None run. The dead run's plan: reproduce a published (3,4,3) count (or sub-count) with an independent enumerator, then
+attack the 19 Remark 4.8 networks or a next class.
 
 ## 4. Scores (0–5, each with one evidence sentence)
-
-| criterion | meaning of 5 | meaning of 0 |
-|---|---|---|
-| Novelty opportunity | a clearly documented, recently confirmed gap | known / solved |
-| Significance / impact if correct (scale in brief §8.2) | answers a question posed in print by others, disproves a published conjecture, or sets a certified record in a maintained table (quote the source) | cosmetic |
-| Agent comparative advantage (§5) | a clear reason an agent with compute succeeds where the field has not | needs a major new theory |
-| Verification strength | exact certificates checkable independently in seconds | unverifiable numerics |
-| Compute feasibility | meaningful progress on 4 CPUs in hours | needs clusters / months |
-| Data accessibility | synthetic or public data suffice | proprietary / wet lab |
-| Time to first falsifiable result | hours | months |
-| Path to minimum publishable unit | a narrow result is publishable even if the main goal fails | all-or-nothing |
-| Prior-art saturation risk (5 = low risk) | little prior work, easy to audit | crowded, high rediscovery risk |
-| Venue fit | several realistic venues accept this contribution type | none |
-| Reproducibility | a third party reproduces the core result from a clean checkout in minutes | not reproducible |
-| Human-expert dependency (5 = low dependency) | reviewable without specialised human work | needs heavy domain-expert work first |
-
-Competition (last 24 months, with the date checked) is recorded separately and enters through "Novelty opportunity" and
-"Prior-art saturation".
-
-Lead class (brief §5.1): <class>. Gates for track P: comparative advantage ≥ 3 and verification strength ≥ 3 (brief
-§8.2). EV per run, ordinal, with the reasoning: <P(correct and novel) × value × P(terminal) / expected remaining runs>.
+Not scored: the run died before the novelty gate and pilot, so no score has evidence behind it (template rule: scores
+without evidence are not allowed). Lead-record promise: 3/5.
 
 ## 5. Decision
-Gates (pass/fail): safety (§3.1), data ethics (§3.2), IP and employment (§3.5), licenses.
-
-High-ceiling test (brief §5.1): which items hold. If significance is 4 or 5 and most items hold, add the problem to the
-`## High-ceiling shortlist` in `CANDIDATE_MATRIX.md` (brief §8.5).
-
-Track I only: eligibility class and testbed (brief §2.4); provenance class (brief §3.6); does the owner's employment-IP
-scope cover the field (brief §3.5)? A candidate with weak eligibility, no testbed or no route to owner conception is
-decided on its track-P or track-O value (brief §8.2).
-
-`GO` / `KEEP_SCOUTING` / `PARK` / `KILL`, with the reason and the kill criteria that would stop the project. Copy the
-decision into `STATUS.md` and `opportunity.json`.
+No decision reached (run died). Status left `active` at ladder level 0. Gates not assessed beyond: safety (§3.1) pass
+(pure mathematics), data ethics n/a, licences: arXiv paper used for reading only.
+Kill criteria (defaults per brief §8.3, registered 2026-10-04 by the salvage run): see `STATUS.md`.

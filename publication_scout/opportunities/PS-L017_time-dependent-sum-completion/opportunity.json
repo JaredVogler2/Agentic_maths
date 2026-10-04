@@ -1,7 +1,7 @@
 {
  "id": "PS-L017",
  "slug": "time-dependent-sum-completion",
- "title": "1|p_j(t)=1+alpha_j t|sum C_j (open since 1991): S1 examples reproduced exactly; Table 1 cell anomaly; heuristic local optima; conjecture P4 with partial proof; parked",
+ "title": "1|p_j(t)=1+alpha_j t|sum C_j (open since 1991): S1 examples reproduced exactly; Table 1 cell anomaly; heuristic local optima; own conjecture P4 falsified by red team; parked",
  "field": "Scheduling / time-dependent scheduling (deteriorating jobs)",
  "tracks": [
   "P"
@@ -13,7 +13,7 @@
  "created": "2026-10-04",
  "updated": "2026-10-04",
  "origin": "lead",
- "next_gate": "Owner reads Ocetkiewicz 2013 (Optimization 62:1341-1356) and Gawiejnowicz-Kurc-Pankowska DAM 2006 for P4 and the regular-family pattern (K1). If absent: one bounded run for a general proof of P4 (K3: no proof -> KILL); if present: KILL.",
+ "next_gate": "K2 fired (P4 falsified, F08); its exception needs F05 (regular-family period-4 pattern) to be novel and provable. Owner reads GKP DAM 2006 and the Gawiejnowicz monographs for the a=(N+1..2) optimum pattern (~10 min each): if present -> KILL; if absent -> one bounded run to prove the F05 pattern, no proof -> KILL.",
  "canonical_paths": [],
  "findings": [
   {
@@ -39,7 +39,7 @@
    "slug": "table1-n12-anomaly",
    "label": "OBSERVED_PATTERN",
    "path": "findings/F03_table1-n12-anomaly/FINDING.md",
-   "summary": "Average r_II = 12.51 vs sampling mean 21.7-22.1 (sd 3.3-3.8); 0 of 10^6 resampled 15-means reach it in either pool; other 21 cells consistent; instances unpublished, so statistical only (candidate correction, minor)",
+   "summary": "Average r_II = 12.51 vs sampling mean 21.7-22.1 (sd 3.3-3.8); 0 of 10^6 resampled 15-means reach it; red team replicated (P ~ 1e-15) and found n=16,k=15 borderline (z -2.8 to -3.8), so 20 other cells consistent, not 21; instances unpublished, statistical only (candidate correction, minor)",
    "title": "S1 Table 1 cell n=12, k=15 statistically implausible",
    "date": "2026-10-04"
   },
@@ -64,10 +64,10 @@
   {
    "id": "F06",
    "slug": "p4-two-largest-at-ends",
-   "label": "CONJECTURE",
+   "label": "FALSIFIED",
    "path": "findings/F06_p4-two-largest-at-ends/FINDING.md",
-   "summary": "0 violations in >27,000 exact optimal sequences (>5,900 instances outside the proved range); Lemma L1 (exchange argument, exact identities checked with negative controls) proves P4 when n - 3 <= c_1 (new result pending novelty check of Ocetkiewicz 2013 / GKP 2006)",
-   "title": "Conjecture P4: two largest of a_1..a_n at the ends; Lemma L1 proves it when n <= c_1 + 3",
+   "summary": "P4 refuted by red-team counterexample at n=13 (F08); earlier 0-violation evidence lay mostly inside the strengthened L1 range; Lemma L1 proof correct but partly prior art (F09) (internal negative)",
+   "title": "Conjecture P4 (two largest of a_1..a_n at the ends): falsified; Lemma L1 proves it only when n <= c_1 + 3",
    "date": "2026-10-04"
   },
   {
@@ -77,6 +77,24 @@
    "path": "findings/F07_falsified-rank-rules/FINDING.md",
    "summary": "Period-4 always optimal (101/300), no 3 consecutive ranks on a branch (fails 12/400 log-uniform), level-k pairs = ranks {2k-1,2k} (fails 374/8004); counterexamples brute-force verified (negative)",
    "title": "Three rank-pattern rules for optimal V-shapes are false",
+   "date": "2026-10-04"
+  },
+  {
+   "id": "F08",
+   "slug": "p4-counterexample-n13",
+   "label": "VERIFIED_FINITE_RESULT",
+   "path": "findings/F08_p4-counterexample-n13/FINDING.md",
+   "summary": "Instance a_0=5, rates 1+j/1e4 (j=1..8), 4+j/100 (j=1..5): both optimal schedules put c_1,c_2 on one branch; exact (JS BigInt all V-shapes + all-orders subset DP; Python Fraction); re-run by salvage run, identical (new result, internal negative)",
+   "title": "Certified counterexample to the program's own Conjecture P4 at n = 13",
+   "date": "2026-10-04"
+  },
+  {
+   "id": "F09",
+   "slug": "l1-partial-prior-art",
+   "label": "PARTIAL_PRIOR_ART",
+   "path": "findings/F09_l1-partial-prior-art/FINDING.md",
+   "summary": "Lemma L1's swap identity is a special case of Ocetkiewicz 2009 (Automatyka) eq. (6) and dominance rule; red-team strengthening c_1 >= sum u^-t gives P4 for all rates >= golden ratio (proof draft, agent-only) (rediscovery, partial)",
+   "title": "Lemma L1 is a special case of Ocetkiewicz's 2009 dominance rule",
    "date": "2026-10-04"
   }
  ],

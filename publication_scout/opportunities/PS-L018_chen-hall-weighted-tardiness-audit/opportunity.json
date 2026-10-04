@@ -1,7 +1,7 @@
 {
  "id": "PS-L018",
  "slug": "chen-hall-weighted-tardiness-audit",
- "title": "Audit of Chen-Hall arXiv:2609.28751 (strong NP-hardness of 1|r_j,p_j=p|sum w_jT_j + 3/2-1/(2N) phase-grid algorithm): no discrepancy; formula certified for all graphs n<=4, SCIP-confirmed n<=6; Thm 2 holds on 14.3M instances; killed (K1)",
+ "title": "Audit of Chen-Hall arXiv:2609.28751 (strong NP-hardness of 1|r_j,p_j=p|sum w_jT_j + 3/2-1/(2N) phase-grid algorithm): no discrepancy; formula certified for all graphs n<=4, SCIP-confirmed n<=6; Thm 2 holds on 14.3M instances; red team survives with corrections (unrefereed 2009 polynomial-time claim missed); killed (K1)",
  "field": "Scheduling and sequencing / complexity of equal-processing-time single-machine scheduling",
  "tracks": [
   "P"
@@ -13,7 +13,7 @@
  "created": "2026-10-04",
  "updated": "2026-10-04",
  "origin": "lead",
- "next_gate": "None (killed under pre-registered K1). Reopen only on: arXiv v2 changing the construction; an expert-reported gap in Prop. 1 / Lemma 4; or owner request to certify n=5-6 exactly (exact SCIP/VIPR, ~2 CPU-hours). Optional owner action (public): inform the authors/referees that an independent computational check agrees.",
+ "next_gate": "None (killed under pre-registered K1). Reopen only on: arXiv v2 changing the construction; an expert-reported gap in Prop. 1 / Lemma 4; or owner request to certify n=5-6 exactly (exact SCIP/VIPR, ~2 CPU-hours). Optional owner action (public): inform the authors/referees that an independent computational check agrees. Owner task (~30 min): read Bouma 2009 thesis model chapter (F06); reopen only if its LP is no stronger than the time-indexed LP (possible small correction note).",
  "canonical_paths": [],
  "findings": [
   {
@@ -21,7 +21,7 @@
    "slug": "paper-read-status-open-unaudited",
    "label": "OPEN_CONFIRMED_AS_OF_20261004",
    "path": "findings/F01_paper-read-status-open-unaudited/FINDING.md",
-   "summary": "arXiv:2609.28751 exists (v1 only, v2 404 on 2026-10-04), read in full (38 pp.); problem was 'minimal open' (Brucker-Knust; Gafarov et al. 2020 abstract); no citation, comment or independent audit found (OpenAlex 0 citations); paper ships no code (literature identification)",
+   "summary": "arXiv:2609.28751 exists (v1 only, v2 404 on 2026-10-04), read in full (38 pp.); problem was 'minimal open' (Brucker-Knust; Gafarov et al. 2020 abstract); no citation, comment or independent audit found (OpenAlex 0 citations); paper ships no code (literature identification); red-team correction: an unrefereed 2009 thesis (Bouma) claiming polynomial solvability was missed, see F06",
    "title": "Chen-Hall arXiv:2609.28751 exists (v1 only) and was read in full; no independent audit as of 2026-10-04",
    "date": "2026-10-04"
   },
@@ -59,6 +59,15 @@
    "path": "findings/F05_no-gap-on-reading-table5-loose/FINDING.md",
    "summary": "Hand re-derivation of Lemmas 1-7, Props 1-3, Thms 1-2 found no gap (agent-only, weak evidence); Table 5 exponents are valid but loose upper bounds (observed K ~ n^18.9 vs O(n^28))",
    "title": "Hand re-derivation found no gap; Table 5 exponents loose but valid",
+   "date": "2026-10-04"
+  },
+  {
+   "id": "F06",
+   "slug": "red-team-bouma-2009-conflicting-claim",
+   "label": "OPENNESS_UNCONFIRMED",
+   "path": "findings/F06_red-team-bouma-2009-conflicting-claim/FINDING.md",
+   "summary": "Red team reproduced F02-F04 with independent code (HiGHS second solver n=5 34/34), no discrepancy; missed prior art: Bouma 2009 MSc thesis (snippet) claims 1|p_j=p;r_j|sum w_jT_j polynomial, conflicting with Thm 1 unless P=NP; time-indexed LP fractional on all 15 n=3,4 instances (literature identification; unverified WIP from dead run)",
+   "title": "Red team survives with corrections; unrefereed 2009 thesis claims polynomial solvability",
    "date": "2026-10-04"
   }
  ],

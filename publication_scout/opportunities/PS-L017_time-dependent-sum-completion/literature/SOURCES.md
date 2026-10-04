@@ -29,3 +29,8 @@
   https://iwdsp2021.wmi.amu.edu.pl/wp-content/uploads/2021/07/iwdsp2021-ws-sg.pdf).
 
 UNVERIFIED_FROM_MEMORY: none of the scout's descriptions of S8-S10 beyond what S1 quotes were re-read.
+
+## Added 2026-10-04 by salvage run claude/jolly-faraday-yp0iq0 (from the q88f9i red-team report, not re-read by the salvage run)
+| id | source | where | inspection (by the red team) | relevance |
+|---|---|---|---|---|
+| S11 | K. M. Ocetkiewicz (2009), "Algorytm branch-and-bound dla pewnego problemu szeregowania zadań uwarunkowanych czasowo", Automatyka (AGH) 13(2):521-529, ISSN 1429-3447 | repo.agh.edu.pl handle AGH/46146; PDF sha256 5fee72c5b457e83f210745c0c7aaa7ec117ed15a65f0efea086436feee304318 (per red team) | full text (Polish, pdftotext), accessed 2026-10-04 by the red team | swap identity eq. (6) generalises Lemma L1's identity; dominance rule gives P4 when c_1 >= 1/alpha_min; closest prior art for L1 (PARTIAL_PRIOR_ART); constants of the second condition garbled in extraction (UNVERIFIED) |

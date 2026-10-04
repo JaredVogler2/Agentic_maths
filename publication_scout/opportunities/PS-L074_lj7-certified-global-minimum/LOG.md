@@ -27,3 +27,14 @@ negative results), commits, CI runs, and what is next.
 - Commits / CI: none by this agent (the orchestrator commits).
 - Next: none scheduled. Reopen conditions are in STATUS.md. Owner tasks: read the S7 GECCO 2014 paper for the
   domain-justification audit; optionally the AIChE 2022 abstract.
+
+## 2026-10-04 (salvage by claude/jolly-faraday-yp0iq0)
+- Run claude/jolly-faraday-q88f9i died mid-way; state recorded as found; no new research.
+- Found: the discovery work (deep dive with decision PARK, F01-F03, verification suite, reproduction) is complete and
+  consistent. A red-team pass had started but did not finish: `red_team/replication/rt.c` (independent checker written
+  from SPEC.md) and `exact_sample.py` exist, with no output files and no report. It is not counted as verification.
+- Did: recorded the unfinished red team in STATUS.md and README.md. No scripts re-run; no findings changed.
+- Status: parked, ladder 2, `INFEASIBLE_WITH_CURRENT_RESOURCES` (unchanged).
+- Next: if the lead is reopened, first finish the red-team pass (compile `rt.c`, run `rt check` on
+  `findings/F02_lj5-eps001-certificate/cert_N5_eps0.01.bin.xz` with the SPEC parameters, then `exact_sample.py`), then the
+  reopen conditions in STATUS.md.

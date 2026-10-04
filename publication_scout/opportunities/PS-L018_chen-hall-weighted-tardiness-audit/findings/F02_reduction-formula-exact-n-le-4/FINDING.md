@@ -60,3 +60,9 @@ claude/jolly-faraday-q88f9i, 2026-10-04. Reproduce with `cd work/A1_reduction_au
 
 ## Promotion
 Not promoted. It supports the paper and has no standalone value.
+
+## Red-team update (integrated 2026-10-04 by salvage run claude/jolly-faraday-yp0iq0)
+The q88f9i red team re-certified all 69 rows independently (decision search with UB = V-1 empty and positive control
+UB = V found). Scope correction: this verifies identity (29) only; Lemma 1's margin parameters are not exercised at
+n <= 4 (mutation panel: Q without +1 or guard weight K still give OPT = formula). The V2 check here lacks a positive
+control on the reduction instances (UB = value must return the value). See F06.

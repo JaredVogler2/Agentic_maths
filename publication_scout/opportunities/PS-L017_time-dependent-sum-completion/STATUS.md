@@ -26,7 +26,7 @@ computational lever (`lead.md`).
   - F05: regular-family table.
   - F06: conjecture P4 with partial proof L1.
   - F07: three rank rules falsified.
-- A3, general proof of P4: not started (gated on the owner's novelty check).
+- A3, general proof of P4: dead (P4 is false, F08).
 
 Explored regions and dead approaches: `work/SEARCH_LEDGER.md`.
 
@@ -35,6 +35,10 @@ Explored regions and dead approaches: `work/SEARCH_LEDGER.md`.
   P4 (or L1) and the regular-family pattern are known → KILL. F02-F05 stay banked as reproduction and remarks.
 - K2: any exact optimum with c_2 adjacent to c_1 is found → P4 is FALSIFIED → KILL, unless F05's pattern is novel and
   provable.
+  **TRIGGERED 2026-10-04** by the q88f9i red team (counterexample at n = 13, F08; integrated by the salvage run
+  claude/jolly-faraday-yp0iq0). The exception (F05 novel and provable) is undecided: F05 novelty is unknown and no proof
+  exists. Status stays parked until the owner's F05 reading; then KILL unless F05 is absent from the literature and a
+  bounded run proves it.
 - K3: one bounded proof run (at most one work block) does not prove P4 beyond L1 → KILL.
 
 **High-ceiling budget and milestones:** n/a (not on the high-ceiling shortlist).
@@ -46,9 +50,13 @@ significance. F04 refutes no published claim, since S1 makes no exactness claim 
 - `bash verification/verify_all.sh` → `verification/verify_all_output.txt`: manifest OK; 5/5 C examples identical;
   ALL_EXAMPLES_REPRODUCED; Lemma L1 identities with negative controls; P4 and cross-check spot runs.
 - `reproduction/REPRODUCTION.md`.
-- Findings F01-F07.
+- Findings F01-F09.
+- `red_team/RED_TEAM_2026-10-04.md` (SURVIVES_WITH_CORRECTIONS for F01-F05; F06 refuted) and `red_team/replication/`;
+  `rt_p4_certificate.mjs` and `p4_crosscheck.py` re-run by the salvage run on 2026-10-04 (identical output).
 
-**Next gate:** owner tasks below (about 10 minutes each); then apply K1, or allow one A3 run (K3).
+**Next gate:** owner reads GKP 2006 and the Gawiejnowicz monographs for the F05 regular-family pattern (about 10 minutes
+each). Present → KILL. Absent → one bounded run to prove the F05 pattern; no proof → KILL. Items 1 and 3 below are now
+low priority (P4 is false; L1's prior art is Ocetkiewicz 2009, F09).
 
 **Human-only items:**
 1. Read Ocetkiewicz, "Partial dominated schedules and minimizing the total completion time of deteriorating jobs",
@@ -64,3 +72,4 @@ significance. F04 refutes no published claim, since S1 makes no exactness claim 
 |---|---|---|
 | 2026-10-04 | 0 → 1 | openness confirmed at full-text level for S1 and abstract level for S3; citing lists screened; 2020-2025 surveys unread (caveat in `deep_dive.md` §2) |
 | 2026-10-04 | 1 → 2 | S1 Examples 1-5 and Properties/Theorems reproduced exactly by two implementations (F02) |
+| 2026-10-04 | 2 → 2 (parked; K2 fired) | red team refuted P4 (F08); integrated by salvage run claude/jolly-faraday-yp0iq0; no level change |

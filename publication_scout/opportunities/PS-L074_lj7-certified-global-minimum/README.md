@@ -30,6 +30,8 @@ Weakly at best. The certificate format is cheap to verify, but the bottleneck is
 - The prototype's node count grows ~500x per atom (F03), consistent with S1 (588x) and S3 (memory wall at N = 6).
   Extrapolated N = 7 cost is ~5,000 CPU-hours (1e3-6e4).
 - Pre-registered K2 fired -> parked.
+- A red-team pass was started (code in `red_team/replication/`) but never run to completion; the run died. Recorded by
+  the salvage run claude/jolly-faraday-yp0iq0 on 2026-10-04.
 
 ## Findings
 | finding | label | one-line claim |

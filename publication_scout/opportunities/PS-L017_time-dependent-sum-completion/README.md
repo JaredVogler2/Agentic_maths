@@ -22,7 +22,9 @@ itself has no computational lever.
 - **F03.** One Table 1 cell is statistically implausible.
 - **F04.** S1's suggested cyclic-shift descent has non-optimal local optima.
 - **F05.** Regular family: certified optima for N <= 27, all with a period-4 pattern.
-- **F06.** New conjectured property P4 (the two largest of a_1..a_n at the ends). It is proved when n <= c_1 + 3.
+- **F06 / F08.** The discovery agent's conjectured property P4 (the two largest of a_1..a_n at the ends) is FALSE: the
+  red team found a certified counterexample at n = 13 (F08). Lemma L1 (P4 when n <= c_1 + 3) is correct but is a special
+  case of Ocetkiewicz 2009 (F09).
 - **F07.** Three rank rules are false.
 - Strongest related prior art: S1 (full text). Key sources are unread (paywalled); see STATUS.md.
 
@@ -34,12 +36,19 @@ itself has no computational lever.
 | F03 | OBSERVED_PATTERN | Table 1 n=12, k=15 average 12.51 inconsistent with the stated sampling (0 of 10^6 resamples) |
 | F04 | VERIFIED_FINITE_RESULT | cyclic-shift descent (S1 Sec. 7) has non-optimal local optima, e.g. +1.66 % in Example 1 |
 | F05 | VERIFIED_FINITE_RESULT | regular family a = (N+1..2): optima certified for N = 5..27, period-4 rank pattern, unique up to mirror |
-| F06 | CONJECTURE | P4: second- and third-largest coefficients occupy positions 1 and n; proved if n <= c_1 + 3 (Lemma L1) |
+| F06 | FALSIFIED | P4 (second- and third-largest coefficients at positions 1 and n) is false; L1 proves it only if n <= c_1 + 3 |
 | F07 | FALSIFIED | rules "period-4 always", "no 3 consecutive ranks on one branch", "level pairs = rank pairs" are false |
 
+| F08 | VERIFIED_FINITE_RESULT | certified counterexample to P4: n = 13, rates 1 + j/10^4 (j = 1..8) and 4 + j/100 (j = 1..5), a_0 = 5 |
+| F09 | PARTIAL_PRIOR_ART | Lemma L1 is a special case of Ocetkiewicz (2009) eq. (6) / dominance rule; strengthened to all rates >= golden ratio |
+
+Red team (q88f9i, `red_team/RED_TEAM_2026-10-04.md`): SURVIVES_WITH_CORRECTIONS for F01-F05, F06 refuted. The run died
+before integrating it; the salvage run claude/jolly-faraday-yp0iq0 integrated it on 2026-10-04 (no new research).
+
 ## Next gate
-The owner reads Ocetkiewicz 2013 and GKP 2006 for P4 and the regular pattern (K1). If absent, one bounded run attempts a
-general proof of P4 (K3); otherwise KILL.
+Kill criterion K2 fired (P4 falsified). Its exception requires F05's period-4 pattern to be novel and provable. The owner
+reads GKP DAM 2006 and the Gawiejnowicz monographs for the a = (N+1..2) optimum pattern: if present, KILL; if absent,
+one bounded run to prove the pattern, and no proof means KILL.
 
 ## Existing material elsewhere in the repositories
 None.

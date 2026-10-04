@@ -14,3 +14,10 @@ Full texts are not committed; hashes in `pdf_sha256.txt`.
 | S8 | Baptiste, P.; Brucker, P.; Knust, S.; Timkovsky, V.G. (2004). "Ten notes on equal-processing-time scheduling" | 4OR 2(2):111-127, doi:10.1007/s10288-003-0024-4 | yes | citation via S1 only (UNVERIFIED_FROM_MEMORY) | Source of the candidate-start-time grid {r_i + k p} used by our exact models (also restated as eq. (1) in S1). |
 | S9 | Semantic Scholar API | api.semanticscholar.org | n/a | blocked (HTTP 429) | Citation check of S1 not possible there; OpenAlex used instead. |
 | S10 | GitHub code search | api.github.com/search | n/a | blocked (HTTP 403 in this session) | Could not search for third-party implementations. |
+
+## Added 2026-10-04 by salvage run claude/jolly-faraday-yp0iq0 (from the q88f9i red-team report; not re-read by the salvage run)
+| id | source | where | inspection (by the red team, 2026-10-04) | relevance |
+|---|---|---|---|---|
+| S11 | H. W. Bouma (2009), "All Minimal and Maximal Open Single Machine Scheduling Problems are Polynomially Solvable", master's thesis (supervisor B. Goldengorin), University of Groningen | slideshare transcript https://www.slideshare.net/slideshow/all-minimal-and-maximal-open-single-machine-scheduling-problems-are-polynomially-solvable-1920565/1920565 ; istina.ipmnet.ru mirror returned 502 | snippet / slide transcript | unrefereed claim that 1|p_j=p;r_j|sum w_jT_j is polynomially solvable (TDI-based LP); contradicts Chen-Hall Thm 1 unless P = NP; model not read (owner task, about 30 min) |
+| S12 | Vakhania, Werner, Ramirez-Fuentes, Pacheco-Valencia, arXiv:2405.18789v2 (2024-06-17) | arxiv.org | full text (red team) | arXiv precursor of S5; §3.5 claims no resolution; partly discharges the S5 owner task |
+| S3/Kühn | Kühn, Weiß, Ackermann, Heydrich, J. Sched. 27 (2024) 565-585, doi:10.1007/s10951-024-00825-w | OpenAlex | abstract (red team) | calls the problem "the long-standing open problem" |

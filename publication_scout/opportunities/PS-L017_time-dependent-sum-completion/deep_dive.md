@@ -159,3 +159,9 @@ Not added to the high-ceiling shortlist.
   appears in Ocetkiewicz 2013 or GKP 2006. Then allow one run for a general proof of P4 (K3).
 
 Kill criteria: see `STATUS.md` (K1-K3). They were registered after the pilot, not before; see `LOG.md`.
+
+## Post-decision update (salvage run claude/jolly-faraday-yp0iq0, 2026-10-04)
+The q88f9i red team (report in `red_team/`, never integrated because the run died) refuted Conjecture P4 with a
+certified n = 13 counterexample (F08) and found Lemma L1's identity in Ocetkiewicz (2009) (F09). Kill criterion K2 fired.
+The decision stays PARK only because K2's exception (F05 novel and provable) is undecided; the reopen trigger is now the
+owner's F05 reading, not P4.

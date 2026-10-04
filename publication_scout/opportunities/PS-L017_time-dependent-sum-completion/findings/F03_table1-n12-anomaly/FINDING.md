@@ -45,3 +45,9 @@ claude/jolly-faraday-q88f9i, 2026-10-04. Reproduce: `python3 work/A1_exact_enum/
 
 ## Promotion
 Not promoted (too small for a unit of its own; could be a remark in a note).
+
+## Red-team update (integrated 2026-10-04 by salvage run claude/jolly-faraday-yp0iq0)
+The q88f9i red team replicated the anomaly independently (Rust, exact |V_II|, 200k instances at n <= 12; FFT tail
+probabilities ~5e-15 / 9e-17; `red_team/replication/rt_table1_stats.txt`). Correction: "the other 21 cells are
+consistent" should read "20 consistent; n = 16, k = 15 (13.63) borderline, z = -2.8 to -3.8 depending on the pool
+(after a x44 multiplicity correction p = 0.14 / 0.005)". Label unchanged (`OBSERVED_PATTERN`, statistical only).

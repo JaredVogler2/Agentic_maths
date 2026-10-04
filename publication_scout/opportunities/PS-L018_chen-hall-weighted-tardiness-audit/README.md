@@ -37,9 +37,14 @@ open). No independent audit found as of 2026-10-04.
 | F03 | `OBSERVED_PATTERN` | SCIP (solver-reported) optimum = (29) for all 34 graphs on 5 and all 156 graphs on 6 vertices; (31) for 1340 kappa |
 | F04 | `VERIFIED_FINITE_RESULT` | Thm 2, its q-refinement and Lemma 6: 0 violations on 14.3M instances; Prop. 3 tight family reproduced for N = 1..9 |
 | F05 | `OBSERVED_PATTERN` | Hand re-derivation found no gap; Table 5 magnitude exponents are loose (valid) upper bounds |
+| F06 | `OPENNESS_UNCONFIRMED` | Red team: all computations survive; missed an unrefereed 2009 thesis (Bouma) claiming polynomial solvability |
+
+Red team (q88f9i, `red_team/RED_TEAM_2026-10-04.md`): SURVIVES_WITH_CORRECTIONS. The run died before integrating it;
+integrated by the salvage run claude/jolly-faraday-yp0iq0 on 2026-10-04 (no new research).
 
 ## Next gate
-None (killed). Reopen on a preprint v2, an expert-reported gap, or an owner request for certified n = 5-6.
+None (killed). Reopen on a preprint v2, an expert-reported gap, an owner request for certified n = 5-6, or if the owner's
+reading of the Bouma 2009 thesis (F06, about 30 min) shows its LP is no stronger than the time-indexed LP.
 
 ## Existing material elsewhere in the repositories
 None.

@@ -44,6 +44,10 @@ Ledger: `work/SEARCH_LEDGER.md`.
   - The post-hoc reading is that K3 is not fired for the search and is open for the checker. It does not change the
     decision.
 
+**Red team:** started by q88f9i (`red_team/replication/rt.c`, `exact_sample.py`, written from SPEC.md) but unfinished
+when the run died: no outputs, no report (noted by salvage run claude/jolly-faraday-yp0iq0, 2026-10-04). F02's
+independent check is `verification/check_cert.py` only.
+
 **High-ceiling budget and milestones:** n/a
 
 **High-value signal (brief §9.6):** none

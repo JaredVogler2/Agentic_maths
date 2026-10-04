@@ -41,3 +41,7 @@ claude/jolly-faraday-q88f9i, 2026-10-04. Reproduce with `python3 run_table.py 5 
 
 ## Promotion
 Not promoted.
+
+## Red-team update (integrated 2026-10-04 by salvage run claude/jolly-faraday-yp0iq0)
+Second solver: HiGHS (time-indexed MIP, solver-reported) agrees with (29) for 34/34 graphs on 5 vertices and on an n = 6
+sample (`red_team/replication/results/highs_n5.jsonl`, `highs_n6_sample.jsonl`). Label unchanged (solver-reported).

@@ -152,3 +152,8 @@ n <= 6 solver-reported), or offer the scripts to referees.
 What would reopen it: a v2 of the preprint that changes the construction; an expert-reported gap in Proposition 1 or
 Lemma 4; or a request to push the certified range to n = 5-6 (needs a stronger exact method, e.g. exact SCIP / VIPR
 certificates; budget about 2 CPU-hours).
+
+## Post-decision update (salvage run claude/jolly-faraday-yp0iq0, 2026-10-04)
+The q88f9i red team (never integrated because the run died) reproduced every computation and found missed prior art: an
+unrefereed 2009 master's thesis (Bouma, Groningen) claiming polynomial solvability (snippet level), recorded as F06.
+Decision unchanged: KILL under K1.

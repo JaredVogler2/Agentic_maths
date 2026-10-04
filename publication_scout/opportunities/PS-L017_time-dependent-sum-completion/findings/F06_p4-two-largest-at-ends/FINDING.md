@@ -1,6 +1,15 @@
 # F06 Conjecture P4: the two largest of a_1..a_n occupy the two end positions; proved when n <= c_1 + 3 (Lemma L1)
 
-Opportunity: PS-L017 · Date found: 2026-10-04 · Label: `CONJECTURE` · Track(s): P
+Opportunity: PS-L017 · Date found: 2026-10-04 · Label: `FALSIFIED` · Track(s): P
+
+## Red-team update (integrated 2026-10-04 by salvage run claude/jolly-faraday-yp0iq0)
+**Conjecture P4 is FALSIFIED.** The q88f9i red team (`red_team/RED_TEAM_2026-10-04.md` §2) found a certified
+counterexample with n = 13 (instance A: a_0 = 5; rates 1 + j/10^4, j = 1..8, and 4 + j/100, j = 1..5); both optimal
+schedules (a mirror pair) put c_1 = 4.05 and c_2 = 4.04 on the same branch. See F08. The salvage run re-ran
+`red_team/replication/p4_crosscheck.py` and `node rt_p4_certificate.mjs` (outputs identical to the stored ones apart
+from timings). Lemma L1 remains a correct proof draft, with partial prior art in Ocetkiewicz (2009); see F09. The
+integer-rate evidence listed below lies inside the strengthened L1 range (all rates >= golden ratio), so it tested a
+theorem, not the conjecture. The original text below is kept as written by the discovery agent.
 
 ## Claim
 Notation of S1. A schedule is (a_0, a_1, ..., a_n), with a_0 the maximal coefficient (Property 1). Let c_1 > c_2 be the

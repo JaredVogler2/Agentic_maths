@@ -20,3 +20,14 @@ negative results), commits, CI runs, and what is next.
   - K1 triggered, so the lead is KILLED.
 - Commits / CI: none by this agent (the orchestrator commits). No CI.
 - Next: none. Reopen on a v2 of the preprint, an expert-reported gap, or an owner request for certified n = 5-6.
+
+## 2026-10-04 (salvage by claude/jolly-faraday-yp0iq0)
+- Run claude/jolly-faraday-q88f9i died mid-way; state recorded as found; no new research.
+- Found in the folder: a complete red-team report (`red_team/RED_TEAM_2026-10-04.md`, SURVIVES_WITH_CORRECTIONS) never
+  integrated, and a stale `red_team/README.md` saying no pass had been done.
+- Did: integrated the red team as F06 (`OPENNESS_UNCONFIRMED`: missed Bouma 2009 thesis claiming polynomial
+  solvability, snippet level; HiGHS corroboration; time-indexed LP fractional on n = 3, 4) plus notes in F02/F03;
+  SOURCES S11-S12; README, STATUS, opportunity.json, red_team/README.md updated. Red-team scripts not re-run (they need
+  a C++ build and several minutes; F06 marked unverified WIP from a dead run).
+- Status: killed, ladder 2, `REPRODUCED_BASELINE` (unchanged; the red team says nothing changes the KILL).
+- Next: none; optional owner reading of the Bouma thesis (about 30 min).
