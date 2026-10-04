@@ -306,3 +306,7 @@ Owner-directed pass over every recent non-killed opportunity.
 - PS-L105/106/108/112/113/116 retain explicit falsifiable gates; no unsupported promotion.
 - PS-L117/118/119 remain PARKED under their reopen criteria.
 Full checkpoint: publication_scout/ALL_LIVE_RECENT_CONTINUATION_2026-10-04.md.
+
+
+## PS-L115 Gupta/Wallisch exact relaxation audit
+Constraint-level comparison establishes our splittable solver = Gupta P2 exactly (quadratic electrical energy subject only to flow conservation). Gupta already records Theta(Delta) general-graph tree/P2 gaps, Delta up to linear in n, so the broad asymptotic gap target is a PRIOR_ART_COLLISION and PS-L115 returns to Level 2 for that claim. Wallisch 2026 instead approximates the confluent/tree 1-DNR problem; its O(sqrt(n)) guarantee does not bound P2's integrality gap. Surviving target is only a genuinely new exact extremal characterization on a restricted graph class after reconstructing Gupta's example.
