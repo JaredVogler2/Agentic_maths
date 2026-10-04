@@ -90,6 +90,12 @@ Detailed rules are in Part D (§15–§17).
 * Query real external state through the GitHub tools available to the session (cloud sessions have no `gh` CLI):
   Actions runs started by earlier runs (their current status, not what the notes say), outputs of long jobs, review
   comments on program PRs, and new owner input (`HUMAN_INPUT.md`, owner comments on the report issue).
+* **External-handoff backlog.** Before drawing a new research opportunity, scan `INDEX.md` for
+  `EXPERT_REVIEW_READY` items whose `expert_review/RESEARCHER_DISCOVERY.json` is absent or not yet at
+  `first_wave_selected`, and scan `email_bot/inbox/eligible/` for new replies. Progress at least one unblocked
+  handoff/reply item in the run. This does not consume the randomized research selection: it is completion work for
+  discoveries already at the human-review boundary. If the private package or Titan credentials are the only blocker,
+  leave the candidate research/selection complete and record the exact activation gate.
 * Decide the run type: **bootstrap** (§17) until `MASTER_STATUS.md` contains the line "Bootstrap: 7 of 7 steps done"
   (a missing Bootstrap line means bootstrap is still open); **weekly review** (§16.2) if ≥ 7 days have passed since the
   last one; **monthly re-scout** (§16.3) if ≥ 30 days have passed (for either review, if there has been none, count
