@@ -117,7 +117,25 @@ Never silently alter a version that a reviewer has already received.
 
 The policy is transport-agnostic. Titan/MCP, IMAP/SMTP or another owner-authorized mail connector may be used.
 
-No mailbox secret, OAuth token or application password belongs in GitHub. Store only non-secret message/thread identifiers and workflow state.
+The current implementation is `publication_scout/email_bot/` plus `.github/workflows/titan-research-emailer.yml`.
+It is intentionally narrower than ordinary mailbox access:
+
+- only Titan `INBOX` is polled; Spam/Junk is never scanned;
+- only headers are fetched until the thread gate passes;
+- a message is eligible only if its `In-Reply-To` / `References` ancestry contains a Message-ID previously sent by this research bot;
+- the inbound sender must be exactly a recipient recorded for that prior outbound message;
+- a new inbound thread is ignored even if it comes from a researcher previously contacted;
+- auto-generated, bulk and mailing-list messages are rejected;
+- full body content is fetched only after eligibility is established;
+- automatic replies go only to that eligible sender, stay in the same thread and may not add CC/new recipients;
+- arbitrary inbox messages are never passed to the research agents.
+
+The autonomous research program reads only `publication_scout/email_bot/inbox/eligible/`, never the raw mailbox. It
+writes approved first contacts, replies and follow-ups only to `publication_scout/email_bot/outbox/pending/`; the
+transport re-checks the policy immediately before sending.
+
+No mailbox secret, OAuth token or application password belongs in GitHub. Secrets live only in GitHub Actions secret
+storage. Store only non-secret message/thread identifiers and workflow state in the repository.
 
 ## Required ledgers
 
