@@ -13,10 +13,10 @@
 - Recorded the owner's live-chat authorization in `publication_scout/HUMAN_INPUT.md`.
 - Staged PS-L049/P05 as the first concrete claim-specific review package:
   - private intended repo: `JaredVogler2/review-PS-L049-p05-irdcs-min-modulus-3`;
-  - frozen scientific commit: `a2b0b34`;
+  - validated theorem-artifact commit: `a2b0b34`; frozen review-package source snapshot: `9da8802e16cba46a141d63254a62b74eb0071f5b`;
   - `v0.1-review` allow-list manifest;
   - external README, review guide, research provenance, outreach brief and outreach state;
-  - theorem-bearing paths are required to remain byte-equivalent to the frozen claim commit before export.
+  - exported claim-bearing paths are required to remain byte-equivalent to the frozen review-package source snapshot before export; the separately validated theorem artifact remains pinned to `a2b0b34`.
 - Updated PS-L049 opportunity status/index/master status to `handoff_staged`.
 
 ## Autonomy boundary
