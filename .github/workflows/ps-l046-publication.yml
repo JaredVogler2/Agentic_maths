@@ -1,0 +1,21 @@
+name: PS-L046 publication verification
+
+on:
+  push:
+    paths:
+      - 'publication_scout/opportunities/PS-L046_site-percolation-lower-bound/**'
+      - '.github/workflows/ps-l046-publication.yml'
+  pull_request:
+    paths:
+      - 'publication_scout/opportunities/PS-L046_site-percolation-lower-bound/**'
+      - '.github/workflows/ps-l046-publication.yml'
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run exact certificate and packaging gate
+        run: bash publication_scout/opportunities/PS-L046_site-percolation-lower-bound/verification/verify_publication.sh
