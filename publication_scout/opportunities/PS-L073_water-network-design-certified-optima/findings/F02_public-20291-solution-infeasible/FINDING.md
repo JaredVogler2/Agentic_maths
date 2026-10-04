@@ -25,3 +25,6 @@ The repository's direct BARON run is also not a closure result: after ~3607 s it
 - March-2026 Optimization Online paper, Table 6.
 
 No external contact or public claim was made.
+
+## Model-fidelity check (stronger exclusion)
+There is also a structural non-comparability. The March-2026 urban benchmark follows the Bragalli/MINLPLib formulation with **binary diameter-choice variables** (the paper reports 112 binaries even for the smallest Shamir instance and describes exactly one diameter selection). The public `waterNetwork/model/water-nlp.mod` instead uses continuous variables `l[i,j,k] >= 0` with `sum_k l[i,j,k] = L[i,j]`, allowing each arc length to be split continuously among multiple commercial pipe sizes. Thus even a hydraulically feasible 20,291 solution from that model would not automatically be a feasible solution to the discrete-diameter benchmark used in Table 6. This model-fidelity mismatch independently disqualifies the apparent improvement.
