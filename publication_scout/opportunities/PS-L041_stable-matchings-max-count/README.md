@@ -1,6 +1,6 @@
 # PS-L041 Maximum number of stable matchings for small n (Knuth's problem, OEIS A357269)
 
-**Status:** active · **Track(s):** P · **Ladder level:** 6 · **Label:** `CANDIDATE_CONSTRUCTION` · **Portfolio role:** exploratory (open §9.6 signal)
+**Status:** active · **Track(s):** P · **Ladder level:** 7 · **Label:** `INDEPENDENTLY_VERIFIED_CANDIDATE` · **Portfolio role:** exploratory (open §9.6 signal)
 
 ## The question
 M(n) = maximum number of stable matchings of a stable marriage instance with n men and n women (complete strict
@@ -18,6 +18,7 @@ Counting the stable matchings of an explicit instance takes milliseconds, so low
 verification cheap". Exact M(6) is blocked by scale (order-6 profile space ~1e13 times order 5).
 
 ## Where things stand
+* **2026-10-04 — ladder 6 → 7.** The general F09 schedule-realisation proof was hostile-refereed and **SURVIVES_WITH_FIXES**; the classical reachability/downset dependency was bibliographically identified as the Irving–Leather / Gusfield–Irving rotation theorem rather than left as memory. A combined private note now isolates the publishable claim as new **lower bounds**, not exact maxima: 420 / 1855 / 9936 / 37622 at n = 9 / 11 / 13 / 15. The explicit counts remain stronger evidence than the mechanism proof because they were independently enumerated from the definition of stability by multiple solver engines.
 * **2026-10-03 (v8tfe7) — current best certified lower bounds from this project:** M(7) ≥ 85 (F03), **M(9) ≥ 420,
   M(11) ≥ 1855, M(13) ≥ 9936, M(15) ≥ 37622** (F09, swap-schedule annealing; red team SURVIVES_WITH_FIXES), M(19) ≥ 666498
   (F06). Published bests: 81, 365, 1690, 7123, 27059, 637336. F06 is now a written theorem for all k (PROOF_DRAFT, red
@@ -52,8 +53,7 @@ verification cheap". Exact M(6) is blocked by scale (order-6 profile space ~1e13
 | F08 | OBSERVED_PATTERN | generalised lag schedules: even orders far below published; helix growth ~2.07 per order |
 
 ## Next gate
-Red team for F06 plus a written proof that S_k realises H(2k^2; k, k+1) for every k; done when the red-team report
-and the proof are in this folder.
+Level 8 is now the human/specialist bibliography gate: inspect the primary Irving–Leather / Gusfield–Irving theorem, Thurber 2002 and any current/unpublished Eilers/Biola lower-bound work; confirm no priority collision; then assemble the final expert-review packet. GitHub Actions are currently failing repository-wide before job startup, so a clean CI publication gate is also pending infrastructure recovery.
 
 ## Reproduce
 `python3 verification/check_claims.py` (F03/F04), `python3 verification/check_helix.py` (F06) and `python3 verification/verify_all.py` (cross-checks, controls).
