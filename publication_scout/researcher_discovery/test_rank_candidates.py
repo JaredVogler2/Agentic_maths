@@ -17,4 +17,6 @@ bad=dict(base); bad["contact_source"]={"url":"https://signalhire.example/x","typ
 p,t,e=r.validate(bad); assert p and not e
 stale=dict(base); stale["contact_status"]="needs_contact_reverification"; stale["public_email"]="old@example.com"
 p,t,e=r.validate(stale); assert not p and not e
+unchecked=dict(base); unchecked["ledger_status"]="unchecked"
+p,t,e=r.validate(unchecked); assert not p and not e
 print("PASS")
