@@ -1,6 +1,6 @@
 # PS-L046 status
 
-Track(s): P · Ladder level: 5 · Label: `PROOF_DRAFT` · Status: active · Role: none (GO queue) · Lead class
+Track(s): P · Ladder level: 6 · Label: `INDEPENDENTLY_VERIFIED_CANDIDATE` · Status: active · Role: none (GO queue) · Lead class
 (brief §5.1): C, rigorous numerics / certified constant bounds
 Responsible human: Jared Vogler · Conception record: `CONTRIBUTION_LOG.md`
 
@@ -34,7 +34,7 @@ snippet and abstract). See `literature/SOURCES.md`.
 * `work/A0_reproduce_vdbe.out`, `work/A2_certify_box.out` (CERTIFIED 0.556788), `work/A3_polygon_float.out`.
 * `verification/check_histories_bruteforce.out`, `verification/manifest.sha256`.
 
-**Next gate:** red-team the reduction lemma and run the forward-citation check, then A6.
+**Next gate:** level 7 requires a green clean-environment execution of `verification/verify_publication.sh` / `.github/workflows/ps-l046-publication.yml` and manuscript packaging. Level 8 requires forward-citation/specialist bibliography plus human probabilist review. The reduction hostile referee is complete: `red_team/HOSTILE_REFEREE_2026-10-04.md`, verdict `SURVIVES_WITH_FIXES`.
 
 **Human-only items:** none yet. A probabilist's review of the reduction lemma is needed before any external use.
 
@@ -51,3 +51,5 @@ snippet and abstract). See `literature/SOURCES.md`.
 bound 0.556 found; small), next milestone: full written reduction proof + self-contained exact box certificate (level 5–6),
 then multi-parent exploration (A6) for a larger gain. Significance: improves a rigorous bound on a classical constant
 (the 0.556 has stood since 1996); the size of the improvement is small (7.9e-4 over the vdBE method's exact value).
+
+| 2026-10-04 | 5 → 6 | hostile referee of the complete reduction attacked 20 failure modes and returned SURVIVES_WITH_FIXES; no theorem-breaking gap found (`red_team/HOSTILE_REFEREE_2026-10-04.md`). Exact-certificate publication wrapper and CI workflow added; level 7 awaits a green clean-environment run. |
