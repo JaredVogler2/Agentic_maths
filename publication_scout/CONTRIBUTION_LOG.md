@@ -155,3 +155,7 @@ AI-originated work in this run:
 - private publication-facing theorem draft;
 - ladder promotion 5 → 7.
 The underlying exact certificate and independent red-team certifier pre-existed this run and were not re-executed here. No human mathematical review, public disclosure, contact or submission occurred. Track P only.
+
+
+## 2026-10-04: PS-L037 owner-directed finish and clean integration
+The owner instructed the system to advance strong existing findings toward publication but supplied no game-theory proof, construction or bibliographic argument. AI-originated work: self-contained proof packaging for the candidate exact value M(4,6)=29, hostile-referee audit and fixes, publication verification wrapper, and level promotion 5 → 7. The work was first created on `research/run-2026-10-04-1140`; after that branch diverged behind later portfolio work, only PS-L037-specific artifacts were imported cleanly onto current main. No human mathematical review, public disclosure, contact or submission occurred. Track P only.
