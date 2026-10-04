@@ -1,6 +1,6 @@
 # F03 Nondegenerate 4 x 6 bimatrix games have at most 29 Nash equilibria, and 29 is attained
 
-Opportunity: PS-L037 · Date found: 2026-10-04 · Label: `VERIFIED_FINITE_RESULT` · Track(s): P
+Opportunity: PS-L037 · Date found: 2026-10-04 · Label: `INDEPENDENTLY_VERIFIED_CANDIDATE` · Track(s): P
 
 ## Claim
 Every nondegenerate 4 x 6 (equivalently 6 x 4) bimatrix game has at most 29 Nash equilibria, and an explicit
@@ -54,6 +54,8 @@ pairwise distinct types). Red team 2026-10-04: SURVIVES (`red_team/RED_TEAM_2026
   check): k=16 for 0 types, k=15 for exactly i190611/i202437/i242395; 162,004 pairwise distinct canonical forms;
   29-equilibrium game re-verified by own vertex-pair enumerator; negative controls rejected (68 graph controls, 6
   mutated polytopes, 2 mutated games). Reproduce: `bash red_team/run_red_team.sh` (~10 min, 2 cores).
+- Blind replication 2026-10-04 (`../../replication/BLIND_2026-10-04/REPORT.md`): an agent that did not read this folder downloaded Firsching's data itself (github.com/mo271/polytope-data v1.0, sha256 recorded), wrote its own exact GMP hull and branch-and-bound plus a CP-SAT ILP (87,015/87,015 agreement), and found max bound 30 for exactly the same 3 types; its own swap-labelled C4(10)^Δ/C6(10)^Δ game has 29 Nash equilibria. Final number 29.
+- Statement fidelity (`../../expert_review/STATEMENT_FIDELITY.md`): F03 answers the 4×6 (and 6×4) question exactly; S1 never names 4×6 as open — the [29,33] range is derived; the lower bound 29 is already published (S1 Thm 8, eq. (16)), so only the matching upper bound is new.
 - All checks agent-written: correlated verification. Theorem 3 and the reduction (steps 1-2) are not machine-checked.
 
 ## Novelty

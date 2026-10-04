@@ -26,3 +26,21 @@ Append-only. One dated entry for every run that touched this folder.
 - Compute: about 25 CPU-min, 2 cores.
 - Decision: GO kept; ladder 3 -> 4; label VERIFIED_FINITE_RESULT kept.
 - Next: level 5 blind replication (other model family / human); owner decision on priority.
+
+## 2026-10-04 run claude/jolly-faraday-ydip6g (statement fidelity + novelty audit + note draft)
+- Did: re-downloaded S1 (arXiv:2609.24878v1, still only v1) and S2 (2411.12385v3), same SHA-256; quoted definitions,
+  counting convention, all 4 x n / Conjecture 16 / feasibility statements with pages (expert_review/STATEMENT_FIDELITY.md).
+  Novelty audit by substance: 17 arXiv API queries, 7 web searches, author homepages, Theobald data page, Zenodo,
+  Semantic Scholar citations, Firsching page, Frankfurt repository, OEIS (literature/NOVELTY_AUDIT_2026-10-04.md).
+  Drafted manuscript/NOTE_draft.md. Re-ran verify_game.py: PASS (29, nondegenerate).
+- Found: F03 answers exactly the 4 x 6 (and 6 x 4) question under S1's definitions; confirms Conj. 16 at (4,6) in the
+  'attained' reading only. S1 never names 4 x 6 or calls any size 'open' (openness is inferred). Lower bound 29 is
+  already published (S1 Thm 8/(16)); only the upper bound is new. No prior statement of M(4,6) found; S1 has 0 citing
+  works. Novelty class: new result, apparently new; specialist bibliographic confirmation required.
+- Gaps: Formal Conjectures repo not searchable (GitHub scope); no Ickstadt thesis found; Balthasar 2009 and pre-2000
+  papers not read in full.
+- Compute: negligible. Ladder unchanged (4); label VERIFIED_FINITE_RESULT unchanged.
+- Next: level 5 blind replication; owner decision on priority/contact; owner tasks in the novelty audit.
+
+## 2026-10-04 run claude/jolly-faraday-ydip6g (orchestrator)
+- Blind replicator (did not read this folder) reproduced the 4x6 maximum 29 from scratch; statement-fidelity check and novelty audit written; ladder 4 → 5, label INDEPENDENTLY_VERIFIED_CANDIDATE (F03 too). Correlated verification (one model family).

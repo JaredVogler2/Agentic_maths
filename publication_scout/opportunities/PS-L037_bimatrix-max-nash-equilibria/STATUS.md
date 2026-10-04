@@ -53,3 +53,4 @@ read of the 1-paragraph reduction.
 | 2026-10-04 | 1 → 2 | published counts and S1's 4x5/4x4 stable-set statistics reproduced exactly (F02) |
 | 2026-10-04 | 2 → 3 | stable-set bound <= 30 for all 162,004 types -> 4x6 max = 29 (F03), two implementations |
 | 2026-10-04 | 3 → 4 | red team SURVIVES: independent exact C/GMP recheck of all 162,004 types (0 with a size-16 pair, exactly 3 with size 15), 162,004 distinct canonical forms, reduction and Thm 3 counting re-checked, 29-equilibrium game re-verified, controls rejected (red_team/RED_TEAM_2026-10-04.md) |
+| 2026-10-04 | 4 → 5 | blind replication from the statement only (own data download, own exact hull + B&B + ILP, own game construction) gives 29 (replication/BLIND_2026-10-04/REPORT.md); statement fidelity confirmed (expert_review/STATEMENT_FIDELITY.md). Same model family: correlated. |
