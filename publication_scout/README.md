@@ -4,7 +4,7 @@ This workspace runs `prompts/DAILY_DISCOVERY_PROGRAM.md`, the **sole governing b
 autonomous run. `PUBLICATION_DISCOVERY_AGENT_PROMPT.md` (repository `JaredVogler2/Opus_research`, commit `2036763`) is
 kept as provenance only. The objective is the **rate** of correct, apparently novel, independently verifiable
 contributions that reach `EXPERT_REVIEW_READY`, `INVENTION_DISCLOSURE_READY` or `RELEASE_READY`, weighted by
-significance (brief §0). Industrial engineering / operations research is the preferred home field, not a constraint.
+significance (brief §0). Industrial engineering / operations research is the preferred home field, not a constraint. The protected scouting universe now explicitly includes advanced physics, quantum physics, quantum computing, quantum chemistry, nuclear physics, nuclear chemistry/radiochemistry, advanced engineering, abstract/foundational sciences, photonics, energy, computing, chemistry and the broader natural sciences (brief §0.1).
 
 `JaredVogler2/Agentic_maths` is the coordination hub. Program work lives in `publication_scout/`, plus per-opportunity
 publication workflows in `.github/workflows/`. Earlier material (P01–P12, `take2/`, Agentic_solvers) is referenced in
