@@ -164,3 +164,6 @@ The underlying exact certificate and independent red-team certifier pre-existed 
 Reconstructed MINLPLib equations and audited p1-p7. p1-p3,p5-p7 fail exact hydraulic minimum heads; p4 passes. Added two executable verifiers. Ladder 1 -> 4.
 
 - 2026-10-04 — PS-L073 F05/red team: p7 Jacobian condition ~1.41e8; second solver agrees; p4 positive control and all-point audit survive hostile numerical review. Ladder 4 -> 5; scope explicitly excludes unaudited CVD 27,051 design.
+
+## 2026-10-04 — F06
+Refreshed dual baseline: current MINLPLib SCIP 26,582.03556 supersedes March-2026 BARON 25,709.
