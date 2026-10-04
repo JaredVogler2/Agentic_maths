@@ -59,7 +59,7 @@ def validate(c):
         not problems and
         c.get("contact_status")=="verified_public" and
         computed>=65 and
-        c.get("ledger_status") in {"clear","unchecked"}
+        c.get("ledger_status") == "clear"
     )
     return problems,computed,eligible
 
