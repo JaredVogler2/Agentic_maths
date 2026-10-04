@@ -287,3 +287,14 @@ MINLPLib now displays SCIP dual 26,582.03556, stronger than March-2026 BARON 25,
 
 ## 2026-10-04 22:21 UTC — PS-L063 randomized deep dive
 Selection seed `d212b83f3ce0beda9a237449b0936da3d5376ff1a1268bff6a5c1b75dd6658a7`; draw set [PS-L057, PS-L063, PS-L067]; selected PS-L063; no redraw. Deep dive narrowed the target to the source-stated 19-network Banaji–Boros Remark 4.8 residue. Current bounded literature audit found no explicit closure. Independent exact audit reproduced structural validity of all 87 public Hopf dataset rows. **PS-L063 level 0 -> 2, REPRODUCED_BASELINE, GO.** Next gate: reconstruct/provenance the exact 19 and independently reproduce their 15/4 split plus defining spectral/Hopf-obstruction properties.
+
+## Latest discovery cohort completion sweep — 2026-10-04
+Owner-directed sweep covered PS-L108–PS-L119 so feeder/card numbering ambiguity could not omit any of the newest ten.
+- PS-L111: independent definition-level proof reproduction PASS for singleton-collapse theorem; level 3 -> 4 VERIFIED_FINITE_RESULT. Novelty/human review still pending.
+- PS-L108: September 2026 Shou–Gorshkov explicit finite constructive von Neumann MOE violation collides with the recorded constructive target. Surviving question is d_min only.
+- PS-L112: current QIQCOP check reconfirms arbitrary-qubit MOE additivity remains open; level 2 retained pending interval global certificate.
+- PS-L115: narrowed against July/September 2026 DNR hardness results; only relaxation-specific exact integrality-gap target survives.
+- PS-L119: fresh 3-mode/nonlinear EP literature saturates the generic route; PARK until a primary-source finite unresolved laser classification exists.
+- PS-L114 remains KILL; PS-L117/118 remain PARK. PS-L109/110 remain feeder/intake records without promoted executable claims. PS-L113 remains active but cannot promote from a negative heuristic rank-25 search. PS-L116 remains gated on exact source-hypothesis reconstruction.
+Full audit: publication_scout/LATEST_COHORT_COMPLETION_2026-10-04.md.
+No external contact or invention disclosure.
