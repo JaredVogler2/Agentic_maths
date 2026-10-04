@@ -1,6 +1,6 @@
 # PS-L037 status
 
-Track(s): P · Ladder level: 4 · Label: `VERIFIED_FINITE_RESULT` · Status: active · Role: secondary · Lead class
+Track(s): P · Ladder level: 7 · Label: `INDEPENDENTLY_VERIFIED_CANDIDATE` · Status: active · Role: secondary · Lead class
 (brief §5.1): blocked by tedium/scale (exhaustive finite check with published data) + exact certificates
 Responsible human: Jared Vogler · Conception record: `CONTRIBUTION_LOG.md` (provenance class AI-core)
 
@@ -41,7 +41,7 @@ Priority risk: high (single active group, S1 posted 2026-09-21).
 outputs, data_manifest.sha256); `findings/F03_4x6-maximum-29/` (game_4x6_29eq.txt, verify_game.py,
 verify_upper_bound.sh). All agent-written: correlated verification.
 
-**Next gate:** completeness controls closed by the red team (exact facets of all 162,004 entries, 162,004 distinct canonical forms); red team and statement-fidelity check done 2026-10-04 (SURVIVES; Conjecture 16 confirmed at (4,6) in the 'attained' reading only). Next: level 5 blind replication (other model family or human); owner decision on priority handling.
+**Next gate:** level 8 requires the specialist bibliographic checks recorded in the novelty audit plus the owner priority/contact decision. Level 6/7 are complete: `manuscript/THEOREM_PROOF.md` gives the self-contained reduction and `expert_review/HOSTILE_REFEREE_2026-10-04.md` returned `SURVIVES_WITH_FIXES`; all required fixes are incorporated. The publication verification wrapper/CI is added and must be green before merge.
 
 **Human-only items:** owner decision whether/how to communicate with the S1 authors or post a note (§3.4); expert
 read of the 1-paragraph reduction.
@@ -54,3 +54,5 @@ read of the 1-paragraph reduction.
 | 2026-10-04 | 2 → 3 | stable-set bound <= 30 for all 162,004 types -> 4x6 max = 29 (F03), two implementations |
 | 2026-10-04 | 3 → 4 | red team SURVIVES: independent exact C/GMP recheck of all 162,004 types (0 with a size-16 pair, exactly 3 with size 15), 162,004 distinct canonical forms, reduction and Thm 3 counting re-checked, 29-equilibrium game re-verified, controls rejected (red_team/RED_TEAM_2026-10-04.md) |
 | 2026-10-04 | 4 → 5 | blind replication from the statement only (own data download, own exact hull + B&B + ILP, own game construction) gives 29 (replication/BLIND_2026-10-04/REPORT.md); statement fidelity confirmed (expert_review/STATEMENT_FIDELITY.md). Same model family: correlated. |
+| 2026-10-04 | 5 → 6 | self-contained theorem proof written in `manuscript/THEOREM_PROOF.md`; published dependencies and certified finite step separated explicitly; normalization/duality/counting ambiguities corrected |
+| 2026-10-04 | 6 → 7 | hostile referee reconstructed and attacked the proof; `SURVIVES_WITH_FIXES`; R1–R18 ledger closed except the explicitly human level-8 bibliographic gate; fixes incorporated in manuscript |
