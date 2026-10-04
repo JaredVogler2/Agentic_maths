@@ -27,6 +27,13 @@ word for word. The owner may confirm, edit or delete them; nothing here goes bey
   to the candidates for researching and acting on" (acted on: breakthrough-area scout, added to the lead pool in a
   follow-up PR).
 
+The owner gave this instruction in session `session_01CBC8nYguV5yT7rEX7X1Sdv` on 2026-10-04 (UTC), copied word for
+word (nothing here goes beyond the quoted words):
+
+* "Proceed solving or advancing highest probability closest to move discovery verification items now" (acted on by
+  run `claude/jolly-faraday-8pbn9a`, 2026-10-04 01:57 UTC: for that session, work was chosen by probability and
+  closeness of the next ladder move instead of the v1.3 randomized draw; see DAILY_REPORTS/2026-10-04.md).
+
 ## Agent acknowledgements
 
 * 2026-10-02 (scheduled run, session_01QqUN5gzN9GHQqX4A4FHaJ3): file created; no owner entries to acknowledge.
@@ -35,3 +42,4 @@ word for word. The owner may confirm, edit or delete them; nothing here goes bey
 * 2026-10-03 (scheduled run claude/jolly-faraday-4236np): no new owner entries; relayed instructions unchanged.
 * 2026-10-03 (scheduled run claude/jolly-faraday-tnc5k0): no new owner entries; relayed instructions unchanged.
 * 2026-10-04 (scheduled run claude/jolly-faraday-0vi36n): no new owner entries; relayed instructions unchanged; no owner comments on issue #139 beyond agent-posted summaries.
+* 2026-10-04 (run claude/jolly-faraday-8pbn9a): no new owner-written entries; relayed the owner's 2026-10-04 live instruction above.
