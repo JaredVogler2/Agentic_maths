@@ -10,6 +10,7 @@ scored so that 5 = low risk / low dependency.
 | id | status | level | dive decision | novelty | significance | advantage | verification | compute | data | time_to_signal | path_to_mpu | saturation | venue | reproducibility | expert_dependency | gate P |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | [PS-L004](opportunities/PS-L004_open-shop-normality-eta3/README.md) | active | 2 | GO | 4 | 3 | 2 | 5 | 4 | 5 | 5 | 2 | 3 | 3 | 5 | 2 | fail |
+| [PS-L005](opportunities/PS-L005_open-shop-three-halves-m4/README.md) | parked | 2 | PARK | 3 | 3 | 2 | 4 | 3 | 5 | 5 | 2 | 4 | 2 | 5 | 3 | fail |
 | [PS-L007](opportunities/PS-L007_online-bin-stretching-bounds/README.md) | parked | 2 | PARK | 2 | 1 | 1 | 4 | 2 | 5 | 4 | 1 | 1 | 3 | 4 | 4 | fail |
 | [PS-L014](opportunities/PS-L014_cv-rcpsp-certified-closure/README.md) | killed | 2 | KILL | 1 | 1 | 1 | 4 | 1 | 5 | 4 | 1 | 2 | 2 | 5 | 4 | fail |
 | [PS-L015](opportunities/PS-L015_salbp-open-instances/README.md) | parked | 2 | PARK | 2 | 2 | 1 | 3 | 1 | 4 | 2 | 1 | 1 | 2 | 4 | 3 | fail |
@@ -48,8 +49,11 @@ scored so that 5 = low risk / low dependency.
 | [PS-L059](opportunities/PS-L059_structural-identifiability-hard-benchmarks/README.md) | parked | 1 | KEEP_SCOUTING | 2 | 2 | 4 | 3 | 4 | 5 | 5 | 3 | 3 | 3 | 5 | 3 | pass |
 | [PS-L060](opportunities/PS-L060_kidney-exchange-certified-optima/README.md) | parked | 2 | PARK | 3 | 2 | 2 | 3 | 2 | 5 | 4 | 2 | 3 | 2 | 4 | 3 | fail |
 | [PS-L062](opportunities/PS-L062_group-testing-malinovsky-conj2/README.md) | active | 7 | GO | 4 | 5 | 4 | 5 | 5 | 5 | 5 | 4 | 4 | 4 | 5 | 3 | pass |
+| [PS-L063](opportunities/PS-L063_crn-bimolecular-hopf-classification/README.md) | active | 0 | GO |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| [PS-L064](opportunities/PS-L064_platelet-inventory-mdp-exact/README.md) | active | 4 | GO | 3 | 2 | 4 | 4 | 5 | 5 | 5 | 3 | 3 | 3 | 5 | 4 | pass |
 | [PS-L065](opportunities/PS-L065_phylo-critical-leaf-number/README.md) | active | 3 | GO | 4 | 4 | 4 | 4 | 4 | 5 | 5 | 3 | 2 | 4 | 5 | 3 | pass |
 | [PS-L066](opportunities/PS-L066_k-stage-phase2-designs/README.md) | active | 4 | GO | 3 | 2 | 4 | 5 | 5 | 5 | 5 | 3 | 3 | 3 | 5 | 4 | pass |
+| [PS-L067](opportunities/PS-L067_eterna100-vienna2-designability/README.md) | active | 0 | GO |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | [PS-L068](opportunities/PS-L068_faers-disproportionality-reproducibility-audit/README.md) | active | 1 | KEEP_SCOUTING | 3 | 3 | 4 | 4 | 4 | 5 | 5 | 3 | 3 | 3 | 4 | 1 | pass |
 | [PS-L069](opportunities/PS-L069_hhcrsp-certified-bounds/README.md) | parked | 0 | PARK | 2 | 1 | 1 | 3 | 1 | 5 | 4 | 1 | 1 | 2 | 5 | 4 | fail |
 | [PS-L071](opportunities/PS-L071_kuramoto-n4-real-equilibria/README.md) | active | 7 | PARK | 3 | 3 | 3 | 5 | 4 | 5 | 5 | 2 | 3 | 3 | 5 | 4 | pass |
@@ -59,9 +63,10 @@ scored so that 5 = low risk / low dependency.
 | [PS-L078](opportunities/PS-L078_kuramoto-critical-connectivity/README.md) | parked | 2 | PARK | 2 | 4 | 2 | 4 | 4 | 5 | 4 | 2 | 1 | 3 | 4 | 4 | fail |
 | [PS-L079](opportunities/PS-L079_dnr-exact-ac-certified-optima/README.md) | parked | 1 | KEEP_SCOUTING | 2 | 2 | 4 | 5 | 4 | 3 | 5 | 3 | 2 | 3 | 5 | 4 | pass |
 | [PS-L081](opportunities/PS-L081_certified-crystal-structure-prediction/README.md) | parked | 2 | PARK | 1 | 2 | 3 | 4 | 3 | 5 | 4 | 2 | 2 | 2 | 5 | 2 | pass |
+| [PS-L082](opportunities/PS-L082_pglib-opf-certified-optima/README.md) | parked | 2 | PARK | 1 | 1 | 2 | 4 | 4 | 5 | 5 | 2 | 1 | 2 | 5 | 3 | fail |
 | [PS-L083](opportunities/PS-L083_thomson-seven-points/README.md) | killed | 1 | KILL | 0 | 4 | 0 | 5 | 1 | 5 | 5 | 0 | 0 | 1 | 5 | 4 | fail |
 
-Opportunities: 51; with a full set of 12 scores: 39.
+Opportunities: 56; with a full set of 12 scores: 42.
 
 ## High-ceiling shortlist
 

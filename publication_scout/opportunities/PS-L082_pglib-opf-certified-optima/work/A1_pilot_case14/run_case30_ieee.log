@@ -1,0 +1,10 @@
+pglib_opf_case30_ieee.m SDP status optimal value 8208.51547069 time 8.38s
+objects: 60 equality, 183 inequality, 82 SOC thermal constraints, X is 60x60
+  File "/home/user/Agentic_maths/publication_scout/opportunities/PS-L082_pglib-opf-certified-optima/work/A1_pilot_case14/incumbent.py", line 229, in main
+    d = load(path); lb = json.load(open(lbjson))
+                                   ^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'lb_case30_ieee.json'
+NOTE 2026-10-04: run aborted manually (pkill) after ~7 min wall / 6.5 CPU-min inside the exact-Fraction certificate
+stage (up to 4 sign combinations x exact LDL^T of a 60x60 rational matrix); no certified LB recorded, the incumbent
+step therefore failed (missing lb json). The floating-point SDP value 8208.5155 (UNCERTIFIED) is consistent with the
+BASELINE AC objective 8.2085e+03 and with Oustry 2022 (SDP closes case30_ieee). Fix: interval Cholesky in arb.

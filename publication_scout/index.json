@@ -822,6 +822,82 @@
  },
  {
   "canonical_paths": [],
+  "created": "2026-10-04",
+  "field": "Health-care operations / OR; perishable inventory MDPs, value iteration, ADP benchmarks",
+  "findings": [
+   {
+    "date": "2026-10-04",
+    "id": "F01",
+    "label": "PARTIAL_PRIOR_ART",
+    "path": "findings/F01_partial-prior-art-farrington/FINDING.md",
+    "slug": "partial-prior-art-farrington",
+    "summary": "Farrington et al. (arXiv:2303.10672) solved 2 of the 36 m = 5 settings (kappa = 10, theta = 5; exogenous and baseline endogenous) by GPU value iteration under a per-age capacity model (1,361,367 states, 49.5 GPU-hours), compared only with (s,S) heuristics, and found m = 8 infeasible; the other 34 settings, the authors' coded model and true ADP/Myopic/IR gaps remain open to the depth of the audit",
+    "title": "Openness gate: partial prior art (2/36 m = 5 settings solved on GPU under a different capacity rule)"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F02",
+    "label": "REPRODUCED_BASELINE",
+    "path": "findings/F02_m3-reproduction-discrepancies/FINDING.md",
+    "slug": "m3-reproduction-discrepancies",
+    "summary": "m = 3, 36 settings: replica of the authors' VI loop reproduces Figure 6 'Optimal' to 4e-11; certified V*(0,0) is 1.24-1.73 (0.07-0.49%) higher (published VI stopped at tolerance 0.1); Figure 4 'Optimal'/'Cost' columns equal 0.95 x the code's simulation estimator to 12 digits; IR bound below V* in 36/36 (mean looseness 5.13%)",
+    "title": "m = 3 baseline reproduced; published optimal values under-converged; Figure 4 data scaled by alpha"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F03",
+    "label": "VERIFIED_FINITE_RESULT",
+    "path": "findings/F03_m5-exact-certified-values/FINDING.md",
+    "slug": "m5-exact-certified-values",
+    "summary": "Under the authors' coded action set (order-up-to-20) the m = 5 MDP has 7 x C(24,4) = 74,382 states (not 1,361,367); V*(0,0) certified (MacQueen interval width <= 9.6e-10, rounding margin <= 8.3e-7) for all 36 published settings in ~1-4 s each on one core; two algorithms agree to 2.7e-10; exact Myopic policy + replica of the authors' estimator reproduces all 36 published iteration-0 costs to 2.3e-13",
+    "title": "m = 5 coded model solved exactly with certificates (74,382 states; 36/36 settings)"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F04",
+    "label": "EXPERIMENTAL_SIGNAL",
+    "path": "findings/F04_m5-true-optimality-gaps/FINDING.md",
+    "slug": "m5-true-optimality-gaps",
+    "summary": "Table-3 settings (30 = the 5 Table-2 scenarios incl. exo-empirical, excluding exo-base; red-team corrected subset reproduces S1 Table 3 in all 16 cells): published ADP-vs-LB gaps (kappa 10: mean 7.2%, max 22.5%; kappa 100: 5.9%, 9.7%) are explained roughly half/half by true ADP(best) gaps (3.66%/12.05%; 2.93%/5.94%, CRN estimates) and IR-bound looseness (4.40%/9.66%; 3.46%/5.79%); Myopic CRN gaps 5.1%/13.0% and 20.3%/36.3%; in the worst published case the LB is 9.7% loose but ADP(best) is still ~12.05% above optimum, only ~0.3 pp better than Myopic",
+    "title": "m = 5 true optimality gaps of published Myopic/ADP policies and IR bound looseness"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F05",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F05_mc-greedy-step-shelf-life-sample-defect/FINDING.md",
+    "slug": "mc-greedy-step-shelf-life-sample-defect",
+    "summary": "Code inspection: in the authors' ExpDisCost (src/ m = 5/ADP.py l.183-195; m = 8 l.121-133) the inner 'for i in range(m)' overwrites the replication index, so all 100 Monte Carlo replications of the ADP greedy step reuse one shelf-life uniform vector U[m-1]; affects m = 5 ADP iterations 1-10 and all m = 8 iterations, not m = 3 or the m = 5 Myopic baseline; impact unquantified",
+    "title": "Defect in the published ADP's Monte Carlo greedy step (one shelf-life draw reused)"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F06",
+    "label": "EXPERIMENTAL_SIGNAL",
+    "path": "findings/F06_m8-exact-cpu-and-gaps/FINDING.md",
+    "slug": "m8-exact-cpu-and-gaps",
+    "summary": "m = 8 coded model has 6,216,210 states (vs 12.6e9 in Farrington et al.'s per-age-capacity variant, called infeasible there); V*(0,0) certified for 9/36 settings (6 exogenous, 3 baseline-endogenous kappa = 10) in ~90-135 s each on one core (spot residual 3e-11); CRN-estimated true gaps of the published m = 8 ADP(best) 2.2-7.5%, approximate-Myopic 4.8-46.4%",
+    "title": "m = 8 solved exactly on one CPU core (9/36 settings); first true gaps of the published m = 8 ADP"
+   }
+  ],
+  "folder": "opportunities/PS-L064_platelet-inventory-mdp-exact",
+  "id": "PS-L064",
+  "label": "EXPERIMENTAL_SIGNAL",
+  "ladder_level": 4,
+  "next_gate": "Red team 2026-10-04 passed on F02/F03 (F02 36/36; F03 4/36 m = 5 settings, kappa = 10 only, re-derived independently; ladder 4, correlated-evidence caveat). Next: independent check of remaining m = 5 settings and of m = 8 (F06); owner tasks T1, T2, T4 (+ S2 issue check) for K2; finish the 27 remaining m = 8 settings and true gaps (K3).",
+  "origin": "lead",
+  "portfolio_role": "none",
+  "slug": "platelet-inventory-mdp-exact",
+  "status": "active",
+  "title": "Platelet inventory MDP (Abouee-Mehrizi, Mirjalili, Sarhangian, IJOC 2025): exact certified optima and true optimality gaps of the published ADP/Myopic policies and IR bounds for m = 5 (and m = 8)",
+  "tracks": [
+   "P",
+   "O"
+  ],
+  "updated": "2026-10-04"
+ },
+ {
+  "canonical_paths": [],
   "created": "2026-10-02",
   "field": "Biostatistics / clinical trial design (computational, exact binomial)",
   "findings": [
@@ -1309,6 +1385,46 @@
    "O"
   ],
   "updated": "2026-10-03"
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-04",
+  "field": "Mathematical/systems biology / Chemical reaction network theory (CRNT): bifurcations of small mass-action networks",
+  "findings": [],
+  "folder": "opportunities/PS-L063_crn-bimolecular-hopf-classification",
+  "id": "PS-L063",
+  "label": "LEAD",
+  "ladder_level": 0,
+  "next_gate": "Deep dive with novelty gate and first pilot (planned by run 0vi36n, not executed); returns to the randomized pool",
+  "origin": "lead",
+  "portfolio_role": "none",
+  "slug": "crn-bimolecular-hopf-classification",
+  "status": "active",
+  "title": "Reaction network theory: certified classification of Hopf/Bautin/oscillation capacity for the next-smallest bimolecular mass-action networks ((3,5,3) or (4,4,3)",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-04"
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-04",
+  "field": "Computational biology (RNA) / RNA secondary-structure design / designability under the Turner 2004 nearest-neighbour model",
+  "findings": [],
+  "folder": "opportunities/PS-L067_eterna100-vienna2-designability",
+  "id": "PS-L067",
+  "label": "LEAD",
+  "ladder_level": 0,
+  "next_gate": "Deep dive with novelty gate and first pilot (planned by run 0vi36n, not executed); returns to the randomized pool",
+  "origin": "lead",
+  "portfolio_role": "none",
+  "slug": "eterna100-vienna2-designability",
+  "status": "active",
+  "title": "RNA inverse folding: settle the designability status of the residual Eterna100 targets under ViennaRNA 2 (19 heuristically unsolvable vs 18 proven undesignable)",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-04"
  },
  {
   "canonical_paths": [
@@ -1952,6 +2068,76 @@
    "P"
   ],
   "updated": "2026-10-02"
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-04",
+  "field": "Operations research / scheduling theory (open shop Om||Cmax, worst-case ratio to the standard lower bound)",
+  "findings": [
+   {
+    "date": "2026-10-04",
+    "id": "F01",
+    "label": "OPEN_CONFIRMED_AS_OF_20261004",
+    "path": "findings/F01_openness-m4-lower-bound-four-thirds/FINDING.md",
+    "slug": "openness-m4-lower-bound-four-thirds",
+    "summary": "Woeginger 2018 Open problem 10 (C* <= 3 beta*/2) is open for m = 4 (full text of STACS 2018 and EoS Ch. 11, snippet-level 2019-2026 search, Chernykh-Krivonogova 2020 abstract); best known lower bound on sup C*/beta* for O4 is 4/3 (W(3) plus an empty machine; W(4) gives only 5/4)",
+    "title": "Openness gate: open for m = 4; best known O4 lower bound 4/3"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F02",
+    "label": "REPRODUCED_BASELINE",
+    "path": "findings/F02_woeginger-family-reproduced/FINDING.md",
+    "slug": "woeginger-family-reproduced",
+    "summary": "Woeginger's family W(m): beta* = m and C* = ceil(m/2) + m - 1 for m = 2..7 (ratios 1, 4/3, 5/4, 7/5, 4/3, 10/7), confirmed by CP-SAT (optimal + infeasible at C*-1), an independent DFS oracle (m <= 6) and a definition-level checker",
+    "title": "Woeginger's lower-bound family reproduced exactly for m = 2..7"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F03",
+    "label": "VERIFIED_FINITE_RESULT",
+    "path": "findings/F03_exhaustive-m4-integer-beta-le-7/FINDING.md",
+    "slug": "exhaustive-m4-integer-beta-le-7",
+    "summary": "M(4, B) = max C* over integer O4 instances (any n) with beta* = B equals floor(4B/3) for B = 1..7 (548,440 canonical instances at B = 7, each with a checked schedule; reductions R1-R3 cross-checked by brute force for small (m, B)); no integer O4 instance with beta* <= 7 exceeds 4/3; same values as m = 3; independently re-enumerated by the red team (C, different decomposition/canonical key/solver; identical counts and histograms; reduction-free check to (4,4),(3,6)); red-team single-implementation extension: M(4,8) = 10",
+    "title": "Exhaustive: integer O4 instances with beta* <= 7 satisfy C* <= floor(4 beta*/3)"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F04",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F04_local-search-m4-negative/FINDING.md",
+    "slug": "local-search-m4-negative",
+    "summary": "Negative: Metropolis local search over O4 integer instances (entries <= B, beta* <= B, B in {7, 8}, n <= 7; 14 runs, 217,925 evaluations) finds no instance with C*/beta* > 4/3; search shown weak on m = 3 validation",
+    "title": "Local search over O4 integer instances finds nothing above 4/3 (negative)"
+   }
+  ],
+  "folder": "opportunities/PS-L005_open-shop-three-halves-m4",
+  "id": "PS-L005",
+  "label": "REPRODUCED_BASELINE",
+  "ladder_level": 2,
+  "last_worked_at": "2026-10-04",
+  "next_gate": "Parked (comparative advantage 2 < 3). Unpark if (a) the owner obtains Sevastianov-Tchernykh 1998 and a finite reduction for m = 4 can be written down, or (b) a C port of A2 (B = 8, 9) or a structured real-valued search finds a certified O4 instance with C*/beta* > 4/3. K1 (by 2026-10-18): owner tasks O1-O3 show rho(4) settled or a > 4/3 instance published -> reframe or KILL.",
+  "origin": "lead",
+  "portfolio_role": "none",
+  "red_team": {
+   "date": "2026-10-04",
+   "ladder_note": "ladder stays 2: level 3 (new signal) not recorded, brief forbids skipping to 4",
+   "report": "red_team/RED_TEAM_2026-10-04.md",
+   "verdicts": {
+    "F01": "SURVIVES",
+    "F02": "SURVIVES",
+    "F03": "SURVIVES",
+    "F04": "SURVIVES"
+   }
+  },
+  "slug": "open-shop-three-halves-m4",
+  "status": "parked",
+  "title": "Open shop: is C* <= (3/2) beta* for O4||Cmax? (Woeginger 2018 open problem 10, case m = 4); certified search for O4 instances above the known 4/3",
+  "tracks": [
+   "P"
+  ],
+  "updated": "2026-10-04",
+  "work_blocks": 1
  },
  {
   "canonical_paths": [],
@@ -2623,6 +2809,57 @@
    "O"
   ],
   "updated": "2026-10-03",
+  "work_blocks": 1
+ },
+ {
+  "canonical_paths": [],
+  "created": "2026-10-04",
+  "field": "Energy systems / AC optimal power flow; convex relaxations; certified numerics",
+  "findings": [
+   {
+    "date": "2026-10-04",
+    "id": "F01",
+    "label": "PARTIAL_PRIOR_ART",
+    "path": "findings/F01_prior-art-certified-sdp-and-closure/FINDING.md",
+    "slug": "prior-art-certified-sdp-and-closure",
+    "summary": "Lead premise largely pre-empted: Oustry (OJMO 2022, Table 2) reports global optimality (0.01% tol) for all PGLib v21.07 instances < 57 buses in TYP/API/SAD, incl. case14_ieee_sad (also closed by PowerModels QC-OBBT); Oustry-D'Ambrosio-Liberti-Ruiz (PSCC 2022) already compute rational/Gershgorin-certified SDP lower bounds for PGLib v21.07 TYP; case14 sad data identical v20.07-v23.07 (angle bound differs from v19.05 by 0.0008 deg). No combined interval-verified UB + exact LB table for v23.07 found (checked 2026-10-04)",
+    "title": "Prior art: certified SDP bounds and floating-point global closure already published"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F02",
+    "label": "OBSERVED_PATTERN",
+    "path": "findings/F02_case14-sad-3p89-gap-source/FINDING.md",
+    "slug": "case14-sad-3p89-gap-source",
+    "summary": "The 3.89% figure is Table I of Iranpour & Narimani arXiv:2505.18435v1 (BB-QC residual gap, 38 children, 5.51 s); it is a method-specific residual of a QC-based B&B, not evidence the instance is open: the plain Shor SDP bound alone (exactly certified here) leaves 0.092% on v23.07, and Oustry 2022 / PowerModels QC-OBBT report closure on the same data. Not a correction-grade discrepancy",
+    "title": "Source of the case14_ieee__sad 3.89% gap: a weak-B&B residual, not an inconsistency"
+   },
+   {
+    "date": "2026-10-04",
+    "id": "F03",
+    "label": "VERIFIED_FINITE_RESULT",
+    "path": "findings/F03_certified-gaps-five-small-instances/FINDING.md",
+    "slug": "certified-gaps-five-small-instances",
+    "summary": "Exact-rational Lagrangian (Shor SDP) lower bound and Krawczyk/arb-verified AC-feasible incumbent for 5 PGLib v23.07 instances: certified relative gaps case14_ieee 8.1e-7, case14_ieee__api 6.3e-6, case14_ieee__sad 9.2e-4 (LB 2774.2849, UB 2776.8398), case5_pjm 5.2e-2, case5_pjm__sad 1.2e-5; all numbers reproduce published floating-point values (stronger verification of known claims)",
+    "title": "Certified LB/UB enclosures for five small v23.07 instances (reproduces known values)"
+   }
+  ],
+  "folder": "opportunities/PS-L082_pglib-opf-certified-optima",
+  "id": "PS-L082",
+  "label": "REPRODUCED_BASELINE",
+  "ladder_level": 2,
+  "last_worked_at": "2026-10-04",
+  "next_gate": "Parked (significance 1-2; prior art: Oustry OJMO 2022 closes all PGLib v21.07 cases < 57 buses to 0.01% in floating point; Oustry et al. PSCC 2022 already give rational-certified SDP bounds for TYP). Unpark only for track O if the owner wants an open certified table: K1 by 2026-10-31 - an exactly certified bound (rigorous OBBT/branching, every node bound certified) must close case14_ieee__sad to <= 0.01% relative gap, else KILL.",
+  "origin": "lead",
+  "portfolio_role": "none",
+  "slug": "pglib-opf-certified-optima",
+  "status": "parked",
+  "title": "PGLib-OPF v23.07: certified global-optimality table for small AC-OPF instances (exact-rational SDP lower bounds + interval-verified incumbents); source of the case14_ieee__sad 3.89% gap report",
+  "tracks": [
+   "P",
+   "O"
+  ],
+  "updated": "2026-10-04",
   "work_blocks": 1
  },
  {
