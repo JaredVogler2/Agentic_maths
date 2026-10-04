@@ -58,3 +58,13 @@ negative results), commits, CI runs, and what is next.
 - Level 4 → 5 (third-party solver recount). Commits: see the daily report.
 - Next: realisation-rule proof for F09, fidelity memo, push n = 11/13/15, combined note (level 7).
 - Wave 2 (~21:35 UTC): PROOF_realisation.md (general rule), F09 fixes, FIDELITY_F06_F09.md; n = 11/13 reruns: no gain. Level 5 → 6.
+
+## 2026-10-04 run research/run-2026-10-04-2018-psl041
+- Owner-directed finish/verification run.
+- Audited F09 `PROOF_realisation.md` and F06 family proof; identified the sole external surjectivity input as the classical Irving–Leather / Gusfield–Irving rotation theorem.
+- Added `literature/ROTATION_THEOREM_CHECK_2026-10-04.md`; exact dependency is no longer left as `UNVERIFIED_FROM_MEMORY`.
+- Hostile referee attacked 17 failure modes; verdict **SURVIVES_WITH_FIXES**. Scope fixes: lower bounds only; no asymptotic claim for helix.
+- Added combined private note `manuscript/NOTE_draft.md`.
+- Existing definition-level/third-party recount evidence remains: 420, 1855, 9936, 37622 stable matchings for n=9,11,13,15.
+- Ladder 6 → 7; label `INDEPENDENTLY_VERIFIED_CANDIDATE`.
+- Next: human primary-source/priority check and expert-review packaging. GitHub Actions infrastructure is currently failing repository-wide before job startup.
