@@ -41,6 +41,15 @@ The owner gave these instructions in the live ChatGPT session on 2026-10-04 (EDT
 
 Implementation note: the program interprets "list me as a co-author" only subject to actual scholarly contribution and venue authorship standards; it must not seek honorary authorship. Automated expert outreach is authorized only under `publication_scout/HUMAN_HANDOFF_POLICY.md`.
 
+The owner gave this instruction in the live ChatGPT session on 2026-10-04 (EDT), copied word for word:
+
+* "Set up the titan emailer bot to send emails and reply to those who I have emailed only. The email address gets a lot of spam I don’t want to reply to."
+
+Implementation interpretation: Titan transport may send approved research outreach, but automatic inbound handling is
+strictly limited to replies whose thread ancestry contains a Message-ID previously sent by the research bot and whose
+sender is exactly a recorded recipient of that outbound message. New inbound threads are ignored even from known
+contacts; Spam/Junk is never scanned.
+
 ## Agent acknowledgements
 
 * 2026-10-02 (scheduled run, session_01QqUN5gzN9GHQqX4A4FHaJ3): file created; no owner entries to acknowledge.
@@ -54,3 +63,5 @@ Implementation note: the program interprets "list me as a co-author" only subjec
 * 2026-10-04 (scheduled run claude/jolly-faraday-ydip6g): no new owner entries; relayed instructions unchanged.
 
 * 2026-10-04 (publication handoff setup): recorded the owner's autonomous expert-outreach instruction; created the handoff policy and staged PS-L049's claim-specific review package. Mail transport and standalone repository creation remain external setup steps.
+
+* 2026-10-04 (Titan emailer setup): recorded the owner's spam-avoidance/thread-only reply instruction; implemented the strict header-first thread gate in `publication_scout/email_bot/` and the scheduled GitHub Actions transport. Activation awaits owner-managed Titan credentials in GitHub Actions secrets.
