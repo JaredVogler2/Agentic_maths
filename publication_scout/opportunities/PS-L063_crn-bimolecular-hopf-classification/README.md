@@ -1,29 +1,10 @@
-# <PS-Lnnn> <title>
+# PS-L063 Reaction network theory: certified classification of Hopf/Bautin/oscillation capacity for the next-smallest bimolecular mass-action networks ((3,5,3) or (4,4,3)) and the 19 'Hopf-ruled-out-but-imaginary-eigenvalue' (3,4,3) networks
 
-<!-- One page, always current. Rewrite it whenever the opportunity changes; history goes in LOG.md. -->
+**Status:** active (unstarted) · **Track(s):** P · **Ladder level:** 0 · **Label:** `LEAD`
 
-**Status:** <active | awaiting_human | blocked | parked | killed> · **Track(s):** <P, I, O> · **Ladder level:** <0–12>
-· **Label:** `<EVIDENCE_LABEL>` · **Portfolio role:** <primary | secondary | exploratory | finish | none>
+Question: Banaji-Boros (Nonlinearity 2023) fully classified bimolecular 3-species 4-reaction networks: 86 of 6486 (up to dynamical equivalence) admit nondegenerate Hopf bifurcation. Open directions stated in the paper: (i) the 19 (3,4,3) networks where nondegenerate Hopf is ruled out but purely imaginary eigenvalues and degenerate periodic orbits occur 'will be examined further in future work'; (ii) beyond inheritance from subnetworks (264 (4,4,3) networks inherit Hopf), larger classes are deferred to future work. Target: an exhaustive, certified classification of a next class (e.g., (3,5,3) bimolecular or (4,4,3)) for Hopf, Bautin (two limit cycles) and coexistence of stable cycle with stable equilibrium.
 
-## The question
-<The exact question or gap, in one paragraph.>
-
-## Why it matters
-<Who benefits if it is resolved, concretely.>
-
-## Why an agent can win here (§5)
-<One paragraph.>
-
-## Where things stand
-<Strongest result so far, with its label and how it was checked. Strongest related prior art.>
-
-## Findings
-| finding | label | one-line claim |
-|---|---|---|
-
-## Next gate
-<The next falsifiable step and its done-criterion.>
-
-## Existing material elsewhere in the repositories
-<Only for opportunities that predate this folder: canonical paths that must not move (frozen packages, CI, Lean,
-manifests). Also listed in `opportunity.json` → `canonical_paths`.>
+Run `claude/jolly-faraday-0vi36n` (2026-10-04 01:22 UTC) drew and claimed this lead and created this folder from the
+templates, but ended before any deep dive or pilot was written. Run `claude/jolly-faraday-7vsbpx` merged the stranded
+checkpoint and turned the template placeholders into a valid card. No research result exists yet. The lead returns to the
+randomized v1.3 pool. Next gate: deep dive with the §12 novelty gate, then a bounded pilot (see `../../raw_leads.json`).

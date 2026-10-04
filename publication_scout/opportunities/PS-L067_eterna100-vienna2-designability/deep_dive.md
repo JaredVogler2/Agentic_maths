@@ -1,3 +1,5 @@
+> Template only (0vi36n checkpoint, 2026-10-04); no deep dive has been written yet.
+
 # Deep-dive template (`prompts/DAILY_DISCOVERY_PROGRAM.md` §8.1, §8.2, §12)
 
 One file per opportunity: `opportunities/<PS-Lnnn>_<slug>/deep_dive.md`. Every score needs one sentence of evidence
