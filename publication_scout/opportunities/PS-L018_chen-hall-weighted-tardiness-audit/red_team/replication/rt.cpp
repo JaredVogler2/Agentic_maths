@@ -43,13 +43,14 @@ Inst construct(int n, const vector<ll>& Delta, int mutate=0){
   // (5) f_v = sum_{e in E_v} Delta_e ( P0 (q_e + 3/2) + L0 (g_{v,e}-1) ); compute 2 f_v to stay integral, then halve
   vector<LL> f(n+1,0);
   for(int v=1;v<=n;v++){ LL twof=0; for(int i=0;i<(int)E;i++){ int a=edges[i].first,b=edges[i].second; if(a!=v&&b!=v) continue;
-      twof += (LL)Delta[i]*( P0*(2*q[i]+3) + 2*L0*(gr(v,a,b)-1) ); }
+      twof += (LL)Delta[i]*( P0*(2*q[i]+(mutate==3?0:3)) + 2*L0*(gr(v,a,b)-1) ); }
+    if(mutate==3 && twof%2) twof+=1;
     assert(twof%2==0); f[v]=twof/2; }
   LL fmin=f[1]; LL fsum=0; for(int v=1;v<=n;v++){ fmin=min(fmin,f[v]); fsum+=f[v]; }
   LL U=1+V*(2*M+1)*P0+fsum;                      // (6)
   LL G=0; for(int i=0;i<(int)E;i++){ int a=edges[i].first,b=edges[i].second;
     G += (U+h[i])*( P0*(2*q[i]+3) + L0*(gr(a,a,b)+gr(b,a,b)-2) ); }   // (7)
-  LL Q=G/(2*P0*fmin)+1;                          // (8)
+  LL Q=G/(2*P0*fmin)+(mutate==2?0:1); if(Q<1) Q=1;                          // (8)
   LL P=Q*P0, L=Q*L0, K=Q*G;                      // (9)
   vector<LL> bs(n+2); for(int s=1;s<=n+1;s++) bs[s]=(LL)(s-1)*((m+2)*P+1);   // (10)
   LL H=bs[n+1];
@@ -62,16 +63,16 @@ Inst construct(int n, const vector<ll>& Delta, int mutate=0){
     vector<pair<int,int>> loc(m+1);
     for(int i=0;i<(int)E;i++){ int a=edges[i].first,b=edges[i].second; if(a!=v&&b!=v) continue; loc[kr(v,a,b)]={i,0}; }
     for(int k=1;k<=m;k++){
-      int i=loc[k].first; LL g=(LL)(v-1)*m+k; LL dg=H-(g-1)*L;
+      int i=loc[k].first; LL g=(LL)(v-1)*m+k; LL dg=H-(g-(mutate==4?0:1))*L;
       LL rA=bs[v]+(LL)(k-1)*P, rB=rA+1;
       if(mutate==1) rB=rA;               // NC: B released together with A
       I.r.push_back((ll)rA); I.d.push_back((ll)dg); I.w.push_back((ll)(U+ell[i])); I.name.push_back("A"+to_string((ll)g));
-      I.r.push_back((ll)rB); I.d.push_back((ll)dg); I.w.push_back((ll)(U+h[i]));   I.name.push_back("B"+to_string((ll)g));
+      I.r.push_back((ll)rB); I.d.push_back((ll)dg); I.w.push_back((ll)(mutate==7?U+ell[i]+1:U+h[i]));   I.name.push_back("B"+to_string((ll)g));
     }
   }
   for(int v=1;v<=n;v++){
     I.r.push_back((ll)(bs[v]+(LL)m*P)); I.d.push_back((ll)(bs[v]+(LL)(m+1)*P)); I.w.push_back((ll)(Q*f[v])); I.name.push_back("Z"+to_string(v));
-    I.r.push_back((ll)(bs[v]+(LL)(m+1)*P+1)); I.d.push_back((ll)bs[v+1]); I.w.push_back((ll)(K+1)); I.name.push_back("R"+to_string(v));
+    I.r.push_back((ll)(bs[v]+(LL)(m+1)*P+1)); I.d.push_back((ll)bs[v+1]); I.w.push_back((ll)(mutate==5?K:K+1)); I.name.push_back("R"+to_string(v));
   }
   I.N=I.r.size(); assert(I.N==2*n*n);
   return I;
@@ -107,15 +108,15 @@ vector<ll> canonical(const Inst& I,int x){
 }
 
 // ---------------- Hungarian (min-cost perfect assignment, square, int64) ----------------
-static ll hungarian(int n,const vector<ll>& a){ // a[i*n+j], 0-based
-  const ll INF=LLONG_MAX/4; vector<ll> u(n+1,0),v(n+1,0); vector<int> p(n+1,0),way(n+1,0);
-  for(int i=1;i<=n;i++){ p[0]=i; int j0=0; vector<ll> minv(n+1,INF); vector<char> used(n+1,0);
-    do{ used[j0]=1; int i0=p[j0],j1=0; ll delta=INF;
-      for(int j=1;j<=n;j++) if(!used[j]){ ll cur=a[(i0-1)*n+(j-1)]-u[i0]-v[j]; if(cur<minv[j]){minv[j]=cur;way[j]=j0;} if(minv[j]<delta){delta=minv[j];j1=j;} }
+static LL hungarian(int n,const vector<LL>& a){ // a[i*n+j], 0-based, __int128 (no overflow: entries capped at UB+1 < 2^62)
+  const LL INF=((LL)1)<<120; vector<LL> u(n+1,0),v(n+1,0); vector<int> p(n+1,0),way(n+1,0);
+  for(int i=1;i<=n;i++){ p[0]=i; int j0=0; vector<LL> minv(n+1,INF); vector<char> used(n+1,0);
+    do{ used[j0]=1; int i0=p[j0],j1=0; LL delta=INF;
+      for(int j=1;j<=n;j++) if(!used[j]){ LL cur=a[(i0-1)*n+(j-1)]-u[i0]-v[j]; if(cur<minv[j]){minv[j]=cur;way[j]=j0;} if(minv[j]<delta){delta=minv[j];j1=j;} }
       for(int j=0;j<=n;j++) if(used[j]){u[p[j]]+=delta;v[j]-=delta;} else minv[j]-=delta;
       j0=j1; } while(p[j0]!=0);
     do{ int j1=way[j0]; p[j0]=p[j1]; j0=j1; } while(j0); }
-  ll cost=0; for(int j=1;j<=n;j++) cost+=a[(p[j]-1)*n+(j-1)]; return cost; }
+  LL cost=0; for(int j=1;j<=n;j++) cost+=a[(p[j]-1)*n+(j-1)]; return cost; }
 
 // ---------------- exact B&B ----------------
 struct Solver {
@@ -124,14 +125,14 @@ struct Solver {
   unsigned long long nodes=0, hung=0, closures=0, memoPrune=0; size_t memoCap; size_t memoSize=0;
   unordered_map<unsigned long long, vector<pair<ll,ll>>> memo;
   Solver(const Inst& I_,ll UB_,size_t cap):I(I_),UB(UB_),best(LLONG_MAX),memoCap(cap){}
-  ll lb_assign(unsigned long long rem,ll C,bool& exact){
+  LL lb_assign(unsigned long long rem,ll C,bool& exact){
     vector<int> R; for(int j=0;j<I.N;j++) if(rem>>j&1) R.push_back(j);
     int k=R.size(); exact=true; for(int j:R) if(I.r[j]>C){exact=false;break;}
-    vector<ll> a((size_t)k*k);
+    vector<LL> a((size_t)k*k); const LL CAP=(LL)UB+1; // capping entries at UB+1 keeps a valid bound for the test LB>UB
     // e[p] = (p+1)-th completion of the ERD left-shifted schedule of R from C: a valid lower bound on the
     // (p+1)-th completion time of ANY schedule of R starting at C when all processing times equal P.
     vector<ll> rs; for(int j:R) rs.push_back(I.r[j]); sort(rs.begin(),rs.end()); vector<ll> e(k); { ll c=C; for(int p=0;p<k;p++){ c=max(c,rs[p])+I.P; e[p]=c; } }
-    for(int i=0;i<k;i++){ int j=R[i]; for(int p=0;p<k;p++){ ll Cm=max(USE_ERD? e[p] : C+(ll)(p+1)*I.P, I.r[j]+I.P); ll T=Cm-I.d[j]; a[(size_t)i*k+p]= T>0? I.w[j]*T:0; } }
+    for(int i=0;i<k;i++){ int j=R[i]; for(int p=0;p<k;p++){ ll Cm=max(USE_ERD? e[p] : C+(ll)(p+1)*I.P, I.r[j]+I.P); ll T=Cm-I.d[j]; LL c= T>0? (LL)I.w[j]*(LL)T:0; a[(size_t)i*k+p]= c>CAP?CAP:c; } }
     hung++; return hungarian(k,a);
   }
   void dfs(unsigned long long rem,ll C,ll cost){
@@ -140,10 +141,10 @@ struct Solver {
     // cheap LB
     LL cheap=cost; for(int j=0;j<I.N;j++) if(rem>>j&1){ ll T=max(C,I.r[j])+I.P-I.d[j]; if(T>0) cheap+=(LL)I.w[j]*T; }
     if(cheap>UB) return;
-    bool exact; ll lb=lb_assign(rem,C,exact);
+    bool exact; LL lb=lb_assign(rem,C,exact);
     if((LL)cost+lb>UB) return;
     if(exact){ closures++; // remainder is an assignment problem; reconstruct is not needed for value
-      ll tot=cost+lb; if(tot<=UB && tot<best){ best=tot; found=true; bestSeq=seq; bestSeq.push_back(-1); UB=tot;} return; }
+      LL tot=(LL)cost+lb; if(tot<=UB && tot<best){ best=(ll)tot; found=true; bestSeq=seq; bestSeq.push_back(-1); UB=(ll)tot;} return; }
     // dominance memo
     { auto it=memo.find(rem); if(it!=memo.end()){ for(auto& pr:it->second) if(pr.first<=C && pr.second<=cost){ memoPrune++; return; } }
       if(memoSize<memoCap){ memo[rem].push_back({C,cost}); memoSize++; } }
@@ -198,10 +199,11 @@ int main(int argc,char**argv){
       int bx=-1; vector<pair<int,int>> edges; for(int a=1;a<=n;a++) for(int b=a+1;b<=n;b++) edges.push_back({a,b});
       for(int x=0;x<(1<<n);x++){ LL cut=0; for(size_t i=0;i<edges.size();i++){int a=edges[i].first-1,b=edges[i].second-1; if(((x>>a)&1)!=((x>>b)&1)) cut+=D[i];} if(cut==bestcut){bx=x;break;} }
       LL attained=evaluate(I,canonical(I,bx));
+      Solver Spos(I,(ll)V,cap); Spos.dfs(full,0,0);   // positive control: the search MUST find a schedule of cost <= V
       Solver S(I,(ll)V-1,cap); S.dfs(full,0,0); double el=chrono::duration<double>(chrono::steady_clock::now()-t0).count();
       printf("decide n=%d N=%d mut=%d formula=%s attained=%s below_found=%d below_value=%lld nodes=%llu hung=%llu closures=%llu memo=%zu memoPrune=%llu time=%.2f VERDICT=%s\n",
         n,I.N,mut,s128(V).c_str(),s128(attained).c_str(),(int)S.found,S.found?S.best:-1LL,S.nodes,S.hung,S.closures,S.memoSize,S.memoPrune,el,
-        (!S.found && attained==V)?"OPT_EQUALS_FORMULA":(S.found?"FORMULA_NOT_OPTIMAL":"ATTAIN_FAIL"));
+        (!Spos.found)?"POSITIVE_CONTROL_FAILED":(!S.found && attained==V)?"OPT_EQUALS_FORMULA":(S.found?"FORMULA_NOT_OPTIMAL":"ATTAIN_FAIL"));
       return 0; }
   }
   fprintf(stderr,"usage\n"); return 2;
