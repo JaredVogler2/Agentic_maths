@@ -1,0 +1,57 @@
+{
+ "id": "PS-L073",
+ "slug": "water-network-design-certified-bounds",
+ "title": "Water network design benchmarks (Bragalli et al. 2012): certified bounds for foss_poly_1, pescara, modena",
+ "field": "Energy/utility systems / nonconvex MINLP (pipe sizing under Hazen-Williams)",
+ "tracks": [
+  "P",
+  "O"
+ ],
+ "status": "parked",
+ "portfolio_role": "none",
+ "ladder_level": 2,
+ "label": "PARTIAL_PRIOR_ART",
+ "created": "2026-10-04",
+ "updated": "2026-10-04",
+ "origin": "lead",
+ "next_gate": "Parked. Reopen only if (a) the owner obtains an academic Gurobi/SCIP-parallel route or (b) the benchmark-audit reframe (tolerance artefacts + verified bound table, F03) is taken up as its own lead; first step then: resolve the pescara definition discrepancy (S1 UB 1,798,252.52 vs MINLPLib optimum 1,837,440.41) from WaterModels.jl data.",
+ "canonical_paths": [],
+ "findings": [
+  {
+   "id": "F01",
+   "slug": "openness-and-bounds-gate",
+   "label": "PARTIAL_PRIOR_ART",
+   "path": "findings/F01_openness-and-bounds-gate/FINDING.md",
+   "summary": "pescara (MINLPLib definition) is listed as closed in MINLPLib (primal = SCIP dual = 1,837,440.41); fosspoly1 and modena remain open as of 2026-10-04 (best LB 27,269.65 / 2,206,914.89)",
+   "title": "Openness gate: pescara closed in MINLPLib; foss_poly_1 and modena open",
+   "date": "2026-10-04"
+  },
+  {
+   "id": "F02",
+   "slug": "independent-checker-reproduces-reference-points",
+   "label": "REPRODUCED_BASELINE",
+   "path": "findings/F02_independent-checker-reproduces-reference-points/FINDING.md",
+   "summary": "Independent 50-digit hydraulic checker confirms feasibility and cost of 8 MINLPLib reference designs incl. shamir 419,000, hanoi 6,109,620.9, pescara 1,837,440.41, modena 2,580,379.53",
+   "title": "Independent checker reproduces published feasible designs on all eight instances",
+   "date": "2026-10-04"
+  },
+  {
+   "id": "F03",
+   "slug": "tolerance-artefacts-below-lower-bound",
+   "label": "OBSERVED_PATTERN",
+   "path": "findings/F03_tolerance-artefacts-below-lower-bound/FINDING.md",
+   "summary": "MINLPLib fosspoly1 points at 27,431-29,032 (abs. infeas <= 8e-7) violate junction head bounds by 5-7 m; a 2026 heuristic UB 27,051 (tol 1e-5) lies below the 2020 lower bound 27,269.65",
+   "title": "Absolute-tolerance artefacts produce sub-lower-bound 'solutions' on fosspoly1",
+   "date": "2026-10-04"
+  },
+  {
+   "id": "F04",
+   "slug": "oa-micp-pilot-shamir",
+   "label": "EXPERIMENTAL_SIGNAL",
+   "path": "findings/F04_oa-micp-pilot-shamir/FINDING.md",
+   "summary": "Content/co-content MICP + OA with HiGHS: shamir dual bound rises 383,000 -> 408,000+ in 4 iterations at ~70 s per MILP; too slow to be competitive; fosspoly1 relaxation bound see FINDING",
+   "title": "Pilot outer-approximation exact solver (HiGHS): slow, weak first relaxation",
+   "date": "2026-10-04"
+  }
+ ]
+}

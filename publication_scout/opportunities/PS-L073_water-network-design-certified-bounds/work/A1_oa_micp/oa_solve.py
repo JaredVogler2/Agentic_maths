@@ -32,7 +32,7 @@ def build(inst, ntan=8):
     S = inst['reservoirs']
     h = highspy.Highs()
     h.setOptionValue('output_flag', False)
-    h.setOptionValue('threads', 2)
+    h.setOptionValue('threads', 1)
     inf = highspy.kHighsInf
     hmax = max(max(inst['hup'].values()), max(S.values()))
     hmin = min(min(inst['hlo'].values()), min(S.values()))
@@ -135,7 +135,7 @@ def solve(path, max_iter=200, time_limit=1200, ntan=8, mip_time=600):
     inst = parse(path)
     st = build(inst, ntan)
     h = st['h']
-    h.setOptionValue('mip_rel_gap', 1e-9)
+    h.setOptionValue('mip_rel_gap', 1e-4)
     h.setOptionValue('time_limit', float(mip_time))
     t0 = time.time()
     log = []
