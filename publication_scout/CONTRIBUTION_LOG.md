@@ -158,6 +158,16 @@ The underlying exact certificate and independent red-team certifier pre-existed 
 
 - 2026-10-04 PS-L076/F01: negative discovery / prior-art collision. Randomized novelty gate identified Chen & Ran's August 2026 rigorous ice-I proton-configurational entropy certificate package as directly occupying the proposed contribution. No novelty claim; lead killed before compute.
 
+- 2026-10-04 20:40 UTC — PS-L073 F01: current-literature baseline refresh; canonical water-network global-optimality gaps remain open after March-2026 CVD work. GO, ladder 1. No new bound claimed.
+
+## 2026-10-04 — F03/F04
+Reconstructed MINLPLib equations and audited p1-p7. p1-p3,p5-p7 fail exact hydraulic minimum heads; p4 passes. Added two executable verifiers. Ladder 1 -> 4.
+
+- 2026-10-04 — PS-L073 F05/red team: p7 Jacobian condition ~1.41e8; second solver agrees; p4 positive control and all-point audit survive hostile numerical review. Ladder 4 -> 5; scope explicitly excludes unaudited CVD 27,051 design.
+
+## 2026-10-04 — F06
+Refreshed dual baseline: current MINLPLib SCIP 26,582.03556 supersedes March-2026 BARON 25,709.
+
 
 ## 2026-10-04: PS-L037 level-7 finish/integration
 Live owner instruction: advance the strongest existing findings toward publication. The owner did not provide the proof or computational result. AI-core work completed a self-contained proof package for the candidate exact value M(4,6)=29, adversarial referee audit/fixes, publication wrapper, and internal ladder promotion 5 → 7. Because the original branch later diverged behind concurrent research, only PS-L037-specific artifacts were imported onto current main. No human mathematical review, public disclosure, contact or submission occurred. Track P only.
