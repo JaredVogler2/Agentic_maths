@@ -26,7 +26,7 @@ Theorem 2 is a universally quantified inequality, so it can be enumerated. But a
 **Attack strategies:**
 - A0, proof reading: done, no gap (F05).
 - A1, exact solving of the constructed instances (DP + SCIP + LP-dual certificate): done. Certified for n <= 4;
-  solver-reported for n = 5 and partly n = 6 (F02, F03). CP-SAT was a dead end.
+  solver-reported for all graphs on n = 5 and n = 6 (F02, F03). CP-SAT was a dead end.
 - A2, exhaustive phase-grid audit: done, 0 violations on 14.3M instances (F04).
 - Ledger: `work/SEARCH_LEDGER.md`.
 

@@ -96,8 +96,8 @@ Results:
   schedule attains the value and the DP with UB = value - 1 returns NONE (`verification/verify_all.py` V2). (31) holds for
   all 40 (graph, kappa) pairs (F02).
 - Proposition 2 with general positive Delta: 40 random arrays on K_3 and 12 on K_4 all match (F02).
-- n = 5, all 34 graphs, and n = 6 (graphs covered as listed in F03): SCIP optimum (solver-reported) equals (29), and (31)
-  holds (F03).
+- n = 5, all 34 graphs, and n = 6, all 156 graphs: SCIP optimum (solver-reported) equals (29), and (31) holds for 1340
+  (graph, kappa) pairs (F03).
 - The DP does not scale to n = 5 (50 jobs). It was stopped at layer 20 with 9.7M job sets and 2.4 GB of memory, so K2
   applies to the certified range.
 - Every graph with n <= 6 (11,288 canonical schedules) satisfies the canonical identity (29) = (30) = definition-level
@@ -112,9 +112,12 @@ Results:
 - An independent Python implementation, with brute-force F* over all integer start vectors, agrees.
 - Negative controls (a single-phase mutant, a false strengthened bound) are caught (F04).
 
-Compute: about 1.5 CPU-hours in total, slightly above the 1 CPU-hour guide. The overrun is mostly the optional n = 6 SCIP
-sweep (2 processes x 28 min) and the 2 x 300 s CP-SAT dead end. Every single run stayed under 25 min, and at most 2 cores
-were used except for a few minutes of overlap.
+Compute: about 1.2 CPU-hours in total, slightly above the 1 CPU-hour guide. The main items:
+- the optional n = 6 SCIP sweep: 15.4 min, plus a partial duplicate run;
+- the CP-SAT dead end: about 21 CPU-min;
+- DP runs: about 15 CPU-min;
+- the phase-grid audit: under 1 CPU-min.
+Every single run stayed under 25 min wall-clock. At most 2 cores were used, apart from a few minutes of 3-process overlap.
 
 ## 4. Scores (0-5)
 | criterion | score | evidence |
@@ -123,7 +126,7 @@ were used except for a few minutes of overlap.
 | Significance | 2 | The underlying question (Brucker-Knust "minimal open" since 2006) is significant (4), but a confirmation of a preprint by finite checks is not. Only a refutation would have scored 4-5. |
 | Agent comparative advantage | 4 | Literal instantiation plus exact solving was done in hours (n <= 4 certified, n <= 6 solver-reported, 14.3M algorithm instances). |
 | Verification strength | 4 | Certificates for n <= 4 (feasible schedule plus DP infeasibility below the value); exact checkers with negative controls. |
-| Compute feasibility | 4 | n <= 4 is exact in seconds; n = 5, 6 by MIP in seconds per graph; exact certification beyond n = 4 needs a better DP or exact MIP (not attempted). |
+| Compute feasibility | 4 | n <= 4 is exact in seconds; n = 5, 6 by MIP in at most 7 s per graph; exact certification beyond n = 4 needs a better DP or exact MIP (not attempted). |
 | Data accessibility | 5 | Synthetic instances. |
 | Time to first falsifiable result | 5 | Hours. |
 | Path to minimum publishable unit | 0 | No flaw was found, and a confirmation of finitely many cases is not publishable. |

@@ -10,7 +10,7 @@ negative results), commits, CI runs, and what is next.
   - Froze claims C1-C7 and wrote the novelty gate (deep_dive §1-2) and kill criteria K1-K3 before any solver run.
   - Implemented the construction literally, plus a generic exact DP (C++), a SCIP time-indexed MIP, an exact LP-dual bound
     and a definition-level checker with negative controls.
-  - Audited all graphs with n <= 4 (exact), n = 5 (SCIP), n = 6 (SCIP, partial) and 52 random Delta arrays.
+  - Audited all graphs with n <= 4 (exact), n = 5 (SCIP), n = 6 (SCIP, all 156 graphs) and 52 random Delta arrays.
   - Ran the phase-grid audit on 14.3M instances (C++) plus an independent Python reference.
 - Found:
   - No discrepancy anywhere. OPT = (29) for every tested instance; Theorem 2, the q-refinement, Lemma 6 and

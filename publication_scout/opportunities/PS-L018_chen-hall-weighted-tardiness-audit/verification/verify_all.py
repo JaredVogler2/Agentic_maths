@@ -31,6 +31,8 @@ from construct import graph_delta, build_instance, claimed_opt, canonical_schedu
 import networkx as nx  # noqa: E402
 
 DP = os.path.join(A1, "dp_exact3")
+if not os.path.exists(DP):
+    subprocess.run(["g++", "-O2", "-std=c++17", "-o", DP, DP + ".cpp"], check=True)
 
 
 def run_dp(p, jobs, ub):
