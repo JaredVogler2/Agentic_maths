@@ -1,0 +1,11 @@
+V1: dp_exact3 == permutation brute force on 300 random instances (N<=7): PASS
+NC4: dp(UB=OPT-1)=NONE and dp(UB=OPT)=OPT on 239 instances
+V2: OPT == Chen-Hall (29) certified (feasible schedule at claimed cost + DP proves none cheaper) for 17 graphs (all graphs on 2..4 vertices): PASS
+NC1: 4/4 mutated schedules rejected
+NC2: mutated instance (B released with A): exact OPT=118927176 vs formula 119063928 -> discrepancy detected: True
+NC3: mutated formula value 119063920 vs exact 119063928: rejected=True
+ALL PASS
+
+real	2m24.093s
+user	2m20.971s
+sys	0m1.945s
