@@ -34,7 +34,7 @@ place through `canonical_paths`; it is never moved when CI, manifests or Lean bu
 | `HUMAN_INPUT.md` | the owner's decisions and feedback |
 | `HUMAN_HANDOFF_POLICY.md` | guarded autonomous expert outreach, reply, authorship-integrity and escalation policy |
 | `CONTACT_LEDGER.csv` | global cross-project researcher contact/follow-up/do-not-contact ledger |
-| `email_bot/` | Titan IMAP/SMTP transport; outbound queue plus strict tracked-thread inbound gate (never a general inbox agent) |
+| `researcher_discovery/` | autonomous reviewer/collaborator discovery protocol, public-contact evidence rules, scoring, ledger clearance and wave selection |\n| `email_bot/` | Titan IMAP/SMTP transport; outbound queue plus strict tracked-thread inbound gate (never a general inbox agent) |
 | `DAILY_REPORTS/`, `WEEKLY_REVIEWS/` | one report per day, one review per week |
 | `REPO_LESSONS.md` | reusable methods, infrastructure and failure lessons from both earlier repositories |
 | `SEARCH_LOG.md` | every literature/web search: date, query or source, what was read, outcome |
@@ -43,7 +43,7 @@ place through `canonical_paths`; it is never moved when CI, manifests or Lean bu
 | `CANDIDATE_MATRIX.md`, `candidate_matrix.csv` | evidence-backed 12-criterion scores for the deep-dive candidates |
 | `LITERATURE/` | field-wide scouting reports and source notes (with URLs, access dates, inspection level) |
 | `CONTRIBUTION_LOG.md` | who directed / generated / must take responsibility for what |
-| `tools/` | `build_leads.py` (lead pool), `build_index.py` and its tests (opportunity index), `build_review_package.py` (allow-list external review-package exporter) |
+| `tools/` | `build_leads.py` (lead pool), `build_index.py` and its tests (opportunity index), `build_review_package.py` (allow-list external review-package exporter); `researcher_discovery/` contains reviewer ranking/ledger/wave tools |
 
 `DEEP_DIVES/pilots/` is left over from the earlier layout; bootstrap (brief §17 step 4) moves its two pilots into their
 opportunity folders.
