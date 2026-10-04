@@ -1,5 +1,4 @@
 # PS-L107 status
-Track P · level 1 · OPEN_CONFIRMED_AS_OF_20261004 · active.
+KILLED · level 1 · PRIOR_ART_COLLISION.
 
-Novelty gate: parent conjecture explicitly open in July 2026. No result claimed yet.
-Next gate: full-text statement-fidelity audit plus exact reproduction of the sufficient condition, followed by a preregistered restricted-family interval pilot.
+Collision: arXiv:2608.03828 disproves CQC for every d≥3; arXiv:2608.04916 proves it for every two-qubit state; arXiv:2608.14806 gives further separable counterexamples. Our proposed target has no clean novelty window.
