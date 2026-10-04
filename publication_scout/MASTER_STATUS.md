@@ -1,3 +1,5 @@
+Last update: 2026-10-04 finish/verification run `research/finish-2026-10-04-psl071-psl048`: **PS-L071** now has a submission-shaped short note + reviewer packet, with the finite 20-real theorem isolated from the optional blow-up-family proof; level remains 7 pending human bibliography (CI already green). **PS-L048** now has a submission-shaped note + dependency-audit packet isolating Bui's Lemma `full`; level remains 3 pending proof audit and independent n=19,20 counts.
+
 Last update: 2026-10-04 ~20:36 UTC, by `research/run-2026-10-04-2036-psl076` (randomized v1.3 draw → **PS-L076 KILL, level 0 → 1, PRIOR_ART_COLLISION**: Chen–Ran Aug 2026 public rigorous ice-I entropy certificate package directly occupies the proposed contribution; compute stopped at novelty gate).
 
 # MASTER STATUS: publication_scout
