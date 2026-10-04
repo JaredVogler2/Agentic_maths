@@ -34,7 +34,7 @@ scored so that 5 = low risk / low dependency.
 | [PS-L043](opportunities/PS-L043_equal-mass-central-configurations/README.md) | parked | 2 | PARK | 3 | 3 | 3 | 4 | 2 | 5 | 4 | 2 | 2 | 3 | 4 | 3 | pass |
 | [PS-L044](opportunities/PS-L044_five-vortex-relative-equilibria/README.md) | killed | 1 | PARK | 0.5 | 1 | 1 | 5 | 5 | 5 | 5 | 1 | 0 | 1 | 5 | 4 | fail |
 | [PS-L045](opportunities/PS-L045_saw-connective-constant-cubic/README.md) | parked | 2 | GO | 4 | 2 | 4 | 4 | 4 | 5 | 5 | 3 | 3 | 3 | 5 | 4 | pass |
-| [PS-L046](opportunities/PS-L046_site-percolation-lower-bound/README.md) | active | 5 | GO | 4 | 3 | 4 | 4 | 5 | 5 | 5 | 3 | 4 | 3 | 5 | 3 | pass |
+| [PS-L046](opportunities/PS-L046_site-percolation-lower-bound/README.md) | active | 7 | GO | 4 | 3 | 4 | 4 | 5 | 5 | 5 | 3 | 4 | 3 | 5 | 3 | pass |
 | [PS-L047](opportunities/PS-L047_cubic-dimer-constant-bounds/README.md) | parked | 2 | PARK | 3 | 3 | 2 | 5 | 1 | 5 | 4 | 1 | 2 | 3 | 5 | 4 | fail |
 | [PS-L048](opportunities/PS-L048_klarner-constant-upper-bound/README.md) | active | 3 | GO | 3 | 3 | 4 | 4 | 4 | 5 | 5 | 3 | 2 | 3 | 5 | 3 | pass |
 | [PS-L049](opportunities/PS-L049_p05-irdcs-min-modulus-3/README.md) | awaiting_human | 11 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |

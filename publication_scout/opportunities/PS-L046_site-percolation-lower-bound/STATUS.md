@@ -1,6 +1,6 @@
 # PS-L046 status
 
-Track(s): P · Ladder level: 5 · Label: `PROOF_DRAFT` · Status: active · Role: none (GO queue) · Lead class
+Track(s): P · Ladder level: 7 · Label: `INDEPENDENTLY_VERIFIED_CANDIDATE` · Status: active · Role: none (GO queue) · Lead class
 (brief §5.1): C, rigorous numerics / certified constant bounds
 Responsible human: Jared Vogler · Conception record: `CONTRIBUTION_LOG.md`
 
@@ -34,9 +34,9 @@ snippet and abstract). See `literature/SOURCES.md`.
 * `work/A0_reproduce_vdbe.out`, `work/A2_certify_box.out` (CERTIFIED 0.556788), `work/A3_polygon_float.out`.
 * `verification/check_histories_bruteforce.out`, `verification/manifest.sha256`.
 
-**Next gate:** red-team the reduction lemma and run the forward-citation check, then A6.
+**Next gate:** level 8 human/probabilist proof review + primary-source/forward-citation bibliography; then expert-review packaging. A6 multi-parent exploration is an optional significance upgrade, not a prerequisite for the present 0.556788 note.
 
-**Human-only items:** none yet. A probabilist's review of the reduction lemma is needed before any external use.
+**Human-only items:** probabilist review of Lemmas 2.1, 4.2 and 5.4; specialist bibliography/priority check (Menshikov–Pelikh, vdBE forward citations, Yu–Wierman); authorship/AI-disclosure decision before any external use.
 
 ## Level history
 | date | from → to | why (evidence) |
@@ -46,8 +46,9 @@ snippet and abstract). See `literature/SOURCES.md`.
 | 2026-10-03 | 2 → 3 | New signal: exact-rational certificate of p_c ≥ 0.556788 (F01) |
 | 2026-10-03 | 3 → 4 | Red team (`red_team/RED_TEAM_L046-dive_2026-10-03_v8tfe7.md`): SURVIVES_WITH_FIXES; its own exact certificate (no shared code) certifies 0.556788 (slack 1.6e-7) and fails at 0.556789; 60026/60026 real Z² histories inside the boxes |
 | 2026-10-03 | 4 → 5 | independently reproduced: the red team's own exact certificate (no shared code) certifies 0.556788; self-contained exact checker `verification/check_boxes_exact.py` (218 containments, 599 inequalities, 4/4 negative controls fail); full reduction proof `findings/F01_full-history-bound-0556788/PROOF_reduction.md` (Theorem A, PROOF_DRAFT, not yet red-teamed); fidelity memo `verification/FIDELITY.md` |
+| 2026-10-04 | 5 → 7 | Full reduction hostile-refereed (`red_team/HOSTILE_REFEREE_REDUCTION_2026-10-04.md`) and SURVIVES_WITH_FIXES; two rigor-writing defects fixed in the proof; refreshed novelty audit found no collision; private manuscript note drafted. Exact certificate remains independently reimplemented. |
 
 **High-value signal (brief §9.6):** 2026-10-03, F01 p_c^site(Z²) ≥ 0.556788 (first improvement of the 1996 rigorous lower
 bound 0.556 found; small), next milestone: full written reduction proof + self-contained exact box certificate (level 5–6),
-then multi-parent exploration (A6) for a larger gain. Significance: improves a rigorous bound on a classical constant
+then human expert/bibliography review (level 8); A6 remains an optional larger-gain extension. Significance: improves a rigorous bound on a classical constant
 (the 0.556 has stood since 1996); the size of the improvement is small (7.9e-4 over the vdBE method's exact value).

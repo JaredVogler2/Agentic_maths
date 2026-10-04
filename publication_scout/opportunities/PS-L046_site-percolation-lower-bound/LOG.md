@@ -29,3 +29,12 @@ negative results), commits, CI runs, and what is next.
 - Red team SURVIVES_WITH_FIXES (independent exact certificate). Level 3 → 4. Declared a §9.6 signal.
 - Wave 2 launched: full reduction proof, self-contained exact box checker, fidelity memo.
 - Wave 2 (~21:35 UTC): PROOF_reduction.md (Theorem A; fair processing order not needed; Fisher's inequality p_c(S)+p_c(S*) >= 1 = vdBE Thm 2.2 is the input), exact box file + stdlib checker PASS at 0.556788 and 0.556780, controls fail; FIDELITY.md. Level 4 → 5.
+
+## 2026-10-04 (research/run-2026-10-04-2030-psl046; owner-directed finish run)
+- Audited the complete F01 reduction line by line against the certificate semantics and coupling architecture.
+- Hostile referee verdict: **SURVIVES_WITH_FIXES**. Two write-up issues fixed: (1) threshold-infimum witness; (2) global omega product-law proof rewritten blockwise to avoid conditioning sibling independence on latent xi.
+- Refreshed novelty search through 2026: no rigorous lower-bound collision found; Oberly–Wierman 2024 explicitly state the 0.556 lower bound had not improved since 1996 while improving the upper bound.
+- Added `literature/NOVELTY_AUDIT_2026-10-04.md` and private `manuscript/NOTE_draft.md`.
+- F01 / opportunity promoted 5 → 7, label `INDEPENDENTLY_VERIFIED_CANDIDATE`.
+- Next: human probabilist + primary-source/citation-chain review; A6 is an optional larger-gain extension.
+- No public disclosure or contact.
