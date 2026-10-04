@@ -35,13 +35,13 @@ hence (x_i\le1/B_{ij}); thus (P) is bounded. There are four nonnegativity inequa
 
 ### Lemma 2 — the case (f\le9)
 
-If (P) has at most nine facets, the game has at most 26 Nash equilibria (in fact parity improves this to 25).
+If (P) has at most nine facets, the game has at most 25 Nash equilibria.
 
 **Proof.** The combinatorial dual of a simple 4-polytope with (f\le9) facets is a simplicial 4-polytope with at most nine vertices. By the Upper Bound Theorem, the number of vertices of (P) is at most the number of facets of the cyclic 4-polytope with nine vertices,
 [
 f_3(C_4(9))=\frac{9(9-3)}2=27.
 ]
-Every completely labelled equilibrium uses a distinct vertex of (P); in particular the number of Nash equilibria is at most (|V(P)|-1\le26), because one vertex is used by the artificial equilibrium. The standard parity theorem would force the total equilibrium count to be even and hence at most 26, i.e. at most 25 Nash equilibria, but that sharpening is not needed. ∎
+Every completely labelled equilibrium uses a distinct vertex of (P), so there are at most 27 total equilibria. The standard parity theorem for nondegenerate bimatrix games says that this total, including the artificial equilibrium, is even. Hence there are at most 26 total equilibria and therefore at most 25 Nash equilibria. ∎
 
 ### Lemma 3 — the case (f=10)
 
