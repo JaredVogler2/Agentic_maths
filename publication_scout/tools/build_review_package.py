@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Build a claim-specific external review package from an allow-list manifest.
 
-This tool deliberately does not create a GitHub repository or send email.
-It copies only paths explicitly named in REVIEW_PACKAGE_MANIFEST.json from
-the current checkout, computes SHA-256 hashes, and refuses obvious secrets.
-Run it from the repository root at the frozen source commit.
+The packaging overlay may evolve after a theorem/result is frozen. To prevent
+scientific drift, a manifest can specify a frozen_claim_commit and freeze_paths.
+The builder then refuses export if any frozen path differs from that commit.
+
+This tool does not create a GitHub repository or send email. It copies only
+allow-listed paths, computes SHA-256 hashes, and emits package provenance.
 """
 
 from __future__ import annotations
@@ -23,6 +25,10 @@ FORBIDDEN_PARTS = (
 )
 
 
+def run_git(root: Path, *args: str) -> str:
+    return subprocess.check_output(["git", "-C", str(root), *args], text=True).strip()
+
+
 def sha256(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as f:
@@ -31,15 +37,30 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
-def git_head(root: Path) -> str:
-    return subprocess.check_output(
-        ["git", "-C", str(root), "rev-parse", "HEAD"], text=True
-    ).strip()
-
-
 def looks_forbidden(rel: str) -> bool:
     low = rel.lower()
     return any(part in low for part in FORBIDDEN_PARTS)
+
+
+def verify_frozen_paths(root: Path, frozen_commit: str, freeze_paths: list[str]) -> None:
+    if not frozen_commit:
+        return
+    # Resolve the commit first so a typo cannot silently become an empty comparison.
+    run_git(root, "rev-parse", "--verify", f"{frozen_commit}^{{commit}}")
+    changed = []
+    for path in freeze_paths:
+        proc = subprocess.run(
+            ["git", "-C", str(root), "diff", "--quiet", frozen_commit, "HEAD", "--", path]
+        )
+        if proc.returncode == 1:
+            changed.append(path)
+        elif proc.returncode != 0:
+            raise SystemExit(f"git diff failed for frozen path: {path}")
+    if changed:
+        raise SystemExit(
+            "Frozen claim material differs from "
+            f"{frozen_commit}: " + ", ".join(changed)
+        )
 
 
 def copy_one(root: Path, out: Path, source: str, dest: str, copied: list[Path]) -> None:
@@ -81,13 +102,19 @@ def main() -> int:
     root = Path.cwd().resolve()
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
 
-    expected = manifest["source_commit"]
-    actual = git_head(root)
-    if expected != actual:
-        raise SystemExit(
-            f"Source commit mismatch: manifest requires {expected}, checkout is {actual}. "
-            "Checkout the frozen commit before export."
-        )
+    actual = run_git(root, "rev-parse", "HEAD")
+    requested = manifest.get("source_commit", "HEAD")
+    if requested not in ("HEAD", "CURRENT", actual):
+        resolved = run_git(root, "rev-parse", requested)
+        if resolved != actual:
+            raise SystemExit(
+                f"Packaging checkout mismatch: manifest requested {requested} "
+                f"({resolved}), checkout is {actual}."
+            )
+
+    frozen = manifest.get("frozen_claim_commit")
+    freeze_paths = manifest.get("freeze_paths", [])
+    verify_frozen_paths(root, frozen, freeze_paths)
 
     out = args.output.resolve()
     if out.exists():
@@ -100,9 +127,22 @@ def main() -> int:
     for item in manifest["include"]:
         copy_one(root, out, item["source"], item["dest"], copied)
 
-    # Copy the manifest itself so the package carries its provenance.
     shutil.copy2(manifest_path, out / "REVIEW_PACKAGE_MANIFEST.json")
     copied.append(out / "REVIEW_PACKAGE_MANIFEST.json")
+
+    provenance = {
+        "opportunity_id": manifest["opportunity_id"],
+        "package_version": manifest["package_version"],
+        "source_repo": manifest["source_repo"],
+        "packaging_commit": actual,
+        "frozen_claim_commit": frozen,
+        "freeze_paths_verified_unchanged": freeze_paths,
+    }
+    (out / "PACKAGE_PROVENANCE.json").write_text(
+        json.dumps(provenance, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    copied.append(out / "PACKAGE_PROVENANCE.json")
 
     hashes = []
     for p in sorted(set(copied)):
@@ -116,7 +156,9 @@ def main() -> int:
         raise SystemExit(f"Package built but required root files are missing: {missing}")
 
     print(f"Built {len(copied)} files at {out}")
-    print(f"Source: {manifest['source_repo']}@{actual}")
+    print(f"Packaging commit: {actual}")
+    if frozen:
+        print(f"Frozen claim commit: {frozen}")
     print(f"Version: {manifest['package_version']}")
     return 0
 
