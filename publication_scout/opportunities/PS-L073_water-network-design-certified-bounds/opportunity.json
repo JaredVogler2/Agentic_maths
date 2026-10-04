@@ -49,7 +49,7 @@
    "slug": "oa-micp-pilot-shamir",
    "label": "EXPERIMENTAL_SIGNAL",
    "path": "findings/F04_oa-micp-pilot-shamir/FINDING.md",
-   "summary": "Content/co-content MICP + OA with HiGHS: shamir dual bound rises 383,000 -> 408,000+ in 4 iterations at ~70 s per MILP; too slow to be competitive; fosspoly1 relaxation bound see FINDING",
+   "summary": "Content/co-content MICP + OA in HiGHS: shamir dual bound 383,000 -> 418,000 after 16 MILPs (1,283 s), 419,000 not reached; fosspoly1 relaxation bound 25,670.64 after 1,200 s (< 27,269.65)",
    "title": "Pilot outer-approximation exact solver (HiGHS): slow, weak first relaxation",
    "date": "2026-10-04"
   }

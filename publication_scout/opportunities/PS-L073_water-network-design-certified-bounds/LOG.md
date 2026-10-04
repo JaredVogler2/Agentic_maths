@@ -11,3 +11,5 @@
 - Decision: PARK (comparative advantage 2 < 3).
 - Commits / CI: none by this agent (orchestrator commits).
 - Next: owner tasks in README; on reopening, SCIP via pyscipopt for K2.
+- Pilot numbers: shamir OA dual bound 418,000 after 16 MILPs / 1,283 s (optimum 419,000 not reached); fosspoly1 OA
+  relaxation 25,670.64 after 1,200 s (no improvement on 27,269.65). About 0.75 CPU-hour used in total.

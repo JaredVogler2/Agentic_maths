@@ -1,0 +1,730 @@
+                                                           Lower bounds on par with upper bounds for few-electron atomic energies
+                                                                           Miklos Ronto,1, ∗ Peter Jeszenszki,2, † Edit Mátyus,2, ‡ and Eli Pollak1, §
+                                                              1
+                                                                  Chemical and Biological Physics Department, Weizmann Institute of Science, 76100 Rehovot, Israel
+                                                                                    2
+                                                                                      ELTE, Eötvös Loránd University, Institute of Chemistry,
+                                                                                     Pázmány Péter sétány 1/A, Budapest, H-1117, Hungary
+                                                                                                     (Dated: January 10, 2023)
+                                                                    The development of computational resources has made it possible to determine upper bounds
+                                                                  for atomic and molecular energies with high precision. Yet, error bounds to the computed energies
+arXiv:2301.02827v1 [physics.chem-ph] 7 Jan 2023
+
+
+
+
+                                                                  have been available only as estimates. In this paper, the Pollak–Martinazzo lower bound theory,
+                                                                  in conjunction with correlated Gaussian basis sets, is elaborated and implemented to provide sub-
+                                                                  parts-per-million convergence of the ground and excited state energies for the He, Li, and Be atoms.
+                                                                  The quality of the lower bounds is comparable to that of the upper bounds obtained from the Ritz
+                                                                  method. These results exemplify the power of lower bounds to provide tight estimates of atomic
+                                                                  energies.
+
+
+                                                                      I.   INTRODUCTION                               energy interval). Such an extrapolation is approximate
+                                                                                                                      and may fail. The energy uncertainties derived from basis
+                                                     A century ago, the development of quantum theory                 set extrapolation have sometimes turned out to be overly
+                                                  was motivated, among others, by the stability of atoms              optimistic, making conclusions based on estimated error
+                                                  and molecules. Schrödinger’s Coulomb Hamiltonian for               bars to the computed energies unreliable.
+                                                  the hydrogen atom has a finite, lowest energy eigenvalue,              The present work aims to turn the formal lower bound
+                                                  i.e., quantum theory correctly predicted its stability. Re-         theory into a practical computational tool that provides
+                                                  garding poly-electronic and poly-atomic systems, the an-            an energy lower bound converging to the (unknown) ex-
+                                                  alytic solution is unknown, but it has been demonstrated            act energy value from below at a rate comparable to the
+                                                  by formal tools that the many-particle Coulomb Hamil-               upper bound. Thereby, it becomes possible to compute
+                                                  tonian is bounded from below [1,2]. In this sense, formal           and systematically narrow the energy interval within
+                                                  lower bound theory played an essential role in showing              which the exact non-relativistic energy resides. This pro-
+                                                  that non-relativistic quantum theory was qualitatively              cedure allows us to take the first step towards ensure-
+                                                  correct.                                                            computing error intervals, instead of estimating them.
+                                                     The evaluation of the ground and excited state en-               A computed error interval to the computed atomic (or
+                                                  ergy levels of the Hamiltonian has been of central im-              molecular) energy is necessary for a good comparison
+                                                  portance during the course of the practical application             with experimental data, when we aim to test and further
+                                                  of quantum theory to molecular physics and chemistry.               develop the fundamental theory of atomic and molecular
+                                                  The Schrödinger equation of atomic and molecular sys-              matter. In this work, we present algorithmic develop-
+                                                  tems has been solved by various numerical techniques;               ments and computations for few-electron atoms. Further
+                                                  the most accurate energy values have been obtained by               work is planned to generalize the procedure for molecular
+                                                  variational methods.                                                energies.
+                                                     Variational methods are based on the variational prin-              Several lower bound methods have been introduced
+                                                  ciple, formulated for an energy upper bound, and pro-               based on the Temple [3] and the Weinstein [4] approaches.
+                                                  vide systematic numerical means to converge from above              The Weinstein lower bound was further elaborated and
+                                                  to the (unknown) exact energy (and the corresponding                generalized by Stevenson and Kato [5–7]. Several the-
+                                                  wave function) by using computer power.                             oretical [8–15] and practical improvements [16–18] have
+                                                     In spite of the essential role lower bounds played in the        been developed with respect to the Temple bound. The
+                                                  formal theory, they were rarely used as practical com-              optimal inclusion intervals introduced by Lehmann [19–
+                                                  putational tools and for good reason. Computed lower                21] were a significant development in relation to the orig-
+                                                  bounds have been orders of magnitude less accurate than             inal Temple bound. Further approaches of lower bound
+                                                  the upper bound; thus, the computational effort was con-            methods are based on bracketing functions [22–27] and
+                                                  centrated on converging the upper bound. The conver-                on the method of intermediate operators [28,29]. Lower
+                                                  gence rate of the upper bound has been used to estimate             bounds are also of importance in the context of phys-
+                                                  the exact non-relativistic energy (within some estimated            ical properties of few-electron atoms such as oscillator
+                                                                                                                      strengths [30–34].
+                                                                                                                         In the past few years, a novel class of lower bound
+                                                                                                                      methods [35,36] based on the Lánczos construction of ba-
+                                                  ∗ miklos.ronto@weizmann.ac.il                                       sis sets has been proposed. A self-consistent lower bound
+                                                  † jeszenszki.peter@ttk.elte.hu                                      theory (SCLBT) [37,38] was developed and successfully
+                                                  ‡ edit.matyus@ttk.elte.hu
+                                                                                                                      applied to quartic [38] and double-well [39] potentials as
+                                                  § eli.pollak@weizmann.ac.il
+                                                                                                                      well as lattice models [37,40]; however, these methods are
+                                                                                                                             2
+
+typically not applicable for Coulomb-interacting systems      According to the Ritz–Macdonald variational princi-
+due to the divergence of matrix elements of cubic and         ple [56,57], the energy functional
+higher powers of the Coulombic Hamiltonian, unless one
+                                                                                        hϕn |H|ϕn i
+can devise basis sets, which like the true eigenfunctions,                       λn =               ≥ εn ,                 (3)
+prevent such divergence and still the basis is in principle                              hϕn |ϕn i
+complete.                                                     provides an upper bound to the exact energy εn for an ap-
+   While a tight Temple lower bound was computed for          propriate ϕn trial function. For a linear parametrization
+the helium atom [41], the quality of this lower bound is      of the trial function in terms of “primitive” basis func-
+several orders of magnitude worse than the correspond-        tions, fi , ϕn = L
+                                                                              P
+                                                                                 i=1 cni fi , the minimization problem is
+ing upper bound. As alternatives to Temple’s approach,        turned into a matrix eigenvalue equation
+expanding on Aronszajn’s work [29], Bazely [42,43] and
+later Bazely and Fox [44] obtained lower bounds using in-                           Hcn = λ(L)
+                                                                                           n Scn ,                         (4)
+termediate Hamiltonians by introducing a special choice       where the H Hamiltonian and S overlap matrices are
+for the finite-dimensional space used to represent the        calculated using the basis functions. The matrix elements
+Hamiltonian operator. This class of methods has been          are Hij = hfi |H|fj i and Sij = hfi |fj i.
+further elaborated and applied to Coulombic systems as           A central difficulty in computing lower bounds to
+well as other potentials [45–48], most recently by Mar-       Coulombic systems using Lánczos basis sets or more
+morino [49,50]. Lower bounds to the energy eigenval-          generally the Krylov algorithm [58] is due to the fact
+ues of the helium atom have been computed using fur-          that with most basis sets, H 2 is the highest power of
+ther strategies [51,52] and an energy lower bound to the      the Coulomb Hamiltonian that can be handled; powers
+ground state of the lithium atom was computed using           greater than 2 usually diverge. The expectation value of
+Lehmann’s method [53]. However, none of these studies         H 2 , hH 2 in p
+                                                                            = hϕn |H 2 |ϕn i, and the corresponding vari-
+resulted in lower bounds with comparable accuracy to                   2
+                                                              ance, σn = hH 2 in − hHi2n , can be computed and used
+those obtained with the Ritz variational method.              in relation with several lower bound theories. However,
+   Most recently, a different approach has been intro-        until recently, all lower bound theories returned numeri-
+duced by Pollak and Martinazzo applicable for Coulom-         cal values that were several orders of magnitude less accu-
+bic potentials, which was successfully used to compute        rate than the upper bound obtained in a similar computa-
+lower bounds to the energy levels of hydrogen [54], and       tional setup; hence, the practical utility of the computed
+the two-electron helium and the three-electron lithium        lower bounds remained limited.
+atoms [55]. This work presents a further development             The recently formulated Pollak–Martinazzo (PM)
+and application of the method based on the use of explic-     lower bound theory addresses this problem by construct-
+itly correlated Gaussian basis sets. We report algorithmic    ing a special matrix used in conjunction with the Cauchy
+and computational strategies and present numerical re-        interlacing theorem. According to the interlacing theo-
+sults for lower bounds to the (ground and excited state)      rem, which can be derived from the Courant–Fisher the-
+energies of the helium, lithium, and beryllium atoms with     orem [59], if the eigenvalues of an n× n Hermitian matrix
+a relative precision comparable to the corresponding up-      A are given in ascending order as a1 ≤ a2 ≤ . . . ≤ an−1 ≤
+per bound obtained in the same series of computations.        an , and the eigenvalues of its (n − 1) × (n − 1) principal
+                                                              submatrix B are b1 ≤ b2 ≤ . . . ≤ bn−2 ≤ bn−1 , then
+                                                              a1 ≤ b1 ≤ a2 ≤ b2 ≤ . . . ≤ an−1 ≤ bn−1 ≤ an . This theo-
+          II.     LOWER BOUND THEORY                          rem is used to obtain lower bounds to the eigenvalues of
+                                                              B as follows. The matrix B with dimension L = n − 1
+  Schrödinger’s formulation of the non-relativistic          is substituted with the diagonal Hamiltonian matrix ob-
+Hamiltonian of atoms with a fixed nucleus of charge num-      tained by diagonalizing the L × L Hamiltonian matrix,
+ber Z is written in Hartree atomic units as                   Eq. (4), with eigenvalues denoted in an ascending order
+                                                                   (L)
+                     N        N X N        N                  as λj .
+                  1X         X       1    X  Z
+         H =−           ∆i +            −       .      (1)       Then, a “big” [(L + 1) × (L + 1)]-dimensional matrix
+                  2 i=1             r
+                             i=1 j>i ij
+                                             r
+                                          i=1 i               is defined, motivated by the matrix A in the previous
+                                                              paragraph, as [54]
+with ri denoting the distance of the ith electron from the                  (L)                            (L)
+                                                                                                                          
+nucleus, rij denoting the distance of the ith electron from                  λ1      0 ... 0               σ1
+                                                                                     (L)                    (L)
+the jth one, and ∆i is the kinetic energy operator for the                  0 λ2 . . . 0
+                                                                           
+                                                                                                           σ2
+                                                                                                                          
+                                                                                                                          
+ith electron. The nucleus is assumed to be stationary,                      .        .. . .                 ..           
+                                                                            .
+                                                                            .         .     . 0              .
+                                                                                                                          
+with infinite mass, located at the origin of the spatial        KL (ε) = 
+                                                                                                                          
+                                                                                                                           ,
+                                                                            0                  (L)         (L)
+coordinate system. A central branch of molecular physics                             0 . . . λL            σL             
+                                                                                                                        2 
+                                                                                                                         
+revolves about the computation of stationary states of H
+                                                                                                                     
+                                                                                                                 (L)
+                                                                                                         L     σk        
+by (numerical) solution of the eigenvalue equation                          (L) (L)            (L)
+                                                                                                         X
+                                                                             σ1 σ2 . . . σL ε +
+                                                                                                                          
+                                                                                                                (L)
+                                                                                                         k=1 λk − ε
+                Hψn = εn ψn ,   n = 1, 2, . . . .      (2)                                                                  (5)
+                                                                                                                        3
+
+        (L)                                       (L)
+where λn labels the nth Ritz eigenvalue and σn is the          operators, which can also be generalized for molecular
+associated standard deviation. We refer to the matrix          computations.
+KL (ε) as the PM matrix with parameter ε.                        In this work, trial functions corresponding to the S
+  By construction, the parameter ε is an eigenvalue of         ground-state symmetries of the helium, lithium, and
+the PM matrix. The remaining eigenvalues of the matrix         beryllium atoms are expressed as anti-symmetrized (A)
+are the L solutions of the polynomial equation                 products of φ spatial and χ spin functions
+
+                    L                                                 fi (r, σ) = A{φL,ML (r, Ai )χS,MS (σ, ϑi )} .   (7)
+                    X            σk2
+               1=                            .          (6)    χS,MS (σ, ϑi ) corresponds to the two-, three-, and four-
+                          (λk − ε) (x − λk )
+                    k=1                                        electron spin functions coupled to spin states with to-
+                                                               tal spin quantum numbers (S, MS ) = (1, 0) for helium
+They are denoted in ascending order as xj (j = 1, . . . , L)
+                                                               and beryllium and to (2, 0) for lithium. The total spin
+and have the important property that xj (ε) is a mono-
+                                                               functions for lithium and beryllium correspond to a two-
+tonically increasing function of the parameter ε.
+                                                               dimensional spin space, which is parametrized by one
+   Suppose that we choose ε to equal the unknown ground
+                                                               free parameter (θi ) [63]. We used ECGs as spatial ba-
+state energy denoted as ε1 . According to Cauchy’s in-
+                                                               sis functions corresponding to (L, ML ) = (0, 0) orbital
+terlacing theorem, the eigenvalues xk of the KL (ε) ma-
+                                                               momentum quantum numbers (suppressed in the rest of
+trix are interlaced by the Ritz eigenvalues λk as follows:
+        (L)             (L)            (L)                     the paper),
+ε1 ≤ λ1 ≤ x1 ≤ λ2 ≤ . . . ≤ λL ≤ xL . Then, if
+                                                                                               T
+we have a lower bound for x1 and compute from Eq. (6)                          φ(r, Ai ) = e−r (Ai ⊗I3 )r ,           (8)
+the value of ε that would give the same value of x1 , then
+due to the monotonicity property this value of ε would         centered at the origin (where the nucleus is fixed) and r ∈
+necessarily be a lower bound to the ground state energy.       R3N collects the electronic coordinates. The Ai ∈ RN ×N
+If the basis set used is “good” in the sense that both λ1
+                                                         (L)   positive-definite, symmetric matrix determines the width
+       (L)                                                     of the Gaussian and the correlation length of the parti-
+and λ2 are not too far from the exact eigenvalues ε1           cles, and is determined by optimization of some appro-
+and ε2 , then, barring special circumstances such as de-       priate target function.
+scribed below for the He atom, one finds that x1 ≥ ε2 ,           All computations were performed using a computer
+so that bounding x1 from below by a lower bound to the         program named QUANTEN (QUANTum mechanical de-
+excited state energy gives a lower bound to the ground         scription of electrons and atomic nuclei) and developed
+state energy. Since the eigenvalues of the PM matrix are       by the Budapest group. QUANTEN has a (stochas-
+not very sensitive to the precise value of x1 used, this       tic and deterministic) variational engine and an ex-
+leads to accurate lower bounds, as shown below.                tensive ECG library with recent applications includ-
+   This procedure may then be continued. For example,          ing non-adiabatic, pre-Born–Oppenheimer, perturbative,
+    (L)
+if λ3 is also not too far from the exact eigenvalue ε3         and variational relativistic computations [65–74]. It can
+then x2 will be larger than ε3 , so that replacing it with a   be efficiently run with double precision arithmetic, but
+lower bound to ε3 and finding the two lowest eigenvalues       a quadruple precision mode is also available. The first
+of the PM equation, yields lower bounds to the ground          implementation of the H 2 integrals and assembling the
+and first excited state energies. This procedure may then      variance computation in QUANTEN, which was recently
+be continued for the next excited state, etc.                  reported for two- and three-electron atoms [55,75], is fur-
+                                                               ther developed and extended to four (and, in general, N )
+                                                               particle systems in the present work.
+ III. COMPUTATIONAL SETUP WITH AN
+EXPLICITLY CORRELATED GAUSSIAN BASIS
+                                                               A.   Strategy for converging the PM lower bound to
+   Explicitly correlated Gaussian (ECG) functions [60–                              the energy
+64] are commonly used as a spatial basis for atomic and
+molecular problems; however, unlike orthogonal polyno-            Atomic PM lower bounds have been reported for the
+mials, they do not provide uniform coverage of space by        helium and lithium ground states using the computa-
+simply increasing the polynomial order. ECGs can be            tional setup described above [55]. Although, the PM
+powerfully used in relation with parametrization by opti-      bounds were tighter than the Weinstein, Temple, or
+mization (minimization) of some appropriate target func-       Lehmann bounds obtained with the same basis set [55],
+tional. (Regarding nodeless harmonic oscillator functions      even the best PM bound was (at least) three orders of
+used as a basis, see Ref. [63].) The parametrization of        magnitude less precise (a relative precision of 0.55 ppm
+ECGs with respect to minimization of the energy func-          for helium and 4.0 ppm for lithium was achieved), than
+tional is a powerful means of obtaining and systemati-         the corresponding upper bound (with a relative precision
+cally improving energy upper bounds. While ECGs fail           of 0.000 17 ppm for helium and 0.002 ppm for lithium).
+to satisfy the cusp condition [65], they have general, an-        The natural question arises: How can we improve
+alytic N -particle integrals for most physically relevant      the convergence of the PM bounds? The plausible idea
+                                                                                                                         4
+
+of fine-tuning the ECG basis parametrization based on          energy minimization condition (and the variational prin-
+a simple PM energy ensuremaximization condition was            ciple for Hamiltonians bounded from below).
+found to be impractical in Ref. [55]. If one is not careful,      The same procedure can be repeated for the first- (nth)
+then a simple minded application of the PM method may          excited state (even long-lived states embedded in the con-
+lead to energy values which are higher rather than lower       tinuum [69] in combination with a stabilization-like pro-
+than the true eigenvalue under study.                          cedure). In this fashion, separate near-optimal basis sets
+   To better understand the conditions for which the PM        for separate states can be straightforwardly generated.
+method leads to lower bounds, it is necessary to consider      One could then try and merge the basis sets optimized
+that all lower bound theories based on the variances of        for the ground and for the first-excited states, but this
+the Hamiltonian are only valid under certain conditions.       procedure would result in a gigantic basis and, more im-
+These conditions are typically connected to the quality        portantly, near-linear dependency problems in the finite
+of the variances and the ε parameter. When the upper           precision arithmetic used for the computations.
+bounds are “well behaved,” in the sense that the λj − εj          Instead, we have implemented a multi-state procedure
+distance may be considered as small, one may expand the        in a single computation as follows. The usual basis gen-
+PM equation, Eq. (6), to leading order in the distance to      eration and refinement using the energy minimization
+find [54]                                                      condition for the ground state is implemented up to a
+                                                               certain number of basis functions. This number is de-
+                                   2
+                                  σj+1                         termined based on the convergence of the Ritz ground-
+  xj (ε) − εj+1 ≃ λj+1 − εj+1 −        (λj − εj ) ≥ 0 . (9)    state energy. This results in the first “block” of our basis
+                                   σj2
+                                                               set. The computation is then continued with the genera-
+This relation implies that the left-hand side of the equa-     tion and refinement of additional basis functions (second
+tion will be positive if the ratio of the variances of the     block of the basis set), for which the energy minimiza-
+(j + 1)th to the jth state is sufficiently small. This sug-    tion condition for the second state (first-excited state)
+gests that if we are interested, for example, in a high-       was implemented. We have regularly refined (using the
+quality lower bound to the ground-state energy, and we         Powell method) the entire basis set, one function after the
+already have a fairly good description of the ground-state     other, by using the energy minimization condition for the
+upper bound, then we should continue improving not the         ground-state energy for functions belonging to the first
+ground but the first-excited state’s description, i.e., con-   basis block, and the energy minimization condition for
+tinue with the minimization of the first-excited-state en-     the second state for functions belonging to the second
+ergy and associated reduction of its variance. This is the     basis block.
+core idea for the computational developments presented            The repeated full-basis refinement cycles allow us to re-
+in this paper. Furthermore, Eq. (9) will also be used to       lax functions in the first block (optimized to the ground
+rationalize some further observations regarding the nu-        state) while the ground-state energy is also (partly) de-
+merical results [sensitivity of the computed lower bounds      scribed by the second-block functions (optimized to the
+to the ε parameter of the PM matrix, Eq. (5), and pos-         first-excited state). Therefore, small deviations from a
+sible failure of obtaining a lower bound].                     monotonic decrease of the energy may occur upon en-
+   The implementation of the core idea, i.e., improvement      largement of the basis set. For sufficiently large basis
+of the description of excited states to have a better lower    sets and with further, extended optimizations these small
+bound for the ground state, was not readily available in       deviations from monotonicity can be smoothed out.
+the existing computational setup. Although ECG basis              By construction, the procedure generates a basis set
+sets generated based on the energy minimization condi-         which is (near) optimal for both the ground and the
+tion for a selected state provide a very compact represen-     first-excited states, and the linear–dependency problem is
+tation, they do not guarantee a high-quality description       automatically avoided (a new basis function that would
+of other states (unlike a set of orthogonal polynomials,       have a too large overlap with the existing basis set is
+for which increasing the number of functions, i.e., the        discarded or “weighted down” with a “penalty” correc-
+polynomial order, automatically ensures more complete          tion to the value of the energy functional). Furthermore,
+coverage of the space, and, hence, improved convergence        the procedure can be straightforwardly extended to addi-
+of excited-state energies).                                    tional states, and thus, applicable also beyond the ground
+                                                               state.
+
+1.   Implementation of the multi-state energy minimization
+           strategy in an ECG-based procedure                  2.   Numerical demonstration of the multi-state optimization
+                                                                            strategy for lithium and beryllium
+   A usual energy minimization procedure, e.g., for the
+ground state, is initiated by random basis generation and         The computational strategy described above has been
+selection [63], which is followed by repeated refinement       implemented in QUANTEN. It is highlighted for the case
+cycles of the already existing basis set, for which we use     of lithium in Fig. 1 (see also Table I). The computations
+the Powell method [76]. Both steps are based on the            are more expensive for beryllium, so for this case, we
+                                                                                                                               5
+
+       −1
+                                                                   basis block (white region in the figure), we see a signifi-
+       −2
+                                                                   cant improvement for the ground-state lower bound, and
+       −3
+       −4
+                                                                   the first-excited state lower bound also improves (lower
+       −5                                                          part of the figure), in parallel with the improvement of
+∆λj
+
+
+
+       −6                                                          the first- and second-excited-state upper bounds (upper
+       −7                                                          part of the figure).
+       −8   ∆λ1
+                                                                      As can be seen in the figure, the optimization for one
+       −9   ∆λ2                                                    state does not necessarily guarantee the monotonic im-
+      −10   ∆λ3                                                    provement of the ground and other states; however, any
+      −10   ∆ε1                                                    increase in a state energy can be minimized by applying
+       −9   ∆ε2
+                                                                   subsequent refinement cycles to the already generated
+       −8
+                                                                   basis set. The figure also shows the generation and op-
+       −7
+                                                                   timization of a third basis block (gray-shaded area), in
+∆εj
+
+
+
+
+       −6
+       −5
+                                                                   which the basis functions are optimized using the energy
+       −4                                                          minimization condition for the second-excited state.
+       −3                                                             The resulting best upper and lower bound values ob-
+       −2                                                          tained for the lithium atom corresponding to a total
+       −1                                                          basis size of L = 2175 are collected in Table I. While
+                   500          1000         1500        2000      previous PM computations carried out for the lithium
+                                       L                           atom ground state [55] (with a single basis block) already
+                                                                   improved upon the Lehmann bound obtained using a
+FIG. 1. Upper and lower bound gaps [Eq. (10)] for the lithium      Hylleraas basis [53], the present PM lower bounds signif-
+atom with respect to the εref,j reference energies taken from      icantly outperform both. The lower bounds are at most
+Ref. [77]. The first, second, and third basis blocks with L ∈      one order of magnitude worse than the upper bounds.
+[1, 980], (980, 1700], and (1700, 2175] basis indexes, in short
+                                                                   This may be improved upon if one has a better estimate
+[1:980:1700:2175], were optimized according to minimization
+of the ground (yellow), the first- (white), and the second-        for the excited state energies as discussed in further de-
+excited state (gray) energies. (See also Table I.)                 tail below. At this point it suffices to say that the values
+                                                                   used as estimates for the excited state energies upon im-
+                                                                   plementing the PM equations are rather conservative.
+report only the final results (Tables II and III). Unex-              As might be expected, the ground-state lower bound
+pectedly, helium turned out to be a very special case, for
+which the strategy does not work (the condition x1 ≥ ε2
+fails), and this can be rationalized on the basis of Eq. (9)
+as explained in the last paragraphs of this section.               TABLE I. Results for the lithium atom. Tabulation of lower-
+   As a measure of the quality of the lower-bound energy           and upper-bound energies, εj,− and λj , respectively, in units
+for a given basis set, we compare the relative upper and           of Eh , resulting from multi-state optimization with three
+                                                                   blocks (with basis sizes [1:980:1700:2175], cf. Fig. 1). The
+lower bound gaps defined as
+                                                                   relevant variances are also given in units of Eh2 . The rela-
+              ∆λj = log10 (|λj − εref,j |/εref,j )                 tive deviation from the εref,j reference energy adapted from
+                                                            (10)   Ref. [77] is shown in parentheses in ppb (parts per billion).
+              ∆εj = log10 (|εj,− − εref,j |/εref,j ) ,             The PM parameter in Eq. (5) was ε−                  −8
+                                                                                                       2 = εref,2 −5·10   Eh and
+                                                                    −              −7
+                                                                   ε3 = εref,3 − 10 Eh for obtaining the lower bounds for the
+where εref,j is a reference value (expected to be very close       ground and first excited states, respectively (see also Fig. 2
+to the exact value and available from the literature for           and corresponding text).
+the computed examples), λj and εj,− are the computed
+upper and lower bounds for the jth state (j = 1, 2, . . .),        Ground state
+respectively. (We note that ε−                                     ε1,−                   −7.478 060 364                   (5.3)
+                                j is used in Tables I–IV to        εref,1                 −7.478 060 324 [77]
+label the estimated lower bounds used in the PM equa-
+                                                                   λ1                     −7.478 060 316                   (1.0)
+tion.) If the gap ratio,                                           First excited state
+                                                                   ε2,−                   −7.354 098 569                   (20.1)
+                         ηj = ∆εj /∆λj ,                    (11)
+                                                                   εref,2                 −7.354 098 421 [77]
+                                                                   λ2                     −7.354 098 404                   (2.4)
+approaches one, we may say that the lower (and upper)
+                                                                   Second excited state
+bound computation is useful in terms of bracketing the
+                                                                   εref,3                 −7.318 530 846 [77]
+exact energy.                                                      λ3                     −7.318 530 751                   (12.9)
+   In Fig. 1, showcasing our computation for lithium, the          Variances
+performance of the various energy estimates in the yel-            σ12                    0.158 934 586
+low region is comparable to the best gap ratio achieved            σ22                    0.225 395 309
+in Ref. [55]. Then, we continue with the multi-state opti-         σ32                    0.265 772 122
+mization procedure. During the generation of the second
+                                                                                                                                  6
+
+is more accurate than the first excited state lower bound
+                                                                     TABLE III. Results for the beryllium atom: first-excited
+and the same ordering of accuracy is true for the upper
+                                                                     state. Tabulation of lower- and upper-bound energies, εj,−
+bounds. The plateauing of the ground-state lower bound               and λj , respectively, in units of Eh resulting from multi-
+for L ≥ 1500 reflects the plateauing of the ground-state             state optimization with three blocks (with basis set sizes
+upper bound. The ground-state lower bound will improve               [1:2000:4000:4500]). The relevant variances are also given in
+as the PM eigenvalue x1 converges to the first excited               units of Eh2 . The relative deviation from the εref,j reference
+state energy. As seen from Eq. (9), for this to occur                energy [78] is shown in parentheses in ppb (parts per billion).
+one needs an improvement of the upper bound. Since                   The PM parameter in Eq. (5) was ε−   3 = εref,3 − 10
+                                                                                                                         −6
+                                                                                                                             Eh (see
+this does not happen, the lower bound reaches a plateau              also Fig. 3 and corresponding text).
+value. The same occurs for the first excited state lower             First-excited state
+bound.                                                               ε2,−                 −14.418 248 205                    (543)
+   Similarly good results are obtained with multi-state              εref,2               −14.418 240 364 [78]
+optimization for the ground- and first-excited states of             λ2                   −14.418 238 971                     (97)
+the beryllium atom (Tables II and III). The multi-state              Second excited state
+optimization strategy was essential to arrive at good                εref,3               −14.370 087 938 [78]
+lower-bounds also for beryllium. In this case, the qual-             λ3                   −14.370 062 140                    (1795)
+ity of the ground-state lower bound is comparable to the             Variances
+Ritz upper bound while it is somewhat worse, a factor of             σ22                  0.698 028 906
+≃ 6, for the excited state, This reflects to some extent             σ32                  5.389 904 253
+the lower bound values used for the excited states when
+implementing the PM equation.
+                                                                     calculation. The critical reader might comment that ob-
+TABLE II. Results for the beryllium atom: ground state.
+                                                                     taining a tight lower bound which is based on knowledge
+Tabulation of lower- and upper-bound energies, εj,− and λj ,         of a different tight lower bound is problematic. Hence, it
+respectively, in units of Eh resulting from multi-state opti-        is necessary to address the “stability” of the results with
+mization with two blocks (with basis set sizes [1:2000:4500]).       respect to the precise choice of this value. The PM results
+The relevant variances are also given in units of Eh2 . The rela-    obtained in previous computations reported in Refs. [54]
+tive deviation from the εref,j reference energy given in Ref. [78]   and [55] have been found to be relatively insensitive to ε.
+is shown in parentheses in ppb (parts per billion). The PM              In this work, we repeated the PM computations for
+parameter in Eq. (5) was ε− 2 = εref,2 −10
+                                           −7
+                                              Eh (see also Fig. 3    the largest basis set results of lithium and beryllium (Ta-
+and corresponding text).                                             bles I and II) using various ε parameters. Figures 2 and 3
+Ground state                                                         present the lower bound gap defined with respect to the
+ε1,−                     −14.667 356 917                     (28)    Ritz eigenvalue
+εref,1                   −14.667 356 507 [78]
+λ1                       −14.667 356 191                     (22)                   δεj = log10 (|εj,− − λj |/λj ) ,           (12)
+First excited state
+εref,2                   −14.418 240 364 [78]                        which is defined analogously to ∆εj in Eq. (10), but
+λ2                       −14.418 239 479                     (61)    free from the knowledge of an “external” reference value,
+Variances                                                            εref,j .  The gap for the (estimated) ε−   j parameter in
+σ12                      0.506 745 221                               Eq. (5)—which is a lower bound to the respective ex-
+σ22                      0.698 028 906                               cited state—is defined with respect to the reference value
+                                                                     exactly the same way as the lower bound gap in Eq. (10):
+
+                                                                                 ∆ε−            −
+                                                                                                                   
+                                                                                    j = log10 |εj − εref,j |/εref,j .      (13)
+ B.   Stability and sensitivity of the results to the ε               In Fig. 2, the red and blue lines show the ground-
+             parameter of the PM matrix                              and first-excited-state PM lower bound gaps, δεj , re-
+                                                                     spectively, plotted with respect to the lower-bound gap
+   The PM lower-bound computation (similarly to Tem-                 ∆ε−j+1 , whereas the black line shows the (orders of mag-
+ple’s bound or other lower-bound methods) requires some              nitude worse) gap for the Temple lower bound, defined
+knowledge about the higher-energy state(s). This infor-              as
+mation (estimate) is encoded in the ε parameter of the
+PM matrix, [Eq. (5)]: for the computation of a lower                                                      σ12
+                                                                                      εTemple
+                                                                                       1,−    = λ1 −           .               (14)
+bound to the nth eigenvalue, the ε value in the PM ma-                                                 ε−
+                                                                                                        2 − λ1
+trix must be a lower estimate to the (n + 1)th energy
+eigenvalue.                                                          As can be seen in Figs. 2 and 3, the PM lower bounds are
+   The computed lower-bound results (in Tables I–IV)                 sensitive to the precision of the lower estimate to the jth
+have been reported with a specific ε value (estimated                energy (ε−                 −
+                                                                               j = εref,j − ∆εj is the parameter used in the
+from a known precise reference value) used in the PM                 PM matrix) while the Temple lower bound is not, due
+                                                                                                                                 7
+
+
+        0                                                                0
+
+
+
+       −2                                                               −2
+
+
+
+       −4                                                               −4
+δεj
+
+
+
+
+                                                                 δεj
+       −6                                                               −6
+
+
+
+       −8                                                               −8
+                                PM: δε1 vs. ∆ε2
+                                               −
+
+                                                                                                                 −
+                                PM: δε2 vs. ∆ε3                                                  PM: δε1 vs. ∆ε2
+                                               −
+
+                                                                                                                −
+                             Temple: δε1 vs. ∆ε2                                              Temple: δε1 vs. ∆ε2
+                                               −
+
+      −10                                                              −10
+         −10        −8       −6       −4       −2        0                −10       −8        −6        −4        −2         0
+                                    −                                                                −
+                                  ∆εj+1                                                            ∆εj+1
+
+
+FIG. 2. Sensitivity of the PM ground- (red) and first-excited    FIG. 3. Sensitivity of the PM ground-state lower-bound gap
+(blue) state lower-bound gap [Eq. (12)] for the lithium atom     [Eq. (12)] for the beryllium atom at a basis size of L = 4500
+at a basis size of L = 2175 (cf. Fig. 1) with respect to the     (2000 states for the ground and 2500 for the first-excited state,
+precision of the ε PM parameter used in Eq. (5) given in         (cf. Table II) with respect to the precision of the ε PM pa-
+Eq. (13). The ground-state Temple gap is also shown (black).     rameter used in Eq. (5) given in Eq. (13). The ground-state
+The ratios of the variances are σ22 /σ12 = 1.42 and σ32 /σ22 =   Temple gap is also shown (black). The ratio of the variances
+1.18.                                                            is σ22 /σ12 = 1.37.
+
+
+to its poor quality. In the ∆ε−   j range used to compute
+the data reported in Tables I–III, the functions in Figs. 2      in the limit of a large basis set, were larger than the
+and 3 are nearly linear, i.e., the precision of the PM lower     known ground-state energy. What went awry?
+bound is determined by the precision of the excited-state           This is related to the use of a correlated Gaussian
+estimate used in the PM matrix. This observation can             basis set rather than an orthogonal polynomial basis.
+be rationalized on the basis of Eq. (9). In contrast to          We observed in convergence figures (similar to Fig. 1)
+the results presented in Refs. [54] and [55], the ratio of       that the upper bounds (Ritz eigenvalues) to the first-
+             2
+variances σj+1   /σj2 is of the order of unity, due to the       and second-excited states, optimized in the second and
+optimization of the excited states, and the accuracy of the      third basis blocks, converged faster than the ground-state
+(j + 1)th excited state Ritz eigenvalue is much improved,        eigenvalue. As may be then reasoned from Eq. (9), this
+leading to the linear dependence.                                causes the right-hand side of the equation to be negative,
+   How then does one know the correct value of ε to be           that is, the eigenvalue x1 is no longer greater than the
+used in the lower bound calculation? The strategy we             first excited state energy. Using the first excited state
+employed was to use a value that is substantially lower          energy in the PM equation will then naturally no longer
+than the accuracy expected from the convergence proper-          give a lower bound.
+ties of the relevant Ritz eigenvalue. These are the values          It can also be understood that this behavior is unique
+reported in Tables I–III. The high accuracy of the re-           to the helium atom, which is a two-electron system. The
+sulting lower bounds demonstrates that this strategy is          ground state is dominated by a 1s2 configuration, the
+robust and that the linear dependence is not really a se-        first-excited state is 1s2s, the second-excited state is
+rious problem.                                                   1s3s, etc. The correlation of the electrons, which is de-
+                                                                 scribed increasingly more accurately during the course of
+                                                                 the variational computation, is less important for excited
+                                                                 states, than for the ground state, and hence their Ritz
+            1.   The special case of the helium atom             eigenvalues for the excited states converge faster than
+                                                                 for the ground state.
+  We applied the multi-state optimization strategy also             Does this mean that one cannot get meaningful and
+for the helium atom. When applied naively, the PM                accurate lower bounds for the He atom using correlated
+equation gave values for the ground-state energy which,          Gaussian basis sets? Not necessarily. If one forces the ba-
+                                                                                                                              8
+
+                                                                    clusions can be drawn:
+TABLE IV. Lower and upper bounds for the He atom energy
+levels, in Eh , computed in this work for the ground, first-, and      • The multi-state optimization of ECG bases pro-
+second-excited states using L = 510 ECG basis functions.
+The relative deviation from the reference energies [41,79] is
+                                                                         vides a systematic and robust improvement of the
+shown in parentheses in parts per billion (ppb). The PM                  low-lying eigenvalues.
+matrix parameters used in Eq. (5) were ε−   i = εref,i − 2 · 10
+                                                               −9
+
+Eh for both i = 2 and 3. The variances are in units of Eh2 .           • The optimization of higher lying states does not
+                                                                         affect the already converged states adversely.
+Ground state                                                           • The optimization of the energy of the (n+1)th state
+ε1,−                    −2.903 724 379                     (0.7)         improves the quality of the lower bound to the nth
+εref,1                  −2.903 724 377 [41]
+                                                                         state.
+λ1                      −2.903 724 376                     (0.3)
+First excited state
+ε2,−                    −2.145 974 048                     (0.9)       • The PM theory is able to provide lower bounds
+εref,2                  −2.145 974 046 [79]                              with ppb relative precision for the energy levels of
+λ2                      −2.145 974 045                     (0.5)         few-electron systems.
+Second excited state
+εref,3                  −2.061 271 990 [79]                            The presented computational procedure and numeri-
+λ3                      −2.061 271 989                     (0.4)    cal results are for non-relativistic energies. Relativistic
+Variances                                                           and leading-order quantum electrodynamic effects have
+σ12                     0.013 300 747                               been traditionally accounted for as perturbative correc-
+σ22                     0.129 998 619                               tions to the non-relativistic energy, e. g., [70]. The iden-
+σ32                     0.121 216 647                               tification of a many-particle relativistic wave equation
+                                                                    based on relativistic quantum electrodynamics (QED)
+                                                                    is more challenging. Most recently, it became possible
+sis set so that the excited-state eigenvalues are not better        (for two particles) to start out from the Bethe–Salpeter
+than the ground-state level, one may expect the method              QED wave equation, exploit that interactions in atoms
+to work. This is demonstrated in Table IV, where us-                and molecules are dominantly instantaneous, and arrive
+ing the known excited-state energy values, we can ensure            at an eigenvalue equation for a no-pair Dirac–Coulomb–
+that the accuracy of all three levels is similar. However,          Breit Hamiltonian [80]. This Hamiltonian appears to
+this does not answer the question as to how would it be             be bounded from below, and robust variational proce-
+possible, without the knowledge of the numerically ex-              dures could be developed to compute its eigenvalues,
+act values, to ensure that the PM equation leads to a               which have an α fine-structure constant dependence that
+lower bound. Fortunately, for larger atoms, the problem             is in agreement with the known α orders of the well-
+does not exist, and as we showed, it is straightforward             established perturbative procedures [71–74].
+to obtain high-quality lower bounds for the Li and Be                  This theoretical approach provides variational ensur-
+atoms.                                                              erelativistic upper bounds (including also some of the
+                                                                    so-called “non-radiative” QED corrections of the per-
+                                                                    turbative framework), and (with further development to
+        IV.    SUMMARY AND DISCUSSION                               many-particle systems), it will be relevant to ask for en-
+                                                                    surerelativistic lower bounds in a spirit similar to this
+                                                                    work.
+   A multi-state optimization strategy is developed to
+systematically converge the Pollak–Martinazzo energy
+lower bound with an explicitly correlated Gaussian basis
+set. Lower bounds to the ground- and first-excited state                           ACKNOWLEDGMENTS
+energies of the lithium and beryllium atoms are com-
+puted. The resulting lower bounds are the most precise                Financial support of the European Research Council
+to date, and their relative precision is comparable to that         through a Starting Grant (No. 851421) is gratefully ac-
+of the energy upper bound in the same basis.                        knowledged. This work has also been graciously sup-
+   In view of the performance of the multi-state optimiza-          ported by the Ben May Center for Chemical Theory and
+tion and the PM lower bound theory, the following con-              Computation at the Weizmann Institute of Science.
+
+
+
+
+ [1] E. H. Lieb, The Stability of Matter and Quantum Elec-               Mathematics No. 76 (American Mathematical Society,
+     trodynamics, Milan Jour. Math. 71, 199 (2004).                      2007).
+ [2] B. Simon and F. Gesztesy, eds., Spectral Theory and             [3] G. Temple, The theory of Rayleigh’s prin-
+     Mathematical Physics: A Festschrift in Honor of Barry               ciple   as    applied    to    continuous    systems,
+     Simon’s 60th Birthday, Proceedings of Symposia in Pure              Proc. Math. Phys. Eng. Sci. 119, 276 (1928).
+                                                                                                                                     9
+
+ [4] D.     H.     Weinstein,     Modified      Ritz    Method,           ate Problems for Eigenvalues: Theory and Ramifications,
+     Proc. Natl. Acad. Sci. U.S.A. 20, 529 (1934).                        Vol. 89 (Elsevier Science, 1972).
+ [5] A. F. Stevenson, On the Lower Bounds of We-                     [29] N. Aronszajn, Approximation methods for eigenvalues of
+     instein and Romberg in Quantum Mechanics,                            completely continuous symmetric operators, in Proceed-
+     Phys. Rev. 53, 199 (1938).                                           ings of the Symposium on Spectral Theory and Differen-
+ [6] A. F. Stevenson and M. F. Crawford, A Lower Limit for                tial Problems (Oklahoma: Stillwater, 1951) pp. 179–202.
+     the Theoretical Energy of the Normal State of Helium,           [30] J. S. Sims and R. C. Whitten, Upper and lower bounds to
+     Phys. Rev. 54, 375 (1938).                                           atomic and molecular properties. i. be-sequence oscillator
+ [7] T. Kato, On the Upper and Lower Bounds of Eigenvalues,               strengths (dipole-length formulation) for the 1s2 2s21 s −
+     J. Phys. Soc. Jpn. 4, 334 (1949).                                    1s2 2s2p1 p transition, Phys. Rev. A 8, 2220 (1973).
+ [8] T. Kato, Upper and Lower Bounds of Eigenvalues,                 [31] J. S. Sims and J. R. Rumble, Upper and lower bounds to
+     Phys. Rev. 77, 413 (1950).                                           atomic and molecular properties. ii. electric polarizabili-
+ [9] G. Temple, The Accuracy of Rayleigh’s Method of Cal-                 ties of four-electron atoms by a lower-bound procedure,
+     culating the Natural Frequencies of Vibrating Systems,               Phys. Rev. A 8, 2231 (1973).
+     Proc. Math. Phys. Eng. Sci. 211, 204 (1952).                    [32] J. S. Sims, S. A. Hagstrom, and J. R. Rumble, Upper
+[10] L. M. Delves, On the Temple lower bound for eigenvalues,             and lower bounds to atomic and molecular properties. iii.
+     J. Phys. A 5, 1123 (1972).                                           lithium oscillator strengths for various 2 s−2 p transitions,
+[11] H. Kleindienst and W. Altmann, I. Lineare                            Phys. Rev. A 13, 242 (1976).
+     Fehlerminimisierung Ein          Verfahren zur Eigen-           [33] J. S. Sims, S. A. Hagstrom, and J. R. Rumble, Upper
+     wertberechnung           bei       Schrödinger-Operatoren,          and lower bounds to atomic and molecular properties.
+     Int. J. Quantum Chem. 10, 873 (1976).                                iv. electric polarizabilities of three-electron atoms by a
+[12] E. M. Harrell, Generalizations of Temple’s Inequality,               lower-bound procedure, Phys. Rev. A 14, 576 (1976).
+     Proc. Am. Math. Soc. 69, 271 (1978).                            [34] M. G. Marmorino, Upper and lower bounds to atomic
+[13] M. Cohen and T. Feldmann, A generalisation of Temple’s               radial position moments, J. Math. Chem. 58, 88 (2020).
+     lower bound to eigenvalues, J. Phys. B 12, 2771 (1979).         [35] E.         Pollak,        An         Improved          Lower
+[14] M. Marmorino, Equivalence of Two Lower Bound Meth-                   Bound         to      the       Ground-State         Energy,
+     ods, J. Math. Chem. 31, 197 (2002).                                  J. Chem. Theory Comput. 15, 1498 (2019).
+[15] M. Marmorino and P. Gupta, Surpassing the Temple                [36] E. Pollak, A Tight Lower Bound to the Ground-State
+     Lower Bound, J. Math. Chem. 35, 189 (2004).                          Energy, J. Chem. Theory Comput. 15, 4079 (2019).
+[16] H. Kleindienst and D. Hoppe, A nonadia-                         [37] R. Martinazzo and E. Pollak, Lower bounds to eigenval-
+     batic lower bound calculation of H+           2   and D+  2,         ues of the Schrödinger equation by solution of a 90-y chal-
+     Theoret. Chim. Acta 70, 221 (1986).                                  lenge, Proc. Natl. Acad. Sci. U.S.A. 117, 16181 (2020).
+[17] F. W. King, Lower bound for the nonrelativis-                   [38] E. Pollak and R. Martinazzo, Self-consistent
+     tic ground state energy of the lithium atom,                         theory      of     lower     bounds      for     eigenvalues,
+     J. Chem. Phys. 102, 8053 (1995).                                     J. Chem. Phys. 152, 244110 (2020).
+[18] M. G. Marmorino, A. Almayouf, T. Krause, and                    [39] M. Ronto and E. Pollak, Upper and lower bounds for
+     D. Le, Optimization of the Temple lower bound,                       tunneling splittings in a symmetric double-well potential,
+     J. Math. Chem. 50, 833 (2012).                                       RSC Adv. 10, 34681 (2020).
+[19] N.     J.    Lehmann,       Beiträge    zur    numerischen     [40] M. Ronto, E. Pollak, and R. Martinazzo, Compari-
+     Lösung         linearer       Eigenwertprobleme           I,        son of an improved self-consistent lower bound the-
+     J. Appl. Math. Mech. 29, 341 (1949).                                 ory with Lehmann’s method for low-lying eigenvalues,
+[20] N.     J.    Lehmann,       Beiträge    zur    numerischen          Sci. Rep. 11, 23450 (2021).
+     Lösung        linearer        Eigenwertprobleme          II,   [41] H. Nakashima and H. Nakatsuji, How Accurately
+     J. Appl. Math. Mech. 30, 1 (1950).                                   Does the Free Complement Wave Function of a
+[21] C. Beattie, Harmonic Ritz and Lehmann bounds, Elec-                  Helium Atom Satisfy the Schrödinger Equation?,
+     tron. Trans. Numer. Anal. 7, 18 (1998).                              Phys. Rev. Lett. 101, 240406 (2008).
+[22] P.-O.     Löwdin,    Studies     in   perturbation     the-    [42] N. W. Bazley, Lower Bounds for Eigenvalues with Appli-
+     ory:          Part     VII.     Localized     perturbation,          cation to the Helium Atom, Phys. Rev. 120, 144 (1960).
+     J. Mol. Spectrosc. 14, 119 (1964).                              [43] N. W. Bazley and D. W. Fox, Lower Bounds
+[23] P.-O. Löwdin, Studies in Perturbation Theory. XI. Lower             for     Eigenvalues      of     Schrödinger’s     Equation,
+     Bounds to Energy Eigenvalues, Ground State, and Ex-                  Phys. Rev. 124, 483 (1961).
+     cited States, J. Chem. Phys. 43, S175 (1965).                   [44] N. W. Bazley and D. W. Fox, Improvement of
+[24] P.-O. Löwdin, Studies in Perturbation Theory. X. Lower              Bounds to Eigenvalues of Operators of the Form T*T,
+     Bounds to Energy Eigenvalues in Perturbation-Theory                  J. Res. Natl. Bur. Stand. Sec. B , 173 (1964).
+     Ground State, Phys. Rev. 139, A357 (1965).                      [45] J. G. Gay, A Lower Bound Procedure for Energy Eigen-
+[25] A. Scrinzi, Lower bounds to the binding energies of tdµ,             values, Phys. Rev. 135, A1220 (1964).
+     Phys. Rev. A 45, 7787 (1992).                                   [46] W. H. Miller, New Equation for Lower Bounds to
+[26] Á. Szabados and Z. Tóth, Löwdin’s bracketing function             Eigenvalues with Application to the Helium Atom,
+     revisited, J. Math. Chem. 52, 2210 (2014).                           J. Chem. Phys. 42, 4305 (1965).
+[27] Z. Tóth and Á. Szabados, Energy error bars in                 [47] F. Weinhold, Lower bounds to expectation values,
+     direct configuration interaction iteration sequence,                 J. Phys. A 1, 305 (1968).
+     J. Chem. Phys. 143, 084112 (2015).                              [48] R. N. Hill, Tight lower bounds to eigenvalues of the
+[28] A. Weinstein and W. Stenger, Methods of Intermedi-                   Schrödinger equation, J. Math. Phys. 21, 2182 (1980).
+                                                                     [49] M.     G.    Marmorino,       Alternatives     to    Bazley’s
+                                                                                                                           10
+
+     special     choice     for    eigenvalue    lower    bounds,      tions and rovibrational states of 4 He+     2    (X 2 Σ+ u ),
+     J. Math. Chem. 43, 966 (2008).                                    J. Chem. Phys. 149, 194112 (2018).
+[50] M.     G.     Marmorino,        Comparison      and    union [67] D. Ferenc and E. Mátyus, Non-adiabatic mass cor-
+     of    the     Temple       and    Bazley    lower    bounds,      rection for excited states of molecular hydrogen: Im-
+     J. Math. Chem. 51, 2062 (2013).                                   provement for the outer-well H H̄ 1 Σ+    g term values,
+[51] M. G. Marmorino, An exactly soluble base problem for              J. Chem. Phys. 151, 094101 (2019).
+     atomic systems, J. Math. Chem. 27, 31 (2000).                [68] E. Mátyus, Pre-Born–Oppenheimer molecular structure
+[52] M. G. Marmorino, Eigenvalue lower bounds with Baz-                theory, Mol. Phys. 117, 590 (2019).
+     ley’s special choice of an infinite-dimensional subspace,    [69] D. Ferenc and E. Mátyus, Computation of rovibronic res-
+     J. Math. Chem. 49, 1572 (2011).                                   onances of molecular hydrogen: EF 1 Σ+  g inner-well rota-
+[53] A. Lüchow and H. Kleindienst, Accurate upper and                 tional states, Phys. Rev. A 100, 020501(R) (2019).
+     lower bounds to the 2 S states of the lithium atom,          [70] D. Ferenc, V. I. Korobov, and E. Mátyus, Nona-
+     Int. J. Quantum Chem. 51, 211 (1994).                             diabatic, relativistic, and leading-order QED correc-
+                                                                                                                     +          +
+[54] E.      Pollak       and       R.     Martinazzo,     Lower       tions for rovibrational intervals of 4 He2 (X 2 Σu ),
+     Bounds             for          Coulombic           Systems,      Phys. Rev. Lett. 125, 213001 (2020).
+     J. Chem. Theory Comput. 17, 1535 (2021).                     [71] P. Jeszenszki, D. Ferenc, and E. Mátyus, All-order explic-
+[55] R. T. Ireland, P. Jeszenszki, E. Mátyus, R. Martinazzo,          itly correlated relativistic computations for atoms and
+     M. Ronto, and E. Pollak, Lower Bounds for Nonrelativis-           molecules, J. Chem. Phys. 154, 224110 (2021).
+     tic Atomic Energies, ACS Phys. Chem. Au 2, 23 (2022).        [72] P. Jeszenszki,       D. Ferenc, and E. Mátyus,
+[56] W. Ritz, Über eine neue Methode zur Lösung gewisser             Variational      Dirac–Coulomb        explicitly      corre-
+     Variationsprobleme der mathematischen Physik.,                    lated computations for atoms and molecules,
+     J. Reine Angew. Math. 135, 1 (1909).                              J. Chem. Phys. 156, 084111 (2022).
+[57] J. K. L. MacDonald, Successive Approxima-                    [73] D. Ferenc, P. Jeszenszki, and E. Mátyus, On
+     tions by the Rayleigh-Ritz Variation Method,                      the Breit interaction in an explicitly corre-
+     Phys. Rev. 43, 830 (1933).                                        lated     variational      Dirac–Coulomb        framework,
+[58] Y. Saad, Iterative Methods for Sparse Linear Systems              J. Chem. Phys. 156, 084110 (2022).
+     (Society for Industrial and Applied Mathematics, 2003).      [74] D. Ferenc, P. Jeszenszki, and E. Mátyus, Vari-
+[59] S.-G.       Hwang,         Cauchy’s      Interlace     Theo-      ational versus perturbative relativistic energies for
+     rem     for    Eigenvalues       of  Hermitian     Matrices,      small and light atomic and molecular systems,
+     Am. Math. Mon. 111, 157 (2004).                                   J. Chem. Phys. 157, 094113 (2022).
+[60] S. F. Boys and M. V. Wilkes, The integral for-               [75] R.    T.    Ireland,    Integrals  for    lower     bounds
+     mulae for the variational solution of the molecular               to the exact energy, OTDK research report,
+     many-electron wave equation in terms of Gaus-                     http://hdl.handle.net/10831/57773 (2021).
+     sian functions with direct electronic correlation,           [76] M. J. D. Powell, The NEWUOA software for
+     Proc. Math. Phys. Eng. Sci. 258, 402 (1960).                      unconstrained      optimization    without      derivatives,
+[61] K. Singer, The use of Gaussian (exponential                       in Large-Scale Nonlinear Optimization, edited by
+     quadratic) wave functions in molecular problems -                 G. Di Pillo and M. Roma (Springer US, Boston, MA,
+     I. General formulae for the evaluation of integrals,              2006) pp. 255–297.
+     Proc. Math. Phys. Eng. Sci. 258, 412 (1960).                 [77] L. M. Wang, Z.-C. Yan, H. X. Qiao, and G. W. F.
+[62] B. Jeziorski and K. Szalewicz, High-accuracy Compton              Drake, Variational energies and the fermi contact term
+     profile of molecular hydrogen from explicitly correlated          for the low-lying states of lithium: Basis-set complete-
+     Gaussian wave function, Phys. Rev. A 19, 2360 (1979).             ness, Phys. Rev. A 85, 052513 (2012).
+[63] Y.           Suzuki            and         K.         Varga, [78] I. Hornyák, L. Adamowicz, and S. Bubin, Ground
+     Stochastic Variational Approach to Quantum-Mechanical Few-Body           excited 1 S states of the beryllium atom,
+                                                                       andProblems
+     (Springer-Verlag, Berlin, 1998).                                  Phys. Rev. A 100, 032504 (2019).
+[64] J. Mitroy, S. Bubin, W. Horiuchi, Y. Suzuki, L. Adamow-      [79] G. Drake, High precision calculations for helium, in
+     icz, W. Cencek, K. Szalewicz, J. Komasa, D. Blume, and            Springer Handbook of Atomic, Molecular, and Optical Physics,
+     K. Varga, Theory and application of explicitly correlated         edited by G. Drake (Springer New York, New York, NY,
+     Gaussians, Rev. Mod. Phys. 85, 693 (2013).                        2006) pp. 199–219.
+[65] P. Jeszenszki, R. T. Ireland, D. Ferenc, and                 [80] E. Mátyus, D. Ferenc, P. Jeszenszki, and A. Margócsy,
+     E. Mátyus, On the inclusion of cusp effects in ex-               The Bethe–Salpeter QED wave equation for bound-state
+     pectation values with explicitly correlated Gaussians,            computations of atoms and molecules, arXiv:2211.02389
+     Int. J. Quant. Chem. 122, e26819 (2022).                          [physics.chem-ph] 10.48550/arXiv.2211.02389 (2022).
+[66] E. Mátyus, Non-adiabatic mass-correction func-
+

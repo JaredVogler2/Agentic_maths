@@ -43,10 +43,10 @@ re-checked; S2 claims 2,529,012 at tol 1e-5, unverified).
   50-digit Newton). Reproduces feasibility and cost of 8 MINLPLib reference designs including shamir 419,000 and hanoi
   6,109,620.9 (F02); rejects 3 fosspoly1 points that sit 5-7 m below the head bounds (F03).
 - `work/A1_oa_micp/oa_solve.py`: exact MICP (Fenchel-Young content/co-content constraint, cf. S1) with tangent outer
-  approximation in HiGHS + no-good cuts. Shamir: relaxation bound 383,000 → 410,000 after 5 iterations, ~60-75 s per
-  MILP on one thread (F04). The aggregated convex constraint gives a weak LP relaxation; this route is not competitive.
-- `work/A1_oa_micp/fp1_root_bound.py`: one OA relaxation of fosspoly1, result in F04 (valid but uncertified bound;
-  far weaker than 27,269.65 or not finished — see F04).
+  approximation in HiGHS + no-good cuts. Shamir: relaxation bound 383,000 → 418,000 after 16 MILPs (1,283 s, one thread), known
+  optimum 419,000 not reached (F04). The aggregated convex constraint gives a weak LP relaxation; this route is not competitive.
+- `work/A1_oa_micp/fp1_root_bound.py`: one OA relaxation of fosspoly1, 1,200 s: HiGHS dual bound 25,670.64, valid as a
+  relaxation but uncertified and below S1's 27,269.65 and MINLPLib's SCIP 26,582.04 (F04).
 Pilots are exploratory, never results.
 
 ## 4. Scores (0–5)
@@ -54,7 +54,7 @@ Pilots are exploratory, never results.
 |---|---|---|
 | Novelty opportunity | 3 | foss_poly_1 and modena still open on 2026-10-04 (F01) but pescara is already closed in MINLPLib and UB work is active (S2 2026). |
 | Significance if correct | 3 | Closing a library instance is a table entry the community tracks (MINLPLib open instances), but S1 poses it only implicitly ("cannot be solved ... days", S1 §7.1), not as a named open problem. |
-| Agent comparative advantage | 2 | 2 cores and HiGHS vs S1's 2-day 36-core Gurobi runs; our OA pilot needs ~70 s per MILP on the 8-pipe shamir (F04). |
+| Agent comparative advantage | 2 | 2 cores and HiGHS vs S1's 2-day 36-core Gurobi runs; our OA pilot did not close the 8-pipe shamir in 21 minutes (F04). |
 | Verification strength | 3 | UBs verify in about a second with an exact-ish checker (F02); LBs need B&B certificates (VIPR-style) that do not exist for MINLP at this size. |
 | Compute feasibility | 1 | Strong solvers left 4-34% gaps after days (S1 Table 2); HiGHS is weaker. |
 | Data accessibility | 5 | MINLPLib CC-BY 4.0 files for all eight instances downloaded (F02). |

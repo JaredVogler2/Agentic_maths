@@ -29,7 +29,7 @@ needs strong global B&B (days of Gurobi on 36 cores left 4-34% gaps). See `lead.
 | F01 | `PARTIAL_PRIOR_ART` | pescara closed in MINLPLib; foss_poly_1 and modena open; bound table |
 | F02 | `REPRODUCED_BASELINE` | independent checker confirms 8 reference designs (shamir 419,000, hanoi 6,109,620.9, ...) |
 | F03 | `OBSERVED_PATTERN` | absolute-tolerance artefacts give sub-lower-bound fosspoly1 "solutions" |
-| F04 | `EXPERIMENTAL_SIGNAL` | HiGHS OA pilot: shamir bound 383,000 → 410,000 in 5 iterations, ~70 s each |
+| F04 | `EXPERIMENTAL_SIGNAL` | HiGHS OA pilot: shamir bound 383,000 → 418,000 in 16 MILPs (419,000 not reached); fosspoly1 bound 25,670.64 |
 
 ## Next gate
 Parked (deep_dive.md §5). Reopen triggers: a stronger solver route, or the owner choosing the benchmark-audit reframe.
