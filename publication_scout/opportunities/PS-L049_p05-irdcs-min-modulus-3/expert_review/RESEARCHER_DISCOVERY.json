@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "opportunity_id": "PS-L049",
-  "status": "seeded_current_public_sources",
+  "status": "first_wave_selected",
   "review_package_version": "v0.1-review",
   "search_profile": {
     "exact_objects": [
@@ -30,5 +30,8 @@
   "minimum_send_score": 65,
   "candidate_file": "RESEARCHER_CANDIDATES.json",
   "last_researched_on": "2026-10-04",
-  "next_action": "expand to 8-12 candidates, re-check the top current public contact sources, run rank_candidates.py, ledger-check the top 3-5, then create one-recipient personalized Titan queue items after the private P05 review repository is available"
+  "next_action": "Private review repository/link + Titan activation are the remaining gates. Then generate individualized one-recipient queue items for SELECTED_REVIEWERS.json and send after a final CONTACT_LEDGER re-check.",
+  "selected_reviewer_file": "SELECTED_REVIEWERS.json",
+  "send_eligible_current": 3,
+  "held_for_contact_reverification": 2
 }
