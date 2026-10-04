@@ -222,3 +222,6 @@ miss (the P05 audit found MPS 2009 cited once in Semantic Scholar and zero times
    while long agents run, and checkpoint at natural breakpoints, not at every hook.
 7. **Never pass the owner's account e-mail to external APIs** (an agent used it once as Unpaywall's `email` parameter on
    2026-10-03). Agent prompts that do web searches should say to use a placeholder.
+
+## 2026-10-04 (tnc5k0): rigorous-numerics openness gates
+A certified μ(Z³) ≤ 4.73191 (PS-L045) passed the agent's openness gate but collided with MacDonald et al. 2000 (μ < 4.7114), found by the red team. For connective-constant and growth-constant bounds, also search the J. Phys. A series/enumeration papers of the Guttmann group and their abstracts for "rigorous upper bound"; the rigorous-method lineage (Alm, Pönitz–Tittmann, Couronné) does not cite all of them.

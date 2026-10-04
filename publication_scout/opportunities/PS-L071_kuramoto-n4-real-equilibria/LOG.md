@@ -52,3 +52,6 @@ negative results), commits, CI runs, and what is next.
   gives 17/17 OK, and the minimal checker rerun exits 0. arXiv:2603.05673 brings no new collision (already in the audit).
 - All claims SURVIVE. No corrections; level 7 unchanged. Report: red_team/REDTEAM_2026-10-03c_partC.md; code:
   red_team/rt_2026-10-03c/.
+
+## 2026-10-04 (claude/jolly-faraday-tnc5k0, orchestrator)
+CI: `.github/workflows/ps-l071-publication.yml` ran green on GitHub (run 37165915448, commit `d2ca44ae`, push event). C6 satisfied on that commit; level stays 7 because level 8 (owner bibliographic checks T1/T2/T4) cannot be skipped. A later run (37167401494, merge commit `3bde2e24`) was in progress when this entry was written; see the daily report.

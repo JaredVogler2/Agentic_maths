@@ -55,3 +55,5 @@ findings/F02, F04 certificate_params.json + exact_count.out + independent_checks
 | 2026-10-03 | 4 → 5 | independent reconstruction from the parameter file only (Singular vdim, PARI polsturm, msolve; no A3 code) |
 | 2026-10-03 | 5 → 6 | mechanism stated precisely: blow-up count #real = 5 + n_A + n_B + n_C, exact-count confirmed in 4 scaling regimes; integer family F08 (work/A4_mechanism/) |
 | 2026-10-03 | 6 → 7 | certificate adequate for a finite claim (§11: exact checker, 3 further independent methods, negative controls) + statement-fidelity check done (red_team/STATEMENT_FIDELITY_2026-10-03.md) |
+
+**CI gate (C6), 2026-10-04:** green on GitHub, run 37165915448 at `d2ca44ae` (PS_L071 publication verification). Level 9 becomes available once level 8 (owner T1/T2/T4) is met.
