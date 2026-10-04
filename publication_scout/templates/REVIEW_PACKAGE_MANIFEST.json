@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "opportunity_id": "PS-L000",
+  "title": "Claim title",
+  "source_repo": "JaredVogler2/Agentic_maths",
+  "source_commit": "<frozen commit SHA>",
+  "package_version": "v0.1-review",
+  "intended_external_repo": "JaredVogler2/review-PS-L000-short-slug",
+  "visibility": "private",
+  "headline_label": "EXPERT_REVIEW_READY",
+  "include": [
+    {"source": "path/in/source/repo.md", "dest": "manuscript/source.md"}
+  ],
+  "exclude_patterns": [
+    "prompts/",
+    "publication_scout/CONTACT_LEDGER.csv",
+    "**/*secret*",
+    "**/*token*"
+  ],
+  "required_root_files": [
+    "README.md",
+    "REVIEW_GUIDE.md",
+    "RESEARCH_PROVENANCE.md"
+  ],
+  "checks": [
+    "all include paths resolve at source_commit",
+    "no file outside allow-list exported",
+    "verification command succeeds",
+    "package manifest hashes generated"
+  ]
+}
