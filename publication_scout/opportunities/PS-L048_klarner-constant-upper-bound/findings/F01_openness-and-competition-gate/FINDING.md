@@ -35,3 +35,10 @@ claude/jolly-faraday-koc9k0, 2026-10-04, autonomous run. Private.
 
 ## Promotion
 Not promoted.
+
+## Red team
+RT01 (`red_team/RT01_20261004.md`, 2026-10-04): label supported. Independent collision search with different terms (arXiv API abs:polyominoes
+newest, au:"Bui Vuong", "growth constant" AND "upper bound"; web searches; Bui polyiamond TeX 2510.06806v2) found no
+collision; arXiv:2511.00461 still has only v1/v2. Bui's FU Berlin homepage and klarner-recur.pdf now redirect (302)
+and the cmup.fc.up.pt seminar page "New bounds on Klarner's constant" returned HTTP 500: both unread (gap). Note:
+4.5238 is itself an unrefereed preprint; the best peer-reviewed bound is 4.5252 (Barequet-Shalah).

@@ -15,8 +15,10 @@ Bui's dominating recurrences start from n = 1; feeding them exact occurrence cou
 threshold while keeping a seconds-checkable rational certificate. See `lead.md`.
 
 ## Where things stand
-F04: certified λ ≤ 4.4980 (N = 18 exact initial terms in Bui's 17-type system), conditional on Bui's Lemma 'full';
-independent exact checker + 9/9 negative controls. Prior art: Bui 4.5238, Barequet–Shalah 4.5252.
+F04: certified λ ≤ 4.4980 (N = 18 exact initial terms in Bui's 17-type system); F06: λ ≤ 4.4922 (N = 20); both
+conditional on Bui's Lemma 'full' (unrefereed hand proof, checked for n ≤ 20). Red team RT01: SURVIVES_WITH_CORRECTIONS
+(argument re-derived, counts n ≤ 18 reproduced by a second enumerator, checker bug C1 fixed, 11/11 negative controls).
+Prior art: Bui 4.5238 (preprint), Barequet–Shalah 4.5252 (refereed).
 
 ## Findings
 | finding | label | one-line claim |
@@ -25,7 +27,9 @@ independent exact checker + 9/9 negative controls. Prior art: Bui 4.5238, Barequ
 | F02 | REPRODUCED_BASELINE | 2+2√2, 4.63, 4.5238 reproduced exactly; A001168 n ≤ 18 reproduced |
 | F03 | VERIFIED_FINITE_RESULT | Bui's inequalities hold for all n ≤ 18 (468 instances) |
 | F04 | PROOF_DRAFT | exact initial terms (N = 18) certify λ ≤ 4.4980 (conditional on Bui's lemma) |
-| F05 | OBSERVED_PATTERN | bound still falls ~0.003 per extra exact term at N = 18 |
+| F05 | OBSERVED_PATTERN | bound still falls ~0.003 per extra exact term (confirmed at N = 19, 20) |
+| F06 | PROOF_DRAFT | N = 20 exact initial terms certify λ ≤ 4.4922 (conditional on Bui's lemma) |
 
 ## Next gate
-Red team F04, independent counts for n = 13..18, then N ≥ 20 counts (TM counter) aiming at a certificate ≤ 4.49.
+Line-by-line read of Bui's Lemma 'full' appendix; second-algorithm counts for n = 19, 20; N ≥ 22 and a certificate
+≤ 4.487 (falsifiable, see STATUS.md).

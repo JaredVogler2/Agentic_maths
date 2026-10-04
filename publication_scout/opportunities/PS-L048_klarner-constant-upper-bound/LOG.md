@@ -10,3 +10,15 @@
   (N = 14), conditional on Bui's Lemma 'full'; F05 trend ~0.003 per extra term. Decision GO (ladder 3).
 - Commits / CI: none by this agent (orchestrator commits).
 - Next: red team F04 (argument + counts), second-algorithm counts for n = 13..18, TM counter for N ≥ 20.
+
+## 2026-10-04 (claude/jolly-faraday-koc9k0, 04:21 UTC run — red-team integration)
+- Did: integrated RT01 (`red_team/RT01_20261004.md`, verdict SURVIVES_WITH_CORRECTIONS). Fixed C1 in
+  `verification/check_cert.py` (removed `sympy.nsimplify`; exact Rational -> Fraction with assertion; old version
+  `check_cert_v1_preC1.py.txt`, old outputs `*_preC1.out`). Re-ran: discovery N = 18 and N = 14 (4.5100) outputs
+  byte-identical before/after (376/0, 300/0); N = 14 (4.5096) 300/0; RT01 alternative N = 18 cert CRASH before ->
+  PASS after; RT01 N = 20 cert PASS 414/0. Negative controls extended 9 -> 11 (slack-scale), 11/11 rejected for
+  N = 14 and N = 18. Integrator count check: N = 20 cert counts = discovery counts (306/306) and splitting
+  identities n <= 20 (100/100). C2 timing corrected (F05, deep_dive, ledger). Added F06 (λ ≤ 4.4922, N = 20,
+  PROOF_DRAFT). Red-team notes added to F01-F05. No label downgrades.
+- Decision: GO (ladder 3, secondary). Commits: none by this agent.
+- Next: line-by-line read of Bui's Lemma 'full' appendix; second-algorithm counts n = 19, 20; N ≥ 22.

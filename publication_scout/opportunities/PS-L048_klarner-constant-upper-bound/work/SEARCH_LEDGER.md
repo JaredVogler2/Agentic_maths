@@ -10,3 +10,4 @@
 
 Dead / not yet tried: new hand-derived neighbourhood types (needs human-checkable decompositions); transfer-matrix
 counting of marked-pattern occurrences (next step); applying exact initial terms to a larger neighbourhood system.
+| 2026-10-04 | (integrator) RT01 C2 correction | - | RT01's rt_enum.c did n <= 20 in 12.8 min on each of 2 cores; the 2.5 h estimate above applies only to redel_hist.c |

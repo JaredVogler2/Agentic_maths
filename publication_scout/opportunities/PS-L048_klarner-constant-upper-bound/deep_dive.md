@@ -50,7 +50,7 @@ the author. Not a heavily AI-targeted list; §5 park rule (3+ AI-credited result
 | Significance | 3 | A certified improvement of the best upper bound on a classical constant (Bui 2025/2026 abstract calls 4.5238 an improvement of the "state-of-the-art"); not a named open question, incremental (0.026). |
 | Comparative advantage | 4 | Exact enumeration / transfer-matrix counting at scale plus exact certificates is precisely agent work (levers 2, 3, 1); F04 took one work block. |
 | Verification strength | 4 | Rational certificate checked in seconds by an independent checker; counts cross-checked (OEIS, second algorithm n <= 12); remaining dependency on Bui's hand lemma. |
-| Compute feasibility | 4 | N = 18 in 11 core-minutes; N = 20 about 2.5 h with the current code; a TM counter would reach N ~ 30 on 4 CPUs (estimate). |
+| Compute feasibility | 4 | N = 18 in 11 core-minutes; N = 20 in 2 x 12.8 core-minutes with RT01's enumerator (corrected after RT01 C2); a TM counter would reach N ~ 30 on 4 CPUs (estimate). |
 | Data accessibility | 5 | Everything synthetic / public (arXiv, OEIS). |
 | Time to first falsifiable result | 5 | Done in this run (F04). |
 | Path to minimum publishable unit | 3 | A short note "exact initial terms in convolution systems" with a bound well below 4.50 is plausible; at 4.498 it is thin. |
@@ -75,3 +75,21 @@ bound below the best published one (4.4980 < 4.5238, conditional on Bui's lemma)
 runs should be short and decisive.
 
 Kill criteria (pre-registered 2026-10-04): see STATUS.md (K1-K4).
+
+## 6. Red team and integration (2026-10-04)
+RT01 (`red_team/RT01_20261004.md`): **SURVIVES_WITH_CORRECTIONS.** The F04 argument (steps 1-4) was re-derived on
+paper and is correct; a second, differently rooted enumerator reproduced all 306 counts for n <= 18; the 4.4980 boundary
+was reproduced independently (4.4979 fails); Lemma 'full' holds for n = 2..20; no literature collision.
+Corrections applied by the integrator: C1 (the checker's `nsimplify` could silently alter rationals) fixed — `ev()`
+now uses exact Rational substitution with an `is_Rational` assertion; all certificates re-checked (discovery
+N = 18 / N = 14 outputs byte-identical to before; an alternative N = 18 certificate that crashed before now passes);
+negative controls extended to 11 (two at slack scale), 11/11 rejected. C2 timing corrected. New finding F06: certified
+λ <= 4.4922 at N = 20 (two checkers; n = 19, 20 counts single-implementation). Score changes: verification strength
+stays 4 (two independent checkers and enumerators now, but the hand lemma remains); compute feasibility stays 4.
+
+## 7. Final decision
+**GO** (ladder 3, recommended role: secondary). Reason: the certified improvement survived an adversarial red team
+with only a verifier-hygiene correction, and extended to λ <= 4.4922 (N = 20) exactly as F05 predicted. Remaining
+blockers are well-defined and cheap: an independent line-by-line read of Bui's Lemma 'full' appendix and a second count
+for n = 19, 20; then push N >= 22. Competition with Bui remains the dominant risk, so runs should stay short.
+Kill criteria K1-K4 unchanged (STATUS.md).

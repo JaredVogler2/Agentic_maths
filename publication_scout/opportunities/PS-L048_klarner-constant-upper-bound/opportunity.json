@@ -13,7 +13,7 @@
   "created": "2026-10-04",
   "updated": "2026-10-04",
   "origin": "lead",
-  "next_gate": "Red team F04 (argument steps 1-4 and counts) plus a second-algorithm count for n=13..18; then counts to N>=20 and a certificate <= 4.49 (falsifiable: float threshold at N=20 must be < 4.4925).",
+  "next_gate": "(a) Independent line-by-line read of Bui's Lemma 'full' appendix (case analysis); (b) second-algorithm count of N_T(19), N_T(20); (c) counts to N>=22 and a certificate <= 4.4870 (falsifiable: if the float threshold at N=22 is not below 4.4870, the ~0.0029/term trend of F05 is wrong).",
   "canonical_paths": [],
   "findings": [
     {
@@ -55,6 +55,14 @@
       "label": "OBSERVED_PATTERN",
       "date": "2026-10-04",
       "path": "findings/F05_bound-vs-depth-trend/FINDING.md"
+    },
+    {
+      "id": "F06",
+      "slug": "certified-bound-4p4922-n20",
+      "title": "With N=20 exact initial terms: certified lambda <= 4.4922 (conditional on Bui's Lemma 'full'; n=19,20 counts single-implementation)",
+      "label": "PROOF_DRAFT",
+      "date": "2026-10-04",
+      "path": "findings/F06_certified-bound-4p4922-n20/FINDING.md"
     }
   ]
 }

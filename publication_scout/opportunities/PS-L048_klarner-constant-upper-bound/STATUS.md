@@ -28,16 +28,25 @@ K4 after 3 more runs the method cannot certify ≤ 4.48 -> PARK (thin note only;
 **High-ceiling budget and milestones:** n/a.
 
 **High-value signal (brief §9.6):** 2026-10-04, F04 (certified λ ≤ 4.4980 below published 4.5238, conditional on
-Bui's Lemma 'full'). Next milestone: red team of F04 (argument + counts) and an algorithm-level independent count
-for n = 13..18, then push N.
+Bui's Lemma 'full'); F06 (N = 20: certified λ ≤ 4.4922, same condition).
+
+**Red team RT01 (2026-10-04, `red_team/RT01_20261004.md`): SURVIVES_WITH_CORRECTIONS.** K2 not triggered: the
+F04 argument was re-derived on paper and found correct; all 306 counts (n ≤ 18) were reproduced by a second,
+differently rooted enumerator; 4.4980 was independently re-certified (4.4979 fails). K3 not triggered: Lemma 'full'
+holds for n = 2..20 (323 instances). K1 not triggered: no collision found. Corrections applied: C1 checker bug
+(nsimplify in `check_cert.py`) fixed and all certificates re-checked (before/after in F04); C2 timing corrected (F05);
+F06 added. No label downgrades.
 
 **Evidence so far:** `work/A0_reproduce/`, `work/A1_initial_terms/` (systems.py, threshold.py, explore_N.py,
 make_cert.py, cert_*.json), `work/A2_enum/` (redel_hist.c, patterns.py, check_lemmas.py, hist14/18.txt);
 `verification/check_cert.py` (+ outputs), `negative_controls.py` (+ outputs), `indep_counts.py` (+ outputs),
-`A001168_bfile.txt`, `manifest.sha256`. All agent-written in one session: correlated verification.
+`A001168_bfile.txt`, `manifest.sha256`. All agent-written in one session: correlated verification (partly decorrelated by RT01's from-scratch code in
+`verification/rt01/`).
 
-**Next gate:** red team F04; independent count n = 13..18 (different algorithm, e.g. column transfer matrix or
-C set-growth); then N = 20-24 counts -> certificate ≤ 4.49 (falsifiable: float threshold at N = 20 must be < 4.4925).
+**Next gate:** (a) independent line-by-line read of Bui's Lemma 'full' appendix (case analysis) — the only
+remaining hand-proof dependency; (b) second-algorithm counts for n = 19, 20; (c) counts to N ≥ 22 and a certificate
+≤ 4.487. Falsifiable: if the float threshold at N = 22 is not below 4.4870, the ~0.0029/term trend (F05) is wrong.
+(The previous gate "threshold at N = 20 < 4.4925" was tested by RT01 and passed: 4.4922 certified.)
 
 **Human-only items:** whether/when to contact Bui (§3.4: no contact without owner approval).
 
@@ -47,3 +56,4 @@ C set-growth); then N = 20-24 counts -> certificate ≤ 4.49 (falsifiable: float
 | 2026-10-04 | 0 → 1 | openness confirmed (F01) |
 | 2026-10-04 | 1 → 2 | Bui's bounds and A001168 reproduced (F02, F03) |
 | 2026-10-04 | 2 → 3 | certified new signal λ ≤ 4.4980 (F04) |
+| 2026-10-04 | 3 → 3 | RT01 survives with corrections; C1 fixed; F06 (λ ≤ 4.4922, N = 20) added |

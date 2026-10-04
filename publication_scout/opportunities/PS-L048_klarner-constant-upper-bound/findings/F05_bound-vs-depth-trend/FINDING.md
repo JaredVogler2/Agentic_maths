@@ -20,11 +20,17 @@ Novelty class: observation (not a result).
 ## Caveats and open questions
 Extrapolation is not evidence: the limit as N -> infinity of this system is unknown and certainly >= lambda;
 Bui's open Question asks whether richer neighbourhood systems converge to lambda. Pushing N to 25-30 needs a
-transfer-matrix counter for polyominoes with a marked local pattern (Redelmeier at N = 19 is about 40 min, N = 20
-about 2.5 h on one core).
+transfer-matrix counter for polyominoes with a marked local pattern. (Corrected after RT01 C2: the discovery
+enumerator would need about 40 min at N = 19 and 2.5 h at N = 20 on one core, but RT01's enumerator did n <= 20 in
+12.8 min on each of 2 cores, so N = 20 is cheap; N ~ 22 is feasible with Redelmeier, beyond needs TM.)
 
 ## Provenance
 claude/jolly-faraday-koc9k0, 2026-10-04. Private.
 
 ## Promotion
 Not promoted.
+
+## Red team
+RT01 (`red_team/RT01_20261004.md`, 2026-10-04): label supported. The pre-registered falsifiable prediction "float threshold at N = 20
+< 4.4925" was tested and NOT falsified: certified points N = 19: lambda <= 4.4951 (4.4950 fails) and N = 20:
+lambda <= 4.4922 (4.4921 fails), i.e. about 0.0029 per extra term for 18->19 and 19->20. C2 (timing) corrected above.

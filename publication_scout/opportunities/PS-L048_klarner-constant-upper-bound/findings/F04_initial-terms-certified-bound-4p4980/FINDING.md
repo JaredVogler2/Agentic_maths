@@ -42,15 +42,20 @@ checked exactly), `cert_N18_B4.4980.json`, `cert_N14_B4.5100.json`, `cert_N14_B4
 `work/A2_enum/hist18.txt` (sha256 in `verification/manifest.sha256`).
 
 ## Verification
-* `verification/check_cert.py`: independent exact checker; re-transcribes the 17 GF equations as printed in the paper,
+* `verification/check_cert.py`: independent exact checker (exact after the RT01 C1 fix, see Red team below); re-transcribes the 17 GF equations as printed in the paper,
   parses them with sympy, recomputes Q_S by symbolic expansion, checks (i), (ii) for all 17 types, re-checks Bui's
   inequalities on the supplied counts for n <= N, A(n) against the OEIS b-file and A(n) <= G(n): 376 conditions,
   0 failures for N = 18 (`check_cert_N18_B4.4980.out`); 300 for N = 14.
-* Negative controls (`verification/negative_controls.py`): 9/9 mutated certificates rejected (zeta raised to 1/4.49;
-  a value lowered by 1e-6 for G, F, U, P, Z; a count changed; A(6) off by one), for both N = 14 and N = 18.
-* Counts: two algorithms agree for n <= 12; n = 13..18 single implementation + OEIS A(n) + identities (F03).
-* Correlated: all code agent-written in one session; no human or red-team review yet.
-Not checked: the step-3/4 argument by a second reader; Bui's Lemma 'full' for n > 18 (it is a hand proof).
+* Negative controls (`verification/negative_controls.py`): 11/11 mutated certificates rejected for both N = 14 and
+  N = 18 (zeta raised to 1/4.49; a value lowered by 1e-6 for G, F, U, P, Z; a count changed; A(6) off by one; plus,
+  added after RT01, two slack-scale controls: zeta raised by a relative 1e-11 and all values lowered by a relative
+  1e-10, each rejected by failed conditions, not by a crash).
+* Counts: two independent enumerators agree on all 306 counts for n <= 18 (RT01); see F03.
+* The step 1-4 argument was re-derived on paper by the red team (RT01) and found correct.
+* RT01 independently reproduced the boundary: its own generator certifies 4.4980 and fails at 4.4979 for N = 18;
+  its own pure-Fraction checker accepts the discovery N = 18 and N = 14 certificates.
+Not checked: Bui's Lemma 'full' beyond n = 20 (it is a hand proof; the appendix case analysis has not been read
+line by line by anyone here).
 
 ## Novelty
 Searched (2026-10-04): arXiv API (Klarner; polyomino AND growth; polyominoes AND "upper bound"; author Bui; author
@@ -73,3 +78,22 @@ Private.
 
 ## Promotion
 Not promoted. Candidate minimum publishable unit only if pushed further (F05) and after red team.
+
+## Red team
+RT01 (`red_team/RT01_20261004.md`, 2026-10-04): SURVIVES_WITH_CORRECTIONS; label stays `PROOF_DRAFT` (not to be upgraded until Bui's
+Lemma 'full' appendix gets an independent line-by-line read).
+* **C1 (verifier bug, fixed).** `check_cert.py` `ev()` passed exact rationals through `sympy.nsimplify`, which can
+  replace a rational by a nearby "simpler" number (RT01: `nsimplify(Rational(5*10**30+7, 3*10**29+11))` -> 50/3), so
+  the checker was not guaranteed exact. Fix (integrator, 2026-10-04): `ev()` now substitutes sympy Rationals, expands,
+  asserts the result `is_Rational`, and converts `p/q` straight to `Fraction`. Old version kept as
+  `verification/check_cert_v1_preC1.py.txt`.
+  Before/after:
+  - discovery N = 18 (4.4980): before PASS 376/0 -> after PASS 376/0, output byte-identical
+    (`check_cert_N18_B4.4980_preC1.out` vs `check_cert_N18_B4.4980.out`);
+  - discovery N = 14 (4.5100): before PASS 300/0 -> after PASS 300/0, byte-identical; N = 14 (4.5096): after PASS 300/0;
+  - RT01 alternative N = 18 certificate (same bound, different v): before CRASH (an evaluation became the radical
+    `5*2**(211/652)*...`, `check_cert_rtN18_alt_preC1.out`) -> after PASS 376/0 (`check_cert_rtN18_alt_postC1.out`);
+  - negative controls: before 9/9 -> after 11/11 rejected for N = 14 and N = 18 (two slack-scale controls added).
+  So the discovery's PASS was exact (as RT01 found by instrumentation), and the checker is now exact by construction.
+* Counts for n <= 18 confirmed by a second, differently rooted enumerator (306/306).
+* N = 19, 20 extensions are recorded in F05 and F06.

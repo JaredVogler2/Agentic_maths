@@ -38,7 +38,11 @@ assert sorted(v)==sorted(names) and all(len(cnt[k])==N for k in names)
 P={k: sum(sp.Integer(cnt[k][n-1])*zeta**n for n in range(1,N+1)) for k in names}
 nchecks=0; fails=0
 def ev(expr,val,zv):
-    return Fr(str(sp.nsimplify(expr.subs({**{syms[k]:sp.Rational(val[k].numerator,val[k].denominator) for k in names}, zeta:sp.Rational(zv.numerator,zv.denominator)})))) 
+    # C1 fix (RT01, 2026-10-04): no nsimplify. Substituting sympy Rationals into a polynomial yields an exact
+    # sympy Rational; we assert that and convert numerator/denominator directly to Fraction.
+    r=sp.expand(expr.subs({**{syms[k]:sp.Rational(val[k].numerator,val[k].denominator) for k in names}, zeta:sp.Rational(zv.numerator,zv.denominator)}))
+    assert r.is_Rational, ("non-rational evaluation", r)
+    return Fr(int(r.p),int(r.q))
 for k in names:
     full=sp.Poly(sp.expand(rhs[k].subs({syms[j]:P[j] for j in names})),zeta)
     co={m[0]:c for m,c in zip(full.monoms(),full.coeffs())}

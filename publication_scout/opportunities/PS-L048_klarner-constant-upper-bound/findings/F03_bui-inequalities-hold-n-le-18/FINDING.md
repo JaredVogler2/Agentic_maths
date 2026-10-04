@@ -26,10 +26,19 @@ Novelty class: stronger verification of a published claim (finite range). Bui's 
 sanity check, not a proof.
 
 ## Caveats and open questions
-Counts for n in 13..18 are single-implementation (correlated).
+~~Counts for n in 13..18 are single-implementation (correlated).~~ Closed by RT01: an independent, differently
+rooted enumerator (`verification/rt01/rt_enum.c`) reproduces all 306 counts N_T(n) (17 types, n <= 18) exactly.
+Residual correlation: both are Redelmeier-type enumerators (rooting, data structures and window code differ).
 
 ## Provenance
 claude/jolly-faraday-koc9k0, 2026-10-04. Private.
 
 ## Promotion
 Not promoted (feeds F04).
+
+## Red team
+RT01 (`red_team/RT01_20261004.md`, 2026-10-04): label supported. Counts for n <= 18 now confirmed by two independent implementations
+(306/306 identical). Extension (RT01 counts only): Lemma 'full' holds for n = 2..20, 323 instances, 0 violations,
+163 equalities (`verification/rt01/rt_check_N20cert.out`). For n = 19, 20 the counts are single-implementation
+(rt_enum.c) but A(n) matches OEIS and the five splitting identities hold (integrator check
+`verification/integ_counts_N20_check.out`: 100 identity checks, 0 failures). The title's range n <= 18 is unchanged.

@@ -34,3 +34,7 @@ claude/jolly-faraday-koc9k0, 2026-10-04. Private.
 
 ## Promotion
 Not promoted.
+
+## Red team
+RT01 (`red_team/RT01_20261004.md`): label supported; Bui's printed certificates re-verified from scratch (23/23 conditions,
+`verification/rt01/rt_bui_certs.out`); A(n) = OEIS A001168 reproduced by a second enumerator for n <= 20.
