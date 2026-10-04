@@ -1,0 +1,75 @@
+{
+  "id": "PS-L064",
+  "slug": "platelet-inventory-mdp-exact",
+  "title": "Platelet inventory MDP (Abouee-Mehrizi, Mirjalili, Sarhangian, IJOC 2025): exact certified optima and true optimality gaps of the published ADP/Myopic policies and IR bounds for m = 5 (and m = 8)",
+  "field": "Health-care operations / OR; perishable inventory MDPs, value iteration, ADP benchmarks",
+  "tracks": [
+    "P",
+    "O"
+  ],
+  "status": "active",
+  "portfolio_role": "none",
+  "ladder_level": 4,
+  "label": "EXPERIMENTAL_SIGNAL",
+  "created": "2026-10-04",
+  "updated": "2026-10-04",
+  "origin": "lead",
+  "next_gate": "Red team 2026-10-04 passed on F02/F03 (F02 36/36; F03 4/36 m = 5 settings, kappa = 10 only, re-derived independently; ladder 4, correlated-evidence caveat). Next: independent check of remaining m = 5 settings and of m = 8 (F06); owner tasks T1, T2, T4 (+ S2 issue check) for K2; finish the 27 remaining m = 8 settings and true gaps (K3).",
+  "canonical_paths": [],
+  "findings": [
+    {
+      "id": "F01",
+      "slug": "partial-prior-art-farrington",
+      "label": "PARTIAL_PRIOR_ART",
+      "path": "findings/F01_partial-prior-art-farrington/FINDING.md",
+      "summary": "Farrington et al. (arXiv:2303.10672) solved 2 of the 36 m = 5 settings (kappa = 10, theta = 5; exogenous and baseline endogenous) by GPU value iteration under a per-age capacity model (1,361,367 states, 49.5 GPU-hours), compared only with (s,S) heuristics, and found m = 8 infeasible; the other 34 settings, the authors' coded model and true ADP/Myopic/IR gaps remain open to the depth of the audit",
+      "title": "Openness gate: partial prior art (2/36 m = 5 settings solved on GPU under a different capacity rule)",
+      "date": "2026-10-04"
+    },
+    {
+      "id": "F02",
+      "slug": "m3-reproduction-discrepancies",
+      "label": "REPRODUCED_BASELINE",
+      "path": "findings/F02_m3-reproduction-discrepancies/FINDING.md",
+      "summary": "m = 3, 36 settings: replica of the authors' VI loop reproduces Figure 6 'Optimal' to 4e-11; certified V*(0,0) is 1.24-1.73 (0.07-0.49%) higher (published VI stopped at tolerance 0.1); Figure 4 'Optimal'/'Cost' columns equal 0.95 x the code's simulation estimator to 12 digits; IR bound below V* in 36/36 (mean looseness 5.13%)",
+      "title": "m = 3 baseline reproduced; published optimal values under-converged; Figure 4 data scaled by alpha",
+      "date": "2026-10-04"
+    },
+    {
+      "id": "F03",
+      "slug": "m5-exact-certified-values",
+      "label": "VERIFIED_FINITE_RESULT",
+      "path": "findings/F03_m5-exact-certified-values/FINDING.md",
+      "summary": "Under the authors' coded action set (order-up-to-20) the m = 5 MDP has 7 x C(24,4) = 74,382 states (not 1,361,367); V*(0,0) certified (MacQueen interval width <= 9.6e-10, rounding margin <= 8.3e-7) for all 36 published settings in ~1-4 s each on one core; two algorithms agree to 2.7e-10; exact Myopic policy + replica of the authors' estimator reproduces all 36 published iteration-0 costs to 2.3e-13",
+      "title": "m = 5 coded model solved exactly with certificates (74,382 states; 36/36 settings)",
+      "date": "2026-10-04"
+    },
+    {
+      "id": "F04",
+      "slug": "m5-true-optimality-gaps",
+      "label": "EXPERIMENTAL_SIGNAL",
+      "path": "findings/F04_m5-true-optimality-gaps/FINDING.md",
+      "summary": "Table-3 settings (30 = the 5 Table-2 scenarios incl. exo-empirical, excluding exo-base; red-team corrected subset reproduces S1 Table 3 in all 16 cells): published ADP-vs-LB gaps (kappa 10: mean 7.2%, max 22.5%; kappa 100: 5.9%, 9.7%) are explained roughly half/half by true ADP(best) gaps (3.66%/12.05%; 2.93%/5.94%, CRN estimates) and IR-bound looseness (4.40%/9.66%; 3.46%/5.79%); Myopic CRN gaps 5.1%/13.0% and 20.3%/36.3%; in the worst published case the LB is 9.7% loose but ADP(best) is still ~12.05% above optimum, only ~0.3 pp better than Myopic",
+      "title": "m = 5 true optimality gaps of published Myopic/ADP policies and IR bound looseness",
+      "date": "2026-10-04"
+    },
+    {
+      "id": "F05",
+      "slug": "mc-greedy-step-shelf-life-sample-defect",
+      "label": "OBSERVED_PATTERN",
+      "path": "findings/F05_mc-greedy-step-shelf-life-sample-defect/FINDING.md",
+      "summary": "Code inspection: in the authors' ExpDisCost (src/ m = 5/ADP.py l.183-195; m = 8 l.121-133) the inner 'for i in range(m)' overwrites the replication index, so all 100 Monte Carlo replications of the ADP greedy step reuse one shelf-life uniform vector U[m-1]; affects m = 5 ADP iterations 1-10 and all m = 8 iterations, not m = 3 or the m = 5 Myopic baseline; impact unquantified",
+      "title": "Defect in the published ADP's Monte Carlo greedy step (one shelf-life draw reused)",
+      "date": "2026-10-04"
+    },
+    {
+      "id": "F06",
+      "slug": "m8-exact-cpu-and-gaps",
+      "label": "EXPERIMENTAL_SIGNAL",
+      "path": "findings/F06_m8-exact-cpu-and-gaps/FINDING.md",
+      "summary": "m = 8 coded model has 6,216,210 states (vs 12.6e9 in Farrington et al.'s per-age-capacity variant, called infeasible there); V*(0,0) certified for 9/36 settings (6 exogenous, 3 baseline-endogenous kappa = 10) in ~90-135 s each on one core (spot residual 3e-11); CRN-estimated true gaps of the published m = 8 ADP(best) 2.2-7.5%, approximate-Myopic 4.8-46.4%",
+      "title": "m = 8 solved exactly on one CPU core (9/36 settings); first true gaps of the published m = 8 ADP",
+      "date": "2026-10-04"
+    }
+  ]
+}

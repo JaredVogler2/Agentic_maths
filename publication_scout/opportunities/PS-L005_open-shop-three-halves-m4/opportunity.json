@@ -1,0 +1,69 @@
+{
+  "id": "PS-L005",
+  "slug": "open-shop-three-halves-m4",
+  "title": "Open shop: is C* <= (3/2) beta* for O4||Cmax? (Woeginger 2018 open problem 10, case m = 4); certified search for O4 instances above the known 4/3",
+  "field": "Operations research / scheduling theory (open shop Om||Cmax, worst-case ratio to the standard lower bound)",
+  "tracks": [
+    "P"
+  ],
+  "status": "parked",
+  "portfolio_role": "none",
+  "ladder_level": 2,
+  "label": "REPRODUCED_BASELINE",
+  "created": "2026-10-04",
+  "updated": "2026-10-04",
+  "origin": "lead",
+  "next_gate": "Parked (comparative advantage 2 < 3). Unpark if (a) the owner obtains Sevastianov-Tchernykh 1998 and a finite reduction for m = 4 can be written down, or (b) a C port of A2 (B = 8, 9) or a structured real-valued search finds a certified O4 instance with C*/beta* > 4/3. K1 (by 2026-10-18): owner tasks O1-O3 show rho(4) settled or a > 4/3 instance published -> reframe or KILL.",
+  "canonical_paths": [],
+  "findings": [
+    {
+      "id": "F01",
+      "slug": "openness-m4-lower-bound-four-thirds",
+      "label": "OPEN_CONFIRMED_AS_OF_20261004",
+      "path": "findings/F01_openness-m4-lower-bound-four-thirds/FINDING.md",
+      "summary": "Woeginger 2018 Open problem 10 (C* <= 3 beta*/2) is open for m = 4 (full text of STACS 2018 and EoS Ch. 11, snippet-level 2019-2026 search, Chernykh-Krivonogova 2020 abstract); best known lower bound on sup C*/beta* for O4 is 4/3 (W(3) plus an empty machine; W(4) gives only 5/4)",
+      "title": "Openness gate: open for m = 4; best known O4 lower bound 4/3",
+      "date": "2026-10-04"
+    },
+    {
+      "id": "F02",
+      "slug": "woeginger-family-reproduced",
+      "label": "REPRODUCED_BASELINE",
+      "path": "findings/F02_woeginger-family-reproduced/FINDING.md",
+      "summary": "Woeginger's family W(m): beta* = m and C* = ceil(m/2) + m - 1 for m = 2..7 (ratios 1, 4/3, 5/4, 7/5, 4/3, 10/7), confirmed by CP-SAT (optimal + infeasible at C*-1), an independent DFS oracle (m <= 6) and a definition-level checker",
+      "title": "Woeginger's lower-bound family reproduced exactly for m = 2..7",
+      "date": "2026-10-04"
+    },
+    {
+      "id": "F03",
+      "slug": "exhaustive-m4-integer-beta-le-7",
+      "label": "VERIFIED_FINITE_RESULT",
+      "path": "findings/F03_exhaustive-m4-integer-beta-le-7/FINDING.md",
+      "summary": "M(4, B) = max C* over integer O4 instances (any n) with beta* = B equals floor(4B/3) for B = 1..7 (548,440 canonical instances at B = 7, each with a checked schedule; reductions R1-R3 cross-checked by brute force for small (m, B)); no integer O4 instance with beta* <= 7 exceeds 4/3; same values as m = 3; independently re-enumerated by the red team (C, different decomposition/canonical key/solver; identical counts and histograms; reduction-free check to (4,4),(3,6)); red-team single-implementation extension: M(4,8) = 10",
+      "title": "Exhaustive: integer O4 instances with beta* <= 7 satisfy C* <= floor(4 beta*/3)",
+      "date": "2026-10-04"
+    },
+    {
+      "id": "F04",
+      "slug": "local-search-m4-negative",
+      "label": "OBSERVED_PATTERN",
+      "path": "findings/F04_local-search-m4-negative/FINDING.md",
+      "summary": "Negative: Metropolis local search over O4 integer instances (entries <= B, beta* <= B, B in {7, 8}, n <= 7; 14 runs, 217,925 evaluations) finds no instance with C*/beta* > 4/3; search shown weak on m = 3 validation",
+      "title": "Local search over O4 integer instances finds nothing above 4/3 (negative)",
+      "date": "2026-10-04"
+    }
+  ],
+  "last_worked_at": "2026-10-04",
+  "work_blocks": 1,
+  "red_team": {
+    "date": "2026-10-04",
+    "report": "red_team/RED_TEAM_2026-10-04.md",
+    "verdicts": {
+      "F01": "SURVIVES",
+      "F02": "SURVIVES",
+      "F03": "SURVIVES",
+      "F04": "SURVIVES"
+    },
+    "ladder_note": "ladder stays 2: level 3 (new signal) not recorded, brief forbids skipping to 4"
+  }
+}

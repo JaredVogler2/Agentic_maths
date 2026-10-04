@@ -1,0 +1,1072 @@
+HAL Id: hal-03613385
+https://hal.science/hal-03613385
+Preprint submitted on 18 Mar 2022
+HAL is a multi-disciplinary open access
+archive for the deposit and dissemination of sci-
+entific research documents, whether they are pub-
+lished or not. The documents may come from
+teaching and research institutions in France or
+abroad, or from public or private research centers.
+L’archive ouverte pluridisciplinaire HAL, est
+destinée au dépôt et à la diffusion de documents
+scientifiques de niveau recherche, publiés ou non,
+émanant des établissements d’enseignement et de
+recherche français ou étrangers, des laboratoires
+publics ou privés.
+Certified and accurate SDP bounds for the ACOPF
+problem
+Antoine Oustry, Claudia d’Ambrosio, Leo Liberti, Manuel Ruiz
+To cite this version:
+Antoine Oustry, Claudia d’Ambrosio, Leo Liberti, Manuel Ruiz. Certified and accurate SDP bounds
+for the ACOPF problem. 2022. ￿hal-03613385￿
+Certiﬁed and accurate SDP bounds for the ACOPF
+problem
+Antoine Oustry∗†, Claudia D’Ambrosio∗, Leo Liberti∗ and Manuel Ruiz‡
+∗ LIX CNRS, ´Ecole polytechnique
+Institut Polytechnique de Paris, 91128, Palaiseau, France
+† ´Ecole des Ponts, 77455 Marne-La-Vall ´ee
+‡ R&D department, R ´eseau de transport d’ ´electricit´e, 92073 La D ´efense, France
+Abstract—We propose a new method for improving the
+bound tightness of the popular semideﬁnite programming (SDP)
+relaxation for the ACOPF introduced in [1], [2]. First, we
+reformulate the ACOPF Lagrangian dual as an unconstrained
+concave maximization problem with a clique decomposition
+induced sparse structure. We prove that this new formulation
+has the same optimal value as the SDP relaxation. We then
+use the solution of the SDP relaxation as a starting point for
+a tailored structure-aware bundle method. This post-processing
+technique signiﬁcantly improves the tightness of the SDP bounds
+computed by the state-of-the-art solver MOSEK, as shown by our
+computational experiments on large-scale instances from PGLib-
+OPF v21.07. For ten of the tested instances, our post-processing
+decreases by more than 50% the optimality gap obtained with
+MOSEK.
+Index Terms—AC Optimal Power Flow, Complex semideﬁnite
+programming, Nonsmooth optimization.
+I. I NTRODUCTION
+The ACOPF problem is one of the most fundamental
+optimization problems for the management of electric power
+systems. This is a cost minimization problem in an AC net-
+work, where the generators should supply electricity to loads
+under generator and line constraints. Due to the nonconvexity
+of power ﬂow equations, the ACOPF is a difﬁcult optimization
+problem both in theory [3] and in practice [4]. Although
+local optimization solvers are able to ﬁnd good solutions,
+obtaining a feasible point with a global optimality certiﬁcate
+is still a challenge for national-scale instances. In this quest
+for global optimization, convex relaxations are powerful tools
+to efﬁciently compute lower bounds on the ACOPF’s value.
+A review of various relaxation techniques for the ACOPF
+problem is available in [2]. Among them, semideﬁnite pro-
+gramming (SDP) is of strong interest for both theoretical and
+practical reasons: indeed, the semideﬁnite relaxation (SDR) is
+the ACOPF’s Lagrangian bidual [1] and provides tight lower
+bounds [5]. The main drawback of the standard SDR is that it
+involves a dense n×n complex matrix as a decision variable,
+where n is the number of buses. This becomes intractable as
+soon as n exceeds magnitudes of around 103.
+To overcome this computational burden, state-of-the-art
+approaches [6], [7] exploit the sparse structure of the power
+grid by using a clique decomposition technique. Thanks to a
+semideﬁnite completion theorem [8] for matrices with chordal
+sparsity pattern, it is possible to ﬁnd an equivalent formulation
+for the SDR, with many small semideﬁnite blocks instead of a
+single and largen×n matrix. Each of these blocks corresponds
+to a maximal clique of the chordal sparsity pattern. This
+clique-based SDR can be solved with a symmetric interior
+point (IP) solver [9], [10], with a non-symmetric IP solver
+[11] or with a ﬁrst order method like the Alternating Direction
+Method of Multipliers (ADMM) [12]–[14]. Eltved et al. [6]
+report the solution of the clique-based ACOPF’s SDR for test
+cases with up to 82, 000 buses, in a few hours.
+Despite these advances, the clique-based SDR remains dif-
+ﬁcult to solve for large-scale instances: numerical instabilities
+may arise when solving this convex optimization problem. In
+[5] and [15], the authors report numerical instabilities with the
+commercial IP solver MOSEK [9], which raises a warning for
+many tested instances. In [6], the authors report that the well-
+known academic IP solver SeDuMi fails to solve the clique-
+based SDR in more than 50% of the test cases; and that the
+ADMM-based solver CDCS often terminates with sizable dual
+residuals.
+Two categories of troubles may arise due to numerical
+difﬁculties in solving the SDR. First, they may limit the
+accuracy of the calculation of the SDR value. Second,
+obtaining a solution with non-zero primal and/or dual
+feasibility errors implies that the calculated relaxation value
+is not certiﬁed [16]. In this case, one obtains an approximated
+value of the relaxation without knowing if it is an exact lower
+bound on the ACOPF’s value.
+Main contributions This paper tackles both aforementioned
+numerical issues with an original approach. For this purpose,
+we introduce a new formulation for the Lagrangian dual of
+the ACOPF, whose value equals the value of the SDR. Our
+new formulation is a concave maximization problem with the
+following interesting properties: (a) it is unconstrained (b)
+the objective function is partially separable . Based on this
+formulation, we present how to obtain a certiﬁed lower bound
+from any dual vector, whether feasible or not in the classical
+dual SDR. We solve our new formulation with a structure-
+exploiting polyhedral bundle method. We use this algorithm
+as a post-processing step, after solving the clique-based SDR
+with the commercial IP solver MOSEK [9], which is the state-
+of-the-art solver for ACOPF’s SDR according to [2], [6]. Our
+numerical experiments on instances from PGLib-OPF v21.07
+[17] show that this post-processing considerably improves the
+22nd Power Systems Computation Conference
+PSCC 2022
+Porto, Portugal — June 27 – July 1, 2022
+2
+tightness of the dual bounds. For 13 cases, the post-processing
+increases the certiﬁed dual bound by more than 0.1%. A more
+accurate dual bound yields a lower optimality gap: for 10
+cases, the gap is reduced by more than 50%; for 5 cases among
+them, the gap is reduced by more than 90%.
+Mathematical notations:
+• x+,x− : positive and negative part of the real number x,
+• Re(z), Im(z), z⋆,|z| : Real part, imaginary part, conju-
+gate and magnitude of complex number z = Re(z) +
+i Im(z),
+• Hn ⊂ Cn×n : the set of Hermitian matrices of size
+n, subset of Cn×n, the vector space of square complex
+matrices of size n,
+• Hn(S)⊂ Hn, for S⊂{ 1,...,n } : the set of Hermitian
+matrices of sizen, whose non-zero coefﬁcients all belong
+to the principal submatrix associated with indices k∈S,
+• M H : Hermitian transpose of the matrix M∈ Cn×n,
+•H(M) := 1
+2(M +M H) andZ(M) := 1
+2(M−M H),
+• Tr(M) : Trace of the matrix M,
+•⟨M,N⟩ = Tr(M HN) : Frobenius product between com-
+plex matrices M,N ∈ Cn×n,
+• λmin(H)∈ R : Minimum eigenvalue of the Hermitian
+matrix H∈ Hn,
+• H≽ 0 : the matrix H is positive semideﬁnite (PSD),
+• Eba : the matrix of the canonical basis of Cn×n, associ-
+ated with the pair of indices (b,a ).
+II. T HE ACOPF, THE ACOPF’S SDR AND THEIR DUAL
+This section presents the context of this work, i.e. the
+ACOPF problem with current limits, its SDR, and the state-
+of-the-art approach to solve it, based on clique decomposition.
+A. Problem formulation
+A power grid is as a network of buses interconnected by
+lines. It is modelled [18] as an oriented multi-graph N =
+(B,L) with sizes n =|B| and l =|L|. The orientation of
+a line is an arbitrary but necessary convention to uniquely
+deﬁne the admittance matrix (see below) modelling this line.
+A line 𝓁∈L is described by a triplet (b,a,h ) s.t.b∈B is the
+“‘from” bus (denoted by f),a∈B is the “to” bus (denoted by
+t) and h∈ N is an index, which is non-null in case there are
+several parallel lines between b and a. Electricity generating
+units are located in several buses in the network. We denote
+byGb the set of generators located at bus b∈B . The set of
+all generators is G :=∪b∈BGb, whose cardinality is denoted
+bym =|G|. For any generator g∈G , we denote by b(g)∈B
+the bus where the generator g is located. For each g∈G , the
+generated power Sg∈ C is a decision variable subject to
+Pg≤ Re(Sg)≤Pg, (1)
+Qg≤ Im(Sg)≤Qg, (2)
+for parameters Pg,Pg,Qg,Qg ∈ R. For brevity, we deﬁne
+Sg = Pg + i Qg, Sg = Pg + i Qg and we write (1)-
+(2) as Sg ∈
+[
+Sg,Sg
+]
+C. The generators’ cost functions are
+traditionally assumed to depend only on the active power
+and to be quadratic convex [18]. Consistently with this latter
+assumption and for all g∈G , we deﬁne c0g∈ R, c1g∈ R
+and c2g ∈ R+, s.t. the cost associated with active power p
+is c0g +c1gp +c2gp2. Since the offsets c0g play no role in
+the optimization, we assume without loss of generality that
+c0g = 0 , for better readability. However, in the numerical
+experiments, we take these offsets into account. We denote by
+G1 the set of generators g with purely linear cost ( c2g = 0),
+andG2 :=G\G 1, which should not be confused with the set
+Gb of generators attached to bus b. For each bus b∈B , the
+voltage Vb∈ C is a decision variable subject to
+Vb≤|Vb|≤ Vb, (3)
+for parameters Vb,Vb∈ R+. The other parameters related to
+bus b are a shunt admittance Ys
+b ∈ C and a load Sload
+b =
+P load
+b + iQload
+b with P load
+b ,Q load
+b ∈ R. So as to model the
+power conservation at each bus, we also need to introduce
+quantities describing the electrical characteristics of the lines.
+For each line 𝓁 = (b,a,h )∈L , we know its (non-symmetric)
+admittance matrix Y𝓁∈ C2×2, which follows from a Π-line
+model of the line [18]. The coefﬁcients of this matrix are
+denoted by Y ﬀ
+𝓁 ,Y ft
+𝓁 ,Y tf
+𝓁 ,Y tt
+𝓁 . With this notation, we deﬁne
+Mb :=Ys
+bEbb +
+∑
+𝓁∈L
+𝓁=(b,a,h)
+Y ﬀ
+𝓁 Ebb +Y ft
+𝓁 Eba
++
+∑
+𝓁∈L
+𝓁=(a,b,h)
+Y tt
+𝓁 Ebb +Y tf
+𝓁 Eba,
+for each bus b∈B . Then, the equation modelling the power
+conservation at b∈B is
+∑
+g∈Gb
+Sg =Sload
+b +
+⟨
+Mb,VV H⟩
+. (4)
+Finally, we consider current ﬂow limits on lines. For any line
+𝓁 = (b,a,h )∈L , given a limit I𝓁∈ R+, we have
+|Y ﬀ
+𝓁 Vb +Y ft
+𝓁 Va|≤ I𝓁, (5)
+|Y tt
+𝓁 Va +Y tf
+𝓁 Vb|≤ I𝓁. (6)
+We treat this type of branch ﬂow limits because they are the
+ones that R ´eseau de Transport d’Electricit´e, the French Trans-
+mission System Operator, deals with in its daily operations.
+Nevertheless, our approach could easily be transposed to other
+types of constraints such as apparent power ﬂow limits. In
+summary, the ACOPF problem with current ﬂow constraints
+is the following non-convex optimization problem:
+min ∑
+g∈G
+c1g Re(Sg) +c2g Re(Sg)2
+s.t. (1) − (6)
+V ∈ Cn, S∈ Cm.
+(OPF)
+For any line 𝓁 = (b,a,h )∈L , we also introduce the matrices
+N𝓁f :=|Y ﬀ
+𝓁|2Ebb +Y ﬀ
+𝓁 (Y ft
+𝓁 )⋆Eab + (Y ﬀ
+𝓁 )⋆Y ft
+𝓁 Eba +|Y ft
+𝓁|2Eaa and
+N𝓁t := |Y tt
+𝓁|2Eaa + Y tt
+𝓁 (Y tf
+𝓁 )⋆Eba + (Y tt
+𝓁 )⋆Y tf
+𝓁 Eab +|Y tf
+𝓁|2Ebb.
+Hence, constraints (5) and (6) reads
+⟨
+N𝓁f,VV H⟩
+≤ I𝓁
+2
+and⟨
+N𝓁t,VV H⟩
+≤I𝓁
+2
+.
+22nd Power Systems Computation Conference
+PSCC 2022
+Porto, Portugal — June 27 – July 1, 2022
+3
+B. The SDR and the clique-based SDR
+The SDR, also known as “rank relaxation”, is classically
+derived by replacing the rank-one matrix VV H in (OPF) by a
+Hermitian and PSD matrix W of unspeciﬁed rank. Hence, the
+SDR of ( OPF) is the following convex optimization problem
+min ∑
+g∈G
+c1g Re(Sg) +c2g Re(Sg)2
+s.t. V 2
+b≤⟨Ebb,W⟩≤ Vb
+2
+∀b∈B (SDR)∑
+g∈Gb
+Sg =Sload
+b +⟨Mb,W⟩ ∀ b∈B
+⟨N𝓁s,W⟩≤ I𝓁
+2
+∀(𝓁, s)∈L×{ f, t}
+W≽ 0
+W∈ Hn, S∈ ∏
+g∈G
+[
+Sg,Sg
+]
+C
+This formulation becomes intractable for large-scale instances
+[2]. A standard approach to avoid this computational burden
+consists in introducing a chordal extension of the undirected
+graph induced by N , and a clique tree T of this chordal
+extension [19]. For any node k ∈ T, the set Bk ⊂ B
+is the corresponding clique of the chordal extension, and
+nk is its cardinality. Choosing an arbitrary root r ∈ T,
+we designate by p(k) ∈ T the parent node of any node
+k ∈ T, with the convention p(r) = r. We deﬁne the set
+Jk :={(b,a )∈ (Bk∩B p(k))2 : b≤ a}. For any b∈B , we
+introduce some matrices Mbk ∈ Hn(Bk) for k∈T , so as
+to write Mb = ∑
+k∈T|b∈Bk
+Mbk. We underline that the non-zero
+coefﬁcients in matrixMbk all belong to the principal submatrix
+associated with clique Bk. For any line 𝓁 = (b,a,h )∈L , we
+deﬁnek(𝓁)∈T s.t.{b,a}⊂B k. With this notation the clique-
+based SDR, denoted by (cSDR), reads
+min ∑
+g∈G
+c1g Re(Sg) +c2g Re(Sg)2
+s.t. V 2
+b≤⟨Ebb,Wk⟩≤ Vb
+2
+∀k∈T ,∀b∈B k∑
+g∈Gb
+Sg =Sload
+b + ∑
+k∈T|b∈Bk
+⟨Mbk,Wk⟩ ∀b∈B
+⟨
+N𝓁s,Wk(𝓁)
+⟩
+≤I𝓁
+2
+∀(𝓁, s)∈L×{ f, t}
+⟨Eba,Wk⟩ =
+⟨
+Eba,W p(k)
+⟩
+∀k∈T ,∀(b,a )∈J k
+Wk≽ 0 ∀k∈T
+Wk∈ Hn(Bk) ∀k∈T
+S∈ ∏
+g∈G
+[
+Sg,Sg
+]
+C.
+The advantage of formulation (cSDR) is that the total number
+of non-zero coefﬁcients in the matrices (Wk)k∈T is∑
+k∈T n2
+k,
+whereas the matrix variableW in (SDR) involvesn2 non-zero
+coefﬁcients. If the cliques are of limited size ( nk≪n), then
+this decomposition is particularly relevant. This is often the
+case in ACOPF instances, since power grids are known to
+have low tree-width [2]. Since|T|≤ n by property of chordal
+graphs, we deduce that for graphs with bounded tree-width,∑
+k∈T n2
+k scales in O(n) rather than O(n2).
+Proposition 1. The SDP problems (SDR) and (cSDR) share
+the same value.
+Proof. This follows from the PSD completion theorem in [8],
+for Hermitian matrices with chordal sparsity pattern.
+In the following, we will use the integers K1 :=∑
+k∈T nk,
+K2 :=∑
+k∈T|Jk| and N :=K1 + 2(n +l +K2).
+C. The SDP dual of the clique-based SDR
+The dual formulation of (cSDR) includes Linear Matrix
+Inequalities (LMI) involving a family of R-linear matrix
+operatorsAk : RN→ Hn(Bk) fork∈T . The operatorAk is
+deﬁned s.t. for all θ = (α,β,γ,η,ν,µ )∈ RN ,
+Ak(θ) :=
+∑
+b∈Bk
+αbkEbb +βbH(Mbk) + iγbZ(Mbk)
++
+∑
+(𝓁,s)∈L×{f,t}
+η𝓁sN𝓁s +
+∑
+(b,a)∈Jk
+νbakH(Eba) + iµbakZ(Eba)
+−
+
+ ∑
+d∈C|p(d)=k
+∑
+(b,a)∈Jd
+νbadH(Eba) + iµbadZ(Eba)
+
+.
+We point out that the Hermitian part and anti-Hermitian part
+operators H and Z, deﬁned in Introduction, appear when
+projecting the complex equalities of the primal problem on
+their real and imaginary parts. Having introduced the operators
+Ak for k ∈ T, the dual of (cSDR), which we denote by
+(dualcSDR), then reads
+max ∑
+k∈T,b∈Bk
+V 2
+bαbk−Vb
+2
+αbk + ∑
+b∈B
+P load
+b βb +Qload
+b γb
++∑
+g∈G
+Pgyg−Pgyg +Qgzg−Qgzg
+− ∑
+g∈G2
+(c1g +yg−yg−βb(g))2
+4c2g
+− ∑
+𝓁∈L
+I𝓁
+2
+(ηf𝓁 +ηt𝓁)
+s.t. Ak(α−α,β,γ,η,ν,µ )≽ 0 ∀k∈T
+yg−yg =βb(g)−c1g ∀g∈G 1
+zg−zg =γb(g) ∀g∈G
+(y,y,z,z)∈ R4m
++
+(α,α)∈ R2K1
++
+(β,γ,η,ν,µ )∈ R2(n+l+K2).
+III. N EW FORMULATION FOR THE DUAL ACOPF
+This section introduces the central element of our approach,
+i.e. a new formulation for the dual problem of the ACOPF.
+A. Some concave functions of interest
+In order to reformulate (dualcSDR) as an unconstrained
+problem, we introduce some basic functions that are terms
+in the objective function of (dualcSDR) or penalizations of
+the constraints:
+• for each generator g ∈ G1, we introduce the concave
+functions pg,qg s.t. for all x∈ R,
+pg(x) :=Pg(x−c1g)−−Pg(x−c1g)+,
+qg(x) :=Qgx−−Qgx+,
+• for each generator g ∈ G2, we introduce the concave
+functions pg,qg s.t. for all x∈ R,
+pg(x) :=
+
+
+
+−Pg(x−c1g−c2gPg) if x−c1g≤ 2c2gPg,
+−
+(x−c1g )2
+4c2g
+if x−c1g∈ [ 2c2gPg, 2c2gPg ],
+−Pg(x−c1g−c2gPg) if x−c1g≥2c2gPg,
+qg(x) := Qgx−−Qgx+,
+22nd Power Systems Computation Conference
+PSCC 2022
+Porto, Portugal — June 27 – July 1, 2022
+4
+• for each bus b ∈ B, we deﬁne the concave functions
+vb,pb,qb s.t. for all x∈ R,
+vb(x) :=V 2
+bx−−Vb
+2
+x+,
+pb(x) :=P load
+b x +
+∑
+g∈Gb
+pg(x),
+qb(x) :=Qload
+b x +
+∑
+g∈Gb
+qg(x),
+• for each line 𝓁∈L , we deﬁne the function h𝓁 s.t. for all
+x∈ R, h𝓁(x) :=−I𝓁
+2
+x+.
+Finally, we introduce for each k∈T the concave multivariate
+function fk, s.t. for all θ = (α,β,γ,η,ν,µ )∈ RN ,
+fk(θ) := min{ρkλmin(Ak(θ)), 0},
+whereρk :=∑
+b∈Bk
+Vb
+2
+. We underline that the linear operator
+Ak only depends on variables related to the clique index k;
+hence, so does function fk (see Table I).
+B. A sparse and unconstrained dual formulation
+Our new formulation for the ACOPF’s dual reads
+max ∑
+k∈T
+fk(α,β,γ,η,ν,µ ) + ∑
+k∈T,b∈Bk
+vb(αbk)
++∑
+b∈B
+pb(βb) +∑
+b∈B
+qb(γb) + ∑
+(𝓁,s)∈L×{f,t}
+h𝓁(η𝓁s)
+(dualOPF)
+s.t. (α,β,γ,η,ν,µ )∈ RN
+We denote the objective function of this unconstrained
+concave maximization by F : RN → R. Since it is a sum
+of functions, each involving just one or a limited number of
+variables, problem (dualOPF) is said partially separable.
+Theorem 1. The problem (dualOPF) has the same value as
+problem (SDR).
+Proof. We deﬁne X := {(Wk)k∈T |∀ k ∈ T, (Wk ∈
+Hn(Bk))∧ (Wk≽ 0)∧ (Tr(Wk)≤ ρk)}. We underline that
+the constraint Tr(Wk)≤ ρk is redundant in (cSDR) since it
+follows from the constraints ∀b∈B k,⟨Ebb,Wk⟩≤ Vb
+2
+, but
+it plays a role in the derivation of the dual formulation. We
+deﬁne the Lagrangian L s.t. for any primal vectors S∈ Cm,
+W∈ X, u1∈ RK1 and u2∈ R2l and for any dual vector
+θ = (α,β,γ,η,ν,µ )∈ RN ,
+L(S, W,u 1,u 2,θ ) := ∑
+g∈Gc1g Re(Sg) + c2g Re(Sg)2
++∑
+k∈T,b∈Bk
+αbk
+(
+⟨Ebb,Wk⟩ − u1
+bk
+)
++∑
+b∈Bβb
+(
+P load
+b + ⟨H(Mbk),Wk⟩ − ∑
+g∈Gb
+Re(Sg)
+)
++∑
+b∈Bγb
+(
+Qload
+b + ⟨iZ(Mbk),Wk⟩ − ∑
+g∈Gb
+Im(Sg)
+)
++∑
+(𝓁,s)∈L×{f,t}η𝓁s
+(⟨
+N𝓁s,Wk(𝓁)
+⟩
+− u2
+𝓁s
+)
++∑
+k∈T,(b,a)∈Jk
+νbak
+(
+⟨H(Eba),Wk⟩−
+⟨
+H(Eba),W p(k)
+⟩)
++∑
+k∈T,(b,a)∈Jk
+µbak
+(
+⟨iZ(Eba),Wk⟩ −
+⟨
+iZ(Eba),W p(k)
+⟩)
+.
+We leave it to the reader to notice that problem (cSDR) can
+be written as
+min
+S,W,u1,u2
+max
+θ
+L(S, W,u 1,u 2,θ ),
+with constraints S ∈ ∏
+g
+[
+Sg,Sg
+]
+C, W ∈ X, u1 ∈∏
+bk[V 2
+b,Vb
+2
+] and u2 ∈ ∏
+𝓁s[0,I𝓁
+2
+] and with θ ∈ RN .
+We also point out that (dualOPF) can be written as the
+corresponding max-min problem. Since (i) the Lagrangian is
+linear w.r.t. primal variables and also linear w.r.t dual variables
+(ii) both minimization and maximization sets are convex (iii)
+the minimization set is compact; we can apply Sion min-
+max theorem [20] and deduce that the two values are equals,
+hence val(cSDR) = val(dualOPF). Applying Proposition 1,
+we conclude that val(SDR) = val(dualOPF).
+This proof makes (dualOPF) appear as the dual of (cSDR).
+Yet, it may also be seen as the dual problem of ( OPF). Indeed,
+adding the constraint ∀k∈T , rank(Wk) = 1 in the deﬁnition
+of X, we obtain a max-min problem that also corresponds to
+(dualOPF). However, we cannot apply the Sion theorem [20]
+anymore in this case, due to the non-convexity of the rank
+constraints: we only have val(OPF)≥ val(dualOPF).
+C. Lower-bound certiﬁcation
+We consider a realistic computational framework in rational
+numbers. The parameters of problem ( OPF) are thus supposed
+to have rational real and imaginary parts. We consider the
+question of computing a certiﬁed lower bound, that is, com-
+puting a value v∈ Q such that val(OPF)≥v. A disadvantage
+of solving the primal-dual pair (cSDR), (dualcSDR) of SDP
+problems is that obtaining a certiﬁed dual bound requires the
+exact feasibility of the dual solution. In practice, one may
+obtain a slightly infeasible solution of (dualcSDR) which
+invalidates the certiﬁcation.
+Our new unconstrained formulation (dualOPF) helps ad-
+dressing this issue. We take any vector θ∈ QN , produced by
+any algorithm maximizing F (θ). The inequality val(OPF)≥
+F (θ) holds. Nevertheless, we have to acknowledge that, be-
+cause of the eigenvalue functions in fk(θ) terms, the value
+of F (θ) can only be approximated. Despite this, we need to
+compute an exact lower bound on fk(θ), so as to compute an
+exact lower bound onF (θ). For anyM∈ Hn with rational co-
+efﬁcients, we deﬁne λLB(M) := min1≤i≤nMii−∑
+j⁄=i|Mij|,
+which is a lower bound onλmin(M) due to Gershgorin’s circle
+theorem. We point out that computing the magnitude |Mij| =√
+Re(Mij)2 + Im(Mij)2 involves computing a square root,
+which is not necessarily rational. Yet, we can always round
+up the output of the square root algorithm to an arbitrary
+precision, to obtain s∈ Q, and check that s2≥ Re(Mij)2 +
+Im(Mij)2. Such square roots upper bounds will guarantee that
+the computed value λLB(M)∈ Q is lower than λLB(M) and
+thus than λmin(M). By eigendecomposition, we compute a
+matrix U∈ Hn and a diagonal matrix D∈ Rn×n, both with
+rational coefﬁcients and s.t. Ak(θ)≈UDU H. We deﬁne then
+fk(θ|U,D ) :=ρk min{mini(Dii)+λLB(Ak(θ)−UDU H), 0},
+which is computable through basic arithmetic operations in
+rational numbers and
+fk(θ)≥fk(θ|U,D ). (7)
+Replacing fk(θ) by fk(θ|U,D ) in the expression of F (θ),
+we can compute an exact lower bound on val(OPF). Indeed,
+the functions pb,qb,vb,h𝓁 are computable in rational numbers
+since they involve elementary arithmetic operations.
+22nd Power Systems Computation Conference
+PSCC 2022
+Porto, Portugal — June 27 – July 1, 2022
+5
+Variable Corresponding component of A†
+k(UU H)
+αbk, for b∈Bk ⟨Ebb,UU H⟩
+βb,γb, for b∈Bk ⟨H(Mbk),UU H⟩,⟨iZ(Mbk),UU H⟩
+η𝓁s, for (𝓁, s)∈L×{ f, t} ⟨ N𝓁s,UU H⟩
+s.t. k(𝓁) = k
+νbak, µbak for (b,a )∈Jk ⟨H(Eba),UU H⟩,⟨iZ(Eba),UU H⟩
+νbad, µbad for d∈T s.t. −⟨H(Eba),UU H⟩,−⟨iZ(Eba), UU H⟩
+p(d) = k and for (b,a )∈Jd
+All other coordinates 0
+TABLE I
+COMPUTATION OF VECTOR A†
+k(UU H), FOR GIVEN k∈T AND U∈ Cn
+IV. N ONSMOOTH OPTIMIZATION ALGORITHM
+The objective function of (dualOPF) being nonsmooth, we
+solve this new formulation for the dual ACOPF with a tailored
+nonsmooth optimization (NSO) algorithm belonging to the
+family of proximal bundle methods (PBM) [21].
+A. Computing supergradients
+Generally speaking, NSO algorithms minimize (resp. max-
+imize) convex (resp. concave) functions based on an oracle
+capable of computing the value of this function and a sub-
+gradient (resp. supergradient). In the present case, problem
+(dualOPF) amounts to maximize a concave function, which
+is itself a sum of concave functions. Note that vb,pb,qb,h𝓁
+are univariate functions with closed-form supergradients, not
+detailed here for brevity. We focus now on the computation
+of supergradients of the concave functions fk.
+Proposition 2. For any R-linear operator φ : RN→ Hn, the
+superdifferential of the concave functionλmin◦φ atθ∈ RN is
+conv
+{
+φ†(UU H)|U∈ U, φ(θ)U =λmin(φ(θ))U
+}
+, where φ†
+is the adjoint operator of φ and U the unit sphere of Cn.
+Proof. As λmin(φ(θ)) = min U∈U
+⟨
+φ(θ),UU H⟩
+=
+minU∈Uθ⊤φ†(UU H) for all θ ∈ RN , λmin ◦ φ is a
+minimum of linear functions parametrized by a compact set.
+Thus, we can apply [22, Th.VI.4.4.2], yielding the result.
+Applying this with φ =Ak, we deduce that fk(θ) and a
+supergradient can be computed simultaneously: ﬁrst, we com-
+pute the minimum eigenvalue λ ofAk(θ) and an associated
+eigenvector U; if λ > 0, fk(θ) = 0 and the null vector
+is a supergradient of fk at θ; otherwise fk(θ) = ρkλ and
+A†
+k(UU H) is a supergradient at θ. We emphasize that the
+computational cost of this operation is limited since
+• computing (λ,U ) amounts to compute a minimum eigen-
+pair of a nk×nk matrix, sinceAk(θ)∈ Hn(Bk),
+• as shown in Table I, computing A†
+k(UU H) amounts to
+compute Froebenius products involving matrices with
+very few non-zero coefﬁcients, all related to clique Bk.
+B. Structured cutting-plane model
+When designing a PBM, a key choice is the cutting-plane
+(CP) models used to approximate the objective function. In
+the present case, the objective function of (dualOPF) has
+a partially separable structure. We exploit this property to
+produce a rich and structured CP model, sometimes referred as
+disaggregated CP model in the NSO literature. First, we notice
+that the functions vb, qb and h𝓁 can be described exactly as
+maxima of two afﬁne functions. Second, for any k∈T and
+given a set Sk of pairs (Θ, Λ)∈ RN× RN s.t. vector Λ is a
+supergradient of fk at Θ, we introduce the CP model
+ˇfk(θ) = min
+(Θ,Λ)∈Sk
+fk(Θ) + Λ⊤(θ− Θ),
+for all θ∈ RN . Similarly, for any b∈B , given a set Sb of
+pairs (u,s )∈ R× R s.t. s is a supergradient of pb at u, we
+introduce the univariate CP model
+ˇpb(x) = min
+(u,s)∈Sb
+pb(u) +s(x−u),
+for all x∈ R. Based on the individual CP models ˇfk and ˇpb,
+we obtain the following structured CP model of F :
+ˇF (θ) =
+∑
+k∈T
+ˇfk(θ) +
+∑
+k∈T,b∈Bk
+vb(αbk) +
+∑
+b∈B
+ˇpb(βb)
++
+∑
+b∈B
+qb(γb) +
+∑
+(𝓁,s)∈L×{f,t}
+h𝓁(η𝓁s),
+for allθ = (α,β,γ,η,ν,µ )∈ RN . During the iterations of the
+PBM, the model ˇF evolves as we add or remove CP. Hence,
+we denote by ˇFt the CP model at iteration t.
+C. The bundle algorithm
+Algorithm 1 presents the PBM framework used to solve
+(dualOPF). We point out that ˇFt is a polyhedral function;
+hence the subproblem solved at each iteration is a convex
+Quadratic Programming (QP) problem. The framework pre-
+sented in Algorithm 1 must be speciﬁed in different ways.
+First, we stop the algorithm after a maximal number of
+iterationsKmax or a maximal number of consecutive null steps
+Knull
+max, or wheneverF (θt) is greater than a known upper bound
+on val(OPF) (primal infeasibility). Second, we update the
+proximal parameterκ∈ [κmin,κ max], only when: (a) 2 serious
+steps are consecutive or separated by at most 1 null step, then
+κt+1 ← max{rdownκt,κ min} with rdown ∈]0, 1[; (b) every
+batch of 10 consecutive null steps, κt+1← min{rupκt,κ max}
+with rup > 1. Third, we keep bounded-size CP models by
+(i) deleting inactive CP every 5 serious steps (ii) aggregating
+each individual CP model based on the QP dual solution, as
+explained in [21], every 10 serious steps.
+V. N UMERICAL EXPERIMENTS
+In this section we illustrate that the proposed formulation
+and the PBM can be used to obtain accurate and certiﬁed
+dual bounds on val(OPF). We do not use this algorithm as a
+standalone solver but as a post-processing step after calling
+the IP solver MOSEK [9]; Tables II and III show that this
+post-processing enables substantial accuracy improvements for
+several instances from the library PGLib-OPF v21.07 [17].
+22nd Power Systems Computation Conference
+PSCC 2022
+Porto, Portugal — June 27 – July 1, 2022
+6
+Algorithm 1: Proximal bundle method.
+Data: ˆθ0∈ Rd; model ˇF0; m∈ [0, 1]; tol,κ 0∈ R++.
+t← 0, δ0←∞ ;
+while δt >tol do
+Let θt be a solution of
+max
+θ∈RN
+ˇFt(θ)− 1
+2κt‖θ− ˆθt‖2. (QPt)
+Call the oracles to compute the value and the
+supergradients of the functions fk and pb (⋆);
+Compute F (θt) ;
+δt←Ft(ˆθt)− ˇFt(θt) + 1
+2κt‖θt− ˆθt‖2 ;
+if F (θt)≤F (ˆθt)−mδt then
+// Serious step
+ˆθt+1←θt ;
+end
+else
+// Null step
+ˆθt+1← ˆθt ;
+end
+Based on the oracle results ( ⋆), update the models
+ˇfk and ˇpb by adding the corresponding cutting
+planes ;
+Update the model ˇFt accordingly to build ˇFt+1;
+Update κt to build κt+1 ;
+t←t + 1;
+end
+A. Experimental setting
+For all experiments, we used a 64-bit Ubuntu computer
+with 32 Intel(R) Xeon(R) CPU E5-2620 v4 @ 2.10GHz
+and 32 GB RAM. Algorithm 1 was implemented in Python
+3.6. We compute the clique decomposition thanks to the
+chompack package. To manipulate sparse matrices and solve
+eigenproblems, we use the scientiﬁc packages Scipy and
+numpy. At each iteration, we solve the QP problem in its dual
+form, using the open-source solver OSQP [23]. We execute
+Algorithm 1 with an Armijo parameter m = 0 .01 and a
+relative tolerance parameter of 10−6. We also setKmax = 500
+and Knull
+max = 50 . Based on the isometry between n× n
+complex PSD matrices and 2n×2n real PSD matrices [24], we
+reformulate problem (cSDR) and solve it with the IP solver
+MOSEK. We initialize the PBM with a dual solution given by
+MOSEK; this is why we do not evaluate here the PBM as a
+standalone solver, but as a post-processing for MOSEK. We
+point out that (i) MOSEK is considered as the state-of-the-
+art solver for the ACOPF SDR [2], [6] (ii) we call MOSEK
+with primal and dual feasibility tolerances ( 10−10) smaller
+than tolerance by default ( 10−8). Therefore, the examples of
+MOSEK’s inaccuracy presented here cannot be attributed to
+an early stop of MOSEK due to high-tolerance conﬁguration.
+The considered ACOPF instances are taken from the refer-
+ence library PGLib-OPF v21.07 [17], with typical operating
+conditions (TYP) and less than 7,000 buses. The code is
+Instance Est. LB Cert. LB Cert. LB Progress Progress
+(case ###) MOSEK MOSEK post-proc. est. LB cert. LB
+3012wp k 2.56486 2.54175 2.57994 0.59% 1.5%
+6495 rte 2.65137 2.61727 2.64956 -0.07% 1.2%
+3120sp k 2.13237 2.09093 2.11465 -0.83% 1.1%
+2736sp k 1.30380 1.29815 1.30739 0.28% 0.71%
+2737sop k 7.75459 7.72214 7.77551 0.27% 0.69%
+1354 pegase 1.23135 1.23066 1.23738 0.49% 0.55%
+6515 rte 2.66299 2.65224 2.66667 0.14% 0.54%
+2746wp k 1.62822 1.62361 1.63139 0.19% 0.48%
+6468 rte 2.05831 2.05267 2.06084 0.12% 0.40%
+2746wop k 1.20676 1.20469 1.20806 0.11% 0.28%
+6470 rte 2.21458 2.21198 2.21576 0.053% 0.17%
+1951 rte 2.08388 2.08152 2.08489 0.049% 0.16%
+1888 rte 1.37253 1.37087 1.37296 0.03% 0.15%
+2383wp k 1.86230 1.86129 1.8629 0.03% 0.09%
+4917 goc 1.37226 1.37153 1.37239 0.01% 0.06%
+2869 pegase 2.44727 2.44645 2.44793 0.03% 0.06%
+3022 goc 5.95436 5.95183 5.95505 0.01% 0.05%
+2848 rte 1.28496 1.28476 1.28507 0.01% 0.02%
+2312 goc 4.35665 4.35582 4.35683 0.00% 0.02%
+4601 goc 8.26171 8.26110 8.26216 0.01% 0.01%
+2868 rte 2.00945 2.00933 2.00952 0.00% 0.01%
+2000 goc 9.72929 9.72904 9.72956 0.00% 0.01%
+2742 goc 2.75607 2.75598 2.75607 0.00% 0.00%
+4837 goc 8.71895 8.71883 8.71891 -0.00% 0.00%
+2853 sdet 2.03604 2.03604 2.03604 0.00% 0.00%
+3970 goc 9.60853 9.60741 9.60741 -0.01% 0.00%
+3375wp k 7.40602 7.39211 7.39211 -0.19% 0.00%
+TABLE II
+ESTIMATED AND CERTIFIED LOWER BOUNDS COMPUTED BY MOSEK
+AND BY OUR POST -PROCESSING ALGORITHM (PBM)
+available in the following GitHub repository under MIT li-
+cense: github.com/aoustry/dualACOPFsolver. The
+full results tables and logs are also available at this link.
+B. Numerical results
+For cases up to 1,000 buses, MOSEK is very accurate
+and hence, no signiﬁcant accuracy improvement is made by
+the post-processing. We focus now on the instances with
+more than 1,000 buses. For case4019 goc, case4020 goc
+and case4661 sdet, we obtained an out-of-memory error
+during MOSEK execution. The results for other instances are
+presented in Table II. The estimated lower bound ( ELBM) is
+the value of the (potentially slightly infeasible) dual solution
+ZM = ( y,y,z,z,α,α,β,γ,η,ν,µ ) computed by MOSEK.
+The certiﬁed lower bound given by MOSEK ( CLBM) is the
+value F (θM) with θM := ( α− α,β,γ,η,ν,µ ). We point
+out that if ZM is feasible and optimal in (dualcSDR), then
+both values ELBM and CLBM are equal; case2853 sdet
+gives an example of such a situation. On the contrary, the
+spread between ELBM and CLBM, observed for most of
+the instances in Table II, is due to the slight infeasibility
+of ZM in (dualcSDR). The certiﬁed lower bound given by
+the post-processing ( CLBP) is the best value obtained by
+running Algorithm 1 initialized with ˆθ0 = θM. For brevity,
+these absolute values are expressed in scientiﬁc notation
+without mentioning the scale (e+5 or e+6). The progress
+of the estimated (resp. certiﬁed) lower bound is CLBP−ELBM
+ELBM
+(resp. CLBP−CLBM
+CLBM
+), expressed in %. Table II shows that,
+whether we talk about the progress w.r.t. ELBM or CLBM, the
+post-processing step yields an improvement in most cases:
+the best certiﬁed lower bound gets higher than both values
+22nd Power Systems Computation Conference
+PSCC 2022
+Porto, Portugal — June 27 – July 1, 2022
+7
+Instance UB Estim. gap Certif. gap Time
+(case ###) (IPOPT) decreased by decreased by overhead
+2737sop k 7.77719 93% 97% 549%
+2746wp k 1.63171 91% 96% 272%
+2746wop k 1.20826 87% 94% 61%
+2736sp k 1.30800 85% 94% 465%
+4601 goc 8.26223 86% 93% 4%
+3012wp k 2.59001 60% 79% 444%
+2383wp k 1.86360 46% 70% 814%
+2868 rte 2.00961 43% 66% 86%
+1354 pegase 1.24250 54% 57% 2200%
+2742 goc 2.75616 3.2% 51% 5%
+3120sp k 2.14655 0.0% 43% 346%
+2869 pegase 2.45053 20% 36% 444%
+2000 goc 9.73324 6.8% 12% 978%
+3022 goc 5.98838 2.0% 8.8% 805%
+4917 goc 1.38152 1.4% 8.7% 529%
+1888 rte 1.40530 1.3% 6.1% 3300%
+4837 goc 8.72020 0.0% 6.1% 24%
+2312 goc 4.38452 0.6% 3.5% 240%
+2853 sdet 2.04037 0.0% 0.0% 36%
+3375wp k 7.42469 0.0% 0.0% 65%
+3970 goc 9.60985 0.0% 0.0% 2%
+TABLE III
+OPTIMALITY GAP REDUCTION THANKS TO THE POST -PROCESSING STEP
+for all 27 cases (in Table II) but 5. We see that the progress
+w.r.t. MOSEK’s output value is more than 0.1% in 8 cases;
+it is more than 0.5% in one case. If we ask for certiﬁcation,
+then the progress made by the post-processing step are even
+better: it is more than 0.1% for 13 cases and more than 0.5%
+in 7 cases.
+Unsurprisingly, these accuracy gains have a computational
+cost: calling the PBM after calling MOSEK induces a time
+overhead. Table III presents this time overhead, expressed as
+a percentage of MOSEK’s computational time. We observe
+that this relative overhead is very variable depending on the
+instance, ranging from 2% to 3300%. To conﬁrm that this
+computational overhead is worth it, we measured how the
+lower bound rise reduces the optimality gap. Thanks to the
+solver IPOPT [25], we compute an upper-bound ( UB) on
+val(OPF) (see Table III). Note that for all the instances present
+in Table II but not in Table III, IPOPT failed to converge,
+hence we could not compute an optimality gap. Table III
+displays then the relative reduction of the estimated gap
+(UB−ELBM)−(UB−CLBP)
+UB−ELBM
+= CLBP−ELBM
+UB−ELBM
+and of the certiﬁed gap
+CLBP−CLBM
+UB−CLBM
+. Table III shows that the accuracy gains allowed
+by the post-processing are signiﬁcant, since they are of the
+order of magnitude of the optimality gap: the post-processing
+reduces the certiﬁed optimality gap by more than 50% for 10
+instances. For 5 instances of them, the certiﬁed optimality gap
+is reduced by more than 90%.
+VI. C ONCLUSION
+This paper shows that for many PGLib-OPF instances, the
+dual bound computed by the state-of-the-art interior point
+solver MOSEK can be improved with a nonsmooth opti-
+mization algorithm used as a post-processing step, to such
+extent that the ACOPF optimality gap is signiﬁcantly reduced.
+This illustrates, somehow, a form of complementarity between
+these two algorithms: a ﬁrst-order method may provide dual
+progress in a situation where the employed interior point
+solver stalls. This works also shows the difﬁculty of achieving
+a given precision of the objective function value and thus,
+the importance of manipulating certiﬁed lower bounds, which
+the proposed approach allows. In the context of a global
+optimization approach, the bounds exactness is critical to the
+correctness of the master (e.g. branch-and-bound) algorithm.
+Further steps concern the extension of this approach to the
+complex sum-of-squares hierarchy and the acceleration of this
+bundle algorithm by parallelizing the oracles and using a GPU
+implementation of OSQP. Leveraging warm-starting, we will
+also employ our approach to compute dual bounds for series
+of ACOPF problems with small parameter changes.
+VII. A CKNOWLEDGMENT
+We thank Jean Maeght and Patrick Panciatici for their expert
+advice on the ACOPF problem.
+REFERENCES
+[1] J. Lavaei and S. H. Low, “Zero Duality Gap in Optimal Power Flow
+Problem,” in IEEE Trans. Power Syst. , vol. 27, no. 1, pp. 92-107, 2012.
+[2] D. Molzahn and I. Hiskens, “A Survey of Relaxations and Approximations
+of the Power Flow Equations”, Found. Trends in Elec. Ener. Syst., vol. 4,
+no. 1-2, pp 1-221, 2019.
+[3] D. Bienstock and A. Verma, “Strong NP-hardness of AC power ﬂows
+feasibility,” Oper. Res. Lett., vol. 47, pp. 494–501, 2019.
+[4] C. Coffrin, H. Hijazi and P. van Hentenryck, “Strengthening the SDP
+relaxation of AC power ﬂows with convex envelopes, bound tightening,
+and valid inequalities,” IEEE Trans. Power Syst., vol. 32, no. 5, pp. 3549-
+3558, 2017.
+[5] C. Josz, S. Fliscounakis, J. Maeght, and P. Panciatici.“AC power ﬂow
+data in MATPOWER and QCQP format: iTesla, RTE snapshots, and
+PEGASE.” arXiv preprint arXiv:1603.01533, 2016.
+[6] A. Eltved, J. Dahl, and M. S. Andersen, “On the robustness and scalability
+of semideﬁnite relaxation for optimal power ﬂow problems,” Optim. Eng.,
+vol. 21, no. 2, pp. 375–392, 2020.
+[7] D. K. Molzahn, J. T. Holzer, B. C. Lesieutre and C. L. DeMarco,
+“Implementation of a Large-Scale Optimal Power Flow Solver Based
+on Semideﬁnite Programming,” IEEE Trans. Power Syst. , vol. 28, no.4,
+pp. 3987–3998, 2013.
+[8] R. Gron, C. R. Johnson, E. M. S ´a, and H. Wolkowicz, “Positive Deﬁnite
+Completions of Partial Hermitian Matrices,” Linear Algebra Appl. , vol.
+58, pp. 109-–124, 1984.
+[9] MOSEK ApS, “The MOSEK Fusion API for Python. Version 9.3.5.,”
+2019, https:/docs.mosek.com/9.3/pythonfusion.pdf.
+[10] J. F. Sturm, “Using SeDuMi 1.02, a MATLAB toolbox for optimization
+over symmetric cones.” Optim. Methods Softw., vol. 11, no. 1-4, pp. 625-
+653, 1999.
+[11] M. S. Andersen, J. Dahl, and L. Vandenberghe, “Implementation of
+nonsymmetric interior-point methods for linear optimization over sparse
+matrix cones,” Math. Prog. Comp. ,vol. 2, no. 3, pp. 167–201, 2010.
+[12] R. Madani, A. Kalbat and J. Lavaei, “ADMM for sparse semideﬁnite
+programming with applications to optimal power ﬂow problem,” in 2015
+54th IEEE Conference on Decision and Control , pp. 5932–5939.
+[13] B. O’Donoghue, E. Chu, N. Parikh and S. Boyd, “Conic Optimization
+via Operator Splitting and Homogeneous Self-Dual Embedding,”J. Optim
+Theory Appl., vol.169, no. 3, pp. 1042–1068, 2016.
+[14] Y . Zheng, G. Fantuzzi, A. Papachristodoulou, P. Goulart and A. Wynn,
+“Chordal decomposition in operator-splitting methods for sparse semidef-
+inite programs,” Math. Prog., vol. 180, no. 1, pp. 489–532, 2020.
+[15] J. Wang, V . Magron and J.-B. Lasserre,“Certifying Global Optimality
+of AC-OPF Solutions via the CS-TSSOS Hierarchy,” arXiv preprint
+arXiv:2109.10005, 2021.
+[16] H. Waki, M. Nakata and M. Muramatsu, “Strange behaviors of interior-
+point methods for solving semideﬁnite programming problems in polyno-
+mial optimization,” Comput. Optim. Appl. , vol. 53, pp. 823—844, 2012.
+22nd Power Systems Computation Conference
+PSCC 2022
+Porto, Portugal — June 27 – July 1, 2022
+8
+[17] S. Babaeinejadsarookolaee, et al, “The Power Grid Library for Bench-
+marking AC Optimal Power Flow Algorithms,” 2019, IEEE PES Task
+Force on Benchmarks for Validation of Emerging Power System Algo-
+rithms, available at: http://arxiv.org/abs/1908.02788.
+[18] D. Bienstock, M. Escobar, C. Gentile, and L. Liberti, “Mathematical
+programming formulations for the alternating current optimal power ﬂow
+problem,” 4OR, vol. 18, no. 3, pp. 249-292, 2020.
+[19] L. Vandenberghe, and M. S. Andersen, “Chordal graphs and semideﬁnite
+optimization,” Found. Trends Optim., vol. 1, no. 4, pp. 241-433, 2015.
+[20] H. Komiya, “Elementary proof for Sion’s minimax theorem,” Kodai
+Mathematical Journal, vol. 11, no. 1, pp. 5–7, 1988.
+[21] C. Lemar ´echal, and J. Zowe, “A Condensed Introduction to Bundle
+Methods in Nonsmooth Optimization”. In: Algorithms for Continuous
+Optimization, vol. 434, E. Spedicato, Ed. Dordrecht, Springer, 1994.
+[22] J.B. Hiriart-Urruty, and C. Lemar ´echal, “ Convex analysis and mini-
+mization algorithms I: Fundamentals,” vol. 305, Springer, 2013.
+[23] B. Stellato, G. Banjac, P. Goulart, A. Bemporad, and S. Boyd, “OSQP:
+An operator splitting solver for quadratic programs.” Math. Prog. Comp.,
+vol. 12, no. 4, pp. 637–672, 2020.
+[24] J.-C. Gilbert and C. Josz, “Plea for a semideﬁnite optimization solver
+in complex numbers,” Research Report, Inria Paris. 2017, pp.35., 2017.
+[25] A. W ¨achter and L. T. Biegler, “On the Implementation of a Primal-Dual
+Interior Point Filter Line Search Algorithm for Large-Scale Nonlinear
+Programming,” Math. Prog., vol. 106, no. 1, pp. 25-57, 2006.
+22nd Power Systems Computation Conference
+PSCC 2022
+Porto, Portugal — June 27 – July 1, 2022

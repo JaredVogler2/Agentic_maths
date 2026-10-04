@@ -1,0 +1,50 @@
+{
+  "id": "PS-L082",
+  "slug": "pglib-opf-certified-optima",
+  "title": "PGLib-OPF v23.07: certified global-optimality table for small AC-OPF instances (exact-rational SDP lower bounds + interval-verified incumbents); source of the case14_ieee__sad 3.89% gap report",
+  "field": "Energy systems / AC optimal power flow; convex relaxations; certified numerics",
+  "tracks": [
+    "P",
+    "O"
+  ],
+  "status": "parked",
+  "portfolio_role": "none",
+  "ladder_level": 2,
+  "label": "REPRODUCED_BASELINE",
+  "created": "2026-10-04",
+  "updated": "2026-10-04",
+  "origin": "lead",
+  "next_gate": "Parked (significance 1-2; prior art: Oustry OJMO 2022 closes all PGLib v21.07 cases < 57 buses to 0.01% in floating point; Oustry et al. PSCC 2022 already give rational-certified SDP bounds for TYP). Unpark only for track O if the owner wants an open certified table: K1 by 2026-10-31 - an exactly certified bound (rigorous OBBT/branching, every node bound certified) must close case14_ieee__sad to <= 0.01% relative gap, else KILL.",
+  "canonical_paths": [],
+  "findings": [
+    {
+      "id": "F01",
+      "slug": "prior-art-certified-sdp-and-closure",
+      "label": "PARTIAL_PRIOR_ART",
+      "path": "findings/F01_prior-art-certified-sdp-and-closure/FINDING.md",
+      "summary": "Lead premise largely pre-empted: Oustry (OJMO 2022, Table 2) reports global optimality (0.01% tol) for all PGLib v21.07 instances < 57 buses in TYP/API/SAD, incl. case14_ieee_sad (also closed by PowerModels QC-OBBT); Oustry-D'Ambrosio-Liberti-Ruiz (PSCC 2022) already compute rational/Gershgorin-certified SDP lower bounds for PGLib v21.07 TYP; case14 sad data identical v20.07-v23.07 (angle bound differs from v19.05 by 0.0008 deg). No combined interval-verified UB + exact LB table for v23.07 found (checked 2026-10-04)",
+      "title": "Prior art: certified SDP bounds and floating-point global closure already published",
+      "date": "2026-10-04"
+    },
+    {
+      "id": "F02",
+      "slug": "case14-sad-3p89-gap-source",
+      "label": "OBSERVED_PATTERN",
+      "path": "findings/F02_case14-sad-3p89-gap-source/FINDING.md",
+      "summary": "The 3.89% figure is Table I of Iranpour & Narimani arXiv:2505.18435v1 (BB-QC residual gap, 38 children, 5.51 s); it is a method-specific residual of a QC-based B&B, not evidence the instance is open: the plain Shor SDP bound alone (exactly certified here) leaves 0.092% on v23.07, and Oustry 2022 / PowerModels QC-OBBT report closure on the same data. Not a correction-grade discrepancy",
+      "title": "Source of the case14_ieee__sad 3.89% gap: a weak-B&B residual, not an inconsistency",
+      "date": "2026-10-04"
+    },
+    {
+      "id": "F03",
+      "slug": "certified-gaps-five-small-instances",
+      "label": "VERIFIED_FINITE_RESULT",
+      "path": "findings/F03_certified-gaps-five-small-instances/FINDING.md",
+      "summary": "Exact-rational Lagrangian (Shor SDP) lower bound and Krawczyk/arb-verified AC-feasible incumbent for 5 PGLib v23.07 instances: certified relative gaps case14_ieee 8.1e-7, case14_ieee__api 6.3e-6, case14_ieee__sad 9.2e-4 (LB 2774.2849, UB 2776.8398), case5_pjm 5.2e-2, case5_pjm__sad 1.2e-5; all numbers reproduce published floating-point values (stronger verification of known claims)",
+      "title": "Certified LB/UB enclosures for five small v23.07 instances (reproduces known values)",
+      "date": "2026-10-04"
+    }
+  ],
+  "last_worked_at": "2026-10-04",
+  "work_blocks": 1
+}
