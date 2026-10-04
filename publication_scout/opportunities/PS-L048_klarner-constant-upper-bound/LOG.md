@@ -22,3 +22,6 @@
   PROOF_DRAFT). Red-team notes added to F01-F05. No label downgrades.
 - Decision: GO (ladder 3, secondary). Commits: none by this agent.
 - Next: line-by-line read of Bui's Lemma 'full' appendix; second-algorithm counts n = 19, 20; N ≥ 22.
+
+## 2026-10-04 finish run
+Added a publication-facing note draft and a dependency-audit packet that isolates Bui's Lemma 'full' as the load-bearing hand-proof dependency. No ladder promotion: independent n=19,20 enumeration and proof audit remain required. The 4.4922 claim is explicitly kept conditional.
