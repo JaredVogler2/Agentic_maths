@@ -391,12 +391,17 @@ def validate_reply_item(item: dict[str, Any], state: dict[str, Any]) -> None:
     payload = load_json(source_path, {})
     if payload.get("eligibility") != "reply_to_tracked_outbound":
         raise RuntimeError("source inbox item is not thread-gate eligible")
+    if payload.get("processing_status") != "queued_reply":
+        raise RuntimeError("source inbox item must be marked queued_reply before transport")
     inbound_mid = normalize_msgid(payload.get("message_id"))
     if inbound_mid != normalize_msgid(item.get("in_reply_to")):
         raise RuntimeError("reply in_reply_to does not match eligible inbound message")
     matched = normalize_msgid(payload.get("matched_outbound_message_id"))
     if not matched or matched not in state.get("outbound", {}):
         raise RuntimeError("eligible inbound no longer maps to tracked outbound")
+    prior = state["outbound"][matched]
+    if str(prior.get("opportunity_id", "")) != str(item.get("opportunity_id", "")):
+        raise RuntimeError("reply opportunity does not match the tracked outbound thread")
     sender = (payload.get("from_address") or "").lower()
     recipients = {x.lower() for x in item.get("to", [])}
     if recipients != {sender}:
@@ -404,6 +409,18 @@ def validate_reply_item(item: dict[str, Any], state: dict[str, Any]) -> None:
     if item.get("cc"):
         raise RuntimeError("automatic replies may not add CC recipients")
     assert_contact_allowed(str(item.get("opportunity_id", "")), sender)
+
+
+def validate_followup_item(item: dict[str, Any], state: dict[str, Any], recipient: str) -> None:
+    anchor = normalize_msgid(item.get("in_reply_to"))
+    if not anchor or anchor not in state.get("outbound", {}):
+        raise RuntimeError("follow-up must be anchored to a tracked outbound Message-ID")
+    prior = state["outbound"][anchor]
+    if str(prior.get("opportunity_id", "")) != str(item.get("opportunity_id", "")):
+        raise RuntimeError("follow-up opportunity does not match tracked thread")
+    prior_recipients = {x.lower() for x in (prior.get("to") or []) + (prior.get("cc") or [])}
+    if recipient.lower() not in prior_recipients:
+        raise RuntimeError("follow-up recipient was not a recipient on the tracked thread")
 
 
 def compose_message(item: dict[str, Any], sender: str, message_id: str) -> EmailMessage:
@@ -434,6 +451,8 @@ def send_one(item_path: Path, item: dict[str, Any], settings: dict[str, Any], co
     recipients = [x.strip().lower() for x in (item.get("to") or []) if x.strip()]
     if not recipients:
         raise RuntimeError(f"{item_path.name}: empty to list")
+    if len(recipients) != 1:
+        raise RuntimeError(f"{item_path.name}: research mail must have exactly one direct recipient")
     if kind in {"initial", "followup"} and not opportunity_is_review_ready(opp):
         raise RuntimeError(f"{item_path.name}: opportunity {opp} is not EXPERT_REVIEW_READY")
     if kind == "initial":
@@ -449,6 +468,7 @@ def send_one(item_path: Path, item: dict[str, Any], settings: dict[str, Any], co
             first = parse_iso(row.get("first_contact_utc", ""))
             if first and now_utc() - first < dt.timedelta(days=int(config.get("followup_after_days", 8))):
                 raise RuntimeError(f"follow-up is too early for {recipient}")
+            validate_followup_item(item, state, recipient)
     elif kind == "reply":
         validate_reply_item(item, state)
     else:
@@ -486,6 +506,13 @@ def send_one(item_path: Path, item: dict[str, Any], settings: dict[str, Any], co
     }
     for recipient in recipients:
         update_ledger(item, recipient, message_id, kind)
+    if kind == "reply":
+        source_path = (ROOT / str(item["source_inbox_file"])).resolve()
+        source_payload = load_json(source_path, {})
+        source_payload["processing_status"] = "sent_reply"
+        source_payload["reply_message_id"] = message_id
+        source_payload["replied_at_utc"] = iso_now()
+        save_json(source_path, source_payload)
     OUTBOX_SENT.mkdir(parents=True, exist_ok=True)
     item["message_id"] = message_id
     item["transport_status"] = "already_present_in_sent" if already else "sent"
