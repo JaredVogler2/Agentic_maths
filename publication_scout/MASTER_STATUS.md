@@ -138,6 +138,7 @@ Open high-value signals (§9.6): **2026-10-03 (v8tfe7), PS-L046 F01**: p_c^site(
 | 2–5 | rest | — | — | — | — |
 
 ## Integration ledger (unmerged program branches)
+| Agentic_maths | research/run-2026-10-05-0149-psl023 (PR #207) | F13 + verifier | **blocked, not merged**: publication_scout opportunity-index CI run 37277833571 failed because 15 pre-existing PS-L106–127 folders lack required cards/files; research package itself checkpointed | 2026-10-05 |
 | repository | branch | last commit | disposition | date |
 |---|---|---|---|---|
 | Agentic_maths | claude/jolly-faraday-0vi36n | d4eb0998 | merged (7vsbpx): PS-L063/PS-L067 template folders, made valid; full texts dropped | 2026-10-04 (7vsbpx) |
