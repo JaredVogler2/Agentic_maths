@@ -5,6 +5,8 @@
 **Status:** active high-value signal
 **Level:** 8 — NOVELTY_REAUDITED
 **Canonical finding:** `findings/F04_monotone_1in3_np_completeness/`
+**Canonical manuscript:** `manuscript/MANUSCRIPT.md`
+**Expert-review packet:** `expert_review/EXPERT_REVIEW_PACKET.md`
 
 Doty–Zhu prove SUBSET-ATOMIC is in NP and SUBSET-FIXED-ATOMIC is strongly NP-complete, then leave the unrestricted lower bound open as journal Conjecture 26.
 
@@ -24,3 +26,10 @@ The construction is polynomial and has constant-bounded stoichiometry (maximum c
 - publication CI gate installed; clean-checkout run is next.
 
 F01 singleton collapse is a separate structural theorem and is not needed for F04.
+
+
+## Publication packaging status — 2026-10-05
+
+The canonical review package now includes `HARVEST.md`, `manuscript/MANUSCRIPT.md`, an expert-review packet, venue-fit note, and a frozen manifest file list plus SHA-256 manifest generator. Historical F01/FPT manuscript drafts are retained for provenance but are explicitly superseded by the F04 NP-completeness manuscript.
+
+The ladder remains **Level 8**. PR #209's PS-L111 publication workflow was retried and again failed before executing any step; the repository index workflow failed the same way. A green clean-checkout run is still required for Level 9. The review-package file set is now frozen in `verification/manifest.sha256`; any later change to a listed file must regenerate the manifest. A green clean-checkout Actions run is still required before Level 9.
