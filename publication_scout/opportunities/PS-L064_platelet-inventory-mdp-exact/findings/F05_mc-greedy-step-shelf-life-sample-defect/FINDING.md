@@ -1,6 +1,6 @@
 # F05 Code defect in the published ADP's Monte Carlo greedy step: all replications reuse one shelf-life draw (m = 5, m = 8)
 
-Opportunity: PS-L064 · Date found: 2026-10-04 · Label: `OBSERVED_PATTERN` · Track(s): P, O
+Opportunity: PS-L064 · Date found: 2026-10-04 · Label: `PROOF_DRAFT` · Track(s): P, O
 
 ## Claim
 (Observed by code inspection; the effect on results is not quantified.) In github.com/INFORMSJoC/2023.0245 @ b9c4b01,
@@ -28,6 +28,12 @@ The m = 3 ADP uses exact expectations (`Decision`/`Q`) and is not affected. The 
 `ExactDecision`) is not affected, consistent with our bit-exact reproduction of it (F03). The simulation evaluator
 `ExpCost` indexes U[rep][t] correctly and is not affected.
 
+## Exact estimator consequence
+
+The code observation has now been promoted to a precise theorem in `THEOREM.md`. If (R) is the number of Monte Carlo replications, the published routine computes a sample average of (g(D_r,Y^*)) with one fixed shelf-life draw (Y^*). Under the usual integrability condition, as (R	oinfty) it converges almost surely to the **conditional** expectation (E_D[g(D,Y^*)]), not the intended joint expectation (E_{D,Y}[g(D,Y)]).
+
+Therefore increasing the replication count cannot average out the missing shelf-life randomness. Numerical policy impact remains a separate experiment.
+
 ## Evidence
 Line numbers above, grep output in LOG.md (2026-10-04 entry). The source files are not copied into this repository.
 
@@ -50,4 +56,4 @@ Not reported in S1, S2 (issues not checked; owner task) or S3. Novelty class (§
 Run claude/jolly-faraday-7vsbpx, 2026-10-04, while checking which decision rule produced each published number.
 
 ## Promotion
-Not promoted.
+2026-10-05: code observation strengthened to `PROOF_DRAFT` via `THEOREM.md`; the opportunity remains Level 4 because numerical impact and the broader m=5/m=8 campaign have not completed their independent gates.
