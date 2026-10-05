@@ -43,8 +43,9 @@ verify_upper_bound.sh). All agent-written: correlated verification.
 
 **Next gate:** level 8 requires the specialist bibliographic checks recorded in the novelty audit plus the owner priority/contact decision. A bounded 2026-10-05 priority recheck found no public source stating the 4x6 maximum and no public Ickstadt dissertation; the current Sep-2026 competing paper still headlines 4x5=17 rather than a 4x6 exact result. This reduces no formal gate because unpublished dissertation/material remains plausible; see `literature/PRIORITY_RECHECK_2026-10-05.md`. Level 6/7 are complete: `manuscript/THEOREM_PROOF.md` gives the self-contained reduction and `expert_review/HOSTILE_REFEREE_2026-10-04.md` returned `SURVIVES_WITH_FIXES`; all required fixes are incorporated. The publication verification wrapper/CI is added; GitHub Actions currently fails before runner startup repository-wide, so the executable wrapper should be rerun when service recovers. This infrastructure outage is not treated as a failed mathematical gate.
 
-**Human-only items:** owner decision whether/how to communicate with the S1 authors or post a note (§3.4); expert
-read of the 1-paragraph reduction.
+**2026-10-05 priority recheck:** the current September 2026 competing paper still publicly headlines 4x5=17 rather than an exact 4x6 result; a bounded search found no public Ickstadt dissertation/material stating M(4,6)=29. See `literature/PRIORITY_RECHECK_2026-10-05.md`. Priority risk remains high because the same active group is working on the problem. Level remains 7.
+
+**Human-only items:** specialist/library search for dissertation/unposted material; owner decision whether/how to communicate with the S1 authors or post a note (§3.4); expert read of the 1-paragraph reduction.
 
 ## Level history
 | date | from → to | why (evidence) |
