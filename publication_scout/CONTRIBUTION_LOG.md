@@ -182,3 +182,6 @@ Owner requested immediate advancement of the newest discovery opportunities. AI-
 
 ## 2026-10-04 — all-live recent opportunity continuation
 AI-core executed exact DNR graph/relaxation mining and derived/proved the PS-L115 G_k gap family; independently derived the PS-L111 fixed-parameter consequence. Owner directed continuation but supplied no mathematical result. Remaining candidates were held to their source/certificate gates rather than promoted on heuristic evidence. No external contact.
+
+## 2026-10-05: PS-L111 Conjecture 26 hardening
+The owner's live instruction was to continue the autonomous discovery/solving program; the owner did not supply the twin-isomerization reduction or its proof. The AI research sessions generated F01 and the canonical F04 MONOTONE-1-IN-3-SAT reduction, proof, manuscript, hostile audits, verification code and novelty searches. The current ChatGPT session reconciled overlapping drafts, rechecked the journal statement, hardened repeated-literal handling, broadened the discovery-specific novelty audit, and added the clean-checkout publication gate. No independent human mathematical review has yet occurred. Any eventual authorship, AI disclosure, priority wording or submission remains a human responsibility.
