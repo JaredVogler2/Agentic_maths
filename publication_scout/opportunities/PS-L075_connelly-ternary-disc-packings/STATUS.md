@@ -38,10 +38,9 @@ statement fidelity); see `red_team/REDTEAM_2026-10-03.md`. Correlated (same mode
 
 **Written proof and exact certificates (2026-10-03, run 8pbn9a):** `manuscript/F01_proof.md` (F04): every disc size has exactly two admissible coronas in cases 78/123; bundle counting with O(R) boundary terms bounds every triangulated packing (not only periodic) by B78 = 0.9102079224696123022 (degree 4) and B123 = δ_T = 0.9094548637038017570 (degree 11); competitor densities 0.91158783183594559 (degree 16) and 0.91135784508098715 (degree 88); strict inequality certified (python-flint tower + PARI/GP); also refutes the stricter all-three-sizes reading. Hostile red team with new code (F06, `red_team/REDTEAM_F01_proof_2026-10-03.md`): SURVIVES; GAP-1c (square density) fixed in §2. Near-miss sweep F05: no further refuted case (broader-sweep run 1 of 3 under kill criterion 3).
 
-**Next gate:** level 8: novelty re-audit specific to the discovery (Comput. Geom. 115 (2023) journal version, S4 survey re-read, forward citations, discovery terminology); then Part C (C0 harvest, CI gate, manuscript, packet).
+**Next gate:** level 8 remains blocked only on direct inspection of the full *Computational Geometry* 115 (2023) case list. A 2026-10-05 publisher-page recheck confirms the **journal abstract itself reports 45 counterexamples**, matching the later thesis whose exact 45-case list excludes 78/123 and calls them open; residual collision risk is therefore very low but not zero. See `literature/JOURNAL_RECHECK_2026-10-05.md`. After O1, if clean, promote novelty to `APPARENTLY_NOVEL_PENDING_EXPERT_REVIEW` and proceed to Part C.
 
-**Human-only items:** none now. Later: whether and how to tell the original authors (Fernique, Pchelina) is an owner
-decision (§3.4); priority risk is low-moderate (one active group).
+**Human-only items:** O1 now applies: use institutional/author access to the full *Computational Geometry* 115 (2023) paper and search the case list for 78, 123 and b2. Later: whether and how to tell the original authors (Fernique, Pchelina) is an owner decision (§3.4); priority risk is low-moderate (one active group).
 
 ## Level history
 | date | from → to | why (evidence) |
