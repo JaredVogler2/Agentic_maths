@@ -24,7 +24,7 @@ stage "large frozen artifact digests"
 sha256sum "$ROOT/results/P03/leaf16/cores_R_canonical_complements.g6.gz" "$ROOT/results/P03/leaf16/attach_R_all_cores.log.gz"
 
 stage "frozen dependency and branch checker"
-python "$V/chain_check.py"
+python "$V/chain_check.py" | tee "$V/chain_evidence.json"
 
 stage "leaf-11 setup from definitions"
 python "$V/check_setup.py"
