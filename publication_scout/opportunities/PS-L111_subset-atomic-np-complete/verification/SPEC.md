@@ -14,11 +14,12 @@ Why {2,3} is complete on used variables: three nonatom counts each >=2 must sum 
 
 Expected committed result: 1,042 formulas; 493 YES; 549 NO; 0 failures.
 
-## Checker B: arbitrary-Delta MILP cross-check
-Encode Definition 6 directly for each candidate nonempty Delta subseteq Lambda:
+## Checker B: `check_f04_arbitrary_delta_milp.py` — arbitrary-Delta MILP cross-check
+Encode the journal Definition 3 + Definition 6 directly for each candidate nonempty Delta subseteq Lambda:
 - atom species rows are their required distinct unit vectors;
 - nonatom decomposition vectors are nonnegative integers with l1 >=2;
 - every reaction conserves every atom coordinate.
+- Definition 3 atom occurrence is already satisfied by each atom species' required unit row; no stronger molecular-occurrence condition is imposed.
 
 Compare existence of any feasible Delta with direct Boolean one-in-three satisfiability. This checker intentionally does not use the twin-exclusion lemma as a preprocessing rule.
 
@@ -30,3 +31,7 @@ The MILP cross-check is a second implementation, but because it was agent-writte
 - polynomial-time construction;
 - NP membership from the published paper;
 - novelty and statement fidelity.
+
+
+## Negative control
+Run `check_f04_arbitrary_delta_milp.py --negative-control`. It changes the clause coefficient from 7 to 6; the resulting CRN encoding is intentionally no longer equivalent to one-in-three satisfiability. The checker must detect at least one mismatch, guarding against a verifier that accepts all constructions indiscriminately.
