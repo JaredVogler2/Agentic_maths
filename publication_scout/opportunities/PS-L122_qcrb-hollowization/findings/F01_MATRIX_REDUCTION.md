@@ -1,0 +1,4 @@
+# F01 — matrix-theoretic reduction and bounded target
+The 2026 metrology paper proves QCRB saturation iff a model-dependent finite family of traceless operators can be simultaneously hollowized by the measurement vectors. Existing matrix-analysis literature already solves simultaneous orthogonal hollowization for pairs in important real settings, so “classify pairs” is too broad.
+Surviving target: smallest genuinely complex Hermitian triple/dimension where the quantum POVM completeness constraint changes hollowizability. First exact case is d=3, three traceless Hermitians. Encode vectors x_j with sum_j x_j x_j^*=I and x_j^* A_i x_j=0 for all i,j. Search rational/Gaussian-integer operator triples and certify feasibility/infeasibility via polynomial elimination/SDP certificates.
+Verdict: GO, level 2 PROOF_IDEA. This is the strongest surviving new lead in the batch.
