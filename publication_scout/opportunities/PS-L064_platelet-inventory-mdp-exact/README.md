@@ -22,8 +22,8 @@ the exact optima and the true gaps?
   κ = 100: 5.8%, 9.7%) splits into a true ADP gap (3.7%/12.1%; 2.8%/5.9%; CRN estimates) and IR-bound looseness
   (4.3%/9.7%; 3.5%/5.8%). Exact Myopic gaps are 5.0%/13.1% (κ = 10) and 20.7%/37.8% (κ = 100). In the worst case the
   LB is 9.7% loose, but ADP is still about 12% above optimal and no better than Myopic.
-- F05 `OBSERVED_PATTERN`: a loop-variable defect in the authors' Monte Carlo greedy step (`ExpDisCost`) makes all 100
-  replications reuse one shelf-life draw. It affects m = 5 ADP iterations 1-10 and all of m = 8. Impact not quantified.
+- F05 `PROOF_DRAFT`: a loop-variable defect in the authors' Monte Carlo greedy step (`ExpDisCost`) makes all 100
+  replications reuse one shelf-life draw. It affects m = 5 ADP iterations 1-10 and all of m = 8. A formal theorem shows the implemented Monte Carlo average converges to a conditional shelf-life expectation rather than the intended joint expectation; impact on the learned policy is not yet quantified.
 - F06 `EXPERIMENTAL_SIGNAL` (m = 8, A2): the coded model has 6,216,210 states (Farrington et al.: 12.6 billion under
   their convention, "infeasible"). V* was certified for 9 of 36 settings (6 exogenous, 3 baseline-endogenous with κ = 10), each in about 90-135 s on one core.
   Endogenous Bellman steps take 2.2 s per weekday, so all 36 settings need about 2 core-hours. CRN-estimated true gaps
