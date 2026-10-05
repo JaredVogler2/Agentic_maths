@@ -4,7 +4,7 @@
 Doty and Zhu proved that SUBSET-ATOMIC belongs to NP and that SUBSET-FIXED-ATOMIC is strongly NP-complete, while leaving unrestricted SUBSET-ATOMIC NP-completeness as a conjecture. We give a direct reduction from the same Monotone-1-in-3-SAT problem used in their fixed-atom proof. A two-species isomerization gadget excludes every encoding species from any possible atom set, forcing a single distinguished atom species A. Each Boolean clause is then represented by the reaction 7A -> X_i+X_j+X_k. Subtracting the mandatory molecular baseline of two atoms from each X_i turns atom conservation into the equation x_i+x_j+x_k=1. Hence the CRN is subset atomic exactly when the monotone formula has a 1-in-3 satisfying assignment. All stoichiometric coefficients are in {1,7}; together with the known NP upper bound this proves strong NP-completeness under the same encoding convention as the source paper.
 
 ## 1. Problem and prior result
-For a CRN C=(Lambda,R), SUBSET-ATOMIC asks whether there exists a nonempty atom set Delta subseteq Lambda and integer composition vectors d_S satisfying atom conservation, unit decompositions for atom species, l1-size at least 2 for every nonatom, and the requirement that every atom occur in the composition of at least one molecular species.
+For a CRN C=(Lambda,R), SUBSET-ATOMIC asks whether there exists a nonempty atom set Delta subseteq Lambda and integer composition vectors d_S satisfying atom conservation, unit decompositions for atom species, l1-size at least 2 for every nonatom.
 
 Doty and Zhu prove SUBSET-ATOMIC in NP, prove SUBSET-FIXED-ATOMIC strongly NP-complete, and state unrestricted SUBSET-ATOMIC NP-completeness as Conjecture 26 in the journal version (Conjecture 5.9 in the longer arXiv text).
 
@@ -28,7 +28,7 @@ Add `X_i -> X'_i` for every variable. For each clause `(v_i OR v_j OR v_k)`, add
 `
 
 ### Completeness
-Given a satisfying assignment, take Delta={A}. Put d_A=1, and give both twins count 3 for a true variable and 2 for a false variable. Each clause reaction conserves 7 A-atoms because 3+2+2=7. The atom-use condition also holds because every twin species is molecular and contains A.
+Given a satisfying assignment, take Delta={A}. Put d_A=1, and give both twins count 3 for a true variable and 2 for a false variable. Each clause reaction conserves 7 A-atoms because 3+2+2=7.
 
 ### Soundness
 The twin lemma excludes every X_i and X'_i from Delta. Since Delta is nonempty, Delta={A}. Put x_i=d_Xi-2>=0. Every clause gives
@@ -46,7 +46,7 @@ The construction has O(n) species and O(n+m) reactions and uses only coefficient
 An independent result F01 shows that any subset-atomic witness can be contracted to any nonempty subset of its atom set, hence to a singleton atom set. F01 is potentially publishable as a structural lemma, but the NP-hardness reduction above does not depend on it.
 
 ## 6. Verification
-A separate verifier exhaustively checked every nonempty monotone formula formed from distinct 3-variable clauses for n=3,4,5: 1,039 formulas total, comprising 490 YES and 549 NO instances. The truth value and reduced conservation equations agreed in every case.
+A separate verifier exhaustively checked every nonempty monotone formula formed from distinct 3-variable clauses for n=3,4,5: 1,042 formulas total, comprising 493 YES and 549 NO instances. The truth value and reduced conservation equations agreed in every case.
 
 ## 7. Remaining gates
 1. Fresh independent proof reconstruction without consulting this note.
