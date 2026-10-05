@@ -348,3 +348,6 @@ Re-attacked PS-L111/L122/L063/L123/L113/L124/L106 regardless of probability. L11
 
 ## Publication-oriented campaign
 All seven recent targets attacked again. PS-L111 now has publication draft V2 integrating singleton collapse + species-parameter FPT. PS-L063 blocker resolved: upstream Hopf_86_plus_1 is categorically not the Remark-4.8 19, so reconstruct the 19 from Section-4 full classification; opportunity reopens. PS-L106 exact support program now has 8960 projection-cover inequalities plus weighted/off-diagonal stages. PS-L113 open target reconfirmed by NIST but recursive certificate still needs primary recurrence artifacts. L122/L123/L124 retain their exact theorem gates without overclaiming.
+
+
+Top-50 campaign: see TOP50_CAMPAIGN_2026-10-04.md. Fifty opportunities now have ranked terminal-probability positions and concrete next falsifiable gates. Scheduled randomized/starvation-protected rotation remains unchanged.
