@@ -1,22 +1,26 @@
-# PS-L111 — Complexity of Subset-Atomic CRNs
+# PS-L111 — Strong NP-completeness of unrestricted SUBSET-ATOMIC
 
-**Field:** theoretical chemical reaction networks / complexity
+**Field:** theoretical chemical reaction networks / computational complexity
 **Track:** P
-**Status:** active
-**Level:** 1
-**Label:** OPENNESS_RECONFIRMED
+**Status:** active high-value signal
+**Level:** 8 — NOVELTY_REAUDITED
+**Canonical finding:** `findings/F04_monotone_1in3_np_completeness/`
 
-Doty–Zhu prove Subset-Atomic is in NP and Subset-Fixed-Atomic is strongly NP-complete, then state Conjecture 5.9: unrestricted Subset-Atomic is NP-complete. A fresh literature search on 2026-10-04 found the original 2017/2018 paper and no later resolution.
+Doty–Zhu prove SUBSET-ATOMIC is in NP and SUBSET-FIXED-ATOMIC is strongly NP-complete, then leave the unrestricted lower bound open as journal Conjecture 26.
 
-## Why this is agent-suitable
-This is a finite combinatorial decision problem. Verification is exact integer linear algebra. The published fixed-atom reduction from Monotone-1-in-3-SAT is explicit and small; the missing step is to force or recover the atom set without giving it as input.
+## Candidate resolution
+For every Boolean variable create twins `X_i,X'_i` and the isomerization `X_i -> X'_i`. Conservation forces equal decompositions; if either twin were an atom, the other would either be a nonatom of forbidden size 1 or a distinct atom required to have a different unit vector. Thus all twins are excluded from every possible atom set, forcing `Delta={A}`.
 
-## New structural formulation
-For stoichiometric matrix A, a subset-atomic witness is a nonempty Delta subset of species plus a nonnegative integer matrix D such that A D=0, atom rows form the identity on Delta, every nonatom row has l1 norm >=2, and every atom occurs in at least one nonatom composition. Thus the conjecture is a discrete basis-selection problem inside the nonnegative integer kernel of A.
+For each monotone 1-in-3 clause add `7A -> X_i+X_j+X_k`, preserving literal multiplicity if an index repeats. With `x_i=d_Xi-2`, conservation is exactly the one-in-three constraint. Conversely use molecular count 3 for true and 2 for false variables.
 
-## First falsifiable attack
-Start from the published Monotone-1-in-3 reduction with intended atoms {T,F,P,Q}. Search automatically for small forcing gadgets G_A that have the following property under subset atomicity: designated species A must be atomic in every valid witness, while preserving satisfiability when A is intended atomic. Enumerate CRNs with <=4 auxiliary species and <=5 bounded-coefficient reactions, encode subset atomicity as MILP for every possible atom subset, and retain only gadgets with a machine-checkable exhaustive certificate.
+The construction is polynomial and has constant-bounded stoichiometry (maximum coefficient 7). Together with the published NP upper bound this gives NP-completeness and supports the strong-NP-completeness strengthening under the source paper's encoding convention.
 
-If such a forcing gadget exists, attach four copies to the published reduction; then prove that the resulting unrestricted network is subset atomic iff the SAT instance is satisfiable, yielding NP-hardness and hence NP-completeness.
+## Verification
+- exact journal statement and source problem checked;
+- hostile proof audit survives;
+- 1,042 exhaustive formula families checked with zero mismatch;
+- separate arbitrary-Delta MILP checker directly encodes journal subset atomicity;
+- bounded current novelty audit found no later resolution;
+- publication CI gate installed; clean-checkout run is next.
 
-Kill criterion: exhaustive bounded gadget search plus structural analysis shows this forcing strategy impossible; then switch to direct reduction.
+F01 singleton collapse is a separate structural theorem and is not needed for F04.
