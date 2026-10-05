@@ -2,3 +2,6 @@
 2026-10-04: discovered during solve-or-kill chemistry scout. Current web search found no resolution after the 2018 journal paper. Extracted exact witness constraints and designed forcing-gadget synthesis route from the published fixed-atom reduction.
 
 2026-10-04: F01 singleton-collapse theorem proved and hostile-self-reviewed. Journal Definition 6 checked directly; transformation is compatible with primitive-atomic atom-usage condition. Fresh exact-phrase/forward searches found no collision. Level 1->3 PROOF_DRAFT; no claim of full Conjecture 26 resolution.
+
+
+2026-10-05: F04 canonical hardening on clean branch. Journal Definition 3/6 and Conjecture 26 rechecked; repeated literal occurrences handled by stoichiometric multiplicity; F04 remains independent of F01. Discovery-specific novelty audit broadened with no collision found. Exact-definition arbitrary-Delta MILP checker and publication CI workflow added. Internal ladder 7 -> 8; clean-checkout CI is next.
