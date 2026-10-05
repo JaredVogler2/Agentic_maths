@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "opportunity_id": "PS-L056",
+  "title": "Every biplanar graph on 19 vertices is 9-colourable",
+  "source_repo": "JaredVogler2/Agentic_maths",
+  "source_commit": "0cd567d7436bb31eacf0520ce93a6c3acb6ae28d",
+  "package_version": "v0.1-review",
+  "intended_external_repo": "JaredVogler2/review-PS-L056-earth-moon-n19",
+  "visibility": "private",
+  "headline_label": "PENDING_FINAL_GREEN_CI",
+  "include": [
+    {
+      "source": "publication_scout/opportunities/PS-L056_earth-moon-n19/manuscript/MANUSCRIPT.md",
+      "dest": "MANUSCRIPT.md"
+    },
+    {
+      "source": "publication_scout/opportunities/PS-L056_earth-moon-n19/manuscript/T12_T15_PROOF_v2.md",
+      "dest": "proof/T12_T15_PROOF_v2.md"
+    },
+    {
+      "source": "publication_scout/opportunities/PS-L056_earth-moon-n19/red_team/ORDER19_CHAIN_AUDIT_2026-10-05.md",
+      "dest": "audit/ORDER19_CHAIN_AUDIT.md"
+    },
+    {
+      "source": "publication_scout/opportunities/PS-L056_earth-moon-n19/findings/F01_leaf16-no-counterexample/FINDING.md",
+      "dest": "evidence/LEAF16.md"
+    },
+    {
+      "source": "publication_scout/opportunities/PS-L056_earth-moon-n19/findings/F02_leaf11-no-counterexample/FINDING.md",
+      "dest": "evidence/LEAF11.md"
+    },
+    {
+      "source": "publication_scout/opportunities/PS-L056_earth-moon-n19/verification/SPEC.md",
+      "dest": "verification/SPEC.md"
+    },
+    {
+      "source": "publication_scout/opportunities/PS-L056_earth-moon-n19/verification/chain_check.py",
+      "dest": "verification/chain_check.py"
+    },
+    {
+      "source": "publication_scout/opportunities/PS-L056_earth-moon-n19/verification/g4_check.py",
+      "dest": "verification/g4_check.py"
+    },
+    {
+      "source": "publication_scout/opportunities/PS-L056_earth-moon-n19/verification/manifest.sha256",
+      "dest": "verification/manifest.sha256"
+    },
+    {
+      "source": "publication_scout/opportunities/PS-L056_earth-moon-n19/verification/verify_publication.sh",
+      "dest": "verification/verify_publication.sh"
+    },
+    {
+      "source": "research/P03_LEAF16_REFEREE_2026-10-02.md",
+      "dest": "audit/LEAF16_REFEREE.md"
+    }
+  ],
+  "exclude_patterns": [
+    "prompts/",
+    "publication_scout/CONTACT_LEDGER.csv",
+    "publication_scout/email_bot/",
+    "**/*secret*",
+    "**/*token*",
+    "invention/",
+    "unrelated opportunity folders"
+  ],
+  "required_root_files": [
+    "README.md",
+    "REVIEW_GUIDE.md",
+    "RESEARCH_PROVENANCE.md"
+  ],
+  "checks": [
+    "builder verifies freeze_paths are unchanged from frozen_claim_commit",
+    "all include paths resolve",
+    "no file outside allow-list exported",
+    "verification command succeeds",
+    "package provenance and SHA-256 manifest generated"
+  ],
+  "frozen_claim_commit": "0cd567d7436bb31eacf0520ce93a6c3acb6ae28d",
+  "freeze_paths": [
+    "publication_scout/opportunities/PS-L056_earth-moon-n19/manuscript/",
+    "publication_scout/opportunities/PS-L056_earth-moon-n19/red_team/ORDER19_CHAIN_AUDIT_2026-10-05.md",
+    "publication_scout/opportunities/PS-L056_earth-moon-n19/verification/",
+    "publication_scout/opportunities/PS-L056_earth-moon-n19/findings/F01_leaf16-no-counterexample/",
+    "publication_scout/opportunities/PS-L056_earth-moon-n19/findings/F02_leaf11-no-counterexample/",
+    "research/P03_LEAF16_REFEREE_2026-10-02.md"
+  ],
+  "theorem_artifact_commit": "0cd567d7436bb31eacf0520ce93a6c3acb6ae28d"
+}

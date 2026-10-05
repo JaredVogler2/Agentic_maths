@@ -1,0 +1,79 @@
+name: PS-L056 publication gate
+
+on:
+  push:
+    paths:
+      - 'publication_scout/opportunities/PS-L056_earth-moon-n19/**'
+      - 'results/P03/leaf16/**'
+      - 'src/p03/leaf16/**'
+      - '.github/workflows/ps-l056-publication.yml'
+  pull_request:
+    paths:
+      - 'publication_scout/opportunities/PS-L056_earth-moon-n19/**'
+      - 'results/P03/leaf16/**'
+      - 'src/p03/leaf16/**'
+      - '.github/workflows/ps-l056-publication.yml'
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install pinned Python and system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libz3-4 curl
+          python -m pip install --upgrade pip
+          python -m pip install networkx==3.6.1 numpy==2.3.5 scipy==1.17.0
+
+      - name: Install pinned Lean toolchain manager
+        shell: bash
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Validate PS-L056 reviewer dossiers
+        run: |
+          python publication_scout/researcher_discovery/rank_candidates.py publication_scout/opportunities/PS-L056_earth-moon-n19/expert_review/RESEARCHER_CANDIDATES.json
+          python publication_scout/researcher_discovery/clear_contact_ledger.py publication_scout/opportunities/PS-L056_earth-moon-n19/expert_review/RESEARCHER_CANDIDATES.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("publication_scout/opportunities/PS-L056_earth-moon-n19/expert_review")
+          c=json.loads((p/"RESEARCHER_CANDIDATES.json").read_text())
+          sel=json.loads((p/"SELECTED_REVIEWERS.json").read_text())
+          byid={x["candidate_id"]:x for x in c["candidates"]}
+          assert 8 <= len(byid) <= 20
+          assert sel["selected_count"] == len(sel["selected"]) == 5
+          for x in sel["selected"]:
+              y=byid[x["candidate_id"]]
+              assert y["contact_status"]=="verified_public"
+              assert y["ledger_status"]=="clear"
+              assert y["send_eligible"] is True
+              assert y["score_total"] >= 65
+              assert y["public_email"] == x["public_email"]
+          print("PS-L056 reviewer dossiers PASS")
+          PY
+
+      - name: Run PS-L056 publication gate
+        run: bash publication_scout/opportunities/PS-L056_earth-moon-n19/verification/verify_publication.sh
+
+      - name: Upload gate evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ps-l056-publication-evidence
+          path: |
+            publication_scout/opportunities/PS-L056_earth-moon-n19/verification/publication_gate.log
+            publication_scout/opportunities/PS-L056_earth-moon-n19/verification/PASS.txt
+          if-no-files-found: warn
