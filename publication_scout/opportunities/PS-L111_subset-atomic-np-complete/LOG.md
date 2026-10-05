@@ -5,3 +5,6 @@
 
 
 2026-10-05: F04 canonical hardening on clean branch. Journal Definition 3/6 and Conjecture 26 rechecked; repeated literal occurrences handled by stoichiometric multiplicity; F04 remains independent of F01. Discovery-specific novelty audit broadened with no collision found. Exact-definition arbitrary-Delta MILP checker and publication CI workflow added. Internal ladder 7 -> 8; clean-checkout CI is next.
+
+
+2026-10-05: publication packaging continuation. Added canonical F04 NP-completeness manuscript, contribution harvest, expert-review packet, venue-fit note, and deterministic SHA-256 manifest file list/generator. Historical F01/FPT manuscript drafts explicitly marked superseded to prevent reviewer confusion. PR #209 publication CI and the repository index workflow were re-run; both again failed before executing any step, so ladder remains level 8 and the final manifest freeze remains pending green infrastructure.
