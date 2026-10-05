@@ -18,13 +18,13 @@ randomized/starvation-protected selection governs after intake.
 | newly explicit domain | status | opportunity / finding | last substantive scout | next action |
 |---|---|---|---|---|
 | Advanced physics | PENDING | — | — | sample a source-stated open problem with proof/certified-compute/reproducible benchmark path |
-| Quantum physics / foundations | PENDING | — | — | separate from generic quantum-information leads; target an explicit physics statement |
-| Quantum computing / information | PENDING | — | — | seed a safe exact algorithm/complexity/error-correction/verification candidate |
-| Quantum chemistry / chemical physics | PENDING | — | — | target electronic-structure, molecular Hamiltonian, spectroscopy or certified-computation opportunity |
+| Quantum physics / foundations | COMPLETE | PS-L123, PS-L126 | 2026-10-04 | PS-L123 finite 2D gap/area-law certificate; PS-L126 process-matrix feeder after solved-headline correction |
+| Quantum computing / information | COMPLETE | PS-L120, PS-L121 | 2026-10-04 | channel-tomography and Gaussian/Holevo finite exact subproblems |
+| Quantum chemistry / chemical physics | COMPLETE | PS-L124, PS-L125 | 2026-10-04 | OEP finite-basis coercivity; exact Hubbard-dimer entropy/correlation classification |
 | Nuclear physics / nuclear astrophysics | PENDING | — | — | target safe theory/data/decay/reaction/structure/fusion/astrophysics question |
 | Nuclear chemistry / radiochemistry | PENDING | — | — | target safe isotope/decay/speciation/data/environmental/detector question |
 | Advanced engineering / engineering science | PENDING | — | — | seed a quantitatively verifiable engineering publication or owner-conception-gated invention opportunity |
-| Abstract / foundational sciences | PENDING | — | — | target proof/exact-computation/simulation questions in complex systems, information, networks or mathematical foundations |
+| Abstract / foundational sciences | COMPLETE | PS-L121, PS-L122, PS-L126 | 2026-10-04 | symplectic statistics, simultaneous hollowization, process-matrix finite classification |
 
 ## Nuclear-domain safety boundary
 
