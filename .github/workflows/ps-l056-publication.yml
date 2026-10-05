@@ -1,0 +1,56 @@
+name: PS-L056 publication gate
+
+on:
+  push:
+    paths:
+      - 'publication_scout/opportunities/PS-L056_earth-moon-n19/**'
+      - 'results/P03/leaf16/**'
+      - 'src/p03/leaf16/**'
+      - '.github/workflows/ps-l056-publication.yml'
+  pull_request:
+    paths:
+      - 'publication_scout/opportunities/PS-L056_earth-moon-n19/**'
+      - 'results/P03/leaf16/**'
+      - 'src/p03/leaf16/**'
+      - '.github/workflows/ps-l056-publication.yml'
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install pinned Python and system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libz3-4 curl
+          python -m pip install --upgrade pip
+          python -m pip install networkx==3.6.1 numpy==2.3.5 scipy==1.17.0
+
+      - name: Install pinned Lean toolchain manager
+        shell: bash
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Run PS-L056 publication gate
+        run: bash publication_scout/opportunities/PS-L056_earth-moon-n19/verification/verify_publication.sh
+
+      - name: Upload gate evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ps-l056-publication-evidence
+          path: |
+            publication_scout/opportunities/PS-L056_earth-moon-n19/verification/publication_gate.log
+            publication_scout/opportunities/PS-L056_earth-moon-n19/verification/PASS.txt
+          if-no-files-found: warn
