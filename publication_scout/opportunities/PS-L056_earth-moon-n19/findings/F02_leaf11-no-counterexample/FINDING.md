@@ -37,13 +37,9 @@ It is conditional, like F01, on the links of the chain that are not verified her
 ## Verification
 * **Second code base, different algorithm** (`verification/leaf11_cegar_verify.py`): CEGAR with a Glucose4 master
   (totalizer cardinalities), an exact DSATUR 9-colouring oracle and a networkx clique test for K9; no static colouring
-  clauses, no shared code with `solve.py`; its own symmetry breaking (K6-column lex and twin-row lex, own encoding).
-  **200 of 299 cases re-run, all UNSAT** (`verification/cegar_results.jsonl`; 3,297,746 colour cuts in
-  total; case 0 and cases 100–298, i.e. 53,521 of the 68,406 labelled G[O]; sha256 of the two result files:
-  `ed3eec0d…` and `348fca59…`). The other 99 cases (cases 1–99: |M| = 1, 2, 3, 4 for 2, 7, 23, 67 orbits) were not
-  reached in this run's budget; the runner is resumable (`verification/run_cegar.sh`). The descending run was started
-  before two positive-control switches (environment variables, default off) were added to the file; its default
-  behaviour is unchanged (current file sha256 `eb00bf96…`).
+  clauses and no shared code with `solve.py`. **All 299 cases have now been re-run and are UNSAT**, using the recorded
+  ascending/descending shards (`verification/cegar_results*.jsonl`). There is no disagreement with the primary SAT
+  encoding. The earlier 200/299 checkpoint is superseded by the 2026-10-03 completion update below.
 * **DRAT certificates for the primary encoding, all 299 cases** (`work/A4_leaf11_exact/drat_case.py`): the CNF of every case is
   re-solved by the CaDiCaL binary (git c6073042) writing a DRAT proof, checked by drat-trim.
   **299 of 299 proofs verified** (`drat_results.jsonl`, sha256 `e03a98dc…`, CNF sha256 per case; 2,735 s solving,
@@ -68,7 +64,7 @@ reduction); its value depends on the whole chain.
 ## Caveats and open questions
 * The finite statement does not use 10-criticality beyond δ >= 9, nor (a), the diamond lemma or any thickness test:
   it is stronger than what leaf 11 needs.
-* The CEGAR cross-check is partial (200/299); see above.
+* The CEGAR cross-check is complete (299/299) and agrees with the primary encoding; the remaining caveat is correlated AI-authored modelling, not missing cases.
 * N10 >= 20 is still not proved: the chain has unaudited links (see Claim).
 
 ## Provenance
