@@ -25,3 +25,15 @@ David Doty's current publication page was checked through 2026-era listings; no 
 
 ## Verdict
 **APPARENTLY NOVEL, NOT YET EXHAUSTIVELY CERTIFIED.** No collision found in a targeted current audit. The remaining gate is a specialist citation-graph / Google-Scholar-or-equivalent forward-citation review and expert review. Do not state "first proof" publicly until that gate is complete.
+
+## Hardening addendum
+A second discovery-specific pass broadened the search beyond exact phrase matching:
+- exact journal DOI/title searches for citing or resolving work;
+- exact `SUBSET-ATOMIC` + NP-hard/NP-complete and Conjecture 26 searches;
+- semantic academic-index questions asking specifically for post-2018 resolution;
+- later literature citing the atomic-CRN framework;
+- David Doty's current publication list through 2026.
+
+The pass again surfaced the 2018 source and adjacent/citing work, but no paper claiming the unrestricted lower bound.
+
+**Internal ladder interpretation:** this satisfies the program's discovery-specific level-8 novelty re-audit. It is not a priority certificate. Human specialist citation-graph review remains required before public wording such as "first proof".

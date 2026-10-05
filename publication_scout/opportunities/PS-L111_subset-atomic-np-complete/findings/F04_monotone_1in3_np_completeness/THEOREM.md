@@ -23,8 +23,9 @@ For every variable j add
 
 For every clause C_t=(v_i,v_j,v_k) add
   7 A -> X_i + X_j + X_k.                          (R2_t)
+The product is a multiset: if an index repeats in a clause, its species appears with the corresponding stoichiometric multiplicity. Under the usual distinct-variable convention the product coefficients are all 1.
 
-The construction is polynomial and every stoichiometric coefficient is either 1 or 7.
+The construction is polynomial and every stoichiometric coefficient is bounded by the constant 7.
 
 ### Completeness
 Suppose phi is a 1-in-3 satisfying assignment. Choose Delta={A} and define scalar decompositions
@@ -44,7 +45,7 @@ Thus Delta contains none of the twins. A is the only remaining species and Delta
 For each variable define
   x_j=d_Xj-2 >=0 integer.
 
-For every clause (i,j,k), conservation of 7A -> X_i+X_j+X_k gives
+For every clause occurrence triple (i,j,k), conservation of 7A -> X_i+X_j+X_k, with repeated indices interpreted stoichiometrically, gives
   d_Xi+d_Xj+d_Xk=7,
 hence
   x_i+x_j+x_k=1.                                   (*)
@@ -57,7 +58,7 @@ Hence
 Together with the published NP upper bound, SUBSET-ATOMIC is NP-complete.
 
 ## Strong NP-hardness
-The source problem is combinatorial, and every numerical stoichiometric coefficient in the constructed CRN is the constant 1 or 7. Under the same "reasonable and concise" numeric-encoding convention used by Doty–Zhu to obtain strong NP-hardness for SUBSET-FIXED-ATOMIC, this reduction establishes strong NP-hardness. Thus SUBSET-ATOMIC is strongly NP-complete.
+The source problem is combinatorial, and every numerical stoichiometric coefficient in the constructed CRN is bounded by the constant 7. Under the same "reasonable and concise" numeric-encoding convention used by Doty–Zhu to obtain strong NP-hardness for SUBSET-FIXED-ATOMIC, this reduction establishes strong NP-hardness. Thus SUBSET-ATOMIC is strongly NP-complete.
 
 ## Why the original fixed-atom reduction did not already prove this
 Doty–Zhu explicitly note that their SUBSET-FIXED-ATOMIC construction remains subset atomic under unintended atom sets, so removing Delta from the input breaks their soundness argument. Here, every variable species is paired with an isomeric twin. The equality reaction excludes both members of every pair from *any* valid atom set, leaving only A. This directly eliminates the atom-set indeterminacy identified in Conjecture 26.

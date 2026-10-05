@@ -33,7 +33,7 @@ No. F04 uses the actual journal conditions. Primitive atom occurrence is automat
 Doty–Zhu themselves use MONOTONE-1-IN-3-SAT in Section 5.2 as an NP-complete source problem. The reduction therefore requires no extra complexity-theory source beyond the paper's own setup.
 
 ## 11. Is strong NP-hardness justified?
-The reduction contains only coefficients 1 and 7. The journal paper infers strong NP-hardness for its fixed-atom reduction from bounded coefficients under the same concise encoding convention. F04 has the same property. The headline can conservatively say NP-complete if a referee prefers avoiding the strengthening; the conjecture is resolved either way.
+The reduction uses only constant-bounded coefficients (at most 7). The journal paper infers strong NP-hardness for its fixed-atom reduction from bounded coefficients under the same concise encoding convention. F04 has the same property. The headline can conservatively say NP-complete if a referee prefers avoiding the strengthening; the conjecture is resolved either way.
 
 ## 12. Could the reduction be empty or degenerate?
 A formula with no clauses is a YES instance and maps to a trivially subset-atomic network with Delta={A}; ordinary NP-hardness reductions may restrict to formulas containing clauses. No soundness issue arises. Duplicate clauses likewise do not matter.
@@ -46,3 +46,7 @@ A formula with no clauses is a YES instance and maps to a trivially subset-atomi
 1. A later publication may already resolve Conjecture 26 under different terminology.
 2. A specialist may identify a definition nuance or encoding convention missed here.
 3. The strong-NP-complete strengthening deserves a complexity-theory wording check even though ordinary NP-completeness is unaffected.
+
+
+## 14. What if a clause repeats a variable?
+No extra restriction is needed. Reaction products are multisets, so a clause such as (v_i,v_i,v_j) is encoded as 7A -> 2X_i+X_j. After x_l=d_Xl-2, conservation becomes 2x_i+x_j=1, exactly counting the three literal occurrences. This preserves constant-bounded stoichiometry (maximum coefficient 7).
