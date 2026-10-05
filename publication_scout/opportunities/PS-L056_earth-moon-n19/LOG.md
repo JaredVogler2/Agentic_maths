@@ -48,3 +48,9 @@ negative results), commits, CI runs, and what is next.
 
 * 2026-10-03 run claude/jolly-faraday-v7iv3b: referee audit of research/P03_N19_T12_T15_PROOF_DRAFT.md (red_team/T12_T15_AUDIT_2026-10-03.md): REPAIRABLE_GAP (wording only, G1–G4 + citation N1; repairs written), both hand proofs correct; independent SAT encoding UNSAT for K2 ∨ DG(7)_1..3 and all 10 SMS bases with positive/negative encoding controls. CEGAR cross-check of leaf-11 cases 1–76 run in two shards (see STATUS).
 * 2026-10-03 run claude/jolly-faraday-v7iv3b (later): CEGAR cross-check completed for all 299 leaf-11 cases (0 SAT, 0 disagreements; 300 records, 1 duplicate consistent). Repaired t=12/15 proof written as manuscript/T12_T15_PROOF_v2.md (G1–G4, N1; new exact g4_check.py). No ladder change (chain still has unaudited inputs: n<=18 claim, alpha<=2, human audit).
+
+## 2026-10-05 — randomized second audit
+- Seed: `2026-10-05T03:52:10Z|PS-L021,PS-L056,PS-L077`; SHA-256 `bb676212634e85a7edcd0e6e28d7ec710038181d29f7079fa65c3481031c1f15`. Draw set: PS-L021, PS-L056, PS-L077. Selected PS-L056; no redraw.
+- Re-audited repaired T12/T15 v2 against the four prior repair items: PASS; no new gap in repaired scope.
+- Fresh source check: Szeider arXiv:2609.28102 (2026-09-23) supplies the independence-number dependency and has a Lean/certificate package on Zenodo.
+- Ladder 5 -> 6. Next: clean-checkout verifier and end-to-end n<=18 dependency audit.
