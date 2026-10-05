@@ -15,7 +15,7 @@ definitions in `deep_dive.md` §1.
 nobody had run it.
 
 **Strongest prior art (with inspection level):** Malinovsky-Skorniakov arXiv:2506.15797v1 (full text): proves
-Conjecture 1 and says Conjecture 2 is open. Published TIT 72 (2026) 1142-1148 text: metadata only.
+Conjecture 1 and says Conjecture 2 is open. 2026-10-05 public-source recheck: the **published ASMBI 2020 publisher abstract** confirms the two-conjecture split and the all-testing-orders wording, and says only the first conjecture was empirically verified; the **published IEEE 2026 abstract/record** scopes its theorem to the nondecreasing/order-preserving case. Published article bodies remain unread in this environment. See `literature/PRIMARY_SOURCE_RECHECK_2026-10-05.md`.
 
 **Attack strategies:** A1 exact DP over all nested procedures vs brute-force GPTA over orders: violation at N=7
 (done). A2 independent exhaustive simulator on a decision-tree certificate: confirmed (done). A3 piecewise-polynomial
@@ -34,7 +34,7 @@ next milestone: level 7 (correction note + second positivity certificate). Level
 Three readings must be reported: literal fixed order (violated, F01/F05), order-preserving comparator (not violated at
 F01), adaptive pairing (supported, F03). The withdrawn v1 sentence "empirically verified for N <= 10" must be disclosed.
 
-**Next gate:** level 8 is an owner action (~10 min): read the published IEEE TIT 2026 / ASMBI 2020 bodies and run a MathSciNet check. Work done ahead of it on 2026-10-03 (run 49ssgh):
+**Next gate:** level 8 remains a human/specialist source gate. The 2026-10-05 publisher-level abstract recheck reduced statement-fidelity risk but did not eliminate it. Read the published IEEE TIT 2026 / ASMBI 2020 bodies if obtainable, run MathSciNet/zbMATH / specialist citation-graph checks, and obtain independent confirmation of the literal fixed-order/all-orders reading. Work done ahead of it on 2026-10-03 (run 49ssgh):
 F05 has a second exact certificate (Bernstein expansion, 33/33 orders positive, exact minimum ≈ 0.0557, which corrects the earlier "> 0.28"),
 red team SURVIVES, F05 → `INDEPENDENTLY_VERIFIED_CANDIDATE`. Also: a clean-checkout gate (`verification/verify_publication.sh`, 8 stages, 201 s locally) with
 `.github/workflows/ps-l062-publication.yml`, green in GitHub Actions on `018335d5` (runs 37135385957 push, 37135434671 pull_request), a correction-note draft (`manuscript/note.md`), `HARVEST.md` and `expert_review/AUTHOR_BRIEF.md`. Levels 9–10 are recorded
