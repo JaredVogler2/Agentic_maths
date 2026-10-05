@@ -1,6 +1,6 @@
 # F03 — Unrestricted SUBSET-ATOMIC is strongly NP-complete (candidate proof)
 
-**Status:** candidate resolution of Doty–Zhu Conjecture 5.9 / journal Conjecture 7.2. Internally derived 2026-10-05; requires independent expert and forward-citation review before public claim.
+**Status:** candidate resolution of Doty–Zhu journal Conjecture 26. Internally derived 2026-10-05; requires independent expert and forward-citation review before public claim.
 
 ## Theorem
 SUBSET-ATOMIC is strongly NP-complete. NP-hardness already holds for CRNs whose reactions are only:
