@@ -1,0 +1,4 @@
+# F03 — global/local gap reduction
+A finite-patch search cannot prove the thermodynamic bridge, but it can falsify any proposed universal finite-size implication of the form gamma_local(L)>=f(gamma_global,L)>0. The correct computational object is therefore not entanglement entropy but a family with a proven infinite-volume/global gap and exactly computable open-boundary patch gaps.
+Candidate classes should be frustration-free parent Hamiltonians with independently proven bulk gap (commuting-projector models are too locally gapped and thus uninformative). Search criterion: exact tensor/MPS/PEPS parent model, proven bulk gap, boundary modes or patch geometry capable of driving local gap to zero.
+This reframes PS-L123 from generic area-law numerics to boundary-gap counterexample hunting. No candidate meeting all three conditions was certified in this block.
