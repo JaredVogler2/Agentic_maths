@@ -40,8 +40,9 @@ red team SURVIVES, F05 → `INDEPENDENTLY_VERIFIED_CANDIDATE`. Also: a clean-che
 `.github/workflows/ps-l062-publication.yml`, green in GitHub Actions on `018335d5` (runs 37135385957 push, 37135434671 pull_request), a correction-note draft (`manuscript/note.md`), `HARVEST.md` and `expert_review/AUTHOR_BRIEF.md`. Levels 9–10 are recorded
 once level 8 is met (no skipping, §10).
 
-**Human-only items:** MathSciNet/zbMATH check; expert confirmation of the fixed-order reading; any contact with the
-authors (not authorised).
+**2026-10-05 source recheck:** the publisher-hosted ASMBI abstract independently supports the two-conjecture / all-testing-orders wording and says only the first conjecture was empirically verified. The published IEEE abstract remains consistent with an order-preserving result rather than a resolution of Conjecture 2. See `literature/PRIMARY_SOURCE_RECHECK_2026-10-05.md`. Level remains 7 because the full published bodies and specialist citation/interpretation check are still outstanding.
+
+**Human-only items:** MathSciNet/zbMATH check; expert confirmation of the fixed-order reading; published-body inspection if accessible; any contact with the authors remains governed by the handoff policy.
 
 ## Level history
 | date | from → to | why (evidence) |
