@@ -182,3 +182,11 @@ Owner requested immediate advancement of the newest discovery opportunities. AI-
 
 ## 2026-10-04 — all-live recent opportunity continuation
 AI-core executed exact DNR graph/relaxation mining and derived/proved the PS-L115 G_k gap family; independently derived the PS-L111 fixed-parameter consequence. Owner directed continuation but supplied no mathematical result. Remaining candidates were held to their source/certificate gates rather than promoted on heuristic evidence. No external contact.
+
+
+## 2026-10-05 — PS-L067 randomized run
+
+- Human direction: Jared Vogler authorized the autonomous discovery program and its repository checkpointing; no invention seed or external-contact authorization was used for this run.
+- Agent contribution: selected PS-L067 by the recorded starvation-protected draw, performed the current primary-source benchmark/novelty audit, identified the V1/V2/18-puzzle statement collision, and wrote F01 plus the deep-dive decision.
+- Provenance: AI-assisted literature synthesis and research triage; no human inventorship or authorship claim made.
+- Outcome: current lead formulation parked at ladder 1; any future result requires a corrected source-backed target table.
