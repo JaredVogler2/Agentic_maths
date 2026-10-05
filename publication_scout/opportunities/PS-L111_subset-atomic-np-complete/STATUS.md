@@ -7,3 +7,6 @@ Independent proof reproduction PASS on 2026-10-04: the collapse map, conservatio
 
 
 2026-10-04: F03 derives an FPT theorem consequence: SUBSET-ATOMIC is fixed-parameter tractable parameterized by number of species, via singleton collapse plus fixed-dimensional ILP. Level 4 -> 5 theorem candidate; publication novelty still requires specialist forward-citation audit. Classical NP-completeness remains unresolved.
+
+
+2026-10-04 top-50 pass 3: strengthened the parameterized result: SUBSET-ATOMIC is FPT parameterized by stoichiometric nullity k=dim_Q ker M, via singleton collapse, Smith/Hermite normal form, and fixed-dimensional ILP. Targeted web search found no direct parameterized/nullity treatment; specialist novelty audit remains required.
