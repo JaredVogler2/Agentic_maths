@@ -1,0 +1,3 @@
+# F01 — Hubbard-dimer scope audit
+The symmetric and asymmetric Hubbard dimer are mature analytic benchmarks; exact energies, densities, occupations and correlation components are extensively developed in Carrascal et al. and later work. A 2026 JCP assessment already studies when the entropy/correlation-energy relationship succeeds or fails across bond-breaking regimes.
+Verdict: KILL the proposed Hubbard-dimer “first analytic failure” target as too likely to be a repackaging of standard exact-model analysis plus the 2026 assessment. A future lead must use a genuinely unclassified Hamiltonian family or prove a source-stated open inequality, not merely derive the dimer.
