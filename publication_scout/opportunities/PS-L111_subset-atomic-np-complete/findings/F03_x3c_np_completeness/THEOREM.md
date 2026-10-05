@@ -11,7 +11,7 @@ SUBSET-ATOMIC is strongly NP-complete. NP-hardness already holds for CRNs whose 
 Membership in NP is Doty–Zhu, Corollary 5.4.
 
 ## Reduction from Monotone-1-in-3-SAT
-Use exactly the NP-complete language defined by Doty–Zhu in Section 5.2: a monotone 3-CNF over variables `v_1,...,v_n`, asking whether each clause can have exactly one true variable.
+Use exactly the NP-complete language defined by Doty–Zhu in Section 5.2: a monotone 3-CNF over variables `v_1,...,v_n`, asking whether each clause can have exactly one true variable. The degenerate input with no variables is decidable immediately and can be mapped to a fixed YES or NO CRN as appropriate; hence assume n>=1 without loss of NP-hardness.
 
 Create species
 `
@@ -37,7 +37,7 @@ d_A = 1,
 d_Xi = d_X'i = 3  if phi(v_i)=True,
 d_Xi = d_X'i = 2  if phi(v_i)=False.
 `
-Every nonatom has at least two atoms. Each R1_i conserves atom count. Each clause has exactly one true variable, so every R2_c has product atom count
+Every nonatom has at least two atoms. Because n>=1, the twin species are molecules containing A, so the journal's molecular atom-use condition is satisfied. Each R1_i conserves atom count. Each clause has exactly one true variable, so every R2_c has product atom count
 `
 3 + 2 + 2 = 7,
 `
