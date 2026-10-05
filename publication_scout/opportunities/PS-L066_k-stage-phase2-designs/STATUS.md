@@ -1,6 +1,6 @@
 # PS-L066 status
 
-Track(s): P · Ladder level: 4 · Label: `VERIFIED_FINITE_RESULT` · Status: active · Role: secondary · Lead class
+Track(s): P · Ladder level: 5 · Label: `INDEPENDENTLY_VERIFIED_CANDIDATE` · Status: active · Role: secondary · Lead class
 (brief §5.1): verification-cheap computational correction / certification
 Responsible human: Jared Vogler · Conception record: `CONTRIBUTION_LOG.md` (provenance class AI-core; owner
 directed the program, not this specific search)
@@ -16,9 +16,7 @@ N then E(N|H0))? Full definitions: `deep_dive.md` §1.
 **Why an agent can win here (§5):** discovery-expensive, verification-cheap; an OR-style branch-and-bound with a
 Neyman–Pearson power bound makes the "infeasible" search take seconds to minutes per point (`lead.md`).
 
-**Strongest prior art (with inspection level):** Chen et al. 2026 JCGS (supplement + code read in full; main text
-NOT read, HTTP 403 twice); Chen 1997 Stat Med (via PASS ch.130 only); Simon 1989 (via Qin et al. 2020); K <= 3
-exhaustive tools (PASS, tsdf, MetricGate; doc level). No certified K >= 4 optima found (`OPEN_CONFIRMED_AS_OF_20261003`).
+**Strongest prior art (with inspection level):** Chen et al. 2026 JCGS main article, supplement and code now read; main text explicitly formulates the objective over all possible K-stage designs, permits degenerate stages in the unconstrained problem, and characterizes K=4/5 reported solutions as best PSO configurations from numerical experiments. Chen 1997 Stat Med remains secondary via PASS; Simon 1989 via Qin et al. 2020. No certified K>=4 optima found (`OPEN_CONFIRMED_AS_OF_20261005`).
 
 **Attack strategies:** A1 exact branch-and-bound + rational certification: done for 96 K = 3, 96 K = 4, 12/16 K = 5
 searches; A2 exact re-check of the 112 published designs: done (all feasible); A3 internal-consistency check
@@ -33,8 +31,7 @@ Table S2 vs S1: done (F04). Explored regions and dead approaches: `work/SEARCH_L
    with any certified optimum → suspend F02/F03 until resolved.
 4. A pruning rule is shown invalid and the affected rows cannot be re-run → downgrade those rows to
    `EXPERIMENTAL_SIGNAL`.
-Outcome on 2026-10-03: 1 not triggered (search, see `literature/`); 2 open (main text unread); 3 not triggered
-(independent integer verifier: 108 rows + 96 K = 3 rows ALL OK; second independent search not yet written);
+Outcome updated 2026-10-05: 1 not triggered; 2 not triggered by the now-readable main text (`literature/MAIN_TEXT_AUDIT_2026-10-05.md`); 3 not triggered and its replication gate is met by the separately written A3 search (`red_team/INDEPENDENT_REPLICATION_2026-10-03.md`: 52/52 exact agreement, including all 35 F03 correction rows);
 4: one tolerance gap (P4) found by self-review, closed by `kstage_p4.c`; audited rows all identical (see evidence).
 
 **High-value signal (brief §9.6):** none (modest significance).
@@ -47,14 +44,11 @@ Outcome on 2026-10-03: 1 not triggered (search, see `literature/`); 2 open (main
   `audit_p4.jsonl` (P4-gap audit; P4 audit: all 4 Simon rows, all 96 K = 3 rows and 100/108 class-C rows re-run with `kstage_p4`, all identical (status, exact EN, N, design set); 14 near-boundary events occurred (7 rows), none changed a result; NOT audited (certified modulo the P4 gap): K = 4 minimax (0.35, 0.05, 0.1), (0.5, 0.05, 0.1), (0.7, 0.05, 0.1); K = 4 optimal (0.45, 0.05, 0.1), (0.5, 0.05, 0.1); K = 5 optimal p0 = 0.3; K = 5 minimax p0 = 0.4, 0.7).
 - `work/A2_published_check/check_published.out` (112/112 exactly feasible, EN0 matches print).
 
-**Next gate:** (a) obtain and read the JCGS main text (owner/library) and record its search restrictions and its
-K = 3 vs Chen 1997 comparison; (b) write an independent second search (e.g. ILP or a separately coded B&B by a
-referee agent) and reproduce the certified optima on >= 20 sampled points incl. all F03 rows → level 5; (c) finish
-the four uncertified K = 5 searches (longer timeout) and class U for K = 4/5; (d) complete the P4 audit for the
-remaining slow rows.
+**2026-10-05 promotion:** level 4 -> 5. The main-text design-class gate is now audited and the independent second-search gate is met: A3 reproduced 52/52 tested points, including all 35 F03 correction rows, with exact agreement in terminal N, rational EN0 and tie sets. The second search also covers every row previously omitted from the primary P4 tolerance audit.
 
-**Human-only items:** obtain the JCGS main text; decide whether a comment/letter to JCGS (or contacting the authors)
-is wanted; decide whether the local copy of the CC BY-NC-ND supplement (`literature/sources/`, untracked) may stay.
+**Next gate:** package a clean reproducibility gate and obtain specialist biostatistical review; optionally finish the four remaining K=5 searches. Class-U/additional grids are extensions, not prerequisites for the already certified 108-row result or the 35-row correction set.
+
+**Human-only items:** specialist review of the design-class interpretation; decide whether a comment/reanalysis paper or author contact is wanted; decide repository handling of the local CC BY-NC-ND supplement.
 
 ## Level history
 | date | from → to | why (evidence) |
@@ -64,3 +58,7 @@ is wanted; decide whether the local copy of the CC BY-NC-ND supplement (`literat
 | 2026-10-03 | 1 → 2 | Simon 1989, Chen 1997 (2 designs) and JCGS S4 example reproduced exactly (F01) |
 | 2026-10-03 | 2 → 3 | first strictly better designs than published PSO designs (F03) |
 | 2026-10-03 | 3 → 4 | survived self-attack: independent integer verifier, mutation negative controls, unpruned brute force; pruning-proof review found the P4 tolerance gap, closed and audited with identical results; F04 confirms corrections without any search |
+
+
+## Level history update
+| 2026-10-05 | 4 -> 5 | Main article audited; no hidden class restriction rescues F04. Independent A3 search reproduces 52/52 benchmark points incl. all 35 F03 correction rows and all previously P4-unaudited correction rows. |
