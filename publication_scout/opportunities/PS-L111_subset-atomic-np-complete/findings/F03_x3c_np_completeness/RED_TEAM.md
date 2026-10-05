@@ -12,4 +12,4 @@ Verdict: **SURVIVES INTERNAL ADVERSARIAL REVIEW**, subject to external bibliogra
 8. **Certificate size?** YES witness entries are only 1,2,3. Reduction coefficients are <=2m+1.
 9. **Novelty collision search (2026-10-04):** targeted searches for SUBSET-ATOMIC NP-complete / Conjecture 26 / singleton subset atomicity returned the Doty-Zhu source and restatements, not a later proof. This is encouraging, not a substitute for specialist forward-citation review.
 
-The most important remaining mathematical risk is F01 itself; F03 is short once F01 is accepted.
+F03 no longer depends on F01: the twin gadget excludes its species directly even when the starting atom set has multiple atoms. F01 remains a separate structural theorem.
