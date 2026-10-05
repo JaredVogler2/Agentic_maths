@@ -1,57 +1,62 @@
-# Singleton atoms and the complexity of subset-atomic chemical reaction networks
+# The complexity of subset-atomic chemical reaction networks
 
 ## Abstract
-Doty and Zhu proved that SUBSET-ATOMIC belongs to NP and that SUBSET-FIXED-ATOMIC is strongly NP-complete, and conjectured that unrestricted SUBSET-ATOMIC is NP-complete. We prove two structural results. First, if a chemical reaction network is subset atomic with respect to an atom set Delta, then it is subset atomic with respect to every nonempty subset of Delta; in particular every subset-atomic network admits a singleton atom set. Second, using a twin-species equality gadget, we reduce Exact Cover by 3-Sets to unrestricted SUBSET-ATOMIC. The gadget prevents every encoding species from serving as the singleton atom, forcing a distinguished atom species. The resulting element-conservation equations are exactly the RX3C incidence equations after subtracting the mandatory molecular baseline of two atoms. Together with the known NP upper bound, this proves SUBSET-ATOMIC NP-complete.
+Doty and Zhu proved that SUBSET-ATOMIC belongs to NP and that SUBSET-FIXED-ATOMIC is strongly NP-complete, and conjectured that unrestricted SUBSET-ATOMIC is NP-complete. We resolve the conjecture. A two-species isomerization gadget excludes an encoding species from every possible atom set without fixing its molecular decomposition count. Reducing MONOTONE-1-IN-3-SAT, we introduce a distinguished species A and, for every Boolean variable v_j, twin species X_j,X'_j with reaction X_j -> X'_j. Each clause (v_i,v_j,v_k) contributes 7A -> X_i+X_j+X_k. Any subset-atomic decomposition is forced to use the unique atom set {A}; after subtracting the mandatory molecular baseline two, reaction conservation is exactly the one-in-three Boolean constraint. All stoichiometric coefficients are constant. Consequently SUBSET-ATOMIC is strongly NP-complete.
+
+A separate structural lemma shows that any subset-atomic witness can also be collapsed to any nonempty subset of its atom set, but the hardness reduction does not depend on that lemma.
 
 ## 1. Definitions
-Let C=(Lambda,R). For an atom set Delta subseteq Lambda, each species S has a decomposition vector d_S in N^Delta. A subset-Delta-atomic witness satisfies:
-(i) every reaction conserves every atom;
-(ii) d_A is the unit vector e_A for A in Delta;
-(iii) ||d_S||_1>=2 for S notin Delta;
-(iv) every atom occurs in the decomposition of at least one species.
-We use the source paper's reaction-vector convention only through conservation, so the proof is orientation-independent.
+We use Doty–Zhu's journal Definitions 3 and 6. A CRN C=(Lambda,R) is subset-Delta-atomic for nonempty Delta subseteq Lambda when:
+1. every species S has a nonzero integer decomposition d_S in N^Delta;
+2. every reaction conserves each atom coordinate;
+3. each atom A in Delta has d_A=e_A;
+4. each nonatom S notin Delta has ||d_S||_1>=2.
 
-## 2. Atom-set contraction lemma
-**Lemma 1.** If C is subset atomic with respect to Delta and empty != Delta' subseteq Delta, then C is subset atomic with respect to Delta'.
+Primitive atomicity additionally states that every atom occurs in the decomposition of some species. In the subset-atomic setting this is automatic from d_A=e_A; no separate molecular-occurrence assumption is needed.
 
-Choose A0 in Delta'. Define a nonnegative integer linear map T:N^Delta -> N^Delta' by T(e_A)=e_A for A in Delta' and T(e_B)=2e_A0 for B in Delta\Delta'. Set d'_S=T(d_S).
+## 2. A twin-exclusion gadget
+**Lemma 1 (twin exclusion).** Suppose C contains X->X'. If C is subset atomic with respect to Delta and this reaction forces d_X=d_X', then neither X nor X' may belong to Delta.
 
-Reaction conservation is preserved by linearity. Retained atom species remain unit vectors. An omitted old atom B becomes a molecule of size 2. Every old molecule remains size >=2 because T preserves retained counts and doubles omitted counts. Finally, for each retained atom A, the original witness has a molecular species containing A; that species remains molecular and retains its A coordinate. Hence d' is a subset-Delta'-atomic witness.
+**Proof.** If X in Delta, d_X=e_X. Conservation gives d_X'=e_X. If X' notin Delta, then ||d_X'||_1=1, violating the molecular lower bound. If X' in Delta, Definition 6 requires d_X'=e_X', distinct from e_X. Contradiction. Exchange X and X' for the other direction. □
 
-**Corollary 2.** C is subset atomic iff it is subset-{A}-atomic for some species A.
+For an isomerization X->X', conservation does force equality d_X=d_X' componentwise, so the lemma applies directly.
 
-## 3. Twin exclusion gadget
-For two species X,X' connected by an isomerization X->X', conservation forces d_X=d_X' under any atom set. Neither twin can be an atom. If X is atomic, d_X=e_X. Equality forces d_X'=e_X; if X' is molecular this has forbidden size 1, while if X' is atomic it must instead equal the distinct unit vector e_X'. The argument is symmetric.
+## 3. Reduction
+Doty and Zhu's Section 5.2 uses MONOTONE-1-IN-3-SAT as an NP-complete source problem. Given variables v_1,...,v_n and monotone clauses C_t=(v_i OR v_j OR v_k), construct
+  Lambda={A} union {X_j,X'_j : j=1,...,n}.
 
-This two-species gadget is the mechanism missing from the fixed-atom-set reduction: it excludes candidate atoms without fixing the common molecular decomposition value.
+For each variable:
+  X_j -> X'_j.                                      (1)
 
-## 4. Reduction from RX3C
-Let U be a universe of 3q elements and S_1,...,S_m be an RX3C family of 3-subsets in which every element occurs in exactly three sets.
+For each clause:
+  7A -> X_i+X_j+X_k.                               (2)
 
-Create A and twin species X_j,X'_j for each set. Add X_j->X'_j. For each e let I(e)={j:e in S_j}; RX3C gives |I(e)|=3. Add
-7A -> sum_{j in I(e)} X_j.
+This construction is linear in the formula size and uses only coefficients 1 and 7.
 
-### Lemma 3 (completeness)
-If J is an exact cover, use atom A and assign d_Xj=d_X'j=3 for j in J and 2 otherwise. Each element has exactly one selected incident set, so the product atom count in its reaction is 3+2+2=7.
+### Lemma 2 (completeness)
+If phi is a one-in-three satisfying assignment, take Delta={A}, d_A=1, and assign both twins count 3 when v_j is true and 2 when false. Equation (1) is conserved. Every clause has product count 3+2+2=7, so (2) is conserved. Every nonatom has size at least two. Hence the CRN is subset atomic.
 
-### Lemma 4 (soundness)
-If the CRN is subset atomic with respect to any nonempty Delta, the twin gadget itself excludes every X_j and X'_j from Delta: if X_j were an atom, conservation would force X'_j to have composition e_Xj, which is invalid whether X'_j is molecular (size 1) or atomic (it must instead be e_X'j). Symmetrically X'_j cannot be atomic. Hence Delta={A} and d_A=1. Let x_j=d_Xj-2. Molecularity gives x_j>=0 integer. Element conservation yields
-sum_{j in I(e)} x_j=1.
-Thus every x_j is 0 or 1 and exactly one selected set contains each element. The selected 3-sets form an exact cover.
+### Lemma 3 (soundness)
+Suppose the constructed CRN is subset atomic for some nonempty Delta. Lemma 1 excludes every X_j and X'_j from Delta. Since A is the only species left, Delta={A}.
 
-### Theorem 5
-SUBSET-ATOMIC is NP-hard. Since Doty and Zhu proved SUBSET-ATOMIC in NP, it is NP-complete.
+Write d_j=d_Xj=d_X'j and x_j=d_j-2>=0. Clause conservation yields
+  d_i+d_j+d_k=7,
+so
+  x_i+x_j+x_k=1.
+Thus each variable occurring in a clause has x_j in {0,1}; assign v_j=x_j. Variables absent from all clauses may be assigned arbitrarily. Each clause has exactly one true variable, so the original formula is one-in-three satisfiable. □
 
-The construction uses O(m+|U|) species/reactions and only stoichiometric coefficients 1 and 7. Hence the hardness persists with constant-bounded numerical data, giving strong NP-hardness under the standard encoding convention.
+### Theorem 4
+SUBSET-ATOMIC is NP-hard. Doty and Zhu prove SUBSET-ATOMIC is in NP. Therefore SUBSET-ATOMIC is NP-complete.
 
-## 5. Verification
-An independent finite falsification program enumerates exact covers and checks the reduction. It covered all covering 3-uniform families through universe size 5 and a deterministic 10,000-family sample at size 6: 10,335 instances (7,325 YES, 3,010 NO), zero failures.
+### Corollary 5 (strong NP-completeness)
+All numerical reaction coefficients in the reduction are the constants 1 and 7. Doty and Zhu use the same constant-coefficient criterion, under their "reasonable and concise" encoding convention, to infer strong NP-hardness for SUBSET-FIXED-ATOMIC. The identical encoding argument applies here. Thus SUBSET-ATOMIC is strongly NP-complete.
 
-## 6. Relationship to prior work
-Doty and Zhu identify two indeterminacies in unrestricted subset atomicity: choosing Delta and choosing D. Lemma 1 eliminates the first. Their primitive-atomic singleton construction is not equivalent: primitive atomicity permits abstract atoms outside the species set, whereas subset atomicity requires atoms themselves to be species. Their fixed-atom NP-hardness construction also does not settle the unrestricted problem; they explicitly note alternative atom choices defeat that reduction. The twin gadget is designed precisely to close this escape route.
+## 4. Separate structural result
+If a network is subset atomic for atom set Delta, it remains subset atomic for every nonempty Delta' subseteq Delta after mapping each removed atom to two copies of one retained atom. Hence every subset-atomic network admits a singleton-atom witness. This result removes atom-set cardinality as a source of algorithmic indeterminacy, but Theorem 4 does not depend on it.
 
-## 7. Remaining pre-submission gates
-- independent specialist proof reproduction of Lemma 1 and the RX3C reduction;
-- forward-citation search of the Doty-Zhu journal paper and adjacent CRN-complexity literature;
-- check strong-NP-completeness terminology;
-- venue/authorship/AI-disclosure decision by the human author(s).
+## 5. Verification and novelty gates
+- Journal Definition 6 and Conjecture 26 were re-read directly from the Natural Computing version.
+- The reduction has an independent MILP falsification implementation that enumerates *all atom sets* for every monotone formula on <=4 variables and a deterministic sample on 5 variables.
+- Earlier X3C/RX3C formulations are superseded by the direct MONOTONE-1-IN-3-SAT reduction.
+- Current targeted web searches found the original conjecture and later works citing the paper but no published resolution. A specialist forward-citation audit remains required before external submission.
+- Independent expert proof reproduction is still required before EXPERT_REVIEW_READY.
