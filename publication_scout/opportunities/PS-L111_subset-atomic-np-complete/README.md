@@ -1,22 +1,30 @@
-# PS-L111 — Complexity of Subset-Atomic CRNs
+# PS-L111 — Strong NP-completeness of unrestricted SUBSET-ATOMIC
 
-**Field:** theoretical chemical reaction networks / complexity
-**Track:** P
-**Status:** active
-**Level:** 1
-**Label:** OPENNESS_RECONFIRMED
+**Field:** theoretical chemical reaction networks / computational complexity  
+**Track:** P  
+**Status:** active high-value signal  
+**Level:** 8 — discovery-specific novelty re-audited  
+**Canonical finding:** `findings/F04_monotone_1in3_np_completeness/`
 
-Doty–Zhu prove Subset-Atomic is in NP and Subset-Fixed-Atomic is strongly NP-complete, then state Conjecture 5.9: unrestricted Subset-Atomic is NP-complete. A fresh literature search on 2026-10-04 found the original 2017/2018 paper and no later resolution.
+Doty–Zhu prove SUBSET-ATOMIC is in NP and SUBSET-FIXED-ATOMIC is strongly NP-complete, then leave the unrestricted lower bound open as journal Conjecture 26.
 
-## Why this is agent-suitable
-This is a finite combinatorial decision problem. Verification is exact integer linear algebra. The published fixed-atom reduction from Monotone-1-in-3-SAT is explicit and small; the missing step is to force or recover the atom set without giving it as input.
+## Candidate resolution
+Reduce directly from the same MONOTONE-1-IN-3-SAT language used by Doty–Zhu. For each Boolean variable create twins `X_i,X'_i` and an isomerization `X_i -> X'_i`. Conservation forces equal twin decompositions; either twin being an atom contradicts Definition 6, so every valid atom set excludes all twins and is forced to be `{A}`.
 
-## New structural formulation
-For stoichiometric matrix A, a subset-atomic witness is a nonempty Delta subset of species plus a nonnegative integer matrix D such that A D=0, atom rows form the identity on Delta, every nonatom row has l1 norm >=2, and every atom occurs in at least one nonatom composition. Thus the conjecture is a discrete basis-selection problem inside the nonnegative integer kernel of A.
+For each clause occurrence triple add `7A -> X_i+X_j+X_k` (with stoichiometric multiplicity if an index repeats). Write `x_i=d_Xi-2`. Clause conservation becomes `x_i+x_j+x_k=1`, exactly the one-in-three condition. Conversely a satisfying assignment uses molecular counts 3 for true and 2 for false variables.
 
-## First falsifiable attack
-Start from the published Monotone-1-in-3 reduction with intended atoms {T,F,P,Q}. Search automatically for small forcing gadgets G_A that have the following property under subset atomicity: designated species A must be atomic in every valid witness, while preserving satisfiability when A is intended atomic. Enumerate CRNs with <=4 auxiliary species and <=5 bounded-coefficient reactions, encode subset atomicity as MILP for every possible atom subset, and retain only gadgets with a machine-checkable exhaustive certificate.
+The construction is polynomial and all coefficients are constant-bounded by 7. Together with the published NP upper bound, this gives NP-completeness and, under the same concise numeric-encoding convention used in the source paper, strong NP-completeness.
 
-If such a forcing gadget exists, attach four copies to the published reduction; then prove that the resulting unrestricted network is subset atomic iff the SAT instance is satisfiable, yielding NP-hardness and hence NP-completeness.
+## Verification state
+- journal Definition 3/6 and Conjecture 26 checked directly;
+- hostile arbitrary-Delta proof audit survives;
+- exhaustive standard-library check of all 1,042 formula families on 3–5 variables: zero mismatches;
+- separate MILP formulation enumerates arbitrary atom sets rather than assuming the twin lemma;
+- discovery-specific 2026 novelty audit found no later resolution in bounded web, academic-index and author-page searches;
+- GitHub clean-checkout publication gate is being installed/tested.
 
-Kill criterion: exhaustive bounded gadget search plus structural analysis shows this forcing strategy impossible; then switch to direct reduction.
+## Separate structural result
+F01 proves atom-set contraction/singleton collapse. It is not needed by the F04 NP-hardness proof.
+
+## Next gate
+Clean-checkout CI, then freeze the manuscript/bibliography/reviewer packet and move to `EXPERT_REVIEW_READY` only when autonomous packaging is complete. Human specialist review remains required before any public correctness or priority claim.
