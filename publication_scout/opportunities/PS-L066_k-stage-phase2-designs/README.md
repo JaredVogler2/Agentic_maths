@@ -11,16 +11,15 @@ the *minimax* design minimises N_K, then EN(p0). Simon (1989) solved K = 2 exhau
 Chen et al. (JCGS 2026) used particle swarm optimisation (PSO) for K = 3, 4, 5 and state that exhaustive search
 is infeasible for K >= 3. We certify optima for K = 4, 5 at the published parameter points.
 
-**State (2026-10-03).** Ladder 4 · label `VERIFIED_FINITE_RESULT` · decision GO (secondary).
+**State (2026-10-05).** Ladder 5 · label `INDEPENDENTLY_VERIFIED_CANDIDATE` · decision GO (secondary).
 - F01 `REPRODUCED_BASELINE`: Simon 1989, Chen 1997 (2 designs via PASS) and the JCGS K = 3 example reproduced; 96 K = 3
   searches certified.
 - F02 `VERIFIED_FINITE_RESULT`: 108/112 JCGS Table S1/S2 searches certified (all 96 K = 4, 12/16 K = 5); published
   design = certified optimum in 73.
-- F03 `VERIFIED_FINITE_RESULT`: 35 published PSO designs strictly improvable (EN0 saving up to 7.42; K = 5 p0 = 0.8
-  minimax N 31 → 30). Correction of a published claim.
+- F03: 35 published PSO benchmark designs strictly improvable (EN0 saving up to 7.42; K=5 p0=0.8 minimax N 31 -> 30). A separately written second search independently reproduces all 35 corrections.
 - F04 `VERIFIED_FINITE_RESULT`: 5/8 published five-stage minimax designs beaten by the paper's own four-stage minimax
   designs (one vacuous look); search-free.
-- All 112 published designs are exactly feasible (no alpha/power violations). Main JCGS text unread (HTTP 403).
+- All 112 published designs are exactly feasible (no alpha/power violations). The JCGS main text is now audited and explicitly allows degenerate designs in the unconstrained formulation; it describes the K=4/5 reported optima as best PSO configurations found numerically.
 
 **Layout.**
 - `lead.md` — lead record and §5 comparative-advantage paragraph.
@@ -50,3 +49,11 @@ python3 run_batch.py C 4 && CERT_TIMEOUT=600 python3 run_batch.py C 5 && python3
 cd ../../verification && python3 test_exact_eval.py && ./run_bruteforce_xcheck.sh && python3 compare_bruteforce.py \
   && python3 verify_results.py C && python3 verify_results.py K3 && python3 internal_consistency.py
 ```
+
+
+## Publication package
+- `literature/MAIN_TEXT_AUDIT_2026-10-05.md`
+- `HARVEST.md`
+- `manuscript/CERTIFIED_REANALYSIS_DRAFT.md`
+- `expert_review/PRE_SUBMISSION_REVIEW_PACKET.md`
+- `red_team/INDEPENDENT_REPLICATION_2026-10-03.md`

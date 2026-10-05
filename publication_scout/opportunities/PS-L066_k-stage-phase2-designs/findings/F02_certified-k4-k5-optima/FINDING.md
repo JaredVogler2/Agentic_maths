@@ -47,8 +47,7 @@ confirmed entries).
 
 ## Caveats and open questions
 Optimal designs are certified only within N_K <= published N + 25 (per row `Nmax_searched`); minimax certificates
-have no range caveat. The JCGS main text (unread) may impose per-row restrictions (N range, minimum first stage) under
-which its designs were searched. Class U (no increment cap) not yet run for K >= 4. Biostatistical design
+have no range caveat. The JCGS main text is now read. It formulates the unconstrained objective over all possible K-stage designs, treats stage-size/increment restrictions as optional, and explicitly permits degenerate designs; see `literature/MAIN_TEXT_AUDIT_2026-10-05.md`. Finite PSO search-window choices should still be distinguished from the global design class when discussing two F03 optimal rows with larger N than the printed design. Class U (no increment cap) not yet run for K >= 4. Biostatistical design
 computation only; no clinical recommendation.
 
 ## Provenance

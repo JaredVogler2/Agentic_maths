@@ -43,8 +43,7 @@ No erratum or comment on the JCGS paper found (Crossref/OpenAlex citing count 0 
 Novelty class (§10): correction of a published claim.
 
 ## Caveats and open questions
-The main JCGS article was not readable (HTTP 403); it may state search restrictions (e.g. a minimum first-stage size
-or an N range per row) under which the printed designs are optimal. The paper's code default m1 = 10 is not what the
+The JCGS main text is now readable and explicitly discusses degenerate K-stage solutions as legitimate in the unconstrained problem; strict boundary increments are an optional practical constraint. It also defines the optimization over all possible K-stage designs. This substantially closes the design-class caveat for the vacuous-look embedding. The paper's code default m1 = 10 is not what the
 tables used (they contain n1 = 2, 3, 5, 6). If the five-stage search imposed n1 >= 4, the p0 = 0.8 N = 30 designs are
 excluded (B&B run `KS_M1=4 kstage_p4 5 0.8 0.95 0.1 0.1 1 30 50 30`, class C: no feasible design with N = 30 and n1 >= 4; list empty so no bound pruning was active, near = 0), but the four-stage table contains
 1/3, ... itself. The p0 = 0.3, 0.4, 0.5, 0.7 cases have first stages 32, 28, 31, 23, so no plausible m1 explains them.
