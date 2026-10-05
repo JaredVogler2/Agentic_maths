@@ -35,7 +35,7 @@ Create A and twin species X_j,X'_j for each set. Add X_j->X'_j. For each e let I
 If J is an exact cover, use atom A and assign d_Xj=d_X'j=3 for j in J and 2 otherwise. Each element has exactly one selected incident set, so the product atom count in its reaction is 3+2(k_e-1)=2k_e+1.
 
 ### Lemma 4 (soundness)
-If the CRN is subset atomic, Corollary 2 gives a singleton witness. The twin gadget excludes every X_j and X'_j, so A is the singleton atom and d_A=1. Let x_j=d_Xj-2. Molecularity gives x_j>=0 integer. Element conservation yields
+If the CRN is subset atomic with respect to any nonempty Delta, the twin gadget itself excludes every X_j and X'_j from Delta: if X_j were an atom, conservation would force X'_j to have composition e_Xj, which is invalid whether X'_j is molecular (size 1) or atomic (it must instead be e_X'j). Symmetrically X'_j cannot be atomic. Hence Delta={A} and d_A=1. Let x_j=d_Xj-2. Molecularity gives x_j>=0 integer. Element conservation yields
 sum_{j in I(e)} x_j=1.
 Thus every x_j is 0 or 1 and exactly one selected set contains each element. The selected 3-sets form an exact cover.
 
