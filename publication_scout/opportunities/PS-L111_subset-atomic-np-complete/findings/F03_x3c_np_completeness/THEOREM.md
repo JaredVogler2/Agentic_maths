@@ -28,7 +28,7 @@ If J is an exact cover, choose singleton atom set Delta={A} and scalar decomposi
   d_Xj=d_X'j=2 otherwise.
 Every nonatom has at least two atoms. R1 conserves A-count. For R2_e, exactly one incident set is selected, so the product side has
   3 + 2(3-1)=7
-A-atoms, equal to the reactant side. Because q>=1, at least one molecular species contains A, so the atom-usage condition holds. Thus the CRN is subset atomic.
+A-atoms, equal to the reactant side. The primitive-atomic occurrence condition also holds automatically because A is itself a species with d_A={A}. Thus the CRN is subset atomic.
 
 ### NO/converse direction
 Assume the constructed CRN is subset atomic with respect to an arbitrary nonempty atom set Delta.
@@ -52,6 +52,6 @@ The reduction is from the NP-complete combinatorial problem RX3C and uses only t
 1. The direct twin-exclusion argument must be checked under arbitrary multi-atom Delta; F03 deliberately no longer depends on F01.
 2. R1 is a legal reaction and conservation indeed forces equality of the scalar singleton decompositions.
 3. RX3C preprocessing for uncovered elements must preserve polynomial reduction semantics.
-4. Atom-usage in YES case: A occurs in every molecular decomposition (all are 2 or 3), so satisfied.
+4. Primitive-atomic atom-occurrence in the YES case is automatic from d_A={A}; no extra molecular-occurrence requirement exists in the journal definition.
 5. Check whether empty/product restrictions or reaction conventions exclude isomerizations; Doty–Zhu explicitly discuss isomerization reactions, so R1 is within their CRN syntax.
 6. Full forward-citation novelty audit remains required.
