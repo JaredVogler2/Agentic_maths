@@ -6,7 +6,7 @@ Doty and Zhu proved that SUBSET-ATOMIC belongs to NP and that SUBSET-FIXED-ATOMI
 ## 1. Problem and prior result
 For a CRN C=(Lambda,R), SUBSET-ATOMIC asks whether there exists a nonempty atom set Delta subseteq Lambda and integer composition vectors d_S satisfying atom conservation, unit decompositions for atom species, l1-size at least 2 for every nonatom, and the requirement that every atom occur in the composition of at least one molecular species.
 
-Doty and Zhu prove SUBSET-ATOMIC in NP, prove SUBSET-FIXED-ATOMIC strongly NP-complete, and state unrestricted SUBSET-ATOMIC NP-completeness as Conjecture 5.9 in the conference/arXiv numbering (Conjecture 7.2 in the journal text indexed by current web search).
+Doty and Zhu prove SUBSET-ATOMIC in NP, prove SUBSET-FIXED-ATOMIC strongly NP-complete, and state unrestricted SUBSET-ATOMIC NP-completeness as Conjecture 26 in the journal version (Conjecture 5.9 in the longer arXiv text).
 
 ## 2. Twin-exclusion lemma
 **Lemma.** If species X and X' are connected by an isomerization X -> X', then X and X' cannot be atoms in any subset-atomic witness if both species are present as a designated twin pair in the construction.
@@ -50,7 +50,7 @@ A separate verifier exhaustively checked every nonempty monotone formula formed 
 
 ## 7. Remaining gates
 1. Fresh independent proof reconstruction without consulting this note.
-2. Forward-citation search from Doty–Zhu and search for later work using the terms subset atomic / subset-atomic / Conjecture 5.9 / Conjecture 7.2.
+2. Forward-citation search from Doty–Zhu and search for later work using the terms subset atomic / subset-atomic / Conjecture 26.
 3. Check exact journal notation and whether the desired venue prefers NP-complete or strongly NP-complete wording.
 4. Produce referee-facing proof appendix and reproducibility artifact.
 5. Human expert review before any public claim or submission.
