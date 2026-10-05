@@ -1,0 +1,3 @@
+# F01 — priority collision, 2026-10-04
+The intended PS-L121 headline has already been independently claimed in a frozen 26 Sep 2026 manuscript, “A finite certificate for Gaussian attainment of the Holevo bound,” which states a complete criterion for arbitrary faithful Gaussian models and an attaining measurement. QIQCOP still labels the problem unsolved because specialist confirmation/priority review is pending, but this manuscript directly occupies our intended general and one-mode criterion route.
+Verdict: KILL as an independent discovery target. Do not duplicate the proof. Reopen only if the submitted criterion is rejected and a concrete gap is identified.

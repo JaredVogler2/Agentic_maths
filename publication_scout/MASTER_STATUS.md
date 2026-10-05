@@ -1,4 +1,8 @@
-Last update: 2026-10-05 00:18 UTC, by research/run-2026-10-05-0018-psl067 (randomized starvation-protected draw selected PS-L067; pre-compute primary-source audit found a statement-fidelity/prior-art collision between V1 unsolved targets, V2 redesigned targets and the 18-puzzle undesignability result. PS-L067 parked at ladder 1; no compute spent after novelty gate. Index regeneration remains blocked in connector-only session; see daily report.)
+Last update: 2026-10-05 PS-L111 continuation: **level 8 NOVELTY_REAUDITED**. Canonical F04 directly reduces MONOTONE-1-IN-3-SAT to unrestricted SUBSET-ATOMIC using twin isomerizations and constant-bounded clause reactions. Journal statement fidelity, arbitrary-Delta hostile audit, exhaustive 1,042-formula verification, a separate arbitrary-Delta MILP route, and a discovery-specific 2026 novelty re-audit are complete. No collision was found, but public priority still requires human specialist review. A clean-checkout publication workflow has been added; green CI is the next autonomous gate.
+
+Last update: 2026-10-05 PS-L111 hardening: **level 7 PROOF_ADEQUATE**. Canonical F04 now reduces directly from MONOTONE-1-IN-3-SAT using twin isomerizations and 7A clause reactions, eliminating the RX3C dependency and any dependence on F01. Journal-definition fidelity corrected; hostile proof audit survives; 1,042 exhaustive formula checks plus separate arbitrary-Delta MILP cross-check show zero failures. Manuscript + expert-review packet drafted. Level 8 remains blocked on specialist forward-citation/priority audit; no external contact/public claim yet.
+
+Last update: 2026-10-04 21:24 EDT owner-directed comprehensive run: **PS-L111 level 3->6 candidate resolution of Doty-Zhu Conjecture 26.** Direct RX3C twin-species reduction appears to prove unrestricted SUBSET-ATOMIC strongly NP-complete using only stoichiometric coefficients 1 and 7; F03 is independent of F01, survived hostile audit, and passed 10,335 finite falsification instances with zero failures. Manuscript drafted; specialist bibliography + independent proof review remain before level 7/8. v1.5 bootstrap: nuclear physics PS-L127 seeded; advanced physics/engineering covered; nuclear-chemistry bounded scout recorded no safe agent-sized promoted lead.
 
 Last update: 2026-10-04 domain-governance expansion: owner directed explicit scouting for advanced physics, quantum physics/computing/chemistry, nuclear physics/chemistry, advanced engineering and abstract sciences. Governing brief v1.5 adds these as protected domains plus a seven-day safe new-domain coverage bootstrap; nuclear safety exclusions are explicit. Next scheduled scouting runs must seed/kill executable leads across the new domains without changing the normal evidence threshold or post-intake randomized rotation. Progress tracker: `NEW_DOMAIN_BOOTSTRAP.md`.
 
@@ -316,3 +320,51 @@ Constraint-level comparison establishes our splittable solver = Gupta P2 exactly
 
 ## 2026-10-04 fixed-(n,Delta) completion
 Exact enumeration through n=6 plus a complete 31,744-graph n=7 degree-(n-2)-hub slice was performed. The initial H(1,m) extremal conjecture is falsified at n=7. The maximizing n=7 slice graph is nevertheless H(k,m) with k=2,m=3, ratio 29/17. General exact formulas are T=2k^2+7k+m+4 and P2=3k+2+m+2(k+1)^2/m. Optimizing within H at fixed n favors balanced k,m and gives Theta(n), matching Gupta's known Theta(Delta) order. Verdict: no publication-grade novelty established; keep PS-L115 at Level 2 only for the narrower exact fixed-(n,Delta) extremal characterization. Broad gap target closed by prior art.
+
+## Quantum/abstract domain expansion — 2026-10-04
+Owner-directed scout expanded the active universe beyond existing PS-L106/108/112 quantum leads. Current-source gates used QIQCOP (updated 2026-09-25), 2026 quantum-metrology work, 2026 many-body gap methods, and 2026 quantum-chemistry/electronic-structure sources.
+
+New leads:
+- PS-L120: diamond-norm channel tomography; exact qubit-family minimax pilot.
+- PS-L121: Gaussian-measurement equality with Holevo bound; solve one-mode/two-parameter case first.
+- PS-L122: simultaneous hollowization/QCRB saturation; exact 3x3 finite classification/counterexample search.
+- PS-L123: finite spectral-gap/entanglement certificates for a selected 2D frustration-free family; no direct unrestricted area-law attack.
+- PS-L124: exact-exchange OEP finite-basis null-space/coercivity route toward existence/uniqueness/convergence.
+- PS-L125: exact Hubbard-dimer classification of correlation energy vs one-body entropy; universal Collins claim explicitly excluded.
+- PS-L126: process-matrix finite-classification feeder. The tempting asymptotic controlled-causal-order metrology headline was rejected because the 2026 QIQCOP record is already solved.
+
+Bootstrap marked COMPLETE for quantum physics/foundations, quantum computing/information, quantum chemistry/chemical physics, and abstract/foundational sciences. These leads now enter ordinary randomized/starvation-protected rotation; they receive no recency priority.
+
+
+## PS-L120–126 completion
+PS-L120 PARK; PS-L121 KILL priority collision; PS-L122 GO Level 2 on d=3 complex-Hermitian triple hollowization with POVM completeness; PS-L123 PARK/sharpened to local-gap vs global-gap bridge; PS-L124 PARK pending continuum OEP theorem reconstruction; PS-L125 KILL Hubbard-dimer route; PS-L126 PARK feeder. Only PS-L122 is compute-ready.
+
+
+## PS-L122 full finite attack
+F02 derives exact POVM cone criterion and commuting-family hollowizer. F03 proves an exact d=3 embedded-Pauli x,y,z obstruction: common-zero rays collapse to e3, so no complete POVM exists. With the known pair theorem, 3 operators are minimal for unrestricted Hermitian failure. Level 2 -> 4 VERIFIED_FINITE_RESULT for the matrix subproblem. No metrology counterexample claimed until model-derived realizability is proved.
+
+
+## Multi-science completion campaign
+PS-L111 produced a new FPT theorem consequence and advances to Level 5 candidate pending specialist novelty audit. PS-L122 remains Level 4 with physical-realizability gate isolated. PS-L063 PARK provenance-blocked; PS-L113 active but rank-26 certificate prerequisite; PS-L123 and L124 PARK on thermodynamic/continuum theorem gates; PS-L106 remains active with exact SAT/ILP search specification. See MULTISCIENCE_COMPLETION_2026-10-04.md.
+
+
+## Multi-science advancement pass 2
+Re-attacked PS-L111/L122/L063/L123/L113/L124/L106 regardless of probability. L111 FPT theorem survives hostile encoding audit; L122 gets maximally-mixed qutrit realizability test model; L106 exact support >=256 with equality forcing OA(256,8,4,4); L124 bottleneck isolated to continuum response coercivity/closed range; L123 reframed to proven-bulk-gap/boundary-local-gap families; L063 provenance and L113 rank-26 certificate blockers survive second attacks. See MULTISCIENCE_ADVANCE2_2026-10-04.md.
+
+
+## Publication-oriented campaign
+All seven recent targets attacked again. PS-L111 now has publication draft V2 integrating singleton collapse + species-parameter FPT. PS-L063 blocker resolved: upstream Hopf_86_plus_1 is categorically not the Remark-4.8 19, so reconstruct the 19 from Section-4 full classification; opportunity reopens. PS-L106 exact support program now has 8960 projection-cover inequalities plus weighted/off-diagonal stages. PS-L113 open target reconfirmed by NIST but recursive certificate still needs primary recurrence artifacts. L122/L123/L124 retain their exact theorem gates without overclaiming.
+
+
+## Top-50 advancement campaign — 2026-10-04
+Selected the 50 highest-probability publication/invention candidates from the 75-folder researched universe using evidence ladder, novelty survival, falsifiability, executable gate, and credible end state. Every selected opportunity received an individual TOP50_ADVANCE_2026-10-04 findings artifact. Major cross-portfolio advances: near-publication claims were decoupled from optional extensions; proof/certificate acceptance criteria were imposed on optimization benchmarks; PS-L063 source mismatch was converted into an exact reconstruction program; PS-L106 exact AME search is staged support→weights→phases; PS-L111 remains manuscript-near; PS-L122 retains exact obstruction with a canonical physical substitution gate. Patent-screened items (L053/L057/L064/L079/L081) require a concrete technical mechanism and confidential prior-art review before public IP claims. See TOP50_ADVANCEMENT_2026-10-04.md.
+
+
+## Top-25 publication campaign — 2026-10-04
+Owner-directed highest-probability campaign completed substantive advancement on 25/25 selected publication-worthy opportunities: PS-L049, L055, L025, L071, L041, L046, L037, L075, L062, L023, L111, L077, L056, L064, L066, L022, L024, L122, L048, L065, L106, L113, L063, L105, L027. Each opportunity has findings/TOP25_ADVANCE_2026-10-04.md. Consolidated ranking and outcomes: publication_scout/TOP25_PUBLICATION_CAMPAIGN_2026-10-04.md.
+
+Key new theorem/reduction signals: PS-L111 TU stoichiometric matrices imply polynomial-time SUBSET-ATOMIC; PS-L071 closes K4 maximum-real count at 20 for positive couplings/suitable injections; PS-L037 packaged as exact M(4,6)=29; PS-L064 formalizes the published-code MC defect as convergence to a conditional rather than joint expectation; PS-L066 obtains an optimizer-independent internal-dominance correction; PS-L122 eliminates the full-rank noncommuting-SLD route and restricts the physical search to rank-deficient states; PS-L106 raises AME(8,4) support floor to 257 using minimal-support nonexistence; PS-L063 derives the exact cubic coefficient filter for the 19-network reconstruction; PS-L113 gives a complete nonsymmetric rank-25 tensor SAT target. No external contact or public disclosure occurred.
+
+
+Last update: 2026-10-05 00:18 UTC, by research/run-2026-10-05-0018-psl067 (randomized starvation-protected draw selected PS-L067; pre-compute primary-source audit found a statement-fidelity/prior-art collision between V1 unsolved targets, V2 redesigned targets and the 18-puzzle undesignability result. PS-L067 parked at ladder 1; no compute spent after novelty gate. Index regeneration remains blocked in connector-only session; see daily report.)
+

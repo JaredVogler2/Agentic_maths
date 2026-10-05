@@ -1,0 +1,3 @@
+# F03 — second provenance attack
+Repeated source-oriented reconstruction still does not justify naming the 19 representatives from the repository's Hopf-87 table alone. The 87 rows certify the broader class but the Remark-4.8 residue is a dynamical subclass requiring the paper/code's classification output. No principled combination of rank/bimolecular/nontrivial structural fields uniquely encodes the published 15/4 residue.
+Negative result: the blocker survives a second attack. This strengthens the decision not to guess the list. The next useful acquisition is the authors' supplementary classification table/code output, not more enumeration.

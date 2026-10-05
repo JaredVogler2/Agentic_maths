@@ -1,0 +1,4 @@
+# F05 — qutrit physical-model construction route
+For a faithful qutrit model near rho0=I/3, any traceless Hermitian tangent H_i is locally admissible: rho(theta)=I/3+sum theta_i H_i remains positive in a neighborhood, and its SLD at zero is L_i=3H_i. Thus an embedded-Pauli SLD triple itself is physically realizable.
+This still does not prove F03 realizes the Yang-Imai-Pezze obstruction because their hollowization operators must be computed from the SLD/model criterion. However choosing rho0 maximally mixed removes commutator complications involving rho and makes this the canonical test model.
+Next exact calculation: substitute rho0=I/3 and L_i equal to embedded Pauli generators into the paper's derived-operator formula. If the derived family spans the same three-dimensional Pauli block, F03 becomes a physical qutrit counterexample; if it collapses, that algebra identifies the missing structural constraint.

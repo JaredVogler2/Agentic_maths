@@ -1,0 +1,3 @@
+# F01 — intake verdict
+The original controlled-causal-order metrology headline is already solved in the 2026 open-problem record. The replacement “smallest process outside switch-like normal forms” is not yet tied to a source-stated unresolved finite classification.
+Verdict: PARK/feeder only. No computation until a primary source explicitly leaves a finite-dimensional structural classification open.

@@ -1,0 +1,17 @@
+name: PS-L111 publication gate
+on:
+  pull_request:
+    paths:
+      - 'publication_scout/opportunities/PS-L111_subset-atomic-np-complete/**'
+      - '.github/workflows/ps-l111-publication.yml'
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --upgrade pip numpy scipy
+      - run: bash publication_scout/opportunities/PS-L111_subset-atomic-np-complete/verification/verify_publication.sh
