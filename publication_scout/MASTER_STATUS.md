@@ -332,3 +332,7 @@ Bootstrap marked COMPLETE for quantum physics/foundations, quantum computing/inf
 
 ## PS-L120–126 completion
 PS-L120 PARK; PS-L121 KILL priority collision; PS-L122 GO Level 2 on d=3 complex-Hermitian triple hollowization with POVM completeness; PS-L123 PARK/sharpened to local-gap vs global-gap bridge; PS-L124 PARK pending continuum OEP theorem reconstruction; PS-L125 KILL Hubbard-dimer route; PS-L126 PARK feeder. Only PS-L122 is compute-ready.
+
+
+## PS-L122 full finite attack
+F02 derives exact POVM cone criterion and commuting-family hollowizer. F03 proves an exact d=3 embedded-Pauli x,y,z obstruction: common-zero rays collapse to e3, so no complete POVM exists. With the known pair theorem, 3 operators are minimal for unrestricted Hermitian failure. Level 2 -> 4 VERIFIED_FINITE_RESULT for the matrix subproblem. No metrology counterexample claimed until model-derived realizability is proved.
