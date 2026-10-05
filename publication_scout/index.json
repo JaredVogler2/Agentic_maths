@@ -1409,22 +1409,32 @@
  {
   "canonical_paths": [],
   "created": "2026-10-04",
-  "field": "Computational biology (RNA) / RNA secondary-structure design / designability under the Turner 2004 nearest-neighbour model",
-  "findings": [],
+  "field": "Computational biology (RNA) / RNA secondary-structure design / designability under the Turner model",
+  "findings": [
+   {
+    "date": "2026-10-05",
+    "id": "F01",
+    "label": "PRIOR_ART_COLLISION",
+    "path": "findings/F01_statement-fidelity-collision/FINDING.md",
+    "slug": "statement-fidelity-collision",
+    "summary": "Pre-compute primary-source audit found no single open residual-19 Vienna 2 problem; compute stopped.",
+    "title": "Current lead conflates V1 unsolved targets, V2 redesigned targets, and 18-puzzle undesignability"
+   }
+  ],
   "folder": "opportunities/PS-L067_eterna100-vienna2-designability",
   "id": "PS-L067",
-  "label": "LEAD",
-  "ladder_level": 0,
-  "next_gate": "Deep dive with novelty gate and first pilot (planned by run 0vi36n, not executed); returns to the randomized pool",
+  "label": "PRIOR_ART_COLLISION",
+  "ladder_level": 1,
+  "next_gate": "Reopen only after a source-backed target table proves a specific unresolved ViennaRNA 2 criterion or a contradiction in the public V2 benchmark files.",
   "origin": "lead",
   "portfolio_role": "none",
   "slug": "eterna100-vienna2-designability",
-  "status": "active",
-  "title": "RNA inverse folding: settle the designability status of the residual Eterna100 targets under ViennaRNA 2 (19 heuristically unsolvable vs 18 proven undesignable)",
+  "status": "parked",
+  "title": "RNA inverse folding: settle the designability status of the residual Eterna100 targets under ViennaRNA 2",
   "tracks": [
    "P"
   ],
-  "updated": "2026-10-04"
+  "updated": "2026-10-05"
  },
  {
   "canonical_paths": [
