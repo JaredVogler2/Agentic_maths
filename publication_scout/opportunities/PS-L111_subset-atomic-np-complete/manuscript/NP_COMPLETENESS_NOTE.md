@@ -8,7 +8,7 @@ Let C=(Lambda,R). For an atom set Delta subseteq Lambda, each species S has a de
 (i) every reaction conserves every atom;
 (ii) d_A is the unit vector e_A for A in Delta;
 (iii) ||d_S||_1>=2 for S notin Delta;
-(iv) every atom occurs in the decomposition of at least one molecular species.
+(iv) every atom occurs in the decomposition of at least one species.
 We use the source paper's reaction-vector convention only through conservation, so the proof is orientation-independent.
 
 ## 2. Atom-set contraction lemma
