@@ -33,3 +33,16 @@ Discrete Optim. 13 (2014) 49–54.
    `gcc -O2 -o work/A3_spiral/spiralc work/A3_spiral/spiralc.c`.
 2. `cd verification && python3 verify_clar_value.py claims_violators.json` (about 3 min) and `python3 controls.py`.
 3. Sweep: `work/A2_cengine/run_witness.sh 82 84 … 112`.
+
+
+## Publication direction — 2026-10-05
+
+The preferred publication unit is a short **correction/literature-identification note**. The Clar minima themselves are already present in prior tables; the proposed contribution is the apparently unrecorded contradiction with the Carr–Wang–Ye lower-bound conjecture plus independent exact certification of the explicit counterexamples.
+
+Canonical package:
+- `HARVEST.md`
+- `manuscript/CORRECTION_NOTE_DRAFT.md`
+- `literature/CWY_STATEMENT_RECHECK_2026-10-05.md`
+- `expert_review/PRE_SUBMISSION_REVIEW_PACKET.md`
+
+The decisive C80 Ih example has Clar number 4 versus conjectured bound 6. Level remains 5 pending direct inspection of the original 2014 conjecture text and independent specialist review.
