@@ -11,3 +11,6 @@
 
 
 2026-10-05: review package frozen. Added verification/manifest.sha256 over the canonical 18-file review set and changed verify_publication.sh to check the manifest before the mathematical checkers. The package is now drift-detectable; level remains 8 because clean-checkout Actions has not produced a green run.
+
+
+2026-10-05: owner clarified that the likely cause of the empty-step GitHub Actions failures is exhausted GitHub Actions minutes/quota. Connector-visible evidence is consistent (no workflow steps executed), but billing/quota state is not independently readable here. Reclassified the CI state as quota-blocked/not executed rather than verifier/infrastructure failure; do not burn further reruns until quota/billing is restored. Review-package manifest refreshed after this wording change.

@@ -36,12 +36,12 @@ These projects should receive **no material new compute merely to make them look
 
 PR **#209** exists only to trigger the clean-checkout publication workflow after the workflow landed on `main`.
 
-The failed PS-L111 run **37279065049** and repository index run **37279064833** were explicitly re-run. Both failed again **before executing any workflow step**. The rerun jobs returned empty step lists, matching the earlier runner/startup failure. Therefore:
+The failed PS-L111 run **37279065049** and repository index run **37279064833** were explicitly re-run. Both again **executed no workflow step**. The rerun jobs returned empty step lists. The owner reports the likely cause is exhausted **GitHub Actions minutes/quota**, which is consistent with the observed failure mode but cannot be independently confirmed through the connector. Therefore:
 
-- this is still an infrastructure/startup failure, not a verifier failure;
+- treat this as **quota-blocked / not executed**, not a verifier failure;
 - **do not promote PS-L111 to level 9 from these runs**;
 - preserve the independently reproduced local/session verification as supporting evidence only;
-- rerun #209 when GitHub Actions can allocate a runner.
+- do not repeatedly rerun #209 while the Actions quota is exhausted; rerun after quota/billing is restored.
 
 **Next autonomous gate:** one green clean-checkout run of `.github/workflows/ps-l111-publication.yml`.
 
@@ -112,7 +112,7 @@ The current publication campaign correctly finds **no leading item with a cleane
 When choosing work specifically for **publication conversion** rather than the normal randomized discovery rotation:
 
 1. do not spend material compute on level-11 `awaiting_human` packages absent new feedback/prior art;
-2. finish PS-L111's infrastructure-only CI gate first;
+2. finish PS-L111's quota-blocked CI gate after GitHub Actions minutes/billing are restored;
 3. clear primary-source/priority blockers for PS-L062, PS-L037 and PS-L075;
 4. obtain specialist proof review for PS-L046 and PS-L071;
 5. finish PS-L041 bibliography/priority review;

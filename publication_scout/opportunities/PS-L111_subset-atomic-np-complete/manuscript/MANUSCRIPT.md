@@ -123,7 +123,7 @@ The current repository includes:
 
 The hostile proof audit and statement-fidelity audit are in the canonical F04 finding folder.
 
-The clean-checkout GitHub Actions gate has not yet passed because the relevant Actions jobs have repeatedly failed before executing any workflow step. This is treated as infrastructure failure, not verification evidence.
+The clean-checkout GitHub Actions gate has not yet passed because the relevant jobs have repeatedly executed no workflow steps. The owner reports the likely cause is exhausted GitHub Actions minutes/quota. This is treated as a quota-blocked/non-executed CI gate, not as negative verification evidence.
 
 ## 8. Novelty status and limitations
 
