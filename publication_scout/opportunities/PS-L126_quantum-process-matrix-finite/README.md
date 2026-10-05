@@ -13,3 +13,7 @@ Reconstruct the theorem's exact finite-dimensional constraints and enumerate the
 
 ## Status
 Level 0 — KEEP_SCOUTING. Admitted as a foundations feeder, not an open-problem claim.
+
+
+## 2026-10-04 deep-dive verdict
+PARK / sharply narrowed. See findings for the precise reopen gate.
