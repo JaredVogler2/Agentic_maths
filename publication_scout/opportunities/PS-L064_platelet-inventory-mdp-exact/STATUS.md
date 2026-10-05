@@ -42,10 +42,9 @@ re-running the authors' ADP with the F05 defect fixed. Ledger: `work/SEARCH_LEDG
 
 **Evidence so far:** F01-F06; `work/A1_exact_vi/` (m3_results.csv, m5_results.jsonl, m5_summary.txt,
 m5_table3_comparison.txt, verify_m3.txt, verify_m5.txt); `work/A2_recursive_convolution/` (crosscheck_m5.txt,
-m8_results.jsonl); `reproduction/REPRODUCTION.md`. Red team 2026-10-04 (`red_team/RED_TEAM_2026-10-04.md`): F02 survives (36/36), F03 survives on 4/36 m = 5 settings (kappa = 10 only; kappa = 100 unverified) (independent policy-iteration solver, own simulator, negative controls), F04 survives with a corrected Table-3 subset, F05 survives (code), F06 unverified. No CI.
+m8_results.jsonl); `reproduction/REPRODUCTION.md`. Red team 2026-10-04 (`red_team/RED_TEAM_2026-10-04.md`): F02 survives (36/36), F03 survives on 4/36 m = 5 settings (kappa = 10 only; kappa = 100 unverified) (independent policy-iteration solver, own simulator, negative controls), F04 survives with a corrected Table-3 subset, F05 survives independently at the code level and is now strengthened to a `PROOF_DRAFT` theorem: the implemented estimator converges to a conditional shelf-life expectation, not the intended joint expectation; numerical policy impact is still unquantified. F06 remains unverified. No CI.
 
-**Next gate:** independent check of the remaining 32 m = 5 settings (all kappa = 100) and of m = 8 (F06), then owner tasks T1-T4 (K2),
-then m = 8 for all 36 settings and true m = 8 gaps (K3).
+**Next gate:** keep three claims separate. (1) F05 theorem is ready for specialist/code review but needs a corrected-code impact experiment before it can explain ADP performance. (2) F03 opportunity-level replication still needs the remaining m=5 settings, especially kappa=100. (3) F06/m=8 remains a separate unverified extension. Literature tasks T1/T2/T4 and source-repository issue/erratum check remain.
 
 **Human-only items:** owner tasks T1-T4 (literature, <= 10 min each). Any contact with the authors (F05 defect, F02
 scaling) or an issue/PR to INFORMSJoC/2023.0245 or MDPax is a public action and needs owner approval.
@@ -57,3 +56,6 @@ scaling) or an issue/PR to INFORMSJoC/2023.0245 or MDPax is a public action and 
 | 2026-10-04 | 1 → 2 | baseline reproduced: m = 3 Figure 6 values to 4e-11 (F02), m = 5 iteration-0 costs to 2.3e-13 (F03) |
 | 2026-10-04 | 2 → 3 | new signal: certified V* for 36 m = 5 settings incl. 34 not in S3 (F03); true gaps (F04); code defect (F05); m = 8 exact on CPU (F06) |
 | 2026-10-04 | 3 → 4 | survived adversarial attack: independent red-team re-implementation (policy iteration + contraction certificate, own simulator, 3 negative controls rejected) reproduces F02 36/36 and F03 on 4/36 m = 5 settings (kappa = 10) to <= 4e-13; correlated-evidence caveat (same S2 code reading, same model family); F04 subset corrected, F06 unverified (`red_team/RED_TEAM_2026-10-04.md`) |
+
+
+**2026-10-05 F05 advancement:** `findings/F05_mc-greedy-step-shelf-life-sample-defect/THEOREM.md` formally characterizes the estimator limit. Opportunity ladder remains 4; no numerical impact claim was promoted.
