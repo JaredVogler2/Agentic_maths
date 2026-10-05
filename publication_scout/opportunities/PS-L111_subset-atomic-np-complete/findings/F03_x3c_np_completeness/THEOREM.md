@@ -1,57 +1,72 @@
-# F03 — Unrestricted SUBSET-ATOMIC is NP-complete (candidate proof)
+# F03 — Unrestricted SUBSET-ATOMIC is strongly NP-complete (candidate proof)
 
-**Status:** candidate resolution of Doty–Zhu Conjecture 26. Internally derived 2026-10-04; requires independent expert/bibliographic review before public claim.
+**Status:** candidate resolution of Doty–Zhu Conjecture 26. Internally derived 2026-10-04/05; requires independent expert and bibliographic review before public claim.
 
 ## Theorem
-SUBSET-ATOMIC is NP-complete. In fact, NP-hardness holds for CRNs whose reactions are only (i) isomerizations X_j -> X'_j and (ii) reactions with one reactant species A and a product complex of unprimed X species.
+SUBSET-ATOMIC is strongly NP-complete. NP-hardness already holds for networks whose reactions have only the forms
 
-Membership in NP is Doty–Zhu.
+- `X_j -> X'_j` (isomerization), and
+- `7 A -> X_i + X_j + X_k` (one reaction per monotone 3-clause).
 
-## Reduction from RRX3C
-Let an RX3C instance have universe U, |U|=3q, and a collection of 3-sets S_1,...,S_m in which every element occurs in exactly three sets. This restricted exact-cover problem is NP-complete (Gonzalez 1985 and subsequent standard references).
+Membership in NP is Proposition/Corollary 13 of Doty–Zhu's journal paper.
+
+## Reduction from MONOTONE-1-IN-3-SAT
+Doty–Zhu use the same source problem in their proof for SUBSET-FIXED-ATOMIC and state it is NP-complete.
+
+Let a monotone 3-CNF instance have variables v_1,...,v_n and clauses C_t=(v_i OR v_j OR v_k), with the goal that exactly one variable in every clause is true.
 
 Create species
-  Lambda={A} union {X_j,X'_j : j=1,...,m}.
+  Lambda={A} union {X_j,X'_j : j=1,...,n}.
 
-For each set j add the isomerization
-  X_j -> X'_j.                                      (R1)
+For every variable j add
+  X_j -> X'_j.                                      (R1_j)
 
-For each element e, let I(e)={j:e in S_j}. RX3C gives |I(e)|=3. Add
-  7 A -> sum_{j in I(e)} X_j.                      (R2_e)
+For every clause C_t=(v_i,v_j,v_k) add
+  7 A -> X_i + X_j + X_k.                          (R2_t)
 
 The construction is polynomial and every stoichiometric coefficient is either 1 or 7.
 
-### YES direction
-If J is an exact cover, choose singleton atom set Delta={A} and scalar decompositions
+### Completeness
+Suppose phi is a 1-in-3 satisfying assignment. Choose Delta={A} and define scalar decompositions
   d_A=1,
-  d_Xj=d_X'j=3 if j in J,
-  d_Xj=d_X'j=2 otherwise.
-Every nonatom has at least two atoms. R1 conserves A-count. For R2_e, exactly one incident set is selected, so the product side has
-  3 + 2(3-1)=7
-A-atoms, equal to the reactant side. The primitive-atomic occurrence condition also holds automatically because A is itself a species with d_A={A}. Thus the CRN is subset atomic.
+  d_Xj=d_X'j=3 if phi(v_j)=true,
+  d_Xj=d_X'j=2 if phi(v_j)=false.
 
-### NO/converse direction
-Assume the constructed CRN is subset atomic with respect to an arbitrary nonempty atom set Delta.
+Every nonatom has decomposition size at least 2. R1_j conserves A-count. In each clause exactly one variable is true, so the product side of R2_t contains 3+2+2=7 copies of A, matching the reactant side. The primitive-atomic occurrence condition is automatic because A is itself a species with d_A={A}. Hence the network is subset atomic.
 
-No twin species can be an atom. Suppose X_j is in Delta. Then d_Xj=e_Xj. Conservation of R1 forces d_X'j=e_Xj. If X'_j is not in Delta, this vector has l1-size 1, contradicting the molecular lower bound >=2. If X'_j is in Delta, subset atomicity instead requires d_X'j=e_X'j, a different unit vector, again a contradiction. The same argument with the twins exchanged excludes X'_j. Thus Delta contains none of the twin species. Since Delta is nonempty and A is the only remaining species, Delta={A}.
+### Soundness
+Assume the constructed network is subset atomic with respect to an arbitrary nonempty atom set Delta.
 
-Therefore d_A=1 and, from R1, d_Xj=d_X'j. Define
+**Twin exclusion.** No X_j can be an atom. If X_j in Delta, then d_Xj=e_Xj. Conservation of X_j -> X'_j forces d_X'j=e_Xj. If X'_j is molecular, this composition has l1-size 1, violating the molecular lower bound >=2. If X'_j is also atomic, Definition 6 requires d_X'j=e_X'j, a distinct unit vector. Contradiction either way. The same argument excludes X'_j.
+
+Thus Delta contains none of the twins. A is the only remaining species and Delta is nonempty, so Delta={A}. Therefore d_A=1 and R1_j gives d_Xj=d_X'j.
+
+For each variable define
   x_j=d_Xj-2 >=0 integer.
-For every element e, conservation of R2_e gives
-  sum_{j in I(e)} d_Xj = 7,
-hence
-  sum_{j in I(e)} x_j = 1.                         (*)
-Thus each x_j incident to any element is in {0,1}; every 3-set is incident to three elements, so every x_j is binary. Equation (*) says each element belongs to exactly one set with x_j=1. Hence {S_j:x_j=1} is an exact cover.
 
-Therefore RX3C <=p SUBSET-ATOMIC, proving NP-hardness. Together with the known NP upper bound, SUBSET-ATOMIC is NP-complete.
+For every clause (i,j,k), conservation of 7A -> X_i+X_j+X_k gives
+  d_Xi+d_Xj+d_Xk=7,
+hence
+  x_i+x_j+x_k=1.                                   (*)
+
+Thus every variable appearing in a clause has x_j in {0,1}; set phi(v_j)=x_j for such variables and assign arbitrary truth values to variables appearing in no clause. Equation (*) says exactly one literal is true in every clause. Therefore the monotone formula is 1-in-3 satisfiable.
+
+Hence
+  MONOTONE-1-IN-3-SAT <=p SUBSET-ATOMIC.
+
+Together with the published NP upper bound, SUBSET-ATOMIC is NP-complete.
 
 ## Strong NP-hardness
-The reduction is from the NP-complete combinatorial problem RX3C and uses only the constant stoichiometric coefficients 1 and 7. Thus the hardness is not created by large binary-encoded coefficients; under the standard numeric-encoding convention this yields strong NP-hardness. Together with membership in NP, SUBSET-ATOMIC is strongly NP-complete even for this restricted reaction form.
+The source problem is combinatorial, and every numerical stoichiometric coefficient in the constructed CRN is the constant 1 or 7. Under the same "reasonable and concise" numeric-encoding convention used by Doty–Zhu to obtain strong NP-hardness for SUBSET-FIXED-ATOMIC, this reduction establishes strong NP-hardness. Thus SUBSET-ATOMIC is strongly NP-complete.
 
-## Critical dependencies / red-team targets
-1. The direct twin-exclusion argument must be checked under arbitrary multi-atom Delta; F03 deliberately no longer depends on F01.
-2. R1 is a legal reaction and conservation indeed forces equality of the scalar singleton decompositions.
-3. RX3C preprocessing for uncovered elements must preserve polynomial reduction semantics.
-4. Primitive-atomic atom-occurrence in the YES case is automatic from d_A={A}; no extra molecular-occurrence requirement exists in the journal definition.
-5. Check whether empty/product restrictions or reaction conventions exclude isomerizations; Doty–Zhu explicitly discuss isomerization reactions, so R1 is within their CRN syntax.
-6. Full forward-citation novelty audit remains required.
+## Why the original fixed-atom reduction did not already prove this
+Doty–Zhu explicitly note that their SUBSET-FIXED-ATOMIC construction remains subset atomic under unintended atom sets, so removing Delta from the input breaks their soundness argument. Here, every variable species is paired with an isomeric twin. The equality reaction excludes both members of every pair from *any* valid atom set, leaving only A. This directly eliminates the atom-set indeterminacy identified in Conjecture 26.
+
+## Red-team checklist
+1. Journal Definition 6 checked directly: subset atomicity requires primitive atomicity, atom species to have their own unit decompositions, and nonatoms to have l1-size >=2.
+2. Twin exclusion is valid for arbitrary multi-atom Delta and does not depend on F01.
+3. Isomerization reactions are legal CRN reactions under journal Definition 1 and are discussed explicitly by the authors.
+4. Clause conservation is componentwise. Once Delta={A}, it is the scalar equality 7=d_Xi+d_Xj+d_Xk.
+5. Variables absent from all clauses do not matter to satisfiability and need not have binary x_j.
+6. Constant coefficients avoid pseudo-polynomial numeric growth.
+7. Full forward-citation novelty audit remains required; current targeted searches found the 2018 conjecture and later works citing the paper, but no resolution.
