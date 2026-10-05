@@ -31,7 +31,7 @@ For each variable:
 For each clause:
   7A -> X_i+X_j+X_k.                               (2)
 
-This construction is linear in the formula size and uses only coefficients 1 and 7.
+The product is a multiset, so repeated variable occurrences are represented by the corresponding stoichiometric multiplicity. This construction is linear in the formula size and all coefficients are bounded by 7.
 
 ### Lemma 2 (completeness)
 If phi is a one-in-three satisfying assignment, take Delta={A}, d_A=1, and assign both twins count 3 when v_j is true and 2 when false. Equation (1) is conserved. Every clause has product count 3+2+2=7, so (2) is conserved. Every nonatom has size at least two. Hence the CRN is subset atomic.
@@ -49,7 +49,7 @@ Thus each variable occurring in a clause has x_j in {0,1}; assign v_j=x_j. Varia
 SUBSET-ATOMIC is NP-hard. Doty and Zhu prove SUBSET-ATOMIC is in NP. Therefore SUBSET-ATOMIC is NP-complete.
 
 ### Corollary 5 (strong NP-completeness)
-All numerical reaction coefficients in the reduction are the constants 1 and 7. Doty and Zhu use the same constant-coefficient criterion, under their "reasonable and concise" encoding convention, to infer strong NP-hardness for SUBSET-FIXED-ATOMIC. The identical encoding argument applies here. Thus SUBSET-ATOMIC is strongly NP-complete.
+All numerical reaction coefficients in the reduction are bounded by the constant 7. Doty and Zhu use the same constant-coefficient criterion, under their "reasonable and concise" encoding convention, to infer strong NP-hardness for SUBSET-FIXED-ATOMIC. The identical encoding argument applies here. Thus SUBSET-ATOMIC is strongly NP-complete.
 
 ## 4. Separate structural result
 If a network is subset atomic for atom set Delta, it remains subset atomic for every nonempty Delta' subseteq Delta after mapping each removed atom to two copies of one retained atom. Hence every subset-atomic network admits a singleton-atom witness. This result removes atom-set cardinality as a source of algorithmic indeterminacy, but Theorem 4 does not depend on it.
