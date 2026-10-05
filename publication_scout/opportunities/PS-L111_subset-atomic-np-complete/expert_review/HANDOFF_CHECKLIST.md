@@ -27,7 +27,8 @@
 - [ ] Freeze hashes in final publication package after all edits.
 
 ## C6 — clean-checkout gate
-- [ ] Add/run one-command repository verification gate and CI.
+- [x] One-command repository verification gate and CI workflow added.
+- [ ] Clean-checkout CI run green on a commit where the workflow is already present on `main`.
 
 ## Novelty
 - [x] Discovery-specific targeted audit.
@@ -40,4 +41,4 @@
 - [ ] Human authorship / AI disclosure / venue decision.
 
 ## Current ladder
-Level 7 is justified internally by a complete proof plus statement-fidelity and adversarial checks. Level 8 is intentionally blocked on the remaining specialist novelty audit.
+Level 8 is justified internally: proof adequate plus a discovery-specific novelty re-audit. The audit found no collision but is not a public priority certificate. Level 9 waits on clean-checkout CI; specialist/human citation review remains a required external gate before public submission.
