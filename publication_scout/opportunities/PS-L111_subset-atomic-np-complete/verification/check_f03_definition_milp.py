@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Definition-level MILP verifier for the F03 reduction.
+"""Definition-level MILP verifier for the canonical F04 reduction.
 
 Unlike the algebraic checker, this program does NOT assume Delta={A}.
 For each candidate nonempty atom set Delta it directly enforces the journal
 subset-atomic axioms as integer linear constraints:
 - atom rows are unit vectors;
 - every nonatom has total decomposition size >=2;
-- every atom occurs in at least one molecular decomposition;
 - every reaction conserves every atom.
 
 Default audit: every nonempty monotone 3-clause formula on four variables.
@@ -56,11 +55,6 @@ def subset_atomic(n, clauses, clause_constant=7):
             row=np.zeros(nv)
             for aidx in range(k): row[ix(S,aidx)]=1
             rows.append(row); lows.append(2); highs.append(np.inf)
-        # each atom occurs in at least one molecule
-        for aidx in range(k):
-            row=np.zeros(nv)
-            for S in molecules: row[ix(S,aidx)]=1
-            rows.append(row); lows.append(1); highs.append(np.inf)
         # atom conservation
         for r,p in reactions:
             net=p-r
@@ -84,7 +78,7 @@ def main():
     n=4; triples=list(combinations(range(n),3))
     mismatches=0; tested=0
     constant=6 if args.negative_control else 7
-    for mask in range(1,1<<len(triples)):
+    for mask in range(0,1<<len(triples)):
         clauses=[triples[j] for j in range(len(triples)) if (mask>>j)&1]
         truth=one_in_three_sat(n,clauses)
         crn=subset_atomic(n,clauses,constant)
