@@ -1,0 +1,4 @@
+# F03 — rank-26 certificate acquisition second pass
+The repository still lacks explicit published rank-26 factor matrices/decomposition terms. The known numerical bound 26 is insufficient to validate our tensor convention. A correct reproduction requires 26 triples (linear form in x, linear form in y, output recombination vector) whose tensor sum equals the 8x8->15 convolution tensor over F2.
+Negative result: no machine-verifiable 26-term certificate was recoverable from current repository artifacts in this block. Do not infer that rank 26 is unverified in the literature; only that our local reproduction gate remains unmet.
+Useful next step is targeted extraction from the primary NIST/algorithm source or implementation, then a 120-entry exact identity check before rank-25 search.
