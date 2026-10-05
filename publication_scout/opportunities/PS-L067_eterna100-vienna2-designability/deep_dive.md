@@ -1,69 +1,77 @@
-> Template only (0vi36n checkpoint, 2026-10-04); no deep dive has been written yet.
+# PS-L067 deep dive — Eterna100/Vienna 2 designability
 
-# Deep-dive template (`prompts/DAILY_DISCOVERY_PROGRAM.md` §8.1, §8.2, §12)
+Date: 2026-10-05
+Run: research/run-2026-10-05-0018-psl067
 
-One file per opportunity: `opportunities/<PS-Lnnn>_<slug>/deep_dive.md`. Every score needs one sentence of evidence
-that cites a source, a pilot or a computation. Scores without evidence are not allowed.
+## 1. Frozen statement and statement-fidelity check
 
-## 1. Frozen statement
-Exact question, definitions, quantifiers, parameter ranges, and what counts as a solution / partial result.
+The intake statement was not faithful enough to support a compute pilot. It combined:
 
-## 2. Prior-art audit (§12)
-| step | done? | what was searched / read (inspection level, date) | finding |
+1. the 19 Eterna100-V1 targets reported as unsolved by automated methods under ViennaRNA 1.x-era conditions;
+2. the 19 modified Eterna100-V2 puzzles created so the benchmark would be compatible with ViennaRNA 2; and
+3. the 18 original Eterna100 structures for which Zhou et al. provide formal undesignability certificates under the Turner model.
+
+Those are different target sets and criteria. The current executable question therefore cannot be “settle the 19 residual Eterna100 targets under Vienna 2” until the exact target IDs, engine version, parameter file, dangles setting, and criterion (unique MFE, non-unique MFE, or ensemble probability) are frozen.
+
+## 2. Prior-art / openness audit
+
+| step | done? | source checked (2026-10-05) | finding |
 |---|---|---|---|
-| earliest relevant work | | | |
-| strongest current work | | | |
-| papers citing the strongest work (OpenAlex/Semantic Scholar list checked) | | | |
-| exact equations / distinctive numbers searched | | | |
-| equivalent formulations / older terminology | | | |
-| recent preprints (last 24 months) | | | |
-| theses / dissertations | | | |
-| code and data repositories | | | |
-| author pages / errata | | | |
-| negative results that could rule out the idea | | | |
-| source that poses the question verbatim (quote it) | | | |
-| competition: the list's forum and AI-contribution pages, recent AI-assisted preprints (date checked) | | | |
-| "assume it is already solved": the 2–3 most likely theses, proceedings or surveys read in full | | | |
+| source posing the benchmark | yes | Koodli et al., bioRxiv DOI 10.1101/2021.08.26.457839, v2 | The paper distinguishes Eterna100-V1 from Eterna100-V2 and describes 19 modified puzzles for ViennaRNA 2. |
+| exact engine definition | yes | eternagame/eterna100-benchmarking README | V1 is ViennaRNA 1.8.5 / Turner 1999 / dangles=1; V2 is ViennaRNA 2.1.9 or 2.6.4 / Turner 2004 / dangles=2. The README warns that a hybrid parameter/dangles setup is neither benchmark. |
+| original formal undesignability result | yes | Zhou, Tang, Mathews & Huang, arXiv:2402.17206 | 18 Eterna100 puzzles are reported as undesignable with 24 unique minimal undesignable motifs; the work also reports 663 ArchiveII native structures with undesignable motifs. |
+| current design algorithms | yes | Zhou, Mathews & Huang, arXiv:2603.02283 | FastDesign reports state-of-the-art Eterna100 performance for both MFE- and ensemble-oriented metrics. |
+| current ensemble/designability work | yes | Zhou, Mathews & Huang, arXiv:2602.13610 | Probabilistic bounds are applied to Eterna100 and ArchiveII; ensemble designability is treated as a distinct problem. |
+| independent current competitor | yes | Cazenave, arXiv:2606.07562 | Montparnasse reports solving all 100 Eterna100-V1 puzzles, but this does not by itself settle the V2 or formal-undesignability criteria. |
+| benchmark repository/data | yes | eternagame/eterna100-benchmarking; Eterna collections 11331936 and 13874495 | Public benchmark files and a separate Vienna 2 collection are available. |
+| recent collision / negative result | yes | Koodli v2 + benchmark README + current 2026 papers | The stated 19-target residual is not a single open target. The likely intended V2 set is explicitly redesigned for Vienna 2, while the 18-proof result concerns original structures. |
 
-Openness label: `OPEN_CONFIRMED_AS_OF_YYYYMMDD` / `OPENNESS_UNCONFIRMED` / `PRIOR_ART_COLLISION`. This audit is done
-before the pilot spends more than one work block or about 1 CPU-hour (brief §8.1).
+Source URLs:
 
-## 3. Feasibility pilot
-What was run (script path under this folder's `work/`, parameters, seed, runtime) and what it showed. Pilots are
-exploratory, never results.
+- https://www.biorxiv.org/content/10.1101/2021.08.26.457839v2
+- https://daslab.stanford.edu/assets/pdfs/Koodli_et_al_Eterna100V2_bioRxiv_2025.pdf
+- https://github.com/eternagame/eterna100-benchmarking
+- https://eternagame.org/collections/11331936
+- https://eternagame.org/collections/13874495
+- https://arxiv.org/abs/2402.17206
+- https://arxiv.org/abs/2603.02283
+- https://arxiv.org/abs/2602.13610
+- https://arxiv.org/abs/2606.07562
 
-## 4. Scores (0–5, each with one evidence sentence)
+Openness label: PRIOR_ART_COLLISION for the current lead statement; the broader exact classification problem remains OPENNESS_UNCONFIRMED until a corrected target table is frozen.
 
-| criterion | meaning of 5 | meaning of 0 |
-|---|---|---|
-| Novelty opportunity | a clearly documented, recently confirmed gap | known / solved |
-| Significance / impact if correct (scale in brief §8.2) | answers a question posed in print by others, disproves a published conjecture, or sets a certified record in a maintained table (quote the source) | cosmetic |
-| Agent comparative advantage (§5) | a clear reason an agent with compute succeeds where the field has not | needs a major new theory |
-| Verification strength | exact certificates checkable independently in seconds | unverifiable numerics |
-| Compute feasibility | meaningful progress on 4 CPUs in hours | needs clusters / months |
-| Data accessibility | synthetic or public data suffice | proprietary / wet lab |
-| Time to first falsifiable result | hours | months |
-| Path to minimum publishable unit | a narrow result is publishable even if the main goal fails | all-or-nothing |
-| Prior-art saturation risk (5 = low risk) | little prior work, easy to audit | crowded, high rediscovery risk |
-| Venue fit | several realistic venues accept this contribution type | none |
-| Reproducibility | a third party reproduces the core result from a clean checkout in minutes | not reproducible |
-| Human-expert dependency (5 = low dependency) | reviewable without specialised human work | needs heavy domain-expert work first |
+## 3. Feasibility and compute decision
 
-Competition (last 24 months, with the date checked) is recorded separately and enters through "Novelty opportunity" and
-"Prior-art saturation".
+No RNAfold/RNAsubopt pilot was launched. The governing brief requires novelty/statement fidelity before spending a work block or CPU time. A pilot on the current lead would risk reproducing a benchmark-definition error.
 
-Lead class (brief §5.1): <class>. Gates for track P: comparative advantage ≥ 3 and verification strength ≥ 3 (brief
-§8.2). EV per run, ordinal, with the reasoning: <P(correct and novel) × value × P(terminal) / expected remaining runs>.
+A valid future pilot would require a frozen TSV containing target ID, exact dot-bracket structure, criterion, ViennaRNA binary/version, parameter file hash, dangles setting, temperature, and tie handling. It would then run exact MFE folding and co-optimality checks for candidate designs, an independent checker for motif/rival certificates in integer dcal/mol, and a separate ensemble-probability metric.
+
+## 4. Scores after the gate
+
+| criterion | score | evidence |
+|---|---:|---|
+| Novelty opportunity | 0/5 | The current 19 residual V2 target is not a faithful single target set; V2 redesign and 18-puzzle undesignability are already separately documented. |
+| Significance | 3/5 | A corrected benchmark audit could be useful, but the current statement does not identify a new theorem or unresolved instance. |
+| Agent comparative advantage | 2/5 | Exact checking is feasible, but current public benchmark tooling and active 2026 methods already occupy the main route. |
+| Verification strength | 5/5 | RNAfold and motif certificates can be independently checked once the target specification is fixed. |
+| Compute feasibility | 4/5 | The corrected finite benchmark is small-medium. |
+| Data accessibility | 4/5 | Benchmark code/data are public; licenses and exact versioning still need recording. |
+| Time to first falsifiable result | 4/5 | A corrected target-table audit could be done quickly. |
+| Minimum publishable unit | 2/5 | Only a reproducibility/correction note is apparent after the collision. |
+| Prior-art saturation risk | 1/5 | Active 2024–2026 work directly covers undesignability and strong design performance. |
+| Venue fit | 3/5 | A benchmark correction/reproducibility note could fit computational-biology venues. |
+| Reproducibility | 5/5 | The route is executable from public benchmark files once frozen. |
+| Human-expert dependency | 3/5 | Specialist review is still needed for RNA energy-model fidelity and novelty. |
+
+Lead class: exact current-state audit / correction study. Track P only; no invention angle.
 
 ## 5. Decision
-Gates (pass/fail): safety (§3.1), data ethics (§3.2), IP and employment (§3.5), licenses.
 
-High-ceiling test (brief §5.1): which items hold. If significance is 4 or 5 and most items hold, add the problem to the
-`## High-ceiling shortlist` in `CANDIDATE_MATRIX.md` (brief §8.5).
+- Safety: PASS.
+- Human-data/data-rights: PASS; no human data used.
+- Employment-IP: no track-I work.
+- Current decision: PARK at ladder 1, label PRIOR_ART_COLLISION / statement-fidelity failure.
+- Kill/reopen criterion: reopen only if a corrected source audit identifies a specific target ID that is genuinely unresolved under a precisely frozen Vienna 2 criterion, or if the public benchmark/reproduction files contain a reproducible contradiction between the claimed V2 redesign status and the exact fold checker.
+- Next falsifiable step if reopened: run the frozen target table through ViennaRNA 2.6.4 and an independent checker, with all ties and parameter hashes recorded.
 
-Track I only: eligibility class and testbed (brief §2.4); provenance class (brief §3.6); does the owner's employment-IP
-scope cover the field (brief §3.5)? A candidate with weak eligibility, no testbed or no route to owner conception is
-decided on its track-P or track-O value (brief §8.2).
-
-`GO` / `KEEP_SCOUTING` / `PARK` / `KILL`, with the reason and the kill criteria that would stop the project. Copy the
-decision into `STATUS.md` and `opportunity.json`.
+No public disclosure, external contact, invention disclosure, or submission.
