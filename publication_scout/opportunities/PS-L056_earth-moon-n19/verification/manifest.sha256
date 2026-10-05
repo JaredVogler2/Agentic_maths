@@ -1,8 +1,7 @@
 # PS-L056 frozen local dependency manifest
 # SHA-256 is over exact repository file bytes.
 # External dependencies are pinned separately in SPEC.md.
-# Two large gzip artifacts are temporarily identified below by immutable Git blob SHA-1;
-# the CI gate prints their SHA-256 values, which will replace these comments before the snapshot is frozen.
+# The two large gzip intermediate archives in results/P03/leaf16 are archival/reproducibility aids, not inputs to the theorem's frozen dependency closure. They can be regenerated from the hashed source and are therefore intentionally excluded here.
 ce14d655bba13da827b343f84239e09c84914b125cdd7684b98e53cc616184ae  publication_scout/opportunities/PS-L056_earth-moon-n19/manuscript/T12_T15_PROOF_v2.md
 bd45a9be591f2c97da83826a308e1975bcaa0b1efdc894a9ee88de822a9f3b3f  publication_scout/opportunities/PS-L056_earth-moon-n19/red_team/ORDER19_CHAIN_AUDIT_2026-10-05.md
 2bb98275606d7a96f592cde223d4999befb955fd726a1d9b5c296dc88fa03bcd  publication_scout/opportunities/PS-L056_earth-moon-n19/red_team/T12_T15_audit_scripts/RERUN_20261003.log
@@ -13,7 +12,7 @@ d274b6825ee5a9606516cf6e7d2ed9bf9d42e061268a6a7069d5e66f33b84c49  publication_sc
 f76e3dc09118d5e2831225d0a209836efa2bd51c4e24e858a5d26a4d47e39de6  publication_scout/opportunities/PS-L056_earth-moon-n19/verification/g4_check.py
 49784c01aedda1161b157e1a70d6fdbd8ba3194e38dfcbddb76d4dd9db828e2e  publication_scout/opportunities/PS-L056_earth-moon-n19/verification/chain_check.py
 2cd61ad6075e0051080c32e02d5165a36b79b07e1f5f4272983600ff63247551  publication_scout/opportunities/PS-L056_earth-moon-n19/verification/SPEC.md
-d2262706156980ba022fb480c24d0c607d940d6e160886c6231aed4fe915ac81  publication_scout/opportunities/PS-L056_earth-moon-n19/verification/verify_publication.sh
+1ed2b66d200d73a4223c21c7b0e4c7d73ef583bdd9f50480c35376f79e5734f3  publication_scout/opportunities/PS-L056_earth-moon-n19/verification/verify_publication.sh
 2f913a7b1b6a9cc440dc1e94e9ee78b2ec393e182f2179c72c23621918fa7843  publication_scout/opportunities/PS-L056_earth-moon-n19/work/A4_leaf11_exact/cases.txt
 abcf1be07fbf4fb7c2cf401e436f9c713b085afbb8fc282475de50145b2c710e  publication_scout/opportunities/PS-L056_earth-moon-n19/work/A4_leaf11_exact/results_A4.jsonl
 e03a98dca19b55a7b1ed2332684b852be20b10fbc55deacc0a238d78df3111c6  publication_scout/opportunities/PS-L056_earth-moon-n19/work/A4_leaf11_exact/drat_results.jsonl
@@ -32,5 +31,3 @@ ab9354a3a45deb44e2d8ed3554a4f3677c89c1cf86361f845f15b2c6af3f3601  results/P03/le
 c2fa3038b02aa5b565226bd1fc2cead3f1d64db84b55ee3ecdb7e1ed05f5772a  src/p03/leaf16/bases_alpha2_filter.py
 4a562a9ff476e60d0557c97aba3dbc30fa0dc855f1fb35779a444e1f9a668c2a  src/p03/leaf16/rbar_filter.c
 b3aa48f1fc58bdf00e24f1e972dd291834bd569e9902ca60298cdd796fd33ef5  research/P03_LEAF16_REFEREE_2026-10-02.md
-# gitblob 5ac5f4b8c653064d33f300249a8a7bfa7481e88d  results/P03/leaf16/cores_R_canonical_complements.g6.gz
-# gitblob 209c9ca0a4c52bfaba4deb09e0439563ac8300a4  results/P03/leaf16/attach_R_all_cores.log.gz
