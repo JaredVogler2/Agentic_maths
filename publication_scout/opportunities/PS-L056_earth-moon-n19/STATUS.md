@@ -1,6 +1,6 @@
 # PS-L056 status
 
-Track: P · Ladder level: 5 · Label: `VERIFIED_FINITE_RESULT` (F01, F02; conditional) · Status: active · Decision: GO
+Track: P · Ladder level: 6 · Label: `VERIFIED_FINITE_RESULT` (F01, F02; conditional) · Status: active · Decision: GO
 (audit stage) · Claim owner: Jared Vogler (pending review)
 
 **Frozen statement:** every biplanar graph on 19 vertices is 9-colourable (`research/P03_STATUS.md`, SG-B).
@@ -55,3 +55,7 @@ Szeider.
 |---|---|---|
 | 2026-10-02 | 0 → 5 | folder created; F01 verified by two code bases and an independent referee; leaf 11 still open |
 | 2026-10-03 | 5 → 5 | F02: leaf 11 closed (299/299 UNSAT, DRAT, partial CEGAR cross-check); no level change because the chain still has unaudited links and leaf 11 has no referee |
+
+
+## 2026-10-05 second-audit update
+The repaired t=12/t=15 proof v2 passed a repair-focused second audit. Current-source review confirms Szeider 2026 supplies the independence-number dependency used by the reduction. Ladder 5 -> 6. Level 7 remains gated on an end-to-end audit of the n<=18 premise and a clean-checkout publication verifier.
