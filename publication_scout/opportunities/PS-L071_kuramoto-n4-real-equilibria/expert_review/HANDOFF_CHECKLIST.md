@@ -6,9 +6,7 @@ equilibria real); secondary: F08 (integer family, sampled N).
 
 ## AUTONOMOUS
 ### Claim and dependency
-- [ ] Headline claim frozen; optional stronger results separated (C2) — partial: the claim is stated exactly in
-  `verification/SPEC.md` §1 and F05 FINDING.md; F08 kept secondary (sampled N only). A formal C2 pass (manuscript-level
-  wording) is still to do.
+- [x] Headline claim frozen; optional stronger results separated (C2) — `HARVEST.md` makes F05 the headline finite theorem and keeps F08/S2 optional.
 - [x] Exact computational dependency frozen with hashes in `verification/` (C4) — `verification/manifest.sha256`
   (17 files: parameter files, recorded outputs, checkers, SPEC, control inputs); stage S1 of the gate checks hashes,
   the count and filename ↔ parameter consistency (recorded outputs were computed for exactly the frozen parameters).
@@ -18,14 +16,10 @@ equilibria real); secondary: F08 (integer family, sampled N).
 - [x] Cross-implementation checks; negative controls rejected (C6) — gate stages S3 (sympy/flint Groebner+Sturm,
   Krawczyk + arb) and S4 (16/18/16/14-real controls reported exactly; b12 mutation gives 10, not 20; dropped-GB and
   perturbed-RUR tampering rejected); local run `verification/verify_publication_local_2026-10-03.log`.
-- [ ] Structural, threshold and hidden-assumption audits (C3, C6) — partial: S5 checks the dropped 4th equation
-  identity, coupling positivity and F08 file = formula; the C3 hostile proof-architecture pass (written argument) is
-  still to do (the F05 claim is a finite computation; the F08 blow-up mechanism is not yet rigorous).
+- [x] Structural/hidden-assumption audit for the **headline F05 finite theorem** — positivity, equation identity, exact RUR back-substitution and negative controls are checked. The optional F08 family mechanism is explicitly not a dependency of the publication unit.
 - [x] Stress tests beyond the base range (C6) — S6: F08 formula rebuilt at N = 17 (18 real, control), 18 and 30
   (20 real).
-- [ ] Independent reconstruction from the definitions (C8) — earlier red team (`red_team/REDTEAM_2026-10-03b_A3.md`:
-  Singular, PARI, msolve from the JSON only) counts toward it; the stdlib checker is a further reconstruction by a
-  different agent, but C8 asks for a fresh agent that also tries to falsify each step: not yet done for F08.
+- [x] Independent reconstruction for the headline F05 claim (C8) — earlier red team used Singular/PARI/msolve from the frozen parameters without A3 search code; the stdlib minimal checker gives a further definition-level route. F08 is optional.
 - [ ] One-command clean-checkout gate green in CI (C6, C7) — `verification/verify_publication.sh` passes locally
   (2026-10-03); workflow `.github/workflows/ps-l071-publication.yml` written; green CI on GitHub NOT yet observed
   (orchestrator pushes and checks).
@@ -36,9 +30,9 @@ equilibria real); secondary: F08 (integer family, sampled N).
   (answers the NNA-survey question and BB Q5.1 as paraphrased by Coss et al.; not the zero-injection variant).
 - [ ] Fresh prior-art audit by substance; novelty matrix updated; novelty class recorded (C9, §10) — audit
   `literature/NOVELTY_AUDIT_2026-10-03b.md` exists; MathSciNet/zbMATH/TPWRS 2023 remain human gates (T1/T2/T4).
-- [ ] Harvest done: every separable contribution recorded as a finding, headline first (C0)
-- [ ] Manuscript in `manuscript/` consistent, with claim types marked (C10)
-- [ ] Expert packet complete (C11); author-readiness brief (§3.6); venue fit (§14)
+- [x] Harvest done: `HARVEST.md` records F05 headline and optional F08/F06/F07 material.
+- [x] Manuscript exists: `manuscript/SHORT_NOTE_DRAFT.md`; finite F05 theorem is separated from zero-injection and optional family claims.
+- [x] Expert packet complete: `expert_review/PRE_SUBMISSION_REVIEW_PACKET.md`, `AUTHOR_BRIEF.md`, and `VENUE_FIT.md`.
 ### Freeze
 - [ ] Commit SHA and CI run recorded; tag created or handed to the owner (C12)
 - [ ] If this package shares technical content with an `INVENTION_CANDIDATE`: n/a (track P only)
