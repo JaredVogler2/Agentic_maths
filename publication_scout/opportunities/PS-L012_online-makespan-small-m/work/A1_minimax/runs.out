@@ -1,0 +1,22 @@
+# raw solver outputs, 2026-10-04, single-threaded, ulimit -v 5-6 GB (copied from terminal)
+m=2 G=4 N=3 ratio=3/2=1.500000 mono=0 : ADVERSARY_WINS  states=12 optcache=27 time=0.00s
+m=2 G=6 N=6 ratio=31/20=1.550000 mono=0 : ALGORITHM_SURVIVES  states=996 optcache=923 time=0.00s
+m=3 G=6 N=7 ratio=5/3=1.666667 mono=1 : ADVERSARY_WINS  states=876 optcache=1572 time=0.00s
+m=3 G=6 N=8 ratio=17/10=1.700000 mono=1 : ALGORITHM_SURVIVES  states=1716 optcache=3002 time=0.00s
+m=4 G=8 N=9 ratio=17/10=1.700000 mono=1 : ALGORITHM_SURVIVES  states=12874 optcache=24309 time=0.02s
+m=4 G=12 N=9 ratio=17/10=1.700000 mono=1 : ADVERSARY_WINS  states=74725 optcache=164873 time=0.16s
+m=4 G=16 N=9 ratio=17/10=1.700000 mono=1 : ADVERSARY_WINS  states=317724 optcache=808557 time=1.12s
+m=4 G=16 N=9 ratio=99/58=1.706897 mono=1 : ALGORITHM_SURVIVES  states=735492 optcache=2042974 time=2.81s
+m=4 G=24 N=9 ratio=99/58=1.706897 mono=1 : ALGORITHM_SURVIVES  states=10518415 optcache=38567099 time=91.04s
+m=4 G=29 N=9 ratio=99/58 mono=1 : std::bad_alloc (out of memory, 6 GB)
+m=4 G=16 N=10 ratio=99/58=1.706897 mono=1 : ALGORITHM_SURVIVES  states=2043082 optcache=5311734 time=9.59s
+m=4 G=12 N=11 ratio=99/58=1.706897 mono=1 : ALGORITHM_SURVIVES  states=646763 optcache=1352077 time=2.15s
+m=4 G=20 N=9 ratio=1705/1000=1.705000 mono=1 : ALGORITHM_SURVIVES  states=3108154 optcache=10015004 time=15.86s
+m=4 G=10 N=8 ratio=17/10=1.700000 mono=0 : ALGORITHM_SURVIVES  states=181159 optcache=43757 time=0.49s
+m=4 G=12 N=13 ratio=99/58=1.706897 mono=1 : ALGORITHM_SURVIVES  states=2705069 optcache=5200299 time=19.91s
+m=4 G=14 N=12 ratio=99/58=1.706897 mono=1 : ALGORITHM_SURVIVES  states=4458126 optcache=9657699 time=35.99s
+m=5 G=12 N=11 ratio=17/10=1.700000 mono=1 : ADVERSARY_WINS  states=349738 optcache=696023 time=1.16s
+m=5 G=12 N=11 ratio=43/25=1.720000 mono=1 : ALGORITHM_SURVIVES  states=646687 optcache=1352077 time=1.97s
+m=5 G=12 N=13 ratio=873/500=1.746000 mono=1 : ALGORITHM_SURVIVES  states=2704454 optcache=5200299 time=13.87s
+m=5 G=16 N=13 ratio=43/25 mono=1 : std::bad_alloc (out of memory, 5 GB)
+m=5 G=16 N=12 ratio=873/500=1.746000 mono=1 : ALGORITHM_SURVIVES  states=13038123 optcache=30421754 time=98.49s

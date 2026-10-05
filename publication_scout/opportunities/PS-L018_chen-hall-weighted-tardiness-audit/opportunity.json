@@ -1,0 +1,78 @@
+{
+ "id": "PS-L018",
+ "slug": "chen-hall-weighted-tardiness-audit",
+ "title": "Audit of Chen-Hall arXiv:2609.28751 (strong NP-hardness of 1|r_j,p_j=p|sum w_jT_j + 3/2-1/(2N) phase-grid algorithm): no discrepancy; formula certified for all graphs n<=4, SCIP-confirmed n<=6; Thm 2 holds on 14.3M instances; red team survives with corrections (unrefereed 2009 polynomial-time claim missed); killed (K1)",
+ "field": "Scheduling and sequencing / complexity of equal-processing-time single-machine scheduling",
+ "tracks": [
+  "P"
+ ],
+ "status": "killed",
+ "portfolio_role": "none",
+ "ladder_level": 2,
+ "label": "REPRODUCED_BASELINE",
+ "created": "2026-10-04",
+ "updated": "2026-10-04",
+ "origin": "lead",
+ "next_gate": "None (killed under pre-registered K1). Reopen only on: arXiv v2 changing the construction; an expert-reported gap in Prop. 1 / Lemma 4; or owner request to certify n=5-6 exactly (exact SCIP/VIPR, ~2 CPU-hours). Optional owner action (public): inform the authors/referees that an independent computational check agrees. Owner task (~30 min): read Bouma 2009 thesis model chapter (F06); reopen only if its LP is no stronger than the time-indexed LP (possible small correction note).",
+ "canonical_paths": [],
+ "findings": [
+  {
+   "id": "F01",
+   "slug": "paper-read-status-open-unaudited",
+   "label": "OPEN_CONFIRMED_AS_OF_20261004",
+   "path": "findings/F01_paper-read-status-open-unaudited/FINDING.md",
+   "summary": "arXiv:2609.28751 exists (v1 only, v2 404 on 2026-10-04), read in full (38 pp.); problem was 'minimal open' (Brucker-Knust; Gafarov et al. 2020 abstract); no citation, comment or independent audit found (OpenAlex 0 citations); paper ships no code (literature identification); red-team correction: an unrefereed 2009 thesis (Bouma) claiming polynomial solvability was missed, see F06",
+   "title": "Chen-Hall arXiv:2609.28751 exists (v1 only) and was read in full; no independent audit as of 2026-10-04",
+   "date": "2026-10-04"
+  },
+  {
+   "id": "F02",
+   "slug": "reduction-formula-exact-n-le-4",
+   "label": "VERIFIED_FINITE_RESULT",
+   "path": "findings/F02_reduction-formula-exact-n-le-4/FINDING.md",
+   "summary": "Exact OPT of the literal Sec. 3.1 instance = K-(P/2)max_x sum Delta|x_a-x_b| (Prop. 2 (29), also (32)) for all 17 graphs on 2-4 vertices, certified by feasible schedule + exact DP proving none cheaper; (31) threshold equivalence for all 40 (graph,kappa); 52 random Delta arrays on K_3/K_4 match; SCIP agrees 69/69 (stronger or certified verification)",
+   "title": "Chen-Hall Prop. 2 / (29) and (31) hold exactly for every graph on <= 4 vertices and 52 random coefficient arrays",
+   "date": "2026-10-04"
+  },
+  {
+   "id": "F03",
+   "slug": "reduction-solver-reported-n5-n6",
+   "label": "OBSERVED_PATTERN",
+   "path": "findings/F03_reduction-solver-reported-n5-n6/FINDING.md",
+   "summary": "SCIP 0-gap time-indexed MIP optimum (solver-reported, floating point) equals (29) for all 34 graphs on 5 and all 156 on 6 vertices; (31) for 1340 (graph,kappa); schedules re-evaluated exactly; exact DP infeasible at n=5 (memory)",
+   "title": "SCIP-reported optima equal Chen-Hall's formula for all graphs on 5 and 6 vertices",
+   "date": "2026-10-04"
+  },
+  {
+   "id": "F04",
+   "slug": "phase-grid-theorem2-exhaustive",
+   "label": "VERIFIED_FINITE_RESULT",
+   "path": "findings/F04_phase-grid-theorem2-exhaustive/FINDING.md",
+   "summary": "Literal Sec. 6.2 algorithm: 0 violations of (34), (35), 3/2-1/(2N), 3/2-1/(2q) and Lemma 6 on 14,313,963 instances (exhaustive N<=4 small ranges, random N=5-7); bound attained for N=1,2,3; Prop. 3 family ratio exactly 3/2-1/(2N) for N=1..9; independent Python reference agrees; negative controls caught",
+   "title": "Theorem 2, q-refinement, Lemma 6 and Prop. 3 hold on 14.3M small instances; tightness reproduced",
+   "date": "2026-10-04"
+  },
+  {
+   "id": "F05",
+   "slug": "no-gap-on-reading-table5-loose",
+   "label": "OBSERVED_PATTERN",
+   "path": "findings/F05_no-gap-on-reading-table5-loose/FINDING.md",
+   "summary": "Hand re-derivation of Lemmas 1-7, Props 1-3, Thms 1-2 found no gap (agent-only, weak evidence); Table 5 exponents are valid but loose upper bounds (observed K ~ n^18.9 vs O(n^28))",
+   "title": "Hand re-derivation found no gap; Table 5 exponents loose but valid",
+   "date": "2026-10-04"
+  },
+  {
+   "id": "F06",
+   "slug": "red-team-bouma-2009-conflicting-claim",
+   "label": "OPENNESS_UNCONFIRMED",
+   "path": "findings/F06_red-team-bouma-2009-conflicting-claim/FINDING.md",
+   "summary": "Red team reproduced F02-F04 with independent code (HiGHS second solver n=5 34/34), no discrepancy; missed prior art: Bouma 2009 MSc thesis (snippet) claims 1|p_j=p;r_j|sum w_jT_j polynomial, conflicting with Thm 1 unless P=NP; time-indexed LP fractional on all 15 n=3,4 instances (literature identification; unverified WIP from dead run)",
+   "title": "Red team survives with corrections; unrefereed 2009 thesis claims polynomial solvability",
+   "date": "2026-10-04"
+  }
+ ],
+ "last_worked_at": "2026-10-04",
+ "work_blocks": 1,
+ "selection_count": 1,
+ "last_selection": "randomized draw 2026-10-04T00:21Z seed 6bd19ff748313cd5 (claude/jolly-faraday-q88f9i)"
+}

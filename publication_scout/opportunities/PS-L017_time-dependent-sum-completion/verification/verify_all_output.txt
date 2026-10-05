@@ -1,0 +1,30 @@
+== manifest
+literature/gk2020_CC-BY.pdf: OK
+work/A1_exact_enum/venum.c: OK
+verification/pdef.py: OK
+work/A1_exact_enum/examples.txt: OK
+work/A1_exact_enum/examples_out.txt: OK
+work/A2_structure/regular_flip.txt: OK
+work/A2_structure/regular_noflip.txt: OK
+work/A1_exact_enum/table1_all_pool1.txt: OK
+work/A1_exact_enum/table1_all_pool2.txt: OK
+== build venum
+== C on S1 examples (must equal committed examples_out.txt)
+C examples: 5/5 identical
+== Python definition-level examples
+objects_evaluated=412160 transposition_mutants_rejected=972 mutated_VII_test_changes_a_count=True
+ALL_EXAMPLES_REPRODUCED
+== Lemma L1 identities
+window_identity_checked=4000 swap_identity_checked=4000 L1_cases_checked=2833
+negative_control_wrong_identity_rejected=True negative_control_L1_without_hypothesis_fails_somewhere=True
+== local optima of cyclic-shift descent
+   worst FLIP-local: [97, 92, 82, 45, 32, 26, 22, 3, 14, 19, 27, 28, 37, 65, 87] value=802258007024771306920 ratio-1=2.1773e-06
+   worst INS-local non-optimal: [97, 92, 82, 45, 32, 26, 22, 3, 14, 19, 27, 28, 37, 65, 87] value=802258007024771306920 ratio-1=2.1773e-06
+V_shapes_checked=8320
+== P4 (independent Python, small run)
+seed=7 optima_checked=122 instances=60 unproven_regime=55 violations=0 negative_control_detects=True
+== C vs Python cross-check (small run)
+mode=int99 seed=5 instances_checked=40 brute_forced=40 disagreements=0 theorem3_or_optVII_issues=0 refused_by_C_overflow_guard=0
+mode=rat seed=6 instances_checked=20 brute_forced=0 disagreements=0 theorem3_or_optVII_issues=0 refused_by_C_overflow_guard=0
+== regular-family table re-derivation (Python up to N=18)
+rows=23 python_rechecked=14 disagreements=0 non_period4=0

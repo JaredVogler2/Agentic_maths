@@ -1,0 +1,6 @@
+VALID t_m2.json: m=2 ratio 3/2=1.500000; request nodes=5, algorithm branches checked=10, winning leaves=6, max jobs=3, distinct OPT instances=3
+VALID t_m3.json: m=3 ratio 5/3=1.666667; request nodes=106, algorithm branches checked=318, winning leaves=213, max jobs=7, distinct OPT instances=7
+VALID t_m4_17_10.json: m=4 ratio 17/10=1.700000; request nodes=1601, algorithm branches checked=6404, winning leaves=4804, max jobs=9, distinct OPT instances=9
+VALID t_m5_17_10.json: m=5 ratio 17/10=1.700000; request nodes=39326, algorithm branches checked=196630, winning leaves=157305, max jobs=11, distinct OPT instances=11
+INVALID neg_m3.json: false W leaf: loads [10, 4, 4] jobs [1, 1, 1, 3, 3, 3, 6] OPT 6
+INVALID neg_m4_mut.json: missing child for load 3 at jobs [2, 3, 2, 2, 5, 5, 5, 5]

@@ -1,0 +1,52 @@
+{
+ "id": "PS-L074",
+ "slug": "lj7-certified-global-minimum",
+ "title": "Certified global minimum of LJ7/LJ8 by interval B&B: open as of 2026-10-04; LJ5 eps=1e-2 certificate exactly checked; N=7 extrapolates to ~5,000 CPU-hours; parked",
+ "field": "Chemical physics / deterministic global optimisation (Lennard-Jones clusters, interval branch-and-bound)",
+ "tracks": [
+  "P",
+  "O"
+ ],
+ "status": "parked",
+ "portfolio_role": "none",
+ "ladder_level": 2,
+ "label": "INFEASIBLE_WITH_CURRENT_RESOURCES",
+ "created": "2026-10-04",
+ "updated": "2026-10-04",
+ "origin": "lead",
+ "next_gate": "Parked (K2 fired). Reopen only if (a) a coupled relaxation (LP over the Kuznetsov-Sahinidis coordinate-space convex envelope, or Cayley-Menger cuts) cuts the N=6 eps=0.3 node count (2.26e8) by >=100x in a <=2-block side experiment, or (b) the owner allocates >=5,000 CPU-hours. Optional owner task: check the Charibde LJ5 domain justification in the GECCO 2014 paper (F02 audit note).",
+ "canonical_paths": [],
+ "findings": [
+  {
+   "id": "F01",
+   "slug": "putative-energies-reproduced",
+   "label": "REPRODUCED_BASELINE",
+   "path": "findings/F01_putative-energies-reproduced/FINDING.md",
+   "summary": "CCD putative LJ_N energies N=3..8 reproduced by seeded multistart L-BFGS; exact-rational energies give V*_7 <= -16.505384168012, V*_8 <= -19.821489192155; LJ5 matches Charibde to 1e-12 (rediscovery)",
+   "title": "Putative LJ3-LJ8 minima reproduced with exact-rational upper bounds",
+   "date": "2026-10-04"
+  },
+  {
+   "id": "F02",
+   "slug": "lj5-eps001-certificate",
+   "label": "REPRODUCED_BASELINE",
+   "path": "findings/F02_lj5-eps001-certificate/FINDING.md",
+   "summary": "Bisection-tree eps-certificate V*_5 >= -9.113852 (4,053,893 nodes) re-checked by an exact fmpq/arb checker sharing no code with the C search; 9/9 negative controls rejected; weaker than Charibde (eps=1e-9) and KS/BARON (rediscovery); audit note: Charibde's [-1.2,1.2]^3 domain is unjustified in thesis Ch. 7",
+   "title": "Independently checked rigorous eps-certificate for LJ5 (eps = 1e-2)",
+   "date": "2026-10-04"
+  },
+  {
+   "id": "F03",
+   "slug": "bnb-cost-wall-n6",
+   "label": "OBSERVED_PATTERN",
+   "path": "findings/F03_bnb-cost-wall-n6/FINDING.md",
+   "summary": "Pair-interval B&B node count grows 455-532x from N=5 to N=6 at equal eps (consistent with KS 588x and Lecomte's N=6 memory wall); N=7 at eps=1e-3 extrapolates to ~3e13 nodes, ~5,000 CPU-hours (range 1e3-6e4); subset bound gives 9.3x, MV bound 28% (negative; rediscovery)",
+   "title": "Pair-interval B&B cost grows ~500x per atom; LJ7 infeasible at this budget (negative)",
+   "date": "2026-10-04"
+  }
+ ],
+ "last_worked_at": "2026-10-04",
+ "work_blocks": 1,
+ "selection_count": 1,
+ "last_selection": "randomized draw 2026-10-04T00:21Z seed 6bd19ff748313cd5 (claude/jolly-faraday-q88f9i)"
+}

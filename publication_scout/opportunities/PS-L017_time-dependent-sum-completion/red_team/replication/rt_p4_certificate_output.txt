@@ -1,0 +1,45 @@
+== A: D=10000 n=13 a_0=5 rates(a_1..a_n as a multiset)=1.0001, 1.0002, 1.0003, 1.0004, 1.0005, 1.0006, 1.0007, 1.0008, 4.01, 4.02, 4.03, 4.04, 4.05
+   V-shapes=4096; opt*D^n=27716225058664433880917500340295569400099584000000000000; #optimal V-shapes=2; ParetoDP agrees=true (count 2)
+   optimal: (5; 4.03, 4.02, 4.01, 1.0001, 1.0002, 1.0003, 1.0004, 1.0005, 1.0006, 1.0007, 1.0008, 4.04, 4.05)  V=true recurrence-agrees=true
+   optimal: (5; 4.05, 4.04, 1.0008, 1.0007, 1.0006, 1.0005, 1.0004, 1.0003, 1.0002, 1.0001, 4.01, 4.02, 4.03)  V=true recurrence-agrees=true
+   best P4-compliant V-shape*D^n=27716496884946005558223085110830133209360384000000000000; relative gap (opt-comp)/comp=-9.8074e-6
+   ALL-ORDERS subset DP (no Prop.1/3): global opt == V opt: true; best compliant over all orders == V compliant: true; global opt < best compliant: true  [76762 ms]
+   VERDICT: P4 VIOLATED (every optimal schedule has c_1, c_2 on the same branch)
+   inside strengthened-L1 range (c_1 >= sum_{t=1}^{n-3} u^-t)? false; inside L1 range (n-3 <= c_1)? false
+== B: D=1000000 n=14 a_0=4 rates(a_1..a_n as a multiset)=1.000122, 1.000167, 1.000168, 1.00017, 1.000173, 1.000176, 1.000178, 1.000179, 1.000189, 2.940481, 2.941688, 2.943198, 3.007729, 3.007772
+   V-shapes=8192; opt*D^n=1016258260856316191749253032101563538614820370382478987685464130051721137143071240683520; #optimal V-shapes=2; ParetoDP agrees=true (count 2)
+   optimal: (4; 2.943198, 2.941688, 2.940481, 1.000122, 1.000167, 1.000168, 1.00017, 1.000173, 1.000176, 1.000178, 1.000179, 1.000189, 3.007729, 3.007772)  V=true recurrence-agrees=true
+   optimal: (4; 3.007772, 3.007729, 1.000189, 1.000179, 1.000178, 1.000176, 1.000173, 1.00017, 1.000168, 1.000167, 1.000122, 2.940481, 2.941688, 2.943198)  V=true recurrence-agrees=true
+   best P4-compliant V-shape*D^n=1016508140702946846372976074671319319330819910421816855066253662842937830009487880683520; relative gap (opt-comp)/comp=-2.4582e-4
+   (all-orders subset DP skipped for this size; certificate relies on S1 Property 3 = Mosheiov 1991 V-shape theorem)
+   VERDICT: P4 VIOLATED (every optimal schedule has c_1, c_2 on the same branch)
+   inside strengthened-L1 range (c_1 >= sum_{t=1}^{n-3} u^-t)? false; inside L1 range (n-3 <= c_1)? false
+== C: D=1000 n=14 a_0=5 rates(a_1..a_n as a multiset)=1.001, 1.002, 1.003, 1.004, 1.005, 1.006, 1.007, 1.008, 1.009, 4.1, 4.2, 4.3, 4.4, 4.5
+   V-shapes=8192; opt*D^n=3724224482653676831461930478294016000000000000; #optimal V-shapes=2; ParetoDP agrees=true (count 2)
+   optimal: (5; 4.3, 4.2, 4.1, 1.001, 1.002, 1.003, 1.004, 1.005, 1.006, 1.007, 1.008, 1.009, 4.4, 4.5)  V=true recurrence-agrees=true
+   optimal: (5; 4.5, 4.4, 1.009, 1.008, 1.007, 1.006, 1.005, 1.004, 1.003, 1.002, 1.001, 4.1, 4.2, 4.3)  V=true recurrence-agrees=true
+   best P4-compliant V-shape*D^n=3724329131875899392453987940394496000000000000; relative gap (opt-comp)/comp=-2.8099e-5
+   (all-orders subset DP skipped for this size; certificate relies on S1 Property 3 = Mosheiov 1991 V-shape theorem)
+   VERDICT: P4 VIOLATED (every optimal schedule has c_1, c_2 on the same branch)
+   inside strengthened-L1 range (c_1 >= sum_{t=1}^{n-3} u^-t)? false; inside L1 range (n-3 <= c_1)? false
+== NegControl Ex1: D=1 n=8 a_0=10 rates(a_1..a_n as a multiset)=9, 8, 7, 6, 5, 4, 3, 2
+   V-shapes=128; opt*D^n=473945; #optimal V-shapes=2; ParetoDP agrees=true (count 2)
+   optimal: (10; 8, 7, 4, 3, 2, 5, 6, 9)  V=true recurrence-agrees=true
+   optimal: (10; 9, 6, 5, 2, 3, 4, 7, 8)  V=true recurrence-agrees=true
+   best P4-compliant V-shape*D^n=473945; relative gap (opt-comp)/comp=0.0000e+0
+   ALL-ORDERS subset DP (no Prop.1/3): global opt == V opt: true; best compliant over all orders == V compliant: true; global opt < best compliant: false  [20 ms]
+   VERDICT: P4 holds on this instance
+   inside strengthened-L1 range (c_1 >= sum_{t=1}^{n-3} u^-t)? true; inside L1 range (n-3 <= c_1)? true
+== NegControl A-mutated: D=10000 n=13 a_0=5 rates(a_1..a_n as a multiset)=1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 4.01, 4.02, 4.03, 4.04, 4.05
+   V-shapes=4096; opt*D^n=360272593468091779072000000000000000000000000000000000000; #optimal V-shapes=2; ParetoDP agrees=true (count 2)
+   optimal: (5; 4.04, 4.02, 4.01, 1.5, 1.3, 1.1, 1.2, 1.4, 1.6, 1.7, 1.8, 4.03, 4.05)  V=true recurrence-agrees=true
+   optimal: (5; 4.05, 4.03, 1.8, 1.7, 1.6, 1.4, 1.2, 1.1, 1.3, 1.5, 4.01, 4.02, 4.04)  V=true recurrence-agrees=true
+   best P4-compliant V-shape*D^n=360272593468091779072000000000000000000000000000000000000; relative gap (opt-comp)/comp=0.0000e+0
+   (all-orders subset DP skipped for this size; certificate relies on S1 Property 3 = Mosheiov 1991 V-shape theorem)
+   VERDICT: P4 holds on this instance
+   inside strengthened-L1 range (c_1 >= sum_{t=1}^{n-3} u^-t)? false; inside L1 range (n-3 <= c_1)? false
+instances certified=5; violations=3 (expected 3: A, B, C; controls must hold)
+
+real	1m17.274s
+user	1m49.940s
+sys	0m3.165s
