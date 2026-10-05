@@ -1,9 +1,11 @@
 # STATUS
-Level 4. VERIFIED_FINITE_RESULT. Active high-value signal.
 
-F01 singleton-collapse theorem: every subset-atomic witness on Delta induces a witness on every nonempty subset Delta', hence a singleton atom witness exists. Internal hostile review SURVIVES. Fresh web novelty searches found the Doty-Zhu 2018 conjecture and no later statement of this singleton theorem, but this is not a substitute for specialist forward-citation review.
+**Ladder:** 6 — INDEPENDENT_CHECKED / candidate resolution of Conjecture 26
 
-Independent proof reproduction PASS on 2026-10-04: the collapse map, conservation, molecule-size, retained-atom and singleton-characterization steps were re-derived independently from the definitions. Next gates: exhaustive specialist literature/forward-citation audit; then attack full NP-hardness using the singleton affine integer-kernel characterization.
+F01 singleton-collapse + F03 X3C reduction now give a short candidate proof that unrestricted SUBSET-ATOMIC is NP-complete. F03 survived internal hostile review and a separate 10,335-instance finite falsification campaign with zero failures. Targeted 2026 web novelty searches found no later resolution, but specialist forward-citation/bibliography review is still mandatory before level 7/8 or public claim.
 
-
-2026-10-04: F03 derives an FPT theorem consequence: SUBSET-ATOMIC is fixed-parameter tractable parameterized by number of species, via singleton collapse plus fixed-dimensional ILP. Level 4 -> 5 theorem candidate; publication novelty still requires specialist forward-citation audit. Classical NP-completeness remains unresolved.
+Next gates:
+1. independent human/theorem-agent re-derive F01 and F03 without reading the proof;
+2. exhaustive forward-citation bibliography audit of Doty-Zhu journal paper;
+3. verify strong-NP-completeness wording/encoding convention;
+4. integrate F01+F03 into submission-shaped manuscript and reviewer packet.
