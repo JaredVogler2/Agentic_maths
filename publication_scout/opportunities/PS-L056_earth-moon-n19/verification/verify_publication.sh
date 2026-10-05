@@ -20,6 +20,9 @@ assert networkx.__version__ == "3.6.1", networkx.__version__
 print("networkx", networkx.__version__)
 PY
 
+stage "large frozen artifact digests"
+sha256sum "$ROOT/results/P03/leaf16/cores_R_canonical_complements.g6.gz" "$ROOT/results/P03/leaf16/attach_R_all_cores.log.gz"
+
 stage "frozen dependency and branch checker"
 python "$V/chain_check.py"
 
