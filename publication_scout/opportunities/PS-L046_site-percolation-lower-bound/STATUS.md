@@ -34,7 +34,7 @@ snippet and abstract). See `literature/SOURCES.md`.
 * `work/A0_reproduce_vdbe.out`, `work/A2_certify_box.out` (CERTIFIED 0.556788), `work/A3_polygon_float.out`.
 * `verification/check_histories_bruteforce.out`, `verification/manifest.sha256`.
 
-**Next gate:** level 8 human/probabilist proof review + primary-source/forward-citation bibliography; then expert-review packaging. A6 multi-parent exploration is an optional significance upgrade, not a prerequisite for the present 0.556788 note.
+**Next gate:** level 8 human/probabilist proof review + primary-source/forward-citation bibliography; then expert-review packaging. A fresh 2026-10-05 search again found current sources describing 0.556 as the best known rigorous square-site lower bound and found no deterministic lower-bound collision; see `literature/PRIORITY_RECHECK_2026-10-05.md`. This strengthens priority evidence but does not replace the specialist citation audit. A6 multi-parent exploration is an optional significance upgrade, not a prerequisite for the present 0.556788 note.
 
 **Human-only items:** probabilist review of Lemmas 2.1, 4.2 and 5.4; specialist bibliography/priority check (Menshikov–Pelikh, vdBE forward citations, Yu–Wierman); authorship/AI-disclosure decision before any external use.
 
