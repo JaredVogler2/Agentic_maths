@@ -54,14 +54,18 @@ blind replication of the 8 certificates.
 * Controls (`verification/controls.out`, 36 checks); cross-checks (`verification/crosscheck_small_56.out`,
   `work/A2_cengine/crosscheck_vs_cpsat.out`, `work/A1_cpsat/confirm_low_cases.out`).
 
+**2026-10-05 publication reframing:** the strongest defensible unit is now a **correction/literature-identification note**, not a claim of new Clar minima. The decisive F01 counterexamples were already blind-replicated; the numerical contradiction is latent in published tables, while later literature still quotes/treats the CWY lower bound as conjectural. See `HARVEST.md`, `manuscript/CORRECTION_NOTE_DRAFT.md`, and `literature/CWY_STATEMENT_RECHECK_2026-10-05.md`.
+
 **Next gate:**
-1. Statement fidelity: read the CWY original; confirm the conjecture's wording and any range restriction.
-2. A blind replicator recomputes C for the 8 graphs from their spirals.
-3. Extend the sweep to v = 114..120 (resumable `work/A2_cengine/run_witness.sh 114 116 118 120`, about 15–30 CPU-min each), then decide whether to write the note.
+1. Directly inspect the original CWY 2014 article body for any omitted qualifier; later exact quotations strongly support the unrestricted reading, but this strict gate remains.
+2. Independent fullerene-specialist review of statement fidelity and at least the decisive C80 certificate.
+3. Final priority/citation check for any source that explicitly noticed the contradiction.
+4. Include F02/F03 only if their broader computations receive the replication appropriate to the claims used. Extending the sweep beyond 112 is optional and should not delay the core correction note.
 
 **Human-only items:**
-* Obtain Carr–Wang–Ye 2014 (Discrete Optim. 13, 49–54; doi:10.1016/j.disopt.2014.05.002), about 10 min.
-* Decide whether to contact Hartung/Graver (co-authors of both the conjecture restatement and the Clar table).
+* Open the Carr–Wang–Ye 2014 full article and confirm the conjecture verbatim.
+* Independent specialist review / certificate check.
+* Decide whether to contact the original/later authors and whether to submit the correction note.
 
 ## Level history
 | date | from → to | why (evidence) |
