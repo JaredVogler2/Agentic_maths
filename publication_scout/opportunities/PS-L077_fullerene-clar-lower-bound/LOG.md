@@ -52,3 +52,8 @@
   finding folders F05, F06, F08 in opportunity.json so the index validates. No research on PS-L077 in this run; the
   findings' labels are as their authors wrote them and have not been re-reviewed (next run on PS-L077: red-team them and
   reconcile with the work/A4_families outputs).
+
+## 2026-10-05 — randomized source-fidelity block
+* Draw: PS-L077, PS-L106, PS-L056, PS-L066; selected PS-L077; no redraw. Seed SHA-256 `1a7e5116240ef333583b625d32060d785d7990e96a8daedd0bf02e46b01175b3`.
+* Accessible 2014 abstract confirms the proved special-family formula and general lower bound but does not print the conjecture. Graver-Hartung 2022 explicitly attributes the sharp lower-bound conjecture to Carr-Wang-Ye, consistent with the frozen statement. No indexed explicit refutation found in bounded search.
+* Level stays 5. Strict next gate remains verbatim inspection of the 2014 article body; then specialist review of the C80 certificate.
