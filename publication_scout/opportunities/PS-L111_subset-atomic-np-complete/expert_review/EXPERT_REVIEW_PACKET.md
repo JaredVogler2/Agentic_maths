@@ -80,7 +80,7 @@ These are correlated AI-generated checks, not a substitute for independent human
 
 The clean-checkout Actions workflow is present on main. PR #209 was created only to exercise it after installation.
 
-Actions run 37279065049 was retried on 2026-10-05 and again failed before executing any step; the repository index workflow run 37279064833 failed the same way. Empty step lists indicate a runner/startup failure. Therefore the internal ladder remains level 8 until a green clean-checkout run exists.
+Actions run 37279065049 was retried on 2026-10-05 and again did not execute any step; repository index run 37279064833 behaved the same way. The owner reports that the likely cause is exhaustion of the account's GitHub Actions minutes/quota. That is consistent with the empty-step jobs, but billing/quota state is not independently readable through the connector. These runs are therefore recorded as **quota-blocked / not executed**, not verifier failures. The internal ladder remains level 8 until a green clean-checkout run exists.
 
 ## 8. Recommended reading order
 
@@ -113,7 +113,7 @@ The final frozen review package should additionally check a SHA-256 manifest.
 - no independent human specialist has yet checked the proof;
 - no exhaustive MathSciNet/zbMATH/Scholar-equivalent forward-citation review has yet been completed by a domain specialist;
 - the strong-NP strengthening needs an explicit source-encoding check;
-- the clean-checkout CI run is blocked by current GitHub Actions startup failure;
+- the clean-checkout CI run is currently blocked, likely by exhausted GitHub Actions minutes/quota as reported by the owner;
 - all current proof, code and adversarial reviews are AI-assisted/correlated evidence.
 
 ## 11. Reviewer profile
