@@ -52,7 +52,7 @@ test "$(git -C "$EXT" rev-parse HEAD)" = "47c8a9b928835365ae28e082f37263451a7348
 rm -rf "$ROOT/.psl056_external"
 
 stage "index consistency"
-python "$ROOT/publication_scout/tools/build_index.py"
+python "$ROOT/publication_scout/tools/build_index.py" --check
 
 stage "negative-control marker"
 grep -q '"negative_controls": 5' "$LOG"
