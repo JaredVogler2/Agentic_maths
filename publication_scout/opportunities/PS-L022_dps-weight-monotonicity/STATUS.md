@@ -90,3 +90,6 @@ review; authorship and AI-disclosure decision.
 | 2026-10-03 | 1 → 2 | baseline reproduced: FMI validated against a CTMC, published figures and M = 2 theorem reproduced (F01); re-confirmed by an independent implementation in the repair run |
 | 2026-10-03 | 2 → 3 | new signal: proof draft for M = 3 (F03), certificate for M = 4 (F04), exact grids (F05). Recorded by the repair run (claude/jolly-faraday-49ssgh) from the stranded run's findings |
 | 2026-10-03 | 3 → 4 | hostile red team of PROOF.md (shared reduction for F03/F04): SURVIVES; certificates re-run in two CAS for M = 3, 4; M = 5 flint certificate complete (F07). Caveats: correlated evidence; S1 fidelity open |
+
+
+**2026-10-05 F08 refresh:** current-literature/statement-fidelity gate remains unresolved because the 2022 three-page body is not web-accessible; 2013 prior art explicitly contains counterexamples to the broader VAB conjectures. Level remains 4. Defer unordered-M=3 compute until the exact 2022 statement is frozen and compared to the 2013 examples. See `findings/F08_2026-10-05_statement-fidelity-refresh/FINDING.md`.
