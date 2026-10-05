@@ -38,14 +38,12 @@ bases on any case suspends F02.
 * classical inputs (Gallai, Kostochka–Yancey, thickness(K9) = 3) and the setup steps M0/M1 (refereed for leaf 16).
 
 **Next gate (what remains for the full order-19 claim):**
-1. **CEGAR part done 2026-10-03 (run v7iv3b): all 299 leaf-11 cases UNSAT under the CEGAR code base too (cases 1–76 added: verification/cegar_results*.jsonl, ~6.3 CPU-h total), no disagreement with the primary code.** Remaining: independent referee agent for leaf 11 (re-derive the setup, re-run the CEGAR cross-check on the 99
-   cases not reached today (cases 1–76); DRAT already covers all 299). Done when all 299 cases have two agreeing
-   code bases.
+1. **Leaf 11 computational closure complete:** all 299 cases are UNSAT in both the primary static encoding and the second CEGAR/DSATUR code base, and all 299 primary UNSAT answers have verified DRAT proofs. Remaining: an independent/human referee of the setup and encoding logic; no cases remain computationally unchecked.
 2. Audit of `research/P03_N19_T12_T15_PROOF_DRAFT.md` (t = 12 and t = 15), by a referee agent and then a human. **Referee-agent part done 2026-10-03** (`red_team/T12_T15_AUDIT_2026-10-03.md`: REPAIRABLE_GAP, wording only; independent SAT encoding with controls agrees); repaired version `manuscript/T12_T15_PROOF_v2.md` (G1–G4, N1; new exact check g4_check.py). Human audit remains.
 3. The n <= 18 input: either an independent reproduction (the repo's Gallai cross-check finished only the
    (16,3,7,13) case) or a human decision to cite EpsilonPhoenix as is.
 4. The α <= 2 input: read Szeider's full text / Lean artefact and record the exact statement used.
-5. One assembled write-up of the whole chain (reduction + F01 + F02), then level 6 → 7.
+5. **Assembled chain write-up completed 2026-10-05:** `manuscript/N19_CHAIN_DRAFT.md`. Remaining promotion blockers are E1 (n<=18 decision/reproduction), human audit of t=12/15, full-source Szeider check, leaf-11 encoding review, and whole-chain specialist review.
 
 **Human-only items:** expert review of the whole chain; a decision on coordinating with the n <= 18 authors and with
 Szeider.
