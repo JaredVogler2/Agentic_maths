@@ -24,8 +24,7 @@ and DRAT proofs closes them (see `lead.md`).
   * **leaf 16: no counterexample** (F01, 2026-10-02, `VERIFIED_FINITE_RESULT`, conditional, refereed by an agent);
   * **leaf 11 (Q = K6 ∨ C5): no counterexample** (F02, 2026-10-03, `VERIFIED_FINITE_RESULT`, conditional; 299/299
     cases UNSAT, cross-checked as recorded in F02).
-* So every finite leaf is closed. **N10 >= 20 is not yet claimed**: it still rests on the unrefereed n <= 18 claim,
-  the t = 12/15 `PROOF_DRAFT`s, Szeider's α <= 2 result and the classical inputs; and leaf 11 has no referee yet.
+* So every finite leaf is closed. **N10 >= 20 is not yet claimed**: the whole chain is now assembled in `manuscript/N19_CHAIN_DRAFT.md`, but it still rests on the unrefereed n <= 18 input, human audit of the repaired t = 12/15 proof, full-source review of Szeider's α <= 2 theorem and an independent/human review of the leaf-11 encoding.
 
 ## Findings
 | finding | label | one-line claim |
@@ -34,8 +33,7 @@ and DRAT proofs closes them (see `lead.md`).
 | [F02](findings/F02_leaf11-no-counterexample/FINDING.md) | `VERIFIED_FINITE_RESULT` (conditional) | no 19-vertex K9-free graph with δ >= 9, e <= 102, containing K6 ∨ C5 plus a disjoint independent triple, is 10-chromatic; hence leaf 11 is empty |
 
 ## Next gate
-See `STATUS.md`: referee of leaf 11 and completion of its CEGAR cross-check; audit of the t = 12/15 drafts; one
-assembled write-up of the whole order-19 chain.
+See `STATUS.md`: the CEGAR cross-check and assembled chain are now complete. Remaining gates are independent/human review of leaf 11, human audit of t = 12/15, the n <= 18 dependency decision/reproduction, and full-source review of the Szeider input.
 
 ## Existing material elsewhere in the repositories
 | path | content |
