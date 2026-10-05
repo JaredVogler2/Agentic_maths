@@ -31,9 +31,9 @@ Every nonatom has at least two atoms. R1 conserves A-count. For R2_e, exactly on
 A-atoms, equal to the reactant side. Because q>=1, at least one molecular species contains A, so the atom-usage condition holds. Thus the CRN is subset atomic.
 
 ### NO/converse direction
-Assume the constructed CRN is subset atomic. By F01 (singleton-collapse), it has a singleton atom witness {Z}.
+Assume the constructed CRN is subset atomic with respect to an arbitrary nonempty atom set Delta.
 
-Claim Z=A. If Z=X_j, R1 conservation forces d_X'j=d_Xj=1, but X'_j is then a nonatom and must have decomposition size >=2: contradiction. If Z=X'_j the same equality gives d_Xj=1 and the same contradiction. Hence no twin species can be the singleton atom; A is the only remaining species.
+No twin species can be an atom. Suppose X_j is in Delta. Then d_Xj=e_Xj. Conservation of R1 forces d_X'j=e_Xj. If X'_j is not in Delta, this vector has l1-size 1, contradicting the molecular lower bound >=2. If X'_j is in Delta, subset atomicity instead requires d_X'j=e_X'j, a different unit vector, again a contradiction. The same argument with the twins exchanged excludes X'_j. Thus Delta contains none of the twin species. Since Delta is nonempty and A is the only remaining species, Delta={A}.
 
 Therefore d_A=1 and, from R1, d_Xj=d_X'j. Define
   x_j=d_Xj-2 >=0 integer.
@@ -49,7 +49,7 @@ Therefore X3C <=p SUBSET-ATOMIC, proving NP-hardness. Together with the known NP
 The reduction is from strongly NP-complete X3C and uses stoichiometric coefficients bounded by 2m+1, hence polynomial in the combinatorial instance size. Subject to the encoding convention used by Doty–Zhu, this should establish strong NP-hardness as well. Keep this as a corollary pending hostile audit of the exact strong-NP definition/encoding.
 
 ## Critical dependencies / red-team targets
-1. F01 singleton-collapse must be correct under the journal Definition of subset atomicity, including atom-usage.
+1. The direct twin-exclusion argument must be checked under arbitrary multi-atom Delta; F03 deliberately no longer depends on F01.
 2. R1 is a legal reaction and conservation indeed forces equality of the scalar singleton decompositions.
 3. X3C preprocessing for uncovered elements must preserve polynomial reduction semantics.
 4. Atom-usage in YES case: A occurs in every molecular decomposition (all are 2 or 3), so satisfied.
