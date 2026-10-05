@@ -1,15 +1,16 @@
-# Hostile audit — F03 X3C reduction
+# Hostile audit — F03 Monotone-1-in-3-SAT reduction
 
-Verdict: **SURVIVES INTERNAL ADVERSARIAL REVIEW**, subject to external bibliography/expert review.
+**Verdict:** SURVIVES INTERNAL ADVERSARIAL REVIEW after journal-definition correction.
 
-1. **Could an unintended atom X_j or X'_j rescue a NO instance?** No. F01 reduces any witness to a singleton witness. R1 gives equality of the two singleton decomposition counts. If either twin is the atom its count is 1; the other is not the atom yet also has count 1, violating the >=2 molecular-size axiom.
-2. **Could Delta have several atoms and evade the twin argument?** F01 is exactly what closes this loophole: every nonempty subset of a valid atom set is itself a valid atom set, so choose any one atom and obtain a singleton witness.
-3. **Does the element equation encode exact cover rather than merely fractional/multicover?** With A=1, d_Xj>=2 integer. Set x_j=d_Xj-2. Each element equation is sum incident x_j=1. Nonnegative integrality makes every incident x_j binary and exactly one selected per element. Since every S_j is a 3-set, selected sets are pairwise disjoint on U and cover U.
-4. **Unused set species?** Every X_j corresponds to a 3-set and therefore appears in three element reactions; no unconstrained set variable exists.
-5. **Uncovered elements?** Such X3C instances are immediate NO and can be mapped to a fixed NO CRN, or the reduction can be stated on the standard restricted X3C promise that every element occurs at least once.
-6. **Atom usage?** In the constructed YES witness every X_j and X'_j contains 2 or 3 copies of A, so A appears in molecular species.
-7. **Reaction legality?** Both reaction types have nonempty reactant and product complexes; stoichiometries are nonnegative integers. Isomerizations are explicitly part of the source paper's CRN discussion.
-8. **Certificate size?** YES witness entries are only 1,2,3. Reduction coefficients are <=2m+1.
-9. **Novelty collision search (2026-10-04):** targeted searches for SUBSET-ATOMIC NP-complete / Conjecture 26 / singleton subset atomicity returned the Doty-Zhu source and restatements, not a later proof. This is encouraging, not a substitute for specialist forward-citation review.
+1. **Arbitrary multi-atom escape?** No. For each twin reaction X_i -> X'_i, conservation requires d_Xi=d_X'i as vectors over Delta. If X_i were atomic, d_Xi=e_Xi. If X'_i were molecular, this forces forbidden l1-size 1; if X'_i were atomic, subset atomicity requires the distinct basis vector e_X'i. Symmetry excludes X'_i. Thus no twin is in Delta.
+2. **Could Delta be empty?** No; subset atomicity requires a nonempty atom set. With all twins excluded, Delta={A}.
+3. **Molecular atom-use condition?** Satisfied. Once Delta={A}, every twin is molecular and has d>=2, hence A occurs in molecular compositions. This matches the journal IP constraint sum_{S in Lambda\Delta} d_S(A)>=1.
+4. **Clause correctness?** 7A -> X_i+X_j+X_k becomes d_i+d_j+d_k=7. With x_l=d_l-2>=0 integer, this is exactly x_i+x_j+x_k=1, hence exactly one x is 1.
+5. **Global variable consistency?** A variable has one pair X_i,X'_i shared across every clause occurrence, so its x_i is global across the formula.
+6. **Variables absent from clauses?** They do not affect satisfiability. Their twin counts may exceed 3, but the extracted Boolean assignment can set them arbitrarily; all variables appearing in a clause are forced to x_i in {0,1}.
+7. **Repeated variables inside a clause?** State the reduction from the standard NP-complete monotone 1-in-3-SAT restriction with three distinct variables per clause; this is the convention used in standard hardness references. If desired, add a preprocessing sentence or explicit citation.
+8. **Reaction legality?** Both reaction types are valid CRN reactions with nonnegative integer stoichiometry. The source paper explicitly uses reactions with three-product clauses and isomerization-style species transformations.
+9. **Strong hardness wording?** The constructed numerical coefficients are constants 1 and 7. Use the same 'reasonable and concise encoding' convention as Doty-Zhu Corollary 5.6.
+10. **Novelty:** current targeted searches recover the original conjecture and later restatements but no resolution. This is not yet a complete forward-citation audit.
 
-F03 no longer depends on F01: the twin gadget excludes its species directly even when the starting atom set has multiple atoms. F01 remains a separate structural theorem.
+The reduction is independent of F01. F01 should be reviewed separately as a structural theorem.
