@@ -13,3 +13,7 @@ For two-site/two-electron Hubbard and asymmetric Hubbard dimers, derive exact gr
 
 ## Status
 Level 1 — PROVISIONAL_GO as a finite mathematical-chemistry problem.
+
+
+## 2026-10-04 terminal intake verdict
+KILL / PRIOR_ART_OR_SCOPE_COLLISION. See findings.
