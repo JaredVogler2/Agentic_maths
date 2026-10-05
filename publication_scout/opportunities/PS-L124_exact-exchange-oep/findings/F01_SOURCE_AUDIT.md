@@ -1,0 +1,5 @@
+# F01 — OEP source audit
+The continuum existence/uniqueness/complete-basis convergence problem remains listed OPEN in the July 2026 physics open-problem index, but that index explicitly labels its literature assessment provisional. Prior literature already proves uniqueness statements under particular formulations and analyzes finite-basis ill-posedness/balance conditions.
+Therefore a finite-basis “null modes exist” result is prior art and not a contribution.
+Surviving target is genuinely functional analytic: a coercivity/inf-sup theorem connecting nested balanced orbital/potential spaces to continuum convergence, or a counterexample under the stated assumptions.
+Verdict: PARK at level 1 until the 2012 Cancès–Chakir–Maday hypotheses and later uniqueness results are reconstructed precisely. Do not claim openness from the index alone.
