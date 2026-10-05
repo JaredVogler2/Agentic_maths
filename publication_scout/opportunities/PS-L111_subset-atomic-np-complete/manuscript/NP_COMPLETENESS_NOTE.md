@@ -21,11 +21,11 @@ Reaction conservation is preserved by linearity. Retained atom species remain un
 **Corollary 2.** C is subset atomic iff it is subset-{A}-atomic for some species A.
 
 ## 3. Twin exclusion gadget
-For two species X,X' connected by an isomerization X->X', conservation under a singleton atom witness forces d_X=d_X'. Therefore neither X nor X' can be the singleton atom: if one were the atom its scalar decomposition would be 1, forcing the other nonatom to have scalar decomposition 1, contradicting the molecular lower bound 2.
+For two species X,X' connected by an isomerization X->X', conservation forces d_X=d_X' under any atom set. Neither twin can be an atom. If X is atomic, d_X=e_X. Equality forces d_X'=e_X; if X' is molecular this has forbidden size 1, while if X' is atomic it must instead equal the distinct unit vector e_X'. The argument is symmetric.
 
 This two-species gadget is the mechanism missing from the fixed-atom-set reduction: it excludes candidate atoms without fixing the common molecular decomposition value.
 
-## 4. Reduction from RRX3C
+## 4. Reduction from RX3C
 Let U be a universe of 3q elements and S_1,...,S_m be an RX3C family of 3-subsets in which every element occurs in exactly three sets.
 
 Create A and twin species X_j,X'_j for each set. Add X_j->X'_j. For each e let I(e)={j:e in S_j}; RX3C gives |I(e)|=3. Add
