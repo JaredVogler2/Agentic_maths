@@ -25,3 +25,15 @@ David Doty's current publication page was checked through 2026-era listings; no 
 
 ## Verdict
 **APPARENTLY NOVEL, NOT YET EXHAUSTIVELY CERTIFIED.** No collision found in a targeted current audit. The remaining gate is a specialist citation-graph / Google-Scholar-or-equivalent forward-citation review and expert review. Do not state "first proof" publicly until that gate is complete.
+
+## 2026-10-05 hardening addendum
+A second discovery-specific pass broadened the search beyond exact phrase matching:
+- exact journal DOI and title searches for citing/resolving work;
+- exact SUBSET-ATOMIC + NP-hard/NP-complete and Conjecture 26 searches;
+- semantic academic-index questions asking specifically for post-2018 resolution of unrestricted subset atomicity;
+- inspection of David Doty's current publication list through 2026;
+- targeted review of later literature that cites the atomic-CRN framework.
+
+This pass again surfaced the 2018 source, generic/adjacent CRN complexity papers, and later uses of the atomicity framework, but no publication claiming the unrestricted lower bound.
+
+**Internal ladder interpretation:** this satisfies the program's level-8 novelty-re-audited-for-this-discovery gate. It does not certify priority. Before public wording such as "first proof", a human specialist should still inspect citation graphs and adjacent Petri-net/chemical-realizability terminology.
