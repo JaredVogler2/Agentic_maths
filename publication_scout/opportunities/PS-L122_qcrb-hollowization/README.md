@@ -26,3 +26,7 @@ F02 proves the exact POVM cone criterion and removes all commuting families (Fou
 F03 gives an exact minimal-cardinality obstruction: the embedded Pauli x,y,z triple in d=3 has only the spectator ray as a common zero ray, so no complete POVM can hollowize it. Since arbitrary pairs are known hollowizable, three operators are minimal for unrestricted Hermitian failure.
 
 Do NOT yet label this a quantum-metrology counterexample. Remaining gate: reconstruct Yang-Imai-Pezze's model-derived operator map and prove or disprove realizability of F03 under those physical constraints. If unrealizable, classify the extra identities and search inside the realizable variety.
+
+
+## 2026-10-04 top-50 pass 3
+Full-rank PCC reduction: PCC implies all SLD commutators vanish for full-rank rho, so a common SLD eigenbasis saturates the QCRB. Any PCC-but-unsaturable target must therefore be rank-deficient. Redirect physical search to d=3, rank 2; the maximally mixed qutrit route is retired as nontrivial-counterexample route.
