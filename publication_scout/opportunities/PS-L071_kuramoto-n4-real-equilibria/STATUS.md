@@ -40,7 +40,7 @@ green on GitHub).
 **Evidence so far:** verification/minimal_checker.py + verify_publication.sh (Part C gate), verification/exact_count.py (+ mnmh_table1_reproduction.out), verification/krawczyk_angles.py,
 findings/F02, F04 certificate_params.json + exact_count.out + independent_checks.out.
 
-**Next gate:** see opportunity.json next_gate.
+**Next gate:** level 8 remains the bibliographic/priority gate. A 2026-10-05 freshness search again found the general K4/arbitrary-coupling literature explicitly describing 18 real equilibria versus 20 complex and asking whether all 20 can be real, with no indexed 2024–2026 all-20 construction found; see `literature/PRIORITY_RECHECK_2026-10-05.md`. Direct Baillieul–Byrnes / published Lindberg / MathSciNet–zbMATH checks and independent expert verification remain required.
 
 **Human-only items:** specialist bibliographic check (MathSciNet; Lindberg thesis) before any claim that the certified
 18 or the positive-coupling 16 is new.
