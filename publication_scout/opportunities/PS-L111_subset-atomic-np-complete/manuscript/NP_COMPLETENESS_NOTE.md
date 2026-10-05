@@ -40,7 +40,7 @@ Thus exactly one variable per clause has x=1. Setting precisely those variables 
 Therefore Monotone-1-in-3-SAT <=p SUBSET-ATOMIC.
 
 ## 4. Complexity consequence
-The construction has O(n) species and O(n+m) reactions and uses only coefficients 1 and 7. Doty and Zhu already establish NP membership. Hence SUBSET-ATOMIC is NP-complete, and under their same numeric-encoding convention the constant-bounded construction gives strong NP-completeness.
+The construction has O(n) species and O(n+m) reactions and uses only constant-bounded coefficients (at most 7). Doty and Zhu already establish NP membership. Hence SUBSET-ATOMIC is NP-complete, and under their same numeric-encoding convention the constant-bounded construction gives strong NP-completeness.
 
 ## 5. Separate structural theorem
 An independent result F01 shows that any subset-atomic witness can be contracted to any nonempty subset of its atom set, hence to a singleton atom set. F01 is potentially publishable as a structural lemma, but the NP-hardness reduction above does not depend on it.
