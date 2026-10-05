@@ -26,7 +26,7 @@
 - [x] Exhaustive standard-library finite checker.
 - [x] Separate arbitrary-Delta MILP falsification implementation executed.
 - [x] Review-package file set and SHA-256 manifest generator staged in `verification/manifest_files.txt` and `verification/make_manifest.py`.
-- [ ] Freeze `verification/manifest.sha256` after all package edits.
+- [x] Frozen SHA-256 review manifest prepared in `verification/manifest.sha256`; `verification/verify_publication.sh` checks it before the mathematical checkers. Any listed-file change requires regeneration.
 
 ## C6 — clean-checkout gate
 - [x] One-command repository verification gate and CI workflow added.
@@ -45,4 +45,4 @@
 - [ ] Human authorship / AI disclosure / venue decision.
 
 ## Current ladder
-Level 8 is justified internally by the complete proof, statement-fidelity/adversarial checks, and discovery-specific novelty re-audit. Non-CI publication packaging was completed on 2026-10-05. The audit found no collision but is not a public priority certificate. Level 9 still waits on a green clean-checkout CI run; PR #209 was retried and again failed before executing any workflow step. Independent human proof and citation review remains required before public submission.
+Level 8 is justified internally by the complete proof, statement-fidelity/adversarial checks, and discovery-specific novelty re-audit. Non-CI publication packaging and the review-package SHA-256 freeze were completed on 2026-10-05. The audit found no collision but is not a public priority certificate. Level 9 still waits on a green clean-checkout CI run; PR #209 was retried and again failed before executing any workflow step. Independent human proof and citation review remains required before public submission.
