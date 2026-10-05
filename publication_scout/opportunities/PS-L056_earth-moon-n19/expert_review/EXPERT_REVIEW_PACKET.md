@@ -1,66 +1,101 @@
 # PS-L056 expert review packet
 
+**Package status:** complete except for the final clean GitHub Actions publication-gate run.  
+**Scientific freeze commit:** `0cd567d7436bb31eacf0520ce93a6c3acb6ae28d`.  
+**External contact:** none sent.
+
+This is a **proposed computer-assisted result pending independent expert review and specialist bibliographic confirmation**. It is not peer reviewed, not published, not an end-to-end formal theorem, and no priority claim is made.
+
 ## 1. Exact claim
 
-> **Theorem A.** Every finite simple biplanar graph on 19 vertices is 9-colourable. Equivalently, if (N_{10}) is the minimum order of a 10-chromatic biplanar graph, then (N_{10}ge20).
+> **Theorem A.** Every finite simple biplanar graph on 19 vertices is 9-colourable.
 
-**Evidence status:** proposed computer-assisted theorem, pending independent expert review and specialist bibliographic confirmation. It is not peer reviewed and is not claimed to be formally verified end to end.
+Equivalently, if (N_{10}) denotes the minimum order of a 10-chromatic biplanar graph, then
+
+[
+N_{10}ge 20.
+]
+
+The claim does **not** resolve the Earth–Moon problem and does not establish (chi_2=9).
 
 ## 2. Why it appears new
 
 Fresh audit: `literature/ORDER19_NOVELTY_AUDIT_2026-10-05.md`.
 
-The closest current results are:
-- the public computer-assisted theorem through order 18 at `EpsilonPhoenix/earth_moon_small_order@47c8a9b928835365ae28e082f37263451a734805`;
-- Stefan Szeider's 2026 theorem that every biplanar graph with independence number at most 2 is 9-colourable (arXiv:2609.28102; Zenodo 22913639);
-- SAT 2023 small-order/candidate work and several 2026 candidate-family exclusions.
+The strongest adjacent current results found are:
 
-No inspected source states the all-order-19 theorem. Competition is active and the novelty audit must be refreshed immediately before public release.
+- the computer-assisted theorem through order 18 at
+  `EpsilonPhoenix/earth_moon_small_order@47c8a9b928835365ae28e082f37263451a734805`;
+- Stefan Szeider's 2026 theorem that every biplanar graph with independence number at most two is 9-colourable
+  (arXiv:2609.28102; Zenodo 22913639);
+- Kirchweger–Scheucher–Szeider, *SAT-Based Generation of Planar Graphs* (SAT 2023);
+- other 2026 exclusions of restricted candidate families.
+
+No inspected source states the all-order-19 theorem. Competition is active, so novelty must be refreshed immediately before any public preprint or submission.
+
+**Novelty class:** apparently new; specialist bibliographic confirmation required.
 
 ## 3. Proof skeleton
 
-A hypothetical non-9-colourable order-19 biplanar graph contains a minimal non-9-colourable subgraph. The through-18 theorem forces that critical subgraph to use all 19 vertices, so it is 10-critical, with
-[
-deltage9,quad ele102,quad K_9
-subseteq G.
-]
+Assume an order-19 biplanar graph is not 9-colourable.
 
-- If (alphale2), Szeider 2026 gives a contradiction.
-- If (alphage3), delete an independent triple (I). Criticality implies (G-I) is exactly 9-chromatic. Select a 9-critical core (Q), (t=|Q|).
-- (11le tle16).
-- Gallai's edge bound plus the independent-triple count gives lower bounds (97,101,103,103,101,97) for (t=11,ldots,16); (ele102) eliminates (t=13,14).
-- Four leaves remain:
-  - **t=11:** exact finite exclusion, 299 orbit representatives; primary SAT, verified-DRAT metadata, independent CEGAR, complete orbit check.
-  - **t=12:** slack count forces a degree-9 induced diamond, impossible in a 10-critical graph.
-  - **t=15:** Gallai decomposition plus singleton-colouring/blocking argument; the difficult W2 subcase is closed by explicit matching constructions and an exhaustive finite check.
-  - **t=16:** exact finite exclusion over 1,522 alpha=2 and 42 alpha=3 final bases; independent 500,000-core generation and independent attachment/referee reconstructions.
+1. Choose a minimal non-9-colourable subgraph (G). The through-18 theorem forces (G) to use all 19 vertices. Hence (G) is 10-critical.
+2. Thus
+   [
+   delta(G)ge9,qquad e(G)le102,
+   ]
+   and (G) is (K_9)-free.
+3. If (alpha(G)le2), Szeider 2026 gives a contradiction.
+4. Otherwise choose an independent triple (I). Then (G-I) is exactly 9-chromatic; choose a 9-critical subgraph (Qsubseteq G-I), and let (t=|V(Q)|).
+5. We have (11le tle16). The independent-triple/Gallai count gives lower bounds
+   [
+   97, 101, 103, 103, 101, 97
+   ]
+   for (t=11,ldots,16). Since (e(G)le102), only
+   [
+   tin{11,12,15,16}
+   ]
+   remain.
+6. Exclude the four leaves:
+   - **(t=11):** exact finite exclusion over 299 orbit representatives; primary SAT, 299 verified-DRAT records, independent CEGAR, separate orbit coverage.
+   - **(t=12):** one-unit edge slack forces an induced degree-9 diamond, impossible in a 10-critical graph.
+   - **(t=15):** Gallai decomposition plus singleton-colouring/blocking; the final W2 subcase is closed by explicit perfect matchings and exhaustive checks.
+   - **(t=16):** exact finite exclusion over 1,522 (alpha=2) and 42 (alpha=3) terminal bases; independent 500,000-core generation and independent final-base/attachment checks.
 
 Fresh hostile reconstruction: `red_team/ORDER19_CHAIN_AUDIT_2026-10-05.md`.
 
 ## 4. Exact computational dependency
 
-Local dependency manifest:
+Frozen local dependency manifest:
 `verification/manifest.sha256`.
 
-Important evidence:
-- leaf 11:
-  - `work/A4_leaf11_exact/results_A4.jsonl`;
-  - `work/A4_leaf11_exact/drat_results.jsonl`;
-  - `verification/cegar_results*.jsonl`;
-  - `verification/check_orbits.py`, `verification/check_setup.py`.
-- t=12/t=15:
-  - `manuscript/T12_T15_PROOF_v2.md`;
-  - `red_team/T12_T15_AUDIT_2026-10-03.md`;
-  - `red_team/T12_T15_audit_scripts/`;
-  - `verification/g4_check.py`.
-- leaf 16:
-  - `results/P03/leaf16/`;
-  - `src/p03/leaf16/`;
-  - `research/P03_LEAF16_REFEREE_2026-10-02.md`.
+### Leaf 11
 
-External dependencies:
-- through-18 package at exact commit `47c8a9b928835365ae28e082f37263451a734805`;
-- Szeider arXiv:2609.28102 and Zenodo 22913639 v1, archive MD5 `1f3d3ffbe47c007970571323a3daaee6`.
+- `work/A4_leaf11_exact/results_A4.jsonl`
+- `work/A4_leaf11_exact/drat_results.jsonl`
+- `verification/cegar_results*.jsonl`
+- `verification/check_orbits.py`
+- `verification/check_setup.py`
+
+### Structural leaves (t=12,15)
+
+- `manuscript/T12_T15_PROOF_v2.md`
+- `red_team/T12_T15_AUDIT_2026-10-03.md`
+- `red_team/T12_T15_audit_scripts/`
+- `verification/g4_check.py`
+
+### Leaf 16
+
+- `results/P03/leaf16/`
+- `src/p03/leaf16/`
+- `research/P03_LEAF16_REFEREE_2026-10-02.md`
+
+### External dependencies
+
+- through-18 package at exact commit
+  `EpsilonPhoenix/earth_moon_small_order@47c8a9b928835365ae28e082f37263451a734805`;
+- Szeider, arXiv:2609.28102 and Zenodo 22913639 v1, archive MD5
+  `1f3d3ffbe47c007970571323a3daaee6`.
 
 ## 5. Reproduction
 
@@ -70,74 +105,121 @@ From a clean checkout:
 bash publication_scout/opportunities/PS-L056_earth-moon-n19/verification/verify_publication.sh
 ```
 
-CI workflow:
+Dedicated workflow:
 `.github/workflows/ps-l056-publication.yml`.
 
-The workflow installs pinned Python dependencies, installs Lean through elan, checks the local frozen evidence, reruns the lightweight proof audits, clones the external through-18 package at its exact commit, verifies its manifest and runs its required project checker, and fails if the publication-scout index is stale.
+The publication gate:
 
-## 6. Successful CI
+1. checks the frozen dependency manifest;
+2. recomputes the order-19 branch arithmetic;
+3. checks complete leaf-11 agreement among SAT, DRAT metadata and CEGAR records;
+4. checks all keyed leaf-16 terminal bases and the independent 500,000-core count;
+5. exercises five deliberate negative controls;
+6. reruns the lightweight (t=12/15) referee checks;
+7. clones the through-18 repository at its exact commit and runs its required verification, including Lean;
+8. fails if the publication-scout index is stale.
 
-**Pending final green run.** This line must be replaced by the exact Actions run ID and conclusion before terminal state.
+## 6. CI status
 
-Current first packaging run initiated from PR #198.
+**Not yet green because GitHub Actions is currently failing before job startup.**
 
-## 7. Frozen commit/tag
+On PR #198 the following runs failed with **zero recorded steps** and no retrievable job log blob:
 
-**Pending final green commit.** After CI is green, record the exact commit here. Suggested tag:
+- publication index: run **37251385205**;
+- PS-L056 publication gate: run **37251385303**;
+- researcher-discovery tests: run **37251385200**.
+
+All three were retried; the replacement jobs again recorded zero steps and no job log. Contemporary unrelated PRs in the same repository show the same pre-step failure across several existing workflows. This is classified as a repository/GitHub Actions infrastructure failure, not as a passed or failed mathematical check.
+
+**Terminal state is withheld until an actual clean run executes the steps and succeeds.**
+
+## 7. Frozen commit and release state
+
+Scientific freeze commit:
+
+`0cd567d7436bb31eacf0520ce93a6c3acb6ae28d`
+
+Suggested private-review tag after a green gate:
 
 `ps-l056-expert-review-v1`
 
-No tag or public release should be created until the owner decides the handoff sequence.
+No tag, public preprint, external repository, or external message has been released in this run.
 
 ## 8. Files to read, in order
 
-1. `manuscript/MANUSCRIPT.md` — compact complete theorem narrative.
-2. `red_team/ORDER19_CHAIN_AUDIT_2026-10-05.md` — fresh independent reconstruction and attack.
-3. `manuscript/T12_T15_PROOF_v2.md` — detailed hand proof for the structural leaves.
-4. `findings/F02_leaf11-no-counterexample/FINDING.md` — leaf-11 finite result and verification routes.
-5. `findings/F01_leaf16-no-counterexample/FINDING.md` — leaf-16 finite result.
-6. `research/P03_LEAF16_REFEREE_2026-10-02.md` — hostile leaf-16 audit.
-7. `verification/SPEC.md` and `verification/chain_check.py`.
-8. `literature/ORDER19_NOVELTY_AUDIT_2026-10-05.md`.
-9. External through-18 proof `earth_moon_small_order_proof.md` at the pinned public commit.
-10. Szeider 2026 paper and Zenodo supplement description.
+1. `manuscript/MANUSCRIPT.md`
+2. `red_team/ORDER19_CHAIN_AUDIT_2026-10-05.md`
+3. `manuscript/T12_T15_PROOF_v2.md`
+4. `findings/F02_leaf11-no-counterexample/FINDING.md`
+5. `findings/F01_leaf16-no-counterexample/FINDING.md`
+6. `research/P03_LEAF16_REFEREE_2026-10-02.md`
+7. `verification/SPEC.md` and `verification/chain_check.py`
+8. `literature/ORDER19_NOVELTY_AUDIT_2026-10-05.md`
+9. external through-18 proof at the pinned commit
+10. Szeider 2026 paper and its Zenodo supplement description
 
-## 9. Known limitations
+## 9. Known limitations and trust boundary
 
-1. The verification is correlated: the internal proof, most code and adversarial audits were AI-assisted.
-2. The external through-18 repository's Lean theorem is **conditional** on explicit graph-reduction and finite-case inputs. Its human proof and finite checks are therefore part of the trust base.
-3. Szeider 2026 is a current preprint; the computational portion is Lean-checked modulo three classical planar facts, but it remains an external theorem.
-4. Leaf-11 DRAT proof objects were transient; the repository freezes verification metadata and CNF hashes. Full replay requires regeneration.
-5. Leaf-16's costly intermediate attach-R transformation was sampled by the independent referee rather than completely rerun, although the core universe and all final bases have independent checks.
-6. Active 2026 competition makes bibliographic freshness unusually important.
+1. Internal proof development, code and hostile reviews are AI-assisted and correlated.
+2. The external through-18 repository's Lean theorem is **conditional** on explicit graph-reduction and finite-case interfaces. Its human proof and finite checkers remain part of the trust base.
+3. Szeider 2026 is a current external preprint. Its computational supplement is strong, but it remains an external theorem.
+4. Leaf-11 DRAT proof objects were transient; the repository freezes verification metadata and CNF digests. Full proof-object replay requires regeneration.
+5. The costly intermediate leaf-16 attach-(R) transformation received sampled second-implementation replication rather than a complete second rerun, although the full core universe and every final terminal base have independent checks.
+6. A green clean-checkout publication gate is still required.
+7. Active 2026 competition makes bibliographic freshness unusually important.
 
 ## 10. Questions for the expert — please try to falsify the result
 
-1. Is the definition of biplanarity/thickness-two used here exactly the standard one intended in the Earth–Moon literature?
-2. Does the through-18 external proof really discharge the interfaces that its Lean assembly theorem leaves as assumptions?
-3. Is the reduction from an arbitrary order-19 counterexample to a 10-critical graph on all 19 vertices valid with no hidden induced-subgraph assumption?
-4. Is the independent-triple edge count exhaustive, especially the (W)-edge double-count correction?
-5. Are the Gallai decomposition and extremal theorems invoked under the correct version of criticality in the (t=15) branch?
+1. Is the definition of biplanarity/thickness two exactly the standard one intended here?
+2. Does the external through-18 proof really discharge the interfaces that its Lean assembly theorem leaves explicit?
+3. Is the reduction from an arbitrary order-19 counterexample to a 10-critical graph on all 19 vertices valid?
+4. Is the independent-triple edge count exhaustive, including the (W)-edge double-count correction?
+5. Are Gallai's decomposition/extremal theorems and the Kostochka–Yancey bound invoked under the correct criticality convention in (t=15)?
 6. Can you find a flaw in the W2 matching argument of `T12_T15_PROOF_v2.md` §2.6?
-7. Do the t=11 and t=16 encodings check exactly the mathematical property claimed, and is the stated enumeration coverage sufficient?
-8. Does any known result already imply Theorem A, or is there a recent competing order-19 result not found by the audit?
-9. Is this level of computer-assisted evidence acceptable for a graph-theory journal if the raw long-run search is reproduced from the frozen source rather than all DRAT objects being archived?
-10. Which venue and manuscript length are appropriate?
+7. Do the (t=11) and (t=16) encodings certify exactly the mathematical properties claimed?
+8. Is the enumeration coverage in both computational leaves complete?
+9. Does any known result already imply Theorem A, or is there a recent competing order-19 result not found by the audit?
+10. Is this level of computer-assisted evidence acceptable for publication, and which venue is the best fit?
 
-## 11. Suggested independent reviewers
+## 11. Reviewer discovery
 
-These are suggestions based only on direct relevance in the literature; no contact has been made.
+The current dossiers are:
 
-- **Stefan Szeider** — author of the 2026 alpha-at-most-two theorem; ideal for checking the interface between that theorem and the new alpha-at-least-three branch.
-- **Manfred Scheucher** — coauthor of the SAT 2023 planar-graph generation work; relevant to the computational graph-generation methodology.
-- **Markus Kirchweger** — coauthor of the SAT 2023 work; relevant to SAT encodings and Earth–Moon computational context.
-- **Thom Sulanke** — foundational Earth–Moon construction and direct subject-matter expertise.
-- **David Gethner** — Earth–Moon problem literature and the 19-vertex independence-number-two question cited by recent work.
+- `RESEARCHER_CANDIDATES.json` — 10 evidence-backed candidates;
+- `SELECTED_REVIEWERS.json` — five-person first wave;
+- `OUTREACH_STATE.json` — explicitly non-sendable pending green CI/private review URL.
 
-A first review should preferably go to someone who did not contribute to any dependency used in the proof; a second review can come from a dependency author.
+First wave:
+
+1. **Ellen Gethner** — direct thickness-two/Earth–Moon expertise; current CU Denver public contact.
+2. **Timothy Sun** — current topological graph theorist with explicit Earth–Moon/biembedding work.
+3. **Alexandr Kostochka** — critical-graph specialist, including a bound used by the proof.
+4. **Bojan Mohar** — independent topological graph theory / planar graphs / graph colouring.
+5. **Markus Kirchweger** — SAT/formal graph-generation specialist and SAT 2023 Earth–Moon coauthor.
+
+**Stefan Szeider** is held for a second dependency-interface review because his 2026 (alphale2) theorem is an input to Theorem A.
+
+The relevant thickness-two coauthor is **Ellen Gethner**. An earlier draft incorrectly said “David Gethner”; that error has been corrected.
+
+No one has been contacted.
 
 ## 12. Draft outreach — NOT SENT
 
-> I have a private computer-assisted manuscript proposing that every biplanar graph on 19 vertices is 9-colourable, which would give (N_{10}ge20). The argument uses the recent through-order-18 computation and Szeider's alpha-at-most-two theorem, then closes the alpha-at-least-three order-19 branch by critical-graph reductions plus two finite SAT/enumeration leaves. Before any public release, I am looking for an independent graph-theory review whose job is specifically to try to falsify the proof and check whether the result is already known. I can share a compact manuscript, a hostile-audit memo, and a one-command reproducibility package. I would particularly value scrutiny of the t=15 Gallai/blocking argument and the trust boundary of the computer-assisted leaves.
+> Subject: Private review request — order-19 Earth–Moon / biplanar colouring result
+>
+> Dear Professor [Name],
+>
+> I am seeking a critical independent review of a private, AI-assisted computer-assisted graph-theory manuscript. The proposed claim is that every biplanar graph on 19 vertices is 9-colourable, equivalently (N_{10}ge20).
+>
+> The argument combines the recent through-order-18 computation and the 2026 (alphale2) theorem with a new (alphage3) order-19 reduction. Two remaining leaves are structural proofs and two are finite exact SAT/enumeration exclusions.
+>
+> I am not asking you to endorse the result. I would specifically like you to try to falsify it and to identify any prior art I have missed. A claim-specific private review package contains a compact manuscript, a hostile-audit memo, exact verification specifications and a one-command reproduction gate.
+>
+> The work was developed with extensive AI assistance. My preferred role is discovery, computational investigation and research direction rather than serving as the sole lead/corresponding author; any authorship or collaboration would be based on actual scholarly contribution and normal venue standards.
+>
+> If you are willing to look, I would especially value scrutiny of [personalized target].
+>
+> Best,
+> Jared Vogler
 
-Owner authorization is required before sending this or sharing the private package.
+This draft remains unsent. External sharing waits for the terminal gate and the package/share policy.
