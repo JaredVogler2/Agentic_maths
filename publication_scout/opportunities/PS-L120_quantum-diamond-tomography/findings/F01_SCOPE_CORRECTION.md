@@ -1,0 +1,3 @@
+# F01 — scope correction
+The 2026 channel-tomography literature establishes an away-from-boundary Theta(r d_in d_out / eps^2) law and leaves the uniform two-parameter arbitrary-channel diamond-norm question open. Pauli-channel lower bounds also already cover structured subclasses under restricted measurement models.
+Verdict: the proposed “exact qubit Pauli minimax constant” is not a sensible route to the stated arbitrary-channel multiplicative d^4/eps^2 question. PARK PS-L120 unless a proof architecture attacks the near-boundary/full-rank transition uniformly. Do not spend finite-subclass compute merely because it is executable.

@@ -13,3 +13,7 @@ Formalize the finite-basis OEP response operator, construct exact small basis ex
 
 ## Status
 Level 1 — PROVISIONAL_OPEN; primary-source audit required because the 2026 index labels its assessment provisional.
+
+
+## 2026-10-04 deep-dive verdict
+PARK / sharply narrowed. See findings for the precise reopen gate.

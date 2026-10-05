@@ -13,3 +13,7 @@ Solve the complete one-mode, two-parameter displacement-only case with arbitrary
 
 ## Status
 Level 1 — OPEN_CONFIRMED_AS_OF_20261004.
+
+
+## 2026-10-04 terminal intake verdict
+KILL / PRIOR_ART_OR_SCOPE_COLLISION. See findings.

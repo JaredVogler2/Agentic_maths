@@ -13,3 +13,7 @@ For qubit Pauli channels and then general unital qubit channels, derive/verify t
 
 ## Status
 Level 1 — OPEN_CONFIRMED_AS_OF_20261004. Intake only; no asymptotic claim.
+
+
+## 2026-10-04 deep-dive verdict
+PARK / sharply narrowed. See findings for the precise reopen gate.

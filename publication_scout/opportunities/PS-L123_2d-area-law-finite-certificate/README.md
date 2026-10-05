@@ -13,3 +13,7 @@ Choose one translationally invariant 2D frustration-free parent-Hamiltonian fami
 
 ## Status
 Level 1 — PROVISIONAL_GO; source-family selection required.
+
+
+## 2026-10-04 deep-dive verdict
+PARK / sharply narrowed. See findings for the precise reopen gate.

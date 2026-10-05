@@ -13,3 +13,7 @@ Reconstruct the paper's criterion exactly; enumerate pairs/triples of traceless 
 
 ## Status
 Level 1 — PROVISIONAL_GO. Novelty must be checked against post-Jan-2026 follow-ups before compute.
+
+
+## 2026-10-04 deep-dive verdict
+GO — Level 2 PROOF_IDEA. Surviving target is complex-Hermitian triple simultaneous hollowization in d=3 under POVM completeness; see F01.
