@@ -57,3 +57,6 @@ findings/F02, F04 certificate_params.json + exact_count.out + independent_checks
 | 2026-10-03 | 6 → 7 | certificate adequate for a finite claim (§11: exact checker, 3 further independent methods, negative controls) + statement-fidelity check done (red_team/STATEMENT_FIDELITY_2026-10-03.md) |
 
 **CI gate (C6), 2026-10-04:** green on GitHub, run 37165915448 at `d2ca44ae` (PS_L071 publication verification). Level 9 becomes available once level 8 (owner T1/T2/T4) is met.
+
+
+2026-10-04 top-50 pass 3: F05's 20 simple real equilibria plus the implicit-function theorem yields a nonempty open neighborhood of positive-coupling K4 parameters with all 20 equilibria real. This strengthens the isolated witness without changing the evidence ladder; bibliography/expert review remains the gate.
