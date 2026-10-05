@@ -8,3 +8,6 @@
 
 
 2026-10-05: publication packaging continuation. Added canonical F04 NP-completeness manuscript, contribution harvest, expert-review packet, venue-fit note, and deterministic SHA-256 manifest file list/generator. Historical F01/FPT manuscript drafts explicitly marked superseded to prevent reviewer confusion. PR #209 publication CI and the repository index workflow were re-run; both again failed before executing any step, so ladder remains level 8 and the final manifest freeze remains pending green infrastructure.
+
+
+2026-10-05: review package frozen. Added verification/manifest.sha256 over the canonical 18-file review set and changed verify_publication.sh to check the manifest before the mathematical checkers. The package is now drift-detectable; level remains 8 because clean-checkout Actions has not produced a green run.
