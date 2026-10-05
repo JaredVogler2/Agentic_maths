@@ -78,9 +78,7 @@ No comment, erratum or reanalysis of the JCGS tables found (2026-10-03). Novelty
 published claim.
 
 ## Caveats and open questions
-(1) The JCGS main text was not readable; if it restricts each row's search (e.g. N range OmegaL..OmegaU, minimum
-first stage m1) the published designs may be optimal *within those restrictions*; the paper's tables nevertheless
-label them optimal/minimax without such qualification in the supplement. Most improving designs have first stages
+(1) The JCGS main text is now readable. It states the global optimization over all possible K-stage designs, makes stage-size/increment restrictions optional, explicitly allows degenerate designs, and later characterizes K=4/5 reported optima as the best configurations found in numerical PSO experiments. Thus the correction should be framed as **exact global certification/improvement of heuristic benchmark designs**, not as refuting an exhaustive proof. Most improving designs have first stages
 >= 12; the K = 5 p0 = 0.8 rows use n1 = 3 and 5 (the paper's own Table S1 uses n1 = 2 and 3). (2) Practical impact is
 small for most rows. (3) Design computation only; no clinical recommendation.
 
@@ -89,4 +87,4 @@ Agent runs 2026-10-03. Reproduce: `cd work/A1_exact_bnb && python3 corrections.p
 ../../verification/verify_results.py C`. Disclosure status: private.
 
 ## Promotion
-Not promoted; would be the core of a short comment/letter together with F02 and F04.
+2026-10-05: independently reproduced by the A3 search on all 35 rows; opportunity promoted to internal Level 5. Core of the certified reanalysis manuscript with F02/F04.
