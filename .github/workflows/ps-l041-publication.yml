@@ -1,0 +1,24 @@
+name: PS-L041 publication verification
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'publication_scout/opportunities/PS-L041_stable-matchings-max-count/**'
+      - '.github/workflows/ps-l041-publication.yml'
+  pull_request:
+    paths:
+      - 'publication_scout/opportunities/PS-L041_stable-matchings-max-count/**'
+      - '.github/workflows/ps-l041-publication.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Publication verification
+        run: bash publication_scout/opportunities/PS-L041_stable-matchings-max-count/verification/verify_publication.sh
