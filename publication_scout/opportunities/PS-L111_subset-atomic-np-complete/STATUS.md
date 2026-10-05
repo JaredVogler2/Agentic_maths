@@ -24,6 +24,10 @@ The journal primitive-atomic occurrence condition requires every atom to occur i
 ## Superseded route
 The historical X3C/RX3C F03 folder is retained only for provenance. F04 is the canonical proof.
 
+## Packaging checkpoint — 2026-10-05
+
+Non-CI publication packaging is complete: canonical manuscript, harvest, expert-review packet, venue-fit note, frozen manifest file set/generator, and SHA-256 review manifest. Historical F01/FPT drafts are marked superseded. This does not change the ladder: Level 9 still requires a green clean-checkout GitHub Actions run, and independent human proof/priority review remains mandatory before external submission.
+
 ## Next gates
 9. Clean-checkout GitHub Actions publication gate green.
 10. Freeze bibliography, hashes, manuscript and review packet.
