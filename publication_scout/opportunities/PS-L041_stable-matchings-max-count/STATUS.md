@@ -38,7 +38,7 @@ about 3; M(6) itself remains untouched.) MASTER_STATUS.md / daily report lines a
 `verification/verify_all.py` (V1-V4 PASS, outputs `verification/verify_all.out`); `reproduction/build_baselines.out`.
 No CI.
 
-**Next gate:** level 8 requires human/specialist bibliography and priority checks: primary Irving–Leather / Gusfield–Irving rotation theorem, Thurber 2002 context, and any current/unpublished Eilers/Biola records. Then package the combined note for independent expert review. A clean GitHub Actions publication gate is pending because Actions are currently failing repository-wide before any job starts.
+**Next gate:** level 8 requires human/specialist bibliography and priority checks: primary Irving–Leather / Gusfield–Irving rotation theorem, Thurber 2002 context, and any current/unpublished Eilers/Biola records. **The combined note is now pre-packaged for that review** (`HARVEST.md`, `expert_review/` packet/brief/venue/checklist). A clean GitHub Actions publication gate is still pending because Actions are failing repository-wide before job startup.
 
 **Previous next gate (done by the red team, 2026-10-03):** red team recounts `findings/F03_order7-lower-bound/instance_n7_85.txt` (85) and
 `findings/F04_order9-lower-bound/instance_n9.txt` (388) with independent code and searches for prior instances >= these
