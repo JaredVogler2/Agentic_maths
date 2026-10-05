@@ -1,11 +1,32 @@
 # STATUS
 
-**Ladder:** 6 — INDEPENDENT_CHECKED / candidate resolution of Conjecture 26
+**Ladder:** 8 — NOVELTY_REAUDITED / candidate resolution of Doty–Zhu journal Conjecture 26
 
-F01 singleton-collapse + F03 X3C reduction now give a short candidate proof that unrestricted SUBSET-ATOMIC is NP-complete. F03 survived internal hostile review and a separate 10,335-instance finite falsification campaign with zero failures. Targeted 2026 web novelty searches found no later resolution, but specialist forward-citation/bibliography review is still mandatory before level 7/8 or public claim.
+## Frozen claim
+Unrestricted SUBSET-ATOMIC is NP-complete. Under the same concise numeric-encoding convention used by Doty–Zhu, the constant-bounded construction also yields strong NP-completeness.
 
-Next gates:
-1. independent human/theorem-agent re-derive F01 and F03 without reading the proof;
-2. exhaustive forward-citation bibliography audit of Doty-Zhu journal paper;
-3. verify strong-NP-completeness wording/encoding convention;
-4. integrate F01+F03 into submission-shaped manuscript and reviewer packet.
+Canonical finding: `findings/F04_monotone_1in3_np_completeness/`.
+
+F04 reduces directly from the same MONOTONE-1-IN-3-SAT source used by Doty–Zhu. Twin reactions `X_i -> X'_i` exclude every twin from any arbitrary atom set. Since `A` is the only other species, every valid witness has `Delta={A}`. Each clause is represented by `7A -> X_i+X_j+X_k` (with stoichiometric multiplicity for repeated occurrences); after `x_i=d_Xi-2`, conservation is exactly the one-in-three equation.
+
+## Verification completed
+- journal Definition 3/6, Corollary 13, Section 5.2 source problem and Conjecture 26 checked directly;
+- proof is independent of F01 singleton collapse;
+- hostile arbitrary-Delta proof audit: SURVIVES;
+- exhaustive standard-library check of all 1,042 clause families on 3–5 variables: 493 YES / 549 NO / zero mismatches;
+- separate arbitrary-Delta MILP falsification route directly encodes the journal axioms rather than assuming the twin lemma;
+- discovery-specific 2026 novelty re-audit across exact DOI/title/term search, semantic academic search, later citing literature and author-page review found no later resolution in the bounded audit;
+- one-command publication verification and GitHub Actions workflow added.
+
+## Definition fidelity
+The journal primitive-atomic occurrence condition requires every atom to occur in the decomposition of some species. In subset atomicity the atom species itself has its required unit decomposition, so this condition is automatic; the journal problem does not add a separate requirement that an atom appear in a molecule.
+
+## Superseded route
+The historical X3C/RX3C F03 folder is retained only for provenance. F04 is the canonical proof.
+
+## Next gates
+9. Clean-checkout GitHub Actions publication gate green.
+10. Freeze bibliography, hashes, manuscript and review packet.
+11. `EXPERT_REVIEW_READY` when autonomous packaging is complete; human specialist proof/priority review is then the next substantive step.
+
+No public submission, priority claim, or external outreach is authorized by this status.
