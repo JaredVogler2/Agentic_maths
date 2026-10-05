@@ -1,0 +1,4 @@
+# F02 — reconstruction gate audit
+The frozen target is the exact 19 dynamically inequivalent (3,4,3) networks singled out in Banaji-Boros Remark 4.8. The repository currently contains the public Hopf-87 CSV and a structural checker, but no provenance-preserving map selecting exactly those 19 representatives. The published 15/4 split cannot be reconstructed merely from bimolecularity/rank fields in the CSV without the paper's additional classification labels/conditions.
+
+Decision: PARK at level 2 if exact 19/19 identifiers cannot be extracted from a primary-source table/supplement/code artifact. Enumerating a guessed 19 or reclassifying all 87 and selecting by an inferred condition would violate the frozen provenance requirement. The mathematical target remains attractive; the blocker is source reconstruction, not compute.

@@ -1,0 +1,3 @@
+# F02 — terminal autonomous scope decision
+Finite-basis OEP null spaces, oscillations, and basis-balance pathologies are prior art. The remaining continuum question requires a precise functional setting and an inf-sup/coercivity estimate for the exchange-only response operator sufficient to pass Galerkin limits. Without reconstructing the full hypotheses of the primary mathematical OEP papers, a generic finite-dimensional coercivity lemma would not answer the open problem.
+Decision: PARK at level 1. Reopen only after primary-source theorem reconstruction identifies one exact missing implication/estimate; then prove or refute that statement. No numerical OEP computation is warranted before that gate.

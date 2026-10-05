@@ -1,0 +1,3 @@
+# F01 — AME(8,4) completion scope
+AME(8,4) remains open after 2026 progress on neighboring parameters. Known classical/minimal-support and stabilizer/linear constructions do not settle the unrestricted state-existence question. Any computational discovery must satisfy all 35 four-party maximal-mixing constraints exactly (or with a reconstruction proof), so generic continuous optimization cannot close the problem.
+Decision: retain ACTIVE level 1, but the next executable research object is a support-incidence SAT/ILP lower-bound search followed by exact phase/amplitude solving. This cannot be honestly marked solved or killed from current evidence. “Completion” of this block is a precise machine-verifiable search specification, not a claim on AME(8,4).
