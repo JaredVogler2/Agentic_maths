@@ -1,0 +1,4 @@
+# F02 — exact support counting constraint for AME(8,4)
+For an AME(8,4) pure state, every 4-party marginal is I/4^4. Therefore for every choice of four coordinates and every 4-ary word on them, the computational-basis probability mass of support strings projecting to that word is exactly 1/256.
+Immediate consequence: support size is at least 256. Equality forces exactly one support string above every word for every 4-coordinate projection, hence the support is an orthogonal array OA(256,8,4,4), equivalently a q=4 MDS-code-like minimal-support object. Known nonexistence/limitations of the minimal-support route therefore force any unrestricted AME(8,4), if it exists outside that class, to have support >256.
+This converts the next search into a strict-support problem: test N=257 upward with projection-cover multiplicities and amplitude variables, rather than starting from arbitrary 4^8 amplitudes. This is a necessary condition independent of phases.
