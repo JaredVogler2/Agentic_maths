@@ -8,13 +8,17 @@
 
 Which five-stage futility designs minimize sample size under the published constraints? Exact values would distinguish a heuristic's performance from the true limits of the model. The [paper](https://doi.org/10.1080/10618600.2025.2612633) and [supplement](https://doi.org/10.6084/m9.figshare.31062046.v1) are identified in the repository. The literature search returned mostly two-stage work, so external coverage here is weak.
 
-**Current result.** Candidate optima for all four outstanding rows. The 69-person design improves to an expected sample size of 47.737572 under the null.
+**Current result.** Exact stability windows for four candidate optima. The closest improvement appears at a common error cap of about 0.1000196422.
 
 ## Next test
 
-Reconcile the exact class C assumptions and transcriptions with the original supplement. Independently audit the pruning and the unbounded-horizon argument.
+Replay the search independently, compare the transcribed model with the published supplement and map separate type-I and type-II error budgets.
 
 ## Progress log
+
+### 2026-12-27 · Stability of the four benchmark schedules
+
+The [sensitivity proof](STABILITY.md) gives a maximal interval containing .10 on which each incumbent stays optimal in class C as the two error limits vary together. The [exact table](results/stability.csv) identifies the first strictly better design in each case. Independent integer calculations checked all eight schedules and excluded shorter minimax horizons at .1002. The original constraints, global pruning proof and packaged replay still require review.
 
 ### 2026-12-27 · Extension beyond the cutoff increment restriction
 
