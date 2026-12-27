@@ -8,13 +8,17 @@
 
 Can every unrooted binary tree with n ≥ 19 leaves be uniquely specified by just ⌈(n−3)/5⌉ convex characters using at most six states each? A character groups leaves so the connecting subtrees of different states are disjoint. This is the r = 6 case of [Li and Long's conjecture](https://scispace.com/papers/an-explicit-o-r-log-r-threshold-for-attaining-the-semple-k5i1j6480ft5?utm_source=chatgpt&utm_medium=tool) about how much character information suffices in principle.
 
-**Current result.** Independent split proof for all 11,542,983 shapes. A new reduction needs only 206,993 bases.
+**Current result.** Candidate thresholds of 19 for six states and 22 for seven. The seven-state census checked 7,425,012 shapes.
 
 ## Next test
 
-Review the five-color case analysis, the proof for larger trees and the source definitions independently. Check recent literature for priority before presenting this as a resolution.
+Audit the seven-state lift and the exceptional seven-vertex cluster independently. Reconcile both threshold statements with the source literature and check for prior results.
 
 ## Progress log
+
+### 2026-12-27 · Extending the proof to seven states
+
+The [seven-state proof draft](SEVEN.md) combines a lower obstruction at 21 leaves, [independent counts](SEVEN_COUNTS.md) for 22–33 and [structural induction](SEVEN_TAIL.md) from 34. Both insertion and partial splits verified a witness for every required shape. The [run log](results/seven.txt) records 25 inconclusive assignments that were replaced and 89 accepted witnesses requiring all state pairs. A second internal review checked the exceptional path and capacity argument. Both threshold results await expert review and confirmation of novelty.
 
 ### 2026-12-27 · Independent verification and a smaller proof
 
