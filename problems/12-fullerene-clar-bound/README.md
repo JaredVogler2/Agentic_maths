@@ -8,13 +8,17 @@
 
 Does the proposed lower bound on disjoint resonant hexagons hold beyond the known small exceptions? Identifying an exact range would clarify which carbon-cage structures the bound describes.
 
-**Current result.** 16,949,099 covers checked through 126 vertices. Two generators agree at 114.
+**Current result.** 23,643,972 covers checked through 130 vertices. A stronger bound reaches the target from 90 for the specified modified leapfrogs.
 
 ## Next test
 
-Check the original statement and the modified-leapfrog proof against prior work. Verify more orders independently, widen the search representation for 128 vertices and seek a proof or counterexample outside this family.
+Check prior work on the Clar–Fries relation, verify the original conjecture, reproduce 128 and 130 with a second generator and test order 132.
 
 ## Progress log
+
+### 2026-12-27 · More covers and a stronger bound from planar independent sets
+
+The [extended census](WIDE.md) verified 6,694,873 additional covers across two new orders. The originals ran with separate search and verification code. The packaged replay files were reconstructed from the commands and outputs after the workspace disconnected and need a fresh rerun. The [matching argument](FRIES.md) gives C ≥ ⌈3F/8⌉ in terms of the Fries number and reaches the numerical target from 90 vertices for the specified modified leapfrogs. All [189 flip choices](results/independent_sets.csv) passed a separate check. Whether related work already implies these results remains under review.
 
 ### 2026-12-27 · Separate verifier, two generators and a structural result
 
