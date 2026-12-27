@@ -18,3 +18,7 @@ SciSpace, 27 December 2026. Each query returned 20 records. Screening used title
 
 - [An Explicit $O(r\log r)$ Threshold for Attaining the Semple--Steel Bound with $r$-State Characters](https://scispace.com/papers/an-explicit-o-r-log-r-threshold-for-attaining-the-semple-k5i1j6480ft5?utm_source=chatgpt&utm_medium=tool) — 2026 · Peng Li, Yangjing Long · Journal Article
 - [Defining a phylogenetic tree with the minimum number of small-state characters](https://scispace.com/papers/defining-a-phylogenetic-tree-with-the-minimum-number-of-xybng0ce5wcg?utm_source=chatgpt&utm_medium=tool) — 2025 · Long Yangjing, Wang Tong · Journal Article
+
+## 27 December 2026 · Follow-up evidence
+
+- [proposed five-leaf induction](../../publication_scout/opportunities/PS-L065_phylo-critical-leaf-number/findings/F06_general-cherry-induction-reduction/FINDING.md)

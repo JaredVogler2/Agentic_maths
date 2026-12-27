@@ -1,22 +1,52 @@
 # Battery terminal value
 
-[All problems](../README.md) · [Sources](SOURCES.md) · [Original lead SC-03](../../publication_scout/LITERATURE/CODEX_SCOUT_2026-10-03.md#L57) · [Reproduce](REPRODUCE.md)
+[All problems](../README.md) · [Progress log](#progress-log) · [Sources](SOURCES.md) · [Original lead SC-03](../../publication_scout/LITERATURE/CODEX_SCOUT_2026-10-03.md#L57) · [Reproduce](REPRODUCE.md)
 
-**Energy systems** · Pilot · 27 December 2026
+**Energy systems** · Computational follow-up · 27 December 2026
 
 ## Research question
 
 Does a forecast adjustment still lose value when policies end with equal stored energy? [SC-03](https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/LITERATURE/CODEX_SCOUT_2026-10-03.md#L57-L71) concerns battery decisions in ERCOT. [End-of-horizon effects](https://scispace.com/papers/terminal-energy-valuation-and-end-of-horizon-effects-in-igjl6zy93upw?utm_source=chatgpt&utm_medium=tool) are established. The open comparison is the impact on the particular replication panels in this [benchmark](https://github.com/karthikmattu06-hue/ercot-rtcb-bench/tree/8eb6c343340184bdd5d0491e9d47d3cf1310a32c/data/audit).
 
-## Evidence and limits
-
-For the three W7 replication panels, the adjusted policy minus baseline totals **−$13,660.34**, including **−$10,423.32** from the assigned end value and −$3,237.01 from energy and ancillary services. One panel had a positive total. The earlier W5-R archive uses a different data vintage and fit. [Version correction](https://github.com/karthikmattu06-hue/ercot-rtcb-bench/blob/8eb6c343340184bdd5d0491e9d47d3cf1310a32c/docs/decisions/0018-fern-sensitivity-corrections.md) · [Panel reconciliation](results/battery_results.txt)
+**Current result.** W7 loss persisted across the equal-charge extension range.
 
 ## Next test
 
-Re-optimize both policies using the same ending charge, then continuous multiweek windows. Compare panel signs and uncertainty. Subtracting the end value after the fact cannot simulate a different policy. If rankings persist, close the boundary-effect hypothesis. This is archival accounting for a retired technique.
+Impose the common terminal charge during optimization and compare against continuous multiweek dispatch with the same forecast information.
 
-## Files
+## Progress log
+
+### Equal ending charge after a five-hour extension · 2026-12-27
+
+**The W7 adjustment still loses at least $2,662.36 across three replication weeks** in this sensitivity test, to the nearest cent. Keep each archived week fixed, then give both policies another five hours to reach the same stored energy. Choose any shared target from 0 to 400 MWh and a flat price from zero to twice that week's final price. Targets and prices may differ across weeks. This is a hypothetical stress range, with no ancillary services or extra costs during the extension.
+
+| Archived run | All panels end empty at final price | All end full at final price | Range over all allowed choices |
+|---|---:|---:|---:|
+| [W7](https://github.com/karthikmattu06-hue/ercot-rtcb-bench/blob/8eb6c343340184bdd5d0491e9d47d3cf1310a32c/data/audit/w7_fern.json) | −$13,660.34 | −$15,081.70 | −$27,501.03 to −$2,662.36 |
+| [W5-R](https://github.com/karthikmattu06-hue/ercot-rtcb-bench/blob/8eb6c343340184bdd5d0491e9d47d3cf1310a32c/data/audit/w5r_run.json) | −$9,080.72 | −$10,315.69 | −$22,686.15 to +$2,054.76 |
+
+Each entry sums adjusted minus baseline revenue across the primary scarcity, calm and confirmatory scarcity panels. The original evaluation week is excluded. The [data and fitted parameters changed](https://github.com/karthikmattu06-hue/ercot-rtcb-bench/blob/8eb6c343340184bdd5d0491e9d47d3cf1310a32c/docs/decisions/0018-fern-sensitivity-corrections.md) between runs. The W7 aggregate stays negative even though the positive confirmatory panel alone can turn negative when both batteries end full and the extension price exceeds 1.83546 times the final price.
+
+#### How the bound works
+
+The [benchmark battery](https://github.com/karthikmattu06-hue/ercot-rtcb-bench/blob/8eb6c343340184bdd5d0491e9d47d3cf1310a32c/src/ercot_rtcb_bench/methods/battery.py) can move 100 MW and hold 400 MWh. Its [settlement rule](https://github.com/karthikmattu06-hue/ercot-rtcb-bench/blob/8eb6c343340184bdd5d0491e9d47d3cf1310a32c/src/ercot_rtcb_bench/methods/rolling_lp.py#L109-L138) assigns 88% efficiency to charging and 100% to discharging. Thus five hours suffice even to charge from empty. The archive values ending energy `E` at the final price `P`, common to both policies. Positive liquidation values imply positive prices here.
+
+Replace that liquidation payment with the best energy-only continuation to target `T` at price `kP`. For `E ≥ T` sell `E − T` MWh. Otherwise buy `(T − E) / 0.88` MWh. Cycling cannot improve revenue at a flat nonnegative price because it loses energy. The continuation value as a function of `E` therefore has two slopes, `kP` and `kP / 0.88`. Its paired difference is the archived liquidation difference multiplied by a number between `k` and `k / 0.88`. Both endpoints are attainable by choosing empty or full. The [script](scripts/terminal_extension.py) combines these endpoints with energy and ancillary revenue and enumerates all eight combinations across three panels. [Results by panel](results/terminal_extension.txt)
+
+The extension tests the effect of settling the final inventory. Actual later prices and changes to dispatch inside each week remain untested. Next, solve the weeks again with a common terminal constraint inside the optimization, then compare against continuous multiweek dispatch.
+
+Run from this folder after the [pinned checkout](REPRODUCE.md), with `d` set as in those instructions.
+
+```bash
+python3 scripts/terminal_extension.py "$d/ercot-rtcb-bench" > "$d/extension.txt"
+diff -u results/terminal_extension.txt "$d/extension.txt"
+```
+
+### 2026-12-27 · Initial pilot
+
+For the three W7 replication panels, the adjusted policy minus baseline totals **−$13,660.34**, including **−$10,423.32** from the assigned end value and −$3,237.01 from energy and ancillary services. One panel had a positive total. The earlier W5-R archive uses a different data vintage and fit. [Version correction](https://github.com/karthikmattu06-hue/ercot-rtcb-bench/blob/8eb6c343340184bdd5d0491e9d47d3cf1310a32c/docs/decisions/0018-fern-sensitivity-corrections.md) · [Panel reconciliation](results/battery_results.txt)
+
+#### Original pilot files
 
 - [Run instructions](REPRODUCE.md)
 - Code — [check_battery.py](scripts/check_battery.py)

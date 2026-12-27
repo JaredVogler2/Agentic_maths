@@ -19,3 +19,10 @@ SciSpace, 27 December 2026. Each query returned 20 records. Screening used title
 ### Selected records
 
 - [An expert-informed multi-scale synthetic benchmark dataset for calendar-aware resource-constrained project scheduling (CA-RCPSP)](https://scispace.com/papers/an-expert-informed-multi-scale-synthetic-benchmark-dataset-kcv52leep5f6?utm_source=chatgpt&utm_medium=tool) — 2026 · Md. Aftab Uddin, Jaafar Gaber, Pierre Petitjean · Data in Brief · Journal Article
+
+## 27 December 2026 · Follow-up evidence
+
+- [150-task factory](https://github.com/aftab-fr/carm-plus-dataset/blob/0f821688f5067e7fa55d26167d9b110803c048bc/data/scenarios/medium/medium_multi_shift_factory_150.json#L2140-L2149)
+- [reported Max-Plus value](https://github.com/aftab-fr/carm-plus-dataset/blob/0f821688f5067e7fa55d26167d9b110803c048bc/data/results/per_scenario_results.csv#L23-L25)
+- [Uddin et al., CA-RCPSP](https://doi.org/10.5281/zenodo.20553817)
+- [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

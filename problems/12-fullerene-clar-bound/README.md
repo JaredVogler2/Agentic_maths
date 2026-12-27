@@ -1,17 +1,46 @@
 # Fullerene Clar numbers
 
-[All problems](../README.md) · [Sources](SOURCES.md) · [Parent project PS-L077](../../publication_scout/opportunities/PS-L077_fullerene-clar-lower-bound/README.md)
+[All problems](../README.md) · [Progress log](#progress-log) · [Sources](SOURCES.md) · [Parent project PS-L077](../../publication_scout/opportunities/PS-L077_fullerene-clar-lower-bound/README.md)
 
-**Chemical graph theory** · Literature review · 27 December 2026
+**Chemical graph theory** · Computational follow-up · 27 December 2026
 
 ## Research question
 
 Does the proposed lower bound on disjoint resonant hexagons hold beyond the known small exceptions? Identifying an exact range would clarify which carbon-cage structures the bound describes.
 
-## Evidence and limits
-
-[PS-L077](https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L077_fullerene-clar-lower-bound/STATUS.md) reports eight counterexamples to the quoted bound C ≥ (v−20)/10. For icosahedral C₈₀ the reported value is 4 versus 6 required. Earlier tables already contain conflicting minima. [Statement audit](https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L077_fullerene-clar-lower-bound/literature/CWY_STATEMENT_RECHECK_2026-10-05.md) · [Original article](https://doi.org/10.1016/j.disopt.2014.05.002). The original conjecture's exact qualifications still need checking. The similarly titled [Clar chains counterexample](https://scispace.com/papers/clar-chains-and-a-counterexample-nyqzzx9bow?utm_source=chatgpt&utm_medium=tool) concerns a different question.
+**Current result.** 5,769,740 generated graphs checked through 114 vertices.
 
 ## Next test
 
-Verify the original statement and subsequent corrections, then independently check the reported 82–112 sweep before extending it. Only if that survives, ask whether C ≥ (v−20)/10 holds for every fullerene with v ≥ 82. This is a proposed restriction. The finite evidence neither proves it nor establishes priority.
+Check the original conjecture, independently enumerate C114 and seek structural arguments for larger sizes. The sweep does not settle the all-size question.
+
+## Progress log
+
+### 2026-12-27 — Independent Clar search through 114 vertices
+
+**Every one of the 1,008,444 generated C₁₁₄ isomers admits ten disjoint resonant hexagons.** This extends the [repository sweep](https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L077_fullerene-clar-lower-bound/STATUS.md) by one even order. A fresh search also reproduced the threshold result on all 4,761,296 records at even orders 82 through 112. Together these are 5,769,740 positive checks for C ≥ ⌈(v−20)/10⌉.
+
+The [new C++ search](scripts/clar_sweep.cpp) reads cyclic adjacency lists, walks directed edges to reconstruct faces and checks the expected face counts. It covers each vertex exactly once using either a facial hexagon or a matching edge. A low-degree uncovered vertex is selected first. The search tries all remaining hexagons through it and all available incident edges. Once the threshold is met, any extra hexagon can be replaced by three alternating edges. Short deterministic restarts accelerate difficult cases, followed if needed by unrestricted search.
+
+A separate check inside the solver validates the disjoint faces, residual matching and full vertex coverage for each witness before discarding it. [Results by order](results/clar_sweep.txt) include the maximum number of search calls for one isomer. The search implementation is independent of the earlier blossom-based code. Both depend on the same generator, and completeness relies on that generator. Each total matched the [buckygen guide](https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L077_fullerene-clar-lower-bound/work/buckygen/buckygen-1.1/buckygen-guide.txt#L376-L392). No maximum Clar numbers, universal proof or priority claim follow from these checks.
+
+To reproduce, run the [driver](scripts/clar_sweep.sh) from this problem folder under Bash with GNU tools, curl, GCC and G++ (tested with 14.2.0). It verifies and compiles the pinned source files. A local source directory can be supplied as the first argument.
+
+```bash
+set -eo pipefail
+bash scripts/clar_sweep.sh | diff -u results/clar_sweep.txt -
+```
+
+The next independent check would regenerate C₁₁₄ with a second enumerator. C₁₁₆ is the next untested even order in this sweep.
+
+#### Separate check of the eight smaller exceptions
+
+A [Python enumerator](scripts/clar_polynomial.py) rebuilt faces from the archived rotation systems and counted all ways to cover the vertices by hexagons and edges. Each tuple in the [output](results/clar_polynomial.txt) counts covers by number of hexagons, starting at zero, distinguishing different residual perfect matchings. The final nonzero degree agreed with all eight archived Clar numbers. C₈₀ (80:31924) has 43,200 covers with four hexagons and none with five or more. This checks the graphs, not the exact wording or priority of the original conjecture.
+
+```bash
+python3 scripts/clar_polynomial.py ../../publication_scout/opportunities/PS-L077_fullerene-clar-lower-bound/work/results/counterexample_certificates.json
+```
+
+### 2026-12-27 · Initial review
+
+[PS-L077](https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L077_fullerene-clar-lower-bound/STATUS.md) reports eight counterexamples to the quoted bound C ≥ (v−20)/10. For icosahedral C₈₀ the reported value is 4 versus 6 required. Earlier tables already contain conflicting minima. [Statement audit](https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L077_fullerene-clar-lower-bound/literature/CWY_STATEMENT_RECHECK_2026-10-05.md) · [Original article](https://doi.org/10.1016/j.disopt.2014.05.002). The original conjecture's exact qualifications still need checking. The similarly titled [Clar chains counterexample](https://scispace.com/papers/clar-chains-and-a-counterexample-nyqzzx9bow?utm_source=chatgpt&utm_medium=tool) concerns a different question.

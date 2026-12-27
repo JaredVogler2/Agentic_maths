@@ -1,17 +1,46 @@
 # Five-stage futility designs
 
-[All problems](../README.md) · [Sources](SOURCES.md) · [Parent project PS-L066](../../publication_scout/opportunities/PS-L066_k-stage-phase2-designs/README.md)
+[All problems](../README.md) · [Progress log](#progress-log) · [Sources](SOURCES.md) · [Parent project PS-L066](../../publication_scout/opportunities/PS-L066_k-stage-phase2-designs/README.md)
 
-**Computational statistics** · Literature review · 27 December 2026
+**Computational statistics** · Computational follow-up · 27 December 2026
 
 ## Research question
 
 Which five-stage futility designs minimize sample size under the published constraints? Exact values would distinguish a heuristic's performance from the true limits of the model. The [paper](https://doi.org/10.1080/10618600.2025.2612633) and [supplement](https://doi.org/10.6084/m9.figshare.31062046.v1) are identified in the repository. The literature search returned mostly two-stage work, so external coverage here is weak.
 
-## Evidence and limits
-
-[PS-L066](https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L066_k-stage-phase2-designs/STATUS.md) reports 108 of 112 benchmark rows and agreement on a 52-row second search. The [four timed-out jobs](https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L066_k-stage-phase2-designs/work/A1_exact_bnb/timeouts_C.jsonl) all have K = 5, α = β = 0.10 and p₁ = p₀ + 0.15. At p₀ = 0.30 and 0.50 minimize maximum sample size, then expected size under the null. At p₀ = 0.40 and 0.50 minimize expected size under the null.
+**Current result.** Terminal sizes 69 and 72 bounded exactly. Four improved feasible designs.
 
 ## Next test
 
-Partition by first-stage size, log every pruned range and check binomial probabilities with independent integer arithmetic. Require exhaustive bounds and a feasible witness before declaring an optimum. A timeout is inconclusive. This is a numerical benchmark only.
+Audit the exclusion proof independently. Use the verified incumbents and terminal bounds to prune exhaustive searches for the four expected-size minima.
+
+## Progress log
+
+### 2026-12-27 · Exact terminal bounds and four feasible improvements
+
+In the two minimax cases, the smallest possible maximum sample sizes are **69** for p₀ = .30 and **72** for p₀ = .50, under the deterministic futility rules below. The argument and two arithmetic checks are ready for independent review. The expected sample size tie-break remains open. For all four previously [timed-out rows](../../publication_scout/opportunities/PS-L066_k-stage-phase2-designs/work/A1_exact_bnb/timeouts_C.jsonl), a local search found feasible designs with smaller expected sample sizes under the null (EN₀) than the [Table S2 transcriptions](../../publication_scout/opportunities/PS-L066_k-stage-phase2-designs/verification/internal_consistency.out).
+
+| Objective | p₀ | Table S2 EN₀ | New EN₀ upper bound | New cumulative cutoffs / sample sizes |
+|---|---:|---:|---:|---|
+| Minimax | .30 | 48.9994 | **47.8200** | 6/27, 10/37, 15/50, 19/59, 25/69 |
+| Minimax | .50 | 53.9709 | **52.6327** | 10/26, 17/38, 26/52, 33/63, 41/72 |
+| Minimum EN₀ | .40 | 46.3340 | **46.1890** | 6/20, 11/30, 18/44, 27/62, 39/86 |
+| Minimum EN₀ | .50 | 45.1030 | **44.7842** | 8/19, 16/33, 27/52, 37/68, 48/87 |
+
+These are numerical benchmark results under the [class C definition](../../publication_scout/opportunities/PS-L066_k-stage-phase2-designs/work/A1_exact_bnb/README.md) from the [paper](https://doi.org/10.1080/10618600.2025.2612633) and [supplement](https://doi.org/10.6084/m9.figshare.31062046.v1). At each look a design continues only if cumulative successes exceed its cutoff. It rejects the null if all five looks pass. Each positive stage size bounds its nonnegative cutoff increment. The alternative is p₁ = p₀ + .15. The maximum null rejection probability is .10 and the minimum power is .90. No clinical use or publication priority is claimed.
+
+#### Why the smaller terminal sizes fail
+
+1. Imagine every binary response path is completed to length N, even after stopping. Let w₀ and w₁ denote the probabilities of a particular ordered path under the two hypotheses. Choose λ as the likelihood ratio w₁/w₀ at a reference count of successes. Score each path by w₁ − λw₀. Any feasible rejection event must have total score at least .90 − .10λ. The sum of all positive scores bounds this from above. For N = 67 at p₀ = .30 and N = 70 at p₀ = .50, the upper bound falls short using reference counts 25 and 40 respectively. This excludes every smaller horizon too, since a shorter test can ignore trailing responses.
+2. For N = 68 and 71, use reference counts 25 and 41. At each time j, consider a single hypothetical futility cutoff r. Every full path having at most r successes at j is excluded from rejection, even if another cutoff already stopped it. Thus the **positive score** on this excluded set cannot exceed the sum of all positive scores less the required score. Its alternative probability also cannot exceed .10. Keep the largest r passing both necessary tests, or −1 if none passes.
+3. Apply these largest cutoffs simultaneously at **every** time through N. The resulting rejection event is a subset of every feasible design's rejection event. Its null probability is therefore a lower bound. Counting surviving paths gives **.111278302602** at N = 68 and **.103596412059** at N = 71. Both exceed .10. The feasible designs in the table attain the next integers.
+
+#### Reproduce and extend
+
+From this problem directory, run `python3 scripts/exact_check.py` with assertions enabled. The [standard-library verifier](scripts/exact_check.py) uses rational arithmetic, cross-checks the cutoff calculations with a backward recursion, and re-evaluates all eight designs. The [exact output](results/exact_check.txt) includes full fractions. The checks share the same mathematical argument.
+
+To reproduce the [candidate search](scripts/find_witnesses.cpp), run `g++ -std=c++17 -O3 scripts/find_witnesses.cpp -o /tmp/find_witnesses && /tmp/find_witnesses`. The [search log](results/search.txt) records p₀, a fixed-N flag, EN₀, and the five cumulative pairs. The floating-point search visits nearby stage sizes and a narrow band of cutoffs around the specified starting curves. It cannot establish global EN₀ optimality. Next, use the exact terminal bounds and new incumbents to prune an exhaustive search for all four EN₀ objectives. Independent proof review remains necessary.
+
+### 2026-12-27 · Initial review
+
+[PS-L066](https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L066_k-stage-phase2-designs/STATUS.md) reports 108 of 112 benchmark rows and agreement on a 52-row second search. The [four timed-out jobs](https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L066_k-stage-phase2-designs/work/A1_exact_bnb/timeouts_C.jsonl) all have K = 5, α = β = 0.10 and p₁ = p₀ + 0.15. At p₀ = 0.30 and 0.50 minimize maximum sample size, then expected size under the null. At p₀ = 0.40 and 0.50 minimize expected size under the null.

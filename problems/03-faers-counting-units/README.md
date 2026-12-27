@@ -1,14 +1,37 @@
 # Counting units in FAERS studies
 
-[All problems](../README.md) · [Sources](SOURCES.md) · [Parent project PS-L068](../../publication_scout/opportunities/PS-L068_faers-disproportionality-reproducibility-audit/README.md) · [Reproduce](REPRODUCE.md)
+[All problems](../README.md) · [Progress log](#progress-log) · [Sources](SOURCES.md) · [Parent project PS-L068](../../publication_scout/opportunities/PS-L068_faers-disproportionality-reproducibility-audit/README.md) · [Reproduce](REPRODUCE.md)
 
-**Statistics and pharmacovigilance** · Pilot · 27 December 2026
+**Statistics and pharmacovigilance** · Computational follow-up · 27 December 2026
 
 ## Research question
 
 Can we flag ambiguous counting units from a published table alone? A [100-study preregistration](https://scispace.com/papers/how-reproducible-and-how-robust-are-published-faers-8rrz019iifpj?utm_source=chatgpt&utm_medium=tool) overlaps the broad [PS-L068 audit](https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L068_faers-disproportionality-reproducibility-audit/STATUS.md). Treat it as planned work. Check for results before starting another broad replication.
 
-## Evidence and limits
+**Current result.** No common integer total fits five rows at N = 7,037,004 under the tested assumptions.
+
+## Next test
+
+Recheck the original first two rows, rounding precision, adjustments and population definitions. Then test on independently labelled studies.
+
+## Progress log
+
+### 2026-12-27 · Integer counts change the interpretation
+
+The previous ranges allowed the comparison cell to be fractional. This check requires **all four cells to be positive integers**. With first cell a, first-row sum D and grand total N fixed, the second-row first cell c must lie in the intersection of the intervals obtained by inverting both rounded ratios. The exact functions are R = a(N−D−c)/((D−a)c) and P = a(N−D)/(Dc). Both decrease in c. The script rounds lower bounds up and upper bounds down, then checks every candidate D shared by the five rows.
+
+- For [40008128](https://pubmed.ncbi.nlm.nih.gov/40008128/) at the reported N = 7,037,004, **none of the 134 candidate D values** admits all five rows. Each row fits individually. The first two already conflict, even widening the rounding tolerance to ±0.01. This result depends on the [archived extraction](../../publication_scout/opportunities/PS-L068_faers-disproportionality-reproducibility-audit/work/A1_pilot/extracted_signals.csv), the assumed common population and unadjusted ratios.
+- For [40773444](https://pubmed.ncbi.nlm.nih.gov/40773444/), N is unknown. Of 45 candidate D values, 6, 6, 0 and 24 survive at N = 12, 17, 22 and 60 million respectively. D = 3,744 fails at those four totals but works at **N = 12,003,009**. This example demonstrates compatibility only. It does not recover the authors' actual N.
+
+The [integer checker](scripts/integer_margins.py) agreed with brute force on 4,096 synthetic tables with cells 1–8. The [log](results/integer_margins.txt) includes witnesses and pairwise exclusions. This tests arithmetic, not clinical safety or the correctness of the papers. Recheck the printed precision, subtraction rules and study populations against the originals before interpreting discrepancies.
+
+Run with Python 3.12 in this folder from a full repository checkout.
+
+```bash
+python3 scripts/integer_margins.py ../../publication_scout/opportunities/PS-L068_faers-disproportionality-reproducibility-audit/work/A1_pilot/extracted_signals.csv
+```
+
+### 2026-12-27 · Initial pilot
 
 [F07](https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L068_faers-disproportionality-reproducibility-audit/findings/F07_m5-internal-consistency/FINDING.md) tested specified totals. We instead bounded **every** possible common first-row total D under a simple unadjusted table. If a is the first cell, R the reporting odds ratio and P the proportional reporting ratio, then D = a(R−1)/(R−P). The overall database size cancels. Intersecting five rows per paper with ±0.005 rounding gives necessary ranges.
 
@@ -19,11 +42,7 @@ Can we flag ambiguous counting units from a published table alone? A [100-study 
 
 These exclusions persist at ±0.01. [Bounds and sensitivity](results/margins.txt) · [Assumptions](REPRODUCE.md). Calculations use the repository extraction. Compatibility alone cannot identify the authors’ actual counting process.
 
-## Next test
-
-Recheck source precision and labels, then blind-test the rule on papers with known counting units. Exclude adjusted ratios, continuity corrections and changing populations. Stop if known tables are falsely excluded. This is a reporting audit only.
-
-## Files
+#### Original pilot files
 
 - [Run instructions](REPRODUCE.md)
 - Code — [margins.py](scripts/margins.py)

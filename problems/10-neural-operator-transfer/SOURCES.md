@@ -21,3 +21,8 @@ SciSpace, 27 December 2026. Each query returned 20 records. Screening used title
 - [RealPDEBench: A Benchmark for Complex Physical Systems with Real-World Data](https://scispace.com/papers/realpdebench-a-benchmark-for-complex-physical-systems-with-sws6icl9s40o?utm_source=chatgpt&utm_medium=tool) — 2026 · Peiyan Hu, Haodong Feng, Hongyuan Liu · Journal Article
 - [Beyond Simulation: Retain-and-Repair Neural Operators for Real-World Adaptation](https://scispace.com/papers/beyond-simulation-retain-and-repair-neural-operators-for-xlhmhgmlbg3n?utm_source=chatgpt&utm_medium=tool) — 2026 · Woojin Cho, Junghwan Park · Journal Article
 - [Shared Physics Responses Recover Hidden Rankings in Neural Operator Libraries](https://scispace.com/papers/shared-physics-responses-recover-hidden-rankings-in-neural-2kdjgznlfjqg?utm_source=chatgpt&utm_medium=tool) — 2026 · Hanbing Liang, Fujun Liu · Journal Article
+
+## 27 December 2026 · Follow-up evidence
+
+- [official leaderboard](https://github.com/realpdebench/realpdebench.github.io/blob/0e0e8e0dc01876cef7a284b7e734d5e5615cb791/docs/leaderboard.md)
+- [165-row archive](https://github.com/realpdebench/realpdebench.github.io/blob/0e0e8e0dc01876cef7a284b7e734d5e5615cb791/docs/assets/data/benchmark_results.json)

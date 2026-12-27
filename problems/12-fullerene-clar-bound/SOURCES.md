@@ -21,3 +21,7 @@ SciSpace, 27 December 2026. Each query returned 20 records. Screening used title
 
 - [Clar chains and a counterexample](https://scispace.com/papers/clar-chains-and-a-counterexample-nyqzzx9bow?utm_source=chatgpt&utm_medium=tool) — 2014 · Elizabeth J. Hartung · Journal of Mathematical Chemistry · Journal Article
 - [Computing the clar number of nanotubes and other fullerenes](https://scispace.com/papers/computing-the-clar-number-of-nanotubes-and-other-fullerenes-2g0xxgj1ex?utm_source=chatgpt&utm_medium=tool) — 2018 · Juan Andres Montoya, Laura Viviana Cadavid
+
+## 27 December 2026 · Follow-up evidence
+
+- [buckygen guide](https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L077_fullerene-clar-lower-bound/work/buckygen/buckygen-1.1/buckygen-guide.txt#L376-L392)

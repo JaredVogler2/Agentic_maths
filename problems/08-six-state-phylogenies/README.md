@@ -1,22 +1,68 @@
 # Six-state phylogenetic trees
 
-[All problems](../README.md) · [Sources](SOURCES.md) · [Parent project PS-L065](../../publication_scout/opportunities/PS-L065_phylo-critical-leaf-number/README.md) · [Reproduce](REPRODUCE.md)
+[All problems](../README.md) · [Progress log](#progress-log) · [Sources](SOURCES.md) · [Parent project PS-L065](../../publication_scout/opportunities/PS-L065_phylo-critical-leaf-number/README.md) · [Reproduce](REPRODUCE.md)
 
-**Evolutionary biology** · Pilot · 27 December 2026
+**Evolutionary biology** · Computational follow-up · 27 December 2026
 
 ## Research question
 
 Can every unrooted binary tree with n ≥ 19 leaves be uniquely specified by just ⌈(n−3)/5⌉ convex characters using at most six states each? A character groups leaves so the connecting subtrees of different states are disjoint. This is the r = 6 case of [Li and Long's conjecture](https://scispace.com/papers/an-explicit-o-r-log-r-threshold-for-attaining-the-semple-k5i1j6480ft5?utm_source=chatgpt&utm_medium=tool) about how much character information suffices in principle.
 
-## Evidence and limits
-
-[PS-L065](https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L065_phylo-critical-leaf-number/STATUS.md) reports certificates through 21 leaves and a partial second check at 21. Our [independent shape count](results/tree_counts.txt) matched those census sizes and counted **52,233** shapes at 22 leaves and **114,796** at 23. Of these, 46,515 and 94,308 respectively have at most eight cherries (pairs of leaves sharing a neighbor). The [12 reduced families](https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L065_phylo-critical-leaf-number/findings/F07_bounded-cherry-skeleton-compression/FINDING.md) describe this class.
+**Current result.** All 167,029 shapes at 22 and 23 leaves passed two checkers.
 
 ## Next test
 
-Verify the full 21-leaf certificates, then partition both new sizes by cherry count. The proposed induction removes five leaves, so the 22 and 23 bases still need full coverage. For larger sizes, try a uniform construction on each remaining family. A failed heuristic does not certify an obstruction. Counts alone say nothing about definability.
+Audit the lifting lemmas and derive uniform rules for the remaining low-cherry families. The finite base window alone cannot prove the threshold for all n.
 
-## Files
+## Progress log
+
+### 2026-12-27 · Two finite cases completed and the 21-leaf archive rechecked
+
+We generated four characters with at most six states each for **every 22- and 23-leaf shape**. A second implementation parsed the witnesses, canonicalized the unlabelled trees independently and counted compatible binary realizations. The [counts](results/second.txt) agree with the [earlier recurrence](results/tree_counts.txt). Relabelling the leaves transports each solution to every labelling of its shape.
+
+| Leaves | Distinct shapes | Unique realizations | Scope |
+|---|---:|---:|---|
+| 21 | 23,846 | 23,846 | All archived certificates rechecked |
+| 22 | 52,233 | 52,233 | New constructions and second check |
+| 23 | 114,796 | 114,796 | New constructions and second check |
+
+This fills the two missing base sizes for the [proposed five-leaf induction](../../publication_scout/opportunities/PS-L065_phylo-critical-leaf-number/findings/F06_general-cherry-induction-reduction/FINDING.md). **The all-size result is still open.** The induction needs review, and the families with few separated cherries still need constructions. The two new programs share a mathematical criterion, so agreement cannot rule out a common proof error.
+
+#### Why the checks work
+
+1. Enumerate each tree by its leaf-weighted centroid, as in [the counting pilot](REPRODUCE.md). Partition its internal edges into four matchings, each of size at most five. Cutting one matching gives at most six components and a convex character on the leaves.
+2. For any cut edge, each endpoint belongs to its component's leaf span. The other two directions each reach a leaf because no vertex has two edges of the same color. Contracting the cut edge would make the two spans intersect. Thus every internal edge is distinguished.
+3. Start from the unique three-leaf tree. Insert each next leaf by subdividing every possible edge. Every labelled binary tree has exactly one predecessor by pruning the last leaf. A nonconvex restriction cannot become convex by adding leaves. On a binary tree, two different state spans meet precisely when some edge splits both states. At a shared internal vertex each span uses at least two of three branches, forcing a common edge.
+4. Stop counting at two. One realization means the source tree is unique, since the source is itself compatible. Any compatible nonbinary tree has a compatible binary refinement, so it would have to be a contraction of the unique tree. Step 2 rules this out.
+
+The [archive check](scripts/check_trees.py) reconstructed each 21-leaf shape from its internal cuts, compared its canonical code to the archive and rejected all 239 controls formed by dropping one character. [Output](results/check.txt). The [generator](scripts/extend.py) uses seeded, balanced greedy coloring with restarts and the [first verifier](scripts/insert.cpp). Its [chunk digests](results/extend.txt) allow deterministic replay. The [second verifier](scripts/second.cpp) uses a different split representation and independent tree parser. Both were run on the full generated files.
+
+#### Reproduce
+
+From this folder with Python 3.12 and GCC 14, run with assertions enabled. Witness files are regenerated in a temporary directory. Each line encodes a tree and its internal-edge colors, in preorder.
+
+```bash
+set -eu
+d=$(mktemp -d)
+g++ -O3 -std=c++17 scripts/insert.cpp -o "$d/insert"
+g++ -O3 -std=c++20 -fopenmp scripts/second.cpp -o "$d/second"
+curl -fsSL https://raw.githubusercontent.com/JaredVogler2/Agentic_maths/ca2b92daa4a9ff3d9bdbba2df05d7848d629eee0/publication_scout/opportunities/PS-L065_phylo-critical-leaf-number/work/results/r6_n21.jsonl.gz -o "$d/21.gz"
+python3 scripts/check_trees.py "$d/21.gz" "$d/insert" > "$d/check.txt"
+diff -u results/check.txt "$d/check.txt"
+python3 scripts/extend.py "$d/insert" "$d" > "$d/extend.txt"
+diff -u results/extend.txt "$d/extend.txt"
+for n in 22 23
+do
+  "$d/second" "$n" "$d/witness$n.txt"
+done > "$d/second.txt"
+diff -u results/second.txt "$d/second.txt"
+```
+
+### 2026-12-27 · Initial pilot
+
+[PS-L065](https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L065_phylo-critical-leaf-number/STATUS.md) reports certificates through 21 leaves and a partial second check at 21. Our [independent shape count](results/tree_counts.txt) matched those census sizes and counted **52,233** shapes at 22 leaves and **114,796** at 23. Of these, 46,515 and 94,308 respectively have at most eight cherries (pairs of leaves sharing a neighbor). The [12 reduced families](https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L065_phylo-critical-leaf-number/findings/F07_bounded-cherry-skeleton-compression/FINDING.md) describe this class.
+
+#### Original pilot files
 
 - [Run instructions](REPRODUCE.md)
 - Code — [tree_counts.py](scripts/tree_counts.py)

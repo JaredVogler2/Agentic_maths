@@ -1,0 +1,21 @@
+Rows 165 common panel ['CNO', 'DPOT-L-FT', 'DPOT-S-FT', 'DeepONet', 'FNO', 'GK-Transformer', 'MWT', 'Transolver', 'U-Net', 'WDNO']
+simulated_training from other systems only
+Cylinder CNO 0.0729 DPOT-L-FT 0.0486 50.0
+Controlled Cylinder DPOT-L-FT 0.0248 CNO 0.0167 48.503
+FSI DPOT-S-FT 0.026 U-Net 0.0223 16.592
+Foil CNO 0.0227 DPOT-S-FT 0.0221 2.715
+Combustion CNO 0.0401 U-Net 0.0358 12.011
+mean relative excess % 25.964
+real_finetuning from other systems only
+Cylinder U-Net 0.0632 DPOT-L-FT 0.0394 60.406
+Controlled Cylinder DPOT-L-FT 0.0085 U-Net 0.0079 7.595
+FSI DPOT-L-FT 0.0097 U-Net 0.0084 15.476
+Foil DPOT-L-FT 0.0109 U-Net 0.0094 15.957
+Combustion DPOT-L-FT 0.0206 DPOT-L-FT 0.0206 0.0
+mean relative excess % 19.887
+Diagnostic only: real-test scores before vs after fine-tuning
+Cylinder flips 4 ties 0 learned metric frmse DPOT-L-FT 0.0 rmse DPOT-L-FT 0.0
+Controlled Cylinder flips 9 ties 2 learned metric frmse CNO 1.266 rmse CNO 1.266
+FSI flips 8 ties 0 learned metric frmse U-Net 0.0 rmse U-Net 0.0
+Foil flips 11 ties 2 learned metric rmse DPOT-S-FT 15.957 rmse DPOT-S-FT 15.957
+Combustion flips 10 ties 0 learned metric frmse U-Net 3.398 rmse U-Net 3.398

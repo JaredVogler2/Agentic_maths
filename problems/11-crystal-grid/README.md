@@ -1,17 +1,47 @@
 # Crystal grid optimization
 
-[All problems](../README.md) · [Sources](SOURCES.md) · [Parent project PS-L081](../../publication_scout/opportunities/PS-L081_certified-crystal-structure-prediction/README.md)
+[All problems](../README.md) · [Progress log](#progress-log) · [Sources](SOURCES.md) · [Parent project PS-L081](../../publication_scout/opportunities/PS-L081_certified-crystal-structure-prediction/README.md)
 
-**Solid-state chemistry** · Literature review · 27 December 2026
+**Solid-state chemistry** · Computational follow-up · 27 December 2026
 
 ## Research question
 
 Can the lowest energy for SrTiO₃ with eight formula units on an 8³ grid be certified without an imposed space-group symmetry? This would give a trustworthy target for approximate crystal search.
 
-## Evidence and limits
-
-[PS-L081](https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L081_certified-crystal-structure-prediction/STATUS.md) reproduced symmetric cases. In P1 the 40 atoms can occupy 512 candidate sites. The P23 solution at −1267.3573 eV gives a feasible upper bound only. Check [Gusev et al.](https://doi.org/10.1038/s41586-023-06071-y), [the implementation](https://github.com/lrcfmd/ipcsp) and [the neural optimization study](https://scispace.com/papers/crystal-structure-prediction-using-graph-neural-l0469xw4wsr5?utm_source=chatgpt&utm_medium=tool) for identical energy conventions. The missing object is a certificate on this exact instance.
+**Current result.** Interval certificate for the specified 512-site P1 grid.
 
 ## Next test
 
-Keep parked pending a search for a superseding certificate. If reopened, fix a translation, check the objective independently and follow the repository's two-core, 25-minute pilot. Require matching bounds. A grid certificate would not settle unconstrained continuous crystal prediction.
+Independently audit the Fourier bound, energy conventions and interval implementation. Test generalization to other cells only after confirming the model match.
+
+## Progress log
+
+### 2026-12-27 · Certificate for the discrete P1 minimum
+
+The known arrangement now has a **computer-assisted optimality argument for the specified grid**. The candidate energy is approximately **−1267.357329666755 eV**. A [standalone interval checker](scripts/verify_grid.py) bounds every placement using a pair class absent from this arrangement at least **0.0009 eV higher**. The remaining pair classes force the known arrangement up to translation. See the [argument, parameters and tail bounds](PROOF.md) and [checker output](results/check.txt).
+
+We grouped ordered pair counts by species and displacement into 210 variables, without requiring a symmetric placement. Nonnegative squared Fourier amplitudes supply valid inequalities. A [numerical search](scripts/pair_relaxation.py) rewarded departures from the candidate support, then iteratively cut away solutions violating positivity. The [search trace](results/pair_relaxation.txt) records convergence. The checker uses only the [92 retained multipliers and equality weights](results/dual.json). It recomputes the energy from the model constants with interval arithmetic and checks a strict separation. The solver's floating-point status is unnecessary.
+
+This is a candidate proof pending independent mathematical and physical review. It concerns the periodic decimal-parameter Ewald model with the specified Buckingham cutoff and exclusion convention. Continuous positions, cell relaxation and other parameter sets remain outside the result.
+
+#### Reproduce
+
+Use Python 3.12 with python-flint 0.9.0 and assertions enabled. The verification requires no solver or downloads after installation.
+
+```bash
+python3 scripts/verify_grid.py results/dual.json
+```
+
+To repeat the optional numerical search with NumPy 2.3.5 and SciPy 1.17.0, run from this folder in the full repository. Different LP bases may give different multipliers. Verify any regenerated file with the standalone checker.
+
+```bash
+set -eu
+d=$(mktemp -d)
+w=../../publication_scout/opportunities/PS-L081_certified-crystal-structure-prediction/work
+OPENBLAS_NUM_THREADS=1 python3 scripts/pair_relaxation.py "$w/A1_exhaustive_P1_g4" "$w/A3_highs_orbit_ip/result_SrTiO3_2_G195_g8.json" "$d/dual.json"
+python3 scripts/verify_grid.py "$d/dual.json"
+```
+
+### 2026-12-27 · Initial review
+
+[PS-L081](https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L081_certified-crystal-structure-prediction/STATUS.md) reproduced symmetric cases. In P1 the 40 atoms can occupy 512 candidate sites. The P23 solution at −1267.3573 eV gives a feasible upper bound only. Check [Gusev et al.](https://doi.org/10.1038/s41586-023-06071-y), [the implementation](https://github.com/lrcfmd/ipcsp) and [the neural optimization study](https://scispace.com/papers/crystal-structure-prediction-using-graph-neural-l0469xw4wsr5?utm_source=chatgpt&utm_medium=tool) for identical energy conventions. The missing object is a certificate on this exact instance.

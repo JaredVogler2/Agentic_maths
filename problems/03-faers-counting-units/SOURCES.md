@@ -21,3 +21,7 @@ SciSpace, 27 December 2026. Each query returned 20 records. Screening used title
 
 - [How reproducible and how robust are published FAERS disproportionality signals? A reproduction-and-correction meta-research study](https://scispace.com/papers/how-reproducible-and-how-robust-are-published-faers-8rrz019iifpj?utm_source=chatgpt&utm_medium=tool) — 2026 · Hayden Farquhar · Journal Article
 - [The reporting odds ratio and its advantages over the proportional reporting ratio.](https://scispace.com/papers/the-reporting-odds-ratio-and-its-advantages-over-the-13qwbubx4v?utm_source=chatgpt&utm_medium=tool) — 2004 · Kenneth J. Rothman, Stephan Lanes, Susan Sacks · Pharmacoepidemiology and Drug Safety · Journal Article
+
+## 27 December 2026 · Follow-up evidence
+
+- [archived extraction](../../publication_scout/opportunities/PS-L068_faers-disproportionality-reproducibility-audit/work/A1_pilot/extracted_signals.csv)
