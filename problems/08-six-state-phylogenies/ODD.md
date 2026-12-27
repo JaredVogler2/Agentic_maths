@@ -1,6 +1,6 @@
 # A second construction for odd numbers of characters
 
-[Main manuscript](MANUSCRIPT.md) · [Stress tests](PALETTE_TESTS.md)
+[Main manuscript](LINEAR_BOUND.md) · [Stress tests](PALETTE_TESTS.md)
 
 **27 December 2026.** This proof avoids the cherry extension in Section 4. It works entirely by assigning groups of colors. Use k, H, L and the preliminary choice of root from Section 3 of the manuscript. Thus 2H+L = mk after padding, units have weight one, and forks have weight two. A group of three colors may receive an independent set of weight 3k. Deleting it leaves a forest. No conflict with another palette can arise across the deletion boundary.
 

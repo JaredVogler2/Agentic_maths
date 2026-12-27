@@ -1,6 +1,6 @@
 # Three equal loads in a weighted forest
 
-[Problem](README.md) · [Manuscript](MANUSCRIPT.md) · [Finite tests](PALETTE_TESTS.md) · Proof draft · 27 December 2026
+[Problem](README.md) · [Manuscript](LINEAR_BOUND.md) · [Finite tests](PALETTE_TESTS.md) · Proof draft · 27 December 2026
 
 **Lemma.** Let k ≥ 3 be an integer. In a finite forest let every heavy vertex have weight 2 and degree at most 3, and every light vertex have weight 1 and degree at most 2. Suppose the total weight is 6k. If there are exactly two light vertices, require that they be nonadjacent. Then there is a proper vertex coloring in three colors, each of total weight 2k.
 

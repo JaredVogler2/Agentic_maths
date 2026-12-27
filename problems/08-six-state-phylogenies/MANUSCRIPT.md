@@ -1,116 +1,159 @@
-# A linear threshold for defining binary phylogenetic trees with state-limited characters
+# Equitable defining characters for binary phylogenetic trees
 
 **Working manuscript · 27 December 2026**  
-[Research log](README.md) · [Prior work](SOURCES.md) · [Tests](PALETTE_TESTS.md)
+[Research log](README.md) · [Construction and verification](EQUITABLE_TESTS.md) · [Literature record](SOURCES.md)
 
 ## Abstract
 
-A binary phylogenetic tree with n leaves requires at least ⌈(n−3)/(r−1)⌉ convex characters with at most r states to define it. Let nᵣ denote the smallest leaf count from which every such tree attains that bound. We give a construction attaining the bound whenever the required number of characters is at least five. Together with the known obstruction, this yields 3r+1 ≤ nᵣ ≤ 4r for r ≥ 4. The argument groups outgoing edges at each vertex, balances the group loads by equitable vertex coloring, and uses three intersections of state pairs to force the original tree. A separate three-class allocation lemma handles six or seven required characters. For five characters one color is shared between the two sides of a tree, with a controlled exception to alternation across one edge. The proof is independent of the earlier six- and seven-state enumerations.
+For a binary phylogenetic tree on $n$ labelled leaves and each $4 \le m \le n-3$, we give a construction of $m$ defining convex characters whose state counts differ by at most one. The construction separates the internal edges into two families of directed paths. One pair of edges at each branching vertex suffices to start a proof of uniqueness by compatibility of splits. Cycling colors along the paths balances their loads. When an odd number of colors leaves too little capacity in the smaller family, a single reduction at separated cherries gives the same balance. This implies the proposed equality $n_r=3r+1$ for every $r\ge4$ under the convention that an $r$-state character may use fewer than $r$ states. The proof is independent of the computational tests.
 
-## 1. Question and previous work
+## 1. Setting and main result
 
-An unrooted phylogenetic X-tree has leaf set X, no degree-two vertices and internal degrees at least three. A binary X-tree has internal degrees exactly three. A character partitions X into nonempty states. It is convex on a tree if the minimal subtrees spanning its states are pairwise vertex-disjoint. A set of characters defines a tree when this is the unique phylogenetic X-tree on which all are convex, up to isomorphism fixing X. We allow at most r states per character.
+An unrooted phylogenetic $X$-tree is a finite tree with leaves bijectively labelled by $X$, all other vertices having degree at least three. In a binary tree all internal degrees are three. A **character** is a partition of $X$ into nonempty states. It is **convex** if the minimal subtrees spanning its states are pairwise vertex-disjoint. A collection defines a tree if that tree, up to isomorphism fixing $X$, is the only phylogenetic $X$-tree on which all the characters are convex. Competitors may have vertices of degree greater than three.
 
-An internal edge must be distinguished by some character, with its endpoints lying in two different state spans. Otherwise contracting it preserves all the required disjointness. Contracting the spans of one character gives a forest on the state vertices when only edges joining those vertices are retained. Thus an r-state character distinguishes at most r−1 edges. A binary tree has n−3 internal edges, giving the Semple–Steel bound
+Put $n=|X|$ and $W=n-3$, the number of internal edges of a binary $X$-tree. Call the number of states minus one the load of a character.
 
-    m = ⌈(n−3)/k⌉,    k = r−1.
+**Theorem 1 (equitable construction).** For every binary $X$-tree and integer $4\le m\le W$, write $W=mq+s$ with $0\le s<m$. The tree admits a defining collection of $m$ characters, of which $s$ have load $q+1$ and $m-s$ have load $q$.
 
-[Bordewich and Semple](https://scispace.com/papers/defining-a-phylogenetic-tree-with-the-minimum-number-of-r-5471z6srii?utm_source=chatgpt&utm_medium=tool) proved equality for all sufficiently large n at fixed r. [Li and Long](https://scispace.com/papers/an-explicit-o-r-log-r-threshold-for-attaining-the-semple-k5i1j6480ft5?utm_source=chatgpt&utm_medium=tool) give 3r+1 ≤ nᵣ ≤ ⌈64(r−1) log₂(r+1)⌉+3 and conjecture nᵣ = 3r+1. [Four characters suffice without a state cap](https://scispace.com/papers/four-characters-suffice-to-convexly-define-a-phylogenetic-2xhs08q6hv?utm_source=chatgpt&utm_medium=tool). Here we have to balance the number of state changes while retaining uniqueness.
+**Corollary 2 (critical leaf number).** Let $d_r(n)$ be the maximum, over binary trees on $n$ leaves, of the fewest defining characters using at most $r$ states each. Let $n_r$ be the least threshold from which $d_r(n)=\lceil(n-3)/(r-1)\rceil$ for all larger sizes, including the threshold itself. Then
 
-Li and Long use equitable coloring on a conflict graph built from a linked quartet certificate. Their degree bound grows logarithmically with the number of edges. We instead group siblings before assigning individual edge colors. In the paired construction, identifying two nonadjacent unit vertices produces a graph of maximum degree at most four, independently of the tree size. We prove uniqueness directly from the partial splits induced by the cuts.
+$$
+n_r=3r+1\qquad(r\ge4).
+$$
 
-**Theorem 1.** For k ≥ 3 and m ≥ 5 every binary X-tree admits m defining characters with at most k+1 states each. Consequently nᵣ ≤ 4r. The lower bound 3r+1 is prior work, also recovered in the [obstruction note](LOWER.md). The two estimates imply nᵣ = Θ(r).
+The upper bound follows by taking $m=\lceil W/(r-1)\rceil$ when $n\ge3r+1$. Then $m\ge4$ and the maximum load in Theorem 1 is $\lceil W/m\rceil\le r-1$. Section 5 gives both the counting lower bound and the obstruction at $3r$.
 
-## 2. Grouping colors and recovering the tree
+### Related work
 
-Choose a cherry, meaning two taxa adjacent to the same vertex, and root the internal-vertex tree at their common neighbor. An internal vertex v has weight w(v) equal to its number of internal children. The root has weight one. Other vertices have weight zero, one or two. The sum of the weights is n−3.
+The counting bound is due to Semple and Steel. [Huber, Moulton and Steel](https://scispace.com/papers/four-characters-suffice-to-convexly-define-a-phylogenetic-2xhs08q6hv?utm_source=chatgpt&utm_medium=tool) proved that four characters suffice without a prescribed state limit. [Bordewich and Semple](https://scispace.com/papers/defining-a-phylogenetic-tree-with-the-minimum-number-of-r-5471z6srii?utm_source=chatgpt&utm_medium=tool) proved eventual attainment at fixed $r$. [Long and Wang](https://scispace.com/papers/defining-a-phylogenetic-tree-with-the-minimum-number-of-xybng0ce5wcg?utm_source=chatgpt&utm_medium=tool) studied small state caps and the separated-cherry method used in Section 4. [Li and Long](https://scispace.com/papers/an-explicit-o-r-log-r-threshold-for-attaining-the-semple-k5i1j6480ft5?utm_source=chatgpt&utm_medium=tool) gave the estimate $3r+1\le n_r\le\lceil64(r-1)\log_2(r+1)\rceil+3$ and posed the exact value as Conjecture 7.1. We use the at-most convention from their version 1 as recorded in the [source audit](../../publication_scout/opportunities/PS-L065_phylo-critical-leaf-number/STATUS.md).
 
-Partition the m colors into disjoint groups, called palettes. Give each positive-weight vertex one palette, requiring adjacent positive vertices to have different palettes. The outgoing internal edges at a vertex receive distinct colors from its palette. Suppose the total weight assigned to a palette of size j is at most jk and every weight there is at most j. List the outgoing sets consecutively, cycling through the j colors. Edges in each set have distinct colors and no color occurs more than k times. Cutting all edges of a color partitions the taxa into at most k+1 states. Each cut component contains a taxon since no internal vertex loses more than one incident edge and a finite tree must have a leaf. The component states are convex by construction.
+The proposed contribution is simultaneous control of uniqueness and all state counts, including the four-character range. The recovery proof below makes explicit which choices of colors are free during balancing. Priority and the extent of overlap with earlier constructions require further review.
 
-**Lemma 2.** The resulting characters define the original tree T.
+## 2. From an edge coloring to a defining collection
 
-**Proof.** For an internal edge e let Aₑ and Bₑ be the taxon sets of the two incident components after cutting its color, oriented from the root side to the child side. In any competitor T′ where these characters are convex, the two spans are disjoint. Choose once and for all an edge separating them. Write Dₑ for the full side of this witness containing Bₑ. It excludes Aₑ. Other states need not initially be assigned to a particular side.
+Let $I$ be the tree induced by the internal vertices of the binary source tree $T$. Root $I$ at a leaf of $I$, the parent of a pair of taxa called a **cherry**. Orient its edges away from that root. A fork is a vertex with two outgoing internal edges. Every vertex that is not a fork has a pendant taxon. All references to parent, child and direction in the construction concern $I$.
 
-Take consecutive edges e = g→v and f = v→w of colors c and d. They come from distinct palettes. In a downward search one can always reach a taxon avoiding both colors. At a vertex with two internal children their colors are distinct and belong to one palette, so at most one of c and d can intervene. Otherwise one may take a pendant taxon. We obtain
+Partition the colors into two disjoint families. Impose two rules.
 
-- a taxon in Aₑ ∩ A_f from the other child direction at g, taking a root taxon if g is the root,
-- a taxon in Bₑ ∩ A_f from the other child direction at v,
-- a taxon in Bₑ ∩ B_f from below w.
+1. Incident internal edges have distinct colors.
+2. The two outgoing edges at a fork belong to different families.
 
-In the first two cases any internal sibling edge differs from the edge it accompanies and its palette excludes the other forbidden color. Thus the searches avoid both cuts even in their first step.
+For each color delete all its edges and take the taxon sets of the resulting components as states. Every component contains a taxon. Indeed each original internal vertex retains at least two incident edges, so every leaf of a component is an original taxon. Each component is consequently the span of its taxa. These characters are convex on $T$, with load exactly the number of edges of that color.
 
-Two full edge splits of a tree are compatible, so at least one of their four intersections is empty. The three exhibited intersections force D_f to be a strict subset of Dₑ. The uppermost side excludes both root taxa. By nesting all these chosen sides avoid a fixed root taxon and form a laminar family.
+**Lemma 3 (recovery).** Every coloring satisfying the two rules defines $T$.
 
-Every Dₑ contains the full original descendant set by induction from below. It contains the pendant taxa at its child endpoint and the chosen sides of every internal child edge. For two internal siblings, each upper state contains a taxon in the other sibling's branch by descending while avoiding the cut color. Consequently neither chosen side contains the other and laminarity makes them disjoint. For a pendant sibling the same exclusion holds for its single taxon. Starting at the top, no chosen side can now contain a taxon outside its original descendants. This proves equality for every Dₑ. A phylogenetic tree has at most n−3 internal splits, and the full split set determines a binary tree. Hence T′ equals T, including when nonbinary competitors are admitted. ∎
+### 2.1. Witnesses in a competitor
 
-## 3. Paired palettes
+Fix any competitor $T'$ on which all the characters are convex. For each internal edge $e=uv$ of $T$, let $S_e(u)$ and $S_e(v)$ be the states at its ends after cutting the color of $e$. Their spans in $T'$ are disjoint, so some edge separates them. Fix one such witness for each $e$, keeping the choice throughout.
 
-Write H for the number of weight-two vertices and L for the number of weight-one vertices after adding mk−(n−3) isolated dummy vertices of weight one. Work with the induced forest of positive vertices and the dummies. We have 2H+L = mk. Weight-two vertices have degree at most three, and weight-one vertices, called units, have degree at most two. They induce disjoint paths, including isolates. Dummy vertices will be discarded before coloring edges.
+Write $D(u,v)$ for the side of the chosen split containing $S_e(v)$. It excludes $S_e(u)$, and $D(v,u)=X\setminus D(u,v)$. These are full sets of taxa in the competitor. They are not yet known to be the true branch sets. At a common source vertex $v$ the sets $D(v,w)$ for its internal neighbors $w$ will be called its outward sides.
 
-If L = 2 and the units are adjacent, neither is a dummy. There is exactly one degree-two vertex of the unrooted internal tree. Choose a different root cherry whose parent is not adjacent to that vertex. Such a choice exists since a subcubic tree with H degree-three vertices has H+2 leaves, and at this size more than two are available. The weight counts are unchanged and the two units are now nonadjacent.
+We use the elementary compatibility property of full edge splits. For two oriented sides $P,Q$ in a tree, at least one of
+$P\cap Q$, $P\setminus Q$, $Q\setminus P$, $X\setminus(P\cup Q)$
+is empty. Indeed, removing one witnessing edge leaves the other in a single component. The claim also holds if the witnesses coincide.
 
-**Lemma 3.** Suppose a remaining forest of this kind has weight 2pk with p ≥ 4. If it has exactly two units, assume they are nonadjacent. It can be assigned p palettes of size two, with total weight exactly 2k per palette.
+### 2.2. One disjoint pair per fork
 
-**Proof.** For at least four units concatenate their paths in path order and match the first half to the second in order. Matched vertices have distance at least two in the list, so are nonadjacent. With two units use the assumed pair. With zero units no pairing is needed.
+At any internal vertex, for either family, there is a path going down to a taxon using only that family on its internal edges. Take a pendant taxon immediately if possible. Otherwise the vertex is a fork with exactly one outgoing edge of that family. Continue until a pendant taxon is reached.
 
-Identify each pair into a single vertex, suppressing parallel edges. There is no loop. Each vertex of the resulting simple graph represents weight two, and its degree is at most four. The graph has pk vertices. Any nonempty induced subgraph on t vertices lifts to at most 2t vertices in the forest and therefore has at most 2t−1 edges. Its minimum degree is at most three. This proves four-colorability by successive deletion and reverse greedy coloring.
+At a fork $v$ let $e=uv$ be the incoming edge and let $f=vw$ be the unique outgoing edge in the same family. Their colors differ by rule 1. From $u,v,w$ take the paths just described using the *other* family. The taxon reached from $u$ lies in both $S_e(u)$ and $S_f(v)$, since crossing $e$ does not cross a cut of the color of $f$. The taxon reached from $v$ lies in $S_e(v)\cap S_f(v)$. The taxon reached from $w$ lies in $S_e(v)\cap S_f(w)$.
 
-For p = 4 use the [Kierstead–Kostochka equitable four-color theorem](https://scispace.com/papers/every-4-colorable-graph-with-maximum-degree-4-has-an-19u21gl54k?utm_source=chatgpt&utm_medium=tool). For p ≥ 5 use [Hajnal–Szemerédi](https://scispace.com/papers/a-short-proof-of-the-hajnal-szemeredi-theorem-on-equitable-5fmhbo33gw?utm_source=chatgpt&utm_medium=tool) with maximum degree at most p−1. An equitable coloring is a proper coloring whose class sizes differ by at most one. Divisibility forces each class to have size k. Expand the pairs to obtain the required assignment. ∎
+For $P=D(v,u)$ and $Q=D(v,w)$ these three taxa belong respectively to $P\setminus Q$, $X\setminus(P\cup Q)$ and $Q\setminus P$. Compatibility forces $P\cap Q=\varnothing$. In particular,
 
-**Lemma 4 (three pairs).** In a forest of total weight 6k under the degree and two-unit conditions of Lemma 3, three palettes of size two suffice, each of weight 2k.
+$$
+D(v,w)\subseteq D(u,v).
+$$
 
-**Proof outline.** The [complete case analysis](THREE_PAIRS.md) is part of this manuscript. Join the forest components at their leaves to form a tree, preserving the hypotheses. Let A and B be the bipartition classes with weights 4k−b and 2k+b, respectively, where 0 ≤ b ≤ k. The degree bound implies |A| ≤ w(B)+1, forcing w(B) ≥ 2k. Choose a subset S of B of weight b whose neighbors have total weight at most 2k and, when b is odd, miss at least one unit of A. This allows one to put B excluding S in one class, S plus 2k−b nonadjacent weight from A in the second, and the rest of A in the third.
+Only this one incident pair at each fork was needed. No claim about an initial three-way test for every pair is being made.
 
-For the selection, join vertices of B that have a common neighbor. A connected prefix P in this auxiliary graph satisfies
+### 2.3. Avoiding one color
 
-    |N(P)| − w(P) = 1 − ∑ over v in P of (w(v)+1−deg(v)).
+For an oriented internal edge from $u$ to $v$, define the assertion $E(u,v)$ as follows. For each color $x$ other than the color of $uv$, some taxon can be reached in **the source tree** by starting at $u$, crossing $uv$ and continuing along a simple path with no edge of color $x$, such that the taxon belongs to **the competitor side** $D(u,v)$. The taxon may depend on $x$.
 
-The identity follows by counting edges in the tree induced by P and its neighbors. It bounds the cost of taking a prefix up to weight b and filling a deficit of one with a unit. The [appendix](THREE_PAIRS.md) handles the parity restriction by protecting one unit of A, and treats equal bipartition weights separately. In particular, merely knowing the neighbor weight bound is insufficient for an odd target if the available side contains only weight-two vertices.
+First prove $E(u,v)$ for every edge directed downwards, by induction from the bottom. If $v$ has a pendant taxon, that taxon suffices for every $x$. Otherwise let $f=vw$ be the same-family continuation from Section 2.2.
 
-For even m ≥ 6 take p = m/2. Use Lemma 4 when p = 3 and Lemma 3 otherwise, followed by Lemma 2. Without the three-pair lemma the same proof still yields the independent upper bound 7(r−1)+4.
+- If $x$ is different from the color of $f$, take the path provided by $E(v,w)$ and prepend $uv$. Its taxon belongs to $D(v,w)\subseteq D(u,v)$.
+- If $x$ is the color of $f$, follow the other family downwards from $v$. The taxon belongs to $S_e(v)$, hence to $D(u,v)$, and the path from $u$ avoids $x$.
 
-## 4. Odd numbers of characters
+The first step uses the full witness side at $w$. Membership in the original state at $w$ is unnecessary.
 
-Let m ≥ 7 be odd. Take the odd positions of each unit path, numbering from one separately on each path. They form an independent set S of size s ≥ L/2. The complementary units are also independent.
+### 2.4. Propagating the other direction
 
-**Case 1, s ≥ k.** Use k members of S for a palette of size one. The residual weight is (m−1)k, so Lemma 3 or 4 applies unless two adjacent units are left. If L = k+2 there are at most two units outside S. If exactly two, they are nonadjacent. If one, there is a single nontrivial path of two or three vertices. Since L ≥ 5, an isolated unit can be left with the unselected one. If none, all units are isolated. Choose the k members accordingly. The singleton palette contains only units and therefore satisfies Lemma 2.
+Visit vertices from the root down. On reaching $v$, suppose $E(v,w)$ holds for every internal neighbor $w$. The assertion for its children has already been proved. At the root there is no parent.
 
-**Case 2, s < k.** We give a reduction to the already proved even case. Here L ≤ 2k−2 and H ≥ (5k+2)/2. There are H+2 cherries. Two cherry parents are too close for simultaneous deletion if their distance in the internal tree is at most two. For trees this large they cannot be adjacent, and a common neighbor can meet at most two cherry parents. Thus the forbidden pairs form a matching. Select k cherries at pairwise distance at least three.
+For any two such neighbors $w,z$, apply $E(v,w)$ with $x$ the color of $vz$. The taxon supplied is in $D(v,w)$ but also in the state at $v$ for the cut of $vz$, so it lies outside $D(v,z)$. Interchanging $w,z$ proves that neither side contains the other.
 
-Delete one leaf of each selected cherry, suppressing the degree-two vertices, and call the remaining partners marked leaves. The reduced binary tree has n−k leaves and requires m−1 characters. No two marked leaves share a parent, by the distance condition. Apply the even case and give every deleted taxon the same state as its partner in every lifted character. Add one character with the k restored pairs as separate states and all unmarked leaves as a final state. These characters are convex on T.
+If $v$ has a pendant taxon, that taxon is outside every outward side. Compatibility and noncontainment then imply pairwise disjointness. At a fork, Section 2.2 gives one disjoint pair $P,Q$. If the third side $R$ met $P$, compatibility and noncontainment would give $R\cup P=X$, implying $Q\subseteq R$, a contradiction. The same holds with $P,Q$ interchanged. Thus all outward sides are disjoint.
 
-Any competitor restricts on the retained leaves to the reduced tree, since restricting disjoint spans and suppressing degree-two vertices preserves convexity. In that reduced tree the neighbor of each marked leaf lies in the span of the unmarked leaves. Indeed each of the two other branches contains an unmarked leaf. A branch containing only marked leaves would either give a marked sibling or contain a cherry of marked leaves. In the competitor the path joining each marked leaf to its restored partner must avoid this unmarked span. Its partner must therefore attach on the corresponding pendant branch. The k pendant branches are distinct, and no other deleted leaf can attach there by the same reasoning. With degree-two vertices suppressed, this forces precisely the original cherries. The competitor equals T. This completes the argument for m ≥ 6. ∎
+For each child $w$ we now prove $E(w,v)$. After crossing from $w$ to $v$, use a pendant taxon at $v$ if there is one. Otherwise there are two other incident edges of different colors. Choose one, $vz$, whose color differs from the forbidden color $x$, and use $E(v,z)$ with that $x$. The taxon obtained belongs to $D(v,z)$, which is disjoint from $D(v,w)$ and hence contained in $D(w,v)$. The path is simple because it goes into a different branch of a tree. This completes the induction.
 
-The cherry reduction is included to make the proof self-contained. It follows a [known approach](../../publication_scout/opportunities/PS-L065_phylo-critical-leaf-number/findings/F06_general-cherry-induction-reduction/FINDING.md). The [second construction](ODD.md) handles odd m ≥ 9 without deleting leaves.
+### 2.5. Recovering every split
 
-## 5. Five characters with a shared color
+At each vertex the outward sides are now disjoint and every pendant taxon lies outside all of them. Along any simple internal path the corresponding forward sides are therefore nested. Following a path from $u$ through $v$ to a taxon, its last pendant incidence puts that taxon in the last forward side and hence in $D(u,v)$. Apply the same argument in reverse to the other side. Every chosen split equals its true split in $T$.
 
-**Lemma 5.** If 4k < n−3 ≤ 5k and k ≥ 3, the lower bound is attained by five characters.
+A phylogenetic tree on $n$ taxa has at most $n-3$ internal edges, by the degree sum formula. The competitor contains all $n-3$ distinct internal splits of $T$, so it has the same split set. Fix a taxon $t$ and take the side of each split away from $t$. Adjoin the trivial clusters consisting of each singleton other than $t$ and the full set $X\setminus\{t\}$. The resulting clusters are nested or disjoint. Immediate inclusions give the tree rooted at the neighbor of $t$, to which we reattach $t$. Thus $T'=T$. This proves Lemma 3, including nonbinary competitors. ∎
 
-**Argument.** The [complete construction and selection inequalities](FIVE_SHARED.md) form part of this proof. Pad the tree to 5k internal edges by extending a nonroot cherry. Assign one side two ordinary colors and the other side two different ordinary colors. The fifth color can be used on either side. At each vertex in an independent set S, assign it to exactly one outgoing edge. Write w(A), w(B) for the weight totals on the two sides. To have exactly 2k ordinary edges on each side we require
+## 3. Balancing the paths
 
-    |S ∩ A| = w(A)−2k,       |S ∩ B| = w(B)−2k.
+Let $H$ be the number of forks. A degree-three vertex of $I$ is exactly a fork, since the root has degree one. There are $H+2$ cherry parents by the degree sum formula in $I$. There are $W-2H$ vertices with one outgoing edge, including the root. Set
 
-These numbers sum to k. For a balanced enough bipartition the sides can be left unchanged. If w(A) = 3k+Δ exceeds 3k, choose a minimal descendant subtree of signed weight at least Δ+1 and exchange its sides. Only the edge entering that subtree joins equal sides. Prescribe the shared color on this edge, requiring its source to belong to S. Sections 3 and 4 of the [construction](FIVE_SHARED.md) show how to select enough independent vertices on the two sides while meeting this prescription. Assign the remaining ordinary colors in equal numbers. Where two supported heavy vertices are siblings, use opposite ordinary colors.
+$$
+a=\lfloor m/2\rfloor,\qquad b=m-a,\qquad
+L=aq+\lfloor s/2\rfloor,\qquad W-L=bq+\lceil s/2\rceil.
+$$
 
-For reconstruction the issue is a search avoiding color five and an ordinary color x. A heavy vertex with exactly those outgoing colors blocks a downward search. Independence and the sibling rule allow every other search to avoid blocked vertices. When the source of the upper cut itself is blocked, step up one additional edge and descend through the unblocked sibling or take a pendant taxon. The [three starting positions](FIVE_SHARED.md#2-recovery-despite-the-shared-color) therefore still give the three intersections in Lemma 2. Removing the padding retains the required properties. This proves Lemma 5 and completes Theorem 1. ∎
+Use disjoint color families of sizes $a,b$, each at least two. The smaller target is $L$.
 
-### Which parts are independent?
+**Case $H\le L$.** Assign one outgoing edge of each fork to each family. Of the remaining single outgoing edges assign $L-H$ to the first family and $W-L-H$ to the second. Both numbers are nonnegative and their sum is exactly the number of single edges.
 
-The five-character construction does not use the weighted three-class argument. Removing Lemma 5 from this manuscript still gives nᵣ ≤ 5r−1. Removing both Lemmas 4 and 5 leaves nᵣ ≤ 7r−3. Thus the linear order under discussion is independent of the two most involved boundary arguments.
+In either family each vertex has at most one incoming and one outgoing edge of that family. Its edges therefore decompose into directed paths. List these paths in any order and list each path's edges consecutively in path order. Assign the family colors cyclically to that list, continuing the cycle across path boundaries. Two incident edges within a family are consecutive in one path, so they have different colors. Edges in different families automatically have different colors. The two conditions of Lemma 3 hold.
 
-## 6. Consequences and limitations
+The first list has $aq+\lfloor s/2\rfloor$ edges and the second $bq+\lceil s/2\rceil$. The remainders are at most $a$ and $b$ respectively. Each color occurs $q$ or $q+1$ times and exactly $s$ occur $q+1$ times. All colors occur because $q\ge1$. Since each cut component is the span of its state, the edges between different state spans are exactly the deleted edges. Distinct nonempty color classes therefore give distinct characters.
 
-The bound applies when n−3 > 4(r−1). For example, at r = 100 the general guarantee starts at 400 leaves, while the conjecture predicts 301. In this approach only the four-character range 3r+1 ≤ n ≤ 4r−1 remains unresolved. The earlier candidate equalities [n₆ = 19](ARGUMENT.md) and [n₇ = 22](SEVEN.md) use separate computations and recover sharper conclusions for those r. No finite census is needed for Theorem 1.
+This settles **every even $m$**, since then $L=\lfloor W/2\rfloor$ and $2H\le W$. In particular the four-character result never needs a cherry reduction.
 
-The new part to compare most closely against earlier work is the simultaneous use of outgoing color groups, equitable coloring after pairing units, and the state-cap bound. The targeted [literature screen](SOURCES.md) does not certify priority. The proof concerns existence of carefully chosen characters on a known tree. It gives no accuracy guarantee for noisy biological data.
+### A worked example
 
-### Why simply using two pairs of colors stops short
+In the [18-taxon example](examples/equitable_18_r5.json) there are seven forks and nine cherries. The bipartition of the seven forks has sizes two and five. Requiring both outgoing edges of every fork to take colors from one common pair, with adjacent forks assigned opposite pairs, would put at least ten edges into one pair. Its capacity at $r=5$ is only eight. The new construction assigns one outgoing edge of every fork to **each** pair. The two path lists have lengths seven and eight. The [output](results/equitable_18_r5.json) has loads $4,3,4,4$, giving four characters with state counts $5,4,5,5$.
 
-When m = 4, Lemma 2 already suffices for any rooting at a cherry in which the two classes of the positive-vertex tree each have weight at most 2k. Some trees fail this condition for **every** cherry root. To see this, let k = 2ʰ with h ≥ 2. Begin with a perfect binary tree of height h, with 2k−1 vertices. For each missing incidence needed to bring every vertex to degree three, attach a cherry parent with two taxa. There are 2k+1 cherry parents. Now n = 4k+2 and n−3 = 4k−1. Choose any of these cherry parents as the root. The original 2k−1 vertices all have weight two, and all their edges are still present. In their bipartition the k vertices from the bottom level and at least one from two levels above belong to the same side, giving weight at least 2k+2. This obstructs the particular two-pair rule. It does not exclude another defining four-character coloring.
+## 4. When the smaller family is too small
 
-## 7. Verification and disclosures
+**Case $H>L$.** Here $m$ is odd and at least five. Since $L\ge 2q$, we have more than $2q$ cherry parents. We use a separated-cherry reduction, included for completeness. See the [earlier project note](../../publication_scout/opportunities/PS-L065_phylo-critical-leaf-number/findings/F06_general-cherry-induction-reduction/FINDING.md) for its connection to prior work.
 
-The [five-character tests](FIVE_SHARED.md#reproduction-check) include 3,458 generated cases and generated colorings on all rooted shapes with a designated cherry at 18 and 23 leaves. The two exhaustive rooted counts are [10,905](results/five_rooted_3.json) and [676,157](results/five_rooted_4.json). The mixed sample tests the side change on both sides. These are tests of the state intersections and capacity constraints. Exhaustive searches of competing labelled trees were limited to the separate small examples.
+Choose $q$ cherry parents at pairwise distance at least three in $I$. Indeed, for these tree sizes two leaves of $I$ cannot be adjacent, and no vertex is adjacent to three leaves of $I$ as that would give only six taxa in $T$. The pairs of cherry parents at distance two thus form a matching. Taking one representative from each such pair and every other cherry parent gives at least half the cherry parents.
 
-The [test record](PALETTE_TESTS.md) gives generated instances, exhaustive small-tree comparisons against labelled competitors and failing controls. The tests challenge different implications of the proof. They do not certify unbounded quantifiers. This draft is AI-assisted. Human authorship, full-text priority checks and external mathematical review are pending.
+Delete one taxon from each selected cherry and suppress its parent. Call the retained partners marked. Their neighbors in the reduced tree are distinct by the separation condition. The reduced tree has $W-q=(m-1)q+s$ internal edges. Apply the even construction with $m-1$ colors. If $s=m-1$, every load is $q+1$. Otherwise $s$ loads are $q+1$ and the others are $q$.
+
+Lift every reduced character by assigning each deleted taxon its partner's state. Add one character with one state for each restored pair and one state containing all unmarked taxa. The new character has load $q$. Extending a state along the pendant branch to a restored partner preserves disjointness from every other state of that lifted character. For the new character, the paths joining each restored pair are disjoint from one another and from the unmarked span. Equivalently the new color cuts the $q$ selected cherry stems, while all earlier colors cut their corresponding old edges. These cuts are proper and the characters are distinct.
+
+To prove uniqueness, restrict any competitor to the retained taxa by taking their spanning subtree and suppressing degree-two vertices. Disjoint spans for the lifted characters remain disjoint under restriction. Thus the reduced tree is forced. In it the neighbor of each marked leaf belongs to the span of the unmarked leaves. Each of its other two branches contains an unmarked leaf, since a branch containing only marked leaves would either give a marked sibling or contain a cherry of marked leaves.
+
+In the unsuppressed copy of the reduced tree inside the competitor, the path from a marked leaf to its deleted partner must avoid the unmarked span by convexity of the new character. Hence it must attach within the marked leaf's own pendant branch, strictly before the neighbor just described. Each component outside the retained span attaches to it at a single vertex and contains at least one deleted taxon. The $q$ required attachment regions are disjoint and there are only $q$ deleted taxa. Each region therefore gets exactly one attachment, necessarily a single leaf edge. Every subdivision vertex in the retained span needs such an attachment, since the competitor has no degree-two vertices. This forces exactly one subdivision on each marked pendant edge, none elsewhere, and exactly the original cherries and proves Theorem 1. ∎
+
+On the [same 18-taxon tree with $r=4$](examples/equitable_18_r4.json), the requested five characters all have load three. Here $H=7>L=6$, so the [construction](results/equitable_18_r4.json) removes three separated cherry parents before applying the four-character case.
+
+## 5. Sharpness and the critical leaf number
+
+We include the counting and obstruction arguments to specify precisely which lower bounds are being used. These are prior results.
+
+An internal edge is distinguished by a character if its endpoints belong to different state spans. If no character distinguishes an internal edge, contracting it preserves convexity of every character and gives a different phylogenetic tree. Every internal edge must therefore be distinguished. Contracting the disjoint spans of one character to state vertices shows that the edges directly between those vertices form a forest, so at most the load of the character can be distinguished. This gives the counting lower bound $\lceil W/(r-1)\rceil$.
+
+At $n=3r$ this bound is three. Here is the snowflake obstruction used for the lower bound in [Li and Long](https://scispace.com/papers/an-explicit-o-r-log-r-threshold-for-attaining-the-semple-k5i1j6480ft5?utm_source=chatgpt&utm_medium=tool). Join a central vertex to three arm vertices. At each arm attach two rooted binary branches, each containing at least two taxa, for a total of $3r$ taxa. This is possible since $r\ge4$.
+
+Suppose that three characters with at most $r$ states define this tree. Equality in the count forces each to have load $r-1$ and to distinguish exactly that many edges, with no overlap. For each character the forest on its state vertices must be connected. There can be no additional vertices after contracting the state spans, as any remaining branch would end at a leaf outside every span. Thus cutting the distinguished edges gives the character. Incident edges have different distinguishing colors, since an internal vertex in a minimal state span has at least two incident edges within that span.
+
+Name the arms by the colors of the central edges. For distinct colors $i,j$, write $B_{ij}$ for the branch at arm $i$ attached by color $j$. For each unordered pair of colors $\{i,j\}$, move $B_{ij}$ and $B_{ji}$ together to the arm of the third color, retaining each branch's attachment color and all internal colors. The labelled tree changes since the pairing of the six nonempty branches changes.
+
+Fix the cut color $c$ and write $i,j$ for the other colors. In each branch consider the component at its root after cuts inside the branch. Those internal cuts have not changed. In either tree the root pieces of $B_{ic}$ and $B_{jc}$ are isolated from the center by their attachments, those of $B_{ci}$ and $B_{cj}$ are together, and those of $B_{ij}$ and $B_{ji}$ form the other pair. The two pairs exchange locations, leaving the taxon partition unchanged for every cut color. The second tree also realizes all three characters, a contradiction. See the [grouping table and finite check](LOWER.md) for the six-state example.
+
+Consequently $n_r\ge3r+1$. Theorem 1 gives the reverse inequality as explained after Corollary 2. ∎
+
+## 6. Scope and reproducibility
+
+For $r=100$ the proposed threshold is 301 leaves. At 300 leaves the obstruction can require more than three characters. From 301 through 399 leaves every binary tree can be defined by four characters of at most 100 states. At 400 leaves the minimum rises to five.
+
+This result concerns constructing noiseless characters for a **known** tree. It gives no statistical guarantee about reconstructing an unknown biological tree from measured data. The convention is at most $r$ states. The conclusion does not assert that all characters can be required to have exactly $r$ states.
+
+The [constructor and independent split verifier](EQUITABLE_TESTS.md) include reproducible input files, a fixed seed, generated trees and negative controls. A separate [Fitch parsimony check](FOUR_FITCH.md) tests uniqueness against all labelled binary competitors through nine taxa. The proof uses no finite census. The [previous linear-bound draft](LINEAR_BOUND.md) is retained for comparison.
+
+**Status.** This is an AI-assisted proof draft. Internal review focused on the two directions of Lemma 3, the possible loss of information when restricting a competitor, and the odd case at $s=m-1$. Independent external mathematical review, full-text priority checks, authorship and disclosure review are pending. The [sources](SOURCES.md) give coverage and limitations.

@@ -1,12 +1,12 @@
 # Five colors using one shared color
 
-[Manuscript](MANUSCRIPT.md) · [Research log](README.md) · Proof draft, 27 December 2026
+[Manuscript](LINEAR_BOUND.md) · [Research log](README.md) · Proof draft, 27 December 2026
 
 **Claim.** Let k ≥ 3 and 4k < n−3 ≤ 5k. Every binary phylogenetic tree on n leaves admits five defining characters with at most k+1 states each. This is a construction for the five-character range. The general four-character range remains open.
 
 ## 1. Tree and colors
 
-Use the internal tree rooted at a cherry parent as in Section 2 of the [manuscript](MANUSCRIPT.md). Each internal vertex has weight equal to its number of internal children. The positive-weight vertices form a tree. A heavy vertex has weight 2 and degree at most 3, and a light vertex has weight 1 and degree at most 2. The root is light and has degree one. We may assume that the total weight is 5k. If short by j, extend any nonroot cherry by j steps, each time replacing a leaf of the current cherry by a new cherry. Each step adds a positive light vertex to the end of a path. At the end we retain only the colors on the original internal edges. The recovery argument below uses the conditions on the retained coloring itself.
+Use the internal tree rooted at a cherry parent as in Section 2 of the [manuscript](LINEAR_BOUND.md). Each internal vertex has weight equal to its number of internal children. The positive-weight vertices form a tree. A heavy vertex has weight 2 and degree at most 3, and a light vertex has weight 1 and degree at most 2. The root is light and has degree one. We may assume that the total weight is 5k. If short by j, extend any nonroot cherry by j steps, each time replacing a leaf of the current cherry by a new cherry. Each step adds a positive light vertex to the end of a path. At the end we retain only the colors on the original internal edges. The recovery argument below uses the conditions on the retained coloring itself.
 
 Assign each positive vertex a side A or B. Each side has its own ordinary colors, 1 and 2 for A, 3 and 4 for B. A set S of positive vertices, called the support, must be independent. Give one outgoing internal edge at each support vertex color 5. All other outgoing internal edges receive ordinary colors of their source side. We require the following.
 

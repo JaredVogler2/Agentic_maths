@@ -2,31 +2,41 @@
 
 [All problems](../README.md) · [Progress log](#progress-log) · [Sources](SOURCES.md) · [Parent project PS-L065](../../publication_scout/opportunities/PS-L065_phylo-critical-leaf-number/README.md) · [Reproduce](REPRODUCE.md)
 
-**Evolutionary biology** · Computational follow-up · 27 December 2026
+**Evolutionary biology** · Proof draft and internal checks · 27 December 2026
 
 ## Research question
 
-How many leaves suffice for every binary tree to attain the minimum character count for a given state cap r? The original six-state question follows.
+Is 3r+1 the exact threshold for every binary tree to attain the minimum number of convex characters with at most r states each, for r ≥ 4?
 
 Can every unrooted binary tree with n ≥ 19 leaves be uniquely specified by just ⌈(n−3)/5⌉ convex characters using at most six states each? A character groups leaves so the connecting subtrees of different states are disjoint. This is the r = 6 case of [Li and Long's conjecture](https://scispace.com/papers/an-explicit-o-r-log-r-threshold-for-attaining-the-semple-k5i1j6480ft5?utm_source=chatgpt&utm_medium=tool) about how much character information suffices in principle.
 
-**Current result.** Proposed 3r+1 ≤ nᵣ ≤ 4r for r ≥ 4, with a construction for every tree requiring at least five characters.
+**Current result.** The [working manuscript](MANUSCRIPT.md) proposes **nᵣ = 3r+1 for all r ≥ 4**. If confirmed, this settles Li and Long's Conjecture 7.1, including n₆ = 19 and n₇ = 22. The stronger construction lets the user specify any number of characters from four through n−3. Their state counts differ by at most one. It describes a known tree with ideal characters. It provides no guarantee for inference from measured data.
+
+[Run the construction](EQUITABLE_TESTS.md) · [Check competitors](FOUR_FITCH.md) · [Earlier bound](LINEAR_BOUND.md) · [Review record](../records/README.md)
 
 ## Next test
 
-Investigate the four-character interval 3r+1 through 4r−1. Check the shared-color argument independently and compare its reconstruction step to the primary literature.
+Seek an external proof review of Lemma 3 and the separated-cherry reduction. Compare the path construction with earlier four-character proofs and check for newer versions of the conjecture.
 
 ## Progress log
 
+### 2026-12-27 · Four characters and the proposed exact threshold
+
+The earlier proof left the entire interval 3r+1 through 4r−1 open in general. The [new proof](MANUSCRIPT.md) gives each of the two branches at a fork a color from a different family. Inside each family, colors cycle along paths. One disjoint pair of branch sets at a fork starts the argument that every competing tree must have all the original splits. An odd number of characters sometimes requires first removing one leaf from each of several separated cherries.
+
+For example, the [18-leaf tree](examples/equitable_18_r5.json) that exceeds the old rule's capacity now has a description with [5, 4, 5 and 5 states](results/equitable_18_r5.json). Lowering the cap to four gives [five characters with four states each](results/equitable_18_r4.json). The first uses the path construction directly and the second uses the cherry reduction.
+
+The [split check](EQUITABLE_TESTS.md) recovered 563,309 internal splits across 27,231 trials. A [separate parsimony calculation](FOUR_FITCH.md) found a unique binary topology for each of 1,392 small colorings. Internal proof review checked the distinction between a path in the source tree and membership in a competitor's split, and how to rule out unresolved competitors. The evidence remains subject to external verification and [priority review](SOURCES.md). Earlier entries below record the conclusions at their respective stages.
+
 ### 2026-12-27 · Sharing one color across both sides
 
-The [revised manuscript](MANUSCRIPT.md) lowers the candidate upper bound from 5r−1 to 4r. The [five-character proof](FIVE_SHARED.md) assigns four ordinary colors to two sides of the tree and uses a fifth to balance the counts. If the original sides are too unequal, it changes sides on one subtree. Separate proof review examined the exceptional upward search and the component selection inequalities.
+The [revised manuscript](LINEAR_BOUND.md) lowers the candidate upper bound from 5r−1 to 4r. The [five-character proof](FIVE_SHARED.md) assigns four ordinary colors to two sides of the tree and uses a fifth to balance the counts. If the original sides are too unequal, it changes sides on one subtree. Separate proof review examined the exceptional upward search and the component selection inequalities.
 
 The [3,458 generated tests](results/five_shared.json) include both types of side change. All [10,905](results/five_rooted_3.json) and [676,157](results/five_rooted_4.json) shapes at 18 and 23 leaves with a designated root cherry passed their load and intersection checks. These counts concern rooted shapes. A family in Section 6 shows why the two-pair rule alone cannot settle four characters. External review, priority and the general exact conjecture remain open.
 
 ### 2026-12-27 · A general linear bound and a first manuscript
 
-The [draft](MANUSCRIPT.md) gives the minimum character count whenever six or more characters are required. A shorter argument already suffices for eight or more. The [three-pair lemma](THREE_PAIRS.md) handles the boundary of six and seven. The general interval still open in this approach is 3r+1 through 5r−2 leaves. The lower bound is due to Li and Long.
+The [draft](LINEAR_BOUND.md) gives the minimum character count whenever six or more characters are required. A shorter argument already suffices for eight or more. The [three-pair lemma](THREE_PAIRS.md) handles the boundary of six and seven. The general interval still open in this approach is 3r+1 through 5r−2 leaves. The lower bound is due to Li and Long.
 
 A [second construction for odd counts](ODD.md) and [verification log](PALETTE_TESTS.md) record 11,770 generated instances, 301 comparisons of character systems against exhaustive sets of small labelled competitors, and a separate recursion for the load lemma. A negative control located a root choice that forces adjacent unit vertices together. Rerooting fixes the obstruction. See [prior art](SOURCES.md) for the comparison and unresolved overlaps. These are internal reviews of a theorem draft.
 

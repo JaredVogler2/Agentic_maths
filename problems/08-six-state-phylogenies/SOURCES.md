@@ -29,7 +29,7 @@ A second SciSpace search on 27 December 2026 asked whether Conjecture 7.1 had be
 
 ## Literature comparison · 27 December 2026
 
-The [manuscript](MANUSCRIPT.md) asks whether the asymptotic threshold can be made linear. This is distinct from identifying every threshold exactly. We searched SciSpace for the following questions. The year and order filters in one search were intended to surface new preprints and also returned unrelated results.
+The [earlier manuscript](LINEAR_BOUND.md) asks whether the asymptotic threshold can be made linear. This is distinct from identifying every threshold exactly. We searched SciSpace for the following questions. The year and order filters in one search were intended to surface new preprints and also returned unrelated results.
 
 - What are the best exact and asymptotic critical leaf number upper bounds for defining a phylogenetic tree using the minimum possible number of r-state characters, including the conjecture of Li and Long 3r+1?
 - Has anyone proved a linear upper bound or the exact 3r+1 conjecture of Li and Long on defining trees using a minimum number of convex r-state characters? year:2026 sort:newest
@@ -64,3 +64,22 @@ The [five-character construction](FIVE_SHARED.md) prescribes a cap on the number
 | [Kierstead and Kostochka](https://scispace.com/papers/every-4-colorable-graph-with-maximum-degree-4-has-an-19u21gl54k?utm_source=chatgpt&utm_medium=tool) | 10.1002/JGT.20630 | The degree-four equitable coloring result in the larger-character case |
 
 The indexed records were screened for similar results, including queries about edge-coloring conditions and the conjectured critical leaf number. No priority conclusion follows. Track later preprint versions, particularly those discussing four or five characters, before submission.
+
+## Exact threshold and equitable state counts · 27 December 2026
+
+The [new draft](MANUSCRIPT.md) addresses the full range of state caps r ≥ 4. The prior [source audit](../../publication_scout/opportunities/PS-L065_phylo-critical-leaf-number/STATUS.md) records the at-most-r definition and Conjecture 7.1 in [Li and Long, version 1](https://arxiv.org/abs/2606.06905v1). The snowflake obstruction at 3r and the counting bound are prior results. Recheck later versions before submission.
+
+Three additional SciSpace queries returned 20 records each, with possible overlap. We screened titles and available abstract material for the exact threshold, the method and the stronger balanced conclusion.
+
+- Has the conjecture of Li and Long on the exact critical leaf number 3r+1 for attaining the Semple–Steel bound with convex r-state characters been proved for arbitrary r?
+- Which papers construct four convex characters defining a binary phylogenetic tree by decomposing edges into paths and balancing the number of states in each character?
+- Which works on phylogenetic trees use internal edge colourings, partitions of paths, and partial splits to give minimum size collections of convex characters with a fixed bound on the number of states?
+
+| Comparison | What matters for the new draft |
+|---|---|
+| [Huber, Moulton and Steel](https://scispace.com/papers/four-characters-suffice-to-convexly-define-a-phylogenetic-2xhs08q6hv?utm_source=chatgpt&utm_medium=tool) | Four characters with unrestricted states are known. Compare their edge-color choices and uniqueness proof with Lemma 3. Check whether those choices already permit the balanced loads of Section 3. |
+| [Bordewich and Semple](https://scispace.com/papers/defining-a-phylogenetic-tree-with-the-minimum-number-of-r-5471z6srii?utm_source=chatgpt&utm_medium=tool) | Eventual attainment for each fixed cap and earlier small-state results are prior work. Compare quantitative ranges. |
+| [Long and Wang](https://scispace.com/papers/defining-a-phylogenetic-tree-with-the-minimum-number-of-xybng0ce5wcg?utm_source=chatgpt&utm_medium=tool) | Check the precise cherry extension hypotheses and state convention. No priority is claimed for the reduction itself. |
+| [Li and Long](https://scispace.com/papers/an-explicit-o-r-log-r-threshold-for-attaining-the-semple-k5i1j6480ft5?utm_source=chatgpt&utm_medium=tool) | The contribution to check is the upper bound at 3r+1 and the equitable construction for each requested m. The new argument uses paths and compatible full splits without an equitable graph coloring theorem. |
+
+No screened record identified a general proof of the exact formula or the stronger theorem. The search is limited to indexed records and available excerpts. No exhaustive full-text, patent or citation search was completed. A different description of the same construction, or an implication of a prior proof, could change the novelty assessment.

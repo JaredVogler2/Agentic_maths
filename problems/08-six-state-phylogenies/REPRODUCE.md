@@ -2,6 +2,8 @@
 
 [Problem](README.md) · [Sources](SOURCES.md)
 
+For the general threshold and the latest manuscript, see [construction and verification](EQUITABLE_TESTS.md) and the [parsimony check](FOUR_FITCH.md). The pilot below reproduces the original shape counts.
+
 Use Python 3.12 with assertions enabled. Run these commands from this problem folder. The output is compared with the saved results.
 
 ```bash
