@@ -297,10 +297,10 @@
       "topic": "Evolutionary biology",
       "question": "Are six-state characters sufficient from 19 leaves?",
       "origin": "PS-L065",
-      "review_type": "computer-assisted proof draft",
-      "update": "11,542,983 shapes passed at 19–28 leaves. Proof draft for all larger sizes",
-      "status": "Audit proof",
-      "next_test": "Independently review the enumeration, uniqueness check, six-color construction and five-pair lifting proof. Check the original lower bound, definitions and recent literature before claiming the threshold.",
+      "review_type": "internal audit and proof draft",
+      "update": "Independent split proof for all 11,542,983 shapes. A new reduction needs only 206,993 bases",
+      "status": "Review threshold proof",
+      "next_test": "Review the five-color case analysis, the proof for larger trees and the source definitions independently. Check recent literature for priority before presenting this as a resolution.",
       "sources": [
         "https://scispace.com/papers/an-explicit-o-r-log-r-threshold-for-attaining-the-semple-k5i1j6480ft5?utm_source=chatgpt&utm_medium=tool",
         "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L065_phylo-critical-leaf-number/STATUS.md",
@@ -309,33 +309,39 @@
         "https://scispace.com/papers/defining-a-phylogenetic-tree-with-the-minimum-number-of-r-5471z6srii?utm_source=chatgpt&utm_medium=tool"
       ],
       "outputs": [
-        "problems/08-six-state-phylogenies/results/tree_counts.txt",
         "problems/08-six-state-phylogenies/results/census.sha256",
         "problems/08-six-state-phylogenies/results/census.txt",
         "problems/08-six-state-phylogenies/results/check.txt",
+        "problems/08-six-state-phylogenies/results/closure.txt",
         "problems/08-six-state-phylogenies/results/clusters.txt",
         "problems/08-six-state-phylogenies/results/count_window.txt",
         "problems/08-six-state-phylogenies/results/dissymmetry.txt",
         "problems/08-six-state-phylogenies/results/extend.txt",
+        "problems/08-six-state-phylogenies/results/five.txt",
         "problems/08-six-state-phylogenies/results/second.txt",
         "problems/08-six-state-phylogenies/results/separated.txt",
         "problems/08-six-state-phylogenies/results/six.txt",
+        "problems/08-six-state-phylogenies/results/snowflake.txt",
+        "problems/08-six-state-phylogenies/results/tree_counts.txt",
         "problems/08-six-state-phylogenies/results/verified_window.txt"
       ],
       "details": "problems/08-six-state-phylogenies/README.md",
       "literature": "problems/08-six-state-phylogenies/SOURCES.md",
       "scripts": [
-        "problems/08-six-state-phylogenies/scripts/tree_counts.py",
         "problems/08-six-state-phylogenies/scripts/census.cpp",
         "problems/08-six-state-phylogenies/scripts/check_trees.py",
+        "problems/08-six-state-phylogenies/scripts/closure.cpp",
         "problems/08-six-state-phylogenies/scripts/clusters.py",
         "problems/08-six-state-phylogenies/scripts/count_window.py",
         "problems/08-six-state-phylogenies/scripts/dissymmetry.py",
         "problems/08-six-state-phylogenies/scripts/extend.py",
+        "problems/08-six-state-phylogenies/scripts/five.py",
         "problems/08-six-state-phylogenies/scripts/insert.cpp",
         "problems/08-six-state-phylogenies/scripts/second.cpp",
         "problems/08-six-state-phylogenies/scripts/separated.py",
-        "problems/08-six-state-phylogenies/scripts/six.py"
+        "problems/08-six-state-phylogenies/scripts/six.py",
+        "problems/08-six-state-phylogenies/scripts/snowflake.py",
+        "problems/08-six-state-phylogenies/scripts/tree_counts.py"
       ],
       "reproduction": "problems/08-six-state-phylogenies/REPRODUCE.md",
       "progress": [
@@ -348,19 +354,32 @@
           "date": "2026-12-27",
           "stage": "follow-up",
           "summary": "11,542,983 shapes passed at 19–28 leaves. Proof draft for all larger sizes"
+        },
+        {
+          "date": "2026-12-27",
+          "stage": "independent methods and proof audit",
+          "summary": "Independent split proof for all 11,542,983 shapes. A new reduction needs only 206,993 bases"
         }
       ],
-      "proof": "problems/08-six-state-phylogenies/ARGUMENT.md"
+      "proof": "problems/08-six-state-phylogenies/ARGUMENT.md",
+      "proof_notes": [
+        "problems/08-six-state-phylogenies/ARGUMENT.md",
+        "problems/08-six-state-phylogenies/CLOSURE.md",
+        "problems/08-six-state-phylogenies/FIVE.md",
+        "problems/08-six-state-phylogenies/LOWER.md",
+        "problems/08-six-state-phylogenies/SEPARATED.md",
+        "problems/08-six-state-phylogenies/SIX.md"
+      ]
     },
     {
       "key": "designs",
       "topic": "Computational statistics",
       "question": "Can four five-stage searches be closed?",
       "origin": "PS-L066",
-      "review_type": "computational follow-up",
-      "update": "Terminal sizes 69 and 72 bounded exactly. Four improved feasible designs",
-      "status": "Close expected sizes",
-      "next_test": "Audit the exclusion proof independently. Use the verified incumbents and terminal bounds to prune exhaustive searches for the four expected-size minima.",
+      "review_type": "internal audit and proof draft",
+      "update": "Candidate optima for all four outstanding rows. The 69-person design improves to 47.737572 expected",
+      "status": "Audit enumerations",
+      "next_test": "Reconcile the exact class C assumptions and transcriptions with the original supplement. Independently audit the pruning and the unbounded-horizon argument.",
       "sources": [
         "https://doi.org/10.1080/10618600.2025.2612633",
         "https://doi.org/10.6084/m9.figshare.31062046.v1",
@@ -368,14 +387,27 @@
         "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L066_k-stage-phase2-designs/work/A1_exact_bnb/timeouts_C.jsonl"
       ],
       "outputs": [
+        "problems/09-five-stage-designs/results/cutoffs.txt",
         "problems/09-five-stage-designs/results/exact_check.txt",
-        "problems/09-five-stage-designs/results/search.txt"
+        "problems/09-five-stage-designs/results/extra.txt",
+        "problems/09-five-stage-designs/results/frontier.txt",
+        "problems/09-five-stage-designs/results/multipliers.txt",
+        "problems/09-five-stage-designs/results/schedules.txt",
+        "problems/09-five-stage-designs/results/search.txt",
+        "problems/09-five-stage-designs/results/sweep.txt",
+        "problems/09-five-stage-designs/results/tail_en.txt"
       ],
       "details": "problems/09-five-stage-designs/README.md",
       "literature": "problems/09-five-stage-designs/SOURCES.md",
       "scripts": [
+        "problems/09-five-stage-designs/scripts/cutoffs.cpp",
+        "problems/09-five-stage-designs/scripts/enumerate.cpp",
         "problems/09-five-stage-designs/scripts/exact_check.py",
-        "problems/09-five-stage-designs/scripts/find_witnesses.cpp"
+        "problems/09-five-stage-designs/scripts/find_witnesses.cpp",
+        "problems/09-five-stage-designs/scripts/frontier.py",
+        "problems/09-five-stage-designs/scripts/schedules.cpp",
+        "problems/09-five-stage-designs/scripts/sweep.py",
+        "problems/09-five-stage-designs/scripts/tail_en.py"
       ],
       "reproduction": null,
       "progress": [
@@ -388,7 +420,18 @@
           "date": "2026-12-27",
           "stage": "follow-up",
           "summary": "Terminal sizes 69 and 72 bounded exactly. Four improved feasible designs"
+        },
+        {
+          "date": "2026-12-27",
+          "stage": "independent methods and proof audit",
+          "summary": "Candidate optima for all four outstanding rows. The 69-person design improves to 47.737572 expected"
         }
+      ],
+      "proof": "problems/09-five-stage-designs/ENUMERATION.md",
+      "proof_notes": [
+        "problems/09-five-stage-designs/EN0.md",
+        "problems/09-five-stage-designs/ENUMERATION.md",
+        "problems/09-five-stage-designs/FRONTIER.md"
       ]
     },
     {
@@ -433,10 +476,10 @@
       "topic": "Solid-state chemistry",
       "question": "Can an unrestricted crystal grid be certified?",
       "origin": "PS-L081",
-      "review_type": "computational follow-up",
-      "update": "Interval certificate for the specified 512-site P1 grid",
-      "status": "Review certificate",
-      "next_test": "Independently audit the Fourier bound, energy conventions and interval implementation. Test generalization to other cells only after confirming the model match.",
+      "review_type": "internal audit and proof draft",
+      "update": "Verified 8³ energy gap above 0.35902 eV under the fixed model. Bounds for 12³ and 16³",
+      "status": "Tighten larger cells",
+      "next_test": "Check physical conventions and the packing proof independently. Seek tighter local constraints or a better feasible arrangement on 12³ and 16³.",
       "sources": [
         "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L081_certified-crystal-structure-prediction/STATUS.md",
         "https://doi.org/10.1038/s41586-023-06071-y",
@@ -444,18 +487,36 @@
         "https://scispace.com/papers/crystal-structure-prediction-using-graph-neural-l0469xw4wsr5?utm_source=chatgpt&utm_medium=tool"
       ],
       "outputs": [
+        "problems/11-crystal-grid/results/cell2.json",
+        "problems/11-crystal-grid/results/cell3.json",
+        "problems/11-crystal-grid/results/cell4.json",
         "problems/11-crystal-grid/results/check.txt",
+        "problems/11-crystal-grid/results/direct_energy.txt",
         "problems/11-crystal-grid/results/dual.json",
-        "problems/11-crystal-grid/results/pair_relaxation.txt"
+        "problems/11-crystal-grid/results/gap.json",
+        "problems/11-crystal-grid/results/gap.txt",
+        "problems/11-crystal-grid/results/independent.txt",
+        "problems/11-crystal-grid/results/pair_relaxation.txt",
+        "problems/11-crystal-grid/results/recheck.txt",
+        "problems/11-crystal-grid/results/search2.txt",
+        "problems/11-crystal-grid/results/search3.txt",
+        "problems/11-crystal-grid/results/search4.txt",
+        "problems/11-crystal-grid/results/verified2.txt",
+        "problems/11-crystal-grid/results/verified3.txt",
+        "problems/11-crystal-grid/results/verified4.txt"
       ],
       "details": "problems/11-crystal-grid/README.md",
       "literature": "problems/11-crystal-grid/SOURCES.md",
       "scripts": [
+        "problems/11-crystal-grid/scripts/direct_energy.py",
+        "problems/11-crystal-grid/scripts/independent.py",
         "problems/11-crystal-grid/scripts/pair_relaxation.py",
+        "problems/11-crystal-grid/scripts/search_cells.py",
+        "problems/11-crystal-grid/scripts/search_gap.py",
         "problems/11-crystal-grid/scripts/verify_grid.py"
       ],
       "reproduction": null,
-      "proof": "problems/11-crystal-grid/PROOF.md",
+      "proof": "problems/11-crystal-grid/AUDIT.md",
       "progress": [
         {
           "date": "2026-12-27",
@@ -466,7 +527,17 @@
           "date": "2026-12-27",
           "stage": "follow-up",
           "summary": "Interval certificate for the specified 512-site P1 grid"
+        },
+        {
+          "date": "2026-12-27",
+          "stage": "independent methods and proof audit",
+          "summary": "Verified 8³ energy gap above 0.35902 eV under the fixed model. Bounds for 12³ and 16³"
         }
+      ],
+      "proof_notes": [
+        "problems/11-crystal-grid/AUDIT.md",
+        "problems/11-crystal-grid/GAP.md",
+        "problems/11-crystal-grid/PROOF.md"
       ]
     },
     {
@@ -474,10 +545,10 @@
       "topic": "Chemical graph theory",
       "question": "What remains of a fullerene lower bound?",
       "origin": "PS-L077",
-      "review_type": "computational follow-up",
-      "update": "5,769,740 generated graphs checked through 114 vertices",
-      "status": "Check completeness",
-      "next_test": "Check the original conjecture, independently enumerate C114 and seek structural arguments for larger sizes. The sweep does not settle the all-size question.",
+      "review_type": "internal audit and proof draft",
+      "update": "16,949,099 covers checked through 126 vertices. Two generators agree at 114",
+      "status": "Test structural bound",
+      "next_test": "Check the original statement and the modified-leapfrog proof against prior work. Verify more orders independently, widen the search representation for 128 vertices and seek a proof or counterexample outside this family.",
       "sources": [
         "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L077_fullerene-clar-lower-bound/STATUS.md",
         "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L077_fullerene-clar-lower-bound/literature/CWY_STATEMENT_RECHECK_2026-10-05.md",
@@ -485,15 +556,29 @@
         "https://scispace.com/papers/clar-chains-and-a-counterexample-nyqzzx9bow?utm_source=chatgpt&utm_medium=tool"
       ],
       "outputs": [
+        "problems/12-fullerene-clar-bound/results/census114.txt",
         "problems/12-fullerene-clar-bound/results/clar_polynomial.txt",
-        "problems/12-fullerene-clar-bound/results/clar_sweep.txt"
+        "problems/12-fullerene-clar-bound/results/clar_sweep.txt",
+        "problems/12-fullerene-clar-bound/results/covers.txt",
+        "problems/12-fullerene-clar-bound/results/flip.txt",
+        "problems/12-fullerene-clar-bound/results/flip_inputs.json",
+        "problems/12-fullerene-clar-bound/results/fullgen_covers.txt",
+        "problems/12-fullerene-clar-bound/results/negative.txt"
       ],
       "details": "problems/12-fullerene-clar-bound/README.md",
       "literature": "problems/12-fullerene-clar-bound/SOURCES.md",
       "scripts": [
+        "problems/12-fullerene-clar-bound/scripts/canonical114.cpp",
+        "problems/12-fullerene-clar-bound/scripts/census114.sh",
+        "problems/12-fullerene-clar-bound/scripts/check_cover.cpp",
         "problems/12-fullerene-clar-bound/scripts/clar_polynomial.py",
         "problems/12-fullerene-clar-bound/scripts/clar_sweep.cpp",
-        "problems/12-fullerene-clar-bound/scripts/clar_sweep.sh"
+        "problems/12-fullerene-clar-bound/scripts/clar_sweep.sh",
+        "problems/12-fullerene-clar-bound/scripts/emit.cpp",
+        "problems/12-fullerene-clar-bound/scripts/flip.py",
+        "problems/12-fullerene-clar-bound/scripts/negative.py",
+        "problems/12-fullerene-clar-bound/scripts/test_canonical114.cpp",
+        "problems/12-fullerene-clar-bound/scripts/verify_census.sh"
       ],
       "reproduction": null,
       "progress": [
@@ -506,7 +591,18 @@
           "date": "2026-12-27",
           "stage": "follow-up",
           "summary": "5,769,740 generated graphs checked through 114 vertices"
+        },
+        {
+          "date": "2026-12-27",
+          "stage": "independent methods and proof audit",
+          "summary": "16,949,099 covers checked through 126 vertices. Two generators agree at 114"
         }
+      ],
+      "proof": "problems/12-fullerene-clar-bound/FLIPS.md",
+      "proof_notes": [
+        "problems/12-fullerene-clar-bound/CENSUS114.md",
+        "problems/12-fullerene-clar-bound/COVERS.md",
+        "problems/12-fullerene-clar-bound/FLIPS.md"
       ]
     }
   ],

@@ -157,4 +157,5 @@ int main(int argc, char** argv) {
     }
     assert(total && !ferror(stdin));
     printf("%d %d %d %llu\n",n,g.target,total,peak);
+    return 0;
 }

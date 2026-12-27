@@ -8,13 +8,21 @@
 
 Does the proposed lower bound on disjoint resonant hexagons hold beyond the known small exceptions? Identifying an exact range would clarify which carbon-cage structures the bound describes.
 
-**Current result.** 5,769,740 generated graphs checked through 114 vertices.
+**Current result.** 16,949,099 covers checked through 126 vertices. Two generators agree at 114.
 
 ## Next test
 
-Check the original conjecture, independently enumerate C114 and seek structural arguments for larger sizes. The sweep does not settle the all-size question.
+Check the original statement and the modified-leapfrog proof against prior work. Verify more orders independently, widen the search representation for 128 vertices and seek a proof or counterexample outside this family.
 
 ## Progress log
+
+### 2026-12-27 · Separate verifier, two generators and a structural result
+
+All **16,949,099** generated records at even orders 82–126 passed a [standalone witness checker](COVERS.md). This adds 11,179,359 records at orders 116–126. The [log](results/covers.txt) gives the graph count and graph and certificate digests at every order. A check on the second C₁₁₄ stream also passed and four corrupted inputs were rejected.
+
+We compared [two complete C₁₁₄ enumerations](CENSUS114.md). Their 1,008,444 distinct maps agreed byte for byte after canonicalization. This addresses the single-generator concern at that order. Other orders depend on buckygen, and shared omissions have not been excluded.
+
+A [new proof draft](FLIPS.md) constructs a lower bound for leapfrogs modified by selected diagonal flips between distinct pentagons. It implies the target throughout that family at **180 vertices and above**. A [separate implementation](scripts/flip.py) checked [18 examples](results/flip.txt). The class does not cover arbitrary fullerenes. The general question beyond the known small exceptions, the original statement's qualifications and novelty remain open.
 
 ### 2026-12-27 — Independent Clar search through 114 vertices
 

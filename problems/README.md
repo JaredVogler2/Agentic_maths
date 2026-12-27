@@ -2,6 +2,10 @@
 
 [Browse 78 established projects by field](PORTFOLIO.md) · [Research hub](../publication_scout/README.md) · [New problem template](TEMPLATE.md) · [JSON index](index.json)
 
+## Research review
+
+The latest internal audits cover 08, 11, 09 and 12. Their proof drafts and numerical results await external review.
+
 ## Cross-disciplinary questions
 
 Each folder includes the question, a dated progress log, evidence, limitations, code and the next test. The 27 December follow-up separates computational checks from broader claims that remain open. Project links connect narrower follow-ups to their longer research histories.
@@ -15,11 +19,11 @@ Each folder includes the question, a dated progress log, evidence, limitations, 
 | [05 · Time-series classifier selection](05-classifier-selection/README.md) | Three fixed splits beat adaptive stopping in 95 of 100 reorderings | Match compute |
 | [06 · Scheduling benchmark durations](06-scheduling-durations/README.md) | 150-task schedule attains 195.12 minutes under explicit rules | Confirm semantics |
 | [07 · Battery terminal value](07-battery-terminal-value/README.md) | W7 loss persisted across the equal-charge extension range | Re-optimize |
-| [08 · Six-state phylogenetic trees](08-six-state-phylogenies/README.md) | 11,542,983 shapes passed at 19–28 leaves. Proof draft for all larger sizes | Audit proof |
-| [09 · Five-stage futility designs](09-five-stage-designs/README.md) | Terminal sizes 69 and 72 bounded exactly. Four improved feasible designs | Close expected sizes |
+| [08 · Six-state phylogenetic trees](08-six-state-phylogenies/README.md) | Independent split proof for all 11,542,983 shapes. A new reduction needs only 206,993 bases | Review threshold proof |
+| [09 · Five-stage futility designs](09-five-stage-designs/README.md) | Candidate optima for all four outstanding rows. The 69-person design improves to 47.737572 expected | Audit enumerations |
 | [10 · Neural operators on real systems](10-neural-operator-transfer/README.md) | Real-test data identified in all training regimes. Five-system comparison complete | Get simulation scores |
-| [11 · Crystal grid optimization](11-crystal-grid/README.md) | Interval certificate for the specified 512-site P1 grid | Review certificate |
-| [12 · Fullerene Clar numbers](12-fullerene-clar-bound/README.md) | 5,769,740 generated graphs checked through 114 vertices | Check completeness |
+| [11 · Crystal grid optimization](11-crystal-grid/README.md) | Verified 8³ energy gap above 0.35902 eV under the fixed model. Bounds for 12³ and 16³ | Tighten larger cells |
+| [12 · Fullerene Clar numbers](12-fullerene-clar-bound/README.md) | 16,949,099 covers checked through 126 vertices. Two generators agree at 114 | Test structural bound |
 
 ## Working on a problem
 
