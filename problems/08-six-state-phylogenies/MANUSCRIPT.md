@@ -5,7 +5,7 @@
 
 ## Abstract
 
-A binary phylogenetic tree with n leaves requires at least ⌈(n−3)/(r−1)⌉ convex characters with at most r states to define it. Let nᵣ denote the smallest leaf count from which every such tree attains that bound. We give a construction attaining the bound whenever the required number of characters is at least six. Together with the known obstruction, this yields 3r+1 ≤ nᵣ ≤ 5(r−1)+4 for r ≥ 4. The argument groups outgoing edges at each vertex, balances the group loads by equitable vertex coloring, and uses three intersections of state pairs to force the original tree. A separate three-class allocation lemma handles six or seven required characters. The proof is independent of the earlier six- and seven-state enumerations.
+A binary phylogenetic tree with n leaves requires at least ⌈(n−3)/(r−1)⌉ convex characters with at most r states to define it. Let nᵣ denote the smallest leaf count from which every such tree attains that bound. We give a construction attaining the bound whenever the required number of characters is at least five. Together with the known obstruction, this yields 3r+1 ≤ nᵣ ≤ 4r for r ≥ 4. The argument groups outgoing edges at each vertex, balances the group loads by equitable vertex coloring, and uses three intersections of state pairs to force the original tree. A separate three-class allocation lemma handles six or seven required characters. For five characters one color is shared between the two sides of a tree, with a controlled exception to alternation across one edge. The proof is independent of the earlier six- and seven-state enumerations.
 
 ## 1. Question and previous work
 
@@ -19,7 +19,7 @@ An internal edge must be distinguished by some character, with its endpoints lyi
 
 Li and Long use equitable coloring on a conflict graph built from a linked quartet certificate. Their degree bound grows logarithmically with the number of edges. We instead group siblings before assigning individual edge colors. In the paired construction, identifying two nonadjacent unit vertices produces a graph of maximum degree at most four, independently of the tree size. We prove uniqueness directly from the partial splits induced by the cuts.
 
-**Theorem 1.** For k ≥ 3 and m ≥ 6 every binary X-tree admits m defining characters with at most k+1 states each. Consequently nᵣ ≤ 5(r−1)+4. The lower bound 3r+1 is prior work, also recovered in the [obstruction note](LOWER.md). The two estimates imply nᵣ = Θ(r).
+**Theorem 1.** For k ≥ 3 and m ≥ 5 every binary X-tree admits m defining characters with at most k+1 states each. Consequently nᵣ ≤ 4r. The lower bound 3r+1 is prior work, also recovered in the [obstruction note](LOWER.md). The two estimates imply nᵣ = Θ(r).
 
 ## 2. Grouping colors and recovering the tree
 
@@ -79,16 +79,38 @@ Let m ≥ 7 be odd. Take the odd positions of each unit path, numbering from one
 
 Delete one leaf of each selected cherry, suppressing the degree-two vertices, and call the remaining partners marked leaves. The reduced binary tree has n−k leaves and requires m−1 characters. No two marked leaves share a parent, by the distance condition. Apply the even case and give every deleted taxon the same state as its partner in every lifted character. Add one character with the k restored pairs as separate states and all unmarked leaves as a final state. These characters are convex on T.
 
-Any competitor restricts on the retained leaves to the reduced tree, since restricting disjoint spans and suppressing degree-two vertices preserves convexity. In that reduced tree the neighbor of each marked leaf lies in the span of the unmarked leaves. Indeed each of the two other branches contains an unmarked leaf. A branch containing only marked leaves would either give a marked sibling or contain a cherry of marked leaves. In the competitor the path joining each marked leaf to its restored partner must avoid this unmarked span. Its partner must therefore attach on the corresponding pendant branch. The k pendant branches are distinct, and no other deleted leaf can attach there by the same reasoning. With degree-two vertices suppressed, this forces precisely the original cherries. The competitor equals T. This completes the proof. ∎
+Any competitor restricts on the retained leaves to the reduced tree, since restricting disjoint spans and suppressing degree-two vertices preserves convexity. In that reduced tree the neighbor of each marked leaf lies in the span of the unmarked leaves. Indeed each of the two other branches contains an unmarked leaf. A branch containing only marked leaves would either give a marked sibling or contain a cherry of marked leaves. In the competitor the path joining each marked leaf to its restored partner must avoid this unmarked span. Its partner must therefore attach on the corresponding pendant branch. The k pendant branches are distinct, and no other deleted leaf can attach there by the same reasoning. With degree-two vertices suppressed, this forces precisely the original cherries. The competitor equals T. This completes the argument for m ≥ 6. ∎
 
 The cherry reduction is included to make the proof self-contained. It follows a [known approach](../../publication_scout/opportunities/PS-L065_phylo-critical-leaf-number/findings/F06_general-cherry-induction-reduction/FINDING.md). The [second construction](ODD.md) handles odd m ≥ 9 without deleting leaves.
 
-## 5. Consequences and limitations
+## 5. Five characters with a shared color
 
-The bound applies when n−3 > 5(r−1). For example, at r = 100 the general guarantee starts at 499 leaves, while the conjecture predicts 301. The unresolved range in the general argument consists of four or five required characters. The earlier candidate equalities [n₆ = 19](ARGUMENT.md) and [n₇ = 22](SEVEN.md) use separate computations and recover sharper conclusions for those r. No finite census is needed for Theorem 1.
+**Lemma 5.** If 4k < n−3 ≤ 5k and k ≥ 3, the lower bound is attained by five characters.
+
+**Argument.** The [complete construction and selection inequalities](FIVE_SHARED.md) form part of this proof. Pad the tree to 5k internal edges by extending a nonroot cherry. Assign one side two ordinary colors and the other side two different ordinary colors. The fifth color can be used on either side. At each vertex in an independent set S, assign it to exactly one outgoing edge. Write w(A), w(B) for the weight totals on the two sides. To have exactly 2k ordinary edges on each side we require
+
+    |S ∩ A| = w(A)−2k,       |S ∩ B| = w(B)−2k.
+
+These numbers sum to k. For a balanced enough bipartition the sides can be left unchanged. If w(A) = 3k+Δ exceeds 3k, choose a minimal descendant subtree of signed weight at least Δ+1 and exchange its sides. Only the edge entering that subtree joins equal sides. Prescribe the shared color on this edge, requiring its source to belong to S. Sections 3 and 4 of the [construction](FIVE_SHARED.md) show how to select enough independent vertices on the two sides while meeting this prescription. Assign the remaining ordinary colors in equal numbers. Where two supported heavy vertices are siblings, use opposite ordinary colors.
+
+For reconstruction the issue is a search avoiding color five and an ordinary color x. A heavy vertex with exactly those outgoing colors blocks a downward search. Independence and the sibling rule allow every other search to avoid blocked vertices. When the source of the upper cut itself is blocked, step up one additional edge and descend through the unblocked sibling or take a pendant taxon. The [three starting positions](FIVE_SHARED.md#2-recovery-despite-the-shared-color) therefore still give the three intersections in Lemma 2. Removing the padding retains the required properties. This proves Lemma 5 and completes Theorem 1. ∎
+
+### Which parts are independent?
+
+The five-character construction does not use the weighted three-class argument. Removing Lemma 5 from this manuscript still gives nᵣ ≤ 5r−1. Removing both Lemmas 4 and 5 leaves nᵣ ≤ 7r−3. Thus the linear order under discussion is independent of the two most involved boundary arguments.
+
+## 6. Consequences and limitations
+
+The bound applies when n−3 > 4(r−1). For example, at r = 100 the general guarantee starts at 400 leaves, while the conjecture predicts 301. In this approach only the four-character range 3r+1 ≤ n ≤ 4r−1 remains unresolved. The earlier candidate equalities [n₆ = 19](ARGUMENT.md) and [n₇ = 22](SEVEN.md) use separate computations and recover sharper conclusions for those r. No finite census is needed for Theorem 1.
 
 The new part to compare most closely against earlier work is the simultaneous use of outgoing color groups, equitable coloring after pairing units, and the state-cap bound. The targeted [literature screen](SOURCES.md) does not certify priority. The proof concerns existence of carefully chosen characters on a known tree. It gives no accuracy guarantee for noisy biological data.
 
-## 6. Verification and disclosures
+### Why simply using two pairs of colors stops short
+
+When m = 4, Lemma 2 already suffices for any rooting at a cherry in which the two classes of the positive-vertex tree each have weight at most 2k. Some trees fail this condition for **every** cherry root. To see this, let k = 2ʰ with h ≥ 2. Begin with a perfect binary tree of height h, with 2k−1 vertices. For each missing incidence needed to bring every vertex to degree three, attach a cherry parent with two taxa. There are 2k+1 cherry parents. Now n = 4k+2 and n−3 = 4k−1. Choose any of these cherry parents as the root. The original 2k−1 vertices all have weight two, and all their edges are still present. In their bipartition the k vertices from the bottom level and at least one from two levels above belong to the same side, giving weight at least 2k+2. This obstructs the particular two-pair rule. It does not exclude another defining four-character coloring.
+
+## 7. Verification and disclosures
+
+The [five-character tests](FIVE_SHARED.md#reproduction-check) include 3,458 generated cases and generated colorings on all rooted shapes with a designated cherry at 18 and 23 leaves. The two exhaustive rooted counts are [10,905](results/five_rooted_3.json) and [676,157](results/five_rooted_4.json). The mixed sample tests the side change on both sides. These are tests of the state intersections and capacity constraints. Exhaustive searches of competing labelled trees were limited to the separate small examples.
 
 The [test record](PALETTE_TESTS.md) gives generated instances, exhaustive small-tree comparisons against labelled competitors and failing controls. The tests challenge different implications of the proof. They do not certify unbounded quantifiers. This draft is AI-assisted. Human authorship, full-text priority checks and external mathematical review are pending.

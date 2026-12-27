@@ -10,13 +10,19 @@ How many leaves suffice for every binary tree to attain the minimum character co
 
 Can every unrooted binary tree with n ≥ 19 leaves be uniquely specified by just ⌈(n−3)/5⌉ convex characters using at most six states each? A character groups leaves so the connecting subtrees of different states are disjoint. This is the r = 6 case of [Li and Long's conjecture](https://scispace.com/papers/an-explicit-o-r-log-r-threshold-for-attaining-the-semple-k5i1j6480ft5?utm_source=chatgpt&utm_medium=tool) about how much character information suffices in principle.
 
-**Current result.** Proposed linear threshold bound 3r+1 ≤ nᵣ ≤ 5r−1 for all r ≥ 4, with earlier candidate exact values n₆ = 19 and n₇ = 22.
+**Current result.** Proposed 3r+1 ≤ nᵣ ≤ 4r for r ≥ 4, with a construction for every tree requiring at least five characters.
 
 ## Next test
 
-Independently review the equal-side cases in the three-pair lemma, compare the grouping rule with the full texts of prior character constructions, and attack the remaining four- and five-character ranges.
+Investigate the four-character interval 3r+1 through 4r−1. Check the shared-color argument independently and compare its reconstruction step to the primary literature.
 
 ## Progress log
+
+### 2026-12-27 · Sharing one color across both sides
+
+The [revised manuscript](MANUSCRIPT.md) lowers the candidate upper bound from 5r−1 to 4r. The [five-character proof](FIVE_SHARED.md) assigns four ordinary colors to two sides of the tree and uses a fifth to balance the counts. If the original sides are too unequal, it changes sides on one subtree. Separate proof review examined the exceptional upward search and the component selection inequalities.
+
+The [3,458 generated tests](results/five_shared.json) include both types of side change. All [10,905](results/five_rooted_3.json) and [676,157](results/five_rooted_4.json) shapes at 18 and 23 leaves with a designated root cherry passed their load and intersection checks. These counts concern rooted shapes. A family in Section 6 shows why the two-pair rule alone cannot settle four characters. External review, priority and the general exact conjecture remain open.
 
 ### 2026-12-27 · A general linear bound and a first manuscript
 

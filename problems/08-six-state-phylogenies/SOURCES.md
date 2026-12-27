@@ -50,3 +50,17 @@ The [manuscript](MANUSCRIPT.md) asks whether the asymptotic threshold can be mad
 - [Every 4-Colorable Graph With Maximum Degree 4 Has an Equitable 4-Coloring](https://scispace.com/papers/every-4-colorable-graph-with-maximum-degree-4-has-an-19u21gl54k?utm_source=chatgpt&utm_medium=tool). Kierstead and Kostochka give the four-color case and describe the earlier three-color result. We use the stated degree conditions from the abstract. The automated synopsis on this record misstates the range. The draft uses no extension to higher degrees at equality.
 
 The searches screened titles and selected abstract excerpts. The full indexed abstracts were checked for Li and Long and the thesis, without access to the full text of either through this search. No matching general linear bound was identified in the screened records. This is not a determination of novelty. Check the latest preprint versions and citations, the thesis, and the original equitable-coloring and edge-coloring proofs before submission.
+
+## Five-character comparison · 27 December 2026
+
+The [five-character construction](FIVE_SHARED.md) prescribes a cap on the number of states in every character. The novelty question concerns that cap and the threshold for attaining the lower bound. The existence of a five-character description without a cap follows already from the older unrestricted results. Use these identifiers in the full-text comparison.
+
+| Work | Identifier | Overlap to check |
+|---|---|---|
+| [Huber, Moulton and Steel](https://scispace.com/papers/four-characters-suffice-to-convexly-define-a-phylogenetic-2xhs08q6hv?utm_source=chatgpt&utm_medium=tool) | 10.1137/S0895480102416696 | Color assignments and reconstruction using four unrestricted characters |
+| [Bordewich and Semple](https://scispace.com/papers/defining-a-phylogenetic-tree-with-the-minimum-number-of-r-5471z6srii?utm_source=chatgpt&utm_medium=tool) | 10.1137/130924469 | Eventual equality for fixed r and small-state thresholds |
+| [Long and Wang](https://scispace.com/papers/defining-a-phylogenetic-tree-with-the-minimum-number-of-xybng0ce5wcg?utm_source=chatgpt&utm_medium=tool) | arXiv 2508.15533 | The five-state case, which is distinct from five characters with arbitrary state cap |
+| [Li and Long](https://scispace.com/papers/an-explicit-o-r-log-r-threshold-for-attaining-the-semple-k5i1j6480ft5?utm_source=chatgpt&utm_medium=tool) | arXiv 2606.06905 | Quartet conflicts, equitable coloring and the logarithmic factor |
+| [Kierstead and Kostochka](https://scispace.com/papers/every-4-colorable-graph-with-maximum-degree-4-has-an-19u21gl54k?utm_source=chatgpt&utm_medium=tool) | 10.1002/JGT.20630 | The degree-four equitable coloring result in the larger-character case |
+
+The indexed records were screened for similar results, including queries about edge-coloring conditions and the conjectured critical leaf number. No priority conclusion follows. Track later preprint versions, particularly those discussing four or five characters, before submission.
