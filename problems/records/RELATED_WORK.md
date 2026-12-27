@@ -49,3 +49,24 @@ Start with [Carr, Wang and Ye](https://doi.org/10.1016/j.disopt.2014.05.002) and
 - Alexandru T. Balaban, Thomas G. Schmalz, Hongyao Zhu (1996). [Generalizations of the stone-wales rearrangement for cage compounds, including fullerenes](https://scispace.com/papers/generalizations-of-the-stone-wales-rearrangement-for-cage-52zmfynile?utm_source=chatgpt&utm_medium=tool)
 
 [Problem sources](../12-fullerene-clar-bound/SOURCES.md)
+
+## Second audit · 27 December 2026
+
+Six further SciSpace searches examined the next character threshold and the graph-theoretic tools for passing from a matching to disjoint alternating faces. Screening used titles and abstract excerpts. The 3/8 planar theorem and the connectivity result are existing inputs. The contribution to assess is whether the implication for Clar numbers and its application to the particular flips already follow explicitly from other work. Check the primary texts before submission.
+
+- [Large independent sets in triangle-free cubic graphs: beyond planarity](https://scispace.com/papers/large-independent-sets-in-triangle-free-cubic-graphs-beyond-2izwie83cy?utm_source=chatgpt&utm_medium=tool) · 2019 · Wouter Cames van Batenburg, Jan Goedgebeur, Gwenaël Joret
+- [A note on the cyclical edge-connectivity of fullerene graphs](https://scispace.com/papers/a-note-on-the-cyclical-edge-connectivity-of-fullerene-graphs-50457crwr0?utm_source=chatgpt&utm_medium=tool) · 2008 · Zhongbin Qi, Heping Zhang
+- [Clar and Fries structures for fullerenes](https://scispace.com/papers/clar-and-fries-structures-for-fullerenes-3h8kcmie?utm_source=chatgpt&utm_medium=tool) · 2022 · P.W. Fowler, Wendy Myrvold, Rebecca L. Vandenberg
+- [The Clar Structure of Fullerenes](https://scispace.com/papers/the-clar-structure-of-fullerenes-3adt4jwbjf?utm_source=chatgpt&utm_medium=tool) · 2012 · Elizabeth J. Hartung
+- [An Explicit $O(r\log r)$ Threshold for Attaining the Semple--Steel Bound with $r$-State Characters](https://scispace.com/papers/an-explicit-o-r-log-r-threshold-for-attaining-the-semple-k5i1j6480ft5?utm_source=chatgpt&utm_medium=tool) · 2026 · Peng Li, Yangjing Long
+
+### Queries
+
+- Which theorem proves an independence number of at least 5n/14 for every triangle-free subcubic graph by Staton and Heckman and Thomas?
+- Which theorems prove fullerene graphs are cyclically 5-edge-connected and give a lower bound for their Clar number in terms of their Fries number?
+- What is known about the seven-state threshold n7 = 22 for Li and Long’s conjecture about defining binary phylogenetic trees?
+- Is the sharp independence ratio of triangle-free planar subcubic graphs at least 3/8, and what are known bounds for girth at least five?
+- Which papers prove a lower bound on the Clar number C(G) in terms of 3/8 of the Fries number of fullerene graphs by an independent set of alternating faces?
+- Which paper by Heckman and Thomas proves the independence ratio 3/8 of triangle-free planar subcubic graphs?
+
+The crystal and trial extensions still need targeted prior-art comparisons. No patentability opinion is implied.

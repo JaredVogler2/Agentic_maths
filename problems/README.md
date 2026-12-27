@@ -19,11 +19,11 @@ Each folder includes the question, a dated progress log, evidence, limitations, 
 | [05 · Time-series classifier selection](05-classifier-selection/README.md) | Three fixed splits beat adaptive stopping in 95 of 100 reorderings | Match compute |
 | [06 · Scheduling benchmark durations](06-scheduling-durations/README.md) | 150-task schedule attains 195.12 minutes under explicit rules | Confirm semantics |
 | [07 · Battery terminal value](07-battery-terminal-value/README.md) | W7 loss persisted across the equal-charge extension range | Re-optimize |
-| [08 · Six-state phylogenetic trees](08-six-state-phylogenies/README.md) | Independent split proof for all 11,542,983 shapes. A new reduction needs only 206,993 bases | Review threshold proof |
-| [09 · Five-stage futility designs](09-five-stage-designs/README.md) | Candidate optima for all four outstanding rows. The 69-person design improves to an expected sample size of 47.737572 under the null | Audit enumerations |
+| [08 · Six- and seven-state phylogenetic trees](08-six-state-phylogenies/README.md) | Candidate thresholds of 19 for six states and 22 for seven. The seven-state census checked 7,425,012 shapes | Review both threshold proofs |
+| [09 · Five-stage futility designs](09-five-stage-designs/README.md) | Exact stability windows for four candidate optima. The closest improvement appears at a common error cap of about 0.1000196422 | Replicate the stability windows |
 | [10 · Neural operators on real systems](10-neural-operator-transfer/README.md) | Real-test data identified in all training regimes. Five-system comparison complete | Get simulation scores |
-| [11 · Crystal grid optimization](11-crystal-grid/README.md) | Verified 8³ energy gap above 0.35902 eV under the fixed model. Bounds for 12³ and 16³ | Tighten larger cells |
-| [12 · Fullerene Clar numbers](12-fullerene-clar-bound/README.md) | 16,949,099 covers checked through 126 vertices. Two generators agree at 114 | Test structural bound |
+| [11 · Crystal grid optimization](11-crystal-grid/README.md) | Two interval implementations certify the fixed SrTiO₃ model on 8³, 12³, 16³, 20³ and 24³ grids | Test other periods |
+| [12 · Fullerene Clar numbers](12-fullerene-clar-bound/README.md) | 23,643,972 covers checked through 130 vertices. A stronger bound reaches the target from 90 for the specified modified leapfrogs | Check applicability beyond leapfrogs |
 
 ## Working on a problem
 
