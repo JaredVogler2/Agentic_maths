@@ -1,15 +1,18 @@
 # Evidence for review · 27 December 2026
 
-[All problems](../README.md) · [Related work](RELATED_WORK.md) · [File manifest](manifest.json) · [Pinned evidence](https://github.com/JaredVogler2/Agentic_maths/tree/a94d224bbda11820359ca7b1e26daed3f6d96f47/problems)
+[All problems](../README.md) · [Related work](RELATED_WORK.md) · [File manifest](manifest.json) · [Pinned evidence](https://github.com/JaredVogler2/Agentic_maths/tree/e6fa7947f85f0a415520e7bd7d567637ff8987ed/problems)
 
 These four studies are ready for technical review. The calculations and arguments were produced with AI assistance. Checks below use alternative calculations or implementations within the same research effort. They can share assumptions and errors. No independent group has confirmed the results for this record.
 
 ## Latest findings
 
-The current snapshot preserves **227 files** for four studies, including two working manuscripts. The [214-file snapshot](https://github.com/JaredVogler2/Agentic_maths/tree/abcde069c50d647d4af0c232d6602b91a37ac5c9/problems/records) retains the 4r manuscript. The [196-file snapshot](https://github.com/JaredVogler2/Agentic_maths/tree/e54610e3c89cac824e67faf6c1ff7a6689973d07/problems/records) captures the first manuscript drafts. The [168-file snapshot](https://github.com/JaredVogler2/Agentic_maths/tree/165b143659b280eb431d9e74cad41295fe4a1be2/problems/records) preserves the preceding review. The earlier [115-file package](https://github.com/JaredVogler2/Agentic_maths/tree/aa0f3d835f5a42945579ec8c7836a0790d31802c/problems/records) and [original manifest](manifest-initial.json) remain available. Use the commit that matches the desired evidence.
+The current snapshot preserves **245 files** for four studies, including two working manuscripts. The [227-file snapshot](https://github.com/JaredVogler2/Agentic_maths/tree/34cbbc2c0604e636f734d68c3917f1afa8d929b6/problems/records) captures the exact-threshold draft for 08. The [214-file snapshot](https://github.com/JaredVogler2/Agentic_maths/tree/abcde069c50d647d4af0c232d6602b91a37ac5c9/problems/records) retains the 4r manuscript. The [196-file snapshot](https://github.com/JaredVogler2/Agentic_maths/tree/e54610e3c89cac824e67faf6c1ff7a6689973d07/problems/records) captures the first manuscript drafts. The [168-file snapshot](https://github.com/JaredVogler2/Agentic_maths/tree/165b143659b280eb431d9e74cad41295fe4a1be2/problems/records) preserves the preceding review. The earlier [115-file package](https://github.com/JaredVogler2/Agentic_maths/tree/aa0f3d835f5a42945579ec8c7836a0790d31802c/problems/records) and [original manifest](manifest-initial.json) remain available. Use the commit that matches the desired evidence.
 
 | Problem | Public commit | UTC on 27 December | Main argument |
 |---|---|---|---|
+| 11 | [e6fa7947](https://github.com/JaredVogler2/Agentic_maths/commit/e6fa7947f85f0a415520e7bd7d567637ff8987ed) | 21:18:53 | [The sharp cost of fixed-site Sr/Ti exchange](../11-crystal-grid/SHARP_EXCHANGE.md) |
+| 09 | [e6fa7947](https://github.com/JaredVogler2/Agentic_maths/commit/e6fa7947f85f0a415520e7bd7d567637ff8987ed) | 21:18:53 | [Separate error limits and a second exact search](../09-five-stage-designs/SEPARATE.md) |
+| 12 | [e6fa7947](https://github.com/JaredVogler2/Agentic_maths/commit/e6fa7947f85f0a415520e7bd7d567637ff8987ed) | 21:18:53 | [Pentagon paths and a proof for the whole flip family](../12-fullerene-clar-bound/PENTAGON_PATHS.md) |
 | 08 | [a94d224b](https://github.com/JaredVogler2/Agentic_maths/commit/a94d224bbda11820359ca7b1e26daed3f6d96f47) | 21:07:02 | [Equitable state counts and the proposed exact threshold](../08-six-state-phylogenies/MANUSCRIPT.md) |
 | 11 | [1e549da2](https://github.com/JaredVogler2/Agentic_maths/commit/1e549da27a573e8992ef3fd22cf7a6da60e508dc) | 20:12:47 | [All waves and mixed defects](../11-crystal-grid/MANUSCRIPT.md) |
 | 08 | [b200d833](https://github.com/JaredVogler2/Agentic_maths/commit/b200d833ff3a6b7ba36544dd759ccb5a4bb7dc95) | 20:14:51 | [Five characters and the 4r threshold](../08-six-state-phylogenies/LINEAR_BOUND.md) |
@@ -21,16 +24,28 @@ The current snapshot preserves **227 files** for four studies, including two wor
 | 09 | [60ecc7c7](https://github.com/JaredVogler2/Agentic_maths/commit/60ecc7c70bfb13eac495930a86e6aae681da700f) | 19:19:01 | [STABILITY.md](../09-five-stage-designs/STABILITY.md) |
 | 12 | [0223d1ff](https://github.com/JaredVogler2/Agentic_maths/commit/0223d1ff0ba6e0423251c7a27ac2ab111fa82812) | 19:19:36 | [FRIES.md](../12-fullerene-clar-bound/FRIES.md) |
 
+### Parallel investigations · 27 December 2026
+
+The three investigations used separate research agents. Additional reviews checked the BCC lattice inequality and the fullerene parity arguments. The exact design search was replayed, and a separate calculation checked the reported winners. All of this is internal verification.
+
+| Problem | What changed | Verification and next question |
+|---|---|---|
+| 11 | [Full reversal](../11-crystal-grid/SHARP_EXCHANGE.md) gives the proposed sharp lower bound of about 35.110125 eV per Sr/Ti exchange pair with both sets of sites fixed. Every partial reversal pays an additional boundary cost. | Direct Ewald evaluation covered all 25,740 assignments in two cell shapes. A second cubic calculation used charge increments. Check the translated lattice minimum against earlier work. Unrestricted joint motion is still open. |
+| 09 | The [two error limits](../09-five-stage-designs/SEPARATE.md) produce 26 possible winners and eight minimal budget pairs at which incumbents lose. | The integer search reproduced the previous four counts, totaling 105 survivors. All 26 published schedules passed separate cohort calculations. Check the transcribed model against the supplement and audit the longer-horizon inequality. |
+| 12 | [Pairing pentagons](../12-fullerene-clar-bound/PENTAGON_PATHS.md) computes the exact cost to make a fixed matching's conflict graph bipartite. The [specified modified leapfrogs](../12-fullerene-clar-bound/ALL_FLIPS.md) meet the target at every order. | Odd-cycle branching matched the pairing costs in 576 cases. A separate test covered 30 constructed maps. The open step is to find sufficiently strong matchings in general. |
+
+**Next research priorities.** For 11, compare the proof with full texts on ionic charge ordering and test the boundary cost on larger oblique cells. For 09, confirm the source constraints before interpreting any performance comparison. For 12, test the weighted loss on matchings that maximize the number of alternating faces. The earlier 08 proof is ready for specialist review. No result here has external validation.
+
 ### Manuscript review · 27 December 2026
 
 - **11.** The [all-wave argument](../11-crystal-grid/ALL_WAVES.md) proposes continuous local stability at every commensurate period. Review the deletion of the zero reciprocal term, the three interpolation constants and the ray estimate at zero. The [oxygen proof](../11-crystal-grid/OXYGEN.md) holds with cations fixed. The [mixed bound](../11-crystal-grid/MIXED.md) allows exchanges plus one-step oxygen shifts. Simultaneous unrestricted grid defects and global continuous optimization remain open.
 - **08.** The [equitable construction](../08-six-state-phylogenies/MANUSCRIPT.md) proposes nᵣ = 3r+1 for every r ≥ 4. Check how a single disjoint pair at a fork and paths avoiding a specified color force all splits in a competitor. Verify the odd reduction when every reduced character has the larger load. [Split propagation](../08-six-state-phylogenies/EQUITABLE_TESTS.md) recovered 563,309 splits across 27,231 trials. [Direct scoring](../08-six-state-phylogenies/FOUR_FITCH.md) found just one binary topology in each of 1,392 small cases.
 
-The additional computations ran in V8. The publication check compared 207 untouched files by Git object identity to the preceding evidence snapshot and checked 20 new or changed files by reading them back and comparing their contents. The Node.js entry points and a complete fresh checkout still need external replay. The two studies share a [prior-art update](RELATED_WORK.md).
+The additional computations ran in V8. The publication check compared 219 untouched files by Git object identity to the preceding evidence snapshot and checked 26 new or changed files by reading them back and comparing their contents. The Node.js entry points and a complete fresh checkout still need external replay. The four studies share a [prior-art update](RELATED_WORK.md).
 
 ### Previous extension and review questions
 
-- **08 · Critical leaf numbers.** The proposed threshold of 22 for seven states extends the six-state work. All 7,425,012 required shapes have witnesses checked by insertion and split propagation. Review the separate count recurrence, the 25 rejected assignments and the exceptional seven-vertex cluster. The general conjecture still requires a proof.
+- **08 · Critical leaf numbers.** The proposed threshold of 22 for seven states extends the six-state work. All 7,425,012 required shapes have witnesses checked by insertion and split propagation. Review the separate count recurrence, the 25 rejected assignments and the exceptional seven-vertex cluster. At that stage the general conjecture still required a proof.
 - **11 · Periodic SrTiO₃.** New packing and periodicity inequalities closed both earlier brackets. Two interval implementations now certify five grids, up to 1,080 ions. The new lower bounds exceed 0.69625, 0.20714, 0.13502, 0.06751 and 0.03388 eV per cell in increasing order of size. Review the physical conventions and try to break the two local counting arguments before extrapolating to larger periods.
 - **09 · Five-stage benchmarks.** Exact common-error windows expose the first strictly cheaper alternatives to four incumbents. A cap increase of about 0.00001964 is enough to change one optimum. Check the model transcription and separately reimplement pruning. These comparisons give no clinical advice.
 - **12 · Fullerene matchings.** The [new census](../12-fullerene-clar-bound/WIDE.md) brings the total to 23,643,972 generated covers through 130 vertices. A planar independent-set argument lowers a sufficient size from 180 to 90 for the specified modified leapfrogs. Audit the source literature and test another family. The general lower bound remains unresolved.
@@ -43,7 +58,7 @@ The additional computations ran in V8. The publication check compared 207 untouc
 
 **Proposed paper.** A computer-assisted proof of the six-state threshold n₆ = 19. [An 18-leaf example](../08-six-state-phylogenies/LOWER.md) recovers the known obstruction. [The upper bound](../08-six-state-phylogenies/ARGUMENT.md) combines a finite census and induction. [The five-color construction](../08-six-state-phylogenies/FIVE.md) would cut the required census from 11,542,983 to 206,993 shapes.
 
-**Evidence and risk.** An [independent split argument](../08-six-state-phylogenies/CLOSURE.md) checked every shape at 19–28 leaves using the same input witnesses as the insertion check. One 23-leaf witness needed the full set of state pairs. The lower-bound program found a competing tree for all 480 eligible colorings. Have a phylogeneticist try to break the reconstruction or lift on an unresolved competitor, especially the five-vertex cluster case. If the shorter reduction fails, the full census remains available. The general r-state conjecture remains open in this work.
+**Evidence and risk.** An [independent split argument](../08-six-state-phylogenies/CLOSURE.md) checked every shape at 19–28 leaves using the same input witnesses as the insertion check. One 23-leaf witness needed the full set of state pairs. The lower-bound program found a competing tree for all 480 eligible colorings. Have a phylogeneticist try to break the reconstruction or lift on an unresolved competitor, especially the five-vertex cluster case. If the shorter reduction fails, the full census remains available. That initial audit covered only the six-state case.
 
 ### [11 · How far above the crystal minimum is any distinct arrangement?](../11-crystal-grid/README.md)
 
@@ -65,16 +80,27 @@ The additional computations ran in V8. The publication check compared 207 untouc
 
 ## Reproduce the checks
 
-Run the following in Bash from the repository root for the manuscript checks. The full Hessian test and the three-pair recursion can take several minutes.
+Run the following in Bash from the repository root for the manuscript and parallel research checks. The full Hessian test and the three-pair recursion can take several minutes.
 
 ```bash
 set -eo pipefail
 (
   cd problems/11-crystal-grid
-  for name in fixed_point antisites cations field_check bridge oxygen mixed; do
+  for name in fixed_point antisites cations field_check bridge oxygen mixed sharp_exchange exchange_cells; do
     node "scripts/$name.cjs" | diff -u "results/$name.txt" -
   done
-  for name in hessian all_waves oxygen_primitive mixed_primitive; do
+  for name in hessian all_waves oxygen_primitive mixed_primitive exchange_cube; do
+    node "scripts/$name.cjs" | diff -u "results/$name.csv" -
+  done
+)
+(
+  cd problems/09-five-stage-designs
+  node scripts/separate.cjs results/multipliers.txt | diff -u results/separate.csv -
+  node scripts/check_map.cjs | diff -u results/separate.svg -
+)
+(
+  cd problems/12-fullerene-clar-bound
+  for name in pentagon_paths cap_contractions; do
     node "scripts/$name.cjs" | diff -u "results/$name.csv" -
   done
 )
@@ -107,11 +133,11 @@ bash problems/records/review.sh
 python3 problems/records/verify.py --bundle research-2026-12-27.zip
 ```
 
-- [verify.py](verify.py) checks the sizes and SHA-256 hashes of the 227 files against the manifest. The optional ZIP includes those bytes and this guide, related work, manifest and two utilities. It requires a new output path. The five supporting files are outside the manifest. Extra files in the checkout are ignored.
+- [verify.py](verify.py) checks the sizes and SHA-256 hashes of the 245 files against the manifest. The optional ZIP includes those bytes and this guide, related work, manifest and two utilities. It requires a new output path. The five supporting files are outside the manifest. Extra files in the checkout are ignored.
 - [review.sh](review.sh) compares actual output with saved logs. It runs the tree lemmas and the entire 23-leaf case, checks the original three grid calculations, reruns the four-row sweep and bounds, and checks 18 modified leapfrog examples. Success prints four pass messages. This is a subset of the full computations.
 - For the extensions, follow the proof links in the latest findings table. The JavaScript checks require Node.js with BigInt support. To check the two drafts with Node.js 18 or later, use the commands above. The seven-state generator additionally uses GMP. The replay script covers the original pilot checks.
 - For full checks use the linked proof pages from a full checkout. The tree census is regenerated from [these commands](../08-six-state-phylogenies/ARGUMENT.md#reproduce). The separate schedule search requires GMP. The fullerene drivers use pinned generator sources and regenerate large streams. Raw streams and the parent projects are outside the ZIP.
-- If the working folders change, keep this record intact. Run `python3 problems/records/verify.py --problems /path/to/pinned-checkout/problems` with the [pinned revision](https://github.com/JaredVogler2/Agentic_maths/tree/a94d224bbda11820359ca7b1e26daed3f6d96f47). To run the replay there, copy this records directory alongside those four folders.
+- If the working folders change, keep this record intact. Run `python3 problems/records/verify.py --problems /path/to/pinned-checkout/problems` with the [pinned revision](https://github.com/JaredVogler2/Agentic_maths/tree/e6fa7947f85f0a415520e7bd7d567637ff8987ed). To run the replay there, copy this records directory alongside those four folders.
 
 **Replay log · first 115-file archive only, 2026-12-27.** Two independent archive builds were byte-identical. The four checks passed from a newly extracted copy. The verifier rejected both a same-length edit and a missing file in that copy. These tests check packaging and reproducibility. Review of mathematical completeness remains separate.
 

@@ -450,14 +450,17 @@
       "question": "How robust are the four five-stage optima to a change in the common error cap?",
       "origin": "PS-L066",
       "review_type": "internal audit and proof draft",
-      "update": "Exact stability windows for four candidate optima. The closest improvement appears at a common error cap of about 0.1000196422",
-      "status": "Replicate the stability windows",
-      "next_test": "Replay the search independently, compare the transcribed model with the published supplement and map separate type-I and type-II error budgets.",
+      "update": "Four local optimality maps with 26 possible winning schedules and eight boundary points under separate error caps",
+      "status": "Audit the model and horizon proof",
+      "next_test": "Compare the transcribed constraints with the original supplement and independently audit the relaxation for unbounded horizons. Extend the maps beyond .1002 only after renewing the horizon bounds.",
       "sources": [
         "https://doi.org/10.1080/10618600.2025.2612633",
         "https://doi.org/10.6084/m9.figshare.31062046.v1",
         "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L066_k-stage-phase2-designs/STATUS.md",
-        "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L066_k-stage-phase2-designs/work/A1_exact_bnb/timeouts_C.jsonl"
+        "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L066_k-stage-phase2-designs/work/A1_exact_bnb/timeouts_C.jsonl",
+        "https://scispace.com/papers/optimal-futility-stopping-boundaries-for-binary-endpoints-12yot0srpu?utm_source=chatgpt&utm_medium=tool",
+        "https://scispace.com/papers/design-paper-samples-of-exact-k-stage-group-sequential-45ep2235xa?utm_source=chatgpt&utm_medium=tool",
+        "https://scispace.com/papers/adaptive-clinical-trials-based-on-design-optimal-e-values-k8gn31l2ksh2?utm_source=chatgpt&utm_medium=tool"
       ],
       "outputs": [
         "problems/09-five-stage-designs/results/cutoffs.txt",
@@ -468,6 +471,8 @@
         "problems/09-five-stage-designs/results/normalize.txt",
         "problems/09-five-stage-designs/results/schedules.txt",
         "problems/09-five-stage-designs/results/search.txt",
+        "problems/09-five-stage-designs/results/separate.csv",
+        "problems/09-five-stage-designs/results/separate.svg",
         "problems/09-five-stage-designs/results/shorter.txt",
         "problems/09-five-stage-designs/results/stability.csv",
         "problems/09-five-stage-designs/results/sweep.txt",
@@ -476,6 +481,7 @@
       "details": "problems/09-five-stage-designs/README.md",
       "literature": "problems/09-five-stage-designs/SOURCES.md",
       "scripts": [
+        "problems/09-five-stage-designs/scripts/check_map.cjs",
         "problems/09-five-stage-designs/scripts/cutoffs.cpp",
         "problems/09-five-stage-designs/scripts/endpoints.cjs",
         "problems/09-five-stage-designs/scripts/enumerate.cpp",
@@ -485,6 +491,7 @@
         "problems/09-five-stage-designs/scripts/normalize.py",
         "problems/09-five-stage-designs/scripts/range.cpp",
         "problems/09-five-stage-designs/scripts/schedules.cpp",
+        "problems/09-five-stage-designs/scripts/separate.cjs",
         "problems/09-five-stage-designs/scripts/shorter.cjs",
         "problems/09-five-stage-designs/scripts/stability.py",
         "problems/09-five-stage-designs/scripts/sweep.py",
@@ -512,6 +519,12 @@
           "stage": "Research extension and internal checks",
           "summary": "Exact stability windows for four candidate optima. The closest improvement appears at a common error cap of about 0.1000196422",
           "commit": "60ecc7c70bfb13eac495930a86e6aae681da700f"
+        },
+        {
+          "date": "2026-12-27",
+          "stage": "Separate error limits and a second exact search",
+          "summary": "Four local optimality maps with 26 possible winning schedules and eight boundary points under separate error caps",
+          "commit": "e6fa7947f85f0a415520e7bd7d567637ff8987ed"
         }
       ],
       "proof": "problems/09-five-stage-designs/ENUMERATION.md",
@@ -520,9 +533,10 @@
         "problems/09-five-stage-designs/ENUMERATION.md",
         "problems/09-five-stage-designs/FRONTIER.md",
         "problems/09-five-stage-designs/NORMALIZATION.md",
+        "problems/09-five-stage-designs/SEPARATE.md",
         "problems/09-five-stage-designs/STABILITY.md"
       ],
-      "latest_proof": "problems/09-five-stage-designs/STABILITY.md"
+      "latest_proof": "problems/09-five-stage-designs/SEPARATE.md"
     },
     {
       "key": "transfer",
@@ -567,9 +581,9 @@
       "question": "What global and local stability guarantees hold for the fixed periodic SrTiO₃ model beyond finite grids?",
       "origin": "PS-L081",
       "review_type": "draft manuscript and internal verification",
-      "update": "Proposed local stability at every commensurate period, plus arbitrary-period energy bounds for oxygen defects, cation defects and specified joint changes",
-      "status": "Bound general mixed defects",
-      "next_test": "Replicate the all-wave bound with a separate Hessian implementation. Seek a global grid proof for unrestricted simultaneous defects modulo translations. Cell strain and the global continuous minimum remain open.",
+      "update": "Proposed sharp exchange cost of 35.110124948… eV per pair, plus a boundary penalty, with oxygen and cation sites fixed",
+      "status": "Review the sharp cost and mixed defects",
+      "next_test": "Check the translated lattice proof against the full polarization literature. Continue the independent Hessian review and seek a bound allowing unrestricted simultaneous changes of both sublattices, modulo translation.",
       "sources": [
         "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L081_certified-crystal-structure-prediction/STATUS.md",
         "https://doi.org/10.1038/s41586-023-06071-y",
@@ -585,7 +599,12 @@
         "https://scispace.com/papers/stability-of-crystalline-solids-i-continuum-and-atomic-255829fr25?utm_source=chatgpt&utm_medium=tool",
         "https://scispace.com/papers/a-computer-assisted-proof-for-photonic-band-gaps-wifuexf0nv?utm_source=chatgpt&utm_medium=tool",
         "https://scispace.com/papers/band-structure-analysis-of-phononic-crystals-based-on-the-323aezvrex?utm_source=chatgpt&utm_medium=tool",
-        "https://scispace.com/papers/differential-algebraic-framework-for-quantum-and-non-jyplh6q2dw9l?utm_source=chatgpt&utm_medium=tool"
+        "https://scispace.com/papers/differential-algebraic-framework-for-quantum-and-non-jyplh6q2dw9l?utm_source=chatgpt&utm_medium=tool",
+        "https://scispace.com/papers/dimension-reduction-techniques-for-the-minimization-of-theta-1nwqmcdy9g?utm_source=chatgpt&utm_medium=tool",
+        "https://scispace.com/papers/polarization-of-lattices-stable-cold-spots-and-spherical-526xix5z1wjn?utm_source=chatgpt&utm_medium=tool",
+        "https://scispace.com/papers/short-and-long-range-order-of-the-binary-madelung-lattice-3f8g9izhhv?utm_source=chatgpt&utm_medium=tool",
+        "https://scispace.com/papers/some-results-on-the-electrostatic-energy-of-ionic-crystals-1uqz1a3ltj?utm_source=chatgpt&utm_medium=tool",
+        "https://scispace.com/papers/on-sarnak-strombergsson-conjecture-ff1orpojuzu4?utm_source=chatgpt&utm_medium=tool"
       ],
       "outputs": [
         "problems/11-crystal-grid/results/all_waves.csv",
@@ -604,6 +623,8 @@
         "problems/11-crystal-grid/results/check.txt",
         "problems/11-crystal-grid/results/direct_energy.txt",
         "problems/11-crystal-grid/results/dual.json",
+        "problems/11-crystal-grid/results/exchange_cells.txt",
+        "problems/11-crystal-grid/results/exchange_cube.csv",
         "problems/11-crystal-grid/results/field_check.txt",
         "problems/11-crystal-grid/results/fit2.txt",
         "problems/11-crystal-grid/results/fit3.txt",
@@ -630,6 +651,7 @@
         "problems/11-crystal-grid/results/search2.txt",
         "problems/11-crystal-grid/results/search3.txt",
         "problems/11-crystal-grid/results/search4.txt",
+        "problems/11-crystal-grid/results/sharp_exchange.txt",
         "problems/11-crystal-grid/results/verified2.txt",
         "problems/11-crystal-grid/results/verified3.txt",
         "problems/11-crystal-grid/results/verified4.txt"
@@ -643,6 +665,8 @@
         "problems/11-crystal-grid/scripts/bridge.cjs",
         "problems/11-crystal-grid/scripts/cations.cjs",
         "problems/11-crystal-grid/scripts/direct_energy.py",
+        "problems/11-crystal-grid/scripts/exchange_cells.cjs",
+        "problems/11-crystal-grid/scripts/exchange_cube.cjs",
         "problems/11-crystal-grid/scripts/field_check.cjs",
         "problems/11-crystal-grid/scripts/fixed_point.cjs",
         "problems/11-crystal-grid/scripts/hessian.cjs",
@@ -656,6 +680,7 @@
         "problems/11-crystal-grid/scripts/search_cells.py",
         "problems/11-crystal-grid/scripts/search_gap.py",
         "problems/11-crystal-grid/scripts/search_local.py",
+        "problems/11-crystal-grid/scripts/sharp_exchange.cjs",
         "problems/11-crystal-grid/scripts/verify_grid.py",
         "problems/11-crystal-grid/scripts/verify_local.py"
       ],
@@ -700,6 +725,12 @@
           "stage": "All waves and mixed defects",
           "summary": "Proposed local stability at every commensurate period, plus arbitrary-period energy bounds for oxygen defects, cation defects and specified joint changes",
           "commit": "1e549da27a573e8992ef3fd22cf7a6da60e508dc"
+        },
+        {
+          "date": "2026-12-27",
+          "stage": "The sharp cost of fixed-site Sr/Ti exchange",
+          "summary": "Proposed sharp exchange cost of 35.110124948… eV per pair, plus a boundary penalty, with oxygen and cation sites fixed",
+          "commit": "e6fa7947f85f0a415520e7bd7d567637ff8987ed"
         }
       ],
       "proof_notes": [
@@ -717,9 +748,10 @@
         "problems/11-crystal-grid/MIXED.md",
         "problems/11-crystal-grid/OXYGEN.md",
         "problems/11-crystal-grid/PERIOD.md",
-        "problems/11-crystal-grid/PROOF.md"
+        "problems/11-crystal-grid/PROOF.md",
+        "problems/11-crystal-grid/SHARP_EXCHANGE.md"
       ],
-      "latest_proof": "problems/11-crystal-grid/MANUSCRIPT.md"
+      "latest_proof": "problems/11-crystal-grid/SHARP_EXCHANGE.md"
     },
     {
       "key": "fullerenes",
@@ -727,9 +759,9 @@
       "question": "How many alternating faces suffice to certify the target Clar bound?",
       "origin": "PS-L077",
       "review_type": "internal audit and proof draft",
-      "update": "23,643,972 covers checked through 130 vertices. A stronger bound reaches the target from 90 for the specified modified leapfrogs",
-      "status": "Check applicability beyond leapfrogs",
-      "next_test": "Check prior work on the Clar–Fries relation, verify the original conjecture, reproduce 128 and 130 with a second generator and test order 132.",
+      "update": "All specified modified leapfrogs meet the target. A weighted pairing computes the exact bipartization cost for a fixed matching",
+      "status": "Find matchings outside this family",
+      "next_test": "Seek a matching with enough alternating faces after the weighted pairing loss on arbitrary fullerenes. Compare the pairing rule with classical planar cut algorithms. Independent generator checks at 128 and 130 and a test at 132 remain pending.",
       "sources": [
         "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L077_fullerene-clar-lower-bound/STATUS.md",
         "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L077_fullerene-clar-lower-bound/literature/CWY_STATEMENT_RECHECK_2026-10-05.md",
@@ -738,10 +770,17 @@
         "https://scispace.com/papers/large-independent-sets-in-triangle-free-cubic-graphs-beyond-2izwie83cy?utm_source=chatgpt&utm_medium=tool",
         "https://scispace.com/papers/a-note-on-the-cyclical-edge-connectivity-of-fullerene-graphs-50457crwr0?utm_source=chatgpt&utm_medium=tool",
         "https://scispace.com/papers/clar-and-fries-structures-for-fullerenes-3h8kcmie?utm_source=chatgpt&utm_medium=tool",
-        "https://scispace.com/papers/the-clar-structure-of-fullerenes-3adt4jwbjf?utm_source=chatgpt&utm_medium=tool"
+        "https://scispace.com/papers/the-clar-structure-of-fullerenes-3adt4jwbjf?utm_source=chatgpt&utm_medium=tool",
+        "https://scispace.com/papers/computing-the-clar-number-of-nanotubes-and-other-fullerenes-2g0xxgj1ex?utm_source=chatgpt&utm_medium=tool",
+        "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L077_fullerene-clar-lower-bound/work/buckygen/buckygen-1.1/buckygen-guide.txt#L376-L392",
+        "https://scispace.com/papers/odd-cycle-transversals-and-independent-sets-in-fullerene-6qxe7o5jxb68?utm_source=chatgpt&utm_medium=tool",
+        "https://scispace.com/papers/construction-of-fullerenes-2fy9ubkyyc?utm_source=chatgpt&utm_medium=tool",
+        "https://scispace.com/papers/maximum-weighted-induced-bipartite-subgraphs-and-acyclic-299brgx5ot?utm_source=chatgpt&utm_medium=tool",
+        "https://scispace.com/papers/partitioning-planar-graphs-a-fast-combinatorial-approach-for-57li9mgk4x?utm_source=chatgpt&utm_medium=tool"
       ],
       "outputs": [
         "problems/12-fullerene-clar-bound/results/boundary.txt",
+        "problems/12-fullerene-clar-bound/results/cap_contractions.csv",
         "problems/12-fullerene-clar-bound/results/census114.txt",
         "problems/12-fullerene-clar-bound/results/clar_polynomial.txt",
         "problems/12-fullerene-clar-bound/results/clar_sweep.txt",
@@ -751,6 +790,7 @@
         "problems/12-fullerene-clar-bound/results/fullgen_covers.txt",
         "problems/12-fullerene-clar-bound/results/independent_sets.csv",
         "problems/12-fullerene-clar-bound/results/negative.txt",
+        "problems/12-fullerene-clar-bound/results/pentagon_paths.csv",
         "problems/12-fullerene-clar-bound/results/wide128.txt",
         "problems/12-fullerene-clar-bound/results/wide130.txt"
       ],
@@ -759,6 +799,7 @@
       "scripts": [
         "problems/12-fullerene-clar-bound/scripts/boundary.py",
         "problems/12-fullerene-clar-bound/scripts/canonical114.cpp",
+        "problems/12-fullerene-clar-bound/scripts/cap_contractions.cjs",
         "problems/12-fullerene-clar-bound/scripts/census114.sh",
         "problems/12-fullerene-clar-bound/scripts/check_cover.cpp",
         "problems/12-fullerene-clar-bound/scripts/clar_polynomial.py",
@@ -769,6 +810,7 @@
         "problems/12-fullerene-clar-bound/scripts/flip.py",
         "problems/12-fullerene-clar-bound/scripts/independent_sets.cjs",
         "problems/12-fullerene-clar-bound/scripts/negative.py",
+        "problems/12-fullerene-clar-bound/scripts/pentagon_paths.cjs",
         "problems/12-fullerene-clar-bound/scripts/test_canonical114.cpp",
         "problems/12-fullerene-clar-bound/scripts/verify_census.sh",
         "problems/12-fullerene-clar-bound/scripts/wide.py",
@@ -796,17 +838,25 @@
           "stage": "Research extension and internal checks",
           "summary": "23,643,972 covers checked through 130 vertices. A stronger bound reaches the target from 90 for the specified modified leapfrogs",
           "commit": "0223d1ff0ba6e0423251c7a27ac2ab111fa82812"
+        },
+        {
+          "date": "2026-12-27",
+          "stage": "Pentagon paths and a proof for the whole flip family",
+          "summary": "All specified modified leapfrogs meet the target. A weighted pairing computes the exact bipartization cost for a fixed matching",
+          "commit": "e6fa7947f85f0a415520e7bd7d567637ff8987ed"
         }
       ],
       "proof": "problems/12-fullerene-clar-bound/FLIPS.md",
       "proof_notes": [
+        "problems/12-fullerene-clar-bound/ALL_FLIPS.md",
         "problems/12-fullerene-clar-bound/CENSUS114.md",
         "problems/12-fullerene-clar-bound/COVERS.md",
         "problems/12-fullerene-clar-bound/FLIPS.md",
         "problems/12-fullerene-clar-bound/FRIES.md",
+        "problems/12-fullerene-clar-bound/PENTAGON_PATHS.md",
         "problems/12-fullerene-clar-bound/WIDE.md"
       ],
-      "latest_proof": "problems/12-fullerene-clar-bound/FRIES.md"
+      "latest_proof": "problems/12-fullerene-clar-bound/PENTAGON_PATHS.md"
     }
   ],
   "path_base": "repository root",
@@ -816,7 +866,7 @@
     "manifest": "problems/records/manifest.json",
     "verify": "problems/records/verify.py",
     "replay": "problems/records/review.sh",
-    "evidence_commit": "a94d224bbda11820359ca7b1e26daed3f6d96f47",
+    "evidence_commit": "e6fa7947f85f0a415520e7bd7d567637ff8987ed",
     "problems": [
       "08",
       "11",
@@ -824,7 +874,7 @@
       "12"
     ],
     "date_utc": "2026-12-27",
-    "review": "Internal checks only. Reconstructed 09 and 12 drivers need end-to-end replay. External review, priority and IP status unresolved.",
-    "previous_review_commit": "abcde069c50d647d4af0c232d6602b91a37ac5c9"
+    "review": "Internal checks only. The new 09 search independently reproduced the previous survivor counts. Earlier packaged 09 and 12 drivers still await fresh replay. External assessment and priority unresolved.",
+    "previous_review_commit": "34cbbc2c0604e636f734d68c3917f1afa8d929b6"
   }
 }

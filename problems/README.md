@@ -6,7 +6,7 @@
 
 The [review guide](records/README.md) covers 08, 11, 09 and 12. It connects each proposed contribution to its evidence, known limitations and the next test. Start with the [related work](records/RELATED_WORK.md) or run the [offline checks](records/review.sh). The proofs and numerical results await external review.
 
-The two manuscript drafts cover [periodic SrTiO₃](11-crystal-grid/MANUSCRIPT.md) and [the proposed exact threshold for phylogenetic characters](08-six-state-phylogenies/MANUSCRIPT.md). Both are open for review.
+The two manuscript drafts cover [periodic SrTiO₃](11-crystal-grid/MANUSCRIPT.md) and [the proposed exact threshold for phylogenetic characters](08-six-state-phylogenies/MANUSCRIPT.md). Both are open for review. The latest cycle also includes [separate statistical error limits](09-five-stage-designs/SEPARATE.md), [fixed-site exchange costs](11-crystal-grid/SHARP_EXCHANGE.md) and [pentagon paths in fullerenes](12-fullerene-clar-bound/PENTAGON_PATHS.md).
 
 ## Cross-disciplinary questions
 
@@ -22,10 +22,10 @@ Each folder includes the question, a dated progress log, evidence, limitations, 
 | [06 · Scheduling benchmark durations](06-scheduling-durations/README.md) | 150-task schedule attains 195.12 minutes under explicit rules | Confirm semantics |
 | [07 · Battery terminal value](07-battery-terminal-value/README.md) | W7 loss persisted across the equal-charge extension range | Re-optimize |
 | [08 · State-limited phylogenetic characters](08-six-state-phylogenies/README.md) | Proposed nᵣ = 3r+1 for all r ≥ 4, via a construction balancing the state counts for any 4 through n−3 characters | External review and priority check |
-| [09 · Five-stage futility designs](09-five-stage-designs/README.md) | Exact stability windows for four candidate optima. The closest improvement appears at a common error cap of about 0.1000196422 | Replicate the stability windows |
+| [09 · Five-stage futility designs](09-five-stage-designs/README.md) | Four local optimality maps with 26 possible winning schedules and eight boundary points under separate error caps | Audit the model and horizon proof |
 | [10 · Neural operators on real systems](10-neural-operator-transfer/README.md) | Real-test data identified in all training regimes. Five-system comparison complete | Get simulation scores |
-| [11 · Crystal grid optimization](11-crystal-grid/README.md) | Proposed local stability at every commensurate period, plus arbitrary-period energy bounds for oxygen defects, cation defects and specified joint changes | Bound general mixed defects |
-| [12 · Fullerene Clar numbers](12-fullerene-clar-bound/README.md) | 23,643,972 covers checked through 130 vertices. A stronger bound reaches the target from 90 for the specified modified leapfrogs | Check applicability beyond leapfrogs |
+| [11 · Crystal grid optimization](11-crystal-grid/README.md) | Proposed sharp exchange cost of 35.110124948… eV per pair, plus a boundary penalty, with oxygen and cation sites fixed | Review the sharp cost and mixed defects |
+| [12 · Fullerene Clar numbers](12-fullerene-clar-bound/README.md) | All specified modified leapfrogs meet the target. A weighted pairing computes the exact bipartization cost for a fixed matching | Find matchings outside this family |
 
 ## Working on a problem
 

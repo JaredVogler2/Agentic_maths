@@ -82,3 +82,13 @@ The [phonon comparison](../11-crystal-grid/SOURCES.md) distinguishes rigorous in
 ## Four-character threshold · 27 December 2026
 
 The [exact threshold comparison](../08-six-state-phylogenies/SOURCES.md) records three further searches for the conjectured value, path colorings and partial split methods. Four unrestricted characters are known to suffice. Review whether the older constructions also give balanced state counts after suitable choices. The [new manuscript](../08-six-state-phylogenies/MANUSCRIPT.md) uses two families of directed paths and a direct uniqueness argument. The screened records did not reveal a general proof of the same bound. Priority remains unresolved.
+
+## Parallel studies · 27 December 2026
+
+Each problem log records the exact search questions and the limits of the screen.
+
+- **11.** [Charge ordering and translated lattice polarization](../11-crystal-grid/SOURCES.md) are the relevant comparisons. Check whether an earlier all-parameter result covers the face-centered cubic translate and supplies the quantitative boundary cost.
+- **09.** [Exact tests and stopping boundaries](../09-five-stage-designs/SOURCES.md) use different admissible decisions, objectives and calendars. The result here maps separate error budgets around four benchmarks. The underlying supplement still requires direct inspection.
+- **12.** [Induced bipartite subgraphs](../12-fullerene-clar-bound/SOURCES.md) already admit polynomial algorithms under the relevant degree and planarity assumptions. The contribution to assess is the direct twelve-pentagon calculation and use of its certificate. Check for prior applications of matching-preserving contractions to the same families.
+
+No priority or patent conclusion follows from titles and abstract excerpts. The public results have no independent external endorsement.
