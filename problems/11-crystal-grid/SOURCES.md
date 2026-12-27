@@ -37,3 +37,18 @@ Queries used in this follow-up
 - Are there rigorous lower bounds for all stoichiometric cation defects and interstitials in SrTiO3 using an Ewald lattice potential with frozen oxygen sites?
 
 This screen did not identify an identical guarantee for the stated conventions. It cannot establish priority. Full-text comparison of close methods, checking subsequent versions and a separate patent search remain outstanding. No physical or patentability inference follows from the search.
+
+## All-period stability screen · 27 December 2026
+
+Additional SciSpace queries screened titles and selected abstracts for [ALL_WAVES.md](ALL_WAVES.md).
+
+- Which papers prove phonon stability with a rigorous uniform bound for the entire Brillouin zone of a multilattice using interval arithmetic or interpolation?
+- What are the mathematical results on phonon stability, atomistic stability constants and long-range Coulomb forces in ionic crystals and multilattices?
+- Which papers use Bernstein polynomials or certified interpolation to bound eigenvalues of a Bloch dynamical matrix for phonon stability or band gaps in a crystal?
+
+- [Olson and Ortner on multilattice defects](https://scispace.com/papers/regularity-and-locality-of-point-defects-in-multilattices-1wtc51vux5?utm_source=chatgpt&utm_medium=tool) work under a phonon stability hypothesis. Our question concerns how to check stability for this particular Ewald model.
+- [Davies and Mainville](https://scispace.com/papers/long-wavelength-normal-mode-vibrations-of-infinite-ionic-13bmgibaab?utm_source=chatgpt&utm_medium=tool) treat long wavelengths in ionic lattices. [Elliott, Triantafyllidis and Shaw](https://scispace.com/papers/stability-of-crystalline-solids-i-continuum-and-atomic-255829fr25?utm_source=chatgpt&utm_medium=tool) distinguish lattice and continuum criteria.
+- [Hoang, Plum and Wieners](https://scispace.com/papers/a-computer-assisted-proof-for-photonic-band-gaps-wifuexf0nv?utm_source=chatgpt&utm_medium=tool) give a computer-assisted spectral argument in photonic crystals. [Lei et al.](https://scispace.com/papers/band-structure-analysis-of-phononic-crystals-based-on-the-323aezvrex?utm_source=chatgpt&utm_medium=tool) use Chebyshev methods for uncertain phononic crystals.
+- [Liu on certified crystal dynamics](https://scispace.com/papers/differential-algebraic-framework-for-quantum-and-non-jyplh6q2dw9l?utm_source=chatgpt&utm_medium=tool) also surfaced in this search. Its methods, bibliographic status and possible overlap need full-text review.
+
+The candidate contribution is the explicit long-wave bound for this ionic model combined with its reproducible certificate. The screen provides no evidence of priority or experimental validation.

@@ -8,13 +8,19 @@
 
 Can the lowest energy for SrTiO₃ with eight formula units on an 8³ grid be certified without an imposed space-group symmetry? This would give a trustworthy target for approximate crystal search.
 
-**Current result.** Five global grid certificates, a period-independent cation bound with oxygen fixed, and continuous local stability through cubic repeat 24 in the stated model.
+**Current result.** Proposed local stability at every commensurate period, plus arbitrary-period energy bounds for oxygen defects, cation defects and specified joint changes.
 
 ## Next test
 
-Independently reconstruct the defect and Hessian calculations. Extend the argument to moving oxygen at arbitrary periods and control long-wavelength modes. The global continuous minimum is open.
+Replicate the all-wave bound with a separate Hessian implementation. Seek a global grid proof for unrestricted simultaneous defects modulo translations. Cell strain and the global continuous minimum remain open.
 
 ## Progress log
+
+### 2026-12-27 · From finite wavelengths to all periods and joint defects
+
+The [revised manuscript](MANUSCRIPT.md) extends the continuous result to any fixed commensurate cell with all species mobile. The [all-wave proof](ALL_WAVES.md) bounds the Hessian by the squared maximum wave coordinate, using 34 interpolation boxes and a Taylor estimate at zero. All 4,250 control matrices passed. No uniform positive acoustic gap is asserted.
+
+With the cations fixed, the [oxygen bound](OXYGEN.md) exceeds 0.67 eV per displaced oxygen on the grid. For [simultaneous changes](MIXED.md) the proposed bound exceeds 3.8 eV per Sr/Ti exchange pair plus 0.67 eV per one-step oxygen shift. These last two coefficients may be used jointly only under the hypotheses of the mixed proof. Separate primitive-cell sums checked [476 oxygen placements](results/oxygen_primitive.csv) and [65 mixed cases](results/mixed_primitive.csv). See the [literature screen](SOURCES.md) for remaining priority questions.
 
 ### 2026-12-27 · Cross-checking the cation energies
 

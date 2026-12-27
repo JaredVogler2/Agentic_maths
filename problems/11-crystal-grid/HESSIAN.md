@@ -4,6 +4,8 @@
 
 **Proposition · 27 December 2026.** Keep the cell vectors fixed. For any repeat d = 1,…,24 of the [reference](PROOF.md) in all three directions, the Hessian on the orthogonal complement of translations is strictly greater than 0.01 times the identity in eV/Å². The norm is the sum of squared Cartesian displacements over all ions, without mass factors. The reference is a strict local minimum modulo translation. The same conclusion holds for any intermediate period lattice between daℤ³ and aℤ³, by repeating the displacement and scaling both energy and squared norm by the repeat count.
 
+**Later extension.** The [all-wave argument](ALL_WAVES.md) now treats unbounded commensurate periods with a wave-dependent bound. The results below record the finite check with its own stronger numerical margin.
+
 The largest cell has 69,120 ions. Its discrete global optimum has not been established here. No statement is made for arbitrary continuous competitors, unbounded periods, cell strains or a different force field.
 
 ## Differentiability and stationarity

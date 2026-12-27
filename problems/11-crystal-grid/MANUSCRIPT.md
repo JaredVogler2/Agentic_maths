@@ -1,11 +1,11 @@
-# Periodic defect bounds and local stability in a rigid-ion model of strontium titanate
+# Periodic defect bounds and all-wave local stability in a rigid-ion model of strontium titanate
 
 **Working manuscript · 27 December 2026**  
 [Research log](README.md) · [Literature and search record](SOURCES.md) · [Evidence archive](../records/README.md)
 
 ## Abstract
 
-We study a fixed neutral model of SrTiO₃ with charges +2, +4 and −2 and a truncated Buckingham interaction. Three questions arise when removing restrictions from a periodic grid optimization. Can one certify a discrete optimum without imposing point symmetry? Can a defect bound hold independently of the period? Can continuous displacements lower the energy locally? We present finite grid certificates for two through six primitive repeats per side. With oxygen fixed, the energy cost exceeds 0.56 eV per cation outside its prescribed sublattice for every commensurate period on the same grid. For exchanges alone the cost exceeds 31.7499 eV per exchanged pair. In a separate continuous calculation, the Hessian at the reference is positive modulo translation for cubic repeats through 24. The three conclusions have different domains. A global minimum for arbitrary oxygen and cation placements at unbounded periods remains open.
+We study a fixed neutral model of SrTiO₃ with charges +2, +4 and −2 and a truncated Buckingham interaction. Three questions arise when removing restrictions from a periodic grid optimization. Can one certify a discrete optimum without imposing point symmetry? Can a defect bound hold independently of the period? Can continuous displacements lower the energy locally? We present finite grid certificates for two through six primitive repeats per side. With oxygen fixed, the energy cost exceeds 0.56 eV per cation outside its prescribed sublattice for every commensurate period on the same grid. For exchanges alone the cost exceeds 31.7499 eV per exchanged pair. With cations fixed instead, the lower bound is 0.67 eV per displaced oxygen. A joint estimate covers exchanges with one-step oxygen motion. In a separate continuous calculation, we prove a quadratic lower bound on the Hessian across the entire reciprocal cell, giving local stability modulo translation at every commensurate period. The three conclusions have different domains. A global minimum for arbitrary oxygen and cation placements at unbounded periods remains open.
 
 ## 1. Motivation
 
@@ -49,15 +49,37 @@ A [separate integer checker](FIXED_POINT.md) reproduces the five bounds without 
 
 For general cation motion the first estimate gives a negative coefficient near −0.53844 eV for Sr one grid step from its normal site. Assign each such Sr to its nearest normal Sr site. Several assigned Sr repel each other. With one assigned Sr, an occupied center removes a presumed attraction. A vacant center instead supplies a choice between repulsion and overestimated attraction at four neighboring Ti sites. These disjoint corrections recover at least 1.10 eV per problematic Sr. The smallest corrected coefficient exceeds 0.56154 eV. The [complete proof](CATIONS.md) includes the image counting and [outward bounds](results/cations.txt). The argument relies on fixing the oxygen array throughout.
 
+### Oxygen vacancies and displacements
+
+**Result 3.** Keep the ideal Sr and Ti positions. Any feasible grid arrangement with m > 0 oxygen ions off their normal sites costs more than 0.67 m eV relative to the ideal reference, for any commensurate period. The [oxygen proof](OXYGEN.md) assigns the nearest interstitial type to its unique adjacent reference site. The exclusion distances make this map injective. The two remaining interstitial types are counted against the unassigned reference sites. To control oxygen–oxygen interactions we allocate the cost of each nearest pair to its endpoints and use overlapping eight-site cubes to bound the remaining attractions. The [independent primitive-cell calculation](results/oxygen_primitive.csv) evaluates all 476 placements of three oxygens directly.
+
+The two bounds for fixed sublattices cannot be added. For instance, translating the entire reference by (2,2,2) grid steps exchanges the cation sites and moves every oxygen off its original orbit while leaving the energy unchanged.
+
+### Joint changes
+
+**Result 4.** Retain the cation site set, allow k exchanged pairs and allow m oxygen ions to move one grid step from their centers, subject to the exclusions. For k+m > 0 the energy cost exceeds 3.8 k + 0.67 m eV per cell. The [mixed-defect proof](MIXED.md) bounds the reciprocal energy of the combined increment at a common Ewald parameter. For the direct contribution it uses the unused part of each oxygen contact bound at most twice, each time with half weight. A local search around twelve neighboring oxygen sites visits 2,313,403 partial assignments. This establishes a joint estimate without assuming the constituent changes have independent energies.
+
 ## 5. Continuous local stability
 
-**Result 3.** At fixed cell vectors and any cubic repeat d from 1 to 24, all nontranslational Hessian eigenvalues at the reference exceed 0.01 eV/Å² in Cartesian coordinates. This permits independent infinitesimal motion of every ion, including oxygen. It also covers any displacement periodic with an intermediate lattice between daℤ³ and aℤ³.
+**Finite comparison.** At fixed cell vectors and any cubic repeat d from 1 to 24, all nontranslational Hessian eigenvalues at the reference exceed 0.01 eV/Å² in Cartesian coordinates. This permits independent infinitesimal motion of every ion, including oxygen. It also covers any displacement periodic with an intermediate lattice between daℤ³ and aℤ³.
 
 **Method.** Inversion forces stationarity. Fourier transformation reduces the Hessian to 15 × 15 blocks. Integer interval arithmetic, Gaussian tail bounds and strict Schur pivots certify 2,736 frequency representatives after symmetry reduction. The translation kernel is removed only at zero frequency. See the [derivation](HESSIAN.md) and [class census](results/hessian.csv). A separate supercell calculation agrees on three oxygen directions. Positivity gives a strict local minimum modulo translation. The computation gives no period-independent acoustic gap.
 
+### Proof for unbounded periods
+
+**Result 5.** For every nonzero wave vector q represented in [−1/2,1/2]³, in primitive reciprocal units, the unweighted Cartesian Hessian H(q) satisfies
+
+    H(q) ≻ ‖q‖∞² I     in eV/Å².
+
+At q = 0 the kernel consists precisely of translations. The reference is a strict local energy minimum modulo translations for every fixed commensurate period, including oblique cells.
+
+**Argument.** Removing the positive semidefinite reciprocal term indexed by h = 0 yields a smooth lower matrix F. We bound derivatives of the analytic Ewald terms using complex disks that avoid the poles. On 34 boxes we control the interpolation error and verify 4,250 Bernstein coefficient matrices by integer interval elimination. This proves the inequality down to a maximum wave coordinate of 1/256. Evenness then permits a Taylor comparison along each ray between that endpoint and zero. The fourth-order error is smaller than the certified margin. The bound scales quadratically and allows acoustic eigenvalues to approach zero.
+
+The [detailed proof and checker](ALL_WAVES.md) extend the earlier finite calculation. The result concerns the model at prescribed lattice vectors. [Prior work on multilattice defects](https://scispace.com/papers/regularity-and-locality-of-point-defects-in-multilattices-1wtc51vux5?utm_source=chatgpt&utm_medium=tool) illustrates the role of a phonon stability assumption. [Lattice and continuum stability criteria](https://scispace.com/papers/stability-of-crystalline-solids-i-continuum-and-atomic-255829fr25?utm_source=chatgpt&utm_medium=tool) have different scopes.
+
 ## 6. Interpretation and tests still needed
 
-These results separate the effects of finite cell size, fixed oxygen and continuous local motion. None implies a global continuum optimum. In particular, the local result admits neither strain nor large displacements. [First-principles studies of cubic instabilities](https://scispace.com/papers/a-first-principles-investigation-into-the-ferroelectric-and-161l43fjpa?utm_source=chatgpt&utm_medium=tool) and [assessments of potential transferability](https://scispace.com/papers/interatomic-potentials-for-strontium-titanate-an-assessment-22l9z6hsa3?utm_source=chatgpt&utm_medium=tool) make it important to distinguish this rigid-ion calculation from experimental phase stability. The most useful next checks are an independent implementation of the defect accounting and Hessian, control of long-wavelength modes as q tends to zero, and a lower bound permitting oxygen defects at arbitrary periods.
+These results separate the effects of finite cell size, fixed oxygen and continuous local motion. None implies a global continuum optimum. In particular, the local result admits neither strain nor large displacements. [First-principles studies of cubic instabilities](https://scispace.com/papers/a-first-principles-investigation-into-the-ferroelectric-and-161l43fjpa?utm_source=chatgpt&utm_medium=tool) and [assessments of potential transferability](https://scispace.com/papers/interatomic-potentials-for-strontium-titanate-an-assessment-22l9z6hsa3?utm_source=chatgpt&utm_medium=tool) make it important to distinguish this rigid-ion calculation from experimental phase stability. The most useful next checks are an independent implementation of the defect accounting and Hessian, a check of the Bernstein and long-wave estimates, and a global bound permitting arbitrary simultaneous changes of all species.
 
 ## Reproducibility and disclosures
 
