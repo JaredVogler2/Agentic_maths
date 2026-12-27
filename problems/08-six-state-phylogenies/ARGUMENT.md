@@ -8,7 +8,7 @@
 
 Let T be an unrooted binary tree with n ≥ 19 labelled leaves. Write m(n) = ⌈(n−3)/5⌉. The proposed claim is that m(n) characters with at most six states each suffice to define T. Each character is a partition of the taxa. It is convex on a tree if the minimal connected subtrees spanning its separate states are pairwise vertex-disjoint. A collection defines T if the only phylogenetic tree on those taxa where every character is convex is T, up to an isomorphism fixing the labels. Internal vertices have degree at least three.
 
-The [project source audit](../../publication_scout/opportunities/PS-L065_phylo-critical-leaf-number/STATUS.md) attributes the lower bound n₆ ≥ 19 and Conjecture 7.1 to [Li and Long](https://arxiv.org/abs/2606.06905). With that lower bound, the claim would yield n₆ = 19. This note addresses the upper bound. It does not rederive the literature lower bound, establish priority or address general r.
+The [project source audit](../../publication_scout/opportunities/PS-L065_phylo-critical-leaf-number/STATUS.md) attributes the lower bound n₆ ≥ 19 and Conjecture 7.1 to [Li and Long](https://arxiv.org/abs/2606.06905). With that lower bound, the claim would yield n₆ = 19. The [18-leaf obstruction](LOWER.md) now rederives the lower bound. The [partial split audit](CLOSURE.md) verifies the finite cases by a different argument, and a [shorter proof route](FIVE.md) treats 24–28 by structural cases. Use either the full finite check below or the shorter route followed by sections 2 and 3. Neither establishes priority or the general conjecture.
 
 ## 1. Finite cases from 19 through 28
 

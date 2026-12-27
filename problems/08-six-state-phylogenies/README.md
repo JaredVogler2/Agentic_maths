@@ -8,13 +8,21 @@
 
 Can every unrooted binary tree with n ≥ 19 leaves be uniquely specified by just ⌈(n−3)/5⌉ convex characters using at most six states each? A character groups leaves so the connecting subtrees of different states are disjoint. This is the r = 6 case of [Li and Long's conjecture](https://scispace.com/papers/an-explicit-o-r-log-r-threshold-for-attaining-the-semple-k5i1j6480ft5?utm_source=chatgpt&utm_medium=tool) about how much character information suffices in principle.
 
-**Current result.** 11,542,983 shapes passed at 19–28 leaves. Proof draft for all larger sizes.
+**Current result.** Independent split proof for all 11,542,983 shapes. A new reduction needs only 206,993 bases.
 
 ## Next test
 
-Independently review the enumeration, uniqueness check, six-color construction and five-pair lifting proof. Check the original lower bound, definitions and recent literature before claiming the threshold.
+Review the five-color case analysis, the proof for larger trees and the source definitions independently. Check recent literature for priority before presenting this as a resolution.
 
 ## Progress log
+
+### 2026-12-27 · Independent verification and a smaller proof
+
+**The proposed threshold of 19 survived the audit.** The [lower-bound argument](LOWER.md) constructs an 18-leaf tree that any three admissible characters fail to identify uniquely. A separate [direct span check](results/snowflake.txt) produced a different compatible tree for all 480 eligible colorings. This recovers a known lower bound.
+
+The previous two verifiers shared the same search method. The [new check](CLOSURE.md) derives mandatory tree splits without searching competing trees. It verified all **11,542,983** original witnesses, with an independent labelled count at each size and matching file digests. Just one 23-leaf witness needed additional state pairs. All 20 internal splits then followed without modifying the witness. [Output](results/closure.txt).
+
+A [five-color construction](FIVE.md) now covers 24–28 leaves by reduction and local templates. This would cut the required finite cases by **98.2%**, to the 206,993 shapes at 19–23 leaves. The full check remains available even if this simplification needs revision. We checked the capacity argument and simultaneous attachments in the [larger-tree draft](ARGUMENT.md) and found no counterexample. This is an internal proof audit. External review and priority remain open.
 
 ### 2026-12-27 · Full finite check and general proof draft
 
