@@ -1,4 +1,4 @@
-# Six-state phylogenetic trees
+# State-limited characters for phylogenetic trees
 
 [All problems](../README.md) · [Progress log](#progress-log) · [Sources](SOURCES.md) · [Parent project PS-L065](../../publication_scout/opportunities/PS-L065_phylo-critical-leaf-number/README.md) · [Reproduce](REPRODUCE.md)
 
@@ -6,15 +6,23 @@
 
 ## Research question
 
+How many leaves suffice for every binary tree to attain the minimum character count for a given state cap r? The original six-state question follows.
+
 Can every unrooted binary tree with n ≥ 19 leaves be uniquely specified by just ⌈(n−3)/5⌉ convex characters using at most six states each? A character groups leaves so the connecting subtrees of different states are disjoint. This is the r = 6 case of [Li and Long's conjecture](https://scispace.com/papers/an-explicit-o-r-log-r-threshold-for-attaining-the-semple-k5i1j6480ft5?utm_source=chatgpt&utm_medium=tool) about how much character information suffices in principle.
 
-**Current result.** Candidate thresholds of 19 for six states and 22 for seven. The seven-state census checked 7,425,012 shapes.
+**Current result.** Proposed linear threshold bound 3r+1 ≤ nᵣ ≤ 5r−1 for all r ≥ 4, with earlier candidate exact values n₆ = 19 and n₇ = 22.
 
 ## Next test
 
-Audit the seven-state lift and the exceptional seven-vertex cluster independently. Reconcile both threshold statements with the source literature and check for prior results.
+Independently review the equal-side cases in the three-pair lemma, compare the grouping rule with the full texts of prior character constructions, and attack the remaining four- and five-character ranges.
 
 ## Progress log
+
+### 2026-12-27 · A general linear bound and a first manuscript
+
+The [draft](MANUSCRIPT.md) gives the minimum character count whenever six or more characters are required. A shorter argument already suffices for eight or more. The [three-pair lemma](THREE_PAIRS.md) handles the boundary of six and seven. The general interval still open in this approach is 3r+1 through 5r−2 leaves. The lower bound is due to Li and Long.
+
+A [second construction for odd counts](ODD.md) and [verification log](PALETTE_TESTS.md) record 11,770 generated instances, 301 comparisons of character systems against exhaustive sets of small labelled competitors, and a separate recursion for the load lemma. A negative control located a root choice that forces adjacent unit vertices together. Rerooting fixes the obstruction. See [prior art](SOURCES.md) for the comparison and unresolved overlaps. These are internal reviews of a theorem draft.
 
 ### 2026-12-27 · Extending the proof to seven states
 
