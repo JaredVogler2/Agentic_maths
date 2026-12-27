@@ -8,13 +8,17 @@
 
 Which five-stage futility designs minimize sample size under the published constraints? Exact values would distinguish a heuristic's performance from the true limits of the model. The [paper](https://doi.org/10.1080/10618600.2025.2612633) and [supplement](https://doi.org/10.6084/m9.figshare.31062046.v1) are identified in the repository. The literature search returned mostly two-stage work, so external coverage here is weak.
 
-**Current result.** Candidate optima for all four outstanding rows. The 69-person design improves to 47.737572 expected.
+**Current result.** Candidate optima for all four outstanding rows. The 69-person design improves to an expected sample size of 47.737572 under the null.
 
 ## Next test
 
 Reconcile the exact class C assumptions and transcriptions with the original supplement. Independently audit the pruning and the unbounded-horizon argument.
 
 ## Progress log
+
+### 2026-12-27 · Extension beyond the cutoff increment restriction
+
+The [normalization argument](NORMALIZATION.md) shows how to convert a competing fixed schedule with up to five looks and arbitrary deterministic futility cutoffs into the searched class. It preserves the set of paths that reject and can only reduce expected sample size. The [small path check](results/normalize.txt) passed 678,144 comparisons. This proposed extension still requires a fixed calendar, with futility as the only early decision. It depends on the optimality and terminal arguments below.
 
 ### 2026-12-27 · Exhaustive search and a better minimax tie-break
 
