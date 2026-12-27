@@ -8,13 +8,33 @@
 
 Can every unrooted binary tree with n ≥ 19 leaves be uniquely specified by just ⌈(n−3)/5⌉ convex characters using at most six states each? A character groups leaves so the connecting subtrees of different states are disjoint. This is the r = 6 case of [Li and Long's conjecture](https://scispace.com/papers/an-explicit-o-r-log-r-threshold-for-attaining-the-semple-k5i1j6480ft5?utm_source=chatgpt&utm_medium=tool) about how much character information suffices in principle.
 
-**Current result.** All 167,029 shapes at 22 and 23 leaves passed two checkers.
+**Current result.** 11,542,983 shapes passed at 19–28 leaves. Proof draft for all larger sizes.
 
 ## Next test
 
-Audit the lifting lemmas and derive uniform rules for the remaining low-cherry families. The finite base window alone cannot prove the threshold for all n.
+Independently review the enumeration, uniqueness check, six-color construction and five-pair lifting proof. Check the original lower bound, definitions and recent literature before claiming the threshold.
 
 ## Progress log
+
+### 2026-12-27 · Full finite check and general proof draft
+
+**We have a candidate argument for every n ≥ 19.** The [proof draft and reproduction commands](ARGUMENT.md) combine a complete finite check through 28 leaves with two constructions for larger trees. If the argument holds and the lower bound in the [source audit](../../publication_scout/opportunities/PS-L065_phylo-critical-leaf-number/STATUS.md) applies as stated, the six-state threshold in [Li and Long's conjecture](https://arxiv.org/abs/2606.06905) is exactly 19. Expert review and a priority check are outstanding.
+
+- **19–28 leaves.** [Two checks](results/verified_window.txt) found a defining set for every one of **11,542,983** unlabelled shapes. The new 24–28 range accounts for 11,335,990 of them. The [generator](scripts/census.cpp) and [second verifier](scripts/second.cpp) agree with the [centroid count](results/count_window.txt) and the [independent dissymmetry count](results/dissymmetry.txt). Both uniqueness checks use the same split criterion. [File digests](results/census.sha256) make it possible to compare regenerated witnesses without storing large files here.
+- **At least 29 leaves, up to eight cherries.** The [six-color construction](SIX.md) handles adjacent branching points for any intervening path lengths. The [local checker](scripts/six.py) covers all 1,309 labelled branching trees of orders three through six and 57 load profiles. [Results](results/six.txt). A [preliminary seven-color check](scripts/clusters.py) with stronger path restrictions is retained for comparison ([output](results/clusters.txt)).
+- **At least 29 leaves, nine or more cherries.** Remove one leaf from each of five well-separated pairs. [The lifting proof](ARGUMENT.md#3-nine-or-more-cherries-from-29-leaves-onward) shows how one extra character forces all five pairs back into position. Each application reduces the proof to a tree with five fewer leaves.
+
+The older entries below record intermediate questions at the time of each check. The latest draft supersedes the earlier 24–63 search range.
+
+### 2026-12-27 · Conditional reduction for trees with few cherries
+
+The [extended argument](SEPARATED.md#extension-to-trees-with-at-most-eight-cherries-and-at-least-64-leaves) assigns distinct colors around each connected group of internal vertices lacking leaf neighbors. It treats trees with at most eight cherries from 64 leaves onward, including adjacent branching points. If the construction and previous lifting argument both survive review, **the smallest counterexample would have to lie between 24 and 63 leaves**. The extension is a proof draft. The tests below do not verify its full scope.
+
+### 2026-12-27 · A construction for all sizes in a restricted family
+
+The [proof draft](SEPARATED.md) covers every n ≥ 19 when no two internal vertices without leaf neighbors are adjacent. Balance a proper edge coloring, remove each color to obtain one convex character, then reconstruct the tree by adding a single leaf at each step using forced four-leaf relationships. This handles arbitrarily long paths in the reduced skeletons under the stated separation condition. At this stage adjacent branching points still needed a construction.
+
+The [deterministic construction](scripts/separated.py) passed the insertion verifier on all **16,744** matching shapes in the 19–23 census. [Counts by size](results/separated.txt). Run `python3 scripts/separated.py "$d/insert"` after compiling the verifier below. This is computational corroboration, pending external review.
 
 ### 2026-12-27 · Two finite cases completed and the 21-leaf archive rechecked
 
@@ -26,7 +46,7 @@ We generated four characters with at most six states each for **every 22- and 23
 | 22 | 52,233 | 52,233 | New constructions and second check |
 | 23 | 114,796 | 114,796 | New constructions and second check |
 
-This fills the two missing base sizes for the [proposed five-leaf induction](../../publication_scout/opportunities/PS-L065_phylo-critical-leaf-number/findings/F06_general-cherry-induction-reduction/FINDING.md). **The all-size result is still open.** The induction needs review, and the families with few separated cherries still need constructions. The two new programs share a mathematical criterion, so agreement cannot rule out a common proof error.
+This fills the two missing base sizes for the [proposed five-leaf induction](../../publication_scout/opportunities/PS-L065_phylo-critical-leaf-number/findings/F06_general-cherry-induction-reduction/FINDING.md). At this stage the induction needed review, and the families with few separated cherries needed constructions. The two new programs share a mathematical criterion, so agreement cannot rule out a common proof error.
 
 #### Why the checks work
 

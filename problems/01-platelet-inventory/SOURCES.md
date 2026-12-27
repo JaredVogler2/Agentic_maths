@@ -18,3 +18,8 @@ SciSpace, 27 December 2026. Each query returned 20 records. Screening used title
 ### Selected records
 
 - [Platelet Inventory Management with Approximate Dynamic Programming](https://scispace.com/papers/platelet-inventory-management-with-approximate-dynamic-uea089yb1wzi?utm_source=chatgpt&utm_medium=tool) — 2025 · Hossein Abouee‐Mehrizi, Mahdi Mirjalili, Vahid Sarhangian · Informs Journal on Computing · Journal Article
+
+## 27 December 2026 · Follow-up evidence
+
+- [archived Figure EC.1 means](https://github.com/INFORMSJoC/2023.0245/blob/b9c4b01ccfda3b0832c6741fe824b3c580edf3b1/data/Figure%20EC.1/ADPerf_m8_RelGap.csv)
+- [published algorithm](https://github.com/INFORMSJoC/2023.0245/blob/b9c4b01ccfda3b0832c6741fe824b3c580edf3b1/src/m%20%3D%208/ADP.py#L114-L405)

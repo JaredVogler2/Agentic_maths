@@ -1,4 +1,4 @@
-// Independent verifier for 22- and 23-leaf certificates.
+// Independent verifier for 19- through 28-leaf certificates.
 // Usage: g++ -O3 -std=c++20 -fopenmp second.cpp -o second
 //        ./second 22 witness22.txt
 // For a binary tree, two distinct state spans intersect iff they share
@@ -10,12 +10,11 @@
 #include <cstdint>
 #include <fstream>
 #include <iostream>
-#include <set>
 #include <stdexcept>
 #include <string>
 #include <vector>
 using namespace std;
-using U = uint32_t;
+using U = uint64_t;
 using B = uint64_t;
 
 void require(bool ok) {
@@ -25,30 +24,35 @@ void require(bool ok) {
 struct Parse {
     string shape, digits;
     int pos = 0, color = 0, leaves = 0;
-    int count[4] = {1,1,1,1};
-    U leaf[24] = {};
+    int count[5] = {1,1,1,1,1};
+    U leaf[32] = {};
     vector<vector<int>> adj;
+    vector<unsigned> used;
     U subtree(U states, int parent = -1) {
         bool root = parent == -1;
         int node = adj.size();
         adj.emplace_back();
+        used.push_back(0);
         if (!root) {
             adj[parent].push_back(node);
             adj[node].push_back(parent);
         }
         char ch = shape.at(pos++);
         if (ch == '.') {
-            require(!root && leaves < 23);
+            require(!root && leaves < 28);
             leaf[leaves++] = states;
             return states;
         }
         require(ch == '(');
         if (!root) {
             int c = digits.at(color++) - '0';
-            require(c >= 0 && c < 4 && count[c] < 6);
+            require(c >= 0 && c < 5 && count[c] < 6);
+            require(!(used[parent] & (1u << c)));
+            used[node] = 1u << c;
+            used[parent] |= used[node];
             // Descending a cut edge starts a fresh state in that character.
-            states &= ~(63u << (7*c));
-            states |= 1u << (7*c + count[c]++);
+            states &= ~(63ULL << (7*c));
+            states |= 1ULL << (7*c + count[c]++);
         }
         U seen = 0;
         int arity = 0;
@@ -100,10 +104,11 @@ struct Parse {
         return min(a,b) + "|" + max(a,b);
     }
     void read(int n) {
-        U seen = subtree(1u | 1u<<7 | 1u<<14 | 1u<<21);
+        U seen = subtree(1u | 1u<<7 | 1u<<14 | 1u<<21 | 1ULL<<28);
         require(pos == int(shape.size()) && color == int(digits.size()));
         require(leaves == n && color == n-3);
-        for (int c = 0; c < 4; ++c)
+        if (n <= 23) require(count[4] == 1);
+        for (int c = 0; c < 5; ++c)
             require(((seen >> (7*c)) & 63u) == (1u << count[c])-1);
     }
 };
@@ -111,18 +116,19 @@ struct Parse {
 struct Tree {
     // Each edge is represented by the set of leaves away from leaf 0
     // and a mask of its own index and those of all descendant edges.
-    U side[43];
-    B below[43];
+    U side[56];
+    B below[56];
 };
 
 struct Search {
     int n, solutions = 0;
-    U low[4096], high[2048];
-    Tree stack[24];
-    U states(U x) const { return low[x & 4095] | high[x >> 12]; }
+    U table[4][128];
+    Tree stack[30];
+    U states(U x) const { return table[0][x & 127] | table[1][(x >> 7) & 127]
+                                | table[2][(x >> 14) & 127] | table[3][x >> 21]; }
     static bool conflict(U x) {
-        // Four 6-bit state sets with a guard bit each to avoid borrow.
-        constexpr U ones = 1u | 1u<<7 | 1u<<14 | 1u<<21;
+        // Five 6-bit state sets with a guard bit each to avoid borrow.
+        constexpr U ones = 1u | 1u<<7 | 1u<<14 | 1u<<21 | 1ULL<<28;
         return (x & ((x | (ones << 6)) - ones)) != 0;
     }
     void extend(int k) {
@@ -158,11 +164,11 @@ struct Search {
     }
     bool unique(Parse &p) {
         n = p.leaves;
-        low[0] = high[0] = 0;
-        for (U i=1; i<4096; ++i)
-            low[i] = low[i & (i-1)] | p.leaf[countr_zero(i)];
-        for (U i=1; i<(1u<<(n-12)); ++i)
-            high[i] = high[i & (i-1)] | p.leaf[12+countr_zero(i)];
+        for (int j = 0; j < 4; ++j) {
+            table[j][0] = 0;
+            for (unsigned i = 1; i < 128; ++i)
+                table[j][i] = table[j][i & (i-1)] | p.leaf[j*7+countr_zero(i)];
+        }
         Tree &t = stack[3];
         t.side[0]=2; t.side[1]=4; t.side[2]=6;
         t.below[0]=1; t.below[1]=2; t.below[2]=7;
@@ -177,14 +183,16 @@ struct Search {
 int main(int argc, char **argv) {
     require(argc == 3);
     int n = stoi(argv[1]);
-    require(n == 22 || n == 23);
+    require(19 <= n && n <= 28);
+    // Counts from count_window.py
+    constexpr int expected[] = {5098,11020,23846,52233,114796,254371,565734,1265579,2841632,6408674};
     ifstream f(argv[2]);
     require(bool(f));
     vector<pair<string,string>> data;
-    set<string> shapes;
+    data.reserve(expected[n-19]);
     string shape, colors;
     while (f >> shape) {
-        require(bool(f >> colors) && shapes.insert(shape).second);
+        require(bool(f >> colors));
         data.emplace_back(shape, colors);
     }
     vector<string> canonical(data.size());
@@ -204,6 +212,6 @@ int main(int argc, char **argv) {
     require(adjacent_find(canonical.begin(), canonical.end()) == canonical.end());
     cout << n << " leaves, " << data.size() << " nonisomorphic shapes, "
          << pass << " unique convex realizations, "
-         << data.size()-pass << " failures\n";
-    return pass == int(data.size()) && pass == (n==22 ? 52233 : 114796) ? 0 : 1;
+         << data.size()-pass << " failures" << endl;
+    return pass == int(data.size()) && pass == expected[n-19] ? 0 : 1;
 }

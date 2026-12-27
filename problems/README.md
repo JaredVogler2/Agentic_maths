@@ -4,22 +4,22 @@
 
 ## Cross-disciplinary questions
 
-Each folder opens with the question, evidence, limitations, next test and sources. Eight include runnable pilots. The four literature reviews describe what to check before running an experiment. Project links connect narrower follow-ups to their longer research histories.
+Each folder includes the question, a dated progress log, evidence, limitations, code and the next test. The 27 December follow-up separates computational checks from broader claims that remain open. Project links connect narrower follow-ups to their longer research histories.
 
 | Problem | Current evidence | Next step |
 |---|---|---|
-| [01 · Platelet inventory decisions](01-platelet-inventory/README.md) | Replayed 36 baselines and changed 15 first orders | Retrain |
-| [02 · Metallic glass prediction](02-metallic-glass/README.md) | Constructed five disjoint folds and tested a baseline | Retrain |
-| [03 · Counting units in FAERS studies](03-faers-counting-units/README.md) | Bounded two denominators from ten rows | Validate on new papers |
-| [04 · FreeSolv uncertainty estimates](04-freesolv-uncertainty/README.md) | Measured three interpretations of the same annotations | Trace sources |
-| [05 · Time-series classifier selection](05-classifier-selection/README.md) | Compared seven models on 112 datasets | Test independent splits |
-| [06 · Scheduling benchmark durations](06-scheduling-durations/README.md) | Checked 30 reported runs against a necessary bound | Resolve units first |
-| [07 · Battery terminal value](07-battery-terminal-value/README.md) | Reconciled two archives into operating and terminal values | Re-solve |
-| [08 · Six-state phylogenetic trees](08-six-state-phylogenies/README.md) | Counted the two outstanding base sizes by tree structure | Verify certificates |
-| [09 · Five-stage futility designs](09-five-stage-designs/README.md) | Isolated the precise timeout cases | Exact search |
-| [10 · Neural operators on real systems](10-neural-operator-transfer/README.md) | Separated metric selection from prior work on adaptation | Check overlap |
-| [11 · Crystal grid optimization](11-crystal-grid/README.md) | Distinguished a feasible energy from a proven optimum | Parked |
-| [12 · Fullerene Clar numbers](12-fullerene-clar-bound/README.md) | Separated the apparent correction from a possible extension | Check source first |
+| [01 · Platelet inventory decisions](01-platelet-inventory/README.md) | 216 archived means matched. Corrected sampling lowered held-out cost in 86 of 108 paired runs | Validate external seeds |
+| [02 · Metallic glass prediction](02-metallic-glass/README.md) | 120 fits. ExtraTrees led the MLP on all nine disjoint comparisons | Test CrabNet |
+| [03 · Counting units in FAERS studies](03-faers-counting-units/README.md) | No common integer total fits five rows at N = 7,037,004 under the tested assumptions | Audit extraction |
+| [04 · FreeSolv uncertainty estimates](04-freesolv-uncertainty/README.md) | Ranking flipped with weighting across 640 compounds | Resolve 105 records |
+| [05 · Time-series classifier selection](05-classifier-selection/README.md) | Three fixed splits beat adaptive stopping in 95 of 100 reorderings | Match compute |
+| [06 · Scheduling benchmark durations](06-scheduling-durations/README.md) | 150-task schedule attains 195.12 minutes under explicit rules | Confirm semantics |
+| [07 · Battery terminal value](07-battery-terminal-value/README.md) | W7 loss persisted across the equal-charge extension range | Re-optimize |
+| [08 · Six-state phylogenetic trees](08-six-state-phylogenies/README.md) | 11,542,983 shapes passed at 19–28 leaves. Proof draft for all larger sizes | Audit proof |
+| [09 · Five-stage futility designs](09-five-stage-designs/README.md) | Terminal sizes 69 and 72 bounded exactly. Four improved feasible designs | Close expected sizes |
+| [10 · Neural operators on real systems](10-neural-operator-transfer/README.md) | Real-test data identified in all training regimes. Five-system comparison complete | Get simulation scores |
+| [11 · Crystal grid optimization](11-crystal-grid/README.md) | Interval certificate for the specified 512-site P1 grid | Review certificate |
+| [12 · Fullerene Clar numbers](12-fullerene-clar-bound/README.md) | 5,769,740 generated graphs checked through 114 vertices | Check completeness |
 
 ## Working on a problem
 

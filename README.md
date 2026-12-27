@@ -4,7 +4,7 @@
 
 | Start here | Contents |
 |---|---|
-| [Cross-disciplinary problems](problems/README.md) | 12 questions with separate folders, sources, next steps and eight runnable pilots |
+| [Cross-disciplinary problems](problems/README.md) | 12 problem folders with dated progress logs, sources, scripts and results |
 | [Established projects by field](problems/PORTFOLIO.md) | 78 project READMEs, including parked and completed work |
 | [Research hub](publication_scout/README.md) | Program documentation, [current status](publication_scout/MASTER_STATUS.md) and [generated findings index](publication_scout/INDEX.md) |
 | [New problem template](problems/TEMPLATE.md) | Structure for a question, evidence, reproduction and progress |

@@ -55,4 +55,5 @@ int main(){
         int t=count_trees(edges,3);
         cout<<t<<" "<<visits<<"\n";
     }
+    return 0;
 }

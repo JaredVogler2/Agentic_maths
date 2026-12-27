@@ -21,4 +21,8 @@ SciSpace, 27 December 2026. Each query returned 20 records. Screening used title
 
 ## 27 December 2026 · Follow-up evidence
 
+- [source audit](../../publication_scout/opportunities/PS-L065_phylo-critical-leaf-number/STATUS.md)
+- [Li and Long's conjecture](https://arxiv.org/abs/2606.06905)
 - [proposed five-leaf induction](../../publication_scout/opportunities/PS-L065_phylo-critical-leaf-number/findings/F06_general-cherry-induction-reduction/FINDING.md)
+
+A second SciSpace search on 27 December 2026 asked whether Conjecture 7.1 had been settled at n₆ = 19, including work building on arXiv 2606.06905. The only 2026 item among the 20 returned records was Li and Long. Its abstract gives 3r+1 as the lower bound. The search also identified [Bordewich and Semple (2015)](https://scispace.com/papers/defining-a-phylogenetic-tree-with-the-minimum-number-of-r-5471z6srii?utm_source=chatgpt&utm_medium=tool) for earlier results on sufficiently large n and on r = 4. This limited screen cannot establish novelty or rule out an independent solution.
