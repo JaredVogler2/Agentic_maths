@@ -52,3 +52,20 @@ Additional SciSpace queries screened titles and selected abstracts for [ALL_WAVE
 - [Liu on certified crystal dynamics](https://scispace.com/papers/differential-algebraic-framework-for-quantum-and-non-jyplh6q2dw9l?utm_source=chatgpt&utm_medium=tool) also surfaced in this search. Its methods, bibliographic status and possible overlap need full-text review.
 
 The candidate contribution is the explicit long-wave bound for this ionic model combined with its reproducible certificate. The screen provides no evidence of priority or experimental validation.
+
+## The sharp cost of fixed-site Sr/Ti exchange · 27 December 2026
+
+This targeted SciSpace screen used titles and selected abstract excerpts. Each question returned 20 records with possible overlap. The search cannot establish priority. Full texts and later versions require comparison.
+
+- For the translated FCC lattice D3, which works prove that octahedral deep holes minimize the Gaussian lattice theta sum for every Gaussian parameter, or that alternating charges on the BCC lattice minimize energy?
+- Has the minimum of the translated Gaussian theta function been proved at octahedral holes of FCC, the A3 or D3 root lattice, for all parameters in the polarization problem of stable cold spots?
+- What papers on CsCl structure, charge ordering, or Madelung potentials prove a minimum energy alternation theorem on a body-centered cubic lattice?
+
+The [exchange proof](SHARP_EXCHANGE.md) uses a translated lattice minimum for every Gaussian scale and a quantitative estimate on the energy cost of boundaries. The scope of earlier results needs close comparison.
+
+- [On Born’s Conjecture about Optimal Distribution of Charges for an Infinite Ionic Crystal](https://scispace.com/papers/on-born-s-conjecture-about-optimal-distribution-of-charges-26t87ts0nq?utm_source=chatgpt&utm_medium=tool) develops the relation between optimal charge distributions and lattice geometry. Its abstract covers orthorhombic and triangular examples. Check the full general result against the body-centered cubic specialization.
+- [Dimension reduction techniques for the minimization of theta functions on lattices](https://scispace.com/papers/dimension-reduction-techniques-for-the-minimization-of-theta-1nwqmcdy9g?utm_source=chatgpt&utm_medium=tool) treats dimension reduction for lattice theta functions. [Polarization of lattices: Stable cold spots and spherical designs](https://scispace.com/papers/polarization-of-lattices-stable-cold-spots-and-spherical-526xix5z1wjn?utm_source=chatgpt&utm_medium=tool) studies minimizers of translated lattice sums for sufficiently large parameters. Verify whether a prior proof yields the all-parameter result on the face-centered cubic dual or a stronger estimate.
+- [Short- and long-range order of the binary Madelung lattice.](https://scispace.com/papers/short-and-long-range-order-of-the-binary-madelung-lattice-3f8g9izhhv?utm_source=chatgpt&utm_medium=tool) examines binary ordering, including bcc alloys. [Some results on the electrostatic energy of ionic crystals](https://scispace.com/papers/some-results-on-the-electrostatic-energy-of-ionic-crystals-1uqz1a3ltj?utm_source=chatgpt&utm_medium=tool) considers alternating ionic crystals including CsCl. The candidate result here concerns the exact ratio for fixed-site Sr/Ti exchanges and the cost per boundary edge under the specific zero-mode convention.
+- [On Sarnak--Strömbergsson conjecture](https://scispace.com/papers/on-sarnak-strombergsson-conjecture-ff1orpojuzu4?utm_source=chatgpt&utm_medium=tool) compares lattice shapes at a fixed covolume. The present minimization is over translations for a fixed lattice. The two optimization variables differ.
+
+The screened material does not establish priority for either the theta inequality or the physical application. A rigorous model coefficient is not an experimental defect energy.

@@ -2,19 +2,27 @@
 
 [All problems](../README.md) · [Progress log](#progress-log) · [Sources](SOURCES.md) · [Parent project PS-L077](../../publication_scout/opportunities/PS-L077_fullerene-clar-lower-bound/README.md)
 
-**Chemical graph theory** · Computational follow-up · 27 December 2026
+**Chemical graph theory** · Research draft and internal checks · 27 December 2026
 
 ## Research question
 
 Does the proposed lower bound on disjoint resonant hexagons hold beyond the known small exceptions? Identifying an exact range would clarify which carbon-cage structures the bound describes.
 
-**Current result.** 23,643,972 covers checked through 130 vertices. A stronger bound reaches the target from 90 for the specified modified leapfrogs.
+**Current result.** All specified modified leapfrogs meet the target. A weighted pairing computes the exact bipartization cost for a fixed matching.
 
 ## Next test
 
-Check prior work on the Clar–Fries relation, verify the original conjecture, reproduce 128 and 130 with a second generator and test order 132.
+Seek a matching with enough alternating faces after the weighted pairing loss on arbitrary fullerenes. Compare the pairing rule with classical planar cut algorithms. Independent generator checks at 128 and 130 and a test at 132 remain pending.
 
 ## Progress log
+
+### 2026-12-27 · Pentagon paths and a proof for the whole flip family
+
+The [family proof](ALL_FLIPS.md) removes the 90-vertex restriction under the original flip hypotheses. It also gives two infinite sequences of examples at orders 58 + 30r and 56 + 30r for positive integers r. A [construction check](results/cap_contractions.csv) followed the certificates through 30 maps.
+
+For a given perfect matching, the [pairing proof](PENTAGON_PATHS.md) proposes a way to compute the minimum number of alternating hexagons to discard so the rest can be split into two conflict-free classes. The larger class gives a Clar cover. In [576 tests](results/pentagon_paths.csv) direct search for an odd cycle transversal agreed with the weighted path cost. Choosing a good enough matching remains open in general. The earlier census of 23,643,972 covers through order 130 is unchanged.
+
+See the [updated literature search](SOURCES.md) and [evidence record](../records/README.md). These are internal results awaiting external review.
 
 ### 2026-12-27 · More covers and a stronger bound from planar independent sets
 

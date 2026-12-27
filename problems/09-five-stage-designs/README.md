@@ -2,19 +2,27 @@
 
 [All problems](../README.md) · [Progress log](#progress-log) · [Sources](SOURCES.md) · [Parent project PS-L066](../../publication_scout/opportunities/PS-L066_k-stage-phase2-designs/README.md)
 
-**Computational statistics** · Computational follow-up · 27 December 2026
+**Computational statistics** · Research draft and internal checks · 27 December 2026
 
 ## Research question
 
 Which five-stage futility designs minimize sample size under the published constraints? Exact values would distinguish a heuristic's performance from the true limits of the model. The [paper](https://doi.org/10.1080/10618600.2025.2612633) and [supplement](https://doi.org/10.6084/m9.figshare.31062046.v1) are identified in the repository. The literature search returned mostly two-stage work, so external coverage here is weak.
 
-**Current result.** Exact stability windows for four candidate optima. The closest improvement appears at a common error cap of about 0.1000196422.
+**Current result.** Four local optimality maps with 26 possible winning schedules and eight boundary points under separate error caps.
 
 ## Next test
 
-Replay the search independently, compare the transcribed model with the published supplement and map separate type-I and type-II error budgets.
+Compare the transcribed constraints with the original supplement and independently audit the relaxation for unbounded horizons. Extend the maps beyond .1002 only after renewing the horizon bounds.
 
 ## Progress log
+
+### 2026-12-27 · Separate error limits and a second exact search
+
+The [exact two-limit search](SEPARATE.md) reproduces the four earlier counts of retained schedules using integer arithmetic. The [map](results/separate.svg) shows where the original optimum changes as the two limits vary independently. For minimum expected size under the null at p₀ = .50, changing either limit alone from .10 to .1002 preserves the optimum. Increasing both to .10008 admits a cheaper design.
+
+A separate [cohort calculation](scripts/check_map.cjs) verified the exact errors and costs of the 26 possible winners. Strict cutoff increments extend uniqueness to arbitrary deterministic cutoffs on at most five fixed looks, subject to the model and search proof. These sensitivity results are mathematical benchmarks. They make no clinical recommendation.
+
+See the [updated literature search](SOURCES.md) and [evidence record](../records/README.md). These are internal results awaiting external review.
 
 ### 2026-12-27 · Stability of the four benchmark schedules
 

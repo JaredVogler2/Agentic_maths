@@ -45,7 +45,7 @@ In the Ewald decomposition of Q the reciprocal terms are nonnegative weighted sq
 
 The cost ceiling per pair is below 33.420184 eV. Combining with the independently bounded L proves the claimed result.
 
-**Scale check.** Reverse every Sr and Ti site. Now the defect array is primitive periodic and Q/k = 4K(g₀−g₁). Its full cost per pair is between 35.110113 and 35.110137 eV, giving an upper bound on the best possible universal lower-bound coefficient. The actual value of the infimum over defect patterns is unresolved by these estimates.
+**Scale check.** Reverse every Sr and Ti site. Now the defect array is primitive periodic and Q/k = 4K(g₀−g₁). Its full cost per pair is between 35.110113 and 35.110137 eV, giving an upper bound on the best possible universal lower-bound coefficient. These estimates leave the infimum open. The [subsequent sharp bound](SHARP_EXCHANGE.md) proposes full reversal as the unique minimizer of the cost per exchanged pair.
 
 **Parameter criterion.** With the same positions, for two cations whose charges differ by z and a neutral reference, the same argument gives a sufficient condition for strict exchange stability. Compute the new linear exchange cost L from z times the potential difference and the changes of fixed-site interactions. Provided that the only quadratic change comes from Coulomb interactions, it suffices that L exceed K z² times the smaller of 2/d and 2α/√π + D. Additional compositions need their own model and coefficient checks.
 

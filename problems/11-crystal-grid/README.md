@@ -2,19 +2,27 @@
 
 [All problems](../README.md) · [Progress log](#progress-log) · [Sources](SOURCES.md) · [Parent project PS-L081](../../publication_scout/opportunities/PS-L081_certified-crystal-structure-prediction/README.md)
 
-**Solid-state chemistry** · Computational follow-up · 27 December 2026
+**Solid-state chemistry** · Research draft and internal checks · 27 December 2026
 
 ## Research question
 
 Can the lowest energy for SrTiO₃ with eight formula units on an 8³ grid be certified without an imposed space-group symmetry? This would give a trustworthy target for approximate crystal search.
 
-**Current result.** Proposed local stability at every commensurate period, plus arbitrary-period energy bounds for oxygen defects, cation defects and specified joint changes.
+**Current result.** Proposed sharp exchange cost of 35.110124948… eV per pair, plus a boundary penalty, with oxygen and cation sites fixed.
 
 ## Next test
 
-Replicate the all-wave bound with a separate Hessian implementation. Seek a global grid proof for unrestricted simultaneous defects modulo translations. Cell strain and the global continuous minimum remain open.
+Check the translated lattice proof against the full polarization literature. Continue the independent Hessian review and seek a bound allowing unrestricted simultaneous changes of both sublattices, modulo translation.
 
 ## Progress log
+
+### 2026-12-27 · The sharp cost of fixed-site Sr/Ti exchange
+
+The [new proof](SHARP_EXCHANGE.md) proposes that reversing the entire cation array gives the lowest cost **per pair** among all nonempty exchanges, for any commensurate period. A partial reversal costs extra, by more than 0.09 eV for each nearest cation edge crossing between reversed and unchanged sites. The reference itself still minimizes energy. The earlier proof only guaranteed more than 31.7499 eV per pair.
+
+The [interval calculation](results/sharp_exchange.txt) bounds the coefficient to a width of 10⁻¹² eV within the prescribed model. The [direct Ewald checks](results/exchange_cells.txt) cover 25,740 assignments across two period shapes. A [second calculation](results/exchange_cube.csv) checked all nonempty cubic cases using charge increments. Internal review examined the Gaussian minimum, the Ewald normalization and equality. [The manuscript](MANUSCRIPT.md) retains the separate all-period local stability result. Global stability with both species and oxygen free and the physical validity of this idealized interaction model remain separate questions.
+
+See the [updated literature search](SOURCES.md) and [evidence record](../records/README.md). These are internal results awaiting external review.
 
 ### 2026-12-27 · From finite wavelengths to all periods and joint defects
 
