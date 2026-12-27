@@ -74,3 +74,7 @@ At that stage the crystal and trial extensions still needed targeted prior-art c
 ## Manuscripts · 27 December 2026
 
 The [crystal search record](../11-crystal-grid/SOURCES.md) covers grid benchmarks, charge ordering, simulated defects and the transferability of interatomic potentials. Accounting conventions differ between implementations. The [phylogeny search record](../08-six-state-phylogenies/SOURCES.md) compares the linear bound to Li and Long, earlier fixed-state and fixed-character work, and the equitable coloring theorems used in the proof. Full-text overlap with the thesis on fixed character counts needs review. Neither screen establishes priority.
+
+## Follow-up on phonons and five-character trees · 27 December 2026
+
+The [phonon comparison](../11-crystal-grid/SOURCES.md) distinguishes rigorous interpolation and band-structure studies from the present model-specific calculation. The [phylogeny comparison](../08-six-state-phylogenies/SOURCES.md) gives identifiers for the earlier character and equitable coloring results. Review shared-color assignments and the state cap together when assessing possible overlap. No external priority review has been completed.

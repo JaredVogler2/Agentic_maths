@@ -298,9 +298,9 @@
       "question": "Can every binary tree attain the minimum r-state character count above a threshold linear in r?",
       "origin": "PS-L065",
       "review_type": "draft manuscript and internal verification",
-      "update": "Proposed linear threshold bound 3r+1 ≤ nᵣ ≤ 5r−1 for all r ≥ 4, with earlier candidate exact values n₆ = 19 and n₇ = 22",
-      "status": "Review the three-pair proof and close m = 4, 5",
-      "next_test": "Independently review the equal-side cases in the three-pair lemma, compare the grouping rule with the full texts of prior character constructions, and attack the remaining four- and five-character ranges.",
+      "update": "Proposed 3r+1 ≤ nᵣ ≤ 4r for r ≥ 4, with a construction for every tree requiring at least five characters",
+      "status": "Resolve four characters",
+      "next_test": "Investigate the four-character interval 3r+1 through 4r−1. Check the shared-color argument independently and compare its reconstruction step to the primary literature.",
       "sources": [
         "https://scispace.com/papers/an-explicit-o-r-log-r-threshold-for-attaining-the-semple-k5i1j6480ft5?utm_source=chatgpt&utm_medium=tool",
         "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L065_phylo-critical-leaf-number/STATUS.md",
@@ -325,6 +325,9 @@
         "problems/08-six-state-phylogenies/results/dissymmetry.txt",
         "problems/08-six-state-phylogenies/results/extend.txt",
         "problems/08-six-state-phylogenies/results/five.txt",
+        "problems/08-six-state-phylogenies/results/five_rooted_3.json",
+        "problems/08-six-state-phylogenies/results/five_rooted_4.json",
+        "problems/08-six-state-phylogenies/results/five_shared.json",
         "problems/08-six-state-phylogenies/results/palette.txt",
         "problems/08-six-state-phylogenies/results/second.txt",
         "problems/08-six-state-phylogenies/results/separated.txt",
@@ -349,6 +352,7 @@
         "problems/08-six-state-phylogenies/scripts/dissymmetry.py",
         "problems/08-six-state-phylogenies/scripts/extend.py",
         "problems/08-six-state-phylogenies/scripts/five.py",
+        "problems/08-six-state-phylogenies/scripts/five_shared.cjs",
         "problems/08-six-state-phylogenies/scripts/insert.cpp",
         "problems/08-six-state-phylogenies/scripts/palette.cjs",
         "problems/08-six-state-phylogenies/scripts/second.cpp",
@@ -391,6 +395,12 @@
           "stage": "Manuscript draft and independent internal checks",
           "summary": "Proposed linear threshold bound 3r+1 ≤ nᵣ ≤ 5r−1 for all r ≥ 4, with earlier candidate exact values n₆ = 19 and n₇ = 22",
           "commit": "a2daa7e6f268eca30e10f4099769e9b64230a179"
+        },
+        {
+          "date": "2026-12-27",
+          "stage": "Five characters and the 4r threshold",
+          "summary": "Proposed 3r+1 ≤ nᵣ ≤ 4r for r ≥ 4, with a construction for every tree requiring at least five characters",
+          "commit": "b200d833ff3a6b7ba36544dd759ccb5a4bb7dc95"
         }
       ],
       "proof": "problems/08-six-state-phylogenies/ARGUMENT.md",
@@ -398,6 +408,7 @@
         "problems/08-six-state-phylogenies/ARGUMENT.md",
         "problems/08-six-state-phylogenies/CLOSURE.md",
         "problems/08-six-state-phylogenies/FIVE.md",
+        "problems/08-six-state-phylogenies/FIVE_SHARED.md",
         "problems/08-six-state-phylogenies/LOWER.md",
         "problems/08-six-state-phylogenies/MANUSCRIPT.md",
         "problems/08-six-state-phylogenies/ODD.md",
@@ -534,9 +545,9 @@
       "question": "What global and local stability guarantees hold for the fixed periodic SrTiO₃ model beyond finite grids?",
       "origin": "PS-L081",
       "review_type": "draft manuscript and internal verification",
-      "update": "Five global grid certificates, a period-independent cation bound with oxygen fixed, and continuous local stability through cubic repeat 24 in the stated model",
-      "status": "Test oxygen defects and long wavelengths",
-      "next_test": "Independently reconstruct the defect and Hessian calculations. Extend the argument to moving oxygen at arbitrary periods and control long-wavelength modes. The global continuous minimum is open.",
+      "update": "Proposed local stability at every commensurate period, plus arbitrary-period energy bounds for oxygen defects, cation defects and specified joint changes",
+      "status": "Bound general mixed defects",
+      "next_test": "Replicate the all-wave bound with a separate Hessian implementation. Seek a global grid proof for unrestricted simultaneous defects modulo translations. Cell strain and the global continuous minimum remain open.",
       "sources": [
         "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L081_certified-crystal-structure-prediction/STATUS.md",
         "https://doi.org/10.1038/s41586-023-06071-y",
@@ -546,9 +557,16 @@
         "https://scispace.com/papers/on-born-s-conjecture-about-optimal-distribution-of-charges-26t87ts0nq?utm_source=chatgpt&utm_medium=tool",
         "https://scispace.com/papers/defects-and-threshold-displacement-energies-in-srtio3-eei6cg0ieq?utm_source=chatgpt&utm_medium=tool",
         "https://scispace.com/papers/interatomic-potentials-for-strontium-titanate-an-assessment-22l9z6hsa3?utm_source=chatgpt&utm_medium=tool",
-        "https://scispace.com/papers/a-first-principles-investigation-into-the-ferroelectric-and-161l43fjpa?utm_source=chatgpt&utm_medium=tool"
+        "https://scispace.com/papers/a-first-principles-investigation-into-the-ferroelectric-and-161l43fjpa?utm_source=chatgpt&utm_medium=tool",
+        "https://scispace.com/papers/regularity-and-locality-of-point-defects-in-multilattices-1wtc51vux5?utm_source=chatgpt&utm_medium=tool",
+        "https://scispace.com/papers/long-wavelength-normal-mode-vibrations-of-infinite-ionic-13bmgibaab?utm_source=chatgpt&utm_medium=tool",
+        "https://scispace.com/papers/stability-of-crystalline-solids-i-continuum-and-atomic-255829fr25?utm_source=chatgpt&utm_medium=tool",
+        "https://scispace.com/papers/a-computer-assisted-proof-for-photonic-band-gaps-wifuexf0nv?utm_source=chatgpt&utm_medium=tool",
+        "https://scispace.com/papers/band-structure-analysis-of-phononic-crystals-based-on-the-323aezvrex?utm_source=chatgpt&utm_medium=tool",
+        "https://scispace.com/papers/differential-algebraic-framework-for-quantum-and-non-jyplh6q2dw9l?utm_source=chatgpt&utm_medium=tool"
       ],
       "outputs": [
+        "problems/11-crystal-grid/results/all_waves.csv",
         "problems/11-crystal-grid/results/alternate.txt",
         "problems/11-crystal-grid/results/antisites.txt",
         "problems/11-crystal-grid/results/bound2.txt",
@@ -581,6 +599,10 @@
         "problems/11-crystal-grid/results/local5.json",
         "problems/11-crystal-grid/results/local6.json",
         "problems/11-crystal-grid/results/local_packing.txt",
+        "problems/11-crystal-grid/results/mixed.txt",
+        "problems/11-crystal-grid/results/mixed_primitive.csv",
+        "problems/11-crystal-grid/results/oxygen.txt",
+        "problems/11-crystal-grid/results/oxygen_primitive.csv",
         "problems/11-crystal-grid/results/pair_relaxation.txt",
         "problems/11-crystal-grid/results/recheck.txt",
         "problems/11-crystal-grid/results/search2.txt",
@@ -593,6 +615,7 @@
       "details": "problems/11-crystal-grid/README.md",
       "literature": "problems/11-crystal-grid/SOURCES.md",
       "scripts": [
+        "problems/11-crystal-grid/scripts/all_waves.cjs",
         "problems/11-crystal-grid/scripts/alternate.py",
         "problems/11-crystal-grid/scripts/antisites.cjs",
         "problems/11-crystal-grid/scripts/bridge.cjs",
@@ -603,6 +626,10 @@
         "problems/11-crystal-grid/scripts/hessian.cjs",
         "problems/11-crystal-grid/scripts/independent.py",
         "problems/11-crystal-grid/scripts/local_packing.py",
+        "problems/11-crystal-grid/scripts/mixed.cjs",
+        "problems/11-crystal-grid/scripts/mixed_primitive.cjs",
+        "problems/11-crystal-grid/scripts/oxygen.cjs",
+        "problems/11-crystal-grid/scripts/oxygen_primitive.cjs",
         "problems/11-crystal-grid/scripts/pair_relaxation.py",
         "problems/11-crystal-grid/scripts/search_cells.py",
         "problems/11-crystal-grid/scripts/search_gap.py",
@@ -645,9 +672,16 @@
           "stage": "Numerical cross-check",
           "summary": "A separate calculation at a third Ewald parameter matched all 12 cation and exchange intervals.",
           "commit": "f1158603ae07c65ccf67c285d8cf252d3b987725"
+        },
+        {
+          "date": "2026-12-27",
+          "stage": "All waves and mixed defects",
+          "summary": "Proposed local stability at every commensurate period, plus arbitrary-period energy bounds for oxygen defects, cation defects and specified joint changes",
+          "commit": "1e549da27a573e8992ef3fd22cf7a6da60e508dc"
         }
       ],
       "proof_notes": [
+        "problems/11-crystal-grid/ALL_WAVES.md",
         "problems/11-crystal-grid/ANTISITES.md",
         "problems/11-crystal-grid/AUDIT.md",
         "problems/11-crystal-grid/BRIDGE.md",
@@ -658,6 +692,8 @@
         "problems/11-crystal-grid/HESSIAN.md",
         "problems/11-crystal-grid/LOCAL_PACKING.md",
         "problems/11-crystal-grid/MANUSCRIPT.md",
+        "problems/11-crystal-grid/MIXED.md",
+        "problems/11-crystal-grid/OXYGEN.md",
         "problems/11-crystal-grid/PERIOD.md",
         "problems/11-crystal-grid/PROOF.md"
       ],
@@ -758,7 +794,7 @@
     "manifest": "problems/records/manifest.json",
     "verify": "problems/records/verify.py",
     "replay": "problems/records/review.sh",
-    "evidence_commit": "f1158603ae07c65ccf67c285d8cf252d3b987725",
+    "evidence_commit": "b200d833ff3a6b7ba36544dd759ccb5a4bb7dc95",
     "problems": [
       "08",
       "11",
@@ -767,6 +803,6 @@
     ],
     "date_utc": "2026-12-27",
     "review": "Internal checks only. Reconstructed 09 and 12 drivers need end-to-end replay. External review, priority and IP status unresolved.",
-    "previous_review_commit": "165b143659b280eb431d9e74cad41295fe4a1be2"
+    "previous_review_commit": "e54610e3c89cac824e67faf6c1ff7a6689973d07"
   }
 }

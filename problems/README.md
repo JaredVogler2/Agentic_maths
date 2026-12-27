@@ -21,10 +21,10 @@ Each folder includes the question, a dated progress log, evidence, limitations, 
 | [05 · Time-series classifier selection](05-classifier-selection/README.md) | Three fixed splits beat adaptive stopping in 95 of 100 reorderings | Match compute |
 | [06 · Scheduling benchmark durations](06-scheduling-durations/README.md) | 150-task schedule attains 195.12 minutes under explicit rules | Confirm semantics |
 | [07 · Battery terminal value](07-battery-terminal-value/README.md) | W7 loss persisted across the equal-charge extension range | Re-optimize |
-| [08 · State-limited phylogenetic characters](08-six-state-phylogenies/README.md) | Proposed linear threshold bound 3r+1 ≤ nᵣ ≤ 5r−1 for all r ≥ 4, with earlier candidate exact values n₆ = 19 and n₇ = 22 | Review the three-pair proof and close m = 4, 5 |
+| [08 · State-limited phylogenetic characters](08-six-state-phylogenies/README.md) | Proposed 3r+1 ≤ nᵣ ≤ 4r for r ≥ 4, with a construction for every tree requiring at least five characters | Resolve four characters |
 | [09 · Five-stage futility designs](09-five-stage-designs/README.md) | Exact stability windows for four candidate optima. The closest improvement appears at a common error cap of about 0.1000196422 | Replicate the stability windows |
 | [10 · Neural operators on real systems](10-neural-operator-transfer/README.md) | Real-test data identified in all training regimes. Five-system comparison complete | Get simulation scores |
-| [11 · Crystal grid optimization](11-crystal-grid/README.md) | Five global grid certificates, a period-independent cation bound with oxygen fixed, and continuous local stability through cubic repeat 24 in the stated model | Test oxygen defects and long wavelengths |
+| [11 · Crystal grid optimization](11-crystal-grid/README.md) | Proposed local stability at every commensurate period, plus arbitrary-period energy bounds for oxygen defects, cation defects and specified joint changes | Bound general mixed defects |
 | [12 · Fullerene Clar numbers](12-fullerene-clar-bound/README.md) | 23,643,972 covers checked through 130 vertices. A stronger bound reaches the target from 90 for the specified modified leapfrogs | Check applicability beyond leapfrogs |
 
 ## Working on a problem
