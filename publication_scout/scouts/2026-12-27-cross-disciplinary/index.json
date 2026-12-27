@@ -1,0 +1,254 @@
+{
+  "reviewed_utc": "2026-12-27",
+  "snapshot": {
+    "Agentic_maths": "9887b614dba0f40113fe9388e6f397be1b55b91a",
+    "Agentic_solvers": "7513bd71c74510613c01542546aeb055fad6b7f1"
+  },
+  "scope": "Provisional screening. No priority, global openness or model capability claims.",
+  "items": [
+    {
+      "key": "inventory",
+      "topic": "Operations research and learning",
+      "question": "Do fresh shelf-life samples change the trained ordering policy?",
+      "origin": "PS-L064",
+      "review_type": "pilot",
+      "update": "Replayed 36 baselines and changed 15 first orders",
+      "status": "Retrain",
+      "next_test": "Reproduce the training curves in both versions, vary training seeds and reserve untouched evaluation paths. Report paired uncertainty and rank reversals against the same baselines. If the trained differences disappear, retain the implementation finding alone.",
+      "sources": [
+        "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L064_platelet-inventory-mdp-exact/STATUS.md",
+        "https://github.com/INFORMSJoC/2023.0245/blob/b9c4b01ccfda3b0832c6741fe824b3c580edf3b1/src/m%20%3D%208/ADP.py#L114-L154",
+        "https://scispace.com/papers/platelet-inventory-management-with-approximate-dynamic-uea089yb1wzi?utm_source=chatgpt&utm_medium=tool"
+      ],
+      "outputs": [
+        "pilots/inventory_m8.csv",
+        "pilots/inventory_repeat.csv"
+      ],
+      "details": "README.md#inventory",
+      "literature": "SOURCES.md#inventory"
+    },
+    {
+      "key": "glass",
+      "topic": "Materials and neural networks",
+      "question": "Can glass models generalize to unseen alloy systems?",
+      "origin": "external",
+      "review_type": "pilot",
+      "update": "Constructed five disjoint folds and tested a baseline",
+      "status": "Retrain",
+      "next_test": "Refit neural and tree baselines with disjoint validation groups, several group assignments and matched tuning budgets. Report both class recalls and resample whole systems for intervals. Withhold a model ranking if it changes across assignments. The measured drop belongs to the simple baseline.",
+      "sources": [
+        "https://scispace.com/papers/efficient-learning-strategy-for-predicting-glass-forming-3xb35g2d21?utm_source=chatgpt&utm_medium=tool",
+        "https://github.com/anthony-wang/CrabNet/tree/457b4d4835737ecbe4dd33e53174bd818bd82143/publication_predictions",
+        "https://scispace.com/papers/compositionally-restricted-attention-based-network-for-1gvm5fy83f?utm_source=chatgpt&utm_medium=tool"
+      ],
+      "outputs": [
+        "pilots/glass.txt",
+        "pilots/glass_folds.py",
+        "pilots/glass_baseline.txt"
+      ],
+      "details": "README.md#glass",
+      "literature": "SOURCES.md#glass"
+    },
+    {
+      "key": "margins",
+      "topic": "Statistics and pharmacovigilance",
+      "question": "Can published ratios identify what was counted?",
+      "origin": "PS-L068",
+      "review_type": "pilot",
+      "update": "Bounded two denominators from ten rows",
+      "status": "Validate on new papers",
+      "next_test": "Recheck source precision and labels, then blind-test the rule on papers with known counting units. Exclude adjusted ratios, continuity corrections and changing populations. Stop if known tables are falsely excluded. This is a reporting audit only.",
+      "sources": [
+        "https://scispace.com/papers/how-reproducible-and-how-robust-are-published-faers-8rrz019iifpj?utm_source=chatgpt&utm_medium=tool",
+        "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L068_faers-disproportionality-reproducibility-audit/STATUS.md",
+        "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L068_faers-disproportionality-reproducibility-audit/findings/F07_m5-internal-consistency/FINDING.md",
+        "https://pubmed.ncbi.nlm.nih.gov/40773444/",
+        "https://pubmed.ncbi.nlm.nih.gov/40008128/"
+      ],
+      "outputs": [
+        "pilots/margins.txt",
+        "pilots/README.md#margins"
+      ],
+      "details": "README.md#margins",
+      "literature": "SOURCES.md#margins"
+    },
+    {
+      "key": "freesolv",
+      "topic": "Computational chemistry",
+      "question": "How much does uncertainty metadata change a chemistry benchmark?",
+      "origin": "external",
+      "review_type": "pilot",
+      "update": "Measured three interpretations of the same annotations",
+      "status": "Trace sources",
+      "next_test": "Trace the 107 nonmodal exact-note values to primary sources, retaining documented overrides. Compare two prediction methods on identical compounds with source-level resampling. Close the ranking question if results are insensitive. Identical wording need not imply identical uncertainty.",
+      "sources": [
+        "https://scispace.com/papers/freesolv-a-database-of-experimental-and-calculated-hydration-f2z0kn89zl?utm_source=chatgpt&utm_medium=tool",
+        "https://scispace.com/papers/approaches-for-calculating-solvation-free-energies-and-2jftdr0p2l?utm_source=chatgpt&utm_medium=tool",
+        "https://github.com/MobleyLab/FreeSolv/blob/6c7d19b4b565537365ffd22006aa2cd4643200c6/database.txt"
+      ],
+      "outputs": [
+        "pilots/freesolv.txt"
+      ],
+      "details": "README.md#freesolv",
+      "literature": "SOURCES.md#freesolv"
+    },
+    {
+      "key": "series",
+      "topic": "Machine learning and algorithm selection",
+      "question": "How many splits are enough to select a classifier?",
+      "origin": "external",
+      "review_type": "pilot",
+      "update": "Compared seven models on 112 datasets",
+      "status": "Test independent splits",
+      "next_test": "Train a stopping rule on other dataset families, then compare to fixed budgets using matched validation resamples and an untouched test set. Require equal accuracy within a prespecified tolerance at lower compute. Archived resamples can overlap or differ across sources. These comparisons are descriptive. Use separate validation data to select models in practice.",
+      "sources": [
+        "https://scispace.com/papers/bake-off-redux-a-review-and-experimental-evaluation-of-x2n82tkl?utm_source=chatgpt&utm_medium=tool",
+        "https://github.com/time-series-machine-learning/tsml-eval/tree/c3eeddb10224710d30cf511c24b3863881f39e7a/results/classification/Univariate"
+      ],
+      "outputs": [
+        "pilots/timeseries.txt"
+      ],
+      "details": "README.md#series",
+      "literature": "SOURCES.md#series"
+    },
+    {
+      "key": "scheduling",
+      "topic": "Scheduling and computer science",
+      "question": "Are scheduling times comparable?",
+      "origin": "SC-10",
+      "review_type": "pilot",
+      "update": "Checked 30 reported runs against a necessary bound",
+      "status": "Resolve units first",
+      "next_test": "Verify units, mandatory status, processing speeds and instance versions. The lower bound applies only if a required task really takes the listed number of hours. Reconstruct one timestamped schedule before interpreting the discrepancy. Close the issue if the documented conversion explains it.",
+      "sources": [
+        "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/LITERATURE/CODEX_SCOUT_2026-10-03.md#L169",
+        "https://scispace.com/papers/an-expert-informed-multi-scale-synthetic-benchmark-dataset-kcv52leep5f6?utm_source=chatgpt&utm_medium=tool",
+        "https://github.com/aftab-fr/carm-plus-dataset/tree/0f821688f5067e7fa55d26167d9b110803c048bc/data",
+        "https://github.com/aftab-fr/carm-plus-dataset/blob/0f821688f5067e7fa55d26167d9b110803c048bc/data/scenarios/tiny/tiny_assembly_demo.json#L17-L19",
+        "https://github.com/aftab-fr/carm-plus-dataset/blob/0f821688f5067e7fa55d26167d9b110803c048bc/data/results/per_scenario_results.csv#L5-L7"
+      ],
+      "outputs": [
+        "pilots/schedule_results.txt"
+      ],
+      "details": "README.md#scheduling",
+      "literature": "SOURCES.md#scheduling"
+    },
+    {
+      "key": "battery",
+      "topic": "Energy systems",
+      "question": "Do battery results depend on the end of the week?",
+      "origin": "SC-03",
+      "review_type": "pilot",
+      "update": "Reconciled two archives into operating and terminal values",
+      "status": "Re-solve",
+      "next_test": "Re-optimize both policies using the same ending charge, then continuous multiweek windows. Compare panel signs and uncertainty. Subtracting the end value after the fact cannot simulate a different policy. If rankings persist, close the boundary-effect hypothesis. This is archival accounting for a retired technique.",
+      "sources": [
+        "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/LITERATURE/CODEX_SCOUT_2026-10-03.md#L57-L71",
+        "https://scispace.com/papers/terminal-energy-valuation-and-end-of-horizon-effects-in-igjl6zy93upw?utm_source=chatgpt&utm_medium=tool",
+        "https://github.com/karthikmattu06-hue/ercot-rtcb-bench/tree/8eb6c343340184bdd5d0491e9d47d3cf1310a32c/data/audit",
+        "https://github.com/karthikmattu06-hue/ercot-rtcb-bench/blob/8eb6c343340184bdd5d0491e9d47d3cf1310a32c/docs/decisions/0018-fern-sensitivity-corrections.md"
+      ],
+      "outputs": [
+        "pilots/battery_results.txt"
+      ],
+      "details": "README.md#battery",
+      "literature": "SOURCES.md#battery"
+    },
+    {
+      "key": "trees",
+      "topic": "Evolutionary biology",
+      "question": "Are six-state characters sufficient from 19 leaves?",
+      "origin": "PS-L065",
+      "review_type": "pilot",
+      "update": "Counted the two outstanding base sizes by tree structure",
+      "status": "Verify certificates",
+      "next_test": "Verify the full 21-leaf certificates, then partition both new sizes by cherry count. The proposed induction removes five leaves, so the 22 and 23 bases still need full coverage. For larger sizes, try a uniform construction on each remaining family. A failed heuristic does not certify an obstruction. Counts alone say nothing about definability.",
+      "sources": [
+        "https://scispace.com/papers/an-explicit-o-r-log-r-threshold-for-attaining-the-semple-k5i1j6480ft5?utm_source=chatgpt&utm_medium=tool",
+        "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L065_phylo-critical-leaf-number/STATUS.md",
+        "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L065_phylo-critical-leaf-number/findings/F07_bounded-cherry-skeleton-compression/FINDING.md"
+      ],
+      "outputs": [
+        "pilots/tree_counts.txt"
+      ],
+      "details": "README.md#trees",
+      "literature": "SOURCES.md#trees"
+    },
+    {
+      "key": "designs",
+      "topic": "Computational statistics",
+      "question": "Can four five-stage searches be closed?",
+      "origin": "PS-L066",
+      "review_type": "source review",
+      "update": "Isolated the precise timeout cases",
+      "status": "Exact search",
+      "next_test": "Partition by first-stage size, log every pruned range and check binomial probabilities with independent integer arithmetic. Require exhaustive bounds and a feasible witness before declaring an optimum. A timeout is inconclusive. This is a numerical benchmark only.",
+      "sources": [
+        "https://doi.org/10.1080/10618600.2025.2612633",
+        "https://doi.org/10.6084/m9.figshare.31062046.v1",
+        "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L066_k-stage-phase2-designs/STATUS.md",
+        "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L066_k-stage-phase2-designs/work/A1_exact_bnb/timeouts_C.jsonl"
+      ],
+      "outputs": [],
+      "details": "README.md#designs",
+      "literature": "SOURCES.md#designs"
+    },
+    {
+      "key": "transfer",
+      "topic": "Neural operators and physical simulation",
+      "question": "Can simulated scores pick a real-world model?",
+      "origin": "SC-06",
+      "review_type": "source review",
+      "update": "Separated metric selection from prior work on adaptation",
+      "status": "Check overlap",
+      "next_test": "Check these papers' full protocols first. With common models, select a metric on four systems and freeze it for the fifth. Rotate the held-out system. Report excess real error over the best model and compare with selection by simulation error alone. Stop if protocols already match, common predictions are missing or improvements depend on one system. No models were run here.",
+      "sources": [
+        "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/LITERATURE/CODEX_SCOUT_2026-10-03.md#L105-L119",
+        "https://scispace.com/papers/realpdebench-a-benchmark-for-complex-physical-systems-with-sws6icl9s40o?utm_source=chatgpt&utm_medium=tool",
+        "https://scispace.com/papers/beyond-simulation-retain-and-repair-neural-operators-for-xlhmhgmlbg3n?utm_source=chatgpt&utm_medium=tool",
+        "https://scispace.com/papers/shared-physics-responses-recover-hidden-rankings-in-neural-2kdjgznlfjqg?utm_source=chatgpt&utm_medium=tool"
+      ],
+      "outputs": [],
+      "details": "README.md#transfer",
+      "literature": "SOURCES.md#transfer"
+    },
+    {
+      "key": "crystal",
+      "topic": "Solid-state chemistry",
+      "question": "Can an unrestricted crystal grid be certified?",
+      "origin": "PS-L081",
+      "review_type": "source review",
+      "update": "Distinguished a feasible energy from a proven optimum",
+      "status": "Parked",
+      "next_test": "Keep parked pending a search for a superseding certificate. If reopened, fix a translation, check the objective independently and follow the repository's two-core, 25-minute pilot. Require matching bounds. A grid certificate would not settle unconstrained continuous crystal prediction.",
+      "sources": [
+        "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L081_certified-crystal-structure-prediction/STATUS.md",
+        "https://doi.org/10.1038/s41586-023-06071-y",
+        "https://github.com/lrcfmd/ipcsp",
+        "https://scispace.com/papers/crystal-structure-prediction-using-graph-neural-l0469xw4wsr5?utm_source=chatgpt&utm_medium=tool"
+      ],
+      "outputs": [],
+      "details": "README.md#crystal",
+      "literature": "SOURCES.md#crystal"
+    },
+    {
+      "key": "fullerenes",
+      "topic": "Chemical graph theory",
+      "question": "What remains of a fullerene lower bound?",
+      "origin": "PS-L077",
+      "review_type": "source review",
+      "update": "Separated the apparent correction from a possible extension",
+      "status": "Check source first",
+      "next_test": "Verify the original statement and subsequent corrections, then independently check the reported 82–112 sweep before extending it. Only if that survives, ask whether C ≥ (v−20)/10 holds for every fullerene with v ≥ 82. This is a proposed restriction. The finite evidence neither proves it nor establishes priority.",
+      "sources": [
+        "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L077_fullerene-clar-lower-bound/STATUS.md",
+        "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L077_fullerene-clar-lower-bound/literature/CWY_STATEMENT_RECHECK_2026-10-05.md",
+        "https://doi.org/10.1016/j.disopt.2014.05.002",
+        "https://scispace.com/papers/clar-chains-and-a-counterexample-nyqzzx9bow?utm_source=chatgpt&utm_medium=tool"
+      ],
+      "outputs": [],
+      "details": "README.md#fullerenes",
+      "literature": "SOURCES.md#fullerenes"
+    }
+  ]
+}
