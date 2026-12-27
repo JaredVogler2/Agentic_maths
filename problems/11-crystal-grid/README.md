@@ -8,13 +8,19 @@
 
 Can the lowest energy for SrTiO₃ with eight formula units on an 8³ grid be certified without an imposed space-group symmetry? This would give a trustworthy target for approximate crystal search.
 
-**Current result.** Interval certificate for the specified 512-site P1 grid.
+**Current result.** Verified 8³ energy gap above 0.35902 eV under the fixed model. Bounds for 12³ and 16³.
 
 ## Next test
 
-Independently audit the Fourier bound, energy conventions and interval implementation. Test generalization to other cells only after confirming the model match.
+Check physical conventions and the packing proof independently. Seek tighter local constraints or a better feasible arrangement on 12³ and 16³.
 
 ## Progress log
+
+### 2026-12-27 · Independent energy calculation and a stronger separation
+
+The [audit and run instructions](AUDIT.md) give a candidate global minimum for the original 512-site grid with an energy gap **above 0.35902 eV** to every nontranslate. A [new counting argument](GAP.md) forces at least 30 pair counts outside the reference support. A local oxygen packing bound and new [interval check](results/verified2.txt) improve the separation. [Twelve direct numerical tests](results/direct_energy.txt) also reproduced the energy of the original placement. No error in the original grid certificate emerged.
+
+We extended the model at fixed spacing to 1,728 and 4,096 sites. The recorded bounds limit any improvement over the repeated reference to less than **1.797 eV** and **8.866 eV** per cell respectively. Neither larger cell is settled. The model assumptions, proof and novelty still need external review.
 
 ### 2026-12-27 · Certificate for the discrete P1 minimum
 
