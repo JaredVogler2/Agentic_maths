@@ -8,13 +8,26 @@
 
 Which five-stage futility designs minimize sample size under the published constraints? Exact values would distinguish a heuristic's performance from the true limits of the model. The [paper](https://doi.org/10.1080/10618600.2025.2612633) and [supplement](https://doi.org/10.6084/m9.figshare.31062046.v1) are identified in the repository. The literature search returned mostly two-stage work, so external coverage here is weak.
 
-**Current result.** Terminal sizes 69 and 72 bounded exactly. Four improved feasible designs.
+**Current result.** Candidate optima for all four outstanding rows. The 69-person design improves to 47.737572 expected.
 
 ## Next test
 
-Audit the exclusion proof independently. Use the verified incumbents and terminal bounds to prune exhaustive searches for the four expected-size minima.
+Reconcile the exact class C assumptions and transcriptions with the original supplement. Independently audit the pruning and the unbounded-horizon argument.
 
 ## Progress log
+
+### 2026-12-27 · Exhaustive search and a better minimax tie-break
+
+The [new enumeration](ENUMERATION.md) gives candidate optimal solutions for all four previously timed-out benchmarks. We verified every retained design with rational arithmetic. The 69-person optimum improved again, from 47.819991 to **47.737572** expected observations under the null. The later cutoff at the last look remains 25. [Full search log](results/sweep.txt) · [Additional backward check](results/extra.txt)
+
+| Objective | p₀ | Cumulative cutoffs / sample sizes | EN₀ | Null rejection | Power |
+|---|---:|---|---:|---:|---:|
+| Minimax | .30 | 4/22, 8/32, 13/45, 19/59, 25/69 | 47.737572 | .09998998 | .90014217 |
+| Minimax | .50 | 10/26, 17/38, 26/52, 33/63, 41/72 | 52.632747 | .09548644 | .90001434 |
+| Minimum EN₀ | .40 | 6/20, 11/30, 18/44, 27/62, 39/86 | 46.188981 | .09967210 | .90033067 |
+| Minimum EN₀ | .50 | 8/19, 16/33, 27/52, 37/68, 48/87 | 44.784245 | .09995297 | .90005781 |
+
+The [independent terminal audit](FRONTIER.md) verifies the minimum maximum sizes and shows that 25 and 41 are the only admissible last cutoffs at these horizons. A [second search and truncation proof](EN0.md) recovered both minimum-EN₀ designs and excluded improvements even beyond the archived terminal limits of 116 and 114. All results depend on the stated deterministic five-look rules. The original supplement, proof details and priority still need independent review. These are research benchmarks only.
 
 ### 2026-12-27 · Exact terminal bounds and four feasible improvements
 
