@@ -4,7 +4,7 @@
 
 ## Research review
 
-The latest internal audits cover 08, 11, 09 and 12. Their proof drafts and numerical results await external review.
+The [review guide](records/README.md) covers 08, 11, 09 and 12. It connects each proposed contribution to its evidence, known limitations and the next test. Start with the [related work](records/RELATED_WORK.md) or run the [offline checks](records/review.sh). The proofs and numerical results await external review.
 
 ## Cross-disciplinary questions
 
@@ -20,7 +20,7 @@ Each folder includes the question, a dated progress log, evidence, limitations, 
 | [06 · Scheduling benchmark durations](06-scheduling-durations/README.md) | 150-task schedule attains 195.12 minutes under explicit rules | Confirm semantics |
 | [07 · Battery terminal value](07-battery-terminal-value/README.md) | W7 loss persisted across the equal-charge extension range | Re-optimize |
 | [08 · Six-state phylogenetic trees](08-six-state-phylogenies/README.md) | Independent split proof for all 11,542,983 shapes. A new reduction needs only 206,993 bases | Review threshold proof |
-| [09 · Five-stage futility designs](09-five-stage-designs/README.md) | Candidate optima for all four outstanding rows. The 69-person design improves to 47.737572 expected | Audit enumerations |
+| [09 · Five-stage futility designs](09-five-stage-designs/README.md) | Candidate optima for all four outstanding rows. The 69-person design improves to an expected sample size of 47.737572 under the null | Audit enumerations |
 | [10 · Neural operators on real systems](10-neural-operator-transfer/README.md) | Real-test data identified in all training regimes. Five-system comparison complete | Get simulation scores |
 | [11 · Crystal grid optimization](11-crystal-grid/README.md) | Verified 8³ energy gap above 0.35902 eV under the fixed model. Bounds for 12³ and 16³ | Tighten larger cells |
 | [12 · Fullerene Clar numbers](12-fullerene-clar-bound/README.md) | 16,949,099 covers checked through 126 vertices. Two generators agree at 114 | Test structural bound |
@@ -30,5 +30,6 @@ Each folder includes the question, a dated progress log, evidence, limitations, 
 1. Open its README and check the next test. Follow the parent link for existing findings and formal status.
 2. Start with the reproduction instructions if a baseline exists. Keep code under `scripts/` and saved outputs under `results/`.
 3. Add dated evidence and limitations to the README. Update sources and record both failed and successful tests.
+4. For a result worth circulating, complete the [research record](TEMPLATE.md#research-record) and link a pinned version of its evidence. Review public disclosure before posting new material.
 
 The numbers are stable identifiers within this collection. The [dated review](../publication_scout/scouts/2026-12-27-cross-disciplinary/README.md) preserves the original snapshot. Update this table and [index.json](index.json) when the working folders change. Established PS-L projects keep their [existing layout](../publication_scout/opportunities/README.md).

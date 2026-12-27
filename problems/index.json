@@ -377,7 +377,7 @@
       "question": "Can four five-stage searches be closed?",
       "origin": "PS-L066",
       "review_type": "internal audit and proof draft",
-      "update": "Candidate optima for all four outstanding rows. The 69-person design improves to 47.737572 expected",
+      "update": "Candidate optima for all four outstanding rows. The 69-person design improves to an expected sample size of 47.737572 under the null",
       "status": "Audit enumerations",
       "next_test": "Reconcile the exact class C assumptions and transcriptions with the original supplement. Independently audit the pruning and the unbounded-horizon argument.",
       "sources": [
@@ -392,6 +392,7 @@
         "problems/09-five-stage-designs/results/extra.txt",
         "problems/09-five-stage-designs/results/frontier.txt",
         "problems/09-five-stage-designs/results/multipliers.txt",
+        "problems/09-five-stage-designs/results/normalize.txt",
         "problems/09-five-stage-designs/results/schedules.txt",
         "problems/09-five-stage-designs/results/search.txt",
         "problems/09-five-stage-designs/results/sweep.txt",
@@ -405,6 +406,7 @@
         "problems/09-five-stage-designs/scripts/exact_check.py",
         "problems/09-five-stage-designs/scripts/find_witnesses.cpp",
         "problems/09-five-stage-designs/scripts/frontier.py",
+        "problems/09-five-stage-designs/scripts/normalize.py",
         "problems/09-five-stage-designs/scripts/schedules.cpp",
         "problems/09-five-stage-designs/scripts/sweep.py",
         "problems/09-five-stage-designs/scripts/tail_en.py"
@@ -424,14 +426,15 @@
         {
           "date": "2026-12-27",
           "stage": "independent methods and proof audit",
-          "summary": "Candidate optima for all four outstanding rows. The 69-person design improves to 47.737572 expected"
+          "summary": "Candidate optima for all four outstanding rows. The 69-person design improves to an expected sample size of 47.737572 under the null"
         }
       ],
       "proof": "problems/09-five-stage-designs/ENUMERATION.md",
       "proof_notes": [
         "problems/09-five-stage-designs/EN0.md",
         "problems/09-five-stage-designs/ENUMERATION.md",
-        "problems/09-five-stage-designs/FRONTIER.md"
+        "problems/09-five-stage-designs/FRONTIER.md",
+        "problems/09-five-stage-designs/NORMALIZATION.md"
       ]
     },
     {
@@ -606,5 +609,21 @@
       ]
     }
   ],
-  "path_base": "repository root"
+  "path_base": "repository root",
+  "research_record": {
+    "guide": "problems/records/README.md",
+    "related_work": "problems/records/RELATED_WORK.md",
+    "manifest": "problems/records/manifest.json",
+    "verify": "problems/records/verify.py",
+    "replay": "problems/records/review.sh",
+    "evidence_commit": "c45c2b2f0209893a0c4fda82f883babe9fac70e4",
+    "problems": [
+      "08",
+      "11",
+      "09",
+      "12"
+    ],
+    "date_utc": "2026-12-27",
+    "review": "Internal checks only. External replication, priority and IP status unresolved."
+  }
 }

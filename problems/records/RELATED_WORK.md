@@ -1,0 +1,51 @@
+# Related work and unresolved comparisons
+
+[Review guide](README.md) · 2026-12-27 UTC
+
+This is a targeted SciSpace search of titles and available abstracts. Each of the four questions returned 20 records. Ten were selected for relevance to the claims or methods. Search wording and links are preserved below. Index metadata may refer to preprints or multiple versions. Check the original texts, later versions and citing papers before claiming novelty. No patent database search, freedom-to-operate assessment or systematic review has been completed.
+
+## 08 · Character bounds and reconstruction
+
+> Has the six-state critical leaf number n6 for defining binary phylogenetic trees with a minimum collection of r-state characters been determined, or proved using linked quartets and split closure?
+
+Read Li and Long first for the conjectured threshold. The r = 6 specialization predicts 19. Closure on partial splits already has a literature. Compare the precise propagation rule and check whether the finite base or inductive extension has been published elsewhere. The candidate contribution is the specialization, supported by the smaller base and explicit checks.
+
+- Peng Li, Yangjing Long (2026). [An Explicit $O(r\log r)$ Threshold for Attaining the Semple--Steel Bound with $r$-State Characters](https://scispace.com/papers/an-explicit-o-r-log-r-threshold-for-attaining-the-semple-k5i1j6480ft5?utm_source=chatgpt&utm_medium=tool)
+- Tobias Dezulian, Mike Steel (2004). [Phylogenetic Closure Operations and Homoplasy-Free Evolution](https://scispace.com/papers/phylogenetic-closure-operations-and-homoplasy-free-evolution-3tyxnuyddq?utm_source=chatgpt&utm_medium=tool)
+- Long Yangjing, Wang Tong (2025). [Defining a phylogenetic tree with the minimum number of small-state characters](https://scispace.com/papers/defining-a-phylogenetic-tree-with-the-minimum-number-of-xybng0ce5wcg?utm_source=chatgpt&utm_medium=tool)
+
+[Problem sources](../08-six-state-phylogenies/SOURCES.md)
+
+## 11 · Crystal optimization and energy certificates
+
+> Which mathematical approaches use Fourier positivity or semidefinite pair correlations to certify globally minimal periodic crystal structures on a grid for SrTiO3?
+
+Autocorrelation relaxation for pair energies and mathematical programming for crystal structures both have precedents. Check the exact interaction constants, finite grid, boundary conditions and exclusion rules against the [base model](../11-crystal-grid/PROOF.md). Compare the residue-count inequality, local packing weights and certified separation under those identical conditions. A lower energy under a different potential would answer a different question.
+
+- Mahdi Bandegi, David Shirokoff (2018). [Approximate Global Minimizers to Pairwise Interaction Problems via Convex Relaxation](https://scispace.com/papers/approximate-global-minimizers-to-pairwise-interaction-4tstx4isy3?utm_source=chatgpt&utm_medium=tool)
+- Ryotaro Koshoji, Taisuke Ozaki (2024). [Mathematical crystal chemistry: A mathematical programming approach to crystal structures of inorganic compounds](https://scispace.com/papers/mathematical-crystal-chemistry-a-mathematical-programming-4ud3h3btsbtw?utm_source=chatgpt&utm_medium=tool)
+
+[Problem sources](../11-crystal-grid/SOURCES.md)
+
+## 09 · Fixed futility rules
+
+> Which studies provide exact optimal five stage futility-only phase II clinical trial designs using Lagrange bounds or dynamic programming including results for Chen particle swarm designs?
+
+Begin with the [benchmark paper](https://doi.org/10.1080/10618600.2025.2612633) and [supplement](https://doi.org/10.6084/m9.figshare.31062046.v1) recorded in the parent project. The following hits give background on futility boundaries and restricted searches. They do not validate the four transcribed rows. Compare cutoff conventions, calendar constraints, tie-breaking and admissible horizons line by line. Search related work on exact enumeration and deterministic curtailment before crediting the reduction as new.
+
+- Michaela Maria Freitag, Xieran Li, Geraldine Rauch (2024). [Optimal futility stopping boundaries for binary endpoints](https://scispace.com/papers/optimal-futility-stopping-boundaries-for-binary-endpoints-12yot0srpu?utm_source=chatgpt&utm_medium=tool)
+- Myron Chang, Terry M. Therneau, Harry S. Wieand (1987). [Designs for group sequential phase II clinical trials.](https://scispace.com/papers/designs-for-group-sequential-phase-ii-clinical-trials-1ehwm7jzf3?utm_source=chatgpt&utm_medium=tool)
+
+[Problem sources](../09-five-stage-designs/SOURCES.md)
+
+## 12 · Clar covers after diagonal flips
+
+> What lower bounds on the Clar number are known for leapfrog fullerenes after Stone Wales transformations involving disjoint pentagon pairs?
+
+Start with [Carr, Wang and Ye](https://doi.org/10.1016/j.disopt.2014.05.002) and the [statement audit](../../publication_scout/opportunities/PS-L077_fullerene-clar-lower-bound/literature/CWY_STATEMENT_RECHECK_2026-10-05.md). Leapfrog transformations, perfect matchings and local rearrangements all have precedents. Check whether earlier families include the same distinct-pentagon flips and whether their bounds imply the [formula involving k](../12-fullerene-clar-bound/FLIPS.md). Confirm the precise conjecture and exceptions separately.
+
+- Patrick W. Fowler, Tomaž Pisanski (1994). [Leapfrog transformations and polyhedra of Clar type](https://scispace.com/papers/leapfrog-transformations-and-polyhedra-of-clar-type-45k5fqseyx?utm_source=chatgpt&utm_medium=tool)
+- Tomislav Došlić (2020). [All pairs of pentagons in leapfrog fullerenes are nice](https://scispace.com/papers/all-pairs-of-pentagons-in-leapfrog-fullerenes-are-nice-1u40yc1psn?utm_source=chatgpt&utm_medium=tool)
+- Alexandru T. Balaban, Thomas G. Schmalz, Hongyao Zhu (1996). [Generalizations of the stone-wales rearrangement for cage compounds, including fullerenes](https://scispace.com/papers/generalizations-of-the-stone-wales-rearrangement-for-cage-52zmfynile?utm_source=chatgpt&utm_medium=tool)
+
+[Problem sources](../12-fullerene-clar-bound/SOURCES.md)
