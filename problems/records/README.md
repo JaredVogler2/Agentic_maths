@@ -1,20 +1,21 @@
 # Evidence for review · 27 December 2026
 
-[All problems](../README.md) · [Related work](RELATED_WORK.md) · [File manifest](manifest.json) · [Pinned evidence](https://github.com/JaredVogler2/Agentic_maths/tree/b200d833ff3a6b7ba36544dd759ccb5a4bb7dc95/problems)
+[All problems](../README.md) · [Related work](RELATED_WORK.md) · [File manifest](manifest.json) · [Pinned evidence](https://github.com/JaredVogler2/Agentic_maths/tree/a94d224bbda11820359ca7b1e26daed3f6d96f47/problems)
 
 These four studies are ready for technical review. The calculations and arguments were produced with AI assistance. Checks below use alternative calculations or implementations within the same research effort. They can share assumptions and errors. No independent group has confirmed the results for this record.
 
 ## Latest findings
 
-The current snapshot preserves **214 files** for four studies, including two working manuscripts. The [196-file snapshot](https://github.com/JaredVogler2/Agentic_maths/tree/e54610e3c89cac824e67faf6c1ff7a6689973d07/problems/records) captures the first manuscript drafts. The [168-file snapshot](https://github.com/JaredVogler2/Agentic_maths/tree/165b143659b280eb431d9e74cad41295fe4a1be2/problems/records) preserves the preceding review. The earlier [115-file package](https://github.com/JaredVogler2/Agentic_maths/tree/aa0f3d835f5a42945579ec8c7836a0790d31802c/problems/records) and [original manifest](manifest-initial.json) remain available. Use the commit that matches the desired evidence.
+The current snapshot preserves **227 files** for four studies, including two working manuscripts. The [214-file snapshot](https://github.com/JaredVogler2/Agentic_maths/tree/abcde069c50d647d4af0c232d6602b91a37ac5c9/problems/records) retains the 4r manuscript. The [196-file snapshot](https://github.com/JaredVogler2/Agentic_maths/tree/e54610e3c89cac824e67faf6c1ff7a6689973d07/problems/records) captures the first manuscript drafts. The [168-file snapshot](https://github.com/JaredVogler2/Agentic_maths/tree/165b143659b280eb431d9e74cad41295fe4a1be2/problems/records) preserves the preceding review. The earlier [115-file package](https://github.com/JaredVogler2/Agentic_maths/tree/aa0f3d835f5a42945579ec8c7836a0790d31802c/problems/records) and [original manifest](manifest-initial.json) remain available. Use the commit that matches the desired evidence.
 
 | Problem | Public commit | UTC on 27 December | Main argument |
 |---|---|---|---|
+| 08 | [a94d224b](https://github.com/JaredVogler2/Agentic_maths/commit/a94d224bbda11820359ca7b1e26daed3f6d96f47) | 21:07:02 | [Equitable state counts and the proposed exact threshold](../08-six-state-phylogenies/MANUSCRIPT.md) |
 | 11 | [1e549da2](https://github.com/JaredVogler2/Agentic_maths/commit/1e549da27a573e8992ef3fd22cf7a6da60e508dc) | 20:12:47 | [All waves and mixed defects](../11-crystal-grid/MANUSCRIPT.md) |
-| 08 | [b200d833](https://github.com/JaredVogler2/Agentic_maths/commit/b200d833ff3a6b7ba36544dd759ccb5a4bb7dc95) | 20:14:51 | [Five characters and the 4r threshold](../08-six-state-phylogenies/MANUSCRIPT.md) |
+| 08 | [b200d833](https://github.com/JaredVogler2/Agentic_maths/commit/b200d833ff3a6b7ba36544dd759ccb5a4bb7dc95) | 20:14:51 | [Five characters and the 4r threshold](../08-six-state-phylogenies/LINEAR_BOUND.md) |
 | 11 | [f1158603](https://github.com/JaredVogler2/Agentic_maths/commit/f1158603ae07c65ccf67c285d8cf252d3b987725) | 20:00:17 | [Numerical field check](../11-crystal-grid/CATIONS.md) |
 | 11 | [8e634740](https://github.com/JaredVogler2/Agentic_maths/commit/8e634740e1428dc369b61749593698f6e7ce0e58) | 19:47:02 | [Manuscript](../11-crystal-grid/MANUSCRIPT.md) |
-| 08 | [a2daa7e6](https://github.com/JaredVogler2/Agentic_maths/commit/a2daa7e6f268eca30e10f4099769e9b64230a179) | 19:58:53 | [Manuscript](../08-six-state-phylogenies/MANUSCRIPT.md) |
+| 08 | [a2daa7e6](https://github.com/JaredVogler2/Agentic_maths/commit/a2daa7e6f268eca30e10f4099769e9b64230a179) | 19:58:53 | [Manuscript](https://github.com/JaredVogler2/Agentic_maths/blob/a2daa7e6f268eca30e10f4099769e9b64230a179/problems/08-six-state-phylogenies/MANUSCRIPT.md) |
 | 08 | [040a6234](https://github.com/JaredVogler2/Agentic_maths/commit/040a62347f1c0f38029bce716629867e6d22491f) | 19:11:50 | [SEVEN.md](../08-six-state-phylogenies/SEVEN.md) |
 | 11 | [addfa44c](https://github.com/JaredVogler2/Agentic_maths/commit/addfa44c79a0427fdae7ed9881472e886b4dc664) | 19:13:55 | [GRID_SERIES.md](../11-crystal-grid/GRID_SERIES.md) |
 | 09 | [60ecc7c7](https://github.com/JaredVogler2/Agentic_maths/commit/60ecc7c70bfb13eac495930a86e6aae681da700f) | 19:19:01 | [STABILITY.md](../09-five-stage-designs/STABILITY.md) |
@@ -23,9 +24,9 @@ The current snapshot preserves **214 files** for four studies, including two wor
 ### Manuscript review · 27 December 2026
 
 - **11.** The [all-wave argument](../11-crystal-grid/ALL_WAVES.md) proposes continuous local stability at every commensurate period. Review the deletion of the zero reciprocal term, the three interpolation constants and the ray estimate at zero. The [oxygen proof](../11-crystal-grid/OXYGEN.md) holds with cations fixed. The [mixed bound](../11-crystal-grid/MIXED.md) allows exchanges plus one-step oxygen shifts. Simultaneous unrestricted grid defects and global continuous optimization remain open.
-- **08.** The [five-character argument](../08-six-state-phylogenies/FIVE_SHARED.md) narrows the proposed general threshold to 3r+1 ≤ nᵣ ≤ 4r. Check the path above a blocked source and the weighted side change. The remaining general case requires four characters. The earlier 5r−1 bound is independent of the new step.
+- **08.** The [equitable construction](../08-six-state-phylogenies/MANUSCRIPT.md) proposes nᵣ = 3r+1 for every r ≥ 4. Check how a single disjoint pair at a fork and paths avoiding a specified color force all splits in a competitor. Verify the odd reduction when every reduced character has the larger load. [Split propagation](../08-six-state-phylogenies/EQUITABLE_TESTS.md) recovered 563,309 splits across 27,231 trials. [Direct scoring](../08-six-state-phylogenies/FOUR_FITCH.md) found just one binary topology in each of 1,392 small cases.
 
-The additional computations ran in V8. The publication check compared 189 untouched files by Git object identity to the preceding evidence snapshot and checked 25 new or changed files by reading them back and comparing their contents. The Node.js entry points and a complete fresh checkout still need external replay. The two studies share a [prior-art update](RELATED_WORK.md).
+The additional computations ran in V8. The publication check compared 207 untouched files by Git object identity to the preceding evidence snapshot and checked 20 new or changed files by reading them back and comparing their contents. The Node.js entry points and a complete fresh checkout still need external replay. The two studies share a [prior-art update](RELATED_WORK.md).
 
 ### Previous extension and review questions
 
@@ -79,6 +80,12 @@ set -eo pipefail
 )
 (
   cd problems/08-six-state-phylogenies
+  for r in 5 4; do
+    node scripts/equitable.cjs < "examples/equitable_18_r$r.json" | diff -u "results/equitable_18_r$r.json" -
+    node scripts/equitable.cjs < "examples/equitable_18_r$r.json" | node scripts/verify_equitable.cjs
+  done
+  node scripts/test_equitable.cjs | diff -u results/equitable.csv -
+  node scripts/four_fitch.cjs | diff -u results/four_fitch.csv -
   node scripts/palette.cjs | diff -u results/palette.txt -
   node scripts/five_shared.cjs | diff -u results/five_shared.json -
   for k in 3 4; do
@@ -100,11 +107,11 @@ bash problems/records/review.sh
 python3 problems/records/verify.py --bundle research-2026-12-27.zip
 ```
 
-- [verify.py](verify.py) checks the sizes and SHA-256 hashes of the 214 files against the manifest. The optional ZIP includes those bytes and this guide, related work, manifest and two utilities. It requires a new output path. The five supporting files are outside the manifest. Extra files in the checkout are ignored.
+- [verify.py](verify.py) checks the sizes and SHA-256 hashes of the 227 files against the manifest. The optional ZIP includes those bytes and this guide, related work, manifest and two utilities. It requires a new output path. The five supporting files are outside the manifest. Extra files in the checkout are ignored.
 - [review.sh](review.sh) compares actual output with saved logs. It runs the tree lemmas and the entire 23-leaf case, checks the original three grid calculations, reruns the four-row sweep and bounds, and checks 18 modified leapfrog examples. Success prints four pass messages. This is a subset of the full computations.
 - For the extensions, follow the proof links in the latest findings table. The JavaScript checks require Node.js with BigInt support. To check the two drafts with Node.js 18 or later, use the commands above. The seven-state generator additionally uses GMP. The replay script covers the original pilot checks.
 - For full checks use the linked proof pages from a full checkout. The tree census is regenerated from [these commands](../08-six-state-phylogenies/ARGUMENT.md#reproduce). The separate schedule search requires GMP. The fullerene drivers use pinned generator sources and regenerate large streams. Raw streams and the parent projects are outside the ZIP.
-- If the working folders change, keep this record intact. Run `python3 problems/records/verify.py --problems /path/to/pinned-checkout/problems` with the [pinned revision](https://github.com/JaredVogler2/Agentic_maths/tree/b200d833ff3a6b7ba36544dd759ccb5a4bb7dc95). To run the replay there, copy this records directory alongside those four folders.
+- If the working folders change, keep this record intact. Run `python3 problems/records/verify.py --problems /path/to/pinned-checkout/problems` with the [pinned revision](https://github.com/JaredVogler2/Agentic_maths/tree/a94d224bbda11820359ca7b1e26daed3f6d96f47). To run the replay there, copy this records directory alongside those four folders.
 
 **Replay log · first 115-file archive only, 2026-12-27.** Two independent archive builds were byte-identical. The four checks passed from a newly extracted copy. The verifier rejected both a same-length edit and a missing file in that copy. These tests check packaging and reproducibility. Review of mathematical completeness remains separate.
 

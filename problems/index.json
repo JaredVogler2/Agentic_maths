@@ -295,12 +295,12 @@
     {
       "key": "trees",
       "topic": "Evolutionary biology",
-      "question": "Can every binary tree attain the minimum r-state character count above a threshold linear in r?",
+      "question": "Is 3r+1 the exact threshold for every binary tree to attain the minimum number of convex characters with at most r states each, for r ≥ 4?",
       "origin": "PS-L065",
       "review_type": "draft manuscript and internal verification",
-      "update": "Proposed 3r+1 ≤ nᵣ ≤ 4r for r ≥ 4, with a construction for every tree requiring at least five characters",
-      "status": "Resolve four characters",
-      "next_test": "Investigate the four-character interval 3r+1 through 4r−1. Check the shared-color argument independently and compare its reconstruction step to the primary literature.",
+      "update": "Proposed nᵣ = 3r+1 for all r ≥ 4, via a construction balancing the state counts for any 4 through n−3 characters",
+      "status": "External review and priority check",
+      "next_test": "Seek an external proof review of Lemma 3 and the separated-cherry reduction. Compare the path construction with earlier four-character proofs and check for newer versions of the conjecture.",
       "sources": [
         "https://scispace.com/papers/an-explicit-o-r-log-r-threshold-for-attaining-the-semple-k5i1j6480ft5?utm_source=chatgpt&utm_medium=tool",
         "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L065_phylo-critical-leaf-number/STATUS.md",
@@ -312,7 +312,8 @@
         "https://scispace.com/papers/phylogenetic-trees-defined-by-at-most-three-characters-1kmuzw8kkpzh?utm_source=chatgpt&utm_medium=tool",
         "https://scispace.com/papers/defining-binary-phylogenetic-trees-with-minimal-character-6ol1cvd8a1ax?utm_source=chatgpt&utm_medium=tool",
         "https://scispace.com/papers/a-short-proof-of-the-hajnal-szemeredi-theorem-on-equitable-5fmhbo33gw?utm_source=chatgpt&utm_medium=tool",
-        "https://scispace.com/papers/every-4-colorable-graph-with-maximum-degree-4-has-an-19u21gl54k?utm_source=chatgpt&utm_medium=tool"
+        "https://scispace.com/papers/every-4-colorable-graph-with-maximum-degree-4-has-an-19u21gl54k?utm_source=chatgpt&utm_medium=tool",
+        "https://arxiv.org/abs/2606.06905v1"
       ],
       "outputs": [
         "problems/08-six-state-phylogenies/results/census.sha256",
@@ -323,11 +324,15 @@
         "problems/08-six-state-phylogenies/results/competitors.csv",
         "problems/08-six-state-phylogenies/results/count_window.txt",
         "problems/08-six-state-phylogenies/results/dissymmetry.txt",
+        "problems/08-six-state-phylogenies/results/equitable.csv",
+        "problems/08-six-state-phylogenies/results/equitable_18_r4.json",
+        "problems/08-six-state-phylogenies/results/equitable_18_r5.json",
         "problems/08-six-state-phylogenies/results/extend.txt",
         "problems/08-six-state-phylogenies/results/five.txt",
         "problems/08-six-state-phylogenies/results/five_rooted_3.json",
         "problems/08-six-state-phylogenies/results/five_rooted_4.json",
         "problems/08-six-state-phylogenies/results/five_shared.json",
+        "problems/08-six-state-phylogenies/results/four_fitch.csv",
         "problems/08-six-state-phylogenies/results/palette.txt",
         "problems/08-six-state-phylogenies/results/second.txt",
         "problems/08-six-state-phylogenies/results/separated.txt",
@@ -350,9 +355,11 @@
         "problems/08-six-state-phylogenies/scripts/competitors.cjs",
         "problems/08-six-state-phylogenies/scripts/count_window.py",
         "problems/08-six-state-phylogenies/scripts/dissymmetry.py",
+        "problems/08-six-state-phylogenies/scripts/equitable.cjs",
         "problems/08-six-state-phylogenies/scripts/extend.py",
         "problems/08-six-state-phylogenies/scripts/five.py",
         "problems/08-six-state-phylogenies/scripts/five_shared.cjs",
+        "problems/08-six-state-phylogenies/scripts/four_fitch.cjs",
         "problems/08-six-state-phylogenies/scripts/insert.cpp",
         "problems/08-six-state-phylogenies/scripts/palette.cjs",
         "problems/08-six-state-phylogenies/scripts/second.cpp",
@@ -364,8 +371,10 @@
         "problems/08-six-state-phylogenies/scripts/seven_verify.cpp",
         "problems/08-six-state-phylogenies/scripts/six.py",
         "problems/08-six-state-phylogenies/scripts/snowflake.py",
+        "problems/08-six-state-phylogenies/scripts/test_equitable.cjs",
         "problems/08-six-state-phylogenies/scripts/three_pairs.cjs",
-        "problems/08-six-state-phylogenies/scripts/tree_counts.py"
+        "problems/08-six-state-phylogenies/scripts/tree_counts.py",
+        "problems/08-six-state-phylogenies/scripts/verify_equitable.cjs"
       ],
       "reproduction": "problems/08-six-state-phylogenies/REPRODUCE.md",
       "progress": [
@@ -401,14 +410,23 @@
           "stage": "Five characters and the 4r threshold",
           "summary": "Proposed 3r+1 ≤ nᵣ ≤ 4r for r ≥ 4, with a construction for every tree requiring at least five characters",
           "commit": "b200d833ff3a6b7ba36544dd759ccb5a4bb7dc95"
+        },
+        {
+          "date": "2026-12-27",
+          "stage": "Four characters and the proposed exact threshold",
+          "summary": "Proposed nᵣ = 3r+1 for all r ≥ 4, via a construction balancing the state counts for any 4 through n−3 characters",
+          "commit": "a94d224bbda11820359ca7b1e26daed3f6d96f47"
         }
       ],
       "proof": "problems/08-six-state-phylogenies/ARGUMENT.md",
       "proof_notes": [
         "problems/08-six-state-phylogenies/ARGUMENT.md",
         "problems/08-six-state-phylogenies/CLOSURE.md",
+        "problems/08-six-state-phylogenies/EQUITABLE_TESTS.md",
         "problems/08-six-state-phylogenies/FIVE.md",
         "problems/08-six-state-phylogenies/FIVE_SHARED.md",
+        "problems/08-six-state-phylogenies/FOUR_FITCH.md",
+        "problems/08-six-state-phylogenies/LINEAR_BOUND.md",
         "problems/08-six-state-phylogenies/LOWER.md",
         "problems/08-six-state-phylogenies/MANUSCRIPT.md",
         "problems/08-six-state-phylogenies/ODD.md",
@@ -420,7 +438,11 @@
         "problems/08-six-state-phylogenies/SIX.md",
         "problems/08-six-state-phylogenies/THREE_PAIRS.md"
       ],
-      "latest_proof": "problems/08-six-state-phylogenies/MANUSCRIPT.md"
+      "latest_proof": "problems/08-six-state-phylogenies/MANUSCRIPT.md",
+      "examples": [
+        "problems/08-six-state-phylogenies/examples/equitable_18_r4.json",
+        "problems/08-six-state-phylogenies/examples/equitable_18_r5.json"
+      ]
     },
     {
       "key": "designs",
@@ -794,7 +816,7 @@
     "manifest": "problems/records/manifest.json",
     "verify": "problems/records/verify.py",
     "replay": "problems/records/review.sh",
-    "evidence_commit": "b200d833ff3a6b7ba36544dd759ccb5a4bb7dc95",
+    "evidence_commit": "a94d224bbda11820359ca7b1e26daed3f6d96f47",
     "problems": [
       "08",
       "11",
@@ -803,6 +825,6 @@
     ],
     "date_utc": "2026-12-27",
     "review": "Internal checks only. Reconstructed 09 and 12 drivers need end-to-end replay. External review, priority and IP status unresolved.",
-    "previous_review_commit": "e54610e3c89cac824e67faf6c1ff7a6689973d07"
+    "previous_review_commit": "abcde069c50d647d4af0c232d6602b91a37ac5c9"
   }
 }

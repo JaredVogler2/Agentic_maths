@@ -78,3 +78,7 @@ The [crystal search record](../11-crystal-grid/SOURCES.md) covers grid benchmark
 ## Follow-up on phonons and five-character trees · 27 December 2026
 
 The [phonon comparison](../11-crystal-grid/SOURCES.md) distinguishes rigorous interpolation and band-structure studies from the present model-specific calculation. The [phylogeny comparison](../08-six-state-phylogenies/SOURCES.md) gives identifiers for the earlier character and equitable coloring results. Review shared-color assignments and the state cap together when assessing possible overlap. No external priority review has been completed.
+
+## Four-character threshold · 27 December 2026
+
+The [exact threshold comparison](../08-six-state-phylogenies/SOURCES.md) records three further searches for the conjectured value, path colorings and partial split methods. Four unrestricted characters are known to suffice. Review whether the older constructions also give balanced state counts after suitable choices. The [new manuscript](../08-six-state-phylogenies/MANUSCRIPT.md) uses two families of directed paths and a direct uniqueness argument. The screened records did not reveal a general proof of the same bound. Priority remains unresolved.

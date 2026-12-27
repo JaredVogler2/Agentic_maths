@@ -1,5 +1,7 @@
 # PS-L065 Critical leaf number n_r for r = 6, 7 (convex r-state characters defining binary phylogenetic trees)
 
+> **Update · 27 December 2026.** The [Problem 08 manuscript](../../../problems/08-six-state-phylogenies/MANUSCRIPT.md) now proposes the exact threshold for every r ≥ 4 by an argument independent of the finite census. See the [dated log and checks](../../../problems/08-six-state-phylogenies/README.md). External proof and priority review are pending. The material below preserves the earlier project state.
+
 **Status:** active · **Track(s):** P · **Ladder level:** 3 · **Label:** `PROOF_DRAFT` · **Portfolio role:** none (returns to randomized pool)
 
 ## The question

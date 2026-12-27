@@ -1,5 +1,7 @@
 # PS-L065 status
 
+> **Update · 27 December 2026.** The [Problem 08 manuscript](../../../problems/08-six-state-phylogenies/MANUSCRIPT.md) now proposes the exact threshold for every r ≥ 4 by an argument independent of the finite census. See the [dated log and checks](../../../problems/08-six-state-phylogenies/README.md). External proof and priority review are pending. The material below preserves the earlier project state.
+
 Track(s): P · Ladder level: 3 · Label: `PROOF_DRAFT` · Status: active · Role: none (randomized pool) · Lead class:
 finite combinatorics with computer-checkable base cases + structural induction
 Responsible human: Jared Vogler · Conception record: n/a (track P)
