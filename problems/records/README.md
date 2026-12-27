@@ -1,21 +1,31 @@
 # Evidence for review · 27 December 2026
 
-[All problems](../README.md) · [Related work](RELATED_WORK.md) · [File manifest](manifest.json) · [Pinned evidence](https://github.com/JaredVogler2/Agentic_maths/tree/0223d1ff0ba6e0423251c7a27ac2ab111fa82812/problems)
+[All problems](../README.md) · [Related work](RELATED_WORK.md) · [File manifest](manifest.json) · [Pinned evidence](https://github.com/JaredVogler2/Agentic_maths/tree/f1158603ae07c65ccf67c285d8cf252d3b987725/problems)
 
 These four studies are ready for technical review. The calculations and arguments were produced with AI assistance. Checks below use alternative calculations or implementations within the same research effort. They can share assumptions and errors. No independent group has confirmed the results for this record.
 
 ## Latest findings
 
-The current snapshot preserves **168 files** for four research extensions. The earlier [115-file package](https://github.com/JaredVogler2/Agentic_maths/tree/aa0f3d835f5a42945579ec8c7836a0790d31802c/problems/records) and [original manifest](manifest-initial.json) remain available. Use the commit that matches the desired evidence.
+The current snapshot preserves **196 files** for four studies, including two working manuscripts. The [168-file snapshot](https://github.com/JaredVogler2/Agentic_maths/tree/165b143659b280eb431d9e74cad41295fe4a1be2/problems/records) preserves the preceding review. The earlier [115-file package](https://github.com/JaredVogler2/Agentic_maths/tree/aa0f3d835f5a42945579ec8c7836a0790d31802c/problems/records) and [original manifest](manifest-initial.json) remain available. Use the commit that matches the desired evidence.
 
 | Problem | Public commit | UTC on 27 December | Main argument |
 |---|---|---|---|
+| 11 | [f1158603](https://github.com/JaredVogler2/Agentic_maths/commit/f1158603ae07c65ccf67c285d8cf252d3b987725) | 20:00:17 | [Numerical field check](../11-crystal-grid/CATIONS.md) |
+| 11 | [8e634740](https://github.com/JaredVogler2/Agentic_maths/commit/8e634740e1428dc369b61749593698f6e7ce0e58) | 19:47:02 | [Manuscript](../11-crystal-grid/MANUSCRIPT.md) |
+| 08 | [a2daa7e6](https://github.com/JaredVogler2/Agentic_maths/commit/a2daa7e6f268eca30e10f4099769e9b64230a179) | 19:58:53 | [Manuscript](../08-six-state-phylogenies/MANUSCRIPT.md) |
 | 08 | [040a6234](https://github.com/JaredVogler2/Agentic_maths/commit/040a62347f1c0f38029bce716629867e6d22491f) | 19:11:50 | [SEVEN.md](../08-six-state-phylogenies/SEVEN.md) |
 | 11 | [addfa44c](https://github.com/JaredVogler2/Agentic_maths/commit/addfa44c79a0427fdae7ed9881472e886b4dc664) | 19:13:55 | [GRID_SERIES.md](../11-crystal-grid/GRID_SERIES.md) |
 | 09 | [60ecc7c7](https://github.com/JaredVogler2/Agentic_maths/commit/60ecc7c70bfb13eac495930a86e6aae681da700f) | 19:19:01 | [STABILITY.md](../09-five-stage-designs/STABILITY.md) |
 | 12 | [0223d1ff](https://github.com/JaredVogler2/Agentic_maths/commit/0223d1ff0ba6e0423251c7a27ac2ab111fa82812) | 19:19:36 | [FRIES.md](../12-fullerene-clar-bound/FRIES.md) |
 
-### What changed and what would challenge it
+### Manuscript review · 27 December 2026
+
+- **11.** The [fixed-oxygen proof](../11-crystal-grid/CATIONS.md) makes the period arbitrary for grid cations. The [local stability proof](../11-crystal-grid/HESSIAN.md) allows infinitesimal motion of all species for cubic repeats 1–24. Neither proves a global continuous minimum. Check the correction near a displaced Sr site, the phase conventions and the zero-frequency projector.
+- **08.** The [linear bound](../08-six-state-phylogenies/MANUSCRIPT.md) gives a proposed nᵣ ≤ 5r−1. Check the [three-pair lemma](../08-six-state-phylogenies/THREE_PAIRS.md) first. A weaker linear bound of 7r−3 is independent of that lemma. The four- and five-character ranges remain open in this construction.
+
+The additional scripts were executed in V8. The publication check compared the 164 untouched files by Git object identity to the preceding evidence snapshot and checked the 32 new or changed files by reading them back and comparing their contents. The Node.js entry points and a complete fresh checkout still need external replay. The two studies share a [prior-art update](RELATED_WORK.md).
+
+### Previous extension and review questions
 
 - **08 · Critical leaf numbers.** The proposed threshold of 22 for seven states extends the six-state work. All 7,425,012 required shapes have witnesses checked by insertion and split propagation. Review the separate count recurrence, the 25 rejected assignments and the exceptional seven-vertex cluster. The general conjecture still requires a proof.
 - **11 · Periodic SrTiO₃.** New packing and periodicity inequalities closed both earlier brackets. Two interval implementations now certify five grids, up to 1,080 ions. The new lower bounds exceed 0.69625, 0.20714, 0.13502, 0.06751 and 0.03388 eV per cell in increasing order of size. Review the physical conventions and try to break the two local counting arguments before extrapolating to larger periods.
@@ -52,6 +62,28 @@ The current snapshot preserves **168 files** for four research extensions. The e
 
 ## Reproduce the checks
 
+Run the following in Bash from the repository root for the manuscript checks. The full Hessian test and the three-pair recursion can take several minutes.
+
+```bash
+set -eo pipefail
+(
+  cd problems/11-crystal-grid
+  for name in fixed_point antisites cations field_check bridge; do
+    node "scripts/$name.cjs" | diff -u "results/$name.txt" -
+  done
+  node scripts/hessian.cjs | diff -u results/hessian.csv -
+)
+(
+  cd problems/08-six-state-phylogenies
+  node scripts/palette.cjs | diff -u results/palette.txt -
+  for name in competitors three_pairs; do
+    node "scripts/$name.cjs" | diff -u "results/$name.csv" -
+  done
+)
+```
+
+### Snapshot and earlier checks
+
 Use a checkout containing this record and the listed problem files. Run from the repository root. The first command needs only Python 3. The first audit replay was tested on Linux with Bash, GNU diff, Python 3.12.14, python-flint 0.9.0, G++ 14.2.0 with C++17, and assertions enabled.
 
 ```bash
@@ -60,11 +92,11 @@ bash problems/records/review.sh
 python3 problems/records/verify.py --bundle research-2026-12-27.zip
 ```
 
-- [verify.py](verify.py) checks the sizes and SHA-256 hashes of the 168 files against the manifest. The optional ZIP includes those bytes and this guide, related work, manifest and two utilities. It requires a new output path. The five supporting files are outside the manifest. Extra files in the checkout are ignored.
-- [review.sh](review.sh) compares actual output with saved logs. It runs the tree lemmas and the entire 23-leaf case, verifies all three grid certificates, reruns the four-row sweep and bounds, and checks 18 modified leapfrog examples. Success prints four pass messages. This is a subset of the full computations.
-- For the extensions, follow the four proof links in the latest findings table. The JavaScript checks require Node.js with BigInt support. The seven-state generator additionally uses GMP. The replay script covers the original pilot checks.
+- [verify.py](verify.py) checks the sizes and SHA-256 hashes of the 196 files against the manifest. The optional ZIP includes those bytes and this guide, related work, manifest and two utilities. It requires a new output path. The five supporting files are outside the manifest. Extra files in the checkout are ignored.
+- [review.sh](review.sh) compares actual output with saved logs. It runs the tree lemmas and the entire 23-leaf case, checks the original three grid calculations, reruns the four-row sweep and bounds, and checks 18 modified leapfrog examples. Success prints four pass messages. This is a subset of the full computations.
+- For the extensions, follow the proof links in the latest findings table. The JavaScript checks require Node.js with BigInt support. To check the two drafts with Node.js 18 or later, use the commands above. The seven-state generator additionally uses GMP. The replay script covers the original pilot checks.
 - For full checks use the linked proof pages from a full checkout. The tree census is regenerated from [these commands](../08-six-state-phylogenies/ARGUMENT.md#reproduce). The separate schedule search requires GMP. The fullerene drivers use pinned generator sources and regenerate large streams. Raw streams and the parent projects are outside the ZIP.
-- If the working folders change, keep this record intact. Run `python3 problems/records/verify.py --problems /path/to/pinned-checkout/problems` with the [pinned revision](https://github.com/JaredVogler2/Agentic_maths/tree/0223d1ff0ba6e0423251c7a27ac2ab111fa82812). To run the replay there, copy this records directory alongside those four folders.
+- If the working folders change, keep this record intact. Run `python3 problems/records/verify.py --problems /path/to/pinned-checkout/problems` with the [pinned revision](https://github.com/JaredVogler2/Agentic_maths/tree/f1158603ae07c65ccf67c285d8cf252d3b987725). To run the replay there, copy this records directory alongside those four folders.
 
 **Replay log · first 115-file archive only, 2026-12-27.** Two independent archive builds were byte-identical. The four checks passed from a newly extracted copy. The verifier rejected both a same-length edit and a missing file in that copy. These tests check packaging and reproducibility. Review of mathematical completeness remains separate.
 

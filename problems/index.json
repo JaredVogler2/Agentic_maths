@@ -295,18 +295,24 @@
     {
       "key": "trees",
       "topic": "Evolutionary biology",
-      "question": "Can we prove the conjectured thresholds 19 and 22 for six and seven states?",
+      "question": "Can every binary tree attain the minimum r-state character count above a threshold linear in r?",
       "origin": "PS-L065",
-      "review_type": "internal audit and proof draft",
-      "update": "Candidate thresholds of 19 for six states and 22 for seven. The seven-state census checked 7,425,012 shapes",
-      "status": "Review both threshold proofs",
-      "next_test": "Audit the seven-state lift and the exceptional seven-vertex cluster independently. Reconcile both threshold statements with the source literature and check for prior results.",
+      "review_type": "draft manuscript and internal verification",
+      "update": "Proposed linear threshold bound 3r+1 ≤ nᵣ ≤ 5r−1 for all r ≥ 4, with earlier candidate exact values n₆ = 19 and n₇ = 22",
+      "status": "Review the three-pair proof and close m = 4, 5",
+      "next_test": "Independently review the equal-side cases in the three-pair lemma, compare the grouping rule with the full texts of prior character constructions, and attack the remaining four- and five-character ranges.",
       "sources": [
         "https://scispace.com/papers/an-explicit-o-r-log-r-threshold-for-attaining-the-semple-k5i1j6480ft5?utm_source=chatgpt&utm_medium=tool",
         "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L065_phylo-critical-leaf-number/STATUS.md",
         "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L065_phylo-critical-leaf-number/findings/F07_bounded-cherry-skeleton-compression/FINDING.md",
         "https://arxiv.org/abs/2606.06905",
-        "https://scispace.com/papers/defining-a-phylogenetic-tree-with-the-minimum-number-of-r-5471z6srii?utm_source=chatgpt&utm_medium=tool"
+        "https://scispace.com/papers/defining-a-phylogenetic-tree-with-the-minimum-number-of-r-5471z6srii?utm_source=chatgpt&utm_medium=tool",
+        "https://scispace.com/papers/defining-a-phylogenetic-tree-with-the-minimum-number-of-xybng0ce5wcg?utm_source=chatgpt&utm_medium=tool",
+        "https://scispace.com/papers/four-characters-suffice-to-convexly-define-a-phylogenetic-2xhs08q6hv?utm_source=chatgpt&utm_medium=tool",
+        "https://scispace.com/papers/phylogenetic-trees-defined-by-at-most-three-characters-1kmuzw8kkpzh?utm_source=chatgpt&utm_medium=tool",
+        "https://scispace.com/papers/defining-binary-phylogenetic-trees-with-minimal-character-6ol1cvd8a1ax?utm_source=chatgpt&utm_medium=tool",
+        "https://scispace.com/papers/a-short-proof-of-the-hajnal-szemeredi-theorem-on-equitable-5fmhbo33gw?utm_source=chatgpt&utm_medium=tool",
+        "https://scispace.com/papers/every-4-colorable-graph-with-maximum-degree-4-has-an-19u21gl54k?utm_source=chatgpt&utm_medium=tool"
       ],
       "outputs": [
         "problems/08-six-state-phylogenies/results/census.sha256",
@@ -314,10 +320,12 @@
         "problems/08-six-state-phylogenies/results/check.txt",
         "problems/08-six-state-phylogenies/results/closure.txt",
         "problems/08-six-state-phylogenies/results/clusters.txt",
+        "problems/08-six-state-phylogenies/results/competitors.csv",
         "problems/08-six-state-phylogenies/results/count_window.txt",
         "problems/08-six-state-phylogenies/results/dissymmetry.txt",
         "problems/08-six-state-phylogenies/results/extend.txt",
         "problems/08-six-state-phylogenies/results/five.txt",
+        "problems/08-six-state-phylogenies/results/palette.txt",
         "problems/08-six-state-phylogenies/results/second.txt",
         "problems/08-six-state-phylogenies/results/separated.txt",
         "problems/08-six-state-phylogenies/results/seven.txt",
@@ -325,6 +333,7 @@
         "problems/08-six-state-phylogenies/results/seven_tail.txt",
         "problems/08-six-state-phylogenies/results/six.txt",
         "problems/08-six-state-phylogenies/results/snowflake.txt",
+        "problems/08-six-state-phylogenies/results/three_pairs.csv",
         "problems/08-six-state-phylogenies/results/tree_counts.txt",
         "problems/08-six-state-phylogenies/results/verified_window.txt"
       ],
@@ -335,11 +344,13 @@
         "problems/08-six-state-phylogenies/scripts/check_trees.py",
         "problems/08-six-state-phylogenies/scripts/closure.cpp",
         "problems/08-six-state-phylogenies/scripts/clusters.py",
+        "problems/08-six-state-phylogenies/scripts/competitors.cjs",
         "problems/08-six-state-phylogenies/scripts/count_window.py",
         "problems/08-six-state-phylogenies/scripts/dissymmetry.py",
         "problems/08-six-state-phylogenies/scripts/extend.py",
         "problems/08-six-state-phylogenies/scripts/five.py",
         "problems/08-six-state-phylogenies/scripts/insert.cpp",
+        "problems/08-six-state-phylogenies/scripts/palette.cjs",
         "problems/08-six-state-phylogenies/scripts/second.cpp",
         "problems/08-six-state-phylogenies/scripts/separated.py",
         "problems/08-six-state-phylogenies/scripts/seven.sh",
@@ -349,6 +360,7 @@
         "problems/08-six-state-phylogenies/scripts/seven_verify.cpp",
         "problems/08-six-state-phylogenies/scripts/six.py",
         "problems/08-six-state-phylogenies/scripts/snowflake.py",
+        "problems/08-six-state-phylogenies/scripts/three_pairs.cjs",
         "problems/08-six-state-phylogenies/scripts/tree_counts.py"
       ],
       "reproduction": "problems/08-six-state-phylogenies/REPRODUCE.md",
@@ -373,6 +385,12 @@
           "stage": "Research extension and internal checks",
           "summary": "Candidate thresholds of 19 for six states and 22 for seven. The seven-state census checked 7,425,012 shapes",
           "commit": "040a62347f1c0f38029bce716629867e6d22491f"
+        },
+        {
+          "date": "2026-12-27",
+          "stage": "Manuscript draft and independent internal checks",
+          "summary": "Proposed linear threshold bound 3r+1 ≤ nᵣ ≤ 5r−1 for all r ≥ 4, with earlier candidate exact values n₆ = 19 and n₇ = 22",
+          "commit": "a2daa7e6f268eca30e10f4099769e9b64230a179"
         }
       ],
       "proof": "problems/08-six-state-phylogenies/ARGUMENT.md",
@@ -381,13 +399,17 @@
         "problems/08-six-state-phylogenies/CLOSURE.md",
         "problems/08-six-state-phylogenies/FIVE.md",
         "problems/08-six-state-phylogenies/LOWER.md",
+        "problems/08-six-state-phylogenies/MANUSCRIPT.md",
+        "problems/08-six-state-phylogenies/ODD.md",
+        "problems/08-six-state-phylogenies/PALETTE_TESTS.md",
         "problems/08-six-state-phylogenies/SEPARATED.md",
         "problems/08-six-state-phylogenies/SEVEN.md",
         "problems/08-six-state-phylogenies/SEVEN_COUNTS.md",
         "problems/08-six-state-phylogenies/SEVEN_TAIL.md",
-        "problems/08-six-state-phylogenies/SIX.md"
+        "problems/08-six-state-phylogenies/SIX.md",
+        "problems/08-six-state-phylogenies/THREE_PAIRS.md"
       ],
-      "latest_proof": "problems/08-six-state-phylogenies/SEVEN.md"
+      "latest_proof": "problems/08-six-state-phylogenies/MANUSCRIPT.md"
     },
     {
       "key": "designs",
@@ -509,38 +531,49 @@
     {
       "key": "crystal",
       "topic": "Solid-state chemistry",
-      "question": "Does the reference minimize the fixed periodic SrTiO₃ energy on each grid from 8³ through 24³ in steps of four?",
+      "question": "What global and local stability guarantees hold for the fixed periodic SrTiO₃ model beyond finite grids?",
       "origin": "PS-L081",
-      "review_type": "internal audit and proof draft",
-      "update": "Two interval implementations certify the fixed SrTiO₃ model on 8³, 12³, 16³, 20³ and 24³ grids",
-      "status": "Test other periods",
-      "next_test": "Independently review the force-field conventions and the two new inequalities. Test whether a uniform gap can be proved for arbitrary repeat counts.",
+      "review_type": "draft manuscript and internal verification",
+      "update": "Five global grid certificates, a period-independent cation bound with oxygen fixed, and continuous local stability through cubic repeat 24 in the stated model",
+      "status": "Test oxygen defects and long wavelengths",
+      "next_test": "Independently reconstruct the defect and Hessian calculations. Extend the argument to moving oxygen at arbitrary periods and control long-wavelength modes. The global continuous minimum is open.",
       "sources": [
         "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L081_certified-crystal-structure-prediction/STATUS.md",
         "https://doi.org/10.1038/s41586-023-06071-y",
         "https://github.com/lrcfmd/ipcsp",
-        "https://scispace.com/papers/crystal-structure-prediction-using-graph-neural-l0469xw4wsr5?utm_source=chatgpt&utm_medium=tool"
+        "https://scispace.com/papers/crystal-structure-prediction-using-graph-neural-l0469xw4wsr5?utm_source=chatgpt&utm_medium=tool",
+        "https://arxiv.org/abs/2604.23921",
+        "https://scispace.com/papers/on-born-s-conjecture-about-optimal-distribution-of-charges-26t87ts0nq?utm_source=chatgpt&utm_medium=tool",
+        "https://scispace.com/papers/defects-and-threshold-displacement-energies-in-srtio3-eei6cg0ieq?utm_source=chatgpt&utm_medium=tool",
+        "https://scispace.com/papers/interatomic-potentials-for-strontium-titanate-an-assessment-22l9z6hsa3?utm_source=chatgpt&utm_medium=tool",
+        "https://scispace.com/papers/a-first-principles-investigation-into-the-ferroelectric-and-161l43fjpa?utm_source=chatgpt&utm_medium=tool"
       ],
       "outputs": [
         "problems/11-crystal-grid/results/alternate.txt",
+        "problems/11-crystal-grid/results/antisites.txt",
         "problems/11-crystal-grid/results/bound2.txt",
         "problems/11-crystal-grid/results/bound3.txt",
         "problems/11-crystal-grid/results/bound4.txt",
         "problems/11-crystal-grid/results/bound5.txt",
         "problems/11-crystal-grid/results/bound6.txt",
+        "problems/11-crystal-grid/results/bridge.txt",
+        "problems/11-crystal-grid/results/cations.txt",
         "problems/11-crystal-grid/results/cell2.json",
         "problems/11-crystal-grid/results/cell3.json",
         "problems/11-crystal-grid/results/cell4.json",
         "problems/11-crystal-grid/results/check.txt",
         "problems/11-crystal-grid/results/direct_energy.txt",
         "problems/11-crystal-grid/results/dual.json",
+        "problems/11-crystal-grid/results/field_check.txt",
         "problems/11-crystal-grid/results/fit2.txt",
         "problems/11-crystal-grid/results/fit3.txt",
         "problems/11-crystal-grid/results/fit4.txt",
         "problems/11-crystal-grid/results/fit5.txt",
         "problems/11-crystal-grid/results/fit6.txt",
+        "problems/11-crystal-grid/results/fixed_point.txt",
         "problems/11-crystal-grid/results/gap.json",
         "problems/11-crystal-grid/results/gap.txt",
+        "problems/11-crystal-grid/results/hessian.csv",
         "problems/11-crystal-grid/results/independent.txt",
         "problems/11-crystal-grid/results/local2.json",
         "problems/11-crystal-grid/results/local3.json",
@@ -561,7 +594,13 @@
       "literature": "problems/11-crystal-grid/SOURCES.md",
       "scripts": [
         "problems/11-crystal-grid/scripts/alternate.py",
+        "problems/11-crystal-grid/scripts/antisites.cjs",
+        "problems/11-crystal-grid/scripts/bridge.cjs",
+        "problems/11-crystal-grid/scripts/cations.cjs",
         "problems/11-crystal-grid/scripts/direct_energy.py",
+        "problems/11-crystal-grid/scripts/field_check.cjs",
+        "problems/11-crystal-grid/scripts/fixed_point.cjs",
+        "problems/11-crystal-grid/scripts/hessian.cjs",
         "problems/11-crystal-grid/scripts/independent.py",
         "problems/11-crystal-grid/scripts/local_packing.py",
         "problems/11-crystal-grid/scripts/pair_relaxation.py",
@@ -594,17 +633,35 @@
           "stage": "Research extension and internal checks",
           "summary": "Two interval implementations certify the fixed SrTiO₃ model on 8³, 12³, 16³, 20³ and 24³ grids",
           "commit": "addfa44c79a0427fdae7ed9881472e886b4dc664"
+        },
+        {
+          "date": "2026-12-27",
+          "stage": "Manuscript draft and independent internal checks",
+          "summary": "Five global grid certificates, a period-independent cation bound with oxygen fixed, and continuous local stability through cubic repeat 24 in the stated model",
+          "commit": "8e634740e1428dc369b61749593698f6e7ce0e58"
+        },
+        {
+          "date": "2026-12-27",
+          "stage": "Numerical cross-check",
+          "summary": "A separate calculation at a third Ewald parameter matched all 12 cation and exchange intervals.",
+          "commit": "f1158603ae07c65ccf67c285d8cf252d3b987725"
         }
       ],
       "proof_notes": [
+        "problems/11-crystal-grid/ANTISITES.md",
         "problems/11-crystal-grid/AUDIT.md",
+        "problems/11-crystal-grid/BRIDGE.md",
+        "problems/11-crystal-grid/CATIONS.md",
+        "problems/11-crystal-grid/FIXED_POINT.md",
         "problems/11-crystal-grid/GAP.md",
         "problems/11-crystal-grid/GRID_SERIES.md",
+        "problems/11-crystal-grid/HESSIAN.md",
         "problems/11-crystal-grid/LOCAL_PACKING.md",
+        "problems/11-crystal-grid/MANUSCRIPT.md",
         "problems/11-crystal-grid/PERIOD.md",
         "problems/11-crystal-grid/PROOF.md"
       ],
-      "latest_proof": "problems/11-crystal-grid/GRID_SERIES.md"
+      "latest_proof": "problems/11-crystal-grid/MANUSCRIPT.md"
     },
     {
       "key": "fullerenes",
@@ -701,7 +758,7 @@
     "manifest": "problems/records/manifest.json",
     "verify": "problems/records/verify.py",
     "replay": "problems/records/review.sh",
-    "evidence_commit": "0223d1ff0ba6e0423251c7a27ac2ab111fa82812",
+    "evidence_commit": "f1158603ae07c65ccf67c285d8cf252d3b987725",
     "problems": [
       "08",
       "11",
@@ -710,6 +767,6 @@
     ],
     "date_utc": "2026-12-27",
     "review": "Internal checks only. Reconstructed 09 and 12 drivers need end-to-end replay. External review, priority and IP status unresolved.",
-    "previous_review_commit": "aa0f3d835f5a42945579ec8c7836a0790d31802c"
+    "previous_review_commit": "165b143659b280eb431d9e74cad41295fe4a1be2"
   }
 }

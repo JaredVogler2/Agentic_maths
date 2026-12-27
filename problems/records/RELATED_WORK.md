@@ -69,4 +69,8 @@ Six further SciSpace searches examined the next character threshold and the grap
 - Which papers prove a lower bound on the Clar number C(G) in terms of 3/8 of the Fries number of fullerene graphs by an independent set of alternating faces?
 - Which paper by Heckman and Thomas proves the independence ratio 3/8 of triangle-free planar subcubic graphs?
 
-The crystal and trial extensions still need targeted prior-art comparisons. No patentability opinion is implied.
+At that stage the crystal and trial extensions still needed targeted prior-art comparisons. No patentability opinion is implied.
+
+## Manuscripts · 27 December 2026
+
+The [crystal search record](../11-crystal-grid/SOURCES.md) covers grid benchmarks, charge ordering, simulated defects and the transferability of interatomic potentials. Accounting conventions differ between implementations. The [phylogeny search record](../08-six-state-phylogenies/SOURCES.md) compares the linear bound to Li and Long, earlier fixed-state and fixed-character work, and the equitable coloring theorems used in the proof. Full-text overlap with the thesis on fixed character counts needs review. Neither screen establishes priority.
