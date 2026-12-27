@@ -16,6 +16,10 @@ Independently reconstruct the defect and Hessian calculations. Extend the argume
 
 ## Progress log
 
+### 2026-12-27 · Cross-checking the cation energies
+
+A [separate field calculation](CATIONS.md#separate-field-check--27-december-2026) reproduced all 12 reported energy coefficients and exchange values inside their integer intervals. This tests the numerical fields. It shares the analytic defect and contact counts.
+
 ### 2026-12-27 · Cation defects at any period and continuous local stability
 
 The [first manuscript draft](MANUSCRIPT.md) separates three domains. A [third arithmetic implementation](FIXED_POINT.md) reproduced all five unrestricted grid bounds. With oxygen fixed, [cation rearrangements](CATIONS.md) cost more than 0.56 eV per misplaced cation at any commensurate period, rising to [31.7499 eV per exchanged pair](ANTISITES.md) for pure swaps. The [continuous Hessian calculation](HESSIAN.md) passed 2,736 wave classes for cubic repeats 1–24, including motion of all oxygen ions. A [separate supercell calculation](BRIDGE.md) corroborated three directional curvatures. See the [literature comparison](SOURCES.md). These are internal checks of a fixed model. No experimental validation or priority claim is made.

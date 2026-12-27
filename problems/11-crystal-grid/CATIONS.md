@@ -83,3 +83,12 @@ Run from this problem directory using Node.js with BigInt.
 set -eo pipefail
 node scripts/cations.cjs | diff -u results/cations.txt -
 ```
+
+## Separate field check · 27 December 2026
+
+A [floating-point calculation](scripts/field_check.cjs) scans signed, unfolded displacements between basis sites, using a reference Ewald parameter of 0.72 Å⁻¹. It sums direct and reciprocal image indices from −7 to 7 in each coordinate without grouping by symmetry. It evaluates erf by the positive series obtained from its first-order equation, multiplying by exp(−x²) after 140 recurrence steps, and sets erfc to zero above 6. This approximate computation is independent of the interval arithmetic. The [12 results](results/field_check.txt) all fall inside the printed intervals in [the cation calculation](results/cations.txt) and [the exchange calculation](results/antisites.txt). The 001 correction of 1.10 eV and the defect bookkeeping are shared assumptions. Only the interval programs provide error guarantees.
+
+```bash
+set -eo pipefail
+node scripts/field_check.cjs | diff -u results/field_check.txt -
+```
