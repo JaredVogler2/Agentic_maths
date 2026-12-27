@@ -1,8 +1,19 @@
 # Agentic Maths Research Lab
 
-> **Current program (2026-10-02):** `prompts/DAILY_DISCOVERY_PROGRAM.md`. Hub: `publication_scout/`. Resume at
-> `publication_scout/MASTER_STATUS.md`; index of every opportunity and finding: `publication_scout/INDEX.md`. The
-> portfolio and operating prompts below describe cycle 1 (2026-09-23) and are historical.
+## Find a research problem
+
+| Start here | Contents |
+|---|---|
+| [Cross-disciplinary problems](problems/README.md) | 12 questions with separate folders, sources, next steps and eight runnable pilots |
+| [Established projects by field](problems/PORTFOLIO.md) | 78 project READMEs, including parked and completed work |
+| [Research hub](publication_scout/README.md) | Program documentation, [current status](publication_scout/MASTER_STATUS.md) and [generated findings index](publication_scout/INDEX.md) |
+| [New problem template](problems/TEMPLATE.md) | Structure for a question, evidence, reproduction and progress |
+
+Scheduled runs follow the [discovery program](prompts/DAILY_DISCOVERY_PROGRAM.md).
+
+## Original program · September 2026
+
+The portfolio and operating prompts below describe the first research cycle.
 
 A reproducible, agent-oriented research program for attacking **open mathematics problems that are computationally searchable and independently verifiable**.
 
@@ -17,7 +28,7 @@ The repository is deliberately not centered on famous headline conjectures. It p
 5. an attack surface for SAT/SMT, CP-SAT, MILP, exact arithmetic, graph algorithms, CAS, evolutionary/local search, GPU enumeration, or automated proof tools;
 6. enough structure for multiple coding agents to pursue genuinely different approaches.
 
-## Current research portfolio
+## First research portfolio
 
 ### Tier A — concrete externally documented open targets
 - **P01 — Baillie–PSW pseudoprime:** construct a composite passing the standard BPSW test.

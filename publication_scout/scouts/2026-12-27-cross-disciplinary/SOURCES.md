@@ -1,5 +1,7 @@
 # Literature screening record
 
+> **27 December 2026 snapshot.** [Open the working problem folders](../../../problems/README.md) for current code, results and next steps. The original files here preserve the review and its links.
+
 **27 December 2026 UTC** · [Problem index](README.md) · [Reproduction](pilots/README.md)
 
 The searches below used SciSpace relevance order, 20 hits per query, without year or citation filters. I screened titles and selected abstract excerpts for a direct answer or competing study. One record may appear more than once. The counts measure search depth only. They cannot estimate the size of a field or exclude unindexed corrections. The index links the source code and data inspected separately. Its conclusions about earlier repository studies rely on the linked research notes unless a replay is specified.
@@ -120,4 +122,3 @@ Selected records
 
 - [Clar chains and a counterexample](https://scispace.com/papers/clar-chains-and-a-counterexample-nyqzzx9bow?utm_source=chatgpt&utm_medium=tool) — 2014 · Elizabeth J. Hartung · Journal of Mathematical Chemistry · Journal Article
 - [Computing the clar number of nanotubes and other fullerenes](https://scispace.com/papers/computing-the-clar-number-of-nanotubes-and-other-fullerenes-2g0xxgj1ex?utm_source=chatgpt&utm_medium=tool) — 2018 · Juan Andres Montoya, Laura Viviana Cadavid
-

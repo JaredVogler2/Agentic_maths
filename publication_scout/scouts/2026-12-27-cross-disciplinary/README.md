@@ -1,23 +1,25 @@
 # Cross-disciplinary research opportunities
 
+> **27 December 2026 snapshot.** [Open the working problem folders](../../../problems/README.md) for current code, results and next steps. The original files here preserve the review and its links.
+
 **27 December 2026** · [Evidence and queries](SOURCES.md) · [Reproduce eight pilots](pilots/README.md) · [Machine-readable index](index.json)
 
 Start with **platelet ordering** for a reproducible change in decisions, **metallic glass** for a harder neural-network test, or **reporting statistics** for an exact calculation that can scale across papers. These have the clearest gap between a small result we can check today and a consequential unanswered question.
 
 | Question | What this review added | Readiness |
 |---|---|---|
-| [01 · Do fresh shelf-life samples change the trained ordering policy?](#inventory) | Replayed 36 baselines and changed 15 first orders | Retrain |
-| [02 · Can glass models generalize to unseen alloy systems?](#glass) | Constructed five disjoint folds and tested a baseline | Retrain |
-| [03 · Can published ratios identify what was counted?](#margins) | Bounded two denominators from ten rows | Validate on new papers |
-| [04 · How much does uncertainty metadata change a chemistry benchmark?](#freesolv) | Measured three interpretations of the same annotations | Trace sources |
-| [05 · How many splits are enough to select a classifier?](#series) | Compared seven models on 112 datasets | Test independent splits |
-| [06 · Are scheduling times comparable?](#scheduling) | Checked 30 reported runs against a necessary bound | Resolve units first |
-| [07 · Do battery results depend on the end of the week?](#battery) | Reconciled two archives into operating and terminal values | Re-solve |
-| [08 · Are six-state characters sufficient from 19 leaves?](#trees) | Counted the two outstanding base sizes by tree structure | Verify certificates |
-| [09 · Can four five-stage searches be closed?](#designs) | Isolated the precise timeout cases | Exact search |
-| [10 · Can simulated scores pick a real-world model?](#transfer) | Separated metric selection from prior work on adaptation | Check overlap |
-| [11 · Can an unrestricted crystal grid be certified?](#crystal) | Distinguished a feasible energy from a proven optimum | Parked |
-| [12 · What remains of a fullerene lower bound?](#fullerenes) | Separated the apparent correction from a possible extension | Check source first |
+| [01 · Do fresh shelf-life samples change the trained ordering policy?](../../../problems/01-platelet-inventory/README.md) | Replayed 36 baselines and changed 15 first orders | Retrain |
+| [02 · Can glass models generalize to unseen alloy systems?](../../../problems/02-metallic-glass/README.md) | Constructed five disjoint folds and tested a baseline | Retrain |
+| [03 · Can published ratios identify what was counted?](../../../problems/03-faers-counting-units/README.md) | Bounded two denominators from ten rows | Validate on new papers |
+| [04 · How much does uncertainty metadata change a chemistry benchmark?](../../../problems/04-freesolv-uncertainty/README.md) | Measured three interpretations of the same annotations | Trace sources |
+| [05 · How many splits are enough to select a classifier?](../../../problems/05-classifier-selection/README.md) | Compared seven models on 112 datasets | Test independent splits |
+| [06 · Are scheduling times comparable?](../../../problems/06-scheduling-durations/README.md) | Checked 30 reported runs against a necessary bound | Resolve units first |
+| [07 · Do battery results depend on the end of the week?](../../../problems/07-battery-terminal-value/README.md) | Reconciled two archives into operating and terminal values | Re-solve |
+| [08 · Are six-state characters sufficient from 19 leaves?](../../../problems/08-six-state-phylogenies/README.md) | Counted the two outstanding base sizes by tree structure | Verify certificates |
+| [09 · Can four five-stage searches be closed?](../../../problems/09-five-stage-designs/README.md) | Isolated the precise timeout cases | Exact search |
+| [10 · Can simulated scores pick a real-world model?](../../../problems/10-neural-operator-transfer/README.md) | Separated metric selection from prior work on adaptation | Check overlap |
+| [11 · Can an unrestricted crystal grid be certified?](../../../problems/11-crystal-grid/README.md) | Distinguished a feasible energy from a proven optimum | Parked |
+| [12 · What remains of a fullerene lower bound?](../../../problems/12-fullerene-clar-bound/README.md) | Separated the apparent correction from a possible extension | Check source first |
 
 ### Scope and selection
 

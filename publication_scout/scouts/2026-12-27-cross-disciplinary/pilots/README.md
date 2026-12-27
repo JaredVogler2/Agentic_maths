@@ -1,5 +1,7 @@
 # Reproduce the eight pilots
 
+> **27 December 2026 snapshot.** [Open the working problem folders](../../../../problems/README.md) for current code, results and next steps. The original files here preserve the review and its links.
+
 [Problem index](../README.md) · [Search record](../SOURCES.md)
 
 Run in this directory with Python 3.12 and assertions enabled. Only the inventory and nearest-neighbor scripts need NumPy (2.3.5 used). Inputs come from pinned public repositories. No API keys, model weights, private records or paid services are required. Download only what you use. The examples use a scratch directory, Git and curl. Set `base` and `d` once in the same shell.

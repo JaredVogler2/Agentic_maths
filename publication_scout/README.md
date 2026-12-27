@@ -12,9 +12,11 @@ place through `canonical_paths`; it is never moved when CI, manifests or Lean bu
 
 **Start here after any interruption:** `MASTER_STATUS.md`.
 
-## Cross-disciplinary research
+## Browse by problem
 
-[Open the 27 December 2026 problem index](scouts/2026-12-27-cross-disciplinary/README.md) for 12 questions, sources, eight reproducible pilots and the next test for each lead. This companion leaves the generated opportunity index and project statuses unchanged.
+- [Cross-disciplinary problem folders](../problems/README.md) with sources, results and reproduction instructions
+- [All established PS-L projects by field](../problems/PORTFOLIO.md)
+- [Original cross-disciplinary review](scouts/2026-12-27-cross-disciplinary/README.md) from 27 December 2026
 
 ## Naming
 

@@ -1,6 +1,6 @@
 # Opportunities: one folder per opportunity, one folder per discovery
 
-Rules: `prompts/DAILY_DISCOVERY_PROGRAM.md` §15.1. Index of all folders: `../INDEX.md` (generated).
+Rules: `prompts/DAILY_DISCOVERY_PROGRAM.md` §15.1. [Browse all project folders by field](../../problems/PORTFOLIO.md) · [Generated findings index](../INDEX.md).
 
 ## When a folder is created
 An opportunity gets its own folder the first time any work is done on it beyond its one-line lead record: a deep dive,
