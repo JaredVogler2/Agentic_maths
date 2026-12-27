@@ -8,13 +8,17 @@
 
 Can the lowest energy for SrTiO₃ with eight formula units on an 8³ grid be certified without an imposed space-group symmetry? This would give a trustworthy target for approximate crystal search.
 
-**Current result.** Two interval implementations certify the fixed SrTiO₃ model on 8³, 12³, 16³, 20³ and 24³ grids.
+**Current result.** Five global grid certificates, a period-independent cation bound with oxygen fixed, and continuous local stability through cubic repeat 24 in the stated model.
 
 ## Next test
 
-Independently review the force-field conventions and the two new inequalities. Test whether a uniform gap can be proved for arbitrary repeat counts.
+Independently reconstruct the defect and Hessian calculations. Extend the argument to moving oxygen at arbitrary periods and control long-wavelength modes. The global continuous minimum is open.
 
 ## Progress log
+
+### 2026-12-27 · Cation defects at any period and continuous local stability
+
+The [first manuscript draft](MANUSCRIPT.md) separates three domains. A [third arithmetic implementation](FIXED_POINT.md) reproduced all five unrestricted grid bounds. With oxygen fixed, [cation rearrangements](CATIONS.md) cost more than 0.56 eV per misplaced cation at any commensurate period, rising to [31.7499 eV per exchanged pair](ANTISITES.md) for pure swaps. The [continuous Hessian calculation](HESSIAN.md) passed 2,736 wave classes for cubic repeats 1–24, including motion of all oxygen ions. A [separate supercell calculation](BRIDGE.md) corroborated three directional curvatures. See the [literature comparison](SOURCES.md). These are internal checks of a fixed model. No experimental validation or priority claim is made.
 
 ### 2026-12-27 · Closing the larger grids and extending to 1,080 ions
 
