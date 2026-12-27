@@ -8,13 +8,17 @@
 
 Can the lowest energy for SrTiO₃ with eight formula units on an 8³ grid be certified without an imposed space-group symmetry? This would give a trustworthy target for approximate crystal search.
 
-**Current result.** Verified 8³ energy gap above 0.35902 eV under the fixed model. Bounds for 12³ and 16³.
+**Current result.** Two interval implementations certify the fixed SrTiO₃ model on 8³, 12³, 16³, 20³ and 24³ grids.
 
 ## Next test
 
-Check physical conventions and the packing proof independently. Seek tighter local constraints or a better feasible arrangement on 12³ and 16³.
+Independently review the force-field conventions and the two new inequalities. Test whether a uniform gap can be proved for arbitrary repeat counts.
 
 ## Progress log
+
+### 2026-12-27 · Closing the larger grids and extending to 1,080 ions
+
+The [five-grid proof](GRID_SERIES.md) combines a [65,994-neighborhood packing check](LOCAL_PACKING.md) with a [four-step periodicity bound](PERIOD.md). Guaranteed energy separations per cell now exceed 0.69625, 0.20714, 0.13502, 0.06751 and 0.03388 eV in increasing order of grid size. The [alternate interval calculation](results/alternate.txt) confirmed every bound using different summation parameters and explicit reference coordinates. The earlier unresolved 12³ and 16³ brackets are closed under this model. Arbitrary periods and continuous placements remain open.
 
 ### 2026-12-27 · Independent energy calculation and a stronger separation
 
