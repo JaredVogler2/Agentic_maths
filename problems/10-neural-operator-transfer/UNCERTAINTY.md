@@ -4,6 +4,8 @@
 
 **28 December 2026 UTC · Result for review.** A model lottery can beat the best fixed choice on every table consistent with four-decimal rounding of the archived RealPDEBench RMSEs. After real fine-tuning, the guaranteed advantage disappears if every score may vary independently by 1.5%. Checking only the endpoints of each interval would give the opposite conclusion. A two-system example below shows why endpoint checks can fail at arbitrarily small radii.
 
+The [manuscript](selection.pdf) sharpens the bound below to nm(3m−1)/2, proves the minimum dimensions for failure of endpoint tests and extends the model to a separate polytope for each system. This note preserves the original certificate construction.
+
 ## The decision and the comparison
 
 Take a positive loss table X with n systems and m models. Each entry lies independently in a known closed interval [L,U] with positive lower endpoint. Independence here describes a rectangular uncertainty set. No probability distribution on tables is assumed. Use the same models for selection and normalization. For each system s let

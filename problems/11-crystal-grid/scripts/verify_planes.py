@@ -181,7 +181,8 @@ def check(fixed, a, b, W):
         P = B*Y*B.transpose()
         ha = a % 3 == 2
         hb = b % 3 == 2
-        anchor = (k == 2 and a % 3 != 1 and b % 3 != 1
+        # The optional half-integral indices in SLABS.md have no primitive corner.
+        anchor = (fixed == int(fixed) and k == 2 and a % 3 != 1 and b % 3 != 1
                   and fixed+a+b != 0)
         if anchor:
             P = arb_mat([[P[n-i if ha else i, n-j if hb else j]

@@ -1,0 +1,592 @@
+% Three pdfLaTeX passes. All figures and citations are inline.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[width=151mm,height=239mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{tikz}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr,hyperref}
+\definecolor{ink}{RGB}{24,57,83}
+\definecolor{green}{RGB}{0,105,98}
+\definecolor{rust}{RGB}{158,57,22}
+\hypersetup{pdftitle={Randomized model selection under interval uncertainty in performance ratios},
+pdfkeywords={minimax regret, performance ratios, model selection, robust optimization},
+pdfauthor={},hidelinks}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape Randomized selection under interval uncertainty}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\gain}{\mathcal G}
+\newcommand{\boxset}{\mathcal X}
+\newcommand{\ext}{V_{\rm end}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\detokenize{#1}}}
+\newcommand{\archive}{\href{https://github.com/JaredVogler2/Agentic_maths/tree/main/problems/10-neural-operator-transfer}{\texttt{Agentic\_maths}, problem 10}}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Randomized model selection under interval\\[4pt]
+uncertainty in performance ratios\par}
+\vspace{9pt}
+{\small Research draft for review \enspace$\cdot$\enspace 28 December 2026\footnotemark}
+\end{center}
+\footnotetext{An \href{https://github.com/JaredVogler2/Agentic_maths/tree/780f1a292dd7b9de188add0c46b0fcc3ef0190be/problems/10-neural-operator-transfer}{earlier public note} gives a larger finite game and the benchmark calculations. See the end of this paper for code, prior dissemination and AI disclosure.}
+
+\begin{abstract}
+When each benchmark score lies in a positive interval, can a single
+distribution over models outperform the best fixed model on every
+admissible score table? We measure performance by the worst across
+systems of expected loss relative to each system's best model.
+The fixed comparator may use the realized table. We reduce this comparison
+for $n$ systems and $m$ models to a matrix game with at most
+$nm(3m-1)/2$ rows. For two models, two endpoint tables suffice. With
+three models, testing every endpoint can give a false guarantee even
+if just one interval has positive width and each system's ranking stays fixed.
+We extend the formulation to separate polytopes of scores on each
+system. On a fine-tuned RealPDEBench panel under a uniform $1.5\%$
+relative perturbation, the best guaranteed advantage is $-0.044$
+percentage points. Restricting attention to endpoints gives $+0.161$.
+We provide rational certificates for both conclusions.
+\end{abstract}
+\noindent\textbf{Key words.} Performance ratios, randomized selection, minimax regret, robust optimization
+
+\section{A decision before the scores are known}
+
+A practitioner must choose a single model to run. The future system
+is unknown, and published benchmark scores may change within stated
+limits. A distribution over models can spread the risk of a poor match.
+To judge this strategy, give the competing decision maker the entire
+realized score table and allow that decision maker to choose the best
+single model across the systems. Is there a distribution that still
+wins, with a strictly positive margin, on every table?
+
+Let $X$ be an $n\times m$ matrix of losses, with $n,m\ge1$. Its
+rows represent systems and its columns represent eligible models.
+Initially assume
+\[
+ \boxset=\{X: 0<L_{si}\le X_{si}\le U_{si}\},\qquad
+ R_{si}(X)=\frac{X_{si}}{\min_k X_{sk}}.
+\]
+All endpoints are finite. Each score may vary separately. This defines
+a set of tables without imposing a probability law on the scores.
+The performance ratio $R$ is invariant to rescaling a whole row and
+its bounds by a common positive constant.
+
+
+For a probability vector $p\in\Delta_m$ define
+\begin{align}
+ C_j(X)&=\max_s R_{sj}(X), & C(X)&=\min_j C_j(X),\label{cmp}\\
+ W(p,X)&=\max_t\sum_i p_iR_{ti}(X),&
+ \gain(p,X)&=C(X)-W(p,X).\label{value}
+\end{align}
+The decision maker commits to $p$ before the choice of table and
+system. The system can depend on $p$, but the draw from $p$ remains
+unobserved when the system is chosen. The maximum in \eqref{value}
+therefore acts on expectations. If the system could respond to the draw,
+expected loss would instead be $\sum_i p_i C_i(X)\ge C(X)$, precluding
+any strict benefit.
+
+Our objective is the largest guaranteed advantage
+\begin{equation}\label{objective}
+ V=\max_{p\in\Delta_m}\min_{X\in\boxset}\gain(p,X).
+\end{equation}
+Both extrema exist by compactness and continuity. The comparator and
+the lottery are evaluated on the same table. When $V<0$, each lottery
+loses somewhere. The table witnessing the loss may depend on the
+lottery. In fact, on any \emph{one} table a point mass on its optimal
+column achieves zero gain.
+
+\paragraph{Context.}
+Dolan and Mor\'e \cite{DM} use performance ratios to construct
+distributions of solver performance across problems. We retain
+the normalization and take a maximum across rows. Mastin, Jaillet and
+Chin \cite{MJC} study randomized minimax regret with an adversary
+that knows the distribution over solutions. The distinction in
+\eqref{objective} is that the loss of the distribution is itself
+a maximum of linear functions of $p$. The comparator also takes its
+own maximum, possibly on another system. Moreover, changing one raw
+score can change every normalized entry on a row. The interval
+structure used below is on the raw scores.
+
+\section{A finite game with two candidates per minimum}\label{reduction}
+
+A payoff row is a vector $g\in\mathbb R^m$. The decision maker
+receives $p^\top g$ when an adversary chooses this row. We construct
+a collection of rows independent of $p$.
+
+\begin{theorem}\label{finite}
+For positive interval data there is a set $G$ of at most
+$nm(3m-1)/2$ payoff rows such that for every $p\in\Delta_m$,
+\[
+ \min_{X\in\boxset}\gain(p,X)=\min_{g\in G}p^\top g.
+\]
+The entries of $G$ are rational for rational endpoints.
+\end{theorem}
+
+\begin{proof}
+For fixed $p$ the left side is the minimum over $j,t,X$ of
+\begin{equation}\label{adversary}
+ C_j(X)-\sum_i p_i R_{ti}(X).
+\end{equation}
+Fix $j,t$. For every $s\ne t$, set $X_{sj}=L_{sj}$ and all
+other scores in that row to their upper endpoints. This minimizes
+$R_{sj}=\max_i X_{sj}/X_{si}$ simultaneously on all outside rows.
+Write
+\[
+ a=\max\bigl(\{1\}\cup\{L_{sj}/U_{si}:s\ne t,\ i\ne j\}\bigr).
+\]
+On row $t$ abbreviate $L_{ti},U_{ti},X_{ti}$ by $\ell_i,u_i,x_i$.
+Name one index $k$ of a minimum, allowing ties. Its score
+$b=x_k$ ranges over $[\ell_k,d]$ with $d=\min_i u_i$. Skip
+the index if $\ell_k>d$. For fixed $b$, raise all scores except
+$j,k$ to $u_i$. This keeps the comparator unchanged while maximizing
+the subtracted terms.
+
+If $j=k$, the resulting objective is
+$a-p_k-\sum_{i\ne k}p_i u_i/b$. It is minimized at $b=\ell_k$.
+For $j\ne k$ the part depending on $x_j$ is
+\[
+ \max(a,x_j/b)-p_jx_j/b .
+\]
+It is nonincreasing up to $ab$ and nondecreasing afterwards. An
+optimal setting, feasible since $a\ge1$ and $u_j\ge b$, is
+\begin{equation}\label{clip}
+ x_j=\min\{u_j,\max\{\ell_j,ab\}\}.
+\end{equation}
+
+Put $S=\sum_{i\notin\{j,k\}}p_i u_i$. Substituting
+\eqref{clip} gives
+\begin{equation}\label{piece}
+ \begin{cases}
+ ((1-p_j)\ell_j-S)/b-p_k,& b\le \ell_j/a,\\
+ (1-p_j)a-S/b-p_k,& \ell_j/a\le b\le u_j/a,\\
+ a-(p_j u_j+S)/b-p_k,& b\ge u_j/a .
+ \end{cases}
+\end{equation}
+The expressions agree at their boundaries. The first is monotone
+in either direction or constant. The last two are nondecreasing
+since $S,p_j\ge0$. Thus only two values need testing,
+\begin{equation}\label{candidates}
+ b=\ell_k \quad\text{and}\quad
+ b=\min\{d,\max\{\ell_k,\ell_j/a\}\}.
+\end{equation}
+In particular, the second change of formula at $u_j/a$ never
+requires a separate test.
+
+For each candidate keep the payoff vector $g$ with coordinates
+$g_i=\max(a,x_j/b)-x_i/b$. All choices were feasible and the
+candidate list contains a minimizer for each $p$. For fixed $t$,
+there are at most $m^2$ first candidates. A distinct second one
+requires $\ell_j/a>\ell_k$, hence $\ell_j>\ell_k$ since $a\ge1$.
+Each unordered pair contributes in at most one direction. This
+gives at most $m^2+\binom m2$ candidates per system. All operations
+preserve rationality.
+\end{proof}
+
+The game can be solved by maximizing $v$ subject to $p\in\Delta_m$
+and $p^\top g\ge v$ for every $g\in G$. A probability distribution
+$q$ on rows gives an upper bound $\max_i\sum_g q_g g_i$ by
+averaging. Matching these two bounds certifies the exact value.
+The upper bound can also use any feasible tables with nominated
+comparators and challenged systems as in \eqref{adversary}.
+
+\section{When endpoints suffice and when they fail}
+
+Let $\ext$ denote \eqref{objective} restricted to tables in
+which every score equals one of its endpoints. Then $\ext\ge V$.
+The following shows that a discrepancy needs at least two
+systems and three models.
+
+\begin{proposition}\label{two}
+If $n=1$ or $m\le 2$, the worst gain of each fixed lottery occurs at
+an endpoint table. For two models only two such tables are needed.
+\end{proposition}
+
+\begin{proof}
+For a single system $C=1$. For any choice of minimizing index,
+lower its score and raise the others. This cannot reduce the
+expected ratio. The case $m=1$ is constant. For $m=2$ put
+\[
+ A=\max_s (X_{s1}/X_{s2}-1)_+,\qquad
+ B=\max_s (X_{s2}/X_{s1}-1)_+
+\]
+and write $p=(w,1-w)$. At least one excess ratio is zero on each
+row, so the gain equals
+\[
+ \min(A,B)-\max(w A,(1-w) B)
+ =\min\{(1-w) A,\ w B,\ A-(1-w)B,\ B-w A\}.
+\]
+Putting column one low and column two high minimizes $A$ and
+maximizes $B$ simultaneously. Reversing the choices maximizes $A$
+and minimizes $B$. Each of the four expressions is minimized at
+one of these two tables.
+\end{proof}
+
+
+\begin{proposition}\label{example}
+For $0<\delta\le1/2$, take the two systems and three models
+\[
+ X(y)=\begin{pmatrix}1&2&3\\6&4&y\end{pmatrix},
+ \qquad 2-\delta\le y\le 2+\delta .
+\]
+The rankings within each row are strict and constant, yet
+$V=0$ and $\ext=\delta/(8-\delta)>0$.
+\end{proposition}
+
+\begin{proof}
+Column two has worst ratio $\max(2,4/y)$, at most both
+$6/y$ and $3$ throughout the interval. It therefore guarantees
+zero gain. At $y=2$ the normalized rows are $(1,2,3)$ and
+$(3,2,1)$. Every lottery averages two across these rows, so
+its larger expected ratio is at least two. This proves $V=0$.
+
+Let $a,c$ be the probabilities on the first and third columns.
+Testing the first row at the upper endpoint and the second at the
+lower endpoint bounds the guaranteed endpoint gain by
+\[
+ \min\left\{a-c,\ \frac{(2+\delta)c-2a}{2-\delta}\right\}.
+\]
+With $a+c$ fixed, these two functions of $a$ have opposite slopes.
+Their intersection is at $a=4(a+c)/(8-\delta)$ and gives a bound
+of $(a+c)\delta/(8-\delta)$. Choose $a=4/(8-\delta)$ and
+$c=1-a$. The expected first ratio is $3-2a$ at both endpoints.
+The second is $1+a(6/y-1)$, greater than the first at the lower
+endpoint and smaller at the upper endpoint. Substitution gives
+the claimed gain at both ends.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=10cm,y=0.315cm,font=\small]
+ \fill[green!6] (0,0) rectangle (1,8);
+ \fill[rust!5] (0,-8) rectangle (1,0);
+ \draw[black!60] (0,0)--(1,0);
+ \draw[black!50,densely dashed] (.5,-8)--(.5,8);
+ \foreach \x/\lbl in {0/1.5,.25/1.75,.5/2,.75/2.25,1/2.5}{
+   \draw (\x,-8)--(\x,-8.22) node[below] {\(\lbl\)};}
+ \foreach \y in {-6,-3,0,3,6}{
+   \draw (0,\y)--(-.012,\y) node[left] {\(\y\)};}
+ \draw[black!60] (0,8)--(0,-8)--(1,-8);
+ \draw[ink,line width=1.3pt] plot[domain=0:0.5,samples=80] (\x,{100*(.8/(1.5+\x)-7/15)});
+ \draw[ink,line width=1.3pt] plot[domain=.5:.68181818,samples=60] (\x,{100*(23/15-3.2/(1.5+\x))});
+ \draw[ink,line width=1.3pt] (.68181818,6.666667)--(1,6.666667);
+ \foreach \x in {0,1}{\fill[green] (\x,6.666667) circle (2.4pt);}
+ \fill[rust] (.5,-6.666667) circle (2.4pt);
+ \node[anchor=west] at (.025,6.45) {\(\,+6.67\)};
+ \node[anchor=east] at (.47,-6.45) {\(-6.67\)};
+ \node[rotate=90] at (-.13,0) {Gain (percentage points)};
+ \node at (.5,-10.9) {Uncertain score \(y\)};
+\end{tikzpicture}
+\caption{The endpoint-optimal draw $(8/15,0,7/15)$ in
+Proposition~\ref{example} with $\delta=1/2$. Both ends give a
+gain of $1/15$, or $6.67$ percentage points. The draw loses
+the same amount at the midpoint. The robust alternative chooses
+column two and breaks even everywhere.}\label{toyfig}
+\end{figure}
+
+
+\section{Correlated scores within each system}\label{poly}
+
+A common evaluation procedure may constrain several scores on the
+same system. For example, the allowed discrepancies between two
+models may be narrower than their individual intervals imply.
+Suppose row $s$ can be any $x\in P_s=\{x:A_s x\le d_s\}$, where
+$P_s$ is a nonempty compact polytope in the strictly positive
+orthant. The rows may still be chosen independently.
+
+\begin{theorem}\label{polytheorem}
+For the product $\prod_s P_s$, one can compute $V$ by linear
+programming. After $nm$ preliminary programs, the final formulation
+uses at most $nm^2$ blocks, each with size linear in the description
+of one row polytope and the number of models.
+\end{theorem}
+
+\begin{proof}
+Use the rescaling of Charnes and Cooper \cite{CC}. First obtain
+$r_{sj}=\min_{x\in P_s}x_j/\min_i x_i$ as the reciprocal of the
+optimum of
+\[
+ \max \lambda \quad\text{subject to}\quad
+ A_s y\le d_s z,\quad z\ge0,\quad y_j=1,\quad
+ y_i\ge\lambda\ \text{for every }i.
+\]
+Indeed $y=x/x_j$ and $z=1/x_j$ give the claimed ratio after
+inversion. Conversely $z$ must be positive. Otherwise $y$ would
+be a nonzero recession direction for the bounded nonempty polytope.
+Thus $x=y/z$ is feasible and the substitution is reversible.
+
+For each $j,t$ fix $a=\max(\{1\}\cup\{r_{sj}:s\ne t\})$.
+The minimizing outside rows can coexist by the product assumption.
+For every candidate minimum index $k$ on row $t$ form the constraints
+\begin{equation}\label{scaled}
+ A_t y\le d_t z,\quad z\ge0,\quad y_k=1,\quad
+ y_i\ge1\ (\text{all }i),\quad h\ge a,\quad h\ge y_j .
+\end{equation}
+Now $z=1/x_k$ and $y_i=x_i/x_k$. For fixed $p$ the minimum of
+$h-p^\top y$ on this block gives exactly the minimum in
+\eqref{adversary} for the selected indices. Omit infeasible blocks.
+Feasibility of index $k$ depends only on $t,k$ and can also be
+tested with the first programs by checking $r_{tk}=1$.
+
+To combine the blocks, write \eqref{scaled} as $D w\ge f$ with
+$w=(y,z,h)$ unrestricted and the equality encoded both ways.
+Every feasible block has finite optimum since the original
+polytope is compact and bounded away from zero. By linear programming
+duality its minimum is at least $v$ exactly when some $\mu$ satisfies
+\[
+ \mu\ge0,\qquad D^\top\mu=(-p,0,1),\qquad f^\top\mu\ge v .
+\]
+Use separate multipliers for each feasible block, with common
+$p\in\Delta_m$ and $v$. Maximizing $v$ proves the claim.
+\end{proof}
+
+The argument uses the independence of rows in forming $a$.
+Constraints linking the scores of different systems can prevent
+the minimizing outside rows from coexisting with row $t$.
+
+
+\paragraph{A common scale factor.}
+Let the first row be $(1,2,3)$ and the second row be
+$\lambda(6,4,3/2)$ for $1\le\lambda\le4/3$. This segment fixes the
+normalized second row at $(4,8/3,1)$. The best single ratio is
+$8/3$. The draw $(2/5,0,3/5)$ achieves $11/5$ on both rows.
+Averaging the rows with weights $(3/5,2/5)$ gives at least $11/5$
+on every column. Hence $V=7/15$. Replacing the segment by its
+coordinate intervals changes the value to $-5/46$. To verify this,
+test the first and second rows when the second is $(8,4,2)$,
+then the second row when it is $(8,16/3,3/2)$. The payoff vectors
+$(1,0,-1)$, $(-2,0,1)$ and $(-7/3,-5/9,2)$ with weights
+$(30,7,9)/46$ average to $-5/46$ in every coordinate.
+
+Conversely take $p=(10,21,15)/46$. Write the second row after
+normalization as $(u,z,1)$. Then $2\le z\le32/9$,
+$u\le\min(2z,16/3)$ and $C=\min(z,3)$. The first row gives
+gain at least $-5/46$. For the second, $46$ times the gain is
+at least $46\min(z,3)-10\min(2z,16/3)-21z-15$.
+This increases up to $z=3$ and decreases thereafter, taking
+the value $-5$ at both ends.
+
+\section{A stress test on measured physical systems}\label{bench}
+
+\subsection{Panel and uncertainty sets}
+RealPDEBench \cite{Hu} compares models of physical systems under
+different training regimes. We use the simulation-trained and
+real-fine-tuned root mean squared errors (RMSEs) in Table~1 of
+version~2. Both are measured on real test data. We checked all
+100 entries against the project's archived leaderboard \cite{data}.
+We include all ten learned models with complete scores in the
+two regimes and exclude dynamic mode decomposition, which lacks
+a simulation-training score. Each regime gives a separate
+$5\times10$ game. The systems are cylinder flow, controlled
+cylinder flow, fluid--structure interaction (FSI), foil and
+combustion.
+
+For a reported score $x$ we test either $[x-0.00005,x+0.00005]$,
+representing rounding to four decimal places, or
+$[x(1-r),x(1+r)]$ for a specified relative radius $r$.
+These boxes are sensitivity assumptions. No empirical coverage
+probability is attached to them. The lottery draws one model,
+so the calculation requires no prediction vectors or assumptions
+about their error correlations.
+
+\begin{table}[ht]
+\centering\small
+\caption{Guaranteed gain $100V$ in percentage points of relative
+excess RMSE. Each line optimizes the lottery anew. A positive
+number guarantees a reduction in the worst expected excess on
+every table in the set.}\label{benchresults}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Score uncertainty & Simulation training & Real fine-tuning\\
+\midrule
+Fixed scores & 15.986885 & 3.334577\\
+Four-decimal rounding & 15.392056 & 2.831874\\
+Relative $1\%$ & 13.015349 & 1.170649\\
+Relative $1.5\%$ & 11.607963 & $-0.044358$\\
+Relative $1.5\%$, endpoints only & \textemdash & $+0.160549$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{How much uncertainty preserves a guarantee?}
+The fixed-score fine-tuned solution draws DPOT-L-FT with probability
+$11186/14141$ and U-Net otherwise. Under rounding this policy still
+guarantees $2.122801$ percentage points. Reoptimizing under the
+same rounding assumption increases the DPOT-L-FT probability to
+approximately $0.802708$ and the guarantee to $2.831874$ points
+(Table~\ref{benchresults}). At $1.5\%$ relative uncertainty the
+endpoint game and full game disagree on the sign even after both
+are optimized separately.
+
+Nested boxes make $V$ nonincreasing in the radius. Exact
+certificates of opposite signs at the ends of each bracket in
+Table~\ref{radii} bound the supremum radius with positive gain.
+These are arithmetic bounds on a specific panel. They do not
+measure the precision of an experiment or a causal effect of
+fine-tuning.
+
+\begin{table}[ht]
+\centering\small
+\caption{Radius brackets. Each left endpoint gives strictly positive
+$V$ and each right endpoint strictly negative $V$.}\label{radii}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Regime & Relative radius (\%) & Absolute radius (RMSE)\\
+\midrule
+Simulation training & $[4.60854,4.60855]$ & $[0.0012622,0.0012623]$\\
+Real fine-tuning & $[1.48164,1.48165]$ & $[0.0001620,0.0001621]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{A three-system certificate with no optimization software}
+
+To see the sign reversal directly, retain three systems and three
+models from the fine-tuned panel. In the order DPOT-L-FT, DPOT-S-FT
+and U-Net, the RMSEs multiplied by $10{,}000$ are
+\[
+ \begin{array}{r@{\qquad}rrr}
+ \text{Cylinder}&394&440&632\\
+ \text{Foil}&109&109&94\\
+ \text{FSI}&97&99&84 .
+ \end{array}
+\]
+Compute ratios afresh within these three columns. Multiply each
+entry independently by a factor in $[197/200,203/200]$.
+At each of the $2^9=512$ endpoint tables the lottery
+$(81/100,0,19/100)$ wins. Direct enumeration gives its smallest
+gain as $46187369/37027666900$, about $0.1247$ percentage points.
+
+For the full box consider two tables. In $A$, put column one
+low and all other scores high. In $B$, put column two low
+and all other scores high except for the Foil U-Net score.
+Put that score at
+\[
+ \frac{(109\cdot197/200)(84\cdot203/200)}{99\cdot197/200}
+ =\frac{154889}{1650}\in(92.59,95.41).
+\]
+This ties the DPOT-S-FT ratios on Foil and FSI. Write
+$g^A_i=C(A)-R_{\mathrm{Cylinder},i}(A)$ and
+$g^B_i=C(B)-R_{\mathrm{Foil},i}(B)$. For any $p$ each vector gives
+an upper bound on the gain on its own table. Taking
+$q=194045/903537$, direct substitution gives
+\[
+ \max_i\bigl\{qg^A_i+(1-q)g^B_i\bigr\}
+ =-\frac{2549291}{5747097678}<0.
+\]
+Thus every proposed lottery loses on at least one of these two
+tables. The adverse table may depend on $p$. The full
+ten-model comparison in Table~\ref{benchresults} has its own
+certificate, since adding columns changes both the comparator
+and the available strategies.
+
+
+\section{Verification, limits and reproducibility}
+
+\paragraph{Exact and numerical checks.}
+The earlier implementation tried both endpoints and both possible
+breakpoints for each feasible minimum. A floating-point linear
+program located candidate supports. We solved the resulting
+equalities for both strategies over the rationals and checked
+all payoff inequalities. The shorter construction in
+Theorem~\ref{finite} reproduced the lower bounds at the archived
+policies in all 16 full-box tests. The original upper certificates
+remain valid because each payoff row represents a feasible
+adversarial choice. In the fine-tuned $1.5\%$ case the number of
+distinct full-box rows fell from 166 to 96.
+
+A separate calculation used normalized variables with
+$L_{si}z_s\le y_{si}\le U_{si}z_s$ and $y_{si}\ge1$ for all
+systems. For each comparator $j$, challenge $t$ and feasible
+minimum $k$, impose $y_{tk}=1$ and $h\ge y_{sj}$ for every $s$.
+Minimize $h-p^\top y_t$. Outside row $t$, any normalized row
+with minimum above one can be divided by its minimum together
+with its $z_s$, preserving the original scores and weakly
+improving the objective. The 1,270 linear programs gave policy
+minima within $10^{-10}$ of the exact values.
+
+For the endpoint game it suffices to put outside rows at the
+extremes in Theorem~\ref{finite}, enumerate the endpoints of
+$j,k$ on row $t$ and raise all remaining entries on that row.
+Indeed this last change preserves a nominated minimum and the
+comparator when starting with an actual minimizing index $k$.
+An independent enumeration of $5\cdot2^{10}$ row vectors
+verified the lower bound at the endpoint policy. The small
+three-system calculation enumerates complete tables directly.
+
+
+\clearpage
+\paragraph{Scope.}
+The ratio benchmark depends on which models are eligible. A
+lottery improves a worst expectation without promising an
+improvement on every draw. No inference about previously unseen
+systems, ensemble predictions or simulation-only selection
+follows from these five systems. Estimating admissible joint
+errors from paired runs is a separate statistical problem.
+The segment in Section~\ref{poly} shows why this distinction matters.
+Even with the same marginal intervals, a common source of variation
+can preserve a guarantee that disappears under independent variation.
+
+\paragraph{Reproducing the comparisons.}
+The script \texttt{reduced.py} reads the integer scores and the
+archived primal and dual strategies. It checks all 17 games in
+rational arithmetic, including the endpoint case. It also evaluates
+1,200 synthetic boxes at prescribed lotteries, including 200
+two-model cases and 240 single-system cases. These tests check
+the implementation. The general statements follow from the proofs
+in Sections~\ref{reduction}--\ref{poly}. See \texttt{REVIEW.md} for
+commands and the separate numerical check.
+
+\paragraph{Data, code and disclosure.}
+The \archive{} directory contains the transcribed integer
+scores, rational strategies, standalone three-system check,
+source verification, build instructions and replay logs.
+The original score source is \cite{data}. AI agents developed
+and checked mathematical arguments, wrote and executed code,
+searched for earlier work and prepared the text and figure.
+The public note predates this draft. Human authorship, proof
+review and priority assessment remain open.
+
+\begingroup\small
+\begin{thebibliography}{5}
+\bibitem{CC}
+A. Charnes and W. W. Cooper,
+Programming with linear fractional functionals,
+\emph{Naval Research Logistics Quarterly} 9 (1962), 181--186.
+\doi{10.1002/nav.3800090303}.
+
+\bibitem{DM}
+E. D. Dolan and J. J. Mor\'e,
+Benchmarking optimization software with performance profiles,
+\emph{Mathematical Programming} 91 (2002), 201--213.
+\doi{10.1007/s101070100263}.
+
+\bibitem{Hu}
+P. Hu et al.,
+RealPDEBench: A benchmark for complex physical systems with real-world data,
+\emph{International Conference on Learning Representations}, 2026.
+\href{https://arxiv.org/abs/2601.01829v2}{arXiv:2601.01829v2}, Table~1.
+
+\bibitem{MJC}
+A. Mastin, P. Jaillet and S. Chin,
+Randomized minmax regret for combinatorial optimization under uncertainty,
+\emph{Algorithms and Computation}, 2015, 491--501.
+\doi{10.1007/978-3-662-48971-0_42}.
+
+\bibitem{data}
+RealPDEBench,
+\href{https://github.com/realpdebench/realpdebench.github.io/blob/0e0e8e0dc01876cef7a284b7e734d5e5615cb791/docs/leaderboard.md}{leaderboard}
+and \href{https://github.com/realpdebench/realpdebench.github.io/blob/0e0e8e0dc01876cef7a284b7e734d5e5615cb791/docs/assets/data/benchmark_results.json}{benchmark results},
+GitHub revision \texttt{0e0e8e0}, accessed 28 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -8,13 +8,19 @@
 
 Can the lowest energy for SrTiO₃ with eight formula units on an 8³ grid be certified without an imposed space-group symmetry? This would give a trustworthy target for approximate crystal search.
 
-**Current result.** The [three-plane certificate](PLANES.md) gives a gap above 0.115 eV per cell for unrestricted placements on every 4 × 4m × 4n grid with m,n ≥ 2. Both long periods may grow independently. The [line certificate](TUBES.md) gives a gap above 0.043 eV per cell on every 8 × 8 × 4r grid with r ≥ 2. The two proofs also cover some patterns with long periods along all three axes. The [sharp fixed-site exchange result](SHARP_EXCHANGE.md) remains separate.
+**Current result.** The [five-plane certificate](SLABS.md) gives a gap above **0.00368 eV per cell** for unrestricted placements on every 8 × 4m × 4n grid with m,n ≥ 2. Both long periods may grow independently, with no four-step period required. The [three-plane](PLANES.md) and [line](TUBES.md) certificates retain stronger bounds on their own domains. The [sharp fixed-site exchange result](SHARP_EXCHANGE.md) remains separate.
 
 ## Next test
 
-Seek a single comparison covering all frequencies, including those with no coordinate in (π/2)ℤ. Independently review the two-variable interpolation and corner estimates, the axial Coulomb reduction, the translated lattice proof and the Hessian.
+Seek additional local inequalities that control the negative residual near (2π/5,2π/5,2π/5). Independently review the oxygen-centered counting argument, the corner estimates in the plane tests and the full three-dimensional interpolation bounds. The unrestricted global minimum at arbitrary periods remains open.
 
 ## Progress log
+
+### 2026-12-28 UTC · One eight-step period and bounds on all other modes
+
+The [new proof](SLABS.md) uses a count of titanium neighbors around each oxygen. The same weights now cover every frequency in the two earlier domains and all frequencies with at least one coordinate in (π/4)ℤ. The [interval calculation](results/slabs.txt) passed 105 initial tiles on five planes with 777 terminal subtiles. The [manuscript](MANUSCRIPT.md) gives the resulting gap for arbitrary placements on 8 × 4m × 4n grids.
+
+At arbitrary periods a [three-dimensional interval calculation](results/leakage.txt) raises the necessary lower bound on a competitor’s Fourier power outside the original three planes by a factor of 92.5. It also gives a separate necessary bound outside the five planes. A [second numerical implementation](results/slabs_check.txt) checked 12,478 nonzero frequencies across two cells. The new comparison has a negative direction at (2π/5,2π/5,2π/5), so its positive semidefinite test does not cover all frequencies. No competing placement follows from this failure. These results await external review.
 
 ### 2026-12-28 UTC · Unrestricted placements with two unbounded periods
 

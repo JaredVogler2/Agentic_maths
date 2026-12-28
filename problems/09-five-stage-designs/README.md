@@ -1,6 +1,6 @@
 # Five-stage futility designs
 
-[All problems](../README.md) · [Progress log](#progress-log) · [Sources](SOURCES.md) · [Parent project PS-L066](../../publication_scout/opportunities/PS-L066_k-stage-phase2-designs/README.md)
+[Review manuscript](calendars.pdf) · [LaTeX](calendars.tex) · [Reproduction and review](CALENDAR_REVIEW.md) · [All problems](../README.md) · [Progress log](#progress-log) · [Sources](SOURCES.md) · [Parent project PS-L066](../../publication_scout/opportunities/PS-L066_k-stage-phase2-designs/README.md)
 
 **Computational statistics** · Research draft and internal checks · 28 December 2026
 
@@ -15,6 +15,12 @@ Which five-stage futility designs minimize sample size under the published const
 Determine the best randomized EN₀ with no maximum-size cap and bound the improvement available to adaptive calendars. Audit the earlier deterministic horizon proof and obtain the original run settings.
 
 ## Progress log
+
+### 2026-12-28 UTC · Review manuscript and sharp error sensitivity
+
+The [ten-page manuscript](calendars.pdf) gives the complete computational proof and distinguishes the three calendars required for minimum expected size from the single ordered-history look sufficient for feasibility. Its [review guide](CALENDAR_REVIEW.md) includes all replay and build commands. The draft awaits human statistical review and a broader priority search.
+
+**How stable is the result?** At p₀ = .50 and cap 71, increasing both allowed errors from .10 to about .10000136216445 makes a two-calendar optimum possible at the exact boundary. The [rational calculation](results/calendar_checks.txt) gives the largest centered open square where every pair of limits still requires three calendars, for each of the four cases. The [second evaluation](scripts/calendar_checks.py) also checks all twelve randomized components, the four deterministic comparisons and the proof of the minimum caps for deterministic cumulative cutoffs. Both earlier searches reproduced their archived outputs.
 
 ### 2026-12-28 UTC · Sharp expected sizes for randomized calendars
 

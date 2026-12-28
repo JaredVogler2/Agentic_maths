@@ -1,0 +1,710 @@
+% A self-contained manuscript. Run pdflatex three times. See CALENDAR_REVIEW.md.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[width=153mm,height=235mm,top=28mm,headheight=14pt,headsep=6mm]{geometry}
+\usepackage{booktabs,fancyhdr,tikz}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{hyperref}
+\definecolor{ocean}{RGB}{23,68,109}
+\definecolor{rust}{RGB}{161,64,19}
+\definecolor{sea}{RGB}{0,105,95}
+\definecolor{gridline}{RGB}{208,217,225}
+\hypersetup{pdftitle={When three observation calendars are necessary for optimal five-look Bernoulli tests},
+  pdfauthor={},pdfkeywords={sequential testing, randomization, Bernoulli observations, exact optimization},
+  hidelinks}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape Three calendars for five-look Bernoulli tests}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.4em}
+\setlength{\emergencystretch}{1em}
+\setlength{\floatsep}{10pt}
+\setlength{\intextsep}{13pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\linespread{1.073}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\case}[2]{\ensuremath{(#1,#2)}}
+\newcommand{\prj}{\href{https://github.com/JaredVogler2/Agentic_maths/tree/93a06e166844e082f0ec5bef73dcc66ae2c2430f/problems/09-five-stage-designs}{\texttt{Agentic\_maths}, problem 09, revision \texttt{93a06e1}}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries When three observation calendars are\\[3pt]
+necessary for optimal five-look Bernoulli tests\par}
+\vspace{8pt}
+{\small Review copy \enspace$\cdot$\enspace 28 December 2026\footnotemark}
+\end{center}
+\footnotetext{An earlier result and computational certificates are public in
+\prj. The disclosure at the end of the paper describes the role of AI.}
+
+\begin{abstract}
+A test may choose its observation times at random before seeing any
+responses. How many different calendars does it need to minimize
+expected sample size under the null? For two pairs of Bernoulli
+hypotheses and two caps on sample size per pair, we prove by exact
+computation that the answer is three. Every optimum assigns positive
+probability to the same three calendars, even when the decisions at
+each look may use the entire response history and additional randomness.
+The tests have at most five looks, allow early stopping only for
+futility, and control both errors at $0.10$ unconditionally. For
+$p_0=0.50$ against $p_1=0.65$, raising the cap from 71 to 72 lowers
+the optimal mean from 57.505832 to 49.147337. At the smaller cap,
+increasing both error limits by just $1.362164\times10^{-6}$, to
+rounding, brings the optimum to a two-calendar boundary.
+We give rational certificates and a second exhaustive verification.
+\end{abstract}
+\noindent\textbf{Key words.} Sequential tests, optimal stopping, discrete randomization, duality
+
+\section{The role of the observation calendar}
+
+A study with a binary endpoint may stop early when further observations
+are unlikely to change a negative outcome. Deterministic two-stage
+and multistage designs address the trade-off between a small maximum
+sample size and a small expected size under the null
+\cite{Simon,Chen}. We ask what can be gained by choosing the
+\emph{entire list of analysis times} at random before the first
+observation. The random draw chooses a design for the whole experiment.
+The two error limits apply to the procedure averaged over the draw.
+
+Discrete tests have long used randomized decisions. A random choice
+at a terminal boundary can fill an otherwise unused error budget
+\cite{NP}. This leaves a separate question. If the analysis times
+are fixed in advance, can all the needed randomization be confined
+to decisions at those times? We give four instances in which even
+two choices of calendar are insufficient. The proof identifies every
+calendar that can attain the minimum of a penalized objective and
+then forces the mixture probabilities from the two error constraints.
+
+Two nearby questions help separate these effects. Hutson
+\cite{Hutson} introduces a simulated normal variable in a test for
+a proportion. Such auxiliary randomness can affect the decision at
+a fixed time. Law et al.\ \cite{Law} allow promising outcomes to
+trigger an early stop. We allow any independent source of randomness
+in the decisions, while requiring rejection to wait until the last
+scheduled look.
+
+The distinction matters for interpretation. Each calendar in each
+of our optimal mixtures, taken on its own with the indicated decisions,
+violates one of the two limits. Our results are mathematical
+benchmarks for unconditional testing. They give no recommendation
+to use such a mixture in a trial.
+
+\newpage
+\section{Model and main result}\label{sec:main}
+
+Let $X_1,X_2,\ldots$ be independent Bernoulli observations with
+success probability $p$. Write $\Prob_i,\E_i$ for probability and
+expectation at $p_i$, where $p_0\in\{0.30,0.50\}$ and
+$p_1=p_0+0.15$. The hypotheses are simple. For a prescribed cap $M$,
+a \emph{calendar} is a sequence of integers
+\[
+              1\le t_1<\cdots<t_\ell=n\le M,\qquad 1\le\ell\le5.
+\]
+Before any responses the procedure draws one calendar independently
+of the observations. At an interim time it may stop without rejecting
+the null, or continue to the next scheduled time. Only at $n$ may it
+reject. Decisions can use all observations so far, in order, and any
+random seed independent of the observations. The procedure cannot
+change its calendar in response to the data.
+
+For the number $T$ observed and the rejection indicator $D$, put
+\[
+  e=\E_0 T,\qquad \alpha=\Prob_0(D=1),\qquad
+  \beta=\Prob_1(D=0).
+\]
+Minimize $e$ over policies satisfying $\alpha,\beta\le c=1/10$.
+A policy with no randomization is \emph{pure}. One can draw the
+calendar and all random decisions for all possible histories at time
+zero. Thus a policy averages the triples $(\alpha,\beta,e)$ of a
+finite collection of pure policies, and every such average is allowed.
+
+\begin{theorem}[Optimal calendars]\label{thm:main}
+For the four pairs $(p_0,M)$ in Table~\ref{tab:main} the minimum
+expected sample size is $v$ as defined by the exact construction in
+Section~\ref{sec:witness}. Every optimizer uses the three calendars
+of the corresponding block in Table~\ref{tab:witness}, with the
+indicated probabilities, and makes the same decisions on all
+reachable histories up to events of probability zero.
+The minimum feasible caps are 68 and 71, respectively.
+\end{theorem}
+
+\begin{table}[ht]
+\centering\small
+\caption{Null expected sizes and the two multipliers in the proof.
+All numerical results in the tables are rounded. The last column counts
+five-look calendars with terminal time at most $M$.}
+\label{tab:main}
+\begin{tabular}{@{}ccrrrr@{}}
+\toprule
+$p_0$ & $M$ & $v$ & $A$ & $B$ & $\binom{M}{5}$\\
+\midrule
+.30 & 68 & 52.660089 & 1832.341 & 2300.696 & 10,424,128\\
+.30 & 69 & 47.625646 & 367.367 & 573.796 & 11,238,513\\
+.50 & 71 & 57.505832 & 21918.544 & 20720.352 & 13,019,909\\
+.50 & 72 & 49.147337 & 561.862 & 738.071 & 13,991,544\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three pure policies always suffice when this problem is feasible.
+Indeed, an optimum occurs at a vertex of the finite linear program
+over mixture probabilities. There are two error constraints besides
+normalization. With more than three positive weights one could perturb
+them in both directions while preserving all three sums, contradicting
+extremality. The force of Theorem~\ref{thm:main} is the necessity
+of three \emph{different calendars}. The argument above alone would
+allow three policies on a single calendar.
+
+\newpage
+\section{An exact construction}\label{sec:witness}
+
+Each entry $r/t$ in Table~\ref{tab:witness} uses the cumulative count
+$S_t=\sum_{j=1}^t X_j$. At an interim look continue if and only if
+$S_t>r$. At the terminal look reject if and only if $S_t>r$.
+Within each block, index the rows by $i=1,2,3$ in order.
+
+\begin{table}[ht]
+\centering\small
+\caption{Pure policies and their probabilities $w_i$. Use the rational
+rule \eqref{eq:weights} for exact weights. The errors in the last two
+columns are conditional on the calendar draw.}
+\label{tab:witness}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}ccr l rr@{}}
+\toprule
+$p_0$ & $M$ & $w_i$ & Cumulative cutoffs and times & $\alpha_i$ & $\beta_i$\\
+\midrule
+.30 & 68 & .294005831 & 7/33 \enspace 11/43 \enspace 15/52 \enspace 19/60 \enspace 24/67 & .119950 & .083884\\
+ & & .654999598 & 6/30 \enspace 10/40 \enspace 14/49 \enspace 19/60 \enspace 25/68 & .089532 & .108422\\
+ & & .050994571 & 6/30 \enspace 10/40 \enspace 14/49 \enspace 19/60 \enspace 24/67 & .119439 & .084739\\
+\addlinespace
+.30 & 69 & .600278592 & 5/24 \enspace 9/35 \enspace 14/47 \enspace 19/59 \enspace 25/69 & .099506 & .100862\\
+ & & .009503687 & 4/22 \enspace 8/32 \enspace 12/42 \enspace 17/54 \enspace 24/68 & .128688 & .083174\\
+ & & .390217721 & 5/25 \enspace 9/35 \enspace 14/47 \enspace 19/59 \enspace 25/69 & .100062 & .099083\\
+\addlinespace
+.50 & 71 & .185035173 & 16/39 \enspace 23/50 \enspace 29/58 \enspace 35/65 \enspace 40/70 & .094034 & .106306\\
+ & & .543837487 & 16/39 \enspace 22/48 \enspace 29/58 \enspace 35/65 \enspace 40/70 & .094013 & .106343\\
+ & & .271127340 & 16/39 \enspace 23/50 \enspace 29/58 \enspace 35/65 \enspace 40/71 & .116080 & .082974\\
+\addlinespace
+.50 & 72 & .371979370 & 10/25 \enspace 17/37 \enspace 24/48 \enspace 31/59 \enspace 40/71 & .111441 & .091508\\
+ & & .590809784 & 10/25 \enspace 17/37 \enspace 24/48 \enspace 31/59 \enspace 41/72 & .093236 & .104994\\
+ & & .037210846 & 10/25 \enspace 16/35 \enspace 24/48 \enspace 31/59 \enspace 41/72 & .093026 & .105591\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each schedule, start with $L_0(0)=1$ and $t_0=0$. At look $s$
+let $g_s=t_s-t_{s-1}$ and count the ordered sequences that remain
+live after applying cutoff $r_s$ by
+\[
+ L_s(k)={\bf1}_{\{k>r_s\}}\sum_{j=0}^{t_{s-1}}
+              L_{s-1}(j)\binom{g_s}{k-j},
+\]
+with out-of-range binomial coefficients set to zero. Let
+$W_d(t,k)=p_d^k(1-p_d)^{t-k}$ be the probability of one ordered
+history and set $P_d(s)=\sum_k L_s(k)W_d(t_s,k)$ for $d=0,1$.
+Then $\alpha=P_0(5)$, $\beta=1-P_1(5)$ and
+$e=\sum_{s=1}^5 g_sP_0(s-1)$. This accounts for all observations
+made up to and including the look at which a path stops.
+
+Let $a_i=\alpha_i-c$, $b_i=\beta_i-c$. With $\mathbf1=(1,1,1)$,
+define
+\begin{equation}\label{eq:weights}
+    w=\frac{a\times b}{\mathbf1\cdot(a\times b)},\qquad
+    v=\sum_{i=1}^3w_ie_i .
+\end{equation}
+Exact arithmetic gives a nonzero denominator and all $w_i>0$ in each
+case. Thus $\mathbf1\cdot w=1$ and $a\cdot w=b\cdot w=0$. This
+attains the two limits with equality. Nonvanishing of the denominator
+also means that the three error pairs are affinely independent.
+
+Choose the unique $A,B$ making $e_i+A a_i+B b_i$ identical across
+the three rows. Subtracting the first equation from the second and
+third gives a nonsingular two-by-two system. Its solution has $A,B>0$
+in all four cases. Taking the weighted average shows that the common
+value is $v$. The proof below checks that every competing policy has
+penalized cost at least this large.
+
+\newpage
+\section{A certificate for necessity}\label{sec:dual}
+
+Figure~\ref{fig:timing} illustrates the calendar changes. At cap 71
+all three policies first look after 39 observations. A cap of 72
+permits the optimum to use a first look after just 25. In both
+cases the possible terminal times differ by only one observation.
+The initial group shrinks by 14, but the expected number of
+observations after that group rises from 18.505832 to 24.147337.
+Together these changes save an average of 8.358496 observations
+under the null.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.207cm,y=1.24cm,font=\small]
+\foreach \t in {20,30,...,70}{
+  \draw[gridline] (\t,-.05)--(\t,4.55);
+  \node[below] at (\t,-.12) {\t};
+}
+\draw[gridline] (72,-.05)--(72,4.55);
+\draw[black,line width=.55pt] (20,-.08)--(72,-.08);
+\node at (46,-.87) {Cumulative observations};
+\node[anchor=east] at (17.8,4.68) {Row};
+\node[anchor=east] at (9.3,4.68) {Cap};
+\foreach \m/\y in {71/3.35,72/1.04}{
+  \node[anchor=east,font=\bfseries] at (9.3,\y) {\m};
+}
+\foreach \i/\y/\t/\u/\v/\w/\z/\col in {
+1/4.08/39/50/58/65/70/ocean,2/3.35/39/48/58/65/70/ocean,3/2.62/39/50/58/65/71/ocean,
+1/1.77/25/37/48/59/71/sea,2/1.04/25/37/48/59/72/sea,3/.31/25/35/48/59/72/sea}{
+ \node[anchor=east] at (17.8,\y) {\i};
+ \draw[\col,line width=1.1pt] (\t,\y)--(\z,\y);
+ \foreach \s in {\t,\u,\v,\w}{
+    \fill[\col] (\s,\y) circle (2.55pt);
+    \node[above=2pt, font=\footnotesize] at (\s,\y) {\s};
+ }
+ \node[fill=\col,minimum size=5.8pt,inner sep=0pt] at (\z,\y) {};
+ \node[above=2pt,font=\footnotesize] at (\z,\y) {\z};
+}
+\draw[gridline] (5,2.25)--(74,2.25);
+\end{tikzpicture}
+\caption{Optimal calendars at $p_0=.50$. Circles mark interim looks
+and squares mark terminal decisions. Row numbers refer to each
+block of Table~\ref{tab:witness}. The time axis starts at 20.}
+\label{fig:timing}
+\end{figure}
+
+\begin{lemma}[Supporting plane]\label{lem:dual}
+Set $H=v+c(A+B)$ using \eqref{eq:weights} and its two multipliers.
+Suppose every pure policy satisfies
+\begin{equation}\label{eq:dual}
+                    e+A\alpha+B\beta\ge H.
+\end{equation}
+If equality holds only for the three listed calendars with the
+specified decisions on reachable histories, the assertion of
+Theorem~\ref{thm:main} about attainment and uniqueness follows.
+\end{lemma}
+
+\begin{proof}
+Average \eqref{eq:dual} over all pure policies selected by the random
+seed. With $\alpha,\beta\le c$ the resulting cost satisfies
+\[
+         e\ge v+A(c-\alpha)+B(c-\beta)\ge v.
+\]
+Both inequalities must be equalities at an optimum by the construction
+in Section~\ref{sec:witness}. Since $A,B>0$, both constraints bind.
+Every pure component with positive weight must itself attain equality
+in \eqref{eq:dual}. Affine independence forces the unique weights in
+\eqref{eq:weights}. In particular, extra randomized decisions within
+a single calendar cannot replace a missing calendar.
+\end{proof}
+
+\newpage
+\section{Verifying the supporting plane}\label{sec:verify}
+
+\subsection{Fixed-calendar recursion}
+
+At a particular ordered history with $j$ successes by time $t$ the
+cost of stopping without rejection is $B W_1(t,j)$. At the last time
+$n$ the minimum cost is therefore
+\[
+        F_n(j)=\min\{B W_1(n,j),A W_0(n,j)\}.
+\]
+Each history already carries its unconditional probability. If the
+next time is $s$, write
+\[
+ (\mathcal B_{t,s}F_s)(j)=
+             \sum_{k=0}^{s-t}\binom{s-t}{k}F_s(j+k).
+\]
+For an interim time $t$ set
+\begin{equation}\label{eq:dp}
+ F_t(j)=\min\!\left\{B W_1(t,j),\
+ (s-t)W_0(t,j)+(\mathcal B_{t,s}F_s)(j)\right\}.
+\end{equation}
+The root value at first time $i$ is
+$i+\sum_{j=0}^i\binom{i}{j}F_i(j)$.
+
+To justify this minimum for ordered-history decisions, fix the entire
+history at a look. Each action incurs the displayed cost of its
+immediate decision or of its next group. The subtree of continuations
+has one branch for each ordered string in that group. Future choices
+can be optimized separately on each branch. Inducting backward gives
+\eqref{eq:dp}, since histories with the same count have the same
+costs and continuation possibilities. This argument imposes no
+threshold or monotonicity requirement.
+
+\subsection{Exhausting the calendars with exact integers}
+
+First discard every horizon at most $n$ if
+\begin{equation}\label{eq:tail}
+                  \sum_{j=0}^n\binom{n}{j}F_n(j)>H.
+\end{equation}
+Complete each shorter history to length $n$ with ignored observations.
+Its decision is available in the terminal experiment, which charges
+only for errors. Its sample cost is nonnegative. This proves the
+exclusion. In Table~\ref{tab:main} order, \eqref{eq:tail} discards
+all terminal times through $60,42,69,49$, respectively. For every
+other horizon we can pad calendars having fewer than five looks
+by inserting ignored interim looks before the last one.
+
+Fix $n$ and write a calendar as $(i,t,u,z,n)$. To test the prefix
+$(i,t)$, temporarily let each history at the second look choose
+$u$ separately and each history at the third choose $z$ separately.
+At a look this amounts to minimizing the continuation term in
+\eqref{eq:dp} over later times, leaving enough distinct times
+for all remaining looks. This can only lower the value for each
+fixed completion. Discard a prefix only when its lower bound exceeds
+$H$. For each surviving pair, enumerate all $u$ and repeat the test
+with only $z$ relaxed. For every surviving triple enumerate all
+$z$ and apply the unrelaxed recursion. This covers every calendar
+with value at most $H$.
+
+\newpage
+\subsection{Exact arithmetic and equality cases}
+
+Write $h=20p_0$. Multiply all costs by $20^n L$ for any common
+multiple $L$ of 10 and the denominators of $A,B,v$.
+Then $20^n W_0(t,j)=h^j(20-h)^{t-j}20^{n-t}$, with the analogous
+expression using $h+3$ for $W_1$. The remaining operations are
+integer additions, comparisons and products. The transform
+$\mathcal B_{t,s}$ can be evaluated by replacing a vector $x$
+by $(x_j+x_{j+1})_j$ exactly $s-t$ times.
+
+For every row of Table~\ref{tab:main} this calculation retained just
+the three calendars in Table~\ref{tab:witness}. On each of these we
+tested both actions separately for every count at every scheduled
+look. The action displayed by the cutoff rule was always strictly
+cheaper and the root value was $H$. These tests establish the
+hypotheses of Lemma~\ref{lem:dual}. To see why padding introduces no
+extra equality cases, note that each listed cutoff strictly increases
+and is less than the current time. Each interim decision can stop a
+live path. For instance, a path reaching the preceding look with
+one success above its cutoff and then receiving only failures can
+stop at this look. Such a preceding history exists by the increment
+bounds, starting with one success above the first cutoff. Thus an
+ignored look cannot occur on an attaining calendar.
+
+\subsection{A second check without discarding prefixes}
+
+We also visited every five-element subset of $\{1,\ldots,M\}$. This
+check shares the multipliers with the first calculation. It aggregates
+values over all histories within a count class. If $V_j$ is the total
+at time $t+1$ for count $j$, the corresponding total one step earlier
+at count $j$ is
+\[
+              \frac{(t+1-j)V_j+(j+1)V_{j+1}}{t+1}.
+\]
+Indeed, a fraction $(t+1-j)/(t+1)$ of the first class ends in
+failure and a fraction $(j+1)/(t+1)$ of the second ends in success.
+Add the group cost using binomial masses and take the cheaper decision
+within each class. The equality of per-history optima within a class
+justifies this aggregation.
+
+The second implementation rounds all binomial masses down in units
+of $10^{-17}$, the multipliers down in units of $10^{-9}$, and
+costs and null sampling masses down in units of $10^{-12}$. It compares
+with $\lfloor 10^{12}H\rfloor+1$ in cost units. The recursion uses
+nonnegative coefficients and minima, so it produces lower bounds.
+The mass recurrence has numerator at most $20\cdot10^{17}$.
+Each decision value is bounded by $22000\cdot10^{12}$ because one
+may stop at that cost or less. Even between looks, each total is
+bounded by $B$ times the corresponding alternative binomial mass
+in cost units. This holds by induction since the backward transform
+propagates those masses exactly before rounding. Each backward
+numerator is at most
+74 times this bound. These and the final sums fit unsigned 64-bit
+integers. Multiplier products use 128 bits.
+
+Across 48,674,094 calendar evaluations, counting repeats between
+caps, this scan retained the identical three calendars per case.
+The exact checks above resolve equality in the rounded scan.
+
+\newpage
+\section{What sets the minimum feasible cap?}\label{sec:caps}
+
+\subsection{Allowing ordered histories}
+
+At cap $n$, observe the complete sequence even on stopped paths and
+allow any probability of rejection on each sequence. Spending the
+null rejection budget on histories in descending order of
+$W_1(n,j)/W_0(n,j)$ maximizes power \cite{NP}. Moving null mass from
+a lower ratio to unused capacity at a higher one increases power.
+Since $p_1>p_0$, ranking by decreasing likelihood ratio ranks
+counts from $j=n$ down to zero. Use as much of the last count class as the
+remaining budget allows.
+
+The resulting power ceilings at $(p_0,n)=(.30,67)$ and $(.50,70)$
+are $0.896552063$ and $0.898618808$ to nine places, both below
+$0.90$. The constructions at 68 and 71 prove sharpness and complete
+the proof of Theorem~\ref{thm:main}.
+
+A single deterministic look can already attain each minimum cap
+when response order is available. Reject at counts above $k$ and on
+the first $m$ strings in lexicographic order at count $k$, where
+\[
+ m=\left\lfloor
+ \frac{c-\sum_{j>k}\binom{n}{j}W_0(n,j)}{W_0(n,k)}
+ \right\rfloor .
+\]
+At $(n,k)=(68,25)$ for the first pair and $(71,41)$ for the second
+this gives $513298343407825047$ and $54410198355256150028$
+strings, respectively. Powers are $0.901188343$ and $0.900057778$
+to nine places. The procedure uses the full cap on every path.
+It shows why a lower bound on the number of calendars for
+\emph{minimum expected size} needs more than a feasibility argument.
+
+\subsection{Restricting decisions to deterministic count cutoffs}
+
+For comparison, suppose rejection is exactly the event that
+$S_t$ exceeds a specified deterministic cutoff at every scheduled
+look. At a candidate cap $n$, fix a single proposed cutoff $r$
+at time $t$. The number of paths with $j$ final successes still
+eligible to reject is at most
+\[
+             \sum_{i>r}\binom{t}{i}\binom{n-t}{j-i}.
+\]
+Apply the fractional allocation above to these counts. If its power
+falls below $.90$, no feasible schedule can use this cutoff or a
+larger one. At each $t$ use the largest cutoff passing the test,
+allowing $-1$ to mean no restriction. Imposing all these cutoffs
+simultaneously yields a subset of the rejection event of every
+feasible cutoff design, including those ignoring some times.
+This also covers shorter terminal horizons by leaving all later
+observations unrestricted. To evaluate the subset, use the live
+counts in Section~\ref{sec:witness} with unit increments in time
+and the selected cutoffs at all $n$ times.
+
+At the two minimum caps the null probabilities of these subsets are
+$.111278303$ and $.103596412$ to nine places. Both exceed $.10$,
+excluding all such cutoff designs. At caps 69 and 72 the published
+schedules in Section~\ref{sec:compare} are feasible. Hence the
+one-observation change in minimum cap depends on the decision class.
+
+\newpage
+\section{How stable is the three-calendar conclusion?}\label{sec:region}
+
+For each block of Table~\ref{tab:witness}, let $Q$ be the triangle
+with vertices $(\alpha_i,\beta_i)$. For error budgets $(x,y)\in Q$
+the unique optimizing weights are the barycentric coordinates
+$w_i(x,y)$ in this triangle. Indeed, these weights exactly attain
+both budgets, and \eqref{eq:dual} gives the sharp value
+\[
+                        v-A(x-c)-B(y-c).
+\]
+Equality forces the same policies by Lemma~\ref{lem:dual}. Thus
+three calendars are necessary throughout the interior of $Q$ and
+two suffice on each open edge.
+
+Write $w_i(x,y)=w_i+d_i(x-c)+f_i(y-c)$. These coefficients come
+from solving $\sum_i w_i(x,y)(1,\alpha_i,\beta_i)=(1,x,y)$.
+The sharp radius of the open square about $(c,c)$ on which three
+calendars remain necessary is
+\begin{equation}\label{eq:radius}
+                 \rho=\min_i \frac{w_i}{|d_i|+|f_i|}.
+\end{equation}
+All three weights are positive inside the square. At one corner of
+its closure the minimizing affine function vanishes and the others
+are nonnegative. Any larger open square contains that point.
+
+\begin{table}[ht]
+\centering\small
+\caption{Radii and the interval of common shifts $s$ with
+$(c+s,c+s)\in Q$. All quantities except $p_0,M$ and the row index
+are in millionths of absolute probability.}
+\label{tab:radii}
+\begin{tabular}{@{}ccrrrc@{}}
+\toprule
+$p_0$ & $M$ & $10^6\rho$ & $10^6 s_{\min}$ & $10^6 s_{\max}$ & Row lost at $\rho$\\
+\midrule
+.30 & 68 & 12.471773 & $-12.471773$ & 73.737255 & 3\\
+.30 & 69 & 171.267631 & $-171.267631$ & 350.287353 & 2\\
+.50 & 71 & 1.362164 & $-4.008669$ & 1.362164 & 1\\
+.50 & 72 & 9.427824 & $-9.427824$ & 145.972978 & 3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=2.05cm,y=4.85cm,font=\small]
+\foreach \y/\p in {0/0,.25/25,.50/50,.75/75}{
+  \draw[gridline] (-4.008669,\y)--(1.362164,\y);
+  \node[anchor=east] at (-4.06,\y) {\p\%};
+}
+\foreach \x/\s in {-4.008669/{-4.009},-3/{-3},-2/{-2},-1/{-1},0/{0},1.362164/{1.362}}{
+  \draw[gridline] (\x,0)--(\x,-.018);
+  \node[below] at (\x,-.018) {$\s$};
+}
+\draw[gray,densely dotted,line width=.95pt] (0,0)--(0,.75);
+\foreach \a/\b/\d/\colorname/\labelnum/\pattern in {
+ .729569/.185035/0/ocean/1/solid,
+ 0/.543837/.728636/rust/2/dashed,
+ .270431/.271127/.271364/sea/3/dashdotted}{
+  \draw[\colorname,line width=1.3pt,\pattern] (-4.008669,\a)--(1.362164,\d);
+  \fill[\colorname] (0,\b) circle (2.5pt);
+  \node[anchor=west] at (1.41,\d) {Row \labelnum};
+}
+\node at (-1.323,-.214) {Common shift $10^6s$};
+\end{tikzpicture}
+\caption{Optimal assignment probabilities for \case{.50}{71}.
+The dots mark equal limits of $.10$. Raising both limits by about
+$1.36$ millionths removes row 1. The total probability on the two
+70-observation calendars changes only slightly as their roles switch.}
+\label{fig:shift}
+\end{figure}
+
+\newpage
+\section{Comparisons and interpretation}\label{sec:compare}
+
+\subsection{Deterministic benchmarks}
+
+The parameters come from two minimax rows of Table S2 on page 12
+of the
+supplement of Chen et al.\ \cite{Chen,Data}. The supplement's
+equation (S1) uses stage sizes and incremental cutoffs. The table
+reports their cumulative values. In the archived
+\texttt{kStageP2A\_Objective.R} file the minimax
+criterion for feasible designs is $n+e/n$. Since $0<e\le n$, this
+first minimizes the maximum size and then minimizes $e$ at that
+size. Table~\ref{tab:det} evaluates those two schedules and two
+feasible alternatives from our earlier repository work. The
+alternatives serve as comparison points. No optimality assertion
+for them is needed in this paper.
+
+\begin{table}[ht]
+\centering\small
+\caption{Feasible deterministic cumulative-cutoff schedules.
+The rows marked S2 are from \cite{Data}. All entries in the last
+three columns were recomputed from the schedules.}
+\label{tab:det}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}cllrrr@{}}
+\toprule
+$p_0$ & Source & Cumulative cutoffs and times & $e$ & $\alpha$ & $\beta$\\
+\midrule
+.30 & S2 & 9/34 \enspace 14/48 \enspace 17/54 \enspace 20/61 \enspace 25/69 & 48.9994 & .099438 & .099886\\
+    & Earlier & 4/22 \enspace 8/32 \enspace 13/45 \enspace 19/59 \enspace 25/69 & 47.7376 & .099990 & .099858\\
+.50 & S2 & 17/37 \enspace 18/40 \enspace 27/54 \enspace 36/67 \enspace 41/72 & 53.9709 & .095548 & .099933\\
+    & Earlier & 10/26 \enspace 17/38 \enspace 26/52 \enspace 33/63 \enspace 41/72 & 52.6327 & .095486 & .099986\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All caps here apply to realized integer totals. In the supplement's
+\texttt{util.R}, five cohort allocations are rounded separately.
+The discrepancy between the nominal and realized totals can therefore
+be as large as two observations at an integer nominal total.
+For example, $(20.6,12.6,12.6,12.6,11.6)$ sums to 70 and rounds
+to a total of 72. We did not infer search bounds from the default
+arguments or rerun the particle swarm optimizer.
+
+\subsection{Scope and limitations}
+
+At $p_0=.30$ the optimum drops by 5.034443 observations when
+the cap changes from 68 to 69. At $p_0=.50$ the corresponding
+decrease is 8.358496. These are differences between randomized
+optima. Comparing a randomized row directly with an S2 row also
+changes how the error limits are enforced.
+
+Our calculation concerns
+the number of distinct preassigned analysis calendars required
+to attain a constrained optimum. We make no priority claim.
+Changing the future observation times in response to the outcomes,
+allowing early rejection, or removing the cap would require a
+different analysis.
+
+All displayed attaining schedules have a first cohort of at
+least ten, later cohorts of at least one, and cutoff increments
+between zero and the corresponding cohort size. Imposing those
+additional restrictions on the four randomized problems leaves
+their optima unchanged because the existing witnesses remain feasible.
+
+A design authority could require each drawn procedure to meet
+both limits on its own. Under that constraint, averaging feasible
+expected sizes cannot improve on the best individual feasible
+procedure. This is especially relevant for the rare second row
+at \case{.30}{69}, whose conditional null rejection probability
+is about $.1287$.
+
+\newpage
+\section*{Computational record}
+
+The \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/problems/09-five-stage-designs}{project repository}
+contains the scripts, expected output and a reproduction guide.
+An earlier public copy of the two searches is in \prj.
+All analysis inputs are mathematical parameters or schedules
+printed here. There are no participant records.
+
+The candidate schedules arose from numerical searches alternating
+between penalized minimization and a linear program over the
+schedules found so far. Discovery and verification are separate.
+The verification uses only the listed integer times and cutoffs.
+Table~\ref{tab:main} and the rounded weights play no role as inputs.
+
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item \texttt{mixture.py} constructs rational weights and multipliers,
+checks strict decisions and searches for every attaining calendar.
+Its \texttt{--scan} option supplies lower multipliers and an upper
+threshold for \texttt{mixture\_scan.cpp}.
+\item \texttt{mixture\_scan.cpp} visits all five-look calendars.
+It uses the same supporting plane and a different arithmetic
+representation. It checks coverage independently of prefix pruning.
+\item \texttt{calendar\_checks.py} evaluates the schedules again by
+conditional one-observation recursion, computes the deterministic
+bounds and verifies the perturbation radii and edge weights.
+\end{itemize}
+
+\section*{Disclosure}
+
+AI agents developed the arguments, performed literature and source
+checks, wrote and executed the software, and drafted the manuscript
+and figures. These are internal checks. Human authorship, verification
+of the proof and approval for submission remain open.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\bibitem{Chen}
+P.-Y. Chen, X. Fang, R.-B. Chen, S. Zhou, J. J. Lee and W. K. Wong.
+Swarm-based search procedure for finding optimal multi-stage designs
+for phase II clinical trials. \emph{J. Comput. Graph. Statist.}
+35 (2026), 1291--1304. \doi{10.1080/10618600.2025.2612633}.
+
+\bibitem{Data}
+P.-Y. Chen, X. Fang, R.-B. Chen, S. Zhou, J. J. Lee and W. K. Wong.
+Supplementary material and software for \cite{Chen}. Figshare,
+version 1, 2026. \doi{10.6084/m9.figshare.31062046.v1}.
+
+\bibitem{Hutson}
+A. D. Hutson. Optimizing one-sample tests for proportions in single-
+and two-stage oncology trials. \emph{Cancers} 17 (2025), 2570.
+\doi{10.3390/cancers17152570}.
+
+\bibitem{Law}
+M. Law, M. J. Grayling and A. P. Mander. A stochastically curtailed
+single-arm phase II trial design for binary outcomes.
+\emph{J. Biopharm. Statist.} 32 (2022), 671--691.
+\doi{10.1080/10543406.2021.2009498}.
+
+\bibitem{NP}
+J. Neyman and E. S. Pearson. On the problem of the most efficient
+tests of statistical hypotheses. \emph{Philos. Trans. Roy. Soc.
+London Ser. A} 231 (1933), 289--337. \doi{10.1098/rsta.1933.0009}.
+
+\bibitem{Simon}
+R. Simon. Optimal two-stage designs for phase II clinical trials.
+\emph{Control. Clin. Trials} 10 (1989), 1--10.
+\doi{10.1016/0197-2456(89)90015-9}.
+\end{thebibliography}
+\endgroup
+\end{document}

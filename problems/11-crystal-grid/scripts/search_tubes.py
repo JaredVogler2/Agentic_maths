@@ -45,7 +45,7 @@ def types(d):
 def pack(d):
  v=np.dot(d,d)
  return np.array([-.25 if v in (5,6) else 0,0,{3:1.5,4:1,5:1}.get(v,0),0,0,{2:-.625,6:-.5}.get(v,0)])*orbits(d)/m
-def mats(R):
+def mats(R,corner=False):
  D=list(cwr(range(R+1),3))
  U=[]; names=[];ns=0
  for i,d in enumerate(D):
@@ -59,6 +59,13 @@ def mats(R):
   names.append(name)
   U.append(a)
  add("pack", -np.array(list(map(pack,D))))
+ if corner:
+  # Negative one half of the oxygen-centered inequality in SLABS.md.
+  B=np.zeros_like(U[-1])
+  for d,k,w in [((0,0,2),2,-3),((2,2,2),2,-.5),((0,0,4),5,3),
+                ((0,2,2),5,15),((2,2,4),5,3)]:
+   B[D.index(d),k]=w
+  add("corner",B)
  if R>=4:
   A=np.zeros_like(U[-1])
   A[0,[0,3,5]]=1;A[D.index((0,0,4)),[0,3,5]]=-1
@@ -78,8 +85,8 @@ def asmat(x):
  r=np.zeros(x.shape[:-1]+(3,3))
  r[...,p,q]=r[...,q,p]=x
  return r
-def solve(R,N,X=None,anchor_slack=0.14,wave_slack=0.028,path=None):
- D,U,names,ns=mats(R)
+def solve(R,N,X=None,anchor_slack=0.14,wave_slack=0.028,path=None,corner=False):
+ D,U,names,ns=mats(R,corner)
  if X is None:
   X=np.array(list(cwr(range(N//2+1),3)))*2*pi/N
   X=X[np.sum(abs(X*4/pi-np.rint(X*4/pi))>1e-8,axis=1)<=1]
@@ -118,7 +125,7 @@ def solve(R,N,X=None,anchor_slack=0.14,wave_slack=0.028,path=None):
  hmat=(np.einsum('ij,kjl->ilk',T,U)*np.sqrt(m)[None,:,None])[:,pmap,:].reshape(-1,len(U))
  rhs2=(BQ*np.sqrt(m))[:,pmap].ravel()
  H=sp.vstack([sp.csc_matrix(lhs.reshape(-1,len(U))),-sp.eye(ns,len(U)),sp.csc_matrix(hmat)],format='csc')
- Y=np.r_[rhs.ravel(),np.full(ns,-.000002),rhs2]
+ Y=np.r_[rhs.ravel(),np.full(ns,-.000003 if corner else -.000002),rhs2]
  cones=[cb.ZeroConeT(rhs.size),cb.NonnegativeConeT(ns)]+[cb.PSDTriangleConeT(3) for _ in RQ]
  opt=cb.DefaultSettings();opt.verbose=False;opt.max_threads=1
  opt.tol_gap_rel=1e-8;opt.tol_gap_abs=1e-8;opt.tol_feas=1e-8
@@ -130,11 +137,12 @@ def solve(R,N,X=None,anchor_slack=0.14,wave_slack=0.028,path=None):
  print("margin",s[names.index('margin')],"pack",s[names.index('pack')])
  V=np.einsum('i,ijk->jk',s,U)
  # Choose independent columns among weights away from a sign boundary.
- idx=[i for i,n in enumerate(names) if n not in ('pack','margin') and (i>=ns or s[i]>.0001)]
+ idx=[i for i,n in enumerate(names) if n not in ('pack','margin','corner') and (i>=ns or s[i]>.0001)]
  _,_,piv=qr(lhs[:,idx],pivoting=True,mode="economic")
  pivots=[(list(map(tuple,D)).index(names[idx[i]][0]),names[idx[i]][1]) for i in piv[:33]]
  with open(sys.argv[1] if path is None else path,'w') as f:
-  json.dump(dict(packing=float(s[names.index("pack")]),pivots=pivots,weights=V.tolist()),f)
+  extra=dict(corner=float(s[names.index("corner")])) if corner else {}
+  json.dump(dict(**extra,packing=float(s[names.index("pack")]),pivots=pivots,weights=V.tolist()),f)
   f.write('\n')
 
 if __name__=='__main__':

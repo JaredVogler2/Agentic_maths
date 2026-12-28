@@ -12,9 +12,15 @@ Does the proposed lower bound on disjoint resonant hexagons hold beyond the know
 
 ## Next test
 
-For the (2,1) and (3,1) constructions, search for a proof using the lengths of the eligible paths in the [parent test](CHIRAL.md#keeping-the-path-lengths). For arbitrary fullerenes, seek two disjoint face covers with combined size at most ⌊2v/5 + 4⌋. For frequency two, test whether there is always an admissible partial matching with exactly twelve unmatched parent vertices and enough untouched hexagons to meet the target outside the known exception. Independent generator checks at 128 and 130 and a general census at 132 remain pending.
+Determine whether every fullerene has a perfect matching with no two opposite edges on any hexagon. Even [weaker bounds on their count](RUNS.md) would suffice for three families. For arbitrary fullerenes, seek two disjoint face covers with combined size at most ⌊2v/5 + 4⌋. For frequency two, test whether there is always an admissible partial matching with exactly twelve unmatched parent vertices and enough untouched hexagons to meet the target outside the known exception. Independent generator checks at 128 and 130 and a general census at 132 remain pending.
 
 ## Progress log
+
+### 2026-12-28 UTC · A matching count for three constructions
+
+For a matching of an N-vertex parent, let o count hexagons with two opposite edges in the matching. Put D = N/2 − 6 − o. The [run argument](RUNS.md) gives D midpoint hexagons for straight frequency two, at least N/2 + ⌈D/2⌉ hexagons for (2,1) and at least N + D for (3,1). A parent Clar cover of size c also ensures a choice with D ≥ 3c−6. [All three constructions meet the target](RUNS.md#three-more-constructions-after-any-large-chiral-grid) when the parent comes from any (k,1) construction with k ≥ 4. [A corner coloring](RUNS.md) gives the same conclusion after a (3,1) step and guarantees o = 0 on the (3,1), (6,1) and (9,1) outputs themselves.
+
+The [search](scripts/no_opposites.cpp) found a matching with o = 0 on [all 1,456,598 generated parents through order 100](results/no_opposites.txt), sufficient for both chiral children at every tested order and for straight frequency two from parent order 40. A [separate child check](results/check_runs.txt) through parent order 54 also tested 1,756 matchings with o > 0. The general existence of matchings with o = 0 and the priority of these results remain open here.
 
 ### 2026-12-28 · Chiral triangular grids
 

@@ -1,8 +1,8 @@
 # Neural operators on real systems
 
-[All problems](../README.md) · [Progress log](#progress-log) · [Sources](SOURCES.md) · [Original lead SC-06](../../publication_scout/LITERATURE/CODEX_SCOUT_2026-10-03.md#L105)
+[Manuscript](selection.pdf) · [LaTeX](selection.tex) · [Verification guide](REVIEW.md) · [All problems](../README.md) · [Progress log](#progress-log) · [Sources](SOURCES.md) · [Original lead SC-06](../../publication_scout/LITERATURE/CODEX_SCOUT_2026-10-03.md#L105)
 
-**Neural operators and physical simulation** · Computational follow-up · 28 December 2026
+**Neural operators and physical simulation** · Manuscript for review · 28 December 2026
 
 ## Research question
 
@@ -12,9 +12,17 @@ Can a score computed in simulation select a model that performs well on real mea
 
 ## Next test
 
-Compare the [finite game](UNCERTAINTY.md) with prior work on interval regret. Use paired runs to constrain joint score errors. Freeze the rule and obtain both simulation-test and real-test RMSE for additional systems. Compare against deterministic selection and prediction averaging separately.
+Check the [shorter game and row-polytope extension](selection.pdf) against prior work on randomized regret. Use paired runs to constrain joint score errors. Freeze the rule and obtain both simulation-test and real-test RMSE for additional systems. Compare against deterministic selection and prediction averaging separately.
 
 ## Progress log
+
+### 2026-12-28 UTC · When do interval endpoints suffice?
+
+The [eight-page draft](selection.pdf) proves that two extreme tables suffice for two models. With just two systems and three models, testing every endpoint can predict a strict advantage that vanishes inside a single arbitrarily narrow interval. Each system's ranking stays fixed throughout. The result isolates the smallest dimensions where this failure is possible.
+
+The new bound of **nm(3m−1)/2 payoff rows** improves the earlier 4nm² bound. In the fine-tuned 1.5% test the number of distinct rows falls from 166 to 96 with the same exact value. We also give a linear program for joint score constraints within each system. In one example a common scale factor gives an advantage of 7/15. Allowing the scores to vary separately over the same ranges changes the value to −5/46.
+
+All [100 scores](results/panel.csv) agreed with Table 1 of RealPDEBench and the pinned JSON. The [new implementation](scripts/reduced.py) checked all 17 certificates and 1,200 synthetic examples. See the [log](results/reduced.txt) and [review guide](REVIEW.md). Human review, novelty and generalization to unseen systems remain open.
 
 ### 2026-12-28 UTC · How much score error can the advantage withstand?
 
