@@ -1,6 +1,23 @@
 # Related work and unresolved comparisons
 
-[Review guide](README.md) · 2026-12-27 UTC
+[Review guide](README.md) · 2026-12-28 UTC
+
+## 28 December 2026 · What would count as an advance?
+
+The [phylogenetic source audit](../08-six-state-phylogenies/SOURCES.md) checks three full texts, records the v1 definitions and separates the known snowflake obstruction and cherry extension from the proposed equitable load theorem. Bounded conflict degree is ruled out in the manuscript only under linkage at every adjacent pair. The closure question needs confirmation of the intended inference rule. Compare the original unrestricted four-character proof before claiming a new reconstruction method.
+
+Four additional SciSpace searches returned 20 records apiece, including possible overlap. The comparisons below use titles and selected abstract excerpts. They are leads for review, with no conclusion about priority.
+
+- What bounds on the Clar number of (k,0) Goldberg–Coxeter fullerenes are known from triangular subdivisions, leapfrog and chamfering transformations?
+- Which papers compute the Clar number of fullerenes via two disjoint face covers or partial two-colorings of the dual triangulation?
+- Which methods certify a global minimum for discretized strontium titanate in periodic supercells using Ewald interaction and a Fourier lower bound?
+- What are the methods of reconstructing contingency tables from rounded reporting odds ratios and proportional reporting ratios for FAERS studies?
+
+- **12.** [Fowler and Pisanski](https://scispace.com/papers/leapfrog-transformations-and-polyhedra-of-clar-type-45k5fqseyx?utm_source=chatgpt&utm_medium=tool) discuss exact single face covers in the context of leapfrogs. Compare this with the [new identity](../12-fullerene-clar-bound/FACE_COVERS.md), where two disjoint sets each cover all vertices and overlap within each set is allowed. Check for equivalent planar formulations in [Bérczi-Kovács and Bernáth](https://scispace.com/papers/the-complexity-of-the-clar-number-problem-and-an-exact-2d7srx61w8?utm_source=chatgpt&utm_medium=tool) and compare [Hartung’s chain decompositions](https://scispace.com/papers/the-clar-structure-of-fullerenes-3adt4jwbjf?utm_source=chatgpt&utm_medium=tool) with the [triangular templates](../12-fullerene-clar-bound/REFINEMENTS.md). [Montoya and Cadavid](https://scispace.com/papers/computing-the-clar-number-of-nanotubes-and-other-fullerenes-2g0xxgj1ex?utm_source=chatgpt&utm_medium=tool) describe an algorithm for nanotubes. The specific [family result](../12-fullerene-clar-bound/RINGS.md) supplies explicit witnesses. We make no claim for first computability or for the leapfrog method.
+- **11.** [Bandegi and Shirokoff](https://scispace.com/papers/approximate-global-minimizers-to-pairwise-interaction-4tstx4isy3?utm_source=chatgpt&utm_medium=tool) address nonlocal pairwise interactions via convex relaxation of autocorrelations. That approach is relevant to the positive matrix comparison. The specific [certificate](../11-crystal-grid/TUBES.md) combines a three-species periodic energy, a short-range packing inequality and continuous frequency lines. Comparison requires aligned conventions for exclusions, image sums and the zero mode. Further work should check generalizations of earlier charge-ordering and autocorrelation methods.
+- **03.** [Veroniki, Pavlides and Patsopoulos](https://scispace.com/papers/reconstructing-2-x-2-contingency-tables-from-odds-ratios-so6rmdlpbb?utm_source=chatgpt&utm_medium=tool) discuss reconstruction from odds ratios, log standard errors and supplied sample sizes. The [present calculation](../03-faers-counting-units/DENOMINATORS.md) uses several rounded statistics across rows to constrain unknown shared margins. [Canida and Ihrie](https://scispace.com/papers/openebgm-an-r-implementation-of-the-gamma-poisson-shrinker-2yxecerqoa?utm_source=chatgpt&utm_medium=tool) distinguish an empirical Bayes model from an unadjusted reporting ratio. The printed equation in this case is essential to the result. Check real computation code before attempting to extend the audit to other EBGM columns.
+
+## Earlier screening · 27 December 2026
 
 This is a targeted SciSpace search of titles and available abstracts. Each of the four questions returned 20 records. Ten were selected for relevance to the claims or methods. Search wording and links are preserved below. Index metadata may refer to preprints or multiple versions. Check the original texts, later versions and citing papers before claiming novelty. No patent database search, freedom-to-operate assessment or systematic review has been completed.
 

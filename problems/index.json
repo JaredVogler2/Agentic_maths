@@ -1,5 +1,5 @@
 {
-  "reviewed_utc": "2026-12-27",
+  "reviewed_utc": "2026-12-28",
   "snapshot": {
     "Agentic_maths": "9887b614dba0f40113fe9388e6f397be1b55b91a",
     "Agentic_solvers": "7513bd71c74510613c01542546aeb055fad6b7f1"
@@ -12,9 +12,9 @@
       "question": "Do fresh shelf-life samples change the trained ordering policy?",
       "origin": "PS-L064",
       "review_type": "computational follow-up",
-      "update": "216 archived means matched. Corrected sampling lowered held-out cost in 86 of 108 paired runs",
-      "status": "Validate external seeds",
-      "next_test": "Repeat with new evaluation batches and more training seeds. Check stability by cost regime and compare both versions with the same external baseline.",
+      "update": "The repair lowered average cost in 30 of 36 settings. Nine improved in all six new comparisons",
+      "status": "Compare an external baseline",
+      "next_test": "Compare both versions with a common external policy under independent paths. Identify the settings where retraining reverses the result.",
       "sources": [
         "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L064_platelet-inventory-mdp-exact/STATUS.md",
         "https://github.com/INFORMSJoC/2023.0245/blob/b9c4b01ccfda3b0832c6741fe824b3c580edf3b1/src/m%20%3D%208/ADP.py#L114-L154",
@@ -29,7 +29,9 @@
         "problems/01-platelet-inventory/results/grid_400.csv",
         "problems/01-platelet-inventory/results/one_day.csv",
         "problems/01-platelet-inventory/results/summary.txt",
-        "problems/01-platelet-inventory/results/trained.csv"
+        "problems/01-platelet-inventory/results/trained.csv",
+        "problems/01-platelet-inventory/results/batch_check.txt",
+        "problems/01-platelet-inventory/results/new_batches.csv"
       ],
       "details": "problems/01-platelet-inventory/README.md",
       "literature": "problems/01-platelet-inventory/SOURCES.md",
@@ -40,7 +42,9 @@
         "problems/01-platelet-inventory/scripts/one_day.py",
         "problems/01-platelet-inventory/scripts/rollout.cpp",
         "problems/01-platelet-inventory/scripts/summarize_grid.py",
-        "problems/01-platelet-inventory/scripts/train_m8.py"
+        "problems/01-platelet-inventory/scripts/train_m8.py",
+        "problems/01-platelet-inventory/scripts/check_batches.py",
+        "problems/01-platelet-inventory/scripts/new_batches.py"
       ],
       "reproduction": "problems/01-platelet-inventory/REPRODUCE.md",
       "progress": [
@@ -53,6 +57,12 @@
           "date": "2026-12-27",
           "stage": "follow-up",
           "summary": "216 archived means matched. Corrected sampling lowered held-out cost in 86 of 108 paired runs"
+        },
+        {
+          "date": "2026-12-28",
+          "stage": "Three new training streams and two held-out batches",
+          "summary": "The repair lowered average cost in 30 of 36 settings. Nine improved in all six new comparisons",
+          "commit": "1ad7a25a62dc068b8060199f842b1116efb43717"
         }
       ]
     },
@@ -62,9 +72,9 @@
       "question": "Can glass models generalize to unseen alloy systems?",
       "origin": "external",
       "review_type": "computational follow-up",
-      "update": "120 fits. ExtraTrees led the MLP on all nine disjoint comparisons",
-      "status": "Test CrabNet",
-      "next_test": "Refit the published attention model on disjoint element systems with nested tuning. Compare against the tree baseline and hold out whole systems when estimating uncertainty.",
+      "update": "ExtraTrees led the neural network under all three threshold rules on all three partitions, even with equal weight per system within class",
+      "status": "Refit a composition model",
+      "next_test": "Repeat the same nested selection for CrabNet with a fixed training budget. Estimate variation across independent system samples.",
       "sources": [
         "https://scispace.com/papers/efficient-learning-strategy-for-predicting-glass-forming-3xb35g2d21?utm_source=chatgpt&utm_medium=tool",
         "https://github.com/anthony-wang/CrabNet/tree/457b4d4835737ecbe4dd33e53174bd818bd82143/publication_predictions",
@@ -73,7 +83,8 @@
       "outputs": [
         "problems/02-metallic-glass/results/glass.txt",
         "problems/02-metallic-glass/results/glass_baseline.txt",
-        "problems/02-metallic-glass/results/glass_models.txt"
+        "problems/02-metallic-glass/results/glass_models.txt",
+        "problems/02-metallic-glass/results/system_weight.csv"
       ],
       "details": "problems/02-metallic-glass/README.md",
       "literature": "problems/02-metallic-glass/SOURCES.md",
@@ -81,7 +92,8 @@
         "problems/02-metallic-glass/scripts/glass.py",
         "problems/02-metallic-glass/scripts/glass_baseline.py",
         "problems/02-metallic-glass/scripts/glass_folds.py",
-        "problems/02-metallic-glass/scripts/glass_models.py"
+        "problems/02-metallic-glass/scripts/glass_models.py",
+        "problems/02-metallic-glass/scripts/system_weight.py"
       ],
       "reproduction": "problems/02-metallic-glass/REPRODUCE.md",
       "progress": [
@@ -94,6 +106,12 @@
           "date": "2026-12-27",
           "stage": "follow-up",
           "summary": "120 fits. ExtraTrees led the MLP on all nine disjoint comparisons"
+        },
+        {
+          "date": "2026-12-28",
+          "stage": "Tuning thresholds without using the outer test folds",
+          "summary": "ExtraTrees led the neural network under all three threshold rules on all three partitions, even with equal weight per system within class",
+          "commit": "1ad7a25a62dc068b8060199f842b1116efb43717"
         }
       ]
     },
@@ -103,25 +121,29 @@
       "question": "Can published ratios identify what was counted?",
       "origin": "PS-L068",
       "review_type": "computational follow-up",
-      "update": "No common integer total fits five rows at N = 7,037,004 under the tested assumptions",
-      "status": "Audit extraction",
-      "next_test": "Recheck the original first two rows, rounding precision, adjustments and population definitions. Then test on independently labelled studies.",
+      "update": "All 50 main-table rows admit 1,048 margin pairs with totals near 19.7 million under a four-statistic rounding model",
+      "status": "Verify counting units",
+      "next_test": "Obtain the analysis definitions and labelled tables with known margins. Test sensitivity to precision, rounding conventions and alternative counting units.",
       "sources": [
         "https://scispace.com/papers/how-reproducible-and-how-robust-are-published-faers-8rrz019iifpj?utm_source=chatgpt&utm_medium=tool",
         "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L068_faers-disproportionality-reproducibility-audit/STATUS.md",
         "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L068_faers-disproportionality-reproducibility-audit/findings/F07_m5-internal-consistency/FINDING.md",
         "https://pubmed.ncbi.nlm.nih.gov/40773444/",
-        "https://pubmed.ncbi.nlm.nih.gov/40008128/"
+        "https://pubmed.ncbi.nlm.nih.gov/40008128/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11851071/",
+        "https://doi.org/10.3389/fphar.2025.1436183"
       ],
       "outputs": [
         "problems/03-faers-counting-units/results/margins.txt",
-        "problems/03-faers-counting-units/results/integer_margins.txt"
+        "problems/03-faers-counting-units/results/integer_margins.txt",
+        "problems/03-faers-counting-units/results/denominators.txt"
       ],
       "details": "problems/03-faers-counting-units/README.md",
       "literature": "problems/03-faers-counting-units/SOURCES.md",
       "scripts": [
         "problems/03-faers-counting-units/scripts/margins.py",
-        "problems/03-faers-counting-units/scripts/integer_margins.py"
+        "problems/03-faers-counting-units/scripts/integer_margins.py",
+        "problems/03-faers-counting-units/scripts/denominators.py"
       ],
       "reproduction": "problems/03-faers-counting-units/REPRODUCE.md",
       "progress": [
@@ -134,8 +156,18 @@
           "date": "2026-12-27",
           "stage": "follow-up",
           "summary": "No common integer total fits five rows at N = 7,037,004 under the tested assumptions"
+        },
+        {
+          "date": "2026-12-28",
+          "stage": "Reconstructing common margins from every printed row",
+          "summary": "All 50 main-table rows admit 1,048 margin pairs with totals near 19.7 million under a four-statistic rounding model",
+          "commit": "1ad7a25a62dc068b8060199f842b1116efb43717"
         }
-      ]
+      ],
+      "proof_notes": [
+        "problems/03-faers-counting-units/DENOMINATORS.md"
+      ],
+      "latest_proof": "problems/03-faers-counting-units/DENOMINATORS.md"
     },
     {
       "key": "freesolv",
@@ -143,9 +175,9 @@
       "question": "How much does uncertainty metadata change a chemistry benchmark?",
       "origin": "external",
       "review_type": "computational follow-up",
-      "update": "Ranking flipped with weighting across 640 compounds",
-      "status": "Resolve 105 records",
-      "next_test": "Verify the remaining 105 nonmodal uncertainties against the four source groups, then repeat with an independent model family.",
+      "update": "Three individual weight changes reverse the paired ranking. It survives all 16 whole-source choices",
+      "status": "Check the most influential records",
+      "next_test": "Trace the three witness records to their experimental sources and determine which uncertainties have independent support.",
       "sources": [
         "https://scispace.com/papers/freesolv-a-database-of-experimental-and-calculated-hydration-f2z0kn89zl?utm_source=chatgpt&utm_medium=tool",
         "https://scispace.com/papers/approaches-for-calculating-solvation-free-energies-and-2jftdr0p2l?utm_source=chatgpt&utm_medium=tool",
@@ -153,13 +185,15 @@
       ],
       "outputs": [
         "problems/04-freesolv-uncertainty/results/freesolv.txt",
-        "problems/04-freesolv-uncertainty/results/freesolv_history.txt"
+        "problems/04-freesolv-uncertainty/results/freesolv_history.txt",
+        "problems/04-freesolv-uncertainty/results/weight_extremes.txt"
       ],
       "details": "problems/04-freesolv-uncertainty/README.md",
       "literature": "problems/04-freesolv-uncertainty/SOURCES.md",
       "scripts": [
         "problems/04-freesolv-uncertainty/scripts/freesolv.py",
-        "problems/04-freesolv-uncertainty/scripts/freesolv_history.py"
+        "problems/04-freesolv-uncertainty/scripts/freesolv_history.py",
+        "problems/04-freesolv-uncertainty/scripts/weight_extremes.py"
       ],
       "reproduction": "problems/04-freesolv-uncertainty/REPRODUCE.md",
       "progress": [
@@ -172,6 +206,12 @@
           "date": "2026-12-27",
           "stage": "follow-up",
           "summary": "Ranking flipped with weighting across 640 compounds"
+        },
+        {
+          "date": "2026-12-28",
+          "stage": "How few uncertainty changes can reverse the ranking?",
+          "summary": "Three individual weight changes reverse the paired ranking. It survives all 16 whole-source choices",
+          "commit": "1ad7a25a62dc068b8060199f842b1116efb43717"
         }
       ]
     },
@@ -181,22 +221,24 @@
       "question": "How many splits are enough to select a classifier?",
       "origin": "external",
       "review_type": "computational follow-up",
-      "update": "Three fixed splits beat adaptive stopping in 95 of 100 reorderings",
-      "status": "Match compute",
-      "next_test": "Compare at equal average cost on new nested validation splits and verify whether requiring two initial observations helps.",
+      "update": "At 336 evaluations of seven classifiers each, fixed three-split selection had the lowest average loss among the tested rules",
+      "status": "Measure elapsed training time",
+      "next_test": "Replicate on new tasks with separate evaluation samples and recorded runtimes. Compare cost-aware allocation with a fixed runtime budget.",
       "sources": [
         "https://scispace.com/papers/bake-off-redux-a-review-and-experimental-evaluation-of-x2n82tkl?utm_source=chatgpt&utm_medium=tool",
         "https://github.com/time-series-machine-learning/tsml-eval/tree/c3eeddb10224710d30cf511c24b3863881f39e7a/results/classification/Univariate"
       ],
       "outputs": [
         "problems/05-classifier-selection/results/timeseries.txt",
-        "problems/05-classifier-selection/results/stopping.txt"
+        "problems/05-classifier-selection/results/stopping.txt",
+        "problems/05-classifier-selection/results/equal_budget.csv"
       ],
       "details": "problems/05-classifier-selection/README.md",
       "literature": "problems/05-classifier-selection/SOURCES.md",
       "scripts": [
         "problems/05-classifier-selection/scripts/timeseries.py",
-        "problems/05-classifier-selection/scripts/stopping.py"
+        "problems/05-classifier-selection/scripts/stopping.py",
+        "problems/05-classifier-selection/scripts/equal_budget.py"
       ],
       "reproduction": "problems/05-classifier-selection/REPRODUCE.md",
       "progress": [
@@ -209,6 +251,12 @@
           "date": "2026-12-27",
           "stage": "follow-up",
           "summary": "Three fixed splits beat adaptive stopping in 95 of 100 reorderings"
+        },
+        {
+          "date": "2026-12-28",
+          "stage": "Equal evaluation budgets across 112 tasks",
+          "summary": "At 336 evaluations of seven classifiers each, fixed three-split selection had the lowest average loss among the tested rules",
+          "commit": "1ad7a25a62dc068b8060199f842b1116efb43717"
         }
       ]
     },
@@ -218,26 +266,29 @@
       "question": "Are scheduling times comparable?",
       "origin": "SC-10",
       "review_type": "computational follow-up",
-      "update": "150-task schedule attains 195.12 minutes under explicit rules",
-      "status": "Confirm semantics",
-      "next_test": "Reconcile the original resource model and units with the W006 capacity bound, then check timestamped assignments under those rules.",
+      "update": "Of 30 successful solver rows, only the 150-task factory violates the tested capacity bound under the stated assumptions",
+      "status": "Check solver conventions",
+      "next_test": "Confirm units, capacity and skill semantics against the code that produced the results. Test precedence and shift calendars where the bound is inconclusive.",
       "sources": [
         "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/LITERATURE/CODEX_SCOUT_2026-10-03.md#L169",
         "https://scispace.com/papers/an-expert-informed-multi-scale-synthetic-benchmark-dataset-kcv52leep5f6?utm_source=chatgpt&utm_medium=tool",
         "https://github.com/aftab-fr/carm-plus-dataset/tree/0f821688f5067e7fa55d26167d9b110803c048bc/data",
         "https://github.com/aftab-fr/carm-plus-dataset/blob/0f821688f5067e7fa55d26167d9b110803c048bc/data/scenarios/tiny/tiny_assembly_demo.json#L17-L19",
-        "https://github.com/aftab-fr/carm-plus-dataset/blob/0f821688f5067e7fa55d26167d9b110803c048bc/data/results/per_scenario_results.csv#L5-L7"
+        "https://github.com/aftab-fr/carm-plus-dataset/blob/0f821688f5067e7fa55d26167d9b110803c048bc/data/results/per_scenario_results.csv#L5-L7",
+        "https://github.com/aftab-fr/carm-plus-dataset/blob/0f821688f5067e7fa55d26167d9b110803c048bc/code/calendar_maxplus/cmpl/scenarios.py"
       ],
       "outputs": [
         "problems/06-scheduling-durations/results/schedule_results.txt",
         "problems/06-scheduling-durations/results/factory_check.txt",
-        "problems/06-scheduling-durations/results/factory_schedule.csv"
+        "problems/06-scheduling-durations/results/factory_schedule.csv",
+        "problems/06-scheduling-durations/results/team_bounds.csv"
       ],
       "details": "problems/06-scheduling-durations/README.md",
       "literature": "problems/06-scheduling-durations/SOURCES.md",
       "scripts": [
         "problems/06-scheduling-durations/scripts/check_schedule.py",
-        "problems/06-scheduling-durations/scripts/schedule_certificate.py"
+        "problems/06-scheduling-durations/scripts/schedule_certificate.py",
+        "problems/06-scheduling-durations/scripts/team_bounds.py"
       ],
       "reproduction": "problems/06-scheduling-durations/REPRODUCE.md",
       "progress": [
@@ -250,6 +301,12 @@
           "date": "2026-12-27",
           "stage": "follow-up",
           "summary": "150-task schedule attains 195.12 minutes under explicit rules"
+        },
+        {
+          "date": "2026-12-28",
+          "stage": "Capacity certificates for every scenario",
+          "summary": "Of 30 successful solver rows, only the 150-task factory violates the tested capacity bound under the stated assumptions",
+          "commit": "1ad7a25a62dc068b8060199f842b1116efb43717"
         }
       ]
     },
@@ -259,24 +316,27 @@
       "question": "Do battery results depend on the end of the week?",
       "origin": "SC-03",
       "review_type": "computational follow-up",
-      "update": "W7 loss persisted across the equal-charge extension range",
-      "status": "Re-optimize",
-      "next_test": "Impose the common terminal charge during optimization and compare against continuous multiweek dispatch with the same forecast information.",
+      "update": "W7 still loses at least $2,662 across three panels with arbitrary continuation prices from zero to twice each closing price",
+      "status": "Optimize the original dispatch",
+      "next_test": "Recover the archived inputs and solve the weeks with a shared terminal constraint inside dispatch. Compare with a continuous multiweek run.",
       "sources": [
         "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/LITERATURE/CODEX_SCOUT_2026-10-03.md#L57-L71",
         "https://scispace.com/papers/terminal-energy-valuation-and-end-of-horizon-effects-in-igjl6zy93upw?utm_source=chatgpt&utm_medium=tool",
         "https://github.com/karthikmattu06-hue/ercot-rtcb-bench/tree/8eb6c343340184bdd5d0491e9d47d3cf1310a32c/data/audit",
-        "https://github.com/karthikmattu06-hue/ercot-rtcb-bench/blob/8eb6c343340184bdd5d0491e9d47d3cf1310a32c/docs/decisions/0018-fern-sensitivity-corrections.md"
+        "https://github.com/karthikmattu06-hue/ercot-rtcb-bench/blob/8eb6c343340184bdd5d0491e9d47d3cf1310a32c/docs/decisions/0018-fern-sensitivity-corrections.md",
+        "https://doi.org/10.5281/zenodo.21178739"
       ],
       "outputs": [
         "problems/07-battery-terminal-value/results/battery_results.txt",
-        "problems/07-battery-terminal-value/results/terminal_extension.txt"
+        "problems/07-battery-terminal-value/results/terminal_extension.txt",
+        "problems/07-battery-terminal-value/results/variable_prices.txt"
       ],
       "details": "problems/07-battery-terminal-value/README.md",
       "literature": "problems/07-battery-terminal-value/SOURCES.md",
       "scripts": [
         "problems/07-battery-terminal-value/scripts/check_battery.py",
-        "problems/07-battery-terminal-value/scripts/terminal_extension.py"
+        "problems/07-battery-terminal-value/scripts/terminal_extension.py",
+        "problems/07-battery-terminal-value/scripts/variable_prices.py"
       ],
       "reproduction": "problems/07-battery-terminal-value/REPRODUCE.md",
       "progress": [
@@ -289,17 +349,27 @@
           "date": "2026-12-27",
           "stage": "follow-up",
           "summary": "W7 loss persisted across the equal-charge extension range"
+        },
+        {
+          "date": "2026-12-28",
+          "stage": "Variable continuation prices and a common terminal charge",
+          "summary": "W7 still loses at least $2,662 across three panels with arbitrary continuation prices from zero to twice each closing price",
+          "commit": "1ad7a25a62dc068b8060199f842b1116efb43717"
         }
-      ]
+      ],
+      "proof_notes": [
+        "problems/07-battery-terminal-value/VARIABLE_PRICES.md"
+      ],
+      "latest_proof": "problems/07-battery-terminal-value/VARIABLE_PRICES.md"
     },
     {
       "key": "trees",
       "topic": "Evolutionary biology",
       "question": "Is 3r+1 the exact threshold for every binary tree to attain the minimum number of convex characters with at most r states each, for r ≥ 4?",
       "origin": "PS-L065",
-      "review_type": "draft manuscript and internal verification",
-      "update": "Proposed nᵣ = 3r+1 for all r ≥ 4, via a construction balancing the state counts for any 4 through n−3 characters",
-      "status": "External review and priority check",
+      "review_type": "manuscript for review",
+      "update": "Proposed exact threshold 3r+1 for r ≥ 4 and logarithmic conflict lower bound for linked quartets. Nine-page manuscript ready for review",
+      "status": "Check proofs and priority",
       "next_test": "Seek an external proof review of Lemma 3 and the separated-cherry reduction. Compare the path construction with earlier four-character proofs and check for newer versions of the conjecture.",
       "sources": [
         "https://scispace.com/papers/an-explicit-o-r-log-r-threshold-for-attaining-the-semple-k5i1j6480ft5?utm_source=chatgpt&utm_medium=tool",
@@ -313,7 +383,9 @@
         "https://scispace.com/papers/defining-binary-phylogenetic-trees-with-minimal-character-6ol1cvd8a1ax?utm_source=chatgpt&utm_medium=tool",
         "https://scispace.com/papers/a-short-proof-of-the-hajnal-szemeredi-theorem-on-equitable-5fmhbo33gw?utm_source=chatgpt&utm_medium=tool",
         "https://scispace.com/papers/every-4-colorable-graph-with-maximum-degree-4-has-an-19u21gl54k?utm_source=chatgpt&utm_medium=tool",
-        "https://arxiv.org/abs/2606.06905v1"
+        "https://arxiv.org/abs/2606.06905v1",
+        "https://arxiv.org/abs/2508.15533v1",
+        "https://arxiv.org/abs/2311.09340v1"
       ],
       "outputs": [
         "problems/08-six-state-phylogenies/results/census.sha256",
@@ -343,7 +415,8 @@
         "problems/08-six-state-phylogenies/results/snowflake.txt",
         "problems/08-six-state-phylogenies/results/three_pairs.csv",
         "problems/08-six-state-phylogenies/results/tree_counts.txt",
-        "problems/08-six-state-phylogenies/results/verified_window.txt"
+        "problems/08-six-state-phylogenies/results/verified_window.txt",
+        "problems/08-six-state-phylogenies/phylogenetics.pdf"
       ],
       "details": "problems/08-six-state-phylogenies/README.md",
       "literature": "problems/08-six-state-phylogenies/SOURCES.md",
@@ -416,6 +489,12 @@
           "stage": "Four characters and the proposed exact threshold",
           "summary": "Proposed nᵣ = 3r+1 for all r ≥ 4, via a construction balancing the state counts for any 4 through n−3 characters",
           "commit": "a94d224bbda11820359ca7b1e26daed3f6d96f47"
+        },
+        {
+          "date": "2026-12-28",
+          "stage": "Equitable construction, worst-case count and linked quartets",
+          "summary": "Proposed exact threshold 3r+1 for r ≥ 4 and logarithmic conflict lower bound for linked quartets. Nine-page manuscript ready for review",
+          "commit": "1ad7a25a62dc068b8060199f842b1116efb43717"
         }
       ],
       "proof": "problems/08-six-state-phylogenies/ARGUMENT.md",
@@ -436,9 +515,12 @@
         "problems/08-six-state-phylogenies/SEVEN_COUNTS.md",
         "problems/08-six-state-phylogenies/SEVEN_TAIL.md",
         "problems/08-six-state-phylogenies/SIX.md",
-        "problems/08-six-state-phylogenies/THREE_PAIRS.md"
+        "problems/08-six-state-phylogenies/THREE_PAIRS.md",
+        "problems/08-six-state-phylogenies/phylogenetics.tex",
+        "problems/08-six-state-phylogenies/QUARTET_CLOSURE.md",
+        "problems/08-six-state-phylogenies/SUBMISSION.md"
       ],
-      "latest_proof": "problems/08-six-state-phylogenies/MANUSCRIPT.md",
+      "latest_proof": "problems/08-six-state-phylogenies/phylogenetics.tex",
       "examples": [
         "problems/08-six-state-phylogenies/examples/equitable_18_r4.json",
         "problems/08-six-state-phylogenies/examples/equitable_18_r5.json"
@@ -544,9 +626,9 @@
       "question": "Can simulated scores pick a real-world model?",
       "origin": "SC-06",
       "review_type": "computational follow-up",
-      "update": "Real-test data identified in all training regimes. Five-system comparison complete",
-      "status": "Get simulation scores",
-      "next_test": "Obtain matched simulation-test predictions for the ten-model panel. Freeze metric choice before looking at real outcomes and compare against the cross-system baseline.",
+      "update": "Randomized selection reduces worst expected excess RMSE on the five known systems after tuning from 15.96% to 12.62%",
+      "status": "Test external systems",
+      "next_test": "Freeze the rule and obtain both simulation-test and real-test RMSE for additional systems. Compare against deterministic selection and prediction averaging separately.",
       "sources": [
         "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/LITERATURE/CODEX_SCOUT_2026-10-03.md#L105-L119",
         "https://scispace.com/papers/realpdebench-a-benchmark-for-complex-physical-systems-with-sws6icl9s40o?utm_source=chatgpt&utm_medium=tool",
@@ -554,12 +636,14 @@
         "https://scispace.com/papers/shared-physics-responses-recover-hidden-rankings-in-neural-2kdjgznlfjqg?utm_source=chatgpt&utm_medium=tool"
       ],
       "outputs": [
-        "problems/10-neural-operator-transfer/results/transfer.txt"
+        "problems/10-neural-operator-transfer/results/transfer.txt",
+        "problems/10-neural-operator-transfer/results/robust.txt"
       ],
       "details": "problems/10-neural-operator-transfer/README.md",
       "literature": "problems/10-neural-operator-transfer/SOURCES.md",
       "scripts": [
-        "problems/10-neural-operator-transfer/scripts/transfer.py"
+        "problems/10-neural-operator-transfer/scripts/transfer.py",
+        "problems/10-neural-operator-transfer/scripts/robust.py"
       ],
       "reproduction": null,
       "progress": [
@@ -572,6 +656,12 @@
           "date": "2026-12-27",
           "stage": "follow-up",
           "summary": "Real-test data identified in all training regimes. Five-system comparison complete"
+        },
+        {
+          "date": "2026-12-28",
+          "stage": "Minimax selection over five measured systems",
+          "summary": "Randomized selection reduces worst expected excess RMSE on the five known systems after tuning from 15.96% to 12.62%",
+          "commit": "1ad7a25a62dc068b8060199f842b1116efb43717"
         }
       ]
     },
@@ -580,10 +670,10 @@
       "topic": "Solid-state chemistry",
       "question": "What global and local stability guarantees hold for the fixed periodic SrTiO₃ model beyond finite grids?",
       "origin": "PS-L081",
-      "review_type": "draft manuscript and internal verification",
-      "update": "Proposed sharp exchange cost of 35.110124948… eV per pair, plus a boundary penalty, with oxygen and cation sites fixed",
-      "status": "Review the sharp cost and mixed defects",
-      "next_test": "Check the translated lattice proof against the full polarization literature. Continue the independent Hessian review and seek a bound allowing unrestricted simultaneous changes of both sublattices, modulo translation.",
+      "review_type": "manuscript for review",
+      "update": "Gap above 0.043 eV per cell on every 8 × 8 × 4r grid with integer r ≥ 2, allowing all species to move",
+      "status": "Extend to arbitrary periods",
+      "next_test": "Seek weights that control frequencies with two or three coordinates outside (π/4)ℤ. Review the axial Coulomb reduction, the translated lattice proof and the Hessian independently.",
       "sources": [
         "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L081_certified-crystal-structure-prediction/STATUS.md",
         "https://doi.org/10.1038/s41586-023-06071-y",
@@ -654,7 +744,11 @@
         "problems/11-crystal-grid/results/sharp_exchange.txt",
         "problems/11-crystal-grid/results/verified2.txt",
         "problems/11-crystal-grid/results/verified3.txt",
-        "problems/11-crystal-grid/results/verified4.txt"
+        "problems/11-crystal-grid/results/verified4.txt",
+        "problems/11-crystal-grid/results/ewald2.txt",
+        "problems/11-crystal-grid/results/tubes.json",
+        "problems/11-crystal-grid/results/tubes.txt",
+        "problems/11-crystal-grid/results/tubes_check.txt"
       ],
       "details": "problems/11-crystal-grid/README.md",
       "literature": "problems/11-crystal-grid/SOURCES.md",
@@ -682,7 +776,11 @@
         "problems/11-crystal-grid/scripts/search_local.py",
         "problems/11-crystal-grid/scripts/sharp_exchange.cjs",
         "problems/11-crystal-grid/scripts/verify_grid.py",
-        "problems/11-crystal-grid/scripts/verify_local.py"
+        "problems/11-crystal-grid/scripts/verify_local.py",
+        "problems/11-crystal-grid/scripts/check_tubes.py",
+        "problems/11-crystal-grid/scripts/ewald2.py",
+        "problems/11-crystal-grid/scripts/search_tubes.py",
+        "problems/11-crystal-grid/scripts/verify_tubes.py"
       ],
       "reproduction": null,
       "proof": "problems/11-crystal-grid/AUDIT.md",
@@ -731,6 +829,12 @@
           "stage": "The sharp cost of fixed-site Sr/Ti exchange",
           "summary": "Proposed sharp exchange cost of 35.110124948… eV per pair, plus a boundary penalty, with oxygen and cation sites fixed",
           "commit": "e6fa7947f85f0a415520e7bd7d567637ff8987ed"
+        },
+        {
+          "date": "2026-12-28",
+          "stage": "Unrestricted placements with one unbounded period",
+          "summary": "Gap above 0.043 eV per cell on every 8 × 8 × 4r grid with integer r ≥ 2, allowing all species to move",
+          "commit": "1ad7a25a62dc068b8060199f842b1116efb43717"
         }
       ],
       "proof_notes": [
@@ -749,19 +853,20 @@
         "problems/11-crystal-grid/OXYGEN.md",
         "problems/11-crystal-grid/PERIOD.md",
         "problems/11-crystal-grid/PROOF.md",
-        "problems/11-crystal-grid/SHARP_EXCHANGE.md"
+        "problems/11-crystal-grid/SHARP_EXCHANGE.md",
+        "problems/11-crystal-grid/TUBES.md"
       ],
-      "latest_proof": "problems/11-crystal-grid/SHARP_EXCHANGE.md"
+      "latest_proof": "problems/11-crystal-grid/TUBES.md"
     },
     {
       "key": "fullerenes",
       "topic": "Chemical graph theory",
       "question": "How many alternating faces suffice to certify the target Clar bound?",
       "origin": "PS-L077",
-      "review_type": "internal audit and proof draft",
-      "update": "All specified modified leapfrogs meet the target. A weighted pairing computes the exact bipartization cost for a fixed matching",
-      "status": "Find matchings outside this family",
-      "next_test": "Seek a matching with enough alternating faces after the weighted pairing loss on arbitrary fullerenes. Compare the pairing rule with classical planar cut algorithms. Independent generator checks at 128 and 130 and a test at 132 remain pending.",
+      "review_type": "proof drafts and finite checks",
+      "update": "Exact two-cover reformulation for all fullerenes. Bound proved for refinements of frequency ≥ 3 and a capped tube family at frequency two",
+      "status": "Find small disjoint covers",
+      "next_test": "Seek two disjoint face covers with combined size at most ⌊2v/5 + 4⌋. For frequency two, test whether there is always an admissible partial matching with exactly twelve unmatched parent vertices and enough untouched hexagons to meet the target outside the known exception. Independent generator checks at 128 and 130 and a general census at 132 remain pending.",
       "sources": [
         "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L077_fullerene-clar-lower-bound/STATUS.md",
         "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L077_fullerene-clar-lower-bound/literature/CWY_STATEMENT_RECHECK_2026-10-05.md",
@@ -792,7 +897,10 @@
         "problems/12-fullerene-clar-bound/results/negative.txt",
         "problems/12-fullerene-clar-bound/results/pentagon_paths.csv",
         "problems/12-fullerene-clar-bound/results/wide128.txt",
-        "problems/12-fullerene-clar-bound/results/wide130.txt"
+        "problems/12-fullerene-clar-bound/results/wide130.txt",
+        "problems/12-fullerene-clar-bound/results/refine_two.txt",
+        "problems/12-fullerene-clar-bound/results/refinement_tiles.txt",
+        "problems/12-fullerene-clar-bound/results/rings.txt"
       ],
       "details": "problems/12-fullerene-clar-bound/README.md",
       "literature": "problems/12-fullerene-clar-bound/SOURCES.md",
@@ -814,7 +922,10 @@
         "problems/12-fullerene-clar-bound/scripts/test_canonical114.cpp",
         "problems/12-fullerene-clar-bound/scripts/verify_census.sh",
         "problems/12-fullerene-clar-bound/scripts/wide.py",
-        "problems/12-fullerene-clar-bound/scripts/wide.sh"
+        "problems/12-fullerene-clar-bound/scripts/wide.sh",
+        "problems/12-fullerene-clar-bound/scripts/refine_two.cpp",
+        "problems/12-fullerene-clar-bound/scripts/refinement_tiles.py",
+        "problems/12-fullerene-clar-bound/scripts/rings.py"
       ],
       "reproduction": null,
       "progress": [
@@ -844,6 +955,12 @@
           "stage": "Pentagon paths and a proof for the whole flip family",
           "summary": "All specified modified leapfrogs meet the target. A weighted pairing computes the exact bipartization cost for a fixed matching",
           "commit": "e6fa7947f85f0a415520e7bd7d567637ff8987ed"
+        },
+        {
+          "date": "2026-12-28",
+          "stage": "Two face covers and triangular refinements",
+          "summary": "Exact two-cover reformulation for all fullerenes. Bound proved for refinements of frequency ≥ 3 and a capped tube family at frequency two",
+          "commit": "1ad7a25a62dc068b8060199f842b1116efb43717"
         }
       ],
       "proof": "problems/12-fullerene-clar-bound/FLIPS.md",
@@ -854,9 +971,13 @@
         "problems/12-fullerene-clar-bound/FLIPS.md",
         "problems/12-fullerene-clar-bound/FRIES.md",
         "problems/12-fullerene-clar-bound/PENTAGON_PATHS.md",
-        "problems/12-fullerene-clar-bound/WIDE.md"
+        "problems/12-fullerene-clar-bound/WIDE.md",
+        "problems/12-fullerene-clar-bound/FACE_COVERS.md",
+        "problems/12-fullerene-clar-bound/REFINEMENTS.md",
+        "problems/12-fullerene-clar-bound/REFINE_TWO.md",
+        "problems/12-fullerene-clar-bound/RINGS.md"
       ],
-      "latest_proof": "problems/12-fullerene-clar-bound/PENTAGON_PATHS.md"
+      "latest_proof": "problems/12-fullerene-clar-bound/FACE_COVERS.md"
     }
   ],
   "path_base": "repository root",
@@ -866,15 +987,23 @@
     "manifest": "problems/records/manifest.json",
     "verify": "problems/records/verify.py",
     "replay": "problems/records/review.sh",
-    "evidence_commit": "e6fa7947f85f0a415520e7bd7d567637ff8987ed",
+    "evidence_commit": "1ad7a25a62dc068b8060199f842b1116efb43717",
     "problems": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
       "08",
-      "11",
       "09",
+      "10",
+      "11",
       "12"
     ],
-    "date_utc": "2026-12-27",
-    "review": "Internal checks only. The new 09 search independently reproduced the previous survivor counts. Earlier packaged 09 and 12 drivers still await fresh replay. External assessment and priority unresolved.",
-    "previous_review_commit": "34cbbc2c0604e636f734d68c3917f1afa8d929b6"
+    "date_utc": "2026-12-28",
+    "review": "Internal checks. Replayed the 09 sweep, new proof checks and selected earlier calculations. Independent external assessment, priority and the general 12 census replay remain open.",
+    "previous_review_commit": "c110b9417498bf6f76c73e5347e1868142a34b8d"
   }
 }

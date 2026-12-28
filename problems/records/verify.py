@@ -44,11 +44,13 @@ def main():
         files["records/manifest.json"] = manifest
         for name in ("README.md", "RELATED_WORK.md", "verify.py", "review.sh"):
             files["records/" + name] = (HERE / name).read_bytes()
+        for name in ("README.md", "index.json", "PORTFOLIO.md", "TEMPLATE.md"):
+            files[name] = (HERE.parent / name).read_bytes()
         with ZipFile(args.bundle, "x") as archive:
             for name, data in sorted(files.items()):
-                info = ZipInfo("problems/" + name, (2026, 12, 27, 0, 0, 0))
+                info = ZipInfo("problems/" + name, (2026, 12, 28, 0, 0, 0))
                 info.create_system = 3
-                info.external_attr = 0o100644 << 16
+                info.external_attr = (0o100755 if name.endswith(".sh") else 0o100644) << 16
                 archive.writestr(info, data)
         print(f"Wrote {args.bundle}")
 

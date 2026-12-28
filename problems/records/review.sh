@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Offline checks for the 2026-12-27 snapshot. Run with Bash, assertions enabled.
+# Offline checks for the 2026-12-28 snapshot. Run with Bash, assertions enabled.
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
-export PYTHONDONTWRITEBYTECODE=1
+export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1
 python3 -c 'import flint, sys; sys.exit("Enable assertions") if not __debug__ else None'
 python3 "$root/records/verify.py"
 d=$(mktemp -d)
@@ -31,3 +31,15 @@ echo '09 passed for all four rows, terminal and tail bounds, and cutoff tests'
 cd "$root/12-fullerene-clar-bound"
 python3 scripts/flip.py | diff -u results/flip.txt -
 echo '12 passed for the modified leapfrog examples'
+python3 scripts/refinement_tiles.py | diff -u results/refinement_tiles.txt -
+python3 scripts/rings.py | diff -u results/rings.txt -
+echo '12 passed for triangular templates and 100 capped tubes'
+cd "$root/11-crystal-grid"
+python3 scripts/local_packing.py | diff -u results/local_packing.txt -
+python3 scripts/verify_tubes.py results/tubes.json | diff -u results/tubes.txt -
+python3 scripts/check_tubes.py | diff -u results/tubes_check.txt -
+python3 scripts/ewald2.py | diff -u results/ewald2.txt -
+echo '11 passed for one unbounded period and both numerical checks'
+cd "$root/01-platelet-inventory"
+python3 scripts/check_batches.py < results/new_batches.csv | diff -u results/batch_check.txt -
+echo '01 passed for aggregation of 216 archived comparisons'
