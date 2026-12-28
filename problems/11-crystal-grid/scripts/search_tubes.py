@@ -45,12 +45,13 @@ def types(d):
 def pack(d):
  v=np.dot(d,d)
  return np.array([-.25 if v in (5,6) else 0,0,{3:1.5,4:1,5:1}.get(v,0),0,0,{2:-.625,6:-.5}.get(v,0)])*orbits(d)/m
-def mats(R,corner=False):
+def mats(R,corner=False,cluster=False):
  D=list(cwr(range(R+1),3))
  U=[]; names=[];ns=0
  for i,d in enumerate(D):
   for j,t in enumerate(types(d)):
    if t not in (1,-1):continue
+   if cluster and d[-1]==7 and j in (1,2):continue
    A=np.zeros((len(D),6))
    A[i,j]=t
    names.append((d,j))
@@ -59,6 +60,15 @@ def mats(R,corner=False):
   names.append(name)
   U.append(a)
  add("pack", -np.array(list(map(pack,D))))
+ if cluster:
+  assert corner and R==7
+  # One twenty-fourth of the 15-site inequality in GLOBAL.md.
+  A=np.zeros_like(U[-1])
+  for d,k,val in [((0,0,2),2,-42),((0,0,4),2,-18),((0,2,2),2,24),((0,2,2),5,24),
+                  ((1,1,1),2,-68),((1,1,1),5,96),((1,1,3),0,60),((1,1,3),2,60),
+                  ((1,1,3),5,-48),((0,0,2),5,24),((2,2,2),5,-12)]:
+   A[D.index(d),k]=val/(6*m[k])
+  add("cluster",A)
  if corner:
   # Negative one half of the oxygen-centered inequality in SLABS.md.
   B=np.zeros_like(U[-1])
@@ -70,7 +80,7 @@ def mats(R,corner=False):
   A=np.zeros_like(U[-1])
   A[0,[0,3,5]]=1;A[D.index((0,0,4)),[0,3,5]]=-1
   add("margin",A)
- ns=len(U)
+ ns=len(U)-int(cluster)  # Allow a negative trial margin in the full-cube search.
  for i,d in enumerate(D):
   for j,t in enumerate(types(d)):
    if t!=0:continue
@@ -85,8 +95,8 @@ def asmat(x):
  r=np.zeros(x.shape[:-1]+(3,3))
  r[...,p,q]=r[...,q,p]=x
  return r
-def solve(R,N,X=None,anchor_slack=0.14,wave_slack=0.028,path=None,corner=False):
- D,U,names,ns=mats(R,corner)
+def solve(R,N,X=None,anchor_slack=0.14,wave_slack=0.028,path=None,corner=False,cluster=False):
+ D,U,names,ns=mats(R,corner,cluster)
  if X is None:
   X=np.array(list(cwr(range(N//2+1),3)))*2*pi/N
   X=X[np.sum(abs(X*4/pi-np.rint(X*4/pi))>1e-8,axis=1)<=1]
@@ -125,7 +135,7 @@ def solve(R,N,X=None,anchor_slack=0.14,wave_slack=0.028,path=None,corner=False):
  hmat=(np.einsum('ij,kjl->ilk',T,U)*np.sqrt(m)[None,:,None])[:,pmap,:].reshape(-1,len(U))
  rhs2=(BQ*np.sqrt(m))[:,pmap].ravel()
  H=sp.vstack([sp.csc_matrix(lhs.reshape(-1,len(U))),-sp.eye(ns,len(U)),sp.csc_matrix(hmat)],format='csc')
- Y=np.r_[rhs.ravel(),np.full(ns,-.000003 if corner else -.000002),rhs2]
+ Y=np.r_[rhs.ravel(),np.full(ns,-.0000002 if cluster else -.000003 if corner else -.000002),rhs2]
  cones=[cb.ZeroConeT(rhs.size),cb.NonnegativeConeT(ns)]+[cb.PSDTriangleConeT(3) for _ in RQ]
  opt=cb.DefaultSettings();opt.verbose=False;opt.max_threads=1
  opt.tol_gap_rel=1e-8;opt.tol_gap_abs=1e-8;opt.tol_feas=1e-8
@@ -137,11 +147,12 @@ def solve(R,N,X=None,anchor_slack=0.14,wave_slack=0.028,path=None,corner=False):
  print("margin",s[names.index('margin')],"pack",s[names.index('pack')])
  V=np.einsum('i,ijk->jk',s,U)
  # Choose independent columns among weights away from a sign boundary.
- idx=[i for i,n in enumerate(names) if n not in ('pack','margin','corner') and (i>=ns or s[i]>.0001)]
+ idx=[i for i,n in enumerate(names) if n not in ('pack','margin','corner','cluster') and (i>=ns or s[i]>.0001)]
  _,_,piv=qr(lhs[:,idx],pivoting=True,mode="economic")
  pivots=[(list(map(tuple,D)).index(names[idx[i]][0]),names[idx[i]][1]) for i in piv[:33]]
  with open(sys.argv[1] if path is None else path,'w') as f:
   extra=dict(corner=float(s[names.index("corner")])) if corner else {}
+  if cluster:extra=dict(cluster=float(s[names.index("cluster")]),**extra)
   json.dump(dict(**extra,packing=float(s[names.index("pack")]),pivots=pivots,weights=V.tolist()),f)
   f.write('\n')
 

@@ -43,7 +43,7 @@
 {\LARGE\bfseries When three observation calendars are\\[3pt]
 necessary for optimal five-look Bernoulli tests\par}
 \vspace{8pt}
-{\small Review copy \enspace$\cdot$\enspace 28 December 2026\footnotemark}
+{\small External review draft \enspace$\cdot$\enspace 28 December 2026\footnotemark}
 \end{center}
 \footnotetext{An earlier result and computational certificates are public in
 \prj. The disclosure at the end of the paper describes the role of AI.}
@@ -62,7 +62,8 @@ $p_0=0.50$ against $p_1=0.65$, raising the cap from 71 to 72 lowers
 the optimal mean from 57.505832 to 49.147337. At the smaller cap,
 increasing both error limits by just $1.362164\times10^{-6}$, to
 rounding, brings the optimum to a two-calendar boundary.
-We give rational certificates and a second exhaustive verification.
+At fixed budgets the least penalty for omitting a required calendar
+can be as small as $3.002\times10^{-7}$ expected observations.
 \end{abstract}
 \noindent\textbf{Key words.} Sequential tests, optimal stopping, discrete randomization, duality
 
@@ -86,13 +87,13 @@ two choices of calendar are insufficient. The proof identifies every
 calendar that can attain the minimum of a penalized objective and
 then forces the mixture probabilities from the two error constraints.
 
-Two nearby questions help separate these effects. Hutson
-\cite{Hutson} introduces a simulated normal variable in a test for
-a proportion. Such auxiliary randomness can affect the decision at
-a fixed time. Law et al.\ \cite{Law} allow promising outcomes to
-trigger an early stop. We allow any independent source of randomness
-in the decisions, while requiring rejection to wait until the last
-scheduled look.
+Therneau, Wieand and Chang \cite{TWC} use geometry to enumerate
+admissible grouped binomial designs. Novikov and Popoca-Jim\'enez
+\cite{NPo} analyze independent random group sizes with given laws.
+Here the joint law of all dates is itself optimized. Hutson
+\cite{Hutson} adds simulated noise in a proportion test. Law et al.\
+\cite{Law} allow an early stop for promising outcomes. Here only
+the last scheduled look can reject.
 
 The distinction matters for interpretation. Each calendar in each
 of our optimal mixtures, taken on its own with the indicated decisions,
@@ -563,6 +564,70 @@ $1.36$ millionths removes row 1. The total probability on the two
 \end{figure}
 
 \newpage
+\section{What does omitting a calendar cost?}\label{sec:omit}
+
+Now hold both budgets fixed at 0.10. Let $p_i$ be the probability
+that a feasible procedure selects the dates of row $i$ in its block
+of Table~\ref{tab:witness}, irrespective of its decisions on those
+dates. Other dates are allowed, so $\sum_i p_i$ may be less than one.
+
+\begin{proposition}
+For each problem the minimum mean among procedures omitting at
+least one of the three calendars is $v+\delta$. For every feasible
+procedure of mean $e$, simultaneously for $i=1,2,3$,
+\[
+             e\ \ge\ v+\delta(1-p_i/w_i).
+\]
+The unique optimum under omission still uses three calendars.
+\end{proposition}
+
+Replace the indicated row of Table~\ref{tab:witness} by the policy
+below and recompute all three weights by \eqref{eq:weights}.
+Define $\delta$ as the resulting mean minus $v$. The displayed
+values are rounded and expressed in millionths of an observation.
+
+\begin{center}\small
+\begin{tabular}{@{}rrlr@{}}
+\toprule
+Cap & Row & Replacement cutoffs and times & $10^6\delta$\\
+\midrule
+68 & 3 & 6/30 \quad 10/40 \quad 14/49 \quad 18/58 \quad 24/67 & 83.977973\\
+69 & 2 & 4/22 \quad 8/32 \quad 13/45 \quad 18/57 \quad 24/68 & 152.293448\\
+71 & 3 & 16/39 \quad 22/48 \quad 29/58 \quad 35/65 \quad 40/71 & 0.300179\\
+72 & 3 & 10/25 \quad 16/35 \quad 24/48 \quad 31/59 \quad 40/71 & 6.983260\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}
+For each $i$, solve $(U-A)a_j+(V-B)b_j=\delta$ on the two
+other rows $j$. The remaining two error vectors are independent
+by affine independence and positivity of the original weights.
+The weighted sum of changes is zero, so row $i$ gains
+$\delta-\delta/w_i$ in penalized cost. Direct computation gives
+$U,V>0$ and, for every pure test with calendar $T'$,
+\[
+ e+U(\alpha-.10)+V(\beta-.10)
+ \ge v+\delta-(\delta/w_i)\,\mathbf{1}_{\{T'=\text{calendar }i\}}.
+\]
+The supplement \texttt{REFEREE\_CHECK.md} gives the exact
+verification on all one- through five-look calendars. Equality
+requires one of the original policies or, only for the indicated
+$i$, its replacement. The decisions are strict on reachable paths.
+
+Average over the randomization and apply feasibility. If $p_i=0$,
+attainment of $v+\delta$ forces both budgets to bind and all
+components to attain equality. Two originals alone cannot meet both
+budgets with equality. Including the replacement gives a unique
+solution with three positive weights, as verified by exact arithmetic.
+\end{proof}
+
+Every two-calendar procedure thus costs strictly more than
+$v+\delta$ if feasible. Its optimum remains unknown. The small
+values above illustrate how little a requirement for exact
+optimality can imply about a practically meaningful difference.
+
+\newpage
 \section{Comparisons and interpretation}\label{sec:compare}
 
 \subsection{Deterministic benchmarks}
@@ -644,25 +709,15 @@ An earlier public copy of the two searches is in \prj.
 All analysis inputs are mathematical parameters or schedules
 printed here. There are no participant records.
 
-The candidate schedules arose from numerical searches alternating
-between penalized minimization and a linear program over the
-schedules found so far. Discovery and verification are separate.
-The verification uses only the listed integer times and cutoffs.
-Table~\ref{tab:main} and the rounded weights play no role as inputs.
-
-\begin{itemize}
-\setlength{\itemsep}{2pt}
-\item \texttt{mixture.py} constructs rational weights and multipliers,
-checks strict decisions and searches for every attaining calendar.
-Its \texttt{--scan} option supplies lower multipliers and an upper
-threshold for \texttt{mixture\_scan.cpp}.
-\item \texttt{mixture\_scan.cpp} visits all five-look calendars.
-It uses the same supporting plane and a different arithmetic
-representation. It checks coverage independently of prefix pruning.
-\item \texttt{calendar\_checks.py} evaluates the schedules again by
-conditional one-observation recursion, computes the deterministic
-bounds and verifies the perturbation radii and edge weights.
-\end{itemize}
+Numerical searches suggested candidates. The checks start from
+the printed dates and cutoffs. \texttt{mixture.py} recovers exact
+multipliers and weights and checks all possible optima.
+\texttt{calendar\_checks.py} re-evaluates the schedules and stability
+limits. For Section~\ref{sec:omit}, \texttt{referee.py} reads
+Table~\ref{tab:witness} from the source and enumerates all calendar
+lengths with pruning. The unpruned \texttt{mixture\_scan.cpp}
+checks the original and twelve additional supporting planes using
+lower bounds. See \texttt{CALENDAR\_REVIEW.md} for reproduction.
 
 \section*{Disclosure}
 
@@ -700,6 +755,16 @@ single-arm phase II trial design for binary outcomes.
 J. Neyman and E. S. Pearson. On the problem of the most efficient
 tests of statistical hypotheses. \emph{Philos. Trans. Roy. Soc.
 London Ser. A} 231 (1933), 289--337. \doi{10.1098/rsta.1933.0009}.
+
+\bibitem{NPo}
+A. Novikov and X. I. Popoca-Jim\'enez. Optimal group sequential
+tests with groups of random size. \emph{Sequential Analysis}
+41 (2022), 220--240. \doi{10.1080/07474946.2022.2070213}.
+
+\bibitem{TWC}
+T. M. Therneau, H. S. Wieand and M. Chang. Optimal designs for a
+grouped sequential binomial trial. \emph{Biometrics} 46 (1990),
+p.~771 ff. \doi{10.2307/2532095}.
 
 \bibitem{Simon}
 R. Simon. Optimal two-stage designs for phase II clinical trials.

@@ -43,3 +43,15 @@ One further question probed the underlying planar optimization.
 - Which works give a polynomial algorithm for odd cycle transversal in planar graphs of maximum degree three via dual paths pairing odd faces or minimum T-joins, including Hadlock's planar maximum cut algorithm?
 
 [Baïou and Barahona](https://scispace.com/papers/maximum-weighted-induced-bipartite-subgraphs-and-acyclic-299brgx5ot?utm_source=chatgpt&utm_medium=tool) already give polynomial solvability even for weighted induced bipartite subgraphs of planar graphs of maximum degree three. [Liers and Pardella](https://scispace.com/papers/partitioning-planar-graphs-a-fast-combinatorial-approach-for-57li9mgk4x?utm_source=chatgpt&utm_medium=tool) discuss matching-based planar maximum cut methods. The potential contribution is the explicit reduction to twelve fixed terminals in the fullerene dual, the resulting linear dependence on the size for a fixed matching, and the certificate and family applications. Polynomial solvability itself is prior work.
+
+## 28 December 2026 UTC · General Goldberg–Coxeter parameters
+
+Three SciSpace questions each returned 20 records before deduplication. This screen considered titles and selected abstract excerpts.
+
+- Which lower bounds on Clar numbers or Fries numbers apply uniformly to Goldberg–Coxeter transformations of fullerenes with arbitrary chiral parameters?
+- How does the Goldberg Coxeter construction for cubic plane graphs and fullerenes compose using the triangular lattice?
+- Which results concern perfect matchings in fullerene graphs with no hexagon containing opposite matching edges?
+
+[Dutour and Deza](https://scispace.com/papers/goldberg-coxeter-construction-for-3-and-4-valent-plane-uzh4rn5hwm?utm_source=chatgpt&utm_medium=tool) discuss the general construction and its product structure. [Eisenstein Integer Structure of Goldberg-Coxeter Transformations and Identification of G-C Fullerenes](https://scispace.com/papers/eisenstein-integer-structure-of-goldberg-coxeter-4sce5r78ig8a?utm_source=chatgpt&utm_medium=tool) addresses factorization and identification. The construction and its multiplicative parameters are established material. The [new proof draft](OBLIQUE.md) uses only straight scaling in the composition step.
+
+The priorities for full-text comparison are [Hartung's chain bounds](https://scispace.com/papers/the-clar-structure-of-fullerenes-3adt4jwbjf?utm_source=chatgpt&utm_medium=tool), [Clar and Fries structures](https://scispace.com/papers/clar-and-fries-structures-for-fullerenes-3h8kcmie?utm_source=chatgpt&utm_medium=tool) and related work on [matching extension](https://scispace.com/papers/distance-restricted-matching-extendability-of-fullerene-j1qk175t24?utm_source=chatgpt&utm_medium=tool). Check specifically the uniform Clar bound for arbitrary oblique parameters and the matching that avoids opposite hexagon edges. This screening cannot rule out an equivalent published result.

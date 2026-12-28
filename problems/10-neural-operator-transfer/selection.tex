@@ -36,7 +36,7 @@ pdfauthor={},hidelinks}
 {\LARGE\bfseries Randomized model selection under interval\\[4pt]
 uncertainty in performance ratios\par}
 \vspace{9pt}
-{\small Research draft for review \enspace$\cdot$\enspace 28 December 2026\footnotemark}
+{\small External review draft \enspace$\cdot$\enspace 28 December 2026\footnotemark}
 \end{center}
 \footnotetext{An \href{https://github.com/JaredVogler2/Agentic_maths/tree/780f1a292dd7b9de188add0c46b0fcc3ef0190be/problems/10-neural-operator-transfer}{earlier public note} gives a larger finite game and the benchmark calculations. See the end of this paper for code, prior dissemination and AI disclosure.}
 
@@ -115,6 +115,14 @@ a maximum of linear functions of $p$. The comparator also takes its
 own maximum, possibly on another system. Moreover, changing one raw
 score can change every normalized entry on a row. The interval
 structure used below is on the raw scores.
+
+Kawase and Sumita \cite{KS} also optimize a worst-case expectation
+over randomized choices. Mausser and Laguna \cite{ML} obtain an
+endpoint result for relative regret in a linear program with
+uncertain objective coefficients. Here each table defines many
+linear forms and their denominators vary with the table. We will
+see that an endpoint rule for this objective depends on the
+number of models and systems.
 
 \section{A finite game with two candidates per minimum}\label{reduction}
 
@@ -524,6 +532,20 @@ verified the lower bound at the endpoint policy. The small
 three-system calculation enumerates complete tables directly.
 
 
+\paragraph{Joint-score check.}
+A separate implementation of Theorem~\ref{polytheorem} optimized
+both the policy and its guarantee. For two systems we checked
+it by a second method. Partition each row polytope by a minimizing
+index, then normalize the vertices in each region. Their convex
+hull is the normalized region, by reweighting convex combinations
+in proportion to the normalizing coordinate. For comparator $j$,
+cut each product of two such hulls at $R_{1j}=R_{2j}$. For a fixed
+challenge the payoff is linear on each side. It suffices to test
+product vertices and cuts through product edges. The supplement
+\texttt{POLYTOPES.md} gives the exact construction. All 40 small
+tests agreed within $10^{-9}$, as did all 16 full-box benchmark
+values compared with the original certificates.
+
 \clearpage
 \paragraph{Scope.}
 The ratio benchmark depends on which models are eligible. A
@@ -575,6 +597,19 @@ P. Hu et al.,
 RealPDEBench: A benchmark for complex physical systems with real-world data,
 \emph{International Conference on Learning Representations}, 2026.
 \href{https://arxiv.org/abs/2601.01829v2}{arXiv:2601.01829v2}, Table~1.
+
+\bibitem{KS}
+Y. Kawase and H. Sumita,
+Randomized strategies for robust combinatorial optimization,
+\emph{Proc. AAAI Conf. Artif. Intell.} 33 (2019), 7876--7883.
+\doi{10.1609/aaai.v33i01.33017876}.
+
+\bibitem{ML}
+H. E. Mausser and M. Laguna,
+Minimising the maximum relative regret for linear programmes with
+interval objective function coefficients,
+\emph{J. Oper. Res. Soc.} 50 (1999), 1063--1070.
+\doi{10.1057/palgrave.jors.2600789}.
 
 \bibitem{MJC}
 A. Mastin, P. Jaillet and S. Chin,

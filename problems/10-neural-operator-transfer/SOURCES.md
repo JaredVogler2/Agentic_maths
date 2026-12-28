@@ -53,3 +53,16 @@ The following five SciSpace searches each returned 20 records before deduplicati
 [Performance profiles](https://doi.org/10.1007/s101070100263) already use the best-per-problem ratio. Checked Section 2 of [the paper](https://arxiv.org/abs/cs/0102001) directly. [Charnes and Cooper](https://doi.org/10.1002/nav.3800090303) provide the classical fractional programming transformation. Crossref verified these citations and [Mastin et al.](https://doi.org/10.1007/978-3-662-48971-0_42). For the latter, the comparison uses abstract-level evidence. The [normalized interval matrix game](https://scispace.com/papers/existence-of-optimal-strategies-in-a-normalized-interval-1nte8mtu?utm_source=chatgpt&utm_medium=tool) also deserves full-text comparison. Its abstract discusses existence and dominance with interval payoffs. It does not settle equivalence to a game formed by normalizing uncertain raw scores and subtracting two separate system maxima.
 
 The priority questions are the reduced count, the two-model endpoint theorem and its smallest counterexample, and the row-wise polytope formulation. Searches and selected readings cannot establish novelty. The manuscript makes no priority claim.
+
+## 28 December 2026 UTC · External review comparisons
+
+Two additional SciSpace searches returned 20 records each before deduplication.
+
+- Which results characterize extreme point or interior worst cases for mixed strategies with relative minimax regret, uncertain costs and interval-valued decision matrices?
+- How does randomization improve robust optimization with an adversary who selects a scenario before a solution is sampled and a best deterministic minimax comparator?
+
+[Mausser and Laguna](https://scispace.com/papers/minimising-the-maximum-relative-regret-for-linear-programmes-3k0kiknc4c?utm_source=chatgpt&utm_medium=tool) report existence of an endpoint maximizer of relative regret for a linear program with uncertain objective coefficients. [Crossref record](https://doi.org/10.1057/palgrave.jors.2600789). Reviewers should check the exact class of objectives. Here the lottery and the comparator each have a separate maximum over systems, with a minimum-score normalization inside each row.
+
+[Kawase and Sumita](https://scispace.com/papers/randomized-strategies-for-robust-combinatorial-optimization-10wq5sbys4?utm_source=chatgpt&utm_medium=tool) optimize a worst-case expected objective over randomized strategies. [Conference record](https://doi.org/10.1609/aaai.v33i01.33017876). The question here is the guarantee relative to a single model selected after the same score table is realized. Compare the order of the decisions before making a novelty claim.
+
+These comparisons use abstracts and Crossref metadata. No full-text priority determination has been made. The [earlier draft](https://github.com/JaredVogler2/Agentic_maths/blob/2c9e44a039762f3330596677f31278f46bf6685f/problems/10-neural-operator-transfer/selection.pdf) already contains the mathematical statements. The new evidence independently tests the polytope formulation.

@@ -5,6 +5,7 @@
 #include <cassert>
 #include <cstdint>
 #include <iostream>
+#include <string>
 #ifdef NDEBUG
 #error Build with assertions enabled
 #endif
@@ -56,7 +57,9 @@ void scan(int remaining, int next, Row suffix) {
     }
 }
 
-int main() {
+int main(int argc, char** argv) {
+    bool tilts = argc == 2 && string(argv[1]) == "--tilts";
+    assert(argc == 1 || tilts);
     int h, n, cases = 0;
     I A, B;
     while (cin >> h >> n >> A >> B >> bound) {
@@ -78,8 +81,8 @@ int main() {
         I choose = 1;
         for (int i=1; i<=5; ++i) choose = choose*(n+1-i)/i;
         cout << "tested " << tested << " retained " << passed << '\n';
-        assert(tested==choose && passed==3);
+        assert(tested==choose && (passed==3 || (tilts && passed==4)));
         ++cases;
     }
-    assert(cin.eof() && cases==4);
+    assert(cin.eof() && cases==(tilts ? 12 : 4));
 }

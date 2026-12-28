@@ -8,13 +8,19 @@
 
 Can the lowest energy for SrTiO₃ with eight formula units on an 8³ grid be certified without an imposed space-group symmetry? This would give a trustworthy target for approximate crystal search.
 
-**Current result.** The [five-plane certificate](SLABS.md) gives a gap above **0.00368 eV per cell** for unrestricted placements on every 8 × 4m × 4n grid with m,n ≥ 2. Both long periods may grow independently, with no four-step period required. The [three-plane](PLANES.md) and [line](TUBES.md) certificates retain stronger bounds on their own domains. The [sharp fixed-site exchange result](SHARP_EXCHANGE.md) remains separate.
+**Current result.** The [full-cube argument](GLOBAL.md) gives a proposed computer-assisted proof that the reference is the unique grid minimum up to translation **at every commensurate period**, even with all species mobile and oblique cells. Every nontranslate costs **more than 0.00495 eV per period cell**. The earlier finite, [three-plane](PLANES.md) and [line](TUBES.md) results give larger bounds on their respective domains. The [sharp exchange result](SHARP_EXCHANGE.md) remains separate.
 
 ## Next test
 
-Seek additional local inequalities that control the negative residual near (2π/5,2π/5,2π/5). Independently review the oxygen-centered counting argument, the corner estimates in the plane tests and the full three-dimensional interpolation bounds. The unrestricted global minimum at arbitrary periods remains open.
+Obtain external proof review of the Ewald normalization, integer local count, primitive-mode corrections, interpolation bounds and corner positivity test. Reimplement the interval comparison independently. Determine how much the parameters can vary, and seek the sharp gap. A global result for continuous positions or variable cells remains open.
 
 ## Progress log
+
+### 2026-12-28 UTC · All three periods unrestricted
+
+The [new proof](GLOBAL.md) uses a [15-site inequality](scripts/cluster_audit.py) that holds on 1,049,088 local patterns and a [frequency comparison](results/global.json) covering the entire reciprocal cube. The [interval and integer replay](results/global.txt) passed all 20 tiles with 581 terminal subtiles. The [manuscript](MANUSCRIPT.md#the-full-reciprocal-cube) states the uniform bound and the stronger estimate in terms of failed repetitions. These concern the specified rigid-ion grid, with no inference about experimental phase stability.
+
+An initial comparison failed near (0,0.481π,0.481π). The revised weights passed that test and the full interval proof. A [separate numerical calculation](results/field_audit.txt) checked all nonzero mode representatives of a 96³ cell and 4,100 further frequencies. These are internal checks. [Reproduction commands](GLOBAL.md#5-reproduction-and-independent-tests) include the optional search and a solver-free proof check. External confirmation and priority assessment remain open.
 
 ### 2026-12-28 UTC · One eight-step period and bounds on all other modes
 

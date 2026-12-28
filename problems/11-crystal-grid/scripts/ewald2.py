@@ -53,9 +53,9 @@ def symbol(q, derivative):
     return H
 
 
-def orbit_means(q, derivative):
-    # Group all 13^3 signed offsets, retaining every lift.
-    x = cube(6)
+def orbit_means(q, derivative, radius=6):
+    # Group all signed offsets, retaining every lift.
+    x = cube(radius)
     _, group, size = np.unique(np.sort(abs(x), axis=1), axis=0,
                                return_inverse=True, return_counts=True)
     return np.array([np.bincount(group, weights=row) / size
@@ -75,7 +75,7 @@ def amplitudes(q):
                             np.ones(len(q)), np.cos(q @ [2, 2, 2])))
 
 
-def corrected_weights(data):
+def corrected_weights(data, radius=6):
     weights = np.array(data["weights"])
     site, entry = np.array(data["pivots"]).T
     values = list(combinations_with_replacement(range(3), 3))[1:]
@@ -88,7 +88,7 @@ def corrected_weights(data):
     q = np.array(values+slopes)*(pi/2)
     n = len(values)
     derivative = np.arange(len(q)) >= n
-    F = orbit_means(q, derivative)
+    F = orbit_means(q, derivative, radius)
     A = amplitudes(q)
     M = symbol(q, derivative)-symmetric(F @ weights)
     basis = symmetric(np.eye(6)[entry])

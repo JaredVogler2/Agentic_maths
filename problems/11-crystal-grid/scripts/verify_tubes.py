@@ -143,7 +143,7 @@ def equations(V, pivots):
     return arb_mat(rows), arb_mat([[x] for x in rhs])
 
 
-def check_weights(V, packing, margin="0.043", folded_min="0.05", paired=False):
+def check_weights(V, packing, margin="0.043", folded_min="0.05", paired=False, zero_shell=None):
     assert packing >= 0
     folded = Counter()
     for d, row in zip(classes, V, strict=True):
@@ -166,7 +166,7 @@ def check_weights(V, packing, margin="0.043", folded_min="0.05", paired=False):
             elif r == [0, 2, 1, 0, 3, 0][k]:
                 assert u < (-arb(margin) if d == (0, 0, 4) else 0)
             else:
-                assert u > 0
+                assert u > 0 or (d[-1] == zero_shell and u.is_zero())
     print("All signs verified with four-step coefficient >", margin)
     for k, occupied, minimum in [(1, (0, 2, 2), 4), (4, (2, 2, 2), 1)]:
         for rep in cwr(range(3), 3):

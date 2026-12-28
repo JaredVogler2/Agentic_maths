@@ -1,8 +1,8 @@
 # Neural operators on real systems
 
-[Manuscript](selection.pdf) · [LaTeX](selection.tex) · [Verification guide](REVIEW.md) · [All problems](../README.md) · [Progress log](#progress-log) · [Sources](SOURCES.md) · [Original lead SC-06](../../publication_scout/LITERATURE/CODEX_SCOUT_2026-10-03.md#L105)
+[Manuscript](selection.pdf) · [LaTeX](selection.tex) · [Verification guide](REVIEW.md) · [External review](external/START.md) · [All problems](../README.md) · [Progress log](#progress-log) · [Sources](SOURCES.md) · [Original lead SC-06](../../publication_scout/LITERATURE/CODEX_SCOUT_2026-10-03.md#L105)
 
-**Neural operators and physical simulation** · Manuscript for review · 28 December 2026
+**Neural operators and physical simulation** · External review draft · 28 December 2026
 
 ## Research question
 
@@ -15,6 +15,12 @@ Can a score computed in simulation select a model that performs well on real mea
 Check the [shorter game and row-polytope extension](selection.pdf) against prior work on randomized regret. Use paired runs to constrain joint score errors. Freeze the rule and obtain both simulation-test and real-test RMSE for additional systems. Compare against deterministic selection and prediction averaging separately.
 
 ## Progress log
+
+### 2026-12-28 UTC · Independent test of joint score constraints
+
+The [external review draft](selection.pdf) adds a direct check of the joint-score theorem. A [new program](scripts/polytope_audit.py) implements both stages of the LP and separately solves small instances by cutting whole score tables at ties. All **40 two-system tests** agreed with exact arithmetic within 10⁻⁹ for both value and policy guarantee. The LP also reproduced all 16 full-box benchmark values and signs. [Proof of the check](POLYTOPES.md) · [Log](results/polytope_audit.txt).
+
+The [offline replay](external/replay.sh) now runs the 1,270 adversary programs from the integer extract. Running them from the pinned source JSON gave the same results. The [review questions](external/START.md) and [report](external/REPORT.pdf) ask specialists to check the theorem, priority and scope. Generalization to new systems and validation of the joint error assumptions remain open.
 
 ### 2026-12-28 UTC · When do interval endpoints suffice?
 

@@ -8,13 +8,19 @@
 
 Does the proposed lower bound on disjoint resonant hexagons hold beyond the known small exceptions? Identifying an exact range would clarify which carbon-cage structures the bound describes.
 
-**Current result.** The target holds for every triangular refinement of frequency at least three of every fullerene, for every [(k,1) chiral construction](CHIRAL.md) with k ≥ 4, and for all specified modified leapfrogs. Two disjoint face covers give an equivalent formulation for arbitrary fullerenes. The general bound beyond the known exceptions remains open.
+**Current result.** The [Goldberg–Coxeter proof draft](OBLIQUE.md) gives C ≥ ⌈v/10⌉ for every transformation of any fullerene with area factor at least 19, and also factors 3, 9, 12 and 16. The only nonidentity parameter pairs outside this result, up to reflection, are (2,0), (2,1) and (3,1). The target also holds for all specified modified leapfrogs. Two disjoint face covers give an equivalent formulation for arbitrary fullerenes. The general bound beyond the known exceptions remains open.
 
 ## Next test
 
-Determine whether every fullerene has a perfect matching with no two opposite edges on any hexagon. Even [weaker bounds on their count](RUNS.md) would suffice for three families. For arbitrary fullerenes, seek two disjoint face covers with combined size at most ⌊2v/5 + 4⌋. For frequency two, test whether there is always an admissible partial matching with exactly twelve unmatched parent vertices and enough untouched hexagons to meet the target outside the known exception. Independent generator checks at 128 and 130 and a general census at 132 remain pending.
+Independently audit the [lattice construction](OBLIQUE.md), including crossed edges, the finite templates and composition at frequency two. Determine whether every fullerene has a perfect matching with no two opposite edges on any hexagon. Even [weaker bounds on their count](RUNS.md) would suffice for three families. For arbitrary fullerenes, seek two disjoint face covers with combined size at most ⌊2v/5 + 4⌋. For frequency two, test whether there is always an admissible partial matching with exactly twelve unmatched parent vertices and enough untouched hexagons to meet the target outside the known exception. Independent generator checks at 128 and 130 and a general census at 132 remain pending.
 
 ## Progress log
+
+### 2026-12-28 UTC · A bound for general Goldberg–Coxeter parameters
+
+The [new proof](OBLIQUE.md) gives at least ⌈v/10⌉ disjoint resonant hexagons on the (a,b) transformation of every parent when Q = a²+ab+b² ≥ 19, including **every a > b ≥ 2**. For example, (3,2) gives at least 2N on 19N vertices. Three lattice residues extend the parent coloring. Interior counts settle the large parameters, [32 local templates](results/oblique.txt) settle the remaining primitive cases outside the two smallest chiral pairs, and composition handles common divisors. As Q grows the [Clar ratio tends to 1/6](OBLIQUE.md#6-a-uniform-asymptotic-consequence) uniformly over all parents, with error at most √7/(2√Q). An independent [count of 1,007,951 lattice sites](results/density.txt) checked the new boundary estimates on 1,006 factors. A separate argument gives a perfect matching avoiding all opposite pairs when gcd(a,b) = 1 and Q ≥ 13.
+
+A [second implementation](scripts/check_oblique.py) built [108 children](results/check_oblique.txt) on three stored parents. It checked the selected faces and residual pairings, plus matching inheritance and the spoke adjustment. The checks share the templates. The three small excluded pairs, the general conjecture, external review and [priority](SOURCES.md) remain open.
 
 ### 2026-12-28 UTC · A matching count for three constructions
 

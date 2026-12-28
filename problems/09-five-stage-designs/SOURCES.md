@@ -67,3 +67,20 @@ The [review manuscript](calendars.pdf) uses the two minimax schedules from Table
 Crossref records supplied publication details for [Chen et al.](https://api.crossref.org/works/10.1080/10618600.2025.2612633), [Simon](https://api.crossref.org/works/10.1016/0197-2456%2889%2990015-9) and [Neyman and Pearson](https://api.crossref.org/works/10.1098/rsta.1933.0009). The power bound is derived in Section 6 of the manuscript. The detailed design comparison draws on the Figshare supplement and software above.
 
 Europe PMC abstracts support two narrower contextual statements. [Hutson, PMID 40805264](https://europepmc.org/article/MED/40805264) introduces simulated normal noise into a proportion test. [Law, Grayling and Mander, PMID 35077268](https://europepmc.org/article/MED/35077268) consider stochastic curtailment including early stopping for promising outcomes. This latter paper differs from the Law et al. record in the earlier screen. The records establish context only. A systematic full-text search for prior three-calendar necessity results remains open.
+
+## 28 December 2026 UTC · External review comparisons
+
+Two additional SciSpace searches returned 20 records each before deduplication.
+
+- When do constrained finite horizon optimal stopping and sequential hypothesis testing require mixtures of multiple deterministic sampling or stopping policies to minimize expected sample size under type I and II error constraints?
+- Which studies consider choosing fixed group sizes or randomizing observation stage times before sampling in optimal group sequential tests with Bernoulli responses?
+
+The following comparisons use abstract excerpts, with citation metadata checked through Crossref. A full-text priority comparison remains open.
+
+| Reading | Question for a specialist |
+|---|---|
+| [Therneau, Wieand and Chang](https://scispace.com/papers/optimal-designs-for-a-grouped-sequential-binomial-trial-37k6n52qum?utm_source=chatgpt&utm_medium=tool), [Biometrics 1990](https://doi.org/10.2307/2532095) | Their geometric characterization and enumeration concern grouped binomial trials. Does the admissible design class include convex mixtures over different complete calendars with ordered-history decisions? |
+| [Novikov and Popoca-Jiménez](https://scispace.com/papers/optimal-group-sequential-tests-with-groups-of-random-size-5gehl8idgq?utm_source=chatgpt&utm_medium=tool), [Sequential Analysis](https://doi.org/10.1080/07474946.2022.2070213) | The abstract specifies independent random group sizes with given distributions. What changes when the full joint law across groups is a decision variable? |
+| [Novikov](https://scispace.com/papers/group-sequential-hypothesis-tests-with-variable-group-sizes-3a2dnk90?utm_source=chatgpt&utm_medium=tool), [Communications in Statistics](https://doi.org/10.1080/03610926.2023.2231155) | Compare the role of observation-dependent choices of sample size with the preassigned schedule here. |
+
+The earlier [ten-page draft](https://github.com/JaredVogler2/Agentic_maths/blob/2c9e44a039762f3330596677f31278f46bf6685f/problems/09-five-stage-designs/calendars.pdf) predates the exact cost of omission. Both versions are public.

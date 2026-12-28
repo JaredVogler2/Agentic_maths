@@ -1,4 +1,5 @@
 """Independent normalized linear programs, all row corners and synthetic tests."""
+from csv import DictReader
 from fractions import Fraction as F
 from itertools import product
 import json
@@ -65,7 +66,14 @@ def row_corners(L, U, p):
 
 
 def main():
-    raw = json.loads(Path(sys.argv[1]).read_text(), parse_float=F)["records"]
+    if sys.argv[1:] == ["--panel"]:
+        with Path("results/panel.csv").open(newline="") as f:
+            raw = [dict(dataset=row["system"], model=row["model"], paradigm=g,
+                        rmse=F(int(row[g]), 10000)) for row in DictReader(f)
+                   for g in ("real_finetuning", "simulated_training")]
+        assert len(raw) == 100
+    else:
+        raw = json.loads(Path(sys.argv[1]).read_text(), parse_float=F)["records"]
     cases = json.loads(Path("results/uncertain.json").read_text())
     count = 0
     for regime, tests in cases.items():

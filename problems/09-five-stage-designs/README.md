@@ -1,20 +1,28 @@
 # Five-stage futility designs
 
-[Review manuscript](calendars.pdf) · [LaTeX](calendars.tex) · [Reproduction and review](CALENDAR_REVIEW.md) · [All problems](../README.md) · [Progress log](#progress-log) · [Sources](SOURCES.md) · [Parent project PS-L066](../../publication_scout/opportunities/PS-L066_k-stage-phase2-designs/README.md)
+[Review manuscript](calendars.pdf) · [LaTeX](calendars.tex) · [Reproduction and review](CALENDAR_REVIEW.md) · [External review](external/START.md) · [All problems](../README.md) · [Progress log](#progress-log) · [Sources](SOURCES.md) · [Parent project PS-L066](../../publication_scout/opportunities/PS-L066_k-stage-phase2-designs/README.md)
 
-**Computational statistics** · Research draft and internal checks · 28 December 2026
+**Computational statistics** · External review draft · 28 December 2026
 
 ## Research question
 
-Which five-stage futility designs minimize sample size under the published constraints? Exact values would distinguish a heuristic's performance from the true limits of the model. The [paper](https://doi.org/10.1080/10618600.2025.2612633) and [supplement](https://doi.org/10.6084/m9.figshare.31062046.v1) are identified in the repository. The literature search returned mostly two-stage work, so external coverage here is weak.
+Which five-stage futility designs minimize sample size under the published constraints? Exact values would distinguish a heuristic's performance from the true limits of the model. The [paper](https://doi.org/10.1080/10618600.2025.2612633) and [supplement](https://doi.org/10.6084/m9.figshare.31062046.v1) are identified in the repository. The new review compares grouped binomial designs and random group sizes. A full-text priority review is still needed.
 
 **Current result.** A [randomized extension](MIXTURES.md) identifies exactly three necessary calendars for each of four caps. The [deterministic maps](SEPARATE.md) retain 26 possible winners under separate error limits.
 
 ## Next test
 
-Determine the best randomized EN₀ with no maximum-size cap and bound the improvement available to adaptive calendars. Audit the earlier deterministic horizon proof and obtain the original run settings.
+Determine the exact optimum restricted to two calendars. Determine the best randomized EN₀ with no maximum-size cap and bound the improvement available to adaptive calendars. Audit the earlier deterministic horizon proof and obtain the original run settings.
 
 ## Progress log
+
+### 2026-12-28 UTC · The cost of leaving out a calendar
+
+The [external review draft](calendars.pdf) adds a sharp bound in Section 8. Omit any one of the three optimal calendars. The cheapest feasible replacement at cap 71 increases the null mean by just **0.000000300179 observations**. The least-cost replacement still uses three calendars. Every two-calendar policy costs strictly more, and its exact optimum remains open. The very small penalties argue for caution about practical significance.
+
+The [proof supplement](REFEREE_CHECK.md) bounds the probability assigned to each optimal calendar in any near-optimal procedure. An independent exact search reading the printed calendar table covered 52,582,655 one- through five-look calendars with pruning. A second implementation matched every changed supporting plane. A separate [unpruned scan](results/tilt_scan.txt) checked 146,022,282 five-look comparisons, counting repeated calendars. All verification so far is internal.
+
+[Review questions](external/START.md) · [Fillable report](external/REPORT.pdf) · [Replay](external/replay.sh) · [Literature comparison](SOURCES.md)
 
 ### 2026-12-28 UTC · Review manuscript and sharp error sensitivity
 

@@ -1,6 +1,6 @@
 # Verification guide for randomized model selection
 
-[Manuscript](selection.pdf) · [LaTeX](selection.tex) · [Prior note](UNCERTAINTY.md) · [Sources](SOURCES.md) · [Research log](README.md)
+[Manuscript](selection.pdf) · [LaTeX](selection.tex) · [Prior note](UNCERTAINTY.md) · [External review](external/START.md) · [Sources](SOURCES.md) · [Research log](README.md)
 
 **28 December 2026 UTC.** The mathematical question concerns improvement on every allowed realization of one measured performance table. The comparator can choose a fixed model after seeing that table. It faces the same systems and the same scores as the lottery. One draw selects one model. The system can respond to the probabilities but cannot respond to the draw.
 
@@ -10,7 +10,7 @@
 |---|---|---|
 | Theorem 1 | For each comparator and challenged row, check the clipping formula at all ties and at both ends. A second candidate requires a strict ordering of two lower endpoints, hence contributes at most once per unordered pair. | The bound counts rows before deduplication. Tightness of that count is open. |
 | Propositions 2–3 | Expand the minimum of four linear expressions. Test the two opposite endpoint choices for two models, then the two endpoints and midpoint in the three-model example. | Rankings stay constant **within** each system. The identities of the worst systems may change. |
-| Theorem 4 | Check that the recession cone rules out zero scale and that the multiplier equality has the sign of the minimization objective. For the segment and box example check the stated dual weights on all columns. | This assumes independent choices of row polytopes. The general LP has an analytic derivation. Only the example and the interval specialization are tested computationally. |
+| Theorem 4 | Check that the recession cone rules out zero scale and that the multiplier equality has the sign of the minimization objective. For the segment and box example check the stated dual weights on all columns. | This assumes independent choices of row polytopes. The general LP has an analytic derivation. The [joint-score audit](POLYTOPES.md) checks 40 two-system instances and 16 full benchmark games. |
 | Tables 1–2 | Compare rational policies and dual upper bounds against both constructions, and separately check the adverse table at each policy using normalized variables. | The perturbation radii are sensitivity assumptions. The system collection has five members and both regimes use real test scores. |
 | Section 5.3 | Enumerate all 512 complete endpoint tables and check the two adverse tables with rational arithmetic. | The three-model example renormalizes the panel after restricting columns. It needs a separate certificate from the ten-model games. |
 
@@ -27,6 +27,8 @@ python3 -B scripts/three_systems.py | diff -u results/three_systems.txt -
 ```
 
 [reduced.py](scripts/reduced.py) builds the shorter game from the [integer scores](results/panel.csv) and checks each [archived certificate](results/uncertain.json) at its policy. It also reconstructs the earlier upper witnesses using [uncertain.py](scripts/uncertain.py). Both use the earlier bounds and experiment definitions. The [log](results/reduced.txt) gives all 16 full-box results, the separate endpoint test, exact small examples and 1,200 reproducible synthetic comparisons. The one-system and two-model subsets overlap. The [three-system test](scripts/three_systems.py) is standalone.
+
+With NumPy and SciPy installed, `bash external/replay.sh` also solves the [joint-score LP](scripts/polytope_audit.py) and compares the original 1,270 adversary programs and endpoint checks with the integer panel. The optional source comparison below independently checks the transcription.
 
 ## Compare against both sources and a separate optimization
 
