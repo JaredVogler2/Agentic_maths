@@ -42,7 +42,8 @@ def main():
     print(f"Matched {len(files)} files for {record['commit']}")
     if args.bundle:
         files["records/manifest.json"] = manifest
-        for name in ("README.md", "RELATED_WORK.md", "verify.py", "review.sh"):
+        for name in ("README.md", "RELATED_WORK.md", "verify.py", "review.sh",
+                     "review_packets.py", "reviewer_forms.py", "EXTERNAL.md"):
             files["records/" + name] = (HERE / name).read_bytes()
         for name in ("README.md", "index.json", "PORTFOLIO.md", "TEMPLATE.md"):
             files[name] = (HERE.parent / name).read_bytes()

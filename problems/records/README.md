@@ -1,8 +1,21 @@
 # Evidence for review · 28 December 2026
 
-[All problems](../README.md) · [Related work](RELATED_WORK.md) · [File manifest](manifest.json) · [Pinned evidence](https://github.com/JaredVogler2/Agentic_maths/tree/d8a5276f0ce3c82168d568f5b875d0727d8d3914/problems)
+[All problems](../README.md) · [Related work](RELATED_WORK.md) · [File manifest](manifest.json) · [Pinned evidence](https://github.com/JaredVogler2/Agentic_maths/tree/c29e3df8913b64eefe2cc18a0442cdc2af425e83/problems)
 
-The package covers **443 files across all 12 problems**. The [problem index](../README.md) gives the latest finding, code, sources and next test for each question. Research and verification used AI agents in the same project. Separate implementations and proof reviews can share assumptions. No external group has confirmed the new results and no manuscript has been submitted.
+The package covers **479 files across all 12 problems**. The [problem index](../README.md) gives the latest finding, code, sources and next test for each question. Research and verification used AI agents in the same project. Separate implementations and proof reviews can share assumptions. No external group has confirmed the new results and no manuscript has been submitted.
+
+## External review and general proofs · 28 December 2026 UTC
+
+The [standalone packets and draft invitations](EXTERNAL.md) give each reviewer a paper, proof supplement, optional fillable form, code and expected results. Both packets passed from clean extractions and the manuscripts rebuilt byte for byte. No invitation has been sent.
+
+| Study | Latest result | What needs scrutiny |
+|---|---|---|
+| [09 · Sequential testing](../09-five-stage-designs/external/START.md) | Omitting one of the three required calendars can cost as little as 0.00000030 expected observations under the null. Even the cheapest replacement still uses three calendars. | The constraints apply over the initial random draw. Check the equality cases and adaptive alternatives. The best two-calendar value remains unknown. |
+| [10 · Randomized model selection](../10-neural-operator-transfer/external/START.md) | A separate calculation for jointly constrained scores agreed on 40 exact small cases and matched 16 benchmark cases within 10⁻⁹. | Check the order of the decisions, possible dependence of scores and reduction to a finite game. Transfer to new systems remains untested. |
+| [11 · Periodic crystals](../11-crystal-grid/GLOBAL.md) | The proposed bound now covers all commensurate periods in the stated discrete SrTiO₃ model. The energy gap above translates exceeds 0.00495 eV per period cell. | Audit the local count, Ewald normalization and interpolation assumptions. The certificate passed on 581 terminal boxes. A separate field calculation sampled the spectrum. Continuous positions remain outside the result. |
+| [12 · Fullerene matchings](../12-fullerene-clar-bound/OBLIQUE.md) | A construction gives at least ⌈v/10⌉ resonant hexagons for every nonidentity Goldberg–Coxeter refinement except three pairs up to reflection. The density approaches 1/6 as the area factor grows. | Audit the seams, boundary losses and use of composition. The graph check covered 108 children. The argument leaves (2,0), (2,1), (3,1) and arbitrary fullerenes unresolved. |
+
+The [preceding review](https://github.com/JaredVogler2/Agentic_maths/tree/2c9e44a039762f3330596677f31278f46bf6685f/problems/records) covers [443 study files](https://github.com/JaredVogler2/Agentic_maths/tree/d8a5276f0ce3c82168d568f5b875d0727d8d3914/problems). This revision adds 36. Earlier sections below record the scope and limitations at each stage.
 
 ## Two manuscripts and two proof extensions · 28 December 2026 UTC
 
@@ -126,6 +139,33 @@ The additional computations ran in V8. The publication check compared 219 untouc
 
 ## Reproduce the checks
 
+### External review packets and general proofs
+
+Run these additional checks from the repository root with assertions enabled. Use the environments in the [09](../09-five-stage-designs/external/START.md) and [10](../10-neural-operator-transfer/external/START.md) guides and the [11](../11-crystal-grid/GLOBAL.md#5-reproduction-and-independent-tests) and [12](../12-fullerene-clar-bound/OBLIQUE.md#7-replay-and-independent-checks) proof drafts. The [archive instructions](EXTERNAL.md) also show how to run 09 and 10 as separate packets. These checks supplement the earlier suite in [review.sh](review.sh).
+
+```bash
+set -euo pipefail
+(cd problems/09-five-stage-designs && bash external/replay.sh)
+(cd problems/10-neural-operator-transfer && bash external/replay.sh)
+(
+  cd problems/11-crystal-grid
+  export OPENBLAS_NUM_THREADS=1
+  d=$(mktemp -d)
+  g++ -O3 -std=c++17 scripts/global_boxes.cpp -o "$d/boxes" -lgmpxx -lgmp
+  python3 -B scripts/cluster_audit.py | diff -u results/cluster_audit.txt -
+  python3 -B scripts/verify_global.py results/global.json "$d/boxes" 3 | diff -u results/global.txt -
+  python3 -B scripts/field_audit.py results/global.json | diff -u results/field_audit.txt -
+)
+(
+  cd problems/12-fullerene-clar-bound
+  for name in oblique density check_oblique oblique_audit; do
+    python3 -B "scripts/$name.py" | diff -u "results/$name.txt" -
+  done
+)
+```
+
+### Earlier manuscript and research checks
+
 Run the following in Bash from the repository root for the manuscript and parallel research checks. The full Hessian test and the three-pair recursion can take several minutes.
 
 ```bash
@@ -176,14 +216,14 @@ Use a checkout containing this record and the listed problem files. Run from the
 ```bash
 python3 problems/records/verify.py
 bash problems/records/review.sh
-python3 problems/records/verify.py --bundle parallel-manuscripts.zip
+python3 problems/records/verify.py --bundle research-review.zip
 ```
 
-- [verify.py](verify.py) checks the sizes and SHA-256 hashes of the 443 study files against the manifest. The optional ZIP includes those bytes and this guide, related work, manifest and two utilities. It requires a new output path. The ZIP also includes the problem index in Markdown and JSON, the portfolio and the template. These nine supporting files are outside the manifest. Extra files in the checkout are ignored.
+- [verify.py](verify.py) checks the sizes and SHA-256 hashes of the 479 study files against the manifest. The optional ZIP includes those bytes and this guide, related work, manifest and two utilities. It requires a new output path. The ZIP also includes the problem index in Markdown and JSON, the portfolio and the template. The two review builders and [packet instructions](EXTERNAL.md) are also included. These twelve supporting files are outside the manifest. Extra files in the checkout are ignored.
 - [review.sh](review.sh) compares actual output with saved logs. It runs the tree lemmas and the entire 23-leaf case, checks the original three grid calculations, reruns the four-row sweep and bounds, and checks 18 modified leapfrog examples. It also checks triangular refinements, ring examples, the crystal interval certificate and both numerical tests, and the new inventory aggregation. It also replays the 03 margin checks, 12 seam cases, 11 plane certificate and 08 computational supplement. The current replay includes the 07 reserve tests, the 09 calendar scan and stability calculations, the 10 reduced games on the archived panel, the 11 five-plane and full-cube tests, and the 12 local strip and expectation checks. Use the linked instructions for the external inputs to 04, 06, the 07 re-extraction, the 10 source comparison and the 12 generator scans. This is a subset of the full computations.
 - For the extensions, follow the proof links in the latest findings table. The JavaScript checks require Node.js with BigInt support. To check the two drafts with Node.js 18 or later, use the commands above. The seven-state generator additionally uses GMP. The replay script covers a subset of computational checks. The 08 manuscript has its own build commands in the review checklist.
 - For full checks use the linked proof pages from a full checkout. The tree census is regenerated from [these commands](../08-six-state-phylogenies/ARGUMENT.md#reproduce). The separate schedule search requires GMP. The fullerene drivers use pinned generator sources and regenerate large streams. Raw streams and the parent projects are outside the ZIP.
-- If the working folders change, keep this record intact. Run `python3 problems/records/verify.py --problems /path/to/pinned-checkout/problems` with the [pinned revision](https://github.com/JaredVogler2/Agentic_maths/tree/d8a5276f0ce3c82168d568f5b875d0727d8d3914). To run the replay there, copy this records directory alongside all twelve study folders.
+- If the working folders change, keep this record intact. Run `python3 problems/records/verify.py --problems /path/to/pinned-checkout/problems` with the [pinned revision](https://github.com/JaredVogler2/Agentic_maths/tree/c29e3df8913b64eefe2cc18a0442cdc2af425e83). To run the replay there, copy this records directory alongside all twelve study folders.
 
 **Replay log · first 115-file archive only, 2026-12-27.** Two independent archive builds were byte-identical. The four checks passed from a newly extracted copy. The verifier rejected both a same-length edit and a missing file in that copy. These tests check packaging and reproducibility. Review of mathematical completeness remains separate.
 

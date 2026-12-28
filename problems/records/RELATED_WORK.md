@@ -2,6 +2,15 @@
 
 [Review guide](README.md) · 2026-12-28 UTC
 
+## 28 December 2026 · External review and general proofs
+
+The [review questions and draft invitations](EXTERNAL.md) identify the comparisons to send with each paper. The latest search for 09 and 10 used abstracts and citation records. Priority requires further full-text review.
+
+- **09.** [Therneau, Wieand and Chang, Novikov and Popoca-Jiménez, and Novikov](../09-five-stage-designs/SOURCES.md) discuss grouped trials, random group sizes and adaptive choices. Check which results optimize a joint law over complete schedules and whether they imply the exact cost of excluding one schedule.
+- **10.** [Mausser and Laguna, and Kawase and Sumita](../10-neural-operator-transfer/SOURCES.md) provide comparisons for relative regret and randomization. Check the effect of row normalization and the fixed model chosen after the table is observed. The [additional calculations](../10-neural-operator-transfer/POLYTOPES.md) test the formulation under joint constraints.
+- **11.** The [all-period argument](../11-crystal-grid/GLOBAL.md) replaces a restriction to particular frequency planes with a certificate on the entire frequency cube. A comparison with [earlier crystal optimization](../11-crystal-grid/SOURCES.md) must specify the potential, lattice, stoichiometry, boundary conventions and competing configurations.
+- **12.** The [construction](../12-fullerene-clar-bound/OBLIQUE.md) gives a bound uniform in the parent, along with a rate for the density. Check [earlier results](../12-fullerene-clar-bound/SOURCES.md) under equivalent names for these graph transformations, disjoint resonant hexagons and Clar covers.
+
 ## 28 December 2026 · Manuscript and proof review
 
 - **09.** The [source audit](../09-five-stage-designs/SOURCES.md) distinguishes randomization at a decision from randomizing the entire calendar. The elementary support bound permits three components. The proposed result proves necessity and locates a sharp local stability boundary in each of four instances. Check alternative definitions of error control and the scope of earlier constrained stopping results.
