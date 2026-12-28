@@ -2,6 +2,11 @@
 
 [Review guide](README.md) · 2026-12-28 UTC
 
+## 28 December 2026 · Crystal and fullerene follow-up
+
+- **11.** The [additional screen](../11-crystal-grid/SOURCES.md) compares finite Coulomb searches, rock-salt optimality and generalized Ising certificates. A referee should compare the quantifiers over periods, the configuration space and the infinite-range term. The [perturbation result](../11-crystal-grid/ROBUSTNESS.md) assumes a uniform per-site range bound and finite support.
+- **12.** The [additional screen](../12-fullerene-clar-bound/SOURCES.md) distinguishes simultaneous resonance from universal resonance of every choice of faces. Compare the [three transfer arguments](../12-fullerene-clar-bound/DESCENT.md) with work on cycle partitions, perfect matchings and capped tubes. The smallest-exception reduction concerns the original threshold. The stronger threshold is a separate question.
+
 ## 28 December 2026 · External review and general proofs
 
 The [review questions and draft invitations](EXTERNAL.md) identify the comparisons to send with each paper. The latest search for 09 and 10 used abstracts and citation records. Priority requires further full-text review.

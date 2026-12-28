@@ -1,4 +1,4 @@
-"""Build the two fillable review sheets. Tested with ReportLab 4.4.9."""
+"""Build the fillable review sheets. Tested with ReportLab 4.4.9."""
 from pathlib import Path
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.pdfbase import pdfmetrics
@@ -24,6 +24,12 @@ STUDIES = {
         "Check the clipping proof, the smallest counterexample and the polytope dual in Sections 2-4.",
         "Are any minimizing tables missing? Are the LP normalization and signs valid?",
         "Which conclusions depend on the score set or on keeping systems independent?"),
+    "11-crystal-grid": (
+        "A periodic crystal energy gap", "Mathematical materials science", "#254F7C",
+        "Does the certificate cover every commensurate period?",
+        "Check the physical conventions in Section 2 and the interval proof in Sections 4–7.",
+        "Audit the exact zeros, the corner Hessians and the use of the auxiliary planes.",
+        "Does the block argument justify the tolerance in Section 8 for all permitted local terms?"),
 }
 
 

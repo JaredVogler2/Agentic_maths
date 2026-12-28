@@ -4,13 +4,13 @@
 
 ## Research review
 
-The [external review guide](records/EXTERNAL.md) provides standalone packets for 09 and 10 and two invitation drafts. The [28 December evidence package](records/README.md) covers all twelve folders. The [source comparison](records/RELATED_WORK.md) identifies earlier work and open priority questions. The [offline checks](records/review.sh) replay selected calculations. All mathematical and computational claims are subject to external review.
+The [external review guide](records/EXTERNAL.md) provides standalone packets and draft invitations for 09, 10 and 11. The [28 December evidence package](records/README.md) covers all twelve folders. The [source comparison](records/RELATED_WORK.md) identifies earlier work and open priority questions. The [offline checks](records/review.sh) replay selected calculations. All mathematical and computational claims are subject to external review.
 
 - **08** · [Nine-page manuscript](08-six-state-phylogenies/phylogenetics.pdf) · [SIAM submission packet and review checklist](08-six-state-phylogenies/SUBMISSION.md) · [Exact competitor count](08-six-state-phylogenies/CLADE_CHECK.md) · [Separate conditional result on quartet closure](08-six-state-phylogenies/QUARTET_CLOSURE.md)
 - **09** · [Eleven-page manuscript on five-look trials](09-five-stage-designs/calendars.pdf) · [Review and replay](09-five-stage-designs/external/START.md) · [Three necessary calendars](09-five-stage-designs/MIXTURES.md)
 - **10** · [Eight-page manuscript on model selection](10-neural-operator-transfer/selection.pdf) · [Review and replay](10-neural-operator-transfer/external/START.md) · [Interval certificates](10-neural-operator-transfer/UNCERTAINTY.md)
-- **11** · [All commensurate periods](11-crystal-grid/GLOBAL.md) · [Five frequency planes](11-crystal-grid/SLABS.md) · [Periodic SrTiO₃ manuscript](11-crystal-grid/MANUSCRIPT.md) · [Two unbounded periods](11-crystal-grid/PLANES.md) · [One unbounded period](11-crystal-grid/TUBES.md)
-- **12** · [General refinements and Clar density](12-fullerene-clar-bound/OBLIQUE.md) · [One matching for three constructions](12-fullerene-clar-bound/RUNS.md) · [Chiral grids](12-fullerene-clar-bound/CHIRAL.md) · [Equivalent problem for all fullerenes](12-fullerene-clar-bound/FACE_COVERS.md) · [Triangular refinements](12-fullerene-clar-bound/REFINEMENTS.md) · [Capped tubes](12-fullerene-clar-bound/RINGS.md)
+- **11** · [Eleven-page manuscript on periodic SrTiO₃](11-crystal-grid/crystal.pdf) · [Review and replay](11-crystal-grid/external/START.md) · [Local perturbation bound](11-crystal-grid/ROBUSTNESS.md) · [All commensurate periods](11-crystal-grid/GLOBAL.md) · [Broader working notes](11-crystal-grid/MANUSCRIPT.md)
+- **12** · [Where a first additional exception can occur](12-fullerene-clar-bound/DESCENT.md) · [Midpoint formula and tube extensions](12-fullerene-clar-bound/FREQUENCY2.md) · [(2,1) transfer](12-fullerene-clar-bound/CHIRAL21.md) · [(3,1) transfer](12-fullerene-clar-bound/CHIRAL31.md) · [General transformations](12-fullerene-clar-bound/OBLIQUE.md) · [Equivalent problem for all fullerenes](12-fullerene-clar-bound/FACE_COVERS.md)
 - **03** · [Reconstructing FAERS denominators from rounded statistics](03-faers-counting-units/LABELLED_CHECK.md) · [Source and figure audit](03-faers-counting-units/SOURCES.md)
 
 ### Further results from 28 December
@@ -35,8 +35,8 @@ Each folder includes the question, a dated progress log, evidence, limitations, 
 | [08 · State-limited phylogenetic characters](08-six-state-phylogenies/README.md) | Proposed exact threshold 3r+1 for r ≥ 4, plus a linked-quartet lower bound. A direct count gave one realization in each of 1,926 trials and three larger tests | Obtain human review |
 | [09 · Five-stage futility designs](09-five-stage-designs/README.md) | Even the cheapest omission still uses three calendars. At cap 71 its penalty is about 0.00000030 expected observations | Review the proof and bound two-calendar optima |
 | [10 · Neural operators on real systems](10-neural-operator-transfer/README.md) | Joint-score optimization matched 40 exact two-system games and 16 benchmark certificates within 10⁻⁹ | Review the reduction and test paired errors |
-| [11 · Crystal grid optimization](11-crystal-grid/README.md) | In the fixed SrTiO₃ grid model, the proposed proof gives a gap above 0.00495 eV per period cell at every commensurate period, including oblique cells | Seek external validation of the certificate |
-| [12 · Fullerene Clar numbers](12-fullerene-clar-bound/README.md) | Clar number at least ⌈v/10⌉ for all nonidentity transformations except three parameter pairs. The density tends uniformly to 1/6 as the area factor grows | Address (2,0), (2,1) and (3,1) |
+| [11 · Crystal grid optimization](11-crystal-grid/README.md) | The all-period SrTiO₃ grid gap exceeds 0.00495 eV per period cell. A bounded local correction preserves more than three quarters of it | Seek external validation of the certificate |
+| [12 · Fullerene Clar numbers](12-fullerene-clar-bound/README.md) | A smallest additional exception must have no nonidentity refinement representation or be a (2,0) child of such a parent | Bound the midpoint deficit for arbitrary parents |
 
 ## Working on a problem
 

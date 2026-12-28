@@ -20,6 +20,17 @@ PACKETS = {
          "check_uncertain.py"],
         ["uncertain.json", "panel.csv", "reduced.txt", "polytope_audit.txt",
          "three_systems.txt", "uncertain.txt", "check_uncertain.txt"]),
+    "11-crystal-grid": (
+        "crystal",
+        ["GLOBAL.md", "PLANES.md", "TUBES.md", "LOCAL_PACKING.md",
+         "SLABS.md", "MANUSCRIPT.md", "ROBUSTNESS.md"],
+        ["cluster_audit.py", "local_packing.py", "check_slabs.py", "primitive.py",
+         "blocks.py", "verify_tubes.py", "verify_planes.py", "verify_global.py",
+         "global_boxes.cpp", "ewald2.py", "field_audit.py", "search_global.py",
+         "search_tubes.py"],
+        ["global.json", "planes.json", "global_nodes.txt", "global.txt", "planes.txt",
+         "cluster_audit.txt", "local_packing.txt", "contacts.txt", "blocks.txt",
+         "primitive.txt", "field_audit.txt"]),
 }
 
 

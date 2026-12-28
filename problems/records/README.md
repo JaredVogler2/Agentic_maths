@@ -1,8 +1,15 @@
 # Evidence for review · 28 December 2026
 
-[All problems](../README.md) · [Related work](RELATED_WORK.md) · [File manifest](manifest.json) · [Pinned evidence](https://github.com/JaredVogler2/Agentic_maths/tree/c29e3df8913b64eefe2cc18a0442cdc2af425e83/problems)
+[All problems](../README.md) · [Related work](RELATED_WORK.md) · [File manifest](manifest.json) · [Pinned evidence](https://github.com/JaredVogler2/Agentic_maths/tree/fe8a450c06dac385ac68fcba780d1c239807d7af/problems)
 
-The package covers **479 files across all 12 problems**. The [problem index](../README.md) gives the latest finding, code, sources and next test for each question. Research and verification used AI agents in the same project. Separate implementations and proof reviews can share assumptions. No external group has confirmed the new results and no manuscript has been submitted.
+The package covers **509 files across all 12 problems**. The [problem index](../README.md) gives the latest finding, code, sources and next test for each question. Research and verification used AI agents in the same project. Separate implementations and proof reviews can share assumptions. No external group has confirmed the new results and no manuscript has been submitted.
+
+## Crystal review and the three fullerene families · 28 December 2026 UTC
+
+- **11.** The [eleven-page paper](../11-crystal-grid/crystal.pdf) isolates the all-period discrete theorem and a [new stability argument](../11-crystal-grid/ROBUSTNESS.md). The [external packet](../11-crystal-grid/external/START.md) rebuilt byte for byte and passed its full replay outside the checkout. Direct sums and a rational inverse reproduce the earlier primitive corrections. The position grid, exclusion rules and interaction are fixed.
+- **12.** A [descent argument](../12-fullerene-clar-bound/DESCENT.md) combines the [(2,1)](../12-fullerene-clar-bound/CHIRAL21.md) and [(3,1)](../12-fullerene-clar-bound/CHIRAL31.md) transfers with the earlier area theorem. The [(2,0) formula](../12-fullerene-clar-bound/FREQUENCY2.md) optimizes midpoint hexagons. It also yields a sufficient length for all three families with compatible caps. A fresh run reproduced the no-opposite matching counts on 5,900,939 generated parents through 114. The general conjecture is open.
+
+This record extends [the previous review](https://github.com/JaredVogler2/Agentic_maths/tree/5c87870ed368a9b02566dc2b7d60eef591c8b2a8/problems/records) and [its evidence](https://github.com/JaredVogler2/Agentic_maths/tree/c29e3df8913b64eefe2cc18a0442cdc2af425e83/problems). The [three review packets](EXTERNAL.md) are reproducible from this snapshot. No reviewer has been contacted.
 
 ## External review and general proofs · 28 December 2026 UTC
 
@@ -139,9 +146,13 @@ The additional computations ran in V8. The publication check compared 219 untouc
 
 ## Reproduce the checks
 
+### Crystal packet and family checks
+
+Follow [the crystal guide](../11-crystal-grid/external/START.md) for dependencies. From the root use `JOBS=3 bash problems/11-crystal-grid/external/replay.sh` for all manuscript checks. The [family replay](../12-fullerene-clar-bound/DESCENT.md#independent-checks-and-limits) covers both chiral constructions and the midpoint and tube arguments. [review.sh](review.sh) includes those five offline tests and the direct primitive and block checks. The [large matching run](../12-fullerene-clar-bound/FREQUENCY2.md#4-a-larger-finite-search-for-the-matching-condition) and [parent cover sweep](../12-fullerene-clar-bound/CHIRAL21.md#5-verification-and-finite-range) need separate generator sources.
+
 ### External review packets and general proofs
 
-Run these additional checks from the repository root with assertions enabled. Use the environments in the [09](../09-five-stage-designs/external/START.md) and [10](../10-neural-operator-transfer/external/START.md) guides and the [11](../11-crystal-grid/GLOBAL.md#5-reproduction-and-independent-tests) and [12](../12-fullerene-clar-bound/OBLIQUE.md#7-replay-and-independent-checks) proof drafts. The [archive instructions](EXTERNAL.md) also show how to run 09 and 10 as separate packets. These checks supplement the earlier suite in [review.sh](review.sh).
+Run these additional checks from the repository root with assertions enabled. Use the environments in the [09](../09-five-stage-designs/external/START.md) and [10](../10-neural-operator-transfer/external/START.md) guides and the [11](../11-crystal-grid/GLOBAL.md#5-reproduction-and-independent-tests) and [12](../12-fullerene-clar-bound/OBLIQUE.md#7-replay-and-independent-checks) proof drafts. The [archive instructions](EXTERNAL.md) also show how to run 09, 10 and 11 as separate packets. These checks supplement the earlier suite in [review.sh](review.sh).
 
 ```bash
 set -euo pipefail
@@ -219,11 +230,11 @@ bash problems/records/review.sh
 python3 problems/records/verify.py --bundle research-review.zip
 ```
 
-- [verify.py](verify.py) checks the sizes and SHA-256 hashes of the 479 study files against the manifest. The optional ZIP includes those bytes and this guide, related work, manifest and two utilities. It requires a new output path. The ZIP also includes the problem index in Markdown and JSON, the portfolio and the template. The two review builders and [packet instructions](EXTERNAL.md) are also included. These twelve supporting files are outside the manifest. Extra files in the checkout are ignored.
+- [verify.py](verify.py) checks the sizes and SHA-256 hashes of the 509 study files against the manifest. The optional ZIP includes those bytes and this guide, related work, manifest and two utilities. It requires a new output path. The ZIP also includes the problem index in Markdown and JSON, the portfolio and the template. The two review builders and [packet instructions](EXTERNAL.md) are also included. These twelve supporting files are outside the manifest. Extra files in the checkout are ignored.
 - [review.sh](review.sh) compares actual output with saved logs. It runs the tree lemmas and the entire 23-leaf case, checks the original three grid calculations, reruns the four-row sweep and bounds, and checks 18 modified leapfrog examples. It also checks triangular refinements, ring examples, the crystal interval certificate and both numerical tests, and the new inventory aggregation. It also replays the 03 margin checks, 12 seam cases, 11 plane certificate and 08 computational supplement. The current replay includes the 07 reserve tests, the 09 calendar scan and stability calculations, the 10 reduced games on the archived panel, the 11 five-plane and full-cube tests, and the 12 local strip and expectation checks. Use the linked instructions for the external inputs to 04, 06, the 07 re-extraction, the 10 source comparison and the 12 generator scans. This is a subset of the full computations.
 - For the extensions, follow the proof links in the latest findings table. The JavaScript checks require Node.js with BigInt support. To check the two drafts with Node.js 18 or later, use the commands above. The seven-state generator additionally uses GMP. The replay script covers a subset of computational checks. The 08 manuscript has its own build commands in the review checklist.
 - For full checks use the linked proof pages from a full checkout. The tree census is regenerated from [these commands](../08-six-state-phylogenies/ARGUMENT.md#reproduce). The separate schedule search requires GMP. The fullerene drivers use pinned generator sources and regenerate large streams. Raw streams and the parent projects are outside the ZIP.
-- If the working folders change, keep this record intact. Run `python3 problems/records/verify.py --problems /path/to/pinned-checkout/problems` with the [pinned revision](https://github.com/JaredVogler2/Agentic_maths/tree/c29e3df8913b64eefe2cc18a0442cdc2af425e83). To run the replay there, copy this records directory alongside all twelve study folders.
+- If the working folders change, keep this record intact. Run `python3 problems/records/verify.py --problems /path/to/pinned-checkout/problems` with the [pinned revision](https://github.com/JaredVogler2/Agentic_maths/tree/fe8a450c06dac385ac68fcba780d1c239807d7af). To run the replay there, copy this records directory alongside all twelve study folders.
 
 **Replay log · first 115-file archive only, 2026-12-27.** Two independent archive builds were byte-identical. The four checks passed from a newly extracted copy. The verifier rejected both a same-length edit and a missing file in that copy. These tests check packaging and reproducibility. Review of mathematical completeness remains separate.
 

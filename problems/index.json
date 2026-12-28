@@ -821,10 +821,10 @@
       "topic": "Solid-state chemistry",
       "question": "What global and local stability guarantees hold for the fixed periodic SrTiO₃ model beyond finite grids?",
       "origin": "PS-L081",
-      "review_type": "manuscript for review",
-      "update": "In the fixed SrTiO₃ grid model, the proposed proof gives a gap above 0.00495 eV per period cell at every commensurate period, including oblique cells",
+      "review_type": "external review draft",
+      "update": "The all-period SrTiO₃ grid gap exceeds 0.00495 eV per period cell. A bounded local correction preserves more than three quarters of it",
       "status": "Seek external validation of the certificate",
-      "next_test": "Independently derive and check the Ewald, interpolation, local counting and kernel steps. Test parameter sensitivity and the sharp gap.",
+      "next_test": "Seek external audit of the normalization, sign bounds and block proof. Quantify stability for realistic parameter changes and find the sharp gap.",
       "sources": [
         "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L081_certified-crystal-structure-prediction/STATUS.md",
         "https://doi.org/10.1038/s41586-023-06071-y",
@@ -845,7 +845,10 @@
         "https://scispace.com/papers/polarization-of-lattices-stable-cold-spots-and-spherical-526xix5z1wjn?utm_source=chatgpt&utm_medium=tool",
         "https://scispace.com/papers/short-and-long-range-order-of-the-binary-madelung-lattice-3f8g9izhhv?utm_source=chatgpt&utm_medium=tool",
         "https://scispace.com/papers/some-results-on-the-electrostatic-energy-of-ionic-crystals-1uqz1a3ltj?utm_source=chatgpt&utm_medium=tool",
-        "https://scispace.com/papers/on-sarnak-strombergsson-conjecture-ff1orpojuzu4?utm_source=chatgpt&utm_medium=tool"
+        "https://scispace.com/papers/on-sarnak-strombergsson-conjecture-ff1orpojuzu4?utm_source=chatgpt&utm_medium=tool",
+        "https://doi.org/10.1038/s41524-025-01690-7",
+        "https://doi.org/10.1142/S021820252150007X",
+        "https://doi.org/10.1103/PhysRevB.94.134424"
       ],
       "outputs": [
         "problems/11-crystal-grid/results/all_waves.csv",
@@ -912,7 +915,12 @@
         "problems/11-crystal-grid/results/field_audit.txt",
         "problems/11-crystal-grid/results/global.json",
         "problems/11-crystal-grid/results/global.txt",
-        "problems/11-crystal-grid/results/global_nodes.txt"
+        "problems/11-crystal-grid/results/global_nodes.txt",
+        "problems/11-crystal-grid/crystal.pdf",
+        "problems/11-crystal-grid/external/REPORT.pdf",
+        "problems/11-crystal-grid/results/blocks.txt",
+        "problems/11-crystal-grid/results/contacts.txt",
+        "problems/11-crystal-grid/results/primitive.txt"
       ],
       "details": "problems/11-crystal-grid/README.md",
       "literature": "problems/11-crystal-grid/SOURCES.md",
@@ -956,9 +964,12 @@
         "problems/11-crystal-grid/scripts/field_audit.py",
         "problems/11-crystal-grid/scripts/global_boxes.cpp",
         "problems/11-crystal-grid/scripts/search_global.py",
-        "problems/11-crystal-grid/scripts/verify_global.py"
+        "problems/11-crystal-grid/scripts/verify_global.py",
+        "problems/11-crystal-grid/external/replay.sh",
+        "problems/11-crystal-grid/scripts/blocks.py",
+        "problems/11-crystal-grid/scripts/primitive.py"
       ],
-      "reproduction": "problems/11-crystal-grid/GLOBAL.md",
+      "reproduction": "problems/11-crystal-grid/external/replay.sh",
       "proof": "problems/11-crystal-grid/AUDIT.md",
       "progress": [
         {
@@ -1029,6 +1040,12 @@
           "stage": "Three-dimensional periodic certificate",
           "summary": "In the fixed SrTiO₃ grid model, the proposed proof gives a gap above 0.00495 eV per period cell at every commensurate period, including oblique cells.",
           "commit": "c29e3df8913b64eefe2cc18a0442cdc2af425e83"
+        },
+        {
+          "date": "2026-12-28",
+          "stage": "Crystal review packet and local stability",
+          "summary": "The all-period SrTiO₃ grid gap exceeds 0.00495 eV per period cell. A bounded local correction preserves more than three quarters of it.",
+          "commit": "fe8a450c06dac385ac68fcba780d1c239807d7af"
         }
       ],
       "proof_notes": [
@@ -1051,9 +1068,13 @@
         "problems/11-crystal-grid/TUBES.md",
         "problems/11-crystal-grid/PLANES.md",
         "problems/11-crystal-grid/SLABS.md",
-        "problems/11-crystal-grid/GLOBAL.md"
+        "problems/11-crystal-grid/GLOBAL.md",
+        "problems/11-crystal-grid/ROBUSTNESS.md",
+        "problems/11-crystal-grid/crystal.tex",
+        "problems/11-crystal-grid/external/START.md"
       ],
-      "latest_proof": "problems/11-crystal-grid/GLOBAL.md"
+      "latest_proof": "problems/11-crystal-grid/crystal.tex",
+      "review_request": "problems/11-crystal-grid/external/START.md"
     },
     {
       "key": "fullerenes",
@@ -1061,9 +1082,9 @@
       "question": "How many alternating faces suffice to certify the target Clar bound?",
       "origin": "PS-L077",
       "review_type": "proof drafts and finite checks",
-      "update": "Clar number at least ⌈v/10⌉ for all nonidentity transformations except three parameter pairs. The density tends uniformly to 1/6 as the area factor grows",
-      "status": "Address (2,0), (2,1) and (3,1)",
-      "next_test": "Check the oblique construction externally. Seek bounds for the three omitted pairs outside known exceptions and for fullerenes without a refinement description.",
+      "update": "A smallest additional exception must have no nonidentity refinement representation or be a (2,0) child of such a parent",
+      "status": "Bound the midpoint deficit for arbitrary parents",
+      "next_test": "Seek a cycle and isolated-edge partition with q at most N/5 + 4, or use old hexagons. Guarantee enough simultaneous resonances or residual pairs for both chiral families.",
       "sources": [
         "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L077_fullerene-clar-lower-bound/STATUS.md",
         "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L077_fullerene-clar-lower-bound/literature/CWY_STATEMENT_RECHECK_2026-10-05.md",
@@ -1078,7 +1099,8 @@
         "https://scispace.com/papers/odd-cycle-transversals-and-independent-sets-in-fullerene-6qxe7o5jxb68?utm_source=chatgpt&utm_medium=tool",
         "https://scispace.com/papers/construction-of-fullerenes-2fy9ubkyyc?utm_source=chatgpt&utm_medium=tool",
         "https://scispace.com/papers/maximum-weighted-induced-bipartite-subgraphs-and-acyclic-299brgx5ot?utm_source=chatgpt&utm_medium=tool",
-        "https://scispace.com/papers/partitioning-planar-graphs-a-fast-combinatorial-approach-for-57li9mgk4x?utm_source=chatgpt&utm_medium=tool"
+        "https://scispace.com/papers/partitioning-planar-graphs-a-fast-combinatorial-approach-for-57li9mgk4x?utm_source=chatgpt&utm_medium=tool",
+        "https://scispace.com/papers/on-k-resonant-fullerene-graphs-5bk5uth987?utm_source=chatgpt&utm_medium=tool"
       ],
       "outputs": [
         "problems/12-fullerene-clar-bound/results/boundary.txt",
@@ -1107,7 +1129,16 @@
         "problems/12-fullerene-clar-bound/results/check_oblique.txt",
         "problems/12-fullerene-clar-bound/results/density.txt",
         "problems/12-fullerene-clar-bound/results/oblique.txt",
-        "problems/12-fullerene-clar-bound/results/oblique_audit.txt"
+        "problems/12-fullerene-clar-bound/results/oblique_audit.txt",
+        "problems/12-fullerene-clar-bound/results/chiral21.txt",
+        "problems/12-fullerene-clar-bound/results/chiral21_metric.txt",
+        "problems/12-fullerene-clar-bound/results/chiral21_small.txt",
+        "problems/12-fullerene-clar-bound/results/chiral21_stream.txt",
+        "problems/12-fullerene-clar-bound/results/chiral21_sweep.txt",
+        "problems/12-fullerene-clar-bound/results/chiral31.txt",
+        "problems/12-fullerene-clar-bound/results/family_audit.txt",
+        "problems/12-fullerene-clar-bound/results/frequency2.txt",
+        "problems/12-fullerene-clar-bound/results/frequency2_parents.txt"
       ],
       "details": "problems/12-fullerene-clar-bound/README.md",
       "literature": "problems/12-fullerene-clar-bound/SOURCES.md",
@@ -1142,9 +1173,15 @@
         "problems/12-fullerene-clar-bound/scripts/check_oblique.py",
         "problems/12-fullerene-clar-bound/scripts/density.py",
         "problems/12-fullerene-clar-bound/scripts/oblique.py",
-        "problems/12-fullerene-clar-bound/scripts/oblique_audit.py"
+        "problems/12-fullerene-clar-bound/scripts/oblique_audit.py",
+        "problems/12-fullerene-clar-bound/scripts/chiral21.py",
+        "problems/12-fullerene-clar-bound/scripts/chiral21_metric.py",
+        "problems/12-fullerene-clar-bound/scripts/chiral21_sweep.sh",
+        "problems/12-fullerene-clar-bound/scripts/chiral31.py",
+        "problems/12-fullerene-clar-bound/scripts/family_audit.py",
+        "problems/12-fullerene-clar-bound/scripts/frequency2.py"
       ],
-      "reproduction": "problems/12-fullerene-clar-bound/OBLIQUE.md",
+      "reproduction": "problems/12-fullerene-clar-bound/DESCENT.md",
       "progress": [
         {
           "date": "2026-12-27",
@@ -1196,6 +1233,12 @@
           "stage": "Goldberg–Coxeter transformations and limiting density",
           "summary": "Clar number at least ⌈v/10⌉ for all nonidentity transformations except three parameter pairs. The density tends uniformly to 1/6 as the area factor grows.",
           "commit": "c29e3df8913b64eefe2cc18a0442cdc2af425e83"
+        },
+        {
+          "date": "2026-12-28",
+          "stage": "Chiral transfers, midpoint count and least-exception reduction",
+          "summary": "A smallest additional exception must have no nonidentity refinement representation or be a (2,0) child of such a parent.",
+          "commit": "fe8a450c06dac385ac68fcba780d1c239807d7af"
         }
       ],
       "proof": "problems/12-fullerene-clar-bound/FLIPS.md",
@@ -1213,9 +1256,13 @@
         "problems/12-fullerene-clar-bound/RINGS.md",
         "problems/12-fullerene-clar-bound/CHIRAL.md",
         "problems/12-fullerene-clar-bound/RUNS.md",
-        "problems/12-fullerene-clar-bound/OBLIQUE.md"
+        "problems/12-fullerene-clar-bound/OBLIQUE.md",
+        "problems/12-fullerene-clar-bound/CHIRAL21.md",
+        "problems/12-fullerene-clar-bound/CHIRAL31.md",
+        "problems/12-fullerene-clar-bound/DESCENT.md",
+        "problems/12-fullerene-clar-bound/FREQUENCY2.md"
       ],
-      "latest_proof": "problems/12-fullerene-clar-bound/OBLIQUE.md"
+      "latest_proof": "problems/12-fullerene-clar-bound/DESCENT.md"
     }
   ],
   "path_base": "repository root",
@@ -1225,7 +1272,7 @@
     "manifest": "problems/records/manifest.json",
     "verify": "problems/records/verify.py",
     "replay": "problems/records/review.sh",
-    "evidence_commit": "c29e3df8913b64eefe2cc18a0442cdc2af425e83",
+    "evidence_commit": "fe8a450c06dac385ac68fcba780d1c239807d7af",
     "problems": [
       "01",
       "02",
@@ -1241,8 +1288,8 @@
       "12"
     ],
     "date_utc": "2026-12-28",
-    "review": "External review packets for 09 and 10. Internal proof checks for 11 and 12. No reviewer contacted or journal submission made.",
-    "previous_review_commit": "2c9e44a039762f3330596677f31278f46bf6685f",
+    "review": "External review packets for 09, 10 and 11. Proof drafts and internal checks for 12. No reviewer contacted or journal submission made.",
+    "previous_review_commit": "5c87870ed368a9b02566dc2b7d60eef591c8b2a8",
     "external_review": "problems/records/EXTERNAL.md",
     "packet_builder": "problems/records/review_packets.py"
   }

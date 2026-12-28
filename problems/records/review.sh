@@ -88,3 +88,12 @@ python3 scripts/verify_slabs.py results/slabs.json | diff -u results/slabs.txt -
 python3 scripts/verify_leakage.py results/slabs.json results/planes.json | diff -u results/leakage.txt -
 python3 scripts/check_slabs.py results/slabs.json | diff -u results/slabs_check.txt -
 echo '11 passed for the five planes, full cube and 12478 frequencies'
+for test in primitive blocks; do
+    python3 "scripts/$test.py" | diff -u "results/$test.txt" -
+done
+echo '11 passed for direct primitive corrections and local perturbation counts'
+cd "$root/12-fullerene-clar-bound"
+for test in family_audit chiral21_metric chiral21 chiral31 frequency2; do
+    python3 "scripts/$test.py" | diff -u "results/$test.txt" -
+done
+echo '12 passed for chiral joins, transfer constructions and midpoint and tube checks'
