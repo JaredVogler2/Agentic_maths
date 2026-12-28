@@ -2,6 +2,13 @@
 
 [Review guide](README.md) · 2026-12-28 UTC
 
+## 28 December 2026 · Follow-up comparisons
+
+- **08.** The revised manuscript cites [Semple and Steel](https://doi.org/10.1006/aama.2001.0772) with the corrected DOI. The [new search and source notes](../08-six-state-phylogenies/SOURCES.md) identify the full comparison with Huber, Moulton and Steel as a remaining priority check.
+- **11.** The [new three-plane result](../11-crystal-grid/PLANES.md) treats two independent long periods under the specified interaction and cutoff model. Compare the hypotheses of other crystal bounds before drawing conclusions about physical predictions.
+- **12.** The [chiral construction](../12-fullerene-clar-bound/CHIRAL.md) has a separate seam rule from the straight grids in the earlier search. Its relation to prior Goldberg–Coxeter and Clar results still needs review.
+- **03.** The [new inversion](../03-faers-counting-units/LABELLED_CHECK.md) drops the earlier assumption about the EBGM formula. The [published tables and flowchart](../03-faers-counting-units/SOURCES.md) are from the same study. One can test numerical agreement without identifying the true database joins.
+
 ## 28 December 2026 · What would count as an advance?
 
 The [phylogenetic source audit](../08-six-state-phylogenies/SOURCES.md) checks three full texts, records the v1 definitions and separates the known snowflake obstruction and cherry extension from the proposed equitable load theorem. Bounded conflict degree is ruled out in the manuscript only under linkage at every adjacent pair. The closure question needs confirmation of the intended inference rule. Compare the original unrestricted four-character proof before claiming a new reconstruction method.

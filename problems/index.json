@@ -121,9 +121,9 @@
       "question": "Can published ratios identify what was counted?",
       "origin": "PS-L068",
       "review_type": "computational follow-up",
-      "update": "All 50 main-table rows admit 1,048 margin pairs with totals near 19.7 million under a four-statistic rounding model",
-      "status": "Verify counting units",
-      "next_test": "Obtain the analysis definitions and labelled tables with known margins. Test sensitivity to precision, rounding conventions and alternative counting units.",
+      "update": "Tables in Li and Zhao imply 3,744 target events and 12 possible grand totals under the stated rounding and confidence model. The published reaction total fits",
+      "status": "Validate on unseen studies",
+      "next_test": "Fix the precision rules before examining another flowchart. Check report-level and event-level analyses against independently labelled counts.",
       "sources": [
         "https://scispace.com/papers/how-reproducible-and-how-robust-are-published-faers-8rrz019iifpj?utm_source=chatgpt&utm_medium=tool",
         "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L068_faers-disproportionality-reproducibility-audit/STATUS.md",
@@ -131,19 +131,27 @@
         "https://pubmed.ncbi.nlm.nih.gov/40773444/",
         "https://pubmed.ncbi.nlm.nih.gov/40008128/",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC11851071/",
-        "https://doi.org/10.3389/fphar.2025.1436183"
+        "https://doi.org/10.3389/fphar.2025.1436183",
+        "https://doi.org/10.1371/journal.pone.0329088"
       ],
       "outputs": [
         "problems/03-faers-counting-units/results/margins.txt",
         "problems/03-faers-counting-units/results/integer_margins.txt",
-        "problems/03-faers-counting-units/results/denominators.txt"
+        "problems/03-faers-counting-units/results/denominators.txt",
+        "problems/03-faers-counting-units/results/check_labelled.txt",
+        "problems/03-faers-counting-units/results/li_zhao.csv",
+        "problems/03-faers-counting-units/results/li_zhao.txt",
+        "problems/03-faers-counting-units/results/three_stats.txt"
       ],
       "details": "problems/03-faers-counting-units/README.md",
       "literature": "problems/03-faers-counting-units/SOURCES.md",
       "scripts": [
         "problems/03-faers-counting-units/scripts/margins.py",
         "problems/03-faers-counting-units/scripts/integer_margins.py",
-        "problems/03-faers-counting-units/scripts/denominators.py"
+        "problems/03-faers-counting-units/scripts/denominators.py",
+        "problems/03-faers-counting-units/scripts/check_labelled.py",
+        "problems/03-faers-counting-units/scripts/li_zhao.py",
+        "problems/03-faers-counting-units/scripts/three_stats.py"
       ],
       "reproduction": "problems/03-faers-counting-units/REPRODUCE.md",
       "progress": [
@@ -162,12 +170,19 @@
           "stage": "Reconstructing common margins from every printed row",
           "summary": "All 50 main-table rows admit 1,048 margin pairs with totals near 19.7 million under a four-statistic rounding model",
           "commit": "1ad7a25a62dc068b8060199f842b1116efb43717"
+        },
+        {
+          "date": "2026-12-28",
+          "stage": "Labelled FAERS margin check",
+          "summary": "Tables in Li and Zhao imply 3,744 target events and 12 possible grand totals under the stated rounding and confidence model. The published reaction total fits.",
+          "commit": "b65f0935c2595e3bb083d226b22cbd8bb8585435"
         }
       ],
       "proof_notes": [
-        "problems/03-faers-counting-units/DENOMINATORS.md"
+        "problems/03-faers-counting-units/DENOMINATORS.md",
+        "problems/03-faers-counting-units/LABELLED_CHECK.md"
       ],
-      "latest_proof": "problems/03-faers-counting-units/DENOMINATORS.md"
+      "latest_proof": "problems/03-faers-counting-units/LABELLED_CHECK.md"
     },
     {
       "key": "freesolv",
@@ -368,9 +383,9 @@
       "question": "Is 3r+1 the exact threshold for every binary tree to attain the minimum number of convex characters with at most r states each, for r ≥ 4?",
       "origin": "PS-L065",
       "review_type": "manuscript for review",
-      "update": "Proposed exact threshold 3r+1 for r ≥ 4 and logarithmic conflict lower bound for linked quartets. Nine-page manuscript ready for review",
-      "status": "Check proofs and priority",
-      "next_test": "Seek an external proof review of Lemma 3 and the separated-cherry reduction. Compare the path construction with earlier four-character proofs and check for newer versions of the conjecture.",
+      "update": "Proposed exact threshold 3r+1 for r ≥ 4, plus a linked-quartet lower bound. A direct count gave one realization in each of 1,926 trials and three larger tests",
+      "status": "Obtain human review",
+      "next_test": "Compare the full four-character construction with earlier work, verify the proofs, confirm authorship and clarify AI and prior-draft policies before submission.",
       "sources": [
         "https://scispace.com/papers/an-explicit-o-r-log-r-threshold-for-attaining-the-semple-k5i1j6480ft5?utm_source=chatgpt&utm_medium=tool",
         "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L065_phylo-critical-leaf-number/STATUS.md",
@@ -416,7 +431,8 @@
         "problems/08-six-state-phylogenies/results/three_pairs.csv",
         "problems/08-six-state-phylogenies/results/tree_counts.txt",
         "problems/08-six-state-phylogenies/results/verified_window.txt",
-        "problems/08-six-state-phylogenies/phylogenetics.pdf"
+        "problems/08-six-state-phylogenies/phylogenetics.pdf",
+        "problems/08-six-state-phylogenies/results/clade_count.txt"
       ],
       "details": "problems/08-six-state-phylogenies/README.md",
       "literature": "problems/08-six-state-phylogenies/SOURCES.md",
@@ -447,7 +463,8 @@
         "problems/08-six-state-phylogenies/scripts/test_equitable.cjs",
         "problems/08-six-state-phylogenies/scripts/three_pairs.cjs",
         "problems/08-six-state-phylogenies/scripts/tree_counts.py",
-        "problems/08-six-state-phylogenies/scripts/verify_equitable.cjs"
+        "problems/08-six-state-phylogenies/scripts/verify_equitable.cjs",
+        "problems/08-six-state-phylogenies/scripts/clade_count.cjs"
       ],
       "reproduction": "problems/08-six-state-phylogenies/REPRODUCE.md",
       "progress": [
@@ -495,6 +512,12 @@
           "stage": "Equitable construction, worst-case count and linked quartets",
           "summary": "Proposed exact threshold 3r+1 for r ≥ 4 and logarithmic conflict lower bound for linked quartets. Nine-page manuscript ready for review",
           "commit": "1ad7a25a62dc068b8060199f842b1116efb43717"
+        },
+        {
+          "date": "2026-12-28",
+          "stage": "Journal preparation and independent counting",
+          "summary": "Proposed exact threshold 3r+1 for r ≥ 4, plus a linked-quartet lower bound. A direct count gave one realization in each of 1,926 trials and three larger tests.",
+          "commit": "b65f0935c2595e3bb083d226b22cbd8bb8585435"
         }
       ],
       "proof": "problems/08-six-state-phylogenies/ARGUMENT.md",
@@ -518,12 +541,20 @@
         "problems/08-six-state-phylogenies/THREE_PAIRS.md",
         "problems/08-six-state-phylogenies/phylogenetics.tex",
         "problems/08-six-state-phylogenies/QUARTET_CLOSURE.md",
-        "problems/08-six-state-phylogenies/SUBMISSION.md"
+        "problems/08-six-state-phylogenies/SUBMISSION.md",
+        "problems/08-six-state-phylogenies/CLADE_CHECK.md"
       ],
       "latest_proof": "problems/08-six-state-phylogenies/phylogenetics.tex",
       "examples": [
         "problems/08-six-state-phylogenies/examples/equitable_18_r4.json",
         "problems/08-six-state-phylogenies/examples/equitable_18_r5.json"
+      ],
+      "submission_materials": [
+        "problems/08-six-state-phylogenies/submission/COVER_LETTER.md",
+        "problems/08-six-state-phylogenies/submission/PORTAL.txt",
+        "problems/08-six-state-phylogenies/submission/SMindex.html",
+        "problems/08-six-state-phylogenies/submission/pack.py",
+        "problems/08-six-state-phylogenies/submission/replay.sh"
       ]
     },
     {
@@ -671,9 +702,9 @@
       "question": "What global and local stability guarantees hold for the fixed periodic SrTiO₃ model beyond finite grids?",
       "origin": "PS-L081",
       "review_type": "manuscript for review",
-      "update": "Gap above 0.043 eV per cell on every 8 × 8 × 4r grid with integer r ≥ 2, allowing all species to move",
+      "update": "Gap above 0.115 eV per cell in the fixed grid model on every 4 × 4m × 4n cell with m,n ≥ 2, allowing all species to move",
       "status": "Extend to arbitrary periods",
-      "next_test": "Seek weights that control frequencies with two or three coordinates outside (π/4)ℤ. Review the axial Coulomb reduction, the translated lattice proof and the Hessian independently.",
+      "next_test": "Seek one comparison covering all frequencies, including those outside the three certified planes. Verify the interpolation and energy normalization independently.",
       "sources": [
         "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L081_certified-crystal-structure-prediction/STATUS.md",
         "https://doi.org/10.1038/s41586-023-06071-y",
@@ -748,7 +779,10 @@
         "problems/11-crystal-grid/results/ewald2.txt",
         "problems/11-crystal-grid/results/tubes.json",
         "problems/11-crystal-grid/results/tubes.txt",
-        "problems/11-crystal-grid/results/tubes_check.txt"
+        "problems/11-crystal-grid/results/tubes_check.txt",
+        "problems/11-crystal-grid/results/planes.json",
+        "problems/11-crystal-grid/results/planes.txt",
+        "problems/11-crystal-grid/results/planes_check.txt"
       ],
       "details": "problems/11-crystal-grid/README.md",
       "literature": "problems/11-crystal-grid/SOURCES.md",
@@ -780,7 +814,10 @@
         "problems/11-crystal-grid/scripts/check_tubes.py",
         "problems/11-crystal-grid/scripts/ewald2.py",
         "problems/11-crystal-grid/scripts/search_tubes.py",
-        "problems/11-crystal-grid/scripts/verify_tubes.py"
+        "problems/11-crystal-grid/scripts/verify_tubes.py",
+        "problems/11-crystal-grid/scripts/check_planes.py",
+        "problems/11-crystal-grid/scripts/search_planes.py",
+        "problems/11-crystal-grid/scripts/verify_planes.py"
       ],
       "reproduction": null,
       "proof": "problems/11-crystal-grid/AUDIT.md",
@@ -835,6 +872,12 @@
           "stage": "Unrestricted placements with one unbounded period",
           "summary": "Gap above 0.043 eV per cell on every 8 × 8 × 4r grid with integer r ≥ 2, allowing all species to move",
           "commit": "1ad7a25a62dc068b8060199f842b1116efb43717"
+        },
+        {
+          "date": "2026-12-28",
+          "stage": "Two independent unbounded periods",
+          "summary": "Gap above 0.115 eV per cell in the fixed grid model on every 4 × 4m × 4n cell with m,n ≥ 2, allowing all species to move.",
+          "commit": "b65f0935c2595e3bb083d226b22cbd8bb8585435"
         }
       ],
       "proof_notes": [
@@ -854,9 +897,10 @@
         "problems/11-crystal-grid/PERIOD.md",
         "problems/11-crystal-grid/PROOF.md",
         "problems/11-crystal-grid/SHARP_EXCHANGE.md",
-        "problems/11-crystal-grid/TUBES.md"
+        "problems/11-crystal-grid/TUBES.md",
+        "problems/11-crystal-grid/PLANES.md"
       ],
-      "latest_proof": "problems/11-crystal-grid/TUBES.md"
+      "latest_proof": "problems/11-crystal-grid/PLANES.md"
     },
     {
       "key": "fullerenes",
@@ -864,9 +908,9 @@
       "question": "How many alternating faces suffice to certify the target Clar bound?",
       "origin": "PS-L077",
       "review_type": "proof drafts and finite checks",
-      "update": "Exact two-cover reformulation for all fullerenes. Bound proved for refinements of frequency ≥ 3 and a capped tube family at frequency two",
-      "status": "Find small disjoint covers",
-      "next_test": "Seek two disjoint face covers with combined size at most ⌊2v/5 + 4⌋. For frequency two, test whether there is always an admissible partial matching with exactly twelve unmatched parent vertices and enough untouched hexagons to meet the target outside the known exception. Independent generator checks at 128 and 130 and a general census at 132 remain pending.",
+      "update": "Clar number at least v/10 for every (k,1) construction with k ≥ 4. Both smaller parameters met the rounded target on 1,829 tested parents",
+      "status": "Prove the two smaller cases",
+      "next_test": "Use component lengths in the matching construction to cover k = 2,3. The 28-vertex obstruction defeats the simpler sufficient condition.",
       "sources": [
         "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L077_fullerene-clar-lower-bound/STATUS.md",
         "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L077_fullerene-clar-lower-bound/literature/CWY_STATEMENT_RECHECK_2026-10-05.md",
@@ -900,7 +944,9 @@
         "problems/12-fullerene-clar-bound/results/wide130.txt",
         "problems/12-fullerene-clar-bound/results/refine_two.txt",
         "problems/12-fullerene-clar-bound/results/refinement_tiles.txt",
-        "problems/12-fullerene-clar-bound/results/rings.txt"
+        "problems/12-fullerene-clar-bound/results/rings.txt",
+        "problems/12-fullerene-clar-bound/results/chiral.txt",
+        "problems/12-fullerene-clar-bound/results/chiral_graphs.txt"
       ],
       "details": "problems/12-fullerene-clar-bound/README.md",
       "literature": "problems/12-fullerene-clar-bound/SOURCES.md",
@@ -925,7 +971,9 @@
         "problems/12-fullerene-clar-bound/scripts/wide.sh",
         "problems/12-fullerene-clar-bound/scripts/refine_two.cpp",
         "problems/12-fullerene-clar-bound/scripts/refinement_tiles.py",
-        "problems/12-fullerene-clar-bound/scripts/rings.py"
+        "problems/12-fullerene-clar-bound/scripts/rings.py",
+        "problems/12-fullerene-clar-bound/scripts/chiral.py",
+        "problems/12-fullerene-clar-bound/scripts/chiral_graphs.py"
       ],
       "reproduction": null,
       "progress": [
@@ -961,6 +1009,12 @@
           "stage": "Two face covers and triangular refinements",
           "summary": "Exact two-cover reformulation for all fullerenes. Bound proved for refinements of frequency ≥ 3 and a capped tube family at frequency two",
           "commit": "1ad7a25a62dc068b8060199f842b1116efb43717"
+        },
+        {
+          "date": "2026-12-28",
+          "stage": "Chiral fullerene grids",
+          "summary": "Clar number at least v/10 for every (k,1) construction with k ≥ 4. Both smaller parameters met the rounded target on 1,829 tested parents.",
+          "commit": "b65f0935c2595e3bb083d226b22cbd8bb8585435"
         }
       ],
       "proof": "problems/12-fullerene-clar-bound/FLIPS.md",
@@ -975,9 +1029,10 @@
         "problems/12-fullerene-clar-bound/FACE_COVERS.md",
         "problems/12-fullerene-clar-bound/REFINEMENTS.md",
         "problems/12-fullerene-clar-bound/REFINE_TWO.md",
-        "problems/12-fullerene-clar-bound/RINGS.md"
+        "problems/12-fullerene-clar-bound/RINGS.md",
+        "problems/12-fullerene-clar-bound/CHIRAL.md"
       ],
-      "latest_proof": "problems/12-fullerene-clar-bound/FACE_COVERS.md"
+      "latest_proof": "problems/12-fullerene-clar-bound/CHIRAL.md"
     }
   ],
   "path_base": "repository root",
@@ -987,7 +1042,7 @@
     "manifest": "problems/records/manifest.json",
     "verify": "problems/records/verify.py",
     "replay": "problems/records/review.sh",
-    "evidence_commit": "1ad7a25a62dc068b8060199f842b1116efb43717",
+    "evidence_commit": "b65f0935c2595e3bb083d226b22cbd8bb8585435",
     "problems": [
       "01",
       "02",
@@ -1003,7 +1058,7 @@
       "12"
     ],
     "date_utc": "2026-12-28",
-    "review": "Internal checks. Replayed the 09 sweep, new proof checks and selected earlier calculations. Independent external assessment, priority and the general 12 census replay remain open.",
-    "previous_review_commit": "c110b9417498bf6f76c73e5347e1868142a34b8d"
+    "review": "Internal proof reviews and computational checks for 08, 11, 12 and 03. External review, priority and human authorship remain open. No journal submission.",
+    "previous_review_commit": "fa398c08c10159ba1c4cfd3ff2e2eb90634621fd"
   }
 }

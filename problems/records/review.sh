@@ -43,3 +43,19 @@ echo '11 passed for one unbounded period and both numerical checks'
 cd "$root/01-platelet-inventory"
 python3 scripts/check_batches.py < results/new_batches.csv | diff -u results/batch_check.txt -
 echo '01 passed for aggregation of 216 archived comparisons'
+
+cd "$root/03-faers-counting-units"
+python3 scripts/li_zhao.py | diff -u results/li_zhao.txt -
+python3 scripts/check_labelled.py | diff -u results/check_labelled.txt -
+python3 scripts/three_stats.py | diff -u <(head -n 1 results/three_stats.txt) -
+echo '03 passed for the labelled study, direct cross-check and synthetic inversion'
+cd "$root/12-fullerene-clar-bound"
+python3 scripts/chiral.py | diff -u results/chiral.txt -
+echo '12 passed for chiral array and seam checks'
+cd "$root/11-crystal-grid"
+python3 scripts/verify_planes.py results/planes.json | diff -u results/planes.txt -
+python3 scripts/check_planes.py results/planes.json | diff -u results/planes_check.txt -
+echo '11 passed for two unbounded periods and the numerical cross-checks'
+cd "$root/08-six-state-phylogenies"
+bash submission/replay.sh
+echo '08 passed for all three computational checks in the journal packet'

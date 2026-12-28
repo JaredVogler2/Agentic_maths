@@ -1,10 +1,21 @@
 # Evidence for review · 28 December 2026
 
-[All problems](../README.md) · [Related work](RELATED_WORK.md) · [File manifest](manifest.json) · [Pinned evidence](https://github.com/JaredVogler2/Agentic_maths/tree/1ad7a25a62dc068b8060199f842b1116efb43717/problems)
+[All problems](../README.md) · [Related work](RELATED_WORK.md) · [File manifest](manifest.json) · [Pinned evidence](https://github.com/JaredVogler2/Agentic_maths/tree/b65f0935c2595e3bb083d226b22cbd8bb8585435/problems)
 
-The package covers **357 files across all 12 problems**. The [problem index](../README.md) gives the latest finding, code, sources and next test for each question. Research and verification used AI agents in the same project. Separate implementations and proof reviews can share assumptions. No external group has confirmed the new results and no manuscript has been submitted.
+The package covers **385 files across all 12 problems**. The [problem index](../README.md) gives the latest finding, code, sources and next test for each question. Research and verification used AI agents in the same project. Separate implementations and proof reviews can share assumptions. No external group has confirmed the new results and no manuscript has been submitted.
 
-## Latest findings · 28 December 2026
+## Journal preparation and parallel work · 28 December 2026
+
+| Study | New evidence | Verification and limit |
+|---|---|---|
+| [08 · Phylogenetics](../08-six-state-phylogenies/SUBMISSION.md) | The [paper](../08-six-state-phylogenies/phylogenetics.pdf), letter, portal text, prior versions and supplement can be assembled for review by the SIAM Journal on Discrete Mathematics. The Semple–Steel DOI was corrected. | The [direct count](../08-six-state-phylogenies/CLADE_CHECK.md) gave exactly one realization for each of 1,926 systems and three larger examples. Every deletion control on the two figure examples gave multiple trees. The supplement replayed from a clean extraction. Author approval, review of the proofs and prior work, and confirmation of journal policy remain necessary. |
+| [11 · Crystal grids](../11-crystal-grid/PLANES.md) | An energy gap above 0.115 eV per cell on 4 × 4m × 4n grids with m,n ≥ 2 in the prescribed model. Both periods are unbounded. | Interval tests covered 63 tiles and 582 terminal subtiles. The numerical implementation also checked every nonzero mode of a 4 × 20 × 28 cell. A negative diagonal beyond the three planes limits these particular weights. General periods remain open. |
+| [12 · Fullerene Clar numbers](../12-fullerene-clar-bound/CHIRAL.md) | The (k,1) construction attains at least v/10 for every parent when k ≥ 4. For k = 2,3 the proof gives a sufficient matching condition. | Independent lattice checks of the seams passed. Rebuilding the pinned generator reproduced the 3,658 child checks. An independent enumeration confirmed that one 28-vertex parent misses the sufficient condition on all 75 matchings. Its two children still meet the target. The general small cases remain open. |
+| [03 · FAERS](../03-faers-counting-units/LABELLED_CHECK.md) | Three statistics, confidence limits and organ-class percentages reduce the possibilities to 3,744 events and 12 possible grand totals including the labelled 54,336,884 reactions. | A separate direct search reproduced the 42, 26 and 12 counts. All 86 transcribed rows were compared to the XML and Figure 1 was read separately. Rounding and confidence-level choices matter. The paper was already in the pilot, so prospective validation remains open. |
+
+The [preceding review](https://github.com/JaredVogler2/Agentic_maths/tree/fa398c08c10159ba1c4cfd3ff2e2eb90634621fd/problems/records) preserves the [357-file evidence snapshot](https://github.com/JaredVogler2/Agentic_maths/tree/1ad7a25a62dc068b8060199f842b1116efb43717/problems). The new manifest includes 28 additional files. Separate reviewers examined the proof steps in 08, the interpolation bounds and leakage argument in 11, and the seams and matching conditions in 12. Two independent packet builds matched. These are internal checks.
+
+## Earlier findings · 28 December 2026
 
 | Study | Evidence worth reviewing | Main objection or next test |
 |---|---|---|
@@ -137,19 +148,19 @@ set -eo pipefail
 
 ### Snapshot and earlier checks
 
-Use a checkout containing this record and the listed problem files. Run from the repository root. The first command needs only Python 3. The current offline suite used NumPy 2.3.5 for the additional frequency tests. Run from the repository or the extracted ZIP. The separately listed scripts for the other studies may need external inputs. The first audit replay was tested on Linux with Bash, GNU diff, Python 3.12.14, python-flint 0.9.0, G++ 14.2.0 with C++17, and assertions enabled.
+Use a checkout containing this record and the listed problem files. Run from the repository root. The first command needs only Python 3. The current offline suite also used Node.js 24.22.3 for 08 and NumPy 2.3.5 for the additional frequency tests. Run from the repository or the extracted ZIP. The separately listed scripts for the other studies may need external inputs. The first audit replay was tested on Linux with Bash, GNU diff, Python 3.12.14, python-flint 0.9.0, G++ 14.2.0 with C++17, and assertions enabled.
 
 ```bash
 python3 problems/records/verify.py
 bash problems/records/review.sh
-python3 problems/records/verify.py --bundle research-2026-12-28.zip
+python3 problems/records/verify.py --bundle research-followup.zip
 ```
 
-- [verify.py](verify.py) checks the sizes and SHA-256 hashes of the 357 study files against the manifest. The optional ZIP includes those bytes and this guide, related work, manifest and two utilities. It requires a new output path. The ZIP also includes the problem index in Markdown and JSON, the portfolio and the template. These nine supporting files are outside the manifest. Extra files in the checkout are ignored.
-- [review.sh](review.sh) compares actual output with saved logs. It runs the tree lemmas and the entire 23-leaf case, checks the original three grid calculations, reruns the four-row sweep and bounds, and checks 18 modified leapfrog examples. It also checks triangular refinements, ring examples, the crystal interval certificate and both numerical tests, and the new inventory aggregation. Success prints seven pass messages. This is a subset of the full computations.
+- [verify.py](verify.py) checks the sizes and SHA-256 hashes of the 385 study files against the manifest. The optional ZIP includes those bytes and this guide, related work, manifest and two utilities. It requires a new output path. The ZIP also includes the problem index in Markdown and JSON, the portfolio and the template. These nine supporting files are outside the manifest. Extra files in the checkout are ignored.
+- [review.sh](review.sh) compares actual output with saved logs. It runs the tree lemmas and the entire 23-leaf case, checks the original three grid calculations, reruns the four-row sweep and bounds, and checks 18 modified leapfrog examples. It also checks triangular refinements, ring examples, the crystal interval certificate and both numerical tests, and the new inventory aggregation. It also replays the 03 margin checks, 12 seam cases, 11 plane certificate and 08 computational supplement. This is a subset of the full computations.
 - For the extensions, follow the proof links in the latest findings table. The JavaScript checks require Node.js with BigInt support. To check the two drafts with Node.js 18 or later, use the commands above. The seven-state generator additionally uses GMP. The replay script covers a subset of computational checks. The 08 manuscript has its own build commands in the review checklist.
 - For full checks use the linked proof pages from a full checkout. The tree census is regenerated from [these commands](../08-six-state-phylogenies/ARGUMENT.md#reproduce). The separate schedule search requires GMP. The fullerene drivers use pinned generator sources and regenerate large streams. Raw streams and the parent projects are outside the ZIP.
-- If the working folders change, keep this record intact. Run `python3 problems/records/verify.py --problems /path/to/pinned-checkout/problems` with the [pinned revision](https://github.com/JaredVogler2/Agentic_maths/tree/1ad7a25a62dc068b8060199f842b1116efb43717). To run the replay there, copy this records directory alongside all twelve study folders.
+- If the working folders change, keep this record intact. Run `python3 problems/records/verify.py --problems /path/to/pinned-checkout/problems` with the [pinned revision](https://github.com/JaredVogler2/Agentic_maths/tree/b65f0935c2595e3bb083d226b22cbd8bb8585435). To run the replay there, copy this records directory alongside all twelve study folders.
 
 **Replay log · first 115-file archive only, 2026-12-27.** Two independent archive builds were byte-identical. The four checks passed from a newly extracted copy. The verifier rejected both a same-length edit and a missing file in that copy. These tests check packaging and reproducibility. Review of mathematical completeness remains separate.
 
