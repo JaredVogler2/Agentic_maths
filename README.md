@@ -8,6 +8,7 @@ Develop results that other researchers can test, challenge and build on. Each ad
 
 | Start here | Contents |
 |---|---|
+| [Downloads and research archive](problems/archives/2026-12-28/README.md) | Review packets for 08–11, six study snapshots, working notes and [large data files](https://github.com/JaredVogler2/Agentic_maths/tree/research-data-2026-12-28) |
 | [Cross-disciplinary problems](problems/README.md) | 12 problem folders with dated progress logs, sources, scripts and results |
 | [Evidence for review](problems/records/README.md) | 08, 11, 09 and 12 with proposed contributions, critical checks, related work and a reproducible archive |
 | [Established projects by field](problems/PORTFOLIO.md) | 78 project READMEs, including parked and completed work |
