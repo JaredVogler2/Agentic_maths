@@ -8,13 +8,21 @@
 
 Does a forecast adjustment still lose value when policies end with equal stored energy? [SC-03](https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/LITERATURE/CODEX_SCOUT_2026-10-03.md#L57-L71) concerns battery decisions in ERCOT. [End-of-horizon effects](https://scispace.com/papers/terminal-energy-valuation-and-end-of-horizon-effects-in-igjl6zy93upw?utm_source=chatgpt&utm_medium=tool) are established. The open comparison is the impact on the particular replication panels in this [benchmark](https://github.com/karthikmattu06-hue/ercot-rtcb-bench/tree/8eb6c343340184bdd5d0491e9d47d3cf1310a32c/data/audit).
 
-**Current result.** W7 still loses at least $2,662 across three panels with arbitrary continuation prices from zero to twice each closing price.
+**Current result.** With future energy prices between zero and twice each panel's closing price, the W7 adjustment loses at least $74.12 across three panels if each of five ancillary prices is capped at 23% of that closing price. At 25% there is a [common-target continuation](RESERVES.md) giving a gain of at least $80.31. These are conditional comparisons with the archived weekly decisions fixed.
 
 ## Next test
 
-Recover the archived inputs and solve the weeks with a shared terminal constraint inside dispatch. Compare with a continuous multiweek run.
+Check the last energy price used for W7's June 1–7 UTC panel against the $38.318292261/MWh threshold at a 24% reserve cap. Recover the archived inputs and solve the weeks with a shared terminal constraint inside dispatch. Compare with a continuous multiweek run.
 
 ## Progress log
+
+### 2026-12-28 UTC · Sharp continuation bounds with five reserve products
+
+The [new proof](RESERVES.md) gives attainable extremes for every horizon of at least 55 five-minute intervals. With a 24% reserve cap, one closing price determines whether a reversal is possible. The threshold follows from the value of Non-Spin capacity while the lower store catches up. The argument works for both the benchmark's continuous variables and a model allowing only one energy direction in each interval.
+
+Two earlier ambiguous cases now have explicit witnesses. With no reserves and a negative price floor of −0.25 times each closing price, the W7 correction can gain at least $6.68. The older W5R run can gain $2,054.76 to the nearest cent even with nonnegative prices. These paths are hypothetical. Neither result establishes a gain in the original simulation.
+
+The [exact calculation](results/reserve_envelope.txt) uses a [small extract](results/reserve_inputs.csv) checked against the pinned summaries. Separate [LP and mixed-integer tests](results/reserve_checks.txt) reproduced the bounds. The one-slot test shows simultaneous charging and discharging can help the LP at negative prices under terminal equality. See [offline replay](REPRODUCE.md).
 
 ### 2026-12-28 · Variable continuation prices and a common terminal charge
 

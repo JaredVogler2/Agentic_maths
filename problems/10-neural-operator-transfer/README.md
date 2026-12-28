@@ -8,13 +8,21 @@
 
 Can a score computed in simulation select a model that performs well on real measurements from a previously unseen system? This would reduce the need for expensive calibration measurements.
 
-**Current result.** Randomized selection reduces worst expected excess RMSE on the five known systems after tuning from 15.96% to 12.62%.
+**Current result.** After fine-tuning, a single randomized choice guarantees 2.83 percentage points of improvement in worst expected relative RMSE over the best fixed model on every table within ±0.00005 of the archive. A 1.5% relative uncertainty box eliminates the guarantee. An endpoint-only test misses the failure.
 
 ## Next test
 
-Freeze the rule and obtain both simulation-test and real-test RMSE for additional systems. Compare against deterministic selection and prediction averaging separately.
+Compare the [finite game](UNCERTAINTY.md) with prior work on interval regret. Use paired runs to constrain joint score errors. Freeze the rule and obtain both simulation-test and real-test RMSE for additional systems. Compare against deterministic selection and prediction averaging separately.
 
 ## Progress log
+
+### 2026-12-28 UTC · How much score error can the advantage withstand?
+
+An [exact finite game](UNCERTAINTY.md) compares a lottery against the best fixed model **on the same perturbed panel**. For n systems and m models it suffices to test at most 4nm² payoff rows. A two-system example proves that checking the corners of an uncertainty box can give a false guarantee even when the width is arbitrarily small.
+
+After real fine-tuning the maximum relative radius supporting a strict advantage lies between 1.48164% and 1.48165%. For simulation training it lies between 4.60854% and 4.60855%. At 1.5% after fine-tuning the endpoint test gives +0.161 points while the full box gives −0.044. In a [three-model subpanel](UNCERTAINTY.md#a-three-system-witness-without-a-solver), one draw wins on all 512 corners but two admissible tables suffice to defeat every draw. The [exact certificates](results/uncertain.json) and [independent optimization](results/check_uncertain.txt) agreed. These bounds concern five measured systems. They do not establish the size of real measurement errors or transfer to new systems.
+
+[Method and replay](UNCERTAINTY.md#independent-checks-and-replay) · [Stress tests](results/uncertain.txt) · [Literature comparison](SOURCES.md)
 
 ### 2026-12-28 · Minimax selection over five measured systems
 

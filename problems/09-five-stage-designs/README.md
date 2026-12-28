@@ -2,19 +2,32 @@
 
 [All problems](../README.md) · [Progress log](#progress-log) · [Sources](SOURCES.md) · [Parent project PS-L066](../../publication_scout/opportunities/PS-L066_k-stage-phase2-designs/README.md)
 
-**Computational statistics** · Research draft and internal checks · 27 December 2026
+**Computational statistics** · Research draft and internal checks · 28 December 2026
 
 ## Research question
 
 Which five-stage futility designs minimize sample size under the published constraints? Exact values would distinguish a heuristic's performance from the true limits of the model. The [paper](https://doi.org/10.1080/10618600.2025.2612633) and [supplement](https://doi.org/10.6084/m9.figshare.31062046.v1) are identified in the repository. The literature search returned mostly two-stage work, so external coverage here is weak.
 
-**Current result.** Four local optimality maps with 26 possible winning schedules and eight boundary points under separate error caps.
+**Current result.** A [randomized extension](MIXTURES.md) identifies exactly three necessary calendars for each of four caps. The [deterministic maps](SEPARATE.md) retain 26 possible winners under separate error limits.
 
 ## Next test
 
-Compare the transcribed constraints with the original supplement and independently audit the relaxation for unbounded horizons. Extend the maps beyond .1002 only after renewing the horizon bounds.
+Determine the best randomized EN₀ with no maximum-size cap and bound the improvement available to adaptive calendars. Audit the earlier deterministic horizon proof and obtain the original run settings.
 
 ## Progress log
+
+### 2026-12-28 UTC · Sharp expected sizes for randomized calendars
+
+The [new proof](MIXTURES.md) allows a calendar drawn before observing outcomes and enforces both error limits across this draw. Compared with deterministic cumulative-count cutoffs, the smallest maximum sizes fall from 69 to 68 and from 72 to 71. A rule using ordered histories can reach those smaller caps without randomization. The substantive restriction is that **three distinct calendars are necessary** to attain each optimal expected size, even with full history at decision times.
+
+| p₀ | Minimum cap | Best EN₀ there | Cap increased by one | Best EN₀ there |
+|---|---:|---:|---:|---:|
+| .30 | 68 | 52.660089 | 69 | 47.625646 |
+| .50 | 71 | 57.505832 | 72 | 49.147337 |
+
+An [exact integer search](results/mixture.txt) and a [second scan](results/mixture_scan.txt) of 48,674,094 calendar evaluations agreed. Individual schedules violate one error limit. The guarantees apply only to the randomized procedure as a whole. These are mathematical benchmarks awaiting external review.
+
+The [direct supplement comparison](SOURCES.md) confirmed all four original schedules and the packaged deterministic objectives. Rounding five cohorts separately can move the realized size up to two outside the nominal integer search limits. The archived run settings still require confirmation.
 
 ### 2026-12-27 · Separate error limits and a second exact search
 

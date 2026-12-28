@@ -8,13 +8,21 @@
 
 Can the reported completion times be reconstructed from the released tasks? [SC-10](https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/LITERATURE/CODEX_SCOUT_2026-10-03.md#L169) proposed comparing calendars. A basic consistency check should precede algorithm comparison on this [12-instance benchmark](https://scispace.com/papers/an-expert-informed-multi-scale-synthetic-benchmark-dataset-kcv52leep5f6?utm_source=chatgpt&utm_medium=tool).
 
-**Current result.** Of 30 successful solver rows, only the 150-task factory violates the tested capacity bound under the stated assumptions.
+**Current result.** The [new utilization test](OCCUPANCY.md) rules out 26 of the 30 successful rows for **any** duration unit under an explicit staffing model. Four rows have feasible schedules individually. Their required conversions are mutually incompatible.
 
 ## Next test
 
-Confirm units, capacity and skill semantics against the code that produced the results. Test precedence and shift calendars where the bound is inconclusive.
+Obtain task-level traces and the original utilization calculation. Check the pool denominator, averaging across runs, extra staffing, speed adjustments and the mapping of skill fields before attributing a discrepancy to a solver.
 
 ## Progress log
+
+### 2026-12-28 UTC · A test independent of duration units
+
+Assume an average busy fraction over all resources for the full elapsed time, simultaneous skill coverage and at most one resource per requested skill. The maximum total resource time and the minimum span imposed by scarce skills or a dependency chain scale together. Dividing the former by the latter and by the number of resources gives a [unit-independent ceiling](OCCUPANCY.md). **26 of 30** printed utilization values exceed their ceilings even with rounding. Allowing task-specific duration multipliers from 1 to 1.25 still excludes **24**. Both counts survive using the actual number of printed decimals in each field.
+
+For the other four rows, [explicit schedules](results/occupancy_witnesses.csv) with checked shifts and precedence attain both printed fields at four different conversions. The four necessary conversion intervals are disjoint. Thus at most one successful row fits a common conversion under these assumptions. A [second implementation](scripts/check_occupancy.py) independently reproduced both exclusion counts and integrated busy time from each witness. [Exact table](results/occupancy.csv) · [Verification](results/check_occupancy.txt)
+
+The release checks individual skill availability. Requiring a single resource with every skill would leave 531 of 2,819 tasks uncovered across all 12 instances. The code includes several resource metrics, and the original solver's conventions are unconfirmed. These findings identify interpretations that can be ruled out. They do not establish an error in a solver.
 
 ### 2026-12-28 · Capacity certificates for every scenario
 

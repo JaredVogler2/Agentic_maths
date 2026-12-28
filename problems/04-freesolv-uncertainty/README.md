@@ -8,13 +8,19 @@
 
 How sensitive are hydration-energy comparisons to uncertainty provenance? [FreeSolv](https://scispace.com/papers/freesolv-a-database-of-experimental-and-calculated-hydration-f2z0kn89zl?utm_source=chatgpt&utm_medium=tool) and its [update](https://scispace.com/papers/approaches-for-calculating-solvation-free-energies-and-2jftdr0p2l?utm_source=chatgpt&utm_medium=tool) document the dataset. The narrow issue is how an automated evaluator interprets a recurring note.
 
-**Current result.** Three individual weight changes reverse the paired ranking. It survives all 16 whole-source choices.
+**Current result.** For 2-hydroxybenzaldehyde, an experimental uncertainty below [the sharp threshold of about 0.11467 kcal/mol](PIVOT.md) guarantees the v0.31 lead for every combination of the other 102 switches. The stored 0.10 remains unconfirmed.
 
 ## Next test
 
-Trace the three witness records to their experimental sources and determine which uncertainties have independent support.
+Locate a primary source for the uncertainty assigned to 2-hydroxybenzaldehyde. Check whether the quantity is a standard uncertainty in kcal/mol and how it was obtained. See the [source investigation](SOURCES.md).
 
 ## Progress log
+
+### 2026-12-28 UTC · One uncertainty determines whether reversal is possible
+
+Holding `mobley_2850833` at 0.10 gives a minimum weighted MAE difference of **+0.012380 kcal/mol** even with the other 102 entries free to change. It is the only one of 103 stored values that blocks every reversal by itself. The [sharp boundary](PIVOT.md) is between 0.114670691040 and 0.114670691041 kcal/mol. At the boundary a tie becomes possible. Above it either release can lead.
+
+The [independent calculation](scripts/pivot.py) also found 14 reversing triples out of 176,851. Each contains `mobley_2850833` and `mobley_667278`. Confirming the latter alone would eliminate triple reversals while leaving some larger reversals possible. [Exact results](results/pivot.txt) · [Source record](SOURCES.md). This is a conditional sensitivity result. The pivotal uncertainty still needs independent support.
 
 ### 2026-12-28 · How few uncertainty changes can reverse the ranking?
 
