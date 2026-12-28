@@ -8,13 +8,19 @@
 
 Does the proposed lower bound on disjoint resonant hexagons hold beyond the known small exceptions? Identifying an exact range would clarify which carbon-cage structures the bound describes.
 
-**Current result.** The target holds for every triangular refinement of frequency at least three of every fullerene, and for all specified modified leapfrogs. Two disjoint face covers give an equivalent formulation for arbitrary fullerenes. The general bound beyond the known exceptions remains open.
+**Current result.** The target holds for every triangular refinement of frequency at least three of every fullerene, for every [(k,1) chiral construction](CHIRAL.md) with k ≥ 4, and for all specified modified leapfrogs. Two disjoint face covers give an equivalent formulation for arbitrary fullerenes. The general bound beyond the known exceptions remains open.
 
 ## Next test
 
-Seek two disjoint face covers with combined size at most ⌊2v/5 + 4⌋. For frequency two, test whether there is always an admissible partial matching with exactly twelve unmatched parent vertices and enough untouched hexagons to meet the target outside the known exception. Independent generator checks at 128 and 130 and a general census at 132 remain pending.
+For the (2,1) and (3,1) constructions, search for a proof using the lengths of the eligible paths in the [parent test](CHIRAL.md#keeping-the-path-lengths). For arbitrary fullerenes, seek two disjoint face covers with combined size at most ⌊2v/5 + 4⌋. For frequency two, test whether there is always an admissible partial matching with exactly twelve unmatched parent vertices and enough untouched hexagons to meet the target outside the known exception. Independent generator checks at 128 and 130 and a general census at 132 remain pending.
 
 ## Progress log
+
+### 2026-12-28 · Chiral triangular grids
+
+For every parent fullerene on N vertices, the [(k,1) construction](CHIRAL.md) gives C ≥ v/10 at v = (k²+k+1)N for every k ≥ 4. For k = 5 and 6 the resulting guarantees are 4N and 5N. The [local checker](scripts/chiral.py) exhausts the bounded cases of the proof and [tests through k = 64](results/chiral.txt).
+
+For k = 2 and 3 the same work gives a sufficient condition on a parent perfect matching. One 28-vertex parent misses that condition for all 75 matchings. A separate enumeration on that parent recovered the same histogram of matching scores. Both children still meet the target. The [child checker](scripts/chiral_graphs.py) confirmed explicit covers for [both parameters on 1,829 generated parents](results/chiral_graphs.txt) through N = 54, reaching child order 702 in these families. The universal claim for these two parameters and priority remain open here.
 
 ### 2026-12-28 · Two face covers and triangular refinements
 

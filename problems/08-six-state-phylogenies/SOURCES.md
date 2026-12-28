@@ -105,3 +105,21 @@ Five further SciSpace queries returned 20 records each, with overlap. We screene
 - Who showed that linked quartet systems prove definitiveness using the inference rules of Böcker, Dress, Erdős or Steel?
 
 [Local quartet splits and dyadic inference](https://scispace.com/papers/local-quartet-splits-of-a-binary-tree-inferall-quartet-31in7i2nq5?utm_source=chatgpt&utm_medium=tool) and [phylogenetic closure operations](https://scispace.com/papers/phylogenetic-closure-operations-and-homoplasy-free-evolution-3tyxnuyddq?utm_source=chatgpt&utm_medium=tool) describe related inference problems. These records alone do not settle the exact rule intended in Problem 7.3. The [supplementary argument](QUARTET_CLOSURE.md) is stated separately with its own rule. We have no assurance of priority or of having identified later versions or every equivalent result.
+
+## 28 December 2026 · Journal preparation and a corrected reference
+
+The earlier draft used DOI [10.1006/aama.2001.0778](https://doi.org/10.1006/aama.2001.0778) for Semple and Steel. That record is for *Bialgebras of Recursive Sequences and Combinatorial Identities*. The [correct Crossref record](https://api.crossref.org/works/10.1006/aama.2001.0772) gives *Tree reconstruction from multi-state characters*, Advances in Applied Mathematics 28 (2002), 169–184. The DOI in the new paper supersedes the older citation. The archived draft remains unchanged.
+
+We compared the authors, titles and journal information for [Bordewich and Semple](https://api.crossref.org/works/10.1137/130924469), [Huber et al.](https://api.crossref.org/works/10.37236/12560) and [Huber, Moulton and Steel](https://api.crossref.org/works/10.1137/S0895480102416696) with Crossref. The abstract pages for [Li and Long](https://arxiv.org/abs/2606.06905) and [Long and Wang](https://arxiv.org/abs/2508.15533) each listed v1 when accessed. We rechecked Li and Long's definitions and open problems against the PDF. These checks establish the intended citations. They do not exclude later papers, corrections or competing proofs.
+
+A further SciSpace screen returned 20 records for each query, with overlap. We reviewed relevant titles and selected abstracts.
+
+- Which journal articles give the minimum number of bounded-state convex characters defining an unrooted binary phylogenetic tree, by Bordewich and Semple, Long and Wang, or Li and Long?
+
+- Which articles establish that four characters suffice to convexly define a phylogenetic tree or characterize trees defined by three characters?
+
+- What paper established tree reconstruction from multi-state characters by Charles Semple and Mike Steel?
+
+- Which recent papers settle the critical leaf number conjecture of Li and Long giving the exact threshold 3r+1 or use balanced equitable path colorings for character loads? year:2026-
+
+The screen did not reveal an earlier proof of the full equitable statement. The full comparison with the 2005 paper remains the main literature gap. The same journal published that work and the 2015 paper on bounded states. See [journal fit and submission requirements](SUBMISSION.md).

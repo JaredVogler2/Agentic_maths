@@ -8,13 +8,19 @@
 
 Can the lowest energy for SrTiO₃ with eight formula units on an 8³ grid be certified without an imposed space-group symmetry? This would give a trustworthy target for approximate crystal search.
 
-**Current result.** The [new interval certificate](TUBES.md) gives a gap above 0.043 eV per cell for unrestricted placements on every 8 × 8 × 4r grid with r ≥ 2. It also covers some patterns with long periods along all three axes. The [sharp fixed-site exchange result](SHARP_EXCHANGE.md) remains separate.
+**Current result.** The [three-plane certificate](PLANES.md) gives a gap above 0.115 eV per cell for unrestricted placements on every 4 × 4m × 4n grid with m,n ≥ 2. Both long periods may grow independently. The [line certificate](TUBES.md) gives a gap above 0.043 eV per cell on every 8 × 8 × 4r grid with r ≥ 2. The two proofs also cover some patterns with long periods along all three axes. The [sharp fixed-site exchange result](SHARP_EXCHANGE.md) remains separate.
 
 ## Next test
 
-Seek weights that control frequencies with two or three coordinates outside (π/4)ℤ. Review the axial Coulomb reduction, the translated lattice proof and the Hessian independently.
+Seek a single comparison covering all frequencies, including those with no coordinate in (π/2)ℤ. Independently review the two-variable interpolation and corner estimates, the axial Coulomb reduction, the translated lattice proof and the Hessian.
 
 ## Progress log
+
+### 2026-12-28 UTC · Unrestricted placements with two unbounded periods
+
+The [new proof](PLANES.md) permits all three species to move together in cells with one four-step period and two independent, arbitrarily long periods. With general periods, it also applies when every occupation indicator has vanishing third mixed difference for four-step shifts. The [manuscript](MANUSCRIPT.md) gives the bounds in terms of failed repetitions. At every period, a competing nontranslate would need a [minimum amount of Fourier power outside the three planes](PLANES.md#4-an-obstruction-at-arbitrary-periods). No symmetry of an assignment within its cell is assumed.
+
+The [interval checker](scripts/verify_planes.py) applies the [weights](results/planes.json) to three continuous frequency planes, removes the Coulomb pole from each leading minor and checks the zeros using second derivatives. The [replay](results/planes.txt) passed 63 tiles with 582 terminal subtiles. A [separate numerical Ewald check](results/planes_check.txt) tested 1,682 frequencies on the planes. A second grid test covered every nonzero frequency of a 4 × 20 × 28 cell. The smallest eigenvalue at its 2,176 nonprimitive frequencies exceeded 0.003 eV. The interval calculation also shows that these weights fail at (π/4,π/4,3π/4), a frequency covered by the older line certificate. This limits the comparison and gives no competing placement. These calculations need external review.
 
 ### 2026-12-28 · Unrestricted placements with one unbounded period
 

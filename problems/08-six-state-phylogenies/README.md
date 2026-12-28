@@ -2,7 +2,7 @@
 
 [All problems](../README.md) · [Progress log](#progress-log) · [Sources](SOURCES.md) · [Parent project PS-L065](../../publication_scout/opportunities/PS-L065_phylo-critical-leaf-number/README.md) · [Reproduce](REPRODUCE.md)
 
-**Evolutionary biology** · Manuscript for review · 28 December 2026
+**Evolutionary biology** · Journal preparation · 28 December 2026
 
 ## Research question
 
@@ -19,6 +19,12 @@ Can every unrooted binary tree with n ≥ 19 leaves be uniquely specified by jus
 Seek an external proof review of Lemma 3 and the separated-cherry reduction. Compare the path construction with earlier four-character proofs and check for newer versions of the conjecture.
 
 ## Progress log
+
+### 2026-12-28 · Journal preparation and exact competitor counts
+
+The [revised paper](phylogenetics.pdf) and [submission packet instructions](SUBMISSION.md) target the SIAM Journal on Discrete Mathematics. The packet includes a cover letter, portal text, a computational supplement and prior drafts. We corrected the Semple–Steel DOI and recorded the role of AI in the research. Human authorship, proof review, priority and policy checks remain open. No submission has been made.
+
+A [new calculation](CLADE_CHECK.md) counts compatible binary trees directly from their leaf partitions. Every one of 1,926 systems across all free shapes on 7–14 leaves had exactly one realization. So did both 18-leaf examples and an odd reduction on 22 leaves. Deleting any character in the figure examples increased the count to between 27 and 1,197. An additional internal proof review found no substantive gap. The finite tests do not establish the general result.
 
 ### 2026-12-28 · Equitable construction, worst-case count and linked quartets
 

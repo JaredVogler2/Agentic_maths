@@ -1,6 +1,34 @@
 # Review and submission record
 
-**28 December 2026 · Internal draft.** [PDF draft](phylogenetics.pdf) · [LaTeX source](phylogenetics.tex) · [Previous draft](MANUSCRIPT.md) · [Literature record](SOURCES.md) · [Separate quartet note](QUARTET_CLOSURE.md)
+**28 December 2026 · Pre-submission review.** [PDF draft](phylogenetics.pdf) · [LaTeX source](phylogenetics.tex) · [Previous draft](MANUSCRIPT.md) · [Literature record](SOURCES.md) · [Separate quartet note](QUARTET_CLOSURE.md)
+
+## Journal and submission files
+
+The working venue is the [SIAM Journal on Discrete Mathematics](https://www.siam.org/publications/siam-journals/siam-journal-on-discrete-mathematics/). Its [editorial policy](https://sidma.siam.org/html/sidma_editorial_policy.html) explicitly covers discrete methods in computational biology. The journal published the four-character and bounded-state results cited in this paper. The proposed contribution is a construction at every admissible load count m ≥ 4, the exact threshold under a state cap and a limitation on linked quartets.
+
+**Status on 28 December 2026.** Prepared for human review. No submission has been made. The [portal](https://sidma.siam.org/cgi-bin/main.plex) has received no files. No author identity, consent, rights certification or statement of exclusive submission has been inferred from repository ownership.
+
+| File | Use |
+|---|---|
+| [PDF](phylogenetics.pdf) and [source](phylogenetics.tex) | Nine pages with both figures inline, numbered statements, running title, keywords, MSC codes and alphabetical references. Revise the review label, byline and disclosure after author review. |
+| [Draft letter](submission/COVER_LETTER.md) | States the contribution, public history, revisions and AI roles. Obtain approval of the final wording and signature. |
+| [Portal text](submission/PORTAL.txt) | Title, running title, abstract, classification and draft declarations. Complete author information privately. |
+| [Supplement index](submission/SMindex.html) and [replay](submission/replay.sh) | A single code archive with fixed inputs and expected output. The HTML supplies a description and justification. The linked publisher template could not be retrieved, so transfer the text to the [official template](https://epubs.siam.org/pb-assets/files/SMindex.html) before upload. |
+| [Packet builder](submission/pack.py) | Creates a local review ZIP with the above files, a checksummed computational supplement and the two prior drafts present at [fa398c0](https://github.com/JaredVogler2/Agentic_maths/tree/fa398c08c10159ba1c4cfd3ff2e2eb90634621fd/problems/08-six-state-phylogenies). The outer ZIP is a working folder. Upload the appropriate individual files only after approval. |
+
+Use a Git checkout containing the cited revision, Python 3, Bash, unzip, GNU sha256sum, diff and Node.js (tested with 24.22.3). From the problem directory run
+
+```bash
+set -euo pipefail
+d=$(mktemp -d)
+python3 submission/pack.py "$d/review.zip"
+unzip -q "$d/review.zip" -d "$d/kit"
+(cd "$d/kit" && sha256sum -c SHA256SUMS)
+unzip -q "$d/kit/supplement.zip" -d "$d/tests"
+(cd "$d/tests" && sha256sum -c SHA256SUMS && bash replay.sh)
+```
+
+Outside a checkout, pass `--previous DIRECTORY` with the earlier MANUSCRIPT.md and phylogenetics.pdf from that revision. The builder verifies both by digest. Use a fresh output path. Rebuild after each approved change.
 
 ## Build the manuscript
 
@@ -18,7 +46,7 @@ done
 printf '%s\n' "$out/phylogenetics.pdf"
 ```
 
-The draft was checked with pdfTeX 1.40.26. The nine pages rendered in Poppler. We disabled the build-directory-dependent PDF trailer ID. Two independent builds in different directories produced identical bytes under this toolchain. All 49 internal PDF links resolved. The optional EPS converter reports disabled shell escape and is unused. The six source identifiers and the public code link are embedded as external links. Rendering does not establish that every remote endpoint remains available.
+The draft was checked with pdfTeX 1.40.26. The nine pages rendered in Poppler. We disabled the build-directory-dependent PDF trailer ID. Two independent builds in different directories produced identical bytes under this toolchain. All 50 internal PDF links resolved. The optional EPS converter reports disabled shell escape and is unused. The six source identifiers and the public code link are embedded as external links. Rendering does not establish that every remote endpoint remains available.
 
 ## Mathematical review
 
@@ -34,9 +62,11 @@ For Figure 2 the edge colors were recovered from the two archived partitions by 
 
 A second internal reader found that the induced forest used in counting can also contain pendant edges from singleton states. The revised argument only injects the distinguished internal edges into this forest, which suffices. The reader also checked the application of linkage, cherry lifting and the explicitly stated closure rule. These checks do not constitute independent external review.
 
+For this revision an additional reader checked the split-region argument and both induction passes, the retained marked neighbors and disjoint attachment paths, the snowflake swap and the h = 2 boundary of Proposition 5. No blocking gap emerged in this internal review. The [new direct count](CLADE_CHECK.md) checked 1,926 partition systems plus three larger examples. Each 18-leaf deletion control had multiple realizations. The earlier computational checks and the count do not establish the infinite claims.
+
 ## Before submitting
 
-1. Obtain responsible human verification of each proof and the cited records. Record substantive contributions, confirm authorship, order, contact information and affiliations, and obtain approval of the exact draft. No author names have been inferred from repository ownership.
-2. Check later preprints, citations and full texts for prior constructions or equivalent results. Keep the [source record](SOURCES.md) current. The draft takes “r-state” to mean at most r states, as in [Li and Long v1](https://arxiv.org/abs/2606.06905v1). [Long and Wang v1](https://arxiv.org/abs/2508.15533v1) define it differently in Section 3.1.
-3. Choose a venue and apply its requirements for AI disclosure, anonymity, conflicts, funding, data availability, licensing and prior dissemination. AI agents developed and checked mathematical arguments, wrote and ran programs, and prepared the text and figures. The [public evidence history](../records/README.md) includes an [earlier argument and implementation](https://github.com/JaredVogler2/Agentic_maths/tree/a94d224bbda11820359ca7b1e26daed3f6d96f47/problems/08-six-state-phylogenies). Account for this history and check rights before further dissemination. The archive link may reveal identity during anonymous review.
-4. Rebuild the approved version, test the exact source package, and update disclosures to reflect the human review actually performed. There has been no external review or submission as part of this preparation.
+1. Have qualified human authors verify every proof, determine substantive contributions and approve the exact manuscript. Check priority, particularly the full Huber–Moulton–Steel construction. Verify the use of “at most r” in [Li and Long v1](https://arxiv.org/abs/2606.06905v1), since [Long and Wang v1](https://arxiv.org/abs/2508.15533v1) use a different convention. See the [source audit](SOURCES.md).
+2. Confirm eligibility with the journal. The journal-specific instructions were accessible, but the full [publisher guidance](https://epubs.siam.org/journal-authors) on AI could not be verified. AI contributed to proof development, implementation, verification, literature searches, figures and writing. Ask the editorial office how it treats these roles, including any required human rewriting and disclosures. Confirm the journal's treatment of the public drafts. The editorial policy requires disclosure of prior publication on page one and in the letter, a summary of changes and copies of prior work. The packet treats the repository drafts conservatively. Add any other relevant history.
+3. Follow the [author instructions](https://sidma.siam.org/cgi-bin/main.plex?form_type=display_auth_instructions). Obtain the author order, affiliations, corresponding author, postal addresses, work telephone numbers and emails privately. Confirm current format, competing interests, funding, rights, any fees and other declarations. Check that no concurrent submission or other publication conflicts with journal policy. Suggested editors and reviewers are optional.
+4. Follow the [supplementary instructions](https://sidma.siam.org/html/sidma_ejp_tips.htm). Verify the right to publish the code and include the code snapshot and its index with the initial submission. Check the final PDF, figure labels, length, metadata, earlier versions and extracted replay before any author approves files in the portal.

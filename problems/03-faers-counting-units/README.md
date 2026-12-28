@@ -8,13 +8,21 @@
 
 Can we flag ambiguous counting units from a published table alone? A [100-study preregistration](https://scispace.com/papers/how-reproducible-and-how-robust-are-published-faers-8rrz019iifpj?utm_source=chatgpt&utm_medium=tool) overlaps the broad [PS-L068 audit](https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L068_faers-disproportionality-reproducibility-audit/STATUS.md). Treat it as planned work. Check for results before starting another broad replication.
 
-**Current result.** All 50 main-table rows admit 1,048 margin pairs with totals near 19.7 million under a four-statistic rounding model.
+**Current result.** A [check against a labelled flowchart](LABELLED_CHECK.md) recovers the published target count of 3,744 adverse events and narrows the grand total to 12 consecutive integers including the published 54,336,884 reaction entries. The alternative of counting reports fails the same arithmetic test.
 
 ## Next test
 
-Obtain the analysis definitions and labelled tables with known margins. Test sensitivity to precision, rounding conventions and alternative counting units.
+Before looking at another paper's flowchart, fix the rounding convention and test on studies with both report-level and event-level analyses. Seek the actual analysis definitions for Wang et al. and check which classes enter the comparison pool.
 
 ## Progress log
+
+### 2026-12-28 UTC · Testing the method against labelled counts
+
+[Li and Zhao](SOURCES.md) distinguish reports from adverse events in Figure 1. We inferred margins from 45 distinct preferred terms in Tables 3 and 4. ROR, PRR and Pearson χ² allow 42 integer pairs. Requiring both ROR limits at z = 1.96 leaves 26. The organ-class percentages in Table 2 leave **D = 3,744 and N = 54,336,884–54,336,895**. The event pair in Figure 1 fits. The 1,078 target reports and 18,278,243 deduplicated DEMO records do not. Removing the five pilot terms leaves 14 pairs, still including the event pair.
+
+This check depends on printed precision. Reading a single one-decimal χ² as accurate to ±0.005 eliminates every pair. The 26 displayed organ classes also cannot exhaust the comparison pool under the fitted model. These are conditional results from one previously examined study. A [separate direct search](scripts/check_labelled.py) reproduced all three counts and [the comparison shortfalls](results/check_labelled.txt). We also compared all 86 extracted rows to the published XML and read the figure independently. The exact analysis procedure remains unknown.
+
+The [new bound](LABELLED_CHECK.md) avoids assuming an EBGM formula. For Wang et al. it recovers the same 1,048 main-table pairs using just the three statistics. [Li and Zhao results](results/li_zhao.txt) · [Wang comparison](results/three_stats.txt) · [Offline replay](REPRODUCE.md).
 
 ### 2026-12-28 · Reconstructing common margins from every printed row
 

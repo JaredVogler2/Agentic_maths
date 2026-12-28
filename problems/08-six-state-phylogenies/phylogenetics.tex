@@ -17,7 +17,7 @@
 \definecolor{rust}{RGB}{160,60,22}
 \hypersetup{pdftitle={Equitable defining characters and the critical leaf number of binary phylogenetic trees},
   pdfauthor={},pdfkeywords={phylogenetics, convex character, tree reconstruction, edge coloring},
-  colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink}
+  hidelinks}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\scshape Equitable defining characters for binary phylogenetic trees}
@@ -45,26 +45,30 @@
 {\LARGE\bfseries Equitable defining characters and the critical\\[4pt]
 leaf number of binary phylogenetic trees\par}
 \vspace{9pt}
-{\small Manuscript for review \enspace$\cdot$\enspace 28 December 2026}
+{\small Review copy \enspace$\cdot$\enspace 28 December 2026\footnotemark}
 \end{center}
+\footnotetext{Earlier drafts and computational evidence are public in
+\href{https://github.com/JaredVogler2/Agentic_maths/tree/fa398c08c10159ba1c4cfd3ff2e2eb90634621fd/problems/08-six-state-phylogenies}{\texttt{Agentic\_maths}, problem 08, revision \texttt{fa398c0}}.
+See the disclosure on the last page for the role of AI in this work.}
 
 \begin{abstract}
-A collection of characters defines a phylogenetic tree if that tree is the
-unique one on which every character is convex. We construct, for every
-unrooted binary tree with $n$ labelled leaves and every $4\le m\le n-3$,
-a defining set of $m$ characters whose state counts differ by at most one
-and sum to $n-3+m$. We partition the internal edges into two families
-of directed paths and cycle the colors within each family.
-Compatibility of edge splits proves uniqueness for any proper coloring
-that separates the two outgoing edges at each fork into different
-families. For odd $m$ a single reduction at separated cherries may be
-needed. With at most $r$ states per character, the Semple--Steel bound is
-therefore attained on every tree from $3r+1$ leaves onward for $r\ge4$.
-This threshold is sharp, as conjectured by Li and Long. We also show
-that the maximum degree of their linked quartet conflict graph can be
-forced to grow logarithmically.
+A character partitions the leaves of a phylogenetic tree. It is convex
+if the subtrees spanned by its states are disjoint. For every unrooted
+binary tree on $n$ labelled leaves and every $4\le m\le n-3$, we
+construct $m$ characters that are jointly convex on that tree alone.
+Their state counts differ by at most one and sum to $n-3+m$.
+The construction uses two families of paths and, in some odd cases,
+one reduction at separated cherries. With at most $r$ states per
+character, the worst-case minimum number of characters is
+$\max\{4,\lceil(n-3)/(r-1)\rceil\}$ for $n\ge12$ and $r\ge2$.
+For $r\ge4$ the exact threshold for attaining the counting bound
+on every tree is therefore $3r+1$, as conjectured by Li and Long.
+We also give a family on which their linked quartet certificates
+require conflict degree at least $4\log_2 n-8$.
 \end{abstract}
-\noindent\textbf{Keywords.} Convex characters, phylogenetic trees, edge colorings, compatible splits
+\noindent\textbf{Key words.} Phylogenetic trees, convex characters, edge colorings, compatible splits
+
+\noindent\textbf{MSC 2020.} 05C05, 05C15, 92D15
 
 \section{The number of characters and their state counts}\label{intro}
 
@@ -232,7 +236,7 @@ the cut of the color of $e$. Thus
 \foreach \x/\name/\taxon in {0/u/a,3/v/b,6/w/c}{
   \coordinate (\name) at (\x,0);
   \node[above=2pt] at (\name) {$\name$};
-  \draw[sea,thick,densely dashed,->] (\name) -- ++(.5,-1.08)
+  \draw[sea,line width=1.1pt,densely dashed,->] (\name) -- ++(.5,-1.08)
       node[below=1pt,text=black] {$\taxon$};
 }
 \draw[rust,very thick,->] (u) -- (v) node[midway,above=2pt] {$e$};
@@ -479,13 +483,13 @@ stems, so every character has four states.
   \foreach \i/\j/\c in {#1}{
     \ifnum\c<3 \def\edgehue{sea}\else
       \ifnum\c<5 \def\edgehue{ink}\else \def\edgehue{rust}\fi\fi
-    \draw[color=\edgehue,line width=.9pt] (v\i) -- (v\j)
+    \draw[color=\edgehue,line width=1.1pt] (v\i) -- (v\j)
       node[midway,fill=white,inner sep=1.1pt] {\textbf{\c}};
   }
   \foreach \i in {1,...,7} \fill (v\i) circle(1.7pt);
   \foreach \i in {8,...,16}{
     \pgfmathtruncatemacro{\pair}{\i-7}
-    \node[circle,draw,thin,fill=white,inner sep=0pt,minimum size=11pt] at (v\i) {\pair};
+    \node[circle,draw,line width=1.05pt,fill=white,inner sep=0pt,minimum size=11pt] at (v\i) {\pair};
   }
   \node[anchor=west] at (.05,3.78) {\textbf{#2}\enspace $#3$};
 \end{tikzpicture}}
@@ -599,7 +603,7 @@ For $n\ge12$ the two lower bounds give $d_r(n)\ge\max\{4,B_r(n)\}$.
 Take $m=\max\{4,B_r(n)\}$. Then $4\le m\le W$, and the largest
 load in Theorem~\ref{main} is $\ceil{W/m}\le r-1$. This gives the
 reverse inequality. For $r\ge4$ the size $n=3r$ is at least twelve
-and has $B_r(3r)=3$, so the counting bound fails in the worst case.
+and has $B_r(3r)=3$, so some trees do not attain the counting bound.
 For $n\ge3r+1$ we have $B_r(n)\ge4$, and the construction meets
 \eqref{count} in total load using exactly $B_r(n)$ characters.
 \end{proof}
@@ -640,7 +644,9 @@ are disjoint, so $q_e$ has exactly one label in each.
 On each side of $e$ the two labels are therefore joined by a path
 through the corresponding root. Each of the four root-to-leaf paths
 contributes $h-1$ distinct internal edges. Thus $|S(e)|=4(h-1)$,
-all neighbors of $e$ in the conflict graph.
+and every edge counted here is a neighbor of $e$ in the conflict graph.
+The lower bound uses only the support of $q_e$, without counting
+conflicts arising in the opposite direction.
 \end{proof}
 
 Along this sequence the lower bound is $4\log_2 n-8$. Together with
@@ -651,68 +657,77 @@ for different forbidden colors. It does not require a single quartet
 at an edge to serve all its neighbors.
 
 \newpage
-\section*{Computational checks and availability}
+\section*{Computational checks and data availability}
 
-The proofs use no enumeration. The
-\href{https://github.com/JaredVogler2/Agentic_maths/tree/a94d224bbda11820359ca7b1e26daed3f6d96f47/problems/08-six-state-phylogenies}{archived implementation and data}
-include the inputs and partitions in Figure~\ref{cases}. A split
-propagation check recovered all 563\,309 internal splits over 27\,231
-trials, including 221 trials using the reduction. The verifier reads
-only the tree and the partitions, without using the edge colors. It
-propagates known taxon memberships across pairs of incident splits
-by the compatibility test in \eqref{compatible}. A separate parsimony
-check found a unique labelled binary realization for each of 1\,392
-colorings on four through nine leaves. This second check enumerates
-all labelled binary competitors at each size, retaining those on which
-every character has parsimony score equal to its load. The counts include different
-rootings or colorings of the same tree. The archive documents the
-sampling and controls in \texttt{EQUITABLE\_TESTS.md} and
-\texttt{FOUR\_FITCH.md}.
+The proofs do not depend on computation. The supplementary code
+includes the two systems in Figure~\ref{cases}, their input trees
+and three checks. Split propagation recovered all 563\,309 internal
+splits in 27\,231 trials, including 221 reductions. A second test used
+unordered parsimony to check all labelled binary competitors for each
+of 1\,392 colorings on four through nine leaves. Each coloring had a
+unique binary realization. The trials include different rootings or
+colorings of the same tree.
+
+A third test counts binary realizations directly from the partitions.
+For a binary tree a character is convex if and only if at most one
+state meets both sides of each edge. Indeed, two intersecting state
+spans must share an edge, since each uses at least two incident edges
+at a shared internal vertex of degree three. Anchor at one taxon.
+For every possible descendant set on the other taxa, reject its split
+if it fails the test. For each permitted nonsingleton set, sum over
+its unordered bipartitions the products of the two child counts.
+Permitted singletons contribute one. Each rooted binary tree contributes
+once through its unique child splits.
+
+This count gave one realization for each of 1\,926 systems, taking
+one representative per unlabelled shape on seven through fourteen
+leaves and each allowed $m$. The same held for both panels of
+Figure~\ref{cases} and a 22-leaf example with $m=5$ and $s=m-1$.
+The \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/problems/08-six-state-phylogenies}{project repository}
+maintains the construction and checks. The supplementary archive
+fixes the versions used here.
 
 \section*{Disclosure}
 
-AI agents contributed to developing the arguments, implementing and
-running checks, reviewing the proofs and preparing this manuscript.
-This review draft has no assigned authors. Human verification of the
-mathematics, attribution and approval for submission remain pending.
+AI agents developed mathematical arguments, wrote and ran code,
+checked proofs, searched for related work, and drafted and revised the
+text and figures. All computational inputs are synthetic trees and
+partitions. This copy is for human review. Authorship, responsibility
+for the proofs and approval for submission remain to be established.
 
 \begingroup
 \small
 \begin{thebibliography}{9}
 \bibitem{BS}
-M. Bordewich and C. Semple,
-Defining a phylogenetic tree with the minimum number of $r$-state characters,
-\emph{SIAM J. Discrete Math.} \textbf{29} (2015), 835--853.
+\textsc{M. Bordewich and C. Semple},
+\emph{Defining a phylogenetic tree with the minimum number of $r$-state characters},
+SIAM J. Discrete Math., 29 (2015), pp.~835--853.
 \doi{10.1137/130924469}.
 
 \bibitem{HLMS}
-K. T. Huber, S. Linz, V. Moulton and C. Semple,
-Phylogenetic trees defined by at most three characters,
-\emph{Electron. J. Combin.} \textbf{31} (2024), P4.42.
-\doi{10.37236/12560}.
+\textsc{K. T. Huber, S. Linz, V. Moulton, and C. Semple},
+\emph{Phylogenetic trees defined by at most three characters},
+Electron. J. Combin., 31 (2024), P4.42. \doi{10.37236/12560}.
 
 \bibitem{HMS}
-K. T. Huber, V. Moulton and M. Steel,
-Four characters suffice to convexly define a phylogenetic tree,
-\emph{SIAM J. Discrete Math.} \textbf{18} (2005), 835--843.
-\doi{10.1137/S0895480102416696}.
+\textsc{K. T. Huber, V. Moulton, and M. Steel},
+\emph{Four characters suffice to convexly define a phylogenetic tree},
+SIAM J. Discrete Math., 18 (2005), pp.~835--843. \doi{10.1137/S0895480102416696}.
 
 \bibitem{LL}
-P. Li and Y. Long,
-An explicit $O(r\log r)$ threshold for attaining the Semple--Steel
-bound with $r$-state characters, preprint (2026).
-\preprint{2606.06905v1}.
+\textsc{P. Li and Y. Long},
+\emph{An explicit $O(r\log r)$ threshold for attaining the Semple--Steel
+bound with $r$-state characters}, preprint, 2026. \preprint{2606.06905v1}.
 
 \bibitem{LW}
-Y. Long and T. Wang,
-Defining a phylogenetic tree with the minimum number of small-state
-characters, preprint (2025). \preprint{2508.15533v1}.
+\textsc{Y. Long and T. Wang},
+\emph{Defining a phylogenetic tree with the minimum number of small-state
+characters}, preprint, 2025. \preprint{2508.15533v1}.
 
 \bibitem{SS}
-C. Semple and M. Steel,
-Tree reconstruction from multi-state characters,
-\emph{Adv. in Appl. Math.} \textbf{28} (2002), 169--184.
-\doi{10.1006/aama.2001.0778}.
+\textsc{C. Semple and M. Steel},
+\emph{Tree reconstruction from multi-state characters},
+Adv. in Appl. Math., 28 (2002), pp.~169--184. \doi{10.1006/aama.2001.0772}.
 \end{thebibliography}
 \endgroup
 \end{document}

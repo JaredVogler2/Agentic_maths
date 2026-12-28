@@ -78,11 +78,12 @@ def asmat(x):
  r=np.zeros(x.shape[:-1]+(3,3))
  r[...,p,q]=r[...,q,p]=x
  return r
-def solve(R,N):
+def solve(R,N,X=None,anchor_slack=0.14,wave_slack=0.028,path=None):
  D,U,names,ns=mats(R)
- X=np.array(list(cwr(range(N//2+1),3)))*2*pi/N
- X=X[np.sum(abs(X*4/pi-np.rint(X*4/pi))>1e-8,axis=1)<=1]
- X=np.vstack([X,[[l*pi/4,h1*pi/4,i*pi/128] for l,h1 in [(0,0),(0,1),(1,2),(2,2)] for i in range(4,128) if i%4 and ((l,h1)==(0,0) or abs(i-86)<12 or abs(i-54)<6 or abs(i-122)<6)]])
+ if X is None:
+  X=np.array(list(cwr(range(N//2+1),3)))*2*pi/N
+  X=X[np.sum(abs(X*4/pi-np.rint(X*4/pi))>1e-8,axis=1)<=1]
+  X=np.vstack([X,[[l*pi/4,h1*pi/4,i*pi/128] for l,h1 in [(0,0),(0,1),(1,2),(2,2)] for i in range(4,128) if i%4 and ((l,h1)==(0,0) or abs(i-86)<12 or abs(i-54)<6 or abs(i-122)<6)]])
  idx=np.all(abs(X*2/pi-np.rint(X*2/pi))<1e-8,axis=1)
  P=X[idx];Q=X[~idx]
  refval=amps(P)
@@ -110,9 +111,9 @@ def solve(R,N):
  for z,(x,f) in enumerate(zip(RQ,BQ)):
   if z>0 and z<len(P):
    v=refval[z];P0=np.eye(3)-np.outer(v,v)/(v@v)
-   f-=0.14*P0[p,q]-np.outer(v,v)[p,q]
+   f-=anchor_slack*P0[p,q]-np.outer(v,v)[p,q]
   else:
-   f-=0.028*(np.sin(2*x)@np.sin(2*x))*np.eye(3)[p,q]
+   f-=wave_slack*(np.sin(2*x)@np.sin(2*x))*np.eye(3)[p,q]
  T=transform(D,RQ)
  hmat=(np.einsum('ij,kjl->ilk',T,U)*np.sqrt(m)[None,:,None])[:,pmap,:].reshape(-1,len(U))
  rhs2=(BQ*np.sqrt(m))[:,pmap].ravel()
@@ -132,7 +133,7 @@ def solve(R,N):
  idx=[i for i,n in enumerate(names) if n not in ('pack','margin') and (i>=ns or s[i]>.0001)]
  _,_,piv=qr(lhs[:,idx],pivoting=True,mode="economic")
  pivots=[(list(map(tuple,D)).index(names[idx[i]][0]),names[idx[i]][1]) for i in piv[:33]]
- with open(sys.argv[1],'w') as f:
+ with open(sys.argv[1] if path is None else path,'w') as f:
   json.dump(dict(packing=float(s[names.index("pack")]),pivots=pivots,weights=V.tolist()),f)
   f.write('\n')
 

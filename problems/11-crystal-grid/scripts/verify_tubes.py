@@ -143,7 +143,7 @@ def equations(V, pivots):
     return arb_mat(rows), arb_mat([[x] for x in rhs])
 
 
-def check_weights(V, packing):
+def check_weights(V, packing, margin="0.043", folded_min="0.05", paired=False):
     assert packing >= 0
     folded = Counter()
     for d, row in zip(classes, V, strict=True):
@@ -164,17 +164,23 @@ def check_weights(V, packing):
             if k == 0 and r == 2:
                 assert u.is_zero()
             elif r == [0, 2, 1, 0, 3, 0][k]:
-                assert u < (-arb(".043") if d == (0, 0, 4) else 0)
+                assert u < (-arb(margin) if d == (0, 0, 4) else 0)
             else:
                 assert u > 0
-    print("All signs verified with four-step coefficient > 0.043")
+    print("All signs verified with four-step coefficient >", margin)
     for k, occupied, minimum in [(1, (0, 2, 2), 4), (4, (2, 2, 2), 1)]:
         for rep in cwr(range(3), 3):
             if rep == occupied or sq(rep) < minimum:
                 continue
+            if paired and k == 1 and rep == (1, 2, 2):
+                # A Ti at 222 excludes this oxygen when Sr is at 000.
+                continue
             count = len(set(permutations(rep)))*2**rep.count(1)
-            assert folded[k, rep] > arb(".05")*count
-    print("Folded off-support Sr-O and Sr-Ti coefficients > 0.05")
+            assert folded[k, rep] > arb(folded_min)*count
+    if paired:
+        print("Folded Sr-Ti and compatible Sr-O coefficients >", folded_min)
+    else:
+        print("Folded off-support Sr-O and Sr-Ti coefficients >", folded_min)
 
 
 def divide(poly, factor):
