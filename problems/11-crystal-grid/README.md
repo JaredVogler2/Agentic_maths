@@ -2,19 +2,25 @@
 
 [All problems](../README.md) · [Progress log](#progress-log) · [Sources](SOURCES.md) · [Parent project PS-L081](../../publication_scout/opportunities/PS-L081_certified-crystal-structure-prediction/README.md)
 
-**Solid-state chemistry** · Research draft and internal checks · 27 December 2026
+**Solid-state chemistry** · Research draft and internal checks · 28 December 2026
 
 ## Research question
 
 Can the lowest energy for SrTiO₃ with eight formula units on an 8³ grid be certified without an imposed space-group symmetry? This would give a trustworthy target for approximate crystal search.
 
-**Current result.** Proposed sharp exchange cost of 35.110124948… eV per pair, plus a boundary penalty, with oxygen and cation sites fixed.
+**Current result.** The [new interval certificate](TUBES.md) gives a gap above 0.043 eV per cell for unrestricted placements on every 8 × 8 × 4r grid with r ≥ 2. It also covers some patterns with long periods along all three axes. The [sharp fixed-site exchange result](SHARP_EXCHANGE.md) remains separate.
 
 ## Next test
 
-Check the translated lattice proof against the full polarization literature. Continue the independent Hessian review and seek a bound allowing unrestricted simultaneous changes of both sublattices, modulo translation.
+Seek weights that control frequencies with two or three coordinates outside (π/4)ℤ. Review the axial Coulomb reduction, the translated lattice proof and the Hessian independently.
 
 ## Progress log
+
+### 2026-12-28 · Unrestricted placements with one unbounded period
+
+The [proof](TUBES.md) allows Sr, Ti and oxygen to move together on the grid. For cells with two transverse periods of eight steps, it bounds the energy by counting broken four-step repetitions. The [interval replay](results/tubes.txt) checks all axial wavelengths on 15 lines using 67 Bernstein intervals. The [separate Ewald comparison](results/tubes_check.txt) tests 494 frequencies. The [manuscript](MANUSCRIPT.md) now includes the cell gap and a necessary condition on the occupation patterns of any lower-energy competitor at a general period.
+
+The [weights](results/tubes.json) and [checker](scripts/verify_tubes.py) are independent of the axial length. A [second numerical implementation](results/ewald2.txt) checked 974 frequencies and found a negative diagonal outside the tested lines. The same weights do not extend directly to arbitrary periods. These internal calculations still need external mathematical and physical review.
 
 ### 2026-12-27 · The sharp cost of fixed-site Sr/Ti exchange
 

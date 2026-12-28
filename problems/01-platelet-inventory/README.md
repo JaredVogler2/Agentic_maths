@@ -2,19 +2,40 @@
 
 [All problems](../README.md) · [Progress log](#progress-log) · [Sources](SOURCES.md) · [Parent project PS-L064](../../publication_scout/opportunities/PS-L064_platelet-inventory-mdp-exact/README.md) · [Reproduce](REPRODUCE.md)
 
-**Operations research and learning** · Computational follow-up · 27 December 2026
+**Operations research and learning** · Computational follow-up · 28 December 2026
 
 ## Research question
 
 Does correcting shelf-life sampling change which policy is best after training? Hospitals care about waste and shortages, but this question concerns a published simulation only.
 
-**Current result.** 216 archived means matched. Corrected sampling lowered held-out cost in 86 of 108 paired runs.
+**Current result.** The repair lowered average cost in 30 of 36 settings. Nine improved in all six new comparisons.
 
 ## Next test
 
-Repeat with new evaluation batches and more training seeds. Check stability by cost regime and compare both versions with the same external baseline.
+Compare both versions with a common external policy under independent paths. Identify the settings where retraining reverses the result.
 
 ## Progress log
+
+### 2026-12-28 · Three new training streams and two held-out batches
+
+Repeat five training updates at offsets 600, 800 and 1000 for all 36 parameter settings. Evaluate each fitted pair on two new batches of 100 paths of 100 days each, sharing demand and shelf-life draws across rules. Demand seeds were 29001 and 39001, and shelf-life seeds were 29002 and 39002. Only the shelf-life sampling rule changes within each pair. The archived evaluator still uses its original streams by default.
+
+| Expiry cost | Lower / tied / higher across fits after averaging batches | Mean cost change |
+|---|---:|---:|
+| 5 | 26 / 0 / 10 | −9.37 |
+| 20 | 23 / 2 / 11 | −16.22 |
+| 80 | 25 / 3 / 8 | −36.63 |
+| All | 74 / 5 / 29 | −20.74 |
+
+Cost is repaired minus original. The first batch favored the repair in 77 of 108 pairs and the second in 73. Only 63 pairs improved in both. Averaging all six comparisons per setting gave 30 improvements, one tie and five increases. The higher expiry cost gives the largest average reduction, but only nine settings across the grid improved in every comparison. Ties use archived precision. Repeated use of the same evaluation paths makes these counts dependent. Results concern this simulator and provide no basis for clinical decisions.
+
+[Training and evaluation](scripts/new_batches.py) · [216 rows](results/new_batches.csv) · [Arithmetic and grid checks](scripts/check_batches.py) · [Summary](results/batch_check.txt). The second script checks completeness and recomputes differences from rounded means. Use NumPy 2.3.5 and g++ with C++17. Last digits can vary across linear algebra implementations.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 -B scripts/new_batches.py | diff -u results/new_batches.csv -
+python3 -B scripts/check_batches.py < results/new_batches.csv | diff -u results/batch_check.txt -
+```
 
 ### 2026-12-27 · Full grid after the six-setting pilot
 

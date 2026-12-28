@@ -25,3 +25,7 @@ SciSpace, 27 December 2026. Each query returned 20 records. Screening used title
 ## 27 December 2026 · Follow-up evidence
 
 - [archived extraction](../../publication_scout/opportunities/PS-L068_faers-disproportionality-reproducibility-audit/work/A1_pilot/extracted_signals.csv)
+
+## 28 December 2026 · Original tables
+
+[Wang et al., Frontiers in Pharmacology (2025)](https://doi.org/10.3389/fphar.2025.1436183) · [PMC11851071](https://pmc.ncbi.nlm.nih.gov/articles/PMC11851071/) · [Europe PMC XML](https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11851071/fullTextXML). The XML retrieved for this audit had SHA-256 `da0669c88d076aa302dab0ad512e475247d08aded356cddbb103810ff5681f9a`. The article is about upadacitinib in inflammatory bowel disease. Table 1 gives population counts. Table 2 specifies the formulas. Tables 4, 5 and 6 report preferred-term results overall, for ages ≥65, and for ages 18–65 respectively, using the article’s labels. We model those tables separately, with no assumption that the age groups partition the study. The audit uses only aggregate published statistics.

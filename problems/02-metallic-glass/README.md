@@ -2,19 +2,39 @@
 
 [All problems](../README.md) · [Progress log](#progress-log) · [Sources](SOURCES.md) · [Reproduce](REPRODUCE.md)
 
-**Materials and neural networks** · Computational follow-up · 27 December 2026
+**Materials and neural networks** · Computational follow-up · 28 December 2026
 
 ## Research question
 
 Do model rankings survive when every composition containing the same set of elements stays in one partition? This matters when screening an unfamiliar alloy family. [Imbalance is known](https://scispace.com/papers/efficient-learning-strategy-for-predicting-glass-forming-3xb35g2d21?utm_source=chatgpt&utm_medium=tool). The narrow question is whether the [CrabNet archive](https://github.com/anthony-wang/CrabNet/tree/457b4d4835737ecbe4dd33e53174bd818bd82143/publication_predictions) supports that transfer claim. [Wang et al.](https://scispace.com/papers/compositionally-restricted-attention-based-network-for-1gvm5fy83f?utm_source=chatgpt&utm_medium=tool)
 
-**Current result.** 120 fits. ExtraTrees led the MLP on all nine disjoint comparisons.
+**Current result.** ExtraTrees led the neural network under all three threshold rules on all three partitions, even with equal weight per system within class.
 
 ## Next test
 
-Refit the published attention model on disjoint element systems with nested tuning. Compare against the tree baseline and hold out whole systems when estimating uncertainty.
+Repeat the same nested selection for CrabNet with a fixed training budget. Estimate variation across independent system samples.
 
 ## Progress log
+
+### 2026-12-28 · Tuning thresholds without using the outer test folds
+
+Many alloys can share one set of elements. To reduce the influence of the most studied systems, average accuracy separately within each class of each represented system, then across systems in that class, then across the two classes. The 5,675 alloys represent 393 systems, with 166 contributing negative examples and 367 contributing positive examples.
+
+| Threshold rule | ExtraTrees row score | MLP row score | ExtraTrees system score | MLP system score |
+|---|---:|---:|---:|---:|
+| Fixed 0.50 | 0.7241 | 0.6829 | 0.6905 | 0.6586 |
+| Tune for row balanced accuracy | 0.7459 | 0.6999 | 0.7238 | 0.6607 |
+| Tune for system balanced accuracy | 0.7411 | 0.7025 | 0.7209 | 0.6627 |
+
+Entries are means over the three existing element-set partitions. For each of five test folds, train on the other four. Use inner predictions from three training folds to choose a threshold on 0.05–0.95 in steps of 0.01. Scores strictly above it predict positive. Break ties by proximity to 0.50 then lower threshold. Reusing learners that exclude the same pair of folds gives 90 fits across models and partitions. The 100-tree and 64/32-unit neural baselines both use seed 23. We held the network at 40 passes.
+
+All six fixed-threshold row scores reproduced the [earlier values](results/glass_models.txt) to six decimals. An explicit average of within-system scores agrees with the sample-weight implementation. Partitions use label counts for stratification and reuse the same data. These comparisons do not estimate uncertainty across new materials programs or test CrabNet.
+
+[Script](scripts/system_weight.py) · [Thresholds and scores](results/system_weight.csv). Use the [pinned CrabNet files](REPRODUCE.md) with NumPy 2.3.5 and scikit-learn 1.8.0. Set `root` to the directory containing `data/matbench_cv/glass`, or omit both path arguments to download the files.
+
+```bash
+python3 -B scripts/glass_folds.py "$root" | python3 -B scripts/system_weight.py "$root" | diff -u results/system_weight.csv -
+```
 
 ### 2026-12-27 — Matched neural and tree baselines
 

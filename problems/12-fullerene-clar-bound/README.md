@@ -2,19 +2,29 @@
 
 [All problems](../README.md) · [Progress log](#progress-log) · [Sources](SOURCES.md) · [Parent project PS-L077](../../publication_scout/opportunities/PS-L077_fullerene-clar-lower-bound/README.md)
 
-**Chemical graph theory** · Research draft and internal checks · 27 December 2026
+**Chemical graph theory** · Research draft and internal checks · 28 December 2026
 
 ## Research question
 
 Does the proposed lower bound on disjoint resonant hexagons hold beyond the known small exceptions? Identifying an exact range would clarify which carbon-cage structures the bound describes.
 
-**Current result.** All specified modified leapfrogs meet the target. A weighted pairing computes the exact bipartization cost for a fixed matching.
+**Current result.** The target holds for every triangular refinement of frequency at least three of every fullerene, and for all specified modified leapfrogs. Two disjoint face covers give an equivalent formulation for arbitrary fullerenes. The general bound beyond the known exceptions remains open.
 
 ## Next test
 
-Seek a matching with enough alternating faces after the weighted pairing loss on arbitrary fullerenes. Compare the pairing rule with classical planar cut algorithms. Independent generator checks at 128 and 130 and a test at 132 remain pending.
+Seek two disjoint face covers with combined size at most ⌊2v/5 + 4⌋. For frequency two, test whether there is always an admissible partial matching with exactly twelve unmatched parent vertices and enough untouched hexagons to meet the target outside the known exception. Independent generator checks at 128 and 130 and a general census at 132 remain pending.
 
 ## Progress log
+
+### 2026-12-28 · Two face covers and triangular refinements
+
+A [hand construction](RINGS.md) now proves the frequency-two result for a family of capped tubes and gives an exact four for the dodecahedral refinement. The [checker](scripts/rings.py) verified all child vertices and edges used by the covers in [100 cases](results/rings.txt) through 4,040 vertices.
+
+For any fullerene, the [two-cover identity](FACE_COVERS.md) expresses the Clar number as the total number of faces minus the smallest combined size of two disjoint sets of faces that each meet every vertex. The same argument gives a sufficient bound using one cover and the pentagon path cost. We have no general estimate meeting the requested threshold.
+
+For every parent fullerene, [subdividing each dual triangle into k² equal triangles](REFINEMENTS.md) and dualizing gives C ≥ v/10 for all k ≥ 3. The proof includes explicit templates at k = 5 and 11. The [local checks](results/refinement_tiles.txt) verify both choices at five and test the other templates and formulas for frequencies outside multiples of three through 64.
+
+At [frequency two](REFINE_TWO.md) a parity argument bounds the number of selected midpoint hexagons. It gives the upper bound four for the icosahedral C₈₀, attained by the construction. The [parent search](results/refine_two.txt) also found and checked covers meeting the target for all 131,198 generated parent records from 24 through 80 vertices. The child orders span 96–320 within this family. The general census still ends at 130. These are internal checks and priority remains unverified.
 
 ### 2026-12-27 · Pentagon paths and a proof for the whole flip family
 

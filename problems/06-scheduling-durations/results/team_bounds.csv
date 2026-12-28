@@ -1,0 +1,31 @@
+scenario,bound_minutes_exact,weights,solver,reported_minutes,incompatible_even_with_rounding
+large_enterprise_manufacturing_750,11843/75,W004=1 W005=1 W013=1,maxplus,183.60,0
+large_industrial_scale_500,9091/100,W003=1 W006=1 W007=1 W009=1,maxplus,163.80,0
+large_mega_scale_factory_1000,3593/25,W001=1 W008=1 W009=1 W011=1 W015=1 W021=1 W023=1 W024=1 W025=1,maxplus,230.40,0
+medium_complex_manufacturing_120,3748/75,W002=1 W005=1 W008=1,maxplus,154.80,0
+medium_complex_manufacturing_120,3748/75,W002=1 W005=1 W008=1,ortools,247.20,0
+medium_complex_manufacturing_120,3748/75,W002=1 W005=1 W008=1,gurobi,198.00,0
+medium_multi_shift_factory_150,4878/25,W006=1,maxplus,180.00,1
+medium_multi_shift_factory_150,4878/25,W006=1,ortools,276.00,0
+medium_multi_shift_factory_150,4878/25,W006=1,gurobi,242.40,0
+medium_supply_chain_180,6667/50,W002=1,maxplus,171.60,0
+medium_supply_chain_180,6667/50,W002=1,ortools,258.00,0
+medium_supply_chain_180,6667/50,W002=1,gurobi,215.40,0
+small_disrupted_manufacturing_25,1907/50,W006=1,maxplus,183.00,0
+small_disrupted_manufacturing_25,1907/50,W006=1,ortools,294.00,0
+small_disrupted_manufacturing_25,1907/50,W006=1,gurobi,224.40,0
+small_multi_resource_35,154/5,W001=1,maxplus,154.20,0
+small_multi_resource_35,154/5,W001=1,ortools,232.80,0
+small_multi_resource_35,154/5,W001=1,gurobi,204.60,0
+small_shift_operations_40,439/20,W002=1 W005=1,maxplus,151.20,0
+small_shift_operations_40,439/20,W002=1 W005=1,ortools,243.60,0
+small_shift_operations_40,439/20,W002=1 W005=1,gurobi,207.00,0
+tiny_assembly_demo,1793/100,W002=1,maxplus,157.20,0
+tiny_assembly_demo,1793/100,W002=1,ortools,231.60,0
+tiny_assembly_demo,1793/100,W002=1,gurobi,201.00,0
+tiny_manufacturing_demo,1109/200,W001=1 W003=1,maxplus,110.40,0
+tiny_manufacturing_demo,1109/200,W001=1 W003=1,ortools,163.80,0
+tiny_manufacturing_demo,1109/200,W001=1 W003=1,gurobi,138.60,0
+tiny_quality_demo,373/50,M001=1,maxplus,85.20,0
+tiny_quality_demo,373/50,M001=1,ortools,137.40,0
+tiny_quality_demo,373/50,M001=1,gurobi,113.40,0

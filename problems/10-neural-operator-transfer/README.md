@@ -2,19 +2,38 @@
 
 [All problems](../README.md) · [Progress log](#progress-log) · [Sources](SOURCES.md) · [Original lead SC-06](../../publication_scout/LITERATURE/CODEX_SCOUT_2026-10-03.md#L105)
 
-**Neural operators and physical simulation** · Computational follow-up · 27 December 2026
+**Neural operators and physical simulation** · Computational follow-up · 28 December 2026
 
 ## Research question
 
 Can a score computed in simulation select a model that performs well on real measurements from a previously unseen system? This would reduce the need for expensive calibration measurements.
 
-**Current result.** Real-test data identified in all training regimes. Five-system comparison complete.
+**Current result.** Randomized selection reduces worst expected excess RMSE on the five known systems after tuning from 15.96% to 12.62%.
 
 ## Next test
 
-Obtain matched simulation-test predictions for the ten-model panel. Freeze metric choice before looking at real outcomes and compare against the cross-system baseline.
+Freeze the rule and obtain both simulation-test and real-test RMSE for additional systems. Compare against deterministic selection and prediction averaging separately.
 
 ## Progress log
+
+### 2026-12-28 · Minimax selection over five measured systems
+
+For each system divide each model’s RMSE by the smallest RMSE of the ten eligible models, subtract one and multiply by 100. Exclude DMD as in the earlier comparison. Choose probabilities to minimize the largest expected loss across the five systems. This means drawing **one model** independently of the system. The scores cannot evaluate averaging predictions.
+
+| Training regime | Best fixed worst loss | Randomized worst expected loss | Optimal draw on the known panel |
+|---|---:|---:|---|
+| Simulated training | 39.521% | 23.534% | CNO 1021/2524, DPOT-S-FT 1503/2524 |
+| Real fine-tuning | 15.957% | 12.623% | DPOT-L-FT 11186/14141, U-Net 2955/14141 |
+
+The [solver](scripts/robust.py) uses linear programming to find candidate supports. Exact rational probabilities then bound every system from above. A second distribution over systems bounds every model from below at exactly the same value, proving the finite game optimum for the archived numbers.
+
+After fine-tuning, learning on four systems and testing on the fifth yields mean loss **17.18%** for randomization and **19.89%** for either deterministic rule. The maximum falls from 60.41% to 49.80%. Learning on three systems leaves the maximum unchanged at 60.41% after fine-tuning. Before fine-tuning, the randomized rule actually trails deterministic minimax on the three-system training rotations. These small overlapping comparisons do not guarantee generalization. All test scores are measured on real systems, including the simulated-training rows.
+
+[Probabilities, dual witnesses and held-out scores](results/robust.txt). Use SciPy 1.17 and the pinned JSON download below, SHA-256 `22c12e235d7335668787055757e287cf5137e3021c0220e0c8721c7a3fbc5811`.
+
+```bash
+python3 -B scripts/robust.py "$d/bench.json" | diff -u results/robust.txt -
+```
 
 ### 2026-12-27 · A benchmark limitation and a five-system test
 

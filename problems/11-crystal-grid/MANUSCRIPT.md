@@ -1,11 +1,11 @@
 # Periodic defect bounds and all-wave local stability in a rigid-ion model of strontium titanate
 
-**Working manuscript · 27 December 2026**  
+**Working manuscript · 28 December 2026**
 [Research log](README.md) · [Literature and search record](SOURCES.md) · [Evidence archive](../records/README.md)
 
 ## Abstract
 
-We study a fixed neutral model of SrTiO₃ with charges +2, +4 and −2 and a truncated Buckingham interaction. Three questions arise when removing restrictions from a periodic grid optimization. Can one certify a discrete optimum without imposing point symmetry? Can a defect bound hold independently of the period? Can continuous displacements lower the energy locally? We present finite grid certificates for two through six primitive repeats per side. With oxygen fixed, the energy cost exceeds 0.56 eV per cation outside its prescribed sublattice for every commensurate period on the same grid. For exchanges alone we identify a sharp minimum cost per exchanged pair of approximately 35.110125 eV, achieved by complete reversal. With cations fixed instead, the lower bound is 0.67 eV per displaced oxygen. A joint estimate covers exchanges with one-step oxygen motion. In a separate continuous calculation, we prove a quadratic lower bound on the Hessian across the entire reciprocal cell, giving local stability modulo translation at every commensurate period. The three conclusions have different domains. A global minimum for arbitrary oxygen and cation placements at unbounded periods remains open.
+We study a fixed neutral model of SrTiO₃ with charges +2, +4 and −2 and a truncated Buckingham interaction. Three questions arise when removing restrictions from a periodic grid optimization. Can one certify a discrete optimum without imposing point symmetry? Can a defect bound hold independently of the period? Can continuous displacements lower the energy locally? We present finite grid certificates for two through six primitive repeats per side. With all species free on an 8 × 8 × 4r grid, every nontranslate costs more than 0.043 eV per cell for every r ≥ 2. With oxygen fixed, the energy cost exceeds 0.56 eV per cation outside its prescribed sublattice for every commensurate period on the same grid. For exchanges alone we identify a sharp minimum cost per exchanged pair of approximately 35.110125 eV, achieved by complete reversal. With cations fixed instead, the lower bound is 0.67 eV per displaced oxygen. A joint estimate covers exchanges with one-step oxygen motion. In a separate continuous calculation, we prove a quadratic lower bound on the Hessian across the entire reciprocal cell, giving local stability modulo translation at every commensurate period. The three conclusions have different domains. A global minimum for arbitrary oxygen and cation placements at unbounded periods remains open.
 
 ## 1. Motivation
 
@@ -40,6 +40,14 @@ All energies below are differences from the reference in the same cell. The [mod
 **Method.** Count pairs by species and displacement. For each frequency the matrix of Fourier correlations is positive semidefinite, because before averaging it is an outer product of species amplitudes. Averaging preserves this constraint without requiring the placement itself to have symmetry. The [oxygen packing bound](LOCAL_PACKING.md) and [periodicity argument](PERIOD.md) give additional necessary inequalities. The [finite certificate](GRID_SERIES.md) combines the inequalities with stored multipliers and encloses the residual energy coefficients. The numbers are guaranteed lower bounds and need not be the smallest attainable excitation energies.
 
 A [separate integer checker](FIXED_POINT.md) reproduces the five bounds without the optimizer or Arb and rejects three corrupted controls. It shares the mathematical relaxation and multiplier files with the first two checks. The [displacement estimate](BRIDGE.md) extends half the separation to very small neighborhoods of nonreference grid points, with radii ranging from 2.78 × 10⁻⁷ to 1.81 × 10⁻¹¹ Å. These neighborhoods do not cover the continuous search domain.
+
+### Unbounded length with simultaneous grid defects
+
+**Result 1a.** On every rectangular 8 × 8 × 4r grid with r ≥ 2 the gap to each nontranslate exceeds 0.043 eV per cell. All species may move simultaneously. More generally suppose the period lattice in grid units lies in 4ℤ³ and contains 8e₁ and 8e₂. Count D failed same-species shifts by four along the six signed axes, with multiplicity. The gap exceeds (0.043/12)D eV for D > 0. If D = 0, any nontranslate costs more than 0.05 b eV.
+
+The [proof and interval tests](TUBES.md) reduce the Fourier symbol to 15 continuous lines. Along each line the Coulomb multiplier is a sum of simple rational functions of the cosine of the axial angle, up to an additive constant. A lower polynomial for the regular part preserves every reference value. Solving 33 linear equations exactly in the definition of the weights forces the required kernels and double zeros. Bernstein coefficients certify the resulting leading minors. A [separate Ewald calculation](results/tubes_check.txt) compares 494 points at a different splitting parameter.
+
+At general periods the same bounds hold for a placement whose species indicators all have vanishing mixed second differences for eight-step shifts in each pair of distinct axes. Each occupied Fourier mode then lies on one of the tested lines up to permutation. This yields a necessary condition for a competing placement even when all three axial periods grow. Controlling the remaining frequencies is open.
 
 ## 4. A defect estimate independent of the period
 

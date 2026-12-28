@@ -25,3 +25,7 @@ SciSpace, 27 December 2026. Each query returned 20 records. Screening used title
 - [W5-R](https://github.com/karthikmattu06-hue/ercot-rtcb-bench/blob/8eb6c343340184bdd5d0491e9d47d3cf1310a32c/data/audit/w5r_run.json)
 - [benchmark battery](https://github.com/karthikmattu06-hue/ercot-rtcb-bench/blob/8eb6c343340184bdd5d0491e9d47d3cf1310a32c/src/ercot_rtcb_bench/methods/battery.py)
 - [settlement rule](https://github.com/karthikmattu06-hue/ercot-rtcb-bench/blob/8eb6c343340184bdd5d0491e9d47d3cf1310a32c/src/ercot_rtcb_bench/methods/rolling_lp.py#L109-L138)
+
+## 28 December 2026 · Continuation audit
+
+The [benchmark data guide](https://github.com/karthikmattu06-hue/ercot-rtcb-bench/blob/8eb6c343340184bdd5d0491e9d47d3cf1310a32c/data/README.md) directs reproduction to [Zenodo v0.2](https://doi.org/10.5281/zenodo.21178739). A retrieval attempt returned HTTP 403. The audit therefore uses the two [archived summaries](https://github.com/karthikmattu06-hue/ercot-rtcb-bench/tree/8eb6c343340184bdd5d0491e9d47d3cf1310a32c/data/audit) only. The new argument is a sensitivity calculation with hypothetical future energy prices.

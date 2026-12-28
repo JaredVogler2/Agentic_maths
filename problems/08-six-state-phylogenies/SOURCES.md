@@ -83,3 +83,25 @@ Three additional SciSpace queries returned 20 records each, with possible overla
 | [Li and Long](https://scispace.com/papers/an-explicit-o-r-log-r-threshold-for-attaining-the-semple-k5i1j6480ft5?utm_source=chatgpt&utm_medium=tool) | The contribution to check is the upper bound at 3r+1 and the equitable construction for each requested m. The new argument uses paths and compatible full splits without an equitable graph coloring theorem. |
 
 No screened record identified a general proof of the exact formula or the stronger theorem. The search is limited to indexed records and available excerpts. No exhaustive full-text, patent or citation search was completed. A different description of the same construction, or an implication of a prior proof, could change the novelty assessment.
+
+## 28 December 2026 · Full-text comparison for the review draft
+
+We checked the relevant definitions, theorems and proof sections of the following preprints. Digests identify the downloaded PDF bytes.
+
+| Source | Implication for this draft | SHA-256 |
+|---|---|---|
+| [Li and Long v1](https://arxiv.org/pdf/2606.06905v1) | Section 1 uses an upper limit of r states. Definitions 2.1 and 2.3 require linkage at every adjacent pair and specify conflicts. Lemma 4.3 controls path congestion logarithmically. Section 7 distinguishes the threshold conjecture, bounded conflict degree and the closure question. Proposition 5 addresses Problem 7.2 under that precise linkage requirement. Problem 7.3 does not spell out its closure rule. | `8f61a940630cf5bb10fe912e2653ecb7ad74f60f102cc21b216d84285f218367` |
+| [Long and Wang v1](https://arxiv.org/pdf/2508.15533v1) | Section 3.1 gives the character convention. See Lemma 2 and the proof of Theorem 7 for separated cherries and the five-state case. The new issue is controlling every load after lifting. | `07666a150ad54860fad7dd38e01a85ab429d39bc9adb7d6dbda5dfc74573ed10` |
+| [Huber, Linz, Moulton and Semple v1](https://arxiv.org/pdf/2311.09340v1) · [journal](https://doi.org/10.37236/12560) | Theorem 1 states both directions of the three-character snowflake characterization. The manuscript only needs the obstruction and supplies an argument for that direction. The obstruction itself is established work. | `2c9611da351e9351d15d9789552c0283912bf91136117bee7b90e6ed0382c3cf` |
+
+A [prior full-text audit](../../publication_scout/opportunities/PS-L065_phylo-critical-leaf-number/literature/SOURCES.md) records the older results. A fresh request for the Bordewich–Semple copy failed. The comparison of the four-character construction with the full Huber–Moulton–Steel proof remains outstanding.
+
+Five further SciSpace queries returned 20 records each, with overlap. We screened titles and selected abstract excerpts.
+
+- Which inference rule defines semidyadic closure of quartets, and when do character partitions force the full set of quartets of a binary phylogenetic tree?
+- Which results establish optimal state bounds or balanced four character descriptions of binary phylogenetic trees after the Li and Long conjecture on critical leaf numbers?
+- Which papers define the semi-dyadic closure rule to infer a quartet from two other quartet trees, used in Steel's four characters proof?
+- Which papers contain the term semidyadic closure for quartet trees in the theory of phylogenetic characters?
+- Who showed that linked quartet systems prove definitiveness using the inference rules of Böcker, Dress, Erdős or Steel?
+
+[Local quartet splits and dyadic inference](https://scispace.com/papers/local-quartet-splits-of-a-binary-tree-inferall-quartet-31in7i2nq5?utm_source=chatgpt&utm_medium=tool) and [phylogenetic closure operations](https://scispace.com/papers/phylogenetic-closure-operations-and-homoplasy-free-evolution-3tyxnuyddq?utm_source=chatgpt&utm_medium=tool) describe related inference problems. These records alone do not settle the exact rule intended in Problem 7.3. The [supplementary argument](QUARTET_CLOSURE.md) is stated separately with its own rule. We have no assurance of priority or of having identified later versions or every equivalent result.

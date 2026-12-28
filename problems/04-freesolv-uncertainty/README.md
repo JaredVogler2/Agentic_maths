@@ -2,19 +2,38 @@
 
 [All problems](../README.md) · [Progress log](#progress-log) · [Sources](SOURCES.md) · [Reproduce](REPRODUCE.md)
 
-**Computational chemistry** · Computational follow-up · 27 December 2026
+**Computational chemistry** · Computational follow-up · 28 December 2026
 
 ## Research question
 
 How sensitive are hydration-energy comparisons to uncertainty provenance? [FreeSolv](https://scispace.com/papers/freesolv-a-database-of-experimental-and-calculated-hydration-f2z0kn89zl?utm_source=chatgpt&utm_medium=tool) and its [update](https://scispace.com/papers/approaches-for-calculating-solvation-free-energies-and-2jftdr0p2l?utm_source=chatgpt&utm_medium=tool) document the dataset. The narrow issue is how an automated evaluator interprets a recurring note.
 
-**Current result.** Ranking flipped with weighting across 640 compounds.
+**Current result.** Three individual weight changes reverse the paired ranking. It survives all 16 whole-source choices.
 
 ## Next test
 
-Verify the remaining 105 nonmodal uncertainties against the four source groups, then repeat with an independent model family.
+Trace the three witness records to their experimental sources and determine which uncertainties have independent support.
 
 ## Progress log
+
+### 2026-12-28 · How few uncertainty changes can reverse the ranking?
+
+On the 640 pairs with identical SMILES, compute the weighted mean absolute error of v0.52 minus that of v0.31 in kcal/mol. Use 1/σ² from experimental uncertainty only. Keep the two changelog-supported records fixed. Of 105 unresolved cases, 103 occur in the paired sample. Each switch replaces the stored σ by 0.60. The file-based difference is **+0.055984**, favoring v0.31.
+
+| Allowed switches | Minimum gap | Maximum gap |
+|---|---:|---:|
+| Each of 103 records independently | −0.040208 | +0.242345 |
+| All affected rows of each of four reference fields together | +0.023351 | +0.105409 |
+
+For a candidate maximum ratio v, maximize numerator minus v times denominator. Take every switch with positive contribution. If the maximum residual is zero, every ratio is at most v because all denominators are positive, and the chosen subset attains v. Negating the residual proves the minimum. The [exact rational calculation](scripts/weight_extremes.py) checks these certificates and separately enumerates all 16 group choices.
+
+The three IDs `mobley_2850833`, `mobley_667278`, `mobley_5393242` give −0.004200 together. All subsets of size at most two keep the gap positive. This identifies records worth checking. The sensitivity analysis does not establish that any uncertainty should change.
+
+[Saved results](results/weight_extremes.txt). Use the two pinned files and directory `d` from the release-history commands below. Both input digests are checked.
+
+```bash
+python3 -B scripts/weight_extremes.py "$d/v031.txt" "$d/database.txt" | diff -u results/weight_extremes.txt -
+```
 
 ### 2026-12-27 — Release history and paired sensitivity
 

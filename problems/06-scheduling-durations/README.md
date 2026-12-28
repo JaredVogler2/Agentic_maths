@@ -2,19 +2,33 @@
 
 [All problems](../README.md) · [Progress log](#progress-log) · [Sources](SOURCES.md) · [Original lead SC-10](../../publication_scout/LITERATURE/CODEX_SCOUT_2026-10-03.md#L169) · [Reproduce](REPRODUCE.md)
 
-**Scheduling and computer science** · Computational follow-up · 27 December 2026
+**Scheduling and computer science** · Computational follow-up · 28 December 2026
 
 ## Research question
 
 Can the reported completion times be reconstructed from the released tasks? [SC-10](https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/LITERATURE/CODEX_SCOUT_2026-10-03.md#L169) proposed comparing calendars. A basic consistency check should precede algorithm comparison on this [12-instance benchmark](https://scispace.com/papers/an-expert-informed-multi-scale-synthetic-benchmark-dataset-kcv52leep5f6?utm_source=chatgpt&utm_medium=tool).
 
-**Current result.** 150-task schedule attains 195.12 minutes under explicit rules.
+**Current result.** Of 30 successful solver rows, only the 150-task factory violates the tested capacity bound under the stated assumptions.
 
 ## Next test
 
-Reconcile the original resource model and units with the W006 capacity bound, then check timestamped assignments under those rules.
+Confirm units, capacity and skill semantics against the code that produced the results. Test precedence and shift calendars where the bound is inconclusive.
 
 ## Progress log
+
+### 2026-12-28 · Capacity certificates for every scenario
+
+The [audit](results/team_bounds.csv) now covers all 12 scenario files through 1,000 tasks. Assume durations in minutes, simultaneous coverage of every required skill throughout each task and one task at a time per worker. One worker can cover both skills. Reported solver times are converted from hours, with 0.30 minutes of upward tolerance for rounding to the nearest 0.01 hour.
+
+Assign each worker a nonnegative weight. Over T minutes, total available weighted worker time is at most T times the sum of weights. Each task consumes at least its duration times the minimum total weight of any team covering its skills. Summing and dividing by total weight gives a lower bound even before imposing precedence or calendar restrictions. A linear program maximizes this bound at unit total weight using one variable per skill set constrained by all covering teams. Since each task needs at most two skills, nonnegative weights make singles and pairs sufficient.
+
+The [checker](scripts/team_bounds.py) reconstructs integer weights from the floating solution, independently enumerates unordered teams and evaluates the bound as a rational number. W006 alone certifies **195.12 minutes** versus 180 reported for Max-Plus. The other 29 rows pass this necessary test, which cannot establish schedule feasibility. The [scenario generator](https://github.com/aftab-fr/carm-plus-dataset/blob/0f821688f5067e7fa55d26167d9b110803c048bc/code/calendar_maxplus/cmpl/scenarios.py#L259-L284) supplies duration ranges. It does not resolve the solver interpretation.
+
+Use SciPy 1.17 and the [pinned dataset](REPRODUCE.md) under `d`. Equivalent LP optima may yield different integer weights across solver versions.
+
+```bash
+python3 -B scripts/team_bounds.py "$d/carm-plus-dataset" | diff -u results/team_bounds.csv -
+```
 
 ### A conditional optimum for the 150-task factory · 2026-12-27
 

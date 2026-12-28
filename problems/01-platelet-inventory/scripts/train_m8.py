@@ -58,9 +58,9 @@ def streams(offset):
             sample(starts[:, 0], 3+offset), training, exploit, training, eval_d, eval_u]
 
 
-def train(fn, setup, expiry, multiplier, offset, repaired):
+def train(fn, setup, expiry, multiplier, offset, repaired, stream_factory=streams):
     vf = feature(setup)
-    args = streams(offset)
+    args = stream_factory(offset)
     cdf = cumulative_probs(multiplier)
     states = np.empty((3000, 8), dtype='i')
     values = np.empty(3000)

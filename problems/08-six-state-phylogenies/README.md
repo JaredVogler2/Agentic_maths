@@ -2,7 +2,7 @@
 
 [All problems](../README.md) · [Progress log](#progress-log) · [Sources](SOURCES.md) · [Parent project PS-L065](../../publication_scout/opportunities/PS-L065_phylo-critical-leaf-number/README.md) · [Reproduce](REPRODUCE.md)
 
-**Evolutionary biology** · Proof draft and internal checks · 27 December 2026
+**Evolutionary biology** · Manuscript for review · 28 December 2026
 
 ## Research question
 
@@ -10,15 +10,21 @@ Is 3r+1 the exact threshold for every binary tree to attain the minimum number o
 
 Can every unrooted binary tree with n ≥ 19 leaves be uniquely specified by just ⌈(n−3)/5⌉ convex characters using at most six states each? A character groups leaves so the connecting subtrees of different states are disjoint. This is the r = 6 case of [Li and Long's conjecture](https://scispace.com/papers/an-explicit-o-r-log-r-threshold-for-attaining-the-semple-k5i1j6480ft5?utm_source=chatgpt&utm_medium=tool) about how much character information suffices in principle.
 
-**Current result.** The [working manuscript](MANUSCRIPT.md) proposes **nᵣ = 3r+1 for all r ≥ 4**. If confirmed, this settles Li and Long's Conjecture 7.1, including n₆ = 19 and n₇ = 22. The stronger construction lets the user specify any number of characters from four through n−3. Their state counts differ by at most one. It describes a known tree with ideal characters. It provides no guarantee for inference from measured data.
+**Current result.** The [LaTeX manuscript](phylogenetics.tex) proposes **nᵣ = 3r+1 for all r ≥ 4**. If confirmed, this settles Li and Long's Conjecture 7.1, including n₆ = 19 and n₇ = 22. The stronger construction lets the user specify any number of characters from four through n−3. Their state counts differ by at most one. It describes a known tree with ideal characters. It provides no guarantee for inference from measured data.
 
-[Run the construction](EQUITABLE_TESTS.md) · [Check competitors](FOUR_FITCH.md) · [Earlier bound](LINEAR_BOUND.md) · [Review record](../records/README.md)
+[Download the nine-page draft](phylogenetics.pdf) · [Build and review the paper](SUBMISSION.md) · [Run the construction](EQUITABLE_TESTS.md) · [Check competitors](FOUR_FITCH.md) · [Earlier bound](LINEAR_BOUND.md) · [Review record](../records/README.md)
 
 ## Next test
 
 Seek an external proof review of Lemma 3 and the separated-cherry reduction. Compare the path construction with earlier four-character proofs and check for newer versions of the conjecture.
 
 ## Progress log
+
+### 2026-12-28 · Equitable construction, worst-case count and linked quartets
+
+The [new manuscript](phylogenetics.tex) develops the [27 December proof](MANUSCRIPT.md) with a separate lemma on lifting cherries, two figures and a direct argument for the known snowflake obstruction that uses only the nine central edges. Together with the equitable construction this gives the proposed worst-case minimum **max{4, ⌈(n−3)/(r−1)⌉}** for all n ≥ 12 and r ≥ 2. The [review record](SUBMISSION.md) covers nonbinary competitors, the odd remainder, figure checks, PDF compilation and pending human review.
+
+Proposition 5 gives a negative answer to [Li and Long v1, Problem 7.2](https://arxiv.org/abs/2606.06905v1) under their requirement that every adjacent pair of internal edges have linked quartets. Joining the roots of two complete height-h binary trees forces the central quartet to have at least 4(h−1) conflicts. A [separate note](QUARTET_CLOSURE.md) gives a linear bound under an explicit five-taxon closure rule. Its application to Problem 7.3 depends on confirming the intended rule. Neither new argument relies on the earlier computational census. Human proof review, attribution and priority checks remain open.
 
 ### 2026-12-27 · Four characters and the proposed exact threshold
 

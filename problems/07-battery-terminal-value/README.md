@@ -2,19 +2,31 @@
 
 [All problems](../README.md) · [Progress log](#progress-log) · [Sources](SOURCES.md) · [Original lead SC-03](../../publication_scout/LITERATURE/CODEX_SCOUT_2026-10-03.md#L57) · [Reproduce](REPRODUCE.md)
 
-**Energy systems** · Computational follow-up · 27 December 2026
+**Energy systems** · Computational follow-up · 28 December 2026
 
 ## Research question
 
 Does a forecast adjustment still lose value when policies end with equal stored energy? [SC-03](https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/LITERATURE/CODEX_SCOUT_2026-10-03.md#L57-L71) concerns battery decisions in ERCOT. [End-of-horizon effects](https://scispace.com/papers/terminal-energy-valuation-and-end-of-horizon-effects-in-igjl6zy93upw?utm_source=chatgpt&utm_medium=tool) are established. The open comparison is the impact on the particular replication panels in this [benchmark](https://github.com/karthikmattu06-hue/ercot-rtcb-bench/tree/8eb6c343340184bdd5d0491e9d47d3cf1310a32c/data/audit).
 
-**Current result.** W7 loss persisted across the equal-charge extension range.
+**Current result.** W7 still loses at least $2,662 across three panels with arbitrary continuation prices from zero to twice each closing price.
 
 ## Next test
 
-Impose the common terminal charge during optimization and compare against continuous multiweek dispatch with the same forecast information.
+Recover the archived inputs and solve the weeks with a shared terminal constraint inside dispatch. Compare with a continuous multiweek run.
 
 ## Progress log
+
+### 2026-12-28 · Variable continuation prices and a common terminal charge
+
+Hold each archived dispatch fixed. Let both policies choose their best subsequent energy trades under the **same price path and common feasible terminal inventory** within each panel. The [proof](VARIABLE_PRICES.md) bounds their difference for any finite number of periods, even with price reversals. At 88% charging efficiency and no ancillary services in the continuation, the W7 corrected policy loses at least $2,662.36 to the nearest cent in aggregate across three panels if each price stays within [0, 2] times its panel’s last price. Permitting prices down to −0.10 times that price still bounds the loss below by $1,449.16. A lower floor of −0.25 leaves the sign unresolved. The W5R calculation also leaves the sign unresolved at [0, 2].
+
+The [exact calculation](scripts/variable_prices.py) tests the slope inequality on 21,222 pairs of values from a separate finite dynamic program. [Saved output](results/variable_prices.txt). The result does not cover reoptimization of the archived weeks, bidding constraints, forecast errors or future ancillary services. The pinned checkout provides audit summaries. The raw input retrieval for a fresh dispatch run did not succeed.
+
+Use the directory `d` from [reproduction](REPRODUCE.md).
+
+```bash
+python3 -B scripts/variable_prices.py "$d/ercot-rtcb-bench" | diff -u results/variable_prices.txt -
+```
 
 ### Equal ending charge after a five-hour extension · 2026-12-27
 

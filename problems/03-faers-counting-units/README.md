@@ -2,19 +2,38 @@
 
 [All problems](../README.md) · [Progress log](#progress-log) · [Sources](SOURCES.md) · [Parent project PS-L068](../../publication_scout/opportunities/PS-L068_faers-disproportionality-reproducibility-audit/README.md) · [Reproduce](REPRODUCE.md)
 
-**Statistics and pharmacovigilance** · Computational follow-up · 27 December 2026
+**Statistics and pharmacovigilance** · Computational follow-up · 28 December 2026
 
 ## Research question
 
 Can we flag ambiguous counting units from a published table alone? A [100-study preregistration](https://scispace.com/papers/how-reproducible-and-how-robust-are-published-faers-8rrz019iifpj?utm_source=chatgpt&utm_medium=tool) overlaps the broad [PS-L068 audit](https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L068_faers-disproportionality-reproducibility-audit/STATUS.md). Treat it as planned work. Check for results before starting another broad replication.
 
-**Current result.** No common integer total fits five rows at N = 7,037,004 under the tested assumptions.
+**Current result.** All 50 main-table rows admit 1,048 margin pairs with totals near 19.7 million under a four-statistic rounding model.
 
 ## Next test
 
-Recheck the original first two rows, rounding precision, adjustments and population definitions. Then test on independently labelled studies.
+Obtain the analysis definitions and labelled tables with known margins. Test sensitivity to precision, rounding conventions and alternative counting units.
 
 ## Progress log
+
+### 2026-12-28 · Reconstructing common margins from every printed row
+
+We recovered the first two rows from the [original XML](SOURCES.md) and tested all 86 rows of Tables 4–6, treating each table separately. The [integer inversion](DENOMINATORS.md) uses ROR, PRR, Pearson χ² and the reported EBGM formula. At ±0.005 per point estimate, Table 4 admits grand totals between **19,687,458 and 19,803,503** and first-row totals from **4,923 to 4,952**. Those are ranges over a discrete set. They differ from the 7,037,004 and 37,822 in the article’s Table 1. The arithmetic cannot identify the observational unit or establish that the authors made an error.
+
+| Table | Rows | Compatible margin pairs | Also match both ROR endpoints in every row at z = 1.96 |
+|---|---:|---:|---:|
+| 4 | 50 | 1,048 | 350 |
+| 5 | 11 | 56 | 36 |
+| 6 | 25 | 53 | 27 |
+
+The endpoint column is a floating-point sensitivity check. An independent enumeration caught an error in the first version of this check. Considering only one feasible comparison count per row missed all 36 compatible Table 5 pairs. The [revised search](scripts/denominators.py) allows all such counts. Using the normal quantile 1.959963984540054 instead of the paper’s rounded 1.96 gives 0, 14 and 0 pairs respectively. The [output](results/denominators.txt) also covers twice the point-estimate tolerance and gives integer witnesses.
+
+Use Python 3.12 and assertions. Some printed values have fewer than two decimal places. The uniform tolerance assumes omitted trailing zeros.
+
+```bash
+curl -fsSL https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11851071/fullTextXML -o article.xml
+python3 -B scripts/denominators.py article.xml | diff -u results/denominators.txt -
+```
 
 ### 2026-12-27 · Integer counts change the interpretation
 
