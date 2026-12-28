@@ -2,6 +2,13 @@
 
 [Review guide](README.md) · 2026-12-28 UTC
 
+## 28 December 2026 · Manuscript and proof review
+
+- **09.** The [source audit](../09-five-stage-designs/SOURCES.md) distinguishes randomization at a decision from randomizing the entire calendar. The elementary support bound permits three components. The proposed result proves necessity and locates a sharp local stability boundary in each of four instances. Check alternative definitions of error control and the scope of earlier constrained stopping results.
+- **10.** [Performance profiles, randomized regret and fractional programming](../10-neural-operator-transfer/SOURCES.md) supply established ingredients. The specific questions are the number of adversarial cases under normalization, the smallest failure of endpoint testing and the LP for separate row polytopes. The five-system scores are previous measurements from Hu et al.
+- **11.** The [new comparison](../11-crystal-grid/SLABS.md) uses the same fixed model and the earlier Fourier proof. It adds an oxygen-centered packing inequality and a bound on frequencies outside five planes. Compare the hypotheses with those of the [source studies](../11-crystal-grid/SOURCES.md) before generalizing to physical materials.
+- **12.** The [matching proof](../12-fullerene-clar-bound/RUNS.md) combines familiar triangular constructions with a count of opposite pairs on hexagons. Compare equivalent matching, face coloring and resonance conditions in the [fullerene literature](../12-fullerene-clar-bound/SOURCES.md). Finite verification cannot settle priority or the universal question.
+
 ## 28 December 2026 · Five further comparisons
 
 The [09 source check](../09-five-stage-designs/SOURCES.md) compares the four original schedules to the published supplement and separates the original deterministic constraints from the new unconditional mixture problem. Prior work on sequential testing and discrete randomization still needs direct comparison. The [10 comparison](../10-neural-operator-transfer/SOURCES.md) traces the general game to randomized regret. The narrower question concerns a comparator optimized over the same uncertain normalized table. No broad claim of novelty is made for either technique.

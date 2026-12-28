@@ -601,10 +601,10 @@
       "topic": "Computational statistics",
       "question": "How robust are the four five-stage optima to a change in the common error cap?",
       "origin": "PS-L066",
-      "review_type": "internal audit and proof draft",
-      "update": "Each of four minimum expected sample sizes under unconditional error limits requires exactly three preassigned calendars",
-      "status": "Test adaptive timing",
-      "next_test": "Seek uncapped randomized optima and bound the additional improvement from response-dependent observation times.",
+      "review_type": "manuscript for review",
+      "update": "All four optima need three calendars. At p₀ = .50 and cap 71, increasing both error limits by about 0.00000136216445 permits two",
+      "status": "Review error control and uncapped designs",
+      "next_test": "Evaluate unconditional error control, verify priority and bound the improvement from uncapped or adaptive calendars.",
       "sources": [
         "https://doi.org/10.1080/10618600.2025.2612633",
         "https://doi.org/10.6084/m9.figshare.31062046.v1",
@@ -630,7 +630,9 @@
         "problems/09-five-stage-designs/results/sweep.txt",
         "problems/09-five-stage-designs/results/tail_en.txt",
         "problems/09-five-stage-designs/results/mixture.txt",
-        "problems/09-five-stage-designs/results/mixture_scan.txt"
+        "problems/09-five-stage-designs/results/mixture_scan.txt",
+        "problems/09-five-stage-designs/results/calendar_checks.txt",
+        "problems/09-five-stage-designs/calendars.pdf"
       ],
       "details": "problems/09-five-stage-designs/README.md",
       "literature": "problems/09-five-stage-designs/SOURCES.md",
@@ -651,9 +653,10 @@
         "problems/09-five-stage-designs/scripts/sweep.py",
         "problems/09-five-stage-designs/scripts/tail_en.py",
         "problems/09-five-stage-designs/scripts/mixture.py",
-        "problems/09-five-stage-designs/scripts/mixture_scan.cpp"
+        "problems/09-five-stage-designs/scripts/mixture_scan.cpp",
+        "problems/09-five-stage-designs/scripts/calendar_checks.py"
       ],
-      "reproduction": null,
+      "reproduction": "problems/09-five-stage-designs/CALENDAR_REVIEW.md",
       "progress": [
         {
           "date": "2026-12-27",
@@ -687,6 +690,12 @@
           "stage": "Randomized five-stage calendars",
           "summary": "Each of four minimum expected sample sizes under unconditional error limits requires exactly three preassigned calendars.",
           "commit": "93a06e166844e082f0ec5bef73dcc66ae2c2430f"
+        },
+        {
+          "date": "2026-12-28",
+          "stage": "Manuscript and exact stability ranges",
+          "summary": "All four optima need three calendars. At p₀ = .50 and cap 71, increasing both error limits by about 0.00000136216445 permits two.",
+          "commit": "d8a5276f0ce3c82168d568f5b875d0727d8d3914"
         }
       ],
       "proof": "problems/09-five-stage-designs/ENUMERATION.md",
@@ -697,19 +706,21 @@
         "problems/09-five-stage-designs/NORMALIZATION.md",
         "problems/09-five-stage-designs/SEPARATE.md",
         "problems/09-five-stage-designs/STABILITY.md",
-        "problems/09-five-stage-designs/MIXTURES.md"
+        "problems/09-five-stage-designs/MIXTURES.md",
+        "problems/09-five-stage-designs/CALENDAR_REVIEW.md",
+        "problems/09-five-stage-designs/calendars.tex"
       ],
-      "latest_proof": "problems/09-five-stage-designs/MIXTURES.md"
+      "latest_proof": "problems/09-five-stage-designs/calendars.tex"
     },
     {
       "key": "transfer",
       "topic": "Neural operators and physical simulation",
       "question": "Can simulated scores pick a real-world model?",
       "origin": "SC-06",
-      "review_type": "computational follow-up",
-      "update": "At ±1.5% after fine-tuning the endpoint test gives a false guarantee. The full score box defeats every lottery",
-      "status": "Test paired score errors",
-      "next_test": "Compare the finite reduction with work on randomized regret. Estimate joint errors from paired runs and test new systems.",
+      "review_type": "manuscript for review",
+      "update": "Two endpoint tables suffice for two models. A single uncertain score can defeat endpoint testing with two systems and three models. The finite game needs at most nm(3m−1)/2 rows",
+      "status": "Test joint errors on new systems",
+      "next_test": "Compare the reduction with randomized regret and estimate admissible joint errors from paired measurements before an unseen-system test.",
       "sources": [
         "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/LITERATURE/CODEX_SCOUT_2026-10-03.md#L105-L119",
         "https://scispace.com/papers/realpdebench-a-benchmark-for-complex-physical-systems-with-sws6icl9s40o?utm_source=chatgpt&utm_medium=tool",
@@ -722,7 +733,10 @@
         "problems/10-neural-operator-transfer/results/check_uncertain.txt",
         "problems/10-neural-operator-transfer/results/three_systems.txt",
         "problems/10-neural-operator-transfer/results/uncertain.json",
-        "problems/10-neural-operator-transfer/results/uncertain.txt"
+        "problems/10-neural-operator-transfer/results/uncertain.txt",
+        "problems/10-neural-operator-transfer/results/panel.csv",
+        "problems/10-neural-operator-transfer/results/reduced.txt",
+        "problems/10-neural-operator-transfer/selection.pdf"
       ],
       "details": "problems/10-neural-operator-transfer/README.md",
       "literature": "problems/10-neural-operator-transfer/SOURCES.md",
@@ -731,9 +745,10 @@
         "problems/10-neural-operator-transfer/scripts/robust.py",
         "problems/10-neural-operator-transfer/scripts/check_uncertain.py",
         "problems/10-neural-operator-transfer/scripts/three_systems.py",
-        "problems/10-neural-operator-transfer/scripts/uncertain.py"
+        "problems/10-neural-operator-transfer/scripts/uncertain.py",
+        "problems/10-neural-operator-transfer/scripts/reduced.py"
       ],
-      "reproduction": null,
+      "reproduction": "problems/10-neural-operator-transfer/REVIEW.md",
       "progress": [
         {
           "date": "2026-12-27",
@@ -756,12 +771,20 @@
           "stage": "Score uncertainty in model selection",
           "summary": "At ±1.5% after fine-tuning the endpoint test gives a false guarantee. The full score box defeats every lottery.",
           "commit": "93a06e166844e082f0ec5bef73dcc66ae2c2430f"
+        },
+        {
+          "date": "2026-12-28",
+          "stage": "Manuscript and minimum dimensions for endpoint failure",
+          "summary": "Two endpoint tables suffice for two models. A single uncertain score can defeat endpoint testing with two systems and three models. The finite game needs at most nm(3m−1)/2 rows.",
+          "commit": "d8a5276f0ce3c82168d568f5b875d0727d8d3914"
         }
       ],
       "proof_notes": [
-        "problems/10-neural-operator-transfer/UNCERTAINTY.md"
+        "problems/10-neural-operator-transfer/UNCERTAINTY.md",
+        "problems/10-neural-operator-transfer/REVIEW.md",
+        "problems/10-neural-operator-transfer/selection.tex"
       ],
-      "latest_proof": "problems/10-neural-operator-transfer/UNCERTAINTY.md"
+      "latest_proof": "problems/10-neural-operator-transfer/selection.tex"
     },
     {
       "key": "crystal",
@@ -769,9 +792,9 @@
       "question": "What global and local stability guarantees hold for the fixed periodic SrTiO₃ model beyond finite grids?",
       "origin": "PS-L081",
       "review_type": "manuscript for review",
-      "update": "Gap above 0.115 eV per cell in the fixed grid model on every 4 × 4m × 4n cell with m,n ≥ 2, allowing all species to move",
-      "status": "Extend to arbitrary periods",
-      "next_test": "Seek one comparison covering all frequencies, including those outside the three certified planes. Verify the interpolation and energy normalization independently.",
+      "update": "Gap above 0.00368 eV per cell in the fixed SrTiO₃ model on every 8 × 4m × 4n grid with m,n ≥ 2. Necessary conditions also hold for arbitrary periods",
+      "status": "Control the negative residual",
+      "next_test": "Audit the oxygen packing and interpolation proof. Seek inequalities that exclude or control the negative direction near (2π/5, 2π/5, 2π/5).",
       "sources": [
         "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L081_certified-crystal-structure-prediction/STATUS.md",
         "https://doi.org/10.1038/s41586-023-06071-y",
@@ -849,7 +872,12 @@
         "problems/11-crystal-grid/results/tubes_check.txt",
         "problems/11-crystal-grid/results/planes.json",
         "problems/11-crystal-grid/results/planes.txt",
-        "problems/11-crystal-grid/results/planes_check.txt"
+        "problems/11-crystal-grid/results/planes_check.txt",
+        "problems/11-crystal-grid/results/leakage.txt",
+        "problems/11-crystal-grid/results/slabs.json",
+        "problems/11-crystal-grid/results/slabs.txt",
+        "problems/11-crystal-grid/results/slabs_check.txt",
+        "problems/11-crystal-grid/results/slabs_nodes.txt"
       ],
       "details": "problems/11-crystal-grid/README.md",
       "literature": "problems/11-crystal-grid/SOURCES.md",
@@ -884,7 +912,11 @@
         "problems/11-crystal-grid/scripts/verify_tubes.py",
         "problems/11-crystal-grid/scripts/check_planes.py",
         "problems/11-crystal-grid/scripts/search_planes.py",
-        "problems/11-crystal-grid/scripts/verify_planes.py"
+        "problems/11-crystal-grid/scripts/verify_planes.py",
+        "problems/11-crystal-grid/scripts/check_slabs.py",
+        "problems/11-crystal-grid/scripts/search_slabs.py",
+        "problems/11-crystal-grid/scripts/verify_leakage.py",
+        "problems/11-crystal-grid/scripts/verify_slabs.py"
       ],
       "reproduction": null,
       "proof": "problems/11-crystal-grid/AUDIT.md",
@@ -945,6 +977,12 @@
           "stage": "Two independent unbounded periods",
           "summary": "Gap above 0.115 eV per cell in the fixed grid model on every 4 × 4m × 4n cell with m,n ≥ 2, allowing all species to move.",
           "commit": "b65f0935c2595e3bb083d226b22cbd8bb8585435"
+        },
+        {
+          "date": "2026-12-28",
+          "stage": "Five planes and residual bounds for general periods",
+          "summary": "Gap above 0.00368 eV per cell in the fixed SrTiO₃ model on every 8 × 4m × 4n grid with m,n ≥ 2. Necessary conditions also hold for arbitrary periods.",
+          "commit": "d8a5276f0ce3c82168d568f5b875d0727d8d3914"
         }
       ],
       "proof_notes": [
@@ -965,9 +1003,10 @@
         "problems/11-crystal-grid/PROOF.md",
         "problems/11-crystal-grid/SHARP_EXCHANGE.md",
         "problems/11-crystal-grid/TUBES.md",
-        "problems/11-crystal-grid/PLANES.md"
+        "problems/11-crystal-grid/PLANES.md",
+        "problems/11-crystal-grid/SLABS.md"
       ],
-      "latest_proof": "problems/11-crystal-grid/PLANES.md"
+      "latest_proof": "problems/11-crystal-grid/SLABS.md"
     },
     {
       "key": "fullerenes",
@@ -975,9 +1014,9 @@
       "question": "How many alternating faces suffice to certify the target Clar bound?",
       "origin": "PS-L077",
       "review_type": "proof drafts and finite checks",
-      "update": "Clar number at least v/10 for every (k,1) construction with k ≥ 4. Both smaller parameters met the rounded target on 1,829 tested parents",
-      "status": "Prove the two smaller cases",
-      "next_test": "Use component lengths in the matching construction to cover k = 2,3. The 28-vertex obstruction defeats the simpler sufficient condition.",
+      "update": "A matching without opposite pairs certifies both small chiral targets and straight frequency two from parent order 40. All 1,456,598 generated parents through order 100 have one",
+      "status": "Prove or refute matching existence",
+      "next_test": "Establish existence or bound the minimum number of opposite pairs on arbitrary fullerenes. Check the general Clar bound separately.",
       "sources": [
         "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L077_fullerene-clar-lower-bound/STATUS.md",
         "https://github.com/JaredVogler2/Agentic_maths/blob/9887b614dba0f40113fe9388e6f397be1b55b91a/publication_scout/opportunities/PS-L077_fullerene-clar-lower-bound/literature/CWY_STATEMENT_RECHECK_2026-10-05.md",
@@ -1013,7 +1052,11 @@
         "problems/12-fullerene-clar-bound/results/refinement_tiles.txt",
         "problems/12-fullerene-clar-bound/results/rings.txt",
         "problems/12-fullerene-clar-bound/results/chiral.txt",
-        "problems/12-fullerene-clar-bound/results/chiral_graphs.txt"
+        "problems/12-fullerene-clar-bound/results/chiral_graphs.txt",
+        "problems/12-fullerene-clar-bound/results/check_runs.txt",
+        "problems/12-fullerene-clar-bound/results/no_opposites.txt",
+        "problems/12-fullerene-clar-bound/results/run_expectation.txt",
+        "problems/12-fullerene-clar-bound/results/run_strips.txt"
       ],
       "details": "problems/12-fullerene-clar-bound/README.md",
       "literature": "problems/12-fullerene-clar-bound/SOURCES.md",
@@ -1040,7 +1083,11 @@
         "problems/12-fullerene-clar-bound/scripts/refinement_tiles.py",
         "problems/12-fullerene-clar-bound/scripts/rings.py",
         "problems/12-fullerene-clar-bound/scripts/chiral.py",
-        "problems/12-fullerene-clar-bound/scripts/chiral_graphs.py"
+        "problems/12-fullerene-clar-bound/scripts/chiral_graphs.py",
+        "problems/12-fullerene-clar-bound/scripts/check_runs.py",
+        "problems/12-fullerene-clar-bound/scripts/no_opposites.cpp",
+        "problems/12-fullerene-clar-bound/scripts/run_expectation.py",
+        "problems/12-fullerene-clar-bound/scripts/run_strips.py"
       ],
       "reproduction": null,
       "progress": [
@@ -1082,6 +1129,12 @@
           "stage": "Chiral fullerene grids",
           "summary": "Clar number at least v/10 for every (k,1) construction with k ≥ 4. Both smaller parameters met the rounded target on 1,829 tested parents.",
           "commit": "b65f0935c2595e3bb083d226b22cbd8bb8585435"
+        },
+        {
+          "date": "2026-12-28",
+          "stage": "One matching for three fullerene constructions",
+          "summary": "A matching without opposite pairs certifies both small chiral targets and straight frequency two from parent order 40. All 1,456,598 generated parents through order 100 have one.",
+          "commit": "d8a5276f0ce3c82168d568f5b875d0727d8d3914"
         }
       ],
       "proof": "problems/12-fullerene-clar-bound/FLIPS.md",
@@ -1097,9 +1150,10 @@
         "problems/12-fullerene-clar-bound/REFINEMENTS.md",
         "problems/12-fullerene-clar-bound/REFINE_TWO.md",
         "problems/12-fullerene-clar-bound/RINGS.md",
-        "problems/12-fullerene-clar-bound/CHIRAL.md"
+        "problems/12-fullerene-clar-bound/CHIRAL.md",
+        "problems/12-fullerene-clar-bound/RUNS.md"
       ],
-      "latest_proof": "problems/12-fullerene-clar-bound/CHIRAL.md"
+      "latest_proof": "problems/12-fullerene-clar-bound/RUNS.md"
     }
   ],
   "path_base": "repository root",
@@ -1109,7 +1163,7 @@
     "manifest": "problems/records/manifest.json",
     "verify": "problems/records/verify.py",
     "replay": "problems/records/review.sh",
-    "evidence_commit": "93a06e166844e082f0ec5bef73dcc66ae2c2430f",
+    "evidence_commit": "d8a5276f0ce3c82168d568f5b875d0727d8d3914",
     "problems": [
       "01",
       "02",
@@ -1125,7 +1179,7 @@
       "12"
     ],
     "date_utc": "2026-12-28",
-    "review": "Internal proof reviews and computational checks for 04, 06, 07, 09 and 10. External review, priority and human authorship remain open. No journal submission.",
-    "previous_review_commit": "05f75a363eb43644057aa166061375e00caa3b84"
+    "review": "Manuscripts for 09 and 10, proof extensions for 11 and 12 and internal replays. Human authorship, external review and priority remain open. No journal submission.",
+    "previous_review_commit": "780f1a292dd7b9de188add0c46b0fcc3ef0190be"
   }
 }

@@ -72,3 +72,19 @@ echo '07 passed for the five-product reserve envelopes and LP and MILP tests'
 cd "$root/10-neural-operator-transfer"
 python3 scripts/three_systems.py | diff -u results/three_systems.txt -
 echo '10 passed for the 512 corners and two defeating tables'
+python3 scripts/reduced.py | diff -u results/reduced.txt -
+echo '10 passed for 17 panel games, exact examples and 1200 synthetic checks'
+cd "$root/09-five-stage-designs"
+python3 scripts/calendar_checks.py | diff -u results/calendar_checks.txt -
+echo '09 passed for calendar re-evaluation and four stability ranges'
+cd "$root/12-fullerene-clar-bound"
+for test in run_strips run_expectation; do
+    python3 "scripts/$test.py" | diff -u "results/$test.txt" -
+done
+echo '12 passed for strip changes and face-color completions'
+cd "$root/11-crystal-grid"
+python3 scripts/check_slabs.py
+python3 scripts/verify_slabs.py results/slabs.json | diff -u results/slabs.txt -
+python3 scripts/verify_leakage.py results/slabs.json results/planes.json | diff -u results/leakage.txt -
+python3 scripts/check_slabs.py results/slabs.json | diff -u results/slabs_check.txt -
+echo '11 passed for the five planes, full cube and 12478 frequencies'
