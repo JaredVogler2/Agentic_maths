@@ -1,8 +1,20 @@
 # Evidence for review · 28 December 2026
 
-[All problems](../README.md) · [Related work](RELATED_WORK.md) · [File manifest](manifest.json) · [Pinned evidence](https://github.com/JaredVogler2/Agentic_maths/tree/b65f0935c2595e3bb083d226b22cbd8bb8585435/problems)
+[All problems](../README.md) · [Related work](RELATED_WORK.md) · [File manifest](manifest.json) · [Pinned evidence](https://github.com/JaredVogler2/Agentic_maths/tree/93a06e166844e082f0ec5bef73dcc66ae2c2430f/problems)
 
-The package covers **385 files across all 12 problems**. The [problem index](../README.md) gives the latest finding, code, sources and next test for each question. Research and verification used AI agents in the same project. Separate implementations and proof reviews can share assumptions. No external group has confirmed the new results and no manuscript has been submitted.
+The package covers **413 files across all 12 problems**. The [problem index](../README.md) gives the latest finding, code, sources and next test for each question. Research and verification used AI agents in the same project. Separate implementations and proof reviews can share assumptions. No external group has confirmed the new results and no manuscript has been submitted.
+
+## Five more studies · 28 December 2026 UTC
+
+| Study | Finding | Check and main limitation |
+|---|---|---|
+| [09 · Statistical design](../09-five-stage-designs/MIXTURES.md) | All four optimal randomized designs require exactly three calendars. At p₀ = .50, raising the cap from 71 to 72 drops the minimum expected null size from 57.505832 to 49.147337. | Exact recursions and a second scan over 48,674,094 calendars agreed. The error limits hold across the draw. Individual calendars fail at least one limit. A reader supplied deterministic ordered-history examples that match the smaller caps. The gain in maximum size is relative to cumulative cutoffs only. |
+| [10 · Model choice](../10-neural-operator-transfer/UNCERTAINTY.md) | At 1.5% relative uncertainty after fine-tuning an endpoint-only test gives +0.161 points. The full box gives −0.044. A finite reduction handles any positive score intervals. | Rational dual certificates, 1,270 normalized programs and a standalone example with 512 corners. The five measured systems give no guarantee for unseen systems. |
+| [07 · Electricity storage](../07-battery-terminal-value/RESERVES.md) | With five reserve products, W7 loses at least $74.12 at a 23% price cap but can gain at least $80.31 at a 25% cap. At 24% the primary closing price controls the sign of the maximum. | Sharp constructions and separate continuous and integer optimizations agree. These are hypothetical continuations of fixed archived weeks. The true terminal inventories remain unknown. |
+| [06 · Scheduling](../06-scheduling-durations/OCCUPANCY.md) | Under the tested utilization convention, 26 of 30 rows are impossible at any common scale within a row. The four other rows require distinct, incompatible scales. | Two resource bounds, four explicit witnesses and alternate rounding tests. Ask how the authors counted occupation and which resources enter the denominator before interpreting discrepancies. |
+| [04 · Hydration energy](../04-freesolv-uncertainty/PIVOT.md) | One experimental uncertainty below 0.114670691040 kcal/mol would protect the weighted ordering under all other allowed substitutions. | Exact extremal calculations and an independent enumeration of small changes agree. The structural match identifies SAMPL4_035. The experimental basis for 0.10 remains unconfirmed. |
+
+The [preceding 385-file review](https://github.com/JaredVogler2/Agentic_maths/tree/05f75a363eb43644057aa166061375e00caa3b84/problems/records) preserves the [previous evidence](https://github.com/JaredVogler2/Agentic_maths/tree/b65f0935c2595e3bb083d226b22cbd8bb8585435/problems). This update adds 28 research files. All five analyses replayed using the listed inputs. Separate internal readers assessed the 07 proof, 09 design class and 10 score interval argument. Outside review and comparisons with equivalent prior work remain open.
 
 ## Journal preparation and parallel work · 28 December 2026
 
@@ -148,19 +160,19 @@ set -eo pipefail
 
 ### Snapshot and earlier checks
 
-Use a checkout containing this record and the listed problem files. Run from the repository root. The first command needs only Python 3. The current offline suite also used Node.js 24.22.3 for 08 and NumPy 2.3.5 for the additional frequency tests. Run from the repository or the extracted ZIP. The separately listed scripts for the other studies may need external inputs. The first audit replay was tested on Linux with Bash, GNU diff, Python 3.12.14, python-flint 0.9.0, G++ 14.2.0 with C++17, and assertions enabled.
+Use a checkout containing this record and the listed problem files. Run from the repository root. The first command needs only Python 3. The current offline suite also used Node.js 24.22.3 for 08 and NumPy 2.3.5 and SciPy 1.17.0 for numerical checks. Run from the repository or the extracted ZIP. The separately listed scripts for the other studies may need external inputs. The first audit replay was tested on Linux with Bash, GNU diff, Python 3.12.14, python-flint 0.9.0, G++ 14.2.0 with C++17, and assertions enabled.
 
 ```bash
 python3 problems/records/verify.py
 bash problems/records/review.sh
-python3 problems/records/verify.py --bundle research-followup.zip
+python3 problems/records/verify.py --bundle parallel-research.zip
 ```
 
-- [verify.py](verify.py) checks the sizes and SHA-256 hashes of the 385 study files against the manifest. The optional ZIP includes those bytes and this guide, related work, manifest and two utilities. It requires a new output path. The ZIP also includes the problem index in Markdown and JSON, the portfolio and the template. These nine supporting files are outside the manifest. Extra files in the checkout are ignored.
-- [review.sh](review.sh) compares actual output with saved logs. It runs the tree lemmas and the entire 23-leaf case, checks the original three grid calculations, reruns the four-row sweep and bounds, and checks 18 modified leapfrog examples. It also checks triangular refinements, ring examples, the crystal interval certificate and both numerical tests, and the new inventory aggregation. It also replays the 03 margin checks, 12 seam cases, 11 plane certificate and 08 computational supplement. This is a subset of the full computations.
+- [verify.py](verify.py) checks the sizes and SHA-256 hashes of the 413 study files against the manifest. The optional ZIP includes those bytes and this guide, related work, manifest and two utilities. It requires a new output path. The ZIP also includes the problem index in Markdown and JSON, the portfolio and the template. These nine supporting files are outside the manifest. Extra files in the checkout are ignored.
+- [review.sh](review.sh) compares actual output with saved logs. It runs the tree lemmas and the entire 23-leaf case, checks the original three grid calculations, reruns the four-row sweep and bounds, and checks 18 modified leapfrog examples. It also checks triangular refinements, ring examples, the crystal interval certificate and both numerical tests, and the new inventory aggregation. It also replays the 03 margin checks, 12 seam cases, 11 plane certificate and 08 computational supplement. The current replay adds the second 09 calendar scan, 07 reserve checks and the small 10 example. Use the linked instructions for the external inputs to 04, 06, the full 10 panel and the 07 re-extraction. This is a subset of the full computations.
 - For the extensions, follow the proof links in the latest findings table. The JavaScript checks require Node.js with BigInt support. To check the two drafts with Node.js 18 or later, use the commands above. The seven-state generator additionally uses GMP. The replay script covers a subset of computational checks. The 08 manuscript has its own build commands in the review checklist.
 - For full checks use the linked proof pages from a full checkout. The tree census is regenerated from [these commands](../08-six-state-phylogenies/ARGUMENT.md#reproduce). The separate schedule search requires GMP. The fullerene drivers use pinned generator sources and regenerate large streams. Raw streams and the parent projects are outside the ZIP.
-- If the working folders change, keep this record intact. Run `python3 problems/records/verify.py --problems /path/to/pinned-checkout/problems` with the [pinned revision](https://github.com/JaredVogler2/Agentic_maths/tree/b65f0935c2595e3bb083d226b22cbd8bb8585435). To run the replay there, copy this records directory alongside all twelve study folders.
+- If the working folders change, keep this record intact. Run `python3 problems/records/verify.py --problems /path/to/pinned-checkout/problems` with the [pinned revision](https://github.com/JaredVogler2/Agentic_maths/tree/93a06e166844e082f0ec5bef73dcc66ae2c2430f). To run the replay there, copy this records directory alongside all twelve study folders.
 
 **Replay log · first 115-file archive only, 2026-12-27.** Two independent archive builds were byte-identical. The four checks passed from a newly extracted copy. The verifier rejected both a same-length edit and a missing file in that copy. These tests check packaging and reproducibility. Review of mathematical completeness remains separate.
 

@@ -2,6 +2,12 @@
 
 [Review guide](README.md) · 2026-12-28 UTC
 
+## 28 December 2026 · Five further comparisons
+
+The [09 source check](../09-five-stage-designs/SOURCES.md) compares the four original schedules to the published supplement and separates the original deterministic constraints from the new unconditional mixture problem. Prior work on sequential testing and discrete randomization still needs direct comparison. The [10 comparison](../10-neural-operator-transfer/SOURCES.md) traces the general game to randomized regret. The narrower question concerns a comparator optimized over the same uncertain normalized table. No broad claim of novelty is made for either technique.
+
+For [04](../04-freesolv-uncertainty/SOURCES.md), the challenge input and results paper identify the same molecule. The experimental uncertainty remains unresolved. For [06](../06-scheduling-durations/SOURCES.md) and [07](../07-battery-terminal-value/SOURCES.md), results depend on the definitions in specific data releases. The occupancy formula, original solver traces and true battery ending states require confirmation before drawing conclusions about the original runs.
+
 ## 28 December 2026 · Follow-up comparisons
 
 - **08.** The revised manuscript cites [Semple and Steel](https://doi.org/10.1006/aama.2001.0772) with the corrected DOI. The [new search and source notes](../08-six-state-phylogenies/SOURCES.md) identify the full comparison with Huber, Moulton and Steel as a remaining priority check.

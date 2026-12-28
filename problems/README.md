@@ -11,22 +11,30 @@ The [28 December evidence package](records/README.md) covers all twelve folders.
 - **12** · [Chiral grids](12-fullerene-clar-bound/CHIRAL.md) · [Equivalent problem for all fullerenes](12-fullerene-clar-bound/FACE_COVERS.md) · [Triangular refinements](12-fullerene-clar-bound/REFINEMENTS.md) · [Capped tubes](12-fullerene-clar-bound/RINGS.md)
 - **03** · [Reconstructing FAERS denominators from rounded statistics](03-faers-counting-units/LABELLED_CHECK.md) · [Source and figure audit](03-faers-counting-units/SOURCES.md)
 
+### Further results from 28 December
+
+- **09** · [Why three calendars are necessary](09-five-stage-designs/MIXTURES.md)
+- **10** · [When checking only score endpoints fails](10-neural-operator-transfer/UNCERTAINTY.md)
+- **07** · [When reserves reverse the battery comparison](07-battery-terminal-value/RESERVES.md)
+- **06** · [Utilization bounds independent of time units](06-scheduling-durations/OCCUPANCY.md)
+- **04** · [One experimental uncertainty that protects a ranking](04-freesolv-uncertainty/PIVOT.md)
+
 ## Cross-disciplinary questions
 
-Each folder includes the question, a dated progress log, evidence, limitations, code and the next test. The 28 December update covers 01–08 and 10–12. The 09 entry retains its 27 December research result, with a fresh replay in the review record. Project links connect narrower follow-ups to their longer research histories.
+Each folder includes the question, a dated progress log, evidence, limitations, code and the next test. The 28 December series covers all twelve questions. The most recent parallel work advances 04, 06, 07, 09 and 10. Project links connect narrower follow-ups to their longer research histories.
 
 | Problem | Current evidence | Next step |
 |---|---|---|
 | [01 · Platelet inventory decisions](01-platelet-inventory/README.md) | The repair lowered average cost in 30 of 36 settings. Nine improved in all six new comparisons | Compare an external baseline |
 | [02 · Metallic glass prediction](02-metallic-glass/README.md) | ExtraTrees led the neural network under all three threshold rules on all three partitions, even with equal weight per system within class | Refit a composition model |
 | [03 · Counting units in FAERS studies](03-faers-counting-units/README.md) | Tables in Li and Zhao imply 3,744 target events and 12 possible grand totals under the stated rounding and confidence model. The published reaction total fits | Validate on unseen studies |
-| [04 · FreeSolv uncertainty estimates](04-freesolv-uncertainty/README.md) | Three individual weight changes reverse the paired ranking. It survives all 16 whole-source choices | Check the most influential records |
+| [04 · FreeSolv uncertainty estimates](04-freesolv-uncertainty/README.md) | An uncertainty below 0.114670691040 kcal/mol for SAMPL4_035 preserves the weighted v0.31 lead under all 102 other allowed changes | Verify experimental uncertainty |
 | [05 · Time-series classifier selection](05-classifier-selection/README.md) | At 336 evaluations of seven classifiers each, fixed three-split selection had the lowest average loss among the tested rules | Measure elapsed training time |
-| [06 · Scheduling benchmark durations](06-scheduling-durations/README.md) | Of 30 successful solver rows, only the 150-task factory violates the tested capacity bound under the stated assumptions | Check solver conventions |
-| [07 · Battery terminal value](07-battery-terminal-value/README.md) | W7 still loses at least $2,662 across three panels with arbitrary continuation prices from zero to twice each closing price | Optimize the original dispatch |
+| [06 · Scheduling benchmark durations](06-scheduling-durations/README.md) | The tested staffing model excludes 26 of 30 rows at any time scale. The other four require disjoint duration conversions | Verify utilization semantics |
+| [07 · Battery terminal value](07-battery-terminal-value/README.md) | With fixed archived weeks, W7 loses at least $74.12 at a 23% reserve cap. At 25% a continuation can gain at least $80.31 | Check the June closing price |
 | [08 · State-limited phylogenetic characters](08-six-state-phylogenies/README.md) | Proposed exact threshold 3r+1 for r ≥ 4, plus a linked-quartet lower bound. A direct count gave one realization in each of 1,926 trials and three larger tests | Obtain human review |
-| [09 · Five-stage futility designs](09-five-stage-designs/README.md) | Four local optimality maps with 26 possible winning schedules and eight boundary points under separate error caps | Audit the model and horizon proof |
-| [10 · Neural operators on real systems](10-neural-operator-transfer/README.md) | Randomized selection reduces worst expected excess RMSE on the five known systems after tuning from 15.96% to 12.62% | Test external systems |
+| [09 · Five-stage futility designs](09-five-stage-designs/README.md) | Each of four minimum expected sample sizes under unconditional error limits requires exactly three preassigned calendars | Test adaptive timing |
+| [10 · Neural operators on real systems](10-neural-operator-transfer/README.md) | At ±1.5% after fine-tuning the endpoint test gives a false guarantee. The full score box defeats every lottery | Test paired score errors |
 | [11 · Crystal grid optimization](11-crystal-grid/README.md) | Gap above 0.115 eV per cell in the fixed grid model on every 4 × 4m × 4n cell with m,n ≥ 2, allowing all species to move | Extend to arbitrary periods |
 | [12 · Fullerene Clar numbers](12-fullerene-clar-bound/README.md) | Clar number at least v/10 for every (k,1) construction with k ≥ 4. Both smaller parameters met the rounded target on 1,829 tested parents | Prove the two smaller cases |
 

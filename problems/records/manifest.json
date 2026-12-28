@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/JaredVogler2/Agentic_maths",
-  "commit": "b65f0935c2595e3bb083d226b22cbd8bb8585435",
+  "commit": "93a06e166844e082f0ec5bef73dcc66ae2c2430f",
   "date_utc": "2026-12-28",
   "base": "problems",
-  "count": 385,
+  "count": 413,
   "files": [
     {
       "path": "01-platelet-inventory/README.md",
@@ -271,19 +271,24 @@
       "sha256": "6bc8b69f7cf86832c409b0d56f710eed9fdc8d342f3a5c6b04272ed4adbd6b8d"
     },
     {
+      "path": "04-freesolv-uncertainty/PIVOT.md",
+      "bytes": 4460,
+      "sha256": "6229c2e55d724f2e1d34d6857e50dd4ecc0f02c22e0fd556ef1ae218d2f15388"
+    },
+    {
       "path": "04-freesolv-uncertainty/README.md",
-      "bytes": 6379,
-      "sha256": "b6ee5651ee2ccebab928b0bdbe5836ff5f36108ef8444384439fa5b638d7b41d"
+      "bytes": 7487,
+      "sha256": "bdff7ee1a61710b316ebeb4c7659f25e485b36435f1c5ac64af976da9f450188"
     },
     {
       "path": "04-freesolv-uncertainty/REPRODUCE.md",
-      "bytes": 849,
-      "sha256": "681d516afc6d3d4992e29f76d08d90f13d376048ab4a8607125cfde4ba2a51ca"
+      "bytes": 1520,
+      "sha256": "2a94b1addd5608b825be22951920659c8c092757de0a9945be15a8f1ef8d9e37"
     },
     {
       "path": "04-freesolv-uncertainty/SOURCES.md",
-      "bytes": 2287,
-      "sha256": "b9600277d01bb3b7204a825b485a8529a9c361740b41e9507c48aff249438f88"
+      "bytes": 4398,
+      "sha256": "3c07ff26c6f5e379c066be01540d99d7c3233caffeb932b29c617571ee22f709"
     },
     {
       "path": "04-freesolv-uncertainty/results/freesolv.txt",
@@ -294,6 +299,11 @@
       "path": "04-freesolv-uncertainty/results/freesolv_history.txt",
       "bytes": 1128,
       "sha256": "57301fee188b4f8d91c61eaa1cd8efd7199304cbef2d1feda388d6989186572c"
+    },
+    {
+      "path": "04-freesolv-uncertainty/results/pivot.txt",
+      "bytes": 888,
+      "sha256": "19644836875f241ffa64585a022929d71eaaeec1e752ea3ca3e79617f08fc802"
     },
     {
       "path": "04-freesolv-uncertainty/results/weight_extremes.txt",
@@ -309,6 +319,11 @@
       "path": "04-freesolv-uncertainty/scripts/freesolv_history.py",
       "bytes": 4214,
       "sha256": "00049a7ef5356b2a98f2711aebbc874436fb6961da6734cc399ca68456813f98"
+    },
+    {
+      "path": "04-freesolv-uncertainty/scripts/pivot.py",
+      "bytes": 4986,
+      "sha256": "535e3b8cf8f6f790527c8c8e3de7f0cbab207b079c8a363f174a9beb9f90aaea"
     },
     {
       "path": "04-freesolv-uncertainty/scripts/weight_extremes.py",
@@ -361,19 +376,29 @@
       "sha256": "d4c4a1c36144c3667154c1c06cb34f9453ba5603fd21c0bf0e4c91203cfeb57f"
     },
     {
+      "path": "06-scheduling-durations/OCCUPANCY.md",
+      "bytes": 10240,
+      "sha256": "4b376333e07f496443fbf4b0841af99c7727ee3bcf730d8ba2f5a4256aec08fc"
+    },
+    {
       "path": "06-scheduling-durations/README.md",
-      "bytes": 6433,
-      "sha256": "5a61c6e7321e7a78e974853aa935e0d1904e9dc40b21708a23c6ac9a2be0eaff"
+      "bytes": 8220,
+      "sha256": "361ed42a8f7f2fc77dc483a4ac6b36703ad78575e875e0a58d7c7b3a9829ba82"
     },
     {
       "path": "06-scheduling-durations/REPRODUCE.md",
-      "bytes": 855,
-      "sha256": "a5ac3ee6e1d8ca1eaf0a436c11820296a603c1784deb93d19e2202422b3e002e"
+      "bytes": 1836,
+      "sha256": "5252557e92807ac4536ef3d11622fa9b6fd7ad26b68bc381c68bb70963b417b2"
     },
     {
       "path": "06-scheduling-durations/SOURCES.md",
-      "bytes": 2171,
-      "sha256": "6a1db01fc74ca2262bedf9d1ab07f208217d39e14fa62927ac6d25a215468fdc"
+      "bytes": 4844,
+      "sha256": "5035e1cf73c3209035194a2e5a71a7a2f41b85584ed587fb35759e5ee9aeeb7e"
+    },
+    {
+      "path": "06-scheduling-durations/results/check_occupancy.txt",
+      "bytes": 245,
+      "sha256": "ad83e00ae57256a03aef8408675d7bf4579338c91e17466f00dede600c7254b4"
     },
     {
       "path": "06-scheduling-durations/results/factory_check.txt",
@@ -386,6 +411,16 @@
       "sha256": "3f02cc768096245c2268882e88888da7fe5e6f71c9371b749e7f3401456654c8"
     },
     {
+      "path": "06-scheduling-durations/results/occupancy.csv",
+      "bytes": 4883,
+      "sha256": "0d14efb8bbf1a7a1a9f346ec3b495237041bbd3e5abb44114bdd50762856b481"
+    },
+    {
+      "path": "06-scheduling-durations/results/occupancy_witnesses.csv",
+      "bytes": 2039,
+      "sha256": "d3351079d0abe606e49cabb4c3a87823aeebb985ea27f9472d71a27e8b9647a7"
+    },
+    {
       "path": "06-scheduling-durations/results/schedule_results.txt",
       "bytes": 1760,
       "sha256": "8a1f01f0951363fb0cfb6730f4d593f1d471d0c8e9c61fd7cb0120f5e77f2077"
@@ -396,9 +431,19 @@
       "sha256": "f812f0036427379d359669a1f475e1cd213fabe2b02589585ba272f0dd823c53"
     },
     {
+      "path": "06-scheduling-durations/scripts/check_occupancy.py",
+      "bytes": 6341,
+      "sha256": "609891884c3522a9b312825f21344d788b284456e570876baa10f7435b17c762"
+    },
+    {
       "path": "06-scheduling-durations/scripts/check_schedule.py",
       "bytes": 2630,
       "sha256": "f09e2ff43beafff2d15cbc4d5feefe7657f112180bbd9d050435c13c4ee1d476"
+    },
+    {
+      "path": "06-scheduling-durations/scripts/occupancy.py",
+      "bytes": 7288,
+      "sha256": "dabfe40c580a50a438c16e3280b0b315625b6d4d1cce84e6744c733298bb57a0"
     },
     {
       "path": "06-scheduling-durations/scripts/schedule_certificate.py",
@@ -412,18 +457,23 @@
     },
     {
       "path": "07-battery-terminal-value/README.md",
-      "bytes": 7081,
-      "sha256": "420760eeccc0b5dd98ebac77f953db5d10d4ad34a983506318576eea4fb52422"
+      "bytes": 8708,
+      "sha256": "c1a6ab3cddadf0bb3e0a624d9d4511bb09377400e8443f6f133800470c78356b"
     },
     {
       "path": "07-battery-terminal-value/REPRODUCE.md",
-      "bytes": 847,
-      "sha256": "afa20c7b2a3b5315df172ff052ee3839aa67907eff0e8d9ab2c22cdbd8867330"
+      "bytes": 1742,
+      "sha256": "6ca6d2655e09e62bdac160702660f61a586cc5fddad6e6cbbdec81770b9754cc"
+    },
+    {
+      "path": "07-battery-terminal-value/RESERVES.md",
+      "bytes": 10900,
+      "sha256": "c16f0336f197cb1cc91934686023191f3371d1e64599c4e19d4fc4c92d580a7a"
     },
     {
       "path": "07-battery-terminal-value/SOURCES.md",
-      "bytes": 2667,
-      "sha256": "8def3d71af7afa420c3e5b0baf994a6e065e115a339381a6476b613aaf33fbc9"
+      "bytes": 4551,
+      "sha256": "1260f1bf237f4950338aeb100ac932e554ee56888bfa9aa6cbd35d237493f324"
     },
     {
       "path": "07-battery-terminal-value/VARIABLE_PRICES.md",
@@ -434,6 +484,21 @@
       "path": "07-battery-terminal-value/results/battery_results.txt",
       "bytes": 778,
       "sha256": "c423a9b6fd033ffb48efbe73bdd32b634642f0dd0218c1ac1b67936faa6c0ca2"
+    },
+    {
+      "path": "07-battery-terminal-value/results/reserve_checks.txt",
+      "bytes": 154,
+      "sha256": "5765166eced86dd484b69b52a7c7c40e681fbd10811528986d7d4cf47fb6cb02"
+    },
+    {
+      "path": "07-battery-terminal-value/results/reserve_envelope.txt",
+      "bytes": 1416,
+      "sha256": "7ab24ee1d0898f28bc0cc497231e4320bdd7c17ee5153087439cf2b3a5b75f5a"
+    },
+    {
+      "path": "07-battery-terminal-value/results/reserve_inputs.csv",
+      "bytes": 1025,
+      "sha256": "08f71d63c452775b1262eeb20a2c43bc3208c05eba329473d9fa9c6d8ae94031"
     },
     {
       "path": "07-battery-terminal-value/results/terminal_extension.txt",
@@ -449,6 +514,16 @@
       "path": "07-battery-terminal-value/scripts/check_battery.py",
       "bytes": 1907,
       "sha256": "798eec302f359b468b34b20c16b2a2d1f356f814335ccc1ff091d3ff16afeaa5"
+    },
+    {
+      "path": "07-battery-terminal-value/scripts/check_reserves.py",
+      "bytes": 4777,
+      "sha256": "935d03aa14f9cf300de6c8fa759a362ee88b6c0ba3f8969d70dcd94c4610dbee"
+    },
+    {
+      "path": "07-battery-terminal-value/scripts/reserve_envelope.py",
+      "bytes": 5105,
+      "sha256": "078e99399c3c257f43884e20d9ec0f2d204b618443f3e8c306c0c1bc65d45866"
     },
     {
       "path": "07-battery-terminal-value/scripts/terminal_extension.py",
@@ -921,14 +996,19 @@
       "sha256": "4821813c660250a0e59444e4b06ea043fd4a62d9d7d97d791a2cd74960d592ed"
     },
     {
+      "path": "09-five-stage-designs/MIXTURES.md",
+      "bytes": 10256,
+      "sha256": "e55ef9a7126970c006b5fe76a31df7d55149632ffe83c809e4b8d7dd7342026a"
+    },
+    {
       "path": "09-five-stage-designs/NORMALIZATION.md",
       "bytes": 3575,
       "sha256": "121828fe195086ed2582f487c40bf51576d3f37fba96df9488864f4d3313e7d6"
     },
     {
       "path": "09-five-stage-designs/README.md",
-      "bytes": 9833,
-      "sha256": "5be33fa625d584153c8b8fd80e573e02cfb7d560ab2459b13b30a1a2c9ea9bbe"
+      "bytes": 11284,
+      "sha256": "2e962ca65898298b33b9cc470366f0afb64ada88c58e58f947f6b2aa684d9804"
     },
     {
       "path": "09-five-stage-designs/SEPARATE.md",
@@ -937,8 +1017,8 @@
     },
     {
       "path": "09-five-stage-designs/SOURCES.md",
-      "bytes": 3967,
-      "sha256": "8f9cdaf9c8671ef93f3e1e3f18230016a6705575794c68322b67c0391439d5e4"
+      "bytes": 8303,
+      "sha256": "927abe518b942bfffd46f963ac89cf153c44a0d53461e54d94a0c5beebba9360"
     },
     {
       "path": "09-five-stage-designs/STABILITY.md",
@@ -964,6 +1044,16 @@
       "path": "09-five-stage-designs/results/frontier.txt",
       "bytes": 4400,
       "sha256": "319c9ed2de1fbf13fbb18f1d12baa9fa3137b4ea755c8a57a14146acab87f414"
+    },
+    {
+      "path": "09-five-stage-designs/results/mixture.txt",
+      "bytes": 7730,
+      "sha256": "e5c57aaadc5975c1306526afac073314b4845958448bf4650d52ae8c5a1fbdd1"
+    },
+    {
+      "path": "09-five-stage-designs/results/mixture_scan.txt",
+      "bytes": 494,
+      "sha256": "cd410cc5d1e50ef80fe3a09a401d8a0a88ef2a5ad7168ce2afc0dfcfbde68f41"
     },
     {
       "path": "09-five-stage-designs/results/multipliers.txt",
@@ -1051,6 +1141,16 @@
       "sha256": "9f05a0c178b1ad92eb39c09f9dfcd3f800061563e3f0a22d0bc3cb418e64e1b8"
     },
     {
+      "path": "09-five-stage-designs/scripts/mixture.py",
+      "bytes": 7581,
+      "sha256": "4712a63fecc209b8adad124cadef7f38f6a270a8f3c9f20620ba4ffc7f4ec10d"
+    },
+    {
+      "path": "09-five-stage-designs/scripts/mixture_scan.cpp",
+      "bytes": 2784,
+      "sha256": "2420cee21ef47fee94bd0a598a671ea4919e8b43c489e229b0ff904b59ba5473"
+    },
+    {
       "path": "09-five-stage-designs/scripts/normalize.py",
       "bytes": 1029,
       "sha256": "0ca390902e700d9b167383eb7198d0fe16e1c1820c578854b425c4eedd99ecfe"
@@ -1092,13 +1192,23 @@
     },
     {
       "path": "10-neural-operator-transfer/README.md",
-      "bytes": 5895,
-      "sha256": "a0ccf0ca7d279edf1d70777b20b575ba892d6aee5afa9ffed1d7d350c3071600"
+      "bytes": 7466,
+      "sha256": "c6244748692a66c90074a2576bd789aa4660d1e0ef2a39ca7de38ab84d012dbd"
     },
     {
       "path": "10-neural-operator-transfer/SOURCES.md",
-      "bytes": 2465,
-      "sha256": "bc0b0ef2a8d3f35a28f0f6a97948bc93b83b93335471c8de7b83476e6e028273"
+      "bytes": 4278,
+      "sha256": "ab6f8eb70fa2b5421208ea9168d16571873c636bc537c3ca2160dd3171f7599b"
+    },
+    {
+      "path": "10-neural-operator-transfer/UNCERTAINTY.md",
+      "bytes": 11467,
+      "sha256": "6b72db479e58d87635ab7bb9830c713ecf7d2b52842de4b5c89f8022df6e0955"
+    },
+    {
+      "path": "10-neural-operator-transfer/results/check_uncertain.txt",
+      "bytes": 157,
+      "sha256": "e66c77f72ce6dcf31a09760942c87778b0dac5002bc232a263beefe3854c03c2"
     },
     {
       "path": "10-neural-operator-transfer/results/robust.txt",
@@ -1106,9 +1216,29 @@
       "sha256": "aa0b1aa1ba98d569313dc571dc379ef9d7c93c00ef02382f117ee7c117c2f0b7"
     },
     {
+      "path": "10-neural-operator-transfer/results/three_systems.txt",
+      "bytes": 284,
+      "sha256": "a47fe001574bf7466ae634ac79b57a13e3cacbf95f706d554361430be97b7969"
+    },
+    {
       "path": "10-neural-operator-transfer/results/transfer.txt",
       "bytes": 1169,
       "sha256": "5b6796a836d659a0dcc73e7f375fc744c05be183d6b8409d5a37ef708e931f01"
+    },
+    {
+      "path": "10-neural-operator-transfer/results/uncertain.json",
+      "bytes": 13488,
+      "sha256": "16cb5d039cc2f376963fb8722694cadca351e30cbb9a4888dfff74a9f6d54916"
+    },
+    {
+      "path": "10-neural-operator-transfer/results/uncertain.txt",
+      "bytes": 1537,
+      "sha256": "2bf505861bcca83115fc8dac8142e69fc5e3f196676deba58053e29883fe2d1a"
+    },
+    {
+      "path": "10-neural-operator-transfer/scripts/check_uncertain.py",
+      "bytes": 4089,
+      "sha256": "2dd0edce0e011cfb2a91d73f0ede7673946a57571fee9601a0293a687d90ed9c"
     },
     {
       "path": "10-neural-operator-transfer/scripts/robust.py",
@@ -1116,9 +1246,19 @@
       "sha256": "87e1e3d07ece60a27a64ca78ac4b733a4703ad7a775266c081fbd7ca700d373f"
     },
     {
+      "path": "10-neural-operator-transfer/scripts/three_systems.py",
+      "bytes": 1844,
+      "sha256": "29cb24e9ff265179c843b7df51f32f09068d6a444da05a75bf9a73a71dae20ad"
+    },
+    {
       "path": "10-neural-operator-transfer/scripts/transfer.py",
       "bytes": 2097,
       "sha256": "a226e675cce01f889546e204b5d4d7bc0f179e30d79457c4fa0d443cf8d99830"
+    },
+    {
+      "path": "10-neural-operator-transfer/scripts/uncertain.py",
+      "bytes": 6740,
+      "sha256": "9e4d002fa9584ae53906bc4aceb11537dea03f93963deedd3784016102f91474"
     },
     {
       "path": "11-crystal-grid/ALL_WAVES.md",

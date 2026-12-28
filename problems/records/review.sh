@@ -59,3 +59,16 @@ echo '11 passed for two unbounded periods and the numerical cross-checks'
 cd "$root/08-six-state-phylogenies"
 bash submission/replay.sh
 echo '08 passed for all three computational checks in the journal packet'
+
+cd "$root/09-five-stage-designs"
+python3 scripts/mixture.py | diff -u results/mixture.txt -
+g++ -O3 -std=c++17 scripts/mixture_scan.cpp -o "$d/mix"
+python3 scripts/mixture.py --scan | "$d/mix" | diff -u results/mixture_scan.txt -
+echo '09 passed for four randomized optima and the second exhaustive scan'
+cd "$root/07-battery-terminal-value"
+python3 scripts/reserve_envelope.py | diff -u results/reserve_envelope.txt -
+python3 scripts/check_reserves.py | diff -u results/reserve_checks.txt -
+echo '07 passed for the five-product reserve envelopes and LP and MILP tests'
+cd "$root/10-neural-operator-transfer"
+python3 scripts/three_systems.py | diff -u results/three_systems.txt -
+echo '10 passed for the 512 corners and two defeating tables'
