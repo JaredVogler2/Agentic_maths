@@ -2,19 +2,29 @@
 
 [All problems](../README.md) · [Progress log](#progress-log) · [Sources](SOURCES.md) · [Parent project PS-L081](../../publication_scout/opportunities/PS-L081_certified-crystal-structure-prediction/README.md)
 
-**Solid-state chemistry** · Research draft and internal checks · 28 December 2026
+**Solid-state chemistry** · External review draft · 28 December 2026
 
 ## Research question
 
 Can the lowest energy for SrTiO₃ with eight formula units on an 8³ grid be certified without an imposed space-group symmetry? This would give a trustworthy target for approximate crystal search.
 
-**Current result.** The [full-cube argument](GLOBAL.md) gives a proposed computer-assisted proof that the reference is the unique grid minimum up to translation **at every commensurate period**, even with all species mobile and oblique cells. Every nontranslate costs **more than 0.00495 eV per period cell**. The earlier finite, [three-plane](PLANES.md) and [line](TUBES.md) results give larger bounds on their respective domains. The [sharp exchange result](SHARP_EXCHANGE.md) remains separate.
+[Read the 11-page manuscript](crystal.pdf) · [Review questions and replay guide](external/START.md) · [Fillable report](external/REPORT.pdf) · [Build a standalone packet](../records/EXTERNAL.md)
+
+**Current result.** The [full-cube argument](GLOBAL.md) gives a proposed computer-assisted proof that the reference is the unique grid minimum up to translation **at every commensurate period**, even with all species mobile and oblique cells. Every nontranslate costs **more than 0.00495 eV per period cell**. The earlier finite, [three-plane](PLANES.md) and [line](TUBES.md) results give larger bounds on their respective domains. The [sharp exchange result](SHARP_EXCHANGE.md) remains separate. A [local correction of limited range and size](ROBUSTNESS.md) preserves more than three quarters of the gap.
 
 ## Next test
 
-Obtain external proof review of the Ewald normalization, integer local count, primitive-mode corrections, interpolation bounds and corner positivity test. Reimplement the interval comparison independently. Determine how much the parameters can vary, and seek the sharp gap. A global result for continuous positions or variable cells remains open.
+Obtain external proof review of the Ewald normalization, integer local count, primitive-mode corrections, interpolation bounds and corner positivity test. Obtain an independent implementation of the entire interval comparison. Determine how much the parameters can vary, and seek the sharp gap. A global result for continuous positions or variable cells remains open.
 
 ## Progress log
+
+### 2026-12-28 UTC · External review packet and stability bound
+
+The [focused paper](crystal.pdf) and [TeX source](crystal.tex) give the argument for the discrete all-period model. The [earlier manuscript](MANUSCRIPT.md) includes separate continuous and restricted results. The packet includes the tables, replay code, expected output, reviewer questions and a blank report. A clean extraction rebuilt the PDF byte for byte and passed [the full replay](external/replay.sh). No invitation was sent.
+
+- **New result.** For the same local energy function at every site with radius at most 16 grid steps in maximum norm and range width at most 10⁻¹⁰ eV, the advantage over every nontranslate exceeds **0.0037125 eV per period cell**. A [block count](ROBUSTNESS.md) controls the number of changed local terms independently of the period. The [finite checks](results/blocks.txt) identify all possible oxygen maxima. This is a mathematical tolerance in a fixed model.
+- **Independent checks.** A [direct interval sum and rational inverse](scripts/primitive.py) now supply both sets of primitive corrections. [All 33 per table](results/primitive.txt) overlap the older axial computation. Both frequency checks still pass, including [581 terminal subtiles](results/global.txt). A separate C++ build with undefined-behavior checks and the [numerical Ewald audit](results/field_audit.txt) also passed. The implementations share inputs and proof assumptions.
+- **Open.** [Earlier work](SOURCES.md) requires full-text comparison. The sharp gap, practical tolerances on fitted parameters and global continuous optimization remain unknown.
 
 ### 2026-12-28 UTC · All three periods unrestricted
 

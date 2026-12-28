@@ -8,13 +8,27 @@
 
 Does the proposed lower bound on disjoint resonant hexagons hold beyond the known small exceptions? Identifying an exact range would clarify which carbon-cage structures the bound describes.
 
-**Current result.** The [Goldberg–Coxeter proof draft](OBLIQUE.md) gives C ≥ ⌈v/10⌉ for every transformation of any fullerene with area factor at least 19, and also factors 3, 9, 12 and 16. The only nonidentity parameter pairs outside this result, up to reflection, are (2,0), (2,1) and (3,1). The target also holds for all specified modified leapfrogs. Two disjoint face covers give an equivalent formulation for arbitrary fullerenes. The general bound beyond the known exceptions remains open.
+**Current result.** The [new reduction](DESCENT.md) shows that a **smallest additional exception** to ⌈(v−20)/10⌉ beyond the eight recorded graphs would have to admit no nonidentity Goldberg–Coxeter representation, or be a (2,0) child of such a parent. The two chiral families cannot give a first new exception. This leaves open larger failures arising from smaller unrecorded ones.
+
+The [Goldberg–Coxeter proof draft](OBLIQUE.md) gives C ≥ ⌈v/10⌉ for every transformation of any fullerene with area factor at least 19, and also factors 3, 9, 12 and 16. The only nonidentity parameter pairs outside this result, up to reflection, are (2,0), (2,1) and (3,1). The target also holds for all specified modified leapfrogs. Two disjoint face covers give an equivalent formulation for arbitrary fullerenes. The general bound beyond the known exceptions remains open.
 
 ## Next test
 
-Independently audit the [lattice construction](OBLIQUE.md), including crossed edges, the finite templates and composition at frequency two. Determine whether every fullerene has a perfect matching with no two opposite edges on any hexagon. Even [weaker bounds on their count](RUNS.md) would suffice for three families. For arbitrary fullerenes, seek two disjoint face covers with combined size at most ⌊2v/5 + 4⌋. For frequency two, test whether there is always an admissible partial matching with exactly twelve unmatched parent vertices and enough untouched hexagons to meet the target outside the known exception. Independent generator checks at 128 and 130 and a general census at 132 remain pending.
+For a (2,0) parent of order N with no further representation, seek a spanning collection of cycles and isolated edges with q ≤ N/5 + 4, or make up a shortfall with old hexagons. For the chiral families, try to prove the sufficient parent-cover bounds or compensate with the residual gain. Check all three constructions against prior work. For arbitrary fullerenes, seek two disjoint face covers of combined size at most ⌊2v/5 + 4⌋. Independent generator checks at 128 and 130 and a general census at 132 remain pending.
 
 ## Progress log
+
+### 2026-12-28 UTC · Three family proofs and a reduction for the first new exception
+
+The [combined argument](DESCENT.md) uses three parallel investigations. Here N is the parent order and c is the number of disjoint resonant hexagons in a single parent cover.
+
+| Family | New result | What remains |
+|---|---|---|
+| [(2,0)](FREQUENCY2.md) | Exact maximum (N−min q)/2 for midpoint hexagons. Sufficiently long extensions of any compatible pair of caps meet the stronger target in all three families. | Bound q for arbitrary parents and account for old hexagons. |
+| [(2,1)](CHIRAL21.md) | At least N/2 + 4c, plus at least half the residual pair count rounded up. The stronger target follows if c ≥ N/20. | Guarantee enough resonant hexagons or residual pairs for every parent. |
+| [(3,1)](CHIRAL31.md) | At least N + 7c plus the full residual pair count. The stronger target follows if c ≥ 3N/70. | Control the simultaneous choice of the cover and matching. |
+
+A fresh build reproduced [all 5,900,939 parent counts through 114](results/frequency2_parents.txt) using the same generator and search. A [separate audit](scripts/family_audit.py) checked all 96 pentagon and hexagon edge masks, all eight exception rows and [672 lattice triangles](results/family_audit.txt) across the (3,1) seams. The [(2,1) distance check](results/chiral21_metric.txt) verified 600 triangles. The graph constructions and tube tests also replayed. The descent argument uses no large census. The [source screen](SOURCES.md) leaves priority open.
 
 ### 2026-12-28 UTC · A bound for general Goldberg–Coxeter parameters
 

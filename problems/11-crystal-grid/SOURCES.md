@@ -69,3 +69,14 @@ The [exchange proof](SHARP_EXCHANGE.md) uses a translated lattice minimum for ev
 - [On Sarnak--Strömbergsson conjecture](https://scispace.com/papers/on-sarnak-strombergsson-conjecture-ff1orpojuzu4?utm_source=chatgpt&utm_medium=tool) compares lattice shapes at a fixed covolume. The present minimization is over translations for a fixed lattice. The two optimization variables differ.
 
 The screened material does not establish priority for either the theta inequality or the physical application. A rigorous model coefficient is not an experimental defect energy.
+
+## External review screen · 28 December 2026 UTC
+
+Two SciSpace searches returned 20 records each, with possible overlap. Questions were “Which rigorous global optimality proofs in crystal structure prediction treat all periodic supercells of multicomponent ionic crystals using lattice allocation and Ewald energies?” and “Which Fourier lower bounds and local cluster constraints rigorously certify ground states for multicomponent lattice models at arbitrary periods?”. This was a title and abstract screen with Crossref bibliographic checks. Use the journal dates for papers with earlier preprints.
+
+- [Gusev et al., Nature (2023)](https://doi.org/10.1038/s41586-023-06071-y) gives the closest lattice-allocation comparison. Check grid, symmetry, potential and period restrictions before comparing guarantees.
+- [Köster et al., npj Computational Materials (2025)](https://doi.org/10.1038/s41524-025-01690-7) studies Coulomb optimization in large configurational spaces ([search record](https://scispace.com/papers/optimization-of-coulomb-energies-in-gigantic-configurational-9g7x4zqc9189?utm_source=chatgpt&utm_medium=tool)). Size of a finite search is distinct from a bound uniform in the period.
+- [Bétermin, Faulhuber and Knüpfer (2021)](https://doi.org/10.1142/S021820252150007X) treat rock-salt lattice optimality with charges ([search record](https://scispace.com/papers/on-the-optimality-of-the-rock-salt-structure-among-lattices-21iaoskpqo?utm_source=chatgpt&utm_medium=tool)). The admissible arrangements and interactions differ.
+- [Huang et al. (2016)](https://doi.org/10.1103/PhysRevB.94.134424) prove generalized Ising ground states using optimization and MAX-SAT ([search record](https://scispace.com/papers/finding-and-proving-the-exact-ground-state-of-a-generalized-154aitqyq8?utm_source=chatgpt&utm_medium=tool)). Compare local lower bounds with the additional reciprocal-space treatment of the Coulomb term here.
+
+The review question is the combination of simultaneous species freedom, the stated infinite-range interaction, arbitrary commensurate periods and a quantitative gap. This screen does not establish priority.

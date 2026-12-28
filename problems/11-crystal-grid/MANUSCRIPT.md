@@ -1,5 +1,7 @@
 # Grid optimality at every period and local stability in a rigid-ion model of strontium titanate
 
+> The [focused external review draft](crystal.pdf) covers the all-period grid result and its [local perturbation bound](ROBUSTNESS.md). The broader working notes below include separate calculations.
+
 **Working manuscript · 28 December 2026**
 [Research log](README.md) · [Literature and search record](SOURCES.md) · [Evidence archive](../records/README.md)
 

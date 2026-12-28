@@ -1,0 +1,657 @@
+% A self-contained manuscript. Run pdflatex three times. See external/START.md.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[width=156mm,height=240mm,top=27mm,headheight=14pt,headsep=6mm]{geometry}
+\usepackage{booktabs,fancyhdr,tikz}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{hyperref}
+\definecolor{ocean}{RGB}{23,68,109}
+\definecolor{rust}{RGB}{161,64,19}
+\definecolor{sea}{RGB}{0,105,95}
+\definecolor{gridline}{RGB}{208,217,225}
+\hypersetup{pdftitle={A uniform energy gap for periodic arrangements on a strontium titanate grid},pdfauthor={},hidelinks}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Periodic arrangements on a strontium titanate grid}
+\fancyhead[R]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\sr}{\mathrm S}
+\newcommand{\ti}{\mathrm T}
+\newcommand{\oo}{\mathrm O}
+\newcommand{\de}{\Delta E}
+\newcommand{\ev}{\,\mathrm{eV}}
+\newcommand{\sto}{\mathrm{SrTiO}_3}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\setlength{\parindent}{1.15em}
+\linespread{1.048}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries A uniform energy gap for periodic arrangements\\[3pt] on a strontium titanate grid\par}
+\vspace{8pt}
+{\small External review draft \enspace$\cdot$\enspace 28 December 2026}
+\end{center}
+\begin{abstract}
+We consider a specified rigid-ion model of $\sto$ on a grid of spacing
+$0.975$\,\AA. All three species may move. We give a computer-assisted
+argument that the ideal cubic array uniquely minimizes energy up to
+translation for every finite commensurate period, including skew cells.
+Every other placement costs more than $0.00495\ev$ per period cell.
+A finite-range comparison interaction combines three local counting
+inequalities with a matrix inequality over the entire reciprocal cube.
+To handle exact zeros we interpolate a regularized determinant, remove
+the value and gradient at the zeros and bound the remaining error by
+a quadratic. A block count also proves persistence under a small
+bounded local perturbation.
+\end{abstract}
+\section{Question and conclusion}
+Certifying an optimum in one simulation box leaves open whether a
+larger box permits a lower-energy arrangement. Discrete crystal
+optimization \cite{gusev,koster} and exact ground-state methods for
+lattice models \cite{huang} motivate this question. Work on charged
+rock-salt lattices \cite{rock} also distinguishes varying the charges
+from varying the lattice. Our competitors are arbitrary injective
+placements with fixed species counts on a grid with vacancies.
+
+Measure distances in grid steps. Write $\Gamma\subseteq4\Z^3$ for a
+finite-index period lattice, $b=[4\Z^3:\Gamma]$. The cell has $64b$
+sites. The reference occupies the following residues modulo four,
+each string giving three coordinates.
+\[
+ \sr\ (\mathrm{Sr}):000,\qquad \ti\ (\mathrm{Ti}):222,\qquad
+ \oo\ (\mathrm{O}):022,\ 202,\ 220 .
+\]
+Let $D$ count all failed repetitions. For each occupied site and each
+of six signed shifts by four along an axis, count one if the destination
+does not have the same species. Keep multiplicities even in short cells.
+\begin{theorem}\label{main}
+Under the conventions of Section 2, the excess energy $\de$ of every
+nontranslate exceeds $0.00495\ev$ per period cell. More precisely,
+\[
+ D>0\ \Longrightarrow\ \de>(0.00495/12)D\ev,\qquad
+ D=0\ \Longrightarrow\ \de>0.01 b\ev
+ \quad\text{for nontranslates.}
+\]
+\end{theorem}
+This is a lower bound on a total difference. The bound per formula
+unit can tend to zero. We make no assertion of a sharp gap, a minimum
+over continuous positions, or the physical stability of cubic $\sto$.
+The proof includes executable finite tests. Section 9 describes their
+dependencies and the checks that still require independent review.
+\newpage
+\section{Model and Fourier comparison}
+Use the species order $(\oo,\sr,\ti)$, counts $(3b,b,b)$, charges
+$Z=(-2,2,4)\tr$, grid spacing $h=39/40$\,\AA\ and
+$K=14.399645351950543\ev\,\text{\AA}$. These parameters and all
+potential decimals are exact. Sum half of all ordered pairs on the
+periodic lift, retaining self images and omitting zero self separation.
+Add $B_{ij}(R)=A\exp(-R/\rho)-C/R^6$ for $0<R\le10$\,\AA\ only
+on the listed pairs. Distances below the last column are forbidden.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Pair & $A$ (eV)& $\rho$ (\AA)& $C$ (eV\,\AA$^6$)& Minimum (\AA)\\
+\midrule
+O--O &1388.77&0.36262&175&2.025\\
+O--Sr &1952.39&0.33685&19.22&1.8975\\
+O--Ti &4590.7279&0.261&0&1.3275\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use neutral conducting Ewald summation with zero reciprocal mode
+omitted. Let $q$ run over the characters of $\Z^3/\Gamma$ in radians
+and $U_i(q)=\sum_x u_i(x)\exp(-\mathrm i q\cdot x)$ for site indicators
+$u_i$. With dimensionless splitting parameter $\beta=0.55$, the symbol
+at $q\ne0$ is $H(q)=B(q)+C(q)ZZ\tr$, where
+\begin{align}
+ B_{ij}(q)&=\sum_{1\le |x|^2\le105}B_{ij}(h|x|)\cos(q\cdot x),\\
+ \frac hK C(q)&=\sum_{x\in\Z^3\setminus\{0\}}
+ \frac{\operatorname{erfc}(\beta |x|)}{|x|}\cos(q\cdot x)
+ +\frac{1.053-2\beta}{\sqrt\pi}\notag\\[-2pt]
+ &\hspace{10mm}+4\pi\sum_{m\in\Z^3}
+ \frac{\exp(-|q+2\pi m|^2/(4\beta^2))}{|q+2\pi m|^2}.\label{ew}
+\end{align}
+Here $105$ is $\lfloor(10/h)^2\rfloor$. All lifts of a character have
+identical grid amplitudes. Grouping the reciprocal sum by character
+and using cell volume $64bh^3$ gives the factor $K/h$. The additional
+$1.053/\sqrt\pi$ in the self term contributes
+$1.053K\sum_i Z_i^2\sum_xu_i(x)/(2h\sqrt\pi)$ by Parseval and
+injectivity. This constant cancels. The zero character also cancels
+by neutrality and composition. Hence $\de$ is the difference of
+$(128b)^{-1}\sum_{q\ne0} U(q)^*H(q)U(q)$ between the placement
+and the reference.
+
+The reference amplitudes vanish except at primitive modes,
+where each $q_j$ is a multiple of $\pi/2$. There $U=bA$ with
+\[
+ s_j=\cos(2q_j),\qquad f=s_1s_2s_3,\qquad A=(f\textstyle\sum_j s_j,1,f)\tr .
+\]
+For a comparison symbol $V$, it therefore suffices to prove
+\begin{equation}\label{kernel}
+ M=H-V\succeq0\quad(q\ne0),\qquad M A=0
+ \quad\text{at nonzero primitive modes}.
+\end{equation}
+Indeed the reference contributes zero to the residual and the competitor
+contributes a nonnegative amount. Thus $\de\ge\Delta E_V$.
+\newpage
+\section{Local inequalities for periodic lifts}
+For a sorted nonnegative triple $d$, let $S(d)$ contain its distinct
+signed permutations. Write
+\[
+ X_{ij}(d)=\sum_x u_i(x)\sum_{a\in S(d)}u_j(x+a),\qquad
+ Y_{ij}(d)=X_{ij}(d)/|S(d)|.
+\]
+The sum on $x$ uses one representative per site. By symmetry $X_{ij}=X_{ji}$.
+We list unlike pairs once, and count both orientations for like pairs.
+In this section a single integer argument denotes squared distance,
+while a three-digit string denotes an orbit. Small cells cause no
+ambiguity. Replicate into an arbitrarily large rectangular period,
+count there, then divide by the replication index.
+
+\subsection{Oxygen packing near titanium}
+With species subscripts abbreviated, the first inequality is
+\begin{align}
+ P={}&\tfrac32 X_{OT}(3)+X_{OT}(4)+X_{OT}(5)
+      -\tfrac14[X_{OO}(5)+X_{OO}(6)]\notag\\
+     &-\tfrac58X_{TT}(2)-\tfrac12 X_{TT}(6)\ \le\ 6b. \label{pack}
+\end{align}
+At a Ti site consider the 38 offsets of squared lengths 3, 4 and 5.
+Give an oxygen weight $3/2$ at 3 and 1 otherwise. Let $w$ be their
+total weight and $f$ the number of unordered oxygen pairs at 5 or 6
+in this neighborhood. The finite test \file{local_packing.py} gives
+$4w\le24+f$. It visits the empty set and then appends compatible
+offsets in increasing order, imposing squared separation at least 5.
+Of 65,994 subsets, 1,037 give equality.
+
+Write $A_s=X_{OO}(s)/2$ and $B_s=X_{TT}(s)/2$. An oxygen pair at
+5 has at most two common centers. At 6 it has eight candidates.
+On their 256 subsets, size minus the number of center pairs at 2
+or 6 never exceeds two. Conversely, for a pair of centers at 2
+or 6, enumeration of allowed oxygen subsets in their intersection
+gives at most five or four oxygen pairs at 6, respectively. Each
+tested distance is one orbit. Summation yields
+$\sum f\le2A_5+2A_6+5B_2+4B_6$, proving \eqref{pack}.
+
+\subsection{Titanium contacts near oxygen}
+For each oxygen count Ti neighbors at axial offsets $002$ and corner
+offsets $222$, say $t$ and $c$. Then $t+c/8\le1+\binom t2+tc/8$,
+using $c\le8$ at $t=0$. For an unordered Ti pair, the number of
+common axial centers is one at $004$ and two at $022$. Mixed
+axial--corner contacts have multiplicity four at $022$ and two at
+$224$. All other multiplicities vanish by subtracting the two offset
+lists (\file{check_slabs.py}). Consequently
+\begin{equation}\label{corner}
+ L=X_{OT}(002)+\tfrac18X_{OT}(222)
+ -\tfrac12X_{TT}(004)-\tfrac54X_{TT}(022)-\tfrac18X_{TT}(224)\le3b .
+\end{equation}
+In the reference each Ti sees six axial oxygens and each oxygen has
+two axial Ti neighbors. Direct substitution gives equality in both
+inequalities.
+\newpage
+\subsection{A fifteen-site inequality}
+At each grid site take the center, eight points $(\pm1,\pm1,\pm1)$
+and six axial points of type $002$. Keep O and Ti labels and treat
+other sites as blank. Score six for each Ti outside the center. Add
+the following pair scores once per unordered site pair, using order
+of increasing radius. Unlisted and blank pairs score zero.
+\begin{center}\small
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+Squared radii & Squared separation & OO & OT & TO & TT\\\midrule
+0,3&3&0&$-2$&0&6\\
+0,4&4&0&$-6$&0&0\\
+3,3&4&0&$-2$&$-2$&4\\
+3,3&12&0&0&0&$-6$\\
+3,4&3&0&$-3$&$-2$&6\\
+3,4&11&5&4&1&$-4$\\
+4,4&8&0&2&2&4\\
+4,4&16&0&$-6$&$-6$&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The check \file{cluster_audit.py} assigns one site at a time,
+rejecting only O pairs closer than $\sqrt5$ grid steps. All
+1,049,088 surviving scores are nonnegative. The 624 zeros include
+all reference patterns. On summing over centers, each Ti contributes
+$14\cdot6$. Group the pair scores by displacement and species,
+combining both unlike orientations into one. With columns in the
+order $002,004,022,111,113,222$, the result is
+\[
+ F=84b+\sum_{ij,d} f_{ij,d}Y_{ij}(d)\ge0,\quad
+ \begin{pmatrix} f_{OO}\\f_{OT}\\f_{TT}\end{pmatrix}
+ =\begin{pmatrix}
+ 0&0&0&0&120&0\\
+ -84&-36&48&-136&120&0\\
+ 48&0&48&192&-96&-24
+ \end{pmatrix}.
+\]
+For example, at $002$ the six center--axis pairs give $-36$ and the
+twelve cube edges give $-48$ in the OT row. The site list is invariant
+under signed permutations, which justifies using orbit averages.
+
+\section{A finite comparison and its signs}
+Write $V(q)=\sum_d V_d |S(d)|^{-1}\sum_{a\in S(d)}\cos(a\cdot q)$,
+where $V_d$ are symmetric matrices. Inversion gives
+$E_V=\frac12\sum_{ij,d} (V_d)_{ij}Y_{ij}(d)$ up to a fixed constant.
+Use the comparison energy
+\[
+ E_W=E_V+\tfrac{p}{2}(P-6b)+\tfrac{\ell}{2}(L-3b)-\tfrac{z}{24} F
+\]
+with nonnegative multipliers. It satisfies $\Delta E_V\ge\Delta E_W$
+since every adjustment vanishes at the reference. The global table
+uses $p,\ell,z$ under the keys \file{packing}, \file{corner},
+\file{cluster}. An auxiliary plane table uses $p$ alone. Only $V$
+enters \eqref{kernel}. The adjusted matrices $W_d$ have the same
+normalization as $V_d$, with constants dropped.
+\newpage
+\subsection{Defining the comparison exactly}
+The two data files \file{global.json} and \file{planes.json} list
+$V_d$ for all sorted triples with maximum component at most 7 and
+6 respectively, in lexicographic order. Columns are OO, OS, OT,
+SS, ST, TT. Read entries as exact decimals, then add corrections
+at the 33 zero-based (row, column) pairs specified by \file{pivots}.
+The following equations define these corrections exactly.
+
+Take the nine nonzero sorted triples from $\{0,\pi/2,\pi\}^3$.
+At each impose $MA=0$. For the six containing $\pi/2$ additionally
+impose $A\tr(\partial_j M)A=0$ at one such coordinate $j$. Repeated
+coordinates are equivalent by permutation. In units of $\pi/2$ all
+phases are integral, so the coefficients of these 33 unknowns are
+rational. The code \file{primitive.py} inverts each matrix over the
+rationals and checks the product with the original. It evaluates the
+right sides from \eqref{ew}, differentiating each reciprocal summand
+by multiplying by $-2(q+2\pi m)_j(1/1.21+1/|q+2\pi m|^2)$.
+Section 6 bounds the tails. The absolute corrections are below
+$4\cdot10^{-9}$ and $10^{-8}$, respectively.
+
+\subsection{From coefficients to energy}
+Each $Y_{ij}$ is between zero and the smaller population. For the
+reference a displacement with an odd coordinate gives zero throughout.
+Otherwise let $r_2$ count coordinates congruent to 2 modulo four.
+Directly counting the residues gives
+\begin{center}\small
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+$r_2$ & OO & OS & OT & SS & ST & TT\\\midrule
+0 & $3b$&0&0&$b$&0&$b$\\
+1 &0&0&$b$&0&0&0\\
+2 &$2b$&$b$&0&0&0&0\\
+3 &0&0&0&0&$b$&0\\\bottomrule
+\end{tabular}
+\end{center}
+We ignore fixed zero displacement and excluded counts. The minimum
+allowed positive squared distances are $5,4,2,1,1,1$ in column order.
+In each table the adjusted coefficients are nonnegative at zero
+counts, negative at upper bounds and exactly zero at the intermediate
+OO counts. These are interval sign tests on every entry, with
+algebraic zeros checked exactly. Every contribution to $\Delta E_W$
+is therefore nonnegative.
+
+At $004$ the three diagonal coefficients are strictly below $-g$, with
+$g=0.00495$ globally and $g=0.173$ on the planes. The six directions
+and half weight for like pairs yield $\de>gD/12$ for $D>0$ whenever
+\eqref{kernel} holds on the occupied modes. All energies henceforth
+are in eV.
+\newpage
+\section{Why the bound is independent of the period}
+First let $D=0$. The three shifts generate $4\Z^3/\Gamma$, so each
+residue is entirely filled by one species or vacant. Translate Sr to
+$000$. For any fixed off-support residue, sum coefficients of the
+Sr--Ti or Sr--O pairs landing there. Each displacement contributes
+its adjusted coefficient divided by the size of its orbit, with
+multiplicity for every lift. Equivalently, divide the sum of the
+orbit coefficients in a residue class by the number of distinct
+signed residues in that class. For the global table each allowed
+misplaced Ti costs more than $0.01 b$. With Ti at $222$ the same
+test holds for each misplaced oxygen. A residue of type $122$ then
+violates the Ti exclusion. If none is misplaced, composition gives
+the reference.
+
+Call an axis active if translation by four changes a species
+indicator. The cycles of this shift have a common length dividing
+$b$. For an affected species there cannot be just one partly occupied
+cycle, since its population is divisible by that length. Each such
+cycle gives at least two failed signed shifts. Hence each active
+axis contributes at least four to $D$.
+
+If all axes are active, $D\ge12$ suffices. With one or two active
+axes the indicators are invariant under a shift on an inactive axis.
+All their occupied modes therefore have at least one coordinate a
+multiple of $\pi/2$. Here the plane comparison gives
+$\de>0.173\cdot4/12>0.00495$. This proves Theorem~\ref{main} once
+the two spectral tests in Sections 6 and 7 are established.
+
+\paragraph{Skew and incompatible periods.}
+No step requires independent rectangular periods. More generally
+take an arbitrary period lattice $\Lambda$ of index $64b$ in $\Z^3$
+at the same composition. Compare with $b$ times the primitive reference
+energy. Lift to $\Gamma=\Lambda\cap4\Z^3$. Pair counts and $D$
+scale by $[\Lambda:\Gamma]$. The same holds for the Ewald energy,
+since new amplitudes vanish on characters that do not descend and
+the surviving amplitudes scale by this index, with inverse scaling
+in the prefactor. The inequalities linear in $D$ thus descend.
+
+If $\Lambda$ is incompatible with the reference, $D=0$ would force
+the single Sr residue modulo four and hence compatibility. For an
+axis whose shift order does not divide $b$, Sr and Ti must each
+occupy at least one partial cycle, again giving four failures.
+An inactive axis still permits the plane comparison after lifting.
+The same absolute lower bound thus applies per original cell against
+the reference energy at equal density.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=0.57cm,y=0.48cm]
+\foreach \i in {0,...,7}{
+ \draw[gridline,thick] (\i,0) -- (\i+1,0);
+ \draw[gridline,thick] (\i,-1.45) -- (\i+1,-1.45);
+}
+\foreach \j in {0,-1.45}{
+ \foreach \i in {0,...,8} \draw[ocean,fill=white] (\i,\j) circle (2.3pt);
+}
+\foreach \i in {1,2,3,4} \fill[sea] (\i,0) circle (2.5pt);
+\foreach \i in {3,4,5,6,7} \fill[sea] (\i,-1.45) circle (2.5pt);
+\foreach \i/\j/\k in {1/0/0,4/0/5,3/-1.45/2,7/-1.45/8}
+ \draw[->,thick,rust] (\i,\j) to[bend right=45] (\k,\j);
+\node[anchor=west,align=left,font=\small] at (9,0) {Partial cycle, four occupied sites};
+\node[anchor=west,align=left,font=\small] at (9,-1.45) {Partial cycle, five occupied sites};
+\end{tikzpicture}
+\caption{Two cycles of a four-step shift. Ends wrap around. Filled sites
+carry one species. Arrows show four failures, one at each end of each
+occupied run. The total occupancy is divisible by nine.}
+\end{figure}
+\newpage
+\section{An analytic determinant on closed tiles}
+By signed permutations it suffices to treat $[0,\pi]^3$ up to
+permutation. Set $r=q\tr q$, using a bilinear square also at complex
+arguments. Isolate the central reciprocal term in \eqref{ew}.
+\[
+ M=G+EZZ\tr/r,\qquad E=(4\pi K/h)\exp(-r/1.21),\qquad
+ F_j=r\det M_{1:j,1:j}.
+\]
+At most one column of the rank-one term survives in each determinant
+expansion. Thus $F_j$ extends analytically through $r=0$ wherever
+$G$ is analytic.
+
+\paragraph{Domains.}
+Divide each coordinate of the cube into four equal intervals, leaving
+20 tiles up to permutation. Each tile has one primitive corner.
+For the auxiliary comparison fix one coordinate at $0,\pi/2$ or
+$\pi$, divide each remaining axis into six equal intervals and
+keep the 63 tiles up to interchange. Each has at most one primitive
+corner. Use the following two sets of bounds.
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Quantity & Cube & Planes\\\midrule
+Functions & $F_3$ & $F_1,F_2,F_3$\\
+Ellipse parameters & permutations of $(7,2,2)$ & $(7,7)$\\
+Nodes per free coordinate & 48 & 50\\
+Entry bound $B$ for $G$ & $10^6$ & $1.1\cdot10^7$\\
+Bound $H_*$ for $|F_j|$ & $10^{21}$ & $10^{25}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+An ellipse of parameter $\rho$ on an interval of width $w$ is the
+affine image of $(z+z^{-1})/2$ for $1\le|z|\le\rho$. Its imaginary
+part and real overshoot are bounded by $w(\rho-\rho^{-1})/4$ and
+$w(\rho+\rho^{-1}-2)/4$. In the cube these bounds are $1.35,1.02$
+on the long axis and $0.30,0.10$ on the others. On the planes each
+is below 1. Thus $|r|<50$, $\sum(\Im q_i)^2<2.01$ and $|E|<1200$.
+
+\paragraph{Complex convergence.}
+The checker sums absolute direct-space orbit coefficients through
+maximum component 25, including Buckingham, the constant shift and
+$-V$. Multiply by $\exp(1.35d_3+0.30(d_1+d_2))$ in the cube and
+$\exp(d_2+d_3)$ on a plane to dominate the complex cosines. The
+respective entry sums are below $900000$ and $10^7$.
+For maximum component $m\ge26$, the entry tail per shell is at most
+\[
+ 16\cdot15(24m^2+2)\exp(-0.3025m^2+2m)/m
+\]
+by $\operatorname{erfc}(x)\le\exp(-x^2)$ for $x\ge0$.
+Twice the first term is below one and successive ratios are below
+$1/2$ by substitution.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=0.55cm,y=0.48cm]
+\foreach \j in {0,1,2,3}{
+  \begin{scope}[shift={({6*\j},0)}]
+  \foreach \i in {\j,...,3}{
+    \foreach \k in {\i,...,3}{
+     \draw[ocean!50,fill=sea!9] (\i,\k) rectangle +(1,1);
+     \pgfmathtruncatemacro{\a}{\i+mod(\i,2)}
+     \pgfmathtruncatemacro{\b}{\k+mod(\k,2)}
+     \fill[rust] (\a,\b) circle(1.7pt);
+    }
+  }
+  \node[font=\small] at (2,-.65) {$i=\j$};
+  \end{scope}
+}
+\end{tikzpicture}
+\caption{Cube tiles indexed by $0\le i\le j\le k\le3$. In each panel
+$j$ increases to the right and $k$ upwards. The 20 squares represent
+three-dimensional tiles. Dots mark projections of their primitive
+corners, some shared.}
+\end{figure}
+\newpage
+A noncentral reciprocal lift of maximum index $m\ge1$ has squared
+length with real part exceeding $u_m=((2m-1)\pi-1.02)^2-2.01>2$.
+The first shell costs at most $26\cdot200\cdot16/2$ per entry.
+For $m\ge2$ bound a shell by
+$(24m^2+2)200\cdot16\exp(-u_m/1.21)/u_m$.
+Again ratios are below $1/2$ and twice the first term is below one.
+This proves normal convergence and the bounds $B$ in the table.
+The determinant expansion gives
+$|F_j|\le 6\cdot50 B^3+18\cdot1200\cdot16 B^2<H_*$.
+
+\paragraph{Real evaluations.}
+In scalar units before multiplying by charges, drop $16$ and
+$\exp(2m)$ from the direct bound. Keep reciprocal indices through
+maximum two, skipping squared lengths above 210. The discarded
+internal sum costs at most $125\cdot200\exp(-210/1.21)/210$.
+For $m\ge3$ use $(24m^2+2)200\exp(-v_m/1.21)/v_m$ with
+$v_m=((2m-1)\pi)^2$. Doubling the first exterior terms gives total
+error below $10^{-65}$ including the internal omissions.
+For the primitive equations, keep reciprocal shells through three
+without skipping. For derivatives multiply the direct bound by $m$
+and the reciprocal bound by $4(2m+1)\pi$. These factors bound the
+phase derivative and the logarithmic derivative of the Gaussian
+quotient. The same geometric estimate now gives less than $10^{-75}$
+for either value or derivative. All nodes are interior. Primitive
+evaluations exclude the pole.
+
+\section{Interpolation, exact zeros and sign tests}
+Map every free coordinate to $[0,1]$, orienting primitive corners
+at the local origin. Interpolate each $F_j$ by $Q$ at the tensor
+product of the $N$ roots of $T_N(2u-1)$ in each variable. Laurent
+expansion on the ellipse circles and combining opposite powers
+bounds a Chebyshev coefficient at multi-index $\alpha$ by
+$2^sH_*\prod_i\rho_i^{-\alpha_i}$ in dimension $s$.
+At the root nodes, higher modes agree with zero or a signed mode
+of degree below $N$, by the cosine addition formula.
+
+For $m=\max_i\alpha_i\ge N$, Markov's inequality on $[0,1]$ gives
+$2m^2$ per differentiation of a basis polynomial. Thus the
+difference of the original and aliased terms, including derivatives
+of total order at most two, is bounded by $8m^4$ before multiplication
+by the coefficient. In each tail $\alpha_i\ge N$, put parameter 7
+on that axis and use $m^4\le N^4\exp(4(\sum_j\alpha_j-N)/N)$.
+With $a=\exp(4/N)$ the geometric factors
+$(1-a/7)^{-1}(1-a/2)^{-2}$ and $(1-a/7)^{-2}$ are below 6 and 2.
+Consequently the uniform errors through order two are bounded by
+\[
+ \frac{s\,2^s\,8\,H_*N^4}{7^N}
+ \begin{cases}6&s=3,\\2&s=2\end{cases}
+ <\varepsilon=10^{-7}.
+\]
+\newpage
+\subsection{Lower polynomials at the zeros}
+At each nonzero primitive corner $M$ has the prescribed null vector
+$A$. Its adjugate is a multiple of $AA\tr$, possibly zero. Thus
+$F_3$ and its first derivatives vanish there by the slope equations
+and by reflection at $0,\pi$. Apply Taylor's formula to $F_3-Q$ on
+a tile with this corner at the local origin. The lower polynomial is
+\[
+ Q(u)-Q(0)-u\cdot\nabla Q(0)-c_s\varepsilon\sum_i u_i^2,
+ \qquad c_3=2,\quad c_2=1 .
+\]
+Indeed $(\sum_i u_i)^2/2\le(s/2)\sum_i u_i^2$. Elsewhere, including
+the tile touching the pole and all tests of $F_1,F_2$, use $Q-\varepsilon$.
+
+Invert the one-dimensional Bernstein collocation matrix with 320-bit
+Arb balls, then transform along every axis. In degree $n=N-1$ the
+coefficients of $u$ and $u^2$ at index $i$ are $i/n$ and
+$i(i-1)/(n(n-1))$. At an exact zero the constant and all adjacent
+first coefficients vanish identically after subtraction.
+
+\subsection{Subdivision and the Hessian test}
+Away from a distinguished zero, positive Bernstein coefficients
+suffice. Otherwise subdivide at one half, splitting both free axes on
+the planes and cycling through single axes in the cube. On a box with
+the zero corner, prove strict positivity away from the corner by a
+positive definite Hessian throughout the box and integration along
+rays. In local unit coordinates divide the Hessian by $n$. Bound
+each diagonal below by $n-1$ times the least pure second difference.
+Bound each off-diagonal by $n$ times the range of its mixed differences.
+In two dimensions use the largest absolute off-diagonal bound. In
+three, test all eight endpoint matrices at the lower diagonals by
+Sylvester's criterion. Convexity and adding nonnegative diagonals
+prove the assertion everywhere within the ranges.
+
+For the cube, scale coefficients by $10^9$ and round lower endpoints
+down to integers. During de Casteljau subdivision round every average
+down. These operations preserve lower bounds by nonnegativity of the
+basis. Doubling all coefficients on a corner branch rescales the
+positivity test by a positive constant. The checker maintains absolute
+values below $2^{60}$, so sums and second differences fit signed
+64-bit arithmetic. Hessian products use GMP integers.
+
+The plane tests passed on 582 terminal subtiles across the minors.
+The first two leading minors are positive at $q\ne0$, the third
+nonnegative, so the Schur complement suffices. The cube tests passed
+on 581 terminal boxes, with maximum depth 27. On each tile the three
+leading minors are positive at one interior node. Away from the
+distinguished corner the determinant stays positive on a connected
+set, so no eigenvalue can change sign. Continuity gives semidefiniteness
+at nonzero corners. This completes \eqref{kernel} and the proof.
+\newpage
+\section{Persistence under a bounded local perturbation}
+\begin{proposition}\label{robust}
+Add to the energy a sum over all grid sites, including vacancies,
+of the same function of the labeled sites at offsets in $[-16,16]^3$.
+If its maximum minus minimum is at most $10^{-10}\ev$, every
+nontranslate retains more than three quarters of its original excess
+energy and hence more than $0.0037125\ev$ per period cell.
+\end{proposition}
+\begin{proof}
+Partition the lift into aligned blocks $4x+\{0,1,2,3\}^3$ and count
+modulo $\Gamma$. At most $D$ positive-direction block edges connect
+different patterns. Each mismatch has a site witnessing a failed
+signed shift. Call a block regular when all blocks in the surrounding
+radius-two box in maximum norm have the same pattern. An irregular
+box contains the starting point of a mismatching positive edge.
+Thus at most $5^3D$ blocks are irregular, even with repeated indices.
+
+On a regular block, every displacement in the global table lands
+as in a four-periodic repeat. Fold the adjusted coefficients by
+residue as in Section 5, representing each component by its least
+absolute residue before sorting. The interval calculation
+\file{blocks.py} gives the following exhaustive list of distinct-site
+pairs that can escape a penalty above $0.01$ after exclusions.
+\begin{center}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+OO&OS&OT&SS&ST&TT\\\midrule
+022&022&002 or 222&222&222&222\\\bottomrule
+\end{tabular}
+\end{center}
+All penalized orbits have zero reference count. Charge one starting
+site in the block for unlike pairs in fixed species order, and both
+starts with factor $1/2$ for like pairs. Distinct blocks charge
+disjoint terms. Hence at most $K_0=125D+100\de$ blocks are irregular
+or contain a penalized pair.
+
+Score two per cation and one per oxygen. Outside these exceptions
+there are at most two cations, since each requires the other at $222$
+relative to it. With no cation, S, T, SS, ST or TT the respective
+oxygen maxima are $4,3,4,0,3,0$. Indeed OO positions lie in one
+translate of $\{000,022,202,220\}$, and intersecting the allowed
+cation neighborhoods gives the list. The score is at most seven
+and equality requires a reference translate. Its average is seven,
+while an exceptional block scores at most 128. At most $122K_0$
+blocks therefore fail the regular translate test.
+
+Discard also the at most $9^3D$ blocks with a nonconstant radius-four
+block neighborhood. Every remaining block sees one translate over
+the entire perturbation range and contributes the same block sum
+as the reference. Thus for $\de>0$ the change in the difference is
+at most
+\[
+ 64\cdot10^{-10}(122K_0+729D)<0.25\de
+ \quad\text{by Theorem~\ref{main}.}\qedhere
+\]
+\end{proof}
+\newpage
+\section{Computational record and scope}
+The accompanying archive contains both coefficient tables, the exact
+pivot indices, verification programs, expected logs and the source of
+this paper. Run \file{bash external/replay.sh} in the extracted
+directory with assertions enabled. Use the versions in
+\file{external/START.md}. The full check requires no optimization solver.
+\begin{center}\small
+\begin{tabular}{@{}lp{.57\linewidth}@{}}
+\toprule
+Program or input & What to check\\\midrule
+\file{local_packing.py}, \file{check_slabs.py} & Local conflict charges and contact multiplicities\\
+\file{cluster_audit.py} & Nonnegative scores and their orbit sums\\
+\file{primitive.py}, \file{verify_tubes.py} & Rational pivots, direct and axial corrections, entry signs and folding\\
+\file{verify_planes.py} & Three leading minors on the auxiliary domain\\
+\file{verify_global.py}, \file{global_boxes.cpp} & Full determinant, interpolation and rounded subdivision\\
+\file{blocks.py} & Pair penalties, oxygen maxima and perturbation budget\\
+\file{field_audit.py}, \file{ewald2.py} & Separate numerical calculation at $\beta=0.73$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The numerical calculation checks 20,824 representatives of nonzero
+modes in a $96^3$ cell, four challenge points and 4,096 further
+frequencies. Sampling alone would be inadequate. An earlier fit
+failed near $(0,0.481\pi,0.481\pi)$. Refining the search produced
+the current candidate with solver status \file{AlmostSolved}. The
+proof uses only the verified tables. The axial comparison is also a
+cross-check. Both interval proofs now use the direct equations.
+
+The perturbation bound in Section 8 is a sufficient tolerance for a
+local energy function. It does not bound errors in long-range charge
+models or establish a realistic tolerance on any fitted parameter.
+The exclusion rules and periodic image convention also limit numerical
+comparisons with other lattice allocation studies.
+
+\paragraph{Disclosure.}
+This AI-assisted draft and code extend the public
+\href{https://github.com/JaredVogler2/Agentic_maths/tree/5c87870ed368a9b02566dc2b7d60eef591c8b2a8/problems/11-crystal-grid}{Agentic\_maths study 11}.
+AI agents developed arguments, programs and internal checks that
+share mathematical assumptions. Human authorship, external review
+and a full priority assessment remain pending.
+
+\begin{thebibliography}{4}\small
+\bibitem{gusev} V. V. Gusev et al.
+\href{https://doi.org/10.1038/s41586-023-06071-y}{Optimality guarantees for crystal structure prediction}.
+\emph{Nature} (2023).
+\bibitem{koster} K. K\"oster, T. Binninger and P. Kaghazchi.
+\href{https://doi.org/10.1038/s41524-025-01690-7}{Optimization of Coulomb energies in gigantic configurational spaces of multi-element ionic crystals}.
+\emph{npj Computational Materials} (2025).
+\bibitem{huang} W. Huang et al.
+\href{https://doi.org/10.1103/PhysRevB.94.134424}{Finding and proving the exact ground state of a generalized Ising model by convex optimization and MAX-SAT}.
+\emph{Physical Review B} 94, 134424 (2016).
+\bibitem{rock} L. B\'etermin, M. Faulhuber and H. Kn\"upfer.
+\href{https://doi.org/10.1142/S021820252150007X}{On the optimality of the rock-salt structure among lattices with charge distributions}.
+\emph{Mathematical Models and Methods in Applied Sciences} (2021).
+\end{thebibliography}
+\end{document}

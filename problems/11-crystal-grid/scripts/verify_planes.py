@@ -6,6 +6,7 @@ from itertools import combinations_with_replacement, permutations, product
 from math import comb
 from flint import arb, arb_mat
 import verify_tubes as vt
+import primitive
 
 if not __debug__:
     raise SystemExit("Enable assertions")
@@ -26,8 +27,7 @@ def weights(path):
     assert len(V) == len(vt.classes) and len(pivots) == 33
     assert len({tuple(p) for p in pivots}) == 33
     assert all(0 <= i < len(V) and 0 <= j < 6 for i, j in pivots)
-    A, rhs = vt.equations(V, pivots)
-    delta = A.solve(rhs)
+    delta = primitive.solve(V, pivots)
     for k, (i, j) in enumerate(pivots):
         assert abs(delta[k, 0]) < arb("1e-8")
         V[i][j] += delta[k, 0]

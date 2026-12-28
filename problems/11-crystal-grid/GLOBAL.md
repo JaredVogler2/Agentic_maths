@@ -1,6 +1,6 @@
 # A certificate for every commensurate grid period
 
-[Manuscript](MANUSCRIPT.md) · [Model](MANUSCRIPT.md#2-model) · [Weights](results/global.json) · [Interval checker](scripts/verify_global.py) · [Integer checker](scripts/global_boxes.cpp) · [Review log](README.md)
+[Review manuscript](crystal.pdf) · [Stability](ROBUSTNESS.md) · [Model](MANUSCRIPT.md#2-model) · [Weights](results/global.json) · [Interval checker](scripts/verify_global.py) · [Integer checker](scripts/global_boxes.cpp) · [Review log](README.md)
 
 **Computer-assisted proof for external review · 28 December 2026 UTC.** The ideal cubic SrTiO₃ array is the unique periodic minimum up to translation in the specified **discrete rigid-ion model**. Every nontranslate costs **more than 0.00495 eV per period cell**. The argument permits simultaneous movement of all ions and arbitrary finite period cells of the reference, including oblique ones. No bound is imposed on any dimension. The claim uses exact decimal parameters, the specified exclusion distances, the fixed grid and the stated conducting Ewald and Buckingham conventions. Global minimization over continuous positions or variable cell shapes is separate.
 
@@ -59,7 +59,7 @@ For instance the OT terms at 002 come from six axial pairs with the center and t
 
 ## 3. Real-space bounds
 
-The [weight file](results/global.json) has 120 rows in lexicographic order on sorted triples from 0 through 7. Its six columns are OO, OSr, OTi, SrSr, SrTi, TiTi. Correct the 33 designated entries by the [primitive kernel and slope equations](TUBES.md#5-enforcing-exact-zeros-and-checking-the-intervals). These define V exactly via the analytic symbol. Interval linear algebra bounds each correction by 4 × 10⁻⁹ in absolute value. The same axial reduction works for cosines through order seven.
+The [weight file](results/global.json) has 120 rows in lexicographic order on sorted triples from 0 through 7. Its six columns are OO, OSr, OTi, SrSr, SrTi, TiTi. Correct the 33 designated entries by the [primitive kernel and slope equations](TUBES.md#5-enforcing-exact-zeros-and-checking-the-intervals). These define V exactly via the analytic symbol. Interval linear algebra bounds each correction by 4 × 10⁻⁹ in absolute value. The [direct Ewald calculation](scripts/primitive.py) now solves these equations with an exact rational inverse. The earlier axial reduction serves as an [independent comparison of the corrections](results/primitive.txt).
 
 For sign checks subtract the nonnegative multiplier `cluster` times F/24 from the energy of V. Since F vanishes in the reference, the adjusted difference is a lower bound. Ignoring the constant, this subtracts `cluster` times x/(6m) from each matrix entry, where m is one for identical species and two otherwise. Also add the left sides of the [Ti neighborhood](LOCAL_PACKING.md) and [oxygen-centered](SLABS.md#2-a-second-packing-inequality) inequalities times half of their respective nonnegative multipliers `packing` and `corner`. Those left sides are maximized at the reference. The Ti neighborhood inequality extends to oblique or short periods by replication. Only the original corrected V enters the Fourier comparison.
 
