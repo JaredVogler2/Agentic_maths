@@ -1,0 +1,238 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo,amsmath,amssymb,booktabs,array,longtable,calc,xcolor,fancyhdr,titlesec,graphicx,etoolbox,enumitem,microtype}
+\usepackage[scaled=0.9]{helvet}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{17334C}
+\definecolor{teal}{HTML}{006B68}
+\definecolor{graytext}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdfauthor={Jared Vogler research program},pdftitle={A two-stage policy can change direction twice}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{ink}\hyperlink{section.1}{VOGLER \quad / \quad CONTENTS}}
+\rhead{\sffamily\small\color{teal}INDEPENDENT REVIEW REQUESTED}
+\lfoot{\sffamily\small\color{graytext}31 December 2026\quad / \quad AI-assisted draft}
+\rfoot{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\titleformat{\section}{\sffamily\bfseries\LARGE\color{ink}\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}\raggedright}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\normalsize\color{ink}\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1pt}{9pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlist{leftmargin=1.45em,topsep=3pt,itemsep=3pt,parsep=0pt}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}}
+\newcommand{\real}[1]{#1}
+\providecommand{\passthrough}[1]{#1}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\clubpenalty=7000\widowpenalty=7000\displaywidowpenalty=7000
+\begin{document}
+\begingroup\fontsize{12}{15.5}\selectfont\setlength{\parskip}{8pt}\section{A two-stage policy can change direction twice}
+
+\textbf{Service operations · Independent review requested by Jared Vogler}
+
+\href{https://doi.org/10.1017/S0269964822000213}{Zayas-Cabán and Cochran, §5.1} discuss the shape of a switching rule in tandem service. Can the optimal action change twice when just one queue length increases, and can that happen along both axes of the same system?
+
+\textbf{A six-state check.} Hold either queue length at one. As the other changes from one to three, the preferred stations are 1, 2, 1. The construction works at each fixed positive routing probability through one. A separate example with appreciable arrivals bounds the average cost of imposing a threshold. The penalty is strictly positive and small.
+
+\textbf{First check.} Verify the non-idling, preemption and in-service abandonment assumptions. Audit the return-time estimate for excursions beyond the finite table. A structural counterexample alone does not establish that a more complicated policy would pay for itself.
+
+\subsection{Read the argument}
+
+Select a section below. Numbers identify notes in the research archive.
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+\item \hyperlink{section.2}{6. Switching can reverse in either direction at every positive routing probability}
+\item \hyperlink{section.3}{6B. Both reversals in the same system}
+\item \hyperlink{section.4}{Verification and context}
+\item \hyperlink{section.5}{Research record and replication}
+\end{itemize}
+\par\medskip{\color{teal}\hrule height 0.5pt}\smallskip\subsection{Study materials}
+
+Jared Vogler initiated this research program and directed AI-assisted analysis and testing. Independent assessment of the proofs and prior work is open. See the \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/tandem}{study page}, \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/tandem/validation.md}{validation record} and \href{https://raw.githubusercontent.com/JaredVogler2/Agentic_maths/main/portfolio/tandem/study.zip}{downloadable files} for the evidence and editable source.
+\par\endgroup
+\clearpage
+\section{6. Switching can reverse in either direction at every positive routing probability}
+
+\textbf{Candidate theorem.} For every \(0<p\le1\), each of the two suggested monotonicities in Zayas-Cabán and Cochran §5.1 fails in a separate example on the infinite state space, for long-run average cost and for all sufficiently small positive discounts. Note 6B shows that both reversals can occur in the same system, with two turns in each direction. The second family below also works at zero routing. The average-cost assertion concerns optimal stationary decisions, since a single transient decision cannot change a limiting average.
+
+\subsection{Examples}
+
+There are two independent Poisson arrival streams with positive rates totaling \(\Lambda\), a single work-conserving preemptive server of rate 8 at either station, and independent exponential abandonment at per-customer rates \((b_1,b_2)\) including in service. After service at 1 a customer enters 2 with probability p, otherwise leaves. Station 2 empties to the outside. Use holding rates \((h_1,h_2)\) and zero abandonment charges. Take \(0<\Lambda\le p/5000\) and discount \(0\le\alpha\le p/5000\), with zero denoting average cost. In family B one can use \(1/5000\) in both bounds even at \(p=0\).
+
+\small\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Family & Abandonment rates & Holding rates & Unique choices \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A & \((16,16)\) & \((9+8p,9)\) & 1 at \((1,1)\), 2 at \((2,1)\) \\
+B & \((8,16)\) & \((509/96+56p/15,8)\) & 2 at \((1,1)\), 1 at \((1,2)\) \\
+\end{longtable}\normalsize
+
+Both families also have \(h_1>p h_2\) and \(b_1\le b_2\). For a value or bias V write \(U_1=pV(x-1,y+1)+(1-p)V(x-1,y)\), \(U_2=V(x,y-1)\) for available stations and \(G=U_1-U_2\). The action with smaller U minimizes because rates are equal.
+
+First turn off arrivals and discount. The total expected clearing cost V with \(V(0,0)=0\) obeys \[(8+b_1 x+b_2 y)V=h_1x+h_2y+b_1xV(x-1,y)+b_2yV(x,y-1)+8\min U_i,\] omitting absent terms. In increasing total population then increasing x, direct substitution gives in family A \[G(1,1)=-p/120,\quad G(1,2)=37p/4200,\quad G(2,1)=p(97p+150)/21000.\] In B it gives \(G(1,1)=1/512\), \(G(1,2)=(2560p-3059)/215040\). In particular A uses action 2 at \((1,2)\) to compute the comparison at \((2,1)\).
+
+\subsection{A perturbation bound without truncation}
+
+Let \(N=x+y\), \(b=\min b_i\), \(C=\max h_i\), and \(\tau\) be first emptying. Uniformly under all policies the generator drift of N is at most \(\Lambda-bN\), so \[E\int_0^\tau N_s ds\le N_0/(b-\Lambda),\quad E\tau\le N_0/(b-\Lambda).\] Stop at bounded time and level first, then use nonexplosion and monotone convergence. Immigration and linear death at rate b per customer dominate N, so its second moments are bounded uniformly in time from each finite start.
+
+Normalize the discounted optimal value by subtracting its value at zero. Its stopped representation up to \(\tau\) minimizes discounted running costs less \(g_\alpha=\alpha V_\alpha(0)\) per unit time, by restarting at empty. At average cost use the infimum of expected cost per empty-to-empty cycle divided by expected duration (including the initial empty wait), called \(g_0\). Both \(g\) lie between zero and \(C\Lambda/b\). For discount this follows by the immigration bound from zero. For cycles it follows by integrating the drift over a full cycle, which has finite mean by the previous bounds.
+
+For clarity, the average stopped value H, the infimum of expected cost minus \(g_0\) per time until empty, is zero at empty and grows at most linearly by the same bounds. The first-event optimality equation holds off zero by concatenation (rates of events do not depend on which available station is served). At zero, the infimum of expected excess over a full cycle equals zero because cycle lengths have a uniform finite mean bound and ratios approach \(g_0\). This gives the missing equation at zero. A minimizing stationary selector therefore achieves the average and no policy improves it, by integrating the generator inequality for H over a deterministic horizon, dividing by time and using the moment bound. A strict stationary mistake at a reachable state incurs positive average excess by regeneration. All states are reachable by arrivals alone. The same first-event argument permits changes of action between events since the minimum can be taken pointwise in elapsed time.
+
+Compare the stopped problem with V above, which lies between zero and \(CN/b\). The extra generator term from arrivals has absolute value at most \(\Lambda C(N+1)/b\) by nonnegativity. Discount contributes at most \(\alpha CN/b\) and centering at most \(C\Lambda/b\). For \(N\ge1\) the combined perturbation is thus bounded by \(C(3\Lambda+\alpha)N/b\). Apply discounted Dynkin to V until empty. Its original cost plus generator is nonnegative for all actions and zero for the clearing selector. This sandwiches the new stopped value within \[\frac{CN_0(3\Lambda+\alpha)}{b(b-\Lambda)}\] of V. The terminal term vanishes by the uniform second moment and eventual emptying. Localization on bounded time intervals is justified by domination by initial population plus Poisson arrivals and linear value growth.
+
+Each comparison changes by at most twice this bound at \(N_0=3\). With A this is below \(p/140\) and with B below \(1/512\), strictly preserving the signs. \(\square\)
+
+\textbf{Scope.} This concerns the conjectured switching direction in the specified non-idling model. General threshold policies and discrete-time analogues are separate questions. The proof avoids an inference from optimal policies on a truncated chain.
+
+\subsection{Reproduction landmarks}
+
+For p=1, A has gaps \(-1/120\) and \(247/21000\) at the two stated states. B has gaps \(1/512\) and \(-499/215040\). The arithmetic is sensitive to routing in A. The state \((1,2)\) is reachable upon completion at \((2,1)\) and must use its own optimal action. For p=0 the two gaps in A vanish, so strictness is deliberately restricted to positive routing.
+
+The script computes the clearing comparisons using symbolic substitution and then evaluates the unconstrained minimum over available actions at 501 rational routing probabilities per family. The error bounds at the maximum arrival and discount parameters are \(51p/159998\) for A and at most \(10/13333\) for B. In the latter the script conservatively uses \(C=10\). The small arrival rates serve the proof. No frequency estimate for a real emergency department is implied.
+\clearpage
+\section{6B. Both reversals in the same system}
+
+\textbf{Candidate strengthening.} In a single model the preferred station need not obey a single threshold in either coordinate, even if a separate threshold is allowed for every value of the other coordinate. As the first count goes from 1 to 3 with the second fixed at 1, the unique actions are 1, 2, 1. Exactly the same sequence occurs when the second count varies and the first stays at 1. The following array specifies the choices at all six positive states with total at most four. Entries to the right and above the displayed triangle are left unspecified.
+
+\small\begin{longtable}[]{@{}rrrr@{}}
+\toprule\noalign{}
+Second count & First count 1 & First count 2 & First count 3 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+3 & 1 & & \\
+2 & 2 & 1 & \\
+1 & 1 & 2 & 1 \\
+\end{longtable}\normalsize
+
+The first construction works for every fixed \(0<p\le1\). The next one has appreciable arrival rates and a quantified cost penalty. Both allow service preemption and abandonment in service. All strict average-cost choices refer to stationary decisions.
+
+\subsection{A continuous family over routing probabilities}
+
+Let the server rates at stations 1 and 2 be \(u=2/(2-p)\) and one. Use abandonment rates \[b=\tfrac25(1-179p/1000+78p^2/1000),\qquad c=\tfrac25,\] and holding costs h and one. Put \[z=\frac1{1+c},\quad w=z+\frac{2p}{1+2c},\quad e=\frac{u-1}{1+b+c},\] \[h_0=\frac{u w-e(1+bz)-upz[1+e(1+c)]/(u+b)}
+{e+[1+e(1+c)]/(u+b)},\qquad h=h_0+\frac p{10000}.\] Choose positive arrival rates summing to at most \(10^{-8}p\). Use average cost or a positive discount at most \(10^{-8}p\).
+
+Here \(h_0\) is chosen for indifference at \((1,1)\) in the clearing problem. Indeed the values at \((0,1)\) and \((0,2)\) are z and \(z+2/(1+2c)\), and at \((1,0)\) the value is \((h+upz)/(u+b)\). Substituting in the two action equations at \((1,1)\) and equating them gives the displayed \(h_0\).
+
+\clearpage
+
+\subsection{A polynomial certificate}
+
+At a clearing state \((x,y)\) put \(D=bx+cy\) and \[P=hx+y+bx V(x-1,y)+cy V(x,y-1).\] With \(U_1,U_2\) as in Note 6, compute the value as the smaller available quantity among \[W_1=(P+uU_1)/(D+u),\qquad W_2=(P+U_2)/(D+1).\] The value is zero at the empty state. Use the displayed triangle as tentative minimizing actions, increasing the total first and then x. For each non-axis state set \(\sigma=-1\) for an entry of 1 and \(\sigma=1\) for an entry of 2. The sign claim is \[\sigma(W_1-W_2)/p>1/50000.\]
+
+The exact script tandem\_both.py cancels the rational functions after subtracting the right side, retaining denominators positive at zero. For each numerator and denominator of degree m with power coefficients \(a_j\) it checks positivity of all \[\sum_{j=0}^k a_j\binom{k}{j}/\binom{m}{j}\quad(0\le k\le m).\] These are the coefficients in the nonnegative Bernstein basis on \([0,1]\), so positivity proves the signs simultaneously. In the order \((1,1),(1,2),(2,1),(1,3),(2,2),(3,1)\) the numerator and denominator degrees agree and are \(5,11,16,13,21,27\). The same check gives \(b>1/3\) and \(p<h<2\). No subdivision is necessary. This proves the triangle by induction. A second program reconstructs indifference using two trial holding rates and takes the actual minimum in 6,012 exact comparisons.
+
+The generator difference \(u(U_1-V)-(U_2-V)\) is \((D+1)(W_1-W_2)\) if 1 wins, and \((D+u)(W_1-W_2)\) otherwise. Hence its magnitude exceeds \(p/50000\). The perturbation proof in Note 6 holds for unequal service rates by taking the minimum of the cost plus each generator. One can add self-transitions to the slower action to equalize event rates. Counts still have the same drift bound. The difference of the two action expressions changes by at most \(2u\) times the maximum value error at totals up to four. With \(b>1/3\), \(u\le2\) and \(h<2\) this is bounded by \[\frac{4\cdot2\cdot4\cdot4\cdot10^{-8}p}{(1/3)(1/3-10^{-8})}<\frac{p}{50000}.\] This proves both reversals for the same infinite queue. \(\square\)
+
+\clearpage
+
+\subsection{A busier system and the cost of a threshold}
+
+Now use unit service rates, arrival rate \(1/2\) at each station, \(p=1/4\), abandonment rates \((0.32,0.352)\) and holding rates \((1.15294,1)\). For average cost from empty the optimum is in \((1.37135423,1.37135426)\). Every deterministic stationary rule that misses any of the five choices along the bottom and left edges of the triangle loses more than \(1.1\cdot10^{-6}\) per unit time. This includes all one-threshold rules along either of these lines. For \(0<\alpha\le10^{-9}\) the loss is above \(9\cdot10^{-7}\) for the normalized discounted criterion \(\alpha V_\alpha(0)\). This is a small penalty. The main conclusion concerns structure.
+
+The argument uses eight action sets. Start with all non-idling choices. For each of the five states in turn, force the opposite action in that state alone. Finally check each rule that always gives priority to a particular station when available. The true optimal value in each restricted problem can be bounded separately. A stationary rule making a particular mistake is feasible in the corresponding restriction.
+
+\subsubsection{Bounding the full process}
+
+Take any scalar g and any bounded function H with \(H(0,0)=0\) supported on total count at most K. For an action set define the residual \[r(x,y)=1.15294x+y-g+\min_a Q^a H(x,y)\] with the actual infinite-state generators, including arrivals across the boundary. If \(d_j\) bounds the absolute residual at all states with total j, put \(m=25/8\) and \[B=\max_{j<K}d_j+\sum_{j\ge K}d_j m^j/j!.\] At each time from empty the total count is dominated by a Poisson variable of mean m, under any policy. This follows by keeping arrivals and removing customers only by a common abandonment clock of rate 0.32 per customer. The factorial moment bound gives \(P(N_t\ge j)\le m^j/j!\). Thus \(E|r|\le B\) uniformly.
+
+The generator inequality for any policy gives a cost lower bound. The stationary selector attaining the displayed minimum gives the upper bound. Integrate over time and divide by the horizon. The H term vanishes, so the optimum is within B of g. For discount the same proof with exponential weights bounds the normalized optimum within \(B+\alpha\|H\|_\infty\) of g. This uses a bounded test function. No assumption on the policy beyond the cutoff was used.
+
+\clearpage
+
+\subsection{Exact replay of the policy comparison}
+
+Each row below gives the proposed g for the indicated action restriction. The same values rounded to twelve decimal places resulted from two separate finite solves. They serve as inputs to the bound.
+
+\small\begin{longtable}[]{@{}lr@{}}
+\toprule\noalign{}
+Action restriction & g \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Free & 1.371354247822 \\
+Force 2 at \((1,1)\) & 1.371360557141 \\
+Force 1 at \((1,2)\) & 1.371367828196 \\
+Force 1 at \((2,1)\) & 1.371356524971 \\
+Force 2 at \((1,3)\) & 1.371355376902 \\
+Force 2 at \((3,1)\) & 1.371363217456 \\
+Always prioritize 1 & 1.371371571931 \\
+Always prioritize 2 & 1.371445109773 \\
+\end{longtable}\normalsize
+
+Use tandem\_bias.json for H and g. Entries are integers in units of \(10^{-12}\). Tables follow the row order above. Each begins with g followed by H in increasing total n and then increasing first count \(x=0,\ldots,n\). Set H to zero outside each stored table.
+
+The exact checker uses \(d_j=\max_{x+y=j}|r(x,y)|\) through \(K+1\). At \(j\ge K+2\), take \(d_j=2(j+1)\) since H is then zero at the state and all successors. The remaining series is bounded by twice its first term by the ratio test. The checker obtains the following simultaneous upper bounds across all eight problems.
+
+\small\begin{longtable}[]{@{}rrrr@{}}
+\toprule\noalign{}
+K & Interior error & Tail from K & \(\|H\|_\infty\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+25 & \(9\cdot10^{-12}\) & \(27\cdot10^{-12}\) & 80 \\
+29 & \(10\cdot10^{-12}\) & \(10^{-12}\) & 94 \\
+\end{longtable}\normalsize
+
+Subtracting the free upper bound from the restricted lower bounds gives the stated strict inequalities. In particular the average penalty of always prioritizing 1 is between \(17\,324\) and \(17\,325\) in units of \(10^{-9}\). For always prioritizing 2 it is between \(90\,861\) and \(90\,863\) in those units. These comparisons do not claim to find the best threshold policy. \(\square\)
+
+The program tandem\_policy.py proposes the tables by policy iteration, suppressing arrivals at its finite boundary. Only tandem\_check.py is needed for the proof with the archived tables. It restores the omitted transitions, including all boundary rows, and uses exact rational arithmetic. The model still permits abandonment during service. It needs separate validation before use for a real service system.
+
+\clearpage
+\section{Verification and context}
+
+\subsection{Tandem allocation}
+
+\href{https://github.com/JaredVogler2/Agentic_maths/tree/0d3b540585ed39c9ed768fdcc178bc8f352982e7/publication_scout/opportunities/PS-L024_tandem-abandonment-switching-curve}{PS-L024} provided numerical and truncated examples and discounted lifts for selected p. Note 6 adds analytic families and a regenerative bound covering the average criterion. Directly checked \href{https://doi.org/10.1017/S0269964822000213}{Zayas-Cabán and Cochran}, §§3, 4 and 5.1, including the informal switching question. The article permits abandonments in service and invokes non-idling in Proposition 4.1. Compare \href{https://scispace.com/papers/optimal-server-assignment-in-queues-with-flexible-servers-2cow7un5}{Andradóttir and Ayhan} on two flexible servers. The p=0 parallel-queue antecedent reported by PS-L024 is outside the main positive-routing claim. Note 6B adds two reversals in the same model, in both directions, with a performance certificate under appreciable arrivals. Compare \href{https://scispace.com/papers/dynamic-control-of-a-tandem-system-with-abandonments-1m58n8k2po}{Zayas-Cabán, Xie and Green}, \href{https://scispace.com/papers/a-novel-use-of-value-iteration-for-deriving-bounds-for-3fumc60xqr}{Ertiningsih et al.} and \href{https://scispace.com/papers/a-numerical-truncation-approximation-with-a-posteriori-error-tft5v8tqt74b}{Mahdian, Glynn and Liu}, screened by abstracts. Check the original policy class and prior finite approximation bounds before claiming novelty.
+
+\subsection{Replay}
+
+Run \textbf{python replay.py tandem} in the extracted folder. The code checks the specified examples. The proof and historical priority still need independent expert review. Recompute the clearing comparisons and the full-state residual bounds. The exact replay uses the saved tables. Regenerate proposals separately with tandem\_policy.py from a working copy.
+
+Besides the two families at 501 rational probabilities each, 6B checks all positive routing probabilities by coefficient signs and performs 6,012 rational comparisons. The two cutoffs yield compatible infinite-state cost bounds.
+
+\subsection{First independent check}
+
+Check the difference between a single action and a stationary decision. Challenge the tail estimate with the full transition rates, including arrivals beyond the finite table.
+
+\clearpage
+\begingroup\fontsize{12}{15.5}\selectfont\setlength{\parskip}{6pt}
+\section{Research record and replication}
+
+\textbf{Jared Vogler \quad / \quad Operations research and industrial engineering \quad / \quad Study 09}
+
+This working paper is part of a \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio}{collection of ten studies} open for independent review. The note numbers preserve the original research sequence. The portfolio numbers identify the studies in this release.
+
+\subsection{How to check the result}
+
+\begin{enumerate}
+\item Open the \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/tandem}{study page} and the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/tandem/validation.md}{validation record}. The latter distinguishes an illustrative calculation from the wider computational checks. The mathematical claims still require a proof audit.
+\item Download the \href{https://raw.githubusercontent.com/JaredVogler2/Agentic_maths/main/portfolio/tandem/study.zip}{standalone study archive} and extract it. In the study directory run \texttt{python quickcheck.py}. The example uses the Python standard library.
+\item For a full replay, install the versions in \texttt{requirements.txt} in a separate Python environment. Run \texttt{python replay.py tandem} with assertions enabled. The tests use temporary directories. Compare the output with the saved \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/tandem/evidence}{evidence}.
+\item Compare the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/tandem/SOURCES.md}{record of earlier work} with the latest versions of the cited results. Record the exact model assumptions, any failure case and the Git revision tested.
+\end{enumerate}
+
+\subsection{Contribution and disclosure}
+
+Jared Vogler reports initiating and directing this research program. He used OpenAI Codex to develop candidate arguments, write code, run checks and prepare the draft. Calculations made with different implementations in the same research session can share errors. No external human verification, novelty determination or peer review is claimed.
+
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/tandem/AUTHORSHIP.md}{contribution record} distinguishes this release from a future submission. A prospective academic lead would independently verify the work, assess its significance and coordinate the writing and publication process. The contributors would establish authorship from their actual work under the selected journal's requirements.
+
+\subsection{Referencing this version}
+
+Use the title on the first page, Jared Vogler's research program, the release date, the study number and the exact repository revision. Include the note and page for a particular claim. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/tandem/CITATION.cff}{citation file} records the accompanying research materials.
+
+\par\endgroup
+\end{document}

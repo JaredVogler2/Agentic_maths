@@ -1,0 +1,158 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo,amsmath,amssymb,booktabs,array,longtable,calc,xcolor,fancyhdr,titlesec,graphicx,etoolbox,enumitem,microtype}
+\usepackage[scaled=0.9]{helvet}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{17334C}
+\definecolor{teal}{HTML}{006B68}
+\definecolor{graytext}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdfauthor={Jared Vogler research program},pdftitle={Robustness of a component ranking}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{ink}VOGLER \quad / \quad RELIABILITY ENGINEERING}
+\rhead{\sffamily\small\color{teal}INDEPENDENT REVIEW REQUESTED}
+\lfoot{\sffamily\small\color{graytext}31 December 2026\quad / \quad AI-assisted draft}
+\rfoot{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\titleformat{\section}{\sffamily\bfseries\LARGE\color{ink}\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}\raggedright}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\normalsize\color{ink}\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1pt}{9pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlist{leftmargin=1.45em,topsep=3pt,itemsep=3pt,parsep=0pt}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}}
+\newcommand{\real}[1]{#1}
+\providecommand{\passthrough}[1]{#1}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\clubpenalty=7000\widowpenalty=7000\displaywidowpenalty=7000
+\begin{document}
+\section{How fragile is a component ranking?}
+\textbf{Supplement to Study 5, Note 7 \quad / \quad Jared Vogler research program}
+
+A linear system fails when $k$ consecutive components fail. Consider independent components with success probabilities $p_\ell$, and let $F(p)$ be system reliability. Birnbaum importance $I_\ell=\partial_\ell F$ measures the change in reliability on forcing component $\ell$ to work instead of fail. A ranking can reverse under a minute perturbation even when the preferred placement of two parts stays the same.
+
+\subsection{A proposed quantitative result}
+Take $k\ge33$ and the pair examined at the first failing length in Note 7,
+\[
+ m=k(k-1),\quad n=2m+7,\quad i=m+1,\quad j=m+3.
+\]
+The derivation here does not need minimality of the length. Write $G=I_i-I_j$, $p^*=(1/2,\ldots,1/2)$ and $\Delta=G(p^*)$. For a set $S$ of adjustable positions define
+\[
+ r_S=\inf\{\|p-p^*\|_\infty:p\in[0,1]^n,\ p_\ell=1/2\text{ off } S,\ G(p)\le0\}.
+\]
+The claim is $\Delta>0$ and, as $k\to\infty$,
+\[
+ \Delta\sim \frac{3\,2^{-k(k-1)}}{128\sqrt{\pi}\,k^{3/2}},
+ \qquad b_k=\frac{2^{-k(k-2)}}{512\sqrt{\pi}\,k^{5/2}}.
+\]
+Here are the three proposed equivalents and the first numerical case. Each radius measures the largest absolute change per adjustable probability at the nearest tie.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Adjustable positions & Equivalent for $r_S$ & Radius at $k=33$, rounded\\
+\midrule
+All positions & $b_k$ & $8.13599719\times10^{-317}$\\
+All except $i,j$ & $3b_k/2$ & $1.20102816\times10^{-316}$\\
+Only $i,j$ & $3b_k$ & $2.52215913\times10^{-316}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Why a ranking and a placement can disagree}
+Keep all remaining probabilities fair. By multilinearity write $F=c+u p_i+v p_j+Jp_ip_j$. Then $\Delta=u-v$ and
+\[
+ G(p)=\Delta+J(p_j-p_i),\qquad
+ F(p_i,p_j)-F(p_j,p_i)=\Delta(p_i-p_j).
+\]
+We will have $J<0$. At $k=33$ the gap is about $3.52342\times10^{-324}$. If $p_j-p_i$ exceeds $5.04432\times10^{-316}$, the higher marginal importance shifts to $j$. Yet swapping the better component from $j$ to $i$ still improves reliability by $\Delta(p_j-p_i)$. At a difference of $10^{-6}$ the gain is about $3.52\times10^{-330}$. The effect establishes a mathematical distinction. It gives no evidence of a useful physical gain.
+
+\clearpage
+\section{The magnitude of the fair-point gap}
+
+Write $R_L$ for survival on $L$ fair sites, with $R_0=1$. Forcing one site to work separates the two sides. Since $I_i=2\{\Pr(\text{survival}\mid i\text{ works})-R_n\}$ at the fair point,
+\[
+ \Delta=2(R_mR_{m+6}-R_{m+2}R_{m+4}). \tag{1}
+\]
+For $33\le k<128$ the supplied integer check verifies (1) is positive. It is negative at 32. The count $2^L R_L$ is
+\[
+ \sum_{s=0}^{\lfloor L/k\rfloor}(-1)^s
+ \sum_{d\in\{s,s-1\},\,0\le d\le L-ks}
+ \binom{L-ks}{d}2^{L-ks-d}.
+\]
+Indeed for $t$ working sites, exclude gaps with at least $k$ failed sites by inclusion and exclusion. The term before summing over $t$ is $(-1)^s\binom{t+1}{s}\binom{L-ks}{t}$. Split the first binomial by Pascal's identity and sum.
+
+\subsection{The leading term for large run lengths}
+Use \href{https://hexagonmath.org/pdf/2612.10494}{Ireland, Lemmas 5.1 and 5.3}. Set $x=2^{-k-1}$, let $\lambda$ be the larger root in $(0,1)$ of $\lambda^k(1-\lambda)=x$ and let $C$ be the leading coefficient there. The lemma gives
+\[
+ R_L=C\lambda^L-\sum_{s\ge1}x^s\phi_s(sk-L),\quad
+ \phi_s(y)=\binom{y+s-1}{s}-2\binom{y+s-2}{s-1}
+\]
+for $y\ge1$, with $\phi_s(y)=0$ otherwise. Take $L=m+a$, $a=0,2,4,6$. The first nonzero term is $s=k$. Put
+\[
+ A=\frac{x^k}{k}\binom{2k-2}{k-1},\quad
+ B_a=(1+a)\frac{\binom{2k-2-a}{k-1}}{\binom{2k-2}{k-1}},\quad
+ R_{m+a}=d\lambda^a+A(B_a+e_a),\quad d=C\lambda^m.
+\]
+The first term above follows by direct substitution in $\phi_k$. For $s=k+\ell$, $\ell\ge1$, use $|\phi_s(y)|\le\binom{y+s-1}{s}\le (3/2)^{y+s}2^s$. Since $\binom{2k-2}{k-1}\ge4^{k-1}/(2k-1)$,
+\[
+ |e_a|\le 8k^2(9/8)^k\frac{Q}{1-Q},\qquad Q=(3/2)(3/4)^k .
+\]
+This is below $10^{-4}$ at $k=128$ and decreases geometrically thereafter.
+
+For $k\ge128$, $1-2x<\lambda<1$ by substitution. Also $0.99<d<1$ since $R_m\ge1-m2^{-k}$, $A<10^{-8}$ and $B_0=1$. Each $B_a\le(1+a)2^{-a}$. Each of the six factors after 7 in $B_6$ is at least $122/249$. Thus
+\[
+ B_0+B_6-B_2-B_4\ge1+7(122/249)^6-3/4-5/16>0.03 .
+\]
+In $\Delta/(2Ad)$ the exact linear part is $b_6+\lambda^6b_0-\lambda^2 b_4-\lambda^4 b_2$, with $b_a=B_a+e_a$. Replacing the powers by one and the errors by zero costs at most $48x+4\cdot10^{-4}$. The remaining quadratic part has magnitude at most $8A/d$. This proves positivity. As $k$ grows the errors vanish, $d\to1$ and $B_a\to(1+a)2^{-a}$. The last display's left side tends to $3/64$. Therefore $\Delta\sim3A/32$. Stirling's formula yields the stated equivalent.
+
+\clearpage
+\section{Why different perturbations have different costs}
+
+\subsection{Joint importance near the two sites}
+All derivatives below are at $p^*$. A failure run starts at $a$ if $k$ failed bits begin there and either $a=1$ or its preceding bit works. Count every such start. At the fair point the sum of the individual start probabilities is $Nx$, with $N=n-k+2$. Two distinct starts are incompatible or use disjoint bits. By the first two union bounds,
+\[
+ F=1-\sum_a\Pr(\text{start at }a)+H,\qquad
+ 0\le H(p^*)\le E=N^2 x^2/2 .
+\]
+The residual $H$ is nonnegative on the entire cube and multilinear. At the fair point any mixed second derivative is an alternating sum over four nonnegative corner values whose sum is $4H(p^*)$. Hence its absolute value is at most $4E$.
+
+For $s=i$ or $j$ and any site $\ell$, set $h(d)=d-k+1$ for $1\le d\le k$ and zero otherwise. Then
+\[
+ \left|\partial_{s\ell}F-4x h(|s-\ell|)\right|\le4E. \tag{2}
+\]
+Indeed for $1\le d\le k$ the two sites are both failed in $k-d$ starts, and the earlier site is the preceding working site for exactly one start. Each mixed derivative has magnitude $4x$ before summation. Both central sites are far enough from the ends for these counts. The diagonal is zero. In particular $|J+4(k-3)x|\le4E$. We have $4E<4(k-3)x$ for $k\ge33$, using $N\le2k^2$ and the exponential decay of $x$.
+
+\subsection{Sensitivity outside the pair}
+Let $L_S=\sum_{\ell\in S}|\partial_\ell G(p^*)|$. Equation (2) approximates $L_S$ to absolute error at most $8nE$ by $4x$ times the sum of $|h(|i-\ell|)-h(|j-\ell|)|$ on $S$. The central site between $i$ and $j$ contributes zero. To the left, including $i$, sum $|h(d)-h(d+2)|$ from $d=0$ to $k$. The sum is $(k-3)+2(k-2)+1=3k-6$. The right side gives the same sum. Removing the two sites removes $2(k-3)$. Thus the respective coefficients for all, others and pair are $6k-12$, $4k-6$ and $2k-6$. In particular $8nE=o(kx)$.
+
+\par\smallskip\begin{minipage}{\linewidth}\centering\includegraphics[width=.99\linewidth]{sensitivity.pdf}\par\smallskip\small\raggedright
+At $k=33$ the two central spikes represent positions 1,057 and 1,059. They account for 32.26 percent of the sum of absolute derivatives. Most of the rest is spread across many neighboring positions. The right panel compares the three radii on page 1.
+\end{minipage}
+
+\clearpage
+\section{The distance to a tie and its verification}
+
+For a radius $r\le1/2$, the minimum of the linearization of $G$ over the allowed box is $\Delta-L_S r$. Each third derivative of $F$ has magnitude at most four, by differencing eight conditional probabilities. A repeated index gives zero. Taylor's formula therefore bounds the difference between the actual minimum and the linearized minimum by $4n^2r^2$. Since $n^2\Delta/L_S^2\to0$, taking $r=(1\pm\epsilon)\Delta/L_S$ for any fixed $0<\epsilon<1$ brackets the tie for large k. This proves $r_S\sim\Delta/L_S$ and all three equivalents. For the pair the linear formula is exact, giving $r_S=\Delta/(2|J|)$ when this is below $1/2$.
+
+\subsection{Numerical certificate and independent implementation}
+At $k=33$ the script \texttt{radius.py} uses exact rational $L_S,\Delta$ and verifies, with $\epsilon=10^{-280}$ and $r_\pm=(1\pm\epsilon)\Delta/L_S$,
+\[
+ L_Sr_-+4n^2 r_-^2<\Delta<L_Sr_+-4n^2r_+^2 .
+\]
+Consequently the relative bracket refers to the exact quotient, before rounding for display. It uses counts on blocks separated by one or two working sites. A second program, \texttt{run\_states.py}, counts surviving strings by the number of trailing failures. Its backwards pass checks the full gradient at $k=33,34,40,64$. For $k=33$ it also changes the allowed probabilities against the gradient by one part per million below and above the quotient. The changes are rounded down on a $10^{-380}$ mesh. At each transition the program rounds probabilities outwards. In all three cases the smaller change gives $G>3.5\cdot10^{-330}$ and the larger gives $G<-3.5\cdot10^{-330}$.
+
+\textbf{Check the count directly.} For $a<b$, define $U_a=R_{a-1}R_{n-a}$ and $U_{ab}=R_{a-1}R_{b-a-1}R_{n-b}$. These are survival probabilities with the indicated sites forced to work. By conditioning on the two independent fair bits,
+\[
+ \partial_{ab} F(p^*)=4\{U_{ab}-U_a-U_b+R_n\}.
+\]
+For example $J=-6.98491849\times10^{-9}$ to nine significant figures at $k=33$. Check also that moving $p_i$ and $p_j$ by precisely the same amount, with all other probabilities held fixed at $1/2$, preserves the gap exactly. A common error across \emph{all} positions is a different question.
+
+\subsection{What needs independent review}
+The series is due to \href{https://hexagonmath.org/pdf/2612.10494}{Ireland, §5}. Compare \href{https://scispace.com/papers/joint-structural-importance-in-consecutive-k-systems-q5szu2a2mv}{Chang and Chen} and \href{https://scispace.com/papers/joint-reliability-importance-in-linear-m-consecutive-k-out-24lfae5oed}{Eryilmaz} on joint importance, and \href{https://scispace.com/papers/component-ranking-by-birnbaum-importance-in-presence-of-1m877ao3qu}{Baraldi, Compare and Zio} on ranking uncertainty. Those comparisons used abstracts. Check the three radii, constants and scope against the full literature. This AI-generated supplement and its two programs come from the same Codex session. No independent human verification or priority is claimed. The research handoff terms in Study 5 apply.
+\end{document}

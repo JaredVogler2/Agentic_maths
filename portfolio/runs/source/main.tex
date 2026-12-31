@@ -1,0 +1,244 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo,amsmath,amssymb,booktabs,array,longtable,calc,xcolor,fancyhdr,titlesec,graphicx,etoolbox,enumitem,microtype}
+\usepackage[scaled=0.9]{helvet}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{17334C}
+\definecolor{teal}{HTML}{006B68}
+\definecolor{graytext}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdfauthor={Jared Vogler research program},pdftitle={Where does component importance first reverse?}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{ink}\hyperlink{section.1}{VOGLER \quad / \quad CONTENTS}}
+\rhead{\sffamily\small\color{teal}INDEPENDENT REVIEW REQUESTED}
+\lfoot{\sffamily\small\color{graytext}31 December 2026\quad / \quad AI-assisted draft}
+\rfoot{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\titleformat{\section}{\sffamily\bfseries\LARGE\color{ink}\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}\raggedright}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\normalsize\color{ink}\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1pt}{9pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlist{leftmargin=1.45em,topsep=3pt,itemsep=3pt,parsep=0pt}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}}
+\newcommand{\real}[1]{#1}
+\providecommand{\passthrough}[1]{#1}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\clubpenalty=7000\widowpenalty=7000\displaywidowpenalty=7000
+\begin{document}
+\begingroup\fontsize{12}{15.5}\selectfont\setlength{\parskip}{8pt}\section{Where does component importance first reverse?}
+
+\textbf{System reliability · Independent review requested by Jared Vogler}
+
+\href{https://hexagonmath.org/pdf/2612.10494}{Ireland, §7} asks where a ranking of consecutive-system components first fails. Existing tables identify small cases. The proposed proof determines the first failing block for every run length \(k\ge16\) and gives a closed form for the first system size for \(k\ge33\).
+
+\textbf{First witness.} For fair independent components the first reversal in the specified comparison occurs at \(n=2k(k-1)+7\). Use \(t=k-1\) and compare \(tk+1\) with \(tk+3\). The result uses the precise first-half convention in Note 7. A second argument distinguishes ranking under a fixed number of failures from ranking under a common failure probability.
+
+\textbf{First check.} At the ends of the admissible segment, verify the position restrictions and repeat the exact coefficient comparison. In the fourth block the two tests first fail at different k. The initial failure of the general conjecture is prior work.
+
+\subsection{Read the argument}
+
+Select a section below. Numbers identify notes in the research archive.
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+\item \hyperlink{section.2}{7. The exact first size of a component-importance reversal}
+\item \hyperlink{section.3}{7B. A placement order at every reliability and every fixed failure count}
+\item \hyperlink{section.4}{Verification and context}
+\item \hyperlink{section.5}{Research record and replication}
+\end{itemize}
+\par\medskip{\color{teal}\hrule height 0.5pt}\smallskip\subsection{Study materials}
+
+Jared Vogler initiated this research program and directed AI-assisted analysis and testing. Independent assessment of the proofs and prior work is open. See the \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/runs}{study page}, \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/runs/validation.md}{validation record} and \href{https://raw.githubusercontent.com/JaredVogler2/Agentic_maths/main/portfolio/runs/study.zip}{downloadable files} for the evidence and editable source.
+\par\endgroup
+\clearpage
+\section{7. The exact first size of a component-importance reversal}
+
+\textbf{Candidate theorem.} A linear system fails at a run of k consecutive failed components, with independent fair bits. Compare Birnbaum importance at \(tk+1\) with a later position i in the first half, \(t\ge2\). For every \(k\ge33\) the first length at which the later position can have weakly smaller importance is \[n=2k(k-1)+7.\] The inequality there is strict with \(t=k-1\), \(i=tk+3\). This holds for both \(i\le\lfloor n/2\rfloor\) and \(i\le\lceil n/2\rceil\). For \(16\le k<33\) the first t is still \(k-1\) with offsets tabulated in evidence/runs.csv. The finite data through 40 are prior work. The table below completes both conventions for smaller k. This would answer \href{https://hexagonmath.org/pdf/2612.10494}{Ireland, §7} on the first failing t for all \(k\ge16\) and sharpen it to the first length.
+
+\subsection{Product comparison}
+
+Let \(R_m\) be the probability of avoiding the run for m bits. Conditioning on a working bit splits the system, so importance is \(2(R_{i-1}R_{n-i}-R_n)\). Write \(m=tk\), \(i=m+1+d\), \(n=2m+1+d+s\). The center convention allows \(s\ge d\ge1\) and the floor convention requires \(s>d\). Test the sign of \[R_{m+d}R_{m+s}-R_m R_{m+s+d}.\]
+
+Set \(x=2^{-k-1}\). By conditioning on the initial run, \[\sum R_m z^m=(1-2xz^k)/(1-z+xz^{k+1}).\] Throughout take \(k\ge16\). On \(|z|=3/2\) the perturbation \(xz^{k+1}\) has modulus less than \(1/2\), so there is just one pole inside, at \(1/\lambda\), where \(1-2^{-k}<\lambda<1\). Indeed \(\lambda^k(1-\lambda)=x\) and the lower endpoint yields a larger value. The numerator does not cancel it. Denote its coefficient contribution by \(C\lambda^m\).
+
+Define \(E_r=C\lambda^m-\lambda^{-r}R_{m+r}\). Then \[E_r=\sum_{j\ge t+1} \frac{x^j}{j}\lambda^{-r}(K-j-1)\binom{K+j-2}{j-1},\qquad K=(j-t)k-r,\tag{3}\] with terms zero for \(K\le0\). Integrate the generating function times \(z^{-m-r-1}\) on that circle. The integral divided by \(2\pi i\) is \(R_{m+r}-C\lambda^{m+r}\). Expand geometrically in \(xz^{k+1}/(1-z)\), uniformly convergent. Expanding the remaining powers of \(1-z\) in \(1/z\) gives the coefficient at \(z^{-1}\) for \(j\ge1\) as \(x^j[-\binom{K+j-1}{j}+2\binom{K+j-2}{j-1}]\) for \(K\ge1\), zero otherwise. The zeroth term vanishes. This proves (3).
+
+\subsection{No earlier segment}
+
+For \(2\le t\le k-2\) consider a single summand without its positive prefactor. Write \(b=j-1\ge2\), \(H=(j-t)k\), \(h=H-b-2\ge0\). It is \(f_r=(h-r)P_r\) with \(P_r=\lambda^{-r}\binom{H-r+b-1}{b}\) until the cutoff \(r=H\), then zero. For \(r<H\) write \[q_r=P_{r+1}/P_r=(H-r-1)/[\lambda(H-r+b-1)].\] These ratios decrease and are below one since \((1-\lambda)(H+b)\le2^{-k}(k+1)b<b/10\). In particular \(f_0\ge f_d,f_s\).
+
+We show \(f_0+f_{s+d}\ge f_d+f_s\). Put \(\Delta_r=f_r-f_{r+1}\). Up to \(r=h-1\) the drops are positive and nonincreasing. Indeed for \(w=h-r\ge2\) the second difference divided by \(P_r\) is \[(w-2)(1-2q_r+q_r q_{r+1})+2(1-q_r).\] With \(N=H-r+b-1\), multiplication of the parenthesis by \(\lambda^2 N(N-1)\) yields \(b(b-1)-2(1-\lambda)b(N-1)+(1-\lambda)^2 N(N-1)>0\). For \(h\ge1\) the last such drop is \(P_{h-1}\). Subsequent drops are \(P_{h+1}\) at h, \((1/\lambda-1)P_{h+1}\) at \(h+1\), and nonpositive thereafter because \(q_r\le1/(2\lambda)<2/3\) for \(r\ge h+2\) until cutoff. Thus for \(d\le h\) compare the first d drops individually to those starting at s.
+
+For \(d>h\), both \(f_d,f_s\) are nonpositive. If \(s\ge h+2\) the sequence is nondecreasing from s onwards, giving the result. Otherwise \(d=s=h+1\) and \(f_{s+d}\ge f_{h+2}=f_{h+1}/\lambda>2f_{h+1}\). This covers \(h=0\) as well. Summation gives \(E_0+E_{s+d}\ge E_d+E_s\) and \(E_0>E_d,E_s\) (use a sufficiently large j for strictness). The normalized product difference equals \[R_m(E_0+E_{s+d}-E_d-E_s)+(E_0-E_d)(E_0-E_s)>0.\]
+
+\subsection{The first offending segment}
+
+Take \(t=k-1\). For \(k\ge256\) set \(A=x^k\binom{2k-2}{k-1}/k\). The leading term of \(-E_r/A\), \(0\le r\le6\), is \[(1+r)\lambda^{-r}\prod_{i=0}^{r-1}(k-1-i)/(2k-2-i).\] The remaining magnitude is below \(10^{-8}\). In detail, for \(j=k+l\), \(l\ge1\), bound the absolute binomial expression in (3), including division by j, by \(\binom{K+j}{j}\) using \(|K-j-1|/(K+j-1)\le1\). Bound this by \((3/2)^{K+j}2^j\) from the binomial theorem at \(1/2\). Use \(\binom{2k-2}{k-1}\ge4^{k-1}/(2k-1)\) and \(\lambda^{-r}<2\). Before the latter factor the resulting bound is \[8k^2(9/8)^k Q/(1-Q),\qquad Q=(3/2)(3/4)^k.\] It is below \(10^{-9}\) at 256 and decreases thereafter by the ratio test.
+
+Put \(b_r=-E_r/A\). Bound each product factor below by \((255-i)/(510-i)\) and above by \(1/2\), and \(\lambda^{-r}\) between 1 and \((1-2^{-256})^{-r}\). Exact rational substitution with the above error gives \(b_d+b_s-b_0-b_{s+d}>1/25\) for \(2\le d+s\le5\), \(1\le d\le s\), and less than \(-1/25\) for \((d,s)=(2,4)\). The normalized product difference divided by A has this linear expression times \(R_m\ge1-m2^{-k}>1/2\) plus \(A(b_d-b_0)(b_s-b_0)\), negligible since \(|b_r|<2\) and \(A<2^{-100}\). Hence the first failure has offset 7. Larger t cannot fit earlier.
+
+For \(16\le k<256\) scripts/runs.py checks the indicated segment by two integer formulas. The count \(2^mR_m\) starts at \(2^m\) for \(m<k\), then \(2^k-1\), then twice the preceding value minus the value \(k+1\) places back. The second formula expands the generating function at zero. The script scans increasing \(d+s\) through the first strict reversal, rejects any prior equality, and checks that every reported offset precedes the earliest possible next segment. \(\square\)
+
+\textbf{Interpretation.} These are exact ordering failures. The differences are extremely small. No material loss in a real design follows. See Ireland, Table 2, Theorem 1.3 and Lemma 2.2 for the central convention, prior failure results and a finite-window test. Check the original Yao §2.3.2 and journal versions before claiming a correction.
+\clearpage
+\subsection{First lengths for every run length}
+
+For fair bits, the table below gives the first n at which the comparison can fail, followed by a witnessing t and i. The center columns allow the middle position for odd n. The floor columns exclude it. The search requires \(t\ge2\) and \(i>tk+1\). It checks for equalities as well as strict reversals. Every displayed failure is strict.
+
+\small\begin{longtable}[]{@{}rrrrrrr@{}}
+\toprule\noalign{}
+k & Center n & t & i & Floor n & t & i \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+3 & 65 & 10 & 33 & 72 & 11 & 36 \\
+4 & 77 & 9 & 39 & 78 & 9 & 39 \\
+5 & 95 & 9 & 48 & 96 & 9 & 48 \\
+6 & 114 & 9 & 57 & 114 & 9 & 57 \\
+7 & 133 & 9 & 67 & 134 & 9 & 67 \\
+8 & 166 & 10 & 83 & 166 & 10 & 83 \\
+9 & 188 & 10 & 94 & 188 & 10 & 94 \\
+10 & 227 & 11 & 113 & 227 & 11 & 113 \\
+11 & 255 & 11 & 128 & 256 & 11 & 128 \\
+12 & 297 & 12 & 149 & 298 & 12 & 149 \\
+13 & 346 & 13 & 173 & 346 & 13 & 173 \\
+14 & 399 & 14 & 200 & 400 & 14 & 199 \\
+15 & 457 & 15 & 228 & 457 & 15 & 228 \\
+16 & 495 & 15 & 248 & 496 & 15 & 248 \\
+17 & 556 & 16 & 278 & 556 & 16 & 278 \\
+18 & 623 & 17 & 311 & 623 & 17 & 311 \\
+19 & 694 & 18 & 347 & 694 & 18 & 347 \\
+20 & 769 & 19 & 385 & 770 & 19 & 384 \\
+21 & 849 & 20 & 424 & 849 & 20 & 424 \\
+22 & 933 & 21 & 466 & 933 & 21 & 466 \\
+23 & 1020 & 22 & 510 & 1020 & 22 & 510 \\
+24 & 1112 & 23 & 556 & 1112 & 23 & 556 \\
+25 & 1208 & 24 & 604 & 1208 & 24 & 604 \\
+26 & 1308 & 25 & 654 & 1308 & 25 & 654 \\
+27 & 1412 & 26 & 705 & 1412 & 26 & 705 \\
+28 & 1519 & 27 & 760 & 1520 & 27 & 759 \\
+29 & 1631 & 28 & 816 & 1632 & 28 & 815 \\
+30 & 1747 & 29 & 874 & 1748 & 29 & 873 \\
+31 & 1867 & 30 & 934 & 1868 & 30 & 933 \\
+32 & 1991 & 31 & 996 & 1992 & 31 & 995 \\
+\end{longtable}\normalsize
+
+For \(k\ge33\) both columns continue with \((n,t,i)=(2k(k-1)+7,k-1,k(k-1)+3)\). The cases through 15 are exhaustive length-ordered searches by pre\_onset.py, using two exact word-count identities. Starting at 16 the earlier-segment argument above is needed. The finite data overlap earlier tabulations and are given for use and verification. For \(k=2\) there is no failure. Indeed \(2^mR_m=F_{m+2}\) with Fibonacci numbers \(F_0=0,F_1=1\), and the count difference equals \((-1)^m F_s F_d\) by the Fibonacci addition identity, positive for \(m=2t\).
+
+\clearpage
+
+\section{7B. A placement order at every reliability and every fixed failure count}
+
+\textbf{Candidate theorem.} Let \(k\ge2\). Put \(K=tk\) and compare component \(K+1\) with any component i satisfying \(K+1<i<n-K\). Write \(f_j(i)\) for the number of j-element failure sets that contain i and bring down the system. Let p be the common working probability, strictly between zero and one.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  For \(t=1,2,3\), we have \(f_j(i)\ge f_j(K+1)\) for every j, with strict inequality for some j. Thus i has strictly larger Birnbaum importance for every p.
+\item
+  For \(t=4\) the count statement holds for all n and i exactly when \(k\le9\). The strict importance statement holds for all n, i and p exactly when \(k\le11\).
+\end{enumerate}
+
+In particular, at \(k=10,11\) the order survives all common reliabilities even though the comparison can reverse at a fixed failure count. The first part answers the third-block and fixed-count questions in \href{https://hexagonmath.org/pdf/2612.10494}{Ireland, §7}. The first two probability cases and the comparison at \(i=3k+2\) are already in that paper\textquotesingle s Theorem 1.1. Ireland also gives a fourth-block failure at \(k=12\), \(p=1/40\).
+
+\subsection{From positions to polynomials}
+
+Let \(P_l(w)\) count length l words with no k consecutive failures, weighted by \(w^h\) for h working bits. The number of failing j-sets \textbf{excluding} i equals \(\binom{n-1}{j}\) minus the coefficient of \(w^{n-1-j}\) in \(P_{i-1}P_{n-i}\). Subtract from the common total of failing j-sets. Thus the difference of the two counts is the same coefficient in \[D=P_{K+s}P_{K+d}-P_K P_{K+s+d},\quad
+\{s,d\}=\{i-1-K,n-i-K\},\quad 1\le s\le d.\] The case \(j=n\) gives zero. At \(w=p/(1-p)\) the difference of importances is \((1-p)^{n-2}D(w)\), by conditioning on a working bit. For \(l\ge k\), \(P_l=w\sum_{b=1}^k P_{l-b}\) by the first working bit. As in Ireland\textquotesingle s Lemma 2.2 apply this in one argument of D at a time. It suffices to check \(s,d<k\). At a zero argument D vanishes. When extending to a larger argument there is always at least one strictly positive term at \(w>0\). Nonnegative coefficients also propagate.
+
+\subsection{A finite certificate for unbounded k}
+
+A polynomial of total degree at most r on triples of nonnegative integers is nonnegative if all its forward differences of total order at most r at zero are nonnegative. Indeed it is their sum weighted by \(\binom{x}{a}\binom{y}{b}\binom{z}{c}\), by three applications of Newton\textquotesingle s identity. All needed evaluations have \(x+y+z\le r\).
+
+\clearpage
+
+Use two substitutions that cover the window exactly, with \(x,y,z\ge0\) integers. \[\begin{array}{c|ccc}
+ & k & s & d\\ \hline
+0 & 2+2x+y+z&1+x&1+x+y\\
+1 & 3+2x+y+z&2+x+z&2+x+y+z
+\end{array}\] They amount to \(s+d\le k\) and \(s+d>k\). For fixed h write \[N(l,h)=[w^h]P_l=\sum_{j=0}^{\lfloor l/k\rfloor}(-1)^j\binom{h+1}{j}\binom{l-jk}{h}.\] This is inclusion-exclusion on the \(h+1\) gaps of failures. At \(l=K+s+d\) the upper limit is t or \(t+1\). On the equality boundary in region 0 the extra term vanishes because \(l-(t+1)k=0\) and \(t+1\ge2\). At the other lengths the limit is t. Thus \(D_h=[w^h]D\) is a polynomial of degree at most h under either substitution. For \(0\le h\le18\) apply the difference test directly to the convolution of the counts N. For each choice \(t=1,2,3\) and each region every difference passes, and \(D_{2t}\) has constant term 1.
+
+For higher h set \(q=1-p\), \(X=q^k\). The avoiding probability \(r_l=q^l P_l(p/q)\) equals \[\sum_{a=0}^{\lfloor l/k\rfloor}(-X)^a
+\left[\binom{l-ak}a p^a+\binom{l-ak}{a-1} p^{a-1}\right],\] omitting the second term at zero. This follows from the generating function \((1-Xz^k)/(1-z+pXz^{k+1})\), expanding in X. Write \(C_{ab}\) for the coefficients of \(X^a p^b\) in \(r_{K+s}r_{K+d}-r_K r_{K+s+d}\) treating X as formal. The same boundary convention applies, and the degree in \(x,y,z\) is at most b. Taking \(N_a=2K+s+d-ak\) gives \[D(w)=\sum_{a,b} C_{ab}w^b(1+w)^{N_a-b}.\] Each nonzero term has \(N_a\ge b\) from the original binomials. For \(0\le b\le a\le 2t+1\) the difference test gives \(C_{ab}\ge0\) except possibly \(A=C_{t+1,t}\le0\). With \(B=C_{t+1,t+1}\), \(N=N_{t+1}\), it also gives \[(N-t)A+(19-t)B\ge0\] using degree \(t+1\). As \(N>t\), for \(19\le h\le N\) the paired contribution to \(D_h\) is \[\binom{N-t}{h-t}\left(A+\frac{h-t}{N-t}B\right)\ge0.\] Above N it vanishes. This proves the first part by finite integer arithmetic.
+
+\clearpage
+
+\subsection{What changes in block four}
+
+For \(2\le k\le11\) compute the whole polynomial D using N for all 220 window pairs. Each has \(D_8>0\). Exactly four have any negative coefficient. In the order \((k,s,d)\) they are \[(10,7,7),\ (11,7,7),\ (11,7,8),\ (11,8,8).\] Their \(D_{10}\) are respectively \(-1190,-354074,-156219,-85869\). In each case \((1+20w)^7D\) has nonnegative coefficients. This proves the two positive assertions. An alternative check puts \(w=y/[10(1+y)]\) and \(w=(1+y)/10\) with \(y\ge0\) and clears denominators.
+
+For all larger k use \(s=d=\lfloor(2k+1)/3\rfloor\) and \(n=8k+2s+1\). This compares the center with \(4k+1\). On each residue class modulo three the lengths are affine in k and \(2s>k\) from 10 on. By the count formula, \(D_h\) now has degree at most h in k on each class. All eleven forward differences including order zero of \(-D_{10}\) with step three are positive at each of \(10,11,12\). Hence the fixed-count condition fails for every \(k\ge10\).
+
+Take \(w=2/(5k)\), so \(p=2/(5k+2)\). The degree-32 polynomial \[-(5k)^{32}-10^{11}\sum_{h=0}^{32}D_h 2^h(5k)^{32-h}\] has all 33 forward differences positive with step three at each of \(12,13,14\). Thus the truncated value of D is below \(-10^{-11}\) on every class from 12 on. Each product counts words of length less than \(10k\). The omitted absolute tail is at most \[2\sum_{h\ge33}4^h/h!\le 2\cdot4^{33}\cdot34/(33!\cdot30)<10^{-16}.\] This proves the probability reversal and finishes the certificate. \(\square\)
+
+\subsection{Reproducing the sign checks}
+
+The first script, run\_layers.py, uses alternating binomial sums. The second, run\_recheck.py, builds the word polynomials by the first working bit, and the formal polynomials by \(r_l=r_{l-1}-pX r_{l-k-1}\) for \(l>k\), starting with \(r_k=1-X\). It takes successive differences in all three coordinates. Both check 7,315 low-degree coefficients in each of six regions. Counts of strictly positive ones agree as follows, listing regions 0 and 1 in order.
+
+\small\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Block & Low degrees & Formal terms after sign change & Paired bound \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 865 and 6,532 & 5 and 15 & 5 and 9 \\
+2 & 6,598 and 7,145 & 41 and 87 & 14 and 19 \\
+3 & 6,888 and 7,083 & 160 and 313 & 28 and 33 \\
+\end{longtable}\normalsize
+
+The second computation also checks 139 comparisons by enumerating actual failed subsets and tests the fourth-block reversal by direct rational substitution for every k from 12 to 100. These are computer-assisted proofs awaiting an independent audit of both the reductions and code.
+
+\clearpage
+\section{Verification and context}
+
+\subsection{Consecutive systems}
+
+\href{https://github.com/JaredVogler2/Agentic_maths/tree/0d3b540585ed39c9ed768fdcc178bc8f352982e7/publication_scout/opportunities/PS-L032_birnbaum-importance-consecutive-k}{PS-L032} already proved a general failure claim internally and calculated exact finite thresholds through k=40. Note 7 proposes a uniform first-size theorem. See \href{https://scispace.com/papers/birnbaum-importance-patterns-and-their-applications-in-the-27k09od7g8}{Yao, 2011}, §2.3.2, \href{https://scispace.com/papers/the-structural-birnbaum-importance-of-consecutive-k-systems-wd0ro4qsuv}{Chang, Chen and Hwang, 2002}, and \href{https://doi.org/10.1080/0740817X.2011.566909}{Zhu, Yao and Kuo, 2012}. Those sources were screened via records or abstracts. \href{https://hexagonmath.org/pdf/2612.10494}{Dylan Ireland, 28 December 2026}, Table 2, Theorem 1.3, Lemma 2.2 and §7 were checked directly. That preprint states the failure result and explicitly asks whether the first failing t is \(k-1\) for all \(k\ge16\). The proposed contribution is a uniform answer and sharp length. Note 7B also answers the all-p question for block three and the fixed-failure-count question for Theorem 1.1. It extends the cited fourth-block example to two distinct sharp thresholds. Compare its window argument, the original segment restrictions and the h=0 case. Resolve any prior claims using the \href{https://scispace.com/papers/corrigenda-on-new-comparisons-in-birnbaum-importance-for-the-49423ojiyu}{corrigenda} alongside the \href{https://scispace.com/papers/new-comparisons-in-birnbaum-importance-for-the-consecutive-k-19jyarx6i8}{original}. \href{https://scispace.com/papers/which-coefficients-matter-most-consecutive-k-out-of-n-f-nti98jleps}{Dragoi and Beiu} treat reliability coefficients. Check the distinction from position-specific counts in full text. See also \href{https://scispace.com/papers/component-importance-for-linear-consecutive-k-out-of-n-and-m-5de32ck1zw}{Eryilmaz on component importance}.
+
+\subsection{Replay}
+
+Run \textbf{python replay.py runs} in the extracted folder. The code checks the specified examples. The proof and historical priority still need independent expert review. Use two integer formulas for onset, then two ways of computing the fixed-count polynomials and their finite differences.
+
+For k=16 through 255 the table has 240 rows. The first offset is 7 for k at least 33. A separate recurrence checks 595,300 earlier comparisons through k=40. For the all-reliability extension the two implementations agree on all six regions and four exceptional polynomials.
+
+\subsection{First independent check}
+
+Check Ireland §7 against the quantifiers. Recalculate the contour cutoff, the degree on the boundary s+d=k and the fourth-block remainder. Check one failure-set comparison by hand.
+
+\clearpage
+\begingroup\fontsize{12}{15.5}\selectfont\setlength{\parskip}{6pt}
+\section{Research record and replication}
+
+\textbf{Jared Vogler \quad / \quad Operations research and industrial engineering \quad / \quad Study 05}
+
+This working paper is part of a \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio}{collection of ten studies} open for independent review. The note numbers preserve the original research sequence. The portfolio numbers identify the studies in this release.
+
+\subsection{How to check the result}
+
+\begin{enumerate}
+\item Open the \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/runs}{study page} and the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/runs/validation.md}{validation record}. The latter distinguishes an illustrative calculation from the wider computational checks. The mathematical claims still require a proof audit.
+\item Download the \href{https://raw.githubusercontent.com/JaredVogler2/Agentic_maths/main/portfolio/runs/study.zip}{standalone study archive} and extract it. In the study directory run \texttt{python quickcheck.py}. The example uses the Python standard library.
+\item For a full replay, install the versions in \texttt{requirements.txt} in a separate Python environment. Run \texttt{python replay.py runs} with assertions enabled. The tests use temporary directories. Compare the output with the saved \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/runs/evidence}{evidence}.
+\item Compare the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/runs/SOURCES.md}{record of earlier work} with the latest versions of the cited results. Record the exact model assumptions, any failure case and the Git revision tested.
+\end{enumerate}
+See also the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/runs/supplement.pdf}{position sensitivity supplement}. Run \texttt{python sensitivity/verify.py} to check its calculations.
+\subsection{Contribution and disclosure}
+
+Jared Vogler reports initiating and directing this research program. He used OpenAI Codex to develop candidate arguments, write code, run checks and prepare the draft. Calculations made with different implementations in the same research session can share errors. No external human verification, novelty determination or peer review is claimed.
+
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/runs/AUTHORSHIP.md}{contribution record} distinguishes this release from a future submission. A prospective academic lead would independently verify the work, assess its significance and coordinate the writing and publication process. The contributors would establish authorship from their actual work under the selected journal's requirements.
+
+\subsection{Referencing this version}
+
+Use the title on the first page, Jared Vogler's research program, the release date, the study number and the exact repository revision. Include the note and page for a particular claim. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/runs/CITATION.cff}{citation file} records the accompanying research materials.
+
+\par\endgroup
+\end{document}

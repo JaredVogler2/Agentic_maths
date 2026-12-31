@@ -1,0 +1,254 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo,amsmath,amssymb,booktabs,array,longtable,calc,xcolor,fancyhdr,titlesec,graphicx,etoolbox,enumitem,microtype}
+\usepackage[scaled=0.9]{helvet}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{17334C}
+\definecolor{teal}{HTML}{006B68}
+\definecolor{graytext}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdfauthor={Jared Vogler research program},pdftitle={When is a simple scheduling rule exact?}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{ink}\hyperlink{section.1}{VOGLER \quad / \quad CONTENTS}}
+\rhead{\sffamily\small\color{teal}INDEPENDENT REVIEW REQUESTED}
+\lfoot{\sffamily\small\color{graytext}31 December 2026\quad / \quad AI-assisted draft}
+\rfoot{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\titleformat{\section}{\sffamily\bfseries\LARGE\color{ink}\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}\raggedright}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\normalsize\color{ink}\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1pt}{9pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlist{leftmargin=1.45em,topsep=3pt,itemsep=3pt,parsep=0pt}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}}
+\newcommand{\real}[1]{#1}
+\providecommand{\passthrough}[1]{#1}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\clubpenalty=7000\widowpenalty=7000\displaywidowpenalty=7000
+\begin{document}
+\begingroup\fontsize{12}{15.5}\selectfont\setlength{\parskip}{8pt}\section{When is a simple scheduling rule exact?}
+
+\textbf{Industrial scheduling · Independent review requested by Jared Vogler}
+
+A job begun at time t takes \(1+\alpha t\). On one machine, which sequence minimizes total completion time? Kubale and Ocetkiewicz proposed an end-filling rule. \href{https://www.discuss.wmie.uz.zgora.pl/di/pdfs/1119.pdf}{Gawiejnowicz, Kurc and Pankowska} gave an approximation scheme and raised the question of nonunit constants.
+
+\textbf{An exact family.} Put the largest multiplier \(1+\alpha\) first. If all multipliers are distinct and the rest form an arithmetic progression with minimum at least two, place them in decreasing order from the ends in the repeated pattern left, right, right, left. The proposed result proves optimality and uniqueness up to suffix reversal, for any positive step. In an irregular example the rule misses by one cost unit.
+
+\textbf{First check.} Examine the small-step exchange argument. Notes 17B and 17C treat approximation and unequal constants attached to positions. Confirm how those constants are assigned before interpreting the extension.
+
+\subsection{Read the argument}
+
+Select a section below. Numbers identify notes in the research archive.
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+\item \hyperlink{section.2}{17. An exact order for evenly spaced deterioration rates}
+\item \hyperlink{section.3}{17B. Approximation by normalized partial schedules}
+\item \hyperlink{section.4}{17C. Unequal constants fixed to positions}
+\item \hyperlink{section.5}{Verification and context}
+\item \hyperlink{section.6}{Research record and replication}
+\end{itemize}
+\par\medskip{\color{teal}\hrule height 0.5pt}\smallskip\subsection{Study materials}
+
+Jared Vogler initiated this research program and directed AI-assisted analysis and testing. Independent assessment of the proofs and prior work is open. See the \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/deterioration}{study page}, \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/deterioration/validation.md}{validation record} and \href{https://raw.githubusercontent.com/JaredVogler2/Agentic_maths/main/portfolio/deterioration/study.zip}{downloadable files} for the evidence and editable source.
+\par\endgroup
+\clearpage
+\section{17. An exact order for evenly spaced deterioration rates}
+
+\textbf{Candidate scheduling theorem.} On one machine let a job begun at time t take \(1+\alpha t\) with \(\alpha>0\). Minimize the sum of completion times, starting at zero, without release dates or preemption. Write \(a=1+\alpha\). Suppose all coefficients are distinct and after removing the largest the others form an arithmetic progression with minimum \(b\ge2\) and arbitrary step \(d>0\). Schedule the largest first. Take the remaining coefficients in decreasing order, filling the open positions from the left or right in the repeated pattern \[\text{left, right, right, left}.\] Stop when full. This order and its reversal after the first job are the only optimal orders. They agree when only one position remains.
+
+The order is generated in linear time after sorting. It agrees here with Kubale and Ocetkiewicz\textquotesingle s Algorithm P. The proposed result is its guarantee for this family, including arbitrarily small separations. For example, with coefficients 16 down to 2, the order \[16,\ 15,\ 12,\ 11,\ 8,\ 7,\ 4,\ 3,\ 2,\ 5,\ 6,\ 9,\ 10,\ 13,\ 14\] has objective \(1\,511\,666\,077\,882\). The multiplicative separation condition of their Theorem 1 does not apply. For instance at minimum deterioration rate one their condition would require each next larger rate to be at least twice the smaller rate plus one. Their alternative inequality on page 719 also fails for this example.
+
+\subsection{Two exchange tests}
+
+Idle time cannot help. Completion times satisfy \(C_j=1+a_j C_{j-1}\) with initial time zero. The first coefficient never enters a completion time. All the others do, with strictly positive effect. Thus the largest goes first. The objective is the number of jobs plus the sum of products over all nonempty contiguous blocks of the remaining word. It is unchanged by reversing that word. This and the V-shape property below are classical.
+
+For any word W write \(P(W)\) for the sum of its prefix products, including 1 for the empty product, and \(S(W)\) for the same sum over suffixes. Write the remaining word as \(LWR\) and put \(U=S(L)\), \(V=P(R)\). The original cost minus the cost after reversing W is \[(U-V)(P(W)-S(W)). \tag{D1}\] Only blocks crossing exactly one boundary change their total contribution. For \(W=aHb\) with endpoint coefficients a and b, the original cost minus that after exchanging just those endpoints is \[(a-b)(U P(H)-V S(H)).\tag{D2}\] Indeed only blocks containing exactly one of the endpoints need be counted.
+
+For adjacent coefficients H is empty in (D2). As the pair moves right, U increases strictly and V decreases strictly. Hence no ascent in an optimum can be followed by a descent. The word is V-shaped. In particular its largest remaining coefficient is at one end. If the two largest are at the same end rather than opposite ends, they are neighbors.
+\clearpage
+\subsection{Forcing two opposite ends}
+
+For a nonempty word of length m and product J put \(A=P(W)/J\), \(B=S(W)/J\) and \(I=B/A\). Thus A sums reciprocal products starting at the right, and B starting at the left, including the empty product. Both lie in \([1,2)\) since every coefficient is at least two. For the empty word put \(A=B=1\). For any nonempty word with largest coefficient x, \[ I\le\frac{1+1/2+\cdots+2^{-m}}{1+1/x+\cdots+x^{-m}}
+\le\frac{2(x-1)}{x}\le x/2. \tag{D3}\] The second inequality follows from the geometric sums and \(x\ge2\).
+
+Relabel left and right if necessary so \(U\ge V\). Write \(F=U/V\). If \(F\le x/2\), the largest two coefficients must occupy opposite ends of an optimal W. Otherwise, remove the largest x on its chosen side. The new exterior quantity on that side is at least \(1+xV>2U\). The second largest is now at this end and the opposite end is smaller. Test (D2) exchanges them profitably, because both \(P(H)/S(H)\) and its reciprocal are less than two. With two slots the split is automatic.
+
+\subsection{Why the larger job goes on the smaller side}
+
+Suppose W consists of m consecutive terms from b to \(x=b+(m-1)d\). At the beginning of each intended pair we will have \[ 1\le F\le (x+2d)/(x+d). \tag{D4}\] Initially \(F=1\). For \(m\ge3\), (D4) implies \(F\le x/2\) since \(x\ge2+2d\). Thus x and \(y=x-d\) occupy opposite ends.
+
+Assume \(U>V\) and x is placed on the left, the side with the larger exterior quantity. For \(m=2\) this contradicts (D2). For \(m\ge3\), (D1) requires \(I(W)\ge1\). Write \(W=xHy\). Since \(P(W)-S(W)=x P(H)-y S(H)\), we get \(I(H)\ge x/y>1\), impossible for singleton H. Upon stripping the pair, the new exterior ratio is \[F'=\frac{xU+1}{yV+1}\le(x/y)F\le 1+2(x/y-1)\le 1+2(I(H)-1).\] It is greater than one. The middle inequality follows by expanding (D4). The largest two of H again occupy opposite ends. This is automatic for length two. At length at least three we have \(x\ge2+4d\) and \[F'-1\le d(2x+d)/[(x+d)(x-d)]\le d\le (x-2d)/2-1.\] So the split test applies.
+
+We now have an inner word with largest element X, two largest elements at opposite ends, and the following three properties in the original orientation, \[ I\ge\frac{X+2d}{X+d},\qquad 1\le F\le1+2(I-1),\qquad X\ge2. \tag{D5}\] We show this is impossible.
+
+\clearpage
+
+\subsection{Propagation inward}
+
+Suppose at least six terms remain, and put \(Y=X-d\). Let the left and right ends be a and c in either order from \(\{X,Y\}\). Primes denote the inner word after both are taken away. From the reciprocal sums, \[I=1+\omega\left(\frac ca I'-1\right),\qquad
+\omega=\frac{A'}{c(1+1/J)+A'}<\frac2{c+2}\le\frac12.\] Indeed \(A=1+A'/c+1/J\) and \(B=1+B'/a+1/J\). If \(a=X\) then \(I'>X/Y\). For \(a=Y\) use (D5) to get \[ I'\ge\frac YX\left(1+\frac{(X+2)d}{2(X+d)}\right)\ge X/Y.\] The last step needs \((X-d)^2(X+2)\ge2(X+d)(2X-d)\). Putting \(X=2+5d+h\), \(h\ge0\), the difference is \[ h^3+(13d+4)h^2+(56d^2+26d+4)h+80d^3+36d^2.\] This gives the first part of (D5) at the new maximum \(X-2d\). Since \(I'>1\), (D1) at the inner word requires \(aU+1\ge cV+1\). Consequently \[1\le F'=\frac{aU+1}{cV+1}\le\frac ac F
+\le\frac ac(1+2(I-1))\le I'.\] Now (D3) implies the inner pair must split. All the properties propagate.
+
+At lengths 2 through 5, direct polynomial expansion rules out (D5). Generate each V-shaped word with its two largest entries at opposite ends. In each case \[\frac{(X+2d)P(W)-(X+d)S(W)}{d}\] is a polynomial with nonnegative coefficients in \(b-2,d\). The minimum constant terms at the four lengths are respectively \(5,9,13,9\) across \(2,2,4,8\) words. A short exact check is in deterioration.py. Thus \(I<(X+2d)/(X+d)\). The contradiction proves that x must go on the smaller side.
+
+When exterior quantities agree either orientation gives the same cost by reversal. After placing x on the smaller side, the order of the exterior quantities strictly reverses because \((x+2d)/(x+d)<x/y\). The new larger-to-smaller ratio is at most \(x/y\), precisely (D4) for the next maximum \(x-2d\). Only the first pair admits a choice. Repeating proves the theorem. \(\square\)
+
+\subsubsection{Verification and scope}
+
+Direct completion-time recursion at four rational parameter settings tests 1,636,440 unrestricted permutations through nine jobs and 1,048,572 V candidates modulo reversal through twenty jobs. A separate computation checks 3,000 block identities. The arithmetic progression condition matters. With coefficients \((14,13,12,11,10,3,2)\) the same exterior rule gives \((14,13,10,3,2,11,12)\) at 122,850 while \((14,13,11,2,3,10,12)\) costs 122,849. This does not settle the general complexity question.
+
+\clearpage
+
+\section{17B. Approximation by normalized partial schedules}
+
+\textbf{Candidate algorithms.} Keep the job model of Note 17 but allow arbitrary rational coefficients above one, including ties. Write n for the number left \textbf{after} fixing the initial job and \(0<\epsilon\le1\). A fully polynomial-time approximation scheme (FPTAS) already exists. Gawiejnowicz, Kurc and Pankowska (2010), Theorem 3, analyze trimming in four coordinates. We propose two smaller bounds.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  A simple forward calculation needs \(O(n^3\epsilon^{-2}\log^2(n+1))\) candidate updates. Its two bin indices need no bound on the largest coefficient or on the smallest positive deterioration rate.
+\item
+  A balanced tree of interval maps has a candidate count at most \(O(n B^{12})\) with \(B=O(\epsilon^{-1}\log(n+1)\log^2((n+1)/\epsilon))\). This is near-linear in n at fixed accuracy, with a large power of inverse accuracy. It is a theoretical bound. Both algorithms return an actual order.
+\end{enumerate}
+
+\subsection{A two-coordinate calculation}
+
+For a partial word let J be its product, P and S the sums in Note 17, and L the sum of nonempty contiguous products. Use \(u=P/J\), \(v=S/J\), \(c=L/J\). Begin at \((1,1,0)\). Insert coefficients x in nondecreasing order at either end, which enumerates all V-shaped possibilities including ties. At step i the product \(J_i\) is fixed. For \(d_i=1/x\) and \(p_i=1/J_i\), the exact updates are \[
+\begin{aligned}
+\text{left: }&(u+p_i,\ 1+d_i v,\ u+d_i c),\\
+\text{right: }&(1+d_i u,\ v+p_i,\ v+d_i c).
+\end{aligned}\] All coefficients are nonnegative and \(1\le u,v\le n+1\) by reciprocal sums. Set \(m=\lceil2n/\epsilon\rceil\). Split each dyadic interval \([2^j,2^{j+1})\) into m equal parts. For each pair of bins for u and v retain an exact state of smallest c.
+
+Two numbers in one bin differ by a factor at most \(1+1/m\). Any optimal partial path is represented after i stages within factor \((1+1/m)^i\) from above in every coordinate. This follows by induction since each update preserves a multiplicative upper bound, and removal within a bin costs at most one factor. Reversal may be used to store \(u\le v\) if left and right choices remain available. Apply the comparison to the remaining decisions reflected when necessary. At termination \(cJ_n+n+1\) is the cost, so the factor is at most \(e^{\epsilon/2}\le1+\epsilon\).
+
+\clearpage
+
+\subsection{Computing a certificate for one input}
+
+There are \(O(m^2\log^2(n+1))\) retained states per stage. Use an array of bin pairs or a dictionary. The bound counts updates, excluding bit costs and sorting. All exact states have polynomial bit length by taking products of the input denominators. A path can be retained by back pointers or as a bit mask.
+
+Within each bin compare the retained coordinates against \textbf{each} removed state in that orientation. Take the larger of one and the maximum retained-to-removed ratio for u or v over the whole stage. Multiply these factors over the stages to give an observed bound R that replaces \((1+1/m)^n\) in the proof. If the terminal cost is C, then \(C/R\) is a certified lower bound. Any cheaper feasible solution, for example Algorithm P, can replace C in the reported upper bound. This does not require a claim that either rule usually wins.
+
+For example, from the extracted folder run
+
+\begin{verbatim}
+python scripts/schedule_trim.py 14 13 12 11 10 3 2 --epsilon 1/100
+\end{verbatim}
+
+Include the initial job and use \(1+\alpha\), with integer, decimal or fraction input. The result is 122,849 with a lower bound \(13769038769/112093\). Enumeration separately certifies optimality. The program keeps the better of the two-key calculation and Algorithm P for user inputs.
+
+\subsubsection{Why compressing individual decisions can still be costly}
+
+For 66 small suffix lists and three tolerances, the two-key calculation missed optimality 62 times in 198 comparisons, but the largest cost ratio was \(243347/241555\). Reversing partial words can change which representative survives a tie. The version using reflection differed from the other in ten objective values. Both respected their individual bounds. The calculation on one 120-coefficient suffix at tolerance 0.1 used 215,680 cells at its largest layer. Its bound rounded up to 1.023468. The greedy baseline was slightly better on that input. These are synthetic tests.
+
+\subsection{A balanced composition tree}
+
+Assume \(n\ge2\). Each contiguous stretch of decisions acts on the same normalized coordinates by \[u'=a u+b,\qquad v'=c v+d,\qquad
+W'=gW+e u+f v+h,\] writing W for normalized cost to free the letter c. The interval map is the product of nonnegative four-by-four matrices on \((u,v,W,1)\). Here \(a,c,g\le1\) and g is independent of the decisions. Every entry is at most \(N^2\), \(N=n+1\). This follows by the single-step updates, which add at most one to u or v, and at most the larger of the two to W. Apply this estimate to the unit columns, with the last coordinate either zero or one.
+
+\clearpage
+
+\subsection{Why many disjoint replacements cost little}
+
+Pair neighboring leaves, passing the last one unchanged at odd levels. At each node form all products from its two lists, applying the earlier map first. Set \[D=\lceil\log_2 n\rceil,\quad M=\lceil\log_2(10^5 N^9/\epsilon)\rceil,
+\quad \rho=2^{-M},\quad m=\lceil64D(M+1)/\epsilon\rceil,\quad\delta=1/m.\] Store dyadic approximations rounded down with mesh \(\eta=2^{-M-\lceil\log_2(128N^6)\rceil}\). Round each reciprocal down. For \(p_i\) round each product of the preceding approximation and the new rounded reciprocal down. Compose maps with their stored entries and round each resulting entry down. Each retained map refers to a concrete sequence of decisions.
+
+\textbf{Precision.} Every stored entry is below or equal to its true value and within \(\rho\). A leaf error is at most \((2n+1)\eta\), by telescoping the recurrence for \(p_i\) with both factors bounded by one. For a fixed represented sequence, insert all rounding errors in construction order. Each error at a node is propagated between two other partial products with entries at most \(N^2\). One entry therefore changes by at most \(16N^4(2n+1)\eta\) per node. There are fewer than \(2n\) nodes. These bounds also hold when a surrounding product has already been rounded down, by monotonicity. The mesh gives the claim.
+
+\textbf{Trimming.} Form bin keys for \(a,b,c,d,e,f\) using the stored values. Put values up to \(\rho\) into a single bin and use m equal parts per dyadic interval otherwise. For a and c above \(1/2\) use the distance from one instead, with separate keys for the two halves. Retain the map of smallest stored h in each cell. For a true off-diagonal entry x and the corresponding entry y after replacement we have \[y\le (1+\delta)x+2\rho.\] This holds for h by selection. For \(a,c\) we have \[y\le x(1+2\delta(1-x))+3\rho.\] Indeed on the lower half the bin error is at most \(\delta x+\rho\) before rounding errors, and on the upper half at most \(\delta(1-x)+2\rho\). More explicitly the stored lower-half case has stored \(\tilde x\le1/2\) and \(\tilde y\le\tilde x+\delta\tilde x+\rho\). On the upper half use \(1-\tilde x\le1-x+\rho\). Equivalently apply the inequality first to stored values, using the monotonicity of \(z(1+2\delta(1-z))\) on \([0,1]\), then allow the mesh error.
+
+\clearpage
+
+\subsection{Error over a whole level}
+
+Replace disjoint blocks in a complete schedule simultaneously at a tree level. For a product P of any of the a or c entries along that level, the new product is at most \[e^{2\delta M}P+(3n+2)\rho.\] To see this, truncate each y down to \(\min\{y,x(1+2\delta(1-x))\}\). Truncation loses at most \(3n\rho\) in the product since all factors are at most one. For \(P>0\) the truncated product is at most \[P\exp(2\delta\textstyle\sum(1-x))\le P^{1-2\delta}.\] For \(P\ge\rho\) this gives the stated factor since \(\log(1/\rho)\le M\). Below \(\rho\) it gives at most \(2\rho\). Zero is immediate.
+
+Expand the final W from \((1,1,0,1)\) along the list of blocks. A term enters W from the constant column via h or from u or v via e or f. In the latter case it starts at one or at a single earlier b or d. Once in W the term uses only the fixed g entries. Hence at most \(4N^2\) terms occur, each with at most two off-diagonal factors and one product P of variable diagonal entries. This is why the number of entries in a level does not multiply the relative error.
+
+For each term, truncating the off-diagonal factors to their relative bounds loses at most \(4\rho N^2\) since each is at most \(N^2\). Truncating the diagonal product to its relative bound loses at most \((3n+2)\rho N^4\). The combined loss is at most \(10\rho N^5\) per term, and the multiplicative factor on the rest is at most \(e^{(2M+2)\delta}\). Thus for one level \[W_{\rm new}\le e^{\epsilon/(32D)}W_{\rm old}+40\rho N^7.\] Every full schedule has \(W\ge1\) from its full product. The additive term is smaller than \(\epsilon/(64D)\), so each level costs at most \(e^{\epsilon/(16D)}\). Start with an optimum and apply these replacements upwards, obtaining a surviving root schedule. Choosing a minimum stored \(e+f+h\) there adds at most \(3\rho\). The resulting ratio is at most \(e^{\epsilon/16}+3\rho\le1+\epsilon\). The additive job count in the original objective only improves this bound. \(\square\)
+
+\clearpage
+
+\subsection{Complexity and checks}
+
+Each of the six keys has \(B=O(m(M+\log N))\) possible bins. At most \(B^6\) maps per list give at most \(B^{12}\) candidates per internal node. With sorting for grouping, the work per candidate has polynomial dependence on \(\log(N/\epsilon)\), since every operation in the tree uses a constant number of dyadic values with that many bits. The tree therefore needs near-linear work in n at fixed accuracy after sorting and initial reciprocal conversion. Input bit lengths still matter for preprocessing. Record child pointers for reconstruction. The reference implementation uses masks for convenience. The high exponent makes the tree unsuitable as a blanket recommendation for large instances.
+
+The dyadic checker in schedule\_tree.py compares against enumeration of V-shaped schedules with the original objective. It handles 52 lists of length 2 through 14, including coefficients close to one and an upper extreme of \(10^{120}\). It tested 65,472 products and 11,054 collisions of different stored maps. Twelve results were suboptimal, each by less than one part in a billion for this sample at tolerance 0.1. The result concerns an approximation guarantee. No average advantage over Algorithm P is claimed.
+
+\section{17C. Unequal constants fixed to positions}
+
+\textbf{A partial extension.} Gawiejnowicz, Kurc and Pankowska (2010), §5, ask about constants different from one. Interpret them as \textbf{fixed to slots}. With rational \(b_0,\dots,b_n>0\) and \(w_0,\dots,w_n>0\), put \[Z_0=b_0,\quad Z_i=a_{\pi(i)}Z_{i-1}+b_i,\qquad
+\min_\pi\sum_{i=0}^n w_i Z_i,\] permuting the n rational multipliers above one. An FPTAS exists when the number of strict rises of \(b_i/w_i\) for \(1\le i<n\) is bounded by a fixed constant. This includes arbitrary nonincreasing internal constants with unit weights and any endpoints. Job-specific intercepts traveling with their multipliers would give a different problem.
+
+\subsection{Why a limited number of V-shaped pieces suffices}
+
+For neighboring multipliers x,y at slots i and \(i+1\), the original cost minus the swapped cost is \[(x-y)(w_i Z_{i-1}-b_i V_{i+1}),\qquad
+V_n=w_n,\quad V_j=w_j+a_{\pi(j+1)}V_{j+1}.\] This follows by differencing the next two states and propagating the difference. In the given order, \(Z_{i-1}\) increases strictly and \(V_{i+1}\) decreases strictly as i advances. Cut just after every i with \(b_{i+1}/w_{i+1}>b_i/w_i\) among \(1\le i\le n-2\). Within each of the resulting r pieces, \(Z_{i-1}-(b_i/w_i)V_{i+1}\) increases on the internal comparisons. Thus in an optimum a strict ascent cannot precede a strict descent within one piece. The conclusion holds with ties.
+
+\clearpage
+
+\subsection{Dynamic programming for slots}
+
+Read the multipliers in nondecreasing order. Choose a piece and an empty slot adjacent to its occupied interval, or any slot if that piece is empty. This generates every order that is V-shaped within each piece, by starting at a minimum. Arbitrary tie orders among equal coefficients do not matter. A partial state records each occupied interval and its four numbers \((A,B,C,D)\) expressing \[Z_{\rm out}=A Z_{\rm in}+B,\qquad
+\text{cost within interval}=C Z_{\rm in}+D.\] An empty piece has \((1,0,0,0)\), a singleton at i with multiplier x has \((x,b_i,w_i x,w_i b_i)\). For consecutive intervals with the second tuple denoted by primes, concatenation gives \[(A'A,\ A' B+B',\ C+C'A,\ D+C' B+D').\] This rule is applied only to genuinely adjacent occupied slots. At termination concatenate the complete pieces, evaluate at \(b_0\) and add \(w_0 b_0\).
+
+With \(m=\lceil 2nr/\epsilon\rceil\), keep one exact state per choice of intervals and bins for the \(4r\) numbers, using m subdivisions per dyadic interval and a separate zero bin. For a particular sequence of choices through step i there is a retained state with identical occupied slots and entries bounded above by the corresponding exact entries times \((1+1/m)^i\). Indeed extension attaches an exact singleton, making the update a nonnegative affine map of the existing entries. Within each bin the extra factor is at most \(1+1/m\). The intervals determine all future admissible choices.
+
+At termination each term of the concatenation uses at most one entry per piece, by multiplication of the upper or lower triangular affine matrices. Hence the final factor is at most \((1+1/m)^{nr}\le1+\epsilon\). For total binary input length L, a positive entry is a sum of at most \((n+1)^2\) products of input numbers with each factor occurrence used at most once per product. Thus the occupied dyadic exponents lie within \(O(L+\log(n+1))\) of zero and all rational entries have polynomial encoding length. There are \(O((n+1)^{2r})\) interval choices and \(O((m(L+\log(n+1)))^{4r})\) bin choices per interval list. This proves the claimed polynomial bound for fixed r. It does not give a polynomial bound for arbitrarily many rises. \(\square\)
+
+\textbf{A necessary distinction.} For multipliers \((2,3,4)\), unit weights and \(b=(10,1,100,10)\), the unique optimum is \((3,4,2)\) at 723, and the best globally V-shaped choice costs 730. A single rise can invalidate a global V rule. In 60 small experiments schedule\_slots.py checked 70,920 permutations. It found no violation of the piecewise structure at optimality. At tolerance 0.25 all 60 computed values met the bound, with 25 above the optimum.
+
+\clearpage
+\section{Verification and context}
+
+\subsection{Deteriorating jobs}
+
+\href{https://github.com/JaredVogler2/Agentic_maths/blob/0d3b540585ed39c9ed768fdcc178bc8f352982e7/publication_scout/RAW_LEADS.md}{PS-L017} is a lead in the source index. \href{https://doi.org/10.1287/opre.39.6.979}{Mosheiov} is the classic reference. Compare \href{https://d-nb.info/1217407707/34}{Gawiejnowicz and Kurc}, Example 2 and Properties 1--3, \href{https://link.springer.com/article/10.1007/s10951-020-00662-7}{publisher version}, and \href{https://matwbn.icm.edu.pl/ksiazki/cc/cc38/cc38311.pdf}{Kubale and Ocetkiewicz}, Algorithm P, Theorem 1 and p. 719. The placement rule is prior work. Note 17 adds a proof for the arithmetic family at any step and uniqueness up to reversing the suffix. Check Polish-language schedule analyses and equivalent recursions for optimal products. This does not resolve the unrestricted complexity question.
+
+\textbf{Approximation is established prior work.} \href{https://www.discuss.wmie.uz.zgora.pl/di/pdfs/1119.pdf}{Gawiejnowicz, Kurc and Pankowska, 2010}, §§3--5 and Theorem 3, give a four-coordinate FPTAS. The related \href{https://doi.org/10.1016/j.ejor.2009.07.025}{Ocetkiewicz paper} is discussed by Gawiejnowicz and Kurc for rates bounded away from zero. Check \href{https://scispace.com/papers/when-does-a-dynamic-programming-formulation-guarantee-the-n6zegmekqu}{Woeginger} and \href{https://doi.org/10.1504/ijps.2012.050127}{Kovalyov and Kubiak} for generic schemes. Notes 17B and 17C propose smaller state bounds, a balanced composition algorithm and a partial answer to the 2010 question about nonunit constants. Compare any unpublished improvements and the exact interpretation of the variable constants before claiming priority.
+
+\subsection{Replay}
+
+Run \textbf{python replay.py deterioration} in the extracted folder. The code checks the specified examples. The proof and historical priority still need independent expert review. Compare all permutations at small sizes and V-shaped schedules at larger sizes.
+
+The exact checks cover 1,636,440 permutations and 1,048,572 V-shaped orders modulo reflection. On an irregular sequence Algorithm P costs 122,850 against 122,849. The two-key, tree and slot tests cover 198, 52 and 60 comparisons. All satisfy the proposed bounds, including 62, 12 and 25 suboptimal outputs respectively.
+
+\subsection{First independent check}
+
+Check the small-step proof, the effect of trimming many blocks at once and the interpretation of the unequal constants in the 2010 question.
+
+\clearpage
+\begingroup\fontsize{12}{15.5}\selectfont\setlength{\parskip}{6pt}
+\section{Research record and replication}
+
+\textbf{Jared Vogler \quad / \quad Operations research and industrial engineering \quad / \quad Study 06}
+
+This working paper is part of a \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio}{collection of ten studies} open for independent review. The note numbers preserve the original research sequence. The portfolio numbers identify the studies in this release.
+
+\subsection{How to check the result}
+
+\begin{enumerate}
+\item Open the \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/deterioration}{study page} and the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/deterioration/validation.md}{validation record}. The latter distinguishes an illustrative calculation from the wider computational checks. The mathematical claims still require a proof audit.
+\item Download the \href{https://raw.githubusercontent.com/JaredVogler2/Agentic_maths/main/portfolio/deterioration/study.zip}{standalone study archive} and extract it. In the study directory run \texttt{python quickcheck.py}. The example uses the Python standard library.
+\item For a full replay, install the versions in \texttt{requirements.txt} in a separate Python environment. Run \texttt{python replay.py deterioration} with assertions enabled. The tests use temporary directories. Compare the output with the saved \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/deterioration/evidence}{evidence}.
+\item Compare the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/deterioration/SOURCES.md}{record of earlier work} with the latest versions of the cited results. Record the exact model assumptions, any failure case and the Git revision tested.
+\end{enumerate}
+
+\subsection{Contribution and disclosure}
+
+Jared Vogler reports initiating and directing this research program. He used OpenAI Codex to develop candidate arguments, write code, run checks and prepare the draft. Calculations made with different implementations in the same research session can share errors. No external human verification, novelty determination or peer review is claimed.
+
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/deterioration/AUTHORSHIP.md}{contribution record} distinguishes this release from a future submission. A prospective academic lead would independently verify the work, assess its significance and coordinate the writing and publication process. The contributors would establish authorship from their actual work under the selected journal's requirements.
+
+\subsection{Referencing this version}
+
+Use the title on the first page, Jared Vogler's research program, the release date, the study number and the exact repository revision. Include the note and page for a particular claim. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/deterioration/CITATION.cff}{citation file} records the accompanying research materials.
+
+\par\endgroup
+\end{document}

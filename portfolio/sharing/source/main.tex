@@ -1,0 +1,371 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo,amsmath,amssymb,booktabs,array,longtable,calc,xcolor,fancyhdr,titlesec,graphicx,etoolbox,enumitem,microtype}
+\usepackage[scaled=0.9]{helvet}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{17334C}
+\definecolor{teal}{HTML}{006B68}
+\definecolor{graytext}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdfauthor={Jared Vogler research program},pdftitle={What does strict priority cost in integer weights?}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{ink}\hyperlink{section.1}{VOGLER \quad / \quad CONTENTS}}
+\rhead{\sffamily\small\color{teal}INDEPENDENT REVIEW REQUESTED}
+\lfoot{\sffamily\small\color{graytext}31 December 2026\quad / \quad AI-assisted draft}
+\rfoot{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\titleformat{\section}{\sffamily\bfseries\LARGE\color{ink}\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}\raggedright}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\normalsize\color{ink}\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1pt}{9pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlist{leftmargin=1.45em,topsep=3pt,itemsep=3pt,parsep=0pt}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}}
+\newcommand{\real}[1]{#1}
+\providecommand{\passthrough}[1]{#1}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\clubpenalty=7000\widowpenalty=7000\displaywidowpenalty=7000
+\begin{document}
+\begingroup\fontsize{12}{15.5}\selectfont\setlength{\parskip}{8pt}\section{What does strict priority cost in integer weights?}
+
+\textbf{Queue design · Independent review requested by Jared Vogler}
+
+A processor-sharing server can approximate a strict priority rule by assigning very different weights. \href{https://hexagonmath.org/pdf/2612.10480}{Recent work on weight monotonicity} helps explain the ordering. The implementation question is how large the weights have to be to achieve specified mean sojourn times.
+
+\textbf{An exact design target.} Take four classes, each arriving at rate \(1/8\), with unit exponential service. Allow each mean an additional 0.001 time units over strict priority. The proposed smallest possible maximum positive integer weight is 41,556,693. Another instance gives an asymptotic 6.25\% penalty for the integer restriction.
+
+\textbf{First check.} Reconstruct the deadline inequalities and test minimality one integer below the claimed cap. The replay package includes a solver and a separate determinant check. Appendix 14A is a replication. The proposed contribution concerns implementation cost, including unequal service means and rounding.
+
+\subsection{Read the argument}
+
+Select a section below. Numbers identify notes in the research archive.
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+\item \hyperlink{section.2}{14. How large a weight range buys strict priority?}
+\item \hyperlink{section.3}{14B. Deadlines with unequal service means}
+\item \hyperlink{section.4}{14C. How many bits does the server need?}
+\item \hyperlink{section.5}{14A. Replication of the ordered comparison}
+\item \hyperlink{section.6}{Verification and context}
+\item \hyperlink{section.7}{Research record and replication}
+\end{itemize}
+\par\medskip{\color{teal}\hrule height 0.5pt}\smallskip\subsection{Study materials}
+
+Jared Vogler initiated this research program and directed AI-assisted analysis and testing. Independent assessment of the proofs and prior work is open. See the \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/sharing}{study page}, \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/sharing/validation.md}{validation record} and \href{https://raw.githubusercontent.com/JaredVogler2/Agentic_maths/main/portfolio/sharing/study.zip}{downloadable files} for the evidence and editable source.
+\par\endgroup
+\clearpage
+\section{14. How large a weight range buys strict priority?}
+
+\textbf{Candidate design result.} Consider a single server using discriminatory processor sharing (DPS). If the target consists of q strict priority levels with fixed positive sharing weights inside each level, the smallest weight range meeting all mean sojourn time targets up to additive error \(\epsilon d_i\) is asymptotic to \(C\epsilon^{-(q-1)}\). We give C explicitly, a convex inverse calculation, and a finite example with close rational bounds. Note 14B gives least feasible real weights for general deadlines and unequal service means. Note 14C studies integer implementations. In one example the asymptotic penalty is exactly \(6.25\%\). In another the required maximum changes from order \(1/\epsilon\) to \(1/\epsilon^{3/2}\).
+
+For example, take four independent Poisson streams each of rate \(1/8\), unit exponential services and one class per priority level. Permit each class an additional \(0.001\) time units in mean sojourn time. The required ratio of the largest to smallest weight lies between 40,715,544 and 41,618,011. A second certificate narrows the real requirement to about 41,493,497.36. With positive integers the least maximum is 41,556,693. Actual hardware may face other constraints.
+
+\subsection{Setting and the inverse calculation}
+
+For m classes use arrival rates \(\lambda_i>0\), independent exponential requirements of means \(b_i=1/\mu_i\), loads \(\rho_i=\lambda_i b_i\) and total load \(\rho<1\). Each job gets a fraction of the unit server proportional to its class weight \(g_i>0\). Put \(\theta_i=\mu_i g_i\). For stationary mean sojourn times T the classical mean equations are \[ T_i=b_i+\sum_j\rho_j\frac{\theta_j}{\theta_i+\theta_j}(T_i+T_j).\tag{W1}\] A derivation from rate balance appears in the replication appendix. The matrix of this system has nonpositive off-diagonals. Its transpose conjugated by the load diagonal has row sums \(1-\rho\), giving an invertible matrix with nonnegative inverse by the minimum principle. This remains true at the limits of ratios used below.
+
+For a proposed positive target T write \(\rho(S)=\sum_{i\in S}\rho_i\) and \[D_S(T)=(1-\rho(S))\sum_{i\in S}\rho_i T_i-\sum_{i\in S}\rho_i b_i,\quad
+w_{ij}(T)=\rho_i\rho_j(T_i+T_j).\] Adding (W1) after multiplication by \(\rho_i\) cancels internal pairs and yields \[D_S(T)=\sum_{i\in S,j\notin S}w_{ij}(T)\frac{\theta_j}{\theta_i+\theta_j}. \tag{W2}\] Thus \(D_{[m]}=0\) and every nonempty proper cut has \(D_S>0\).
+
+Conversely assume these conditions. Put \(z_i=-\log\theta_i\), \(a_i=D_{\{i\}}(T)\) and minimize, on \(\sum z_i=0\), \[\Psi(z)=\sum_{i<j} w_{ij}\log(e^{z_i}+e^{z_j})-\sum_i a_i z_i.\tag{W3}\] This is a weighted Bradley--Terry score fit. The score equation at i is exactly (W2) for its singleton. The sum of scores vanishes since \(\sum a_i=\sum_{i<j}w_{ij}\). The Hessian is a complete-graph Laplacian with strictly positive conductances \(w_{ij} e^{z_i+z_j}/(e^{z_i}+e^{z_j})^2\). It is positive definite on the constraint space.
+\clearpage
+Replace each logarithm by \(\max(z_i,z_j)\) to obtain a lower bound. Sort the z\textquotesingle s in increasing order and expand in consecutive differences. Each gap is multiplied by \(D_S\) for the lower prefix S, since \(D_S=\sum_{i\in S}a_i-\sum_{\{i,j\}\subset S}w_{ij}\). Thus \(\Psi\) grows at least as fast as the range of z times the smallest proper nonempty cut value. There is a unique minimizer, giving the unique weights up to common scaling. This argument is an explicit inversion of the classical attainable-region description. For large m the cut check can use network cuts, since \[D_S=\sum_{i\in S}\left(a_i-\tfrac12\sum_{j\ne i} w_{ij}\right)+\tfrac12\sum_{i\in S,j\notin S}w_{ij}.\] A signed linear term is a source or sink edge up to a constant. Fix one vertex on one side and each other vertex on the opposite side, in both orientations, to exclude trivial cuts.
+
+\subsection{Sharp cost of approaching several priority levels}
+
+Let \(B_1,\ldots,B_q\) be an ordered partition, \(q\ge2\). The intended policy gives absolute preemptive priority to earlier levels and uses DPS weights \(h_i>0\) within each. Define \(T^*\) by (W1) with fraction 1 for j in an earlier level than i, zero for j in a later one, and the ordinary fraction using h within levels. This is the limiting mean vector, by continuity and invertibility. It also describes the priority discipline directly. Couple finite ratios tending to this order over a busy cycle. For exponential services, the next jump probabilities and holding times converge at every state, including the priority limit. Alternatively the stationary chains are tight by the workload law. The common work-conserving workload has an exponential moment at a sufficiently small positive tilt, and its conditional mean given class counts is \(\sum b_i N_i\). Jensen bounds population moments uniformly. Passing to balance at each state gives the unique invariant law of the limiting chain. Uniform integrability then gives convergence of the means.
+
+Set \(S_s=B_1\cup\cdots\cup B_s\) for \(s<q\). Precisely these nonempty proper cuts have zero slack at \(T^*\) by (W2). With fixed \(d_i>0\) put \[K_s=\sum_{i\in B_s,j\in B_{s+1}} w_{ij}(T^*)\frac{\mu_j h_j}{\mu_i h_i},\qquad
+H_s=(1-\rho(S_s))\sum_{i\in S_s}\rho_i d_i.\] Among weights satisfying \(T_i(g)\le T_i^*+\epsilon d_i\), let \(R_\epsilon\) be the smallest possible \(\max g_i/\min g_i\). Then \[\lim_{\epsilon\downarrow0}\epsilon^{q-1}R_\epsilon=
+\frac{\max_{i\in B_1} h_i}{\min_{i\in B_q} h_i}
+\prod_{s=1}^{q-1}\frac{K_s}{H_s}.\tag{W4}\] This expression is unchanged if h is rescaled separately in each level. Only upper bounds are imposed. A two-sided tolerance can change the constant.
+
+\clearpage
+
+\subsubsection{Proof}
+
+Every feasible vector tends to \(T^*\), since the total load-weighted sum of times is fixed by \(D_{[m]}=0\) and every increase is \(O(\epsilon)\). Equation (W2) implies \(\theta_j/\theta_i\to0\) whenever j is in a later level than i. No ratio within a level can tend to zero along a subsequence. Otherwise sort the effective rates in decreasing order on a further subsequence and take a vanishing adjacent ratio in that level. The corresponding cut would have zero slack at the limit, contradicting the list of tight cuts.
+
+Thus within each level, ratios have positive finite subsequential limits. In (W1) all between-level terms have fixed limits. The remaining within-level scores determine ratios uniquely by the strict Hessian argument of (W3), restricted to that level. The given h solves the limit, so \(g_i=c_s h_i(1+o(1))\) in \(B_s\), where \(c_s\) is the scaling at any reference member. Put \(r_s=c_{s+1}/c_s\to0\). In (W2) for \(S_s\) the only terms of first order in \(r_s\) join adjacent levels s and \(s+1\). All others have at least one more vanishing factor. Therefore \[D_{S_s}(T)=r_s(K_s+o(1)),\qquad
+\frac{\max g_i}{\min g_i}\prod_{s<q}D_{S_s}(T)\to
+\frac{\max_{B_1}h_i}{\min_{B_q}h_i}\prod_{s<q}K_s.\] Every \(D_{S_s}(T)\le\epsilon H_s\), proving the lower bound. Attain all these slack bounds at once by adding \(\epsilon d_i\) to the targets outside \(B_q\) and a common negative shift on \(B_q\) restoring conservation. All other proper nonempty cuts stay positive for sufficiently small \(\epsilon\). Use (W3) to realize this vector. A minimum exists by normalizing \(\min g_i=1\) and restricting to the compact range of this feasible solution. This proves (W4). \(\square\)
+
+\subsubsection{Rational finite bounds}
+
+For singleton levels in order and equal loads and tolerances as on page one, every \(T_i\ge T_i^*-3\epsilon\). For each adjacent pair the corresponding cut includes at least that edge in (W2). Hence \[\frac{g_s}{g_{s+1}}\ge
+\frac{\rho_s\rho_{s+1}(T_s^*+T_{s+1}^*-6\epsilon)}{\epsilon H_s}-1.\] Multiply these positive bounds. For an upper bound solve (W3) with a slightly smaller tolerance, round the weights to rationals and solve (W1) exactly. Here \(T^*=(8/7,32/21,32/15,16/5)\) and the constant is \(4096/99225\).
+
+\small\begin{longtable}[]{@{}rrr@{}}
+\toprule\noalign{}
+Tolerance & Lower range bound & Feasible upper bound \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0.001 & 40,715,544 & 41,618,011 \\
+0.0001 & 41,223,249,810 & 41,313,486,326 \\
+0.000001 & 41,279,352,423,847,655 & 41,280,254,777,205,049 \\
+\end{longtable}\normalsize
+
+\clearpage
+
+\subsection{Exact deadline design when service means agree}
+
+Suppose \(b_i=b\) and each class has a positive upper bound \(\tau_i\) on its mean sojourn time. Sort by increasing \(\tau_i\). There exist positive finite weights meeting the bounds exactly or better if and only if every nonempty proper prefix satisfies \[\sum_{i\in S}\rho_i \tau_i>f(\rho(S)),\qquad f(u)=bu/(1-u),\] and the full set satisfies the weak inequality. Necessity follows from (W2). Prefix sufficiency for the same inequalities over arbitrary sets follows by filling a prescribed load from the smallest deadlines first, allowing fractions. This piecewise linear lower envelope lies strictly above f between successive prefix loads by strict convexity, including the first and last segments.
+
+Choose a common ceiling L such that \(T_i=\min(\tau_i,L)\) satisfies \(\sum\rho_i T_i=f(\rho)\). This is possible by continuity. If equality already held for the full target, use the largest deadline. To see that every proper nonempty cut stays strict after capping, fix the uncapped members A of a proposed set. The line \[\sum_{i\in A}\rho_i\tau_i+(u-\rho(A))L\] starts at or above f at \(u=\rho(A)\), strictly for nonempty proper A. At \(u=\rho\) it is at least \(f(\rho)\) since every omitted capped target is at most L. Convexity proves the claim, including sets with no uncapped members. Apply (W3).
+
+\textbf{Minimum range under equal means.} Normalize the resulting weights by \(\min g_i=1\). All classes with \(T_i<\tau_i\) attain L and hence have minimum weight. Indeed subtracting (W1) at two indices gives, for \(D_i=1-\sum_j\rho_j\theta_j/(\theta_i+\theta_j)>0\), \[ D_i(T_i-T_k)=\sum_j\rho_j\left(\frac{\theta_j}{\theta_i+\theta_j}-\frac{\theta_j}{\theta_k+\theta_j}\right)(T_k+T_j).\] This strictly orders times opposite to weights. If a second feasible normalized vector u has any \(u_i<g_i\), take i minimizing \(u_i/g_i<1\). Its deadline binds since \(g_i>1\). Ireland (2026), Corollary 1.4, says that the mean time of this class is strictly longer under u unless the vectors are proportional. That is impossible. Thus g is componentwise least and minimizes the range. Note 14B also derives this comparison by a rational integral argument.
+
+\subsubsection{Verification}
+
+The numerical forward-equation solver in weight\_fit.py recovered 224 heterogeneous vectors, compared sorted and exhaustive feasibility on 1,344 deadline vectors and checked 105 equal-mean designs against 713 feasible integer alternatives. The script weight\_range.py independently uses the convex scores to propose designs. It checks the rational forward equations, deadlines and limiting cut patterns for three systems at four tolerances. The rates in (W4) concern a fixed system with a fixed number of levels.
+
+\textbf{Attribution.} Mitrani and Hine described interior attainability and proposed a heuristic for the weights in §4. He and Ireland recently proved monotonicity results. The proposed contribution here is the cost of finite weight range and the inverse design. Notes 14B and 14C develop the deadline and integer results. The final appendix, 14A, is retained as a replication only.
+
+\clearpage
+
+\section{14B. Deadlines with unequal service means}
+
+\textbf{Proposed extension.} Let the \(b_i\) be arbitrary positive means as in (W1). For positive real deadlines \(\tau_i\), a positive finite DPS vector gives \(T_i\le\tau_i\) for every i if and only if \[D_S(\tau)>0\quad(\varnothing\ne S\subsetneq [m]),\qquad D_{[m]}(\tau)\ge0.\] Among solutions with all \(g_i\ge1\) there is a unique componentwise least vector. It has minimum one, meets each deadline with equality when the associated weight exceeds one, and minimizes the weight range after normalization. An analogous least integer vector exists whenever the deadlines can be met by positive integer weights.
+
+\subsection{Feasibility}
+
+Necessity follows from (W2). Put \(U_i=\rho_i\tau_i\) and \[f(S)=\frac{\sum_{i\in S}\rho_i b_i}{1-\rho(S)}.\] Then \(U(S)\ge f(S)\), strictly for proper nonempty S. The function f is supermodular. The marginal gain of an added class increases with both the load and the numerator of the starting set, as seen by subtraction.
+
+Here is a short version of the usual base construction that keeps strict slack. Take \(z^0_i=\rho_i T_i\) at equal weights. It has strict proper inequalities and full equality. For sufficiently small \(\lambda>0\), \(\widetilde U=(U-\lambda z^0)/(1-\lambda)\) satisfies all weak inequalities. Minimize the sum of y subject to \(y\le\widetilde U\) and \(y(S)\ge f(S)\) for every S. Feasibility and compactness follow from the upper vector and singleton constraints. Every index belongs to a tight set at the minimum, or it could be reduced. Tight sets are closed under union by supermodularity. Thus the full set is tight. Now \(z=(1-\lambda)y+\lambda z^0\le U\) has full equality and strict proper inequalities. Realize \(T_i=z_i/\rho_i\) by (W3).
+
+\subsection{Least weights}
+
+Use Ireland\textquotesingle s strict comparison, rederived below. Increasing any one weight shortens its class\textquotesingle s mean and lengthens all others. The componentwise minimum of two feasible vectors is feasible. At a given index keep the vector attaining that minimum and observe that the other coordinates can only fall. A minimum of \(\sum g_i\) over the feasible set with \(g_i\ge1\) exists by restricting to the sum of a known feasible vector. Taking pairwise minima shows it lies below every feasible vector. Its minimum must be one by scaling. Any deadline with \(g_i>1\) binds, or that weight could be reduced. The argument includes the trivial one-class case.
+
+\clearpage
+
+\subsection{Certificates for the range}
+
+Suppose \(\min_i l_i=1\) and \(T_i(l)\ge\tau_i\) at every \(l_i>1\). Then \(l\le g\) for \textbf{every} feasible \(g\ge1\). Otherwise take i minimizing \(g_i/l_i<1\). Relative to i the other weights have increased, at least one strictly since some \(l_j=1\). So \(T_i(g)>T_i(l)\), impossible. For an upper certificate simply exhibit a feasible vector u with minimum one.
+
+If the full deadline inequality is strict, these bounds can be made arbitrarily close with rational coordinates. At the least feasible vector lower all above-floor weights by one common small proportion. This strictly increases the mean of each such class by comparison with a floor class. Keep the floor exactly one. Conversely raise all deadline-binding weights by one common proportion. At least one class has slack and is at the floor by conservation and minimality. All binding means strictly improve and all slack inequalities persist for a sufficiently small change. Perturb to rational values preserving the strict signs and the required floors. If all weights start at one that exact solution suffices. This also proves integer feasibility under strict full slack by clearing denominators.
+
+At full equality the unique ratios from (W3) decide integer feasibility. They must be rational. Clearing denominators suffices. No finite bit bound on solving these equations is assumed.
+
+\textbf{Example.} For the four-class system at tolerance \(10^{-3}\) the real minimum range satisfies \[41\,493\,497.359646\ \le R_\epsilon\le\ 41\,493\,497.359647.\] These outward bounds improve on the earlier cut estimates. The full rational coordinates and closer bounds are in weight\_integer.txt. They were proposed numerically and checked by two exact forward methods. A positive integer implementation requires a slightly larger maximum, computed in Note 14C.
+
+\subsection{A rational-function proof of the comparison}
+
+This is a proof check and a quantitative bound. The strict sign is due to Ireland (2026). We use the integral of his Lemma 4.1 and Proposition 4.2. The argument below for the derivative uses partial fractions in place of a coupling. Write \(x_i=\theta_i\), \[R(s)=1-\sum_j\frac{\rho_j x_j}{x_j+s},\qquad
+\Phi(t)=\sum_j\frac{\rho_j b_j x_j^2}{x_j^2+t^2}.\] For \(x>0\) put \[a(x)=\frac1\pi\int_{\mathbb R}\frac{x}{x^2+t^2}\frac{\Phi(t)}{|R(it)|^2}\,dt.\]
+
+\clearpage
+
+Then \(T_i=b_i/R(x_i)+a(x_i)\). To check it, take real parts in \[\sum_j\frac{\rho_j x_j}{(x_j+x)(x_j+it)}=\frac{R(x)-R(it)}{x-it}\] and integrate against \(\Phi(t)/(\pi|R(it)|^2)\). The term subtracted on the right becomes \(\sum_j\rho_j b_j x_j/((x+x_j)R(x_j))\), by the half-plane Poisson formula for \(1/((x+s)R(s))\) at each \(x_j\). This function is analytic in the closed right half-plane since \(|R|\ge1-\rho\) there, and decays at infinity. The resulting identity is exactly (W1) at \(x=x_i\).
+
+Let \(G=1/R\). Combining equal poles, R is strictly increasing on each real gap and has one simple zero in each gap and one between its rightmost pole and zero. These account for every zero. Thus \(G(s)=1+\sum_\ell c_\ell/(s+r_\ell)\) with \(c_\ell,r_\ell>0\). Partial fractions of \(G(s)G(-s)\) show that \[|G(it)|^2=1+\sum_\ell\frac{2r_\ell c_\ell G(r_\ell)}{r_\ell^2+t^2}.\] In particular this decreases for \(t>0\).
+
+Fix \(j\ne i\) and differentiate \(a(x_i)\) in \(x_j\). Local domination follows by \(|R|\ge1-\rho\) and rational decay. The derivative of \(\Phi\) is nonnegative. The remaining integral, apart from a positive factor, is the integral of \[
+\frac{x_i\Phi(t)|G(it)|^2}{x_i^2+t^2}
+\operatorname{Re}\left(\frac{it\,G(it)}{(x_j+it)^2}\right).
+\] The first factor decreases in \(|t|\). Expand the last G only. The constant term gives \(2x_j t^2/(x_j^2+t^2)^2\). Each pole contributes a positive multiple of \[\frac{t^2(x_j^2+2x_jr_\ell-t^2)}{(x_j^2+t^2)^2(r_\ell^2+t^2)}.\] This has integral zero by closing \(s/((x_j+s)^2(r_\ell+s))\) on the right half-plane. Its sign changes just once on the positive half-line, from plus to minus. Subtracting the value of the decreasing factor at that crossing proves the weighted integral is nonnegative. Hence \[\frac{\partial T_i}{\partial\log g_j}>
+\frac{b_i\rho_j x_i x_j}{R(x_i)^2(x_i+x_j)^2}>0.\] The own derivative is negative by scale invariance for \(m>1\). This supplies the comparison for both notes. \(\square\)
+
+\clearpage
+
+\section{14C. How many bits does the server need?}
+
+\textbf{Integer design problem.} Suppose the only available weights are integers from 1 to H. The objective is the smallest H meeting all the deadlines. A feasible integer vector need not have minimum one. Its ratios determine the service discipline, but clearing their denominators can cost extra bits. We count an unsigned representation with zero unused, requiring \(\lceil\log_2(H+1)\rceil\) bits per weight.
+
+In one three-class system, requiring integers raises the leading weight requirement by exactly \(6.25\%\). In a second, it changes the exponent of inverse tolerance. Both effects concern ideal DPS, with no packet rounding, switching time or rate quantization beyond the weights themselves.
+
+\subsection{A finite exact algorithm}
+
+Start at ones. While any class misses its deadline, select such a class and increase its weight to the first integer at which it passes with the other weights held fixed. Find that integer by binary search, or report infeasibility if it exceeds H. Each step is necessary. By induction any feasible vector dominates the current one, since larger competing weights cannot help the selected class. Thus when feasible this returns the componentwise least integer vector. Even without a prescribed bound it minimizes the maximum entry whenever the search cap is high enough.
+
+Each successful increase uses \(O(\log(H+1))\) evaluations of (W1) and there are at most \(m(H-1)\) increases. Checking a failed step adds one more search. This is a pseudopolynomial bound in H. When known, begin instead from the componentwise ceiling of a certified lower vector from 14B. For rational data all comparisons are exact. The order argument is an application of monotone iteration. The DPS comparison and the integer cost are the substantive issues.
+
+For example, for the four singleton levels in Note 14 the following least vectors are certified using rational arithmetic. The transcripts include the lower vectors. A second implementation used determinants and simultaneous updates.
+
+\small\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1695}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.7458}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.0847}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+Tolerance
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Least positive integer vector
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Bits
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(10^{-2}\) & \((44\,228,1\,135,36,1)\) & 16 \\
+\(10^{-3}\) & \((41\,556\,693,108\,850,356,1)\) & 26 \\
+\(10^{-4}\) & \((41\,307\,417\,832,10\,840\,858,3\,556,1)\) & 36 \\
+\(10^{-6}\) & \((41\,280\,194\,146\,844\,684,108\,360\,275\,982,355\,556,1)\) & 56 \\
+\end{longtable}\normalsize
+
+\clearpage
+
+\subsection{An exact integer penalty even with a singleton bottom class}
+
+Take three classes of load \(1/6\) each, unit means, equal sharing within the first two and absolute priority over the third. Then \(T^*=(3/2,3/2,3)\). Allow extra mean times \(\epsilon(21/20,6/5,1)\). Formula (W4) gives \(\epsilon R_\epsilon\to1\) for real weights. For integer weights, let \(E(H)\) be the least tolerance attainable with cap H. Then \[
+E(H)=
+\begin{cases}
+\dfrac{30}{7(4H+5)}&1\le H\le132,\\[4pt]
+\dfrac{5(17H^2+7H-4)}{4H(20H^2+11H-11)}&H\ge133.
+\end{cases}
+\] The displayed branches are attained by \((H,H,1)\) and \((H,H-1,1)\) respectively.
+
+\textbf{Proof.} If \(g_1\le g_2\), relative to class 1 both competitors have ratios at least as large as for \((H,H,1)\). Its mean is at least that of class 1 there. The latter vector meets the other two bounds at that tolerance, by symmetry and conservation. If \(g_1>g_2\), then \(g_2\le H-1\), \(g_1/g_2\ge H/(H-1)\) and \(g_3/g_2\ge1/(H-1)\). Now compare class 2 to \((H,H-1,1)\).
+
+Substitution into (W1) gives the two fractions above for the controlling classes. To check the remaining deadlines in the second case put \(u=1/(H-1)\). Both top means exceed \(3/2\), and the ratio of the increments for classes 1 and 2 is \[\frac{13(u+1)}{20u^2+41u+17}\le\frac{13}{17}<\frac78.\] Conservation handles class 3. The first fraction minus the second has the sign of \(4H^3-527H^2-397H+140\). This is negative for integers 2 through 132 and positive from 133 on, by substitution through 132 and expansion about 133. Only the first comparison is needed at one. \(\square\)
+
+Thus \(HE(H)\to17/16\) and the minimum integer cap \(H_\epsilon\) satisfies \(\epsilon H_\epsilon\to17/16\). At tolerances \(0.01,0.001,0.0001\) the respective minimum caps are \(106,1063,10625\). An initial prediction that the one-unit split always wins failed at \(0.01\). The exact comparison explains that failure.
+
+\clearpage
+
+\subsection{When a priority level forces extra precision}
+
+Consider again three classes of load \(1/6\) and unit means. This time class 1 has absolute priority, with weights \((1,\sqrt2)\) in the lower level. Use \(d_i=1\). By (W4), \(R_\epsilon\) grows as a constant times \(\epsilon^{-1}\). We claim that for \(0<\epsilon\le0.01\), \[
+\frac1{25}\epsilon^{-3/2}\le H_\epsilon\le144\epsilon^{-3/2}.
+\] This is a statement about implementation with positive integers. The target weight inside the lower level is irrational.
+
+\textbf{Lower bound.} Put \(p_0=\sqrt2/(1+\sqrt2)\), so \(T^*=(6/5,9/5+6p_0/5,3-6p_0/5)\). For feasible weights \((G,q,p)\) put \(v=p/(p+q)\). Conservation gives \(-2\epsilon\le T_i-T_i^*\le\epsilon\). By (W2) for the top class, \[
+5(T_1-6/5)=(T_1+T_2)\frac q{G+q}+(T_1+T_3)\frac p{G+p}.
+\] Each sum of times exceeds \(3-4\epsilon\) and the left side is at most \(5\epsilon\). Hence both fractions are below \(2\epsilon\). For \(\Delta_i=T_i-T_i^*\) the equation for class 2 gives \[(T_2+T_3)(v-p_0)=4\Delta_2-(1-p_0)\Delta_1+(T_1+T_2)\frac{q}{G+q}.\] The right side has magnitude at most \(14\epsilon\) by the preceding identity. Since \(T_2+T_3>4\), \(|v-p_0|\le3.5\epsilon\). Both \(1-v\) and \(1-p_0\) exceed \(1/3\), giving \(|p/q-\sqrt2|\le36\epsilon\). But \(|p^2-2q^2|\ge1\) and \(p/q+\sqrt2<4\). Thus \(q\ge1/(12\sqrt\epsilon)\) and \(G\ge(1/(2\epsilon)-1)q\), proving the lower bound.
+
+\textbf{Upper bound.} Start at \((p,q)=(1,1)\) and iterate \((p,q)\gets(p+2q,p+q)\) until \(q\ge2/\sqrt\epsilon\). The invariant \(|p^2-2q^2|=1\) gives \(|p/q-\sqrt2|\le\epsilon/4\). Since \(1\le p/q\le2\), the first such q is below \(6/\sqrt\epsilon\). Choose \(G=\lceil8(p+q)/\epsilon\rceil\). The top identity and sum of all times equal to six give \(\Delta_1\le6(p+q)/(5G)<\epsilon\). The other means only increase as G goes to infinity. Their limiting values at ratio \(p/q\) differ from the targets by at most \(6\epsilon/20\). The ceiling in G fits the bound using \(q<6/\sqrt\epsilon\) and the slack from the step ratio, detailed next.
+
+\clearpage
+
+\subsection{Bounds for general terminal weights}
+
+For the ceiling just used, every step after the first has \(p/q\le3/2\) since \((x+2)/(x+1)\le3/2\) when \(x\ge1\). Thus \(8(p+q)/\epsilon\le120\epsilon^{-3/2}\). This completes the integer upper bound. \(\square\)
+
+Normalize the last level of (W4) by setting a minimum member a to weight one. Let \(Q(\delta)\) be the least integer \(k\ge1\) such that each \(k h_i\), \(i\in B_q\), is within \(k\delta\) of a positive integer, with the entry for a fixed to k. There are positive constants \(c,C\) depending only on the system for which, as \(\epsilon\downarrow0\), \[c\,\epsilon^{-(q-1)} Q(C\epsilon)
+\ \le H_\epsilon\le\
+ C\,\epsilon^{-(q-1)} Q(c\epsilon).\] The two arguments of Q matter, since the integer function can jump.
+
+\textbf{Proof.} The proof of (W4) gives \(T=T^*+O(\epsilon)\) and every adjacent level ratio \(r_s=O(\epsilon)\). Within each level, ratios differ from their limits by \(O(\epsilon)\) as well. Indeed the errors of the singleton equations at fixed \(T^*\) and limiting cross fractions are \(O(\epsilon)\) by (W2). The score Jacobian on centered log rates within a level is the positive definite restricted Hessian in (W3). Apply the local inverse theorem using convergence already proved. The one-member case is automatic. Thus \(k=g_a\ge Q(C\epsilon)\) and \(\min g_i\ge k/2\) for small tolerance. Apply (W4).
+
+For the upper bound, use the attaining construction of (W4) at tolerance \(\epsilon/2\). All adjacent ratios are now of order \(\epsilon\). Scale so \(g_a=Mk\), with k attaining \(Q(c\epsilon)\) and M a fixed large positive integer. Above the bottom level, round to nearest integers. The relative errors there are \(O(\epsilon/M)\), and the largest entry is \(O(Mk\epsilon^{-(q-1)})\). At the bottom replace the weights by M times the approximating integers.
+
+To see the effect, first round the upper levels. All mean errors are \(O(\epsilon/M)\) by (W1), since the fractions are Lipschitz in log weights and the inverse is uniformly bounded by weighted column dominance. Next set the bottom to \(Mk h\). This changes internal fractions by \(O(\epsilon)\) and cross fractions by \(O(\epsilon^2)\). Bottom means are now at most their original priority targets by increasing all upper weights to infinity together. Their limit depends on the upper classes only via total load and load-weighted mean sum, fixed at strict priority.
+
+\clearpage
+
+\subsection{Completing the upper bound and a sharp case}
+
+The bottom change just considered alters upper means by only \(O(\epsilon^2)\). In the upper rows the coefficients on bottom means are \(O(\epsilon)\) and those means change by \(O(\epsilon)\). The principal upper matrix still has a uniformly bounded inverse by the same dominance. Finally, perturb \(Mk h\) to the selected integer multiples. This adds \(O(c\epsilon)\) to all mean errors. Choose M large and c small. Both margins suffice and the stated upper bound follows after adjusting constants. \(\square\)
+
+\textbf{A sharp constant.} If the bottom weights are commensurable, let K be the least positive integer with \(K h_i\) integral for every member of that level. When the penultimate level is a singleton, \(H_\epsilon/R_\epsilon\to K\). For the lower bound \(Q(\delta)=K\) for all sufficiently small positive \(\delta\), and \(\min g_i/g_a\to1\). For the upper bound take the attaining real construction at tolerance \((1-\sqrt\epsilon)\epsilon\) with \(g_a=K\). Round all earlier entries and set the bottom to \(Kh\). Above the penultimate level, relative rounding errors are \(O(\epsilon^2)\). In the singleton penultimate level the relative error is \(O(\epsilon)\), affecting only cross fractions, all within \(O(\epsilon)\) of zero or one. Hence every rounding change of a fraction involving earlier levels is \(O(\epsilon^2)\). Repeat the upper-row argument. The slack \(\epsilon^{3/2}d_i\) covers the change, and the bottom means meet their targets. The first example in this note shows why the singleton assumption cannot simply be dropped.
+
+\subsection{Checks and limitations}
+
+\begin{itemize}
+\tightlist
+\item
+  The spectrum test used 140 rational systems, 3,360 derivative bounds, 28 numerical integrations and 192 independent deadline LPs.
+\item
+  The integer search agreed with 55,720 comparisons across 280 boxes. In 33 feasible cases the least vector had minimum entry above one. The determinant audit verified seven designs, checked both threshold formulas symbolically and searched 42,875 triples.
+\item
+  For the irrational target, exact integer comparisons give least vectors \((20\,765,12,17)\) at \(10^{-3}\) and \((17\,123\,500,99,140)\) at \(10^{-5}\). A separate search using the necessary ratio window agreed on seven minima. The update check continues through \(10^{-8}\) and the construction through \(10^{-12}\).
+\end{itemize}
+
+These are controlled calculations. Extending the conclusions to other service laws or hardware requires separate work. A replication of the ordered-weight result follows.
+
+\clearpage
+
+\section{14A. Replication of the ordered comparison}
+
+\textbf{Prior result.} Zixuan He (2026) already gives the ordered theorem below using an adjoint, and Dylan Ireland (2026) gives a stronger unrestricted weight comparison. The proof and tests here document an independent calculation from PS-L022. They carry no priority claim.
+
+\subsection{Setting}
+
+An M/M/1 queue has m independent Poisson streams of positive rates \(\lambda_i\) and independent exponential work requirements of rates \(\mu_1\ge\cdots\ge\mu_m>0\). Let \(\rho_i=\lambda_i/\mu_i\) and \(a=1-\sum\rho_i>0\). Each class-i job receives fraction \(g_i/\sum_j g_j N_j\) of unit capacity, with \(g_i>0\) and \(N_i\) the class counts. Write \(\theta_i=\mu_i g_i\). Consider stationary cost \(C(g)=\sum_i c_i E N_i\) with positive holding rates such that \(b_i=c_i\mu_i\) are nonincreasing.
+
+Suppose two weight choices \(\alpha,\beta\) both give \(\theta_1\ge\cdots\ge\theta_m\) and \[\alpha_{i+1}/\alpha_i\le\beta_{i+1}/\beta_i,\qquad 1\le i<m.\] Then \(C(\alpha)\le C(\beta)\), strictly if a ratio changes and the \(b_i\) are not all equal. This includes unweighted population and arrival-weighted mean sojourn time. Ordinary nonincreasing weights guarantee the effective-rate order, which also allows some increasing weights.
+
+\subsection{Reduction to cut comparisons}
+
+Let \(p_{ij}=\theta_i/(\theta_i+\theta_j)\), \(D_i=a+\sum_j\rho_j p_{ij}\) and \(T_i=E N_i/\lambda_i\). The Fayolle--Mitrani--Iasnogorodski equations give \[ (A T)_i=T_i-\sum_j \rho_j p_{ji}(T_i+T_j)=1/\mu_i. \tag{S1}\] To see this directly, put \(Z=\sum g_i N_i\), taking ratios at empty as zero. Rate balance gives \(E(N_i/Z)=\lambda_i/\theta_i\). Apply the generator to \(N_i N_j\) for \(i\ne j\) and to \(N_i^2\) for the diagonal. This gives \[ E(N_iN_j/Z)=\frac{\lambda_i\lambda_j(T_i+T_j)}{\theta_i+\theta_j}\quad(i\ne j),\qquad
+E(N_i^2/Z)=\lambda_i(E N_i+1)/\theta_i.\] Multiply by \(g_j\), sum and divide by \(\lambda_i\). Stationary moments exist by the standard work-conserving workload representation with finite exponential moments at small positive tilt. Conditional mean remaining work is at least \(\sum N_i/\max_i\mu_i\) by memorylessness. Jensen then bounds population moments.
+
+The adjoint problem in load coordinates is \[D_i y_i-\sum_j\rho_j p_{ij}y_j=b_i. \tag{S2}\] Its matrix equals \(\operatorname{diag}(\rho)^{-1}A^\top\operatorname{diag}(\rho)\) and has strict row diagonal dominance with margin a. This proves nonsingularity and smooth dependence. Also \(T_i\le T_j\) when \(i<j\). Subtract (S1) at j from i and collect the difference on the left to get \[D_i(T_i-T_j)=1/\mu_i-1/\mu_j+\sum_l \rho_l(p_{li}-p_{lj})(T_j+T_l)\le0.\]
+
+\clearpage
+
+Let \(x_k=\log(g_{k+1}/g_k)\). Increasing \(x_k\) scales all weights below cut k together. Differentiate (S1) and multiply by \((\rho_i y_i)_i^\top\). The derivative of \(p_{ji}\) for \(i\le k<j\) is \(p_{ji}p_{ij}\), and the reverse derivative is its negative. Thus \[\frac{\partial C}{\partial x_k}=\sum_{i\le k<j}\rho_i\rho_j
+ \frac{\theta_i\theta_j(T_i+T_j)}{(\theta_i+\theta_j)^2}(y_i-y_j).\tag{S3}\]
+
+\subsection{A suffix inequality}
+
+For each cut k and each \(i\le k\) we claim \[\sum_{j>k}\rho_j\theta_j(y_i-y_j)\ge0.\tag{S4}\] Take h attaining the smallest y on the prefix. Split the suffix into N with \(y_j>y_h\), P with \(y_j<y_h\), and ties. Put \(u_j=y_j-y_h\) on N, \(v_j=y_h-y_j\) on P. For \(j\in N\), subtract (S2) at h from j. Use \(b_j\le b_h\), \(p_{hl}\ge p_{jl}\) and \(y_l\ge y_h\) for \(l\le k\). This yields \[D_j u_j+\sum_{l\in N}\rho_l(p_{hl}-p_{jl})u_l
+\le\sum_{l\in P}\rho_l(p_{hl}-p_{jl})v_l.\]
+
+Multiply by \(\rho_j\theta_j\), sum over N and exchange the finite sums. Define \(B=\sum_{l\in N}\rho_l(1-\theta_l/\theta_h)\ge0\). On the right, the coefficient of \(\rho_l\theta_l v_l\) is at most B since, for \(x=\theta_h,\ y=\theta_j,\ z=\theta_l\), \[\frac{y}{z}(p_{hl}-p_{jl})=\frac{y(x-y)}{(x+z)(y+z)}\le1-y/x.\] On the left, the coefficient of \(\rho_j\theta_j u_j\) is at least \(a+B\). Indeed retain the N terms in \(D_j\) along with a and use \[p_{jl}+\frac{z}{y}(p_{hj}-p_{lj})
+=\frac{y}{y+z}+\frac{z(x-z)}{(x+y)(z+y)}
+=1-\frac{z}{x+y}\ge1-z/x.\] Therefore \((a+B)\sum_N\rho_j\theta_j u_j\le B\sum_P\rho_j\theta_j v_j\). This proves (S4) at h, strictly unless the whole suffix equals \(y_h\). Every other prefix y is at least \(y_h\), proving the claim.
+
+For fixed i in (S3), the factor \((T_i+T_j)/(\theta_i+\theta_j)^2\) is positive and nondecreasing with j. It is a positive constant plus nonnegative multiples of indicators of later suffixes. Apply (S4) at each corresponding cut. The derivative is nonnegative, and strict unless all y agree, equivalently all b agree by (S2). The ordered region is \(x_k\le\log(\mu_k/\mu_{k+1})\), a box. Integration along the segment gives the result. \(\square\)
+
+\subsection{Checks and scope}
+
+With \(\mu=(2,2,1)\), \(\theta=(4,2,1)\), \(\rho_i=1/4\), \(c_i=1\), the adjoint is \((928,940,688)/139\). Despite the inversion, the two derivatives are \(1847/19321\) and \(10227/38642\). The exact checker differentiates the original equations separately in 587 systems with 2 through 24 classes at selected sizes. All 2,188 cuts pass, including 270 with nonempty N. In 168 systems the adjoint is unordered. There are also 302 cases with unordered raw weights.
+
+An independent numerical calculation forms the population Markov chain with caps 6, 10 and 16, rejecting new arrivals when full, across twelve settings. The largest classwise discrepancy from the infinite-system mean is below \(10^{-8}\) at cap 16 in these low-load cases. This numerical check alone offers no proof at general load. The theorem is stationary, assumes both rate orderings, and makes no claim about the broader transient DPS or generalized processor sharing conjectures.
+
+\clearpage
+\section{Verification and context}
+
+\subsection{Processor sharing and priority weights}
+
+\href{https://github.com/JaredVogler2/Agentic_maths/tree/0d3b540585ed39c9ed768fdcc178bc8f352982e7/publication_scout/opportunities/PS-L022_dps-weight-monotonicity}{PS-L022} studied ordered weights through five classes. The general monotonicity result in 14A is retained as a replication. See \href{https://arxiv.org/pdf/0803.2129}{Osipova}, equation (1) and Theorem 1, \href{https://ir.cwi.nl/pub/13637/13637D.pdf}{Verloop, Ayesta and Borst}, Conjecture 6.2, \href{https://worldresearchstate.com/research/papers/WRS-P012338/v/1/paper.pdf}{Zixuan He} and \href{https://hexagonmath.org/pdf/2612.10480}{Dylan Ireland}, particularly Corollary 1.4. He also treats \href{https://worldresearchstate.com/research/papers/WRS-P012337/v/1/paper.pdf}{transients} and \href{https://worldresearchstate.com/research/papers/WRS-P012336/v/1/paper.pdf}{batches}.
+
+\href{https://nuhc.ncl.ac.uk/assets/pdf/TRs/81.pdf}{Mitrani and Hine}, §4, Theorem 3, give interior attainability and a heuristic. See \href{https://doi.org/10.1007/BF00276184}{journal record} and \href{https://scispace.com/papers/a-characterization-of-waiting-time-performance-realizable-by-th3mt5jv5b}{Coffman and Mitrani}. The convex fit is related to Bradley--Terry estimation. Compare \href{https://scispace.com/papers/decision-of-weights-in-the-discriminatory-processor-sharing-1qefy0ej2o}{weight design} and \href{https://link.springer.com/article/10.1007/s11134-022-09779-2}{a recent DPS article} in full. Notes 14B and 14C add deadline certificates and a discrete implementation problem. Compare the sign proof with Ireland, §§3--5. The integral formula and qualitative sign are prior. Compare \href{https://scispace.com/papers/gps-scheduling-selection-of-optimal-weights-and-comparison-3ebye6isof}{GPS weight selection}, \href{https://scispace.com/papers/practical-fair-queuing-schedulers-simplification-through-hrda10psdf}{quantized fair queuing} and \href{https://scispace.com/papers/weakly-standard-interference-mappings-existence-of-fixed-gu7acw0p4r}{monotone interference functions} screened by abstracts. The proposed advance is the minimum range near priority and the change in precision cost under integer weights. No novelty is claimed for general monotone iteration, supermodular bases or rational approximation.
+
+\subsection{Replay}
+
+Run \textbf{python replay.py sharing} in the extracted folder. The code checks the specified examples. The proof and historical priority still need independent expert review. Start with weight\_integer and weight\_audit for the finite design. The ordered comparison in 14A is a replication.
+
+Two implementations check seven exact designs. The three-class switch at a cap of 133 has a separate symbolic check. Seven searches also check minima with an irrational target.
+
+\subsection{First independent check}
+
+Check the magnitude and sign of the derivative integrals, then challenge the rounding argument across the last two levels. Verify the original meaning of a DPS weight.
+
+\clearpage
+\begingroup\fontsize{12}{15.5}\selectfont\setlength{\parskip}{6pt}
+\section{Research record and replication}
+
+\textbf{Jared Vogler \quad / \quad Operations research and industrial engineering \quad / \quad Study 08}
+
+This working paper is part of a \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio}{collection of ten studies} open for independent review. The note numbers preserve the original research sequence. The portfolio numbers identify the studies in this release.
+
+\subsection{How to check the result}
+
+\begin{enumerate}
+\item Open the \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/sharing}{study page} and the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/sharing/validation.md}{validation record}. The latter distinguishes an illustrative calculation from the wider computational checks. The mathematical claims still require a proof audit.
+\item Download the \href{https://raw.githubusercontent.com/JaredVogler2/Agentic_maths/main/portfolio/sharing/study.zip}{standalone study archive} and extract it. In the study directory run \texttt{python quickcheck.py}. The example uses the Python standard library.
+\item For a full replay, install the versions in \texttt{requirements.txt} in a separate Python environment. Run \texttt{python replay.py sharing} with assertions enabled. The tests use temporary directories. Compare the output with the saved \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/sharing/evidence}{evidence}.
+\item Compare the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/sharing/SOURCES.md}{record of earlier work} with the latest versions of the cited results. Record the exact model assumptions, any failure case and the Git revision tested.
+\end{enumerate}
+
+\subsection{Contribution and disclosure}
+
+Jared Vogler reports initiating and directing this research program. He used OpenAI Codex to develop candidate arguments, write code, run checks and prepare the draft. Calculations made with different implementations in the same research session can share errors. No external human verification, novelty determination or peer review is claimed.
+
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/sharing/AUTHORSHIP.md}{contribution record} distinguishes this release from a future submission. A prospective academic lead would independently verify the work, assess its significance and coordinate the writing and publication process. The contributors would establish authorship from their actual work under the selected journal's requirements.
+
+\subsection{Referencing this version}
+
+Use the title on the first page, Jared Vogler's research program, the release date, the study number and the exact repository revision. Include the note and page for a particular claim. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/sharing/CITATION.cff}{citation file} records the accompanying research materials.
+
+\par\endgroup
+\end{document}

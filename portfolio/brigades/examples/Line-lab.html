@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Timing on a three-worker line · Note 2C</title>
+<style>
+:root{--ink:#15354c;--mute:#466171;--teal:#00685f;--warm:#a64a19;--line:#cedbdd}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#f5f7f6;color:var(--ink)}
+main,header>div{width:min(1080px,94%);margin:auto}header{padding:19px 0 20px;background:var(--ink);color:white}
+header>div,.row,.strip,.wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.mini{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}.hint{font-size:14px;color:var(--mute)}
+h1,h2,p{margin:0}h1{font:600 clamp(27px,3.5vw,42px)/1.15 Georgia,serif;letter-spacing:-.025em;margin:6px 0 12px}
+h2{font-size:18px}header p{max-width:760px;color:#e3edee}header .mini{color:#a4e2d6}
+main{padding:20px 0 32px}
+.box{background:white;border:1px solid var(--line);border-radius:10px;padding:20px 24px;margin-bottom:15px}
+.setup{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px}
+.controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+label{font-size:14px;font-weight:650;display:block}select,input,button{font:inherit;color:var(--ink);background:white;border:1px solid #abbfc3;border-radius:6px;padding:9px 10px;max-width:100%;min-width:0}
+button{cursor:pointer;font-weight:600;font-size:14px}button:hover{background:#eaf4f2}button.dark{background:var(--teal);color:white;border-color:var(--teal)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d68838;outline-offset:2px}
+input[type=range]{width:100%;padding:0;accent-color:var(--teal);height:27px;cursor:pointer;margin:0}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--teal);vertical-align:-4px;margin:0 7px 0 0}
+#err{font-weight:600;color:#9d3011}#n{font-variant-numeric:tabular-nums}
+label.top{display:grid;gap:6px;min-width:0}
+#setupNote{border-left:3px solid var(--teal);padding-left:12px;margin-top:12px}
+#quick{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#quick button[aria-pressed=true]{color:var(--teal);background:#e2f3ed;border-color:var(--teal)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:14px 0 20px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.stats span{font-size:13px;color:var(--mute);display:block}
+.stats output{font:600 clamp(22px,2.65vw,32px)/1.5 Georgia,serif;font-variant-numeric:tabular-nums}
+#var{color:var(--warm)}
+svg{display:block;width:100%;overflow:visible}
+#msg{padding:10px 14px;background:#edf5f2;font-size:15px;margin-bottom:12px}
+#bars{margin-top:6px}#windows{margin-bottom:2px}
+.head{padding-top:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+details summary{cursor:pointer;font-weight:700}
+details p{margin-top:14px;color:var(--mute)}code{font-size:.96em;overflow-wrap:anywhere}
+#raw{font-size:13px;margin-top:12px;background:#eff4f5;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+footer{padding:0 3px}#mark{font-weight:700;color:var(--warm)}
+@media(max-width:720px){.box{padding:15px}.setup,.stats{grid-template-columns:1fr 1fr;gap:10px}.setup{grid-template-columns:1fr}
+#quick button{font-size:12px}#quick>span{width:100%}.stats output{font-size:clamp(18px,5.6vw,26px)}
+.stats span{font-size:12px}header p{font-size:14px}.mini{font-size:11px}h2{font-size:16px}.hint{font-size:13px}select{font-size:15px}#msg{font-size:14px}}
+@media print{body{background:white}header{background:white;color:var(--ink)}header .mini,header p{color:var(--ink)}button,#quick,input[type=range]{display:none}.box{break-inside:avoid}details{display:none}}
+</style>
+</head>
+<body>
+<header><div><div>
+ <div class="mini">Jared Vogler research program &nbsp; / &nbsp; Production systems &nbsp; / &nbsp; Note 2C</div>
+ <h1>Timing on a three-worker line</h1>
+ <p>Three workers move at speeds 1, 2 and 1. Compare observation windows on the same production run, then see what changes when the starting positions are rounded.</p>
+</div></div></header>
+<main>
+<section class="box">
+ <div class="setup">
+  <label class="top">Starting positions
+  <select id="base">
+   <option value="original">Seven-excursion example</option>
+   <option value="256">Rounded to a grid of 256</option>
+   <option value="251">Rounded to a grid of 251</option>
+   <option value="1000">Rounded to a grid of 1,000</option>
+  </select></label>
+  <label class="top">Completed items, from 12 to 10 billion
+  <span class="controls"><input id="n" inputmode="numeric" value="16,879,862" maxlength="17"><button class="dark" id="apply" type="button">Update</button></span></label>
+ </div>
+ <div id="err" role="alert"></div>
+ <div id="windows"><input id="window" type="range" aria-label="Completed items, logarithmic scale" min="0" max="1000" step="1" value="690"></div>
+ <div class="row">
+  <div id="quick"><span class="hint">Compare windows</span>
+   <button data-n="65821">65,821</button><button data-n="16879862">16.88 million</button>
+   <button data-n="3221291296">3.22 billion</button><button data-n="4295033120">4.30 billion</button>
+  </div>
+  <label><input type="checkbox" id="skip">Omit zero gaps from timing statistics</label>
+ </div>
+ <p id="setupNote" class="hint"></p>
+</section>
+<section class="box">
+ <div class="row"><h2 id="headline"></h2><button id="export">Save exact totals · CSV</button></div>
+ <div class="stats" aria-live="polite">
+  <div><span>Items per time unit</span><output id="rate"></output></div>
+  <div><span>Mean duration</span><output id="mean"></output></div>
+  <div><span>Variance</span><output id="var"></output></div>
+  <div><span>Coefficient of variation</span><output id="cv"></output></div>
+ </div>
+ <div class="row"><h2>Variance since the first completion</h2><span class="hint">Completed items on a logarithmic axis</span></div>
+ <svg id="chart" aria-label="Cumulative variance at sampled observation windows" role="img"></svg>
+ <p id="msg"></p>
+ <div class="head"><h2 id="lastK">Last 24 completion gaps</h2><span class="hint">One bar per item &nbsp; · &nbsp; <span id="mark">Zero gaps marked in orange</span></span></div>
+ <svg id="bars" role="img" aria-label="Exact sequence of the most recent completion gaps"></svg>
+ <p id="summary" class="hint"></p>
+</section>
+<details class="box"><summary>How the model and calculation work</summary>
+<p>After a completion the workers stand at 0, x and 1 − s on a line of length one. The next completion takes s time units. Blocking prevents a worker passing the next one. Return travel takes zero time. With speeds 1, 2 and 1 the next pair is <code>(s, max(0, 1 − x − 2s))</code>. The observed item count includes every completion, even simultaneous ones.</p>
+<p>The example starts at x = 0 with final gap t = (1 − d) / 2. To reproduce d, start with a remainder of zero. For i from 7 down to 1, replace the remainder r by (1 − r) / 2^(2^i). The resulting d is rational. It matches the early excursions of an infinite construction in Note 2C. A finite path cannot establish the theorem for almost every start.</p>
+<p>The calculation uses exact integer sums of durations and squares, grouping alternating pairs and repeated cycles. The variance uses the population denominator. The coefficient of variation divides the standard deviation by the mean. Plots and displayed decimals use rounded values. The CSV preserves exact integer totals. Import large integers as text in spreadsheet software to preserve the digits. Charts connect sampled windows, so very brief changes can be hidden.</p>
+<p>With zero gaps included, the predicted limiting variance range for almost every continuous start is 1/64 to 1/16. An exact finite grid can instead settle into a periodic sequence. The indicator below supplies the initial fraction and exact sufficient statistics for comparison with a separate calculation.</p>
+<div id="raw"></div>
+</details>
+<footer class="hint">Offline research demonstration · Candidate result for independent verification · AI-assisted working material</footer>
+</main>
+<script>
+"use strict";
+const by=id=>document.getElementById(id);
+const min=12,max=1e10,log0=Math.log10(min);
+const show=n=>n.toLocaleString("en-US");
+const val=(a,b)=>Number(a)/Number(b);
+function init(grid){
+ let q=1n,p=0n;
+ for(let i=7;i>=1;i--){p=q-p; q<<=1n<<BigInt(i)}
+ if(grid!=="original"){
+  const m=BigInt(grid), t=((q-p)*m+q)/(2n*q);
+  q=m;p=m-2n*t;
+ }
+ const blocks=[],init=p,D=2n*q;
+ while(true){
+  if(p===0n){blocks.push({kind:"pair",M:2n,loop:true});break}
+  if(p===q){blocks.push({kind:"corner",M:3n,loop:true});break}
+  const e=2n*((q+p-1n)/(2n*p)),high=e*p>q,r=high?e*p-q:q-e*p;
+  const M=e+(high?1n:3n),loop=r===p;
+  blocks.push({kind:"bulk",p,e,M,high,loop});
+  if(loop)break;
+  p=r;
+ }
+ function partial(b,n){
+  if(b.kind==="pair")return [q*((n+1n)/2n), q*q*((n+1n)/2n), n/2n];
+  if(b.kind==="corner")return n<2n?[0n,0n,n]:[D,D*D,n-1n];
+  const {p,e}=b,m=n<e?n:e,i=m/2n,A=i*(i+1n)/2n,B=i*(i+1n)*(2n*i+1n)/6n;
+  let sum=i*(q+p),sq=i*(q+p)**2n-4n*p*(q+p)*A+8n*p*p*B,z=0n;
+  if(m%2n===1n){let r=q-m*p;sum+=r;sq+=r*r}
+  if(n>e) z++;
+  if(n>=e+2n){let r=D-e*p;sum+=r;sq+=r*r}
+  if(n===e+3n)z++;
+  return [sum,sq,z];
+ }
+ function run(N){
+  let remain=BigInt(N),sum=0n,sq=0n,z=0n;
+  function add(b,i,c=1n){let [a,d,r]=partial(b,i);sum+=a*c;sq+=d*c;z+=r*c}
+  for(const b of blocks){
+   if(remain<b.M){add(b,remain);break}
+   if(b.loop){add(b,b.M,remain/b.M);add(b,remain%b.M);break}
+   add(b,b.M);remain-=b.M;
+  }
+  return {sum,sq,z};
+ }
+ let cycle=blocks.at(-1).M;
+ return {q,D,p:init,run,cycle};
+}
+function timing(N) {
+ const {sum,sq,z}=plan.run(N),m=BigInt(N)-(by("skip").checked?z:0n),D=plan.D;
+ const v=sq*m-sum*sum;
+ return {sum,sq,z,m,rate:val(BigInt(N)*D,sum),mean:val(sum,D*m),
+ variance:val(v,(m*D)**2n),cv:Math.sqrt(val(v,sum*sum))};
+}
+let plan,selected=16879862,curve=[],axisTop=0;
+const ink="#345469",teal="#007167",orange="#a64a19",rule="#d9e3e4";
+function svg(canvas,h){const w=Math.max(244,Math.round(canvas.getBoundingClientRect().width));canvas.setAttribute("viewBox","0 0 "+w+" "+h);return w}
+function line(x,y,X,Y,color){return '<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+color+'" />'}
+function label(x,y,t,anchor="start",size=12){return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+ink+'" font-size="'+size+'">'+t+'</text>'}
+function refresh(){
+ plan=init(by("base").value);
+ const points=new Set();
+ for(let i=0;i<=700;i++)points.add(Math.floor(10**(log0+(10-log0)*i/700)+.5));
+ document.querySelectorAll("[data-n]").forEach(btn=>points.add(Number(btn.dataset.n)));
+ curve=[...points].sort((a,b)=>a-b).map(n=>[n,timing(n).variance]);
+ axisTop=Math.max(.08,...curve.map(p=>p[1]*1.03));
+ render(selected);
+}
+function graph(v){
+ const c=by("chart"),w=svg(c,228),a=43,b=w-11;
+ const x=n=>a+(b-a)*(Math.log10(n)-log0)/(10-log0),y=m=>190-171*m/axisTop;
+ let out="";
+ for(let i=0;i<=4;i++){
+   let m=axisTop*i/4;out+=line(a,y(m),b,y(m),rule)+label(a-6,y(m)+4,m.toFixed(2),"end",11);
+ }
+ for(const [n,t] of (w<525?[[100,"100"],[1e5,"100k"],[1e8,"100m"],[1e10,"10bn"]]:[[100,"100"],[1e3,"1k"],[1e4,"10k"],[1e5,"100k"],[1e6,"1m"],[1e7,"10m"],[1e8,"100m"],[1e9,"1bn"],[1e10,"10bn"]])){
+   out+=line(x(n),190,x(n),195,ink)+label(x(n)+(n===1e10?6:0),211,t,n===1e10?"end":"middle",11)
+ }
+ const path=curve.map(([n,m])=>x(n).toFixed(2)+","+y(m).toFixed(2)).join(" ");
+ out+='<polyline fill="none" stroke="'+teal+'" stroke-width="2.25" points="'+path+'"/>';
+ out+=line(x(selected),15,x(selected),190,orange)+'<circle r="5.5" cx="'+x(selected)+'" cy="'+y(v)+'" fill="'+orange+'" stroke="#fff" stroke-width="1.5"/>';
+ c.innerHTML=out;
+ c.setAttribute("aria-label","Variance "+v.toFixed(7)+" after "+show(selected)+" completions. Teal line shows other horizons.");
+}
+function recent(){
+ const c=by("bars"),w=svg(c,120),first=Math.max(0,selected-24),num=selected-first;
+ by("lastK").textContent="Last "+num+" completion gaps";let size=(w-36)/num,out=line(30,101,w,101,rule)+label(22,104,"0","end",11);
+ let s=plan.run(first).sum;
+ const xs=[];
+ for(let i=1;i<=num;i++){
+   let t=plan.run(first+i).sum;xs.push(val(t-s,plan.D));s=t;
+ }
+ const high=Math.max(.5,...xs);
+ out+=line(30,12,w,12,rule)+label(24,16,high.toFixed(2),"end",10);
+ xs.forEach((x,i)=>{
+  const h=x/high*89;
+  out+='<rect x="'+(31+i*size)+'" y="'+(101-Math.max(2.7,h))+'" width="'+Math.max(1,size-2.5)+'" height="'+Math.max(2.7,h)+'" fill="'+(x?teal:orange)+'"><title>Item '+show(first+i+1)+' · '+x.toFixed(10)+'</title></rect>'
+ });
+ c.innerHTML=out;
+}
+function render(n){
+ selected=n;
+ by("err").textContent="";
+ by("n").value=show(n);
+ by("window").value=Math.round(1000*(Math.log10(n)-log0)/(10-log0));
+ by("window").setAttribute("aria-valuetext",show(n)+" items");
+ document.querySelectorAll("[data-n]").forEach(btn=>btn.setAttribute("aria-pressed",String(Number(btn.dataset.n)===n)));
+ const a=timing(n), original=by("base").value==="original";
+ by("headline").textContent="First "+show(n)+" items";
+ by("setupNote").textContent="Workers start at 0, 0 and "+(1-val(plan.q-plan.p,plan.D)).toFixed(10)+". "+
+ (original?"The example uses an exact rational start. Compare 16.88 million with 3.22 billion items.":"Only the initial gap is rounded. This grid eventually repeats every "+show(Number(plan.cycle))+" completions.");
+ for(const [id,value] of [["rate",a.rate],["mean",a.mean],["var",a.variance],["cv",a.cv]])by(id).textContent=value.toFixed(7);
+ by("summary").textContent=show(a.z)+" zero gaps in the full run. The timing statistics use "+show(a.m)+" observations. Item rate always counts all completions.";
+ by("msg").textContent=original?"The time between completions averages close to 0.25 in long runs. Compare the variance at different windows to see how the sample changes.":"The eventual cycle repeats. Its duration pattern determines a single limiting variance for this rounded start.";
+ by("raw").textContent="Starting gap = "+(plan.q-plan.p)+" / "+plan.D+"\nSum of included gaps = "+a.sum+" / "+plan.D+"\nSum of squared gaps = "+a.sq+" / "+plan.D**2n+"\nIncluded gaps = "+a.m;
+ graph(a.variance);recent();
+}
+function submit(){
+ const text=by("n").value.trim().replaceAll(",","");
+ const n=Number(text);
+ if(!/^\d+$/.test(text)||n<min||n>max){by("err").textContent="Enter a whole number from 12 to 10,000,000,000.";return}
+ render(n)
+}
+by("window").oninput=e=>render(Math.round(10**(log0+(10-log0)*e.target.value/1000)));
+by("n").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();submit()}};
+by("apply").onclick=submit;
+by("base").onchange=refresh;by("skip").onchange=refresh;
+document.querySelectorAll("[data-n]").forEach(btn=>btn.onclick=()=>render(Number(btn.dataset.n)));
+by("export").onclick=()=>{
+ const a=timing(selected);
+ const rows=[["grid","completed","zero_gaps","timing_count","gap_numerator","denominator","total_numerator","squares_numerator","squares_denominator"],[by("base").value,selected,a.z,a.m,plan.q-plan.p,plan.D,a.sum,a.sq,plan.D**2n]];
+ const file=new Blob([rows.map(r=>r.join(",")).join("\r\n")+"\r\n"],{type:"text/csv;charset=utf-8"});
+ const ref=URL.createObjectURL(file),link=document.createElement("a");
+ link.href=ref;link.download="Vogler-line-"+selected+".csv";link.click();setTimeout(()=>URL.revokeObjectURL(ref),3000);
+};
+window.addEventListener("resize",()=>{graph(timing(selected).variance);recent()});
+refresh();
+</script></body></html>

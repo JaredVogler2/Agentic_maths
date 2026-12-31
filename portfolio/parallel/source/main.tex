@@ -1,0 +1,165 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo,amsmath,amssymb,booktabs,array,longtable,calc,xcolor,fancyhdr,titlesec,graphicx,etoolbox,enumitem,microtype}
+\usepackage[scaled=0.9]{helvet}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{17334C}
+\definecolor{teal}{HTML}{006B68}
+\definecolor{graytext}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdfauthor={Jared Vogler research program},pdftitle={How many components break a reliability comparison?}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{ink}\hyperlink{section.1}{VOGLER \quad / \quad CONTENTS}}
+\rhead{\sffamily\small\color{teal}INDEPENDENT REVIEW REQUESTED}
+\lfoot{\sffamily\small\color{graytext}31 December 2026\quad / \quad AI-assisted draft}
+\rfoot{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\titleformat{\section}{\sffamily\bfseries\LARGE\color{ink}\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}\raggedright}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\normalsize\color{ink}\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1pt}{9pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlist{leftmargin=1.45em,topsep=3pt,itemsep=3pt,parsep=0pt}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}}
+\newcommand{\real}[1]{#1}
+\providecommand{\passthrough}[1]{#1}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\clubpenalty=7000\widowpenalty=7000\displaywidowpenalty=7000
+\begin{document}
+\begingroup\fontsize{12}{15.5}\selectfont\setlength{\parskip}{8pt}\section{How many components break a reliability comparison?}
+
+\textbf{Reliability engineering · Independent review requested by Jared Vogler}
+
+\href{https://www.columbia.edu/~bc2159/LR5.pdf}{Wang and Cheng, conjecture (2)} ask for likelihood ratio ordering of maxima of independent exponentials under a cone of rate changes. The integer examples on page 2 give a way to test that conjecture without a numerical optimizer.
+
+\textbf{A short calculation.} Start with one rate 1000, seven rates 1001 and thirteen rates 1280. Increase the first and the last thirteen by one. Compare the two maximum densities at \(\exp(t)=101/100\) and \(100/99\). The original density divided by the changed density falls. Note 13 also gives a 34-component example in which total hazards agree.
+
+\textbf{Separate question.} Are 21 and 34 minimal? The draft uses a rational cover of a continuous parameter space. Check the admissible increments and the direction of the ratio first. The explicit disproofs stand on their own if the proposed lower bounds need correction.
+
+\subsection{Read the argument}
+
+Select a section below. Numbers identify notes in the research archive.
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+\item \hyperlink{section.2}{13. When likelihood ratio ordering of parallel systems first fails}
+\item \hyperlink{section.3}{Verification and context}
+\item \hyperlink{section.4}{Research record and replication}
+\end{itemize}
+\par\medskip{\color{teal}\hrule height 0.5pt}\smallskip\subsection{Study materials}
+
+Jared Vogler initiated this research program and directed AI-assisted analysis and testing. Independent assessment of the proofs and prior work is open. See the \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/parallel}{study page}, \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/parallel/validation.md}{validation record} and \href{https://raw.githubusercontent.com/JaredVogler2/Agentic_maths/main/portfolio/parallel/study.zip}{downloadable files} for the evidence and editable source.
+\par\endgroup
+\clearpage
+\section{13. When likelihood ratio ordering of parallel systems first fails}
+
+\textbf{Candidate sharp result.} Wang and Cheng\textquotesingle s conjecture (2) holds through 20 components and fails in every dimension starting at 21. When total hazards must agree, the respective thresholds are 33 and 34. The upper examples use only integer rates. The lower results use a finite cover of real parameters with rational certificates. The examples alone refute the universal conjecture, independently of that computation.
+
+\subsection{Statement and a short counterexample}
+
+For independent exponentials of positive rates \(\lambda_1\le\cdots\le\lambda_n\), let \(T_\lambda\) be their maximum with density \(f_\lambda\). Define \(\lambda\ge_l\mu\) for two sorted vectors when \(\mu-\lambda\) is a nonnegative combination of basic directions v. A basic direction has first entry 1, a prefix of zeros and ones and a suffix of zeros and minus ones, with at least as many positive as negative entries. The suffix may be empty. The proposed implication requires \(f_\lambda/f_\mu\) nondecreasing. Wang and Cheng proved it for \(n\le5\).
+
+For a quick disproof take 36 components. Superscripts in brackets denote repetition. Take \[\lambda=(12,13^{[10]},17^{[25]}),\qquad \mu=(13^{[11]},18^{[25]}).\] Their difference \(\mu-\lambda\) is itself basic. Put \(q=\exp(t)\), \(u_i=\lambda_i/(q^{\lambda_i}-1)\), \(D_\lambda=(\log f_\lambda)'\). From the product distribution function and its logarithmic derivative, \[F_\lambda(t)=\prod_i(1-q^{-\lambda_i}),\quad
+f_\lambda=F_\lambda\sum_i u_i,\quad
+D_\lambda=\sum_i u_i-\frac{\sum_i u_i(\lambda_i+u_i)}{\sum_i u_i}.\tag{P1}\] At \(q=2\) the two values are \[D_\lambda=-\frac{465957160718120678043}{34682476363376619709},\qquad D_\mu=-\frac{4885937170740197}{363810383789909}.\] Thus \(D_\lambda-D_\mu<-1/200\) and the ratio decreases locally.
+
+\subsection{The sharp examples}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  For \textbf{21} use \(\lambda=(1000,1001^{[7]},1280^{[13]})\) and \(\mu=(1001^{[8]},1281^{[13]})\). At \(q=101/100\), \(10^6(D_\lambda-D_\mu)\) lies strictly between \(-770\) and \(-769\).
+\item
+  For \textbf{34} use \(\lambda=(660,661^{[10]},818^{[11]},2100^{[12]})\) and \(\mu=(661^{[11]},819^{[11]},2099^{[12]})\). The basic increment has twelve ones and twelve minus ones. At \(q=61/60\), \(10^6(D_\lambda-D_\mu)\) lies strictly between \(-45\) and \(-44\).
+\end{enumerate}
+
+The three comparisons require only substitution into (P1). For an independent check differentiate the product one factor at a time and compare the ratios at two times by cross multiplication. The 21-component ratio falls from approximately \(1.0020422445713\) at \(q=101/100\) to \(1.0020421634372\) at \(q=100/99\). With 34 components the ratio falls from \(1.0025462647211\) at \(q=61/60\) to \(1.0025462592238\) at \(q=(61/60+60/59)/2\). The code uses exact integers. Appending sufficiently high identical rates to both sides preserves strict failure by (P1) and the limit as each added rate tends to infinity. The added direction coordinates are zero. Small identical increasing perturbations to both rate lists also remove ties.
+\clearpage
+\subsection{Why a smaller example is impossible, subject to the cover}
+
+Fix time and write \(x_i=t\lambda_i\). Define functions of a positive scalar x, extended by continuity at zero when needed, \[
+z=\frac{x}{e^x-1},\quad h=x+z,\quad
+g=-z'/z=1-(1-z)/x,\quad w=-z'=zg,\quad r=x+2z-1/g.
+\] Here g increases from \(1/2\) to 1 since \(g'=1/x^2-1/(2\sinh(x/2))^2>0\). Also w decreases from \(1/2\) to zero. Indeed \(z''\) has the sign of \((x-2)e^x+x+2\), positive by two differentiations. Thus \(h'=1-w>0\) and \(r'=1-2w+g'/g^2>0\). Note \(r=h-(1-w)/g<h\).
+
+With \(S=\sum z_i\), \(B=\sum z_i h_i\) and \(A=S+B/S\), (P1) gives \[tD_\lambda=S-B/S,\qquad
+\partial_{x_i}(S-B/S)=-w_i(A-r_i)/S.\] We need \(\sum v_i w_i(A-r_i)\ge0\) for every basic direction at every sorted x. Linearity and integration on the segment between sorted endpoints then prove the likelihood ratio comparison. When the sums of the rates agree, every basic direction used with positive coefficient must have equally many plus and minus entries, since all direction sums are nonnegative.
+
+Write \(a=x_1\), \(\delta=A-h(a)>0\). The values \(w_i(A-r_i)\) decrease while nonnegative, starting strictly positive. If every plus entry lies in this range, match each minus to a distinct earlier plus. Each pair contributes nonnegatively. Otherwise let J contain precisely the m plus indices with \(r_i>A\). Now every minus index has \(r_i>A\) and helps. Keeping just the first positive contribution against J suffices. In the unrestricted case \(m\le19\) for \(n\le20\). In the equal-total case at least \(m+1\) minus indices follow, so \(m\le15\) for \(n\le33\). Define \[ L=\max(20-m,32-2m).\] In either case at most L indices have \(h_i\le A\), because all m indices in J and, for equal totals, those \(m+1\) minus indices have \(h_i>A\).
+
+Set \(p_i=z_i/z(a)\), \(t_i=h_i-A>0\) for \(i\in J\) and \(b_0=\sum_{h_i\le A}p_i\le L\). Since \(\sum z_i(h_i-A)=-S^2\) and \(S\ge b_0 z(a)\), we have \[\sum_{i\in J}p_i t_i\le b_0\delta-b_0^2 z(a)
+\le C=\max_{0\le b\le L}(b\delta-b^2z(a)).\tag{P2}\] After division by \(z(a)\), the target is to show \[\sum_{i\in J}p_i[g_i t_i-1+w_i] \le H=1-w(a)+g(a)\delta.\] For any multiplier \(0\le l\le1\) subtract \(l t_i\) in each bracket and bound the sum of the removed terms by \(lC\). This leaves a common one-variable upper bound for each summand. Write \(d=x_i-a\). Then \(0<t_i\le d-\delta\) since z decreases.
+
+\clearpage
+
+\subsection{A finite certificate over continuous variables}
+
+It suffices to find, at each \((a,\delta,m)\), one l satisfying \[ lC+m\sup_{d\ge0}\frac{z(a+d)}{z(a)}
+\left[(g(a+d)-l)_+(d-\delta)_+-1+w(a+d)\right]_+ < H.\tag{P3}\] The positive parts only increase the upper bound in (P2). The ratio decreases in a and in d because \((\log z)'=-g\) is negative and decreasing. Hence it is at most \(z(d)\). For \(\delta\ge6\) take \(l=0\). A positive summand needs \(d\ge6\) and is bounded by \(d^2/(e^d-1)\le36/(e^6-1)\). Even nineteen such terms sum to less than \(1/2+\delta/2\le H\). For any \(\delta\) and \(d\ge16\), the same bound at 16 is below \(1/20000\). The elementary exponential comparisons are also included in the verifier.
+
+For a box \(a\in[A_0,A_1]\), \(\delta\in[D_0,D_1]\) and a cell \(d\in[u,v]\) use \[
+\begin{aligned}
+H_*&=1-w(A_0)+g(A_0)\delta,\quad C^*=\max_{0\le b\le L}(b\delta-b^2z(A_1)),\\
+R&=z(A_0+u)/z(A_0),\quad G=g(A_1+v),\quad W=w(A_0+u).
+\end{aligned}
+\] At infinity take \(z=0,g=1\). For the same l at both \(\delta\) endpoints verify \[ H_*-l C^* > m\max\{1/20000,\ R[(G-l)_+(v-\delta)_+-1+W]\}.\tag{P4}\] For fixed l the right side plus \(l C^*-H_*\) is convex in \(\delta\), as a sum of maxima of affine functions. The two endpoint checks therefore cover the entire interval. All substitutions in (P4) bound in the needed direction by the monotonicities above. A negative bracket is harmless because the separate positive bound in the maximum covers zero.
+
+\subsubsection{How to audit the computation}
+
+The file evidence/parallel\_cover.txt gives 2,390 rows with a bounds, L, m and the \(\delta\) bounds and multiplier in units of \(1/20000\). Every \(m=1,\ldots,19\) is covered for every a. The a breakpoints are integers 0 through 5, quarters 6 through 16, then 17, 18, 19, 20, 24, 28, 36, 48, 64, 80 and infinity. The d mesh uses 16, 128, 512, 128, 32 and 4 cells per unit on consecutive intervals with endpoints \(0,1,2,4,5,8,16\).
+
+scripts/parallel\_cover.py encloses \(\exp(1/512)\) by Taylor summation and takes powers with integer outward rounding. It locates multipliers by intersecting linear constraints and bisects the \(\delta\) range. The separate scripts/parallel\_check.py checks the cover for gaps and verifies (P4) using alternating Taylor bounds for \(\exp(-x/4096)\) followed by twelve squarings. It checks 4,780 endpoints against 1,424 finite cells each. The smallest lower bound on the finite-cell slack exceeded 0.0006. The large-d test is separate. This completes the computer-assisted argument. \(\square\)
+
+\textbf{Editorial risk.} Check the basic directions, the sign of the density ratio, the identity in (P2) and the equal-total count before trusting minimality. A reader can assess the simple disproof even if the lower bound needs revision. The work concerns likelihood ratio order. It does not imply that raising hazards improves lifetime in the usual stochastic order.
+
+\clearpage
+\section{Verification and context}
+
+\subsection{Parallel-system reliability}
+
+\href{https://github.com/JaredVogler2/Agentic_maths/tree/0d3b540585ed39c9ed768fdcc178bc8f352982e7/publication_scout/opportunities/PS-L033_wang-cheng-l-order}{PS-L033} reduces the question to directional derivatives. Note 13 adds exact integer-rate counterexamples and computer-assisted lower bounds, including the equal-total variant. \href{https://www.columbia.edu/~bc2159/LR5.pdf}{Wang and Cheng}, pp. 2--3, define the basic directions and conjecture (2), with proof through five components. See \href{https://doi.org/10.1080/03610926.2020.1866205}{the publisher record}. Their \href{https://www.columbia.edu/~bc2159/LRO2.pdf}{follow-up} and \href{https://doi.org/10.5281/zenodo.25520129}{Schubr\textquotesingle s preprint} address two components in a different family of directions. Check the orientation of the ratio, sorting and equal-sum restriction in the original, and search subsequent work on maxima of heterogeneous exponentials. The 21- and 34-component disproofs stand separately from the minimality proof.
+
+\subsection{Replay}
+
+Run \textbf{python replay.py parallel} in the extracted folder. The code checks the specified examples. The proof and historical priority still need independent expert review. Differentiate the product distribution directly and cross-multiply densities at two distinct times using exact arithmetic. Cover generation and verification are separate.
+
+The witnesses have 21 and 34 components. The lower-bound verifier checks all 2,390 boxes, with 4,780 endpoint computations and 1,424 finite cells per endpoint, plus tails.
+
+\subsection{First independent check}
+
+Use the paper\textquotesingle s definition to reconstruct both the cone and density ratio. Recheck the count L when the direction sum is zero. Try to defeat the bound at adjacent cells near the minimum slack.
+
+\clearpage
+\begingroup\fontsize{12}{15.5}\selectfont\setlength{\parskip}{6pt}
+\section{Research record and replication}
+
+\textbf{Jared Vogler \quad / \quad Operations research and industrial engineering \quad / \quad Study 03}
+
+This working paper is part of a \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio}{collection of ten studies} open for independent review. The note numbers preserve the original research sequence. The portfolio numbers identify the studies in this release.
+
+\subsection{How to check the result}
+
+\begin{enumerate}
+\item Open the \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/parallel}{study page} and the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/parallel/validation.md}{validation record}. The latter distinguishes an illustrative calculation from the wider computational checks. The mathematical claims still require a proof audit.
+\item Download the \href{https://raw.githubusercontent.com/JaredVogler2/Agentic_maths/main/portfolio/parallel/study.zip}{standalone study archive} and extract it. In the study directory run \texttt{python quickcheck.py}. The example uses the Python standard library.
+\item For a full replay, install the versions in \texttt{requirements.txt} in a separate Python environment. Run \texttt{python replay.py parallel} with assertions enabled. The tests use temporary directories. Compare the output with the saved \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/parallel/evidence}{evidence}.
+\item Compare the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/parallel/SOURCES.md}{record of earlier work} with the latest versions of the cited results. Record the exact model assumptions, any failure case and the Git revision tested.
+\end{enumerate}
+
+\subsection{Contribution and disclosure}
+
+Jared Vogler reports initiating and directing this research program. He used OpenAI Codex to develop candidate arguments, write code, run checks and prepare the draft. Calculations made with different implementations in the same research session can share errors. No external human verification, novelty determination or peer review is claimed.
+
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/parallel/AUTHORSHIP.md}{contribution record} distinguishes this release from a future submission. A prospective academic lead would independently verify the work, assess its significance and coordinate the writing and publication process. The contributors would establish authorship from their actual work under the selected journal's requirements.
+
+\subsection{Referencing this version}
+
+Use the title on the first page, Jared Vogler's research program, the release date, the study number and the exact repository revision. Include the note and page for a particular claim. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/parallel/CITATION.cff}{citation file} records the accompanying research materials.
+
+\par\endgroup
+\end{document}

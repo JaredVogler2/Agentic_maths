@@ -1,0 +1,343 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo,amsmath,amssymb,booktabs,array,longtable,calc,xcolor,fancyhdr,titlesec,graphicx,etoolbox,enumitem,microtype}
+\usepackage[scaled=0.9]{helvet}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{17334C}
+\definecolor{teal}{HTML}{006B68}
+\definecolor{graytext}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdfauthor={Jared Vogler research program},pdftitle={How much drift can a four-site test miss?}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{ink}\hyperlink{section.1}{VOGLER \quad / \quad CONTENTS}}
+\rhead{\sffamily\small\color{teal}INDEPENDENT REVIEW REQUESTED}
+\lfoot{\sffamily\small\color{graytext}31 December 2026\quad / \quad AI-assisted draft}
+\rfoot{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\titleformat{\section}{\sffamily\bfseries\LARGE\color{ink}\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}\raggedright}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\normalsize\color{ink}\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1pt}{9pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlist{leftmargin=1.45em,topsep=3pt,itemsep=3pt,parsep=0pt}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}}
+\newcommand{\real}[1]{#1}
+\providecommand{\passthrough}[1]{#1}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\clubpenalty=7000\widowpenalty=7000\displaywidowpenalty=7000
+\begin{document}
+\begingroup\fontsize{12}{15.5}\selectfont\setlength{\parskip}{8pt}\section{How much drift can a four-site test miss?}
+
+\textbf{Robust optimization · Independent review requested by Jared Vogler}
+
+\href{https://arxiv.org/pdf/2306.14042}{Shvartsman\textquotesingle s Theorem 5.2} gives a factor of three in a general planar setting. Here each half-plane normal has two coordinates of the same weak sign. For any prescribed set of at least two nonparallel directions \((p,q)\) with \(p,q\ge0\), the proposed sharp factor for four-site tests in the maximum norm is \[1+\sup_{(p,q)}\frac{2pq}{p^2+q^2}.\]
+
+\textbf{Why the directions matter.} The guarantee reaches two when equally weighted channels are allowed. If each smaller coefficient is at most half the larger, 1.8 suffices. Taking any larger fixed sample size cannot improve the worst-case guarantee for the chosen set of directions.
+
+\textbf{First check.} Start with 9D. Check the split in (C6) across the change of dominant axis and the endpoint signs in (C7). Note 9C supplies the transport argument. The separate Jülich illustration in Note 9 has three channels and a tolerance selected after seeing the curve. The theorem does not certify that field model.
+
+\subsection{Read the argument}
+
+Select a section below. Numbers identify notes in the research archive.
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+\item \hyperlink{section.2}{9. A drifting rain calibration can pass every five-day test and fail on six}
+\item \hyperlink{section.3}{9B. No fixed sample size certifies a drift limit}
+\item \hyperlink{section.4}{9C. Four local fits give a sharp factor of two}
+\item \hyperlink{section.5}{9D. The exact loss for a prescribed set of directions}
+\item \hyperlink{section.6}{Verification and context}
+\item \hyperlink{section.7}{Research record and replication}
+\end{itemize}
+\par\medskip{\color{teal}\hrule height 0.5pt}\smallskip\subsection{Study materials}
+
+Jared Vogler initiated this research program and directed AI-assisted analysis and testing. Independent assessment of the proofs and prior work is open. See the \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/rain}{study page}, \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/rain/validation.md}{validation record} and \href{https://raw.githubusercontent.com/JaredVogler2/Agentic_maths/main/portfolio/rain/study.zip}{downloadable files} for the evidence and editable source.
+\par\endgroup
+\clearpage
+\section{9. A drifting rain calibration can pass every five-day test and fail on six}
+
+\textbf{Candidate field reanalysis.} On the 20 retained Jülich dates in AB3, permit a different vector of three size corrections on each day. At 15.7\% gauge tolerance, every subset of at most five dates fits a drift limit of 0.0058 multiplier units per calendar day. One six-date subset does not. Exact rational certificates give the worst five-date requirement as 0.005764241 and the full requirement as 0.005842648, rounded. The six dates are July 10, 15, 16 and August 4, 13, 18 of 2024. This is a model compatibility result. The tolerance was chosen after examining the curve.
+
+\subsection{Data and model}
+
+Use the archived ten-decimal class depths in data/field\_check.csv, checked against the independently tabulated gauge and total depth in data/days.csv. AB3 used paired Pluvio2 and Parsivel2 records at JOYCE during June--August 2024, with a 2 mm gauge minimum, coverage and quality exclusions and a 50\% velocity filter. The original archived products have not been reprocessed here. See the source ledger for attribution and filtering details.
+
+Let \(a_i\) be the row of class depths divided by gauge depth. Fit vectors \(x_i\in[2/3,4/3]^3\) by minimizing \(L\ge0\) subject to \[|a_i x_i-1|\le t,\qquad \|x_{i+1}-x_i\|_\infty\le L(s_{i+1}-s_i).\] Use elapsed calendar days for s. A sensitivity analysis instead increments s by one per retained record. The vectors interpolate linearly between observations, preserving box and drift constraints. This makes deleting a measurement equivalent to dropping its gauge inequalities while keeping the calendar for the primary analysis.
+
+\small\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+Gauge tolerance
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Minimum drift per day
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Minimum drift per retained-record step
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0\% & 0.29297547 & 0.29297547 \\
+10\% & 0.08854133 & 0.10216317 \\
+15\% & 0.01195284 & 0.02525111 \\
+15.7\% & 0.00584265 & 0.01640452 \\
+18\% & 0.00169976 & 0.00760600 \\
+20\% & 0.00049163 & 0.00219194 \\
+21\% & 0.00000156 & 0.00000641 \\
+22\% & 0 & 0 \\
+\end{longtable}\normalsize
+
+Both piecewise linear curves have 13 distinct slopes over zero to 25\%, reaching zero at the original common-calibration threshold near 21.00327\%. With no gauge tolerance July 15 and 16 alone force the daily drift. At larger tolerances a wider set of dates matters.
+
+\subsection{Proof of the six-date claim}
+
+Each saved record supplies a feasible primal path and a nonpositive dual vector for inequalities \(Az\le b+tq\). Its weighted row sum is the cost vector and its weighted right side is exactly the primal objective. Therefore only dates with nonzero dual gauge coefficients are needed for that lower bound. Other dates retain only interpolation and box constraints.
+
+At \(t=157/1000\) the six dates listed above support the full bound. Remove each of those six in turn and solve the remaining 19-date problem, still using elapsed days. The largest of these six optima occurs on removing August 4. It is strictly below 0.0058 and the corresponding dual uses only the other five dates. Every set of at most five omits one of the six, so one of these six primal fits restricts to it. Conversely the five supporting dates of the largest deletion force that very lower bound. This proves sharpness without thousands of separate optimizations. The same proof establishes that each of the six is essential.
+
+\subsection{Verification and scope}
+
+The generator uses floating linear programming to locate candidate bases, followed by exact inversion. The separate standard-library checker reconstructs all row coefficients directly from the decimal strings and checks primal feasibility, dual signs, stationarity and equality. For each interval between successive saved tolerances it verifies that an endpoint dual supports the other endpoint. Interpolating primal paths and applying this same dual proves the entire interval. Additional sample points in the files are not extra changes of slope.
+
+This is an exploratory statistic conditional on the dates, filtering, box, gauge convention and elapsed-time metric. It does not measure physical drift, establish causation or correct erosivity. The five-to-six separation is small. A replication should freeze the filter, split by station or season and propagate instrument and timestamp uncertainty before making a field claim.
+\par\medskip\begin{minipage}{\linewidth}\centering\includegraphics[width=.94\linewidth]{figures/frontier.pdf}\par\smallskip\small\raggedright The left panel uses verified piecewise linear frontiers. The right panel deletes each supporting date from the full record in turn. The dashed line marks the 0.0058 drift limit.
+\end{minipage}\clearpage
+\section{9B. No fixed sample size certifies a drift limit}
+
+\textbf{Candidate optimization theorem.} For the same model with only two channels, even strictly positive rows in just two fixed directions can require an arbitrarily long record to certify the exact drift limit. This remains true for any prescribed \(0\le t<1\) and directions arbitrarily close to parallel. A synthetic family has closed forms for both the full optimum and the largest optimum after any deletion. The distinction between an exact and an approximate test matters. The finiteness principle of Fefferman and Shvartsman permits a multiplicative loss.
+
+\subsection{Construction and exact claim}
+
+Use dates \(0,1,\ldots,m\) with \(m\ge4\). Start \(p_0=(1,1)\). Set \(L=1/(10m)\) and, from date j to \(j+1\), add L to coordinate one for j even or subtract L from coordinate two for j odd. For any \(0<\eta<1\) take \[
+a_0=(1,\eta),\quad a_j=(1,1)\quad (0<j<m),\quad
+a_m=\begin{cases}(\eta,1)&m\text{ even},\\(1,\eta)&m\text{ odd}.\end{cases}
+\] Use measurement rows \(r_j=(1+(-1)^j t)a_j/(a_j\cdot p_j)\). At date j require \(|r_j\cdot x_j-1|\le t\) and \(x_j\in[2/3,4/3]^2\). Keep calendar time when deleting rows. Write \(b=\eta/(1-\eta)\). Denote the full minimum drift by \(D_0\) and the maximum of the minima over \textbf{all proper subsets} by \(D_1\). We claim \[ D_q=L-\frac{(2b+q)L}{m+4b},\qquad q=0,1. \tag{C1}\] In particular \(D_0-D_1=L/(m+4b)>0\). For odd m only \((1,1)\) and \((1,\eta)\) occur up to scaling. A test with limit \(D_1\) accepts every proper subset and rejects the entire record. In contrast if all rows are parallel, an exact two-date test suffices. Indeed for a common positive row a, project the feasible sets onto the scalar \(a\cdot x/\sum a_i\). They are intervals, with a simultaneous lift along the diagonal. If every pair of intervals permits drift D, the maximum of their lower endpoints minus D times the distance from each date gives a feasible scalar path.
+
+\subsection{Lower bounds from the two coordinates}
+
+Define \((X_j,Y_j)\) by \(x_j=p_j+(X_j,-Y_j)\). Let \((u_j,s_j)\) be \((X_j,Y_j)\) at even j and \((Y_j,X_j)\) at odd j. Use only the measurement inequality tight at \(p_j\). For a retained interior date we get \(u_j\le s_j\). At the endpoints we get \(u_0\le\eta s_0\) and \(s_m\ge\eta u_m\). For a feasible drift D put \(\delta=L-D\). Each edge gives \[s_{j+1}\le u_j-\delta,\qquad |u_{j+1}-s_j|\le D. \tag{C2}\] If the first two and last two rows remain, then \[u_0\le\eta(u_0-\delta+D),\qquad s_m\ge\eta(s_m+\delta-D).\] Thus \(u_0\le A\), \(s_m\ge-A\), where \(A=b(L-2\delta)\). In the full record we have \(s_m\le u_0-m\delta\). So \(m\delta\le2A\), giving the bound for \(D_0\).
+
+\clearpage
+
+For a deletion \(2\le k\le m-2\) we can still use \[u_k\le s_{k-1}+D\le u_{k-2}-\delta+D=u_{k-2}-2\delta+L.\] Here and throughout one may interpolate at the missing date. Continuing the other steps as before gives \(s_m\le u_0-m\delta+L\). Hence \(m\delta\le2A+L\), proving the claimed lower bound for \(D_1\). To attain this maximum it suffices that one interior deletion reaches the bound and that every deletion admits a path at that drift.
+
+\subsection{Matching paths}
+
+Take \(\delta=(2b+q)L/(m+4b)\) and \(D=L-\delta\). Then \(D\ge L/2\) and \(m\delta=2A+qL\). In the full case use \(q=0\), and set \[s_j=u_j=A-j\delta,\] except for \(s_0=A/\eta\) and \(u_m=-A/\eta\). All retained measurements stay on the same edge of their strips. The active coordinate changes by D on each step, and the other changes by \(\delta\) except on the two end steps where it changes by D.
+
+For deletion k take \(q=1\). Use the left line for incoming coordinates up to and including k and the right line thereafter. For outgoing coordinates switch one step earlier. Explicitly, \[
+s_j=\begin{cases} A-j\delta&j\le k,\\-A+(m-j)\delta&j>k,\end{cases}
+\qquad
+u_j=\begin{cases} A-j\delta&j< k,\\-A+(m-j)\delta&j\ge k.\end{cases}
+\] Set \(s_0=A/\eta\) if retained, otherwise \(s_0=u_1\). Set \(u_m=-A/\eta\) if retained, otherwise \(u_m=s_{m-1}\). Again every retained measurement has its nominal value. On every edge \(s_{j+1}=u_j-\delta\), so the active change has magnitude D. Away from the two end steps the inactive difference \(u_{j+1}-s_j\) is \(-\delta\) or \(L-\delta\). On either end step it is \(-D\), \(L-D\) or zero, using \(A/\eta-A=L-2\delta\). These are all admissible.
+
+All shifts are bounded in magnitude by \(mL\), since \(0\le A\le mL/2\), \(A/\eta=A+L-2\delta\) and \(m\delta\le mL/2\). Each nominal coordinate is within \(mL\) of 1. The paths therefore respect the box. Further deletions only relax constraints. This proves (C1). \(\square\)
+
+\subsection{Tests and interpretation}
+
+The script calibration.py checks 2,820 rational paths on 165 instances with 5 to 51 dates, including \(\eta=999/1000\) and \(t=0\). A separate linear programming formulation removes dates completely and uses the actual distances. It checks 1,320 fits including 660 predicted optima within \(10^{-8}\). At six dates with \(\eta=1/4\) the full optimum is \(17/950\) and the worst proper optimum is \(7/475\). Three parallel-direction controls have no gap.
+
+The constructions use designed rows. They establish a limit on sampling for exact robust calibration. They give no estimate of the prevalence of long obstructions in field data. The earlier Jülich calculation uses three channels and its own irregular calendar.
+
+\clearpage
+
+\section{9C. Four local fits give a sharp factor of two}
+
+\textbf{Candidate theorem.} Let T be a finite metric space. At each site t require \(x(t)\in\mathbb R^2\) to satisfy finitely many half-plane inequalities \(v_i\cdot x(t_i)\ge c_i\) where \(t_i=t\) and the two entries of each \(v_i\) have the same weak sign. This allows both sides of every positive calibration strip and individual box bounds. Use maximum norm for changes in x. If every set of at most four sites permits a fit with Lipschitz constant D, the entire system permits one with constant \(2D\).
+
+The factor is sharp even on equally spaced dates. Increasing four to any fixed finite sample size does not improve the worst-case guarantee. The lower examples use two positive row directions, which can be arbitrarily close. Note 9 uses \textbf{three} channels and is outside the scope of this guarantee.
+
+\subsection{Why even very large fixed tests lose a factor of two}
+
+Fix K, let odd m grow in Note 9B, and fix \(0<\eta<1\) and any admissible tolerance. Add both endpoints to the tested subset of at most K dates. Use coordinates \(u=(x_1+x_2)/2\) and \(v=(x_1-x_2)/2\). The maximum norm distance becomes \(|\Delta u|+|\Delta v|\). At every retained date j keep the nominal \(u_j=1+(j\bmod 2)L/2\). This is sufficient at the interior dates. Fix \(v_0=0\), \(v_m=mL/2\) to keep both endpoint observations unchanged.
+
+Set \(D=L[1+(K+1)/m]/2\). On each retained interval of length d choose a nonnegative increase in v at most \(dD-|\Delta u|\). The capacities are nonnegative and sum to at least \(mD-(K+1)L/2=mL/2\), so the endpoint difference can be met. All values remain in the box. The worst tested drift is therefore at most D whereas the full optimum in (C1) divided by \(L/2\) tends to 2. Thus the ratio approaches 2 for every fixed \(K\ge4\). All that is needed from (C1) for this conclusion is the full lower bound.
+
+\subsubsection{Outline of the upper bound}
+
+We will split a balanced path of vectors into balanced collections involving at most four vertices, losing at most a factor of two in the length charges. A weighted traversal of transport plans then reduces a general finite metric to these paths. The proof uses only finite-dimensional separation and nonnegative combinations of the given inequalities. No assumption of evenly spaced sites enters the upper bound.
+
+\clearpage
+
+\subsection{An alternating path lemma}
+
+Use N edges with positive masses \(a_i\) and any nonnegative lengths \(d_i\). Let \(s_i=(a_i,0)\) on odd edges and \((0,-a_i)\) on even edges, with \(s_0=s_{N+1}=0\). At vertex i set \(z_i=s_i-s_{i-1}\), \(1\le i\le N+1\). Suppose its inequality is \(z_i\cdot x_i\ge b_i\) and every four or fewer vertices have a D-Lipschitz fit in the path metric. We claim \[ \sum_i b_i\le2D\sum_{i=1}^N a_i d_i .\tag{C3}\] For any balanced collection of nonnegative multiples of at most four rows, its sum of right sides is at most D times the cost \[\sum_{i=1}^N d_i\left\|\sum_{j\le i} w_j\right\|_1,\] where \(w_j\) are the multiplied normals, zero at unused vertices. Indeed choose a local fit and sum by parts, charging each gap between used vertices with the common intervening partial sum. We construct such collections adding to the original rows with total cost at most twice the original.
+
+\subsubsection{Splitting one turn}
+
+Choose a point \(G_i\) on \([s_{i-1},s_i]\), with \(G_1=G_{N+1}=0\). For a turn between \((u,0)\) and \((0,-v)\), in either order, use \(G_i=(X,-Y)\) given by \[ (X,Y)=\begin{cases}
+(u-u^2/(2v),\ u/2),&u\le v,\\
+(v/2,\ v-v^2/(2u)),&v\le u.
+\end{cases}\] Indeed \(X/u+Y/v=1\). Both X and Y are nondecreasing separately in u and v, and \(Y\le u/2, X\le v/2\). These facts follow directly by differentiation on the two pieces, which agree at equality.
+
+Place two pieces of rows on edge i, with normals \[ s_i-G_i\quad\text{from vertex i},\qquad G_{i+1}-s_i\quad\text{from vertex }i+1 .\] Split the right sides by the same proportions. This accounts for every row exactly. The total on this edge is \(G_{i+1}-G_i\). Since consecutive turns have one magnitude in common, monotonicity shows the two coordinates of this total have opposite weak signs. The same is true at the ends. Each individual piece has coordinates of the same weak sign.
+
+\clearpage
+
+\subsection{Splitting the edge totals}
+
+An edge total on an axis is already suitable. A zero total is a complete local collection. Otherwise the two pieces can be divided into two groups with totals on the two axes, in the directions of the respective changes, using nonnegative fractions of each piece.
+
+For detail, write the pieces as \((A,B)\) and \((-C,-E)\) with nonnegative entries. After exchanging coordinates if necessary suppose \(A>C\) and \(B<E\). To realize the horizontal total \((A-C,0)\) use fractions \(t\) and \(tB/E\), respectively, with \(t=(A-C)/(A-CB/E)\in(0,1]\). The remaining fractions realize the vertical total. Zero coordinates cause no problem.
+
+Match these groups separately within each axis. The cumulative first coordinate through edge i equals the nonnegative first coordinate of \(G_{i+1}\), and ends at zero. Match later negative groups with portions of earlier positive ones until exhausted. For the second coordinate do the reverse in sign. Each match forms a balanced collection on at most four vertices. Split each group proportionally when it is used more than once.
+
+Now consider the cut across edge i in the original path. Contributions from whole edges before i have total of their separate norms equal to \(\|G_i\|_1\) after grouping into matches. This holds because completed matches cancel and all still open on an axis have one sign. The remaining contribution comes from the left piece of edge i. By the triangle inequality the sum of the norms at this cut is at most \[\|G_i\|_1+\|s_i-G_i\|_1\le 2a_i.\] For a horizontal edge the sum is \(a_i+2Y\), for a vertical one \(a_i+2X\). This proves (C3) after summing over cuts.
+
+\subsection{Reduction to a transport bound}
+
+First suppose each normal has both coordinates strictly positive or both strictly negative. For nonnegative multipliers \(\lambda_i\) with \(\sum_i\lambda_i v_i=0\), take two minimum cost transport plans. In coordinate j the positive rows supply \(\lambda_i |v_{ij}|\) and the negative rows demand the same expression. Cost per unit from row i to row h is the site distance \(d(t_i,t_h)\). Denote total minimum costs by \(C_1,C_2\).
+
+Feasibility at constant \(2D\) follows if \[ \sum_i\lambda_i c_i\le2D(C_1+C_2)\tag{C4}\] for every such choice. Indeed, a Farkas certificate of failure combines the original rows with constraints bounding signed coordinate differences, producing zero normal and strictly positive right side. The difference multipliers route the net coordinate supplies at each site and charge \(2D\) times routed cost. Remove cycles and shorten each path by the triangle inequality, matching opposite rows at the same site for free. The resulting direct plans have cost at least \(C_1+C_2\), contradicting (C4).
+
+\clearpage
+
+\subsection{A weighted traversal of the plans}
+
+Ignore rows with zero multiplier. If none remain the assertion is immediate. Let \(M_1\) be total supply in coordinate one. Take a path of \(2r+1\) edges. The first edge is sampled from the first transport plan divided by \(M_1\), directed from a positive row to a negative one, with initial mass \(a_1=M_1\). At each arrival at a row h along coordinate j, leave by the other coordinate k using \[ a_{i+1}=a_i |v_{hk}|/|v_{hj}|.\] Choose the next row according to the conditional probabilities of plan k at h. Thus even edges traverse the second plan backwards and odd edges traverse the first forwards. Use actual site distances for the edge lengths.
+
+By induction the expected mass on each ordered pair at each step is precisely the corresponding transport entry, in the indicated orientation. Indeed a row receives expected mass \(\lambda_h|v_{hj}|\). The rescaling gives \(\lambda_h|v_{hk}|\) for redistribution according to the conditional probabilities. The expected cost per edge consequently alternates between \(C_1\) and \(C_2\).
+
+At every interior vertex the path normal \(z_{i+1}=s_{i+1}-s_i\) is exactly \(v_h\) multiplied by \(a_i/|v_{hj}|\). Use that multiple of \(c_h\) as right side. Its expected contribution from h is \(\lambda_h c_h\) on every arrival layer of the appropriate sign.
+
+Fix one D-fit for each subset of at most four sites. These finitely many fits all lie in some box \([-R,R]^2\). At the first and last vertices use artificial right sides \(-Ra_1\) and \(-Ra_{2r+1}\) with the prescribed axis normals. Every four vertices have a fit by the stored choices, since path distances dominate site distances, even with repeated sites. Applying (C3) and taking expectations gives \[r\sum_i\lambda_i c_i-2RM_1\le2D[(r+1)C_1+r C_2].\] Divide by r and let it grow. This proves (C4). No limiting probability distribution for the weighted paths is needed.
+
+\subsubsection{Coordinate bounds}
+
+Discard vacuous zero rows. Add box constraints \([-R,R]^2\) at all sites using the same stored fits. For any row with a zero coordinate, including an added bound, replace that zero by \(\epsilon\) of the nonzero coordinate\textquotesingle s sign and relax its right side by \(\epsilon R\). The stored fits still work. The strict result gives full fits within \([-R(1+\epsilon)/(1-\epsilon),R(1+\epsilon)/(1-\epsilon)]^2\) by the perturbed box rows. Use a convergent subsequence as \(\epsilon\downarrow0\). \(\square\)
+
+\clearpage
+
+\subsection{Why three sites cannot suffice}
+
+Even with just two strictly positive row directions, no finite multiplier works for three-site tests. Take \(0<e\le1/4\), four dates \(0,e^2,1,1+e^2\) and \(x=(1,1)+(u,v)/10\). Impose these four inequalities, one per date, in the displayed order. \[
+u+v\ge0,\qquad (1+e)u+v\le0,\qquad
+u+v\le0,\qquad (1+e)u+v\ge e.
+\]
+
+For any fixed \(0\le t<1\), realize each \(pu+v\le b\) or \(\ge b\) by the corresponding side of a full measurement strip \(|r\cdot x-1|\le t\) using \[
+r=\frac{1\pm t}{p+1+b/10}(p,1).
+\] Use plus for an upper bound and minus for a lower bound. All the local fits below are tight on the specified sides and therefore respect the entire strip and the box.
+
+If the early pair is present in a triple, take \((u,v)=(0,0)\) at both. For the remaining late date use \((0,0)\) for the sum or \((0,e)\) for the oblique row. If the late pair is present use \((1,-1)\) at both, and take \((1,-1)\) or \((1,-1-e)\) at the early date, respectively. Thus all triples fit with drift at most \(e/[10(1-e^2)]\).
+
+Write \(D'=10D\) for the drift in the rescaled variables. At date 0 the second inequality can be violated by at most \((2+e)D'e^2\). Subtracting the first gives \(u(0)\le(2+e)D'e\). In the same way the last pair gives \(u(1)\ge1-(2+e)D'e\). Since \(u(1)-u(0)\le D'\), the full fit needs \[D\ge\frac{1}{10[1+2(2+e)e]}.\] The quotient diverges as e decreases to zero. This proves the necessity of four sites for this class. Here the two directions approach one another and the ratio of longest to shortest time scale grows.
+
+\subsection{Computational challenges to the proof}
+
+The rational checker strip\_transport.py verifies 3,429 paths, 30,484 balanced collections and 24,324 cuts. The largest cut ratio is exactly two. It also enumerates 4,374 five-edge traversals over six pairs of transport plans. A second program, strip\_fit.py, solves 1,792 linear programs on 35 independently generated systems, using irregular dates, star distances and planar Euclidean distances. It tests all four-site subsets of each system.
+
+For sharpness the second program checks 1,749 retained paths exhaustively in small cases. At \(m=1{,}000{,}001\), \(\eta=999/1000\), \(K=100\) the analytic ratio bound exceeds 1.995. It also evaluates all triple fits on the four-date family for three tolerances and four values of e. These computations test proof steps. The arbitrary-size conclusions rest on the arguments above.
+
+\clearpage
+
+\section{9D. The exact loss for a prescribed set of directions}
+
+\textbf{Candidate classification.} Fix any set \(\mathcal A\) of at least two nonparallel directions, counting any box constraints, represented by nonzero vectors \((p,q)\) with \(p,q\ge0\). Allow either sign and any positive scaling of each vector in the inequalities of 9C. On every finite metric, for each fixed \(K\ge4\), a local fit with constant D on every subset of at most K sites implies a full fit with constant \[ (1+k)D,\qquad k=\sup_{(p,q)\in\mathcal A}\frac{2pq}{p^2+q^2}.\tag{C5}\] No smaller universal factor works. This includes infinite sets of directions. The statement is a worst case over instances using the allowed directions. An individual instance can need much less drift.
+
+For just one direction without additional box constraints the factor is one. Normalize the normal to sum to one, choose a scalar Lipschitz selection of the projected intervals as in 9B, and lift along the diagonal. For unbounded intervals first intersect with a large common interval containing the scalar values of a fixed feasible choice for each tested subset. For the two coordinate axes the selections decouple.
+
+\subsection{Interpretation}
+
+With a dominant channel in each row, let c bound the ratio of the smaller coefficient to the larger. The identity of the dominant channel may change. The factor is at most \(1+2c/(1+c^2)\), so a ratio bound of \(1/2\) gives 1.8. If drift budgets are \(\ell_1 D,\ell_2 D\) with positive \(\ell_j\), change variables by dividing each coordinate by its budget multiplier. Use the effective coefficients \((p\ell_1,q\ell_2)\) in (C5). The budgets and directions must be specified before interpreting the guarantee.
+
+For example, at a budget of 0.006 with \(c=1/2\), a worst four-site optimum at most \(0.006/1.8\) certifies feasibility. Anything above 0.006 refutes it. A result in between calls for a full check. This example uses two channels. It cannot certify the particular three-channel rain model in Note 9.
+
+\par
+
+\medskip
+
+\begin{minipage}{\linewidth}\centering\includegraphics[width=.94\linewidth]{figures/angles.pdf}\par\smallskip\small\raggedright
+Left, the sharp bound as the allowed ratios vary. Right, a family with directions $(1,1/2)$ and $(1,1/4)$. Each curve is a proved lower bound on the ratio of full to worst local drift. Increasing the fixed sample size delays convergence to the same factor.
+\end{minipage}
+
+\clearpage
+
+\subsection{The upper bound}
+
+Assume \(0<k\le1\). Use the proof of 9C with one change. For a turn between \((u,0)\) and \((0,-v)\) with positive u and v, take \(G_i=(X,-Y)\) with \[ (X,Y)=\begin{cases}
+(u-ku^2/(2v),\ ku/2),&u\le v,\\
+(kv/2,\ v-kv^2/(2u)),&v\le u .
+\end{cases}\tag{C6}\] Along the weighted traversals the two magnitudes are proportional to the components of the original row, so \(2uv\le k(u^2+v^2)\). Equality of u and v is possible only at \(k=1\), where the pieces agree. As before \(X/u+Y/v=1\). The displayed inequality is exactly what is needed for \(Y\le ku/2\) and \(X\le kv/2\).
+
+For fixed u both X and Y are nondecreasing in the allowed v. On each piece this follows by differentiation. When crossing from \(v<u\) to \(v>u\), X increases from at most \(ku/2\) to at least \((1-k/2)u\) and Y increases weakly to \(ku/2\). Exchanging the coordinates gives the other monotonicity. Thus the edge totals can still be split into axis groups as in 9C. At any cut the cost is now at most \((1+k)a_i\). The path inequality and the transport argument give (C5) for strict normals. Axis rows, including auxiliary bounds, can be perturbed as in 9C since their values of \(2pq/(p^2+q^2)\) tend to zero. The auxiliary directions only have to obey the numerical bound k.
+
+\subsection{Two fixed directions force the constant}
+
+Select any allowed direction with two positive entries. Interchange channels if needed to write it as \((1,c)\) with \(0<c\le1\). Take another allowed direction \((a,b)\), so \(\Delta=b-ca\ne0\). Set \(T=m(1+c)+1\) and use dates \[s_{2j}=j(1+c),\qquad s_{2j+1}=j(1+c)+1,\qquad 0\le j\le m.\] Use coordinates X and Y, with \(Q=X+cY\) and \(P=aX+bY\). At odd interior dates require \(Q\ge(1-c)s+2c\), and at even interior dates \(Q\le(1-c)s\). At the endpoints impose \[\Delta P(0)\ge0,\qquad \Delta[P(T)-(a-b)T]\le0.\] This uses one constraint at each date. We compare the optimum for all dates with local fits, retaining the original time differences.
+
+\clearpage
+
+\subsection{Bounding the full fit from below}
+
+Write \(B=b/|\Delta|\). For any fit of drift D, at both endpoints s we have \[|Q(s)-(1-c)s|\le4D+2.\] Use the nearest odd and even interior rows, each within \(1+c\). Transferring the bounds costs at most \((1+c)^2D\) plus \((1-c)(1+c)+2c\le2\). Since \(X=(bQ-cP)/\Delta\), the endpoint constraints give \(X(0)\le B(4D+2)\) and \(X(T)\ge T-B(4D+2)\) for either sign of \(\Delta\).
+
+During each of the m steps of length c, Q decreases by at least \(c(1+c)\). Thus X increases by at most \(-c(1+c)+c^2D\). During the other \(m+1\) steps it increases by at most D per step. Summing these bounds gives \[D\ge\frac{m(1+c)^2+1-4B}{m(1+c^2)+1+8B}.\tag{C7}\]
+
+\subsection{Fitting any fixed sample}
+
+Add both endpoints to the retained subset. Set \(Q(s)=(1-c)s+e(s)\) with e equal to \(2c\) at odd interior dates and zero elsewhere. Let \(D'=1+2(K+1)/T\). On an interval of length d with prescribed change h in Q, choose the increment of X in \[[-D'd,D'd]\cap[h-cD'd,h+cD'd].\] This interval is nonempty since \(|h|\le(1+c)d\), by summing over single steps. Its lower endpoint is at most d. Its upper endpoint is at least \((1+c(D'-1))d-2c\) since e changes by at most \(2c\). There are at most \(K+1\) intervals, so the increments can sum to T. Start at \((0,0)\) and end at \((T,-T)\), with Y determined by Q. All retained rows hold at equality. As m grows, \(D'\) tends to one. The limit in (C7) is \(1+2c/(1+c^2)\). Taking the supremum over the chosen first direction proves sharpness.
+
+For a calibration strip of any fixed tolerance \(0\le t<1\), use physical variables \((1,1)+(X,Y)/(10T)\). Write each chosen constraint as \(pX+qY\ge r\) or \(\le r\). Scale the row \((p,q)\) by \((1\mp t)/(p+q+r/(10T))\), with minus for a lower bound. The denominator is positive. For \(T\ge2(K+1)\) the local paths stay in the physical box of 9B and meet the strip edge exactly. The full lower bound persists after scaling. \(\square\)
+
+\textbf{Checks.} strip\_angles.py checks (C6) across 40,684 cuts and constructs 29,300 local paths in rational arithmetic. strip\_angles\_lp.py solves 4,380 linear programs for the original strips and 1,080 on tree metrics. The small local fits alone cannot establish sharpness.
+
+\clearpage
+\section{Verification and context}
+
+\subsection{Rain calibration}
+
+\href{https://github.com/JaredVogler2/Agent_discovery/tree/1979a241f07208bbe8bfa801bd06bf80bdfb7175/projects/AB3}{AB3} supplied the 20 retained days and static common-fit threshold. Note 9 adds the drift optimization, exact frontiers and the six-versus-five certificate. Compare \href{https://amt.copernicus.org/articles/8/343/2015/}{Raupach and Berne, 2015} and \href{https://amt.copernicus.org/articles/16/4155/2023/}{Cauteruccio et al., 2023}. These physical calibration approaches do not establish the box or time metric used here. Reprocess original spectra and test a held-out season before any field claim.
+
+Note 9B supplies a separate two-channel construction for arbitrarily large minimal infeasible samples. \href{https://arxiv.org/pdf/1708.00811}{Fefferman and Shvartsman}, Theorem 1.1, allow a multiplicative loss in the Lipschitz constant. Compare \href{https://arxiv.org/pdf/2010.04540}{Shvartsman on plane selections} and \href{https://doi.org/10.5281/zenodo.25311766}{Yates}, metadata on scalar intervals with exponent above one. Search exact selection results for strips and constraints on paths. The synthetic theorem uses two positive directions and exact costs.
+
+For Note 9C see Shvartsman\textquotesingle s \href{https://arxiv.org/pdf/2306.14042}{Theorem 5.2, p. 49} on planar selections with factor three and his \href{https://arxiv.org/pdf/2503.19094}{Theorem 1.3} on a quadratic-time algorithm for half-planes. See the \href{https://scispace.com/papers/existence-criteria-for-lipschitz-selections-of-set-valued-2auissmo}{first} and \href{https://scispace.com/papers/efficient-algorithms-for-lipschitz-selections-of-set-valued-yl7wv68xe1wh}{second} search records. Note 9D further classifies the loss for a prescribed set of nonnegative directions. Compare \href{https://scispace.com/papers/the-core-of-a-2-dimensional-set-valued-mapping-existence-1o7497wcbc}{Shvartsman on cores} and check constants for strips and polygonal values. The proposed formula concerns the size of the drift guarantee. No algorithmic speed improvement is claimed.
+
+Credit ACTRIS Cloudnet, JOYCE Jülich and the \href{https://hdl.handle.net/21.12132/3.49ca09deca9a4e3e}{Pluvio2} and \href{https://hdl.handle.net/21.12132/3.2a1ca46ed70c4929}{Parsivel2} instrument teams. Derived rounded and filtered daily data, transcribed from the \href{https://github.com/JaredVogler2/Agent_discovery/tree/1979a241f07208bbe8bfa801bd06bf80bdfb7175/projects/AB3}{AB3 archive} with its source manifest cloudnet.csv and 28 December 2026 retrieval record. See the \href{https://data.actris.eu/data-policy}{ACTRIS policy} and \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0} with the policy\textquotesingle s legacy exceptions. Confirm dataset-specific terms for redistribution. No raw NetCDF data or endorsement implied.
+
+\subsection{Replay}
+
+Run \textbf{python replay.py rain} in the extracted folder. The code checks the specified examples. The proof and historical priority still need independent expert review. Verify 3,429 weighted paths, 4,374 transport traversals and 1,792 local or global fits. For 9B check 2,820 rational paths and 1,320 fits. For 9D check 29,300 sparse paths, 40,684 cuts and 5,460 optimizations. The -\/-rebuild-rain option also regenerates the field certificates.
+
+All 24,324 checked cuts satisfy the factor of two, with equality attained. For the separate three-channel field illustration the calendar result is 0.0058426477 for the full fit and 0.0057642408 after the worst supporting deletion.
+
+\subsection{First independent check}
+
+Reconstruct the axis split in (C6) as the dominant coordinate changes. Check both endpoint signs in (C7). For a field claim, reprocess spectra and preselect tolerance and drift on a new season.
+
+\clearpage
+\begingroup\fontsize{12}{15.5}\selectfont\setlength{\parskip}{6pt}
+\section{Research record and replication}
+
+\textbf{Jared Vogler \quad / \quad Operations research and industrial engineering \quad / \quad Study 10}
+
+This working paper is part of a \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio}{collection of ten studies} open for independent review. The note numbers preserve the original research sequence. The portfolio numbers identify the studies in this release.
+
+\subsection{How to check the result}
+
+\begin{enumerate}
+\item Open the \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/rain}{study page} and the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/rain/validation.md}{validation record}. The latter distinguishes an illustrative calculation from the wider computational checks. The mathematical claims still require a proof audit.
+\item Download the \href{https://raw.githubusercontent.com/JaredVogler2/Agentic_maths/main/portfolio/rain/study.zip}{standalone study archive} and extract it. In the study directory run \texttt{python quickcheck.py}. The example uses the Python standard library.
+\item For a full replay, install the versions in \texttt{requirements.txt} in a separate Python environment. Run \texttt{python replay.py rain -{}-rebuild-rain} with assertions enabled. The tests use temporary directories. Compare the output with the saved \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/rain/evidence}{evidence}.
+\item Compare the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/rain/SOURCES.md}{record of earlier work} with the latest versions of the cited results. Record the exact model assumptions, any failure case and the Git revision tested.
+\end{enumerate}
+The field illustration uses previously filtered daily summaries. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/rain/SOURCES.md}{data credits and limitations} distinguish that illustration from the two-channel theorem.
+\subsection{Contribution and disclosure}
+
+Jared Vogler reports initiating and directing this research program. He used OpenAI Codex to develop candidate arguments, write code, run checks and prepare the draft. Calculations made with different implementations in the same research session can share errors. No external human verification, novelty determination or peer review is claimed.
+
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/rain/AUTHORSHIP.md}{contribution record} distinguishes this release from a future submission. A prospective academic lead would independently verify the work, assess its significance and coordinate the writing and publication process. The contributors would establish authorship from their actual work under the selected journal's requirements.
+
+\subsection{Referencing this version}
+
+Use the title on the first page, Jared Vogler's research program, the release date, the study number and the exact repository revision. Include the note and page for a particular claim. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/rain/CITATION.cff}{citation file} records the accompanying research materials.
+
+\par\endgroup
+\end{document}

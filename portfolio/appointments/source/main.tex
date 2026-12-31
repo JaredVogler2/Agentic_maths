@@ -1,0 +1,279 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo,amsmath,amssymb,booktabs,array,longtable,calc,xcolor,fancyhdr,titlesec,graphicx,etoolbox,enumitem,microtype}
+\usepackage[scaled=0.9]{helvet}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{17334C}
+\definecolor{teal}{HTML}{006B68}
+\definecolor{graytext}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdfauthor={Jared Vogler research program},pdftitle={When should the last two clients swap?}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{ink}\hyperlink{section.1}{VOGLER \quad / \quad CONTENTS}}
+\rhead{\sffamily\small\color{teal}INDEPENDENT REVIEW REQUESTED}
+\lfoot{\sffamily\small\color{graytext}31 December 2026\quad / \quad AI-assisted draft}
+\rfoot{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\titleformat{\section}{\sffamily\bfseries\LARGE\color{ink}\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}\raggedright}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\normalsize\color{ink}\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1pt}{9pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlist{leftmargin=1.45em,topsep=3pt,itemsep=3pt,parsep=0pt}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}}
+\newcommand{\real}[1]{#1}
+\providecommand{\passthrough}[1]{#1}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\clubpenalty=7000\widowpenalty=7000\displaywidowpenalty=7000
+\begin{document}
+\begingroup\fontsize{12}{15.5}\selectfont\setlength{\parskip}{8pt}\section{When should the last two clients swap?}
+
+\textbf{Service planning · Independent review requested by Jared Vogler}
+
+In the appointment objective of \href{https://arxiv.org/pdf/2312.02723}{Bekker, Bharti and Mandjes}, how does the order of clients respond to the price of idle time relative to waiting? Here the gap lengths are optimized separately for each order. The three clients in Note 16B have identical means but different service distributions.
+
+\textbf{One change of order.} The proposed switching ratio is between 4.0083627640 and 4.0083627642. CAB wins below it, CBA above it, and only those two orders tie there. All six orders are compared. The claim is specific to these services and costs. A separate argument studies the shape of the schedule for a fixed number of clients at the two extremes of the cost ratio.
+
+\textbf{First check.} Recompute the three-client objective without the supplied recurrence and challenge the 119 interval certificates. An overtime term would change the question. Failures of variance-based sequencing were already known.
+
+\subsection{Read the argument}
+
+Select a section below. Numbers identify notes in the research archive.
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+\item \hyperlink{section.2}{16. When the appointment schedule forms a dome}
+\item \hyperlink{section.3}{16B. One change of order over the entire cost range}
+\item \hyperlink{section.4}{Verification and context}
+\item \hyperlink{section.5}{Research record and replication}
+\end{itemize}
+\par\medskip{\color{teal}\hrule height 0.5pt}\smallskip\subsection{Study materials}
+
+Jared Vogler initiated this research program and directed AI-assisted analysis and testing. Independent assessment of the proofs and prior work is open. See the \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/appointments}{study page}, \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/appointments/validation.md}{validation record} and \href{https://raw.githubusercontent.com/JaredVogler2/Agentic_maths/main/portfolio/appointments/study.zip}{downloadable files} for the evidence and editable source.
+\par\endgroup
+\clearpage
+\section{16. When the appointment schedule forms a dome}
+
+\textbf{Candidate results for a fixed number of clients.} For independent unit exponential services and sufficiently small idle-time cost, the optimal gaps strictly increase then strictly decrease. Among \(N\ge3\) gaps the peak is at \(\lceil N/2\rceil\), including the left middle for even N. With two gaps the second is larger at every positive cost. At sufficiently high idle-time cost the gaps strictly increase. The high-cost argument also yields a sequencing rule for independent heterogeneous clients of equal mean. Their service probabilities near zero can determine the order even when the variance rule predicts a different order.
+
+\subsection{Model and first-order conditions}
+
+Use \(n=N+1\) punctual clients and one first-come first-served server. Book \(t_1=0\) and gaps \(x_i=t_{i+1}-t_i\ge0\). Independent service times \(S_i\) have finite means and continuous laws with strictly positive densities on \((0,\infty)\). Write \(W_1=0\), \(W_{i+1}=(W_i+S_i-x_i)_+\) and \(I_{i+1}=(x_i-W_i-S_i)_+\). The cost is \[F=\sum_{i=1}^n E W_i+\gamma\sum_{i=2}^n E I_i,\qquad \gamma>0.\] In the notation of Bekker, Bharti and Mandjes (1), \(\omega=\gamma/(1+\gamma)\). There is no overtime, no-show or closing constraint. Put \(b_i=1\) for \(i<n\) and \(b_n=1+\gamma\). By telescoping, \(F=\gamma t_n+\sum b_iE W_i-\gamma\sum_{i<n} E S_i\). This is coercive and convex because each wait is a maximum of affine functions. Ties among the maximizing terms have probability zero.
+
+Define \(q_i=P(W_i=0)\) and \(B_{ij}\) as the probability that service starting afresh at i keeps the server continuously busy through the arrival at \(j\ge i\), with \(B_{ii}=1\). Then \[\sum_{i\le j}q_iB_{ij}=1,\qquad
+\partial_{t_i}F=-1+q_i h_i,\quad h_i=\sum_{j=i}^n b_j B_{ij},\quad i\ge2. \tag{A1}\] Indeed, the last client starting without a wait up to j is the maximizing index in \(W_j=\max_{i\le j}\{t_i+S_i+\cdots+S_{j-1}-t_j\}\). The corresponding probability is \(q_i B_{ij}\) by independence. The derivatives are bounded for fixed costs so expectation commutes with differentiation. At the last member of any tied block \(q_i=0\), and increasing that appointment is feasible and improves cost. Thus the optimum is interior. It is unique because at the earliest gap where two interior optima differed, the next expected wait would be strictly convex in that gap. The previous wait has a positive atom at zero and service has strictly positive density.
+
+In gap coordinates (A1) gives, at the optimum, \[\gamma=\sum_{i\le k<j}q_i b_j B_{ij}\qquad(1\le k\le N). \tag{A2}\] Sum the time derivatives for \(i>k\) and use the first equality in (A1). These equations also suffice for optimality at any positive schedule.
+\clearpage
+\subsection{The small-cost limit}
+
+Assume unit exponential services. Write \(p=\gamma/(1+\gamma)\), \(H=\log(1/p)\), \(x_i=H+y_i\). For an interval of r gaps, \[ B_{i,i+r}=p^r\Phi_r(y_i,\ldots,y_{i+r-1}),\qquad
+\Phi_r(z)=e^{-\sum z_j}\sum_{\ell}\prod_{j=1}^r\frac{(H+z_j)^{\ell_j}}{\ell_j!}.\] The sum uses nonnegative integer counts with \(\sum_{j\le a}\ell_j<a\) at every prefix a. They count potential completions of a rate-one Poisson process before the server empties. At zero displacement write \[P_r=\Phi_r(0)=\sum_{l=0}^{r-1}\frac{(r-l)r^{l-1}}{l!}H^l,\qquad
+C_r=\frac{r^{r-1}}{r!}H^{r-1}.\] For total l, the cyclic ballot lemma applied to steps \(1-\ell_j\le1\) gives \(r-l\) good starting points among r, with multiplicity. To see this, extend the partial sums periodically with increment \(r-l\). The last visit to any integer level is a good start, because upward steps are at most one. All good starts arise this way and levels differing by \(r-l\) correspond to one period. The weights are rotation invariant and the unrestricted sum of reciprocal factorials is \(r^l/l!\). The first partial derivative of \(\Phi_r\) at zero is \(-P_r\) since \(\ell_1=0\). The last partial is \(-C_r\). Differentiating the polynomial part there removes a last count and allows exactly the valid paths of total at most \(r-2\).
+
+\subsubsection{What the expansion predicts}
+
+For \(1\le k<N\), set \(d=\min(k,N-k)\), \(\Delta_k=x_{k+1}-x_k\), \(P_0=1\) and \[a_d=\frac{(d-1)^{d-1}}{d!}H^d,\qquad e_d=P_d-P_{d-1},\qquad 0^0=1.\] As \(p\downarrow0\) for fixed N, \[\Delta_k=p^d\begin{cases}
+a_d & 2k<N,\\
+-e_d & 2k=N,\\
+-a_d-e_d & 2k>N
+\end{cases}
++O\big((pH)^{d+1}\big). \tag{A3}\] For \(d\ge2\), \(e_d\) has degree \(d-1\) and positive leading coefficient. Thus the middle comparison for even \(N\ge4\) is negative even though the highest powers of H from the two boundaries cancel. For \(N=2\) the displayed coefficient vanishes. Directly from (A1), with \(z_i=e^{-x_i}\), \[ z_1=\frac{(1+\gamma)z_2}{1+(1+\gamma)z_2},\qquad z_2(1+x_2 z_1)=p.\] So \(z_2<p\) and \(z_1>z_2\) at every positive cost. This proves the stated peak locations given (A3).
+
+\clearpage
+
+\subsection{Deriving the edge coefficients}
+
+The expansions are valid on the physical curve \(H=\log(1/p)\). In (A2) divide by p and treat p and \(w=pH\) as independent near zero. Each \(p^{r-1}\Phi_r\) is analytic in \((p,w,y)\) since the count sum has degree at most \(r-1\). Compute q by the triangular recursion (A1). At \((p,w)=(0,0)\) the normalized equations reduce to \(e^{-y_k}=1\), with nonsingular Jacobian. The analytic implicit function theorem gives an actual solution near zero, hence the optimum on the physical curve. Terms of total degree d can equivalently be read as coefficients of \(p^d\) with H formal. The neglected higher degrees are \(O((pH)^{d+1})\).
+
+Write \(\Phi_{i,r}\) for the interval starting at i and \(U_k=q_{k+1}-q_k\). Subtract consecutive versions of the first equality of (A1), then consecutive normalized equations (A2), to get \[U_k=-p^k\Phi_{1,k}
+-\sum_{r=1}^{k-1}p^r(q_{k+1-r}\Phi_{k+1-r,r}-q_{k-r}\Phi_{k-r,r}),\] \[0=q_{k+1}\sum_{r=1}^{N-k} b_{k+1+r}p^{r-1}\Phi_{k+1,r}
+-\sum_{r=1}^k q_{k+1-r}p^{r-1}\Phi_{k+1-r,r}. \tag{A4}\]
+
+The formal orders of \(U_k\) and \(\Delta_k\) are at least \(\min(k,N+1-k)\) and \(\min(k,N-k)\), respectively. Induct on degree, computing U first. In the first sum, shifting the interval by one uses \(U_{k-r}\) and differences \(\Delta_{k-r},\ldots,\Delta_{k-1}\), each with predicted order at least \(\min(k,N+1-k)-r\). In the second equation a matched length \(r\le d\) uses differences with indices between \(k+1-r\) and \(k+r-1\), and U indices between \(k+1-r\) and k. Their predicted orders are at least \(d+1-r\). For \(r=1\) the new displacement coefficient enters only as \(-\Delta_k\) at that degree. The terminal weight correction has degree at least \(N-k\) and unmatched terms have degree at least d. This closes the induction.
+
+Let \(Q_d,L_d,R_d\) denote the degree-d coefficients from \(U_d\), the left comparison \(\Delta_d\), and the right comparison \(\Delta_{N-d}\) when separated. The recursions below hold to each available depth, or formally by taking N large. At the meeting point \(2d=N\) the coefficient of \(\Delta_d\) is \(L_d+R_d\). To verify these statements, keep the first possible degree in (A4). With products below interpreted as power series in s, put \[P=\sum_{r\ge1}P_r s^{r-1},\quad C=\sum_{r\ge1}C_r s^{r-1},\qquad
+(Q,L,R)=\sum_{d\ge1}(Q_d,L_d,R_d)s^d.\] The resulting equations are \[Q=-sP-sP(Q-L),\qquad PL=P-1+PQ,\qquad CR=1-P+sP. \tag{A5}\]
+
+\clearpage
+
+\subsubsection{Checking each boundary term}
+
+For \(U_d\) the unmatched length contributes \(-P_d\). At length \(r<d\), only the change in q and the leftmost displacement can reach degree \(d-r\), giving \(-P_r(Q_{d-r}-L_{d-r})\). In the second equation at a left comparison the unmatched length \(d+1\) contributes \(P_{d+1}\). Matched lengths contribute \(P_r(Q_{d+1-r}-L_{d+1-r})\) by the first partial derivative. At a right comparison, the unmatched term is \(-P_{d+1}\) and the terminal weight correction is \(P_d\). Changes in q have higher order here. The rightmost displacement gives \(-C_r R_{d+1-r}\). At the meeting point the unmatched terms cancel. Both extreme displacements contribute for \(r>1\) and the current difference appears once with coefficient \(-1\) for \(r=1\). Thus the meeting coefficient is the sum. This proves (A5).
+
+Let \(T=Hs\,e^T\) with zero constant term. By Lagrange inversion \(C=e^T\) and \(P=C/(1-sC)\). Indeed \([s^l]e^{jT}=j(j+l)^{l-1}H^l/l!\) for \(j\ge1\). Inserting \(j=r-l\) recovers \(P_r\). Solving (A5) gives \[Q=-s,\quad L=1-1/C,\quad R=-L/(1-sC),\quad L+R=-s(P-1-sP).\] A final application of inversion to \(1-e^{-T}\) gives \([s^d]L=a_d\), and the last identity gives \(-e_d\). This proves (A3). \(\square\)
+
+\subsection{High idle-time cost and heterogeneous services}
+
+Return to independent services. Assume \(P(S_j\le u)\sim c_j u^{\nu_j}\) at zero, with \(c_j,\nu_j>0\). Define \[V_i=\sum_{j\le i}\nu_j,\qquad K_i=\frac{\prod_{j\le i}c_j\Gamma(1+\nu_j)}{\Gamma(1+V_i)}.\] For \(\gamma\to\infty\) with fixed n, the optimal gaps satisfy \[x_i\sim t_{i+1}\sim(\gamma K_i)^{-1/V_i}.\tag{A6}\] Since \(V_i\) strictly increases, the gaps eventually increase strictly. For unit exponentials the equivalent is \((i!/\gamma)^{1/i}\).
+
+To prove this, the all-at-zero schedule gives a fixed upper bound on F. Expected total idle time vanishes, and it dominates \(E(t_n-\sum_{j<n}S_j)_+\). Hence \(t_n\to0\). All \(B_{ij}\to1\), since just the first service exceeds \(t_n\) with probability tending to one. By (A1), \(q_{i+1}\sim1/\gamma\). The distribution function \(G_i\) of the first i services summed satisfies \(G_i(u)\sim K_i u^{V_i}\) by convolution. For instance in each convolution the last duration divided by u, conditional on being at most u, converges in law to a variable with distribution \(z^{\nu_i}\) on \([0,1]\). The preceding power approximation has vanishing uniform absolute error after scaling, so the beta integral gives the formula.
+
+\clearpage
+
+Completion of the first i jobs by \(t_{i+1}\) requires their sum to be at most \(t_{i+1}\) and is ensured by a sum at most \(x_i\). Thus \(G_i(x_i)\le q_{i+1}\le G_i(t_{i+1})\). Invert the two bounds successively. The previously determined \(t_i\) is negligible on the new scale, proving (A6).
+
+\subsubsection{Choosing the sequence}
+
+For sufficiently large \(\gamma\), every jointly optimal order sorts by \textbf{increasing mean, then decreasing lower-tail exponent, then increasing lower-tail coefficient}. Identical triples are left unresolved. These comparisons hold for the fixed finite list of service distributions.
+
+First, write \(Y_l=\sum_{j\le l} S_j\) and \(M_j=\max(0,\max_{l\le j}(t_{l+1}-Y_l))\). Cumulative idle up to appointment \(j+1\) is \(M_j\) and \(W_{j+1}=Y_j-t_{j+1}+M_j\). By (A6), optimized cost tends to \(\sum_{j=1}^N E Y_j\), since it is bounded above by this value and below by this value minus \(\sum t_{j+1}\). This sorts unequal means.
+
+Suppose adjacent jobs i and \(i+1\) of equal mean are out of the stated tail order. Hold the optimal appointments for this ordering fixed and couple the swap using the same service times. Only \(Y_i\) changes. For \(j\ge i\), let \(M_j^-\) omit the term indexed by i. The increase from including that term is \[(t_{i+1}-Y_i-M_j^-)_+.\] Before swapping, its expectation is asymptotic to \(t_{i+1}G_i(t_{i+1})/(1+V_i)\) uniformly over these finitely many j. In fact without \(M_j^-\) this follows by integrating \(G_i\). Earlier terms cost at most \(t_iG_i(t_{i+1})\), negligible by (A6). A later term can interfere only if the next service is at most \(t_n\), an independent event of vanishing probability. After swapping, dropping \(M_j^-\) gives an upper bound by the same integral with the new prefix distribution. Its ratio to the old integral tends to zero if the exponent increases, and to the smaller coefficient ratio otherwise. Thus every affected expected \(M_j\) decreases strictly while the expected service sums are unchanged. This contradicts optimality. Finiteness of the permutations gives a common sufficiently large cost. \(\square\)
+
+\subsubsection{Finite verification}
+
+For three equal-mean clients let A be unit exponential, B a mixture of Erlang shape two with rates 4 and \(2/3\) and respective probabilities \(4/5\) and \(1/5\), and C Erlang shape two with rate 2. Variances are \(1,2,1/2\) respectively. At \(\gamma=10^6\), rational convexity bounds put the optimum for CBA in \([2.97835400,2.97835401]\). The next best BCA costs at least \(2.97856365\). Variance order CAB costs at least \(2.99090754\). Failures of variance order were already known. The proposed contribution is the tail sorting theorem, together with (A3) and (A6).
+
+\clearpage
+
+\subsection{Audit of the appointment calculations}
+
+\subsubsection{Certifying the ordering of three clients}
+
+For a permutation with first two distributions \(F_i,F_j\) and gaps \(x,y\), define \[Z(x,y)=F_i(x)F_j(y)+\int_0^y f_i(x+v)F_j(y-v)\,dv.\] This is \(q_3\) by conditioning on the first service. As a function of absolute times \(t_2=x,t_3=x+y\), the two partial derivatives from (A1) are \[F_i(x)[1+(1+\gamma)(1-F_j(y))]-1,\qquad (1+\gamma)Z(x,y)-1.\] The objective is \[3-2x-y+(\gamma+2)\int_0^x F_i(v)\,dv+(\gamma+1)\int_0^y Z(x,v)\,dv.\] The last integral is the additional idle expectation between appointments two and three. All optimal times are in \([0,3]\) here since \(F\le3\) at optimum and cumulative expected idle is at least \(t_3-2\). At a trial point the tangent plane therefore bounds the possible improvement by three times the sum of the absolute partial derivatives.
+
+The script appointment\_order.py uses rational trial gaps and encloses exponential factors in the densities by Taylor polynomials through orders 13 and 12. The largest rate times total scheduled duration is below \(4/5\), so the lower polynomial is positive. Integration and products of the nonnegative bounds preserve the enclosures. Every quantity used to certify a cost is rational. A numerical solver checks how the trial values were located. All six rational intervals and gap pairs are recorded in evidence/appointment\_order.txt.
+
+\small\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+Order & Lower bound & Upper bound \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+CBA & 2.97835400 & 2.97835401 \\
+BCA & 2.97856365 & 2.97856366 \\
+CAB & 2.99090754 & 2.99090755 \\
+ACB & 2.99138119 & 2.99138121 \\
+BAC & 2.99389660 & 2.99389661 \\
+ABC & 2.99415980 & 2.99415981 \\
+\end{longtable}\normalsize
+
+\subsubsection{Two different computations of the gap asymptotics}
+
+The formal test uses the queue length just before arrival, replacing k old jobs by \((k+1-\mathrm{Poisson}(x))_+\) at the next appointment. It propagates the distribution forward and cost differences backward. Differentiating the transition with respect to x gives the negative expected next marginal cost for each possible departure count up to k. A fixed-point step adds this positive saving divided by p minus \(1/(1-p)\) to y. The linearization of that update at \(p=0,y=0\) vanishes, so each iteration fixes one more formal coefficient. At three formal values of H, 198 adjacent comparisons through twelve gaps agree, including lower-order zeros and the central correction.
+
+A second implementation solves (A1) numerically at 250 decimal digits and checks the queue-length gradient. On 22 low-cost schedules all 132 predicted differences agree to relative error below \(10^{-6}\), including a central difference near \(-2.36\cdot10^{-116}\). Sixteen high-cost schedules also pass 72 leading-scale checks. The results leave the dome question at intermediate costs open. Neither the limits nor the three-client illustration imply that extreme cost ratios are appropriate in clinical practice.
+
+\clearpage
+
+\section{16B. One change of order over the entire cost range}
+
+\textbf{Computer-assisted candidate theorem.} Consider the equal-mean example of Note 16. Let A be exponential with rate 1. For B select rate 4 with probability \(4/5\) and \(2/3\) otherwise, then sum two independent exponentials at the selected rate. C sums two independent exponentials at rate 2. Clients are independent. There is exactly one cost ratio \(\gamma_*\) at which the optimal order changes, with \[4.0083627640<\gamma_*<4.0083627642.\] For \(0<\gamma<\gamma_*\) the unique optimal order is CAB, the smallest-variance-first rule. Above \(\gamma_*\) it is CBA. At equality precisely these two orders are optimal. Appointments are optimized separately for each sequence.
+
+At an idle hour worth nine waiting hours, the cost for CBA lies between 2.2801807 and 2.2801808. For CAB the interval is 2.3001016 to 2.3001017. Both protocols book C first. The four other permutations each cost at least 2.3861817. A variance rule therefore fails in this example at a finite cost ratio well within the range of direct calculations.
+
+\begin{center}
+\includegraphics[width=.98\linewidth]{figures/switch.pdf}
+\end{center}
+
+The curves are numerical illustrations with a logarithmic horizontal scale on the left. Positive values favor CAB and negative ones favor CBA. The sign certification covers all costs and uses neither the plot nor a rounding of its crossing.
+
+\subsection{How the proof is organized}
+
+At high idle cost we use a more general exchange principle that needs the service distributions only on a short time interval, together with their means. At low cost we compare the tails explicitly. In between we bound the optimized cost by concavity in \(\gamma\) and convexity in time. Two different programs check the entire interval from \(1/20\) to 9 with rational arithmetic. The conclusion is specific to this instance. It does not establish a universal cost threshold or an index rule.
+
+\clearpage
+
+\subsection{A local distribution condition for a swap}
+
+For a fixed increasing schedule compare neighboring services X and Y at i and \(i+1\). Write \(F_X,F_Y\) for their distribution functions. Suppose \[E X\ge E Y,\qquad F_X(u)\ge F_Y(u)\quad(0\le u\le t_n-t_i).\] Then replacing XY by YX cannot increase cost. The improvement is strict if the mean inequality is strict or the distribution inequality is strict on a nonempty open interval within \((0,x_i)\). If these are the final two customers the distribution test can be weakened to \[\int_0^v(F_X(u)-F_Y(u))\,du\ge0\qquad(0\le v\le x_i),\] with strict improvement if the integral is positive at \(v=x_i\).
+
+\textbf{Proof.} Use \(Y_l,M_j\) from Note 16, regarding the letter Y without a subscript as the second job. Only \(E Y_i\) changes among the expected service sums. Condition on the service durations other than the pair. For any \(j\ge i\) the maximum \(M_j\) without the term at i is of the form \(\max(P,C-X-Y)\), with \(P=M_{i-1}\) and \(C\) the maximum of \(t_{l+1}-Y_{i-1}-\sum_{h=i+2}^l S_h\) for \(i<l\le j\). Set \(M_0=0\) and omit the second expression when \(j=i\). This part has the same expectation under both orders.
+
+Write \(h=t_{i+1}-Y_{i-1}\). The gain in the maximum from including i is \[\left[\min(h-P-X,h-C+Y)\right]_+.\] It decreases in the first duration and increases in the second, in the weak sense. Capping either duration at \(t_n-t_i\) leaves it unchanged. Indeed \(h-P=x_i-W_i\le x_i\) and \(C-P\le t_n-t_i\). Thus truncated X is stochastically smaller than truncated Y on exactly the range needed. Couple the first positions by their quantiles and independently do so for the second positions. This proves the expected gain under XY is at least that under YX.
+
+At \(j=i\) the gain is simply \((x_i-W_i-X)_+\). Use the integrated distribution and the positive probability of \(W_i=0\) for strictness and the weaker last-pair test. All the maxima have positive coefficients in the objective. \(\square\)
+
+For any fixed set of independent equal-mean services whose distribution functions are strictly ordered on a neighborhood of zero, the reverse order of those functions is therefore optimal at sufficiently high cost, even when the first tail coefficients tie.
+
+\clearpage
+
+\subsection{Why high cost forces the order in the example}
+
+Put \(\lambda=1+\gamma\). At the last appointment (A1) gives \(q_n=1/\lambda\). More generally \(q_iB_{in}\le1/\lambda\) for \(i\ge2\). Summing and using (A1) gives \[P(Y_N\le t_n)\le 1-B_{1n}\le N/\lambda.\] If all the first N service durations sum to less than \(t_n\), there must have been idle time. Thus this inequality also supplies a finite test for the range on which the exchange principle applies.
+
+For the example, on \((0,1]\) both \(F_A\) and \(F_B\) exceed \(F_C\). For A the density ratio \(f_A/f_C=e^u/(4u)\) decreases. For B the ratio \((16/5)e^{-2u}+e^{4u/3}/45\) also decreases there. In each case it starts above one and the distribution difference is positive at one. The distribution of either \(A+C\) or \(B+C\) at one exceeds \(1/5\). The same holds for \(A+B\) by integration using \(F_A\ge F_C\) there. If \(\lambda\ge10\), necessarily \(t_3<1\). The exchange principle forces C first.
+
+It remains to exclude CAB. Let \(s=x_1,y=x_2\) at its optimal times and \(d=23/50\). The distribution function of \(C+A\) is \[G(t)=1-4e^{-t}+(3+2t)e^{-2t}.\] By conditioning on C and using exponential memorylessness, (A1) gives \[F_C(s)=\frac1{1+\lambda e^{-y}},\qquad
+G(s+y)-e^{-y}G(s)=1/\lambda.\] The second left side increases in both arguments. If \(y\ge d\), it is at least \(G(d)>1/27\), impossible for \(\lambda\ge27\). For \(10\le\lambda\le14\) the first equation would give \(s>0.265\) and the second left side would exceed \(0.10088\). For \(14\le\lambda\le27\) it would give \(s>0.16\) and the second left side would exceed \(0.07379\). Both contradict \(1/\lambda\).
+
+Finally \(\int_0^v(F_A-F_B)>0\) for \(0<v\le d\). The ratio \(f_B/f_A=(64/5)u e^{-3u}+(4/45)u e^{u/3}\) increases on \((0,1/3]\) and stays above one thereafter through d by the first term. The distribution difference starts positive and can cross zero at most once. The integral at d exceeds \(0.00007\). The weaker swap test excludes CAB. All endpoint bounds are checked by rational Taylor inequalities in appointment\_swap.py.
+
+\clearpage
+
+\subsection{Why low cost forces the opposite choice}
+
+Suppose \(0<\gamma\le1/20\) and put \(H=\log(1/\gamma)\). For service i set \(L_i(z)=E(S_i-z)_+\), \(\ell_i(z)=\gamma(z-1)+L_i(z)\). For the first two jobs i,j with gaps x,y the objective is \[\gamma(x+y-2)+L_i(x)+\lambda\{L_j(y)+D(i,j,x,y)\},\] \[D(i,j,x,y)=E L_i(x+(y-S_j)_+).\] This follows by splitting the final wait. It is bounded below by \(\ell_i(x)+\ell_j(y)\). Here \(L_A(z)=e^{-z}\), \(L_C(z)=(1+z)e^{-2z}\le L_A(z)\) and \(L_B(z)\ge(3/5)e^{-2z/3}\) from its slower component. Thus any order using B in the first two places costs at least \[\min\ell_C+\gamma\{(3/2)\log((2/5)/\gamma)+1/2\}.\]
+
+For CAB try C\textquotesingle s isolated minimizer y and A\textquotesingle s minimizer H. We have \(L_C(y)\le P(C>y)=\gamma\). Direct integration gives \[D(C,A,y,x)=e^{-2y}[(3+2y)e^{-x}-(2+x+y)e^{-2x}].\] So this schedule costs at most \(\min\ell_C+\gamma H+\gamma^2(1+3\lambda)\). This beats the preceding bound since \(H>5/2\), \(\log(2/5)>-1\) and \(\gamma(1+3\lambda)\le0.2075\). Only CAB and ACB remain.
+
+Suppose ACB is optimal with gaps x,y. Let \(a=e^{-x}\), \(U=(1+2y)e^{-2y}\) and \(I=4e^{-y}-(3+2y)e^{-2y}\). Integration gives \(D(A,C,x,y)=aI\). The first-order conditions in the two gaps give \[\gamma=a(1+\lambda I),\qquad \gamma/\lambda=U+a(I-U).\] Hence \(a\le1/20\) and \(y>2\), since \(I-U=4e^{-2y}(e^y-1-y)\ge0\). The original cost minus that of CAB at reversed gaps is \[\gamma(L_C(y)-a)+\lambda a e^{-2y}[4e^y-6-4y+a(2+x+y)].\] It is positive because \(4e^y-6-4y-e^{2y}\gamma/\lambda\ge3.8e^y-7-6y>0\). Thus CAB is uniquely optimal. This completes the two analytical tails.
+
+\clearpage
+
+\subsection{A certificate for the compact interval}
+
+For an order s write \(V_s(g)\) for its optimal cost at \(\gamma=g\). It is concave as the infimum of affine functions of g. At fixed g the cost is convex in the two absolute appointment times. At any proposed gaps \(x,y\) the optimal value is between the trial cost and that cost minus \[\max(x+y,\,2+3/g)\left(|\partial_{t_2} F|+|\partial_{t_3} F|\right).\] Indeed \(F\le3\) at an optimum and total idle dominates \(t_3-S_1-S_2\). Apply the supporting inequality for a convex function. The lower and upper bounds at each chosen g are written \(l_s(g),u_s(g)\).
+
+On each subinterval use one trial schedule of the proposed winner at the midpoint. Its cost is affine over the entire interval. Checking it below each rival\textquotesingle s lower bounds at both ends suffices by concavity of the rival. The saved data give twelve intervals from \(1/20\) to 4 favoring CAB and five from \(4.1\) to 9 favoring CBA. On the interval from 4 to \(4.1\) they exclude all four other orders by comparison with CAB. The minimum endpoint margin exceeds \(14\cdot10^{-9}\).
+
+Write \(D=V_{\rm CBA}-V_{\rm CAB}\). Every secant slope of D within \([4,4.1]\) is at most \[10\{u_{\rm CBA}(4)-l_{\rm CBA}(3.9)-l_{\rm CAB}(4.2)+u_{\rm CAB}(4.1)\}<-0.0014.\] This follows by comparing slopes of the two concave functions separately. At the two decimal endpoints in the theorem, the lower bound for D exceeds \(5.7\cdot10^{-13}\) on the left and the upper bound is below \(-9.7\cdot10^{-13}\) on the right. Continuity and strict decrease give exactly one crossing. \(\square\)
+
+\subsection{Reproducing the finite part}
+
+The 119 profiles in appointment\_path.json have integer gaps in units of \(10^{-19}\). The optimizer proposing them is unnecessary for checking their validity. The first checker uses the stop-loss formula, integrating products of polynomials and exponentials. It encloses exponentials on \([0,1]\) between Taylor orders 39 and 38 after halving the argument, then squares with outward rational rounding.
+
+The second checker works entirely with service stages. A Poisson clock of rate four advances a stage of rate r with probability \(r/4\). Propagate until the second appointment, append the second service and repeat. Use remaining stage means for waits and probability of no outstanding stages for \(q_2,q_3\). It bounds probabilities from below through 190 terms beyond zero, rounding down on a \(10^{42}\) scale and dividing by an upper bound on the Poisson normalizer. The omitted tail has ratio below \(1/4\). All missing mass is charged against the greatest possible conditional mean, at most six. Both checks use the same model and trial schedules. They are distinct computations within one research session.
+
+\clearpage
+\section{Verification and context}
+
+\subsection{Appointment schedules}
+
+\href{https://github.com/JaredVogler2/Agentic_maths/tree/0d3b540585ed39c9ed768fdcc178bc8f352982e7/publication_scout/opportunities/PS-L026_appointment-dome-shape}{PS-L026} supplied finite numerical evidence for 584 optima. Note 16 adds proofs at both cost extremes for fixed client count, including how the middle pair separates, and an ordering result for heterogeneous services. \href{https://arxiv.org/pdf/2312.02723}{Bekker, Bharti and Mandjes}, equation (1), gives the objective. \href{https://mcgill.scholaris.ca/bitstreams/7ab45199-652f-4405-88db-8815ee3aac29/download}{Zhou, Ding and Huh} treat \href{https://doi.org/10.1111/poms.13362}{large systems}. \href{https://researchonline.lse.ac.uk/id/eprint/104585/1/Performance_of_the_smallest_.pdf}{De Kemp, Mandjes and Olver} already discuss failures of the smallest-variance-first rule. See \href{https://doi.org/10.1287/opre.2020.2025}{journal record} and \href{https://worldresearchstate.com/research/papers/WRS-P010674/v/1/paper.pdf}{He on approximation guarantees}. Check fixed-size low- and high-cost limits in the job allowance literature. Note 16B adds a local exchange criterion and certifies a unique order change across all cost ratios in a specific three-client example. Compare \href{https://scispace.com/papers/appointment-sequencing-why-the-smallest-variance-first-rule-2z1j1lx97c}{Kong, Lee and Teo}, \href{https://scispace.com/papers/non-indexability-of-the-stochastic-appointment-scheduling-2op24f8nyn}{Jafarnia-Jahromi and Jain} and \href{https://scispace.com/papers/optimal-sequencing-using-a-scheduling-heuristic-2y3ixco1yx}{Lee and Kuiper}, screened by abstracts. No global dome theorem or first variance-rule failure is claimed.
+
+\subsection{Replay}
+
+Run \textbf{python replay.py appointments} in the extracted folder. The code checks the specified examples. The proof and historical priority still need independent expert review. Compare formal series with high-precision optimizers. Check the finite order switch with the two independent algorithms on the same rational profiles.
+
+The scripts include 198 exact leading-coefficient comparisons, 132 low-cost differences, 72 high-cost ratios and a cover of 18 intervals with 119 cost certificates.
+
+\subsection{First independent check}
+
+Check the two middle gaps and the sign of the swap kernel. Try reproducing the change of order using a different service representation. Test the objective carefully because overtime changes the model.
+
+\clearpage
+\begingroup\fontsize{12}{15.5}\selectfont\setlength{\parskip}{6pt}
+\section{Research record and replication}
+
+\textbf{Jared Vogler \quad / \quad Operations research and industrial engineering \quad / \quad Study 07}
+
+This working paper is part of a \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio}{collection of ten studies} open for independent review. The note numbers preserve the original research sequence. The portfolio numbers identify the studies in this release.
+
+\subsection{How to check the result}
+
+\begin{enumerate}
+\item Open the \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/appointments}{study page} and the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/appointments/validation.md}{validation record}. The latter distinguishes an illustrative calculation from the wider computational checks. The mathematical claims still require a proof audit.
+\item Download the \href{https://raw.githubusercontent.com/JaredVogler2/Agentic_maths/main/portfolio/appointments/study.zip}{standalone study archive} and extract it. In the study directory run \texttt{python quickcheck.py}. The example uses the Python standard library.
+\item For a full replay, install the versions in \texttt{requirements.txt} in a separate Python environment. Run \texttt{python replay.py appointments} with assertions enabled. The tests use temporary directories. Compare the output with the saved \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/appointments/evidence}{evidence}.
+\item Compare the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/appointments/SOURCES.md}{record of earlier work} with the latest versions of the cited results. Record the exact model assumptions, any failure case and the Git revision tested.
+\end{enumerate}
+
+\subsection{Contribution and disclosure}
+
+Jared Vogler reports initiating and directing this research program. He used OpenAI Codex to develop candidate arguments, write code, run checks and prepare the draft. Calculations made with different implementations in the same research session can share errors. No external human verification, novelty determination or peer review is claimed.
+
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/appointments/AUTHORSHIP.md}{contribution record} distinguishes this release from a future submission. A prospective academic lead would independently verify the work, assess its significance and coordinate the writing and publication process. The contributors would establish authorship from their actual work under the selected journal's requirements.
+
+\subsection{Referencing this version}
+
+Use the title on the first page, Jared Vogler's research program, the release date, the study number and the exact repository revision. Include the note and page for a particular claim. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/appointments/CITATION.cff}{citation file} records the accompanying research materials.
+
+\par\endgroup
+\end{document}

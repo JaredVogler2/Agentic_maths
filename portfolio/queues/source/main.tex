@@ -1,0 +1,491 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo,amsmath,amssymb,booktabs,array,longtable,calc,xcolor,fancyhdr,titlesec,graphicx,etoolbox,enumitem,microtype}
+\usepackage[scaled=0.9]{helvet}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{17334C}
+\definecolor{teal}{HTML}{006B68}
+\definecolor{graytext}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdfauthor={Jared Vogler research program},pdftitle={A delay bound can fail in the middle of a run}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{ink}\hyperlink{section.1}{VOGLER \quad / \quad CONTENTS}}
+\rhead{\sffamily\small\color{teal}INDEPENDENT REVIEW REQUESTED}
+\lfoot{\sffamily\small\color{graytext}31 December 2026\quad / \quad AI-assisted draft}
+\rfoot{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\titleformat{\section}{\sffamily\bfseries\LARGE\color{ink}\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}\raggedright}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\normalsize\color{ink}\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1pt}{9pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlist{leftmargin=1.45em,topsep=3pt,itemsep=3pt,parsep=0pt}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}}
+\newcommand{\real}[1]{#1}
+\providecommand{\passthrough}[1]{#1}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\clubpenalty=7000\widowpenalty=7000\displaywidowpenalty=7000
+\begin{document}
+\begingroup\fontsize{12}{15.5}\selectfont\setlength{\parskip}{8pt}\section{A delay bound can fail in the middle of a run}
+
+\textbf{Stochastic operations · Independent review requested by Jared Vogler}
+
+The correction by Chen and Whitt left questions about two-point waiting-time comparisons. \href{https://arxiv.org/pdf/2612.14595}{Van Leeuwaarden\textquotesingle s recent analysis} treats mean waits. The proposed advance concerns raw moments of finite-horizon and stationary waits, including when one order cutoff can work for all competitors and horizons.
+
+\textbf{A quick test.} With the two interarrival laws in Note 4 and the same service law, the second moment exceeds the proposed upper value exactly at steps 6 through 25. Its largest excess is about 0.296\% at step 11. The proposed bound holds in steady state in this example. The mean itself exceeds the proposed reference throughout this particular comparison.
+
+\textbf{The harder claim.} Note 5D tests the joint upper pair under equal caps. Reconstruct the near-return criterion directly from the original four increment types. Check the conditioning used in (Q6) and uniformity over the comparison class before relying on the cutoff.
+
+\subsection{Read the argument}
+
+Select a section below. Numbers identify notes in the research archive.
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+\item \hyperlink{section.2}{4. A waiting-time bound fails exactly at steps 6 through 25}
+\item \hyperlink{section.3}{4B. Reversals at every horizon after the first, through any finite moment order}
+\item \hyperlink{section.4}{5. The second-step mean can pass while arbitrarily many higher moments fail}
+\item \hyperlink{section.5}{5B. When a single moment cutoff works for every input law}
+\item \hyperlink{section.6}{5C. How far the reversal can last}
+\item \hyperlink{section.7}{5D. Varying both inputs • equal caps and exact returns}
+\item \hyperlink{section.8}{Verification and context}
+\item \hyperlink{section.9}{Research record and replication}
+\end{itemize}
+\par\medskip{\color{teal}\hrule height 0.5pt}\smallskip\subsection{Study materials}
+
+Jared Vogler initiated this research program and directed AI-assisted analysis and testing. Independent assessment of the proofs and prior work is open. See the \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/queues}{study page}, \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/queues/validation.md}{validation record} and \href{https://raw.githubusercontent.com/JaredVogler2/Agentic_maths/main/portfolio/queues/study.zip}{downloadable files} for the evidence and editable source.
+\par\endgroup
+\clearpage
+\section{4. A waiting-time bound fails exactly at steps 6 through 25}
+
+\textbf{Checking the start and steady state can miss the entire failure.} Start a GI/GI/1 queue empty. Take independent IID service times S and interarrival times A. Use \(W_0=0\) and \(W_n=(W_{n-1}+S_n-A_n)_+\). Service takes one unit with probability \(1/4\) and zero otherwise. Both arrival laws below have mean and second moment \(1/2\). Both fit cap 2. The service load is \(1/2\).
+
+\small\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+Arrival time & 0 & 2/3 & 1 & 4/3 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Upper reference F & 1/2 & 0 & 1/2 & 0 \\
+Alternative G & 7/16 & 3/8 & 0 & 3/16 \\
+\end{longtable}\normalsize
+
+Write \(R_{n,k}=E_G W_n^k/E_F W_n^k\) for \(n\ge1\), including stationarity.
+
+\begin{itemize}
+\tightlist
+\item
+  The mean ratio exceeds one throughout. The second-moment ratio exceeds one \textbf{only for \(6\le n\le25\)}, peaking at 1.0029582 at step 11. Its stationary value is about 0.9972134.
+\item
+  Every real \(k\ge3\) has \(R_{n,k}\le1\) throughout. For \(k\ge7\) the maximum across all horizons is exactly \(7/8+(3/4)3^{-k}\), attained only at step one.
+\item
+  For integer orders 1 through 6, respectively, maxima occur at steps 2, 11, 13, 14, 15 and 16. The following page gives a computer-assisted proof with rational certificates.
+\end{itemize}
+
+The example is deliberately small. It tests the transient comparison in the program of Chen and Whitt after their correction. It does not estimate delays in a specific facility. Note 4B gives reversals at every horizon after the first. Notes 5B and 5C explain what changes at high orders. Note 5D treats the joint two-input problem.
+\par\medskip\begin{minipage}{\linewidth}\centering\includegraphics[width=.94\linewidth]{figures/queue.pdf}\par\smallskip\small\raggedright Relative change of the second raw moment from F to G. Orange marks a violation. The horizontal dotted line shows the limiting difference. The right panel enlarges the two crossings.
+\end{minipage}\clearpage
+\subsection{Proof • a strip of thresholds suffices}
+
+Work in thirds, \(Z=3W\). Increments under F at \(-3,0,3\) have counts \(3,4,1\) out of 8. Under G at \(-4,-2,-1,0,1,3\) they have counts \(9,18,3,21,6,7\) out of 64. At step n update each integer weight at z by multiplying by each increment count and transferring it to \((z+x)_+\). The denominator is the corresponding count total to power n. The reflected recursion and the running maximum of IID sums agree in distribution by reversal.
+
+For either increment X in these units, \(E(19/16)^X<15/16\) and \((19/16)^6>11/4>e\). Thus after horizon N the potential increase in \(E[(Z_n-y)_+^j]\) at any \(y\ge0\), integer \(j\ge1\), is between zero and \[ B_{N,j}=16(15/16)^{N+1}6^j j!.\] Indeed sum the upper bounds on the positive powers of each later partial sum, using \(x^j\le6^j j! e^{x/6}\) for \(x\ge0\). At threshold zero scripts/queue\_horizons.py verifies the signs and maximizing horizons through step 600 and uses these bounds thereafter. It checks powers through 32 and separately recomputes the first two via the Spitzer identity through step 89.
+
+For \((j,c,n_0)=(3,1,1)\) and \((7,7/8,2)\) we certify \[ E_G[(Z_n-y)_+^j]\le c E_F[(Z_n-y)_+^j]\qquad(y\ge0,\ n\ge n_0).\] At \(n_0\) check up to \(3n_0\), the largest attainable state. Later check only \(0\le y\le3\). For \(y\ge3\) condition on the new G increment X and apply the induction hypothesis at the nonnegative threshold \(y-X\). With the previous F wait fixed, changing X from G to F only increases a shifted positive-part power. This follows by the quadratic interpolation in 5B, or by matching value and slope at 1 and value at 0 as a function of A, whose second derivative is nonincreasing here.
+
+On \([l,l+1]\) the Bernstein coefficients of the expectation are \[ E[\mathbf1_{Z_n>l}(Z_n-l)^{j-i}(Z_n-l-1)^i],\quad i=0,\ldots,j,\] using \(0^0=1\). This follows by writing the shifted argument as a convex combination of endpoint values. The script queue\_shift checks all 8,640 coefficient comparisons through step 240. On the three final intervals the smallest slack exceeds 1 at degree 3 and 59,335 at degree 7. The remaining errors are below 0.004 and 3,970 respectively. Coefficient positivity is required only for the checked steps. The error bound applies directly to function values.
+
+Finally integrate against \(y^{k-j-1}dy\) for \(k>j\). Substitution shows both sides become the corresponding raw moment times the same positive beta integral. At step one direct evaluation gives the stated ratio for \(k\ge7\), strictly above \(7/8\). \(\square\)
+
+\clearpage
+
+\section{4B. Reversals at every horizon after the first, through any finite moment order}
+
+\textbf{Candidate theorem.} Given any finite integer \(K\ge2\), there exists one bounded stable GI/GI/1 example in which the proposed upper two-point interarrival bound is strictly reversed simultaneously for every \(2\le k\le K\) and every horizon \(2\le n\le\infty\). There is a separate example for the lower bound. Here infinity denotes stationarity. The examples also reverse the mean. The statement does not interchange "every K" with "one example for all K".
+
+Use independent IID services S and interarrivals A, increments \(X=S-A\), and \(W_0=0\), \(W_n=(W_{n-1}+X_n)^+\). Time scaling to mean interarrival 1 preserves signs. For fixed mean, second moment and support \([0,M]\), the proposed upper law has an atom at 0 and the lower law at M. These are the single-input comparisons recorded in PS-L021 after the 2022 correction. The construction here varies one input. Note 5D addresses the joint comparison.
+
+\subsection{Construction and differentiation}
+
+Let \(Z_t\) be supported at \(t,h_t=(1-t)/(1-2t)\) with mean \(1/2\). Its variance is \(1/4\) since \((1/2-t)(h_t-1/2)=1/4\). At zero both atoms have velocity 1 and the lower probability has derivative 1. Let integer B be large and take \(Y=1\) with probability \(1/4\), B with probability \(1/(8B)\), and zero otherwise. Its mean is \(3/8\).
+
+\begin{itemize}
+\tightlist
+\item
+  Upper comparison. Use \(S=Y\), \(A=Z_0\) versus \(Z_t\) for small positive t, cap 2. Measure baseline minus perturbed moments.
+\item
+  Lower comparison. Use \(S=1+Y-\eta\), \(A=1+Z_0\) versus \(1+Z_{-t}\), cap 2. Measure perturbed minus baseline moments. First take small fixed \(\eta>0\), then sufficiently small positive t.
+\end{itemize}
+
+Both differences are supposed to be nonnegative. Both laws have slack in the cap condition \(E A^2<M E A\).
+
+Write \(S_m^X\) for the sum of m increments and \(C_{mj}=E[((S_m^X)^+)^j]/m\). By the finite Spitzer identity for the maximum of a random walk (equal in law to \(W_n\) by reversal), \[\sum_{n\ge0} u^n E e^{vW_n}=\frac1{1-u}\exp\left(\sum_{m,j\ge1} u^m C_{mj} v^j/j!\right).\] Use coefficients through order K only. If \(D_{mj}\) denotes the oriented derivative of \(C_{mj}\) per positive t at zero, the derivative of the moment difference is \[\sum_{j=1}^k\binom{k}{j}\sum_{m=1}^n D_{mj} E W_{n-m}^{k-j}.\tag{2}\] Here W in the right side is baseline and zeroth powers equal one. At stationarity sum to infinity and use stationary moments.
+
+For the upper comparison, condition on \(R=Y_m+\sum_{i<m}(Y_i-Z_{0,i})\), an integer. Differentiating one interarrival and canceling the m equivalent choices gives, for \(g(x)=(x^+)^j\), \[D_{mj}=E\left[\tfrac12(g'_-(R)+g'_-(R-1))-g(R)+g(R-1)\right].\] For the lower comparison the same limit holds as \(\eta\downarrow0\), since R is replaced by \(R-m\eta\) and differentiation then approaches from the left of the integer knots. Thus \(D_{m1}=-\Pr(R=1)/2\le0\), \(D_{11}=-1/8\), and \(D_{m2}=0\). For \(j\ge3\), the trapezoid error on a unit interval is bounded in absolute value by \(C_j 1_{R\ge1}(1+R)^{j-3}\) on its positive part, by integrating the second derivative of \(g'\) there.
+
+\subsection{Uniform estimates}
+
+All constants below are independent of n and sufficiently large B. Pick a small fixed \(\lambda>0\). Then \(E e^{\lambda X/B}\le1-\delta/B\) at the unshifted baseline for some \(\delta>0\). Indeed the first-order term is \(-\lambda/(8B)\) and the remainder is \(O(\lambda^2/B)\) since \(E X^2=O(B)\) and \(|X|\le B\). The exponential supermartingale maximal bound gives \(E W_n^q\le C_q B^q\) uniformly, including infinity. Also \(E e^{\lambda R/B}\le C e^{-\delta(m-1)/B}\), hence \[\sum_{m\le n}|D_{mj}|\le C_j\min(n,B)B^{j-3},\qquad j\ge3.\] For \(n\ge2\), among the first \(l=\min(n-1,\lfloor B/2\rfloor)\) baseline increments, one large service makes the running maximum at least \(B/2\). This occurs with probability \(1-(1-1/(8B))^l\ge l/(16B)\). Thus \(E W_{n-1}^{k-1}\ge c_k\min(n,B)B^{k-2}\), also valid with the stationary convention.
+
+The \(m=j=1\) term of (2) alone is negative of at least this order in magnitude. All other mean terms are nonpositive. The total absolute contribution of \(j\ge3\) is at most \(C_k\min(n,B)B^{k-3}\). Taking B sufficiently large for the finite list gives strictly negative derivatives with a uniform margin. For \(k=1\) the first term already suffices.
+
+\subsection{Justification of the limits}
+
+For each now fixed B there is a neighborhood of zero with a common positive exponential tilt and expectation below one, by bounded support and strictly negative drift. In that neighborhood, atom probabilities are bounded away from zero on their fixed index set, their derivatives and atom velocities are bounded. For a path of length m the probability derivative is bounded by a constant times m times its probability. The payoff and its one-sided path derivatives are bounded by a polynomial in m and vanish on strictly negative sums. Markov\textquotesingle s inequality gives an exponentially summable polynomial envelope for the expectations and their one-sided derivatives, including at zero sums. Equivalently integrate these bounds along the piecewise smooth finite path functions to bound difference quotients. Thus for each j the arrays of difference quotients converge in \(\ell^1(m)\) to their oriented derivatives, and the lower derivative arrays converge in that norm as \(\eta\downarrow0\). Baseline arrays converge by the same envelope. Coefficients through order K before multiplication by \(1/(1-u)\) are finite convolution polynomials in these arrays, continuous and differentiable in that norm. Partial sums are bounded by the norm uniformly in n. This proves both the stationary passage (also by monotone convergence for the maxima) and the uniform choice of \(\eta,t\). \(\square\)
+
+Reflection \(S'=C-A, A'=C-S\) with \(C>B\) transfers the upper example to the upper service-cap comparison, with the same increments. It does not transfer the lower example to a zero service atom when C would be too small to keep arrivals nonnegative.
+
+\textbf{Failure tests.} The proof uses the left derivative at zero, one large service, and the first moment in (2). Replacing that derivative by a symmetric derivative or dropping the mean term changes the result. The finite exact experiments are checks of the mechanism, not a substitute for uniformity.
+
+\subsection{Two explicit all-horizon second-moment certificates}
+
+For an easier independent test, drop the B atom entirely. Let Y be Bernoulli with success probability \(1/4\). Keep the same \(Z_t\) family. The upper example compares \(S=Y\) under \(A=Z_0\) and \(A=Z_{1/100}\). The lower example compares \(S=1+Y-1/1000\) under \(A=1+Z_0\) and \(A=1+Z_{-1/10000}\). These examples concern order two.
+
+\small\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Comparison
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Smallest reversed gap, steps 2--260
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Smaller stationary upper
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Larger step-260 lower
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Upper & 0.00027899 & 1.00000118 & 1.00845709 \\
+Lower & 0.00000305 & 0.99193538 & 0.99202999 \\
+\end{longtable}\normalsize
+
+All bounds rounded outwards. Both minima occur at step two. For later steps use monotonicity in distribution via the running maximum. The larger finite moment exceeds the smaller stationary upper bound, also proving the strict stationary result.
+
+The code in scripts/stationary.py computes the positive first and second moments of partial sums exactly by conditioning on one binomial count and summing tails of another. For each \(n\le260\) it uses \[E W_n^2=\sum_{m\le n} C_{m2}+\sum_{i+j\le n,\ i,j\ge1}C_{i1}C_{j1}.\] For the stationary upper bound, each input passes \(E\exp(X/2)<19/20\) by an order-11 Taylor sum and the absolute remainder bound \(2|X/2|^{12}/12!\). Since \((x^+)^j\le 2^j j! \exp(x/2)\), the omitted sums of \(C_{mj}\) are at most \(2^j j!\,20(19/20)^{261}/261\). Add the bound for order two and the square of the upper bound for the complete first sum. These bounds use the stationary identity with the full convolution, not a rectangular cut of the finite-horizon formula.
+
+\clearpage
+\section{5. The second-step mean can pass while arbitrarily many higher moments fail}
+
+\textbf{Candidate result.} For every finite \(K\ge2\) there are stable queues with bounded independent inputs such that at step two the two-point upper interarrival comparison holds strictly for the mean, yet reverses simultaneously for orders 2 through K. The mean need not hold at step one. This answers the same-horizon question in PS-L021 F07. The known stationary cumulant argument cannot simply be applied at a fixed finite step.
+
+\subsection{An explicit small example}
+
+Let \(A_0\) have masses \(p=1/4,1-p\) at 0 and 1. Write \(m=1-p\). Replace the support with \[t,\quad h=m+pm/(m-t),\] choosing probabilities \((h-m)/(h-t)\) and its complement to preserve mean m and variance pm. Let service equal \(2t\) with probability \(47/100\) and 1 otherwise. At \(t=1/500\) both are stable and cap 2 suffices. Direct enumeration in scripts/queues.py gives baseline minus replacement mean between \(76\) and \(78\) millionths, and second moment between \(-6\) and \(-5\) millionths. The code also checks both differences by the two-step Spitzer formula. The third moment in this small example goes in the proposed direction.
+
+\subsection{Unbounded finite lists of orders}
+
+Add mass \(w=1/(10B)\) at an integer B, removing it from the low service probability, so \(u=47/100-w\) and \(v=53/100\) are the low and unit probabilities. For large B and small positive t the mean service is below \(3/4\). Let \(C_{ij}\) be as in Note 4B and D the derivative of baseline minus replacement at \(t=0+\), now with service varying in both systems. At horizon two the moment difference derivative at order k is \[D_{1k}+D_{2k}+\sum_{j=1}^{k-1}\binom{k}{j}D_{1j} E W_1^{k-j}.\] This follows by expanding the generating function, with \(E W_1^j=C_{1j}\) evaluated at zero.
+
+Here \(h'(0)=p/m=1/3\) and the lower probability derivative is \(2p\). A low service clears the lower interarrival in both laws and a unit service lands exactly on the upper knot in the baseline. Consequently \(D_{11}=p(u-v)\). In the two-increment sum the low-low pair exceeds the zero knot, the mixed pair exceeds the one knot even after perturbation, and the unit-unit pair stays at or below the two knot. Pairs with B have a strictly positive sum regardless of interarrivals. Differentiating each pair gives \[D_{21}=p[pu^2+2muv-mv^2].\] For example, for the mixed pair, at the zero interarrival sum the derivative of its positive-part expectation difference is \(2p^2-4p^2\), and at sum one the velocity contribution is \(2pm(1+p/m)\), for a total \(2pm\) before division by two. Thus \(D_{11}+D_{21}\) tends to a strictly positive number, while \(D_{11}\) stays strictly negative.
+
+At order two, \(D_{12}=D_{22}=0\). Indeed each one-coordinate perturbation applied to the squared positive part at an integer residual gives derivative zero, either by moment preservation, or by vanishing value and derivative at the zero knot. Shared service velocities cancel. For \(j\ge3\), \(D_{ij}=O_j(1+w B^{j-3})\) for \(i=1,2\). To see this, on paths involving B expand the power in the perturbed interarrival coordinate. Terms of degrees zero through two cancel and the remaining terms are bounded by a constant times \(B^{j-3}\) before weighting. The other paths have bounded derivatives.
+
+The term \(kD_{11}E W_1^{k-1}\) is negative of order \(B^{k-2}\) for \(k\ge3\), since a B service occurs with probability \(1/(10B)\). All remaining terms are \(O_k(1+B^{k-3})\) using \(E W_1^j=O_j(1+B^{j-1})\) for positive j. At order two the only nonzero term is strictly negative. Choose B for the finite list, then small positive t. \(\square\)
+
+\textbf{Scope.} Each comparison uses exactly the same service distribution on both sides. The mean at step one is reversed. This does not contradict results requiring mean order at all earlier horizons. The step-one higher moments themselves obey the two-point ordering.
+
+\subsection{Reproduction landmarks}
+
+Use the small example before testing the asymptotic family. Its exact second-step mean difference is \(26796631369049/348759360010000000\) and its second-moment difference is \(-12097854292843/2294469473750000000\). This gives opposite signs without large service times. For the finite-list example take \(B=10000\) and \(t=10^{-8}\). The exact checker finds a positive mean gap about \(3.95\times10^{-10}\) and negative gaps at every order 2 through 15. At order two the gap is about \(-6.98\times10^{-11}\). Floating-point near-ties are a reason to retain rational arithmetic.
+
+For separate examples in Note 4B the checker uses \(B=10000\), \(t=10^{-8}\) and lower-comparison shift \(10^{-6}\). At horizons 2 through 7 it finds simultaneous reversals through order 9. Every checked moment is computed from both the reflected process and unreflected partial sums. The direct recursion verifies the positive-part convention independently of coefficient extraction.
+\clearpage
+\section{5B. When a single moment cutoff works for every input law}
+
+\textbf{A candidate criterion for raw moments.} The reversals in Note 4B allow different input data for different orders. Here we fix the two moments, both support caps and the entire other input. For the lower bound, a single cutoff on the moment order works for all competitors and every horizon, including stationarity. For the upper bound it can fail even with this data fixed. We give an equivalent condition using just the stationary mean. A bounded density for the fixed input is sufficient.
+
+Write each increment as \(R+Y\) with independent bounded summands. To vary service take \(Y=S\) and \(R=-A\). To vary interarrivals with cap B take \(Y=B-A\) and \(R=S-B\). In either case let \(Y\in[0,B]\) have fixed moments \(\mu,\nu\), with \(0<\mu<B\) and \(\mu^2<\nu<B\mu\). The drift \(E R+\mu\) is strictly negative. All steps are IID. Let \(M_{n,k}(G)=E W_n^k\) for input law G of Y with initial wait zero, allowing \(n=\infty\) for stationarity. Use \(n\ge1\) and integer \(k\ge1\).
+
+The lower law L is supported on \(0,h_L=\nu/\mu\). The upper law U is supported on \(h_U=(B\mu-\nu)/(B-\mu),B\). In both cases the probabilities follow from the mean. Put \[d_L(G)=E_G Y(Y-h_L)^2,\qquad d_U(G)=E_G(B-Y)(Y-h_U)^2.\] Each is positive except at its reference law. Equivalently they are the respective gaps in third moments. These distances are used only in these orientations.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Lower.} For all sufficiently large k, \(M_{n,k}(G)>M_{n,k}(L)\) for every \(G\ne L\) and n, provided \(\Pr(R+h_L>0)>0\). Otherwise the lower wait is identically zero and the weak inequality is immediate.
+\item
+  \textbf{Upper.} Suppose \(\Pr(R+B>0)>0\), since otherwise all waits vanish. The following are equivalent.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    For some positive integer k, U maximizes \(M_{\infty,k}\).
+  \item
+    The following supremum is finite. \[\sup_{G\ne U}\frac{[M_{\infty,1}(G)-M_{\infty,1}(U)]_+}{d_U(G)}.\tag{Q1}\]
+  \item
+    For all sufficiently large k, \(M_{n,k}(U)>M_{n,k}(G)\) for every \(G\ne U\) and n.
+  \end{itemize}
+\end{enumerate}
+
+The third statement implies the first. The cutoff may depend on the input data. No modest universal numerical cutoff is implied. For fixed caps and fixed moments of \textbf{both} inputs, the joint lower choice also minimizes all sufficiently high moments for every horizon, as shown below.
+
+\clearpage
+
+\subsection{Proof • estimates for one changed summand}
+
+Use the arrays \(C_{mj}\) of Note 4B, so \(M_{\infty,1}=\sum_m C_{m1}\). For a comparison orient every difference \(\Delta\) as favored larger minus favored smaller, namely G minus L or U minus G. Write h and d for the appropriate reference point and distance. For a function f of Y, subtract a quadratic q matching f at h and the endpoint \(e=0\) or B, with matching derivative at h. The two laws have the same integral of q. If f is convex with bounded slope, use a subgradient at h. The coefficient of \((y-h)^2\) is nonnegative and bounded in terms of the slope and \(|e-h|\). Hence \[ f(y)-q(y)\ge -C |y-e|(y-h)^2.\] Indeed near h use the supporting line. When \(|y-h|\ge |e-h|/2\), use Lipschitz continuity and equality at e. If the derivative is Lipschitz the absolute error satisfies the same bound with a possibly larger C. Constants below may change from line to line.
+
+Apply this to \(f(y)=(T+R+y)_+\) with \(T\) a sum of \(m-1\) other increments. The lower difference is bounded below by \(-Cd\), and the upper difference is bounded above by \(Cd\). For powers \(j\ge2\) the absolute error bound holds with a polynomial factor in m for each fixed j. All these errors vanish if \(T<-b\) where \(b>0\) bounds \(|R|+B\). There is \(\theta_0>0\) such that for every fixed \(0<\theta\le\theta_0\), \[ \sup_G E_G e^{\theta(R+Y)}\le r_\theta<1.\] This follows by Taylor expansion with the fixed negative drift. Hence \(\Pr(T\ge-b)\le e^{\theta b}r_\theta^{m-1}\) even with different admissible laws on different steps.
+
+For \(j\ge2\) the comparison has the desired sign. To see this, for any function f with absolutely continuous derivative define \[ A_f(z)=\int_0^1(1-t) f''(h+t(z-h))\,dt.\] Taylor\textquotesingle s formula gives \(f(y)-q(y)=(y-h)^2[A_f(y)-A_f(e)]\). For a positive part raised to an integer power at least two, the second derivative is nondecreasing almost everywhere, using the right derivative at the kink. Thus the lower and upper comparisons follow. Replace one summand at a time. The m possible replacements cancel the divisor m in \(C_{mj}\). In particular \[0\le\Delta C_{mj}\le C_j d e^{-c_j m}\quad(j\ge2).\] These estimates concern partial sums. The truncated cumulants are not the cumulants of \(W_n\) in general.
+
+\subsection{Necessity}
+
+At stationarity \(M_{\infty,k}\) is a polynomial with nonnegative coefficients in \(\sum_m C_{mj}\) for \(1\le j\le k\), by the exponential identity in Note 4B. All its arguments are uniformly bounded by the exponential estimate. For an upper competitor with mean wait larger than U\textquotesingle s, the pure mean term alone increases by at least \(k M_{\infty,1}(U)^{k-1}\) times the mean gain. At fixed mean, the other arguments can cost at most \(C_k d\). A stationary maximum at U therefore implies (Q1).
+
+\clearpage
+
+\subsection{Proof • a small loss in the first coefficient}
+
+Write \(D=\sum_m(-\Delta C_{m1})_+\). For the lower orientation \(D\le Cd\) directly. For the upper orientation \(\sum_m(\Delta C_{m1})_+\le Cd\) by the one-sided estimate, so (Q1) again implies \(D\le Cd\). In particular (Q1) always holds when R has a bounded density. Averaging the first-power function over R then gives a Lipschitz derivative uniformly in T. The same exponential estimate applies.
+
+Denote the smaller and larger target laws by P and Q. We can work in steps along the line from P to Q. On each step from \(P'\) to \(Q'\) of length \(\lambda\) the signed difference in one Y is \(\lambda(Q-P)\). Put \(d'=\lambda d\) and redefine D using \(C(Q')-C(P')\). For any fixed \(a>0\) the steps can be chosen so \[ D\le a,\qquad D\le C_a d'.\tag{Q2}\] When d is sufficiently small use just the single step already proved. For d bounded below, replacing one law at a time and using the tail estimate gives \(D\le C\lambda\) even without any interpolation bound, so a fixed finite subdivision works. All constants are uniform over G. Below drop the primes on P and Q for the current step.
+
+Let \(s=k-3\ge1\). Fix \(a>0\) small enough that \(R+H\ge 4a\) has probability \(p>0\), where \(H=h_L\) or B for the respective comparisons. Take \(a<H/4\). For \(w\ge0\) consider \[ f(y)=[w+(T+R+y)_+]^k-w^k-kw^{k-1}(T+R+y)_+.\] Its second derivative almost everywhere is \[k(k-1)(w+T+R+y)^{k-2}\mathbf1_{T+R+y>0}.\] It is nondecreasing. On \(T\ge0\) and \(R+H\ge4a\), the oriented gain for one replacement is at least \[ c d' k(k-1)(k-2)(w+T+2a)^s .\tag{Q3}\] For L, take \(0<t<\min(a/h_L,1/2)\) in \(A_f\). Both arguments are within the region above \(H-2a\), and their distance is \(ty\). For U take \(1-a/B<t<1\). The endpoint argument is at least \(B-a\). The last length \(\min(t(B-y),a)\ge (a/B)(B-y)\) of the interval is above \(B-2a\). In both cases integrate the lower bound for \(f'''\) there, multiply by \((y-h)^2\) and average. Outside the indicated event the oriented gain is nonnegative.
+
+For a difference of \(C_{mj}\) we need only the \textbf{first} replacement, keeping the other \(m-1\) inputs at P. The remaining replacements have nonnegative gains for every \(j\ge2\). Thus the simultaneous gain after summing the binomial expansion of f has the factor \(1/m\) and a sum T under P. The harmonic sum will matter.
+
+\clearpage
+
+\subsection{Proof • keeping the good terms through the exponential}
+
+For nonnegative arrays C use the power series in Note 4B to define formal moments. They are nondecreasing with horizon because the factor \(1/(1-u)\) takes partial sums of nonnegative coefficients. Introduce formal moments \(L_{n,j}\) with the smaller of P and Q\textquotesingle s entries at each \((m,1)\) and P\textquotesingle s entries at \(j\ge2\). Write \(L_n[(w+x)^j]\) for binomial substitution \(w^i\mapsto L_{n,i}\). No law for this formal variable is required. Write \(W_l\) below for the ordinary wait under P.
+
+For P the extra exponent contains only first powers, with coefficients summing to D. Consequently \[ E(W_l+x)^j \le L_l[(w+x+D)^j]\quad(x\ge0),\] by expansion and increasing each shortened horizon back to l. Also, \[ M_{n,k}(P)-L_{n,k}\le kD E W_{n-1}^{k-1}.\] For the second inequality interpolate the missing first coefficients from zero to their final values and differentiate the finite coefficient. Each term uses a horizon at most \(n-1\) and is bounded by the moment under P.
+
+For Q retain just the linear term in the exponential of the higher-coefficient gains. This yields \[ M_{n,k}(Q)-L_{n,k}\ge
+\sum_{m=1}^n\sum_{j=2}^k \binom{k}{j}\Delta C_{mj} L_{n-m,k-j}.\] Apply (Q3) coefficient by coefficient in w. This is legitimate because the same argument applies separately to each nonnegative binomial term of f. Its second derivative has the same monotonicity and its third derivative on the good interval is nonnegative, with zero contribution from the quadratic term. Average over R, absorb p in c, and use (Q2) to withdraw D from the shift \(T+2a\). With \(U_m=W_{n-m}\) independent of a fresh sum \(T_m\) of \(m-1\) P increments, we obtain \[
+\begin{aligned}
+ M_{n,k}(Q)-M_{n,k}(P)
+ &\ge c d' k^3\sum_{m=1}^n\frac1m E[(U_m+T_m+a)^s\mathbf1_{T_m\ge0}]\\
+ &\quad - C_a d' k E W_{n-1}^{s+2}.
+\end{aligned}\tag{Q4}
+\] Here \(T_1=0\). In particular the first term of the sum alone supplies both \(E W_{n-1}^s\) and \(a^s\).
+
+This calculation explains the need for (Q1). The first coefficient can work against all the other terms. A nonnegative comparison of cumulants of order two and above by itself does not settle the question.
+
+\clearpage
+
+\subsection{Proof • uniformity in the horizon}
+
+Write \(W=W_{n-1}\) under P and \(m_j=E W^j\). For all \(x\ge0\) the expected excess \(E(W-x)_+\) is bounded by \(C\Pr(W>x)\) with C independent of n and P. Indeed use the running maximum representation, stop at the first crossing of x, bound the overshoot by b and the additional maximum by a fresh infinite maximum. Its tail is bounded by \(e^{-\theta_0 y}\) by the supermartingale inequality. Integration gives \(m_{j+1}\le C(j+1)m_j\) for \(j\ge1\). In particular \(m_{s+2}\le C_2 k^2 m_s\) and \(m_{s+4}\le C_4 k^4 m_s\).
+
+If \(m_{s+2}\le \gamma k^2 m_s\) for \(\gamma=c/(2C_a)\), the first term of (Q4) suffices, retaining a positive margin at least \(c d'k^3 a^s\). Otherwise there are constants \(0<\delta<L\) and \(\eta>0\) with \[E[W^s\mathbf1_{\delta k<W\le Lk}]\ge \eta m_s.\] Indeed below \(\delta k\) the contribution to \(m_{s+2}\) is at most \(\delta^2 k^2 m_s\) and above \(Lk\) it is at most \(C_4 k^2m_s/L^2\). Choose these to total at most half the required amount. Enlarge L first if necessary to have \(1/(2L)\le\theta_0\).
+
+Fix a large integer J. For large k, \(Jb<\delta k\), hence in this case \(n>J\). For each \(m\le J\), couple \(W\) to \(U_m\) by appending the last \(m-1\) increments. If \(W>\delta k\), no reset in those increments is possible, so \(W=U_m+T_m\). On this band with \(T_m<0\), for \(k\ge6\), \[W^s\le U_m^s e^{T_m/(4L)}.\] Indeed \(U_m=W-T_m\le Lk+Jb\le2Lk\), \(s\ge k/2\) and \(\log(W/U_m)\le T_m/U_m\). Independence and \(E U_m^s\le m_s\) show that the negative-sum contribution is at most \(r_{1/(4L)}^{m-1}m_s\). Therefore for \(m\ge m_0\) fixed sufficiently large, each expectation in (Q4) up to J is at least \(\eta m_s/2\).
+
+Choose \(m_0\ge2\) and then J with \(c(\eta/2)\sum_{m=m_0}^J1/m>C_a C_2\). This pays for the entire negative term, leaving the first term untouched. All choices precede taking k large. Add the finite steps, then pass to stationarity by monotone convergence of maxima. The margin in \(a^s\) preserves strictness. \(\square\)
+
+\clearpage
+
+\subsection{Consequences • varying both inputs and splitting a single atom}
+
+For joint minimization write \(X=Y_1+Y_2-B\) with \(Y_1=S\), \(Y_2=B-A\) and B the interarrival cap. If the largest values in the two lower laws \(h_1,h_2\) sum to at most B, the lower queue never waits. Otherwise the preceding lower proof applies successively to each margin with \textbf{uniform} constants. In fact for either margin with cap K and any sufficiently small \(\epsilon>0\), \[K^2 \Pr(Y_i>h_i-\epsilon)\ge E[Y_i(Y_i-h_i+\epsilon)]=\epsilon E Y_i.\] This gives a common positive p for the companion summand in (Q3). All other estimates use just the fixed moments, drift, caps and the chosen a. Thus for nondegenerate moment classes the joint lower choice uniquely minimizes every sufficiently high raw moment at every horizon when the lower queue can wait.
+
+\subsubsection{A fixed upper problem with no common cutoff}
+
+Let \(\Pr(S=1)=1/4\), \(\Pr(S=0)=3/4\). The upper interarrival choice has masses \(1/2,1/2\) at 0 and 1. Take arrival cap 2. For \(0<t<1/2\) use instead \[\Pr(A=1\pm t)=\frac1{4(1\pm t)},\qquad
+\Pr(A=0)=1-\frac1{2(1-t^2)}.\] Both interarrival moments remain \(1/2\). In the coordinates \(Y=2-A\) the upper distance is \(E[A(1-A)^2]=t^2/2\). The first-step mean of the competing queue has right derivative \(1/16\) at zero. For every m the derivative of \(C_{m1}\) is nonnegative. Indeed condition on the zero and nonzero arrivals at zero and take fair independent signs for the split. The two first-order probability changes cancel at each collapsed path. On a positive partial sum the mean velocity is zero, on a negative sum the payoff stays zero and at zero the mean positive part of the velocity is nonnegative. For \(j\ge2\) the derivative of \(C_{mj}\) vanishes even at zero.
+
+The uniform differentiation argument of Note 4B applies, keeping the two signs as separate labels at zero. The stationary mean gain is at least \(t/16+o(t)\), violating (Q1). More strongly, the competing raw moment of order \(k\ge2\) at every \(n\ge2\) has right derivative at least \[ \frac{k}{16}E W_{n-1}^{k-1}\ge \frac{k}{128}\] by the first increment alone. Thus a \textbf{single} small split beats the upper reference simultaneously for every order through any prescribed finite K at all horizons from two to infinity. It keeps both caps and both input moment pairs fixed.
+
+The zero-return mechanism for the mean appears in earlier work by van Leeuwaarden, He and the anonymous preprint cited with this study. The proposed additions concern simultaneous raw moments, a criterion for a common cutoff and the distinction from fixing one competing law.
+
+\clearpage
+
+\section{5C. How far the reversal can last}
+
+\textbf{A precise transition for the split in 5B.} For \(0<t\le1/20\) at horizon two there is one real \(k_t>2\) where the raw moments agree. The split increases the moment for \(2\le k<k_t\) and decreases it for \(k>k_t\). With \(L=\log_2(1/t)\), \[k_t=L+\log_2 L-2+o(1)\quad(t\downarrow0).\] This statement is about step two. The next two pages give a fixed-law result uniform in the horizon.
+
+\subsection{Exact formula and uniqueness}
+
+Write \(a=(1-2t^2)/(8(1-t^2))\), \(b=1/[16(1-t)]\) and \(c=1/[16(1+t)]\). Increments \(1,t,-t,0,-1+t,-1-t\) have probabilities \(a,b,c,3a,3b,3c\). Conditioning on the first wait \(1,t,0\), the split moment minus the reference moment equals \[
+\begin{aligned}
+D(k) &= C(k)+b(1+5a-b)t^k+b^2(2t)^k,\\
+C(k) &= (a^2-1/64)2^k+2ab(1+t)^k+ac(1-t)^k\\
+ &\quad+a(1+2a-b)-11/64 .
+\end{aligned}
+\] The reference moment is \((2^k+11)/64\). Direct substitution gives \[ C(2)=\frac{t(2-31t-3t^2+32t^3-2t^4)}{128(1-t^2)^2}>0.\] The core C is strictly concave on \([2,\infty)\). Indeed \(1/64-a^2\ge t^2/32\). At 2 the magnitude of the negative term in \(C''\) is at least \(4(\log 2)^2 t^2/32>0.059t^2\). The positive terms sum to at most \([2ab(1+t)^2+ac]t^2<0.027t^2\), using \(\log(1+t)\le t\) and \(-(1-t)\log(1-t)\le t\). Their relative size decreases thereafter. Thus C has one zero to the right of 2 and is strictly decreasing beyond that zero. The two remaining terms in D are positive and decreasing to zero. This proves uniqueness and the sign assertions.
+
+Uniformly for \(k=L+\log_2 L+O(1)\) expansion gives \[D(k)=kt/128-2^k t^2/32+O(k^2t^2+2^k t^4).\] Indeed all terms except the one at base 2 have bounded second derivatives in t of order \(O(k^2)\) on \([0,t]\) in this range, since \(kt\to0\). At \(k=L+\log_2 L-2+z\) the ratio to \(kt/128\) tends to \(1-2^z\). Bracket with any fixed pair of opposite small z values.
+
+At \(t=1/100\) the first negative integer order is 8. At \(t=2^{-512}\) it is 520. The script queue\_split compares the formula with integer enumeration and computes directional derivatives through the reflected recursion. The checks do not infer the sign of an infinite list from a finite grid.
+
+\clearpage
+
+\subsection{Fixing the competitor • a uniform ratio limit}
+
+Let F be the favored larger input and G the smaller in a fixed strict comparison of 5B. Thus F is the upper reference and G any distinct competitor, or F any distinct competitor and G the lower reference. Assume the reference queue can wait. Define \[R_{n,k}=M_{n,k}(G)/M_{n,k}(F).\] In the upper comparison put \(r=\Pr_G(Y=B)/\Pr_F(Y=B)\). In the lower comparison put \(r=0\). Then \[\boxed{\lim_{k\to\infty}\sup_{1\le n\le\infty}R_{n,k}=r<1.}\tag{Q5}\] In particular a \textbf{fixed} split always loses at high enough orders simultaneously for all n. For its upper comparison the limit is \((1-2t^2)/(1-t^2)\). The convergence need not be uniform over splits.
+
+\subsubsection{Horizons proportional to the order or longer}
+
+Let \(K_I(z)=\log E_I e^{zX}\) for \(X=R+Y\) under \(I=F,G\). For every \(z>0\), \(K_F(z)>K_G(z)\) by the interpolation argument of 5B with strictly increasing second derivative. Strictness follows from the mass outside the two interpolation nodes. In the upper comparison \(r<1\) since dividing \(E(Y-h_U)^2\) by \((B-h_U)^2\) bounds the endpoint probability with equality only at U. In the lower comparison the essential supremum of F\textquotesingle s Y is strictly larger than \(h_L\), since \(E[Y(Y-h_L)]=0\). Thus F has positive increments in either case.
+
+Let \(\rho>0\) solve \(K_F(\rho)=0\), and \(a=K'_F(\rho)>0\), by strict convexity, negative drift and positive increments. For any fixed large \(T\ge2\rho a\) consider \(n\ge k/T\). Take \[m=\min(n,\lfloor k/(\rho a)\rfloor),\qquad zK'_F(z)=k/m,\quad z\ge\rho.\] For large k this uniquely determines z in \([\rho,T/a]\). When \(m<n\) the solution tends to \(\rho\) independently of n. By strict comparison and compactness choose \(\epsilon>0\) so \(K_G((1+\epsilon)z)<K_F(z)\) throughout the interval. In particular the left side is negative near \(\rho\).
+
+The exponential martingale stopped at the first crossing of x gives \[ \Pr_G(W_n>x)\le \exp(mK_F(z)-(1+\epsilon)zx),\qquad x\ge0.\] When \(m=n\), use \(n[K_G((1+\epsilon)z)]_+\le mK_F(z)\). When \(m<n\) use the negative exponent of the increment transform, passing to the limit for infinite n. Integration gives \(M_{n,k}(G)\le k!e^{mK_F(z)}[(1+\epsilon)z]^{-k}\).
+
+\clearpage
+
+\subsubsection{The matching lower estimate}
+
+Tilt the first m F increments by \(e^{zX-K_F(z)}\). Their sum has tilted mean \(k/z\) and variance bounded by a constant times m uniformly in z. With tilted probability at least \(1/2\) the sum lies within \(C\sqrt k\) of \(k/z\), by Chebyshev\textquotesingle s inequality. For such a value \(u=(k/z)(1+v)\), \[ u^k e^{-zu}=(k/(ez))^k e^{k(\log(1+v)-v)}\ge c(k/(ez))^k,\] since \(|v|=O(k^{-1/2})\). Undoing the tilt and retaining just this partial sum in the maximum shows that \(M_{n,k}(F)\ge (c/2)e^{mK_F(z)}(k/(ez))^k\). Stirling\textquotesingle s formula proves the ratio is \(O(\sqrt k(1+\epsilon)^{-k})\) uniformly over \(n\ge k/T\).
+
+\subsubsection{Short horizons}
+
+For the lower comparison F has a strictly larger increment supremum by independence. If G\textquotesingle s supremum is nonpositive there is nothing to prove. Otherwise take \(u\) strictly between the two positive suprema, \(q=\Pr_F(X\ge u)>0\) and \(b_G=\operatorname{ess\,sup}_G X\). The path where all n F increments are at least u gives \[R_{n,k}\le q^{-n}(b_G/u)^k.\] This suffices for \(n<k/T\) with T sufficiently large.
+
+For the upper comparison put \(V=R+B\), \(Z=B-Y\), \(b=\operatorname{ess\,sup} V>0\), \(p=\Pr_F(Z=0)\), \(q=\Pr_F(X\ge u)>0\) for some \(0<u\le b\). The variable V has the same law in both systems and is independent of Z. Under G the positive k-th moment of the m-step sum is at most \[ [E_G e^{-TZ/b}]^m E[(V_1+\cdots+V_m)_+^k],\qquad m\le n<k/T,\] since \((x-y)_+^k\le x^k e^{-ky/x}\) for \(0<x\le mb\) and \(y\ge0\). Under F require zero Z for these m steps and increments at least u thereafter. This gives a lower bound for \(M_{n,k}(F)\) of \[ p^m q^{n-m}e^{Tu(n-m)/b} E[(V_1+\cdots+V_m)_+^k].\] Indeed \(\log((x+(n-m)u)/x)\ge(n-m)u/(nb)\) in the same range. Bound a maximum by summing the powered positive parts over m. Binomial expansion now gives \[ R_{n,k}\le [p^{-1}E_G e^{-TZ/b}+q^{-1}e^{-Tu/b}]^n.\] The base tends to r as \(T\to\infty\). First choose T large and then take k large. At \(n=1\) the same comparison with \(T=k\), retaining just \(Z=0\) for the reverse estimate, gives the limit r. This proves (Q5). \(\square\)
+
+\clearpage
+
+\section{5D. Varying both inputs • equal caps and exact returns}
+
+\textbf{A common counterexample to the three upper comparisons.} Use the same physical cap \(3/2\) on interarrivals and service, with independent inputs \[\Pr(A=1)=3/4,\quad\Pr(A=0)=1/4,\qquad
+\Pr(S=3/2)=1/8,\quad\Pr(S=1/2)=7/8.\] These are the two upper choices in 5B, the first after reflecting A. Their mean and second moment pairs are \((3/4,3/4)\) and \((5/8,1/2)\), with load \(5/6\) and strict slack in both cap constraints. Multiplying both times by \(4/3\) normalizes the mean interarrival to one and both physical caps to 2.
+
+Change just A or just S. In the chosen law split its interior point x, of probability p, keeping the other point e. Give \(x\pm t\) probabilities \[ \frac{p(e-x)}{2(e-x\mp t)}\] respectively, and use the remaining mass at e. The first two moments about e are unchanged. With \(t=2^{-160}\) either change strictly increases \textbf{every raw moment of order 1 through 20 at every horizon from three through stationarity}. For any larger finite list it suffices to shrink t further. The first two horizons are excluded.
+
+This tests the upper sides of Chen and Whitt (2021), equations (10), (11) and (12), including the joint choice since the competitor may keep one input unchanged. Their 2022 correction explicitly returned Theorem 1 to conjecture status. These statements concern raw moments. The higher cumulant inequalities are compatible with this result.
+
+\subsection{A quantitative certificate}
+
+First use a fair split with probabilities \(p/2\) and keep the mass at e unchanged. By conditional Jensen, every \(C_{mj}\) in Note 4B weakly increases. With both services low and exactly one positive interarrival the two-step sum is zero. The event has probability \(2(7/8)^2(1/4)(3/4)\). For either split the conditional gain in the positive part is \(t/2\), including when both low services are split. Thus \(C_{21}\) gains at least \(147t/2048\). The exponential identity gives a raw moment gain at \(n\ge3\) of at least \[ k(147t/2048) E W_{n-2}^{k-1}\ \ge\ k(147t/2048)(3/2)^{k-1}/32.\] The last bound retains the first increment of \(3/2\). It also holds for \(k=1\). The next page bounds the cost of restoring the moments.
+
+\clearpage
+
+\subsection{Proof • cost of the adjustment}
+
+Here \(|e-x|=1\). For \(0<t\le1/8\), couple a fair split draw and an adjusted draw with expected absolute difference below \(3t^2\). Indeed move the excess mass at the farther split point, \(pt/[2(1+t)]\), across distance \(2t\). Move \(pt^2/(1-t^2)\) from e to the nearer split point.
+
+For both laws \(|X|\le3/2\) with mean \(-1/8\), so at \(\theta=1/16\), \[ E e^{\theta X}\le1-\theta/8+(3\theta/2)^2/[2(1-3\theta/2)]<511/512.\] Couple each step independently. The difference of the two powered maxima is bounded in absolute value by the sum of absolute differences of powered positive partial sums. For a partial sum of length m replace one coordinate at a time. Given the sum T of the other increments the Lipschitz bound on \(x\mapsto[(T+x)_+]^k\) over the possible coordinate values is \(2k!16^{k-1}e^{\theta T}\), by the exponential series. Independence and summing over the m replacements and then all m bound the loss by \[6t^2 k!16^{k-1}512^2.\] The displayed gain on the preceding page exceeds this cost by a factor above 502 even at the worst order through 20. This is an exact rational comparison in scripts/queue\_joint.py. The script separately enumerates the first nine waits for three split sizes and both modified inputs. The extremely small t is used for a conservative explicit bound. It is unsuitable for ordinary double precision.
+
+\subsection{A general result on exact returns}
+
+Fix positive caps B on A and M on S. Parameterize the upper pair by \[ A\in\{0,b\},\quad S\in\{a,M\},\quad\Pr(A=b)=p,\quad\Pr(S=M)=q,\] where \(0<b<B\), \(0<a<M\), \(0<p,q<1\) and \(a+(M-a)q<pb\). These parameters specify two nondegenerate moment pairs. Let \[ \gamma_m=\min_{0\le i,j\le m}|(m-i)a+iM-jb|,\] with integer indices. The following are candidate results for these fixed caps.
+
+\begin{itemize}
+\tightlist
+\item
+  If \(\gamma_m=0\) for some m, the upper choice fails simultaneously for any finite list of positive integer orders at all horizons \(n\ge m+1\) with one suitably chosen interarrival law.
+\item
+  For Lebesgue almost every \((a,b,p,q)\) in the open domain the upper choice is the \textbf{unique joint maximizer} for every sufficiently large integer order at every horizon.
+\item
+  A countable intersection of open dense sets exhibits the first type of failure, with a finite starting horizon depending on the list. Even points with no exact return occur in this intersection.
+\end{itemize}
+
+\clearpage
+
+\subsection{Proof • a dense set of failures}
+
+If \(\gamma_m=0\), some positive-probability path has a zero sum and at least one positive interarrival. Fairly split b at \(b\pm t\). On that path the expected positive part gains a strictly positive constant times t, since the sum of at least one independent fair sign is nonconstant and symmetric. As before all \(C_{ij}\) weakly increase, and \(C_{m1}\) gains at least \(ct\). Every order k therefore gains at least \[kct E W_{n-m}^{k-1}\ge kct(1-p)q M^{k-1}\quad(n\ge m+1).\] The same adjustment formula at \(x=b,e=0\) costs \(O(t^2)\) in expected transport for fixed b and small t. The negative drift and bounded increments give the preceding exponential argument with different constants, for a cost \(O_k(t^2)\) uniform in n. Take t sufficiently small for a given finite list. This proves the first assertion.
+
+Whenever \(a/b\) is rational there is a return with \(i=0\), since \(0<a/b<1\). On such a path both the interarrival point b and service point a occur. Either input can therefore be perturbed separately by this construction. Ratios of this kind are dense. For each K the property that some fixed split of b gives a strictly positive \textbf{uniform margin} on orders 1 to K for all \(n\ge n_0\), including infinity, holds on an open set. Indeed preserve positivity of the probabilities, the cap slack and negative drift. Moment arrays depend continuously on the parameters in the sum norm by a common exponential bound in a neighborhood. Their finite-order convolution polynomials give continuity uniform in n. Take the union over split sizes and \(n_0\).
+
+These open sets are dense by the return argument. Their intersection over K is dense by the Baire category theorem. We may also exclude every exact-return hyperplane without losing this conclusion. Thus absence of exact returns alone does not suffice for eventual optimality. The next argument shows that this dense intersection nonetheless has Lebesgue measure zero.
+
+\subsection{Extending the criterion to two inputs}
+
+For an arbitrary independent competitor set \[d=E[A(A-b)^2]+E[(M-S)(S-a)^2].\] This vanishes only at the upper pair. The proof of the upper criterion in 5B carries over with this d. In a single increment replace the two marginals successively. The one-sided bound for the first coefficient and the absolute bounds for higher coefficients add. For (Q3) replace the margin with the larger distance \textbf{last}, so its companion is already at the upper law. The companion then has a fixed positive probability of giving the top increment M together with the endpoint under consideration. Retain half the total d and discard the other nonnegative higher-coefficient gain. Interpolation between increment laws is valid even when an intermediate mixture is not a product of independent marginals. Only the signed change within one increment is decomposed into the two product-law changes. All increments in the walk remain independent, bounded and of fixed negative mean. This proves the extension.
+
+\clearpage
+
+\subsection{A criterion using only the proposed upper pair}
+
+Let \(Z_m^*\) be the m-step partial sum of the reference increments \(S-A\), and put \[ \Psi(u)=\sum_{m\ge1}\Pr(|Z_m^*|\le u).\] This is the expected number of visits to \([-u,u]\) after time zero, without reflection. The candidate criterion is \[ \boxed{\Psi(u)=O(u)\quad(u\downarrow0).}\tag{Q6}\] It is equivalent to a common high-order upper bound for \textbf{all} admissible independent input pairs at \textbf{all} horizons as in 5B. In fact it is already necessary if the reference maximizes just one positive integer stationary moment against interarrival changes alone. This is a test on one reference walk. It requires no optimization over competing laws.
+
+\subsubsection{Necessity by rare splits}
+
+Suppose one stationary order is maximized against interarrival changes alone. The necessity argument for (Q1) bounds the possible stationary mean gain by C times the interarrival distance. For \(0<t<\min(a,b/2,B-b)\) mix a fraction \(\epsilon\) of the moment-corrected split of b into the reference. Its distance \(E[A(A-b)^2]\) is \(\epsilon p b t^2\). Its stationary mean differs from the corresponding mixture with the fair split by at most \(C\epsilon t^2\), by the transport and negative-drift estimate above. Hence the fair mixture gains at most \(C'\epsilon t^2\).
+
+Conditional on the original path, all sums have nonnegative expected positive-part gain by Jensen. On \(|Z_m^*|\le t/2\) there must be \(j\ge ma/(2b)\) positive arrivals, since the services sum to at least ma. The probability that exactly one of these j arrivals splits is \(j\epsilon(1-\epsilon)^{j-1}\). On this event the conditional gain is \((t-|Z_m^*|)/2\ge t/4\). Dividing by m in the stationary mean series gives \[ c\epsilon t\sum_{m\ge1}(1-\epsilon)^m\Pr(|Z_m^*|\le t/2)\le C'\epsilon t^2.\] Cancel and take \(\epsilon\downarrow0\) by monotone convergence. This proves (Q6).
+
+\subsubsection{Visit estimates}
+
+Assume (Q6). Write \(\xi\) for the sum of the laws of \(|Z_m^*|\) and \(\xi_1\) for the same sum weighted by m. There is no mass at zero. For all positive u, \[ \xi([0,u])\le Cu,\qquad
+\xi_1([0,u])\le\begin{cases} Cu\log(e/u)&u\le1,\\ Cu^2&u>1.\end{cases}\] For small u split the weighted sum at \(C_0\log(e/u)\) and use (Q6) up to there. The remaining terms are bounded by \(m e^{\theta u}r^m\) with \(r<1\). Choose \(C_0\) sufficiently large. For \(u>1\) split both sums at \(C_0 u\) instead, enlarging \(C_0\) if necessary.
+
+\clearpage
+
+\subsection{Sufficiency • couple the original four increment types}
+
+It suffices to verify the two-input form of (Q1) for small d. For d bounded away from zero use uniform boundedness of mean waits. Couple each competing margin V to a reference value \(V^*\), either the endpoint e or the interior value x. With \(d_0=E[|V-e|(V-x)^2]\) we can achieve \[ E(V-V^*)^2\le C d_0,\qquad |E[V-V^*\mid V^*]|\le C d_0.\] First project to the nearer reference value, breaking ties consistently. On the endpoint region \(|V-x|\ge|x-e|/2\), controlling even the absolute first moment of the error. On the interior region \(|V-e|\ge|x-e|/2\) controls the second moment. Use \(E[(V-x)(V-e)]=0\) and expand at x on that region to bound its signed first moment. Matching the mean now bounds the change of label probabilities by \(O(d_0)\). Randomly relabel just the excess mass to get the exact reference probabilities. This costs \(O(d_0)\) in both estimates by bounded support. Both reference probabilities are fixed and positive, so division gives the conditional bound.
+
+Make independent couplings across margins and steps. Given the four possible reference pairs, a competing increment differs from the reference by a conditional mean of size \(O(d)\) and a centered noise of conditional variance \(O(d)\), uniformly in the label. Removing the conditional mean changes stationary mean wait by at most \(Cd\). Indeed both walks have the original negative drift, are bounded uniformly and differ by \(O(d)\) per step. In each m-term replace successively, using that the other \(m-1\) increments must sum above a fixed negative threshold to affect a positive part. This costs \(O(md r^{m-1})\) before division by m for some \(r<1\).
+
+Condition on the reference path. Write \(z=Z_m^*\), \(x=|z|\) and D for the sum of m independent centered noises. Denote conditional expectation by \(E_*\). The gain in the m-th positive part satisfies \[0\le E_*[(z+D)_+]-z_+\le E_*[(|D|-x)_+]\le C\sqrt{md}.\] The middle inequality uses centering, subtracting the linear term when \(z>0\).
+
+Put \(h=\sqrt{d\log(1/d)}\). For \(x\le h\) each possible path of length m has probability at least \(p_0^m\) for a fixed \(0<p_0<1\) from the four reference probabilities. By (Q6), \(p_0^m\le Ch\), so \(m\ge c\log(1/h)\) for small h. Thus after dividing by m the total contribution from this range is at most \[ C\sqrt{d/\log(1/h)}\,\Psi(h)=O(d).\]
+
+\clearpage
+
+\subsection{Sufficiency • controlling the other paths}
+
+For \(x>h\) let \(U_l\) denote one centered noise under reference label l, \(1\le l\le4\), and define \[ B(x)=\sum_l E[|U_l|\mathbf1_{|U_l|>x}],\qquad
+ D_4(x)=\sum_l E[|U_l|^4\mathbf1_{|U_l|\le x}].\] Split each noise at magnitude x and center both pieces separately. The large pieces cost at most \(2mB(x)\) in expected absolute value. For the small pieces, their centered sum has fourth moment at most \(C[mD_4(x)+m^2d^2]\) by independence, expansion of the fourth power and the variance bound. Since \((|w|-x)_+\le |w|^4/x^3\), a bound for the remaining total mean gain is \[ C\int_h^\infty [B(x)+D_4(x)/x^3]d\xi(x)
+ +C d^2\int_h^\infty x^{-3}d\xi_1(x).\] The first integral is \(O(d)\). Interchange with each noise expectation. For \(v=|U_l|>0\), use \(v\xi([0,v])\le Cv^2\) and \(v^4\int_v^\infty x^{-3}d\xi(x)\le Cv^2\) by summing over doubling intervals. For the second integral the weighted visit estimates give \(O(1+h^{-2}\log(e/h))\) before the factor \(d^2\), again by doubling intervals. This proves the required \(O(d)\) bound and hence sufficiency. \(\square\)
+
+\subsection{Almost every choice and a specific example}
+
+If all \(\gamma_m>0\) with polynomially bounded reciprocals, (Q6) holds. Any visit within u must then have m at least a positive power of \(1/u\) times a constant, and the negative drift bounds its probability exponentially in m. For \(j\ge1\) each condition \(|(m-i)a+iM-jb|<m^{-4}\) cuts a strip of b-width at most \(2m^{-4}\). There are \(O(m^2)\) strips at level m. For \(j=0\) the positive sums are at least \(ma\). The Borel--Cantelli lemma and exclusion of the countably many exact-return hyperplanes prove the full-measure assertion.
+
+For the same probabilities and caps as the numerical example, change just \(a\) from \(1/2\) to \(\sqrt2/4\). This changes the specified service moments, so it is a \textbf{different} optimization problem. Now \(4 Z_m^*=(m-i)\sqrt2+6i-4j\). For \(i<m\) its product with its algebraic conjugate is a nonzero integer. The conjugate has magnitude at most \(12m\), so \(\gamma_m\ge1/(48m)\), also immediate for \(i=m\). Hence the common cutoff exists. Every feasible rational replacement of a with these fixed b and M gives exact returns. This difference concerns arbitrarily high moments, with no assertion that the distinction matters at an industrially useful order.
+
+For the reverse phenomenon, keep \(M=3/2\), \(b=1\), \(p=3/4\) and \(q=1/8\). Take \(m_1=4\), \(m_{r+1}=m_r2^{12m_r}\) and \(a=\sum_{r\ge1}1/m_r\). The sum is irrational. Its r-th partial sum has denominator dividing \(m_r\), with strictly positive error below \(2/m_{r+1}\), impossible for a fixed rational limit. Thus there are no exact returns. Yet for \(m=m_r\) take \(j=m\sum_{l=1}^r1/m_l\). The path with all services low and j positive arrivals has gap below \(2^{1-12m}\) and probability at least \(32^{-m}\) even for a single arrangement. This violates (Q6). The script queue\_returns checks the sensitivity identity by two methods, and checks the norm calculation for the first example over 1,159,075 index triples. The infinite implications use the proofs above.
+
+\clearpage
+\section{Verification and context}
+
+\subsection{Waiting-time comparisons}
+
+\href{https://github.com/JaredVogler2/Agentic_maths/tree/0d3b540585ed39c9ed768fdcc178bc8f352982e7/publication_scout/opportunities/PS-L021_chen-whitt-extremal-gi-gi-1}{PS-L021} already has low-order reversals, the first-step result and a stationary cumulant discussion. The new work includes the finite window of failure (4), simultaneous horizon argument (4B), mean separation (5), a uniform cutoff criterion (5B), a ratio limit (5C) and a joint counterexample and near-return criterion (5D). Directly checked \href{https://www.columbia.edu/~ww2040/Extremal_T_Questa_pub.pdf}{Chen and Whitt, 2021}, Theorem 1(a)--(c), equations (10)--(12), their \href{https://www.columbia.edu/~ww2040/correction_note_2022.pdf}{correction}, the \href{https://www.columbia.edu/~ww2040/Extremal_Opt_040421sub.pdf}{transient restatement}, equation (1), and the \href{https://www.columbia.edu/~ww2040/Extremal_cumulants_031422.pdf}{cumulant manuscript}, discussion of (25). Their correction explicitly withdraws the proofs. The stationary mean implication is prior work. Formula (2) uses the classical Spitzer identity for IID partial sums, F. Spitzer, ``A combinatorial lemma and its application to probability theory,'' Transactions of the AMS 82 (1956), 323--339. Audit knot directions, normalization and uniformity in n. Other stationary-mean work includes \href{https://arxiv.org/pdf/2612.14595}{van Leeuwaarden}, an \href{https://doi.org/10.5281/zenodo.25017923}{anonymous preprint} and He on \href{https://worldresearchstate.com/research/papers/WRS-P008099/v/1/paper.pdf}{two-moment counterexamples} and \href{https://worldresearchstate.com/research/papers/WRS-P008324/v/1/paper.pdf}{deterministic service}. The fair split at a zero return is prior work. See especially §4.4 of the anonymous paper and §2 of He on two moments. The novelty questions concern simultaneous raw moments, cutoff uniformity and the criterion (Q6). Related lines to check include \href{https://scispace.com/papers/on-large-deviations-of-maximum-of-a-cramer-random-walk-and-1sca6zltbw}{Kozlov} on maxima, \href{https://scispace.com/papers/stationary-waiting-time-derivatives-45ig2as30t}{Glasserman} on derivatives and \href{https://scispace.com/papers/perturbation-analysis-of-waiting-times-in-the-g-g-1-queue-2ozu3jya3p}{Leahu, Heidergott and Hordijk} on sensitivity, screened by abstracts. Also check Chen and Whitt on tail decay rates, cited by their correction.
+
+\subsection{Replay}
+
+Run \textbf{python replay.py queues} in the extracted folder. The code checks the specified examples. The proof and historical priority still need independent expert review. Begin with queue\_horizons and queue\_shift. Then check the equal-cap construction with queue\_joint. These use exact integers and rational inequalities.
+
+The finite layer covers 600 horizons and 32 integer orders. The strip proof has 8,640 coefficient comparisons. The other checks include 2,642 tests of inequality (Q4), 1,152 sensitivity identities and a separate stationary tail argument.
+
+\subsection{First independent check}
+
+Check that (Q4) survives coefficient substitution, that the cutoff is uniform over competitors and that the projected-label coupling in (Q6) preserves the required conditional means. Compare (10)--(12) with the two separate changes in 5D.
+
+\clearpage
+\begingroup\fontsize{12}{15.5}\selectfont\setlength{\parskip}{6pt}
+\section{Research record and replication}
+
+\textbf{Jared Vogler \quad / \quad Operations research and industrial engineering \quad / \quad Study 02}
+
+This working paper is part of a \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio}{collection of ten studies} open for independent review. The note numbers preserve the original research sequence. The portfolio numbers identify the studies in this release.
+
+\subsection{How to check the result}
+
+\begin{enumerate}
+\item Open the \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/queues}{study page} and the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/queues/validation.md}{validation record}. The latter distinguishes an illustrative calculation from the wider computational checks. The mathematical claims still require a proof audit.
+\item Download the \href{https://raw.githubusercontent.com/JaredVogler2/Agentic_maths/main/portfolio/queues/study.zip}{standalone study archive} and extract it. In the study directory run \texttt{python quickcheck.py}. The example uses the Python standard library.
+\item For a full replay, install the versions in \texttt{requirements.txt} in a separate Python environment. Run \texttt{python replay.py queues} with assertions enabled. The tests use temporary directories. Compare the output with the saved \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/queues/evidence}{evidence}.
+\item Compare the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/queues/SOURCES.md}{record of earlier work} with the latest versions of the cited results. Record the exact model assumptions, any failure case and the Git revision tested.
+\end{enumerate}
+
+\subsection{Contribution and disclosure}
+
+Jared Vogler reports initiating and directing this research program. He used OpenAI Codex to develop candidate arguments, write code, run checks and prepare the draft. Calculations made with different implementations in the same research session can share errors. No external human verification, novelty determination or peer review is claimed.
+
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/queues/AUTHORSHIP.md}{contribution record} distinguishes this release from a future submission. A prospective academic lead would independently verify the work, assess its significance and coordinate the writing and publication process. The contributors would establish authorship from their actual work under the selected journal's requirements.
+
+\subsection{Referencing this version}
+
+Use the title on the first page, Jared Vogler's research program, the release date, the study number and the exact repository revision. Include the note and page for a particular claim. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/queues/CITATION.cff}{citation file} records the accompanying research materials.
+
+\par\endgroup
+\end{document}

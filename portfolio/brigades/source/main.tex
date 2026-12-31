@@ -1,0 +1,478 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo,amsmath,amssymb,booktabs,array,longtable,calc,xcolor,fancyhdr,titlesec,graphicx,etoolbox,enumitem,microtype}
+\usepackage[scaled=0.9]{helvet}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{17334C}
+\definecolor{teal}{HTML}{006B68}
+\definecolor{graytext}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdfauthor={Jared Vogler research program},pdftitle={When does a production line settle into a cycle?}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{ink}\hyperlink{section.1}{VOGLER \quad / \quad CONTENTS}}
+\rhead{\sffamily\small\color{teal}INDEPENDENT REVIEW REQUESTED}
+\lfoot{\sffamily\small\color{graytext}31 December 2026\quad / \quad AI-assisted draft}
+\rfoot{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\titleformat{\section}{\sffamily\bfseries\LARGE\color{ink}\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}\raggedright}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\normalsize\color{ink}\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1pt}{9pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlist{leftmargin=1.45em,topsep=3pt,itemsep=3pt,parsep=0pt}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}}
+\newcommand{\real}[1]{#1}
+\providecommand{\passthrough}[1]{#1}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\clubpenalty=7000\widowpenalty=7000\displaywidowpenalty=7000
+\begin{document}
+\begingroup\fontsize{12}{15.5}\selectfont\setlength{\parskip}{8pt}\section{When does a production line settle into a cycle?}
+
+\textbf{Production systems · Independent review requested by Jared Vogler}
+
+\href{https://arxiv.org/pdf/2604.17127}{Alghouass, Driouch, Lagmah and Meunier, §3.3} ask what happens with four or more workers. The proposed answer covers every team size in weakly decreasing speed order, with blocking and instantaneous returns. Inverting the reset on a surviving set of gaps gives a stochastic matrix. Its closed classes describe the periodic families, including speed ties.
+
+\textbf{A second question concerns measurement.} At speeds \((1,2,1)\) the mean time between completions tends to \(1/4\) for almost every start. The variance has every limit from \(1/64\) to \(1/16\). Exact grids can hide this effect. Note 2C derives it from a return map related to Wang\textquotesingle s signed Engel expansion. Note 2D compares shared and opposing speed changes over just twenty items. The replay package includes an offline demonstration.
+
+\textbf{First check.} Does the model count simultaneous completions in the same way? Try the inverse when a block reaches the last worker. The decreasing-speed theorem leaves arbitrary permutations for larger teams open.
+
+\subsection{Read the argument}
+
+Select a section below. Numbers identify notes in the research archive.
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+\item \hyperlink{section.2}{2. Every decreasing bucket brigade is eventually periodic}
+\item \hyperlink{section.3}{2B. Three workers when the first is slower than the last}
+\item \hyperlink{section.4}{2C. Full output without a limiting variance}
+\item \hyperlink{section.5}{2D. Why paired speed measurements matter}
+\item \hyperlink{section.6}{3. The sharp time scale for collapse to a single gap}
+\item \hyperlink{section.7}{3B. Throughput and physical time}
+\item \hyperlink{section.8}{Verification and context}
+\item \hyperlink{section.9}{Research record and replication}
+\end{itemize}
+\par\medskip{\color{teal}\hrule height 0.5pt}\smallskip\subsection{Study materials}
+
+Jared Vogler initiated this research program and directed AI-assisted analysis and testing. Independent assessment of the proofs and prior work is open. See the \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/brigades}{study page}, \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/brigades/validation.md}{validation record} and \href{https://raw.githubusercontent.com/JaredVogler2/Agentic_maths/main/portfolio/brigades/study.zip}{downloadable files} for the evidence and editable source.
+\par\endgroup
+\clearpage
+\section{2. Every decreasing bucket brigade is eventually periodic}
+
+\textbf{Candidate classification.} For the constant-speed, unit-length, blocking, instantaneous-return reset map with \(v_1\ge\cdots\ge v_n>0\), every trajectory becomes periodic in finite time with period dividing \(n\). For strictly decreasing speeds there is exactly one orbit per nonempty binary necklace of length \(n\) (exclude the all-zero word). Its period is the minimal rotation period of the word. With ties a finite directed graph decides existence and gives the dimension of each family. This replaces the unproved general expansion condition in PS-L025 and includes the neutral cases.
+
+\subsection{Coordinates and a backwards map}
+
+Use the reset map from PS-L025, with \(r_i=v_i/v_n\), \(0=x_1\le\cdots\le x_n\le1\), \(x_{n+1}=1\), \(d_i=x_{i+1}-x_i\), \(s=d_n\). Put \(z_n=1\) and \(z_i=\min(x_i+r_i s,z_{i+1})\) backwards. New positions are \(0,z_1,\ldots,z_{n-1}\). Count each reset, including zero-time handoffs. Let \(S=\{i:d_i>0\}\). An old zero at \(i<n\) forces \(z_i=z_{i+1}\) by the speed order. A zero at \(n\) forces a pure rotation. Thus new support is contained in \(S+1\) cyclically and after finitely many strict losses rotates forever.
+
+Identify each live gap by a label rotating with it. On a step preserving the number of live gaps with \(n\in S\), write \(S=\{i_1<\cdots<i_k=n\}\). The leaders \(i_j\) have \(z_{i_j}=x_{i_j}+r_{i_j}s\) since a tie with the next position would lose a gap. Earlier members of each block follow their leader. Thus the updated mass on label \(n\) is \(r_{i_1}s\) and on \(i_j\), \(j<k\), it is \(d_{i_j}-(r_{i_j}-r_{i_{j+1}})s\).
+
+\textbf{Invert this step.} Keep every column of the identity except column \(n\). Replace that column by \[p_n=1/r_{i_1},\qquad p_{i_j}=(r_{i_j}-r_{i_{j+1}})/r_{i_1}\quad(j<k).\] These entries sum to one. The inverse sends the entire open output simplex into the open input simplex because the diagonal is positive. It really is an inverse there. The reconstructed free leader endpoints have successive differences equal to the specified positive output gaps, so the backward minimum selects them, and tied followers reach those same endpoints. If \(n\notin S\), use the identity in rotating labels.
+
+\subsection{Return and ties}
+
+Let \(P\) be the inverse over \(n\) steps, earliest inverse on the left. It is column stochastic with positive diagonal. Graph edges go from columns to rows of positive entries. This graph has exactly the same reachability as the union of individual step graphs, since one can wait on every diagonal. For strict speeds every label appears at \(n\) once and sends to every label, making P strictly positive.
+
+Any orbit maintaining its rotating support forever has initial vector \(u=P^m u_m\) with \(u_m\) probability vectors for every \(m\). If a transient label exists, the total mass left on transient labels tends uniformly to zero. Indeed a path of bounded length and uniformly positive probability leads from each transient label to a closed class, and the path can be padded on the diagonal. This contradicts open support. Otherwise P splits into closed irreducible blocks, each primitive by its diagonal. Powers converge on each block to its stationary probability column repeated, by the finite Markov chain convergence theorem. Thus \(u\) must be a mixture of those stationary vectors with strictly positive weights. Conversely every such mixture is fixed by P and reconstructs an admissible orbit by applying the inverses backwards. The family for a fixed support has dimension the number of closed classes minus one, before identifying phases. The argument includes singleton support.
+
+For strict speeds there is a unique point per support. Rotation and uniqueness give the exact period. Burnside\textquotesingle s lemma gives \[\frac1n\sum_{h\mid n}\varphi(h)2^{n/h}-1\] orbits. The inverse also proves strict expansion on every positive-dimensional rigid face in the sense of eigenvalue modulus for its forward return, since every nonstationary eigenvalue of P has modulus below one and all factors are invertible. This proof uses the full reset map, with no assumption that a fixed support can be continued forward from arbitrary initial masses.
+
+\textbf{Audit.} Check the inverse against the minimum formula when a block touches the last worker. The graph test concerns labeled support, so in tied cases a shorter rotation period of the support need not be the period of the masses. See scripts/brigades.py.
+
+\subsection{Four-worker example and replication}
+
+For \(v=(4,3,2,1)\) take the alternating support with physical gaps 1 and 3 positive. With \(d=(2/3,0,1/3,0)\) the first step is a pure rotation. Next the active labels at 2 and 4 have speeds 3 and 1. The outgoing first mass is \(3/3=1\), so this choice is a \textbf{boundary collision} and loses a gap. The true two-cycle uses \(d=(3/4,0,1/4,0)\). After rotating, the next step gives first mass \(3/4\) and third mass \(3/4-2/4=1/4\), as required. This distinction is why the inverse argument uses the relative interior.
+
+The exact code checks the forward suffix minimum against the proposed inverse, reconstructs the return matrix from interior probes, checks its determinant, finds the closed classes and solves for stationary masses. It covers all binary speed-tie patterns through seven workers for one representative speed vector each, and selected patterns for eight and nine. It tests all support necklaces at those settings. Cases with transient labels are ruled out by the proof, not by finite-time non-observation.
+\par\medskip\begin{minipage}{\linewidth}\centering\includegraphics[width=.94\linewidth]{figures/cycles.pdf}\par\smallskip\small\raggedright All five cycles at speeds \((4,3,2,1)\). The top row shows a representative support, with one for each positive gap. Read successive gap vectors downward until the state repeats.
+\end{minipage}\clearpage
+\section{2B. Three workers when the first is slower than the last}
+
+\textbf{A separate mixed-speed theorem.} Put \(a=v_1/v_3<1\) and \(b=v_2/v_3>0\). Write x for worker 2\textquotesingle s position and s for the last gap, so the state in the original coordinates is \((0,x,1-s)\). Set \(c=1/(1+a+b)\) and \(h=1/(1+a)\). For the same reset model as above, the following limits are proposed.
+
+\begin{itemize}
+\tightlist
+\item
+  If \(b<1+a\), every start converges to \((x,s)=(ac,c)\).
+\item
+  If \(b=1+a\), the two parities converge to \((ap,t)\) and \((at,p)\) for some \(p,t\ge0\) with \(p+t=h\). Every such pair occurs. The case \(p=t\) is the fixed point.
+\item
+  If \(b>1+a\), every start converges either to the fixed point or, by parity, to \((ah,0)\) and \((0,h)\). The fixed-point basin has area zero. Convergence to the cycle can take infinitely many steps.
+\end{itemize}
+
+The first case addresses the strict inequalities in Alghouass et al. §3.2. The last deals with the alternative left open after their Proposition 1.2. The argument is independent of the decreasing-speed classification. It does not cover \(a=1\).
+
+\subsection{The recurrence and a delayed inequality}
+
+The physical reset gives \(s_{i+1}=(1-x_i-b s_i)_+\) and \(x_{i+1}=\min(a s_i,1-s_{i+1})\). With \(q=(1-b)_+\) this gives, for \(i\ge1\), \[s_{i+1}=\max(q s_i,1-b s_i-a s_{i-1}).\] In particular \(s_{i+1}\ge q s_i\), also at step zero because \(x_0+s_0\le1\). Let \(r_i\ge0\) be the excess of \(s_{i+1}\) over the second branch. We claim \[i\ge3,\quad r_i>0\quad\Longrightarrow\quad s_{i+1}\le s_{i-1}.\tag{B1}\]
+
+This is immediate for \(q=0\). Otherwise write \(p=s_{i-2}\), \(u=s_{i-1}\), \(v=s_i\). When \(v=q u\), the conclusion follows at once. In the remaining case \(v=1-a p-b u\). The strict excess means \(v>1-a u\), so \(a>b\). Also \(u\ge1-a s_{i-3}-b p\) and \(p\ge q s_{i-3}\). Therefore \(p\ge q(1-u)/(a+bq)\), giving \[v\le U(u)=1-bu-\frac{aq(1-u)}{a+bq}.\] The slope of U lies strictly between \(-a\) and \(1/q\). At the intersection \(u_0=q/(1+aq)\) of \(1-a u\) and \(u/q\) we have \[1-a u_0-U(u_0)=\frac{qb[a(1-a)+ab+bq]}{(1+aq)(a+bq)}>0.\] Hence \(U(u)\le\max(1-a u,u/q)\). Since \(v>1-a u\), we have \(s_{i+1}=q v\le u\), as claimed.
+
+\textbf{Why wait?} At \(a=1/5,b=1/10,x_0=0,s_0=7/10\) the next two gaps are \(0.93\) and \(0.837\). Here \(r_1=0.07\) and \(s_2>s_0\). Even the energy below initially increases. This invalidates an argument that assumes (B1) from the first recurrence.
+
+\clearpage
+
+\subsection{Descent and all possible limits}
+
+Let \(z_i=s_i-c\) and \(E(u,v)=(1+a)(u^2+v^2)/2+buv\). Direct multiplication of the centered recurrence by \(z_{i+1}-z_{i-1}\) yields \[
+\begin{aligned}
+E(z_i,z_{i+1})-E(z_{i-1},z_i)
+&=r_i(z_{i+1}-z_{i-1})\\
+&\quad-\tfrac{1-a}2(z_{i+1}-z_{i-1})^2.
+\end{aligned}
+\] The first term is nonpositive for \(i\ge3\). Even above the transition, when E is indefinite, it is bounded below on the compact state space. Thus \(s_{i+1}-s_{i-1}\to0\). Every limit pair solves the two alternating recurrence equations by continuity.
+
+If the two limits agree, both equal c. Otherwise write them as \(u<v\). The equation for v must be free, hence \((1+a)v+bu=1\), while \((1+a)u+bv\ge1\). Subtracting forces \(b\ge1+a\). At equality \(u+v=h\). Above it the inequality is strict and \(u=qv=0\), giving \(v=h\). The middle position recovers as \(x_i=\min(a s_{i-1},1-s_i)\), which gives the listed states.
+
+For either strict parameter inequality the limit pairs form a subset of a finite set. Each parity subsequence of pairs has consecutive distances tending to zero. It must converge, since moving infinitely often between disjoint neighborhoods of distinct limits would produce another limit outside them. At equality any limit pair with both coordinates positive has a neighborhood in which every future update is free. Indeed the linear recurrence about c has roots \(-1,-a\). An initial perturbation stays uniformly small under all powers by diagonalization, preserving the positive distance to zero along the limiting cycle. Once in this neighborhood each parity converges. Without such a limit pair, only the two endpoints are possible and the finite-set argument applies. Direct substitution realizes the whole segment.
+
+\subsection{The exceptional basin above the transition}
+
+Let \(\lambda>1>\rho>0\) solve \(\lambda+\rho=b,\lambda\rho=a\). On free steps \(L_i=z_i+\rho z_{i-1}\) satisfies \(L_{i+1}=-\lambda L_i\). Fixed-point convergence requires an eventually free path, hence an exact zero of L. The preimages have area zero. Before any clipping the state map is invertible affine. A clip produces a pair \((u,0)\) with u a nonconstant affine coordinate. Consecutive clips are impossible since \(1-a u>0\). After m free steps from that pair, the derivative of the newest gap with respect to u is \[(-1)^m a(\lambda^m-\rho^m)/(\lambda-\rho),\qquad m\ge1.\] Thus each further clip still leaves a nonconstant coordinate. Immediately after a clip L has nonzero slope \(\rho\) in this coordinate. On any finite itinerary \(L_i=0\) therefore lies on a line. This includes the first physical step, where \(s_1=(1-x_0-b s_0)_+\). Countably many lines suffice. Small perturbations on the stable line realize fixed-point convergence.
+
+Conversely near \((0,h)\) the return on \(x=0\) is \(s\mapsto1-a s\), since \(b h>1\). Small nonzero perturbations contract forever without reaching h. \(\square\)
+
+scripts/mixed.py checks 605,308 instances of the descent inequality from 18,044 initial configurations in integer arithmetic, including ties at the transition. It also verifies 117 neutral pairs and 576 updates each along the stable and asymptotically alternating branches. These are finite regression checks.
+
+\clearpage
+
+\section{2C. Full output without a limiting variance}
+
+\textbf{Candidate boundary theorem.} Take three workers at speeds \((1,2,1)\) on the unit line. Record each time \(s_i\) between completions, including zeros. For Lebesgue-almost every start the mean duration tends to \(1/4\). But the set of subsequential limits of the empirical variance is the entire interval \[\left[\frac1{64},\frac1{16}\right].\] The coefficient of variation therefore has every limit from \(1/2\) to 1. Output approaches full capacity, even though observing more completions does not settle the estimate of variability. Rescaling speeds by v divides durations by v and variances by \(v^2\).
+
+Finite grids behave differently. With exact positions on the grid of denominator an odd prime p, \textbf{every noncorner start} reaches period \(p+2\) and rate \(4(1-1/(p+1)^2)\). On a power-of-two grid every noncorner start reaches period one or two. Neither experiment can display the generic long-run variability. These statements concern exact grid starts under the exact map, with no claims about a particular simulator\textquotesingle s floating-point arithmetic.
+
+\subsection{The return map}
+
+As in 2B, use x for the middle position and s for the final gap, \(x,s\ge0\), \(x+s\le1\). The map now reads \[T(x,s)=(s,(1-x-2s)_+).\] The line \(x+s=1/2\) consists of two-cycles and the central fixed point. Away from it, every orbit reaches \(s=0\) in finite time. Indeed as long as the affine update applies, two steps translate the pair by \((1-2x-2s)(1,-1)\) and the sum is unchanged after those two steps. Indefinite translation would leave the triangle.
+
+From \((u,0)\) we reach \((0,t)\) with \(t=\min(u,1-u)\) in one step for \(u\ge1/2\) and three otherwise, allowing immediate use of \((0,0)\). Call \(d=1-2t\) the section coordinate. At \(d=0\) we are on the two-cycle. At \(d=1\) the three corners form a cycle. For \(0<d<1\) let \(\ell\) be the nearest positive even integer to \(1/d\), choosing the lower one at a tie. Then the next section coordinate, the number M of intervening resets and their total duration H obey \[
+d'=|1-\ell d|,\quad
+M=\begin{cases}\ell+1&\ell d>1,\\\ell+3&\ell d\le1,\end{cases}
+\qquad H=\frac{M+d'}4.\tag{B2}
+\]
+
+\clearpage
+
+\subsection{Durations, exact cycles and a rounding effect}
+
+Indeed put \(s_0=0\), \(s_1=t\) with state \((s_0,s_1)\). Up to \(j=\ell\) the successive recorded durations are \[s_j=\begin{cases} jd/2&j\text{ even},\\(1-jd)/2&j\text{ odd}.\end{cases}\] These follow by substitution. They are positive since \((\ell-1)d<1\). At \(j=\ell+1\) the free prediction is nonpositive, giving state \((\ell d/2,0)\). The one-step bridge contributes a zero. The three-step bridge contributes \(0,1-\ell d/2,0\). Each earlier pair contributes \((1+d)/2\), proving (B2). At \(\ell d=1\) the section already recurs two steps earlier than the chosen convention, which simply adds one turn of a two-cycle.
+
+Unless \(1/d\) is odd, \(d'<d\). A rational d has all successors on the original denominator grid. Thus it reaches zero or \(1/m\) with m odd. For odd \(m\ge3\), (B2) gives \(\ell=m-1\) and period exactly \(m+2\). No earlier positive recorded duration in the initial run has preceding zero, and the other return with preceding zero has gap above \(1/2\). The same period formula holds for the corner cycle at \(m=1\). The output rate is \[\frac{4(m+2)}{m+2+1/m}=4\left(1-\frac1{(m+1)^2}\right).\] Every starting grid is preserved by T. The three corners have no other predecessors. Consequently m must divide the original grid denominator and can equal one only at a corner. An odd denominator excludes the line of two-cycles, proving both grid assertions.
+
+For irrational d all successors are irrational and d decreases to zero. Otherwise the even digit \(\ell\) would eventually be constant, since it is nondecreasing. The only possible positive limits in a digit interval are its endpoints \(1/(\ell\pm1)\). The upper endpoint cannot be approached from below by a decreasing sequence. Points just above the lower one map strictly below it.
+
+Within the successive excursions the distance to \(x+s=1/2\) therefore tends to zero, with the even durations filling \([0,1/2]\) to vanishing mesh. The entire segment is the set of limiting states. Successive duration pairs have sums tending to \(1/2\), proving the mean-duration claim for every irrational section coordinate.
+
+\clearpage
+
+\subsection{The random lengths of deterministic excursions}
+
+For irrational d, the transformation in (B2) is precisely the signed Engel map studied by Can Wang (2026). The even digits and their growth theory are prior work. In particular, see Wang\textquotesingle s Propositions 2.2 and 2.3. Wang assigns zero at reciprocals, where the production convention in (B2) differs for odd denominators. Here we need the signs and the actual numbers of resets per excursion.
+
+Start with d uniform on \((0,1)\). Let \(d_0=d\), \(d_j\) the jth successive return and \(L_0=1\). For \(j\ge1\) put \(L_j=M_j-2\), the length of the jth excursion minus two. Conditional on the previous digits and signs, \(d_j\) is uniform on \((0,1/L_j)\). In fact the branch with \(\ell d>1\) maps \((1/\ell,1/(\ell-1))\) linearly onto \((0,1/(\ell-1))\). The other branch maps \((1/(\ell+1),1/\ell)\) onto \((0,1/(\ell+1))\). Every previous image is a union of full branch intervals up to endpoints. This proves the assertion by induction.
+
+Thus L is a nondecreasing chain on positive odd integers. Conditional on \(L_j=l\), its next state is l with probability \(1/(l+1)\) and any odd \(h>l\) with probability \(2l/(h^2-1)\). This follows by adding the lengths of the two branches meeting \(1/h\), or only the lower branch at \(1/l\). Equivalently the length process can be generated in law by \[L_{j+1}=\text{nearest odd integer to }L_j/U_{j+1}\] with independent uniform variables U on \((0,1)\). In particular the probability of at least doubling, conditionally at every step, is \(1/2\). This representation concerns the length process, with no independence assumption on the actual remainders \(d_j\).
+
+\subsubsection{The delay accumulated by completed excursions}
+
+Write \(S_j=\sum_{i=1}^j(L_i+2)\). By (B2) the clock excess over \(S_j/4\) at that return is \(\sum_{i=1}^j d_i/4\). To evaluate its limit, the expected number \(v_h\) of visits to odd h, including the initial state, satisfies \[ v_1=2,\qquad v_h\frac{h}{h+1}=\frac{2}{h^2-1}\sum_{l<h,\ l\text{ odd}}l v_l.\] Each visit count is integrable by the positive probability of exiting and no return after exit. Induction gives \(v_h=2/h\). Thus \(E\sum_{j\ge0}d_j=\sum_{h\text{ odd}}1/h^2=\pi^2/8\). The clock excess tends to a finite random variable C of mean \((\pi^2-4)/32\) after subtracting \(E d_0=1/2\) and dividing by four. The mean here assumes a uniform \textbf{section} start.
+
+\clearpage
+
+\subsection{How much delay and how long a sample?}
+
+\textbf{Tail of the delay.} In fact \(\Pr(C>u)=\Theta(2^{-4u})\). Put \(W=4C\). On the event of k consecutive stays at one we have \(d_i=1-2^i(1-d_0)\) for \(1\le i\le k\), so \(W>k-2\). The event has probability \(2^{-k}\). Conversely \(W\le\sum_{j\ge1}1/L_j\). In the independent construction above, count the first step with \(U\le1/2\) as a doubling, and repeat. The numbers \(G_h\) of steps between these marked doublings, including the last step and starting with \(h=0\), are independent geometric variables with parameter \(1/2\) on \(1,2,\ldots\). Thus \(W\) is dominated in distribution by \[G_0+\sum_{h\ge1}2^{-h}G_h.\] The sum excluding \(G_0\) has finite exponential moment at \(\log 2\), by multiplication of geometric generating functions whose logarithms are \(O(2^{-h})\). Conditioning on this sum gives the matching upper bound.
+
+\textbf{Clock at intermediate times.} If C is finite, the full sequence of clock excesses after N resets from the section, relative to \(N/4\), has limit set \([C,C+1/4]\). Indeed within a long excursion the first j complete pairs add \(jd/2\) to the excess. Taking just the first of the next pair instead of stopping there gives total \(1/4-(j+1)d/2\). These values fill the stated offset interval to vanishing mesh. The at most three final steps add no other limits by (B2). This proves a bounded cumulative timing error even when variability fails to stabilize.
+
+\subsubsection{Relative length of the next excursion}
+
+Almost surely \((L_{j+1}+2)/S_j\) has every nonnegative number and infinity as subsequential limits. Here and below take \(j\ge1\) for ratios. To see this, put \(Y_j=S_j/L_j\). Conditional on the length history, \(E[L_j/L_{j+1}]\le3/4\) by the doubling probability, hence \[ E Y_{j+1}\le 3+(3/4)E Y_j.\] Thus \(E Y_j\le12\). Fatou\textquotesingle s lemma gives \(\liminf Y_j<\infty\) almost surely. Also \(L_j\to\infty\) almost surely by the independent marked doublings.
+
+\clearpage
+
+\subsection{Why every relative size recurs}
+
+Fix an integer B and a rational interval \(0<a<b\). At arbitrarily late visits to \(Y_j\le B\), try the following block of steps in the independent construction. Take an integer \(R>4/a\) and force the next R uniforms into \((2^{-1/(2R)},1)\). For all sufficiently large \(L_j\) this bounds \(L_{j+R}\le 2L_j\) by iterating \(L_{i+1}\le 2^{1/(2R)}L_i+1\). It follows that \[R/2\le Y_{j+R}\le B+3R.\] Given this history and writing \(Y=Y_{j+R}\), choose any fixed \(a<a'<b'<b\). The next uniform lies in \((1/(b'Y),1/(a'Y))\) with probability bounded below by a positive constant depending only on the chosen parameters. Rounding to an odd number and adding two changes the resulting ratio \(1/(UY)\) by at most \(3/S_{j+R}\). Hence the target interval is hit with uniformly positive conditional probability.
+
+Use disjoint trials starting at the next eligible visit after each block. The probability of having m trials with no success is bounded by a geometric sequence by conditioning at their starting times. On infinitely many visits there are infinitely many successes by restarting the argument after each fixed time. Take the countable intersection over B and rational intervals, then use the finite liminf just proved.
+
+\subsection{All subsequential empirical distributions}
+
+Let \(\nu_p\) for \(0<p\le1\) be the equally weighted mixture of uniform laws on \([0,p/2]\) and \([(1-p)/2,1/2]\). Put \(\nu_0=(\delta_0+\delta_{1/2})/2\). For almost every start, the weak limit set of the empirical distribution of durations is exactly \[\left\{(1-w)\nu_1+w\nu_p:0\le w,p\le1\right\}.\tag{B3}\] Indeed the formulas for odd and even steps are Riemann sums. A whole excursion tends to the uniform law \(\nu_1\) as its length grows, as do the accumulated complete excursions by weighted averaging. For a growing prefix with fraction tending to p the same sums converge to \(\nu_p\), including zero fraction by the endpoint limits. Every subsequence has one where p and the fraction w of the entire sample supplied by this last prefix converge. A bounded prefix has vanishing weight. This gives the inclusion in (B3).
+
+\clearpage
+
+\subsection{Attaining the variability limits}
+
+For \(p>0\) and \(0<w<1\), take relative excursion length tending to \(w/[p(1-w)]\) and retain a fraction p. Use whole returns for \(w=0\), and relative lengths tending to infinity for \(w=1\). At \(p=0\) use closedness of the set of subsequential limits in the compact space of probability measures on \([0,1]\). This proves the reverse inclusion in (B3). The conclusions for almost every section coordinate transfer to almost every point in the starting triangle. Up to first contact with \(s=0\) the branches are invertible affine. The coordinate at contact is a nonconstant affine function of the original state on each full-dimensional itinerary. The section folding preserves absolute continuity on its pieces. A finite prefix has no effect on these limiting empirical measures.
+
+Every \(\nu_p\) has mean \(1/4\) and variance \(p^2/12-p/8+1/16\). This continuous expression reaches its minimum at \(p=3/4\) and its maximum at \(p=0\). Mixtures with the common mean give no further variances. This proves the claimed interval. For an irrational section coordinate at most two zero gaps occur per excursion, a vanishing proportion. Omitting zeros therefore preserves these empirical limits. That simplification need not hold for the finite grid cycles. \(\square\)
+
+\subsubsection{Checks and a way to reproduce the effect}
+
+The independent physical simulator in critical\_line.py counts returns and total time from the actual positions. It checks 79,800 section starts over 638,008 individual resets. A separate enumeration of finite state graphs for all denominators from 2 through 128 compares periods and output for 366,141 starts. These include 71,932 noncorner starts on odd prime grids and 11,289 on power-of-two grids, counting each grid separately.
+
+The program critical\_clock.py checks 10,127 signed branch intervals and 1,001 visit identities. In 40,000 seeded finite-grid runs the average excess after 32 excursions is about 0.18218, compared with the limiting theoretical mean of 0.183425. This is a finite numerical illustration. It cannot certify the asymptotics.
+
+For a concrete path, prescribe \(\ell_i=2^{2^i}\) for \(i=1,2,\ldots\) and always take the branch with \(\ell_i d_{i-1}<1\). The inverse recursion \(d_{i-1}=(1-d_i)/\ell_i\) gives nested intervals shrinking to a unique irrational value since the digits keep growing and the image bounds are strict. Each new excursion dominates all previous ones. The script checks a seven-digit rational truncation against 66,000 direct steps, then uses exact sums of squares for longer prefixes. In the last long excursion it sees variances near 0.0625, 0.015625 and 0.02083333 at different observation times on this one trajectory.
+
+\par
+
+\medskip
+
+\begin{minipage}{\linewidth}\centering\includegraphics[width=.92\linewidth]{figures/critical.pdf}\par\smallskip\small\raggedright
+The same rational start at 16,879,862 and 3,221,291,296 items gives mean 0.2500000 at both windows, rounded, and variances 0.0618514 and 0.0156251. Explore the marked windows in the offline Line-lab.html supplied with the replay files.
+\end{minipage}
+
+\clearpage
+
+\subsection{What survives speed errors?}
+
+\textbf{A finite guarantee with a converse.} Let m be a positive multiple of 40. Compare the first \(N=m/10\) and \(K=3m/4\) completions from the same start. Let \(x\) be the initial middle position and \(s_1\) the initial final gap. Suppose \[0\le x\le 1/(100m),\qquad |s_1-(1-1/m)/2|\le 1/(100m).\] Worker 3 has speed one. During reset interval j the other speeds are \(a_j,b_j\), held constant within that interval. Allow any sequence satisfying \[|a_j-1|,\ |b_j/2-1|\le 1/(4m^2).\] The two empirical mean durations differ by less than \textbf{0.5 percent} of either mean, while the short-window variance exceeds \textbf{twice} the long-window variance. The inverse-square scale for a uniform speed tolerance has the right order for this comparison. The constant is conservative.
+
+\subsubsection{Bounding all speed paths}
+
+Set \(s_0=x,a_0=1\). As long as gaps stay between zero and \(1/2\), the unclipped recurrence is \[s_{j+1}=1-b_j s_j-a_{j-1}s_{j-1}.\] Indeed \(a_j<b_j\) so the first worker stays behind the middle one and \(a_j s_j<1\). Use this recurrence to generate trial gaps. Write \(z_j=(-1)^j(4s_j-1)\) and \(w_j=z_j-z_{j-1}\). Then \[w_{j+1}-w_j=4(-1)^j[(a_{j-1}-1)s_{j-1}+(b_j-2)s_j].\] Initially \(1.92\le m w_1\le2.04\). When \(|w_j|\le3/m\) and both gaps are in \([0,1/2]\), the right side has magnitude at most \(1.02/m^2\). Indeed \(4(s_{j-1}+s_j)=2+(-1)^j w_j\), so \(s_{j-1}+2s_j\le1+3/(4m)\). Summing once gives \(0<m w_j\le 2.805\) through K. Summing twice, with \(t=j/m\), gives \[-1+1.92t-0.51t^2\le z_j\le -0.999+2.04t+0.51t^2.\] These bounds lie strictly inside \((-1,1)\) for \(0<t\le3/4\), as required to close the induction from the initial gaps. Thus every trial gap through K is physical.
+
+For even n define \(D_n=4\bar s_n-1=n^{-1}\sum_{i=1}^{n/2} w_{2i}\). Both \(D_N,D_K\) are positive. Couple the indices using \(2\lceil nU/2\rceil\) for the same uniform U. Their mean separation is \((K-N)/2\), hence \(|D_K-D_N|\le 1.02(K-N)/(4m^2)<0.005\).
+
+\clearpage
+
+\subsection{The variance bounds and their scale}
+
+Use divisor n for the empirical variance \(V_n\). Then \(16V_n=n^{-1}\sum_{j=1}^n z_j^2-D_n^2\). For \(t\le0.1\) we have \(z_j\le -0.999+2.1t\). The average t over the first N observations is at most \(0.0625\). Using the square of the average as a lower bound for the average square gives \[16 V_N\ge (0.999-2.1\cdot0.0625)^2-0.0351^2>0.751,\] since \(D_N\le 2.805/(2m)\). On the longer window \(|z_j|\le g(t)=|2t-1|+0.001+0.08t+0.51t^2\). This positive function decreases to \(t=1/2\), then increases. A right-endpoint sum on the first part underestimates the integral. On the second part the upper and lower sums differ by a telescoping endpoint correction. Thus \[16 V_K\le \frac43\left[\int_0^{3/4}g(t)^2\,dt+
+\frac{g(3/4)^2-g(1/2)^2}{40}\right]
+=\frac{426683873}{1152000000}<0.371.\]
+
+\subsubsection{Why the tolerance shrinks with the window}
+
+Take \(x=0\), \(s_1=(1-1/m)/2\) and constant \(a=1\), \(b=\lambda+1/\lambda\) with \(\lambda=1+5/(2m)\). The middle speed\textquotesingle s relative error is \(25/(8m^2\lambda)\). Put \(c=1/(2+b)\) and \(u_j=(-1)^j(s_j/c-1)\) for the free recurrence. Its solution is \[u_j=A\lambda^j+(-1-A)\lambda^{-j},\qquad
+A=(1-s_1/c+1/\lambda)/(\lambda-1/\lambda)\longrightarrow -1/10.\] Uniformly for \(0\le j\le K\) this approaches \(f(j/m)\), where \(f(t)=-0.1e^{5t/2}-0.9e^{-5t/2}\). For large m both coefficients are negative, making the interpolated solution concave, with \(u_0=-1\) and \(u_K\to f(3/4)>-1\). Thus \(-1<u_j<0\) for \(1\le j\le K\) and the free solution is valid. The two parities have opposite deviations. For \(n=mT\) the mean tends to \(1/4\), while \(16V_n\) tends to \[\frac1T\int_0^T f(t)^2\,dt=0.18+\frac{e^{5T}-1+81(1-e^{-5T})}{500T}.\] At \(T=0.1\) and \(0.75\) this is about \(0.83039\) and \(0.50164\). Their ratio is below two. This proves the claimed order, even against constant perturbations. \(\square\)
+
+The script critical\_robust.py checks the bounds in rational arithmetic, tests 1,998 paths over 229,770 physical resets and verifies six counterexamples outside the box. At \(m=40\) the guarantee allows just 0.015625 percent speed error. It describes a local sensitivity, with no claim about typical factory tolerances or long-run behavior at other speeds.
+
+\par
+
+\medskip
+
+\begin{minipage}{\linewidth}\centering\includegraphics[width=.95\linewidth]{figures/robust.pdf}\par\smallskip\small\raggedright
+All three runs start at $x=0,s_1=79/160$. Green uses $a=1-h,b=2(1+h)$ at $h=1/(4m^2)$. Orange uses the constant speeds in the converse. The plots show even windows.
+\end{minipage}
+
+\clearpage
+
+\section{2D. Why paired speed measurements matter}
+
+\textbf{A twenty-item example.} A planner compares the first four and first twenty completions of one run. How often do the mean gaps agree to within half a percent while the short-window variance exceeds twice the long-window variance? In the model below, the answer depends strongly on how two workers\textquotesingle{} speeds change together. Each worker considered separately has exactly the same random speed process in both experiments.
+
+Use the blocking line of Note 2C. Start the three workers at \((0,0,41/80)\). Worker 3 has speed one. At each reset j draw a fresh fair sign \(X_j\). Set speeds \(a_j=1+hX_j\) and \(b_j=2+qhX_j\) for the interval, where \(q=1\) gives matching changes and \(q=-1\) gives opposing changes. All changes here are \textbf{absolute}. Let \(s_j\) be elapsed time to completion j, counting an instantaneous completion as a zero. Use means \(M_n\) and variances \(V_n\) with divisor n for the first n gaps.
+
+The two conditions are \(200|M_4-M_{20}|<\min(M_4,M_{20})\) and \(V_4>2V_{20}\). The first gap is fixed. Each row counts all \(2^{19}=524{,}288\) equally likely sign strings. The last column counts paths with at least one zero gap, irrespective of the two conditions.
+
+\small\begin{longtable}[]{@{}llrrrr@{}}
+\toprule\noalign{}
+Change h & Pairing & Mean close & Variance over \(2\times\) & Both & Any zero \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0.0025 & Same & 524,288 & 524,288 & 524,288 & 0 \\
+0.0025 & Opposite & 301,701 & 418,747 & 261,945 & 0 \\
+0.005 & Same & 494,260 & 524,288 & 494,260 & 0 \\
+0.005 & Opposite & 163,843 & 315,450 & 114,894 & 50,867 \\
+0.01 & Same & 293,263 & 524,288 & 293,263 & 0 \\
+0.01 & Opposite & 152,118 & 175,464 & 48,448 & 230,617 \\
+\end{longtable}\normalsize
+
+\par
+
+\smallskip
+
+\begin{minipage}{\linewidth}\centering\includegraphics[width=.97\linewidth]{figures/pace.pdf}\par\smallskip\small\raggedright
+On the left are exact counts converted to percentages. On the right worker 1 alternates down and up, starting down, with $h=1/400$. The variance ratios at item 20 are 2.589 and 1.202.
+\end{minipage}
+
+\textbf{Which probability?} At \(h=1/400\) both conditions occur in 100 percent of runs with shared changes and 49.96 percent with opposing changes. Conditional on close means, the corresponding proportions are 100 percent and \(261945/301701\), about 86.82 percent. Neither row has a zero gap.
+
+Logging each worker\textquotesingle s speeds without their pairing would lose this information. The windows and tolerances illustrate a sensitivity in a mathematical model. No frequency in a real plant is inferred.
+
+\clearpage
+
+\subsection{Shared changes and differences enter at different scales}
+
+Let m be a positive multiple of 40. Start at \((0,0,(1+1/m)/2)\) and take \(N=m/10\). For \textbf{each} \(K=m/2,3m/4\) consider \[200|M_N-M_K|<\min(M_N,M_K),\qquad V_N>2V_K. \tag{P1}\] Write \(a_j=1+\alpha_j,\ b_j=2+\alpha_j+\delta_j\), with \(|\alpha_j|\le A,\ |\delta_j|\le B\). Assume \(A,B<1/2\). Dependence and changes with time are allowed.
+
+\textbf{Claim.} Both comparisons hold for both windows whenever \[2mA+\tfrac32m^2B\le 1/5. \tag{P2}\] This proves the first row of the preceding table for all bounded changes common to the two speeds. The coefficients are sufficient. The two powers of m are sharp for a uniform guarantee.
+
+\textbf{Proof.} At the start of interval j put \(x_j\) equal to the middle position, \(s_j\) equal to the last gap and \(p_j=x_j+s_j\). Until clipping, \[x_{j+1}=a_js_j,\quad s_{j+1}=1-x_j-b_js_j,\quad p_{j+1}=1-p_j-\delta_js_j.\] The last equation eliminates the shared change. Put \[z_0=-1,\quad z_j=(-1)^j(4s_j-1),\quad u_j=4(-1)^j(p_j-1/2),\quad E_j=z_j+(-1)^j.\] Then \(u_1=z_1-z_0=2/m\) and \[u_{j+1}=u_j+\delta_j E_j,\qquad z_{j+1}=z_j+u_{j+1}+\alpha_j E_j. \tag{P3}\] As long as \(|z_j|<1\) the magnitude of \(E_j\) is below two. Summation and (P2) put every scaled slope \(m(z_j-z_{j-1})\) in \([1.8,2.2]\) through \(3m/4\). This closes the induction since \(-1+1.8j/m\le z_j\le -1+2.2j/m<1\). A trial gap strictly between zero and \(1/2\) is physical. The middle worker has not finished and the first is slower than the middle.
+
+For even n let \(D_n=4M_n-1\). Pairing successive terms gives \(D_n=n^{-1}\sum_{i=1}^{n/2}(z_{2i}-z_{2i-1})\), so \(0.9/m\le D_n\le1.1/m\). The mean difference in these coordinates is at most \(0.2/m\le0.005\), strictly less than \(0.005(1+\min(D_N,D_K))\).
+
+For the variance use \(16V_n=n^{-1}\sum_{j\le n}z_j^2-D_n^2\). At N the average of \(j/m\) is at most \(1/16\). Jensen\textquotesingle s inequality gives \[16V_N\ge(1-2.2/16)^2-(1.1/40)^2=14863/20000.\]
+
+\clearpage
+
+\subsection{Two sharp deterministic orders and a probability bound}
+
+Set \(g(t)=|1-2t|+0.2t\). Then \(|z_j|\le g(j/m)\). On \([0,1/2]\) the right endpoint sum for \(g^2\) underestimates its integral. On \([1/2,3/4]\) it exceeds the integral by at most the endpoint difference divided by m. Thus \[16V_{m/2}\le 2\int_0^{1/2}g^2=0.37,\qquad
+16V_{3m/4}\le\frac43\left[\int_0^{3/4}g^2+\frac{g(3/4)^2-g(1/2)^2}{40}\right]=\frac{2273}{7200}.\] Twice either bound is strictly below the short-window lower bound. This proves (P1).
+
+\textbf{A sharp example for shared changes.} Set \(h=2/m\), \(\alpha_j=(-1)^{j+1}h\) and \(\delta_j=0\). Equation (P3) gives \[z_{2k}=-(1-h^2)^k,\qquad z_{2k+1}=-(1-h)(1-h^2)^k.\] These values stay strictly inside \((-1,1)\) for positive indices, and approach \(-1\) uniformly through the longer window. Hence \(D_n\to0\) and \(16V_n\to1\) for all three windows. The ratio tends to one.
+
+\textbf{A sharp example for differences.} Use \(a=1\) and \(b=\lambda+1/\lambda\) from the end of Note 2C. Here \(\delta=25/(4m^2\lambda)\). The limiting values of \(16V_n\) there at \(n/m=0.1,0.5,0.75\) are approximately \(0.8304,0.5221,0.5016\). Thus either longer window can fail (P1). The examples establish orders, leaving optimal constants open.
+
+\subsection{When the differences have conditional mean zero}
+
+Suppose now \(\mathbb E(\delta_j\mid\mathcal F_{j-1})=0\), where the history contains the initial state and both changes through \(j-1\). The shared part can depend on the same draw. For \(B>0\) and \(\rho=1/5-2mA>0\) the probability that \textbf{either} window fails (P1) is at most \[\min\{1,\,2\exp[-\rho^2/(6m^3 B^2)]\}. \tag{P4}\]
+
+Indeed use the free recursion (P3), stopping the increments of \(u\) before using any \(E_j\) with \(|z_j|\ge1\). Its increments have conditional mean zero and absolute value at most \(2B\). The two-sided maximal Azuma bound through \(3m/4\) steps gives (P4) for a departure of at least \(\rho/m\) from \(2/m\). To see the constant, apply the exponential supermartingale inequality with compensator \(2\theta^2 B^2\) per step, optimize over \(\theta>0\) and repeat with the negative sign. On the complementary event the same slope induction prevents stopping and proves both comparisons.
+
+For example, with \(m=40\), \(A=1/1000\) and \(B=1/10000\), (P4) bounds the failure probability by \(2e^{-3.75}<0.048\). This worst-case bound needs no distribution for the shared part. Only the speed \textbf{difference} error must have conditional mean zero.
+
+\clearpage
+
+\subsection{The random difference scale cannot be enlarged}
+
+With \(mA\le1/10-\eta\) for a fixed \(\eta>0\), (P4) ensures probability tending to one uniformly for \(B=o(m^{-3/2})\). At \(B=c m^{-3/2}\) for \textbf{every fixed \(c>0\)}, set \(\alpha_j=0\) and \(\delta_j=B X_j\) with independent fair signs. Both the probability that both windows pass and the probability that both fail have strictly positive lower limits. This is a statement about uniform guarantees. The lower limits can be small.
+
+\textbf{Proof.} Use linear interpolation on the mesh \(1/m\) of the two partial sums \[S_k=m^{-1/2}\sum_{j\le k}X_j,\qquad T_k=m^{-1/2}\sum_{j\le k}(-1)^jX_j.\] The pair converges in distribution on \([0,3/4]\) to independent standard Brownian motions. Apply Donsker\textquotesingle s invariance principle to the independent odd and even subsequences, then take the orthogonal sum and difference. A final unmatched sign contributes at most \(1/\sqrt m\). Brownian motion has full support on continuous paths starting at zero in the uniform norm. This follows by approximating a path by a polygon, using positive Gaussian densities at its vertices and positive small-ball probabilities for each Brownian bridge.
+
+Choose a smooth strictly increasing path f with \(f(0)=-1\), \(f'(0)=2\), \(\inf f'>0\) and \(f(3/4)<1\). For each \(\epsilon>0\) there is positive lower limiting probability that S stays within \(\epsilon\) of zero and T within \(\epsilon\) of \((f'-2)/c\). These are open sets. On them (P3) gives \[m u_{k+1}=2+cT_k+c\sum_{j=1}^k z_j(S_j-S_{j-1}).\] As long as the \(z_j\) increase inside \([-1,1]\), summation by parts bounds the last sum in absolute value by \(3\epsilon\). Thus the next scaled slope differs from \(f'(k/m)\) by at most \(4c\epsilon\). Choose \(\epsilon\) small and m large. The slopes remain positive and summing their errors gives a uniform distance at most \((3/4)(4c\epsilon+\omega_{f'}(1/m))\) from f, using its derivative\textquotesingle s modulus of continuity. Taking this below the upper margin closes the induction. The path remains physical.
+
+The means approach \(1/4\) by pairing. For \(n=mL\), \(16V_n\) can be kept arbitrarily close to \(L^{-1}\int_0^L f^2\) by reducing \(\epsilon\) and increasing m. For \(f(t)=-1+2t\) the three values are \(61/75,1/3,1/4\), giving strict success. For \(f(t)=-1+2t/(1+8t)\) we have \(-1\le f\le-11/14\). Every average lies between \(121/196\) and one, forcing strict failure of both variance tests. \(\square\)
+
+\textbf{Recheck.} The program pace.py uses scaled physical positions. The second implementation, pace\_check.py, uses p and pairwise squared differences. Even at clipping it uses \(p'=\min(1,\max(a s,1-p-\delta s))\), \(s'=p'-\min(1,a s)\). All eight joint cells per row agree. Another 495 bounded paths test the free recursion. The counts are finite evidence. The probability result uses the proof above.
+
+\clearpage
+\section{3. The sharp time scale for collapse to a single gap}
+
+\textbf{Candidate distributional result.} In the strictly decreasing model of Note 2 with \(n\ge2\), draw positions uniformly on the ordered simplex (equivalently, gaps uniformly). Let \(T\) be the first reset index with one positive gap, allowing infinity. Define \[D=\min_{1\le j<n} r_j r_{n-j}>1.\] Then \(\Pr(T>t)=\Theta(D^{-t/n})\) for integer \(t\to\infty\). Consequently \(E\exp(\theta T)\) is finite precisely for \(\theta<(\log D)/n\). The tail estimate remains true for any density bounded above and bounded below by positive constants relative to uniform. The exact exponential scale is controlled by a pair of remaining gaps, even though these faces have zero initial probability for \(n>2\).
+
+\subsection{Volume accounting}
+
+Use ordinary coordinate volume on each support simplex, dropping any one mass. The determinant of a single inverse in Note 2 on this affine space is \(1/r_{i_1}\) when \(n\) is active, otherwise one. Indeed in the full space the column replacement gives this determinant and the action on the total-mass quotient is identity. Over \(n\) steps the factor is \(1/D_S\) with \[D_S=\prod_{g\in\mathrm{spacings}(S)} r_g,\] where spacings are positive cyclic distances to the next active index, summing to \(n\). Each label visits the last position once and the first active index is then exactly its next spacing. The inverse fills the whole prescribed open target simplex. Thus from uniform on a face the probability of surviving \(mn\) steps with no loss is exactly \(D_S^{-m}\), and the conditional output remains uniform.
+
+Merging adjacent spacings \(a,b\) strictly reduces the product because \(r_a r_b>r_{a+b}\). Thus the smallest product among supports of size at least two is D, attained only at size two. For every larger support it exceeds D by a fixed factor for fixed speeds and n.
+
+\subsection{Transitions between faces}
+
+A one-step loss takes bounded density on the input face to bounded density on each possible output face. To see this, discard boundaries of linear pieces. With \(n\) live and \(k\) active gaps, use the ordered noninitial block positions as coordinates. The list of free endpoints is \(r_{i_1}s\), the intermediate block positions plus their speeds times s, and 1. The last block position is \(1-s\), so \textbf{only \(k-2\) intermediate positions are free}. For \(k\ge2\) the first \(k-1\) endpoints form an invertible affine coordinate system. Running suffix minima select a subset of those coordinates, with repetitions and the fixed endpoint 1. The distinct selected values below 1 are coordinates on the output face. Projection of a bounded set with bounded density has bounded density by integration over the discarded coordinates. Linear-piece boundaries have zero input measure, and the zero-time case is just rotation. There are finitely many step types, so take a common bound.
+
+For a history with no singleton by time t, split at each loss. There are at most \(n-2\) losses and at most one segment with size two. Each no-loss segment of length \(l\) multiplies a density bound by at most \(D_S^{-\lfloor l/n\rfloor}\). Each loss costs a constant by the projection argument. There are finitely many choices of supports up to rotation and residues of segment lengths modulo n. Factor out \(D^{-t/n}\), absorbing remainders and lost steps into a constant. Summing over the lengths of all segments with size above two costs only finite geometric series with ratios \(D/D_S<1\) per complete turn. The remaining pair length, if present, is determined. This proves the upper bound without a polynomial prefactor.
+
+\subsection{Sharpness}
+
+For \(n=2\) the initial face already is the pair. Otherwise choose j attaining D. In one step from full support keep precisely the free endpoint at index j below 1, and put all other nonfinal free endpoints above 1. This yields active positions \(1,j+1\). Such an open region exists. Set \(s\) just below \(1/r_j\), put \(x_j\) near zero with \(x_j+r_js<1\) (take \(x_1=0\) if \(j=1\)), place earlier positions except the anchored first strictly between zero and \(x_j\) when available, and place later nonfinal positions near \(1-s\) in strict order. Earlier speeds exceed \(r_j\) and later nonfinal speeds exceed 1. This produces a positive density on an interval near output first mass 1.
+
+For the lower bound one needs that density near the pair\textquotesingle s \textbf{periodic point}, which may be far from 1. In fact any first mass \(u\in(0,1)\) works. Choose \(s\) just below \(u/r_j\) and \(x_j=u-r_js\) for \(j>1\), or \(s=u/r_1\) for \(j=1\). Earlier endpoints need only exceed u, as the suffix minimum will replace them by u. Later endpoints still exceed 1 near \(1-s\). These strict inequalities give a local density lower bound by the same affine coordinates. The inverse pair return contracts to its interior fixed point by Note 2. Hence for large m the entire inverse image for \(mn\) surviving steps lies in such a neighborhood and has length \(D^{-m}\). Monotonicity covers intermediate times. The exponential moment criterion follows by tail summation. \(\square\)
+
+\textbf{Scope.} This bound is in resets. Note 3B treats physical time. The speed order and the distribution assumption matter. A point mass on an exceptional orbit can have \(T=\infty\).
+
+\subsection{Exact distribution via a finite Markov chain}
+
+There is a stronger computational result for uniform initial gaps. On a k-gap support the current density is a nonnegative mixture of normalized monomials of degree \(n-k\). The coefficients evolve by a single column-stochastic matrix independent of time. Thus the first-singleton time has a discrete phase-type distribution with at most \(\binom{2n-1}{n}-n\) transient states.
+
+Here is the change of variables proving closure under arbitrary simultaneous collisions. Name active indices by their physical locations just before the reset. Zero-time steps are permutations. Otherwise n is active. Let K be the subset of old active indices whose gaps survive under rotation, including n since the new first gap is positive. Let \(J=\min K\), let \(Y\) be the new first gap, and write \(y_{i+1}\) for each other surviving gap from \(i\in K\), \(i<n\). For each lost active index h write the old gap as \(d_h=Y u_h\). Put \[v=(1-\sum_{h<J}u_h)/r_J,\qquad d_n=Yv,\] where sums over h include lost active indices only. For each old active \(i<n\) let \(j=\min\{k\in K:k>i\}\) and put \[B_i=(r_i-r_j)v-\sum_{i<h<j}u_h.\] The domain of the fiber is \(u_h\ge0,\ v\ge0,\ u_h\le B_h\) for every lost h. A surviving gap has \[d_i=y_{i+1}+YB_i,\qquad i\in K,\ i<n.\] Indeed the first surviving leader reaches Y, and successive surviving leaders finish separated by their output gaps. Skipped leaders must have free endpoints at least as large as the next surviving endpoint. These are precisely the displayed constraints. They imply \(B_i\ge0\) for a survivor as well, by the inequality for the first intervening lost index or by speed order if there is none. The fiber has bounded coordinates since \(0\le v\le1/r_J\) and \(u_h\le r_h v\). It has nonempty interior by taking the lost coordinates sufficiently small and positive. Ties of free endpoints on the boundaries have measure zero.
+
+The key point is that the fiber in u does \textbf{not depend on the output gaps}. Before scaling the lost gaps, the absolute inverse Jacobian is \(1/r_J\). Use the full mass cone, leaving lost gaps unchanged, solving first for \(d_n\) and then for the other survivors by translation. Input and output total masses agree, so the same determinant applies on mass one after dropping a coordinate. Scaling supplies \(Y^{k-|K|}\). Each old gap is linear in output gaps with nonnegative coefficients for fixed u, so integrating a monomial times this Jacobian gives a nonnegative polynomial of degree \(n-|K|\). This proves closure from the initial constant density. Normalization uses the integral \(\prod_i m_i!/(n-1)!\) for exponents summing to \(n-k\). The state count follows by summing \(\binom nk\binom{n-1}{k-1}\) and removing singleton states. Rational speeds give rational transition probabilities by polynomial integration on rational polytopes.
+
+Let Q be the transient matrix, e the full-support column, and \(\mathbf1\) the vector of ones. Then \[\sum_{t\ge0}\Pr(T>t)z^t=\mathbf1^\top(I-zQ)^{-1}e.\] In fact for each residue \(0\le r<n\), \(D^m\Pr(T>mn+r)\) converges to a finite strictly positive constant. To see this order the blocks of \(Q^n\) by support size. On the diagonal block for S the density operator takes \(f\) to \(f(Pu)/D_S\) with P from Note 2. On polynomials of degree at most \(n-|S|\) on the simplex, composition powers converge to evaluation at the unique stationary point, exponentially fast by strict positivity. The eigenvalue \(1/D_S\) is simple within that block and all others have smaller modulus. Distinct minimizing pairs cannot lead to each other. Equivalently the resolvent of this triangular block matrix has at most one factor with a pole at D along any support chain. Thus \(D^m(Q^n)^m\) converges. The lower bound already proved makes the survival limit strictly positive.
+
+\textbf{Example.} With speeds \((4,3,2,1)\) the matrix has 31 transient states, \(D=8\) and the exact mean is \(7155174114782/2163081762387\) resets, about 3.308. At four and eight resets the survival probabilities are 0.33453 and 0.04742. The direct forward simulation gave 16,733 and 2,303 survivors among 50,000 random starts. The ratio of successive four-reset survival probabilities in the decreasing direction is about 8.040 at turn 20. Convergence to 8 is gradual because another pair has product 9. See scripts/transfer.py for exact vertex enumeration and simplex integration and scripts/brigades.py for the separate forward simulation.
+\clearpage
+\section{3B. Throughput and physical time}
+
+\textbf{Candidate operational result.} Keep the strictly decreasing speeds and the uniform initial gaps. Let \(H=v_n\tau\) where \(\tau\) is the actual time taken by the first T resets. Thus H is the sum of the final gaps just before those resets. For \(1\le j<n\) put \[R=r_j,\quad U=r_{n-j},\quad
+L_j=\frac{R+U-2}{RU-1},\qquad
+\alpha=\min_j\frac{\log(r_j r_{n-j})}{L_j}.\] Then \(\Pr(H>u)=\Theta(e^{-\alpha u})\). The pair controlling the tail can change when a clock replaces a count of resets. The long-run output rate is almost surely \(n v_n\) under this model. The exceptional cycles have higher rates, and splitting one cyclic spacing into two strictly increases the rate on the corresponding cycle.
+
+\subsection{The cycle as a linear program}
+
+Fix the periodic orbit on a support from Note 2. A turn means n resets, even if a shorter period is possible. Call a positive-duration reset an event. Let \(g_i\) be the number of steps since the previous event, so the k events give a cyclic composition of n. Write \(s_i>0\) for their normalized durations in this order. With a cyclic forward sum that includes both endpoints, define \[C_{ij}=r_{g_i+g_{i+1}+\dots+g_j},\qquad C s=\mathbf1,\qquad L_g=\sum_i s_i.\] Here the diagonal uses only \(g_i\). To see the equation, start at the beginning of event i. The first positive gap is at \(g_i\). The first block is at zero and its leader moves at normalized speed \(r_{g_i}\). Follow that leader\textquotesingle s product through the handoffs. No positive gap disappears. Thus at each later event j up to the one just before i in the next turn, the product is with the leader at the indicated cumulative index. That index ends at n, where the product finishes. Its total movement is one. With k=1 the equation gives one. For two events it gives \(L_j\) above.
+
+\textbf{Dual certificate.} Reverse the cyclic list. Its matrix after relabeling is \(C^\top\), so Note 2 supplies \(y>0\) with \(C^\top y=\mathbf1\). Thus \(s\) maximizes the total duration over \(u\ge0\), \(C u\le\mathbf1\), with dual value \(\mathbf1^\top y=L_g\). In particular reversing the composition preserves throughput. For \(k>1\) subtract row \(i+1\) from row i, cyclically. The resulting matrix has positive diagonal, strictly negative off-diagonal entries and column sums zero. Its kernel is one-dimensional by the maximum principle on its transpose. As this kernel is spanned by s and \(Cs\ne0\), C is invertible.
+
+\clearpage
+
+\subsection{Merging groups slows the periodic line}
+
+Merge consecutive spacings in groups, adding their durations in the same groups. In a row starting at the first spacing of a group, each event now uses the index at the end of its group. This weakly decreases each rate, strictly for the earlier events in any nonsingleton group. Each coarser row therefore has strict slack on the aggregated durations if there was a genuine merger. Scaling them up slightly preserves feasibility, so the coarser maximum duration strictly exceeds the finer one. The output rate on a cycle is \(n v_n/L_g\) as each reset yields one completed item. A single gap has \(L_g=1\). Since absorption occurs almost surely, its rate holds in the long run for almost every start. This compares particular periodic trajectories. It gives no assurance that a faster exceptional orbit can be maintained under disturbances.
+
+\subsection{A joint criterion for resets and time}
+
+For any real \(a,b\) the full region of convergence is \[E e^{aT+bH}<\infty\quad\Longleftrightarrow\quad
+na+bL_g<\log D_g\quad\text{for every cyclic composition with } k\ge2,\] where \(D_g=\prod_i r_{g_i}\). In the quadrant \(a,b\ge0\) only pairs need be tested. Indeed merging to a pair reduces D strictly and increases L strictly.
+
+\textbf{Proof.} In any no-loss stretch of m full turns, the total duration differs from \(m L_g\) by a bounded amount independent of m and of the endpoints. For a given support the duration of a full turn without loss is linear in its initial gaps. At the start of the turn with l turns remaining the state is \(P^l\) applied to the final state in rotating coordinates, where P is the inverse return. The distance to the periodic point is bounded by a geometrically decreasing function of l, uniformly on the simplex. Sum this bound. Incomplete turns and loss steps add only a fixed constant over a whole history, since there are fewer than n losses.
+
+The volume argument of Note 3 bounds the probability for a specified list of turn counts \(m_g\) between losses by a constant times \(\prod D_g^{-m_g}\). There are finitely many support chains and remainders. Summing the resulting geometric series proves sufficiency, including negative a or b.
+
+For necessity choose an orientation of the desired support with the first gap positive. It can be reached from full support in one step with a density bounded below near its periodic point. For a smaller support use the fiber formula of Note 3 with the lost coordinates small and strictly positive and Y bounded away from zero. For full support the inverse already gives a positive constant density. From that orientation a fixed number of zero-duration steps leads to the next event. There is an open set of masses for which this event removes every other gap, by taking the mass that will be last sufficiently close to one. Take inverse images of this set under m full no-loss turns. They enter the stated neighborhood and have volume a positive constant times \(D_g^{-m}\). These histories are disjoint for different m by their absorption times. Their weights are within constant factors of \(\exp(m(na+bL_g))\). Thus equality also diverges. \(\square\)
+
+\clearpage
+
+\subsection{What determines a long delay?}
+
+Take \(a=0\) in the criterion. To obtain the matching upper tail \textbf{at} the critical exponent, use the same history sum. Every support with more than two gaps has \(D_g>e^{\alpha L_g}\) strictly. On a chain with a pair, condition on all its other turn counts. The pair must supply at least the remaining time up to a bounded error. Summing its geometric probabilities from that threshold onward costs at most a constant times \(e^{-\alpha(u-\sum_{k>2}m_g L_g)}\), even if the remaining time is negative. Multiply by the other probabilities and sum convergent geometric series. Chains without a pair already have a finite moment at \(\alpha\). A minimizing pair in the lower construction, with \(m=\lceil(u+C_0)/L_j\rceil\) for a sufficiently large fixed \(C_0\), gives the matching lower tail. The same bounds apply under the two-sided density condition of Note 3.
+
+\textbf{Different critical pairs.} With speeds \((5,2,1.1,1)\) the pair \((2,2)\) has product 4 and duration \(2/3\). The pair \((1,3)\) has product \(11/2\) and duration \(41/45\). Thus the former controls reset counts, but the latter controls physical time because \((11/2)^{30}<4^{41}\).
+
+\textbf{When pairs are insufficient.} Consider the number of completed units ahead of the eventual rate at absorption, \(T-nH\). For speeds \((3,1.1,1)\) the pair has duration \(21/23\) and product \(33/10\). Full support has duration \(10/17\) and product 27. The criterion for the exponential moment at positive argument a is \[a<\min\{(23/6)\log(33/10),\ (17/7)\log3\}.\] Here the second bound from three positive gaps is stronger. Reset and elapsed-time extremes alone miss it.
+
+\subsection{Mean and verification}
+
+In the finite chain of Note 3 put \(c_{S,m}=0\) if \(n\notin S\) and \(c_{S,m}=(m_n+1)/n\) otherwise, by integrating the last gap against the normalized monomial. Summing expected durations until absorption gives \(E H=c^\top(I-Q)^{-1}e\). With speeds \((4,3,2,1)\) this is \[15170766971023/20188763115612\simeq0.751446.\] An independent implementation of the physical updates on 100,000 random grid starts gave 0.750926. For \((3,2,1)\) the corresponding values were \(181/210\) and 0.861889. These simulations check scale only. The clock code also reconstructs periodic positions directly from the product paths for 1,020 compositions, checks the forward map and tests 4,590 adjacent coarsenings. Compare scripts/brigade\_clock.py with scripts/transfer.py.
+
+\clearpage
+\section{Verification and context}
+
+\subsection{Bucket brigades}
+
+\href{https://github.com/JaredVogler2/Agentic_maths/tree/0d3b540585ed39c9ed768fdcc178bc8f352982e7/publication_scout/opportunities/PS-L025_bucket-brigades-four-workers}{PS-L025} supplied the suffix-minimum map, persistent zero gaps, a four-worker proof and a conditional general expansion lemma. Notes 2 and 3 add the stochastic inverse, tied-speed classification, general orbit count, absorption law and finite polynomial transfer. Note 3B adds a cycle throughput program, a strict coarsening law and a joint exponential moment criterion for reset counts and physical time. \href{https://arxiv.org/pdf/2604.17127}{Alghouass, Driouch, Lagmah and Meunier, arXiv:2604.17127v1}, §3.3 p. 9, was checked directly. It asks a broader question that also includes mixed speeds. \href{https://scispace.com/papers/dynamics-of-two-and-three-worker-bucket-brigade-production-41beasqo5h}{Bartholdi, Bunimovich and Eisenstein, 1999} treat two and three workers. Note 2B also treats the three-worker case \(v_1<v_3\) at, above and below the \(v_2=v_1+v_3\) boundary. Check §3.2 and Proposition 1.2. \href{https://doi.org/10.5281/zenodo.25621603}{Doucette} treats part of \(v_1>v_3>v_2\). Arbitrary permutations for larger teams remain open here. Check subsequent versions and the original reset convention. Additional comparisons include \href{https://scispace.com/papers/chaos-and-convergence-on-bucket-brigade-assembly-lines-3m1phwy6r6}{Bartholdi, Eisenstein and Lim} on assembly line dynamics and \href{https://scispace.com/papers/some-new-results-on-the-analysis-and-simulation-of-bucket-2grikzlkjb}{Bratcu and Dolgui} on simulation, screened by abstracts.
+
+For 2C see the \href{https://www2.isye.gatech.edu/~jjb/bucket-brigades/papers/1999_Bartholdi_Bunimovich_Eisenstein.pdf}{1999 paper}, p. 489, and \href{https://www2.isye.gatech.edu/~jjb/bucket-brigades/papers/2009_NRLQ_Bartholdi_Eisenstein_Lim.pdf}{Bartholdi, Eisenstein and Lim, 2009}, which allows other handoffs and passing. \href{https://arxiv.org/pdf/2605.28530v1}{Can Wang, 2026}, §1 and Propositions 2.2--2.3, gives the signed Engel map, interval structure and even-digit chain. See \href{https://doi.org/10.1007/s40840-026-02212-4}{journal record} and \href{https://scispace.com/papers/metrical-theory-of-signed-engel-expansions-9wdd83yee1bb}{search record}. The proposed contributions are the production return, clock delay, empirical limit set, finite-grid comparison and a finite-window speed tolerance of sharp order. See also \href{https://scispace.com/papers/bucket-brigade-with-stochastic-worker-pace-4we4s82rt2}{Bukchin, Hanany and Khmelnitsky} on stochastic pace and \href{https://scispace.com/papers/managing-stochastic-bucket-brigades-on-discrete-work-93fad8qk3d}{Wang, Pan and Yan} on variability at discrete stations with exponential times. Both were screened by abstract. The bound in 2C allows deterministic speed changes at resets on a continuous line. Note 2D compares coupled speeds on this line. \href{https://scispace.com/papers/an-example-and-a-proposal-concerning-the-correlation-of-3ob7ywbq00}{Schultz, Schoenherr and Nembhard} discuss worker dependence in parallel tasks. \href{https://scispace.com/papers/throughput-rate-of-a-two-worker-stochastic-bucket-brigade-3lgg52f7pi}{Bukchin et al.} study two-worker throughput. Both comparisons use abstracts. Azuma's inequality and Donsker's invariance principle are standard tools. Check prior work on nonconvergent empirical measures, including \href{https://scispace.com/papers/full-measure-historic-behavior-and-emergence-in-simplex-y8kz9sbi3n74}{simplex dynamics}.
+
+\subsection{Replay}
+
+Run \textbf{python replay.py brigades} in the extracted folder. The code checks the specified examples. The proof and historical priority still need independent expert review. Compare the inverse with the physical reset and build the transition matrix. Check 605,308 energy comparisons from 18,044 mixed-speed starts and the special (1,2,1) boundary on 366,141 grid starts. Compare observation windows in examples/Line-lab.html. Test 1,998 varying-speed paths. For 2D compare two exact counts over 3,145,728 paths and check the three error scales.
+
+For speeds (4,3,2,1) find five orbits and a 31-state transient matrix with mean absorption time 3.307861 resets, or 0.751446 units on the clock. Compare 50,000 count simulations and 100,000 clock simulations. Recheck 4,590 mergers on periodic orbits.
+
+\subsection{First independent check}
+
+Rebuild a simultaneous collision fiber and check the Jacobian. For 2C, derive the excursion length and delay from the physical map. Test the difference between a finite grid and a continuously distributed start.
+
+\clearpage
+\begingroup\fontsize{12}{15.5}\selectfont\setlength{\parskip}{6pt}
+\section{Research record and replication}
+
+\textbf{Jared Vogler \quad / \quad Operations research and industrial engineering \quad / \quad Study 01}
+
+This working paper is part of a \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio}{collection of ten studies} open for independent review. The note numbers preserve the original research sequence. The portfolio numbers identify the studies in this release.
+
+\subsection{How to check the result}
+
+\begin{enumerate}
+\item Open the \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/brigades}{study page} and the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/brigades/validation.md}{validation record}. The latter distinguishes an illustrative calculation from the wider computational checks. The mathematical claims still require a proof audit.
+\item Download the \href{https://raw.githubusercontent.com/JaredVogler2/Agentic_maths/main/portfolio/brigades/study.zip}{standalone study archive} and extract it. In the study directory run \texttt{python quickcheck.py}. The example uses the Python standard library.
+\item For a full replay, install the versions in \texttt{requirements.txt} in a separate Python environment. Run \texttt{python replay.py brigades} with assertions enabled. The tests use temporary directories. Compare the output with the saved \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/brigades/evidence}{evidence}.
+\item Compare the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/brigades/SOURCES.md}{record of earlier work} with the latest versions of the cited results. Record the exact model assumptions, any failure case and the Git revision tested.
+\end{enumerate}
+The offline demonstration in \texttt{examples/Line-lab.html} illustrates how rounding an initial position changes an observed trajectory.
+\subsection{Contribution and disclosure}
+
+Jared Vogler reports initiating and directing this research program. He used OpenAI Codex to develop candidate arguments, write code, run checks and prepare the draft. Calculations made with different implementations in the same research session can share errors. No external human verification, novelty determination or peer review is claimed.
+
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/brigades/AUTHORSHIP.md}{contribution record} distinguishes this release from a future submission. A prospective academic lead would independently verify the work, assess its significance and coordinate the writing and publication process. The contributors would establish authorship from their actual work under the selected journal's requirements.
+
+\subsection{Referencing this version}
+
+Use the title on the first page, Jared Vogler's research program, the release date, the study number and the exact repository revision. Include the note and page for a particular claim. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/brigades/CITATION.cff}{citation file} records the accompanying research materials.
+
+\par\endgroup
+\end{document}

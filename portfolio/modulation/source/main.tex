@@ -1,0 +1,353 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo,amsmath,amssymb,booktabs,array,longtable,calc,xcolor,fancyhdr,titlesec,graphicx,etoolbox,enumitem,microtype}
+\usepackage[scaled=0.9]{helvet}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{17334C}
+\definecolor{teal}{HTML}{006B68}
+\definecolor{graytext}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdfauthor={Jared Vogler research program},pdftitle={When can faster switching raise workload?}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{ink}\hyperlink{section.1}{VOGLER \quad / \quad CONTENTS}}
+\rhead{\sffamily\small\color{teal}INDEPENDENT REVIEW REQUESTED}
+\lfoot{\sffamily\small\color{graytext}31 December 2026\quad / \quad AI-assisted draft}
+\rfoot{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\titleformat{\section}{\sffamily\bfseries\LARGE\color{ink}\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}\raggedright}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\normalsize\color{ink}\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1pt}{9pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlist{leftmargin=1.45em,topsep=3pt,itemsep=3pt,parsep=0pt}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}}
+\newcommand{\real}[1]{#1}
+\providecommand{\passthrough}[1]{#1}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\clubpenalty=7000\widowpenalty=7000\displaywidowpenalty=7000
+\begin{document}
+\begingroup\fontsize{12}{15.5}\selectfont\setlength{\parskip}{8pt}\section{When can faster switching raise workload?}
+
+\textbf{Applied probability · Independent review requested by Jared Vogler}
+
+Faster switching can raise stationary workload. \href{https://arxiv.org/pdf/2609.25084}{Shmalo\textquotesingle s light-traffic expansion} supplies a way to compare two fixed modulation speeds. The candidate results ask how many states are needed and how the answer changes with the distribution of service times.
+
+\textbf{Proposed thresholds.} No generator with at most 20 states reverses this comparison for sufficiently light traffic under the stated assumptions. For normal generators deterministic service first permits a reversal at 24 states. The corresponding numbers for 19 and 20 exponential stages of equal rate are 3,499 and 474. A separate service criterion changes at gamma shape \(18.85116938\ldots\).
+
+\textbf{First check.} Audit the integral representation (M2) for a nonnormal generator and the strict nesting argument in 15B. The exact minimum without normality is open in the indicated ranges. The results compare fixed speeds as traffic tends to zero.
+
+\subsection{Read the argument}
+
+Select a section below. Numbers identify notes in the research archive.
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+\item \hyperlink{section.2}{15. How many states can reverse the light-traffic workload comparison?}
+\item \hyperlink{section.3}{15B. The service-shape threshold is between 18 and 19}
+\item \hyperlink{section.4}{15C. The exact minimum for normal generators}
+\item \hyperlink{section.5}{15D. A bound for all generators at shape 19}
+\item \hyperlink{section.6}{Verification and context}
+\item \hyperlink{section.7}{Research record and replication}
+\end{itemize}
+\par\medskip{\color{teal}\hrule height 0.5pt}\smallskip\subsection{Study materials}
+
+Jared Vogler initiated this research program and directed AI-assisted analysis and testing. Independent assessment of the proofs and prior work is open. See the \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/modulation}{study page}, \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/modulation/validation.md}{validation record} and \href{https://raw.githubusercontent.com/JaredVogler2/Agentic_maths/main/portfolio/modulation/study.zip}{downloadable files} for the evidence and editable source.
+\par\endgroup
+\clearpage
+\section{15. How many states can reverse the light-traffic workload comparison?}
+
+\textbf{Candidate results.} A faster Markov environment lowers stationary mean workload in sufficiently light traffic for every pair of fixed speeds when there are at most \textbf{20 states}. Independent services need only be nonnegative with positive mean and finite second moment. For a generator normal in the stationary inner product the result extends to 23 states. The 24-state directed-cycle control uses a prior construction.
+
+Service variation matters. For gamma service a universal second-order criterion changes sign at shape \(18.85116938\ldots\). At shape 19 the smallest reversing \textbf{normal} chain has \textbf{3,499 states}. No generator with at most 2,990 states can reverse that comparison at shape 19. The smallest sizes without normality remain unresolved in the ranges 21--24 for deterministic service and 2,991--3,499 for shape 19.
+
+\subsection{Model and reduction}
+
+Let Q be an irreducible finite generator, \(\pi\) the stationary law and f a nonnegative nonconstant intensity. Use a stationary chain X and conditional Poisson intensity \(\epsilon f(X_{ct})\), unit server speed and independent IID services B. Write \(b_j=E B^j\), \(M=\max f\). Shmalo (2026), Theorem 2.1, gives the ordinary-time stationary workload mean for \(\epsilon M b_1<1\), \[
+w_\epsilon(c)=\epsilon E_\pi f\, b_2/2+\epsilon^2 b_1 A(c)+R,\qquad
+0\le R\le\frac{\epsilon^3 M^3 b_1^2 b_2}{2(1-\epsilon M b_1)},
+\] \[A(c)=\int_0^\infty E(B-u)_+\,\langle f,e^{cuQ}f\rangle_\pi\,du.\] Centering f removes a constant from A. Put \(D=-Q\) on mean-zero functions with the complex \(\pi\) inner product. For unit service the operator above is \(K(cD)\) with \[K(z)=\frac{e^{-z}+z-1}{z^2},\qquad
+H(z)=-zK'(z)=\frac{(z+2)e^{-z}+z-2}{z^2}.\] At zero take continuous values. We have \(K(z)=\int_0^1(1-u)e^{-zu}du\) and \[ H(z)=\int_0^1zu(1-u)e^{-zu}du=\int_0^1(1-2u)e^{-zu}du .\]
+
+Nonnegative Hermitian part of \(H(cD)\) implies nonincrease of the quadratic form for K. It is analytic for positive c and has distinct limits at zero and infinity by ergodicity. It thus decreases strictly between any two fixed speeds. Averaging \(B^2 K(cBD)\) preserves that strict comparison. The remainder then gives the result for sufficiently small \(\epsilon\), depending on the pair. For a specified service law we can instead apply the sign test to \(F_B(z)=E[B^2 H(zB)]\) directly when analytic, as for gamma service. In that case use analyticity of the averaged K.
+\clearpage
+\subsection{From sector bounds to a signed density}
+
+Stationary directed flows \(\pi_i Q_{ij}\) for \(i\ne j\) are balanced. Successively subtract the smallest flow along a simple directed cycle. Each step preserves balance and removes an edge. Thus the quadratic form of D is a nonnegative combination of cycle forms \(I-P\), P a cyclic shift. An r-cycle has eigenvalues \(1-e^{2\pi i j/r}\). By Fourier diagonalization their convex hull contains its numerical range, in angle at most \(\pi/2-\pi/r\) about the positive axis. Consequently \(e^{\pm i\alpha}D\) are accretive whenever \(0<\alpha\le\pi/n\) and there are at most n states. Here accretive means nonnegative Hermitian part.
+
+\subsubsection{A sufficient scalar test for nonnormal matrices}
+
+Take \(A_0=\pi/2-\alpha\), \(B_0=\pi/2+\alpha\), \(b=2\alpha\), \(0<\alpha<\pi/2\). In the following lemma F is H or the mean-one gamma average \(F_B\) with shape at least 19. Both are real on the positive axis, analytic in the right half-plane, and \(O(\min(|z|,1/|z|))\) there, as follows from the formulas here and in 15C. Set \[
+P(s)=\frac{\sin(\pi b/B_0)}{2B_0[\cosh(\pi s/B_0)+\cos(\pi b/B_0)]},\qquad
+g(y)=2\operatorname{Re}F(ye^{iA_0})-\int_\mathbb R P(s)F(ye^s)ds.
+\]
+
+\textbf{Lemma.} If \(g(y)\ge0\) for \(y>0\), then \(F(cD)\) is accretive at all positive speeds c.
+
+To prove it, let \[p_{u,v}(s)=\frac{\sin(\pi u/v)}{2v[\cosh(\pi s/v)+\cos(\pi u/v)]},\qquad 0<u<v.\] Its Fourier transform at frequency w with kernel \(e^{-iws}\) is \(\sinh(uw)/\sinh(vw)\), interpreted by continuity at zero. Indeed integrate on the rectangle with upper edge shifted by \(2iv\). The poles at \(i(v\pm u)\) contribute \(e^{(v-u)w}-e^{(v+u)w}\) after summing residues times \(2\pi i\), and the two horizontal integrals give \(1-e^{2vw}\) times the transform. Vertical edges tend to zero. In particular \(P=p_{b,B_0}\) has mass \(b/B_0\), and both its exponential moments of order one equal \(\sin b/\sin B_0=2\sin\alpha\) by the same identity, valid by analytic continuation since \(\pi/B_0>1\).
+
+\clearpage
+
+\subsection{Recovering the matrix function}
+
+For \(h(t)=F(e^t)\) the shifted boundary sum \(h(t+iA_0)+h(t-iA_0)\) has Fourier multiplier \(2\cosh(A_0w)\) by contour shift. The exponential bounds justify each shift. Therefore the transform of \(g(e^t)\) is the transform of h times \[ 2\cosh(A_0w)-\frac{\sinh(bw)}{\sinh(B_0w)}
+=\frac{\sinh(\pi w)}{\sinh(B_0w)}.\] Both functions are integrable in t. By Fourier uniqueness \(h=p_{B_0,\pi}*g(e^\cdot)\). Returning to the original variable gives \[F(z)=\frac1{2\pi}\int_0^\infty g(y)
+\left[(e^{i\alpha}z-iy)^{-1}+(e^{-i\alpha}z+iy)^{-1}\right]dy.\tag{M2}\] In fact the bracket for positive z is \(2z\cos\alpha/(z^2-2zy\sin\alpha+y^2)\). This proves the formula on that ray. The exponential moments imply \(g(y)=O(\min(y,1/y))\), so the identity continues analytically inside \(|\arg z|<A_0\). Differentiating on compact subsets gives the same identity on Jordan blocks. Apply it to \(cD+\delta I\), \(\delta>0\). Both rotated operators are then strictly accretive even after imaginary scalar shifts, and so are their inverses by congruence. Nonnegative g gives the desired sign. Let \(\delta\) decrease to zero by continuity. \(\square\)
+
+\subsection{Unit service and twenty states}
+
+Take \(F=H\), \(\alpha=\pi/20\), \(s_0=\sin\alpha\) and \(a=s_0+i\cos\alpha\). The two useful real bounds for \(y>0\) are \[0<H(y)\le\min(y/6,1/y),\qquad H(y)\le\min(1/7,1/(y+2)).\] The first pair follows from the integral and \((y+2)e^{-y}\le2\). The last bound follows from \((y+2)^2\le4e^y\). For \(1/7\) it suffices to show \[e^y(y^2-7y+14)-7(y+2)\ge0.\] After division by \(y^2\) the coefficients are \((j^2-8j+14)/j!\) at degree \(j-2\) for \(j\ge2\). All terms past \(j=7\) are positive. On the four unit intervals from zero through four the degree-five truncation has 24 Bernstein coefficients, minimum \(49/600\). To check, after shifting to a unit interval write its power coefficients as \(u_j\). The Bernstein coefficient i is \(\sum_{j\le i}u_j\binom ij/\binom5j\). Beyond four the undivided expression is positive and increasing.
+
+\clearpage
+
+\subsection{Bounding the correction term in (M2)}
+
+For \(0<y\le1\), Taylor\textquotesingle s integral remainder with \(\operatorname{Re}z\ge0\) gives \[\left|H(z)-z/6+z^2/12\right|\le |z|^3/40.\] Use \(z=ay\). Since \((1-2s_0^2)/12>1/40\), we have \(2\operatorname{Re}H(ay)>2s_0 y/6\), an upper bound on the P integral by its exponential moment. For \(y\ge14\), \[y^2\operatorname{Re}H(ay)\ge s_0 y+2(1-2s_0^2)-(2+y)e^{-s_0y}>s_0y.\] The strict bound holds at 14 from \(.156<s_0<.16\) and the last error decreases. This handles the other end using the moment of order minus one.
+
+The mass of P is \(2/11\), so on \([1,29/4]\) the correction is at most \(2/77\). For \(y\ge29/4\), the negative half-line contributes at most \(1/77\). On the positive half the mass before \(\log 2\) is at most \((\log2)P(0)<2/33\) by \(P(0)=\tan(\pi/11)/(2B_0)\). Bound H by \(1/(2+y)\) before this point and \(1/(2+2y)\) after. Hence the whole correction is at most \[\frac1{77}+\frac{8}{33\cdot37}+\frac{2}{33\cdot33}.\]
+
+\subsubsection{Certificate for the middle intervals}
+
+On the two intervals ending at \(29/4\) and 14, sample \(2\operatorname{Re}H(ay)\) at steps \(1/40\). The lower grid minima exceed 0.036284 and 0.021767. Twice differentiating the integral for H gives a bound of 2 on the absolute second derivative of the sampled function. The interpolation error is at most \(2/(8\cdot40^2)\). After subtracting both this error and the respective correction bounds the margins exceed 0.010154 and 0.000235.
+
+The file modulation\_twenty.py uses \(S=0.15643446504023\) with \(0<s_0-S<10^{-14}\) from alternating series. Evaluate through order 80 with coefficients \((-1)^{j-1} j/(j+2)!\) for H and Chebyshev recurrence \(T_j(S)\) for the real part of the angular factor. The complex argument changes by at most \(2y\cdot10^{-14}\) and \(|H'|\le\int_0^1 u|1-2u|du=1/4\). The series tail for twice H is bounded by \(4\cdot81\cdot14^{81}/83!\). Total error is below \(10^{-12}\). This proves the sign, completing the twenty-state argument.
+
+\clearpage
+
+\section{15B. The service-shape threshold is between 18 and 19}
+
+\textbf{Candidate theorem.} For gamma service of arbitrary scale and shape k, Shmalo\textquotesingle s universal second-order comparison holds exactly for \(0<k\le k_*\), where \[18.85116938<k_*<18.85116939.\] The property extends to mixtures of such laws with finite second moment. It includes sums of independent gamma stages with arbitrary scales and total shape at most \(k_*\). In particular an acyclic phase-type service visiting at most 18 exponential stages per path qualifies. At 19 stages the equal-rate example can fail. This is a worst-case stage guarantee. Individual services with more stages can still have the property.
+
+\subsection{A single maximum determines the transition}
+
+Shmalo\textquotesingle s Theorem 6.2 states that the second-order coefficient is nonincreasing for every bounded, nonnegative, mean-square-continuous stationary input of positive mean exactly when \(E[1-\cos(sB)]/s^2\) is nonincreasing for \(s>0\). Failure can be witnessed by a finite Markov environment with all transition rates positive off the diagonal. For unit-scale gamma service the transform is \((1+is)^{-k}\). Differentiating, the criterion is \[
+U_k(s)=\operatorname{Re}\left[(2+(k+2)is)(1+is)^{-k-1}\right]\le 2.
+\] For \(r=k+2\) and \(t=\arctan s\), set \(\phi=r t-\arctan(rs)\). Then \[
+U'_k(s)=k\cos^r t\,[rs\cos(rt)-\sin(rt)]
+=-k\cos^r t\sqrt{1+r^2s^2}\sin\phi .
+\] As t grows from zero to \(\pi/2\) the phase increases strictly to \((r-1)\pi/2\) since its derivative is \(r(r^2-1)s^2/(1+r^2s^2)\). Thus the positive-frequency local maxima occur at \(\phi=2j\pi\) with \(j\ge1\). At these points, substituting \(e^{-irt}=(1-irs)/\sqrt{1+r^2s^2}\) gives \[U_k(s)=M_r(s^2),\qquad M_r(u)=\frac{2+r(r+1)u}{(1+u)^{r/2}\sqrt{1+r^2u}}.\]
+
+For \(18\le k\le19\) the first such maximum exists. The sign of \(M'_r(u)\) for \(u>0\) is the sign of \(r-2-r^2u\) by logarithmic differentiation. At the first maximum \(rs>2\pi\), so every later maximum has smaller value. Since \(U_k(0)=2\) and \(U_k(\infty)=0\), checking just the first positive maximum decides the criterion in this range.
+
+\clearpage
+
+\subsection{A strict nesting argument}
+
+Take independent unit-scale gamma variables of shapes a and \(k-a\) with \(0<a<k\). Their sum G has shape k and their first proportion T is independent of G with a beta density positive on \((0,1)\). This follows by changing variables to the sum and proportion in the two densities. Thus service of shape a is a scale mixture \(TG\). If shape k satisfies the criterion, then \(U_a(s)=E U_k(sT)<2\) for every \(s>0\). The inequality is strict because \(U_k\) decreases immediately to the right of zero. The same relation follows directly from \(U(s)=2E\cos(sB)+sE[B\sin(sB)]\).
+
+The first maximum depends continuously on k near the transition by the strict phase derivative. It is below two at 18 and above two at 19. At any equality in this interval the entire criterion holds and every smaller shape has strict inequality. Thus there is a unique equality and the criterion fails at every larger shape, even outside this interval. The multiplier decreases strictly on every nontrivial frequency interval at equality as well, by analyticity. For a nonconstant irreducible Markov input this gives a strict second-order decrease between any two fixed speeds by the spectral formula in Shmalo\textquotesingle s Lemma 6.1.
+
+For independent gamma stages take unit-scale variables \(G_j\), total G, and specified positive scales \(c_j\). The proportions \(G_j/G\) are jointly independent of G by the same density calculation. Then \(\sum_j c_j G_j\) is G times the independent scale \(\sum_j c_j G_j/G\). This proves the unequal-rate assertion. Mixing over the paths of an acyclic phase-type law gives the stage claim, including a possible atom at zero. Positive service mean is still required. No unrestricted cyclic phase-type claim follows from this argument.
+
+\subsection{Rational enclosure}
+
+The script gamma\_shape.py brackets the first root of \[r\arctan s+\arctan(1/(rs))-5\pi/2=0\] on \([3/8,7/16]\) by 41 bisections. Arctangents use consecutive partial sums of the alternating series, with \(\pi\) from Machin\textquotesingle s identity. To compare \(M_r\) to two, take the logarithm of \(M_r^2/4\) at both bracket ends. Reduce logs to \(1\le x\le2\) by powers of two and put \(z=(x-1)/(x+1)\). Sum \(2z^{2j+1}/(2j+1)\) through \(j=17\) with tail at most \(2z^{37}/[37(1-z^2)]\). At the two claimed shape endpoints the log lies respectively between \(-752\) and \(-751\), and between \(594\) and \(595\), in units of \(10^{-12}\). A separate derivative computation puts the contact at shape 18.851169385584 and unit-scale frequency 0.388763110259, rounded.
+
+\par
+
+\medskip
+
+\begin{minipage}{\linewidth}\centering\includegraphics[width=.94\linewidth]{figures/shape.pdf}\par\smallskip\small\raggedright
+Left, a positive peak breaks the universal criterion. Right, the exact state thresholds in 15C for integer shapes. Heights and the distance in shape from 18 use logarithmic scales.
+\end{minipage}
+
+\clearpage
+
+\section{15C. The exact minimum for normal generators}
+
+\textbf{Candidate classification.} Restrict to generators normal in the stationary inner product, meaning they commute with their stationary adjoints. For each integer shape k put \(N(k)\) equal to the smallest number of states for which faster modulation can increase the stationary mean workload at all sufficiently light traffic levels, for some fixed speed pair. Use mean-one Erlang service, as scaling service merely rescales the speeds for the second-order sign test. For \(k\le18\) the minimum is infinite. For the rest it is given by the table. The result for deterministic service is also 24. All finite minima can be attained with strictly positive off-diagonal rates and injective positive intensity.
+
+\small\begin{longtable}[]{@{}rrrrrr@{}}
+\toprule\noalign{}
+Shape & States & Shape & States & Shape & States \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+19 & 3,499 & 35 & 56 & 58--60 & 37 \\
+20 & 474 & 36 & 54 & 61--64 & 36 \\
+21 & 265 & 37 & 53 & 65--68 & 35 \\
+22 & 188 & 38 & 51 & 69--73 & 34 \\
+23 & 149 & 39 & 50 & 74--80 & 33 \\
+24 & 124 & 40 & 48 & 81--88 & 32 \\
+25 & 108 & 41 & 47 & 89--99 & 31 \\
+26 & 96 & 42 & 46 & 100--115 & 30 \\
+27 & 87 & 43--44 & 45 & 116--137 & 29 \\
+28 & 81 & 45 & 44 & 138--173 & 28 \\
+29 & 75 & 46 & 43 & 174--239 & 27 \\
+30 & 70 & 47--48 & 42 & 240--405 & 26 \\
+31 & 67 & 49--50 & 41 & 406--1594 & 25 \\
+32 & 63 & 51--52 & 40 & \(\ge 1595\) & 24 \\
+33 & 61 & 53--54 & 39 & & \\
+34 & 58 & 55--57 & 38 & & \\
+\end{longtable}\normalsize
+
+\textbf{How to read this table.} For example, an Erlang service with 19 stages needs at least 3,499 states in a normal environment, while 20 stages need only 474. Normality includes a directed cycle with uniform holding rates and also that cycle with independent uniform resets. Unequal holding rates generally destroy normality.
+
+The proof checks the two extreme shapes in each column entry. At the \emph{largest} shape it excludes every smaller normal chain. At the \emph{smallest} it exhibits an increase at the indicated size. The nesting used in 15B transfers the lower bound downwards and the existence of a reversal upwards. The last entry uses unit service for the lower bound. No limiting argument in shape is needed. The positive examples in the calculation use the first shape of each entry. The nesting argument guarantees a speed pair for any intermediate shape, which may differ from the tested pair.
+
+\clearpage
+
+\subsection{Sector rays and the transfer between shapes}
+
+For mean-one gamma service with shape k, write \[
+L_k(z)=E[B^2K(zB)]=\frac{(1+z/k)^{-k}+z-1}{z^2},
+\] \[
+F_k(z)=-zL_k'(z)=
+\frac{(2+z/(1+z/k))(1+z/k)^{-k}+z-2}{z^2}.
+\] For deterministic service write \(L_\infty=K\), \(F_\infty=H\). These identities follow by the gamma Laplace transform and its derivative. For normal D it suffices to show \(\operatorname{Re}F_k(z)\ge0\) on the sector of possible eigenvalues. Unitary diagonalization in the stationary inner product gives the quadratic form sign, and analyticity and the limits in Note 15 give strict comparison at every pair.
+
+Fix a row with state count N and upper shape k. For \(n=N-1\) take \(d_-\) equal to \(\tan(\pi/n)\) rounded down to ten decimal places. Verify the sign on the ray \(z=x(d_-+i)\), \(x>0\). Conjugation gives the lower ray. On the intervening sector the real part is harmonic and tends uniformly to zero at the origin and infinity. The minimum principle on truncated sectors therefore proves the sign throughout. The sector bound in Note 15 includes every chain of at most n states. At the same size a scale mixture preserves the sign since \(F_{VB}(z)=E[V^2 F_B(zV)]\) for independent scale V. This covers smaller gamma shapes by beta mixing with mean adjustment, or every service law from deterministic service.
+
+\subsubsection{Checking the entire ray}
+
+Write \(z=x(d+i)\) with \(d=d_-\), \(0<d<0.14\), \(|d+i|<1.01\). Write \(m_j=E B^j=\prod_{\ell=0}^{j-1}(1+\ell/k)\) with \(m_j=1\) in the deterministic case. For \(0<x\le1\) the Taylor estimate in 15 gives \[\operatorname{Re}F_k(z)\ge dxm_3/6 + (1-d^2)x^2m_4/12-1.01^3 x^3 m_5/40>0,\] using \(m_5/m_4\le1+4/19\).
+
+For \(x\ge24\), put \(R=1+2dx/k+(1+d^2)x^2/k^2\). Multiplying \(\operatorname{Re}F_k(z)\) by \(x^2(1+d^2)\) gives the lower bound \[dx+\frac{2(1-d^2)}{1+d^2}-(2+1.01x)R^{-k/2}.\]
+
+\clearpage
+
+\subsection{Tail and compact-interval certificates}
+
+For each finite upper shape the script checks at 24 that \[ (2+1.01x)^2(1+d^2)^2 <4(1-d^2)^2R^k,\qquad
+(k-2)\frac{2dx}{k}+2(k-1)\frac{(1+d^2)x^2}{k^2}>2.\] The second comparison persists as x grows and implies \(xR^{-k/2}\) is decreasing. This proves the entire tail. With deterministic service replace \(R^{-k/2}\) by \(e^{-dx}\), use \(24d>1\) and bound the exponential of \(24d\) below through degree nine.
+
+On \([1,24]\), the absolute second derivative with respect to x of the real part is at most \[ (1+d^2)m_4\int_0^1 u^2 |1-2u|du=(1+d^2)m_4\,3/16<1/3.\] On a subinterval of width h, subtract \(h^2/24\) from the smaller of the two lower endpoint values. Bisect if this does not give strict positivity. All finite values use integer complex powers at rational arguments, rounded down to twenty decimals. Deterministic values use the H series through degree 120 with \(|z|\le25\) and remainder at most \(242\cdot25^{121}/123!\). For the slopes use Machin\textquotesingle s formula and alternating sine and cosine bounds. The separate executable reports all final interval counts.
+
+\subsubsection{Reversals}
+
+At each row\textquotesingle s lower shape k and indicated N take \(d_+\) equal to \(\tan(\pi/N)\) rounded up at ten decimals. Let P be the clockwise shift, \(\Pi\) the uniform transition matrix and \(\theta=2\pi/N\). Use \[
+Q=(P-I)/\sin\theta+(d_+-\tan(\pi/N))(\Pi-I),
+\qquad f(j)=2+\cos(\theta j+\theta/4).
+\] The construction follows Shmalo\textquotesingle s Lemma 3.1. The matrix is circulant and normal under the uniform distribution. Every off-diagonal rate is positive since the slope rounding is strict. Equality of two cosine values would require equal indices modulo N or an integral sum plus \(1/2\) divisible by N. Thus the values are distinct. The first Fourier mode of Q has eigenvalue \(-d_++i\). The nonconstant contribution to A at speed x is \[\tfrac12\operatorname{Re}L_k(x(d_++i)).\] The script checks a strict increase at the two speeds \(x_0\pm10^{-4}\) for each of the 46 rows. The integer values \(10^5x_0\) appear in the fourth column of ROWS in erlang\_normal.py. For k = 19 they give 7.33099 and 7.33119.
+
+\clearpage
+
+\subsection{From the certificate to a workload comparison}
+
+For every one of the 46 tested pairs the second-order increase exceeds \(497\cdot10^{-15}\) before multiplication by \(\epsilon^2\). At \(\epsilon=10^{-15}\) the bound on the remainder divided by \(\epsilon^2\) is at most \(27\epsilon (20/19)/[2(1-3\epsilon)]\), strictly smaller. This small intensity is chosen to certify the sign. It is not a recommended operating point.
+
+For an intermediate shape in a row, represent the lower shape by a scale mixture of the intermediate one. A positive difference for the mixture implies a positive difference for at least one scale. Absorb the scale into both speeds and apply the light-traffic expansion. The same implication works from shape 1,595 to deterministic service. This completes the table. \(\square\)
+
+\subsubsection{Independent checks}
+
+The main script erlang\_normal.py constructs the lower and upper certificates. The second script erlang\_recheck.py integrates the finite Erlang survival sum instead of differentiating the rational Laplace transform. With \(v=k/(k+z)\) it gives \[L_k(z)=k^{-2}\sum_{j=1}^k(k+1-j)v^j,\qquad
+F_k(z)=k^{-2}\sum_{j=1}^k j(k+1-j)(1-v)v^j.\] Indeed integration of the survival function \(\exp(-ku)\sum_{j=0}^{k-1}(ku)^j/j!\) from t to infinity gives the stop-loss at t. Taking its Laplace transform and then differentiating yields the sums.
+
+For \(19\le k\le42\), clear the positive denominator \(|k+z|^{2k+2}\) on the lower ray and divide by the positive frequency. The real polynomial has degree at most \(2k\). Use the rational ray with \(x=10^{10}t\), then set \(t=u/(1-u)\) on \(0\le u\le1\) and multiply by \((1-u)^{2k}\). The original power coefficients divided by the corresponding binomial coefficients are its Bernstein coefficients. Midpoint subdivision until all coefficients are positive gives 835 intervals in total. This check uses an independent high-precision computation of the rounded slopes. The preceding rational trigonometric tests certify the rounding.
+
+The second program also searches for a different pair at a slightly different angle for every row. It numerically minimizes the finite sum on a local interval on both sides of every boundary from shape 19 to 1,595. These 3,154 local tests do not certify the global minimum. The all-frequency result comes from the analytic and rational bounds.
+
+\clearpage
+
+\section{15D. A bound for all generators at shape 19}
+
+\textbf{Candidate theorem.} With mean-one Erlang service of shape 19, at most 2,990 states cannot reverse the second-order comparison, even without normality. The same holds at smaller shapes by scaling and beta mixing.
+
+Take \(n=2990\), \(d=\tan(\pi/n)\) rounded down to ten decimal places, and \(\alpha=\arctan d\). Use the lemma in 15 with \(F=F_{19}\), \(z=x(d+i)\) and \(y=|z|\). We have \(0.001<d<0.0011\). For \(x\le1\) the small-x argument in 15C gives \(2\operatorname{Re}F(z)\ge 2dxm_3/6\). This dominates the correction by \(F(u)\le um_3/6\) for positive real u and the positive exponential moment of P. For \(x\ge24\) the tail check in 15C gives \(2\operatorname{Re}F(z)\ge2d/[x(1+d^2)]\). This covers the correction using \(F(u)\le1/u\) and the negative moment. Here \(m_1=1\).
+
+\subsection{A sharper estimate on the middle interval}
+
+Write \(M_0=20/133\), since \(F(u)\le m_2/7\). Put \(p=\pi/B_0\ge 2n/(n+2)\) and \(\theta=\pi(2-p)\). Introduce the logistic density \[w_p(s)=\frac{p}{2[\cosh(ps)+1]}.\] The ratio \(P(s)/w_p(s)\) is largest at zero. Hence \[
+P(s)\le\kappa w_p(s),\qquad
+\kappa=\frac2\pi\tan\frac{2\pi}{n+2}.
+\] Also \(w_p(s)\ge(p/2)w_2(s)\) since \(p\le2\). Define \[I(y)=\int_\mathbb R w_2(s)F(ye^s)ds.\] The correction is at most \[\kappa\left[M_0-\frac n{n+2}(M_0-I(y))\right].\tag{M3}\] This uses only the integral of the nonnegative density left over after removing \((p/2)w_2\).
+
+Set \(x_0=7.332\). Translation of the kernel in the log variable gives \[ |I(y)-I(x_0)|\le M_0|\log(y/x_0)|\] because \(\int|w'_2|=2w_2(0)=1\). For \(a\le x\le b\) bound the logarithm by \(\max(|a-x_0|,|b-x_0|)/\min(a,x_0)+d^2/2\) and cap the resulting upper bound for I at \(M_0\).
+
+\clearpage
+
+\subsection{A single rational integration}
+
+With \(N=2048\), change variables in the two halves of the integral for \(I(x_0)\) to integrate on \([0,1]\) the function \[ J(t)=\frac{2t}{(1+t^2)^2}[F(x_0 t)+F(x_0/t)].\] On the first cell the integral is at most \(2M_0/N^2\). On the others use trapezoids, rounding all ordinates upward to sixteen decimal places. For cell i starting at \(i/N\), \(i\ge1\), add \(40/(12N^2 i)\) to allow for quadrature error.
+
+For justification put \(\mathcal D=u\,d/du\). In the integral for H apply the operator to \(r e^{-r}\) with \(r\) the positive product of the integration variable and u. Its first two logarithmic derivatives are \((r-r^2)e^{-r}\) and \((r-3r^2+r^3)e^{-r}\). Use \(r^j e^{-r}\le (3j/8)^j\) since \(e>8/3\). Integration of the remaining factor and multiplication by \(m_2\) for F give \[|\mathcal D F|\le1/2,\qquad |\mathcal D^2 F|\le2.\] For the bracket in J, the first and second derivatives in t are therefore bounded by \(1/t\) and \(5/t^2\). The factor outside the bracket and its first two derivatives are bounded by \(2t,2,24t\). The product rule gives \(|J''(t)|\le40/t\) as used in the error bound. The resulting upper bound is \(I(x_0)<0.094265016\).
+
+\subsection{Finishing the check}
+
+On \([1,24]\) the second derivative of twice the real part has absolute value at most \(2/3\) by 15C. The script erlang\_sector.py subtracts the bound (M3) and \((b-a)^2/12\) from the smaller endpoint lower value. If necessary it bisects. The 107 accepted intervals cover the range and the smallest remaining margin exceeds \(3477\cdot10^{-12}\). The upper bound on \(\kappa\) uses alternating sine and cosine enclosures. This proves positivity of the density throughout and completes the argument. \(\square\)
+
+In sector\_recheck.py, a direct integration and a Fourier calculation agree at 64 points. The density test at 21 states for deterministic service and 2,991 states for shape 19 gives small negative values near the first oscillation. A negative value in this sufficient test is not a reversing queue. The script also makes 5,586 direct Hermitian-part tests on generators with up to 20 states for the two service laws. These finite experiments alone do not imply any of the all-generator results.
+
+\clearpage
+
+\subsection{A separate twelve-state check}
+
+This earlier proof uses both signs of the imaginary frequency in each rotated half-plane. It supplies an independent route for the smaller range. Here set \(\alpha=\pi/12\).
+
+For \(\operatorname{Re} z\ge0\) set \[G(z)=\frac6\pi\int_\mathbb R\frac{H(e^s z)}{\cosh(6s)}\,ds.\] Here H is bounded on the closed right half-plane, is \(O(|z|)\) at zero and \(O(1/|z|)\) at infinity. G has the same bounds by integration. It is continuous up to the boundary and analytic in the open half-plane. For \(|\arg z|<\pi/2-\alpha\), \[G(e^{i\alpha} z)+G(e^{-i\alpha} z)=2H(z).\tag{M1}\] Integrate \(H(e^s z)/\sinh(6s)\) on a rectangle with horizontal sides at imaginary parts \(\pm\alpha\) and real endpoints tending to \(\pm\infty\). The pole at zero has residue \(H(z)/6\). The vertical contributions vanish. On the two horizontal lines the denominators are \(\pm i\cosh(6\operatorname{Re}s)\), proving (M1).
+
+We will show \(\operatorname{Re}G(iy)\ge0\) for all real y. Then for any strictly accretive matrix T, \[G(T)=\frac1\pi\int_{-\infty}^\infty \operatorname{Re}G(iy)(T-iyI)^{-1}dy\] has nonnegative Hermitian part. Indeed Cauchy\textquotesingle s formula on the right half-plane gives the scalar identity with \(G(iy)/(2\pi)\) as integrand weight. Adding its boundary conjugate with the same factor contributes zero by closing on the left using \(\overline{G(-\bar z)}\). The decay justifies the large arcs, and one can approach the axis by shifted lines. Differentiation under the integral gives the matrix identity on Jordan blocks. The inverse of a strictly accretive matrix is accretive by congruence. Apply (M1) as an analytic identity on each Jordan block to \(cD+\eta I\), whose two rotations are strictly accretive for \(\eta>0\). Let \(\eta\downarrow0\) using continuity of the entire function H. This proves the twelve-state inequality once the boundary sign is established.
+
+\subsection{Boundary sign}
+
+For \(y>0\) substitution \(u=e^s\) gives \(\operatorname{Re}G(iy)=12J(y)/(\pi y^2)\), where \[ J(y)=\int_0^\infty\frac{u^3}{1+u^{12}}W(yu)\,du,\qquad W(t)=2(1-\cos t)-t\sin t.\] The other half follows by symmetry and \(G(0)=0\). For all \(t\ge0\), \[W(t)\ge t^4/12-t^6/180.\] Up to \(\sqrt{15}\) this follows from the alternating series with coefficients \((-1)^k(2k-2)/(2k)!\) for \(t^{2k}\), \(k\ge2\). From there through \(2\pi\) the right side is nonpositive and W is nonnegative by half angles, since \(\sin v-v\cos v\ge0\) on \([0,\pi]\). Beyond \(2\pi\) the polynomial is below \(-t\). Integrating with \(\int_0^\infty u^{p-1}/(1+u^{12})du=(\pi/12)\csc(\pi p/12)\) for \(0<p<12\) gives positivity for \(y^2<15/\sqrt3\), in particular \(0<y\le 14/5\).
+
+\clearpage
+
+\subsection{The middle interval and the tail}
+
+For \(j=1,3,5\) put \(\zeta_j=e^{i\pi j/12}\). Rotate the contour of \[\frac{u^3(-2+iyu)e^{iyu}}{1+u^{12}}\] through the first quadrant. The quarter-circle integral tends to zero by the algebraic decay. The three simple poles give the sum below. Along the imaginary axis the integral in the upward direction is \(-\int_0^\infty t^3(2+yt)e^{-yt}/(1+t^{12})dt\ge-36/y^4\). Adding the nonoscillatory integral yields \(J(y)\ge L(y)\) with \[L(y)=\frac{\pi}{3\sqrt3}-\frac{36}{y^4}
++\frac{\pi}{6}\operatorname{Re}\sum_{j=1,3,5} i\zeta_j^{-8}(-2+iy\zeta_j)e^{iy\zeta_j}.\] Each imaginary part \(\operatorname{Im}\zeta_j>1/4\). Above 16 subtracting the absolute bound \((\pi/2)(2+y)e^{-y/4}\) from the first two terms leaves a positive lower bound, checked at 16 by monotonicity.
+
+On \([14/5,16]\) twice differentiating gives \[ |L''(y)|\le720/y^6+(\pi/2)y e^{-y/4}<5.\] The second derivative of each complex factor has magnitude \(y e^{-y\operatorname{Im}\zeta_j}\). On the grid of 133 tenths from 2.8 to 16 the rational checker gives \(L>0.00867\). The interpolation error is at most \(5(0.1)^2/8=0.00625\), proving strict positivity throughout. \(\square\)
+
+\subsubsection{Checking the constants}
+
+scripts/modulation.py bounds \(\pi\) by Machin\textquotesingle s arctangent identity and uses integer square roots on a \(10^{20}\) scale for sines of multiples of 15 degrees. The real sum in L has coefficient at \(y^k\) equal to \[-\frac{k-2}{k!}\sum_{j=1,3,5}\sin\left((j(k-8)+6k)\pi/12\right).\] Through order 80 the radical error is bounded by \(3\cdot10^{-20}\sum_{k=0}^{80}|k-2|16^k/k!\). The total omitted tail is below \(6\cdot81\cdot16^{81}/81!\) by the ratio test. Together the errors are below \(10^{-10}\) before multiplication by \(\pi/6\).
+
+\subsubsection{An opposite sign with 24 states}
+
+Use \(Q=(P-I)/\sin(2\pi/24)\) and \(f(j)=2+\cos(2\pi j/24+\pi/48)\) on the directed cycle. For \(B=1\), \(A(c)=2+\operatorname{Re}K(c(\tan(\pi/24)-i))/2\) by Fourier diagonalization. At 7.9 minus 7.5 this exceeds zero by more than \(0.00001435\), checked with rational Taylor bounds at two orders. Thus at \(\epsilon=10^{-7}\) the quoted remainder is smaller than the increase. This is a control adapted from the prior cycle family. A separate code path uses real block matrix exponentials for 1,848 comparisons on chains of sizes 2 through 12, and numerical quadrature on directed cycles of sizes 12, 23 and 24. The analytic proof in 15C settles the intermediate sizes for normal chains.
+
+\clearpage
+\section{Verification and context}
+
+\subsection{Modulation speed and workload}
+
+\href{https://github.com/JaredVogler2/Agentic_maths/tree/0d3b540585ed39c9ed768fdcc178bc8f352982e7/publication_scout/opportunities/PS-L027_ross-second-conjecture-small-environments}{PS-L027} supplied a three-state lower limit and the 24-state directed cycle. Notes 15--15D propose the exclusion through 20, the gamma threshold and a table of minima under normality. \href{https://arxiv.org/pdf/2204.11856}{Leskelä}, §2, gives the question. \href{https://arxiv.org/pdf/2609.25084}{Shmalo}, Theorem 2.1 and §7, supplies the light-traffic expansion and examples. See \href{https://scispace.com/papers/modulation-speed-workload-counterexamples-for-cox-d-1-queues-84argiedqxbi}{Daly}, \href{https://github.com/AlephNotation/modulation-speed-workload-counterexample/tree/v1.1.1}{version 1.1.1} and \href{https://worldresearchstate.com/research/papers/WRS-P009771/v/1/paper.pdf}{He} for prior counterexamples and criteria. The bound applies in light traffic at two fixed speeds. The general counterexample is prior.
+
+The service test in Shmalo\textquotesingle s Theorem 6.2 and the cyclic model in Lemma 3.1 are prior. Check the proposed shape cutoff, matrix representation (M2) and spectral thresholds against subsequent work. Related abstract searches covered \href{https://scispace.com/papers/resolvent-representations-for-functions-of-sectorial-1xs968bn8d}{resolvents of sectorial operators}, \href{https://scispace.com/papers/corralling-spectra-of-generators-of-time-continuous-markov-f555zs2pb1i7}{generator spectra} and \href{https://scispace.com/papers/on-the-class-of-erlang-mixtures-with-risk-theoretic-3t2voca2jg}{Erlang mixtures}. The state lower bounds for arbitrary generators are weaker than the normal-generator classification.
+
+\subsection{Replay}
+
+Run \textbf{python replay.py modulation} in the extracted folder. The code checks the specified examples. The proof and historical priority still need independent expert review. Check the signed density bound, the gamma cutoff, the normal-chain table and the 2,990-state certificate. The first computation on the normal sector uses 3,006 intervals. A second polynomial calculation checks 24 boundaries on 835 intervals. A separate search reproduces all 46 reversals.
+
+The matrix retest has 5,586 comparisons. At shape 19 and 3,499 states, the second-order gap at the specified speed pair exceeds 497 times ten to the power minus fifteen. This small margin makes exact checks essential.
+
+\subsection{First independent check}
+
+Derive the density identity (M2) and test the gamma tangency independently. Audit the scale-mixture step, the stationary adjoint and both infinite tails. A negative density by itself does not demonstrate reversal.
+
+\clearpage
+\begingroup\fontsize{12}{15.5}\selectfont\setlength{\parskip}{6pt}
+\section{Research record and replication}
+
+\textbf{Jared Vogler \quad / \quad Operations research and industrial engineering \quad / \quad Study 04}
+
+This working paper is part of a \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio}{collection of ten studies} open for independent review. The note numbers preserve the original research sequence. The portfolio numbers identify the studies in this release.
+
+\subsection{How to check the result}
+
+\begin{enumerate}
+\item Open the \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/modulation}{study page} and the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/modulation/validation.md}{validation record}. The latter distinguishes an illustrative calculation from the wider computational checks. The mathematical claims still require a proof audit.
+\item Download the \href{https://raw.githubusercontent.com/JaredVogler2/Agentic_maths/main/portfolio/modulation/study.zip}{standalone study archive} and extract it. In the study directory run \texttt{python quickcheck.py}. The example uses the Python standard library.
+\item For a full replay, install the versions in \texttt{requirements.txt} in a separate Python environment. Run \texttt{python replay.py modulation} with assertions enabled. The tests use temporary directories. Compare the output with the saved \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/modulation/evidence}{evidence}.
+\item Compare the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/modulation/SOURCES.md}{record of earlier work} with the latest versions of the cited results. Record the exact model assumptions, any failure case and the Git revision tested.
+\end{enumerate}
+
+\subsection{Contribution and disclosure}
+
+Jared Vogler reports initiating and directing this research program. He used OpenAI Codex to develop candidate arguments, write code, run checks and prepare the draft. Calculations made with different implementations in the same research session can share errors. No external human verification, novelty determination or peer review is claimed.
+
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/modulation/AUTHORSHIP.md}{contribution record} distinguishes this release from a future submission. A prospective academic lead would independently verify the work, assess its significance and coordinate the writing and publication process. The contributors would establish authorship from their actual work under the selected journal's requirements.
+
+\subsection{Referencing this version}
+
+Use the title on the first page, Jared Vogler's research program, the release date, the study number and the exact repository revision. Include the note and page for a particular claim. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/modulation/CITATION.cff}{citation file} records the accompanying research materials.
+
+\par\endgroup
+\end{document}
