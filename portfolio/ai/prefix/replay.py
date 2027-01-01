@@ -27,9 +27,10 @@ def build(compiler,dirpath,prog):
 
 def run(compiler,portable):
     quickcheck.enumerate_cost()
+    quickcheck.equal_height()
     checks.exact()
     checks.controls()
-    for key in ('equal_integer','equal_cuts','equal_grid','compositions'):
+    for key in ('equal_integer','equal_cuts','equal_grid','equal_sharp','compositions'):
         cmd=[sys.executable,'-B',str(ts.EVIDENCE.parent/(key+'.py'))]
         raw=subprocess.check_output(cmd)
         assert json.loads(raw)==json.loads((ts.EVIDENCE/(key+'.json')).read_bytes())

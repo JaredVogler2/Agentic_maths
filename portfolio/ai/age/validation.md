@@ -4,19 +4,19 @@
 
 ## Claim for review
 
-Does the Whittle polling rule stabilize from arbitrary starting ages for every pair of unreliable links?
+When does Whittle polling of two classes stabilize, and how fast can the costs of stale information grow?
 
-For two fixed classes with success probabilities in (0,1), fluid allocations converge geometrically. For strictly increasing unbounded costs of at most polynomial growth, the per-user gap to the relaxation is O(1/sqrt(N)) and exponentially small at interior cuts.
+For two noisy links, fluid allocations converge geometrically. Finite mean cost under continuous individual service suffices for a per-user gap to the relaxation of order at most 1/sqrt(N) for large N, exponentially small at an interior cut.
 
-**Example.** At reliabilities 1/8 and 63/64, even after the initial bound takes effect, slow-class attempts fall from 0.1645483833 to 0.1432162036. Some failures must lose priority. A separate two-slot example increases the short width by a factor of 129/128.
+**Example.** With M attempts per slot the kth highest priority score has all moments below min(k,M), a sharp guarantee for any fixed population. Two attempts suffice for finite Whittle cost. One attempt can give infinite optimal cost even with two identical links.
 
 ## Evidence and scope
 
-Mathematical inputs and generated histories. Reliability is independent across devices and attempts. The long-run bounds fix the parameters. The synchronized-start example also permits reliability to vary with population size.
+Mathematical inputs and generated histories with independent successes. The population limit fixes two classes and tie precedence. A separate finite-population result permits more classes and population-dependent constants.
 
-Checked 432 parameter settings and 720 additional cut calibrations. Another replay checks 15,822 fluid and 1,424 noisy long blocks plus 3,560 comparisons with deterministic restarts. Independent sweeps reproduce the delayed loss of priority. The synchronized-count comparison covers 72,779 exact transitions.
+Checked 432 models, 720 cut calibrations and 17,246 long blocks. Matched 61,479 no-reset state masses. Tested 59,956 suffix bounds and 58,564 transitions with three link probabilities.
 
-The general contraction can be slow. Fixed class tie precedence and independent transmissions matter. Perfect links admit a 5/126 relative gap. The square-root lower bound is against the relaxation.
+Independent noisy successes. Two classes and fixed tie precedence for the population limit. Moment constants may depend on population size. Perfect links admit a 5/126 relative gap.
 
 ## Reproduce the calculations
 
@@ -39,8 +39,8 @@ The [manuscript](paper.md) and [editable LaTeX](paper.tex) accompany the PDF. To
 
 ## Open research questions
 
-1. **Try to disprove the result.** Attempt an adversarial interleaving of the priority lists and asymmetric transmission probabilities. Check the one-sided update and the block contraction before relying on the finite-population rate.
+1. **Try to disprove the result.** Check asymmetric links, the one-sided update and the second compulsory user in the tail argument. Reproduce the perfect-link counterexample before varying reliability.
 2. **Check the contribution.** Read the [source ledger](SOURCES.md) and seek overlapping statements, assumptions or counterexamples in revisions and unpublished manuscripts. The literature screen was selective.
-3. **Develop the next test.** Compare the argument with the full journal and dissertation treatments identified in the source ledger. Check the constants on actual telemetry traces and separate the hard optimum from the relaxation.
+3. **Develop the next test.** Compare the journal and dissertation results cited in the ledger. Estimate costs on telemetry traces and separate the hard optimum from the relaxation.
 
 [Research origin and AI use](AI_USE.md) · [Citation metadata](CITATION.cff) · [Series evidence guide](https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/EVIDENCE.md)

@@ -86,7 +86,7 @@
 \vspace{-5pt}
 \section{Abstract}\label{abstract}
 
-An inspector must determine whether a rooted network has a working path to any leaf. Tests have unit cost. An adaptive plan may choose each test from the outcomes so far. A fixed plan must follow a permutation until the answer is certified. On trees of arbitrary outdegree with independent edge pass probabilities at most one half and expected number of passing children at most one at each node, the worst ratio of optimal fixed to optimal adaptive cost is \(\Theta(n/\log^2 n)\) for \(n\) edges. The lower bound holds on binary trees of independent fair tests. It gives a near-linear lower bound under the uniform distribution for monotone read-once formulas. The upper bound compares the chance of unresolved inspection with the number of tests any correct procedure must pay for on failure. Allowing components shared across paths gives a different result. For monotone disjunctive normal form with fair unit-cost tests we prove a sharp worst-case factor \(\Theta(n/\log n)\) using \(n^{1+o(1)}\) positive terms. For a budget of \(n\) terms the sharp factor falls to \(\Theta(n\log\log n/\log^{3/2}n)\). We give the joint order for every term budget and also consider a limit on total literal occurrences. With at most \(M\) terms and arbitrarily many variables, the worst factor is \(\Theta(M(\log\log M)^2/(\log M)^{3/2})\). Separate comparisons for parallel production lines give sharp orders for unequal line lengths and for heterogeneous test costs.
+How much can an inspector save by adapting the next test to previous results? An adaptive plan may choose any test. A fixed plan must follow a permutation without skipping until the answer is certified. For read-once AND/OR formulas with \(n\) independent tests of unit cost, the worst ratio of optimal fixed to optimal adaptive cost is \(\Theta(n/\log^2 n)\). The upper bound admits arbitrary alternation, arity and pass probabilities strictly between zero and one. We divide tests into disjoint groups and estimate the cost of finding a single missing certificate by separating ranges of the number of groups that can complete it. A binary branching system of independent fair tests attains the lower bound in order. A separate analysis of fixed orders gives an approximation scheme for read-once formulas and symmetric functions with unequal prices, and an NP-completeness result for exact symmetric evaluation. Allowing shared components changes the answer. For monotone disjunctive normal form with fair unit-cost tests we prove a sharp worst-case factor \(\Theta(n/\log n)\) using \(n^{1+o(1)}\) positive terms. For a budget of \(n\) terms the sharp factor falls to \(\Theta(n\log\log n/\log^{3/2}n)\). We give the joint order for every term budget and also consider a limit on total literal occurrences. With at most \(M\) terms and arbitrarily many variables, the worst factor is \(\Theta(M(\log\log M)^2/(\log M)^{3/2})\). Separate comparisons for parallel production lines give sharp orders for unequal line lengths and for heterogeneous test costs.
 
 \section{The inspection question}\label{the-inspection-question}
 
@@ -100,11 +100,11 @@ Write \(A\) for the minimum expected cost of a fully adaptive strategy and \(F\)
 
 Hellerstein, Kletenik, Liu and Witter {[}1{]} study these same strategy classes for stochastic Boolean function evaluation. Their Theorem 6 gives a near-linear lower bound on a binary tree with pass probabilities slightly above one half. In Section 5 they conjecture a similar or better lower bound for independent fair bits. The 2025 review by Ünlüyurt {[}2{]} describes the read-once and disjunctive normal form bounds. A read-once formula has one occurrence of each variable in an AND/OR expression. Our route test is read-once, since at each node it takes the OR over children of the edge test AND the expression below the child.
 
-The main contribution proposed here is a fair-bit construction with an explicit \(n/\log^2 n\) lower bound, together with a matching upper bound within a tree class. The construction changes the last several generations of branching. It still uses independent fair tests throughout. This supplies the kind of uniform-distribution example sought in {[}1{]}. The general class of read-once formulas is wider, and we do not have a matching upper bound for that entire class.
+The main contribution proposed here is a fair-bit construction with an explicit \(n/\log^2 n\) lower bound, together with a matching upper bound for every rooted path tree with independent, possibly nonidentical edge probabilities. The construction changes the last several generations of branching. It still uses independent fair tests throughout. This supplies the kind of uniform-distribution example sought in {[}1{]}. Theorem 1d extends the matching upper bound to every read-once AND/OR formula under the independent unit-cost assumptions. Its proof is self-contained apart from the lower construction.
 
 A second question in {[}1, Section 5{]} concerns monotone disjunctive normal form (DNF), where the same control can appear on many routes. Theorem 3 below obtains the order of their general DNF bound while using only positive literals. The construction allows subpolynomial overhead in the number of terms. Its proof uses random overlapping test groups to make every short fixed prefix miss a whole row of tests on a positive fraction of control states. Theorem 4 determines how many terms are necessary and sufficient for the full gap. Theorem 4a covers fewer terms than variables. Both upper bounds look at which tests a short adaptive decision can locate after a small change in the pass probabilities.
 
-The first upper bound uses the established connection between percolation and effective resistance {[}3,4{]}. We give a finite argument to make the constants checkable. Theorem 1b removes the branching limit by charging for compulsory tests on a separate comparison event. A separate section uses the classical optimal adaptive ordering of parallel series systems {[}1,5{]} to bound fixed orders. It removes an equal-length restriction in one upper bound and gives matching order for fair bits with arbitrary test costs. These are proposed mathematical findings for independent verification. The search for overlapping results is necessarily incomplete.
+The first upper bound uses the established connection between percolation and effective resistance {[}3,4{]}. We give a finite argument to make the constants checkable. Theorem 1c handles unrestricted branching and probabilities on path trees. Theorem 1d uses a different argument for general formulas and can be read directly after the binary example. An intermediate argument in Theorem 1b removes the branching limit by charging for compulsory tests on a separate comparison event. A separate section uses the classical optimal adaptive ordering of parallel series systems {[}1,5{]} to bound fixed orders. It removes an equal-length restriction in one upper bound and gives matching order for fair bits with arbitrary test costs. These are proposed mathematical findings for independent verification. The search for overlapping results is necessarily incomplete.
 
 \section{A sharp bound on branching systems}\label{a-sharp-bound-on-branching-systems}
 
@@ -305,6 +305,58 @@ F\le 2^L L^{10}+ 2 C_0 n A/L^2 .
 \] Since \(A\ge1\) and \(2^L L^{10}=o(n/\log^2 n)\), this proves the upper bound. The powers eight and nine simplify the induction, and the resulting constants are not intended as operational estimates.
 
 This theorem treats unbounded numbers of children under a local constraint on their expected number of passes. With fair tests the local constraint itself forces degree at most two. The repeated use of a component on different routes in a general monotone DNF requires a separate analysis.
+
+\section{Arbitrary independent pass probabilities}\label{arbitrary-independent-pass-probabilities}
+
+\textbf{Theorem 1c.} The worst fixed-to-adaptive ratio on \(n\)-edge rooted trees, with independent tests at unit cost and arbitrary probabilities in \((0,1)\), is \(\Theta(n/\log^2 n)\). Both constants are absolute.
+
+The lower bound is the fair binary example of Theorem 1. This result removes both the degree and the expected branching restrictions in the preceding upper bounds. These more limited arguments illustrate why a proof based solely on reaching a specified generation becomes difficult. With many passing children, the probability of reaching that generation can stay high even when it is easy to find a successful route.
+
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inspection/free.pdf}{complete proof} uses a sheet with two short lists followed by a random order of blocks. It treats two reasons to keep testing separately.
+
+\begin{itemize}
+\tightlist
+\item
+  On failure, contract nearly certain edges for a comparison. The probability of altering the decision is controlled by the original adaptive policy's chance of actually seeing a failure there. Weight each remaining failed cluster by \((m/(m+1))^B\) where \(B\) counts failed edges at its boundary and \(m\) is of order \(\log^2 n\). This law preserves independent branching on reached vertices. The finite resistance bound applied with logarithmic edge lengths now controls the probability that a short list misses a necessary edge.
+\item
+  On success the issue is the number of usable routes. The second list exposes a tree down to a cut defined by the probabilities of successful continuations, with a depth limit. Each remaining branch at the cut is one block. If \(K>0\) such blocks can certify success and the prefix is still unresolved, the mean remaining cost over block permutations is at most \(n/K\).
+\end{itemize}
+
+For an edge \(e\), let \(Q_e\) mean all strict ancestors passed and an optimal adaptive policy touched its branch. The first touch is decided outside. Failed edges with \(Q_e\) are incomparable and charge disjoint sets of paid tests. Thus \[
+ \sum_e (1-p_e)\Pr(Q_e)\le A.
+\] Choose a path certified by the adaptive policy. Write \(D\) for the sum of \(\ln(1/p_e)\) to the cut along this path. In the truncated tree also count successful leaves inside the list as terminals in \(K\). The exponential estimate in (S2) of the proof applies simultaneously to all successful paths and implies \[
+ \mathbb E[D^2/K\,;\ K>0]\le 32\exp(1/4)A.
+\] A further bound controls the cost of distinguishing among siblings. The combined estimates bound the expected cost after the lists by \(O(n A/\log^2 n)\), including the probability of needing the remaining tests. The full sheet is selected without observing outcomes. The proof gives a worst-case order, with no claim that this rule has good constants for modest instances.
+
+\section{All read-once AND/OR formulas}\label{all-read-once-andor-formulas}
+
+\textbf{Theorem 1d.} For read-once AND/OR formulas on \(n\ge2\) independent tests of unit cost, each passing with probability strictly between zero and one, the worst \(F/A\) is \(\Theta(n/\log^2 n)\) with absolute constants. Requiring every probability to be exactly one half gives the same sharp order.
+
+The binary example in Theorem 1 gives the lower bound. A negated literal, if allowed, can be replaced by a new bit with complementary pass probability because the variable occurs just once. De Morgan's rules move negations to the leaves. Thus it suffices to study monotone expressions.
+
+\subsection{Why both gates matter}\label{why-both-gates-matter}
+
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inspection/full.pdf}{read-once proof} applies even when a formula alternates repeatedly between AND and OR and no path interpretation is available. Here is its organizing idea. Partition the formula into groups of at most \(2\lceil n^{19/20}\rceil\) tests. Each group has either no input from below or a single bit on which its output may depend. At each of several geometrically spaced budgets, expose fixed subsets in all groups. Compare them with the requirements of a certificate found by an adaptive strategy. Two or more missing requirements are charged to the smaller formulas by induction. The factor of two pays for the difference in logarithms between the original and smaller formulas.
+
+When one requirement is missing, that group alone could finish the certificate. There can be other groups that would also finish the decision. Count them. At an OR, a single group's success can propagate when no other branch has certified truth. At an AND, it needs the other branch already certified true. These different rules give a recursion for the number of ways to finish. We use the count in each child to group the links of a selected proof path into ranges \([k,2k)\) for powers of two \(k\). Within a range the path can follow only one large child. The second moment bound (11) in the supplement is uniform in \(k\). A binary counterexample there shows why combining the ranges before taking second moments fails.
+
+This yields fixed subsets that cover the adaptive strategy's true certificates in the aggregate, allowing abstention and an additional input that may be specified after testing. Complementation gives the analogous schedules for false certificates. Concatenating the lists for both outcomes at every scale, removing duplicate tests and appending any remainder produces a fixed permutation.
+
+\section{How hard is it to print the sheet?}\label{how-hard-is-it-to-print-the-sheet}
+
+What can one compute if adaptation is unavailable? Two questions posed in {[}6, Section 5{]} concern symmetric rules. Such a rule accepts specified counts of successes. The costs and probabilities need not be symmetric. The questions concern a polynomial-time approximation scheme with unequal prices and the complexity of computing the exact optimum. Here are our proposed answers. They concern the fixed-order benchmark \(F\).
+
+\textbf{Theorem 1e.} For each fixed \(\epsilon>0\) there is a deterministic polynomial-time procedure producing an order with expected cost at most \((1+\epsilon)F\) for any symmetric rule or read-once AND/OR formula. Prices can be arbitrary positive rationals and probabilities arbitrary rationals strictly between zero and one. Costs are encoded in binary. This result includes binary trees of Boolean gates applied to disjoint count modules. Each module uses a bounded number of types, with an arbitrary function of their success counts.
+
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inspection/scheme.pdf}{approximation proof} restarts a partial order at selected multiples of the cost scale, following {[}6,8{]}. The challenge is the number of price classes in a window. A swap argument shows that an optimum for a small number of deadlines can be encoded using two ends of each probability list. Rounding the endpoints outwards and bounding the \emph{total} description length avoids guessing a position among \(n\) choices separately for each of order \(\log n\) classes. The algorithm involves large polynomials.
+
+\textbf{Theorem 1f.} The decision version of exact optimization for fixed orders is NP-complete even when there are \(2m+1\) independent tests, integer costs, and the symmetric rule accepts exactly the success counts \(1,\ldots,m+2\). The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inspection/hard.pdf}{reduction} uses strictly interior rational probabilities. After \(m\) tests only one observed success can certify the answer. The probability of that event, together with the prices, encodes a squared distance to an integer target. The reduction does not settle the complexity of a single threshold.
+
+\textbf{Proposition 1g.} On unit-cost read-once AND/OR formulas a \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inspection/order.pdf}{simpler construction} achieves expected cost at most \(e F\) with \(O(n^6)\) arithmetic operations. It combines the certificate recursions in {[}7{]} with geometrically spaced bids and a shortest path through the available budgets. It supplies an explicit algorithm of the sharp worst order relative to the adaptive benchmark by Theorem 1d. We do not claim that \(e\) is sharp.
+
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inspection/scripts/scheme.py}{finite checks} compare 588,256 labeled assignments and test probability ties separately. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inspection/scripts/exact_interval.py}{exact test} uses a subset recursion to optimize all positions in 351 instances, checking 19,750 initial sets excluding the special test. Independent \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inspection/scripts/order.py}{unit-cost checks} verify the simpler construction against 5,034 exact optima. These tests check the implementations and specific inequalities. The polynomial bounds and hardness claim rest on the proofs.
+
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inspection/challenge.pdf}{independent checks} separate the time and price calculations from the proof about probability rounding. A short \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inspection/coupons.pdf}{applications note} studies a different problem posed by Brody et al.~{[}9, Section 6{]}. In finite coupon collection we give a reduction from computing the permanent of a binary matrix to selecting the last die of an optimal order. Its approximation result uses the same method as Theorem 1e for a fixed number of colors. The note can be read separately.
 
 \section{Comparison with disjoint parallel lines}\label{comparison-with-disjoint-parallel-lines}
 
@@ -647,6 +699,27 @@ For the lower examples, the factorial argument is compared with a backward gener
 
 For Theorem 1b the audit tests 6,791 rational branch configurations and 221,184 assignments across 106 settings, with 95,489 failure-certificate checks. Reduced degree thresholds permit mixed frontiers on small examples. The recurrence was also evaluated with high-precision arithmetic on 40 compressed trees at lengths through 1,024. These last calculations test the numerical recursion, with no claim to exhaust the full trees.
 
+For Theorem 1c, optimal policy comparisons use 804 tree and probability settings with 94,952 assignments. A separate rational verification checks 111,240 branch events on 12,836 assignments and compares 340 weighted cluster probabilities. Ignoring the change of law alters 186 of these results.
+
+For Theorem 1d the proof audit checks 19,218 partitions and 434,840 individual group completions. A separate \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inspection/evidence/census.json}{fair-bit census} covers 10,551 shapes through 11 leaves. It flattens consecutive equal gates and identifies isomorphic child orders, relabelings and whole-formula duals. For each shape, a recursion on residual expressions optimizes adaptive cost. A recursion on disclosed subsets minimizes fixed cost. An independent algorithm based on labeled truth tables checks both optima on all shapes through seven leaves and every maximizer at eight through eleven. It visits 445,457 adaptive states on 148 shapes. It also checks every permutation through six leaves.
+
+\begin{longtable}[]{@{}rrrrrr@{}}
+\toprule\noalign{}
+Tests & Shapes & Maximum \(F/A\) & Tests & Shapes & Maximum \(F/A\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+4 & 5 & \(25/21\) & 8 & 261 & \(513/367\) \\
+5 & 12 & \(53/43\) & 9 & 766 & \(1299/887\) \\
+6 & 33 & \(17/13\) & 10 & 2,312 & \(2711/1779\) \\
+7 & 90 & \(253/183\) & 11 & 7,068 & \(193/123\) \\
+\end{longtable}
+
+With 11 leaves the unique maximizing shape under these equivalences is \[
+(x_0 x_1 x_2)\ \lor\ x_3(x_4\lor x_5\lor x_6)\ \lor\ x_7(x_8\lor x_9\lor x_{10}),
+\] where juxtaposition denotes AND. The optimal costs are \(A=3567/1024\) and \(F=5597/1024\). Of \(11!\) orders, 3,456 attain the fixed optimum. One is \((3,4,5,7,8,0,9,1,2,6,10)\). The table concerns finite instances and does not estimate the asymptotic leading constant.
+
 For Theorem 3 the code expands nine toy designs into 852 terms altogether, exhausts 19,968 complete inputs and checks 1,228,800 triples of control, data and observed data labels. Another test compares 2,022,144 row masks with inclusion-exclusion counts and verifies 1,917 bounds on coverage. These tests check the logical steps on small instances. The simultaneous property over every prefix follows from the probabilistic proof for sufficiently large sizes. No small design is claimed to have that property.
 
 For Theorem 4 the replay enumerates the 166 nonconstant monotone functions of four bits. It checks 29,802 conditioned query histories, 13,602 likelihood bounds and 51,954 certificate cases. Five small constructions supply another 2,555,904 input and prefix cases. A separate scale test checks the exponent margins in the argument at large symbolic values. The conditional calculations are finite checks, independent of the asymptotic claim.
@@ -659,7 +732,7 @@ For Theorem 4b the code checks the certificate implication on 215,424 inputs wit
 
 \section{Limitations and review questions}\label{limitations-and-review-questions}
 
-The branching theorem leaves open whether the upper order survives more than one expected passing child or arbitrary monotone read-once structure. The most consequential review is to verify the conditional cluster argument and the compulsory failure count for trees with short side branches. The lower construction also depends critically on the no-skipping rule. A depth-first priority list allowed to skip every subtree already cut off by failures can follow the reachable-branch procedure used in (4). The fixed-prefix lower bound would then lose its justification.
+For general read-once formulas, the proposed bound depends on separating the passage costs by the count in the child, the first-entrance arguments in (7)--(10) of the supplement and the contraction in (13). The result gives no practical leading constant. In Theorem 1c the most consequential checks concern the likelihood comparison at stressed pass probabilities and the exponential sum over all successful paths before selecting the adaptive witness. The lower construction also depends critically on the no-skipping rule. A depth-first priority list allowed to skip every subtree already cut off by failures can follow the reachable-branch procedure used in (4). The fixed-prefix lower bound would then lose its justification.
 
 The monotone DNF construction uses a probabilistic existence argument. Theorems 4 and 4a count terms, as in the signed address construction of {[}1, Theorem 7{]}. Theorem 4b uses a separate occurrence budget. Its main bound allows up to \(n\) variables. At \(N=n\), requiring every label to be relevant forces disjoint terms. The proof conditions only on the early path queried by the adaptive strategy, leaving the other bits independent for the comparison of pass probabilities. Check that distinction when reviewing the use of fixed controls and marked terms. No efficient search for the simultaneous property or modest instance size is guaranteed.
 
@@ -682,6 +755,14 @@ The examples use designed probabilities and structures. They quantify a worst ca
   Russell Lyons and Yuval Peres. \href{https://rdlyons.pages.iu.edu/prbtree/book.pdf}{Probability on Trees and Networks}, corrected edition dated August 19, 2026. Theorem 5.24 and the finite-tree inequality (5.21).
 \item
   Endre Boros and Tonguc Unluyurt (2000). \href{https://doi.org/10.1007/978-1-4615-4567-5_3}{Sequential Testing of Series-Parallel Systems of Small Depth}. In \emph{Computing Tools for Modeling, Optimization and Simulation}, pp.~39--73.
+\item
+  Mads Anker Nielsen, Lars Rohwedder and Kevin Schewior (2025). \href{https://arxiv.org/abs/2507.05877v2}{Non-Adaptive Evaluation of k-of-n Functions. Tight Gap and a Unit-Cost PTAS}. Theorem 2, Sections 4 and 5.
+\item
+  Felix Happach, Lisa Hellerstein and Thomas Lidbetter. \href{https://arxiv.org/abs/2004.05954v4}{A General Framework for Approximating Min Sum Ordering Problems}. See Theorem 11 of the preprint and the \href{https://doi.org/10.1287/ijoc.2021.1124}{journal record}.
+\item
+  René Sitters (2014). \href{https://arxiv.org/abs/1307.4289v3}{Polynomial time approximation schemes for the traveling repairman and other minimum latency problems}. Sections 2 and 3.
+\item
+  Evan J. R. Brody, Haya Diwan, Lisa Hellerstein and Thomas Lidbetter (2026). \href{https://arxiv.org/abs/2609.36508v1}{On Extensions of the Unanimous Vote Problem}. Sections 5 and 6.
 \end{enumerate}
 
 \end{document}

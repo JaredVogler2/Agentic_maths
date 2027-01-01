@@ -6,13 +6,13 @@
 
 *Jared Vogler research program · AI-assisted working paper · 1 January 2027*
 
-Matching all human point totals can conceal thousands of different votes. One rule for both panels requires a common tolerance of about 0.590%.
+Matching human summaries can conceal 300 to 918 differing choices among 1,530 comparisons in a 2026 legal reasoning benchmark under the stated constraints.
 
-[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Technical guide](METHODS.md) · [Vote-rule checks](arena/signature.py) · [Common tolerance](evidence/common.json)
+[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [JudgmentBench proof](judgment.pdf) · [Technical guide](METHODS.md) · [Vote-rule checks](arena/signature.py) · [Common tolerance](evidence/common.json)
 
 ## First questions for review
 
-Check the one-vote correction in equation (5), the shared rule and the scope of its tolerance. Test a frozen rule prospectively on new battles.
+Check the one-vote correction in equation (5), the shared rule and the JudgmentBench task-average constraints. Evaluate a frozen selector on new tasks.
 
 ## Study guide
 
@@ -24,6 +24,8 @@ These choices use hindsight. Exact score matching leaves the entire standard Bra
 
 Even two selectors with identical win, tie and loss counts on every pair can differ in disagreement with people by 10,636 on the 100K panel. Both match the human totals of wins, ties and losses for every candidate. With a different constraint, one vote-pattern rule for the seven shared judges on both panels, the best possible common tolerance on expected point totals is 0.589917%. These are separate optimizations.
 
+The [JudgmentBench supplement](JUDGMENT.md) tests a different setting with 1,530 lawyer preferences, eight machine judges and Claude Opus 4.6 outputs. **Recorded machine votes can reproduce both human recovery means exactly while differing on 60% of ballots.** Requiring all pooled profile-pair totals as well permits at most 24 of 30 unchanged task likelihoods. At 24, every even disagreement count from 300 to 918 is possible, and none outside that set. Preserving all 30 likelihoods plus the exact means requires at least 17 direct human overrides. At three-decimal precision the minimum falls to 16. These are retrospective choices among votes on three prompted profiles of one generator.
+
 ## Reproduce from the archive
 
 Use Python 3.11 or later in this directory. Python 3.12.14 was used. Neither command requires packages, network access or model calls.
@@ -33,15 +35,16 @@ python -B quickcheck.py
 python -B replay.py
 ~~~
 
-The first checks the 140K example against the distributed tables. The full run takes tens of seconds on a typical CPU. It verifies four complete disagreement intervals, two aggregate histogram certificates, nine vote-pattern optimizations including a common tolerance, the minimum panel sizes under all three vote rules, 32 blend optimizations, 16 sensitivity thresholds, and the historical MT-Bench proofs. See [the technical guide](METHODS.md) for optional source regeneration, figure rendering, integer programming and independent checks.
+The first checks the 140K example and the two JudgmentBench machine-only certificates. The full run takes tens of seconds on a typical CPU. It verifies four complete disagreement intervals, two aggregate histogram certificates, nine vote-pattern optimizations including a common tolerance, the minimum panel sizes under all three vote rules, 32 blend optimizations, 16 sensitivity thresholds, the JudgmentBench ranges and checks of all three supplementary theorems, and the historical MT-Bench proofs. See the [recorded replay](evidence/replay.txt) for expected output and [the technical guide](METHODS.md) for optional source regeneration, figure rendering, integer programming and independent checks.
 
 ## Where to look
 
 - [Modern audit](arena/checks.py), [finite-flow oracle](arena/flow.py) and [discrete endpoint proofs](arena/loss.py).
 - [All judge distances](evidence/arena_summary.csv), [fixed blend certificates](evidence/committee.json) and [evidence directory](evidence/).
+- [JudgmentBench certificates](evidence/jb_witness.csv), [exact range](judgment/sharp.py), [override calculations](judgment/solve.py), [alternate tests](judgment/retest.py) and [source converter](judgment/extract.py).
 - [Historical deletion and relabeling check](mt_check.py), [independent reconstruction](network.py) and [exact fitted-divergence bound](projection.py).
 
-The 2026 release supplies newer judges on earlier candidate answers. The separate 2023 MT-Bench application has real gaps in human coverage. Keep the scope of each experiment intact. See [source terms](SOURCES.md) before reusing the data.
+The 2026 Soft-Elo release supplies newer judges on earlier candidate answers. JudgmentBench expanded its panel in November 2026 on comparisons published in May. The separate 2023 MT-Bench application has real gaps in human coverage. Keep the scope of each experiment intact. See [source terms](SOURCES.md) before reusing the data.
 
 ## Editable materials
 

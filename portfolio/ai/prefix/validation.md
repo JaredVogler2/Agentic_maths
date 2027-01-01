@@ -6,7 +6,7 @@
 
 How much delay can a scheduler incur by refusing all repeated work when it retains only the last request path?
 
-The sharp worst ratio grows as 0.1835 times n and is computable from at most three integer triples. At equal depths the coefficient on the square-root scale lies between 0.17547 and 0.1875 asymptotically. Any fixed positive extra-work allowance bounds the ratio.
+The sharp worst ratio grows as 0.1835 times n and is computable from at most three integer triples. At equal depths the worst ratio divided by the square root of n has a sharp limit of about 0.1754765351. Any fixed positive extra-work allowance bounds the ratio.
 
 **Example.** Seven leaves split into groups of 4, 2 and 1 give total delay 210,032 at minimum work versus 110,039 unrestricted. The ratio 1.908705 approaches the sharp value 21/11 as the long tails grow.
 
@@ -14,7 +14,7 @@ The sharp worst ratio grows as 0.1835 times n and is computable from at most thr
 
 The 2026 Harvard Madsys release supplies two prefix traces. The primary experiment groups consecutive completions in eights. A second analysis uses arrival order. Requests in a group are treated as ready together and the retained prefix starts empty. The loss is measured in modeled block work and completion cost.
 
-All 215,307 partitions through size 40 were checked. Across 105,420 groups of eight in two 2026 traces, allowing 1% extra work cuts the number with a latency penalty from 21,880 to 2,433. Arrival ordering gives 21,769 to 2,367.
+Checks cover 215,307 partitions through size 40, 20 exact polynomial coefficients and 20,772 cut comparisons after pruning. Across 105,420 groups of eight in two 2026 traces, allowing 1% extra work cuts the number with a latency penalty from 21,880 to 2,433.
 
 This is a serial offline cost model with one retained path. The traces supply shapes. Actual queueing, multiple resident paths, decoding and device latency could change the operational effect.
 
@@ -41,8 +41,8 @@ The [manuscript](paper.md) and [editable LaTeX](paper.tex) accompany the PDF. To
 
 ## Open research questions
 
-1. **Try to disprove the result.** Derive the extreme integer triples without relying on the implementation. Compare the exact oracle with the exchange rule on the smallest trace group where the local rule stalls.
+1. **Try to disprove the result.** Check the three-triple reduction and the limiting coefficient for equal path lengths. Compare the exact solution with the exchange rule where local improvement stops early.
 2. **Check the contribution.** Read the [source ledger](SOURCES.md) and seek overlapping statements, assumptions or counterexamples in revisions and unpublished manuscripts. The literature screen was selective.
-3. **Develop the next test.** Hold a ready set and cache capacity fixed on a replay server. Compare total completion time, tail completion time and prefill work across minimum work, a fixed work allowance and a latency-first reference. Report arrivals separately.
+3. **Develop the next test.** Hold a ready set and cache capacity fixed on a replay server. Measure completion time, tail latency and prefill work under three work allowances. Analyze arrivals separately.
 
 [Research origin and AI use](AI_USE.md) · [Citation metadata](CITATION.cff) · [Series evidence guide](https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/EVIDENCE.md)

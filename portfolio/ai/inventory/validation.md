@@ -4,19 +4,19 @@
 
 ## Claim for review
 
-Can a single projected inventory target always match the best constant order when demand is lost at stockouts?
+Can the best projection lose to a constant order at every lead? How quickly does the gain from full adaptation shrink?
 
-The optimal projection costs 2.07146% more than the best constant order at lead one. A second fixed law separates them at every lead. At strict order kinks we derive the exponential rate of the gain from full adaptation.
+A fixed two-exponential mixture makes every projection target lose at every positive lead with integer costs. A family of sums gives the opposite sign. Theorem 7 gives the sharp rate of the improvement from full adaptation under explicit density assumptions.
 
-**Example.** Demand is 1, 2 or 6 with probabilities 1/6, 1/2 and 1/3. Holding costs 31 per unit and a lost sale costs 61. The best target is 2.5. The best constant order is 2.
+**Example.** At lead one, projection costs 2.07146% more on the first example. On the three-point law of Yuan, Guan and Jiang it saves 17.85429%. Both optimize over all real targets and constant orders. The best targets happen to coincide.
 
 ## Evidence and scope
 
-Constructed demand laws with exact costs. The first law uses demand 1, 2 or 6. The all-lead example uses 1, 2 or 66. Both comparisons use an empty start and permit real orders. Numerical parameter choices were exploratory.
+Constructed laws, empty start and nonnegative real orders. The first comparison uses demand 1, 2 or 6. Separate examples cover a fixed discrete law, smooth narrow peaks, a uniform component with exponential excess and two combinations of exponentials. The proofs distinguish optimal adaptation from a one-parameter projection.
 
-Checks include 254 polygons, 41,041 projection decisions, 585 dynamic-program starts, 42,880 varying-slope comparisons and 2,844 checks of the periodic projection. Three recursions agree on 15 short-lead bounds.
+Checks include 254 polygons, 3,520 survival coefficients, 536,064 lattice identities and 9,180 histories. The reanalysis uses 1,600 exact terms and 14,046 derivative transitions.
 
-The examples are designed. The threshold estimate needs a bounded integer walk with upward jumps of at most one. The broader rate assumes a strict interior kink and positive probability that demand falls below the order.
+Constructed demand laws. The retail interpretation is illustrative. The integer-cost mixture fills only 0.53% of mean demand and the cost difference is tiny. Prior work already proves general exponential convergence.
 
 ## Reproduce the calculations
 
@@ -39,8 +39,8 @@ The [manuscript](paper.md) and [editable LaTeX](paper.tex) accompany the PDF. To
 
 ## Open research questions
 
-1. **Try to disprove the result.** Reconstruct the one-period polygon certificate. Verify the two signs at reflection and the conditional history in the fixed-law bound. Test the finite-horizon supporting inequality at arbitrary real orders.
+1. **Try to disprove the result.** Recompute the relative error bound under exponential demand and the two-period residual inequality. In the tail example check both uniform estimates (T13) and (T14).
 2. **Check the contribution.** Read the [source ledger](SOURCES.md) and seek overlapping statements, assumptions or counterexamples in revisions and unpublished manuscripts. The literature screen was selective.
-3. **Develop the next test.** Check the latest full projection-policy working papers. Seek a fixed smooth density preserving the strict direction, or state what additional regularity rules it out. Distinguish the known queue equivalent from the two optimized policy gaps.
+3. **Develop the next test.** Compare the slopes in (Y3) and the matched cost reconstruction with Section 6 of Yuan, Guan and Jiang. Decide whether the inventory policy comparison or the rate question warrants a separate treatment, citing all shared proofs.
 
 [Research origin and AI use](AI_USE.md) · [Citation metadata](CITATION.cff) · [Series evidence guide](https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/EVIDENCE.md)

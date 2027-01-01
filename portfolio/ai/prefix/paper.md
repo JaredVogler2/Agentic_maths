@@ -2,7 +2,7 @@
 
 ## Abstract
 
-How much waiting can a serial scheduler avoid by permitting a little repeated work? We study a batch whose only reusable state is the last root-to-leaf path. Among minimum-work orders take the one with least total completion time. Its worst ratio to unrestricted minimum latency has an exact formula requiring at most three candidate integer triples. With $n$ requests this price is $(1-\sqrt{2/3})n+\sqrt{3/8}+O(1/n)$. Extremal instances need only three principal groups. If the shortest path has at least a fraction $\rho$ of the longest path and total work may exceed the minimum by a fraction $\delta$, the worst ratio has order $\min(n,\sqrt{n/\rho},1/\delta)$ for $0\le\delta\le1$, with a zero denominator interpreted as infinity. At equal heights and zero allowance, the limiting lower and upper ratios on the $\sqrt n$ scale lie between 0.17547 and 0.1875. A polynomial tree algorithm obtains the stated order. On 105,420 groups of eight requests from two 2026 traces, allowing 1% extra work reduces the count with a latency penalty from 21,880 to 2,433. Simple exchanges recover most of the available savings in these instances, with concrete local failures. These are offline path costs. Live serving adds queueing, hardware and memory effects.
+How much waiting can a serial scheduler avoid by permitting a little repeated work? We study a batch whose only reusable state is the last root-to-leaf path. Among minimum-work orders take the one with least total completion time. Its worst ratio to unrestricted minimum latency has an exact formula requiring at most three candidate integer triples. With $n$ requests this price is $(1-\sqrt{2/3})n+\sqrt{3/8}+O(1/n)$. Extremal instances need only three principal groups. If the shortest path has at least a fraction $\rho$ of the longest path and total work may exceed the minimum by a fraction $\delta$, the worst ratio has order $\min(n,\sqrt{n/\rho},1/\delta)$ for $0\le\delta\le1$, with a zero denominator interpreted as infinity. For equal heights and zero allowance the worst ratio divided by $\sqrt n$ converges to $2\sqrt[4]{3}/15\approx0.1754765$. Five groups attain this limit. A polynomial tree algorithm obtains the stated order. On 105,420 groups of eight requests from two 2026 traces, allowing 1% extra work reduces the count with a latency penalty from 21,880 to 2,433. Simple exchanges recover most of the available savings in these instances, with concrete local failures. These are offline path costs. Live serving adds queueing, hardware and memory effects.
 
 ## 1. A scheduling question shared by routing and inference
 
@@ -14,7 +14,7 @@ This question has a close routing analogue. Mark the $n$ customers on the leaves
 - Zheng et al. [4, Theorem 3.1] link offline depth-first ordering to maximal prefix reuse when the longest request fits. Qu et al. [5] study the interaction of scheduling and reclamation, including variations in latency at equal work. Their system includes features absent here.
 - Geometric tours are standard in minimum latency approximation [6]. Our algorithm allocates a **hard** extra-work budget across geometric targets. It works on selected paths of a tree with zero return cost.
 
-The results to check for priority are the exact finite supremum for the specific downward-time objective, the joint order in height spread and work slack, and the constructive guarantee. Merely finding an example where minimum work delays small jobs would be insufficient. The sources ledger distinguishes full texts from abstract screens.
+The results to check for priority are the exact finite supremum for the specific downward-time objective, the sharp equal-height limit, the joint order in height spread and work slack, and the constructive guarantee. Merely finding an example where minimum work delays small jobs would be insufficient. The sources ledger distinguishes full texts from abstract screens.
 
 ## 2. Normalization and the best contiguous order
 
@@ -162,7 +162,7 @@ $$
 \le 1+\frac{1+\sqrt{1+2n/\rho}}4. \tag{6}
 $$
 
-The last step maximizes the fraction at $x=\sqrt{\rho^2+2n\rho}$. At equal heights Section 4.4 improves this coefficient strictly.
+The last step maximizes the fraction at $x=\sqrt{\rho^2+2n\rho}$. Section 4.4 determines the sharp limiting coefficient at equal heights.
 
 For $\delta>0$, take the longest prefix of an unrestricted optimum finishing by $\delta W$. Append a depth-first order restricted to the remaining leaves. Its extra work is at most $W$. Each new tail completion is at most $(1+\delta)W$ while the corresponding order statistic in the unrestricted solution exceeded $\delta W$. Thus $O_\delta/O\le1+1/\delta$. Taking the best of the three bounds proves the right side of (5).
 
@@ -204,149 +204,60 @@ $$
 
 Now $\rho/s\le\max(\sqrt{\rho/n},32\delta)$ because the floor of a number at least one is at least half the number, and $s/n\le\sqrt{\rho/n}+1/n$. Dividing by $ns$ bounds $O/(ns)$ by $138M$. This gives (5) with room to spare. Rounding $p$ and then $d$ upward by arbitrarily small rational amounts while maintaining $d\le1$ and $d\ge2p$ preserves the strict work barrier and the height floor. Scaling then gives the same order with integer lengths.
 
-### 4.4 Equal path lengths force a smaller coefficient
+### 4.4 Equal heights and the sharp square-root coefficient
 
-Let $R_{n,\mathrm{eq}}$ denote the supremum of $D/O$ for equal positive leaf heights.
+Let $R_{n,\mathrm{eq}}$ be the supremum of $D/O$ when the leaf heights are equal and positive.
 
-**Equal-height bound.** One has
+**Theorem 3.** The limit and a separate finite bound are
 $$
-0.17547<\liminf_{n\to\infty} \frac{R_{n,\mathrm{eq}}}{\sqrt n}
-\le\limsup_{n\to\infty}\frac{R_{n,\mathrm{eq}}}{\sqrt n}\le\frac{3}{16}.
-$$
-In fact $R_{n,\mathrm{eq}}\le (3/16)\sqrt n+2n^{1/4}+5/2$ for every $n$. This makes the coefficient $1/(2\sqrt2)$ in (6) strictly too large at equal heights. Determining the sharp coefficient remains open. The upper bound uses a small exact integer certificate.
-
-**Cross-delay and imbalance.**
-
-Scale the common height to one. Write $x_v=n_v/n$ and $y_v=W_v/W$, including the entering edge in $W_v$. Both fractions are one at the root. Let $e_v$ be the entering edge length divided by $W$, with $e_{\mathrm{root}}=0$. Define
-$$
-s=\sum_{\{v,w\}\text{ siblings}}\left|x_v y_w-x_w y_v\right| .
-$$
-Expanding the minimum in (1) gives
-$$
-D=\frac n2\left(1+W(1-s)\right).
-$$
-Indeed the sum of the unsigned cross terms before subtracting absolute differences counts each edge against every leaf outside its subtree. This total is $nW-I=nW-n$ before normalization.
-
-Cut the tree horizontally at height $t\in(0,1)$ away from vertices. Split each crossing edge by inserting a unary vertex. This does not change $s,D,W$. Use the original child below each new vertex as a cut branch, so its entering edge is the part below the cut. The $k(t)$ branches partition all leaves. List their leaf fractions $x_i$ in nonincreasing order, with $y_i$ the work fractions counting only the parts below the cut. Then
-$$
-\sum_i x_i(x_i-y_i)\le s+1/W. \tag{P1}
-$$
-
-For the proof, for a parent $a$ and child $b$,
-$$
-x_b y_a-x_a y_b=x_b e_a+\sum_{c\ne b}(x_b y_c-x_c y_b),
-$$
-where $c$ ranges over the other children. Along the path to branch $i$,
-$$
-x_i(x_i-y_i)=
-\sum_{a\to b}\frac{x_i^2}{x_a x_b}(x_b y_a-x_a y_b).
-$$
-Sum over cut branches. For each parent-child pair the sum of the weights is at most $x_b/x_a\le1$, since $\sum_{i\subset b} x_i^2\le x_b^2$. Each sibling determinant can contribute positively on only one side and is charged at most its absolute value. The edge terms at parent $a$ contribute at most $e_a\sum_b x_b^2/x_a\le e_a x_a$. Their total is at most $\sum_a e_a x_a=I/(nW)=1/W$. This proves (P1).
-
-**When does the work enter small branches?**
-
-Put $\varepsilon=1/\sqrt W$ and call an edge small if its descendant leaf fraction is below $\varepsilon$. Otherwise call it large. There are at most $1/\varepsilon$ large edges across each cut. Thus the total length of large edges divided by $W$ is at most $1/(\varepsilon W)=\varepsilon$. Group all small edges into maximal subtrees, each beginning at the upper endpoint of the first small edge on a path. Use $t_j$ for the starting height of subtree $j$, $w_j$ for its total work divided by $W$, and
-$$
-\sigma=\sum_j w_j\ge1-\varepsilon,\qquad
-q(t)=\sum_{j:t_j>t} w_j .
-$$
-
-Two bounds connect this still-pending work to the cost of a schedule. First,
-$$
-\frac1{W^2}\int_0^1 k(t)^2\,dt
-\ge \sigma^2+\int_0^1\frac{q(t)^2}{(1-t)^2}\,dt . \tag{P2}
-$$
-Indeed let $k_j(t)$ count the branches of small subtree $j$ across the cut, zero before $t_j$. These functions are nondecreasing, since no leaf finishes before height one. For any pair $j,l$, apply the integral form of Chebyshev's sum inequality on $[\min(t_j,t_l),1]$ to get
-$$
-\int_0^1 k_j(t)k_l(t)\,dt\ge \frac{W^2 w_j w_l}{1-\min(t_j,t_l)} .
-$$
-Summing proves (P2) since $\int_0^a (1-t)^{-2}dt=1/(1-a)-1$ and $k\ge\sum_j k_j$.
-
-Second, at a cut assign each pending subtree to its containing cut branch. Call these total assigned fractions $p_i$, so $\sum_i p_i=q(t)$. On cut branches reached by large edges, $y_i-p_i$ counts only remaining large edges. Their combined contribution to $\sum x_i(y_i-p_i)$ is at most $\varepsilon$. On cut branches reached by small edges, $x_i<\varepsilon$, so that part of the sum is also at most $\varepsilon$. Consequently (P1) gives
-$$
-\sum_i(x_i-p_i/2)^2\le u^2+q(t)^2/4,
+\lim_{n\to\infty}\frac{R_{n,\mathrm{eq}}}{\sqrt n}
+=\frac{2\sqrt[4]{3}}{15}=0.17547653506033\ldots,
 \qquad
-u^2=s+1/W+2/\sqrt W . \tag{P3}
+R_{n,\mathrm{eq}}\le \frac{3}{16}\sqrt n+2n^{1/4}+\frac52.
 $$
 
-**A lower bound on unrestricted latency.**
+The equal-height coefficient in (6) is $1/(2\sqrt2)$, more than twice the sharp value. The theorem leaves the finite optimum at equal heights undetermined. The [equal-height supplement](HEIGHT.md) gives the full arguments. Here we explain the construction and the main obstacle in the upper bound.
 
-Every order must enter each cut branch at least once. At first entry all leaves there and in branches entered later are unfinished. Ignoring repeated entries bounds the latency cost per unit height below by $n\sum_i i x_i$, since the best order at this cut alone visits larger groups first.
+**Why five groups appear.** Scale the height to one. Fix decreasing positive proportions $x_i$ summing to one and write $R=\sum i x_i$. Group $i$ has $nx_i+O(1)$ leaves. After a shared entering edge of length $n^{-3}$, give $x_i\sqrt{2Rn}+O(1)$ leaves separate tails of length $1-n^{-3}$. The others share a path of length $1-2n^{-3}$ with terminal edges of length $n^{-3}$. Round the counts to integers preserving the total. A minimum-work order must finish one group before leaving it.
 
-For any integer $0\le a\le5$ put $B_a=\sum_{j=1}^a j^2$. Use (P3) and Cauchy–Schwarz to obtain
+The root terms in (1) alone give $D\ge n\sqrt{2Rn}(1-\sum x_i^2)/2-O(n)$. With repeated work, serve the shared paths in descending group size, then all the separate tails. The first phase contributes at most $nR+O(1)$ to total latency. The $\sqrt{2Rn}+O(1)$ separate tails contribute at most $nR+O(\sqrt n)$ including their wait through the first phase. Hence the leading coefficient is at least
 $$
-\begin{aligned}
-1+\sum_i\min(i-1,a)x_i
-&=1+a-\sum_{i=1}^a(a-i+1)x_i\\
-&\ge1+a-\frac{a q(t)+\sqrt{B_a(4u^2+q(t)^2)}}{2}.
-\end{aligned}
+\frac{1-\sum_i x_i^2}{2\sqrt{2R}}.
 $$
-Pad the cut by zeros if needed. Let $f(u,q)$ be the maximum of these six lower bounds. One leaf per branch can be charged its full excess rank $i-1$ instead of the truncated rank. This gains at least $k(k-1)/2-5k$ at a cut with $k=k(t)$. Integrating and using (P2), with $\sigma^2\ge 1-2/\sqrt W$, gives
+For fixed mean rank $R$, minimizing the sum of squares gives an affine sequence truncated at zero. Optimizing over $R$ gives five positive entries,
 $$
-O+\frac{11}2W+W^{3/2}
-\ge n\int_0^1 f(u,q(t))\,dt
-+\frac{W^2}2\left(1+\int_0^1\frac{q(t)^2}{(1-t)^2}\,dt\right).
+x_i=\frac15+(3-i)\frac{3-\sqrt3}{15},\quad 1\le i\le5.
 $$
+Their mean rank is $1+2\sqrt3/3$. Substitution gives the claimed limit from below.
 
-Divide by $\sqrt n W$ and change variables to $z=(1-t)\sqrt n/W$. The constant contribution $W/(2\sqrt n)$ becomes the integral of $1/(2z^2)$ from $\sqrt n/W$ to infinity. The right hand side after division therefore dominates
-$$
-J(u)=\int_0^\infty
-\min\left\{\frac1{2z^2},\
-\min_{0\le q\le1}\left[f(u,q)+\frac{q^2}{2z^2}\right]\right\}\,dz .
-$$
-The certificate below gives $J(u)\ge(8/3)(1-u^2)$ for $0\le u\le1$. For $u>1$ this is immediate.
+**Why a deeper hierarchy cannot improve it.** A late split can reduce the number of distinct branches an unrestricted tour must enter at an early cut. At equal heights it also leaves less length on which to place the work below that split. The proof keeps both effects.
 
-Using $D=n+n\sqrt W+(nW/2)(1-u^2)$ we conclude
+Consider terminal groups listed by first visit in a tour. Give each group a height $t_i$ where its parent splits. At any horizontal cut merge adjacent groups whose parents both split later. Every remaining boundary forces a change of cut branch between first visits. Write $x_i$ for these ordered masses. Define
 $$
-D\le n+n\sqrt W+\frac{3\sqrt n}{16}\left(O+\frac{11}2W+W^{3/2}\right).
+R'=\sum_i x_i\left(i-\sum_{j<i}\min(t_j,t_{j+1})\right),\qquad
+J'=1+\int_0^1\frac{(\sum_{t_i>t}x_i)^2}{(1-t)^2}\,dt.
 $$
-Directly from the rank bound, $O\ge n$ and $O\ge\frac12\int k(t)^2dt\ge W^2/2$. These give
+The first expression integrates the mean rank after merging. The second accounts for mass still awaiting a split. Section 2 of the supplement shows that for any such list
 $$
-\frac{n\sqrt W}O\le(2n)^{1/4},\quad
-\frac{\sqrt n W}O\le\sqrt2,\quad
-\frac{\sqrt n W^{3/2}}O\le 2^{3/4}n^{1/4},
+1-\sum_i x_i^2\le 2\sqrt{\kappa R'J'},\qquad \kappa=\frac{8\sqrt3}{225}.
 $$
-which imply the stated finite bound.
+This is sharp at the five entries above with all split heights zero.
 
-**An integer integral certificate.**
+On an arbitrary tree the fractions of leaves and work in a branch can differ. To relate them, the proof chooses a random set of splits closed under taking ancestors. The expected value of $1-\sum_i x_i^2$ then bounds $Q=2(D-n)/(nW)$ from above up to a vanishing error. A concavity argument after optimizing the spacing of the height levels lets us average the list inequality. Clipping ranks reserves a separate charge for the many small branches.
 
-For $z\ge1$ the integrand is exactly $1/(2z^2)$ as $f\ge1$. The tail contributes $1/2$. Split each of $u,z,q$ on $[0,1]$ into $d=256$ closed intervals. In each box use the right endpoints for $u,z$ and the right endpoint of $q$ in $f$, since these terms are nonincreasing. Use the left endpoint of $q$ in the positive penalty $q^2/(2z^2)$. This bounds the integrand below throughout the box. The target $(8/3)(1-u^2)$ uses the left endpoint of $u$.
-
-The integer certificate script uses only integers and exact fractions. Multiply all integrand bounds by $N=2^{24}$. For the interval with right endpoints $i/d,j/d$ for $u,q$, take the largest of the integers
+More precisely, put $\omega=W/\sqrt n$. On any sequence where $D/(O\sqrt n)$ stays bounded away from zero, Sections 3 and 4 of the supplement produce an integrated clipped rank $L\ge1$ and a work term $J\ge1$ such that
 $$
-(1+a)N-a j b-
-\left\lceil\sqrt{B_a(4i^2+j^2)b^2}\right\rceil,\qquad b=N/(2d),\quad 0\le a\le5.
+Q\le 2\sqrt{\kappa L J}+o(1),\qquad O/n\ge L+\omega^2 J/2-o(1).
 $$
-For each right endpoint $l/d$ of $z$, add $\lfloor N(j-1)^2/(2l^2)\rfloor$, take the minimum over $j$, and cap this by $\lfloor Nd^2/(2l^2)\rfloor$. Summing over $l$, dividing by $Nd$ and adding the tail gives a lower integral for each interval of $u$. The smallest margin over the target is $38721309/4294967296>0.009$, on the interval $[128/256,129/256]$.
-
-**A five-group lower bound.**
-
-For any fixed finite list of decreasing proportions $x_i>0$ summing to one, let $R=\sum i x_i$. Use one root branch of size $n_i=n x_i+O(1)$ per proportion. Give it $k_i=x_i\sqrt{2Rn}+O(1)$ separate heavy leaves, with the rest sharing a long common path. Specifically use an entering edge of length $n^{-3}$, heavy terminals of length $1-n^{-3}$, and a common cheap path of length $1-2n^{-3}$ followed by cheap terminals of length $n^{-3}$. All heights are one. Scaling gives integers. Each branch has work $k_i+O(1)$. The root terms in (1) alone give
-$$
-D\ge n\sqrt{2Rn}\sum_{i<j} x_i x_j-O(n).
-$$
-Serving all cheap groups in descending size and then all heavy leaves gives $O\le 2Rn+O(\sqrt n)$. Let $g$ be the fixed number of groups. The cheap requests in group $i$ finish by time $i+O(n^{-2})$, so their total completion time is at most $nR+O(1)$. The $K=\sqrt{2Rn}+O(1)$ heavy leaves begin the second phase at time at most $g+O(n^{-2})$. Each transition takes at most one. Their total completion time, including the wait during the cheap phase, is at most $K(g+O(n^{-2}))+K(K+1)/2=nR+O(\sqrt n)$. Hence the leading coefficient is at least
-$$
-\frac{1-\sum_i x_i^2}{2\sqrt{2\sum_i i x_i}} .
-$$
-Taking $(369,285,200,115,31)/1000$ makes this strictly larger than $0.17547$.
-
-**Optimization within this construction.**
-
-For $R>1$, the best coefficient in this family is about $0.1754765351$. For fixed $R$ minimize $\sum_i x_i^2$. Choose $k\ge2$ with $(k+1)/3\le R\le(k+2)/3$. Put $M=k(k^2-1)/12$ and $\gamma=((k+1)/2-R)/M$. The optimum is
-$$
-x_i=\max\{0,1/k+((k+1)/2-i)\gamma\}.
-$$
-Indeed $2/[k(k+1)]\le\gamma\le2/[k(k-1)]$, making the positive part supported within the first $k$ coordinates. The vector has sum one and mean rank $R$. In the quadratic expansion against any feasible alternative, the linear term is nonnegative because the affine expression before taking positive parts gives exactly zero linear term, and all changes on negative coordinates of that expression are nonnegative.
-
-Thus $\sum x_i^2=1/k+M\gamma^2$. The derivative of the resulting coefficient in $R$ has the sign of $2(k+1)\gamma-3M\gamma^2-1+1/k$. This expression decreases with $R$ on each interval. Its left endpoint value is $(-k^2+5k+2)/[k(k-1)]$, and its right endpoint agrees with the next interval's left value. The maximum therefore occurs at $k=5$ and $\gamma=(3-\sqrt3)/15$. This optimizes the stated lower family only. $\square$
+Here $\omega$ stays bounded by (6) and the bounds leading to it. The arithmetic-geometric mean inequality now gives the upper coefficient $\sqrt{\kappa/2}$. Section 5 of the supplement gives the finite estimate by a different calculation. $\square$
 
 ## 5. Attempts to falsify the bounds
 
-The equal-height argument was checked by a second integer calculation on a different grid of dimensions $224,320,288$, at scale $1,000,003$. Its smallest margin is $349261/40000120$. Rational tests on 672 generated trees compare 4,368 cut layers, including 1,115 with pending work, with 504 subset optima. A separate recurrence optimizes the cross count at each rank cost for sizes through 128. Its 11,017,632 state transitions recover the unrestricted prices from Theorem 1. These computational checks are internal to the study.
+For Theorem 3, exact rational interpolation checks all 20 Bernstein coefficients in the supplement. Separate tests include 274,625 evaluations of its adjacent-pair inequality, 1,300 ordered lists, 800 exact integrations of the auxiliary maximum and 20,772 cut comparisons after pruning 480 trees. Another 900 concavity tests enumerate all consecutive partitions of small instances, using 50-digit decimal square roots. These are internal checks of the proof.
 
+For the finite estimate a second integer calculation on a different grid of dimensions $224,320,288$, at scale $1,000,003$, gives smallest margin $349261/40000120$. Rational tests on 672 generated trees compare 4,368 cut layers, including 1,115 with pending work, with 504 subset optima. A separate recurrence optimizes the cross count at each rank cost for sizes through 128. Its 11,017,632 state transitions recover the unrestricted prices from Theorem 1.
 
-The numerical tests below are checks on the proofs. Their finite coverage cannot establish Theorems 1 and 2.
+The numerical tests have finite coverage. Further checks of Theorems 1 and 2 follow.
 
 1. Direct evaluation of (2) over 215,307 integer partitions, covering all $1\le n\le40$, agreed with the rounding rule. For 10,015 counts, including 15 around powers of ten up to $10^{120}$, we also checked the largest used increment against the smallest unused one by integer arithmetic.
 2. A separate numerical search covered all 11,464 labeled binary hierarchies for $2\le n\le7$, each with and without equal path lengths. It fixes service order $0,\ldots,n-1$, since all labelings are present. If a subtree starts a run at position $i$, its entering length receives coefficient $n-i$ in this order's latency. Normalize the resulting linear form to one. Maximize (1) with nonnegative lengths and an auxiliary variable per pair bounded by both products. Taking the maximum over labelings implements optimization over service permutations in the denominator. The 22,928 linear programs reproduced the unrestricted formula within $10^{-7}$. At equal heights the observed maxima were $1,1,1,31/29,11/10,29/26$ to that tolerance. These last values are numerical leads.
@@ -402,7 +313,7 @@ For example, row 19,930 in the supplied FreeInference geometry file has $W=312$ 
 
 A second reader compared the complete common block sequences up to the claimed split and the first differing ID, if present, on 6,483,396 pair occurrences across both clocks. The offline replay rebuilds all 219,626 group records and the exchange statistics. The backward solver independently reproduces 160 selected groups, including extreme ratios, worst local misses and a deterministic sample. For 19 of them all 40,320 orders were checked as well.
 
-Two questions could materially change the interpretation. First, can the upper and lower coefficients in Section 4.4 be brought together at equal heights? Second, after fixing the scheduling rule, does repeated work help under **causally available** batches on a modern engine? A prospective test should record waiting to form a batch, use distinct ready sessions, compare the same engine at the same memory cap, and report total prefill work, median and tail time to first token, and throughput. Vary the number of simultaneously retained paths. The proofs here require one, and their lower examples may disappear with a second.
+A theoretical next question is whether one can characterize the exact equal-height optimum at finite batch sizes. For the operational interpretation, does repeated work help under **causally available** batches on a modern engine after fixing the scheduling rule? A prospective test should record waiting to form a batch, use distinct ready sessions, compare the same engine at the same memory cap, and report total prefill work, median and tail time to first token, and throughput. Vary the number of simultaneously retained paths. The proofs here require one, and their lower examples may disappear with a second.
 
 ## References
 

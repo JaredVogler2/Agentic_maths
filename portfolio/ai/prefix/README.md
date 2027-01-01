@@ -6,19 +6,19 @@
 
 *Jared Vogler research program · AI-assisted working paper · 1 January 2027*
 
-A sharp latency ratio for minimum-work schedules. A 1% allowance cut the number of affected trace groups from 21,880 to 2,433.
+Minimum-work scheduling can inflate total completion time linearly in workload size. A 1% allowance cut the affected trace groups from 21,880 to 2,433.
 
-[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Full reproduction guide](REPLAY.md)
+[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Equal-height proof](height.pdf) · [Full reproduction guide](REPLAY.md)
 
 ## First questions for review
 
-Check the antichain reduction and the cut inequality in Section 4.4. Would an engine retaining several paths still benefit from revisiting a prefix?
+Check the unrestricted antichain reduction and the averaging step in the equal-height proof. Can the finite equal-height optimum also be characterized?
 
 ## Study guide
 
-How long can short requests wait if a serial scheduler avoids rebuilding every shared path? In the one-path model, the exact worst ratio grows linearly in batch size. It can be computed from at most three integer triples. Equal-length requests change the order to the square root of batch size. Any fixed percentage of permitted rework gives a constant bound.
+How long can short requests wait if a serial scheduler avoids rebuilding every shared path? In the one-path model, the exact worst ratio grows linearly in batch size. It can be computed from at most three integer triples. At equal path lengths, the worst ratio divided by the square root of batch size has the sharp limit $2\sqrt[4]{3}/15$, about **0.1754765351**. Five groups attain the limit. Any fixed percentage of permitted rework gives a constant bound.
 
-**Start with the seven-leaf example.** The best minimum-work latency is 210,032. The unrestricted latency is 110,039. The worked calculation checks all 5,040 orders.
+**Start with the seven-leaf example.** The best minimum-work latency is 210,032. The unrestricted latency is 110,039. The quick check enumerates all 5,040 orders. It also evaluates the five-group coefficient and verifies 20 positive polynomial coefficients by exact arithmetic.
 
 ```sh
 python -B quickcheck.py
@@ -34,13 +34,14 @@ Across 105,420 groups of eight from two 2026 prompt-block traces, 21,880 have a 
 ## Where to look
 
 - [Paper](paper.pdf) and [editable manuscript](paper.md) for the reductions, constructive guarantee and trace experiment.
+- [Equal-height proof](HEIGHT.md) for the sharp limit and a separate finite guarantee. See [the tests](equal_sharp.py) and [stored checks](evidence/equal_sharp.json).
 - [Validation sheet](validation.pdf) and [numerical evidence](evidence/) for the independent checks.
 - [Python counterpart](reference.py), [compiled oracle source](oracle.cpp) and [local policy](exchange.cpp) for implementations.
 - [Sources and reuse terms](SOURCES.md) for the 2026 data, credit and the older delivery-routing literature.
 
-The most useful first review would attack the interpolation in Section 3.2 and check the closest deliveryman and bicriteria routing results for overlap.
+## Review questions
 
-At equal heights and zero slack, Section 4.4 bounds the leading coefficient between 0.17547 and 0.1875 on the square-root scale. See the [two integer certificates](REPLAY.md) and the [cut tests](evidence/equal_cuts.json). The exact coefficient remains open.
+The unrestricted formula depends on the interpolation in Section 3.2. For the equal-height limit, check how [the supplement](HEIGHT.md) uses the visit order to count delayed boundaries, then averages over random groups by changing the spacing between height levels. The optimal ratio at each finite batch size with equal heights remains open. The closest deliveryman and bicriteria routing results still need a full priority review.
 
 ## Editable materials
 

@@ -2,7 +2,7 @@
 
 ## Abstract
 
-A scheduler attempts to refresh a fixed fraction of a population each slot. The users belong to two classes with independent transmission successes and increasing costs of stale information. We prove geometric convergence of the deterministic class allocations under the Whittle rule for **every** pair of success probabilities strictly between zero and one, every positive class split and every capacity fraction strictly between zero and one. The allocation proof permits arbitrary interleavings of the two increasing score lists. A one-sided comparison tracks the less reliable class, whose failed transmissions can lose priority. A second, shorter contraction applies locally or from the start under an explicit condition. We give an example where that short contraction fails in the first block. For unbounded costs of at most polynomial growth, the long-run expected cost per user is within $O(N^{-1/2})$ of the average-capacity relaxation and within $O(e^{-cN})$ at an interior cut. A binomial lower bound makes the square-root order sharp against the relaxation. A synchronized example couples one class count to a binomial law to within $2^{-N/10}$ in total variation at every slot, giving a sharp transition profile as links improve. With perfect links synchronization can sustain a $5/126$ relative gap to a feasible optimum at every replication scale.
+A scheduler attempts to refresh a fixed fraction of a population each slot. The users belong to two classes with independent transmission successes and increasing costs of stale information. We prove geometric convergence of the deterministic class allocations under the Whittle rule for **every** pair of success probabilities strictly between zero and one, every positive class split and every capacity fraction strictly between zero and one. The allocation proof permits arbitrary interleavings of the two increasing score lists. A one-sided comparison tracks the less reliable class, whose failed transmissions can lose priority. A second, shorter contraction applies locally or from the start under an explicit condition. We give an example where that short contraction fails in the first block. For all sufficiently large populations, finite mean cost under always attempting each user separately suffices for the long-run expected cost per user to be within $O(N^{-1/2})$ of the average-capacity relaxation and within $O(e^{-cN})$ at an interior cut. This growth condition is necessary for any finite objective. For a fixed population with any number of classes and $M$ attempts, the $k$th largest index has all positive moments below $\min(k,M)$. This range is sharp. It gives finite Whittle cost when $M\ge2$. One attempt can fail even for two identical users. For exponential penalties of base $a_i>1$, the individual conditions $a_i(1-p_i)<1$ suffice even with one attempt. A binomial lower bound makes the square-root order sharp against the relaxation. A synchronized example couples one class count to a binomial law to within $2^{-N/10}$ in total variation at every slot, giving a sharp transition profile as links improve. With perfect links synchronization can sustain a $5/126$ relative gap to a feasible optimum at every replication scale.
 
 ## Research question
 
@@ -12,11 +12,11 @@ Tripathi and Modiano [1] derive the index for general age costs. Maatouk et al. 
 
 Gast, Gaujal and Yan [4,5] establish the role of global attraction and nonsingularity for finite-state bandits. Hong et al. [6] give exponential guarantees for a policy using two dynamic sets. Yuan, Hu and Jiang [7] use a continuous-age fluid equation. Niño-Mora [8] derives indices with random arrivals and summarizes earlier conditional optimality results. Avrachenkov, Borkar and Shah [9] assume a global attractor for a Lagrangian policy. The priority rule here is the unmodified Whittle rule with fixed per-slot capacity, countably many ages and synchronous transitions.
 
-The candidate contribution concerns how to prove global allocation convergence and control unbounded costs for this rule. The index, relaxation and general distinction between square-root and exponential rates have established precedents. Our literature search is selective.
+The candidate contribution concerns how to prove global allocation convergence and control unbounded costs for this rule. Tripathi and Modiano [1, Section V, equation (10)] already give the geometric summability condition for a single source. We study when that same condition suffices under a shared hard capacity. The index, relaxation and general distinction between square-root and exponential rates have established precedents. Our literature search is selective.
 
 ## Model and result
 
-There are $N\gamma_k$ users in class $k\in\{1,2\}$, where $\gamma_k>0$ and $\gamma_1+\gamma_2=1$. In each slot at most $N\alpha$ users are selected, with $0<\alpha<1$. The fractions are fixed as $N$ grows through admissible integer multiples. Each selected class-$k$ user succeeds independently with probability $p_k\in(0,1)$. Age $n$ incurs cost $f_k(n)$ before the decision. At the next slot a successful user's age is one, and every other age increases by one. Actions use current and past information. The functions on positive integers are nonnegative, strictly increasing, unbounded and bounded above by a polynomial. Start from age one or any fixed finite ages.
+There are $N\gamma_k$ users in class $k\in\{1,2\}$, where $\gamma_k>0$ and $\gamma_1+\gamma_2=1$. In each slot at most $N\alpha$ users are selected, with $0<\alpha<1$. The fractions are fixed as $N$ grows through admissible integer multiples. Each selected class-$k$ user succeeds with probability $p_k\in(0,1)$, independently over users and slots. Age $n$ incurs cost $f_k(n)$ before the decision. At the next slot a successful user's age is one, and every other age increases by one. Actions use current ages and past information, with current transmission outcomes revealed only after selection. The cost functions on positive integers are finite, nonnegative, strictly increasing and unbounded. Start from age one or any fixed finite ages.
 
 Let $J_N(\pi)$ be the limsup, as the horizon tends to infinity, of expected total cost divided by horizon and population. Let $J_N^*$ denote its infimum over feasible policies. Define, suppressing the class label within a formula,
 $$
@@ -24,7 +24,11 @@ F(n)=\sum_{i=1}^n f(i),\qquad
 B(n)=p\sum_{j\ge0}(1-p)^j f(n+j),\qquad
 W(n)=p\{n B(n+1)-F(n)\}.
 $$
-Use $F(0)=0$. The Whittle rule fills capacity in descending order of $W_k(n)$, with class 1 winning equal scores and any tie rule within a cohort. For linear $f_k(n)=w_k n$,
+Use $F(0)=0$. Our cost bounds assume
+$$
+B_k(1)=p_k\sum_{j\ge1}(1-p_k)^{j-1} f_k(j)<\infty\qquad(k=1,2). \tag{U1}
+$$
+This is the mean cost under the geometric age law for a user attempted in every slot. It implies finiteness of every $B_k(n)$ and includes all polynomial costs. The Whittle rule fills capacity in descending order of $W_k(n)$, with class 1 winning equal scores and any tie rule within a cohort. For linear $f_k(n)=w_k n$,
 $$
 W_k(n)=w_k n\{1+p_k(n-1)/2\}.
 $$
@@ -55,12 +59,14 @@ $$
 Let $p=\min_i p_i$, $P=\max_i p_i$, $q=1-P$, $L=\max_i H_i$ and $\rho=1-q^L$. The integer $L$ is positive.
 
 1. In the deterministic fluid recursion obtained by replacing each cohort's successes by their conditional means, class attempt masses converge geometrically to $\mu$ from every initial age distribution. The convergence is uniform over initial distributions. Any fixed finite set of age tails converges geometrically as well. For this allocation conclusion one can replace the Whittle scores by any two strictly increasing unbounded lists and use the corresponding reference cut. For an explicit finite $K\ge L$, a recent positive allocation excess contracts by a factor at most $\rho$ every $K+L$ slots after a $2K$-slot transient.
-2. For the Whittle scores and costs above, with independent Bernoulli successes and fixed parameters,
+2. For the Whittle scores and costs satisfying (U1), with independent Bernoulli successes and fixed parameters, the following holds for **all sufficiently large admissible populations**.
 $$
 0\le J_N^*-J_{\mathrm{rel}}\le J_N(W)-J_{\mathrm{rel}}
 \le C N^{-1/2}.
 $$
-At an interior cut the last upper bound improves to $C e^{-cN}$ with $c>0$. Constants may depend on the fixed model.
+At an interior cut the last upper bound improves to $C e^{-cN}$ with $c>0$. Constants may depend on the fixed model. Time tends to infinity at each fixed $N$ before the population grows.
+
+**Population boundary.** If (U1) fails in either class, every policy has infinite cost at every admissible population. Under (U1), $J_N(W)$ is finite for every fixed $N$ with $N\alpha\ge2$. With a single attempt, even two identical users can have infinite optimal cost. The [cost supplement](TAILS.md) proves these statements and the full cost bound of Theorem 1.
 
 The order $N^{-1/2}$ cannot generally be improved for the gap to the relaxation, even for optimal feasible policies. The gap between Whittle and the hard-capacity optimum could be smaller.
 
@@ -100,7 +106,7 @@ g+V(n)=f(n)+\min\{V(n+1),\ \lambda+(1-p)V(n+1)\}.
 $$
 The difference of active and passive actions is $\lambda-pV(n+1)$. It is nonnegative below $h$ and nonpositive from $h$ on. A pivot action has zero difference. Define $d(n,a)\ge0$ as the excess of the chosen action over the minimum in (2).
 
-To justify a lower bound without any stability assumption on competing policies, cap $f$ at $f(R)$, retain $h,\lambda$, and recompute the same $g_R,V_R$. This bias is bounded for fixed $R$. The prescribed action still gives equality in its own recursion. For large $R$, $V_R$ is nondecreasing since $g_R\to g>f(h-1)$ when $h>1$ and the capped $B_R$ is nondecreasing. The largest possible one-step advantage from changing the action is bounded by the sign errors at $h-1$ and $h$, omitting $h-1$ when $h=1$. These errors vanish by pointwise convergence. Sum the resulting inequality over time and users, telescope the bounded bias, apply the capacity constraint and then let $R$ grow. As the actual cost dominates each capped cost, this proves $J_N^*\ge J_{\mathrm{rel}}$. For Whittle the uncapped equality will apply after a moment bound below.
+To justify a lower bound without any stability assumption on competing policies, cap $f$ at $f(R)$, retain $h,\lambda$, and recompute the same $g_R,V_R$. This bias is bounded for fixed $R$. The prescribed action still gives equality in its own recursion. For large $R$, $V_R$ is nondecreasing since $g_R\to g>f(h-1)$ when $h>1$ and the capped $B_R$ is nondecreasing. The largest possible one-step advantage from changing the action is bounded by the sign errors at $h-1$ and $h$, omitting $h-1$ when $h=1$. These errors vanish by pointwise convergence. Sum the resulting inequality over time and users, telescope the bounded bias, apply the capacity constraint and then let $R$ grow. As the actual cost dominates each capped cost, this proves $J_N^*\ge J_{\mathrm{rel}}$. For Whittle we use the uncapped equality at finite horizons. The nonnegative bias permits a one-sided upper bound even when its expectation grows with time.
 
 ## A comparison for the dynamics
 
@@ -163,7 +169,7 @@ a_1(t+1)\le q\,a_1(t)+P U_t\qquad(t\ge2K). \tag{6}
 $$
 Apply (5) at the next slot with the actual boundary $j,k$ from slot $t$.
 
-For the first candidate, take any $t\ge K$ and $j\ge1$. The mass now at age $j$ came from successes at slot $t-j$ and could have decreased since. Thus $X_{1,j}(t)\le p a_1(t-j)\le pU_t$. If $T_{1,j-1}(t)\ge a_1(t)$ then
+For the first candidate, take any $t\ge K$ and $1\le j\le K$ as ensured by the boundary estimate. The mass now at age $j$ came from successes at slot $t-j$ and could have decreased since. Thus $X_{1,j}(t)\le p a_1(t-j)\le pU_t$. If $T_{1,j-1}(t)\ge a_1(t)$ then
 $$
 T_{1,j}(t+1)=T_{1,j}(t)+X_{1,j}(t)-p a_1(t)
 \le(1-p)a_1(t)+p U_t.
@@ -311,7 +317,7 @@ Write $u=p_{\min}$. Choose a fixed integer $B_0$ so large that, uniformly in adm
 $$
 \Pr\{\operatorname{Bin}(B_0N\alpha,u)\le N\}\le u/2 .
 $$
-Such a choice follows from the binomial lower-tail bound once $B_0\alpha u>2$. Choose $a_0$ with both class scores at $a_0$ above all scores at ages up to $B_0$. Fix any user at age at least $a_0$. If it goes unselected for the next $B_0$ slots, all selected users have ages strictly above $B_0$ when selected. Each can then succeed at most once during this block. The total number of successes in a full-capacity block stochastically dominates the displayed binomial by coupling the independent attempt uniforms. Thus the probability of going unselected throughout is at most $u/2$, conditional on the starting history. If selected, the chance of failure on the first such attempt contributes at most $1-u$ to the probability of no reset. The combined chance of no reset throughout the block is at most $1-u/2$.
+For example $B_0\alpha u\ge\max\{2,8\ln(2/u)\}$ suffices by the binomial lower-tail estimate $\exp(-B_0N\alpha u/8)$. Choose $a_0$ with both class scores at $a_0$ above all scores at ages up to $B_0$. Fix any user at age at least $a_0$. If it goes unselected for the next $B_0$ slots, all selected users have ages strictly above $B_0$ when selected. Each can then succeed at most once during this block. The total number of successes in a full-capacity block stochastically dominates the displayed binomial by coupling the independent attempt uniforms. Thus the probability of going unselected throughout is at most $u/2$, conditional on the starting history. If selected, the chance of failure on the first such attempt contributes at most $1-u$ to the probability of no reset. The combined chance of no reset throughout the block is at most $1-u/2$.
 
 From age-one initialization, age at least $a_0+jB_0$ requires $j$ consecutive such blocks without a reset, by looking back $jB_0$ slots. This gives a geometric tail uniform in $N$ and time. Fixed other initial ages only require enlarging the starting bound for each $N$. More explicitly, on paths with a reset the same backward bound applies, and for any fixed $N$ the contribution of paths with no reset since initialization to any polynomial moment tends to zero by the block estimate. Thus long-time limsup moments of every fixed order are bounded uniformly in $N$.
 
@@ -328,7 +334,34 @@ $$
 \sum_k T^*_{k,H_k+1}
 =\sum_k(1-p_k)T^*_{k,H_k}<\alpha .
 $$
-This event is exponentially rare. The per-user average of $d(n,a)$ has a bounded long-time second moment by the polynomial growth of $V$, Jensen's inequality and the preceding age bound. Cauchy–Schwarz makes the contribution of the rare event exponentially small as well. Off the event, all decisions having positive loss involve a bounded set of ages and their losses are uniformly bounded. Summing (2) with the actual action losses, capacity is filled and the endpoint bias divided by the horizon vanishes in expectation. The resulting upper bounds on $J_N(W)-J_{\mathrm{rel}}$ prove Theorem 1.
+This event is exponentially rare. Off the event, every decision with positive loss involves a bounded age. Under the additional assumption of at most polynomial cost growth, the per-user average of $d(n,a)$ has a bounded long-time second moment by the polynomial growth of $V$, Jensen's inequality and the preceding age bound. Cauchy–Schwarz makes the contribution of the rare event exponentially small. In this special case the endpoint bias divided by the horizon vanishes in expectation.
+
+### Cost control at the summability boundary
+
+Here is the argument under (U1) alone. See the [cost supplement](TAILS.md) for the proofs. A user attempted in every slot has age stochastically no larger than under any policy. Its limiting geometric law makes (U1) necessary. For sufficiency, sum (2) over the actual actions. Since capacity is filled, the expected cost per user through horizon $T$ is $J_{\rm rel}$ plus the mean Bellman loss and the initial bias minus the expected final bias, the last two quantities divided by $NT$ after summing over users. Discard the nonpositive final contribution. Only idling can cause positive loss at large ages.
+
+Write $\beta_i=-\ln(1-p_i)$. Force one user's attempts to fail for $t$ slots and count its idle slots $U_t$. The probability of no reset under ordinary service is exactly
+$$
+(1-p_i)^t \mathbb E_{\rm force}\exp(\beta_i U_t).
+$$
+The same weighting works with an indicator of the next idle decision. In the forced process every late idle slot requires a full slate of users with high scores. Success resets their ages, limiting how many successes can occur on such slots. A binomial comparison gives $\mathbb E_{\rm force}\exp(2\max_i\beta_i\, U_t)\le C_\varepsilon e^{\varepsilon t}$ for arbitrarily small $\varepsilon>0$ at sufficiently large $N$, even with one other user forced.
+
+For modest scores, the no-reset estimate pays directly for an old user's idle loss. For a score exponential in age $n$, idling also requires $N\alpha$ competitors of ages at least a positive multiple of $n$. Apply the estimate to each competitor while retaining the original forced user. Together these bounds make the expected idle loss at a specified age exponentially small in that age. At the same time, above the fixed score in the preceding paragraph the loss at age $n$ is at most $C e^{\beta_i n}$ and the idle event has exponentially small probability in $N$. Splitting the sum over ages at a small multiple of $N$ gives an exponentially small total contribution from these high scores. The bounded-age error fraction supplies the remaining bound, proving the cost assertion of Theorem 1.
+
+For any fixed population with $M$ attempts and **any number of classes**, the supplement proves a sharp moment inequality. The $k$th largest score has every positive moment below $\min(k,M)$, uniformly over time. Even identical users can fail at the endpoint. For $M\ge2$ this gives finite expected average cost since every idle score has bounded mean. To see why a priority rule helps, subtract one possible increment from each user's log score before taking the sum of the $M$ largest positive excesses over a fixed threshold. The next adjusted sum cannot exceed the current unadjusted sum over the actual selections. This gives a bound on score growth in terms of selected failure probabilities. The constants can grow with the population.
+
+The same argument yields a sensor scheduling consequence for every fixed population. Take exponential penalties $b_i a_i^n$ with $b_i>0$ and $a_i>1$. Under the corresponding Whittle scores and any positive number of attempts per slot, expected slot costs are uniformly bounded exactly when $a_i(1-p_i)<1$ for each individual user. See (F6) of the [supplement](TAILS.md) for a refinement by score growth and for the implication to resetting error covariances under [Chang, Cao and Zheng's priority](https://arxiv.org/abs/2308.07127v2).
+
+### Two examples at the growth boundary
+
+For $p_1=1/2$, $p_2=3/4$ and $f_i(n)=(1-p_i)^{-n}/[(n+2)(n+3)]$, condition (U1) holds by telescoping. Under the always-attempt geometric law every cost moment above one diverges. With equal class fractions and $\alpha=2/3$, the cut $G=(3,0)$, $H=(3,1)$ has $\lambda=2$ and $\mu=(1/5,7/15)$. The gap to $J_{\rm rel}=269/300$ is exponentially small for large $N$.
+
+Now take two users, both with the first cost and reliability, and one attempt. Starting at age one at slot zero, the best expected total cost at slot $t$ is
+$$
+\frac13+\sum_{n=2}^{t+1}\frac{n-1}{(n+2)(n+3)}
+=\ln(t+1)+O(1).
+$$
+In the preceding $n-1$ slots, zero potential successes leave both users at age at least $n$, and one leaves at least one such user. Serving an oldest user attains every resulting age-tail bound, giving this sum. Thus every policy has infinite long-run cost despite (U1).
 
 ## Two boundaries and a direct interior check
 
@@ -427,11 +460,13 @@ A four-user enumeration covers 1,200 initial cases and 5,600 labelled outcomes, 
 
 For Proposition 3, direct serving matches the closed fluid recursion in 1,344 steps. For ten users we enumerate 12,800 state and time combinations and 72,779 aggregated transitions over five probability pairs. Twelve of the 25 count laws at slots zero through four differ from the auxiliary binomial. The largest distance is $211/16384$, within the bound of $1/2$. We also check 120 overload bounds and compute the binomial distances numerically at four populations through 100,000. A separate computation using both class probabilities checks 85,255 failure-count pairs and 80 additional profiles, including sequences with $p=1-1/m$. The small examples deliberately include overload, where treating the auxiliary law as exact would fail.
 
+The [cost supplement](TAILS.md) adds 1,020 exact Bellman identities and two direct reconstructions of forced-failure probabilities. The reconstructions agree with the actual process on 31,621 six-user and 29,858 four-user state masses. Dropping the correction for idle slots breaks the equality on 48 and 136 dates, respectively. Separate dynamic programs check 66 one-attempt horizons and 34,994 eligible two-attempt suffix inequalities.
+
 ## Limits and review priorities
 
 The proof uses opposite allocation errors in two classes, fixed per-slot capacity and fixed class tie precedence. It gives no general guarantee for three classes, varying capacities, correlated outages or dynamically changing priorities. The global block length can be large even for moderate reference thresholds if the score lists grow at very different speeds. Near perfect reliability the contraction factor deteriorates. Constants in the exponential bound can be poor near a cut boundary.
 
-A useful independent audit would check the direction of (5), the intact class-2 cohort used in (6), and the transfer from fixed-tolerance concentration to the short-block mean estimate. The square-root obstruction concerns the average-capacity relaxation. A lower bound of the same order relative to the optimal feasible scheduler would require a separate argument.
+A useful independent audit would check the direction of (5), the intact class-2 cohort used in (6), and the transfer from fixed-tolerance concentration to the short-block mean estimate. In the supplement the two key steps are the use of a second forced user in (U5) and the order of subtraction and maximization in (F2). The square-root obstruction concerns the average-capacity relaxation. A lower bound of the same order relative to the optimal feasible scheduler would require a separate argument.
 
 ## Appendix. Direct perturbation of the global block
 
@@ -473,7 +508,7 @@ Finally $\Pr(V_b>x)\le4K(3K+L)e^{-2Nx^2}$ by a union bound. Integrating and iter
 
 ## References
 
-1. Vishrant Tripathi and Eytan Modiano (2024). [A Whittle Index Approach to Minimizing Functions of Age of Information](https://arxiv.org/abs/1908.10438). See Theorem 8 of the manuscript. DOI 10.1109/TNET.2024.3452006.
+1. Vishrant Tripathi and Eytan Modiano (2024). [A Whittle Index Approach to Minimizing Functions of Age of Information](https://arxiv.org/abs/1908.10438). See Section V, equation (10) and Theorems 7–8 of the manuscript. DOI 10.1109/TNET.2024.3452006.
 2. Ali Maatouk, Saad Kriouile, Mohamad Assaad and Anthony Ephremides (2021). [On the Optimality of the Whittle’s Index Policy for Minimizing the Age of Information](https://arxiv.org/abs/2001.03096). See Assumption 1 of the manuscript. DOI 10.1109/TWC.2020.3032237.
 3. Saad Kriouile, Mohamad Assaad and Ali Maatouk (2022). [On the Global Optimality of Whittle’s Index Policy for Minimizing the Age of Information](https://arxiv.org/abs/2102.02528). See Assumption 1 and Proposition 7 of the manuscript. DOI 10.1109/TIT.2021.3121257.
 4. Nicolas Gast, Bruno Gaujal and Chen Yan (2023). [Exponential asymptotic optimality of Whittle index policy](https://doi.org/10.1007/s11134-023-09875-x). [Earlier manuscript, Theorem 3.2](https://arxiv.org/abs/2012.09064).

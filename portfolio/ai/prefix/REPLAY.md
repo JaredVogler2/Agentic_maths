@@ -9,13 +9,13 @@ python -B quickcheck.py
 python -B replay.py
 ```
 
-The first checks the seven-leaf example by exhaustive enumeration and prints finite bounds. The second also checks all partitions through size 40, the marginal inequalities at 10,015 sizes and 314 seeded trees under six budgets. It compiles [oracle.cpp](oracle.cpp) and [exchange.cpp](exchange.cpp), recalculates the full cost records and compares all seven fields per row. Expect 219,626 records, 160 independent backward solves and 19 complete eight-leaf enumerations. This took under a minute on the preparation machine. You can set `--compiler clang++` or use a compiler path in CXX.
+The first checks the seven-leaf example by exhaustive enumeration, prints finite bounds, evaluates the five-group coefficient (0.1754765351) and verifies all 20 positive Bernstein coefficients by exact interpolation. The second also checks all partitions through size 40, the marginal inequalities at 10,015 sizes and 314 seeded trees under six budgets. It compiles [oracle.cpp](oracle.cpp) and [exchange.cpp](exchange.cpp), recalculates the full cost records and compares all seven fields per row. Expect 219,626 records, 160 independent backward solves and 19 complete eight-leaf enumerations. Allow about two minutes on one CPU, depending on the machine. You can set `--compiler clang++` or use a compiler path in CXX.
 
 Without a compiler, `python -B replay.py --portable` recomputes the finite checks and the independent Python sample and verifies every archived geometry and cost stream against its digest and summary. It skips regenerating all compiled outputs and the full local policy comparison. The two modes state what they ran.
 
 ## What is stored
 
-The files in [evidence](evidence/) are line-oriented ASCII compressed with gzip, plus two JSON summaries. All digests inside the JSON files cover the uncompressed byte streams with LF endings. A row index is one-based in the combined eight- and twelve-job file. Within an order, positions are numbered from zero. Filenames starting with `start_` refer to stable sorting by arrival. The other files are in supplied completion order.
+The files in [evidence](evidence/) are line-oriented ASCII compressed with gzip, plus JSON summaries and proof checks. All digests inside the JSON files cover the uncompressed byte streams with LF endings. A row index is one-based in the combined eight- and twelve-job file. Within an order, positions are numbered from zero. Filenames starting with `start_` refer to stable sorting by arrival. The other files are in supplied completion order.
 
 - Each geometry row holds the job count, an interval overlap flag, a distinct positive session flag, one path length per job, then the lower triangle of pairwise common-prefix lengths by increasing row then column, excluding the diagonal. Units are archived blocks.
 - Each corresponding `_costs` row holds minimum work, best latency at minimum work, unrestricted optimum latency, least work achieving that optimum, best latency at 1% extra work, best latency at 5% extra work and latency in the given order.
@@ -54,9 +54,10 @@ The first two commands validate the two input SHA-256 digests and use binary sea
 
 ## Equal-height checks and the unrestricted comparison
 
-These four Python programs are included in both replay modes. They require only the standard library.
+These five Python programs are included in both replay modes. They require only the standard library.
 
-- [Integer bound](equal_integer.py) recomputes the 256-cubed lower integral in Section 4.4 using exact integer arithmetic. Its smallest margin exceeds 0.009. See the [certificate summary](evidence/equal_integer.json).
+- [Sharp limit](equal_sharp.py) uses exact rational arithmetic for the 20 polynomial coefficients in Section 2 of [the supplement](HEIGHT.md). It tests 274,625 adjacent pairs, 1,300 lists, 800 integrals and 480 trees. It also tests concavity 900 times by enumerating all consecutive partitions of small instances. The last comparison uses 50-digit decimal square roots with absolute tolerance `1e-40`. See [results](evidence/equal_sharp.json). To run these checks alone use `python -B equal_sharp.py`.
+- [Integer bound](equal_integer.py) recomputes the 256-cubed lower integral for the separate finite bound in Section 5 of the supplement using exact integer arithmetic. Its smallest margin exceeds 0.009. See the [certificate summary](evidence/equal_integer.json).
 - [Alternative grid](equal_grid.py) checks the same grid and a second grid with different dimensions and precision. It verifies the lower witness and the sign change in the optimization. See [results](evidence/equal_grid.json).
 - [Cut test](equal_cuts.py) checks rational examples, including cases with pending work at the cut, and solves the small cases by subsets. See [results](evidence/equal_cuts.json).
 - [Composition recurrence](compositions.py) maximizes the cross count for each exact rank cost through size 128. It independently checks the value and ties of the unrestricted price. See [results](evidence/compositions.json).

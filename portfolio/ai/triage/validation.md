@@ -6,17 +6,17 @@
 
 Can a maintenance team infer urgent inspection coverage from two error scores, and how much does the number of digits matter?
 
-For five fitted models on four simulated cohorts, the sharp maximum number of missed urgent cases is 488 with no worse scores, 487 matching both to three decimals and 52 under exact real equality. Forecast and target lists stay fixed in each panel.
+On 510 urgent predictor–engine cases, the sharp maximum under two score ceilings is 488 with separate lists. Linking five forecasts to one life per engine permits exactly 11–401 misses, or 27–99 with true-life histograms by forecast quartile.
 
-**Example.** The five predictors miss 52 of 510 urgent predictor-engine cases. Giving true-life histograms by forecast quartile cuts the three-decimal maximum to 192. On FD003 the Transformer can miss nine with both displayed scores unchanged. Ten is impossible.
+**Example.** Five predictors miss 52 cases on the same 102 urgent simulated engines. On separate lists, matching both error scores to three decimals allows up to 487 misses. Exact equality as real numbers permits only 52.
 
 ## Evidence and scope
 
-The engineering benchmark uses simulated NASA C-MAPSS engines. A July 2026 forecast release supplies five predictors. The same 102 urgent engines enter five comparisons, giving 510 predictor–engine cases. The precision policies are counterfactual reporting scenarios.
+Simulated NASA C-MAPSS engines, a July 2026 release and five fitted predictors of remaining life. The 510 cases count 102 engines five times. A separate audit keeps the five forecasts on each engine linked. Precision policies are hypothetical.
 
-Forty reassignment witnesses pass at both forecast precisions. A dual certificate excludes the tenth miss. Exact equality gives a unique assignment of target values in 96 source checks. Synthetic pairs with identical error histograms miss zero versus 102.
+Checked 40 separate lists at both precisions. The linked ranges use 33 shared assignments and 296,015 price inequalities. A second implementation proves all three ranges unchanged with 0.01 extra on both ceilings.
 
-The three-decimal rule is hypothetical. Exact real equality is specific to these forecast lists. Five predictors share the same 102 urgent engines, with at most 15 cycles left and capacity rounded up to one fifth.
+The position match within cohorts has pipeline support but no engine IDs. The rule inspects the lowest fifth and uses 15 cycles as the urgency cutoff. These are simulations. Display policies are hypothetical.
 
 **Verification boundary.** The offline replay verifies the aggregate service comparisons, rounded witnesses and finite controls. To reproduce the original forecast pairing and the exact-equality result, run the separate pinned source checks in the [study guide](README.md). Source checks include 96 uniqueness comparisons.
 
@@ -41,8 +41,8 @@ The [manuscript](paper.md) and [editable LaTeX](paper.tex) accompany the PDF. To
 
 ## Open research questions
 
-1. **Try to disprove the result.** On FD003, verify one nine-miss reassignment and the certificate excluding a tenth. Check that a rounded report and exact equality are being treated as distinct constraints.
+1. **Try to disprove the result.** Check the alignment of all five forecasts in the source rows and the FD002 price certificates. Compare separate reassignments with a single assignment for each cohort.
 2. **Check the contribution.** Read the [source ledger](SOURCES.md) and seek overlapping statements, assumptions or counterexamples in revisions and unpublished manuscripts. The literature screen was selective.
-3. **Develop the next test.** Estimate missed urgent inspections on an independent fleet at a prespecified capacity. Evaluate direct service counts or coarsened tables against the cost of a missed intervention. Keep original unit-level records with the data owner.
+3. **Develop the next test.** Prespecify capacity and the urgent horizon on another fleet. Compare direct service counts with guarantees obtained from coarsened error reports. Keep individual records with their owner.
 
 [Research origin and AI use](AI_USE.md) · [Citation metadata](CITATION.cff) · [Series evidence guide](https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/EVIDENCE.md)

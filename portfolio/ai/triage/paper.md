@@ -2,7 +2,7 @@
 
 ## Abstract
 
-A maintenance team inspects the lowest fifth of predicted remaining lives, rounding capacity up. How many urgent engines can be missed while reproducing a published accuracy report? For five predictors on NASA's four simulated C-MAPSS cohorts, 52 of 510 predictor–engine cases with at most 15 cycles left were missed. Holding each forecast multiset fixed, the sharp maximum is 488 if both RMSE and a mean exponential score may improve, 487 if both must match to three decimals, and 52 if they must match as exact real numbers. Releasing true-life histograms by forecast quartile cuts the three-decimal maximum to 192. A rearrangement minimizes every common convex loss sum for any required omission count. We combine it with assignment bounds and an exact score identification test. The last result is specific to the fitted forecasts. On the same cohorts, two deliberately constructed assignments match the forecast and signed-error distributions, have zero bias and identical correlations above 0.91, yet one misses every urgent engine and the other misses none.
+A maintenance team inspects the lowest fifth of predicted remaining lives, rounding capacity up. How many urgent engines can be missed while reproducing a published accuracy report? For five predictors on NASA's four simulated C-MAPSS cohorts, 52 of 510 predictor–engine cases with at most 15 cycles left were missed. If each forecast list can be paired with targets separately, the sharp maximum is 488 if both RMSE and a mean exponential score may improve, 487 if both must match to three decimals, and 52 if they must match as exact real numbers. Releasing true-life histograms by forecast quartile cuts the three-decimal maximum to 192. If five forecasts on the same engine must share a life, the set of totals under the two score ceilings is exactly 11 through 401. Quartile histograms narrow it to 27 through 99. Even two linked models with identical inspection sets yield an NP-complete decision under RMSE ceilings. A rearrangement minimizes every common convex loss sum for any required omission count. We combine it with assignment bounds and an exact score identification test. The uniqueness under exact equality is specific to the fitted forecasts. On the same cohorts, two deliberately constructed assignments match the forecast and signed-error distributions, have zero bias and identical correlations above 0.91, yet one misses every urgent engine and the other misses none.
 
 ## A service question about remaining useful life
 
@@ -22,7 +22,7 @@ For fixed labels and a specified performance report, we seek the largest possibl
 
 Saxena, Goebel, Simon and Eklund described the C-MAPSS simulation and observed that equal aggregate error scores can mask different prediction patterns. They suggested measuring correlation as well. The constructions here preserve the full signed-error histogram and Pearson correlation. Gebraeel studies fleet ranking from sensor prognostics, with the aim of finding reliable units. Our service rule selects the smallest point forecasts.
 
-General relationships between surrogate losses and ranking arise in work by Calauzènes, Usunier and Gallinari. The decision-focused literature, including Mandi and coauthors and Liu and Grigas, studies how predictive losses relate to downstream optimization. Fraiman and Fraiman examine classification with a constrained positive rate. We take fitted predictions or their summaries as given and seek sharp limits on a fixed cohort. The exchange inequalities are classical. Our focus is the service constraint, the exact matching of error distributions on the public cohorts and the impact of score precision. The proofs use assignment duality and the classical transcendence of the exponential base.
+General relationships between surrogate losses and ranking arise in work by Calauzènes, Usunier and Gallinari. The decision-focused literature, including Mandi and coauthors and Liu and Grigas, studies how predictive losses relate to downstream optimization. Fraiman and Fraiman examine classification with a constrained positive rate. We take fitted predictions or their summaries as given and seek sharp limits on a fixed cohort. The exchange inequalities are classical. Our focus is the service constraint, the exact matching of error distributions on the public cohorts and the impact of score precision. The proofs use assignment duality and the classical transcendence of the exponential base. The linked analysis also relates the audit to matching under several budgets and gives a reduction with forecast-derived costs.
 
 ## Finite cohort and audit rule
 
@@ -230,7 +230,7 @@ For each base model and cohort, let the two ceilings be the observed squared-err
 | Transformer | 5 | 93 | 35 |
 | Total | 52 | 488 | 192 |
 
-Each predictor has 102 urgent cases. Totals count the same engines under five predictors and carry no independence assumption. In 14 of 20 model–cohort panels, a complete miss is feasible under the two original ceilings. After adding quartile histograms, the score ceilings no longer tighten the simple upper bound from the four urgent counts at this policy in any of the 20 panels. The four counts alone would certify the same maximum of 192. Under the opposite exponential convention the total maximum without quartile information is 489. Requiring both conventions and RMSE gives 488. The separate tuned Transformer has four actual misses, a maximum of 93 and a quartile-constrained maximum of 35.
+Each predictor has 102 urgent cases. Totals count the same engines under five predictors and carry no independence assumption. Until the linked analysis below we allow each model its own reassignment of lives. The maxima in this table refer to those separate information sets. In 14 of 20 model–cohort panels, a complete miss is feasible under the two original ceilings. After adding quartile histograms, the score ceilings no longer tighten the simple upper bound from the four urgent counts at this policy in any of the 20 panels. The four counts alone would certify the same maximum of 192. Under the opposite exponential convention the total maximum without quartile information is 489. Requiring both conventions and RMSE gives 488. The separate tuned Transformer has four actual misses, a maximum of 93 and a quartile-constrained maximum of 35.
 
 ![Left, minimum RMSE for a required miss count with a quarter-cycle selection margin and variable forecasts. Lines connect discrete counts. Right, archived omissions and sharp upper limits when forecasts and score ceilings are retained, with and without true-label quartile counts.](figures/triage.pdf)
 
@@ -250,9 +250,31 @@ The difference of one miss arises on FD003 for the base Transformer. At native p
 
 The last row already follows from exact equality of the exponential score on these panels. Integer synthetic assignments above demonstrate why such identification can fail for other forecast lists. The appendix proves the bounds and distinguishes exact equality from a finite-precision calculation.
 
-### Where the model comparison actually changes
+## One true life across all five predictors
 
-Under the main capacity and horizon, none of the five base predictors with strictly smaller RMSE and smaller $A_{13,10}$ than another has more misses in the same cohort. This negative result matters. Large compatible losses need not appear in measured performance.
+Assume the five prediction files preserve engine order within each cohort. This is supported by the source pipeline and matching sequences of true lives and operating regimes. There is no engine identifier in the forecast files. Under this assumption the archival rows permit a stronger requirement. Sort the engines by the first predictor and keep their ranks under all five. If the targets are hidden, how many cases can be missed when each row must receive the same remaining life for every model? A row outside three of the five service lists now contributes three misses if urgent.
+
+**Theorem 5.** Under this linkage, the two observed score ceilings on each predictor and cohort permit exactly the following totals across the 510 urgent predictor–engine cases.
+
+| Information in addition to the linked forecasts and life counts | Feasible totals |
+|:--|--:|
+| Two score ceilings per predictor and cohort | 11–401 |
+| Also urgent counts within each predictor's forecast quartiles | 27–101 |
+| Instead include the full life histogram within each such quartile | 27–99 |
+
+Every integer in each range occurs. The actual 52 lies in all three. These bounds also hold if both displayed scores must be no worse to three decimals. Requiring both displayed scores to be *equal* is a separate restriction. The upper bound of 487 earlier permits a different assignment for each predictor.
+
+The [linked forecast analysis](LINKED.md) gives the proof and the finite certificates. For a proposed set of urgent rows, a vector of nonnegative weights on the score ceilings and prices on label counts yields a necessary inequality. A recursion eliminates subsets that cannot satisfy the first inequality. Only 488 sets across all counts above the witnessed maxima survive that test. Additional prices exclude all of them. These 488 subsets are unrelated to the earlier total of 488 misses.
+
+A [second certificate check](GROUPS.md) permits both scores to worsen by as much as 0.01 for each predictor and cohort. The sets in Theorem 5 do not change, even allowing half a unit in the fourth decimal place around each forecast center. This check groups rows by their number of service omissions. Extra prices remove all but seven of 2,957 surviving sets, and a single predictor excludes those seven. Thus the same sets also hold for ceilings displayed to two decimals. Equality of displayed scores remains a different question.
+
+**Theorems 6 and 7.** With two rational predictors selecting the same fifth, deciding if both can miss every urgent case without increasing either RMSE is NP-complete. Even preserving exact quartile histograms and limiting ranking disagreements to a short unselected block permits hardness. On the other hand, if $d$ rows participate in ranking disagreements, testing at most $(n+1)(d+1)d!$ assignments suffices for convex score ceilings with no bin constraints or bins common to all predictors. The [proofs and restrictions](LINKED.md) distinguish ranking agreement from agreement on which engines to inspect.
+
+A [displacement bound](DISPLACEMENT.md) allows different bin memberships. With a maximum change of $w$ ranks relative to one predictor, $s$ distinct lives and $q$ common rank intervals, at most $(n+1)2^{(6s+2)qw}$ assignments suffice. With unbounded $s$, even disjoint exchanges of adjacent pairs outside the service set can give NP-completeness for two RMSE ceilings and one urgent engine.
+
+## Where the model comparison actually changes
+
+Returning to separate predictor reports, under the main capacity and horizon, none of the five base predictors with strictly smaller RMSE and smaller $A_{13,10}$ than another has more misses in the same cohort. This negative result matters. Large compatible losses need not appear in measured performance.
 
 For sensitivity we crossed horizons 15, 30 and 60 with capacities 10%, 20% and 30%, rounded up. Across that grid there are 315 model-pair comparisons ordered strictly by both metrics. Nine favor a predictor with more misses. For example, in FD004 at 30 cycles and 20% capacity, LightGBM has RMSE 19.318 and mean score 10.138 against LSTM's 21.341 and 25.692, yet misses 11 urgent cases versus nine. Three misses would be unavoidable in this setting. These comparisons reuse the same predictions and are descriptive.
 

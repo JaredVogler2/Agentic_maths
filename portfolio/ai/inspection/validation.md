@@ -4,19 +4,19 @@
 
 ## Claim for review
 
-How much can an inspector save by changing the next test after observing previous outcomes?
+How closely can a fixed inspection order approach its own optimum, and how much can an inspector save by adapting the order?
 
-For independent fair tests the worst ratio has order n / log² n on binary trees and n / log n on positive DNF. A budget of N literal occurrences alone gives order N (log log N)² / (log N)^(5/2).
+The largest fixed-to-adaptive cost ratio is of order n / log² n for read-once AND/OR formulas with independent unit-cost tests. With unequal costs a polynomial approximation scheme also covers symmetric functions. Exact optimization is NP-hard for one interval rule.
 
-**Example.** On a constructed tree of 20,840,446 tests, every fixed sheet costs more than 12,544 tests in expectation. Exploring only reachable branches costs fewer than 38, certifying a factor above 330.
+**Example.** One fair 11-test formula has exact optimal costs of 3,567 / 1,024 adaptive and 5,597 / 1,024 fixed. The ratio 193 / 123 is sharp at that size. In a constructed tree of 20,840,446 tests the ratio exceeds 330.
 
 ## Evidence and scope
 
-Explicit families, exhaustive small trees and probabilistic existence arguments. All unit-cost fair constructions have independent 50% outcomes. A fixed list pays for irrelevant tests until the system answer is determined.
+The worst-case construction has independent fair tests. A fixed list must pay for irrelevant tests through certification. The read-once bound permits distinct probabilities. The separate monotone DNF construction uses a probabilistic existence argument.
 
-Exact optimizers cover 380 tree models and 498 padded formulas. Other checks cover 95,489 failure certificates, 548,864 sparse-formula cases and 215,424 literal-budget cases.
+Exact optima for 10,551 fair shapes through 11 leaves. A separate solver checks 148 of them. The approximation tests cover 588,256 assignments. The complexity reduction matched 351 exact optimizations.
 
-Fixed sheets cannot skip tests before certification. The joint literal-budget theorem uses at most n variables. A sharp upper bound for general read-once formulas remains open here.
+A fixed order pays for every test through certification. The approximation targets the best fixed order and involves large polynomials. The hardness proof uses two count boundaries and unequal prices.
 
 ## Reproduce the calculations
 
@@ -39,8 +39,8 @@ The [manuscript](paper.md) and [editable LaTeX](paper.tex) accompany the PDF. To
 
 ## Open research questions
 
-1. **Try to disprove the result.** Check the conditional probability shift and the rare-term bound in Theorem 4. Then examine the event where the identity of a compulsory final test is uniform in the tree construction.
+1. **Try to disprove the result.** Verify first entry into a subtree, especially after a sibling was tested. Check the estimate by child counts in (11) and the contraction in (13) of the read-once supplement.
 2. **Check the contribution.** Read the [source ledger](SOURCES.md) and seek overlapping statements, assumptions or counterexamples in revisions and unpublished manuscripts. The literature screen was selective.
-3. **Develop the next test.** Compare with the exact definition of nonadaptive evaluation in the prior work. Check both term count and total literal count. A second project could allow skipping already irrelevant tests and quantify how much of the lower bound survives.
+3. **Develop the next test.** Compare prior definitions of nonadaptive evaluation. Quantify the effect of permitting irrelevant tests to be skipped. For shared controls distinguish term count from total literal count.
 
 [Research origin and AI use](AI_USE.md) · [Citation metadata](CITATION.cff) · [Series evidence guide](https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/EVIDENCE.md)

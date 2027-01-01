@@ -1,8 +1,9 @@
-"""Run the exact offline checks on both contraction arguments."""
+"""Run the exact offline checks on contraction, transient and cost bounds."""
 from pathlib import Path
 import json
 
 from scripts.checks import audit
+from scripts import ordered, tail_capacity, tail_controls, tail_law
 from scripts import transient, windows, window_controls as controls
 import quickcheck
 
@@ -52,6 +53,40 @@ def main():
     x,y,_ = controls.witness()
     assert extended["slow_drop_witness"]["first_slow_drop"] == [252,f"{x:.10f}",f"{y:.10f}"]
     print("PASS  Descending cohort and ascending tail calculations agree on the delayed loss of priority.")
+
+
+    checks = {}
+    for module in (tail_controls, tail_law, tail_capacity, ordered):
+        name = module.__name__.split(".")[-1]
+        record = module.controls()
+        assert record == json.loads((EVIDENCE / (name + ".json")).read_text(encoding="ascii"))
+        checks[name] = record
+    six = checks["tail_controls"]
+    print("PASS  Summability boundary", six["one_step_exact_identities"], "Bellman identities,",
+          six["score_growth_checks"], "score bounds,",
+          six["matched_direct_and_weighted_states"], "six-user state masses")
+    four = checks["tail_law"]
+    print("PASS  History-dependent ties", four["state_mass_equalities"], "four-user state masses,",
+          four["nonvacuous_binomial_comparisons"], "idle-tail bounds")
+    print("PASS  Omitting the idle correction fails on",
+          six["dates_naive_no_skip_formula_fails"], "six-user dates and",
+          four["dates_skip_correction_essential"], "four-user dates")
+    moments = checks["ordered"]
+    print("PASS  Ordered moments", moments["algebra"]["priority_sets"], "one-slot cases,",
+          moments["three_classes"]["extreme_transitions"],"score transitions,",
+          moments["identical"]["tail_comparisons"],"tail inequalities")
+    from scripts import moment_checks
+    test=moment_checks.run()
+    assert test == json.loads((EVIDENCE/"moment_checks.json").read_text(encoding="ascii"))
+    print("PASS  Independent scores",test["states"]["comparisons"],"comparisons,",
+          sum(r["suffix_checks"] for r in test["tilted"]),"suffixes,",
+          test["exponential"]["equation_checks"],"exponential scores")
+    one = checks["tail_capacity"]["one_attempt"]
+    two = checks["tail_capacity"]["two_attempts"]
+    print("PASS  One-attempt optimum", one["horizons"], "horizons,",
+          one["states_including_terminal"], "states including terminals")
+    print("PASS  Two attempts", two["state_dates"], "state dates,",
+          two["outcome_transitions"], "transitions,", two["suffix_checks"], "suffix checks")
 
 
 if __name__ == "__main__":

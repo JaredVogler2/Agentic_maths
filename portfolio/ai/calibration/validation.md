@@ -6,17 +6,17 @@
 
 Can an automated panel reproduce every model’s human point total yet disagree on thousands of individual comparisons?
 
-Counting weak votes as ties, matching all human scores takes at least two or three judges on the two Arena panels, choosing a judge separately per battle. Both minima are three when weak votes count as quarter preferences or full wins.
+Counting weak votes as ties, matching all human scores takes two or three judges on the two Arena panels, choosing per battle. On JudgmentBench, exact human recovery means and pooled scores allow at most 24 of 30 unchanged task likelihoods with machine votes alone.
 
-**Example.** On 18,927 battles the specified trio permits every disagreement count from 8,300 to 13,736 at an exact score match. A single rule on the seven shared judges’ votes needs 0.589917% tolerance across both panels, in expectation.
+**Example.** On 18,927 Arena battles the stated trio permits 8,300 to 13,736 disagreements at identical scores. On 1,530 JudgmentBench ballots, matching both means, every pooled pair histogram and 24 task likelihoods allows exactly 300 to 918 disagreements in steps of two.
 
 ## Evidence and scope
 
-The 2026 Soft-Elo release supplies judge assessments of earlier Arena comparisons. The 18,927 cases are a common-coverage subset. The MT-Bench application uses older records again. Assignment uses human results in hindsight.
+Soft-Elo (2026) scores earlier Arena outputs. The 18,927 battles form a common-coverage subset. JudgmentBench adds 1,530 lawyer choices on 2026 answers from three prompted profiles of one model. The May release was expanded to eight automatic judges in November. Selectors can use hindsight.
 
-Exact interval checks, 32 mixture solutions and 16 sensitivity boundaries. Separate checks of the common tolerance and tie histograms use all 17 original files.
+Exact interval checks, 32 blend optimizations and 16 sensitivity boundaries. Independent algorithms verify the minimum 17 direct overrides for all task likelihoods plus both exact JudgmentBench means, or 16 at printed precision.
 
-Selectors can use hindsight. The 2026 judge release uses earlier answers. Reproducing local histogram bounds requires the original files. No result ranks current systems.
+All selectors may use hindsight. Arena judges rated older answers. JudgmentBench uses 2026 outputs from three profiles of one generator. The results do not rank current systems. Rechecking local counts requires source files.
 
 **Verification boundary.** The offline checks start from supplied derived observations. Reconstructing them from the upstream releases is a separate operation. The [study guide](README.md) and [sources](SOURCES.md) specify the inputs and available controls.
 
@@ -29,7 +29,7 @@ python -B quickcheck.py
 python -B replay.py
 ```
 
-Compare the [short output](checks/quickcheck.txt) and [full output](checks/replay.txt). The project ran both in fresh copies and checked that the files were unchanged. Exact rational decisions, floating-point illustrations and proof arguments have distinct roles. A successful run tests the supplied instances and implementation. It cannot establish an unrestricted proof or novelty.
+Compare the [short output](checks/quickcheck.txt) and [full output](evidence/replay.txt). The project ran both in fresh copies and checked that the files were unchanged. Exact rational decisions, floating-point illustrations and proof arguments have distinct roles. A successful run tests the supplied instances and implementation. It cannot establish an unrestricted proof or novelty.
 
 On systems with GNU Coreutils, the following checks every file in the extracted directory against its recorded SHA-256 digest, apart from the manifest itself.
 
@@ -41,8 +41,8 @@ The [manuscript](paper.md) and [editable LaTeX](paper.tex) accompany the PDF. To
 
 ## Open research questions
 
-1. **Try to disprove the result.** Recompute the human totals and the two extreme witness flows. Change the weak-vote conversion and hold the overlap set fixed. Check the one-vote projection correction before applying the likelihood argument.
+1. **Try to disprove the result.** Reproduce the Arena total-score extremes and JudgmentBench integer certificates. Test the effect of requiring one more unchanged task likelihood.
 2. **Check the contribution.** Read the [source ledger](SOURCES.md) and seek overlapping statements, assumptions or counterexamples in revisions and unpublished manuscripts. The literature screen was selective.
-3. **Develop the next test.** Prespecify a judge router with no access to test human votes. Evaluate it prospectively on current models, including unjudged cases and subgroup disagreements. Compare both point totals and individual errors.
+3. **Develop the next test.** Freeze a selector before seeing human votes on a new panel. Report coverage, individual errors, point totals and disagreement by task. Test on answers from multiple current generators.
 
 [Research origin and AI use](AI_USE.md) · [Citation metadata](CITATION.cff) · [Series evidence guide](https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/EVIDENCE.md)

@@ -1,0 +1,136 @@
+{
+  "states": {
+    "comparisons": 26767,
+    "tied_cutoffs": 974,
+    "mark_patterns": 39650,
+    "omit_adjustment_failures": 198,
+    "invert_priority_failures": 12539
+  },
+  "tilted": [
+    {
+      "attempts": 1,
+      "steps": 12,
+      "states": 938,
+      "suffix_checks": 78,
+      "strict": 68,
+      "omit_success_penalty_failures": 68
+    },
+    {
+      "attempts": 2,
+      "steps": 12,
+      "states": 3025,
+      "suffix_checks": 78,
+      "strict": 68,
+      "omit_success_penalty_failures": 68
+    },
+    {
+      "attempts": 3,
+      "steps": 12,
+      "states": 3449,
+      "suffix_checks": 78,
+      "strict": 68,
+      "omit_success_penalty_failures": 68
+    }
+  ],
+  "endpoint": {
+    "endpoint_sum_per_slot_scaled_floor": {
+      "1": [
+        [
+          8,
+          319189
+        ],
+        [
+          16,
+          364274
+        ],
+        [
+          32,
+          405446
+        ],
+        [
+          64,
+          438071
+        ],
+        [
+          128,
+          461332
+        ]
+      ],
+      "2": [
+        [
+          8,
+          336130
+        ],
+        [
+          16,
+          414093
+        ],
+        [
+          32,
+          504396
+        ],
+        [
+          64,
+          583981
+        ],
+        [
+          128,
+          644084
+        ]
+      ],
+      "3": [
+        [
+          8,
+          277379
+        ],
+        [
+          16,
+          369402
+        ],
+        [
+          32,
+          492950
+        ],
+        [
+          64,
+          610364
+        ],
+        [
+          128,
+          703159
+        ]
+      ],
+      "4": [
+        [
+          8,
+          211708
+        ],
+        [
+          16,
+          305065
+        ],
+        [
+          32,
+          446244
+        ],
+        [
+          64,
+          589734
+        ],
+        [
+          128,
+          708011
+        ]
+      ]
+    },
+    "scale": 1000000
+  },
+  "exponential": {
+    "equation_checks": 2880,
+    "aggregate": "17/12",
+    "individual": [
+      "3/4",
+      "2/3"
+    ]
+  }
+}

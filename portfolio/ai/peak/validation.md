@@ -8,13 +8,13 @@ How many requests can a safe launch lose if a few outputs exceed their nominal l
 
 With at least two tokens per page, one extra token on any one job can cost asymptotically the square root of the batch size. The sharp bound assumes a synchronous launch, positive prompts, no sharing and individual cap feasibility.
 
-**Example.** At 16 tokens per page, a 100-job example loses eight admissions. For 32 jobs with one possible one-token overrun, a minimum prompt of 480 guarantees at most one deletion. At 479, all 32 single deletions can fail.
+**Example.** At 16 tokens per page, a 100-job example loses eight admissions. For 32 jobs with a possible one-token overrun on one job, the prompt thresholds guaranteeing at most one or two omissions are 480 and 224 respectively.
 
 ## Evidence and scope
 
 The FreeInference agent trace supplies request lengths. The experiment constructs simultaneous launches and imposes overruns. A separate finite example uses a 16-token page. The observed frequencies refer to the constructed batches.
 
-Tests cover 18,360 profiles, 6,270 threshold examples and 21,492 clipping runs. Moving the charge changed 1,202 of 5,946 simulated group outcomes. Deferring the largest prompt maximized the common extra tokens per survivor in 5,883 groups.
+Checks cover 18,360 profiles and 4,423 constructions for several omissions. At a floor of 223 all 496 pairs fail in one example. Moving the charge changed 1,202 of 5,946 simulated group outcomes.
 
 The 2026 groups use recorded lengths and artificial simultaneous launches. Shared prefixes, hybrid state, additional arrivals and measured forecasting errors could change the practical risk.
 
@@ -41,8 +41,8 @@ The [manuscript](paper.md) and [editable LaTeX](paper.tex) accompany the PDF. To
 
 ## Open research questions
 
-1. **Try to disprove the result.** Construct the 479-token boundary case and exhaust all single deferrals. Shift page charging one tick and repeat. Keep the memory convention explicit in the claim.
+1. **Try to disprove the result.** Try to fit the 223-token example after removing any pair. Compare the 224-token guarantee with the within-page exception. Shift the charge timing and repeat.
 2. **Check the contribution.** Read the [source ledger](SOURCES.md) and seek overlapping statements, assumptions or counterexamples in revisions and unpublished manuscripts. The literature screen was selective.
-3. **Develop the next test.** Fit the distribution of output prediction errors on a separate time period. Replay on a serving system with measured page lifetime, prefix sharing and subsequent admissions. Account for prediction and scheduling cost.
+3. **Develop the next test.** Measure output prediction errors on a separate time period. Replay with real page lifetimes, shared prefixes and subsequent admissions. Account for forecasting and scheduling costs.
 
 [Research origin and AI use](AI_USE.md) · [Citation metadata](CITATION.cff) · [Series evidence guide](https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/EVIDENCE.md)

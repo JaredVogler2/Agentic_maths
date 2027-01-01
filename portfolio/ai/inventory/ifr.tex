@@ -1,0 +1,165 @@
+% Editable working-paper edition. Compile twice with XeLaTeX, without shell escape.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[left=0.97in,right=0.97in,top=0.96in,bottom=0.96in,headheight=16pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Noto Serif}[Ligatures=TeX]
+\setsansfont{Noto Sans}[Ligatures=TeX]
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\setmathfont{Latin Modern Math}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{graphicx,adjustbox,xcolor}
+\usepackage{longtable,booktabs,array,calc,multirow}
+\usepackage{fancyhdr,lastpage,titlesec,needspace,enumitem}
+\usepackage{caption,placeins}
+\usepackage{xurl}
+\usepackage[unicode=true,breaklinks=true]{hyperref}
+\usepackage{bookmark}
+\usepackage{fvextra}
+\definecolor{Ink}{HTML}{172F42}
+\definecolor{Body}{HTML}{18232C}
+\definecolor{Note}{HTML}{4C6271}
+\definecolor{Accent}{HTML}{006961}
+\definecolor{Light}{HTML}{B3C8CD}
+\definecolor{Link}{HTML}{006475}
+\hypersetup{pdftitle={Dominance under a strictly increasing failure rate without an exponential upper tail},pdfauthor={Jared Vogler, research program lead},pdfsubject={AI-assisted working paper for independent review},colorlinks=true,urlcolor=Link,linkcolor=Link,citecolor=Link,bookmarksopen=true}
+\urlstyle{same}
+\providecommand{\tightlist}{\setlength{\itemsep}{1.3pt}\setlength{\parskip}{1pt}}
+\RenewDocumentEnvironment{verbatim}{}{\VerbatimEnvironment\begin{Verbatim}[fontsize=\footnotesize,breaklines]}{\end{Verbatim}}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>0.48\textheight 0.48\textheight\else\Gin@nat@height\fi}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\makeatother
+\captionsetup{labelfont={bf,sf,color=Accent},textfont={sf,small,color=Note},justification=raggedright,singlelinecheck=false}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt plus 0.8pt minus 0.7pt}
+\setlength{\emergencystretch}{2.6em}
+\setlength{\tabcolsep}{4.1pt}
+\setlength{\LTpre}{5pt}
+\setlength{\LTpost}{5pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.18}
+\AtBeginEnvironment{longtable}{\small\sffamily\color{Ink}\setlength{\parskip}{0pt}}
+\AtBeginEnvironment{figure}{\centering}
+\setlist{leftmargin=1.55em,itemsep=2.6pt,parsep=0pt,topsep=1pt}
+\setlist[itemize]{label=\textcolor{Accent}{\small\textbullet}}
+\setlist[enumerate]{font=\bfseries\sffamily\color{Accent}}
+\renewcommand{\baselinestretch}{1.055}
+\setcounter{secnumdepth}{-1}
+\titleformat{\section}{\sffamily\bfseries\color{Ink}\fontsize{14.2}{17.6}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{Accent}\fontsize{11.2}{14.2}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{Ink}\normalsize\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt plus 1pt minus 2pt}{3pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{1pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\postdisplaypenalty=300
+\allowdisplaybreaks[1]
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\microtext}{\sffamily\fontsize{8}{10}\selectfont}
+\fancyhead[L]{\microtext\bfseries\color{Accent}VOGLER\quad\textcolor{Light}{/}\quad\textcolor{Note}{Lost-sales inventory}}
+\fancyhead[R]{\microtext\color{Note}WORKING PAPER \quad\textbf{\textcolor{Accent}{15}}}
+\fancyfoot[L]{\microtext\color{Note}\href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/ai/inventory}{Study files}\quad\textcolor{Light}{/}\quad\href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/validation.pdf}{Validation sheet}\quad\textcolor{Light}{/}\quad For independent review}
+\fancyfoot[R]{\microtext\color{Note}1 January 2027\qquad\textcolor{Ink}{\textbf{\thepage}}\enspace/\enspace\pageref*{LastPage}}
+\raggedbottom
+\begin{document}
+\color{Body}
+\pdfbookmark[0]{Dominance under a strictly increasing failure rate without an exponential upper tail}{paper}
+{\color{Accent}\rule{\textwidth}{1.3pt}\par}
+\vspace{2pt}
+{\sffamily\bfseries\color{Accent}\fontsize{9.1}{11.4}\selectfont\addfontfeatures{LetterSpace=6}TECHNICAL SUPPLEMENT \quad / \quad INVENTORY CONTROL\par}
+\vspace{1.2pt}
+{\sffamily\bfseries\fontsize{23}{27.5}\selectfont\raggedright\color{Ink}Dominance under a strictly increasing failure rate without an exponential upper tail\par}
+\vspace{2pt}
+{\sffamily\color{Note}\fontsize{9.1}{12.25}\selectfont
+\textbf{\textcolor{Ink}{Jared Vogler}} initiated this research program and directed the AI-assisted work. OpenAI Codex developed the draft analysis, tests and text. The findings need independent review.\par}
+\vspace{-3pt}
+{\color{Light}\rule{\textwidth}{0.5pt}\par}
+\vspace{-5pt}
+This supplement uses the setting of the projection analysis. It gives a class of non-memoryless laws with a strict sign at every positive lead. The comparison concerns a matched target, and the price ratio plays no role in the sign.
+
+\href{https://arxiv.org/abs/2101.07519v4}{Van Jaarsveld and Arts, Section 4} give the exponential-demand comparison. The two-phase calculation below uses their policy and the general bias framework discussed there in Section 7.4. A sum of two exponentials and a random mixture of them can behave differently. See the mixture counterexample.
+
+\textbf{Theorem 12.} Let demand be the sum of two independent exponential random variables of means \(a\) and \(m\), with independent draws each period. Fix a constant order \(r\) with \[
+ 0<4a\le r\le m/4 .
+\] Set \(U=r+H(r)\). Then for all positive costs \(h,p\) and every positive integer lead \(L\), \[
+ C_{\rm COP}(r,L)>C_{\rm PIL}(U,L).
+\] The gain has order \(\Theta(s_L)\) in the notation of Theorem 8. If \(p/h=H'(r)\), the same order holds for the best constant order versus the infimum over all fixed projection targets by Theorem 7.
+
+The density \((e^{-x/m}-e^{-x/a})/(m-a)\) is smooth and positive for \(x>0\). Its failure rate \[
+ \frac{1-\exp[-(1/a-1/m)x]}{m-a\exp[-(1/a-1/m)x]}
+\] is strictly increasing, so no interval extending to infinity has an exponential residual distribution. We prove a sufficient condition for this family. No general claim about all increasing failure rates is made.
+
+\section{Proof}\label{proof}
+
+Scale quantities to make \(m=1\). Write \(H=H(r)\), \(c=1+a-r\), and use \(h=1\), \(p=H'(r)\) for now. As in (V7), the matched policy's excess cost at any other fixed prices scales in direct proportion to \(h+p\), by the mean order identity. All limits below take the horizon to infinity at fixed lead first.
+
+\subsection{Bias for two consecutive phases}\label{bias-for-two-consecutive-phases}
+
+Let \(\zeta\) be the unique solution of \[
+ (1-a\zeta)(1-\zeta)=e^{-r\zeta},\qquad \zeta>1/a,
+\] where the left side increases from zero and the right side decreases. Put \(\beta=a+1-1/\zeta\), \(\eta=-e^{-r\zeta}/\zeta\) and \(R=\mathbb E e^{-\zeta B}\). For the survival sum \(u\) and expected cost plus bias \(\mathcal A\) of (V8)--(V9), \[
+ 1+u(y)=\frac{y+\beta-\eta e^{-\zeta y}}c,\qquad
+ c\mathcal A'(x)=x-U-\eta(e^{-\zeta(x-r)}-R).
+\tag{I1}
+\] To verify this, integrate the proposed \(1+u(x-D)\) on \(D<x\) using the two exponential densities with signed coefficients \(-a/(1-a)\) and \(1/(1-a)\). For each mean \(j=a,1\), the coefficient \(j-\beta+\eta/(1-j\zeta)\) vanishes. The remaining term uses \[
+ \frac{-a/(1-a)}{1-a\zeta}+\frac{1/(1-a)}{1-\zeta}
+ = e^{r\zeta}.
+\] At \(x=y+r\) this gives the survival recursion for \(u\). Iterating it gives uniqueness among functions of at most linear growth, since survival to \(n\) has exponentially small probability at fixed \(y\) and the surviving stock is at most \(y+nr\). Use \(p=\mathbb E u(B)\) and the derivative formula before (V9) to get (I1).
+
+Write \(d_t=q_t-r\), \(R_t=\mathbb E[e^{-\zeta J_t}\mid\mathcal F_{t-L}]\) and \(f(d)=(e^{-\zeta d}-1+\zeta d)/\zeta\ge0\). Here \(\eta<0\). Integrate (I1) as in (V10) using \(\mathbb E[J_t+q_t\mid\mathcal F_{t-L}]=U\). For \(\Delta_n=C_n^{\rm PIL}-C_{\rm COP}\) this gives \[
+ c\Delta_n=-\tfrac12[d^2]_n+\eta[R_t f(d_t)-d_t(R_t-R)]_n+o_n(1)
+ \le-\tfrac12[d^2]_n+|\eta|\sqrt{[d^2]_n[(R_t-R)^2]_n}+o_n(1).
+\tag{I2}
+\] The stock bound at fixed lead after (V6) makes the terminal bias negligible.
+
+\subsection{Uniform comparison of stock forecasts}\label{uniform-comparison-of-stock-forecasts}
+
+Use \(B\) for stationary stock at order \(r\) and \(P\) for its kernel. Put \(G=P^L\mathrm{id}-H\), \(Q=\mathbb E G(B)^2\) and \(p_0=\Pr(D<r)\). Since demand dominates a mean-one exponential, \(B\) is dominated by its exponential-demand counterpart. Thus \(\pi_0=\Pr(B=0)\ge1-r\ge3/4\) and \[
+ U\le r+\frac{r^2}{2(1-r)}\le7r/6
+\] by the exponential example of Theorem 7. In particular \(|d_t|\le r\). Conditioning on the short phase gives \(\Pr(D<x)\ge (1-x/2)(x-a)\) for \(a<x\le r\), using \(1-e^{-v}\ge v(1-v/2)\) on the positive part of the remaining interval. Consequently \(p_0\ge0.65r\) and \(\Pr(D<r/2)\ge15r/64\). As in (V3), \(G(y)-G(0)\ge y p_0^L\). The mass at zero and the one-step lower bound on stock then yield \[
+ Q\ge\pi_0\mathbb E B^2 p_0^{2L}
+ \ge0.04r^3(0.65r)^{2L}.
+\tag{I3}
+\]
+
+Set \(g(y)=\mathbb E e^{-\zeta(y-D)^+}\). This function is 1-Lipschitz since the density is bounded by one and \(\int_0^y \zeta e^{-\zeta(y-x)}dx\le1\). By contrast, \(P\mathrm{id}\) has slope at least \(p_0\). Thus \(P\mathrm{id}/p_0\pm g(\cdot+r)\) are nondecreasing. Apply \(P^{L-1}\), which preserves monotonicity, and take independent copies of \(B\) to obtain \[
+ \|P^L(e^{-\zeta\,\cdot})(B)-R\|_2\le \sqrt Q/p_0 .
+\tag{I4}
+\]
+
+\subsection{A weighted estimate uniform in the lead}\label{a-weighted-estimate-uniform-in-the-lead}
+
+Couple the actual stock \(J_t\) and comparison \(B_t\) below a stationary stock \(W_t\) at constant order \(7r/6\) on common demands. Write \(\psi_*(t)=\mathbb E\exp(t(7r/6-D))\le e^{7rt/6}/(1+t)\). For \(\xi_*=7/(4r)\), \(\psi_*(\xi_*)\le e^{49/24}/8<1\), so \(\Pr(W_t>y)\le e^{-\xi_* y}\) for \(y\ge0\). Also \(\psi_*(1/4)<0.861\).
+
+Let \(\|X\|\) denote the square root of the limit of \([X^2]_n\) on a subsequence attaining the limsup cost and refined so the finitely many needed second moments converge. Their boundedness follows from the tail of \(W\). Put \[
+ A_t=J_t-B_t,\quad S_t^*=A_t+d_t,\quad
+ N=\|e^{W/8}S^*\|,\quad D_*=\|d\|.
+\] A discrepancy at the next update requires \(W_t+7r/6-D_t>0\), in which case the magnitude is at most \(|S_t^*|\) and \(W_{t+1}=W_t+7r/6-D_t\). Conditional expectation gives \[
+ \|e^{W/8}A\|\le\sqrt{0.861}\,N<0.928N
+\] whenever \(N>0\). By (V5), \(\sqrt Q\le D_*+0.928 N\).
+
+For the order term, condition at placement. As in (V4) the exponential moment of \(W_t\) at \(1/4\) is bounded conditionally by \(28/27+e^{W_{t-L}/4}(0.861)^L\). Split at \(W_{t-L}=3+0.55L\). Below that threshold use \(0.861 e^{0.55/4}<1\). On the complement integrate the tail using \(|d_t|\le r\). Thus \[
+ \mathbb E[e^{W_t/4}d_t^2]\le (28/27+e^{3/4})\mathbb E d_t^2+
+ \frac{28}{27}r^2 e^{-3\kappa}(0.861 e^{-0.55\kappa})^L,
+ \qquad \kappa=\frac{7}{4r}-\frac14 .
+\] The last term is at most \(0.0005^2Q\) by (I3). Indeed \(e^{-3\kappa}/r\) and \(e^{-0.55\kappa}/r^2\) are increasing on \(0<r\le1/4\) by differentiation. At \(r=1/4\), \((28/27)e^{-3\kappa}/(0.04 r)<0.0005^2\) and \(0.861 e^{-0.55\kappa}/(0.65r)^2<1\).
+
+Taking norms gives \(N\le0.928N+1.78 D_*+0.0005\sqrt Q\). With the bound on \(\sqrt Q\) this implies \(N\le25D_*\) and \(\sqrt Q\le25D_*\). In particular \(D_*>0\) by (I3). Subtract the forecast of \(e^{-\zeta B_t}\) from the actual forecast at placement. Condition first at \(t-1\) and use the Lipschitz bound on \(g\), since the previous available stocks differ by \(S_{t-1}^*\). Then use (I4) to get \[
+ \|R_t-R\|\le N+\sqrt Q/p_0
+ \le25(1+1/(0.65r))D_*.
+\] Finally \(|\eta|<a e^{-r/a}\le r e^{-4}/4\), so the second term of (I2) has limiting upper bound \[
+ \frac{25e^{-4}}4\big(1/4+1/0.65\big)D_*^2<0.21D_*^2.
+\] Thus \(c\limsup_n\Delta_n\le-0.29D_*^2<0\). Since \(D_*^2\ge Q/625\) and \(Q\asymp s_L\) by (V3), this also gives the lower order bound. The opposite order bound follows from (V2) and bounded density. Transfer prices as explained above. \(\square\)
+
+The rational checks and record verify the uniform numerical estimates and selected identities for the two-phase bias.
+
+\end{document}

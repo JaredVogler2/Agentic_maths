@@ -1,6 +1,6 @@
 # Reproduction guide
 
-The aggregate proof check runs offline. Reconstructing the local data-dependent bounds is separate. The separate source checks below require the Python packages pinned in [requirements.txt](requirements.txt) and an internet connection for retrieval. The optimization searches are optional and can find different equally valid witnesses.
+The aggregate proof check runs offline. Reconstructing the local data-dependent bounds is separate. The Arena and MT-Bench source checks require the Python packages pinned in [requirements.txt](requirements.txt). Online retrieval is optional. JudgmentBench uses only the standard library. The optimization searches are optional and can find different equally valid witnesses.
 
 ## Reconstruct from pinned public records
 
@@ -39,6 +39,32 @@ python -B arena/direct_raw.py /path/to/SoftElo
 ~~~
 
 The two original-data retests require a local copy of the pinned Soft-Elo files, including data and subsets. The histogram test can instead fetch them with the option `--fetch`. The [alternative script](arena/direct_raw.py) reads the 17 files, assembles each matched panel from published IDs, checks each orientation and accumulates price terms directly from the individual votes. It verifies the unconstrained, exact-match, combined and minimax calculations without using the aggregate CSV files or rebuilding a linear program. All tolerance comparisons refer to the distance between expected point totals and observed human totals. The expectation precedes the absolute value.
+
+## JudgmentBench reproduction
+
+Run the following in the study directory. The first four commands are part of the full offline replay. The last is an optional source comparison. None needs third-party Python packages or a model call.
+
+~~~sh
+python -B judgment/solve.py
+python -B judgment/retest.py
+python -B judgment/sharp.py
+python -B judgment/hardness.py
+python -B judgment/extract.py --fetch
+~~~
+
+The [converter](judgment/extract.py) reads about 14 MB of public annotations and metadata in memory. It verifies the [pinned digests](judgment/files.json), matches all 1,530 original-arm comparative assignments in nine files and checks a second key based on the actual options. It reproduces the nine comparative rates from the source Table 10. To reconstruct the two endpoint selections directly, it fills each pair's head-win quota by prioritizing human head wins for the minimum and human tail wins for the maximum. The resulting assignments have 300 and 918 disagreements. Finally it compares the derived counts to the archive. The source CSV files include unused comments. Keep the original files out of public derivatives. To verify offline with previously retrieved files, use `--source PATH` instead of `--fetch`. Supply the November files in the relative layout of the manifest plus the May metadata file as `prior_croissant.json` at the root of that tree. Adding `--emit NEW_DIRECTORY` writes only the three derived input tables to a new location.
+
+### Aggregate inputs
+
+- The [scores table](evidence/jb_scores.csv) contains 90 rows. Tasks are the integer suffixes of public task labels. The directed pairs IG, GE and EI count wins of G, E and I respectively. The n column counts comparisons for that pair. The other columns count head wins by evaluator.
+- The [support table](evidence/jb_support.csv) contains counts of forced positive and negative changes followed by optional positive and negative changes in that head count. These are the four numbers in equation (J2) of the [supplement](JUDGMENT.md). Task zero means pooling all ballots. Panel numbers encode bits in the order of the eight machine columns of the scores table, starting with value 1. Panel 255 includes all judges and panel 96 the original GPT pair. The remaining task-level panels exclude the two Claude judges (252), both GPTs (159), GPT-5.4 (223), GPT-5.4-mini (191) or both Gemini judges (243). The pooled rows also include all singletons and pairs.
+- The [graph census](evidence/jb_graph.json) reports anonymous evaluator-task block types and strongly connected components of the possible disagreement graph on actual outputs. The component vertex numbers are canonical local labels. The last entry of an arc is 1 for a forced reversal. Counts across components are aggregated. Rebuilding the census or validating the paired joins requires the original files.
+
+### Certificates and retests
+
+The [machine-only witnesses](evidence/jb_witness.csv) give changes in head counts by task and pair relative to the human record. The rows were found by searching for a small set of altered task score vectors, screening exact rank contributions and solving the remaining weighted sums. The upper bound on 24 unchanged likelihoods uses a separate argument in Theorem J1. The [endpoint proof](judgment/sharp.py) checks all 25 possible sixth changed tasks under the aggregate constraints. It computes outer bounds even allowing separated outcomes ranked by point totals. The two finite-fit certificates are then verified directly. A second run with `python -B judgment/sharp.py --alternate` requires finite fits, changes the task order and uses ballot recursion and midranks. Both give the same nine feasible tasks and 300–918 limits. The [solver](judgment/solve.py) also recomputes the [integer tables and witnesses](evidence/jb_solutions.json). The keys min_z and max_z record the common cyclic changes in ascending task order, or a single change for pooled comparisons. For each fixed change, the interval formula (J3) constructs underlying disagreement counts and identifies the choices to make among the supporting judges. Cost is minimized first. The fields minimum, maximum, step and gaps then give all attainable disagreement counts by removing any gaps from the indicated progression. The optional argument `--emit NEW_FILE` writes a new results JSON.
+
+The [alternate checks](judgment/retest.py) recover attainable changes directly by individual ballot steps, group equal denominators before searching rational sums, check two price bounds for the rounded mean and recalculate ranks by midranks. They enumerate all balanced subsets in the stored output components. They also exhaustively compare direct selection to the general cut formula on small graphs. The [complexity stress test](judgment/hardness.py) checks explicit small voting blocks and the arithmetic encoding of set systems without writing large padded ballots. All routines require assertions enabled.
 
 ## Optional searches
 

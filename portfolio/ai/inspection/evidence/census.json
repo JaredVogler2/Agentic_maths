@@ -1,0 +1,222 @@
+[
+  {
+    "n": 1,
+    "shapes": 1,
+    "max_ratio": "1",
+    "attaining_shapes": 1,
+    "representative": "x",
+    "adaptive": "1",
+    "fixed": "1",
+    "best_fixed_orders": 1,
+    "first_example_order_zero_based": [
+      0
+    ],
+    "truth_table_retests": 1,
+    "truth_recursion_states": 3
+  },
+  {
+    "n": 2,
+    "shapes": 1,
+    "max_ratio": "1",
+    "attaining_shapes": 1,
+    "representative": "(x|x)",
+    "adaptive": "3/2",
+    "fixed": "3/2",
+    "best_fixed_orders": 2,
+    "first_example_order_zero_based": [
+      0,
+      1
+    ],
+    "truth_table_retests": 1,
+    "truth_recursion_states": 8
+  },
+  {
+    "n": 3,
+    "shapes": 2,
+    "max_ratio": "1",
+    "attaining_shapes": 2,
+    "representative": "(x|x|x)",
+    "adaptive": "7/4",
+    "fixed": "7/4",
+    "best_fixed_orders": 6,
+    "first_example_order_zero_based": [
+      0,
+      1,
+      2
+    ],
+    "truth_table_retests": 2,
+    "truth_recursion_states": 46
+  },
+  {
+    "n": 4,
+    "shapes": 5,
+    "max_ratio": "25/21",
+    "attaining_shapes": 1,
+    "representative": "((x&x)|(x&x))",
+    "adaptive": "21/8",
+    "fixed": "25/8",
+    "best_fixed_orders": 24,
+    "first_example_order_zero_based": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "truth_table_retests": 5,
+    "truth_recursion_states": 351
+  },
+  {
+    "n": 5,
+    "shapes": 12,
+    "max_ratio": "53/43",
+    "attaining_shapes": 1,
+    "representative": "((x&x)|(x&(x|x)))",
+    "adaptive": "43/16",
+    "fixed": "53/16",
+    "best_fixed_orders": 12,
+    "first_example_order_zero_based": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "truth_table_retests": 12,
+    "truth_recursion_states": 2536
+  },
+  {
+    "n": 6,
+    "shapes": 33,
+    "max_ratio": "17/13",
+    "attaining_shapes": 2,
+    "representative": "((x&x&x)|(x&(x|x)))",
+    "adaptive": "91/32",
+    "fixed": "119/32",
+    "best_fixed_orders": 48,
+    "first_example_order_zero_based": [
+      0,
+      3,
+      4,
+      5,
+      1,
+      2
+    ],
+    "truth_table_retests": 33,
+    "truth_recursion_states": 21225
+  },
+  {
+    "n": 7,
+    "shapes": 90,
+    "max_ratio": "253/183",
+    "attaining_shapes": 1,
+    "representative": "((x&x&x)|(x&(x|x|x)))",
+    "adaptive": "183/64",
+    "fixed": "253/64",
+    "best_fixed_orders": 144,
+    "first_example_order_zero_based": [
+      0,
+      3,
+      4,
+      1,
+      2,
+      5,
+      6
+    ],
+    "truth_table_retests": 90,
+    "truth_recursion_states": 174620
+  },
+  {
+    "n": 8,
+    "shapes": 261,
+    "max_ratio": "513/367",
+    "attaining_shapes": 1,
+    "representative": "((x&x&x)|(x&(x|x|x|x)))",
+    "adaptive": "367/128",
+    "fixed": "513/128",
+    "best_fixed_orders": 576,
+    "first_example_order_zero_based": [
+      0,
+      3,
+      4,
+      1,
+      2,
+      5,
+      6,
+      7
+    ],
+    "truth_table_retests": 1,
+    "truth_recursion_states": 6489
+  },
+  {
+    "n": 9,
+    "shapes": 766,
+    "max_ratio": "1299/887",
+    "attaining_shapes": 1,
+    "representative": "((x&(x|x))|((x|x|x)&(x|(x&x))))",
+    "adaptive": "887/256",
+    "fixed": "1299/256",
+    "best_fixed_orders": 192,
+    "first_example_order_zero_based": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7,
+      8,
+      4,
+      5
+    ],
+    "truth_table_retests": 1,
+    "truth_recursion_states": 18479
+  },
+  {
+    "n": 10,
+    "shapes": 2312,
+    "max_ratio": "2711/1779",
+    "attaining_shapes": 1,
+    "representative": "((x&(x|x|x))|((x|(x&x))&(x|(x&x))))",
+    "adaptive": "1779/512",
+    "fixed": "2711/512",
+    "best_fixed_orders": 192,
+    "first_example_order_zero_based": [
+      0,
+      1,
+      2,
+      4,
+      7,
+      5,
+      6,
+      8,
+      9,
+      3
+    ],
+    "truth_table_retests": 1,
+    "truth_recursion_states": 56663
+  },
+  {
+    "n": 11,
+    "shapes": 7068,
+    "max_ratio": "193/123",
+    "attaining_shapes": 1,
+    "representative": "((x&x&x)|(x&(x|x|x))|(x&(x|x|x)))",
+    "adaptive": "3567/1024",
+    "fixed": "5597/1024",
+    "best_fixed_orders": 3456,
+    "first_example_order_zero_based": [
+      3,
+      4,
+      5,
+      7,
+      8,
+      0,
+      9,
+      1,
+      2,
+      6,
+      10
+    ],
+    "truth_table_retests": 1,
+    "truth_recursion_states": 165037
+  }
+]

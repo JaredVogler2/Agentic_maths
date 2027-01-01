@@ -6,19 +6,19 @@
 
 *Jared Vogler research program · AI-assisted working paper · 1 January 2027*
 
-Identical displayed error scores can be consistent with sharply different urgent inspection coverage.
+Given the same error ceilings, keeping all five forecasts linked to each engine cuts the worst total from 488 to 401 missed cases. Full quartile histograms cut it to 99.
 
-[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Original-precision verification](evidence/precision-source.txt)
+[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Linked forecast proof](linked.pdf) · [Second certificate](groups.pdf) · [Rank movement](displacement.pdf) · [Shared assignments](evidence/linked.json) · [Original-precision verification](evidence/precision-source.txt)
 
 ## First questions for review
 
-Check the FD003 assignment bound and the precision actually used to report scores. Would releasing the observed urgent count at the intended capacity answer the service question more directly?
+Check the common row order, the FD002 subset certificate and the distinction between an upper limit and equality. Recompute the capacity rule for an independently selected fleet.
 
 ## Study guide
 
 An inspection team has room for the lowest fifth of predicted remaining lives, rounded up. A simulated engine with at most 15 cycles left is urgent. What follows from a model's published error scores?
 
-**How many digits matter?** Five fitted predictors from a July 2026 release miss 52 of 510 urgent predictor–engine cases. The same 102 urgent engines appear under each model. Holding each forecast and target list fixed, we vary the assignment and compare reports for RMSE and mean asymmetric error on each model and cohort.
+**How many digits matter?** Five fitted predictors from a July 2026 release miss 52 of 510 urgent predictor–engine cases. The same 102 urgent engines appear under each model. First treating each model separately and holding each forecast and target list fixed, we vary the assignment and compare reports for RMSE and mean asymmetric error on each model and cohort.
 
 | Information retained | Maximum misses | With true-life histograms by forecast quartile |
 |:--|--:|--:|
@@ -27,6 +27,8 @@ An inspection team has room for the lowest fifth of predicted remaining lives, r
 | Both equal as exact real numbers | 52 | 52 |
 
 The three-decimal rule is a hypothetical disclosure. Each of the 40 reassignment witnesses also strictly improves both unrounded scores. The one-miss difference comes from the base Transformer on FD003. Exact equality identifies the true **values** paired with these fitted forecasts. That conclusion depends on the forecast lists and would be unwarranted from a numerical display.
+
+**One life per engine.** Linking the five forecasts on the same row changes the sharp set under score ceilings to 11–401. Adding urgent counts by forecast quartile gives 27–101. Full life histograms in those quartiles give 27–99. All intermediate totals are witnessed. The [linked analysis](LINKED.md) covers the score limits, a hardness result with two predictors and an algorithm for near agreement. A ceiling permits score improvements. It differs from matching an exact display.
 
 **Synthetic counterexample.** On the same NASA C-MAPSS cohorts, two deliberately constructed assignments have identical prediction and signed-error histograms. Both have zero bias and correlations above 0.91. One misses all 102 urgent engines and the other misses none. [The FD002 example](figures/coverage.pdf) shows where the lead changes when capacity varies with the service horizon. These are offline comparisons using known targets and simulated engines.
 
@@ -49,8 +51,9 @@ Verifying exact real-valued equality on the **fitted** predictions requires the 
     python -B scripts/extract.py
     python -B scripts/display.py --source
     python -B scripts/exact_scores.py
+    python -B scripts/source_linked.py
 
-The [extractor](scripts/extract.py) checks all 4,242 test forecasts. The display check verifies the same three-decimal reports and boundaries on native values. The exact-score check tests uniqueness on 24 fitted partitions, two forecast precisions and two score conventions. All 96 checks leave one assignment of target values per forecast list. No training code is run.
+The [extractor](scripts/extract.py) checks all 4,242 test forecasts. The display check verifies the same three-decimal reports and boundaries on native values. The exact-score check tests uniqueness on 24 fitted partitions, two forecast precisions and two score conventions. All 96 checks leave one assignment of target values per forecast list. The [linked source check](scripts/source_linked.py) tests all five base-model rank permutations in each cohort against the original forecasts and checks each synthetic list at full precision. No training code is run.
 
 To search for alternative witnesses and redraw the figures, supply unused output names. Both search procedures may take several minutes. The three-decimal search is heuristic and can return different candidates. A reader can certify the archived witnesses directly with replay.py.
 
@@ -64,10 +67,15 @@ To search for alternative witnesses and redraw the figures, supply unused output
 ## How to read the evidence
 
 * No raw NASA files, engine identifiers, sensor readings or training code are included. The capped life distributions are aggregate counts. Forecasts are independently sorted and stored as integer ten-thousandths of a cycle. The actual forecast-to-target mapping is omitted.
+* [Relative ranks and certificates](evidence/linked.json) use row order by the CNN-LSTM with dual attention. Ranks are zero-based. The [checker](scripts/linked.py) verifies 33 synthetic linked lists, integer prices and the bounds with [recorded counts](evidence/linked_check.json). The [order tests](scripts/link_order.py) check both complexity arguments on [small cases](evidence/link_order.json).
 * Each model's four service-count rows refer to the first 10%, next 10%, next 10% and remainder in forecast rank, with cumulative ceilings. The columns count cases whose capped true remaining lives are at most 15, 30 or 60. These rows are used only to reconstruct observed coverage. The quartile counts provide separate optional constraints for the sensitivity test.
 * Score budgets include an integer sum of squared errors and integer bias sum in the stored units, plus outward intervals for the sums of the two exponential conventions at scale 10 to the power 22. The [bounds](scripts/bounds.py) check score ceilings. The [loss calculations](scripts/metrics.py) support exact comparisons with rounding intervals.
 * The three-decimal witnesses list synthetic true-life values by increasing forecast rank. No actual forecast-to-engine assignment is included.
 * Prediction profiles and the new reassignment tests adapt [Hong Yan's 2026 code and run artifacts](https://doi.org/10.5281/zenodo.21330745) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original author did not participate in this audit.
+
+### Independent extensions
+
+The [second linked audit](GROUPS.md) and [grouped enumeration](scripts/linked_groups.py) recheck the three ranges even at +0.01 slack on both scores. The [source check](scripts/linked_native_audit.py) is optional and needs both original archives. The [displacement result](DISPLACEMENT.md) and [finite checks](scripts/displacement.py) consider adjacent reversals and the role of distinct life counts.
 
 ## Editable materials
 

@@ -2,7 +2,7 @@
 from pathlib import Path
 import sys
 import json
-from scripts import moving,cyclic
+from scripts import moving,cyclic,multi,cross,threshold_audit
 
 from quickcheck import main as quickcheck
 from scripts.checks import run
@@ -47,6 +47,8 @@ def main():
     compare("allowance.txt", extra)
     print(extra, end="")
     for name,observed in [('moving',moving.stress()),
+                          ('multi',multi.run()), ('cross',cross.run()),
+                          ('threshold_audit',threshold_audit.run()),
                           ('cyclic',dict(audit=cyclic.replay(),drop=cyclic.small_control()))]:
         compare(name+'.json',json.dumps(observed,indent=2,sort_keys=True)+'\n')
         print(name,'certificate and independent stress cases passed.')

@@ -2,7 +2,7 @@
 
 ## Abstract
 
-In a periodic-review lost-sales system, can one always tune a projected inventory-level policy to match a constant order? We give a negative answer. At lead time one, demand takes values $1,2,6$ with probabilities $1/6,1/2,1/3$. With unit holding and lost-sales costs $31$ and $61$, the unique best projection target is $5/2$, with average cost $266/3$. The unique best constant order is two, with cost approximately $86.86725$. The projection policy costs about $2.0715\%$ more. A two-state auxiliary variable yields a certificate over all real targets and extends to a family of three-point laws. The strict separation persists under bounded continuous perturbations. For a second three-point law and fixed costs, we bound the optimized difference on both sides for every positive integer lead $L$. The best constant order remains strictly cheaper. The gap has order $\gamma^L L^{-3/2}$ with $\gamma\approx0.0536263$. On this same instance fully adaptive ordering improves on constant ordering by a strictly positive amount below $10^{-75L}$. For bounded integer increments with maximum upward step one, we give matching asymptotic bounds on the gain from adaptation throughout the strict interior of an order kink. A separate argument identifies its exponential base for general nonnegative demands of finite mean at such a kink when the preferred order allows positive inventory growth.
+Can projected inventory match constant orders in a lost-sales system? We compare the two optimized one-parameter policies and the value of full adaptation. For demand on $1,2,6$ and lead one, the best target is $5/2$. It costs $2.0715\%$ more than the best constant order of two. A second fixed three-point law gives strict separation at every positive lead $L$. The projection penalty has order $\gamma^L L^{-3/2}$ with $\gamma\approx0.0536263$, while full adaptation saves less than $10^{-75L}$ on this instance. We identify the exponential base of the adaptive gain at a strict interior order kink and give a separate rate for bounded densities bounded away from zero near an interior optimum. For mean-one exponential demand and penalty-to-holding ratio $3/2$, the gain has order $(e/4)^L L^{-3}$. Here an optimized projection also gains on this scale. Every fixed projection target loses at every positive lead for a mixture of two exponentials with integer holding and penalty costs. A matched target wins at all such leads for a family of sums. In a lead-one example of Yuan, Guan and Jiang, optimizing both policies gives a projection saving of $17.8543\%$.
 
 ## The comparison and its scope
 
@@ -10,15 +10,15 @@ A constant-order policy (COP) ignores the state and orders the same amount each 
 
 Van Jaarsveld and Arts [1] show that the best projection policy outperforms constant ordering under exponential demand. Their numerical study also finds strong performance on other distributions. Their discussion of policy improvement explains the special role of a quadratic bias for exponential demand. The finite-lead comparison outside that regime is the question here. None of the examples below contradict their exponential-demand result.
 
-Goldberg et al. [2] and Xin and Goldberg [3] establish long-lead guarantees for constant ordering. Moradi, Arts and Drent [4] give a uniform asymptotic comparison for projections. Their numerical illustration reports a small reversal against COP for a particular choice of the projection target. An abstract by Yuan, Guan and Jiang [5] reports exponential convergence for matched projection and constant-order policies as lead time grows. An absolute difference tending to zero permits either sign at a finite lead time.
+Goldberg et al. [2] and Xin and Goldberg [3] establish long-lead guarantees for constant ordering. Moradi, Arts and Drent [4] give a uniform asymptotic comparison for projections. Their numerical illustration reports a small reversal against COP for a particular choice of the projection target. Yuan, Guan and Jiang [5, Theorems 1 and 2] prove exponential bounds for squared order deviations and the absolute cost difference between matched policies under a finite positive mean. They impose a finite second moment in Corollary 1 for comparison with the adaptive optimum. Section 6 reports both signs in simulations of matched policies. We revisit their three-point example in Theorem 13.
 
 Our proposed distinction is a strict bound against **every real target**, with both policy classes optimized exactly in one case. Theorem 3 permits the inputs to vary with lead time. Theorem 4 fixes both the costs and the demand law once for every positive lead. The different quantifiers matter for comparison with asymptotic results.
 
-Theorems 5 and 6 compare constant ordering with the unrestricted adaptive optimum. Xin and Goldberg [3, Section 4, p. 1561] ask whether the exponential base of their general bound is tight under mild assumptions. They already describe an exception with an optimal order of zero. Our examples have strictly positive demand, a unique positive best constant order and a strict gain from adaptation at every lead. We find an exponential base strictly smaller than theirs under an explicit condition on the one-sided marginal costs. Theorem 6 gives a two-sided estimate at a moving inventory threshold even for periodic increments. A [supplement](GENERAL.md) gives the exponential base under weaker distributional assumptions, including a nonlattice example with unbounded demand. Their discussion leaves the precise regularity assumptions open. Our result does not address a proposed rate for a smooth law.
+Theorems 5 and 6 compare constant ordering with the unrestricted adaptive optimum. Xin and Goldberg [3, Section 4, p. 1561] ask whether the exponential base of their general bound is tight under mild assumptions. They already describe an exception with an optimal order of zero. Our examples have strictly positive demand, a unique positive best constant order and a strict gain from adaptation at every lead. We find an exponential base strictly smaller than theirs under an explicit condition on the one-sided marginal costs. Theorem 6 gives a two-sided estimate at a moving inventory threshold even for periodic increments. A [general-demand supplement](GENERAL.md) gives the exponential base under weaker distributional assumptions, including a nonlattice example with unbounded demand. A [bounded-demand supplement](BOUNDED.md) shows how the ability to end an excursion just above zero changes the order of the gain. The discussion in [3] leaves the precise regularity assumptions open. A [continuous-demand supplement](SMOOTH.md) gives a different comparison under density assumptions and a positive interior order. For this class Theorem 7 gives a strictly smaller base than [3] and a feasible policy that realizes the resulting order of improvement.
 
 ## Model
 
-Let $L\ge1$ be an integer. Throughout the main paper the demands $D_t$ are nonnegative, bounded and independent and identically distributed over periods. The general-demand supplement relaxes boundedness. An order $q_t$ arrives at the start of period $t$. Before seeing demand, the controller knows inventory $J_t$ carried in and arrivals $q_t,\ldots,q_{t+L-1}$, and specifies $q_{t+L}\ge0$. Write
+Let $L\ge1$ be an integer. Throughout the main paper the demands $D_t$ are nonnegative, bounded and independent and identically distributed over periods. The supplements and statements referring to them below allow unbounded demand under their indicated conditions. An order $q_t$ arrives at the start of period $t$. Before seeing demand, the controller knows inventory $J_t$ carried in and arrivals $q_t,\ldots,q_{t+L-1}$, and specifies $q_{t+L}\ge0$. Write
 $$
 W_t=J_t+q_t,\qquad J_{t+1}=(W_t-D_t)^+,\qquad
 S_t=\min(W_t,D_t).
@@ -828,6 +828,28 @@ A periodic example has $r=2$ and $D=1,4$ with probabilities $3/7,4/7$. The incre
 
 The [general-demand proof](GENERAL.md) extracts an exact return from the kink itself. It averages the marginal order coefficients over that return block and cancels them below the drift threshold. The conclusion concerns the exponential base. Equation (H) gives finer information under the stronger hypotheses of Theorem 6. The general result includes an example with unbounded nonlattice demand, no zero increment and $p/h=1/4$.
 
+### Which bounded laws attain the threshold scale?
+
+**Theorem 6b.** Under the hypotheses of Theorem 6a with bounded demand, retain $f_L,b_L,s_L$ of Theorem 5, using the same integer grid to locate the threshold even for real-valued increments. Write $\Gamma_L=C_{\mathrm{COP}}(r,L)-\mathrm{OPT}(L)$ and $T_L=e^{-\xi b_L}s_L$. The threshold expansion (C) holds, and
+$$
+\log\Gamma_L=-\xi b_L+o(1/s_L),\qquad
+\Gamma_L=
+\begin{cases}
+\Theta(T_L),&\Pr(X\in h_0\mathbb Z)=1\text{ for some }h_0>0,\\
+o(T_L),&\text{otherwise}.
+\end{cases}
+$$
+The lattice condition is equivalent to a positive gap between zero and the support of strictly positive stationary stocks. The scale $T_L$ uses the exact threshold.
+
+**Theorem 6c.** In the same setting suppose the law of $X$ is a sum of a measure on $h_0\mathbb Z$ and a measure $\nu$ with
+$$
+\nu((0,z))\asymp\sup_x\nu((x,x+z))\asymp z^\beta
+\qquad(z\downarrow0,\ 0<\beta\le1).
+$$
+Then $\Gamma_L=\Theta(T_L s_L^{1/\beta})$. For a different nonlattice law with $r=3$, $X=2,-3,-\sqrt2$ with probabilities $1/6,1/3,1/2$ and $p/h=131/200$, the gain has order $T_L/\log L$.
+
+The [proof](BOUNDED.md) reserves half the error in the tangent comparison. A reset followed by a positive excursion ending near zero allows control of a sum of order reductions. Exact returns cover the preceding order changes and isolate the final reduction. Conversely a policy can reduce an order by a small amount when the expected time spent just above zero is sufficiently short. The proof uses this tradeoff to distinguish the rates while permitting arbitrary real orders.
+
 ### An all-lead comparison in cost units for Theorem 4
 
 For the fixed law of Theorem 4 we can separate the two gaps without taking limits. For **every** positive integer lead,
@@ -861,6 +883,63 @@ $$
 $$
 For $L\ge3$ use $(38.9)^{48}>10^{76}$ and $50(48L+2)/37<10^L$. Check the first two leads with $d_L=64L$. The example deliberately makes the benefit of adaptation tiny. The bound concerns this specified law and these cost units alone.
 
+## Continuous demand at an interior optimum
+
+**Theorem 7.** Suppose the common nonnegative demand has finite mean and a bounded density which is bounded away from zero almost everywhere near $0<r<\mathbb E D$. Take $p/h=H'(r)$ with $H$ the mean stationary stock under a constant order. Write
+$$
+\psi(t)=\mathbb E e^{t(r-D)},\qquad \psi(\xi)=1,\quad \xi>0,
+\qquad \tau=\arg\min_{t\ge0}\psi(t).
+$$
+Then $r$ is the unique best constant order. Let $\gamma=\psi(\tau)$ and $\rho_*=\psi(\min(\tau,\xi/2))^2$. Under the timing and cost convention in this paper,
+$$
+C_{\rm COP}(r,L)-\mathrm{OPT}(L)=\Theta\left(\rho_*^L L^{-a}\right),
+\qquad
+a=\begin{cases}
+3&\tau<\xi/2,\\
+3/2&\tau=\xi/2,\\
+1/2&\tau>\xi/2 .
+\end{cases}
+$$
+In particular $\rho_*<\gamma$ in each case. The symbols for the bases are local to this statement. For mean-one exponential demand and $p/h=3/2$, the best constant order is $1/2$, the earlier bound uses $\gamma=\sqrt e/2$ and this theorem gives $\rho_*=e/4$ with $a=3$.
+
+The [proof and examples](SMOOTH.md) compare the gain with the second moment of a conditional forecast. A reset of the constant-order stock followed by a near-zero step charges a quadratic cost for moving away from the reference order. Small reductions based only on carry-in stock attain the matching scale. Computing the second moment introduces a pair of independent random walks. Their joint survival calculation gives the three rates above. The 2016 upper bound uses a relative gap. The one-period newsvendor lower bound on optimal cost is strictly positive, and the best constant cost is finite and independent of lead. The relative and absolute gaps thus have the same order. In the exponential example the two cost bounds are $h\ln(5/2)$ and $h$. Rule (S7) uses only stock at placement and belongs to the state-based class in [3].
+
+## Direction and size of the projection effect
+
+Write $s_L=\rho_*^L L^{-a}$ using the transform parameters of Theorem 7. The [projection analysis](VARIATION.md) and [comparison for exponential tails](TAIL.md) use the two-walk calculation in (S9). The density assumptions needed for the adaptive cost bound can be relaxed for some intermediate comparisons.
+
+**Theorem 8.** Suppose $0<r<\mathbb E D<\infty$ and $\Pr(D<r)>0$, with i.i.d. nonnegative demands. Select target $U=r+H(r)$ and write $d_t=q_t-r$. Both the long-run mean of $d_t^2$ and that of $(d_t^-)^2$ have order $s_L$, using upper and lower limits of expected averages. For arbitrary positive fixed costs and a bounded demand density,
+$$
+|C_{\rm PIL}(U,L)-C_{\rm COP}(r,L)|=O(s_L).
+$$
+The statement on squared changes includes atoms. Equation (V2) gives the more general cost bound using interval probabilities. Under the full hypotheses of Theorem 7, a separate policy minimizing the cost of a single order change followed by a return to $r$, applied anew at every placement, saves $\Theta(s_L)$ and strictly improves at each lead. This bias minimization is discussed in [1]. It need not coincide with targeting a conditional mean.
+
+**Theorem 9.** There exists a single demand law with a $C^\infty$ density, positive at every positive demand, and fixed costs $h=25,p=1$ for which every integer $L\ge1$ satisfies
+$$
+\inf_{V\ge0} C_{\rm PIL}(V,L)>C_{\rm COP}(r,L)>{\rm OPT}(L).
+$$
+Both gaps are of order $s_L$ with $a=3$ at this law's best constant order $r$. The [construction](ALLLEADS.md) smooths the three masses in Theorem 4 within radius $\delta$ and adds a background density with weight $\delta^2$. A single $0<\delta\le10^{-6}$ suffices at every lead. For long leads the proof weights inventory shortfalls by the positive part of the conditional stock forecast. A small absolute perturbation bound alone would be inadequate because the gap vanishes.
+
+**Theorem 10.** Suppose demand is uniform on $[0,1]$ with probability $1/2$ and otherwise is one plus an exponential draw of mean $m$. Use $h=r=1$ and $p=H'(1)$. For $m=1$, the projection with target $7/3$ beats the best constant at every positive lead. For every sufficiently large fixed $m$, all targets lose to the best constant at every positive lead. In each case the magnitude of the optimized difference is $\Theta(s_L)$. These laws have nonincreasing densities on the positive half-line for $m\ge1$, with a downward jump at one if $m>1$. The large-$m$ proof is existential. It does not give a critical tail mean.
+
+The [exact identity (T1)](TAIL.md) expresses the gain of a matched projection as a positive factor times an average of squared order changes plus a correction determined by demand below the constant order. The correction vanishes under exponential demand and can have either sign otherwise. Proving a reversal against the best target also requires controlling departures from the matched target. See (T8)–(T14).
+
+### Smooth laws with two exponential components
+
+**Theorem 11.** Let demand be exponential of mean $1/3$ with probability $1/10$, and exponential of mean 200 otherwise. Take holding cost 9 and lost-sales penalty 1. The best constant order $r_*$ is between 0.9473134304787 and 0.9473134304788. For this fixed law and prices, at every positive integer lead,
+$$
+ \inf_{V\ge0} C_{\rm PIL}(V,L)>C_{\rm COP}(r_*,L)>{\rm OPT}(L).
+$$
+Both gaps have order $\Theta(\rho_*^L L^{-3})$. The [proof for this mixture](HYPER.md) derives the bias using a root of the transform equation. The demand density is analytic, strictly decreasing and positive on the entire positive half-line. There is no narrow smoothing parameter. At lead one a numerical search estimates a relative penalty of only $1.71\cdot 10^{-7}$, with the constant order supplying about 0.53 percent of mean demand. The chief interest is the sign and the uniformity in the lead, not a recommendation for operating stock levels.
+
+**Theorem 12.** Suppose instead that demand is the sum of two independent exponential draws with means $a,m$. If $0<4a\le r\le m/4$, then at all positive leads the matched target $r+H(r)$ beats constant order $r$ for any positive holding and lost-sales prices. In particular, at $p/h=H'(r)$ it beats the best constant. The [sum calculation](IFR.md) gives the gain on the scale $s_L$ from Theorem 8. This family has strictly increasing failure rate. The two results concern specific families. The corresponding comparison for general monotone failure rates remains open here.
+
+### Reoptimizing a published benchmark
+
+**Theorem 13.** Take the three-point law of [5, Section 6] at lead one. The demand values $0,1/2,3$ have probabilities $1/4,1/2,1/4$. Use $h=1$ and $p=5$. The unique best constant order is $37/60$. The unique best projection target is $5/2$, with cost lower by approximately $17.85429\%$ relative to the best constant. The same target is optimal at every penalty-to-holding ratio strictly between $3371/725$ and $27/5$.
+
+At their original targets $1/2,1,2$ the signed differences as percentages of the corresponding matched constant costs are approximately $-2.140,+1.526,-13.074$. The [proof and recalculation](REVISIT.md) give an exact value at two targets and rational bounds at the others. They use a convexity argument, the derivative on both sides of stock ties and the stationary running maximum. The numerical inputs and the earlier observation of both signs belong to [5]. The proposed new result is the comparison after optimization and the exact guarantees. Both Theorems 1 and 13 have best projection target $5/2$. The two laws and their prices differ, and the optimized comparison changes sign.
+
 ## Independent calculations and failure controls
 
 ### A lower bound without the marker
@@ -893,13 +972,15 @@ For the fixed tie weights of Theorem 6, rational arithmetic checks 18,144 condit
 
 A second implementation uses history-dependent tie slopes. It checks 2,144 finite recursions against explicit future products and 42,880 conditional comparisons with fractional stocks and orders, of which 16,663 bind. It also verifies 16,368 return windows and 1,740 finite projection identities. The lattice calculation tests 1,585 polynomial identities including 78 with nontrivial span, 28,712 terminal ties, 657,403 comparisons with a prepended increment and 2,844 conditional comparisons for the first-tie identity. The fifteen rational bounds used for (K) agree across backward recursion, forward recursion and a third calculation conditioning on the position of the last large demand. The largest is $3633079/94720000$ at lead three.
 
-The [general-demand supplement](GENERAL.md) gives separate controls on the block coefficients, the expected cost of clipping large orders and the one-sided derivatives for an unbounded example. Finite cases test the arguments and do not establish asymptotic rates.
+The [general-demand supplement](GENERAL.md) gives separate controls on the block coefficients, the expected cost of clipping large orders and the one-sided derivatives for an unbounded example. The [bounded-demand checks](BOUNDED.md) compare reflected and reversed killed recursions on $X=3,5,-1$ with probabilities $1/16,1/16,14/16$ and $p/h=10$. They agree on all 1,024 thresholds, including $b_{1024}=266$. In 7,203 tests of the irrational example's length-41 excursion, omitting the reset causes 264 failures and omitting the earlier return terms causes 480. Finite cases test the arguments and do not establish asymptotic rates.
+
+The [projection checks](VARIATION_TESTS.md) include 536,064 lattice identities, 9,180 conditional histories and 32,896 forecast differences for a law with infinite variance. Theorem 9 uses 61 inequalities checked with rational bounds, 14,406 perturbed reflections and 4,356 weighted placements. Theorem 10 has separate tests of 4,455 conditional moments and 2,880 comparisons with a shifted target. The numerical studies do not estimate the fully adaptive cost directly.
 
 ## Limitations and external review
 
-The signed projection comparison concerns two one-parameter policy classes. The two-sided adaptive bounds use a bounded integer walk with maximum upward step one and strict marginal inequalities. Theorem 6a establishes the exponential base for a broader class of strict kinks. Rates at derivative endpoints, at smooth minima and the leading constant of the optimized projection gap remain open here. Time-varying targets, hybrid order floors, ordering charges, backorders, supply uncertainty and rounded projections are outside the model. The perturbation arguments cover specified bounded changes. They do not estimate how often these reversals occur in operating data.
+The signed projection comparison concerns two one-parameter policy classes. Theorems 5 through 6c use a strict interior kink with positive inventory growth possible. Theorem 7 treats a differentiable interior optimum with an explicit local lower bound on the density. Theorem 6a allows finite-mean demand. The finer classification in Theorem 6b assumes bounded demand. Theorem 6c gives matching smaller rates for specific nonlattice classes. A general multiplicative formula for nonlattice increments, rates at derivative endpoints and for densities vanishing at the order, and the leading constant of the optimized projection gap remain open here. Time-varying targets, hybrid order floors, ordering charges, backorders, supply uncertainty and rounded projections are outside the model. Theorem 9 uses a particular smoothing with an unbounded background component. Theorem 10 does not guarantee a reversal for every downward density jump. These comparisons do not estimate how often reversals occur in operating data.
 
-The first review task is to reconstruct identity (2) from the ordering convention and check the support argument for uniqueness. For Theorem 4, check the history cutoff in (8), the median in (5), and the two signs of the stock error at the reflecting boundary. For Theorems 5 and 6, check the conditional reduction windows, the lattice projection in (H4) and the terminal stock term for unbounded real orders. In Theorem 6a, check the expected order-clipping comparison and the treatment of overlapping return blocks. An open question is whether a fixed smooth demand density can keep the direction of this optimized comparison at every positive lead. A literature review should also check for prior optimized counterexamples in unpublished or newly revised papers. The numerical search that led to the examples was exploratory. No statistical inference or priority claim rests on that search.
+The first review task is to reconstruct identity (2) from the ordering convention and check the support argument for uniqueness. For Theorem 4, check the history cutoff in (8), the median in (5), and the two signs of the stock error at the reflecting boundary. For Theorems 5 and 6, check the conditional reduction windows, the lattice projection in (H4) and the terminal stock term for unbounded real orders. In Theorem 6a, check the expected order-clipping comparison and the treatment of overlapping return blocks. For Theorems 6b and 6c check the conditional residual bound (R7), the division by the maximum overlap, and the small-stock estimate (R9). In Theorem 7 check the two-period residual in (S6), the error of using actual stock in (S8) and the centered tilt in (S11). For Theorems 11 and 12 check the transform signs, the conditional estimate (H7) and its analogue for the sum. The two proofs use opposite signs for the exponential correction in the bias. A literature review should also check for prior optimized counterexamples in unpublished or newly revised papers. The numerical search that led to the examples was exploratory. No statistical inference or priority claim rests on that search.
 
 ## References
 
@@ -907,6 +988,6 @@ The first review task is to reconstruct identity (2) from the ordering conventio
 2. David A. Goldberg, Dmitriy A. Katz-Rogozhnikov, Yingdong Lu, Mayank Sharma and Mark S. Squillante (2016). [Asymptotic Optimality of Constant-Order Policies for Lost Sales Inventory Models with Large Lead Times](https://arxiv.org/abs/1211.4063). Mathematics of Operations Research. DOI 10.1287/moor.2015.0760.
 3. Linwei Xin and David A. Goldberg (2016). [Optimality Gap of Constant-Order Policies Decays Exponentially in the Lead Time for Lost Sales Models](https://arxiv.org/abs/1409.1499). Operations Research. DOI 10.1287/opre.2016.1514.
 4. Poulad Moradi, Joachim Arts and Melvin Drent (2025, revised December 2026). [A Uniform Bound for Projection and Constant Order Policies in the Lost-Sales Inventory System](https://arxiv.org/abs/2504.10132). Version 5, Theorem 1 and Section 4.
-5. Shilin Yuan, Xu Guan and Xianghua Jiang (September 2026). [Exponential Asymptotic Optimality of Projected Inventory Level Policy for Lost Sales Systems](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7442398). SSRN working-paper abstract. Only the public abstract was reviewed.
+5. Shilin Yuan, Xu Guan and Xianghua Jiang (September 2026). [Exponential Asymptotic Optimality of Projected Inventory-Level Policies for Lost-Sales Systems](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7442398). SSRN working paper 7442398. Theorems 1–2, Corollary 1, Lemma 6 and Section 6.
 6. A. J. E. M. Janssen and J. S. H. van Leeuwaarden (2005). [Relaxation time for the discrete D/G/1 queue](https://doi.org/10.1007/s11134-005-0857-y). See Theorem 2.3 and equation (25) of the [2004 report](https://pure.tue.nl/ws/files/2059008/581207.pdf).
 7. J. F. C. Kingman (1962). [Some inequalities for the queue GI/G/1](https://doi.org/10.1093/biomet/49.3-4.315), Biometrika 49, 315–324. Cited through [3].

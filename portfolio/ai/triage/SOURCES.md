@@ -29,3 +29,17 @@ The [derived profiles](evidence/distributions.json) transform the source predict
 * G. G. Lorentz (1953), [An Inequality for Rearrangements](https://doi.org/10.2307/2307574). Bibliographic record checked. The manuscript proves the elementary pairwise exchange directly. Classical rearrangement inequalities and contingency-table methods are antecedents.
 
 This targeted review does not exclude overlapping results in ranking, discrete tomography, sharp risk bounds or prognostics. We verified the date and contents of the 2026 archive. Training and peer review were outside the audit.
+
+## Forecast linkage and multiple score budgets
+
+The [linked supplement](LINKED.md) adapts the same July 2026 artifacts from [Hong Yan](https://doi.org/10.5281/zenodo.21330745) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It adds relative ranks across the five base predictors, synthetic assignments and deterministic certificates. The archive's scripts/04d_run_mondrian.py computes predictions on a common prepared test array, pairs them with its targets and regime tags and writes the cache rows. The associated scripts/04_run_conformal.py uses final test windows in the preparation step. We inspected these code paths as text. The [source check](scripts/source_linked.py) confirms target and regime order, strict ranks and forecast intervals. These are row-aligned cache files without a unit identifier column. Equal target values alone would not prove alignment. The theorem conditions on the retained row alignment.
+
+* F. Giobergia and E. Baralis (2022), [RECLAIM](https://doi.org/10.1109/AIKE55402.2022.00024). Abstract and bibliographic record inspected. Reconstructing confusion matrices from classification metrics is related to the information question.
+* F. Grandoni and R. Zenklusen (2010), [Optimization with More than One Budget](https://arxiv.org/abs/1002.2147v1). The full matching reduction already uses opposite resource requirements to force exact equality. The proposed restriction here constructs linked forecasts with common service choices, known feasible scores and optional common quartile histograms.
+* R. M. Karp (1972), [Reducibility among Combinatorial Problems](https://doi.org/10.1007/978-1-4684-2001-2_9). Classical background on the equality version of knapsack. The subset problem used here has positive integer weights and binary choices.
+
+The tests use integer arithmetic after the searches. Assignment relaxations, mixed-integer optimization and exchange heuristics supplied feasible prices and placements. No claim of novelty is made for these optimization methods.
+
+## Second check on the linked records
+
+The [independent audit](GROUPS.md) uses the same NASA and Zenodo archives. It checks position within cohort, all retained forecasts, regimes, and the common life vector for each proposed scenario. The order and assignment arguments use synthetic data. The [rank results](DISPLACEMENT.md) concern common service sets and forecast-specific score ceilings. General two-budget assignment hardness is established prior work. Compare also [assignment with incompatible partners](https://doi.org/10.1016/j.dam.2016.04.019), a metadata-level neighboring topic. No general novelty claim about nearly Monge or multiobjective assignment follows.

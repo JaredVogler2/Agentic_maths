@@ -6,7 +6,7 @@ A batch of $m$ requests fits in memory at its predicted lengths. If any one requ
 $$
 \sqrt{2\Gamma m(1-1/\kappa)}.
 $$
-Two distinct nominal lengths attain this leading constant. The formula remains asymptotically sharp for varying growth factors whenever $m(1-1/\kappa)/\Gamma$ tends to infinity. We also characterize exactly when a known minimum prompt length guarantees at most one deletion. For 32 requests, 16-token pages and one possible one-token overrun, that threshold is 480 prompt tokens. At 479 a two-deletion example exists. In a simultaneous-launch stress using 5,946 groups of 2026 agent requests, the smallest observed prompt exceeded the threshold. Moving the final token charge by one tick changed which groups crossed a tight capacity in 1,202 cases, although the total changed only from 4,601 to 4,603. An exact inverse calculation maximizes the number of extra tokens every survivor can receive after one deletion. Deleting the largest prompt was optimal in 5,883 groups, yet a three-job family rules out a constant approximation for that rule.
+Two distinct nominal lengths attain this leading constant. The formula remains asymptotically sharp for varying growth factors whenever $m(1-1/\kappa)/\Gamma$ tends to infinity. We also characterize exactly when a known minimum prompt length guarantees at most one deletion. For 32 requests, 16-token pages and one possible one-token overrun, that threshold is 480 prompt tokens. At 479 a two-deletion example exists. The corresponding two-deletion threshold is 224, and a generalization shows that two prompt floors with the same initial page charge can give opposite guarantees. In a simultaneous-launch stress using 5,946 groups of 2026 agent requests, the smallest observed prompt exceeded the threshold. Moving the final token charge by one tick changed which groups crossed a tight capacity in 1,202 cases, although the total changed only from 4,601 to 4,603. An exact inverse calculation maximizes the number of extra tokens every survivor can receive after one deletion. Deleting the largest prompt was optimal in 5,883 groups, yet a three-job family rules out a constant approximation for that rule.
 
 ## Scheduling question and scope
 
@@ -254,6 +254,19 @@ At $1+\Delta\le T-1$, extending the first job adds $L+1$ pages to an exactly ful
 The argument also settles the version with nominal feasibility alone. In that case the necessary and sufficient condition is just $a_0\ge(m-1)r$. For $m\ge3$ the same example works for every $\Gamma\ge1$, as the restriction on $\Gamma$ was used only to verify joint caps. For $m=2$ and $a_0<r$, take two identical jobs with $p=Ba_0-1$, $d=1$, $u=1+\Delta$ and $C=2a_0$. Even a single remaining job can require $a_0+r>C$ pages. At $m=1$ deleting the sole job always suffices.
 
 For $m=32$, $B=16$, $\Delta=1$ and $\Gamma=1$, a minimum prompt of **480 tokens** guarantees one deletion suffices. At a floor of 479 the example has $C=961$. All 32 single deletions fail.
+
+### Exact thresholds beyond one omission
+
+**Theorem 5a.** Keep the assumptions of Theorem 5 including joint-cap feasibility. Let $k\ge2$, $m\ge2k^2$ and $\Gamma\ge k-1$. Define $S=mr-k(a_0+r)$ and $\delta=\Delta-(r-1)B$. The conditions for the universal existence of a robust subset of size at least $m-k$ are as follows.
+
+- When $\Gamma\ge m-k$, joint caps alone suffice.
+- When $k\le\Gamma<m-k$, the exact condition is $S\le0$.
+- When $\Gamma=k-1$, it is $S\le0$ or $[S=1\ \land\ (\delta=1\ \lor\ p_0=Ba_0-1)]$.
+
+Outside the guarantee region there exists a cohort needing exactly $k+1$ omissions. This covers every budget for $k=2$ and $m\ge8$.
+The [proof and five constructions](THRESHOLD.md) are given separately. The new case $S=1$ follows by examining equality in the page gains at a violation. After the first $k-1$ omissions, one may have to select a job that can actually return and exchange one of the preliminary omissions. A latest-deadline choice alone can fail. At the lower boundary different ticks require mutually incompatible sets of omissions, each tested against its own allowable overrun scenario.
+
+For 32 jobs with $B=16$ and $\Gamma=\Delta=1$, the two-omission threshold is 224. A cohort at 223 fits in 493 pages nominally but defeats all 496 pairs. For nine jobs with $B=16$, $\Gamma=1$ and $\Delta=2$, both floors 46 and 47 charge three pages at the first tick. Only 47 guarantees at most two omissions. This within-page distinction concerns a worst case over all cohorts.
 
 ### A second finite algorithm for larger losses
 

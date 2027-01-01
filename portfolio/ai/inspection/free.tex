@@ -1,0 +1,217 @@
+% Editable working-paper edition. Compile twice with XeLaTeX, without shell escape.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[left=0.97in,right=0.97in,top=0.96in,bottom=0.96in,headheight=16pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Noto Serif}[Ligatures=TeX]
+\setsansfont{Noto Sans}[Ligatures=TeX]
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\setmathfont{Latin Modern Math}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{graphicx,adjustbox,xcolor}
+\usepackage{longtable,booktabs,array,calc,multirow}
+\usepackage{fancyhdr,lastpage,titlesec,needspace,enumitem}
+\usepackage{caption,placeins}
+\usepackage{xurl}
+\usepackage[unicode=true,breaklinks=true]{hyperref}
+\usepackage{bookmark}
+\usepackage{fvextra}
+\definecolor{Ink}{HTML}{172F42}
+\definecolor{Body}{HTML}{18232C}
+\definecolor{Note}{HTML}{4C6271}
+\definecolor{Accent}{HTML}{006961}
+\definecolor{Light}{HTML}{B3C8CD}
+\definecolor{Link}{HTML}{006475}
+\hypersetup{pdftitle={An unrestricted bound for independent path inspections},pdfauthor={Jared Vogler, research program lead},pdfsubject={AI-assisted working paper for independent review},colorlinks=true,urlcolor=Link,linkcolor=Link,citecolor=Link,bookmarksopen=true}
+\urlstyle{same}
+\providecommand{\tightlist}{\setlength{\itemsep}{1.3pt}\setlength{\parskip}{1pt}}
+\RenewDocumentEnvironment{verbatim}{}{\VerbatimEnvironment\begin{Verbatim}[fontsize=\footnotesize,breaklines]}{\end{Verbatim}}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>0.48\textheight 0.48\textheight\else\Gin@nat@height\fi}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\makeatother
+\captionsetup{labelfont={bf,sf,color=Accent},textfont={sf,small,color=Note},justification=raggedright,singlelinecheck=false}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt plus 0.8pt minus 0.7pt}
+\setlength{\emergencystretch}{2.6em}
+\setlength{\tabcolsep}{4.1pt}
+\setlength{\LTpre}{5pt}
+\setlength{\LTpost}{5pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.18}
+\AtBeginEnvironment{longtable}{\small\sffamily\color{Ink}\setlength{\parskip}{0pt}}
+\AtBeginEnvironment{figure}{\centering}
+\setlist{leftmargin=1.55em,itemsep=2.6pt,parsep=0pt,topsep=1pt}
+\setlist[itemize]{label=\textcolor{Accent}{\small\textbullet}}
+\setlist[enumerate]{font=\bfseries\sffamily\color{Accent}}
+\renewcommand{\baselinestretch}{1.055}
+\setcounter{secnumdepth}{-1}
+\titleformat{\section}{\sffamily\bfseries\color{Ink}\fontsize{14.2}{17.6}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{Accent}\fontsize{11.2}{14.2}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{Ink}\normalsize\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt plus 1pt minus 2pt}{3pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{1pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\postdisplaypenalty=300
+\allowdisplaybreaks[1]
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\microtext}{\sffamily\fontsize{8}{10}\selectfont}
+\fancyhead[L]{\microtext\bfseries\color{Accent}VOGLER\quad\textcolor{Light}{/}\quad\textcolor{Note}{Branching inspections}}
+\fancyhead[R]{\microtext\color{Note}WORKING PAPER \quad\textbf{\textcolor{Accent}{16}}}
+\fancyfoot[L]{\microtext\color{Note}\href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/ai/inspection}{Study files}\quad\textcolor{Light}{/}\quad\href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inspection/validation.pdf}{Validation sheet}\quad\textcolor{Light}{/}\quad For independent review}
+\fancyfoot[R]{\microtext\color{Note}1 January 2027\qquad\textcolor{Ink}{\textbf{\thepage}}\enspace/\enspace\pageref*{LastPage}}
+\raggedbottom
+\begin{document}
+\color{Body}
+\pdfbookmark[0]{An unrestricted bound for independent path inspections}{paper}
+{\color{Accent}\rule{\textwidth}{1.3pt}\par}
+\vspace{2pt}
+{\sffamily\bfseries\color{Accent}\fontsize{9.1}{11.4}\selectfont\addfontfeatures{LetterSpace=6}TECHNICAL SUPPLEMENT \quad / \quad SEQUENTIAL DECISION MAKING\par}
+\vspace{1.2pt}
+{\sffamily\bfseries\fontsize{23}{27.5}\selectfont\raggedright\color{Ink}An unrestricted bound for independent path inspections\par}
+\vspace{2pt}
+{\sffamily\color{Note}\fontsize{9.1}{12.25}\selectfont
+\textbf{\textcolor{Ink}{Jared Vogler}} initiated this research program and directed the AI-assisted work. OpenAI Codex developed the draft analysis, tests and text. The findings need independent review.\par}
+\vspace{-3pt}
+{\color{Light}\rule{\textwidth}{0.5pt}\par}
+\vspace{-5pt}
+\textbf{Theorem 1c.} Let a finite rooted tree have \(n\ge 2\) edges. Each edge has an independent test of unit cost, with an arbitrary pass probability \(p_e\in(0,1)\). The system works when a root-to-leaf path passes. Tests can be made in any order. A fixed sheet must follow a permutation until every possible completion gives the same answer. For the optimal expected costs \(A\) of adaptive inspection and \(F\) of such sheets, \[
+ F\le C A\, n/(\ln n)^2
+\] with an absolute constant \(C\). The lower example in Theorem 1 of the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inspection/paper.pdf}{main paper} uses only fair bits and binary branching. Thus the order is sharp over this entire class. The bound is uniform in degree, the sum of outgoing probabilities and the proximity of individual probabilities to zero or one. The result concerns paths with a single test on each edge. A separate proof handles the general case of monotone read-once AND/OR formulas.
+
+We build two short lists, one to detect failures and the other to detect successes. The sheet starts with their union in any fixed order, without duplicates. A random permutation of disjoint blocks orders the remaining tests. All choices are made before observing any outcomes. Some fixed permutation costs at most the average. Use natural logarithms in this supplement. Put \(T=(\ln n)/3\), \(m=\lceil T^2\rceil\) and assume \(T\ge8\). Enlarge the constant for smaller \(n\) since \(1\le A\le F\le n\).
+
+\section{A prefix to decide failures}\label{a-prefix-to-decide-failures}
+
+\subsection{Edges almost certain to pass}\label{edges-almost-certain-to-pass}
+
+Force all edges with \(1-p_e<1/(2m)\) to pass in a comparison tree. Contract each forced edge. A contracted vertex containing an original leaf is terminal, and every branch below it can be discarded. Each remaining edge represents one original test. Couple this tree to the original inputs by keeping those tests unchanged.
+
+An original failure can become a success only if the optimal adaptive strategy on the original input has discovered a failed forced edge. Otherwise the observed failures still block every route. The probability of discovering such an edge is at most \(A/(2m)\) by summing over tests. Whether a test is requested is independent of its unseen result. Every failure certified in the comparison tree by inspecting actual remaining edges certifies failure in the original tree. If the comparison tree always works, this already accounts for the failures.
+
+Write \(H\) for failure of the comparison tree. On \(H\) let \(B\) count the failed outgoing edges of reached vertices. A vertex is reached when every edge from the root passes. The following estimate handles cases where this count can be large. \[
+ \mathbb E[{\bf1}_H\min(B,m)]\le 2 A. \tag{F1}
+\] Run the original strategy on the modified input, retaining the original coordinates even for contracted and discarded edges. Truncate the number of tests at \(m\). Every possible prefix of at most \(m\) tests has probability at most twice its original probability since its likelihood increases by at most \((1-1/(2m))^{-m}\le2\). Apply this comparison to the tails of the number of tests. On failure each of the \(B\) edges starts a disjoint branch in which some failure must be observed. There is a path to an original leaf with all preceding edges passing. A failure above the branch or in a different branch cannot supply the required observation. This proves (F1).
+
+\subsection{A weighted failure law}\label{a-weighted-failure-law}
+
+Put \(z=m/(m+1)\). Weight a realization by \(\mathbf{1}_H z^B\) and write \(Z\) for the total mass. If \(H\) is possible then \(Z>0\). By (F1), \[
+ \Pr(H)-Z\le 2A/m,\qquad
+ \mathbb E[{\bf1}_H B z^B]\le 2A. \tag{F2}
+\] For the first inequality use \(1-z^B=(1-z)\sum_{j=0}^{B-1} z^j\le B/(m+1)\) and \(1-z^B\le1\). For the second use \((1+1/m)^B\ge1+B/m\) and \(z^B\le1\).
+
+After dividing by \(Z\), the reached cluster is generated by independent edge trials with probabilities \(p'_e\le p_e\). To see this, let \(Z_v\) denote the corresponding failure mass for the comparison subtree started at \(v\). A leaf has \(Z_v=0\). A failing subtree must have at least one failed outgoing edge somewhere, so \(Z_v\le z\). At any nonterminal \(v\), \[
+ Z_v=\prod_{e=(v,w)}\big((1-p_e) z+p_e Z_w\big),\qquad
+ p'_e=\frac{p_e Z_w}{(1-p_e) z+p_e Z_w}\le p_e .
+\] Indeed, each branch either adds one failed edge at its start or passes and contributes its child failure count. The weights multiply across branches. The recursion gives the independent construction of the reached cluster under the new law.
+
+Let \(R_v\) denote the new reach probability of \(v\). Counting the failed edges and using (F2) gives \[
+ Z\sum_{e=(v,w)} R_v(1-p'_e)\le 2A.
+\] The failure list includes each remaining edge \(e=(v,w)\) for which \(Z R_v\ge\exp(-T)\). The list has at most \(4m A\exp(T)\) elements because \(1-p'_e\ge1/(2m)\).
+
+\subsection{Unresolved failures after the list}\label{unresolved-failures-after-the-list}
+
+If \(Z\le\exp(-T/2)\), (F2) already bounds all of \(\Pr(H)\). Otherwise, for a failure on \(H\) to remain unresolved, some reached vertex in the comparison tree must have \(R_v<\exp(-T/2)\). Indeed, if all reached vertices met the cutoff, every outgoing edge of each reached vertex would be included. Work under the weighted law and take the first vertices with \(0<R_v<\exp(-T/2)\) along paths with positive reach. The event in question entails reaching this antichain, unless the antichain is empty, in which case the event has probability zero.
+
+Use the finite resistance argument preceding equation (5) of the paper. That argument gives hit probability at most \(2/(1+\mathcal R)\), where \(\mathcal R\) is the minimum over unit flows to the antichain of the first factor below. The recursion works verbatim on the tree pruned to the antichain, assigning zero resistance to its terminals. The recursion itself requires neither a sibling-sum bound nor a common depth. Every route has length above \(T/2\) in weights \(\ln(1/p'_e)\). Hence, for each flow \(\theta\), \[
+ (T/2)^2\le
+ \left(\sum_{e=(v,w)} \frac{(1-p'_e)\theta_e^2}{R_w}\right)
+ \left(\sum_{e=(v,w)} R_v\frac{p'_e\ln^2(1/p'_e)}{1-p'_e}\right).
+\] We use throughout the elementary inequality \[
+ x\ln^2(1/x)\le (1-x)^2\qquad(0<x<1), \tag{F3}
+\] which follows from \(\sinh(y)\ge y\) at \(y=\ln(1/x)/2\). The second factor is at most \(2A/Z\). Thus the weighted probability of a hit, including the mass factor \(Z\), is at most \(16A/T^2\). Restoring the missing mass in (F2) and the probability that forcing edges changed the decision proves that an original failure remains unresolved with probability \(O(A/T^2)\).
+
+\section{A prefix and blocks for successes}\label{a-prefix-and-blocks-for-successes}
+
+Return to the original tree and probabilities. Write \(s_v\) for the probability of success starting from \(v\), equal to one at a leaf. For a child \(i\) write \(p_i\) for its incoming edge probability and put \[
+ t_i=p_i s_i,\qquad \lambda_v=\sum_i t_i,\qquad s_v=1-\prod_i(1-t_i).
+\] Assign length \(\ln(\lambda_v/t_i)\) to the edge into \(i\). The success list consists of all edges with child depth at most \(m\) and cumulative length from the root at most \(T\). This list has at most \(m\exp(T)\) elements. At a fixed depth, the negative exponentials of cumulative lengths sum to at most one, since the fractions \(t_i/\lambda_v\) sum to one at each parent.
+
+Every first edge outside the success list starts a block consisting of that edge and its entire descendant subtree. A block has no overlap with another. After the two lists, inspect the remaining parts of the blocks in a uniform random order, with a fixed internal order. A block already exhausted by the failure list is treated as empty.
+
+Truncate the tree immediately after each first omitted edge. Put an independent terminal bit of probability \(s_v\) at its child \(v\), using the actual success of the omitted subtree. Retain original leaves inside the list, with a sure terminal bit. A successful terminal is a reached terminal with bit one. Let \(K\) count these terminals and \(K_v\) their number inside a subtree starting from \(v\). Thus \(s_v=\Pr(K_v>0)\) at all retained vertices.
+
+If the prefix has not already certified success but \(K>0\), the \(K\) successful terminals correspond to distinct blocks. Completion of any one of these blocks certifies success, since all its strict ancestors have been tested. For each fixed realization, a block has probability at most \(1/K\) of appearing before or at the first of these blocks. The expected remaining cost on that realization is at most \(n/K\).
+
+\section{An adaptive witness and its weighted cost}\label{an-adaptive-witness-and-its-weighted-cost}
+
+For each edge \(e\) consider the event \(Q_e\) that all its strict ancestors pass and the optimal adaptive policy tests at least one edge in the branch consisting of \(e\) and its descendants. The first request there is decided from observations outside the branch. Thus \(Q_e\) is independent of all bits in the branch. Write \(\delta_e=1-p_e\). Then \[
+ \sum_e\delta_e\Pr(Q_e)\le A. \tag{S1}
+\] Indeed, on each input the failed edges for which \(Q_e\) holds are incomparable. Every one of their disjoint branches contains a paid adaptive test. Counting and taking expectations proves (S1).
+
+On success choose one passing path certified by the optimal adaptive policy, breaking ties in a fixed way. Such a path exists since setting every unobserved test to failure is a possible completion. Its edges belong to the paid tests and satisfy \(Q_e\). Let \(\pi\) be its truncated part and \(L\) the number of edges of \(\pi\). We have \(\mathbb E[L;K>0]\le A\).
+
+\section{An exponential bound for all successful paths}\label{an-exponential-bound-for-all-successful-paths}
+
+At each retained edge \(e=(v,i)\) set \[
+ h_e=\lambda_v-s_v+\delta_e s_i .
+\] Both terms are nonnegative. For any path \(\rho\) to a terminal let \(J(\rho)\) be the sum of the \(h_e\) on it. A path started at \(v\) is successful if all its edges and the terminal bit pass, ignoring the ancestors of \(v\). We claim \[
+ W_v=\mathbb E\!\left[4^{-K_v}
+     \sum_{\rho\ \mathrm{successful\ from}\ v} \exp(J(\rho)/4)\right]
+ \le s_v\exp(-s_v/4). \tag{S2}
+\] A terminal gives \(W_v=s_v/4\). At a parent, every other branch contributes a factor at most \(1-3t_j/4\) since the negative power of four is at most \(1/4\) when that branch contributes any successes. Using independence, induction and \(s_i-\delta_e s_i=t_i\) gives \[
+ W_v\le \exp((\lambda_v-s_v)/4)
+   \sum_i t_i \exp(-t_i/4)\prod_{j\ne i}(1-3t_j/4).
+\] Use \(1-3t/4\le(1-t/2)\exp(-t/4)\) and factor out the exponential. If \(N\) counts the independent branches that produce at least one success, the remainder satisfies \[
+ \sum_i t_i\prod_{j\ne i}(1-t_j/2)
+ =\mathbb E[N\,2^{1-N}]\le\Pr(N\ge1)=s_v .
+\] This proves (S2), with no restriction on the number of children.
+
+\section{Paying for small edge probabilities}\label{paying-for-small-edge-probabilities}
+
+Put \(D=\sum_{e\in\pi}\ln(1/p_e)\). We show \[
+ \mathbb E[D^2/K\,;\ K>0]\le 32\exp(1/4) A . \tag{S3}
+\] For \(e=(v,i)\) on \(\pi\), set \(g_e=\delta_e s_i\) and let \(G_e\) be the sum of \(g\) along the suffix starting with this edge. Cauchy--Schwarz gives \[
+ D^2\le
+ \left(\sum_{e\in\pi}g_e\exp(-G_e/(4K))\right)
+ \left(\sum_{e\in\pi}
+   \frac{\ln^2(1/p_e)}{\delta_e s_i}\exp(G_e/(4K))\right).
+\] The first factor is at most \(\int_0^\infty\exp(-x/(4K))\,dx=4K\), by partitioning the occupied interval at the suffix sums and evaluating at right endpoints.
+
+To control the second factor, let \(\rho\) be the suffix after \(e\). Then \(G_e\le 1+J(\rho)\) and \(K\ge K_i\ge1\). For \(x\ge0\), \[
+ \exp(x/K)\le4\big(1+4^{-K_i}\exp(x)\big).
+\] For \(x\le K\ln4\) use the first term. Otherwise \(x(1-1/K)\ge(K_i-1)\ln4\).
+
+A selected edge requires \(Q_e\), passage of the edge and a successful suffix. Bound the term with \(x=J(\rho)/4\) by summing its exponential over all successful suffixes, allowing the policy to favor any of them. Independence at \(Q_e\) and (S2) give \[
+ \mathbb E[{\bf1}_{e\in\pi}\exp(G_e/(4K));K>0]
+ \le 4\exp(1/4)\Pr(Q_e)p_e(s_i+W_i)
+ \le 8\exp(1/4)\Pr(Q_e)p_e s_i.
+\] Multiplying by the displayed coefficient in the second factor and applying (F3) leaves at most \(8\exp(1/4)\delta_e\Pr(Q_e)\). Summing and using (S1) proves (S3).
+
+\section{From the path bound to the cost of the sheet}\label{from-the-path-bound-to-the-cost-of-the-sheet}
+
+For \(K>0\), consider the event that \(\pi\) ends at a block rather than an original leaf inside the success list. Its reciprocal-weighted probability bounds the expected remaining cost on successes divided by \(n\). When \(L>m\) this contribution is at most \(A/m\) by the original witness length. Otherwise the first omitted edge into terminal \(w\) crosses the length limit. Telescoping the lengths gives \[
+ T< \sum_{v\in\pi,\ v\ne w}\ln(\lambda_v/s_v)
+       + D +\ln(s_{\rm root}/s_w).
+\] If \(s_w<\exp(-T/3)\), the probability of selecting any such terminal is at most \(A\exp(-T/3)\). The original policy must request at least one test from that block. Its first request there is decided independently of the unseen block. The probability of passage of the block edge and success from \(w\) is at most \(s_w\). The expected number of blocks touched by the original policy is at most \(A\). The contribution when \(D\ge T/3\) is at most \(9\cdot32\exp(1/4) A/T^2\) by (S3).
+
+It remains to consider \(U=\sum_{v\ne w}\ln(\lambda_v/s_v)>T/3\), with the sum along the selected path. Two inequalities are useful. First \(s_v\ge\lambda_v/(1+\lambda_v)\) since \(\prod(1-t_i)\le\exp(-\lambda_v)\). For \(y=\lambda_v/s_v\) we have \((y-1)/y\le s_v\). Using (F3) at \(1/y\) gives \[
+ \ln^2 y\le(y-1)^2/y\le\lambda_v-s_v.
+\] Second, isolating the selected branch \(i\) gives \[
+ s_v\ge 1-\frac{1-t_i}{1+\lambda_v-t_i},
+ \qquad
+ \ln(\lambda_v/s_v)\le\lambda_v-t_i=h_e+s_v-s_i .
+\] Consequently \(U^2\le L J(\pi)\) by Cauchy--Schwarz, while \(U\le J(\pi)+1\) by summation. Thus \(J(\pi)> T/3-1\).
+
+If \(K\ln4\ge J(\pi)/8\), then \(1/K\le 72(\ln4)L/T^2\), paid by the expected witness length. On the other event the selected path contributes at least \(\exp((T/3-1)/8)\) inside the expectation in (S2) at the root. Its probability is at most \(\exp(-(T/3-1)/8)\). As \(A\ge1\), all the exponential remainders are \(O(A/T^2)\).
+
+We have bounded the expected cost after the prefix by \(O(n A/T^2)\) on both failures and successes, counting their probabilities. The prefix itself costs at most \((4 A+1)m\exp(T)=O(n A/T^2)\). This proves the theorem. \(\square\)
+
+\section{Finite checks}\label{finite-checks}
+
+The policy comparison optimizes the adaptive policy by recursion on feasible routes. A second recursion chooses a fixed permutation by tracking every set of tests already made. The check computes the mean cost of the two lists and a uniform block order by averaging over all permutations with a subset recurrence. It checks the stated upper estimate at each tested cutoff and ensures the mean never beats the optimum over fixed permutations.
+
+The results cover all 199 nonisomorphic rooted shapes with one through seven edges and two larger shapes. Four assignments of edge probabilities per shape include fair inputs and probabilities as low as 1/256 and as high as 255/256. In 543 of the 804 settings at least one sibling sum exceeds one. Altogether 94,952 full assignments enter the cost calculations. At four finite cutoffs, 3,216 prefix choices represent 798,716 block permutations. Cutoffs include \((\ln n)/3\) and three alternatives to make the small examples informative, with \(m\) at least one. The formal proof uses \(T\ge8\). These finite examples check identities, inclusion of events and algorithms, without measuring the asymptotic constant.
+
+The separate rational checks verify exponential bounds using generating functions and compare a path inequality against full assignments. They also test long suffixes and the weighted failure recursion. The role of the weight in (S1) matters even in simple trees. One path example in that calculation has more than twice as many expected physical exposures as paid adaptive requests under the auxiliary procedure. The failed-edge count still satisfies (S1).
+
+\end{document}

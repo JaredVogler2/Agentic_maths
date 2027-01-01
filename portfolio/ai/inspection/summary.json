@@ -1,9 +1,9 @@
 {
   "topic": "Branching system inspection",
-  "question": "How much can an inspector save by changing the next test after observing previous outcomes?",
-  "claim": "For independent fair tests the worst ratio has order n / log² n on binary trees and n / log n on positive DNF. A budget of N literal occurrences alone gives order N (log log N)² / (log N)^(5/2).",
-  "example": "On a constructed tree of 20,840,446 tests, every fixed sheet costs more than 12,544 tests in expectation. Exploring only reachable branches costs fewer than 38, certifying a factor above 330.",
-  "evidence": "Exact optimizers cover 380 tree models and 498 padded formulas. Other checks cover 95,489 failure certificates, 548,864 sparse-formula cases and 215,424 literal-budget cases.",
-  "limits": "Fixed sheets cannot skip tests before certification. The joint literal-budget theorem uses at most n variables. A sharp upper bound for general read-once formulas remains open here.",
-  "review": "Check the conditional comparisons in Theorem 4, the lists and final rounds in Theorem 4a and the two sampling stages in Theorem 4b. For trees, check compulsory failures after conditioning."
+  "question": "How closely can a fixed inspection order approach its own optimum, and how much can an inspector save by adapting the order?",
+  "claim": "The largest fixed-to-adaptive cost ratio is of order n / log² n for read-once AND/OR formulas with independent unit-cost tests. With unequal costs a polynomial approximation scheme also covers symmetric functions. Exact optimization is NP-hard for one interval rule.",
+  "example": "One fair 11-test formula has exact optimal costs of 3,567 / 1,024 adaptive and 5,597 / 1,024 fixed. The ratio 193 / 123 is sharp at that size. In a constructed tree of 20,840,446 tests the ratio exceeds 330.",
+  "evidence": "Exact optima for 10,551 fair shapes through 11 leaves. A separate solver checks 148 of them. The approximation tests cover 588,256 assignments. The complexity reduction matched 351 exact optimizations.",
+  "limits": "A fixed order pays for every test through certification. The approximation targets the best fixed order and involves large polynomials. The hardness proof uses two count boundaries and unequal prices.",
+  "review": "For the two questions in Nielsen et al., Section 5, check the exchange at equal probabilities, total description length and the special test in (H1). For Theorem 1d start with conditioning at the first probe."
 }

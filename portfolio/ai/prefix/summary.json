@@ -1,9 +1,9 @@
 {
   "topic": "Prefix scheduling",
   "question": "How much delay can a scheduler incur by refusing all repeated work when it retains only the last request path?",
-  "claim": "The sharp worst ratio grows as 0.1835 times n and is computable from at most three integer triples. At equal depths the coefficient on the square-root scale lies between 0.17547 and 0.1875 asymptotically. Any fixed positive extra-work allowance bounds the ratio.",
+  "claim": "The sharp worst ratio grows as 0.1835 times n and is computable from at most three integer triples. At equal depths the worst ratio divided by the square root of n has a sharp limit of about 0.1754765351. Any fixed positive extra-work allowance bounds the ratio.",
   "example": "Seven leaves split into groups of 4, 2 and 1 give total delay 210,032 at minimum work versus 110,039 unrestricted. The ratio 1.908705 approaches the sharp value 21/11 as the long tails grow.",
-  "evidence": "All 215,307 partitions through size 40 were checked. Across 105,420 groups of eight in two 2026 traces, allowing 1% extra work cuts the number with a latency penalty from 21,880 to 2,433. Arrival ordering gives 21,769 to 2,367.",
+  "evidence": "Checks cover 215,307 partitions through size 40, 20 exact polynomial coefficients and 20,772 cut comparisons after pruning. Across 105,420 groups of eight in two 2026 traces, allowing 1% extra work cuts the number with a latency penalty from 21,880 to 2,433.",
   "limits": "This is a serial offline cost model with one retained path. The traces supply shapes. Actual queueing, multiple resident paths, decoding and device latency could change the operational effect.",
-  "review": "Check the antichain reduction and the cut inequality in Section 4.4. Would an engine retaining several paths still benefit from revisiting a prefix?"
+  "review": "Check the unrestricted antichain reduction and the averaging step in the equal-height proof. Can the finite equal-height optimum also be characterized?"
 }

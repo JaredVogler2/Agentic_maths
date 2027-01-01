@@ -1,9 +1,9 @@
 {
   "topic": "Two-class status updates",
-  "question": "Does the Whittle polling rule stabilize from arbitrary starting ages for every pair of unreliable links?",
-  "claim": "For two fixed classes with success probabilities in (0,1), fluid allocations converge geometrically. For strictly increasing unbounded costs of at most polynomial growth, the per-user gap to the relaxation is O(1/sqrt(N)) and exponentially small at interior cuts.",
-  "example": "At reliabilities 1/8 and 63/64, even after the initial bound takes effect, slow-class attempts fall from 0.1645483833 to 0.1432162036. Some failures must lose priority. A separate two-slot example increases the short width by a factor of 129/128.",
-  "evidence": "Checked 432 parameter settings and 720 additional cut calibrations. Another replay checks 15,822 fluid and 1,424 noisy long blocks plus 3,560 comparisons with deterministic restarts. Independent sweeps reproduce the delayed loss of priority. The synchronized-count comparison covers 72,779 exact transitions.",
-  "limits": "The general contraction can be slow. Fixed class tie precedence and independent transmissions matter. Perfect links admit a 5/126 relative gap. The square-root lower bound is against the relaxation.",
-  "review": "Check the whole-cohort identity behind (6), the nonpositive excess in every short window and the switch to a shorter local contraction. Compare against the journal and dissertation versions of prior two-class results."
+  "question": "When does Whittle polling of two classes stabilize, and how fast can the costs of stale information grow?",
+  "claim": "For two noisy links, fluid allocations converge geometrically. Finite mean cost under continuous individual service suffices for a per-user gap to the relaxation of order at most 1/sqrt(N) for large N, exponentially small at an interior cut.",
+  "example": "With M attempts per slot the kth highest priority score has all moments below min(k,M), a sharp guarantee for any fixed population. Two attempts suffice for finite Whittle cost. One attempt can give infinite optimal cost even with two identical links.",
+  "evidence": "Checked 432 models, 720 cut calibrations and 17,246 long blocks. Matched 61,479 no-reset state masses. Tested 59,956 suffix bounds and 58,564 transitions with three link probabilities.",
+  "limits": "Independent noisy successes. Two classes and fixed tie precedence for the population limit. Moment constants may depend on population size. Perfect links admit a 5/126 relative gap.",
+  "review": "Check the faster-class cohort in (6), the second forced user in (U5), and the adjusted ordering in (F2). Compare the prior journal and dissertation versions."
 }

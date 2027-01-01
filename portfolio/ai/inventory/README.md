@@ -6,13 +6,13 @@
 
 *Jared Vogler research program · AI-assisted working paper · 1 January 2027*
 
-One fixed demand law favors constant orders over every projection target at every positive lead. Full adaptation improves on constant orders at a different exponential rate.
+Every projection target loses to constant orders at every positive lead for a two-exponential mixture with integer costs. In a three-point example from a 2026 preprint, optimizing both policies gives a 17.85% saving for projection at lead one.
 
-[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [General demand laws](general.pdf) · [Derivation](GENERAL.md) · [Record-time proof](records.pdf) · [Adaptive threshold data](evidence/true_rate.json)
+[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Reoptimized benchmark](revisit.pdf) · [Mixture and integer costs](hyper.pdf) · [Sums](ifr.pdf) · [Continuous demand](smooth.pdf) · [Projection rate](variation.pdf) · [Projection checks](variation_tests.pdf) · [Smooth reversal](allleads.pdf) · [Both tail directions](tail.pdf) · [Bounded increments](bounded.pdf) · [General demand laws](general.pdf) · [Derivation](GENERAL.md) · [Record-time proof](records.pdf) · [Adaptive threshold data](evidence/true_rate.json)
 
 ## First questions for review
 
-Check the finite-lead comparisons (5) and (8), the lattice projection (H4) in Theorem 6 and the clipping and return-block arguments of Theorem 6a.
+For the two examples start with (2) and the supporting slopes in Theorem 13. Check (H7) for the mixture. For the adaptive rate compare (S6)–(S9) with the earlier upper bounds.
 
 ## Study guide
 
@@ -22,7 +22,18 @@ Demand is 1, 2 or 6 with probabilities 1/6, 1/2 and 1/3. The unit holding cost i
 
 **What does full adaptation buy?** Theorems 5 and 6 compare constant orders with all causal real-valued orders. For the 1, 2, 66 demand law every positive lead has a strict improvement smaller than $10^{-75L}$ in the stated cost units. Equation (K) shows why the projection penalty and improvement from adaptation can be on completely different scales. Theorem 5 gives a two-sided estimate at an exact integer inventory threshold. Theorem 6 extends that estimate throughout the strict interior of an order kink, where the cost ratio lies between the two one-sided marginal holding costs. This includes the original example with holding and lost-sales costs 31 and 61. It also covers a walk that returns to zero only after several steps.
 
-**How general is the rate?** The [general-demand supplement](GENERAL.md) proves Theorem 6a. With nonnegative i.i.d. demand of finite mean, positive inventory growth possible and the same strict kink condition, the exponential base is determined by the drift and a single positive exponential moment equation. The supplement includes an unbounded nonlattice example. The more precise threshold estimate in (H) uses a bounded integer walk with maximum upward step one. Rates at smooth minima and the derivative endpoints remain open here.
+**How general is the rate?** The [general-demand supplement](GENERAL.md) proves Theorem 6a. With nonnegative i.i.d. demand of finite mean, positive inventory growth possible and the same strict kink condition, the exponential base is determined by the drift and a single positive exponential moment equation. The supplement includes an unbounded nonlattice example. The [bounded-demand supplement](BOUNDED.md) proves Theorems 6b and 6c. For bounded demand, write $b_L$ for the exact forecast threshold and $s_L=\sqrt{\log L/L}$. The adaptive gain has order $e^{-\xi b_L}s_L$ exactly when all inventory increments are multiples of a common positive unit. Otherwise it is smaller on this scale. The supplement proves an additional factor $1/\log L$ for a three-point law with an irrational step and $s_L^{1/\beta}$ for a mixed family with near-zero mass of order $z^\beta$. Orders may be any nonnegative real quantities. Rates at derivative endpoints remain open here.
+
+**What if demand has a density?** The [continuous-demand proof](SMOOTH.md) addresses the rate question of Xin and Goldberg (2016, p. 1561) for bounded densities bounded away from zero near a positive interior constant optimum. Theorem 7 gives a smaller exponential base than the one in their upper bound. For mean-one exponential demand and penalty-to-holding ratio $3/2$, constant orders of $1/2$ have excess cost of order $(e/4)^L L^{-3}$. A feasible policy reduces an order slightly when current inventory predicts an unusually long surplus. The proof includes three different powers of the lead time. It does not require the policy to observe unmet demand.
+
+**Which policy should win?** A [fully supported smooth example](ALLLEADS.md) favors constant orders over every target at every positive lead. It uses three very narrow peaks. A [separate comparison](TAIL.md) studies demand that is uniform up to one with probability one half and otherwise has an exponential excess over one. Changing the tail mean and adjusting the penalty to preserve the best constant order gives both directions. For sufficiently large tail means every target loses, while a mean-one excess favors projection.
+
+The [projection argument](VARIATION.md) gives the sharp order of squared changes from constant ordering even with atoms and only a finite first moment. It includes a performance guarantee for the one-step policy improvement. See also the [numeric checks](VARIATION_TESTS.md). Yuan, Guan and Jiang (2026) prove general exponential bounds at this same moment level for matched policies. Their Section 6 supplies the law, costs and three targets for [Theorem 13](REVISIT.md). There we ask what changes if both policies are optimized. The [recalculation](scripts/revisit.py) checks the [rational bounds](evidence/revisit.json) without any simulated paths.
+
+**Two review routes**
+
+1. For the finite-lead comparison start with Theorems 1 and 4. Then check the shifted mean identity (T8) and bounds (T13)–(T14) in the [tail analysis](TAIL.md). The smooth example in Theorem 9 provides an independent construction of the sign, subject to the shared estimates in Theorems 7–8.
+2. For the rate question, read the [continuous-demand argument](SMOOTH.md) first. Verify the two-period residual bound (S6) and the three survival regimes. Theorems 6a–6c cover a different setting with a kink. The [projection argument](VARIATION.md) shares the two-walk estimates. These routes overlap and are not independent replications.
 
 The fastest review route is identity (2) in Theorem 1, then the independent polygon calculation. The sign at finite lead time is consistent with earlier asymptotic results. The [source ledger](SOURCES.md) describes the prior work and the limits of the search.
 
@@ -35,7 +46,7 @@ python -B quickcheck.py
 python -B replay.py
 ```
 
-The [quick check](quickcheck.py) evaluates the invariant intervals, moment equations and exact constant-order bound. The [full replay](replay.py) compares ten groups with the [original output](evidence/results.json) and checks nine extensions below. The [replay log](evidence/replay.txt) contains all 19 groups. Expect PASS lines, including the three-transition minimum 2386/27 over 254 polygons and 12,624 pipeline histories.
+The [quick check](quickcheck.py) evaluates the invariant intervals, moment equations and exact constant-order bound. The [full replay](replay.py) compares ten groups with the [original output](evidence/results.json) and checks twelve extensions below. The [replay log](evidence/replay.txt) contains all 22 groups. Allow about two minutes on a single CPU. Expect PASS lines, including the three-transition minimum 2386/27 over 254 polygons and 12,624 pipeline histories.
 
 - [Certificate checks](scripts/certificates.py) cover the general probability family, the two-moment recurrence, full short trees and the optimum constant order.
 - [Polygon check](scripts/polygons.py) uses an independent demand-tree calculation. Two transitions fail to establish separation. Three suffice.
@@ -51,10 +62,22 @@ The [quick check](quickcheck.py) evaluates the invariant intervals, moment equat
 - [Lattice checks](scripts/span.py) and [results](evidence/span.json) cover the polynomial identities and periodic projection in Theorem 6.
 - [Return blocks](scripts/blocks.py) and [results](evidence/blocks.json) test cancellation for a law with no zero increment through lead 1,024.
 - [General-demand checks](scripts/general.py) and [results](evidence/general.json) bracket both slopes for the nonlattice example. They also check expected clipping on geometric demand, including a cap that fails.
+- [Bounded-demand checks](scripts/bounded.py) and [results](evidence/bounded.json) test 480,544 suffix paths, interval enclosures for a nonlattice example, and the credit timing and polynomial identities.
+- A [reversed killed walk](scripts/bounded_retest.py) and its [record](evidence/bounded_retest.json) independently recover all 1,024 thresholds on a walk with upward jumps of three and five. The reduction check detects 18,557 times strict positivity alone overstates savings on the irrational example.
+- [Excursion tests](scripts/excursions.py) and [results](evidence/excursions.json) examine 7,203 order windows, 57,624 terminal comparisons and nine mixed laws. They include deliberate omissions of the reset and preceding return terms.
+- The [continuous-demand checks](scripts/smooth.py) and [results](evidence/smooth.json) compare 3,520 coefficients of survival probabilities by two rational methods and test the reset bound on 2,993 inputs. The optional [long-lead quadrature](scripts/survival.py) uses NumPy 2.3.5 to reproduce the [two-copy transform](evidence/survival.json) at leads through 1,024.
+
+- [Projection adjustment checks](VARIATION_TESTS.md) compare conditional identities and numerical estimates for Theorem 8. The main replay includes the lattice checks, infinite-variance calculation and 145- versus 172-digit exponential calculation. Nonquadratic numerical optimization and path simulations are optional.
+- [Smooth reversal audit](scripts/allleads.py) and [results](evidence/allleads.json) check rational bounds, weighted placement estimates and reset comparisons from Theorem 9.
+- [Tail identities](scripts/tail.py) and [shifted-target checks](scripts/reversal.py) test the two signs in Theorem 10. See [the moment record](evidence/tail.json) and [the reversal record](evidence/reversal.json).
 
 These are analytical examples for external review. All data are constructed in the scripts.
 
 Optionally redraw the two and three-step lower bounds with [figure.py](scripts/figure.py) and the threshold curves with [thresholds.py](scripts/thresholds.py) using Matplotlib 3.10.8. The checks do not require plotting libraries.
+
+## Opposite comparisons at every positive lead
+
+For a smooth decreasing density with integer prices see the [two-exponential mixture](HYPER.md), including the [exact price check](scripts/hyper_price.py) and [output](evidence/hyper_price.json). For dominance on a different family see the [sum of two exponentials](IFR.md). The [mixture audit](scripts/hyper.py) and [sum audit](scripts/ifr.py) are in the standard library replay. The [lead-one numerical estimate](scripts/phase_numeric.py) is a separate floating-point exercise using NumPy 2.3.5 and SciPy 1.17.0. See the [stored values](evidence/phase_numeric.json). An analytical sign need not imply an operationally material difference.
 
 ## Editable materials
 

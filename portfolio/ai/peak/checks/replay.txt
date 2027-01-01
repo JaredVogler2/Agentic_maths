@@ -1,5 +1,6 @@
 PASS: nominal 184 pages, robust 200, one extra token can cost 8 of 100 jobs.
 PASS: all 32 single deletions fail with minimum prompt 479. Two suffice.
+PASS: all 496 pairs fail at a floor of 223. Three omissions suffice.
 PASS: three-job family separates prompt and duration rules for four page sizes.
 Small independent length and subset oracles: 18360 profiles with B,G, 57147 capacity comparisons, 4301 nominal-cap cases where tail-only selection overestimates robust size.
 Both finite repairs passed literal-length checks on all 18360 profiles.
@@ -105,5 +106,8 @@ latest_optimal 289
 neither_optimal 63
 Every optimum is feasible. One more token fails the independent size test.
 moving certificate and independent stress cases passed.
+multi certificate and independent stress cases passed.
+cross certificate and independent stress cases passed.
+threshold_audit certificate and independent stress cases passed.
 cyclic certificate and independent stress cases passed.
 PASS: all offline evidence matches.

@@ -43,6 +43,22 @@ def main():
     assert peak(jobs[2:],16,1) <= capacity
     print("PASS: all 32 single deletions fail with minimum prompt 479. Two suffice.")
 
+    # Hand-entered from the sharp two-deletion example.
+    from itertools import combinations
+    from scripts.model import Job
+    rows = ([(495,1,2), (655,2,2), (239,33,34)] + [(223,50,50)]*27
+            + [(223,49,50), (223,34,34)])
+    jobs = [Job(i,*r) for i,r in enumerate(rows)]
+    assert peak(jobs,16,1,"nominal") == 493
+    assert peak(jobs,16,1,"tail") <= 493
+    pairs = 0
+    for u,v in combinations(range(32),2):
+        assert peak([j for j in jobs if j.i not in (u,v)],16,1)>493
+        pairs += 1
+    assert pairs == 496
+    assert peak([j for j in jobs if j.u==j.d],16,1)<=493
+    print("PASS: all 496 pairs fail at a floor of 223. Three omissions suffice.")
+
     # A three-job family separates the best omission from both heuristics.
     for B in (1,2,16,64):
         for q in (2,3,5,13,1000000):

@@ -228,6 +228,23 @@ def main():
         assert info["quartiles"] == limits["quartiles"]["common"]
     report = {"panels": results, "grid": totals, "reversals": reversals(data, results),
               "three_decimal": precise}
+    import linked, link_order
+    folder = ROOT / 'evidence'
+    joint = linked.run(folder)
+    assert joint == json.loads((folder/'linked_check.json').read_text())
+    order = link_order.run()
+    assert order == json.loads((folder/'link_order.json').read_text())
+    print("Linked sharp sets", joint['all_counts'], "linked witnesses",
+          sum(r["synthetic_lists"] for r in joint["by_cohort"].values()))
+    print("Order checks", order['subset_reduction']['instances'], "subset cases,",
+          order["rank_parameter"]["full_permutations"], "permutations")
+    import linked_groups, displacement
+    groups = linked_groups.run(folder)
+    assert groups == json.loads((folder/'linked_groups.json').read_text())
+    moves = displacement.run()
+    assert moves == json.loads((folder/'displacement.json').read_text())
+    print("Independent 0.01 check",groups["totals"],"adjacent swaps",moves["adjacent"]["instances"],
+          "binary searches",moves["binary"]["outside_service_sets"])
     if options.save:
         with options.save.open("x", encoding="ascii") as out:
             json.dump(report, out, indent=1)

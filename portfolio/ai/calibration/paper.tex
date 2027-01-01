@@ -86,13 +86,13 @@
 \vspace{-5pt}
 \section{Abstract}\label{abstract}
 
-Can a panel of language-model judges reproduce every human score and still disagree on thousands of comparisons? Using two collections of Arena judgments released in 2026, we select one recorded automated vote per battle, treating weak preferences as ties. On 18,158 shared battles two judges suffice to match all 55 human point totals. On 18,927 shared battles three are necessary. One such trio permits every integer from 8,300 to 13,736 disagreements at an exact match. Keeping every human point total preserves the entire Bradley--Terry likelihood. On the first panel even two selections that agree on all pair histograms and match each candidate's human counts of wins, ties and losses can differ by 10,636 disagreements. We then restrict selection to a single randomized, reversal-symmetric rule based on the seven shared judges' votes. The smallest possible worst relative distance between expected and human point totals across both panels is 0.589917\% after rounding. We give checkable finite witnesses and matching bounds for these retrospective calculations. They concern fixed annotations of earlier answers. A prospective predictor requires separate evaluation.
+Can a panel of language-model judges reproduce every human score and still disagree on thousands of comparisons? Using two collections of Arena judgments released in 2026, we select one recorded automated vote per battle, treating weak preferences as ties. On 18,158 shared battles two judges suffice to match all 55 human point totals. On 18,927 shared battles three are necessary. One such trio permits every integer from 8,300 to 13,736 disagreements at an exact match. Keeping every human point total preserves the entire Bradley--Terry likelihood. On the first panel even two selections that agree on all pair histograms and match each candidate's human counts of wins, ties and losses can differ by 10,636 disagreements. We then restrict selection to a single randomized, reversal-symmetric rule based on the seven shared judges' votes. The smallest possible worst relative distance between expected and human point totals across both panels is 0.589917\% after rounding. The Arena votes concern earlier answers. On a separate 2026 release with 1,530 comparisons of Claude Opus 4.6 outputs, automated selections match both human recovery means and all pooled pair counts while preserving up to 24 of 30 task likelihoods. At 24 the exact disagreement counts are 300 to 918 in steps of two. Reproducing every task likelihood as well requires 17 direct human votes outside the panel. All results allow hindsight. A prospective predictor requires separate evaluation.
 
 \section{What a leaderboard can certify}\label{what-a-leaderboard-can-certify}
 
 Consider three battles, one per pair among three candidates. Humans prefer the first over the second, the second over the third and the third over the first. A judge reversing every choice still awards each candidate exactly one win. Any Bradley--Terry fit using those three equally weighted battles is unchanged. A cyclic toy example leaves a practical question unanswered. Can the same effect occur under the severe restriction that one must choose, on each battle, a verdict recorded by a small group of judges and scored under the same convention throughout?
 
-We test this on two finite collections of public annotations from Kargi and Salinas {[}1{]}. An automated panel may be used in several ways. One could weight its members once, choose weights afresh for every pair of competing models, or choose a single verdict separately for every prompt. Each successive decision uses finer information. The following discrepancies measure the best attainable match at different levels. One point is the full credit in one battle. Distance is half the sum of absolute differences between model point totals.
+We first test this on two finite collections of public annotations from Kargi and Salinas {[}1{]}. An automated panel may be used in several ways. One could weight its members once, choose weights afresh for every pair of competing models, or choose a single verdict separately for every prompt. Each successive decision uses finer information. The following discrepancies measure the best attainable match at different levels. One point is the full credit in one battle. Distance is half the sum of absolute differences between model point totals.
 
 \begin{longtable}[]{@{}lrr@{}}
 \toprule\noalign{}
@@ -402,6 +402,35 @@ If the rule sees only counts of wins, ties and losses, we also identify patterns
 
 The prices and rules in the certificate can be checked using only the distributed tables. The rule class was developed during exploration. All seven judges and the common eligibility sets were already part of the study. These calculations use the existing battles and do not add new evaluation runs.
 
+\section{What changes with a 2026 generator?}\label{what-changes-with-a-2026-generator}
+
+JudgmentBench {[}15{]} compares outputs generated with Claude Opus 4.6 under three prompt profiles, intermediate, good and excellent. The three profiles are treatments of one model. The expanded panel was released in November 2026. It pairs each of the 1,530 human choices from the original comparative arm with eight recorded machine choices. Each of the 30 legal tasks has 11 to 23 complete blocks of three comparisons. Some generated outputs recur. Every calculation here uses a fixed assignment and allows a new choice of judge on each ballot.
+
+Yang et al.~{[}15, Appendix A.3{]} report two equally task-weighted statistics. One averages Spearman correlation of the fitted Bradley--Terry order with the prompted order. The other averages the fraction of comparisons favoring the higher prompted level. We recover the human values 0.908 and 0.669 at the source precision, as well as all eight automated higher-profile rates in their Table 10. These rates measure recovery of the prompted order. For example, the reported 0.890 for Claude Opus 4.8 coexists with 1,004 matches to the lawyer in 1,530 decisions.
+
+\textbf{Machine votes alone can reproduce both exact human means}, every pooled profile-pair count and the entire human likelihood on 24 tasks. No such selection can match 25 task likelihoods. At 24, the exact possibilities are \textbf{every even disagreement count from 300 to 918}. Thus agreement on both aggregate metrics coexists with 60\% disagreement on the underlying ballots. The two endpoints have explicit assignments. An exhaustive sum calculation rules out more extreme counts, tracking changes to two profile scores, the rational and irrational parts of the rank statistic and two weighted counts of higher-profile votes.
+
+To see the obstruction, let \(u,v,w\) be changes in wins at the heads of the cyclically directed profile pairs \(I\to G,G\to E,E\to I\) in one task. The score change is \((w-u,u-v,v-w)\) and the higher-profile count changes by \(u+v-w\). Matching a task likelihood requires \(u=v=w\). In four tasks the three feasible intervals have empty intersection. In a fifth task the common value must lie between \(-4\) and \(-1\). That task alone has a comparison count divisible by 19. Clearing denominators in the exact mean and reducing modulo 19 rules out all four values. Together the five tasks lose at least 11 points for the intermediate profile, forcing a sixth change to restore pooled totals.
+
+Now allow a direct human vote when every recorded judge disagrees. For each target minimize the number of such overrides before varying the disagreement count. With all 30 task likelihoods fixed, the rank statistic is automatically preserved. The additional mean in the table is the average higher-profile share across tasks.
+
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+Target & Overrides & Disagreements \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Only pooled profile point totals & 0 & 264--1,063 \\
+All task likelihoods & 16 & 259--911 \\
+All likelihoods and mean rounded to 0.669 & 16 & 261--880 \\
+All likelihoods and exact mean & 17 & 267--875 \\
+\end{longtable}
+
+Every integer in each interval is attained. At 16 overrides the smallest absolute error of the higher-profile mean is \(1/481{,}880{,}599{,}200\). The seventeenth override is an exact-arithmetic effect. The larger distinction is between levels of aggregation. Preserving the score of each actual generated output separately requires 136 overrides. Since all computations can inspect every human ballot, these are restrictions on which recorded labels can be used. They do not establish savings in human review.
+
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/calibration/judgment.pdf}{JudgmentBench supplement} gives the witnesses, sharp ranges, panel exclusions, source checks and proofs. It also specializes established minimum-cost flow duality to express the exact cost of overrides under a point tolerance for strict ballots as an optimization over nested cuts. With varying task sizes, adding an exact task-average higher-profile rate makes selection NP-complete even with two judges that individually preserve every task likelihood. The construction encodes three-dimensional matching {[}3{]} through unit changes on three-profile cycles. Rounding the task contributions instead gives an additive approximation with a bounded sum table. These extensions use strict choices. The Arena and MT-Bench tie conventions remain separate.
+
 \section{Historical test with incomplete human coverage}\label{historical-test-with-incomplete-human-coverage}
 
 The original MT-Bench preference release {[}4{]} presents a different problem. It has all 2,400 automated comparisons of six models on 80 questions and two turns. The 3,355 human judgments cover only 1,814 of those comparison cells. The other 586 are unobserved. Each covered cell gets its mean human point allocation with the same overall weight as every other cell. Each uncovered cell may allocate its point arbitrarily, even fractionally. We matched both stored answer conversations, including message contents and roles, after orienting the candidates consistently for all 3,355 human rows. Human and automated labels are observational records. We make no independence assumption about repeated annotators, turns or user preferences.
@@ -464,15 +493,19 @@ Huang et al.~{[}7{]} study sensitivity of Bradley--Terry \textbf{rankings} to th
 
 Zhu, Xie and Rao {[}13{]} study the sample size and accuracy of unrestricted joint vote tables, including tests on Arena100K. Afrin and Shihab {[}14{]} investigate how well a scalar calibration map travels across tasks. Pattern-based decisions and cross-domain validation therefore have direct precedents. Here a rule must select from observed votes, respect candidate reversal and face both finite schedules. Our target is the best attainable fit in expected candidate totals, including its minimax tolerance across the two panels.
 
+Jha {[}16{]} reports identical six-model rankings from different human pools despite substantial disagreement on individual choices, including on MT-Bench. This provides a direct precedent for the qualitative warning. The present tests require recorded machine votes to reproduce point totals and likelihoods, quantify what is possible on each schedule and, for JudgmentBench {[}15{]}, distinguish exact equality of two aggregate means from preservation within every task. The latter analysis uses the original comparative votes. We do not reassess the source paper's advantage of comparative over rubric judgments.
+
 Classical work on tournament scores and partial tournaments {[}9,10{]} supplies important precedents. Formula (1) and cut feasibility are established ideas. We view the questions about minimum panel size, constrained ballot errors, the joint finite witnesses and the transfer across selection regimes as the contributions to evaluate. The search for prior results was targeted and does not settle priority.
 
 \section{Verification and limitations}\label{verification-and-limitations}
 
-The two modern panels are a retrospective extension of a finding first obtained on MT-Bench. We selected the two all-judge intersections and the blend comparison before tabulating their distances. The panel-size, disagreement, tie-histogram and transfer analyses were developed during exploration. The work has no external preregistration. These statements concern fixed records. Reusing the release does not independently validate the original ratings, source sampling, model configurations or prompt distributions. The common eligible subset may be easier than the excluded rows. A complete audit of the same fields on different panels could give different results.
+The two Arena panels are a retrospective extension of a finding first obtained on MT-Bench. We selected the two all-judge intersections and the blend comparison before tabulating their distances. The panel-size, disagreement, tie-histogram and transfer analyses were developed during exploration. The work has no external preregistration. These statements concern fixed records. Reusing the release does not independently validate the original ratings, source sampling, model configurations or prompt distributions. The common eligible subset may be easier than the excluded rows. A complete audit of the same fields on different panels could give different results.
 
 The checks cover 32 blend optimizations and 16 fractional boundaries, including two weak-vote variants and minimum-degree screens. A separate comparison to exhaustive cut enumeration covers 896 generated networks. For the disagreement recursion, direct enumeration checks all \(21^3=9,261\) ordered triples of three human labels and seven nonempty verdict sets. The historical implementation checks an additional 4,096 small panels and 256 generated panels, all deletion and edit constraints and all leave-one-question-out results. Exact arithmetic verifies the primary discrete endpoints and all four alternative panel-size certificates. A numerical optimizer located candidate solutions. The evidence includes the price vectors, attainable sums, and cut mixtures needed to check them without that solver.
 
 Checks of the common tolerance reconstruct the prices and the rule from exact rational values. A separate implementation accumulates margins from the original records in their source orientations. The offline histogram check takes the supplied local price maxima and disagreement extrema as inputs and proves the aggregate calculation. Rebuilding those local quantities from the observed votes requires the original files. We also retested them with an integer bit-set encoding of the three counts.
+
+The JudgmentBench analysis was added after the Arena and MT-Bench work to test the question on outputs from a 2026 generator. We selected this release for its paired evaluator assignments, dated model provenance and open comparative judgments. Neither the prompted profile order nor the lawyer preferences establish correctness. The source emphasizes associations with answer length and includes separate follow-up experiments {[}15, Appendix A.2{]}. We use the original completed comparisons only. The novelty of these additional results and their portability to other professions require independent review.
 
 The most important external test is to freeze a routing policy using only information available before a human judgment. Evaluate the policy on new tasks, keeping separate records of point error, vote disagreement, coverage and inference cost. The results here justify retaining the last three measurements even when fitted ratings look persuasive. No cost advantage or deployment recommendation follows from the oracle calculation.
 
@@ -529,8 +562,12 @@ N_e\{\operatorname{logit}(x^*_e)-\operatorname{logit}(p_e)\}
   Bin Zhu, Yi Xie and Yanghui Rao (2026). \href{https://arxiv.org/abs/2606.01034}{A Finite-Calibration Regime Map for LLM Judge Panels}.
 \item
   Fariya Afrin and Ibne Farabi Shihab (2026). \href{https://arxiv.org/abs/2609.27954}{When Accuracy Gaps Fail to Certify. Auditing Cross-Domain Recalibration of LLM Judges}.
+\item
+  Russell Yang et al.~(2026). \href{https://arxiv.org/abs/2605.25240v5}{JudgmentBench: Comparing Rubric and Preference Evaluation for Quality Assessment}. \href{https://openreview.net/forum?id=AkC78nUjam}{NeurIPS 2026}. \href{https://huggingface.co/datasets/judgmentbench/JudgmentBench/tree/e4ae23e37c50065d4740b35bf7643616b709e436}{November comparative judgments}.
+\item
+  Anik Jha (2026). \href{https://arxiv.org/abs/2608.15980v1}{Whose Gold? Annotator-Pool Disagreement Is Large at the Item Level, and Hidden by Small Leaderboards}.
 \end{enumerate}
 
-Sources {[}1{]} and {[}4{]} provide third-party data. The accompanying source ledger specifies licenses, filters, changes, provenance and the distinction between the annotation and response dates.
+Sources {[}1{]}, {[}4{]} and {[}15{]} provide third-party data. The accompanying source ledger specifies licenses, filters, changes, provenance and the distinction between the annotation and response dates.
 
 \end{document}

@@ -67,3 +67,68 @@ if __name__ == "__main__":
     assert expanded == json.loads((evidence/"general.json").read_text())
     print("PASS  General demand", expanded["example"]["steps"], "convolution steps,",
           expanded["safe"]["states"], "states for the clipping bound and a failure control")
+    from scripts import bounded, bounded_retest, excursions
+    reflected = bounded.run()
+    assert reflected == json.loads((evidence/"bounded.json").read_text())
+    suffixes = sum(row["checks"]["suffix"] for key, row in reflected.items()
+                   if key.endswith("_paths"))
+    print("PASS  Bounded demand", suffixes, "suffix paths,",
+          reflected["span_coefficients"]["checked"], "projection identities")
+    killed = bounded_retest.run()
+    assert killed == json.loads((evidence/"bounded_retest.json").read_text())
+    roots = killed["thresholds"]["thresholds_by_lead"]
+    assert roots == reflected["integer_thresholds"]["thresholds_by_lead"]
+    print("PASS  Reversed killed walk", len(roots), "matching thresholds,",
+          killed["irrational_savings"]["false_strict_positivity"],
+          "failures of the strict-positivity control")
+    residuals = excursions.run()
+    assert residuals == json.loads((evidence/"excursions.json").read_text())
+    print("PASS  Positive excursions", residuals["residuals"]["windows"], "windows,",
+          residuals["residuals"]["terminal_checks"], "terminal checks,",
+          len(residuals["mixed"]["families"]), "mixed-law exponents")
+
+    from scripts import smooth
+    continuous=smooth.run()
+    assert continuous==json.loads((evidence/"smooth.json").read_text())
+    print("PASS  Smooth demand",sum(k["coefficients"] for k in continuous["killed"]),
+          "exact coefficients,",continuous["reset"]["conditional_cases"],"residual tests")
+    from scripts import allleads
+    matched = allleads.run()
+    assert matched == json.loads((evidence/"allleads.json").read_text())
+    print("PASS  Smooth separation", matched["inequalities"], "inequalities,",
+          matched["paths"]["perturbed_reflections"], "reflections,",
+          matched["paths"]["reset_pairs"], "reset pairs")
+
+    print("PASS  Weighted comparison",matched["weighted"]["placements"],"placements,",
+          matched["weighted"]["unrolled"],"shortfall updates")
+    from scripts import variation, variation_tail, variation_exp, tail, reversal
+    project = variation.run()
+    assert project == json.loads((evidence/"variation.json").read_text())
+    infinite = variation_tail.run()
+    assert infinite == json.loads((evidence/"variation_tail.json").read_text())
+    print("PASS  Projection",sum(k["gradient_identities"] for k in project["forecast"]),
+          "gradient checks,",sum(k["checks"] for k in project["paths"]),"histories,",
+          infinite["forecast_differences"],"infinite-variance checks")
+    exponential = variation_exp.run()
+    assert exponential == json.loads((evidence/"variation_exp.json").read_text())
+    assert variation_exp.run(172) == exponential
+    print("PASS  Exponential series at 145 and 172 decimal digits")
+    plus = tail.run()
+    minus = reversal.run()
+    assert plus == json.loads((evidence/"tail.json").read_text())
+    assert minus == json.loads((evidence/"reversal.json").read_text())
+    print("PASS  Tail comparison",plus["conditional_moment_checks"],"moments,",
+          minus["conditional_shifted_checks"],"shifted targets")
+
+    from scripts import hyper, hyper_price, ifr
+    for name, module in (("hyper",hyper),("hyper_price",hyper_price),("ifr",ifr)):
+        checked=module.run()
+        assert checked == json.loads((evidence/(name+".json")).read_text())
+        print("PASS", name, "phase-type demand checks")
+
+    from scripts import revisit
+    checked=revisit.run()
+    assert checked==json.loads((evidence/"revisit.json").read_text())
+    print("PASS  Reoptimized three-point setting", checked['cop']['series_terms'],
+          "terms,", checked['derivatives']['transitions'],"transitions,",
+          checked["projections"]["5/2"]["relative_to_best_pct"],"percent")

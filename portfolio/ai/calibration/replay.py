@@ -140,6 +140,8 @@ if __name__ == '__main__':
     subprocess.run([sys.executable, '-B', str(ROOT.parent/'arena'/'checks.py')], check=True)
     for script in ('disagreement','histogram','signature'):
         subprocess.run([sys.executable, '-B', str(ROOT.parent/'arena'/(script+'.py'))], check=True)
+    for script in ('solve', 'retest', 'sharp', 'hardness'):
+        subprocess.run([sys.executable, '-B', str(ROOT.parent/'judgment'/(script+'.py'))], check=True)
     for name, record in analyze().items():
         assert (ROOT/name).read_text(encoding='ascii') == record, name
     small = experiments()

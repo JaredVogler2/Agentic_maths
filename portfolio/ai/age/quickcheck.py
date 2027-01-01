@@ -1,8 +1,9 @@
-"""Short exact checks of earlier failures, width growth and perfect-link costs."""
+"""Short exact checks of width, priority, perfect links and single-attempt costs."""
 from fractions import Fraction as F
 from itertools import count
 from scripts.model import Model, Cut, serve_cohorts, tail, pad
 from scripts.window_controls import witness
+from scripts.tail_capacity import serial_example
 
 
 def width_growth():
@@ -79,6 +80,9 @@ def main():
     a,b,gap = witness()
     print(f"PASS  Slow class at slots 251 and 252, attempts {a:.10f} and {b:.10f}")
     print(f"      Earlier failed mass exceeding available slow service {gap:.10f}")
+    direct = serial_example(25)
+    assert direct == F(3645262903987, 2329089562800)
+    print("PASS  Two users, one attempt, exact optimal total cost in slot 25", direct)
     for copies in (1, 3, 10, 97):
         w, opt = verify(copies)
         print(f"PASS  N={5 * copies}  per five users, Whittle {w}, optimum {opt}, gap 5/126")
