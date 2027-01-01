@@ -1,0 +1,9 @@
+{
+  "topic": "Branching system inspection",
+  "question": "How much can an inspector save by changing the next test after observing previous outcomes?",
+  "claim": "For independent fair tests the worst ratio has order n / log² n on binary trees and n / log n on positive DNF. A budget of N literal occurrences alone gives order N (log log N)² / (log N)^(5/2).",
+  "example": "On a constructed tree of 20,840,446 tests, every fixed sheet costs more than 12,544 tests in expectation. Exploring only reachable branches costs fewer than 38, certifying a factor above 330.",
+  "evidence": "Exact optimizers cover 380 tree models and 498 padded formulas. Other checks cover 95,489 failure certificates, 548,864 sparse-formula cases and 215,424 literal-budget cases.",
+  "limits": "Fixed sheets cannot skip tests before certification. The joint literal-budget theorem uses at most n variables. A sharp upper bound for general read-once formulas remains open here.",
+  "review": "Check the conditional comparisons in Theorem 4, the lists and final rounds in Theorem 4a and the two sampling stages in Theorem 4b. For trees, check compulsory failures after conditioning."
+}

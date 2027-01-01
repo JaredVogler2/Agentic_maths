@@ -1,0 +1,9 @@
+{
+  "topic": "LLM judge agreement",
+  "question": "Can an automated panel reproduce every model’s human point total yet disagree on thousands of individual comparisons?",
+  "claim": "Counting weak votes as ties, matching all human scores takes at least two or three judges on the two Arena panels, choosing a judge separately per battle. Both minima are three when weak votes count as quarter preferences or full wins.",
+  "example": "On 18,927 battles the specified trio permits every disagreement count from 8,300 to 13,736 at an exact score match. A single rule on the seven shared judges’ votes needs 0.589917% tolerance across both panels, in expectation.",
+  "evidence": "Exact interval checks, 32 mixture solutions and 16 sensitivity boundaries. Separate checks of the common tolerance and tie histograms use all 17 original files.",
+  "limits": "Selectors can use hindsight. The 2026 judge release uses earlier answers. Reproducing local histogram bounds requires the original files. No result ranks current systems.",
+  "review": "Check the one-vote correction in equation (5), the shared rule and the scope of its tolerance. Test a frozen rule prospectively on new battles."
+}

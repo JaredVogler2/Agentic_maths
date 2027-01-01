@@ -1,0 +1,466 @@
+{
+  "chutes": {
+    "geometry_hash": "bbe8a3a105cf92d600520dd5ab4525a57253dc81d869bd860d9bfed6aa33755a",
+    "groups": {
+      "12_all": {
+        "D": 100763600,
+        "O": 99738438,
+        "W": 24310735,
+        "batches": 2687,
+        "first_max_row": 11577,
+        "latency_at_1": 99844454,
+        "latency_at_5": 99748853,
+        "maximum": [
+          32299,
+          24595
+        ],
+        "min_work_at_O": 24353357,
+        "over_1pct": 467,
+        "over_5pct": 127,
+        "penalty": 715,
+        "penalty_at_1": 96,
+        "penalty_at_5": 15,
+        "source_order": 219097297
+      },
+      "12_concurrent_distinct": {
+        "D": 224919,
+        "O": 224445,
+        "W": 83685,
+        "batches": 79,
+        "first_max_row": 19902,
+        "latency_at_1": 224445,
+        "latency_at_5": 224445,
+        "maximum": [
+          1174,
+          1125
+        ],
+        "min_work_at_O": 83704,
+        "over_1pct": 4,
+        "over_5pct": 0,
+        "penalty": 9,
+        "penalty_at_1": 0,
+        "penalty_at_5": 0,
+        "source_order": 544265
+      },
+      "12_distinct": {
+        "D": 41712011,
+        "O": 41363570,
+        "W": 10920598,
+        "batches": 1383,
+        "first_max_row": 16777,
+        "latency_at_1": 41389149,
+        "latency_at_5": 41367583,
+        "maximum": [
+          53760,
+          42305
+        ],
+        "min_work_at_O": 10936908,
+        "over_1pct": 174,
+        "over_5pct": 44,
+        "penalty": 308,
+        "penalty_at_1": 32,
+        "penalty_at_5": 4,
+        "source_order": 91113154
+      },
+      "8_all": {
+        "D": 1343349002,
+        "O": 1335193396,
+        "W": 436673236,
+        "batches": 64477,
+        "first_max_row": 11604,
+        "latency_at_1": 1336110035,
+        "latency_at_5": 1335308170,
+        "maximum": [
+          25813,
+          17160
+        ],
+        "min_work_at_O": 437019186,
+        "over_1pct": 6434,
+        "over_5pct": 1738,
+        "penalty": 9881,
+        "penalty_at_1": 926,
+        "penalty_at_5": 166,
+        "source_order": 2452518378
+      },
+      "8_concurrent_distinct": {
+        "D": 25631072,
+        "O": 25517383,
+        "W": 10690623,
+        "batches": 4499,
+        "first_max_row": 20973,
+        "latency_at_1": 25518488,
+        "latency_at_5": 25517713,
+        "maximum": [
+          499,
+          429
+        ],
+        "min_work_at_O": 10693756,
+        "over_1pct": 201,
+        "over_5pct": 16,
+        "penalty": 408,
+        "penalty_at_1": 15,
+        "penalty_at_5": 1,
+        "source_order": 49630185
+      },
+      "8_distinct": {
+        "D": 818956329,
+        "O": 814214063,
+        "W": 277106063,
+        "batches": 42852,
+        "first_max_row": 36173,
+        "latency_at_1": 814534572,
+        "latency_at_5": 814254755,
+        "maximum": [
+          26136,
+          18266
+        ],
+        "min_work_at_O": 277285610,
+        "over_1pct": 3963,
+        "over_5pct": 944,
+        "penalty": 6385,
+        "penalty_at_1": 459,
+        "penalty_at_5": 77,
+        "source_order": 1459993438
+      }
+    },
+    "results_hash": "49cf76d2f173c9ed0b2aa98ca10e16a03ecd018cc00d8d0ff86c5dcf54e40ac4"
+  },
+  "freeinference": {
+    "geometry_hash": "b5e9189053bc4aeced1dad1f623e325d3578fe3232627f47760da0636d1cfcb4",
+    "groups": {
+      "12_all": {
+        "D": 76704870,
+        "O": 75630334,
+        "W": 21089693,
+        "batches": 1706,
+        "first_max_row": 34177,
+        "latency_at_1": 75699570,
+        "latency_at_5": 75636862,
+        "maximum": [
+          15729,
+          9302
+        ],
+        "min_work_at_O": 21109190,
+        "over_1pct": 413,
+        "over_5pct": 127,
+        "penalty": 748,
+        "penalty_at_1": 108,
+        "penalty_at_5": 3,
+        "source_order": 238859434
+      },
+      "12_distinct": {
+        "D": 10755567,
+        "O": 10645226,
+        "W": 4481735,
+        "batches": 830,
+        "first_max_row": 34177,
+        "latency_at_1": 10658143,
+        "latency_at_5": 10645226,
+        "maximum": [
+          15729,
+          9302
+        ],
+        "min_work_at_O": 4485902,
+        "over_1pct": 274,
+        "over_5pct": 45,
+        "penalty": 563,
+        "penalty_at_1": 92,
+        "penalty_at_5": 0,
+        "source_order": 33566546
+      },
+      "8_all": {
+        "D": 1106882439,
+        "O": 1097283229,
+        "W": 405707335,
+        "batches": 40943,
+        "first_max_row": 34206,
+        "latency_at_1": 1098214870,
+        "latency_at_5": 1097386037,
+        "maximum": [
+          25363,
+          15225
+        ],
+        "min_work_at_O": 405959132,
+        "over_1pct": 5968,
+        "over_5pct": 1717,
+        "penalty": 11999,
+        "penalty_at_1": 1507,
+        "penalty_at_5": 55,
+        "source_order": 2639440767
+      },
+      "8_concurrent_distinct": {
+        "D": 1351089,
+        "O": 1340281,
+        "W": 539698,
+        "batches": 36,
+        "first_max_row": 40830,
+        "latency_at_1": 1340281,
+        "latency_at_5": 1340281,
+        "maximum": [
+          60024,
+          57334
+        ],
+        "min_work_at_O": 539811,
+        "over_1pct": 6,
+        "over_5pct": 0,
+        "penalty": 10,
+        "penalty_at_1": 0,
+        "penalty_at_5": 0,
+        "source_order": 2393112
+      },
+      "8_distinct": {
+        "D": 256481268,
+        "O": 254248191,
+        "W": 125113125,
+        "batches": 22984,
+        "first_max_row": 34176,
+        "latency_at_1": 254461302,
+        "latency_at_5": 254254776,
+        "maximum": [
+          11216,
+          7282
+        ],
+        "min_work_at_O": 125188838,
+        "over_1pct": 4303,
+        "over_5pct": 848,
+        "penalty": 9875,
+        "penalty_at_1": 1268,
+        "penalty_at_5": 13,
+        "source_order": 629007213
+      }
+    },
+    "results_hash": "976d1954b2314e52c8d60f09886e03ac75802665376139ee0d0da5a56138f210"
+  },
+  "start_chutes": {
+    "geometry_hash": "a3e9779e1a0c5f104f0983b7eaadc0e77f3bf89f6cbc0ed490fab591771570bf",
+    "groups": {
+      "12_all": {
+        "D": 100495980,
+        "O": 99435331,
+        "W": 24254544,
+        "batches": 2687,
+        "first_max_row": 36177,
+        "latency_at_1": 99556961,
+        "latency_at_5": 99455614,
+        "maximum": [
+          35144,
+          25604
+        ],
+        "min_work_at_O": 24299305,
+        "over_1pct": 466,
+        "over_5pct": 131,
+        "penalty": 729,
+        "penalty_at_1": 101,
+        "penalty_at_5": 22,
+        "source_order": 217368617
+      },
+      "12_concurrent_distinct": {
+        "D": 353454,
+        "O": 353309,
+        "W": 119300,
+        "batches": 90,
+        "first_max_row": 20152,
+        "latency_at_1": 353309,
+        "latency_at_5": 353309,
+        "maximum": [
+          1204,
+          1167
+        ],
+        "min_work_at_O": 119319,
+        "over_1pct": 4,
+        "over_5pct": 0,
+        "penalty": 11,
+        "penalty_at_1": 0,
+        "penalty_at_5": 0,
+        "source_order": 899563
+      },
+      "12_distinct": {
+        "D": 41833871,
+        "O": 41453841,
+        "W": 10891851,
+        "batches": 1385,
+        "first_max_row": 36177,
+        "latency_at_1": 41487779,
+        "latency_at_5": 41457485,
+        "maximum": [
+          35144,
+          25604
+        ],
+        "min_work_at_O": 10907396,
+        "over_1pct": 181,
+        "over_5pct": 49,
+        "penalty": 321,
+        "penalty_at_1": 36,
+        "penalty_at_5": 6,
+        "source_order": 90067273
+      },
+      "8_all": {
+        "D": 1344402316,
+        "O": 1336229021,
+        "W": 436668391,
+        "batches": 64477,
+        "first_max_row": 6817,
+        "latency_at_1": 1337254597,
+        "latency_at_5": 1336335675,
+        "maximum": [
+          55420,
+          36527
+        ],
+        "min_work_at_O": 437009886,
+        "over_1pct": 6362,
+        "over_5pct": 1728,
+        "penalty": 9838,
+        "penalty_at_1": 945,
+        "penalty_at_5": 148,
+        "source_order": 2447928332
+      },
+      "8_concurrent_distinct": {
+        "D": 24990086,
+        "O": 24873915,
+        "W": 10285785,
+        "batches": 4529,
+        "first_max_row": 7825,
+        "latency_at_1": 24876330,
+        "latency_at_5": 24873915,
+        "maximum": [
+          23581,
+          20613
+        ],
+        "min_work_at_O": 10289541,
+        "over_1pct": 181,
+        "over_5pct": 13,
+        "penalty": 394,
+        "penalty_at_1": 12,
+        "penalty_at_5": 0,
+        "source_order": 46760227
+      },
+      "8_distinct": {
+        "D": 830625290,
+        "O": 825712626,
+        "W": 280276485,
+        "batches": 43183,
+        "first_max_row": 36173,
+        "latency_at_1": 826085529,
+        "latency_at_5": 825748420,
+        "maximum": [
+          24487,
+          17280
+        ],
+        "min_work_at_O": 280456655,
+        "over_1pct": 4066,
+        "over_5pct": 962,
+        "penalty": 6573,
+        "penalty_at_1": 488,
+        "penalty_at_5": 65,
+        "source_order": 1473607890
+      }
+    },
+    "results_hash": "bc5d4b04b2b50cecdc200a28d7d2706fa2f7b9365f1dff93adc59f18ede63803"
+  },
+  "start_freeinference": {
+    "geometry_hash": "419a86b4c23669530b11462e8ca97cb1e28580ba68518780d90e345ae7b6730f",
+    "groups": {
+      "12_all": {
+        "D": 76753290,
+        "O": 75664978,
+        "W": 21004901,
+        "batches": 1706,
+        "first_max_row": 40377,
+        "latency_at_1": 75738621,
+        "latency_at_5": 75673492,
+        "maximum": [
+          74735,
+          45248
+        ],
+        "min_work_at_O": 21028876,
+        "over_1pct": 394,
+        "over_5pct": 112,
+        "penalty": 760,
+        "penalty_at_1": 102,
+        "penalty_at_5": 5,
+        "source_order": 236648663
+      },
+      "12_distinct": {
+        "D": 10236614,
+        "O": 10127182,
+        "W": 4261359,
+        "batches": 827,
+        "first_max_row": 40827,
+        "latency_at_1": 10146594,
+        "latency_at_5": 10128833,
+        "maximum": [
+          30208,
+          21397
+        ],
+        "min_work_at_O": 4265570,
+        "over_1pct": 257,
+        "over_5pct": 47,
+        "penalty": 564,
+        "penalty_at_1": 84,
+        "penalty_at_5": 1,
+        "source_order": 31840051
+      },
+      "8_all": {
+        "D": 1109570569,
+        "O": 1099987578,
+        "W": 407235825,
+        "batches": 40943,
+        "first_max_row": 34205,
+        "latency_at_1": 1100743021,
+        "latency_at_5": 1100060552,
+        "maximum": [
+          19561,
+          11947
+        ],
+        "min_work_at_O": 407493072,
+        "over_1pct": 5932,
+        "over_5pct": 1691,
+        "penalty": 11931,
+        "penalty_at_1": 1422,
+        "penalty_at_5": 58,
+        "source_order": 2642550311
+      },
+      "8_concurrent_distinct": {
+        "D": 2298687,
+        "O": 2289046,
+        "W": 990326,
+        "batches": 55,
+        "first_max_row": 7884,
+        "latency_at_1": 2289046,
+        "latency_at_5": 2289046,
+        "maximum": [
+          79442,
+          76963
+        ],
+        "min_work_at_O": 990437,
+        "over_1pct": 3,
+        "over_5pct": 0,
+        "penalty": 10,
+        "penalty_at_1": 0,
+        "penalty_at_5": 0,
+        "source_order": 4821350
+      },
+      "8_distinct": {
+        "D": 253591222,
+        "O": 251446549,
+        "W": 124095203,
+        "batches": 22932,
+        "first_max_row": 34205,
+        "latency_at_1": 251624158,
+        "latency_at_5": 251452399,
+        "maximum": [
+          19561,
+          11947
+        ],
+        "min_work_at_O": 124172533,
+        "over_1pct": 4253,
+        "over_5pct": 811,
+        "penalty": 9793,
+        "penalty_at_1": 1195,
+        "penalty_at_5": 13,
+        "source_order": 619325668
+      }
+    },
+    "results_hash": "25dec8b46645dac3e850fe10e23194787c18135ae30ce3f4374dcd666181f54d"
+  }
+}

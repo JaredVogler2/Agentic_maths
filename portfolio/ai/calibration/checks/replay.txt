@@ -1,0 +1,150 @@
+Excess in points for G, CG and CDGV: 2411/60 353/8 1393/40
+For at most 20 questions, weighted residual >= 41/60
+Required crossings [81, 89, 70] minus possible overlaps [50, 39]
+PASS all 62 cuts for each witness. Exact minima 21 questions or 151 calls.
+100k triple for alternate conventions: Llama-3.3-70B, Qwen3.5-27B, Qwen3-32B
+PASS 100k raw 28 pairs ruled out by at least 29/2 points on a shared cut. All scores balanced by a triple.
+PASS 100k direction 28 pairs ruled out by at least 83/2 points on a shared cut. All scores balanced by a triple.
+100k all exact disagreement endpoints [3694, 15859]
+100k small exact disagreement endpoints [7732, 12131]
+140k triple for alternate conventions: Llama-3.3-70B, Qwen3.5-27B, DeepSeek-V3.2
+PASS 140k raw 21 pairs ruled out by at least 209/2 points on a shared cut. All scores balanced by a triple.
+PASS 140k direction 21 pairs ruled out by at least 105 points on a shared cut. All scores balanced by a triple.
+140k all exact disagreement endpoints [5905, 15832]
+140k small exact disagreement endpoints [8300, 13736]
+PASS 32 committee optimizations, 16 thresholds, 896 exhaustive cut checks, 9261 small ballot tables.
+{
+  "100k_small": [
+    {
+      "low": 7732,
+      "high": 11221,
+      "positive_gaps": 634,
+      "unit_gaps": 29,
+      "max_gap": 28
+    },
+    {
+      "low": 8571,
+      "high": 12131,
+      "positive_gaps": 642,
+      "unit_gaps": 24,
+      "max_gap": 27
+    }
+  ],
+  "100k_all": [
+    {
+      "low": 3694,
+      "high": 14806,
+      "positive_gaps": 1067,
+      "unit_gaps": 17,
+      "max_gap": 49
+    },
+    {
+      "low": 5551,
+      "high": 15859,
+      "positive_gaps": 1081,
+      "unit_gaps": 30,
+      "max_gap": 49
+    }
+  ],
+  "140k_small": [
+    {
+      "low": 8300,
+      "high": 12842,
+      "positive_gaps": 693,
+      "unit_gaps": 8,
+      "max_gap": 44
+    },
+    {
+      "low": 9113,
+      "high": 13736,
+      "positive_gaps": 738,
+      "unit_gaps": 8,
+      "max_gap": 44
+    }
+  ],
+  "140k_all": [
+    {
+      "low": 5905,
+      "high": 14633,
+      "positive_gaps": 1003,
+      "unit_gaps": 10,
+      "max_gap": 61
+    },
+    {
+      "low": 7187,
+      "high": 15832,
+      "positive_gaps": 1106,
+      "unit_gaps": 6,
+      "max_gap": 53
+    }
+  ]
+}
+{"panel": "100k", "global_ties": 7100, "tie_L1": 0, "disagreement": [4476, 15112], "width": 10636, "upper_bound": 10636, "source_checked": false}
+{"panel": "140k", "global_ties": 5165, "tie_L1": 60, "disagreement": [6920, 14111], "width": 7191, "upper_bound": 7191, "source_checked": false}
+{
+  "six_judge_exclusions": 28,
+  "weakest_exclusion": 56.25,
+  "common": {
+    "fraction": "77472983314969601701813517545817/13132855362181596812826317700098254",
+    "percent": 0.5899172813405598,
+    "distances": [
+      107.11717994581885,
+      111.65364383932776
+    ]
+  },
+  "unconstrained": {
+    "orbits": 784,
+    "optimal": 85.04662419966961,
+    "exact": "837498992862463/9847527761904"
+  },
+  "calibrated": {
+    "orbits": 966,
+    "optimal": 194.9341387994034,
+    "exact": "208860380277912642925967659866585169/1071440752062623597308358878211566"
+  },
+  "training_price_half_range": 1.799378463847144,
+  "combined": {
+    "orbits": 966,
+    "optimal": 188.28520148806186,
+    "exact": "40180240392632717858798966720035013/213400947472658003825699462208678"
+  },
+  "anonymous_100k": {
+    "orbits": 16,
+    "optimal": 370.2100709849157,
+    "exact": "1668907/4508"
+  },
+  "anonymous_140k": {
+    "orbits": 16,
+    "optimal": 460.91363035384853,
+    "exact": "2324520181/5043288"
+  },
+  "pair": [
+    8,
+    530.5,
+    1315.0
+  ],
+  "trio": [
+    13824,
+    566.0,
+    1861.0
+  ],
+  "raw": {
+    "orbits": 810,
+    "optimal": 83.01054932764272,
+    "exact": "43847996267164301/528221974463706"
+  },
+  "direction": {
+    "orbits": 786,
+    "optimal": 84.83736606865283,
+    "exact": "3107865321076997/36633213230147"
+  },
+  "prescreen": {
+    "orbits": 810,
+    "optimal": 83.35053902526923,
+    "exact": "750931686301467/9009320096584"
+  }
+}
+Flow distance, missing human scores unrestricted: 353/8 points
+Projection KL sum in [12.57023212, 12.57023216] nats (outward rounded)
+The same complete strict rank order is attainable. All 80 leave-one-out checks passed.
+PASS exact flow, dual bounds, witnesses, all evidence, 4096 small panels and 256 generated panels.

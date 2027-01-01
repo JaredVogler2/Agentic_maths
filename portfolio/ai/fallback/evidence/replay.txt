@@ -1,0 +1,61 @@
+Product recovery 91/185
+Pairwise-independent witness 86/185
+Pairwise-independent witness 96/185
+PASS. Within P, minimum total variation to reach 1/2 is 3/32
+U residual oscillation 6 sharp TV to half-value break-even 1/32
+B residual oscillation 16/3 sharp TV to half-value break-even 9/256
+P residual oscillation 2 sharp TV to half-value break-even 3/32
+PASS. All three margin classes have matching distance bounds and witnesses.
+airline tasks 50 variable triples 3 contrast rank 3
+retail tasks 114 variable triples 11 contrast rank 11
+telecom tasks 114 variable triples 9 contrast rank 9
+pooled tasks 278 variable triples 23 contrast rank 23
+Binary task endpoint controls 250
+Common law endpoints U B P, product, then taskwise U B P
+airline_C 2/19 15/56 1/8 55/224 5/28 43/224 165/896 4/57 16/55 3/32 59/224 5/28 43/224
+airline_G 7/57 14/57 33/226 26/113 21/113 45/226 173/904 5/58 17/56 13/113 59/226 21/113 45/226
+airline_O 13/62 1/3 19/84 9/28 17/63 71/252 277/1008 11/64 25/64 17/84 13/36 17/63 71/252
+retail_C 7/16 33/52 98/205 124/205 106/205 116/205 111/205 15/52 47/62 81/205 139/205 21/41 117/205
+retail_G 15/41 27/47 36/89 48/89 79/178 1/2 42/89 12/49 7/10 30/89 107/178 39/89 45/89
+retail_O 17/45 29/48 78/185 21/37 86/185 96/185 91/185 14/51 38/53 69/185 116/185 17/37 97/185
+telecom_C 21/110 28/111 182/885 72/295 197/885 203/885 267/1180 6/37 17/57 157/885 242/885 194/885 206/885
+telecom_G 7/96 1/8 62/759 85/759 71/759 7/69 9/92 5/98 1/6 17/253 32/253 68/759 80/759
+telecom_O 5/49 34/201 44/395 121/790 51/395 54/395 421/3160 7/100 43/203 36/395 141/790 99/790 111/790
+pooled_C 79/327 10/33 18/73 127/438 347/1314 119/438 235/876 55/331 131/345 259/1314 220/657 113/438 61/219
+pooled_G 39/287 119/589 176/1163 225/1163 196/1163 206/1163 403/2326 9/101 42/149 137/1163 262/1163 188/1163 215/1163
+pooled_O 58/303 13/53 81/409 96/409 260/1227 90/409 177/818 13/105 53/160 64/409 116/409 84/409 93/409
+retail_without_0 13/34 23/38 47/109 62/109 52/109 56/109 163/327
+retail_without_1 10/27 19/32 20/47 53/94 22/47 24/47 139/282
+retail_without_2 4/9 23/38 51/110 63/110 28/55 29/55 57/110
+retail_without_3 7/19 4/7 2/5 19/35 16/35 52/105 149/315
+parity 0 1 0 1 0 1 1/2
+Historical and control cases agree on B assignments and P Latin witnesses.
+Two-permutation maps miss one pooled endpoint by 1/58311
+Parity control has only 1/2 for two-permutation alignments, yet spans [0,1].
+Banking 2026. U B P, product, minimum over 576 Latin squares
+bank_CGK_C 16/87 21/88 5/26 80/351 11/54 151/702 587/2808 11/54
+bank_CGK_G 9/79 30/167 85/649 104/649 90/649 98/649 375/2596 90/649
+bank_CGK_K 9/151 4/31 43/609 67/609 50/609 2/21 215/2436 50/609
+bank_CGQ_C 3/28 24/143 67/560 87/560 21/160 81/560 11/80 37/280
+bank_CGQ_G 7/130 18/137 40/533 60/533 93/1066 54/533 50/533 47/533
+bank_CGQ_Q 13/75 37/154 115/609 139/609 35/174 130/609 6/29 41/203
+bank_CKQ_C 21/149 2/9 96/607 126/607 108/607 115/607 445/2428 108/607
+bank_CKQ_K 5/131 14/135 2/41 48/533 34/533 1/13 149/2132 34/533
+bank_CKQ_Q 31/158 23/82 138/649 168/649 150/649 157/649 613/2596 150/649
+bank_GKQ_G 1/10 25/154 69/607 91/607 75/607 85/607 159/1214 75/607
+bank_GKQ_K 3/140 1/11 19/560 23/280 1/20 19/280 13/224 1/20
+bank_GKQ_Q 38/175 51/178 53/234 7/26 85/351 10/39 349/1404 85/351
+174 ratio certificates. One 2026 triple has three lower ends below every Latin schedule.
+retail_O price 1/2 same-label rescues / eligible 26 48 permutation and Latin signs (negative, tie, positive) [315, 24, 237] [486, 0, 90]
+bank_CGQ_C price 3/20 same-label rescues / eligible 22 142 permutation and Latin signs (negative, tie, positive) [486, 42, 48] [576, 0, 0]
+bank_GKQ_Q price 1/4 same-label rescues / eligible 41 174 permutation and Latin signs (negative, tie, positive) [310, 21, 245] [424, 0, 152]
+Single-task deletions preserving both decisions 112 of 114
+Exceptional retail rows and certified upper ends [(36, '84/169'), (38, '88/177')]
+Distance breakpoints (gain magnitude, TV) for sign 1 [('0', '0'), ('7/4', '7/64'), ('7/2', '21/64'), ('17/4', '15/32'), ('37/8', '9/16'), ('5', '11/16')]
+Distance breakpoints (gain magnitude, TV) for sign -1 [('0', '0'), ('5/2', '5/32'), ('27/8', '1/4'), ('4', '21/64'), ('9/2', '13/32'), ('19/4', '31/64'), ('39/8', '69/128'), ('5', '5/8')]
+24 distance primal/dual certificates. Every segment has a common dual support.
+Voice 2026. 900 task opportunities and 3,600 scored trials.
+Verified the entire voice_retry_results.txt transcript, including all 18 witness tables.
+At quarter value, domain-only worst-case training gain +0.25, held-out total -4.
+PASS two independent integer enumerators agree for 169 distinct sets of pair counts, including family holdouts
+PASS. All calculations are exact rational checks on the frozen panels.

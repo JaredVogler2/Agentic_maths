@@ -1,0 +1,9 @@
+{
+  "topic": "Speculative decoding trees",
+  "question": "Which verification tree guarantees the most matched greedy tokens when rank frequencies are known but dependence across positions is unknown?",
+  "claim": "A first-exit linear program gives the sharp adverse depth. An optimal static tree uses an additive penalty threshold. The price of assuming independence can approach the smaller of the node budget and horizon.",
+  "example": "With 25 nodes and five first labels, the independence-optimal chain guarantees 1/3 matched tokens. Extending five chains to depth five guarantees 11/3 with the same rank frequencies.",
+  "evidence": "On 512 matched prompts, 508 six-position rank strings changed between Qwen3.5 sizes. Within templates, the robust tree transferred from the other size lost 70 comparisons and tied 10. Tests include 4,732 direct full-path programs.",
+  "limits": "The proof uses uncensored path ranks and equal node costs. The matched probe covers two small 2026 checkpoints in one family and four synthetic templates. It measures no latency gain.",
+  "review": "Check the first-exit marginal argument and how leading siblings change the feasible trees. Would a small local recalibration still help on operational traffic and different model families?"
+}

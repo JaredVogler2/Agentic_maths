@@ -1,0 +1,74 @@
+{
+  "base_checks": 6147,
+  "finite_horizon_clips": 1244160,
+  "pathwise_tie_checks": 392000,
+  "powers": {
+    "constant_alpha_errors_at_state_zero": 1023,
+    "exact_state_lead_checks": 1050621,
+    "last_failure_at_floor_L_over_4": 60,
+    "maxlead": 1024,
+    "nonzero_above_cutoff": 836876,
+    "rows": [
+      {
+        "cutoff": 0,
+        "first_state_with_nonzero_residual": 0,
+        "lead": 2,
+        "lower_state_coefficients_canceled": false
+      },
+      {
+        "cutoff": 1,
+        "first_state_with_nonzero_residual": 0,
+        "lead": 4,
+        "lower_state_coefficients_canceled": false
+      },
+      {
+        "cutoff": 2,
+        "first_state_with_nonzero_residual": 0,
+        "lead": 8,
+        "lower_state_coefficients_canceled": false
+      },
+      {
+        "cutoff": 4,
+        "first_state_with_nonzero_residual": 2,
+        "lead": 16,
+        "lower_state_coefficients_canceled": false
+      },
+      {
+        "cutoff": 8,
+        "first_state_with_nonzero_residual": 6,
+        "lead": 32,
+        "lower_state_coefficients_canceled": false
+      },
+      {
+        "cutoff": 16,
+        "first_state_with_nonzero_residual": 17,
+        "lead": 64,
+        "lower_state_coefficients_canceled": true
+      },
+      {
+        "cutoff": 32,
+        "first_state_with_nonzero_residual": 41,
+        "lead": 128,
+        "lower_state_coefficients_canceled": true
+      },
+      {
+        "cutoff": 64,
+        "first_state_with_nonzero_residual": 94,
+        "lead": 256,
+        "lower_state_coefficients_canceled": true
+      },
+      {
+        "cutoff": 128,
+        "first_state_with_nonzero_residual": 205,
+        "lead": 512,
+        "lower_state_coefficients_canceled": true
+      },
+      {
+        "cutoff": 256,
+        "first_state_with_nonzero_residual": 438,
+        "lead": 1024,
+        "lower_state_coefficients_canceled": true
+      }
+    ]
+  }
+}

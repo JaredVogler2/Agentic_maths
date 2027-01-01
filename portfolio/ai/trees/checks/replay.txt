@@ -1,0 +1,207 @@
+PASS: 25 nodes. Product tree worst mean = 1/3. A feasible alternative guarantees 11/3.
+Two depths: 1287 integer tables, 11025 tree-law values, 3087 unrestricted versus ordered optima, 3087 TV-stress optima.
+Three depths: 4732 direct full path LPs, 105 unrestricted optima and flow completions.
+Fractional certificate: value 23/4, 5913 canonical integer profiles bounded by 57/10.
+Randomization boundary: pure 51/50, hidden mixture 251/200.
+Product separation: 28 symbolic-family inputs, 4 direct large-alphabet and 3 binary cases.
+Compression checked on 84926 trees, 953616 nonempty prefixes and 25 sharp examples.
+Top-k: 840 optimal values agree across the two-level formula, ordered cores (7814 LPs) and every permitted tree (4116 full LPs).
+exact TV network solves 107440
+budget cases 4960
+individual nominal optima retained 125361
+positive switch ties 310
+strict deep wins 1490
+strict root side 3160
+Distinct six-position paths under labels 1, 2, pooled remainder
+sort 37
+total 10
+json 2
+dispatch 4
+Designs verifying at least one second choice without its first sibling {'robust': 22, 'product': 21, 'joint': 31, 'tv': 21}
+Within-template differences in observed means
+sort -59/640
+total 0
+json 0
+dispatch 1/32
+Dispatch, training first half, B=4, TV radius 0 free and required-sibling guarantees 45/32 35/32
+Dispatch, training first half, B=4, TV radius 1/16 free and required-sibling guarantees 33/32 29/32
+PASS. Replayed all held-out means and certified both sibling examples.
+Panel 0.8B
+Design comparisons 70, ordered candidates 29148, full-path retests 840.
+Means by condition over two calibration directions and five budgets unless marked unseen.
+condition method train_worst train_independent train_observed test_worst test_observed tv_worst
+sort robust 2.71250 2.82457 2.79062 2.66406 2.73281 2.16719
+sort product 2.52813 2.99396 2.86563 2.50625 2.82500 1.96719
+sort joint 2.60625 2.94003 2.90000 2.57969 2.81875 2.03281
+sort tv 2.63594 2.70185 2.67500 2.60781 2.64844 2.23594
+total robust 2.03750 2.03774 2.03750 2.03750 2.03750 1.81250
+total product 2.03750 2.03774 2.03750 2.03750 2.03750 1.81250
+total joint 2.02813 2.03457 2.03750 2.02813 2.03437 1.81250
+total tv 2.03750 2.03774 2.03750 2.03750 2.03750 1.81250
+json robust 5.59375 5.59375 5.59375 5.59375 5.59375 4.41875
+json product 5.59375 5.59375 5.59375 5.59375 5.59375 4.41875
+json joint 5.59375 5.59375 5.59375 5.59375 5.59375 4.41875
+json tv 5.59375 5.59375 5.59375 5.59375 5.59375 4.41875
+dispatch robust 1.28125 1.55873 1.28125 1.28125 1.28125 0.90625
+dispatch product 1.26250 1.56253 1.26250 1.25000 1.25000 0.90625
+dispatch joint 1.08125 1.21187 1.28125 1.08125 1.28125 0.85625
+dispatch tv 1.26250 1.56253 1.26250 1.25000 1.25000 0.90625
+pooled robust 1.93672 2.06905 1.99687 1.93672 1.99687 1.59922
+pooled product 1.72695 2.09842 2.13008 1.72852 2.12891 1.38945
+pooled joint 1.57734 1.97093 2.41758 1.57734 2.41758 1.32812
+pooled tv 1.92461 2.02111 1.98086 1.92461 1.98086 1.62461
+unseen robust 1.98138 2.10139 2.14076 1.61328 1.63750 1.66146
+unseen product 1.82500 2.16222 2.26523 1.68906 1.71680 1.49362
+unseen joint 1.55391 1.98058 2.54857 1.18359 1.22539 1.28529
+unseen tv 1.97526 2.09000 2.12383 1.63906 1.66328 1.66471
+within train_worst: robust wins/ties/losses 11/29/0, mean difference 0.05078
+within test_worst: robust wins/ties/losses 11/29/0, mean difference 0.04727
+within test_observed: robust wins/ties/losses 4/29/7, mean difference -0.01523
+pooled train_worst: robust wins/ties/losses 8/2/0, mean difference 0.20977
+pooled test_worst: robust wins/ties/losses 8/2/0, mean difference 0.20820
+pooled test_observed: robust wins/ties/losses 2/2/6, mean difference -0.13203
+unseen train_worst: robust wins/ties/losses 13/7/0, mean difference 0.15638
+unseen test_worst: robust wins/ties/losses 0/18/2, mean difference -0.07578
+unseen test_observed: robust wins/ties/losses 0/16/4, mean difference -0.07930
+task calibration max_TV within_1/16
+dispatch first 1/8 0
+dispatch second 1/8 0
+dispatch unseen 281/384 0
+json first 1/64 1
+json second 1/64 1
+json unseen 73/96 0
+pooled first 5/128 1
+pooled second 5/128 1
+sort first 7/64 0
+sort second 7/64 0
+sort unseen 57/64 0
+total first 5/64 0
+total second 5/64 0
+total unseen 83/96 0
+Designs with held-out histograms in the ambiguity set: 80
+Distinct paths: sort 37 total 10 json 2 dispatch 4
+First four columns after cases count nonunique optima. Other entries are means.
+group cases ordered_robust_n secondary_n product_n joint_n robust_low robust_high secondary_low secondary_high product_low product_high joint_low joint_high difference_low difference_high reported_delta
+within 40 21 13 13 25 931/320 7453/2560 7453/2560 7453/2560 1873/640 1873/640 7503/2560 751/256 -11/640 -39/2560 -39/2560
+pooled 10 2 0 0 0 4979/2560 5241/2560 639/320 639/320 545/256 545/256 6189/2560 6189/2560 -471/2560 -209/2560 -169/1280
+unseen 20 5 0 0 1 4057/2560 4591/2560 131/80 131/80 879/512 879/512 759/640 803/640 -169/1280 49/640 -203/2560
+Additional ordered-core LPs 45690, full LP retests 43
+group method cases illegal strict_loss mean_loss max_loss
+within robust 40 22 8 3/160 5/16
+within tv 40 21 3 7/1280 1/8
+pooled robust 10 0 0 0 0
+pooled tv 10 0 0 0 0
+unseen robust 20 0 0 0 0
+unseen tv 20 0 0 0 0
+Panel 2B
+Design comparisons 70, ordered candidates 29148, full-path retests 840.
+Means by condition over two calibration directions and five budgets unless marked unseen.
+condition method train_worst train_independent train_observed test_worst test_observed tv_worst
+sort robust 3.80469 3.97925 3.89062 3.77813 3.86563 2.85156
+sort product 3.78906 4.01403 3.91094 3.78906 3.91094 2.83594
+sort joint 3.77500 4.00344 3.92813 3.75781 3.88906 2.82187
+sort tv 3.63906 3.68636 3.65000 3.59687 3.62344 2.91406
+total robust 0.72656 0.78821 1.06563 0.72656 1.06563 0.35156
+total product 0.72656 0.78821 1.06563 0.72656 1.06563 0.35156
+total joint 0.48438 0.64762 1.16250 0.48438 1.16250 0.29688
+total tv 0.72656 0.78821 1.06563 0.72656 1.06563 0.35156
+json robust 3.92813 4.03409 4.04688 3.92500 4.04375 3.07344
+json product 3.92500 4.05196 4.04375 3.92500 4.04375 3.10000
+json joint 3.70000 3.90041 4.20000 3.70000 4.19375 2.95000
+json tv 3.92500 4.05196 4.04375 3.92500 4.04375 3.10000
+dispatch robust 1.48438 1.86175 1.48438 1.48438 1.48438 1.29688
+dispatch product 1.48438 1.86175 1.48438 1.48438 1.48438 1.29688
+dispatch joint 1.48438 1.59885 1.48438 1.48438 1.48438 1.29688
+dispatch tv 1.48438 1.86175 1.48438 1.48438 1.48438 1.29688
+pooled robust 1.99414 2.15532 2.09922 1.99414 2.09922 1.61250
+pooled product 1.87461 2.28719 2.29336 1.86602 2.29023 1.49336
+pooled joint 1.79180 2.21053 2.40078 1.78867 2.37305 1.41680
+pooled tv 1.98750 2.17630 2.12383 1.98750 2.12383 1.61250
+unseen robust 2.07773 2.25367 2.20169 2.03398 2.07695 1.61419
+unseen product 1.97174 2.34353 2.33789 2.10703 2.13008 1.52812
+unseen joint 1.86849 2.24548 2.43984 2.11211 2.15781 1.43750
+unseen tv 2.03490 2.20165 2.16797 1.96680 2.04609 1.62813
+within train_worst: robust wins/ties/losses 4/36/0, mean difference 0.00469
+within test_worst: robust wins/ties/losses 0/37/3, mean difference -0.00273
+within test_observed: robust wins/ties/losses 0/37/3, mean difference -0.01133
+pooled train_worst: robust wins/ties/losses 10/0/0, mean difference 0.11953
+pooled test_worst: robust wins/ties/losses 10/0/0, mean difference 0.12812
+pooled test_observed: robust wins/ties/losses 0/0/10, mean difference -0.19102
+unseen train_worst: robust wins/ties/losses 19/1/0, mean difference 0.10599
+unseen test_worst: robust wins/ties/losses 4/7/9, mean difference -0.07305
+unseen test_observed: robust wins/ties/losses 4/7/9, mean difference -0.05312
+task calibration max_TV within_1/16
+dispatch first 7/64 0
+dispatch second 7/64 0
+dispatch unseen 95/128 0
+json first 1/16 1
+json second 1/16 1
+json unseen 169/384 0
+pooled first 13/256 1
+pooled second 13/256 1
+sort first 3/32 0
+sort second 3/32 0
+sort unseen 43/64 0
+total first 7/64 0
+total second 7/64 0
+total unseen 343/384 0
+Designs with held-out histograms in the ambiguity set: 80
+Distinct paths: sort 13 total 5 json 5 dispatch 9
+First four columns after cases count nonunique optima. Other entries are means.
+group cases ordered_robust_n secondary_n product_n joint_n robust_low robust_high secondary_low secondary_high product_low product_high joint_low joint_high difference_low difference_high reported_delta
+within 40 25 4 4 23 6399/2560 6709/2560 3347/1280 3347/1280 6723/2560 6723/2560 3431/1280 6871/2560 -81/640 -7/1280 -29/2560
+pooled 10 2 0 0 0 5251/2560 2707/1280 2687/1280 2687/1280 5863/2560 5863/2560 1215/512 1215/512 -153/640 -449/2560 -489/2560
+unseen 20 4 0 0 0 999/512 5421/2560 5317/2560 5317/2560 5453/2560 5453/2560 1381/640 1381/640 -229/1280 -1/80 -17/320
+Additional ordered-core LPs 12984, full LP retests 20
+group method cases illegal strict_loss mean_loss max_loss
+within robust 40 10 2 31/2560 9/32
+within tv 40 10 2 7/2560 3/32
+pooled robust 10 0 0 0 0
+pooled tv 10 0 0 0 0
+unseen robust 20 0 0 0 0
+unseen tv 20 0 0 0 0
+Matched prompts. Paths or positions with a different top-two-or-tail label.
+sort 125/128 260/768
+total 128/128 406/768
+json 127/128 208/768
+dispatch 128/128 358/768
+Cross-size training-to-test histograms inside 1/16: 0/20.
+Frozen source-size policy minus refit target-size policy on target test inputs.
+source group method cases mean_floor W/T/L_floor mean_observed W/T/L_observed
+0.8B within robust 40 -235/256 0/5/35 -2581/2560 0/4/36
+0.8B within product 40 -1277/1280 0/7/33 -2921/2560 0/6/34
+0.8B within joint 40 -807/1280 3/18/19 -611/640 0/10/30
+0.8B within tv 40 -421/512 0/5/35 -2299/2560 0/4/36
+0.8B pooled robust 10 -403/2560 0/0/10 -37/320 2/2/6
+0.8B pooled product 10 9/320 6/0/4 -343/2560 0/0/10
+0.8B pooled joint 10 -29/2560 4/1/5 -183/640 0/0/10
+0.8B pooled tv 10 -609/2560 0/0/10 -129/512 0/2/8
+2B within robust 40 -529/512 0/6/34 -2509/2560 0/6/34
+2B within product 40 -1169/1280 0/6/34 -589/640 0/6/34
+2B within joint 40 -961/1280 0/13/27 -2049/2560 0/6/34
+2B within tv 40 -317/320 0/6/34 -607/640 0/6/34
+2B pooled robust 10 -859/2560 0/0/10 -151/1280 2/1/7
+2B pooled product 10 -917/2560 0/1/9 -29/512 2/0/8
+2B pooled joint 10 -431/1280 3/0/7 -781/1280 0/0/10
+2B pooled tv 10 -207/640 0/0/10 0 6/0/4
+Matched subsets 10199296, grouped multisets 59950, ranking controls 769
+Within template only. Every line averages 40 budget and half comparisons.
+Bounds concern old minus refit. Count forced losses when even the best old optimum loses.
+Robust and TV ties range over ordered candidates. Product and joint range over all exact-budget trees.
+target method old full min_delta max_delta forced_losses subset1 subset2 subset4
+0.8B joint 5457/2560 3753/1280 -599/512 -87/128 20 225373/81920 4832273/1720320 4653822071/1626562560
+0.8B product 321/160 1873/640 -1277/1280 -581/640 32 225373/81920 14529757/5160960 1557211133/542187520
+0.8B robust 309/160 7453/2560 -2763/2560 -629/1280 19
+0.8B tv 4951/2560 7379/2560 -709/640 -1073/2560 16
+2B joint 4423/2560 6867/2560 -1667/1280 -57/80 21 178027/81920 4002913/1720320 4049654999/1626562560
+2B product 1901/1280 6723/2560 -1657/1280 -1229/1280 28 178027/81920 6023641/2580480 28865807/11618304
+2B robust 4113/2560 3347/1280 -2897/2560 -261/512 18
+2B tv 53/32 6539/2560 -2613/2560 -103/320 15
+Direct subset checks: 1024 single prompts and 32256 distinct pairs, 320 means
+Single fresh prompt compared with best old transfer. Ties can be broken in hindsight.
+target method fresh_worst fresh_best old_best worst_fresh_minus_best_old strict_losses_of_old
+0.8B product 185779/81920 476267/163840 323/160 20403/81920 22
+0.8B joint 185779/81920 476267/163840 5763/2560 1363/81920 14
+2B product 9943/5120 435449/163840 853/512 1413/5120 17
+2B joint 9943/5120 435449/163840 2519/1280 -133/5120 13
+PASS: all offline replay results match.

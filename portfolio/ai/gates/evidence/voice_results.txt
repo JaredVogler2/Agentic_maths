@@ -1,0 +1,128 @@
+Voice v2 transfer test. Direction A (Google package) minus B (OpenAI package).
+I means Interaction, G means Generation and IG requires both. Intervals use counts.
+Known requires explicit passes. Stress allows unscored components to resolve either way.
+Arms       task successes / scored     errors     zero utterances     official mean cell reward
+g_new        792 / 900                   0                11            0.880000000
+o_new        795 / 900                   0                67            0.883333333
+g_old        616 / 898                   2                 0            0.685079365
+o_old        712 / 891                   9                 0            0.799125782
+Historical joint complete-cell sample excludes hi/telecom, ko/airline, zh/airline, zh/retail, zh/telecom
+
+December 900 slots per arm. Raw A/B 792 795 lead -3
+I pass counts (known, possible) A/B (395, 402) (220, 225) lead known (78, 272) stress (73, 279)
+I joint counts under stress A/B (298, 402) (123, 225)
+G pass counts (known, possible) A/B (537, 552) (503, 595) lead known (-74, 135) stress (-166, 145)
+G joint counts under stress A/B (429, 543) (398, 595)
+IG pass counts (known, possible) A/B (246, 254) (133, 143) lead known (26, 195) stress (16, 203)
+IG joint counts under stress A/B (159, 254) (51, 143)
+December matched cells 650 slots per arm. Raw A/B 573 577 lead -4
+I pass counts (known, possible) A/B (336, 343) (184, 188) lead known (75, 221) stress (71, 228)
+G pass counts (known, possible) A/B (447, 458) (379, 435) lead known (-9, 137) stress (-65, 143)
+IG pass counts (known, possible) A/B (219, 227) (112, 120) lead known (36, 170) stress (28, 178)
+October matched cells 650 slots per arm. Raw A/B 478 517 lead -39
+I pass counts (known, possible) A/B (113, 116) (226, 227) lead known (-210, 6) stress (-211, 9)
+G pass counts (known, possible) A/B (274, 290) (416, 423) lead known (-278, -28) stress (-282, -15)
+IG pass counts (known, possible) A/B (56, 61) (150, 153) lead known (-148, -1) stress (-151, 4)
+
+December paired task counts. Both, A only, B only, neither 732 60 63 45
+Credit only the 732 shared successes. All 50 quality rows remain eligible in each cell.
+I known A/B (249, 395) (80, 220) lead (29, 315)
+I stress A/B (249, 402) (80, 225) lead (24, 322)
+G known A/B (375, 527) (341, 503) lead (-128, 186)
+G stress A/B (375, 537) (341, 594) lead (-219, 196)
+IG known A/B (128, 246) (32, 133) lead (-5, 214)
+IG stress A/B (128, 254) (32, 143) lead (-15, 222)
+Matched checks. Observed arm-cell-gate cases and three-row controls 216 17496
+
+December with unscored components free. Each row gives raw task lead, I bounds and IG bounds.
+en/airline    -4   (-14, 2)     (-10, 6)
+en/retail     -3   (-13, 8)     (-5, 16)
+en/telecom     0   (9, 11)      (9, 11)
+es/airline     2   (9, 25)      (-4, 13)
+es/retail      3   (13, 24)     (3, 14)
+es/telecom    -1   (8, 12)      (3, 7)
+hi/airline    -2   (4, 23)      (3, 22)
+hi/retail     -1   (4, 25)      (-7, 10)
+hi/telecom     1   (28, 31)     (7, 10)
+ko/airline     1   (1, 14)      (-4, 8)
+ko/retail     -3   (0, 17)      (-4, 8)
+ko/telecom     1   (12, 18)     (8, 13)
+pt/airline     3   (6, 19)      (3, 17)
+pt/retail      1   (9, 20)      (9, 21)
+pt/telecom     0   (24, 24)     (20, 20)
+zh/airline    -5   (-11, -1)    (-5, 2)
+zh/retail      3   (-12, 2)     (-6, 2)
+zh/telecom     1   (-4, 5)      (-4, 3)
+
+I stress. Strict positive lead possible above discount 1/94 and forced above 3/76
+Information retained, group count, lead interval
+Pooled 1 (62, 287)
+Domain 3 (62, 287)
+Language 6 (72, 281)
+Lower signs 2 (73, 287)
+zh/airline separately 2 (72, 287)
+All cells 18 (73, 279)
+Delete one cell raw range (-6, 2) lower range (45, 87) minimum at hi/telecom
+Delete one language raw range (-7, 4) lower range (34, 100) minimum at pt
+Delete one domain raw range (-5, 2) lower range (-4, 78) minimum at telecom
+
+IG stress. Strict positive lead possible above discount 3/206 and forced above 3/19
+Information retained, group count, lead interval
+Pooled 1 (-5, 226)
+Domain 3 (-5, 222)
+Language 6 (10, 207)
+Lower signs 2 (16, 209)
+zh/airline separately 2 (5, 224)
+All cells 18 (16, 203)
+Delete one cell raw range (-6, 2) lower range (-4, 26) minimum at pt/telecom
+Delete one language raw range (-7, 4) lower range (-16, 31) minimum at pt
+Delete one domain raw range (-5, 2) lower range (-27, 33) minimum at telecom
+
+Interaction variants. Keep the failure threshold of two, dropping one criterion at a time.
+December nonresponse (flagged, unknown) A/B (224, 5) (832, 0) lead after omission (-197, 15)
+December interruption (flagged, unknown) A/B (467, 0) (535, 0) lead after omission (29, 254)
+December selectivity (flagged, unknown) A/B (422, 11) (218, 9) lead after omission (189, 376)
+December monologue (flagged, unknown) A/B (10, 5) (10, 0) lead after omission (73, 279)
+December tool_misuse (flagged, unknown) A/B (431, 6) (344, 0) lead after omission (77, 291)
+October matched cells nonresponse (flagged, unknown) A/B (523, 0) (561, 0) lead after omission (-363, -90)
+October matched cells interruption (flagged, unknown) A/B (363, 0) (300, 0) lead after omission (-313, -68)
+October matched cells selectivity (flagged, unknown) A/B (402, 5) (162, 2) lead after omission (-231, 28)
+October matched cells monologue (flagged, unknown) A/B (66, 0) (7, 0) lead after omission (-211, 14)
+October matched cells tool_misuse (flagged, unknown) A/B (367, 2) (206, 1) lead after omission (-259, 16)
+Minimum binary Interaction verdict changes to erase strict guarantee 73
+
+December curves. Base + sum of multiplicity times min(1, index * eta).
+Top bucket is one above the maximum reported count. The empty cap is -1.
+I lower base 73 index-to-multiplicity {1: 16, 2: 42} D(1) 131 first best common cap 0
+I upper base 279 index-to-multiplicity {1: 2} D(1) 281 first best common cap 0
+G lower base 0 index-to-multiplicity {1: 27, 2: 3} D(1) 30 first best common cap -1
+G upper base 145 index-to-multiplicity {1: 7, 2: 13} D(1) 165 first best common cap 0
+IG lower base 16 index-to-multiplicity {1: 23, 2: 33} D(1) 72 first best common cap 0
+IG upper base 203 index-to-multiplicity {1: 1} D(1) 204 first best common cap 0
+faults lower base 73 index-to-multiplicity {1: 23, 2: 42} D(1) 138 first best common cap 1
+faults upper base 279 index-to-multiplicity {1: 17} D(1) 296 first best common cap 1
+All flag count caps 0 through 5 [(48, 149), (73, 279), (-22, 180), (-54, 38), (-4, -1), (-3, -3)]
+relax lower base 73 index-to-multiplicity {1: 16, 2: 42} D(1) 131 first best common cap 0
+relax upper base 279 index-to-multiplicity {1: 2} D(1) 281 first best common cap 0
+Relaxing nonresponse only. Hard gate, relaxed gate, all (73, 279) (-197, 15) (-3, -3)
+Strict guarantee at full discount iff relaxation below 73/270
+lower coefficients for (1, lambda, lambda*theta) (-3, 76, -270)
+upper coefficients for (1, lambda, lambda*theta) (-3, 282, -264)
+literal lower base 11 index-to-multiplicity {1: 40, 2: 18, 3: 1, 4: 1} D(1) 71 first best common cap 58
+literal upper base 93 index-to-multiplicity {1: 65, 2: 18, 3: 9, 5: 2} D(1) 187 first best common cap 19
+cap 9 A (12, 79) B (110, 213) lead (-201, -31)
+cap 19 A (439, 541) B (448, 547) lead (-108, 93)
+cap 58 A (789, 792) B (771, 778) lead (11, 21)
+zero lower base 0 index-to-multiplicity {1: 38, 2: 27, 3: 1, 4: 1} D(1) 67 first best common cap -1
+zero upper base 160 index-to-multiplicity {1: 65, 2: 15, 3: 8, 5: 2} D(1) 250 first best common cap 19
+cap 9 lead (-202, 26)
+cap 19 lead (-119, 160)
+cap 58 lead (0, 88)
+missing lower base 0 index-to-multiplicity {1: 38, 2: 21} D(1) 59 first best common cap -1
+missing upper base 175 index-to-multiplicity {1: 71, 2: 12, 3: 9} D(1) 267 first best common cap 21
+cap 9 lead (-226, 31)
+cap 19 lead (-135, 173)
+cap 58 lead (-7, 110)
+
+Verified 16 complete curves by independent integer flow and 81 attempted mergers of four sign cells.
+Exhaustive check. Marginal panels, distinct linked signed panels counted within each, prices 6561 9801 5

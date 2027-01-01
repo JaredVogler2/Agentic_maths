@@ -1,0 +1,137 @@
+{
+  "repo": "sierra-research/tau2-bench",
+  "commit": "9826b62bc1ef4d00e70339c0d84a083d7e35ec79",
+  "models": {
+    "g_new": "gemini-live-1_google_2026-12-16",
+    "o_new": "gpt-live-1-2_openai_2026-12-13",
+    "g_old": "gemini-3-8-live-extended-thinking_google_2026-10-07",
+    "o_old": "gpt-live-1_openai_2026-10-20"
+  },
+  "sources": {
+    "manifest.json": {
+      "path": "web/leaderboard/public/submissions/manifest.json",
+      "sha256": "613121ef1c03d6fef430ee6b500862a9257ff6b3d6e52401be94c19504d98deb",
+      "size": 4789
+    },
+    "frame.json": {
+      "path": "data/tau2/benchmarks/voice.json",
+      "sha256": "43408edd4ecaecd1c2fa339ce976bbd392a5e97b8ae817b2fa4dfb3c75f78686",
+      "size": 3364
+    },
+    "benchmark-quality-schema.json": {
+      "path": "web/leaderboard/public/submissions/schema_benchmark_quality.json",
+      "sha256": "a7cc7a74572f1474dc38d792dc4eaf882b28c57f73f86180ab2f34adc5a07b76",
+      "size": 9037
+    },
+    "benchmark-metadata-schema.json": {
+      "path": "web/leaderboard/public/submissions/schema_benchmark_metadata.json",
+      "sha256": "106a3b52a6c679d4e2024cbc1fe4e78574029be6ea5d9fccc66d05d9dd6a28c3",
+      "size": 5051
+    },
+    "publication.md": {
+      "path": "docs/voice-v2-publication.md",
+      "sha256": "e774cf3699295c186efca9dd92a70c13d48a4b6a3737a9b1a5cac2f737b9607a",
+      "size": 9926
+    },
+    "leaderboard.md": {
+      "path": "docs/leaderboard-submission.md",
+      "sha256": "a47663eda25b4e7d543d6338ec36c64d76c5e4ca0486b8533de92a50582a0860",
+      "size": 50370
+    },
+    "benchmark_quality.py": {
+      "path": "src/tau2/scripts/leaderboard/benchmark_quality.py",
+      "sha256": "212c1ac647b0a283f96e6cbcb0f9dafdccf84a77c3d7792dd7c84d7cebf71c8a",
+      "size": 10917
+    },
+    "benchmark_package.py": {
+      "path": "src/tau2/scripts/leaderboard/benchmark_package.py",
+      "sha256": "32ff8347c9453389885872e21dea7ce7b26cd2bfdfb3b7ce71c43237fbbee9ad",
+      "size": 11456
+    },
+    "call_quality.py": {
+      "path": "src/tau2/metrics/call_quality.py",
+      "sha256": "041aec70d07421a24f971e2f73e89df6c3003ea9cc38aebc6014181cb683a638",
+      "size": 9053
+    },
+    "interaction_quality.py": {
+      "path": "src/tau2/metrics/interaction_quality.py",
+      "sha256": "b9494bc624a6ed24fb43864147b2e8778bd8b5bc800d21ece43d9d097a199eec",
+      "size": 7050
+    },
+    "benchmark_metrics.py": {
+      "path": "src/tau2/metrics/benchmark.py",
+      "sha256": "0af2ff4f85727888843edff22f07223508f9086467a57e70774a7ac7e85ee384",
+      "size": 24073
+    },
+    "benchmark_schema.py": {
+      "path": "src/tau2/data_model/benchmark.py",
+      "sha256": "a7e8276fb25d75dd1f9829c97ee557463055672aaa15dc5e3c54ce82d60319e7",
+      "size": 28644
+    },
+    "LICENSE": {
+      "path": "LICENSE",
+      "sha256": "e67c5aa0074dfcaefd3c3a1aedb94cb539234aecd15d5a972574e3200e6252fe",
+      "size": 1072
+    },
+    "g_new_quality.json": {
+      "path": "web/leaderboard/public/submissions/gemini-live-1_google_2026-12-16/benchmark-quality.json",
+      "sha256": "981d11dd9924502ff5e39b0822de6720cac7ff90d5fa8fe260354dce56a51180",
+      "size": 380837
+    },
+    "g_new_submission.json": {
+      "path": "web/leaderboard/public/submissions/gemini-live-1_google_2026-12-16/benchmark-submission.json",
+      "sha256": "661c349e67812fc90b463c8a23d61ad2c2587b816de5ada54dd3a99ca74fa7be",
+      "size": 414382
+    },
+    "g_new_metadata.json": {
+      "path": "web/leaderboard/public/submissions/gemini-live-1_google_2026-12-16/benchmark-metadata.json",
+      "sha256": "fcf23c0b3d59234835e80afcea9f3c16fa894386250b8f0e5bfbf7db3c565070",
+      "size": 893
+    },
+    "o_new_quality.json": {
+      "path": "web/leaderboard/public/submissions/gpt-live-1-2_openai_2026-12-13/benchmark-quality.json",
+      "sha256": "f2d63d610c79d1e28dbb23332b46aa1dc9a116a4ba88696989233c8035922992",
+      "size": 381209
+    },
+    "o_new_submission.json": {
+      "path": "web/leaderboard/public/submissions/gpt-live-1-2_openai_2026-12-13/benchmark-submission.json",
+      "sha256": "58f423ffb3497de2ee0e33f4dc88d95fd3c4be7ef5f0b09aa3bbc484d1df4605",
+      "size": 474577
+    },
+    "o_new_metadata.json": {
+      "path": "web/leaderboard/public/submissions/gpt-live-1-2_openai_2026-12-13/benchmark-metadata.json",
+      "sha256": "cabfa757776323a722c80b1c92d8e940da2fc2478de3eb888c07a2055396cc4a",
+      "size": 2316
+    },
+    "g_old_quality.json": {
+      "path": "web/leaderboard/public/submissions/gemini-3-8-live-extended-thinking_google_2026-10-07/benchmark-quality.json",
+      "sha256": "02ecf2326668e143dbdf92ceeb24dfb325da3a5e133db4bb8cdf9438229a8b9f",
+      "size": 380187
+    },
+    "g_old_submission.json": {
+      "path": "web/leaderboard/public/submissions/gemini-3-8-live-extended-thinking_google_2026-10-07/benchmark-submission.json",
+      "sha256": "d1a5274d4b06c549a23d5532aafed199626300863375a5d7be6c4ed9c08c0592",
+      "size": 414502
+    },
+    "g_old_metadata.json": {
+      "path": "web/leaderboard/public/submissions/gemini-3-8-live-extended-thinking_google_2026-10-07/benchmark-metadata.json",
+      "sha256": "f5f431f2211f4cada74cf38a74ae00b2e0b0fd7df059d9a8cbd7405723b1a617",
+      "size": 1029
+    },
+    "o_old_quality.json": {
+      "path": "web/leaderboard/public/submissions/gpt-live-1_openai_2026-10-20/benchmark-quality.json",
+      "sha256": "cd227b0cd237d0bb84df201c6ad2f309bca27319375301041baa5670af8509a4",
+      "size": 376971
+    },
+    "o_old_submission.json": {
+      "path": "web/leaderboard/public/submissions/gpt-live-1_openai_2026-10-20/benchmark-submission.json",
+      "sha256": "6ca69a56fc4d8b518c0e49d97a8b468b8885633b8d4194ffe9e2b29dc3f12f1d",
+      "size": 414498
+    },
+    "o_old_metadata.json": {
+      "path": "web/leaderboard/public/submissions/gpt-live-1_openai_2026-10-20/benchmark-metadata.json",
+      "sha256": "1811d8e3752d3070d15fbd1628dafd5314fb7395d3ef69b6e74defd5004aa0c4",
+      "size": 915
+    }
+  }
+}

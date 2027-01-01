@@ -1,0 +1,109 @@
+PASS: nominal 184 pages, robust 200, one extra token can cost 8 of 100 jobs.
+PASS: all 32 single deletions fail with minimum prompt 479. Two suffice.
+PASS: three-job family separates prompt and duration rules for four page sizes.
+Small independent length and subset oracles: 18360 profiles with B,G, 57147 capacity comparisons, 4301 nominal-cap cases where tail-only selection overestimates robust size.
+Both finite repairs passed literal-length checks on all 18360 profiles.
+Mixed-size constructions: 560 checked, 560 nonempty, 560 trimmed.
+Triangular cohorts: 84 page/ratio designs, 1698 retained-short counts.
+Failure controls: joint-tail obstruction, equal prompts, omitted upper endpoint.
+One-deletion threshold examples checked at every tick 6270, with losses 0/1/2 in 1140/2425/2705 cases.
+Finite controls passed for strict greedy gap, failed joint caps, survivor-only growth, rounding carry and long horizons.
+Every tick checked in 1,200 heterogeneous profiles and 60 aligned stress profiles.
+Initial conflicts 968, longest repairs 1260, clipped constructions 21492, with rejections 5247, multiple rejections 1255.
+trace B G rule batches any >1page >1pct median_extra p95_extra max_extra loss_hist
+code 1 1 +1 275 62 62 0 0 32 32 0=213,1=62
+code 1 1 2d 275 63 63 0 0 32 96 0=212,1=63
+code 1 4 +1 275 243 243 0 32 32 32 0=32,1=243
+code 1 4 2d 275 243 243 0 32 96 155 0=32,1=243
+code 16 1 +1 275 51 35 0 0 3 6 0=224,1=51
+code 16 1 2d 275 55 41 0 0 3 7 0=220,1=55
+code 16 4 +1 275 195 140 0 2 4 6 0=80,1=195
+code 16 4 2d 275 215 186 0 3 8 15 0=60,1=215
+code 64 1 +1 275 24 8 0 0 1 4 0=251,1=24
+code 64 1 2d 275 27 8 0 0 1 4 0=248,1=27
+code 64 4 +1 275 86 26 0 0 2 4 0=189,1=86
+code 64 4 2d 275 122 55 0 0 3 7 0=153,1=122
+conv 1 1 +1 605 567 567 0 31 32 32 0=38,1=567
+conv 1 1 2d 605 585 585 215 279 896 1667 0=20,1=584,2=1
+conv 1 4 +1 605 605 605 0 32 32 32 1=605
+conv 1 4 2d 605 605 605 537 832 1474 2849 1=596,2=9
+conv 16 1 +1 605 497 353 0 2 4 6 0=108,1=497
+conv 16 1 2d 605 578 561 221 18 55 105 0=27,1=577,2=1
+conv 16 4 +1 605 530 380 0 2 4 6 0=75,1=530
+conv 16 4 2d 605 605 605 537 52 93 176 1=596,2=9
+conv 64 1 +1 605 197 52 0 0 2 3 0=408,1=197
+conv 64 1 2d 605 511 453 200 4 14 27 0=94,1=510,2=1
+conv 64 4 +1 605 217 59 0 0 2 3 0=388,1=217
+conv 64 4 2d 605 604 601 499 13 24 48 0=1,1=597,2=7
+Azure cases 10560, one-larger subsets retested 8355
+label G rule cohorts any >1page >1pct max_extra tail_violations loss_hist
+all 1 +1 5946 4601 3170 0 8 0 0=1345,1=4601
+all 1 2d 5946 5185 5011 0 206 0 0=761,1=5185
+all 4 +1 5946 5170 3561 0 8 0 0=776,1=5170
+all 4 2d 5946 5894 5878 0 326 0 0=52,1=5894
+deepseek-v4-flash 1 +1 3409 2699 1869 0 8 0 0=710,1=2699
+deepseek-v4-flash 1 2d 3409 3037 2958 0 206 0 0=372,1=3037
+deepseek-v4-flash 4 +1 3409 3001 2071 0 8 0 0=408,1=3001
+deepseek-v4-flash 4 2d 3409 3395 3393 0 326 0 0=14,1=3395
+diffusiongemma 1 +1 4 2 1 0 2 0 0=2,1=2
+diffusiongemma 1 2d 4 3 3 0 63 0 0=1,1=3
+diffusiongemma 4 +1 4 3 2 0 3 0 0=1,1=3
+diffusiongemma 4 2d 4 4 4 0 108 0 1=4
+glm-5.2 1 +1 284 197 129 0 6 0 0=87,1=197
+glm-5.2 1 2d 284 229 220 0 171 0 0=55,1=229
+glm-5.2 4 +1 284 230 151 0 6 0 0=54,1=230
+glm-5.2 4 2d 284 278 277 0 231 0 0=6,1=278
+glm-5.3 1 +1 204 142 102 0 7 0 0=62,1=142
+glm-5.3 1 2d 204 167 160 0 146 0 0=37,1=167
+glm-5.3 4 +1 204 172 121 0 7 0 0=32,1=172
+glm-5.3 4 2d 204 200 198 0 250 0 0=4,1=200
+glm-5.3-flash 1 +1 1600 1225 831 0 7 0 0=375,1=1225
+glm-5.3-flash 1 2d 1600 1379 1318 0 153 0 0=221,1=1379
+glm-5.3-flash 4 +1 1600 1375 940 0 7 0 0=225,1=1375
+glm-5.3-flash 4 2d 1600 1580 1572 0 230 0 0=20,1=1580
+kimi-k2.7-code 1 +1 7 3 2 0 2 0 0=4,1=3
+kimi-k2.7-code 1 2d 7 4 4 0 149 0 0=3,1=4
+kimi-k2.7-code 4 +1 7 4 2 0 2 0 0=3,1=4
+kimi-k2.7-code 4 2d 7 7 7 0 193 0 1=7
+minimax-m3 1 +1 363 280 201 0 7 0 0=83,1=280
+minimax-m3 1 2d 363 306 290 0 192 0 0=57,1=306
+minimax-m3 4 +1 363 323 232 0 7 0 0=40,1=323
+minimax-m3 4 2d 363 361 359 0 221 0 0=2,1=361
+qwen3.6-35b 1 +1 75 53 35 0 6 0 0=22,1=53
+qwen3.6-35b 1 2d 75 60 58 0 95 0 0=15,1=60
+qwen3.6-35b 4 +1 75 62 42 0 6 0 0=13,1=62
+qwen3.6-35b 4 2d 75 69 68 0 224 0 0=6,1=69
+Positive rows 190382, complete cohorts 5946, cases 23784, one-larger subsets retested 20850
+Combined ordered input SHA256 c50b0d4a8bd1119b043bebf795264dc0b8d3a6b30a90d74d3bdf3ef8f9f120f1
+Minimum grouped 2026 prompt 1490, minimum initial cohort pages 18556.
+Compared 27304 group-budget-cap cases under both token conventions at B=16.
+source Gamma rule groups current previous old_only new_only changed over1pct shift_over1pct shift_tail_fail
+FreeInference 1 +1 5946 4601 4603 600 602 1202 0 0 0
+FreeInference 1 2d 5946 5185 5197 60 72 132 0 0 0
+FreeInference 4 +1 5946 5170 5160 674 664 1338 0 0 0
+FreeInference 4 2d 5946 5894 5896 3 5 8 0 0 0
+code 1 +1 275 51 52 8 9 17 0 0 0
+code 1 2d 275 55 53 8 6 14 0 0 0
+code 4 +1 275 195 216 19 40 59 0 0 0
+code 4 2d 275 215 227 10 22 32 0 0 0
+conv 1 +1 605 497 491 75 69 144 0 0 0
+conv 1 2d 605 578 577 8 7 15 221 220 0
+conv 4 +1 605 530 519 83 72 155 0 0 0
+conv 4 2d 605 605 605 0 0 0 537 542 0
+At +1 all cases stay within 1% extra pages under either convention.
+At +1 deleting a latest nominal job suffices in all 5946 modern groups under both conventions.
+Direct all-tick allowance boundaries in 400 small profiles: 2437.
+FreeInference, B=16. Each remaining job may simultaneously exceed d by up to h.
+choice groups min_h median_h max_h h_at_least_112 h_at_least_256
+no_omission 5946 0 0.0 4 0 0
+certified 5946 112 4944.0 32784 5946 5940
+latest 5946 114 4952.0 32784 5946 5940
+largest_prompt 5946 758 13443.0 32858 5946 5946
+best 5946 758 13443.0 32858 5946 5946
+largest_optimal 5883
+latest_optimal 289
+neither_optimal 63
+Every optimum is feasible. One more token fails the independent size test.
+moving certificate and independent stress cases passed.
+cyclic certificate and independent stress cases passed.
+PASS: all offline evidence matches.

@@ -1,0 +1,7 @@
+Direct subset checks: 1024 single prompts and 32256 distinct pairs, 320 means
+Single fresh prompt compared with best old transfer. Ties can be broken in hindsight.
+target method fresh_worst fresh_best old_best worst_fresh_minus_best_old strict_losses_of_old
+0.8B product 185779/81920 476267/163840 323/160 20403/81920 22
+0.8B joint 185779/81920 476267/163840 5763/2560 1363/81920 14
+2B product 9943/5120 435449/163840 853/512 1413/5120 17
+2B joint 9943/5120 435449/163840 2519/1280 -133/5120 13

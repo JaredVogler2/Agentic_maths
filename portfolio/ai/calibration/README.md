@@ -1,0 +1,48 @@
+[All ten studies in this series](https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/ai) · Study 20 · Machine learning evaluation
+
+# Identical leaderboards, different votes
+
+**[Read the paper](paper.pdf) · [One-page validation](validation.pdf) · [Download the study](https://raw.githubusercontent.com/JaredVogler2/Agentic_maths/main/portfolio/ai/calibration/study.zip)**
+
+*Jared Vogler research program · AI-assisted working paper · 1 January 2027*
+
+Matching all human point totals can conceal thousands of different votes. One rule for both panels requires a common tolerance of about 0.590%.
+
+[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Technical guide](METHODS.md) · [Vote-rule checks](arena/signature.py) · [Common tolerance](evidence/common.json)
+
+## First questions for review
+
+Check the one-vote correction in equation (5), the shared rule and the scope of its tolerance. Test a frozen rule prospectively on new battles.
+
+## Study guide
+
+[Read the manuscript](paper.pdf) · [One-page check](validation.pdf) · [Data and references](SOURCES.md)
+
+In the 2026 Soft-Elo release, the shared 140K subset contains 18,927 comparisons of 53 candidate models. Counting weak votes as ties, a selection from three automated judges can match **every human point total**. The smallest number of individual disagreements for that trio is **8,300**. The largest is **13,736**. Any two judges fail to match the totals, even with fractional choices. The shared 100K subset then needs two judges. Keeping weak votes at quarter points or rounding them to wins raises the 100K minimum to three. The 140K minimum stays at three.
+
+These choices use hindsight. Exact score matching leaves the entire standard Bradley–Terry likelihood unchanged. This test asks what that aggregate can certify. It gives no guarantee about a judge chosen before seeing the human verdict, a different leaderboard design or today's deployment accuracy.
+
+Even two selectors with identical win, tie and loss counts on every pair can differ in disagreement with people by 10,636 on the 100K panel. Both match the human totals of wins, ties and losses for every candidate. With a different constraint, one vote-pattern rule for the seven shared judges on both panels, the best possible common tolerance on expected point totals is 0.589917%. These are separate optimizations.
+
+## Reproduce from the archive
+
+Use Python 3.11 or later in this directory. Python 3.12.14 was used. Neither command requires packages, network access or model calls.
+
+~~~sh
+python -B quickcheck.py
+python -B replay.py
+~~~
+
+The first checks the 140K example against the distributed tables. The full run takes tens of seconds on a typical CPU. It verifies four complete disagreement intervals, two aggregate histogram certificates, nine vote-pattern optimizations including a common tolerance, the minimum panel sizes under all three vote rules, 32 blend optimizations, 16 sensitivity thresholds, and the historical MT-Bench proofs. See [the technical guide](METHODS.md) for optional source regeneration, figure rendering, integer programming and independent checks.
+
+## Where to look
+
+- [Modern audit](arena/checks.py), [finite-flow oracle](arena/flow.py) and [discrete endpoint proofs](arena/loss.py).
+- [All judge distances](evidence/arena_summary.csv), [fixed blend certificates](evidence/committee.json) and [evidence directory](evidence/).
+- [Historical deletion and relabeling check](mt_check.py), [independent reconstruction](network.py) and [exact fitted-divergence bound](projection.py).
+
+The 2026 release supplies newer judges on earlier candidate answers. The separate 2023 MT-Bench application has real gaps in human coverage. Keep the scope of each experiment intact. See [source terms](SOURCES.md) before reusing the data.
+
+## Editable materials
+
+[Manuscript](paper.md) · [LaTeX source](paper.tex) · [Citation](CITATION.cff) · [Integrity manifest](SHA256SUMS)

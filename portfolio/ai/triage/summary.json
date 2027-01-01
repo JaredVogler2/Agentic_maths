@@ -1,0 +1,9 @@
+{
+  "topic": "Maintenance triage guarantees",
+  "question": "Can a maintenance team infer urgent inspection coverage from two error scores, and how much does the number of digits matter?",
+  "claim": "For five fitted models on four simulated cohorts, the sharp maximum number of missed urgent cases is 488 with no worse scores, 487 matching both to three decimals and 52 under exact real equality. Forecast and target lists stay fixed in each panel.",
+  "example": "The five predictors miss 52 of 510 urgent predictor-engine cases. Giving true-life histograms by forecast quartile cuts the three-decimal maximum to 192. On FD003 the Transformer can miss nine with both displayed scores unchanged. Ten is impossible.",
+  "evidence": "Forty reassignment witnesses pass at both forecast precisions. A dual certificate excludes the tenth miss. Exact equality gives a unique assignment of target values in 96 source checks. Synthetic pairs with identical error histograms miss zero versus 102.",
+  "limits": "The three-decimal rule is hypothetical. Exact real equality is specific to these forecast lists. Five predictors share the same 102 urgent engines, with at most 15 cycles left and capacity rounded up to one fifth.",
+  "review": "Check the FD003 assignment bound and the precision actually used to report scores. Would releasing the observed urgent count at the intended capacity answer the service question more directly?"
+}

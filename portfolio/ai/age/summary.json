@@ -1,0 +1,9 @@
+{
+  "topic": "Two-class status updates",
+  "question": "Does the Whittle polling rule stabilize from arbitrary starting ages for every pair of unreliable links?",
+  "claim": "For two fixed classes with success probabilities in (0,1), fluid allocations converge geometrically. For strictly increasing unbounded costs of at most polynomial growth, the per-user gap to the relaxation is O(1/sqrt(N)) and exponentially small at interior cuts.",
+  "example": "At reliabilities 1/8 and 63/64, even after the initial bound takes effect, slow-class attempts fall from 0.1645483833 to 0.1432162036. Some failures must lose priority. A separate two-slot example increases the short width by a factor of 129/128.",
+  "evidence": "Checked 432 parameter settings and 720 additional cut calibrations. Another replay checks 15,822 fluid and 1,424 noisy long blocks plus 3,560 comparisons with deterministic restarts. Independent sweeps reproduce the delayed loss of priority. The synchronized-count comparison covers 72,779 exact transitions.",
+  "limits": "The general contraction can be slow. Fixed class tie precedence and independent transmissions matter. Perfect links admit a 5/126 relative gap. The square-root lower bound is against the relaxation.",
+  "review": "Check the whole-cohort identity behind (6), the nonpositive excess in every short window and the switch to a shorter local contraction. Compare against the journal and dissertation versions of prior two-class results."
+}

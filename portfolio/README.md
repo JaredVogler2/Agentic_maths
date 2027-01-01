@@ -1,8 +1,23 @@
-# Operations research and industrial engineering
+# Operations research, industrial engineering and AI
+
+**Jared Vogler · 20 AI-assisted working papers · 1 January 2027**
+
+The materials are open for independent verification and academic collaboration. The papers present proposed results. Publication priority and external review remain open.
+
+| Series | Research areas | Review materials |
+| --- | --- | --- |
+| **[Studies 11–20](ai/)** | Inference scheduling, agent reliability, model evaluation, polling, lost sales, inspection and maintenance | [Evidence and model dates](ai/EVIDENCE.md) · [AI use](ai/AI_USE.md) · [Checksums](ai/SHA256SUMS) |
+| **[Studies 01–10](#studies-01-to-10)** | Production, queues, reliability, appointment scheduling and selection theory | [Contributions](AUTHORSHIP.md) · [Checksums](SHA256SUMS) |
+
+Each study has a paper, a one-page validation record, an editable manuscript and a downloadable ZIP. The original ten studies and their archive checksums are unchanged.
+
+## Studies 01 to 10
+
+### Operations research and industrial engineering
 
 **Jared Vogler · 10 working papers · 31 December 2026**
 
-This publication portfolio is open for independent review and academic collaboration. Each study presents a proposed result, a worked example and reproducible evidence. Open a **study title** for the research question, assumptions and the first proof step to challenge. The **validation** links open one-page summaries. Each **ZIP** contains a standalone copy of one study.
+This first series is open for independent review and academic collaboration. Each study presents a proposed result, a worked example and reproducible evidence. Open a **study title** for the research question, assumptions and the first proof step to challenge. The **validation** links open one-page summaries. Each **ZIP** contains a standalone copy of one study.
 
 | No. | Study | Proposed contribution | Files |
 | --- | --- | --- | --- |
@@ -17,13 +32,13 @@ This publication portfolio is open for independent review and academic collabora
 | 09 | **[Tandem queues](tandem/)** | Two changes of preferred station along either axis in the same queue. | [Paper](tandem/paper.pdf) · [Validation](tandem/validation.pdf) · [ZIP](https://raw.githubusercontent.com/JaredVogler2/Agentic_maths/main/portfolio/tandem/study.zip) |
 | 10 | **[Planar Lipschitz selections](rain/)** | A proposed sharp four-site factor that depends on the allowed directions. | [Paper](rain/paper.pdf) · [Validation](rain/validation.pdf) · [ZIP](https://raw.githubusercontent.com/JaredVogler2/Agentic_maths/main/portfolio/rain/study.zip) |
 
-## What has been checked
+### Checks for Studies 01 to 10
 
 The project reproduced **10 worked examples and 63 computational checks**, including regeneration of the field illustration for Study 10. Study 05 also includes a separate sensitivity analysis. For inputs, assumptions and exact outputs, follow the validation record on the study page.
 
 These AI-assisted working papers have not undergone independent peer review. Reproduction tests the supplied implementation and evidence. It leaves open the general proofs, novelty and practical significance. The note numbers in each PDF follow the original archive and differ from the portfolio numbers.
 
-## Reviewing a study
+### Reviewing a study in the first series
 
 1. Read the one-page summary and try its worked example. Download the ZIP, extract it and run `python quickcheck.py` in the study directory. The example uses only the Python standard library.
 2. Use the study’s `validation.md` for the full replay, assumptions and saved outputs. Each archive includes the paper, editable LaTeX, source notes, verification code and an integrity manifest.

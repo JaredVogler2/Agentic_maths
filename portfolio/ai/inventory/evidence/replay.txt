@@ -1,0 +1,19 @@
+PASS  family {'laws': 52, 'identity_evaluations': 5616, 'invariant_tests': 364}
+PASS  moments {'tree_nodes': 6560, 'recursion_steps': 100}
+PASS  comparator {'root_bracket_width': '1/6253446240987537997824', 'rho': '0.33619669316', 'positive_levels': 64, 'constant_cost': '86.86724751752', 'relative_gap': '0.02071458692'}
+PASS  independent [{'horizon': 2, 'polygons': 74, 'vertices': 68, 'minimum': '260/3', 'argmin_shifted': ['0', '3/2']}, {'horizon': 3, 'polygons': 254, 'vertices': 227, 'minimum': '2386/27', 'argmin_shifted': ['0', '3/2']}]
+PASS  leads {'count': 134, 'maximum': 1000000, 'direct_powers': 12}
+PASS  enumeration {'settings': 24, 'histories': 12624, 'forecast_pairs': 529, 'low_run_blocks': 72}
+PASS  constant_instance {'constants': {'b_L_upper': '363683/11045000', 'eta_divided_by_beta_L': '243/56987500', 'normalized_lower': '1171/314000'}, 'remote': {'suffixes': 88569, 'forward_retests': 5445, 'lead_offset_pairs': 45, 'backlog_jumps': 1530, 'below_threshold': 45, 'above_threshold': 1485, 'cases_with_conditional_dependence': 45, 'max_excess_below_bound': True}, 'covariance': {'starting_conditions': 108, 'equality': 28, 'histories': 177138, 'pathwise_comparisons': 354276, 'strings_without_high_demand': 6132}, 'holding': {'order_demand_pairs': 59049, 'tight': 37117, 'positive_gain_at_zero_peak': 3321, 'ties_with_current_decrease': 6561}}
+PASS  potentials {'constants': {'eta_ratio_bound': '243/43516625', 'gap_factor_bound': '199/925', 'upper_amplification_bound': '1171/21869'}, 'stocks': {'path_checks': 55296, 'u_slack_times_1480': {'0': 1, '1': 1, '2': 39, '63': 2357, '64': 2395, '65': 951, '66': 951, '255': 951}}, 'forecasts': {'forecast_states': 41024, 'max_lead': 128}}
+PASS  decisions [{'lead': 1, 'periods': 10, 'target': '81/40', 'number_of_order_decisions': 19921, 'signs': Counter({'below': 16467, 'above': 3454}), 'max_upper_amplification': 0.053497942386830324}, {'lead': 2, 'periods': 10, 'target': '1621/800', 'number_of_order_decisions': 12011, 'signs': Counter({'below': 10014, 'above': 1997}), 'max_upper_amplification': 0.05351961974526213}, {'lead': 3, 'periods': 10, 'target': '32421/16000', 'number_of_order_decisions': 6092, 'signs': Counter({'below': 5073, 'above': 1019}), 'max_upper_amplification': 0.05352070363659653}, {'lead': 4, 'periods': 10, 'target': '648421/320000', 'number_of_order_decisions': 3017, 'signs': Counter({'below': 2505, 'above': 512}), 'max_upper_amplification': 0.05352075776007473}]
+PASS  rate {'rotations': 59046, 'increments': {'steps': 512, 'first_extra_n': 66, 'extra_in_40_power_units': 38}, 'scaled_increments': {'rate': '0.0536262947435', 'tail_factor': '5.006957373', '16': '2.20286983', '64': '0.61165294', '128': '1.50989549', '256': '1.78261055', '512': '1.70649431', '1024': '1.13110404', '2048': '0.90909504', '4096': '0.99080189', '8192': '1.00001505'}}
+PASS  Independent queue check 256 increments
+PASS  Adaptive thresholds for both laws, eight-slot optimization and 7979 policy states
+PASS  Third law 28800 order comparisons, 66429 paired paths
+PASS  Tie weights 29520 paths, 18144 conditional comparisons
+PASS  Finite adaptive gap. Fifteen short horizons and rational tail bound 10^-75
+PASS  Varying tie slopes 42880 fractional comparisons, 16368 excursions and a third check of (K)
+PASS  Lattice spans 2844 conditional comparisons, 1585 polynomial identities
+PASS  Return blocks 1050621 state and lead pairs, 392000 tie checks
+PASS  General demand 40 convolution steps, 5943 states for the clipping bound and a failure control

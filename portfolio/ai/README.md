@@ -1,0 +1,36 @@
+# Operations research and AI
+
+**Studies 11–20 · Jared Vogler · 1 January 2027**
+
+[All 20 working papers](../README.md) · [Evidence and model dates](EVIDENCE.md) · [AI disclosure](AI_USE.md) · [Checksums](SHA256SUMS)
+
+These are research candidates for independent review. Each folder includes the proposed argument, code, saved evidence, a short check and a longer replay. The one-page validation sheet identifies a first question to challenge. The study guide covers optional reconstruction from original sources.
+
+## Choose a study
+
+| Study | What to investigate | Downloads |
+| :-- | :-- | :-- |
+| **[11 · Prefix scheduling](prefix/)** | A sharp latency ratio for minimum-work schedules. A 1% allowance cut the number of affected trace groups from 21,880 to 2,433. | [Paper](prefix/paper.pdf) · [Validation](prefix/validation.pdf) · [ZIP](https://raw.githubusercontent.com/JaredVogler2/Agentic_maths/main/portfolio/ai/prefix/study.zip) |
+| **[12 · Memory limits for decoding](peak/)** | One extra token on a single output can displace a number of admissions proportional to the square root of the batch size. | [Paper](peak/paper.pdf) · [Validation](peak/validation.pdf) · [ZIP](https://raw.githubusercontent.com/JaredVogler2/Agentic_maths/main/portfolio/ai/peak/study.zip) |
+| **[13 · Speculative decoding](trees/)** | A tree can improve the guaranteed number of verified tokens while losing observed matches. Even a small local refit helped in a matched two-size experiment. | [Paper](trees/paper.pdf) · [Validation](trees/validation.pdf) · [ZIP](https://raw.githubusercontent.com/JaredVogler2/Agentic_maths/main/portfolio/ai/trees/study.zip) |
+| **[14 · Status update scheduling](age/)** | A global convergence argument for two noisy polling classes. A synchronized start can remain detectable long after service begins. | [Paper](age/paper.pdf) · [Validation](age/validation.pdf) · [ZIP](https://raw.githubusercontent.com/JaredVogler2/Agentic_maths/main/portfolio/ai/age/study.zip) |
+| **[15 · Lost-sales inventory](inventory/)** | One fixed demand law favors constant orders over every projection target at every positive lead. Full adaptation improves on constant orders at a different exponential rate. | [Paper](inventory/paper.pdf) · [Validation](inventory/validation.pdf) · [ZIP](https://raw.githubusercontent.com/JaredVogler2/Agentic_maths/main/portfolio/ai/inventory/study.zip) |
+| **[16 · Branching inspections](inspection/)** | For independent fair tests, the largest cost ratio grows differently on binary trees and general monotone formulas. A term budget changes the rate again. | [Paper](inspection/paper.pdf) · [Validation](inspection/validation.pdf) · [ZIP](https://raw.githubusercontent.com/JaredVogler2/Agentic_maths/main/portfolio/ai/inspection/study.zip) |
+| **[17 · Third-attempt recovery](fallback/)** | Even three fixed pairwise trial tables can leave the decision to buy a third attempt unresolved. | [Paper](fallback/paper.pdf) · [Validation](fallback/validation.pdf) · [ZIP](https://raw.githubusercontent.com/JaredVogler2/Agentic_maths/main/portfolio/ai/fallback/study.zip) |
+| **[18 · Agent resource limits](gates/)** | A voice benchmark comparison reverses under a quality rule, across every admissible assignment of the missing links. | [Paper](gates/paper.pdf) · [Validation](gates/validation.pdf) · [ZIP](https://raw.githubusercontent.com/JaredVogler2/Agentic_maths/main/portfolio/ai/gates/study.zip) |
+| **[19 · Maintenance triage](triage/)** | Identical displayed error scores can be consistent with sharply different urgent inspection coverage. | [Paper](triage/paper.pdf) · [Validation](triage/validation.pdf) · [ZIP](https://raw.githubusercontent.com/JaredVogler2/Agentic_maths/main/portfolio/ai/triage/study.zip) |
+| **[20 · Human and automated votes](calibration/)** | Matching all human point totals can conceal thousands of different votes. One rule for both panels requires a common tolerance of about 0.590%. | [Paper](calibration/paper.pdf) · [Validation](calibration/validation.pdf) · [ZIP](https://raw.githubusercontent.com/JaredVogler2/Agentic_maths/main/portfolio/ai/calibration/study.zip) |
+
+## Where to begin
+
+- **For an operations research seminar**, try the two policy gaps in [lost-sales inventory](inventory/), the arbitrary starting ages in [status updates](age/) or the term-count restriction in [inspection](inspection/).
+- **For a systems lab**, check the [prefix tradeoff](prefix/), the [admission threshold](peak/) or [transfer across model sizes](trees/). Each model has a distinct cost convention.
+- **For reliability or evaluation**, compare [retry decisions](fallback/), [quality and resource gates](gates/), [urgent maintenance coverage](triage/) and [agreement with human votes](calibration/).
+
+## Reviewing and citing the work
+
+1. Read the working paper and the one-page review sheet. The guide in each folder identifies a possible falsification test, prior work and a next experiment.
+2. Extract one ZIP. In that study folder run `python -B quickcheck.py`. Use the validation guide for the full reproduction environment and optional upstream data.
+3. Cite the material with the exact revision and study number. The [citation file](CITATION.cff) covers these research materials. The [AI disclosure](AI_USE.md) describes how the work was developed.
+
+These papers have not undergone independent peer review. No link implies endorsement by an institution, researcher, benchmark provider or model developer.

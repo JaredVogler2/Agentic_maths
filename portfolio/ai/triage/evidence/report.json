@@ -1,0 +1,4523 @@
+{
+ "panels": {
+  "FD001": {
+   "constructions": {
+    "perfect_histogram_bad": {
+     "squared": 968200000000,
+     "bias_sum": 0,
+     "common": [
+      1581563284359598461188661,
+      1581563284359598461191604
+     ],
+     "printed": [
+      1193940781088966019838231,
+      1193940781088966019841186
+     ]
+    },
+    "synthetic": {
+     "0": {
+      "cut": "157/7",
+      "mse": "12723/350",
+      "mean_scores": {
+       "common": [
+        "115993492639297738795049/250000000000000000000000",
+        "5799674631964886939779/12500000000000000000000"
+       ],
+       "printed": [
+        "16441912373380141885107/31250000000000000000000",
+        "26307059797408227016277/50000000000000000000000"
+       ]
+      }
+     },
+     "1/4": {
+      "cut": "937/42",
+      "mse": "621199/16800",
+      "mean_scores": {
+       "common": [
+        "7368682081694536560191/15625000000000000000000",
+        "235797826614225169927169/500000000000000000000000"
+       ],
+       "printed": [
+        "106893352126279029507861/200000000000000000000000",
+        "21378670425255805901657/40000000000000000000000"
+       ]
+      }
+     },
+     "1": {
+      "cut": "461/21",
+      "mse": "20417/525",
+      "mean_scores": {
+       "common": [
+        "494998085836477548266841/1000000000000000000000000",
+        "494998085836477548268951/1000000000000000000000000"
+       ],
+       "printed": [
+        "112003250541197204375091/200000000000000000000000",
+        "280008126352993010938789/500000000000000000000000"
+       ]
+      }
+     }
+    },
+    "mse_by_misses": [
+     "0",
+     "2449/2400",
+     "8343/4000",
+     "10303/2800",
+     "6527/1200",
+     "23451/3200",
+     "67367/6400",
+     "427757/28800",
+     "16573/850",
+     "424097/15200",
+     "621199/16800"
+    ]
+   },
+   "runs": {
+    "cnn_lstm_dualattn": {
+     "rmse": "17.009424",
+     "mean_score": "5.711319",
+     "h15_k1": {
+      "observed": 3,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 10,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 10,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      }
+     },
+     "h15_k2": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 10,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 5,
+       "common": 5,
+       "printed": 5,
+       "both": 5
+      }
+     },
+     "h15_k3": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 10,
+       "common": 8,
+       "printed": 10,
+       "both": 8
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 0,
+       "common": 0,
+       "printed": 0,
+       "both": 0
+      }
+     },
+     "h30_k1": {
+      "observed": 16,
+      "unrestricted": {
+       "lo": 15,
+       "hi": 25,
+       "common": 25,
+       "printed": 25,
+       "both": 25
+      },
+      "quartiles": {
+       "lo": 15,
+       "hi": 19,
+       "common": 19,
+       "printed": 18,
+       "both": 18
+      }
+     },
+     "h30_k2": {
+      "observed": 7,
+      "unrestricted": {
+       "lo": 5,
+       "hi": 25,
+       "common": 20,
+       "printed": 20,
+       "both": 20
+      },
+      "quartiles": {
+       "lo": 5,
+       "hi": 9,
+       "common": 9,
+       "printed": 9,
+       "both": 9
+      }
+     },
+     "h30_k3": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 25,
+       "common": 13,
+       "printed": 13,
+       "both": 13
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 4,
+       "common": 4,
+       "printed": 4,
+       "both": 4
+      }
+     },
+     "h60_k1": {
+      "observed": 29,
+      "unrestricted": {
+       "lo": 29,
+       "hi": 39,
+       "common": 34,
+       "printed": 32,
+       "both": 32
+      },
+      "quartiles": {
+       "lo": 29,
+       "hi": 30,
+       "common": 30,
+       "printed": 29,
+       "both": 29
+      }
+     },
+     "h60_k2": {
+      "observed": 19,
+      "unrestricted": {
+       "lo": 19,
+       "hi": 39,
+       "common": 27,
+       "printed": 24,
+       "both": 24
+      },
+      "quartiles": {
+       "lo": 19,
+       "hi": 20,
+       "common": 20,
+       "printed": 20,
+       "both": 20
+      }
+     },
+     "h60_k3": {
+      "observed": 11,
+      "unrestricted": {
+       "lo": 9,
+       "hi": 39,
+       "common": 19,
+       "printed": 18,
+       "both": 18
+      },
+      "quartiles": {
+       "lo": 10,
+       "hi": 15,
+       "common": 15,
+       "printed": 13,
+       "both": 13
+      }
+     }
+    },
+    "functional_mlp": {
+     "rmse": "14.839420",
+     "mean_score": "3.918232",
+     "h15_k1": {
+      "observed": 3,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 10,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 10,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      }
+     },
+     "h15_k2": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 10,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 5,
+       "common": 5,
+       "printed": 5,
+       "both": 5
+      }
+     },
+     "h15_k3": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 10,
+       "common": 6,
+       "printed": 7,
+       "both": 6
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 0,
+       "common": 0,
+       "printed": 0,
+       "both": 0
+      }
+     },
+     "h30_k1": {
+      "observed": 15,
+      "unrestricted": {
+       "lo": 15,
+       "hi": 25,
+       "common": 25,
+       "printed": 22,
+       "both": 22
+      },
+      "quartiles": {
+       "lo": 15,
+       "hi": 18,
+       "common": 18,
+       "printed": 18,
+       "both": 18
+      }
+     },
+     "h30_k2": {
+      "observed": 6,
+      "unrestricted": {
+       "lo": 5,
+       "hi": 25,
+       "common": 17,
+       "printed": 16,
+       "both": 16
+      },
+      "quartiles": {
+       "lo": 5,
+       "hi": 8,
+       "common": 8,
+       "printed": 8,
+       "both": 8
+      }
+     },
+     "h30_k3": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 25,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 3,
+       "common": 3,
+       "printed": 3,
+       "both": 3
+      }
+     },
+     "h60_k1": {
+      "observed": 29,
+      "unrestricted": {
+       "lo": 29,
+       "hi": 39,
+       "common": 33,
+       "printed": 30,
+       "both": 30
+      },
+      "quartiles": {
+       "lo": 29,
+       "hi": 29,
+       "common": 29,
+       "printed": 29,
+       "both": 29
+      }
+     },
+     "h60_k2": {
+      "observed": 19,
+      "unrestricted": {
+       "lo": 19,
+       "hi": 39,
+       "common": 24,
+       "printed": 22,
+       "both": 22
+      },
+      "quartiles": {
+       "lo": 19,
+       "hi": 19,
+       "common": 19,
+       "printed": 19,
+       "both": 19
+      }
+     },
+     "h60_k3": {
+      "observed": 10,
+      "unrestricted": {
+       "lo": 9,
+       "hi": 39,
+       "common": 16,
+       "printed": 15,
+       "both": 15
+      },
+      "quartiles": {
+       "lo": 9,
+       "hi": 14,
+       "common": 14,
+       "printed": 13,
+       "both": 13
+      }
+     }
+    },
+    "lgbm": {
+     "rmse": "16.618195",
+     "mean_score": "10.491677",
+     "h15_k1": {
+      "observed": 1,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 10,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 10,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      }
+     },
+     "h15_k2": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 10,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 5,
+       "common": 5,
+       "printed": 5,
+       "both": 5
+      }
+     },
+     "h15_k3": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 10,
+       "common": 7,
+       "printed": 8,
+       "both": 7
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 0,
+       "common": 0,
+       "printed": 0,
+       "both": 0
+      }
+     },
+     "h30_k1": {
+      "observed": 15,
+      "unrestricted": {
+       "lo": 15,
+       "hi": 25,
+       "common": 25,
+       "printed": 25,
+       "both": 25
+      },
+      "quartiles": {
+       "lo": 15,
+       "hi": 16,
+       "common": 16,
+       "printed": 16,
+       "both": 16
+      }
+     },
+     "h30_k2": {
+      "observed": 6,
+      "unrestricted": {
+       "lo": 5,
+       "hi": 25,
+       "common": 18,
+       "printed": 18,
+       "both": 18
+      },
+      "quartiles": {
+       "lo": 5,
+       "hi": 6,
+       "common": 6,
+       "printed": 6,
+       "both": 6
+      }
+     },
+     "h30_k3": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 25,
+       "common": 11,
+       "printed": 11,
+       "both": 11
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 1,
+       "common": 1,
+       "printed": 1,
+       "both": 1
+      }
+     },
+     "h60_k1": {
+      "observed": 29,
+      "unrestricted": {
+       "lo": 29,
+       "hi": 39,
+       "common": 34,
+       "printed": 31,
+       "both": 31
+      },
+      "quartiles": {
+       "lo": 29,
+       "hi": 29,
+       "common": 29,
+       "printed": 29,
+       "both": 29
+      }
+     },
+     "h60_k2": {
+      "observed": 19,
+      "unrestricted": {
+       "lo": 19,
+       "hi": 39,
+       "common": 25,
+       "printed": 24,
+       "both": 24
+      },
+      "quartiles": {
+       "lo": 19,
+       "hi": 19,
+       "common": 19,
+       "printed": 19,
+       "both": 19
+      }
+     },
+     "h60_k3": {
+      "observed": 10,
+      "unrestricted": {
+       "lo": 9,
+       "hi": 39,
+       "common": 17,
+       "printed": 17,
+       "both": 17
+      },
+      "quartiles": {
+       "lo": 9,
+       "hi": 14,
+       "common": 14,
+       "printed": 14,
+       "both": 14
+      }
+     }
+    },
+    "lstm": {
+     "rmse": "14.020484",
+     "mean_score": "3.005314",
+     "h15_k1": {
+      "observed": 1,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 10,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 10,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      }
+     },
+     "h15_k2": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 10,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 5,
+       "common": 5,
+       "printed": 5,
+       "both": 5
+      }
+     },
+     "h15_k3": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 10,
+       "common": 6,
+       "printed": 8,
+       "both": 6
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 0,
+       "common": 0,
+       "printed": 0,
+       "both": 0
+      }
+     },
+     "h30_k1": {
+      "observed": 15,
+      "unrestricted": {
+       "lo": 15,
+       "hi": 25,
+       "common": 24,
+       "printed": 23,
+       "both": 23
+      },
+      "quartiles": {
+       "lo": 15,
+       "hi": 17,
+       "common": 17,
+       "printed": 17,
+       "both": 17
+      }
+     },
+     "h30_k2": {
+      "observed": 6,
+      "unrestricted": {
+       "lo": 5,
+       "hi": 25,
+       "common": 17,
+       "printed": 17,
+       "both": 17
+      },
+      "quartiles": {
+       "lo": 5,
+       "hi": 7,
+       "common": 7,
+       "printed": 7,
+       "both": 7
+      }
+     },
+     "h30_k3": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 25,
+       "common": 10,
+       "printed": 11,
+       "both": 10
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 2,
+       "common": 2,
+       "printed": 2,
+       "both": 2
+      }
+     },
+     "h60_k1": {
+      "observed": 29,
+      "unrestricted": {
+       "lo": 29,
+       "hi": 39,
+       "common": 32,
+       "printed": 31,
+       "both": 31
+      },
+      "quartiles": {
+       "lo": 29,
+       "hi": 29,
+       "common": 29,
+       "printed": 29,
+       "both": 29
+      }
+     },
+     "h60_k2": {
+      "observed": 19,
+      "unrestricted": {
+       "lo": 19,
+       "hi": 39,
+       "common": 24,
+       "printed": 23,
+       "both": 23
+      },
+      "quartiles": {
+       "lo": 19,
+       "hi": 19,
+       "common": 19,
+       "printed": 19,
+       "both": 19
+      }
+     },
+     "h60_k3": {
+      "observed": 11,
+      "unrestricted": {
+       "lo": 9,
+       "hi": 39,
+       "common": 17,
+       "printed": 16,
+       "both": 16
+      },
+      "quartiles": {
+       "lo": 9,
+       "hi": 14,
+       "common": 13,
+       "printed": 13,
+       "both": 13
+      }
+     }
+    },
+    "transformer": {
+     "rmse": "12.488510",
+     "mean_score": "2.532581",
+     "h15_k1": {
+      "observed": 2,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 10,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 10,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      }
+     },
+     "h15_k2": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 10,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 5,
+       "common": 5,
+       "printed": 5,
+       "both": 5
+      }
+     },
+     "h15_k3": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 10,
+       "common": 4,
+       "printed": 6,
+       "both": 4
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 0,
+       "common": 0,
+       "printed": 0,
+       "both": 0
+      }
+     },
+     "h30_k1": {
+      "observed": 15,
+      "unrestricted": {
+       "lo": 15,
+       "hi": 25,
+       "common": 23,
+       "printed": 22,
+       "both": 22
+      },
+      "quartiles": {
+       "lo": 15,
+       "hi": 16,
+       "common": 16,
+       "printed": 16,
+       "both": 16
+      }
+     },
+     "h30_k2": {
+      "observed": 6,
+      "unrestricted": {
+       "lo": 5,
+       "hi": 25,
+       "common": 16,
+       "printed": 15,
+       "both": 15
+      },
+      "quartiles": {
+       "lo": 5,
+       "hi": 6,
+       "common": 6,
+       "printed": 6,
+       "both": 6
+      }
+     },
+     "h30_k3": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 25,
+       "common": 8,
+       "printed": 9,
+       "both": 8
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 1,
+       "common": 1,
+       "printed": 1,
+       "both": 1
+      }
+     },
+     "h60_k1": {
+      "observed": 29,
+      "unrestricted": {
+       "lo": 29,
+       "hi": 39,
+       "common": 32,
+       "printed": 30,
+       "both": 30
+      },
+      "quartiles": {
+       "lo": 29,
+       "hi": 29,
+       "common": 29,
+       "printed": 29,
+       "both": 29
+      }
+     },
+     "h60_k2": {
+      "observed": 19,
+      "unrestricted": {
+       "lo": 19,
+       "hi": 39,
+       "common": 24,
+       "printed": 22,
+       "both": 22
+      },
+      "quartiles": {
+       "lo": 19,
+       "hi": 19,
+       "common": 19,
+       "printed": 19,
+       "both": 19
+      }
+     },
+     "h60_k3": {
+      "observed": 9,
+      "unrestricted": {
+       "lo": 9,
+       "hi": 39,
+       "common": 16,
+       "printed": 15,
+       "both": 15
+      },
+      "quartiles": {
+       "lo": 9,
+       "hi": 14,
+       "common": 13,
+       "printed": 12,
+       "both": 12
+      }
+     }
+    },
+    "tuned_transformer": {
+     "rmse": "14.331998",
+     "mean_score": "3.988869",
+     "h15_k1": {
+      "observed": 1,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 10,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 10,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      }
+     },
+     "h15_k2": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 10,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 5,
+       "common": 5,
+       "printed": 5,
+       "both": 5
+      }
+     },
+     "h15_k3": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 10,
+       "common": 5,
+       "printed": 7,
+       "both": 5
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 0,
+       "common": 0,
+       "printed": 0,
+       "both": 0
+      }
+     },
+     "h30_k1": {
+      "observed": 15,
+      "unrestricted": {
+       "lo": 15,
+       "hi": 25,
+       "common": 24,
+       "printed": 23,
+       "both": 23
+      },
+      "quartiles": {
+       "lo": 15,
+       "hi": 17,
+       "common": 17,
+       "printed": 17,
+       "both": 17
+      }
+     },
+     "h30_k2": {
+      "observed": 7,
+      "unrestricted": {
+       "lo": 5,
+       "hi": 25,
+       "common": 17,
+       "printed": 16,
+       "both": 16
+      },
+      "quartiles": {
+       "lo": 5,
+       "hi": 7,
+       "common": 7,
+       "printed": 7,
+       "both": 7
+      }
+     },
+     "h30_k3": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 25,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 2,
+       "common": 2,
+       "printed": 2,
+       "both": 2
+      }
+     },
+     "h60_k1": {
+      "observed": 29,
+      "unrestricted": {
+       "lo": 29,
+       "hi": 39,
+       "common": 33,
+       "printed": 30,
+       "both": 30
+      },
+      "quartiles": {
+       "lo": 29,
+       "hi": 29,
+       "common": 29,
+       "printed": 29,
+       "both": 29
+      }
+     },
+     "h60_k2": {
+      "observed": 19,
+      "unrestricted": {
+       "lo": 19,
+       "hi": 39,
+       "common": 24,
+       "printed": 22,
+       "both": 22
+      },
+      "quartiles": {
+       "lo": 19,
+       "hi": 19,
+       "common": 19,
+       "printed": 19,
+       "both": 19
+      }
+     },
+     "h60_k3": {
+      "observed": 11,
+      "unrestricted": {
+       "lo": 9,
+       "hi": 39,
+       "common": 16,
+       "printed": 15,
+       "both": 15
+      },
+      "quartiles": {
+       "lo": 9,
+       "hi": 14,
+       "common": 14,
+       "printed": 13,
+       "both": 13
+      }
+     }
+    }
+   }
+  },
+  "FD002": {
+   "constructions": {
+    "perfect_histogram_bad": {
+     "squared": 8222400000000,
+     "bias_sum": 0,
+     "common": [
+      15043075371621187270789715,
+      15043075371621187270799881
+     ],
+     "printed": [
+      14036087434655840721750921,
+      14036087434655840721761043
+     ]
+    },
+    "synthetic": {
+     "0": {
+      "cut": "1100/43",
+      "mse": "1090606/11137",
+      "mean_scores": {
+       "common": [
+        "777616161979289443012693/647500000000000000000000",
+        "3110464647917157772059549/2590000000000000000000000"
+       ],
+       "printed": [
+        "3692757373361384185023979/2590000000000000000000000",
+        "1846378686680692092516391/1295000000000000000000000"
+       ]
+      }
+     },
+     "1/4": {
+      "cut": "4377/172",
+      "mse": "1105493/11137",
+      "mean_scores": {
+       "common": [
+        "3154433081477899058741329/2590000000000000000000000",
+        "1577216540738949529375057/1295000000000000000000000"
+       ],
+       "printed": [
+        "468419031158611078918123/323750000000000000000000",
+        "267668017804920616525273/185000000000000000000000"
+       ]
+      }
+     },
+     "1": {
+      "cut": "1077/43",
+      "mse": "1150844/11137",
+      "mean_scores": {
+       "common": [
+        "822323134921161875399933/647500000000000000000000",
+        "25697597966286308606317/20234375000000000000000"
+       ],
+       "printed": [
+        "3915220012921950513217811/2590000000000000000000000",
+        "489402501615243814153329/323750000000000000000000"
+       ]
+      }
+     }
+    },
+    "mse_by_misses": [
+     "0",
+     "659/16576",
+     "361/3108",
+     "7335/33152",
+     "373/1036",
+     "20561/41440",
+     "1175/1776",
+     "56257/58016",
+     "5527/4144",
+     "8424/4403",
+     "100953/39368",
+     "143239/43512",
+     "101449/23828",
+     "787/148",
+     "39547/6216",
+     "451113/60088",
+     "67661/7770",
+     "1328471/132608",
+     "14239/1258",
+     "270485/21312",
+     "279157/19684",
+     "2618151/165760",
+     "1478237/84952",
+     "22877/1204",
+     "5405/259",
+     "319549/13912",
+     "52247/2072",
+     "103609/3774",
+     "1635639/54908",
+     "6955315/215488",
+     "70481/1998",
+     "8879247/232064",
+     "44446/1073",
+     "11111531/248640",
+     "1539875/32116",
+     "1946937/37888",
+     "1880773/34188",
+     "16578011/281792",
+     "567803/9065",
+     "19923191/298368",
+     "679444/9583",
+     "23694067/314944",
+     "1073377/13468",
+     "27972279/331520",
+     "541695/6068",
+     "32775179/348096",
+     "1105493/11137"
+    ]
+   },
+   "runs": {
+    "cnn_lstm_dualattn": {
+     "rmse": "21.027043",
+     "mean_score": "17.742342",
+     "h15_k1": {
+      "observed": 27,
+      "unrestricted": {
+       "lo": 20,
+       "hi": 46,
+       "common": 46,
+       "printed": 46,
+       "both": 46
+      },
+      "quartiles": {
+       "lo": 20,
+       "hi": 44,
+       "common": 44,
+       "printed": 44,
+       "both": 44
+      }
+     },
+     "h15_k2": {
+      "observed": 10,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 46,
+       "common": 46,
+       "printed": 46,
+       "both": 46
+      },
+      "quartiles": {
+       "lo": 5,
+       "hi": 18,
+       "common": 18,
+       "printed": 18,
+       "both": 18
+      }
+     },
+     "h15_k3": {
+      "observed": 2,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 46,
+       "common": 28,
+       "printed": 32,
+       "both": 28
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 5,
+       "common": 5,
+       "printed": 5,
+       "both": 5
+      }
+     },
+     "h30_k1": {
+      "observed": 36,
+      "unrestricted": {
+       "lo": 35,
+       "hi": 61,
+       "common": 61,
+       "printed": 61,
+       "both": 61
+      },
+      "quartiles": {
+       "lo": 35,
+       "hi": 48,
+       "common": 48,
+       "printed": 48,
+       "both": 48
+      }
+     },
+     "h30_k2": {
+      "observed": 15,
+      "unrestricted": {
+       "lo": 9,
+       "hi": 61,
+       "common": 53,
+       "printed": 53,
+       "both": 53
+      },
+      "quartiles": {
+       "lo": 9,
+       "hi": 22,
+       "common": 22,
+       "printed": 22,
+       "both": 22
+      }
+     },
+     "h30_k3": {
+      "observed": 5,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 61,
+       "common": 34,
+       "printed": 35,
+       "both": 34
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 9,
+       "common": 9,
+       "printed": 9,
+       "both": 9
+      }
+     },
+     "h60_k1": {
+      "observed": 76,
+      "unrestricted": {
+       "lo": 76,
+       "hi": 102,
+       "common": 97,
+       "printed": 89,
+       "both": 89
+      },
+      "quartiles": {
+       "lo": 76,
+       "hi": 77,
+       "common": 77,
+       "printed": 77,
+       "both": 77
+      }
+     },
+     "h60_k2": {
+      "observed": 50,
+      "unrestricted": {
+       "lo": 50,
+       "hi": 102,
+       "common": 73,
+       "printed": 69,
+       "both": 69
+      },
+      "quartiles": {
+       "lo": 50,
+       "hi": 51,
+       "common": 51,
+       "printed": 51,
+       "both": 51
+      }
+     },
+     "h60_k3": {
+      "observed": 28,
+      "unrestricted": {
+       "lo": 24,
+       "hi": 102,
+       "common": 54,
+       "printed": 54,
+       "both": 54
+      },
+      "quartiles": {
+       "lo": 25,
+       "hi": 38,
+       "common": 38,
+       "printed": 38,
+       "both": 38
+      }
+     }
+    },
+    "functional_mlp": {
+     "rmse": "19.482896",
+     "mean_score": "10.719139",
+     "h15_k1": {
+      "observed": 26,
+      "unrestricted": {
+       "lo": 20,
+       "hi": 46,
+       "common": 46,
+       "printed": 46,
+       "both": 46
+      },
+      "quartiles": {
+       "lo": 20,
+       "hi": 42,
+       "common": 42,
+       "printed": 42,
+       "both": 42
+      }
+     },
+     "h15_k2": {
+      "observed": 9,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 46,
+       "common": 45,
+       "printed": 45,
+       "both": 45
+      },
+      "quartiles": {
+       "lo": 3,
+       "hi": 16,
+       "common": 16,
+       "printed": 16,
+       "both": 16
+      }
+     },
+     "h15_k3": {
+      "observed": 1,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 46,
+       "common": 21,
+       "printed": 28,
+       "both": 21
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 3,
+       "common": 3,
+       "printed": 3,
+       "both": 3
+      }
+     },
+     "h30_k1": {
+      "observed": 36,
+      "unrestricted": {
+       "lo": 35,
+       "hi": 61,
+       "common": 61,
+       "printed": 61,
+       "both": 61
+      },
+      "quartiles": {
+       "lo": 35,
+       "hi": 46,
+       "common": 46,
+       "printed": 46,
+       "both": 46
+      }
+     },
+     "h30_k2": {
+      "observed": 14,
+      "unrestricted": {
+       "lo": 9,
+       "hi": 61,
+       "common": 48,
+       "printed": 48,
+       "both": 48
+      },
+      "quartiles": {
+       "lo": 9,
+       "hi": 20,
+       "common": 20,
+       "printed": 20,
+       "both": 20
+      }
+     },
+     "h30_k3": {
+      "observed": 3,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 61,
+       "common": 27,
+       "printed": 31,
+       "both": 27
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 7,
+       "common": 7,
+       "printed": 7,
+       "both": 7
+      }
+     },
+     "h60_k1": {
+      "observed": 76,
+      "unrestricted": {
+       "lo": 76,
+       "hi": 102,
+       "common": 93,
+       "printed": 83,
+       "both": 83
+      },
+      "quartiles": {
+       "lo": 76,
+       "hi": 76,
+       "common": 76,
+       "printed": 76,
+       "both": 76
+      }
+     },
+     "h60_k2": {
+      "observed": 50,
+      "unrestricted": {
+       "lo": 50,
+       "hi": 102,
+       "common": 70,
+       "printed": 63,
+       "both": 63
+      },
+      "quartiles": {
+       "lo": 50,
+       "hi": 50,
+       "common": 50,
+       "printed": 50,
+       "both": 50
+      }
+     },
+     "h60_k3": {
+      "observed": 26,
+      "unrestricted": {
+       "lo": 24,
+       "hi": 102,
+       "common": 51,
+       "printed": 51,
+       "both": 51
+      },
+      "quartiles": {
+       "lo": 24,
+       "hi": 37,
+       "common": 37,
+       "printed": 37,
+       "both": 37
+      }
+     }
+    },
+    "lgbm": {
+     "rmse": "17.220986",
+     "mean_score": "8.515050",
+     "h15_k1": {
+      "observed": 24,
+      "unrestricted": {
+       "lo": 20,
+       "hi": 46,
+       "common": 46,
+       "printed": 46,
+       "both": 46
+      },
+      "quartiles": {
+       "lo": 20,
+       "hi": 39,
+       "common": 39,
+       "printed": 39,
+       "both": 39
+      }
+     },
+     "h15_k2": {
+      "observed": 5,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 46,
+       "common": 40,
+       "printed": 40,
+       "both": 40
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 13,
+       "common": 13,
+       "printed": 13,
+       "both": 13
+      }
+     },
+     "h15_k3": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 46,
+       "common": 20,
+       "printed": 23,
+       "both": 20
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 0,
+       "common": 0,
+       "printed": 0,
+       "both": 0
+      }
+     },
+     "h30_k1": {
+      "observed": 35,
+      "unrestricted": {
+       "lo": 35,
+       "hi": 61,
+       "common": 61,
+       "printed": 61,
+       "both": 61
+      },
+      "quartiles": {
+       "lo": 35,
+       "hi": 41,
+       "common": 41,
+       "printed": 41,
+       "both": 41
+      }
+     },
+     "h30_k2": {
+      "observed": 11,
+      "unrestricted": {
+       "lo": 9,
+       "hi": 61,
+       "common": 44,
+       "printed": 44,
+       "both": 44
+      },
+      "quartiles": {
+       "lo": 9,
+       "hi": 15,
+       "common": 15,
+       "printed": 15,
+       "both": 15
+      }
+     },
+     "h30_k3": {
+      "observed": 2,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 61,
+       "common": 25,
+       "printed": 26,
+       "both": 25
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 2,
+       "common": 2,
+       "printed": 2,
+       "both": 2
+      }
+     },
+     "h60_k1": {
+      "observed": 76,
+      "unrestricted": {
+       "lo": 76,
+       "hi": 102,
+       "common": 89,
+       "printed": 82,
+       "both": 82
+      },
+      "quartiles": {
+       "lo": 76,
+       "hi": 76,
+       "common": 76,
+       "printed": 76,
+       "both": 76
+      }
+     },
+     "h60_k2": {
+      "observed": 50,
+      "unrestricted": {
+       "lo": 50,
+       "hi": 102,
+       "common": 66,
+       "printed": 60,
+       "both": 60
+      },
+      "quartiles": {
+       "lo": 50,
+       "hi": 50,
+       "common": 50,
+       "printed": 50,
+       "both": 50
+      }
+     },
+     "h60_k3": {
+      "observed": 26,
+      "unrestricted": {
+       "lo": 24,
+       "hi": 102,
+       "common": 47,
+       "printed": 46,
+       "both": 46
+      },
+      "quartiles": {
+       "lo": 24,
+       "hi": 37,
+       "common": 37,
+       "printed": 37,
+       "both": 37
+      }
+     }
+    },
+    "lstm": {
+     "rmse": "17.268913",
+     "mean_score": "8.141527",
+     "h15_k1": {
+      "observed": 23,
+      "unrestricted": {
+       "lo": 20,
+       "hi": 46,
+       "common": 46,
+       "printed": 46,
+       "both": 46
+      },
+      "quartiles": {
+       "lo": 20,
+       "hi": 39,
+       "common": 39,
+       "printed": 39,
+       "both": 39
+      }
+     },
+     "h15_k2": {
+      "observed": 5,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 46,
+       "common": 42,
+       "printed": 42,
+       "both": 42
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 13,
+       "common": 13,
+       "printed": 13,
+       "both": 13
+      }
+     },
+     "h15_k3": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 46,
+       "common": 25,
+       "printed": 27,
+       "both": 25
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 0,
+       "common": 0,
+       "printed": 0,
+       "both": 0
+      }
+     },
+     "h30_k1": {
+      "observed": 35,
+      "unrestricted": {
+       "lo": 35,
+       "hi": 61,
+       "common": 61,
+       "printed": 61,
+       "both": 61
+      },
+      "quartiles": {
+       "lo": 35,
+       "hi": 40,
+       "common": 40,
+       "printed": 40,
+       "both": 40
+      }
+     },
+     "h30_k2": {
+      "observed": 9,
+      "unrestricted": {
+       "lo": 9,
+       "hi": 61,
+       "common": 46,
+       "printed": 46,
+       "both": 46
+      },
+      "quartiles": {
+       "lo": 9,
+       "hi": 14,
+       "common": 14,
+       "printed": 14,
+       "both": 14
+      }
+     },
+     "h30_k3": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 61,
+       "common": 30,
+       "printed": 30,
+       "both": 30
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 1,
+       "common": 1,
+       "printed": 1,
+       "both": 1
+      }
+     },
+     "h60_k1": {
+      "observed": 76,
+      "unrestricted": {
+       "lo": 76,
+       "hi": 102,
+       "common": 92,
+       "printed": 82,
+       "both": 82
+      },
+      "quartiles": {
+       "lo": 76,
+       "hi": 76,
+       "common": 76,
+       "printed": 76,
+       "both": 76
+      }
+     },
+     "h60_k2": {
+      "observed": 50,
+      "unrestricted": {
+       "lo": 50,
+       "hi": 102,
+       "common": 68,
+       "printed": 60,
+       "both": 60
+      },
+      "quartiles": {
+       "lo": 50,
+       "hi": 50,
+       "common": 50,
+       "printed": 50,
+       "both": 50
+      }
+     },
+     "h60_k3": {
+      "observed": 24,
+      "unrestricted": {
+       "lo": 24,
+       "hi": 102,
+       "common": 50,
+       "printed": 48,
+       "both": 48
+      },
+      "quartiles": {
+       "lo": 24,
+       "hi": 37,
+       "common": 37,
+       "printed": 37,
+       "both": 37
+      }
+     }
+    },
+    "transformer": {
+     "rmse": "14.900677",
+     "mean_score": "4.176576",
+     "h15_k1": {
+      "observed": 22,
+      "unrestricted": {
+       "lo": 20,
+       "hi": 46,
+       "common": 46,
+       "printed": 46,
+       "both": 46
+      },
+      "quartiles": {
+       "lo": 20,
+       "hi": 39,
+       "common": 39,
+       "printed": 39,
+       "both": 39
+      }
+     },
+     "h15_k2": {
+      "observed": 4,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 46,
+       "common": 37,
+       "printed": 37,
+       "both": 37
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 13,
+       "common": 13,
+       "printed": 13,
+       "both": 13
+      }
+     },
+     "h15_k3": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 46,
+       "common": 19,
+       "printed": 23,
+       "both": 19
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 0,
+       "common": 0,
+       "printed": 0,
+       "both": 0
+      }
+     },
+     "h30_k1": {
+      "observed": 35,
+      "unrestricted": {
+       "lo": 35,
+       "hi": 61,
+       "common": 61,
+       "printed": 59,
+       "both": 59
+      },
+      "quartiles": {
+       "lo": 35,
+       "hi": 40,
+       "common": 40,
+       "printed": 40,
+       "both": 40
+      }
+     },
+     "h30_k2": {
+      "observed": 10,
+      "unrestricted": {
+       "lo": 9,
+       "hi": 61,
+       "common": 41,
+       "printed": 40,
+       "both": 40
+      },
+      "quartiles": {
+       "lo": 9,
+       "hi": 14,
+       "common": 14,
+       "printed": 14,
+       "both": 14
+      }
+     },
+     "h30_k3": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 61,
+       "common": 25,
+       "printed": 26,
+       "both": 25
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 1,
+       "common": 1,
+       "printed": 1,
+       "both": 1
+      }
+     },
+     "h60_k1": {
+      "observed": 76,
+      "unrestricted": {
+       "lo": 76,
+       "hi": 102,
+       "common": 87,
+       "printed": 80,
+       "both": 80
+      },
+      "quartiles": {
+       "lo": 76,
+       "hi": 76,
+       "common": 76,
+       "printed": 76,
+       "both": 76
+      }
+     },
+     "h60_k2": {
+      "observed": 50,
+      "unrestricted": {
+       "lo": 50,
+       "hi": 102,
+       "common": 65,
+       "printed": 57,
+       "both": 57
+      },
+      "quartiles": {
+       "lo": 50,
+       "hi": 50,
+       "common": 50,
+       "printed": 50,
+       "both": 50
+      }
+     },
+     "h60_k3": {
+      "observed": 24,
+      "unrestricted": {
+       "lo": 24,
+       "hi": 102,
+       "common": 47,
+       "printed": 43,
+       "both": 43
+      },
+      "quartiles": {
+       "lo": 24,
+       "hi": 37,
+       "common": 37,
+       "printed": 37,
+       "both": 37
+      }
+     }
+    },
+    "tuned_transformer": {
+     "rmse": "15.245032",
+     "mean_score": "4.498966",
+     "h15_k1": {
+      "observed": 20,
+      "unrestricted": {
+       "lo": 20,
+       "hi": 46,
+       "common": 46,
+       "printed": 46,
+       "both": 46
+      },
+      "quartiles": {
+       "lo": 20,
+       "hi": 39,
+       "common": 39,
+       "printed": 39,
+       "both": 39
+      }
+     },
+     "h15_k2": {
+      "observed": 2,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 46,
+       "common": 37,
+       "printed": 37,
+       "both": 37
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 13,
+       "common": 13,
+       "printed": 13,
+       "both": 13
+      }
+     },
+     "h15_k3": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 46,
+       "common": 20,
+       "printed": 23,
+       "both": 20
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 0,
+       "common": 0,
+       "printed": 0,
+       "both": 0
+      }
+     },
+     "h30_k1": {
+      "observed": 35,
+      "unrestricted": {
+       "lo": 35,
+       "hi": 61,
+       "common": 61,
+       "printed": 61,
+       "both": 61
+      },
+      "quartiles": {
+       "lo": 35,
+       "hi": 40,
+       "common": 40,
+       "printed": 40,
+       "both": 40
+      }
+     },
+     "h30_k2": {
+      "observed": 9,
+      "unrestricted": {
+       "lo": 9,
+       "hi": 61,
+       "common": 41,
+       "printed": 41,
+       "both": 41
+      },
+      "quartiles": {
+       "lo": 9,
+       "hi": 14,
+       "common": 14,
+       "printed": 14,
+       "both": 14
+      }
+     },
+     "h30_k3": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 61,
+       "common": 25,
+       "printed": 26,
+       "both": 25
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 1,
+       "common": 1,
+       "printed": 1,
+       "both": 1
+      }
+     },
+     "h60_k1": {
+      "observed": 76,
+      "unrestricted": {
+       "lo": 76,
+       "hi": 102,
+       "common": 87,
+       "printed": 80,
+       "both": 80
+      },
+      "quartiles": {
+       "lo": 76,
+       "hi": 76,
+       "common": 76,
+       "printed": 76,
+       "both": 76
+      }
+     },
+     "h60_k2": {
+      "observed": 50,
+      "unrestricted": {
+       "lo": 50,
+       "hi": 102,
+       "common": 65,
+       "printed": 57,
+       "both": 57
+      },
+      "quartiles": {
+       "lo": 50,
+       "hi": 50,
+       "common": 50,
+       "printed": 50,
+       "both": 50
+      }
+     },
+     "h60_k3": {
+      "observed": 24,
+      "unrestricted": {
+       "lo": 24,
+       "hi": 102,
+       "common": 47,
+       "printed": 45,
+       "both": 45
+      },
+      "quartiles": {
+       "lo": 24,
+       "hi": 37,
+       "common": 37,
+       "printed": 37,
+       "both": 37
+      }
+     }
+    }
+   }
+  },
+  "FD003": {
+   "constructions": {
+    "perfect_histogram_bad": {
+     "squared": 1604200000000,
+     "bias_sum": 0,
+     "common": [
+      3067405770882583066603356,
+      3067405770882583066606379
+     ],
+     "printed": [
+      2014553046163402550107168,
+      2014553046163402550110184
+     ]
+    },
+    "synthetic": {
+     "0": {
+      "cut": "631/24",
+      "mse": "27019/480",
+      "mean_scores": {
+       "common": [
+        "355216741093405316508937/500000000000000000000000",
+        "142086696437362126604061/200000000000000000000000"
+       ],
+       "printed": [
+        "736035799149044970613347/1000000000000000000000000",
+        "73603579914904497061579/100000000000000000000000"
+       ]
+      }
+     },
+     "1/4": {
+      "cut": "419/16",
+      "mse": "182761/3200",
+      "mean_scores": {
+       "common": [
+        "360814944442771820854619/500000000000000000000000",
+        "721629888885543641711607/1000000000000000000000000"
+       ],
+       "printed": [
+        "373274057661962435662429/500000000000000000000000",
+        "746548115323924871327249/1000000000000000000000000"
+       ]
+      }
+     },
+     "1": {
+      "cut": "207/8",
+      "mse": "47701/800",
+      "mean_scores": {
+       "common": [
+        "756080143371286451189769/1000000000000000000000000",
+        "756080143371286451192143/1000000000000000000000000"
+       ],
+       "printed": [
+        "778770201845773664271219/1000000000000000000000000",
+        "778770201845773664273587/1000000000000000000000000"
+       ]
+      }
+     }
+    },
+    "mse_by_misses": [
+     "0",
+     "15509/9600",
+     "2503/640",
+     "131029/16000",
+     "383/30",
+     "79073/4480",
+     "152799/6400",
+     "887669/28800",
+     "37767/1000",
+     "65853/1408",
+     "182761/3200"
+    ]
+   },
+   "runs": {
+    "cnn_lstm_dualattn": {
+     "rmse": "17.007408",
+     "mean_score": "6.191234",
+     "h15_k1": {
+      "observed": 2,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 10,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 10,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      }
+     },
+     "h15_k2": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 10,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 5,
+       "common": 5,
+       "printed": 5,
+       "both": 5
+      }
+     },
+     "h15_k3": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 10,
+       "common": 7,
+       "printed": 9,
+       "both": 7
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 0,
+       "common": 0,
+       "printed": 0,
+       "both": 0
+      }
+     },
+     "h30_k1": {
+      "observed": 10,
+      "unrestricted": {
+       "lo": 10,
+       "hi": 20,
+       "common": 20,
+       "printed": 20,
+       "both": 20
+      },
+      "quartiles": {
+       "lo": 10,
+       "hi": 15,
+       "common": 15,
+       "printed": 15,
+       "both": 15
+      }
+     },
+     "h30_k2": {
+      "observed": 2,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 20,
+       "common": 17,
+       "printed": 17,
+       "both": 17
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 5,
+       "common": 5,
+       "printed": 5,
+       "both": 5
+      }
+     },
+     "h30_k3": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 20,
+       "common": 12,
+       "printed": 12,
+       "both": 12
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 0,
+       "common": 0,
+       "printed": 0,
+       "both": 0
+      }
+     },
+     "h60_k1": {
+      "observed": 31,
+      "unrestricted": {
+       "lo": 31,
+       "hi": 41,
+       "common": 38,
+       "printed": 36,
+       "both": 36
+      },
+      "quartiles": {
+       "lo": 31,
+       "hi": 31,
+       "common": 31,
+       "printed": 31,
+       "both": 31
+      }
+     },
+     "h60_k2": {
+      "observed": 21,
+      "unrestricted": {
+       "lo": 21,
+       "hi": 41,
+       "common": 31,
+       "printed": 31,
+       "both": 31
+      },
+      "quartiles": {
+       "lo": 21,
+       "hi": 21,
+       "common": 21,
+       "printed": 21,
+       "both": 21
+      }
+     },
+     "h60_k3": {
+      "observed": 12,
+      "unrestricted": {
+       "lo": 11,
+       "hi": 41,
+       "common": 24,
+       "printed": 24,
+       "both": 24
+      },
+      "quartiles": {
+       "lo": 11,
+       "hi": 16,
+       "common": 16,
+       "printed": 16,
+       "both": 16
+      }
+     }
+    },
+    "functional_mlp": {
+     "rmse": "14.142241",
+     "mean_score": "4.055915",
+     "h15_k1": {
+      "observed": 1,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 10,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 10,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      }
+     },
+     "h15_k2": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 10,
+       "common": 9,
+       "printed": 9,
+       "both": 9
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 5,
+       "common": 5,
+       "printed": 5,
+       "both": 5
+      }
+     },
+     "h15_k3": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 10,
+       "common": 4,
+       "printed": 6,
+       "both": 4
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 0,
+       "common": 0,
+       "printed": 0,
+       "both": 0
+      }
+     },
+     "h30_k1": {
+      "observed": 10,
+      "unrestricted": {
+       "lo": 10,
+       "hi": 20,
+       "common": 20,
+       "printed": 20,
+       "both": 20
+      },
+      "quartiles": {
+       "lo": 10,
+       "hi": 15,
+       "common": 15,
+       "printed": 15,
+       "both": 15
+      }
+     },
+     "h30_k2": {
+      "observed": 2,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 20,
+       "common": 13,
+       "printed": 13,
+       "both": 13
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 5,
+       "common": 5,
+       "printed": 5,
+       "both": 5
+      }
+     },
+     "h30_k3": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 20,
+       "common": 9,
+       "printed": 9,
+       "both": 9
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 0,
+       "common": 0,
+       "printed": 0,
+       "both": 0
+      }
+     },
+     "h60_k1": {
+      "observed": 31,
+      "unrestricted": {
+       "lo": 31,
+       "hi": 41,
+       "common": 35,
+       "printed": 33,
+       "both": 33
+      },
+      "quartiles": {
+       "lo": 31,
+       "hi": 31,
+       "common": 31,
+       "printed": 31,
+       "both": 31
+      }
+     },
+     "h60_k2": {
+      "observed": 21,
+      "unrestricted": {
+       "lo": 21,
+       "hi": 41,
+       "common": 27,
+       "printed": 26,
+       "both": 26
+      },
+      "quartiles": {
+       "lo": 21,
+       "hi": 21,
+       "common": 21,
+       "printed": 21,
+       "both": 21
+      }
+     },
+     "h60_k3": {
+      "observed": 11,
+      "unrestricted": {
+       "lo": 11,
+       "hi": 41,
+       "common": 21,
+       "printed": 21,
+       "both": 21
+      },
+      "quartiles": {
+       "lo": 11,
+       "hi": 16,
+       "common": 16,
+       "printed": 16,
+       "both": 16
+      }
+     }
+    },
+    "lgbm": {
+     "rmse": "18.091217",
+     "mean_score": "11.586585",
+     "h15_k1": {
+      "observed": 2,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 10,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 10,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      }
+     },
+     "h15_k2": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 10,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 5,
+       "common": 5,
+       "printed": 5,
+       "both": 5
+      }
+     },
+     "h15_k3": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 10,
+       "common": 5,
+       "printed": 6,
+       "both": 5
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 0,
+       "common": 0,
+       "printed": 0,
+       "both": 0
+      }
+     },
+     "h30_k1": {
+      "observed": 10,
+      "unrestricted": {
+       "lo": 10,
+       "hi": 20,
+       "common": 20,
+       "printed": 20,
+       "both": 20
+      },
+      "quartiles": {
+       "lo": 10,
+       "hi": 16,
+       "common": 16,
+       "printed": 16,
+       "both": 16
+      }
+     },
+     "h30_k2": {
+      "observed": 2,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 20,
+       "common": 14,
+       "printed": 14,
+       "both": 14
+      },
+      "quartiles": {
+       "lo": 1,
+       "hi": 6,
+       "common": 6,
+       "printed": 6,
+       "both": 6
+      }
+     },
+     "h30_k3": {
+      "observed": 1,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 20,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 1,
+       "common": 1,
+       "printed": 1,
+       "both": 1
+      }
+     },
+     "h60_k1": {
+      "observed": 31,
+      "unrestricted": {
+       "lo": 31,
+       "hi": 41,
+       "common": 36,
+       "printed": 34,
+       "both": 34
+      },
+      "quartiles": {
+       "lo": 31,
+       "hi": 31,
+       "common": 31,
+       "printed": 31,
+       "both": 31
+      }
+     },
+     "h60_k2": {
+      "observed": 21,
+      "unrestricted": {
+       "lo": 21,
+       "hi": 41,
+       "common": 28,
+       "printed": 27,
+       "both": 27
+      },
+      "quartiles": {
+       "lo": 21,
+       "hi": 21,
+       "common": 21,
+       "printed": 21,
+       "both": 21
+      }
+     },
+     "h60_k3": {
+      "observed": 12,
+      "unrestricted": {
+       "lo": 11,
+       "hi": 41,
+       "common": 22,
+       "printed": 22,
+       "both": 22
+      },
+      "quartiles": {
+       "lo": 11,
+       "hi": 16,
+       "common": 16,
+       "printed": 16,
+       "both": 16
+      }
+     }
+    },
+    "lstm": {
+     "rmse": "15.415127",
+     "mean_score": "5.496865",
+     "h15_k1": {
+      "observed": 1,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 10,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 10,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      }
+     },
+     "h15_k2": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 10,
+       "common": 9,
+       "printed": 10,
+       "both": 9
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 5,
+       "common": 5,
+       "printed": 5,
+       "both": 5
+      }
+     },
+     "h15_k3": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 10,
+       "common": 3,
+       "printed": 7,
+       "both": 3
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 0,
+       "common": 0,
+       "printed": 0,
+       "both": 0
+      }
+     },
+     "h30_k1": {
+      "observed": 10,
+      "unrestricted": {
+       "lo": 10,
+       "hi": 20,
+       "common": 20,
+       "printed": 20,
+       "both": 20
+      },
+      "quartiles": {
+       "lo": 10,
+       "hi": 16,
+       "common": 16,
+       "printed": 16,
+       "both": 16
+      }
+     },
+     "h30_k2": {
+      "observed": 2,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 20,
+       "common": 14,
+       "printed": 14,
+       "both": 14
+      },
+      "quartiles": {
+       "lo": 1,
+       "hi": 6,
+       "common": 6,
+       "printed": 6,
+       "both": 6
+      }
+     },
+     "h30_k3": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 20,
+       "common": 8,
+       "printed": 10,
+       "both": 8
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 1,
+       "common": 1,
+       "printed": 1,
+       "both": 1
+      }
+     },
+     "h60_k1": {
+      "observed": 31,
+      "unrestricted": {
+       "lo": 31,
+       "hi": 41,
+       "common": 36,
+       "printed": 34,
+       "both": 34
+      },
+      "quartiles": {
+       "lo": 31,
+       "hi": 31,
+       "common": 31,
+       "printed": 31,
+       "both": 31
+      }
+     },
+     "h60_k2": {
+      "observed": 21,
+      "unrestricted": {
+       "lo": 21,
+       "hi": 41,
+       "common": 28,
+       "printed": 28,
+       "both": 28
+      },
+      "quartiles": {
+       "lo": 21,
+       "hi": 21,
+       "common": 21,
+       "printed": 21,
+       "both": 21
+      }
+     },
+     "h60_k3": {
+      "observed": 12,
+      "unrestricted": {
+       "lo": 11,
+       "hi": 41,
+       "common": 23,
+       "printed": 23,
+       "both": 23
+      },
+      "quartiles": {
+       "lo": 11,
+       "hi": 16,
+       "common": 16,
+       "printed": 16,
+       "both": 16
+      }
+     }
+    },
+    "transformer": {
+     "rmse": "13.518681",
+     "mean_score": "5.097508",
+     "h15_k1": {
+      "observed": 2,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 10,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 10,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      }
+     },
+     "h15_k2": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 10,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 5,
+       "common": 5,
+       "printed": 5,
+       "both": 5
+      }
+     },
+     "h15_k3": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 10,
+       "common": 6,
+       "printed": 7,
+       "both": 6
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 0,
+       "common": 0,
+       "printed": 0,
+       "both": 0
+      }
+     },
+     "h30_k1": {
+      "observed": 10,
+      "unrestricted": {
+       "lo": 10,
+       "hi": 20,
+       "common": 20,
+       "printed": 20,
+       "both": 20
+      },
+      "quartiles": {
+       "lo": 10,
+       "hi": 15,
+       "common": 15,
+       "printed": 15,
+       "both": 15
+      }
+     },
+     "h30_k2": {
+      "observed": 2,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 20,
+       "common": 13,
+       "printed": 13,
+       "both": 13
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 5,
+       "common": 5,
+       "printed": 5,
+       "both": 5
+      }
+     },
+     "h30_k3": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 20,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 0,
+       "common": 0,
+       "printed": 0,
+       "both": 0
+      }
+     },
+     "h60_k1": {
+      "observed": 31,
+      "unrestricted": {
+       "lo": 31,
+       "hi": 41,
+       "common": 36,
+       "printed": 33,
+       "both": 33
+      },
+      "quartiles": {
+       "lo": 31,
+       "hi": 31,
+       "common": 31,
+       "printed": 31,
+       "both": 31
+      }
+     },
+     "h60_k2": {
+      "observed": 21,
+      "unrestricted": {
+       "lo": 21,
+       "hi": 41,
+       "common": 28,
+       "printed": 27,
+       "both": 27
+      },
+      "quartiles": {
+       "lo": 21,
+       "hi": 21,
+       "common": 21,
+       "printed": 21,
+       "both": 21
+      }
+     },
+     "h60_k3": {
+      "observed": 11,
+      "unrestricted": {
+       "lo": 11,
+       "hi": 41,
+       "common": 22,
+       "printed": 22,
+       "both": 22
+      },
+      "quartiles": {
+       "lo": 11,
+       "hi": 16,
+       "common": 16,
+       "printed": 16,
+       "both": 16
+      }
+     }
+    },
+    "tuned_transformer": {
+     "rmse": "15.792363",
+     "mean_score": "6.273258",
+     "h15_k1": {
+      "observed": 1,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 10,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 10,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      }
+     },
+     "h15_k2": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 10,
+       "common": 10,
+       "printed": 10,
+       "both": 10
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 5,
+       "common": 5,
+       "printed": 5,
+       "both": 5
+      }
+     },
+     "h15_k3": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 10,
+       "common": 8,
+       "printed": 9,
+       "both": 8
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 0,
+       "common": 0,
+       "printed": 0,
+       "both": 0
+      }
+     },
+     "h30_k1": {
+      "observed": 10,
+      "unrestricted": {
+       "lo": 10,
+       "hi": 20,
+       "common": 20,
+       "printed": 20,
+       "both": 20
+      },
+      "quartiles": {
+       "lo": 10,
+       "hi": 15,
+       "common": 15,
+       "printed": 15,
+       "both": 15
+      }
+     },
+     "h30_k2": {
+      "observed": 2,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 20,
+       "common": 15,
+       "printed": 15,
+       "both": 15
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 5,
+       "common": 5,
+       "printed": 5,
+       "both": 5
+      }
+     },
+     "h30_k3": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 20,
+       "common": 12,
+       "printed": 12,
+       "both": 12
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 0,
+       "common": 0,
+       "printed": 0,
+       "both": 0
+      }
+     },
+     "h60_k1": {
+      "observed": 31,
+      "unrestricted": {
+       "lo": 31,
+       "hi": 41,
+       "common": 37,
+       "printed": 33,
+       "both": 33
+      },
+      "quartiles": {
+       "lo": 31,
+       "hi": 31,
+       "common": 31,
+       "printed": 31,
+       "both": 31
+      }
+     },
+     "h60_k2": {
+      "observed": 21,
+      "unrestricted": {
+       "lo": 21,
+       "hi": 41,
+       "common": 29,
+       "printed": 26,
+       "both": 26
+      },
+      "quartiles": {
+       "lo": 21,
+       "hi": 21,
+       "common": 21,
+       "printed": 21,
+       "both": 21
+      }
+     },
+     "h60_k3": {
+      "observed": 11,
+      "unrestricted": {
+       "lo": 11,
+       "hi": 41,
+       "common": 24,
+       "printed": 23,
+       "both": 23
+      },
+      "quartiles": {
+       "lo": 11,
+       "hi": 16,
+       "common": 16,
+       "printed": 16,
+       "both": 16
+      }
+     }
+    }
+   }
+  },
+  "FD004": {
+   "constructions": {
+    "perfect_histogram_bad": {
+     "squared": 5733200000000,
+     "bias_sum": 0,
+     "common": [
+      10409449824066623937853064,
+      10409449824066623937861782
+     ],
+     "printed": [
+      8098156858445621961560864,
+      8098156858445621961569547
+     ]
+    },
+    "synthetic": {
+     "0": {
+      "cut": "1859/72",
+      "mse": "1338671/17856",
+      "mean_scores": {
+       "common": [
+        "58104382979413478291237/62000000000000000000000",
+        "18743349348197896223039/20000000000000000000000"
+       ],
+       "printed": [
+        "43990826636922768032133/40000000000000000000000",
+        "2727431251489211617999633/2480000000000000000000000"
+       ]
+      }
+     },
+     "1/4": {
+      "cut": "925/36",
+      "mse": "678961/8928",
+      "mean_scores": {
+       "common": [
+        "471675308602510909138983/496000000000000000000000",
+        "2358376543012554545702281/2480000000000000000000000"
+       ],
+       "printed": [
+        "2767443599661344933661463/2480000000000000000000000",
+        "1383721799830672466834417/1240000000000000000000000"
+       ]
+      }
+     },
+     "1": {
+      "cut": "1823/72",
+      "mse": "1416647/17856",
+      "mean_scores": {
+       "common": [
+        "2463342500817195041911529/2480000000000000000000000",
+        "1231671250408597520959441/1240000000000000000000000"
+       ],
+       "printed": [
+        "1445164327544682343210209/1240000000000000000000000",
+        "361291081886170585803473/310000000000000000000000"
+       ]
+      }
+     }
+    },
+    "mse_by_misses": [
+     "0",
+     "10759/31744",
+     "51/80",
+     "17561/15872",
+     "1627/992",
+     "146823/63488",
+     "27361/8928",
+     "302811/79360",
+     "1557/341",
+     "521783/95232",
+     "20607/3224",
+     "117413/15872",
+     "14761/1736",
+     "1153949/119040",
+     "345503/31744",
+     "1643365/134912",
+     "3760/279",
+     "2262877/150784",
+     "656099/39680",
+     "1008743/55552",
+     "109365/5456",
+     "4002413/182528",
+     "377869/15872",
+     "205829/7936",
+     "685655/24304",
+     "3116869/101184",
+     "3528991/105152",
+     "1987741/54560",
+     "2229497/56544",
+     "4965915/117056",
+     "180235/3904",
+     "174467/3472",
+     "27161/496",
+     "5234979/87296",
+     "258545/3968",
+     "19578009/277760",
+     "678961/8928"
+    ]
+   },
+   "runs": {
+    "cnn_lstm_dualattn": {
+     "rmse": "23.650465",
+     "mean_score": "23.634341",
+     "h15_k1": {
+      "observed": 20,
+      "unrestricted": {
+       "lo": 11,
+       "hi": 36,
+       "common": 36,
+       "printed": 36,
+       "both": 36
+      },
+      "quartiles": {
+       "lo": 11,
+       "hi": 36,
+       "common": 36,
+       "printed": 36,
+       "both": 36
+      }
+     },
+     "h15_k2": {
+      "observed": 8,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 36,
+       "common": 36,
+       "printed": 36,
+       "both": 36
+      },
+      "quartiles": {
+       "lo": 4,
+       "hi": 16,
+       "common": 16,
+       "printed": 16,
+       "both": 16
+      }
+     },
+     "h15_k3": {
+      "observed": 3,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 36,
+       "common": 24,
+       "printed": 32,
+       "both": 24
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 4,
+       "common": 4,
+       "printed": 4,
+       "both": 4
+      }
+     },
+     "h30_k1": {
+      "observed": 33,
+      "unrestricted": {
+       "lo": 28,
+       "hi": 53,
+       "common": 53,
+       "printed": 53,
+       "both": 53
+      },
+      "quartiles": {
+       "lo": 28,
+       "hi": 43,
+       "common": 43,
+       "printed": 43,
+       "both": 43
+      }
+     },
+     "h30_k2": {
+      "observed": 13,
+      "unrestricted": {
+       "lo": 3,
+       "hi": 53,
+       "common": 51,
+       "printed": 51,
+       "both": 51
+      },
+      "quartiles": {
+       "lo": 6,
+       "hi": 18,
+       "common": 18,
+       "printed": 18,
+       "both": 18
+      }
+     },
+     "h30_k3": {
+      "observed": 4,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 53,
+       "common": 33,
+       "printed": 36,
+       "both": 33
+      },
+      "quartiles": {
+       "lo": 1,
+       "hi": 6,
+       "common": 6,
+       "printed": 6,
+       "both": 6
+      }
+     },
+     "h60_k1": {
+      "observed": 66,
+      "unrestricted": {
+       "lo": 66,
+       "hi": 91,
+       "common": 90,
+       "printed": 90,
+       "both": 90
+      },
+      "quartiles": {
+       "lo": 66,
+       "hi": 67,
+       "common": 67,
+       "printed": 67,
+       "both": 67
+      }
+     },
+     "h60_k2": {
+      "observed": 41,
+      "unrestricted": {
+       "lo": 41,
+       "hi": 91,
+       "common": 68,
+       "printed": 68,
+       "both": 68
+      },
+      "quartiles": {
+       "lo": 41,
+       "hi": 42,
+       "common": 42,
+       "printed": 42,
+       "both": 42
+      }
+     },
+     "h60_k3": {
+      "observed": 21,
+      "unrestricted": {
+       "lo": 16,
+       "hi": 91,
+       "common": 52,
+       "printed": 52,
+       "both": 52
+      },
+      "quartiles": {
+       "lo": 17,
+       "hi": 30,
+       "common": 30,
+       "printed": 30,
+       "both": 30
+      }
+     }
+    },
+    "functional_mlp": {
+     "rmse": "21.664055",
+     "mean_score": "18.016014",
+     "h15_k1": {
+      "observed": 19,
+      "unrestricted": {
+       "lo": 11,
+       "hi": 36,
+       "common": 36,
+       "printed": 36,
+       "both": 36
+      },
+      "quartiles": {
+       "lo": 11,
+       "hi": 36,
+       "common": 36,
+       "printed": 36,
+       "both": 36
+      }
+     },
+     "h15_k2": {
+      "observed": 6,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 36,
+       "common": 36,
+       "printed": 36,
+       "both": 36
+      },
+      "quartiles": {
+       "lo": 3,
+       "hi": 15,
+       "common": 15,
+       "printed": 15,
+       "both": 15
+      }
+     },
+     "h15_k3": {
+      "observed": 1,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 36,
+       "common": 21,
+       "printed": 28,
+       "both": 21
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 3,
+       "common": 3,
+       "printed": 3,
+       "both": 3
+      }
+     },
+     "h30_k1": {
+      "observed": 31,
+      "unrestricted": {
+       "lo": 28,
+       "hi": 53,
+       "common": 53,
+       "printed": 53,
+       "both": 53
+      },
+      "quartiles": {
+       "lo": 28,
+       "hi": 44,
+       "common": 44,
+       "printed": 44,
+       "both": 44
+      }
+     },
+     "h30_k2": {
+      "observed": 10,
+      "unrestricted": {
+       "lo": 3,
+       "hi": 53,
+       "common": 48,
+       "printed": 48,
+       "both": 48
+      },
+      "quartiles": {
+       "lo": 7,
+       "hi": 19,
+       "common": 19,
+       "printed": 19,
+       "both": 19
+      }
+     },
+     "h30_k3": {
+      "observed": 3,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 53,
+       "common": 28,
+       "printed": 32,
+       "both": 28
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 7,
+       "common": 7,
+       "printed": 7,
+       "both": 7
+      }
+     },
+     "h60_k1": {
+      "observed": 66,
+      "unrestricted": {
+       "lo": 66,
+       "hi": 91,
+       "common": 86,
+       "printed": 81,
+       "both": 81
+      },
+      "quartiles": {
+       "lo": 66,
+       "hi": 66,
+       "common": 66,
+       "printed": 66,
+       "both": 66
+      }
+     },
+     "h60_k2": {
+      "observed": 41,
+      "unrestricted": {
+       "lo": 41,
+       "hi": 91,
+       "common": 65,
+       "printed": 65,
+       "both": 65
+      },
+      "quartiles": {
+       "lo": 41,
+       "hi": 41,
+       "common": 41,
+       "printed": 41,
+       "both": 41
+      }
+     },
+     "h60_k3": {
+      "observed": 20,
+      "unrestricted": {
+       "lo": 16,
+       "hi": 91,
+       "common": 48,
+       "printed": 48,
+       "both": 48
+      },
+      "quartiles": {
+       "lo": 16,
+       "hi": 29,
+       "common": 29,
+       "printed": 29,
+       "both": 29
+      }
+     }
+    },
+    "lgbm": {
+     "rmse": "19.318077",
+     "mean_score": "10.137912",
+     "h15_k1": {
+      "observed": 16,
+      "unrestricted": {
+       "lo": 11,
+       "hi": 36,
+       "common": 36,
+       "printed": 36,
+       "both": 36
+      },
+      "quartiles": {
+       "lo": 11,
+       "hi": 36,
+       "common": 36,
+       "printed": 36,
+       "both": 36
+      }
+     },
+     "h15_k2": {
+      "observed": 2,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 36,
+       "common": 36,
+       "printed": 36,
+       "both": 36
+      },
+      "quartiles": {
+       "lo": 1,
+       "hi": 13,
+       "common": 13,
+       "printed": 13,
+       "both": 13
+      }
+     },
+     "h15_k3": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 36,
+       "common": 17,
+       "printed": 25,
+       "both": 17
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 1,
+       "common": 1,
+       "printed": 1,
+       "both": 1
+      }
+     },
+     "h30_k1": {
+      "observed": 28,
+      "unrestricted": {
+       "lo": 28,
+       "hi": 53,
+       "common": 53,
+       "printed": 53,
+       "both": 53
+      },
+      "quartiles": {
+       "lo": 28,
+       "hi": 42,
+       "common": 42,
+       "printed": 41,
+       "both": 41
+      }
+     },
+     "h30_k2": {
+      "observed": 11,
+      "unrestricted": {
+       "lo": 3,
+       "hi": 53,
+       "common": 45,
+       "printed": 45,
+       "both": 45
+      },
+      "quartiles": {
+       "lo": 5,
+       "hi": 17,
+       "common": 17,
+       "printed": 17,
+       "both": 17
+      }
+     },
+     "h30_k3": {
+      "observed": 3,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 53,
+       "common": 24,
+       "printed": 29,
+       "both": 24
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 5,
+       "common": 5,
+       "printed": 5,
+       "both": 5
+      }
+     },
+     "h60_k1": {
+      "observed": 66,
+      "unrestricted": {
+       "lo": 66,
+       "hi": 91,
+       "common": 83,
+       "printed": 77,
+       "both": 77
+      },
+      "quartiles": {
+       "lo": 66,
+       "hi": 67,
+       "common": 67,
+       "printed": 66,
+       "both": 66
+      }
+     },
+     "h60_k2": {
+      "observed": 41,
+      "unrestricted": {
+       "lo": 41,
+       "hi": 91,
+       "common": 62,
+       "printed": 61,
+       "both": 61
+      },
+      "quartiles": {
+       "lo": 41,
+       "hi": 42,
+       "common": 42,
+       "printed": 42,
+       "both": 42
+      }
+     },
+     "h60_k3": {
+      "observed": 19,
+      "unrestricted": {
+       "lo": 16,
+       "hi": 91,
+       "common": 45,
+       "printed": 45,
+       "both": 45
+      },
+      "quartiles": {
+       "lo": 17,
+       "hi": 30,
+       "common": 30,
+       "printed": 30,
+       "both": 30
+      }
+     }
+    },
+    "lstm": {
+     "rmse": "21.340537",
+     "mean_score": "25.692325",
+     "h15_k1": {
+      "observed": 16,
+      "unrestricted": {
+       "lo": 11,
+       "hi": 36,
+       "common": 36,
+       "printed": 36,
+       "both": 36
+      },
+      "quartiles": {
+       "lo": 11,
+       "hi": 36,
+       "common": 36,
+       "printed": 36,
+       "both": 36
+      }
+     },
+     "h15_k2": {
+      "observed": 2,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 36,
+       "common": 36,
+       "printed": 36,
+       "both": 36
+      },
+      "quartiles": {
+       "lo": 1,
+       "hi": 13,
+       "common": 13,
+       "printed": 13,
+       "both": 13
+      }
+     },
+     "h15_k3": {
+      "observed": 1,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 36,
+       "common": 25,
+       "printed": 29,
+       "both": 25
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 1,
+       "common": 1,
+       "printed": 1,
+       "both": 1
+      }
+     },
+     "h30_k1": {
+      "observed": 30,
+      "unrestricted": {
+       "lo": 28,
+       "hi": 53,
+       "common": 53,
+       "printed": 53,
+       "both": 53
+      },
+      "quartiles": {
+       "lo": 28,
+       "hi": 42,
+       "common": 42,
+       "printed": 42,
+       "both": 42
+      }
+     },
+     "h30_k2": {
+      "observed": 9,
+      "unrestricted": {
+       "lo": 3,
+       "hi": 53,
+       "common": 49,
+       "printed": 49,
+       "both": 49
+      },
+      "quartiles": {
+       "lo": 5,
+       "hi": 17,
+       "common": 17,
+       "printed": 17,
+       "both": 17
+      }
+     },
+     "h30_k3": {
+      "observed": 3,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 53,
+       "common": 32,
+       "printed": 32,
+       "both": 32
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 5,
+       "common": 5,
+       "printed": 5,
+       "both": 5
+      }
+     },
+     "h60_k1": {
+      "observed": 66,
+      "unrestricted": {
+       "lo": 66,
+       "hi": 91,
+       "common": 87,
+       "printed": 84,
+       "both": 84
+      },
+      "quartiles": {
+       "lo": 66,
+       "hi": 67,
+       "common": 67,
+       "printed": 67,
+       "both": 67
+      }
+     },
+     "h60_k2": {
+      "observed": 41,
+      "unrestricted": {
+       "lo": 41,
+       "hi": 91,
+       "common": 66,
+       "printed": 66,
+       "both": 66
+      },
+      "quartiles": {
+       "lo": 41,
+       "hi": 42,
+       "common": 42,
+       "printed": 42,
+       "both": 42
+      }
+     },
+     "h60_k3": {
+      "observed": 19,
+      "unrestricted": {
+       "lo": 16,
+       "hi": 91,
+       "common": 47,
+       "printed": 47,
+       "both": 47
+      },
+      "quartiles": {
+       "lo": 17,
+       "hi": 30,
+       "common": 30,
+       "printed": 30,
+       "both": 30
+      }
+     }
+    },
+    "transformer": {
+     "rmse": "17.798530",
+     "mean_score": "7.815471",
+     "h15_k1": {
+      "observed": 15,
+      "unrestricted": {
+       "lo": 11,
+       "hi": 36,
+       "common": 36,
+       "printed": 36,
+       "both": 36
+      },
+      "quartiles": {
+       "lo": 11,
+       "hi": 36,
+       "common": 36,
+       "printed": 36,
+       "both": 36
+      }
+     },
+     "h15_k2": {
+      "observed": 1,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 36,
+       "common": 36,
+       "printed": 36,
+       "both": 36
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 12,
+       "common": 12,
+       "printed": 12,
+       "both": 12
+      }
+     },
+     "h15_k3": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 36,
+       "common": 19,
+       "printed": 24,
+       "both": 19
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 0,
+       "common": 0,
+       "printed": 0,
+       "both": 0
+      }
+     },
+     "h30_k1": {
+      "observed": 28,
+      "unrestricted": {
+       "lo": 28,
+       "hi": 53,
+       "common": 53,
+       "printed": 53,
+       "both": 53
+      },
+      "quartiles": {
+       "lo": 28,
+       "hi": 40,
+       "common": 40,
+       "printed": 40,
+       "both": 40
+      }
+     },
+     "h30_k2": {
+      "observed": 9,
+      "unrestricted": {
+       "lo": 3,
+       "hi": 53,
+       "common": 45,
+       "printed": 45,
+       "both": 45
+      },
+      "quartiles": {
+       "lo": 3,
+       "hi": 15,
+       "common": 15,
+       "printed": 15,
+       "both": 15
+      }
+     },
+     "h30_k3": {
+      "observed": 1,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 53,
+       "common": 25,
+       "printed": 27,
+       "both": 25
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 3,
+       "common": 3,
+       "printed": 3,
+       "both": 3
+      }
+     },
+     "h60_k1": {
+      "observed": 66,
+      "unrestricted": {
+       "lo": 66,
+       "hi": 91,
+       "common": 83,
+       "printed": 75,
+       "both": 75
+      },
+      "quartiles": {
+       "lo": 66,
+       "hi": 66,
+       "common": 66,
+       "printed": 66,
+       "both": 66
+      }
+     },
+     "h60_k2": {
+      "observed": 41,
+      "unrestricted": {
+       "lo": 41,
+       "hi": 91,
+       "common": 62,
+       "printed": 58,
+       "both": 58
+      },
+      "quartiles": {
+       "lo": 41,
+       "hi": 41,
+       "common": 41,
+       "printed": 41,
+       "both": 41
+      }
+     },
+     "h60_k3": {
+      "observed": 17,
+      "unrestricted": {
+       "lo": 16,
+       "hi": 91,
+       "common": 43,
+       "printed": 43,
+       "both": 43
+      },
+      "quartiles": {
+       "lo": 16,
+       "hi": 29,
+       "common": 29,
+       "printed": 29,
+       "both": 29
+      }
+     }
+    },
+    "tuned_transformer": {
+     "rmse": "17.471537",
+     "mean_score": "6.965188",
+     "h15_k1": {
+      "observed": 14,
+      "unrestricted": {
+       "lo": 11,
+       "hi": 36,
+       "common": 36,
+       "printed": 36,
+       "both": 36
+      },
+      "quartiles": {
+       "lo": 11,
+       "hi": 36,
+       "common": 36,
+       "printed": 36,
+       "both": 36
+      }
+     },
+     "h15_k2": {
+      "observed": 2,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 36,
+       "common": 36,
+       "printed": 36,
+       "both": 36
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 12,
+       "common": 12,
+       "printed": 12,
+       "both": 12
+      }
+     },
+     "h15_k3": {
+      "observed": 0,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 36,
+       "common": 19,
+       "printed": 24,
+       "both": 19
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 0,
+       "common": 0,
+       "printed": 0,
+       "both": 0
+      }
+     },
+     "h30_k1": {
+      "observed": 28,
+      "unrestricted": {
+       "lo": 28,
+       "hi": 53,
+       "common": 53,
+       "printed": 53,
+       "both": 53
+      },
+      "quartiles": {
+       "lo": 28,
+       "hi": 39,
+       "common": 39,
+       "printed": 38,
+       "both": 38
+      }
+     },
+     "h30_k2": {
+      "observed": 8,
+      "unrestricted": {
+       "lo": 3,
+       "hi": 53,
+       "common": 43,
+       "printed": 43,
+       "both": 43
+      },
+      "quartiles": {
+       "lo": 3,
+       "hi": 14,
+       "common": 14,
+       "printed": 14,
+       "both": 14
+      }
+     },
+     "h30_k3": {
+      "observed": 1,
+      "unrestricted": {
+       "lo": 0,
+       "hi": 53,
+       "common": 25,
+       "printed": 27,
+       "both": 25
+      },
+      "quartiles": {
+       "lo": 0,
+       "hi": 2,
+       "common": 2,
+       "printed": 2,
+       "both": 2
+      }
+     },
+     "h60_k1": {
+      "observed": 66,
+      "unrestricted": {
+       "lo": 66,
+       "hi": 91,
+       "common": 80,
+       "printed": 73,
+       "both": 73
+      },
+      "quartiles": {
+       "lo": 66,
+       "hi": 67,
+       "common": 67,
+       "printed": 66,
+       "both": 66
+      }
+     },
+     "h60_k2": {
+      "observed": 41,
+      "unrestricted": {
+       "lo": 41,
+       "hi": 91,
+       "common": 61,
+       "printed": 57,
+       "both": 57
+      },
+      "quartiles": {
+       "lo": 41,
+       "hi": 42,
+       "common": 42,
+       "printed": 42,
+       "both": 42
+      }
+     },
+     "h60_k3": {
+      "observed": 18,
+      "unrestricted": {
+       "lo": 16,
+       "hi": 91,
+       "common": 43,
+       "printed": 43,
+       "both": 43
+      },
+      "quartiles": {
+       "lo": 17,
+       "hi": 30,
+       "common": 30,
+       "printed": 30,
+       "both": 30
+      }
+     }
+    }
+   }
+  }
+ },
+ "grid": {
+  "base_h15_k1": {
+   "actual": 226,
+   "full": 510,
+   "printed": 510,
+   "both": 510,
+   "quartiles": 483,
+   "quartile_only": 483,
+   "avoidable_floor": 155,
+   "n": 20
+  },
+  "base_h15_k2": {
+   "actual": 52,
+   "full": 488,
+   "printed": 489,
+   "both": 488,
+   "quartiles": 192,
+   "quartile_only": 192,
+   "avoidable_floor": 0,
+   "n": 20,
+   "all_missed": 14
+  },
+  "base_h15_k3": {
+   "actual": 8,
+   "full": 275,
+   "printed": 345,
+   "both": 275,
+   "quartiles": 17,
+   "quartile_only": 17,
+   "avoidable_floor": 0,
+   "n": 20
+  },
+  "base_h30_k1": {
+   "actual": 453,
+   "full": 792,
+   "printed": 785,
+   "both": 785,
+   "quartiles": 589,
+   "quartile_only": 589,
+   "avoidable_floor": 440,
+   "n": 20
+  },
+  "base_h30_k2": {
+   "actual": 152,
+   "full": 629,
+   "printed": 626,
+   "both": 626,
+   "quartiles": 234,
+   "quartile_only": 234,
+   "avoidable_floor": 85,
+   "n": 20
+  },
+  "base_h30_k3": {
+   "actual": 25,
+   "full": 384,
+   "printed": 409,
+   "both": 384,
+   "quartiles": 59,
+   "quartile_only": 59,
+   "avoidable_floor": 0,
+   "n": 20
+  },
+  "base_h60_k1": {
+   "actual": 1010,
+   "full": 1233,
+   "printed": 1147,
+   "both": 1147,
+   "quartiles": 1015,
+   "quartile_only": 1015,
+   "avoidable_floor": 1010,
+   "n": 20
+  },
+  "base_h60_k2": {
+   "actual": 655,
+   "full": 931,
+   "printed": 881,
+   "both": 881,
+   "quartiles": 660,
+   "quartile_only": 660,
+   "avoidable_floor": 655,
+   "n": 20
+  },
+  "base_h60_k3": {
+   "actual": 333,
+   "full": 681,
+   "printed": 670,
+   "both": 670,
+   "quartiles": 483,
+   "quartile_only": 485,
+   "avoidable_floor": 300,
+   "n": 20
+  },
+  "tuned_h15_k1": {
+   "actual": 36,
+   "full": 102,
+   "printed": 102,
+   "both": 102,
+   "quartiles": 95,
+   "quartile_only": 95,
+   "avoidable_floor": 31,
+   "n": 4
+  },
+  "tuned_h15_k2": {
+   "actual": 4,
+   "full": 93,
+   "printed": 93,
+   "both": 93,
+   "quartiles": 35,
+   "quartile_only": 35,
+   "avoidable_floor": 0,
+   "n": 4,
+   "all_missed": 3
+  },
+  "tuned_h15_k3": {
+   "actual": 0,
+   "full": 52,
+   "printed": 63,
+   "both": 52,
+   "quartiles": 0,
+   "quartile_only": 0,
+   "avoidable_floor": 0,
+   "n": 4
+  },
+  "tuned_h30_k1": {
+   "actual": 88,
+   "full": 158,
+   "printed": 157,
+   "both": 157,
+   "quartiles": 111,
+   "quartile_only": 111,
+   "avoidable_floor": 88,
+   "n": 4
+  },
+  "tuned_h30_k2": {
+   "actual": 26,
+   "full": 116,
+   "printed": 115,
+   "both": 115,
+   "quartiles": 40,
+   "quartile_only": 40,
+   "avoidable_floor": 17,
+   "n": 4
+  },
+  "tuned_h30_k3": {
+   "actual": 1,
+   "full": 72,
+   "printed": 75,
+   "both": 72,
+   "quartiles": 5,
+   "quartile_only": 5,
+   "avoidable_floor": 0,
+   "n": 4
+  },
+  "tuned_h60_k1": {
+   "actual": 202,
+   "full": 237,
+   "printed": 216,
+   "both": 216,
+   "quartiles": 203,
+   "quartile_only": 203,
+   "avoidable_floor": 202,
+   "n": 4
+  },
+  "tuned_h60_k2": {
+   "actual": 131,
+   "full": 179,
+   "printed": 162,
+   "both": 162,
+   "quartiles": 132,
+   "quartile_only": 132,
+   "avoidable_floor": 131,
+   "n": 4
+  },
+  "tuned_h60_k3": {
+   "actual": 64,
+   "full": 130,
+   "printed": 126,
+   "both": 126,
+   "quartiles": 97,
+   "quartile_only": 97,
+   "avoidable_floor": 60,
+   "n": 4
+  }
+ },
+ "reversals": [
+  [
+   "FD001",
+   15,
+   1,
+   "functional_mlp",
+   "lgbm",
+   3,
+   1
+  ],
+  [
+   "FD001",
+   15,
+   1,
+   "transformer",
+   "lgbm",
+   2,
+   1
+  ],
+  [
+   "FD001",
+   15,
+   1,
+   "transformer",
+   "lstm",
+   2,
+   1
+  ],
+  [
+   "FD001",
+   60,
+   3,
+   "lstm",
+   "functional_mlp",
+   11,
+   10
+  ],
+  [
+   "FD001",
+   60,
+   3,
+   "lstm",
+   "lgbm",
+   11,
+   10
+  ],
+  [
+   "FD002",
+   30,
+   2,
+   "transformer",
+   "lstm",
+   10,
+   9
+  ],
+  [
+   "FD003",
+   15,
+   1,
+   "transformer",
+   "lstm",
+   2,
+   1
+  ],
+  [
+   "FD004",
+   30,
+   2,
+   "lgbm",
+   "functional_mlp",
+   11,
+   10
+  ],
+  [
+   "FD004",
+   30,
+   2,
+   "lgbm",
+   "lstm",
+   11,
+   9
+  ]
+ ],
+ "three_decimal": {
+  "FD001-cnn_lstm_dualattn": {
+   "plain": 10,
+   "quartiles": 5,
+   "rmse_thousandths": 17009,
+   "mean_score_thousandths": 5711
+  },
+  "FD001-functional_mlp": {
+   "plain": 10,
+   "quartiles": 5,
+   "rmse_thousandths": 14839,
+   "mean_score_thousandths": 3918
+  },
+  "FD001-lgbm": {
+   "plain": 10,
+   "quartiles": 5,
+   "rmse_thousandths": 16618,
+   "mean_score_thousandths": 10492
+  },
+  "FD001-lstm": {
+   "plain": 10,
+   "quartiles": 5,
+   "rmse_thousandths": 14020,
+   "mean_score_thousandths": 3005
+  },
+  "FD001-transformer": {
+   "plain": 10,
+   "quartiles": 5,
+   "rmse_thousandths": 12489,
+   "mean_score_thousandths": 2533
+  },
+  "FD002-cnn_lstm_dualattn": {
+   "plain": 46,
+   "quartiles": 18,
+   "rmse_thousandths": 21027,
+   "mean_score_thousandths": 17742
+  },
+  "FD002-functional_mlp": {
+   "plain": 45,
+   "quartiles": 16,
+   "rmse_thousandths": 19483,
+   "mean_score_thousandths": 10719
+  },
+  "FD002-lgbm": {
+   "plain": 40,
+   "quartiles": 13,
+   "rmse_thousandths": 17221,
+   "mean_score_thousandths": 8515
+  },
+  "FD002-lstm": {
+   "plain": 42,
+   "quartiles": 13,
+   "rmse_thousandths": 17269,
+   "mean_score_thousandths": 8142
+  },
+  "FD002-transformer": {
+   "plain": 37,
+   "quartiles": 13,
+   "rmse_thousandths": 14901,
+   "mean_score_thousandths": 4177
+  },
+  "FD003-cnn_lstm_dualattn": {
+   "plain": 10,
+   "quartiles": 5,
+   "rmse_thousandths": 17007,
+   "mean_score_thousandths": 6191
+  },
+  "FD003-functional_mlp": {
+   "plain": 9,
+   "quartiles": 5,
+   "rmse_thousandths": 14142,
+   "mean_score_thousandths": 4056
+  },
+  "FD003-lgbm": {
+   "plain": 10,
+   "quartiles": 5,
+   "rmse_thousandths": 18091,
+   "mean_score_thousandths": 11587
+  },
+  "FD003-lstm": {
+   "plain": 9,
+   "quartiles": 5,
+   "rmse_thousandths": 15415,
+   "mean_score_thousandths": 5497
+  },
+  "FD003-transformer": {
+   "plain": 9,
+   "quartiles": 5,
+   "rmse_thousandths": 13519,
+   "mean_score_thousandths": 5098
+  },
+  "FD004-cnn_lstm_dualattn": {
+   "plain": 36,
+   "quartiles": 16,
+   "rmse_thousandths": 23650,
+   "mean_score_thousandths": 23634
+  },
+  "FD004-functional_mlp": {
+   "plain": 36,
+   "quartiles": 15,
+   "rmse_thousandths": 21664,
+   "mean_score_thousandths": 18016
+  },
+  "FD004-lgbm": {
+   "plain": 36,
+   "quartiles": 13,
+   "rmse_thousandths": 19318,
+   "mean_score_thousandths": 10138
+  },
+  "FD004-lstm": {
+   "plain": 36,
+   "quartiles": 13,
+   "rmse_thousandths": 21341,
+   "mean_score_thousandths": 25692
+  },
+  "FD004-transformer": {
+   "plain": 36,
+   "quartiles": 12,
+   "rmse_thousandths": 17799,
+   "mean_score_thousandths": 7815
+  }
+ }
+}

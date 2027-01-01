@@ -1,0 +1,9 @@
+{
+  "topic": "Paged decoder admission",
+  "question": "How many requests can a safe launch lose if a few outputs exceed their nominal lengths?",
+  "claim": "With at least two tokens per page, one extra token on any one job can cost asymptotically the square root of the batch size. The sharp bound assumes a synchronous launch, positive prompts, no sharing and individual cap feasibility.",
+  "example": "At 16 tokens per page, a 100-job example loses eight admissions. For 32 jobs with one possible one-token overrun, a minimum prompt of 480 guarantees at most one deletion. At 479, all 32 single deletions can fail.",
+  "evidence": "Tests cover 18,360 profiles, 6,270 threshold examples and 21,492 clipping runs. Moving the charge changed 1,202 of 5,946 simulated group outcomes. Deferring the largest prompt maximized the common extra tokens per survivor in 5,883 groups.",
+  "limits": "The 2026 groups use recorded lengths and artificial simultaneous launches. Shared prefixes, hybrid state, additional arrivals and measured forecasting errors could change the practical risk.",
+  "review": "Check the common tick for large overruns, both scenarios at the finite threshold and the clipping proof. In the inverse calculation, verify infeasibility one token above the best allowance."
+}

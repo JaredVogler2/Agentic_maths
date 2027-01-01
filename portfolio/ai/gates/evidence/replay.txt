@@ -1,0 +1,46 @@
+Largest A advantage on two tasks at eta 0, 1/2, 1 0 1 1
+PASS. Midpoint gap 1/2 equals one quarter of two A successes.
+Three-by-three incidence and label controls 16384
+Separate 2D block constructions through matching size nine 283
+One-coordinate constructions through matching size 12 cases 8010
+Two-coordinate examples saving one task through matching size 30 435
+One-dimensional orders and labelings checked by subset DP 32054
+PASS. Inverse constructions and one-slot task counts agree.
+GPT-4.1 successes 156 236 endpoints 0 82 increments {1: 71, 2: 10, 3: 1}
+  cardinality, same-task maximum, full cross count 156 74 94
+  sharp advantage at eta 0, .10, .25, .50, 1 0 47/5 47/2 93/2 82
+  maximal interpolation gap, eta 11/2 1/2
+  pooled deficit after dropping a task (count: frequency) {0: 112, 1: 2}
+  task-specific gap ignoring resources 12
+  one-coordinate maxima [0, 0, 0, 0] best rectangle 0
+  cap selection without the scored task [((0, -1), 113), ((3, 1), 1)] totals 0 1
+  endpoints after dropping labels 0 through 3 [(1, 60), (0, 63), (0, 61), (1, 68)]
+o4-mini successes 192 271 endpoints 19 89 increments {1: 65, 2: 5}
+  cardinality, same-task maximum, full cross count 173 103 75
+  sharp advantage at eta 0, .10, .25, .50, 1 19 53/2 151/4 113/2 89
+  maximal interpolation gap, eta 5/2 1/2
+  pooled deficit after dropping a task (count: frequency) {16: 1, 17: 5, 18: 6, 19: 102}
+  task-specific gap ignoring resources 11
+  one-coordinate maxima [5, 17, 0, 18] best rectangle 18
+  cap selection without the scored task [((1, 6), 2), ((3, 1), 112)] totals 34 18
+  endpoints after dropping labels 0 through 3 [(14, 68), (15, 73), (10, 69), (18, 68)]
+Opus successes 156 189 endpoints 61 135 increments {1: 72, 2: 2}
+  cardinality, same-task maximum, full cross count 95 21 76
+  sharp advantage at eta 0, .10, .25, .50, 1 61 343/5 80 99 135
+  maximal interpolation gap, eta 1 1/2
+  pooled deficit after dropping a task (count: frequency) {57: 5, 58: 6, 59: 8, 60: 6, 61: 63, 62: 4, 63: 3, 64: 2}
+  task-specific gap ignoring resources 36
+  one-coordinate maxima [52, 6, 57, 0] best rectangle 57
+  cap selection without the scored task [((2, 22), 93), ((2, 23), 4)] totals 97 44
+  23-call cap. Tasks favoring A, tied, favoring B 29 60 8
+  task removals to erase 23-call lead 18
+  task removals to erase uncapped lead 10
+  every integer assistant cap from 2 through 41 reverses the total lead
+  assistant tool cap 20 successes 78 35
+  assistant tool cap 22 successes 97 40
+  assistant tool cap 23 successes 101 44
+  assistant tool cap 30 successes 120 89
+PASS. Voice comparison, 16 curves and 6,561 small marginal panels.
+PASS. December task pairs, 732 shared successes, 216 gate checks and 17,496 three-row controls.
+  Shared-success leads allowing unresolved ratings. Interaction [24, 322], Generation [-219, 196], both [-15, 222].
+PASS. Independent integer closure at every breakpoint and interpolation checks agree.

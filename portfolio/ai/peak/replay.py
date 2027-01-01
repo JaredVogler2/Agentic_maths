@@ -1,0 +1,57 @@
+"""Offline deterministic replay. This script reads, compares and never rewrites evidence."""
+from pathlib import Path
+import sys
+import json
+from scripts import moving,cyclic
+
+from quickcheck import main as quickcheck
+from scripts.checks import run
+from scripts.finite_checks import run as finite
+from scripts.charging import run as charging
+from scripts.allowance import run as allowance
+from scripts.trace import evaluate
+from scripts.current import evaluate as current
+
+ROOT = Path(__file__).resolve().parent / "evidence"
+
+
+def compare(name, observed):
+    if observed != (ROOT / name).read_text(encoding="utf-8"):
+        raise AssertionError("Replay differs from " + name)
+
+
+def main():
+    if not __debug__:
+        raise SystemExit("Please run without -O.")
+    if sys.argv[1:]:
+        raise SystemExit("Usage: python -B replay.py")
+    quickcheck()
+    checks = run()
+    compare("checks.txt", checks)
+    print(checks, end="", flush=True)
+    extra = finite()
+    compare("finite_checks.txt", extra)
+    print(extra, end="", flush=True)
+    cases, summary = evaluate()
+    compare("trace_cases.csv", cases)
+    compare("trace_summary.txt", summary)
+    print(summary, end="")
+    cases, summary = current()
+    compare("current_cases.csv", cases)
+    compare("current_summary.txt", summary)
+    print(summary, end="")
+    extra = charging()
+    compare("charging.txt", extra)
+    print(extra, end="")
+    extra = allowance()
+    compare("allowance.txt", extra)
+    print(extra, end="")
+    for name,observed in [('moving',moving.stress()),
+                          ('cyclic',dict(audit=cyclic.replay(),drop=cyclic.small_control()))]:
+        compare(name+'.json',json.dumps(observed,indent=2,sort_keys=True)+'\n')
+        print(name,'certificate and independent stress cases passed.')
+    print("PASS: all offline evidence matches.")
+
+
+if __name__ == "__main__":
+    main()
