@@ -4,19 +4,19 @@
 
 ## Claim for review
 
-When does the cheaper policy switch as lead time or lost-sales penalty changes? What can an inaccurate forecast cost?
+Can a single new observation force a change in the cheaper ordering policy, regardless of its value?
 
-For a three-point demand law, the cheaper optimized policy switches twice as the penalty moves from 2.31 to 3.53. A separate exponential mixture makes every projection target lose at every positive lead.
+With four observations of a specified shape and a two-period lead, constant ordering wins. Adding any nonnegative fifth value and refitting the empirical law makes projected inventory cheaper.
 
-**Example.** At penalty 5, optimized projection saves 17.85% at lead one and between 10.46% and 10.48% at lead two. A change in penalty alone can reverse the recommendation.
+**Example.** With values 0, 1, 1, 6 and costs 1 and 2.5, constant ordering saves over 0.027 per period. After any fifth value, projection saves over 0.0013. A separate result bounds errors from fitting the wrong model.
 
 ## Evidence and scope
 
-Constructed laws, empty start and nonnegative real orders. The first comparison uses demand 1, 2 or 6. Separate examples cover a fixed discrete law, smooth narrow peaks, a uniform component with exponential excess and two combinations of exponentials. The proofs distinguish optimal adaptation from a one-parameter projection.
+A public Maryland sales panel illustrates a hypothetical model with independent demand and real orders. The proof covers every nonnegative fifth observation for the specified four values. Separate results compare fully adaptive ordering and projection, including the case of a fitted forecast.
 
-Two calculations check price inequalities on 43,981 states. The second evaluates 129,203 vertices and as many rays. The forecast-error check covers 21,648 demand histories.
+Two calculations check all 14 target certificates and eight intervals. The field screen used 118,899 rows. A second calculation using integer SQL tests matched the item codes and the November counts.
 
-Constructed demand laws. The switch counts hold over a specified penalty interval. The retail interpretation is illustrative. The mixture fills only 0.53% of mean demand and its cost difference is tiny.
+Sales can be censored. The pattern was rare. The proof assumes independent draws from the equally weighted empirical law and real orders. No realized saving is inferred. The theorem followed the data check.
 
 ## Reproduce the calculations
 
@@ -39,8 +39,8 @@ The [manuscript](paper.md) and [editable LaTeX](paper.tex) accompany the PDF. To
 
 ## Open research questions
 
-1. **Try to disprove the result.** Recompute the relative error bound under exponential demand and the two-period residual inequality. In the tail example check both uniform estimates (T13) and (T14).
+1. **Try to disprove the result.** Recompute the lower supports and rounded upper bounds at the seven knots. Try to break the two unbounded ray arguments in Theorem 16.
 2. **Check the contribution.** Read the [source ledger](SOURCES.md) and seek overlapping statements, assumptions or counterexamples in revisions and unpublished manuscripts. The literature screen was selective.
-3. **Develop the next test.** Compare the slopes in (Y3) and the matched cost reconstruction with Section 6 of Yuan, Guan and Jiang. Decide whether the inventory policy comparison or the rate question warrants a separate treatment, citing all shared proofs.
+3. **Develop the next test.** Compare the adaptive error bound under exponential demand with the question in Xin and Goldberg. Check the signed-order relaxation in the separate sensitivity analysis before relying on it.
 
 [Research origin and AI use](AI_USE.md) · [Citation metadata](CITATION.cff) · [Series evidence guide](https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/EVIDENCE.md)

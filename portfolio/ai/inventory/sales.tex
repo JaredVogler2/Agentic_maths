@@ -1,0 +1,225 @@
+% Editable working-paper edition. Compile twice with XeLaTeX, without shell escape.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[left=0.97in,right=0.97in,top=0.96in,bottom=0.96in,headheight=16pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Noto Serif}[Ligatures=TeX]
+\setsansfont{Noto Sans}[Ligatures=TeX]
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\setmathfont{Latin Modern Math}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{graphicx,adjustbox,xcolor}
+\usepackage{longtable,booktabs,array,calc,multirow}
+\usepackage{fancyhdr,lastpage,titlesec,needspace,enumitem}
+\usepackage{caption,placeins}
+\usepackage{xurl}
+\usepackage[unicode=true,breaklinks=true]{hyperref}
+\usepackage{bookmark}
+\usepackage{fvextra}
+\definecolor{Ink}{HTML}{172F42}
+\definecolor{Body}{HTML}{18232C}
+\definecolor{Note}{HTML}{4C6271}
+\definecolor{Accent}{HTML}{006961}
+\definecolor{Light}{HTML}{B3C8CD}
+\definecolor{Link}{HTML}{006475}
+\hypersetup{pdftitle={A four-month sales pattern in Maryland},pdfauthor={Jared Vogler, research program lead},pdfsubject={AI-assisted working paper for independent review},colorlinks=true,urlcolor=Link,linkcolor=Link,citecolor=Link,bookmarksopen=true}
+\urlstyle{same}
+\providecommand{\tightlist}{\setlength{\itemsep}{1.3pt}\setlength{\parskip}{1pt}}
+\RenewDocumentEnvironment{verbatim}{}{\VerbatimEnvironment\begin{Verbatim}[fontsize=\footnotesize,breaklines]}{\end{Verbatim}}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>0.48\textheight 0.48\textheight\else\Gin@nat@height\fi}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\makeatother
+\captionsetup{labelfont={bf,sf,color=Accent},textfont={sf,small,color=Note},justification=raggedright,singlelinecheck=false}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt plus 0.8pt minus 0.7pt}
+\setlength{\emergencystretch}{2.6em}
+\setlength{\tabcolsep}{4.1pt}
+\setlength{\LTpre}{5pt}
+\setlength{\LTpost}{5pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.18}
+\AtBeginEnvironment{longtable}{\small\sffamily\color{Ink}\setlength{\parskip}{0pt}}
+\AtBeginEnvironment{figure}{\centering}
+\setlist{leftmargin=1.55em,itemsep=2.6pt,parsep=0pt,topsep=1pt}
+\setlist[itemize]{label=\textcolor{Accent}{\small\textbullet}}
+\setlist[enumerate]{font=\bfseries\sffamily\color{Accent}}
+\renewcommand{\baselinestretch}{1.055}
+\setcounter{secnumdepth}{-1}
+\titleformat{\section}{\sffamily\bfseries\color{Ink}\fontsize{14.2}{17.6}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{Accent}\fontsize{11.2}{14.2}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{Ink}\normalsize\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt plus 1pt minus 2pt}{3pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{1pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\postdisplaypenalty=300
+\allowdisplaybreaks[1]
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\microtext}{\sffamily\fontsize{8}{10}\selectfont}
+\fancyhead[L]{\microtext\bfseries\color{Accent}VOGLER\quad\textcolor{Light}{/}\quad\textcolor{Note}{Lost-sales inventory}}
+\fancyhead[R]{\microtext\color{Note}WORKING PAPER \quad\textbf{\textcolor{Accent}{15}}}
+\fancyfoot[L]{\microtext\color{Note}\href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/ai/inventory}{Study files}\quad\textcolor{Light}{/}\quad\href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/validation.pdf}{Validation sheet}\quad\textcolor{Light}{/}\quad For independent review}
+\fancyfoot[R]{\microtext\color{Note}1 January 2027\qquad\textcolor{Ink}{\textbf{\thepage}}\enspace/\enspace\pageref*{LastPage}}
+\raggedbottom
+\begin{document}
+\color{Body}
+\pdfbookmark[0]{A four-month sales pattern in Maryland}{paper}
+{\color{Accent}\rule{\textwidth}{1.3pt}\par}
+\vspace{2pt}
+{\sffamily\bfseries\color{Accent}\fontsize{9.1}{11.4}\selectfont\addfontfeatures{LetterSpace=6}TECHNICAL SUPPLEMENT \quad / \quad INVENTORY CONTROL\par}
+\vspace{1.2pt}
+{\sffamily\bfseries\fontsize{23}{27.5}\selectfont\raggedright\color{Ink}A four-month sales pattern in Maryland\par}
+\vspace{2pt}
+{\sffamily\color{Note}\fontsize{9.1}{12.25}\selectfont
+\textbf{\textcolor{Ink}{Jared Vogler}} initiated this research program and directed the AI-assisted work. OpenAI Codex developed the draft analysis, tests and text. The findings need independent review.\par}
+\vspace{-3pt}
+{\color{Light}\rule{\textwidth}{0.5pt}\par}
+\vspace{-5pt}
+The dated plan asked if the exact sales pattern behind one policy comparison occurs in a public transaction summary. \textbf{Twelve of 7,422 eligible warehouse product codes} met it in the 2026 panel. The pattern is rare. For nine of those twelve codes a later sale was outside all three fitted values.
+
+We subsequently asked what adding such an observation would do. At a lead time of two periods the cheaper of the two policies must switch for \textbf{every} possible nonnegative fifth value, including one already in the sample. This is an analytical result about refitting the empirical distribution. It has a separate proof. The data illustrate the premise of the theorem. They do not measure inventory cost savings.
+
+\section{What was fixed beforehand}\label{what-was-fixed-beforehand}
+
+The plan appeared in the public GitHub history on 1 January 2027, before retrieving the product histories. The project archive records the commit as \href{https://github.com/JaredVogler2/Agentic_maths/blob/ea7129ee7ca49e3e83c040b051968c324f546981/portfolio/ai/inventory/FIELD_PLAN.md}{ea7129e}. Before posting, we checked the catalog, row and item counts, the schema and two November 2026 records. This was an internal protocol. It did not undergo external registration. The four-month shape, two historical windows, eligibility rules, holding and shortage costs, leads and November check follow the plan. We had already seen the mathematical example that motivated the shape. The five-observation theorem and the software tests of joint convexity came \textbf{after} this check.
+
+The source is Montgomery County, Maryland, \href{https://data.montgomerycountymd.gov/d/v76h-r7br}{Warehouse and Retail Sales}. The \href{https://data.montgomerycountymd.gov/api/views/v76h-r7br}{catalog metadata} mark the data public domain and the last data update as 5 December 2026 UTC at retrieval. We use cases sold to licensees and cases sold at dispensaries, separately. Each history covers June through September. October is absent from the 2026 snapshot. We use November as a separate observation in both years. No missing month or missing item is treated as zero. A negative monthly sales figure disqualifies a history. Code is the unit even if item type changes.
+
+\section{Counts}\label{counts}
+
+We start with each year's union of reported item codes in the four months. A complete code has a row in each month. There were no duplicates. Among complete codes we discard missing or invalid values, then negative ones, separately for each channel. All percentages below use the unrounded counts.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.14285}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.14285}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.14285}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.14285}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.14285}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.14285}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.14285}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Year and channel
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Union
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Incomplete
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Invalid
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Negative
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Eligible
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Constant
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2026 warehouse & 16,326 & 8,891 & 0 & 13 & 7,422 & 2,001 \\
+2026 retail & 16,326 & 8,891 & 1 & 4 & 7,430 & 2,101 \\
+2019 warehouse & 17,595 & 9,255 & 0 & 27 & 8,313 & 1,872 \\
+2019 retail & 17,595 & 9,255 & 0 & 6 & 8,334 & 1,902 \\
+\end{longtable}
+
+For a match the four decimal values, sorted as exact numbers, must equal \[
+ a,\ a+d,\ a+d,\ a+6d,\qquad a\ge0,\quad d>0.
+\] The first percentage is relative to all eligible codes. The second uses only varying eligible codes. The last column counts histories with \(a=0\).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Year and channel
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Matches
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+All
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Varying
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Share of varying
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Zero minimum
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2026 warehouse & 12 & 0.1617\% & 5,421 & 0.2214\% & 1 \\
+2026 retail & 3 & 0.0404\% & 5,329 & 0.0563\% & 0 \\
+2019 warehouse & 12 & 0.1444\% & 6,441 & 0.1863\% & 1 \\
+2019 retail & 2 & 0.0240\% & 6,432 & 0.0311\% & 1 \\
+\end{longtable}
+
+Among eligible codes there were seven changes of reported type in each 2019 channel and none in the 2026 panels. No matched code changed type. The following table counts, among matches, those with a usable November observation and those whose November value differed from \textbf{every} value in their four-month window.
+
+\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+Year and channel & Total \(d\) & November observed & Outside support \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2026 warehouse & 12 & 12 & 9 \\
+2026 retail & 0.39 & 3 & 2 \\
+2019 warehouse & 13 & 10 & 8 \\
+2019 retail & 0.33 & 2 & 1 \\
+\end{longtable}
+
+The panels can share products. They do not provide four independent samples. A code that fails the shape test can still exhibit a change of policy. This count is not a prevalence estimate of all changes of policy.
+
+\section{What the four values imply under the fitted law}\label{what-the-four-values-imply-under-the-fitted-law}
+
+Each future month draws one of the four observed values with equal probability, counting repeats, independently over time. Use continuous orders, unit holding cost and penalty 2.5 per lost unit. On the benchmark with labels \(0,1/2,1/2,3\) let the optimal projection cost minus the optimal constant-order cost be \(\delta_L\). Multiplying by \(2d\) multiplies all states, targets, forecasts, orders and costs by \(2d\). Translating demands, targets and orders by \(a\) leaves all carries unchanged. Until the first order arrives there is a transient extra cost of \(2.5a\) per period. It vanishes in the average. The reverse comparison for targets below the shift is proved in Lemma 16b.
+
+In units of \(d\), the fitted cost difference is therefore \(2\delta_L\). The rational price bounds give the following outward rounded intervals.
+
+\begin{longtable}[]{@{}lrrl@{}}
+\toprule\noalign{}
+Delivery lead & Lower & Upper & Less expensive family \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+One period & \(-0.028097\) & \(-0.028040\) & Projected stock target \\
+Two periods & \(0.027954\) & \(0.028574\) & Constant order \\
+\end{longtable}
+
+The two-period comparison reverses when the model and both policies are refitted to five equally weighted observations. The one-period comparison keeps its sign. The theorem covers both possible directions of a surprise, including an arbitrarily large positive fifth value. It does not tell a planner how much weight a new observation deserves.
+
+\section{Reproduction and interpretation}\label{reproduction-and-interpretation}
+
+The field extract has 118,899 rows across ten calendar months, with only the year, month, item code, type and two sales quantities. The source ledger retains the monthly coverage table, exact API requests and digests. The results give the qualifying codes and fractions. Run these offline from the study folder.
+
+\begin{verbatim}
+python -B scripts/sales.py
+python -B scripts/sales_retest.py
+\end{verbatim}
+
+The first calculation uses sorted rational numbers. It also checks 972 paired demand paths for translation and scaling, and 729 convexity inequalities on paired paths. The second calculation uses SQL on integer units of one hundred-thousandth of a case. Given minimum \(a\) and maximum \(z>a\) it counts exactly two entries \(v\) with \(6v=5a+z\) and independently verifies the sum and November membership.
+
+To compare with an updated county release, run the source check with an empty directory outside the archive.
+
+\begin{verbatim}
+python -B scripts/sales_source.py ../county-download
+\end{verbatim}
+
+Reported sales may be censored by availability, adjusted for returns or shaped by reporting conventions. Four observations cannot establish stationarity, independence or a demand forecast. The county data do not identify unfilled requests, lead times, costs, fractional ordering or actual ordering decisions in this calculation. Out-of-sample operational evaluation would need that information and a comparison on future periods using only the information available at each placement.
+
+\end{document}

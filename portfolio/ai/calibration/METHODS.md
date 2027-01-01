@@ -83,3 +83,7 @@ These search for blend witnesses, contamination thresholds, smallest feasible co
 For the disagreement endpoints we first used a count model with one choice variable per candidate pair, human verdict, available verdict set and selected outcome. We retested with an alternative formulation that enumerates the achievable sums within each pair, then chooses one entry from each pair's frontier. The results coincided. The proof bounds then ruled out better integer solutions. The archived search uses the second formulation. Other controls include a bit-set sum versus a direct interval calculation, an exhaustive small-panel enumeration for the flow algorithm, and a second direct enumeration of 9,261 ballot tables. The historical analysis cross-checks subset inequalities against a separate augmenting-path implementation.
 
 This is internal reproduction within one AI-assisted project. Independent external peer review is pending.
+
+## Plan counts under hidden links
+
+The [support check](SUPPORT.md) uses the supplied aggregate histograms. It verifies the assignments and upper certificates for every list limit. The two enumeration scripts have optional C++17 counterparts. [Equal probabilities](UNIFORM.md) uses a separate cut calculation and concatenation of a cyclic plan. The main replay verifies these integer calculations. Optional SciPy code fills the quota tables with a separate flow implementation and checks human best responses for 174 lengths, using [the recorded minima](evidence/jb_uniform_check.txt). None of these tests needs individual ballots.

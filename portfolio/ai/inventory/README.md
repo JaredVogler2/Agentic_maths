@@ -6,15 +6,29 @@
 
 *Jared Vogler research program · AI-assisted working paper · 1 January 2027*
 
-The cheaper optimized inventory policy switches twice over a range of penalties in a case from a 2026 working paper. A separate mixture defeats every projection target at every positive lead.
+For a specified four-value history and a two-period lead, any nonnegative fifth observation reverses the choice between constant orders and projected inventory after refitting. The pattern occurred for 12 of 7,422 eligible warehouse items.
 
-[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Warehouse data plan](FIELD_PLAN.md) · [Price and lead comparisons](price_turns.pdf) · [Window bounds](position.pdf) · [Forecast error](forecast.pdf) · [Reoptimized benchmark](revisit.pdf) · [Mixture and integer costs](hyper.pdf) · [Sums](ifr.pdf) · [Continuous demand](smooth.pdf) · [Projection rate](variation.pdf) · [Projection checks](variation_tests.pdf) · [Smooth reversal](allleads.pdf) · [Both tail directions](tail.pdf) · [Bounded increments](bounded.pdf) · [General demand laws](general.pdf) · [Derivation](GENERAL.md) · [Record-time proof](records.pdf) · [Adaptive threshold data](evidence/true_rate.json)
+[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Fifth observation](fifth.pdf) · [Sales counts](sales.pdf) · [Plan](FIELD_PLAN.md) · [Prices and leads](price_turns.pdf) · [Window bounds](position.pdf) · [Reoptimized benchmark](revisit.pdf)
+
+**Fitting the forecast** · [Sensitivity](robust.pdf) · [Learning](learning.pdf) · [Minimax control](minimax.pdf) · [Related work](ROBUST_SOURCES.md) · [Fixed forecast](forecast.pdf)
+
+**Long leads** · [Continuous demand](smooth.pdf) · [General demand](general.pdf) · [Record times](records.pdf) · [Bounded increments](bounded.pdf) · [Projection rate](variation.pdf) · [Checks](variation_tests.pdf) · [Mixture](hyper.pdf) · [Sums](ifr.pdf) · [Smooth reversal](allleads.pdf) · [Tail comparisons](tail.pdf)
 
 ## First questions for review
 
-Check the state bound (P1), the price supports in (R1) and the signs bracketing each switch. For the adaptive gain, compare the two-period residual in Theorem 7 with earlier upper bounds.
+Check the joint convexity proof and both tails of the fifth-observation argument. For adaptive ordering, compare Theorem 7 with the earlier bound of Xin and Goldberg.
 
 ## Study guide
+
+## Three questions to start with
+
+- **Can one observation force a different choice of policy?** Read [the fifth observation](FIFTH.md) and [the check of reported sales](SALES.md) first. At a two-period lead the policy choice reverses for any fifth value after a particular four-value history. In the 2026 Maryland warehouse panel 12 of 7,422 eligible codes met the premise. A [dated plan](FIELD_PLAN.md) preceded the sales calculation. The new theorem followed it.
+- **How quickly does the value of adaptation disappear?** See the [continuous-demand proof](SMOOTH.md) for the exponential example motivated by Xin and Goldberg. See [the paper](paper.md) for discrete order thresholds.
+- **How much can a fitted policy lose under a different demand law?** The [sensitivity bound](ROBUST.md) covers optimally selected policies and deployed policies. [A finite learning procedure](LEARNING.md) handles real stock levels. A [minimax example](MINIMAX.md) separates a scalar forecast rule from adaptive decisions. The [related literature](ROBUST_SOURCES.md) includes current working papers.
+
+These are related research directions. An article could focus on one question and cite the shared arguments in the others.
+
+## The original comparison
 
 A planner can ignore the state and order the same amount each period, or adjust orders to a fixed target for projected stock. In a one-period lost-sales example the best fixed target costs **2.07146% more** than the best constant order. The [paper](paper.md) proves the two optima, bounds sensitivity to small continuous perturbations, and gives a single additional example that works for **all positive integer lead times**.
 
@@ -71,7 +85,7 @@ The [quick check](quickcheck.py) evaluates the invariant intervals, moment equat
 - [Smooth reversal audit](scripts/allleads.py) and [results](evidence/allleads.json) check rational bounds, weighted placement estimates and reset comparisons from Theorem 9.
 - [Tail identities](scripts/tail.py) and [shifted-target checks](scripts/reversal.py) test the two signs in Theorem 10. See [the moment record](evidence/tail.json) and [the reversal record](evidence/reversal.json).
 
-These are analytical examples for external review. All data are constructed in the scripts.
+The analytical examples use constructed demand laws. The check of reported sales uses a public-domain extract. The offline replay also repeats the sales screen, verifies the fifth-observation inequalities by two calculations, and checks the robust control examples. Upstream retrieval is optional and separate. See [the sales source instructions](SALES.md).
 
 Optionally redraw the two and three-step lower bounds with [figure.py](scripts/figure.py) and the threshold curves with [thresholds.py](scripts/thresholds.py) using Matplotlib 3.10.8. The checks do not require plotting libraries.
 

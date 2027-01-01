@@ -1,9 +1,9 @@
 {
   "topic": "LLM judge agreement",
-  "question": "Can an automated panel reproduce every model’s human point total yet disagree on thousands of individual comparisons?",
+  "question": "Can an automated panel reproduce every model\u2019s human point total yet disagree on thousands of individual comparisons?",
   "claim": "Counting weak votes as ties, matching all human scores takes two or three judges on the two Arena panels, choosing per battle. On JudgmentBench, exact human recovery means and pooled scores allow at most 24 of 30 unchanged task likelihoods with machine votes alone.",
   "example": "On 18,927 Arena battles the stated trio permits 8,300 to 13,736 disagreements at identical scores. On 1,530 JudgmentBench ballots, matching both means, every pooled pair histogram and 24 task likelihoods allows exactly 300 to 918 disagreements in steps of two.",
-  "evidence": "Exact interval checks, 32 blend optimizations and 16 sensitivity boundaries. Independent algorithms verify the minimum 17 direct overrides for all task likelihoods plus both exact JudgmentBench means, or 16 at printed precision. With hidden links, 10 plans attain the sharp guarantee of 10602/157 complete triple matches. Two enumerations exclude nine.",
+  "evidence": "Exact interval checks, 32 blend optimizations and 16 sensitivity thresholds. With hidden links, ten weighted plans attain 10602/157 guaranteed complete matches. Ten equal entries attain 58.4. Two enumerations exclude nine for the weighted optimum.",
   "limits": "The new game permutes all 510 cases. The other selectors may use hindsight. Arena judges rated older answers. JudgmentBench uses 2026 outputs from three profiles of one generator. The results do not rank current systems. Linked rescoring requires source files.",
-  "review": "Check the one-vote correction in equation (5), the shared rule and the JudgmentBench task-average constraints. Evaluate a frozen selector on new tasks."
+  "review": "Check both human linkage assumptions. Recompute the two threshold bounds for the hidden-link game. Freeze a selector for trials on new answers and human panels."
 }

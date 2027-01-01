@@ -6,13 +6,15 @@
 
 *Jared Vogler research program · AI-assisted working paper · 1 January 2027*
 
-For independent unit-cost tests the sharp order is n / log² n on read-once AND/OR formulas. A proposed scheme for unequal test costs and a hardness reduction address both Section 5 questions of Nielsen, Rohwedder and Schewior for symmetric rules.
+For independent unit-cost tests the sharp order is n / log² n on read-once AND/OR formulas. A proposed scheme for unequal test costs and a strong hardness result for almost equal prices address both Section 5 questions of Nielsen, Rohwedder and Schewior for symmetric rules.
 
-[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Approximation scheme](scheme.pdf) · [Exact complexity](hard.pdf) · [Simpler order](order.pdf) · [Independent checks](challenge.pdf) · [Finite collection](coupons.pdf) · [Read-once proof](full.pdf) · [Finite census](evidence/census.json) · [Unrestricted branching](free.pdf) · [Literal budget](literals.pdf) · [Derivation](LITERALS.md) · [Term-count checks](scripts/terms.py) · [Finite results](evidence/terms.json)
+[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Approximation scheme](scheme.pdf) · [Strong hardness](strong.pdf) · [First reduction](hard.pdf) · [Simpler order](order.pdf) · [Independent checks](challenge.pdf) · [Read-once proof](full.pdf) · [Finite census](evidence/census.json) · [Unrestricted branching](free.pdf) · [Literal budget](literals.pdf) · [Derivation](LITERALS.md) · [Term-count checks](scripts/terms.py) · [Finite results](evidence/terms.json)
+
+**Finite collection** · [Ordering](coupons.pdf) · [Unequal prices](weighted.pdf) · [Near-uniform dice](duplicates.pdf) · [Earlier stopping](early.pdf)
 
 ## First questions for review
 
-For the two questions in Nielsen et al., Section 5, check the exchange at equal probabilities, total description length and the special test in (H1). For Theorem 1d start with conditioning at the first probe.
+For the questions in Nielsen et al., Section 5, check the exchange with ties, the total description length and the quadratic cancellation in the strong reduction. For the read-once bound start with conditioning at the first probe.
 
 ## Study guide
 
@@ -27,6 +29,14 @@ Theorem 3 gives a second sharp order for monotone formulas with shared controls.
 For a size limit measured in literal occurrences, [Theorem 4b and its proof](LITERALS.md) count each use of a label in a different term. The worst ratio with a budget of $N$ occurrences is of order $N(\log\log N)^2/(\log N)^{5/2}$. The joint result uses **at most** $n$ variables. At $N=n$, requiring every one of the $n$ labels to be relevant would force disjoint terms.
 
 Start with equations (2)–(4) for the example and (6)–(9) for the first upper bound. Theorem 1b removes the degree limit under a local branching condition. Theorem 1c removes that condition too. Theorem 3 addresses the parallel question for positive DNF raised in Section 5 of Hellerstein et al. The no-skipping convention is essential. Additional comparisons treat parallel lines and controls shared across lines.
+
+## Where a paper could start
+
+**Fixed inspection orders.** The [general-price approximation scheme](SCHEME.md) and [strong hardness proof](STRONG.md) address the two questions in [Nielsen, Rohwedder and Schewior, Section 5](https://arxiv.org/abs/2507.05877v2). If the rule accepts a central interval of passing counts, the exact budget problem is strongly NP-complete even with nearly fair tests and nearly equal costs. Check the [computational challenges](evidence/strong.json) alongside the [proof script](scripts/strong.py). The construction is too large for a full search.
+
+**Value of adaptation.** Start with the [read-once argument](FULL.md) and the [finite census](evidence/census.json). Once a fixed order is printed, the inspector pays even for an irrelevant test if it appears before certification. Allowing the inspector to skip that test changes the model.
+
+**Finite coupon collection.** The [unequal-price bound](WEIGHTED.md) gives a factor of 11 for ordinary collection with any number of colors. [Near-uniform dice](DUPLICATES.md) still present a counting barrier for the last optimal choice. A [different approximation](EARLY.md) treats stopping at the first duplicate or when collection becomes impossible. These problems could be assessed separately.
 
 ## The complexity of a fixed order
 

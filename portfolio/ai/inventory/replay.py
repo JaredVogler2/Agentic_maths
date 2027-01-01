@@ -143,3 +143,10 @@ if __name__ == "__main__":
         name=module.__name__.split(".")[-1]
         assert module.run()==json.loads((evidence/(name+".json")).read_text())
         print("PASS ",name,"check")
+    from scripts import sales,sales_retest,fifth,fifth_check,robust,learning,minimax
+    for module in (sales,fifth,robust,learning,minimax):
+        name=module.__name__.split(".")[-1]
+        assert module.run()==json.loads((evidence/(name+".json")).read_text()),name
+        print("PASS ",name,"check")
+    sales_retest.test()
+    fifth_check.verify()

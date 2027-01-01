@@ -8,11 +8,11 @@
 
 Matching human summaries can conceal 300 to 918 differing choices among 1,530 comparisons in a 2026 legal reasoning benchmark under the stated constraints.
 
-[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [JudgmentBench proof](judgment.pdf) · [Unknown links](blind.pdf) · [Technical guide](METHODS.md) · [Vote-rule checks](arena/signature.py) · [Common tolerance](evidence/common.json)
+[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [JudgmentBench proof](judgment.pdf) · [Unknown links](blind.pdf) · [Number of plans](support.pdf) · [Equal probabilities](uniform.pdf) · [Technical guide](METHODS.md) · [Vote-rule checks](arena/signature.py) · [Common tolerance](evidence/common.json)
 
 ## First questions for review
 
-Check the one-vote correction in equation (5), the shared rule and the JudgmentBench task-average constraints. Evaluate a frozen selector on new tasks.
+Check both human linkage assumptions. Recompute the two threshold bounds for the hidden-link game. Freeze a selector for trials on new answers and human panels.
 
 ## Study guide
 
@@ -28,6 +28,10 @@ The [JudgmentBench supplement](JUDGMENT.md) tests a different setting with 1,530
 
 What if the selector never sees which human chose which answer? In a [separate game](BLIND.md) the selector gets only the histogram of human three-vote patterns, sees automated offers on all 510 cases, and uses one judge per case. Matching this histogram exactly can guarantee **about 67.53 complete matches** in expectation against every fixed permutation of the human patterns. Ten weighted plans attain this upper bound in the November panel. Nine cannot. The two May judges alone guarantee zero. In a check using the actual links, a particular fixed plan with no worst-case protection beat the ten-plan lottery.
 
+### How much does randomization buy?
+
+Six weighted plans secure 741/11 complete matches, over 99.7% of the best possible guarantee. Three and four give exactly the same value. [The support calculation](SUPPORT.md) covers every size and gives two routes to checking the upper bounds. The [equal-weight result](UNIFORM.md) covers every positive number of equiprobable entries, allowing repetitions. Ten equally likely entries guarantee 58.4 matches at best. The best choice of ten weights raises this to about 67.53. The panel and the machine votes are the same throughout.
+
 ## Reproduce from the archive
 
 Use Python 3.11 or later in this directory. Python 3.12.14 was used. Neither command requires packages, network access or model calls.
@@ -37,7 +41,7 @@ python -B quickcheck.py
 python -B replay.py
 ~~~
 
-The first checks the 140K example and the two JudgmentBench machine-only certificates. Allow several minutes for the full run including the 35,553,743-partition check in the unknown-pairing game. It verifies four complete disagreement intervals, two aggregate histogram certificates, nine vote-pattern optimizations including a common tolerance, the minimum panel sizes under all three vote rules, 32 blend optimizations, 16 sensitivity thresholds, the JudgmentBench ranges and supplementary theorems, all 255 judge panels, and the historical MT-Bench proofs. See the [recorded replay](evidence/replay.txt) for expected output and [the technical guide](METHODS.md) for optional source regeneration, figure rendering, integer programming and independent checks.
+The first checks the 140K example and the two JudgmentBench machine-only certificates. Allow several minutes for the full run including the 35,553,743-partition check in the unknown-pairing game. It verifies four complete disagreement intervals, two aggregate histogram certificates, nine vote-pattern optimizations including a common tolerance, the minimum panel sizes under all three vote rules, 32 blend optimizations, 16 sensitivity thresholds, the JudgmentBench ranges and supplementary theorems, all 255 judge panels, weighted and equal-weight lists, and the historical MT-Bench proofs. See the [recorded replay](evidence/replay.txt) for expected output and [the technical guide](METHODS.md) for optional source regeneration, figure rendering, integer programming and independent checks.
 
 ## Where to look
 

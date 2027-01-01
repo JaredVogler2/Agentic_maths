@@ -2,7 +2,7 @@
 
 The [approximation scheme](SCHEME.md) asks for a fixed permutation close to the best one. Can the exact optimum be computed in polynomial time? [Nielsen, Rohwedder and Schewior, Section 5](https://arxiv.org/abs/2507.05877v2) ask about NP-hardness even for unequal costs. Here is a reduction with a single interval of accepting counts. The proof uses small but strictly positive probabilities.
 
-**Theorem 1f.** Given independent tests with rational pass probabilities strictly between zero and one, positive integer costs in binary and an integer budget, it is NP-complete to decide whether a fixed permutation certifies a symmetric Boolean function at expected cost at most that budget. The permutation pays through the first certification, with no skipping. Hardness holds even for the following single family, where $m\ge2$ and there are $2m+1$ tests.
+**Theorem 1f.** Given independent tests with rational pass probabilities strictly between zero and one, positive integer costs in binary and an integer budget, it is NP-complete to decide whether there exists a fixed permutation that certifies a symmetric Boolean function at expected cost at most that budget. The permutation pays through the first certification, with no skipping. Hardness holds even for the following single family, where $m\ge2$ and there are $2m+1$ tests.
 $$
  f(x)=1\quad\Longleftrightarrow\quad
  1\le \sum_i x_i\le m+2 .

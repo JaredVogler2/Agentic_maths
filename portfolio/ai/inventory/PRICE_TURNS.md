@@ -177,12 +177,14 @@ Strict inequalities give uniqueness. Applying $y\mapsto y/(1-y)$ to the unrounde
 
 ## Reproduction
 
-Run the following scripts with Python 3.10 or later, keeping assertions enabled. They read no external data. The first uses integer certificates with rational postprocessing, the second uses a different backward calculation, and the third tests the underlying pathwise and rounding inequalities.
+Run the following scripts with Python 3.10 or later, keeping assertions enabled. They read no external data. The first uses integer certificates with rational postprocessing, the second uses a different backward calculation, and the third tests the underlying pathwise and rounding inequalities. The last two recheck the planes using vertices and rays and the long-lead constant-order calculation separately.
 
 ~~~sh
 python3 scripts/price_turns.py
 python3 scripts/kink_prices.py
 python3 scripts/position_check.py
+python3 scripts/price_audit.py
+python3 scripts/cop_rate_audit.py
 ~~~
 
 The JSON outputs should match the corresponding files in the evidence directory. The price examples reuse the cited work's law. The crossing calculation, all-target bounds, sharp lead-one price endpoints and finite-window argument are proposed analytical additions. The deterministic checks establish claims about these policies under the specified model. They do not test empirical demand fit or identify the unrestricted optimal policy.

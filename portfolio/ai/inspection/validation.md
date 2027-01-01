@@ -6,7 +6,7 @@
 
 How closely can a fixed inspection order approach its own optimum, and how much can an inspector save by adapting the order?
 
-The largest fixed-to-adaptive cost ratio is of order n / log² n for read-once AND/OR formulas with independent unit-cost tests. With unequal costs a polynomial approximation scheme also covers symmetric functions. Exact optimization is NP-hard for one interval rule.
+For symmetric rules a polynomial approximation scheme handles unequal prices. Exact optimization is strongly NP-hard even for a central interval, near-fair bits and nearly equal prices. On read-once AND/OR formulas the worst unit-cost ratio is of order n / log² n.
 
 **Example.** One fair 11-test formula has exact optimal costs of 3,567 / 1,024 adaptive and 5,597 / 1,024 fixed. The ratio 193 / 123 is sharp at that size. In a constructed tree of 20,840,446 tests the ratio exceeds 330.
 
@@ -14,9 +14,9 @@ The largest fixed-to-adaptive cost ratio is of order n / log² n for read-once A
 
 The worst-case construction has independent fair tests. A fixed list must pay for irrelevant tests through certification. The read-once bound permits distinct probabilities. The separate monotone DNF construction uses a probabilistic existence argument.
 
-Exact optima for 10,551 fair shapes through 11 leaves. A separate solver checks 148 of them. The approximation tests cover 588,256 assignments. The complexity reduction matched 351 exact optimizations.
+Exact optima for 10,551 fair shapes through 11 leaves. The approximation tests cover 588,256 assignments. The strong reduction was checked on 376 triple instances, 363 pair instances and 814 job permutations.
 
-A fixed order pays for every test through certification. The approximation targets the best fixed order and involves large polynomials. The hardness proof uses two count boundaries and unequal prices.
+No skipping before certification. The approximation targets the best fixed order and involves large polynomials. The reduction uses two count boundaries and unequal prices. Its formal test count precludes a full search.
 
 ## Reproduce the calculations
 

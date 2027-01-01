@@ -8,7 +8,7 @@
 
 One extra token can displace about the square root of a batch. Sharp prompt thresholds limit the loss to one or two requests.
 
-[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Sharp deletion thresholds](threshold.pdf) · [Varying growth bounds](scripts/moving.py) · [Cyclic calculation](scripts/cyclic.py)
+[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Sharing protocol](SHARING_PLAN.md) · [Sharp deletion thresholds](threshold.pdf) · [Varying growth bounds](scripts/moving.py) · [Cyclic calculation](scripts/cyclic.py)
 
 ## First questions for review
 

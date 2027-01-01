@@ -27,7 +27,7 @@ $$
  V=\max_P\min_g\ \mathbb E_{f\sim P}\sum_i {\bf1}\{f(i)=g(i)\}.
 $$
 
-The unknown links include assignments that may be implausible given the original outputs or individuals. Releasing task, case or annotator constraints would define other games. If the adversary could instead observe the selected plan, the value here would be zero at any panel with a feasible plan. In fact it can avoid a fixed plan precisely when $\max_j b_j\le N/2$. This is the matching condition on the complement of that plan. A single label needs $b_j$ slots among $N-b_j$. Two or more distinct labels together can use all slots.
+The unknown links include assignments that may be implausible given the original outputs or individuals. Releasing task, case or annotator constraints would define other games. If the adversary could instead observe the selected plan, the value for this histogram would be zero on every feasible panel. In fact it can avoid a fixed plan precisely when $\max_j b_j\le N/2$. This is the matching condition on the complement of that plan. A single label needs $b_j$ slots among $N-b_j$. Two or more distinct labels together can use all slots.
 
 Here and below we use two standard flow facts. Fractional rows of sum one, column sums $b_j$ and zeros on forbidden edges can be realized by a lottery on feasible plans. For rational entries clear denominators by $K$. The support admits an integral assignment because the scaled row fractions divided by $K$ already provide a feasible flow. Remove one copy of each chosen edge and repeat for $K-1$. Real-valued feasibility follows from the integral vertices of a transportation polytope. Second, for a set $B$ of labels write $N(B)=\{i:S_i\cap B\ne\varnothing\}$ and $b(B)=\sum_{j\in B}b_j$. Feasibility is equivalent to $|N(B)|\ge b(B)$ for every $B$. Both facts follow from integral max flow and the cut criterion.
 
@@ -101,7 +101,7 @@ Pattern 3 is offered in 498 cases, forced in 27 and optional in 471. The human c
 - Assign pattern 3 with probability $57/157$ on each optional case, always on the 27 forced cases and never on the other 12. The 198 least probabilities sum to $186(57/157)$. The remaining assignments are feasible.
 - Place the human pattern 3 on all 12 unavailable cases and with probability $62/157$ on each optional case, leaving the forced cases with zero. Fill every other pattern on edges outside the offers. Any feasible plan now has expected agreement $171(62/157)$.
 
-The [assignment file](evidence/jb_lotteries.json) realizes each witness by 157 equiprobable schedules. Characters index the 510 cases sorted by ascending integer offer mask. Every schedule hits all eight quotas exactly. All support and quota tests are repeated on loading the regenerated data.
+The [assignment file](evidence/jb_lotteries.json) realizes each witness by 157 equiprobable entries, allowing repetitions. The two sets have respectively 45 and 42 distinct schedules. See [the equal-weight analysis](UNIFORM.md) for alternatives with 157 distinct schedules on both sides. Characters index the 510 cases sorted by ascending integer offer mask. Every schedule hits all eight quotas exactly. All support and quota tests are repeated on loading the regenerated data.
 
 ## How many plans are necessary?
 

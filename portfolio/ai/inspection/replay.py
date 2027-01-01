@@ -95,3 +95,10 @@ if __name__ == "__main__":
         key=challenge.__name__.split('.')[-1]
         assert challenge.run()==json.loads((root/(key+'.json')).read_text())
         print('PASS  Independent audit',key)
+
+    from scripts import strong,duplicates,weighted,early
+    for challenge in (strong,duplicates,weighted,early):
+        key=challenge.__name__.split('.')[-1]
+        result=json.loads(json.dumps(challenge.run()))
+        assert result==json.loads((root/(key+'.json')).read_text()),key
+        print('PASS  Ordering checks',key)
