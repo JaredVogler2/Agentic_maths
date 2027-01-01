@@ -8,7 +8,7 @@
 
 Moving a verification tree from Qwen3.5-2B to Dory 2.0 4B lost 1.544 matches per prompt against refitting. A first-choice chain came within 0.001 of the local mean on these four templates.
 
-[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Protecting the chain](protection.pdf) · [Dory comparison](dory.pdf) · [All ties](ties.pdf) · [Chain control](evidence/chain.txt) · [Calibration subsets](evidence/cross_refresh.txt) · [Within Qwen](evidence/transfer.csv) · [External workload plan](WORKLOAD_PLAN.md)
+[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Measured times on RWKV](speed.pdf) · [Timing protocol](SPEED_PLAN.md) · [Protecting the chain](protection.pdf) · [Dory comparison](dory.pdf) · [All ties](ties.pdf) · [Chain control](evidence/chain.txt) · [Calibration subsets](evidence/cross_refresh.txt) · [Within Qwen](evidence/transfer.csv) · [External workload plan](WORKLOAD_PLAN.md)
 
 ## First questions for review
 
@@ -29,6 +29,8 @@ A matched probe uses **two 2026 Qwen3.5 checkpoints, 0.8B and 2B**, with each ch
 **Protecting the old rule.** [Theorem 9](PROTECTION.md) asks what guarantee remains if the new tree may lose at most a specified amount to a first-choice chain on *each* possible joint law. At uniform ranks it gives the exact answer for deterministic and randomized choices, with or without mandatory earlier siblings. See the [construction](scripts/protection.py), [independent program](scripts/protection_test.py), [equal-list solver](scripts/tickets.py) and [finite checks](evidence/tickets.json).
 
 Two implementation questions are separate. Theorem 6 bounds the price of requiring every earlier sibling during verification. Theorem 7 supplies a search for the resulting restricted problem. The [two-level tests](scripts/frontier.py) independently solve 107,440 integral flow problems and the [shape tests](scripts/siblings.py) check 84,926 trees.
+
+**Timing control on a separate architecture.** The [planned speed comparison](SPEED_PLAN.md) gave no exceptions in 94 observed adaptive pass savings at the same output. The static setting cut pass count 15 times and lost time in 11. See [paired measurements](SPEED.md) for the RWKV-7 results and timing-error bounds. These observations cannot determine Qwen or Dory latency. Run the offline check with `python -B speed/check.py`. The optional `python -B speed/source.py` verifies the original public files with network access.
 
 ## Run offline
 

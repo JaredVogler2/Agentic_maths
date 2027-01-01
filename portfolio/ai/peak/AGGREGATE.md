@@ -8,7 +8,7 @@ The experiment in [the trace audit](READINGS.md) asks how often these bounds set
 
 Use the synchronous [shared page model](SHARED.md) with unrestricted users per static page. Each request has a path through a prefix tree, with one static page per edge. Common paths are charged only once. Nodes may branch freely, paths may stop at internal nodes, and identical paths are allowed. There is no restriction on the identity of a page except for common ancestry. The **length of every path** is fixed in this analysis.
 
-For job $i$ the known inputs are its number $a_i$ of complete prompt pages, nominal duration $d_i$ and private page count $p_i(t)$ when live at tick $t$, nondecreasing through the cap $d_i+1$. Each job fits by itself at that cap. All start together and the final token is charged before release. The known budget $C$ accommodates all nominal loads. A compatible tree may have a nominal peak **below** $C$. We are testing the same budget across trees.
+For job $i$ the known inputs are its number $a_i$ of complete prompt pages, nominal duration $d_i$ and private page count $p_i(t)$ when live at tick $t$, a positive integer that can stay fixed or increase by one at each tick through the cap $d_i+1$. We measure $C$ in integer pages. Each job fits by itself at that cap. All start together and the final token is charged before release. The known budget $C$ accommodates all nominal loads. A compatible tree may have a nominal peak **below** $C$. We are testing the same budget across trees.
 
 Order the distinct nominal deadlines $t_1<\cdots<t_J$ and write $G_j=\{i:d_i=t_j\}$. Define
 $$
@@ -79,7 +79,7 @@ These constructions preserve the later subtree. The minima for the different dea
 
 ## 4. More than one extra token across the batch
 
-Allow at most $\Gamma$ jobs to extend by one tick each, still imposing only nominal and individual feasibility on compatible trees. The additional simultaneous-subset feasibility condition in [Theorem 15](BUDGET.md) is **not** imposed here.
+For a positive integer $\Gamma$, allow at most $\Gamma$ jobs to extend by one tick each, still imposing only nominal and individual feasibility on compatible trees. The additional simultaneous-subset feasibility condition in [Theorem 15](BUDGET.md) is **not** imposed here.
 
 **Corollary 16a.** To maximize a peak at tick $t_j+1$, take a set $D\subseteq G_j$ of $\min(|G_j|,\Gamma)$ extending jobs. Replace the job term in (A2) by
 $$

@@ -4,21 +4,21 @@
 
 ## Claim for review
 
-How much can a service rule change the apparent winner when a benchmark omits links between task outcomes and quality ratings?
+How much successful work must a common scoring rule discard to change which agent leads?
 
-The maximum lead under monotone credit rules has a sharp matching formula. With one ordered measure an adverse pairing of outcomes and ratings works for every rule. For a fixed binary gate only four groups are needed to preserve a given lower bound.
+A matching formula gives the largest lead under monotone rules. A second calculation bounds how many baseline successes can retain credit, with sharp finite-list bounds and a four-resource hardness construction.
 
-**Example.** Gemini Live 1 trailed GPT Live 1.2 by three task successes in December 2026. Requiring an Interaction pass puts it ahead by 73 to 279 under every allowed pairing. On just the 732 tasks both completed, its lead is 24 to 322.
+**Example.** On 1,700 VLA-Arena slots, the fine-tune trails GPT-6 Astra by 224 successes. A four-call cap tied 3–3 on held-out states. On all slots, a monotone rule on calls and steps can keep at most 315.02 of 1,201 baseline successes on average while putting the fine-tune ahead by one.
 
 ## Evidence and scope
 
-Two text comparisons and two pairs of 2026 voice submissions. December refers to the submitted packages. The online simulator, grading and configuration were not held identical. The uncertainty interval allows arbitrary within-cell pairings given the available summaries.
+The VLA-Arena analysis scores 5,100 recorded simulator episodes from November 2026. A cap applied after a run leaves the recorded behavior unchanged. The retention bound uses the full panel and was added after the planned comparison. Two text comparisons and two pairs of 2026 voice submissions. December refers to the submitted packages. The online simulator, grading and configuration were not held identical. The uncertainty interval allows arbitrary within-cell pairings given the available summaries.
 
-Independent checks cover 16 voice curves and 216 cell-level comparisons on shared successes. The replay includes 17,496 small paired cases and 32,054 rank and task label cases. Ignoring nonresponse, the sharp penalty cap threshold for unscored Generation is 8/61 for one rule to lead in both comparisons.
+Two reads of 18 simulation files and 10,373 score-table checks. A separate December voice comparison reverses by 73 to 279 with an Interaction gate across all allowed pairings and rating completions.
 
-Requiring Generation too removes the guarantee on shared successes. Run conditions differ and October gives no Interaction guarantee. The third-attempt study shares 4,400 of the 5,700 scores here, including all 3,100 analyzed voice calls.
+These caps score saved decisions. Live behavior could change. The systems had different deployment conditions. Study 17 shares 4,400 of the 10,800 scores here, including all 3,100 voice trials.
 
-Studies 17 and 18 share 1,300 text records and 3,100 voice scores. The 13,783 and 5,700 audited records give 15,083 distinct scores after subtracting the 4,400 in common. Of these, 80 mobile scores only check a published aggregate. The studies address different questions on overlapping data.
+Studies 17 and 18 share 1,300 text records and 3,100 voice scores. The 13,783 and 10,800 audited records give 20,183 distinct scores after subtracting the 4,400 in common. Of these, 80 mobile scores only check a published aggregate. The studies address different questions on overlapping data.
 
 ## Reproduce the calculations
 
@@ -41,8 +41,8 @@ The [manuscript](paper.md) and [editable LaTeX](paper.tex) accompany the PDF. To
 
 ## Open research questions
 
-1. **Try to disprove the result.** Rebuild the two December marginal tables by cell, checking which ratings are unknown. Drop the nonresponse flag and then the telecom domain. Compare with the October common-cell control.
+1. **Try to disprove the result.** Check why a four-call cap ties on the held-out states. Rebuild the retained-credit frontier at a one-credit lead from the paired simulator records. For voice, remove the nonresponse flag or the telecom domain and recompute the bounds.
 2. **Check the contribution.** Read the [source ledger](SOURCES.md) and seek overlapping statements, assumptions or counterexamples in revisions and unpublished manuscripts. The literature screen was selective.
-3. **Develop the next test.** Preselect the gate and response-time definition. Repeat on matched infrastructure and validate the interval against a blinded join of quality and outcomes. Run a separate experiment to measure behavior under actual hard caps.
+3. **Develop the next test.** Pick a minimum service level and a cap before running new tasks. Match the tool definitions and infrastructure. Compare retrospective credit with behavior under the actual cap. For voice, check the bounds against a blinded join of outcomes and ratings.
 
 [Research origin and AI use](AI_USE.md) · [Citation metadata](CITATION.cff) · [Series evidence guide](https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/EVIDENCE.md)

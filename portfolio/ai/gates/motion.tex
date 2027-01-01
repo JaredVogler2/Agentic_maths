@@ -1,0 +1,246 @@
+% Editable working-paper edition. Compile twice with XeLaTeX, without shell escape.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[left=0.97in,right=0.97in,top=0.96in,bottom=0.96in,headheight=16pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Noto Serif}[Ligatures=TeX]
+\setsansfont{Noto Sans}[Ligatures=TeX]
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\setmathfont{Latin Modern Math}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{graphicx,adjustbox,xcolor}
+\usepackage{longtable,booktabs,array,calc,multirow}
+\usepackage{fancyhdr,lastpage,titlesec,needspace,enumitem}
+\usepackage{caption,placeins}
+\usepackage{xurl}
+\usepackage[unicode=true,breaklinks=true]{hyperref}
+\usepackage{bookmark}
+\usepackage{fvextra}
+\definecolor{Ink}{HTML}{172F42}
+\definecolor{Body}{HTML}{18232C}
+\definecolor{Note}{HTML}{4C6271}
+\definecolor{Accent}{HTML}{006961}
+\definecolor{Light}{HTML}{B3C8CD}
+\definecolor{Link}{HTML}{006475}
+\hypersetup{pdftitle={A tool-call limit tied on held-out robot simulations},pdfauthor={Jared Vogler, research program lead},pdfsubject={AI-assisted working paper for independent review},colorlinks=true,urlcolor=Link,linkcolor=Link,citecolor=Link,bookmarksopen=true}
+\urlstyle{same}
+\providecommand{\tightlist}{\setlength{\itemsep}{1.3pt}\setlength{\parskip}{1pt}}
+\RenewDocumentEnvironment{verbatim}{}{\VerbatimEnvironment\begin{Verbatim}[fontsize=\footnotesize,breaklines]}{\end{Verbatim}}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>0.48\textheight 0.48\textheight\else\Gin@nat@height\fi}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\makeatother
+\captionsetup{labelfont={bf,sf,color=Accent},textfont={sf,small,color=Note},justification=raggedright,singlelinecheck=false}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt plus 0.8pt minus 0.7pt}
+\setlength{\emergencystretch}{2.6em}
+\setlength{\tabcolsep}{4.1pt}
+\setlength{\LTpre}{5pt}
+\setlength{\LTpost}{5pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.18}
+\AtBeginEnvironment{longtable}{\small\sffamily\color{Ink}\setlength{\parskip}{0pt}}
+\AtBeginEnvironment{figure}{\centering}
+\setlist{leftmargin=1.55em,itemsep=2.6pt,parsep=0pt,topsep=1pt}
+\setlist[itemize]{label=\textcolor{Accent}{\small\textbullet}}
+\setlist[enumerate]{font=\bfseries\sffamily\color{Accent}}
+\renewcommand{\baselinestretch}{1.055}
+\setcounter{secnumdepth}{-1}
+\titleformat{\section}{\sffamily\bfseries\color{Ink}\fontsize{14.2}{17.6}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{Accent}\fontsize{11.2}{14.2}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{Ink}\normalsize\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt plus 1pt minus 2pt}{3pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{1pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\postdisplaypenalty=300
+\allowdisplaybreaks[1]
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\microtext}{\sffamily\fontsize{8}{10}\selectfont}
+\fancyhead[L]{\microtext\bfseries\color{Accent}VOGLER\quad\textcolor{Light}{/}\quad\textcolor{Note}{Agent resource limits}}
+\fancyhead[R]{\microtext\color{Note}WORKING PAPER \quad\textbf{\textcolor{Accent}{18}}}
+\fancyfoot[L]{\microtext\color{Note}\href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/ai/gates}{Study files}\quad\textcolor{Light}{/}\quad\href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/gates/validation.pdf}{Validation sheet}\quad\textcolor{Light}{/}\quad For independent review}
+\fancyfoot[R]{\microtext\color{Note}1 January 2027\qquad\textcolor{Ink}{\textbf{\thepage}}\enspace/\enspace\pageref*{LastPage}}
+\raggedbottom
+\begin{document}
+\color{Body}
+\pdfbookmark[0]{A tool-call limit tied on held-out robot simulations}{paper}
+{\color{Accent}\rule{\textwidth}{1.3pt}\par}
+\vspace{2pt}
+{\sffamily\bfseries\color{Accent}\fontsize{9.1}{11.4}\selectfont\addfontfeatures{LetterSpace=6}TECHNICAL SUPPLEMENT \quad / \quad EVALUATION AND OPTIMIZATION\par}
+\vspace{1.2pt}
+{\sffamily\bfseries\fontsize{23}{27.5}\selectfont\raggedright\color{Ink}A tool-call limit tied on held-out robot simulations\par}
+\vspace{2pt}
+{\sffamily\color{Note}\fontsize{9.1}{12.25}\selectfont
+\textbf{\textcolor{Ink}{Jared Vogler}} initiated this research program and directed the AI-assisted work. OpenAI Codex developed the draft analysis, tests and text. The findings need independent review.\par}
+\vspace{-3pt}
+{\color{Light}\rule{\textwidth}{0.5pt}\par}
+\vspace{-5pt}
+\textbf{Primary result.} A common four-call limit selected on half of a November 2026 VLA-Arena simulation panel gave a fine-tuned Qwen system seven credited successes against one for GPT-6 Astra. On the other 850 matched slots it gave \textbf{three against three}. Without this limit GPT-6 Astra led 599 to 487 in that half. The planned test found no strict reversal.
+
+A secondary rule counting simulator steps did reverse the comparison in both directions of the split. An exploratory audit asked how many GPT-6 Astra successes could keep their credit in a reversal on the entire panel. A fixed call limit can retain only four of 1,201. Even with an arbitrary fractional scoring rule that gives no more credit for consuming more calls and more simulator steps, the maximum is about 315 if the fine-tune must lead by at least one in expectation.
+
+\href{https://github.com/JaredVogler2/Agentic_maths/blob/2a2ec7bf72349e174ab92cbe98009ac7883e1296/portfolio/ai/gates/MOTION_PLAN.md}{Posted plan before episode extraction} · \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/gates/motion/panel.csv}{Derived panel} · \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/gates/motion/observed.json}{All planned results} · \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/gates/coverage.pdf}{Retention proofs}
+
+\section{The question and the evidence}\label{the-question-and-the-evidence}
+
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/gates/paper.pdf}{main study} considers many possible ways of awarding credit to successful agent attempts. This extension limits attention first to one integer burden shared by both systems. The question is whether a cutoff selected before scoring new starting states still changes the result. We already knew all three systems' pooled success counts from the authors' table before posting the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/gates/MOTION_PLAN.md}{plan}. No evaluation episode had been extracted for this analysis at that point.
+
+We used the VLA-Arena evaluation split of the November 19 snapshot of \href{https://huggingface.co/datasets/Agent-as-Policy/agent-as-policy-sim/tree/0286d531c69037c3a23f25784cc010a58eb20375}{Agent as Policy}. There are 170 task configurations, each evaluated from initial states numbered 10 through 19. The three complete panels give 5,100 recorded episodes on 1,700 common slots. They add a new source to the earlier text and voice comparisons.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Label
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Package as described by the source
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Starts in UTC
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Successes
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A & AGP\_Qwen3.6 (SFT), thinking off & Nov 15 & 977 \\
+B & gpt-6-astra, high reasoning effort & Nov 16--17 & 1,201 \\
+C & Qwen3.8-Flash-Next, medium effort & Nov 16 & 573 \\
+\end{longtable}
+
+Dates are in 2026, from the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/gates/motion/dates.json}{recorded start times}. These are systems with different settings and representations. The fine-tune uses successful collection episodes from GPT-6 Astra. The source reports normalized image coordinates for C and pixel coordinates for the other two. All three use task notes and the same named evaluation protocol. The test concerns recorded \textbf{simulation} outcomes. These data do not establish the ordering of current products or physical robot performance.
+
+We excluded the partial 895-episode base-model panel as specified. We used all counted slots of the other arms, including failures. We checked that corresponding slots shared the episode key, configuration, suite, level and step limit. Every retained row has a nonnegative call count equal to the sum of its tool categories. Each step count equals the official action count and is at most the budget. Each successful row stops at its first recorded successful step. Reported wall times agree across two stored fields. There were no missing primary outcomes.
+
+\section{What transferred?}\label{what-transferred}
+
+The credit rule requires a recorded success \textbf{and} a resource count at or below the cap. The cap maximizes left minus right credit in training. We use the smallest maximizing nonnegative cap, including zero. We then apply it to the complementary starting states. The same configuration appears on both sides of this split. Different initial states can change task difficulty.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Pair and resource
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fit states
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Cap
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Fit credit
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Test credit
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Test wins / ties / losses
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{A vs B, calls} & \textbf{10--14} & \textbf{4} & \textbf{7 / 1} & \textbf{3 / 3} & \textbf{3 / 844 / 3} \\
+A vs B, calls & 15--19 & 0 & 0 / 0 & 0 / 0 & 0 / 850 / 0 \\
+C vs B, calls & 10--14 & 4 & 4 / 1 & 6 / 3 & 6 / 841 / 3 \\
+C vs B, calls & 15--19 & 4 & 6 / 3 & 4 / 1 & 4 / 845 / 1 \\
+C vs A, calls & 10--14 & 0 & 0 / 0 & 0 / 0 & 0 / 850 / 0 \\
+C vs A, calls & 15--19 & 5 & 10 / 4 & 7 / 9 & 7 / 834 / 9 \\
+A vs B, steps & 10--14 & 153 & 36 / 27 & 33 / 26 & 20 / 817 / 13 \\
+A vs B, steps & 15--19 & 152 & 30 / 22 & 29 / 26 & 22 / 809 / 19 \\
+A vs B, seconds & 10--14 & 75.783 & 419 / 22 & 290 / 4 & 286 / 564 / 0 \\
+A vs B, seconds & 15--19 & 83.505 & 341 / 24 & 438 / 46 & 400 / 442 / 8 \\
+\end{longtable}
+
+The unrestricted scores on states 10--14 were 490, 602 and 257 for A, B and C. On states 15--19 they were 487, 599 and 316. A zero cutoff implies no credit in these data. This is a consequence of optimizing a difference without a minimum service requirement. Ties include two failures and any other case with equal credit. The three primary test wins and three losses involve six distinct paired slots. The wall-time results confound deployment and machine conditions, so they cannot establish an intrinsic speed difference.
+
+\subsection{Withholding a task configuration instead}\label{withholding-a-task-configuration-instead}
+
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/gates/motion/curves.csv}{pooled curves} show that A led B and C led B only at integer call caps three and four. C led A only at three and five. An interval past the last displayed count adds no observations. Withholding each entire configuration in turn before choosing a cap produced the following results. The last column chooses a distinct cap after seeing the ten scored slots in each configuration.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Pair
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Best pooled cap
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Pooled credit
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Withheld credit
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Hindsight credit
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A vs B & 4 & 10 / 4 & 10 / 4 & 423 / 243 \\
+C vs B & 4 & 10 / 4 & 10 / 4 & 89 / 27 \\
+C vs A & 5 & 17 / 13 & 13 / 13 & 110 / 19 \\
+\end{longtable}
+
+For A against B, every one of the 170 withheld fits chose four. That includes fits using other configurations at all ten starting states. It can coexist with the primary tie. The two tests condition on different information. Hindsight credit is an upper benchmark for the \textbf{difference} under configuration-specific cutoffs. No claim is made about learning those differences before a new configuration arrives.
+
+\section{What would the ranking cost in successful work?}\label{what-would-the-ranking-cost-in-successful-work}
+
+This analysis was added \textbf{after} the planned result. Use all 1,700 paired slots and require that A finish at least one credit ahead of B. A shared rule gives equal credit to the same resource vector in either system. Greater resource use cannot increase credit. Maximize B's retained successes under that requirement. For fractional rules both comparisons are in expectation.
+
+\par
+
+\medskip\noindent\includegraphics[width=\linewidth]{figures/retained.pdf}
+
+\par\medskip
+
+\textbf{Reading the chart.} A fixed rule is deterministic. A randomized rule uses a common private draw for both arms. ``Both limits'' requires passing both a call limit and a step limit. ``Monotone on both'' allows every downward-closed region in these two costs. Time stands alone and is specific to the original deployment. The chart records maxima from this panel, including the rule choice. These are upper bounds on what retrospective reweighting can accomplish with those inputs.
+
+A concrete witness explains the jump from four to 34.04 on calls. A cap of four gives 10 versus 4. A cap of eleven gives 581 versus 689. Draw the former with probability \(109/114\) and the latter with probability \(5/114\). The mean lead is exactly one. The mean credit of B is \(3881/114\), or about 2.83\% of its unrestricted total. The line through these two score pairs supports the entire empirical curve. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/gates/motion/retain.py}{calculation} checks all other cutoffs.
+
+With two resources, a fixed rectangular rule at 13 calls and 162 steps can retain 132 B successes. The best unrestricted common deterministic lower set retains 312. With arbitrary fractional monotone credit the maximum is \(16066/51\), about 26.23\%. Consequently any shared monotone rule on calls and steps retaining at least 316 B successes \textbf{cannot} put A ahead by a full expected credit here. Adding the recorded time coordinate would change the feasible set. We make no such inference in that setting.
+
+\href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/gates/motion/rules.json}{All policies and weights} · \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/gates/motion/retained.csv}{Attainable score tables} · \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/gates/coverage.pdf}{Exact bounds at every lottery size} · \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/gates/coverage_cost.pdf}{Computational proof}
+
+\section{Retests and qualifications}\label{retests-and-qualifications}
+
+The source documentation says interrupted attempts that were run again are omitted. The attempt field still reads two for nine A records, 32 B records and 25 C records. We retain all counted outcomes. As a later check, removing the 41 slots where A or B has a second-attempt record leaves 1,659 slots. The refitted primary cap remains four with a held-out 3--3 tie in 841 slots. The steps result remains 33--26 at 153. One C failure carries 50 reported errors on 38 tool calls. Its named tool categories sum to 38. We keep the row and do not use the error count as a resource or an error rate.
+
+\begin{itemize}
+\tightlist
+\item
+  Two source reads using different Parquet batch boundaries agreed on all 18 files, hashes and extracted scalar records. This checks extraction, without rerunning the simulator. The reported UTC starts cover November 15 through 17.
+\item
+  A \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/gates/motion/review.py}{second program} checks the splits and 1,020 configuration fits directly, reconstructs the whole two-dimensional score table by a separate bit-vector calculation and checks every inequality for the supporting segments. The two programs agree on 10,373 entries across the three comparisons and five rule families.
+\item
+  Run the following from the study folder to verify the numerical results offline. The second command, optional, reads about 835 MB from the original public snapshot, using PyArrow 23.0.1. It recomputes the panel and checks source hashes.
+\end{itemize}
+
+\begin{verbatim}
+python -B motion/review.py
+python -B motion/source.py
+\end{verbatim}
+
+The lead changes when the service unit changes. A call may bundle several actions, and disabled thinking, serving stack and clock conditions differ. There is no clean counterfactual about how a system would act under an announced cap. A next experiment could require a minimum fraction of unconstrained successful work and use matched hardware, fixed tool definitions and previously unseen configurations.
+
+\section{Source credit}\label{source-credit}
+
+Mengzhao Jia, Yang Lin, Xixin Zhang, Zhihan Zhang and Meng Jiang, \href{https://arxiv.org/abs/2609.12541v4}{Agent as Policy for Robotic Manipulation}, Section 4.5 and Table 4, report the three complete VLA-Arena success rates. The \href{https://huggingface.co/datasets/Agent-as-Policy/agent-as-policy-sim/blob/0286d531c69037c3a23f25784cc010a58eb20375/README.md}{source card} describes the counted episodes and evaluation protocol. We use its \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/gates/motion/sources.json}{pinned shards and hashes}. The authors' annotations and tables are under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. The derived scalar panel uses numbered configuration and suite identifiers and integer milliseconds. The original model messages, task descriptions, simulator images and recordings are excluded. The choice of caps and subsequent optimization are our reanalysis. No endorsement is implied.
+
+\end{document}

@@ -14,3 +14,5 @@ print('For this trio the exact endpoints are 8,300 and 13,736 disagreements out 
 
 subprocess.run([sys.executable, '-B', str(Path(__file__).resolve().parent / 'judgment' / 'solve.py'),
                 '--quick'], check=True)
+
+subprocess.run([sys.executable,'-B',str(Path(__file__).resolve().parent/'robot'/'replay.py'),'--quick'],check=True)

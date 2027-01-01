@@ -248,6 +248,8 @@ def main():
     for script in ("links", "links_cells", "quotas", "lists", "links_figure"):
         subprocess.run([sys.executable, "-B", str(ROOT/"scripts"/(script+".py"))], check=True)
     print("PASS. Independent integer closure at every breakpoint and interpolation checks agree.")
+    sys.stdout.flush()
+    subprocess.run([sys.executable, "-B", str(ROOT/"motion"/"review.py")], check=True)
 
 
 if __name__ == "__main__":

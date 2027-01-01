@@ -1,0 +1,139 @@
+% Editable working-paper edition. Compile twice with XeLaTeX, without shell escape.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[left=0.97in,right=0.97in,top=0.96in,bottom=0.96in,headheight=16pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Noto Serif}[Ligatures=TeX]
+\setsansfont{Noto Sans}[Ligatures=TeX]
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\setmathfont{Latin Modern Math}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{graphicx,adjustbox,xcolor}
+\usepackage{longtable,booktabs,array,calc,multirow}
+\usepackage{fancyhdr,lastpage,titlesec,needspace,enumitem}
+\usepackage{caption,placeins}
+\usepackage{xurl}
+\usepackage[unicode=true,breaklinks=true]{hyperref}
+\usepackage{bookmark}
+\usepackage{fvextra}
+\definecolor{Ink}{HTML}{172F42}
+\definecolor{Body}{HTML}{18232C}
+\definecolor{Note}{HTML}{4C6271}
+\definecolor{Accent}{HTML}{006961}
+\definecolor{Light}{HTML}{B3C8CD}
+\definecolor{Link}{HTML}{006475}
+\hypersetup{pdftitle={Selecting release counts in two passes},pdfauthor={Jared Vogler, research program lead},pdfsubject={AI-assisted working paper for independent review},colorlinks=true,urlcolor=Link,linkcolor=Link,citecolor=Link,bookmarksopen=true}
+\urlstyle{same}
+\providecommand{\tightlist}{\setlength{\itemsep}{1.3pt}\setlength{\parskip}{1pt}}
+\RenewDocumentEnvironment{verbatim}{}{\VerbatimEnvironment\begin{Verbatim}[fontsize=\footnotesize,breaklines]}{\end{Verbatim}}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>0.48\textheight 0.48\textheight\else\Gin@nat@height\fi}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\makeatother
+\captionsetup{labelfont={bf,sf,color=Accent},textfont={sf,small,color=Note},justification=raggedright,singlelinecheck=false}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt plus 0.8pt minus 0.7pt}
+\setlength{\emergencystretch}{2.6em}
+\setlength{\tabcolsep}{4.1pt}
+\setlength{\LTpre}{5pt}
+\setlength{\LTpost}{5pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.18}
+\AtBeginEnvironment{longtable}{\small\sffamily\color{Ink}\setlength{\parskip}{0pt}}
+\AtBeginEnvironment{figure}{\centering}
+\setlist{leftmargin=1.55em,itemsep=2.6pt,parsep=0pt,topsep=1pt}
+\setlist[itemize]{label=\textcolor{Accent}{\small\textbullet}}
+\setlist[enumerate]{font=\bfseries\sffamily\color{Accent}}
+\renewcommand{\baselinestretch}{1.055}
+\setcounter{secnumdepth}{-1}
+\titleformat{\section}{\sffamily\bfseries\color{Ink}\fontsize{14.2}{17.6}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{Accent}\fontsize{11.2}{14.2}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{Ink}\normalsize\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt plus 1pt minus 2pt}{3pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{1pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\postdisplaypenalty=300
+\allowdisplaybreaks[1]
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\microtext}{\sffamily\fontsize{8}{10}\selectfont}
+\fancyhead[L]{\microtext\bfseries\color{Accent}VOGLER\quad\textcolor{Light}{/}\quad\textcolor{Note}{Memory limits for decoding}}
+\fancyhead[R]{\microtext\color{Note}WORKING PAPER \quad\textbf{\textcolor{Accent}{12}}}
+\fancyfoot[L]{\microtext\color{Note}\href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/ai/peak}{Study files}\quad\textcolor{Light}{/}\quad\href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/peak/validation.pdf}{Validation sheet}\quad\textcolor{Light}{/}\quad For independent review}
+\fancyfoot[R]{\microtext\color{Note}1 January 2027\qquad\textcolor{Ink}{\textbf{\thepage}}\enspace/\enspace\pageref*{LastPage}}
+\raggedbottom
+\begin{document}
+\color{Body}
+\pdfbookmark[0]{Selecting release counts in two passes}{paper}
+{\color{Accent}\rule{\textwidth}{1.3pt}\par}
+\vspace{2pt}
+{\sffamily\bfseries\color{Accent}\fontsize{9.1}{11.4}\selectfont\addfontfeatures{LetterSpace=6}TECHNICAL SUPPLEMENT \quad / \quad ROBUST CAPACITY PLANNING\par}
+\vspace{1.2pt}
+{\sffamily\bfseries\fontsize{23}{27.5}\selectfont\raggedright\color{Ink}Selecting release counts in two passes\par}
+\vspace{2pt}
+{\sffamily\color{Note}\fontsize{9.1}{12.25}\selectfont
+\textbf{\textcolor{Ink}{Jared Vogler}} initiated this research program and directed the AI-assisted work. OpenAI Codex developed the draft analysis, tests and text. The findings need independent review.\par}
+\vspace{-3pt}
+{\color{Light}\rule{\textwidth}{0.5pt}\par}
+\vspace{-5pt}
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/peak/preselect.pdf}{fixed selection theorem} uses minimal release curves to preserve a conservative reserve decision. Each candidate curve can be encoded by two numbers. This gives a linear scan once the group summaries have been computed, and also permits a budget of several one-token overruns.
+
+Use the notation and assumptions of \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/peak/aggregate.pdf}{Theorem 16} with integer \(C\). Put \(H_j=\sum_{k<j}h_k\). For one overrun, consider the feasible threshold pairs \((l,r)\) of (F1). Their group is indexed by \(j\). If any has \(l=0\), the conservative decision is always positive. Return an empty set. If no feasible pair exists, the decision is always zero. Otherwise all pairs have \(l>0\).
+
+\textbf{Proposition.} Given groups in deadline order with summaries \(P_j,B_j,A_j,u_j\) and lists \((a_i,v_i)\), the minimum fixed set in Theorem 16c is computable in \(O(m)\) time and space. With an integer budget \(\Gamma\ge1\) of one-token extensions, the same conclusion with \(O(m\log m)\) time holds for the private page formula under the assumptions of Corollary 16a. These times exclude constructing the summaries.
+
+\section{Two coordinates for a minimal event}\label{two-coordinates-for-a-minimal-event}
+
+For a feasible pair write \[
+ z=\begin{cases}H_{j+1}+r,&r>0,\\ H_j+l,&r=0.\end{cases}
+\] Then \(H_j+l\le z\le H_{j+1}+l\). By \(0\le l-r\le h_j\), the entire least feasible vector forcing that pair of thresholds is \[
+ y_i=\min\{l,(z-H_i)^+\}.
+ \tag{F2}
+\] Indeed it equals \(l\) through \(j\), hits \(r\) at \(j+1\) and drops as fast as possible thereafter. Conversely \(l=y_1\) and \(z=\max_{i:y_i>0}(H_i+y_i)\). To check this maximum use \(i=j+1\) if \(r>0\), or \(i=j\) if \(r=0\). Thus two such vectors are ordered componentwise exactly when their points \((l,z)\) are ordered componentwise. Equal points give identical vectors.
+
+For a minimal point, the block containing \(j\) is marked if \(z<H_{j+1}+l\), and the block containing \(j+1\) is marked if \(z>H_j+l\). When \(h_j=0\) mark their single common block instead. To see this, merge zero gaps in \(H\). A block may be decreased only at a strict drop having slack at the preceding gap, if any. Through \(j\) the vector is constant. After \(j+1\) its positive tail saturates every preceding gap. For \(h_j>0\), a strict drop at \(j\) is equivalent to \(l>r\). A positive entry at \(j+1\) with slack below \(j\) requires \(r>0\) and \(l-r<h_j\). The displayed tests are exactly these conditions. When \(h_j=0\), the last block of the positive plateau is the common block.
+
+\section{Removing dominated points}\label{removing-dominated-points}
+
+Use strict domination throughout, meaning weakly smaller in both coordinates and strictly smaller in at least one. For an earlier group \(k<j\), one has \[
+ z_k\le H_{k+1}+l_k\le H_j+l_k,\qquad z_j\ge H_j+l_j.
+\] Thus the earlier point dominates the current one exactly when \((l_k,z_k)\) is lexicographically smaller than \((l_j,z_j)\). In the other direction, the later point dominates the earlier exactly when \((z_j,l_j)\) is lexicographically smaller than \((z_k,l_k)\). Make a forward pass keeping the minimum earlier key and dropping points dominated by an earlier group. Make a backward pass on the survivors with the minimum later key in reverse coordinate order. A deleted point cannot be minimal, and any point it could eliminate also has an undeleted minimal dominator. Ties must be retained. At the end, domination among surviving points occurs only within groups.
+
+For each nonempty remaining group, one needs only its extreme points to decide all marks.
+
+\begin{itemize}
+\tightlist
+\item
+  Use the minimum \((z,l)\) to test \(z<H_{j+1}+l\). If this test fails, this point has \(z=H_{j+1}+l\). Every other point in the group has at least that \(z\) and therefore at least that \(l\). This point dominates every distinct point in the group.
+\item
+  Use the minimum \((l,z)\) to test \(z>H_j+l\). If this fails, \(z=H_j+l\), and again every distinct point is dominated.
+\item
+  With \(h_j=0\) mark its common block.
+\end{itemize}
+
+Each extreme point is itself minimal in the group. This proves that the two passes and the final scan produce exactly the blocks of Theorem 16c in linear time. General planar maxima algorithms, for example \href{https://doi.org/10.1145/321906.321910}{Kung, Luccio and Preparata}, predate this use. The particular strip bounds in (F2) allow scans in deadline order.
+
+\section{Several overruns}\label{several-overruns}
+
+For a set \(D\) in Corollary 16a use \[
+ \begin{aligned}
+ l&=\left(C+1-B_j-\sum_{i\in D}v_i
+            -\max(A_{j+1},\max_{i\in D}a_i)\right)^+,\\
+ r&=\left(C+1-B_j-\sum_{i\in D}v_i
+            -A_{j+1}-\sum_{i\in D}a_i\right)^+ .
+ \end{aligned}
+\] The untruncated difference is nonnegative and at most \(h_j\). Indeed the unselected lengths sum to at least \(A_j-\max(A_{j+1},\max_{i\in D}a_i)\). Truncating at zero preserves both bounds. Thus the minimal-vector proof and (F2) apply unchanged. Under the physical charge formula at most two private caps occur within a group. Enumerate each feasible split between the caps, taking the longest paths in each class. This simultaneously minimizes both thresholds among sets of that split. Sorting by length and using prefix sums gives at most \(|G_j|+1\) pairs for this group in \(O(|G_j|\log(2|G_j|))\) time. Apply the same sweeps.
+
+The decision for multiple overruns is still whether \textbf{some} tree compatible with the curve needs extra capacity. There is no lower-endpoint assertion for several overruns. No simultaneous-subset fit condition is imposed.
+
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/peak/scripts/count_sweep.py}{implementation} returns the first index in each required block. Any other representative works as in Theorem 16c.
+
+\end{document}

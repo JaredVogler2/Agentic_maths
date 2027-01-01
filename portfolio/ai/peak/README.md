@@ -8,7 +8,7 @@
 
 A single extra token can force up to about 36.34% of requests out of an optimally trimmed batch with unrestricted sharing. In a separate trace study, aggregate page counts reduced ambiguity about the need for extra memory from 21,207 batches to 187.
 
-[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Shared pages](shared.pdf) · [Worst unrestricted loss](unrestricted.pdf) · [Trace results](cohorts.pdf) · [Protocol](SHARING_PLAN.md) · [Private threshold](threshold.pdf)
+[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Before knowing the budget](before_budget.pdf) · [Exact nominal peak](known_peak.pdf) · [Two-pass selection](sweep.pdf) · [Shared pages](shared.pdf) · [Worst unrestricted loss](unrestricted.pdf) · [Trace results](cohorts.pdf) · [Protocol](SHARING_PLAN.md) · [Private threshold](threshold.pdf)
 
 **What operators can see** · [Count uncertainty](aggregate.pdf) · [Retrospective certificates](disclosure.pdf) · [Selecting counts](preselect.pdf) · [Trace comparison](readings.pdf)
 
@@ -23,6 +23,8 @@ Check the first-cycle exchange in the sharp recurrence. Try the count rule with 
 [Read the paper](paper.md) · [Check the sources and licenses](SOURCES.md) · [Try the worked example](quickcheck.py)
 
 A decoder admits an entire batch at once and frees pages when each request finishes. First suppose prompts are private. Suppose every job fits individually at its cap. If any **one** job can take **one extra token**, the worst safety loss is asymptotic to the square root of the nominal batch size for pages of at least two tokens. A 100-job, 16-token-page example loses exactly eight admissions. The paper also gives a sharp growth-dependent law for multiple overruns and an exact repair for the separate joint-cap obstruction.
+
+**Choosing measurements before capacity is known.** In 25,612 reconstructed groups, 86,878 of 652,741 candidate release counts suffice to reproduce the conservative single-overrun reserve for every later feasible budget. Knowing the budget first lowers the minimum to 82,444 for the tested budgets. Being told it is the *exact* nominal peak lowers that total to 65,760. The last condition itself conveys information about sharing. See the [timing comparison](BEFORE_BUDGET.md), [two-pass calculation](SWEEP.md) and [exact-peak check](KNOWN_PEAK.md). These are simulated decisions from traces. No serving latency or realized admission benefit was measured.
 
 **For 32 jobs and 16-token pages, 480 prompt tokens is a sharp threshold.** In the one-job, one-token case, if every prompt is at least that long, deleting one job with a latest nominal deadline always suffices. Lower the floor to 479 and a batch exists in which every single deletion fails. Theorem 5 gives the exact threshold for arbitrary page size, batch size, extension cap and overrun budget. Its direct deletion rule needs only nominal feasibility and allows all survivors to extend at once. Proposition 6 gives a separate finite repair for larger losses.
 
@@ -54,7 +56,7 @@ python -B quickcheck.py
 python -B replay.py
 ```
 
-The short check verifies the 100-job example, tests all 32 single deletions at the 479-token boundary and all 496 pairs at 223, then checks the three-job family. Allow roughly four to ten minutes on one CPU for full replay, depending on load. It compares regenerated evidence with the frozen records and ends with `PASS: all offline evidence matches.`
+The short check verifies the 100-job example, tests all 32 single deletions at the 479-token boundary and all 496 pairs at 223, then checks the three-job family. The extended replay can take an hour or more on a shared CPU. The number depends on system load. It compares regenerated evidence with the frozen records and ends with `PASS: all offline evidence matches.`
 
 | Files | Purpose |
 |---|---|

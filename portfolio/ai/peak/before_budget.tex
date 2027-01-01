@@ -1,0 +1,169 @@
+% Editable working-paper edition. Compile twice with XeLaTeX, without shell escape.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[left=0.97in,right=0.97in,top=0.96in,bottom=0.96in,headheight=16pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Noto Serif}[Ligatures=TeX]
+\setsansfont{Noto Sans}[Ligatures=TeX]
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\setmathfont{Latin Modern Math}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{graphicx,adjustbox,xcolor}
+\usepackage{longtable,booktabs,array,calc,multirow}
+\usepackage{fancyhdr,lastpage,titlesec,needspace,enumitem}
+\usepackage{caption,placeins}
+\usepackage{xurl}
+\usepackage[unicode=true,breaklinks=true]{hyperref}
+\usepackage{bookmark}
+\usepackage{fvextra}
+\definecolor{Ink}{HTML}{172F42}
+\definecolor{Body}{HTML}{18232C}
+\definecolor{Note}{HTML}{4C6271}
+\definecolor{Accent}{HTML}{006961}
+\definecolor{Light}{HTML}{B3C8CD}
+\definecolor{Link}{HTML}{006475}
+\hypersetup{pdftitle={Which counts should be logged even before a budget is available?},pdfauthor={Jared Vogler, research program lead},pdfsubject={AI-assisted working paper for independent review},colorlinks=true,urlcolor=Link,linkcolor=Link,citecolor=Link,bookmarksopen=true}
+\urlstyle{same}
+\providecommand{\tightlist}{\setlength{\itemsep}{1.3pt}\setlength{\parskip}{1pt}}
+\RenewDocumentEnvironment{verbatim}{}{\VerbatimEnvironment\begin{Verbatim}[fontsize=\footnotesize,breaklines]}{\end{Verbatim}}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>0.48\textheight 0.48\textheight\else\Gin@nat@height\fi}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\makeatother
+\captionsetup{labelfont={bf,sf,color=Accent},textfont={sf,small,color=Note},justification=raggedright,singlelinecheck=false}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt plus 0.8pt minus 0.7pt}
+\setlength{\emergencystretch}{2.6em}
+\setlength{\tabcolsep}{4.1pt}
+\setlength{\LTpre}{5pt}
+\setlength{\LTpost}{5pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.18}
+\AtBeginEnvironment{longtable}{\small\sffamily\color{Ink}\setlength{\parskip}{0pt}}
+\AtBeginEnvironment{figure}{\centering}
+\setlist{leftmargin=1.55em,itemsep=2.6pt,parsep=0pt,topsep=1pt}
+\setlist[itemize]{label=\textcolor{Accent}{\small\textbullet}}
+\setlist[enumerate]{font=\bfseries\sffamily\color{Accent}}
+\renewcommand{\baselinestretch}{1.055}
+\setcounter{secnumdepth}{-1}
+\titleformat{\section}{\sffamily\bfseries\color{Ink}\fontsize{14.2}{17.6}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{Accent}\fontsize{11.2}{14.2}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{Ink}\normalsize\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt plus 1pt minus 2pt}{3pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{1pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\postdisplaypenalty=300
+\allowdisplaybreaks[1]
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\microtext}{\sffamily\fontsize{8}{10}\selectfont}
+\fancyhead[L]{\microtext\bfseries\color{Accent}VOGLER\quad\textcolor{Light}{/}\quad\textcolor{Note}{Memory limits for decoding}}
+\fancyhead[R]{\microtext\color{Note}WORKING PAPER \quad\textbf{\textcolor{Accent}{12}}}
+\fancyfoot[L]{\microtext\color{Note}\href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/ai/peak}{Study files}\quad\textcolor{Light}{/}\quad\href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/peak/validation.pdf}{Validation sheet}\quad\textcolor{Light}{/}\quad For independent review}
+\fancyfoot[R]{\microtext\color{Note}1 January 2027\qquad\textcolor{Ink}{\textbf{\thepage}}\enspace/\enspace\pageref*{LastPage}}
+\raggedbottom
+\begin{document}
+\color{Body}
+\pdfbookmark[0]{Which counts should be logged even before a budget is available?}{paper}
+{\color{Accent}\rule{\textwidth}{1.3pt}\par}
+\vspace{2pt}
+{\sffamily\bfseries\color{Accent}\fontsize{9.1}{11.4}\selectfont\addfontfeatures{LetterSpace=6}TECHNICAL SUPPLEMENT \quad / \quad ROBUST CAPACITY PLANNING\par}
+\vspace{1.2pt}
+{\sffamily\bfseries\fontsize{23}{27.5}\selectfont\raggedright\color{Ink}Which counts should be logged even before a budget is available?\par}
+\vspace{2pt}
+{\sffamily\color{Note}\fontsize{9.1}{12.25}\selectfont
+\textbf{\textcolor{Ink}{Jared Vogler}} initiated this research program and directed the AI-assisted work. OpenAI Codex developed the draft analysis, tests and text. The findings need independent review.\par}
+\vspace{-3pt}
+{\color{Light}\rule{\textwidth}{0.5pt}\par}
+\vspace{-5pt}
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/peak/preselect.pdf}{fixed-index rule} is allowed to depend on the budget \(C\). In the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/peak/readings.pdf}{trace experiment} that number reflects the recorded sharing pattern. Here a planner must commit to a set of readings using only request lengths, nominal durations and private charges. The budget is supplied \textbf{after} the indices have been chosen. It can be any integer accommodating the nominal batch and the individual caps.
+
+The target remains the \textbf{conservative} decision with one possible overrun. A positive answer means that at least one tree with the full release curve can exceed \(C\). We obtain both the decision and the exact conservative reserve amount for all such budgets from the same minimal set.
+
+\section{Replacing the unknown budget by an endpoint}\label{replacing-the-unknown-budget-by-an-endpoint}
+
+Use the notation of \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/peak/aggregate.pdf}{Theorem 16}. Let \[
+ I=\max_i(a_i+v_i), \quad N_j=P_j+A_j\ (j\le J), \quad N_{J+1}=I,\qquad
+ H_j=\sum_{k<j} h_k.
+\] Write \(Y_j=C-X_j\). The vectors for all feasible curve and budget pairs are exactly \[
+  Y_i\ge N_i,\qquad 0\le Y_{j+1}-Y_j\le h_j.
+  \tag{G1}
+\] Indeed \(Y_{J+1}=C\) determines the budget, and \(X_j=Y_{J+1}-Y_j\) recovers the curve after adding the known \(A_j\). Thus the endpoint is always observed for free at decision time. A reported release count is equivalent to observing its \(Y\) coordinate once \(C\) is supplied.
+
+For job \(i\in G_j\), put \[
+ K=B_j+v_i+\max(A_{j+1},a_i)-1,\qquad
+ M=B_j+v_i+A_{j+1}+a_i-1,\qquad Z=M-H_{j+1}.
+\] The overrun can violate the budget exactly when \(Y_j\le K\) and \(Y_{j+1}\le M\). The greatest vector meeting these tests and the consecutive difference constraints is \[
+ w_s=\max(K,Z+H_s).
+ \tag{G2}
+\] In fact \(M-K=\min(A_{j+1},a_i)\in[0,h_j]\). Thus \(w_s\) is \(K\) through \(j\), equals \(M\) at \(j+1\), and then grows by the maximum allowed increment. No vector meeting the tests can exceed it anywhere.
+
+Discard \(w\) if it fails a lower bound in (G1). Otherwise keep its pair \((K,Z)\) as a candidate. Remove duplicates and discard any pair dominated by a distinct pair that is at least as large in both coordinates. Domination is equivalent to the corresponding ordering of the vectors by (G2), since \(w_1=K\) and \(w_{J+1}=Z+H_{J+1}\). Call the remaining set \(\mathcal W\). Its vectors are precisely the maximal feasible vectors permitting some violation. Every feasible vector permitting a violation is componentwise at most some member of \(\mathcal W\).
+
+\section{The rule and its optimality}\label{the-rule-and-its-optimality}
+
+Merge coordinates linked by zero \(h_j\), including the endpoint. Mark a block if it can be increased by one in any \(w\in\mathcal W\) with every other block held fixed and (G1) maintained. Omit the endpoint block. Record one position from every other marked block.
+
+\textbf{Proposition.} The rule has minimum cardinality among fixed selections recovering the conservative binary decision for every feasible tree and budget pair. Each marked block other than the endpoint block is mandatory. The same rule recovers the exact conservative reserve in pages.
+
+\textbf{Proof.} If a marked block is omitted, the maximal vector and its one-block increase have the same budget and give identical observations. The maximal vector permits a violation and its increased neighbor does not. Both are realized by Theorem 16. Hence the block is required.
+
+For sufficiency fix a maximal vector \(w\). To check \(Y\le w\) it suffices to compare at the marked blocks and endpoint. Indeed, at an unmarked block an increase can fail only because the next value is equal or because the preceding gap is saturated. In the first case the bound at the next block implies the desired bound. In the second the bound at the preceding block does so. These dependencies cannot cycle. Moving right keeps the value of \(w\) fixed while moving left strictly decreases it, since the remaining gap bounds are positive. Every dependency chain must reach a marked block or the endpoint. The recipient can therefore decide whether \(Y\le w\) for some \(w\in\mathcal W\), which is exactly the conservative binary decision.
+
+Now fix a feasible curve and the supplied \(C\). The decision applies to every larger candidate budget \(c\) with the same readings. A particular \(w\) certifies the possibility of exceeding \(c\) exactly when \[
+ c\le T_w:=\min\big(\{w_{J+1}\}\cup\{w_i+X_i:i\text{ recorded}\}\big).
+\] The conservative peak of a given full curve is independent of the budget once nominal and individual feasibility hold. Thus the exact conservative reserve is \[
+ \max\big(\{0\}\cup\{1+T_w-C:w\in\mathcal W\}\big).
+\] Any set that recovers the reserve also decides whether it is positive. This proves optimality for both objectives. \(\square\)
+
+With positive reading costs use the cheapest member of each required block. The result does not require a forecast or probability model for \(C\). It assumes the nominal budget and individual-cap guarantees. If the recipient additionally knows that \(C\) equals the nominal peak, this is a valid rule, but optimality under that narrower promise is a separate question.
+
+\section{Implementation}\label{implementation}
+
+With the group summaries given, feasibility in (G1) requires \(K\ge\max_{s\le j} N_s\) and \(Z\ge\max_{s\ge j+1}(N_s-H_s)\). Prefix and suffix maxima evaluate these in constant time per candidate after preprocessing. Sort by decreasing \(K\), breaking ties by decreasing \(Z\). Keep each strict new high in \(Z\). Only the two adjacent blocks of a candidate need inspection. For \(h_j>0\), mark the block of \(j\) when \(K<M\), and that of \(j+1\) when \(M-K<h_j\). Earlier blocks are prevented by the constant plateau and later blocks by saturated gaps. With \(h_j=0\), mark the common block. Always omit the endpoint block. Total selection cost after group summaries is \(O(m\log m)\) time and \(O(m)\) space.
+
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/peak/scripts/before_budget.py}{implementation} chooses the indices before using the prefix geometry or computing \(C\). The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/peak/scripts/budget_check.py}{small test} enumerates every curve allowed by (A1) and every subset of readings. For each class of indistinguishable curves write \(R_x\) for the conservative peak of curve \(x\) and \(D_x\) for the larger of its nominal and individual maxima. A common budget distinguishes two curves if and only if some \(x\) in the class has \(R_x>D_x\) and \(R_x>\min_y R_y\). Indeed a witnessing common budget is then \(\max(D_x,\min_y R_y)\). This allows an independent check of universal sufficiency without guessing an upper cutoff on budgets.
+
+\section{What is the price of choosing earlier?}\label{what-is-the-price-of-choosing-earlier}
+
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/peak/readings.pdf}{trace design} lets the planner see a sufficient budget computed from recorded sharing. We also chose positions before using that sharing information or computing the budget. For each recorded budget the decoder recovered the exact full-curve upper reserve in every group.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Measure
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+FreeInference
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Chutes
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Total
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Reconstructed groups & 9,877 & 15,735 & 25,612 \\
+Available counts & 190,220 & 462,521 & 652,741 \\
+Minimum fixed counts given the budget & 27,378 & 55,066 & 82,444 \\
+Minimum fixed counts chosen before the budget & 28,262 & 58,616 & 86,878 \\
+Groups needing more readings when chosen earlier & 760 & 2,032 & 2,792 \\
+\end{longtable}
+
+Choosing earlier adds 4,434 counts across these batches. The selected share rises from 12.63\% to 13.31\%. In the additional 341 groups constructed from overlapping service intervals, the count rises from 310 to 347 out of 5,662. These totals use the ordinary feasibility promise throughout. The cost counts requested values and does not account for how costly they are to generate or transmit.
+
+These \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/peak/evidence/sharing/before_budget.json}{exploratory summaries} and the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/peak/evidence/sharing/budget_check.json}{small check} use the same accounting conventions. The trace analysis reuses transformed geometry from Yiyu Liu, Minlan Yu and Juncheng Yang, \href{https://huggingface.co/datasets/harvardMadsys/2026_prefixcache/tree/ba89a343a048073dda72617bb6087910da6214d0}{Harvard Madsys LLM Prefix-Cache Block Traces}, under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. See the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/peak/SOURCES.md}{source and transformation record}. This is a sensitivity analysis on reconstructed groups.
+
+\end{document}

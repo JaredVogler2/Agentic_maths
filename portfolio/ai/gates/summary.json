@@ -1,9 +1,9 @@
 {
   "topic": "Scoring agent performance",
-  "question": "How much can a service rule change the apparent winner when a benchmark omits links between task outcomes and quality ratings?",
-  "claim": "The maximum lead under monotone credit rules has a sharp matching formula. With one ordered measure an adverse pairing of outcomes and ratings works for every rule. For a fixed binary gate only four groups are needed to preserve a given lower bound.",
-  "example": "Gemini Live 1 trailed GPT Live 1.2 by three task successes in December 2026. Requiring an Interaction pass puts it ahead by 73 to 279 under every allowed pairing. On just the 732 tasks both completed, its lead is 24 to 322.",
-  "evidence": "Independent checks cover 16 voice curves and 216 cell-level comparisons on shared successes. The replay includes 17,496 small paired cases and 32,054 rank and task label cases. Ignoring nonresponse, the sharp penalty cap threshold for unscored Generation is 8/61 for one rule to lead in both comparisons.",
-  "limits": "Requiring Generation too removes the guarantee on shared successes. Run conditions differ and October gives no Interaction guarantee. The third-attempt study shares 4,400 of the 5,700 scores here, including all 3,100 analyzed voice calls.",
-  "review": "Would the comparison survive matched infrastructure, a preselected definition of nonresponse and a blinded join to task records? Check the matching and order arguments in both appendices."
+  "question": "How much successful work must a common scoring rule discard to change which agent leads?",
+  "claim": "A matching formula gives the largest lead under monotone rules. A second calculation bounds how many baseline successes can retain credit, with sharp finite-list bounds and a four-resource hardness construction.",
+  "example": "On 1,700 VLA-Arena slots, the fine-tune trails GPT-6 Astra by 224 successes. A four-call cap tied 3–3 on held-out states. On all slots, a monotone rule on calls and steps can keep at most 315.02 of 1,201 baseline successes on average while putting the fine-tune ahead by one.",
+  "evidence": "Two reads of 18 simulation files and 10,373 score-table checks. A separate December voice comparison reverses by 73 to 279 with an Interaction gate across all allowed pairings and rating completions.",
+  "limits": "These caps score saved decisions. Live behavior could change. The systems had different deployment conditions. Study 17 shares 4,400 of the 10,800 scores here, including all 3,100 voice trials.",
+  "review": "Check the reward constraint, then repeat on new tasks using matched infrastructure, a fixed minimum service rate and a cap announced in advance."
 }

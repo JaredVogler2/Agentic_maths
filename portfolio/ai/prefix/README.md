@@ -8,7 +8,7 @@
 
 When total work must be minimal, the worst completion-time ratio grows linearly with one or two retained paths. A shared token budget of twice the longest path brings that growth down to square root. A separate 1% work allowance cut affected trace groups from 21,880 to 2,433.
 
-[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Cache model](cache.pdf) · [Equal heights](equal_cache.pdf) · [Work and memory](joint.pdf) · [Changes of regime](switches.pdf) · [Complexity](hardness.pdf) · [Retests](cache_tests.pdf) · [Original height bound](height.pdf) · [Full reproduction guide](REPLAY.md)
+[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Retained prefix protocol](WARM_PLAN.md) · [Cache model](cache.pdf) · [Equal heights](equal_cache.pdf) · [Work and memory](joint.pdf) · [Changes of regime](switches.pdf) · [Complexity](hardness.pdf) · [Retests](cache_tests.pdf) · [Original height bound](height.pdf) · [Full reproduction guide](REPLAY.md)
 
 ## First questions for review
 

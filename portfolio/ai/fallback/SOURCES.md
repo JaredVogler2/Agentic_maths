@@ -62,14 +62,15 @@ The CSVs identify Mobilerun 0.7.4 plus two commits (`11dcdebdec`), M3A on Androi
 
 ## Shared records
 
-The two studies analyze **15,083 distinct scored records**. They share 1,300 text and 3,100 voice scores, or 4,400 records overall. Shared text records are the default GPT-4.1 and o4-mini telecom panels (456 each) and the Opus 5 banking panel (388). Shared voice records are all 1,800 December Gemini and GPT scores and 1,300 October scores on the 13 cells with full coverage in both earlier arms. All four voice submission hashes and 72 cell totals agree. The 18 December paired tables agree too, with 732 shared successes, 60 Gemini-only successes, 63 GPT-only successes and 45 joint failures.
+The two studies analyze **20,183 distinct scored records including the additional manipulation panel**. They share 1,300 text and 3,100 voice scores, or 4,400 records overall. Shared text records are the default GPT-4.1 and o4-mini telecom panels (456 each) and the Opus 5 banking panel (388). Shared voice records are all 1,800 December Gemini and GPT scores and 1,300 October scores on the 13 cells with full coverage in both earlier arms. All four voice submission hashes and 72 cell totals agree. The 18 December paired tables agree too, with 732 shared successes, 60 Gemini-only successes, 63 GPT-only successes and 45 joint failures.
 
 | Scored records | Third-attempt study | Resource-limits study | Shared | Distinct |
 |:--|--:|--:|--:|--:|
 | Text | 4,888 | 2,600 | 1,300 | 6,188 |
 | Voice | 7,187 | 3,100 | 3,100 | 7,187 |
 | Mobile | 1,708 | 0 | 0 | 1,708 |
-| Total | 13,783 | 5,700 | 4,400 | 15,083 |
+| VLA-Arena | 0 | 5,100 | 0 | 5,100 |
+| Total | 13,783 | 10,800 | 4,400 | 20,183 |
 
 Only the third-attempt study uses the mobile scores. In the voice panel it uses 489 further scores from the earlier pair and 3,598 from four backup packages. It tests matched replay under restricted information and verifier misses. The resource-limits study also uses quality summaries. It restricts the linkage between quality and task records. The shared task rewards provide no independent replication.
 

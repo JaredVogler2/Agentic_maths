@@ -12,7 +12,7 @@ A first-exit linear program gives the sharp adverse depth. An optimal static tre
 
 ## Evidence and scope
 
-The January 2027 runs recorded six successive greedy-path ranks after an anchor on two Qwen3.5 models and the December 22 Dory 2.0 release. The synthetic panel uses 512 identical user messages. A cross-family comparison changes tokenization, draft, wrapper and target. No throughput or accuracy was measured.
+The January 2027 runs recorded six successive greedy-path ranks after an anchor on two Qwen3.5 models and the December 22 Dory 2.0 release. The synthetic panel uses 512 identical user messages. A cross-family comparison changes tokenization, draft, wrapper and target. The rank tests have no throughput or accuracy measurement. A separate analysis uses recorded RWKV times on 160 prompts.
 
 On 512 synthetic prompts, moving the Qwen3.5-2B tree to Dory 2.0 4B cost 1.544 matches on average against a local fit. Transfer won 3 settings, tied 20 and lost 17. Even the most favorable training ties left a mean loss of 0.619.
 

@@ -6,19 +6,21 @@
 
 *Jared Vogler research program · AI-assisted working paper · 1 January 2027*
 
-Matching human summaries can conceal 300 to 918 differing choices among 1,530 comparisons in a 2026 legal reasoning benchmark under the stated constraints.
+With task and verdict counts from a 1,472-attempt robot benchmark, a fixed list of 39 guarantees 17 recorded failures. Eleven equally likely lists guarantee 22.27 on average. Requiring twelve lowers it to 21.92. Separate tests measure what leaderboard totals conceal.
 
-[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Robot judging protocol](ROBOT_PLAN.md) · [JudgmentBench proof](judgment.pdf) · [Unknown links](blind.pdf) · [Number of plans](support.pdf) · [Equal probabilities](uniform.pdf) · [Technical guide](METHODS.md) · [Vote-rule checks](arena/signature.py) · [Common tolerance](evidence/common.json)
+[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Robot inspection](robot.pdf) · [Menu proofs](rosters.pdf) · [Review lists](robot/plans/) · [Robot judging protocol](ROBOT_PLAN.md) · [JudgmentBench proof](judgment.pdf) · [Unknown links](blind.pdf) · [Number of plans](support.pdf) · [Equal probabilities](uniform.pdf) · [Technical guide](METHODS.md) · [Vote-rule checks](arena/signature.py) · [Common tolerance](evidence/common.json)
 
 ## First questions for review
 
-Check both human linkage assumptions. Recompute the two threshold bounds for the hidden-link game. Freeze a selector for trials on new answers and human panels.
+Verify the inspection guarantees under incomplete linkage. Challenge the sharp three-report example. Test imperfect reviewers and new tasks before considering operational use.
 
 ## Study guide
 
 [Read the manuscript](paper.pdf) · [One-page check](validation.pdf) · [Data and references](SOURCES.md)
 
-In the 2026 Soft-Elo release, the shared 140K subset contains 18,927 comparisons of 53 candidate models. Counting weak votes as ties, a selection from three automated judges can match **every human point total**. The smallest number of individual disagreements for that trio is **8,300**. The largest is **13,736**. Any two judges fail to match the totals, even with fractional choices. The shared 100K subset then needs two judges. Keeping weak votes at quarter points or rounding them to wins raises the 100K minimum to three. The 140K minimum stays at three.
+**Industrial inspection.** The [robot study](ROBOT.md) and [inspection theory](ROSTERS.md) ask what can be inferred when each evaluator's outcome report survives but the human labels are no longer linked to decisions. On 1,472 real robot attempts from a public 2026 benchmark, a second judge's veto removed 54 failures at the cost of rejecting 142 genuine successes. With task and verdict counts already known, the best fixed list of 39 inspections guarantees 17 recorded failures. A private draw from eleven equally likely lists guarantees 245/11 on average. Requiring twelve equally likely lists lowers it to 263/12. These are audits of a completed batch. The [posted comparison](ROBOT_PLAN.md) came before extraction of the outcomes. Menu optimization came afterwards.
+
+**Leaderboard scores and human choices.** In the 2026 Soft-Elo release, the shared 140K subset contains 18,927 comparisons of 53 candidate models. Counting weak votes as ties, a selection from three automated judges can match **every human point total**. The smallest number of individual disagreements for that trio is **8,300**. The largest is **13,736**. Any two judges fail to match the totals, even with fractional choices. The shared 100K subset then needs two judges. Keeping weak votes at quarter points or rounding them to wins raises the 100K minimum to three. The 140K minimum stays at three.
 
 These choices use hindsight. Exact score matching leaves the entire standard Bradley–Terry likelihood unchanged. This test asks what that aggregate can certify. It gives no guarantee about a judge chosen before seeing the human verdict, a different leaderboard design or today's deployment accuracy.
 
@@ -41,7 +43,7 @@ python -B quickcheck.py
 python -B replay.py
 ~~~
 
-The first checks the 140K example and the two JudgmentBench machine-only certificates. Allow several minutes for the full run including the 35,553,743-partition check in the unknown-pairing game. It verifies four complete disagreement intervals, two aggregate histogram certificates, nine vote-pattern optimizations including a common tolerance, the minimum panel sizes under all three vote rules, 32 blend optimizations, 16 sensitivity thresholds, the JudgmentBench ranges and supplementary theorems, all 255 judge panels, weighted and equal-weight lists, and the historical MT-Bench proofs. See the [recorded replay](evidence/replay.txt) for expected output and [the technical guide](METHODS.md) for optional source regeneration, figure rendering, integer programming and independent checks.
+The first checks the 140K example, two JudgmentBench machine-only certificates, the robot inspection curves and four inspection schedules. Allow several minutes for the full run including the 35,553,743-partition check in the unknown-pairing game. It verifies four complete disagreement intervals, two aggregate histogram certificates, nine vote-pattern optimizations including a common tolerance, the minimum panel sizes under all three vote rules, 32 blend optimizations, 16 sensitivity thresholds, the JudgmentBench ranges and supplementary theorems, all 255 judge panels, weighted and equal-weight lists, and the historical MT-Bench proofs. See the [recorded replay](evidence/replay.txt) for expected output and [the technical guide](METHODS.md) for optional source regeneration, figure rendering, integer programming and independent checks.
 
 ## Where to look
 

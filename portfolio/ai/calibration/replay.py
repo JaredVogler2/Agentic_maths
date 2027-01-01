@@ -144,5 +144,6 @@ if __name__ == '__main__':
         subprocess.run([sys.executable, '-B', str(ROOT.parent/'judgment'/(script+'.py'))], check=True)
     for name, record in analyze().items():
         assert (ROOT/name).read_text(encoding='ascii') == record, name
+    subprocess.run([sys.executable,'-B',str(ROOT.parent/'robot'/'replay.py')],check=True)
     small = experiments()
     print('PASS exact flow, dual bounds, witnesses, all evidence,', small, 'small panels and 256 generated panels.')

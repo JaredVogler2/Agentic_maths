@@ -4,19 +4,19 @@
 
 ## Claim for review
 
-Can an automated panel reproduce every model’s human point total yet disagree on thousands of individual comparisons?
+What can summary scores certify about individual decisions or the best use of a fixed inspection budget?
 
-Counting weak votes as ties, matching all human scores takes two or three judges on the two Arena panels, choosing per battle. On JudgmentBench, exact human recovery means and pooled scores allow at most 24 of 30 unchanged task likelihoods with machine votes alone.
+On a completed robot batch, separate task and verdict tables guarantee 17 failures for a fixed list of 39. Eleven uniform lists raise the guarantee to 245/11 on average. Requiring twelve lowers it to 263/12. Each list has exactly 39 inspections.
 
-**Example.** On 18,927 Arena battles the stated trio permits 8,300 to 13,736 disagreements at identical scores. On 1,530 JudgmentBench ballots, matching both means, every pooled pair histogram and 24 task likelihoods allows exactly 300 to 918 disagreements in steps of two.
+**Example.** Among 389 attempts accepted by the first judge, the second judge vetoed 54 failures and 142 genuine successes. Separately, on 18,927 Arena comparisons a trio can reproduce every point total with 8,300 to 13,736 disagreements.
 
 ## Evidence and scope
 
-Soft-Elo (2026) scores earlier Arena outputs. The 18,927 battles form a common-coverage subset. JudgmentBench adds 1,530 lawyer choices on 2026 answers from three prompted profiles of one model. The May release was expanded to eight automatic judges in November. Selectors can use hindsight.
+Soft-Elo (2026) scores earlier Arena outputs. The 18,927 battles form a common-coverage subset. JudgmentBench adds 1,530 lawyer choices on 2026 answers from three prompted profiles of one model. The May release was expanded to eight automatic judges in November. Selectors can use hindsight. A separate paired test uses November 2026 judgments on real robot attempts. The task mix was selected, with one human label per attempt. The inspection optimization uses retrospective outcome summaries.
 
-Exact interval checks, 32 blend optimizations and 16 sensitivity thresholds. With hidden links, ten weighted plans attain 10602/157 guaranteed complete matches. Ten equal entries attain 58.4. Two enumerations exclude nine for the weighted optimum.
+1,472 real robot attempts, 29 verified sections of four inspection curves and four complete menus. Checks include vote assignments on two Arena panels and 1,530 JudgmentBench lawyer choices.
 
-The new game permutes all 510 cases. The other selectors may use hindsight. Arena judges rated older answers. JudgmentBench uses 2026 outputs from three profiles of one generator. The results do not rank current systems. Linked rescoring requires source files.
+The robot optimization uses outcomes reported for a past batch. Each attempt has one human label. The Arena answers are older and the legal comparisons use three profiles of a single generator. Results cannot rank future systems.
 
 **Verification boundary.** The offline checks start from supplied derived observations. Reconstructing them from the upstream releases is a separate operation. The [study guide](README.md) and [sources](SOURCES.md) specify the inputs and available controls.
 

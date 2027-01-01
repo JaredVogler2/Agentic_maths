@@ -26,7 +26,7 @@ How often can a third agent rescue a task the first two missed? In the text repl
 * In a planned comparison using a December 2026 mobile release outside the original benchmark family, the primary comparison favored stopping under both designs. One secondary order in 12 reversed at the quarter price. An exploratory audit found no reversal in any of 39 cases if reached attempts had to preserve the same goal string.
 * These are exact bounds on replay designs. Real retries can carry state, lack reliable verification or use a prescribed randomization. No seed-coupling assumption about model providers is inferred from the logs.
 
-The companion resource-limits study shares 4,400 of these 13,783 scores. The overlap includes 912 telecom and 388 banking trials, all 1,800 December voice calls and 1,300 October scores. The two studies analyze 15,083 distinct records and address different questions.
+The companion resource-limits study shares 4,400 of these 13,783 scores. The overlap includes 912 telecom and 388 banking trials, all 1,800 December voice calls and 1,300 October scores. The two studies analyze 20,183 distinct records, including 5,100 additional robot simulation records used only for the resource study.
 
 Start with [the manuscript](paper.md), [source and license notes](SOURCES.md) and [verification transcript](evidence/replay.txt).
 

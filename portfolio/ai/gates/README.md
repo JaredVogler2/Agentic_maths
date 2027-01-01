@@ -6,17 +6,19 @@
 
 *Jared Vogler research program · AI-assisted working paper · 1 January 2027*
 
-A voice benchmark comparison reverses under a quality rule, across every admissible assignment of the missing links.
+In a robot simulation, a four-call cap tied 3–3 on held-out starting states. On the full panel, even a randomized monotone rule on calls and steps can retain at most 315.02 of 1,201 GPT-6 Astra successes on average if a Qwen fine-tune must lead by one.
 
-[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Voice supplement](voice.pdf) · [Policy frontier](unlinked.pdf) · [Quotas and linkages](quotas.pdf) · [List regret](lists.pdf)
+[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Robot simulation](motion.pdf) · [Retained credit](coverage.pdf) · [Computation](coverage_cost.pdf) · [Protocol](MOTION_PLAN.md) · [Voice supplement](voice.pdf) · [Policy frontier](unlinked.pdf) · [Quotas and linkages](quotas.pdf) · [List regret](lists.pdf)
 
 ## First questions for review
 
-Would the comparison survive matched infrastructure, a preselected definition of nonresponse and a blinded join to task records? Check the matching and order arguments in both appendices.
+Check the reward constraint, then repeat on new tasks using matched infrastructure, a fixed minimum service rate and a cap announced in advance.
 
 ## Study guide
 
 A common rule awards credit to successful attempts under the same resource limits. A task-specific rule can depend on the task. This study derives the sharp comparison at every intermediate degree of permitted variation, recovers all possible shapes of the sensitivity curve and tests the method on text and voice submissions.
+
+**A contemporary transfer test.** The [VLA-Arena comparison](MOTION.md) uses 5,100 simulated manipulation episodes recorded in November 2026. A call cap chosen on the first half of the starting states tied 3 to 3 on the other half. Retrospectively, even the most favorable probabilistic monotone scoring rule using both calls and steps can retain only about 315 of GPT-6 Astra's 1,201 successes while putting the fine-tuned Qwen system ahead by one expected credit. See the [time-stamped protocol](MOTION_PLAN.md), [retention bounds](COVERAGE.md), [algorithms and hardness](COVERAGE_COST.md) and [exact policies](motion/rules.json). Run the isolated test with `python -B motion/review.py`.
 
 **How few resources and tasks suffice?** Every admissible sensitivity curve occurs with just one resource, even when all successful runs have distinct integer ranks. With one trial per task per arm, the minimum task count is usually the larger success count. Theorem 3 identifies exactly when one more task is needed and when a second resource saves it. The construction concerns new panels. Replacing several actual cost measures by one can change the comparison.
 
@@ -24,7 +26,7 @@ A common rule awards credit to successful attempts under the same resource limit
 * On a separate 2026 banking panel, Opus 5 has 189 successes versus 156 for Opus 4.7. A common cap of 23 assistant tool calls reverses this to 44 versus 101. At that cap, 29 tasks favor Opus 4.7, eight favor Opus 5 and 60 tie. Choosing a cap afresh with each scored task withheld gives 44 versus 97. The largest possible lead for Opus 4.7 is 61 under a fixed common monotone rule on the four counts.
 * These are retrospective scoring limits. They do not estimate how an agent would change its behavior under a live cap. Task-specific selection is an extreme sensitivity analysis.
 
-The 2,600 text runs and 3,100 analyzed voice calls give 5,700 scores. The companion third-attempt study shares 4,400 of them, comprising 912 default telecom trials, 388 Opus 5 banking trials and all 3,100 voice scores. The two studies cover 15,083 distinct scores in all, including 1,708 mobile scores used only in the third-attempt study. Treat the overlapping records as shared evidence.
+The 2,600 text runs, 3,100 analyzed voice calls and 5,100 robot simulations give 10,800 scores. The companion third-attempt study shares 4,400 of them, comprising 912 default telecom trials, 388 Opus 5 banking trials and all 3,100 voice scores. The two studies cover 20,183 distinct scores in all, including 1,708 mobile scores used only in the third-attempt study. Treat the overlapping records as shared evidence.
 
 Read the [paper](paper.md) and [source ledger](SOURCES.md). The [transcript](evidence/replay.txt) and [text report](evidence/report.json) include controls and sensitivity results.
 

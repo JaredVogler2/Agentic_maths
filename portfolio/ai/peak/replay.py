@@ -74,6 +74,12 @@ def main():
         data=module.both() if module is disclosure else module.run()
         assert data==json.loads(module.OUT.read_text()), module.__name__
         print("PASS",module.__name__,flush=True)
+    from scripts import before_budget, budget_check, exact_counts, count_check
+    for module in (before_budget, budget_check, exact_counts, count_check):
+        tag=module.__name__.split('.')[-1]
+        expected=json.loads((sharing.BASE/(tag+'.json')).read_text())
+        assert module.run()==expected,tag
+        print('PASS',tag,flush=True)
     print("PASS: all offline evidence matches.")
 
 

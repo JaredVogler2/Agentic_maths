@@ -18,7 +18,7 @@ Two solvers check 78 mobile endpoints. The mismatch tests include 55,980 small c
 
 Of 13,783 scores audited, 4,400 are shared with Study 18 and 80 serve only as aggregate checks. The December mobile release uses one October model across four harnesses. Equal goal text can hide state differences. No live retries or verifier errors were measured.
 
-Studies 17 and 18 share 1,300 text records and 3,100 voice scores. The 13,783 and 5,700 audited records give 15,083 distinct scores after subtracting the 4,400 in common. Of these, 80 mobile scores only check a published aggregate. The studies address different questions on overlapping data.
+Studies 17 and 18 share 1,300 text records and 3,100 voice scores. The 13,783 and 10,800 audited records give 20,183 distinct scores after subtracting the 4,400 in common. Of these, 80 mobile scores only check a published aggregate. The studies address different questions on overlapping data.
 
 ## Reproduce the calculations
 

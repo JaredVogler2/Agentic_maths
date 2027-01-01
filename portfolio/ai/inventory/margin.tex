@@ -1,0 +1,132 @@
+% Editable working-paper edition. Compile twice with XeLaTeX, without shell escape.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[left=0.97in,right=0.97in,top=0.96in,bottom=0.96in,headheight=16pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Noto Serif}[Ligatures=TeX]
+\setsansfont{Noto Sans}[Ligatures=TeX]
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\setmathfont{Latin Modern Math}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{graphicx,adjustbox,xcolor}
+\usepackage{longtable,booktabs,array,calc,multirow}
+\usepackage{fancyhdr,lastpage,titlesec,needspace,enumitem}
+\usepackage{caption,placeins}
+\usepackage{xurl}
+\usepackage[unicode=true,breaklinks=true]{hyperref}
+\usepackage{bookmark}
+\usepackage{fvextra}
+\definecolor{Ink}{HTML}{172F42}
+\definecolor{Body}{HTML}{18232C}
+\definecolor{Note}{HTML}{4C6271}
+\definecolor{Accent}{HTML}{006961}
+\definecolor{Light}{HTML}{B3C8CD}
+\definecolor{Link}{HTML}{006475}
+\hypersetup{pdftitle={The smallest worst-case number of observations to discard},pdfauthor={Jared Vogler, research program lead},pdfsubject={AI-assisted working paper for independent review},colorlinks=true,urlcolor=Link,linkcolor=Link,citecolor=Link,bookmarksopen=true}
+\urlstyle{same}
+\providecommand{\tightlist}{\setlength{\itemsep}{1.3pt}\setlength{\parskip}{1pt}}
+\RenewDocumentEnvironment{verbatim}{}{\VerbatimEnvironment\begin{Verbatim}[fontsize=\footnotesize,breaklines]}{\end{Verbatim}}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>0.48\textheight 0.48\textheight\else\Gin@nat@height\fi}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\makeatother
+\captionsetup{labelfont={bf,sf,color=Accent},textfont={sf,small,color=Note},justification=raggedright,singlelinecheck=false}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt plus 0.8pt minus 0.7pt}
+\setlength{\emergencystretch}{2.6em}
+\setlength{\tabcolsep}{4.1pt}
+\setlength{\LTpre}{5pt}
+\setlength{\LTpost}{5pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.18}
+\AtBeginEnvironment{longtable}{\small\sffamily\color{Ink}\setlength{\parskip}{0pt}}
+\AtBeginEnvironment{figure}{\centering}
+\setlist{leftmargin=1.55em,itemsep=2.6pt,parsep=0pt,topsep=1pt}
+\setlist[itemize]{label=\textcolor{Accent}{\small\textbullet}}
+\setlist[enumerate]{font=\bfseries\sffamily\color{Accent}}
+\renewcommand{\baselinestretch}{1.055}
+\setcounter{secnumdepth}{-1}
+\titleformat{\section}{\sffamily\bfseries\color{Ink}\fontsize{14.2}{17.6}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{Accent}\fontsize{11.2}{14.2}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{Ink}\normalsize\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt plus 1pt minus 2pt}{3pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{1pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\postdisplaypenalty=300
+\allowdisplaybreaks[1]
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\microtext}{\sffamily\fontsize{8}{10}\selectfont}
+\fancyhead[L]{\microtext\bfseries\color{Accent}VOGLER\quad\textcolor{Light}{/}\quad\textcolor{Note}{Lost-sales inventory}}
+\fancyhead[R]{\microtext\color{Note}WORKING PAPER \quad\textbf{\textcolor{Accent}{15}}}
+\fancyfoot[L]{\microtext\color{Note}\href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/ai/inventory}{Study files}\quad\textcolor{Light}{/}\quad\href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/validation.pdf}{Validation sheet}\quad\textcolor{Light}{/}\quad For independent review}
+\fancyfoot[R]{\microtext\color{Note}1 January 2027\qquad\textcolor{Ink}{\textbf{\thepage}}\enspace/\enspace\pageref*{LastPage}}
+\raggedbottom
+\begin{document}
+\color{Body}
+\pdfbookmark[0]{The smallest worst-case number of observations to discard}{paper}
+{\color{Accent}\rule{\textwidth}{1.3pt}\par}
+\vspace{2pt}
+{\sffamily\bfseries\color{Accent}\fontsize{9.1}{11.4}\selectfont\addfontfeatures{LetterSpace=6}TECHNICAL SUPPLEMENT \quad / \quad INVENTORY CONTROL\par}
+\vspace{1.2pt}
+{\sffamily\bfseries\fontsize{23}{27.5}\selectfont\raggedright\color{Ink}The smallest worst-case number of observations to discard\par}
+\vspace{2pt}
+{\sffamily\color{Note}\fontsize{9.1}{12.25}\selectfont
+\textbf{\textcolor{Ink}{Jared Vogler}} initiated this research program and directed the AI-assisted work. OpenAI Codex developed the draft analysis, tests and text. The findings need independent review.\par}
+\vspace{-3pt}
+{\color{Light}\rule{\textwidth}{0.5pt}\par}
+\vspace{-5pt}
+In \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/size.pdf}{the training-size comparison}, an independent rule discards a random number \(J\) of observations before fitting a projected inventory policy. A fixed finite rule cannot remove all eventual increases for every \(0<r<\alpha\) when \(\alpha\) is irrational. A strict upper bound on \(r\) below \(\alpha\) changes this conclusion. Here we determine the exact smallest worst-case discard for that setting. We keep the fitting method and cost in Theorem 25.
+
+Let \(0<r_0\le\alpha<1\). The desired guarantee is eventual nonincrease of \(F_n=\mathbb E E_{n-J}\) for \textbf{each} \(0<r<r_0\), conditional positive-demand law \(Y\) and fixed positive lead \(L\) in Theorem 25. The onset can depend on these parameters. The law of the nonnegative integer \(J\) is fixed, has finite support and is independent of all observations. Write \[
+ \theta(r)=\frac{\log((1-r)/(1-\alpha))}
+                {\log(\alpha(1-r)/(r(1-\alpha)))},\qquad
+ \theta(\alpha)=\alpha .
+\] Set \[
+ b_*=\min\{q\ge1:\lfloor q\alpha\rfloor/q\ge\theta(r_0)\},
+ \tag{N7}
+\] where \(q\) is an integer and the minimum of an empty set is infinity.
+
+\textbf{Proposition.} If \(b_*<\infty\), the smallest possible \(\max\operatorname{supp}J\) is \(b_*-1\). Taking \(J\) uniform on \(0,\ldots,b_*-1\) achieves eventual strict decrease. If \(b_*=\infty\), no such finite rule works.
+
+In particular a finite rule exists whenever \(r_0<\alpha\), even for irrational \(\alpha\). One has \(b_*\le\lceil1/(\alpha-\theta(r_0))\rceil\) in this case. At \(r_0=\alpha\) the answer reduces to the denominator of \(\alpha\) when rational, and infinity otherwise. Theorem 26 also determines the least support size and mean discard when \(r_0=\alpha\) and \(\alpha\) is rational. This proposition concerns the \textbf{maximum} discard. It does not optimize the mean under a strict margin.
+
+\textbf{Proof.} For \(r<\alpha\), \(\theta(r)\) is the average of \(t\) over \([r,\alpha]\) with positive weight \(1/[t(1-t)]\). In particular it is strictly increasing to \(\alpha\). This gives the existence bound since \(\lfloor q\alpha\rfloor/q>\alpha-1/q\).
+
+For fixed positive integer \(q\), let \(a_q=\lfloor q\alpha\rfloor\) and define \[
+ R_q(r)=
+ \left(\frac{1-r}{1-\alpha}\right)^{q-a_q}
+ \left(\frac r\alpha\right)^{a_q}.
+\] By multiplying the finitely many adjacent ratios of Theorem 25, \[
+ \frac{E_{n+q}}{E_n}
+ =
+ \left(\frac{1-r}{1-\alpha}\right)^{q-k}
+ \left(\frac r\alpha\right)^k (1+o(1)),
+ \qquad k=\lfloor(n+q)\alpha\rfloor-\lfloor n\alpha\rfloor .
+\] The largest possible leading factor is \(R_q(r)\), reached when \(k=a_q\). Its logarithm is \[
+ \big(q\theta(r)-a_q\big)\log\frac{\alpha(1-r)}{r(1-\alpha)}.
+\] Hence \(R_{b_*}(r)<1\) for every \(r<r_0\) if \(b_*\) is finite. For the uniform rule, \(b_*(F_{n+1}-F_n)=E_{n+1}-E_{n+1-b_*}\). This proves sufficiency.
+
+Now suppose \(J\le s-1\) with \(s<b_*\). We exhibit a single step length \(1\le q\le s\) such that every allowed training size simultaneously has the \textbf{smaller} floor increment \(a_q\) infinitely often. The \(s+1\) points \(x_j=\{j\alpha\}\) for \(0\le j\le s\) are distinct, since any repetition would give a denominator at most \(s\) and contradict (N7). Among \(x_0,\ldots,x_{s-1}\) take the largest \(x_i<x_s\) and the smallest \(z>x_s\), using \(z=1\) if there is no larger point. Let \(q=s-i\). Then \[
+ \{q\alpha\}=x_s-x_i=:\delta,\qquad x_i<z-\delta .
+\] For \(u\in[x_i,z-\delta)\) the interval \((u,u+\delta]\) contains none of \(x_0,\ldots,x_{s-1}\). Thus for each \(j<s\) we have \(\{u-j\alpha\}+\delta<1\). If \(u=\{n\alpha\}\), all \(s\) increments from \(n-j\) to \(n-j+q\) equal \(a_q\). Such \(n\) recur infinitely often, by periodicity for rational \(\alpha\) and density of irrational rotations otherwise.
+
+Since \(a_q/q<\theta(r_0)\), fix \(0<r<r_0\) close enough to \(r_0\) to have \(R_q(r)>1\). On the recurrent subsequence, \(E_{n-j+q}>E_{n-j}\) holds eventually for all \(j<s\), even with \(Y=1\) and lead one. Therefore \(F_{n+q}>F_n\) infinitely often regardless of the weights. This rules out eventual nonincrease. \(\square\)
+
+The same lower bound applies to the \textbf{span} of the support, since shifting all delays downward by their common minimum only translates the sequence \(F_n\). A separate necessary condition on sparse rules follows from the same argument. For any \(q\) with \(a_q/q<\theta(r_0)\), every circular gap among the phases \(\{j\alpha\}\) of positive-weight delays must be at most \(\delta=\{q\alpha\}>0\). Otherwise an interval starting at the left endpoint of a larger gap permits the common smaller increment, by rotation of the preceding proof. Thus the number of support points is at least \(\lceil1/\delta\rceil\). This is a necessary condition on the gaps.
+
+For example, take \(\alpha=\sqrt{2}-1\) and \(r_0=7/20\). Here \(a_q/q\le1/3\) for \(q\le4\) and \(a_5/5=2/5\). The inequalities \(R_3(r_0)>1\) and \(R_5(r_0)<1\) follow already from \(0.414<\alpha<0.415\). Thus a uniform discard of zero through four observations works. No finite rule always discarding at most three can give the same guarantee.
+
+The strict inequality \(r<r_0\) matters in this proof. At an endpoint with \(R_{b_*}(r_0)=1\) the leading factor alone does not settle the sign. No assertion about that endpoint is needed. The proof uses only Theorem 25's adjacent ratios, so the same worst-case bound also holds for the strict binomial tail itself.
+
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/scripts/margin.py}{exact arithmetic checks} validate the common phase, the rule at margins including a boundary equality, and the irrational example. They do not estimate the onset of eventual decrease in deployment.
+
+\end{document}

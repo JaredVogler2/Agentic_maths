@@ -182,3 +182,9 @@ if __name__ == "__main__":
         else:
             assert actual==record
         print('PASS ',stem)
+
+    from scripts import phase_rule, margin, discard, finer
+    for module in (phase_rule, margin, discard, finer):
+        tag=module.__name__.split('.')[-1]
+        assert module.run()==json.loads((evidence/(tag+'.json')).read_text()),tag
+        print('PASS',tag,flush=True)

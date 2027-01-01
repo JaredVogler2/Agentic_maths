@@ -8,7 +8,7 @@
 
 A fifth uncensored observation can raise average deployed cost by over 5% after refitting in a binary-demand example. In a separate sales-only model finer order sizes reduce the price of learning, with a plateau from sevenths through twenty-ninths in a six-period experiment.
 
-[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Six-period example](lots.pdf) · [Learning from sales](grid.pdf) · [Stopping](stopping.pdf) · [Tests](grid_checks.pdf) · [Related work](grid_sources.pdf)
+[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Fine order grids](finer.pdf) · [Sample-count adjustment](phase_rule.pdf) · [Demand margin](margin.pdf) · [Average discard](price_of_smoothing.pdf) · [Six-period example](lots.pdf) · [Learning from sales](grid.pdf) · [Stopping](stopping.pdf) · [Tests](grid_checks.pdf) · [Related work](grid_sources.pdf)
 
 **Order size and observed demand** · [Fixed grids](feedback.pdf) · [One-period frontier](one_grid.pdf) · [Joint limits](joint_grid.pdf) · [Successive limits](refinement.pdf) · [Checks](feedback_tests.pdf) · [Literature](feedback_sources.pdf)
 
@@ -37,6 +37,8 @@ For a short technical review, choose one of these questions. Each row separates 
 | Can smaller orders pay for themselves by revealing demand? | Sales during operation. Demand above stock is hidden. | [Six-period example](LOTS.md), then [large horizons](GRID.md) and [integer orders](STOPPING.md). |
 | Can refitting raise cost on average? | All training demands, with the rule fixed during operation. | [Exact curves for four and five observations](SAMPLE.md) and an [independent reconstruction](SAMPLE_AUDIT.md). See also [large samples](SIZE.md). |
 | How many demand values can reverse the ordering of two policies? | The demand law is known. | [Two demand values](BINARY.md), [three explicit target choices](TARGETS.md) and the [three-value reversal](paper.md). |
+
+**Two refinements.** When the fitting rule may depend on the sample count, a [lottery between at most two training sizes](PHASE_RULE.md) can eliminate eventual increases in expected excess cost even at an irrational threshold. The [strict-margin rule](MARGIN.md) and [price of a small average discard](PRICE_OF_SMOOTHING.md) treat a different restriction. In the separate censored-demand model, [rare overflow](FINER.md) changes the leading premium at very fine order precision. Exact sales and the absence of a hard stock cap matter.
 
 **The cost of coarse orders.** In a six-period experiment with unit holding and shortage costs, daily demand is zero or one. Its unknown probability of one is either 1/3 or 2/3. With a one-period lead and only sales visible, integer orders incur **20.53% more minimax regret** than the real-order infimum. This is a relative difference in regret. Under subdivision into sevenths through twenty-ninths of a unit the regret stays exactly the same. It falls again at thirtieths. A common rounding argument proves that on integer demands a smaller grid spacing cannot hurt here even when the grids are not nested. See the [tests](GRID_CHECKS.md) and [prior work](GRID_SOURCES.md).
 
@@ -94,7 +96,7 @@ python -B quickcheck.py
 python -B replay.py
 ```
 
-The [quick check](quickcheck.py) evaluates the invariant intervals, moment equations and exact constant-order bound. The [full replay](replay.py) compares ten groups with the [original output](evidence/results.json) and checks twelve extensions below. The [replay log](evidence/replay.txt) contains all 22 groups. Allow about two minutes on a single CPU. Expect PASS lines, including the three-transition minimum 2386/27 over 254 polygons and 12,624 pipeline histories.
+The [quick check](quickcheck.py) evaluates the invariant intervals, moment equations and exact constant-order bound. The [full replay](replay.py) compares the original groups with their [stored results](evidence/results.json) and checks the later extensions. The [replay transcript](evidence/replay.txt) lists each comparison. Allow about 20 minutes on a shared CPU, depending on load. Expect PASS lines, including the three-transition minimum 2386/27 over 254 polygons and 12,624 pipeline histories.
 
 - [Certificate checks](scripts/certificates.py) cover the general probability family, the two-moment recurrence, full short trees and the optimum constant order.
 - [Polygon check](scripts/polygons.py) uses an independent demand-tree calculation. Two transitions fail to establish separation. Three suffice.

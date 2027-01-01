@@ -1,0 +1,15 @@
+Robot Rollout Judging
+
+This dataset contains material from ArmnetBench v0.1 by Praveen Selvaraj, Lorenzo Uttini and Ville Kuosmanen
+(https://huggingface.co/datasets/armnet/armnetbench_v01_robometer, revision 087b1d4f42a4e2df4ca79a191a943a4f756865e7),
+which its Hugging Face page tags as licensed under the Apache License, Version 2.0 (see LICENSE).
+
+From ArmnetBench, unchanged: the task instructions, the policy and run names, and the human outcome labels. The video clips
+are linked, not copied.
+
+Changes made for this dataset:
+- 1,772 single-arm policy rollouts were selected; rollouts labelled "suboptimal", teleoperated demonstrations, bimanual
+  tasks, the task cable_clip, five pilot rollouts and the wrist camera were left out;
+- 16 frames of each front and top clip were resized, numbered and tiled into one JPEG contact sheet per camera, and areas
+  that show a person were covered with a grey box;
+- the replies of two vision-language models, a scoring script and baseline scores were added.

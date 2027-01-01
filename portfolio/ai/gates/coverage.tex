@@ -1,0 +1,184 @@
+% Editable working-paper edition. Compile twice with XeLaTeX, without shell escape.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[left=0.97in,right=0.97in,top=0.96in,bottom=0.96in,headheight=16pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Noto Serif}[Ligatures=TeX]
+\setsansfont{Noto Sans}[Ligatures=TeX]
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\setmathfont{Latin Modern Math}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{graphicx,adjustbox,xcolor}
+\usepackage{longtable,booktabs,array,calc,multirow}
+\usepackage{fancyhdr,lastpage,titlesec,needspace,enumitem}
+\usepackage{caption,placeins}
+\usepackage{xurl}
+\usepackage[unicode=true,breaklinks=true]{hyperref}
+\usepackage{bookmark}
+\usepackage{fvextra}
+\definecolor{Ink}{HTML}{172F42}
+\definecolor{Body}{HTML}{18232C}
+\definecolor{Note}{HTML}{4C6271}
+\definecolor{Accent}{HTML}{006961}
+\definecolor{Light}{HTML}{B3C8CD}
+\definecolor{Link}{HTML}{006475}
+\hypersetup{pdftitle={How many successes must a scoring rule discard to reverse a ranking?},pdfauthor={Jared Vogler, research program lead},pdfsubject={AI-assisted working paper for independent review},colorlinks=true,urlcolor=Link,linkcolor=Link,citecolor=Link,bookmarksopen=true}
+\urlstyle{same}
+\providecommand{\tightlist}{\setlength{\itemsep}{1.3pt}\setlength{\parskip}{1pt}}
+\RenewDocumentEnvironment{verbatim}{}{\VerbatimEnvironment\begin{Verbatim}[fontsize=\footnotesize,breaklines]}{\end{Verbatim}}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>0.48\textheight 0.48\textheight\else\Gin@nat@height\fi}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\makeatother
+\captionsetup{labelfont={bf,sf,color=Accent},textfont={sf,small,color=Note},justification=raggedright,singlelinecheck=false}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt plus 0.8pt minus 0.7pt}
+\setlength{\emergencystretch}{2.6em}
+\setlength{\tabcolsep}{4.1pt}
+\setlength{\LTpre}{5pt}
+\setlength{\LTpost}{5pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.18}
+\AtBeginEnvironment{longtable}{\small\sffamily\color{Ink}\setlength{\parskip}{0pt}}
+\AtBeginEnvironment{figure}{\centering}
+\setlist{leftmargin=1.55em,itemsep=2.6pt,parsep=0pt,topsep=1pt}
+\setlist[itemize]{label=\textcolor{Accent}{\small\textbullet}}
+\setlist[enumerate]{font=\bfseries\sffamily\color{Accent}}
+\renewcommand{\baselinestretch}{1.055}
+\setcounter{secnumdepth}{-1}
+\titleformat{\section}{\sffamily\bfseries\color{Ink}\fontsize{14.2}{17.6}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{Accent}\fontsize{11.2}{14.2}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{Ink}\normalsize\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt plus 1pt minus 2pt}{3pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{1pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\postdisplaypenalty=300
+\allowdisplaybreaks[1]
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\microtext}{\sffamily\fontsize{8}{10}\selectfont}
+\fancyhead[L]{\microtext\bfseries\color{Accent}VOGLER\quad\textcolor{Light}{/}\quad\textcolor{Note}{Agent resource limits}}
+\fancyhead[R]{\microtext\color{Note}WORKING PAPER \quad\textbf{\textcolor{Accent}{18}}}
+\fancyfoot[L]{\microtext\color{Note}\href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/ai/gates}{Study files}\quad\textcolor{Light}{/}\quad\href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/gates/validation.pdf}{Validation sheet}\quad\textcolor{Light}{/}\quad For independent review}
+\fancyfoot[R]{\microtext\color{Note}1 January 2027\qquad\textcolor{Ink}{\textbf{\thepage}}\enspace/\enspace\pageref*{LastPage}}
+\raggedbottom
+\begin{document}
+\color{Body}
+\pdfbookmark[0]{How many successes must a scoring rule discard to reverse a ranking?}{paper}
+{\color{Accent}\rule{\textwidth}{1.3pt}\par}
+\vspace{2pt}
+{\sffamily\bfseries\color{Accent}\fontsize{9.1}{11.4}\selectfont\addfontfeatures{LetterSpace=6}TECHNICAL SUPPLEMENT \quad / \quad EVALUATION AND OPTIMIZATION\par}
+\vspace{1.2pt}
+{\sffamily\bfseries\fontsize{23}{27.5}\selectfont\raggedright\color{Ink}How many successes must a scoring rule discard to reverse a ranking?\par}
+\vspace{2pt}
+{\sffamily\color{Note}\fontsize{9.1}{12.25}\selectfont
+\textbf{\textcolor{Ink}{Jared Vogler}} initiated this research program and directed the AI-assisted work. OpenAI Codex developed the draft analysis, tests and text. The findings need independent review.\par}
+\vspace{-3pt}
+{\color{Light}\rule{\textwidth}{0.5pt}\par}
+\vspace{-5pt}
+A rule that changes a comparison by counting one success and ignoring all the rest has limited operational appeal. We therefore ask for the largest number of successes that can still earn credit in the originally better arm while giving the other arm a specified lead. This is an exploratory extension motivated by the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/gates/motion.pdf}{posted comparison's held-out tie}. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/gates/MOTION_PLAN.md}{public protocol} did not specify the results in this note.
+
+\section{1. The constraint}\label{the-constraint}
+
+There are \(n\) successful observations from A and \(m>n\) from B. Each success has a resource vector. The numbers of trial opportunities in the two arms are equal, with unsuccessful observations earning zero. A common scoring rule gives the same credit in both arms to the same resource vector. If the rule admits a cost, it must also admit every coordinatewise smaller cost. A deterministic rule is thus a lower set in the finite partially ordered set of observed vectors. It extends by downward closure to every cost. Ties at the same vector are inseparable. Task-specific exceptions are excluded here.
+
+Write \((a,b)\) for the two credited counts. Require \(a-b\ge g\) for a positive integer \(g\). Let \(D\) denote the largest \(b\) subject to this requirement. Let \(D_L\) maximize the mean \(b\) over an equiprobable list of \(L\) deterministic rules, requiring a mean lead of at least \(g\). Repeated rules are permitted, and each draw applies one rule to both arms. Write \(D_\infty\) for the corresponding optimum with arbitrary probabilities. The constraint is on the mean, so a drawn rule can favor B. Since \(a>b\) and \(n<m\) in the required mean, \(b/m\) is also the smaller of the two retained fractions.
+
+A monotone rule taking values in \([0,1]\) is equivalent for this question to arbitrary randomization. Threshold its credits at a common uniform draw to get a deterministic lower set. Conversely the probabilities from any lottery are valid credits. Thus all three problems are feasible exactly when one deterministic rule can deliver lead \(g\). Assume feasibility below. We always have \(D\le D_L\le D_\infty\le n-g\).
+
+\section{2. A sharp bound at every menu length}\label{a-sharp-bound-at-every-menu-length}
+
+Let \(h\ge1\) bound the number of B successes at a single identical cost vector. There is no corresponding restriction on A. Put
+
+\[
+ N=n-g+1,\qquad d=D,\qquad e=\min(N,d+h),\qquad j=\lceil L/e\rceil.
+\]
+
+\textbf{Theorem R1.} Over all panels with given \(n,m,g,d\) and multiplicity bound \(h\),
+
+\[
+ \begin{aligned}
+ L D_L&\le\min\{L(N-1)-j(N-e),\ jd+(L-j)m\},\\
+ D_\infty&\le N(1-1/e).
+ \end{aligned} \tag{R1}
+\]
+
+One scalar-resource panel attains both bounds for \textbf{all} \(L\) simultaneously, for every \(1\le g\le n<m\), \(0\le d\le n-g\) and \(h\ge1\).
+
+\textbf{Proof.} Call a lower set high if it gives lead at least \(g\), low otherwise. A high set has \(b\le d\). Extend it by admitting one currently minimal excluded cost vector at a time until its lead drops below \(g\). This step exists because the full panel has negative lead. Just before that step B has at most \(d\) credits, and just after it B has at most \(d+h\). A credits can only increase and end at most \(d+h+g-1\) at the crossing. Therefore every high set earns at most \(g-1+e\) on A and its lead is at most \(g-1+e\). Every low set has lead at most \(g-1\).
+
+A feasible lottery must therefore put mass at least \(1/e\) on high sets. For an equal list this requires at least \(j\) slots. Relative to awarding all \(n\) A successes, each high slot sacrifices at least \(N-e\). Subtract the required lead \(Lg\) from this bound on total A credit to obtain the first entry of the minimum. The other follows by counting B credits directly. With high mass at least \(1/e\), the first argument gives the displayed continuous bound.
+
+\textbf{Simultaneous attainment.} Give all successes increasing scalar costs in the following order. Use a new cost for each observation except the stated tie.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(g-1+e\) observations from A.
+\item
+  \(d\) observations from B, one by one.
+\item
+  \(e-d\) observations from B, all tied.
+\item
+  \(N-e\) pairs, each consisting of B followed by A.
+\item
+  The remaining \(m-N\) observations from B.
+\end{enumerate}
+
+A deterministic rule takes a prefix through a complete cost block. The tied block, of size at most \(h\), drops the lead to \(g-1\). No subsequent cutoff restores it. Hence \(D=d\). The initial high point with B credit zero mixed in proportion \(1/e\) with the point \((n,N)\) gives \(D_\infty=N(1-1/e)\).
+
+For a list, use \(j\) high cutoffs retaining \(g-1+e\) A credits each and the remaining \(L-j\) low cutoffs retaining \(n\) A credits each. The high slots can retain any integer from zero to \(d\) on B and the low slots any integer from \(N\) to \(m\). Their sums span every integer from \((L-j)N\) to \(jd+(L-j)m\). The lead constraint caps the total at \(L(N-1)-j(N-e)\). This cap is at least the lower endpoint since \(je\ge L\). This proves the claim. \(\square\)
+
+\textbf{Scale of the effect.} With no tied B costs, \(e=d+1\). The worst difference \(D_\infty-D\) over all \(d\) is
+
+\[
+ N+1-\min_{1\le r\le N,\ r\ {\rm integral}}(r+N/r).
+\]
+
+Only the two integers bracketing \(\sqrt N\) need checking, by monotonicity on either side. Thus randomization can retain almost \(N\) additional successes even with a single burden and distinct resource levels. This is an extremal comparison. It does not establish that a particular service should randomize.
+
+\section{3. Exact worst loss from equally likely draws}\label{exact-worst-loss-from-equally-likely-draws}
+
+A service may accept lotteries but require a uniform random integer from one through \(L\).
+
+\textbf{Theorem R2.} Fix \(n,g,L\) and allow any finite \(m>n\). If no two B successes have identical resource vectors, the exact maximum of \(D_\infty-D_L\) is
+
+\[
+ \max_{0\le u\le n-g,\ u\ {\rm integral}}
+ \frac{u(n-g-u)}{Lu+1}. \tag{R2}
+\]
+
+The bound holds on any finite resource order. Scalar observations with all costs distinct suffice for equality.
+
+\textbf{Proof.} The convex hull of the attainable deterministic score pairs gives the randomized region. If an optimal pair is itself deterministic, the loss is zero. Otherwise one can take a mixture of a high point \((a,b)\) with lead \(g+u\), \(u\ge1\), and a low point \((x,y)\) with lead \(g-v\), \(v\ge1\), achieving mean lead exactly \(g\). This follows by optimizing a linear functional over the hull intersected with one half-plane. The low weight is \(u/(u+v)\).
+
+Use \(s=\lfloor Lu/(u+v)\rfloor\) low entries and \(L-s\) high entries. The total lead surplus is the integer \(r=Lu-s(u+v)\). Extend entries one cost vector at a time until the total lead first equals \(Lg\). It must eventually cross because taking all observations in every entry gives negative lead. No step can decrease the lead by more than one. The total B credit increases by at least \(r\) because the A credit cannot decrease. Thus the loss from the continuous optimum is at most
+
+\[
+ \frac{1}{L}\left[\frac{r}{u+v}(y-b)-r\right]
+ =\frac{1}{L}\frac{r}{u+v}(x-a)
+ \le \frac{u(n-g-u)}{Lu+1}.
+\]
+
+Indeed \(x-a\le n-g-u\) and \(r/(u+v)\le Lu/(Lu+1)\), because \(r\le Lu\) and \(u+v\ge r+1\). If \(x-a<0\) the original pair could not have been optimal.
+
+For any strictly positive candidate in (R2), give increasing distinct costs to \(g+u\) observations from A, then \(n-g+(L-1)u+1\) from B, then the remaining \(n-g-u\) from A. Append B observations if necessary to make \(m>n\). Even immediately after all A observations, the deficit from the required lead is \((L-1)u+1\). No list of length \(L\) can include an entry touching the last block of A, since each other entry offers surplus at most \(u\). Thus \(D_L=u\), attainable by retaining the first \(u\) observations from B in each entry. Mixing the initial A block with the prefix ending at the last A, with the latter chosen with probability \(u/(Lu+1)\), attains the gap in (R2). The cases \(n-g\le1\) give zero directly. \(\square\)
+
+\section{4. Interpretation and checks}\label{interpretation-and-checks}
+
+The derivation relies on a finite chain of expanding sets with a known largest downward step in the lead. It does not require the resource order to be total. The construction in Theorem R1 depends only on counts, so the sharp universal bound cannot be tightened from those counts alone. A given panel can be much more restrictive.
+
+\href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/gates/motion/limits.py}{Exact tests} enumerate 8,868 ordered patterns of tied cost blocks for \(n=1,\ldots,4\) and \(m=n+1\). They optimize lotteries by repeated integer convolution, and arbitrary probability choices by checking every pair of cutoffs. There are 35,080 feasible panel, margin and length comparisons, including 5,980 without tied B observations. Further checks cover 12,600 sharp menu examples and 315 sharp rounding examples. See the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/gates/motion/limits.json}{counts} and \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/gates/coverage_cost.pdf}{computational companion}.
+
+The convex-hull argument is standard. \href{https://arxiv.org/abs/1610.02413}{Hardt, Price and Srebro} use randomization on ROC regions for equalized odds. \href{https://arxiv.org/abs/2406.03142}{Agarwal and Deshpande} compare deterministic and randomized fair classification. We read the relevant problem formulations and randomization arguments. Our constraint concerns two systems evaluated on the same lower set with an integer success-count lead. The candidate results are the sharp joint dependence on ties, the deterministic retention level and menu length, and the exact worst rounding loss. The search is selective and priority deserves independent assessment.
+
+\end{document}
