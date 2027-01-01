@@ -2,7 +2,7 @@
 
 ## Abstract
 
-Can projected inventory match constant orders in a lost-sales system? We compare the two optimized one-parameter policies and the value of full adaptation. For demand on $1,2,6$ and lead one, the best target is $5/2$. It costs $2.0715\%$ more than the best constant order of two. A second fixed three-point law gives strict separation at every positive lead $L$. The projection penalty has order $\gamma^L L^{-3/2}$ with $\gamma\approx0.0536263$, while full adaptation saves less than $10^{-75L}$ on this instance. We identify the exponential base of the adaptive gain at a strict interior order kink and give a separate rate for bounded densities bounded away from zero near an interior optimum. For mean-one exponential demand and penalty-to-holding ratio $3/2$, the gain has order $(e/4)^L L^{-3}$. Here an optimized projection also gains on this scale. Every fixed projection target loses at every positive lead for a mixture of two exponentials with integer holding and penalty costs. A matched target wins at all such leads for a family of sums. In a lead-one example of Yuan, Guan and Jiang, optimizing both policies gives a projection saving of $17.8543\%$.
+Can projected inventory match constant orders in a lost-sales system? We compare the two optimized one-parameter policies and the value of full adaptation. For demand on $1,2,6$ and lead one, the best target is $5/2$. It costs $2.0715\%$ more than the best constant order of two. A second fixed three-point law gives strict separation at every positive lead $L$. The projection penalty has order $\gamma^L L^{-3/2}$ with $\gamma\approx0.0536263$, while full adaptation saves less than $10^{-75L}$ on this instance. We identify the exponential base of the adaptive gain at a strict interior order kink and give a separate rate for bounded densities bounded away from zero near an interior optimum. For mean-one exponential demand and penalty-to-holding ratio $3/2$, the gain has order $(e/4)^L L^{-3}$. Here an optimized projection also gains on this scale. Every fixed projection target loses at every positive lead for a mixture of two exponentials with integer holding and penalty costs. A matched target wins at all such leads for a family of sums. In a lead-one example of Yuan, Guan and Jiang, optimizing both policies gives a projection saving of $17.8543\%$. On the same demand law the cheaper optimized policy switches twice as the penalty varies on a specified interval, at both leads one and two. A separate forecast analysis gives a sharp cost bound for a fixed model under demand error.
 
 ## The comparison and its scope
 
@@ -934,11 +934,24 @@ Both gaps have order $\Theta(\rho_*^L L^{-3})$. The [proof for this mixture](HYP
 
 **Theorem 12.** Suppose instead that demand is the sum of two independent exponential draws with means $a,m$. If $0<4a\le r\le m/4$, then at all positive leads the matched target $r+H(r)$ beats constant order $r$ for any positive holding and lost-sales prices. In particular, at $p/h=H'(r)$ it beats the best constant. The [sum calculation](IFR.md) gives the gain on the scale $s_L$ from Theorem 8. This family has strictly increasing failure rate. The two results concern specific families. The corresponding comparison for general monotone failure rates remains open here.
 
-### Reoptimizing a published benchmark
+### Reoptimizing a 2026 working-paper example
 
 **Theorem 13.** Take the three-point law of [5, Section 6] at lead one. The demand values $0,1/2,3$ have probabilities $1/4,1/2,1/4$. Use $h=1$ and $p=5$. The unique best constant order is $37/60$. The unique best projection target is $5/2$, with cost lower by approximately $17.85429\%$ relative to the best constant. The same target is optimal at every penalty-to-holding ratio strictly between $3371/725$ and $27/5$.
 
 At their original targets $1/2,1,2$ the signed differences as percentages of the corresponding matched constant costs are approximately $-2.140,+1.526,-13.074$. The [proof and recalculation](REVISIT.md) give an exact value at two targets and rational bounds at the others. They use a convexity argument, the derivative on both sides of stock ties and the stationary running maximum. The numerical inputs and the earlier observation of both signs belong to [5]. The proposed new result is the comparison after optimization and the exact guarantees. Both Theorems 1 and 13 have best projection target $5/2$. The two laws and their prices differ, and the optimized comparison changes sign.
+
+### Price, lead time and accuracy of the demand model
+
+**Theorem 14.** On the same demand law, keep $h=1$ and vary $p$ over $[2.31,3.53]$. The best constant order remains $1/2$. At each of leads one and two the optimized policy cost difference changes sign exactly twice. Within this interval the prices that favor constant ordering at lead one form a proper subinterval of those favoring it at lead two.
+
+For example, at $p=5/2$ projection saves between $0.7931\%$ and $0.7948\%$ at lead one, yet costs between $0.7907\%$ and $0.8083\%$ more at lead two. At the benchmark penalty $5$ it wins at both leads, saving between $10.4692\%$ and $10.4748\%$ at lead two. The [price comparison](PRICE_TURNS.md) checks the choice over **all real targets** by affine lower supports and a rounded upper bound. It also gives the full interval of penalties for which $5/2$ is optimal at lead one. The [state estimate](POSITION.md) proves a horizon-independent bound on the effect of initialization and a separate error guarantee for choosing a target on one sample path.
+
+**Theorem 15.** Let $Q$ be the independent demand law used for (1), $P$ the true independent law, both with finite positive means. Keep the target fixed at $U$. Write $C_{P\mid Q}(U)$ for the deployment cost, using $Q$ to compute every forecast even when demand comes from $P$. Then
+$$
+ |C_{P\mid Q}(U)-C_{Q\mid Q}(U)|
+ \le \max\{p,h(L+1)\}\, W_1(P,Q) .
+$$
+The coefficient is sharp even if $U$ minimizes the cost under $Q$. The [forecast analysis](FORECAST.md) separates underprediction from overprediction. With a forecast of $m$ every period, $U=m$ and actual demand of $m-\delta$ every period, the system carries exactly $(L+1)\delta$ in the long run for $0<\delta<m$. A separate example with dependent demand and correct one-date histograms shows why the conditional error can matter.
 
 ## Independent calculations and failure controls
 

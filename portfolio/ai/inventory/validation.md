@@ -4,19 +4,19 @@
 
 ## Claim for review
 
-Can the best projection lose to a constant order at every lead? How quickly does the gain from full adaptation shrink?
+When does the cheaper policy switch as lead time or lost-sales penalty changes? What can an inaccurate forecast cost?
 
-A fixed two-exponential mixture makes every projection target lose at every positive lead with integer costs. A family of sums gives the opposite sign. Theorem 7 gives the sharp rate of the improvement from full adaptation under explicit density assumptions.
+For a three-point demand law, the cheaper optimized policy switches twice as the penalty moves from 2.31 to 3.53. A separate exponential mixture makes every projection target lose at every positive lead.
 
-**Example.** At lead one, projection costs 2.07146% more on the first example. On the three-point law of Yuan, Guan and Jiang it saves 17.85429%. Both optimize over all real targets and constant orders. The best targets happen to coincide.
+**Example.** At penalty 5, optimized projection saves 17.85% at lead one and between 10.46% and 10.48% at lead two. A change in penalty alone can reverse the recommendation.
 
 ## Evidence and scope
 
 Constructed laws, empty start and nonnegative real orders. The first comparison uses demand 1, 2 or 6. Separate examples cover a fixed discrete law, smooth narrow peaks, a uniform component with exponential excess and two combinations of exponentials. The proofs distinguish optimal adaptation from a one-parameter projection.
 
-Checks include 254 polygons, 3,520 survival coefficients, 536,064 lattice identities and 9,180 histories. The reanalysis uses 1,600 exact terms and 14,046 derivative transitions.
+Two calculations check price inequalities on 43,981 states. The second evaluates 129,203 vertices and as many rays. The forecast-error check covers 21,648 demand histories.
 
-Constructed demand laws. The retail interpretation is illustrative. The integer-cost mixture fills only 0.53% of mean demand and the cost difference is tiny. Prior work already proves general exponential convergence.
+Constructed demand laws. The switch counts hold over a specified penalty interval. The retail interpretation is illustrative. The mixture fills only 0.53% of mean demand and its cost difference is tiny.
 
 ## Reproduce the calculations
 

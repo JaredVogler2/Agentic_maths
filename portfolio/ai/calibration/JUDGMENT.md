@@ -1,5 +1,7 @@
 # Which votes reproduce the published JudgmentBench summaries?
 
+For a separate problem with unlinked human vote patterns and a single judge assigned to each complete case, see the [assignment game](BLIND.md).
+
 ## A finite test with a 2026 generator and eight judges
 
 On 1,530 legal-work comparisons, we can choose recorded machine votes that reproduce both unrounded aggregate human recovery measures from JudgmentBench, the pooled counts for every profile pair and the human Bradley–Terry likelihood in **24 of 30 tasks**. Matching 25 is impossible under these constraints. Holding all these constraints fixed, the possible numbers of disagreements with the lawyers are **exactly 300 through 918 in steps of two**. The maximum is 60% of the votes. A different target, preserving every task likelihood plus both aggregate measures, requires direct use of at least **17** human votes outside the machine panel. The minimum falls to **16** at the paper's printed precision.

@@ -14,11 +14,11 @@ The maximum lead under monotone credit rules has a sharp matching formula. With 
 
 Two text comparisons and two pairs of 2026 voice submissions. December refers to the submitted packages. The online simulator, grading and configuration were not held identical. The uncertainty interval allows arbitrary within-cell pairings given the available summaries.
 
-Independent checks cover 16 voice curves and 216 cell-level comparisons on shared successes. The replay includes 17,496 small paired cases and 32,054 rank and task label cases. A banking comparison reverses at 23 tool calls.
+Independent checks cover 16 voice curves and 216 cell-level comparisons on shared successes. The replay includes 17,496 small paired cases and 32,054 rank and task label cases. Ignoring nonresponse, the sharp penalty cap threshold for unscored Generation is 8/61 for one rule to lead in both comparisons.
 
-Requiring Generation too removes the guarantee on shared successes. Run conditions differ and October gives no Interaction guarantee. The third-attempt study shares 3,100 of the 5,700 scores here, including all 1,800 December calls.
+Requiring Generation too removes the guarantee on shared successes. Run conditions differ and October gives no Interaction guarantee. The third-attempt study shares 4,400 of the 5,700 scores here, including all 3,100 analyzed voice calls.
 
-Studies 17 and 18 share 1,300 text records and 1,800 voice scores. The 8,488 and 5,700 analyzed records give 11,088 distinct scores after subtracting the 3,100 in common. The two studies answer different questions and should not be treated as independent replications.
+Studies 17 and 18 share 1,300 text records and 3,100 voice scores. The 12,075 and 5,700 analyzed records give 13,375 distinct scores after subtracting the 4,400 in common. The studies address different questions on overlapping data.
 
 ## Reproduce the calculations
 

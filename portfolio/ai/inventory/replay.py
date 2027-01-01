@@ -132,3 +132,14 @@ if __name__ == "__main__":
     print("PASS  Reoptimized three-point setting", checked['cop']['series_terms'],
           "terms,", checked['derivatives']['transitions'],"transitions,",
           checked["projections"]["5/2"]["relative_to_best_pct"],"percent")
+    from scripts import price_turns,price_audit,kink_prices,position_check,forecast
+    prices=price_turns.run()
+    assert prices==json.loads((evidence/"price_turns.json").read_text())
+    strong=price_audit.run(prices)
+    assert strong==json.loads((evidence/"price_audit.json").read_text())
+    print("PASS  Optimized price comparisons",strong["nodes"],"states,",
+          strong["vertices"],"vertices and",strong["recession_rays"],"rays")
+    for module in (kink_prices,position_check,forecast):
+        name=module.__name__.split(".")[-1]
+        assert module.run()==json.loads((evidence/(name+".json")).read_text())
+        print("PASS ",name,"check")

@@ -6,13 +6,13 @@
 
 *Jared Vogler research program · AI-assisted working paper · 1 January 2027*
 
-Every projection target loses to constant orders at every positive lead for a two-exponential mixture with integer costs. In a three-point example from a 2026 preprint, optimizing both policies gives a 17.85% saving for projection at lead one.
+The cheaper optimized inventory policy switches twice over a range of penalties in a case from a 2026 working paper. A separate mixture defeats every projection target at every positive lead.
 
-[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Reoptimized benchmark](revisit.pdf) · [Mixture and integer costs](hyper.pdf) · [Sums](ifr.pdf) · [Continuous demand](smooth.pdf) · [Projection rate](variation.pdf) · [Projection checks](variation_tests.pdf) · [Smooth reversal](allleads.pdf) · [Both tail directions](tail.pdf) · [Bounded increments](bounded.pdf) · [General demand laws](general.pdf) · [Derivation](GENERAL.md) · [Record-time proof](records.pdf) · [Adaptive threshold data](evidence/true_rate.json)
+[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Price and lead comparisons](price_turns.pdf) · [Window bounds](position.pdf) · [Forecast error](forecast.pdf) · [Reoptimized benchmark](revisit.pdf) · [Mixture and integer costs](hyper.pdf) · [Sums](ifr.pdf) · [Continuous demand](smooth.pdf) · [Projection rate](variation.pdf) · [Projection checks](variation_tests.pdf) · [Smooth reversal](allleads.pdf) · [Both tail directions](tail.pdf) · [Bounded increments](bounded.pdf) · [General demand laws](general.pdf) · [Derivation](GENERAL.md) · [Record-time proof](records.pdf) · [Adaptive threshold data](evidence/true_rate.json)
 
 ## First questions for review
 
-For the two examples start with (2) and the supporting slopes in Theorem 13. Check (H7) for the mixture. For the adaptive rate compare (S6)–(S9) with the earlier upper bounds.
+Check the state bound (P1), the price supports in (R1) and the signs bracketing each switch. For the adaptive gain, compare the two-period residual in Theorem 7 with earlier upper bounds.
 
 ## Study guide
 
@@ -78,6 +78,12 @@ Optionally redraw the two and three-step lower bounds with [figure.py](scripts/f
 ## Opposite comparisons at every positive lead
 
 For a smooth decreasing density with integer prices see the [two-exponential mixture](HYPER.md), including the [exact price check](scripts/hyper_price.py) and [output](evidence/hyper_price.json). For dominance on a different family see the [sum of two exponentials](IFR.md). The [mixture audit](scripts/hyper.py) and [sum audit](scripts/ifr.py) are in the standard library replay. The [lead-one numerical estimate](scripts/phase_numeric.py) is a separate floating-point exercise using NumPy 2.3.5 and SciPy 1.17.0. See the [stored values](evidence/phase_numeric.json). An analytical sign need not imply an operationally material difference.
+
+## Optimizing a recent benchmark and keeping the forecast fixed
+
+- [Two price crossings](PRICE_TURNS.md). Compare leads one and two on the demand law in Yuan, Guan and Jiang, Section 6. Check the [cost certificates](scripts/price_turns.py), [second verification by vertex and ray evaluations](scripts/price_audit.py) and [lead-one endpoint calculation](scripts/kink_prices.py). The two-graph comparison at penalty 2.5 is an accessible first test.
+- [Initialization, sample paths and rounding](POSITION.md). A uniform estimate in the initial state supports the lead-two argument and gives a way to tune a target on one path. Check the [pathwise examples](scripts/position_check.py).
+- [A fitted model in a different demand environment](FORECAST.md). A 1% sustained overforecast of unit demand at a twelve-period lead can leave mean carry 0.13 units above prediction. The [exact checks](scripts/forecast.py) compare costs with the forecast decomposition and keep a dependent-demand control.
 
 ## Editable materials
 

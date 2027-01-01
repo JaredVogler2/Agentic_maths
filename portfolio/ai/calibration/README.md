@@ -8,7 +8,7 @@
 
 Matching human summaries can conceal 300 to 918 differing choices among 1,530 comparisons in a 2026 legal reasoning benchmark under the stated constraints.
 
-[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [JudgmentBench proof](judgment.pdf) · [Technical guide](METHODS.md) · [Vote-rule checks](arena/signature.py) · [Common tolerance](evidence/common.json)
+[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [JudgmentBench proof](judgment.pdf) · [Unknown links](blind.pdf) · [Technical guide](METHODS.md) · [Vote-rule checks](arena/signature.py) · [Common tolerance](evidence/common.json)
 
 ## First questions for review
 
@@ -26,6 +26,8 @@ Even two selectors with identical win, tie and loss counts on every pair can dif
 
 The [JudgmentBench supplement](JUDGMENT.md) tests a different setting with 1,530 lawyer preferences, eight machine judges and Claude Opus 4.6 outputs. **Recorded machine votes can reproduce both human recovery means exactly while differing on 60% of ballots.** Requiring all pooled profile-pair totals as well permits at most 24 of 30 unchanged task likelihoods. At 24, every even disagreement count from 300 to 918 is possible, and none outside that set. Preserving all 30 likelihoods plus the exact means requires at least 17 direct human overrides. At three-decimal precision the minimum falls to 16. These are retrospective choices among votes on three prompted profiles of one generator.
 
+What if the selector never sees which human chose which answer? In a [separate game](BLIND.md) the selector gets only the histogram of human three-vote patterns, sees automated offers on all 510 cases, and uses one judge per case. Matching this histogram exactly can guarantee **about 67.53 complete matches** in expectation against every fixed permutation of the human patterns. Ten weighted plans attain this upper bound in the November panel. Nine cannot. The two May judges alone guarantee zero. In a check using the actual links, a particular fixed plan with no worst-case protection beat the ten-plan lottery.
+
 ## Reproduce from the archive
 
 Use Python 3.11 or later in this directory. Python 3.12.14 was used. Neither command requires packages, network access or model calls.
@@ -35,7 +37,7 @@ python -B quickcheck.py
 python -B replay.py
 ~~~
 
-The first checks the 140K example and the two JudgmentBench machine-only certificates. The full run takes tens of seconds on a typical CPU. It verifies four complete disagreement intervals, two aggregate histogram certificates, nine vote-pattern optimizations including a common tolerance, the minimum panel sizes under all three vote rules, 32 blend optimizations, 16 sensitivity thresholds, the JudgmentBench ranges and checks of all three supplementary theorems, and the historical MT-Bench proofs. See the [recorded replay](evidence/replay.txt) for expected output and [the technical guide](METHODS.md) for optional source regeneration, figure rendering, integer programming and independent checks.
+The first checks the 140K example and the two JudgmentBench machine-only certificates. Allow several minutes for the full run including the 35,553,743-partition check in the unknown-pairing game. It verifies four complete disagreement intervals, two aggregate histogram certificates, nine vote-pattern optimizations including a common tolerance, the minimum panel sizes under all three vote rules, 32 blend optimizations, 16 sensitivity thresholds, the JudgmentBench ranges and supplementary theorems, all 255 judge panels, and the historical MT-Bench proofs. See the [recorded replay](evidence/replay.txt) for expected output and [the technical guide](METHODS.md) for optional source regeneration, figure rendering, integer programming and independent checks.
 
 ## Where to look
 

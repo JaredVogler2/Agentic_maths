@@ -14,9 +14,9 @@ Counting weak votes as ties, matching all human scores takes two or three judges
 
 Soft-Elo (2026) scores earlier Arena outputs. The 18,927 battles form a common-coverage subset. JudgmentBench adds 1,530 lawyer choices on 2026 answers from three prompted profiles of one model. The May release was expanded to eight automatic judges in November. Selectors can use hindsight.
 
-Exact interval checks, 32 blend optimizations and 16 sensitivity boundaries. Independent algorithms verify the minimum 17 direct overrides for all task likelihoods plus both exact JudgmentBench means, or 16 at printed precision.
+Exact interval checks, 32 blend optimizations and 16 sensitivity boundaries. Independent algorithms verify the minimum 17 direct overrides for all task likelihoods plus both exact JudgmentBench means, or 16 at printed precision. With hidden links, 10 plans attain the sharp guarantee of 10602/157 complete triple matches. Two enumerations exclude nine.
 
-All selectors may use hindsight. Arena judges rated older answers. JudgmentBench uses 2026 outputs from three profiles of one generator. The results do not rank current systems. Rechecking local counts requires source files.
+The new game permutes all 510 cases. The other selectors may use hindsight. Arena judges rated older answers. JudgmentBench uses 2026 outputs from three profiles of one generator. The results do not rank current systems. Linked rescoring requires source files.
 
 **Verification boundary.** The offline checks start from supplied derived observations. Reconstructing them from the upstream releases is a separate operation. The [study guide](README.md) and [sources](SOURCES.md) specify the inputs and available controls.
 

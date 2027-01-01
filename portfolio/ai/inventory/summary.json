@@ -1,9 +1,9 @@
 {
   "topic": "Lost-sales inventory projection",
-  "question": "Can the best projection lose to a constant order at every lead? How quickly does the gain from full adaptation shrink?",
-  "claim": "A fixed two-exponential mixture makes every projection target lose at every positive lead with integer costs. A family of sums gives the opposite sign. Theorem 7 gives the sharp rate of the improvement from full adaptation under explicit density assumptions.",
-  "example": "At lead one, projection costs 2.07146% more on the first example. On the three-point law of Yuan, Guan and Jiang it saves 17.85429%. Both optimize over all real targets and constant orders. The best targets happen to coincide.",
-  "evidence": "Checks include 254 polygons, 3,520 survival coefficients, 536,064 lattice identities and 9,180 histories. The reanalysis uses 1,600 exact terms and 14,046 derivative transitions.",
-  "limits": "Constructed demand laws. The retail interpretation is illustrative. The integer-cost mixture fills only 0.53% of mean demand and the cost difference is tiny. Prior work already proves general exponential convergence.",
-  "review": "For the two examples start with (2) and the supporting slopes in Theorem 13. Check (H7) for the mixture. For the adaptive rate compare (S6)–(S9) with the earlier upper bounds."
+  "question": "When does the cheaper policy switch as lead time or lost-sales penalty changes? What can an inaccurate forecast cost?",
+  "claim": "For a three-point demand law, the cheaper optimized policy switches twice as the penalty moves from 2.31 to 3.53. A separate exponential mixture makes every projection target lose at every positive lead.",
+  "example": "At penalty 5, optimized projection saves 17.85% at lead one and between 10.46% and 10.48% at lead two. A change in penalty alone can reverse the recommendation.",
+  "evidence": "Two calculations check price inequalities on 43,981 states. The second evaluates 129,203 vertices and as many rays. The forecast-error check covers 21,648 demand histories.",
+  "limits": "Constructed demand laws. The switch counts hold over a specified penalty interval. The retail interpretation is illustrative. The mixture fills only 0.53% of mean demand and its cost difference is tiny.",
+  "review": "Check the state bound (P1), the price supports in (R1) and the signs bracketing each switch. For the adaptive gain, compare the two-period residual in Theorem 7 with earlier upper bounds."
 }

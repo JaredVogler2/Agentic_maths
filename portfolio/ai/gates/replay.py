@@ -243,6 +243,10 @@ def main():
     print("PASS. Voice comparison, 16 curves and 6,561 small marginal panels.")
     print("PASS. December task pairs, 732 shared successes, 216 gate checks and 17,496 three-row controls.")
     print("  Shared-success leads allowing unresolved ratings. Interaction [24, 322], Generation [-219, 196], both [-15, 222].")
+    import subprocess
+    sys.stdout.flush()
+    for script in ("links", "links_cells", "quotas", "lists", "links_figure"):
+        subprocess.run([sys.executable, "-B", str(ROOT/"scripts"/(script+".py"))], check=True)
     print("PASS. Independent integer closure at every breakpoint and interpolation checks agree.")
 
 

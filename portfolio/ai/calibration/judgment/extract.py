@@ -263,6 +263,10 @@ def main():
     data = matched(args.source)
     source_witnesses(data)
     out = derive(data)
+    import blocks
+    out.update(blocks.derive(data))
+    menus = json.loads((EVIDENCE / "jb_lotteries.json").read_text())
+    out["jb_linked_check.json"] = json.dumps(blocks.rescore(data, menus), indent=2, sort_keys=True) + "\n"
     if args.emit:
         args.emit.mkdir(parents=True, exist_ok=False)
     for name, content in out.items():

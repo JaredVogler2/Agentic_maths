@@ -8,7 +8,7 @@
 
 A voice benchmark comparison reverses under a quality rule, across every admissible assignment of the missing links.
 
-[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Voice supplement](voice.pdf) · [Voice methods](VOICE.md) · [Quality and outcome bounds](evidence/voice_results.txt)
+[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Voice supplement](voice.pdf) · [Policy frontier](unlinked.pdf) · [Quotas and linkages](quotas.pdf) · [List regret](lists.pdf)
 
 ## First questions for review
 
@@ -24,9 +24,17 @@ A common rule awards credit to successful attempts under the same resource limit
 * On a separate 2026 banking panel, Opus 5 has 189 successes versus 156 for Opus 4.7. A common cap of 23 assistant tool calls reverses this to 44 versus 101. At that cap, 29 tasks favor Opus 4.7, eight favor Opus 5 and 60 tie. Choosing a cap afresh with each scored task withheld gives 44 versus 97. The largest possible lead for Opus 4.7 is 61 under a fixed common monotone rule on the four counts.
 * These are retrospective scoring limits. They do not estimate how an agent would change its behavior under a live cap. Task-specific selection is an extreme sensitivity analysis.
 
-The 2,600 text runs and 3,100 analyzed voice calls give 5,700 scores. The companion third-attempt study shares 3,100 of them, comprising 912 default telecom trials, 388 Opus 5 banking trials and both December voice submissions (1,800 calls). The two studies cover 11,088 distinct scores in all. Treat the overlapping records as shared evidence.
+The 2,600 text runs and 3,100 analyzed voice calls give 5,700 scores. The companion third-attempt study shares 4,400 of them, comprising 912 default telecom trials, 388 Opus 5 banking trials and all 3,100 voice scores. The two studies cover 13,375 distinct scores in all. Treat the overlapping records as shared evidence.
 
 Read the [paper](paper.md) and [source ledger](SOURCES.md). The [transcript](evidence/replay.txt) and [text report](evidence/report.json) include controls and sensitivity results.
+
+## Can any other rule preserve the reversal?
+
+Consider common monotone rules on the reported Interaction flags and the exact Generation issue share. The [policy frontier](UNLINKED.md) gives two tests for the December submissions. Ignoring both nonresponse and the fact that Generation was sometimes unscored, no such rule can guarantee a reversal, even allowing arbitrary interactions among the other four flags and the issue share. With no separate penalty for unscored Generation, a rule can guarantee a reversal exactly when the allowed change in credit for one nonresponse flag exceeds $1/166$.
+
+If a policy ignores nonresponse, a penalty cap above $3/31$ for unscored Generation is necessary and sufficient for a guaranteed reversal overall. To lead both overall and on shared successes under a single rule requires a cap strictly above $8/61$. These are retrospective bounds on expected credit. Penalizing an unscored call expresses a service policy. It supplies no evidence about the quality of the missing answer.
+
+[Theorem A](QUOTAS.md) characterizes when optimization over gates and hidden assignments can be exchanged for all panels in its model. In a related sensitivity problem with total cross-label cost $S$, keep only $h$ possible linkages to trace a curve of worst-case leads. The [finite coefficient](LISTS.md) determines the worst possible overstatement from the best such list to within one success. It is zero for $S<h(h+3)/2$, and asymptotic to approximately $1.48424 S/h^3$ as both $h$ and $S/h^3$ diverge. On the four-flag cell analysis of these particular submissions, just one nested linkage suffices for both curves.
 
 ## Reproduce offline
 

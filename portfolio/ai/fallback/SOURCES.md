@@ -20,17 +20,34 @@ The [voice source ledger](evidence/voice_retry_sources.json) pins 16 public file
 
 All four report GPT-5.5 Low as caller. Three explicitly mention seed 300. This does not establish shared caller draws or interchangeable conditions. The analysis uses only task rewards. The [derived histogram](evidence/voice_retry.json) credits Sierra Research and submitting teams at Google, OpenAI, Phonic and Avartha. See the [repository license](evidence/TAU2-LICENSE.txt), copyright 2025 Sierra Research. No conversations, task identifiers, audio, trial files or submitter contacts are included.
 
+## Eight-agent extension on concentrated verifier misses
+
+[When should a fourth agent be available?](AUDIT.md) uses the same four submissions and the remaining four entries under `voice_v2_submissions` in the same pinned manifest. The [standalone script](scripts/voice_audit.py) contains the 21-file source ledger with hashes and checks the 144 cell scores and eight full system scores. Verified January 1, 2027 UTC. The additional packages follow.
+
+| Submitted system | 2026 date | Scored trials | Notes |
+|:--|:--|--:|:--|
+| [Gemini 3.8 Live extended thinking](https://github.com/sierra-research/tau2-bench/tree/9826b62bc1ef4d00e70339c0d84a083d7e35ec79/web/leaderboard/public/submissions/gemini-3-8-live-extended-thinking_google_2026-10-07) | Oct 7 | 898 | Historical export. High thinking. |
+| [GPT Live 1](https://github.com/sierra-research/tau2-bench/tree/9826b62bc1ef4d00e70339c0d84a083d7e35ec79/web/leaderboard/public/submissions/gpt-live-1_openai_2026-10-20) | Oct 20 | 891 | Historical export. Medium reasoning. |
+| [Grok Voice Think Fast 2.0](https://github.com/sierra-research/tau2-bench/tree/9826b62bc1ef4d00e70339c0d84a083d7e35ec79/web/leaderboard/public/submissions/grok-voice-think-fast-2-0_xai_2026-10-20) | Oct 20 | 898 | Historical export. High reasoning. |
+| [Phonic 1](https://github.com/sierra-research/tau2-bench/tree/9826b62bc1ef4d00e70339c0d84a083d7e35ec79/web/leaderboard/public/submissions/phonic-1_phonic_2026-10-29) | Oct 29 | 900 | Own caller voices. |
+
+The [historical publication guide](https://github.com/sierra-research/tau2-bench/blob/9826b62bc1ef4d00e70339c0d84a083d7e35ec79/docs/voice-v2-publication.md) describes a corrected Gemini export with 900 scored calls. The pinned October package has two errors. The trial file governs here and the discrepancy is unresolved. Across all eight entries, 13 infrastructure errors are excluded from scored counts. Their effect on the transfer is checked under all binary completions. Entries cover the same 900 keys with eight distinct condition fingerprints. No shared caller draws, live trigger rates, fair comparison of protocols or interventional retry effects are inferred.
+
+The histogram in the script credits Sierra Research and the Google, OpenAI, xAI, Phonic and Avartha submitting teams under the accompanying [MIT notice](evidence/TAU2-LICENSE.txt). In each domain the first number is a multiplicity, followed by six-language masks as in the four-agent audit. From least to most significant, the low eight bits mark failures of G, O, A, P, X, Q, g, o as defined in the supplement. The next eight mark infrastructure errors in the same order. The projected four-agent histogram matches the original extract.
+
+Closest comparisons include [T.-R. Chen on stopped histories and rerouting](https://arxiv.org/abs/2607.08665v3), [Sheng and Lu on version changes](https://arxiv.org/abs/2608.13607v1) and [Zheng and coauthors on shared evidence across verifiers](https://arxiv.org/abs/2609.10969v3). The supplement derives an exact region in audit sensitivity and budget for the value of further backup attempts on a finite panel. It does not estimate those parameters. The comparison to [budgeted uncertainty](https://doi.org/10.1287/opre.1030.0065) and [adversarial filter ordering](https://doi.org/10.1145/1497290.1497300) uses bibliographic abstracts. See the supplement for scope and other primary sources.
+
 ## Shared records
 
-The two studies analyze **11,088 distinct scored records**. They share 1,300 text scores and 1,800 voice scores, or 3,100 records overall. The text overlap consists of the default GPT-4.1 and o4-mini telecom panels (456 each) and the Opus 5 banking panel (388). The voice overlap comprises all 900 December Gemini Live 1 scores and all 900 December GPT Live 1.2 scores. The submission file hashes match and the 18 paired voice tables agree. In those 900 task pairs both succeed on 732, Gemini alone on 60, GPT alone on 63 and neither on 45. These shared successes and failures add no observations.
+The two studies analyze **13,375 distinct scored records**. They share 1,300 text and 3,100 voice scores, or 4,400 records overall. Shared text records are the default GPT-4.1 and o4-mini telecom panels (456 each) and the Opus 5 banking panel (388). Shared voice records are all 1,800 December Gemini and GPT scores and 1,300 October scores on the 13 cells with full coverage in both earlier arms. All four voice submission hashes and 72 cell totals agree. The 18 December paired tables agree too, with 732 shared successes, 60 Gemini-only successes, 63 GPT-only successes and 45 joint failures.
 
 | Scored records | Third-attempt study | Resource-limits study | Shared | Distinct |
 |:--|--:|--:|--:|--:|
 | Text | 4,888 | 2,600 | 1,300 | 6,188 |
-| Voice | 3,600 | 3,100 | 1,800 | 4,900 |
-| Total | 8,488 | 5,700 | 3,100 | 11,088 |
+| Voice | 7,187 | 3,100 | 3,100 | 7,187 |
+| Total | 12,075 | 5,700 | 4,400 | 13,375 |
 
-The resource-limits study includes an additional 1,300 October calls on complete comparison cells. Its reconstruction also checks excluded calls for completeness. The third-attempt study includes 1,800 additional November calls. Both studies use the same task rewards on shared records. Their questions differ and their results cannot be treated as independent replications.
+The third-attempt study uses 489 further scores from the earlier pair and 3,598 from four backup packages. It tests matched replay under restricted information and verifier misses. The resource-limits study also uses quality summaries. It restricts the linkage between quality and task records. The shared task rewards provide no independent replication.
 
 The [break-even check](scripts/break_even.py) uses only the 114 historical retail masks. It recomputes the half-value decision directly under three sets of constraints. The three banking lower-end gaps for one model triple arise from a single all-failure tensor.
 

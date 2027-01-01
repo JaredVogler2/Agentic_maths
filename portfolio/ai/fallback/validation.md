@@ -4,21 +4,21 @@
 
 ## Claim for review
 
-After two failed attempts, can pairwise trial tables tell us whether a third attempt is worth its cost?
+Can a backup still be worth its cost when the primary agents or requests change?
 
-In a finite replay with one common label law across tasks, the sharp recovery interval can cross break-even even when all three pair tables are fixed. A contrast test characterizes when this ambiguity disappears.
+Even all pairwise trial tables can leave the decision to fund a third attempt unresolved. A separate 2026 voice replay measures what happens when request families are held out.
 
-**Example.** In retail, product recovery is 91/185. To reach half-value break-even, the minimum total variation is 1/32 with single labels uniform, 9/256 with the first pair also uniform and 3/32 with all pairs uniform. The last recovery range is 86/185 to 96/185.
+**Example.** One backup went from last on the earlier pair’s 106 definite joint failures to first on the December pair’s 45. Withholding one family changed the total by five net units.
 
 ## Evidence and scope
 
-The June 2025 retail and telecom observations and 2026 banking observations are separate finite panels. Pairing trial labels changes the replay distribution. Four November and December 2026 voice packages supply a separate test of hiding higher-order counts, with one trial per task and model. The method requires an explicit verifier and a defensible model of retries.
+The 2025 retail and telecom panels and 2026 banking panel are separate. The extended analysis of eight October to December 2026 voice packages reuses the same four backups against two primary pairs. These are retrospective assignments of recorded outcomes.
 
-Exact checks cover 174 ratio endpoints and 24 distance witnesses. A 1,552-run banking panel needs fractional schedules. Two integer methods agree in 169 voice cases. At quarter value the domain rule moves from a 0.25 guarantee to −4 on held-out task families.
+The text checks cover 174 endpoints and 24 distance witnesses. An independent solver retests 256 voice decisions. With two or three affected families, a fourth call adds under 0.0895 success units over 900 requests at a quarter price in the stated audit model.
 
-The voice audit uses single-trial outcomes with deliberately suppressed counts. The 8,488 scores include 3,100 shared with the resource-limits study. Live retries can carry state and may lack reliable verification.
+The 12,075 scores include 4,400 shared with Study 18. Each voice package supplies at most one outcome per request. The same backups appear in both comparisons. No live retries or audit errors were observed.
 
-Studies 17 and 18 share 1,300 text records and 1,800 voice scores. The 8,488 and 5,700 analyzed records give 11,088 distinct scores after subtracting the 3,100 in common. The two studies answer different questions and should not be treated as independent replications.
+Studies 17 and 18 share 1,300 text records and 3,100 voice scores. The 12,075 and 5,700 analyzed records give 13,375 distinct scores after subtracting the 4,400 in common. The studies address different questions on overlapping data.
 
 ## Reproduce the calculations
 

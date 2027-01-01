@@ -1,6 +1,6 @@
 # Bounding a comparison without joining its records
 
-This supplement gives the calculations for the voice transfer in the resource-limit study. Every gate assigns failed tasks zero. We measure leads in credited successes and use the same gate in both arms. The official task rewards stay fixed. For December, A denotes the Gemini Live 1 package and B the GPT Live 1.2 package. Among 900 task pairs, both arms succeed 732 times, A alone 60 times, B alone 63 times and neither 45 times. These are outcomes of the submitted configurations under different conditions. The shared-success subset is selected after observing both outcomes. The companion study on fallback after two failures reuses these 1,800 December task scores. It asks which failures can be rescued by an additional attempt.
+This supplement gives the calculations for the voice transfer in the resource-limit study. Every gate assigns failed tasks zero. We measure leads in credited successes and use the same gate in both arms. The official task rewards stay fixed. For December, A denotes the Gemini Live 1 package and B the GPT Live 1.2 package. Among 900 task pairs, both arms succeed 732 times, A alone 60 times, B alone 63 times and neither 45 times. These are outcomes of the submitted configurations under different conditions. The shared-success subset is selected after observing both outcomes. The companion study on fallback after two failures reuses these 1,800 December task scores and the 1,300 October scores in our complete cells. It asks which failures can be rescued by an additional attempt.
 
 ## Which summaries retain a sharp lower bound?
 
@@ -50,6 +50,8 @@ $$
 $$
 
 Indeed $H(g,w_-)\le H(g,w)$ for each rule and completion. For the last equality take the maximum on both sides and use feasibility of $w_-$. The same ordered assignment works at every permitted variation $\eta$. This property need not hold for partially ordered burdens. Two incomparable burdens can each be preferred by an admissible rule. With one success to assign, neither location is uniformly worse.
+
+This example rules out one assignment minimizing every rule. Optimizing the gate and taking the least favorable linkage can still commute. [Theorem A](QUOTAS.md) proves this for cell quotas and more generally for matroid bases. The [multidimensional analysis](UNLINKED.md) applies it to the December submissions.
 
 For Interaction we resolve unknown flags adversely or favorably as appropriate. For the nested policy, removing nonresponse never reduces the set passing at a threshold of two flags. Setting unknown flags to zero simultaneously expands both pass sets, and setting them to one shrinks both. Order calls by passing the strict rule, passing only the relaxed rule or failing both. For each endpoint the sharp lead is the same affine mixture of the uncapped lead and the two hard-gate leads. The two triples are $(-3,73,-197)$ and $(-3,279,15)$. The mixture weights are $1-\lambda$, $\lambda(1-\theta)$ and $\lambda\theta$.
 

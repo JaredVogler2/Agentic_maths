@@ -17,6 +17,7 @@ from frontier import distance_problem
 from break_even import check as check_break_even
 import quickcheck
 import voice_retry
+import voice_audit
 
 PANEL_SHA = "3b9c49f437cb8f4b990b0e7cdba882eedb25bc320b116d3d303a0780bea2b53d"
 
@@ -320,6 +321,14 @@ def main():
     print("Voice 2026. 900 task opportunities and 3,600 scored trials.")
     print("Verified the entire voice_retry_results.txt transcript, including all 18 witness tables.")
     print("At quarter value, domain-only worst-case training gain +0.25, held-out total -4.")
+    print(observed.rstrip().splitlines()[-1])
+    stream = StringIO()
+    with redirect_stdout(stream):
+        voice_audit.run()
+    observed = stream.getvalue()
+    assert observed == (CERT.parent / "voice_audit_results.txt").read_text(encoding="ascii")
+    print("Eight voice packages. 7,187 scored trials and 13 infrastructure errors.")
+    print("Verified the extended full transcript including all audit schedules and sensitivity regions.")
     print(observed.rstrip().splitlines()[-1])
     print("PASS. All calculations are exact rational checks on the frozen panels.")
 
