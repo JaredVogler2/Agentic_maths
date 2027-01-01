@@ -8,7 +8,7 @@
 
 The cheaper optimized inventory policy switches twice over a range of penalties in a case from a 2026 working paper. A separate mixture defeats every projection target at every positive lead.
 
-[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Price and lead comparisons](price_turns.pdf) · [Window bounds](position.pdf) · [Forecast error](forecast.pdf) · [Reoptimized benchmark](revisit.pdf) · [Mixture and integer costs](hyper.pdf) · [Sums](ifr.pdf) · [Continuous demand](smooth.pdf) · [Projection rate](variation.pdf) · [Projection checks](variation_tests.pdf) · [Smooth reversal](allleads.pdf) · [Both tail directions](tail.pdf) · [Bounded increments](bounded.pdf) · [General demand laws](general.pdf) · [Derivation](GENERAL.md) · [Record-time proof](records.pdf) · [Adaptive threshold data](evidence/true_rate.json)
+[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Warehouse data plan](FIELD_PLAN.md) · [Price and lead comparisons](price_turns.pdf) · [Window bounds](position.pdf) · [Forecast error](forecast.pdf) · [Reoptimized benchmark](revisit.pdf) · [Mixture and integer costs](hyper.pdf) · [Sums](ifr.pdf) · [Continuous demand](smooth.pdf) · [Projection rate](variation.pdf) · [Projection checks](variation_tests.pdf) · [Smooth reversal](allleads.pdf) · [Both tail directions](tail.pdf) · [Bounded increments](bounded.pdf) · [General demand laws](general.pdf) · [Derivation](GENERAL.md) · [Record-time proof](records.pdf) · [Adaptive threshold data](evidence/true_rate.json)
 
 ## First questions for review
 
