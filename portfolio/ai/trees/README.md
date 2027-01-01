@@ -8,7 +8,7 @@
 
 A tree can improve the guaranteed number of verified tokens while losing observed matches. Even a small local refit helped in a matched two-size experiment.
 
-[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Matched decisions](evidence/transfer.csv) · [Calibration sensitivity](evidence/refresh.txt) · [Second checkpoint](evidence/larger/)
+[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Matched decisions](evidence/transfer.csv) · [Calibration sensitivity](evidence/refresh.txt) · [Second checkpoint](evidence/larger/) · [Pre-specified external workload](WORKLOAD_PLAN.md)
 
 ## First questions for review
 
