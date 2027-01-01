@@ -250,7 +250,7 @@ def run():
                       randomization(), separation()]) + "\n"
 
 
-def tv_full(tree, q, radius_count):
+def tv_full(tree, q, radius_count, certificate=False):
     """Direct LP on all paths with three-symbol TV bands, verified exactly."""
     depth,n = len(q),sum(q[0])
     assert all(len(row)==3 and sum(row)==n for row in q)
@@ -275,5 +275,15 @@ def tv_full(tree, q, radius_count):
         assert M+sum(coeff[3*d+i] for d,i in enumerate(w))<=c
     value = sum(v*cost[i] for i,v in x)
     assert value==n*M+sum(v*int(lim) for v,lim in zip(y,rhs))
+    if certificate:
+        c=[]
+        for t in range(depth):
+            row=coeff[3*t:3*t+3]
+            mx=max(row)
+            c.append(tuple(mx-i for i in row))
+            M+=mx
+        assert 0<=M<=depth
+        assert set(threshold(M,c))<=set(tree)
+        return value/n,M,c,[(paths[i],v) for i,v in x]
     return value/n
 

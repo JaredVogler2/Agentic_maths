@@ -92,7 +92,7 @@ These results concern a deliberately severe loss of information. They give no es
 
 \section{The experiment}\label{the-experiment}
 
-Use the source and assignment checks and the comparative arm of \href{https://huggingface.co/datasets/judgmentbench/JudgmentBench/tree/e4ae23e37c50065d4740b35bf7643616b709e436}{JudgmentBench}. Each of the 510 evaluator-task cases has a triple of outputs from one generator under three prompt profiles, denoted \(I,G,E\). There are 1,530 binary decisions by 51 lawyers on 30 tasks. Encode one result by \[
+Use the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/calibration/judgment.pdf}{source and assignment checks} and the comparative arm of \href{https://huggingface.co/datasets/judgmentbench/JudgmentBench/tree/e4ae23e37c50065d4740b35bf7643616b709e436}{JudgmentBench}. Each of the 510 evaluator-task cases has a triple of outputs from one generator under three prompt profiles, denoted \(I,G,E\). There are 1,530 binary decisions by 51 lawyers on 30 tasks. Encode one result by \[
  y={\bf1}\{G>I\}+2{\bf1}\{E>G\}+4{\bf1}\{I>E\}.
 \] Thus 3 represents a strict preference for the higher profile throughout. Patterns 0 and 7 are cycles. We retain them. There is no assumption that the nominally higher profile is legally better.
 
@@ -106,7 +106,7 @@ Pattern & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\
 Human cases & 28 & 62 & 64 & 198 & 44 & 53 & 26 & 35 \\
 \end{longtable}
 
-A plan assigns exactly one judge per case, using all three of that judge's recorded votes. Multiple judges offering the same pattern are interchangeable on that case. The selector knows every machine offer and the pooled human histogram. Crucially, it does not know the human pattern at any case. It must match \textbf{all eight counts on each realized plan}. This task differs from both recovering the task-specific likelihoods in the earlier analysis and selecting judges before calling them. We charge no cost for the previously collected opinions.
+A plan assigns exactly one judge per case, using all three of that judge's recorded votes. Multiple judges offering the same pattern are interchangeable on that case. The selector knows every machine offer and the pooled human histogram. Crucially, it does not know the human pattern at any case. It must match \textbf{all eight counts on each realized plan}. This task differs from both recovering the task-specific likelihoods in the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/calibration/judgment.pdf}{earlier analysis} and selecting judges before calling them. We charge no cost for the previously collected opinions.
 
 \subsection{A game with unknown pairing}\label{a-game-with-unknown-pairing}
 
@@ -144,7 +144,7 @@ If the two displayed lines in (B1) meet on the lower envelope at \(z=(d-c)/(b-a)
 
 \section{Comparing all 255 panels}\label{comparing-all-255-panels}
 
-The \href{https://huggingface.co/datasets/judgmentbench/JudgmentBench/tree/945ff52f4c63c17006dc30ec35fefbddf3ccf58d}{May archive} contains GPT-5.4 and GPT-5.4-mini. November retains their files and adds six other judges. The panel table numbers judges by bits in this order, least significant first.
+The \href{https://huggingface.co/datasets/judgmentbench/JudgmentBench/tree/945ff52f4c63c17006dc30ec35fefbddf3ccf58d}{May archive} contains GPT-5.4 and GPT-5.4-mini. November retains their files and adds six other judges. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/calibration/evidence/jb_panel_game.json}{panel table} numbers judges by bits in this order, least significant first.
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -213,7 +213,7 @@ Pattern 3 is offered in 498 cases, forced in 27 and optional in 471. The human c
   Place the human pattern 3 on all 12 unavailable cases and with probability \(62/157\) on each optional case, leaving the forced cases with zero. Fill every other pattern on edges outside the offers. Any feasible plan now has expected agreement \(171(62/157)\).
 \end{itemize}
 
-The assignment file realizes each witness by 157 equiprobable entries, allowing repetitions. The two sets have respectively 45 and 42 distinct schedules. See the equal-weight analysis for alternatives with 157 distinct schedules on both sides. Characters index the 510 cases sorted by ascending integer offer mask. Every schedule hits all eight quotas exactly. All support and quota tests are repeated on loading the regenerated data.
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/calibration/evidence/jb_lotteries.json}{assignment file} realizes each witness by 157 equiprobable entries, allowing repetitions. The two sets have respectively 45 and 42 distinct schedules. See \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/calibration/uniform.pdf}{the equal-weight analysis} for alternatives with 157 distinct schedules on both sides. Characters index the 510 cases sorted by ascending integer offer mask. Every schedule hits all eight quotas exactly. All support and quota tests are repeated on loading the regenerated data.
 
 \section{How many plans are necessary?}\label{how-many-plans-are-necessary}
 
@@ -221,11 +221,11 @@ The assignment file realizes each witness by 157 equiprobable entries, allowing 
 
 \subsection{One, two or three}\label{one-two-or-three}
 
-The upper bounds must control matches on the seven remaining labels too. After any placement of 198 human 3s, we have 312 remaining slots. For any subset \(B\) of the other labels, a slot is unusable for every member of \(B\) only if the plans collectively predict every member there. An upper bound on these unusable slots is the number of offer sets containing \(B\). For singletons \(j\) we can also bound it by \(3b_j\). Subtracting the smaller applicable bound and \(b(B)\) from 312 gives minimum slacks of 56, 70, 104, 86, 52, 25 and 0 as \(|B|\) ranges from 1 to 7. These enumerated cut checks prove that all seven remaining labels can avoid all the plans at once. We may put 12 human 3s where unavailable and the other 186 on the optional cases.
+The upper bounds must control matches on the seven remaining labels too. After any placement of 198 human 3s, we have 312 remaining slots. For any subset \(B\) of the other labels, a slot is unusable for every member of \(B\) only if the plans collectively predict every member there. An upper bound on these unusable slots is the number of offer sets containing \(B\). For singletons \(j\) we can also bound it by \(3b_j\). Subtracting the smaller applicable bound and \(b(B)\) from 312 gives minimum slacks of 56, 70, 104, 86, 52, 25 and 0 as \(|B|\) ranges from 1 to 7. These \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/calibration/judgment/blocks.py}{enumerated cut checks} prove that all seven remaining labels can avoid all the plans at once. We may put 12 human 3s where unavailable and the other 186 on the optional cases.
 
 A single plan leaves 300 optional cases untouched. For two plans let \(d\) count the optional 3s in common. Then \(129+d\) optional cases are untouched. For \(d\ge57\) the guarantee is zero. Otherwise fill the \(57-d\) remaining places using the less probable plan's exclusive 3s, of which it has \(171-d\). The expected score is at most \((57-d)/2\). Two equally weighted plans with disjoint optional 3s attain \(57/2\).
 
-For three plans let \(e\) count untouched optional cases. The excess of 3 placements above unique coverage is \(513-(471-e)=42+e\). For each plan at most that many of its 171 placements can be shared. If \(e\le67\), each plan has at least 62 exclusive placements. Put 62 human 3s on each of those three disjoint sets. If \(67<e<186\), take the untouched cases and draw \(186-e\) uniformly from the rest. Each plan gets an average of \(171(186-e)/(471-e)\le62\) matches, so some placement holds the weighted average to at most 62. For \(e\ge186\) the score can be zero. Three equally weighted plans covering all optional cases attain the bound of 62. The witnesses include these two- and three-plan constructions.
+For three plans let \(e\) count untouched optional cases. The excess of 3 placements above unique coverage is \(513-(471-e)=42+e\). For each plan at most that many of its 171 placements can be shared. If \(e\le67\), each plan has at least 62 exclusive placements. Put 62 human 3s on each of those three disjoint sets. If \(67<e<186\), take the untouched cases and draw \(186-e\) uniformly from the rest. Each plan gets an average of \(171(186-e)/(471-e)\le62\) matches, so some placement holds the weighted average to at most 62. For \(e\ge186\) the score can be zero. Three equally weighted plans covering all optional cases attain the bound of 62. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/calibration/evidence/jb_lotteries.json}{witnesses} include these two- and three-plan constructions.
 
 \subsection{Every optimal lottery has the same focal marginals}\label{every-optimal-lottery-has-the-same-focal-marginals}
 
@@ -313,7 +313,7 @@ In particular, the exhibited fixed plan does better on these observed links than
 
 The base ingredients are classical. See the \href{https://math.mit.edu/~goemans/18433S15/matching-notes.pdf}{matching notes} and \href{https://doi.org/10.4153/CJM-1956-045-5}{Ford and Fulkerson}. \href{https://proceedings.mlr.press/v40/Balsubramani15.pdf}{Balsubramani and Freund} study worst-case prediction with unlabeled examples and constraints on classifier performance. Here a known multiclass frequency table is coupled to restricted offers and \textbf{each draw} has hard quotas. \href{https://arxiv.org/abs/2609.01073}{Steindl et al.} study distribution alignment and \href{https://arxiv.org/abs/2608.19802}{Zhu et al.} address stopping and routing. We have all votes already. Our specific claims concern the one-label reduction, its upper certificate, and the support requirement for this panel. We make no priority claim over the literature on discrete distributions, balanced sampling or games.
 
-Run these commands from the study directory. The first two use the Python standard library and are included in the main replay. The third is a separate numerical linear program using SciPy, tested with 1.17. The last two are an independent enumeration with a C++17 compiler. Both enumerations must print the same counts. The linear program found the same 97 infeasible panels and reproduced all 158 feasible values to within \(10^{-10}\).
+Run these commands from the study directory. The first two use the Python standard library and are included in the main replay. The third is a separate numerical linear program using SciPy, tested with 1.17. The last two are an independent enumeration with a C++17 compiler. Both enumerations must print the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/calibration/evidence/jb_nine.txt}{same counts}. The linear program found the same 97 infeasible panels and reproduced all 158 feasible values to within \(10^{-10}\).
 
 \begin{verbatim}
 python -B judgment/blocks.py
@@ -323,6 +323,6 @@ g++ -std=c++17 -O3 judgment/nine.cpp -o nine-check
 ./nine-check
 \end{verbatim}
 
-For the linked check, use the source procedure to reproduce aggregate agreement. The source converter checks it against the recorded ballots. No participant keys or generated answers are required in the offline package.
+For the linked check, use the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/calibration/judgment.pdf}{source procedure} to reproduce \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/calibration/evidence/jb_linked_check.json}{aggregate agreement}. The source converter checks it against the recorded ballots. No participant keys or generated answers are required in the offline package.
 
 \end{document}

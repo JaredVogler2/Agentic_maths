@@ -6,17 +6,17 @@
 
 How many requests can a safe launch lose if a few outputs exceed their nominal lengths?
 
-With at least two tokens per page, one extra token on any one job can cost asymptotically the square root of the batch size. The sharp bound assumes a synchronous launch, positive prompts, no sharing and individual cap feasibility.
+One extra token can cost about the square root of a batch with private pages. Unlimited sharing can raise the worst loss to about 36.34% of the batch. For fixed lengths, aggregate page counts can certify whether a reserve is needed.
 
-**Example.** At 16 tokens per page, a 100-job example loses eight admissions. For 32 jobs with a possible one-token overrun on one job, the prompt thresholds guaranteeing at most one or two omissions are 480 and 224 respectively.
+**Example.** For 32 jobs with 16 tokens per page, one private page initially and no prompt floor, two deadlines allow losses of 5 with private prompts or 8 with unlimited sharing. With more deadlines, unlimited sharing permits 12.
 
 ## Evidence and scope
 
-The FreeInference agent trace supplies request lengths. The experiment constructs simultaneous launches and imposes overruns. A separate finite example uses a 16-token page. The observed frequencies refer to the constructed batches.
+FreeInference and Chutes traces from 2026 supply request lengths and prefix relationships for 25,612 hypothetical batches of 32. A nominal memory budget is supplied per batch. Grouping by completion does not imply simultaneous service. The trace results are separate from the worst-case constructions.
 
-Checks cover 18,360 profiles and 4,423 constructions for several omissions. At a floor of 223 all 496 pairs fail in one example. Moving the charge changed 1,202 of 5,946 simulated group outcomes.
+In 25,612 groups, the reserve decision was ambiguous for 21,207 given lengths and budget alone and 187 with all release counts. A rule fixed from the lengths and budget reproduced the conservative decision using 12.63% of available counts.
 
-The 2026 groups use recorded lengths and artificial simultaneous launches. Shared prefixes, hybrid state, additional arrivals and measured forecasting errors could change the practical risk.
+The 2026 traces supply reconstructed simultaneous launches and the budget for each. No group required two omissions. At fixed capacity sharing cannot reduce feasibility. The count study is exploratory.
 
 **Verification boundary.** The offline checks start from supplied derived observations. Reconstructing them from the upstream releases is a separate operation. The [study guide](README.md) and [sources](SOURCES.md) specify the inputs and available controls.
 
@@ -41,8 +41,8 @@ The [manuscript](paper.md) and [editable LaTeX](paper.tex) accompany the PDF. To
 
 ## Open research questions
 
-1. **Try to disprove the result.** Try to fit the 223-token example after removing any pair. Compare the 224-token guarantee with the within-page exception. Shift the charge timing and repeat.
+1. **Try to disprove the result.** Check the integer recurrence with unrestricted sharing. Try to distinguish two trees with the same release counts and different reserves.
 2. **Check the contribution.** Read the [source ledger](SOURCES.md) and seek overlapping statements, assumptions or counterexamples in revisions and unpublished manuscripts. The literature screen was selective.
-3. **Develop the next test.** Measure output prediction errors on a separate time period. Replay with real page lifetimes, shared prefixes and subsequent admissions. Account for forecasting and scheduling costs.
+3. **Develop the next test.** Run a prospective test on actual admission groups. Keep capacity fixed across policies and log the pages that remain shared at release.
 
 [Research origin and AI use](AI_USE.md) · [Citation metadata](CITATION.cff) · [Series evidence guide](https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/EVIDENCE.md)

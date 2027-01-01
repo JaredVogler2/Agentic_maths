@@ -94,7 +94,7 @@ K=\sum_{i:y_i\le h} m_i .
 
 \subsection{Theorem 5. Sharp sets on the linked archive}\label{theorem-5.-sharp-sets-on-the-linked-archive}
 
-Assume the records correspond by position within each cohort. The prediction files have no engine identifier. See the row linkage check for the evidence and limitation. Use the five base predictors from \href{https://doi.org/10.5281/zenodo.21330745}{Hong Yan's 2026 archive} in the main paper. Retain the same four cohorts, lives capped at 125, \(h=15\) and \(k=\lceil n/5\rceil\). Hold the forecast vectors fixed up to the choice of score precision specified below. Release the two observed score ceilings for each predictor and cohort. The last two columns add information for each predictor's own forecast quartiles. Quartile \(j\) ends after position \(\lceil jn/4\rceil\).
+Assume the records correspond by position within each cohort. The prediction files have no engine identifier. See the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/triage/groups.pdf}{row linkage check} for the evidence and limitation. Use the five base predictors from \href{https://doi.org/10.5281/zenodo.21330745}{Hong Yan's 2026 archive} in the main paper. Retain the same four cohorts, lives capped at 125, \(h=15\) and \(k=\lceil n/5\rceil\). Hold the forecast vectors fixed up to the choice of score precision specified below. Release the two observed score ceilings for each predictor and cohort. The last two columns add information for each predictor's own forecast quartiles. Quartile \(j\) ends after position \(\lceil jn/4\rceil\).
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
@@ -131,11 +131,11 @@ Consequently the same combined sets apply if each displayed three-decimal score 
 
 With separate forecast lists the ceiling maximum was 488 and the quartile maximum was 192. With linked rows they are 401 and 99. Thus 488 is a sum of separate audit limits. One cannot interpret it as a joint scenario on these linked rows. Nor are the bounds predictions of how a trained system will behave.
 
-An independent grouped calculation strengthens the same limits to permit a 0.01 increase on each score. Its exclusion calculation has different counts. The tables below preserve the first calculation. The rank displacement analysis gives the companion results for restrictions on rank movement.
+An \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/triage/groups.pdf}{independent grouped calculation} strengthens the same limits to permit a 0.01 increase on each score. Its exclusion calculation has different counts. The tables below preserve the first calculation. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/triage/displacement.pdf}{rank displacement analysis} gives the companion results for restrictions on rank movement.
 
 \section{How to verify the linked limits}\label{how-to-verify-the-linked-limits}
 
-The certificate stores relative forecast ranks for each model in the order of the first model, 33 synthetic assignments and several sets of multipliers. It contains no engine identifiers or observed label sequence. The checker uses integer arithmetic independently of the searches for assignments and weights. See the record for each cohort. The inputs are the same derived distributions as in the main paper.
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/triage/evidence/linked.json}{certificate} stores relative forecast ranks for each model in the order of the first model, 33 synthetic assignments and several sets of multipliers. It contains no engine identifiers or observed label sequence. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/triage/scripts/linked.py}{checker} uses integer arithmetic independently of the searches for assignments and weights. See the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/triage/evidence/linked_check.json}{record} for each cohort. The inputs are the same \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/triage/evidence/distributions.json}{derived distributions} as in the main paper.
 
 \subsection{Attainment and score envelopes}\label{attainment-and-score-envelopes}
 
@@ -266,6 +266,6 @@ The empirical quartile restrictions in Theorem 5 permit different bin membership
 
 \subsection{Finite checks}\label{finite-checks}
 
-The order audit and record compare 1,104 Subset Sum instances to 183,636 selections among item and extra rows. They give 1,548 passing selections with the same multiplicities as the original solutions, and 8,712 strict majorization checks. On 63 further examples with two or three predictors, the reduced enumeration and 55,248 unrestricted permutations give identical sets of feasible decision vectors. The costs there are squared and asymmetric piecewise-linear losses, and 25 examples have different selections across predictors. These checks exercise the reductions. They do not determine publication priority.
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/triage/scripts/link_order.py}{order audit} and \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/triage/evidence/link_order.json}{record} compare 1,104 Subset Sum instances to 183,636 selections among item and extra rows. They give 1,548 passing selections with the same multiplicities as the original solutions, and 8,712 strict majorization checks. On 63 further examples with two or three predictors, the reduced enumeration and 55,248 unrestricted permutations give identical sets of feasible decision vectors. The costs there are squared and asymmetric piecewise-linear losses, and 25 examples have different selections across predictors. These checks exercise the reductions. They do not determine publication priority.
 
 \end{document}

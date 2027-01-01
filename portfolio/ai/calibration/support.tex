@@ -84,7 +84,7 @@
 \vspace{-3pt}
 {\color{Light}\rule{\textwidth}{0.5pt}\par}
 \vspace{-5pt}
-The unknown-pairing game asks a panel to match a pooled human vote distribution exactly with one judge per case. The same rule applies in every draw. A planner may precompute a small number of full assignments, then select one at random after the unknown human links are fixed. What should the planner expect from adding one more assignment to this list?
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/calibration/blind.pdf}{unknown-pairing game} asks a panel to match a pooled human vote distribution exactly with one judge per case. The same rule applies in every draw. A planner may precompute a small number of full assignments, then select one at random after the unknown human links are fixed. What should the planner expect from adding one more assignment to this list?
 
 \textbf{Theorem S.} On the November JudgmentBench panel, let \(V_k\) be the maximum guaranteed expected number of completely matching vote triples with \textbf{at most} \(k\) plans. There are 510 cases. A plan meets all eight human frequencies on every draw. We allow arbitrary probabilities, including zero.
 
@@ -106,13 +106,13 @@ Plans available & Sharp guarantee & Approximate matches \\
 
 Six plans attain over 99.7\% of the unconstrained guarantee. Nine fall short by less than 0.009 expected matches. The equalities \(V_3=V_4<V_5\) and \(V_6=V_8<V_9\) rule out diminishing marginal returns in the maximum size of the list. These are worst-case guarantees on one archived human histogram. The calculation assumes a free choice among \textbf{already available} machine votes. It does not measure the cost of obtaining those votes or the accuracy of future judgments.
 
-The earlier game analysis proves the cases up to three and from ten onward. Here we resolve the intervening sizes. The proof supplies a threshold bound that can be used on other panels and a small set of integer rank tests. All bounds are exact, with computer assistance for finite checks.
+The earlier \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/calibration/blind.pdf}{game analysis} proves the cases up to three and from ten onward. Here we resolve the intervening sizes. The proof supplies a threshold bound that can be used on other panels and a small set of integer rank tests. All bounds are exact, with computer assistance for finite checks.
 
 \section{1. Feasible plans first}\label{feasible-plans-first}
 
 As before, label 3 is the pattern with quota 198. It is unavailable in 12 cases, forced in 27 and optional in 471. Every plan predicts it in 171 optional cases. For a randomized list, let \(p_i\) be its selection probability in optional case \(i\). The sum of the 186 smallest \(p_i\) is a guaranteed expected score since 12 unavailable and then 186 optional cases minimize agreement on label 3 alone.
 
-New assignments give three additional constructions. The integers in the middle column specify plan probabilities after division by their sum. The last column lists, over the 471 optional cases, the numerators of \(p_i\) at that same denominator. Exponents are multiplicities.
+\href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/calibration/evidence/jb_support.json}{New assignments} give three additional constructions. The integers in the middle column specify plan probabilities after division by their sum. The last column lists, over the 471 optional cases, the numerators of \(p_i\) at that same denominator. Exponents are multiplicities.
 
 \begin{longtable}[]{@{}rll@{}}
 \toprule\noalign{}
@@ -126,7 +126,7 @@ Plans & Numerators of weights & Numerators of optional probabilities \\
 9 & \(1,3,6,14,17,21,22,30,32\) & \(53^{[468]},54^{[3]}\) \\
 \end{longtable}
 
-For example, \([3(3)+183(4)]/11=741/11\). With nine plans the three optional probabilities above \(53/146\) do not affect the lower bound. Each plan also satisfies all seven nonfocal quotas. The generator and verifier specify small lists of incidence masks, assign them to optional cases in a fixed shuffle and then fill all remaining entries by integer flow. Directly checking the saved lists only requires counting and checking membership of the offers. The masks were found by a feasibility search, which plays no role in proving optimality.
+For example, \([3(3)+183(4)]/11=741/11\). With nine plans the three optional probabilities above \(53/146\) do not affect the lower bound. Each plan also satisfies all seven nonfocal quotas. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/calibration/judgment/frontier.py}{generator and verifier} specify small lists of incidence masks, assign them to optional cases in a fixed shuffle and then fill all remaining entries by integer flow. Directly checking the saved lists only requires counting and checking membership of the offers. The masks were found by a feasibility search, which plays no role in proving optimality.
 
 \section{2. A restricted adversary}\label{a-restricted-adversary}
 
@@ -134,7 +134,7 @@ An upper bound on label-3 matches alone would generally be insufficient. We must
 
 Let \(H\) consist of the 306 optional cases that also offer label 1, and \(L\) of the 165 remaining optional cases. Place human label 3 on all 12 unavailable cases and on \textbf{any} 186 optional cases of which at most 130 are from \(L\). Fill all remaining human labels outside each case's offer set. This is always possible.
 
-Indeed 312 slots remain. For every nonempty subset \(B\) of the seven remaining labels, at most the number of original cases offering 3 and \textbf{all} labels of \(B\) are now unusable by \(B\). Subtract this number from 312 and compare with the total quota for \(B\). All cuts except \(B=\{1\}\) pass even before adjusting for the 186 additional placements. For that singleton, at least \(186-130=56\) of the 306 cases in \(H\) are consumed. Hence at least \(312-306+56=62\) usable slots remain, exactly the quota. The cut table records all 127 slacks with this correction. Integral flow proves the assertion.
+Indeed 312 slots remain. For every nonempty subset \(B\) of the seven remaining labels, at most the number of original cases offering 3 and \textbf{all} labels of \(B\) are now unusable by \(B\). Subtract this number from 312 and compare with the total quota for \(B\). All cuts except \(B=\{1\}\) pass even before adjusting for the 186 additional placements. For that singleton, at least \(186-130=56\) of the 306 cases in \(H\) are consumed. Hence at least \(312-306+56=62\) usable slots remain, exactly the quota. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/calibration/evidence/jb_support.json}{cut table} records all 127 slacks with this correction. Integral flow proves the assertion.
 
 With plans fixed, write \(A\) for the \(471\times k\) incidence matrix of predictions of 3 at optional cases. Its column sums are 171. If \(\lambda\) is the probability vector, \(p=A\lambda\). Our restricted adversary proves that the score of this lottery is bounded above by \[
 R(p)=\min\left\{p^\top y:\ 0\le y\le1,\quad
@@ -166,7 +166,7 @@ At an interior vertex with positive weights and distinct thresholds, \(k+1\) ind
  =\frac{\sqrt{k}(k+2)^{(k+1)/2}}{2^k}.
 \] For \(k=1,\dots,9\) its integer upper bounds are \(1,2,5,11,23,55,135,349,943\). Substituting \(\delta\ge 1/D\) in (S2) rules out every case except \(k=5\), \(20\le D\le23\). In these four cases \(\delta\ge2/D\) would also suffice. Otherwise \(\delta=1/D\) and \(t=j/D\) for integer \(j\). For each denominator, maximize \[
  \min\{(186j-130)/D,\ 171+(35-285j)/D\}
-\] over \(0\le j\le D\). In increasing order the four maxima are \(235/4\), \(1346/21\), \(679/11\) and \(61\). Each is less than \(513/8\). The arithmetic checks use integer square roots and rational bounds.
+\] over \(0\le j\le D\). In increasing order the four maxima are \(235/4\), \(1346/21\), \(679/11\) and \(61\). Each is less than \(513/8\). The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/calibration/judgment/frontier.py}{arithmetic checks} use integer square roots and rational bounds.
 
 \subsection{One common threshold}\label{one-common-threshold}
 
@@ -218,7 +218,7 @@ This eliminates all candidates left by (S3)--(S4) without searching partitions o
 The last two cases are impossible by \href{https://arxiv.org/abs/math/0511636v1}{Živković, Table A.3, pp.~34--38}, also \href{https://doi.org/10.1016/j.laa.2005.10.010}{Linear Algebra and its Applications, 2006}. Taking the distinct absolute determinant entries gives \[
  \mathcal D_7=\{0,\ldots,18\}\cup\{20,24,32\},\qquad
  \mathcal D_8=\{0,\ldots,40\}\cup\{42,44,45,48,56\}.
-\] In particular this excludes the common-threshold cases for support sizes eight and nine. The same argument applies directly to the \(r=9\) minor in Proposition B2, where \(|\det B|=57\) and \(\mathbf1^\top B^{-1}\mathbf1=157/57\). The two finite rank calculations remain independent targeted checks which do not assume the classification. \(\square\)
+\] In particular this excludes the common-threshold cases for support sizes eight and nine. The same argument applies directly to the \(r=9\) minor in \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/calibration/blind.pdf}{Proposition B2}, where \(|\det B|=57\) and \(\mathbf1^\top B^{-1}\mathbf1=157/57\). The two finite rank calculations remain independent targeted checks which do not assume the classification. \(\square\)
 
 \section{5. Direct finite checks without determinant tables}\label{direct-finite-checks-without-determinant-tables}
 
@@ -255,13 +255,13 @@ g++ -std=c++17 -O3 judgment/nine.cpp -o nine-check
 ./nine-check
 \end{verbatim}
 
-The first seven rows of output give \(k,m,d\), the two partition counts and the numbers attaining ranks \(0\) through \(k-1\) after the subset-count screen. The last row starts directly with the two partition counts, followed by counts for ranks 0 through 8. All counters and comparisons are integral.
+The first seven \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/calibration/evidence/jb_small.txt}{rows of output} give \(k,m,d\), the two partition counts and the numbers attaining ranks \(0\) through \(k-1\) after the subset-count screen. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/calibration/evidence/jb_nine.txt}{last row} starts directly with the two partition counts, followed by counts for ranks 0 through 8. All counters and comparisons are integral.
 
 \section{Scope of the result}\label{scope-of-the-result}
 
 The value above is an instance of a sparse commitment in a finite zero-sum game. \href{https://arxiv.org/abs/2412.14337v1}{Afiouni, Černý and Ling, Proposition 2}, \href{https://doi.org/10.1609/aaai.v39i13.33474}{AAAI 2025}, already show that diminishing returns to the support limit fail in general. Their Proposition 4 distinguishes a support limit from uniform mixing with repetitions. The contribution here is an exact frontier with these features in a restricted assignment problem. On the sampling side \href{https://arxiv.org/abs/2607.26544v1}{Hasler, Eustache and Tillé, Section 3.2, Definition 2} use minimum support to mean that no \textbf{proper subset of the existing support} realizes the same inclusion probabilities. They discuss \href{https://doi.org/10.1016/j.csda.2007.04.011}{Pea, Qualité and Tillé} in those terms. Our count minimizes the number of distinct plans globally over all designs meeting the requirements, including entirely different lists of plans. With \(471\) units and \(171\) selections, systematic sampling with equal inclusion probabilities has \(157\) distinct equally weighted samples. A different family of ten samples, with unequal probabilities, is globally smallest here even after imposing the seven other quotas. There is no conflict with support minimality under deletion.
 
-The equal-weight analysis determines the best guarantee for every positive list length, including repetitions. There the label-3 bound can be strictly too low. At ten equal entries the best score counting just that label is 57 versus 58.4 for the full guarantee.
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/calibration/uniform.pdf}{equal-weight analysis} determines the best guarantee for every positive list length, including repetitions. There the label-3 bound can be strictly too low. At ten equal entries the best score counting just that label is 57 versus 58.4 for the full guarantee.
 
 The specific thresholds in (S1) rely on the actual offer cuts. On a new panel, several cuts may bind at once, or some of the above masks may have no allowed completion. The rank test is a necessary condition for a better policy. It would not by itself certify an attainable improvement on such a panel.
 

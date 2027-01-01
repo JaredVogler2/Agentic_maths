@@ -90,7 +90,7 @@ In one example a policy with two inventory constraints has worst-case cost \(9/1
 
 \section{An extremal law}\label{an-extremal-law}
 
-Keep the model of Theorem A. Fix \(B>0\), \(\mu\in[0,B]\), a reference law \(Q\) on \([0,B]\) and a radius \(\epsilon\ge|\mu-\mu_Q|\). Let \(\mathcal P\) consist of laws \(P\) on this interval of mean \(\mu\) with \(W_1(P,Q)\le\epsilon\). Nature may use any process whose conditional law given past demands belongs to \(\mathcal P\) at each date. Denote the collection of these processes by \(\mathcal D\). In particular the conditional means are fixed, even though the shape of the law may vary predictably. This differs from imposing the restriction on one-date histograms alone.
+Keep the model of \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/robust.pdf}{Theorem A}. Fix \(B>0\), \(\mu\in[0,B]\), a reference law \(Q\) on \([0,B]\) and a radius \(\epsilon\ge|\mu-\mu_Q|\). Let \(\mathcal P\) consist of laws \(P\) on this interval of mean \(\mu\) with \(W_1(P,Q)\le\epsilon\). Nature may use any process whose conditional law given past demands belongs to \(\mathcal P\) at each date. Denote the collection of these processes by \(\mathcal D\). In particular the conditional means are fixed, even though the shape of the law may vary predictably. This differs from imposing the restriction on one-date histograms alone.
 
 For a law \(P\) let \(A_P(u)=\int_0^u F_P^{-1}(t)\,dt\) be its integrated quantile on \(0\le u\le1\), with \(F_P\) denoting its distribution function in this paragraph. Set \(d=(\epsilon+\mu_Q-\mu)/2\). Define \(R\) by the integrated quantile \[
  A_R(u)=\max\{0,\ A_Q(u)-d,\ \mu-B(1-u)\}. \tag{M1}
@@ -112,7 +112,7 @@ For instance with \(B=1\), \(\mu=1/2\), point forecast \(Q=\delta_{1/2}\) and \(
 
 Indeed, independent \(R\) supplies the lower bound. At every date the upper endpoint of the conditional comparison in Theorem A relative to \(R\) is zero by the lemma. This gives the upper bounds. The same argument applies under a smaller ambiguity set whenever it contains independent \(R\) and the other conditional laws are smaller in convex order. In particular the value is unchanged when restricting to a single unknown independent demand law in \(\mathcal P\).
 
-For a finite approximation, apply the grid algorithm with a positive grid approximation \(\widehat R\) of \(R\) in place of its fitted law. The worst average cost is at most \[
+For a finite approximation, apply \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/learning.pdf}{the grid algorithm} with a positive grid approximation \(\widehat R\) of \(R\) in place of its fitted law. The worst average cost is at most \[
  O(R)+\Lambda\omega(R,\widehat R)+(1-\beta)(p+hL)NB.
 \] The discounted Bellman expression in a demand is convex, as in the proof of (A2). Thus each conditional expectation in the upper bound (L5) is bounded by the one under \(R\). Rounding \(R\) to a nearest grid point and mixing in weight \(\lambda>0\) of the uniform grid law gives \(\omega(R,\widehat R)\le B/(2K)+\lambda B\). The fixed mean assumption in (M1) matters. No saddle point is asserted here for a Wasserstein ball with unrestricted mean.
 
@@ -136,9 +136,9 @@ Define \[
  \mathbb E[g(x,D)+b(s')]-b(s)-9/10
  &=\tfrac15 |z-q^*(s)|+\tfrac25(1-S-z)^++(u-1)^+ .
  \end{aligned}\tag{M3}
-\] For direct verification the two possible next stocks are \(S,u\). Use \((q^*-z)^+=(1-u-z)^+\) and \((z-q^*)^+=(u+z-1)^+-(u-1)^+\). The exact coefficient check also verifies this identity.
+\] For direct verification the two possible next stocks are \(S,u\). Use \((q^*-z)^+=(1-u-z)^+\) and \((z-q^*)^+=(u+z-1)^+-(u-1)^+\). The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/scripts/minimax.py}{exact coefficient check} also verifies this identity.
 
-The nonnegative residual proves a lower bound of \(9/10\) by telescoping. For comparison with arbitrary policies one can first cap post-order position at three by deferral as in Theorem C, so the terminal bias is bounded. Under (M2), \(v\le1\) and \(S\le2\) are invariant. Indeed on this set \(q^*=1-u\), and the next position is at most \(S+1-u=1+\min(x,1)\). Every term on the right in (M3) vanishes. The function \(g(x,d)+b((x-d)^++v,z)\) is convex in \(d\). To see this write it as \(3(d-x)+4w+b(w+v,z)\) with \(w=(x-d)^+\). The last two terms together are convex and nondecreasing in \(w\) because the first-coordinate slopes of \(b\) are at least \(-6/5\). Under any allowed conditional law its expectation is bounded by the average at the two endpoints. This proves attainment and gives a direct verification of the minimax value independent of Theorem D.
+The nonnegative residual proves a lower bound of \(9/10\) by telescoping. For comparison with arbitrary policies one can first cap post-order position at three by deferral as in \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/learning.pdf}{Theorem C}, so the terminal bias is bounded. Under (M2), \(v\le1\) and \(S\le2\) are invariant. Indeed on this set \(q^*=1-u\), and the next position is at most \(S+1-u=1+\min(x,1)\). Every term on the right in (M3) vanishes. The function \(g(x,d)+b((x-d)^++v,z)\) is convex in \(d\). To see this write it as \(3(d-x)+4w+b(w+v,z)\) with \(w=(x-d)^+\). The last two terms together are convex and nondecreasing in \(w\) because the first-coordinate slopes of \(b\) are at least \(-6/5\). Under any allowed conditional law its expectation is bounded by the average at the two endpoints. This proves attainment and gives a direct verification of the minimax value independent of Theorem D.
 
 \subsection{The gap for scalar forecasts}\label{the-gap-for-scalar-forecasts}
 
@@ -205,6 +205,6 @@ At positions \(0,1,2,3\) the limiting expected sales per date are \(0,1/4,3/7,1/
 
 \section{Reproduction}\label{reproduction}
 
-The rational checks compare formal coefficients, test invariant states and endpoint inequalities, and compare (M1) with enumerated finite laws. See the check record and prior work. The lower bound on the gap is a certificate. It is not asserted to give the exact best PIL value.
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/scripts/minimax.py}{rational checks} compare formal coefficients, test invariant states and endpoint inequalities, and compare (M1) with enumerated finite laws. See the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/evidence/minimax.json}{check record} and \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/ROBUST_SOURCES.md}{prior work}. The lower bound on the gap is a certificate. It is not asserted to give the exact best PIL value.
 
 \end{document}

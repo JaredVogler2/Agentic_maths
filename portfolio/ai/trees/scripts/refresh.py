@@ -67,7 +67,7 @@ def subsets(train, m):
             yield x,mass
 
 
-def subset_means(train,test,m):
+def subset_means(train,test,m,distribution=None):
     # Score just the first 12 selected nodes for each method, using the same
     # deterministic rule as the full-calibration comparison. Scaling the product
     # objective by m^D makes all priorities integral.
@@ -109,6 +109,8 @@ def subset_means(train,test,m):
             v+=held[w]
             if j in BUDGETS:
                 scores[method,j]+=v*mass
+                if distribution is not None:
+                    distribution[method,j,v]+=mass
     assert total['joint']==total['product']==denom
     return ({k:F(v,denom*len(test)) for k,v in scores.items()},
             (groups,denom,sum(control.values())))

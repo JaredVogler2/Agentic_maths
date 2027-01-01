@@ -84,7 +84,7 @@
 \vspace{-3pt}
 {\color{Light}\rule{\textwidth}{0.5pt}\par}
 \vspace{-5pt}
-A planner may need a list of \(k\) equally likely entries, allowing repetitions. The planner still chooses among all available votes on a case, predicting every three-vote pattern at the exact human frequency on every entry. As in the unknown pairing game, the adversary commits before the draw. The distinction between a uniform list and a support limit matters. Here it also changes \textbf{which labels protect the value}.
+A planner may need a list of \(k\) equally likely entries, allowing repetitions. The planner still chooses among all available votes on a case, predicting every three-vote pattern at the exact human frequency on every entry. As in \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/calibration/blind.pdf}{the unknown pairing game}, the adversary commits before the draw. The distinction between a uniform list and a support limit matters. Here it also changes \textbf{which labels protect the value}.
 
 Use the November panel and write \(U_k\) for the best guaranteed expected number of complete matches with exactly \(k\) equally likely entries. Put \(171k=471f+r\) with integers \(0\le r<471\).
 
@@ -120,13 +120,13 @@ If unequal probabilities are allowed
 157 & \(10602/157\) & \(10602/157\) & \(10602/157\) \\
 \end{longtable}
 
-With ten entries the extra \(7/5\) matches cannot be explained by any one-label argument for pattern 3. A reservation of label 1 in strategically selected cases enforces them. Beyond the two exceptions in (U1), there is a strict gain over the focal-only value exactly when \(250<r<341\). Since \(r\) cycles through the 157 multiples of three in \([0,470]\), this occurs in 30 residues modulo 157. The last column uses the support theorem.
+With ten entries the extra \(7/5\) matches cannot be explained by any one-label argument for pattern 3. A reservation of label 1 in strategically selected cases enforces them. Beyond the two exceptions in (U1), there is a strict gain over the focal-only value exactly when \(250<r<341\). Since \(r\) cycles through the 157 multiples of three in \([0,470]\), this occurs in 30 residues modulo 157. The last column uses \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/calibration/support.pdf}{the support theorem}.
 
 \section{Upper bound by the labels actually used}\label{upper-bound-by-the-labels-actually-used}
 
 Work in integer units, before dividing by \(k\). As before, 12 cases lack pattern 3, 27 force it and 471 are optional. Write \(x_i\) for its count on optional case \(i\). These counts sum to \(171k\). Exactly 306 optional cases can also offer pattern 1. Let \(G\) be the subset where at least one of the \(k\) plans actually predicts 1, \(h=|G|\). The adversary puts human 3 on the 12 unavailable cases and on 186 optional cases. Of these 186, it suffices to require that at least \(h-250\) belong to \(G\).
 
-Indeed 312 positions remain. As in the complementary cut argument, all subsets of the other seven labels pass their avoidance cuts using the full offer sets, except possibly the singleton 1. If \(u\) cases of \(G\) have received human 3, at most \(h-u\) of the 312 remaining positions are unusable for 1 when avoiding all realized recommendations. For \(u\ge h-250\) this leaves at least 62, as needed.
+Indeed 312 positions remain. As in \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/calibration/support.pdf}{the complementary cut argument}, all subsets of the other seven labels pass their avoidance cuts using the full offer sets, except possibly the singleton 1. If \(u\) cases of \(G\) have received human 3, at most \(h-u\) of the 312 remaining positions are unusable for 1 when avoiding all realized recommendations. For \(u\ge h-250\) this leaves at least 62, as needed.
 
 Consequently a common threshold gives the focal upper bound if \(h\le250\). For any \(h\), counting only matches on pattern 3, the best possible integer upper bound is \[
  C_k=\max_{t\in\{0,\ldots,k\}}\min\{186t,171k-285t\}
@@ -152,7 +152,7 @@ There are 71 cases whose only offers are 1 and 3. Call the set of these cases \(
 
 \section{Constructions}\label{constructions}
 
-All feasibility claims below use integer cuts on the published offer counts. The checker and record specify all cases. Order the 510 cases by ascending offer mask as in the earlier assignment file.
+All feasibility claims below use integer cuts on the published offer counts. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/calibration/judgment/uniform.py}{checker} and \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/calibration/evidence/jb_uniform.json}{record} specify all cases. Order the 510 cases by ascending offer mask as in the earlier assignment file.
 
 \textbf{A cyclic focal construction.} Index the optional cases from \(i=0\) to 470. On entry \(j\) assign machine 3 there exactly when \[
  (57 i+57 j)\bmod157\ \ge 100 .
@@ -182,7 +182,7 @@ Here are the choices that attain the remaining cases \(250<r<341\), \(k\ne7\). I
 In each construction use the residual slot count \(c_i\) at case \(i\) after the reservations. The seven remaining supplies are \(k b_j-h{\bf1}\{j=1\}\) for \(j\ne3\). Their sum equals \(\sum_i c_i\). The checker verifies \(c_i\ge0\) and for each of the 127 nonempty sets \(B\) of those labels that \[
  \sum_{i:S_i\cap B\ne\varnothing} c_i
  \ \ge\ \sum_{j\in B}(k b_j-h{\bf1}\{j=1\}).
-\] Thus an integer flow completes the table. Decompose it into \(k\) full plans by the assignment argument in the game analysis. Equation (U3) gives the claimed value in each case. The checker also supplies alternative balanced counts for lengths which need no reservation.
+\] Thus an integer flow completes the table. Decompose it into \(k\) full plans by the assignment argument in \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/calibration/blind.pdf}{the game analysis}. Equation (U3) gives the claimed value in each case. The checker also supplies alternative balanced counts for lengths which need no reservation.
 
 Finally \(f\) increases by 57 and \(r\) is unchanged on adding 157 to \(k\). For \(k\ge11\) the proposed integer guarantee therefore increases by \(186\cdot57=10602\). Concatenate the 157-entry optimal list to any attaining list of that smaller length. Each list's guaranteed sum holds against the same adversary, so the increases are achieved. By induction from lengths through 167 this covers every positive integer. \(\square\)
 
@@ -194,7 +194,7 @@ At ten tickets the best possible guarantee counting only pattern 3 is 57. The co
 
 \section{Replay}\label{replay}
 
-Run these commands from the study directory. The first uses the Python standard library. It checks against the exact record. The second uses SciPy and NumPy to fill the tables by integer flow and independently minimize agreement over full human assignments. It checks 174 lengths including all lengths through 167. See the separate results for the assignment minima. We used SciPy 1.17.0 and NumPy 2.3.5.
+Run these commands from the study directory. The first uses the Python standard library. It checks against \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/calibration/evidence/jb_uniform.json}{the exact record}. The second uses SciPy and NumPy to fill the tables by integer flow and independently minimize agreement over full human assignments. It checks 174 lengths including all lengths through 167. See the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/calibration/evidence/jb_uniform_check.txt}{separate results} for the assignment minima. We used SciPy 1.17.0 and NumPy 2.3.5.
 
 \begin{verbatim}
 python3 -B judgment/uniform.py

@@ -4,9 +4,9 @@
 
 ## Claim for review
 
-How much delay can a scheduler incur by refusing all repeated work when it retains only the last request path?
+How much delay can a scheduler incur by refusing repeated work? How does the answer change when a server can retain several prefixes?
 
-The sharp worst ratio grows as 0.1835 times n and is computable from at most three integer triples. At equal depths the worst ratio divided by the square root of n has a sharp limit of about 0.1754765351. Any fixed positive extra-work allowance bounds the ratio.
+With one path, the sharp worst ratio grows as 0.1835 times n. Two path handles still allow linear growth. Enough token memory for two longest paths, with shared prefixes counted once, gives square-root growth.
 
 **Example.** Seven leaves split into groups of 4, 2 and 1 give total delay 210,032 at minimum work versus 110,039 unrestricted. The ratio 1.908705 approaches the sharp value 21/11 as the long tails grow.
 
@@ -16,7 +16,7 @@ The 2026 Harvard Madsys release supplies two prefix traces. The primary experime
 
 Checks cover 215,307 partitions through size 40, 20 exact polynomial coefficients and 20,772 cut comparisons after pruning. Across 105,420 groups of eight in two 2026 traces, allowing 1% extra work cuts the number with a latency penalty from 21,880 to 2,433.
 
-This is a serial offline cost model with one retained path. The traces supply shapes. Actual queueing, multiple resident paths, decoding and device latency could change the operational effect.
+These are serial offline costs. The traces supply request shapes. Hardware timing, page boundaries, queueing and simultaneous decoding can change the effect.
 
 **Verification boundary.** The offline checks start from supplied derived observations. Reconstructing them from the upstream releases is a separate operation. The [study guide](README.md) and [sources](SOURCES.md) specify the inputs and available controls.
 
@@ -41,8 +41,8 @@ The [manuscript](paper.md) and [editable LaTeX](paper.tex) accompany the PDF. To
 
 ## Open research questions
 
-1. **Try to disprove the result.** Check the three-triple reduction and the limiting coefficient for equal path lengths. Compare the exact solution with the exchange rule where local improvement stops early.
+1. **Try to disprove the result.** Verify the exchange argument for constant height. Compare two path handles with storage for two longest paths, including a case where more memory creates a new conflict.
 2. **Check the contribution.** Read the [source ledger](SOURCES.md) and seek overlapping statements, assumptions or counterexamples in revisions and unpublished manuscripts. The literature screen was selective.
-3. **Develop the next test.** Hold a ready set and cache capacity fixed on a replay server. Measure completion time, tail latency and prefill work under three work allowances. Analyze arrivals separately.
+3. **Develop the next test.** Replay the memory rules on an inference server with fixed page sizes, explicit eviction and an unchanged ready set. Measure tail latency separately.
 
 [Research origin and AI use](AI_USE.md) · [Citation metadata](CITATION.cff) · [Series evidence guide](https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/EVIDENCE.md)

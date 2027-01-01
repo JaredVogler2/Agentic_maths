@@ -84,7 +84,7 @@
 \vspace{-3pt}
 {\color{Light}\rule{\textwidth}{0.5pt}\par}
 \vspace{-5pt}
-Suppose a service releases its success count within each request class and a separate file of its quality or workload records. Which conclusions still hold without knowing which records belong to the successful requests? A scalar burden lets us put successes on the least favorable rows once for all decreasing credit rules, as in the voice analysis. Two incomparable burdens already defeat that argument. We give a different reason that optimizing the gate and finding the least favorable linkage can still commute. It also gives sharp limits on reusing a linkage for a whole sensitivity analysis.
+Suppose a service releases its success count within each request class and a separate file of its quality or workload records. Which conclusions still hold without knowing which records belong to the successful requests? A scalar burden lets us put successes on the least favorable rows once for all decreasing credit rules, as in \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/gates/voice.pdf}{the voice analysis}. Two incomparable burdens already defeat that argument. We give a different reason that optimizing the gate and finding the least favorable linkage can still commute. It also gives sharp limits on reusing a linkage for a whole sensitivity analysis.
 
 \section{A game with incomplete information}\label{a-game-with-incomplete-information}
 
@@ -198,7 +198,7 @@ For the sharper integer envelope, put \(t=\lfloor(S+2)/4\rfloor\), so \(S\le4t+1
 
 If exactly \(j\) blocks are fully matched, counting all forced unit blocks, the excess at zero is at least \(K-j\). At one it is at least \(C_j-j\) because the \(j\) chosen lengths sum to at least \(C_j\). These endpoint constraints force the stated pure value. For randomization write \(z'\) for the expected number fully matched. The endpoint lower bounds become \(K-z'\) and at least \(C_{z'}-z'\) by convexity, proving mixed attainment. Finally \(2t-1\) copies of 2, supplemented with \(S-(4t-2)\) ones when \(t\ge1\), have \(G=t-1/2\). The all-zero envelope when \(t=0\) is immediate. \(\square\)
 
-For example, one length-two block has \(G=1/2\) and requires regret one for any fixed completion. A single ordered burden with cell quotas instead permits \(R=0\) by the sorting argument in VOICE.md. The regret formula is a sharp upper envelope over panels with the specified spectrum. It does not predict the regret of every such panel.
+For example, one length-two block has \(G=1/2\) and requires regret one for any fixed completion. A single ordered burden with cell quotas instead permits \(R=0\) by the sorting argument in \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/gates/voice.pdf}{VOICE.md}. The regret formula is a sharp upper envelope over panels with the specified spectrum. It does not predict the regret of every such panel.
 
 \section{C. What can become computationally hard?}\label{c.-what-can-become-computationally-hard}
 
@@ -270,7 +270,7 @@ Greedily take the longest next group with \(Wb/4\le S\delta/m^2\). A singleton a
 
 For the lower bound put \(L=\lfloor 2S/(h(h+3))\rfloor\ge1\). Take \(L\) copies of each value \(2,\ldots,h+1\) and fill the remaining total with ones. In (D1) one can assume every selected index includes all ones, as adding them only improves its line. Test the endpoints \(1,0\) and the \(h-1\) prices \(2/(2a+1)\) for \(2\le a\le h\). The optimal numbers of included nonunit increments at these prices are exactly \(0,L,\ldots,hL\). Including or missing an incorrect nonunit increment costs at least \(1/(2h+1)\) at the corresponding test price. With \(h\) indices for \(h+1\) targets, one target has distance at least \(L/2\) from every chosen count. Thus \(E_h\ge L/(2(2h+1))\ge S/(24h^3)\), using \(L\ge S/(h(h+3))\). \(\square\)
 
-The sharp coefficient supplement improves (D2) by giving a finite formula within one unit of \(W_h(S)\) for \textbf{every} total. In the regime \(h\to\infty\) and \(S/h^3\to\infty\), the leading coefficient of \(S/h^3\) is about 1.48424. It also gives the best coefficient for a list of randomized choices, including examples of equality.
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/gates/lists.pdf}{sharp coefficient supplement} improves (D2) by giving a finite formula within one unit of \(W_h(S)\) for \textbf{every} total. In the regime \(h\to\infty\) and \(S/h^3\to\infty\), the leading coefficient of \(S/h^3\) is about 1.48424. It also gives the best coefficient for a list of randomized choices, including examples of equality.
 
 \section{Checks}\label{checks}
 
@@ -281,11 +281,11 @@ python -B scripts/quotas.py
 python -B scripts/lists.py
 \end{verbatim}
 
-The first check treats every nonempty family of fixed positive cardinality on one through five rows. Among 2,223 families, 492 pass exchange. For 162,046 combinations with antichain opponents, it compares completion deficiencies with direct enumeration of deterministic gates. All 1,731 exchange violations have the explicit fractional certificate showing a strict gap even with fractional gates. Separately it enumerates 10,000 two-cell panels on the two-bit square and compares all feasible grid rules with all success choices and pairings at five prices. Eighty panels need positive regret for a single completion.
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/gates/scripts/quotas.py}{first check} treats every nonempty family of fixed positive cardinality on one through five rows. Among 2,223 families, 492 pass exchange. For 162,046 combinations with antichain opponents, it compares completion deficiencies with direct enumeration of deterministic gates. All 1,731 exchange violations have the explicit fractional certificate showing a strict gap even with fractional gates. Separately it enumerates 10,000 two-cell panels on the two-bit square and compares all feasible grid rules with all success choices and pairings at five prices. Eighty panels need positive regret for a single completion.
 
-The same script checks the reductions on 1,099 graphs and 1,770 small formulas, including 66 unsatisfiable ones, and tests the dynamic program on 2,714 spectra with \(S\le20\). For the 195 spectra with \(S\le11\) it also enumerates actual completions in the tight blocks and compares the menus of distinct undominated outcomes with the dynamic program. The recorded results include exact small worst-case values. The computations are finite controls on the proofs.
+The same script checks the reductions on 1,099 graphs and 1,770 small formulas, including 66 unsatisfiable ones, and tests the dynamic program on 2,714 spectra with \(S\le20\). For the 195 spectra with \(S\le11\) it also enumerates actual completions in the tight blocks and compares the menus of distinct undominated outcomes with the dynamic program. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/gates/evidence/quotas.json}{recorded results} include exact small worst-case values. The computations are finite controls on the proofs.
 
-The December application verifies an example with separate records and multiple quality dimensions. It includes a single nested choice of successful rows that attains two entire curves at once.
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/gates/unlinked.pdf}{December application} verifies an example with separate records and multiple quality dimensions. It includes a single nested choice of successful rows that attains two entire curves at once.
 
 \section{Relation to prior work}\label{relation-to-prior-work}
 

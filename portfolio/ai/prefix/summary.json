@@ -1,9 +1,9 @@
 {
   "topic": "Prefix scheduling",
-  "question": "How much delay can a scheduler incur by refusing all repeated work when it retains only the last request path?",
-  "claim": "The sharp worst ratio grows as 0.1835 times n and is computable from at most three integer triples. At equal depths the worst ratio divided by the square root of n has a sharp limit of about 0.1754765351. Any fixed positive extra-work allowance bounds the ratio.",
+  "question": "How much delay can a scheduler incur by refusing repeated work? How does the answer change when a server can retain several prefixes?",
+  "claim": "With one path, the sharp worst ratio grows as 0.1835 times n. Two path handles still allow linear growth. Enough token memory for two longest paths, with shared prefixes counted once, gives square-root growth.",
   "example": "Seven leaves split into groups of 4, 2 and 1 give total delay 210,032 at minimum work versus 110,039 unrestricted. The ratio 1.908705 approaches the sharp value 21/11 as the long tails grow.",
   "evidence": "Checks cover 215,307 partitions through size 40, 20 exact polynomial coefficients and 20,772 cut comparisons after pruning. Across 105,420 groups of eight in two 2026 traces, allowing 1% extra work cuts the number with a latency penalty from 21,880 to 2,433.",
-  "limits": "This is a serial offline cost model with one retained path. The traces supply shapes. Actual queueing, multiple resident paths, decoding and device latency could change the operational effect.",
-  "review": "Check the unrestricted antichain reduction and the averaging step in the equal-height proof. Can the finite equal-height optimum also be characterized?"
+  "limits": "These are serial offline costs. The traces supply request shapes. Hardware timing, page boundaries, queueing and simultaneous decoding can change the effect.",
+  "review": "Check the equal-height complexity change when token memory rises by a fixed fraction. At 1% more memory, 17 of the same trace groups acquired a penalty."
 }

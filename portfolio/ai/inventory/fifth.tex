@@ -98,7 +98,7 @@ Fit independent future demand by sampling uniformly from a short list of nonnega
 
 For example, take the four values \(0,1,1,6\). They make the constant order 1 cheaper than every fixed projection target at lead two. If the fifth observation equals 2, the feasible target \(31/16\) already makes projection cheaper than every constant order. Its cost is at most 3.120428 and the best constant costs at least 3.121761. The extra observation changes the \emph{empirical weights and the fitted policy}, with the penalty held fixed.
 
-This question arose in a check of reported sales. The original three-point law is from \href{https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7442398}{Yuan, Guan and Jiang, Section 6}. Their benchmark uses a different penalty. The universal statement about a fifth observation was developed \textbf{after} seeing the data. Its validity rests on deterministic inequalities for all possible fifth values, independent of how those data were collected.
+This question arose in a \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/sales.pdf}{check of reported sales}. The original three-point law is from \href{https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7442398}{Yuan, Guan and Jiang, Section 6}. Their benchmark uses a different penalty. The universal statement about a fifth observation was developed \textbf{after} seeing the data. Its validity rests on deterministic inequalities for all possible fifth values, independent of how those data were collected.
 
 \section{1. A shape property of the projection policy}\label{a-shape-property-of-the-projection-policy}
 
@@ -106,15 +106,15 @@ Let \(D=(D_i)\) be a nonnegative demand vector with fixed probabilities on its l
  T_i(s,U,D)=\big((x-D_i)^++v,\ U-F_D(s)\big).
 \] At \(L=1\) the only coordinate is \((x-D_i)^++U-F_D(x)\). For larger leads shift the intervening orders one step forward.
 
-Write \(C_L(D,U)\) for long-run expected average cost from empty. By the finite-window argument, if \(H_L(D,U)\) is the limiting mean forecast, then for holding cost \(h\) and penalty \(p\) \[
+Write \(C_L(D,U)\) for long-run expected average cost from empty. By the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/position.pdf}{finite-window argument}, if \(H_L(D,U)\) is the limiting mean forecast, then for holding cost \(h\) and penalty \(p\) \[
  C_L(D,U)=p(\mu-U)+(h+p)H_L(D,U).
 \]
 
-\textbf{Lemma 16a.} With fixed label probabilities, \(C_L(D,U)\) is jointly convex in the nonnegative atom values and target. It is positively homogeneous. Both properties hold after minimizing over the target. In particular, for two items with the same lead and costs and with independent draws over time, but arbitrary same-period dependence, \[
+\textbf{Lemma 16a.} With fixed label probabilities, \(C_L(D,U)\) is jointly convex in the nonnegative atom values and target. It is positively homogeneous. Both properties hold after minimizing over the target. In particular, for two items with the same lead and costs whose demand pairs are independent and identically distributed over time with arbitrary dependence within each pair, \[
  \min_U C_L(D+E,U)\le \min_U C_L(D,U)+\min_U C_L(E,U).
-\] Here \(D,E\) use a common list of joint outcomes. The two items must be completely interchangeable in the pooled system. There is no claim about the size of the benefit.
+\] Here \(D,E\) use a common list of joint outcomes. Compare van Jaarsveld and Arts, \href{https://arxiv.org/abs/2101.07519v4}{Lemma 9 and Theorem 5}, for convexity with a fixed demand law. The two items must be completely interchangeable in the pooled system. There is no claim about the size of the benefit.
 
-\emph{Proof.} Fix a label string and let \(A_n\) be the sum of forecasts at the next \(n\) placements. Use the signed auxiliary recursion of inequality (P1) and write \(\sigma\) for the maximum suffix sum of a vector, including the empty suffix. For fixed \(D,U\), (P1) bounds the increase in \(A_n\) under a change of initial state by \(\sigma\) of that change. This comparison is pathwise.
+\emph{Proof.} Fix a label string and let \(A_n\) be the sum of forecasts at the next \(n\) placements. Use the signed auxiliary recursion of \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/position.pdf}{inequality (P1)} and write \(\sigma\) for the maximum suffix sum of a vector, including the empty suffix. For fixed \(D,U\), (P1) bounds the increase in \(A_n\) under a change of initial state by \(\sigma\) of that change. This comparison is pathwise.
 
 We show joint convexity of \(A_n\) in \((s,U,D)\) on each fixed string by induction from \(A_0=0\). The forecast \(F_D(s)\) is jointly convex in \((s,D)\) by the suffix representation using fixed probabilities. Consider a convex combination of two triples. Let \(b\ge0\) be the average of their forecasts minus the forecast at the combination. Compare the successor at the combination to the combination of the two successors for the same first label. In the stock update, convexity of the positive part can only decrease the former. The new order increases by exactly \(b\), and the other updates are affine. Even when stock and the new order share a coordinate, the maximum suffix sum of this difference is at most \(b\).
 
@@ -130,7 +130,7 @@ No parameter below \(c\) improves the shifted optimum. With a constant order bel
 
 \section{2. Reduction to a single real coordinate}\label{reduction-to-a-single-real-coordinate}
 
-Scale the law \(0,1/2,3\) with probabilities \(1/4,1/2,1/4\) by \(2d\), then add \(a\). The price bounds and Lemma 16b give the two four-observation claims. For the five-observation comparison use \[
+Scale the law \(0,1/2,3\) with probabilities \(1/4,1/2,1/4\) by \(2d\), then add \(a\). The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/price_turns.pdf}{price bounds} and Lemma 16b give the two four-observation claims. For the five-observation comparison use \[
  z=(y-a)/d,\qquad b(z)=\max(0,-z),\qquad
  D(z)=(0,1,1,6,z)+b(z)\mathbf1 ,
 \] with equal weight on the five labels. Multiplying \(D(z)\) by \(d\) and adding \(a-db(z)=\min(a,y)\) recovers the new list. It suffices to prove (T1) for \(D(z)\) in units of \(d\) and all real \(z\).
@@ -157,11 +157,11 @@ For each row take the indicated target at the \textbf{shifted} law \(D(z)\). The
 9 & 4 & 20 & 18 & \(-3.033393\) & \(-2.796654\) \\
 \end{longtable}
 
-Here is the upper certificate. Use the mean-preserving auxiliary rounding bound (P7). Round the next order in ticks to the two adjacent integers with its exact mean. This only increases expected cumulative forecast because the exact continuation forecast sum is convex in the initial state. Apply the rounding bound by induction over the remaining horizon. An auxiliary order may be negative. The unrounded system is the policy under test.
+Here is the upper certificate. Use the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/position.pdf}{mean-preserving auxiliary rounding bound (P7)}. Round the next order in ticks to the two adjacent integers with its exact mean. This only increases expected cumulative forecast because the exact continuation forecast sum is convex in the initial state. Apply the rounding bound by induction over the remaining horizon. An auxiliary order may be negative. The unrounded system is the policy under test.
 
 For each of the 14 targets we supply a closed finite set of tick states containing zero, and integers \(B_j\) on these states. Let \(f_j\) be the forecast in ticks, and \(p_{ji}\) the transition probabilities under the auxiliary lottery and the five labels. Use \(Q=2^{40}\) and compute \[
  R=\frac{1}{M}\max_j\left(f_j+\frac{\sum_i p_{ji}B_i-B_j}{Q}\right).
-\] Telescoping gives \(H_L(D(z),U)\le R\). Hence an adjusted upper bound is \((1+p)R-pU+pb(z)\). Every transition and inequality can be checked from the bias records without regenerating them. The generator starts the bias at zero, updates 45 times by adding the forecast to the expected next bias, and rounds in units \(1/Q\) of a tick. The number of steps and quality of the approximations affect tightness only. The bound uses the final exact residual.
+\] Telescoping gives \(H_L(D(z),U)\le R\). Hence an adjusted upper bound is \((1+p)R-pU+pb(z)\). Every transition and inequality can be checked from the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/evidence/fifth.json}{bias records} without regenerating them. The generator starts the bias at zero, updates 45 times by adding the forecast to the expected next bias, and rounds in units \(1/Q\) of a tick. The number of steps and quality of the approximations affect tightness only. The bound uses the final exact residual.
 
 \section{4. Eight lower bounds valid for all constant orders}\label{eight-lower-bounds-valid-for-all-constant-orders}
 
@@ -215,7 +215,7 @@ Each last-column value is obtained by taking the lower line minus the larger of 
 
 For \(z=9+x\) with \(x\ge0\), add \(x(0,0,0,0,1)\) to \(D(9)\). That additional demand vector costs \(px/5\) at target zero. Subadditivity from Lemma 16a shows the adjusted upper bound cannot increase, and the last lower line is constant.
 
-For \(z=-2-x\) with \(x\ge0\), add \(x(1,1,1,1,0)\) to \(D(-2)\). For the unit vector of these five outcomes use target \(1+L/5\). To verify its cost, start with stock one and \(L-1\) scheduled orders of one. In a system with \(L+1\) units available or on order just after each placement, demand at most one implies no shortages. More explicitly, stock before demand is \(L+1\) minus the preceding \(L\) demands, with prehistory set to ones. The stock plus pipeline before each placement is \(L+1\) minus the last demand. Forecasting \(L\) demands subtracts \(4L/5\) from this amount. The projected order therefore replaces the last demand, which verifies the invariant including the initial placement. Expected carry after the initial transient is \((L+1)/5\). By (P1) any finite initial displacement changes the forecast sum by a bounded amount, giving the same mean cost from empty.
+For \(z=-2-x\) with \(x\ge0\), add \(x(1,1,1,1,0)\) to \(D(-2)\). For the unit vector of these five outcomes use target \(1+L/5\). To verify its cost, start with stock one and \(L-1\) scheduled orders of one. In a system with \(L+1\) units available or on order just after each placement, demand at most one implies no shortages. More explicitly, stock before demand is \(L+1\) minus the preceding \(L\) demands, with prehistory set to ones. The stock plus pipeline before each placement is \(L+1\) minus the last demand. Each pending order is at most one. Before a new placement there are at least \(L\) units on hand or in the pipeline. For every \(1\le j\le L\), stock plus the first \(j-1\) scheduled receipts is therefore at least \(L-(L-j)=j\). This precludes a shortage on every forecast continuation. Forecasting \(L\) demands subtracts \(4L/5\) from this amount. The projected order therefore replaces the last demand, which verifies the invariant including the initial placement. Expected carry after the initial transient is \((L+1)/5\). By (P1) any finite initial displacement changes the forecast sum by a bounded amount, giving the same mean cost from empty.
 
 Subadditivity and the change in the common affine term now give an adjusted upper increase of at most \((3/5+p/5)x=1.1x\). The first lower line increases by more than \(1.175x\). Both ray comparisons follow from the finite endpoints. This completes the proof of Theorem 16. \(\square\)
 
@@ -228,7 +228,7 @@ python -B scripts/fifth.py
 python -B scripts/fifth_check.py
 \end{verbatim}
 
-The generator builds the graphs and uses coefficients of powers of a polynomial for the lower bounds. The second checker reconstructs the 256,539 walk states by extending words, builds the forecasts from maxima of suffix sums and checks all 2,846 bias inequalities, 28 finite endpoint comparisons and two unbounded rays. The sales tests also exercise translation and joint convexity on finite demand paths. The main replay includes both implementations.
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/scripts/fifth.py}{generator} builds the graphs and uses coefficients of powers of a polynomial for the lower bounds. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/scripts/fifth_check.py}{second checker} reconstructs the 256,539 walk states by extending words, builds the forecasts from maxima of suffix sums and checks all 2,846 bias inequalities, 28 finite endpoint comparisons and two unbounded rays. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/scripts/sales.py}{sales tests} also exercise translation and joint convexity on finite demand paths. The main replay includes both implementations.
 
 The computation was exploratory. Sample paths were used to suggest targets before constructing the rational certificates. Several sets of interpolation knots and cut choices were tried. Only feasible targets and inequalities, tested over the entire domain, enter the proof. The number 0.0013 is a certified margin. It may be possible to increase it.
 

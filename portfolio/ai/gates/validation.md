@@ -18,7 +18,7 @@ Independent checks cover 16 voice curves and 216 cell-level comparisons on share
 
 Requiring Generation too removes the guarantee on shared successes. Run conditions differ and October gives no Interaction guarantee. The third-attempt study shares 4,400 of the 5,700 scores here, including all 3,100 analyzed voice calls.
 
-Studies 17 and 18 share 1,300 text records and 3,100 voice scores. The 12,075 and 5,700 analyzed records give 13,375 distinct scores after subtracting the 4,400 in common. The studies address different questions on overlapping data.
+Studies 17 and 18 share 1,300 text records and 3,100 voice scores. The 13,783 and 5,700 audited records give 15,083 distinct scores after subtracting the 4,400 in common. Of these, 80 mobile scores only check a published aggregate. The studies address different questions on overlapping data.
 
 ## Reproduce the calculations
 

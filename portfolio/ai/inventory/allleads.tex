@@ -109,7 +109,7 @@ The precision in (A1) is a conservative sufficient choice, with no claim of a la
 
 \subsection{Locating the best constant}\label{locating-the-best-constant}
 
-Write \(H\) for mean stationary stock at a constant order as in Theorem 7. For \(2-\delta/4\le z\le 2+\delta/4\) we have \[
+Write \(H\) for mean stationary stock at a constant order as in \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/smooth.pdf}{Theorem 7}. For \(2-\delta/4\le z\le 2+\delta/4\) we have \[
 \mathbb E e^{0.1(z-D)}<0.06,\qquad
 \mathbb E e^{3.5(z-D)}<1,\qquad
 \mathbb E e^{4(z-D)}>1 .
@@ -159,7 +159,7 @@ Thus for \(L=1\), by inventory balance and optimality of \(r\) among constants, 
 
 \section{B. Long leads by a uniform residual bound}\label{b.-long-leads-by-a-uniform-residual-bound}
 
-Use the notation and two-copy transform \(M_L\) of Theorem 7 for the actual smoothed law. In addition to \(g_L=P^Lu-\alpha\) with \(\alpha=1/25\), use \[
+Use the notation and two-copy transform \(M_L\) of \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/smooth.pdf}{Theorem 7} for the actual smoothed law. In addition to \(g_L=P^Lu-\alpha\) with \(\alpha=1/25\), use \[
 G_L(b)=\mathbb E B_L^b-H(r),\quad Q_L=\mathbb E[(G_L(B)^+)^2]
 \] for the stationary constant-order stock \(B\), independent of the future increments \(X=r-D\). We prove for \(L\ge2\) that \[
 G_*=\frac{C_{\rm PIL}(U,L)-C_{\rm COP}(r,L)}{25}\ge10^{-6}Q_L.
@@ -260,11 +260,11 @@ a=d_t+G_L(B_{t-L})+\mathbb E[J_t-B_t\mid\mathcal F_{t-L}],\qquad t\ge L .
 \] The initial term vanishes by Cauchy--Schwarz. Off the band use \(Y_t\le b\), \(z_t\le2.01\), and \(\mathbb E[Z_t\mid\mathcal F_{t-L}]\le\mathbb E[B_t\mid B_{t-L}=b]\le b+H(r)\le b+1/3.5\). The omitted product is bounded in expectation by \[
 \mathbb E[B(B+2.5)\mathbf1_{\{B>6L\}}]
 \le128 e^{-20.4 L}<10^{-6}Q ,
-\] since \((b^2+2.5b)e^{-0.1b}\le400e^{-2}+25e^{-1}<64\). In total \(Q<(0.024+0.006+0.82+10^{-6})Q\), impossible by (A5). This proves (A4). Both (A3) and (A4) are uniform in \(U\). For fixed \(\delta\), the matched projection estimate gives \(Q_L\asymp M_L\) and the target \(r+H(r)\) gives an upper bound of order \(M_L\) on the optimized gap. Equation (S9) with \(\tau<\xi/2\) yields the stated order.
+\] since \((b^2+2.5b)e^{-0.1b}\le400e^{-2}+25e^{-1}<64\). In total \(Q<(0.024+0.006+0.82+10^{-6})Q\), impossible by (A5). This proves (A4). Both (A3) and (A4) are uniform in \(U\). For fixed \(\delta\), the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/variation.pdf}{matched projection estimate} gives \(Q_L\asymp M_L\) and the target \(r+H(r)\) gives an upper bound of order \(M_L\) on the optimized gap. Equation (S9) with \(\tau<\xi/2\) yields the stated order.
 
 \section{Checks and interpretation}\label{checks-and-interpretation}
 
-The exact audit evaluates the numerical inequalities behind both lead ranges with fractions. It bounds exponentials by a positive Taylor sum and geometric tail, using reciprocals for negative arguments. It separately checks the reflected inequalities under perturbation, including changes small enough to disappear under ordinary rounding. A three-atom proxy separately checks the weighted conditional inequality at 4,356 placements through five placement dates, over leads two and three, two forecast centers, three initial comparison stocks and three targets. The shortfall recursion is checked at 13,068 updates. Omitting the conditional shortfall term breaks 691 inequalities. The record includes the test counts. These are checks of individual bounds. They do not simulate policy rankings at tiny gaps.
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/scripts/allleads.py}{exact audit} evaluates the numerical inequalities behind both lead ranges with fractions. It bounds exponentials by a positive Taylor sum and geometric tail, using reciprocals for negative arguments. It separately checks the reflected inequalities under perturbation, including changes small enough to disappear under ordinary rounding. A three-atom proxy separately checks the weighted conditional inequality at 4,356 placements through five placement dates, over leads two and three, two forecast centers, three initial comparison stocks and three targets. The shortfall recursion is checked at 13,068 updates. Omitting the conditional shortfall term breaks 691 inequalities. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/evidence/allleads.json}{record} includes the test counts. These are checks of individual bounds. They do not simulate policy rankings at tiny gaps.
 
 The construction is an existence result for one fully supported density. It excludes a universal dominance assertion even in this regularity class. It does not establish failure for unimodal, log-concave or empirically fitted demand. The comparison for exponential demand in the preceding supplement illustrates why the direction matters.
 

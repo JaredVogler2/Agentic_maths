@@ -88,6 +88,8 @@
 
 A maintenance team inspects the lowest fifth of predicted remaining lives, rounding capacity up. How many urgent engines can be missed while reproducing a published accuracy report? For five predictors on NASA's four simulated C-MAPSS cohorts, 52 of 510 predictor--engine cases with at most 15 cycles left were missed. If each forecast list can be paired with targets separately, the sharp maximum is 488 if both RMSE and a mean exponential score may improve, 487 if both must match to three decimals, and 52 if they must match as exact real numbers. Releasing true-life histograms by forecast quartile cuts the three-decimal maximum to 192. If five forecasts on the same engine must share a life, the set of totals under the two score ceilings is exactly 11 through 401. Quartile histograms narrow it to 27 through 99. Even two linked models with identical inspection sets yield an NP-complete decision under RMSE ceilings. A rearrangement minimizes every common convex loss sum for any required omission count. We combine it with assignment bounds and an exact score identification test. The uniqueness under exact equality is specific to the fitted forecasts. On the same cohorts, two deliberately constructed assignments match the forecast and signed-error distributions, have zero bias and identical correlations above 0.91, yet one misses every urgent engine and the other misses none.
 
+A second application uses 5,045 operating truck histories with simulated cutoffs. Two queues each reach six of 60 urgent cases in 253 slots. Even preserving the fitted confusion matrix and improving every checkpoint loss still permits reaching any number from zero to 37.
+
 \section{A service question about remaining useful life}\label{a-service-question-about-remaining-useful-life}
 
 Suppose there are five units with true remaining lives \((15,16,17,30,40)\), one inspection slot and an urgency threshold of 15 cycles. Compare two sets of forecasts in that same unit order,
@@ -440,6 +442,18 @@ With quartiles
 \end{longtable}
 
 Each cell sums separate cohort and predictor optimizations. A different reassignment may be required for each capacity and horizon. The table does not claim one forecast assignment achieves all those maxima at once.
+
+\section{A separate application to real truck histories}\label{a-separate-application-to-real-truck-histories}
+
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/triage/scania.pdf}{Scania Component X study} changes both the source and the task. It uses ordinal warning grades, an asymmetric benchmark cost and two capacity-limited orderings of a common set of alerts. Each assessment consumes one slot. Test histories were randomly truncated and the most urgent class is the last six time units before a recorded repair. The data support a retrospective benchmark calculation on individual trucks. They do not identify avoided failures or the value of intervening.
+
+The fit issues 2,234 alerts on 5,045 test trucks. Of the 60 urgent trucks, 23 have no alert. Of the remaining 37, either ordering reaches just six in the first 253 slots. The two sets of 253 share 242 members.
+
+Keep the ordinary confusion matrix, issued grades and both orders. Hold the loss at or below its measured value on each order at each half percentage point of the fleet through 20\% staffing, giving 80 inequalities. Let \((g,u)\) count urgent cases among the first 253 under each order. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/triage/scania_scores.pdf}{joint calculation} gives the exact set \[
+ 0\le g,u\le37,\qquad |g-u|\le11,\qquad g,u\text{ integers}.
+\] All 742 pairs admit strict improvement in all 80 inequalities with a single assignment of true classes to trucks for each pair. If instead one requires all 80 mean losses to match hypothetical three-decimal reports, every observed urgent count at these checkpoints is identified. This depends on the numbers reported. Other exact loss curves with this matrix and these orderings can conceal a 16-truck difference at every checkpoint.
+
+A different \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/triage/scania_design.pdf}{design problem} holds the nominal counts fixed and allows extra cumulative counts without loss reports. In the single alert grade of the fitted model, seven well-chosen counts suffice to guarantee average ambiguity of at most five trucks over capacities one through 1,009 on a list. Guaranteeing the same width at every capacity requires 92 reports. Neither the benchmark nor the guarantee assumes that workshop staffing is known when scores are reported.
 
 \section{Verification and interpretation}\label{verification-and-interpretation}
 

@@ -13,7 +13,7 @@ The candidate contribution is a strict, optimized finite-lead separation, a two-
 
 The search used SciSpace for discovery and OpenAlex citation and keyword records, with published identifiers checked against Crossref for the journal articles. Priority remains unverified, especially for recent working papers and differently named projection policies.
 
-The [worked instance](quickcheck.py) and [general checks](scripts/certificates.py) are constructed mathematical inputs. The [independent polygons](scripts/polygons.py) and [long-lead bounds](scripts/pipeline.py) and [fixed-law checks](scripts/fixed.py) generate the remaining [evidence](evidence/results.json). No third-party datasets, empirical retail estimates, copied code or research-paper files are redistributed. Numerical parameter exploration informed the choice of examples. The proofs and rational checks are independent of that search procedure.
+The [worked instance](quickcheck.py) and [general checks](scripts/certificates.py) are constructed mathematical inputs. The [independent polygons](scripts/polygons.py) and [long-lead bounds](scripts/pipeline.py) and [fixed-law checks](scripts/fixed.py) generate the remaining [evidence](evidence/results.json). Those examples redistribute no third-party datasets, empirical retail estimates, copied code or research-paper files. The sales study separately redistributes selected public-domain county fields with provenance. Numerical parameter exploration informed the choice of examples. The proofs and rational checks are independent of that search procedure.
 
 ## Distinguishing the three rates
 
@@ -65,3 +65,18 @@ Theorems 13 and 14 use the **same** three-point law as [Yuan, Guan and Jiang, Se
 Theorem 15 uses the one-dimensional [Wasserstein formula](https://doi.org/10.1137/1118101) and the empirical-law corollary uses [Massart's DKW bound](https://doi.org/10.1214/aop/1176990746). Related searches on unknown demand, projected inventory, misspecification and simulation optimization are incomplete. [Closing the Gap](https://doi.org/10.2139/ssrn.2922820) considers learning with censored demand, a different information model. [Liu et al., SabreAgent, September 2026](https://arxiv.org/abs/2609.19760v2), use a language model at design time. Their positive-lead rule values shortfall with a clearance approximation. The uniform guarantee here is for a fixed projected inventory **level** policy, without a cap or moving parameters. It does not validate a language model, that benchmark or their algorithm.
 
 All price, state and forecast examples use constructed mathematical inputs, published parameters or finite synthetic cases. They do not require a retail transaction file. The directed transport bound, two-switch proof and approximation estimates are proposals for review. Priority remains open.
+
+
+## Costs under a refitted forecast
+
+[Price sensitivity](FIFTH_PRICE.md) and [conditional service costs](FIFTH_SERVICE.md) were investigated after the posted screen. Only the former reuses the county rows. Both are mathematical analyses of specified laws. Compare [Besbes and Mouchtaki, Section 3.2.2](https://arxiv.org/abs/2107.02742v3) on how adding observations can increase out-of-sample regret in the single-period newsvendor. The proposed conditional comparison uses positive lead time and every possible fifth value. It even allows the projection target to be retuned after the forecast is frozen. The location of the penalty threshold and the service bounds require independent review. The general observation that more data can worsen a decision is established.
+
+## Training and observation
+
+The [binary comparison](BINARY.md) and [short list of targets](TARGETS.md) build on the matching convention used by Yuan, Guan and Jiang above. The three-point example in the paper is an upper bound on the minimum support size. The binary argument supplies the lower bound at a one-period lead.
+
+The [training curves](SAMPLE.md), [independent calculation](SAMPLE_AUDIT.md) and [tail comparison](SIZE.md) use generated inputs. Compare the newsvendor analysis of Besbes and Mouchtaki above. The policy here has a forecast and a projection target, and long-run cost after fitting depends on both. The price intervals were selected after exploration. No field data were used to estimate these learning effects.
+
+The [sales feedback screen](GRID_SOURCES.md) lists the literature behind the [local comparison](GRID.md), [stopping limit](STOPPING.md), and [order rounding calculation](LOTS.md). The latter uses a deliberately small finite decision problem. Its [exact checks](GRID_CHECKS.md) do not establish the asymptotic statements. Independent verification of those arguments and a wider novelty search are needed.
+
+[Further literature](FEEDBACK_SOURCES.md) distinguishes established results in occupation measures and Gaussian experiments from the proposed [inventory polygon](FEEDBACK.md), [lead-one characterization](ONE_GRID.md) and [successive](REFINEMENT.md) and [joint](JOINT_GRID.md) limits. [Independent numerical checks](FEEDBACK_TESTS.md) use constructed inputs, including exact Bellman comparisons. The proofs about information loss in the limits need separate mathematical review.

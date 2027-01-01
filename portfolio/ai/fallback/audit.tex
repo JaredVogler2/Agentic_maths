@@ -107,7 +107,11 @@ Three findings concern these recorded outcomes.
 
 All values are increments relative to stopping after the first two attempts. They are conditional on a finite replay. The submissions contain separate simulations. We have no observations of sequential retries, live detector errors or a working audit. The uncertainty sets, rates, prices and comparisons were chosen after inspecting the data. The exact constants below depend on this panel.
 
-!Worst expected incremental success units across 900 requests at a price of 1/4 per additional call. Panel A allows misses in two families. The dashed line announces the target of a perfect audit before misses are chosen. The solid lines keep it hidden. Panel B shows where allowing a second backup strictly improves the hidden optimum for two or three families. The two threshold boundaries are excluded.
+\begin{figure}
+\centering
+\includegraphics{figures/voice-audit.pdf}
+\caption{Worst expected incremental success units across 900 requests at a price of 1/4 per additional call. Panel A allows misses in two families. The dashed line announces the target of a perfect audit before misses are chosen. The solid lines keep it hidden. Panel B shows where allowing a second backup strictly improves the hidden optimum for two or three families. The two threshold boundaries are excluded.}
+\end{figure}
 
 \section{A change in which requests need a backup}\label{a-change-in-which-requests-need-a-backup}
 
@@ -283,7 +287,7 @@ V_k=V^1_k=\min\{a_k+s_k(1-\lambda)\beta B,\ b_k+2(1-\lambda)\beta B\}.
 
 For the second line, always include \(D_R\) and the first \(k-2\) of the \(U\) rows. Add \(D_H\) with probability \(2/5\) and \(U_{k-1}\) otherwise.
 
-Apply (1) with the intercept and slope of the corresponding line. For example, under the first attack with \(k=2\), expected remaining row count is 39, with 11 successes each for A, X and P. Auditing H can restore \(5\beta/2\) X hits in expectation. To verify all inequalities, at \(\beta=1\) loop over the 65 lists and 17 choices of target including none. For each list sum \(u_i\) on the table, subtract the expected sum on the indicated miss sets and add back the expected missed utility in the target. Check against the intercept plus the slope for an audit and against the intercept for none. The other 134 possible targets have zero eligible rows. Each comparison is affine in \(\lambda\), so the two price endpoints suffice. At \(\beta=0\) an audited list gives its unaudited comparison. Interpolation proves the inequalities for all \(\beta\). The replay checks both endpoints and \(1/4\) using enumeration and the subset recurrence.
+Apply (1) with the intercept and slope of the corresponding line. For example, under the first attack with \(k=2\), expected remaining row count is 39, with 11 successes each for A, X and P. Auditing H can restore \(5\beta/2\) X hits in expectation. To verify all inequalities, at \(\beta=1\) loop over the 65 lists and 17 choices of target including none. For each list sum \(u_i\) on the table, subtract the expected sum on the indicated miss sets and add back the expected missed utility in the target. Check against the intercept plus the slope for an audit and against the intercept for none. The other 134 possible targets have zero eligible rows. Each comparison is affine in \(\lambda\), so the two price endpoints suffice. At \(\beta=0\) an audited list gives its unaudited comparison. Interpolation proves the inequalities for all \(\beta\). The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/fallback/scripts/voice_audit.py}{replay} checks both endpoints and \(1/4\) using enumeration and the subset recurrence.
 
 \textbf{Attainment.} At zero budget choose one backup A, X or P with probabilities in this order \[
 \begin{aligned}
@@ -355,7 +359,7 @@ The two optima are \(112/55\) and \(17/8\), a gap of \(39/440\). For \(k=3\) the
 
 \section{Proof of Theorem 3 and the exact schedules}\label{proof-of-theorem-3-and-the-exact-schedules}
 
-Theorem 2 handles \(\beta\ge4/5\). Here is a finite certificate of the full value surfaces for the remaining sensitivities. The script also returns the policy for a specified budget. The formulas below are provided to make the computation reproducible without a solver.
+Theorem 2 handles \(\beta\ge4/5\). Here is a finite certificate of the full value surfaces for the remaining sensitivities. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/fallback/scripts/voice_audit.py}{script} also returns the policy for a specified budget. The formulas below are provided to make the computation reproducible without a solver.
 
 \subsection{Upper lines}\label{upper-lines}
 
@@ -532,11 +536,11 @@ python -B scripts/voice_audit.py --plan 2 3/5 1
 python -B scripts/voice_audit.py --plan 2 3/5 1 --one
 \end{verbatim}
 
-The planner takes \(k\), \(\beta\), \(B\) in this order. For \(\beta\ge4/5\) use \texttt{-\/-price} to vary \(\lambda\) inside Theorem 2's interval. The default price is \(1/4\). Recorded output accompanies the anonymous histogram and the source hashes in the script. The offline test includes both endpoint enumeration and a subset recurrence, family exclusions under all four earlier completions, 1,935 ordered-list checks on the extremal examples through five backups and direct comparisons of the returned schedules to Lemma 1.
+The planner takes \(k\), \(\beta\), \(B\) in this order. For \(\beta\ge4/5\) use \texttt{-\/-price} to vary \(\lambda\) inside Theorem 2's interval. The default price is \(1/4\). \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/fallback/evidence/voice_audit_results.txt}{Recorded output} accompanies the anonymous histogram and the source hashes in the script. The offline test includes both endpoint enumeration and a subset recurrence, family exclusions under all four earlier completions, 1,935 ordered-list checks on the extremal examples through five backups and direct comparisons of the returned schedules to Lemma 1.
 
-For a separate numerical retest, \texttt{-\/-lp-check} builds 256 sparse primal linear programs from surviving request sets, allowing both endpoints of each row's correction probability. It uses the optional dependencies. Both list limits agree with the certified planner within \(10^{-7}\), including probes on either side of the irrational cut points. These numerical checks are separate from the rational sign proofs. Use \texttt{-\/-plot\ audit-redrawn.pdf} with an unused filename to regenerate the figure.
+For a separate numerical retest, \texttt{-\/-lp-check} builds 256 sparse primal linear programs from surviving request sets, allowing both endpoints of each row's correction probability. It uses the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/fallback/requirements.txt}{optional dependencies}. Both list limits agree with the certified planner within \(10^{-7}\), including probes on either side of the irrational cut points. These numerical checks are separate from the rational sign proofs. Use \texttt{-\/-plot\ audit-redrawn.pdf} with an unused filename to regenerate the figure.
 
-Add \texttt{-\/-verify-sources} for in-memory verification of 21 public files totaling 3,548,888 bytes. Alternatively, \texttt{-\/-archive-dir\ PATH} points to the root of a local copy of the pinned benchmark repository. Both paths check the frame, bindings, trial matching, coverage and all 144 cell and eight system scores. The original four-agent histogram is recovered by projection. The source notes give package links and companion-study overlap. Credits for the derived aggregate go to Sierra Research and the submitting teams at Google, OpenAI, xAI, Avartha and Phonic. The MIT notice accompanies the data. No task text, audio, trajectories or submitter details are needed for the calculations.
+Add \texttt{-\/-verify-sources} for in-memory verification of 21 public files totaling 3,548,888 bytes. Alternatively, \texttt{-\/-archive-dir\ PATH} points to the root of a local copy of the pinned benchmark repository. Both paths check the frame, bindings, trial matching, coverage and all 144 cell and eight system scores. The original four-agent histogram is recovered by projection. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/fallback/SOURCES.md}{source notes} give package links and companion-study overlap. Credits for the derived aggregate go to Sierra Research and the submitting teams at Google, OpenAI, xAI, Avartha and Phonic. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/fallback/evidence/TAU2-LICENSE.txt}{MIT notice} accompanies the data. No task text, audio, trajectories or submitter details are needed for the calculations.
 
 The underlying voice setting follows S. Ray and coauthors' \href{https://arxiv.org/abs/2603.13686v1}{τ-Voice} and \href{https://arxiv.org/abs/2609.35820v1}{τ-Multilingual}. Several 2026 papers motivate distinguishing recoverability from deployable selection.
 

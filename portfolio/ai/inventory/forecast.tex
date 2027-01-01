@@ -90,7 +90,7 @@ A manager simulates a projected inventory policy with a fitted demand model, the
 
 Keep the timing and costs of the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/paper.pdf}{working paper}. Let \(Q\) be a fixed forecast law of finite positive mean on nonnegative demands. The policy always forecasts with independent draws from \(Q\). Given the state \(s_t\) just before demand, let \(F_Q(s_t)\) denote the expected carry just before the order placed now arrives, computed over \(L\) such draws. At any target \(U\ge0\) place \[
  q_{t+L}=U-F_Q(s_t).
-\] The system starts empty. By (P2) and (P3) of the state and target argument, for \textbf{every} nonnegative realized demand path the orders are nonnegative and the sum of the state coordinates is at most \(U+L\mu_Q\). This uses feasibility under \(Q\) and does not require correct forecasts.
+\] The system starts empty. By (P2) and (P3) of the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/position.pdf}{state and target argument}, for \textbf{every} nonnegative realized demand path the orders are nonnegative and the sum of the state coordinates is at most \(U+L\mu_Q\). This uses feasibility under \(Q\) and does not require correct forecasts.
 
 Write \(C_{P\mid Q}(U)\) for limsup expected average cost under true independent demand law \(P\) of finite mean and this policy. Write \(C_Q(U)=C_{Q\mid Q}(U)\). Let \(X\sim P\), \(Y\sim Q\) be the increasing quantile coupling, obtained by the two inverse distribution functions on one uniform draw. Put \[
  a=\mathbb E(X-Y)^+,\qquad b=\mathbb E(Y-X)^+.
@@ -169,6 +169,6 @@ Indeed (F2) holds pathwise before averaging with the actual sums of positive dif
 
 \section{Checks and limits}\label{checks-and-limits}
 
-The exact checks compare direct cost accounting with (F4), change demand and forecast inputs separately, and test correlated examples, deterministic equality and the discontinuity. See the saved counts. The proof permits real orders and the exact independent-demand forecast at every state. Rounding, censoring, changing parameters after deployment, a moving target or a different ordering rule require additional analysis. The sharp coefficient in (F1) does not establish sharpness of the statistical bound or of (F5).
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/scripts/forecast.py}{exact checks} compare direct cost accounting with (F4), change demand and forecast inputs separately, and test correlated examples, deterministic equality and the discontinuity. See the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/evidence/forecast.json}{saved counts}. The proof permits real orders and the exact independent-demand forecast at every state. Rounding, censoring, changing parameters after deployment, a moving target or a different ordering rule require additional analysis. The sharp coefficient in (F1) does not establish sharpness of the statistical bound or of (F5).
 
 \end{document}

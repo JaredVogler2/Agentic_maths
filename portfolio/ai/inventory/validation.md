@@ -4,19 +4,19 @@
 
 ## Claim for review
 
-Can a single new observation force a change in the cheaper ordering policy, regardless of its value?
+Can a fifth observation force a change of policy that looks cheaper in the fitted model and raises the actual ordering cost?
 
-With four observations of a specified shape and a two-period lead, constant ordering wins. Adding any nonnegative fifth value and refitting the empirical law makes projected inventory cheaper.
+With four specified observations and a two-period lead, constant ordering wins. Any fifth value makes projection cheaper in the refitted model. Under one true law, every possible fifth draw increases cost in service.
 
-**Example.** With values 0, 1, 1, 6 and costs 1 and 2.5, constant ordering saves over 0.027 per period. After any fifth value, projection saves over 0.0013. A separate result bounds errors from fitting the wrong model.
+**Example.** For 0, 1, 1, 6 and costs 1 and 2.5, take true probabilities 1/4, 1/2, 1/4 on 0, 1, 6. Given those starting counts, the conditional mean increase after refitting exceeds 5%.
 
 ## Evidence and scope
 
-A public Maryland sales panel illustrates a hypothetical model with independent demand and real orders. The proof covers every nonnegative fifth observation for the specified four values. Separate results compare fully adaptive ordering and projection, including the case of a fitted forecast.
+The June–September 2026 Maryland warehouse sales panel illustrates a particular four-observation event. The learning curves and order-grid results use constructed independent demand laws. Offline training on uncensored demand, online learning from sales and known-demand comparisons have different information assumptions.
 
-Two calculations check all 14 target certificates and eight intervals. The field screen used 118,899 rows. A second calculation using integer SQL tests matched the item codes and the November counts.
+A second calculation checked 9,998 states and 29,994 vertex and ray pairs. Twelve of 7,422 warehouse sales histories matched the pattern. Eleven fitted choices switch at 2.48 and all twelve at 2.50.
 
-Sales can be censored. The pattern was rare. The proof assumes independent draws from the equally weighted empirical law and real orders. No realized saving is inferred. The theorem followed the data check.
+The service cost comparison assumes independent uncensored demand and conditions on a specified event of probability 3/16. County sales may be censored. The analysis followed the data screen. No realized cost is inferred.
 
 ## Reproduce the calculations
 
@@ -39,8 +39,8 @@ The [manuscript](paper.md) and [editable LaTeX](paper.tex) accompany the PDF. To
 
 ## Open research questions
 
-1. **Try to disprove the result.** Recompute the lower supports and rounded upper bounds at the seven knots. Try to break the two unbounded ray arguments in Theorem 16.
+1. **Try to disprove the result.** Reconstruct the five-sample cost curve. In the censored model, challenge the rounding of cumulative orders and the assumption that arbitrarily small positive sales are observed exactly.
 2. **Check the contribution.** Read the [source ledger](SOURCES.md) and seek overlapping statements, assumptions or counterexamples in revisions and unpublished manuscripts. The literature screen was selective.
-3. **Develop the next test.** Compare the adaptive error bound under exponential demand with the question in Xin and Goldberg. Check the signed-order relaxation in the separate sensitivity analysis before relying on it.
+3. **Develop the next test.** Test nonzero minimum measurement precision, batch commitments and dependent demand. Compare the positive-lead proofs with recent censored-inventory results.
 
 [Research origin and AI use](AI_USE.md) · [Citation metadata](CITATION.cff) · [Series evidence guide](https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/EVIDENCE.md)

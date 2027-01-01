@@ -330,6 +330,17 @@ def main():
     print("Eight voice packages. 7,187 scored trials and 13 infrastructure errors.")
     print("Verified the extended full transcript including all audit schedules and sensitivity regions.")
     print(observed.rstrip().splitlines()[-1])
+    import mobile
+    import mobile_flow
+    import mobile_mismatch
+    import relabel
+    mobile.run()
+    mobile_flow.check()
+    for exercise, filename in ((mobile_mismatch, "mobile_mismatch.txt"), (relabel, "relabel.txt")):
+        computed = exercise.run()
+        assert computed == (CERT.parent / filename).read_text(encoding="ascii")
+        print("Verified", filename)
+        print(computed.splitlines()[-1])
     print("PASS. All calculations are exact rational checks on the frozen panels.")
 
 

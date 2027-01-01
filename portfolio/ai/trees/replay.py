@@ -56,6 +56,30 @@ def main():
     compare(HERE,"refresh.csv",rows,False)
     compare(HERE,"refresh.txt",report)
     compare(HERE,"refresh_check.txt",recheck_refresh.verify(HERE))
+    from scripts import all_ties,cross_family,chain_control,native_check
+    folder=HERE/'dory'
+    checked_flow.cache_clear()
+    print("Panel Dory 2.0 4B",flush=True)
+    records,hist,report=empirical.evaluate(folder)
+    compare(folder,"designs.csv",records,False)
+    compare(folder,"histograms.csv",hist,False)
+    compare(folder,"empirical.txt",report)
+    print(native_check.summary(folder),flush=True)
+    rows,report=all_ties.run(HERE)
+    compare(HERE,'all_ties.csv',rows,False)
+    compare(HERE,'all_ties.txt',report)
+    rows,report,fresh,detail=cross_family.run(HERE)
+    compare(HERE,'cross.csv',rows,False)
+    compare(HERE,'cross.txt',report)
+    compare(HERE,'cross_refresh.csv',fresh,False)
+    compare(HERE,'cross_refresh.txt',detail)
+    compare(HERE,'chain.txt',chain_control.run(HERE))
+    import json
+    from scripts import protection_test,tickets
+    for module,name in [(protection_test,'protection'),(tickets,'tickets')]:
+        result=module.run()
+        assert result==json.loads((HERE/(name+'.json')).read_text())
+        print('PASS',name,result.get('totals',result.get('menus')),flush=True)
     print("PASS: all offline replay results match.")
 
 

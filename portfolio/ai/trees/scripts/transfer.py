@@ -4,7 +4,7 @@ from fractions import Fraction as F
 from pathlib import Path
 import csv,io
 
-from .empirical import read,designs,marginals,TASKS,BUDGETS,shift
+from .empirical import source as rank_file,read,designs,marginals,TASKS,BUDGETS,shift
 from .design import empirical_value,checked_flow
 from .audit import full_lp
 from .siblings import readtree
@@ -16,7 +16,7 @@ def row_distance(x,y):
 
 
 def gather(root):
-    data=read(root/'qwen_ranks.csv')
+    data=read(rank_file(root))
     with (root/'designs.csv').open(encoding='utf-8') as f:
         records={(x['task'],x['training_half'],int(x['budget']),x['method']):x
                  for x in csv.DictReader(f) if x['training_half']!='unseen'}

@@ -6,13 +6,13 @@
 
 *Jared Vogler research program · AI-assisted working paper · 1 January 2027*
 
-Given the same error ceilings, keeping all five forecasts linked to each engine cuts the worst total from 488 to 401 missed cases. Full quartile histograms cut it to 99.
+In a 5,045-truck maintenance benchmark, a model flags 37 urgent trucks but the first 253 inspections include six. The same confusion matrix and 80 improved loss scores still allow every count from zero through 37.
 
-[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Linked forecast proof](linked.pdf) · [Second certificate](groups.pdf) · [Rank movement](displacement.pdf) · [Shared assignments](evidence/linked.json) · [Original-precision verification](evidence/precision-source.txt)
+[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Scania queue](scania.pdf) · [Score constraints](scania_scores.pdf) · [Reporting design](scania_design.pdf) · [Linked engines](linked.pdf) · [Certificates](groups.pdf) · [Rank movement](displacement.pdf) · [Full-precision verification](evidence/precision-source.txt)
 
 ## First questions for review
 
-Check the common row order, the FD002 subset certificate and the distinction between an upper limit and equality. Recompute the capacity rule for an independently selected fleet.
+Test the truck loss and label certificates. Check why equality and improvement differ. Which capacity-specific counts would the intended user have chosen before seeing outcomes?
 
 ## Study guide
 
@@ -33,6 +33,12 @@ The three-decimal rule is a hypothetical disclosure. Each of the 40 reassignment
 **Synthetic counterexample.** On the same NASA C-MAPSS cohorts, two deliberately constructed assignments have identical prediction and signed-error histograms. Both have zero bias and correlations above 0.91. One misses all 102 urgent engines and the other misses none. [The FD002 example](figures/coverage.pdf) shows where the lead changes when capacity varies with the service horizon. These are offline comparisons using known targets and simulated engines.
 
 Start with the [paper and precision appendix](paper.md), [source ledger](SOURCES.md), [offline transcript](evidence/replay.txt), [original-precision checks](evidence/precision-source.txt) and [machine-readable results](evidence/report.json).
+
+## A workshop with limited staffing
+
+[Scania Component X](SCANIA.md) supplies a separate check on real vehicle records. We model a hypothetical assessment queue on 5,045 test trucks whose histories were randomly truncated. The primary classifier alerted on 37 of 60 urgent cases. The first 253 assessments reach six. With the ordinary confusion matrix fixed, even improving **all 80** benchmark losses simultaneously allows any count from 0 to 37. Matching the actual losses to three decimals as a group identifies all the measured urgent counts on the fitted lists.
+
+The [score analysis](SCANIA_SCORES.md) explains why another exact loss curve with the same nominal matrix can still hide a 16-truck gap. The [reporting design](SCANIA_DESIGN.md) shows which extra counts a workshop could request when staffing varies. The benchmark uses a repair label. These results do not estimate the effect of intervening. See the [source, limitations and refit instructions](SCANIA_SOURCE.md).
 
 ## Offline verification
 

@@ -16,10 +16,17 @@ BUDGETS = (4,6,8,10,12)
 K,D = 2,6
 
 
+def source(folder):
+    return folder/("dory_ranks.csv" if folder.name=="dory" else "qwen_ranks.csv")
+
+
 def read(path):
     raw = Path(path).read_text(encoding="utf-8")
     digest = "88068cd3060cb8535ed89193e03594a29997f936834dda56d451df36655eef8a"
-    if Path(path).parent.name=="larger":
+    dory=Path(path).name=="dory_ranks.csv"
+    if dory:
+        digest = "e73f8fcc3f2bb2eb6422f0d97e0fa14f96abcf5b439da4e238c252866c83ba55"
+    elif Path(path).parent.name=="larger":
         digest = "120b2dc50407d44e1383a8c53c3c0ae7c8853370c3606ca7486309b133de11f6"
     assert hashlib.sha256(raw.encode()).hexdigest()==digest
     data = defaultdict(list)
@@ -29,9 +36,14 @@ def read(path):
             task = row["task"]
             assert task in TASKS and i==len(data[task])
             end = int(row["end_position"])
-            assert 0<=end<=D+1 and int(row["context_length"]) in (40,50)
+            assert 0<=end<=D+1
+            size=int(row["context_length"])
+            if dory:
+                assert size==(54 if task in TASKS[:2] else 44)
+            else:
+                assert size in (40,50)
             ranks = [int(row[f"rank_{t}"]) for t in range(1,D+1)]
-            assert all(1<=r<=248320 for r in ranks)
+            assert all(1<=r<=(131072 if dory else 248320) for r in ranks)
             # Rank 1 and rank 2 map to 0,1. The rest pool in the missing symbol.
             data[task].append(tuple(min(K,r-1) if t<=end else K
                                     for t,r in enumerate(ranks,1)))
@@ -71,7 +83,7 @@ def format_tree(tree):
 
 
 def evaluate(folder=HERE/"evidence"):
-    data = read(folder/"qwen_ranks.csv")
+    data = read(source(folder))
     report = io.StringIO()
     table = csv.writer(report,lineterminator="\n").writerow
     table(["task","training_half","budget","ideals","method","training_robust",

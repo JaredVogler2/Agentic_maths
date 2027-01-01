@@ -1,0 +1,233 @@
+% Editable working-paper edition. Compile twice with XeLaTeX, without shell escape.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[left=0.97in,right=0.97in,top=0.96in,bottom=0.96in,headheight=16pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Noto Serif}[Ligatures=TeX]
+\setsansfont{Noto Sans}[Ligatures=TeX]
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\setmathfont{Latin Modern Math}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{graphicx,adjustbox,xcolor}
+\usepackage{longtable,booktabs,array,calc,multirow}
+\usepackage{fancyhdr,lastpage,titlesec,needspace,enumitem}
+\usepackage{caption,placeins}
+\usepackage{xurl}
+\usepackage[unicode=true,breaklinks=true]{hyperref}
+\usepackage{bookmark}
+\usepackage{fvextra}
+\definecolor{Ink}{HTML}{172F42}
+\definecolor{Body}{HTML}{18232C}
+\definecolor{Note}{HTML}{4C6271}
+\definecolor{Accent}{HTML}{006961}
+\definecolor{Light}{HTML}{B3C8CD}
+\definecolor{Link}{HTML}{006475}
+\hypersetup{pdftitle={Finite-cache algorithms and checks},pdfauthor={Jared Vogler, research program lead},pdfsubject={AI-assisted working paper for independent review},colorlinks=true,urlcolor=Link,linkcolor=Link,citecolor=Link,bookmarksopen=true}
+\urlstyle{same}
+\providecommand{\tightlist}{\setlength{\itemsep}{1.3pt}\setlength{\parskip}{1pt}}
+\RenewDocumentEnvironment{verbatim}{}{\VerbatimEnvironment\begin{Verbatim}[fontsize=\footnotesize,breaklines]}{\end{Verbatim}}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>0.48\textheight 0.48\textheight\else\Gin@nat@height\fi}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\makeatother
+\captionsetup{labelfont={bf,sf,color=Accent},textfont={sf,small,color=Note},justification=raggedright,singlelinecheck=false}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt plus 0.8pt minus 0.7pt}
+\setlength{\emergencystretch}{2.6em}
+\setlength{\tabcolsep}{4.1pt}
+\setlength{\LTpre}{5pt}
+\setlength{\LTpost}{5pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.18}
+\AtBeginEnvironment{longtable}{\small\sffamily\color{Ink}\setlength{\parskip}{0pt}}
+\AtBeginEnvironment{figure}{\centering}
+\setlist{leftmargin=1.55em,itemsep=2.6pt,parsep=0pt,topsep=1pt}
+\setlist[itemize]{label=\textcolor{Accent}{\small\textbullet}}
+\setlist[enumerate]{font=\bfseries\sffamily\color{Accent}}
+\renewcommand{\baselinestretch}{1.055}
+\setcounter{secnumdepth}{-1}
+\titleformat{\section}{\sffamily\bfseries\color{Ink}\fontsize{14.2}{17.6}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{Accent}\fontsize{11.2}{14.2}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{Ink}\normalsize\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt plus 1pt minus 2pt}{3pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{1pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\postdisplaypenalty=300
+\allowdisplaybreaks[1]
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\microtext}{\sffamily\fontsize{8}{10}\selectfont}
+\fancyhead[L]{\microtext\bfseries\color{Accent}VOGLER\quad\textcolor{Light}{/}\quad\textcolor{Note}{Prefix scheduling}}
+\fancyhead[R]{\microtext\color{Note}WORKING PAPER \quad\textbf{\textcolor{Accent}{11}}}
+\fancyfoot[L]{\microtext\color{Note}\href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/ai/prefix}{Study files}\quad\textcolor{Light}{/}\quad\href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/prefix/validation.pdf}{Validation sheet}\quad\textcolor{Light}{/}\quad For independent review}
+\fancyfoot[R]{\microtext\color{Note}1 January 2027\qquad\textcolor{Ink}{\textbf{\thepage}}\enspace/\enspace\pageref*{LastPage}}
+\raggedbottom
+\begin{document}
+\color{Body}
+\pdfbookmark[0]{Finite-cache algorithms and checks}{paper}
+{\color{Accent}\rule{\textwidth}{1.3pt}\par}
+\vspace{2pt}
+{\sffamily\bfseries\color{Accent}\fontsize{9.1}{11.4}\selectfont\addfontfeatures{LetterSpace=6}TECHNICAL SUPPLEMENT \quad / \quad SCHEDULING AND INFERENCE\par}
+\vspace{1.2pt}
+{\sffamily\bfseries\fontsize{23}{27.5}\selectfont\raggedright\color{Ink}Finite-cache algorithms and checks\par}
+\vspace{2pt}
+{\sffamily\color{Note}\fontsize{9.1}{12.25}\selectfont
+\textbf{\textcolor{Ink}{Jared Vogler}} initiated this research program and directed the AI-assisted work. OpenAI Codex developed the draft analysis, tests and text. The findings need independent review.\par}
+\vspace{-3pt}
+{\color{Light}\rule{\textwidth}{0.5pt}\par}
+\vspace{-5pt}
+These tests use the definitions in \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/prefix/cache.pdf}{CACHE.md}, \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/prefix/equal_cache.pdf}{EQUAL\_CACHE.md}, \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/prefix/joint.pdf}{JOINT.md}, \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/prefix/switches.pdf}{SWITCHES.md} and \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/prefix/hardness.pdf}{HARDNESS.md}. The proof of Theorem H includes an exhaustive five-leaf integer comparison. The other tests aim to expose mistakes. They do not establish the general bounds.
+
+\section{1. Exact algorithms for the archived batches}\label{exact-algorithms-for-the-archived-batches}
+
+Let \(S\) be the served requests, \(U\) their complement and \(i\in U\) the next request. Write \(F(S)\) for the length of the union of their paths. The first-use latency charge is \[
+ |U|\big(F(S\cup\{i\})-F(S)\big),\qquad
+ F(S\cup\{i\})-F(S)=h_i-\max_{j\in S}L_{ij}.
+\] Use zero for the empty maximum. The token requirement at this step for work \(W\) is \[
+ F(S\cup\{i\})+F(U)-F([n]).
+\] This is the length of the intersection of the two unions. It includes the active path exactly once. For slots, take the inclusion-minimal descendant sets of positive edges meeting both \(S\) and \(U\). These disjoint sets identify the maximal built prefixes needed again. Count them and add one if none contains \(i\). This is (C1) with parts on the active path counted just once.
+
+A subset program scans the served sets in reverse inclusion order, adding the charge to the optimal value for the next set. It computes \(O_\infty\) and the least slot and token peaks among orders attaining \(O_\infty\), minimizing each separately. For each fixed slot limit from one through four it also finds the least token peak among first-use optima fitting that limit, or reports impossibility. This last test is essential because the two minima need not be attained by the same order. To compute \(D\) for a given budget simply forbid transitions exceeding it.
+
+A recorded request that is duplicated or ends at an internal node has a separate zero-length terminal marker. This still uses the active handle. Equivalently add a distinct terminal of common length \(\epsilon>0\) to each request and also add \(\epsilon\) to each specified total token budget. All orders then gain the same work and latency increments, with unchanged storage comparisons after the shift. Cap percentages in this experiment are taken on the original lengths, before that interpretation.
+
+\subsection{Unrestricted latency in slots}\label{unrestricted-latency-in-slots}
+
+Store \((S,C)\) with \(C\subseteq S\) indexing up to \(k\) full prior paths, including the last path. The new charge is \(|U|(h_i-\max_{j\in C}L_{ij})\). At full occupancy choose one representative to vacate when installing \(i\). Its shared prefix can still be used, since the new path can take its place by cutting away the old suffix. At lower occupancy just add \(i\).
+
+This search loses nothing. A retained truncated prefix is dominated by its full representative, with the same number of slots. At a transition any retained old off-path prefix belongs to a prior representative, so at most \(k-1\) such representatives need survive. Empty handles can retain harmless extra representatives until replaced. The program uses a ternary state index for unserved, served and absent, or retained. The number of indices is at most \(3^n\).
+
+\subsection{Unrestricted latency with a token cap}\label{unrestricted-latency-with-a-token-cap}
+
+For a fixed order let a token have consecutive uses at positions \(a<b\). Keeping it from one to the other consumes one spare unit at every position \(a<t<b\) and saves \(n-b+1\) in latency. Consecutive positions require no spare space. Each interior capacity is the total cap minus that request's full height.
+
+First ignore prefix closure. Process the interior positions in time order, removing intervals with the latest future use whenever spare capacity is exceeded. The following exchange proves optimality. Maintain an optimum excluding every previously removed interval. If it keeps the newly removed interval, it must omit some other active candidate. Replace the removed one by that candidate. Earlier capacities still fit because all surviving candidates jointly fit every earlier position. Later capacities fit since the replacement ends no later. Its saving is at least as large. This proves the induction.
+
+The relaxation is attainable. Break equal next-use ties by keeping ancestors first. A retained off-path token has every ancestor on the active path or in an off-path interval with no later next use. These ancestors are therefore kept whenever needed, by induction from the empty cache. The test is a farthest-next-use calculation, in the tradition of \href{https://doi.org/10.1147/sj.52.0078}{Bélády} and \href{https://doi.org/10.1007/3-540-59175-3_95}{paging sets}. No priority claim is made for this rule.
+
+The C++ implementation keeps counts by next-use position. Assign the active path's tokens to future buckets in order, increasing the assigned prefix only on a new record common depth. Compacting units into counts is exact because each bucket has one ending date. The same exchange with divisible amounts gives the continuous analogue. Search orders recursively. The best possible prefix cost ignoring later retention, plus the first-use suffix optimum, lower-bounds every continuation. At short depths the prefix's first-use cost alone suffices for a weaker bound. A minimum-work solution is a feasible initial incumbent. The search can still be exponential or factorial and is intended for small batches.
+
+An independent Python check accepts intervals by increasing end time if they fit throughout their interior. Suppose an optimum respecting all previous decisions omits such a candidate. If adding it exceeds a capacity, take the first interior position where that happens. An unfixed selected interval covers this position because the previously accepted intervals leave room. Its end is no earlier, so replacing it resolves every conflict through the candidate's end without decreasing savings. This proves the second rule. Prefix closure follows by the preceding attainable upper bound.
+
+\subsection{Unrestricted latency under both limits}\label{unrestricted-latency-under-both-limits}
+
+At two slots the C++ state stores the served set, the full last path and one older prefix with its exact length. The latter can be omitted if already covered by the last path. On transition either the last path or the older prefix can supply a new spare handle. For a candidate of length \(z\) on path \(j\) keep as much as possible, through depth \[
+ \min(z,B-h_i+L_{ij})
+\] for total budget \(B\). Any shorter choice is dominated. Use the first-use cost to bound the remaining work from below.
+
+The separate Python implementation stores the depth available for each future path. It considers subsets of currently maximal off-path prefixes coverable by the spare handles. Any other useful rooted state can be extended to such a union before enforcing the token cap. For each chosen union remove end tokens in all possible ways until it fits, using a direct cut for a single path. Any state strictly contained in a feasible one is dominated. The number of newly dropped useful units is a lower bound on future repeats in addition to the outstanding first-use cost. The tiny direct search in \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/prefix/cache_check.py}{cache\_check.py} instead enumerates all prefix-closed subsets of individually labeled tokens.
+
+\section{2. Measurements on 2026 prompt shapes}\label{measurements-on-2026-prompt-shapes}
+
+These are finite offline calculations using exactly the transformed data and batch definitions of \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/prefix/paper.pdf}{Section 6 of the paper}. The source is Yiyu Liu, Minlan Yu and Juncheng Yang's \href{https://huggingface.co/datasets/harvardMadsys/2026_prefixcache/tree/ba89a343a048073dda72617bb6087910da6214d0}{Harvard Madsys LLM Prefix-Cache Block Traces}, adapted under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. See \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/prefix/SOURCES.md}{SOURCES.md} for hashes, preprocessing and rights. The only further transformations here are offline cost calculations, counts, digests and selected rows of optimal values. No request identifiers, texts, or timestamps are added.
+
+The primary comparison uses all 105,420 disjoint completion-order groups of eight from FreeInference and Chutes. A unit here is one archived prefix block, normally 16 tokens, including a partial last block as a unit. \(H\) is specific to each group. Round each total budget down to a whole block. \textbf{The percentages here vary storage. The main paper also varies allowed work, a different experiment.}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Resource
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(D>O\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(O>O_\infty\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Aggregate excess, \%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(D>O\) among 4,535 overlapping groups with distinct known sessions
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+One slot & 21,880 & 28,243 & 0.729907 & 418 \\
+Two slots & 4,263 & 6,102 & 0.006164 & 16 \\
+Three slots & 124 & 225 & 0.000039 & 0 \\
+\(H\) blocks & 2,610 & 3,064 & 0.065714 & 4 \\
+\(1.01H\) blocks & 1,844 & 2,271 & 0.021463 & 2 \\
+\(1.25H\) blocks & 32 & 69 & 0.000309 & 0 \\
+\(2H\) blocks & 0 & 0 & 0 & 0 \\
+Two slots and \(H\) blocks & 6,013 & 7,906 & 0.071294 & 20 \\
+Two slots and \(1.01H\) blocks & 5,294 & 7,160 & 0.027315 & 18 \\
+Two slots and \(1.25H\) blocks & 4,281 & 6,140 & 0.006472 & 16 \\
+\end{longtable}
+
+Aggregate excess is \(100(\sum D/\sum O-1)\), across all groups in the row. In this set one, two, three and four slots were respectively the \textbf{least} needed to attain \(O_\infty\) on 77,177, 22,141, 5,877 and 225 groups. At a cap of \(1.5H\) blocks all eight-request groups attained \(O_\infty\). In the separate 4,393 completion-order groups of twelve, one group exceeded \(1.5H\). A cap of \(2H\) sufficed there too.
+
+Three checks matter for interpreting the averages.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{More space and a larger price.} Raising the token-only cap from \(H\) to \(1.01H\) increased \(D/O\) in 386 primary groups, with 17 moving from equality to a strict penalty. Raising it again to \(1.25H\) produced 21 increases, of which 13 crossed from equality. FreeInference row 8,467 has \(H=8271\). Its \((D,O)\) changes from \((45769,45769)\) to \((45769,45690)\). The one-to-two-slot comparison gave five increases but no new penalties on this clock.
+\item
+  \textbf{Two limits together.} In two primary groups, the two-slot and \(H\)-block limits each gave \(D=O\) in isolation but applying both gave \(D>O\). For example FreeInference row 10,138 has \(H=18\), \(O_\infty=492\), and separate optima \(493\) and \(494\). Its combined pair is \((495,494)\). This is the weaker phenomenon from Section 3 of \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/prefix/joint.pdf}{JOINT.md}. The stronger incompatibility of independently ideal budgets in Theorem G did \textbf{not} appear. In every one of the 219,626 rows across both sources, sizes and orderings there was an order attaining both least resources among first-use optima.
+\item
+  \textbf{Different grouping.} Repeating the grouping in arrival order gives 21,769, 4,215 and 157 eight-request groups with \(D>O\) for one, two and three slots respectively. The first storage increment from \(H\) to \(1.01H\) gave 369 ratio increases and 16 new penalties. One arrival-order group acquired a new penalty going to two slots. In arrival-ordered FreeInference row 12,543 the one-, two- and three-slot pairs are \((8554,8554)\), \((8503,8501)\) and \((8495,8495)\).
+\end{itemize}
+
+Rows above are one-based in the corresponding mixed-size compressed geometry file. Both clocks and group sizes reuse observations. Completion order can incorporate future information. Even the overlap check cannot establish a common device, a common model or independent requests available for reordering. These comparisons use no decoded tokens, hardware times, online batching or provider eviction choices. They are descriptive checks of shapes and objectives. In particular the small observed magnitudes and the worst-case growth estimates answer different questions.
+
+\section{3. Reproduction and falsification}\label{reproduction-and-falsification}
+
+From this study directory use Python 3.10 or later with assertions enabled.
+
+\begin{verbatim}
+python3 cache_replay.py
+python3 cache_replay.py --sample
+python3 cache_replay.py --full
+\end{verbatim}
+
+The first command uses only the standard library and generated trees. The second adds an independent Python-only retest of selected geometry rows. The third includes both and rebuilds the C++17 solver using g++ for all 219,626 rows. No Internet connection is needed. The separate \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/prefix/REPLAY.md}{primary data replay} is available if the supplied geometries themselves need checking.
+
+\begin{itemize}
+\tightlist
+\item
+  \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/prefix/cache_check.py}{cache\_check.py} compares 12,208 orders on 70 small generated trees with full prefix-closed searches for 196 slot and 219 token optima and 876 fixed-order token calculations. It also checks the five-leaf slot example and one-family token example.
+\item
+  \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/prefix/cache_boundaries.py}{cache\_boundaries.py} exercises 280 generated trees, the first strict losses and the five-request block of Theorem E, with sizes 13, 25 and 37. It checks 998 subtree bounds, 763 integer assignments, 130 common-rate inequalities, 25,363 subsets in the gap lemma and 30 short-sector inequalities. The forward subset search and canonical block pooling give separate checks. The 13-leaf construction has \(H=90000\) and every ideal order peaks at \(229100\). One unit below that peak the cheapest work-minimum order loses more than the cost of rebuilding the missing unit in the exhibited order.
+\item
+  \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/prefix/cache_shape.py}{cache\_shape.py} enumerates all nonisomorphic rooted unit-edge trees with two to five leaves of depth at most four and all with six to eight leaves at depth exactly four. Unary vertices are allowed. Choosing multisets of possible child trees recursively yields 4,165 trees. It checks the greatest peaks across tied optima, the block algorithm, and the comparison underlying (J3) on every applicable order in this range.
+\item
+  \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/prefix/cache_plan.py}{cache\_plan.py} tests 216 choices for each of the two slot constructions, 240 token plans, and 1,080 simultaneous plans. It checks (C14) on a ten-leaf instance near two distinct rises, including the four endpoints.
+\item
+  \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/prefix/cache_joint.py}{cache\_joint.py} compares the future-prefix state search against full token subsets on 192 small joint problems. It verifies both joint optima on 120 choices in the minimum-size constructions at two through four slots. It checks all 120 orders of the five-request core of Theorem H and constructs feasible scaled plans with 9, 10 and 50 auxiliary pairs.
+\item
+  \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/prefix/cache_switch.py}{cache\_switch.py} checks 616 subset levels, and optimizes all orders at 100 exact budgets, covering 30 strict intervals across the smaller instances.
+\item
+  \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/prefix/cache_hard.py}{cache\_hard.py} checks 5,776 subsets on 64 instances of the complexity reduction. It additionally optimizes unrestricted and minimum-work costs over all permutations on 27 cases of up to 16 requests. Tests include binary refinements, the optional longer last leaf and several fixed memory fractions. The reduction uses large integers, so there is no token-by-token expansion in this check.
+\item
+  \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/prefix/cache_trace.py}{cache\_trace.py} verifies the original one-slot costs row by row. It runs \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/prefix/cache_oracle.cpp}{cache\_oracle.cpp} and checks monotonicity of both costs, first-use lower bounds and the consistency of the two-resource minima. It saves a digest of the cost rows in each geometry file. \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/prefix/cache_retest.py}{cache\_retest.py} cross-checks 102 eight-leaf and 39 twelve-leaf rows by independent implementations. Selection includes first maximizing ratios and first increases for each source, clock, size and comparison, first qualifying overlap rows, all slot ratio increases, all new token-only penalties at successive tested increments, and all joint-only penalties. The sample targets failures and boundaries. It is not a random sample.
+\end{itemize}
+
+Each script's report is stored under the same stem in \href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/ai/prefix/evidence/}{evidence}. The compact \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/prefix/evidence/cache_sample.json}{selected rows} contain 30 integers in the following order.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  First-use optimum, least slots and least total storage among ideal orders.
+\item
+  Four \(D\) values in slot order 1 through 4, then four in token-cap order \(H,1.01H,1.25H,2H\).
+\item
+  Three \(O\) values in slot order 1 through 3, then four in the same cap order.
+\item
+  Four least ideal token peaks at slot limits 1 through 4, with \(-1\) for impossible.
+\item
+  Four joint \(D\) and four joint \(O\) values, at two slots in the same cap order.
+\end{enumerate}
+
+\end{document}

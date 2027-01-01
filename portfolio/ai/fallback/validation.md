@@ -4,21 +4,21 @@
 
 ## Claim for review
 
-Can a backup still be worth its cost when the primary agents or requests change?
+Would a third attempt still be worth its cost if the replay had to preserve the request?
 
-Even all pairwise trial tables can leave the decision to fund a third attempt unresolved. A separate 2026 voice replay measures what happens when request families are held out.
+Pairwise trial tables can leave the decision unresolved. A sharp bound measures how much changing requests before stopping can alter the value of any fixed cascade.
 
-**Example.** One backup went from last on the earlier pair’s 106 definite joint failures to first on the December pair’s 45. Withholding one family changed the total by five net units.
+**Example.** The planned AndroidWorld comparison favored stopping at a quarter price under both designs. One secondary order reversed. Requiring the same goal through stopping removed every reversal across 39 cases.
 
 ## Evidence and scope
 
-The 2025 retail and telecom panels and 2026 banking panel are separate. The extended analysis of eight October to December 2026 voice packages reuses the same four backups against two primary pairs. These are retrospective assignments of recorded outcomes.
+Separate 2025 retail and telecom, 2026 banking and October–December voice panels. The December 28 mobile release uses four harnesses around one October 17 DeepSeek build. Equivalent goal text need not imply identical device state. All assignments use stored outcomes.
 
-The text checks cover 174 endpoints and 24 distance witnesses. An independent solver retests 256 voice decisions. With two or three affected families, a fourth call adds under 0.0895 success units over 900 requests at a quarter price in the stated audit model.
+Two solvers check 78 mobile endpoints. The mismatch tests include 55,980 small cascades. Other checks cover 174 text endpoints, 24 distance witnesses and 256 voice decisions.
 
-The 12,075 scores include 4,400 shared with Study 18. Each voice package supplies at most one outcome per request. The same backups appear in both comparisons. No live retries or audit errors were observed.
+Of 13,783 scores audited, 4,400 are shared with Study 18 and 80 serve only as aggregate checks. The December mobile release uses one October model across four harnesses. Equal goal text can hide state differences. No live retries or verifier errors were measured.
 
-Studies 17 and 18 share 1,300 text records and 3,100 voice scores. The 12,075 and 5,700 analyzed records give 13,375 distinct scores after subtracting the 4,400 in common. The studies address different questions on overlapping data.
+Studies 17 and 18 share 1,300 text records and 3,100 voice scores. The 13,783 and 5,700 audited records give 15,083 distinct scores after subtracting the 4,400 in common. Of these, 80 mobile scores only check a published aggregate. The studies address different questions on overlapping data.
 
 ## Reproduce the calculations
 
@@ -41,8 +41,8 @@ The [manuscript](paper.md) and [editable LaTeX](paper.tex) accompany the PDF. To
 
 ## Open research questions
 
-1. **Try to disprove the result.** Reconstruct the recovery numerator and denominator for each schedule. Check that the marginal restrictions and the single coupling across tasks match the deployment question.
+1. **Try to disprove the result.** Repeat the held-out voice comparisons and reconstruct the AndroidWorld denominators. Check how the result changes when only equal goal strings are allowed.
 2. **Check the contribution.** Read the [source ledger](SOURCES.md) and seek overlapping statements, assumptions or counterexamples in revisions and unpublished manuscripts. The literature screen was selective.
-3. **Develop the next test.** Randomize a new retry experiment with common tasks, declared state resets and a measured verifier. Record codependencies across the three attempts and compare the observed rescue rate with the finite bounds.
+3. **Develop the next test.** Randomize retries with common tasks, declared state resets and a measured verifier. Keep the same target, grader and execution device.
 
 [Research origin and AI use](AI_USE.md) · [Citation metadata](CITATION.cff) · [Series evidence guide](https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/EVIDENCE.md)

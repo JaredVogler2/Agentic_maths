@@ -107,7 +107,7 @@ A leaf that is a single bit gives case 2. A single module gives case 1. Costs an
 
 The step that allows unequal prices is a swap argument applied to \textbf{blocks of completion times}. In an optimum for a block problem, tests assigned to a later date cannot straddle an earlier test of the same rounded price and type in probability order. This reduces each price class to two short descriptions starting at opposite ends. We allow descriptions of different lengths and bound their \emph{sum}. There are only polynomially many descriptions over all price classes combined. Expanding the descriptions adds tests to each set, so probability comparisons need only inclusion.
 
-\href{https://arxiv.org/abs/2004.05954v4}{Happach, Hellerstein and Lidbetter, Section 5, Theorem 11} (\href{https://doi.org/10.1287/ijoc.2021.1124}{journal version}) give a factor of eight for read-once AND/OR formulas, in pseudopolynomial time for general integer costs. We use their idea of combining probabilities of certificates. To handle binary prices and very small residual probabilities, track all three possible states at a fixed number of deadlines using multiplicative rounding. This lets us combine the count modules without enumerating their joint choices. The companion algorithm gives a smaller polynomial for a weaker unit-cost guarantee on read-once formulas. A separate hardness proof treats the exact optimum for a symmetric function with two changes. These comparisons identify the antecedents checked. They do not establish priority.
+\href{https://arxiv.org/abs/2004.05954v4}{Happach, Hellerstein and Lidbetter, Section 5, Theorem 11} (\href{https://doi.org/10.1287/ijoc.2021.1124}{journal version}) give a factor of eight for read-once AND/OR formulas, in pseudopolynomial time for general integer costs. We use their idea of combining probabilities of certificates. To handle binary prices and very small residual probabilities, track all three possible states at a fixed number of deadlines using multiplicative rounding. This lets us combine the count modules without enumerating their joint choices. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inspection/order.pdf}{companion algorithm} gives a smaller polynomial for a weaker unit-cost guarantee on read-once formulas. A separate \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inspection/hard.pdf}{hardness proof} treats the exact optimum for a symmetric function with two changes. These comparisons identify the antecedents checked. They do not establish priority.
 
 \section{From short chains to one fixed order}\label{from-short-chains-to-one-fixed-order}
 
@@ -200,7 +200,7 @@ For any subtree with \(v\) nodes, the reference expansion has a representative w
 
 For the bit bound, let \(D\) be the product of all input probability denominators. Every state event has probability an integer multiple of \(1/D\). Compute at each node using the product of denominators in its subtree as a common denominator. There are \(O(1+(m/\delta)\log D)\) bins, constructible by repeated rational multiplication. The number of price coordinates per date per entry is one, with \(O(m/\delta)\) possible values. Each key uses at most \(K\) dates. Candidate sets, bin indices, all exact arithmetic, the number of offsets and the number of window problems are therefore polynomial in the binary input length for fixed \(\epsilon,d\). Binning only noncertification would be insufficient, since a gate can depend on either certified outcome.
 
-An independent challenge checks the restart bound with widely separated costs, long descriptions and the probability compression. A coupon collection application uses the short-window part of the approximation argument with a different stopping rule.
+An \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inspection/challenge.pdf}{independent challenge} checks the restart bound with widely separated costs, long descriptions and the probability compression. A \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inspection/coupons.pdf}{coupon collection application} uses the short-window part of the approximation argument with a different stopping rule.
 
 \section{Scope of the claim}\label{scope-of-the-claim}
 
@@ -210,7 +210,7 @@ The restart rule handles arbitrary binary price ratios by optimizing independent
 
 Take the OR of three tests with probabilities \(1/3,2/3,2/3\), equal prices and a single available place. Use zero for selected and one for unused. The lexicographically least optimal label vector is \((1,0,1)\), a forbidden triple. The tied optimum \((1,1,0)\) has the required form. Sorting with an index tie break and taking the first unperturbed optimum would lead to an incorrect proof.
 
-The reference planner uses fractions, nested block lists and the three-state recursion. For very small menus it can enumerate all assignments directly. The implementation uses the two ends even for singleton blocks when the direct shortcut is off. A grid fitting in a single window needs no offset enumeration. The implementation uses the actual ratio \(b/a\) for \(R\). All of these choices preserve the bounds. For example, from the scripts directory one can compute a two-out-of-three order as follows.
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inspection/scripts/planner.py}{reference planner} uses fractions, nested block lists and the three-state recursion. For very small menus it can enumerate all assignments directly. The implementation uses the two ends even for singleton blocks when the direct shortcut is off. A grid fitting in a single window needs no offset enumeration. The implementation uses the actual ratio \(b/a\) for \(R\). All of these choices preserve the bounds. For example, from the scripts directory one can compute a two-out-of-three order as follows.
 
 \begin{verbatim}
 from fractions import Fraction as F
@@ -221,7 +221,7 @@ order, cost, upper = plan(system, [1, 2, 2], [F(2,5), F(3,5), F(4,5)])
 
 With the default \(\epsilon=1\) this returns order \((0,1,2)\) and expected cost \(101/25\). In this small case the cost is optimal. The theoretical approximation ratio is a worst-case bound.
 
-The checker and output include the following separate tests of the proof.
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inspection/scripts/scheme.py}{checker} and \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inspection/evidence/scheme.json}{output} include the following separate tests of the proof.
 
 \begin{itemize}
 \tightlist

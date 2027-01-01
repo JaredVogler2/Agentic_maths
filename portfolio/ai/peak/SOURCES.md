@@ -1,5 +1,7 @@
 # Sources, licensing and scope
 
+For the arbitrary-deadline and aggregate results, see the [additional literature screen](SHARED_REFS.md) and [trace comparison](READINGS.md).
+
 Each comparison below uses the linked source itself. A targeted search covered budgeted robustness in scheduling, packing and knapsack, simultaneous admission, and uncertainty-aware LLM scheduling. It cannot establish priority. Search vocabulary in temporal packing and admission control varies widely.
 
 ## Closest prior work
@@ -42,3 +44,15 @@ The length extracts, aggregate timing, charging and common-allowance comparisons
 ## Finite thresholds beyond one omission
 
 All examples in [Theorem 5a](THRESHOLD.md) are constructed and use integer token counts. The proposed contribution concerns the exact universal deletion guarantee, including a distinction within a page at the integer boundary. The general cardinality-budget formulation is established. The [direct constructions](evidence/multi.json), [original subset solver comparison](evidence/cross.json) and [scenario coverage calculation](evidence/threshold_audit.json) use overlapping parameter sets and are separate computational checks within this project.
+
+
+## Shared-page cohorts
+
+Yiyu Liu, Minlan Yu and Juncheng Yang (2026), [When Fancy Eviction Fails](https://arxiv.org/abs/2609.28870) and the associated [LLM Prefix-Cache Block Traces](https://huggingface.co/datasets/harvardMadsys/2026_prefixcache/tree/ba89a343a048073dda72617bb6087910da6214d0) by Harvard Madsys. The archive is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Retain this credit and link when redistributing its adaptations. No endorsement is implied.
+
+- [freeinference.lcp.zst](https://huggingface.co/datasets/harvardMadsys/2026_prefixcache/resolve/ba89a343a048073dda72617bb6087910da6214d0/freeinference.lcp.zst), SHA-256 `39f75bbba1ce912546517802719ef7742d0db7fa53dcbc66681bba090aa5d1f7`
+- [chutes.lcp.zst](https://huggingface.co/datasets/harvardMadsys/2026_prefixcache/resolve/ba89a343a048073dda72617bb6087910da6214d0/chutes.lcp.zst), SHA-256 `da57f89c74db817c121d24d3d6e4bc415eb7dd54aa72548c6971a991bd99970b`
+
+The [PrefixSim format](https://github.com/cacheMon/PrefixSim/blob/main/doc/lcp_format.md) supplies completion order, interval endpoints, session fields, lengths and block identifiers. The [main transformation](scripts/shared_source.py) forms disjoint consecutive groups of 32. The [exploratory transformation](scripts/active_source.py) reuses the same eligible rows with a positive-overlap rule. Both transformations sort the members of each group by full prefix, then sort the group records. Each decompressed line gives two flags for common service time and distinct sessions followed by 32 triples of input tokens, output tokens and number of whole prefix pages shared with the previous member. A zero starts each group. We removed identifiers, timestamps, text, future accesses and links across groups. We added peak, reserve and omission comparisons. The [transformed files](evidence/sharing/) and trace aggregates retain CC BY 4.0 and the attribution above.
+
+Study 11 uses the same two files for serial scheduling. A related source also supplies FreeInference lengths to the earlier unshared exercise in this study. Their results should not be counted as independent replications. The [theoretical thresholds](SHARED.md) concern a static prompt tree and laminar page usage. The trace authors did not study these specific admission decisions in the cited work. A fuller priority search should include robust selection with shared costs and scheduling with common setups.

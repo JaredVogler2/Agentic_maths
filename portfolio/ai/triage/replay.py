@@ -245,6 +245,11 @@ def main():
     assert moves == json.loads((folder/'displacement.json').read_text())
     print("Independent 0.01 check",groups["totals"],"adjacent swaps",moves["adjacent"]["instances"],
           "binary searches",moves["binary"]["outside_service_sets"])
+    import scania, scania_stress
+    profiles=json.loads((folder/'scania_profiles.json').read_text())
+    assert scania.study(profiles)==json.loads((folder/'scania_results.json').read_text())
+    assert scania_stress.run(profiles)==json.loads((folder/'scania_stress.json').read_text())
+    print("PASS Scania grades, queue losses, report spacing and joint reassignment checks")
     if options.save:
         with options.save.open("x", encoding="ascii") as out:
             json.dump(report, out, indent=1)

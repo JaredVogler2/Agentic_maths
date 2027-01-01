@@ -1,0 +1,2011 @@
+{
+  "freeinference": {
+    "8": {
+      "totals": {
+        "groups": 40943,
+        "strict": 36,
+        "ideal": 1096736837,
+        "more_than_100pct": 2047,
+        "more_than_101pct": 1861,
+        "more_than_105pct": 1039,
+        "more_than_110pct": 437,
+        "more_than_125pct": 45,
+        "more_than_150pct": 0,
+        "more_than_200pct": 0,
+        "incompatible_minima": 0
+      },
+      "threshold_slots": {
+        "1": 25316,
+        "2": 10031,
+        "3": 5374,
+        "4": 222
+      },
+      "models": {
+        "k1": {
+          "min_work_cost": 1106882439,
+          "unrestricted_cost": 1097283229,
+          "strict_penalties": 10,
+          "penalties": 11999,
+          "both_above_ideal": 15627
+        },
+        "k2": {
+          "min_work_cost": 1096820330,
+          "unrestricted_cost": 1096751819,
+          "strict_penalties": 0,
+          "penalties": 3796,
+          "both_above_ideal": 5596
+        },
+        "k3": {
+          "min_work_cost": 1096737728,
+          "unrestricted_cost": 1096737110,
+          "strict_penalties": 0,
+          "penalties": 121,
+          "both_above_ideal": 222
+        },
+        "B100": {
+          "min_work_cost": 1097765165,
+          "unrestricted_cost": 1096806918,
+          "strict_penalties": 1,
+          "penalties": 1738,
+          "both_above_ideal": 2047
+        },
+        "J100": {
+          "min_work_cost": 1097838415,
+          "unrestricted_cost": 1096819246,
+          "strict_penalties": 1,
+          "penalties": 4735,
+          "both_above_ideal": 6450,
+          "joint_min_work_higher": 119,
+          "joint_unrestricted_higher": 331,
+          "joint_only_penalty": 2
+        },
+        "B101": {
+          "min_work_cost": 1097131457,
+          "unrestricted_cost": 1096793723,
+          "strict_penalties": 0,
+          "penalties": 1555,
+          "both_above_ideal": 1861
+        },
+        "J101": {
+          "min_work_cost": 1097206133,
+          "unrestricted_cost": 1096806122,
+          "strict_penalties": 0,
+          "penalties": 4554,
+          "both_above_ideal": 6266,
+          "joint_min_work_higher": 118,
+          "joint_unrestricted_higher": 332,
+          "joint_only_penalty": 2
+        },
+        "B125": {
+          "min_work_cost": 1096743170,
+          "unrestricted_cost": 1096740348,
+          "strict_penalties": 0,
+          "penalties": 22,
+          "both_above_ideal": 45
+        },
+        "J125": {
+          "min_work_cost": 1096826259,
+          "unrestricted_cost": 1096754959,
+          "strict_penalties": 0,
+          "penalties": 3804,
+          "both_above_ideal": 5610,
+          "joint_min_work_higher": 0,
+          "joint_unrestricted_higher": 0,
+          "joint_only_penalty": 0
+        },
+        "B200": {
+          "min_work_cost": 1096736837,
+          "unrestricted_cost": 1096736837,
+          "strict_penalties": 0,
+          "penalties": 0,
+          "both_above_ideal": 0
+        },
+        "J200": {
+          "min_work_cost": 1096820330,
+          "unrestricted_cost": 1096751819,
+          "strict_penalties": 0,
+          "penalties": 3796,
+          "both_above_ideal": 5596,
+          "joint_min_work_higher": 0,
+          "joint_unrestricted_higher": 0,
+          "joint_only_penalty": 0
+        }
+      },
+      "lower_to_higher": {
+        "B100_to_B101": {
+          "increased_ratio": 107,
+          "new_penalty": 1,
+          "cleared_penalty": 184,
+          "same_min_work_cost_lower_unrestricted": 107
+        },
+        "B101_to_B125": {
+          "increased_ratio": 11,
+          "new_penalty": 8,
+          "cleared_penalty": 1541,
+          "same_min_work_cost_lower_unrestricted": 6
+        },
+        "B125_to_B200": {
+          "increased_ratio": 0,
+          "new_penalty": 0,
+          "cleared_penalty": 22,
+          "same_min_work_cost_lower_unrestricted": 0
+        },
+        "J100_to_J101": {
+          "increased_ratio": 106,
+          "new_penalty": 1,
+          "cleared_penalty": 182,
+          "same_min_work_cost_lower_unrestricted": 106
+        },
+        "J101_to_J125": {
+          "increased_ratio": 21,
+          "new_penalty": 7,
+          "cleared_penalty": 757,
+          "same_min_work_cost_lower_unrestricted": 9
+        },
+        "J125_to_J200": {
+          "increased_ratio": 0,
+          "new_penalty": 0,
+          "cleared_penalty": 8,
+          "same_min_work_cost_lower_unrestricted": 0
+        },
+        "k1_to_k2": {
+          "increased_ratio": 1,
+          "new_penalty": 0,
+          "cleared_penalty": 8203,
+          "same_min_work_cost_lower_unrestricted": 0
+        },
+        "k2_to_k3": {
+          "increased_ratio": 0,
+          "new_penalty": 0,
+          "cleared_penalty": 3675,
+          "same_min_work_cost_lower_unrestricted": 0
+        }
+      },
+      "examples": {
+        "k1": [
+          34206,
+          25363,
+          15225
+        ],
+        "k2": [
+          34214,
+          22039,
+          20757
+        ],
+        "k3": [
+          24123,
+          1259,
+          1245
+        ],
+        "B100": [
+          36323,
+          78746,
+          59839
+        ],
+        "J100": [
+          36323,
+          78746,
+          59839
+        ],
+        "B101": [
+          6737,
+          34518,
+          27009
+        ],
+        "J101": [
+          6737,
+          34518,
+          27009
+        ],
+        "B125": [
+          34925,
+          63668,
+          61612
+        ],
+        "J125": [
+          34214,
+          22039,
+          20757
+        ],
+        "B200": [
+          1,
+          31886,
+          31886
+        ],
+        "J200": [
+          34214,
+          22039,
+          20757
+        ],
+        "B100_to_B101_first_rise": [
+          700,
+          85901,
+          83158,
+          85901,
+          83066
+        ],
+        "J100_to_J101_first_rise": [
+          700,
+          85901,
+          83158,
+          85901,
+          83066
+        ],
+        "B101_to_B125_first_rise": [
+          741,
+          18285,
+          18285,
+          18285,
+          18198
+        ],
+        "J101_to_J125_first_rise": [
+          741,
+          18285,
+          18285,
+          18285,
+          18198
+        ],
+        "k1_to_k2_first_rise": [
+          15159,
+          1191,
+          1190,
+          1184,
+          1183
+        ]
+      }
+    },
+    "12": {
+      "totals": {
+        "groups": 1706,
+        "strict": 0,
+        "ideal": 75576028,
+        "more_than_100pct": 121,
+        "more_than_101pct": 104,
+        "more_than_105pct": 78,
+        "more_than_110pct": 34,
+        "more_than_125pct": 5,
+        "more_than_150pct": 1,
+        "more_than_200pct": 0,
+        "incompatible_minima": 0
+      },
+      "threshold_slots": {
+        "1": 821,
+        "2": 456,
+        "3": 362,
+        "4": 67
+      },
+      "models": {
+        "k1": {
+          "min_work_cost": 76704870,
+          "unrestricted_cost": 75630334,
+          "strict_penalties": 0,
+          "penalties": 748,
+          "both_above_ideal": 885
+        },
+        "k2": {
+          "min_work_cost": 75606620,
+          "unrestricted_cost": 75579202,
+          "strict_penalties": 0,
+          "penalties": 344,
+          "both_above_ideal": 429
+        },
+        "k3": {
+          "min_work_cost": 75577042,
+          "unrestricted_cost": 75576296,
+          "strict_penalties": 0,
+          "penalties": 37,
+          "both_above_ideal": 67
+        },
+        "B100": {
+          "min_work_cost": 75712081,
+          "unrestricted_cost": 75582453,
+          "strict_penalties": 0,
+          "penalties": 110,
+          "both_above_ideal": 121
+        },
+        "J100": {
+          "min_work_cost": 75740968,
+          "unrestricted_cost": 75585141,
+          "strict_penalties": 0,
+          "penalties": 385,
+          "both_above_ideal": 470,
+          "joint_min_work_higher": 25,
+          "joint_unrestricted_higher": 31,
+          "joint_only_penalty": 1
+        },
+        "B101": {
+          "min_work_cost": 75611578,
+          "unrestricted_cost": 75581073,
+          "strict_penalties": 0,
+          "penalties": 93,
+          "both_above_ideal": 104
+        },
+        "J101": {
+          "min_work_cost": 75640465,
+          "unrestricted_cost": 75583811,
+          "strict_penalties": 0,
+          "penalties": 368,
+          "both_above_ideal": 453,
+          "joint_min_work_higher": 25,
+          "joint_unrestricted_higher": 32,
+          "joint_only_penalty": 1
+        },
+        "B125": {
+          "min_work_cost": 75576071,
+          "unrestricted_cost": 75576046,
+          "strict_penalties": 0,
+          "penalties": 4,
+          "both_above_ideal": 5
+        },
+        "J125": {
+          "min_work_cost": 75606626,
+          "unrestricted_cost": 75579205,
+          "strict_penalties": 0,
+          "penalties": 345,
+          "both_above_ideal": 429,
+          "joint_min_work_higher": 0,
+          "joint_unrestricted_higher": 1,
+          "joint_only_penalty": 0
+        },
+        "B200": {
+          "min_work_cost": 75576028,
+          "unrestricted_cost": 75576028,
+          "strict_penalties": 0,
+          "penalties": 0,
+          "both_above_ideal": 0
+        },
+        "J200": {
+          "min_work_cost": 75606620,
+          "unrestricted_cost": 75579202,
+          "strict_penalties": 0,
+          "penalties": 344,
+          "both_above_ideal": 429,
+          "joint_min_work_higher": 0,
+          "joint_unrestricted_higher": 0,
+          "joint_only_penalty": 0
+        }
+      },
+      "lower_to_higher": {
+        "B100_to_B101": {
+          "increased_ratio": 10,
+          "new_penalty": 0,
+          "cleared_penalty": 17,
+          "same_min_work_cost_lower_unrestricted": 10
+        },
+        "B101_to_B125": {
+          "increased_ratio": 0,
+          "new_penalty": 0,
+          "cleared_penalty": 89,
+          "same_min_work_cost_lower_unrestricted": 0
+        },
+        "B125_to_B200": {
+          "increased_ratio": 0,
+          "new_penalty": 0,
+          "cleared_penalty": 4,
+          "same_min_work_cost_lower_unrestricted": 0
+        },
+        "J100_to_J101": {
+          "increased_ratio": 9,
+          "new_penalty": 0,
+          "cleared_penalty": 17,
+          "same_min_work_cost_lower_unrestricted": 9
+        },
+        "J101_to_J125": {
+          "increased_ratio": 3,
+          "new_penalty": 0,
+          "cleared_penalty": 23,
+          "same_min_work_cost_lower_unrestricted": 0
+        },
+        "J125_to_J200": {
+          "increased_ratio": 0,
+          "new_penalty": 0,
+          "cleared_penalty": 1,
+          "same_min_work_cost_lower_unrestricted": 0
+        },
+        "k1_to_k2": {
+          "increased_ratio": 0,
+          "new_penalty": 0,
+          "cleared_penalty": 404,
+          "same_min_work_cost_lower_unrestricted": 0
+        },
+        "k2_to_k3": {
+          "increased_ratio": 0,
+          "new_penalty": 0,
+          "cleared_penalty": 307,
+          "same_min_work_cost_lower_unrestricted": 0
+        }
+      },
+      "examples": {
+        "k1": [
+          34177,
+          15729,
+          9302
+        ],
+        "k2": [
+          9827,
+          1186,
+          1128
+        ],
+        "k3": [
+          33552,
+          44565,
+          44042
+        ],
+        "B100": [
+          4002,
+          141681,
+          100382
+        ],
+        "J100": [
+          4002,
+          141681,
+          100382
+        ],
+        "B101": [
+          9827,
+          1302,
+          1127
+        ],
+        "J101": [
+          11002,
+          1179,
+          1023
+        ],
+        "B125": [
+          15077,
+          2001,
+          1984
+        ],
+        "J125": [
+          9827,
+          1186,
+          1128
+        ],
+        "B200": [
+          2,
+          49466,
+          49466
+        ],
+        "J200": [
+          9827,
+          1186,
+          1128
+        ],
+        "B100_to_B101_first_rise": [
+          2002,
+          103900,
+          103086,
+          103900,
+          103003
+        ],
+        "J100_to_J101_first_rise": [
+          2002,
+          103900,
+          103086,
+          103900,
+          103003
+        ],
+        "J101_to_J125_first_rise": [
+          24752,
+          2617,
+          2610,
+          2605,
+          2598
+        ]
+      }
+    },
+    "row_digest": "a935e504e7635e9b85e5c23fb57b73ec843b3ba941d90ca06e5ef05be2917864"
+  },
+  "chutes": {
+    "8": {
+      "totals": {
+        "groups": 64477,
+        "strict": 4499,
+        "ideal": 1334153051,
+        "more_than_100pct": 1017,
+        "more_than_101pct": 410,
+        "more_than_105pct": 230,
+        "more_than_110pct": 138,
+        "more_than_125pct": 24,
+        "more_than_150pct": 0,
+        "more_than_200pct": 0,
+        "incompatible_minima": 0
+      },
+      "threshold_slots": {
+        "1": 51861,
+        "2": 12110,
+        "3": 503,
+        "4": 3
+      },
+      "models": {
+        "k1": {
+          "min_work_cost": 1343349002,
+          "unrestricted_cost": 1335193396,
+          "strict_penalties": 408,
+          "penalties": 9881,
+          "both_above_ideal": 12616
+        },
+        "k2": {
+          "min_work_cost": 1334237955,
+          "unrestricted_cost": 1334156619,
+          "strict_penalties": 16,
+          "penalties": 467,
+          "both_above_ideal": 506
+        },
+        "k3": {
+          "min_work_cost": 1334153386,
+          "unrestricted_cost": 1334153055,
+          "strict_penalties": 0,
+          "penalties": 3,
+          "both_above_ideal": 3
+        },
+        "B100": {
+          "min_work_cost": 1334868282,
+          "unrestricted_cost": 1334228995,
+          "strict_penalties": 3,
+          "penalties": 872,
+          "both_above_ideal": 1017
+        },
+        "J100": {
+          "min_work_cost": 1334945990,
+          "unrestricted_cost": 1334231954,
+          "strict_penalties": 19,
+          "penalties": 1278,
+          "both_above_ideal": 1456,
+          "joint_min_work_higher": 36,
+          "joint_unrestricted_higher": 12,
+          "joint_only_penalty": 0
+        },
+        "B101": {
+          "min_work_cost": 1334398776,
+          "unrestricted_cost": 1334214745,
+          "strict_penalties": 2,
+          "penalties": 289,
+          "both_above_ideal": 410
+        },
+        "J101": {
+          "min_work_cost": 1334481940,
+          "unrestricted_cost": 1334217912,
+          "strict_penalties": 18,
+          "penalties": 740,
+          "both_above_ideal": 894,
+          "joint_min_work_higher": 7,
+          "joint_unrestricted_higher": 14,
+          "joint_only_penalty": 0
+        },
+        "B125": {
+          "min_work_cost": 1334159856,
+          "unrestricted_cost": 1334155166,
+          "strict_penalties": 0,
+          "penalties": 10,
+          "both_above_ideal": 24
+        },
+        "J125": {
+          "min_work_cost": 1334244760,
+          "unrestricted_cost": 1334158734,
+          "strict_penalties": 16,
+          "penalties": 477,
+          "both_above_ideal": 530,
+          "joint_min_work_higher": 0,
+          "joint_unrestricted_higher": 0,
+          "joint_only_penalty": 0
+        },
+        "B200": {
+          "min_work_cost": 1334153051,
+          "unrestricted_cost": 1334153051,
+          "strict_penalties": 0,
+          "penalties": 0,
+          "both_above_ideal": 0
+        },
+        "J200": {
+          "min_work_cost": 1334237955,
+          "unrestricted_cost": 1334156619,
+          "strict_penalties": 16,
+          "penalties": 467,
+          "both_above_ideal": 506,
+          "joint_min_work_higher": 0,
+          "joint_unrestricted_higher": 0,
+          "joint_only_penalty": 0
+        }
+      },
+      "lower_to_higher": {
+        "B100_to_B101": {
+          "increased_ratio": 279,
+          "new_penalty": 16,
+          "cleared_penalty": 599,
+          "same_min_work_cost_lower_unrestricted": 278
+        },
+        "B101_to_B125": {
+          "increased_ratio": 10,
+          "new_penalty": 5,
+          "cleared_penalty": 284,
+          "same_min_work_cost_lower_unrestricted": 9
+        },
+        "B125_to_B200": {
+          "increased_ratio": 0,
+          "new_penalty": 0,
+          "cleared_penalty": 10,
+          "same_min_work_cost_lower_unrestricted": 0
+        },
+        "J100_to_J101": {
+          "increased_ratio": 277,
+          "new_penalty": 16,
+          "cleared_penalty": 554,
+          "same_min_work_cost_lower_unrestricted": 276
+        },
+        "J101_to_J125": {
+          "increased_ratio": 14,
+          "new_penalty": 6,
+          "cleared_penalty": 269,
+          "same_min_work_cost_lower_unrestricted": 12
+        },
+        "J125_to_J200": {
+          "increased_ratio": 0,
+          "new_penalty": 0,
+          "cleared_penalty": 10,
+          "same_min_work_cost_lower_unrestricted": 0
+        },
+        "k1_to_k2": {
+          "increased_ratio": 4,
+          "new_penalty": 0,
+          "cleared_penalty": 9414,
+          "same_min_work_cost_lower_unrestricted": 0
+        },
+        "k2_to_k3": {
+          "increased_ratio": 0,
+          "new_penalty": 0,
+          "cleared_penalty": 464,
+          "same_min_work_cost_lower_unrestricted": 0
+        }
+      },
+      "examples": {
+        "k1": [
+          11604,
+          25813,
+          17160
+        ],
+        "k2": [
+          8593,
+          41079,
+          39437
+        ],
+        "k3": [
+          11245,
+          12357,
+          12292
+        ],
+        "B100": [
+          49209,
+          21877,
+          18386
+        ],
+        "J100": [
+          49209,
+          21877,
+          18386
+        ],
+        "B101": [
+          11217,
+          10686,
+          9615
+        ],
+        "J101": [
+          11217,
+          10686,
+          9615
+        ],
+        "B125": [
+          44785,
+          50763,
+          48824
+        ],
+        "J125": [
+          8593,
+          41079,
+          39437
+        ],
+        "B200": [
+          1,
+          5673,
+          5673
+        ],
+        "J200": [
+          8593,
+          41079,
+          39437
+        ],
+        "B100_to_B101_first_rise": [
+          45,
+          7593,
+          7586,
+          7593,
+          7574
+        ],
+        "J100_to_J101_first_rise": [
+          45,
+          7593,
+          7586,
+          7593,
+          7574
+        ],
+        "B101_to_B125_first_rise": [
+          133,
+          17503,
+          17470,
+          17335,
+          17206
+        ],
+        "J101_to_J125_first_rise": [
+          133,
+          17503,
+          17470,
+          17335,
+          17206
+        ],
+        "k1_to_k2_first_rise": [
+          3919,
+          43373,
+          43310,
+          42562,
+          42500
+        ]
+      }
+    },
+    "12": {
+      "totals": {
+        "groups": 2687,
+        "strict": 79,
+        "ideal": 99585678,
+        "more_than_100pct": 112,
+        "more_than_101pct": 48,
+        "more_than_105pct": 33,
+        "more_than_110pct": 23,
+        "more_than_125pct": 3,
+        "more_than_150pct": 0,
+        "more_than_200pct": 0,
+        "incompatible_minima": 0
+      },
+      "threshold_slots": {
+        "1": 1734,
+        "2": 856,
+        "3": 95,
+        "4": 2
+      },
+      "models": {
+        "k1": {
+          "min_work_cost": 100763600,
+          "unrestricted_cost": 99738438,
+          "strict_penalties": 9,
+          "penalties": 715,
+          "both_above_ideal": 953
+        },
+        "k2": {
+          "min_work_cost": 99613554,
+          "unrestricted_cost": 99587286,
+          "strict_penalties": 1,
+          "penalties": 81,
+          "both_above_ideal": 97
+        },
+        "k3": {
+          "min_work_cost": 99586229,
+          "unrestricted_cost": 99585681,
+          "strict_penalties": 0,
+          "penalties": 2,
+          "both_above_ideal": 2
+        },
+        "B100": {
+          "min_work_cost": 99722030,
+          "unrestricted_cost": 99604398,
+          "strict_penalties": 0,
+          "penalties": 99,
+          "both_above_ideal": 112
+        },
+        "J100": {
+          "min_work_cost": 99742885,
+          "unrestricted_cost": 99605084,
+          "strict_penalties": 1,
+          "penalties": 164,
+          "both_above_ideal": 189,
+          "joint_min_work_higher": 10,
+          "joint_unrestricted_higher": 7,
+          "joint_only_penalty": 0
+        },
+        "B101": {
+          "min_work_cost": 99655158,
+          "unrestricted_cost": 99602019,
+          "strict_penalties": 0,
+          "penalties": 37,
+          "both_above_ideal": 48
+        },
+        "J101": {
+          "min_work_cost": 99678836,
+          "unrestricted_cost": 99602970,
+          "strict_penalties": 1,
+          "penalties": 113,
+          "both_above_ideal": 136,
+          "joint_min_work_higher": 3,
+          "joint_unrestricted_higher": 7,
+          "joint_only_penalty": 0
+        },
+        "B125": {
+          "min_work_cost": 99587671,
+          "unrestricted_cost": 99585970,
+          "strict_penalties": 0,
+          "penalties": 2,
+          "both_above_ideal": 3
+        },
+        "J125": {
+          "min_work_cost": 99615547,
+          "unrestricted_cost": 99587578,
+          "strict_penalties": 1,
+          "penalties": 83,
+          "both_above_ideal": 100,
+          "joint_min_work_higher": 0,
+          "joint_unrestricted_higher": 0,
+          "joint_only_penalty": 0
+        },
+        "B200": {
+          "min_work_cost": 99585678,
+          "unrestricted_cost": 99585678,
+          "strict_penalties": 0,
+          "penalties": 0,
+          "both_above_ideal": 0
+        },
+        "J200": {
+          "min_work_cost": 99613554,
+          "unrestricted_cost": 99587286,
+          "strict_penalties": 1,
+          "penalties": 81,
+          "both_above_ideal": 97,
+          "joint_min_work_higher": 0,
+          "joint_unrestricted_higher": 0,
+          "joint_only_penalty": 0
+        }
+      },
+      "lower_to_higher": {
+        "B100_to_B101": {
+          "increased_ratio": 35,
+          "new_penalty": 2,
+          "cleared_penalty": 64,
+          "same_min_work_cost_lower_unrestricted": 35
+        },
+        "B101_to_B125": {
+          "increased_ratio": 2,
+          "new_penalty": 1,
+          "cleared_penalty": 36,
+          "same_min_work_cost_lower_unrestricted": 1
+        },
+        "B125_to_B200": {
+          "increased_ratio": 0,
+          "new_penalty": 0,
+          "cleared_penalty": 2,
+          "same_min_work_cost_lower_unrestricted": 0
+        },
+        "J100_to_J101": {
+          "increased_ratio": 33,
+          "new_penalty": 2,
+          "cleared_penalty": 53,
+          "same_min_work_cost_lower_unrestricted": 33
+        },
+        "J101_to_J125": {
+          "increased_ratio": 2,
+          "new_penalty": 1,
+          "cleared_penalty": 31,
+          "same_min_work_cost_lower_unrestricted": 1
+        },
+        "J125_to_J200": {
+          "increased_ratio": 0,
+          "new_penalty": 0,
+          "cleared_penalty": 2,
+          "same_min_work_cost_lower_unrestricted": 0
+        },
+        "k1_to_k2": {
+          "increased_ratio": 0,
+          "new_penalty": 0,
+          "cleared_penalty": 634,
+          "same_min_work_cost_lower_unrestricted": 0
+        },
+        "k2_to_k3": {
+          "increased_ratio": 0,
+          "new_penalty": 0,
+          "cleared_penalty": 79,
+          "same_min_work_cost_lower_unrestricted": 0
+        }
+      },
+      "examples": {
+        "k1": [
+          11577,
+          32299,
+          24595
+        ],
+        "k2": [
+          46377,
+          47177,
+          45682
+        ],
+        "k3": [
+          1477,
+          78777,
+          78285
+        ],
+        "B100": [
+          8277,
+          6614,
+          5952
+        ],
+        "J100": [
+          8277,
+          6614,
+          5952
+        ],
+        "B101": [
+          8277,
+          6614,
+          5943
+        ],
+        "J101": [
+          8277,
+          6614,
+          5943
+        ],
+        "B125": [
+          51452,
+          65292,
+          64210
+        ],
+        "J125": [
+          46377,
+          47177,
+          45682
+        ],
+        "B200": [
+          2,
+          16126,
+          16126
+        ],
+        "J200": [
+          46377,
+          47177,
+          45682
+        ],
+        "J100_to_J101_first_rise": [
+          2927,
+          72531,
+          72457,
+          72531,
+          72454
+        ],
+        "B100_to_B101_first_rise": [
+          3152,
+          68626,
+          67435,
+          68626,
+          67309
+        ],
+        "B101_to_B125_first_rise": [
+          30677,
+          55385,
+          55385,
+          55385,
+          54766
+        ],
+        "J101_to_J125_first_rise": [
+          30677,
+          55385,
+          55385,
+          55385,
+          54766
+        ]
+      }
+    },
+    "row_digest": "3a04ce9db6df4197dafffbd1331e2d30c8e048cf0cc331cd0d1800b0974d4e63"
+  },
+  "start_freeinference": {
+    "8": {
+      "totals": {
+        "groups": 40943,
+        "strict": 55,
+        "ideal": 1099424806,
+        "more_than_100pct": 2003,
+        "more_than_101pct": 1833,
+        "more_than_105pct": 1030,
+        "more_than_110pct": 434,
+        "more_than_125pct": 34,
+        "more_than_150pct": 0,
+        "more_than_200pct": 0,
+        "incompatible_minima": 0
+      },
+      "threshold_slots": {
+        "1": 25309,
+        "2": 10062,
+        "3": 5309,
+        "4": 263
+      },
+      "models": {
+        "k1": {
+          "min_work_cost": 1109570569,
+          "unrestricted_cost": 1099987578,
+          "strict_penalties": 10,
+          "penalties": 11931,
+          "both_above_ideal": 15634
+        },
+        "k2": {
+          "min_work_cost": 1099496711,
+          "unrestricted_cost": 1099439336,
+          "strict_penalties": 0,
+          "penalties": 3772,
+          "both_above_ideal": 5572
+        },
+        "k3": {
+          "min_work_cost": 1099426130,
+          "unrestricted_cost": 1099425147,
+          "strict_penalties": 0,
+          "penalties": 154,
+          "both_above_ideal": 263
+        },
+        "B100": {
+          "min_work_cost": 1100336665,
+          "unrestricted_cost": 1099474508,
+          "strict_penalties": 0,
+          "penalties": 1701,
+          "both_above_ideal": 2003
+        },
+        "J100": {
+          "min_work_cost": 1100397314,
+          "unrestricted_cost": 1099486386,
+          "strict_penalties": 0,
+          "penalties": 4689,
+          "both_above_ideal": 6382,
+          "joint_min_work_higher": 96,
+          "joint_unrestricted_higher": 327,
+          "joint_only_penalty": 1
+        },
+        "B101": {
+          "min_work_cost": 1099708884,
+          "unrestricted_cost": 1099463575,
+          "strict_penalties": 0,
+          "penalties": 1532,
+          "both_above_ideal": 1833
+        },
+        "J101": {
+          "min_work_cost": 1099770644,
+          "unrestricted_cost": 1099475660,
+          "strict_penalties": 0,
+          "penalties": 4524,
+          "both_above_ideal": 6216,
+          "joint_min_work_higher": 96,
+          "joint_unrestricted_higher": 328,
+          "joint_only_penalty": 1
+        },
+        "B125": {
+          "min_work_cost": 1099430935,
+          "unrestricted_cost": 1099425477,
+          "strict_penalties": 0,
+          "penalties": 13,
+          "both_above_ideal": 34
+        },
+        "J125": {
+          "min_work_cost": 1099502768,
+          "unrestricted_cost": 1099439962,
+          "strict_penalties": 0,
+          "penalties": 3777,
+          "both_above_ideal": 5581,
+          "joint_min_work_higher": 0,
+          "joint_unrestricted_higher": 0,
+          "joint_only_penalty": 0
+        },
+        "B200": {
+          "min_work_cost": 1099424806,
+          "unrestricted_cost": 1099424806,
+          "strict_penalties": 0,
+          "penalties": 0,
+          "both_above_ideal": 0
+        },
+        "J200": {
+          "min_work_cost": 1099496711,
+          "unrestricted_cost": 1099439336,
+          "strict_penalties": 0,
+          "penalties": 3772,
+          "both_above_ideal": 5572,
+          "joint_min_work_higher": 0,
+          "joint_unrestricted_higher": 0,
+          "joint_only_penalty": 0
+        }
+      },
+      "lower_to_higher": {
+        "B100_to_B101": {
+          "increased_ratio": 86,
+          "new_penalty": 1,
+          "cleared_penalty": 170,
+          "same_min_work_cost_lower_unrestricted": 86
+        },
+        "B101_to_B125": {
+          "increased_ratio": 6,
+          "new_penalty": 3,
+          "cleared_penalty": 1522,
+          "same_min_work_cost_lower_unrestricted": 5
+        },
+        "B125_to_B200": {
+          "increased_ratio": 0,
+          "new_penalty": 0,
+          "cleared_penalty": 13,
+          "same_min_work_cost_lower_unrestricted": 0
+        },
+        "J100_to_J101": {
+          "increased_ratio": 86,
+          "new_penalty": 1,
+          "cleared_penalty": 166,
+          "same_min_work_cost_lower_unrestricted": 86
+        },
+        "J101_to_J125": {
+          "increased_ratio": 16,
+          "new_penalty": 4,
+          "cleared_penalty": 751,
+          "same_min_work_cost_lower_unrestricted": 7
+        },
+        "J125_to_J200": {
+          "increased_ratio": 0,
+          "new_penalty": 0,
+          "cleared_penalty": 5,
+          "same_min_work_cost_lower_unrestricted": 0
+        },
+        "k1_to_k2": {
+          "increased_ratio": 1,
+          "new_penalty": 1,
+          "cleared_penalty": 8160,
+          "same_min_work_cost_lower_unrestricted": 0
+        },
+        "k2_to_k3": {
+          "increased_ratio": 0,
+          "new_penalty": 0,
+          "cleared_penalty": 3618,
+          "same_min_work_cost_lower_unrestricted": 0
+        }
+      },
+      "examples": {
+        "k1": [
+          34205,
+          19561,
+          11947
+        ],
+        "k2": [
+          11285,
+          758,
+          724
+        ],
+        "k3": [
+          21394,
+          1322,
+          1309
+        ],
+        "B100": [
+          36323,
+          89250,
+          71063
+        ],
+        "J100": [
+          36323,
+          89250,
+          71063
+        ],
+        "B101": [
+          33421,
+          30923,
+          25171
+        ],
+        "J101": [
+          33421,
+          30923,
+          25171
+        ],
+        "B125": [
+          7208,
+          107680,
+          103866
+        ],
+        "J125": [
+          11285,
+          758,
+          724
+        ],
+        "B200": [
+          1,
+          31886,
+          31886
+        ],
+        "J200": [
+          11285,
+          758,
+          724
+        ],
+        "B100_to_B101_first_rise": [
+          196,
+          59551,
+          56680,
+          59551,
+          56637
+        ],
+        "J100_to_J101_first_rise": [
+          196,
+          59551,
+          56680,
+          59551,
+          56637
+        ],
+        "B101_to_B125_first_rise": [
+          741,
+          18285,
+          18285,
+          18285,
+          18198
+        ],
+        "J101_to_J125_first_rise": [
+          741,
+          18285,
+          18285,
+          18285,
+          18198
+        ],
+        "k1_to_k2_first_rise": [
+          12543,
+          8554,
+          8554,
+          8503,
+          8501
+        ]
+      }
+    },
+    "12": {
+      "totals": {
+        "groups": 1706,
+        "strict": 0,
+        "ideal": 75600333,
+        "more_than_100pct": 112,
+        "more_than_101pct": 95,
+        "more_than_105pct": 67,
+        "more_than_110pct": 38,
+        "more_than_125pct": 7,
+        "more_than_150pct": 2,
+        "more_than_200pct": 0,
+        "incompatible_minima": 0
+      },
+      "threshold_slots": {
+        "1": 803,
+        "2": 459,
+        "3": 375,
+        "4": 69
+      },
+      "models": {
+        "k1": {
+          "min_work_cost": 76753290,
+          "unrestricted_cost": 75664978,
+          "strict_penalties": 0,
+          "penalties": 760,
+          "both_above_ideal": 903
+        },
+        "k2": {
+          "min_work_cost": 75615636,
+          "unrestricted_cost": 75602929,
+          "strict_penalties": 0,
+          "penalties": 342,
+          "both_above_ideal": 444
+        },
+        "k3": {
+          "min_work_cost": 75600690,
+          "unrestricted_cost": 75600516,
+          "strict_penalties": 0,
+          "penalties": 27,
+          "both_above_ideal": 69
+        },
+        "B100": {
+          "min_work_cost": 75765161,
+          "unrestricted_cost": 75610474,
+          "strict_penalties": 0,
+          "penalties": 101,
+          "both_above_ideal": 112
+        },
+        "J100": {
+          "min_work_cost": 75779320,
+          "unrestricted_cost": 75612695,
+          "strict_penalties": 0,
+          "penalties": 383,
+          "both_above_ideal": 484,
+          "joint_min_work_higher": 24,
+          "joint_unrestricted_higher": 30,
+          "joint_only_penalty": 0
+        },
+        "B101": {
+          "min_work_cost": 75668933,
+          "unrestricted_cost": 75608692,
+          "strict_penalties": 0,
+          "penalties": 84,
+          "both_above_ideal": 95
+        },
+        "J101": {
+          "min_work_cost": 75683092,
+          "unrestricted_cost": 75610913,
+          "strict_penalties": 0,
+          "penalties": 366,
+          "both_above_ideal": 467,
+          "joint_min_work_higher": 24,
+          "joint_unrestricted_higher": 30,
+          "joint_only_penalty": 0
+        },
+        "B125": {
+          "min_work_cost": 75600406,
+          "unrestricted_cost": 75600367,
+          "strict_penalties": 0,
+          "penalties": 5,
+          "both_above_ideal": 7
+        },
+        "J125": {
+          "min_work_cost": 75615664,
+          "unrestricted_cost": 75602933,
+          "strict_penalties": 0,
+          "penalties": 342,
+          "both_above_ideal": 444,
+          "joint_min_work_higher": 0,
+          "joint_unrestricted_higher": 1,
+          "joint_only_penalty": 0
+        },
+        "B200": {
+          "min_work_cost": 75600333,
+          "unrestricted_cost": 75600333,
+          "strict_penalties": 0,
+          "penalties": 0,
+          "both_above_ideal": 0
+        },
+        "J200": {
+          "min_work_cost": 75615636,
+          "unrestricted_cost": 75602929,
+          "strict_penalties": 0,
+          "penalties": 342,
+          "both_above_ideal": 444,
+          "joint_min_work_higher": 0,
+          "joint_unrestricted_higher": 0,
+          "joint_only_penalty": 0
+        }
+      },
+      "lower_to_higher": {
+        "B100_to_B101": {
+          "increased_ratio": 12,
+          "new_penalty": 0,
+          "cleared_penalty": 17,
+          "same_min_work_cost_lower_unrestricted": 12
+        },
+        "B101_to_B125": {
+          "increased_ratio": 2,
+          "new_penalty": 0,
+          "cleared_penalty": 79,
+          "same_min_work_cost_lower_unrestricted": 2
+        },
+        "B125_to_B200": {
+          "increased_ratio": 0,
+          "new_penalty": 0,
+          "cleared_penalty": 5,
+          "same_min_work_cost_lower_unrestricted": 0
+        },
+        "J100_to_J101": {
+          "increased_ratio": 12,
+          "new_penalty": 0,
+          "cleared_penalty": 17,
+          "same_min_work_cost_lower_unrestricted": 12
+        },
+        "J101_to_J125": {
+          "increased_ratio": 5,
+          "new_penalty": 0,
+          "cleared_penalty": 24,
+          "same_min_work_cost_lower_unrestricted": 2
+        },
+        "J125_to_J200": {
+          "increased_ratio": 0,
+          "new_penalty": 0,
+          "cleared_penalty": 0,
+          "same_min_work_cost_lower_unrestricted": 0
+        },
+        "k1_to_k2": {
+          "increased_ratio": 0,
+          "new_penalty": 0,
+          "cleared_penalty": 418,
+          "same_min_work_cost_lower_unrestricted": 0
+        },
+        "k2_to_k3": {
+          "increased_ratio": 0,
+          "new_penalty": 0,
+          "cleared_penalty": 315,
+          "same_min_work_cost_lower_unrestricted": 0
+        }
+      },
+      "examples": {
+        "k1": [
+          40377,
+          74735,
+          45248
+        ],
+        "k2": [
+          3977,
+          88270,
+          84951
+        ],
+        "k3": [
+          24127,
+          2875,
+          2856
+        ],
+        "B100": [
+          4002,
+          122415,
+          96181
+        ],
+        "J100": [
+          4002,
+          122415,
+          96181
+        ],
+        "B101": [
+          3027,
+          61786,
+          50802
+        ],
+        "J101": [
+          3027,
+          61786,
+          50802
+        ],
+        "B125": [
+          9902,
+          954,
+          929
+        ],
+        "J125": [
+          3977,
+          88270,
+          84951
+        ],
+        "B200": [
+          2,
+          49466,
+          49466
+        ],
+        "J200": [
+          3977,
+          88270,
+          84951
+        ],
+        "B100_to_B101_first_rise": [
+          602,
+          119098,
+          117128,
+          119098,
+          116884
+        ],
+        "J100_to_J101_first_rise": [
+          602,
+          119098,
+          117128,
+          119098,
+          116884
+        ],
+        "B101_to_B125_first_rise": [
+          9902,
+          954,
+          938,
+          954,
+          929
+        ],
+        "J101_to_J125_first_rise": [
+          9902,
+          954,
+          938,
+          954,
+          929
+        ]
+      }
+    },
+    "row_digest": "b7eb60b57881dad85361bbaf8e899183c3657a4d9186e56cefa2f2159d3d9995"
+  },
+  "start_chutes": {
+    "8": {
+      "totals": {
+        "groups": 64477,
+        "strict": 4529,
+        "ideal": 1335216919,
+        "more_than_100pct": 952,
+        "more_than_101pct": 398,
+        "more_than_105pct": 215,
+        "more_than_110pct": 127,
+        "more_than_125pct": 18,
+        "more_than_150pct": 0,
+        "more_than_200pct": 0,
+        "incompatible_minima": 0
+      },
+      "threshold_slots": {
+        "1": 51958,
+        "2": 12041,
+        "3": 475,
+        "4": 3
+      },
+      "models": {
+        "k1": {
+          "min_work_cost": 1344402316,
+          "unrestricted_cost": 1336229021,
+          "strict_penalties": 394,
+          "penalties": 9838,
+          "both_above_ideal": 12519
+        },
+        "k2": {
+          "min_work_cost": 1335297913,
+          "unrestricted_cost": 1335220000,
+          "strict_penalties": 18,
+          "penalties": 443,
+          "both_above_ideal": 478
+        },
+        "k3": {
+          "min_work_cost": 1335217119,
+          "unrestricted_cost": 1335216923,
+          "strict_penalties": 0,
+          "penalties": 3,
+          "both_above_ideal": 3
+        },
+        "B100": {
+          "min_work_cost": 1335863647,
+          "unrestricted_cost": 1335292716,
+          "strict_penalties": 4,
+          "penalties": 815,
+          "both_above_ideal": 952
+        },
+        "J100": {
+          "min_work_cost": 1335941400,
+          "unrestricted_cost": 1335295238,
+          "strict_penalties": 22,
+          "penalties": 1223,
+          "both_above_ideal": 1390,
+          "joint_min_work_higher": 18,
+          "joint_unrestricted_higher": 5,
+          "joint_only_penalty": 0
+        },
+        "B101": {
+          "min_work_cost": 1335459637,
+          "unrestricted_cost": 1335278334,
+          "strict_penalties": 3,
+          "penalties": 289,
+          "both_above_ideal": 398
+        },
+        "J101": {
+          "min_work_cost": 1335539519,
+          "unrestricted_cost": 1335280978,
+          "strict_penalties": 21,
+          "penalties": 725,
+          "both_above_ideal": 864,
+          "joint_min_work_higher": 1,
+          "joint_unrestricted_higher": 5,
+          "joint_only_penalty": 0
+        },
+        "B125": {
+          "min_work_cost": 1335224564,
+          "unrestricted_cost": 1335218504,
+          "strict_penalties": 0,
+          "penalties": 11,
+          "both_above_ideal": 18
+        },
+        "J125": {
+          "min_work_cost": 1335305462,
+          "unrestricted_cost": 1335221576,
+          "strict_penalties": 18,
+          "penalties": 453,
+          "both_above_ideal": 495,
+          "joint_min_work_higher": 0,
+          "joint_unrestricted_higher": 0,
+          "joint_only_penalty": 0
+        },
+        "B200": {
+          "min_work_cost": 1335216919,
+          "unrestricted_cost": 1335216919,
+          "strict_penalties": 0,
+          "penalties": 0,
+          "both_above_ideal": 0
+        },
+        "J200": {
+          "min_work_cost": 1335297913,
+          "unrestricted_cost": 1335220000,
+          "strict_penalties": 18,
+          "penalties": 443,
+          "both_above_ideal": 478,
+          "joint_min_work_higher": 0,
+          "joint_unrestricted_higher": 0,
+          "joint_only_penalty": 0
+        }
+      },
+      "lower_to_higher": {
+        "B100_to_B101": {
+          "increased_ratio": 283,
+          "new_penalty": 15,
+          "cleared_penalty": 541,
+          "same_min_work_cost_lower_unrestricted": 281
+        },
+        "B101_to_B125": {
+          "increased_ratio": 11,
+          "new_penalty": 6,
+          "cleared_penalty": 284,
+          "same_min_work_cost_lower_unrestricted": 11
+        },
+        "B125_to_B200": {
+          "increased_ratio": 0,
+          "new_penalty": 0,
+          "cleared_penalty": 11,
+          "same_min_work_cost_lower_unrestricted": 0
+        },
+        "J100_to_J101": {
+          "increased_ratio": 281,
+          "new_penalty": 15,
+          "cleared_penalty": 513,
+          "same_min_work_cost_lower_unrestricted": 279
+        },
+        "J101_to_J125": {
+          "increased_ratio": 11,
+          "new_penalty": 6,
+          "cleared_penalty": 278,
+          "same_min_work_cost_lower_unrestricted": 11
+        },
+        "J125_to_J200": {
+          "increased_ratio": 0,
+          "new_penalty": 0,
+          "cleared_penalty": 10,
+          "same_min_work_cost_lower_unrestricted": 0
+        },
+        "k1_to_k2": {
+          "increased_ratio": 2,
+          "new_penalty": 0,
+          "cleared_penalty": 9395,
+          "same_min_work_cost_lower_unrestricted": 0
+        },
+        "k2_to_k3": {
+          "increased_ratio": 0,
+          "new_penalty": 0,
+          "cleared_penalty": 440,
+          "same_min_work_cost_lower_unrestricted": 0
+        }
+      },
+      "examples": {
+        "k1": [
+          6817,
+          55420,
+          36527
+        ],
+        "k2": [
+          11230,
+          24628,
+          23826
+        ],
+        "k3": [
+          11245,
+          12357,
+          12292
+        ],
+        "B100": [
+          53876,
+          26828,
+          19938
+        ],
+        "J100": [
+          53876,
+          26828,
+          19938
+        ],
+        "B101": [
+          53876,
+          26828,
+          19904
+        ],
+        "J101": [
+          53876,
+          26828,
+          19904
+        ],
+        "B125": [
+          45635,
+          22603,
+          21449
+        ],
+        "J125": [
+          45635,
+          22603,
+          21449
+        ],
+        "B200": [
+          1,
+          5673,
+          5673
+        ],
+        "J200": [
+          11230,
+          24628,
+          23826
+        ],
+        "B100_to_B101_first_rise": [
+          45,
+          7593,
+          7586,
+          7593,
+          7574
+        ],
+        "J100_to_J101_first_rise": [
+          45,
+          7593,
+          7586,
+          7593,
+          7574
+        ],
+        "B101_to_B125_first_rise": [
+          132,
+          10854,
+          10740,
+          10854,
+          10534
+        ],
+        "J101_to_J125_first_rise": [
+          132,
+          10854,
+          10740,
+          10854,
+          10534
+        ],
+        "k1_to_k2_first_rise": [
+          11667,
+          60072,
+          60030,
+          59509,
+          59460
+        ]
+      }
+    },
+    "12": {
+      "totals": {
+        "groups": 2687,
+        "strict": 90,
+        "ideal": 99282264,
+        "more_than_100pct": 117,
+        "more_than_101pct": 52,
+        "more_than_105pct": 33,
+        "more_than_110pct": 22,
+        "more_than_125pct": 3,
+        "more_than_150pct": 0,
+        "more_than_200pct": 0,
+        "incompatible_minima": 0
+      },
+      "threshold_slots": {
+        "1": 1741,
+        "2": 854,
+        "3": 88,
+        "4": 4
+      },
+      "models": {
+        "k1": {
+          "min_work_cost": 100495980,
+          "unrestricted_cost": 99435331,
+          "strict_penalties": 11,
+          "penalties": 729,
+          "both_above_ideal": 946
+        },
+        "k2": {
+          "min_work_cost": 99316068,
+          "unrestricted_cost": 99285300,
+          "strict_penalties": 0,
+          "penalties": 77,
+          "both_above_ideal": 92
+        },
+        "k3": {
+          "min_work_cost": 99283125,
+          "unrestricted_cost": 99282268,
+          "strict_penalties": 0,
+          "penalties": 4,
+          "both_above_ideal": 4
+        },
+        "B100": {
+          "min_work_cost": 99414259,
+          "unrestricted_cost": 99299996,
+          "strict_penalties": 0,
+          "penalties": 108,
+          "both_above_ideal": 117
+        },
+        "J100": {
+          "min_work_cost": 99442444,
+          "unrestricted_cost": 99301873,
+          "strict_penalties": 0,
+          "penalties": 167,
+          "both_above_ideal": 186,
+          "joint_min_work_higher": 15,
+          "joint_unrestricted_higher": 6,
+          "joint_only_penalty": 0
+        },
+        "B101": {
+          "min_work_cost": 99356932,
+          "unrestricted_cost": 99297392,
+          "strict_penalties": 0,
+          "penalties": 44,
+          "both_above_ideal": 52
+        },
+        "J101": {
+          "min_work_cost": 99386822,
+          "unrestricted_cost": 99299622,
+          "strict_penalties": 0,
+          "penalties": 116,
+          "both_above_ideal": 134,
+          "joint_min_work_higher": 5,
+          "joint_unrestricted_higher": 9,
+          "joint_only_penalty": 0
+        },
+        "B125": {
+          "min_work_cost": 99284681,
+          "unrestricted_cost": 99283599,
+          "strict_penalties": 0,
+          "penalties": 1,
+          "both_above_ideal": 3
+        },
+        "J125": {
+          "min_work_cost": 99318485,
+          "unrestricted_cost": 99286635,
+          "strict_penalties": 0,
+          "penalties": 78,
+          "both_above_ideal": 95,
+          "joint_min_work_higher": 0,
+          "joint_unrestricted_higher": 0,
+          "joint_only_penalty": 0
+        },
+        "B200": {
+          "min_work_cost": 99282264,
+          "unrestricted_cost": 99282264,
+          "strict_penalties": 0,
+          "penalties": 0,
+          "both_above_ideal": 0
+        },
+        "J200": {
+          "min_work_cost": 99316068,
+          "unrestricted_cost": 99285300,
+          "strict_penalties": 0,
+          "penalties": 77,
+          "both_above_ideal": 92,
+          "joint_min_work_higher": 0,
+          "joint_unrestricted_higher": 0,
+          "joint_only_penalty": 0
+        }
+      },
+      "lower_to_higher": {
+        "B100_to_B101": {
+          "increased_ratio": 44,
+          "new_penalty": 1,
+          "cleared_penalty": 65,
+          "same_min_work_cost_lower_unrestricted": 44
+        },
+        "B101_to_B125": {
+          "increased_ratio": 1,
+          "new_penalty": 0,
+          "cleared_penalty": 43,
+          "same_min_work_cost_lower_unrestricted": 0
+        },
+        "B125_to_B200": {
+          "increased_ratio": 0,
+          "new_penalty": 0,
+          "cleared_penalty": 1,
+          "same_min_work_cost_lower_unrestricted": 0
+        },
+        "J100_to_J101": {
+          "increased_ratio": 39,
+          "new_penalty": 1,
+          "cleared_penalty": 52,
+          "same_min_work_cost_lower_unrestricted": 39
+        },
+        "J101_to_J125": {
+          "increased_ratio": 1,
+          "new_penalty": 0,
+          "cleared_penalty": 38,
+          "same_min_work_cost_lower_unrestricted": 0
+        },
+        "J125_to_J200": {
+          "increased_ratio": 0,
+          "new_penalty": 0,
+          "cleared_penalty": 1,
+          "same_min_work_cost_lower_unrestricted": 0
+        },
+        "k1_to_k2": {
+          "increased_ratio": 0,
+          "new_penalty": 0,
+          "cleared_penalty": 652,
+          "same_min_work_cost_lower_unrestricted": 0
+        },
+        "k2_to_k3": {
+          "increased_ratio": 0,
+          "new_penalty": 0,
+          "cleared_penalty": 73,
+          "same_min_work_cost_lower_unrestricted": 0
+        }
+      },
+      "examples": {
+        "k1": [
+          36177,
+          35144,
+          25604
+        ],
+        "k2": [
+          34327,
+          32137,
+          30178
+        ],
+        "k3": [
+          1477,
+          76020,
+          75421
+        ],
+        "B100": [
+          66377,
+          45212,
+          41932
+        ],
+        "J100": [
+          66377,
+          45212,
+          41932
+        ],
+        "B101": [
+          66377,
+          45212,
+          41917
+        ],
+        "J101": [
+          66377,
+          45212,
+          41917
+        ],
+        "B125": [
+          51452,
+          65292,
+          64210
+        ],
+        "J125": [
+          34327,
+          32137,
+          30178
+        ],
+        "B200": [
+          2,
+          13214,
+          13214
+        ],
+        "J200": [
+          34327,
+          32137,
+          30178
+        ],
+        "B100_to_B101_first_rise": [
+          52,
+          35278,
+          34122,
+          35278,
+          34105
+        ],
+        "J100_to_J101_first_rise": [
+          52,
+          35278,
+          34122,
+          35278,
+          34105
+        ],
+        "B101_to_B125_first_rise": [
+          51452,
+          66886,
+          65950,
+          65292,
+          64210
+        ],
+        "J101_to_J125_first_rise": [
+          51452,
+          66886,
+          65950,
+          65292,
+          64210
+        ]
+      }
+    },
+    "row_digest": "1c818f82fca8e29caf5e4ecee9fe2d4f0437a4616ca2dc1fb4e84cfbbc82d5e7"
+  }
+}

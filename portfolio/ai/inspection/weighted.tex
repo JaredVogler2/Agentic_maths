@@ -84,7 +84,7 @@
 \vspace{-3pt}
 {\color{Light}\rule{\textwidth}{0.5pt}\par}
 \vspace{-5pt}
-\href{https://arxiv.org/abs/2609.36508v1}{Brody, Diwan, Hellerstein and Lidbetter, Theorem 7 and Section 6} give an \(O(\log d)\) approximation for finite coupon collection at unit cost and suggest exploiting independence. Here independence gives a constant even with different prices. The argument also explains how an exact last-item hardness result can hold for a problem with good approximate orders.
+\href{https://arxiv.org/abs/2609.36508v1}{Brody, Diwan, Hellerstein and Lidbetter, Theorem 7 and Section 6} give an \(O(\log d)\) approximation for finite coupon collection at unit cost and suggest exploiting independence. Here independence gives a constant even with different prices. The argument also explains how an \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inspection/duplicates.pdf}{exact last-item hardness result} can hold for a problem with good approximate orders.
 
 \textbf{Theorem.} Let \(n\) independent dice have given rational distributions \(p_{ic}\) on \(d\) colors and positive rational roll costs \(c_i\). A permutation is fixed before any rolls. Roll each die at most once, in order, until all colors appear or all dice have been rolled. There is a deterministic polynomial-time algorithm with expected cost at most \textbf{11 times} the optimum over such orders.
 
@@ -205,9 +205,9 @@ Set \(r=17/16\) and use sixteen lists, one for each residue of \(i\) modulo 16 a
 
 \section{Finite checks}\label{finite-checks}
 
-The checker uses the Python standard library. It compares 96,246 explicit residual rows with the layered minimization, then challenges (5) using 150 fractional profiles. In the latter calculation an approximate logarithm proposes an integer \(l\). A single row (2) at that integer then certifies (5) by a rational comparison. No numerical tolerance is used. There are 49 positive cutoffs \(h\) and 88 profiles with a saturated coordinate.
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inspection/scripts/weighted.py}{checker} uses the Python standard library. It compares 96,246 explicit residual rows with the layered minimization, then challenges (5) using 150 fractional profiles. In the latter calculation an approximate logarithm proposes an integer \(l\). A single row (2) at that integer then certifies (5) by a rational comparison. No numerical tolerance is used. There are 49 positive cutoffs \(h\) and 88 profiles with a saturated coordinate.
 
-A separate test constructs all sixteen orders on four small dice collections, checking every budget against every affordable subset and the final bound against exhaustive permutation search. To keep the check independent of an LP package, it searches a finite set of points including \textbf{all integral choices}, minimizing the starting potential directly. This validates the rounding, concatenation and arithmetic of the bound. It does not run a production LP solver or estimate the worst approximation ratio. See the record.
+A separate test constructs all sixteen orders on four small dice collections, checking every budget against every affordable subset and the final bound against exhaustive permutation search. To keep the check independent of an LP package, it searches a finite set of points including \textbf{all integral choices}, minimizing the starting potential directly. This validates the rounding, concatenation and arithmetic of the bound. It does not run a production LP solver or estimate the worst approximation ratio. See the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inspection/evidence/weighted.json}{record}.
 
 \begin{verbatim}
 python3 -B scripts/weighted.py

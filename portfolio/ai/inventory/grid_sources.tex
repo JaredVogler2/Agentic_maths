@@ -1,0 +1,105 @@
+% Editable working-paper edition. Compile twice with XeLaTeX, without shell escape.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[left=0.97in,right=0.97in,top=0.96in,bottom=0.96in,headheight=16pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Noto Serif}[Ligatures=TeX]
+\setsansfont{Noto Sans}[Ligatures=TeX]
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\setmathfont{Latin Modern Math}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{graphicx,adjustbox,xcolor}
+\usepackage{longtable,booktabs,array,calc,multirow}
+\usepackage{fancyhdr,lastpage,titlesec,needspace,enumitem}
+\usepackage{caption,placeins}
+\usepackage{xurl}
+\usepackage[unicode=true,breaklinks=true]{hyperref}
+\usepackage{bookmark}
+\usepackage{fvextra}
+\definecolor{Ink}{HTML}{172F42}
+\definecolor{Body}{HTML}{18232C}
+\definecolor{Note}{HTML}{4C6271}
+\definecolor{Accent}{HTML}{006961}
+\definecolor{Light}{HTML}{B3C8CD}
+\definecolor{Link}{HTML}{006475}
+\hypersetup{pdftitle={What is already known about learning with censored demand?},pdfauthor={Jared Vogler, research program lead},pdfsubject={AI-assisted working paper for independent review},colorlinks=true,urlcolor=Link,linkcolor=Link,citecolor=Link,bookmarksopen=true}
+\urlstyle{same}
+\providecommand{\tightlist}{\setlength{\itemsep}{1.3pt}\setlength{\parskip}{1pt}}
+\RenewDocumentEnvironment{verbatim}{}{\VerbatimEnvironment\begin{Verbatim}[fontsize=\footnotesize,breaklines]}{\end{Verbatim}}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>0.48\textheight 0.48\textheight\else\Gin@nat@height\fi}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\makeatother
+\captionsetup{labelfont={bf,sf,color=Accent},textfont={sf,small,color=Note},justification=raggedright,singlelinecheck=false}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt plus 0.8pt minus 0.7pt}
+\setlength{\emergencystretch}{2.6em}
+\setlength{\tabcolsep}{4.1pt}
+\setlength{\LTpre}{5pt}
+\setlength{\LTpost}{5pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.18}
+\AtBeginEnvironment{longtable}{\small\sffamily\color{Ink}\setlength{\parskip}{0pt}}
+\AtBeginEnvironment{figure}{\centering}
+\setlist{leftmargin=1.55em,itemsep=2.6pt,parsep=0pt,topsep=1pt}
+\setlist[itemize]{label=\textcolor{Accent}{\small\textbullet}}
+\setlist[enumerate]{font=\bfseries\sffamily\color{Accent}}
+\renewcommand{\baselinestretch}{1.055}
+\setcounter{secnumdepth}{-1}
+\titleformat{\section}{\sffamily\bfseries\color{Ink}\fontsize{14.2}{17.6}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{Accent}\fontsize{11.2}{14.2}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{Ink}\normalsize\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt plus 1pt minus 2pt}{3pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{1pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\postdisplaypenalty=300
+\allowdisplaybreaks[1]
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\microtext}{\sffamily\fontsize{8}{10}\selectfont}
+\fancyhead[L]{\microtext\bfseries\color{Accent}VOGLER\quad\textcolor{Light}{/}\quad\textcolor{Note}{Lost-sales inventory}}
+\fancyhead[R]{\microtext\color{Note}WORKING PAPER \quad\textbf{\textcolor{Accent}{15}}}
+\fancyfoot[L]{\microtext\color{Note}\href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/ai/inventory}{Study files}\quad\textcolor{Light}{/}\quad\href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/validation.pdf}{Validation sheet}\quad\textcolor{Light}{/}\quad For independent review}
+\fancyfoot[R]{\microtext\color{Note}1 January 2027\qquad\textcolor{Ink}{\textbf{\thepage}}\enspace/\enspace\pageref*{LastPage}}
+\raggedbottom
+\begin{document}
+\color{Body}
+\pdfbookmark[0]{What is already known about learning with censored demand?}{paper}
+{\color{Accent}\rule{\textwidth}{1.3pt}\par}
+\vspace{2pt}
+{\sffamily\bfseries\color{Accent}\fontsize{9.1}{11.4}\selectfont\addfontfeatures{LetterSpace=6}TECHNICAL SUPPLEMENT \quad / \quad INVENTORY CONTROL\par}
+\vspace{1.2pt}
+{\sffamily\bfseries\fontsize{23}{27.5}\selectfont\raggedright\color{Ink}What is already known about learning with censored demand?\par}
+\vspace{2pt}
+{\sffamily\color{Note}\fontsize{9.1}{12.25}\selectfont
+\textbf{\textcolor{Ink}{Jared Vogler}} initiated this research program and directed the AI-assisted work. OpenAI Codex developed the draft analysis, tests and text. The findings need independent review.\par}
+\vspace{-3pt}
+{\color{Light}\rule{\textwidth}{0.5pt}\par}
+\vspace{-5pt}
+This is a targeted literature screen for the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/lots.pdf}{order grid}, \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/grid.pdf}{local regret}, and \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/stopping.pdf}{stopping} results. Searches used SciSpace, followed by public preprints and bibliographic records. Search terms included inventory with censored sales and a lead time, discrete items, infinitesimal orders, lost-sales integrality, randomized cumulative rounding, Bernoulli base-stock optimality, local asymptotic minimax regret and one-armed bandits. Coverage is incomplete. In particular, failure to find the same formula in an abstract does not establish priority.
+
+\section{Comparisons to make before submission}\label{comparisons-to-make-before-submission}
+
+\textbf{Learning inventory policies.} \href{https://doi.org/10.1287/mnsc.2019.3288}{Zhang, Chao and Shi} study learning from censored demand with positive lead times and an optimal base-stock benchmark. \href{https://doi.org/10.1287/opre.2022.0273}{Lyu, Zhang and Xin} use a Kaplan--Meier estimator and simulation for learning, including the capped base-stock class. The abstracts were checked against the \href{https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2922820}{first} and \href{https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3944354}{second} working paper records. These comparisons are at abstract level. In the local result, the probability family shrinks with sample and horizon, and the optimal unit or zero policy is verified directly among all policies in that family. The target is the leading constant and the role of allowable quantities. No improvement in a distribution-free rate is asserted.
+
+\textbf{Observing a stockout.} \href{https://doi.org/10.1287/mnsc.1120.1654}{Besbes and Muharremoglu} already distinguish the consequences of demand censoring in discrete and continuous cases and the value of a lost-sales indicator. \href{https://doi.org/10.1111/poms.13824}{Lee} studies discrete items with unknown censored demand and convex inventory costs. The records and abstracts were checked. Our demand is binary throughout the learning result, order quantities vary with the grid, and a zero-stock date does not provide a lost-sales indicator. \href{https://doi.org/10.1287/opre.50.3.517.7752}{Ding, Puterman and Bisi} and \href{https://doi.org/10.1287/opre.1080.0609}{Bensoussan, Çakanyıldırım and Sethi} are precedents for experimenting with orders and for the use of unnormalized probabilities. These are abstract-level references.
+
+\textbf{Offline samples and regret.} \href{https://arxiv.org/abs/2409.03505v5}{Chen and Ma, version 5}, including Theorem 2, organize data-driven newsvendor regret rates by the behavior of the demand law. \href{https://arxiv.org/abs/2412.01763v3}{Hssaine and Sinclair, version 3}, particularly the introduction and model, study historical censoring and the observable boundary in a distributionally robust newsvendor problem. These preprint sections were inspected. The new local comparison includes operating-period learning and carrying stock across periods, with a positive delay on orders. A \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/learning.pdf}{separate transfer analysis} in the same study treats offline fitting with real observations.
+
+\textbf{Rounding.} Random shifts and integral solutions are established tools. See \href{https://doi.org/10.1287/opre.49.4.599.11222}{Teo and Bertsimas} on randomized rounding in lot sizing and \href{https://doi.org/10.1111/poms.12104}{Chen, Dawande and Janakiraman} on integrality with integer demand. Titles and indexed abstracts were screened. Review the full proofs before claiming an extension. The specific point to check is whether a single ordering policy can simulate its own \textbf{censored information history} on a finer, possibly non-nested grid for every demand path. The six-period nonattainment example depends on maintaining that history.
+
+\textbf{The stopping limit.} \href{https://doi.org/10.3982/ecta21075}{Adusumilli}, \href{https://arxiv.org/abs/2112.06363v16}{preprint version 16, Sections 2.2.3 and 2.4}, discusses retirement policies and minimax risk for one-armed bandit experiments. We inspected the one-armed and minimax passages. Gaussian local experiments and the retirement problem are prior work. Our reduction needs a separate observation budget because a sale can force blind dates during replenishment. No conjectured least-favorable prior or numerical constant from that article is used.
+
+\textbf{Still to check.} \href{https://doi.org/10.1007/s10957-014-0537-3}{Li} analyzes optimal policies and bounds in a discrete-time lost-sales system with positive lead time. Only the indexed summary was available for this comparison. Review the finite and average oracle thresholds against the full structural literature, including the 2026 working papers in the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/SOURCES.md}{main study ledger}. Also compare the finite example against Bayesian inventory models with partially observed demand, including \href{https://doi.org/10.1007/s10957-007-9311-0}{Bensoussan and coauthors}, before giving the result a priority label.
+
+No commercial data, user traces or AI-model scores enter these mathematical claims. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/grid_checks.pdf}{finite calculations} use synthetic inputs. The proof for fine grids would require revision if sales are rounded, holding has a fixed component, or positive stock does not reveal the binary outcome.
+
+\end{document}

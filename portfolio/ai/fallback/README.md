@@ -6,26 +6,27 @@
 
 *Jared Vogler research program · AI-assisted working paper · 1 January 2027*
 
-Pairwise reports can leave a third attempt undecided. On 2026 voice data, withholding each task family before choosing backups changed a net gain of 3.75 to a loss of 1.25.
+Withholding whole task families reversed the gain from a backup rule on 2026 voice calls. The main December 28 mobile comparison gave the same stopping decision for both seed rules. Goal changes matter in interpreting apparent recoveries.
 
-[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Mobile agent plan](MOBILE_PLAN.md) · [Verification and backup policies](audit.pdf) · [Audit calculations](evidence/voice_audit_results.txt) · [Calculator](scripts/voice_audit.py)
+[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Mobile results](mobile.pdf) · [Plan](MOBILE_PLAN.md) · [Goal changes](mismatch.pdf) · [Relabeling](relabel.pdf) · [Voice backup policies](audit.pdf) · [Audit calculations](evidence/voice_audit_results.txt) · [Calculator](scripts/voice_audit.py)
 
 ## First questions for review
 
-Check the shared matching law and the voice certificates. Under what conditions would a real verifier miss clusters of failures, and can its audit sensitivity be bounded on each missed request?
+Can a service fix the task state and vary model randomness separately? Test whether the same-goal bounds predict the decisions in a controlled retry experiment.
 
 ## Study guide
 
-How often can a third agent rescue a task the first two missed? In the text replays, the evaluator applies one trial-matching law to all tasks. In the voice replay each system has one trial per task, and the evaluator can deliberately suppress the higher-order outcome counts. The main analyses assume fresh starts and perfect success checks.
+How often can a third agent rescue a task the first two missed? In the text replays, the evaluator applies one trial-matching law to all tasks. In the voice replay each system has one trial per task, and the evaluator can deliberately suppress the higher-order outcome counts. A mobile test asks what happens when a seed can change the request itself. The main analyses assume fresh starts and perfect success checks.
 
 * In the June 2025 retail panel, 86/185 and 96/185 are both attainable recovery rates while preserving all three uniform pair tables. Product resampling gives 91/185. Simply matching the same trial number across all models gives 26/48 and reverses the half-value decision. This latter rule changes the pairwise tables.
 * The minimum total variation from product matching to half-value break-even is **1/32** with only the single labels uniform, **9/256** if the initial pair must also be uniform and **3/32** with all three pairs uniform. Each bound is exact.
 * In a separate 2026 banking panel with 1,552 observed attempts, one model triple requires fractional matching to attain the lower endpoints. Deterministically assigning one backup label per initial pair misses those endpoints. The gap is small.
 * The four newest voice-v2 submissions in the pinned November and December 2026 data have 3,600 scored calls. The candidate backups each recover 13 of 45 shared failures. Just five recoveries coincide. At a price of a quarter success per call, a policy that uses only the service domain has a positive fixed-panel guarantee of 0.25 success units across 900 opportunities. The total drops to −4 when holding out whole task families, under all 120 fixed tie priorities.
 * With all eight voice packages (7,187 scores), a detector may miss failures in two or three task families. At a quarter price the supplement identifies the exact range of audit sensitivities and budgets where a fourth call helps. Its gain over an optimized single backup stays below 0.0895 success units across 900 requests. The router uses the same distribution of backup lists across requests.
+* In a planned comparison using a December 2026 mobile release outside the original benchmark family, the primary comparison favored stopping under both designs. One secondary order in 12 reversed at the quarter price. An exploratory audit found no reversal in any of 39 cases if reached attempts had to preserve the same goal string.
 * These are exact bounds on replay designs. Real retries can carry state, lack reliable verification or use a prescribed randomization. No seed-coupling assumption about model providers is inferred from the logs.
 
-The companion resource-limits study shares 4,400 of these 12,075 scores. The overlap includes 912 telecom and 388 banking trials, all 1,800 December voice calls and 1,300 October scores. The two studies analyze 13,375 distinct records and address different questions.
+The companion resource-limits study shares 4,400 of these 13,783 scores. The overlap includes 912 telecom and 388 banking trials, all 1,800 December voice calls and 1,300 October scores. The two studies analyze 15,083 distinct records and address different questions.
 
 Start with [the manuscript](paper.md), [source and license notes](SOURCES.md) and [verification transcript](evidence/replay.txt).
 
@@ -36,9 +37,27 @@ From this directory, use Python 3.10 or later. The checks need only the standard
     python -B quickcheck.py
     python -B replay.py
 
-The first command verifies two explicit pairwise-uniform schedules and the sharp distance to break-even with all pair tables fixed. The second checks [all three break-even distances](scripts/break_even.py) plus 174 ratio and 24 distance certificates with exact rational arithmetic, exercises negative controls and recomputes assignment and Latin-square comparisons. It also verifies both archived voice transcripts, including the audit and fallback planner. It should finish in seconds with a PASS line. Do not enable Python optimization.
+The first command verifies two explicit pairwise-uniform schedules and the sharp distance to break-even with all pair tables fixed. It also checks the primary AndroidWorld result. The second checks [all three break-even distances](scripts/break_even.py) plus 174 ratio and 24 distance certificates with exact rational arithmetic, exercises negative controls and recomputes assignment and Latin-square comparisons. It verifies the voice transcripts, mobile results, budget frontiers and relabeling certificates. Expect a PASS line after several seconds on a typical workstation. Do not enable Python optimization.
 
 The [historical masks](evidence/panel.csv) use one bit per label from 0 to 3. A one means failure. C, G and O denote the historical Claude, GPT and o4-mini arms. The [banking file](evidence/banking.json) retains only aggregate counts of all failures and sole successes in each of 64 lexicographically ordered cells for every three-model subset. In this file C, G, K and Q denote Opus 5, Grok 4.5, Kimi K3 and Qwen 3.8 Max. The [certificates](evidence/certificates.json) store sparse, zero-based primal and dual vectors as fractions. [Model definitions](scripts/model.py) and [distance constraints](scripts/frontier.py) fix the ordering.
+
+## External mobile check and two matching questions
+
+Start with the [plan](MOBILE_PLAN.md), the [mobile report](MOBILE.md) and the [complete planned results](evidence/mobile_plan.csv). The plan was posted after the aggregate leaderboard was visible and before retrieving the run-level score files. AndroidWorld contributes 1,390 scored runs across four harnesses on the same October 2026 DeepSeek model. MobileWorld contributes 318, including 80 mobile-use scores used only to verify the panel. Both panels were released December 28. Only AndroidWorld has three seeds. Of 116 templates, 74 change visible goals at every seed. Mixed-goal rescues drive the secondary decision reversal. Crediting those rescues at 95% removes it for every common pairwise-uniform law.
+
+The [mismatch proof](MISMATCH.md) gives sharp frontiers for any cascade length. An [exact calculator](scripts/mobile_policy.py) works on binary arrays. A [flow solver](scripts/mobile_flow.py) returns explicit schedules for arbitrary rewards by stopping position. The [label proof](RELABEL.md) asks when renaming labels on each task can recover the taskwise bounds. For the historical 278 rows the minimum number of changed rows needed to attain both ends under a single naming convention is 11.
+
+The following commands run offline. The [modified score extract](evidence/mobile_scores.json) credits Christian Kasim Loan under [Apache-2.0](evidence/mobile_LICENSE.txt). See the [sensitivity results](evidence/mobile_exploratory.txt), [all mismatch tests](evidence/mobile_mismatch.txt) and [relabeling checks](evidence/relabel.txt). The full replay includes them.
+
+    python -B scripts/mobile.py
+    python -B scripts/mobile_mismatch.py
+    python -B scripts/mobile_flow.py
+    python -B scripts/relabel.py
+
+For optional source verification, [the reconstruction script](scripts/rebuild_mobile.py) fetches the two pinned public CSVs in memory. Add `--source DIR` to use local copies named `androidworld.csv` and `mobileworld.csv`. It verifies both hashes and every field of the public extract. The second command uses the optional plotting requirements.
+
+    python -B scripts/rebuild_mobile.py
+    python -B scripts/plot_mobile.py mobile.pdf
 
 ## Voice replay and verification errors
 

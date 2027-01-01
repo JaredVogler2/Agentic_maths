@@ -1,0 +1,54 @@
+Control tree values checked individually 256.
+Training problems 240. Tree classifications 19070784. Direct endpoint LP checks 683.
+All feasible binary prefix trees of size equal to (exact) or at most (upto) the budget, with arbitrary orientations.
+Positive gaps favor transfer. Secondary requires maximum center product among primary winners.
+Direction-wise hindsight bounds may choose a different source optimum for each destination.
+from to method level limit source_nonunique local_nonunique max_source_count max_local_count mean_low mean_selected mean_high strict_transfer_losses strict_transfer_wins
+0.8B 2B robust primary exact 21 25 40034 127356 -1477/1280 -2581/2560 -1207/2560 18 0
+0.8B Dory robust primary exact 21 28 40034 184616 -497/256 -31/16 -101/80 18 0
+0.8B 2B robust secondary exact 13 4 12400 240 -1441/1280 -2581/2560 -1013/1280 28 0
+0.8B Dory robust secondary exact 13 27 12400 184616 -497/256 -31/16 -8/5 24 0
+0.8B 2B robust primary upto 21 25 59465 194940 -1477/1280 -2581/2560 -1207/2560 18 0
+0.8B Dory robust primary upto 21 28 59465 287203 -497/256 -31/16 -101/80 18 0
+0.8B 2B robust secondary upto 13 4 16947 313 -1441/1280 -2581/2560 -1013/1280 28 0
+0.8B Dory robust secondary upto 13 27 16947 287203 -497/256 -31/16 -8/5 24 0
+0.8B 2B tv primary exact 24 26 127356 127356 -135/128 -2299/2560 -687/2560 15 0
+0.8B Dory tv primary exact 24 28 127356 184616 -245/128 -489/256 -499/512 15 0
+0.8B 2B tv secondary exact 13 4 12400 240 -65/64 -2299/2560 -109/160 28 0
+0.8B Dory tv secondary exact 13 27 12400 184616 -245/128 -489/256 -2013/1280 24 0
+0.8B 2B tv primary upto 24 26 194940 194940 -135/128 -2299/2560 -687/2560 15 0
+0.8B Dory tv primary upto 24 28 194940 287203 -245/128 -489/256 -499/512 15 0
+0.8B 2B tv secondary upto 13 4 16947 313 -65/64 -2299/2560 -109/160 28 0
+0.8B Dory tv secondary upto 13 27 16947 287203 -245/128 -489/256 -2013/1280 24 0
+2B 0.8B robust primary exact 25 21 127356 40034 -2763/2560 -2509/2560 -613/1280 17 0
+2B Dory robust primary exact 25 28 127356 184616 -4219/2560 -3953/2560 -317/512 11 0
+2B 0.8B robust secondary exact 4 13 240 12400 -2509/2560 -2509/2560 -2279/2560 32 0
+2B Dory robust secondary exact 4 27 240 184616 -3963/2560 -3953/2560 -3951/2560 17 0
+2B 0.8B robust primary upto 25 21 194940 59465 -2763/2560 -2509/2560 -613/1280 17 0
+2B Dory robust primary upto 25 28 194940 287203 -4219/2560 -3953/2560 -317/512 11 0
+2B 0.8B robust secondary upto 4 13 313 16947 -2509/2560 -2509/2560 -2279/2560 32 0
+2B Dory robust secondary upto 4 27 313 287203 -3963/2560 -3953/2560 -3951/2560 17 0
+2B 0.8B tv primary exact 26 24 127356 127356 -709/640 -607/640 -513/1280 15 0
+2B Dory tv primary exact 26 28 127356 184616 -4913/2560 -4519/2560 -2151/2560 17 0
+2B 0.8B tv secondary exact 4 13 240 12400 -607/640 -607/640 -1099/1280 32 0
+2B Dory tv secondary exact 4 27 240 184616 -4529/2560 -4519/2560 -4517/2560 23 0
+2B 0.8B tv primary upto 26 24 194940 194940 -709/640 -607/640 -513/1280 15 0
+2B Dory tv primary upto 26 28 194940 287203 -4913/2560 -4519/2560 -2151/2560 17 0
+2B 0.8B tv secondary upto 4 13 313 16947 -607/640 -607/640 -1099/1280 32 0
+2B Dory tv secondary upto 4 27 313 287203 -4529/2560 -4519/2560 -4517/2560 23 0
+Dory 0.8B robust primary exact 28 21 184616 40034 -1351/1280 -269/256 -51/128 15 0
+Dory 2B robust primary exact 28 25 184616 127356 -1843/2560 -187/512 -59/2560 9 1
+Dory 0.8B robust secondary exact 27 13 184616 12400 -1349/1280 -269/256 -1029/2560 15 0
+Dory 2B robust secondary exact 27 4 184616 240 -1771/2560 -187/512 -399/2560 15 1
+Dory 0.8B robust primary upto 28 21 287203 59465 -1351/1280 -269/256 -51/128 15 0
+Dory 2B robust primary upto 28 25 287203 194940 -1843/2560 -187/512 -59/2560 9 1
+Dory 0.8B robust secondary upto 27 13 287203 16947 -1349/1280 -269/256 -1029/2560 15 0
+Dory 2B robust secondary upto 27 4 287203 313 -1771/2560 -187/512 -399/2560 15 1
+Dory 0.8B tv primary exact 28 24 184616 127356 -1327/1280 -327/320 -827/2560 12 0
+Dory 2B tv primary exact 28 26 184616 127356 -429/640 -39/128 13/320 8 4
+Dory 0.8B tv secondary exact 27 13 184616 12400 -41/40 -327/320 -191/512 14 0
+Dory 2B tv secondary exact 27 4 184616 240 -101/160 -39/128 -61/640 12 4
+Dory 0.8B tv primary upto 28 24 287203 194940 -1327/1280 -327/320 -827/2560 12 0
+Dory 2B tv primary upto 28 26 287203 194940 -429/640 -39/128 13/320 8 4
+Dory 0.8B tv secondary upto 27 13 287203 16947 -41/40 -327/320 -191/512 14 0
+Dory 2B tv secondary upto 27 4 287203 313 -101/160 -39/128 -61/640 12 4

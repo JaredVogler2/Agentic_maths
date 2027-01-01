@@ -90,7 +90,7 @@ This supplement to the \href{https://github.com/JaredVogler2/Agentic_maths/blob/
 
 \href{https://arxiv.org/abs/2101.07519v4}{Van Jaarsveld and Arts, Lemmas 1--4 and Section 7.4} establish the feasibility of exact projections, derive the quadratic bias and one-step policy improvement for exponential demand, and discuss the general bias minimization rule. \href{https://arxiv.org/abs/2504.10132v5}{Moradi, Arts and Drent, Theorems 1--4} use a renewal representation of the constant-order bias to give a uniform additive performance bound. \href{https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7442398}{Yuan, Guan and Jiang} prove exponential convergence of long-run mean squared order deviations and absolute matched cost differences under a finite positive mean in Theorems 1 and 2. Their Corollary 1 bounds the gap to the adaptive optimum with a finite second moment.
 
-Our question concerns \textbf{matching upper and lower bounds}, including the exponential base and polynomial power, for the order changes. The result permits atoms and requires only a finite first moment of demand. Its cost comparison is an upper bound in absolute value. We also derive the order of the cost improvement achieved by exact one-step minimization under the density assumptions of Theorem 7. The finite-mean assumption and exponential convergence for the matched policies are shared with the earlier working paper. Its Lemma 6 uses a common demand and centers the post-reflection difference to obtain dissipation in squared Wasserstein distance. Equation (V6) uses a related square identity with a stationary constant-order comparator and a nonzero conditional forecast correction. The proposed sharpening is the explicit two-sided rate, beyond the unspecified exponents in their equations (7) and (8).
+Our question concerns \textbf{matching upper and lower bounds}, including the exponential base and polynomial power, for the order changes. The result permits atoms and requires only a finite first moment of demand. Its cost comparison is an upper bound in absolute value. We also derive the order of the cost improvement achieved by exact one-step minimization under the density assumptions of \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/smooth.pdf}{Theorem 7}. The finite-mean assumption and exponential convergence for the matched policies are shared with the earlier working paper. Its Lemma 6 uses a common demand and centers the post-reflection difference to obtain dissipation in squared Wasserstein distance. Equation (V6) uses a related square identity with a stationary constant-order comparator and a nonzero conditional forecast correction. The proposed sharpening is the explicit two-sided rate, beyond the unspecified exponents in their equations (7) and (8).
 
 \section{Setting and theorem}\label{setting-and-theorem}
 
@@ -128,9 +128,9 @@ Write \(\omega(s)=\sup_{x\in\mathbb R}\Pr(x\le D\le x+s)\) for the largest proba
 
 Write \(S_j\) for sums of independent copies of \(X\), \(S_0=0\). Let \(D_L^{\max}=-\min_{0\le j\le L}S_j\), \(F_L(b)=\Pr(D_L^{\max}<b)\), and use an independent copy \(\widetilde D_L^{\max}\) to set \[
 M_L=\mathbb E e^{-\xi\max(D_L^{\max},\widetilde D_L^{\max})} .
-\] We use (S2), (S4) and Step 3 of the continuous-demand proof. The parts needed here hold under the finite-mean assumptions above. In detail, \(B\) has the law of \(\sup_{j\ge0} S_j\), with \(\pi_0=\Pr(B=0)>0\) and \[
+\] We use (S2), (S4) and Step 3 of the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/smooth.pdf}{continuous-demand proof}. The parts needed here hold under the finite-mean assumptions above. In detail, \(B\) has the law of \(\sup_{j\ge0} S_j\), with \(\pi_0=\Pr(B=0)>0\) and \[
 e^{-\xi(b+r)}\le\Pr(B>b)\le e^{-\xi b}\qquad (b\ge0)
-\] by the argument in the general-demand proof. In particular \(B\) has finite moments of every order.
+\] by the argument in the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/general.pdf}{general-demand proof}. In particular \(B\) has finite moments of every order.
 
 The calculation (S9)--(S11) gives \(M_L\asymp s_L\) also for increments with ties. Indeed (S9) and (S10) integrate in the continuous starting level. The tilted increments have positive variance and finite absolute moments, so the Berry--Esseen bounds on unit intervals and on \(\Pr_\theta(S_n\le0)\) still apply. The transform in (S11) includes ties at zero. In the cyclic shift lower bound for a positive terminal sum start just after the \textbf{last} minimum among indices \(0,\ldots,L-1\). All partial sums along this shift are strictly positive, including the part after wrapping around. The stopped overshoot in the centered case is still at most \(r\). These arguments require no densities. We use \(\asymp\) for two-sided bounds by positive constants independent of large \(L\).
 
@@ -230,7 +230,7 @@ N_t=\mathbb E[|A_t|\mid\mathcal F_{t-L}]
 
 \section{A separate result on a one-step policy improvement}\label{a-separate-result-on-a-one-step-policy-improvement}
 
-\textbf{Proposition on one-step improvement.} Under the assumptions of Theorem 7, including \(\alpha=p/h=\alpha_0=H'(r)\), choose the smallest minimizer \[
+\textbf{Proposition on one-step improvement.} Under the assumptions of \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/smooth.pdf}{Theorem 7}, including \(\alpha=p/h=\alpha_0=H'(r)\), choose the smallest minimizer \[
 q_t\in\arg\min_{q\ge0}\Phi_t(q)
 \tag{V12}
 \] at each placement. Then \[
@@ -243,7 +243,7 @@ q_t\in\arg\min_{q\ge0}\Phi_t(q)
 
 The density lower bound makes \(u\) increase at a uniform positive rate. To see this choose \(0<d<r\) and \(m_0>0\) with the density of \(X\) at least \(m_0\) almost everywhere on \([-d,d]\). At the first nonpositive time of the walk from \(y\), the overshoot lies in \((0,\delta)\) with probability at least \(c_5\delta\) uniformly for \(y\ge0\) and \(0<\delta\le d/2\).
 
-Indeed the uniform overshoot bound in Step 1 of the continuous-demand proof gives a fixed \(K>d\) such that from \(y>K\) the walk enters \([0,K]\) before a nonpositive step with probability at least \(1/2\). Stop on first crossing down through \(K\) and use that the overshoot relative to \(K\) is below \(K\) with that probability. A tie at zero has probability zero. From \([0,K]\), while the position exceeds \(d/2\) require increments in \([-d/2,-d/4]\). A bounded number of these steps brings the walk to \([0,d/2]\) without a nonpositive step, with a uniform positive probability. From there an interval of increments of length \(\delta\) within \([-d,0]\) gives the required overshoot. On that event the walk started \(\delta\) higher survives at least one step longer. Hence \(u(y+\delta)-u(y)\ge c_5\delta\), and subdivision covers larger differences.
+Indeed the uniform overshoot bound in Step 1 of the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/smooth.pdf}{continuous-demand proof} gives a fixed \(K>d\) such that from \(y>K\) the walk enters \([0,K]\) before a nonpositive step with probability at least \(1/2\). Stop on first crossing down through \(K\) and use that the overshoot relative to \(K\) is below \(K\) with that probability. A tie at zero has probability zero. From \([0,K]\), while the position exceeds \(d/2\) require increments in \([-d/2,-d/4]\). A bounded number of these steps brings the walk to \([0,d/2]\) without a nonpositive step, with a uniform positive probability. From there an interval of increments of length \(\delta\) within \([-d,0]\) gives the required overshoot. On that event the walk started \(\delta\) higher survives at least one step longer. Hence \(u(y+\delta)-u(y)\ge c_5\delta\), and subdivision covers larger differences.
 
 For \(x\ge r\) this proves a uniform positive lower slope for \(\mathcal A'\) by the recursion. On \([r-d/2,r]\) the newly included mass in its derivative formula gives the same conclusion with constant \(m_0\). Consequently \(\Phi_t'\) has a uniform positive lower slope on \([r-d/2,\infty)\). Write \(z_t=(r-q_t)^+\). For some \(c_6>0\), \[
 \Phi_t(r)-\Phi_t(q_t)\ge c_6 z_t^2 .
@@ -278,6 +278,6 @@ Indeed \(\mathcal A'(r)=u(0)-\alpha_0<0\) by the strict slope above and \(\Pr(B>
 kx=\int_0^x (1+kr+k(x-d))\,dF_D(d) ,
 \] where \(F_D\) is the demand distribution function. Differentiating almost everywhere gives \((1+kr)F_D'=k(1-F_D)\). Absolute continuity and \(F_D(0)=0\) imply an exponential law. The converse follows by rescaling the mean-one example.
 
-The independent checks cover all three powers with lattice demands, a law of infinite variance, exact conditional histories, a nonquadratic bias and exponential-demand diagnostics.
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/variation_tests.pdf}{independent checks} cover all three powers with lattice demands, a law of infinite variance, exact conditional histories, a nonquadratic bias and exponential-demand diagnostics.
 
 \end{document}

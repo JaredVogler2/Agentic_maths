@@ -24,7 +24,7 @@ A common rule awards credit to successful attempts under the same resource limit
 * On a separate 2026 banking panel, Opus 5 has 189 successes versus 156 for Opus 4.7. A common cap of 23 assistant tool calls reverses this to 44 versus 101. At that cap, 29 tasks favor Opus 4.7, eight favor Opus 5 and 60 tie. Choosing a cap afresh with each scored task withheld gives 44 versus 97. The largest possible lead for Opus 4.7 is 61 under a fixed common monotone rule on the four counts.
 * These are retrospective scoring limits. They do not estimate how an agent would change its behavior under a live cap. Task-specific selection is an extreme sensitivity analysis.
 
-The 2,600 text runs and 3,100 analyzed voice calls give 5,700 scores. The companion third-attempt study shares 4,400 of them, comprising 912 default telecom trials, 388 Opus 5 banking trials and all 3,100 voice scores. The two studies cover 13,375 distinct scores in all. Treat the overlapping records as shared evidence.
+The 2,600 text runs and 3,100 analyzed voice calls give 5,700 scores. The companion third-attempt study shares 4,400 of them, comprising 912 default telecom trials, 388 Opus 5 banking trials and all 3,100 voice scores. The two studies cover 15,083 distinct scores in all, including 1,708 mobile scores used only in the third-attempt study. Treat the overlapping records as shared evidence.
 
 Read the [paper](paper.md) and [source ledger](SOURCES.md). The [transcript](evidence/replay.txt) and [text report](evidence/report.json) include controls and sensitivity results.
 

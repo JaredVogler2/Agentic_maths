@@ -1,0 +1,175 @@
+% Editable working-paper edition. Compile twice with XeLaTeX, without shell escape.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[left=0.97in,right=0.97in,top=0.96in,bottom=0.96in,headheight=16pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Noto Serif}[Ligatures=TeX]
+\setsansfont{Noto Sans}[Ligatures=TeX]
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\setmathfont{Latin Modern Math}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{graphicx,adjustbox,xcolor}
+\usepackage{longtable,booktabs,array,calc,multirow}
+\usepackage{fancyhdr,lastpage,titlesec,needspace,enumitem}
+\usepackage{caption,placeins}
+\usepackage{xurl}
+\usepackage[unicode=true,breaklinks=true]{hyperref}
+\usepackage{bookmark}
+\usepackage{fvextra}
+\definecolor{Ink}{HTML}{172F42}
+\definecolor{Body}{HTML}{18232C}
+\definecolor{Note}{HTML}{4C6271}
+\definecolor{Accent}{HTML}{006961}
+\definecolor{Light}{HTML}{B3C8CD}
+\definecolor{Link}{HTML}{006475}
+\hypersetup{pdftitle={All optimal trees and sensitivity to the choice among them},pdfauthor={Jared Vogler, research program lead},pdfsubject={AI-assisted working paper for independent review},colorlinks=true,urlcolor=Link,linkcolor=Link,citecolor=Link,bookmarksopen=true}
+\urlstyle{same}
+\providecommand{\tightlist}{\setlength{\itemsep}{1.3pt}\setlength{\parskip}{1pt}}
+\RenewDocumentEnvironment{verbatim}{}{\VerbatimEnvironment\begin{Verbatim}[fontsize=\footnotesize,breaklines]}{\end{Verbatim}}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>0.48\textheight 0.48\textheight\else\Gin@nat@height\fi}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\makeatother
+\captionsetup{labelfont={bf,sf,color=Accent},textfont={sf,small,color=Note},justification=raggedright,singlelinecheck=false}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt plus 0.8pt minus 0.7pt}
+\setlength{\emergencystretch}{2.6em}
+\setlength{\tabcolsep}{4.1pt}
+\setlength{\LTpre}{5pt}
+\setlength{\LTpost}{5pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.18}
+\AtBeginEnvironment{longtable}{\small\sffamily\color{Ink}\setlength{\parskip}{0pt}}
+\AtBeginEnvironment{figure}{\centering}
+\setlist{leftmargin=1.55em,itemsep=2.6pt,parsep=0pt,topsep=1pt}
+\setlist[itemize]{label=\textcolor{Accent}{\small\textbullet}}
+\setlist[enumerate]{font=\bfseries\sffamily\color{Accent}}
+\renewcommand{\baselinestretch}{1.055}
+\setcounter{secnumdepth}{-1}
+\titleformat{\section}{\sffamily\bfseries\color{Ink}\fontsize{14.2}{17.6}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{Accent}\fontsize{11.2}{14.2}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{Ink}\normalsize\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt plus 1pt minus 2pt}{3pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{1pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\postdisplaypenalty=300
+\allowdisplaybreaks[1]
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\microtext}{\sffamily\fontsize{8}{10}\selectfont}
+\fancyhead[L]{\microtext\bfseries\color{Accent}VOGLER\quad\textcolor{Light}{/}\quad\textcolor{Note}{Speculative decoding}}
+\fancyhead[R]{\microtext\color{Note}WORKING PAPER \quad\textbf{\textcolor{Accent}{13}}}
+\fancyfoot[L]{\microtext\color{Note}\href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/ai/trees}{Study files}\quad\textcolor{Light}{/}\quad\href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/trees/validation.pdf}{Validation sheet}\quad\textcolor{Light}{/}\quad For independent review}
+\fancyfoot[R]{\microtext\color{Note}1 January 2027\qquad\textcolor{Ink}{\textbf{\thepage}}\enspace/\enspace\pageref*{LastPage}}
+\raggedbottom
+\begin{document}
+\color{Body}
+\pdfbookmark[0]{All optimal trees and sensitivity to the choice among them}{paper}
+{\color{Accent}\rule{\textwidth}{1.3pt}\par}
+\vspace{2pt}
+{\sffamily\bfseries\color{Accent}\fontsize{9.1}{11.4}\selectfont\addfontfeatures{LetterSpace=6}TECHNICAL SUPPLEMENT \quad / \quad MACHINE LEARNING SYSTEMS\par}
+\vspace{1.2pt}
+{\sffamily\bfseries\fontsize{23}{27.5}\selectfont\raggedright\color{Ink}All optimal trees and sensitivity to the choice among them\par}
+\vspace{2pt}
+{\sffamily\color{Note}\fontsize{9.1}{12.25}\selectfont
+\textbf{\textcolor{Ink}{Jared Vogler}} initiated this research program and directed the AI-assisted work. OpenAI Codex developed the draft analysis, tests and text. The findings need independent review.\par}
+\vspace{-3pt}
+{\color{Light}\rule{\textwidth}{0.5pt}\par}
+\vspace{-5pt}
+Two questions about the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/trees/paper.pdf}{working paper} require more than finding a single maximizing tree. Does a search in marginal order recover the best independence score \textbf{among} all training optima? Can another optimal source tree, possibly outside that order, rescue the transfer comparison? We give a compression argument for the first question and a finite certificate search for the second.
+
+\section{Compression with a secondary objective}\label{compression-with-a-secondary-objective}
+
+At depth \(i\) fix the order of the \(K\) selectable symbols by decreasing center mass \(q_{ij}\), breaking equalities consistently. Place the forbidden symbol last. Write \(V(T)\) for either worst-case objective of Theorems 2 and 3. Write \(P(T)\) for the expected matched length when the center rows are independent. The search here allows any selectable siblings. A rule that insists on earlier numerical ranks is a different feasibility constraint.
+
+\textbf{Proposition 8.} For every feasible tree \(T\) there is a tree \(S\) in the center order with exactly the same number of nodes at every depth, \[
+V(S)\ge V(T),\qquad P(S)\ge P(T).
+\] The same compression works for all choices of the variation radii. In particular, the ordered search with center-product tie breaking attains the global lexicographic maximum for the two criteria. It need not enumerate every maximizing tree.
+
+\emph{Proof.} Compress coordinate \(i\). At any fixed length \(t\ge i\), fix every letter of the word except letter \(i\). The corresponding fiber of \(T\) is a subset of the selectable letters. If there are \(h\) letters in it, replace them by the first \(h\) in the center order. Leave shorter words unchanged.
+
+Prefix closure survives. For \(t>i\) the fiber at the parent contained the fiber at the child, and the two new initial segments still have this inclusion. At \(t=i\) every nonempty fiber keeps the same parent. If a previously compressed coordinate is changed to an earlier letter, its new fiber in coordinate \(i\) must contain the old one, by exactly the same size comparison. Thus a single pass through the coordinates orders the tree. Each fiber's contribution to \(P\) is a nonnegative common factor times its center mass, which cannot decrease.
+
+For \(V\) take a normalized maximizing dual certificate \((M,c)\) for \(T\). By Theorems 2 and 3 the required words are those satisfying \[
+t-1+\sum_{d\le t}c_{d,r_d}<M.
+\] They are contained in \(T\). Sort the penalties on selectable letters at \(i\) in increasing order, leaving the forbidden penalty fixed. The required set changes by precisely the same fiber compression. Within each fiber its old membership was a strict sublevel set of this one row of penalties. Its size stays unchanged, and it remains a subset of the compressed tree. A forbidden letter cannot become required since the new penalties only permute selectable letters. The dual objective weakly improves by the single-row exchange in Theorem 3, also valid at radius zero. The result follows by iteration. \(\square\)
+
+More generally each compression weakly improves expected matched length under any fixed law whose prefix probabilities are nonincreasing along the chosen order in every such fiber. The fiber contributions are sums of those probabilities. Held-out data need not have this property. The proposition does not justify excluding unordered winners from a sensitivity check on held-out performance.
+
+\section{Classifying every training optimum}\label{classifying-every-training-optimum}
+
+We use depth six, two selectable ranks and one forbidden symbol. A child branch can be absent. If present it contains one root and any allowed pair of child branches. With \(F_0(z)=1\) and \(F_h(z)=1+zF_{h-1}(z)^2\), the polynomial \(F_6(z)^2\) counts the pairs of branches below the free root by size. The recursion in \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/trees/scripts/all_ties.py}{the enumeration script} lists both orientations. These counts are prior to any filtering.
+
+\begin{longtable}[]{@{}lrrrrr@{}}
+\toprule\noalign{}
+Node budget & 4 & 6 & 8 & 10 & 12 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Exactly the budget & 42 & 429 & 3,774 & 29,538 & 218,324 \\
+At most the budget & 64 & 625 & 5,701 & 45,891 & 345,027 \\
+\end{longtable}
+
+For each training half, budget and objective, let \(z^*\) be the optimal value from the ordered search. A smaller tree can always be extended up to the budget in this grid, without reducing either criterion. The optimum is common to both size conventions. Membership in its maximizing set need not be.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Eliminate by feasible laws.} The empirical joint distribution on the training half and the independent center law are both feasible. If either gives mean below \(z^*\), discard the tree. The inequalities are strict.
+\item
+  \textbf{Test the first remaining tree.} Solve its minimization problem. If its value is below \(z^*\), recover a feasible joint law attaining that value. Apply the same elimination rule to every remaining tree. At zero radius the exit distribution is completed on the unused suffixes. With positive radius the solver already uses full paths.
+\item
+  \textbf{Certify by containment.} If its value equals \(z^*\), obtain its normalized dual and mark every remaining tree containing its required words as optimal. Such a tree has the same lower bound and cannot strictly improve on the maximum. The tested tree itself is marked.
+\item
+  \textbf{Repeat to exhaustion.} Every iteration resolves at least the tested row. Among primary winners, retain those with maximum center-product score for a second analysis. We also compare this maximum and the actual chosen tree against the ordered optimizer.
+\end{enumerate}
+
+For three symbols the total variation distance is the largest absolute cell difference, since the differences sum to zero and at least one sign has at most one nonzero entry. Thus coordinate bounds in the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/trees/scripts/audit.py}{full-path program} are exact here. This shortcut would fail with four symbols. Feasible laws and dual inequalities are verified with rational arithmetic. Score comparisons use scaled integers with bounds checked before vector operations. Numerical optimization locates candidate certificates. A failure to reconstruct them stops the replay.
+
+The script checks all 64 trees through budget four on each of two small laws, at two radii, by full-path optimization. It also checks individual trees witnessing extrema on held-out panels. There are 6,356,928 classifications per model across the five budgets, eight training halves and two methods. These are repeated computational problems, not independent observations.
+
+\section{How to interpret an interval}\label{how-to-interpret-an-interval}
+
+For one template, training direction, method and budget, score every winning source tree on the destination's held-out half. Do the same for local training winners. The upper difference is the best transferred score minus the worst local score. The lower difference uses the opposite pair. These bounds are attainable if ties can be resolved separately in each comparison after seeing the destination. Their means need not be attainable by one common rule or by a policy deployed before testing. A negative upper mean rules out a rescue even with this extra freedom.
+
+For the two Qwen3.5 panels the mean nominal difference is negative even under these favorable choices. The numbers are verified tokens per prompt, averaging the four templates, both splits and five budgets equally. This table allows unused budget and includes all primary optima.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Source to destination
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Low
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Selected
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+High
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Strict losses even at high
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0.8B to 2B & \(-1477/1280\) & \(-2581/2560\) & \(-1207/2560\) & 18 of 40 \\
+2B to 0.8B & \(-2763/2560\) & \(-2509/2560\) & \(-613/1280\) & 17 of 40 \\
+\end{longtable}
+
+One training problem permits 194,940 primary winners through budget 12. The high endpoints exceed the corresponding ordered-only comparisons in the main paper. Enforcing exact size gives these same mean endpoints on these two panels, although the numbers of winners differ. The result does not say every single comparison favors a refit. See the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/trees/evidence/all_ties.csv}{full table} and \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/trees/evidence/all_ties.txt}{summary} for both size conventions, both tie criteria and the other model pairs.
+
+\end{document}

@@ -88,7 +88,7 @@ This supplement proves Theorems 6b and 6c of the \href{https://github.com/JaredV
 
 \section{Statements}\label{statements}
 
-Use the timing, initial conditions and cost definition in the general-demand supplement. Demand is bounded, nonnegative and i.i.d. with mean \(\mu\). Fix \(0<r<\mu\) with \(\Pr(D<r)>0\). For positive costs \(p,h\) assume \[
+Use the timing, initial conditions and cost definition in the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/general.pdf}{general-demand supplement}. Demand is bounded, nonnegative and i.i.d. with mean \(\mu\). Fix \(0<r<\mu\) with \(\Pr(D<r)>0\). For positive costs \(p,h\) assume \[
 H'_-(r)<\alpha=p/h<H'_+(r),\qquad
 H(z)=\mathbb E\sup_{n\ge0}(S_n+n(z-r)).
 \] Here \(X=r-D\), \(S_n\) sums \(n\) fresh increments with \(S_0=0\), \(X\in[-m,M_+]\) for fixed positive bounds, and \[
@@ -361,9 +361,9 @@ Take \(r=6\), \(X=3,5,-1\) with probabilities \(1/16,1/16,14/16\). Then \(c=3/8\
 R_4=(5-7z^2+5z^4)/12,\qquad R_6=(7-5z^2)/12
 \] satisfy \(U_4R_4+U_6R_6=U_2\) and the required values at one.
 
-The reflected calculation iterates \(P\) on \(u\), checking 39,348 short paths by full enumeration. A separate calculation kills an unreflected walk on crossing above zero. Indeed \((I-P)u\) as given above yields \[
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/scripts/bounded.py}{reflected calculation} iterates \(P\) on \(u\), checking 39,348 short paths by full enumeration. A \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/scripts/bounded_retest.py}{separate calculation} kills an unreflected walk on crossing above zero. Indeed \((I-P)u\) as given above yields \[
 f_L(b)=u(b)-L+(1+u(0))\sum_{j=1}^L\Pr(B_j^b=0).
-\] Reversal identifies the last probability as \(\Pr(S_j\le-b,\max_{1\le i\le j}S_i\le0)\). The two calculations use integer masses and agree at all 1,024 leads. At leads \(128,256,512,1024\) the thresholds are \(21,49,116,266\). The reflected record includes floating-point diagnostics of the threshold expansion. The reversal record includes outward-rounded neighboring forecasts at those four leads.
+\] Reversal identifies the last probability as \(\Pr(S_j\le-b,\max_{1\le i\le j}S_i\le0)\). The two calculations use integer masses and agree at all 1,024 leads. At leads \(128,256,512,1024\) the thresholds are \(21,49,116,266\). The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/evidence/bounded.json}{reflected record} includes floating-point diagnostics of the threshold expansion. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/evidence/bounded_retest.json}{reversal record} includes outward-rounded neighboring forecasts at those four leads.
 
 \subsection{Timing, returns and reductions}\label{timing-returns-and-reductions}
 
@@ -373,10 +373,10 @@ The separate calculation checks \(X=3,-1,\sqrt2,-\sqrt2\) with probabilities \(1
 
 \subsection{Checking the reserved residuals}\label{checking-the-reserved-residuals}
 
-The excursion calculation and its record check (R7) by separate paths. For the length-41 word the check uses the reset \(-3\), the 17 positive steps and 24 irrational steps. Order changes at positions \(1,20,40,41\) in units of \(1/32\) range over \(-96,-3,-1,0,1,3,96\) and the initial actual stock is \(0,4\) or \(7\). On the same orders eight separate hypothetical return paths check the terminal residuals with tie slope \(1/2\). In 7,203 windows the excursion residual sum plus twice the eight terminal residuals always covers \((z_t-x_j)^+\). Omitting the reset gives 264 failures and omitting the preceding return terms gives 480. These path sums test the algebra before averaging over the separate event probabilities. The omissions test this algebra only. Reflected and reversed killed recursions agree on 1,104 zero-stock probabilities for the same law. Shifting the reset and return start dates one step earlier changes 4,987 of 5,508 conditional probabilities.
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/scripts/excursions.py}{excursion calculation} and its \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/evidence/excursions.json}{record} check (R7) by separate paths. For the length-41 word the check uses the reset \(-3\), the 17 positive steps and 24 irrational steps. Order changes at positions \(1,20,40,41\) in units of \(1/32\) range over \(-96,-3,-1,0,1,3,96\) and the initial actual stock is \(0,4\) or \(7\). On the same orders eight separate hypothetical return paths check the terminal residuals with tie slope \(1/2\). In 7,203 windows the excursion residual sum plus twice the eight terminal residuals always covers \((z_t-x_j)^+\). Omitting the reset gives 264 failures and omitting the preceding return terms gives 480. These path sums test the algebra before averaging over the separate event probabilities. The omissions test this algebra only. Reflected and reversed killed recursions agree on 1,104 zero-stock probabilities for the same law. Shifting the reset and return start dates one step earlier changes 4,987 of 5,508 conditional probabilities.
 
 The same calculation checks 1,004,730 step count vectors through length 180 and the exact height and congruence properties at 21 selected lengths. Very long words are checked through the integer recurrence alone. For the mixed law at nine exponents \(\beta=1/d\) the conditional integral on the continuous component is \(\mathbb E(v-U^d)^+=d v^{1+1/d}/(d+1)\) for \(0\le v\le1\). For \(1<v\le2\) it is \(v-1/(d+1)\). With \(v=z-A\), the reset residual \(A\) plus this integral covers the same integral at \(z\). Rational grids give 7,749 comparisons and 189 checks of the normalized maximum \(\sup_{0\le z\le2}\{yz-\mathbb E(z-U^d)^+\}=y^{d+1}/(d+1)\) for \(0\le y\le1\).
 
-Run replay.py with assertions enabled to recompute all three records. The source ledger distinguishes the use of standard walk identities from the candidate inventory results.
+Run \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/replay.py}{replay.py} with assertions enabled to recompute all three records. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/SOURCES.md}{source ledger} distinguishes the use of standard walk identities from the candidate inventory results.
 
 \end{document}

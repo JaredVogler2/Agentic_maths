@@ -1,0 +1,426 @@
+{
+  "dp": {
+    "examples": [
+      [
+        1,
+        "1",
+        "1/4"
+      ],
+      [
+        2,
+        "1/3",
+        "1/8"
+      ],
+      [
+        3,
+        "1/7",
+        "1/16"
+      ],
+      [
+        4,
+        "1/15",
+        "1/32"
+      ]
+    ],
+    "states": 97245,
+    "threshold_cases": [
+      33,
+      33,
+      33
+    ]
+  },
+  "recurrent": [
+    {
+      "delta": "24/5",
+      "lead": 1,
+      "opportunities": "1",
+      "overflow": "4/5",
+      "r": "1/5",
+      "states": 3
+    },
+    {
+      "delta": "21/10",
+      "lead": 1,
+      "opportunities": "1",
+      "overflow": "3/5",
+      "r": "2/5",
+      "states": 3
+    },
+    {
+      "delta": "16/15",
+      "lead": 1,
+      "opportunities": "1",
+      "overflow": "2/5",
+      "r": "3/5",
+      "states": 3
+    },
+    {
+      "delta": "9/20",
+      "lead": 1,
+      "opportunities": "1",
+      "overflow": "1/5",
+      "r": "4/5",
+      "states": 3
+    },
+    {
+      "delta": "112/45",
+      "lead": 2,
+      "opportunities": "25/26",
+      "overflow": "8/13",
+      "r": "1/5",
+      "states": 5
+    },
+    {
+      "delta": "81/80",
+      "lead": 2,
+      "opportunities": "25/29",
+      "overflow": "9/29",
+      "r": "2/5",
+      "states": 5
+    },
+    {
+      "delta": "44/105",
+      "lead": 2,
+      "opportunities": "25/34",
+      "overflow": "2/17",
+      "r": "3/5",
+      "states": 5
+    },
+    {
+      "delta": "13/120",
+      "lead": 2,
+      "opportunities": "25/41",
+      "overflow": "1/41",
+      "r": "4/5",
+      "states": 5
+    },
+    {
+      "delta": "512/305",
+      "lead": 3,
+      "opportunities": "125/139",
+      "overflow": "64/139",
+      "r": "1/5",
+      "states": 7
+    },
+    {
+      "delta": "297/490",
+      "lead": 3,
+      "opportunities": "125/177",
+      "overflow": "9/59",
+      "r": "2/5",
+      "states": 7
+    },
+    {
+      "delta": "112/585",
+      "lead": 3,
+      "opportunities": "125/233",
+      "overflow": "8/233",
+      "r": "3/5",
+      "states": 7
+    },
+    {
+      "delta": "17/620",
+      "lead": 3,
+      "opportunities": "125/301",
+      "overflow": "1/301",
+      "r": "4/5",
+      "states": 7
+    },
+    {
+      "delta": "256/205",
+      "lead": 4,
+      "opportunities": "625/756",
+      "overflow": "64/189",
+      "r": "1/5",
+      "states": 9
+    },
+    {
+      "delta": "1053/2720",
+      "lead": 4,
+      "opportunities": "625/1081",
+      "overflow": "81/1081",
+      "r": "2/5",
+      "states": 9
+    },
+    {
+      "delta": "272/3045",
+      "lead": 4,
+      "opportunities": "625/1516",
+      "overflow": "4/379",
+      "r": "3/5",
+      "states": 9
+    },
+    {
+      "delta": "7/1040",
+      "lead": 4,
+      "opportunities": "625/2001",
+      "overflow": "1/2001",
+      "r": "4/5",
+      "states": 9
+    },
+    {
+      "delta": "2048/2101",
+      "lead": 5,
+      "opportunities": "3125/4149",
+      "overflow": "1024/4149",
+      "r": "1/5",
+      "states": 11
+    },
+    {
+      "delta": "729/2882",
+      "lead": 5,
+      "opportunities": "3125/6493",
+      "overflow": "243/6493",
+      "r": "2/5",
+      "states": 11
+    },
+    {
+      "delta": "128/3093",
+      "lead": 5,
+      "opportunities": "3125/9407",
+      "overflow": "32/9407",
+      "r": "3/5",
+      "states": 11
+    },
+    {
+      "delta": "5/3124",
+      "lead": 5,
+      "opportunities": "3125/12501",
+      "overflow": "1/12501",
+      "r": "4/5",
+      "states": 11
+    },
+    {
+      "delta": "45056/57645",
+      "lead": 6,
+      "opportunities": "15625/22846",
+      "overflow": "2048/11423",
+      "r": "1/5",
+      "states": 13
+    },
+    {
+      "delta": "12393/74480",
+      "lead": 6,
+      "opportunities": "15625/38229",
+      "overflow": "243/12743",
+      "r": "2/5",
+      "states": 13
+    },
+    {
+      "delta": "1472/77805",
+      "lead": 6,
+      "opportunities": "15625/56314",
+      "overflow": "32/28157",
+      "r": "3/5",
+      "states": 13
+    },
+    {
+      "delta": "29/78120",
+      "lead": 6,
+      "opportunities": "15625/75001",
+      "overflow": "1/75001",
+      "r": "4/5",
+      "states": 13
+    },
+    {
+      "delta": "196608/308705",
+      "lead": 7,
+      "opportunities": "78125/125759",
+      "overflow": "16384/125759",
+      "r": "1/5",
+      "states": 15
+    },
+    {
+      "delta": "41553/379690",
+      "lead": 7,
+      "opportunities": "78125/220937",
+      "overflow": "2187/220937",
+      "r": "2/5",
+      "states": 15
+    },
+    {
+      "delta": "3328/389985",
+      "lead": 7,
+      "opportunities": "78125/328253",
+      "overflow": "128/328253",
+      "r": "3/5",
+      "states": 15
+    },
+    {
+      "delta": "33/390620",
+      "lead": 7,
+      "opportunities": "78125/437501",
+      "overflow": "1/437501",
+      "r": "4/5",
+      "states": 15
+    },
+    {
+      "delta": "851968/1625445",
+      "lead": 8,
+      "opportunities": "390625/690536",
+      "overflow": "8192/86317",
+      "r": "1/5",
+      "states": 17
+    },
+    {
+      "delta": "137781/1920320",
+      "lead": 8,
+      "opportunities": "390625/1256561",
+      "overflow": "6561/1256561",
+      "r": "2/5",
+      "states": 17
+    },
+    {
+      "delta": "256/67305",
+      "lead": 8,
+      "opportunities": "390625/1875256",
+      "overflow": "32/234407",
+      "r": "3/5",
+      "states": 17
+    },
+    {
+      "delta": "37/1953120",
+      "lead": 8,
+      "opportunities": "390625/2500001",
+      "overflow": "1/2500001",
+      "r": "4/5",
+      "states": 17
+    },
+    {
+      "delta": "3670016/8454905",
+      "lead": 9,
+      "opportunities": "1953125/3777769",
+      "overflow": "262144/3777769",
+      "r": "1/5",
+      "states": 19
+    },
+    {
+      "delta": "452709/9667210",
+      "lead": 9,
+      "opportunities": "1953125/7050933",
+      "overflow": "2187/783437",
+      "r": "2/5",
+      "states": 19
+    },
+    {
+      "delta": "16384/9763065",
+      "lead": 9,
+      "opportunities": "1953125/10547387",
+      "overflow": "512/10547387",
+      "r": "3/5",
+      "states": 19
+    },
+    {
+      "delta": "41/9765620",
+      "lead": 9,
+      "opportunities": "1953125/14062501",
+      "overflow": "1/14062501",
+      "r": "4/5",
+      "states": 19
+    },
+    {
+      "delta": "1048576/2905683",
+      "lead": 10,
+      "opportunities": "9765625/20579826",
+      "overflow": "524288/10289913",
+      "r": "1/5",
+      "states": 21
+    },
+    {
+      "delta": "295245/9706576",
+      "lead": 10,
+      "opportunities": "9765625/39121549",
+      "overflow": "59049/39121549",
+      "r": "2/5",
+      "states": 21
+    },
+    {
+      "delta": "1024/1394943",
+      "lead": 10,
+      "opportunities": "9765625/58594774",
+      "overflow": "512/29297387",
+      "r": "3/5",
+      "states": 21
+    },
+    {
+      "delta": "3/3255208",
+      "lead": 10,
+      "opportunities": "9765625/78125001",
+      "overflow": "1/78125001",
+      "r": "4/5",
+      "states": 21
+    },
+    {
+      "delta": "67108864/223169105",
+      "lead": 11,
+      "opportunities": "48828125/111616179",
+      "overflow": "4194304/111616179",
+      "r": "1/5",
+      "states": 23
+    },
+    {
+      "delta": "4782969/243254890",
+      "lead": 11,
+      "opportunities": "48828125/215020897",
+      "overflow": "177147/215020897",
+      "r": "2/5",
+      "states": 23
+    },
+    {
+      "delta": "77824/244130385",
+      "lead": 11,
+      "opportunities": "48828125/322267673",
+      "overflow": "2048/322267673",
+      "r": "3/5",
+      "states": 23
+    },
+    {
+      "delta": "49/244140620",
+      "lead": 11,
+      "opportunities": "48828125/429687501",
+      "overflow": "1/429687501",
+      "r": "4/5",
+      "states": 23
+    },
+    {
+      "delta": "285212672/1136817045",
+      "lead": 12,
+      "opportunities": "244140625/602714716",
+      "overflow": "4194304/150678679",
+      "r": "1/5",
+      "states": 25
+    },
+    {
+      "delta": "15411789/1218045920",
+      "lead": 12,
+      "opportunities": "244140625/1172406441",
+      "overflow": "177147/390802147",
+      "r": "2/5",
+      "states": 25
+    },
+    {
+      "delta": "167936/1220682645",
+      "lead": 12,
+      "opportunities": "244140625/1757816596",
+      "overflow": "1024/439454149",
+      "r": "3/5",
+      "states": 25
+    },
+    {
+      "delta": "53/1220703120",
+      "lead": 12,
+      "opportunities": "244140625/2343750001",
+      "overflow": "1/2343750001",
+      "r": "4/5",
+      "states": 25
+    }
+  ],
+  "reserve": {
+    "blind_after_start": 13132,
+    "strings": 18432
+  },
+  "rounding": {
+    "pairs": 11853,
+    "shift_cells": 43956
+  }
+}

@@ -43,3 +43,8 @@ The tests use integer arithmetic after the searches. Assignment relaxations, mix
 ## Second check on the linked records
 
 The [independent audit](GROUPS.md) uses the same NASA and Zenodo archives. It checks position within cohort, all retained forecasts, regimes, and the common life vector for each proposed scenario. The order and assignment arguments use synthetic data. The [rank results](DISPLACEMENT.md) concern common service sets and forecast-specific score ceilings. General two-budget assignment hardness is established prior work. Compare also [assignment with incompatible partners](https://doi.org/10.1016/j.dam.2016.04.019), a metadata-level neighboring topic. No general novelty claim about nearly Monge or multiobjective assignment follows.
+
+
+## Trucks and staffing limits
+
+Lindgren et al. (2025), [SCANIA Component X Dataset, version 3](https://doi.org/10.5878/bnh5-ka77), Scania CV AB. The Scania results and aggregate profiles are adaptations by fitting, ordering, grouping and reassignment. Retain attribution and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). No endorsement is implied. See [credits, publications, exact fit recipe and source checks](SCANIA_SOURCE.md). The tests use repair-based labels on truncated vehicle histories and hypothetical staffing limits. They are separate from the simulation cohorts.

@@ -61,3 +61,15 @@ These five Python programs are included in both replay modes. They require only 
 - [Alternative grid](equal_grid.py) checks the same grid and a second grid with different dimensions and precision. It verifies the lower witness and the sign change in the optimization. See [results](evidence/equal_grid.json).
 - [Cut test](equal_cuts.py) checks rational examples, including cases with pending work at the cut, and solves the small cases by subsets. See [results](evidence/equal_cuts.json).
 - [Composition recurrence](compositions.py) maximizes the cross count for each exact rank cost through size 128. It independently checks the value and ties of the unrestricted price. See [results](evidence/compositions.json).
+
+## Several saved paths and token budgets
+
+The replay includes [the additional checks](CACHE_TESTS.md). To isolate them, run the following commands.
+
+~~~sh
+python -B cache_replay.py
+python -B cache_replay.py --sample
+python -B cache_replay.py --full
+~~~
+
+The first checks generated examples. The second also verifies the 141 selected historical groups with Python. The third adds the full C++17 computation on 219,626 groups. The latter uses the CXX environment variable or g++ by default. An environment override can also be supplied by the compiler option to replay.py. All these checks are offline. Reuse of the original geometry is documented in [the source notes](SOURCES.md).

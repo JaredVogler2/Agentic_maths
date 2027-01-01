@@ -84,9 +84,9 @@
 \vspace{-3pt}
 {\color{Light}\rule{\textwidth}{0.5pt}\par}
 \vspace{-5pt}
-The dated plan asked if the exact sales pattern behind one policy comparison occurs in a public transaction summary. \textbf{Twelve of 7,422 eligible warehouse product codes} met it in the 2026 panel. The pattern is rare. For nine of those twelve codes a later sale was outside all three fitted values.
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/FIELD_PLAN.md}{dated plan} asked if the exact sales pattern behind one policy comparison occurs in a public transaction summary. \textbf{Twelve of 7,422 eligible warehouse product codes} met it in the 2026 panel. The pattern is rare. For nine of those twelve codes a later sale was outside all three fitted values.
 
-We subsequently asked what adding such an observation would do. At a lead time of two periods the cheaper of the two policies must switch for \textbf{every} possible nonnegative fifth value, including one already in the sample. This is an analytical result about refitting the empirical distribution. It has a separate proof. The data illustrate the premise of the theorem. They do not measure inventory cost savings.
+We subsequently asked what adding such an observation would do. At a lead time of two periods the cheaper of the two policies must switch for \textbf{every} possible nonnegative fifth value, including one already in the sample. This is an analytical result about refitting the empirical distribution. It has a \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/fifth.pdf}{separate proof}. The data illustrate the premise of the theorem. They do not measure inventory cost savings.
 
 \section{What was fixed beforehand}\label{what-was-fixed-beforehand}
 
@@ -186,9 +186,9 @@ The panels can share products. They do not provide four independent samples. A c
 
 \section{What the four values imply under the fitted law}\label{what-the-four-values-imply-under-the-fitted-law}
 
-Each future month draws one of the four observed values with equal probability, counting repeats, independently over time. Use continuous orders, unit holding cost and penalty 2.5 per lost unit. On the benchmark with labels \(0,1/2,1/2,3\) let the optimal projection cost minus the optimal constant-order cost be \(\delta_L\). Multiplying by \(2d\) multiplies all states, targets, forecasts, orders and costs by \(2d\). Translating demands, targets and orders by \(a\) leaves all carries unchanged. Until the first order arrives there is a transient extra cost of \(2.5a\) per period. It vanishes in the average. The reverse comparison for targets below the shift is proved in Lemma 16b.
+Each future month draws one of the four observed values with equal probability, counting repeats, independently over time. Use continuous orders, unit holding cost and penalty 2.5 per lost unit. On the benchmark with labels \(0,1/2,1/2,3\) let the optimal projection cost minus the optimal constant-order cost be \(\delta_L\). Multiplying by \(2d\) multiplies all states, targets, forecasts, orders and costs by \(2d\). Translating demands, targets and orders by \(a\) leaves all carries unchanged. Until the first order arrives there is a transient extra cost of \(2.5a\) per period. It vanishes in the average. The reverse comparison for targets below the shift is proved in \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/fifth.pdf}{Lemma 16b}.
 
-In units of \(d\), the fitted cost difference is therefore \(2\delta_L\). The rational price bounds give the following outward rounded intervals.
+In units of \(d\), the fitted cost difference is therefore \(2\delta_L\). The rational \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/price_turns.pdf}{price bounds} give the following outward rounded intervals.
 
 \begin{longtable}[]{@{}lrrl@{}}
 \toprule\noalign{}
@@ -205,7 +205,7 @@ The two-period comparison reverses when the model and both policies are refitted
 
 \section{Reproduction and interpretation}\label{reproduction-and-interpretation}
 
-The field extract has 118,899 rows across ten calendar months, with only the year, month, item code, type and two sales quantities. The source ledger retains the monthly coverage table, exact API requests and digests. The results give the qualifying codes and fractions. Run these offline from the study folder.
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/evidence/sales.csv.gz}{field extract} has 118,899 rows across ten calendar months, with only the year, month, item code, type and two sales quantities. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/evidence/sales_source.json}{source ledger} retains the monthly coverage table, exact API requests and digests. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/evidence/sales.json}{results} give the qualifying codes and fractions. Run these offline from the study folder.
 
 \begin{verbatim}
 python -B scripts/sales.py
@@ -214,7 +214,7 @@ python -B scripts/sales_retest.py
 
 The first calculation uses sorted rational numbers. It also checks 972 paired demand paths for translation and scaling, and 729 convexity inequalities on paired paths. The second calculation uses SQL on integer units of one hundred-thousandth of a case. Given minimum \(a\) and maximum \(z>a\) it counts exactly two entries \(v\) with \(6v=5a+z\) and independently verifies the sum and November membership.
 
-To compare with an updated county release, run the source check with an empty directory outside the archive.
+To compare with an updated county release, run the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/scripts/sales_source.py}{source check} with an empty directory outside the archive.
 
 \begin{verbatim}
 python -B scripts/sales_source.py ../county-download

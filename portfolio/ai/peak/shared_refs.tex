@@ -1,0 +1,132 @@
+% Editable working-paper edition. Compile twice with XeLaTeX, without shell escape.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[left=0.97in,right=0.97in,top=0.96in,bottom=0.96in,headheight=16pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Noto Serif}[Ligatures=TeX]
+\setsansfont{Noto Sans}[Ligatures=TeX]
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\setmathfont{Latin Modern Math}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{graphicx,adjustbox,xcolor}
+\usepackage{longtable,booktabs,array,calc,multirow}
+\usepackage{fancyhdr,lastpage,titlesec,needspace,enumitem}
+\usepackage{caption,placeins}
+\usepackage{xurl}
+\usepackage[unicode=true,breaklinks=true]{hyperref}
+\usepackage{bookmark}
+\usepackage{fvextra}
+\definecolor{Ink}{HTML}{172F42}
+\definecolor{Body}{HTML}{18232C}
+\definecolor{Note}{HTML}{4C6271}
+\definecolor{Accent}{HTML}{006961}
+\definecolor{Light}{HTML}{B3C8CD}
+\definecolor{Link}{HTML}{006475}
+\hypersetup{pdftitle={Additional priority checks for shared admissions},pdfauthor={Jared Vogler, research program lead},pdfsubject={AI-assisted working paper for independent review},colorlinks=true,urlcolor=Link,linkcolor=Link,citecolor=Link,bookmarksopen=true}
+\urlstyle{same}
+\providecommand{\tightlist}{\setlength{\itemsep}{1.3pt}\setlength{\parskip}{1pt}}
+\RenewDocumentEnvironment{verbatim}{}{\VerbatimEnvironment\begin{Verbatim}[fontsize=\footnotesize,breaklines]}{\end{Verbatim}}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>0.48\textheight 0.48\textheight\else\Gin@nat@height\fi}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\makeatother
+\captionsetup{labelfont={bf,sf,color=Accent},textfont={sf,small,color=Note},justification=raggedright,singlelinecheck=false}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt plus 0.8pt minus 0.7pt}
+\setlength{\emergencystretch}{2.6em}
+\setlength{\tabcolsep}{4.1pt}
+\setlength{\LTpre}{5pt}
+\setlength{\LTpost}{5pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.18}
+\AtBeginEnvironment{longtable}{\small\sffamily\color{Ink}\setlength{\parskip}{0pt}}
+\AtBeginEnvironment{figure}{\centering}
+\setlist{leftmargin=1.55em,itemsep=2.6pt,parsep=0pt,topsep=1pt}
+\setlist[itemize]{label=\textcolor{Accent}{\small\textbullet}}
+\setlist[enumerate]{font=\bfseries\sffamily\color{Accent}}
+\renewcommand{\baselinestretch}{1.055}
+\setcounter{secnumdepth}{-1}
+\titleformat{\section}{\sffamily\bfseries\color{Ink}\fontsize{14.2}{17.6}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{Accent}\fontsize{11.2}{14.2}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{Ink}\normalsize\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt plus 1pt minus 2pt}{3pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{1pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\postdisplaypenalty=300
+\allowdisplaybreaks[1]
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\microtext}{\sffamily\fontsize{8}{10}\selectfont}
+\fancyhead[L]{\microtext\bfseries\color{Accent}VOGLER\quad\textcolor{Light}{/}\quad\textcolor{Note}{Memory limits for decoding}}
+\fancyhead[R]{\microtext\color{Note}WORKING PAPER \quad\textbf{\textcolor{Accent}{12}}}
+\fancyfoot[L]{\microtext\color{Note}\href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/ai/peak}{Study files}\quad\textcolor{Light}{/}\quad\href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/peak/validation.pdf}{Validation sheet}\quad\textcolor{Light}{/}\quad For independent review}
+\fancyfoot[R]{\microtext\color{Note}1 January 2027\qquad\textcolor{Ink}{\textbf{\thepage}}\enspace/\enspace\pageref*{LastPage}}
+\raggedbottom
+\begin{document}
+\color{Body}
+\pdfbookmark[0]{Additional priority checks for shared admissions}{paper}
+{\color{Accent}\rule{\textwidth}{1.3pt}\par}
+\vspace{2pt}
+{\sffamily\bfseries\color{Accent}\fontsize{9.1}{11.4}\selectfont\addfontfeatures{LetterSpace=6}TECHNICAL SUPPLEMENT \quad / \quad ROBUST CAPACITY PLANNING\par}
+\vspace{1.2pt}
+{\sffamily\bfseries\fontsize{23}{27.5}\selectfont\raggedright\color{Ink}Additional priority checks for shared admissions\par}
+\vspace{2pt}
+{\sffamily\color{Note}\fontsize{9.1}{12.25}\selectfont
+\textbf{\textcolor{Ink}{Jared Vogler}} initiated this research program and directed the AI-assisted work. OpenAI Codex developed the draft analysis, tests and text. The findings need independent review.\par}
+\vspace{-3pt}
+{\color{Light}\rule{\textwidth}{0.5pt}\par}
+\vspace{-5pt}
+This abstract-level screen supplements the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/peak/SOURCES.md}{source ledger}. Its aim is to identify adjacent claims that should be checked in full before submission. The searches covered shared-cost selection, temporal packing, resource release uncertainty, admission and KV scheduling. A missing search hit cannot establish priority.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Prior research
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Established overlap
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Distinction to verify in a full review
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\href{https://doi.org/10.1002/1520-6750\%28199410\%2941\%3A6\%3C833\%3A\%3Aaid-nav3220410611\%3E3.0.co\%3B2-q}{Goldschmidt, Nehme and Yu, On the set-union knapsack problem} & A shared element costs its weight only once. Applications include machine loading. & This is the static charge in a single row. Here a finishing job can delay release of many such elements simultaneously. \\
+\href{https://doi.org/10.1007/11493853_5}{Bartlett et al., The temporal knapsack problem and its solution} & Selecting a subset under time-indexed capacity constraints is an established packing problem. & The proposed price uses a nominally feasible batch and a joint upper-length test, then asks how many omissions one extra tick can force. \\
+\href{https://arxiv.org/abs/2209.11934}{Sun et al., The Online Knapsack Problem with Departures} & Departures free capacity in online resource allocation. & The count here concerns a single simultaneous launch, with no online arrivals or competitive benchmark. \\
+\href{https://arxiv.org/abs/2607.09248}{Feng et al., General Non-Clairvoyant KV-Cache Scheduling via Regime-Aware Routing} & Fixed prompts, uncertain response lengths and growing decode memory. & Their objective is competitive completion time and the schedule may evict and recompute. \\
+\href{https://arxiv.org/abs/2608.01657}{Wang and Buyya, Preserving Admission Responsibility in Multi-Tenant Large Language Model Prefix Caches} & Prefix blocks can impose costs on other requests. & Their abstract describes persistent multi-tenant cache management. These bounds release state with its last live user. \\
+\href{https://arxiv.org/abs/2605.06046v4}{Rathi et al., Requests of a Feather Must Flock Together} & Batch composition and common prefixes affect decode performance. & A feasible larger cohort need not produce greater throughput. No hardware speedup follows from the cardinality bound. \\
+\href{https://arxiv.org/abs/2610.02766v1}{Gupta, Exact Memory-Time Optimization for Prefix-Cached Language Model Serving} & Exact optimization on a prefix dependency structure. & The abstract addresses retention timeouts and priced memory-time. The present resource is instantaneous launch capacity. \\
+\end{longtable}
+
+The proposed new claims are the finite loss formula with nested common prefixes, the first-cycle exchange proving its upper bound, and the change in the leading order with a cap on the number of users per page. Set-union charges, time-indexed packing, prefix trees and the cardinality budget themselves have clear precedents.
+
+\section{Inferring demand for cache pages without page identities}\label{inferring-demand-for-cache-pages-without-page-identities}
+
+A second search covered aggregate capacity planning, shared memory estimates, release records, nonadaptive queries, certification of monotone functions and verification under uncertainty. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/peak/aggregate.pdf}{aggregate bounds} hold lengths fixed and vary only the unknown prefix tree. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/peak/disclosure.pdf}{certificate} asks for the smallest list of exact release counts for an individual instance. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/peak/preselect.pdf}{fixed-index rule} selects the positions in advance and preserves a conservative decision for every compatible instance.
+
+\begin{itemize}
+\tightlist
+\item
+  \href{https://arxiv.org/abs/2607.16892v1}{Cheng, Do and Nguyen} study uncertainty about output lengths. \href{https://arxiv.org/abs/2609.27746}{Li and coauthors} estimate prefix-cache working sets for hit-rate targets. Our admission question gives the planner a budget and nominal lengths and asks which static-page counts are sufficient. See also \href{https://arxiv.org/abs/2610.02766v1}{Gupta} on memory-time optimization with prefix requirements. The introductory material and abstracts for these comparisons were checked.
+\item
+  \href{https://arxiv.org/abs/2204.01224}{Gupta and Manoj} and \href{https://doi.org/10.1145/3519935.3519993}{Blanc and coauthors} study the complexity of finding certificates for monotone functions. We count reported coordinates of an integer curve satisfying difference constraints, given the formula for the decision. The search procedure used an arXiv paper and an abstract respectively.
+\item
+  \href{https://arxiv.org/abs/2404.17214}{Dürr and coauthors} explicitly ask for minimum-cost nonadaptive queries guaranteeing a universally optimal solution under uncertain set weights. The abstract and introductory formulation are directly related. The mathematical object here is a binary threshold under restricted combinations of cumulative release counts. The proof uses minimal unsafe curves and groups of equal coordinates. Standard interval hitting and propagation of difference bounds are tools, not claimed discoveries.
+\end{itemize}
+
+This screen leaves a priority question for reviewers in both combinatorial optimization and inference systems. In particular check resource disclosure with correlated uncertainties and external logging protocols. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/peak/readings.pdf}{trace exercise} is exploratory.
+
+\end{document}

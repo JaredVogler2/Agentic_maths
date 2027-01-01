@@ -53,6 +53,26 @@ def main():
     assert check(shifted) == F(1, 2)
     print("PASS. Within P, minimum total variation to reach 1/2 is", need)
 
+    # Planned mobile comparison. Compute the two seed designs directly.
+    import json
+    frame = json.loads((Path(__file__).parent / "evidence/mobile_scores.json").read_text("ascii"))
+    scored = frame["AndroidWorld"]
+    assert len(scored) == 116
+    eligible = rescued = cells_d = cells_r = 0
+    for _, _, _, d, m, g, _ in scored:
+        for a, b, c in zip(d, m, g):
+            if a == b == "0":
+                eligible += 1
+                rescued += int(c)
+        pair = d.count("0")*m.count("0")
+        cells_d += 3*pair
+        cells_r += pair*g.count("1")
+    assert (eligible, rescued, cells_d, cells_r) == (91, 14, 774, 140)
+    q = F(rescued, eligible)
+    r = F(cells_r, cells_d)
+    assert q < r < F(1, 4)
+    print("PASS. Primary mobile rates", q, "and", r, "both below one quarter.")
+
 
 if __name__ == "__main__":
     main()

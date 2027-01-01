@@ -130,7 +130,7 @@ An arrival \(q_t\) is chosen just before \(D_{t-L}\), based on observations up t
 Use a stationary comparison \(B_{t+1}=(B_t+X_t)^+\) on the same demands, with prehistory independent of the actual system. Write \(P\) for its transition kernel, \(B\) for a stationary stock independent of future increments, and \[
 u(y)=\sum_{j\ge1}\Pr\left(\min_{1\le i\le j}(y+S_i)>0\right),
 \quad f_L=P^Lu,\qquad g_L=f_L-\alpha .
-\] The general-demand proof gives, independently of any kink assumption, \[
+\] The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/general.pdf}{general-demand proof} gives, independently of any kink assumption, \[
 \pi_0=\Pr(B=0)>0,\qquad
 e^{-\xi(b+r)}\le\Pr(B>b)\le e^{-\xi b}\quad (b\ge0),
 \qquad u(y)=O(1+y).
@@ -181,7 +181,7 @@ Here we use \(M_L\asymp \rho^L L^{-a}\), proved independently in Step 3. Choose 
 
 \subsection{Upper bound on the gain of any policy}\label{upper-bound-on-the-gain-of-any-policy}
 
-Use the clipping argument to assume a fixed finite bound on the orders in a lower cost comparison, allowing past demands as information. Put \(d_t=q_t-r\), \(A_t=J_t-B_t\), \(I_t=\mathbf1_{\{B_t+X_t>0\}}\) and \[
+Use the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/general.pdf}{clipping argument} to assume a fixed finite bound on the orders in a lower cost comparison, allowing past demands as information. Put \(d_t=q_t-r\), \(A_t=J_t-B_t\), \(I_t=\mathbf1_{\{B_t+X_t>0\}}\) and \[
 R_t=A_{t+1}-I_t(A_t+d_t)\ge0 .
 \] Let \(\mathcal F_j\) be pre-demand history at slot \(j\), including the independent prehistory used in the comparison. For the expected average cost \(C_n^\pi\) through \(n\) slots the tangent identity of the general-demand proof gives \[
 \frac{C_n^\pi-C_{\rm COP}(r,L)}h
@@ -298,9 +298,9 @@ For \(1\le y\le2\) the probability of \(U_L<y\) is at least \(c_4/\sqrt L\) by (
   Let \(X\) have density \(e^{-x}/(2\sinh 1)\) on \([-1,1]\), \(r=1\). Symmetry after tilting by one gives \(\tau=1\), \(\xi=2\). The power is \(3/2\) and the base is \(1/\sinh^2(1)\).
 \end{itemize}
 
-The standard-library checks use two different calculations for the survival functions of uniform increments on \([-5,1]\), \([-2,3]\) and \([-1,1]\). The last two are algebraic controls with nonnegative drift. The first recursion integrates the one-step transition on unit intervals, starting from the upper boundary. The second forms the transform of the positive part of each partial sum of \(-X\) by the Irwin--Hall formula, applies the power-series identity in (S11) and inverts each exponential times inverse power by a truncated monomial. All 3,520 coefficients on 440 intervals through lead 10 agree as rational numbers. The same script integrates the reset residual by two formulas on 2,993 inputs. Removing the preceding reset payment breaks the tested inequality in 183 cases. The record also gives numerical root estimates by decimal bisection.
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/scripts/smooth.py}{standard-library checks} use two different calculations for the survival functions of uniform increments on \([-5,1]\), \([-2,3]\) and \([-1,1]\). The last two are algebraic controls with nonnegative drift. The first recursion integrates the one-step transition on unit intervals, starting from the upper boundary. The second forms the transform of the positive part of each partial sum of \(-X\) by the Irwin--Hall formula, applies the power-series identity in (S11) and inverts each exponential times inverse power by a truncated monomial. All 3,520 coefficients on 440 intervals through lead 10 agree as rational numbers. The same script integrates the reset residual by two formulas on 2,993 inputs. Removing the preceding reset payment breaks the tested inequality in 183 cases. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/evidence/smooth.json}{record} also gives numerical root estimates by decimal bisection.
 
-An optional numerical integration iterates the tilted one-step operator on \(I_L\) with 10 and 14 Gauss--Legendre nodes per unit interval. The two resolutions agree to relative difference below \(10^{-8}\) at powers of two through 1,024. The first step uses a direct distribution check and the uniform case at leads 2, 4 and 8 is also checked against the rational survival functions. Run the script from this study using NumPy 2.3.5. The table reports \(M_L L^a/\rho^L\).
+An optional \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/scripts/survival.py}{numerical integration} iterates the tilted one-step operator on \(I_L\) with 10 and 14 Gauss--Legendre nodes per unit interval. The two resolutions agree to relative difference below \(10^{-8}\) at powers of two through 1,024. The first step uses a direct distribution check and the uniform case at leads 2, 4 and 8 is also checked against the rational survival functions. Run the script from this study using NumPy 2.3.5. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/evidence/survival.json}{table} reports \(M_L L^a/\rho^L\).
 
 \begin{longtable}[]{@{}rrrr@{}}
 \toprule\noalign{}

@@ -8,7 +8,7 @@
 
 Matching human summaries can conceal 300 to 918 differing choices among 1,530 comparisons in a 2026 legal reasoning benchmark under the stated constraints.
 
-[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [JudgmentBench proof](judgment.pdf) · [Unknown links](blind.pdf) · [Number of plans](support.pdf) · [Equal probabilities](uniform.pdf) · [Technical guide](METHODS.md) · [Vote-rule checks](arena/signature.py) · [Common tolerance](evidence/common.json)
+[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Robot judging protocol](ROBOT_PLAN.md) · [JudgmentBench proof](judgment.pdf) · [Unknown links](blind.pdf) · [Number of plans](support.pdf) · [Equal probabilities](uniform.pdf) · [Technical guide](METHODS.md) · [Vote-rule checks](arena/signature.py) · [Common tolerance](evidence/common.json)
 
 ## First questions for review
 

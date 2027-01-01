@@ -1,0 +1,189 @@
+{
+  "examples": [
+    {
+      "B": 2,
+      "D": 2,
+      "P": 30,
+      "capacity": 98,
+      "loss": 2,
+      "m": 3,
+      "nominal_endpoints": [
+        98,
+        98,
+        65
+      ],
+      "omitting_one_fewer_classes": 3,
+      "omitting_one_fewer_labeled_subsets": 3,
+      "q": 1
+    },
+    {
+      "B": 16,
+      "D": 2,
+      "P": 30,
+      "capacity": 2433,
+      "loss": 2,
+      "m": 32,
+      "nominal_endpoints": [
+        2433,
+        2433,
+        2370
+      ],
+      "omitting_one_fewer_classes": 17,
+      "omitting_one_fewer_labeled_subsets": 32,
+      "q": 1
+    },
+    {
+      "B": 16,
+      "D": 3,
+      "P": 30,
+      "capacity": 390,
+      "loss": 2,
+      "m": 32,
+      "nominal_endpoints": [
+        364,
+        390
+      ],
+      "omitting_one_fewer_classes": 13,
+      "omitting_one_fewer_labeled_subsets": 32,
+      "q": 1
+    },
+    {
+      "B": 16,
+      "D": 3,
+      "P": 1024,
+      "capacity": 12238,
+      "loss": 3,
+      "m": 32,
+      "nominal_endpoints": [
+        12218,
+        12238,
+        12238,
+        12190
+      ],
+      "omitting_one_fewer_classes": 101,
+      "omitting_one_fewer_labeled_subsets": 496,
+      "q": 1
+    },
+    {
+      "B": 16,
+      "D": 9,
+      "P": 4096,
+      "capacity": 32880,
+      "loss": 8,
+      "m": 64,
+      "nominal_endpoints": [
+        32858,
+        32880
+      ],
+      "omitting_one_fewer_classes": 7656,
+      "omitting_one_fewer_labeled_subsets": 621216192,
+      "q": 1
+    },
+    {
+      "B": 16,
+      "D": 8,
+      "P": 3249,
+      "capacity": 26561,
+      "loss": 8,
+      "m": 57,
+      "nominal_endpoints": [
+        26559,
+        26561,
+        26561,
+        23654
+      ],
+      "omitting_one_fewer_classes": 24443,
+      "omitting_one_fewer_labeled_subsets": 264385836,
+      "q": 1
+    }
+  ],
+  "four_job_counterexamples": [
+    {
+      "B": 2,
+      "D": 1,
+      "P": 0,
+      "capacity": 6,
+      "loss": 2,
+      "m": 4,
+      "nominal_endpoints": [
+        5,
+        6,
+        6
+      ],
+      "omitting_one_fewer_classes": 3,
+      "omitting_one_fewer_labeled_subsets": 4,
+      "q": 1
+    },
+    {
+      "B": 3,
+      "D": 1,
+      "P": 0,
+      "capacity": 6,
+      "loss": 2,
+      "m": 4,
+      "nominal_endpoints": [
+        5,
+        6,
+        6
+      ],
+      "omitting_one_fewer_classes": 3,
+      "omitting_one_fewer_labeled_subsets": 4,
+      "q": 1
+    },
+    {
+      "B": 16,
+      "D": 1,
+      "P": 0,
+      "capacity": 6,
+      "loss": 2,
+      "m": 4,
+      "nominal_endpoints": [
+        5,
+        6,
+        6
+      ],
+      "omitting_one_fewer_classes": 3,
+      "omitting_one_fewer_labeled_subsets": 4,
+      "q": 1
+    },
+    {
+      "B": 4096,
+      "D": 1,
+      "P": 0,
+      "capacity": 6,
+      "loss": 2,
+      "m": 4,
+      "nominal_endpoints": [
+        5,
+        6,
+        6
+      ],
+      "omitting_one_fewer_classes": 3,
+      "omitting_one_fewer_labeled_subsets": 4,
+      "q": 1
+    }
+  ],
+  "summaries": {
+    "arbitrary_deadlines": {
+      "cases": 32,
+      "labeled_subsets": 103262,
+      "vectors_checked": 4876
+    },
+    "pairs": {
+      "cases": 360,
+      "labeled_subsets": 5128,
+      "vectors_checked": 2532
+    },
+    "single_row_lower": {
+      "cases": 96,
+      "labeled_subsets": 53513,
+      "vectors_checked": 32081
+    },
+    "two_deadlines": {
+      "cases": 32,
+      "labeled_subsets": 13571,
+      "vectors_checked": 1042
+    }
+  },
+  "triangular_bound_checks": 23900
+}

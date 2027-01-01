@@ -1,0 +1,125 @@
+% Editable working-paper edition. Compile twice with XeLaTeX, without shell escape.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[left=0.97in,right=0.97in,top=0.96in,bottom=0.96in,headheight=16pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Noto Serif}[Ligatures=TeX]
+\setsansfont{Noto Sans}[Ligatures=TeX]
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\setmathfont{Latin Modern Math}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{graphicx,adjustbox,xcolor}
+\usepackage{longtable,booktabs,array,calc,multirow}
+\usepackage{fancyhdr,lastpage,titlesec,needspace,enumitem}
+\usepackage{caption,placeins}
+\usepackage{xurl}
+\usepackage[unicode=true,breaklinks=true]{hyperref}
+\usepackage{bookmark}
+\usepackage{fvextra}
+\definecolor{Ink}{HTML}{172F42}
+\definecolor{Body}{HTML}{18232C}
+\definecolor{Note}{HTML}{4C6271}
+\definecolor{Accent}{HTML}{006961}
+\definecolor{Light}{HTML}{B3C8CD}
+\definecolor{Link}{HTML}{006475}
+\hypersetup{pdftitle={Choosing what to log before seeing any prefix sharing},pdfauthor={Jared Vogler, research program lead},pdfsubject={AI-assisted working paper for independent review},colorlinks=true,urlcolor=Link,linkcolor=Link,citecolor=Link,bookmarksopen=true}
+\urlstyle{same}
+\providecommand{\tightlist}{\setlength{\itemsep}{1.3pt}\setlength{\parskip}{1pt}}
+\RenewDocumentEnvironment{verbatim}{}{\VerbatimEnvironment\begin{Verbatim}[fontsize=\footnotesize,breaklines]}{\end{Verbatim}}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>0.48\textheight 0.48\textheight\else\Gin@nat@height\fi}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\makeatother
+\captionsetup{labelfont={bf,sf,color=Accent},textfont={sf,small,color=Note},justification=raggedright,singlelinecheck=false}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt plus 0.8pt minus 0.7pt}
+\setlength{\emergencystretch}{2.6em}
+\setlength{\tabcolsep}{4.1pt}
+\setlength{\LTpre}{5pt}
+\setlength{\LTpost}{5pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.18}
+\AtBeginEnvironment{longtable}{\small\sffamily\color{Ink}\setlength{\parskip}{0pt}}
+\AtBeginEnvironment{figure}{\centering}
+\setlist{leftmargin=1.55em,itemsep=2.6pt,parsep=0pt,topsep=1pt}
+\setlist[itemize]{label=\textcolor{Accent}{\small\textbullet}}
+\setlist[enumerate]{font=\bfseries\sffamily\color{Accent}}
+\renewcommand{\baselinestretch}{1.055}
+\setcounter{secnumdepth}{-1}
+\titleformat{\section}{\sffamily\bfseries\color{Ink}\fontsize{14.2}{17.6}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{Accent}\fontsize{11.2}{14.2}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{Ink}\normalsize\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt plus 1pt minus 2pt}{3pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{1pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\postdisplaypenalty=300
+\allowdisplaybreaks[1]
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\microtext}{\sffamily\fontsize{8}{10}\selectfont}
+\fancyhead[L]{\microtext\bfseries\color{Accent}VOGLER\quad\textcolor{Light}{/}\quad\textcolor{Note}{Memory limits for decoding}}
+\fancyhead[R]{\microtext\color{Note}WORKING PAPER \quad\textbf{\textcolor{Accent}{12}}}
+\fancyfoot[L]{\microtext\color{Note}\href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/ai/peak}{Study files}\quad\textcolor{Light}{/}\quad\href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/peak/validation.pdf}{Validation sheet}\quad\textcolor{Light}{/}\quad For independent review}
+\fancyfoot[R]{\microtext\color{Note}1 January 2027\qquad\textcolor{Ink}{\textbf{\thepage}}\enspace/\enspace\pageref*{LastPage}}
+\raggedbottom
+\begin{document}
+\color{Body}
+\pdfbookmark[0]{Choosing what to log before seeing any prefix sharing}{paper}
+{\color{Accent}\rule{\textwidth}{1.3pt}\par}
+\vspace{2pt}
+{\sffamily\bfseries\color{Accent}\fontsize{9.1}{11.4}\selectfont\addfontfeatures{LetterSpace=6}TECHNICAL SUPPLEMENT \quad / \quad ROBUST CAPACITY PLANNING\par}
+\vspace{1.2pt}
+{\sffamily\bfseries\fontsize{23}{27.5}\selectfont\raggedright\color{Ink}Choosing what to log before seeing any prefix sharing\par}
+\vspace{2pt}
+{\sffamily\color{Note}\fontsize{9.1}{12.25}\selectfont
+\textbf{\textcolor{Ink}{Jared Vogler}} initiated this research program and directed the AI-assisted work. OpenAI Codex developed the draft analysis, tests and text. The findings need independent review.\par}
+\vspace{-3pt}
+{\color{Light}\rule{\textwidth}{0.5pt}\par}
+\vspace{-5pt}
+A manager can choose the deadline indices to record \textbf{before} seeing the release curve. The goal here is to reproduce a conservative decision that would otherwise use the complete curve. We give an exact minimum, including ties when several indices convey the same information.
+
+Use \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/peak/aggregate.pdf}{Theorem 16} with known lengths, one extension, a fixed sufficient nominal budget \(C\), and no initial readings. The conservative decision requests extra capacity if the \textbf{largest} robust peak over trees compatible with the complete release curve exceeds \(C\). With tied deadlines, a particular tree can be safe even when the conservative decision requests more capacity. \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/peak/disclosure.pdf}{The retrospective certificate} instead allows the choice of indices to depend on the actual record and can also establish that a violation is necessary.
+
+\section{1. The finite rule}\label{the-finite-rule}
+
+Write \(X_j=S_j-A_j\). The compatible vectors of these integers obey the nominal upper bounds, \(X_{J+1}=0\) and \[
+ 0\le X_j-X_{j+1}\le h_j,\qquad
+ h_j=u_j-(A_j-A_{j+1}).
+\] Merge consecutive indices linked by \(h_j=0\) into a single block. Within a block all \(X\) values coincide and the corresponding \(S\) values differ only by known constants. The block containing the final endpoint needs no reading.
+
+For each job \(i\in G_j\) form \[
+ \begin{aligned}
+ l&=(C+1-B_j-v_i-\max(A_{j+1},a_i))^+,\\
+ r&=(C+1-B_j-v_i-A_{j+1}-a_i)^+ .
+ \end{aligned} \tag{F1}
+\] The overrun row for that job \textbf{can} exceed the budget exactly when \(X_j\ge l\) and \(X_{j+1}\ge r\), by (A2). If the greatest feasible vector fails either test, discard the job. Otherwise form the least vector meeting both. Its entries through \(j\) equal \(l\), entry \(j+1\) equals \(r\), and each subsequent entry is the positive part of the previous entry minus the intervening \(h_k\). Indeed \(0\le l-r\le h_j\) because \[
+ \min(A_{j+1},a_i)\le u_j-(A_j-A_{j+1}).
+\] For this inequality, if the longest current path exceeds \(A_{j+1}\), that path alone contributes the increase in longest length, leaving at least \(\min(A_{j+1},a_i)\) in the sum after subtraction. The least vector satisfies all upper bounds since a feasible vector passing both tests exists.
+
+Remove duplicate vectors and discard any vector componentwise greater than or equal to another distinct one. Denote the remaining list by \(\mathcal M\). These are all the minimal feasible vectors at which the conservative decision requests extra capacity.
+
+\textbf{Theorem 16c.} In each vector in \(\mathcal M\), mark every block that could be decreased by one with all other blocks fixed, preserving feasibility in (A1). Record one position from every block marked at least once. This selection is sufficient for every prefix tree and has minimum cardinality. Any universally sufficient selection must hit every marked block.
+
+\emph{Proof.} Necessity follows by comparing the vector to the one obtained by decreasing the marked block. The first requests a reserve and the second is safe by minimality. Both are feasible and hence realized by prefix trees. A selection missing that block cannot distinguish them.
+
+For sufficiency, fix a vector \(y\) in the list and a feasible vector \(x\) with \(x\ge y\) on every marked block. We prove \(x\ge y\) everywhere. View the indices after merging. A positive coordinate of \(y\) can fail to be individually decreasable only when it equals the next coordinate, or when its gap below the preceding coordinate is the maximum allowed by the intervening difference bound. In the former case it depends on the next coordinate. In the latter case it depends on the preceding one. In either case if \(x\) attains the required lower bound on the neighbor, the same follows at the current coordinate.
+
+Follow such dependencies from a positive unmarked coordinate. A step to the right preserves its value and a step to the left strictly increases the value, since the intervening difference bound is positive after merging. The chain cannot cycle or reach the fixed zero endpoint. It must terminate at a marked coordinate. Following the implications back proves the desired inequality, with zero coordinates automatic. The recipient can thus determine for every \(y\in\mathcal M\) whether the hidden vector dominates it, since comparison on marked blocks suffices. The decision is the union of exactly these events. \(\square\)
+
+This is a polynomial algorithm. Direct comparisons among at most \(m\) vectors of length at most \(m+1\) take \(O(m^3)\) time. If each index has its own positive recording cost, use the least expensive member of each marked block. The same proof gives optimality. The bound of \(m-1\) readings from the distinct-deadline construction in \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/peak/disclosure.pdf}{Theorem 16b} is also necessary for a universal rule in that example.
+
+\section{2. How to use the rule}\label{how-to-use-the-rule}
+
+The inputs are lengths, deadlines, the private charge model and a budget. Marked indices depend on those inputs and therefore may vary from batch to batch. Only then observe the numbers of static pages at the marked deadlines. Fill in the remaining entries using the lower envelope (A4), then apply (A2). The upper envelope would give the same binary decision, by Theorem 16c. If the planner instead needs an exact page count, the rule for this binary threshold need not suffice.
+
+\href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/peak/scripts/fixed_counts.py}{The implementation} and \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/peak/scripts/fixed_counts_test.py}{an independent enumeration of all subsets} accompany the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/peak/readings.pdf}{trace results}. The calculation counts readings communicated to the planner. It does not measure the work a cache manager must perform to compute them.
+
+\end{document}

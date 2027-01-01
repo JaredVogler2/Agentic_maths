@@ -84,7 +84,7 @@
 \vspace{-3pt}
 {\color{Light}\rule{\textwidth}{0.5pt}\par}
 \vspace{-5pt}
-The first reduction establishes hardness of a fixed testing order for a single interval of accepted counts. The reduction here has a different purpose. Its integer magnitudes are bounded by polynomials in the number of tests, although the constructed number of tests is very large. It uses a strongly NP-hard sequencing problem embedded in a small perturbation of fair tests.
+\href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inspection/hard.pdf}{The first reduction} establishes hardness of a fixed testing order for a single interval of accepted counts. The reduction here has a different purpose. Its integer magnitudes are bounded by polynomials in the number of tests, although the constructed number of tests is very large. It uses a strongly NP-hard sequencing problem embedded in a small perturbation of fair tests.
 
 \textbf{Theorem 1h.} For independent tests with no skipping until certification, deciding whether there exists a fixed permutation whose expected cost is at most a given integer is strongly NP-complete for symmetric Boolean functions. This holds even under all the following restrictions, with \(n\) the total number of tests.
 
@@ -98,7 +98,7 @@ The first reduction establishes hardness of a fixed testing order for a single i
   Test costs are positive integers, with maximum divided by minimum at most \(1+1/n\). The maximum cost is \(O(n^6)\) and the budget is \(O(n^7)\).
 \end{itemize}
 
-Consequently a pseudopolynomial exact algorithm in these quantities, or a fully polynomial approximation scheme for the objective, would imply \(\mathrm P=\mathrm{NP}\). This is consistent with the polynomial-time approximation scheme for fixed accuracy. Exact unit prices and the single-threshold case are separate questions.
+Consequently a pseudopolynomial exact algorithm in these quantities, or a fully polynomial approximation scheme for the objective, would imply \(\mathrm P=\mathrm{NP}\). This is consistent with the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inspection/scheme.pdf}{polynomial-time approximation scheme} for fixed accuracy. Exact unit prices and the single-threshold case are separate questions.
 
 \section{1. A signed sequencing problem}\label{a-signed-sequencing-problem}
 
@@ -219,13 +219,13 @@ Multiply all costs by \(M=10^6 N^6\). The scaled prices are positive integers. U
  \left\lfloor M\big(C_0+\theta^2V(K+1/2)\big)\right\rfloor .
 \] The separation \(M\theta^2V/4\ge25\) makes rounding harmless. By (8) the answer is yes if and only if the signed jobs can meet (1). Cases with \(K\) outside \([0,sW^2]\) in the intermediate problem can be decided directly.
 
-All constants determining the number of tests are polynomial in the unary size of the signed jobs. The fair groups' terms in \(C_0\) can be computed in polynomial time by prefix count convolution in any canonical job order, as can the fair probabilities. Their rational bit lengths are polynomial. Here \(n\le2N\), \(|2p_i-1|\le\theta W\le 1/n\), and \((1+\rho)/(1-\rho)\le1+1/n\). The budget and integer price bounds follow by summing at most \(n\) payments and using \(K\le sW^2\). Membership in NP follows by the same prefix method as in the interval reduction.
+All constants determining the number of tests are polynomial in the unary size of the signed jobs. The fair groups' terms in \(C_0\) can be computed in polynomial time by prefix count convolution in any canonical job order, as can the fair probabilities. Their rational bit lengths are polynomial. Here \(n\le2N\), \(|2p_i-1|\le\theta W\le 1/n\), and \((1+\rho)/(1-\rho)\le1+1/n\). The budget and integer price bounds follow by summing at most \(n\) payments and using \(K\le sW^2\). Membership in NP follows by the same prefix method as in \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inspection/hard.pdf}{the interval reduction}.
 
 Finally an approximation scheme polynomial in both input length and inverse accuracy could use an inverse-polynomial accuracy small enough that the additive error is below one. The separation in (8) on both sides of the budget would then decide the source problem by evaluating the returned order. This establishes the stated consequence. \(\square\)
 
 \section{Finite checks}\label{finite-checks}
 
-The independent calculation and record challenge four different links in the construction.
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inspection/scripts/strong.py}{independent calculation} and \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inspection/evidence/strong.json}{record} challenge four different links in the construction.
 
 \begin{itemize}
 \tightlist

@@ -6,19 +6,45 @@
 
 *Jared Vogler research program · AI-assisted working paper · 1 January 2027*
 
-For a specified four-value history and a two-period lead, any nonnegative fifth observation reverses the choice between constant orders and projected inventory after refitting. The pattern occurred for 12 of 7,422 eligible warehouse items.
+A fifth uncensored observation can raise average deployed cost by over 5% after refitting in a binary-demand example. In a separate sales-only model finer order sizes reduce the price of learning, with a plateau from sevenths through twenty-ninths in a six-period experiment.
 
-[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Fifth observation](fifth.pdf) · [Sales counts](sales.pdf) · [Plan](FIELD_PLAN.md) · [Prices and leads](price_turns.pdf) · [Window bounds](position.pdf) · [Reoptimized benchmark](revisit.pdf)
+[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Six-period example](lots.pdf) · [Learning from sales](grid.pdf) · [Stopping](stopping.pdf) · [Tests](grid_checks.pdf) · [Related work](grid_sources.pdf)
 
-**Fitting the forecast** · [Sensitivity](robust.pdf) · [Learning](learning.pdf) · [Minimax control](minimax.pdf) · [Related work](ROBUST_SOURCES.md) · [Fixed forecast](forecast.pdf)
+**Order size and observed demand** · [Fixed grids](feedback.pdf) · [One-period frontier](one_grid.pdf) · [Joint limits](joint_grid.pdf) · [Successive limits](refinement.pdf) · [Checks](feedback_tests.pdf) · [Literature](feedback_sources.pdf)
+
+**Training on demand records** · [Sample size](sample.pdf) · [Second derivation](sample_audit.pdf) · [Large samples](size.pdf) · [Binary demand](binary.pdf) · [Three targets](TARGETS.md)
+
+**When a new record changes the policy** · [Any fifth value](fifth.pdf) · [Threshold](fifth_price.pdf) · [Service after fitting](fifth_service.pdf) · [Warehouse check](sales.pdf) · [Protocol](FIELD_PLAN.md)
+
+**Other policy comparisons** · [Prices and leads](price_turns.pdf) · [Windows](position.pdf) · [Reoptimized benchmark](revisit.pdf)
+
+**Forecasts** · [Sensitivity](robust.pdf) · [Learning](learning.pdf) · [Minimax control](minimax.pdf) · [Related work](ROBUST_SOURCES.md) · [Fixed forecast](forecast.pdf)
 
 **Long leads** · [Continuous demand](smooth.pdf) · [General demand](general.pdf) · [Record times](records.pdf) · [Bounded increments](bounded.pdf) · [Projection rate](variation.pdf) · [Checks](variation_tests.pdf) · [Mixture](hyper.pdf) · [Sums](ifr.pdf) · [Smooth reversal](allleads.pdf) · [Tail comparisons](tail.pdf)
 
 ## First questions for review
 
-Check the joint convexity proof and both tails of the fifth-observation argument. For adaptive ordering, compare Theorem 7 with the earlier bound of Xin and Goldberg.
+Check the forecast transition with two distinct laws. Test the claim for every fixed target and review the sharp penalty boundary between 2.4836 and 2.4848.
 
 ## Study guide
+
+## Where to begin
+
+For a short technical review, choose one of these questions. Each row separates what the manager can observe from what the analyst evaluates. All examples have positive replenishment delay.
+
+| Question | Information available | First result to check |
+|---|---|---|
+| Can smaller orders pay for themselves by revealing demand? | Sales during operation. Demand above stock is hidden. | [Six-period example](LOTS.md), then [large horizons](GRID.md) and [integer orders](STOPPING.md). |
+| Can refitting raise cost on average? | All training demands, with the rule fixed during operation. | [Exact curves for four and five observations](SAMPLE.md) and an [independent reconstruction](SAMPLE_AUDIT.md). See also [large samples](SIZE.md). |
+| How many demand values can reverse the ordering of two policies? | The demand law is known. | [Two demand values](BINARY.md), [three explicit target choices](TARGETS.md) and the [three-value reversal](paper.md). |
+
+**The cost of coarse orders.** In a six-period experiment with unit holding and shortage costs, daily demand is zero or one. Its unknown probability of one is either 1/3 or 2/3. With a one-period lead and only sales visible, integer orders incur **20.53% more minimax regret** than the real-order infimum. This is a relative difference in regret. Under subdivision into sevenths through twenty-ninths of a unit the regret stays exactly the same. It falls again at thirtieths. A common rounding argument proves that on integer demands a smaller grid spacing cannot hurt here even when the grids are not nested. See the [tests](GRID_CHECKS.md) and [prior work](GRID_SOURCES.md).
+
+**How quickly does this information gap close?** For a shrinking neighborhood of a binary-demand decision threshold, compare the best worst-case regret from observing sales to the corresponding value with all demand observed. At any fixed positive lead, the extra regret per period has order $\log(g)/(g\sqrt N)$ as both the total number of dates $N$ and subdivisions per unit $g$ grow, with $g=o(\sqrt N\log N)$ and a limiting training share below one. [The joint calculation](JOINT_GRID.md) gives the constant. Its [independent derivation in successive limits](REFINEMENT.md) follows the [fixed-grid proof](FEEDBACK.md). At lead one the set of feasible information and exposure pairs has [exactly $2g$ vertices](ONE_GRID.md) for $g\ge2$. See [finite tests](FEEDBACK_TESTS.md) and [prior work](FEEDBACK_SOURCES.md).
+
+**Using one more observation.** With a one-period lead, fit a projection policy to independent uncensored binary demands. Average over all training histories. For unit demand probability 0.75 and holding cost one, increasing the sample from four to five raises mean cost in service by **6.31%** at lost-unit penalty 5.05. The same change lowers it by **16.42%** at penalty 9. These prices were chosen after exploration. [Theorem 20](SAMPLE.md) gives whole intervals, with independent checks of the polynomial signs. At any fixed lead a separate low-demand regime exhibits both increases and decreases at arbitrarily large sample sizes. There the magnitudes become exponentially small.
+
+**Minimum support.** At lead one, a fixed stock projection strictly improves both carry and service on every nontrivial stable constant rate matched by mean stock under two-point independent demand. Consequently three values are necessary and sufficient for the optimized constant order to win strictly in this model. [Theorem 19](BINARY.md) gives the argument for every positive price ratio.
 
 ## Three questions to start with
 
@@ -27,6 +53,14 @@ Check the joint convexity proof and both tails of the fifth-observation argument
 - **How much can a fitted policy lose under a different demand law?** The [sensitivity bound](ROBUST.md) covers optimally selected policies and deployed policies. [A finite learning procedure](LEARNING.md) handles real stock levels. A [minimax example](MINIMAX.md) separates a scalar forecast rule from adaptive decisions. The [related literature](ROBUST_SOURCES.md) includes current working papers.
 
 These are related research directions. An article could focus on one question and cite the shared arguments in the others.
+
+### What happens if we use the refitted policy?
+
+Start with four draws 0, 1, 1, 6 in any order, two periods of lead time, and costs 1 and 2.5. Under the equally weighted empirical model, a fifth observation of **any** size reverses the preferred policy. [Theorem 17](FIFTH_PRICE.md) identifies 2 as the unique fifth value least favorable to the switch for penalties from 2.48 through 2.50. The price threshold for a strict switch for every fifth value lies between 2.4836 and 2.4848.
+
+[Theorem 18](FIFTH_SERVICE.md) asks what happens on new demand. Suppose the true probabilities on 0, 1 and 6 are 1/4, 1/2 and 1/4. Conditional on the four starting counts above, every fifth draw leads to a higher long-run cost in service. Even an oracle retuning the new projection target cannot change the sign while keeping the new forecast law. The conditional average increase for policies optimized under the new five-observation empirical fit exceeds **5%** of the original constant-order cost.
+
+This is a constructed comparison for a specified event of probability 3/16. It gives no unconditional comparison between four and five observations and no estimate of an actual warehouse cost. These two results are exploratory follow-ups to the sales screen.
 
 ## The original comparison
 

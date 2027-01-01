@@ -1,0 +1,36 @@
+Design comparisons 70, ordered candidates 29148, full-path retests 840.
+Means by condition over two calibration directions and five budgets unless marked unseen.
+condition method train_worst train_independent train_observed test_worst test_observed tv_worst
+sort robust 5.55469 5.55491 5.55469 5.53906 5.53906 4.37969
+sort product 5.55469 5.55491 5.55469 5.54375 5.54375 4.37969
+sort joint 5.55469 5.55491 5.55469 5.54375 5.54375 4.37969
+sort tv 5.55469 5.55491 5.55469 5.53906 5.53906 4.37969
+total robust 5.39375 5.39375 5.39375 5.39375 5.39375 4.21875
+total product 5.39375 5.39375 5.39375 5.39375 5.39375 4.21875
+total joint 5.39375 5.39375 5.39375 5.39375 5.39375 4.21875
+total tv 5.39375 5.39375 5.39375 5.39375 5.39375 4.21875
+json robust 5.60000 5.60000 5.60000 5.60000 5.60000 4.42500
+json product 5.60000 5.60000 5.60000 5.60000 5.60000 4.42500
+json joint 5.60000 5.60000 5.60000 5.60000 5.60000 4.42500
+json tv 5.60000 5.60000 5.60000 5.60000 5.60000 4.42500
+dispatch robust 1.00000 1.00000 1.00000 1.00000 1.00000 0.93750
+dispatch product 1.00000 1.00000 1.00000 1.00000 1.00000 0.93750
+dispatch joint 1.00000 1.00000 1.00000 1.00000 1.00000 0.93750
+dispatch tv 1.00000 1.00000 1.00000 1.00000 1.00000 0.93750
+pooled robust 4.38711 4.40280 4.38711 4.38320 4.38320 3.21211
+pooled product 4.38711 4.40280 4.38711 4.38438 4.38438 3.21211
+pooled joint 4.38711 4.40280 4.38711 4.38438 4.38438 3.21211
+pooled tv 4.38711 4.40280 4.38711 4.38320 4.38320 3.21211
+unseen robust 4.38711 4.40107 4.38711 4.38320 4.38320 3.21211
+unseen product 4.38711 4.40107 4.38711 4.38438 4.38438 3.21211
+unseen joint 4.38711 4.40107 4.38711 4.38438 4.38438 3.21211
+unseen tv 4.38711 4.40107 4.38711 4.38320 4.38320 3.21211
+within train_worst: robust wins/ties/losses 0/40/0, mean difference 0.00000
+within test_worst: robust wins/ties/losses 0/38/2, mean difference -0.00117
+within test_observed: robust wins/ties/losses 0/38/2, mean difference -0.00117
+pooled train_worst: robust wins/ties/losses 0/10/0, mean difference 0.00000
+pooled test_worst: robust wins/ties/losses 0/8/2, mean difference -0.00117
+pooled test_observed: robust wins/ties/losses 0/8/2, mean difference -0.00117
+unseen train_worst: robust wins/ties/losses 0/20/0, mean difference 0.00000
+unseen test_worst: robust wins/ties/losses 0/18/2, mean difference -0.00117
+unseen test_observed: robust wins/ties/losses 0/18/2, mean difference -0.00117

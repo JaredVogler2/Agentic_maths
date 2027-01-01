@@ -1,9 +1,9 @@
 {
   "topic": "Maintenance triage guarantees",
-  "question": "Can a maintenance team infer urgent inspection coverage from two error scores, and how much does the number of digits matter?",
-  "claim": "On 510 urgent predictor–engine cases, the sharp maximum under two score ceilings is 488 with separate lists. Linking five forecasts to one life per engine permits exactly 11–401 misses, or 27–99 with true-life histograms by forecast quartile.",
-  "example": "Five predictors miss 52 cases on the same 102 urgent simulated engines. On separate lists, matching both error scores to three decimals allows up to 487 misses. Exact equality as real numbers permits only 52.",
-  "evidence": "Checked 40 separate lists at both precisions. The linked ranges use 33 shared assignments and 296,015 price inequalities. A second implementation proves all three ranges unchanged with 0.01 extra on both ceilings.",
-  "limits": "The position match within cohorts has pipeline support but no engine IDs. The rule inspects the lowest fifth and uses 15 cycles as the urgency cutoff. These are simulations. Display policies are hypothetical.",
-  "review": "Check the common row order, the FD002 subset certificate and the distinction between an upper limit and equality. Recompute the capacity rule for an independently selected fleet."
+  "question": "What can model scores tell a workshop about the urgent cases it will reach if only a fixed number of assessments can be made?",
+  "claim": "For 5,045 test trucks, keeping the nominal confusion matrix and improving all 80 checkpoint losses still permits 0 to 37 urgent cases to be reached in 253 slots. Matching the measured three-decimal displays as a group instead fixes all the counts on the fitted lists.",
+  "example": "Two queues each reach six of 60 urgent trucks. Another 31 raised an alert below the capacity cutoff. The remaining 23 had no alert.",
+  "evidence": "The checks cover 742 feasible pairs of truck counts. In the separate engine simulations, requiring five forecasts to share one life per engine permits 11 to 401 misses across 510 urgent forecast cases, or 27 to 99 with quartile counts.",
+  "limits": "Trucks are real. Evaluation histories are randomly truncated, repair labels are proxies and capacities are hypothetical. The simulated engine linkage uses order within cohort without engine IDs.",
+  "review": "Test the truck loss and label certificates. Check why equality and improvement differ. Which capacity-specific counts would the intended user have chosen before seeing outcomes?"
 }

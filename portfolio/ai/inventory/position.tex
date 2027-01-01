@@ -86,7 +86,7 @@
 \vspace{-5pt}
 The order-based statistic for a fixed projected inventory level (PIL) admits a deterministic bound on its initialization error. The bound holds at every positive integer lead \(L\), including without a warm-up, under nonnegative independent identically distributed demand with finite mean \(\mu>0\). No assumption on mixing time is needed. The same argument controls selection of a target from a continuum on one simulated path. A related inequality gives a deterministic approximation of the best target for a finite demand law and lets us bound the effect of replacing an order by a lottery on adjacent grid points.
 
-We use the timing of the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/paper.pdf}{main paper}. Target convexity and monotonicity of cumulative orders already appear in \href{https://arxiv.org/abs/2101.07519v4}{Van Jaarsveld and Arts, Lemma 9 and Theorem 5}. See also their Section 6.3 on low variance estimation, and \href{https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7442398}{Yuan, Guan and Jiang, Lemma 1 and EC.1.2} on the order statistic and its finite-window interpretation. We give a joint state and target argument to quantify the errors and to justify the numerical certificates.
+We use the timing of the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/paper.pdf}{main paper}. Target convexity and monotonicity of cumulative orders already appear in \href{https://arxiv.org/abs/2101.07519v4}{Van Jaarsveld and Arts, Lemma 9 and Theorem 5}. See also their Section 6.3 on low variance estimation, and \href{https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7442398}{Yuan, Guan and Jiang, Lemma 1 and EC.1.2} on the order statistic and its finite-window interpretation. We give a joint state and target argument to quantify the errors and to justify the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/price_turns.pdf}{numerical certificates}.
 
 \section{The pathwise inequality}\label{the-pathwise-inequality}
 
@@ -182,8 +182,8 @@ From zero the auxiliary graph is finite. Indeed (P2) gives \(F(s^+)\le\max(F(s),
 
 If a bounded function \(b\) on the rounded graph satisfies \[
  F(s)+\mathbb E[b(s^+)\mid s]-b(s)\le\gamma
-\] at every reachable node, telescoping and (P7) give \(H_L(U)\le\gamma\). This form often improves on applying (P4) at a modest horizon. The price comparison supplies separate global lower bounds on unrounded targets.
+\] at every reachable node, telescoping and (P7) give \(H_L(U)\le\gamma\). This form often improves on applying (P4) at a modest horizon. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/price_turns.pdf}{price comparison} supplies separate global lower bounds on unrounded targets.
 
-Exact finite checks test the inequalities on signed and feasible states as well as the two rounding schemes. The record describes their finite scope. The proofs above apply to arbitrary horizons.
+\href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/scripts/position_check.py}{Exact finite checks} test the inequalities on signed and feasible states as well as the two rounding schemes. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/evidence/position_check.json}{record} describes their finite scope. The proofs above apply to arbitrary horizons.
 
 \end{document}

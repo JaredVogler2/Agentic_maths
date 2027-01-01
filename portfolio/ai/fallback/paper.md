@@ -2,7 +2,7 @@
 
 ## Abstract
 
-Suppose an evaluator has multiple recorded trials per model and task. After two attempts fail, how often would a third model succeed in a replay? The choice of how to match trial labels matters even when every two-way matching table is fixed. We analyze a single randomized matching rule shared across tasks. We give sharp bounds on conditional recovery, an exact criterion for identification from partial releases and a sensitivity curve in total variation. Among the 114 retail tasks from the June 2025 historical $\tau^2$-Bench release, the probability of recovery by o4-mini after failures of Claude 3.7 Sonnet and GPT-4.1 spans $86/185$ to $96/185$ under pairwise-uniform matching. Product matching and matching identical labels give opposite decisions at a cost of half a success. Starting at product matching, the minimum total variation needed to reach break-even at this price is $1/32$ with uniform single labels, $9/256$ if the initial pair must also be uniform and $3/32$ with all three pairs uniform. A separate 2026 test uses 1,552 scored attempts from four models on 97 banking tasks. For one triple, the sharp lower endpoints require randomization beyond mixtures of deterministic Latin squares. In a separate audit of 3,600 voice scores submitted in November and December 2026, both candidate backups rescue 13 of 45 joint failures but share only five rescues. Retaining only paired outcome counts gives a positive fixed-panel guarantee for a domain-specific policy at a quarter-value price. Holding out whole task families reverses the sign. Extending the voice panel to 7,187 scored trials, we identify exactly when a fourth attempt adds value under concentrated verifier misses and one optional audit. Its premium over a randomized third attempt stays below 0.0895 success units across 900 requests at the same price for either two or three affected families. The logs do not establish how live retries, shared seeds or fallible verifiers behave.
+After two attempts fail, is a third worth its cost? Given multiple trials per task and agent, one matching law across tasks can give different answers even with every pairwise label table fixed. We give sharp recovery bounds, identify which third-order measurements suffice and quantify the distance to break-even. In the June 2025 retail panel, recovery ranges from $86/185$ to $96/185$ under pairwise-uniform matching. The least total variation from product matching to half-value break-even is $3/32$ with those margins. In a 2026 banking panel some endpoints require more than mixtures of Latin squares. In a planned external check on AndroidWorld released in December 2026, the primary matched and product designs both favor stopping at a quarter price. One of 12 orders reverses under all missing-score completions. In an exploratory analysis, preserving the visible goal through stopping rules out every such reversal. We derive sharp bounds for any cascade length under a limit on mismatched requests and classify when common renaming can recover taskwise bounds. Separately, on 7,187 voice scores, withholding whole task families can reverse a fitted fallback decision. We identify precisely when a fourth attempt adds value under concentrated verifier misses and one optional audit. All effects concern finite replay designs. The logs do not establish how live retries or verifiers behave.
 
 ## What the evaluator needs to decide
 
@@ -16,21 +16,24 @@ A small change in overall success can matter more among the cases that actually 
 
 The question arises in a retrospective evaluation where each task has several scored runs for each candidate. An evaluator can sample the trial labels independently, use the same label across models, or design a balanced replay across all tasks. Another evaluator may receive only a description of the pairwise matching tables. The two need to know which conclusions depend on further design choices.
 
-We separate five questions.
+We separate six questions.
 
 1. What is the sharp interval of recovery rates under a specified amount of matching information?
 2. Which additional measurements are sufficient to fix the answer, and how much change from product sampling can reverse a decision?
 3. Do deterministic balanced schedules suffice on released agent benchmarks?
 4. With one score per task and model, which fallback policies survive a release of only paired outcome counts?
 5. When matched outcomes are known, how much could another backup or an audit help if a verifier overlooks failures in a few task families?
+6. What if changing a trial label also changes the request? How much mismatch is needed to change a decision?
 
-The first three questions concern trial-label matching on multi-trial text panels. The last two concern disclosure and verification on single-trial voice panels. The analysis is conditional on recorded outcomes. If the evaluator controls the joint law and commits to independent sampling, the product answer is known. Bounds are useful for comparing designs and auditing whether a reported decision survives missing design information.
+The first three questions concern multi-trial text panels. The next two address disclosure and verification in the voice panels. The last arises in a mobile benchmark with parameterized tasks. The analysis is conditional on recorded outcomes. If the evaluator controls the joint law and commits to independent sampling, the product answer is known. Bounds are useful for comparing designs and auditing whether a reported decision survives missing design information.
 
 ### Related work and the narrower contribution
 
 Barres and coauthors introduced $\tau^2$-Bench and reported reliability over repeated trials. Rabanser and coauthors analyze agent reliability more generally. Teng-Ruei Chen distinguishes a single-commit decision from a hindsight union, derives the range compatible with the success marginals and describes product resampling of archived outputs. Josef Chen proves that pairwise error laws can leave the probability of universal failure undetermined. Ramachandra and Natarajan give sharp Bernoulli bounds under pairwise independence. The existence of nonintegral tristochastic arrays is established in the combinatorial literature, including Linial and Luria.
 
 Here the observations are finite binary panels. A common trial-label rule simultaneously determines the joint law on every task. That restriction couples the attainable taskwise bounds. Conditioning on eligibility creates a fractional objective when the first pair is unrestricted. We study the shared-rule audit and its information and sensitivity calculations on text panels. The voice application uses the matched multilingual benchmark setting of Ray and coauthors. It gives a single certificate for the best guaranteed value at every price under four restrictions on policy information. The [extended voice analysis](AUDIT.md) then studies the additional value of a fourth attempt when errors can cluster by task. Related work on rerouting under weak verification includes [Chen (2026)](https://arxiv.org/abs/2607.08665v3). The general insufficiency of pairwise information and the geometry of the underlying polytopes are established results.
+
+The mobile comparison connects to [covariate-aware transport](https://arxiv.org/abs/2502.01164v2), which can penalize cross-group assignments, and to [work on reliability of computer-use agents](https://arxiv.org/abs/2604.17849v1). Here the budget counts a request once if any labels used through stopping change class. The new calculations concern this stopping rule and the distinction between sharing a labeling convention across tasks and sharing one only within each task.
 
 ## From archived scores to a decision
 
@@ -317,13 +320,50 @@ $$
 $$
 Even there its premium over an optimized single backup is less than 0.0895 success units across all 900 requests. The supplement gives the exact policies, matching upper bounds, announced-target control, false-trigger sensitivity and an offline planner. The information restriction matters. Language-specific deterministic choices can already yield positive gain without an audit. No actual detector, repeated live attempt or causal version improvement was measured.
 
+## External check on mobile agents
+
+### The planned comparison did not reverse
+
+The [dated plan](MOBILE_PLAN.md) was [posted publicly](https://github.com/JaredVogler2/Agentic_maths/blob/d117b07fc213b7cbedd1f3c26043a79a2fc59c92/portfolio/ai/fallback/MOBILE_PLAN.md) before we retrieved the score files. We had seen the archive's aggregate totals and used them to choose the primary roles. This was a project protocol without independent registration. [Loan's December 28, 2026 release](https://huggingface.co/datasets/CKL/mobile-harness-leaderboard-results/tree/f8496aacba68954c86bceaf02efe22dac34a933c) compares four harnesses around DeepSeek-V4.1-Flash-1017, an October build. The [mobile report](MOBILE.md) includes the complete design, caveats and retests.
+
+AndroidWorld has 116 templates at three seeds. We used the two highest totals among the three fully scored harnesses, Mobilerun and M3A, then Ghost 2.0. The matched replay recovers 14 of 91 shared failures. Independent seed sampling gives 140 rescues among 774 eligible product cells. The conditional rates are $2/13$ and $70/387$. The sharp P range is $[22/129,8/43]$. All favor stopping at the planned prices $1/4$ and $1/2$.
+
+Of 12 choices of the first pair and backup, only M3A and mobile-use followed by Ghost reverses the product versus matched decision at $1/4$. For all four completions of the two missing mobile-use outcomes, matching favors stopping and every common P law favors buying. The smallest positive guarantee is just $1/6$ of a success over 348 opportunities. On 80 separately released MobileWorld tasks with one seed each, the original primary order gives $14/38$ to $14/36$ after all completions. That favors buying at a quarter but stopping at a half. Neither study recorded sequential retries.
+
+### What if a seed changes the request?
+
+The remaining mobile analyses are exploratory. On 74 of the 116 AndroidWorld templates, the three seeds give three distinct goal strings. [Rawles and coauthors](https://arxiv.org/abs/2405.14573v5) document that task parameters can depend on the seed. Product sampling may combine different requests. The [mismatch analysis](MISMATCH.md) lets each template use an arbitrary law with uniform one-way label margins. Require the goal text to remain identical through the last reached attempt. Even the largest attainable rate over all 39 role and completion cases is only $25/102$. Every case favors stopping at a quarter. Under the original P restriction, crediting mixed-goal rescues at 95% of full value also removes the single favorable reversal.
+
+More generally, take $h$ arms called through the first success. On $n$ labels in one class of identical goals, let $s_i$ denote successes on arm $i$. Compute
+
+$$
+r=\min(n-s_1,\ldots,n-s_{h-1},s_h),\qquad
+b=\left(n-\sum_i s_i\right)_+.
+$$
+
+Sum over classes in one template to obtain $R_0,N_0$, and compute on all its labels together to obtain $R_*,N_*$. With at most $k$ expected requests crossing classes through stopping, one law attains the most final rescues and the fewest all-failures simultaneously,
+
+$$
+R=\min(R_0+k,R_*),\qquad N=\max(N_0-k,N_*).
+$$
+
+Repairing crossed requests gives these bounds. Starting with an aligned optimum, exchanges with uncalled labels attain them. Each unit of budget can raise value by one, then by either $1-\lambda$ or $\lambda$ until saturation. This gives a pooled budget rule by sorting the gains. With integer budgets, permutations suffice even for arbitrary payoffs by stopping position. Checking every preassigned label, including unused ones, changes this conclusion. For the primary mobile order, the least mean count at which a quarter-price break-even is attainable rises from seven to 14 per 348. Theorems 4–5 give the constructions and the boundary for permutation lotteries.
+
+### When label names survive only within a task
+
+A different convention preserves every matched key but simultaneously permutes the label names of all arms on a task. One shared P law can then mean something different. For the secondary mobile reversal, a single such change can remove its strict P guarantee without changing either the matched or product rate.
+
+The [relabeling supplement](RELABEL.md) considers $h\ge3$ arms with every $(h-1)$-label projection uniform. One naming convention always suffices to attain the entire separate-task interval precisely with one label, three labels, or two labels and odd $h$. For four labels and three arms the worst endpoint error after choosing names is bounded by one quarter of the eligibility share of rows where every arm has two failures. This coefficient is sharp. In the 278 historical tasks, 11 changed rows are necessary and sufficient to attain both taskwise endpoints under one naming convention. The calculation concerns sensitivity to the cross-task naming assumption. The original label-based conclusions stand when that convention is fixed.
+
 ## Verification, limitations and next tests
 
-This study analyzes 4,888 text trials and 7,187 voice scores. The companion resource-limits study shares 4,400 of these 12,075 scores, including 912 default GPT-4.1 and o4-mini telecom trials, 388 Opus 5 banking trials, all 1,800 December voice scores and 1,300 October scores. The two studies address different questions. The voice supplement verifies all order and audit inequalities with rational arithmetic. An optional independent linear program reproduces 256 values numerically.
+This study analyzes 4,888 text trials, 7,187 voice scores and 1,708 mobile scores. Of the latter, 1,628 enter decision calculations and the 80 MobileWorld mobile-use scores are used only to verify the released panel. The companion resource-limits study shares 4,400 of these 13,783 scores, including 912 default GPT-4.1 and o4-mini telecom trials, 388 Opus 5 banking trials, all 1,800 December voice scores and 1,300 October scores. The two studies address different questions. No mobile scores are shared. The voice supplement verifies all order and audit inequalities with rational arithmetic. An optional independent linear program reproduces 256 values numerically.
 
 The voice check verifies all 18 certificate tables and compares two methods across 169 distinct sets of pair margins, including the training folds. The text analysis verifies 174 signed ratio endpoints with exact primal and dual fractions. These cover 12 historical or pooled orders, four label deletions, one parity control and 12 banking orders in three constraint classes. Another 24 pairs of optimal solutions and supports check the distance curves. As independent checks, the replay enumerates deterministic permutation and Latin schedules, uses a capacity-state assignment recursion under B, and constructs 250 binary endpoint distributions for all three-event marginal counts with denominator four. The B recursion assigns each first-pair cell one backup label, with $m$ copies of every label. These assignments attain the certified B extrema in all tested cases. In U one pooled historical endpoint exceeds the corresponding permutation maximum by $1/58311$, alongside the larger parity control.
 
-The identities are conditional on exact archived scores, task weights and simulated clean resets. They do not provide a causal comparison between models, an estimate of future customer outcomes or a recommendation to spend more on retries. No cross-release trend is identified. A live service may preserve conversational history, change the user state or have to pay for a verifier. Prices, policy classes and sensitivity checks were chosen for illustration after inspecting the panels. The voice submissions use different protocols. Neither this analysis nor its held-out folds establish fair provider comparisons.
+Two exact methods retest 78 mobile P endpoints. The reached-mismatch checks include 55,980 small panels with two to six arms and an independent flow construction. The relabeling checks include an exact exclusion for fractional laws on the pooled text data.
+
+The identities are conditional on exact archived scores, task weights and simulated clean resets. They do not provide a causal comparison between models, an estimate of future customer outcomes or a recommendation to spend more on retries. No cross-release trend is identified. A live service may preserve conversational history, change the user state or have to pay for a verifier. The text and voice prices, policy classes and sensitivity checks were chosen for illustration after inspecting those panels. The mobile plan fixed both prices and the primary order after seeing aggregate totals but before reading either score CSV. The voice submissions use different protocols. Neither this analysis nor its held-out folds establish fair provider comparisons.
 
 An independent review should test whether label matching is a policy variable for the intended service. If it is, a prospective experiment can preregister independent and balanced designs, fix task weights and record the entire joint sampling law along with verifier errors. For the voice calculation, fix the rule and tie priority first, then test on previously unseen task families with recorded verification errors. If the text matching law is already specified, the immediate question is whether the score table survives a fresh benchmark run. If task-specific dependence is plausible and unrecorded, the taskwise envelope gives a more conservative comparison.
 
@@ -373,3 +413,7 @@ Each distance reaches indifference. Mixing the corresponding witness with an arb
 * N. Linial and Z. Luria (2013). [On the Vertices of the d-Dimensional Birkhoff Polytope](https://arxiv.org/abs/1208.4218). Discrete & Computational Geometry.
 * W. Dinkelbach (1967). [On Nonlinear Fractional Programming](https://doi.org/10.1287/mnsc.13.7.492). Management Science.
 * Sierra Research. [Historical release and task warning](https://github.com/sierra-research/tau2-bench/tree/9826b62bc1ef4d00e70339c0d84a083d7e35ec79/data/tau2/results/final) and [2026 public submission metadata](https://github.com/sierra-research/tau2-bench/tree/9826b62bc1ef4d00e70339c0d84a083d7e35ec79/web/leaderboard/public/submissions). Checksummed source manifests accompany this study.
+* C. K. Loan (2026). [Mobile Harness Leaderboard](https://huggingface.co/datasets/CKL/mobile-harness-leaderboard-results/tree/f8496aacba68954c86bceaf02efe22dac34a933c). The [license and extraction notes](SOURCES.md) identify the exact panels.
+* C. Rawles and coauthors (2025). [AndroidWorld](https://arxiv.org/abs/2405.14573v5). ICLR. Q. Kong and coauthors (2025). [MobileWorld](https://arxiv.org/abs/2512.19432v3).
+* S. Lin, Z. Gao, J. Blanchet and P. Glynn (2025). [Tightening Causal Bounds via Covariate-Aware Optimal Transport](https://arxiv.org/abs/2502.01164v2). ICML.
+* G. Gonzalez-Pumariega and coauthors (2026). [On the Reliability of Computer Use Agents](https://arxiv.org/abs/2604.17849v1).

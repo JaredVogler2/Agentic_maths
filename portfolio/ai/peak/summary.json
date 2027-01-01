@@ -1,9 +1,9 @@
 {
   "topic": "Paged decoder admission",
   "question": "How many requests can a safe launch lose if a few outputs exceed their nominal lengths?",
-  "claim": "With at least two tokens per page, one extra token on any one job can cost asymptotically the square root of the batch size. The sharp bound assumes a synchronous launch, positive prompts, no sharing and individual cap feasibility.",
-  "example": "At 16 tokens per page, a 100-job example loses eight admissions. For 32 jobs with a possible one-token overrun on one job, the prompt thresholds guaranteeing at most one or two omissions are 480 and 224 respectively.",
-  "evidence": "Checks cover 18,360 profiles and 4,423 constructions for several omissions. At a floor of 223 all 496 pairs fail in one example. Moving the charge changed 1,202 of 5,946 simulated group outcomes.",
-  "limits": "The 2026 groups use recorded lengths and artificial simultaneous launches. Shared prefixes, hybrid state, additional arrivals and measured forecasting errors could change the practical risk.",
-  "review": "Check the within-page exception in Theorem 5a and the proof for varying growth bounds. In the inverse calculation, verify infeasibility one token above the best allowance."
+  "claim": "One extra token can cost about the square root of a batch with private pages. Unlimited sharing can raise the worst loss to about 36.34% of the batch. For fixed lengths, aggregate page counts can certify whether a reserve is needed.",
+  "example": "For 32 jobs with 16 tokens per page, one private page initially and no prompt floor, two deadlines allow losses of 5 with private prompts or 8 with unlimited sharing. With more deadlines, unlimited sharing permits 12.",
+  "evidence": "In 25,612 groups, the reserve decision was ambiguous for 21,207 given lengths and budget alone and 187 with all release counts. A rule fixed from the lengths and budget reproduced the conservative decision using 12.63% of available counts.",
+  "limits": "The 2026 traces supply reconstructed simultaneous launches and the budget for each. No group required two omissions. At fixed capacity sharing cannot reduce feasibility. The count study is exploratory.",
+  "review": "Check the first-cycle exchange in the sharp recurrence. Try the count rule with an externally specified budget and actual accelerator placements. Measure collection costs separately."
 }

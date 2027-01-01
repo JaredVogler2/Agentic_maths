@@ -52,6 +52,28 @@ def main():
                           ('cyclic',dict(audit=cyclic.replay(),drop=cyclic.small_control()))]:
         compare(name+'.json',json.dumps(observed,indent=2,sort_keys=True)+'\n')
         print(name,'certificate and independent stress cases passed.')
+    from scripts import sharing,shared_bound,shared_witness
+    assert shared_bound.run()==json.loads((sharing.BASE/'bounds.json').read_text())
+    assert shared_witness.tiny()==json.loads((sharing.BASE/'unrolled.json').read_text())
+    print('PASS shared-page examples, threshold checks and direct time enumeration',flush=True)
+    for sub in ('','overlap'):
+        folder=sharing.BASE/sub
+        expected=json.loads((folder/'shared.json').read_text())
+        assert sharing.report(folder)==expected
+        assert sharing.report(folder,shared_witness.compute)==expected
+        print('PASS shared/private peaks and deletion masks',sub or 'primary',flush=True)
+    from scripts import (shared_cycle, shared_floor, shared_sparse,
+                         shared_group_budget, shared_remainder, shared_retention, shared_regimes,
+                         aggregate, aggregate_test, disclosure, disclosure_test,
+                         fixed_counts, fixed_counts_test)
+    for module in (shared_cycle, shared_floor, shared_sparse,
+                   shared_group_budget, shared_remainder, shared_retention, shared_regimes):
+        assert module.run()==json.loads(module.OUTPUT.read_text())
+        print("PASS",module.__name__,flush=True)
+    for module in (aggregate, aggregate_test, disclosure, disclosure_test, fixed_counts, fixed_counts_test):
+        data=module.both() if module is disclosure else module.run()
+        assert data==json.loads(module.OUT.read_text()), module.__name__
+        print("PASS",module.__name__,flush=True)
     print("PASS: all offline evidence matches.")
 
 

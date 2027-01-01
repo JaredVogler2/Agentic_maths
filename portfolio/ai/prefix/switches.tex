@@ -1,0 +1,174 @@
+% Editable working-paper edition. Compile twice with XeLaTeX, without shell escape.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[left=0.97in,right=0.97in,top=0.96in,bottom=0.96in,headheight=16pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Noto Serif}[Ligatures=TeX]
+\setsansfont{Noto Sans}[Ligatures=TeX]
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\setmathfont{Latin Modern Math}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{graphicx,adjustbox,xcolor}
+\usepackage{longtable,booktabs,array,calc,multirow}
+\usepackage{fancyhdr,lastpage,titlesec,needspace,enumitem}
+\usepackage{caption,placeins}
+\usepackage{xurl}
+\usepackage[unicode=true,breaklinks=true]{hyperref}
+\usepackage{bookmark}
+\usepackage{fvextra}
+\definecolor{Ink}{HTML}{172F42}
+\definecolor{Body}{HTML}{18232C}
+\definecolor{Note}{HTML}{4C6271}
+\definecolor{Accent}{HTML}{006961}
+\definecolor{Light}{HTML}{B3C8CD}
+\definecolor{Link}{HTML}{006475}
+\hypersetup{pdftitle={Exponentially many returns of the latency penalty},pdfauthor={Jared Vogler, research program lead},pdfsubject={AI-assisted working paper for independent review},colorlinks=true,urlcolor=Link,linkcolor=Link,citecolor=Link,bookmarksopen=true}
+\urlstyle{same}
+\providecommand{\tightlist}{\setlength{\itemsep}{1.3pt}\setlength{\parskip}{1pt}}
+\RenewDocumentEnvironment{verbatim}{}{\VerbatimEnvironment\begin{Verbatim}[fontsize=\footnotesize,breaklines]}{\end{Verbatim}}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>0.48\textheight 0.48\textheight\else\Gin@nat@height\fi}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\makeatother
+\captionsetup{labelfont={bf,sf,color=Accent},textfont={sf,small,color=Note},justification=raggedright,singlelinecheck=false}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt plus 0.8pt minus 0.7pt}
+\setlength{\emergencystretch}{2.6em}
+\setlength{\tabcolsep}{4.1pt}
+\setlength{\LTpre}{5pt}
+\setlength{\LTpost}{5pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.18}
+\AtBeginEnvironment{longtable}{\small\sffamily\color{Ink}\setlength{\parskip}{0pt}}
+\AtBeginEnvironment{figure}{\centering}
+\setlist{leftmargin=1.55em,itemsep=2.6pt,parsep=0pt,topsep=1pt}
+\setlist[itemize]{label=\textcolor{Accent}{\small\textbullet}}
+\setlist[enumerate]{font=\bfseries\sffamily\color{Accent}}
+\renewcommand{\baselinestretch}{1.055}
+\setcounter{secnumdepth}{-1}
+\titleformat{\section}{\sffamily\bfseries\color{Ink}\fontsize{14.2}{17.6}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{Accent}\fontsize{11.2}{14.2}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{Ink}\normalsize\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt plus 1pt minus 2pt}{3pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{1pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\postdisplaypenalty=300
+\allowdisplaybreaks[1]
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\microtext}{\sffamily\fontsize{8}{10}\selectfont}
+\fancyhead[L]{\microtext\bfseries\color{Accent}VOGLER\quad\textcolor{Light}{/}\quad\textcolor{Note}{Prefix scheduling}}
+\fancyhead[R]{\microtext\color{Note}WORKING PAPER \quad\textbf{\textcolor{Accent}{11}}}
+\fancyfoot[L]{\microtext\color{Note}\href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/ai/prefix}{Study files}\quad\textcolor{Light}{/}\quad\href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/prefix/validation.pdf}{Validation sheet}\quad\textcolor{Light}{/}\quad For independent review}
+\fancyfoot[R]{\microtext\color{Note}1 January 2027\qquad\textcolor{Ink}{\textbf{\thepage}}\enspace/\enspace\pageref*{LastPage}}
+\raggedbottom
+\begin{document}
+\color{Body}
+\pdfbookmark[0]{Exponentially many returns of the latency penalty}{paper}
+{\color{Accent}\rule{\textwidth}{1.3pt}\par}
+\vspace{2pt}
+{\sffamily\bfseries\color{Accent}\fontsize{9.1}{11.4}\selectfont\addfontfeatures{LetterSpace=6}TECHNICAL SUPPLEMENT \quad / \quad SCHEDULING AND INFERENCE\par}
+\vspace{1.2pt}
+{\sffamily\bfseries\fontsize{23}{27.5}\selectfont\raggedright\color{Ink}Exponentially many returns of the latency penalty\par}
+\vspace{2pt}
+{\sffamily\color{Note}\fontsize{9.1}{12.25}\selectfont
+\textbf{\textcolor{Ink}{Jared Vogler}} initiated this research program and directed the AI-assisted work. OpenAI Codex developed the draft analysis, tests and text. The findings need independent review.\par}
+\vspace{-3pt}
+{\color{Light}\rule{\textwidth}{0.5pt}\par}
+\vspace{-5pt}
+In \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/prefix/cache.pdf}{Theorem D} the latency penalty from insisting on minimum work disappears and returns arbitrarily many times as the token cap increases. A different construction gives exponentially many such intervals, even at equal heights.
+
+Use the token-only model at work allowance zero. Write \(D(b)\) and \(O(b)\) for the two optimized latencies at total cap \((1+b)H\), and count the connected components of \[
+ \{b\ge0:D(b)>O(b)\}.
+\] A component is a range of budgets admitting a strict improvement from rebuilding. This is a property of optimal order and cache decisions on one fixed batch.
+
+\textbf{Theorem I.} Let \(M_n\) be the largest possible number of components on a tree of \(n\) requests, and \(M_n^{=}\) the corresponding maximum at equal heights. For \(n\ge4\) and \(n\ge7\) respectively, \[
+ \begin{aligned}
+ 2^{\lfloor(n-2)/2\rfloor}-1 &\le M_n\le n\,2^{n-2},\\
+ 2^{\lfloor(n-4)/3\rfloor}-1 &\le M_n^{=}\le n\,2^{n-2}.
+ \end{aligned} \tag{S1}
+\] Thus each count grows as \(2^{\Theta(n)}\). The lower bounds hold with integer lengths scaled sufficiently to resolve the indicated intervals. In these examples the lengths require growing precision and the individual relative gains can be very small. The result gives a worst-case obstruction to listing the full dependence on memory. It gives no hardness claim for one specified budget.
+
+For the upper bounds, the resource peak of each order at work \(W\) is attained at one of its requests. For any particular request there are only \(2^{n-1}\) choices of the earlier set. Swapping the earlier and later sets leaves (C1) unchanged, giving at most \(2^{n-2}\) distinct peak candidates per request. The function \(D\) is nonincreasing and constant between successive possible peak thresholds, taking the new value at a threshold. \(O\) is nonincreasing, so a fixed level of \(D\) contains at most one component or part of a component. After the final threshold \(D=O=O_\infty\).
+
+\section{1. A family of budgets indexed by subsets}\label{a-family-of-budgets-indexed-by-subsets}
+
+Normalize \(H=1\). Use \(m\ge1\) groups indexed from 0 to \(m-1\) and write \[
+ q=8(m+1),\quad N=q^m,\quad
+ \beta=\frac{1}{40mN},\quad
+ p_i=\beta(N+q^i),\quad d_i=\frac{p_i}{100mN}.
+\] In particular \(P=\sum_i p_i<1/20\). Each group consists of an initial part of \(s\) requests and one heavy request. A separate central pair has terminal lengths \(1/5\), sharing a path to depth \(4/5\). Its average rate is \(r=3/5\). Add \(t\) independent unit-length requests at the root to reach the desired total count.
+
+\textbf{Arbitrary heights.} Take \(s=1\), \(n=2m+2+t\), \(t=0\) or \(1\). Group \(i\) has its own root branch shared through depth \(p_i\). Its initial request has height \(r-d_i\). Its heavy request has height \(p_i+4/5\). Use \(c=0\).
+
+\textbf{Equal heights.} Take \(s=2\), \(n=3m+4+t\), \(0\le t\le2\). All \(m\) groups share a common stem of depth \(c=1/10\). An additional initial pair shares this stem, then follows its own branch and has terminal lengths \(1/100\). After the stem, group \(i\) shares a further \(p_i\). Its two initial requests stay together to depth \(7/10+2d_i\). The heavy request diverges from them at \(c+p_i\). Every path has height one.
+
+In both constructions all lengths are positive. The central pair and any independent unit requests diverge at the root from all other groups.
+
+\section{2. A cost and a peak for every subset}\label{a-cost-and-a-peak-for-every-subset}
+
+For \(S\subseteq\{0,\ldots,m-1\}\) postpone just the initial groups indexed by \(S\) past the central pair. The extra pair on the shared stem, if present, comes first. Within each side of the central pair, serve initial groups in decreasing index order. Serve all heavy jobs after all initial groups, sorted by marginal length, and any independent unit jobs last. Keep each pair consecutive.
+
+To justify this comparison, assign each group's shared charge to its initial part, and the stem charge \(c\) to the additional first pair when present. Moving these charges later if needed can only lower cost. Average each pair, restoring the minimum positional correction as in Theorem A. The additional pair has rate \(0.505\). Each initial group has rate \(r-d_i\). In the equal-height construction, for example, its two charges are \(0.9,0.3-2d_i\). The heavy rates are \(4/5\) at arbitrary heights and \(0.9-p_i\) at equal heights.
+
+Consequently the empty subset gives an optimum of first-use latency, denoted \(F_0\). For a general \(S\) the first-use latency is \(F_0+L(S)\), where \[
+ L(S)=2s\sum_{i\in S}d_i+
+ s^2\sum_{\substack{i\in S,\ j\notin S\\ i>j}}(d_i-d_j).
+ \tag{S2}
+\] The terms count inversions against the central pair and across the two sides respectively. The \textbf{extra} token requirement of this order is \[
+ B(S)=c+\sum_{i\notin S}p_i.                               \tag{S3}
+\] At the central pair all these prefixes must survive and the active path has height one. Elsewhere the budget suffices. At arbitrary heights any noncentral group path plus all other shared branches uses less than one. At equal heights the stem is on the active path throughout the other group visits, with off-path length at most \(P<c\). By the time any independent final jobs are visited, no other branch is pending.
+
+\subsection{Strict order of all subset values}\label{strict-order-of-all-subset-values}
+
+Order the subsets by increasing cardinality, breaking ties by the largest index at which membership differs, with the subset containing that index coming later. Both \(\sum_{i\in S}p_i\) and \(L(S)\) are strictly increasing in this order. For the first quantity, \(\sum_{i<m}q^i<N\) and every power dominates all preceding powers. For the second, remove its common positive scale factor \(\beta/(100mN)\). The result is \[
+ 2s|S|N+\sum_{i<m} a_i(S)q^i ,
+\] where \[
+ a_i(S)=
+ \begin{cases}
+ 2s+s^2\#\{j<i:j\notin S\},&i\in S,\\
+ -s^2\#\{j>i:j\in S\},&i\notin S.
+ \end{cases}
+\] Across any two subsets the difference in a coefficient has magnitude at most \(2s+2s^2m\). Since \[
+ (2s+2s^2m)\sum_{i<j}q^i<2s q^j\qquad(0\le j\le m),
+\] cardinality dominates. At equal cardinality the coefficients above the largest differing index agree, since they depend on unchanged higher memberships and the total count. At the differing index the gain is at least \(2s\). This proves strict increase.
+
+Write the ordered subsets as \(S_0,\ldots,S_l\), where \(l=2^m-1\), and set \(F_j=F_0+L(S_j)\) and \(B_j=B(S_j)\). Then \[
+ B_j-B_{j+1}\ge\beta,\qquad
+ F_l-F_0=2s\sum_i d_i<\beta/4.                              \tag{S4}
+\] The second bound follows from \(s\le2\) and \(P<1/20\). In particular the entire variation of first-use costs on this list is smaller than the least change of storage between successive entries.
+
+\section{3. The exact intervals}\label{the-exact-intervals}
+
+Consider budgets \(B_l=c\le b\le B_0=c+P\). No cost above \(F_l\) is needed. An order competing at this level must have the extra stem pair first when present, keep each pair together, and put all heavy and independent jobs last in sorted rate order. Indeed separating a pair adds at least \(0.3\) to its positional correction. An inversion involving the initial stem pair or moving a heavy request before an initial group or the central pair costs more than \(0.08\) in averaged rates. Distinct heavy rates differ by at least \(\beta\), and each is separated from the final unit jobs by at least \(0.1\). Each of these losses exceeds (S4).
+
+Any remaining order determines a subset of postponed groups. For that subset, the least possible first-use cost is (S2) plus \(F_0\) and the required peak remains (S3) regardless of the within-side order. This proves that on \(B_{j+1}\le b<B_j\) the value of \(D(b)\) is \(F_{j+1}\).
+
+What is the unrestricted latency on this interval? Any subset earlier than \(S_j\) would require at least \(\beta\) of rebuilding, since all shortages at the central pair must be paid later. Any subset later than \(S_j\) already costs at least \(F_{j+1}\). The only remaining candidate is \(S_j\), with shortage \(B_j-b\). Define \[
+ w_j=\begin{cases}
+ 1+t,&s=1,\\
+ 1+t+\min\{i:i\notin S_j\},&s=2 .
+ \end{cases}
+\] The complement is nonempty. In the first case the heavy jobs tie and a heavy request from the complement can be put last among them. In the second their order is decreasing in index, so \(w_j\) is the number of jobs still unfinished at the last heavy visit from the complement, including that visit.
+
+To improve on \(F_{j+1}\) less than \(\beta/4\) of repeated work is permissible by (S4). In particular a whole required prefix of length \(p_i\) cannot be lost, and in the equal-height case its stem cannot be cut either. Thus any missing length at the central pair must be restored by a heavy request from the complement, at completion weight at least \(w_j\). Whenever the resulting bound is competitive it is attained by shortening just the last such prefix by \(B_j-b\), and paying the shortage at that visit. All other steps still fit. Therefore, including endpoints in the expression for \(O\), \[
+ O(b)=\min\{F_{j+1},F_j+w_j(B_j-b)\},
+ \qquad B_{j+1}\le b\le B_j .                            \tag{S5}
+\]
+
+The strict price intervals in this range are exactly \[
+ \left(B_j-\frac{F_{j+1}-F_j}{w_j},B_j\right),
+ \qquad 0\le j<2^m-1.
+\] The price increases strictly on each interval and equals one at each endpoint. Multiplication by a sufficiently large common integer puts capacities inside each interval as well as at its endpoints. This proves (S1). \(\square\)
+
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/prefix/cache_switch.py}{integer checks} verify the changing costs and thresholds on the actual hierarchies, and independently optimize both objective values at endpoints and interior capacities on small instances.
+
+\end{document}

@@ -35,11 +35,11 @@ $$
  C_L(D,U)=p(\mu-U)+(h+p)H_L(D,U).
 $$
 
-**Lemma 16a.** With fixed label probabilities, $C_L(D,U)$ is jointly convex in the nonnegative atom values and target. It is positively homogeneous. Both properties hold after minimizing over the target. In particular, for two items with the same lead and costs and with independent draws over time, but arbitrary same-period dependence,
+**Lemma 16a.** With fixed label probabilities, $C_L(D,U)$ is jointly convex in the nonnegative atom values and target. It is positively homogeneous. Both properties hold after minimizing over the target. In particular, for two items with the same lead and costs whose demand pairs are independent and identically distributed over time with arbitrary dependence within each pair,
 $$
  \min_U C_L(D+E,U)\le \min_U C_L(D,U)+\min_U C_L(E,U).
 $$
-Here $D,E$ use a common list of joint outcomes. The two items must be completely interchangeable in the pooled system. There is no claim about the size of the benefit.
+Here $D,E$ use a common list of joint outcomes. Compare van Jaarsveld and Arts, [Lemma 9 and Theorem 5](https://arxiv.org/abs/2101.07519v4), for convexity with a fixed demand law. The two items must be completely interchangeable in the pooled system. There is no claim about the size of the benefit.
 
 *Proof.* Fix a label string and let $A_n$ be the sum of forecasts at the next $n$ placements. Use the signed auxiliary recursion of [inequality (P1)](POSITION.md) and write $\sigma$ for the maximum suffix sum of a vector, including the empty suffix. For fixed $D,U$, (P1) bounds the increase in $A_n$ under a change of initial state by $\sigma$ of that change. This comparison is pathwise.
 
@@ -124,7 +124,7 @@ Each last-column value is obtained by taking the lower line minus the larger of 
 
 For $z=9+x$ with $x\ge0$, add $x(0,0,0,0,1)$ to $D(9)$. That additional demand vector costs $px/5$ at target zero. Subadditivity from Lemma 16a shows the adjusted upper bound cannot increase, and the last lower line is constant.
 
-For $z=-2-x$ with $x\ge0$, add $x(1,1,1,1,0)$ to $D(-2)$. For the unit vector of these five outcomes use target $1+L/5$. To verify its cost, start with stock one and $L-1$ scheduled orders of one. In a system with $L+1$ units available or on order just after each placement, demand at most one implies no shortages. More explicitly, stock before demand is $L+1$ minus the preceding $L$ demands, with prehistory set to ones. The stock plus pipeline before each placement is $L+1$ minus the last demand. Forecasting $L$ demands subtracts $4L/5$ from this amount. The projected order therefore replaces the last demand, which verifies the invariant including the initial placement. Expected carry after the initial transient is $(L+1)/5$. By (P1) any finite initial displacement changes the forecast sum by a bounded amount, giving the same mean cost from empty.
+For $z=-2-x$ with $x\ge0$, add $x(1,1,1,1,0)$ to $D(-2)$. For the unit vector of these five outcomes use target $1+L/5$. To verify its cost, start with stock one and $L-1$ scheduled orders of one. In a system with $L+1$ units available or on order just after each placement, demand at most one implies no shortages. More explicitly, stock before demand is $L+1$ minus the preceding $L$ demands, with prehistory set to ones. The stock plus pipeline before each placement is $L+1$ minus the last demand. Each pending order is at most one. Before a new placement there are at least $L$ units on hand or in the pipeline. For every $1\le j\le L$, stock plus the first $j-1$ scheduled receipts is therefore at least $L-(L-j)=j$. This precludes a shortage on every forecast continuation. Forecasting $L$ demands subtracts $4L/5$ from this amount. The projected order therefore replaces the last demand, which verifies the invariant including the initial placement. Expected carry after the initial transient is $(L+1)/5$. By (P1) any finite initial displacement changes the forecast sum by a bounded amount, giving the same mean cost from empty.
 
 Subadditivity and the change in the common affine term now give an adjusted upper increase of at most $(3/5+p/5)x=1.1x$. The first lower line increases by more than $1.175x$. Both ray comparisons follow from the finite endpoints. This completes the proof of Theorem 16. $\square$
 

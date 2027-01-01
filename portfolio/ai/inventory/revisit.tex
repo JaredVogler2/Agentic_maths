@@ -177,7 +177,7 @@ For \(r=37/60\) direct summation using the coefficients of \((1+2z+z^6)^k/4^k\) 
  4.9960171895 &\le H'_-(r)\le 4.9960171896,\\
  5.0029797737 &\le H'_+(r)\le 5.0029797738 .
  \end{aligned}
-\] By convexity, the order is uniquely optimal. Stable orders above 0.73 are excluded by the same supporting inequality, and at or above the demand mean expected stock diverges. For each specified target solve \(r+H(r)=U\) by bracketing this increasing function. The cost at a matched order is then \(U+5-6r\). The record includes the rational brackets.
+\] By convexity, the order is uniquely optimal. Stable orders above 0.73 are excluded by the same supporting inequality, and at or above the demand mean expected stock diverges. For each specified target solve \(r+H(r)=U\) by bracketing this increasing function. The cost at a matched order is then \(U+5-6r\). The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/evidence/revisit.json}{record} includes the rational brackets.
 
 \section{Computing the projection values without simulation}\label{computing-the-projection-values-without-simulation}
 
@@ -200,7 +200,7 @@ Check the identity at the knots. Between consecutive knots each branch of (Y1) s
 
 For all four targets compute \(P_U^{32} c\) as a continuous piecewise affine function. Starting with the kinks of \(c\), split each demand branch interval at the preimages of the current knots and average the compositions. Use coefficients with a common denominator, multiplying it by 16 at every iteration. Endpoint values agree exactly between adjacent pieces. The minimum and maximum on the invariant interval bound every expected cost from 32 steps on by positivity of the kernel. Their spread is at most \(5x_*/2^{32}\) by contraction, and we use the tighter actual extrema. For targets two and \(5/2\) the last step uses 2,268 and 218 pieces, respectively.
 
-The rational checker also compares the slopes at both sides with finite differences on 14,046 demand transitions through nine periods of the derivative calculation. These tests include exactly hitting the kinks. They are implementation checks. The proof of optimality uses the inequalities above for arbitrarily long horizons.
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/scripts/revisit.py}{rational checker} also compares the slopes at both sides with finite differences on 14,046 demand transitions through nine periods of the derivative calculation. These tests include exactly hitting the kinks. They are implementation checks. The proof of optimality uses the inequalities above for arbitrarily long horizons.
 
 \section{Interpretation}\label{interpretation}
 

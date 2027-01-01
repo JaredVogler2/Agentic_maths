@@ -84,7 +84,7 @@
 \vspace{-3pt}
 {\color{Light}\rule{\textwidth}{0.5pt}\par}
 \vspace{-5pt}
-All demand laws below are constructed. The exact checks concern finite identities in Theorem 8. The numerical comparisons are diagnostics for the analysis and give no certified finite-lead error bound for either policy. From this study's directory use Python 3.10 or later with assertions enabled. These five scripts use only the standard library and print JSON. The last script takes longer because it repeats the simulation on fresh seeds.
+All demand laws below are constructed. The exact checks concern finite identities in \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/variation.pdf}{Theorem 8}. The numerical comparisons are diagnostics for the analysis and give no certified finite-lead error bound for either policy. From this study's directory use Python 3.10 or later with assertions enabled. These five scripts use only the standard library and print JSON. The last script takes longer because it repeats the simulation on fresh seeds.
 
 \begin{verbatim}
 python3 -B scripts/variation.py
@@ -96,7 +96,7 @@ python3 -B scripts/variation_paths.py
 
 \section{Atoms and all three powers}\label{atoms-and-all-three-powers}
 
-The lattice calculation uses \(X=u\) with probability \(v/D_0\) and \(X=-d\) otherwise. Take \(r=u\). All three laws have \(\xi=\ln 2\). The sign of \(2^{u+d}(uv)^2-(d(D_0-v))^2\) determines whether \(\tau\) lies below, at or above \(\xi/2\), respectively for a positive, zero or negative sign.
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/scripts/variation.py}{lattice calculation} uses \(X=u\) with probability \(v/D_0\) and \(X=-d\) otherwise. Take \(r=u\). All three laws have \(\xi=\ln 2\). The sign of \(2^{u+d}(uv)^2-(d(D_0-v))^2\) determines whether \(\tau\) lies below, at or above \(\xi/2\), respectively for a positive, zero or negative sign.
 
 For integer \(j\ge0\), calculate \[
 f_n(j)=\Pr(D_n^{\max}\le j),\qquad b_n(j)=\mathbb E B_n^j.
@@ -128,23 +128,23 @@ Power \(a\)
 \((2,1,1,7)\) & 0.5 & 4.58731 & 4.58681 \\
 \end{longtable}
 
-The record includes earlier leads. The first and third examples lie near the boundary between powers. Their rescaled \(M_L\) values change appreciably over the tested range. The table checks the comparison with the two-walk transform. Step 3 of the continuous-demand proof determines the polynomial powers.
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/evidence/variation.json}{record} includes earlier leads. The first and third examples lie near the boundary between powers. Their rescaled \(M_L\) values change appreciably over the tested range. The table checks the comparison with the two-walk transform. Step 3 of the continuous-demand proof determines the polynomial powers.
 
 For the same three laws, the script exhausts all histories at the first eight placements, leads one through four and comparison stocks initially \(0,1/2,3\). For every history it integrates all future demands through the projected arrival, plus the demand at arrival for (V6). All 9,180 cases satisfy projection feasibility, the position bound, the shortfall comparison, (V6) and (V11) exactly. Dropping \(K_t\) breaks 9,178 square identities. Dropping \(G_L\) breaks all 9,180. Dropping the conditional shortfall from the lower-bound argument fails in 4,455 cases. Taking the absolute value after averaging instead of evaluating the conditional absolute discrepancy gives a different value 1,479 times.
 
 \section{Demand without a second moment}\label{demand-without-a-second-moment}
 
-The tail calculation uses \(r=1\) and \[
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/scripts/variation_tail.py}{tail calculation} uses \(r=1\) and \[
 \Pr(D=0)=1/3,\qquad \Pr(D=2^k)=2/4^k\quad(k\ge1).
 \] The mean is two and every positive demand size contributes two to the second moment. Since the walk can rise only by one, \(\Pr(B\ge j)=q^j\) for integer \(j\ge0\), by successive first passages, with \(q=e^{-\xi}\) the root in \((1/4,1/2)\) of \(q=\mathbb E q^D\). Indeed the probability of ever reaching one solves this equation by first-step conditioning. It is less than one by negative drift and the exponential tail bound.
 
 In the notation above, \(M_n=(1-q)\sum_{j\ge0}q^j f_n(j)^2\) by summation over the integer displacement. The script uses exact rational bisection for the root, bounding the series beyond \(k=8\) by its remaining mass times \(q^{512}\). Stationary masses are rounded outward on a dyadic mesh. For initial stocks through 256 and leads through 128, sizes beyond 256 exceed any possible available stock, so their full mass enters the reset branch. For the stationary sum beyond 256 the omitted nonnegative terms are bounded by \((j+1)^2 2^{-j}\), since \(\mathbb E B_n^j\le j+H(r)\) and \(H(r)<1\). The tail ratio is below \(3/4\).
 
-The record gives 32,896 exact forecast difference checks and encloses both ratios at powers of two in intervals with integer endpoints in units of \(10^{-10}\). At lead 128 the squared forecast divided by \(M_L\) lies between \(3.3850477665\) and \(3.3850477666\). The analogous positive-part ratio lies between \(3.3508882092\) and \(3.3508882093\). These quantities test (V3) outside a finite-second-moment model.
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/evidence/variation_tail.json}{record} gives 32,896 exact forecast difference checks and encloses both ratios at powers of two in intervals with integer endpoints in units of \(10^{-10}\). At lead 128 the squared forecast divided by \(M_L\) lies between \(3.3850477665\) and \(3.3850477666\). The analogous positive-part ratio lies between \(3.3508882092\) and \(3.3508882093\). These quantities test (V3) outside a finite-second-moment model.
 
 \section{A nonquadratic bias}\label{a-nonquadratic-bias}
 
-The bias check takes demand exponential with rate 1 or 4, drawing the rate independently each period with weights \(w_1=0.4\), \(w_4=0.6\). Take \(s=3\), \(r=\ln(2.2)/3\), \(c=0.55-r\), \(K=1/c\), \(C=11K/12\) and \(S=-K/6\). The survival function summed over durations satisfies \[
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/scripts/variation_bias.py}{bias check} takes demand exponential with rate 1 or 4, drawing the rate independently each period with weights \(w_1=0.4\), \(w_4=0.6\). Take \(s=3\), \(r=\ln(2.2)/3\), \(c=0.55-r\), \(K=1/c\), \(C=11K/12\) and \(S=-K/6\). The survival function summed over durations satisfies \[
 1+u(y)=Ky+C+S e^{-sy},\qquad y\ge0 .
 \] To verify this formula substitute the right side into the recursion \(T(y)=1+\mathbb E[\mathbf1_{\{D<y+r\}}T(y+r-D)]\). The terms in \(e^{-\lambda(y+r)}\) cancel for both rates because \(C=K/\lambda-S\lambda/(\lambda-s)\). The remaining exponential coefficient works since \(\sum_\lambda w_\lambda\lambda/(\lambda-s)=e^{sr}\). The term left after iterating \(n\) times is bounded by \(O(1+y+nr)\) times the probability of surviving \(n\) steps, which decays exponentially at fixed \(y\). This verifies uniqueness among solutions of at most linear growth.
 
@@ -154,20 +154,20 @@ Let \(a_\lambda=\mathbb E e^{-\lambda(B+r)}\), \(L_B(t)=\mathbb E e^{-tB}\) and 
 
 A separate calculation takes partial sums of the running-maximum formulas for \(H\) and \(H'\). On a rate-four Poisson clock, each demand takes either one tick or a geometric number of ticks with success probability \(1/4\). Given \(j\) ticks needed for \(n\) demands, the time \(T\) to completion is Erlang with shape \(j\) and rate four. If \(N\) is Poisson with mean \(4t\), \[
 \mathbb E(t-T)^+=t\Pr(N\ge j)-(j/4)\Pr(N\ge j+1).
-\] Evaluate at \(t=nr\). The script stops at 420 demands and 1,250 ticks. The record includes a Chernoff bound for discarded mathematical terms obtained with \(\psi(2)\) for the demand count and a Poisson upper tail at mean \(4(420)r\) for the tick count. It excludes arithmetic rounding. Both methods give \(H(r)\approx0.22368233227\) and \(\alpha_0\approx2.58925174763\).
+\] Evaluate at \(t=nr\). The script stops at 420 demands and 1,250 ticks. The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/evidence/variation_bias.json}{record} includes a Chernoff bound for discarded mathematical terms obtained with \(\psi(2)\) for the demand count and a Poisson upper tail at mean \(4(420)r\) for the tick count. It excludes arithmetic rounding. Both methods give \(H(r)\approx0.22368233227\) and \(\alpha_0\approx2.58925174763\).
 
 For lead one take \(J=(y-D)^+\) and compare the two decisions on 129 grid points \(0\le y\le4\). Direct numerical integration checks the formula for \(\mathcal A'\) and the two forecast moments \(\mathbb E J,\mathbb E e^{-sJ}\). At the initial empty placement \(J=0\) the projection orders about \(0.48650145\), while (V12) orders about \(0.46719312\). The gradient at the projected order is \(S(e^{-sH(r)}-L_B(s))>0\) by strict Jensen. This distinguishes the rules already at a feasible placement. The remaining grid points test the functions without assuming that every input occurs under the policy.
 
 \section{Exponential demand at long leads}\label{exponential-demand-at-long-leads}
 
-The decimal calculation for mean-one exponential demand evaluates both \(M_L\) and \(\mathbb E g_L(B)^2\). The latter equals \(\mathbb E G_L(B)^2/(1-r)^2\). Both quantities refer to forecasts.
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/scripts/variation_exp.py}{decimal calculation} for mean-one exponential demand evaluates both \(M_L\) and \(\mathbb E g_L(B)^2\). The latter equals \(\mathbb E G_L(B)^2/(1-r)^2\). Both quantities refer to forecasts.
 
 For initial level \(b>0\), the first time \(T\) with \(b+S_T\le0\) has probabilities \[
 p_1(b)=e^{-b-r},\qquad
 p_j(b)=e^{-b-jr}(b+r)(b+jr)^{j-2}/(j-1)!\quad(j\ge2).
 \] One can verify these by integration in \(p_j(b)=\int_0^{b+r}e^{-x}p_{j-1}(b+r-x)\,dx\). Thus \(F_L(b)=1-e^{-b}H_L(b)\) for an explicit polynomial \(H_L\). The suffix formula gives derivative \(F_L(b)\) for \(\mathbb E B_L^b\). The difference between this expectation and \(b-L(1-r)\) vanishes as \(b\to\infty\) since the expected correction is bounded by \(\mathbb E(D_L^{\max}-b)^+\). Hence \[
 \mathbb E B_L^b=b-L(1-r)+e^{-b}P_L(b),\qquad P_L-P_L'=H_L .
-\] Use the stationary transform \(\mathbb E e^{-tB}=(1-r)t/(t-1+e^{-rt})\), obtained from the reflected one-step update. Taylor coefficients around \(t=1,2\) supply the exponentially weighted moments of \(B\) needed to integrate the squared forecast. Integrate \(F_L^2\) against \(\xi e^{-\xi b}\) separately to obtain \(M_L\). Results in the record use 145 decimal digits. A repeat with 172 digits gave identical displayed entries.
+\] Use the stationary transform \(\mathbb E e^{-tB}=(1-r)t/(t-1+e^{-rt})\), obtained from the reflected one-step update. Taylor coefficients around \(t=1,2\) supply the exponentially weighted moments of \(B\) needed to integrate the squared forecast. Integrate \(F_L^2\) against \(\xi e^{-\xi b}\) separately to obtain \(M_L\). Results in the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/evidence/variation_exp.json}{record} use 145 decimal digits. A repeat with 172 digits gave identical displayed entries.
 
 An analytical limit provides a further check. Put \(\gamma=r e^{1-r}\), \(\tau=1/r-1\) and \(C=\gamma/[(1-\gamma)\sqrt{2\pi}\,r^2]\). For \(b>0\), \[
 L^{3/2}\gamma^{-L}F_L(b)\longrightarrow C(b+r)e^{\tau b}.
@@ -182,9 +182,9 @@ M_L&\ \longmapsto\ \xi C^2\left(\frac2{a_0^3}+\frac{2r}{a_0^2}+\frac{r^2}{a_0}\r
 
 \section{Demand paths and a negative control}\label{demand-paths-and-a-negative-control}
 
-The path check uses exponential demand of mean one, \(r=1/2\), \(h=1\) and \(p=3/2\). It first checks the two-slot residual payment in (S6). Given a reset at the preceding slot and carry-in \(J_t=y\), the conditional payment is \(y+e^{-r}(e^{-y-d}-1+y+d)\) at order change \(d\). This expression is increasing in \(y\ge0\) for \(r+d\ge0\). At \(y=0\), Taylor's formula gives a lower bound \(e^{-4}d^2/2\) for \(r+d\le4\). On 2,145 pairs the exact expression agrees with a numerical integral within \(10^{-7}\). Omitting the preceding payment breaks the inequality in 14 cases.
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/scripts/variation_paths.py}{path check} uses exponential demand of mean one, \(r=1/2\), \(h=1\) and \(p=3/2\). It first checks the two-slot residual payment in (S6). Given a reset at the preceding slot and carry-in \(J_t=y\), the conditional payment is \(y+e^{-r}(e^{-y-d}-1+y+d)\) at order change \(d\). This expression is increasing in \(y\ge0\) for \(r+d\ge0\). At \(y=0\), Taylor's formula gives a lower bound \(e^{-4}d^2/2\) for \(r+d\le4\). On 2,145 pairs the exact expression agrees with a numerical integral within \(10^{-7}\). Omitting the preceding payment breaks the inequality in 14 cases.
 
-The seeded simulations compare three estimates of the gain over the constant order. Each trajectory uses common demands across policies. They all start with empty inventory and empty pipelines, discarding 128 slots. Forecasts of the constant-order gradient come from iterating a backward exponential-polynomial recurrence, checked against forward updates of exponentially weighted moments. Those forward updates also evaluate the PIL forecast under the current pipeline.
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/evidence/variation_paths.json}{seeded simulations} compare three estimates of the gain over the constant order. Each trajectory uses common demands across policies. They all start with empty inventory and empty pipelines, discarding 128 slots. Forecasts of the constant-order gradient come from iterating a backward exponential-polynomial recurrence, checked against forward updates of exponentially weighted moments. Those forward updates also evaluate the PIL forecast under the current pipeline.
 
 \begin{itemize}
 \tightlist

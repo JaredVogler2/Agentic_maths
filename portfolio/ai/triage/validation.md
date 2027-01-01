@@ -4,19 +4,19 @@
 
 ## Claim for review
 
-Can a maintenance team infer urgent inspection coverage from two error scores, and how much does the number of digits matter?
+What can model scores tell a workshop about the urgent cases it will reach if only a fixed number of assessments can be made?
 
-On 510 urgent predictor–engine cases, the sharp maximum under two score ceilings is 488 with separate lists. Linking five forecasts to one life per engine permits exactly 11–401 misses, or 27–99 with true-life histograms by forecast quartile.
+For 5,045 test trucks, keeping the nominal confusion matrix and improving all 80 checkpoint losses still permits 0 to 37 urgent cases to be reached in 253 slots. Matching the measured three-decimal displays as a group instead fixes all the counts on the fitted lists.
 
-**Example.** Five predictors miss 52 cases on the same 102 urgent simulated engines. On separate lists, matching both error scores to three decimals allows up to 487 misses. Exact equality as real numbers permits only 52.
+**Example.** Two queues each reach six of 60 urgent trucks. Another 31 raised an alert below the capacity cutoff. The remaining 23 had no alert.
 
 ## Evidence and scope
 
-Simulated NASA C-MAPSS engines, a July 2026 release and five fitted predictors of remaining life. The 510 cases count 102 engines five times. A separate audit keeps the five forecasts on each engine linked. Precision policies are hypothetical.
+Scania Component X supplies real vehicle histories truncated at random readouts and a repair-based event label. The workshop queue is hypothetical. Separately, five predictors in a July 2026 release reuse 102 urgent simulated NASA engines, giving 510 predictor cases.
 
-Checked 40 separate lists at both precisions. The linked ranges use 33 shared assignments and 296,015 price inequalities. A second implementation proves all three ranges unchanged with 0.01 extra on both ceilings.
+The checks cover 742 feasible pairs of truck counts. In the separate engine simulations, requiring five forecasts to share one life per engine permits 11 to 401 misses across 510 urgent forecast cases, or 27 to 99 with quartile counts.
 
-The position match within cohorts has pipeline support but no engine IDs. The rule inspects the lowest fifth and uses 15 cycles as the urgency cutoff. These are simulations. Display policies are hypothetical.
+Trucks are real. Evaluation histories are randomly truncated, repair labels are proxies and capacities are hypothetical. The simulated engine linkage uses order within cohort without engine IDs.
 
 **Verification boundary.** The offline replay verifies the aggregate service comparisons, rounded witnesses and finite controls. To reproduce the original forecast pairing and the exact-equality result, run the separate pinned source checks in the [study guide](README.md). Source checks include 96 uniqueness comparisons.
 
@@ -41,8 +41,8 @@ The [manuscript](paper.md) and [editable LaTeX](paper.tex) accompany the PDF. To
 
 ## Open research questions
 
-1. **Try to disprove the result.** Check the alignment of all five forecasts in the source rows and the FD002 price certificates. Compare separate reassignments with a single assignment for each cohort.
+1. **Try to disprove the result.** Check the fixed confusion matrix, the overlap of the two 253-truck queues and the witnesses improving all 80 scores.
 2. **Check the contribution.** Read the [source ledger](SOURCES.md) and seek overlapping statements, assumptions or counterexamples in revisions and unpublished manuscripts. The literature screen was selective.
-3. **Develop the next test.** Prespecify capacity and the urgent horizon on another fleet. Compare direct service counts with guarantees obtained from coarsened error reports. Keep individual records with their owner.
+3. **Develop the next test.** Use a time-ordered fleet cohort and fix the service limit before estimating urgent coverage. Include drivers of different readout frequencies and informative censoring.
 
 [Research origin and AI use](AI_USE.md) · [Citation metadata](CITATION.cff) · [Series evidence guide](https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/EVIDENCE.md)

@@ -12,11 +12,11 @@ A first-exit linear program gives the sharp adverse depth. An optimal static tre
 
 ## Evidence and scope
 
-In January 2027 the project ran two pinned 2026 Qwen3.5 checkpoints on the same 512 generated prompts. Greedy target ranks were recorded at six positions even past a rejection. No serving kernel or realized latency was measured.
+The January 2027 runs recorded six successive greedy-path ranks after an anchor on two Qwen3.5 models and the December 22 Dory 2.0 release. The synthetic panel uses 512 identical user messages. A cross-family comparison changes tokenization, draft, wrapper and target. No throughput or accuracy was measured.
 
-On 512 matched prompts, 508 six-position rank strings changed between Qwen3.5 sizes. Within templates, the robust tree transferred from the other size lost 70 comparisons and tied 10. Tests include 4,732 direct full-path programs.
+On 512 synthetic prompts, moving the Qwen3.5-2B tree to Dory 2.0 4B cost 1.544 matches on average against a local fit. Transfer won 3 settings, tied 20 and lost 17. Even the most favorable training ties left a mean loss of 0.619.
 
-The proof uses uncensored path ranks and equal node costs. The matched probe covers two small 2026 checkpoints in one family and four synthetic templates. It measures no latency gain.
+Four templates, six positions and equal node costs. A single template accounts for 87% of the loss. An unfitted first-choice chain came within 0.001 of the mean after refitting on Dory. The study measures no serving speed or answer quality.
 
 **Verification boundary.** The replay uses the frozen rank tables, including the 2B repeat. Recomputing the ranks requires the pinned public checkpoints. The independent last-query checks share the text backbone. See [regeneration instructions](README.md).
 
@@ -42,8 +42,8 @@ The [manuscript](paper.md) and [editable LaTeX](paper.tex) accompany the PDF. To
 
 ## Open research questions
 
-1. **Try to disprove the result.** Independently solve a full-path problem with missing outgoing ranks. Check the center order used under drift and whether a serving backend must include earlier siblings.
+1. **Try to disprove the result.** Inspect the shift-total root choices and the most favorable optima in hindsight. Recheck the rank labels independently of the first-exit calculation.
 2. **Check the contribution.** Read the [source ledger](SOURCES.md) and seek overlapping statements, assumptions or counterexamples in revisions and unpublished manuscripts. The literature screen was selective.
-3. **Develop the next test.** Prespecify disjoint workload families and calibration sizes. Recompute decisions on a different draft architecture and measure verified depth and elapsed time under the same scheduler. Include failures of transfer.
+3. **Develop the next test.** Repeat the test on another problem family and measure end-to-end verification time. Retain the first-choice chain and impose any mandatory sibling rule.
 
 [Research origin and AI use](AI_USE.md) · [Citation metadata](CITATION.cff) · [Series evidence guide](https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/EVIDENCE.md)

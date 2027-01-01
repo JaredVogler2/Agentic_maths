@@ -959,6 +959,30 @@ The coefficient is sharp even if $U$ minimizes the cost under $Q$. The [forecast
 
 A [check of Montgomery County sales](SALES.md) found 12 exact matches among 7,422 eligible warehouse item histories in June through September 2026. For nine of the twelve a November quantity differed from every fitted value. The count followed a posted protocol. The universal theorem was developed after the check. Reported sales may be censored, the fitted demand law is illustrative, and no actual cost comparison is inferred.
 
+### From a fitted comparison to costs on new demand
+
+For any fifth value, a strict change at lead two is guaranteed above a critical penalty in the range $2.48$ through $2.75$. [Theorem 17](FIFTH_PRICE.md) locates that critical value strictly between 2.4836 and 2.4848. The observation $a+2d$ is uniquely least favorable to projection throughout $[2.48,2.50]$. On the twelve histories, eleven fitted recommendations switch at 2.48 and all twelve at 2.50. The assumed costs and analysis of penalty sensitivity are exploratory.
+
+Now suppose the true probabilities on $a,a+d,a+6d$ are $1/4,1/2,1/4$ and the penalty is 2.50. Conditional on the starting counts $(1,2,1)$, an event of probability $3/16$, every possible fifth draw makes the refitted policy more costly in service than the original constant order. Even an arbitrary fixed projection target with the new forecast law has this property. For targets within $0.001d$ of optimal projection under the new model, the conditional mean increase exceeds 5% of the original cost. [Theorem 18](FIFTH_SERVICE.md) uses lower certificates under a true law different from the forecasting law. It does not compare the unconditional average risks at sample sizes four and five.
+
+### How many demand values, and how much training?
+
+With only two demand values and lead one, no strict win by the best constant order is possible. [Theorem 19](BINARY.md) matches by stationary mean stock before demand. At any constant rate strictly between minimum and mean demand, the matched projection lowers both mean carry and mean lost sales. Together with Theorem 1 this determines the smallest demand support admitting a strict reversal at that lead. For penalty at least as large as holding cost [Theorem 19b](TARGETS.md) also gives a list of three targets.
+
+For a separate calculation, take independent zero-or-one demand with probability $r$ of one, lead one, unit holding cost and loss penalty $p$. Choose a projection target and forecast from $n$ uncensored observations. Refit both when $n$ changes. Average long-run deployed cost over every training history. At $r=0.75$ increasing $n$ from four to five raises this cost by $6.31\%$ when $p=5.05$ and lowers it by $16.42\%$ when $p=9$. [Theorem 20](SAMPLE.md) and the [second calculation](SAMPLE_AUDIT.md) give intervals and sign checks. With atoms at zero and positive demand bounded away from zero, [Theorems 25 and 26](SIZE.md) also give infinitely many cost increases and decreases in a specified low-demand regime at any fixed lead. The differences decay exponentially.
+
+### Learning when only sales are recorded
+
+The next comparison uses a finite horizon and lets the policy learn on the job. Orders are placed before the current demand. Minimax regret is the worst expected excess cost per period above a manager with knowledge of the true probability, minimized over policies. For zero-or-one demands, [Theorem 21](GRID.md) compares observation of sales with observation of all demands near a stocking threshold. Every fixed order grid gives a strict local asymptotic premium under the stated sampling assumptions. Arbitrarily slow refinement recovers the full-information value. At integer orders [Theorem 22](STOPPING.md) identifies a Gaussian stopping problem.
+
+[Theorems 23 and 24](LOTS.md) show why a smaller step can never hurt on integer demands under the stated assumptions and compute the exact value in a six-period instance. A lead of one and a choice between $r=1/3$ and $r=2/3$ suffice for a flat interval from sevenths to twenty-ninths of a unit, followed by another improvement. The real-order infimum is unattained. See the [test record](GRID_CHECKS.md) and [comparison with prior work](GRID_SOURCES.md).
+
+[Theorem 27](FEEDBACK.md) gives the exact limiting comparison for any fixed number $g$ of subdivisions per unit. It uses a polygon of feasible long-run exposure and information pairs. For lead one [Proposition 27b](ONE_GRID.md) lists exactly $2g$ vertices for $g\ge2$. In a local neighborhood of the decision threshold with a limiting training share below one, the premium for seeing only sales is asymptotic to a positive constant times
+$$
+ \frac{\log g}{g\sqrt N}
+$$
+per operating period, where $N$ counts the total training and operating dates. [Theorem 28b](JOINT_GRID.md) treats $g\to\infty$ with $g=o(\sqrt N\log N)$. [Theorem 28](REFINEMENT.md) gives the same coefficient taking the horizon limit first. These statements concern minimax regret under the hypotheses in the supplements. See the [verification record](FEEDBACK_TESTS.md) and [related work](FEEDBACK_SOURCES.md).
+
 ### An error bound for the choice of policy
 
 The [sensitivity supplement](ROBUST.md) sharpens the fixed-forecast result. For true and nominal cumulative distribution functions $F,G$ on nonnegative demand, let $\omega$ be the range of $\int_0^y(F-G)(t)\,dt$ over $y\ge0$. It is bounded by the first Wasserstein distance. For independent demands of finite mean, a selected stationary optimizer for the nominal model has excess average cost under the true law at most $(p+h(L+1))\omega$ over the unrestricted optimum there. The same upper bound compares a nominally optimal projection policy kept in service with the best correctly specified projection. [Learning from bounded observations](LEARNING.md) and [control under conditional demand constraints](MINIMAX.md) use this comparison. Each extension assumes the inventory dynamics specified in its statement.

@@ -1,0 +1,184 @@
+% Editable working-paper edition. Compile twice with XeLaTeX, without shell escape.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[left=0.97in,right=0.97in,top=0.96in,bottom=0.96in,headheight=16pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Noto Serif}[Ligatures=TeX]
+\setsansfont{Noto Sans}[Ligatures=TeX]
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\setmathfont{Latin Modern Math}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{graphicx,adjustbox,xcolor}
+\usepackage{longtable,booktabs,array,calc,multirow}
+\usepackage{fancyhdr,lastpage,titlesec,needspace,enumitem}
+\usepackage{caption,placeins}
+\usepackage{xurl}
+\usepackage[unicode=true,breaklinks=true]{hyperref}
+\usepackage{bookmark}
+\usepackage{fvextra}
+\definecolor{Ink}{HTML}{172F42}
+\definecolor{Body}{HTML}{18232C}
+\definecolor{Note}{HTML}{4C6271}
+\definecolor{Accent}{HTML}{006961}
+\definecolor{Light}{HTML}{B3C8CD}
+\definecolor{Link}{HTML}{006475}
+\hypersetup{pdftitle={How many nominal jobs guarantee that a target number can stay?},pdfauthor={Jared Vogler, research program lead},pdfsubject={AI-assisted working paper for independent review},colorlinks=true,urlcolor=Link,linkcolor=Link,citecolor=Link,bookmarksopen=true}
+\urlstyle{same}
+\providecommand{\tightlist}{\setlength{\itemsep}{1.3pt}\setlength{\parskip}{1pt}}
+\RenewDocumentEnvironment{verbatim}{}{\VerbatimEnvironment\begin{Verbatim}[fontsize=\footnotesize,breaklines]}{\end{Verbatim}}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>0.48\textheight 0.48\textheight\else\Gin@nat@height\fi}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\makeatother
+\captionsetup{labelfont={bf,sf,color=Accent},textfont={sf,small,color=Note},justification=raggedright,singlelinecheck=false}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt plus 0.8pt minus 0.7pt}
+\setlength{\emergencystretch}{2.6em}
+\setlength{\tabcolsep}{4.1pt}
+\setlength{\LTpre}{5pt}
+\setlength{\LTpost}{5pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.18}
+\AtBeginEnvironment{longtable}{\small\sffamily\color{Ink}\setlength{\parskip}{0pt}}
+\AtBeginEnvironment{figure}{\centering}
+\setlist{leftmargin=1.55em,itemsep=2.6pt,parsep=0pt,topsep=1pt}
+\setlist[itemize]{label=\textcolor{Accent}{\small\textbullet}}
+\setlist[enumerate]{font=\bfseries\sffamily\color{Accent}}
+\renewcommand{\baselinestretch}{1.055}
+\setcounter{secnumdepth}{-1}
+\titleformat{\section}{\sffamily\bfseries\color{Ink}\fontsize{14.2}{17.6}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{Accent}\fontsize{11.2}{14.2}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{Ink}\normalsize\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt plus 1pt minus 2pt}{3pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{1pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\postdisplaypenalty=300
+\allowdisplaybreaks[1]
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\microtext}{\sffamily\fontsize{8}{10}\selectfont}
+\fancyhead[L]{\microtext\bfseries\color{Accent}VOGLER\quad\textcolor{Light}{/}\quad\textcolor{Note}{Memory limits for decoding}}
+\fancyhead[R]{\microtext\color{Note}WORKING PAPER \quad\textbf{\textcolor{Accent}{12}}}
+\fancyfoot[L]{\microtext\color{Note}\href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/ai/peak}{Study files}\quad\textcolor{Light}{/}\quad\href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/peak/validation.pdf}{Validation sheet}\quad\textcolor{Light}{/}\quad For independent review}
+\fancyfoot[R]{\microtext\color{Note}1 January 2027\qquad\textcolor{Ink}{\textbf{\thepage}}\enspace/\enspace\pageref*{LastPage}}
+\raggedbottom
+\begin{document}
+\color{Body}
+\pdfbookmark[0]{How many nominal jobs guarantee that a target number can stay?}{paper}
+{\color{Accent}\rule{\textwidth}{1.3pt}\par}
+\vspace{2pt}
+{\sffamily\bfseries\color{Accent}\fontsize{9.1}{11.4}\selectfont\addfontfeatures{LetterSpace=6}TECHNICAL SUPPLEMENT \quad / \quad ROBUST CAPACITY PLANNING\par}
+\vspace{1.2pt}
+{\sffamily\bfseries\fontsize{23}{27.5}\selectfont\raggedright\color{Ink}How many nominal jobs guarantee that a target number can stay?\par}
+\vspace{2pt}
+{\sffamily\color{Note}\fontsize{9.1}{12.25}\selectfont
+\textbf{\textcolor{Ink}{Jared Vogler}} initiated this research program and directed the AI-assisted work. OpenAI Codex developed the draft analysis, tests and text. The findings need independent review.\par}
+\vspace{-3pt}
+{\color{Light}\rule{\textwidth}{0.5pt}\par}
+\vspace{-5pt}
+Use the unrestricted sharing and one-tick joint budget in \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/peak/budget.pdf}{Theorem 15}. Let \(T_q(n,\Gamma)\) be the least nominal population guaranteeing that at least \(n\) jobs can be retained in \textbf{every} eligible batch of that size. This is an inverse worst-case count. It does not recommend adding jobs to an existing fixed-capacity batch.
+
+\section{A short integer recurrence}\label{a-short-integer-recurrence}
+
+\textbf{Theorem 20.} If \(n\le\Gamma\) then \(T_q(n,\Gamma)=n\). Otherwise let \(J\) be the least integer \(j\ge q\) with \(\Gamma j(j+1)\ge n\). Compute \[
+ h_J=\lceil n/J\rceil,\qquad
+ h_j=\left\lceil\frac{n+(j+1)(\Gamma-1+h_{j+1})}{2j+1}\right\rceil
+ \quad(j=J-1,\ldots,q).
+\] Then \[
+ T_q(n,\Gamma)=n+h_q .
+\] Only \(O(1+\sqrt{n/\Gamma})\) integer operations and a constant number of integer registers are needed. The forward worst omission count follows by binary search for the greatest \(n\) with \(T_q(n,\Gamma)\le m\). This forward calculation uses \(O((1+\sqrt{m/\Gamma})\log(2+m))\) integer operations.
+
+For example the thresholds for retaining 100 jobs at \(q=1\) are as follows.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Budget \(\Gamma\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+2
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+4
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+8
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+16
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+25
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+50
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+99
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+100
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Least eligible population & 158 & 160 & 162 & 168 & 177 & 183 & 200 & 200 & 100 \\
+\end{longtable}
+
+The last drop is required by the joint test. When any 100 jobs already fit together at their upper lengths, keeping 100 is guaranteed.
+
+\subsection{Proof}\label{proof}
+
+With \(\Gamma\) fixed, use \(L_q(m)\) and \(N=N_q(m)\) from (B1). Increasing \(m\) by one increases \(L_q(m)\) by at most one and never decreases it. For every old index this follows from (B1) by induction. For a new index \(e=m/(q+1)\) at an exact multiple, compare its two entries with those at \(e-1\) for the preceding population. The first increases by one and the second does not increase since \(N_q(m-1)=N_q(m)\). A new index 1 has \(N=1\) and is immediate. Thus the guaranteed number retained is nondecreasing, and \(e+L_{q+1}(m-e)\) is nondecreasing in \(e\).
+
+Assume \(m\ge n>\Gamma\) and put \(k=m-n\). The clipping by \(m-\Gamma\) cannot itself reduce the worst loss to \(k\). We require \(L_q(m)\le k\).
+
+\begin{itemize}
+\tightlist
+\item
+  If \(k\ge N\) the requirement holds.
+\item
+  If \(k<N\) and \(k<\Gamma\) it fails.
+\item
+  Otherwise \(\Gamma\le k<N\). The last allowed index in (B1) at which the second entry exceeds \(k\) is \(e=N+\Gamma-1-k\). This lies between \(\Gamma\) and \(N-1\). By monotonicity of the first entry we need only check \(e+L_{q+1}(m-e)\le k\). Equivalently the tail population \(m-e=2m-N-\Gamma+1-n\) must guarantee \(n\) survivors at private floor \(q+1\).
+\end{itemize}
+
+Write \(h_q=T_q(n,\Gamma)-n\). Since \(2m-N=\lfloor(2q+1)m/(q+1)\rfloor\), these cases give \[
+ h_q=\min\left\{\lceil n/q\rceil,\,
+ \max\left(\Gamma,\left\lceil
+ \frac{n+(q+1)(\Gamma-1+h_{q+1})}{2q+1}\right\rceil\right)\right\}.    \tag{I1}
+\] The guarantee always exists by the latest-job rule.
+
+Set \(b_j=\lceil n/j\rceil\). For \(j\ge J\), \(b_j-b_{j+1}\le\Gamma\) by the definition of \(J\). In this range \(h_j=b_j\), by descending induction from \(j\ge n\) where \(b_j=1\). Indeed \(\Gamma-1+b_{j+1}\ge b_j-1\) and \(n>j(b_j-1)\), so the inner ceiling in (I1) is at least \(b_j\).
+
+For \(q\le j<J\) we have \(b_j-b_{j+1}\ge\Gamma\) since \(n/j-n/(j+1)>\Gamma\). Thus \(\Gamma-1+h_{j+1}\le b_j-1\). The inner ceiling is at most \(b_j\). It is at least \(\Gamma\) since \(n>j\Gamma\) and \(h_{j+1}\ge1\), the latter following from the positive worst loss when \(m=n>\Gamma\). This removes the minimum and maximum in (I1) and proves the recurrence. \(\square\)
+
+\section{Breakpoints as the simultaneous budget grows}\label{breakpoints-as-the-simultaneous-budget-grows}
+
+For \(n>\Gamma\), put \(H_J=n/J\) and \[
+ H_j=\frac{n+(j+1)(\Gamma+H_{j+1})}{2j+1},\qquad j=J-1,\ldots,q .
+\] \textbf{Corollary 20a.} We have \[
+ n+H_q-2<T_q(n,\Gamma)<n+H_q+1 .
+\] Consequently the normalized threshold is within \(2/n\) of a piecewise affine function of \(\Gamma/n\). Its intervals change at the values \(1/[j(j+1)]\) for \(j\ge q\). For example, at \(q=1\) the approximation to \(T_1/n\) is 2 for \(1/2\le\Gamma/n<1\) and \(5/3+2\Gamma/(3n)\) for \(1/6\le\Gamma/n\le1/2\).
+
+\emph{Proof.} Put \(\lambda_j=(j+1)/(2j+1)\le2/3\). The terminal difference \(h_J-H_J\) lies in \([0,1)\). Each preceding difference is \[
+ h_j-H_j=\lambda_j(h_{j+1}-H_{j+1}-1)+\theta_j,\qquad
+ 0\le\theta_j<1
+\] from rounding the ceiling. The open interval \((-2,1)\) is invariant under this operation. On any interval of \(\Gamma/n\) with \(J\) constant, the indicated recursion for \(H_q/n\) is affine. At a boundary \(\Gamma=n/(j(j+1))\) the value \(H_j=n/j\) agrees with the extra recursive step starting at \(H_{j+1}=n/(j+1)\). \(\square\)
+
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/peak/scripts/shared_retention.py}{standalone calculator} uses exact integer arithmetic. Its \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/peak/evidence/sharing/retention.json}{checks} compare thresholds and forward losses with the original recurrence and a rational calculation of the unrounded expression.
+
+\end{document}

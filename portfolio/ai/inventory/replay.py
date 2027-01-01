@@ -150,3 +150,35 @@ if __name__ == "__main__":
         print("PASS ",name,"check")
     sales_retest.test()
     fifth_check.verify()
+
+    from scripts import fifth_interval,fifth_price_retest,fifth_observed
+    assert fifth_interval.run()==json.loads((evidence/"fifth_interval.json").read_text())
+    print("PASS  Critical fifth value and penalty bounds")
+    fifth_price_retest.verify()
+    fifth_observed.run()
+    from scripts import fifth_service,fifth_service_retest
+    assert fifth_service.run()==json.loads((evidence/"fifth_service.json").read_text())
+    print("PASS  Fitted and deployed policies")
+    fifth_service_retest.verify()
+
+    from scripts import dominance,binary_service,binary_service_retest,sample,sample_retest
+    from scripts import sample_cross,size,grid_checks,grid_game,grid_retest
+    assert binary_service.certificates()==json.loads((evidence/'binary_service.json').read_text())
+    binary_service_retest.verify()
+    for module in (dominance,sample,sample_cross,size,grid_game,grid_checks):
+        tag=module.__name__.split(".")[-1]
+        assert json.loads(json.dumps(module.run()))==json.loads((evidence/(tag+'.json')).read_text())
+        print("PASS ",tag)
+    print("PASS  Independent training curves",sample_retest.verify())
+    print("PASS  Six-period game",grid_retest.verify())
+
+    from scripts import feedback,feedback_retest,one_grid,slack_test,refinement,joint_grid
+    for module in (feedback,feedback_retest,one_grid,slack_test,refinement,joint_grid):
+        stem=module.__name__.split('.')[-1]
+        actual=module.run()
+        record=json.loads((evidence/(stem+'.json')).read_text())
+        if stem=='refinement':
+            module.compare(actual,record)
+        else:
+            assert actual==record
+        print('PASS ',stem)

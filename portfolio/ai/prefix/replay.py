@@ -81,6 +81,9 @@ def run(compiler,portable):
             print(name,length,'windows.',a['8_all']['penalty'],'positive 8-request penalties.',flush=True)
     assert count==219626
     print('PASS',count,'cost records,',other,'independent backward solutions,',brute,'full enumerations.')
+    subprocess.run([sys.executable,'-B',str(Path(__file__).with_name('cache_replay.py')),
+                    '--sample' if portable else '--full'],
+                   env={**os.environ,'CXX':compiler},check=True)
     if portable:
         print('Portable mode. Skipped compiled oracle and complete exchange replay.')
     else:

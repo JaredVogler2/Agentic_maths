@@ -84,11 +84,11 @@
 \vspace{-3pt}
 {\color{Light}\rule{\textwidth}{0.5pt}\par}
 \vspace{-5pt}
-The sensitivity theorem selects an optimal policy with control of its cost in service. A table fitted at integer stock levels is not automatically such a policy. In particular a solver need not do anything useful at states rarely visited under its fitted law. We give one finite algorithm and its guarantee on \textbf{real stocks and demands}.
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/robust.pdf}{sensitivity theorem} selects an optimal policy with control of its cost in service. A table fitted at integer stock levels is not automatically such a policy. In particular a solver need not do anything useful at states rarely visited under its fitted law. We give one finite algorithm and its guarantee on \textbf{real stocks and demands}.
 
-Keep the timing, empty start and notation of Theorem A. Assume true demand \(P\) is independent over time, supported on \([0,B]\) with \(B>0\). Training observations are independent of deployment. Demand need not have a density or positive mass at either endpoint. We compare with every nonanticipating policy allowing real orders, even those with full observations of past demand. This is an offline guarantee. The finite planning problem grows rapidly with lead time.
+Keep the timing, empty start and notation of \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/robust.pdf}{Theorem A}. Assume true demand \(P\) is independent over time, supported on \([0,B]\) with \(B>0\). Training observations are independent of deployment. Demand need not have a density or positive mass at either endpoint. We compare with every nonanticipating policy allowing real orders, even those with full observations of past demand. This is an offline guarantee. The finite planning problem grows rapidly with lead time.
 
-The statistical order in sample size and lead under bounded demand is already present in \href{https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7475899}{Yuan, Theorem 6}. The aim here is a finite policy table with an explicit rule for real observations, signed sensitivity coefficients and no clearance-time or positive-mean assumption. See related work.
+The statistical order in sample size and lead under bounded demand is already present in \href{https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7475899}{Yuan, Theorem 6}. The aim here is a finite policy table with an explicit rule for real observations, signed sensitivity coefficients and no clearance-time or positive-mean assumption. See \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/ROBUST_SOURCES.md}{related work}.
 
 \section{Algorithm}\label{algorithm}
 
@@ -134,7 +134,7 @@ For a data example, let \(P_n\) be the empirical law of \(n\) uncensored draws f
 
 \subsection{Why solving the finite grid is sufficient at the fitted law}\label{why-solving-the-finite-grid-is-sufficient-at-the-fitted-law}
 
-Temporarily allow signed states and orders as in the signed comparison. Let \(V_\beta\) be that unrestricted discounted value for \(Q\). It is convex, obeys (A8) and has a stationary optimizer that stays nonnegative and satisfies \(S+z\le M\) on every path from empty.
+Temporarily allow signed states and orders as in \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/robust.pdf}{the signed comparison}. Let \(V_\beta\) be that unrestricted discounted value for \(Q\). It is convex, obeys (A8) and has a stationary optimizer that stays nonnegative and satisfies \(S+z\le M\) on every path from empty.
 
 Consider any real initial state and any signed real-order policy in the auxiliary model. Treat its initial state coordinates as the first \(L\) receipts, with the first one including starting stock. Let \(A_t\) be cumulative receipts and \(Y_t\) cumulative sales through date \(t\), with \(Y_{-1}=0\). Even at signed states the algebra of the recursion gives \[
  Y_t=\min(A_t,Y_{t-1}+D_t),\qquad
@@ -170,7 +170,7 @@ Put \(b=V_\beta-V_\beta(0)\) and \(\rho_\beta=(1-\beta)V_\beta(0)\). On the capp
 \] by (A8). In the comparison (A6) replace the bias by \(\beta b\). The slope bound \(\Lambda\) still applies. The preceding equality on the fitted law therefore yields \[
  \mathbb E_P[g+b(s')\mid s]-b(s)
  \le \rho_\beta+p\Delta+\Lambda M_*+(1-\beta)hLM ,
-\] where \(M_*\) is the upper endpoint of the integrated distribution-function difference in Theorem A. Apply the signed discounted Bellman inequality in the other direction to the average-optimal \(Q\) policy in that theorem. It stays in the same cap and has expected average \(O(Q)\), so telescoping gives \(\rho_\beta\le O(Q)+(1-\beta)pM\). Summing from zero now yields \[
+\] where \(M_*\) is the upper endpoint of the integrated distribution-function difference in \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/robust.pdf}{Theorem A}. Apply the signed discounted Bellman inequality in the other direction to the average-optimal \(Q\) policy in that theorem. It stays in the same cap and has expected average \(O(Q)\), so telescoping gives \(\rho_\beta\le O(Q)+(1-\beta)pM\). Summing from zero now yields \[
  \mathbb E_P\sum_{t=0}^{T-1} g(W_t,D_t)
  \le T[O(Q)+p\Delta+\Lambda M_*+(1-\beta)G]+pM. \tag{L5}
 \] Subtract the lower value comparison in (A1) and take the long-run limit for the first assertion of (L2).
@@ -183,10 +183,10 @@ Take \(L=1\), \(h=1\), \(p=3\), \(B=K=8\) and \(\beta=9999/10000\). The true law
 
 The fitted policy first orders five. An average-optimal policy for \(P\) first orders six. In long-run service under \(P\) their costs are \(100095/24959\) and \(5921/1496\). Hence the observed excess in this constructed system is about \(0.05249\). The guarantee (L2) bounds it by \(0.6314\). Replacing \(\omega\) by \(W_1\) gives about \(4.979\), larger than even the optimum. Thus the smaller certificate still leaves substantial slack.
 
-The replay solves the average-cost equations for each table separately, fixing the bias at zero stock to zero. Under \(P\) it checks all alternative actions for the proposed optimum at each of 17 states. Capping position at 16 and using the cumulative rounding argument above shows that the comparison covers unrestricted real orders from empty.
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/scripts/learning.py}{replay} solves the average-cost equations for each table separately, fixing the bias at zero stock to zero. Under \(P\) it checks all alternative actions for the proposed optimum at each of 17 states. Capping position at 16 and using the cumulative rounding argument above shows that the comparison covers unrestricted real orders from empty.
 
 \section{Exact checks and practical limits}\label{exact-checks-and-practical-limits}
 
-The finite checker and record test grid optimality, ties, cumulative rounding, successor consistency and fractional-state deployment using rational arithmetic. They illustrate small systems. They do not time a production optimizer. The guarantee assumes independent training data, exact stock and pipeline information, real-valued orders, a fixed fitted law and a positive deterministic lead. It allows ordinary censored sales in deployment because (L1) only needs current state. It does not learn online from censored training data.
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/scripts/learning.py}{finite checker} and \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/evidence/learning.json}{record} test grid optimality, ties, cumulative rounding, successor consistency and fractional-state deployment using rational arithmetic. They illustrate small systems. They do not time a production optimizer. The guarantee assumes independent training data, exact stock and pipeline information, real-valued orders, a fixed fitted law and a positive deterministic lead. It allows ordinary censored sales in deployment because (L1) only needs current state. It does not learn online from censored training data.
 
 \end{document}

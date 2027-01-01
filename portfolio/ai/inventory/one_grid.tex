@@ -1,0 +1,158 @@
+% Editable working-paper edition. Compile twice with XeLaTeX, without shell escape.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[left=0.97in,right=0.97in,top=0.96in,bottom=0.96in,headheight=16pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Noto Serif}[Ligatures=TeX]
+\setsansfont{Noto Sans}[Ligatures=TeX]
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\setmathfont{Latin Modern Math}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{graphicx,adjustbox,xcolor}
+\usepackage{longtable,booktabs,array,calc,multirow}
+\usepackage{fancyhdr,lastpage,titlesec,needspace,enumitem}
+\usepackage{caption,placeins}
+\usepackage{xurl}
+\usepackage[unicode=true,breaklinks=true]{hyperref}
+\usepackage{bookmark}
+\usepackage{fvextra}
+\definecolor{Ink}{HTML}{172F42}
+\definecolor{Body}{HTML}{18232C}
+\definecolor{Note}{HTML}{4C6271}
+\definecolor{Accent}{HTML}{006961}
+\definecolor{Light}{HTML}{B3C8CD}
+\definecolor{Link}{HTML}{006475}
+\hypersetup{pdftitle={The complete information and exposure frontier at lead one},pdfauthor={Jared Vogler, research program lead},pdfsubject={AI-assisted working paper for independent review},colorlinks=true,urlcolor=Link,linkcolor=Link,citecolor=Link,bookmarksopen=true}
+\urlstyle{same}
+\providecommand{\tightlist}{\setlength{\itemsep}{1.3pt}\setlength{\parskip}{1pt}}
+\RenewDocumentEnvironment{verbatim}{}{\VerbatimEnvironment\begin{Verbatim}[fontsize=\footnotesize,breaklines]}{\end{Verbatim}}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>0.48\textheight 0.48\textheight\else\Gin@nat@height\fi}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\makeatother
+\captionsetup{labelfont={bf,sf,color=Accent},textfont={sf,small,color=Note},justification=raggedright,singlelinecheck=false}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt plus 0.8pt minus 0.7pt}
+\setlength{\emergencystretch}{2.6em}
+\setlength{\tabcolsep}{4.1pt}
+\setlength{\LTpre}{5pt}
+\setlength{\LTpost}{5pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.18}
+\AtBeginEnvironment{longtable}{\small\sffamily\color{Ink}\setlength{\parskip}{0pt}}
+\AtBeginEnvironment{figure}{\centering}
+\setlist{leftmargin=1.55em,itemsep=2.6pt,parsep=0pt,topsep=1pt}
+\setlist[itemize]{label=\textcolor{Accent}{\small\textbullet}}
+\setlist[enumerate]{font=\bfseries\sffamily\color{Accent}}
+\renewcommand{\baselinestretch}{1.055}
+\setcounter{secnumdepth}{-1}
+\titleformat{\section}{\sffamily\bfseries\color{Ink}\fontsize{14.2}{17.6}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{Accent}\fontsize{11.2}{14.2}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{Ink}\normalsize\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt plus 1pt minus 2pt}{3pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{1pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\postdisplaypenalty=300
+\allowdisplaybreaks[1]
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\microtext}{\sffamily\fontsize{8}{10}\selectfont}
+\fancyhead[L]{\microtext\bfseries\color{Accent}VOGLER\quad\textcolor{Light}{/}\quad\textcolor{Note}{Lost-sales inventory}}
+\fancyhead[R]{\microtext\color{Note}WORKING PAPER \quad\textbf{\textcolor{Accent}{15}}}
+\fancyfoot[L]{\microtext\color{Note}\href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/ai/inventory}{Study files}\quad\textcolor{Light}{/}\quad\href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/validation.pdf}{Validation sheet}\quad\textcolor{Light}{/}\quad For independent review}
+\fancyfoot[R]{\microtext\color{Note}1 January 2027\qquad\textcolor{Ink}{\textbf{\thepage}}\enspace/\enspace\pageref*{LastPage}}
+\raggedbottom
+\begin{document}
+\color{Body}
+\pdfbookmark[0]{The complete information and exposure frontier at lead one}{paper}
+{\color{Accent}\rule{\textwidth}{1.3pt}\par}
+\vspace{2pt}
+{\sffamily\bfseries\color{Accent}\fontsize{9.1}{11.4}\selectfont\addfontfeatures{LetterSpace=6}TECHNICAL SUPPLEMENT \quad / \quad INVENTORY CONTROL\par}
+\vspace{1.2pt}
+{\sffamily\bfseries\fontsize{23}{27.5}\selectfont\raggedright\color{Ink}The complete information and exposure frontier at lead one\par}
+\vspace{2pt}
+{\sffamily\color{Note}\fontsize{9.1}{12.25}\selectfont
+\textbf{\textcolor{Ink}{Jared Vogler}} initiated this research program and directed the AI-assisted work. OpenAI Codex developed the draft analysis, tests and text. The findings need independent review.\par}
+\vspace{-3pt}
+{\color{Light}\rule{\textwidth}{0.5pt}\par}
+\vspace{-5pt}
+Use \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/feedback.pdf}{the stationary balance polygon} with \(L=1\) and any integer grid size \(g\). We can list every vertex without a linear program. Put \(a=\alpha\), \(t=1-a\), and write \(m=\mathbb E w\) for mean stock \textbf{in ticks}. See the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/feedback_tests.pdf}{independent policy evaluations}. The coordinates of (F1) are \((c,z)\) where \(c=\Pr(w>0)\) and \(z=(1+a)m/g\). In the formulas below one may work equivalently with \((c,m)\).
+
+\textbf{Proposition 27b.} For \(g\ge2\) there are exactly \(2g\) vertices. The first two in boundary order are \[
+ (c,m)=(0,0),\qquad (c,m)=\left(\frac1{1+a},\frac1{1+a}\right).
+\] They use zero ordering and a constant position of one tick respectively. For \(k=1,\ldots,g-1\), append two vertices, called \(A_k\) then \(B_k\). In either rule the order when \(w=g\) is zero. For \(1\le w<g\) order \(\max(1,k+1-w)\) ticks. At \(w=0\) order \(k\) under \(A_k\) or \(k+1\) under \(B_k\). To compute the coordinates put \[
+ n=g-k,\quad S_n=\sum_{i=0}^{n-1}t^i,\quad E_n=a t^{n-1},\quad
+ R_n=S_n-E_n,\qquad
+ Z=\begin{cases}
+ 1+tE_n & A_k,\\
+ 1-aE_n & B_k .
+ \end{cases}
+\] The pair is \[
+ c=1-\frac{tE_n}{Z},\qquad
+ m=1+\frac{k-1}{1+a}+\frac{tR_n}{Z}.
+ \tag{U1}
+\] The maximum observation rate occurs at \(A_1\) and the final vertex \(B_{g-1}\) has unit normalized exposure. For \(g=1\) there is only the segment between the two initial points.
+
+\section{1. Supporting directions}\label{supporting-directions}
+
+The stationary condition gives \(\mathbb E q=a m\) for an order of \(q\) ticks. We have \[
+ m/g\le c\le m,\qquad m\le g/(1+a),\qquad c\le t+a^2m .
+\] Indeed a zero order followed by the current unit demand creates zero stock on the next date, so \(1-c\ge a\Pr(q=0)\ge a(1-\mathbb E q)\). This last bound is exact for \(A_1\), whose orders are zero or one and positive when empty.
+
+These inequalities suffice for all linear objectives except those with both coefficients positive. If the coefficient of \(c\) is nonpositive, use \(c\ge m/g\) to see that either zero ordering or the full unit position is optimal. If the objective is \(c+\gamma m\) with \(\gamma\le-1\), zero ordering is optimal. For \(-1\le\gamma\le-a^2\), the maximum is attained where \(m=t+a^2m\), at the one-tick policy. For \(-a^2\le\gamma\le0\), \(A_1\) is optimal by interpolating its optimality at the two endpoints, using (F2) at zero. We now treat the remaining directions.
+
+\section{2. Positive prices on exposure}\label{positive-prices-on-exposure}
+
+Let \(\gamma>0\) and put \(D=\gamma/(1+a)\). We maximize \(c+\gamma m\) using the Bellman operator \[
+ \mathcal T h(w)=\mathbf1_{\{w>0\}}+\gamma w+
+   \max_{0\le q\le g-w}\{a h(q)+t h(w+q)\}
+\] over integer \(q\). For a proposed rule \(A_k\) or \(B_k\) set \[
+ b=(R_n\gamma-E_n)/Z .
+\] Use a potential with \(h(0)=0\) and consecutive differences \(d_i=h(i)-h(i-1)\) given by \[
+ \begin{aligned}
+ d_1&=1+\gamma+
+ \begin{cases}t b&A_k,\\-a b&B_k,\end{cases}\\
+ d_i&=D\qquad (2\le i\le k),\\
+ d_g&=\gamma-a d_1,\\
+ d_i&=\gamma+t d_{i+1}\qquad(k+1\le i<g).
+ \end{aligned}
+ \tag{U2}
+\] In particular \(d_{k+1}=\gamma S_n-E_n d_1=b\).
+
+\textbf{Price intervals.} For \(A_k\) use the range \(-aD/t\le b\le0\), dropping the lower bound when \(k=1\). For \(B_k\) use \(0\le b\le D\). These ranges cover all \(\gamma>0\) in the listed order, with nonempty interiors. To verify this, \(R_n>0\) and the two expressions for \(b\) change sign at the common positive price \(E_n/R_n\). On the \(B_k\) branch the slope of \(b-D\) is positive for \(n\ge2\), since \[
+ (1+a)R_n-(1-aE_n)=(1+a)S_n-1-E_n>0.
+\] For \(n=1\) this slope is zero, so \(B_{g-1}\) continues indefinitely. For \(n\ge2\) when \(b=D\) the recursion gives \(d_{k+2}=(D-\gamma)/t=-aD/t\) and \(d_1=1+D\). Thus the same potential is exactly the initial choice for \(A_{k+1}\). The function \(b+aD/t\) on that new branch is strictly increasing. This proves the interval description.
+
+\textbf{Maximizers.} The differences in (U2) are nonincreasing. Indeed \(d_1\ge D\) by the price bounds. For \(A_1\), even without the lower bound on \(b\), \(d_1\) starts positive at price zero and increases with slope greater than one. Also \(b\le D\) and the sequence starting at \(d_{k+1}\) decreases by backward recursion from \(d_g<\gamma/a\).
+
+At \(w=0\) the best order maximizes \(h\), so the claimed orders follow from the sign of \(b\). At positive \(w\) the increment of the objective when moving from order \(j-1\) to \(j\) equals \(a d_j+t d_{w+j}\). This is nonincreasing in \(j\). For \(w<k\) the increment at the proposed order \(q=k+1-w\) is \(aD+t b\ge0\). For \(k\le w<g\) the increment at \(q=1\) is at least \[
+ a d_1+t d_g=a^2d_1+t\gamma>0.
+\] The next increment after the proposed order, when feasible, is at most \[
+ aD+t d_{k+2}=aD+b-\gamma=b-D\le0.
+\] When \(k=g-1\) this next increment is never needed. Thus the policy attains the maximum.
+
+With those actions inserted, the consecutive differences of \(\mathcal T h\) are exactly (U2). For example, for \(2\le i\le k\) they equal \(\gamma-a d_{k+2-i}=D\), since \(w+q\) stays fixed there. It follows that \[
+ \mathcal T h-h=\mathcal T h(0)
+      =1+\gamma+(k-1)D+t b .
+\] By stationary balance this constant bounds the objective for every feasible pair, and the chosen rule attains it. Its intercept and slope in \(\gamma\) give (U1).
+
+At an interior price of each listed interval the maximizing action in each state is unique. From every state \(g\) consecutive zeros bring the process to \(g\), so each rule has just one recurrent class. Adjacent rules \(A_k,B_k\) differ at state zero, visited with positive probability. Adjacent rules \(B_k,A_{k+1}\) for \(k<g-1\) differ at state one, visited with positive probability under \(B_k\) since a unit demand at stock \(k+1<g\) leads to one tick. The exposed pairs of adjacent rules are therefore distinct. Since they maximize successive linear functions of the form \(c+\gamma m\), their stocks are strictly increasing along this sequence. The initial two points are separately exposed by the negative-price arguments. Every linear objective has a listed maximizer, so their convex hull is the full polygon. \(\square\)
+
+\section{3. A sharp constant in the spare capacity requirement}\label{a-sharp-constant-in-the-spare-capacity-requirement}
+
+The additive lower constant in (F8) cannot be increased at lead one uniformly over the grid and reading probability. Take \(k=1\) and let \(g\to\infty\). Then \(n=g-1\) and \(A_1\) has \(1-c=a t^n/(1+a t^n)\). By (U1) \[
+ g(1-z)=g-(1+a)m=n-\frac1a+O_a(t^n).
+\] At the required rate \(c\) the lower bound in (F8) is \[
+ \frac{\log(a/(1-c))}{|\log t|}-\frac1a
+   =n-\frac1a+O_a(t^n).
+\] Thus this feasible point approaches the lower bound to within a vanishing number of ticks.
+
+\end{document}

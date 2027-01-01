@@ -84,7 +84,7 @@
 \vspace{-3pt}
 {\color{Light}\rule{\textwidth}{0.5pt}\par}
 \vspace{-5pt}
-The approximation scheme asks for a fixed permutation close to the best one. Can the exact optimum be computed in polynomial time? \href{https://arxiv.org/abs/2507.05877v2}{Nielsen, Rohwedder and Schewior, Section 5} ask about NP-hardness even for unequal costs. Here is a reduction with a single interval of accepting counts. The proof uses small but strictly positive probabilities.
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inspection/scheme.pdf}{approximation scheme} asks for a fixed permutation close to the best one. Can the exact optimum be computed in polynomial time? \href{https://arxiv.org/abs/2507.05877v2}{Nielsen, Rohwedder and Schewior, Section 5} ask about NP-hardness even for unequal costs. Here is a reduction with a single interval of accepting counts. The proof uses small but strictly positive probabilities.
 
 \textbf{Theorem 1f.} Given independent tests with rational pass probabilities strictly between zero and one, positive integer costs in binary and an integer budget, it is NP-complete to decide whether there exists a fixed permutation that certifies a symmetric Boolean function at expected cost at most that budget. The permutation pays through the first certification, with no skipping. Hardness holds even for the following single family, where \(m\ge2\) and there are \(2m+1\) tests. \[
  f(x)=1\quad\Longleftrightarrow\quad
@@ -143,9 +143,9 @@ Finally a proposed permutation can be checked in polynomial time. At each prefix
 
 \section{Finite challenge}\label{finite-challenge}
 
-The independent checker solves for the best order by dynamic programming over paid test sets. It computes uncertainty for every mask using the predicate itself and compares every possible first set of \(m\) items with exhaustive subset sums. The checks use exact integer probabilities on a common denominator. No position is fixed in the optimization. The algorithm used here to verify small examples is exponential.
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inspection/scripts/exact_interval.py}{independent checker} solves for the best order by dynamic programming over paid test sets. It computes uncertainty for every mask using the predicate itself and compares every possible first set of \(m\) items with exhaustive subset sums. The checks use exact integer probabilities on a common denominator. No position is fixed in the optimization. The algorithm used here to verify small examples is exponential.
 
-The record covers 351 instances, 222 feasible and 129 infeasible. The 19,750 item-only first sets give exactly the expected 1,405 feasible sets. All 15,798 first sets containing the special test exceed the budget. For each item-only first set, the best continuation begins uniquely with the special test, and all interval inequalities hold. Two small cases additionally check every full outcome against every revealed set and every permutation directly. Reproduce the record with
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inspection/evidence/exact_interval.json}{record} covers 351 instances, 222 feasible and 129 infeasible. The 19,750 item-only first sets give exactly the expected 1,405 feasible sets. All 15,798 first sets containing the special test exceed the budget. For each item-only first set, the best continuation begins uniquely with the special test, and all interval inequalities hold. Two small cases additionally check every full outcome against every revealed set and every permutation directly. Reproduce the record with
 
 \begin{verbatim}
 python3 -B scripts/exact_interval.py

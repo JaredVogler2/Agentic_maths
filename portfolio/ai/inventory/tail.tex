@@ -84,7 +84,7 @@
 \vspace{-3pt}
 {\color{Light}\rule{\textwidth}{0.5pt}\par}
 \vspace{-5pt}
-This supplement uses the definitions, exact projection identity and Theorem 8 in the projection analysis. Write \(H=H(r)\), \(c=\mu-r>0\) and \(U=r+H\). The matched target \(U\) does not depend on the costs. The result extends the sign comparison of \href{https://arxiv.org/abs/2101.07519v4}{van Jaarsveld and Arts, Section 4} to a class with an exponential upper tail. Their quadratic comparison for exponential demand is a special case. The argument uses two stock moments and identifies the correction for the distribution below \(r\). For a different range of tail means we prove that the best constant order is strictly cheaper than the infimum over all fixed projection targets at every positive integer lead. Both signs occur under the density assumptions of Theorem 7.
+This supplement uses the definitions, exact projection identity and Theorem 8 in the \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/variation.pdf}{projection analysis}. Write \(H=H(r)\), \(c=\mu-r>0\) and \(U=r+H\). The matched target \(U\) does not depend on the costs. The result extends the sign comparison of \href{https://arxiv.org/abs/2101.07519v4}{van Jaarsveld and Arts, Section 4} to a class with an exponential upper tail. Their quadratic comparison for exponential demand is a special case. The argument uses two stock moments and identifies the correction for the distribution below \(r\). For a different range of tail means we prove that the best constant order is strictly cheaper than the infimum over all fixed projection targets at every positive integer lead. Both signs occur under the density assumptions of Theorem 7.
 
 \section{An exact comparison and a sufficient condition for dominance}\label{an-exact-comparison-and-a-sufficient-condition-for-dominance}
 
@@ -102,7 +102,7 @@ Suppose in addition that for some \(0\le\kappa<1\), \[
 \] Then the matched projection is \textbf{strictly cheaper} at every positive integer lead, and \[
  C_{\rm COP}(r,L)-C_{\rm PIL}(U,L)=\Theta(s_L)
 \tag{T3}
-\] as \(L\to\infty\), with \(s_L=\rho^L L^{-a}\) as in Theorem 8. Under the additional density and price conditions of Theorem 7, the order in (T3) also holds when both policy classes are optimized. Indeed this projection gives a lower bound for that gain, and full adaptation gives an upper bound. The exact identity (T1) refers to the specified projection.
+\] as \(L\to\infty\), with \(s_L=\rho^L L^{-a}\) as in Theorem 8. Under the additional density and price conditions of \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/smooth.pdf}{Theorem 7}, the order in (T3) also holds when both policy classes are optimized. Indeed this projection gives a lower bound for that gain, and full adaptation gives an upper bound. The exact identity (T1) refers to the specified projection.
 
 \section{Proof}\label{proof}
 
@@ -147,7 +147,7 @@ For \(w=1/2\) the density is continuous at one. Equation (T4) gives \(H=4/3\) an
  2T(y)=\frac{((1-y)^+)^3}{6}.
 \] Since \(\psi'(3/10)>0\) and \(\psi(3/5)<1\), we have \(\tau<3/10<\xi/2\). The matched projection therefore improves on the best constant order by \(\Theta(\psi(\tau)^{2L}L^{-3})\) at this price. The resulting sign holds for every positive integer lead.
 
-The moment checks and record verify the algebra by rational integration in the uniform and exponential mixture family. The 4,455 conditional moment checks and 915 correction checks span 15 laws. The correction is strictly negative in 144 conditional cases. These calculations do not assume a stationary distribution for the projected policy. Outside (T2) one additional two-point forecast gives a negative conditional value for the bracket in (T1). We next show that a reversal can persist in the long-run cost of a feasible system.
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/scripts/tail.py}{moment checks} and \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/evidence/tail.json}{record} verify the algebra by rational integration in the uniform and exponential mixture family. The 4,455 conditional moment checks and 915 correction checks span 15 laws. The correction is strictly negative in 144 conditional cases. These calculations do not assume a stationary distribution for the projected policy. Outside (T2) one additional two-point forecast gives a negative conditional value for the bracket in (T1). We next show that a reversal can persist in the long-run cost of a feasible system.
 
 \section{A fixed density for which even the best target loses at every lead}\label{a-fixed-density-for-which-even-the-best-target-loses-at-every-lead}
 
@@ -254,6 +254,6 @@ For \(m=10^8\) and \(L=1\), all \(V\ge6\) have already been excluded by (T12). F
  \ell(y)-\ell(1)\ge-\beta y+\tfrac12((1-y)^+)^2
 \] by (T12) and direct integration below one, the unconditional expected cost at each date after the first six slots exceeds \(\ell(1)\) by at least \(1/2621440-12/m>0\). This lower bound is uniform over \(0\le V\le6\). It requires no convergence of the stock process to a stationary law.
 
-The reversal checks and record verify 2,880 shifted moment calculations, 202 constant-price comparisons, transform inequalities by rational enclosures and the explicit six-step and nonpositive-shift certificates. They test intermediate statements. The all-lead optimized comparison relies on the analytic uniform estimates in (T13)--(T14).
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/scripts/reversal.py}{reversal checks} and \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inventory/evidence/reversal.json}{record} verify 2,880 shifted moment calculations, 202 constant-price comparisons, transform inequalities by rational enclosures and the explicit six-step and nonpositive-shift certificates. They test intermediate statements. The all-lead optimized comparison relies on the analytic uniform estimates in (T13)--(T14).
 
 \end{document}

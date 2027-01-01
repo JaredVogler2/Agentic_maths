@@ -1,0 +1,167 @@
+% Editable working-paper edition. Compile twice with XeLaTeX, without shell escape.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[left=0.97in,right=0.97in,top=0.96in,bottom=0.96in,headheight=16pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Noto Serif}[Ligatures=TeX]
+\setsansfont{Noto Sans}[Ligatures=TeX]
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\setmathfont{Latin Modern Math}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{graphicx,adjustbox,xcolor}
+\usepackage{longtable,booktabs,array,calc,multirow}
+\usepackage{fancyhdr,lastpage,titlesec,needspace,enumitem}
+\usepackage{caption,placeins}
+\usepackage{xurl}
+\usepackage[unicode=true,breaklinks=true]{hyperref}
+\usepackage{bookmark}
+\usepackage{fvextra}
+\definecolor{Ink}{HTML}{172F42}
+\definecolor{Body}{HTML}{18232C}
+\definecolor{Note}{HTML}{4C6271}
+\definecolor{Accent}{HTML}{006961}
+\definecolor{Light}{HTML}{B3C8CD}
+\definecolor{Link}{HTML}{006475}
+\hypersetup{pdftitle={A workshop with 253 assessment slots},pdfauthor={Jared Vogler, research program lead},pdfsubject={AI-assisted working paper for independent review},colorlinks=true,urlcolor=Link,linkcolor=Link,citecolor=Link,bookmarksopen=true}
+\urlstyle{same}
+\providecommand{\tightlist}{\setlength{\itemsep}{1.3pt}\setlength{\parskip}{1pt}}
+\RenewDocumentEnvironment{verbatim}{}{\VerbatimEnvironment\begin{Verbatim}[fontsize=\footnotesize,breaklines]}{\end{Verbatim}}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>0.48\textheight 0.48\textheight\else\Gin@nat@height\fi}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\makeatother
+\captionsetup{labelfont={bf,sf,color=Accent},textfont={sf,small,color=Note},justification=raggedright,singlelinecheck=false}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt plus 0.8pt minus 0.7pt}
+\setlength{\emergencystretch}{2.6em}
+\setlength{\tabcolsep}{4.1pt}
+\setlength{\LTpre}{5pt}
+\setlength{\LTpost}{5pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.18}
+\AtBeginEnvironment{longtable}{\small\sffamily\color{Ink}\setlength{\parskip}{0pt}}
+\AtBeginEnvironment{figure}{\centering}
+\setlist{leftmargin=1.55em,itemsep=2.6pt,parsep=0pt,topsep=1pt}
+\setlist[itemize]{label=\textcolor{Accent}{\small\textbullet}}
+\setlist[enumerate]{font=\bfseries\sffamily\color{Accent}}
+\renewcommand{\baselinestretch}{1.055}
+\setcounter{secnumdepth}{-1}
+\titleformat{\section}{\sffamily\bfseries\color{Ink}\fontsize{14.2}{17.6}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{Accent}\fontsize{11.2}{14.2}\selectfont\raggedright}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{Ink}\normalsize\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt plus 1pt minus 2pt}{3pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{1pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\postdisplaypenalty=300
+\allowdisplaybreaks[1]
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\microtext}{\sffamily\fontsize{8}{10}\selectfont}
+\fancyhead[L]{\microtext\bfseries\color{Accent}VOGLER\quad\textcolor{Light}{/}\quad\textcolor{Note}{Maintenance triage}}
+\fancyhead[R]{\microtext\color{Note}WORKING PAPER \quad\textbf{\textcolor{Accent}{19}}}
+\fancyfoot[L]{\microtext\color{Note}\href{https://github.com/JaredVogler2/Agentic_maths/tree/main/portfolio/ai/triage}{Study files}\quad\textcolor{Light}{/}\quad\href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/triage/validation.pdf}{Validation sheet}\quad\textcolor{Light}{/}\quad For independent review}
+\fancyfoot[R]{\microtext\color{Note}1 January 2027\qquad\textcolor{Ink}{\textbf{\thepage}}\enspace/\enspace\pageref*{LastPage}}
+\raggedbottom
+\begin{document}
+\color{Body}
+\pdfbookmark[0]{A workshop with 253 assessment slots}{paper}
+{\color{Accent}\rule{\textwidth}{1.3pt}\par}
+\vspace{2pt}
+{\sffamily\bfseries\color{Accent}\fontsize{9.1}{11.4}\selectfont\addfontfeatures{LetterSpace=6}TECHNICAL SUPPLEMENT \quad / \quad INDUSTRIAL ENGINEERING\par}
+\vspace{1.2pt}
+{\sffamily\bfseries\fontsize{23}{27.5}\selectfont\raggedright\color{Ink}A workshop with 253 assessment slots\par}
+\vspace{2pt}
+{\sffamily\color{Note}\fontsize{9.1}{12.25}\selectfont
+\textbf{\textcolor{Ink}{Jared Vogler}} initiated this research program and directed the AI-assisted work. OpenAI Codex developed the draft analysis, tests and text. The findings need independent review.\par}
+\vspace{-3pt}
+{\color{Light}\rule{\textwidth}{0.5pt}\par}
+\vspace{-5pt}
+How much of a fleet model's reported performance survives a staffing limit? We fit two predictors to the \href{https://doi.org/10.5878/bnh5-ka77}{Scania Component X operating records}. On the 5,045 test trucks, our primary rule raises 2,234 alerts. It flags 37 of the 60 trucks in the most urgent time window. If the team can review only the first 253, it reaches \textbf{six of the 60}.
+
+The test concerns a hypothetical batch of assessments. The underlying readouts came from real vehicles. Each evaluation history ends at a randomly selected readout. The trucks did not necessarily need attention on the same day. A recorded component repair supplies the event proxy. The archive cautions that repair and readout frequencies may have changed. These results measure benchmark coverage and classification penalties. They cannot measure actual workshop workload, money saved, failures avoided or intervention effects.
+
+\section{From grades to a queue}\label{from-grades-to-a-queue}
+
+The benchmark assigns grade 0 outside the 48-unit warning window, then grades 1 to 4 for increasingly short horizons. Class 4 is the final six time units. We call that class urgent. The units have no calendar conversion here. For truth \(y\) and issued grade \(a\), \href{https://doi.org/10.1038/s41597-025-04802-6}{Table 1 of the dataset article} gives the following loss in points, with rows and columns ordered 0 through 4.
+
+\[
+ C=\begin{pmatrix}
+ 0&7&8&9&10\\
+ 200&0&7&8&9\\
+ 300&200&0&7&8\\
+ 400&300&200&0&7\\
+ 500&400&300&200&0
+ \end{pmatrix}.
+\]
+
+Our \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/triage/SCANIA_SOURCE.md}{fixed forecast recipe} uses an ensemble of randomized trees, current readouts and recent changes. A second fit drops the changes. Both use validation class totals to adjust class probabilities. For estimated probabilities \(p_{iy}\), issue the nominal grade minimizing \(\sum_y p_{iy}C_{ya}\), breaking ties toward the lower grade. In both fits every nonzero grade on validation and test happens to be 4.
+
+Each nonzero alert takes one assessment slot. Retain the first \(k\) alerts at their original grade and score all other trucks as grade 0. A truck counts as reached if its alert is retained. We test two orderings of the same alerts.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{G} ranks by predicted loss reduction \(\sum_y p_{iy}(C_{y0}-C_{ya_i})\). By an exchange of one slot at a time this minimizes predicted total loss for every budget.
+\item
+  \textbf{U} ranks by \(p_{i4}\) and maximizes the predicted number of urgent cases reached.
+\end{itemize}
+
+Neither optimality statement requires independence. Both concern the fitted estimates. Neither guarantees the corresponding ordering on observed labels.
+
+\section{Measured results}\label{measured-results}
+
+Test truth counts are \((4903,26,15,41,60)\). Of those, \((2151,13,10,23,37)\) receive a primary alert. Suppressing all alerts costs 56,100 points and retaining all costs 44,668. We round each capacity up from a fraction of the full fleet.
+
+\begin{longtable}[]{@{}lrrrrr@{}}
+\toprule\noalign{}
+Staffing & Slots & G loss & U loss & G urgent & U urgent \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1\% & 51 & 55,698 & 55,698 & 1 & 1 \\
+2\% & 101 & 54,473 & 54,876 & 3 & 3 \\
+5\% & 253 & 54,060 & 54,060 & 6 & 6 \\
+10\% & 505 & 51,405 & 51,405 & 12 & 12 \\
+20\% & 1,009 & 50,874 & 50,471 & 17 & 17 \\
+\end{longtable}
+
+At 5\% staffing, the 2,040-point improvement over suppressing every alert is just 17.8\% of the uncapped improvement. Of the 54 urgent trucks missed, 23 never raised an alert and 31 had an alert below the cutoff. The lists share 242 of the first 253 trucks. Across all 1,009 integer capacities through 20\%, G has lower loss at 397, U at 145 and they tie at 467. At 11 capacities G has lower loss while U reaches more urgent trucks. These highly overlapping prefixes cannot be treated as independent replicates.
+
+The snapshot-only control raises 2,232 alerts, including 33 urgent cases, and costs 47,292 uncapped. At 253 slots G reaches three urgent trucks and costs 56,094. U reaches two and costs 56,201. The 101-slot G score of 56,708 is worse than suppressing every alert. With just 60 urgent test cases we draw no general ranking of methods.
+
+\section{What would an auditor know?}\label{what-would-an-auditor-know}
+
+Hold fixed the actual queue orderings, nominal grades and complete ordinary confusion matrix. Remove the link from each alert to its true class. Each possible reassignment gives one class to each truck across \textbf{both} orderings and \textbf{every} budget. The resulting bounds concern information loss in reporting. The reassignments need not be plausible histories conditional on the raw telemetry.
+
+At 253 slots G could reach any integer from \textbf{0 to 37} urgent trucks. Its possible losses have sharp endpoints \textbf{24,858 and 58,630}. Sort the eligible truths by loss reduction from retaining grade 4, then take the best or worst 253. Even under a common assignment the G minus U differences run from \(-11\) to \(11\) urgent trucks and have sharp loss endpoints \(\pm 5{,}610\).
+
+What if the evaluator also retains the loss at every half percentage point through 20\% for each queue? There are 80 reports. Three interpretations lead to different conclusions.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Ceilings.} If each loss can stay at its measured value or improve, every pair of 5\% urgent counts \((g,u)\) satisfying \(0\le g,u\le37\) and \(|g-u|\le11\) remains feasible. All \textbf{742} pairs admit strict improvements at all 80 checkpoints. One common reassignment reaches zero in both queues through 19\%, then reaches 1 in G and 2 in U at 20\%. These are the simultaneous lower limits.
+\item
+  \textbf{Equality.} Each observed whole-point loss identifies its own urgent count given the nominal matrix. Three-decimal means individually identify only 17 of 40 checkpoints for each ordering. Requiring common labels across both orderings and all checkpoints identifies all 80. The three-decimal displays are hypothetical.
+\item
+  \textbf{A guarantee before seeing the scores.} Even two identical, strictly decreasing loss curves can conceal a difference of \textbf{16} urgent trucks at every checkpoint under the same nominal matrix and the same two lists. That difference is sharp. Using the published test matrix of \href{https://arxiv.org/abs/2606.12486v1}{Dimidov, Jafarnejad and Frank} with a grade-4-first rule, the sharp difference at 253 is \textbf{32}. These are synthetic alternatives with different scores from those measured above.
+\end{itemize}
+
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/triage/scania_scores.pdf}{score appendix} proves the limits, constructs the alternatives and gives a sharp spacing rule for exact scores.
+
+\section{What to request in a handoff}\label{what-to-request-in-a-handoff}
+
+Ask first for the \textbf{urgent count reached at the intended capacity}, the eligible count by urgency, the score at that capacity and the slot definition. For variable staffing, \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/triage/scania_design.pdf}{the reporting design} gives a different answer depending on the guarantee. With the primary nominal counts fixed, seven additional urgent-count reports suffice to guarantee an average ambiguity of at most five trucks over the first 1,009 capacities. Guaranteeing that width \textbf{at every capacity} requires 92 reports. Both numbers are minima over integer choices of report ranks under that disclosure rule.
+
+\href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/triage/SCANIA_SOURCE.md}{Data, methods, related work and rerun instructions} · \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/triage/evidence/scania_profiles.json}{Aggregate profiles} · \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/triage/evidence/scania_results.json}{Results} · \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/triage/evidence/scania_stress.json}{Independent checks}
+
+\end{document}

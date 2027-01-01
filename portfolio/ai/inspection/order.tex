@@ -88,7 +88,7 @@
 
 Even the order-of-growth corollary alone follows by combining Theorem 1d with the established factor 8 for the fixed benchmark in \href{https://arxiv.org/abs/2004.05954v4}{Happach, Hellerstein and Lidbetter, Section 5, Theorem 11} (\href{https://doi.org/10.1287/ijoc.2021.1124}{journal article}). We use their certificate probabilities, retaining pairs with one coordinate rounded for indexing. The cost comparison uses the geometric bids of \href{https://doi.org/10.1007/s00453-007-9005-x}{Chrobak, Kenyon, Noga and Young, Theorem 1(b)}. A finite shortest path eliminates the random shift. The claim here concerns this combination and its guarantee. Priority is unverified.
 
-The general approximation scheme compares to \(F\) within any prescribed factor above one, including for unequal costs, but its degree grows with the precision. Here we give a direct polynomial bound independent of precision.
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inspection/scheme.pdf}{general approximation scheme} compares to \(F\) within any prescribed factor above one, including for unequal costs, but its degree grows with the precision. Here we give a direct polynomial bound independent of precision.
 
 \section{A set for each budget}\label{a-set-for-each-budget}
 
@@ -131,6 +131,6 @@ There are at most \(M+1\) representatives per size. With child sizes \(l,r\ge1\)
 
 \section{Checks}\label{checks}
 
-The construction and finite check compares the retained entries against every subset by directly evaluating the two extremal completions on each input. Another recursion minimizes expected cost over all orders by the next element of each fixed prefix set. On 5,034 formula and probability settings there were 335,448 subset checks and 584 root budgets whose retained subset lost positive probability compared to the best subset. Thus the rounding step is active. All comparisons use integer products and fractions. The largest actual ratio to the optimal permutation in these settings was about 1.32535. This finite maximum makes no claim about the worst case.
+The \href{https://github.com/JaredVogler2/Agentic_maths/blob/main/portfolio/ai/inspection/scripts/order.py}{construction and finite check} compares the retained entries against every subset by directly evaluating the two extremal completions on each input. Another recursion minimizes expected cost over all orders by the next element of each fixed prefix set. On 5,034 formula and probability settings there were 335,448 subset checks and 584 root budgets whose retained subset lost positive probability compared to the best subset. Thus the rounding step is active. All comparisons use integer products and fractions. The largest actual ratio to the optimal permutation in these settings was about 1.32535. This finite maximum makes no claim about the worst case.
 
 \end{document}

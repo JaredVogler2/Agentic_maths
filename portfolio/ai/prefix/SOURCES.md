@@ -18,3 +18,7 @@ A targeted screen used depth-first deliveryman, sales-delivery man, traveling re
 - [SGLang](https://arxiv.org/abs/2312.07104) includes the offline hit-rate argument. [HAServe](https://arxiv.org/abs/2605.08581) explicitly distinguishes reuse and latency and studies a much richer serving problem. The proposed contribution is the extremal ratio, the sharp equal-height limit, and the height and rework tradeoff in this restricted model. The trace checks are exploratory.
 
 The [equal-height supplement](HEIGHT.md) uses a five-group construction, an inequality for delayed boundaries and a random choice of splits on the tree. Its proof and generated tests use no additional empirical data. The priority search is incomplete. In particular, a lead investigator should check latent overlap with bicriteria delivery, machine scheduling with shared setups, and rooted search on trees.
+
+## Finite storage
+
+The [additional comparisons](CACHE_SOURCES.md) describe prior work in memory-constrained scheduling, tree search and caching. The [finite-storage experiments](CACHE_TESTS.md) reuse the same two source traces and geometries. Counts from these further transformations retain the original attributions and the CC BY 4.0 terms stated above.
