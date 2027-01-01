@@ -8,7 +8,7 @@
 
 Pairwise reports can leave a third attempt undecided. On 2026 voice data, withholding each task family before choosing backups changed a net gain of 3.75 to a loss of 1.25.
 
-[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Verification and backup policies](audit.pdf) · [Audit calculations](evidence/voice_audit_results.txt) · [Calculator](scripts/voice_audit.py)
+[Reproducibility guide](validation.md) · [Source ledger](SOURCES.md) · [AI disclosure](AI_USE.md) · [Mobile agent plan](MOBILE_PLAN.md) · [Verification and backup policies](audit.pdf) · [Audit calculations](evidence/voice_audit_results.txt) · [Calculator](scripts/voice_audit.py)
 
 ## First questions for review
 
