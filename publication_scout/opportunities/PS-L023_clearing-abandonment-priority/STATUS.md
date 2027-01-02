@@ -1,6 +1,6 @@
 # PS-L023 status
 
-Track(s): P · Ladder level: 5 · Label: `PROOF_DRAFT` (part (i)); grids `VERIFIED_FINITE_RESULT` · Status: active ·
+Track(s): P · Ladder level: 7 · Label: `PROOF_DRAFT` (part (i)); grids `VERIFIED_FINITE_RESULT` · Status: active ·
 Role: none · Lead class (brief §5.1): rank 4 (applied-probability / queueing conjecture), worked as rank 1 (exact
 re-check of a published claim)
 Responsible human: Jared Vogler · Conception record: n/a (track P)
@@ -48,7 +48,10 @@ grid certificates, 2,328 states, 0 failures. Verifier:
 
 **Wave 2 (run 8pbn9a):** F11 red team of F10 + COMBINED_THEOREM.md SURVIVES (one wording flaw, two gaps; required edits 1–4 applied); F12 (`PROOF_DRAFT`, not red-teamed): (ii) for γ1 = γ2 on the strip n1 ≤ 2 except two bands (µ2 < µ1 < γ; µ2 + γ < µ1 < µ2 + 2γ), with positivity certificates; B(n1, n) shown affine in F08's edge-A sequence for every n1.
 
-**Next gate:** level 8: novelty re-audit for the combined result (owner: OR version of record; Jacobson et al. 2012 and the 2010 thesis, S15). Also: red team F12; close the two bands or prove Lemma M; C0 harvest.
+
+**Wave 3 (2026-10-05, randomized high-ceiling run):** F13 (`PROOF_DRAFT`) closes two additional portions of F12's open n1<=2 bands by a one-sign recurrence induction. In normalized variables a=µ1/γ, b=µ2/γ, the new regions are (A*) 0<b<a<=1/2 and (B*) b+1<a<b+2 with a(a-b-1)>=2. Symbolic certificates have 24/192 and 11/223 nonnegative terms respectively; a direct signed-Beta-mixture evaluator checked 44,000 exact rational states with 0 failures. No ladder promotion: F13 is not yet hostile-red-teamed.
+
+**Next gate:** red-team F13; then attack the smaller residual bands left after F12+F13. Level 8 still requires the specialist novelty re-audit (OR version of record; Jacobson et al. 2012 and the 2010 thesis, S15) and human/expert proof review; C0 harvest remains open.
 
 **Human-only items:** expert review of F04; access to the OR version of record and Jacobson et al. 2012 (paywalled);
 authorship and AI-disclosure decision.

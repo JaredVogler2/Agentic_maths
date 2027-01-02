@@ -136,3 +136,17 @@ negative results), commits, CI runs, and what is next.
 ## 2026-10-03 (run claude/jolly-faraday-8pbn9a, orchestrator)
 - Applied F11's required edits 1–4 to manuscript/COMBINED_THEOREM.md; ladder 5 → 6 (combined statement after F08 red team F09) → 7 (headline Theorems 1–2 with red-teamed written proofs and blind replication; Theorem 4 and F12 remain drafts). Role: secondary (IE/OR).
 - Next: red team F12; the two open bands; owner: OR version of record + S15 sources.
+
+
+## 2026-10-05 — research/run-2026-10-05-0149-psl023
+- Randomized Phase-1 high-ceiling draw selected PS-L023; seed and complete draw set are recorded in `DAILY_REPORTS/2026-10-05.md`.
+- Reconstructed F12's exact n1=2 recurrence and attacked the two remaining sign-change bands rather than extending the finite grid.
+- New F13 (`PROOF_DRAFT`): closed two subregions by proving `kappa(n)>0` and favorable forcing for all recurrence steps:
+  - `mu2 < mu1 <= gamma/2`;
+  - `mu2+gamma < mu1 < mu2+2gamma` with `mu1(mu1-mu2-gamma) >= 2 gamma^2`.
+- Symbolic certificates: A* `kappa(1)` 24 nonnegative terms and `N1(k+2)` 192; B* `A1` 11 and `N1(k+2)` 223; all have zero negative coefficients.
+- Independent direct exact-rational threshold evaluator (signed Beta-mixture formula, not the affine recurrence) checked 44,000 states, including boundary-adjacent sets, with 0 failures.
+- Bounded current-web recheck found the original CGL Operations Research paper and no later direct resolution; specialist citation-graph / unread Jacobson audit remains outstanding.
+- No external contact or public disclosure. No ladder move: level 7 retained pending a separate hostile review.
+- Repository anomaly discovered: the global index builder cannot currently validate main because 15 recent PS-L106–127 folders lack required opportunity cards and several lack other required files. This is pre-existing and is recorded as an integration blocker rather than papered over.
+- Next: hostile red team of F13; attack residual O-A (gamma/2 < mu1 < gamma) and residual O-B (product < 2 gamma^2); then specialist novelty gate.

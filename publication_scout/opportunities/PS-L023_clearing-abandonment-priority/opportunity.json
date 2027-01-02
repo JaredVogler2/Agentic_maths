@@ -11,9 +11,9 @@
  "ladder_level": 7,
  "label": "PROOF_DRAFT",
  "created": "2026-10-03",
- "updated": "2026-10-03",
+ "updated": "2026-10-05",
  "origin": "lead",
- "next_gate": "Level 8: novelty re-audit for the combined result (owner: OR version of record + Jacobson et al. 2012 / 2010 thesis, S15); red team F12 (strip n1 <= 2); prove Lemma M or close the two bands; C0 harvest",
+ "next_gate": "Red-team F13; attack the residual n1<=2 bands (O-A: gamma/2 < mu1 < gamma with mu2 < mu1; O-B: mu2+gamma < mu1 < mu2+2gamma with mu1(mu1-mu2-gamma) < 2gamma^2); specialist novelty audit / unread Jacobson sources; C0 harvest.",
  "canonical_paths": [],
  "findings": [
   {
@@ -99,6 +99,16 @@
    "title": "gamma1 = gamma2: B(n1,n2) is affine in F08's edge-A sequence L(n2-1; b, a) for every n1 (n2-recurrence derived); Conjecture 1(ii) proved (draft) on the strip n1 <= 2 for mu1 < mu2, mu1 >= mu2 + 2gamma, and mu2 < mu1 <= mu2 + gamma with mu1 >= gamma; bands mu2 < mu1 < gamma and mu2+gamma < mu1 < mu2+2gamma open (exact to n2 = 500)",
    "label": "PROOF_DRAFT",
    "date": "2026-10-03"
+  },
+  {
+   "id": "F13",
+   "slug": "close-two-f12-subbands",
+   "title": "gamma1 = gamma2: recurrence certificates close two additional n1<=2 subregions inside the F12 open bands (mu2<mu1<=gamma/2; and mu1(mu1-mu2-gamma)>=2gamma^2 in the upper band)",
+   "label": "PROOF_DRAFT",
+   "date": "2026-10-05"
   }
- ]
+ ],
+ "last_worked_at": "2026-10-05T01:49:00Z",
+ "work_blocks": 1,
+ "selection_count": 1
 }

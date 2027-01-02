@@ -4,6 +4,8 @@ Last update: 2026-10-05 publication-conversion pass: **no ladder inflation; bloc
 
 Last update: 2026-10-05 PS-L111 continuation: **level 8 NOVELTY_REAUDITED**. Canonical F04 directly reduces MONOTONE-1-IN-3-SAT to unrestricted SUBSET-ATOMIC using twin isomerizations and constant-bounded clause reactions. Journal statement fidelity, arbitrary-Delta hostile audit, exhaustive 1,042-formula verification, a separate arbitrary-Delta MILP route, and a discovery-specific 2026 novelty re-audit are complete. No collision was found, but public priority still requires human specialist review. A clean-checkout publication workflow has been added; green CI is the next autonomous gate.
 
+Last update: 2026-10-05 PS-L023 F13: **level remains 7 PROOF_DRAFT.** Randomized high-ceiling run closed two additional n1<=2 subregions of the common-lifetime sufficiency conjecture by exact recurrence-sign certificates: (A*) mu2<mu1<=gamma/2; (B*) upper F12 band with mu1(mu1-mu2-gamma)>=2gamma^2. Symbolic certificates have 24/192 and 11/223 nonnegative terms; 44,000 direct exact-rational threshold checks had 0 failures. Residual bands are smaller; hostile review + specialist novelty audit still required. Repository-wide build_index validation is independently blocked by 15 recent PS-L106–127 folders lacking required opportunity cards/files.
+
 Last update: 2026-10-05 PS-L111 hardening: **level 7 PROOF_ADEQUATE**. Canonical F04 now reduces directly from MONOTONE-1-IN-3-SAT using twin isomerizations and 7A clause reactions, eliminating the RX3C dependency and any dependence on F01. Journal-definition fidelity corrected; hostile proof audit survives; 1,042 exhaustive formula checks plus separate arbitrary-Delta MILP cross-check show zero failures. Manuscript + expert-review packet drafted. Level 8 remains blocked on specialist forward-citation/priority audit; no external contact/public claim yet.
 
 Last update: 2026-10-04 21:24 EDT owner-directed comprehensive run: **PS-L111 level 3->6 candidate resolution of Doty-Zhu Conjecture 26.** Direct RX3C twin-species reduction appears to prove unrestricted SUBSET-ATOMIC strongly NP-complete using only stoichiometric coefficients 1 and 7; F03 is independent of F01, survived hostile audit, and passed 10,335 finite falsification instances with zero failures. Manuscript drafted; specialist bibliography + independent proof review remain before level 7/8. v1.5 bootstrap: nuclear physics PS-L127 seeded; advanced physics/engineering covered; nuclear-chemistry bounded scout recorded no safe agent-sized promoted lead.
@@ -123,6 +125,7 @@ Provisional (not yet PS-Lnnn): Codex scout SC-01–SC-10 in `LITERATURE/CODEX_SC
 decomposition first). PS-L055 F02 (lengths 61t, 65t; Codex 2026-10-02) is recorded in that folder.
 
 ## High-ceiling lane
+**NEW PS-L023 F13 (0149 run), 2026-10-05:** the n1<=2 common-lifetime proof now closes two additional subregions inside F12's open bands using exact recurrence-sign certificates; level stays 7 pending hostile review. Residual O-A is gamma/2<mu1<gamma with mu2<mu1; residual O-B has mu2+gamma<mu1<mu2+2gamma and mu1(mu1-mu2-gamma)<2gamma^2. 44,000 direct exact checks, 0 failures.
 **NEW open high-value signal (ydip6g), 2026-10-04, PS-L037 F03:** the maximum number of Nash equilibria of a nondegenerate 4×6 bimatrix game is 29 (stable-set bound ≤ 30 over all 162,004 simplicial 4-polytopes with 10 vertices + the published swap game), the (4,6) case of Conjecture 16 of arXiv:2609.24878; level 5 (red team + blind replication, correlated); next milestone level 7 (written proof + referee pass). Priority risk high (S1 authors posted 2026-09-21).
 **NEW open high-value signal (koc9k0), 2026-10-04, PS-L048 F04/F06:** certified λ ≤ 4.4980 (N = 18) and λ ≤ 4.4922 (N = 20) for Klarner's constant (published best 4.5238, Bui arXiv:2511.00461v2; refereed best 4.5252), by feeding exact initial counts into Bui's 17-type convolution system; exact rational certificates, independent checker, second enumerator agrees on n ≤ 18; conditional on Bui's unrefereed hand-proved Lemma 'full' (checked for n ≤ 20). Priority risk: Bui announced 'modest computational assistance' extensions. Next milestone: line-by-line audit of Lemma 'full' + independent n = 19, 20 counts (level 4–5).
 **NEW open high-value signal (4236np), 2026-10-03, PS-L071 F05/F08:** an exactly certified K4 Kuramoto instance (all couplings positive, small natural frequencies) has all 20 of 20 equilibria real — answers the question restated as open in the NNA survey (arXiv:2302.08585, 2024) and Coss et al.'s n = 4 case of Baillieul–Byrnes Q5.1; refutes the MNMH ≤ 16 conjecture; zero-injection variant (Lindberg et al. Q1) still open. Level 7; next milestone level 8 (owner T1/T2/T4) + Part C. Priority risk: Lindberg group RL search (arXiv:2603.05673), AI-agent K7 study (arXiv:2603.15914).
@@ -131,8 +134,7 @@ Open high-value signals (§9.6): **2026-10-03 (v8tfe7), PS-L046 F01**: p_c^site(
 → literature identification + certified verification), ladder 5, next milestone statement fidelity + short-note draft.
 
 ## Allocation, trailing 7 days (by run role, against §16.1)
-2026-10-02: mostly finish/primary (P05 table and Theorem M). 2026-10-03: discovery runs (Codex scout; w0hui6; this run;
-7qhvlh) with one high-ceiling probe. Phase-1 discovery share (~40%) now roughly met; high-ceiling lane still under 5%.
+2026-10-02: mostly finish/primary (P05 table and Theorem M). 2026-10-03: discovery-heavy with one high-ceiling probe. 2026-10-05: randomized high-ceiling run selected PS-L023 and produced F13. Phase-1 discovery share (~40%) is roughly met; this run reduces the high-ceiling-share deficit.
 
 ## Yield (cumulative / last 30 days)
 | lead class (§5.1) | leads | GO | level ≥ 7 | terminal (ERR / IDR / RELEASE_READY) | runs spent |
@@ -142,6 +144,7 @@ Open high-value signals (§9.6): **2026-10-03 (v8tfe7), PS-L046 F01**: p_c^site(
 | 2–5 | rest | — | — | — | — |
 
 ## Integration ledger (unmerged program branches)
+| Agentic_maths | research/run-2026-10-05-0149-psl023 (PR #207) | F13 + verifier | **blocked, not merged**: publication_scout opportunity-index CI run 37277833571 failed because 15 pre-existing PS-L106–127 folders lack required cards/files; research package itself checkpointed | 2026-10-05 |
 | repository | branch | last commit | disposition | date |
 |---|---|---|---|---|
 | Agentic_maths | claude/jolly-faraday-0vi36n | d4eb0998 | merged (7vsbpx): PS-L063/PS-L067 template folders, made valid; full texts dropped | 2026-10-04 (7vsbpx) |
