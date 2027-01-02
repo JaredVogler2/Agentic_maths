@@ -17,3 +17,7 @@ Algorithm:
 7. conjecture a parametric family and prove its asymptotic gap.
 
 Publication target: new explicit lower bound on the relaxation/rounding gap, or improved approximation on a natural restricted graph class. Finite records alone are not sufficient.
+
+
+## 2026-10-04 top-50 pass 3
+Within the exact H(k,m) family, asymptotic optimization gives k/n -> (sqrt(5)-1)/2 and max family gap ratio (5 sqrt(5)-11)n+O(1). Broad linear-gap order remains prior art; this is retained only as an exact family theorem/conjectural template for fixed-(n,Delta) extremality.

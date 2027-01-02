@@ -34,3 +34,6 @@ Non-CI publication packaging is complete: canonical manuscript, harvest, expert-
 11. `EXPERT_REVIEW_READY` when autonomous packaging is complete; human specialist proof/priority review is then the next substantive step.
 
 No public submission, priority claim, or external outreach is authorized by this status.
+
+
+2026-10-04 top-50 pass 3: strengthened the parameterized result: SUBSET-ATOMIC is FPT parameterized by stoichiometric nullity k=dim_Q ker M, via singleton collapse, Smith/Hermite normal form, and fixed-dimensional ILP. Targeted web search found no direct parameterized/nullity treatment; specialist novelty audit remains required.
